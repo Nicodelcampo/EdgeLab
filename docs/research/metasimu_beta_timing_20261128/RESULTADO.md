@@ -1,4 +1,4 @@
-# METASIMU_BETA_TIMING: lo que elige el meta-simulador gana por exposición, no por acertar el momento (resultado, 2026-11-28)
+# METASIMU_BETA_TIMING: la medida del meta-simulador mezclaba exposición con timing; el timing no es concluyente (resultado, 2026-11-28)
 
 Estado: RESULTADO — EF2 pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (3 pruebas, `METASIMU_BETA_TIMING`). HOLDOUT A5, EMBARGO y
 TERMINAL nunca se leen.
@@ -56,3 +56,17 @@ de 7, con un solo origen grande (2016).
 
 Aporte al referente: separa en el meta-simulador la ventaja de acertar el momento de la exposición a un mercado alcista. Muestra que,
 en futuros CME, lo que más estrategias agregan es exposición; la medida que decide si el motor tiene ventaja es el timing.
+
+## Revisión (2026-11-28, `auditoria_claude_20261128/REVISION_PROPIA_20261128.md`)
+- La primera versión de este documento concluía «el edge del motor es exposición». **Fue demasiado estricta.**
+  - Timing Top-10: Sh 0,19, IC 95 % [−0,41; 0,80]. Con 126 meses, el efecto mínimo detectable es 0,51 (0,77 con potencia 0,8).
+  - No validadas: timing 0,07, IC [−0,53; 0,68].
+  - La exposición tampoco pasa BH (IC [−0,09; 1,12]).
+- **Lectura correcta:**
+  - el meta-simulador atribuía al motor ≈ 0,5 de Sharpe que es exposición;
+  - el timing es NO_CONCLUYENTE: un timing útil de hasta 0,5–0,8 no se descarta con este universo;
+  - hace falta más N (el universo completo con `--completo`, más activos) para decidir.
+- El sesgo comprado del prior no es conocimiento retrospectivo: la prima de las acciones era pública mucho antes de 2012. Lo que estaba
+  mal era medirlo como si fuera timing.
+- Detalle técnico sin efecto material: el desplazamiento circular lleva los ceros del calentamiento (≈ 4 % de las barras D1) a otra parte
+  de la serie, lo que baja un poco la exposición del nulo. Si algo, favorece al timing.

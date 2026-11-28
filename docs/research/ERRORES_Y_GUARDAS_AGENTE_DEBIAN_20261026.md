@@ -250,6 +250,13 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
     se marca SELLADO.
   - Guarda en código: la máscara `limpio` de `tools/bonos_ratios.py::_serie` y de `tools/bonos_rotacion.py::_exceso`. Patrón a copiar en
     cualquier serie diaria con ventanas largas sobre A5.
+- **K65, veredicto fuerte con un nulo sin potencia o con un costo no representativo (2026-11-28, revisión propia).**
+  - Qué pasó:
+    - en M5 escribí «el edge del motor es exposición» con un timing de IC [−0,41; 0,80] (efecto mínimo detectable 0,51);
+    - en BONOS-ROTACION declaré EN_CONTRA a GD30/AL30 con un costo 2,5 veces el de la rueda y una réplica de 11 meses.
+  - Regla: todo NO_CONCLUYENTE o EN_CONTRA publica su IC y su efecto mínimo detectable, y el costo usado tiene que ser representativo del
+    momento en que se opera (si no, va su sensibilidad antes del veredicto). Sin eso, el texto dice NO_CONCLUYENTE.
+  - Guarda: guía §8 y `auditoria_claude_20261128/REVISION_PROPIA_20261128.md`.
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.

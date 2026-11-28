@@ -94,3 +94,9 @@ Estado: AUDITORÍA — commits `24a50359` a `22e34bdc` de Antigravity. Incluye u
 
 Aporte al referente: evita que una ventaja de exposición alcista se tome como ventaja del motor, corrige mi error sobre pre-FOMC y deja el
 camino (M6–M8) para que el meta-simulador responda lo que pide el prompt con la medida correcta.
+
+## Revisión propia (2026-11-28)
+- Partes de esta auditoría fueron demasiado estrictas; ver `REVISION_PROPIA_20261128.md`:
+  - el timing del motor es NO_CONCLUYENTE (IC hasta 0,80), no «exposición»;
+  - el sesgo comprado del prior es conocimiento ex ante, no retrospectivo;
+  - la salvedad de vender en corto en spot antes de 2019 no descuenta la confirmación de OFI/CM4: pide la pata compradora sola.
