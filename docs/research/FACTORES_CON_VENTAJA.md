@@ -270,7 +270,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (44)
+## PALANCA_DE_DISENO (45)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -289,6 +289,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/research/alineacion_horaria.py, edgelab/holdout.py, tools/bonos_masella_grabar.py y tests/
   - Siguiente: Llamar exigir_cierre_causal_diario, mascara_a5_limpia y exigir_sin_holdout_no_abierto en todo script nuevo desde el pre-registro.
   - Evidencia: `docs/research/auditoria_claude_20261128/RESPUESTA_AUDITORIA_ANTIGRAVITY.md`, `tests/research/test_alineacion_horaria.py`, `tests/test_guardas_20261127.py`
+- **Meta-Simulador histórico ciego al futuro (7 orígenes 2012..2024, 27 series reales D1+H1 20y, 1.370 estrategias reales vs nulas, A5/TERMINAL sellados en NaN)** (`F-META-SIMULADOR-EDGELAB`, 2026-11-28, sesion)
+  - Efecto: Demuestra en 14a walk-forward que el motor P5+GEN_EDGELAB_PRIOR produce +0,703 Sh OOS (+7,0%/año @10% vol) frente a +0,180 de NEUTRO+P1 y -0,313 del azar GEN_NULO. Cuantifica las 4 leyes de N: (1) N_assets (1->27) es la palanca #1 (Sh OOS 0,310->0,829); (2) N_strats rescata señales sin validación individual 0,8<=t<2,0 (K=1:-0,024 -> K=50:+0,620) y alcanza su óptimo en K*=10-25 decorrelacionadas/equilibradas por arquetipo (Arch_Balanced K=10: 1,096; Greedy_Decorr K=10..50: 0,77-0,89, P>0=100%); (3) N_time Expanding>=10y casi duplica a 4-6y (0,940 vs 0,489-0,514); (4) P5 baja el FDR_OOS a 0,29-0,30 (vs 0,48 P1). Predictores causales líderes (N=4.679): t_IS (+0,325), Calmar (+0,313), multiasset_pass_rate (+0,312, t=+8,09), retencion_2x (+0,238, t=+10,94); sorpresa: R2_linealidad tiene IC negativo (-0,169, t=-10,38). Regenerar rápido (<6-12m) o rotar por Sharpe reciente 12m empeora OOS (0,473-0,586 vs 0,703 congelado / 0,668 cada 24m).
+  - Dónde: Universo multi-activo 20y (5 CME D1, 4 CME H1, 2 FX H1 K58, 16 ETFs D1) evaluado en 2012-2026-09 DESC+REP
+  - Siguiente: Aplicar K*=10-25 decorrelacionado (|corr|<0,25) multi-activo y multi-arquetipo sobre Expanding (>=10y) con P5 + prueba 2x, evitando sobre-regenerar (<24m) o perseguir curvas lineales frágiles en IS.
+  - Evidencia: `docs/research/metasimu_edgelab_20261128/RESULTADO.md`, `docs/research/metasimu_edgelab_20261128/M2_LEYES_N_Y_PROTOCOLOS.md`, `docs/research/metasimu_edgelab_20261128/M3_PREDICTORES_DECAIMIENTO_REGIMEN.md`
 - **Las series FundedSync de los estudios de cartera usan todos los meses, también los HOLDOUT de A5** (`F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B`, 2026-11-27, agente)
   - Efecto: Corrección 2026-11-27: los stops ATR de R/Z/N/W NO se eligieron mirando el holdout; son la configuración de fundedsync_prop_opt_20261122 (DESC→REP) y la que corre en NT8. Sólo V_nm30_tp1400 y T_ES_adapt son variantes nuevas. Sigue en pie que los estudios de cartera (Antigravity y Claude) leyeron los 478 días HOLDOUT A5 de las series FundedSync. A igual volatilidad la regla de Claude no supera a la actual (WF 1,91 vs 1,89); Regla_V2_Clean (motores operables en NT8, pesos acotados) sí baja la caída intradía (−8.712 vs −14.499, Sharpe 1,94 vs 1,89).
   - Dónde: NQ/ES MNQ/MES 1 micro, 2019-07 → 2026-09
