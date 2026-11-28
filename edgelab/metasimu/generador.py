@@ -83,23 +83,27 @@ def _hold_signal(entry: pd.Series | np.ndarray, exit_cond: pd.Series | np.ndarra
     return pd.Series(pos, index=idx)
 
 
-def _null_position_like(pos: pd.Series | np.ndarray, strat_id: str, df: pd.DataFrame) -> pd.Series:
+def _null_position_like(pos: pd.Series | np.ndarray, strat_id: str, df: pd.DataFrame, max_hold_bars: int = 40) -> pd.Series:
     """Genera contraparte placebo con exactamente las mismas ventanas activas que `pos`, dirección ±1 ciega al precio."""
     p = np.asarray(pd.Series(pos, index=df.index).fillna(0.0), dtype=np.float64)
     fechas = df["fecha"].to_numpy(np.int64)
     out = np.zeros_like(p)
     cur_sign = 0.0
-    prev_nonzero = False
+    prev_p = 0.0
+    run_bars = 0
     seed_prefix = strat_id.encode("utf-8")
     for i in range(len(p)):
         if p[i] == 0.0:
-            prev_nonzero = False
+            prev_p = 0.0
             cur_sign = 0.0
+            run_bars = 0
             continue
-        if not prev_nonzero:
+        run_bars += 1
+        if (p[i] != prev_p) or (run_bars > max_hold_bars):
             h = hashlib.sha256(seed_prefix + f":{int(fechas[i])}:{i}".encode("ascii")).digest()
             cur_sign = 1.0 if (h[0] & 1) == 0 else -1.0
-            prev_nonzero = True
+            run_bars = 1
+        prev_p = p[i]
         out[i] = cur_sign * abs(p[i])
     return pd.Series(out, index=df.index)
 
@@ -390,7 +394,7 @@ def generate_universe(
             _add(meta, r1, r2, tr)
 
             if include_null:
-                npos = _null_position_like(pos, sid, df)
+                npos = _null_position_like(pos, sid, df, max_hold_bars=max(hold_b * 2, 20))
                 nr1, nr2, ntr = backtest_single_series(df, npos, calendar_dates, is_h1=(sa.timeframe == "H1"))
                 nmeta = MetaEstrategia(
                     strat_id=f"NULL__{sid}",
