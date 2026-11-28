@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (51)
+## PISTA_VIVA (52)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, HOLDOUT A5 18m sellado)** (`F-CRIPTO-MICROESTRUCTURA-PIT`, 2026-11-28, sesion)
+  - Efecto: Descubre CM4_Flow_Efficiency_14d (eff_14 * log1p(cnt_14/cnt_60)): DESC Sh=1,40 t=2,52, REP Sh=1,32 t=1,32, DR 51m Sh=1,38 t=2,85 (p=0,0022), +414,3 USD/mes, MDD -3367, 40pb Sh=1,18 (t=2,43), corr_BTC=+0,023, corr_XSMOM=+0,423, corr_OFI1=+0,439. Descarta CM2_Amihud_Illiq_Rev_5d (DR Sh=-1,01 t=-2,08) y CM3_ResidRev_5d_BTC (DR Sh=-1,05 t=-2,16). CM1_Crowding_Unwind queda SIN_DISPAROS_K53 (0 trades por filtro demasiado estricto).
+  - Dónde: 226 perpetuos PIT USDT-M (51m DESC+REP; HOLDOUT A5 18m sellado)
+  - Siguiente: Integrar CM4_Flow_Efficiency_14d en análisis conjunto de cartera cripto (ver pre-confirmación en F-CRIPTO-CM4-PRE-2017-2020) manteniendo HOLDOUT A5 sellado; no repetir CM2 ni CM3.
+  - Evidencia: `docs/research/cripto_microestructura_20261128/RESULTADO.md`, `docs/research/cripto_microestructura_20261128/RESULTADO.json`
 - **Regla fija de cartera: elegibles t ≥ 1,5 y ≥ 60 % años +, orden por t, corr ≤ 0,4 con la cartera y ≤ 0,6 con cada miembro, riesgo parejo** (`F-REGLA-CARTERA-DECORRELACIONADA-B`, 2026-11-27, agente)
   - Efecto: A igual volatilidad (números de la auditoría de Antigravity): Sharpe igual en walk-forward 2021–2026 (1,91 vs 1,89) pero Calmar intradía 2,03 vs 1,37 y caída intradía −9.364 vs −14.499 en 2023–2026 (−35 %). La versión operable en NT8 (sin F/C, pesos [0,5; 2]) da Calmar 1,97 y caída −8.470. El 55–60 % de la baja de caída del primer informe era tamaño; el resto es real. Frágil al corte temprano (2021-12, 2022-12 debajo de la actual).
   - Dónde: MNQ/MES USD 1 micro, 2019-07 → 2026-09
@@ -545,7 +550,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (32)
+## EN_SEGUIMIENTO (34)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -559,6 +564,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ETFs 3x Yahoo + futuros M1 NT8 (NQ, ES, YM, RTY, EMD) + SERIES_DIARIAS / FUNDEDSYNC_OPS, 2010 → 2026-09 DESC+REP
   - Siguiente: La hipótesis de rebalanceo de ETFs 3x no explica ni la serie temporal ni el orden entre índices (RTY>NQ>>ES); mantener baja la confianza previa de T (sizing mínimo) hasta acumulación natural de forward.
   - Evidencia: `docs/research/t_mecanismo_etf_apalancados_20261127/RESULTADO.md`, `docs/research/t_mecanismo_etf_apalancados_20261127/RESULTADO.json`
+- **Flujo agresor taker en Binance Spot virgen 2018-05..2020-12 (32m, 89 pares) + HOLDOUT A5 18m = N=50m limpios sin forward** (`F-CRIPTO-OFI-PRE-2017-2020`, 2026-11-28, sesion)
+  - Efecto: CONFIRMA fuera de muestra sin esperar forward: OFI1_TakerFlow_21d_Stag5d da 20pb Sh=1,16 t=1,89 (p=0,0293), 40pb Sh=1,02, corr_XSMOM=-0,034, Stouffer(32m Spot + 18m HO)=2,262 (p=0,01186); OFI_Canasta_InvVol (0,5317/0,4683) da Sh=0,93 t=1,52, los 3 años 2018-2020 positivos (+3051,6/+1989,3/+554,7), corr_XSMOM=-0,028, Stouffer N=50m z=2,049 (p=0,02025). Suma un segundo motor cripto independiente confirmado.
+  - Dónde: 89 pares Binance Spot (2018-05 -> 2020-12, < 2021-01-01) combinados con 18m HOLDOUT A5
+  - Siguiente: Mantener OFI_Canasta_InvVol congelada en seguimiento y cartera operativa Piloto Binance Futures USDTM junto a CR3.
+  - Evidencia: `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.md`, `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.json`, `docs/research/espiral_fase3_sintesis_20261128/RESUMEN.md`
+- **Pre-confirmación en Binance Spot virgen 2018-05..2020-12 (32m) de CM4_Flow_Efficiency_14d congelada** (`F-CRIPTO-CM4-PRE-2017-2020`, 2026-11-28, sesion)
+  - Efecto: CONFIRMA_PRE (1 prueba EF3): a 20pb RT Spot da Sh=1,49, t=2,44 (p=0,0073), +363,2 USD/mes, MDD -2969, 40pb Sh=1,24 (t=2,03), todos los años positivos a 20pb y 40pb (2018:+2418,2, 2019:+2207,1, 2020:+6998,5), corr_BTC=+0,132, corr_OFI1=-0,041 (ortogonal a OFI1). Aclaración: comparte fuerte señal cross-sectional momentum en Spot (corr_XSMOM=+0,842, aunque supera a XSMOM_21d Sh=0,98 y MDD -3452). HOLDOUT A5 18m sigue 100% sellado.
+  - Dónde: 89 pares Binance Spot cacheados (< 2021-01-01, 32m primarios 2018-05 -> 2020-12)
+  - Siguiente: Evaluar junto a XSMOM_21d si CM4 reemplaza o pondera dentro del bloque momentum cripto antes de abrir HOLDOUT A5 (18m) en bloque.
+  - Evidencia: `docs/research/cripto_cm4_pre_2017_2020_20261128/RESULTADO.md`, `docs/research/cripto_cm4_pre_2017_2020_20261128/RESULTADO.json`
 - **Momentum de serie de tiempo mensual (signo 12 meses, riesgo inverso a vol 63 d) en 14 ETFs de tasas, metales, energía, granos y divisas** (`F-TENDENCIA-NO-EQUITY-MENSUAL`, 2026-11-27, agente)
   - Efecto: DESC de A5 (130 meses 2008–2026): +0,29 %/mes, t 0,96, Sharpe 0,29, MDE Sharpe 0,76; energía 40 % y metales 38 % de la ganancia (USO 37 %); pierde en 2021–2024; corr. mensual con Intradía +0,07. SIN_EVIDENCIA, viva (REP no leída, HOLDOUT sellado).
   - Dónde: ETFs Yahoo ajustados 2005 → 2026-09, partición A5 por mes
@@ -710,10 +725,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (73)
+## NO_REPETIR (74)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx/VIX, Oro Overnight vs BH, eVRP cross-index CBOE) en DESC+REP 186m (HOLDOUT 63m sellado)** (`F-FLUJOS-INST-20Y`, 2026-11-28, sesion)
+  - Efecto: Descarte limpio sin forward: INST1_Pension_60_40_Rebal DR Sh=+0,056 (t=0,22, 2x=-0,074, superado por placebo mid-month +0,193, Intl -0,286); INST2_OpEx_Cycle_Spread DR Sh=-0,528 (t=-2,08, pre-OpEx excess -0,316, M1DK -0,332); INST3_Gold_Metals_Ovn_vs_BH DESCARTA_DERIVA_BH (GC_Ovn_Excess_BH_Mini DR=-0,383 t=-1,51 2x=-1,431, Micro=-0,541 t=-2,13, vs RTH=-0,449, WTI=-0,493, beta_C2C=0,449 — aunque XAUUSD 2pb dio +0,403, en futuros reales CME pierde contra BH); INST4_CBOE_CrossIdx_eVRP_Neut DR Sh=-0,035 (t=-0,14, 2x=-0,191).
+  - Dónde: ETFs SPY/TLT/IEF + futuros CME ES/GC/MGC + M1DK XAUUSD/WTI + CBOE VIX/VXN/RVX (2006..2026-09, 186m DESC+REP)
+  - Siguiente: No repetir Pension 60/40 fin de mes, OpEx Spread, Oro Overnight (FXF2 cerrado como deriva de Buy&Hold en CME) ni eVRP cross-index CBOE.
+  - Evidencia: `docs/research/flujos_inst_20y_20261128/RESULTADO.md`, `docs/research/flujos_inst_20y_20261128/RESULTADO.json`
 - **Barrido de 6 mecanismos canónicos (Donchian, ORB, overnight, volbreak, fade, precierre) en 15 mercados M1 + 8 M1DK, eligiendo los positivos en DESC y REP** (`F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA`, 2026-11-27, agente)
   - Efecto: Corrección 2026-11-27: no está al nivel del azar. 8 positivos en DESC y REP contra 3,9 esperados (Fisher una cola p 0,014); la persistencia más fuerte es la de los negativos (overnight ES/EMD/FTSE pierden en ambos). Ninguno con t ≥ 2 en REP; el mejor (CME_RTY_OVN_RAW, DESC t 2,17, REP 0,61) necesita 228 meses para decidir (K27).
   - Dónde: 15 mercados M1 Kaggle + 8 M1DK, 2012 → 2026-09, A5 DESC/REP
