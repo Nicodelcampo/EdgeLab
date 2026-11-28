@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-804 scripts.
+814 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -195,6 +195,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cartera_matriz_diaria.py` | Matriz diaria de P&L por estrategia y activo, 1 micro, costos canónicos de micros (pre-registro |
 | `tools/cartera_nov.py` | Cartera con el período nuevo (pre-registro docs/research/cartera_20261116/PREREGISTRO.md, 2026-11-16). |
 | `tools/cartera_nov_analisis.py` | Análisis de la cartera del período nuevo (pre-registro docs/research/cartera_20261116/PREREGISTRO.md). |
+| `tools/cartera_operativa_20261127.py` | PLAN_ESPIRAL #6: Cartera Operativa Calibrada en Vivo por Cuenta + Protocolo Congelado de Forward. |
 | `tools/cartera_tanda4.py` | Tanda 4 (pre-registro docs/research/cartera_20261116/PREREGISTRO_TANDA4.md). |
 | `tools/cartera_v2_forward.py` | Seguimiento forward de la cartera v2 con e-proceso (pre-registro docs/research/cartera_20261116/PREREGISTRO_FORWARD_V2.md). |
 | `tools/carteras_locales_correlacion.py` | CARTERAS-LOCALES-CORRELACION (2026-11-26): correlación y curvas de capital de las carteras de la sesión local (INTRADIA8, INTERDIA3, |
@@ -231,8 +232,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/corridor_pass2/edgelab_es_corridor_pass2_falsification_v4_sym.py` | EDGELAB — PASADA 2: BATERÍA COMPLETA ANTI-OVERFIT Y FALSACIÓN DE FALSOS EDGES |
 | `tools/corridor_pass2/ema_corridor_trend.py` | EmaCorridorTrend v4.0 — Detector de Zonas y Corredores Tendenciales Estables sobre EMA. |
 | `tools/cosecha_pozo.py` | Cosecha del pozo de pistas vivas (pre-registro docs/research/cosecha_pozo_20261117/PREREGISTRO.md, 2026-11-17). |
+| `tools/cripto_cm4_pre_2017_2020_20261128.py` | CRIPTO-CM4-PRE-2017-2020: Prueba Pre-Muestra de CM4_Flow_Efficiency_14d en Binance Spot (2017-08 -> 2020-12). |
 | `tools/cripto_funding_carry_20261127.py` | CRIPTO-FUNDING-CARRY-PIT: Carry de funding 8h, choques y crowding en 226 perpetuos PIT (2021-2026-09). |
+| `tools/cripto_microestructura_20261128.py` | CRIPTO-MICROESTRUCTURA-PIT: 4 Mecanismos Estructurales No-OHLC en 226 Perpetuos PIT (2021 -> 2026-09). |
 | `tools/cripto_ofi_20261127.py` | CRIPTO-OFI-PIT: Flujo de Ordenes Taker Buy/Sell (No-OHLC) en 226 Perpetuos PIT (2021-2026-09). |
+| `tools/cripto_ofi_pre_2017_2020_20261128.py` | CRIPTO-OFI-PRE-2017-2020: Confirmacion Pre-Muestra de Flujo Taker (OFI1 y OFI_Canasta) en Binance Spot (2017-08 -> 2020-12). |
 | `tools/cripto_pit.py` | CRIPTO-PIT (2026-11-27): universo punto en el tiempo de perpetuos USDT-M de Binance y réplica de las 3 reglas cripto de la |
 | `tools/cripto_pit_v2.py` | CRIPTO-PIT v2 (2026-11-27): Universo PIT limpio + correccion del bug de neutralizacion + 5 mecanismos de baja rotacion. |
 | `tools/cripto_pit_v3.py` | CRIPTO-PIT v3 (Pre-registrado): Microestructura Basis (premiumIndexKlines) + Beta-Neutralizacion + 5 Mecanismos Escalonados. |
@@ -335,6 +339,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/filtros_contexto.py` | FILTROS-CONTEXTO (2026-11-20): ¿algún indicador de contexto diario (VIX, VVIX, GEX, DIX, SKEW, estructura VIX9D/VIX, COT) separa |
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
 | `tools/fixture_p0.py` | fixture_p0.py — Fase A del puente NT8 → EdgeLab: selección de fixture + gate P0. |
+| `tools/flujos_inst_20y_20261128.py` | FLUJOS-INST-20Y: Rebalanceo Pension 60/40, Ciclo OpEx/VIX-Expiry, Oro Overnight vs BH y eVRP CBOE Neutral (2006 -> 2026-09). |
 | `tools/franklin_seguimiento.py` | FRANKLIN en datos no vistos: apertura del holdout y forward (docs/research/reels_20261116/ACTA_HOLDOUT_FRANKLIN.md, cartera PREREGISTRO_TANDA5). |
 | `tools/frentes_ortogonales_20261127.py` | FRENTES-ORTOGONALES-20261127 (Pre-registrado): |
 | `tools/friccion_rq.py` | FRICCION-RQ: curva bruto–stop y palancas de fricción de RQ2, RQ5 y RQ6 en DESC (pre-registro docs/research/friccion_rq_20261119/PREREGISTRO.md). |
@@ -562,6 +567,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mejora_turtles_oro.py` | Turtles 55/20 en oro con cierre del viernes: réplica en 2004–2010 (no mirado) y mejora con el método de |
 | `tools/mejoras_cartera.py` | Mejoras de la cartera (pre-registro docs/research/cartera_20261116/PREREGISTRO_MEJORAS.md). |
 | `tools/metaanalisis_embudo.py` | Meta-análisis entre instrumentos de UNA regla congelada a partir de los estados del embudo (2026-10-26). |
+| `tools/metasimu_m1_construir_universo.py` | Módulo 1 (`META_SIMULADOR_EDGELAB`): construye y cachea el universo 20y multi-activo/D1+H1 y sella HOLDOUT A5 en NaN. |
+| `tools/metasimu_m2_n_y_protocolos.py` | Módulo 2 (`META_SIMULADOR_EDGELAB`): Máquina del Tiempo (7 orígenes 2012..2024), competencia de protocolos y 4 ejes de N. |
+| `tools/metasimu_m3_predictores_y_decaimiento.py` | Módulo 3 (`META_SIMULADOR_EDGELAB`): Predictores causales, curvas de decaimiento (Half-Life), regeneración y régimen. |
+| `tools/metasimu_m4_benchmark_actual.py` | Módulo 4 (`META_SIMULADOR_EDGELAB`): Benchmark de confianza del EdgeLab actual + síntesis ejecutiva M1-M4. |
+| `tools/metasimu_m5_beta_timing.py` | METASIMU_BETA_TIMING (M5, auditoría Claude 2026-11-28): ¿lo que elige el meta-simulador acierta el momento o sólo está expuesto? |
 | `tools/mgc_direction_diagnostic.py` | MGC EMA headline: long/short split, random-direction nulls, concentration, D0/D1/D2. Pre-registered in |
 | `tools/mgc_direction_maxnull.py` | Enmienda 1 del pre-registro: nulo de máximo sobre 21 celdas normales con dirección sorteada por sesión. |
 | `tools/mgc_family_t1.py` | PREREGISTRO_FAMILIA_20261004 T1: media de las 21 celdas normales bajo dirección sorteada por sesión. |

@@ -917,6 +917,37 @@
         "tests/test_dependencias_lock.py",
         "tests/test_parametros_por_defecto.py"
       ]
+    },
+    {
+      "id": "metasimu",
+      "name": "Meta-simulador histórico de EdgeLab",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Simula EdgeLab en orígenes 2012-2024: universo multi-activo, catálogo de reglas fechado, motor causal vectorizado, máquina del tiempo (protocolos P1-P5, ejes de N) y nulo de desplazamiento circular para separar timing de exposición.",
+      "paths": [
+        "edgelab/metasimu/__init__.py",
+        "edgelab/metasimu/datos.py",
+        "edgelab/metasimu/generador.py",
+        "edgelab/metasimu/motor.py",
+        "edgelab/metasimu/maquina_tiempo.py",
+        "edgelab/metasimu/fechas_publicacion.py"
+      ],
+      "inputs": [
+        "data/m1nt8",
+        "data/m1dk",
+        "data/macro_risk_premia"
+      ],
+      "outputs": [
+        "universo de estrategias",
+        "métricas fuera de muestra por origen"
+      ],
+      "depends_on": [
+        "config-core"
+      ],
+      "doc": "docs/research/metasimu_edgelab_20261128/ARQUITECTURA_MODULOS.md",
+      "tests": [
+        "tests/research/test_metasimu.py"
+      ]
     }
   ],
   "unowned_ok": [
