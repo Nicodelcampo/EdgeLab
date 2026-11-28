@@ -10,7 +10,7 @@ desplaza circularmente 20 veces (desfase ≥ 60 barras), lo que conserva direcci
   exposición = media de los 20 desplazados
 
     python tools/metasimu_m5_beta_timing.py              # CME D1 + H1 (lo que hay en este entorno)
-    python tools/metasimu_m5_beta_timing.py --completo   # + FX H1 y 16 ETFs (máquina de Antigravity); sin las 12 multi-activo
+    python tools/metasimu_m5_beta_timing.py --completo   # + FX H1, 16 ETFs y las 12 multi-activo (máquina de Antigravity)
 
 Universo de este entorno: CME D1 (ES, NQ, YM, RTY, GC) y CME H1 (ES, NQ, YM, GC). ETFs y FX H1 no están acá.
 """
@@ -29,12 +29,13 @@ from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT  # noqa: E402
 from edgelab.metasimu import BARRAS_DIR, datos as DT, generador as G  # noqa: E402
 from edgelab.metasimu.fechas_publicacion import habilitada  # noqa: E402
 from edgelab.metasimu.maquina_tiempo import ORIGENES_INT, _add_months_int  # noqa: E402
-from edgelab.metasimu.motor import backtest_single_series  # noqa: E402
+from edgelab.metasimu import nulo_timing as NT  # noqa: E402
+from edgelab.metasimu.motor import backtest_single_series, backtest_weights_matrix  # noqa: E402
 from edgelab.research import m1_intradia, sqx_catalogo  # noqa: E402
 
 PRE = "docs/research/metasimu_beta_timing_20261128/PREREGISTRO.md"
 OUT = ROOT / "docs/research/metasimu_beta_timing_20261128" / ("completo" if "--completo" in sys.argv else "")
-N_DESPL, DESPL_MIN, SEMILLA = 20, 60, 20261128
+N_DESPL = NT.N_DESPL
 KS = (1, 5, 10, 25)
 
 
@@ -65,25 +66,27 @@ def _barras() -> dict[str, DT.SerieActiva]:
 
 
 def _universo(bars, cal):
-    rng = np.random.default_rng(SEMILLA)
-    metas, R, N = [], [], []
+    """Estrategias de una serie (D1/H1) y, con --completo, las 12 multi-activo; cada una con su descomposición timing/exposición."""
+    metas, R, TIM = [], [], []
     for key, sa in bars.items():
         df = sa.df
         specs = G._rules_h1(df) if sa.timeframe == "H1" else (G._rules_cme_d1(df) if sa.has_ohlc else G._rules_etf_d1(df))
+        h1 = sa.timeframe == "H1"
         for rname, arch, dtype, hold_b, is_prior, pos in specs:
             p = pd.Series(pos, index=df.index).fillna(0.0).to_numpy(np.float64)
-            r1, _, _ = backtest_single_series(df, pd.Series(p, index=df.index), cal, is_h1=(sa.timeframe == "H1"))
-            nul = []
-            n = len(p)
-            for L in rng.integers(DESPL_MIN, n - DESPL_MIN, size=N_DESPL):
-                q = np.roll(p, int(L))
-                nr, _, _ = backtest_single_series(df, pd.Series(q, index=df.index), cal, is_h1=(sa.timeframe == "H1"))
-                nul.append(nr)
+            tot, tim, _ = NT.descomponer(lambda q: backtest_single_series(df, pd.Series(q, index=df.index), cal, is_h1=h1)[0], p)
             metas.append(dict(strat_id=f"{rname}__{key}", rule_name=rname, archetype=arch, timeframe=sa.timeframe, asset=key,
                               direction=dtype, prior=bool(is_prior), exposicion_media=float(np.mean(np.abs(p))),
                               sesgo_largo=float(np.mean(p))))
-            R.append(r1); N.append(np.nanmean(np.vstack(nul), axis=0))
-    return pd.DataFrame(metas), np.column_stack(R).astype(np.float64), np.column_stack(N).astype(np.float64)
+            R.append(tot); TIM.append(tim)
+    if "--completo" in sys.argv:
+        for meta, C_sub, W_sub, F_sub in G._weights_cross_asset(bars, cal):
+            tot, tim, _ = NT.descomponer_pesos(lambda W: backtest_weights_matrix(C_sub, W, F_sub, cal)[0], W_sub.fillna(0.0))
+            metas.append(dict(strat_id=meta.strat_id, rule_name=meta.rule_name, archetype=meta.archetype, timeframe="D1",
+                              asset="MULTI_ASSET", direction=meta.direction_type, prior=bool(meta.is_edgelab_prior),
+                              exposicion_media=float(W_sub.abs().sum(axis=1).mean()), sesgo_largo=float(W_sub.sum(axis=1).mean())))
+            R.append(tot); TIM.append(tim)
+    return pd.DataFrame(metas), np.column_stack(R).astype(np.float64), np.column_stack(TIM).astype(np.float64)
 
 
 def _t(v: np.ndarray) -> float:
@@ -111,8 +114,7 @@ def main() -> int:
     fechas = np.asarray(cal.strftime("%Y%m%d"), dtype=np.int64)
     dr = DT.mascara_dr_fechas(fechas)
     bars = _barras()
-    cat, R, NUL = _universo(bars, cal)
-    TIM = R - NUL
+    cat, R, TIM = _universo(bars, cal)
     print(f"universo: {len(cat)} estrategias, {time.time() - t0:.0f}s", flush=True)
 
     sel_meses = {f"Top{k}": {"total": [], "timing": [], "exposicion": []} for k in KS}

@@ -66,6 +66,8 @@ Recordatorios:
 > - **Cripto y tendencia no-equity:** sin evidencia.
 > - **Cierre 28-nov:** errores K58–K64 con sus guardas (`LEER_ANTES_DE_CADA_CORRIDA.md` v5 §8), prácticas ATJ-28–31 y plan siguiente en
 >   `docs/research/PLAN_ESPIRAL_20261127.md` (handoff §15).
+> - **Cómo seguir (28-nov):** `docs/research/DECISIONES_COMO_SEGUIR_20261128.md`. El motor del meta-simulador da ≈ 0,3 de timing + 0,4 de exposición,
+>   sin significancia (M5); falta N independiente. Carril 2 es la única pata confirmada.
 
 ### Estado al 2026-11-20
 

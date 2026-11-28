@@ -36,3 +36,8 @@ fulminar ventajas».
 
 Aporte al referente: recupera como NO_CONCLUYENTES dos líneas que había dado por muertas (el timing del motor y la rotación GD30/AL30) y
 deja como práctica no dictar veredictos fuertes sin intervalo ni costo representativo.
+
+## Actualización (M5 v3, 100 desplazamientos)
+Con 100 desplazamientos, la Top-10 da timing 0,29 (t 0,95) y exposición 0,38 (t 1,22); las no validadas, timing 0,21. La ventaja del
+motor es ≈ mitad timing y mitad exposición, y ninguna parte se distingue de cero. Los números de la fila 1 de la tabla (v1, 20
+desplazamientos) quedan reemplazados por estos.

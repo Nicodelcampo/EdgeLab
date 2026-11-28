@@ -100,3 +100,5 @@ camino (M6–M8) para que el meta-simulador responda lo que pide el prompt con l
   - el timing del motor es NO_CONCLUYENTE (IC hasta 0,80), no «exposición»;
   - el sesgo comprado del prior es conocimiento ex ante, no retrospectivo;
   - la salvedad de vender en corto en spot antes de 2019 no descuenta la confirmación de OFI/CM4: pide la pata compradora sola.
+
+- **M5 v3 (100 desplazamientos):** Top-10 timing 0,29 (t 0,95), exposición 0,38 (t 1,22). Reemplaza los números de §1 punto 1. Decisiones: `docs/research/DECISIONES_COMO_SEGUIR_20261128.md`.

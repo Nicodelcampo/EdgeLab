@@ -14,5 +14,11 @@ Convertir la incertidumbre temporal y muestral de EdgeLab en una variable medida
 | **M2 — Máquina del Tiempo: 4 Ejes de `N` y Protocolos** | `edgelab/metasimu/maquina_tiempo.py`, `tools/metasimu_m2_n_y_protocolos.py`, `M2_LEYES_N_Y_PROTOCOLOS.md`, `M2_RESULTADOS.json`, `m2_leyes_n_y_protocolos.png` | Completado |
 | **M3 — Predictores, Half-Life, Regeneración y Régimen** | `tools/metasimu_m3_predictores_y_decaimiento.py`, `M3_PREDICTORES_DECAIMIENTO_REGIMEN.md`, `M3_RESULTADOS.json`, `m3_predictores_decaimiento.png` | Completado |
 | **M4 — Calibración Actual + `FACTORES` + Cierre** | `tools/metasimu_m4_benchmark_actual.py`, `RESULTADO.md`, `m4_benchmark_edgelab_actual.png`, `FACTORES.jsonl`, `CONTEXTO_VIVO`, `INDEX`, `pytest` global | Completado |
+| **M5 — Timing contra exposición** (auditoría Claude) | `edgelab/metasimu/nulo_timing.py` (nulo de desplazamiento circular, también multi-activo), `tools/metasimu_m5_beta_timing.py`, `docs/research/metasimu_beta_timing_20261128/` | Completado en CME D1+H1; falta `--completo` |
+| **M6 — M2/M3 con timing como medida principal** | Curvas de K, activos, ventana y cadencia con timing, error estándar por origen y regla pre-registrada para K* | Planeado |
+| **M7 — Más series independientes** | Tasas, FX, materias primas y cripto en el mismo marco | Planeado |
+| **M8 — Generador fechado y prior simétrico por defecto** | `edgelab/metasimu/fechas_publicacion.py` ya existe; falta usarlo en M2/M3 | Planeado |
 
 Aporte al referente: fija la arquitectura modular ciegamente causal del simulador histórico de EdgeLab con guardado y push por etapas.
+
+Decisiones y criterios para seguir: `docs/research/DECISIONES_COMO_SEGUIR_20261128.md`.

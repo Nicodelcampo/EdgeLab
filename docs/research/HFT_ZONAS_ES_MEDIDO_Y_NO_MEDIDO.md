@@ -1636,8 +1636,8 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 
 ## 2026-11-28 — METASIMU_BETA_TIMING (M5, auditoría del meta-simulador)
 - **MEDIDO:** CME D1+H1 (241 estrategias del catálogo, 7 orígenes, 126 meses DESC+REP):
-  - Top-10 timing 0,19 (t 0,63) y exposición 0,52 (t 1,67);
-  - no validadas promediadas: timing 0,07;
+  - Top-10 timing 0,29 (t 0,95) y exposición 0,38 (t 1,22) en la v3, con 100 desplazamientos (la v1 decía 0,19 y 0,52);
+  - no validadas promediadas: timing 0,21;
   - el prior es sesgo comprado.
 
   Fuente: `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`.
