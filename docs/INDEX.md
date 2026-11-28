@@ -31,7 +31,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1687 |
+| `docs/research` | 1692 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
@@ -40,6 +40,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
 | PLAN | 14 | `PLAN_ESPIRAL_20261127.md` | 2026-11-27 | PLAN — propuesta para que Nico elija. No se corrió nada nuevo; cada punto necesi |
 | HANDOFF | 23 | `HANDOFF_ANTIGRAVITY_2026-11-27.md` | 2026-11-27 | VIGENTE — índice del trabajo de Antigravity del 2026-11-27; la revisión de Claud |
 | ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
@@ -99,7 +100,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | REGIMEN | 2 | `REGIMEN_ETAPA0_RESULTADOS_20261006.md` | 2026-10-06 | - |
 | PENDIENTE | 1 | `PENDIENTE_AVCL_SIM_NQ5T_20261006.md` | 2026-10-06 | OBSERVACIÓN VISUAL, no evidencia. Registrada para no perderla; requiere prueba f |
 | IDEA | 11 | `IDEA_LUXIMB_TENDENCIA_DESANDADA_20261006.md` | 2026-10-06 | PENDIENTE, no ejecutada. Pertenece a la familia LUX-IMB (H-COND-1_LUX-IMB_PROTOC |
-| HFTV4 | 2 | `HFTV4_RETORNO_RESULTADOS_20261006.md` | 2026-10-06 | - |
 
 ## Superados (9)
 

@@ -37,7 +37,8 @@ Base: `confianza_sin_forward_20261127/` (con la auditoría de Antigravity), `trz
 ## Qué no hacer
 - **No** repesar Carril 2 por regla con lo visto afuera (TOM/TT arriba, IBS/VBB abajo): sería elegir con datos ya mirados.
 - **No** sacar BAB de la canasta cripto por el resultado de 2020: se decide en un pre-registro nuevo, para forward.
-- **No** buscar variantes de T y R en Europa: el resultado bruto ≈ 0 cierra esa vía (`NO_REPETIR`).
+- **No** buscar variantes de T y R en Europa: el bruto es débil antes de 2020 (t ≈ +1 con costo proporcional) y ≈ 0 desde 2020; no
+  justifica variantes (`NO_REPETIR`). Corrección del 28-nov: decía «bruto ≈ 0» para todo el período.
 - **No** operar Carril 2 afuera: desde 2009 no le gana a su control.
 
 ## Orden propuesto

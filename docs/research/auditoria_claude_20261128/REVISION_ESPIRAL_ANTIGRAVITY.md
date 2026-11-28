@@ -104,3 +104,16 @@ Re-medición (mismas funciones y pares de Antigravity; entrada y salida en meses
 
 Aporte al referente: separa lo que sí acerca a una ventaja (la deriva previa a la Fed, robusta después de publicarse) de lo que eran
 lecturas del holdout, beta pasiva o selección después de mirar, antes de que entren a una cartera.
+
+## Corrección de Claude (2026-11-28, después de PRE_FOMC_LIMPIO de Antigravity)
+**La §4 estaba equivocada.** Rehecha con el calendario programado limpio y la salida 5 minutos antes del comunicado real
+(`pre_fomc_limpio_20261127/RESULTADO.md`), la deriva previa a la Fed da:
+
+| Período | Sharpe | t |
+|---|---|---|
+| Neto, 2008–2026 | 0,39 | 1,45 |
+| Desde 2015-03 | 0,23 | 0,68 |
+| Sin los 5 mejores eventos | — | 0,21 |
+
+La robustez después de la publicación que reporté (t 2,32) venía de la serie con el calendario y la salida defectuosos. No es una
+candidata fuerte, y Antigravity hizo bien en no gastar la apertura del holdout: con 41 eventos, la potencia es 0,12.

@@ -29,3 +29,19 @@ más conviene buscar errores. Rama `claude/vibrant-clarke-s9z6e2`, desde `c168a7
 ## Siguiente paso propuesto, pendiente de Nico
 Pre-FOMC: corregir el calendario (sólo reuniones programadas, salida 5 minutos antes del comunicado real) y pre-registrar la lectura de
 su HOLDOUT A5 con plan de potencia.
+
+## Para la V2 del meta-simulador (agregado 2026-11-28, mientras Antigravity construye el universo V2 de 56 series)
+Lo que conviene que la V2 incluya, según M5 (`metasimu_beta_timing_20261128/RESULTADO.md`) y `DECISIONES_COMO_SEGUIR_20261128.md`:
+1. **Las tres columnas por cartera:** total, timing y exposición, con el nulo de desplazamiento circular
+   (`edgelab/metasimu/nulo_timing.py`, también multi-activo con `descomponer_pesos`).
+   - **Usar 100 desplazamientos, no 20:** con 20, la partición se movió hasta 0,1 de Sharpe según el sorteo.
+   - El «Alpha con descuento de comprar y mantener» es útil, pero descuenta una beta estática. El desplazamiento circular conserva la
+     exposición propia de cada regla (incluido el sesgo de una regla de tendencia). Conviene publicar las dos.
+2. **El prior simétrico (499 compradas / 499 vendidas) está bien:** resuelve que el prior viejo fuera exposición.
+3. **El generador fechado** (`edgelab/metasimu/fechas_publicacion.py`), como opción por defecto: en M5 dio el mejor timing (0,38).
+4. **Error estándar por origen** en toda comparación (K, protocolo, ventana, cadencia) y una regla pre-registrada para elegir K* (no el
+   máximo).
+5. **Criterio para decidir** (ya escrito en DECISIONES):
+   - timing de la Top-10 con t ≥ 1,645 en el universo V2 → el motor tiene ventaja y conviene escalar;
+   - t < 1 → la ventaja es exposición, y el esfuerzo va a fuentes concretas.
+6. **Antes de los números por cuenta:** calibrar los simuladores de la cartera operativa (K28; hoy la CI está en rojo por eso).

@@ -1633,3 +1633,15 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   Fuente: `docs/research/biblioteca_ideas_20261028/OPERACIONES_AMIGO_AL29_AL30_MATRIZ_20261127.md`.
 - **NO MEDIDO:** la regla intradía pasiva (límite en AL29 cubierta en AL30). Falta intradía: historial del amigo, API de Primary vía Veta
   (cobertura de BYMA sin verificar) o grabación hacia adelante.
+
+## 2026-11-28 — METASIMU_BETA_TIMING (M5, auditoría del meta-simulador)
+- **MEDIDO:** CME D1+H1 (241 estrategias del catálogo, 7 orígenes, 126 meses DESC+REP):
+  - Top-10 timing 0,29 (t 0,95) y exposición 0,38 (t 1,22) en la v3, con 100 desplazamientos (la v1 decía 0,19 y 0,52);
+  - no validadas promediadas: timing 0,21;
+  - el prior es sesgo comprado.
+
+  Fuente: `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`.
+- **NO MEDIDO:**
+  - FX H1, 16 ETFs y las 12 reglas multi-activo (datos en la máquina de Antigravity; `--completo`);
+  - el nulo multi-activo;
+  - el timing en M2–M4 completos (M6 propuesto).

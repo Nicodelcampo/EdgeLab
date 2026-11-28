@@ -36,6 +36,7 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 4 | `funnel` | Funnel exploratorio CPU (linea main) | experimental | Screening exploratorio de CPU con separacion de etapas D0/D1; paridad GPU pendiente. Traído de main el 2026-10-14 (PR #63-#106, linea AVZVOL). Desde 2026-10-22: escalera de decision (tamiz FDR, replica LORD++, economico, potencia del holdout) y monitor secuencial con e-procesos; kernel v2. | stats | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | `tests/test_funnel.py`, `tests/test_funnel_isolation.py`, `tests/test_funnel_multiplicity.py`, `tests/test_funnel_stage_integration.py`, `tests/test_funnel_escalera.py` |
 | 4 | `gex` | GEX (exposicion gamma) | experimental | Reconstruccion diaria de niveles de gamma para condicionar regimenes. | data-custody | `docs/research/GEX_FUENTES_Y_GATES_2026-08-13.md` | **sin tests** |
 | 4 | `holdout` | Frontera unica del holdout | experimental | Fuente unica de la frontera del holdout (sesion CME del 2026-10-01, todos los activos y L2; HOLDOUT-A4) y del corte fisico de los datasets viejos. | - | `docs/incidents/AMENDMENT_HOLDOUT-A4_2026-10-22.md` | `tests/test_holdout_unico.py` |
+| 4 | `metasimu` | Meta-simulador histórico de EdgeLab | experimental | Simula EdgeLab en orígenes 2012-2024: universo multi-activo, catálogo de reglas fechado, motor causal vectorizado, máquina del tiempo (protocolos P1-P5, ejes de N) y nulo de desplazamiento circular para separar timing de exposición. | config-core | `docs/research/metasimu_edgelab_20261128/ARQUITECTURA_MODULOS.md` | `tests/research/test_metasimu.py`, `tests/research/test_metasimu_nulo_timing.py` |
 | 4 | `research` | Embudo de investigacion | core | Campanas de medicion pre-registradas: nulos, geometria de zonas, embudos por familia, costos, potencia. Produce actas; no promueve edges por si mismo. | data-custody, bridge-kernels, stats, context | `docs/research_funnel_playbook.md` | `tests/research` |
 | 4 | `stats` | Estadistica de validacion | core | Bootstrap estacionario, estimand por cluster/sesion, efecto minimo detectable y primitivos de auditoria estadistica (DSR, MCPT, PBO). | - | `docs/edge_validation_contract.md` | `tests/stats` |
 | 5 | `cartera` | Cartera viva (centro de EdgeLab) | core | Mantiene las canastas al día con el régimen todos los días: seguimiento forward con e-procesos, retiros inmediatos, régimen de mañana, afinidad por régimen, contratos por cuenta (prop firms, Axi, propio), cola de investigación con plazos y plan del día con modo seguro. | research, funnel, propfirm | `docs/CARTERA_VIVA.md` | `tests/research/test_cartera_viva.py` |
@@ -81,6 +82,7 @@ graph LR
   external_models --> data_custody
   funnel --> stats
   gex --> data_custody
+  metasimu --> config_core
   research --> data_custody
   research --> bridge_kernels
   research --> stats
@@ -125,6 +127,7 @@ graph LR
 - **funnel** — entra: tablas de eventos; sale: screens exploratorios.
 - **gex** — entra: cadenas de opciones; sale: niveles GEX diarios.
 - **holdout** — entra: docs/incidents/AMENDMENT_HOLDOUT-A4_2026-10-22.md; sale: constantes de frontera.
+- **metasimu** — entra: data/m1nt8, data/m1dk, data/macro_risk_premia; sale: universo de estrategias, métricas fuera de muestra por origen.
 - **research** — entra: release de ticks, manifiestos de campana; sale: actas MEDIDO/NO MEDIDO, landscapes target-free.
 - **stats** — entra: series de resultados; sale: IC, p-valores, MDE.
 - **cartera** — entra: fichas pre-registradas, datos del día, reglas de las cuentas; sale: PLAN.json/PLAN.md del día, alertas, cola de investigación.
