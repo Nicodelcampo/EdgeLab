@@ -1,0 +1,24 @@
+# Pre-registro — META_SIMULADOR_EDGELAB: Simulador Histórico de EdgeLab (Leyes de N, Protocolos, Decaimiento y Régimen)
+
+Estado: PREREGISTRO — EF2 meta-estudio histórico ciego al futuro sobre `META_SIMULADOR_EDGELAB`. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v5 — §0–§8 (K32, K51 conteo previo `15` pruebas = `3` generadores × `5` protocolos, K33 fricción medida para `ES/NQ/YM/RTY/GC/6E/6J` y estimada conservadora para ETFs, K58 alineación Dukascopy `-7h → America/New_York`, K60/A5 meses `HOLDOUT`, `EMBARGO` y `TERMINAL >= 2026-10-01` estrictamente sellados en `NaN`).
+Antecedentes: «meta simulador edgelab N multiactivo decaimiento protocolos» — familias parecidas: CARRIL2_A5, MACRO_RISK_PREMIA, FX_MACRO_FIX_20Y; NO_REPETIR: F-FLUJOS-INST-20Y; evidencia previa: docs/research/carril2_20261119/RESULTADO.md, docs/research/macro_cta_vrp_20261127/RESULTADO.md, docs/research/cartera_operativa_20261127/RESULTADO.md.
+Cambio respecto a falla previa: las campañas previas medían estrategias individuales o canastas fijas sin poder cuantificar empíricamente cómo escalan la robustez y el rendimiento futuro OOS (`24m`) con las 4 dimensiones de `N` (`N_strats`, `N_trades`, `N_assets`, `N_time`), ni cuánto aporta el filtro estructural ciego (`GEN_EDGELAB_PRIOR`) frente a un catálogo simétrico (`GEN_NEUTRO`) o ruido puro (`GEN_NULO`), ni cada cuánto conviene regenerar el generador. Aquí simulamos a EdgeLab en `7` orígenes históricos (`2012, 2014, 2016, 2018, 2020, 2022, 2024`) sobre `27` series reales de 20 años (`21` D1 + `6` H1 intradía), evaluando siempre sobre meses `DESC+REP` de A5 y manteniendo `HOLDOUT A5` (`63m`) y `TERMINAL` sellados en `NaN`.
+Diagnóstico de mecanismo: no aplica — meta-simulación walk-forward de `5` protocolos congelados (`P1..P5`) × `3` perfiles de generador (`GEN_NEUTRO`, `GEN_EDGELAB_PRIOR`, `GEN_NULO`), sin optimizar parámetros sobre `OOS_k` ni tocar `HOLDOUT A5`.
+Potencia previa: `7` orígenes históricos independientes/solapados de `24m` OOS (`~167` meses `DESC+REP` totales `2012–2026-09`) × `~600–800` instancias estrategia×activo (`~4.500` pares estrategia×origen), permitiendo medir tasas de retención `Sh_OOS/Sh_IS`, `P(OOS > 0)`, `FDR_OOS`, curvas de decaimiento `1..36m`, y correlación causal `Spearman IC` con error estándar agrupado por origen.
+
+## Diseño congelado (`15` pruebas primarias: `3` generadores × `5` protocolos)
+1. **Orígenes temporales (`T_k`):** `2012-01-01`, `2014-01-01`, `2016-01-01`, `2018-01-01`, `2020-01-01`, `2022-01-01`, `2024-01-01`. En cada `T_k`, toda decisión usa estrictamente barras `< T_k` (en `DESC+REP` A5) y evalúa `[T_k, T_k + 24m)` (en `DESC+REP` A5).
+2. **Perfiles del generador ciego al futuro:**
+   - `GEN_NEUTRO`: catálogo completo simétrico (Long/Short, rápido/lento, `MEAN_REV`, `TREND_BO`, `VOL_REGIME`, `CALENDAR_SESS`, `CROSS_ASSET`).
+   - `GEN_EDGELAB_PRIOR`: subconjunto estructural filtrado **únicamente** por reglas ciegas al PnL futuro (viabilidad costo/rango mediano `<= 25%`, diversidad de horizonte, sin churn 1-barra costoso).
+   - `GEN_NULO`: placebos pareados por frecuencia, horizonte y fricción exacta con dirección determinista pseudoaleatoria independiente del precio (`E[Sh_bruto] = 0`).
+3. **Protocolos evaluados:** `P1_Naive_IS`, `P2_Split_Chrono`, `P3_Interleaved_A5`, `P4_MultiAsset_Transfer`, `P5_EdgeLab_Full` (`P3 + P4 + 2x stress + top5<0.60 + greedy |corr|<0.25`).
+4. **4 ejes de `N`:** `N_strats` (`K=1..100` y promedio de estrategias no validadas individualmente `0.8<=t_IS<2.0`), `N_trades` (`D1` baja frecuencia vs `H1` alta frecuencia `1x/2x`), `N_assets` (`1..20+`), `N_time` (`2a..Expanding`).
+
+## Justificación económica
+1. Cuando la incertidumbre sobre cada estrategia individual es alta (muestras finitas, no estacionariedad de regímenes), promediar `K` fuentes con baja correlación reduce la varianza epistémica del error de estimación (`1/sqrt(K_eff)`), siempre que el generador tenga esperanza bruta positiva mayor que la fricción y no seleccione falsos positivos puros (`GEN_NULO`).
+2. Contrastar `GEN_EDGELAB_PRIOR` vs `GEN_NEUTRO` vs `GEN_NULO` a través de `14` años reales (`2012–2026-09`) permite separar empíricamente qué parte de la estabilidad futura proviene del volumen de `N` (entradas, activos, estrategias, años), qué parte proviene del filtro de diseño (`P5`), y con qué velocidad decae un edge (`half-life`) si no se regenera el motor.
+
+## Cómo podría refutarse
+- Si `GEN_EDGELAB_PRIOR` no supera a `GEN_NEUTRO`, o si el conjunto filtrado por `P5` no supera a `GEN_NULO` neto de fricciones `1x/2x` en el OOS de los `7` orígenes; si aumentar `N_strats` en alta frecuencia `H1` destruye el OOS neto por fricciones acumuladas en vez de diluir el riesgo; o si ningún predictor causal (`< T_k`) muestra correlación significativa con `Sh_OOS`.
