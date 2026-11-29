@@ -82,9 +82,9 @@ herramienta. Así se unifica y se actualiza todo en el mismo marco.
 
 | Vía (lugar de ejecución) | Sharpe esperado | P(>0) | Cuantil 20 % | Rango en las 4 sensibilidades | Retorno esperado al 10 % de vol |
 |---|---|---|---|---|---|
-| **E. Capital propio: swing más cripto** | **0,96** | **0,98** | **0,57** | 0,87–0,96 (q20 0,47–0,57) | **≈ 10 %/año** |
-| A. Swing personal (Carril 2, Macro, MVC1, Pre-FOMC, motor) | 0,73 | 0,97 | 0,41 | 0,62–0,73 | ≈ 7 %/año |
-| A0. Swing personal sin el motor | 0,65 | 0,97 | 0,36 | 0,49–0,70 | ≈ 6,5 %/año |
+| **E. Capital propio: swing más cripto** | **0,92** | **0,98** | **0,54** | ver §9 | **≈ 9 %/año** |
+| A. Swing personal (Carril 2, Macro, Pre-FOMC, motor) | 0,68 | 0,96 | 0,37 | ver §9 | ≈ 7 %/año |
+| A0. Swing personal sin el motor | 0,59 | 0,96 | 0,31 | ver §9 | ≈ 6 %/año |
 | B. Perpetuos cripto (CM4 + OFI) | 0,61 | 0,95 | 0,30 | 0,51–0,61 | ≈ 6 %/año |
 | D. FTMO swing (Carril 2 + Pre-FOMC) | 0,50 | 0,97 | 0,27 | 0,45–0,56 | ≈ 5 %/año |
 | C. Prop intradía (NQ T+R + RQ5) | 0,48 | 0,76 | −0,08 | 0,26–0,48 | Kelly 0: es una opción, no capital |
@@ -208,3 +208,41 @@ confianza (Sharpe ≈ 0,9, P(>0) 0,98). También deja el orden de las próximas 
     TT, IBS) aplicadas a otros activos. Sin ellas, en DESC+REP: total 0,55 y timing 0,31.
   - La correlación mensual baja no implica independencia de mecanismo. Por eso la apertura publica el motor sin esas reglas y el residuo
     contra Carril 2.
+
+## 9. Actualización 2026-11-29 (tarde): apertura del motor, K66 y carteras para aplicar ya
+- **Motor V2:** confirmado en su HOLDOUT A5 (Sharpe 0,84, t 1,73, en exceso de caja; `metasimu_v2_holdout_20261129/RESULTADO.md`).
+  - Regenerado cada 12 meses rinde ≈ 0,6 desde cualquier año; congelado decae en ≈ 9 años.
+  - En el libro: posterior 0,34 (P(>0) 0,86).
+- **K66:** las mediciones en ETF sin restar la tasa estaban infladas. Macro RP, MVC1 y FXF3 llevan una quita declarada de 0,2 hasta
+  remedirlas.
+- **Vías con el libro v3:**
+  - E (capital propio con cripto): **0,92** (P(>0) 0,98, q20 0,54);
+  - A (swing sin cripto): 0,68;
+  - A0 (sin motor): 0,59.
+
+### Carteras para aplicar ya
+Operar con dinero real lo decide Nico.
+
+| Cuenta | Qué va | Riesgo (fracción del presupuesto de vol) | Tamaño | Sharpe esperado (P>0) |
+|---|---|---|---|---|
+| **Propia, con cripto** (vía E) | Carril 2 sellado · CM4 + OFI · Macro RP · motor V2 · Pre-FOMC | 0,27 · 0,36 · 0,12 · 0,10 · 0,10 (resto MVC1/FXF3) | 10 % de vol anual; empezar a la mitad (5 %) los primeros 6 meses | 0,92 (0,98) |
+| **Propia, sin cripto** (vía A) | Carril 2 · motor V2 · Macro RP · Pre-FOMC | 0,36 · 0,27 · 0,20 · 0,15 | Ídem | 0,68 (0,96) |
+| **FTMO swing (CFD)** | Carril 2 (+ Pre-FOMC) | 0,77 · 0,23 | Antes calibrar `simular_ftmo` (K28) | 0,50 (0,97) |
+| **Prop intradía (Lucid 150K)** | NQ T+R | 1–2 micros por estrategia | Opción convexa; la decide el forward | 0,48 (0,76) |
+| **Binance perpetuos** | CM4 + OFI | 0,56 · 0,44 | Mínimo ≈ USD 2.500–3.500 | 0,61 (0,95) |
+
+**Cómo ejecutar cada pata:**
+- **Carril 2:** micros CME con 150K o más; si no, ETF o CFD (`cartera_operativa_20261127`).
+- **Motor V2:** la cartera del origen 2026 (§3 de su RESULTADO) en futuros, que dan el exceso de caja automáticamente.
+  - Tasas cortas: ZT o micro 2 años.
+  - Fin de mes en bonos: ZT/ZF.
+  - Yen: MJY o 6J.
+  - Tecnología: MNQ.
+  - Se regenera el 2027-01-01.
+- **Macro RP:** ETF.
+- **Pre-FOMC:** ES/MES el día del comunicado.
+
+**Frenos (de `cartera_operativa`):** reducir a la mitad con −10 % de caída y pausar con −15 %. Seguir cada pata en papel con su e-proceso.
+
+**Antes de operar la pata del motor:** verificar SHY con una serie de retorno total independiente (§4 de su RESULTADO) y decidir si la
+regeneración de 2027 usa datos del TERMINAL.

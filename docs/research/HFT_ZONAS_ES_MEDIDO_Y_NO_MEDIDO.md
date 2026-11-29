@@ -1689,3 +1689,20 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - el HOLDOUT A5 del motor (51 meses; pre-registrado y bloqueado por K27);
   - el control nulo del motor en el holdout.
+
+## 2026-11-29 (tarde) — Apertura del HOLDOUT A5 del motor V2, «diseñar en el pasado» y K66
+- **MEDIDO (exceso de caja, regla congelada):**
+  - holdout de 51 meses: Sharpe 0,84 (t 1,73), CONFIRMA por poco;
+  - timing: 1,17;
+  - sin reglas de Carril 2: 0,57;
+  - residuo contra Carril 2: 0,98;
+  - congelado: decae en ≈ 9 años;
+  - regenerado cada 12 meses: ≈ 0,6 desde cualquier origen;
+  - diseños de al menos un año: 0,35, NO_CONCLUYENTE.
+
+  Error K66 encontrado (apalancamiento sin financiación). Fuentes: `metasimu_v2_holdout_20261129/RESULTADO.md` y `RESULTADO_EXCESO.json`.
+- **NO MEDIDO:**
+  - Macro RP, MVC1 y FXF3 en exceso de caja;
+  - SHY con una serie de retorno total independiente;
+  - el forward de la cartera vigente del motor;
+  - el control nulo del motor en el holdout.

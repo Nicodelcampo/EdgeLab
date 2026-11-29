@@ -73,6 +73,9 @@ Recordatorios:
 > - **29-nov, vías de rentabilidad (unifica el mes):** `docs/research/vias_rentabilidad_20261129/VIAS.md` (libro de evidencia y
 >   `tools/vias_rentabilidad.py`). Mayor rentabilidad con confianza: Carril 2 + primas no-equity + cripto de flujo en capital propio (Sharpe ≈ 0,9,
 >   P(>0) 0,98); NQ T+R es una opción prop que decide el forward.
+> - **29-nov (tarde), motor V2 abierto (K27 levantado por Nico):** confirma en su HOLDOUT A5 en exceso de caja (Sharpe 0,84, t 1,73);
+>   regenerar cada año sostiene ≈ 0,6 y congelar decae. Error **K66**: apalancar ETF sin restar la tasa inflaba un tercio
+>   (`metasimu_v2_holdout_20261129/RESULTADO.md`). Carteras para aplicar ya: `vias_rentabilidad_20261129/VIAS.md` §9.
 
 ### Estado al 2026-11-20
 

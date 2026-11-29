@@ -180,6 +180,7 @@ Detalle de cada uno: `ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md` (K58–K64).
 | `registro_global.py` sin argumentos consolidaba (K63) | se reescribió el registro global sin querer | código | ayuda sin argumentos; `consolidar` explícito; `tests/test_guardas_20261127.py` |
 | Ventana móvil que cruza meses sellados (K64) | medias y desenlaces de BONOS-RATIOS tocaban meses HOLDOUT/EMBARGO | código (patrón) | máscara `limpio` de `tools/bonos_ratios.py::_serie` |
 | Veredicto fuerte sin IC ni costo representativo (K65) | «edge = exposición» con IC hasta 0,80; GD30/AL30 EN_CONTRA con costo ×2,5 | guía | IC y MDE en todo nulo; sensibilidad de costo antes del veredicto |
+| Apalancamiento sin financiación (K66) | motor V2 con SHY a lev 2,5: un tercio del Sharpe era la tasa de la caja | guía | medir ETF y contado en exceso de caja (`r − exposición × tasa`) |
 | `ESTADO_VIVO.md` sin regenerar tras tocar FACTORES | CI en rojo (5 tests) | código (CI) | `tools/contexto_vivo.py --write` en el mismo commit |
 
 **Lo que salió bien y se reutiliza** (prácticas ATJ-28 a ATJ-31 de `docs/research_funnel_playbook.md`):

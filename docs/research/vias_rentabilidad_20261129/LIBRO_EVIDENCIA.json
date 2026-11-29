@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "fecha": "2026-11-29",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
@@ -50,7 +50,7 @@
    "prior": {
     "mu0": 0.3,
     "tau": 0.3,
-    "por_que": "primas de riesgo documentadas décadas antes; Sharpe largo plazo 0,3-0,4"
+    "por_que": "primas de riesgo documentadas décadas antes; Sharpe largo plazo 0,3-0,4; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
    },
    "evidencias": [
     {
@@ -60,9 +60,9 @@
      "meses": 186
     },
     {
-     "fuente": "HOLDOUT A5 63 m (holdout_a5_nocme_20261127)",
+     "fuente": "HOLDOUT A5 63 m (holdout_a5_nocme_20261127) − 0,2 (K66: retorno total de ETF sin restar la tasa; quita declarada ≈ tasa media / vol, pendiente de remedir)",
      "tipo": "holdout",
-     "sharpe": 0.38,
+     "sharpe": 0.18,
      "meses": 63,
      "h": 0.0
     }
@@ -82,7 +82,7 @@
    "prior": {
     "mu0": 0.2,
     "tau": 0.3,
-    "por_que": "prima de tendencia publicada (Moskowitz-Ooi-Pedersen 2012), débil en los 2010"
+    "por_que": "prima de tendencia publicada (Moskowitz-Ooi-Pedersen 2012), débil en los 2010; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
    },
    "evidencias": [
     {
@@ -92,9 +92,9 @@
      "meses": 186
     },
     {
-     "fuente": "TSMOM 14 ETF, hipótesis única pre-registrada, DESC (tendencia_no_equity_20261127)",
+     "fuente": "TSMOM 14 ETF, hipótesis única pre-registrada, DESC (tendencia_no_equity_20261127) − 0,2 (K66: retorno total de ETF sin restar la tasa; quita declarada ≈ tasa media / vol, pendiente de remedir)",
      "tipo": "otra_construccion",
-     "sharpe": 0.29,
+     "sharpe": 0.09,
      "meses": 134,
      "h": 0.2
     }
@@ -114,7 +114,7 @@
    "prior": {
     "mu0": 0.0,
     "tau": 0.3,
-    "por_que": "mecanismo plausible pero sin prima conocida"
+    "por_que": "mecanismo plausible pero sin prima conocida; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
    },
    "evidencias": [
     {
@@ -274,7 +274,7 @@
   },
   {
    "id": "MOTOR_V2",
-   "mecanismo": "generador fechado + Top-10 por t (P1) sobre 56 series, regenera cada 12 m",
+   "mecanismo": "generador fechado + P1 Top-10 por t (retorno total) sobre 56 series, regenerar cada 12 m; retornos en exceso de caja (K66)",
    "lugar": "swing personal",
    "prior": {
     "mu0": 0.0,
@@ -283,21 +283,22 @@
    },
    "evidencias": [
     {
-     "fuente": "16 orígenes anuales fuera de muestra, total 144 m (metasimu_v2_20261128); EF2, 18 pruebas, diseño parcialmente post hoc",
-     "tipo": "walk_forward",
-     "sharpe": 0.85,
-     "meses": 144,
-     "h": 0.35
+     "fuente": "16 orígenes DESC+REP en exceso de caja (RESULTADO_EXCESO.json; el 0,85 publicado era retorno total sin financiación, K66)",
+     "tipo": "seleccion",
+     "sharpe": 0.558,
+     "meses": 144
+    },
+    {
+     "fuente": "HOLDOUT A5 51 m, apertura única autorizada por Nico, regla congelada, exceso de caja (metasimu_v2_holdout_20261129/RESULTADO_EXCESO.json)",
+     "tipo": "holdout",
+     "sharpe": 0.837,
+     "meses": 51,
+     "h": 0.0
     }
    ],
    "pendientes": [
     {
-     "prueba": "HOLDOUT A5 de la familia (sellado)",
-     "meses": 63,
-     "cuando": "pre-registrar con plan de potencia"
-    },
-    {
-     "prueba": "forward en papel",
+     "prueba": "forward en papel de la cartera vigente",
      "meses": 12,
      "cuando": "desde ya"
     }

@@ -9,9 +9,9 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 | CARRIL2 | N(0,20; 0,50) | 2 | 0,77 | **0,47** | 0,24 | 0,98 | 0,77 | 0,27 | 0 |
 | CM4 | N(0,00; 0,50) | 1 | 0,36 | **0,54** | 0,40 | 0,91 | 0,73 | 0,21 | 36 |
 | OFI | N(0,00; 0,50) | 2 | 0,49 | **0,49** | 0,36 | 0,91 | 0,70 | 0,19 | 42 |
-| MOTOR_V2 | N(0,00; 0,40) | 1 | 0,44 | **0,37** | 0,30 | 0,89 | 0,59 | 0,12 | 103 |
-| MACRO_RP | N(0,30; 0,30) | 1 | 0,32 | **0,33** | 0,25 | 0,91 | 0,54 | 0,12 | 111 |
-| MVC1 | N(0,20; 0,30) | 1 | 0,41 | **0,24** | 0,23 | 0,85 | 0,39 | 0,04 | 356 |
+| MOTOR_V2 | N(0,00; 0,40) | 1 | 0,40 | **0,34** | 0,31 | 0,86 | 0,55 | 0,08 | 158 |
+| MACRO_RP | N(0,30; 0,30) | 1 | 0,32 | **0,26** | 0,25 | 0,85 | 0,44 | 0,05 | 281 |
+| MVC1 | N(0,20; 0,30) | 1 | 0,41 | **0,15** | 0,23 | 0,75 | 0,26 | -0,04 | — |
 | NQ_TR | 0,35·N(1,20; 0,40) + 0,65·N(0,00; 0,15) | 0 | 0,00 | **0,42** | 0,63 | 0,67 | 0,36 | -0,08 | — (42) |
 | PRE_FOMC | N(0,00; 0,40) | 1 | 0,55 | **0,13** | 0,27 | 0,68 | 0,26 | -0,10 | — |
 | RQ5 | N(0,00; 0,40) | 1 | 0,45 | **0,15** | 0,30 | 0,69 | 0,30 | -0,10 | — |
@@ -24,9 +24,9 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 
 | Vía | Pesos de riesgo | **Sharpe esperado** | Desvío | P(>0) | Cuantil 20 % | ½ Kelly sobre q20 | Vol objetivo (tope del libro) | Retorno esperado a esa vol |
 |---|---|---|---|---|---|---|---|---|
-| E_TODO_CAPITAL_PROPIO | CARRIL2 0,25, MACRO_RP 0,14, MVC1 0,07, FXF3 0,01, PRE_FOMC 0,10, MOTOR_V2 0,09, OFI 0,16, CM4 0,18 | **0,96** | 0,46 | 0,98 | 0,57 | 28,6 % | 10,0 % | 9,6 %/año |
-| A_SWING_PERSONAL | CARRIL2 0,33, MACRO_RP 0,22, MVC1 0,03, FXF3 0,02, PRE_FOMC 0,15, MOTOR_V2 0,25 | **0,73** | 0,38 | 0,97 | 0,41 | 20,7 % | 10,0 % | 7,3 %/año |
-| A0_SWING_SOLO_CONFIRMADO | CARRIL2 0,36, MACRO_RP 0,26, MVC1 0,18, FXF3 0,03, PRE_FOMC 0,17 | **0,65** | 0,34 | 0,97 | 0,36 | 18,0 % | 10,0 % | 6,5 %/año |
+| E_TODO_CAPITAL_PROPIO | CARRIL2 0,27, MACRO_RP 0,12, MVC1 0,04, FXF3 0,01, PRE_FOMC 0,10, MOTOR_V2 0,10, OFI 0,18, CM4 0,18 | **0,92** | 0,45 | 0,98 | 0,54 | 26,9 % | 10,0 % | 9,2 %/año |
+| A_SWING_PERSONAL | CARRIL2 0,36, MACRO_RP 0,20, FXF3 0,02, PRE_FOMC 0,15, MOTOR_V2 0,27 | **0,68** | 0,38 | 0,96 | 0,37 | 18,3 % | 10,0 % | 6,8 %/año |
+| A0_SWING_SOLO_CONFIRMADO | CARRIL2 0,41, MACRO_RP 0,24, MVC1 0,14, FXF3 0,03, PRE_FOMC 0,18 | **0,59** | 0,34 | 0,96 | 0,31 | 15,4 % | 10,0 % | 5,9 %/año |
 | B_CRIPTO_PERPETUOS | OFI 0,44, CM4 0,56 | **0,61** | 0,36 | 0,95 | 0,30 | 15,2 % | 10,0 % | 6,1 %/año |
 | D_FTMO_SWING | CARRIL2 0,77, PRE_FOMC 0,23 | **0,50** | 0,26 | 0,97 | 0,27 | 13,7 % | 10,0 % | 5,0 %/año |
 | F_BONOS_AR | ninguna con media > 0 | **0,00** | 0,00 | 0,50 | 0,00 | 0,0 % | 0,0 % | 0,0 %/año |
@@ -36,16 +36,15 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 
 | Candidata | Prueba | Meses | Cuándo | P(confirmar) | Desvío antes → después | Reducción |
 |---|---|---|---|---|---|---|
-| MOTOR_V2 | HOLDOUT A5 de la familia (sellado) | 63 | pre-registrar con plan de potencia | 0,26 | 0,30 → 0,25 | 18 % |
 | CM4 | HOLDOUT A5 sellado | 18 | apertura con plan de potencia (K27) | 0,19 | 0,40 → 0,36 | 10 % |
-| MVC1 | HOLDOUT A5 sellado | 63 | apertura con plan de potencia (K27) | 0,16 | 0,23 → 0,20 | 12 % |
 | CM4 | forward en perpetuos | 12 | desde ya | 0,15 | 0,40 → 0,37 | 7 % |
 | NQ_TR | forward e-proceso desde 2026-11-14 | 12 | corriendo; necesita subida semanal de M1 | 0,15 | 0,63 → 0,53 | 15 % |
 | OFI | forward en perpetuos | 12 | desde ya | 0,14 | 0,36 → 0,34 | 6 % |
 | CARRIL2 | forward en papel o micro | 12 | desde ya | 0,13 | 0,24 → 0,23 | 3 % |
+| MVC1 | HOLDOUT A5 sellado | 63 | apertura con plan de potencia (K27) | 0,13 | 0,23 → 0,20 | 12 % |
 | PRE_FOMC | HOLDOUT A5 (41 eventos) | 63 | en pausa: potencia 0,12 | 0,13 | 0,27 → 0,23 | 15 % |
-| MOTOR_V2 | forward en papel | 12 | desde ya | 0,11 | 0,30 → 0,29 | 4 % |
-| MACRO_RP | forward | 12 | desde ya | 0,10 | 0,25 → 0,24 | 3 % |
+| MOTOR_V2 | forward en papel de la cartera vigente | 12 | desde ya | 0,11 | 0,31 → 0,29 | 4 % |
+| MACRO_RP | forward | 12 | desde ya | 0,09 | 0,25 → 0,24 | 3 % |
 | FXF3 | HOLDOUT A5 sellado | 63 | apertura con plan de potencia (K27) | 0,09 | 0,30 → 0,25 | 18 % |
 | CRIPTO_V3 | forward | 12 | desde ya | 0,08 | 0,43 → 0,39 | 8 % |
 | SOM_FRANKLIN | forward | 12 | corriendo | 0,08 | 0,30 → 0,29 | 4 % |
@@ -59,12 +58,12 @@ Variantes: prior escéptico (mu0 = 0 en todas; NQ_TR con p(real) 0,15); heteroge
 
 | Vía | base | prior_escéptico | heterogeneidad_x2 | errores_correlacionados_0,6 | motor_corr_0,8 |
 |---|---|---|---|---|---|
-| A_SWING_PERSONAL | 0,73 (P 0,97; q20 0,41) | 0,62 (P 0,96; q20 0,32) | 0,71 (P 0,96; q20 0,37) | 0,73 (P 0,94; q20 0,34) | 0,64 (P 0,97; q20 0,35) |
-| A0_SWING_SOLO_CONFIRMADO | 0,65 (P 0,97; q20 0,36) | 0,49 (P 0,93; q20 0,22) | 0,70 (P 0,97; q20 0,38) | 0,65 (P 0,94; q20 0,30) | 0,65 (P 0,97; q20 0,36) |
+| A_SWING_PERSONAL | 0,68 (P 0,96; q20 0,37) | 0,59 (P 0,95; q20 0,29) | 0,73 (P 0,96; q20 0,39) | 0,68 (P 0,93; q20 0,30) | 0,58 (P 0,96; q20 0,30) |
+| A0_SWING_SOLO_CONFIRMADO | 0,59 (P 0,96; q20 0,31) | 0,46 (P 0,94; q20 0,21) | 0,65 (P 0,96; q20 0,34) | 0,59 (P 0,93; q20 0,25) | 0,59 (P 0,96; q20 0,31) |
 | B_CRIPTO_PERPETUOS | 0,61 (P 0,95; q20 0,30) | 0,61 (P 0,95; q20 0,30) | 0,51 (P 0,91; q20 0,19) | 0,61 (P 0,94; q20 0,27) | 0,61 (P 0,95; q20 0,30) |
 | C_PROP_INTRADIA | 0,48 (P 0,76; q20 -0,08) | 0,26 (P 0,70; q20 -0,17) | 0,47 (P 0,76; q20 -0,09) | 0,48 (P 0,75; q20 -0,12) | 0,48 (P 0,76; q20 -0,08) |
 | D_FTMO_SWING | 0,50 (P 0,97; q20 0,27) | 0,45 (P 0,95; q20 0,23) | 0,56 (P 0,97; q20 0,30) | 0,50 (P 0,96; q20 0,26) | 0,50 (P 0,97; q20 0,27) |
-| E_TODO_CAPITAL_PROPIO | 0,96 (P 0,98; q20 0,57) | 0,87 (P 0,98; q20 0,50) | 0,92 (P 0,97; q20 0,51) | 0,96 (P 0,95; q20 0,47) | 0,92 (P 0,98; q20 0,54) |
+| E_TODO_CAPITAL_PROPIO | 0,92 (P 0,98; q20 0,54) | 0,85 (P 0,98; q20 0,49) | 0,90 (P 0,97; q20 0,50) | 0,92 (P 0,95; q20 0,44) | 0,88 (P 0,98; q20 0,51) |
 | F_BONOS_AR | 0,00 (P 0,50; q20 0,00) | 0,00 (P 0,50; q20 0,00) | 0,00 (P 0,50; q20 0,00) | 0,00 (P 0,50; q20 0,00) | 0,00 (P 0,50; q20 0,00) |
 
 | Candidata (media) | base | prior_escéptico | heterogeneidad_x2 | errores_correlacionados_0,6 | motor_corr_0,8 |
@@ -72,9 +71,9 @@ Variantes: prior escéptico (mu0 = 0 en todas; NQ_TR con p(real) 0,15); heteroge
 | CARRIL2 | 0,47 | 0,43 | 0,55 | 0,47 | 0,47 |
 | CM4 | 0,54 | 0,54 | 0,43 | 0,54 | 0,54 |
 | OFI | 0,49 | 0,49 | 0,44 | 0,49 | 0,49 |
-| MOTOR_V2 | 0,37 | 0,37 | 0,19 | 0,37 | 0,37 |
-| MACRO_RP | 0,33 | 0,12 | 0,32 | 0,33 | 0,33 |
-| MVC1 | 0,24 | 0,12 | 0,22 | 0,24 | 0,24 |
+| MOTOR_V2 | 0,34 | 0,34 | 0,32 | 0,34 | 0,34 |
+| MACRO_RP | 0,26 | 0,06 | 0,26 | 0,26 | 0,26 |
+| MVC1 | 0,15 | 0,04 | 0,17 | 0,15 | 0,15 |
 | NQ_TR | 0,42 | 0,18 | 0,42 | 0,42 | 0,42 |
 | PRE_FOMC | 0,13 | 0,13 | 0,12 | 0,13 | 0,13 |
 | RQ5 | 0,15 | 0,15 | 0,14 | 0,15 | 0,15 |
