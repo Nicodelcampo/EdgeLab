@@ -11,6 +11,7 @@ Subcomandos:
               y publica la referencia de 17 orígenes y de la variante sin reglas de Carril 2 → ENSAYO_DR.json. No lee holdout.
   leer        apertura: exige autorización, manifiesto intacto y conteo; registra la apertura en HOLDOUT_VENTANAS.jsonl ANTES de
               calcular; verifica paridad del universo regenerado contra el caché en DESC+REP; lee los meses HOLDOUT → RESULTADO.json
+  exceso      adenda ADENDA_K66_FINANCIACION.md: lo mismo con retorno en exceso de caja (r1 − p_daily × rf) → RESULTADO_EXCESO.json
   diseno_pasado  adenda ADENDA_DISENO_EN_EL_PASADO.md: diseñar en cada origen con lo que se sabía y medir congelado hasta hoy
               (exige la apertura registrada y el universo abierto que guarda `leer`) → RESULTADO_DISENO_PASADO.json
 """
@@ -244,25 +245,16 @@ def _stats_diarios(d: pd.Series) -> dict:
                 desde=str(d.index.min().date()), hasta=str(d.index.max().date()))
 
 
-def diseno_pasado() -> dict:
-    if not _apertura_registrada():
-        raise SystemExit("la apertura de la familia no está registrada: correr `leer` primero (ADENDA_DISENO_EN_EL_PASADO.md)")
-    from registro_global import exigir_contada
-    exigir_contada(ADENDA)
-    if not ABIERTO.exists():
-        raise SystemExit(f"falta {ABIERTO}: lo escribe `leer`")
-    cat, z, f, dr, cal = _cache()
-    R1s, TR = z["r1"].astype(np.float64), z["tr"].astype(np.float64)
-    za = np.load(ABIERTO)
-    R1, RT = za["r1"].astype(np.float64), za["r_timing"].astype(np.float64)
+def _diseno(cat, Rsel, Rsize, TR, f, dr, cal, Rev, RTev, bloques=("DESC", "REP", "HOLDOUT")) -> dict:
+    """Diseñar en cada origen con `Rsel` (sólo filas DESC+REP), tamaño ex ante con `Rsize` (DESC+REP) y medir congelado con `Rev`/`RTev`."""
     blq = np.asarray([a5_bloque(int(x)) for x in f])
-    permitido = np.isin(blq, ("DESC", "REP", "HOLDOUT")) & (f < 20261001)
+    permitido = np.isin(blq, bloques) & (f < 20261001)
     sel_por, lev_por = {}, {}
     for y in ORIGENES:
         org = y * 10000 + 101
-        sel = seleccionar(cat, R1s, TR, f, dr, org)
+        sel = seleccionar(cat, Rsel, TR, f, dr, org)
         is_rows = np.flatnonzero((f < org) & dr)[-DIAS_VOL:]
-        p_is = np.nan_to_num(R1s[np.ix_(is_rows, sel)], nan=0.0).mean(axis=1)
+        p_is = np.nan_to_num(Rsize[np.ix_(is_rows, sel)], nan=0.0).mean(axis=1)
         sel_por[y], lev_por[y] = sel, VOL_OBJ / (float(p_is.std(ddof=1)) * math.sqrt(252))
 
     def diaria(M, y, filas):
@@ -271,12 +263,12 @@ def diseno_pasado() -> dict:
     por_origen, congeladas, antig = {}, {}, {}
     for y in ORIGENES:
         filas = permitido & (f >= y * 10000 + 101)
-        d = diaria(R1, y, filas)
-        cadena = pd.concat([diaria(R1, yy, permitido & (f // 10000 == yy)) for yy in ORIGENES if yy >= y])
+        d = diaria(Rev, y, filas)
+        cadena = pd.concat([diaria(Rev, yy, permitido & (f // 10000 == yy)) for yy in ORIGENES if yy >= y])
         dho = d[blq[filas] == "HOLDOUT"]
         por_origen[str(y)] = dict(congelado=_stats_diarios(d), regenerado_cada_12m=_stats_diarios(cadena),
                                   congelado_solo_holdout=stats(dho.groupby(dho.index.to_period("M")).sum()) if len(dho) else None,
-                                  timing_congelado=stats(diaria(RT, y, filas).pipe(lambda s: s.groupby(s.index.to_period("M")).sum())))
+                                  timing_congelado=stats(diaria(RTev, y, filas).pipe(lambda s: s.groupby(s.index.to_period("M")).sum())))
         m = d.groupby(d.index.to_period("M")).sum()
         congeladas[y] = m
         for per, v in m.items():
@@ -291,20 +283,138 @@ def diseno_pasado() -> dict:
                   veredicto="DECAE" if viejos.mean() <= 0 else ("SIGUE_RINDIENDO" if st["t"] >= 1.645 else "NO_CONCLUYENTE"))
     curva = {str(k): dict(n_meses=len(v), sh=round(float(np.mean(v) / np.std(v, ddof=1) * math.sqrt(12)), 3) if len(v) > 2 else None,
                           ret_anual=round(float(np.mean(v) * 12), 4)) for k, v in sorted(antig.items())}
-    hoy = cat.iloc[sel_por[2026]][["strat_id", "rule_name", "asset_key", "timeframe", "direction_type", "archetype"]]
-    st_is = compute_col_stats(R1s, TR, (f < 20260101) & dr, f, min_days=160)
-    hoy = hoy.assign(t_desarrollo=[round(float(st_is["t"].iloc[i]), 2) for i in sel_por[2026]],
-                     sh_desarrollo=[round(float(st_is["sh"].iloc[i]), 2) for i in sel_por[2026]])
-    res = dict(prueba_contada=prueba, curva_por_antiguedad_anios=curva, por_origen=por_origen,
-               cartera_vigente_origen_2026=dict(apalancamiento_10pct_vol=round(lev_por[2026], 3), estrategias=hoy.to_dict("records")))
+    regen_total = pd.concat([diaria(Rev, yy, permitido & (f // 10000 == yy)) for yy in ORIGENES])
+    return dict(prueba_contada=prueba, curva_por_antiguedad_anios=curva, por_origen=por_origen,
+                regenerado_2010_hoy=_stats_diarios(regen_total), _sel=sel_por, _lev=lev_por)
+
+
+def _cartera(cat, sel, lev, Rsel, TR, f, dr) -> dict:
+    hoy = cat.iloc[sel][["strat_id", "rule_name", "asset_key", "timeframe", "direction_type", "archetype"]]
+    st_is = compute_col_stats(Rsel, TR, (f < 20260101) & dr, f, min_days=160)
+    hoy = hoy.assign(t_desarrollo=[round(float(st_is["t"].iloc[i]), 2) for i in sel],
+                     sh_desarrollo=[round(float(st_is["sh"].iloc[i]), 2) for i in sel])
+    return dict(apalancamiento_10pct_vol=round(lev, 3), estrategias=hoy.to_dict("records"))
+
+
+def diseno_pasado() -> dict:
+    if not _apertura_registrada():
+        raise SystemExit("la apertura de la familia no está registrada: correr `leer` primero (ADENDA_DISENO_EN_EL_PASADO.md)")
+    from registro_global import exigir_contada
+    exigir_contada(ADENDA)
+    if not ABIERTO.exists():
+        raise SystemExit(f"falta {ABIERTO}: lo escribe `leer`")
+    cat, z, f, dr, cal = _cache()
+    R1s, TR = z["r1"].astype(np.float64), z["tr"].astype(np.float64)
+    za = np.load(ABIERTO)
+    R1, RT = za["r1"].astype(np.float64), za["r_timing"].astype(np.float64)
+    d = _diseno(cat, R1s, R1s, TR, f, dr, cal, R1, RT)
+    res = {k: v for k, v in d.items() if not k.startswith("_")}
+    res["cartera_vigente_origen_2026"] = _cartera(cat, d["_sel"][2026], d["_lev"][2026], R1s, TR, f, dr)
     (OUT / "RESULTADO_DISENO_PASADO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-    print(json.dumps(dict(prueba_contada=prueba, curva=curva), indent=1, ensure_ascii=False))
+    print(json.dumps(dict(prueba_contada=res["prueba_contada"], curva=res["curva_por_antiguedad_anios"]), indent=1, ensure_ascii=False))
+    return res
+
+
+def rf_diaria(f: np.ndarray) -> np.ndarray:
+    """Letra a 13 semanas (IDX_IRX, %) del día anterior, como tasa diaria (/100/252). K66."""
+    d = pd.read_parquet(ROOT / "data/macro_risk_premia/IDX_IRX.parquet")
+    if d.index.tz is not None:
+        d.index = d.index.tz_convert("America/New_York").tz_localize(None)
+    s = pd.to_numeric(d["val"], errors="coerce").groupby(d.index.normalize()).last()
+    cal = pd.to_datetime(f.astype(str), format="%Y%m%d")
+    return (s.reindex(s.index.union(cal)).ffill().reindex(cal).shift(1).fillna(0.0) / 100.0 / 252.0).to_numpy()
+
+
+def cobra_rf(cat: pd.DataFrame) -> np.ndarray:
+    """K66: sólo las posiciones en ETF (y las canastas de ETF) se financian; futuros CME y FX al contado ya son exceso de caja."""
+    from edgelab.metasimu.datos_v2 import ETFS_D1_V2
+    return (cat["asset_key"].isin(ETFS_D1_V2) | cat["is_multi_asset"]).to_numpy()
+
+
+def _holdout(cat, Rsel, TR, f, dr, cal, Rtot, Rtim, t_dr) -> dict:
+    filas_ho = _filas_bloque(f, ("HOLDOUT",))
+    prin = evaluar(cat, Rsel, TR, f, dr, cal, {"total": Rtot, "timing": Rtim}, filas_ho)
+    sinc2 = evaluar(cat, Rsel, TR, f, dr, cal, {"total": Rtot}, filas_ho, excluir=EXCLUIR_CARRIL2)["total"]
+    c2 = pd.read_csv(ROOT / "docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz")
+    c2 = c2[c2["bloque"] == "HOLDOUT"]
+    c2m = c2.groupby(pd.to_datetime(c2["fecha"]).dt.to_period("M"))["Carril2_Sell16_Canonica"].sum()
+    j = pd.concat([prin["total"], c2m], axis=1, join="outer").fillna(0.0).loc[prin["total"].index]
+    X = np.column_stack([np.ones(len(j)), j.iloc[:, 1].to_numpy()])
+    b, *_ = np.linalg.lstsq(X, j.iloc[:, 0].to_numpy(), rcond=None)
+    resid = pd.Series(j.iloc[:, 0].to_numpy() - b[1] * j.iloc[:, 1].to_numpy(), index=j.index)
+    st = stats(prin["total"])
+    se = math.sqrt(12 / st["meses"])
+    return dict(primario=dict(total=dict(st, ic95_sh=[round(st["sh"] - 1.96 * se, 3), round(st["sh"] + 1.96 * se, 3)],
+                                         mde_sh_p80=round(2.487 * se, 3)),
+                              veredicto=veredicto(st["t"], float(prin["total"].mean()))),
+                secundarios=dict(timing=stats(prin["timing"]), sin_reglas_carril2=stats(sinc2),
+                                 residuo_contra_carril2=dict(stats(resid), beta=round(float(b[1]), 4), corr=round(float(j.corr().iloc[0, 1]), 3)),
+                                 stouffer_dr_holdout=round((t_dr + st["t"]) / math.sqrt(2), 2), t_dr=t_dr))
+
+
+def exceso() -> dict:
+    """ADENDA_K66_FINANCIACION.md: la misma regla, con retornos en exceso de caja (r1 − p_daily × rf) en ETF."""
+    if not _apertura_registrada():
+        raise SystemExit("la apertura de la familia no está registrada")
+    import subprocess
+    if subprocess.run(["git", "ls-files", "--error-unmatch", str(OUT / "ADENDA_K66_FINANCIACION.md")], cwd=ROOT,
+                      capture_output=True).returncode != 0:
+        raise SystemExit("la adenda K66 no está committeada")
+    from edgelab.metasimu.datos_v2 import load_or_build_bars_v2
+    from edgelab.metasimu.generador_v2 import generate_universe_v2
+    cat, z, f, dr, cal = _cache()
+    R1s, TR = z["r1"].astype(np.float64), z["tr"].astype(np.float64)
+    uni = generate_universe_v2(load_or_build_bars_v2(use_cache=True), cal, include_nulls=False, save_h1_pos_dir="NONE",
+                               compute_timing_100=True)
+    idx = {s_: i for i, s_ in enumerate(uni["cat"]["strat_id"])}
+    reales = np.flatnonzero(cat["null_kind"].to_numpy() == "REAL")
+    R1, RT, P = (np.full_like(R1s, np.nan) for _ in range(3))
+    for j in reales:
+        i = idx[cat["strat_id"].iloc[j]]
+        R1[:, j], RT[:, j], P[:, j] = uni["r1"][:, i], uni["r_timing"][:, i], uni["p_daily"][:, i]
+    dif = float(np.nanmax(np.abs(np.nan_to_num(R1[dr][:, reales]) - np.nan_to_num(R1s[dr][:, reales]))))
+    if dif > 1e-5:
+        raise SystemExit(f"paridad DESC+REP {dif:.2e} > 1e-5")
+    np.savez_compressed(ABIERTO, r1=R1.astype(np.float32), r_timing=RT.astype(np.float32), p_daily=P.astype(np.float32))
+    rf = rf_diaria(f)[:, None] * cobra_rf(cat)[None, :]
+    Pn = np.nan_to_num(P)
+    RX = R1 - Pn * rf
+    blq = np.asarray([a5_bloque(int(x)) for x in f])
+    perm = np.isin(blq, ("DESC", "REP", "HOLDOUT")) & (f < 20261001)
+    Pbar = np.nanmean(np.where(perm[:, None], P, np.nan), axis=0)
+    RTX = RT - (Pn - np.nan_to_num(Pbar)[None, :]) * rf
+    RXs = np.where(dr[:, None], RX, np.nan)                   # exceso sólo en DESC+REP (para elegir y dimensionar)
+    filas_dr = lambda org: (f // 10000 == org) & dr  # noqa: E731
+    dr16_total = evaluar(cat, R1s, TR, f, dr, cal, {"total": R1s}, filas_dr, ORIGENES[:-1])["total"]
+    dr16_exc = evaluar(cat, R1s, TR, f, dr, cal, {"total": RXs}, filas_dr, ORIGENES[:-1])["total"]
+    t_dr = stats(dr16_exc)["t"]
+    ho = _holdout(cat, R1s, TR, f, dr, cal, RX, RTX, t_dr)
+    dis = _diseno(cat, R1s, RXs, TR, f, dr, cal, RX, RTX)
+    # diagnóstico en DESC+REP: la regla elegida por t del exceso (no se mira su HOLDOUT)
+    selx16 = evaluar(cat, RXs, TR, f, dr, cal, {"total": RXs}, filas_dr, ORIGENES[:-1])["total"]
+    disx = _diseno(cat, RXs, RXs, TR, f, dr, cal, RXs, RXs, bloques=("DESC", "REP"))  # no lee HOLDOUT
+    res = dict(
+        adenda="ADENDA_K66_FINANCIACION.md", paridad_dr=dif,
+        dr_16_origenes=dict(total_sin_corregir=stats(dr16_total), exceso=stats(dr16_exc)),
+        holdout_regla_congelada_en_exceso=ho,
+        diseno_en_el_pasado_en_exceso={k: v for k, v in dis.items() if not k.startswith("_")},
+        cartera_vigente_regla_congelada=_cartera(cat, dis["_sel"][2026], dis["_lev"][2026], R1s, TR, f, dr),
+        diagnostico_dr_seleccion_por_exceso=dict(
+            walk_forward_16_origenes=stats(selx16),
+            regenerado_2010_hoy_solo_dr=disx["regenerado_2010_hoy"],
+            cartera_vigente=_cartera(cat, disx["_sel"][2026], disx["_lev"][2026], RXs, TR, f, dr)),
+    )
+    (OUT / "RESULTADO_EXCESO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    print(json.dumps({k: res[k] for k in ("dr_16_origenes", "holdout_regla_congelada_en_exceso")}, indent=1, ensure_ascii=False))
+    print(json.dumps(dict(prueba=res["diseno_en_el_pasado_en_exceso"]["prueba_contada"],
+                          regen=res["diseno_en_el_pasado_en_exceso"]["regenerado_2010_hoy"],
+                          diag=res["diagnostico_dr_seleccion_por_exceso"]["walk_forward_16_origenes"]), indent=1, ensure_ascii=False))
     return res
 
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    fn = dict(manifiesto=manifiesto, potencia=potencia, ensayo=ensayo, leer=leer, diseno_pasado=diseno_pasado).get(cmd)
+    fn = dict(manifiesto=manifiesto, potencia=potencia, ensayo=ensayo, leer=leer, diseno_pasado=diseno_pasado, exceso=exceso).get(cmd)
     if fn is None:
         print(__doc__)
         raise SystemExit(2)
