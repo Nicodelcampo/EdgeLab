@@ -25,6 +25,11 @@ Cada corrida exige que su pre-registro esté contado (`exigir_contada`).
 | `data/m1nt8/` | ~456 MB | M1 de NT8 + `cboe_volatility_daily.parquet` |
 | `data/metasimu_cache/` | ~254 MB | cache (`barras_v1/`, `barras_v2/`, `universo_v2.npz`) |
 | `data/macro_risk_premia/` | ~3 MB | series macro |
+| `data/crypto_binance_spot_ofi_2017_2020/` | ~3,5 MB | parquets spot OFI (corrida 3). Sin ellos `load_spot_ofi_universe` los **descarga de Binance** con 32 hilos: subilos para no depender de la red |
+
+## Qué pasó en la corrida local (2026-11-28)
+
+El proceso local (PID 14668) **terminó a las ~18:51 sin completar**: escribió `V2_RESULTADOS_UNIFICADOS.json` (corrida 2) y murió antes de escribir algo de la corrida 3 (cripto), de los gráficos o de `AUDITORIA_ANTIGRAVITY_NUMEROS.json`. Sin log no se sabe la causa. Ese JSON local de V2 **no se commiteó**: no tiene `RESULTADO.md` ni cierre. Si en Kaggle se repite el corte en la etapa 3, el log de `tee` va a mostrar el error.
 
 **Si subís `data/metasimu_cache/` completo, `data/m1dk/` puede no hacer falta**: `datos_v2.load_or_build_bars_v2` reusa las barras cacheadas (`barras_v2/` o `barras_v1/`) antes de ir a los CSV. Verificalo: si falta alguna serie del cache, va a buscar el CSV y falla sin él.
 
