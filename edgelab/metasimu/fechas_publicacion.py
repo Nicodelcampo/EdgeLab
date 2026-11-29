@@ -25,12 +25,13 @@ ANIO = {
     # Multi-activo (Asness, Moskowitz y Pedersen 2013; Moskowitz y Grinblatt 1999; Frazzini y Pedersen ~2010; Qian 2005)
     "XASSET_XSMOM": 2013, "XASSET_XSREV": 1990, "XASSET_LOWVOL_BETA": 2010, "XASSET_EQ_BOND_ROT": 2000, "XASSET_EQ_GOLD_ROT": 2000,
     "XASSET_SECT_MOM": 1999, "XASSET_SECT_REV": 1990, "XASSET_RISK_PARITY": 2005, "XASSET_BOND_TOM": 2012,
+    "XASSET_ALL_XSMOM": 2013, "XASSET_ALL_XSREV": 1990, "XASSET_INTL_MOM": 1999, "XASSET_INTL_REV": 1990, "XASSET_FX_MOM": 2012,
 }
 
 
 def anio_regla(rule_name: str) -> int:
     """Año de la regla a partir de su nombre del catálogo (sin sufijo de lado ni de horizonte)."""
-    base = rule_name.removeprefix("NULL_")
+    base = rule_name.removeprefix("NULL_").removeprefix("NULO_SIM_").removeprefix("NULO_DIR_")
     for k in sorted(ANIO, key=len, reverse=True):
         if base == k or base.startswith(k + "_"):
             return ANIO[k]

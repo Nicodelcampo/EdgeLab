@@ -927,8 +927,11 @@
       "paths": [
         "edgelab/metasimu/__init__.py",
         "edgelab/metasimu/datos.py",
+        "edgelab/metasimu/datos_v2.py",
         "edgelab/metasimu/generador.py",
+        "edgelab/metasimu/generador_v2.py",
         "edgelab/metasimu/motor.py",
+        "edgelab/metasimu/motor_v2.py",
         "edgelab/metasimu/maquina_tiempo.py",
         "edgelab/metasimu/fechas_publicacion.py",
         "edgelab/metasimu/nulo_timing.py"
@@ -948,7 +951,8 @@
       "doc": "docs/research/metasimu_edgelab_20261128/ARQUITECTURA_MODULOS.md",
       "tests": [
         "tests/research/test_metasimu.py",
-        "tests/research/test_metasimu_nulo_timing.py"
+        "tests/research/test_metasimu_nulo_timing.py",
+        "tests/research/test_metasimu_v2.py"
       ]
     }
   ],
