@@ -76,6 +76,9 @@ Recordatorios:
 > - **29-nov (tarde), motor V2 abierto (K27 levantado por Nico):** confirma en su HOLDOUT A5 en exceso de caja (Sharpe 0,84, t 1,73);
 >   regenerar cada año sostiene ≈ 0,6 y congelar decae. Error **K66**: apalancar ETF sin restar la tasa inflaba un tercio
 >   (`metasimu_v2_holdout_20261129/RESULTADO.md`). Carteras para aplicar ya: `vias_rentabilidad_20261129/VIAS.md` §9.
+> - **29-nov (noche), edges probables (Nico: «demasiado estricto»):** nivel OPERATIVO por probabilidad posterior, no de validación:
+>   `docs/cartera/EDGES_PROBABLES.md` (`tools/edges_probables.py`, `config/cartera/edges_probables.json`). PROBABLE: Carril 2, OFI, CM4, motor V2,
+>   Macro RP; POSIBLE: NQ T+R (p(real) 0,55), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Qué se aflojó y qué no: `vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`.
 
 ### Estado al 2026-11-20
 

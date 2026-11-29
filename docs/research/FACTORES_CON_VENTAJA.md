@@ -285,7 +285,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (48)
+## PALANCA_DE_DISENO (49)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -299,6 +299,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Toda medición con ETF, acciones o canastas al contado, sobre todo con escalado por volatilidad
   - Siguiente: Remedir Macro RP, MVC1, FXF3 y el M5 en exceso de caja; llevar rf_diaria/cobra_rf a un módulo común si se reutiliza
   - Evidencia: `docs/research/metasimu_v2_holdout_20261129/ADENDA_K66_FINANCIACION.md`, `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`
+- **Para operar no se usa la vara binaria de promoción: tamaño proporcional a la probabilidad posterior de ventaja (PROBABLE ≥ 0,85 con muestra limpia; POSIBLE 0,65–0,85 sólo en vehículos de pérdida acotada; PISTA < 0,65 en papel), con freno** (`F-PALANCA-TAMANO-POR-PROBABILIDAD`, 2026-11-29, sesion)
+  - Efecto: PROBABLE: Carril 2 (P 0,98, factor 1,0), OFI y CM4 (0,91, 0,88), motor V2 (0,86, 0,71), Macro RP (0,85, 0,68, pendiente K66). POSIBLE: NQ T+R (p(real) revisada 0,35 → 0,55; media 0,66, P 0,77, factor 0,41), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Se mantienen refutadas las canastas del embudo, bonos sin dato, cripto v3 redundante, A20.
+  - Dónde: Capa operativa de todas las vías (no cambia gates ni promoción)
+  - Siguiente: Cada resultado nuevo entra al libro y se recalculan niveles; propuesta a Nico: contracción empírica 0,70 en lugar de «la mitad del efecto» en K27
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`, `docs/cartera/EDGES_PROBABLES.md`, `config/cartera/edges_probables.json`
 - **Subir o bajar la confianza de una regla congelada sin esperar el forward: otros mercados con insumos locales, período anterior, placebo con la misma exposición (control N) y Sharpe deflactado parejo (N = 1 en un holdout único)** (`F-PALANCA-CONFIANZA-SIN-FORWARD`, 2026-11-28, sesion)
   - Efecto: Carril 2: se transfiere a 8 índices (Sh 0,50, t 3,02) y le gana al placebo (t 2,07); afuera decae desde 2009, así que el tamaño esperado en vivo es 0,4–0,6. T y R: no se transfieren a Europa ni antes de costos, así que baja su confianza previa. En días, en vez de los 13–15 meses del forward
   - Dónde: Cualquier regla congelada con un mecanismo que debería existir en otros mercados o períodos

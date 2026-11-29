@@ -1,0 +1,27 @@
+# Edges probables — qué se opera y con cuánto, por probabilidad posterior
+
+Estado: VIGENTE (GENERADO por `python tools/edges_probables.py --write` de `config/cartera/edges_probables.json` y `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`; no editar a mano).
+
+- **Qué es:** Nivel OPERATIVO, no de validación: ordena qué se opera y con qué tamaño según la probabilidad posterior de ventaja (libro de evidencia), en vez de un umbral binario confirmado/no confirmado. No cambia gates, FDR, holdout ni el protocolo de apertura. No es «promovido»: los edges promovidos siguen en 0 hasta pasar los gates. Operar con dinero real lo decide Nico.
+- **PROBABLE:** P(Sharpe > 0) >= 0,85 y al menos una muestra limpia (holdout, pre-muestra, transferencia o forward) en el libro.
+- **POSIBLE:** 0,65 <= P(>0) < 0,85, o P >= 0,85 sin muestra limpia: sólo en vehículos de pérdida acotada (cuenta prop, piloto) al tamaño mínimo.
+- **PISTA:** P(>0) < 0,65: papel y forward, sin dinero.
+- **Tamaño:** f = clip((P - 0,65) / 0,30, 0, 1): fracción del peso que le da su vía; con P 0,98 → 1, con P 0,86 → 0,7, con P 0,70 → 0,17.
+- **Freno:** por pata: la mitad del tamaño con caída de −10 % de su presupuesto de vol anual, pausa con −15 %; las intradía siguen además su e-proceso (corte por caída).
+- Por qué existe y qué se corrigió: `docs/research/vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`.
+
+| Edge | Nivel | Sharpe en vivo (media) | P(>0) | Cuantil 20 % | Muestras limpias | Factor de tamaño | Dónde | Ejecución | Qué la refuta |
+|---|---|---|---|---|---|---|---|---|---|
+| CARRIL2 | **PROBABLE** | 0,47 | 0,98 | 0,27 | 2 | 1,00 | A_SWING_PERSONAL / D_FTMO_SWING | micros CME con >= 150K; si no, ETF o CFD (US500, US100, US30, US2000, XAUUSD) | forward por debajo de la banda de su e-proceso; media <= 0 en 12 meses de forward |
+| OFI | **PROBABLE** | 0,49 | 0,91 | 0,19 | 2 | 0,88 | B_CRIPTO_PERPETUOS | Binance USDT-M (en perpetuos la pata vendida es operable) | 12 m de forward <= 0 |
+| CM4 | **PROBABLE** | 0,54 | 0,91 | 0,21 | 1 | 0,88 | B_CRIPTO_PERPETUOS | Binance USDT-M, cohortes escalonadas 5 días, mínimo ≈ USD 2.500–3.500 | HOLDOUT A5 de 18 m (si se abre) <= 0, o 12 m de forward <= 0 |
+| MOTOR_V2 | **PROBABLE** | 0,34 | 0,86 | 0,08 | 1 | 0,71 | A_SWING_PERSONAL | cartera vigente del origen 2026 en futuros (ZT/ZF, MJY, MNQ); regenerar 2027-01-01 | 12 m de forward en exceso de caja <= 0; verificar antes SHY con retorno total independiente |
+| MACRO_RP | **PROBABLE** | 0,26 | 0,85 | 0,05 | 1 | 0,68 | A_SWING_PERSONAL | ETF; medir en exceso de caja (K66) antes de subir tamaño | remedición K66 con media <= 0 en su HOLDOUT |
+| NQ_TR | **POSIBLE** | 0,66 | 0,77 | -0,02 | 0 | 0,41 | C_PROP_INTRADIA | NT8, 1–2 micros MNQ por estrategia en una cuenta prop | corte por caída del e-proceso de regimen_forward (CANASTA_TR) |
+| MVC1 | **POSIBLE** | 0,15 | 0,75 | -0,04 | 1 | 0,33 | A_SWING_PERSONAL | ETF; casi redundante con el motor (corr 0,49) | remedición K66 |
+| RQ5 | **POSIBLE** | 0,15 | 0,69 | -0,10 | 1 | 0,14 | C_PROP_INTRADIA | NT8 EdgeLabRQ5.cs | forward |
+| SOM_FRANKLIN | **POSIBLE** | 0,15 | 0,69 | -0,10 | 0 | 0,14 | C_PROP_INTRADIA | NT8/MT5 | forward |
+| PRE_FOMC | **POSIBLE** | 0,13 | 0,68 | -0,10 | 1 | 0,11 | A_SWING_PERSONAL / FTMO | ES/MES o US500 el día del comunicado | forward por calendario |
+| CRIPTO_V3 | **PISTA** | 0,13 | 0,62 | -0,22 | 1 | 0,00 | B_CRIPTO_PERPETUOS | redundante con CM4 (corr 0,54) | forward |
+| FXF3 | **PISTA** | 0,00 | 0,50 | -0,25 | 0 | 0,00 | A_SWING_PERSONAL | TLT/IEF fin de mes | HOLDOUT A5 |
+| BONOS_GD30_AL30 | **PISTA** | -0,16 | 0,36 | -0,54 | 1 | 0,00 | F_BONOS_AR | Matriz/VetaFLAT | 3 meses grabados con costo de rueda |

@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-819 scripts.
+820 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -275,6 +275,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/edge_brain_load_speed_pins_20261012.py` | Carga en el Edge Brain (append-only, idempotente) los aprendizajes de 2026-10-12: perfil a escala real, manifiesto de lanzamiento, estadísticos por construcción y fallos silenciosos en Kaggle. Lecciones solo PROPOSED/LOW |
 | `tools/edgelab_catalog.py` | Read-only repository navigation. No market data, network or module imports. |
 | `tools/edgereplica_usatech.py` | EdgeReplica (60 reglas) sobre USATECH CFD Dukascopy M1 bid/ask. Pre-registro: docs/research/edgereplica_usatech/PREREG.md. |
+| `tools/edges_probables.py` | Edges probables: nivel OPERATIVO (PROBABLE / POSIBLE / PISTA) y tamaño por probabilidad posterior, calculado del libro de evidencia. |
 | `tools/ema_calibrate_screens.py` | Calibra el detector de zonas EMA-estables contra las capturas del usuario (1 píxel ≈ 1 barra de 25 ticks; escala ajustada con la propia EMA dibujada). |
 | `tools/ema_digitize.py` | Digitaliza capturas de NinjaTrader (velas rojo/verde, EMA naranja, línea azul del usuario) a series por columna de píxeles. |
 | `tools/ema_feedback_lines.py` | Mide las líneas azules de las capturas del usuario (22-31): extensión, pendiente, desplazamiento en ATR, toques, distancia media y máxima al precio. Sirve para calibrar qué líneas el usuario considera buenas o malas. |

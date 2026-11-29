@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "fecha": "2026-11-29",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
@@ -171,7 +171,7 @@
    "prior": {
     "mu0": 0.0,
     "tau": 0.5,
-    "por_que": "sin prima conocida ex ante"
+    "por_que": "sin prima conocida ex ante; revisión 2026-11-29: la prueba post-margen en spot (17 m, sin potencia) no descuenta los 50 m limpios; en perpetuos se puede vender"
    },
    "evidencias": [
     {
@@ -311,17 +311,17 @@
    "prior": {
     "mezcla": [
      {
-      "p": 0.35,
+      "p": 0.55,
       "mu0": 1.2,
       "tau": 0.4
      },
      {
-      "p": 0.65,
+      "p": 0.45,
       "mu0": 0.0,
       "tau": 0.15
      }
     ],
-    "por_que": "dos hipótesis: ventaja real del vendedor (dev 2,49 a la mitad por decaimiento en vivo) o ajuste a su muestra (≈ 0). p 0,35 declarada: T bruto + 13/14 años en NQ y +0,10-0,11 R en ES/YM 2020-25 (instrumentos que el vendedor no vende) a favor; F-CONTRACCION-EMPIRICA-EMBUDO (lo elegido conserva ≈ 0) y DSR sin corrección posible en contra"
+    "por_que": "v4 (revisión de severidad 2026-11-29): p(real) 0,35 → 0,55. A favor de que no sea puro ajuste del vendedor: R AtrPhase +0,27 R neto 2008–2026 con 81/81 variantes positivas, vecinos 8/8, 16/19 años y ES +0,15 con el mismo k (F-R-ATRPHASE-EN-R); T 81/81 variantes positivas desde 2021 (PBO 0,17) y + en ES/YM 2020–25 (F-T-REVISADO-EN-R); canasta T+R mensual t 5,55 2018–25. Un ajuste a la muestra sería frágil a parámetros e instrumentos. En contra (se mantiene): todo 2020–26 está dentro de la muestra del vendedor y T es ≈ 0 antes de 2020; por eso no pasa de 0,55 sin forward"
    },
    "evidencias": [
     {
