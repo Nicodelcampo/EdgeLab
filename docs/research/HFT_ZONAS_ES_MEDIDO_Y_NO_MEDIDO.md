@@ -1660,3 +1660,19 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - el HOLDOUT A5 de la familia del motor (63 meses sellados);
   - el forward;
   - el motor con datos de Yahoo idénticos a los de la copia local de Antigravity.
+
+## 2026-11-29 — VÍAS DE RENTABILIDAD: libro de evidencia unificado (síntesis, sin prueba contada)
+- **MEDIDO (descriptivo, sobre números ya publicados):** posterior del Sharpe neto en vivo por candidata, usando sólo muestras limpias.
+  - Carril 2: 0,47, P(>0) 0,98.
+  - CM4 / OFI: 0,54 / 0,49.
+  - Macro RP: 0,33.
+  - Motor V2: 0,37.
+  - NQ T+R: 0,42, bimodal.
+  - Cartera de capital propio: Sharpe 0,89, P(>0) 0,98, estable en 4 sensibilidades.
+
+  Fuentes: `vias_rentabilidad_20261129/VIAS.md` y `TABLAS.md`, `tools/vias_rentabilidad.py`.
+- **NO MEDIDO:**
+  - las correlaciones del motor y de CM4 con Carril 2 (hoy son supuestos declarados);
+  - los HOLDOUT A5 del motor, CM4, MVC1 y FXF3;
+  - el forward de la cartera completa;
+  - los simuladores de cuenta calibrados (K28).

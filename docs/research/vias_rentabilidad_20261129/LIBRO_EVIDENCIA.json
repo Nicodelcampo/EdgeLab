@@ -1,0 +1,581 @@
+{
+ "version": 1,
+ "fecha": "2026-11-29",
+ "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
+ "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
+ "candidatas": [
+  {
+   "id": "CARRIL2",
+   "mecanismo": "reversión corta y calendario en índices CME (16 pares sellados)",
+   "lugar": "swing personal / FTMO / futuros >= 150K",
+   "prior": {
+    "mu0": 0.2,
+    "tau": 0.5,
+    "por_que": "anomalías publicadas antes de 2012 (TOM, D7, TT); prior modesto por McLean-Pontiff"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 186 m (canasta_amplia_20261127; pesos elegidos acá)",
+     "tipo": "seleccion",
+     "sharpe": 0.857,
+     "meses": 186
+    },
+    {
+     "fuente": "HOLDOUT A5 63 m, apertura única (holdout_a5_nocme_20261127/RESULTADO.md)",
+     "tipo": "holdout",
+     "sharpe": 1.057,
+     "meses": 63,
+     "h": 0.0
+    },
+    {
+     "fuente": "transferencia a 8 índices extranjeros desde 2009 (confianza_sin_forward_20261127 §1)",
+     "tipo": "transferencia",
+     "sharpe": 0.24,
+     "meses": 213,
+     "h": 0.25
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward en papel o micro",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "MACRO_RP",
+   "mecanismo": "5 primas no-equity en ETF (bonos, oro, materias primas, crédito)",
+   "lugar": "swing personal",
+   "prior": {
+    "mu0": 0.3,
+    "tau": 0.3,
+    "por_que": "primas de riesgo documentadas décadas antes; Sharpe largo plazo 0,3-0,4"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 186 m (elegida entre 7)",
+     "tipo": "seleccion",
+     "sharpe": 0.365,
+     "meses": 186
+    },
+    {
+     "fuente": "HOLDOUT A5 63 m (holdout_a5_nocme_20261127)",
+     "tipo": "holdout",
+     "sharpe": 0.38,
+     "meses": 63,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "MVC1",
+   "mecanismo": "tendencia multi-horizonte no-equity (CTA)",
+   "lugar": "swing personal",
+   "prior": {
+    "mu0": 0.2,
+    "tau": 0.3,
+    "por_que": "prima de tendencia publicada (Moskowitz-Ooi-Pedersen 2012), débil en los 2010"
+   },
+   "evidencias": [
+    {
+     "fuente": "DR 186 m (elegida entre 4, macro_cta_vrp_20261127)",
+     "tipo": "seleccion",
+     "sharpe": 0.426,
+     "meses": 186
+    },
+    {
+     "fuente": "TSMOM 14 ETF, hipótesis única pre-registrada, DESC (tendencia_no_equity_20261127)",
+     "tipo": "otra_construccion",
+     "sharpe": 0.29,
+     "meses": 134,
+     "h": 0.2
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "HOLDOUT A5 sellado",
+     "meses": 63,
+     "cuando": "apertura con plan de potencia (K27)"
+    }
+   ]
+  },
+  {
+   "id": "FXF3",
+   "mecanismo": "rebalanceo de fin de mes en Treasuries (TLT/IEF)",
+   "lugar": "swing personal",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.3,
+    "por_que": "mecanismo plausible pero sin prima conocida"
+   },
+   "evidencias": [
+    {
+     "fuente": "DR 186 m (elegida entre 4, fx_macro_fix_20261127)",
+     "tipo": "seleccion",
+     "sharpe": 0.394,
+     "meses": 186
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "HOLDOUT A5 sellado",
+     "meses": 63,
+     "cuando": "apertura con plan de potencia (K27)"
+    }
+   ]
+  },
+  {
+   "id": "PRE_FOMC",
+   "mecanismo": "deriva previa al comunicado del FOMC en ES/NQ/YM",
+   "lugar": "swing personal / FTMO",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.4,
+    "por_que": "publicada en 2015 (Lucca-Moench): se evalúa después de publicarse"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP limpio completo (pre_fomc_limpio_20261127)",
+     "tipo": "seleccion",
+     "sharpe": 0.387,
+     "meses": 167
+    },
+    {
+     "fuente": "post-publicación 2015+ (pre_fomc_limpio_20261127)",
+     "tipo": "post_publicacion",
+     "sharpe": 0.234,
+     "meses": 100,
+     "h": 0.1
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "HOLDOUT A5 (41 eventos)",
+     "meses": 63,
+     "cuando": "en pausa: potencia 0,12"
+    }
+   ]
+  },
+  {
+   "id": "OFI",
+   "mecanismo": "flujo comprador neto (taker) entre monedas, Binance USDT-M",
+   "lugar": "Binance perpetuos",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.5,
+    "por_que": "sin prima conocida ex ante"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 51 m perpetuos",
+     "tipo": "seleccion",
+     "sharpe": 0.596,
+     "meses": 51
+    },
+    {
+     "fuente": "HOLDOUT A5 18 m (holdout_a5_nocme_20261127)",
+     "tipo": "holdout",
+     "sharpe": 1.133,
+     "meses": 18,
+     "h": 0.0
+    },
+    {
+     "fuente": "spot 2018-05..2020-12 no mirado, compra-venta (cripto_ofi_pre_2017_2020_20261128)",
+     "tipo": "pre_muestra",
+     "sharpe": 0.93,
+     "meses": 32,
+     "h": 0.25
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward en perpetuos",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "CM4",
+   "mecanismo": "eficiencia del flujo a 14 días (cripto)",
+   "lugar": "Binance perpetuos",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.5,
+    "por_que": "descubierta por EdgeLab; sin prima conocida"
+   },
+   "evidencias": [
+    {
+     "fuente": "DR 51 m perpetuos (elegida entre 4, cripto_microestructura_20261128)",
+     "tipo": "seleccion",
+     "sharpe": 1.38,
+     "meses": 51
+    },
+    {
+     "fuente": "spot 2018-05..2020-12 no mirado, fórmula congelada (cripto_cm4_pre_2017_2020_20261128)",
+     "tipo": "pre_muestra",
+     "sharpe": 1.49,
+     "meses": 32,
+     "h": 0.25
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "HOLDOUT A5 sellado",
+     "meses": 18,
+     "cuando": "apertura con plan de potencia (K27)"
+    },
+    {
+     "prueba": "forward en perpetuos",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "CRIPTO_V3",
+   "mecanismo": "XSMOM + BAB entre monedas",
+   "lugar": "Binance perpetuos",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.5,
+    "por_que": "momentum cripto documentado pero muy inestable"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 51 m (REP iterada v1-v3)",
+     "tipo": "seleccion",
+     "sharpe": 1.289,
+     "meses": 51
+    },
+    {
+     "fuente": "HOLDOUT A5 18 m",
+     "tipo": "holdout",
+     "sharpe": 0.493,
+     "meses": 18,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "MOTOR_V2",
+   "mecanismo": "generador fechado + Top-10 por t (P1) sobre 56 series, regenera cada 12 m",
+   "lugar": "swing personal",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.4,
+    "por_que": "tesis nueva (el motor es el edge); sin antecedente"
+   },
+   "evidencias": [
+    {
+     "fuente": "16 orígenes anuales fuera de muestra, total 144 m (metasimu_v2_20261128); EF2, 18 pruebas, diseño parcialmente post hoc",
+     "tipo": "walk_forward",
+     "sharpe": 0.85,
+     "meses": 144,
+     "h": 0.35
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "HOLDOUT A5 de la familia (sellado)",
+     "meses": 63,
+     "cuando": "pre-registrar con plan de potencia"
+    },
+    {
+     "prueba": "forward en papel",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "NQ_TR",
+   "mecanismo": "T (FtmEngine) + R (AtrPhase) de FundedSync en MNQ, intradía flat",
+   "lugar": "prop intradía (Lucid)",
+   "prior": {
+    "mezcla": [
+     {
+      "p": 0.35,
+      "mu0": 1.2,
+      "tau": 0.4
+     },
+     {
+      "p": 0.65,
+      "mu0": 0.0,
+      "tau": 0.15
+     }
+    ],
+    "por_que": "dos hipótesis: ventaja real del vendedor (dev 2,49 a la mitad por decaimiento en vivo) o ajuste a su muestra (≈ 0). p 0,35 declarada: T bruto + 13/14 años en NQ y +0,10-0,11 R en ES/YM 2020-25 (instrumentos que el vendedor no vende) a favor; F-CONTRACCION-EMPIRICA-EMBUDO (lo elegido conserva ≈ 0) y DSR sin corrección posible en contra"
+   },
+   "evidencias": [
+    {
+     "fuente": "NQ 2021-2026 (dentro de la muestra del vendedor)",
+     "tipo": "seleccion",
+     "sharpe": 2.49,
+     "meses": 67
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward e-proceso desde 2026-11-14",
+     "meses": 12,
+     "cuando": "corriendo; necesita subida semanal de M1"
+    }
+   ]
+  },
+  {
+   "id": "RQ5",
+   "mecanismo": "RQ5 régimen, índices CME intradía",
+   "lugar": "prop intradía",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.4,
+    "por_que": "sin prima conocida"
+   },
+   "evidencias": [
+    {
+     "fuente": "desarrollo 2020-25",
+     "tipo": "seleccion",
+     "sharpe": 1.04,
+     "meses": 60
+    },
+    {
+     "fuente": "HOLDOUT A5 (n 1.871, +0,027 R/op, p 0,23, F-RQ5-HOLDOUT-NO-CONCLUYENTE)",
+     "tipo": "holdout",
+     "sharpe": 0.33,
+     "meses": 62,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "a decidir"
+    }
+   ]
+  },
+  {
+   "id": "SOM_FRANKLIN",
+   "mecanismo": "SOM + Franklin: señal bruta estable 20 años, neto chico",
+   "lugar": "prop intradía",
+   "prior": {
+    "mu0": 0.15,
+    "tau": 0.3,
+    "por_que": "bruto confirmado en años limpios y otros índices (F-SENALES-ESTABLES-SOM-FRANKLIN), neto 0,04-0,08 R/op"
+   },
+   "evidencias": [],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "corriendo"
+    }
+   ]
+  },
+  {
+   "id": "BONOS_GD30_AL30",
+   "mecanismo": "rotación del ratio GD30/AL30 (prima de ley)",
+   "lugar": "BYMA",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.5,
+    "por_que": "el amigo lo opera; sin medición limpia"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC con costo de rueda (elegido el par después de ver la canasta)",
+     "tipo": "seleccion",
+     "sharpe": 1.21,
+     "meses": 33
+    },
+    {
+     "fuente": "REP 11 m con costo de rueda (bonos_rotacion_20261127)",
+     "tipo": "replica",
+     "sharpe": -0.87,
+     "meses": 11,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "grabación diaria Masella",
+     "meses": 3,
+     "cuando": "corriendo",
+     "h": 0.2
+    },
+    {
+     "prueba": "intradía histórico (BYMADATA Prefer)",
+     "meses": 12,
+     "cuando": "si Nico lo compra",
+     "h": 0.2
+    }
+   ]
+  }
+ ],
+ "correlaciones": {
+  "CARRIL2|MACRO_RP": {
+   "r": 0.2,
+   "fuente": "0,148 en 249 m; 0,548 en el HOLDOUT de 18 m"
+  },
+  "CARRIL2|MVC1": {
+   "r": -0.036,
+   "fuente": "macro_cta_vrp"
+  },
+  "MACRO_RP|MVC1": {
+   "r": 0.05,
+   "fuente": "corr RP4 +0,046"
+  },
+  "CARRIL2|PRE_FOMC": {
+   "r": -0.038,
+   "fuente": "m1_relval_eventos"
+  },
+  "MACRO_RP|PRE_FOMC": {
+   "r": -0.207,
+   "fuente": "m1_relval_eventos"
+  },
+  "FXF3|MVC1": {
+   "r": -0.023,
+   "fuente": "fx_macro_fix"
+  },
+  "FXF3|PRE_FOMC": {
+   "r": -0.141,
+   "fuente": "fx_macro_fix"
+  },
+  "CARRIL2|MOTOR_V2": {
+   "r": 0.4,
+   "fuente": "NO MEDIDA: ambos con exposición a índices"
+  },
+  "MACRO_RP|MOTOR_V2": {
+   "r": 0.3,
+   "fuente": "NO MEDIDA: el motor incluye ETF no-equity"
+  },
+  "MVC1|MOTOR_V2": {
+   "r": 0.3,
+   "fuente": "NO MEDIDA: el motor incluye tendencia"
+  },
+  "OFI|CM4": {
+   "r": 0.44,
+   "fuente": "perpetuos DR 51 m"
+  },
+  "CM4|CRIPTO_V3": {
+   "r": 0.42,
+   "fuente": "corr XSMOM en perpetuos"
+  },
+  "OFI|CRIPTO_V3": {
+   "r": -0.009,
+   "fuente": "holdout_a5_nocme"
+  },
+  "CARRIL2|OFI": {
+   "r": -0.145,
+   "fuente": "cartera_operativa"
+  },
+  "CARRIL2|CRIPTO_V3": {
+   "r": 0.026,
+   "fuente": "cartera_operativa"
+  },
+  "NQ_TR|RQ5": {
+   "r": -0.18,
+   "fuente": "corrM RQ5 contra Core (veredicto maestro)"
+  },
+  "NQ_TR|SOM_FRANKLIN": {
+   "r": 0.25,
+   "fuente": "Franklin NQ +0,5 y SOM +0,01 contra Core"
+  },
+  "RQ5|SOM_FRANKLIN": {
+   "r": 0.5,
+   "fuente": "RQ5 NQ con Franklin 0,50"
+  }
+ },
+ "vias": [
+  {
+   "id": "A_SWING_PERSONAL",
+   "descripcion": "capital propio en ETF/CFD (o micros CME con >= 150K)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC",
+    "MOTOR_V2"
+   ]
+  },
+  {
+   "id": "A0_SWING_SOLO_CONFIRMADO",
+   "descripcion": "lo mismo sin el motor (todavía EF2)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC"
+   ]
+  },
+  {
+   "id": "B_CRIPTO_PERPETUOS",
+   "descripcion": "Binance USDT-M",
+   "candidatas": [
+    "OFI",
+    "CM4",
+    "CRIPTO_V3"
+   ]
+  },
+  {
+   "id": "C_PROP_INTRADIA",
+   "descripcion": "LucidFlex flat 16:40",
+   "candidatas": [
+    "NQ_TR",
+    "RQ5",
+    "SOM_FRANKLIN"
+   ]
+  },
+  {
+   "id": "D_FTMO_SWING",
+   "descripcion": "CFD swing con DLL",
+   "candidatas": [
+    "CARRIL2",
+    "PRE_FOMC"
+   ]
+  },
+  {
+   "id": "E_TODO_CAPITAL_PROPIO",
+   "descripcion": "swing personal + cripto (sin prop)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC",
+    "MOTOR_V2",
+    "OFI",
+    "CM4",
+    "CRIPTO_V3"
+   ]
+  },
+  {
+   "id": "F_BONOS_AR",
+   "descripcion": "BYMA",
+   "candidatas": [
+    "BONOS_GD30_AL30"
+   ]
+  }
+ ],
+ "corr_errores": 0.3,
+ "vol_max": 0.1,
+ "notas_cartera": "corr_errores: correlación declarada entre los errores de los posteriores (decaimiento post-publicación y riesgo de modelo comunes). vol_max: volatilidad anual de referencia de EdgeLab (series @10 % vol); el ½ Kelly sobre q20 se reporta pero se topa acá (colas gruesas, gaps y MTM no están en el modelo normal)."
+}

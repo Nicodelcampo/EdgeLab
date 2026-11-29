@@ -70,6 +70,9 @@ Recordatorios:
 >   sin significancia (M5); falta N independiente. Carril 2 es la única pata confirmada.
 > - **29-nov, V2 con 56 series:** el motor acierta el momento fuera de muestra (timing 0,59–0,66, t 2,0–2,3, BH) con selección simple y K = 5–15;
 >   P5 complejo y K > 25 empeoran. Falta su HOLDOUT A5 y el forward (`metasimu_v2_20261128/RESULTADO.md`).
+> - **29-nov, vías de rentabilidad (unifica el mes):** `docs/research/vias_rentabilidad_20261129/VIAS.md` (libro de evidencia y
+>   `tools/vias_rentabilidad.py`). Mayor rentabilidad con confianza: Carril 2 + primas no-equity + cripto de flujo en capital propio (Sharpe ≈ 0,9,
+>   P(>0) 0,98); NQ T+R es una opción prop que decide el forward.
 
 ### Estado al 2026-11-20
 
