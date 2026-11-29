@@ -82,8 +82,9 @@ herramienta. Así se unifica y se actualiza todo en el mismo marco.
 
 | Vía (lugar de ejecución) | Sharpe esperado | P(>0) | Cuantil 20 % | Rango en las 4 sensibilidades | Retorno esperado al 10 % de vol |
 |---|---|---|---|---|---|
-| **E. Capital propio: swing más cripto** | **0,89** | **0,98** | **0,53** | 0,82–0,89 (q20 0,43–0,53) | **≈ 9 %/año** |
-| A. Swing personal (Carril 2, Macro, MVC1, Pre-FOMC, motor) | 0,62 | 0,97 | 0,34 | 0,51–0,66 | ≈ 6 %/año |
+| **E. Capital propio: swing más cripto** | **0,96** | **0,98** | **0,57** | 0,87–0,96 (q20 0,47–0,57) | **≈ 10 %/año** |
+| A. Swing personal (Carril 2, Macro, MVC1, Pre-FOMC, motor) | 0,73 | 0,97 | 0,41 | 0,62–0,73 | ≈ 7 %/año |
+| A0. Swing personal sin el motor | 0,65 | 0,97 | 0,36 | 0,49–0,70 | ≈ 6,5 %/año |
 | B. Perpetuos cripto (CM4 + OFI) | 0,61 | 0,95 | 0,30 | 0,51–0,61 | ≈ 6 %/año |
 | D. FTMO swing (Carril 2 + Pre-FOMC) | 0,50 | 0,97 | 0,27 | 0,45–0,56 | ≈ 5 %/año |
 | C. Prop intradía (NQ T+R + RQ5) | 0,48 | 0,76 | −0,08 | 0,26–0,48 | Kelly 0: es una opción, no capital |
@@ -91,11 +92,12 @@ herramienta. Así se unifica y se actualiza todo en el mismo marco.
 
 **Lectura:** la mejor combinación de rentabilidad y confianza no está en ninguna estrategia sola. Sale de **sumar mecanismos
 independientes con evidencia limpia**: Carril 2, las primas no-equity y la cripto de flujo (correlaciones −0,15 a 0,2). Juntas suben el
-Sharpe esperado de 0,47 a 0,89 y el cuantil 20 % de 0,27 a 0,53, y el resultado se sostiene en las cuatro sensibilidades.
+Sharpe esperado de 0,47 a 0,96 y el cuantil 20 % de 0,27 a 0,57, y el resultado se sostiene en las cuatro sensibilidades
+(números con las correlaciones medidas, §8).
 
 ## 4. Las vías, en orden
 ### Vía 1: núcleo confirmado (más confianza, empezar acá)
-- **Qué:** Carril 2 sellado (16 pares) más Macro RP, con MVC1 y Pre-FOMC chicos. Pesos de riesgo ≈ 0,37 / 0,23 / 0,20 / 0,17.
+- **Qué:** Carril 2 sellado (16 pares) más Macro RP, con MVC1 y Pre-FOMC chicos. Pesos de riesgo ≈ 0,36 / 0,26 / 0,18 / 0,17.
 - **Dónde:** cuenta propia en ETF o CFD. Con menos de 150K no conviene usar micros CME: el stop de 1 MNQ es de 1.347 USD
   (`cartera_operativa` §1).
 - **Tamaño:** 10 % de vol anual; el retorno esperado es ≈ 6 %/año, con P(>0) en un año ≈ 0,73. Escalar hacia el medio Kelly (≈ 17 %) sólo
@@ -112,8 +114,8 @@ Sharpe esperado de 0,47 a 0,89 y el cuantil 20 % de 0,27 a 0,53, y el resultado 
 
 ### Vía 3: la cartera E completa (la mayor rentabilidad con confianza alta)
 - **Qué:** vía 1 + vía 2 en capital propio, con el motor V2 en peso mínimo hasta confirmarlo.
-- **Números:** Sharpe esperado 0,89, P(>0) 0,98, cuantil 20 % 0,53. Al 10 % de vol, ≈ 9 %/año. Si se acepta el medio Kelly sobre el
-  cuantil 20 % (≈ 26 % de vol), ≈ 23 %/año, con caídas proporcionales; no se recomienda antes del forward.
+- **Números:** Sharpe esperado 0,96, P(>0) 0,98, cuantil 20 % 0,57. Al 10 % de vol, ≈ 10 %/año. Si se acepta el medio Kelly sobre el
+  cuantil 20 % (≈ 29 % de vol), ≈ 27 %/año, con caídas proporcionales; no se recomienda antes del forward.
 - **Escala:** el retorno escala con el capital y la vol elegida, no con más estrategias.
 
 ### Vía 4: opción convexa en prop intradía (NQ T+R)
@@ -179,3 +181,30 @@ sino de juntar evidencias en el libro.** Orden recomendado:
 Aporte al referente: une un mes de mediciones en una sola escala (Sharpe neto en vivo con incertidumbre) y deja la cartera de mecanismos
 independientes con evidencia limpia (Carril 2, primas no-equity y cripto de flujo) como la vía de mayor rentabilidad con mayor
 confianza (Sharpe ≈ 0,9, P(>0) 0,98). También deja el orden de las próximas pruebas por valor de la información.
+
+## 8. Actualización 2026-11-29: correlaciones medidas y pre-registro del motor
+- **Correlaciones medidas** (`tools/correlaciones_vias_20261129.py`, `CORRELACIONES.json`): meses DESC+REP solamente. La serie del motor se
+  reconstruyó y reproduce el V2 publicado (0,853 / 0,585).
+
+  | Par | Supuesto | Medido (IC90) | Meses |
+  |---|---|---|---|
+  | Motor V2 – Carril 2 | 0,4 | **−0,09** [−0,22; 0,05] | 144 |
+  | Motor V2 – Macro RP | 0,3 | **0,02** [−0,12; 0,15] | 144 |
+  | Motor V2 – MVC1 | 0,3 | **0,49** [0,38; 0,59] | 144 |
+  | CM4 – Carril 2 | 0 | **−0,01** [−0,24; 0,23] | 51 |
+  | Carril 2 – Macro RP | 0,2 | 0,04 [−0,08; 0,16] | 186 |
+  | NQ T+R+Z+V – Macro RP | 0 | 0,34 [0,12; 0,53] | 51 |
+  | NQ T+R+Z+V – CM4 | 0 | −0,34 [−0,53; −0,11] | 51 |
+
+- **Efecto:**
+  - El motor es casi ortogonal a Carril 2 y a las primas. En la vía swing pasa de peso 0,05 a 0,25 y sube el Sharpe de la vía de 0,62
+    a 0,73.
+  - MVC1 queda casi redundante con el motor.
+  - La cartera de capital propio sube de 0,89 a 0,96.
+  - La sensibilidad más desfavorable para el motor (correlación 0,8) baja la vía A a 0,64: sigue por encima de la A0.
+- **Pre-registro de la apertura del motor:** `metasimu_v2_holdout_20261129/PREREGISTRO.md`.
+  - **Bloqueado por K27:** potencia 0,22–0,55 con 51 meses, que no crecen.
+  - **Hallazgo del ensayo:** un tercio del total y la mitad del timing del motor vienen de reglas de la familia de Carril 2 (D7, TOM,
+    TT, IBS) aplicadas a otros activos. Sin ellas, en DESC+REP: total 0,55 y timing 0,31.
+  - La correlación mensual baja no implica independencia de mecanismo. Por eso la apertura publica el motor sin esas reglas y el residuo
+    contra Carril 2.

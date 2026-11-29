@@ -1676,3 +1676,16 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - los HOLDOUT A5 del motor, CM4, MVC1 y FXF3;
   - el forward de la cartera completa;
   - los simuladores de cuenta calibrados (K28).
+
+## 2026-11-29 — Correlaciones de las vías y pre-registro de la apertura del motor V2 (descriptivo; 1 prueba contada, sin leer)
+- **MEDIDO (DESC+REP):** correlaciones mensuales con IC90.
+  - motor–Carril 2: −0,09 (supuesto 0,4);
+  - motor–Macro RP: 0,02;
+  - motor–MVC1: 0,49;
+  - CM4–Carril 2: −0,01.
+- **Ensayo del motor:** reproduce el V2 publicado. Sin reglas de Carril 2 da total 0,55 y timing 0,31.
+
+  Fuentes: `vias_rentabilidad_20261129/CORRELACIONES.json` y `metasimu_v2_holdout_20261129/ENSAYO_DR.json`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 del motor (51 meses; pre-registrado y bloqueado por K27);
+  - el control nulo del motor en el holdout.

@@ -1,0 +1,34 @@
+{
+ "meses_holdout": 51,
+ "media_mensual_dr": 0.0020390639012799424,
+ "sd_mensual_dr": 0.00827816151462144,
+ "planes": {
+  "0.5": {
+   "tipo": "fijo",
+   "efecto": 0.0010195319506399712,
+   "sd_op": 0.00827816151462144,
+   "alfa": 0.05,
+   "fuente_efecto": "DESC+REP 16 orígenes × 0.5",
+   "problemas": [
+    "potencia 0.22 < 0.8 con N 51 (hacen falta 408): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+   ],
+   "n_necesarias": 408,
+   "n": 51,
+   "potencia": 0.222
+  },
+  "1.0": {
+   "tipo": "fijo",
+   "efecto": 0.0020390639012799424,
+   "sd_op": 0.00827816151462144,
+   "alfa": 0.05,
+   "fuente_efecto": "DESC+REP 16 orígenes × 1.0",
+   "problemas": [
+    "potencia 0.55 < 0.8 con N 51 (hacen falta 102): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+   ],
+   "n_necesarias": 102,
+   "n": 51,
+   "potencia": 0.545
+  }
+ },
+ "nota": "La ventana HOLDOUT A5 es historia fija: su N no crece esperando (lo nuevo va al TERMINAL), así que la potencia de esta apertura es la misma hoy que en el futuro."
+}

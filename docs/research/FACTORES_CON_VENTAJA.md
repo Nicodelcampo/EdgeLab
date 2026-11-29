@@ -575,10 +575,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (35)
+## EN_SEGUIMIENTO (36)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **El motor V2 (fechado + P1 Top-10) es casi ortogonal mes a mes a Carril 2 y a las primas no-equity, pero un tercio de su total y la mitad de su timing vienen de reglas de la familia de Carril 2 aplicadas a otros activos** (`F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO`, 2026-11-29, sesion)
+  - Efecto: DESC+REP: corr mensual motor–Carril 2 −0,09 [−0,22; 0,05] (144 m), motor–Macro RP 0,02, motor–MVC1 0,49; CM4–Carril 2 −0,01. Sin D7/TOM/TURN_TUE/IBS el motor baja de 0,86 a 0,55 (t 1,95) en total y de 0,60 a 0,31 en timing. Con las correlaciones medidas la vía swing pasa de 0,62 a 0,73 y la cartera propia de 0,89 a 0,96. Apertura del HOLDOUT A5 del motor pre-registrada y bloqueada por K27 (potencia 0,22-0,55 con 51 meses fijos).
+  - Dónde: Motor V2 de 56 series; vías de rentabilidad
+  - Siguiente: Decisión de Nico sobre levantar K27 para la apertura (la ventana A5 no crece); si se abre, leer el primario y los secundarios sin reglas de Carril 2 y residuo, y agregar la evidencia al libro
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/CORRELACIONES.json`, `docs/research/metasimu_v2_holdout_20261129/ENSAYO_DR.json`, `docs/research/metasimu_v2_holdout_20261129/PREREGISTRO.md`
 - **Deriva Pre-FOMC sobre calendario ex ante puro (165 reuniones programadas, excluidas 18 de emergencia/Jackson Hole/duplicado) y salida 5 min antes del horario histórico real (12:25 / 14:10 / 13:55 NY) en ES/NQ/YM + transferencia ATJ-28 (EMD, RTY, GC, DAX, EuroStoxx, FTSE, Nikkei), DESC+REP (HOLDOUT A5 sellado)** (`F-PRE-FOMC-LIMPIO-20Y`, 2026-11-28, sesion)
   - Efecto: Al limpiar además las 8 fechas de emergencia/repo/Jackson Hole (2013-10-16, 2019-10-04/11, 2020-03-02, 2020-08-27, 2025-08-22) y fijar 12:25/14:10 ET, el núcleo ES+NQ+YM baja de Sh=0,685 (t=2,56) a Mini Sh=0,387 (t=1,45, DESC 0,369, REP 0,498; Micro MES/MNQ/MYM Sh=0,338 t=1,26; Bruto Sh=0,529 t=1,98). Placebo ATJ-28: +7,42 vs +0,76 pb (+6,66 pb/ev, Welch t=1,29). Post-2015-03: Sh=0,234 (t=0,68), 2022+: Sh=0,929 (t=1,74); sin top-5 eventos t=0,21. Transferencia: EMD +4,64 pb (t=0,80), RTY +3,94 (t=0,56), GC +2,70 (t=0,51), Europa negativa (DAX -0,21, EuroStoxx -0,73, FTSE -0,42), Nikkei +0,37. Plan K27/K42 en 41 eventos de HOLDOUT A5: potencia 0,235 (alfa=0,05) y 0,085 (LORD++ alfa=0,01094).
   - Dónde: ES, NQ, YM, EMD, RTY, GC (M1 NT8) y DAX, EuroStoxx, FTSE, Nikkei (M1DK K58), 2008-01 → 2026-09 DESC+REP

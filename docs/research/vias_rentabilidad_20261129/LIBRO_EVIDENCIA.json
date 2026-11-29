@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "fecha": "2026-11-29",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
@@ -429,17 +429,117 @@
   }
  ],
  "correlaciones": {
+  "MOTOR_V2|CARRIL2": {
+   "r": -0.085,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 144 meses DESC+REP, IC90 [-0.22, 0.053]"
+  },
+  "MOTOR_V2|MACRO_RP": {
+   "r": 0.017,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 144 meses DESC+REP, IC90 [-0.121, 0.154]"
+  },
+  "MOTOR_V2|MVC1": {
+   "r": 0.492,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 144 meses DESC+REP, IC90 [0.381, 0.59]"
+  },
+  "MOTOR_V2|CM4": {
+   "r": 0.072,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 45 meses DESC+REP, IC90 [-0.18, 0.314]"
+  },
+  "MOTOR_V2|OFI": {
+   "r": 0.3,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 45 meses DESC+REP, IC90 [0.056, 0.51]"
+  },
+  "MOTOR_V2|CRIPTO_V3": {
+   "r": -0.14,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 45 meses DESC+REP, IC90 [-0.376, 0.112]"
+  },
+  "MOTOR_V2|NQ_TR": {
+   "r": 0.081,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 45 meses DESC+REP, IC90 [-0.171, 0.323]"
+  },
   "CARRIL2|MACRO_RP": {
-   "r": 0.2,
-   "fuente": "0,148 en 249 m; 0,548 en el HOLDOUT de 18 m"
+   "r": 0.043,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 186 meses DESC+REP, IC90 [-0.078, 0.163]"
   },
   "CARRIL2|MVC1": {
    "r": -0.036,
-   "fuente": "macro_cta_vrp"
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 186 meses DESC+REP, IC90 [-0.156, 0.085]"
+  },
+  "CARRIL2|CM4": {
+   "r": -0.007,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.24, 0.226]"
+  },
+  "CARRIL2|OFI": {
+   "r": -0.23,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.439, 0.004]"
+  },
+  "CARRIL2|CRIPTO_V3": {
+   "r": 0.15,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.086, 0.37]"
+  },
+  "CARRIL2|NQ_TR": {
+   "r": 0.12,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.116, 0.344]"
   },
   "MACRO_RP|MVC1": {
-   "r": 0.05,
-   "fuente": "corr RP4 +0,046"
+   "r": 0.046,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 186 meses DESC+REP, IC90 [-0.076, 0.166]"
+  },
+  "MACRO_RP|CM4": {
+   "r": -0.031,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.262, 0.203]"
+  },
+  "MACRO_RP|OFI": {
+   "r": 0.06,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.175, 0.289]"
+  },
+  "MACRO_RP|CRIPTO_V3": {
+   "r": -0.043,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.273, 0.192]"
+  },
+  "MACRO_RP|NQ_TR": {
+   "r": 0.341,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [0.118, 0.532]"
+  },
+  "MVC1|CM4": {
+   "r": -0.106,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.331, 0.131]"
+  },
+  "MVC1|OFI": {
+   "r": 0.065,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.171, 0.293]"
+  },
+  "MVC1|CRIPTO_V3": {
+   "r": -0.063,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.291, 0.173]"
+  },
+  "MVC1|NQ_TR": {
+   "r": 0.142,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.094, 0.363]"
+  },
+  "CM4|OFI": {
+   "r": 0.442,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [0.233, 0.612]"
+  },
+  "CM4|CRIPTO_V3": {
+   "r": 0.536,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [0.347, 0.684]"
+  },
+  "CM4|NQ_TR": {
+   "r": -0.336,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.528, -0.112]"
+  },
+  "OFI|CRIPTO_V3": {
+   "r": -0.021,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.253, 0.213]"
+  },
+  "OFI|NQ_TR": {
+   "r": -0.011,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.244, 0.222]"
+  },
+  "CRIPTO_V3|NQ_TR": {
+   "r": -0.207,
+   "fuente": "MEDIDA 2026-11-29 (CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.42, 0.027]"
   },
   "CARRIL2|PRE_FOMC": {
    "r": -0.038,
@@ -456,38 +556,6 @@
   "FXF3|PRE_FOMC": {
    "r": -0.141,
    "fuente": "fx_macro_fix"
-  },
-  "CARRIL2|MOTOR_V2": {
-   "r": 0.4,
-   "fuente": "NO MEDIDA: ambos con exposición a índices"
-  },
-  "MACRO_RP|MOTOR_V2": {
-   "r": 0.3,
-   "fuente": "NO MEDIDA: el motor incluye ETF no-equity"
-  },
-  "MVC1|MOTOR_V2": {
-   "r": 0.3,
-   "fuente": "NO MEDIDA: el motor incluye tendencia"
-  },
-  "OFI|CM4": {
-   "r": 0.44,
-   "fuente": "perpetuos DR 51 m"
-  },
-  "CM4|CRIPTO_V3": {
-   "r": 0.42,
-   "fuente": "corr XSMOM en perpetuos"
-  },
-  "OFI|CRIPTO_V3": {
-   "r": -0.009,
-   "fuente": "holdout_a5_nocme"
-  },
-  "CARRIL2|OFI": {
-   "r": -0.145,
-   "fuente": "cartera_operativa"
-  },
-  "CARRIL2|CRIPTO_V3": {
-   "r": 0.026,
-   "fuente": "cartera_operativa"
   },
   "NQ_TR|RQ5": {
    "r": -0.18,
