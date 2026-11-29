@@ -1,0 +1,1049 @@
+{
+ "adenda": "ADENDA_K66_FINANCIACION.md",
+ "paridad_dr": 0.0,
+ "dr_16_origenes": {
+  "total_sin_corregir": {
+   "meses": 144,
+   "sh": 0.853,
+   "t": 2.96,
+   "p_1c": 0.0016
+  },
+  "exceso": {
+   "meses": 144,
+   "sh": 0.558,
+   "t": 1.93,
+   "p_1c": 0.0266
+  }
+ },
+ "holdout_regla_congelada_en_exceso": {
+  "primario": {
+   "total": {
+    "meses": 51,
+    "sh": 0.837,
+    "t": 1.73,
+    "p_1c": 0.0422,
+    "ic95_sh": [
+     -0.114,
+     1.788
+    ],
+    "mde_sh_p80": 1.206
+   },
+   "veredicto": "CONFIRMA"
+  },
+  "secundarios": {
+   "timing": {
+    "meses": 51,
+    "sh": 1.168,
+    "t": 2.41,
+    "p_1c": 0.008
+   },
+   "sin_reglas_carril2": {
+    "meses": 51,
+    "sh": 0.567,
+    "t": 1.17,
+    "p_1c": 0.1214
+   },
+   "residuo_contra_carril2": {
+    "meses": 51,
+    "sh": 0.982,
+    "t": 2.02,
+    "p_1c": 0.0215,
+    "beta": -0.0001,
+    "corr": -0.119
+   },
+   "stouffer_dr_holdout": 2.59,
+   "t_dr": 1.93
+  }
+ },
+ "diseno_en_el_pasado_en_exceso": {
+  "prueba_contada": {
+   "meses": 189,
+   "sh": 0.352,
+   "t": 1.4,
+   "p_1c": 0.0813,
+   "ic95_sh": [
+    -0.142,
+    0.846
+   ],
+   "mde_sh_p80": 0.627,
+   "veredicto": "NO_CONCLUYENTE"
+  },
+  "curva_por_antiguedad_anios": {
+   "0": {
+    "n_meses": 201,
+    "sh": 0.625,
+    "ret_anual": 0.0649
+   },
+   "1": {
+    "n_meses": 189,
+    "sh": 0.518,
+    "ret_anual": 0.0535
+   },
+   "2": {
+    "n_meses": 177,
+    "sh": 0.571,
+    "ret_anual": 0.0605
+   },
+   "3": {
+    "n_meses": 165,
+    "sh": 0.375,
+    "ret_anual": 0.0416
+   },
+   "4": {
+    "n_meses": 153,
+    "sh": 0.31,
+    "ret_anual": 0.0309
+   },
+   "5": {
+    "n_meses": 141,
+    "sh": 0.433,
+    "ret_anual": 0.0445
+   },
+   "6": {
+    "n_meses": 129,
+    "sh": 0.551,
+    "ret_anual": 0.059
+   },
+   "7": {
+    "n_meses": 117,
+    "sh": 0.502,
+    "ret_anual": 0.0491
+   },
+   "8": {
+    "n_meses": 105,
+    "sh": 0.481,
+    "ret_anual": 0.0507
+   },
+   "9": {
+    "n_meses": 93,
+    "sh": 0.221,
+    "ret_anual": 0.0237
+   },
+   "10": {
+    "n_meses": 81,
+    "sh": 0.006,
+    "ret_anual": 0.0007
+   },
+   "11": {
+    "n_meses": 69,
+    "sh": 0.059,
+    "ret_anual": 0.0067
+   },
+   "12": {
+    "n_meses": 57,
+    "sh": -0.162,
+    "ret_anual": -0.019
+   },
+   "13": {
+    "n_meses": 45,
+    "sh": -0.63,
+    "ret_anual": -0.0717
+   },
+   "14": {
+    "n_meses": 33,
+    "sh": -0.306,
+    "ret_anual": -0.0343
+   },
+   "15": {
+    "n_meses": 21,
+    "sh": -0.478,
+    "ret_anual": -0.04
+   },
+   "16": {
+    "n_meses": 9,
+    "sh": -0.661,
+    "ret_anual": -0.0846
+   }
+  },
+  "por_origen": {
+   "2010": {
+    "congelado": {
+     "meses": 201,
+     "sh": 0.116,
+     "t": 0.47,
+     "p_1c": 0.3177,
+     "ret_anual": 0.0102,
+     "acumulado": 0.1266,
+     "caida_max": -0.2935,
+     "pct_anios_pos": 0.529,
+     "desde": "2010-01-04",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 201,
+     "sh": 0.625,
+     "t": 2.56,
+     "p_1c": 0.0053,
+     "ret_anual": 0.0649,
+     "acumulado": 1.7326,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.588,
+     "desde": "2010-01-04",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 51,
+     "sh": 0.04,
+     "t": 0.08,
+     "p_1c": 0.4673
+    },
+    "timing_congelado": {
+     "meses": 201,
+     "sh": 0.358,
+     "t": 1.46,
+     "p_1c": 0.0716
+    }
+   },
+   "2011": {
+    "congelado": {
+     "meses": 189,
+     "sh": 0.127,
+     "t": 0.5,
+     "p_1c": 0.3072,
+     "ret_anual": 0.0095,
+     "acumulado": 0.1132,
+     "caida_max": -0.2416,
+     "pct_anios_pos": 0.438,
+     "desde": "2011-01-03",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 189,
+     "sh": 0.577,
+     "t": 2.29,
+     "p_1c": 0.011,
+     "ret_anual": 0.0615,
+     "acumulado": 1.4331,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.562,
+     "desde": "2011-01-03",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 48,
+     "sh": -0.379,
+     "t": -0.76,
+     "p_1c": 0.776
+    },
+    "timing_congelado": {
+     "meses": 189,
+     "sh": 0.446,
+     "t": 1.77,
+     "p_1c": 0.0385
+    }
+   },
+   "2012": {
+    "congelado": {
+     "meses": 177,
+     "sh": -0.023,
+     "t": -0.09,
+     "p_1c": 0.5348,
+     "ret_anual": -0.0018,
+     "acumulado": -0.072,
+     "caida_max": -0.2821,
+     "pct_anios_pos": 0.4,
+     "desde": "2012-01-03",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 177,
+     "sh": 0.575,
+     "t": 2.21,
+     "p_1c": 0.0136,
+     "ret_anual": 0.0626,
+     "acumulado": 1.3296,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.533,
+     "desde": "2012-01-03",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 45,
+     "sh": -0.539,
+     "t": -1.04,
+     "p_1c": 0.8518
+    },
+    "timing_congelado": {
+     "meses": 177,
+     "sh": 0.341,
+     "t": 1.31,
+     "p_1c": 0.0953
+    }
+   },
+   "2013": {
+    "congelado": {
+     "meses": 165,
+     "sh": 0.121,
+     "t": 0.45,
+     "p_1c": 0.3275,
+     "ret_anual": 0.0142,
+     "acumulado": 0.1111,
+     "caida_max": -0.4841,
+     "pct_anios_pos": 0.571,
+     "desde": "2013-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 165,
+     "sh": 0.631,
+     "t": 2.34,
+     "p_1c": 0.0096,
+     "ret_anual": 0.0696,
+     "acumulado": 1.4127,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.571,
+     "desde": "2013-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 42,
+     "sh": -0.024,
+     "t": -0.04,
+     "p_1c": 0.5177
+    },
+    "timing_congelado": {
+     "meses": 165,
+     "sh": 0.424,
+     "t": 1.57,
+     "p_1c": 0.0581
+    }
+   },
+   "2014": {
+    "congelado": {
+     "meses": 153,
+     "sh": 0.637,
+     "t": 2.28,
+     "p_1c": 0.0114,
+     "ret_anual": 0.0839,
+     "acumulado": 1.6484,
+     "caida_max": -0.3451,
+     "pct_anios_pos": 0.538,
+     "desde": "2014-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 153,
+     "sh": 0.708,
+     "t": 2.53,
+     "p_1c": 0.0057,
+     "ret_anual": 0.0781,
+     "acumulado": 1.5192,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.615,
+     "desde": "2014-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 39,
+     "sh": 1.327,
+     "t": 2.39,
+     "p_1c": 0.0084
+    },
+    "timing_congelado": {
+     "meses": 153,
+     "sh": 0.851,
+     "t": 3.04,
+     "p_1c": 0.0012
+    }
+   },
+   "2015": {
+    "congelado": {
+     "meses": 141,
+     "sh": 0.353,
+     "t": 1.21,
+     "p_1c": 0.1133,
+     "ret_anual": 0.0415,
+     "acumulado": 0.5041,
+     "caida_max": -0.3308,
+     "pct_anios_pos": 0.583,
+     "desde": "2015-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 141,
+     "sh": 0.589,
+     "t": 2.02,
+     "p_1c": 0.0217,
+     "ret_anual": 0.0628,
+     "acumulado": 0.9563,
+     "caida_max": -0.2568,
+     "pct_anios_pos": 0.583,
+     "desde": "2015-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 36,
+     "sh": 0.643,
+     "t": 1.11,
+     "p_1c": 0.1327
+    },
+    "timing_congelado": {
+     "meses": 141,
+     "sh": 0.586,
+     "t": 2.01,
+     "p_1c": 0.0223
+    }
+   },
+   "2016": {
+    "congelado": {
+     "meses": 129,
+     "sh": 0.414,
+     "t": 1.36,
+     "p_1c": 0.0875,
+     "ret_anual": 0.0379,
+     "acumulado": 0.4191,
+     "caida_max": -0.2802,
+     "pct_anios_pos": 0.545,
+     "desde": "2016-01-04",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 129,
+     "sh": 0.736,
+     "t": 2.41,
+     "p_1c": 0.0079,
+     "ret_anual": 0.0759,
+     "acumulado": 1.1245,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.636,
+     "desde": "2016-01-04",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 33,
+     "sh": 0.555,
+     "t": 0.92,
+     "p_1c": 0.1787
+    },
+    "timing_congelado": {
+     "meses": 129,
+     "sh": 0.642,
+     "t": 2.1,
+     "p_1c": 0.0177
+    }
+   },
+   "2017": {
+    "congelado": {
+     "meses": 117,
+     "sh": 0.617,
+     "t": 1.93,
+     "p_1c": 0.027,
+     "ret_anual": 0.07,
+     "acumulado": 0.8681,
+     "caida_max": -0.3559,
+     "pct_anios_pos": 0.7,
+     "desde": "2017-01-03",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 117,
+     "sh": 0.817,
+     "t": 2.55,
+     "p_1c": 0.0053,
+     "ret_anual": 0.0871,
+     "acumulado": 1.2073,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.7,
+     "desde": "2017-01-03",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 30,
+     "sh": 0.962,
+     "t": 1.52,
+     "p_1c": 0.0641
+    },
+    "timing_congelado": {
+     "meses": 117,
+     "sh": 0.815,
+     "t": 2.55,
+     "p_1c": 0.0055
+    }
+   },
+   "2018": {
+    "congelado": {
+     "meses": 105,
+     "sh": 0.9,
+     "t": 2.66,
+     "p_1c": 0.0039,
+     "ret_anual": 0.0877,
+     "acumulado": 1.0429,
+     "caida_max": -0.1832,
+     "pct_anios_pos": 0.667,
+     "desde": "2018-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 105,
+     "sh": 0.836,
+     "t": 2.47,
+     "p_1c": 0.0067,
+     "ret_anual": 0.092,
+     "acumulado": 1.1204,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.667,
+     "desde": "2018-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 27,
+     "sh": 1.504,
+     "t": 2.26,
+     "p_1c": 0.012
+    },
+    "timing_congelado": {
+     "meses": 105,
+     "sh": 1.088,
+     "t": 3.22,
+     "p_1c": 0.0006
+    }
+   },
+   "2019": {
+    "congelado": {
+     "meses": 93,
+     "sh": 0.318,
+     "t": 0.89,
+     "p_1c": 0.188,
+     "ret_anual": 0.0324,
+     "acumulado": 0.2316,
+     "caida_max": -0.3273,
+     "pct_anios_pos": 0.625,
+     "desde": "2019-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 93,
+     "sh": 1.043,
+     "t": 2.9,
+     "p_1c": 0.0018,
+     "ret_anual": 0.1152,
+     "acumulado": 1.3375,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.75,
+     "desde": "2019-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 24,
+     "sh": 0.62,
+     "t": 0.88,
+     "p_1c": 0.1902
+    },
+    "timing_congelado": {
+     "meses": 93,
+     "sh": 0.634,
+     "t": 1.77,
+     "p_1c": 0.0387
+    }
+   },
+   "2020": {
+    "congelado": {
+     "meses": 81,
+     "sh": 0.452,
+     "t": 1.17,
+     "p_1c": 0.1203,
+     "ret_anual": 0.0699,
+     "acumulado": 0.5043,
+     "caida_max": -0.3921,
+     "pct_anios_pos": 0.571,
+     "desde": "2020-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 81,
+     "sh": 1.03,
+     "t": 2.68,
+     "p_1c": 0.0037,
+     "ret_anual": 0.1188,
+     "acumulado": 1.1417,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.714,
+     "desde": "2020-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 21,
+     "sh": 0.402,
+     "t": 0.53,
+     "p_1c": 0.2972
+    },
+    "timing_congelado": {
+     "meses": 81,
+     "sh": 0.865,
+     "t": 2.25,
+     "p_1c": 0.0123
+    }
+   },
+   "2021": {
+    "congelado": {
+     "meses": 69,
+     "sh": 0.386,
+     "t": 0.93,
+     "p_1c": 0.1773,
+     "ret_anual": 0.0486,
+     "acumulado": 0.2728,
+     "caida_max": -0.264,
+     "pct_anios_pos": 0.5,
+     "desde": "2021-01-04",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 69,
+     "sh": 0.838,
+     "t": 2.01,
+     "p_1c": 0.0223,
+     "ret_anual": 0.0898,
+     "acumulado": 0.6271,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.667,
+     "desde": "2021-01-04",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 18,
+     "sh": -0.003,
+     "t": -0.0,
+     "p_1c": 0.5014
+    },
+    "timing_congelado": {
+     "meses": 69,
+     "sh": 0.958,
+     "t": 2.3,
+     "p_1c": 0.0108
+    }
+   },
+   "2022": {
+    "congelado": {
+     "meses": 57,
+     "sh": 0.458,
+     "t": 1.0,
+     "p_1c": 0.1592,
+     "ret_anual": 0.0552,
+     "acumulado": 0.2616,
+     "caida_max": -0.2018,
+     "pct_anios_pos": 0.4,
+     "desde": "2022-01-04",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 57,
+     "sh": 0.773,
+     "t": 1.69,
+     "p_1c": 0.046,
+     "ret_anual": 0.0856,
+     "acumulado": 0.4624,
+     "caida_max": -0.2051,
+     "pct_anios_pos": 0.6,
+     "desde": "2022-01-04",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 15,
+     "sh": 0.332,
+     "t": 0.37,
+     "p_1c": 0.3553
+    },
+    "timing_congelado": {
+     "meses": 57,
+     "sh": 0.95,
+     "t": 2.07,
+     "p_1c": 0.0192
+    }
+   },
+   "2023": {
+    "congelado": {
+     "meses": 45,
+     "sh": -0.167,
+     "t": -0.32,
+     "p_1c": 0.6272,
+     "ret_anual": -0.0179,
+     "acumulado": -0.0866,
+     "caida_max": -0.1958,
+     "pct_anios_pos": 0.25,
+     "desde": "2023-01-03",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 45,
+     "sh": 0.331,
+     "t": 0.64,
+     "p_1c": 0.2606,
+     "ret_anual": 0.0335,
+     "acumulado": 0.1106,
+     "caida_max": -0.1958,
+     "pct_anios_pos": 0.5,
+     "desde": "2023-01-03",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 12,
+     "sh": -0.63,
+     "t": -0.63,
+     "p_1c": 0.7358
+    },
+    "timing_congelado": {
+     "meses": 45,
+     "sh": 0.125,
+     "t": 0.24,
+     "p_1c": 0.4041
+    }
+   },
+   "2024": {
+    "congelado": {
+     "meses": 33,
+     "sh": 0.915,
+     "t": 1.52,
+     "p_1c": 0.0646,
+     "ret_anual": 0.0855,
+     "acumulado": 0.2474,
+     "caida_max": -0.0918,
+     "pct_anios_pos": 1.0,
+     "desde": "2024-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 33,
+     "sh": 0.739,
+     "t": 1.23,
+     "p_1c": 0.1103,
+     "ret_anual": 0.0681,
+     "acumulado": 0.1907,
+     "caida_max": -0.0918,
+     "pct_anios_pos": 0.667,
+     "desde": "2024-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 9,
+     "sh": 0.539,
+     "t": 0.47,
+     "p_1c": 0.3205
+    },
+    "timing_congelado": {
+     "meses": 33,
+     "sh": 1.874,
+     "t": 3.11,
+     "p_1c": 0.0009
+    }
+   },
+   "2025": {
+    "congelado": {
+     "meses": 21,
+     "sh": 1.452,
+     "t": 1.92,
+     "p_1c": 0.0273,
+     "ret_anual": 0.1114,
+     "acumulado": 0.2061,
+     "caida_max": -0.0619,
+     "pct_anios_pos": 1.0,
+     "desde": "2025-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 21,
+     "sh": 1.124,
+     "t": 1.49,
+     "p_1c": 0.0685,
+     "ret_anual": 0.0845,
+     "acumulado": 0.152,
+     "caida_max": -0.0808,
+     "pct_anios_pos": 0.5,
+     "desde": "2025-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 6,
+     "sh": 1.625,
+     "t": 1.15,
+     "p_1c": 0.1253
+    },
+    "timing_congelado": {
+     "meses": 21,
+     "sh": 2.53,
+     "t": 3.35,
+     "p_1c": 0.0004
+    }
+   },
+   "2026": {
+    "congelado": {
+     "meses": 9,
+     "sh": -0.402,
+     "t": -0.35,
+     "p_1c": 0.6362,
+     "ret_anual": -0.0305,
+     "acumulado": -0.0246,
+     "caida_max": -0.0808,
+     "pct_anios_pos": 0.0,
+     "desde": "2026-01-02",
+     "hasta": "2026-09-30"
+    },
+    "regenerado_cada_12m": {
+     "meses": 9,
+     "sh": -0.402,
+     "t": -0.35,
+     "p_1c": 0.6362,
+     "ret_anual": -0.0305,
+     "acumulado": -0.0246,
+     "caida_max": -0.0808,
+     "pct_anios_pos": 0.0,
+     "desde": "2026-01-02",
+     "hasta": "2026-09-30"
+    },
+    "congelado_solo_holdout": {
+     "meses": 3,
+     "sh": -0.234,
+     "t": -0.12,
+     "p_1c": 0.5466
+    },
+    "timing_congelado": {
+     "meses": 9,
+     "sh": 1.39,
+     "t": 1.2,
+     "p_1c": 0.1144
+    }
+   }
+  },
+  "regenerado_2010_hoy": {
+   "meses": 201,
+   "sh": 0.625,
+   "t": 2.56,
+   "p_1c": 0.0053,
+   "ret_anual": 0.0649,
+   "acumulado": 1.7326,
+   "caida_max": -0.2568,
+   "pct_anios_pos": 0.588,
+   "desde": "2010-01-04",
+   "hasta": "2026-09-30"
+  }
+ },
+ "cartera_vigente_regla_congelada": {
+  "apalancamiento_10pct_vol": 3.402,
+  "estrategias": [
+   {
+    "strat_id": "EMA20_100_LS__SHY",
+    "rule_name": "EMA20_100_LS",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "LS",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 4.88,
+    "sh_desarrollo": 1.27
+   },
+   {
+    "strat_id": "DONCH50_C_LS__SHY",
+    "rule_name": "DONCH50_C_LS",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "LS",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 4.24,
+    "sh_desarrollo": 1.11
+   },
+   {
+    "strat_id": "TSMOM126_LS__SHY",
+    "rule_name": "TSMOM126_LS",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "LS",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 4.12,
+    "sh_desarrollo": 1.08
+   },
+   {
+    "strat_id": "H1_TSMOM24_LS__USDJPY_H1",
+    "rule_name": "H1_TSMOM24_LS",
+    "asset_key": "USDJPY_H1",
+    "timeframe": "H1",
+    "direction_type": "LS",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 3.85,
+    "sh_desarrollo": 1.01
+   },
+   {
+    "strat_id": "DONCH20_C_L__SHY",
+    "rule_name": "DONCH20_C_L",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "L",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 3.85,
+    "sh_desarrollo": 1.0
+   },
+   {
+    "strat_id": "TOM_L__SHY",
+    "rule_name": "TOM_L",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "L",
+    "archetype": "CALENDAR_SESS",
+    "t_desarrollo": 3.84,
+    "sh_desarrollo": 1.0
+   },
+   {
+    "strat_id": "IBS_L__NQ",
+    "rule_name": "IBS_L",
+    "asset_key": "NQ",
+    "timeframe": "D1",
+    "direction_type": "L",
+    "archetype": "MEAN_REV",
+    "t_desarrollo": 3.73,
+    "sh_desarrollo": 0.97
+   },
+   {
+    "strat_id": "TOM_L__IEI",
+    "rule_name": "TOM_L",
+    "asset_key": "IEI",
+    "timeframe": "D1",
+    "direction_type": "L",
+    "archetype": "CALENDAR_SESS",
+    "t_desarrollo": 3.56,
+    "sh_desarrollo": 0.95
+   },
+   {
+    "strat_id": "EMA10_40_LS__SHY",
+    "rule_name": "EMA10_40_LS",
+    "asset_key": "SHY",
+    "timeframe": "D1",
+    "direction_type": "LS",
+    "archetype": "TREND_BO",
+    "t_desarrollo": 3.51,
+    "sh_desarrollo": 0.92
+   },
+   {
+    "strat_id": "TURN_TUE_L__XLK",
+    "rule_name": "TURN_TUE_L",
+    "asset_key": "XLK",
+    "timeframe": "D1",
+    "direction_type": "L",
+    "archetype": "CALENDAR_SESS",
+    "t_desarrollo": 3.33,
+    "sh_desarrollo": 0.87
+   }
+  ]
+ },
+ "diagnostico_dr_seleccion_por_exceso": {
+  "walk_forward_16_origenes": {
+   "meses": 144,
+   "sh": 0.327,
+   "t": 1.13,
+   "p_1c": 0.1287
+  },
+  "regenerado_2010_hoy_solo_dr": {
+   "meses": 150,
+   "sh": 0.312,
+   "t": 1.1,
+   "p_1c": 0.1351,
+   "ret_anual": 0.0301,
+   "acumulado": 0.3659,
+   "caida_max": -0.2432,
+   "pct_anios_pos": 0.647,
+   "desde": "2010-01-04",
+   "hasta": "2026-08-28"
+  },
+  "cartera_vigente": {
+   "apalancamiento_10pct_vol": 2.961,
+   "estrategias": [
+    {
+     "strat_id": "H1_TSMOM24_LS__USDJPY_H1",
+     "rule_name": "H1_TSMOM24_LS",
+     "asset_key": "USDJPY_H1",
+     "timeframe": "H1",
+     "direction_type": "LS",
+     "archetype": "TREND_BO",
+     "t_desarrollo": 3.85,
+     "sh_desarrollo": 1.01
+    },
+    {
+     "strat_id": "IBS_L__NQ",
+     "rule_name": "IBS_L",
+     "asset_key": "NQ",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "MEAN_REV",
+     "t_desarrollo": 3.73,
+     "sh_desarrollo": 0.97
+    },
+    {
+     "strat_id": "TURN_TUE_L__XLK",
+     "rule_name": "TURN_TUE_L",
+     "asset_key": "XLK",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "CALENDAR_SESS",
+     "t_desarrollo": 3.24,
+     "sh_desarrollo": 0.85
+    },
+    {
+     "strat_id": "IBS_L__ES",
+     "rule_name": "IBS_L",
+     "asset_key": "ES",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "MEAN_REV",
+     "t_desarrollo": 3.08,
+     "sh_desarrollo": 0.81
+    },
+    {
+     "strat_id": "TOM_L__IEI",
+     "rule_name": "TOM_L",
+     "asset_key": "IEI",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "CALENDAR_SESS",
+     "t_desarrollo": 2.86,
+     "sh_desarrollo": 0.77
+    },
+    {
+     "strat_id": "RSI2_L__NQ",
+     "rule_name": "RSI2_L",
+     "asset_key": "NQ",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "MEAN_REV",
+     "t_desarrollo": 2.61,
+     "sh_desarrollo": 0.68
+    },
+    {
+     "strat_id": "TOM_L__TIP",
+     "rule_name": "TOM_L",
+     "asset_key": "TIP",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "CALENDAR_SESS",
+     "t_desarrollo": 2.55,
+     "sh_desarrollo": 0.67
+    },
+    {
+     "strat_id": "TURN_TUE_L__SPY",
+     "rule_name": "TURN_TUE_L",
+     "asset_key": "SPY",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "CALENDAR_SESS",
+     "t_desarrollo": 2.5,
+     "sh_desarrollo": 0.65
+    },
+    {
+     "strat_id": "TSMOM126_LS__GLD",
+     "rule_name": "TSMOM126_LS",
+     "asset_key": "GLD",
+     "timeframe": "D1",
+     "direction_type": "LS",
+     "archetype": "TREND_BO",
+     "t_desarrollo": 2.46,
+     "sh_desarrollo": 0.64
+    },
+    {
+     "strat_id": "RSI2_L__XLK",
+     "rule_name": "RSI2_L",
+     "asset_key": "XLK",
+     "timeframe": "D1",
+     "direction_type": "L",
+     "archetype": "MEAN_REV",
+     "t_desarrollo": 2.44,
+     "sh_desarrollo": 0.64
+    }
+   ]
+  }
+ }
+}

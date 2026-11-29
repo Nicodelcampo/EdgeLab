@@ -33,6 +33,13 @@ El proceso local (PID 14668) **terminó a las ~18:51 sin completar**: escribió 
 
 **Si subís `data/metasimu_cache/` completo, `data/m1dk/` puede no hacer falta**: `datos_v2.load_or_build_bars_v2` reusa las barras cacheadas (`barras_v2/` o `barras_v1/`) antes de ir a los CSV. Verificalo: si falta alguna serie del cache, va a buscar el CSV y falla sin él.
 
+## Paso previo que faltaba (agregado por Claude, 2026-11-29)
+La etapa 2 lee `data/metasimu_cache/catalogo_v2.parquet` y `universo_v2.npz`. Si no existen, antes hay que correr:
+```bash
+python -u tools/metasimu_v2_m1_universo.py
+```
+Sin ese paso, la corrida unificada falla al empezar la etapa 2 (pasó en la nube el 2026-11-29).
+
 ## Cómo lanzarlo
 
 ```bash

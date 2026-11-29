@@ -1,0 +1,878 @@
+{
+ "post": {
+  "CARRIL2": {
+   "media": 0.4737556347625538,
+   "sd": 0.23792794606038012,
+   "p_pos": 0.9766534106736248,
+   "p_03": 0.7667500849915693,
+   "q20": 0.274,
+   "q80": 0.6739999999999999,
+   "limpias": [
+    "HOLDOUT A5 63 m, apertura única (holdout_a5_nocme_20261127/RESULTADO.md)",
+    "transferencia a 8 índices extranjeros desde 2009 (confianza_sin_forward_20261127 §1)"
+   ],
+   "peso_dato": 0.7735611691965685,
+   "mezcla": false
+  },
+  "MACRO_RP": {
+   "media": 0.2614940577249575,
+   "sd": 0.2472256930290987,
+   "p_pos": 0.854445568943786,
+   "p_03": 0.4373171528551806,
+   "q20": 0.052999999999999936,
+   "q80": 0.4700000000000002,
+   "limpias": [
+    "HOLDOUT A5 63 m (holdout_a5_nocme_20261127) − 0,2 (K66: retorno total de ETF sin restar la tasa; quita declarada ≈ tasa media / vol, pendiente de remedir)"
+   ],
+   "peso_dato": 0.32088285229202074,
+   "mezcla": false
+  },
+  "MVC1": {
+   "media": 0.15490822569680493,
+   "sd": 0.230448975080315,
+   "p_pos": 0.7485815245322014,
+   "p_03": 0.2637669739340778,
+   "q20": -0.039000000000000146,
+   "q80": 0.3490000000000002,
+   "limpias": [
+    "TSMOM 14 ETF, hipótesis única pre-registrada, DESC (tendencia_no_equity_20261127) − 0,2 (K66: retorno total de ETF sin restar la tasa; quita declarada ≈ tasa media / vol, pendiente de remedir)"
+   ],
+   "peso_dato": 0.4099252209381372,
+   "mezcla": false
+  },
+  "FXF3": {
+   "media": 1.3931997916438732e-17,
+   "sd": 0.29999999999999993,
+   "p_pos": 0.4993350961993861,
+   "p_03": 0.15825219343773633,
+   "q20": -0.2519999999999998,
+   "q80": 0.2520000000000002,
+   "limpias": [],
+   "peso_dato": 0.0,
+   "mezcla": false
+  },
+  "PRE_FOMC": {
+   "media": 0.1291034482758621,
+   "sd": 0.2678136253647945,
+   "p_pos": 0.6844566367912808,
+   "p_03": 0.26109123844557713,
+   "q20": -0.09600000000000009,
+   "q80": 0.355,
+   "limpias": [
+    "post-publicación 2015+ (pre_fomc_limpio_20261127)"
+   ],
+   "peso_dato": 0.5517241379302159,
+   "mezcla": false
+  },
+  "OFI": {
+   "media": 0.49131192660550477,
+   "sd": 0.35838577953439654,
+   "p_pos": 0.9145796857456423,
+   "p_03": 0.7027826557931611,
+   "q20": 0.18999999999999995,
+   "q80": 0.7930000000000001,
+   "limpias": [
+    "HOLDOUT A5 18 m (holdout_a5_nocme_20261127)",
+    "spot 2018-05..2020-12 no mirado, compra-venta (cripto_ofi_pre_2017_2020_20261128)"
+   ],
+   "peso_dato": 0.4862385133805581,
+   "mezcla": false
+  },
+  "CM4": {
+   "media": 0.541818181818182,
+   "sd": 0.3988620176087328,
+   "p_pos": 0.9126343126672555,
+   "p_03": 0.7274161025178967,
+   "q20": 0.20599999999999996,
+   "q80": 0.8780000000000001,
+   "limpias": [
+    "spot 2018-05..2020-12 no mirado, fórmula congelada (cripto_cm4_pre_2017_2020_20261128)"
+   ],
+   "peso_dato": 0.36363634043728243,
+   "mezcla": false
+  },
+  "CRIPTO_V3": {
+   "media": 0.1344545454548594,
+   "sd": 0.4264014327100669,
+   "p_pos": 0.623296946208437,
+   "p_03": 0.3484859949728315,
+   "q20": -0.22399999999999975,
+   "q80": 0.4929999999999999,
+   "limpias": [
+    "HOLDOUT A5 18 m"
+   ],
+   "peso_dato": 0.2727272462179733,
+   "mezcla": false
+  },
+  "MOTOR_V2": {
+   "media": 0.3387857142857143,
+   "sd": 0.3086066999241839,
+   "p_pos": 0.8634981304605118,
+   "p_03": 0.5493660948720418,
+   "q20": 0.07900000000000018,
+   "q80": 0.5990000000000002,
+   "limpias": [
+    "HOLDOUT A5 51 m, apertura única autorizada por Nico, regla congelada, exceso de caja (metasimu_v2_holdout_20261129/RESULTADO_EXCESO.json)"
+   ],
+   "peso_dato": 0.40476190476081786,
+   "mezcla": false
+  },
+  "NQ_TR": {
+   "media": 0.66,
+   "sd": 0.6741846927956759,
+   "p_pos": 0.7736560919576256,
+   "p_03": 0.5534114514686103,
+   "q20": -0.020999999999999908,
+   "q80": 1.3399999999999999,
+   "limpias": [],
+   "peso_dato": 0.0,
+   "mezcla": true
+  },
+  "RQ5": {
+   "media": 0.14934306569343064,
+   "sd": 0.295958174200194,
+   "p_pos": 0.692489564111586,
+   "p_03": 0.3047673585299707,
+   "q20": -0.10000000000000009,
+   "q80": 0.39800000000000013,
+   "limpias": [
+    "HOLDOUT A5 (n 1.871, +0,027 R/op, p 0,23, F-RQ5-HOLDOUT-NO-CONCLUYENTE)"
+   ],
+   "peso_dato": 0.45255474452454825,
+   "mezcla": false
+  },
+  "SOM_FRANKLIN": {
+   "media": 0.14999999999999997,
+   "sd": 0.29999999999999993,
+   "p_pos": 0.69087552273615,
+   "p_03": 0.30795092617474695,
+   "q20": -0.10199999999999987,
+   "q80": 0.40200000000000014,
+   "limpias": [],
+   "peso_dato": 0.0,
+   "mezcla": false
+  },
+  "BONOS_GD30_AL30": {
+   "media": -0.1622033893762782,
+   "sd": 0.450987615372598,
+   "p_pos": 0.35913518116781296,
+   "p_03": 0.1524509188189187,
+   "q20": -0.5419999999999998,
+   "q80": 0.21700000000000008,
+   "limpias": [
+    "REP 11 m con costo de rueda (bonos_rotacion_20261127)"
+   ],
+   "peso_dato": 0.18644065346327654,
+   "mezcla": false
+  }
+ },
+ "vias": {
+  "A_SWING_PERSONAL": {
+   "pesos": {
+    "CARRIL2": 0.36,
+    "MACRO_RP": 0.199,
+    "FXF3": 0.021,
+    "PRE_FOMC": 0.15,
+    "MOTOR_V2": 0.27
+   },
+   "sharpe": 0.6818060126954409,
+   "sd": 0.37641239036217017,
+   "p_pos": 0.9649548935571157,
+   "q20": 0.3650173449666385,
+   "kelly_medio": 0.18250867248331926,
+   "vol_objetivo": 0.1,
+   "descripcion": "capital propio en ETF/CFD (o micros CME con >= 150K)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC",
+    "MOTOR_V2"
+   ]
+  },
+  "A0_SWING_SOLO_CONFIRMADO": {
+   "pesos": {
+    "CARRIL2": 0.412,
+    "MACRO_RP": 0.24,
+    "MVC1": 0.139,
+    "FXF3": 0.029,
+    "PRE_FOMC": 0.181
+   },
+   "sharpe": 0.5912083728105981,
+   "sd": 0.3371995225636522,
+   "p_pos": 0.9602238341223182,
+   "q20": 0.30742125462102843,
+   "kelly_medio": 0.15371062731051421,
+   "vol_objetivo": 0.1,
+   "descripcion": "lo mismo sin el motor (todavía EF2)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC"
+   ]
+  },
+  "B_CRIPTO_PERPETUOS": {
+   "pesos": {
+    "OFI": 0.437,
+    "CM4": 0.563
+   },
+   "sharpe": 0.610231159644414,
+   "sd": 0.3638983792321613,
+   "p_pos": 0.9532216594096131,
+   "q20": 0.303974283682627,
+   "kelly_medio": 0.1519871418413135,
+   "vol_objetivo": 0.1,
+   "descripcion": "Binance USDT-M",
+   "candidatas": [
+    "OFI",
+    "CM4",
+    "CRIPTO_V3"
+   ]
+  },
+  "C_PROP_INTRADIA": {
+   "pesos": {
+    "NQ_TR": 0.719,
+    "RQ5": 0.281
+   },
+   "sharpe": 0.7140786317708054,
+   "sd": 0.7131463336071184,
+   "p_pos": 0.8416608682935103,
+   "q20": 0.1138946774070545,
+   "kelly_medio": 0.05694733870352725,
+   "vol_objetivo": 0.05694733870352725,
+   "descripcion": "LucidFlex flat 16:40",
+   "candidatas": [
+    "NQ_TR",
+    "RQ5",
+    "SOM_FRANKLIN"
+   ]
+  },
+  "D_FTMO_SWING": {
+   "pesos": {
+    "CARRIL2": 0.765,
+    "PRE_FOMC": 0.235
+   },
+   "sharpe": 0.49610071372100334,
+   "sd": 0.2648526499191738,
+   "p_pos": 0.969474070576579,
+   "q20": 0.2732007235490267,
+   "kelly_medio": 0.13660036177451335,
+   "vol_objetivo": 0.1,
+   "descripcion": "CFD swing con DLL",
+   "candidatas": [
+    "CARRIL2",
+    "PRE_FOMC"
+   ]
+  },
+  "E_TODO_CAPITAL_PROPIO": {
+   "pesos": {
+    "CARRIL2": 0.273,
+    "MACRO_RP": 0.124,
+    "MVC1": 0.038,
+    "FXF3": 0.015,
+    "PRE_FOMC": 0.099,
+    "MOTOR_V2": 0.096,
+    "OFI": 0.176,
+    "CM4": 0.18
+   },
+   "sharpe": 0.9178984740391799,
+   "sd": 0.45161349468631246,
+   "p_pos": 0.978947801450688,
+   "q20": 0.5378205569111794,
+   "kelly_medio": 0.2689102784555897,
+   "vol_objetivo": 0.1,
+   "descripcion": "swing personal + cripto (sin prop)",
+   "candidatas": [
+    "CARRIL2",
+    "MACRO_RP",
+    "MVC1",
+    "FXF3",
+    "PRE_FOMC",
+    "MOTOR_V2",
+    "OFI",
+    "CM4",
+    "CRIPTO_V3"
+   ]
+  },
+  "F_BONOS_AR": {
+   "pesos": {},
+   "sharpe": 0.0,
+   "sd": 0.0,
+   "p_pos": 0.5,
+   "q20": 0.0,
+   "kelly_medio": 0.0,
+   "vol_objetivo": 0.0,
+   "descripcion": "BYMA",
+   "candidatas": [
+    "BONOS_GD30_AL30"
+   ]
+  }
+ },
+ "voi": {
+  "CARRIL2": [
+   {
+    "prueba": "forward en papel o micro",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.1272902050580233,
+    "sd_antes": 0.23792794606038012,
+    "sd_despues": 0.2314665067014574,
+    "reduccion": 0.027157126625566574
+   }
+  ],
+  "MACRO_RP": [
+   {
+    "prueba": "forward",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.08964765025433467,
+    "sd_antes": 0.2472256930290987,
+    "sd_despues": 0.23999999999999996,
+    "reduccion": 0.029227112039072134
+   }
+  ],
+  "MVC1": [
+   {
+    "prueba": "HOLDOUT A5 sellado",
+    "meses": 63,
+    "cuando": "apertura con plan de potencia (K27)",
+    "p_confirmar": 0.12700485862013394,
+    "sd_antes": 0.230448975080315,
+    "sd_despues": 0.20378476481859462,
+    "reduccion": 0.11570548427228844
+   }
+  ],
+  "FXF3": [
+   {
+    "prueba": "HOLDOUT A5 sellado",
+    "meses": 63,
+    "cuando": "apertura con plan de potencia (K27)",
+    "p_confirmar": 0.08762911298314467,
+    "sd_antes": 0.29999999999999993,
+    "sd_despues": 0.2472256930290987,
+    "reduccion": 0.1759143565696708
+   }
+  ],
+  "PRE_FOMC": [
+   {
+    "prueba": "HOLDOUT A5 (41 eventos)",
+    "meses": 63,
+    "cuando": "en pausa: potencia 0,12",
+    "p_confirmar": 0.12510963471445227,
+    "sd_antes": 0.2678136253647945,
+    "sd_despues": 0.22826346272856216,
+    "reduccion": 0.147677933049001
+   }
+  ],
+  "OFI": [
+   {
+    "prueba": "forward en perpetuos",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.13875931785606785,
+    "sd_antes": 0.35838577953439654,
+    "sd_despues": 0.33737388489831593,
+    "reduccion": 0.058629264429460926
+   }
+  ],
+  "CM4": [
+   {
+    "prueba": "HOLDOUT A5 sellado",
+    "meses": 18,
+    "cuando": "apertura con plan de potencia (K27)",
+    "p_confirmar": 0.1889731696166962,
+    "sd_antes": 0.3988620176087328,
+    "sd_despues": 0.3583857795343965,
+    "reduccion": 0.10147929932511612
+   },
+   {
+    "prueba": "forward en perpetuos",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.15278914169058985,
+    "sd_antes": 0.3988620176087328,
+    "sd_despues": 0.37047928681747416,
+    "reduccion": 0.07115927197435212
+   }
+  ],
+  "CRIPTO_V3": [
+   {
+    "prueba": "forward",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.0823608816027338,
+    "sd_antes": 0.4264014327100669,
+    "sd_despues": 0.39223227027546986,
+    "reduccion": 0.08013378899181722
+   }
+  ],
+  "MOTOR_V2": [
+   {
+    "prueba": "forward en papel de la cartera vigente",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.1060171577008962,
+    "sd_antes": 0.3086066999241839,
+    "sd_despues": 0.2948839123097943,
+    "reduccion": 0.04446691409409087
+   }
+  ],
+  "NQ_TR": [
+   {
+    "prueba": "forward e-proceso desde 2026-11-14",
+    "meses": 12,
+    "cuando": "corriendo; necesita subida semanal de M1",
+    "p_confirmar": 0.21024183233761612,
+    "sd_antes": 0.6741846927956759,
+    "sd_despues": 0.559008346892327,
+    "reduccion": 0.17083797234514675
+   }
+  ],
+  "RQ5": [
+   {
+    "prueba": "forward",
+    "meses": 12,
+    "cuando": "a decidir",
+    "p_confirmar": 0.07578260625918302,
+    "sd_antes": 0.295958174200194,
+    "sd_despues": 0.2837902619042412,
+    "reduccion": 0.04111362130421192
+   }
+  ],
+  "SOM_FRANKLIN": [
+   {
+    "prueba": "forward",
+    "meses": 12,
+    "cuando": "corriendo",
+    "p_confirmar": 0.07609908849315127,
+    "sd_antes": 0.29999999999999993,
+    "sd_despues": 0.28734788556634533,
+    "reduccion": 0.04217371477884868
+   }
+  ],
+  "BONOS_GD30_AL30": [
+   {
+    "prueba": "grabación diaria Masella",
+    "meses": 3,
+    "cuando": "corriendo",
+    "p_confirmar": 0.046120668297758266,
+    "sd_antes": 0.450987615372598,
+    "sd_despues": 0.44004676520330915,
+    "reduccion": 0.024259757466398968
+   },
+   {
+    "prueba": "intradía histórico (BYMADATA Prefer)",
+    "meses": 12,
+    "cuando": "si Nico lo compra",
+    "p_confirmar": 0.04949352099850691,
+    "sd_antes": 0.450987615372598,
+    "sd_despues": 0.41245600429342855,
+    "reduccion": 0.08543829091035093
+   }
+  ]
+ },
+ "forward": {
+  "CARRIL2": {
+   "si_media": 0,
+   "si_real": null
+  },
+  "MACRO_RP": {
+   "si_media": 281,
+   "si_real": null
+  },
+  "MVC1": {
+   "si_media": null,
+   "si_real": null
+  },
+  "FXF3": {
+   "si_media": null,
+   "si_real": null
+  },
+  "PRE_FOMC": {
+   "si_media": null,
+   "si_real": null
+  },
+  "OFI": {
+   "si_media": 42,
+   "si_real": null
+  },
+  "CM4": {
+   "si_media": 36,
+   "si_real": null
+  },
+  "CRIPTO_V3": {
+   "si_media": null,
+   "si_real": null
+  },
+  "MOTOR_V2": {
+   "si_media": 158,
+   "si_real": null
+  },
+  "NQ_TR": {
+   "si_media": 119,
+   "si_real": 30
+  },
+  "RQ5": {
+   "si_media": null,
+   "si_real": null
+  },
+  "SOM_FRANKLIN": {
+   "si_media": null,
+   "si_real": null
+  },
+  "BONOS_GD30_AL30": {
+   "si_media": null,
+   "si_real": null
+  }
+ },
+ "sensibilidad": {
+  "base": {
+   "medias": {
+    "CARRIL2": 0.4737556347625538,
+    "MACRO_RP": 0.2614940577249575,
+    "MVC1": 0.15490822569680493,
+    "FXF3": 1.3931997916438732e-17,
+    "PRE_FOMC": 0.1291034482758621,
+    "OFI": 0.49131192660550477,
+    "CM4": 0.541818181818182,
+    "CRIPTO_V3": 0.1344545454548594,
+    "MOTOR_V2": 0.3387857142857143,
+    "NQ_TR": 0.66,
+    "RQ5": 0.14934306569343064,
+    "SOM_FRANKLIN": 0.14999999999999997,
+    "BONOS_GD30_AL30": -0.1622033893762782
+   },
+   "p_pos": {
+    "CARRIL2": 0.9766534106736248,
+    "MACRO_RP": 0.854445568943786,
+    "MVC1": 0.7485815245322014,
+    "FXF3": 0.4993350961993861,
+    "PRE_FOMC": 0.6844566367912808,
+    "OFI": 0.9145796857456423,
+    "CM4": 0.9126343126672555,
+    "CRIPTO_V3": 0.623296946208437,
+    "MOTOR_V2": 0.8634981304605118,
+    "NQ_TR": 0.7736560919576256,
+    "RQ5": 0.692489564111586,
+    "SOM_FRANKLIN": 0.69087552273615,
+    "BONOS_GD30_AL30": 0.35913518116781296
+   },
+   "vias": {
+    "A_SWING_PERSONAL": {
+     "sharpe": 0.6818060126954409,
+     "p_pos": 0.9649548935571157,
+     "q20": 0.3650173449666385
+    },
+    "A0_SWING_SOLO_CONFIRMADO": {
+     "sharpe": 0.5912083728105981,
+     "p_pos": 0.9602238341223182,
+     "q20": 0.30742125462102843
+    },
+    "B_CRIPTO_PERPETUOS": {
+     "sharpe": 0.610231159644414,
+     "p_pos": 0.9532216594096131,
+     "q20": 0.303974283682627
+    },
+    "C_PROP_INTRADIA": {
+     "sharpe": 0.7140786317708054,
+     "p_pos": 0.8416608682935103,
+     "q20": 0.1138946774070545
+    },
+    "D_FTMO_SWING": {
+     "sharpe": 0.49610071372100334,
+     "p_pos": 0.969474070576579,
+     "q20": 0.2732007235490267
+    },
+    "E_TODO_CAPITAL_PROPIO": {
+     "sharpe": 0.9178984740391799,
+     "p_pos": 0.978947801450688,
+     "q20": 0.5378205569111794
+    },
+    "F_BONOS_AR": {
+     "sharpe": 0.0,
+     "p_pos": 0.5,
+     "q20": 0.0
+    }
+   }
+  },
+  "prior_escéptico": {
+   "medias": {
+    "CARRIL2": 0.42846786874934484,
+    "MACRO_RP": 0.057758913412563666,
+    "MVC1": 0.03689326988443236,
+    "FXF3": 1.3931997916438732e-17,
+    "PRE_FOMC": 0.1291034482758621,
+    "OFI": 0.49131192660550477,
+    "CM4": 0.541818181818182,
+    "CRIPTO_V3": 0.1344545454548594,
+    "MOTOR_V2": 0.3387857142857143,
+    "NQ_TR": 0.18,
+    "RQ5": 0.14934306569343064,
+    "SOM_FRANKLIN": 1.3931997916438732e-17,
+    "BONOS_GD30_AL30": -0.1622033893762782
+   },
+   "p_pos": {
+    "CARRIL2": 0.9639693159275894,
+    "MACRO_RP": 0.5915779743341245,
+    "MVC1": 0.5627414423749787,
+    "FXF3": 0.4993350961993861,
+    "PRE_FOMC": 0.6844566367912808,
+    "OFI": 0.9145796857456423,
+    "CM4": 0.9126343126672555,
+    "CRIPTO_V3": 0.623296946208437,
+    "MOTOR_V2": 0.8634981304605118,
+    "NQ_TR": 0.573666346823874,
+    "RQ5": 0.692489564111586,
+    "SOM_FRANKLIN": 0.4993350961993861,
+    "BONOS_GD30_AL30": 0.35913518116781296
+   },
+   "vias": {
+    "A_SWING_PERSONAL": {
+     "sharpe": 0.5928015412796563,
+     "p_pos": 0.9504055627580634,
+     "q20": 0.29021653381242835
+    },
+    "A0_SWING_SOLO_CONFIRMADO": {
+     "sharpe": 0.46125880047346873,
+     "p_pos": 0.9376793491229003,
+     "q20": 0.20845837188770627
+    },
+    "B_CRIPTO_PERPETUOS": {
+     "sharpe": 0.610231159644414,
+     "p_pos": 0.9532216594096131,
+     "q20": 0.303974283682627
+    },
+    "C_PROP_INTRADIA": {
+     "sharpe": 0.2579468291883991,
+     "p_pos": 0.6958748001883179,
+     "q20": -0.16557970601983307
+    },
+    "D_FTMO_SWING": {
+     "sharpe": 0.4524954636604954,
+     "p_pos": 0.9549239529706146,
+     "q20": 0.22776922137192634
+    },
+    "E_TODO_CAPITAL_PROPIO": {
+     "sharpe": 0.8498520317346827,
+     "p_pos": 0.9753046634709206,
+     "q20": 0.48590223232547974
+    },
+    "F_BONOS_AR": {
+     "sharpe": 0.0,
+     "p_pos": 0.5,
+     "q20": 0.0
+    }
+   }
+  },
+  "heterogeneidad_x2": {
+   "medias": {
+    "CARRIL2": 0.5473740013151052,
+    "MACRO_RP": 0.2643536345776032,
+    "MVC1": 0.17084395604395605,
+    "FXF3": 1.3931997916438732e-17,
+    "PRE_FOMC": 0.11700000000000002,
+    "OFI": 0.444192619014954,
+    "CM4": 0.42571428571428654,
+    "CRIPTO_V3": 0.13123336291080537,
+    "MOTOR_V2": 0.3205406546990496,
+    "NQ_TR": 0.66,
+    "RQ5": 0.1404074630066481,
+    "SOM_FRANKLIN": 0.14999999999999997,
+    "BONOS_GD30_AL30": -0.1622033893762782
+   },
+   "p_pos": {
+    "CARRIL2": 0.9707042807345229,
+    "MACRO_RP": 0.8529139129480897,
+    "MVC1": 0.7461220209920643,
+    "FXF3": 0.4993350961993861,
+    "PRE_FOMC": 0.6597899433287306,
+    "OFI": 0.8806358966117508,
+    "CM4": 0.8428501466633727,
+    "CRIPTO_V3": 0.6199041096330209,
+    "MOTOR_V2": 0.8457959336142595,
+    "NQ_TR": 0.7736560919576256,
+    "RQ5": 0.6777631692563054,
+    "SOM_FRANKLIN": 0.69087552273615,
+    "BONOS_GD30_AL30": 0.35913518116781296
+   },
+   "vias": {
+    "A_SWING_PERSONAL": {
+     "sharpe": 0.726063147154704,
+     "p_pos": 0.9641397411015319,
+     "q20": 0.38675570097938133
+    },
+    "A0_SWING_SOLO_CONFIRMADO": {
+     "sharpe": 0.6534759941362083,
+     "p_pos": 0.9601454158566672,
+     "q20": 0.33963616551263914
+    },
+    "B_CRIPTO_PERPETUOS": {
+     "sharpe": 0.5125405179761707,
+     "p_pos": 0.9124482310012423,
+     "q20": 0.19442955265199696
+    },
+    "C_PROP_INTRADIA": {
+     "sharpe": 0.7106604745773043,
+     "p_pos": 0.8400333796900836,
+     "q20": 0.10931841437802858
+    },
+    "D_FTMO_SWING": {
+     "sharpe": 0.5644773293745003,
+     "p_pos": 0.9652824461457252,
+     "q20": 0.3028173616550539
+    },
+    "E_TODO_CAPITAL_PROPIO": {
+     "sharpe": 0.9027718915744689,
+     "p_pos": 0.9694567220936914,
+     "q20": 0.4970985338809186
+    },
+    "F_BONOS_AR": {
+     "sharpe": 0.0,
+     "p_pos": 0.5,
+     "q20": 0.0
+    }
+   }
+  },
+  "errores_correlacionados_0,6": {
+   "medias": {
+    "CARRIL2": 0.4737556347625538,
+    "MACRO_RP": 0.2614940577249575,
+    "MVC1": 0.15490822569680493,
+    "FXF3": 1.3931997916438732e-17,
+    "PRE_FOMC": 0.1291034482758621,
+    "OFI": 0.49131192660550477,
+    "CM4": 0.541818181818182,
+    "CRIPTO_V3": 0.1344545454548594,
+    "MOTOR_V2": 0.3387857142857143,
+    "NQ_TR": 0.66,
+    "RQ5": 0.14934306569343064,
+    "SOM_FRANKLIN": 0.14999999999999997,
+    "BONOS_GD30_AL30": -0.1622033893762782
+   },
+   "p_pos": {
+    "CARRIL2": 0.9766534106736248,
+    "MACRO_RP": 0.854445568943786,
+    "MVC1": 0.7485815245322014,
+    "FXF3": 0.4993350961993861,
+    "PRE_FOMC": 0.6844566367912808,
+    "OFI": 0.9145796857456423,
+    "CM4": 0.9126343126672555,
+    "CRIPTO_V3": 0.623296946208437,
+    "MOTOR_V2": 0.8634981304605118,
+    "NQ_TR": 0.7736560919576256,
+    "RQ5": 0.692489564111586,
+    "SOM_FRANKLIN": 0.69087552273615,
+    "BONOS_GD30_AL30": 0.35913518116781296
+   },
+   "vias": {
+    "A_SWING_PERSONAL": {
+     "sharpe": 0.6818060126954409,
+     "p_pos": 0.9331982674096448,
+     "q20": 0.2992781539416649
+    },
+    "A0_SWING_SOLO_CONFIRMADO": {
+     "sharpe": 0.5912083728105981,
+     "p_pos": 0.9277119354460246,
+     "q20": 0.250170249027504
+    },
+    "B_CRIPTO_PERPETUOS": {
+     "sharpe": 0.610231159644414,
+     "p_pos": 0.9355487354360978,
+     "q20": 0.27200954980813064
+    },
+    "C_PROP_INTRADIA": {
+     "sharpe": 0.7140786317708054,
+     "p_pos": 0.8311498758626723,
+     "q20": 0.08723334955474438
+    },
+    "D_FTMO_SWING": {
+     "sharpe": 0.49610071372100334,
+     "p_pos": 0.959233887180162,
+     "q20": 0.25640442589617557
+    },
+    "E_TODO_CAPITAL_PROPIO": {
+     "sharpe": 0.9178984740391799,
+     "p_pos": 0.9469898364591887,
+     "q20": 0.43996545324762343
+    },
+    "F_BONOS_AR": {
+     "sharpe": 0.0,
+     "p_pos": 0.5,
+     "q20": 0.0
+    }
+   }
+  },
+  "motor_corr_0,8": {
+   "medias": {
+    "CARRIL2": 0.4737556347625538,
+    "MACRO_RP": 0.2614940577249575,
+    "MVC1": 0.15490822569680493,
+    "FXF3": 1.3931997916438732e-17,
+    "PRE_FOMC": 0.1291034482758621,
+    "OFI": 0.49131192660550477,
+    "CM4": 0.541818181818182,
+    "CRIPTO_V3": 0.1344545454548594,
+    "MOTOR_V2": 0.3387857142857143,
+    "NQ_TR": 0.66,
+    "RQ5": 0.14934306569343064,
+    "SOM_FRANKLIN": 0.14999999999999997,
+    "BONOS_GD30_AL30": -0.1622033893762782
+   },
+   "p_pos": {
+    "CARRIL2": 0.9766534106736248,
+    "MACRO_RP": 0.854445568943786,
+    "MVC1": 0.7485815245322014,
+    "FXF3": 0.4993350961993861,
+    "PRE_FOMC": 0.6844566367912808,
+    "OFI": 0.9145796857456423,
+    "CM4": 0.9126343126672555,
+    "CRIPTO_V3": 0.623296946208437,
+    "MOTOR_V2": 0.8634981304605118,
+    "NQ_TR": 0.7736560919576256,
+    "RQ5": 0.692489564111586,
+    "SOM_FRANKLIN": 0.69087552273615,
+    "BONOS_GD30_AL30": 0.35913518116781296
+   },
+   "vias": {
+    "A_SWING_PERSONAL": {
+     "sharpe": 0.5825603619622154,
+     "p_pos": 0.9609888239006465,
+     "q20": 0.30435066843212194
+    },
+    "A0_SWING_SOLO_CONFIRMADO": {
+     "sharpe": 0.5912083728105981,
+     "p_pos": 0.9602238341223182,
+     "q20": 0.30742125462102843
+    },
+    "B_CRIPTO_PERPETUOS": {
+     "sharpe": 0.610231159644414,
+     "p_pos": 0.9532216594096131,
+     "q20": 0.303974283682627
+    },
+    "C_PROP_INTRADIA": {
+     "sharpe": 0.7140786317708054,
+     "p_pos": 0.8416608682935103,
+     "q20": 0.1138946774070545
+    },
+    "D_FTMO_SWING": {
+     "sharpe": 0.49610071372100334,
+     "p_pos": 0.969474070576579,
+     "q20": 0.2732007235490267
+    },
+    "E_TODO_CAPITAL_PROPIO": {
+     "sharpe": 0.8796518340566486,
+     "p_pos": 0.977441399501461,
+     "q20": 0.5101520747804756
+    },
+    "F_BONOS_AR": {
+     "sharpe": 0.0,
+     "p_pos": 0.5,
+     "q20": 0.0
+    }
+   }
+  }
+ }
+}

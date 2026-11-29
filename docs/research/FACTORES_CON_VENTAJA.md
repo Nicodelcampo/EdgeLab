@@ -5,10 +5,25 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (52)
+## PISTA_VIVA (55)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
+  - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
+  - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
+  - Siguiente: Pre-registrar la confirmación del motor fechado + P1/P2 + K=10 + regenerar cada 12 m en el HOLDOUT A5 de la familia (potencia antes) y en forward
+  - Evidencia: `docs/research/metasimu_v2_20261128/RESULTADO.md`, `docs/research/metasimu_v2_20261128/V2_RESULTADOS_UNIFICADOS.json`, `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`
+- **En spot 2018–2020, CM4 sobrevive a medir sólo la pata compradora y sólo el período con margen; OFI no** (`F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN`, 2026-11-29, sesion)
+  - Efecto: CM4: sólo compradora 1,79 (t 2,93), compra-venta post-margen 1,61 (t 1,91, 17 m). OFI1/canasta: sólo compradora 0,76–0,89 (t 1,25–1,45), post-margen negativa (t −0,42..−0,47, sin potencia).
+  - Dónde: Binance spot USDT 2018-05 → 2020-12
+  - Siguiente: CM4 queda como la candidata cripto más sólida para su holdout A5 (18 m) con plan de potencia; OFI pasa a NO_CONCLUYENTE en lo operable
+  - Evidencia: `docs/research/cripto_ofi_pre_2017_2020_20261128/AUDITORIA_LONG_ONLY_Y_MARGEN.json`, `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.md`
+- **El motor V2 configurado (fechado + P1 Top-10, regenerar cada 12 m) confirma en su HOLDOUT A5 medido en exceso de caja; su ventaja es el proceso de regenerar, no las reglas elegidas** (`F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO`, 2026-11-29, sesion)
+  - Efecto: HOLDOUT A5 51 m, regla congelada, exceso de caja: Sharpe 0,84 (t 1,73, p 0,042, IC95 −0,11/1,79) CONFIRMA por poco; timing 1,17 (t 2,41); sin reglas de Carril 2 0,57 (t 1,17); residuo contra Carril 2 0,98 (t 2,02). Sin corregir K66 daba 1,38. Diseñar en el pasado: congelado decae (años 0-8 Sharpe 0,3-0,6, ≈0 a 10-11 años, negativo después); diseños ≥1 año 0,35 (t 1,40) NO_CONCLUYENTE; regenerado cada 12 m desde cualquier origen 2010-2025 hasta hoy Sharpe 0,33-1,12 (desde 2010: 0,62, 6,5 %/año a 10 % vol, +173 %, caída −26 %). Cartera vigente (origen 2026): 70 % del riesgo en tendencia de SHY.
+  - Dónde: Motor de 56 series D1/H1 (CME, ETF, FX, índices)
+  - Siguiente: Forward en papel de la cartera vigente; verificar SHY (fin de mes) con retorno total independiente; regenerar 2027-01-01 (decidir uso del TERMINAL); remedir Macro RP, MVC1 y FXF3 en exceso de caja (K66)
+  - Evidencia: `docs/research/metasimu_v2_holdout_20261129/RESULTADO.md`, `docs/research/metasimu_v2_holdout_20261129/RESULTADO_EXCESO.json`
 - **4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, HOLDOUT A5 18m sellado)** (`F-CRIPTO-MICROESTRUCTURA-PIT`, 2026-11-28, sesion)
   - Efecto: Descubre CM4_Flow_Efficiency_14d (eff_14 * log1p(cnt_14/cnt_60)): DESC Sh=1,40 t=2,52, REP Sh=1,32 t=1,32, DR 51m Sh=1,38 t=2,85 (p=0,0022), +414,3 USD/mes, MDD -3367, 40pb Sh=1,18 (t=2,43), corr_BTC=+0,023, corr_XSMOM=+0,423, corr_OFI1=+0,439. Descarta CM2_Amihud_Illiq_Rev_5d (DR Sh=-1,01 t=-2,08) y CM3_ResidRev_5d_BTC (DR Sh=-1,05 t=-2,16). CM1_Crowding_Unwind queda SIN_DISPAROS_K53 (0 trades por filtro demasiado estricto).
   - Dónde: 226 perpetuos PIT USDT-M (51m DESC+REP; HOLDOUT A5 18m sellado)
@@ -270,10 +285,25 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (46)
+## PALANCA_DE_DISENO (49)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
+  - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
+  - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
+  - Siguiente: Medir las correlaciones supuestas (motor y CM4 contra Carril 2); pre-registrar la apertura exploratoria del HOLDOUT A5 del motor y la conjunta CM4+MVC1+FXF3; cada resultado nuevo se agrega al libro y se recorre la herramienta
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/VIAS.md`, `docs/research/vias_rentabilidad_20261129/TABLAS.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
+- **Medir todo retorno de ETF/contado en exceso de caja: con vol-targeting, un activo de baja volatilidad comprado y apalancado gana la tasa corta multiplicada sin acertar nada** (`F-PALANCA-EXCESO-DE-CAJA-K66`, 2026-11-29, sesion)
+  - Efecto: Motor V2: desarrollo 0,85 → 0,56 y holdout 1,38 → 0,84 al restar exposición × tasa a 13 semanas; SHY (lev ≈ 2,5) entraba en todos los orígenes. Macro RP, MVC1 y FXF3 miden retorno total de ETF sin restar la tasa (pendiente de remedir).
+  - Dónde: Toda medición con ETF, acciones o canastas al contado, sobre todo con escalado por volatilidad
+  - Siguiente: Remedir Macro RP, MVC1, FXF3 y el M5 en exceso de caja; llevar rf_diaria/cobra_rf a un módulo común si se reutiliza
+  - Evidencia: `docs/research/metasimu_v2_holdout_20261129/ADENDA_K66_FINANCIACION.md`, `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`
+- **Para operar no se usa la vara binaria de promoción: tamaño proporcional a la probabilidad posterior de ventaja (PROBABLE ≥ 0,85 con muestra limpia; POSIBLE 0,65–0,85 sólo en vehículos de pérdida acotada; PISTA < 0,65 en papel), con freno** (`F-PALANCA-TAMANO-POR-PROBABILIDAD`, 2026-11-29, sesion)
+  - Efecto: PROBABLE: Carril 2 (P 0,98, factor 1,0), OFI y CM4 (0,91, 0,88), motor V2 (0,86, 0,71), Macro RP (0,85, 0,68, pendiente K66). POSIBLE: NQ T+R (p(real) revisada 0,35 → 0,55; media 0,66, P 0,77, factor 0,41), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Se mantienen refutadas las canastas del embudo, bonos sin dato, cripto v3 redundante, A20.
+  - Dónde: Capa operativa de todas las vías (no cambia gates ni promoción)
+  - Siguiente: Cada resultado nuevo entra al libro y se recalculan niveles; propuesta a Nico: contracción empírica 0,70 en lugar de «la mitad del efecto» en K27
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`, `docs/cartera/EDGES_PROBABLES.md`, `config/cartera/edges_probables.json`
 - **Subir o bajar la confianza de una regla congelada sin esperar el forward: otros mercados con insumos locales, período anterior, placebo con la misma exposición (control N) y Sharpe deflactado parejo (N = 1 en un holdout único)** (`F-PALANCA-CONFIANZA-SIN-FORWARD`, 2026-11-28, sesion)
   - Efecto: Carril 2: se transfiere a 8 índices (Sh 0,50, t 3,02) y le gana al placebo (t 2,07); afuera decae desde 2009, así que el tamaño esperado en vivo es 0,4–0,6. T y R: no se transfieren a Europa ni antes de costos, así que baja su confianza previa. En días, en vez de los 13–15 meses del forward
   - Dónde: Cualquier regla congelada con un mecanismo que debería existir en otros mercados o períodos
@@ -560,10 +590,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (35)
+## EN_SEGUIMIENTO (36)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **El motor V2 (fechado + P1 Top-10) es casi ortogonal mes a mes a Carril 2 y a las primas no-equity, pero un tercio de su total y la mitad de su timing vienen de reglas de la familia de Carril 2 aplicadas a otros activos** (`F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO`, 2026-11-29, sesion)
+  - Efecto: DESC+REP: corr mensual motor–Carril 2 −0,09 [−0,22; 0,05] (144 m), motor–Macro RP 0,02, motor–MVC1 0,49; CM4–Carril 2 −0,01. Sin D7/TOM/TURN_TUE/IBS el motor baja de 0,86 a 0,55 (t 1,95) en total y de 0,60 a 0,31 en timing. Con las correlaciones medidas la vía swing pasa de 0,62 a 0,73 y la cartera propia de 0,89 a 0,96. Apertura del HOLDOUT A5 del motor pre-registrada y bloqueada por K27 (potencia 0,22-0,55 con 51 meses fijos).
+  - Dónde: Motor V2 de 56 series; vías de rentabilidad
+  - Siguiente: Decisión de Nico sobre levantar K27 para la apertura (la ventana A5 no crece); si se abre, leer el primario y los secundarios sin reglas de Carril 2 y residuo, y agregar la evidencia al libro
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/CORRELACIONES.json`, `docs/research/metasimu_v2_holdout_20261129/ENSAYO_DR.json`, `docs/research/metasimu_v2_holdout_20261129/PREREGISTRO.md`
 - **Deriva Pre-FOMC sobre calendario ex ante puro (165 reuniones programadas, excluidas 18 de emergencia/Jackson Hole/duplicado) y salida 5 min antes del horario histórico real (12:25 / 14:10 / 13:55 NY) en ES/NQ/YM + transferencia ATJ-28 (EMD, RTY, GC, DAX, EuroStoxx, FTSE, Nikkei), DESC+REP (HOLDOUT A5 sellado)** (`F-PRE-FOMC-LIMPIO-20Y`, 2026-11-28, sesion)
   - Efecto: Al limpiar además las 8 fechas de emergencia/repo/Jackson Hole (2013-10-16, 2019-10-04/11, 2020-03-02, 2020-08-27, 2025-08-22) y fijar 12:25/14:10 ET, el núcleo ES+NQ+YM baja de Sh=0,685 (t=2,56) a Mini Sh=0,387 (t=1,45, DESC 0,369, REP 0,498; Micro MES/MNQ/MYM Sh=0,338 t=1,26; Bruto Sh=0,529 t=1,98). Placebo ATJ-28: +7,42 vs +0,76 pb (+6,66 pb/ev, Welch t=1,29). Post-2015-03: Sh=0,234 (t=0,68), 2022+: Sh=0,929 (t=1,74); sin top-5 eventos t=0,21. Transferencia: EMD +4,64 pb (t=0,80), RTY +3,94 (t=0,56), GC +2,70 (t=0,51), Europa negativa (DAX -0,21, EuroStoxx -0,73, FTSE -0,42), Nikkei +0,37. Plan K27/K42 en 41 eventos de HOLDOUT A5: potencia 0,235 (alfa=0,05) y 0,085 (LORD++ alfa=0,01094).
   - Dónde: ES, NQ, YM, EMD, RTY, GC (M1 NT8) y DAX, EuroStoxx, FTSE, Nikkei (M1DK K58), 2008-01 → 2026-09 DESC+REP

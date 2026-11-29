@@ -257,6 +257,14 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
   - Regla: todo NO_CONCLUYENTE o EN_CONTRA publica su IC y su efecto mínimo detectable, y el costo usado tiene que ser representativo del
     momento en que se opera (si no, va su sensibilidad antes del veredicto). Sin eso, el texto dice NO_CONCLUYENTE.
   - Guarda: guía §8 y `auditoria_claude_20261128/REVISION_PROPIA_20261128.md`.
+- **K66, apalancamiento sin costo de financiación: la tasa de la caja medida como ventaja (2026-11-29, apertura del motor V2).**
+  - Qué pasó: el motor V2 lleva cada activo al 10 % de vol (apalancamiento hasta 3) y suma el retorno total de ETF ajustados por
+    dividendos sin restar la tasa corta. SHY (lev ≈ 2,5) entraba en todos los orígenes y un tercio del Sharpe del holdout (1,38 → 0,84) era
+    carry de la caja apalancado. Macro RP, MVC1 y FXF3 miden retorno total de ETF sin restar la tasa.
+  - Regla: todo retorno de ETF, acción o canasta al contado se mide **en exceso de caja** (`r − exposición × tasa a 13 semanas`); los
+    futuros y el FX al contado ya lo están. Antes de leer un Sharpe de algo comprado en un activo de poca volatilidad, verificar que no sea
+    la tasa.
+  - Guarda: `tools/metasimu_v2_holdout.py::rf_diaria` y `cobra_rf`; guía §8; `metasimu_v2_holdout_20261129/ADENDA_K66_FINANCIACION.md`.
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.

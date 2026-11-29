@@ -12,7 +12,7 @@ import pandas as pd
 
 from edgelab.metasimu import CACHE_DIR
 from edgelab.metasimu.datos_v2 import ETFS_D1_V2, ETF_FRIC_RT_BPS_V2, SerieActivaV2
-from edgelab.metasimu.generador import _atr, _ema, _hold_signal, _rsi, _sma
+from edgelab.metasimu.generador import _atr, _ema, _hold_signal, _rsi, _sma, xsec_top_bot
 from edgelab.metasimu.motor_v2 import asset_daily_profile, backtest_single_v2, backtest_weights_matrix_v2
 
 
@@ -261,17 +261,7 @@ def _weights_cross_asset_v2(bars: dict[str, SerieActivaV2], cal: pd.DatetimeInde
     inv_vol = 1.0 / vol30
 
     def _xsec(score: pd.DataFrame, k: int) -> pd.DataFrame:
-        rk_hi = score.rank(axis=1, ascending=False, method="first")
-        rk_lo = score.rank(axis=1, ascending=True, method="first")
-        n_ok = score.notna().sum(axis=1).to_numpy()[:, None]
-        raw = pd.DataFrame(0.0, index=score.index, columns=score.columns)
-        raw[(rk_hi <= k) & (n_ok >= 2 * k)] = 1.0
-        raw[(rk_lo <= k) & (n_ok >= 2 * k)] = -1.0
-        wl = (raw.clip(lower=0.0) * inv_vol)
-        ws = ((-raw).clip(lower=0.0) * inv_vol)
-        wl = wl.div(wl.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
-        ws = ws.div(ws.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
-        return (wl - ws).fillna(0.0)
+        return xsec_top_bot(score, k, inv_vol)
 
     sect_cols = [s for s in ("XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY") if s in C_etf]
     intl_cols = [s for s in ("EWA", "EWC", "EWG", "EWH", "EWJ", "EWP", "EWS", "EWT", "EWU", "EWW", "EWY", "EWZ") if s in C_etf]

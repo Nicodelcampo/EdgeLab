@@ -259,6 +259,21 @@ def _rules_h1(df: pd.DataFrame) -> list[tuple[str, str, str, int, bool, pd.Serie
     ]
 
 
+def xsec_top_bot(score: pd.DataFrame, k: int, inv_vol: pd.DataFrame) -> pd.DataFrame:
+    """Pesos transversales: compra los k mejores y vende los k peores por `score`, ponderados por 1/vol, 50 % por lado (dólar-neutro)."""
+    rk_hi = score.rank(axis=1, ascending=False, method="first")
+    rk_lo = score.rank(axis=1, ascending=True, method="first")
+    n_ok = score.notna().sum(axis=1).to_numpy()[:, None]
+    raw = pd.DataFrame(0.0, index=score.index, columns=score.columns)
+    raw[(rk_hi <= k) & (n_ok >= 2 * k)] = 1.0
+    raw[(rk_lo <= k) & (n_ok >= 2 * k)] = -1.0
+    w_l = (raw.clip(lower=0.0) * inv_vol)
+    w_s = ((-raw).clip(lower=0.0) * inv_vol)
+    w_l = w_l.div(w_l.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
+    w_s = w_s.div(w_s.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
+    return (w_l - w_s).fillna(0.0)
+
+
 # ------------------------------------------------------------------------------------------------- Cross-Asset D1
 def _weights_cross_asset(bars: dict[str, SerieActiva], cal: pd.DatetimeIndex) -> list[tuple[MetaEstrategia, pd.DataFrame, pd.DataFrame, pd.DataFrame]]:
     """Construye 12 estrategias multi-activo estrictamente causales sobre ETFs y CME D1."""
@@ -270,17 +285,7 @@ def _weights_cross_asset(bars: dict[str, SerieActiva], cal: pd.DatetimeIndex) ->
     inv_vol = 1.0 / vol30
 
     def _xsec_top_bot(score: pd.DataFrame, k: int = 4) -> pd.DataFrame:
-        rk_hi = score.rank(axis=1, ascending=False, method="first")
-        rk_lo = score.rank(axis=1, ascending=True, method="first")
-        n_ok = score.notna().sum(axis=1).to_numpy()[:, None]
-        raw = pd.DataFrame(0.0, index=score.index, columns=score.columns)
-        raw[(rk_hi <= k) & (n_ok >= 2 * k)] = 1.0
-        raw[(rk_lo <= k) & (n_ok >= 2 * k)] = -1.0
-        w_l = (raw.clip(lower=0.0) * inv_vol)
-        w_s = ((-raw).clip(lower=0.0) * inv_vol)
-        w_l = w_l.div(w_l.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
-        w_s = w_s.div(w_s.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
-        return (w_l - w_s).fillna(0.0)
+        return xsec_top_bot(score, k, inv_vol)
 
     sect_cols = [s for s in ("XLK", "XLF", "XLE", "XLU", "XLV", "XLI") if s in C_etf]
     rp_cols = [s for s in ("SPY", "TLT", "GLD", "DBC", "HYG") if s in C_etf]

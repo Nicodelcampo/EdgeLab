@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-11-28
+Fecha: 2026-11-29
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v5 (2026-11-28)
-- Contador global: `803` campanas / `538,657,376` pruebas registradas
+- Contador global: `806` campanas / `538,657,396` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,13 +21,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 52 | Palancas (`PALANCA_DE_DISENO`): 46
+- Pistas vivas (`PISTA_VIVA`): 55 | Palancas (`PALANCA_DE_DISENO`): 49
+  - `F-METASIMU-V2-MOTOR-TIMING` (2026-11-29): Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top…
+  - `F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO` (2026-11-29): El motor V2 configurado (fechado + P1 Top-10, regenerar cada 12 m) confirma en su HOLDOUT A…
+  - `F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN` (2026-11-29): En spot 2018–2020, CM4 sobrevive a medir sólo la pata compradora y sólo el período con marg…
   - `F-CRIPTO-MICROESTRUCTURA-PIT` (2026-11-28): 4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, HOLDOUT A5…
   - `F-SUPERCARTERA-V2-MULTIFRENTE` (2026-11-27): Super-Canasta v2 multi-frente ortogonal a volatilidad identica 10% (W-FRI/M) y CSCV limpio…
   - `F-REGLA-CARTERA-DECORRELACIONADA-B` (2026-11-27): Regla fija de cartera: elegibles t ≥ 1,5 y ≥ 60 % años +, orden por t, corr ≤ 0,4 con la ca…
-  - `F-MACRO-RISK-PREMIA-HOLDOUT-A5-B` (2026-11-27): MACRO_RISK_PREMIA (41 ETFs adjclose 2006-2026, cero =F): evaluacion unica en HOLDOUT A5 (63…
-  - `F-MACRO-CTA-VRP-20Y` (2026-11-27): CTA multi-horizonte sin equity (16 ETFs macro, 21/63/126/252d) + Vol-Managed Moreira-Muir (…
-  - `F-M1-RELVAL-EVENTOS-20Y` (2026-11-27): Efectos de calendario/eventos y relative-value en futuros CME M1 (ES, NQ, YM, GC; 2008-01→2…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
 ## 4. Bloqueado / NO_REPETIR (74 vigentes en FACTORES.jsonl)
@@ -69,7 +69,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 37 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 38 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

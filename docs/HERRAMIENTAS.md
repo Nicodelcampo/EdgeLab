@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-814 scripts.
+820 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -61,6 +61,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/auditoria_claude_20261127.py` | Auditoria forense de los 33 commits de Claude (8d7706d4 -> 80164f3d, PR #203). |
 | `tools/auditoria_espiral_20261128.py` | Auditoría Claude 2026-11-28 de la Espiral (Antigravity): re-mide CARRIL2_VOL_LOCAL sólo con meses DESC+REP de A5. |
 | `tools/auditoria_exclusiones_fs.py` | AUDITORIA-EXCLUSIONES (pre-registro docs/research/auditoria_exclusiones_fs_20261119/PREREGISTRO.md): T y R de FundedSync en NQ con las |
+| `tools/auditoria_y_metasimu_v2_unificado_20261128.py` | Suite unificada de auditoria a Claude + M5 --completo (V1) + META_SIMULADOR_EDGELAB_V2 (56 series, 100 despl., fechado). |
 | `tools/autopilot_activar_escalera.py` | Activa la regla de decisión `escalera_v1` en el autopilot del Debian, en dos pasos (decisión de Nico, 2026-10-22: «hacé lo que |
 | `tools/autopilot_doctor.py` | Chequeo previo al arranque del autopilot en el Debian (solo lectura). Sale con 0 si todo lo imprescindible está bien. |
 | `tools/autopilot_generate.py` | Genera candidatas (borradores) a partir de la evidencia propia, la literatura y los resultados vivos; las ordena por valor esperado de información. |
@@ -222,6 +223,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/contraccion_empirica.py` | Paso 2 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: contracción empírica por selección (edgelab/research/contraccion.py) |
 | `tools/convert_l2_to_parquet.py` | Batch conversion script for CME Level 2 depth CSV files to compressed Parquets. |
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
+| `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
 | `tools/correr_gates.py` | Corre los gates de paridad de todos los oráculos y clasifica los FAIL. |
 | `tools/corridor_anchors.py` | Anclas del sector de volumen de EmaCorridorTrendVol (espejo en Python de ComputeAnchors del indicador de NT8). |
 | `tools/corridor_hft_census/build_census_script.py` | Arma el kernel de Kaggle del censo corredor x HFT: Pasada 2 + DET_NT8 + dev addon (sin main_dev) + port HFT Flat + census_addon. |
@@ -273,6 +275,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/edge_brain_load_speed_pins_20261012.py` | Carga en el Edge Brain (append-only, idempotente) los aprendizajes de 2026-10-12: perfil a escala real, manifiesto de lanzamiento, estadísticos por construcción y fallos silenciosos en Kaggle. Lecciones solo PROPOSED/LOW |
 | `tools/edgelab_catalog.py` | Read-only repository navigation. No market data, network or module imports. |
 | `tools/edgereplica_usatech.py` | EdgeReplica (60 reglas) sobre USATECH CFD Dukascopy M1 bid/ask. Pre-registro: docs/research/edgereplica_usatech/PREREG.md. |
+| `tools/edges_probables.py` | Edges probables: nivel OPERATIVO (PROBABLE / POSIBLE / PISTA) y tamaño por probabilidad posterior, calculado del libro de evidencia. |
 | `tools/ema_calibrate_screens.py` | Calibra el detector de zonas EMA-estables contra las capturas del usuario (1 píxel ≈ 1 barra de 25 ticks; escala ajustada con la propia EMA dibujada). |
 | `tools/ema_digitize.py` | Digitaliza capturas de NinjaTrader (velas rojo/verde, EMA naranja, línea azul del usuario) a series por columna de píxeles. |
 | `tools/ema_feedback_lines.py` | Mide las líneas azules de las capturas del usuario (22-31): extensión, pendiente, desplazamiento en ATR, toques, distancia media y máxima al precio. Sirve para calibrar qué líneas el usuario considera buenas o malas. |
@@ -572,6 +575,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/metasimu_m3_predictores_y_decaimiento.py` | Módulo 3 (`META_SIMULADOR_EDGELAB`): Predictores causales, curvas de decaimiento (Half-Life), regeneración y régimen. |
 | `tools/metasimu_m4_benchmark_actual.py` | Módulo 4 (`META_SIMULADOR_EDGELAB`): Benchmark de confianza del EdgeLab actual + síntesis ejecutiva M1-M4. |
 | `tools/metasimu_m5_beta_timing.py` | METASIMU_BETA_TIMING (M5, auditoría Claude 2026-11-28): ¿lo que elige el meta-simulador acierta el momento o sólo está expuesto? |
+| `tools/metasimu_v2_holdout.py` | Apertura única del HOLDOUT A5 de `META_SIMULADOR_EDGELAB_V2`: el motor configurado (generador fechado simétrico + P1 Top-10 por t, |
+| `tools/metasimu_v2_m1_universo.py` | Módulo V2-M1 (`META_SIMULADOR_EDGELAB_V2`): construye o enriquece universo 56 series 20y + timing 100 despl. + estado macro + guarda A5. |
 | `tools/mgc_direction_diagnostic.py` | MGC EMA headline: long/short split, random-direction nulls, concentration, D0/D1/D2. Pre-registered in |
 | `tools/mgc_direction_maxnull.py` | Enmienda 1 del pre-registro: nulo de máximo sobre 21 celdas normales con dirección sorteada por sesión. |
 | `tools/mgc_family_t1.py` | PREREGISTRO_FAMILIA_20261004 T1: media de las 21 celdas normales bajo dirección sorteada por sesión. |
@@ -809,6 +814,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/verify_parity_gc0226.py` | Harness forense de paridad BigTrap2Absorption <-> export NT8 sobre calendario irregular. |
 | `tools/verify_release.py` | Verifica una release ya escrita, de forma independiente del escritor. |
 | `tools/verify_tree.py` | tools/verify_tree.py@v1 |
+| `tools/vias_rentabilidad.py` | Vías de rentabilidad con confianza: unifica la evidencia de todas las candidatas en una sola escala y arma carteras por lugar de |
 | `tools/vida_ventaja_medir.py` | Paso 1 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: vida de una ventaja (edgelab/research/vida_ventaja.py) sobre la |
 | `tools/vio1_zones.py` | VIO-1 — zonas VIOLETA (lógica de aVolClusterPOI v0.5) aplicadas a las zonas de aVolZonePOI2 (paridad NT8 verificada, config 25T) en MGC 25 ticks. |
 | `tools/vrev.py` | VREV: reversión al VWAP desde un alejamiento X·ATR, con confirmaciones. E1 con economía incluida. |

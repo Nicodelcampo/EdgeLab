@@ -1645,3 +1645,64 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - FX H1, 16 ETFs y las 12 reglas multi-activo (datos en la máquina de Antigravity; `--completo`);
   - el nulo multi-activo;
   - el timing en M2–M4 completos (M6 propuesto).
+
+## 2026-11-29 — META_SIMULADOR_EDGELAB_V2 + M5 completo + auditorías cripto y ASX (corrida en la nube)
+- **MEDIDO:**
+  - V2 (56 series, 16 orígenes): timing P1/P2 0,59–0,66 (t 2,0–2,3, pasan BH); P5 0,34; K óptimo 5–15; neteo sin ahorro; regenerar cada 12 m
+    0,32 (no significativo).
+  - M5 completo: Top-10 timing 0,49 (t 1,59).
+  - Cripto spot: CM4 resiste (compradora t 2,93; post-margen t 1,91); OFI no.
+  - ASX con AXVI: nada.
+
+  Fuentes: `metasimu_v2_20261128/RESULTADO.md`, `metasimu_beta_timing_20261128/RESULTADO.md`,
+  `cripto_ofi_pre_2017_2020_20261128/RESULTADO.md` y `carril2_vol_local_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 de la familia del motor (63 meses sellados);
+  - el forward;
+  - el motor con datos de Yahoo idénticos a los de la copia local de Antigravity.
+
+## 2026-11-29 — VÍAS DE RENTABILIDAD: libro de evidencia unificado (síntesis, sin prueba contada)
+- **MEDIDO (descriptivo, sobre números ya publicados):** posterior del Sharpe neto en vivo por candidata, usando sólo muestras limpias.
+  - Carril 2: 0,47, P(>0) 0,98.
+  - CM4 / OFI: 0,54 / 0,49.
+  - Macro RP: 0,33.
+  - Motor V2: 0,37.
+  - NQ T+R: 0,42, bimodal.
+  - Cartera de capital propio: Sharpe 0,89, P(>0) 0,98, estable en 4 sensibilidades.
+
+  Fuentes: `vias_rentabilidad_20261129/VIAS.md` y `TABLAS.md`, `tools/vias_rentabilidad.py`.
+- **NO MEDIDO:**
+  - las correlaciones del motor y de CM4 con Carril 2 (hoy son supuestos declarados);
+  - los HOLDOUT A5 del motor, CM4, MVC1 y FXF3;
+  - el forward de la cartera completa;
+  - los simuladores de cuenta calibrados (K28).
+
+## 2026-11-29 — Correlaciones de las vías y pre-registro de la apertura del motor V2 (descriptivo; 1 prueba contada, sin leer)
+- **MEDIDO (DESC+REP):** correlaciones mensuales con IC90.
+  - motor–Carril 2: −0,09 (supuesto 0,4);
+  - motor–Macro RP: 0,02;
+  - motor–MVC1: 0,49;
+  - CM4–Carril 2: −0,01.
+- **Ensayo del motor:** reproduce el V2 publicado. Sin reglas de Carril 2 da total 0,55 y timing 0,31.
+
+  Fuentes: `vias_rentabilidad_20261129/CORRELACIONES.json` y `metasimu_v2_holdout_20261129/ENSAYO_DR.json`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 del motor (51 meses; pre-registrado y bloqueado por K27);
+  - el control nulo del motor en el holdout.
+
+## 2026-11-29 (tarde) — Apertura del HOLDOUT A5 del motor V2, «diseñar en el pasado» y K66
+- **MEDIDO (exceso de caja, regla congelada):**
+  - holdout de 51 meses: Sharpe 0,84 (t 1,73), CONFIRMA por poco;
+  - timing: 1,17;
+  - sin reglas de Carril 2: 0,57;
+  - residuo contra Carril 2: 0,98;
+  - congelado: decae en ≈ 9 años;
+  - regenerado cada 12 meses: ≈ 0,6 desde cualquier origen;
+  - diseños de al menos un año: 0,35, NO_CONCLUYENTE.
+
+  Error K66 encontrado (apalancamiento sin financiación). Fuentes: `metasimu_v2_holdout_20261129/RESULTADO.md` y `RESULTADO_EXCESO.json`.
+- **NO MEDIDO:**
+  - Macro RP, MVC1 y FXF3 en exceso de caja;
+  - SHY con una serie de retorno total independiente;
+  - el forward de la cartera vigente del motor;
+  - el control nulo del motor en el holdout.
