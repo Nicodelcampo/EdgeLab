@@ -45,3 +45,19 @@ Episodios: timing de la Top-10 positivo en 5 de 7 orígenes; el mayor, 2016–20
 
 Aporte al referente: corrige la medida del meta-simulador (separa timing de exposición) y deja el número que decide cómo seguir: el
 timing del motor es ≈ 0,3, plausible pero no demostrado. Lo que falta es N independiente, no más estrategias.
+
+## Universo completo (`--completo`, 2026-11-29): 39 series con FX H1, 16 ETF y las 12 multi-activo
+Corrido en la nube con el código de Antigravity. Salida: `completo/RESULTADO.json`.
+
+| Cartera (7 orígenes, 126 meses) | Total | Timing (t; t por origen) | Exposición |
+|---|---|---|---|
+| Top-5 | 0,50 | **0,52 (1,69; 2,77)** | 0,03 |
+| **Top-10 (P1)** | 0,74 (2,38) | **0,49 (1,59; 2,29)** | 0,47 (1,53) |
+| Top-10 fechado | 0,70 | 0,51 (1,64; 2,45) | 0,36 |
+| Top-25 | 0,51 | 0,23 (0,75) | 0,43 |
+| No validadas (P2) | 0,60 | 0,19 (0,60) | 0,50 |
+
+- **Con más series independientes, el timing pasa de ≈ 0,3 (sólo CME) a ≈ 0,5.**
+  - P1 queda en t 1,59 (t por origen 2,29): NO_CONCLUYENTE por poco.
+  - P2 sigue en ≈ 0 de timing.
+- Coincide con la V2 (`metasimu_v2_20261128/RESULTADO.md`): timing ≈ 0,6 con 56 series y 16 orígenes, y el óptimo en K = 5–15.

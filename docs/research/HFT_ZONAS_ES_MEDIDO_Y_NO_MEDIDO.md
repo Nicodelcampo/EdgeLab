@@ -1645,3 +1645,18 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - FX H1, 16 ETFs y las 12 reglas multi-activo (datos en la máquina de Antigravity; `--completo`);
   - el nulo multi-activo;
   - el timing en M2–M4 completos (M6 propuesto).
+
+## 2026-11-29 — META_SIMULADOR_EDGELAB_V2 + M5 completo + auditorías cripto y ASX (corrida en la nube)
+- **MEDIDO:**
+  - V2 (56 series, 16 orígenes): timing P1/P2 0,59–0,66 (t 2,0–2,3, pasan BH); P5 0,34; K óptimo 5–15; neteo sin ahorro; regenerar cada 12 m
+    0,32 (no significativo).
+  - M5 completo: Top-10 timing 0,49 (t 1,59).
+  - Cripto spot: CM4 resiste (compradora t 2,93; post-margen t 1,91); OFI no.
+  - ASX con AXVI: nada.
+
+  Fuentes: `metasimu_v2_20261128/RESULTADO.md`, `metasimu_beta_timing_20261128/RESULTADO.md`,
+  `cripto_ofi_pre_2017_2020_20261128/RESULTADO.md` y `carril2_vol_local_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 de la familia del motor (63 meses sellados);
+  - el forward;
+  - el motor con datos de Yahoo idénticos a los de la copia local de Antigravity.

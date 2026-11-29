@@ -49,3 +49,20 @@ Estado: VIGENTE — síntesis para decidir.
 
 Aporte al referente: convierte dos días de mediciones y auditorías en un orden de trabajo con criterios de salida. Lo que más acerca a
 una ventaja hoy es Carril 2 en forward y conseguir N independiente para decidir si el motor tiene ventaja de timing.
+
+## Actualización 2026-11-29: resultado de la V2 y del M5 completo (corrida en la nube)
+- **Se cumplió el criterio del paso 1** (timing de la Top-10 con t ≥ 1,645):
+  - V2 con 56 series: timing 0,58 (t 1,87) en 7 orígenes, y 0,59–0,66 (t 2,0–2,3) en 16 orígenes, con BH;
+  - M5 completo: 0,49 (t 1,59, por poco).
+- **El motor tiene una ventaja de timing plausible**, de Sharpe ≈ 0,3–0,6 según la medida.
+- **Decisiones que cambian:**
+  1. **Configuración del motor:** generador fechado, selección simple (Top-10 por t o corte cronológico), **K = 5–15** (no más) y regenerar
+     cada 12 meses. **Abandonar P5_v2 «completo»:** saca estrategias buenas.
+  2. **«Más estrategias» no:** más de 25 empeora. Las no validadas promediadas no aportan timing. La N que suma es la de series y
+     activos independientes, no la de estrategias.
+  3. **Neteo:** no hace falta.
+  4. **Próximo paso:** pre-registrar la confirmación del motor configurado en el HOLDOUT A5 de su familia (63 meses), con plan de potencia
+     antes de abrir, y lanzar su forward en papel.
+  5. **Cripto:** CM4 queda como la candidata más sólida (resiste sólo compradora y post-margen); OFI pasa a NO_CONCLUYENTE en lo operable.
+  6. **ASX con volatilidad local:** cerrado sin efecto.
+- Detalle: `metasimu_v2_20261128/RESULTADO.md`.

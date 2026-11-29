@@ -15,3 +15,18 @@ Diagnóstico de grilla: cero grilla paramétrica (`2` series congeladas de `CRIP
 Episodios: reporte año a año `OFI1` = `{'2018': 3933.2, '2019': 4355.5, '2020': -301.7}`; `OFI_Canasta` = `{'2018': 3051.6, '2019': 1989.3, '2020': 554.7}`.
 
 Aporte al referente: multiplica `N` limpio de `CRIPTO_OFI` de `18m` a `50` meses combinando Spot `2017–2020` + `HOLDOUT A5` `18m` sin esperar forward.
+
+## Auditoría de la pata compradora y del margen (2026-11-29, `AUDITORIA_LONG_ONLY_Y_MARGEN.json`)
+Corrida en la nube con el código de Antigravity. Spot 2018-05 → 2020-12, 89 pares, 20 pb.
+
+| Regla | Sólo compradora, exceso sobre el universo (32 m) | Compra y venta desde 2019-08, con margen (17 m) | Compra y venta, todo (32 m) |
+|---|---|---|---|
+| OFI1 | 0,89 (t 1,45) | −0,35 (t −0,42) | 1,16 (t 1,89) |
+| OFI canasta | 0,76 (t 1,25) | −0,40 (t −0,47) | 0,93 (t 1,52) |
+| **CM4** | **1,79 (t 2,93)** | **1,61 (t 1,91)** | 1,50 (t 2,44) |
+
+- **CM4 resiste:** la pata compradora sola da t 2,93, y desde que existe el margen la versión de compra y venta sigue en t 1,91.
+- **OFI se debilita:**
+  - la pata compradora sola queda en t 1,25–1,45;
+  - desde que hubo margen, la compra y venta da negativo, aunque con 17 meses no tiene potencia (efecto mínimo detectable ≈ 2,1).
+  - Su «confirmación» de 50 meses queda en NO_CONCLUYENTE para la parte operable.

@@ -68,6 +68,8 @@ Recordatorios:
 >   `docs/research/PLAN_ESPIRAL_20261127.md` (handoff §15).
 > - **Cómo seguir (28-nov):** `docs/research/DECISIONES_COMO_SEGUIR_20261128.md`. El motor del meta-simulador da ≈ 0,3 de timing + 0,4 de exposición,
 >   sin significancia (M5); falta N independiente. Carril 2 es la única pata confirmada.
+> - **29-nov, V2 con 56 series:** el motor acierta el momento fuera de muestra (timing 0,59–0,66, t 2,0–2,3, BH) con selección simple y K = 5–15;
+>   P5 complejo y K > 25 empeoran. Falta su HOLDOUT A5 y el forward (`metasimu_v2_20261128/RESULTADO.md`).
 
 ### Estado al 2026-11-20
 

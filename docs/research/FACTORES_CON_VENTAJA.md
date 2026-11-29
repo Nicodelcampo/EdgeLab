@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (52)
+## PISTA_VIVA (54)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
+  - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
+  - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
+  - Siguiente: Pre-registrar la confirmación del motor fechado + P1/P2 + K=10 + regenerar cada 12 m en el HOLDOUT A5 de la familia (potencia antes) y en forward
+  - Evidencia: `docs/research/metasimu_v2_20261128/RESULTADO.md`, `docs/research/metasimu_v2_20261128/V2_RESULTADOS_UNIFICADOS.json`, `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`
+- **En spot 2018–2020, CM4 sobrevive a medir sólo la pata compradora y sólo el período con margen; OFI no** (`F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN`, 2026-11-29, sesion)
+  - Efecto: CM4: sólo compradora 1,79 (t 2,93), compra-venta post-margen 1,61 (t 1,91, 17 m). OFI1/canasta: sólo compradora 0,76–0,89 (t 1,25–1,45), post-margen negativa (t −0,42..−0,47, sin potencia).
+  - Dónde: Binance spot USDT 2018-05 → 2020-12
+  - Siguiente: CM4 queda como la candidata cripto más sólida para su holdout A5 (18 m) con plan de potencia; OFI pasa a NO_CONCLUYENTE en lo operable
+  - Evidencia: `docs/research/cripto_ofi_pre_2017_2020_20261128/AUDITORIA_LONG_ONLY_Y_MARGEN.json`, `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.md`
 - **4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, HOLDOUT A5 18m sellado)** (`F-CRIPTO-MICROESTRUCTURA-PIT`, 2026-11-28, sesion)
   - Efecto: Descubre CM4_Flow_Efficiency_14d (eff_14 * log1p(cnt_14/cnt_60)): DESC Sh=1,40 t=2,52, REP Sh=1,32 t=1,32, DR 51m Sh=1,38 t=2,85 (p=0,0022), +414,3 USD/mes, MDD -3367, 40pb Sh=1,18 (t=2,43), corr_BTC=+0,023, corr_XSMOM=+0,423, corr_OFI1=+0,439. Descarta CM2_Amihud_Illiq_Rev_5d (DR Sh=-1,01 t=-2,08) y CM3_ResidRev_5d_BTC (DR Sh=-1,05 t=-2,16). CM1_Crowding_Unwind queda SIN_DISPAROS_K53 (0 trades por filtro demasiado estricto).
   - Dónde: 226 perpetuos PIT USDT-M (51m DESC+REP; HOLDOUT A5 18m sellado)

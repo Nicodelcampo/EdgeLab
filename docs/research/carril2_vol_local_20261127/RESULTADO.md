@@ -34,3 +34,12 @@ Aporte al referente: corrige el error K61 donde se usó `^VIX` de EE. UU. como p
 
 ## Auditoría Claude (2026-11-28)
 Ver `docs/research/auditoria_claude_20261128/REVISION_ESPIRAL_ANTIGRAVITY.md`.
+
+## ASX200 con ^AXVI, sólo DESC+REP (2026-11-29, corrida de la nube con el código de Antigravity)
+168 meses. Diferencia contra el control N con volatilidad local:
+- VBB −0,16 (t −0,60);
+- VZ +0,23 (t 0,85);
+- EVRP −0,15 (t −0,55).
+
+Con el VIX de EE. UU. del mismo día, VZ da t 14,9: es el efecto de mirar el futuro (el VIX cierra 14 horas después que Sídney, K58-D1).
+**Las reglas de volatilidad de Carril 2 no se transfieren al ASX con volatilidad local.**
