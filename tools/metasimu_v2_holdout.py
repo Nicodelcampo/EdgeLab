@@ -11,6 +11,8 @@ Subcomandos:
               y publica la referencia de 17 orígenes y de la variante sin reglas de Carril 2 → ENSAYO_DR.json. No lee holdout.
   leer        apertura: exige autorización, manifiesto intacto y conteo; registra la apertura en HOLDOUT_VENTANAS.jsonl ANTES de
               calcular; verifica paridad del universo regenerado contra el caché en DESC+REP; lee los meses HOLDOUT → RESULTADO.json
+  diseno_pasado  adenda ADENDA_DISENO_EN_EL_PASADO.md: diseñar en cada origen con lo que se sabía y medir congelado hasta hoy
+              (exige la apertura registrada y el universo abierto que guarda `leer`) → RESULTADO_DISENO_PASADO.json
 """
 from __future__ import annotations
 
@@ -43,10 +45,14 @@ K = 10
 EXCLUIR_CARRIL2 = ("D7", "TOM", "TURN_TUE", "IBS")  # familias de reglas de Carril 2 (su HOLDOUT A5 ya se leyó el 2026-11-27)
 T_DR_PUBLICADO = 2.96                        # t mensual total, P1 fechado, 16 orígenes, 144 m (V2_RESULTADOS_UNIFICADOS.json)
 PUBLICADO_16 = dict(total=0.853, timing=0.585)
-FRACCION_EFECTO = 0.5                        # protocolo K27: configuración elegida entre varias → mitad del efecto de desarrollo
+FRACCION_EFECTO = 0.5
+ABIERTO = CACHE_DIR / "universo_v2_holdout_abierto.npz"   # r1/r_timing reales sin máscara, escrito por `leer` después de registrar
+ADENDA = OUT / "ADENDA_DISENO_EN_EL_PASADO.md"
+VOL_OBJ, DIAS_VOL = 0.10, 756                        # protocolo K27: configuración elegida entre varias → mitad del efecto de desarrollo
 
 # Autorización escrita de Nico que levanta K27 para ESTA apertura (cita textual, fecha y medio). Vacío = bloqueado.
-AUTORIZACION_K27 = ""
+AUTORIZACION_K27 = ("Nico, 2026-11-29, chat de la sesión de Claude Code: «autorizo levantar K27 para la apertura del motor. la idea es "
+                    "obtener carteras para aplicar ya»")
 
 
 def _sha(p: Path) -> str:
@@ -194,6 +200,8 @@ def leer() -> dict:
     if dif > 1e-5:
         raise SystemExit(f"paridad DESC+REP del universo regenerado contra el caché: {dif:.2e} > 1e-5; no se interpreta")
 
+    np.savez_compressed(ABIERTO, r1=R1.astype(np.float32), r_timing=RT.astype(np.float32))  # dato local (gitignorado), ya abierto
+
     filas_ho = _filas_bloque(f, ("HOLDOUT",))
     prin = evaluar(cat, R1s, TR, f, dr, cal, {"total": R1, "timing": RT}, filas_ho)
     sinc2 = evaluar(cat, R1s, TR, f, dr, cal, {"total": R1}, filas_ho, excluir=EXCLUIR_CARRIL2)["total"]
@@ -221,9 +229,82 @@ def leer() -> dict:
     return res
 
 
+def _apertura_registrada() -> bool:
+    from edgelab.research.holdout_ventanas import aperturas_vigentes
+    return any(r["cid"] == CID for r in aperturas_vigentes(FAMILIA))
+
+
+def _stats_diarios(d: pd.Series) -> dict:
+    """Estadísticas de una serie diaria de retornos (ya escalada): mensual para Sharpe y t, compuesta para acumulado y caída."""
+    m = d.groupby(d.index.to_period("M")).sum()
+    eq = (1 + d).cumprod()
+    anios = d.groupby(d.index.year).sum()
+    return dict(stats(m), ret_anual=round(float(m.mean() * 12), 4), acumulado=round(float(eq.iloc[-1] - 1), 4),
+                caida_max=round(float((eq / eq.cummax() - 1).min()), 4), pct_anios_pos=round(float((anios > 0).mean()), 3),
+                desde=str(d.index.min().date()), hasta=str(d.index.max().date()))
+
+
+def diseno_pasado() -> dict:
+    if not _apertura_registrada():
+        raise SystemExit("la apertura de la familia no está registrada: correr `leer` primero (ADENDA_DISENO_EN_EL_PASADO.md)")
+    from registro_global import exigir_contada
+    exigir_contada(ADENDA)
+    if not ABIERTO.exists():
+        raise SystemExit(f"falta {ABIERTO}: lo escribe `leer`")
+    cat, z, f, dr, cal = _cache()
+    R1s, TR = z["r1"].astype(np.float64), z["tr"].astype(np.float64)
+    za = np.load(ABIERTO)
+    R1, RT = za["r1"].astype(np.float64), za["r_timing"].astype(np.float64)
+    blq = np.asarray([a5_bloque(int(x)) for x in f])
+    permitido = np.isin(blq, ("DESC", "REP", "HOLDOUT")) & (f < 20261001)
+    sel_por, lev_por = {}, {}
+    for y in ORIGENES:
+        org = y * 10000 + 101
+        sel = seleccionar(cat, R1s, TR, f, dr, org)
+        is_rows = np.flatnonzero((f < org) & dr)[-DIAS_VOL:]
+        p_is = np.nan_to_num(R1s[np.ix_(is_rows, sel)], nan=0.0).mean(axis=1)
+        sel_por[y], lev_por[y] = sel, VOL_OBJ / (float(p_is.std(ddof=1)) * math.sqrt(252))
+
+    def diaria(M, y, filas):
+        return pd.Series(np.nan_to_num(M[np.ix_(filas, sel_por[y])], nan=0.0).mean(axis=1) * lev_por[y], index=cal[filas])
+
+    por_origen, congeladas, antig = {}, {}, {}
+    for y in ORIGENES:
+        filas = permitido & (f >= y * 10000 + 101)
+        d = diaria(R1, y, filas)
+        cadena = pd.concat([diaria(R1, yy, permitido & (f // 10000 == yy)) for yy in ORIGENES if yy >= y])
+        dho = d[blq[filas] == "HOLDOUT"]
+        por_origen[str(y)] = dict(congelado=_stats_diarios(d), regenerado_cada_12m=_stats_diarios(cadena),
+                                  congelado_solo_holdout=stats(dho.groupby(dho.index.to_period("M")).sum()) if len(dho) else None,
+                                  timing_congelado=stats(diaria(RT, y, filas).pipe(lambda s: s.groupby(s.index.to_period("M")).sum())))
+        m = d.groupby(d.index.to_period("M")).sum()
+        congeladas[y] = m
+        for per, v in m.items():
+            antig.setdefault((per.year - y), []).append(v)
+    # prueba contada: cada mes, promedio de los diseños de al menos 12 meses de antigüedad
+    meses = sorted({p for m in congeladas.values() for p in m.index})
+    viejos = pd.Series({p: np.mean([congeladas[y][p] for y in ORIGENES if p in congeladas[y].index and (p.year - y) >= 1])
+                        for p in meses if any(p in congeladas[y].index and (p.year - y) >= 1 for y in ORIGENES)})
+    st = stats(viejos)
+    se = math.sqrt(12 / max(st["meses"], 1))
+    prueba = dict(st, ic95_sh=[round(st["sh"] - 1.96 * se, 3), round(st["sh"] + 1.96 * se, 3)], mde_sh_p80=round(2.487 * se, 3),
+                  veredicto="DECAE" if viejos.mean() <= 0 else ("SIGUE_RINDIENDO" if st["t"] >= 1.645 else "NO_CONCLUYENTE"))
+    curva = {str(k): dict(n_meses=len(v), sh=round(float(np.mean(v) / np.std(v, ddof=1) * math.sqrt(12)), 3) if len(v) > 2 else None,
+                          ret_anual=round(float(np.mean(v) * 12), 4)) for k, v in sorted(antig.items())}
+    hoy = cat.iloc[sel_por[2026]][["strat_id", "rule_name", "asset_key", "timeframe", "direction_type", "archetype"]]
+    st_is = compute_col_stats(R1s, TR, (f < 20260101) & dr, f, min_days=160)
+    hoy = hoy.assign(t_desarrollo=[round(float(st_is["t"].iloc[i]), 2) for i in sel_por[2026]],
+                     sh_desarrollo=[round(float(st_is["sh"].iloc[i]), 2) for i in sel_por[2026]])
+    res = dict(prueba_contada=prueba, curva_por_antiguedad_anios=curva, por_origen=por_origen,
+               cartera_vigente_origen_2026=dict(apalancamiento_10pct_vol=round(lev_por[2026], 3), estrategias=hoy.to_dict("records")))
+    (OUT / "RESULTADO_DISENO_PASADO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    print(json.dumps(dict(prueba_contada=prueba, curva=curva), indent=1, ensure_ascii=False))
+    return res
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    fn = dict(manifiesto=manifiesto, potencia=potencia, ensayo=ensayo, leer=leer).get(cmd)
+    fn = dict(manifiesto=manifiesto, potencia=potencia, ensayo=ensayo, leer=leer, diseno_pasado=diseno_pasado).get(cmd)
     if fn is None:
         print(__doc__)
         raise SystemExit(2)

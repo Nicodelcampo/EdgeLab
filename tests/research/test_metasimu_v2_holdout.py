@@ -10,10 +10,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 import metasimu_v2_holdout as H  # noqa: E402
 
 
-def test_leer_bloqueado_sin_autorizacion():
-    assert H.AUTORIZACION_K27 == ""
+def test_leer_bloqueado_sin_autorizacion(monkeypatch):
+    monkeypatch.setattr(H, "AUTORIZACION_K27", "")
     with pytest.raises(SystemExit, match="BLOQUEADO"):
         H.leer()
+
+
+def test_autorizacion_cita_a_nico():
+    assert "Nico" in H.AUTORIZACION_K27 and "2026-11-29" in H.AUTORIZACION_K27
 
 
 def test_meses_holdout_preregistrados():
