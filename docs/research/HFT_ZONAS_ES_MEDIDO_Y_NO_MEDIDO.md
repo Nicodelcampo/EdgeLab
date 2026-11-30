@@ -1796,3 +1796,14 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - T, Q y N (no están en las grillas);
   - el producto en hora de Chicago;
   - P&L por módulo del producto (modo cartera, FIFO entre módulos).
+
+## 2026-11-30 — C2VZ_INTRADIA
+- **MEDIDO:**
+  - la ventaja de C2_VZ es nocturna: noche +0,067 ATR (t 3,72), sesión regular −0,005;
+  - la versión intradía de sesión regular: −0,036 R (IC −0,105/+0,033).
+
+  Fuente: `c2vz_intradia_20261130/RESULTADO.md`.
+  - la versión dentro de la sesión CME (18:00 → 09:30), en REP: neto +0,034 R (IC −0,065/+0,133), NO_CONCLUYENTE; bruto +0,084.
+- **NO MEDIDO:**
+  - el holdout A5 y el TERMINAL de las dos reglas;
+  - variantes de stop.

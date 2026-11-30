@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-332 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+333 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -28,6 +28,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ATLAS_CONTEXTO_VETOS_R` | 2026-11-04 | ATLAS_IDEAS_R, PROGRAMA_R_SALIDAS | 231 | — | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ATLAS_IDEAS_R` |  | — | 200 | — | — | — | — |
 | `ATRAS_M1_V2V4_20261117` | 2026-11-17 | CVGAP2_GC, COMEX_CIERRE_ORO_GC, INTENTO_FALLIDO_LUX_NQ, CORREDOR_VOL_GAPS_ES, RANGO_PREAPERTURA_NQ | 6 | — | — | F-ATRAS-M1-V2V4-REFUTADA (NO_REPETIR) | `atras_m1_20261117` |
+| `C2VZ_INTRADIA` | 2026-11-30 | CARRIL2 | 3 | — | — | F-C2VZ-GLOBEX-SESION-CME (PISTA_VIVA); F-C2VZ-VENTAJA-NOCTURNA (NO_REPETIR) | `c2vz_intradia_20261130` |
 | `CANASTA_AMPLIA` | 2026-11-27 | CARRIL2_A5, MULTIACTIVO_MECANISMOS, CRIPTO_BINANCE, FUNDEDSYNC, CANASTA_CORRELACION | 37 | — | — | F-CANASTA-CARRIL2-HOLDOUT-A5 (EN_SEGUIMIENTO); F-CANASTA-CARRIL2-REPLICA (PISTA_VIVA); F-CARRIL2-VOL-LOCAL-K61 (PISTA_VIVA); F-N-DILUYE-SOLO-CON-MECANISMOS-DISTINTOS (PALANCA_DE_DISENO) | `canasta_amplia_20261127` |
 | `CANASTA_CORRELACION` | 2026-11-20 | FUNDEDSYNC, RQ5_REGIMEN | 45 | — | — | F-CANASTA-T-R-Z-RQ5-DIVERSIFICA (PISTA_VIVA) | `canasta_correlacion_20261120` |
 | `CANASTA_GLOBAL` |  | — | 1 | — | — | — | — |

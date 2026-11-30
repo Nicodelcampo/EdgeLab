@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (58)
+## PISTA_VIVA (59)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Motor de 56 series
   - Siguiente: Forward con la cartera V3-T; pre-registrar MOTOR_V4: operar la señal desmediada (posición menos exposición media causal) de las elegidas por timing
   - Evidencia: `docs/research/motor_v3_20261130/RESULTADO.md`, `docs/research/motor_v3_20261130/RESULTADO.json`
+- **La señal C2_VZ llevada dentro de la sesión CME (compra 18:00 ET, salida 09:30 ET, stop 0,5 ATR20): forma compatible con el plano diario de las props** (`F-C2VZ-GLOBEX-SESION-CME`, 2026-11-30, sesion)
+  - Efecto: REP A5 2011–2026, 4 índices: neto +0,034 R (n 563, IC95 −0,065/+0,133, MDE 0,126) NO_CONCLUYENTE; bruto +0,084 (p 0,049); positiva en los 4 índices y cada año 2023–2026
+  - Dónde: NQ, ES, YM, RTY (micros) en cuentas prop con plano diario
+  - Siguiente: Forward en papel con la regla congelada; cualquier cambio de stop (para bajar la fricción en R) es regla nueva con pre-registro propio, probada en forward
+  - Evidencia: `docs/research/c2vz_intradia_20261130/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO_GLOBEX.json`
 - **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
   - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
   - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
@@ -820,7 +825,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (75)
+## NO_REPETIR (76)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -829,6 +834,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: FXE FXY FXA FXB UUP SLV USO DBC (diario Yahoo ajustado 2006–2026)
   - Siguiente: No transferir Carril 2 a FX ni materias primas. En Tesoros: medir con costo real de ZN/ZF, junto con la regla de fin de mes, en forward
   - Evidencia: `docs/research/carril2_multiclase_20261130/RESULTADO.md`, `docs/research/carril2_multiclase_20261130/RESULTADO.json`
+- **La ventaja de C2_VZ (compra con compresión de VXN/VIX y VIX9D) se cobra de noche; la versión intradía de sesión regular (compra 09:31, stop 0,5 ATR20, salida 15:55) no tiene ventaja** (`F-C2VZ-VENTAJA-NOCTURNA`, 2026-11-30, sesion)
+  - Efecto: DESC A5 2011–2026, 4 índices: días comprados noche +0,067 ATR (t 3,72), sesión regular −0,005 (t −0,19); intradía neto −0,036 R (n 1.597, IC95 −0,105/+0,033, MDE 0,087), control −0,061
+  - Dónde: NQ, ES, YM, RTY (C2_VZ y su versión intradía de sesión regular)
+  - Siguiente: No proponer C2_VZ intradía en sesión regular; la única versión compatible con prop es dentro de la sesión CME (18:00 → 09:30) y se prueba sólo en REP de A5 con pre-registro propio
+  - Evidencia: `docs/research/c2vz_intradia_20261130/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO.json`
 - **4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx/VIX, Oro Overnight vs BH, eVRP cross-index CBOE) en DESC+REP 186m (HOLDOUT 63m sellado)** (`F-FLUJOS-INST-20Y`, 2026-11-28, sesion)
   - Efecto: Descarte limpio sin forward: INST1_Pension_60_40_Rebal DR Sh=+0,056 (t=0,22, 2x=-0,074, superado por placebo mid-month +0,193, Intl -0,286); INST2_OpEx_Cycle_Spread DR Sh=-0,528 (t=-2,08, pre-OpEx excess -0,316, M1DK -0,332); INST3_Gold_Metals_Ovn_vs_BH DESCARTA_DERIVA_BH (GC_Ovn_Excess_BH_Mini DR=-0,383 t=-1,51 2x=-1,431, Micro=-0,541 t=-2,13, vs RTH=-0,449, WTI=-0,493, beta_C2C=0,449 — aunque XAUUSD 2pb dio +0,403, en futuros reales CME pierde contra BH); INST4_CBOE_CrossIdx_eVRP_Neut DR Sh=-0,035 (t=-0,14, 2x=-0,191).
   - Dónde: ETFs SPY/TLT/IEF + futuros CME ES/GC/MGC + M1DK XAUUSD/WTI + CBOE VIX/VXN/RVX (2006..2026-09, 186m DESC+REP)
