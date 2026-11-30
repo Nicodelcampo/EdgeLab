@@ -1,0 +1,418 @@
+{
+ "eje_temporal": {
+  "barrido_dias_r_dmes_medio": {
+   "-180": 0.03744714974784358,
+   "-165": -0.011544280234929195,
+   "-150": -0.018630823161093362,
+   "-135": 0.012423890983626841,
+   "-120": -0.030560915238069697,
+   "-105": -0.057675529400025224,
+   "-90": -0.05246312084772643,
+   "-75": -0.02141725463064443,
+   "-60": -0.010889729774699075,
+   "-45": 0.04029565692523464,
+   "-30": 0.15272086348496106,
+   "-15": 0.2254688567788639,
+   "0": 0.36839447134811926,
+   "15": 0.3069046391287223,
+   "30": 0.15976262075984016,
+   "45": 0.07385187183237445,
+   "60": 0.04170153621302022,
+   "75": 0.04855870247391608,
+   "90": 0.02288358008099285,
+   "105": -0.004816184177102181,
+   "120": -0.01753258700087799,
+   "135": -0.10135440593257074,
+   "150": -0.10327412597146925,
+   "165": -0.12585032472816493,
+   "180": -0.07824839101557805
+  },
+  "mejor_desfase_dias": 0,
+  "fecha_primera_columna": "2021-09-13",
+  "fecha_borde_derecho": "2026-04-19"
+ },
+ "modulos": {
+  "A1": {
+   "puntos": 772,
+   "cobertura_meses": 51,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9528119284667432,
+    "r_dmes": 0.3419265557355533,
+    "escala": 154265.7578870396,
+    "rmse_unid": 0.09087545959572715
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9528119284667432,
+    "r_dmes": 0.3419265557355533,
+    "escala": 154265.7578870396,
+    "rmse_unid": 0.09087545959572715
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.6245898309721094,
+    "r_dmes": 0.29335489351149496,
+    "escala": -5603.1712311471,
+    "rmse_unid": 0.3810337541908228
+   },
+   "nulo_cruzado_r_dmes_p95": 0.5238028524105028,
+   "nulo_cruzado_r_dmes_max": 0.5887978350323313,
+   "techo_r_dmes": 0.998662840718501,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9986228402931359
+  },
+  "A20": {
+   "puntos": 346,
+   "cobertura_meses": 52,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.976591604800207,
+    "r_dmes": 0.7412016457848138,
+    "escala": 145496.51290313562,
+    "rmse_unid": 0.19360250469017787
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.976591604800207,
+    "r_dmes": 0.7412016457848138,
+    "escala": 145496.51290313562,
+    "rmse_unid": 0.19360250469017787
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.9775592684603632,
+    "r_dmes": 0.7526697005566914,
+    "escala": 3161.9984565630593,
+    "rmse_unid": 0.1919141964935746
+   },
+   "nulo_cruzado_r_dmes_p95": 0.3489488175588413,
+   "nulo_cruzado_r_dmes_max": 0.38015101232976833,
+   "techo_r_dmes": 0.9997855232489579,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9998570919867311
+  },
+  "C": {
+   "puntos": 21,
+   "cobertura_meses": 12,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.19430885260976233,
+    "r_dmes": -0.2958254844785446,
+    "escala": 67152.6667124677,
+    "rmse_unid": 0.6119369212600336
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.19430885260976233,
+    "r_dmes": -0.2958254844785446,
+    "escala": 67152.6667124677,
+    "rmse_unid": 0.6119369212600336
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.18482001742523707,
+    "r_dmes": -0.3068915681404923,
+    "escala": 2748.2517557444735,
+    "rmse_unid": 0.6188235434052962
+   },
+   "nulo_cruzado_r_dmes_p95": 0.41144403916194155,
+   "nulo_cruzado_r_dmes_max": 0.5015563666809852,
+   "techo_r_dmes": 0.9993554075359655,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9996018299734812
+  },
+  "E": {
+   "puntos": 290,
+   "cobertura_meses": 43,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.7247538684013313,
+    "r_dmes": 0.2742306800783518,
+    "escala": 165656.02955102315,
+    "rmse_unid": 0.04019742547358379
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.7247538684013313,
+    "r_dmes": 0.2742306800783518,
+    "escala": 165656.02955102315,
+    "rmse_unid": 0.04019742547358379
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.13194091546639491,
+    "r_dmes": 0.2857352268330297,
+    "escala": 4096.457544562748,
+    "rmse_unid": 0.1216409924442693
+   },
+   "nulo_cruzado_r_dmes_p95": 0.4108088165656618,
+   "nulo_cruzado_r_dmes_max": 0.4363562417119339,
+   "techo_r_dmes": 0.9812599536316111,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9908935585471765
+  },
+  "F": {
+   "puntos": 460,
+   "cobertura_meses": 50,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.7582151077377135,
+    "r_dmes": 0.4290969099105818,
+    "escala": 107209.28025489258,
+    "rmse_unid": 0.124602144756139
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.7582151077377135,
+    "r_dmes": 0.4290969099105818,
+    "escala": 107209.28025489258,
+    "rmse_unid": 0.124602144756139
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.7134319485811382,
+    "r_dmes": 0.4423647431879979,
+    "escala": 4297.254084295883,
+    "rmse_unid": 0.14227069671387943
+   },
+   "nulo_cruzado_r_dmes_p95": 0.3144956489189853,
+   "nulo_cruzado_r_dmes_max": 0.3223436350793676,
+   "techo_r_dmes": 0.9950640702090402,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9961429548089502
+  },
+  "O": {
+   "puntos": 191,
+   "cobertura_meses": 40,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.8893717303373069,
+    "r_dmes": 0.6094661297320726,
+    "escala": 24615.932450585162,
+    "rmse_unid": 1.271953834399934
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.8893717303373069,
+    "r_dmes": 0.6094661297320726,
+    "escala": 24865.886617565397,
+    "rmse_unid": 1.3705965471217343
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.8276999205125056,
+    "r_dmes": 0.5922888470709886,
+    "escala": 683.905031372182,
+    "rmse_unid": 1.830675299186377
+   },
+   "nulo_cruzado_r_dmes_p95": 0.16683579781143965,
+   "nulo_cruzado_r_dmes_max": 0.23793759862959396,
+   "techo_r_dmes": 0.9999705776144296,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9999797294125884
+  },
+  "P": {
+   "puntos": 407,
+   "cobertura_meses": 52,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9871606048638291,
+    "r_dmes": 0.38253787101863224,
+    "escala": 110693.81595985383,
+    "rmse_unid": 0.16930053684583593
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9871606048638291,
+    "r_dmes": 0.38253787101863224,
+    "escala": 110693.81595985383,
+    "rmse_unid": 0.16930053684583593
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.9129845835912254,
+    "r_dmes": 0.25980135629612444,
+    "escala": 543.8019894048257,
+    "rmse_unid": 0.5698350785748604
+   },
+   "nulo_cruzado_r_dmes_p95": 0.16147720477471217,
+   "nulo_cruzado_r_dmes_max": 0.1737195137438111,
+   "techo_r_dmes": 0.9998599765138539,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9998999405072684
+  },
+  "Q": {
+   "puntos": 228,
+   "cobertura_meses": 51,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9586976980830935,
+    "r_dmes": 0.1211812440364718,
+    "escala": 9168.83668732305,
+    "rmse_unid": 0.34692294524583356
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9586976980830935,
+    "r_dmes": 0.1211812440364718,
+    "escala": 9168.83668732305,
+    "rmse_unid": 0.34692294524583356
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.875134402119021,
+    "r_dmes": 0.011243554968073954,
+    "escala": 433.39595894293484,
+    "rmse_unid": 1.240246104956908
+   },
+   "nulo_cruzado_r_dmes_p95": 0.5514672107961851,
+   "nulo_cruzado_r_dmes_max": 0.5981783840421897,
+   "techo_r_dmes": 0.9995800085186084,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9997380624635313
+  },
+  "R": {
+   "puntos": 382,
+   "cobertura_meses": 52,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9743048835596048,
+    "r_dmes": 0.7300664481480336,
+    "escala": 122856.36426328987,
+    "rmse_unid": 0.14250360215852154
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9743048835596048,
+    "r_dmes": 0.7300664481480336,
+    "escala": 122856.36426328987,
+    "rmse_unid": 0.14250360215852154
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.9740267282179333,
+    "r_dmes": 0.7306663213069582,
+    "escala": 5945.835889481067,
+    "rmse_unid": 0.14470622767255825
+   },
+   "nulo_cruzado_r_dmes_p95": 0.3557340856568363,
+   "nulo_cruzado_r_dmes_max": 0.4309807653848413,
+   "techo_r_dmes": 0.9979134592290001,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9985965842162807
+  },
+  "S": {
+   "puntos": 237,
+   "cobertura_meses": 46,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.7945480747119373,
+    "r_dmes": 0.25394017546199205,
+    "escala": 1220776.1945377751,
+    "rmse_unid": 0.18692179399466016
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.7945480747119373,
+    "r_dmes": 0.25394017546199205,
+    "escala": 1220776.1945377751,
+    "rmse_unid": 0.18692179399466016
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.7719233359138667,
+    "r_dmes": 0.2501128333539619,
+    "escala": 40248.93052382564,
+    "rmse_unid": 0.18241316983168648
+   },
+   "nulo_cruzado_r_dmes_p95": 0.1408537909118664,
+   "nulo_cruzado_r_dmes_max": 0.17769402094746148,
+   "techo_r_dmes": 0.9460679662092595,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9650174925347136
+  },
+  "T": {
+   "puntos": 348,
+   "cobertura_meses": 48,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9802643644739054,
+    "r_dmes": 0.5616368918823927,
+    "escala": 308285.35747186624,
+    "rmse_unid": 0.18836423801348012
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9798333973682806,
+    "r_dmes": 0.4649631782234228,
+    "escala": 331903.886063911,
+    "rmse_unid": 0.1944159747223513
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.9830499973474227,
+    "r_dmes": 0.5559620498813246,
+    "escala": 4929.140239125723,
+    "rmse_unid": 0.20994613023217276
+   },
+   "nulo_cruzado_r_dmes_p95": 0.4986599678853387,
+   "nulo_cruzado_r_dmes_max": 0.5640961996866338,
+   "techo_r_dmes": 0.9993037335677342,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9995215677223814
+  },
+  "V": {
+   "puntos": 620,
+   "cobertura_meses": 53,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9901504728418209,
+    "r_dmes": 0.6930559433852405,
+    "escala": 156844.64748753063,
+    "rmse_unid": 0.0778980961750517
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9809380212409544,
+    "r_dmes": 0.5124794945017205,
+    "escala": 250054.44495618416,
+    "rmse_unid": 0.22031543803721934
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.969904071251002,
+    "r_dmes": 0.5154668793091884,
+    "escala": 3276.9277831030677,
+    "rmse_unid": 0.2353106001334985
+   },
+   "nulo_cruzado_r_dmes_p95": 0.23754449295014474,
+   "nulo_cruzado_r_dmes_max": 0.25920074002436416,
+   "techo_r_dmes": 0.9995236384180071,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9995138492384615
+  },
+  "W": {
+   "puntos": 541,
+   "cobertura_meses": 50,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.9284808343148926,
+    "r_dmes": 0.1723630014953641,
+    "escala": 87122.78977413443,
+    "rmse_unid": 0.3709598605354026
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.9284808343148926,
+    "r_dmes": 0.1723630014953641,
+    "escala": 87122.78977413443,
+    "rmse_unid": 0.3709598605354026
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.4987012187049128,
+    "r_dmes": 0.1822584168160549,
+    "escala": 793.3050881307004,
+    "rmse_unid": 1.0904320152344504
+   },
+   "nulo_cruzado_r_dmes_p95": 0.42234773933569314,
+   "nulo_cruzado_r_dmes_max": 0.4340773285554347,
+   "techo_r_dmes": 0.9995871945452336,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9996678711821759
+  },
+  "Z": {
+   "puntos": 448,
+   "cobertura_meses": 52,
+   "usd_tamano_vendedor": {
+    "r_nivel": 0.8690778731207164,
+    "r_dmes": 0.14264458668271485,
+    "escala": 343423.43686354073,
+    "rmse_unid": 0.06897550304038864
+   },
+   "usd_con_historia_2020": {
+    "r_nivel": 0.8690778731207164,
+    "r_dmes": 0.14264458668271485,
+    "escala": 343423.43686354073,
+    "rmse_unid": 0.06897550304038864
+   },
+   "puntos_1_contrato": {
+    "r_nivel": 0.8673368452068392,
+    "r_dmes": 0.14183661046289153,
+    "escala": 8167.0635530430145,
+    "rmse_unid": 0.06957758926480333
+   },
+   "nulo_cruzado_r_dmes_p95": 0.2749655204627071,
+   "nulo_cruzado_r_dmes_max": 0.32179329419535935,
+   "techo_r_dmes": 0.9865784602046442,
+   "ruido_px": 0.0,
+   "techo_r_dmes_ruido_empirico": 0.9856529454103695
+  }
+ },
+ "escala_comun": {
+  "usd_por_unidad": 209123,
+  "r2": 0.267
+ }
+}

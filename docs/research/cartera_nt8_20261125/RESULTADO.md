@@ -123,3 +123,21 @@ comparar el CSV `Documents\NinjaTrader 8\EdgeLab\cartera\<preset>_<raiz>.csv` co
 - **Sigue pendiente:** volver a correr en el Strategy Analyzer de NT8 (Intradía, con datos desde 2024) y comparar contra el arnés. El arnés no
   prueba la semántica exacta de NT8; la corrección se basa en el estado real de la orden y debería cubrir tanto el aviso que no llega como
   el que llega tarde.
+
+## 9. Compilación y corrida fuera de NT8 (2026-11-30)
+- **Qué se verificó:** las dos canastas compilan juntas con `python tools/nt8_compilar.py` (mono `mcs` + stub de la API de NT8 en
+  `tools/nt8_stub/NT8Stub.cs`):
+  - `EdgeLabCartera.cs`, que necesita en la misma carpeta `EdgeLabCarteraBook.cs`, `EdgeLabCarteraEngines.cs` y
+    `EdgeLabFundedSyncCore.cs`;
+  - `EdgeLabCanasta.cs`, autónoma.
+  - Resultado: 0 errores, 2 avisos de campos sin usar. Sin tipos duplicados entre `nt8/strategies` e `instaladas_nt8`.
+- **El stub no es NT8:** sólo atrapa archivos faltantes, nombres y tipos inexistentes y choques. Los cambios desde la instalación del
+  26-nov usan miembros estándar de la API (`Order.OrderState`, `OrderState.*`) y un `enum` nuevo (`Diversificada`).
+- **Arnés de paridad, preset Diversificada, 2024-06 → 2026-09:** 2.796 operaciones, 0 descuadres broker/libro, 0 órdenes vivas al final.
+  - En el tramo, las operaciones coinciden con las corridas NT8 individuales: entradas 100 % en T, R, Z, V, RQ5 y SOMEOD.
+  - Franklin y ES5N difieren en 1 tick (`Slippage = 1` en esas corridas de referencia, §2).
+- **Sigue pendiente en NT8:**
+  - la corrida del Strategy Analyzer con datos desde 2024-01, que verifica la corrección OCO del §8 en NT8 real;
+  - archivos de datos en `Documents\NinjaTrader 8\EdgeLab\`: `datos\cboe_vol_diario.csv` (RQ5; `tools/exportar_vix_nt8.py`) y
+    `noticias\calendario_usd_tier1.csv` (veto de noticias). Sin ellos la estrategia se bloquea con un mensaje en el Output.
+- **No es para dinero real:** no es un edge promovido; operar con dinero real lo decide Nico.

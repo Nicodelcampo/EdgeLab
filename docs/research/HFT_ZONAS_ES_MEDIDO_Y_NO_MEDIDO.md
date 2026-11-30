@@ -1770,3 +1770,16 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - la cobertura en forward;
   - con Carril 2 en CFD.
+
+## 2026-11-30 — Paridad de FundedSync contra la imagen del vendedor
+- **MEDIDO:**
+  - arranque del backtest del vendedor ≈ 2021-09-01, y la imagen recortada en 2026-04-19;
+  - coinciden T, R, A20, V, P y A1 (incrementos mensuales 0,34–0,74, sobre el nulo cruzado salvo A1);
+  - no coinciden O, S, W, Q, E y Z;
+  - la imagen no tiene escala común (R² 0,23).
+
+  Fuente: `paridad_imagen_vendedor_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - C (tapada, 21 puntos);
+  - operación por operación contra el producto original (falta su exportación del Strategy Analyzer);
+  - qué parte de la diferencia es código y qué parte son datos.

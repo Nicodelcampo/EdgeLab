@@ -300,7 +300,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (52)
+## PALANCA_DE_DISENO (53)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -319,6 +319,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Cartera con Carril 2 en futuros (NT8, A20 sólo con el producto FundedSync)
   - Siguiente: Si Carril 2 se opera en NT8 con FundedSync disponible, sumar A20 al 20 % del riesgo como cobertura; seguir su correlación en forward
   - Evidencia: `docs/research/a20_cobertura_20261130/RESULTADO.md`, `docs/research/a20_cobertura_20261130/RESULTADO.json`
+- **La imagen del vendedor de FundedSync es un backtest que arranca el 2021-09-01 con el tamaño propio de cada módulo; con eso T, R, A20, V, P y A1 de EdgeLab se superponen a la imagen y O, S, W, Q, E y Z no** (`F-PARIDAD-IMAGEN-FUNDEDSYNC-ARRANQUE-2021-09`, 2026-11-30, sesion)
+  - Efecto: Incrementos mensuales imagen contra EdgeLab: A20 0,74, R 0,73, V 0,69 (0,51 con historia desde 2020), T 0,56; O, S, W, Q, E, Z entre 0,12 y 0,27 o con nivel distinto; escala común R² 0,23 (cada módulo tiene su escala); vectorización con ruido < 0,5 px
+  - Dónde: Paridad de la traducción Python/NT8 de FundedSync contra el producto (NQ, 2021-09 → 2026-04)
+  - Siguiente: Exportar operaciones del FundedSync original en el Strategy Analyzer (2021-09-01 → 2026-09-01) y comparar operación por operación O, S y W primero; no ajustar parámetros a la imagen
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
