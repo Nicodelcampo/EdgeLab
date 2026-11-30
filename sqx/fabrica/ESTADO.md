@@ -1,6 +1,10 @@
-# Estado de la fábrica SQX en la sesión local
+# Estado de la fábrica SQX
 
-Estado: VIGENTE (2026-11-30)
+Estado: VIGENTE — lo actualiza la sesión local al terminar cada tanda (ver docs/infra/HANDOFF_SESION_LOCAL_20261130.md).
+
+| Familia | Corrida | Estrategias | Placebo | Horas verificadas | Nota |
+|---|---|---|---|---|---|
+| F01 | F01_piloto | 9 (NQ, ES, YM × k 0/0,5/1) | 3 (NQ, modo barras) | sí (566/566 a las 15:59 y 09:31 ET; 557 señales en común con la reproducción) | RTY pendiente (datos en UTC); placebo de ES/YM pendiente |
 
 ## Piloto F01 (corrida `F01_piloto`)
 - Generada por plantilla XML (`tools/sqx_plantillas.py`) y corrida por MCP (`tools/sqx_correr_familia.py`): 9 estrategias reales
