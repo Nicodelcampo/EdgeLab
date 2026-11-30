@@ -69,6 +69,7 @@ def main():
     CSF.DATA = DATA                                                    # las funciones de CSF leen sus parquets de acá
     irx = pd.read_parquet(ROOT / "data/macro_risk_premia/IDX_IRX.parquet")["val"]
     irx.index = pd.to_datetime(irx.index).tz_localize(None) if getattr(irx.index, "tz", None) else pd.to_datetime(irx.index)
+    irx_dia = irx[~irx.index.duplicated(keep="last")].resample("D").last().ffill()
     res, partes_por_costo = {}, {}
     for esc, bps in CSF.COSTO_BPS.items():
         partes = []
@@ -81,7 +82,7 @@ def main():
                 if not len(T):
                     continue
                 f0 = pd.to_datetime(T.fecha.astype(str))
-                tasa = irx.reindex(irx.index.union(f0)).ffill().reindex(f0).fillna(0.0).to_numpy() / 100.0
+                tasa = irx_dia.reindex(f0.to_numpy()).fillna(0.0).to_numpy() / 100.0
                 rg = (T.entrada - T.stop0).abs()
                 T["R"] = T["R"] - T.lado * tasa * T.barras / 252.0 * T.entrada / rg   # K66: la compra paga la tasa, la venta la cobra
                 partes.append(T.assign(clase=clase, indice=s, serie=lambda d: d.definicion + "_" + s))
