@@ -18,8 +18,8 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
   (`DESTRABE`/`DESCUADRE`) para ubicar la causa en la próxima corrida. Estado: `docs/research/cartera_nt8_20261125/RESULTADO.md` §7.
   Las estrategias NT8 (EdgeLabCartera, FundedSync, candidatas y las 15 instaladas en el NT8 de Nico) ya están en `foundation`.
 - **StrategyQuant X conectado por MCP** (`localhost:8080/mcp`, 72 herramientas); datos Dukascopy actualizados y nuevos (RTY, CL, ZB, NG,
-  SI, HG); costos de Lucid y NG/QG estimados. Fábrica SQX: rama `claude/vibrant-clarke-s9z6e2` (PR #203), informe
-  `docs/infra/SQX_LOCAL_20261130.md` (auditoría: zonas horarias mezcladas EST+07/UTC, RTY y ZB desde 2019, CFD vs futuro, ZN sin datos).
+  SI, HG); costos de Lucid y NG/QG estimados. Fábrica SQX: rama `claude/vibrant-clarke-s9z6e2` (PR #203), informe `SQX_LOCAL_20261130.md` en `docs/infra` de esa rama
+  (auditoría: zonas horarias mezcladas EST+07/UTC, RTY y ZB desde 2019, CFD vs futuro, ZN sin datos).
 
 ## Estado al 2026-11-25
 
