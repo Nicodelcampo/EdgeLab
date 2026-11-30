@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-11-25
+**Fecha:** 2026-11-30
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-11-25
+**Corte:** 2026-11-30
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
@@ -10,7 +10,18 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 **Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
 
-## Estado al 2026-11-25 (leer primero)
+## Estado al 2026-11-30 (leer primero)
+
+- **0 edges promovidos.**
+- **EdgeLabCartera en NT8: NO usar en cuenta real todavía.** En el Strategy Analyzer RQ5, T y Z casi no operan (salidas trabadas
+  esperando la cancelación de su stop/objetivo). Corregidos el bucle de órdenes (13 GB) y las referencias viejas; agregado un vigilante
+  (`DESTRABE`/`DESCUADRE`) para ubicar la causa en la próxima corrida. Estado: `docs/research/cartera_nt8_20261125/RESULTADO.md` §7.
+  Las estrategias NT8 (EdgeLabCartera, FundedSync, candidatas y las 15 instaladas en el NT8 de Nico) ya están en `foundation`.
+- **StrategyQuant X conectado por MCP** (`localhost:8080/mcp`, 72 herramientas); datos Dukascopy actualizados y nuevos (RTY, CL, ZB, NG,
+  SI, HG); costos de Lucid y NG/QG estimados. Fábrica SQX: rama `claude/vibrant-clarke-s9z6e2` (PR #203), informe
+  `docs/infra/SQX_LOCAL_20261130.md` (auditoría: zonas horarias mezcladas EST+07/UTC, RTY y ZB desde 2019, CFD vs futuro, ZN sin datos).
+
+## Estado al 2026-11-25
 
 - **0 edges promovidos.** Estado de producción: `docs/ESTADO_PRODUCCION.md` (cuentas en `config/cuentas_activas.json`).
 - **Una estrategia NT8 para varias** (`nt8/strategies/EdgeLabCartera.cs`, presets Intradía / Interdía / Rescate25K): órdenes reales por
