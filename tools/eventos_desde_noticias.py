@@ -34,7 +34,7 @@ def generar() -> str:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); a = ap.parse_args(); txt = generar()
-    if a.write: DESTINO.write_text(txt, encoding="utf-8"); print(f"escrito {DESTINO}")
+    if a.write: DESTINO.write_text(txt, encoding="utf-8", newline=chr(10)); print(f"escrito {DESTINO}")   # LF: los kernels embeben los bytes
     else: sys.stdout.write(txt)
 
 
