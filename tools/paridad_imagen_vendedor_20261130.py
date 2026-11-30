@@ -9,6 +9,10 @@ Qué hace (descriptivo, sin P&L nuevo de research: compara curvas ya conocidas c
               - continuidad: se descarta el punto que se aparta > 6 px de la mediana móvil de 15 columnas del mismo módulo.
   correr      los 15 módulos de `edgelab.research.fundedsyncstack` (perfil il_fabrica, tamaño por defecto del vendedor, USD bruto)
               sobre M1 NQ 2020-06 → 2026-04-30 (no toca el holdout terminal).
+  grillas     operación por operación contra 3 corridas del FUNDEDSYNCSTACK original en el Strategy Analyzer de NT8
+              (grillas de Nico del 2026-11-20, 2024-01-01 → 2026-09-30, modo cartera, NQ DEC26 ajustado hacia atrás):
+              EdgeLab corre desde 2024-01-01 sin historia (como NT8) sobre la serie ajustada con los escalones medidos; se
+              comparan las ÓRDENES de entrada de cada módulo (en modo cartera NT8 empareja entradas de un módulo con salidas de otro).
   comparar    eje temporal (barrido de desfase), una escala por módulo (el gráfico no tiene escala común: se mide), nulo cruzado
               (imagen del módulo m contra la curva de EdgeLab de otro módulo) y techo de medición (la curva de EdgeLab
               rasterizada a 1 px y muestreada en las mismas columnas que la imagen).
@@ -17,6 +21,7 @@ Uso:
   python tools/paridad_imagen_vendedor_20261130.py vectorizar
   python tools/paridad_imagen_vendedor_20261130.py correr          # ~2 min
   python tools/paridad_imagen_vendedor_20261130.py comparar
+  python tools/paridad_imagen_vendedor_20261130.py grillas         # ~2 min
 """
 from __future__ import annotations
 
@@ -254,6 +259,80 @@ def _superponer(pts) -> None:
     can.save(OUT / "VECTORIZACION_SUPERPUESTA.png")
 
 
+GRILLAS = OUT / "grillas_nt8"
+# Escalones del ajuste hacia atrás de NQ DEC26 (precio NT8 − precio sin ajustar), medidos en las operaciones emparejadas de la grilla
+# 18317f22: (último día con el escalón anterior, escalón nuevo). Antes del primero: 2.731,5.
+ESCALONES = [("2024-03-08", 2484.0), ("2024-06-14", 2223.25), ("2024-09-13", 1988.25), ("2024-12-13", 1702.25), ("2025-03-14", 1498.75),
+             ("2025-06-13", 1284.25), ("2025-09-12", 1046.75), ("2025-12-12", 790.25), ("2026-03-13", 581.5), ("2026-06-11", 299.25),
+             ("2026-09-11", 0.0)]
+HUSOS = ["America/Argentina/Buenos_Aires", "America/Chicago"]   # la grilla está en hora de la PC; Z, O y F siguen la hora CT
+
+
+def _leer_grilla(f: Path) -> pd.DataFrame:
+    d = pd.read_csv(f, sep=";", dtype=str).iloc[:, :23]
+    d.columns = [c.strip() for c in d.columns]
+    n = pd.concat([d[["Entry name", "Entry time", "Entry price"]].set_axis(["nombre", "t", "px"], axis=1),
+                   d[["Exit name", "Exit time", "Exit price"]].set_axis(["nombre", "t", "px"], axis=1)], ignore_index=True)
+    x = n.nombre.str.extract(r"^([A-Z0-9]+)_E_([LS])_(\d+)$")
+    ok = x[0].notna()
+    n, x = n[ok].copy(), x[ok]
+    n["modulo"], n["lado"] = x[0].values, np.where(x[1].values == "L", 1, -1)
+    n["t"] = pd.to_datetime(n.t, format="%d/%m/%Y %H:%M:%S")
+    n["px"] = pd.to_numeric(n.px.str.replace(",", "."), errors="coerce")
+    return n.groupby("nombre").agg(t=("t", "min"), px=("px", "first"), modulo=("modulo", "first"), lado=("lado", "first")).reset_index()
+
+
+def _ops_edgelab_ajustado() -> dict[str, pd.DataFrame]:
+    sys.path.insert(0, str(ROOT))
+    from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data
+    m = pd.read_parquet(ROOT / "data/m1nt8/NQ_M1_nonadj_utc.parquet")
+    m = m[(m.index >= "2024-01-01") & (m.index < "2026-10-01")].copy()
+    off = pd.Series(2731.5, index=m.index)
+    for dia, nuevo in ESCALONES:
+        off[m.index >= pd.Timestamp(dia) + pd.Timedelta(hours=21, minutes=30)] = nuevo
+    for c in ("open", "high", "low", "close"):
+        m[c] = m[c] + off.values
+    raw = pd.DataFrame({"ts_ns": m.index.asi8, "open": m.open.values, "high": m.high.values, "low": m.low.values,
+                        "close": m.close.values, "volume": m.volume.values})
+    ms = build_multi_series(load_m1_data(raw, tz_input="UTC", allow_sellado=False), tz_input="UTC", allow_sellado=False)
+    out = {}
+    for mod in ["A1", "A20", "R", "Z", "V", "S", "W", "P", "F", "E", "C", "O"]:
+        d = correr_modulo(mod, ms, perfil="il_fabrica")
+        out[mod] = pd.DataFrame({"tu": pd.to_datetime(d.entry_time_utc, unit="ns").astype("datetime64[ns]"), "lado": d.side.values,
+                                 "px_e": d.entry_price.values})
+    return out
+
+
+def grillas() -> dict:
+    E = _ops_edgelab_ajustado()
+    res = {}
+    for f in sorted(GRILLAS.glob("*.csv.gz")):
+        g = _leer_grilla(f)
+        fila = {}
+        for mod, e in E.items():
+            mejor = None
+            for tz in HUSOS:
+                v = g[g.modulo == mod].copy()
+                v["tu"] = v.t.dt.tz_localize(tz, ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC").dt.tz_localize(None)
+                v = v.dropna(subset=["tu"]).assign(tu=lambda x: x.tu.astype("datetime64[ns]")).sort_values("tu")
+                a = pd.merge_asof(v, e.assign(te=e.tu).sort_values("tu"), on="tu", by="lado", direction="nearest",
+                                  tolerance=pd.Timedelta("1min"))
+                emp = a.dropna(subset=["te"])
+                dias = len(set(zip(v.tu.dt.date, v.lado)) & set(zip(e.tu.dt.date, e.lado))) / max(len(set(zip(v.tu.dt.date, v.lado))), 1)
+                r = dict(huso=tz.split("/")[-1], entradas_nt8=len(v), entradas_edgelab=len(e), misma_entrada=round(len(emp) / max(len(v), 1), 3),
+                         mismo_precio=round(float((emp.px == emp.px_e).mean()), 3) if len(emp) else None, mismo_dia_y_lado=round(dias, 3))
+                if mejor is None or r["misma_entrada"] > mejor["misma_entrada"]:
+                    mejor = r
+            fila[mod] = mejor
+        res[f.name] = fila
+    (OUT / "RESULTADO_GRILLAS_NT8.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    for k, fila in res.items():
+        print(k)
+        for mod, r in fila.items():
+            print(f"  {mod:4s} {r}")
+    return res
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"vectorizar": vectorizar, "correr": correr, "correr_sep": lambda: correr("2021-09-01", USD_SEP), "comparar": comparar}.get(cmd, lambda: print(__doc__))()
+    {"vectorizar": vectorizar, "correr": correr, "correr_sep": lambda: correr("2021-09-01", USD_SEP), "comparar": comparar, "grillas": grillas}.get(cmd, lambda: print(__doc__))()

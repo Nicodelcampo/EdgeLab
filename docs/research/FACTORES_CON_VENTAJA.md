@@ -300,7 +300,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (53)
+## PALANCA_DE_DISENO (54)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -324,6 +324,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Paridad de la traducción Python/NT8 de FundedSync contra el producto (NQ, 2021-09 → 2026-04)
   - Siguiente: Exportar operaciones del FundedSync original en el Strategy Analyzer (2021-09-01 → 2026-09-01) y comparar operación por operación O, S y W primero; no ajustar parámetros a la imagen
   - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.json`
+- **En el FUNDEDSYNCSTACK original, Z, O y F siguen el reloj de la PC: con hora de Argentina operan a la hora de reloj de Chicago en el huso equivocado (Z a las 06:32 ET en invierno, no en la apertura regular); R, E, C y S de EdgeLab reproducen al producto operación por operación** (`F-FUNDEDSYNC-HORA-LOCAL-Z-O-F`, 2026-11-30, sesion)
+  - Efecto: Grilla NT8 18317f22 (2024-01 → 2026-09, modo cartera, NQ DEC26 ajustado): misma entrada ±1 min E 0,98, R 0,96, C 0,96, S 0,76 (precio igual al tick); V 0,55 y A20 0,32 con 0,95 y 0,85 en mismo día y sentido; Z 0,41 y O 0,86 sólo leyendo la hora local como Chicago, con precio distinto; W 0,19, P 0,04, F 0,03
+  - Dónde: Operación del producto FundedSync en NT8 (PC de Nico) y paridad de la traducción EdgeLab
+  - Siguiente: Poner NT8 (o la PC) en hora de Chicago, volver a exportar la grilla con T y Z y verificar que T entra a la apertura regular de Nueva York antes de operarlo; cargar un año de historia antes del inicio en el Strategy Analyzer
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_GRILLAS_NT8.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)

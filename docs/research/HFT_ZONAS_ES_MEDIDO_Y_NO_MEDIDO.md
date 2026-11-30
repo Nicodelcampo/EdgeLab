@@ -1783,3 +1783,16 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - C (tapada, 21 puntos);
   - operación por operación contra el producto original (falta su exportación del Strategy Analyzer);
   - qué parte de la diferencia es código y qué parte son datos.
+
+## 2026-11-30 — FundedSync contra el producto en NT8, operación por operación
+- **MEDIDO:**
+  - E 0,98, R 0,96, C 0,96 y S 0,76 de misma entrada, con precio igual al tick (grilla 18317f22);
+  - V, A20, A1 y W en los mismos días y sentido pero no a la misma hora;
+  - Z, O y F del producto en hora local de la PC;
+  - el ajuste hacia atrás de NQ DEC26: 11 escalones.
+
+  Fuente: `paridad_imagen_vendedor_20261130/RESULTADO.md` §6.
+- **NO MEDIDO:**
+  - T, Q y N (no están en las grillas);
+  - el producto en hora de Chicago;
+  - P&L por módulo del producto (modo cartera, FIFO entre módulos).

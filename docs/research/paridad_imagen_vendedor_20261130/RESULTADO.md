@@ -125,3 +125,81 @@ Aporte al referente:
 - Se sabe qué traducciones de FundedSync reproducen al vendedor (T, R, A20, V, P, A1) y cuáles no (O, S, W, Q, E, Z), con una medida
   que no se ajusta a la imagen.
 - Las conclusiones de evidencia sobre T, R y A20 descansan en traducciones que coinciden con el producto.
+
+## 6. Contra el producto original en NT8, operación por operación (agregado el 2026-11-30)
+- **Datos:** tres grillas del Strategy Analyzer del FUNDEDSYNCSTACK original, exportadas por Nico el 2026-11-20.
+  - Período: 2024-01-01 → 2026-09-30, modo cartera, `NQ DEC26` ajustado hacia atrás.
+  - Copias en `grillas_nt8/`. Resultado en `RESULTADO_GRILLAS_NT8.json`, generado con `python tools/paridad_imagen_vendedor_20261130.py grillas`.
+  - Sin T, Q ni N.
+  - Las tres corridas difieren en configuración: 10a98cc0 y c92ab1d1 cambian C, R, S y V respecto de 18317f22.
+- **Uso:** es una verificación de paridad, el uso permitido del firewall. No se mide rentabilidad: en modo cartera NT8 empareja entradas
+  de un módulo con salidas de otro (55–59 % de las filas), así que el P&L por módulo de la grilla no vale.
+- **Qué se compara:** las órdenes de entrada de cada módulo (hora y sentido, tolerancia 1 min) contra EdgeLab.
+  - EdgeLab corre igual que NT8: desde 2024-01-01 sin historia y sobre la misma serie ajustada.
+  - La serie ajustada se reconstruye con los 11 escalones del ajuste por vencimiento (de 2.731,5 a 0 puntos), medidos en las operaciones
+    emparejadas. Con ella los precios de entrada coinciden al tick.
+- **Confirmaciones:**
+  - V hace su primera operación el 2024-12-20: el Strategy Analyzer arranca sin historia, igual que lo que mostró la imagen (§2).
+  - El ajuste de precios no cambia la coincidencia: la diferencia que queda no son los datos.
+
+| Módulo | Misma entrada (±1 min), 18317f22 | Mismo día y sentido | Precio igual al tick | Lectura |
+|---|---|---|---|---|
+| **E** | 0,98 | 0,99 | 1,00 | Paridad |
+| **R** | 0,96 | 0,98 | 1,00 | Paridad |
+| **C** | 0,96 | 0,98 | 0,77 | Paridad (sólo con la configuración de 18317f22) |
+| **S** | 0,76 | 0,86 | 1,00 | Casi |
+| **V** | 0,55 | 0,95 | 1,00 | Mismos días; la entrada exacta difiere |
+| **A20** | 0,32 | 0,85 | 1,00 | Mismos días; corrida en múltiplos de 20 min (vela de 20 min distinta) |
+| **A1** | 0,25 | 0,88 | 0,94 | Mismos días; la entrada exacta difiere |
+| **O** | 0,86 | 0,87 | 0,01 | Misma hora *de reloj* leída en hora de Chicago, otra vela: **hora local** |
+| **Z** | 0,41 | 0,41 | 0 | **Hora local**, más otros días |
+| **W** | 0,19 | 0,97 | 0,67 | Mismos días; NT8 con 43 % más de entradas |
+| **P** | 0,04 | 0,53 | 0,71 | Distinta (NT8 610 entradas, EdgeLab 363) |
+| **F** | 0,03 | 0,34 | 0 | Distinta y en hora local |
+
+- **Hallazgo operativo: Z, O y F del producto siguen el reloj de la PC.**
+  - La grilla está en hora de Buenos Aires. Z entra a las 08:32 locales: son las 06:32 ET en invierno.
+  - EdgeLab y el diseño (inicio de la sesión regular) la ponen a las 08:32 de **Chicago**.
+  - O entra a las 17:02 locales en vez de las 17:02 de Chicago.
+  - Por eso coinciden en el número de la hora y no en el precio: en una PC con hora de Argentina operan en otra vela.
+  - R, A20, E, S, V y A1 sí convierten bien.
+  - **T no está en las grillas:** hay que verificar que entre a la apertura regular de Nueva York antes de operarlo en esa PC.
+- **Comparación con la paridad contra la imagen (§4):**
+  - Coinciden en los dos lados: R, V y, en días, A20.
+  - E y C coinciden operación por operación pero no contra la imagen. La imagen es de otra configuración o la lectura de esas dos curvas,
+    tapadas, es débil.
+  - W y P no coinciden en ninguno.
+  - O: la imagen no coincide; la grilla de Nico tiene la hora corrida.
+
+## 7. ¿Cambia alguna conclusión?
+- **La evidencia sobre R y V no cambia:** sus traducciones reproducen al producto operación por operación.
+- **A20 y Z no cambian; T queda sin verificar:**
+  - A20 reproduce las curvas (§4) y los mismos días, pero no la entrada exacta.
+  - Z en la grilla está afectado por la hora local.
+  - T no está en las grillas.
+  - La evidencia de EdgeLab sobre T, Z y A20 es sobre **la traducción de EdgeLab**. Su transferencia al producto es por la curva (§4),
+    no por las operaciones.
+- **Cómo aplicarlas:**
+  - En el producto original, la PC (o la opción de huso horario de NT8) tiene que estar en hora de Chicago o de Nueva York. Si no, Z, O y F
+    operan a otra hora.
+  - Toda corrida de prueba en el Strategy Analyzer tiene que cargar al menos un año de historia antes del inicio (V y otros calientan
+    252 sesiones).
+- **Nivel de confirmación:** no cambia.
+  - Todo lo medido hasta 2026-09 está dentro de la muestra del vendedor, que vende desde el 2026-09-01.
+  - Lo que confirma sin sobreajuste del vendedor es el forward desde esa fecha. Para nosotros es el TERMINAL, sellado, con la apertura
+    `FUNDEDSYNC::holdout_TZR_20261116` ya registrada.
+  - Sobre la idea de Nico: es correcta en el principio, con tres condiciones:
+    1. **Potencia:** hacen falta ≈ 13–15 meses con el efecto de desarrollo para T. Uno a tres meses no distinguen nada.
+    2. **La elección es nuestra:** T, R, Z y A20 se eligieron entre 15 módulos mirando 2022–2026. El forward cuenta esas 4, ya registradas.
+    3. **Se mide la configuración congelada,** en hora correcta.
+  - Septiembre de 2026 (fuera de la muestra del vendedor) ya está en nuestro desarrollo y es mes HOLDOUT A5. No suma como confirmación.
+
+Episodios (§6):
+- primera operación de V el 2024-12-20;
+- 11 escalones de vencimiento;
+- Z, O y F en hora local;
+- C, R, S y V cambian con la configuración entre corridas.
+
+Aporte al referente:
+- R, E, C y S de EdgeLab reproducen al producto operación por operación, con precio igual al tick.
+- Se encontró que Z, O y F del producto operan a otra hora en una PC con hora de Argentina: es un riesgo operativo directo sobre Z.
