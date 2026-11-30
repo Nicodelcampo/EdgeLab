@@ -34,13 +34,15 @@ K, TOPE_INST, TOPE_ARQ, MIN_OPS, MIN_MESES = 12, 2, 3, 30, 24
 # Símbolo de SQX (Dukascopy) → futuro de los costos canónicos. La sesión local completa lo que falte y lo committea.
 SIMBOLO_A_FUTURO = {"NQ_M1_dukas": "NQ", "SP_M1_dukas": "ES", "DJ_M1_dukas": "YM", "USSC2000IDXUSD": "RTY", "XAUUSD_M1_dukas": "GC",
                     "LIGHTCMDUSD": "CL", "EURUSD_M1_dukas": "6E", "USDJPY_M1_dukas": "6J", "USTBONDTRUSD": "ZB",
-                    "EURUSD": "6E", "USDJPY": "6J", "GBPUSD": "6B", "GBPUSD_M1_dukas": "6B"}
-ESTIMADOS = {"CL", "6J", "ZB", "ZN"}        # spread estimado en costos_canonicos.json (declarado en el pre-registro, K34)
+                    "EURUSD": "6E", "USDJPY": "6J", "GBPUSD": "6B", "GBPUSD_M1_dukas": "6B",
+                    "GASCMDUSD": "NG", "XAGUSD": "SI", "COPPERCMDUSD": "HG"}   # 2026-11-30: símbolos Dukascopy dados de alta en SQX local
+ESTIMADOS = {"CL", "6J", "ZB", "ZN", "NG", "SI", "HG", "M2K"}   # NG: costo por Internet aprobado por Nico el 2026-11-30        # spread estimado en costos_canonicos.json (declarado en el pre-registro, K34)
+# Columnas del CSV de `get_strategy_trades csv=true` (verificadas 2026-11-30: openTime,closeTime,type,size,symbol,openPrice,closePrice,pl,...; horas en la zona del símbolo)
 # Columnas posibles del CSV de `get_strategy_trades` (la sesión local verifica con el primer export y ajusta acá si hace falta).
-COLS = {"abre": ["Open time", "OpenTime", "open_time", "entry_time", "Open Time"], "cierra": ["Close time", "CloseTime", "close_time", "exit_time", "Close Time"],
-        "lado": ["Direction", "Type", "direction", "type", "side"], "p_abre": ["Open price", "OpenPrice", "open_price", "entry_price"],
-        "p_cierra": ["Close price", "ClosePrice", "close_price", "exit_price"], "tam": ["Size", "Lots", "size", "volume", "Volume"],
-        "pl_pts": ["PL in pips", "Profit/Loss in pips", "pips", "pl_pips"]}
+COLS = {"abre": ["openTime", "Open time", "OpenTime", "open_time", "entry_time", "Open Time"], "cierra": ["closeTime", "Close time", "CloseTime", "close_time", "exit_time", "Close Time"],
+        "lado": ["Direction", "Type", "direction", "type", "side"], "p_abre": ["openPrice", "Open price", "OpenPrice", "open_price", "entry_price"],
+        "p_cierra": ["closePrice", "Close price", "ClosePrice", "close_price", "exit_price"], "tam": ["Size", "Lots", "size", "volume", "Volume"],
+        "pl_pts": ["plPips", "PL in pips", "Profit/Loss in pips", "pips", "pl_pips"]}
 
 
 def catalogo() -> dict:

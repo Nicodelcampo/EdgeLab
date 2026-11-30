@@ -1,0 +1,17 @@
+{
+ "corrida": "F01_piloto",
+ "fecha": "2026-11-30",
+ "maquina": "PC de Nico (sesión local de Claude)",
+ "sqx": "StrategyQuant X Build 145 (C:/StrategyQuantX145), MCP http://localhost:8080/mcp",
+ "generacion": "tools/sqx_plantillas.py (XML fijo, sin búsqueda genética) + tools/sqx_correr_familia.py (backtest_strategy_file_retester + get_strategy_trades)",
+ "datos": {"NQ": "NQ_M1_dukas", "ES": "SP_M1_dukas", "YM": "DJ_M1_dukas", "zona_horaria": "EST+07 (Nueva York + 7 h, sigue el horario de verano de NY)", "timeframe": "M1 + D1 (ATR)"},
+ "rango": "2012-02-01 -> 2026-09-29 (YM con datos desde 2013-09-30)",
+ "costos_en_sqx": "0 (spread, slippage y comisión en 0; EdgeLab resta la fricción canónica del futuro)",
+ "proyectos": "FABRICA_SQX_NQ/ES/YM y FABRICA_SQX_NULO_NQ (Retester: sin filtros de descarte, sin cross-checks, ExitOnFriday=false)",
+ "regla": "Compra a la apertura de la vela 15:59 ET si Close(15:58) - Open(09:30 real, guardada en variable) < -k*ATR20 diario (Wilder, velas D1 de los datos = sesión CME, ATR[1]); venta 09:31 ET del día siguiente; stop = Close(15:58) - 1,0*ATR20",
+ "desvio_vs_catalogo": "timeframe M1 en vez de M5 para respetar 15:59 y 09:31 exactos; ATR diario sobre sesiones CME (17:00-17:00 NY) con el suavizado de Wilder de SQX",
+ "verificacion_horas": "tools/sqx_verificar_f01.py sobre el mismo M1: entradas 566/566 a las 15:59 ET; salidas 09:31 ET salvo stops; señales SQX vs reproducción independiente (k=0,5): 557 en común, 9 sólo SQX y 1 sólo referencia, 9 de esos 10 en días con minutos faltantes en Dukascopy (445 de 3.711 días con RTH incompleto)",
+ "placebo": "NULO_NQ_M1_dukas_M1_b1: tools/sqx_placebo_local.py modo barras (bloques de 24-120 velas sin alinear al reloj), semilla 1. El modo 'semanas' conserva la estructura de cada noche y NO sirve de nulo para reglas nocturnas/calendario",
+ "no_corrido": "RTY (USSC2000IDXUSD está en UTC: hay que clonar a EST+07 antes); placebo de ES y YM",
+ "estrategias": 12
+}
