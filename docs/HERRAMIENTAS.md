@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-825 scripts.
+826 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -188,6 +188,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/carril2_crash.py` | CARRIL2-CRASH (pre-registro docs/research/carril2_20261119/PREREGISTRO_CRASH.md): IBS, Double Seven y pico de VIX con el filtro «no comprar con |
 | `tools/carril2_emd_20261127.py` | CARRIL2-EMD: Transferencia congelada de Carril 2 a E-mini S&P MidCap 400 (EMD, M1 NT8, 2006–2026-09). |
 | `tools/carril2_extension.py` | CARRIL2-EXTENSION (2026-11-26): las definiciones de Carril 2 (lotes 1 y 2) hasta 2026-09-30 con `tools/carril2.py::correr` sin |
+| `tools/carril2_multiclase_20261130.py` | CARRIL2_MULTICLASE: reglas congeladas de Carril 2 (IBS, D7, TT, TOM) en ETF de tasas, materias primas y FX, en exceso de caja. |
 | `tools/carril2_vol_local_20261127.py` | CARRIL2-VOL-LOCAL: Corrección K61 de volatilidad implícita local en C2_VBB, C2_VZ y C2_EVRP. |
 | `tools/cartera_cripto_binance.py` | NUEVO FRENTE CRIPTO (2026-11-26): Descarga historica limpia de Binance Futures USDT-M (2020-09 -> 2026-09, |
 | `tools/cartera_diaria.py` | Ciclo diario de la cartera viva (docs/CARTERA_VIVA.md). Lo corre el Debian después del cierre de CME (timer |

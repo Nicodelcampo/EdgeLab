@@ -1748,3 +1748,15 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - los swaps reales de cada firma;
   - las posiciones cortas cobrando en lugar de pagar.
+
+## 2026-11-30 — CARRIL2_MULTICLASE (transferencia a tasas, materias primas y FX)
+- **MEDIDO:**
+  - canasta neta: −0,32, EN_CONTRA;
+  - FX: −0,82;
+  - materias primas: ≈ 0;
+  - Tesoros: bruto 0,68, en exceso 0,43, neto con 3 pb 0,13.
+
+  Fuente: `carril2_multiclase_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - Tesoros con costo real de futuros ZN/ZF;
+  - el forward de Tesoros.

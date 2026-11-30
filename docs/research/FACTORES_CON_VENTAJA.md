@@ -805,10 +805,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (74)
+## NO_REPETIR (75)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Las reglas de Carril 2 (IBS, D7, TT, TOM) no tienen ventaja neta en FX ni materias primas; su ventaja es de índices de acciones** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
+  - Efecto: Canasta 11 ETF, 290 meses, 3 pb + exceso de caja: Sharpe −0,32 (t −1,57) EN_CONTRA; FX bruto −0,02 y neto −0,82 (t −3,72); materias primas bruto 0,09. En Tesoros el bruto existe: 0,68 (t 3,36), 0,43 en exceso (t 2,1), 0,28 con 1,5 pb, 0,13 con 3 pb.
+  - Dónde: ETF de tasas, materias primas y FX
+  - Siguiente: No transferir Carril 2 a FX ni materias primas. En Tesoros: medir con costo real de ZN/ZF, junto con la regla de fin de mes, en forward
+  - Evidencia: `docs/research/carril2_multiclase_20261130/RESULTADO.md`, `docs/research/carril2_multiclase_20261130/RESULTADO.json`
 - **4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx/VIX, Oro Overnight vs BH, eVRP cross-index CBOE) en DESC+REP 186m (HOLDOUT 63m sellado)** (`F-FLUJOS-INST-20Y`, 2026-11-28, sesion)
   - Efecto: Descarte limpio sin forward: INST1_Pension_60_40_Rebal DR Sh=+0,056 (t=0,22, 2x=-0,074, superado por placebo mid-month +0,193, Intl -0,286); INST2_OpEx_Cycle_Spread DR Sh=-0,528 (t=-2,08, pre-OpEx excess -0,316, M1DK -0,332); INST3_Gold_Metals_Ovn_vs_BH DESCARTA_DERIVA_BH (GC_Ovn_Excess_BH_Mini DR=-0,383 t=-1,51 2x=-1,431, Micro=-0,541 t=-2,13, vs RTH=-0,449, WTI=-0,493, beta_C2C=0,449 — aunque XAUUSD 2pb dio +0,403, en futuros reales CME pierde contra BH); INST4_CBOE_CrossIdx_eVRP_Neut DR Sh=-0,035 (t=-0,14, 2x=-0,191).
   - Dónde: ETFs SPY/TLT/IEF + futuros CME ES/GC/MGC + M1DK XAUUSD/WTI + CBOE VIX/VXN/RVX (2006..2026-09, 186m DESC+REP)
