@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (57)
+## PISTA_VIVA (58)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Tesoros EE. UU. (TLT, IEF, SHY; ZN/ZF)
   - Siguiente: Forward desde 2026-12 de la regla sólo compradora congelada (comprar al cierre del antepenúltimo día hábil, vender al cierre del último); no rediseñar con más ventanas
   - Evidencia: `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md`, `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.json`
+- **Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora en exceso de caja y diversifica; elegir por timing acierta el momento fuera de muestra pero pierde en exposición** (`F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE`, 2026-11-30, sesion)
+  - Efecto: DESC+REP, 16 orígenes, exceso de caja: V2 0,56 (t 1,93), V3-T 0,66 (t 2,30; 8,2 activos; activo principal 26 % del riesgo contra 45 %), V3-X 0,51, V3-M total 0,20 pero timing 1,29 (t 4,47). EF2; MDE 0,77.
+  - Dónde: Motor de 56 series
+  - Siguiente: Forward con la cartera V3-T; pre-registrar MOTOR_V4: operar la señal desmediada (posición menos exposición media causal) de las elegidas por timing
+  - Evidencia: `docs/research/motor_v3_20261130/RESULTADO.md`, `docs/research/motor_v3_20261130/RESULTADO.json`
 - **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
   - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
   - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1

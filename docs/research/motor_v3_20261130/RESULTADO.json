@@ -1,0 +1,132 @@
+{
+ "V2_ref": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.558,
+   "t": 1.93,
+   "p_1c": 0.0266
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 0.585,
+   "t": 2.03,
+   "p_1c": 0.0213
+  },
+  "activos_distintos_medio": 5.4,
+  "riesgo_del_activo_mas_pesado": 0.45
+ },
+ "V3-T": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.663,
+   "t": 2.3,
+   "p_1c": 0.0108
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 0.679,
+   "t": 2.35,
+   "p_1c": 0.0093
+  },
+  "activos_distintos_medio": 8.2,
+  "riesgo_del_activo_mas_pesado": 0.26
+ },
+ "V3-X": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.509,
+   "t": 1.76,
+   "p_1c": 0.0391
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 0.539,
+   "t": 1.87,
+   "p_1c": 0.0308
+  },
+  "activos_distintos_medio": 8.5,
+  "riesgo_del_activo_mas_pesado": 0.29
+ },
+ "V3-M": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.198,
+   "t": 0.69,
+   "p_1c": 0.2463
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 1.291,
+   "t": 4.47,
+   "p_1c": 0.0
+  },
+  "activos_distintos_medio": 8.1,
+  "riesgo_del_activo_mas_pesado": 0.36
+ },
+ "regla_operativa": {
+  "adopta": "V3-T",
+  "motivo": "V3-T 0.663 contra V2 0.558 (umbral V2 − 0,15)"
+ },
+ "cartera_vigente_V3T_2026": [
+  {
+   "strat_id": "EMA20_100_LS__SHY",
+   "rule_name": "EMA20_100_LS",
+   "asset_key": "SHY",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "DONCH50_C_LS__SHY",
+   "rule_name": "DONCH50_C_LS",
+   "asset_key": "SHY",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "H1_TSMOM24_LS__USDJPY_H1",
+   "rule_name": "H1_TSMOM24_LS",
+   "asset_key": "USDJPY_H1",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "IBS_L__NQ",
+   "rule_name": "IBS_L",
+   "asset_key": "NQ",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "TOM_L__IEI",
+   "rule_name": "TOM_L",
+   "asset_key": "IEI",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "TURN_TUE_L__XLK",
+   "rule_name": "TURN_TUE_L",
+   "asset_key": "XLK",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "TOM_L__TIP",
+   "rule_name": "TOM_L",
+   "asset_key": "TIP",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "IBS_L__ES",
+   "rule_name": "IBS_L",
+   "asset_key": "ES",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "TSMOM126_LS__GLD",
+   "rule_name": "TSMOM126_LS",
+   "asset_key": "GLD",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "TURN_TUE_L__SPY",
+   "rule_name": "TURN_TUE_L",
+   "asset_key": "SPY",
+   "archetype": "CALENDAR_SESS"
+  }
+ ]
+}

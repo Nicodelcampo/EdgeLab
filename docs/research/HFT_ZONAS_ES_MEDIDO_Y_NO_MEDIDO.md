@@ -1726,3 +1726,15 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 
   Fuente: `k66_remedicion_20261130/RESULTADO.md`.
 - **NO MEDIDO:** el HOLDOUT de MVC1 (sellado).
+
+## 2026-11-30 — MOTOR_V3 (EF2, DESC+REP)
+- **MEDIDO (exceso de caja):**
+  - V2: 0,56;
+  - V3-T (con topes): 0,66, con 8,2 activos y 26 % de riesgo en el principal;
+  - V3-X: 0,51;
+  - V3-M: total 0,20, timing 1,29.
+
+  Fuente: `motor_v3_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - V3-T fuera de muestra (sólo forward);
+  - la señal desmediada (MOTOR_V4).
