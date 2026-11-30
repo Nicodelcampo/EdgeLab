@@ -23,7 +23,7 @@ regla, no hay P&L nuevo de research y no se toca el holdout (los datos cortan en
 - **Continuidad:** se descarta el punto que se aparta más de 6 px de la mediana móvil.
 - **Diferencia con la vectorización del 21-nov:** aquella asignaba con reglas de fecha y nivel ajustadas a la imagen. Ésta no usa
   ninguna regla por módulo.
-- **Resultado:** 5.091 puntos.
+- **Resultado:** 5.291 puntos.
   - 13 módulos con 190 a 770 puntos cada uno y 40 a 53 meses cubiertos.
   - **C** sólo tiene 21 puntos: va casi siempre tapada y no se puede medir.
   - Ruido de la vectorización por debajo de 0,5 px. La imagen no es lo que limita la paridad.
