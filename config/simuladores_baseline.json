@@ -32,5 +32,11 @@
  "tools/run_suite_estabilidad_20261125.py::_sim_lucid_series": "legacy (Antigravity, 2026-11-22…25; registrado por la CI del 2026-11-25 SIN calibración: pendiente de test de calibración antes de reusarlo)",
  "tools/optimizar_cartera_v2.py::sim_lucid_or_tradeify": "tests/research/test_auditoria_cartera_mc20k.py::test_K28_sims_props_mc20k_calibrados",
  "tools/optimizar_cartera_v2.py::sim_ftmo_100k": "tests/research/test_auditoria_cartera_mc20k.py::test_K28_sims_props_mc20k_calibrados",
- "tools/optimizar_cartera_v2.py::sim_broker_tails": "tests/research/test_auditoria_cartera_mc20k.py::test_K28_sims_props_mc20k_calibrados"
+ "tools/optimizar_cartera_v2.py::sim_broker_tails": "tests/research/test_auditoria_cartera_mc20k.py::test_K28_sims_props_mc20k_calibrados",
+ "tools/cartera_operativa_20261127.py::simular_ftmo": "tests/research/test_cartera_operativa_k28_calibracion.py::test_ftmo_pasa_fases_y_cobra_exacto",
+ "tools/cartera_operativa_20261127.py::simular_propia": "tests/research/test_cartera_operativa_k28_calibracion.py::test_bootstrap_propio_conserva_media_y_no_inventa_caidas",
+ "tools/cartera_operativa_20261127.py::simular_lucid": "tests/research/test_cartera_operativa_k28_calibracion.py::test_lucid_es_envoltorio_del_simulador_calibrado",
+ "tools/cartera_operativa_20261127.py::simular_binance": "tests/research/test_cartera_operativa_k28_calibracion.py::test_maestra_y_binance_reusan_bootstrap_calibrado",
+ "tools/cartera_operativa_20261127.py::simular_maestra_y_kelly": "tests/research/test_cartera_operativa_k28_calibracion.py::test_recentrar_serie_fija_el_sharpe_sin_tocar_la_forma",
+ "tools/cartera_operativa_20261127.py::_simular_eproceso": "tests/research/test_cartera_operativa_k28_calibracion.py::test_eproceso_sin_ventaja_respeta_ville"
 }

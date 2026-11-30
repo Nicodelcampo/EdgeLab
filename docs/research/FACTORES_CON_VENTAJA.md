@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (55)
+## PISTA_VIVA (56)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo mecanismo: FXF3 (TLT/IEF), el TOM del motor V2 sobre SHY/IEI y el patrón diario de SHY** (`F-FIN-DE-MES-TESOROS-TRES-SENALES`, 2026-11-30, sesion)
+  - Efecto: FXF3 DR Sh 0,39 (t 1,55, elegida entre 4); el motor elige TOM_L en SHY e IEI con t 3,84 y 3,56 en desarrollo; SHY gana 2,76 pb en los dos últimos días hábiles del mes contra 0,53 pb el resto (t 3,9, Yahoo ajustado, sin verificar con otra fuente). FXF3 tenía nivel PISTA sin muestra limpia: severidad excesiva para un mecanismo documentado con tres señales coherentes.
+  - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
+  - Siguiente: Pre-registrar las reglas congeladas sobre futuros de tasas y el HOLDOUT A5 de FXF3 con plan de potencia combinado; verificar SHY con retorno total independiente
+  - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `docs/research/fx_macro_fix_20261127/RESULTADO.md`, `docs/research/metasimu_v2_holdout_20261129/RESULTADO.md`
 - **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
   - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
   - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
@@ -285,10 +290,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (49)
+## PALANCA_DE_DISENO (50)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **El cuello de botella es N independiente, no ideas: forward automático de todo lo PROBABLE/POSIBLE, foto mensual del motor, transferencia de mecanismos confirmados a clases no miradas y datos nuevos antes que reglas nuevas** (`F-PALANCA-N-INDEPENDIENTE-FABRICA-CONTINUA`, 2026-11-30, sesion)
+  - Efecto: Fallas del motor: K66 nativo, selección que premia carry (SHY en 17/17 orígenes), concentración (70 % del riesgo en un activo), apalancamiento irreal en ETF, nulo de timing para reglas lentas sin verificar en SHY, sin forward automático. Simuladores: K28 cerrado; faltan swaps de CFD en FTMO; creencias escritas a mano en vez del posterior del libro.
+  - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia
+  - Siguiente: Motor V3 pre-registrado (exceso nativo, topes por activo y arquetipo, futuros, nulo lento); runner mensual del motor; swaps CFD
+  - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `tests/research/test_cartera_operativa_k28_calibracion.py`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)

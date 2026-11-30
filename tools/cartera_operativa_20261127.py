@@ -25,9 +25,6 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from numba import njit
@@ -876,6 +873,9 @@ def disenar_protocolo_eproceso(hm: pd.DataFrame) -> dict:
 
 # ------------------------------------------------------------------------------------------------- 5. Grafico 2x2
 def generar_grafico(ftmo: dict, lucid: dict, maestra: dict, proto: dict) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.5), dpi=140)
     fig.suptitle("EdgeLab #6 — Cartera Operativa Calibrada en Vivo (NO Historica)", fontsize=13, fontweight="bold", y=0.98)
 

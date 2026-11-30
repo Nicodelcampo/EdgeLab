@@ -79,6 +79,8 @@ Recordatorios:
 > - **29-nov (noche), edges probables (Nico: «demasiado estricto»):** nivel OPERATIVO por probabilidad posterior, no de validación:
 >   `docs/cartera/EDGES_PROBABLES.md` (`tools/edges_probables.py`, `config/cartera/edges_probables.json`). PROBABLE: Carril 2, OFI, CM4, motor V2,
 >   Macro RP; POSIBLE: NQ T+R (p(real) 0,55), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Qué se aflojó y qué no: `vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`.
+> - **30-nov, revisión del motor, simuladores y estrategias:** `docs/research/revision_motor_20261130/REVISION.md` (fallas M1–M8 y S1–S6, estructura
+>   «fábrica bayesiana continua», K28 de `cartera_operativa` calibrado). Candidata subestimada: fin de mes en Tesoros (tres señales del mismo mecanismo).
 
 ### Estado al 2026-11-20
 
