@@ -1,0 +1,646 @@
+{
+ "version": 1,
+ "fecha": "2026-11-30",
+ "familias": [
+  {
+   "id": "F01",
+   "nombre": "Noche tras día bajista",
+   "motor": "SQX",
+   "arquetipo": "NOCHE",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra 15:59 ET si el retorno 09:30→15:59 < −k·ATR20 diario",
+   "salida": "Venta 09:31 ET del día siguiente; stop 1,0·ATR20",
+   "grilla": {
+    "k": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   },
+   "justificacion_economica": "Prima nocturna de las acciones (Lou, Polk y Skouras 2019) mayor tras caídas: inventario de los creadores de mercado y reequilibrio de fondos",
+   "como_podria_refutarse": "Media ≤ 0 o igual a comprar todas las noches",
+   "estado": "nueva"
+  },
+  {
+   "id": "F02",
+   "nombre": "Noche dentro de la sesión CME tras día bajista",
+   "motor": "SQX",
+   "arquetipo": "NOCHE",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra 18:01 ET si el día regular cerró < −k·ATR20",
+   "salida": "Venta 09:31 ET; stop 1,0·ATR20",
+   "grilla": {
+    "k": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   },
+   "justificacion_economica": "Igual que F01, sin cruzar la pausa diaria: compatible con el plano de las props",
+   "como_podria_refutarse": "Media ≤ 0 o igual al control sin condición",
+   "estado": "nueva"
+  },
+  {
+   "id": "F03",
+   "nombre": "Sesión europea según Asia",
+   "motor": "SQX",
+   "arquetipo": "SESION",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "03:00 ET: si 18:00→03:00 se movió > u·ATR20, opera a favor (cont) o en contra (rev)",
+   "salida": "Salida 09:29 ET; stop 0,5·ATR20",
+   "grilla": {
+    "sentido": [
+     "cont",
+     "rev"
+    ],
+    "u": [
+     0.2,
+     0.4
+    ]
+   },
+   "justificacion_economica": "Traspaso de información entre sesiones (Asia → Europa); los participantes europeos ajustan posiciones al abrir",
+   "como_podria_refutarse": "Ninguna celda > 0 o signo inestable entre años",
+   "estado": "nueva"
+  },
+  {
+   "id": "F04",
+   "nombre": "Pre-feriado",
+   "motor": "SQX",
+   "arquetipo": "CALENDARIO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra al cierre del día hábil previo a un feriado de EE. UU.",
+   "salida": "Venta al cierre siguiente (h=1) o al segundo (h=2)",
+   "grilla": {
+    "h": [
+     1,
+     2
+    ]
+   },
+   "justificacion_economica": "Efecto pre-feriado documentado (Ariel 1990; Kim y Park 1994): menor oferta y optimismo antes de los feriados",
+   "como_podria_refutarse": "Media ≤ 0 en 2006–2025",
+   "estado": "nueva"
+  },
+  {
+   "id": "F05",
+   "nombre": "Reversión del lunes tras semana bajista",
+   "motor": "SQX",
+   "arquetipo": "CALENDARIO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra al cierre del viernes si la semana cayó > k·ATR20",
+   "salida": "Venta al cierre del lunes",
+   "grilla": {
+    "k": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "justificacion_economica": "Reversión semanal de corto plazo y prima de fin de semana tras ventas forzadas",
+   "como_podria_refutarse": "Media ≤ 0 o sin dosis-respuesta en k",
+   "estado": "nueva"
+  },
+  {
+   "id": "F06",
+   "nombre": "Deriva posterior a la FOMC",
+   "motor": "EdgeLab",
+   "arquetipo": "EVENTO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Al cierre del día del comunicado FOMC, a favor del retorno del día",
+   "salida": "Salida al cierre tras h días",
+   "grilla": {
+    "h": [
+     1,
+     2,
+     3
+    ]
+   },
+   "justificacion_economica": "Asimilación lenta de la sorpresa de política monetaria",
+   "como_podria_refutarse": "Media ≤ 0; signo contrario a la deriva",
+   "estado": "nueva"
+  },
+  {
+   "id": "F07",
+   "nombre": "Primeros 30 min del día de CPI",
+   "motor": "EdgeLab",
+   "arquetipo": "EVENTO",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Día de CPI: 10:00 ET opera a favor (cont) o en contra (rev) del movimiento 09:30→10:00",
+   "salida": "Salida 15:55; stop 0,5·ATR20",
+   "grilla": {
+    "sentido": [
+     "cont",
+     "rev"
+    ]
+   },
+   "justificacion_economica": "Ajuste en dos etapas al dato de inflación (primero futuros nocturnos, luego efectivo)",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F08",
+   "nombre": "Previo al NFP",
+   "motor": "EdgeLab",
+   "arquetipo": "EVENTO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra al cierre del día previo al NFP",
+   "salida": "Venta 08:29 ET (antes del dato) o al cierre del día del dato",
+   "grilla": {
+    "salida": [
+     "0829",
+     "cierre"
+    ]
+   },
+   "justificacion_economica": "Prima por cargar riesgo de evento (deriva previa a anuncios macro, Lucca y Moench 2015 la documentan para FOMC)",
+   "como_podria_refutarse": "Media ≤ 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F09",
+   "nombre": "Reversión tras pico de VIX",
+   "motor": "EdgeLab",
+   "arquetipo": "VOLATILIDAD",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra al cierre cuando el VIX cerró > z·desvío sobre su media de 20 días y el índice tuvo un día bajista",
+   "salida": "Salida tras h días o stop 2·ATR20",
+   "grilla": {
+    "z": [
+     1.5,
+     2.0
+    ],
+    "h": [
+     3,
+     5
+    ]
+   },
+   "justificacion_economica": "Prima de riesgo de volatilidad: tras picos el miedo se paga (provisión de liquidez)",
+   "como_podria_refutarse": "Media ≤ 0; peor que comprar todos los días bajistas",
+   "estado": "nueva"
+  },
+  {
+   "id": "F10",
+   "nombre": "Normalización de la curva VIX9D/VIX",
+   "motor": "EdgeLab",
+   "arquetipo": "VOLATILIDAD",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Compra al cierre cuando VIX9D/VIX vuelve debajo de 1 tras ≥ 2 días encima",
+   "salida": "Salida tras h días",
+   "grilla": {
+    "h": [
+     5,
+     10
+    ]
+   },
+   "justificacion_economica": "El fin del estrés de corto plazo reabre la toma de riesgo de los fondos con control de volatilidad",
+   "como_podria_refutarse": "Media ≤ 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F11",
+   "nombre": "Reversión del diferencial NQ/ES",
+   "motor": "EdgeLab",
+   "arquetipo": "RELATIVO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ-ES"
+   ],
+   "entrada": "z de 5 días de log(NQ/ES) contra 60 días > z0: vende el líder y compra el rezagado (neutral en dólares)",
+   "salida": "Salida al volver z a 0 o tras h días",
+   "grilla": {
+    "z0": [
+     1.5,
+     2.0
+    ],
+    "h": [
+     5,
+     10
+    ]
+   },
+   "justificacion_economica": "Arbitraje estadístico entre índices muy correlacionados; desequilibrios de flujo sectorial que se corrigen",
+   "como_podria_refutarse": "Media ≤ 0 o diferencial con tendencia persistente",
+   "estado": "nueva"
+  },
+  {
+   "id": "F12",
+   "nombre": "Reversión del diferencial RTY/ES",
+   "motor": "EdgeLab",
+   "arquetipo": "RELATIVO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "RTY-ES"
+   ],
+   "entrada": "Igual que F11 con Russell contra S&P",
+   "salida": "Igual que F11",
+   "grilla": {
+    "z0": [
+     1.5,
+     2.0
+    ],
+    "h": [
+     5,
+     10
+    ]
+   },
+   "justificacion_economica": "Igual que F11 con el factor tamaño",
+   "como_podria_refutarse": "Igual que F11",
+   "estado": "nueva"
+  },
+  {
+   "id": "F13",
+   "nombre": "Fuerza relativa entre índices",
+   "motor": "EdgeLab",
+   "arquetipo": "RELATIVO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "NQ-ES-YM-RTY"
+   ],
+   "entrada": "Cada viernes compra el índice más fuerte de L días y vende el más débil",
+   "salida": "Rebalanceo semanal",
+   "grilla": {
+    "L": [
+     20,
+     60
+    ]
+   },
+   "justificacion_economica": "Momentum de corto plazo entre segmentos del mercado por flujos sectoriales persistentes",
+   "como_podria_refutarse": "Media ≤ 0 o reversión en lugar de continuación",
+   "estado": "nueva"
+  },
+  {
+   "id": "F14",
+   "nombre": "Petróleo tras el inventario EIA",
+   "motor": "SQX",
+   "arquetipo": "EVENTO",
+   "timeframe": "M5",
+   "instrumentos": [
+    "CL"
+   ],
+   "entrada": "Miércoles 10:45 ET: a favor (cont) o en contra (rev) del movimiento 10:30→10:45 si > u·ATR20",
+   "salida": "Salida 14:25 ET; stop 0,5·ATR20",
+   "grilla": {
+    "sentido": [
+     "cont",
+     "rev"
+    ],
+    "u": [
+     0.0,
+     0.3
+    ]
+   },
+   "justificacion_economica": "Asimilación del dato semanal de inventarios por participantes físicos y especulativos",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F15",
+   "nombre": "Yen hacia el fixing de Tokio en días gotobi",
+   "motor": "SQX",
+   "arquetipo": "FLUJO",
+   "timeframe": "M5",
+   "instrumentos": [
+    "USDJPY"
+   ],
+   "entrada": "Días gotobi (5, 10, 15, 20, 25 y fin de mes): compra USDJPY a la hora e (JST)",
+   "salida": "Venta 09:55 JST",
+   "grilla": {
+    "e": [
+     "03:00",
+     "07:00"
+    ]
+   },
+   "justificacion_economica": "Demanda de dólares de importadores japoneses en los días de liquidación (efecto gotobi, documentado por bancos y BIS)",
+   "como_podria_refutarse": "Media ≤ 0 o igual en días no gotobi",
+   "estado": "nueva"
+  },
+  {
+   "id": "F16",
+   "nombre": "Bonos largos a fin de mes",
+   "motor": "SQX",
+   "arquetipo": "CALENDARIO",
+   "timeframe": "D1",
+   "instrumentos": [
+    "ZB",
+    "ZN"
+   ],
+   "entrada": "Compra al cierre del antepenúltimo día hábil del mes",
+   "salida": "Venta al cierre del último",
+   "grilla": {
+    "entrada_dias_antes": [
+     2,
+     3
+    ]
+   },
+   "justificacion_economica": "Extensión de duración de los índices de bonos a fin de mes (ancla: F-TESOROS-FIN-DE-MES-PREMUESTRA)",
+   "como_podria_refutarse": "Media ≤ 0",
+   "estado": "ancla_relacionada"
+  },
+  {
+   "id": "F17",
+   "nombre": "Oro en la apertura de Londres",
+   "motor": "SQX",
+   "arquetipo": "SESION",
+   "timeframe": "M5",
+   "instrumentos": [
+    "GC"
+   ],
+   "entrada": "03:00 ET: a favor (cont) o en contra (rev) del movimiento asiático 18:00→03:00 si > u·ATR20",
+   "salida": "Salida 08:20 ET; stop 0,5·ATR20",
+   "grilla": {
+    "sentido": [
+     "cont",
+     "rev"
+    ],
+    "u": [
+     0.2,
+     0.4
+    ]
+   },
+   "justificacion_economica": "Traspaso de precio del mercado asiático físico al mercado de Londres",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F18",
+   "nombre": "Euro en la apertura de Londres",
+   "motor": "SQX",
+   "arquetipo": "SESION",
+   "timeframe": "M5",
+   "instrumentos": [
+    "EURUSD"
+   ],
+   "entrada": "Igual que F17 en EURUSD",
+   "salida": "Salida 08:20 ET; stop 0,5·ATR20",
+   "grilla": {
+    "sentido": [
+     "cont",
+     "rev"
+    ],
+    "u": [
+     0.2,
+     0.4
+    ]
+   },
+   "justificacion_economica": "Igual que F17: la liquidez europea fija el precio del euro",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "F19",
+   "nombre": "Día siguiente a un rango ancho",
+   "motor": "SQX",
+   "arquetipo": "REVERSION",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Si el día previo tuvo rango > k·ATR20: a las 09:31 en contra (rev) o a favor (cont) del cierre previo",
+   "salida": "Salida 15:55; stop 0,5·ATR20",
+   "grilla": {
+    "k": [
+     1.5,
+     2.0
+    ],
+    "sentido": [
+     "cont",
+     "rev"
+    ]
+   },
+   "justificacion_economica": "Tras días de liquidación forzada, el día siguiente revierte o sigue según quién completó su flujo",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva"
+  },
+  {
+   "id": "A_T",
+   "nombre": "T",
+   "motor": "EdgeLab",
+   "arquetipo": "RUPTURA_APERTURA",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_R",
+   "nombre": "R",
+   "motor": "EdgeLab",
+   "arquetipo": "ATR_FASE",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_Z",
+   "nombre": "Z",
+   "motor": "EdgeLab",
+   "arquetipo": "TENDENCIA",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2_VZ",
+   "nombre": "C2_VZ",
+   "motor": "EdgeLab",
+   "arquetipo": "VOLATILIDAD",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2_IBS",
+   "nombre": "C2_IBS",
+   "motor": "EdgeLab",
+   "arquetipo": "REVERSION",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2_D7",
+   "nombre": "C2_D7",
+   "motor": "EdgeLab",
+   "arquetipo": "REVERSION",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2_TT",
+   "nombre": "C2_TT",
+   "motor": "EdgeLab",
+   "arquetipo": "CALENDARIO",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2_TOM",
+   "nombre": "C2_TOM",
+   "motor": "EdgeLab",
+   "arquetipo": "CALENDARIO",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_PRE_FOMC",
+   "nombre": "PRE_FOMC",
+   "motor": "EdgeLab",
+   "arquetipo": "EVENTO",
+   "timeframe": "var",
+   "instrumentos": [
+    "ES"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  },
+  {
+   "id": "A_C2VZ_GLOBEX",
+   "nombre": "C2VZ_GLOBEX",
+   "motor": "EdgeLab",
+   "arquetipo": "NOCHE",
+   "timeframe": "var",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Regla congelada existente en EdgeLab",
+   "salida": "Regla congelada",
+   "grilla": {},
+   "justificacion_economica": "Ya medida en EdgeLab (ver FACTORES)",
+   "como_podria_refutarse": "Ya medida",
+   "estado": "ancla"
+  }
+ ],
+ "total_estrategias": 174,
+ "total_nuevas": 156,
+ "familias_nuevas": 19
+}
