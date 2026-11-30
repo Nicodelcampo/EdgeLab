@@ -300,7 +300,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (51)
+## PALANCA_DE_DISENO (52)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -314,6 +314,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Carril 2 y toda estrategia swing en CFD
   - Siguiente: Pedir los swaps reales del bróker o prop antes de cualquier cuenta CFD swing; Carril 2 en futuros o ETF
   - Evidencia: `docs/research/ftmo_swap_20261130/RESULTADO.md`, `docs/research/ftmo_swap_20261130/RESULTADO.json`
+- **A20 (corta en NQ) cubre a Carril 2 (comprada, de reversión): correlación mensual negativa; con 20 % del riesgo no cuesta Sharpe y recorta la cola** (`F-A20-CUBRE-CARRIL2`, 2026-11-30, sesion)
+  - Efecto: 38 meses DESC+REP 2018–2025: corr −0,38 (IC90 −0,59/−0,12, t −2,37) CUBRE; Carril 2 sola Sharpe 0,40, peor mes −2,21, caída −3,34 (desvíos); con 20 % A20: 0,40, −1,42, −2,07. A20 sola −0,10 en esos meses.
+  - Dónde: Cartera con Carril 2 en futuros (NT8, A20 sólo con el producto FundedSync)
+  - Siguiente: Si Carril 2 se opera en NT8 con FundedSync disponible, sumar A20 al 20 % del riesgo como cobertura; seguir su correlación en forward
+  - Evidencia: `docs/research/a20_cobertura_20261130/RESULTADO.md`, `docs/research/a20_cobertura_20261130/RESULTADO.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
@@ -809,9 +814,9 @@ _Regla congelada que se sigue hacia adelante (papel)._
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
-- **Las reglas de Carril 2 (IBS, D7, TT, TOM) no tienen ventaja neta en FX ni materias primas; su ventaja es de índices de acciones** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
+- **C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SLV, USO y DBC** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
   - Efecto: Canasta 11 ETF, 290 meses, 3 pb + exceso de caja: Sharpe −0,32 (t −1,57) EN_CONTRA; FX bruto −0,02 y neto −0,82 (t −3,72); materias primas bruto 0,09. En Tesoros el bruto existe: 0,68 (t 3,36), 0,43 en exceso (t 2,1), 0,28 con 1,5 pb, 0,13 con 3 pb.
-  - Dónde: ETF de tasas, materias primas y FX
+  - Dónde: FXE FXY FXA FXB UUP SLV USO DBC (diario Yahoo ajustado 2006–2026)
   - Siguiente: No transferir Carril 2 a FX ni materias primas. En Tesoros: medir con costo real de ZN/ZF, junto con la regla de fin de mes, en forward
   - Evidencia: `docs/research/carril2_multiclase_20261130/RESULTADO.md`, `docs/research/carril2_multiclase_20261130/RESULTADO.json`
 - **4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx/VIX, Oro Overnight vs BH, eVRP cross-index CBOE) en DESC+REP 186m (HOLDOUT 63m sellado)** (`F-FLUJOS-INST-20Y`, 2026-11-28, sesion)

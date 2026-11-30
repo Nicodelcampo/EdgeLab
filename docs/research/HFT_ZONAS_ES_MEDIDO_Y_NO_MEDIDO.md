@@ -1760,3 +1760,13 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - Tesoros con costo real de futuros ZN/ZF;
   - el forward de Tesoros.
+
+## 2026-11-30 — A20 como cobertura de Carril 2
+- **MEDIDO:**
+  - correlación mensual −0,38 (t −2,37), CUBRE;
+  - con 20 % del riesgo en A20: Sharpe igual y caída máxima −38 %.
+
+  Fuente: `a20_cobertura_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - la cobertura en forward;
+  - con Carril 2 en CFD.

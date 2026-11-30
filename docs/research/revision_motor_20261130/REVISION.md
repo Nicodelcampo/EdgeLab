@@ -99,3 +99,14 @@ La estructura se ordena alrededor de eso:
 Aporte al referente: identifica dónde el motor y los simuladores pierden o inflan ventaja (financiación, concentración, swaps, nulo lento)
 y dónde falta N. Cierra la calibración K28 de los simuladores de cuenta, y encuentra una candidata subestimada (fin de mes en Tesoros)
 respaldada por tres señales del mismo mecanismo.
+
+## 6. Estado de los pasos (2026-11-30, ejecutados)
+| Paso | Resultado | Dónde |
+|---|---|---|
+| 1. Forward automático | Foto mensual congelada (`FOTO_202612.json`), registro append-only, estado de frescura y flujo semanal | `tools/forward_mensual.py`, `docs/forward/FLUJO_SEMANAL.md` |
+| 2. Fin de mes en Tesoros | La regla FXF3 da ≈ 0 en la pre-muestra limpia 2002–2004. La compra de los últimos 2 días se replica en el descriptivo (t 2,0–3,1). Pasa a forward como POSIBLE. El HOLDOUT de FXF3 no se abrió (contaminado para el mecanismo) | `tesoros_fin_de_mes_20261130/RESULTADO.md` |
+| 3. K66 medido | Macro RP en el holdout: 0,38 → 0,29 (sigue PROBABLE). MVC1 en DESC+REP: 0,43 → 0,24 | `k66_remedicion_20261130/RESULTADO.md` |
+| 4. Motor V3 | Con topes, 0,56 → 0,66 en exceso, con 8 activos en lugar de 5. Elegir por timing da 1,29 de timing (hipótesis V4). Se adopta V3-T | `motor_v3_20261130/RESULTADO.md` |
+| 5. Swaps de CFD | Arrastre de 0,15–0,31 de Sharpe en Carril 2. FTMO Swing con R 300 queda en valor esperado ≈ 0 o negativo. Carril 2 se opera en futuros o ETF | `ftmo_swap_20261130/RESULTADO.md` |
+| 6. Carril 2 en otras clases | EN_CONTRA (−0,32): no transfiere a FX ni materias primas. En Tesoros el bruto existe (0,43 en exceso) y lo decide el costo | `carril2_multiclase_20261130/RESULTADO.md` |
+| 7. A20 como cobertura | CUBRE: correlación −0,38. Con 20 % del riesgo, igual Sharpe y −38 % de caída máxima | `a20_cobertura_20261130/RESULTADO.md` |

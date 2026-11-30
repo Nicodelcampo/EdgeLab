@@ -81,6 +81,9 @@ Recordatorios:
 >   Macro RP; POSIBLE: NQ T+R (p(real) 0,55), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Qué se aflojó y qué no: `vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`.
 > - **30-nov, revisión del motor, simuladores y estrategias:** `docs/research/revision_motor_20261130/REVISION.md` (fallas M1–M8 y S1–S6, estructura
 >   «fábrica bayesiana continua», K28 de `cartera_operativa` calibrado). Candidata subestimada: fin de mes en Tesoros (tres señales del mismo mecanismo).
+> - **30-nov, los 7 pasos ejecutados** (`revision_motor_20261130/REVISION.md` §6): forward mensual (`docs/forward/`), Tesoros fin de mes a forward,
+>   K66 medido (Macro RP 0,29), motor V3-T con topes (0,66), swaps CFD se comen a Carril 2 (operarlo en futuros/ETF), Carril 2 no transfiere
+>   fuera de acciones, A20 cubre a Carril 2 (corr −0,38).
 
 ### Estado al 2026-11-20
 
