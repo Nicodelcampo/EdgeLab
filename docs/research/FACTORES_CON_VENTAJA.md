@@ -300,7 +300,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (50)
+## PALANCA_DE_DISENO (51)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -309,6 +309,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia
   - Siguiente: Motor V3 pre-registrado (exceso nativo, topes por activo y arquetipo, futuros, nulo lento); runner mensual del motor; swaps CFD
   - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `tests/research/test_cartera_operativa_k28_calibracion.py`
+- **La financiación nocturna de los CFD se come la mitad o más de la ventaja de Carril 2: ejecutarlo en futuros o ETF, no en CFD de prop** (`F-SWAP-CFD-COME-CARRIL2`, 2026-11-30, sesion)
+  - Efecto: Nocional medio ≈ USD 126 por unidad de riesgo; arrastre de Sharpe 0,15 (sin recargo) a 0,31 (recargo 3 %) en 2019–2026. FTMO Swing 100K con Sharpe base 0,50 y recargo 2,5 %: R 300 valor esperado −92 (antes +559), ventaja +12/mes (antes +39).
+  - Dónde: Carril 2 y toda estrategia swing en CFD
+  - Siguiente: Pedir los swaps reales del bróker o prop antes de cualquier cuenta CFD swing; Carril 2 en futuros o ETF
+  - Evidencia: `docs/research/ftmo_swap_20261130/RESULTADO.md`, `docs/research/ftmo_swap_20261130/RESULTADO.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)

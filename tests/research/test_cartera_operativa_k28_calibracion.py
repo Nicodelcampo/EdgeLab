@@ -78,3 +78,11 @@ def test_recentrar_serie_fija_el_sharpe_sin_tocar_la_forma():
     yc, lc = CO.recentrar_serie(y, 0.5, 252.0, low)
     assert yc.mean() / yc.std(ddof=1) * math.sqrt(252) == pytest.approx(0.5, abs=1e-9)
     assert np.std(yc) == pytest.approx(np.std(y)) and (lc <= np.minimum(yc, 0.0) + 1e-15).all()
+
+
+def test_arrastre_swap_es_costo_sobre_desvio():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import ftmo_swap_20261130 as FS
+    mtm = np.random.default_rng(3).normal(0, 1.0, 5000)
+    a = FS.arrastre_sharpe(mtm, np.full(5000, 100.0), np.full(5000, 0.04), 0.02)
+    assert a == pytest.approx(100 * 0.06 / 252 / np.std(mtm, ddof=1) * math.sqrt(252))

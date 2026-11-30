@@ -1738,3 +1738,13 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - V3-T fuera de muestra (sólo forward);
   - la señal desmediada (MOTOR_V4).
+
+## 2026-11-30 — Swaps de CFD en FTMO con Carril 2
+- **MEDIDO (sensibilidad con recargo estimado):**
+  - arrastre de Sharpe 0,15–0,31 (2019–2026);
+  - FTMO R 300 con recargo 2,5 %: valor esperado −92.
+
+  Fuente: `ftmo_swap_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - los swaps reales de cada firma;
+  - las posiciones cortas cobrando en lugar de pagar.
