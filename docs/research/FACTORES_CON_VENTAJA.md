@@ -605,10 +605,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (36)
+## EN_SEGUIMIENTO (37)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
+  - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
+  - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
+  - Siguiente: Forward en exceso de caja; toda medición nueva en ETF se hace en exceso (K66)
+  - Evidencia: `docs/research/k66_remedicion_20261130/RESULTADO.md`, `docs/research/k66_remedicion_20261130/RESULTADO.json`
 - **El motor V2 (fechado + P1 Top-10) es casi ortogonal mes a mes a Carril 2 y a las primas no-equity, pero un tercio de su total y la mitad de su timing vienen de reglas de la familia de Carril 2 aplicadas a otros activos** (`F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO`, 2026-11-29, sesion)
   - Efecto: DESC+REP: corr mensual motor–Carril 2 −0,09 [−0,22; 0,05] (144 m), motor–Macro RP 0,02, motor–MVC1 0,49; CM4–Carril 2 −0,01. Sin D7/TOM/TURN_TUE/IBS el motor baja de 0,86 a 0,55 (t 1,95) en total y de 0,60 a 0,31 en timing. Con las correlaciones medidas la vía swing pasa de 0,62 a 0,73 y la cartera propia de 0,89 a 0,96. Apertura del HOLDOUT A5 del motor pre-registrada y bloqueada por K27 (potencia 0,22-0,55 con 51 meses fijos).
   - Dónde: Motor V2 de 56 series; vías de rentabilidad

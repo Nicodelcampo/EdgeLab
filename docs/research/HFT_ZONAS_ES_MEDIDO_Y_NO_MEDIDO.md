@@ -1717,3 +1717,12 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - la regla sólo compradora en forward;
   - futuros ZN/ZF;
   - el HOLDOUT A5 de FXF3 (contaminado para este mecanismo; no se abre).
+
+## 2026-11-30 — K66 medido en Macro RP y MVC1
+- **MEDIDO (exceso de caja):**
+  - Macro RP, HOLDOUT: 0,38 → 0,29;
+  - Macro RP, DESC+REP: 0,37 → 0,28;
+  - MVC1, DESC+REP: 0,43 → 0,24.
+
+  Fuente: `k66_remedicion_20261130/RESULTADO.md`.
+- **NO MEDIDO:** el HOLDOUT de MVC1 (sellado).

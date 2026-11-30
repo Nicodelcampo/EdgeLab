@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "fecha": "2026-11-29",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
@@ -50,7 +50,7 @@
    "prior": {
     "mu0": 0.3,
     "tau": 0.3,
-    "por_que": "primas de riesgo documentadas décadas antes; Sharpe largo plazo 0,3-0,4; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
+    "por_que": "primas de riesgo documentadas décadas antes; Sharpe largo plazo 0,3-0,4; K66 medido el 2026-11-30 (reemplaza la quita de 0,2)"
    },
    "evidencias": [
     {
@@ -60,9 +60,9 @@
      "meses": 186
     },
     {
-     "fuente": "HOLDOUT A5 63 m (holdout_a5_nocme_20261127) − 0,2 (K66: retorno total de ETF sin restar la tasa; quita declarada ≈ tasa media / vol, pendiente de remedir)",
+     "fuente": "HOLDOUT A5 63 m en exceso de caja, K66 medido (k66_remedicion_20261130): 0,38 → 0,29",
      "tipo": "holdout",
-     "sharpe": 0.18,
+     "sharpe": 0.293,
      "meses": 63,
      "h": 0.0
     }
@@ -82,13 +82,13 @@
    "prior": {
     "mu0": 0.2,
     "tau": 0.3,
-    "por_que": "prima de tendencia publicada (Moskowitz-Ooi-Pedersen 2012), débil en los 2010; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
+    "por_que": "prima de tendencia publicada (Moskowitz-Ooi-Pedersen 2012), débil en los 2010; K66 medido: DESC+REP 0,43 → 0,24"
    },
    "evidencias": [
     {
-     "fuente": "DR 186 m (elegida entre 4, macro_cta_vrp_20261127)",
+     "fuente": "DR 186 m (elegida entre 4, macro_cta_vrp_20261127) — en exceso de caja: 0,24 (K66 medido)",
      "tipo": "seleccion",
-     "sharpe": 0.426,
+     "sharpe": 0.237,
      "meses": 186
     },
     {
@@ -114,7 +114,7 @@
    "prior": {
     "mu0": 0.0,
     "tau": 0.3,
-    "por_que": "mecanismo plausible pero sin prima conocida; K66: sus mediciones no restan la tasa libre de riesgo (pendiente de remedir)"
+    "por_que": "mecanismo plausible pero sin prima conocida; K66 despreciable (compra y vende los mismos días)"
    },
    "evidencias": [
     {

@@ -15,11 +15,11 @@ Estado: VIGENTE (GENERADO por `python tools/edges_probables.py --write` de `conf
 | CARRIL2 | **PROBABLE** | 0,47 | 0,98 | 0,27 | 2 | 1,00 | A_SWING_PERSONAL / D_FTMO_SWING | micros CME con >= 150K; si no, ETF o CFD (US500, US100, US30, US2000, XAUUSD) | forward por debajo de la banda de su e-proceso; media <= 0 en 12 meses de forward |
 | OFI | **PROBABLE** | 0,49 | 0,91 | 0,19 | 2 | 0,88 | B_CRIPTO_PERPETUOS | Binance USDT-M (en perpetuos la pata vendida es operable) | 12 m de forward <= 0 |
 | CM4 | **PROBABLE** | 0,54 | 0,91 | 0,21 | 1 | 0,88 | B_CRIPTO_PERPETUOS | Binance USDT-M, cohortes escalonadas 5 días, mínimo ≈ USD 2.500–3.500 | HOLDOUT A5 de 18 m (si se abre) <= 0, o 12 m de forward <= 0 |
+| MACRO_RP | **PROBABLE** | 0,30 | 0,89 | 0,09 | 1 | 0,78 | A_SWING_PERSONAL | ETF (RP4: rotación curva/crédito, casi neutral en exposición); K66 medido | 12 m de forward en exceso de caja <= 0 |
 | MOTOR_V2 | **PROBABLE** | 0,34 | 0,86 | 0,08 | 1 | 0,71 | A_SWING_PERSONAL | cartera vigente del origen 2026 en futuros (ZT/ZF, MJY, MNQ); regenerar 2027-01-01 | 12 m de forward en exceso de caja <= 0; verificar antes SHY con retorno total independiente |
-| MACRO_RP | **PROBABLE** | 0,26 | 0,85 | 0,05 | 1 | 0,68 | A_SWING_PERSONAL | ETF; medir en exceso de caja (K66) antes de subir tamaño | remedición K66 con media <= 0 en su HOLDOUT |
 | TESOROS_FIN_MES_LARGO | **POSIBLE** | 0,25 | 0,80 | -0,00 | 0 | 0,49 | A_SWING_PERSONAL | ZN/ZF o TLT/IEF: comprar al cierre del antepenúltimo día hábil, vender al cierre del último | 12 m de forward <= 0 |
 | NQ_TR | **POSIBLE** | 0,66 | 0,77 | -0,02 | 0 | 0,41 | C_PROP_INTRADIA | NT8, 1–2 micros MNQ por estrategia en una cuenta prop | corte por caída del e-proceso de regimen_forward (CANASTA_TR) |
-| MVC1 | **POSIBLE** | 0,15 | 0,75 | -0,04 | 1 | 0,33 | A_SWING_PERSONAL | ETF; casi redundante con el motor (corr 0,49) | remedición K66 |
+| MVC1 | **POSIBLE** | 0,15 | 0,75 | -0,04 | 1 | 0,33 | A_SWING_PERSONAL | ETF; casi redundante con el motor (corr 0,49) | 12 m de forward en exceso de caja <= 0 |
 | RQ5 | **POSIBLE** | 0,15 | 0,69 | -0,10 | 1 | 0,14 | C_PROP_INTRADIA | NT8 EdgeLabRQ5.cs | forward |
 | SOM_FRANKLIN | **POSIBLE** | 0,15 | 0,69 | -0,10 | 0 | 0,14 | C_PROP_INTRADIA | NT8/MT5 | forward |
 | PRE_FOMC | **POSIBLE** | 0,13 | 0,68 | -0,10 | 1 | 0,11 | A_SWING_PERSONAL / FTMO | ES/MES o US500 el día del comunicado | forward por calendario |
