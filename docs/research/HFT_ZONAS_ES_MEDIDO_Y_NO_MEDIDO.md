@@ -1706,3 +1706,14 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - SHY con una serie de retorno total independiente;
   - el forward de la cartera vigente del motor;
   - el control nulo del motor en el holdout.
+
+## 2026-11-30 — TESOROS_FIN_DE_MES (pre-muestra 2002–2004)
+- **MEDIDO:**
+  - FXF3 congelada, 29 meses: Sharpe 0,02, NO_CONCLUYENTE;
+  - últimos 2 días del mes contra el resto: TLT +21,8/+1,7, IEF +15,2/+1,5, SHY +4,6/+0,5 pb/día (t 2,0–3,1).
+
+  Fuente: `tesoros_fin_de_mes_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - la regla sólo compradora en forward;
+  - futuros ZN/ZF;
+  - el HOLDOUT A5 de FXF3 (contaminado para este mecanismo; no se abre).

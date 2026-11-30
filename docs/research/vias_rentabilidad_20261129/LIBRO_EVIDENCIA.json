@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "fecha": "2026-11-29",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
@@ -122,6 +122,13 @@
      "tipo": "seleccion",
      "sharpe": 0.394,
      "meses": 186
+    },
+    {
+     "fuente": "pre-muestra 2002-07..2004-12, regla congelada (tesoros_fin_de_mes_20261130)",
+     "tipo": "pre_muestra",
+     "sharpe": 0.018,
+     "meses": 29,
+     "h": 0.15
     }
    ],
    "pendientes": [
@@ -427,6 +434,24 @@
      "h": 0.2
     }
    ]
+  },
+  {
+   "id": "TESOROS_FIN_MES_LARGO",
+   "mecanismo": "comprar TLT/IEF (o ZN/ZF) los últimos 2 días hábiles del mes (extensión de índices)",
+   "lugar": "swing personal (futuros de tasas)",
+   "prior": {
+    "mu0": 0.25,
+    "tau": 0.3,
+    "por_que": "mecanismo documentado (extensión de duración de índices); descriptivo limpio 2002–2004 TLT +21,8 / IEF +15,2 / SHY +4,6 pb/día en los últimos 2 días (t 2,0–3,1) y el mismo patrón en SHY 2005–2025; regla elegida después de ver el descriptivo, por eso sólo entra al prior y no como muestra limpia"
+   },
+   "evidencias": [],
+   "pendientes": [
+    {
+     "prueba": "forward desde 2026-12 con la regla congelada",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
   }
  ],
  "correlaciones": {
@@ -569,6 +594,14 @@
   "RQ5|SOM_FRANKLIN": {
    "r": 0.5,
    "fuente": "RQ5 NQ con Franklin 0,50"
+  },
+  "TESOROS_FIN_MES_LARGO|FXF3": {
+   "r": 0.6,
+   "fuente": "NO MEDIDA: comparten la pata compradora"
+  },
+  "TESOROS_FIN_MES_LARGO|MOTOR_V2": {
+   "r": 0.3,
+   "fuente": "NO MEDIDA: el motor elige TOM en SHY/IEI"
   }
  },
  "vias": [
@@ -581,7 +614,8 @@
     "MVC1",
     "FXF3",
     "PRE_FOMC",
-    "MOTOR_V2"
+    "MOTOR_V2",
+    "TESOROS_FIN_MES_LARGO"
    ]
   },
   {
@@ -592,7 +626,8 @@
     "MACRO_RP",
     "MVC1",
     "FXF3",
-    "PRE_FOMC"
+    "PRE_FOMC",
+    "TESOROS_FIN_MES_LARGO"
    ]
   },
   {
@@ -633,7 +668,8 @@
     "MOTOR_V2",
     "OFI",
     "CM4",
-    "CRIPTO_V3"
+    "CRIPTO_V3",
+    "TESOROS_FIN_MES_LARGO"
    ]
   },
   {

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (56)
+## PISTA_VIVA (57)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
   - Siguiente: Pre-registrar las reglas congeladas sobre futuros de tasas y el HOLDOUT A5 de FXF3 con plan de potencia combinado; verificar SHY con retorno total independiente
   - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `docs/research/fx_macro_fix_20261127/RESULTADO.md`, `docs/research/metasimu_v2_holdout_20261129/RESULTADO.md`
+- **La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la regla FXF3 (con pata vendida los primeros 3 días) la diluye a cero** (`F-TESOROS-FIN-DE-MES-PREMUESTRA`, 2026-11-30, sesion)
+  - Efecto: FXF3 congelada 29 m: Sharpe 0,02 (t 0,03; IC95 −1,24/1,28; MDE 1,60) NO_CONCLUYENTE. Descriptivo pre-declarado: últimos 2 días contra el resto, TLT +21,8/+1,7 pb (t 2,0), IEF +15,2/+1,5 (t 2,3), SHY +4,6/+0,5 (t 3,1). HOLDOUT A5 de FXF3 contaminado para el mecanismo (patrón de SHY medido sobre todos los meses el 29-nov).
+  - Dónde: Tesoros EE. UU. (TLT, IEF, SHY; ZN/ZF)
+  - Siguiente: Forward desde 2026-12 de la regla sólo compradora congelada (comprar al cierre del antepenúltimo día hábil, vender al cierre del último); no rediseñar con más ventanas
+  - Evidencia: `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md`, `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.json`
 - **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
   - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
   - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
