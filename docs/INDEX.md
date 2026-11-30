@@ -4,7 +4,7 @@
 
 ## Entrada vigente
 
-`docs/research/HANDOFF_ANTIGRAVITY_2026-11-27.md` (2026-11-27)
+`docs/infra/HANDOFF_SESION_LOCAL_20261130.md` (2026-11-30)
 
 Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) → `PENDIENTE.md` (decisiones abiertas).
 
@@ -26,13 +26,13 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/foundation` | 2 |
 | `docs/incidents` | 18 |
 | `docs/indicadores` | 1 |
-| `docs/infra` | 27 |
+| `docs/infra` | 28 |
 | `docs/notion` | 2 |
 | `docs/parity` | 5 |
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1720 |
+| `docs/research` | 1722 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
