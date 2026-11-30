@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-832 scripts.
+836 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -750,8 +750,12 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/sqx_barras.py` | Exporta barras de StrategyQuant X (Dukascopy) a CSV para medir ideas de pocos parámetros en EdgeLab/Kaggle sin pasar por el Builder |
 | `tools/sqx_catalogo_medir.py` | Mide las candidatas del catálogo de SQX (docs/research/sqx_catalogo_20261117/PREREGISTRO_MEDICION.md) con `edgelab.research.sqx_catalogo`. |
 | `tools/sqx_cola.py` | Cola de corridas de SQX, un proyecto por vez (8 GB de RAM). Pre-registro: docs/research/sqx_lote2_20261116/PREREGISTRO.md. |
+| `tools/sqx_correr_familia.py` | Corre una familia de la fábrica en StrategyQuant X por MCP (http://localhost:8080/mcp) y exporta las operaciones de TODAS las celdas. |
 | `tools/sqx_corrida.py` | Corridas de StrategyQuant X gobernadas por EdgeLab (2026-11-14). Docs: docs/infra/SQX_MT5_EDGELAB_INFRA.md. |
 | `tools/sqx_nulo.py` | Nulo de la búsqueda para corridas de SQX (2026-11-14): una serie SINTÉTICA con la misma volatilidad, estacionalidad intrasemanal |
+| `tools/sqx_placebo_local.py` | Placebo de la fábrica SQX armado desde el CSV M1 exportado por SQX (sin leer barras de a 1.000 por MCP) e importado como símbolo nuevo. |
+| `tools/sqx_plantillas.py` | Plantillas de estrategias fijas para StrategyQuant X (fábrica SQX, pedido de Nico 2026-11-30). |
+| `tools/sqx_verificar_f01.py` | Verificación independiente de F01 en SQX (fábrica SQX, piloto 2026-11-30): reproduce la regla en Python sobre el MISMO M1 de |
 | `tools/ssrn_brain_cli.py` | (sin docstring) |
 | `tools/ssrn_corpus_bootstrap.py` | Materialize the in-repo CerebroSSRN corpus (Edge Brain bibliographic hippocampus). |
 | `tools/store_audit.py` | store_audit.py — gate P3 sobre el store del bridge (F6.3). |
