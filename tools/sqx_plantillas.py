@@ -286,7 +286,181 @@ def f05(nombre, inst, celda, desfase):
     return estrategia(nombre, reglas, variables, charts=2)
 
 
-FAMILIAS = {"F01": f01, "F02": f02, "G01": g01, "F05": f05}
+
+
+# ---------------------------------------------------------------------------------------------- tanda 3 (2026-11-30, ADENDA_V3)
+# Patrón de ventana: Dukascopy tiene minutos faltantes y reaperturas tardías, así que «a las HH:MM» se implementa como «en la primera
+# vela de la ventana» con una marca que se consume (una evaluación por día). Las horas de la ventana son horas de los datos (NY + 7 h).
+def _o(*items):
+    return '<Item key="OR">' + "".join(f"<Block>{i}</Block>" for i in items) + "</Item>"
+
+
+def _en_horas(horas_vars):
+    """Vela en alguna de las horas (variables con la hora de los datos)."""
+    return _o(*[op2("Equals", tiempo("BarHour", 0, "Shift0"), num(v)) for v in horas_vars]) if len(horas_vars) > 1 else \
+        op2("Equals", tiempo("BarHour", 0, "Shift0"), num(horas_vars[0]))
+
+
+def _horas(desde_h, hasta_h, desfase, pref):
+    """Horas NY [desde_h, hasta_h] (inclusive, puede cruzar medianoche) → variables (nombre, valor) en hora de los datos."""
+    hs, h = [], desde_h
+    while True:
+        hs.append((h + desfase) % 24)
+        if h == hasta_h: break
+        h = (h + 1) % 24
+    return [(f"{pref}{i}", "double", v, "ParamTypeConstant") for i, v in enumerate(hs)]
+
+
+def _dir(cont, signo_mov):
+    """Lado de la operación: a favor del movimiento (cont) o en contra (rev)."""
+    return signo_mov if cont else -signo_mov
+
+
+def sesion_tras_asia(nombre, inst, celda, desfase, salida=(9, 29)):
+    """F03 (índices), F17 (oro) y F18 (euro): referencia = apertura de la primera vela entre 18:00 y 19:59 ET; a la primera vela entre
+    03:00 y 03:59 ET, mov = Close[1] − referencia; si mov > u·ATR20 → a favor (cont: compra) o en contra (rev: venta); si mov < −u·ATR20,
+    al revés. Salida a la hora `salida` ET (F03 09:29; F17/F18 08:20); stop 0,5·ATR20 diario. Una evaluación por noche."""
+    u, cont = celda["u"], celda["sentido"] == "cont"
+    v_ref = _horas(18, 19, desfase, "HRef"); v_ent = _horas(3, 3, desfase, "HEnt")
+    h_bo, _ = _hora(12, 0, desfase); h_sal, m_sal = _hora(*salida, desfase)
+    borrar = regla("Borrar marcas", op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraBorrar")),
+                   asignar("RefHoy", "boolean", booleano("Falso")) + asignar("Evaluada", "boolean", booleano("Falso")))
+    guardar = regla("Guardar referencia", y(_en_horas([n for n, *_ in v_ref]), no(var_bool("RefHoy"))),
+                    asignar("Ref", "double", precio("Open", 0, "Shift0")) + asignar("RefHoy", "boolean", booleano("Verdadero")))
+    ventana = y(_en_horas([n for n, *_ in v_ent]), var_bool("RefHoy"), no(var_bool("Evaluada")), no_posicion())
+    mov = op2("Minus", precio("Close", 0, "Shift1"), var_num("Ref"))
+    umbral = op2("Multiplication", num("UmbralU"), atr(1, "PeriodoATR", "Shift1"))
+    sube = op2("IsGreater", mov, umbral)
+    baja = op2("IsLower", mov, op2("Multiplication", num("MenosU"), atr(1, "PeriodoATR", "Shift1")))
+    lado_sube, lado_baja = _dir(cont, 1), _dir(cont, -1)
+    def _stop(lado):
+        return op2("Minus" if lado > 0 else "Plus", precio("Close", 0, "Shift1"),
+                   op2("Multiplication", num("MultStopMedio"), atr(1, "PeriodoATR", "Shift1")))
+    e1 = regla("Entrada si sube", y(ventana, sube), entrar_mercado(lado_sube, _stop(lado_sube)))
+    e2 = regla("Entrada si baja", y(ventana, baja), entrar_mercado(lado_baja, _stop(lado_baja)))
+    consumir = regla("Consumir", y(_en_horas([n for n, *_ in v_ent]), var_bool("RefHoy")), asignar("Evaluada", "boolean", booleano("Verdadero")))
+    sal_h = y(*_a_la_hora("HoraSalida", "MinutoSalida"))
+    reglas = [borrar, guardar, e1, e2, consumir,
+              regla("Long exit", y(sal_h, posicion(1)), cerrar(1)), regla("Short exit", y(sal_h, posicion(-1)), cerrar(-1))]
+    variables = _vars_base() + v_ref + v_ent + [
+        ("Ref", "double", 0, "ParamTypeConstant"), ("RefHoy", "boolean", "false", "ParamTypeBoolean"),
+        ("Evaluada", "boolean", "false", "ParamTypeBoolean"), ("HoraBorrar", "double", h_bo, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralU", "double", u, "ParamTypeConstant"), ("MenosU", "double", -u, "ParamTypeConstant"),
+        ("MultStopMedio", "double", 0.5, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+def f03(nombre, inst, celda, desfase):
+    return sesion_tras_asia(nombre, inst, celda, desfase, (9, 29))
+
+
+def f17(nombre, inst, celda, desfase):
+    return sesion_tras_asia(nombre, inst, celda, desfase, (8, 20))
+
+
+f18 = f17
+
+
+def f19(nombre, inst, celda, desfase):
+    """F19: si la sesión CME previa (vela D1 [1], 17:00–17:00 ET) tuvo rango > k·ATR20 de antes de ese día (ATR[2]), en la primera vela
+    entre 09:31 y 09:59 ET entra a favor (cont) o en contra (rev) del sentido de esa sesión (Close[1] vs Open[1] del D1).
+    Salida 15:55 ET; stop 0,5·ATR20 (ATR[1]). Una evaluación por día."""
+    k, cont = celda["k"], celda["sentido"] == "cont"
+    h_ent, _ = _hora(9, 31, desfase); h_bo, _ = _hora(8, 0, desfase); h_sal, m_sal = _hora(15, 55, desfase)
+    ventana = y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")),
+                op2("IsGreater", tiempo("BarMinute", 0, "Shift0"), num("Treinta")), no(var_bool("Evaluada")), no_posicion())
+    rango = op2("IsGreater", op2("Minus", precio("High", 1, "Shift1"), precio("Low", 1, "Shift1")),
+                op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift2")))
+    alcista = op2("IsGreater", precio("Close", 1, "Shift1"), precio("Open", 1, "Shift1"))
+    bajista = op2("IsLower", precio("Close", 1, "Shift1"), precio("Open", 1, "Shift1"))
+    def _stop(lado):
+        return op2("Minus" if lado > 0 else "Plus", precio("Close", 0, "Shift1"),
+                   op2("Multiplication", num("MultStopMedio"), atr(1, "PeriodoATR", "Shift1")))
+    l1, l2 = _dir(cont, 1), _dir(cont, -1)
+    reglas = [regla("Borrar marca", op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraBorrar")), asignar("Evaluada", "boolean", booleano("Falso"))),
+              regla("Entrada tras alcista", y(ventana, rango, alcista), entrar_mercado(l1, _stop(l1))),
+              regla("Entrada tras bajista", y(ventana, rango, bajista), entrar_mercado(l2, _stop(l2))),
+              regla("Consumir", y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")),
+                                  op2("IsGreater", tiempo("BarMinute", 0, "Shift0"), num("Treinta"))), asignar("Evaluada", "boolean", booleano("Verdadero"))),
+              regla("Long exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(1)), cerrar(1)),
+              regla("Short exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(-1)), cerrar(-1))]
+    variables = _vars_base() + [
+        ("Shift2", "int", 2, "ParamTypeShift"), ("Evaluada", "boolean", "false", "ParamTypeBoolean"),
+        ("HoraEntrada", "double", h_ent, "ParamTypeConstant"), ("Treinta", "double", 30, "ParamTypeConstant"),
+        ("HoraBorrar", "double", h_bo, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralK", "double", k, "ParamTypeConstant"), ("MultStopMedio", "double", 0.5, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+def g07(nombre, inst, celda, desfase):
+    """G07: referencia = apertura de la primera vela entre 18:00 y 19:59 ET. Entre 20:00 y 00:59 ET, la primera vez que Close[1] se aleja
+    más de k·ATR20 de la referencia, entra EN CONTRA. Salida 02:00 ET; stop 0,5·ATR20. Una entrada por noche."""
+    k = celda["k"]
+    v_ref = _horas(18, 19, desfase, "HRef"); v_ent = _horas(20, 0, desfase, "HEnt")
+    h_bo, _ = _hora(12, 0, desfase); h_sal, m_sal = _hora(2, 0, desfase)
+    borrar = regla("Borrar marcas", op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraBorrar")),
+                   asignar("RefHoy", "boolean", booleano("Falso")) + asignar("Hecha", "boolean", booleano("Falso")))
+    guardar = regla("Guardar referencia", y(_en_horas([n for n, *_ in v_ref]), no(var_bool("RefHoy"))),
+                    asignar("Ref", "double", precio("Open", 0, "Shift0")) + asignar("RefHoy", "boolean", booleano("Verdadero")))
+    ventana = y(_en_horas([n for n, *_ in v_ent]), var_bool("RefHoy"), no(var_bool("Hecha")), no_posicion())
+    mov = op2("Minus", precio("Close", 0, "Shift1"), var_num("Ref"))
+    sube = op2("IsGreater", mov, op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift1")))
+    baja = op2("IsLower", mov, op2("Multiplication", num("MenosK"), atr(1, "PeriodoATR", "Shift1")))
+    def _stop(lado):
+        return op2("Minus" if lado > 0 else "Plus", precio("Close", 0, "Shift1"),
+                   op2("Multiplication", num("MultStopMedio"), atr(1, "PeriodoATR", "Shift1")))
+    marca = asignar("Hecha", "boolean", booleano("Verdadero"))
+    reglas = [borrar, guardar,
+              regla("Venta si sube", y(ventana, sube), entrar_mercado(-1, _stop(-1)) + marca),
+              regla("Compra si baja", y(ventana, baja), entrar_mercado(1, _stop(1)) + marca),
+              regla("Long exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(1)), cerrar(1)),
+              regla("Short exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(-1)), cerrar(-1))]
+    variables = _vars_base() + v_ref + v_ent + [
+        ("Ref", "double", 0, "ParamTypeConstant"), ("RefHoy", "boolean", "false", "ParamTypeBoolean"),
+        ("Hecha", "boolean", "false", "ParamTypeBoolean"), ("HoraBorrar", "double", h_bo, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralK", "double", k, "ParamTypeConstant"), ("MenosK", "double", -k, "ParamTypeConstant"),
+        ("MultStopMedio", "double", 0.5, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+def g06(nombre, inst, celda, desfase):
+    """G06: fix de Londres (16:00 Londres) aproximado a las 11:00 ET: coincide salvo las ~3 semanas al año en que los cambios de hora de
+    Londres y Nueva York no coinciden (los datos están en hora de NY y no permiten la hora de Londres; declarado). Si Close[1] de las
+    10:59 − apertura de las 10:00 > u·ATR20, vende en la primera vela de las 11:00; si < −u·ATR20, compra. Salida 12:00 ET; stop 0,5·ATR20."""
+    u = celda["u"]
+    h_ref, m_ref = _hora(10, 0, desfase); h_ent, _ = _hora(11, 0, desfase); h_sal, m_sal = _hora(12, 0, desfase); h_bo, _ = _hora(8, 0, desfase)
+    borrar = regla("Borrar marcas", op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraBorrar")),
+                   asignar("RefHoy", "boolean", booleano("Falso")) + asignar("Evaluada", "boolean", booleano("Falso")))
+    guardar = regla("Guardar referencia", y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraRef")), no(var_bool("RefHoy"))),
+                    asignar("Ref", "double", precio("Open", 0, "Shift0")) + asignar("RefHoy", "boolean", booleano("Verdadero")))
+    ventana = y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")), var_bool("RefHoy"), no(var_bool("Evaluada")), no_posicion())
+    mov = op2("Minus", precio("Close", 0, "Shift1"), var_num("Ref"))
+    sube = op2("IsGreater", mov, op2("Multiplication", num("UmbralU"), atr(1, "PeriodoATR", "Shift1")))
+    baja = op2("IsLower", mov, op2("Multiplication", num("MenosU"), atr(1, "PeriodoATR", "Shift1")))
+    def _stop(lado):
+        return op2("Minus" if lado > 0 else "Plus", precio("Close", 0, "Shift1"),
+                   op2("Multiplication", num("MultStopMedio"), atr(1, "PeriodoATR", "Shift1")))
+    reglas = [borrar, guardar,
+              regla("Venta si sube", y(ventana, sube), entrar_mercado(-1, _stop(-1))),
+              regla("Compra si baja", y(ventana, baja), entrar_mercado(1, _stop(1))),
+              regla("Consumir", y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")), var_bool("RefHoy")),
+                    asignar("Evaluada", "boolean", booleano("Verdadero"))),
+              regla("Long exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(1)), cerrar(1)),
+              regla("Short exit", y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(-1)), cerrar(-1))]
+    variables = _vars_base() + [
+        ("Ref", "double", 0, "ParamTypeConstant"), ("RefHoy", "boolean", "false", "ParamTypeBoolean"),
+        ("Evaluada", "boolean", "false", "ParamTypeBoolean"), ("HoraBorrar", "double", h_bo, "ParamTypeConstant"),
+        ("HoraRef", "double", h_ref, "ParamTypeConstant"), ("HoraEntrada", "double", h_ent, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralU", "double", u, "ParamTypeConstant"), ("MenosU", "double", -u, "ParamTypeConstant"),
+        ("MultStopMedio", "double", 0.5, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+FAMILIAS = {"F01": f01, "F02": f02, "G01": g01, "F05": f05, "F03": f03, "F17": f17, "F18": f18, "F19": f19, "G06": g06, "G07": g07}
 
 
 def main(argv=None) -> int:
