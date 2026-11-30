@@ -19,10 +19,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-SIMBOLO = {"NQ": "NQ_M1_dukas", "ES": "SP_M1_dukas", "YM": "DJ_M1_dukas", "RTY": "USSC2000IDXUSD", "GC": "XAUUSD_M1_dukas",
+SIMBOLO = {"NQ": "NQ_M1_dukas", "ES": "SP_M1_dukas", "YM": "DJ_M1_dukas", "RTY": "USSC2000IDXUSD_EST7", "GC": "XAUUSD_M1_dukas",
            "CL": "LIGHTCMDUSD", "EURUSD": "EURUSD_M1_dukas", "USDJPY": "USDJPY_M1_dukas", "GBPUSD": "GBPUSD_M1_dukas",
            "ZB": "USTBONDTRUSD", "NG": "GASCMDUSD", "SI": "XAGUSD", "HG": "COPPERCMDUSD"}
-DESFASE_NY = {"NQ": 7, "ES": 7, "YM": 7, "GC": 7, "EURUSD": 7, "USDJPY": 7, "GBPUSD": 7}   # EST+07; los demás en UTC (variable, ver nota)
+DESFASE_NY = {"NQ": 7, "ES": 7, "YM": 7, "RTY": 7, "GC": 7, "EURUSD": 7, "USDJPY": 7, "GBPUSD": 7}   # EST+07; RTY = clon a EST+07 (tools/sqx_reloj_est7.py); los demás en UTC
 
 
 # ---------------------------------------------------------------------------------------------------------- bloques
@@ -38,7 +38,7 @@ def precio(key, chart, shift_var):
 
 
 def tiempo(key, chart, shift_var):
-    nombre = {"BarHour": "Bar Hour", "BarMinute": "Bar Minute"}[key]
+    nombre = {"BarHour": "Bar Hour", "BarMinute": "Bar Minute", "BarDayOfWeek": "Bar Day Of Week"}[key]
     return (f'<Item key="{key}" name="{nombre}" display="{nombre}" mI="BarAndTime" categoryType="other" returnType="number" customSnippet="false">'
             f'<Param key="#Chart#" name="Chart" type="data" controlType="dataVar" defaultValue="0">{chart}</Param>'
             f'<Param key="#Shift#" name="Shift" type="int" defaultValue="1" controlType="jspinnerVar" minValue="0" maxValue="1000" paramType="shift" step="1" builderStep="1" variable="true">{shift_var}</Param></Item>')
@@ -61,6 +61,11 @@ def op2(key, a, b):
     nm = {"Equals": "(=) Equals", "IsLower": "(&lt;) Is lower", "IsGreater": "(&gt;) Is greater"}[key]
     return (f'<Item key="{key}" name="{nm}" display="#Left# {key} #Right#" mI="Comparisons" returnType="boolean" categoryType="operators" customSnippet="false">'
             f'<Block key="#Left#">{a}</Block><Block key="#Right#">{b}</Block></Item>')
+
+
+def no(item):
+    return ('<Item key="Not" name="Not" display="Not #Value#" mI="Comparisons" returnType="boolean" categoryType="operators" customSnippet="false">'
+            f'<Block key="#Value#">{item}</Block></Item>')
 
 
 def y(*items):
@@ -164,46 +169,128 @@ def empaquetar(xml: str, destino: Path):
 
 
 # ---------------------------------------------------------------------------------------------------------- familias
-def f01(nombre, inst, k, desfase):
-    """F01: compra 15:59 ET si (cierre 15:58 − apertura 09:30) < −k·ATR20 diario; venta 09:31 ET del día siguiente; stop 1,0·ATR20.
-    M1: la regla se evalúa al abrir la vela de las 15:59 (Close[1] = cierre de la vela 15:58) y la apertura 09:30 es Open[389]."""
-    h_ent, m_ent = (15 + desfase) % 24, 59
-    h_sal, m_sal = (9 + desfase) % 24, 31
-    h_ap, m_ap = (9 + desfase) % 24, 30
-    # 2026-11-30: la apertura de las 09:30 se GUARDA en una variable a esa hora (contar velas hacia atrás fallaba en los días con minutos
-    # faltantes de Dukascopy: 445 de 3.711 en NQ); la marca AperturaHoy se borra en la hora 0 de los datos y habilita la entrada.
-    guardar = regla("Guardar apertura", y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraApertura")),
-                                          op2("Equals", tiempo("BarMinute", 0, "Shift0"), num("MinutoApertura"))),
+def _hora(h, m, desfase):
+    return (h + desfase) % 24, m
+
+
+def _vars_base():
+    return [("Shift0", "int", 0, "ParamTypeShift"), ("Shift1", "int", 1, "ParamTypeShift"),
+            ("Verdadero", "boolean", "true", "ParamTypeBoolean"), ("Falso", "boolean", "false", "ParamTypeBoolean"),
+            ("PeriodoATR", "int", 20, "ParamTypePeriod"), ("MultStop", "double", 1.0, "ParamTypeConstant")]
+
+
+def _a_la_hora(hvar, mvar):
+    return [op2("Equals", tiempo("BarHour", 0, "Shift0"), num(hvar)), op2("Equals", tiempo("BarMinute", 0, "Shift0"), num(mvar))]
+
+
+def _stop(lado):
+    """Stop a 1·ATR20 diario del cierre de la vela previa a la entrada, del lado contrario a la posición."""
+    return op2("Minus" if lado > 0 else "Plus", precio("Close", 0, "Shift1"),
+               op2("Multiplication", num("MultStop"), atr(1, "PeriodoATR", "Shift1")))
+
+
+def noche_rth(nombre, inst, k, desfase, lado=1):
+    """F01 (lado=+1) y G01 (lado=-1): a las 15:59 ET, si (cierre 15:58 - apertura 09:30) < -k·ATR20 diario (F01) o > +k·ATR20 (G01),
+    entra a favor de `lado`; sale a las 09:31 ET del día siguiente; stop 1,0·ATR20.
+    La apertura de las 09:30 se GUARDA en una variable a esa hora (contar velas hacia atrás fallaba en los días con minutos faltantes de
+    Dukascopy: 445 de 3.711 en NQ); la marca AperturaHoy se borra en la hora 0 de los datos (17:00 ET) y habilita la entrada."""
+    h_ap, m_ap = _hora(9, 30, desfase); h_ent, m_ent = _hora(15, 59, desfase); h_sal, m_sal = _hora(9, 31, desfase)
+    guardar = regla("Guardar apertura", y(*_a_la_hora("HoraApertura", "MinutoApertura")),
                     asignar("AperturaRTH", "double", precio("Open", 0, "Shift0")) + asignar("AperturaHoy", "boolean", booleano("Verdadero")))
     borrar = regla("Borrar marca", op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraCero")),
                    asignar("AperturaHoy", "boolean", booleano("Falso")))
-    cond = y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")),
-             op2("Equals", tiempo("BarMinute", 0, "Shift0"), num("MinutoEntrada")),
-             var_bool("AperturaHoy"),
-             op2("IsLower", op2("Minus", precio("Close", 0, "Shift1"), var_num("AperturaRTH")),
-                 op2("Multiplication", num("MenosK"), atr(1, "PeriodoATR", "Shift1"))),
-             no_posicion())
-    stop = op2("Minus", precio("Close", 0, "Shift1"), op2("Multiplication", num("MultStop"), atr(1, "PeriodoATR", "Shift1")))
-    salida = y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraSalida")),
-               op2("Equals", tiempo("BarMinute", 0, "Shift0"), num("MinutoSalida")), posicion(1))
-    reglas = [borrar, guardar, regla("Long entry", cond, entrar_mercado(1, stop)), regla("Long exit", salida, cerrar(1))]
-    variables = [("Shift0", "int", 0, "ParamTypeShift"), ("Shift1", "int", 1, "ParamTypeShift"),
-                 ("AperturaRTH", "double", 0, "ParamTypeConstant"), ("AperturaHoy", "boolean", "false", "ParamTypeBoolean"),
-                 ("Verdadero", "boolean", "true", "ParamTypeBoolean"), ("Falso", "boolean", "false", "ParamTypeBoolean"),
-                 ("HoraApertura", "double", h_ap, "ParamTypeConstant"), ("MinutoApertura", "double", m_ap, "ParamTypeConstant"),
-                 ("HoraCero", "double", 0, "ParamTypeConstant"),
-                 ("HoraEntrada", "double", h_ent, "ParamTypeConstant"), ("MinutoEntrada", "double", m_ent, "ParamTypeConstant"),
-                 ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
-                 ("MenosK", "double", -k, "ParamTypeConstant"), ("MultStop", "double", 1.0, "ParamTypeConstant"),
-                 ("PeriodoATR", "int", 20, "ParamTypePeriod")]
+    mov = op2("Minus", precio("Close", 0, "Shift1"), var_num("AperturaRTH"))
+    umbral = op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift1"))
+    cond = y(*_a_la_hora("HoraEntrada", "MinutoEntrada"), var_bool("AperturaHoy"),
+             op2("IsLower", mov, umbral) if lado > 0 else op2("IsGreater", mov, umbral), no_posicion())
+    salida = y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(lado))
+    tag = "Long" if lado > 0 else "Short"
+    reglas = [borrar, guardar, regla(f"{tag} entry", cond, entrar_mercado(lado, _stop(lado))), regla(f"{tag} exit", salida, cerrar(lado))]
+    variables = _vars_base() + [
+        ("AperturaRTH", "double", 0, "ParamTypeConstant"), ("AperturaHoy", "boolean", "false", "ParamTypeBoolean"),
+        ("HoraApertura", "double", h_ap, "ParamTypeConstant"), ("MinutoApertura", "double", m_ap, "ParamTypeConstant"),
+        ("HoraCero", "double", 0, "ParamTypeConstant"),
+        ("HoraEntrada", "double", h_ent, "ParamTypeConstant"), ("MinutoEntrada", "double", m_ent, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralK", "double", -k if lado > 0 else k, "ParamTypeConstant")]
     return estrategia(nombre, reglas, variables, charts=2)
 
 
-FAMILIAS = {"F01": f01}
+def f01(nombre, inst, celda, desfase):
+    return noche_rth(nombre, inst, celda.get("k", 0.0), desfase, 1)
+
+
+def g01(nombre, inst, celda, desfase):
+    return noche_rth(nombre, inst, celda["k"], desfase, -1)
+
+
+def f02(nombre, inst, celda, desfase):
+    """F02: compra a las 18:01 ET (reapertura de Globex) si el día regular (apertura 09:30 -> apertura de la vela de las 16:00) cerró
+    < -k·ATR20 diario; venta 09:31 ET; stop 1,0·ATR20. Apertura y cierre regulares se GUARDAN en variables a su hora; la marca se borra
+    a las 08:00 ET (antes de la apertura) para que la entrada de las 18:01, que cae en el día siguiente de los datos, la vea.
+    El ATR[1] del gráfico D1 a las 18:01 es la sesión que cerró a las 17:00 (ya terminada: sin mirar el futuro).
+    Viernes: la marca sobrevive al fin de semana y la entrada es el domingo 18:01, salida lunes 09:31."""
+    k = celda.get("k", 0.0)
+    h_ap, m_ap = _hora(9, 30, desfase); h_ci, m_ci = _hora(16, 0, desfase); h_ent, m_ent = _hora(18, 1, desfase)
+    h_sal, m_sal = _hora(9, 31, desfase); h_bo, _ = _hora(8, 0, desfase)
+    borrar = regla("Borrar marca", y(*_a_la_hora("HoraBorrar", "MinutoCero")),
+                   asignar("AperturaHoy", "boolean", booleano("Falso")) + asignar("CierreHoy", "boolean", booleano("Falso")))
+    g_ap = regla("Guardar apertura", y(*_a_la_hora("HoraApertura", "MinutoApertura")),
+                 asignar("AperturaRTH", "double", precio("Open", 0, "Shift0")) + asignar("AperturaHoy", "boolean", booleano("Verdadero")))
+    g_ci = regla("Guardar cierre", y(*_a_la_hora("HoraCierre", "MinutoCierre"), var_bool("AperturaHoy")),
+                 asignar("CierreRTH", "double", precio("Open", 0, "Shift0")) + asignar("CierreHoy", "boolean", booleano("Verdadero")))
+    # 2026-11-30: la reapertura de Dukascopy no siempre tiene vela 18:01 (2024-25 abre 18:05-18:07; 2012 y 2015-17 sin sesión nocturna):
+    # se entra en la PRIMERA vela entre 18:01 y 19:59 ET y la marca se consume ahí (una sola entrada por noche, aunque salte el stop).
+    ventana = '<Item key="OR"><Block>' + y(op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada")),
+                                         op2("IsGreater", tiempo("BarMinute", 0, "Shift0"), num("MinutoCero"))) + \
+              '</Block><Block>' + op2("Equals", tiempo("BarHour", 0, "Shift0"), num("HoraEntrada2")) + '</Block></Item>'
+    cond = y(ventana, var_bool("CierreHoy"),
+             op2("IsLower", op2("Minus", var_num("CierreRTH"), var_num("AperturaRTH")),
+                 op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift1"))),
+             no_posicion())
+    consumir = regla("Consumir marca", ventana, asignar("CierreHoy", "boolean", booleano("Falso")))
+    salida = y(*_a_la_hora("HoraSalida", "MinutoSalida"), posicion(1))
+    reglas = [borrar, g_ap, g_ci, regla("Long entry", cond, entrar_mercado(1, _stop(1))), consumir, regla("Long exit", salida, cerrar(1))]
+    variables = _vars_base() + [
+        ("AperturaRTH", "double", 0, "ParamTypeConstant"), ("CierreRTH", "double", 0, "ParamTypeConstant"),
+        ("AperturaHoy", "boolean", "false", "ParamTypeBoolean"), ("CierreHoy", "boolean", "false", "ParamTypeBoolean"),
+        ("HoraBorrar", "double", h_bo, "ParamTypeConstant"), ("MinutoCero", "double", 0, "ParamTypeConstant"),
+        ("HoraApertura", "double", h_ap, "ParamTypeConstant"), ("MinutoApertura", "double", m_ap, "ParamTypeConstant"),
+        ("HoraCierre", "double", h_ci, "ParamTypeConstant"), ("MinutoCierre", "double", m_ci, "ParamTypeConstant"),
+        ("HoraEntrada", "double", h_ent, "ParamTypeConstant"), ("HoraEntrada2", "double", (h_ent + 1) % 24, "ParamTypeConstant"),
+        ("HoraSalida", "double", h_sal, "ParamTypeConstant"), ("MinutoSalida", "double", m_sal, "ParamTypeConstant"),
+        ("UmbralK", "double", -k, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+def f05(nombre, inst, celda, desfase):
+    """F05: el viernes a las 15:59 ET compra si (cierre 15:58 - cierre 15:58 del viernes anterior) < -k·ATR20 diario; vende al primer
+    15:59 ET de un día que no sea viernes (el lunes, o el martes si el lunes es feriado); sin stop (el catálogo no lo fija).
+    Orden de reglas: salida, entrada y recién después se guarda el cierre del viernes (la entrada compara contra la semana anterior).
+    Con la variable en 0 (primera semana) no hay entrada."""
+    k = celda.get("k", 0.0)
+    h_ent, m_ent = _hora(15, 59, desfase)
+    es_viernes = op2("Equals", tiempo("BarDayOfWeek", 0, "Shift0"), num("Viernes"))
+    cond = y(*_a_la_hora("HoraEntrada", "MinutoEntrada"), es_viernes, op2("IsGreater", var_num("CierreViernes"), num("Cero")),
+             op2("IsLower", op2("Minus", precio("Close", 0, "Shift1"), var_num("CierreViernes")),
+                 op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift1"))), no_posicion())
+    guardar = regla("Guardar viernes", y(*_a_la_hora("HoraEntrada", "MinutoEntrada"), es_viernes),
+                    asignar("CierreViernes", "double", precio("Close", 0, "Shift1")))
+    salida = y(*_a_la_hora("HoraEntrada", "MinutoEntrada"), no(es_viernes), posicion(1))
+    reglas = [regla("Long exit", salida, cerrar(1)), regla("Long entry", cond, entrar_mercado(1, None)), guardar]
+    variables = _vars_base() + [
+        ("CierreViernes", "double", 0, "ParamTypeConstant"), ("Viernes", "double", 5, "ParamTypeConstant"),
+        ("Cero", "double", 0, "ParamTypeConstant"),
+        ("HoraEntrada", "double", h_ent, "ParamTypeConstant"), ("MinutoEntrada", "double", m_ent, "ParamTypeConstant"),
+        ("UmbralK", "double", -k, "ParamTypeConstant")]
+    return estrategia(nombre, reglas, variables, charts=2)
+
+
+FAMILIAS = {"F01": f01, "F02": f02, "G01": g01, "F05": f05}
 
 
 def main(argv=None) -> int:
-    fam, out = sys.argv[1], Path(sys.argv[2])
+    fam, out = sys.argv[1], Path(sys.argv[2]); pre = sys.argv[3] if len(sys.argv) > 3 else ""   # pre="NULO_" para el placebo
     import csv
     filas = [r for r in csv.DictReader(open(ROOT / "docs" / "research" / "fabrica_sqx_20261130" / "PLAN_CORRIDAS.csv", encoding="utf-8")) if r["familia"] == fam]
     for r in filas:
@@ -212,8 +299,8 @@ def main(argv=None) -> int:
         desfase = DESFASE_NY.get(inst)
         if desfase is None:
             print("SIN DESFASE FIJO (datos en UTC):", r["estrategia"], "-> se omite hasta clonar el símbolo a EST+07"); continue
-        xml = FAMILIAS[fam](r["estrategia"], inst, celda.get("k", 0.0), desfase)
-        empaquetar(xml, out / f"{r['estrategia']}.sqx"); print("escrita", r["estrategia"])
+        xml = FAMILIAS[fam](pre + r["estrategia"], inst, celda, desfase)
+        empaquetar(xml, out / f"{pre}{r['estrategia']}.sqx"); print("escrita", pre + r["estrategia"])
     return 0
 
 

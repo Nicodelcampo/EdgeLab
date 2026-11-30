@@ -4,7 +4,24 @@ Estado: VIGENTE — lo actualiza la sesión local al terminar cada tanda (ver do
 
 | Familia | Corrida | Estrategias | Placebo | Horas verificadas | Nota |
 |---|---|---|---|---|---|
-| F01 | F01_piloto | 9 (NQ, ES, YM × k 0/0,5/1) | 3 (NQ, modo barras) | sí (566/566 a las 15:59 y 09:31 ET; 557 señales en común con la reproducción) | RTY pendiente (datos en UTC); placebo de ES/YM pendiente |
+| F01 | F01_piloto | 9 (NQ, ES, YM × k 0/0,5/1) | 3 (NQ, modo barras) | sí (566/566 a las 15:59 y 09:31 ET; 557 señales en común con la reproducción) | — |
+| F01 | F01_rty + F01_nulo | 3 (RTY) | 9 (ES, YM, RTY) | sí (100 % 15:59) | plantilla refactorizada: re-corrida de NQ/ES/YM idéntica al piloto |
+| F02 | F02 + F02_nulo | 12 | 12 | sí (entrada en la primera vela 18:01–19:59, una por noche) | Dukascopy sin sesión nocturna en 2012 y mediados 2015–2017 |
+| G01 | G01 + G01_nulo | 8 | 8 | sí (100 % 15:59) | — |
+| F05 | F05 + F05_nulo | 12 | 12 | sí (100 % viernes 15:59; salida 15:59 del día hábil siguiente) | sin stop (el catálogo no lo fija) |
+| D08, G02 | — | — | — | — | **pasan a motor EdgeLab**: SQX no expresa fiel el desvío de 60 días de retornos diarios (D08) ni el conteo de días hábiles de diciembre (G02) |
+
+## Tanda 2 (2026-11-30): F02, G01, F05, RTY y placebos
+- **RTY**: `USSC2000IDXUSD` (UTC) se clonó a `USSC2000IDXUSD_EST7` (NY + 7 h, `tools/sqx_reloj_est7.py`); la vela más activa del
+  día quedó a las 09:30 de NY. Historia desde 2019-03-20. Instrumento de SQX con tick 0,001 para no redondear precios.
+- **Placebo** de NQ, ES, YM y RTY: modo `barras`, semilla 1 (`FABRICA_SQX_NULO_<INST>`). Ojo: con k > 0 el placebo opera menos que el
+  real porque mezclar bloques de distintos regímenes infla el ATR diario respecto del movimiento intradía; el contraste limpio es k = 0.
+- **F02**: la primera versión (entrada fija 18:01) perdía el 40 % de las noches porque Dukascopy reabre a las 18:05–18:07 en 2024–25;
+  se descartó y se re-corrió con la ventana 18:01–19:59. Se documenta como corrida descartada.
+- **Verificación de horas**: `tools/sqx_verificar_horas.py` para cualquier familia.
+- **Corrida en lote** (`tools/sqx_lote.py`): carga todos los `.sqx` de un instrumento y corre el Retester una vez. 11 estrategias de NQ
+  en 24 s (2,1 s cada una contra ~21 s de a una) con operaciones idénticas a la corrida de a una. Usar éste para las familias que faltan.
+- **Resumen DESC real vs placebo**: `tools/sqx_resumen_familias.py <familias>` (sólo meses DESC; no selecciona).
 
 ## Piloto F01 (corrida `F01_piloto`)
 - Generada por plantilla XML (`tools/sqx_plantillas.py`) y corrida por MCP (`tools/sqx_correr_familia.py`): 9 estrategias reales

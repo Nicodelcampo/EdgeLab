@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-11-30",
+ "maquina": "PC de Nico (sesión local de Claude)",
+ "sqx": "StrategyQuant X Build 145, MCP http://localhost:8080/mcp",
+ "generacion": "tools/sqx_plantillas.py (XML fijo por celda, sin búsqueda genética) + tools/sqx_correr_familia.py",
+ "datos": "NQ_M1_dukas, SP_M1_dukas, DJ_M1_dukas (EST+07) y USSC2000IDXUSD_EST7 (RTY clonado a EST+07 con tools/sqx_reloj_est7.py, desde 2019-03-20); M1 + D1 (ATR Wilder)",
+ "rango": "2012-02-01 -> 2026-09-29",
+ "costos_en_sqx": "0 (EdgeLab resta la fricción canónica)",
+ "corrida": "F01_nulo",
+ "familia": "F01",
+ "placebo": "modo barras semilla 1 para ES, YM y RTY (el de NQ está en F01_piloto)"
+}
