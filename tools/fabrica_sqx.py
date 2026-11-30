@@ -34,7 +34,7 @@ K, TOPE_INST, TOPE_ARQ, MIN_OPS, MIN_MESES = 12, 2, 3, 30, 24
 # Símbolo de SQX (Dukascopy) → futuro de los costos canónicos. La sesión local completa lo que falte y lo committea.
 SIMBOLO_A_FUTURO = {"NQ_M1_dukas": "NQ", "SP_M1_dukas": "ES", "DJ_M1_dukas": "YM", "USSC2000IDXUSD": "RTY", "XAUUSD_M1_dukas": "GC",
                     "LIGHTCMDUSD": "CL", "EURUSD_M1_dukas": "6E", "USDJPY_M1_dukas": "6J", "USTBONDTRUSD": "ZB",
-                    "EURUSD": "6E", "USDJPY": "6J"}
+                    "EURUSD": "6E", "USDJPY": "6J", "GBPUSD": "6B", "GBPUSD_M1_dukas": "6B"}
 ESTIMADOS = {"CL", "6J", "ZB", "ZN"}        # spread estimado en costos_canonicos.json (declarado en el pre-registro, K34)
 # Columnas posibles del CSV de `get_strategy_trades` (la sesión local verifica con el primer export y ajusta acá si hace falta).
 COLS = {"abre": ["Open time", "OpenTime", "open_time", "entry_time", "Open Time"], "cierra": ["Close time", "CloseTime", "close_time", "exit_time", "Close Time"],
@@ -102,11 +102,15 @@ def ingerir(carpeta: str) -> pd.DataFrame:
         lado = np.where(d[cl].astype(str).str.lower().str.startswith(("b", "l", "1")), 1, -1)
         inst = p.loc[base, "instrumento"]
         fut = SIMBOLO_A_FUTURO.get(inst, inst)
-        if fut in ESTIMADOS:                       # K34: spread estimado, declarado en el pre-registro
-            with costos.estimados_permitidos("FABRICA_SQX: spread estimado declarado en PREREGISTRO.md"):
+        try:
+            if fut in ESTIMADOS:                   # K34: spread estimado, declarado en el pre-registro
+                with costos.estimados_permitidos("FABRICA_SQX: spread estimado declarado en PREREGISTRO.md"):
+                    fr = costos.friccion_rt_puntos(fut)
+            else:
                 fr = costos.friccion_rt_puntos(fut)
-        else:
-            fr = costos.friccion_rt_puntos(fut)
+        except costos.CostoNoMedido as e:          # sin costo canónico (p. ej. NG): no entra hasta que Nico apruebe el costo
+            print("sin costo canónico, se omite:", nombre, e)
+            continue
         bruto = lado * (pd.to_numeric(d[cpc]) - pd.to_numeric(d[cpa]))
         salida = pd.to_datetime(d[cc])
         filas.append(pd.DataFrame({"estrategia": base, "nulo": nulo, "familia": p.loc[base, "familia"], "instrumento": inst,
@@ -171,7 +175,8 @@ def _sh(x: pd.Series) -> dict:
 def seleccionar() -> dict:
     o = pd.read_csv(OPS, parse_dates=["salida"])
     res = {}
-    for nombre, filtro in (("nuevas", (~o.nulo) & (o.estado != "ancla")), ("con_anclas", ~o.nulo), ("placebo", o.nulo)):
+    # primaria: sólo estrategias nuevas (nunca medidas); «todas»: también variantes de lo medido, refutadas y anclas (descriptiva)
+    for nombre, filtro in (("nuevas", (~o.nulo) & (o.estado == "nueva")), ("todas", ~o.nulo), ("placebo", o.nulo & (o.estado == "nueva"))):
         x = o[filtro]
         if x.empty:
             continue
@@ -192,10 +197,10 @@ def rep() -> dict:
     S = json.loads(f.read_text(encoding="utf-8"))
     o = pd.read_csv(OPS, parse_dates=["salida"])
     res = {}
-    for nombre in ("nuevas", "con_anclas", "placebo"):
+    for nombre in ("nuevas", "todas", "placebo"):
         if nombre not in S:
             continue
-        x = o[(o.nulo == (nombre == "placebo"))]
+        x = o[(o.nulo == (nombre == "placebo")) & ((o.estado == "nueva") if nombre != "todas" else True)]
         sd = _mensual(x, "DESC").fillna(0.0).std(ddof=1)
         R = _mensual(x, "REP").fillna(0.0)
         res[nombre] = _sh(_canasta(R, S[nombre]["seleccion"], sd))

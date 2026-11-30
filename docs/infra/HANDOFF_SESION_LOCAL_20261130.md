@@ -30,8 +30,19 @@ posteriores los hace la nube.
 - Ningún secreto en el repo ni en el chat (túnel ngrok incluido). Operar con dinero real es sólo de Nico.
 
 ## 2. Tarea A — generar las familias SQX de la fábrica (la principal)
-**Qué:** las filas con `motor = SQX` de `docs/research/fabrica_sqx_20261130/PLAN_CORRIDAS.csv`: 94 estrategias (90 nuevas + 4 de la
-familia F16, relacionada con un ancla). Familias F01–F05 y F14–F19 de `config/fabrica_sqx/ideas.json`.
+**Qué:** las filas con `motor = SQX` de `docs/research/fabrica_sqx_20261130/PLAN_CORRIDAS.csv` (catálogo v2, ver `ADENDA_V2.md`):
+**322 estrategias**:
+- 208 nuevas;
+- 62 variantes de algo ya medido;
+- 52 ya refutadas (se generan igual, como pidió Nico; no cuentan para la prueba principal).
+
+Familias:
+- F01–F05 y F14–F19: catálogo EdgeLab;
+- D01–D23: estrategias del documento «TODAS LAS ESTRATEGIAS DEL CHAT»;
+- G01–G04, G06, G07, G09 y G15: ampliación.
+
+Cada familia en `config/fabrica_sqx/ideas.json` trae `entrada`, `salida`, `grilla` (las opciones a probar donde la regla del creador es
+ambigua) y `fijos` (los valores base que no se varían).
 
 **Cómo, por cada fila:**
 1. **Programar la regla en SQX** (AlgoWizard o plantilla fija del Builder con bloques fijos).
@@ -72,7 +83,16 @@ familia F16, relacionada con un ancla). Familias F01–F05 y F14–F19 de `confi
    - Committear el cambio y `OPS.csv.gz`.
 7. **Commit y push** por tandas: por ejemplo, una familia por commit.
 
-**Prioridad si no da el tiempo:** F01, F02, F05, F19 (índices); después F14–F18 (materias primas y monedas); después F03 y F04.
+**Prioridad si no da el tiempo:**
+1. Las **nuevas** de índices: F01, F02, F05, F19, D01–D02 (variantes), D08, D09, D11, D13–D17, G01–G04.
+2. Oro, monedas y materias primas: D03–D05, F14–F18, G06, G07, G09, G15.
+3. Al final, las `medida_refutada` (D07, D12, D19, D21–D23).
+
+**Grillas:** cada celda es una estrategia aparte con su propio nombre (`F01__NQ__k0.5`). Si SQX corre la grilla como optimización, hay que
+exportar las operaciones de **cada** combinación, no sólo de la mejor.
+
+**Sin costo canónico:** G15 (gas natural, NG). Se genera igual; EdgeLab no la usa hasta que Nico apruebe su costo. Si es posible, anotar en
+el manifiesto el spread típico de NG en Dukascopy, como dato para esa decisión.
 
 **Si SQX no puede expresar una regla tal cual** (por ejemplo, el día gotobi de F15 o la hora del dato EIA de F14): no inventar una
 aproximación. Anotarla en el manifiesto como «no expresable en SQX» y la nube la corre en EdgeLab.
