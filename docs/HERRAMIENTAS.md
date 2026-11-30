@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-820 scripts.
+824 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -343,6 +343,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
 | `tools/fixture_p0.py` | fixture_p0.py — Fase A del puente NT8 → EdgeLab: selección de fixture + gate P0. |
 | `tools/flujos_inst_20y_20261128.py` | FLUJOS-INST-20Y: Rebalanceo Pension 60/40, Ciclo OpEx/VIX-Expiry, Oro Overnight vs BH y eVRP CBOE Neutral (2006 -> 2026-09). |
+| `tools/forward_mensual.py` | Forward automático: foto mensual congelada de lo que se opera y estado de frescura de cada serie de forward. |
 | `tools/franklin_seguimiento.py` | FRANKLIN en datos no vistos: apertura del holdout y forward (docs/research/reels_20261116/ACTA_HOLDOUT_FRANKLIN.md, cartera PREREGISTRO_TANDA5). |
 | `tools/frentes_ortogonales_20261127.py` | FRENTES-ORTOGONALES-20261127 (Pre-registrado): |
 | `tools/friccion_rq.py` | FRICCION-RQ: curva bruto–stop y palancas de fricción de RQ2, RQ5 y RQ6 en DESC (pre-registro docs/research/friccion_rq_20261119/PREREGISTRO.md). |
@@ -422,6 +423,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ipc_nivel_run.py` | IPC-NIVEL-MES — descubrimiento (OK de Nico 28/09). Manifiesto: docs/research/MANIFIESTO_IPC_NIVEL_MES_20260928.md |
 | `tools/ipc_robust.py` | IPC-ROB: prueba de robustez del positivo de la etapa A 25t. Manifiesto: docs/research/MANIFIESTO_IPC_ROBUSTEZ_20260928.md. |
 | `tools/ivc_largo.py` | IVC-L: información de horizonte largo con historia de años sobre proxies ETF (manifiesto |
+| `tools/k66_remedicion_etf_20261130.py` | K66: remedición en exceso de caja de las familias en ETF (Macro RP = RP4, MVC1), sin cambiar reglas. |
 | `tools/kaggle_areas/areas_main.py` | (sin docstring) |
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
@@ -590,6 +592,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mnq_escalonadas_grid.py` | MNQ-ESCALONADAS-ESCALAS — docs/research/MANIFIESTO_MNQ_ESCALONADAS_ESCALAS_20260930.md (+ enmienda 1). |
 | `tools/mnq_l2_prepare.py` | One-command LOCAL export. Target-free only; no return/fill/SL/TP engine. |
 | `tools/mnq_l2_prepare_v2.py` | V2 DIAGNOSTIC CANDIDATE: observed publication boundary + peak-time snapshots. |
+| `tools/motor_v3_20261130.py` | MOTOR_V3 (EF2, sólo DESC+REP): exceso de caja nativo, topes por activo y arquetipo y tres criterios de selección. |
 | `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
 | `tools/nominacion_forzada.py` | Nominación forzada al holdout (relanzamiento_causal_20261102/PREREGISTRO_NOMINACION_FORZADA.md, decisión de Nico): por familia del |
 | `tools/noticias_calendario.py` | Construye `config/noticias/calendario_usd_tier1.csv` desde las transcripciones de `config/noticias/crudo/`. |
@@ -766,6 +769,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/tbzx_r3_macro.py` | TBZX-R3 iteración 4: escenarios macro contra la fricción (manifiesto §10, fijado antes de medir). |
 | `tools/tbzx_reingreso_kaggle.py` | TBZX-R3: se crea la zona -> se aleja D -> vuelve -> se introduce p -> retrocede r -> entrada; TP y SL en {3, 6, 10, 20}. |
 | `tools/tendencia_no_equity.py` | TENDENCIA-NO-EQUITY (2026-11-27): momentum de serie de tiempo mensual (Moskowitz, Ooi y Pedersen 2012) en 14 ETFs de tasas, metales, |
+| `tools/tesoros_fin_de_mes_20261130.py` | TESOROS_FIN_DE_MES: la regla FXF3 (tools/fx_macro_fix_20261127.py) congelada, en la pre-muestra no usada 2002-07-30 → 2004-12-31. |
 | `tools/test_corredores_vacio.py` | tools/test_corredores_vacio.py |
 | `tools/test_cortes_sesion_gc0226.py` | Prueba: el kernel Python, corta las sesiones igual que el .cs? |
 | `tools/test_js_match.py` | (sin docstring) |

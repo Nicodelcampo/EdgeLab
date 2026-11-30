@@ -1,0 +1,102 @@
+"""Forward automático: foto mensual congelada de lo que se opera y estado de frescura de cada serie de forward.
+
+`foto` escribe docs/forward/FOTO_<AAAAMM>.json: cartera vigente del motor (V3-T, `motor_v3_20261130`), nivel/tamaño de cada edge
+(`docs/cartera/EDGES_PROBABLES.md` vía `tools/edges_probables.py`), reglas congeladas nuevas (Tesoros fin de mes), commit del código y
+sha256 del libro de evidencia; y agrega una línea a docs/forward/REGISTRO_FORWARD.jsonl (append-only). Una foto no se reescribe: el
+forward se mide siempre contra lo que se congeló ese mes.
+`estado` lista la última fecha de cada salida de forward conocida y marca las que tienen más de `--dias` (7) de atraso.
+
+Uso: python tools/forward_mensual.py foto [--mes AAAAMM] | estado [--dias 7]
+Flujo completo: docs/forward/FLUJO_SEMANAL.md
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+DIR = ROOT / "docs/forward"
+REGISTRO = DIR / "REGISTRO_FORWARD.jsonl"
+LIBRO = ROOT / "docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json"
+MOTOR = ROOT / "docs/research/motor_v3_20261130/RESULTADO.json"
+SALIDAS = {
+    "regimen_forward (T, R, Z-banda, SOM, Franklin, canasta T+R)": ("docs/research/regimen_forward_20261119", r"FORWARD_(\d{8})\.json"),
+    "cartera v2/v3 (embudo, sólo vigilancia)": ("docs/research/cartera_20261116", r"FORWARD(?:_V3)?\.json"),
+    "fotos mensuales": ("docs/forward", r"FOTO_(\d{6})\.json"),
+}
+TESOROS = dict(id="TESOROS_FIN_MES_LARGO", regla="comprar TLT/IEF (o ZN/ZF) al cierre del antepenúltimo día hábil del mes, vender al cierre "
+               "del último", origen="docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md")
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _commit() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        return ""
+
+
+def foto(mes: str | None = None) -> dict:
+    import edges_probables as E
+    mes = mes or dt.date.today().strftime("%Y%m")
+    destino = DIR / f"FOTO_{mes}.json"
+    if destino.exists():
+        raise SystemExit(f"{destino.name} ya existe: una foto no se reescribe")
+    cfg = json.loads(E.CONFIG.read_text(encoding="utf-8"))
+    libro = json.loads(LIBRO.read_text(encoding="utf-8"))
+    edges = [dict(id=x["id"], nivel=x["nivel"], p_pos=round(x["p_pos"], 3), factor=round(x["factor"], 3), ejecucion=x["ejecucion"])
+             for x in E.clasificar(libro, cfg) if x["nivel"] != "PISTA"]
+    motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3T_2026"]
+    f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
+             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS])
+    DIR.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
+    with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(dict(mes=mes, archivo=destino.name, sha=_sha(destino), commit=f["commit"]), ensure_ascii=False) + "\n")
+    print(f"foto {destino.relative_to(ROOT)}: {len(edges)} edges, motor {len(motor)} estrategias")
+    return f
+
+
+def estado(dias: int = 7, hoy: dt.date | None = None) -> list[dict]:
+    hoy = hoy or dt.date.today()
+    filas = []
+    for nombre, (carpeta, rx) in SALIDAS.items():
+        fechas = []
+        for p in (ROOT / carpeta).glob("*.json"):
+            m = re.fullmatch(rx, p.name)
+            if m and m.groups():
+                g = m.group(1)
+                fechas.append(dt.datetime.strptime(g + ("01" if len(g) == 6 else ""), "%Y%m%d").date())
+            elif m:
+                fechas.append(dt.date.fromtimestamp(p.stat().st_mtime))
+        ultima = max(fechas) if fechas else None
+        atraso = (hoy - ultima).days if ultima else None
+        filas.append(dict(serie=nombre, ultima=str(ultima) if ultima else "—", atraso_dias=atraso,
+                          alerta=(atraso is None or atraso > dias)))
+    for x in filas:
+        print(f"{'ATRASADA' if x['alerta'] else 'ok':8s} {x['serie']}: última {x['ultima']} ({x['atraso_dias']} días)")
+    return filas
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("foto"); a.add_argument("--mes")
+    b = sub.add_parser("estado"); b.add_argument("--dias", type=int, default=7)
+    x = ap.parse_args()
+    foto(x.mes) if x.cmd == "foto" else estado(x.dias)
+
+
+if __name__ == "__main__":
+    main()
