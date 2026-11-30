@@ -1,0 +1,77 @@
+"""ADENDA_V3 de la fábrica SQX: viabilidad (V1 frecuencia, V2 movimiento/fricción), diversificación (V3), placebo (V4) y anulación de `rep`."""
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _mod():
+    spec = importlib.util.spec_from_file_location("fabrica_sqx", ROOT / "tools" / "fabrica_sqx.py")
+    m = importlib.util.module_from_spec(spec); sys.modules["fabrica_sqx"] = m; spec.loader.exec_module(m)
+    return m
+
+
+F = _mod()
+
+
+def _ops(nombre, dias, bruto, fric=1.0, familia="X01", inst="NQ", arq="NOCHE", nulo=False, semilla=0):
+    dias = pd.DatetimeIndex(dias)
+    return pd.DataFrame(dict(estrategia=nombre, nulo=nulo, semilla=semilla, familia=familia, instrumento=inst, arquetipo=arq, estado="nueva",
+                             salida=dias, dia=dias, bruto=bruto, neto=np.asarray(bruto, float) - fric,
+                             bloque=[F.a5_bloque(int(d.strftime("%Y%m%d"))) for d in dias]))
+
+
+def test_v1_frecuencia_y_v2_movimiento_friccion():
+    todos = pd.bdate_range("2012-02-01", "2026-09-29")
+    rng = np.random.default_rng(0)
+    frecuente = _ops("A", todos[::5], rng.normal(0, 10, len(todos[::5])))           # ~1 por semana: alcanza en REP y HOLDOUT
+    rara = _ops("B", todos[::120], rng.normal(0, 10, len(todos[::120])))             # ~2 por año: no alcanza
+    chica = _ops("C", todos[::5], rng.normal(0, 1, len(todos[::5])), fric=1.0)      # |bruto| ≈ 0,8 × fricción
+    v = F.viabilidad(pd.concat([frecuente, rara, chica]))
+    assert v.loc["A", "viable"]
+    assert not v.loc["B", "V1_frecuencia"] and v.loc["B", "ops_rep_esp"] < 30
+    assert v.loc["C", "V1_frecuencia"] and not v.loc["C", "V2_mov_friccion"]
+
+
+def test_v1_cuenta_desde_que_hay_datos():
+    dias = pd.bdate_range("2019-03-20", "2026-09-29")[::3]
+    v = F.viabilidad(_ops("R", dias, np.full(len(dias), 5.0)))
+    # tasa ≈ 1/3 de los días desde 2019: las esperadas de REP salen de los días REP desde 2019, no desde 2012
+    assert v.loc["R", "ops_rep_esp"] == pytest.approx(len(F.sesiones("REP", "2019-03-20")) * v.loc["R", "ops_desc"] /
+                                                      len(F.sesiones("DESC", "2019-03-20")), abs=0.1)
+
+
+def test_v3_salta_la_correlacionada_y_potencia_es_compuerta(monkeypatch):
+    monkeypatch.setattr(F, "potencia_lectura", lambda c: dict(potencia=0.1, n_dias=1609, alfa=0.01))
+    todos = pd.bdate_range("2012-02-01", "2026-09-29"); rng = np.random.default_rng(1)
+    base = rng.normal(1, 10, len(todos))
+    a = _ops("A", todos, base + 5, familia="X01", inst="NQ")
+    b = _ops("B", todos, base + 5 + rng.normal(0, 1, len(todos)), familia="X02", inst="ES")     # gemela de A
+    c = _ops("C", todos, rng.normal(1, 10, len(todos)) + 5, familia="X03", inst="YM")            # independiente
+    o = pd.concat([a, b, c]); v = F.viabilidad(o)
+    r = F.elegir_v3(o, v)
+    assert ("A" in r["seleccion"]) != ("B" in r["seleccion"])        # nunca las dos gemelas
+    assert "C" in r["seleccion"]
+    assert any("correlación" in m for m in r["saltadas"].values())
+    assert r["estado"] == "SIN_POTENCIA_PREVIA"                        # sin potencia no se lee
+
+
+def test_placebo_con_pocas_semillas_bloquea(monkeypatch):
+    monkeypatch.setattr(F, "potencia_lectura", lambda c: dict(potencia=0.9))
+    todos = pd.bdate_range("2012-02-01", "2026-09-29"); rng = np.random.default_rng(2)
+    nulos = pd.concat([_ops(f"N{s}", todos[::2], rng.normal(0, 10, len(todos[::2])) + 5, nulo=True, semilla=s) for s in (1, 2, 3)])
+    r = F.compuerta_placebo(nulos, None, t_real=2.0)
+    assert r["estado"] == "PLACEBO_INCOMPLETO" and r["semillas"] == 3
+
+
+def test_rep_anulado():
+    import subprocess
+    out = subprocess.run([sys.executable, str(ROOT / "tools" / "fabrica_sqx.py"), "rep"], capture_output=True, text=True, cwd=ROOT)
+    assert out.returncode != 0 and "ADENDA_V3" in (out.stderr + out.stdout)
