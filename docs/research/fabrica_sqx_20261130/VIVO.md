@@ -1,6 +1,6 @@
 # Fábrica SQX — resultados en vivo (sólo DESC)
 
-Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-01 06:29. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
+Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-01 09:30. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
 
 - `pctl_vs_placebo`: fracción de semillas placebo de la MISMA estrategia con t menor que el real (0,5 = como el azar).
 - Mirar esto no elige nada: la selección es mecánica y está pre-registrada; ningún umbral se cambia por lo que muestre.
@@ -9,16 +9,16 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 
 | familia | estrategias | viables | t_mediano | frac_t_pos | semillas | pctl_mediano |
 |---|---|---|---|---|---|---|
-| F01 | 12 | 9 | 0.62 | 0.83 | 1 | 0.6 |
-| F02 | 12 | 8 | 0.54 | 0.83 | 1 | 0.5 |
+| F01 | 12 | 9 | 0.62 | 0.83 | 1 | 0.58 |
+| F02 | 12 | 8 | 0.54 | 0.83 | 1 | 0.55 |
 | F03 | 8 | 8 | -0.51 | 0 | 10 | 0.5 |
-| F05 | 12 | 4 | 0.36 | 0.83 | 1 | 0.5 |
+| F05 | 12 | 4 | 0.36 | 0.83 | 1 | 0.53 |
 | F17 | 4 | 4 | -1.99 | 0.25 | 10 | 0.3 |
 | F18 | 4 | 4 | -1.87 | 0 | 10 | 0.55 |
 | F19 | 8 | 4 | -0.54 | 0.5 | 10 | 0.6 |
-| G01 | 8 | 0 | 1.03 | 1 | 1 | 1 |
-| G06 | 4 | 4 | -2.42 | 0 | 2 | 0.35 |
-| G07 | 4 | 3 | -0.41 | 0.5 | 0 | 0.6 |
+| G01 | 8 | 0 | 1.03 | 1 | 1 | 0.95 |
+| G06 | 4 | 4 | -2.42 | 0 | 10 | 0.3 |
+| G07 | 4 | 3 | -0.41 | 0.5 | 10 | 0.55 |
 
 ## Por estrategia
 
@@ -33,9 +33,9 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F01__RTY__k0.0 | F01 | RTY | nueva | 522 | 0.549 | 0.693 | 1 | 0.697 | 0 | True | True | True |
 | F01__RTY__k0.5 | F01 | RTY | nueva | 175 | 1.16 | 0.763 | 1 | 0.004 | 1 | True | True | True |
 | F01__RTY__k1.0 | F01 | RTY | nueva | 35 | 1.68 | 0.375 | 1 | 0.531 | 0 | False | False | True |
-| F01__YM__k0.0 | F01 | YM | nueva | 867 | -0.175 | -0.027 | 2 | -0.011 | 0.5 | True | True | True |
-| F01__YM__k0.5 | F01 | YM | nueva | 289 | 7.25 | 0.54 | 2 | -0.475 | 1 | True | True | True |
-| F01__YM__k1.0 | F01 | YM | nueva | 80 | 42.9 | 1.37 | 2 | 0.302 | 1 | False | False | True |
+| F01__YM__k0.0 | F01 | YM | nueva | 867 | -0.175 | -0.027 | 9 | 0.239 | 0.222 | True | True | True |
+| F01__YM__k0.5 | F01 | YM | nueva | 289 | 7.25 | 0.54 | 9 | -0.016 | 0.556 | True | True | True |
+| F01__YM__k1.0 | F01 | YM | nueva | 80 | 42.9 | 1.37 | 9 | 0.195 | 0.889 | False | False | True |
 | F02__ES__k0.0 | F02 | ES | nueva | 658 | 0.64 | 0.599 | 10 | 0.544 | 0.5 | True | True | True |
 | F02__ES__k0.5 | F02 | ES | nueva | 233 | 1.07 | 0.472 | 10 | -0.013 | 0.6 | True | True | True |
 | F02__ES__k1.0 | F02 | ES | nueva | 72 | -1.43 | -0.365 | 10 | -0.321 | 0.2 | False | False | True |
@@ -45,9 +45,9 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F02__RTY__k0.0 | F02 | RTY | nueva | 513 | 0.744 | 0.946 | 1 | 1.04 | 0 | True | True | True |
 | F02__RTY__k0.5 | F02 | RTY | nueva | 175 | 0.335 | 0.212 | 1 | -0.487 | 1 | True | True | True |
 | F02__RTY__k1.0 | F02 | RTY | nueva | 32 | 0.095 | 0.02 | 1 | 0.076 | 0 | False | False | True |
-| F02__YM__k0.0 | F02 | YM | nueva | 630 | -1.2 | -0.141 | 2 | 0.014 | 0.5 | True | True | True |
-| F02__YM__k0.5 | F02 | YM | nueva | 224 | 1.37 | 0.079 | 2 | -0.042 | 0.5 | True | True | True |
-| F02__YM__k1.0 | F02 | YM | nueva | 54 | 29.5 | 0.672 | 2 | 0.667 | 0.5 | False | False | True |
+| F02__YM__k0.0 | F02 | YM | nueva | 630 | -1.2 | -0.141 | 9 | 0.256 | 0.333 | True | True | True |
+| F02__YM__k0.5 | F02 | YM | nueva | 224 | 1.37 | 0.079 | 9 | 0.077 | 0.444 | True | True | True |
+| F02__YM__k1.0 | F02 | YM | nueva | 54 | 29.5 | 0.672 | 9 | 0.298 | 0.778 | False | False | True |
 | F03__ES__sentidocont_u0.2 | F03 | ES | nueva | 503 | -2.02 | -2.26 | 10 | -0.995 | 0.1 | True | True | True |
 | F03__ES__sentidocont_u0.4 | F03 | ES | nueva | 126 | -2.83 | -1.25 | 10 | -0.453 | 0.2 | True | True | True |
 | F03__ES__sentidorev_u0.2 | F03 | ES | nueva | 503 | -0.039 | -0.042 | 10 | -0.284 | 0.5 | True | True | True |
@@ -65,9 +65,9 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F05__RTY__k0.0 | F05 | RTY | nueva | 103 | -0.741 | -0.196 | 1 | 1.27 | 0 | True | True | True |
 | F05__RTY__k1.0 | F05 | RTY | nueva | 39 | 2.11 | 0.286 | 1 | 0.853 | 0 | False | False | True |
 | F05__RTY__k2.0 | F05 | RTY | nueva | 16 | 0.069 | 0.005 | 1 | 0.075 | 0 | False | False | True |
-| F05__YM__k0.0 | F05 | YM | nueva | 163 | 6.32 | 0.211 | 2 | -0.388 | 1 | True | True | True |
-| F05__YM__k1.0 | F05 | YM | nueva | 77 | 29.1 | 0.528 | 2 | -0.33 | 1 | False | False | True |
-| F05__YM__k2.0 | F05 | YM | nueva | 31 | 0.602 | 0.005 | 2 | -0.236 | 0.5 | False | False | True |
+| F05__YM__k0.0 | F05 | YM | nueva | 163 | 6.32 | 0.211 | 9 | 0.493 | 0.556 | True | True | True |
+| F05__YM__k1.0 | F05 | YM | nueva | 77 | 29.1 | 0.528 | 9 | 0.01 | 0.778 | False | False | True |
+| F05__YM__k2.0 | F05 | YM | nueva | 31 | 0.602 | 0.005 | 9 | -0.398 | 0.556 | False | False | True |
 | F17__GC__sentidocont_u0.2 | F17 | GC | nueva | 914 | -0.341 | -0.912 | 10 | -1.47 | 0.4 | True | True | True |
 | F17__GC__sentidocont_u0.4 | F17 | GC | nueva | 308 | 0.658 | 0.825 | 10 | -0.877 | 0.8 | True | True | True |
 | F17__GC__sentidorev_u0.2 | F17 | GC | nueva | 914 | -1.03 | -3.06 | 10 | -2.6 | 0.2 | True | True | True |
@@ -90,13 +90,13 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | G01__NQ__k1.5 | G01 | NQ | nueva | 13 | 43.1 | 1.24 | 10 | 0.228 | 0.8 | False | False | True |
 | G01__RTY__k1.0 | G01 | RTY | nueva | 33 | 2.11 | 0.431 | 1 | 0.209 | 1 | False | False | True |
 | G01__RTY__k1.5 | G01 | RTY | nueva | 9 | 9.43 | 1.23 | 1 | -0.044 | 1 | False | False | True |
-| G01__YM__k1.0 | G01 | YM | nueva | 51 | 38.5 | 1.38 | 2 | -0.962 | 1 | False | False | True |
-| G01__YM__k1.5 | G01 | YM | nueva | 13 | 65.9 | 1.11 | 2 | -1.14 | 1 | False | False | True |
+| G01__YM__k1.0 | G01 | YM | nueva | 51 | 38.5 | 1.38 | 9 | -0.467 | 0.889 | False | False | True |
+| G01__YM__k1.5 | G01 | YM | nueva | 13 | 65.9 | 1.11 | 9 | -0.524 | 0.778 | False | False | True |
 | G06__EURUSD__u0.15 | G06 | EURUSD | nueva | 839 | -0 | -3.09 | 10 | -2.62 | 0.1 | True | True | True |
 | G06__EURUSD__u0.3 | G06 | EURUSD | nueva | 281 | -0 | -1.58 | 10 | -0.694 | 0.2 | True | True | True |
-| G06__GBPUSD__u0.15 | G06 | GBPUSD | nueva | 871 | -0 | -4.26 | 2 | -5.36 | 0.5 | True | True | True |
-| G06__GBPUSD__u0.3 | G06 | GBPUSD | nueva | 261 | -0 | -1.74 | 2 | -2.91 | 1 | True | True | True |
+| G06__GBPUSD__u0.15 | G06 | GBPUSD | nueva | 871 | -0 | -4.26 | 10 | -4.33 | 0.4 | True | True | True |
+| G06__GBPUSD__u0.3 | G06 | GBPUSD | nueva | 261 | -0 | -1.74 | 10 | -2.21 | 0.7 | True | True | True |
 | G07__EURUSD__k0.25 | G07 | EURUSD | nueva | 716 | -0 | -0.927 | 10 | -1.86 | 0.8 | True | True | True |
 | G07__EURUSD__k0.5 | G07 | EURUSD | nueva | 102 | -0 | -1.29 | 10 | -0.859 | 0.4 | False | False | True |
-| G07__USDJPY__k0.25 | G07 | USDJPY | nueva | 1359 | 0.003 | 0.453 | 0 |  |  | True | True | True |
-| G07__USDJPY__k0.5 | G07 | USDJPY | nueva | 408 | 0.002 | 0.109 | 0 |  |  | True | True | True |
+| G07__USDJPY__k0.25 | G07 | USDJPY | nueva | 1359 | 0.003 | 0.453 | 10 | 0.564 | 0.5 | True | True | True |
+| G07__USDJPY__k0.5 | G07 | USDJPY | nueva | 408 | 0.002 | 0.109 | 10 | 0.137 | 0.6 | True | True | True |
