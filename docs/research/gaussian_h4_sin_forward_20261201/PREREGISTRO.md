@@ -99,7 +99,19 @@ Diagnóstico de mecanismo: no aplica grilla.
 - **Control de exposición (C2):** las mismas entradas (misma M1 `k`), siempre en compra, con la misma distancia de stop y objetivo y el
   mismo fin.
 
-## 3. Pruebas y decisión
+## 2b. Enmienda v3 (2026-12-01, antes de leer cualquier desenlace)
+- **Defecto encontrado:** el chequeo de integridad (conteos y fricción, sin mirar R) dio fricción ≈ 0 en EURUSD, GBPUSD y cobre.
+- **Causa raíz:** `emitir_espaciadas` (`_indicadores_ext.py`) pone un piso de **0,5 puntos** al stop y al objetivo.
+  - En índices y oro (precios de cientos a miles, ATR H4 de varios puntos) nunca actúa.
+  - En EURUSD (precio ≈ 1,2) el stop queda en 0,5 = 4.000 pips: el riesgo es constante 0,5 y la operación sólo sale por tiempo.
+  - Medir eso no es medir la regla.
+- **Corrección:** las `senales()` se calculan sobre los precios multiplicados por `f = max(1, 10000 / mediana del cierre)`. Stop, objetivo y
+  riesgo se dividen después por `f`, y la ejecución corre sobre los precios reales.
+  - El filtro gaussiano, el ATR, el TR y las bandas escalan linealmente; RSI y MFI son invariantes. La regla es la misma.
+  - Lo único que cambia es que el piso de 0,5 queda en 0,005 % del precio, como en los 4 instrumentos donde se eligió.
+  - `senales()` no se toca (K41).
+- **Se descartan las operaciones** generadas antes de la enmienda: nadie leyó su R.
+
 - **4 pruebas, unilaterales, BH q 0,10 sobre las 4.**
   - **C1-V136 y C1-V137 (transferencia):** R **neto** por operación, agrupado en los 8 mercados.
   - **C2-V136 y C2-V137 (placebo de exposición):** diferencia regla − control en R bruto, mismos datos.
