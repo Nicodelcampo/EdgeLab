@@ -37,10 +37,27 @@ def fisher(ps) -> float:
 
 
 def friccion_filas(mod, T: pd.DataFrame) -> np.ndarray:
-    """Fricción en puntos de cada fila: una consulta por fuente, no por fila (2026-11-11: era el cuello de botella)."""
-    if "fuente" not in T: return np.full(len(T), np.nan)
-    por = {f: friccion_rt_puntos(TB.fuente_costo(mod, f)) for f in pd.unique(T.fuente)}
-    return T.fuente.map(por).to_numpy(float)
+    """Fricción en puntos de cada fila: una consulta por fuente, no por fila (2026-11-11: era el cuello de botella).
+    Si el módulo declara ACEPTA_SPREAD_ESTIMADO (K33 con pre-registro), habilita spreads estimados para fuentes como CL/6J;
+    si CME 6J se evalúa sobre spot JPY/USD (ref > 1.0), escala por ref^2 como en generador_viable.py."""
+    if "fuente" not in T:
+        return np.full(len(T), np.nan)
+    from contextlib import nullcontext
+    from edgelab import costos as C
+
+    motivo = getattr(mod, "ACEPTA_SPREAD_ESTIMADO", None)
+    ctx_mgr = C.estimados_permitidos(str(motivo)) if motivo else nullcontext()
+    with ctx_mgr:
+        fuentes = list(pd.unique(T.fuente))
+        insts = {f: TB.fuente_costo(mod, f) for f in fuentes}
+        base = {f: friccion_rt_puntos(insts[f]) for f in fuentes}
+    out = T.fuente.map(base).to_numpy(float)
+    if "ref" in T:
+        ref = T["ref"].to_numpy(float)
+        es_6j_spot = T.fuente.map(lambda f: insts.get(f) in ("6J", "MJY")).to_numpy(bool) & (ref > 1.0)
+        if es_6j_spot.any():
+            out = np.where(es_6j_spot, out * (ref ** 2), out)
+    return out
 
 
 def neto(mod, T: pd.DataFrame, ej: str, fr=None):
