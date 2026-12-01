@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1747 |
+| `docs/research` | 1750 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
@@ -41,7 +41,8 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
-| AUDITORIA | 18 | `AUDITORIA_SESION_20261130_20261201.md` | 2026-11-30 | VIGENTE — índice para auditar la sesión con otro agente (pedido de Nico, 2026-12 |
+| DISENO | 4 | `DISENO_MOTOR_Y_GENERADOR_UNIFICADO_20261201.md` | 2026-12-01 | PROPUESTA DE ARQUITECTURA Y OPERACIÓN (auditoría Antigravity, basada en leyes em |
+| AUDITORIA | 19 | `AUDITORIA_ANTIGRAVITY_SESION_20261201.md` | 2026-12-01 | VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE |
 | DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
 | PLAN | 14 | `PLAN_ESPIRAL_20261127.md` | 2026-11-27 | PLAN — propuesta para que Nico elija. No se corrió nada nuevo; cada punto necesi |
 | HANDOFF | 23 | `HANDOFF_ANTIGRAVITY_2026-11-27.md` | 2026-11-27 | VIGENTE — índice del trabajo de Antigravity del 2026-11-27; la revisión de Claud |
@@ -100,7 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | VTD | 8 | `VTD_VOL1_RESULTADOS_20261006.md` | 2026-10-06 | - |
 | REGIMEN | 2 | `REGIMEN_ETAPA0_RESULTADOS_20261006.md` | 2026-10-06 | - |
 | PENDIENTE | 1 | `PENDIENTE_AVCL_SIM_NQ5T_20261006.md` | 2026-10-06 | OBSERVACIÓN VISUAL, no evidencia. Registrada para no perderla; requiere prueba f |
-| IDEA | 11 | `IDEA_LUXIMB_TENDENCIA_DESANDADA_20261006.md` | 2026-10-06 | PENDIENTE, no ejecutada. Pertenece a la familia LUX-IMB (H-COND-1_LUX-IMB_PROTOC |
 
 ## Superados (9)
 

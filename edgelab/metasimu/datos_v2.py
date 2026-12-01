@@ -65,6 +65,7 @@ ETF_FRIC_RT_BPS_V2 = {
 }
 
 ESTIMADOS_K33 = {"6J", "EMD", "CL", "NKD"}
+INVERSE_QUOTED_CME = {"6J"}
 
 
 @dataclass
@@ -85,6 +86,9 @@ def _friccion_pct_series(inst: str | None, fallback_pct: float, close_ser: pd.Se
             pts = float(costos.friccion_rt_puntos(inst, "base"))
     else:
         pts = float(costos.friccion_rt_puntos(inst, "base"))
+    # CME 6J cotiza en USD/JPY, recíproco de Dukascopy USDJPY (JPY/USD): pts_usd * px_jpy
+    if inst in INVERSE_QUOTED_CME and float(close_ser.median()) > 1.0:
+        return (pts * close_ser.clip(lower=1e-6)).astype(np.float64)
     return (pts / close_ser.clip(lower=1e-6)).astype(np.float64)
 
 

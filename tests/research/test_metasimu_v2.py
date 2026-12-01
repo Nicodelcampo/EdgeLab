@@ -145,3 +145,20 @@ def test_v2_universo_cacheado_sin_holdout_ni_terminal():
     for k in keys:
         arr = z[k]
         assert np.all(np.isnan(arr[bad, :])), f"Fuga A5 en {k}"
+
+
+def test_6j_usdjpy_friccion_reciproca():
+    """CME 6J cotiza en USD/JPY (~0.0085), recíproco de Dukascopy USDJPY (~115): la fricción porcentual es pts*px (~2 bps), no pts/px."""
+    from edgelab.metasimu.datos import _friccion_cme_pct
+    from edgelab.metasimu.datos_v2 import _friccion_pct_series
+
+    px_usdjpy = pd.Series([110.0, 115.0, 120.0], dtype=float)
+    f1 = _friccion_cme_pct("6J", px_usdjpy)
+    f2 = _friccion_pct_series("6J", 0.0, px_usdjpy)
+    assert np.allclose(f1.to_numpy(), f2.to_numpy())
+    assert 0.00018 < float(f2.median()) < 0.00035, f"Fricción USDJPY fuera de rango esperado (~2.2 bps): {f2.median()}"
+
+    # Cotización directa CME 6J (~0.0085 USD/JPY) conserva pts / px
+    px_directo = pd.Series([0.0083, 0.0085, 0.0087], dtype=float)
+    f_dir = _friccion_pct_series("6J", 0.0, px_directo)
+    assert 0.00018 < float(f_dir.median()) < 0.00035

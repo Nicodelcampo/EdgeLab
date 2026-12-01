@@ -54,6 +54,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 ZONAS = {"NY": "America/New_York", "LD": "Europe/London", "TK": "Asia/Tokyo"}
 FIN_ANALISIS = 20250731                                                 # ventana DESC/REP de A5 (la de calibración arranca 2025-08-05)
+FIN_CALIBRACION = 20260331
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]          # salida por HORA (motor único, 2026-12-01)
 # 2026-12-01 (revisión de Nico tras ORO-A5: «el rango tan acotado puede venir de cómo se generó»): con |mov|/fricción ≥ 3 la regla
 # necesitaba acertar la dirección con una ventaja de 1/3 del movimiento típico sólo para cubrir el costo: implausible (las reglas de
@@ -61,8 +62,14 @@ EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]          # salida por HORA (
 # Ahora: ventaja REQUERIDA = fricción / E|mov| ≤ EDGE_MAX_CREIBLE, y el MDE se compara con la fricción (misma unidad), no con 0,10 R.
 UMBRALES = dict(friccion_R=0.08, edge_max_creible=0.07, n_min=30, potencia=0.80, prop_riesgo_frac=0.25,
                 jaccard_max=0.6, flat_prop_ny="16:45")
-MICRO = {"NQ": "MNQ", "ES": "MES", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "CL": "MCL"}
-VALOR_PUNTO = {"NQ": 20, "ES": 50, "YM": 5, "RTY": 50, "GC": 100, "MNQ": 2, "MES": 5, "MYM": 0.5, "M2K": 5, "MGC": 10}
+MICRO = {"NQ": "MNQ", "ES": "MES", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "CL": "MCL",
+         "6E": "M6E", "6B": "M6B", "6J": "MJY", "HG": "MHG", "SI": "SIL"}
+VALOR_PUNTO = {
+    "NQ": 20, "ES": 50, "YM": 5, "RTY": 50, "GC": 100, "CL": 1000,
+    "6E": 125_000, "6B": 62_500, "6J": 12_500_000, "ZB": 1000, "ZN": 1000, "HG": 25_000, "SI": 5000,
+    "MNQ": 2, "MES": 5, "MYM": 0.5, "M2K": 5, "MGC": 10, "MCL": 100,
+    "M6E": 12_500, "M6B": 6_250, "MJY": 1_250_000, "MHG": 2500, "SIL": 1000,
+}
 
 
 # ------------------------------------------------------------------------------------------------- relojes y sesiones
@@ -177,25 +184,38 @@ def _cond(cd, R, s_, i, a, b, A, atr5, c, o, h, l):
                 if c[q] > Hr: R["k_cond"] = q; return True, 1
                 if c[q] < Lr: R["k_cond"] = q; return True, -1
             else:
-                if fuera == 0 and h[q] > Hr: fuera = 1
-                elif fuera == 0 and l[q] < Lr: fuera = -1
+                if fuera == 0:
+                    if h[q] > Hr:
+                        fuera = 1
+                        if not cd.get("misma_vela", False):
+                            continue
+                    elif l[q] < Lr:
+                        fuera = -1
+                        if not cd.get("misma_vela", False):
+                            continue
                 if fuera and Lr < c[q] < Hr: R["k_cond"] = q; return True, fuera
         return False, 0
     raise ValueError(f"condición desconocida: {tipo}")
 
 
-def eventos_de(reglas: list, ctx: dict, solo_bloques=("DESC", "REP")) -> pd.DataFrame:
+def eventos_de(reglas: list, ctx: dict, solo_bloques=("DESC", "REP"), calibracion: bool = False) -> pd.DataFrame:
     """Contrato de `tablas`/`ejecucion`: una fila por (regla, sesión) que dispara; columnas k, lado, ref, ext, rg, obj, stop, fin y una
-    booleana por regla. Sólo sesiones DESC/REP de A5 (el HOLDOUT y el EMBARGO no se calculan)."""
-    from edgelab.holdout import a5_bloque
+    booleana por regla. Sólo sesiones DESC/REP de A5 (el HOLDOUT, el EMBARGO y TERMINAL nunca se calculan en análisis).
+
+    En modo calibración contra ticks (`calibracion=True`, o un `ctx` estrictamente contenido en `(FIN_ANALISIS, FIN_CALIBRACION]`),
+    las sesiones de la ventana de calibración ya mirada se etiquetan `"DESC"` sin abrir nunca `TERMINAL` (`>= HOLDOUT_PRIMERA_SESION_INT`).
+    """
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
     t = np.asarray(ctx["t"], np.int64); o, h, l, c = (np.asarray(ctx[x], float) for x in "ohlc")
     ses = np.asarray(ctx["ses"], np.int64)
     rl = relojes(t)
     u, ini, fin, atr, atr5 = _sesiones(ses, h, l, c)
     blo = np.array([a5_bloque(int(x)) for x in u]) if len(u) and u.min() > 19000101 else np.array(["DESC"] * len(u))
-    # el filtro A5 rige en la ventana de análisis; la de calibración contra ticks (después de FIN_ANALISIS, ya mirada) va entera
-    # (ORO-A5, 2026-12-01: filtrada, las reglas de baja frecuencia no juntaban 30 sesiones para calibrar)
-    blo = np.where(u > FIN_ANALISIS, "DESC", blo)
+    es_calibracion = bool(calibracion) or (len(u) > 0 and int(u.min()) > FIN_ANALISIS and int(u.max()) <= FIN_CALIBRACION)
+    if es_calibracion:
+        blo = np.where((u > FIN_ANALISIS) & (u <= FIN_CALIBRACION), "DESC", blo)
+    # Fail-closed absoluto contra TERMINAL en cualquier modo
+    blo = np.where(u >= HOLDOUT_PRIMERA_SESION_INT, "TERMINAL", blo)
     wd = np.array([rl["dow"][a + (b - a) // 2] for a, b in zip(ini, fin)])
     filas = []
     for i, (s_, a, b) in enumerate(zip(u, ini, fin)):
@@ -229,11 +249,15 @@ def eventos_de(reglas: list, ctx: dict, solo_bloques=("DESC", "REP")) -> pd.Data
 
 
 # ------------------------------------------------------------------------------------------------- compuertas
-def _friccion(inst):
+def _friccion(inst, ref_px: float | None = None):
     from edgelab import costos as C
     from edgelab.research.embudo_runners import friccion
     with C.estimados_permitidos("generador_viable: spread estimado declarado en cada pre-registro generado"):
-        return float(friccion(inst)[0])
+        val = float(friccion(inst)[0])
+    # CME 6J/MJY cotiza en USD/JPY (~0.0085): si la serie viene en USDJPY (JPY/USD ~ 115), convertir fricción a puntos JPY
+    if inst in ("6J", "MJY") and ref_px is not None and ref_px > 1.0:
+        val = val * (float(ref_px) ** 2)
+    return val
 
 
 def _no_repetir() -> set:
@@ -256,7 +280,8 @@ def viabilidad(reglas: list, ctx: dict, inst: str, familia: str = "GENERADOR") -
     rl_ny = relojes(np.asarray(ctx["t"], np.int64))["NY"]
     u = np.unique(ses); blo = pd.Series([a5_bloque(int(x)) for x in u])
     n_ses = {b: int((blo == b).sum()) for b in ("DESC", "REP", "HOLDOUT")}
-    fr = _friccion(inst); frm = _friccion(MICRO[inst]) if inst in MICRO else fr
+    ref_px = float(np.nanmedian(c)) if len(c) else None
+    fr = _friccion(inst, ref_px=ref_px); frm = _friccion(MICRO[inst], ref_px=ref_px) if inst in MICRO else fr
     plan = _plan_prop(); dll = plan.get("daily_loss_limit") or plan.get("max_loss", 2000.0)
     try:
         from edgelab.funnel.libro_lord import LibroLord
@@ -272,7 +297,8 @@ def viabilidad(reglas: list, ctx: dict, inst: str, familia: str = "GENERADOR") -
         kf = np.clip(np.searchsorted(np.asarray(ctx["t"], float), E.fin_t.to_numpy()[m], side="right") - 1, 0, len(c) - 1)
         n = int(m.sum())
         mov = np.abs(c[kf] - c[k]) if n else np.zeros(0)
-        x = np.minimum(mov / r, 1.0) if n else np.zeros(0)                       # |R| acotado por el stop (sin signo)
+        top_r = max(float(rg["objetivo"]), 1.0) if rg.get("objetivo") is not None else 5.0
+        x = np.minimum(mov / r, top_r) if n else np.zeros(0)                     # |R| según TP declarado (sin cap artificial a 1 R en salida por hora)
         sd = float(np.sqrt(np.mean(x ** 2))) if n else float("nan")
         dias = len(np.unique(ses[k])) if n else 0
         tasa = dias / max(n_ses["DESC"], 1)
