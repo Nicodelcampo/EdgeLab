@@ -42,3 +42,21 @@ podía morir por costo, fricción, N, potencia, reglas de prop firm o repetició
   - 4 son controles.
 - **Lanzamiento:** pendiente de completar el borrador del pre-registro.
 - **Lo que destapó:** el desfase de la salida «k + minutos». Se corrigió en el motor (`fin_t`), y ORO-A5 se relanzó.
+
+## v2 (2026-12-01): compuertas corregidas, modo agrupado y modo exploratorio
+- **G2 (corrección):** ventaja requerida = fricción / E|movimiento de la tenencia| ≤ 0,07. La v1 (|mov| ≥ 3 × fricción) admitía reglas que
+  necesitaban acertar ~1/3 del movimiento sólo para cubrir el costo (ORO-A5 mediana 5,6; gen_indices1 7,4). Hoy la tabla muestra
+  `edge_requerido` por regla.
+- **G4 (corrección):** MDE ≤ 0,07 × media |R|, la ventaja creíble con la misma vara que G2. La v1 comparaba con 0,10 R fijo.
+- **Modo agrupado** (por defecto):
+  - una prueba por mecanismo-celda en todos los instrumentos de la campaña;
+  - N efectivo = Σ n / (1 + (m̄ − 1)·ρ̄), con ρ̄ la correlación de los retornos de MERCADO entre instrumentos;
+  - un módulo instrumento-agnóstico y una campaña A5 multi-instrumento.
+- **Modo exploratorio** (`--exploratorio`): elige lo que cubre costo y N en todos los instrumentos (G1–G3). G4 queda como información, REP
+  individual `SIN_POTENCIA_PREVIA` declarada, y la confirmación es de canasta.
+- **Hallazgo:** con estas compuertas ningún mecanismo de las bibliotecas actuales es confirmable solo. Ver
+  `AUDITORIA_SESION_20261130_20261201.md` §7–§8.
+- **Generaciones:**
+  - `gen_indices1`: v1, DESCARTADA sin leer;
+  - `gen_sesion2`: v2 exploratorio, 9 mecanismos-celda, lanzada;
+  - `gen_sesion2_conoro`: el mismo con oro, 0 viables.

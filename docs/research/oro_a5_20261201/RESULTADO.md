@@ -48,3 +48,13 @@ Estado: RESULTADO — campaña pre-registrada en [PREREGISTRO.md](PREREGISTRO.md
 
 Aporte al referente: con alta potencia se cerró el oro intradía de alta frecuencia como fuente de edge neto: su movimiento intradía no
 paga ≈ 0,04 R de costo. La atención del oro vuelve a lo que ya mostraba algo (tendencia en escala larga).
+
+## Revisión posterior (2026-12-01, a pedido de Nico)
+- **El rango acotado sí venía del diseño.** La fase 0 aceptaba |movimiento de la tenencia| ≥ 3 × fricción (mediana 5,6 en estas reglas).
+  Con eso, una regla necesitaba acertar ≈ 1/3 del movimiento típico sólo para cubrir el costo.
+- **Qué no cambia:** el resultado está bien medido (neto y t no dependen de la unidad).
+- **Qué sí cambia:** el diseño casi no podía dar un neto positivo, así que el alcance de la muerte se acota a «tenencias cortas en oro cuyo
+  costo exige una ventaja implausible».
+- **Generador:** la compuerta se corrigió en `generador_viable.py` (v2: ventaja requerida ≤ 0,07).
+- **Oro en sesión entera:** sigue exigiendo una ventaja > 0,07 en 6 de 11 celdas (`../gen_sesion2_conoro/`).
+- Ver `../AUDITORIA_SESION_20261130_20261201.md` §6–§7.
