@@ -1,0 +1,388 @@
+{
+ "preregistro": "docs/research/gaussian_h4_sin_forward_20261201/PREREGISTRO.md",
+ "pruebas": {
+  "C1-E240V136": {
+   "t": -4.953710913444842,
+   "dias": 3486,
+   "p": 0.9999996359432205,
+   "n": 8334,
+   "bh_q10": false
+  },
+  "C2-E240V136": {
+   "t": 2.607274241431407,
+   "dias": 3486,
+   "p": 0.004563311580887087,
+   "n": 8334,
+   "bh_q10": true
+  },
+  "C1-E240V137": {
+   "t": -1.4733637333732688,
+   "dias": 1640,
+   "p": 0.9296735080814145,
+   "n": 2425,
+   "bh_q10": false
+  },
+  "C2-E240V137": {
+   "t": 3.080681273603265,
+   "dias": 1640,
+   "p": 0.0010326379786293703,
+   "n": 2425,
+   "bh_q10": true
+  }
+ },
+ "lectura_por_variante": {
+  "E240V136": "PASA_C2",
+  "E240V137": "PASA_C2"
+ },
+ "confianza": "BAJA",
+ "resultados": {
+  "E240V136": {
+   "total": {
+    "n": 8334,
+    "R_bruto": 0.03704217081606531,
+    "R_neto": -0.06152498578898115,
+    "R_neto_costos2": -0.16009214239402764,
+    "fric_R_mediana": 0.0848607438348837,
+    "n_operable": 3798,
+    "R_neto_operable": -0.02672620265723267,
+    "frac_anios_pos": 0.25,
+    "anios": 24
+   },
+   "control": {
+    "n": 8334,
+    "R_bruto": -0.0033477721874495044,
+    "R_neto": -0.10192204423610894,
+    "R_neto_costos2": -0.20049631628476838,
+    "fric_R_mediana": 0.08473305094435521,
+    "n_operable": 3784,
+    "R_neto_operable": -0.04476602506755781,
+    "frac_anios_pos": 0.125,
+    "anios": 24
+   },
+   "por_mercado": {
+    "COPPERCMDUSD": {
+     "n": 732,
+     "R_bruto": 0.028900319946310423,
+     "R_neto": -0.06905082184525355,
+     "R_neto_costos2": -0.16700196363681752,
+     "fric_R_mediana": 0.097038471584279,
+     "n_operable": 260,
+     "R_neto_operable": 0.024992950791520054,
+     "frac_anios_pos": 0.26666666666666666,
+     "anios": 15
+    },
+    "EURUSD_M1_dukas": {
+     "n": 1454,
+     "R_bruto": 0.039400809525833635,
+     "R_neto": -0.028859134409870858,
+     "R_neto_costos2": -0.09711907834557534,
+     "fric_R_mediana": 0.063542818224825,
+     "n_operable": 1024,
+     "R_neto_operable": -0.04883516936095495,
+     "frac_anios_pos": 0.4166666666666667,
+     "anios": 24
+    },
+    "GASCMDUSD": {
+     "n": 963,
+     "R_bruto": -0.0006412380581320046,
+     "R_neto": -0.11566351699594592,
+     "R_neto_costos2": -0.23068579593375982,
+     "fric_R_mediana": 0.11326210929446134,
+     "n_operable": 220,
+     "R_neto_operable": 0.04826321010082426,
+     "frac_anios_pos": 0.2,
+     "anios": 15
+    },
+    "GBPUSD_M1_dukas": {
+     "n": 1460,
+     "R_bruto": 0.049174730915336376,
+     "R_neto": -0.05007468215382871,
+     "R_neto_costos2": -0.1493240952229938,
+     "fric_R_mediana": 0.09466737615617801,
+     "n_operable": 474,
+     "R_neto_operable": -0.057192586714098596,
+     "frac_anios_pos": 0.375,
+     "anios": 24
+    },
+    "LIGHTCMDUSD": {
+     "n": 931,
+     "R_bruto": 0.0606356902001933,
+     "R_neto": 0.004417360756436901,
+     "R_neto_costos2": -0.0518009686873195,
+     "fric_R_mediana": 0.0542681544952951,
+     "n_operable": 798,
+     "R_neto_operable": -0.01069024843917438,
+     "frac_anios_pos": 0.5333333333333333,
+     "anios": 15
+    },
+    "USDJPY_M1_dukas": {
+     "n": 1284,
+     "R_bruto": 0.0648697822863887,
+     "R_neto": -0.016422387412745747,
+     "R_neto_costos2": -0.09771455711188021,
+     "fric_R_mediana": 0.07324757166146265,
+     "n_operable": 737,
+     "R_neto_operable": -0.03052476153036628,
+     "frac_anios_pos": 0.4166666666666667,
+     "anios": 24
+    },
+    "USTBONDTRUSD": {
+     "n": 485,
+     "R_bruto": 0.020879624760596655,
+     "R_neto": -0.20288464926616942,
+     "R_neto_costos2": -0.4266489232929356,
+     "fric_R_mediana": 0.2171476331044635,
+     "n_operable": 2,
+     "R_neto_operable": 0.6891113639931041,
+     "frac_anios_pos": 0.125,
+     "anios": 8
+    },
+    "XAGUSD": {
+     "n": 1025,
+     "R_bruto": 0.008045126493656232,
+     "R_neto": -0.12019905778386458,
+     "R_neto_costos2": -0.24844324206138543,
+     "fric_R_mediana": 0.1083362249097137,
+     "n_operable": 283,
+     "R_neto_operable": -0.041895218437069684,
+     "frac_anios_pos": 0.20833333333333334,
+     "anios": 24
+    }
+   },
+   "por_bloque": {
+    "DESC": {
+     "n": 6472,
+     "R_bruto": 0.04193228658842957,
+     "R_neto": -0.05548566769825541,
+     "R_neto_costos2": -0.1529036219849404,
+     "fric_R_mediana": 0.08390569038092835,
+     "n_operable": 2988,
+     "R_neto_operable": -0.023551727378069855,
+     "frac_anios_pos": 0.2916666666666667,
+     "anios": 24
+    },
+    "REP": {
+     "n": 1862,
+     "R_bruto": 0.02008553560539963,
+     "R_neto": -0.08246651735032887,
+     "R_neto_costos2": -0.18501857030605737,
+     "fric_R_mediana": 0.08772400497080304,
+     "n_operable": 810,
+     "R_neto_operable": -0.038436489242588835,
+     "frac_anios_pos": 0.375,
+     "anios": 24
+    }
+   },
+   "mitades": {
+    "hasta_2014": {
+     "n": 2935,
+     "R_bruto": 0.05050067198926266,
+     "R_neto": -0.028310868438007116,
+     "R_neto_costos2": -0.10712240886527688,
+     "fric_R_mediana": 0.0672113560625389,
+     "n_operable": 1874,
+     "R_neto_operable": -0.030521380534450773,
+     "frac_anios_pos": 0.3333333333333333,
+     "anios": 12
+    },
+    "desde_2015": {
+     "n": 5399,
+     "R_bruto": 0.029673420689184434,
+     "R_neto": -0.07971025978751821,
+     "R_neto_costos2": -0.18909394026422086,
+     "fric_R_mediana": 0.0957749579475116,
+     "n_operable": 1924,
+     "R_neto_operable": -0.023029652063726057,
+     "frac_anios_pos": 0.16666666666666666,
+     "anios": 12
+    }
+   }
+  },
+  "E240V137": {
+   "total": {
+    "n": 2425,
+    "R_bruto": 0.06672815905119994,
+    "R_neto": -0.0315034514606265,
+    "R_neto_costos2": -0.12973506197245294,
+    "fric_R_mediana": 0.0854987234699654,
+    "n_operable": 1089,
+    "R_neto_operable": 0.0008321489856822589,
+    "frac_anios_pos": 0.4583333333333333,
+    "anios": 24
+   },
+   "control": {
+    "n": 2425,
+    "R_bruto": -0.015853682680344695,
+    "R_neto": -0.11395960910920908,
+    "R_neto_costos2": -0.21206553553807347,
+    "fric_R_mediana": 0.0857765869668834,
+    "n_operable": 1089,
+    "R_neto_operable": -0.08568484072490357,
+    "frac_anios_pos": 0.125,
+    "anios": 24
+   },
+   "por_mercado": {
+    "COPPERCMDUSD": {
+     "n": 203,
+     "R_bruto": 0.004427238768725872,
+     "R_neto": -0.09170131426512966,
+     "R_neto_costos2": -0.1878298672989852,
+     "fric_R_mediana": 0.0942912638323919,
+     "n_operable": 77,
+     "R_neto_operable": -0.022400439990990593,
+     "frac_anios_pos": 0.3333333333333333,
+     "anios": 15
+    },
+    "EURUSD_M1_dukas": {
+     "n": 388,
+     "R_bruto": 0.09377610348600014,
+     "R_neto": 0.02498478016935627,
+     "R_neto_costos2": -0.04380654314728762,
+     "fric_R_mediana": 0.06645191972958235,
+     "n_operable": 268,
+     "R_neto_operable": 0.0006491881739763106,
+     "frac_anios_pos": 0.5416666666666666,
+     "anios": 24
+    },
+    "GASCMDUSD": {
+     "n": 340,
+     "R_bruto": 0.029139587322994872,
+     "R_neto": -0.08344741385377727,
+     "R_neto_costos2": -0.19603441503054939,
+     "fric_R_mediana": 0.1108530279278997,
+     "n_operable": 81,
+     "R_neto_operable": 0.018777604232893645,
+     "frac_anios_pos": 0.26666666666666666,
+     "anios": 15
+    },
+    "GBPUSD_M1_dukas": {
+     "n": 398,
+     "R_bruto": 0.07802327401699793,
+     "R_neto": -0.02004907372774425,
+     "R_neto_costos2": -0.11812142147248643,
+     "fric_R_mediana": 0.0929957240208904,
+     "n_operable": 131,
+     "R_neto_operable": -0.07671872585942831,
+     "frac_anios_pos": 0.4583333333333333,
+     "anios": 24
+    },
+    "LIGHTCMDUSD": {
+     "n": 312,
+     "R_bruto": 0.1276279643988534,
+     "R_neto": 0.07171495646748086,
+     "R_neto_costos2": 0.01580194853610832,
+     "fric_R_mediana": 0.0543578323649115,
+     "n_operable": 267,
+     "R_neto_operable": 0.04079261427463309,
+     "frac_anios_pos": 0.5333333333333333,
+     "anios": 15
+    },
+    "USDJPY_M1_dukas": {
+     "n": 326,
+     "R_bruto": 0.11543663149793582,
+     "R_neto": 0.0311055168395431,
+     "R_neto_costos2": -0.053225597818849606,
+     "fric_R_mediana": 0.0771440319814386,
+     "n_operable": 175,
+     "R_neto_operable": 0.019641053702810097,
+     "frac_anios_pos": 0.5416666666666666,
+     "anios": 24
+    },
+    "USTBONDTRUSD": {
+     "n": 141,
+     "R_bruto": -0.024248037572190323,
+     "R_neto": -0.24541053654140885,
+     "R_neto_costos2": -0.46657303551062734,
+     "fric_R_mediana": 0.2156264818319012,
+     "n_operable": 2,
+     "R_neto_operable": -0.2298202791914889,
+     "frac_anios_pos": 0.125,
+     "anios": 8
+    },
+    "XAGUSD": {
+     "n": 317,
+     "R_bruto": 0.02972553156737392,
+     "R_neto": -0.0924146666757544,
+     "R_neto_costos2": -0.21455486491888273,
+     "fric_R_mediana": 0.1025308053711403,
+     "n_operable": 88,
+     "R_neto_operable": -0.032760716046892104,
+     "frac_anios_pos": 0.3333333333333333,
+     "anios": 24
+    }
+   },
+   "por_bloque": {
+    "DESC": {
+     "n": 1871,
+     "R_bruto": 0.07060743517742184,
+     "R_neto": -0.026979163445517693,
+     "R_neto_costos2": -0.12456576206845721,
+     "fric_R_mediana": 0.0851139342997722,
+     "n_operable": 849,
+     "R_neto_operable": 3.849947902004465e-05,
+     "frac_anios_pos": 0.5416666666666666,
+     "anios": 24
+    },
+    "REP": {
+     "n": 554,
+     "R_bruto": 0.053677768170051314,
+     "R_neto": -0.04672374646797624,
+     "R_neto_costos2": -0.14712526110600377,
+     "fric_R_mediana": 0.0866105205923124,
+     "n_operable": 240,
+     "R_neto_operable": 0.003639684115499823,
+     "frac_anios_pos": 0.4166666666666667,
+     "anios": 24
+    }
+   },
+   "mitades": {
+    "hasta_2014": {
+     "n": 783,
+     "R_bruto": 0.08678698267598564,
+     "R_neto": 0.0070228223062523696,
+     "R_neto_costos2": -0.07274133806348092,
+     "fric_R_mediana": 0.0686062470084917,
+     "n_operable": 483,
+     "R_neto_operable": -0.012130541395991148,
+     "frac_anios_pos": 0.6666666666666666,
+     "anios": 12
+    },
+    "desde_2015": {
+     "n": 1642,
+     "R_bruto": 0.05710534501498518,
+     "R_neto": -0.049985650362304866,
+     "R_neto_costos2": -0.15707664573959493,
+     "fric_R_mediana": 0.09401127800033085,
+     "n_operable": 606,
+     "R_neto_operable": 0.011163798250283326,
+     "frac_anios_pos": 0.25,
+     "anios": 12
+    }
+   }
+  }
+ },
+ "rty_descriptivo": {
+  "E240V136": {
+   "n": 588,
+   "R_bruto": 0.0017128853783933994,
+   "R_neto": -0.03819250994115267,
+   "R_neto_costos2": -0.07809790526069874,
+   "fric_R_mediana": 0.035788597517870294,
+   "n_operable": 569,
+   "R_neto_operable": -0.029394682535803317,
+   "frac_anios_pos": 0.4,
+   "anios": 10
+  },
+  "E240V137": {
+   "n": 196,
+   "R_bruto": 0.05140180835878413,
+   "R_neto": 0.011929397990230125,
+   "R_neto_costos2": -0.027543012378323885,
+   "fric_R_mediana": 0.03533601332133105,
+   "n_operable": 193,
+   "R_neto_operable": 0.010469473065032287,
+   "frac_anios_pos": 0.6,
+   "anios": 10
+  }
+ }
+}

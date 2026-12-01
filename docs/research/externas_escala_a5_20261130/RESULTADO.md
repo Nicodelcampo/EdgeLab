@@ -20,3 +20,5 @@ Ver `../gaussian_h4_sin_forward_20261201/RESULTADO.md`.
   negativo (−0,03 / −0,06 R). Confianza como estrategia neta multi-activo: **BAJA**.
 - **En los índices de EE. UU.** sigue viva y sin potencia.
 - **Piso de 0,5 pts** en `emitir_espaciadas`: afecta a toda traducción usada en instrumentos de precio bajo.
+- **Corrección 2026-12-01:** la primera lectura de la confirmación usó un reloj equivocado en 5 mercados. Con el reloj corregido: bruto
+  +0,085 / +0,045, placebo t 3,15 / 2,13 y neto −0,013 / −0,054. El veredicto (BAJA) no cambia.

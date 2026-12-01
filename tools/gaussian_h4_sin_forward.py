@@ -23,6 +23,8 @@ OUT = ROOT / "data/gaussian_h4"
 DEFS = ["E240V136", "E240V137"]
 FIN = 20260929                                         # terminal A4: nada después
 # símbolo SQX -> (futuro equivalente para el costo canónico, tick de redondeo del CFD)
+# Zona horaria de cada símbolo en SQX (list_data detail=true, verificada 2026-12-01): los dados de alta el 2026-11-30 vienen en UTC.
+UTC = {"LIGHTCMDUSD", "COPPERCMDUSD", "GASCMDUSD", "XAGUSD", "USTBONDTRUSD"}
 MERCADOS = {"LIGHTCMDUSD": ("CL", 0.001), "COPPERCMDUSD": ("HG", 0.0001), "GASCMDUSD": ("NG", 0.001), "XAGUSD": ("SI", 0.001),
             "EURUSD_M1_dukas": ("6E", 0.00001), "GBPUSD_M1_dukas": ("6B", 0.00001), "USDJPY_M1_dukas": ("6J", 0.001),
             "USTBONDTRUSD": ("ZB", 0.001)}
@@ -41,8 +43,12 @@ def ctx_csv(sym):
     tk = MERCADOS[sym][1]
     D = pd.read_csv(CSV / f"{sym}-M1-.csv", dtype={"Date": np.int64, "Time": str})
     ses = D["Date"].to_numpy(np.int64)
-    est7 = pd.to_datetime(D["Date"].astype(str) + D["Time"], format="%Y%m%d%H:%M:%S")
-    ny = est7 - pd.Timedelta(hours=7)
+    marca = pd.to_datetime(D["Date"].astype(str) + D["Time"], format="%Y%m%d%H:%M:%S")
+    if sym in UTC:                                 # UTC -> NY -> sesión = fecha de NY + 7 h (cierre 17:00 NY), como los EST+07
+        ny = marca.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None)
+        ses = (ny + pd.Timedelta(hours=7)).dt.strftime("%Y%m%d").astype(np.int64).to_numpy()
+    else:
+        ny = marca - pd.Timedelta(hours=7)
     hora = ny.dt.floor("h"); uh, inv = np.unique(hora.to_numpy(), return_inverse=True)
     off = pd.DatetimeIndex(uh).tz_localize("America/New_York", ambiguous=True, nonexistent="shift_forward").tz_convert("UTC").tz_localize(None)
     utc = off.to_numpy()[inv] + (ny.to_numpy() - hora.to_numpy())
