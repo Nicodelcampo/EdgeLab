@@ -50,6 +50,7 @@ def proyecto(inst, desde="2012.2.1", nulo=None, recrear=False):
     `recrear` (2026-12-01): tras un reinicio de SQX los proyectos placebo quedaron con «Project has unresolved resources» y no arrancaban
     (corrida de 0 s, 0 operaciones, sin error). El proyecto roto se RENOMBRA (no se borra) y se clona uno nuevo desde FABRICA_SQX_NQ."""
     nombre = f"FABRICA_SQX_NULO_{inst}" if nulo else f"FABRICA_SQX_{inst}"
+    if inst.startswith("FUT_") and desde == "2012.2.1": desde = "2006.1.9"   # futuros NT8: toda la historia (el corte A5 lo hace la ingesta)
     existentes = json.dumps(llamar("list_projects", {}))
     if recrear and (f'"name": "{nombre}"' in existentes or f'"name":"{nombre}"' in existentes):
         import time as _t

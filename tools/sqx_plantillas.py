@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SIMBOLO = {"NQ": "NQ_M1_dukas", "ES": "SP_M1_dukas", "YM": "DJ_M1_dukas", "RTY": "USSC2000IDXUSD_EST7", "GC": "XAUUSD_M1_dukas",
            "CL": "LIGHTCMDUSD", "EURUSD": "EURUSD_M1_dukas", "USDJPY": "USDJPY_M1_dukas", "GBPUSD": "GBPUSD_M1_dukas",
            "ZB": "USTBONDTRUSD", "NG": "GASCMDUSD", "SI": "XAGUSD", "HG": "COPPERCMDUSD"}
-DESFASE_NY = {"NQ": 7, "ES": 7, "YM": 7, "RTY": 7, "GC": 7, "EURUSD": 7, "USDJPY": 7, "GBPUSD": 7}   # EST+07; RTY = clon a EST+07 (tools/sqx_reloj_est7.py); los demás en UTC
+# Futuros reales de NT8 importados en EST+07 (tools/sqx_futuros_nt8.py, 2026-12-01): mismo reloj, historia desde 2006 (RTY 2017)
+SIMBOLO.update({f"FUT_{i}": f"FUT_{i}_EST7" for i in ("NQ", "ES", "YM", "RTY")})
+DESFASE_NY = {"FUT_NQ": 7, "FUT_ES": 7, "FUT_YM": 7, "FUT_RTY": 7, "NQ": 7, "ES": 7, "YM": 7, "RTY": 7, "GC": 7, "EURUSD": 7, "USDJPY": 7, "GBPUSD": 7}   # EST+07; RTY = clon a EST+07 (tools/sqx_reloj_est7.py); los demás en UTC
 
 
 # ---------------------------------------------------------------------------------------------------------- bloques
