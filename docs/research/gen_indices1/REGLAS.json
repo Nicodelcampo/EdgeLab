@@ -36,44 +36,6 @@
   "inst": "NQ"
  },
  {
-  "id": "NDC_NQ_u0p3",
-  "mecanismo": "noche_vs_dia_continuacion",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "apertura",
-   "t1": "09:25",
-   "u": 0.3
-  },
-  "lado": "cont",
-  "entrada": "09:31",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Canal opuesto de NDR (dos canales, CLAUDE.md)",
-  "refutacion": "ídem NDR",
-  "fuente": "canal opuesto",
-  "inst": "NQ"
- },
- {
-  "id": "MIT_NQ_u0p2",
-  "mecanismo": "momentum_intradia_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "09:30",
-   "t1": "10:30",
-   "u": 0.2
-  },
-  "lado": "cont",
-  "entrada": "13:30",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Momentum intradía (Gao, Han, Li y Zhou): la primera hora anticipa la tarde (rebalanceo tardío y cobertura de gamma)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "Gao et al. 2018",
-  "inst": "NQ"
- },
- {
   "id": "AFQ_NQ",
   "mecanismo": "almuerzo_falso_quiebre",
   "reloj": "NY",
@@ -90,25 +52,6 @@
   "justificacion": "Con poca liquidez al mediodía, la ruptura del rango de la mañana que vuelve adentro es un falso quiebre (pista «oro al almuerzo» llevada a índices)",
   "refutacion": "Neto ≤ 0",
   "fuente": "COSECHA_POZO v4 / catálogo G04",
-  "inst": "NQ"
- },
- {
-  "id": "QTA_NQ",
-  "mecanismo": "quiebre_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "quiebre",
-   "t0": "09:30",
-   "t1": "13:00",
-   "t2": "15:00"
-  },
-  "lado": "cont",
-  "entrada": "cond",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Quiebre del rango del día después del almuerzo: información que entra tarde (flujo institucional del cierre)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "catálogo D04 llevado a índices",
   "inst": "NQ"
  },
  {
@@ -222,44 +165,6 @@
   "inst": "ES"
  },
  {
-  "id": "NDC_ES_u0p3",
-  "mecanismo": "noche_vs_dia_continuacion",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "apertura",
-   "t1": "09:25",
-   "u": 0.3
-  },
-  "lado": "cont",
-  "entrada": "09:31",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Canal opuesto de NDR (dos canales, CLAUDE.md)",
-  "refutacion": "ídem NDR",
-  "fuente": "canal opuesto",
-  "inst": "ES"
- },
- {
-  "id": "MIT_ES_u0p2",
-  "mecanismo": "momentum_intradia_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "09:30",
-   "t1": "10:30",
-   "u": 0.2
-  },
-  "lado": "cont",
-  "entrada": "13:30",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Momentum intradía (Gao, Han, Li y Zhou): la primera hora anticipa la tarde (rebalanceo tardío y cobertura de gamma)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "Gao et al. 2018",
-  "inst": "ES"
- },
- {
   "id": "AFQ_ES",
   "mecanismo": "almuerzo_falso_quiebre",
   "reloj": "NY",
@@ -276,25 +181,6 @@
   "justificacion": "Con poca liquidez al mediodía, la ruptura del rango de la mañana que vuelve adentro es un falso quiebre (pista «oro al almuerzo» llevada a índices)",
   "refutacion": "Neto ≤ 0",
   "fuente": "COSECHA_POZO v4 / catálogo G04",
-  "inst": "ES"
- },
- {
-  "id": "QTA_ES",
-  "mecanismo": "quiebre_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "quiebre",
-   "t0": "09:30",
-   "t1": "13:00",
-   "t2": "15:00"
-  },
-  "lado": "cont",
-  "entrada": "cond",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Quiebre del rango del día después del almuerzo: información que entra tarde (flujo institucional del cierre)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "catálogo D04 llevado a índices",
   "inst": "ES"
  },
  {
@@ -333,6 +219,44 @@
   "justificacion": "Sobrerreacción (rev) o asimilación (cont) del dato macro de las 08:30 antes de la apertura regular",
   "refutacion": "Los dos canales ≤ 0",
   "fuente": "ORO-A5 SPIKE0830 llevado a índices",
+  "inst": "ES"
+ },
+ {
+  "id": "LNY_ES_ladocont",
+  "mecanismo": "londres_a_nueva_york",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "03:00",
+   "t1": "08:00",
+   "u": 0.3
+  },
+  "lado": "cont",
+  "entrada": "09:31",
+  "salida": "11:30",
+  "stop_atr": 0.75,
+  "justificacion": "Nueva York continúa (información) o corrige (liquidez) el movimiento de la sesión europea",
+  "refutacion": "Los dos canales ≤ 0",
+  "fuente": "ORO-A5 LDN llevado a índices",
+  "inst": "ES"
+ },
+ {
+  "id": "LNY_ES_ladorev",
+  "mecanismo": "londres_a_nueva_york",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "03:00",
+   "t1": "08:00",
+   "u": 0.3
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "11:30",
+  "stop_atr": 0.75,
+  "justificacion": "Nueva York continúa (información) o corrige (liquidez) el movimiento de la sesión europea",
+  "refutacion": "Los dos canales ≤ 0",
+  "fuente": "ORO-A5 LDN llevado a índices",
   "inst": "ES"
  },
  {
@@ -429,44 +353,6 @@
   "inst": "YM"
  },
  {
-  "id": "NDC_YM_u0p3",
-  "mecanismo": "noche_vs_dia_continuacion",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "apertura",
-   "t1": "09:25",
-   "u": 0.3
-  },
-  "lado": "cont",
-  "entrada": "09:31",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Canal opuesto de NDR (dos canales, CLAUDE.md)",
-  "refutacion": "ídem NDR",
-  "fuente": "canal opuesto",
-  "inst": "YM"
- },
- {
-  "id": "MIT_YM_u0p2",
-  "mecanismo": "momentum_intradia_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "09:30",
-   "t1": "10:30",
-   "u": 0.2
-  },
-  "lado": "cont",
-  "entrada": "13:30",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Momentum intradía (Gao, Han, Li y Zhou): la primera hora anticipa la tarde (rebalanceo tardío y cobertura de gamma)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "Gao et al. 2018",
-  "inst": "YM"
- },
- {
   "id": "AFQ_YM",
   "mecanismo": "almuerzo_falso_quiebre",
   "reloj": "NY",
@@ -483,25 +369,6 @@
   "justificacion": "Con poca liquidez al mediodía, la ruptura del rango de la mañana que vuelve adentro es un falso quiebre (pista «oro al almuerzo» llevada a índices)",
   "refutacion": "Neto ≤ 0",
   "fuente": "COSECHA_POZO v4 / catálogo G04",
-  "inst": "YM"
- },
- {
-  "id": "QTA_YM",
-  "mecanismo": "quiebre_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "quiebre",
-   "t0": "09:30",
-   "t1": "13:00",
-   "t2": "15:00"
-  },
-  "lado": "cont",
-  "entrada": "cond",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Quiebre del rango del día después del almuerzo: información que entra tarde (flujo institucional del cierre)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "catálogo D04 llevado a índices",
   "inst": "YM"
  },
  {
@@ -600,25 +467,6 @@
   "inst": "YM"
  },
  {
-  "id": "MIT_RTY_u0p2",
-  "mecanismo": "momentum_intradia_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "mov",
-   "t0": "09:30",
-   "t1": "10:30",
-   "u": 0.2
-  },
-  "lado": "cont",
-  "entrada": "13:30",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Momentum intradía (Gao, Han, Li y Zhou): la primera hora anticipa la tarde (rebalanceo tardío y cobertura de gamma)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "Gao et al. 2018",
-  "inst": "RTY"
- },
- {
   "id": "AFQ_RTY",
   "mecanismo": "almuerzo_falso_quiebre",
   "reloj": "NY",
@@ -635,25 +483,6 @@
   "justificacion": "Con poca liquidez al mediodía, la ruptura del rango de la mañana que vuelve adentro es un falso quiebre (pista «oro al almuerzo» llevada a índices)",
   "refutacion": "Neto ≤ 0",
   "fuente": "COSECHA_POZO v4 / catálogo G04",
-  "inst": "RTY"
- },
- {
-  "id": "QTA_RTY",
-  "mecanismo": "quiebre_tarde",
-  "reloj": "NY",
-  "cond": {
-   "tipo": "quiebre",
-   "t0": "09:30",
-   "t1": "13:00",
-   "t2": "15:00"
-  },
-  "lado": "cont",
-  "entrada": "cond",
-  "salida": "15:55",
-  "stop_atr": 0.75,
-  "justificacion": "Quiebre del rango del día después del almuerzo: información que entra tarde (flujo institucional del cierre)",
-  "refutacion": "Neto ≤ 0",
-  "fuente": "catálogo D04 llevado a índices",
   "inst": "RTY"
  },
  {
