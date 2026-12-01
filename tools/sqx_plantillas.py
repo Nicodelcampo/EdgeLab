@@ -24,6 +24,8 @@ SIMBOLO = {"NQ": "NQ_M1_dukas", "ES": "SP_M1_dukas", "YM": "DJ_M1_dukas", "RTY":
            "ZB": "USTBONDTRUSD", "NG": "GASCMDUSD", "SI": "XAGUSD", "HG": "COPPERCMDUSD"}
 # Futuros reales de NT8 importados en EST+07 (tools/sqx_futuros_nt8.py, 2026-12-01): mismo reloj, historia desde 2006 (RTY 2017)
 SIMBOLO.update({f"FUT_{i}": f"FUT_{i}_EST7" for i in ("NQ", "ES", "YM", "RTY")})
+# Tanda 4: clones EST+07 de los símbolos que SQX tiene en UTC (tools/sqx_reloj_est7.py, 2026-12-01)
+SIMBOLO.update({"CL_EST7": "LIGHTCMDUSD_EST7", "NG_EST7": "GASCMDUSD_EST7", "SI_EST7": "XAGUSD_EST7", "HG_EST7": "COPPERCMDUSD_EST7"})
 DESFASE_NY = {"FUT_NQ": 7, "FUT_ES": 7, "FUT_YM": 7, "FUT_RTY": 7, "NQ": 7, "ES": 7, "YM": 7, "RTY": 7, "GC": 7, "EURUSD": 7, "USDJPY": 7, "GBPUSD": 7}   # EST+07; RTY = clon a EST+07 (tools/sqx_reloj_est7.py); los demás en UTC
 
 
