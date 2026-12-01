@@ -34,6 +34,7 @@ def main(corrida, familias):
         sys.argv = ["sqx_lote.py"]
         LOTE.main(inst, f"user/mcp-work/lote_{inst}", str(ROOT / "sqx/fabrica" / f"{corrida}_{inst}"))
         print("listo", inst, n, "estrategias", flush=True)
+        import sqx_vivo; sqx_vivo.main()                 # resultados en vivo tras cada lote
     return 0
 
 

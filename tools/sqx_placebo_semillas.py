@@ -70,6 +70,7 @@ def main(desde, hasta, familias, instrumentos="NQ,ES,YM,RTY"):
             sys.argv = ["sqx_lote.py"]
             LOTE.main(inst, f"user/mcp-work/lote_nulo_{inst}", str(ROOT / "sqx/fabrica" / f"{inst}_nulo_s{s}"), "--nulo", f"b{s}")
             print("listo", inst, "semilla", s, flush=True)
+            import sqx_vivo; sqx_vivo.main()                 # resultados en vivo tras cada lote
     return 0
 
 
