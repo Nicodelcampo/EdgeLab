@@ -50,6 +50,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 ZONAS = {"NY": "America/New_York", "LD": "Europe/London", "TK": "Asia/Tokyo"}
+FIN_ANALISIS = 20250731                                                 # ventana DESC/REP de A5 (la de calibración arranca 2025-08-05)
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]          # salida por HORA (motor único, 2026-12-01)
 UMBRALES = dict(friccion_R=0.08, mov_friccion=3.0, n_min=30, efecto_util_R=0.10, potencia=0.80, prop_riesgo_frac=0.25,
                 jaccard_max=0.6, flat_prop_ny="16:45")
@@ -185,6 +186,9 @@ def eventos_de(reglas: list, ctx: dict, solo_bloques=("DESC", "REP")) -> pd.Data
     rl = relojes(t)
     u, ini, fin, atr, atr5 = _sesiones(ses, h, l, c)
     blo = np.array([a5_bloque(int(x)) for x in u]) if len(u) and u.min() > 19000101 else np.array(["DESC"] * len(u))
+    # el filtro A5 rige en la ventana de análisis; la de calibración contra ticks (después de FIN_ANALISIS, ya mirada) va entera
+    # (ORO-A5, 2026-12-01: filtrada, las reglas de baja frecuencia no juntaban 30 sesiones para calibrar)
+    blo = np.where(u > FIN_ANALISIS, "DESC", blo)
     wd = np.array([rl["dow"][a + (b - a) // 2] for a, b in zip(ini, fin)])
     filas = []
     for i, (s_, a, b) in enumerate(zip(u, ini, fin)):
