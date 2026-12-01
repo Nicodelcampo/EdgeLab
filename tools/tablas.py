@@ -129,7 +129,10 @@ def traer(modulo=None):
     anuladas = {(x.get("modulo"), x["slug"]) for x in todas if x.get("estado") == "anulada"}   # kernel pisado por otro módulo
     for L in [x for x in todas if x.get("estado") not in ("en_cola", "movida", "anulada") and (x.get("modulo"), x["slug"]) not in anuladas]:
         if modulo and L["modulo"] != modulo: continue
-        nom = f"TABLA_{TB.cargar(L['modulo']).NOMBRE}_{L['fuente'].replace('DK:', '')}_{L['desde']}_{L['hasta']}"
+        nom_k = f"TABLA_{TB.cargar(L['modulo']).NOMBRE}_{L['fuente'].replace('DK:', '')}_{L['desde']}_{L['hasta']}"   # nombre en el kernel
+        # 2026-12-01: en Windows «:» (fuente M1NT8:GC) no es válido en un nombre de archivo: NTFS lo guardaba como flujo alternativo de un
+        # archivo de 0 bytes (git no lo ve). Localmente va con «-».
+        nom = nom_k.replace(":", "-")
         dest = carpeta(L["modulo"]) / {"confirmacion": "confirmacion", "holdout": "holdout"}.get(L["uso"], "tablas"); dest.mkdir(parents=True, exist_ok=True)
         if (dest / f"{nom}.json").exists():
             # K41 (2026-11-18): una tabla ya bajada se revisa igual; antes se salteaba y una tabla de código viejo quedaba como vigente
@@ -141,7 +144,7 @@ def traer(modulo=None):
         st = _estado(L["slug"])
         if st != "complete": pend.append((L["slug"], st)); continue
         for ext in ("json", "csv.gz"):
-            subprocess.run([sys.executable, str(ROOT / "tools/kaggle_kernel.py"), "output", "--slug", L["slug"], "--file", f"{nom}.{ext}", "--out", str(dest / f"{nom}.{ext}")],
+            subprocess.run([sys.executable, str(ROOT / "tools/kaggle_kernel.py"), "output", "--slug", L["slug"], "--file", f"{nom_k}.{ext}", "--out", str(dest / f"{nom}.{ext}")],
                            capture_output=True, text=True, env=_env_cuenta(L["slug"]))
         js = dest / f"{nom}.json"
         if not js.exists(): pend.append((L["slug"], "sin salida (¿ERROR_KERNEL.txt?)")); continue
