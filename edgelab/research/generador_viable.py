@@ -10,9 +10,12 @@ con signo (no gasta ni contamina datos):
 
   G0 causalidad ........ decisión en la primera M1 de una ventana de 5 min y salida por reloj aritmético (preflight de `tablas`)
   G1 fricción/riesgo ... mediana ≤ 0,08 R con el contrato mini Y con el micro (EXTERNAS-28: 110/114 muertas por stops de M1)
-  G2 movimiento ........ mediana |Δprecio de la tenencia| ≥ 3 × fricción (V2 ADENDA_V3; ORO-A5: las de 30 min no pagan el costo)
+  G2 ventaja requerida . fricción / media |Δprecio de la tenencia| ≤ 0,07 (ventaja máxima creíble por operación). Con la v1 (≥ 3×) se
+                         admitían reglas que necesitaban acertar un tercio del movimiento sólo para cubrir el costo (ORO-A5: neto
+                         −0,02…−0,08 «por construcción»)
   G3 N ................. ≥ 30 en DESC y ≥ 30 esperadas en REP y en HOLDOUT A5 (V1; EXPZ, LuxImb, ORB, GEX quedaron sin potencia)
-  G4 potencia .......... efecto mínimo detectable de UNA lectura REP+HOLDOUT al nivel LORD++ ≤ el efecto útil declarado (K27/K42/K49);
+  G4 potencia .......... efecto mínimo detectable de UNA lectura REP+HOLDOUT al nivel LORD++ ≤ la ventaja creíble (0,07 × media |R|,
+                         la misma vara que G2: si existe la ventaja máxima creíble, la lectura la ve; K27/K42/K49);
                          el desvío del R por operación sale del movimiento SIN signo (raíz de la media de R²), no del resultado
   G5 prop .............. plana antes de las 16:45 ET dentro de una sesión CME (Lucid y similares), y riesgo por operación con 1 micro
                          ≤ fracción declarada de la pérdida diaria / máxima del plan de referencia (`config/propfirms`)
@@ -52,7 +55,11 @@ ROOT = Path(__file__).resolve().parents[2]
 ZONAS = {"NY": "America/New_York", "LD": "Europe/London", "TK": "Asia/Tokyo"}
 FIN_ANALISIS = 20250731                                                 # ventana DESC/REP de A5 (la de calibración arranca 2025-08-05)
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]          # salida por HORA (motor único, 2026-12-01)
-UMBRALES = dict(friccion_R=0.08, mov_friccion=3.0, n_min=30, efecto_util_R=0.10, potencia=0.80, prop_riesgo_frac=0.25,
+# 2026-12-01 (revisión de Nico tras ORO-A5: «el rango tan acotado puede venir de cómo se generó»): con |mov|/fricción ≥ 3 la regla
+# necesitaba acertar la dirección con una ventaja de 1/3 del movimiento típico sólo para cubrir el costo: implausible (las reglas de
+# EdgeLab con ventaja real andan en 0,05–0,10 del movimiento por operación). ORO-A5 tenía mediana 5,6; gen_indices1 v1, 7,4.
+# Ahora: ventaja REQUERIDA = fricción / E|mov| ≤ EDGE_MAX_CREIBLE, y el MDE se compara con la fricción (misma unidad), no con 0,10 R.
+UMBRALES = dict(friccion_R=0.08, edge_max_creible=0.07, n_min=30, potencia=0.80, prop_riesgo_frac=0.25,
                 jaccard_max=0.6, flat_prop_ny="16:45")
 MICRO = {"NQ": "MNQ", "ES": "MES", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "CL": "MCL"}
 VALOR_PUNTO = {"NQ": 20, "ES": 50, "YM": 5, "RTY": 50, "GC": 100, "MNQ": 2, "MES": 5, "MYM": 0.5, "M2K": 5, "MGC": 10}
@@ -277,12 +284,14 @@ def viabilidad(reglas: list, ctx: dict, inst: str, familia: str = "GENERADOR") -
         g = dict(id=rg["id"], mecanismo=rg["mecanismo"], inst=inst, n_desc=n, por_anio=round(n / max(n_ses["DESC"], 1) * 252, 1),
                  n_rep_esp=round(tasa * n_ses["REP"], 1), n_hold_esp=round(tasa * n_ses["HOLDOUT"], 1),
                  friccion_R=round(float(np.median(fr / r)), 4) if n else None, friccion_R_micro=round(float(np.median(frm / r)), 4) if n else None,
-                 mov_friccion=round(float(np.median(mov) / fr), 2) if n else None, sd_R=round(sd, 3), mde_R=round(mde, 4), alfa=alfa,
+                 mov_friccion=round(float(np.mean(mov) / fr), 2) if n else None,
+                 edge_requerido=round(float(fr / np.mean(mov)), 4) if n and np.mean(mov) > 0 else None,
+                 sd_R=round(sd, 3), media_abs_R=round(float(np.mean(x)), 4) if n else None, mde_R=round(mde, 4), alfa=alfa,
                  prop_intradia=prop, riesgo_usd_micro=round(riesgo_usd_micro, 1))
         g["G1"] = bool(n and g["friccion_R"] <= UMBRALES["friccion_R"] and g["friccion_R_micro"] <= UMBRALES["friccion_R"] * 1.5)
-        g["G2"] = bool(n and g["mov_friccion"] >= UMBRALES["mov_friccion"])
+        g["G2"] = bool(n and g["edge_requerido"] is not None and g["edge_requerido"] <= UMBRALES["edge_max_creible"])
         g["G3"] = bool(n >= UMBRALES["n_min"] and g["n_rep_esp"] >= UMBRALES["n_min"] and g["n_hold_esp"] >= UMBRALES["n_min"])
-        g["G4"] = bool(mde <= UMBRALES["efecto_util_R"])
+        g["G4"] = bool(n and mde <= UMBRALES["edge_max_creible"] * g["media_abs_R"])   # detectar la ventaja creíble (misma vara que G2)
         g["G5"] = bool(prop and riesgo_usd_micro <= UMBRALES["prop_riesgo_frac"] * dll)
         g["G6"] = rg["mecanismo"] not in nr
         g["viable"] = g["G1"] and g["G2"] and g["G3"] and g["G4"] and g["G6"]          # G5 marca aptitud prop, no descarta
@@ -337,3 +346,45 @@ def expandir(plantillas: list, instrumentos: list) -> list:
                 r["inst"] = inst
                 reglas.append(r)
     return reglas
+
+
+# ------------------------------------------------------------------------------------------------- modo agrupado (2026-12-01)
+def retornos_diarios(ctx) -> pd.Series:
+    """Retorno de mercado por sesión (cierre a cierre), para la correlación entre instrumentos. Dato de mercado, no resultado de la regla."""
+    c = np.asarray(ctx["c"], float); ses = np.asarray(ctx["ses"], np.int64)
+    u, ini = np.unique(ses, return_index=True); fin = np.r_[ini[1:], len(ses)]
+    C = pd.Series(c[fin - 1], index=u)
+    return np.log(C).diff().dropna()
+
+
+def agrupar(V: pd.DataFrame, rets: dict) -> pd.DataFrame:
+    """G4 por MECANISMO: la misma regla (plantilla + celda) en todos sus instrumentos es UNA prueba. N efectivo de la lectura =
+    Σ n_i / (1 + (m̄ − 1)·ρ̄), con m̄ = instrumentos que operan el mismo día (de los días de cada regla, sin signo) y ρ̄ = correlación media
+    de los retornos diarios de mercado entre esos instrumentos. Pasa si G1, G2 y G3 valen en TODOS sus instrumentos y el MDE agrupado ≤ la
+    ventaja creíble (0,07 × media |R|)."""
+    from scipy.stats import norm
+    dias = V.attrs.get("dias", {})
+    V = V.copy(); V["grupo"] = [i.replace(f"_{x}", "", 1) for i, x in zip(V.id, V.inst)]
+    R = pd.DataFrame(rets).dropna(); rho = R.corr()
+    filas = []
+    for g, G in V.groupby("grupo"):
+        insts = list(G.inst); nl = float((G.n_rep_esp + G.n_hold_esp).sum())
+        sets = [{d for d, _ in dias.get(i, set())} for i in G.id]
+        union = set().union(*sets) if sets else set()
+        m = sum(len(x) for x in sets) / max(len(union), 1)
+        par = [rho.loc[a, b] for k, a in enumerate(insts) for b in insts[k + 1:] if a in rho and b in rho]
+        rb = float(np.mean(par)) if par else 0.0
+        neff = nl / (1 + (max(m, 1) - 1) * max(rb, 0))
+        alfa = float(G.alfa.iloc[0]); z = norm.ppf(1 - alfa) + norm.ppf(UMBRALES["potencia"])
+        sd = float(np.sqrt(np.average(G.sd_R ** 2, weights=G.n_desc.clip(lower=1))))
+        mar = float(np.average(G.media_abs_R, weights=G.n_desc.clip(lower=1)))
+        mde = z * sd / np.sqrt(neff) if neff > 0 else float("inf")
+        ok_ind = bool(G.G1.all() and G.G2.all() and (G.n_desc >= UMBRALES["n_min"]).all() and G.G6.all())
+        filas.append(dict(grupo=g, mecanismo=G.mecanismo.iloc[0], instrumentos=",".join(insts), n_lectura=round(nl), m_por_dia=round(m, 2),
+                          rho=round(rb, 2), n_efectivo=round(neff), mde_R=round(mde, 4), ventaja_creible_R=round(UMBRALES["edge_max_creible"] * mar, 4),
+                          edge_requerido_max=round(float(G.edge_requerido.max()), 4), G1_G2_G3_todos=ok_ind,
+                          prop_todos=bool(G.G5.all()), control=bool(G.get("control", pd.Series(False, index=G.index)).any())))
+    A = pd.DataFrame(filas)
+    A["G4_agrupado"] = A.mde_R <= A.ventaja_creible_R
+    A["viable"] = A.G1_G2_G3_todos & A.G4_agrupado & ~A.control
+    return A

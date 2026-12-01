@@ -1,0 +1,13 @@
+grupo,mecanismo,instrumentos,n_lectura,m_por_dia,rho,n_efectivo,mde_R,ventaja_creible_R,edge_requerido_max,G1_G2_G3_todos,prop_todos,control,G4_agrupado,viable,completo,elegida,motivo
+AER,asia_reversion_sesion,"NQ,ES,YM,RTY,GC",596,1.87,0.55,403,0.094,0.0354,0.048,True,True,False,False,False,True,False,falla G4 agrupado (potencia)
+AFS,falso_quiebre_manana_sesion,"NQ,ES,YM,RTY,GC",5822,3.26,0.55,2591,0.0241,0.0207,0.1192,False,True,False,False,False,True,False,falla G1/G2/G3 en algún instrumento
+GVZ,gvz_compresion_oro_sesion,GC,402,1.0,0.0,402,0.0825,0.0299,0.0537,True,True,False,False,False,False,False,no cubre todos los instrumentos de la campaña
+LNR,londres_a_nueva_york_rev,"NQ,ES,YM,RTY,GC",737,1.88,0.55,497,0.076,0.0307,0.0804,False,True,False,False,False,True,False,falla G1/G2/G3 en algún instrumento
+LUN,lunes_reversion_semana_previa,"NQ,ES,YM,RTY,GC",165,1.72,0.55,118,0.1484,0.0294,0.0733,False,True,False,False,False,True,False,falla G1/G2/G3 en algún instrumento
+NDR_u0p4,noche_vs_dia_reversion,"NQ,ES,YM,RTY,GC",2058,2.14,0.55,1261,0.0453,0.0293,0.0737,False,True,False,False,False,True,False,falla G1/G2/G3 en algún instrumento
+NDR_u0p7,noche_vs_dia_reversion,"NQ,ES,YM,RTY,GC",611,1.73,0.55,435,0.0821,0.0316,0.0668,True,True,False,False,False,True,False,falla G4 agrupado (potencia)
+SES_SIEMPRE,control_sesion,"NQ,ES,YM,RTY,GC",7943,4.35,0.55,2787,0.0334,0.0321,0.0526,True,True,True,False,False,True,False,control de exposición (no se nomina)
+VCS_u0p7,compresion_precio_sesion,"NQ,ES,YM,RTY,GC",477,1.98,0.55,309,0.0781,0.0239,0.0604,True,True,False,False,False,True,False,falla G4 agrupado (potencia)
+VCS_u0p8,compresion_precio_sesion,"NQ,ES,YM,RTY,GC",1264,2.24,0.55,750,0.0544,0.0262,0.0597,True,True,False,False,False,True,False,falla G4 agrupado (potencia)
+VIE,viernes_reversion_sesion,"NQ,ES,YM,RTY,GC",278,1.96,0.55,182,0.0984,0.0225,0.1143,False,True,False,False,False,True,False,falla G1/G2/G3 en algún instrumento
+VIS,vispera_feriado,"NQ,ES,YM,RTY,GC",269,4.39,0.55,94,0.1573,0.0273,0.0654,True,True,False,False,False,True,False,falla G4 agrupado (potencia)
