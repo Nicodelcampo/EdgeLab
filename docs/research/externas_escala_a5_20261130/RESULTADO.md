@@ -13,3 +13,10 @@ Estado: RESULTADO — campaña pre-registrada en `PREREGISTRO.md` (198 pruebas).
 
 Siguiente paso posible: Gaussian Trend en H4 como familia propia en la fábrica (más instrumentos → más N) y réplica en RTY/EMD, que
 quedaron reservados. El neto es chico frente a la fricción: sólo el subconjunto operable tiene margen.
+
+## Actualización 2026-12-01: confirmación sin forward
+Ver `../gaussian_h4_sin_forward_20261201/RESULTADO.md`.
+- **Transferencia a 8 mercados no accionarios:** el bruto se transfiere y supera al placebo de exposición (t 3,1 / 2,6), pero el neto es
+  negativo (−0,03 / −0,06 R). Confianza como estrategia neta multi-activo: **BAJA**.
+- **En los índices de EE. UU.** sigue viva y sin potencia.
+- **Piso de 0,5 pts** en `emitir_espaciadas`: afecta a toda traducción usada en instrumentos de precio bajo.
