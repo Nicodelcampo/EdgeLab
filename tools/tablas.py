@@ -70,7 +70,10 @@ def insumos_externos(modulo) -> list:
     """K54 (2026-11-19): un módulo que lee los parquets de CBOE o del calendario (viven en el dataset M1NT8) los necesita también en el kernel
     de ticks; sin ellos cae a su respaldo en silencio y ticks y M1 miden reglas distintas (FM7 de FLUJOS-MACRO: 42/209 sesiones comunes)."""
     from edgelab.research.fuentes_ticks import M1NT8_DATASET
-    src = Path(importlib.import_module(modulo).__file__).read_text(encoding="utf-8")
+    # 2026-12-01: también en sus dependencias del repo (un módulo generado importa `generador_viable`, que es quien lee el calendario:
+    # GEN-SESION2/VIS calibró con 0 sesiones comunes porque el kernel de ticks no tenía el parquet)
+    ruta = Path(importlib.import_module(modulo).__file__).resolve().relative_to(ROOT).as_posix()
+    src = "".join((ROOT / f).read_text(encoding="utf-8-sig") for f in TB._deps_nivel_superior(ruta, []))
     return [M1NT8_DATASET] if ("cboe_volatility_daily" in src or "us_market_events_calendar" in src) else []
 
 
