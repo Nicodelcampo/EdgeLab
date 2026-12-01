@@ -18,24 +18,26 @@ from sqx_correr_familia import SQX_DIR  # noqa: E402
 import sqx_lote as LOTE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+PLAN = os.environ.get("SQX_PLAN", "PLAN_T4.csv")            # tanda 5: SQX_PLAN=PLAN_T5.csv y SQX_PREFIJO=T5
+PREF = os.environ.get("SQX_PREFIJO", "T4")
 CLAVE = {"NQ": "FUT_NQ", "ES": "FUT_ES", "YM": "FUT_YM", "RTY": "FUT_RTY", "GC": "GC", "SI": "SI_EST7", "CL": "CL_EST7", "HG": "HG_EST7",
          "NG": "NG_EST7", "EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "USDJPY": "USDJPY"}
 
 
 def main(corrida, familias="", instrumentos="", pre=""):
     os.environ["SQX_DESDE"] = "2003.6.1"
-    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/PLAN_T4.csv", encoding="utf-8")))
+    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/" + PLAN, encoding="utf-8")))
     if familias: filas = [r for r in filas if r["familia"] in familias.split(",")]
     for inst in sorted({r["instrumento"] for r in filas}):
         if instrumentos and inst not in instrumentos.split(","): continue
-        lote = SQX_DIR / f"user/mcp-work/lote_t4_{inst}"
+        lote = SQX_DIR / f"user/mcp-work/lote_{PREF.lower()}_{inst}"
         if lote.exists(): shutil.rmtree(lote)
         lote.mkdir(parents=True)
         for r in filas:
             p = SQX_DIR / "user/mcp-work/fabrica" / r["familia"] / f"{pre}{r['estrategia']}.sqx"
             if r["instrumento"] == inst: shutil.copy(p, lote / p.name)
         sys.argv = ["sqx_lote.py"]
-        LOTE.main(CLAVE[inst], f"user/mcp-work/lote_t4_{inst}", str(ROOT / "sqx/fabrica" / f"{corrida}_{inst}"))
+        LOTE.main(CLAVE[inst], f"user/mcp-work/lote_{PREF.lower()}_{inst}", str(ROOT / "sqx/fabrica" / f"{corrida}_{inst}"))
         print("listo", inst, flush=True)
         import sqx_vivo; sqx_vivo.main()                 # resultados en vivo tras cada lote
     return 0
@@ -54,12 +56,12 @@ def placebos(desde, hasta, instrumentos=""):
     from sqx_plantillas import SIMBOLO
     from sqx_correr_familia import llamar
     os.environ["SQX_DESDE"] = "2003.6.1"
-    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/PLAN_T4.csv", encoding="utf-8")))
+    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/" + PLAN, encoding="utf-8")))
     for inst in sorted({r["instrumento"] for r in filas}):
         if instrumentos and inst not in instrumentos.split(","): continue
         sym = SIMBOLO[CLAVE[inst]]
         csvp = SQX_DIR / "user/mcp-work/csv" / f"{sym}-M1-.csv"
-        lote = SQX_DIR / f"user/mcp-work/lote_t4n_{inst}"
+        lote = SQX_DIR / f"user/mcp-work/lote_{PREF.lower()}n_{inst}"
         if lote.exists(): shutil.rmtree(lote)
         lote.mkdir(parents=True)
         for r in filas:
@@ -71,7 +73,7 @@ def placebos(desde, hasta, instrumentos=""):
                 PL.main(str(csvp), sym, INSTRUMENTO.get(inst, "USATECH.IDX_dukascopy"), s, "barras")
                 esperar_import(nom, SQX_DIR / "user/mcp-work/nulos" / f"{nom}.csv")
             sys.argv = ["sqx_lote.py"]
-            LOTE.main(CLAVE[inst], f"user/mcp-work/lote_t4n_{inst}", str(ROOT / "sqx/fabrica" / f"T4_{inst}_nulo_s{s}"), "--nulo", f"b{s}")
+            LOTE.main(CLAVE[inst], f"user/mcp-work/lote_{PREF.lower()}n_{inst}", str(ROOT / "sqx/fabrica" / f"{PREF}_{inst}_nulo_s{s}"), "--nulo", f"b{s}")
             print("listo", inst, "semilla", s, flush=True)
             import sqx_vivo; sqx_vivo.main()
         if csvp.exists(): csvp.unlink()                    # el export intermedio pesa cientos de MB
