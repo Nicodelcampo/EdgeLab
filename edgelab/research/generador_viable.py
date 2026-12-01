@@ -288,7 +288,10 @@ def viabilidad(reglas: list, ctx: dict, inst: str, familia: str = "GENERADOR") -
         alfa = LibroLord().nivel(familia)
     except Exception:
         alfa = 0.01
-    from scipy.stats import norm
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from scipy.stats import norm
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar edgelab/research/generador_viable.py") from _e
     z = norm.ppf(1 - alfa) + norm.ppf(UMBRALES["potencia"])
     nr = _no_repetir(); filas = []
     for rg in reglas:
@@ -388,7 +391,10 @@ def agrupar(V: pd.DataFrame, rets: dict) -> pd.DataFrame:
     Σ n_i / (1 + (m̄ − 1)·ρ̄), con m̄ = instrumentos que operan el mismo día (de los días de cada regla, sin signo) y ρ̄ = correlación media
     de los retornos diarios de mercado entre esos instrumentos. Pasa si G1, G2 y G3 valen en TODOS sus instrumentos y el MDE agrupado ≤ la
     ventaja creíble (0,07 × media |R|)."""
-    from scipy.stats import norm
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from scipy.stats import norm
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar edgelab/research/generador_viable.py") from _e
     dias = V.attrs.get("dias", {})
     V = V.copy(); V["grupo"] = [i.replace(f"_{x}", "", 1) for i, x in zip(V.id, V.inst)]
     R = pd.DataFrame(rets).dropna(); rho = R.corr()

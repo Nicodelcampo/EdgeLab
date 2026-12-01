@@ -118,7 +118,10 @@ def _prueba(serie, ses):
     """t sobre las sumas por fecha de sesión (agrupa mercados que se mueven juntos)."""
     d = pd.Series(np.asarray(serie, float)).groupby(np.asarray(ses)).sum()
     t, n = _t(d.to_numpy())
-    from scipy.stats import norm
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from scipy.stats import norm
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/gaussian_h4_sin_forward.py") from _e
     return dict(t=t, dias=n, p=float(norm.sf(t)) if t == t else 1.0)
 
 

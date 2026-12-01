@@ -22,3 +22,13 @@ Ver `../gaussian_h4_sin_forward_20261201/RESULTADO.md`.
 - **Piso de 0,5 pts** en `emitir_espaciadas`: afecta a toda traducción usada en instrumentos de precio bajo.
 - **Corrección 2026-12-01:** la primera lectura de la confirmación usó un reloj equivocado en 5 mercados. Con el reloj corregido: bruto
   +0,085 / +0,045, placebo t 3,15 / 2,13 y neto −0,013 / −0,054. El veredicto (BAJA) no cambia.
+
+## Diagnóstico de mecanismo (agregado el 2026-12-01 para la guarda K55/K56)
+Diagnóstico de grilla: familia Gaussian Trend H4, 7 variantes V132–V137 y V139, en DESC (`tools/diagnostico_grilla.py` sobre
+`OPS_DESC_REP.csv.gz`, contando sólo las filas con operación). Lectura:
+- operaciones por celda 1.150 / 2.228 / 3.639 (mín / mediana / máx), sin celdas casi vacías;
+- **número efectivo de variantes 2,21:** la «meseta» de V132–V139 son ≈ 2 reglas distintas, no 7 confirmaciones independientes;
+- ninguna perilla inerte.
+
+Episodios: los dos nominados tienen el 85 % de los años con bruto positivo en DESC (detalle por año en `DESC.json`). El archivo de
+operaciones guarda la presencia de operación por variante (1/0), no el R: los episodios en R salen de `DESC.json`, no de este diagnóstico.
