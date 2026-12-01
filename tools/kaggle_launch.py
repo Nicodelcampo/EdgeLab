@@ -13,7 +13,7 @@ from data_inventory import list_files
 
 def _curl(url):
     from kaggle_auth import curl_auth
-    r=subprocess.run(["curl","-sS","-m","120",*curl_auth(url),url],capture_output=True,text=True);return json.loads(r.stdout)
+    r=subprocess.run(["curl","-sS","-m","120",*curl_auth(url),url],capture_output=True,text=True,encoding="utf-8",errors="replace");return json.loads(r.stdout)
 def version_of(ds):
     """Versión actual del dataset en Kaggle (se registra al lanzar; no se usa `latest` a ciegas)."""
     owner,slug=ds.split("/");return _curl(f"https://www.kaggle.com/api/v1/datasets/view/{owner}/{slug}").get("currentVersionNumber")
@@ -66,7 +66,7 @@ def main():
     script_path=inject_manifest(a.script,manifest,dict(x.split('=',1) for x in a.env))
     cmd=[sys.executable,str(ROOT/"tools/kaggle_kernel.py"),"push","--slug",a.slug,"--title",a.title or a.slug.split("/")[1],"--script",script_path]+(["--gpu"] if a.gpu else [])+(["--internet"] if a.internet else [])
     for d in datasets:cmd+=["--dataset",d]
-    out=subprocess.run(cmd,capture_output=True,text=True).stdout;print(out)
+    out=subprocess.run(cmd,capture_output=True,text=True,encoding="utf-8",errors="replace").stdout;print(out)
     if '"hasError":false' in out or '"error":""' in out:                                     # registro común de lanzamientos de la cuenta (tope diario de prudencia)
         try:
             sys.path.insert(0,str(ROOT));from edgelab.autopilot import account;account.record(a.slug)

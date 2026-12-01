@@ -45,10 +45,16 @@ def llamar(tool, args):
     except Exception: return txt
 
 
-def proyecto(inst, desde="2012.2.1", nulo=None):
-    """Proyecto Retester del instrumento; con `nulo` (p. ej. 'b1') usa el placebo NULO_<símbolo>_M1_<nulo> en FABRICA_SQX_NULO_<inst>."""
+def proyecto(inst, desde="2012.2.1", nulo=None, recrear=False):
+    """Proyecto Retester del instrumento; con `nulo` (p. ej. 'b1') usa el placebo NULO_<símbolo>_M1_<nulo> en FABRICA_SQX_NULO_<inst>.
+    `recrear` (2026-12-01): tras un reinicio de SQX los proyectos placebo quedaron con «Project has unresolved resources» y no arrancaban
+    (corrida de 0 s, 0 operaciones, sin error). El proyecto roto se RENOMBRA (no se borra) y se clona uno nuevo desde FABRICA_SQX_NQ."""
     nombre = f"FABRICA_SQX_NULO_{inst}" if nulo else f"FABRICA_SQX_{inst}"
     existentes = json.dumps(llamar("list_projects", {}))
+    if recrear and (f'"name": "{nombre}"' in existentes or f'"name":"{nombre}"' in existentes):
+        import time as _t
+        llamar("manage_project", {"action": "rename", "name": nombre, "newName": f"{nombre}_ROTO_{int(_t.time())}"})
+        existentes = json.dumps(llamar("list_projects", {}))
     if f'"name": "{nombre}"' not in existentes and f'"name":"{nombre}"' not in existentes:
         llamar("manage_project", {"action": "clone", "name": "FABRICA_SQX_NQ"})
         llamar("manage_project", {"action": "rename", "name": "FABRICA_SQX_NQ(2)", "newName": nombre})

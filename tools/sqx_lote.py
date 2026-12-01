@@ -18,6 +18,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sqx_correr_familia import llamar, proyecto, SQX_DIR  # noqa: E402
 
 
+def _correr(proj, carpeta_sqx, nombres):
+    for intento in range(3):                 # si la corrida deja el databank incompleto (datos recién importados), se repite
+        llamar("manage_databank", {"action": "clear", "project": proj, "databank": "Results"})
+        r = llamar("manage_databank", {"action": "load_reports", "project": proj, "databank": "Results", "folder": carpeta_sqx})
+        print("cargadas:", str(r)[:200], flush=True)
+        for _ in range(60):                  # la carga es asíncrona: esperar a que el databank tenga todas antes de correr
+            if _filas(proj) >= len(nombres): break
+            time.sleep(5)
+        rr = llamar("run_project", {"name": proj})
+        if "unresolved" in str(rr).lower() or "cannot start" in str(rr).lower():
+            print(f"{proj} no arranca: {str(rr)[:200]}", flush=True); return
+        while True:
+            w = llamar("wait_for_project", {"name": proj, "timeoutSeconds": 300})
+            if (w.get("done") if isinstance(w, dict) else False): break
+        if _filas(proj) >= len(nombres): return
+        print(f"intento {intento + 1}: databank incompleto ({_filas(proj)}/{len(nombres)}), se repite", flush=True)
+        time.sleep(30)
+
+
+def _operaciones_totales(proj) -> int:
+    """Suma de operaciones del databank: 0 en TODAS las estrategias = el proyecto no corrió (el caso del 2026-12-01 no daba error)."""
+    q = llamar("query_databank", {"name": proj, "databank": "Results", "columns": "# of trades (IS)", "limit": 500})
+    if not isinstance(q, dict): return 0
+    tot = 0
+    for fila in q.get("rows", []):
+        v = fila["values"][0] if isinstance(fila, dict) and fila.get("values") else (fila[0] if isinstance(fila, list) else None)
+        try: tot += int(float(v))
+        except (TypeError, ValueError): pass
+    return tot
+
+
 def _filas(proj) -> int:
     q = llamar("query_databank", {"name": proj, "databank": "Results", "columns": "# of trades (IS)", "limit": 1})
     return int(q.get("totalRows", 0)) if isinstance(q, dict) else 0
@@ -37,20 +68,14 @@ def main(inst, carpeta_sqx, salida, *resto):
     asegurar_memoria()                       # SQX cachea cada símbolo: reinicia antes del 85 % que bloquea con un diálogo
     proj = proyecto(inst, nulo=nulo)
     t0 = time.time()
-    for intento in range(3):                 # si la corrida deja el databank incompleto (datos recién importados), se repite
-        llamar("manage_databank", {"action": "clear", "project": proj, "databank": "Results"})
-        r = llamar("manage_databank", {"action": "load_reports", "project": proj, "databank": "Results", "folder": carpeta_sqx})
-        print("cargadas:", str(r)[:200], flush=True)
-        for _ in range(60):                  # la carga es asíncrona: esperar a que el databank tenga todas antes de correr
-            if _filas(proj) >= len(nombres): break
-            time.sleep(5)
-        llamar("run_project", {"name": proj})
-        while True:
-            w = llamar("wait_for_project", {"name": proj, "timeoutSeconds": 300})
-            if (w.get("done") if isinstance(w, dict) else False): break
-        if _filas(proj) >= len(nombres): break
-        print(f"intento {intento + 1}: databank incompleto ({_filas(proj)}/{len(nombres)}), se repite", flush=True)
-        time.sleep(30)
+    for vuelta in range(2):                  # 2026-12-01: si el proyecto no arranca (corrida vacía), se recrea UNA vez
+        _correr(proj, carpeta_sqx, nombres)
+        if _operaciones_totales(proj) > 0: break
+        if vuelta == 0:
+            print(f"corrida vacía en {proj} (0 operaciones en todas): se recrea el proyecto", flush=True)
+            proj = proyecto(inst, nulo=nulo, recrear=True)
+    else:
+        raise SystemExit(f"{proj}: 0 operaciones en todas las estrategias aun con proyecto recreado: no se exporta nada")
     t1 = time.time()
     print(f"{len(nombres)} estrategias en {t1 - t0:.0f} s ({(t1 - t0) / max(len(nombres), 1):.1f} s c/u)", flush=True)
     resumen, distintas = [], []
