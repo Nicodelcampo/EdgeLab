@@ -26,7 +26,7 @@ CLAVE = {"NQ": "FUT_NQ", "ES": "FUT_ES", "YM": "FUT_YM", "RTY": "FUT_RTY", "GC":
 
 def main(corrida, familias="", instrumentos="", pre=""):
     os.environ["SQX_DESDE"] = "2003.6.1"
-    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/" + PLAN, encoding="utf-8")))
+    filas = list(csv.DictReader(open(ROOT / ("docs/research/fabrica_sqx_20261130/" + PLAN), encoding="utf-8")))
     if familias: filas = [r for r in filas if r["familia"] in familias.split(",")]
     for inst in sorted({r["instrumento"] for r in filas}):
         if instrumentos and inst not in instrumentos.split(","): continue
@@ -56,7 +56,7 @@ def placebos(desde, hasta, instrumentos=""):
     from sqx_plantillas import SIMBOLO
     from sqx_correr_familia import llamar
     os.environ["SQX_DESDE"] = "2003.6.1"
-    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/" + PLAN, encoding="utf-8")))
+    filas = list(csv.DictReader(open(ROOT / ("docs/research/fabrica_sqx_20261130/" + PLAN), encoding="utf-8")))
     for inst in sorted({r["instrumento"] for r in filas}):
         if instrumentos and inst not in instrumentos.split(","): continue
         sym = SIMBOLO[CLAVE[inst]]
