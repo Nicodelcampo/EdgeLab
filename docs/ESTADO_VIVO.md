@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-11-30
+Fecha: 2026-12-01
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v5 (2026-11-28)
-- Contador global: `814` campanas / `538,657,828` pruebas registradas
+- Contador global: `820` campanas / `538,658,188` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -30,7 +30,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
   - `F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO` (2026-11-29): El motor V2 configurado (fechado + P1 Top-10, regenerar cada 12 m) confirma en su HOLDOUT A…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (76 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (77 vigentes en FACTORES.jsonl)
+- `F-ORO-INTRADIA-NO-PAGA-COSTO` (2026-12-01): Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX,…
 - `F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES` (2026-11-30): C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SL…
 - `F-C2VZ-VENTAJA-NOCTURNA` (2026-11-30): La ventaja de C2_VZ (compra con compresión de VXN/VIX y VIX9D) se cobra de no…
 - `F-FLUJOS-INST-20Y` (2026-11-28): 4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx…
@@ -64,8 +65,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-FRANKLIN-FILTRO-ATR-NO-SIRVE-POR-MES` (2026-11-19): Franklin sólo en días de ATR alto (mejora de MEJORA-SF) medido por mes en el…
 - `F-EXTERNAS28-DUAL-THRUST` (2026-11-19): Catálogo externo de 28 estrategias (114 variantes) en M1 de futuros con A5
 - `F-EXTERNAS-ESTRUCTURALES-REFUTADA` (2026-11-19): 8 reglas externas con stop estructural (Gao 30m, Dual Thrust, Dynamic Breakou…
-- `F-CRASH-VIX-INVERTIDA-REFUTADO` (2026-11-19): Filtro de crash 'no comprar la reversión corta con VIX9D/VIX ≥ 1' (IBS, Doubl…
-- Ver lista completa `NO_REPETIR` (76) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (77) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

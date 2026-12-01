@@ -825,10 +825,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (76)
+## NO_REPETIR (77)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX, momentum, almuerzo, dato 08:30, hora grande, compresión GVZ/realizada, Asia, Londres→NY, viernes, post-COMEX (19 reglas que pasan fricción, stop 0,75·ATR20, salida por hora)** (`F-ORO-INTRADIA-NO-PAGA-COSTO`, 2026-12-01, sesion)
+  - Efecto: DESC A5 2008–2025 (Kaggle M1NT8): 0/19 nominadas; brutos −0,04…+0,02 R con MDE 0,014–0,07 en las frecuentes; fricción ≈ 0,04 R → neto −0,02…−0,08. La venta hacia los fixings supera a su control (PM +0,018 p 0,043; AM +0,013 p 0,025) pero no pasa BH ni calibra: sesgo de horario, no operable
+  - Dónde: GC M1 de NT8 2008–2025
+  - Siguiente: No repetir reglas intradía de una decisión por día en oro con salida por hora; el oro vuelve a escalas largas (tendencia) o a ejecución de menor fricción. El sesgo de fixings sólo como información de horario.
+  - Evidencia: `docs/research/oro_a5_20261201/RESULTADO.md`, `docs/research/oro_a5_20261201/DESC.json`
 - **C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SLV, USO y DBC** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
   - Efecto: Canasta 11 ETF, 290 meses, 3 pb + exceso de caja: Sharpe −0,32 (t −1,57) EN_CONTRA; FX bruto −0,02 y neto −0,82 (t −3,72); materias primas bruto 0,09. En Tesoros el bruto existe: 0,68 (t 3,36), 0,43 en exceso (t 2,1), 0,28 con 1,5 pb, 0,13 con 3 pb.
   - Dónde: FXE FXY FXA FXB UUP SLV USO DBC (diario Yahoo ajustado 2006–2026)
