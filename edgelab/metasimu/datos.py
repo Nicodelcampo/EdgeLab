@@ -65,12 +65,19 @@ class SerieActiva:
     df: pd.DataFrame      # columns: c, [o,h,l,v], fecha (int YYYYMMDD), dow (int), fric_rt_pct (float)
 
 
+INVERSE_QUOTED_CME = {"6J"}
+
+
 def _friccion_cme_pct(inst: str, close_ser: pd.Series) -> pd.Series:
-    if inst in ("6J",):
+    if inst in INVERSE_QUOTED_CME:
         with costos.estimados_permitidos(PRE_PATH):
             pts = float(costos.friccion_rt_puntos(inst, "base"))
     else:
         pts = float(costos.friccion_rt_puntos(inst, "base"))
+    # CME 6J cotiza en USD/JPY (~0.0085), mientras Dukascopy USDJPY cotiza en JPY/USD (~115):
+    # la conversión porcentual exacta de pts_usd sobre precio x = JPY/USD es pts_usd * x.
+    if inst in INVERSE_QUOTED_CME and float(close_ser.median()) > 1.0:
+        return (pts * close_ser.clip(lower=1e-6)).astype(np.float64)
     return (pts / close_ser.clip(lower=1e-6)).astype(np.float64)
 
 

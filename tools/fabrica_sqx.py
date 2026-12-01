@@ -97,6 +97,19 @@ def _col(df: pd.DataFrame, clave: str) -> str | None:
     return None
 
 
+def _friccion_en_unidades_serie(fut: str, fr_pts: float, p_abre: pd.Series, p_cierra: pd.Series) -> np.ndarray:
+    """Convierte la fricción canónica en puntos del futuro a puntos de la serie exportada por SQX.
+
+    Para CME `6J` (cotizado en USD/JPY ~0.0085) cuando la serie SQX es `USDJPY` (JPY/USD ~100-155),
+    la fricción exacta en JPY por USD es Δ(1/x) -> fr_usd * p_abre * p_cierra (~0.025-0.035 JPY).
+    """
+    pa = pd.to_numeric(p_abre, errors="coerce").to_numpy(dtype=float)
+    pc = pd.to_numeric(p_cierra, errors="coerce").to_numpy(dtype=float)
+    if fut == "6J" and len(pa) and float(np.nanmedian(pa)) > 1.0:
+        return float(fr_pts) * np.abs(pa * pc)
+    return np.full(len(pa), float(fr_pts), dtype=float)
+
+
 def ingerir(carpeta: str) -> pd.DataFrame:
     """Lee `<carpeta>/<corrida>/trades/<estrategia>.csv` (export de SQX). El nombre de la estrategia en SQX debe ser el `estrategia` del plan
     (p. ej. F01__NQ__k0.5); el placebo lleva el prefijo NULO_. Fricción canónica por operación según el instrumento del plan."""
@@ -129,6 +142,7 @@ def ingerir(carpeta: str) -> pd.DataFrame:
             print("sin costo canónico, se omite:", nombre, e)
             continue
         bruto = lado * (pd.to_numeric(d[cpc]) - pd.to_numeric(d[cpa]))
+        fr_vec = _friccion_en_unidades_serie(fut, float(fr), d[cpa], d[cpc])
         salida = pd.to_datetime(d[cc])
         # ADENDA_V3: el día de la operación es el de Nueva York (los símbolos de SQX están en NY + 7 h: una salida a las 17:00-24:00 de
         # NY caía en el día siguiente). La semilla del placebo sale del nombre de la corrida (`*_nulo_s<k>`; sin sufijo = 1).
@@ -136,7 +150,7 @@ def ingerir(carpeta: str) -> pd.DataFrame:
         sem = int(f.parent.parent.name.rsplit("_s", 1)[1]) if nulo and "_nulo_s" in f.parent.parent.name else (1 if nulo else 0)
         filas.append(pd.DataFrame({"estrategia": base, "nulo": nulo, "semilla": sem, "familia": p.loc[base, "familia"], "instrumento": inst,
                                    "arquetipo": p.loc[base, "arquetipo"], "estado": p.loc[base, "estado"], "salida": salida, "dia": dia,
-                                   "bruto": bruto.values, "neto": (bruto - fr).values}))
+                                   "bruto": bruto.values, "neto": (bruto.to_numpy(dtype=float) - fr_vec)}))
     o = pd.concat(filas, ignore_index=True)
     o = o[o.dia < "2026-09-30"]
     o["bloque"] = [a5_bloque(int(x.strftime("%Y%m%d"))) for x in o.dia]
@@ -263,11 +277,14 @@ def viabilidad(o: pd.DataFrame) -> pd.DataFrame:
         desde = max(pd.Timestamp(INICIO), ini[e]).strftime("%Y-%m-%d")
         n_desc, n_rep, n_hol = (len(sesiones(b, desde)) for b in ("DESC", "REP", "HOLDOUT"))
         tasa = r.ops / max(n_desc, 1)
+        edge_req = round(float(r.fric / r.mov), 4) if r.mov > 0 else float("inf")
         filas.append(dict(estrategia=e, ops_desc=int(r.ops), ops_rep_esp=round(tasa * n_rep, 1), ops_holdout_esp=round(tasa * n_hol, 1),
-                          ratio_mov_friccion=round(r.mov / r.fric, 2) if r.fric > 0 else float("inf")))
+                          ratio_mov_friccion=round(r.mov / r.fric, 2) if r.fric > 0 else float("inf"),
+                          edge_requerido=edge_req))
     v = pd.DataFrame(filas).set_index("estrategia")
     v["V1_frecuencia"] = (v.ops_desc >= MIN_OPS) & (v.ops_rep_esp >= MIN_OPS_LECTURA) & (v.ops_holdout_esp >= MIN_OPS_LECTURA)
     v["V2_mov_friccion"] = v.ratio_mov_friccion >= RATIO_MOV_FRICCION
+    v["V2_honesta"] = v.edge_requerido <= 0.07
     v["viable"] = v.V1_frecuencia & v.V2_mov_friccion
     return v
 
