@@ -3,7 +3,7 @@
 Junta los `.sqx` ya generados (`tools/sqx_plantillas.py <FAM> user/mcp-work/fabrica/<FAM>`) en `user/mcp-work/lote_<INST>` y deja las
 operaciones en `sqx/fabrica/<corrida>_<INST>/trades` (la ingesta las toma por nombre de estrategia).
 
-  python tools/sqx_tanda.py <corrida> <familias separadas por coma>
+  python tools/sqx_tanda.py <corrida> <familias separadas por coma> [instrumentos separados por coma]
 """
 from __future__ import annotations
 
@@ -19,10 +19,12 @@ import sqx_lote as LOTE  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main(corrida, familias):
+def main(corrida, familias, instrumentos=None):
     fams = familias.split(",")
+    solo = set(instrumentos.split(",")) if instrumentos else None
     filas = [r for r in csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/PLAN_CORRIDAS.csv", encoding="utf-8")) if r["familia"] in fams]
     for inst in sorted({r["instrumento"] for r in filas}):
+        if solo and inst not in solo: continue
         lote = SQX_DIR / f"user/mcp-work/lote_{inst}"
         if lote.exists(): shutil.rmtree(lote)
         lote.mkdir(parents=True)
