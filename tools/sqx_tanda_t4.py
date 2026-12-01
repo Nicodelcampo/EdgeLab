@@ -37,8 +37,47 @@ def main(corrida, familias="", instrumentos="", pre=""):
         sys.argv = ["sqx_lote.py"]
         LOTE.main(CLAVE[inst], f"user/mcp-work/lote_t4_{inst}", str(ROOT / "sqx/fabrica" / f"{corrida}_{inst}"))
         print("listo", inst, flush=True)
+        import sqx_vivo; sqx_vivo.main()                 # resultados en vivo tras cada lote
+    return 0
+
+
+
+
+INSTRUMENTO = {"GC": "XAUUSD_dukascopy", "EURUSD": "EURUSD_dukascopy", "GBPUSD": "GBPUSD_dukascopy", "USDJPY": "USDJPY_dukascopy"}
+
+
+def placebos(desde, hasta, instrumentos=""):
+    """Placebo de la tanda 4: por instrumento y semilla sintetiza el placebo `barras` del símbolo real (export de SQX → sqx_placebo_local),
+    lo importa y corre en lote los NULO_ de las 48. Salida: sqx/fabrica/T4_<INST>_nulo_s<k> (la ingesta toma la semilla del nombre)."""
+    import sqx_placebo_local as PL
+    from sqx_placebo_semillas import _existe, esperar_import
+    from sqx_plantillas import SIMBOLO
+    from sqx_correr_familia import llamar
+    os.environ["SQX_DESDE"] = "2003.6.1"
+    filas = list(csv.DictReader(open(ROOT / "docs/research/fabrica_sqx_20261130/PLAN_T4.csv", encoding="utf-8")))
+    for inst in sorted({r["instrumento"] for r in filas}):
+        if instrumentos and inst not in instrumentos.split(","): continue
+        sym = SIMBOLO[CLAVE[inst]]
+        csvp = SQX_DIR / "user/mcp-work/csv" / f"{sym}-M1-.csv"
+        lote = SQX_DIR / f"user/mcp-work/lote_t4n_{inst}"
+        if lote.exists(): shutil.rmtree(lote)
+        lote.mkdir(parents=True)
+        for r in filas:
+            if r["instrumento"] == inst: shutil.copy(SQX_DIR / "user/mcp-work/fabrica" / r["familia"] / f"NULO_{r['estrategia']}.sqx", lote)
+        for s in range(int(desde), int(hasta) + 1):
+            nom = f"NULO_{sym}_M1_b{s}"
+            if not _existe(nom):
+                if not csvp.exists(): llamar("export_data_csv", {"symbols": sym, "timeframe": "M1", "waitSeconds": 300})
+                PL.main(str(csvp), sym, INSTRUMENTO.get(inst, "USATECH.IDX_dukascopy"), s, "barras")
+                esperar_import(nom, SQX_DIR / "user/mcp-work/nulos" / f"{nom}.csv")
+            sys.argv = ["sqx_lote.py"]
+            LOTE.main(CLAVE[inst], f"user/mcp-work/lote_t4n_{inst}", str(ROOT / "sqx/fabrica" / f"T4_{inst}_nulo_s{s}"), "--nulo", f"b{s}")
+            print("listo", inst, "semilla", s, flush=True)
+            import sqx_vivo; sqx_vivo.main()
+        if csvp.exists(): csvp.unlink()                    # el export intermedio pesa cientos de MB
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(*sys.argv[1:]))
+    a = sys.argv[1:]
+    raise SystemExit(placebos(*a[1:]) if a and a[0] == "placebos" else main(*a))
