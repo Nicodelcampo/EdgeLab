@@ -51,6 +51,11 @@ EXCLUIDAS = {  # motivo fijado ANTES de mirar desenlaces (mecanismo o escala de 
     "EXT-OA-EXPECTED-MOVE-WALL": "regla de opciones: no aplica al futuro",
 }
 ESCALAS = (15, 60, 240)                   # minutos: M15, H1, H4
+# Calentamiento común (2026-11-30): las `senales()` devuelven vacío con menos de N velas (máximo: 110, Connors RSI2). Es un mínimo de largo,
+# no una mirada al futuro, pero hace que una señal en la vela j dependa de cuántas velas hay DESPUÉS en un prefijo corto (el preflight lo
+# detectó en datos sintéticos de 60 días en H4). Se ignoran las señales de las primeras 200 velas del marco, igual para todas: en 20 años
+# sólo toca el arranque de 2006.
+CALENTAMIENTO = 200
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin")]
 VARIANTES = [(m, p, tf) for tf in ESCALAS for m in INCLUIDAS for p in A.variantes(m)]
 DEFINICIONES = [f"E{tf}V{i:03d}" for i, (_, _, tf) in enumerate(VARIANTES)]
@@ -66,16 +71,28 @@ def mapa() -> list[dict]:
 
 def velas(ctx: dict, tf_min: int) -> tuple[pd.DataFrame, np.ndarray]:
     """Velas del marco `tf_min` armadas con el M1 dentro de cada sesión (reloj alineado). Devuelve las velas (ts = cierre, en ms, de la
-    última M1 de la vela; la convención del analizador) y, por vela, el índice de esa última M1 (`k` para el motor)."""
+    última M1 de la vela; la convención del analizador) y, por vela, la M1 `k` en la que la vela ya se SABE cerrada (para el motor):
+      - vela completa (su última M1 cierra en el borde de reloj): k = esa M1;
+      - vela incompleta (minutos faltantes al final o corte de sesión): recién se sabe cerrada al ver la M1 siguiente, así que k = esa M1
+        siguiente si es del mismo tramo de sesión; si no lo es, -1 (la señal se descarta: no hay cómo entrar en el mismo tramo);
+      - la ÚLTIMA vela de los datos, si está incompleta, no se confirma todavía y se omite (2026-11-30: el preflight de causalidad lo
+        detectó: confirmarla con la última M1 disponible era usar el futuro)."""
     t = np.asarray(ctx["t"], float); ses = np.asarray(ctx["ses"])
     cubo = np.floor((t - 1) / (tf_min * 60)).astype(np.int64)             # t = cierre de la M1: (t-1) cae en el cubo de su apertura
     nuevo = np.r_[True, (cubo[1:] != cubo[:-1]) | (ses[1:] != ses[:-1])]
     ini = np.flatnonzero(nuevo); fin = np.r_[ini[1:], len(t)] - 1
+    completa = t[fin] >= (cubo[fin] + 1) * tf_min * 60
+    sig = fin + 1
+    kdec = np.where(completa, fin, np.where((sig < len(t)) & (ses[np.minimum(sig, len(t) - 1)] == ses[fin]), sig, -1))
+    vale = completa | (sig < len(t))                                      # la última vela sólo cuenta si está completa
+    ini, fin, kdec = ini[vale], fin[vale], kdec[vale]
     o = np.asarray(ctx["o"], float); h = np.asarray(ctx["h"], float); l = np.asarray(ctx["l"], float)
     c = np.asarray(ctx["c"], float); v = np.asarray(ctx["v"], float)
-    B = pd.DataFrame(dict(ts=(t[fin] * 1000).astype(np.int64), o=o[ini], h=np.maximum.reduceat(h, ini), l=np.minimum.reduceat(l, ini),
-                          c=c[fin], v=np.add.reduceat(v, ini), ses=ses[ini]))
-    return B, fin
+    hh = np.array([h[a:b + 1].max() for a, b in zip(ini, fin)]) if len(ini) else np.zeros(0)
+    ll = np.array([l[a:b + 1].min() for a, b in zip(ini, fin)]) if len(ini) else np.zeros(0)
+    vv = np.array([v[a:b + 1].sum() for a, b in zip(ini, fin)]) if len(ini) else np.zeros(0)
+    B = pd.DataFrame(dict(ts=(t[fin] * 1000).astype(np.int64), o=o[ini], h=hh, l=ll, c=c[fin], v=vv, ses=ses[ini]))
+    return B, kdec
 
 
 def eventos(ctx: dict, activas=None) -> pd.DataFrame:
@@ -90,8 +107,8 @@ def eventos(ctx: dict, activas=None) -> pd.DataFrame:
         for s in m.senales(B, **p):
             j = pos.get(int(s["available_at"]))
             lado = int(s["dir"]); tp = float(s["target_pts"]); sl = float(s["stop_pts"])
-            if j is None or lado not in (1, -1) or not (tp > 0 and sl > 0): continue
-            k = int(kfin[j])
+            if j is None or j < CALENTAMIENTO or lado not in (1, -1) or not (tp > 0 and sl > 0) or kfin[j] < 0: continue
+            k = int(kfin[j])                                              # M1 en la que la vela del marco ya se sabe cerrada
             stop = c[k] - lado * sl; obj = c[k] + lado * tp
             filas.append(dict(k=k, lado=lado, ref=obj, ext=stop, rg=sl, obj=obj, stop=stop,
                               fin=k + int(s.get("time_stop_min") or 10_000) * tf, **{d: True}))
