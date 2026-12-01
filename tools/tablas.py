@@ -41,7 +41,11 @@ def slug(mod, fuente, d0, d1, owner) -> str:
     import hashlib
     nom = TB.cargar(mod).NOMBRE; h = hashlib.sha256(nom.encode()).hexdigest()[:6]
     # 2026-12-01: «M1NT8:NQ», «M1NT8:ES» y «M1NT8:YM» daban todos «m1nt» y los kernels del mismo módulo se pisaban: el instrumento va en el slug
-    f = ("m" + fuente[6:].lower()) if fuente.startswith("M1NT8:") else fuente.replace("DK:", "").replace("IDXUSD", "").lower()[:4]
+    f = (
+        ("m" + fuente[6:].lower()) if fuente.startswith("M1NT8:")
+        else ("d" + fuente[5:].split("_")[0].lower()[:3]) if fuente.startswith("M1DK:")
+        else fuente.replace("DK:", "").replace("IDXUSD", "").lower()[:4]
+    )
     s = f"t-{nom.lower()[:5].rstrip('-')}-{h}-{f}-{str(d0)[2:]}-{str(d1)[2:]}".replace("_", "-")
     if len(s) > 49 - len(owner) - 1: raise ValueError(f"slug demasiado largo: {s}")
     return f"{owner}/{s}"
