@@ -23,6 +23,12 @@ Antecedentes:
   - E240V136 y E240V137 (EXT-GAUSSIAN-TREND-3R, H4, `sampling` 14, `mult_banda` 1,414 y 2,0), nominadas en DESC sobre NQ/ES/YM/GC.
   - REP `SIN_POTENCIA_PREVIA`.
 
+Cambio respecto a falla previa: la memoria marca NO_REPETIR por coincidencia de palabras con F-ORB-EMA20-NQ-STOP-OPUESTO,
+F-VWAP-BANDA3-REVERSION, F-LUXIMB-EJECUCION-TIMING, F-PICOS-DEFENDIDOS-ES-REFUTADA y F-ADAPTAR-TOPE-PUNTOS-T-F. Ninguna es esta pregunta:
+son reglas intradía de índices (ORB, VWAP, LuxAlgo, picos, topes en puntos). Acá no se cambia ni se adapta ninguna regla: se lleva una regla
+de tendencia H4 ya nominada, congelada, a mercados que no vio, y se la compara con un control de exposición. Lo estructuralmente nuevo es
+el dato (8 mercados no accionarios fuera de la selección), no la regla.
+
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v5 — §0–§8.
 - K27/K29/K49: potencia previa.
 - K30: sin ticks para calibrar estos CFD (ver riesgos).
