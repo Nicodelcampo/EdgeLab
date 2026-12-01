@@ -635,10 +635,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (37)
+## EN_SEGUIMIENTO (38)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Generador viable v2 (exploratorio): 9 mecanismos de sesión entera aptos para prop en NQ/ES/YM/RTY (reversión tras noche/Londres/Asia/falso quiebre/viernes, compresión en precio, víspera de feriado)** (`F-GEN-SESION2-REVERSION-SESION-NO`, 2026-12-01, sesion)
+  - Efecto: DESC A5 2008–2025: 0/9 nominadas. Reversiones negativas (AFS −0,007 con MDE 0,024; NDR −0,026; VIE −0,091 p 0,986 en los 4 índices). Compresión en precio no supera a la compra de sesión (−0,022). Víspera de feriado +0,071 bruto / +0,045 neto, 72 % años +, p 0,082, sin calibrar (pocas sesiones de ticks): PISTA
+  - Dónde: NQ, ES, YM, RTY M1 de NT8 (Kaggle)
+  - Siguiente: Pre-feriado a la canasta o a prueba propia con más N; no repetir reversiones intradía de sesión en índices; la continuación del viernes (VIE con t≈+2,2 en el canal opuesto) se anota como observación contra el alcance de F-DIA-TENDENCIA-NO-ANTICIPABLE, sólo con pre-registro propio
+  - Evidencia: `docs/research/gen_sesion2/RESULTADO.md`, `docs/research/gen_sesion2/DESC.json`
 - **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
   - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
   - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
