@@ -113,3 +113,15 @@ Diagnóstico de mecanismo:
 
 ## 3. Contador
 - **+48 pruebas** en `TRIAL_REGISTRY_GLOBAL.jsonl` como `FABRICA_SQX_T4` (familia FABRICA_SQX), antes de correr.
+
+## 4. Enmienda de integridad (2026-12-01, ANTES de leer un P&L de la tanda 4)
+El chequeo de integridad de los reales (conteos, horas, duraciones y lado, sin P&L) encontró dos casos:
+- **Hueco de datos en el petróleo:** LIGHTCMDUSD (Dukascopy) no tiene barras entre 2013-02-25 y 2013-05-23 (2.147 h). H03/H04 CL tienen
+  una operación abierta a través del hueco (2.423 h).
+  - **Regla:** se EXCLUYE de la lectura toda operación que cruza un hueco de datos de más de 72 h (sin contar fines de semana); su P&L es
+    un salto, no un resultado de la regla.
+  - Se publica cuántas quedan afuera por estrategia.
+- **Gas en Thanksgiving:** G15 en NG entra el jueves de Thanksgiving (dato el miércoles en esas semanas; la regla no sigue el cambio).
+  Sin velas a la tarde, sale el lunes (≈ 100 h, una por año).
+  - Se CONSERVAN: es lo que haría la regla en vivo.
+  - Se publica el resultado con y sin ellas.
