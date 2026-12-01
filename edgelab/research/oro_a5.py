@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 NOMBRE = "ORO-A5"
-EJECUCIONES = [("PRECIOS", "obj", "stop", "fin")]
+EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]          # salida por HORA (2026-12-01: «k + minutos» salía tarde con minutos faltantes)
 STOP_ATR = 0.75
 DEFINICIONES = [
     "FIXPM_PRE", "FIXPM_POST_FADE", "FIXAM_PRE", "FIXAM_POST_FADE",
@@ -121,7 +121,7 @@ def eventos(ctx, activas=None):
         ob = c[k] + lado * 100 * rg if obj is None else obj
         if (ob - c[k]) * lado <= 0: return
         st = c[k] - lado * rg
-        filas.append(dict(k=k, lado=lado, ref=ob, ext=st, rg=rg, obj=ob, stop=st, fin=kfin, defi=d))
+        filas.append(dict(k=k, lado=lado, ref=ob, ext=st, rg=rg, obj=ob, stop=st, fin_t=float(t[k] + (kfin - k) * 60), defi=d))
 
     def H(x): return x * 60
 
@@ -237,12 +237,12 @@ def eventos(ctx, activas=None):
                 mov = c[k_1100] - o[ini[sem[0]]]
                 if abs(mov) > 1.0 * A: add("VIERNES_REV", k_1100, -int(np.sign(mov)), hasta(k_1100, H(13) + 30, s_ny))
 
-    cols = ["k", "lado", "ref", "ext", "rg", "obj", "stop", "fin"]
+    cols = ["k", "lado", "ref", "ext", "rg", "obj", "stop", "fin_t"]
     if not filas: return pd.DataFrame(columns=cols + sorted(act))
     E = pd.DataFrame(filas)
     for d in sorted(act): E[d] = E.defi == d
     E = E.drop(columns="defi")
-    return E[cols + sorted(act)].astype({"k": np.int64, "lado": np.int64, "fin": np.int64}).sort_values(["k", "lado"], kind="mergesort").reset_index(drop=True)
+    return E[cols + sorted(act)].astype({"k": np.int64, "lado": np.int64}).sort_values(["k", "lado"], kind="mergesort").reset_index(drop=True)
 
 
 @lru_cache(maxsize=1)

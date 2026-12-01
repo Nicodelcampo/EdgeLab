@@ -62,6 +62,16 @@ Diagnóstico de mecanismo: no hay grilla.
   pruebas de los DOS canales (CLAUDE.md), no dos hallazgos.
 - Se publican episodios por mes antes de cualquier «apagada».
 
+## 0b. Enmienda (2026-12-01, antes de leer cualquier desenlace)
+- **Qué estaba mal:** la salida se fijaba como índice «k + minutos». Con minutos faltantes salía tarde: 2–6 % de las operaciones, y 16 % en
+  RV_COMP. Lo destapó el generador viable (G5).
+- **Corrección:**
+  - el motor único acepta la salida por HORA (`fin_t`, `edgelab/research/ejecucion.py`, test `tests/test_ejecucion_salida_por_hora.py`);
+  - el módulo emite `fin_t` y la ejecución es `P_obj_stop_fin_t`.
+- **Kernels descartados:** los lanzados con el código anterior (`t-oro-a-ec2103-*`) quedan DESCARTADOS sin leer. La cadena rechaza tablas
+  de código no vigente (K41).
+- **Fase 0:** re-calculada con la salida por hora. Las mismas 19 pasan.
+
 ## 1. Las 25 reglas (justificación económica | cómo podría refutarse)
 Stop 0,75·ATR20 (sesiones cerradas); salida por hora (sin objetivo, salvo LUNCH_FADE: el medio del rango); horas NY salvo indicación.
 

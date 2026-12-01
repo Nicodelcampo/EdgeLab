@@ -17,7 +17,7 @@ def fase0(carpeta="E:/EdgeLab-fundedsync/data/m1nt8"):
     f = float(friccion("GC")[0])
     ctx = cargar_ctx_m1nt8_rapido("GC", 20080102, 20250731, Path(carpeta)); c = np.asarray(ctx["c"], float); ses = np.asarray(ctx["ses"])
     E = M.eventos(ctx)
-    fin = np.minimum(E.fin.to_numpy(), len(c) - 1)
+    fin = np.clip(np.searchsorted(np.asarray(ctx["t"], float), E.fin_t.to_numpy(), side="right") - 1, 0, len(c) - 1)
     mov = np.abs(c[fin] - c[E.k.to_numpy()])                   # sin signo: cuánto se mueve el precio en la tenencia (no el resultado)
     desc = np.array([a5_bloque(int(s)) == "DESC" for s in ses[E.k.to_numpy()]])
     anios = (20250731 - 20080102) / 10000 * 0.75 * (7 / 9)       # años equivalentes de DESC (7 de 12 meses)
