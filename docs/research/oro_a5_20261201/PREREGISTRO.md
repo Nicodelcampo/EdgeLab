@@ -72,6 +72,14 @@ Diagnóstico de mecanismo: no hay grilla.
   de código no vigente (K41).
 - **Fase 0:** re-calculada con la salida por hora. Las mismas 19 pasan.
 
+## 0c. Enmienda (2026-12-01, antes de leer DESC)
+- **Qué pasó:** la primera calibración dio 5/23. El filtro A5 del módulo (eventos sólo en DESC/REP) se aplicaba también a la ventana de
+  calibración, 2025-08-05 → 2026-03-31, que está fuera del análisis y ya está mirada.
+  - Quedaban ≈ 58 sesiones; las reglas de baja frecuencia no podían juntar las 30 sesiones comunes que exige `calibrar_por_sesion`.
+  - Es el diseño del filtro, no la regla. El pre-registro decía «calibración en 2025-08-05 → 2026-03-31», sin filtrar meses.
+- **Corrección:** el filtro rige sólo hasta 2025-07-31. La ventana de análisis no cambia.
+- **Kernels:** se relanzan (código nuevo, K41). La calibración anterior queda en `descartada_calibracion_v1/`.
+
 ## 1. Las 25 reglas (justificación económica | cómo podría refutarse)
 Stop 0,75·ATR20 (sesiones cerradas); salida por hora (sin objetivo, salvo LUNCH_FADE: el medio del rango); horas NY salvo indicación.
 

@@ -112,6 +112,9 @@ def eventos(ctx, activas=None):
     u, ini, fin, atr, atr5 = _atr20(ses, h, l, c)
     # sesiones con fecha real → bloque A5; el contexto sintético del preflight (sesiones 0, 1, 2…) cuenta como DESC
     blo = bloques(u) if len(u) and u.min() > 19000101 else np.array(["DESC"] * len(u))
+    # 2026-12-01: el filtro A5 rige sólo en la ventana de análisis (≤ 2025-07-31). La ventana de calibración contra ticks (2025-08-05 →
+    # 2026-03-31, ya mirada y fuera del análisis) va entera: filtrada, las reglas de baja frecuencia no juntaban 30 sesiones y no calibraban.
+    blo = np.where(u > 20250731, "DESC", blo)
     filas = []
     wd = np.array([dow[a + (b - a) // 2] for a, b in zip(ini, fin)])        # día de la semana (NY) de cada sesión, por su vela central
 
