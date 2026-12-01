@@ -1,6 +1,6 @@
 # Fábrica SQX — resultados en vivo (sólo DESC)
 
-Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-01 10:26. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
+Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-01 10:42. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
 
 - `pctl_vs_placebo`: fracción de semillas placebo de la MISMA estrategia con t menor que el real (0,5 = como el azar).
 - Mirar esto no elige nada: la selección es mecánica y está pre-registrada; ningún umbral se cambia por lo que muestre.
@@ -11,11 +11,11 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 |---|---|---|---|---|---|---|
 | F01 | 12 | 9 | 0.62 | 0.83 | 10 | 0.6 |
 | F02 | 12 | 8 | 0.54 | 0.83 | 10 | 0.65 |
-| F03 | 8 | 8 | -0.51 | 0 | 10 | 0.5 |
+| F03 | 16 | 14 | -0.26 | 0.19 | 10 | 0.5 |
 | F05 | 12 | 4 | 0.36 | 0.83 | 10 | 0.6 |
 | F17 | 4 | 4 | -1.99 | 0.25 | 10 | 0.3 |
 | F18 | 4 | 4 | -1.87 | 0 | 10 | 0.55 |
-| F19 | 8 | 4 | -0.54 | 0.5 | 10 | 0.6 |
+| F19 | 16 | 8 | -0.37 | 0.44 | 10 | 0.35 |
 | G01 | 8 | 0 | 1.03 | 1 | 4 | 0.9 |
 | G06 | 4 | 4 | -2.42 | 0 | 10 | 0.3 |
 | G07 | 4 | 3 | -0.41 | 0.5 | 10 | 0.55 |
@@ -56,6 +56,14 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F03__NQ__sentidocont_u0.4 | F03 | NQ | nueva | 118 | -0.31 | -0.036 | 10 | 0.157 | 0.5 | True | True | True |
 | F03__NQ__sentidorev_u0.2 | F03 | NQ | nueva | 478 | -0.079 | -0.02 | 10 | -0.941 | 0.9 | True | True | True |
 | F03__NQ__sentidorev_u0.4 | F03 | NQ | nueva | 119 | -7 | -0.738 | 10 | -0.818 | 0.5 | True | True | True |
+| F03__RTY__sentidocont_u0.2 | F03 | RTY | nueva | 285 | -1.46 | -1.28 | 10 | -0.457 | 0 | True | True | True |
+| F03__RTY__sentidocont_u0.4 | F03 | RTY | nueva | 75 | -0.476 | -0.136 | 10 | -0.287 | 0.6 | False | False | True |
+| F03__RTY__sentidorev_u0.2 | F03 | RTY | nueva | 289 | 1.01 | 1.09 | 10 | -0.43 | 1 | True | True | True |
+| F03__RTY__sentidorev_u0.4 | F03 | RTY | nueva | 77 | 0.806 | 0.395 | 10 | -0.356 | 1 | False | False | True |
+| F03__YM__sentidocont_u0.2 | F03 | YM | nueva | 435 | -17.4 | -2.03 | 10 | -0.691 | 0.1 | True | True | True |
+| F03__YM__sentidocont_u0.4 | F03 | YM | nueva | 105 | -14.4 | -0.583 | 10 | -0.189 | 0.3 | True | True | True |
+| F03__YM__sentidorev_u0.2 | F03 | YM | nueva | 436 | 5.17 | 0.648 | 10 | -0.559 | 0.9 | True | True | True |
+| F03__YM__sentidorev_u0.4 | F03 | YM | nueva | 107 | -4.82 | -0.242 | 10 | -0.654 | 0.7 | True | True | True |
 | F05__ES__k0.0 | F05 | ES | nueva | 171 | 1.87 | 0.507 | 10 | 0.427 | 0.3 | True | True | True |
 | F05__ES__k1.0 | F05 | ES | nueva | 85 | 7.62 | 1.22 | 10 | 0.587 | 0.7 | False | False | True |
 | F05__ES__k2.0 | F05 | ES | nueva | 33 | -2.78 | -0.201 | 10 | 0.401 | 0.3 | False | False | True |
@@ -84,6 +92,14 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F19__NQ__k1.5_sentidorev | F19 | NQ | nueva | 246 | 22 | 1.76 | 10 | -0.238 | 1 | True | True | True |
 | F19__NQ__k2.0_sentidocont | F19 | NQ | nueva | 80 | -24 | -1.53 | 10 | -1.03 | 0.4 | False | False | True |
 | F19__NQ__k2.0_sentidorev | F19 | NQ | nueva | 80 | 32 | 0.992 | 10 | 0.472 | 0.8 | False | False | True |
+| F19__RTY__k1.5_sentidocont | F19 | RTY | nueva | 114 | -3.07 | -1.35 | 10 | 0.166 | 0 | True | True | True |
+| F19__RTY__k1.5_sentidorev | F19 | RTY | nueva | 114 | 1.06 | 0.359 | 10 | -0.671 | 1 | True | True | True |
+| F19__RTY__k2.0_sentidocont | F19 | RTY | nueva | 44 | -1.3 | -0.375 | 10 | -0.028 | 0.3 | False | False | True |
+| F19__RTY__k2.0_sentidorev | F19 | RTY | nueva | 44 | -2.17 | -0.368 | 10 | -0.291 | 0.3 | False | False | True |
+| F19__YM__k1.5_sentidocont | F19 | YM | nueva | 243 | -34.3 | -2.27 | 10 | -0.4 | 0.1 | True | True | True |
+| F19__YM__k1.5_sentidorev | F19 | YM | nueva | 244 | 6.57 | 0.301 | 10 | -0.388 | 0.6 | True | True | True |
+| F19__YM__k2.0_sentidocont | F19 | YM | nueva | 79 | -63 | -2.3 | 10 | -0.242 | 0 | False | False | True |
+| F19__YM__k2.0_sentidorev | F19 | YM | nueva | 79 | 44.5 | 0.807 | 10 | -0.358 | 1 | False | False | True |
 | G01__ES__k1.0 | G01 | ES | nueva | 57 | 5.08 | 0.951 | 10 | -0.399 | 1 | False | False | True |
 | G01__ES__k1.5 | G01 | ES | nueva | 10 | 11.2 | 0.947 | 10 | -0.953 | 1 | False | False | True |
 | G01__NQ__k1.0 | G01 | NQ | nueva | 65 | 12.3 | 0.696 | 10 | -0.554 | 0.9 | False | False | True |
