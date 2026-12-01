@@ -1,0 +1,15 @@
+# EXTERNAS-ESCALA: resultado DESC y REP (2026-12-01)
+
+Estado: RESULTADO — campaña pre-registrada en `PREREGISTRO.md` (198 pruebas). Holdout A5 y terminal sin abrir.
+
+- **Fase 0:** 67 de 198 pasan la fricción (H4 63, H1 4, M15 0). **Calibración contra ticks:** 47 de 67 calibran.
+- **DESC (BH q 0,10):** 2 nominadas, las dos de **EXT-GAUSSIAN-TREND-3R en H4** (`sampling` 14; `mult_banda` 1,414 y 2,0).
+  - E240V136: n 3.638, R bruto +0,065 (p 0,002), 85 % de años positivos, R neto −0,020; operable (fricción ≤ 0,08 R) +0,031.
+  - E240V137: n 1.149, R bruto +0,118 (p 0,0008), 85 % de años positivos, R neto +0,032; operable +0,123.
+  - Bruto positivo en los 4 instrumentos (NQ, ES, YM, GC). Hay meseta: las vecinas V132–V139 tienen bruto positivo, aunque sin pasar BH.
+- **REP (K49):** potencia en días al nivel LORD++ de 0,061 y 0,074, lejos de 0,80. **`SIN_POTENCIA_PREVIA`**: REP no se lee y la
+  idea queda VIVA, no confirmada ni refutada.
+- **Muertas:** las demás 196 (fase 0, calibración o DESC), con alcance «esta traducción en su escala».
+
+Siguiente paso posible: Gaussian Trend en H4 como familia propia en la fábrica (más instrumentos → más N) y réplica en RTY/EMD, que
+quedaron reservados. El neto es chico frente a la fricción: sólo el subconjunto operable tiene margen.
