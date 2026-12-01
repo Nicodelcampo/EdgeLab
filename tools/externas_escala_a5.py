@@ -72,7 +72,7 @@ def juntar():
     por_escala = {tf: sum(res[d]["pasa"] for d in X.DEFINICIONES if res[d]["escala_min"] == tf) for tf in X.ESCALAS}
     out = dict(preregistro="docs/research/externas_escala_a5_20261130/PREREGISTRO.md", regla=f"mediana fricción/riesgo ≤ {UMBRAL} R y ≥ {MIN_SES} sesiones DESC",
                pasan=pasan, n_pasan=len(pasan), por_escala=por_escala, variantes=res)
-    (DIR / "FASE0.json").write_text(json.dumps(out, indent=1, ensure_ascii=False)); print(len(pasan), "pasan;", por_escala)
+    (DIR / "FASE0.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8"); print(len(pasan), "pasan;", por_escala)
 
 
 if __name__ == "__main__":

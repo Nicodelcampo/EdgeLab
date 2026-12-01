@@ -1,0 +1,4041 @@
+{
+ "preregistro": "docs/research/externas_escala_a5_20261130/PREREGISTRO.md",
+ "regla": "mediana fricción/riesgo ≤ 0.08 R y ≥ 30 sesiones DESC",
+ "pasan": [
+  "E60V090",
+  "E60V091",
+  "E60V092",
+  "E60V093",
+  "E240V132",
+  "E240V133",
+  "E240V134",
+  "E240V135",
+  "E240V136",
+  "E240V137",
+  "E240V139",
+  "E240V140",
+  "E240V141",
+  "E240V142",
+  "E240V143",
+  "E240V144",
+  "E240V145",
+  "E240V146",
+  "E240V147",
+  "E240V148",
+  "E240V149",
+  "E240V150",
+  "E240V151",
+  "E240V152",
+  "E240V153",
+  "E240V154",
+  "E240V155",
+  "E240V156",
+  "E240V157",
+  "E240V158",
+  "E240V159",
+  "E240V160",
+  "E240V161",
+  "E240V162",
+  "E240V163",
+  "E240V166",
+  "E240V167",
+  "E240V168",
+  "E240V169",
+  "E240V170",
+  "E240V171",
+  "E240V172",
+  "E240V173",
+  "E240V174",
+  "E240V175",
+  "E240V176",
+  "E240V177",
+  "E240V178",
+  "E240V179",
+  "E240V180",
+  "E240V181",
+  "E240V182",
+  "E240V183",
+  "E240V184",
+  "E240V185",
+  "E240V186",
+  "E240V187",
+  "E240V188",
+  "E240V189",
+  "E240V190",
+  "E240V191",
+  "E240V192",
+  "E240V193",
+  "E240V194",
+  "E240V195",
+  "E240V196",
+  "E240V197"
+ ],
+ "n_pasan": 67,
+ "por_escala": {
+  "15": 0,
+  "60": 4,
+  "240": 63
+ },
+ "variantes": {
+  "E15V000": {
+   "definicion": "E15V000",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 15,
+   "parametros": {
+    "periodo": 10,
+    "mult": 2.5
+   },
+   "n_desc": 25517,
+   "sesiones_desc": 10873,
+   "friccion_R_mediana": 0.2117183357477188,
+   "por_instrumento": {
+    "NQ": 0.19229803622372807,
+    "ES": 0.24971866813816543,
+    "YM": 0.18173152659621855,
+    "GC": 0.22332870169074306
+   },
+   "pasa": false
+  },
+  "E15V001": {
+   "definicion": "E15V001",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 15,
+   "parametros": {
+    "periodo": 10,
+    "mult": 3.5
+   },
+   "n_desc": 18048,
+   "sesiones_desc": 10092,
+   "friccion_R_mediana": 0.20193806290626526,
+   "por_instrumento": {
+    "NQ": 0.18656087629031703,
+    "ES": 0.23976868118283362,
+    "YM": 0.17415460689796702,
+    "GC": 0.21177504999470337
+   },
+   "pasa": false
+  },
+  "E15V002": {
+   "definicion": "E15V002",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 15,
+   "parametros": {
+    "periodo": 20,
+    "mult": 2.5
+   },
+   "n_desc": 24837,
+   "sesiones_desc": 10814,
+   "friccion_R_mediana": 0.21257272362709045,
+   "por_instrumento": {
+    "NQ": 0.19603219308733819,
+    "ES": 0.2512911168747612,
+    "YM": 0.17942526531026234,
+    "GC": 0.22236497506502645
+   },
+   "pasa": false
+  },
+  "E15V003": {
+   "definicion": "E15V003",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 15,
+   "parametros": {
+    "periodo": 20,
+    "mult": 3.5
+   },
+   "n_desc": 17392,
+   "sesiones_desc": 9971,
+   "friccion_R_mediana": 0.20766867697238922,
+   "por_instrumento": {
+    "NQ": 0.19477760855716353,
+    "ES": 0.24482404301184008,
+    "YM": 0.17560278578739766,
+    "GC": 0.21855261832398967
+   },
+   "pasa": false
+  },
+  "E15V004": {
+   "definicion": "E15V004",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 15,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 1.414
+   },
+   "n_desc": 27941,
+   "sesiones_desc": 11062,
+   "friccion_R_mediana": 0.33155712485313416,
+   "por_instrumento": {
+    "NQ": 0.3170544750465807,
+    "ES": 0.3878228914256905,
+    "YM": 0.2890314876884182,
+    "GC": 0.3432284814433271
+   },
+   "pasa": false
+  },
+  "E15V005": {
+   "definicion": "E15V005",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 15,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 2.0
+   },
+   "n_desc": 8077,
+   "sesiones_desc": 6205,
+   "friccion_R_mediana": 0.3373650908470154,
+   "por_instrumento": {
+    "NQ": 0.3727685067904795,
+    "ES": 0.3815858412546335,
+    "YM": 0.3070505178246408,
+    "GC": 0.3137411356457285
+   },
+   "pasa": false
+  },
+  "E15V006": {
+   "definicion": "E15V006",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 15,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 1.414
+   },
+   "n_desc": 38704,
+   "sesiones_desc": 11276,
+   "friccion_R_mediana": 0.3325470834970474,
+   "por_instrumento": {
+    "NQ": 0.30198685715601703,
+    "ES": 0.3954997622609104,
+    "YM": 0.2849264646267012,
+    "GC": 0.3510599714709962
+   },
+   "pasa": false
+  },
+  "E15V007": {
+   "definicion": "E15V007",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 15,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 2.0
+   },
+   "n_desc": 23875,
+   "sesiones_desc": 10837,
+   "friccion_R_mediana": 0.33276548981666565,
+   "por_instrumento": {
+    "NQ": 0.3237009826492905,
+    "ES": 0.38613147964511596,
+    "YM": 0.2926752253073017,
+    "GC": 0.3409632764045545
+   },
+   "pasa": false
+  },
+  "E15V008": {
+   "definicion": "E15V008",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 15,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 2.5
+   },
+   "n_desc": 13439,
+   "sesiones_desc": 8793,
+   "friccion_R_mediana": 0.190446138381958,
+   "por_instrumento": {
+    "NQ": 0.16964957003648504,
+    "ES": 0.22579781401813417,
+    "YM": 0.1605664662951651,
+    "GC": 0.20731221531552801
+   },
+   "pasa": false
+  },
+  "E15V009": {
+   "definicion": "E15V009",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 15,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 3.0
+   },
+   "n_desc": 11653,
+   "sesiones_desc": 8210,
+   "friccion_R_mediana": 0.18694362044334412,
+   "por_instrumento": {
+    "NQ": 0.16738004210683988,
+    "ES": 0.22207132545320718,
+    "YM": 0.15749963357057326,
+    "GC": 0.20369906221588902
+   },
+   "pasa": false
+  },
+  "E15V010": {
+   "definicion": "E15V010",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 15,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 2.5
+   },
+   "n_desc": 11329,
+   "sesiones_desc": 8079,
+   "friccion_R_mediana": 0.19216762483119965,
+   "por_instrumento": {
+    "NQ": 0.17201570333887023,
+    "ES": 0.22880452689245032,
+    "YM": 0.16055543244239714,
+    "GC": 0.20858562796915903
+   },
+   "pasa": false
+  },
+  "E15V011": {
+   "definicion": "E15V011",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 15,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 3.0
+   },
+   "n_desc": 9906,
+   "sesiones_desc": 7447,
+   "friccion_R_mediana": 0.18802831321954727,
+   "por_instrumento": {
+    "NQ": 0.1705668312329743,
+    "ES": 0.22161350530565194,
+    "YM": 0.1591823587203296,
+    "GC": 0.20155512815402002
+   },
+   "pasa": false
+  },
+  "E15V012": {
+   "definicion": "E15V012",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 15,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.0
+   },
+   "n_desc": 50748,
+   "sesiones_desc": 11279,
+   "friccion_R_mediana": 0.2785451114177704,
+   "por_instrumento": {
+    "NQ": 0.24073208722741435,
+    "ES": 0.32877777777777784,
+    "YM": 0.23651685393258426,
+    "GC": 0.30189620758567215
+   },
+   "pasa": false
+  },
+  "E15V013": {
+   "definicion": "E15V013",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 15,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.5
+   },
+   "n_desc": 43854,
+   "sesiones_desc": 11259,
+   "friccion_R_mediana": 0.276542067527771,
+   "por_instrumento": {
+    "NQ": 0.23961240310077517,
+    "ES": 0.3251648351648352,
+    "YM": 0.235195530726257,
+    "GC": 0.30009920635019416
+   },
+   "pasa": false
+  },
+  "E15V014": {
+   "definicion": "E15V014",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 15,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.0
+   },
+   "n_desc": 49685,
+   "sesiones_desc": 11279,
+   "friccion_R_mediana": 0.27671360969543457,
+   "por_instrumento": {
+    "NQ": 0.24121516164994422,
+    "ES": 0.3274833770726633,
+    "YM": 0.23670682730923695,
+    "GC": 0.2990819209020369
+   },
+   "pasa": false
+  },
+  "E15V015": {
+   "definicion": "E15V015",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 15,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.5
+   },
+   "n_desc": 43115,
+   "sesiones_desc": 11258,
+   "friccion_R_mediana": 0.27413952350616455,
+   "por_instrumento": {
+    "NQ": 0.2404111111111111,
+    "ES": 0.3261889763779528,
+    "YM": 0.2348207171314741,
+    "GC": 0.29908192090314334
+   },
+   "pasa": false
+  },
+  "E15V016": {
+   "definicion": "E15V016",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 15,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 1.5
+   },
+   "n_desc": 41192,
+   "sesiones_desc": 11257,
+   "friccion_R_mediana": 0.273241862654686,
+   "por_instrumento": {
+    "NQ": 0.24295783556063702,
+    "ES": 0.32758879131542523,
+    "YM": 0.2357348296232881,
+    "GC": 0.2889608006376432
+   },
+   "pasa": false
+  },
+  "E15V017": {
+   "definicion": "E15V017",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 15,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 2.5
+   },
+   "n_desc": 26708,
+   "sesiones_desc": 10950,
+   "friccion_R_mediana": 0.2638052701950073,
+   "por_instrumento": {
+    "NQ": 0.24111726313660053,
+    "ES": 0.3128865017272754,
+    "YM": 0.2262043068371908,
+    "GC": 0.27655282047301066
+   },
+   "pasa": false
+  },
+  "E15V018": {
+   "definicion": "E15V018",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 15,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 1.5
+   },
+   "n_desc": 35872,
+   "sesiones_desc": 11205,
+   "friccion_R_mediana": 0.21760297566652298,
+   "por_instrumento": {
+    "NQ": 0.19948250307815565,
+    "ES": 0.2625989233589539,
+    "YM": 0.18439262446293392,
+    "GC": 0.2267952230973911
+   },
+   "pasa": false
+  },
+  "E15V019": {
+   "definicion": "E15V019",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 15,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 2.5
+   },
+   "n_desc": 27570,
+   "sesiones_desc": 10985,
+   "friccion_R_mediana": 0.21516744047403336,
+   "por_instrumento": {
+    "NQ": 0.20196099573262882,
+    "ES": 0.25743571612361993,
+    "YM": 0.18185806201446889,
+    "GC": 0.22341325711801946
+   },
+   "pasa": false
+  },
+  "E15V020": {
+   "definicion": "E15V020",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 15,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 5
+   },
+   "n_desc": 35168,
+   "sesiones_desc": 11256,
+   "friccion_R_mediana": 0.2777595818042755,
+   "por_instrumento": {
+    "NQ": 0.24917223009504044,
+    "ES": 0.33862696059800296,
+    "YM": 0.23643158535687187,
+    "GC": 0.288110686489205
+   },
+   "pasa": false
+  },
+  "E15V021": {
+   "definicion": "E15V021",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 15,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 10
+   },
+   "n_desc": 30280,
+   "sesiones_desc": 11166,
+   "friccion_R_mediana": 0.289050355553627,
+   "por_instrumento": {
+    "NQ": 0.2620799244172656,
+    "ES": 0.3548010172011609,
+    "YM": 0.2453933856284981,
+    "GC": 0.29998769030766886
+   },
+   "pasa": false
+  },
+  "E15V022": {
+   "definicion": "E15V022",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 15,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 5
+   },
+   "n_desc": 31172,
+   "sesiones_desc": 11224,
+   "friccion_R_mediana": 0.27976490557193756,
+   "por_instrumento": {
+    "NQ": 0.2532509138597743,
+    "ES": 0.338872644743039,
+    "YM": 0.23901960872014008,
+    "GC": 0.2889550708926294
+   },
+   "pasa": false
+  },
+  "E15V023": {
+   "definicion": "E15V023",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 15,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 10
+   },
+   "n_desc": 26094,
+   "sesiones_desc": 11013,
+   "friccion_R_mediana": 0.2894897013902664,
+   "por_instrumento": {
+    "NQ": 0.26478462712725614,
+    "ES": 0.35229758472729666,
+    "YM": 0.24554204156254197,
+    "GC": 0.29873444485700834
+   },
+   "pasa": false
+  },
+  "E15V024": {
+   "definicion": "E15V024",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 15,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 44008,
+   "sesiones_desc": 11272,
+   "friccion_R_mediana": 0.16432786732912064,
+   "por_instrumento": {
+    "NQ": 0.147522864379587,
+    "ES": 0.19705897611550666,
+    "YM": 0.13875428692212527,
+    "GC": 0.17444336105289815
+   },
+   "pasa": false
+  },
+  "E15V025": {
+   "definicion": "E15V025",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 15,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 44008,
+   "sesiones_desc": 11272,
+   "friccion_R_mediana": 0.16432786732912064,
+   "por_instrumento": {
+    "NQ": 0.147522864379587,
+    "ES": 0.19705897611550666,
+    "YM": 0.13875428692212527,
+    "GC": 0.17444336105289815
+   },
+   "pasa": false
+  },
+  "E15V026": {
+   "definicion": "E15V026",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 15,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 2.0
+   },
+   "n_desc": 33839,
+   "sesiones_desc": 11245,
+   "friccion_R_mediana": 0.1617482602596283,
+   "por_instrumento": {
+    "NQ": 0.14407452094995565,
+    "ES": 0.1926488491915267,
+    "YM": 0.13609295155881668,
+    "GC": 0.17354738610187959
+   },
+   "pasa": false
+  },
+  "E15V027": {
+   "definicion": "E15V027",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 15,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 3.0
+   },
+   "n_desc": 33839,
+   "sesiones_desc": 11245,
+   "friccion_R_mediana": 0.1617482602596283,
+   "por_instrumento": {
+    "NQ": 0.14407452094995565,
+    "ES": 0.1926488491915267,
+    "YM": 0.13609295155881668,
+    "GC": 0.17354738610187959
+   },
+   "pasa": false
+  },
+  "E15V028": {
+   "definicion": "E15V028",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 15,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 13798,
+   "sesiones_desc": 8655,
+   "friccion_R_mediana": 0.2507927566766739,
+   "por_instrumento": {
+    "NQ": 0.22239045669437005,
+    "ES": 0.3014269117347013,
+    "YM": 0.20880569389370482,
+    "GC": 0.2703804733511023
+   },
+   "pasa": false
+  },
+  "E15V029": {
+   "definicion": "E15V029",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 15,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 13798,
+   "sesiones_desc": 8655,
+   "friccion_R_mediana": 0.2507927566766739,
+   "por_instrumento": {
+    "NQ": 0.22239045669437005,
+    "ES": 0.3014269117347013,
+    "YM": 0.20880569389370482,
+    "GC": 0.2703804733511023
+   },
+   "pasa": false
+  },
+  "E15V030": {
+   "definicion": "E15V030",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 15,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 2.0
+   },
+   "n_desc": 8251,
+   "sesiones_desc": 6040,
+   "friccion_R_mediana": 0.24434375762939453,
+   "por_instrumento": {
+    "NQ": 0.21775686947864983,
+    "ES": 0.3036976914892004,
+    "YM": 0.20103918303354307,
+    "GC": 0.2605438384439892
+   },
+   "pasa": false
+  },
+  "E15V031": {
+   "definicion": "E15V031",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 15,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 3.0
+   },
+   "n_desc": 8251,
+   "sesiones_desc": 6040,
+   "friccion_R_mediana": 0.24434375762939453,
+   "por_instrumento": {
+    "NQ": 0.21775686947864983,
+    "ES": 0.3036976914892004,
+    "YM": 0.20103918303354307,
+    "GC": 0.2605438384439892
+   },
+   "pasa": false
+  },
+  "E15V032": {
+   "definicion": "E15V032",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 15,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 2.0
+   },
+   "n_desc": 21207,
+   "sesiones_desc": 10514,
+   "friccion_R_mediana": 0.30648428201675415,
+   "por_instrumento": {
+    "NQ": 0.2592037644140096,
+    "ES": 0.3818064516129033,
+    "YM": 0.25828220858895706,
+    "GC": 0.3190928270021034
+   },
+   "pasa": false
+  },
+  "E15V033": {
+   "definicion": "E15V033",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 15,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 3.0
+   },
+   "n_desc": 21207,
+   "sesiones_desc": 10514,
+   "friccion_R_mediana": 0.30648428201675415,
+   "por_instrumento": {
+    "NQ": 0.2592037644140096,
+    "ES": 0.3818064516129033,
+    "YM": 0.25828220858895706,
+    "GC": 0.3190928270021034
+   },
+   "pasa": false
+  },
+  "E15V034": {
+   "definicion": "E15V034",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 15,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 2.0
+   },
+   "n_desc": 28300,
+   "sesiones_desc": 11174,
+   "friccion_R_mediana": 0.2935422658920288,
+   "por_instrumento": {
+    "NQ": 0.2537766830870279,
+    "ES": 0.35650602409638554,
+    "YM": 0.25209580838323353,
+    "GC": 0.31025641025647976
+   },
+   "pasa": false
+  },
+  "E15V035": {
+   "definicion": "E15V035",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 15,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 3.0
+   },
+   "n_desc": 28300,
+   "sesiones_desc": 11174,
+   "friccion_R_mediana": 0.2935422658920288,
+   "por_instrumento": {
+    "NQ": 0.2537766830870279,
+    "ES": 0.35650602409638554,
+    "YM": 0.25209580838323353,
+    "GC": 0.31025641025647976
+   },
+   "pasa": false
+  },
+  "E15V036": {
+   "definicion": "E15V036",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 15,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 45
+   },
+   "n_desc": 25073,
+   "sesiones_desc": 10757,
+   "friccion_R_mediana": 0.25176361203193665,
+   "por_instrumento": {
+    "NQ": 0.22314099016365047,
+    "ES": 0.30454506570792733,
+    "YM": 0.21200491806274646,
+    "GC": 0.2690279625670696
+   },
+   "pasa": false
+  },
+  "E15V037": {
+   "definicion": "E15V037",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 15,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 53
+   },
+   "n_desc": 16884,
+   "sesiones_desc": 9411,
+   "friccion_R_mediana": 0.24488025903701782,
+   "por_instrumento": {
+    "NQ": 0.2170604216052572,
+    "ES": 0.29844299431433097,
+    "YM": 0.2073853855842762,
+    "GC": 0.26058984726621154
+   },
+   "pasa": false
+  },
+  "E15V038": {
+   "definicion": "E15V038",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 15,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 45
+   },
+   "n_desc": 28801,
+   "sesiones_desc": 11088,
+   "friccion_R_mediana": 0.25169670581817627,
+   "por_instrumento": {
+    "NQ": 0.2224980680074162,
+    "ES": 0.30392545633039375,
+    "YM": 0.21250928497698848,
+    "GC": 0.2695911931350564
+   },
+   "pasa": false
+  },
+  "E15V039": {
+   "definicion": "E15V039",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 15,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 53
+   },
+   "n_desc": 21720,
+   "sesiones_desc": 10490,
+   "friccion_R_mediana": 0.24513022601604462,
+   "por_instrumento": {
+    "NQ": 0.21646398810912323,
+    "ES": 0.29458466432093766,
+    "YM": 0.20727153262898013,
+    "GC": 0.26456558000504476
+   },
+   "pasa": false
+  },
+  "E15V040": {
+   "definicion": "E15V040",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 1.5
+   },
+   "n_desc": 42195,
+   "sesiones_desc": 11270,
+   "friccion_R_mediana": 0.23955020308494568,
+   "por_instrumento": {
+    "NQ": 0.21206173293303532,
+    "ES": 0.2892818509437783,
+    "YM": 0.20174617780155724,
+    "GC": 0.25534107043488086
+   },
+   "pasa": false
+  },
+  "E15V041": {
+   "definicion": "E15V041",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 2.5
+   },
+   "n_desc": 42195,
+   "sesiones_desc": 11270,
+   "friccion_R_mediana": 0.23955020308494568,
+   "por_instrumento": {
+    "NQ": 0.21206173293303532,
+    "ES": 0.2892818509437783,
+    "YM": 0.20174617780155724,
+    "GC": 0.25534107043488086
+   },
+   "pasa": false
+  },
+  "E15V042": {
+   "definicion": "E15V042",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 1.5
+   },
+   "n_desc": 32234,
+   "sesiones_desc": 11250,
+   "friccion_R_mediana": 0.26078207790851593,
+   "por_instrumento": {
+    "NQ": 0.2285590746035514,
+    "ES": 0.31396884269714037,
+    "YM": 0.22235873080330631,
+    "GC": 0.27872879383299143
+   },
+   "pasa": false
+  },
+  "E15V043": {
+   "definicion": "E15V043",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 2.5
+   },
+   "n_desc": 32234,
+   "sesiones_desc": 11250,
+   "friccion_R_mediana": 0.26078207790851593,
+   "por_instrumento": {
+    "NQ": 0.2285590746035514,
+    "ES": 0.31396884269714037,
+    "YM": 0.22235873080330631,
+    "GC": 0.27872879383299143
+   },
+   "pasa": false
+  },
+  "E15V044": {
+   "definicion": "E15V044",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 1.5
+   },
+   "n_desc": 42486,
+   "sesiones_desc": 11268,
+   "friccion_R_mediana": 0.2498171105980873,
+   "por_instrumento": {
+    "NQ": 0.22045311756328992,
+    "ES": 0.30081183484899177,
+    "YM": 0.21225932757895916,
+    "GC": 0.26494226787140707
+   },
+   "pasa": false
+  },
+  "E15V045": {
+   "definicion": "E15V045",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 15,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 2.5
+   },
+   "n_desc": 42486,
+   "sesiones_desc": 11268,
+   "friccion_R_mediana": 0.2498171105980873,
+   "por_instrumento": {
+    "NQ": 0.22045311756328992,
+    "ES": 0.30081183484899177,
+    "YM": 0.21225932757895916,
+    "GC": 0.26494226787140707
+   },
+   "pasa": false
+  },
+  "E15V046": {
+   "definicion": "E15V046",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 15,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 6
+   },
+   "n_desc": 41618,
+   "sesiones_desc": 11263,
+   "friccion_R_mediana": 0.25649723410606384,
+   "por_instrumento": {
+    "NQ": 0.23028067685588743,
+    "ES": 0.3094405430220538,
+    "YM": 0.21786885981176218,
+    "GC": 0.27121498978059216
+   },
+   "pasa": false
+  },
+  "E15V047": {
+   "definicion": "E15V047",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 15,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 14
+   },
+   "n_desc": 36782,
+   "sesiones_desc": 11256,
+   "friccion_R_mediana": 0.24830326437950134,
+   "por_instrumento": {
+    "NQ": 0.22044812864833635,
+    "ES": 0.29559256357112995,
+    "YM": 0.21129040983000458,
+    "GC": 0.264986471107193
+   },
+   "pasa": false
+  },
+  "E15V048": {
+   "definicion": "E15V048",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 15,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 6
+   },
+   "n_desc": 31096,
+   "sesiones_desc": 11191,
+   "friccion_R_mediana": 0.2277991622686386,
+   "por_instrumento": {
+    "NQ": 0.20379245489326483,
+    "ES": 0.27183713586221114,
+    "YM": 0.1916407466267545,
+    "GC": 0.24502785798920637
+   },
+   "pasa": false
+  },
+  "E15V049": {
+   "definicion": "E15V049",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 15,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 14
+   },
+   "n_desc": 30008,
+   "sesiones_desc": 11166,
+   "friccion_R_mediana": 0.22589880228042603,
+   "por_instrumento": {
+    "NQ": 0.20078231360814258,
+    "ES": 0.26992101983557876,
+    "YM": 0.1898450395599058,
+    "GC": 0.24306990963356154
+   },
+   "pasa": false
+  },
+  "E15V050": {
+   "definicion": "E15V050",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 15,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.0
+   },
+   "n_desc": 35805,
+   "sesiones_desc": 11206,
+   "friccion_R_mediana": 0.2803254723548889,
+   "por_instrumento": {
+    "NQ": 0.25575505105303953,
+    "ES": 0.3403783284846156,
+    "YM": 0.23992466760389528,
+    "GC": 0.2891191074785052
+   },
+   "pasa": false
+  },
+  "E15V051": {
+   "definicion": "E15V051",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 15,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.5
+   },
+   "n_desc": 33821,
+   "sesiones_desc": 11190,
+   "friccion_R_mediana": 0.2795795500278473,
+   "por_instrumento": {
+    "NQ": 0.2540409734841344,
+    "ES": 0.33856958612846855,
+    "YM": 0.23916322575920648,
+    "GC": 0.2877755754977057
+   },
+   "pasa": false
+  },
+  "E15V052": {
+   "definicion": "E15V052",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 15,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.0
+   },
+   "n_desc": 45366,
+   "sesiones_desc": 11267,
+   "friccion_R_mediana": 0.2757248282432556,
+   "por_instrumento": {
+    "NQ": 0.25070028891895213,
+    "ES": 0.33719231567441127,
+    "YM": 0.23405071162727153,
+    "GC": 0.28741261555881376
+   },
+   "pasa": false
+  },
+  "E15V053": {
+   "definicion": "E15V053",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 15,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.5
+   },
+   "n_desc": 44127,
+   "sesiones_desc": 11266,
+   "friccion_R_mediana": 0.27525976300239563,
+   "por_instrumento": {
+    "NQ": 0.2504470670732642,
+    "ES": 0.3369271713384287,
+    "YM": 0.2334276145211836,
+    "GC": 0.28685562606179615
+   },
+   "pasa": false
+  },
+  "E15V054": {
+   "definicion": "E15V054",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 15,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 1.5
+   },
+   "n_desc": 36320,
+   "sesiones_desc": 11258,
+   "friccion_R_mediana": 0.26503102481365204,
+   "por_instrumento": {
+    "NQ": 0.23265418458472759,
+    "ES": 0.3145044986548874,
+    "YM": 0.22339393170877123,
+    "GC": 0.28741818464107716
+   },
+   "pasa": false
+  },
+  "E15V055": {
+   "definicion": "E15V055",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 15,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 2.0
+   },
+   "n_desc": 36320,
+   "sesiones_desc": 11258,
+   "friccion_R_mediana": 0.26503102481365204,
+   "por_instrumento": {
+    "NQ": 0.23265418458472759,
+    "ES": 0.3145044986548874,
+    "YM": 0.22339393170877123,
+    "GC": 0.28741818464107716
+   },
+   "pasa": false
+  },
+  "E15V056": {
+   "definicion": "E15V056",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 15,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 1.5
+   },
+   "n_desc": 28617,
+   "sesiones_desc": 11225,
+   "friccion_R_mediana": 0.26457586884498596,
+   "por_instrumento": {
+    "NQ": 0.23521508307958736,
+    "ES": 0.3156567379149252,
+    "YM": 0.22443604288325578,
+    "GC": 0.2840637884589646
+   },
+   "pasa": false
+  },
+  "E15V057": {
+   "definicion": "E15V057",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 15,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 2.0
+   },
+   "n_desc": 28617,
+   "sesiones_desc": 11225,
+   "friccion_R_mediana": 0.26457586884498596,
+   "por_instrumento": {
+    "NQ": 0.23521508307958736,
+    "ES": 0.3156567379149252,
+    "YM": 0.22443604288325578,
+    "GC": 0.2840637884589646
+   },
+   "pasa": false
+  },
+  "E15V058": {
+   "definicion": "E15V058",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 15,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 15
+   },
+   "n_desc": 36481,
+   "sesiones_desc": 11229,
+   "friccion_R_mediana": 0.3121226131916046,
+   "por_instrumento": {
+    "NQ": 0.2825890407290522,
+    "ES": 0.3719918374439686,
+    "YM": 0.26951998145748124,
+    "GC": 0.3263866288697751
+   },
+   "pasa": false
+  },
+  "E15V059": {
+   "definicion": "E15V059",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 15,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 30
+   },
+   "n_desc": 37880,
+   "sesiones_desc": 11242,
+   "friccion_R_mediana": 0.3118025064468384,
+   "por_instrumento": {
+    "NQ": 0.2810677223343525,
+    "ES": 0.3704063857488023,
+    "YM": 0.26884992418289355,
+    "GC": 0.3264696366314277
+   },
+   "pasa": false
+  },
+  "E15V060": {
+   "definicion": "E15V060",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 15,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 15
+   },
+   "n_desc": 22982,
+   "sesiones_desc": 10743,
+   "friccion_R_mediana": 0.30188481509685516,
+   "por_instrumento": {
+    "NQ": 0.279517973427017,
+    "ES": 0.36537179518334506,
+    "YM": 0.26284821238942546,
+    "GC": 0.3107279584740712
+   },
+   "pasa": false
+  },
+  "E15V061": {
+   "definicion": "E15V061",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 15,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 30
+   },
+   "n_desc": 24333,
+   "sesiones_desc": 10873,
+   "friccion_R_mediana": 0.30044737458229065,
+   "por_instrumento": {
+    "NQ": 0.2753086297304507,
+    "ES": 0.3627292215046155,
+    "YM": 0.2614606508003522,
+    "GC": 0.3103930143859597
+   },
+   "pasa": false
+  },
+  "E15V062": {
+   "definicion": "E15V062",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 15,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.2
+   },
+   "n_desc": 22150,
+   "sesiones_desc": 10835,
+   "friccion_R_mediana": 0.20324952900409698,
+   "por_instrumento": {
+    "NQ": 0.18300177650664856,
+    "ES": 0.2384953201311053,
+    "YM": 0.1728419111933236,
+    "GC": 0.21934018651533896
+   },
+   "pasa": false
+  },
+  "E15V063": {
+   "definicion": "E15V063",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 15,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.8
+   },
+   "n_desc": 16317,
+   "sesiones_desc": 10002,
+   "friccion_R_mediana": 0.20068040490150452,
+   "por_instrumento": {
+    "NQ": 0.1819258014181861,
+    "ES": 0.23509871908509905,
+    "YM": 0.1699646204930453,
+    "GC": 0.21623211249948218
+   },
+   "pasa": false
+  },
+  "E15V064": {
+   "definicion": "E15V064",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 15,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.2
+   },
+   "n_desc": 22150,
+   "sesiones_desc": 10835,
+   "friccion_R_mediana": 0.20324952900409698,
+   "por_instrumento": {
+    "NQ": 0.18300177650664856,
+    "ES": 0.2384953201311053,
+    "YM": 0.1728419111933236,
+    "GC": 0.21934018651533896
+   },
+   "pasa": false
+  },
+  "E15V065": {
+   "definicion": "E15V065",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 15,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.8
+   },
+   "n_desc": 16317,
+   "sesiones_desc": 10002,
+   "friccion_R_mediana": 0.20068040490150452,
+   "por_instrumento": {
+    "NQ": 0.1819258014181861,
+    "ES": 0.23509871908509905,
+    "YM": 0.1699646204930453,
+    "GC": 0.21623211249948218
+   },
+   "pasa": false
+  },
+  "E60V066": {
+   "definicion": "E60V066",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 60,
+   "parametros": {
+    "periodo": 10,
+    "mult": 2.5
+   },
+   "n_desc": 6895,
+   "sesiones_desc": 6600,
+   "friccion_R_mediana": 0.09722201526165009,
+   "por_instrumento": {
+    "NQ": 0.08971869357694758,
+    "ES": 0.1196763822070746,
+    "YM": 0.0802190892605077,
+    "GC": 0.10042409765378224
+   },
+   "pasa": false
+  },
+  "E60V067": {
+   "definicion": "E60V067",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 60,
+   "parametros": {
+    "periodo": 10,
+    "mult": 3.5
+   },
+   "n_desc": 4836,
+   "sesiones_desc": 4716,
+   "friccion_R_mediana": 0.09454592317342758,
+   "por_instrumento": {
+    "NQ": 0.08916364498501891,
+    "ES": 0.11873930571234802,
+    "YM": 0.07852259624757099,
+    "GC": 0.09754210594720567
+   },
+   "pasa": false
+  },
+  "E60V068": {
+   "definicion": "E60V068",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 60,
+   "parametros": {
+    "periodo": 20,
+    "mult": 2.5
+   },
+   "n_desc": 6804,
+   "sesiones_desc": 6484,
+   "friccion_R_mediana": 0.09930609166622162,
+   "por_instrumento": {
+    "NQ": 0.09244665311518131,
+    "ES": 0.12251326462653107,
+    "YM": 0.08311492598007594,
+    "GC": 0.10188636342861272
+   },
+   "pasa": false
+  },
+  "E60V069": {
+   "definicion": "E60V069",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 60,
+   "parametros": {
+    "periodo": 20,
+    "mult": 3.5
+   },
+   "n_desc": 4707,
+   "sesiones_desc": 4580,
+   "friccion_R_mediana": 0.09884514659643173,
+   "por_instrumento": {
+    "NQ": 0.0905518189229848,
+    "ES": 0.12175969040844994,
+    "YM": 0.08088756904738799,
+    "GC": 0.10206018121404291
+   },
+   "pasa": false
+  },
+  "E60V070": {
+   "definicion": "E60V070",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 60,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 1.414
+   },
+   "n_desc": 7644,
+   "sesiones_desc": 7511,
+   "friccion_R_mediana": 0.15620015561580658,
+   "por_instrumento": {
+    "NQ": 0.15301983962799912,
+    "ES": 0.19308751784357506,
+    "YM": 0.13055500115903496,
+    "GC": 0.15818971950241428
+   },
+   "pasa": false
+  },
+  "E60V071": {
+   "definicion": "E60V071",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 60,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 2.0
+   },
+   "n_desc": 2430,
+   "sesiones_desc": 2423,
+   "friccion_R_mediana": 0.14831242710351944,
+   "por_instrumento": {
+    "NQ": 0.15301983962799912,
+    "ES": 0.17916323545419416,
+    "YM": 0.12958096499981597,
+    "GC": 0.14392509633455736
+   },
+   "pasa": false
+  },
+  "E60V072": {
+   "definicion": "E60V072",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 60,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 1.414
+   },
+   "n_desc": 10386,
+   "sesiones_desc": 9940,
+   "friccion_R_mediana": 0.1591162383556366,
+   "por_instrumento": {
+    "NQ": 0.1534587652566608,
+    "ES": 0.19618984949364565,
+    "YM": 0.13181521599040982,
+    "GC": 0.16142647761874582
+   },
+   "pasa": false
+  },
+  "E60V073": {
+   "definicion": "E60V073",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 60,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 2.0
+   },
+   "n_desc": 6955,
+   "sesiones_desc": 6893,
+   "friccion_R_mediana": 0.15556277334690094,
+   "por_instrumento": {
+    "NQ": 0.1544074075066033,
+    "ES": 0.19021069328923382,
+    "YM": 0.1296500644879105,
+    "GC": 0.1550786570255293
+   },
+   "pasa": false
+  },
+  "E60V074": {
+   "definicion": "E60V074",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 60,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 2.5
+   },
+   "n_desc": 3422,
+   "sesiones_desc": 3275,
+   "friccion_R_mediana": 0.09318240731954575,
+   "por_instrumento": {
+    "NQ": 0.08697589684902124,
+    "ES": 0.11626343203992628,
+    "YM": 0.07834314580763471,
+    "GC": 0.09775058896099681
+   },
+   "pasa": false
+  },
+  "E60V075": {
+   "definicion": "E60V075",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 60,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 3.0
+   },
+   "n_desc": 2998,
+   "sesiones_desc": 2884,
+   "friccion_R_mediana": 0.09142550453543663,
+   "por_instrumento": {
+    "NQ": 0.08404326126389836,
+    "ES": 0.11610563195419334,
+    "YM": 0.07635383347722964,
+    "GC": 0.09671784162334868
+   },
+   "pasa": false
+  },
+  "E60V076": {
+   "definicion": "E60V076",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 60,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 2.5
+   },
+   "n_desc": 2889,
+   "sesiones_desc": 2805,
+   "friccion_R_mediana": 0.09456145763397217,
+   "por_instrumento": {
+    "NQ": 0.08775645664361986,
+    "ES": 0.1192673936118081,
+    "YM": 0.07730289650890226,
+    "GC": 0.10009399466886773
+   },
+   "pasa": false
+  },
+  "E60V077": {
+   "definicion": "E60V077",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 60,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 3.0
+   },
+   "n_desc": 2582,
+   "sesiones_desc": 2515,
+   "friccion_R_mediana": 0.09451336413621902,
+   "por_instrumento": {
+    "NQ": 0.08659802218547975,
+    "ES": 0.11667030675182266,
+    "YM": 0.08099061287554053,
+    "GC": 0.09896558963629887
+   },
+   "pasa": false
+  },
+  "E60V078": {
+   "definicion": "E60V078",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 60,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.0
+   },
+   "n_desc": 13551,
+   "sesiones_desc": 10395,
+   "friccion_R_mediana": 0.1303405612707138,
+   "por_instrumento": {
+    "NQ": 0.11629044394281414,
+    "ES": 0.15781445556946183,
+    "YM": 0.10739795918367347,
+    "GC": 0.138888888888836
+   },
+   "pasa": false
+  },
+  "E60V079": {
+   "definicion": "E60V079",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 60,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.5
+   },
+   "n_desc": 11920,
+   "sesiones_desc": 9621,
+   "friccion_R_mediana": 0.12993986904621124,
+   "por_instrumento": {
+    "NQ": 0.11952822892498066,
+    "ES": 0.15573684210526317,
+    "YM": 0.10822622107969151,
+    "GC": 0.13737511353316256
+   },
+   "pasa": false
+  },
+  "E60V080": {
+   "definicion": "E60V080",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 60,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.0
+   },
+   "n_desc": 13002,
+   "sesiones_desc": 10385,
+   "friccion_R_mediana": 0.13046826422214508,
+   "por_instrumento": {
+    "NQ": 0.11901540154015401,
+    "ES": 0.15872030651341,
+    "YM": 0.10677536231884056,
+    "GC": 0.13573717948718422
+   },
+   "pasa": false
+  },
+  "E60V081": {
+   "definicion": "E60V081",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 60,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.5
+   },
+   "n_desc": 11522,
+   "sesiones_desc": 9635,
+   "friccion_R_mediana": 0.13046826422214508,
+   "por_instrumento": {
+    "NQ": 0.12307736063708762,
+    "ES": 0.1575133079847909,
+    "YM": 0.10834558823529411,
+    "GC": 0.13547664747283142
+   },
+   "pasa": false
+  },
+  "E60V082": {
+   "definicion": "E60V082",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 60,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 1.5
+   },
+   "n_desc": 10602,
+   "sesiones_desc": 9444,
+   "friccion_R_mediana": 0.1293717324733734,
+   "por_instrumento": {
+    "NQ": 0.1207324387992034,
+    "ES": 0.1589222376894646,
+    "YM": 0.10859126076866585,
+    "GC": 0.13204628898575985
+   },
+   "pasa": false
+  },
+  "E60V083": {
+   "definicion": "E60V083",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 60,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 2.5
+   },
+   "n_desc": 7266,
+   "sesiones_desc": 6929,
+   "friccion_R_mediana": 0.12193198502063751,
+   "por_instrumento": {
+    "NQ": 0.10922828273379068,
+    "ES": 0.15057395547016245,
+    "YM": 0.10027386157563464,
+    "GC": 0.12634644515226262
+   },
+   "pasa": false
+  },
+  "E60V084": {
+   "definicion": "E60V084",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 60,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 1.5
+   },
+   "n_desc": 9749,
+   "sesiones_desc": 8888,
+   "friccion_R_mediana": 0.10222843289375305,
+   "por_instrumento": {
+    "NQ": 0.09686174768337599,
+    "ES": 0.12692550579547116,
+    "YM": 0.08440543315073853,
+    "GC": 0.10372032679559924
+   },
+   "pasa": false
+  },
+  "E60V085": {
+   "definicion": "E60V085",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 60,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 2.5
+   },
+   "n_desc": 7571,
+   "sesiones_desc": 7284,
+   "friccion_R_mediana": 0.10105793923139572,
+   "por_instrumento": {
+    "NQ": 0.09522870721121257,
+    "ES": 0.12382153916715677,
+    "YM": 0.0832044770000917,
+    "GC": 0.10322534562804411
+   },
+   "pasa": false
+  },
+  "E60V086": {
+   "definicion": "E60V086",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 60,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 5
+   },
+   "n_desc": 9603,
+   "sesiones_desc": 9007,
+   "friccion_R_mediana": 0.13656024634838104,
+   "por_instrumento": {
+    "NQ": 0.1347508835633498,
+    "ES": 0.17127633737696948,
+    "YM": 0.11569763364329226,
+    "GC": 0.1356856812454505
+   },
+   "pasa": false
+  },
+  "E60V087": {
+   "definicion": "E60V087",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 60,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 10
+   },
+   "n_desc": 8113,
+   "sesiones_desc": 7797,
+   "friccion_R_mediana": 0.14091911911964417,
+   "por_instrumento": {
+    "NQ": 0.14288318715098078,
+    "ES": 0.1768906471524595,
+    "YM": 0.11947789133333077,
+    "GC": 0.13891511209584223
+   },
+   "pasa": false
+  },
+  "E60V088": {
+   "definicion": "E60V088",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 60,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 5
+   },
+   "n_desc": 8248,
+   "sesiones_desc": 7916,
+   "friccion_R_mediana": 0.139530748128891,
+   "por_instrumento": {
+    "NQ": 0.13892420969783828,
+    "ES": 0.17574717133967094,
+    "YM": 0.11719060011696059,
+    "GC": 0.13755352226460216
+   },
+   "pasa": false
+  },
+  "E60V089": {
+   "definicion": "E60V089",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 60,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 10
+   },
+   "n_desc": 6632,
+   "sesiones_desc": 6495,
+   "friccion_R_mediana": 0.14342540502548218,
+   "por_instrumento": {
+    "NQ": 0.14274471290684132,
+    "ES": 0.18000013048542954,
+    "YM": 0.12095060240593779,
+    "GC": 0.1411629226485936
+   },
+   "pasa": false
+  },
+  "E60V090": {
+   "definicion": "E60V090",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 60,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 12291,
+   "sesiones_desc": 10862,
+   "friccion_R_mediana": 0.07745227962732315,
+   "por_instrumento": {
+    "NQ": 0.07157306775858949,
+    "ES": 0.09584672823161143,
+    "YM": 0.064367703979792,
+    "GC": 0.07984099723101859
+   },
+   "pasa": true
+  },
+  "E60V091": {
+   "definicion": "E60V091",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 60,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 12291,
+   "sesiones_desc": 10862,
+   "friccion_R_mediana": 0.07745227962732315,
+   "por_instrumento": {
+    "NQ": 0.07157306775858949,
+    "ES": 0.09584672823161143,
+    "YM": 0.064367703979792,
+    "GC": 0.07984099723101859
+   },
+   "pasa": true
+  },
+  "E60V092": {
+   "definicion": "E60V092",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 60,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 2.0
+   },
+   "n_desc": 9925,
+   "sesiones_desc": 9237,
+   "friccion_R_mediana": 0.07679774612188339,
+   "por_instrumento": {
+    "NQ": 0.07239529748796644,
+    "ES": 0.09521980117284481,
+    "YM": 0.06385996129714205,
+    "GC": 0.07934953680069767
+   },
+   "pasa": true
+  },
+  "E60V093": {
+   "definicion": "E60V093",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 60,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 3.0
+   },
+   "n_desc": 9925,
+   "sesiones_desc": 9237,
+   "friccion_R_mediana": 0.07679774612188339,
+   "por_instrumento": {
+    "NQ": 0.07239529748796644,
+    "ES": 0.09521980117284481,
+    "YM": 0.06385996129714205,
+    "GC": 0.07934953680069767
+   },
+   "pasa": true
+  },
+  "E60V094": {
+   "definicion": "E60V094",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 60,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 3980,
+   "sesiones_desc": 3909,
+   "friccion_R_mediana": 0.12342740222811699,
+   "por_instrumento": {
+    "NQ": 0.11947880700414928,
+    "ES": 0.14911018925740088,
+    "YM": 0.102019306079898,
+    "GC": 0.12571291795931985
+   },
+   "pasa": false
+  },
+  "E60V095": {
+   "definicion": "E60V095",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 60,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 3980,
+   "sesiones_desc": 3909,
+   "friccion_R_mediana": 0.12342740222811699,
+   "por_instrumento": {
+    "NQ": 0.11947880700414928,
+    "ES": 0.14911018925740088,
+    "YM": 0.102019306079898,
+    "GC": 0.12571291795931985
+   },
+   "pasa": false
+  },
+  "E60V096": {
+   "definicion": "E60V096",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 60,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 2.0
+   },
+   "n_desc": 2500,
+   "sesiones_desc": 2464,
+   "friccion_R_mediana": 0.12075896561145782,
+   "por_instrumento": {
+    "NQ": 0.11580582856488103,
+    "ES": 0.14697164683652947,
+    "YM": 0.10025279297971432,
+    "GC": 0.12383031413917708
+   },
+   "pasa": false
+  },
+  "E60V097": {
+   "definicion": "E60V097",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 60,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 3.0
+   },
+   "n_desc": 2500,
+   "sesiones_desc": 2464,
+   "friccion_R_mediana": 0.12075896561145782,
+   "por_instrumento": {
+    "NQ": 0.11580582856488103,
+    "ES": 0.14697164683652947,
+    "YM": 0.10025279297971432,
+    "GC": 0.12383031413917708
+   },
+   "pasa": false
+  },
+  "E60V098": {
+   "definicion": "E60V098",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 60,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 2.0
+   },
+   "n_desc": 5406,
+   "sesiones_desc": 5339,
+   "friccion_R_mediana": 0.1446676254272461,
+   "por_instrumento": {
+    "NQ": 0.13674020125874783,
+    "ES": 0.1787915407854985,
+    "YM": 0.1201143671143671,
+    "GC": 0.14720194647195695
+   },
+   "pasa": false
+  },
+  "E60V099": {
+   "definicion": "E60V099",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 60,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 3.0
+   },
+   "n_desc": 5406,
+   "sesiones_desc": 5339,
+   "friccion_R_mediana": 0.1446676254272461,
+   "por_instrumento": {
+    "NQ": 0.13674020125874783,
+    "ES": 0.1787915407854985,
+    "YM": 0.1201143671143671,
+    "GC": 0.14720194647195695
+   },
+   "pasa": false
+  },
+  "E60V100": {
+   "definicion": "E60V100",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 60,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 2.0
+   },
+   "n_desc": 7136,
+   "sesiones_desc": 6956,
+   "friccion_R_mediana": 0.13793890178203583,
+   "por_instrumento": {
+    "NQ": 0.1283112982477907,
+    "ES": 0.16717514124293786,
+    "YM": 0.1169446700321567,
+    "GC": 0.1414212248714006
+   },
+   "pasa": false
+  },
+  "E60V101": {
+   "definicion": "E60V101",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 60,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 3.0
+   },
+   "n_desc": 7136,
+   "sesiones_desc": 6956,
+   "friccion_R_mediana": 0.13793890178203583,
+   "por_instrumento": {
+    "NQ": 0.1283112982477907,
+    "ES": 0.16717514124293786,
+    "YM": 0.1169446700321567,
+    "GC": 0.1414212248714006
+   },
+   "pasa": false
+  },
+  "E60V102": {
+   "definicion": "E60V102",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 60,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 45
+   },
+   "n_desc": 6675,
+   "sesiones_desc": 5914,
+   "friccion_R_mediana": 0.12466259300708771,
+   "por_instrumento": {
+    "NQ": 0.11773516903078887,
+    "ES": 0.15777581370366206,
+    "YM": 0.10265781960219822,
+    "GC": 0.12792270779193463
+   },
+   "pasa": false
+  },
+  "E60V103": {
+   "definicion": "E60V103",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 60,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 53
+   },
+   "n_desc": 4545,
+   "sesiones_desc": 4151,
+   "friccion_R_mediana": 0.12052176892757416,
+   "por_instrumento": {
+    "NQ": 0.11031547043197965,
+    "ES": 0.15171740816053006,
+    "YM": 0.10489333511016483,
+    "GC": 0.1237015895650958
+   },
+   "pasa": false
+  },
+  "E60V104": {
+   "definicion": "E60V104",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 60,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 45
+   },
+   "n_desc": 7591,
+   "sesiones_desc": 6657,
+   "friccion_R_mediana": 0.12489020079374313,
+   "por_instrumento": {
+    "NQ": 0.11668447937354998,
+    "ES": 0.15804356367322012,
+    "YM": 0.10454925187664528,
+    "GC": 0.12741951890474473
+   },
+   "pasa": false
+  },
+  "E60V105": {
+   "definicion": "E60V105",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 60,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 53
+   },
+   "n_desc": 5767,
+   "sesiones_desc": 5182,
+   "friccion_R_mediana": 0.12190726399421692,
+   "por_instrumento": {
+    "NQ": 0.11384069903048868,
+    "ES": 0.15472449240635808,
+    "YM": 0.10111980953782301,
+    "GC": 0.1253633933071439
+   },
+   "pasa": false
+  },
+  "E60V106": {
+   "definicion": "E60V106",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 1.5
+   },
+   "n_desc": 11672,
+   "sesiones_desc": 9857,
+   "friccion_R_mediana": 0.1168687716126442,
+   "por_instrumento": {
+    "NQ": 0.10704934231331757,
+    "ES": 0.14614133904629986,
+    "YM": 0.09719274396196659,
+    "GC": 0.12020831953921557
+   },
+   "pasa": false
+  },
+  "E60V107": {
+   "definicion": "E60V107",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 2.5
+   },
+   "n_desc": 11672,
+   "sesiones_desc": 9857,
+   "friccion_R_mediana": 0.1168687716126442,
+   "por_instrumento": {
+    "NQ": 0.10704934231331757,
+    "ES": 0.14614133904629986,
+    "YM": 0.09719274396196659,
+    "GC": 0.12020831953921557
+   },
+   "pasa": false
+  },
+  "E60V108": {
+   "definicion": "E60V108",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 1.5
+   },
+   "n_desc": 9556,
+   "sesiones_desc": 9455,
+   "friccion_R_mediana": 0.12258310616016388,
+   "por_instrumento": {
+    "NQ": 0.11611411281535688,
+    "ES": 0.15216934422376732,
+    "YM": 0.10236192469438982,
+    "GC": 0.12468756918774251
+   },
+   "pasa": false
+  },
+  "E60V109": {
+   "definicion": "E60V109",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 2.5
+   },
+   "n_desc": 9556,
+   "sesiones_desc": 9455,
+   "friccion_R_mediana": 0.12258310616016388,
+   "por_instrumento": {
+    "NQ": 0.11611411281535688,
+    "ES": 0.15216934422376732,
+    "YM": 0.10236192469438982,
+    "GC": 0.12468756918774251
+   },
+   "pasa": false
+  },
+  "E60V110": {
+   "definicion": "E60V110",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 1.5
+   },
+   "n_desc": 11191,
+   "sesiones_desc": 10329,
+   "friccion_R_mediana": 0.12268589437007904,
+   "por_instrumento": {
+    "NQ": 0.11434481296936341,
+    "ES": 0.15210270843426532,
+    "YM": 0.10141821379174232,
+    "GC": 0.12475588269303714
+   },
+   "pasa": false
+  },
+  "E60V111": {
+   "definicion": "E60V111",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 60,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 2.5
+   },
+   "n_desc": 11191,
+   "sesiones_desc": 10329,
+   "friccion_R_mediana": 0.12268589437007904,
+   "por_instrumento": {
+    "NQ": 0.11434481296936341,
+    "ES": 0.15210270843426532,
+    "YM": 0.10141821379174232,
+    "GC": 0.12475588269303714
+   },
+   "pasa": false
+  },
+  "E60V112": {
+   "definicion": "E60V112",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 60,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 6
+   },
+   "n_desc": 11797,
+   "sesiones_desc": 10099,
+   "friccion_R_mediana": 0.11712662130594254,
+   "por_instrumento": {
+    "NQ": 0.10729387846361226,
+    "ES": 0.1427324195336096,
+    "YM": 0.09549529423800711,
+    "GC": 0.12105992385797372
+   },
+   "pasa": false
+  },
+  "E60V113": {
+   "definicion": "E60V113",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 60,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 14
+   },
+   "n_desc": 10450,
+   "sesiones_desc": 9122,
+   "friccion_R_mediana": 0.1133219450712204,
+   "por_instrumento": {
+    "NQ": 0.10317759991458933,
+    "ES": 0.1388749631362336,
+    "YM": 0.09223081609962945,
+    "GC": 0.11821257742743084
+   },
+   "pasa": false
+  },
+  "E60V114": {
+   "definicion": "E60V114",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 60,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 6
+   },
+   "n_desc": 8893,
+   "sesiones_desc": 7497,
+   "friccion_R_mediana": 0.1092759296298027,
+   "por_instrumento": {
+    "NQ": 0.10161409030199703,
+    "ES": 0.13494407619664178,
+    "YM": 0.09013726275308163,
+    "GC": 0.11411248822602836
+   },
+   "pasa": false
+  },
+  "E60V115": {
+   "definicion": "E60V115",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 60,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 14
+   },
+   "n_desc": 8682,
+   "sesiones_desc": 7339,
+   "friccion_R_mediana": 0.10870689153671265,
+   "por_instrumento": {
+    "NQ": 0.10091563828647046,
+    "ES": 0.13438762941073568,
+    "YM": 0.0900784104162122,
+    "GC": 0.11399719226467236
+   },
+   "pasa": false
+  },
+  "E60V116": {
+   "definicion": "E60V116",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 60,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.0
+   },
+   "n_desc": 9585,
+   "sesiones_desc": 8348,
+   "friccion_R_mediana": 0.12991662323474884,
+   "por_instrumento": {
+    "NQ": 0.11820298941559437,
+    "ES": 0.16053517071258436,
+    "YM": 0.1078638319318804,
+    "GC": 0.13171709147667804
+   },
+   "pasa": false
+  },
+  "E60V117": {
+   "definicion": "E60V117",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 60,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.5
+   },
+   "n_desc": 8972,
+   "sesiones_desc": 8024,
+   "friccion_R_mediana": 0.13118507713079453,
+   "por_instrumento": {
+    "NQ": 0.12246976240678685,
+    "ES": 0.16092267132949473,
+    "YM": 0.10787961216598514,
+    "GC": 0.13336059712729573
+   },
+   "pasa": false
+  },
+  "E60V118": {
+   "definicion": "E60V118",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 60,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.0
+   },
+   "n_desc": 12191,
+   "sesiones_desc": 9774,
+   "friccion_R_mediana": 0.12971384823322296,
+   "por_instrumento": {
+    "NQ": 0.11779222317551026,
+    "ES": 0.16048195061445467,
+    "YM": 0.10880395248053337,
+    "GC": 0.1316358516466266
+   },
+   "pasa": false
+  },
+  "E60V119": {
+   "definicion": "E60V119",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 60,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.5
+   },
+   "n_desc": 11811,
+   "sesiones_desc": 9643,
+   "friccion_R_mediana": 0.1300661712884903,
+   "por_instrumento": {
+    "NQ": 0.11855716370988718,
+    "ES": 0.16077291944306538,
+    "YM": 0.1090367979161081,
+    "GC": 0.13244315641560755
+   },
+   "pasa": false
+  },
+  "E60V120": {
+   "definicion": "E60V120",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 60,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 1.5
+   },
+   "n_desc": 10916,
+   "sesiones_desc": 9132,
+   "friccion_R_mediana": 0.12299956381320953,
+   "por_instrumento": {
+    "NQ": 0.11378760966793464,
+    "ES": 0.1511847170429357,
+    "YM": 0.09985063272875785,
+    "GC": 0.12846702457929032
+   },
+   "pasa": false
+  },
+  "E60V121": {
+   "definicion": "E60V121",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 60,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 2.0
+   },
+   "n_desc": 10916,
+   "sesiones_desc": 9132,
+   "friccion_R_mediana": 0.12299956381320953,
+   "por_instrumento": {
+    "NQ": 0.11378760966793464,
+    "ES": 0.1511847170429357,
+    "YM": 0.09985063272875785,
+    "GC": 0.12846702457929032
+   },
+   "pasa": false
+  },
+  "E60V122": {
+   "definicion": "E60V122",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 60,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 1.5
+   },
+   "n_desc": 8184,
+   "sesiones_desc": 7407,
+   "friccion_R_mediana": 0.12260465323925018,
+   "por_instrumento": {
+    "NQ": 0.11183136580883879,
+    "ES": 0.1509805935539665,
+    "YM": 0.10125417311212316,
+    "GC": 0.1271806429912025
+   },
+   "pasa": false
+  },
+  "E60V123": {
+   "definicion": "E60V123",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 60,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 2.0
+   },
+   "n_desc": 8184,
+   "sesiones_desc": 7407,
+   "friccion_R_mediana": 0.12260465323925018,
+   "por_instrumento": {
+    "NQ": 0.11183136580883879,
+    "ES": 0.1509805935539665,
+    "YM": 0.10125417311212316,
+    "GC": 0.1271806429912025
+   },
+   "pasa": false
+  },
+  "E60V124": {
+   "definicion": "E60V124",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 60,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 15
+   },
+   "n_desc": 7735,
+   "sesiones_desc": 7372,
+   "friccion_R_mediana": 0.14813005924224854,
+   "por_instrumento": {
+    "NQ": 0.1369647356130735,
+    "ES": 0.18183572839709675,
+    "YM": 0.12409836946865768,
+    "GC": 0.15414143792933083
+   },
+   "pasa": false
+  },
+  "E60V125": {
+   "definicion": "E60V125",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 60,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 30
+   },
+   "n_desc": 7760,
+   "sesiones_desc": 7388,
+   "friccion_R_mediana": 0.14791767299175262,
+   "por_instrumento": {
+    "NQ": 0.1363583128093998,
+    "ES": 0.18052064140117074,
+    "YM": 0.12409836946865768,
+    "GC": 0.15396804330666425
+   },
+   "pasa": false
+  },
+  "E60V126": {
+   "definicion": "E60V126",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 60,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 15
+   },
+   "n_desc": 4632,
+   "sesiones_desc": 4587,
+   "friccion_R_mediana": 0.14222153276205063,
+   "por_instrumento": {
+    "NQ": 0.13781929434636855,
+    "ES": 0.17682058962801186,
+    "YM": 0.119698192325368,
+    "GC": 0.1449285332324456
+   },
+   "pasa": false
+  },
+  "E60V127": {
+   "definicion": "E60V127",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 60,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 30
+   },
+   "n_desc": 4639,
+   "sesiones_desc": 4594,
+   "friccion_R_mediana": 0.14220313727855682,
+   "por_instrumento": {
+    "NQ": 0.13777507390098204,
+    "ES": 0.17665558609228507,
+    "YM": 0.119698192325368,
+    "GC": 0.14491846113696538
+   },
+   "pasa": false
+  },
+  "E60V128": {
+   "definicion": "E60V128",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 60,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.2
+   },
+   "n_desc": 5995,
+   "sesiones_desc": 5708,
+   "friccion_R_mediana": 0.09560611099004745,
+   "por_instrumento": {
+    "NQ": 0.0850430515200855,
+    "ES": 0.11757710862566684,
+    "YM": 0.07973788235462219,
+    "GC": 0.10058589349122762
+   },
+   "pasa": false
+  },
+  "E60V129": {
+   "definicion": "E60V129",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 60,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.8
+   },
+   "n_desc": 4314,
+   "sesiones_desc": 4218,
+   "friccion_R_mediana": 0.09323764219880104,
+   "por_instrumento": {
+    "NQ": 0.08374451956720497,
+    "ES": 0.11539619480138473,
+    "YM": 0.07857409794350537,
+    "GC": 0.09915659895449373
+   },
+   "pasa": false
+  },
+  "E60V130": {
+   "definicion": "E60V130",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 60,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.2
+   },
+   "n_desc": 5995,
+   "sesiones_desc": 5708,
+   "friccion_R_mediana": 0.09560611099004745,
+   "por_instrumento": {
+    "NQ": 0.0850430515200855,
+    "ES": 0.11757710862566684,
+    "YM": 0.07973788235462219,
+    "GC": 0.10058589349122762
+   },
+   "pasa": false
+  },
+  "E60V131": {
+   "definicion": "E60V131",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 60,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.8
+   },
+   "n_desc": 4314,
+   "sesiones_desc": 4218,
+   "friccion_R_mediana": 0.09323764219880104,
+   "por_instrumento": {
+    "NQ": 0.08374451956720497,
+    "ES": 0.11539619480138473,
+    "YM": 0.07857409794350537,
+    "GC": 0.09915659895449373
+   },
+   "pasa": false
+  },
+  "E240V132": {
+   "definicion": "E240V132",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 240,
+   "parametros": {
+    "periodo": 10,
+    "mult": 2.5
+   },
+   "n_desc": 2476,
+   "sesiones_desc": 2476,
+   "friccion_R_mediana": 0.051794279366731644,
+   "por_instrumento": {
+    "NQ": 0.04904159062484795,
+    "ES": 0.06563899504751744,
+    "YM": 0.04330087475672633,
+    "GC": 0.05274144116428299
+   },
+   "pasa": true
+  },
+  "E240V133": {
+   "definicion": "E240V133",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 240,
+   "parametros": {
+    "periodo": 10,
+    "mult": 3.5
+   },
+   "n_desc": 1694,
+   "sesiones_desc": 1694,
+   "friccion_R_mediana": 0.052048614248633385,
+   "por_instrumento": {
+    "NQ": 0.05008707849071972,
+    "ES": 0.06578984696287929,
+    "YM": 0.04593238298550245,
+    "GC": 0.05260353864552279
+   },
+   "pasa": true
+  },
+  "E240V134": {
+   "definicion": "E240V134",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 240,
+   "parametros": {
+    "periodo": 20,
+    "mult": 2.5
+   },
+   "n_desc": 2451,
+   "sesiones_desc": 2451,
+   "friccion_R_mediana": 0.05310054495930672,
+   "por_instrumento": {
+    "NQ": 0.051235593395384846,
+    "ES": 0.06678053290223113,
+    "YM": 0.0444512246427522,
+    "GC": 0.05439958968085301
+   },
+   "pasa": true
+  },
+  "E240V135": {
+   "definicion": "E240V135",
+   "estrategia": "EXT-SUPERTREND-ATR",
+   "familia": "EXT_TV_SUPERTREND",
+   "escala_min": 240,
+   "parametros": {
+    "periodo": 20,
+    "mult": 3.5
+   },
+   "n_desc": 1681,
+   "sesiones_desc": 1681,
+   "friccion_R_mediana": 0.05311504006385803,
+   "por_instrumento": {
+    "NQ": 0.04915796217588076,
+    "ES": 0.06975701175917629,
+    "YM": 0.04685638375607502,
+    "GC": 0.05336353115469716
+   },
+   "pasa": true
+  },
+  "E240V136": {
+   "definicion": "E240V136",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 240,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 1.414
+   },
+   "n_desc": 3789,
+   "sesiones_desc": 3789,
+   "friccion_R_mediana": 0.07923731207847595,
+   "por_instrumento": {
+    "NQ": 0.07639931124985415,
+    "ES": 0.09983875471155954,
+    "YM": 0.0686998285324343,
+    "GC": 0.08061815596514349
+   },
+   "pasa": true
+  },
+  "E240V137": {
+   "definicion": "E240V137",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 240,
+   "parametros": {
+    "sampling": 14,
+    "mult_banda": 2.0
+   },
+   "n_desc": 1177,
+   "sesiones_desc": 1177,
+   "friccion_R_mediana": 0.07991006225347519,
+   "por_instrumento": {
+    "NQ": 0.0777372572624843,
+    "ES": 0.10010405939525452,
+    "YM": 0.07236298477811988,
+    "GC": 0.07958555348627817
+   },
+   "pasa": true
+  },
+  "E240V138": {
+   "definicion": "E240V138",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 240,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 1.414
+   },
+   "n_desc": 5480,
+   "sesiones_desc": 5480,
+   "friccion_R_mediana": 0.08086821064352989,
+   "por_instrumento": {
+    "NQ": 0.07766144881982631,
+    "ES": 0.10158928887941623,
+    "YM": 0.0688902383130171,
+    "GC": 0.08366876257927643
+   },
+   "pasa": false
+  },
+  "E240V139": {
+   "definicion": "E240V139",
+   "estrategia": "EXT-GAUSSIAN-TREND-3R",
+   "familia": "EXT_TV_GAUSSIAN",
+   "escala_min": 240,
+   "parametros": {
+    "sampling": 21,
+    "mult_banda": 2.0
+   },
+   "n_desc": 3218,
+   "sesiones_desc": 3218,
+   "friccion_R_mediana": 0.07769666612148285,
+   "por_instrumento": {
+    "NQ": 0.0766978993490967,
+    "ES": 0.09898805909966732,
+    "YM": 0.06715335754843364,
+    "GC": 0.07820651430859152
+   },
+   "pasa": true
+  },
+  "E240V140": {
+   "definicion": "E240V140",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 240,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 2.5
+   },
+   "n_desc": 1090,
+   "sesiones_desc": 1090,
+   "friccion_R_mediana": 0.05439958907663822,
+   "por_instrumento": {
+    "NQ": 0.057259598546804076,
+    "ES": 0.07055933921594712,
+    "YM": 0.04470096427931858,
+    "GC": 0.05261260112665675
+   },
+   "pasa": true
+  },
+  "E240V141": {
+   "definicion": "E240V141",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 240,
+   "parametros": {
+    "ma_len": 10,
+    "mult_atr": 3.0
+   },
+   "n_desc": 942,
+   "sesiones_desc": 942,
+   "friccion_R_mediana": 0.05449850298464298,
+   "por_instrumento": {
+    "NQ": 0.053043678523585124,
+    "ES": 0.06914068278028004,
+    "YM": 0.04649352683927755,
+    "GC": 0.05483035472985441
+   },
+   "pasa": true
+  },
+  "E240V142": {
+   "definicion": "E240V142",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 240,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 2.5
+   },
+   "n_desc": 895,
+   "sesiones_desc": 895,
+   "friccion_R_mediana": 0.055714551359415054,
+   "por_instrumento": {
+    "NQ": 0.054799734162854025,
+    "ES": 0.0726090769307279,
+    "YM": 0.04693603589976307,
+    "GC": 0.05493494418174706
+   },
+   "pasa": true
+  },
+  "E240V143": {
+   "definicion": "E240V143",
+   "estrategia": "EXT-PMAX-EXPLORER",
+   "familia": "EXT_TV_PMAX",
+   "escala_min": 240,
+   "parametros": {
+    "ma_len": 14,
+    "mult_atr": 3.0
+   },
+   "n_desc": 760,
+   "sesiones_desc": 760,
+   "friccion_R_mediana": 0.051593389362096786,
+   "por_instrumento": {
+    "NQ": 0.05096175836482711,
+    "ES": 0.07375363899256981,
+    "YM": 0.04487950030835231,
+    "GC": 0.05052885115235335
+   },
+   "pasa": true
+  },
+  "E240V144": {
+   "definicion": "E240V144",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 240,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.0
+   },
+   "n_desc": 5279,
+   "sesiones_desc": 5279,
+   "friccion_R_mediana": 0.06686560809612274,
+   "por_instrumento": {
+    "NQ": 0.061659706901985495,
+    "ES": 0.0831179775280899,
+    "YM": 0.05517693315858454,
+    "GC": 0.06944444444443888
+   },
+   "pasa": true
+  },
+  "E240V145": {
+   "definicion": "E240V145",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 240,
+   "parametros": {
+    "ap": 10,
+    "coeff": 1.5
+   },
+   "n_desc": 4373,
+   "sesiones_desc": 4373,
+   "friccion_R_mediana": 0.06755707412958145,
+   "por_instrumento": {
+    "NQ": 0.06690476190476191,
+    "ES": 0.08265363128491622,
+    "YM": 0.055140822600234674,
+    "GC": 0.06859410430841718
+   },
+   "pasa": true
+  },
+  "E240V146": {
+   "definicion": "E240V146",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 240,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.0
+   },
+   "n_desc": 5649,
+   "sesiones_desc": 5649,
+   "friccion_R_mediana": 0.07100939005613327,
+   "por_instrumento": {
+    "NQ": 0.0678169715799376,
+    "ES": 0.08842272611302462,
+    "YM": 0.05953535353535354,
+    "GC": 0.07291697793714878
+   },
+   "pasa": true
+  },
+  "E240V147": {
+   "definicion": "E240V147",
+   "estrategia": "EXT-ALPHATREND-MFI",
+   "familia": "EXT_TV_ALPHATREND",
+   "escala_min": 240,
+   "parametros": {
+    "ap": 14,
+    "coeff": 1.5
+   },
+   "n_desc": 4864,
+   "sesiones_desc": 4864,
+   "friccion_R_mediana": 0.07115312293171883,
+   "por_instrumento": {
+    "NQ": 0.06855830164765526,
+    "ES": 0.0892801724137931,
+    "YM": 0.05953535353535354,
+    "GC": 0.07390924956368855
+   },
+   "pasa": true
+  },
+  "E240V148": {
+   "definicion": "E240V148",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 240,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 1.5
+   },
+   "n_desc": 4651,
+   "sesiones_desc": 4651,
+   "friccion_R_mediana": 0.06697695702314377,
+   "por_instrumento": {
+    "NQ": 0.05982336925105307,
+    "ES": 0.08384237381303211,
+    "YM": 0.05519429194508125,
+    "GC": 0.06938322100319852
+   },
+   "pasa": true
+  },
+  "E240V149": {
+   "definicion": "E240V149",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 240,
+   "parametros": {
+    "modo": "utbot",
+    "mult": 2.5
+   },
+   "n_desc": 2657,
+   "sesiones_desc": 2657,
+   "friccion_R_mediana": 0.06525439023971558,
+   "por_instrumento": {
+    "NQ": 0.06391695864996995,
+    "ES": 0.0804153469888291,
+    "YM": 0.05426340280863079,
+    "GC": 0.06623022657587035
+   },
+   "pasa": true
+  },
+  "E240V150": {
+   "definicion": "E240V150",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 240,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 1.5
+   },
+   "n_desc": 4373,
+   "sesiones_desc": 4373,
+   "friccion_R_mediana": 0.05400827154517174,
+   "por_instrumento": {
+    "NQ": 0.04889222004632268,
+    "ES": 0.06933491647299495,
+    "YM": 0.04393301730023257,
+    "GC": 0.05593844082731936
+   },
+   "pasa": true
+  },
+  "E240V151": {
+   "definicion": "E240V151",
+   "estrategia": "EXT-UTBOT-CHANDELIER",
+   "familia": "EXT_TV_UTBOT",
+   "escala_min": 240,
+   "parametros": {
+    "modo": "chandelier",
+    "mult": 2.5
+   },
+   "n_desc": 3070,
+   "sesiones_desc": 3070,
+   "friccion_R_mediana": 0.054141703993082047,
+   "por_instrumento": {
+    "NQ": 0.051841132683461605,
+    "ES": 0.06834855865217328,
+    "YM": 0.0453496632952675,
+    "GC": 0.05477235884856726
+   },
+   "pasa": true
+  },
+  "E240V152": {
+   "definicion": "E240V152",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 240,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 5
+   },
+   "n_desc": 3244,
+   "sesiones_desc": 3244,
+   "friccion_R_mediana": 0.07415515556931496,
+   "por_instrumento": {
+    "NQ": 0.06852909029477647,
+    "ES": 0.09940860173146726,
+    "YM": 0.0639398289933075,
+    "GC": 0.0767097132996762
+   },
+   "pasa": true
+  },
+  "E240V153": {
+   "definicion": "E240V153",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 240,
+   "parametros": {
+    "len_base": 40,
+    "len_ssl": 10
+   },
+   "n_desc": 2168,
+   "sesiones_desc": 2168,
+   "friccion_R_mediana": 0.07723457366228104,
+   "por_instrumento": {
+    "NQ": 0.07188450486713342,
+    "ES": 0.1004634983864478,
+    "YM": 0.06585244268132195,
+    "GC": 0.07643120892595512
+   },
+   "pasa": true
+  },
+  "E240V154": {
+   "definicion": "E240V154",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 240,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 5
+   },
+   "n_desc": 2739,
+   "sesiones_desc": 2739,
+   "friccion_R_mediana": 0.07561340928077698,
+   "por_instrumento": {
+    "NQ": 0.07275358288174505,
+    "ES": 0.09935826633586356,
+    "YM": 0.06519104513298456,
+    "GC": 0.07760808111926065
+   },
+   "pasa": true
+  },
+  "E240V155": {
+   "definicion": "E240V155",
+   "estrategia": "EXT-SSL-HYBRID",
+   "familia": "EXT_TV_SSL",
+   "escala_min": 240,
+   "parametros": {
+    "len_base": 60,
+    "len_ssl": 10
+   },
+   "n_desc": 1761,
+   "sesiones_desc": 1761,
+   "friccion_R_mediana": 0.0757421925663948,
+   "por_instrumento": {
+    "NQ": 0.06788645520858494,
+    "ES": 0.10151271130487663,
+    "YM": 0.06286106240957877,
+    "GC": 0.0750143255384106
+   },
+   "pasa": true
+  },
+  "E240V156": {
+   "definicion": "E240V156",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 240,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 7378,
+   "sesiones_desc": 7378,
+   "friccion_R_mediana": 0.04233785904943943,
+   "por_instrumento": {
+    "NQ": 0.04097921721338913,
+    "ES": 0.05351399403913319,
+    "YM": 0.03543746158706197,
+    "GC": 0.04343722732829246
+   },
+   "pasa": true
+  },
+  "E240V157": {
+   "definicion": "E240V157",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 240,
+   "parametros": {
+    "n_entry": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 7378,
+   "sesiones_desc": 7378,
+   "friccion_R_mediana": 0.04233785904943943,
+   "por_instrumento": {
+    "NQ": 0.04097921721338913,
+    "ES": 0.05351399403913319,
+    "YM": 0.03543746158706197,
+    "GC": 0.04343722732829246
+   },
+   "pasa": true
+  },
+  "E240V158": {
+   "definicion": "E240V158",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 240,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 2.0
+   },
+   "n_desc": 5465,
+   "sesiones_desc": 5465,
+   "friccion_R_mediana": 0.04295200854539871,
+   "por_instrumento": {
+    "NQ": 0.041084408298445146,
+    "ES": 0.05350263922932267,
+    "YM": 0.035956304522083274,
+    "GC": 0.04422526645542223
+   },
+   "pasa": true
+  },
+  "E240V159": {
+   "definicion": "E240V159",
+   "estrategia": "EXT-DONCHIAN-TURTLE",
+   "familia": "EXT_TURTLE_DONCHIAN",
+   "escala_min": 240,
+   "parametros": {
+    "n_entry": 40,
+    "mult_tp": 3.0
+   },
+   "n_desc": 5465,
+   "sesiones_desc": 5465,
+   "friccion_R_mediana": 0.04295200854539871,
+   "por_instrumento": {
+    "NQ": 0.041084408298445146,
+    "ES": 0.05350263922932267,
+    "YM": 0.035956304522083274,
+    "GC": 0.04422526645542223
+   },
+   "pasa": true
+  },
+  "E240V160": {
+   "definicion": "E240V160",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 240,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 2.0
+   },
+   "n_desc": 1563,
+   "sesiones_desc": 1563,
+   "friccion_R_mediana": 0.06786740571260452,
+   "por_instrumento": {
+    "NQ": 0.06648539646073838,
+    "ES": 0.08091965357893421,
+    "YM": 0.05445742475619387,
+    "GC": 0.07208912875736855
+   },
+   "pasa": true
+  },
+  "E240V161": {
+   "definicion": "E240V161",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 240,
+   "parametros": {
+    "adx_min": 20,
+    "mult_tp": 3.0
+   },
+   "n_desc": 1563,
+   "sesiones_desc": 1563,
+   "friccion_R_mediana": 0.06786740571260452,
+   "por_instrumento": {
+    "NQ": 0.06648539646073838,
+    "ES": 0.08091965357893421,
+    "YM": 0.05445742475619387,
+    "GC": 0.07208912875736855
+   },
+   "pasa": true
+  },
+  "E240V162": {
+   "definicion": "E240V162",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 240,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 2.0
+   },
+   "n_desc": 937,
+   "sesiones_desc": 937,
+   "friccion_R_mediana": 0.06477303057909012,
+   "por_instrumento": {
+    "NQ": 0.057010866311255896,
+    "ES": 0.07284433428347917,
+    "YM": 0.05067331895860204,
+    "GC": 0.07242282099094875
+   },
+   "pasa": true
+  },
+  "E240V163": {
+   "definicion": "E240V163",
+   "estrategia": "EXT-MACD-ADX-TREND",
+   "familia": "EXT_MACD_ADX",
+   "escala_min": 240,
+   "parametros": {
+    "adx_min": 25,
+    "mult_tp": 3.0
+   },
+   "n_desc": 937,
+   "sesiones_desc": 937,
+   "friccion_R_mediana": 0.06477303057909012,
+   "por_instrumento": {
+    "NQ": 0.057010866311255896,
+    "ES": 0.07284433428347917,
+    "YM": 0.05067331895860204,
+    "GC": 0.07242282099094875
+   },
+   "pasa": true
+  },
+  "E240V164": {
+   "definicion": "E240V164",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 240,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 2.0
+   },
+   "n_desc": 1288,
+   "sesiones_desc": 1288,
+   "friccion_R_mediana": 0.08163700252771378,
+   "por_instrumento": {
+    "NQ": 0.07776100628930817,
+    "ES": 0.10511677945514492,
+    "YM": 0.06666683383850573,
+    "GC": 0.0796471827277518
+   },
+   "pasa": false
+  },
+  "E240V165": {
+   "definicion": "E240V165",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 240,
+   "parametros": {
+    "kc_mult": 1.3,
+    "mult_tp": 3.0
+   },
+   "n_desc": 1288,
+   "sesiones_desc": 1288,
+   "friccion_R_mediana": 0.08163700252771378,
+   "por_instrumento": {
+    "NQ": 0.07776100628930817,
+    "ES": 0.10511677945514492,
+    "YM": 0.06666683383850573,
+    "GC": 0.0796471827277518
+   },
+   "pasa": false
+  },
+  "E240V166": {
+   "definicion": "E240V166",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 240,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 2.0
+   },
+   "n_desc": 1949,
+   "sesiones_desc": 1949,
+   "friccion_R_mediana": 0.07592728734016418,
+   "por_instrumento": {
+    "NQ": 0.06903412891449545,
+    "ES": 0.09638436482084692,
+    "YM": 0.06476923076923076,
+    "GC": 0.07780349794238689
+   },
+   "pasa": true
+  },
+  "E240V167": {
+   "definicion": "E240V167",
+   "estrategia": "EXT-SQUEEZE-MOMENTUM",
+   "familia": "EXT_TV_SQUEEZE",
+   "escala_min": 240,
+   "parametros": {
+    "kc_mult": 1.6,
+    "mult_tp": 3.0
+   },
+   "n_desc": 1949,
+   "sesiones_desc": 1949,
+   "friccion_R_mediana": 0.07592728734016418,
+   "por_instrumento": {
+    "NQ": 0.06903412891449545,
+    "ES": 0.09638436482084692,
+    "YM": 0.06476923076923076,
+    "GC": 0.07780349794238689
+   },
+   "pasa": true
+  },
+  "E240V168": {
+   "definicion": "E240V168",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 240,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 45
+   },
+   "n_desc": 2516,
+   "sesiones_desc": 2516,
+   "friccion_R_mediana": 0.07002242282032967,
+   "por_instrumento": {
+    "NQ": 0.062254608192355405,
+    "ES": 0.08648372622137912,
+    "YM": 0.05948256301358265,
+    "GC": 0.07245890810131933
+   },
+   "pasa": true
+  },
+  "E240V169": {
+   "definicion": "E240V169",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 240,
+   "parametros": {
+    "n1": 10,
+    "nivel_ob": 53
+   },
+   "n_desc": 1669,
+   "sesiones_desc": 1669,
+   "friccion_R_mediana": 0.06881634145975113,
+   "por_instrumento": {
+    "NQ": 0.05911042814260713,
+    "ES": 0.08692402809404745,
+    "YM": 0.05800881503479062,
+    "GC": 0.07178309907347054
+   },
+   "pasa": true
+  },
+  "E240V170": {
+   "definicion": "E240V170",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 240,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 45
+   },
+   "n_desc": 2802,
+   "sesiones_desc": 2802,
+   "friccion_R_mediana": 0.06999361142516136,
+   "por_instrumento": {
+    "NQ": 0.06495207304295042,
+    "ES": 0.0855674076330401,
+    "YM": 0.05828715529952114,
+    "GC": 0.07064978954930498
+   },
+   "pasa": true
+  },
+  "E240V171": {
+   "definicion": "E240V171",
+   "estrategia": "EXT-WAVETREND-LB",
+   "familia": "EXT_TV_WAVETREND",
+   "escala_min": 240,
+   "parametros": {
+    "n1": 14,
+    "nivel_ob": 53
+   },
+   "n_desc": 2120,
+   "sesiones_desc": 2120,
+   "friccion_R_mediana": 0.06948375329375267,
+   "por_instrumento": {
+    "NQ": 0.05931584662686453,
+    "ES": 0.08583431336072479,
+    "YM": 0.05623370103351782,
+    "GC": 0.07232276026790356
+   },
+   "pasa": true
+  },
+  "E240V172": {
+   "definicion": "E240V172",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 1.5
+   },
+   "n_desc": 5293,
+   "sesiones_desc": 5293,
+   "friccion_R_mediana": 0.06592492759227753,
+   "por_instrumento": {
+    "NQ": 0.06233942693885632,
+    "ES": 0.08429733073621776,
+    "YM": 0.054965392837882765,
+    "GC": 0.06647301460864567
+   },
+   "pasa": true
+  },
+  "E240V173": {
+   "definicion": "E240V173",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "fisher",
+    "mult_tp": 2.5
+   },
+   "n_desc": 5293,
+   "sesiones_desc": 5293,
+   "friccion_R_mediana": 0.06592492759227753,
+   "por_instrumento": {
+    "NQ": 0.06233942693885632,
+    "ES": 0.08429733073621776,
+    "YM": 0.054965392837882765,
+    "GC": 0.06647301460864567
+   },
+   "pasa": true
+  },
+  "E240V174": {
+   "definicion": "E240V174",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 1.5
+   },
+   "n_desc": 2902,
+   "sesiones_desc": 2902,
+   "friccion_R_mediana": 0.06552522629499435,
+   "por_instrumento": {
+    "NQ": 0.0600043899586905,
+    "ES": 0.08292844176059343,
+    "YM": 0.0553276839179149,
+    "GC": 0.06768158555541777
+   },
+   "pasa": true
+  },
+  "E240V175": {
+   "definicion": "E240V175",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "aroon",
+    "mult_tp": 2.5
+   },
+   "n_desc": 2902,
+   "sesiones_desc": 2902,
+   "friccion_R_mediana": 0.06552522629499435,
+   "por_instrumento": {
+    "NQ": 0.0600043899586905,
+    "ES": 0.08292844176059343,
+    "YM": 0.0553276839179149,
+    "GC": 0.06768158555541777
+   },
+   "pasa": true
+  },
+  "E240V176": {
+   "definicion": "E240V176",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 1.5
+   },
+   "n_desc": 5250,
+   "sesiones_desc": 5250,
+   "friccion_R_mediana": 0.06466642022132874,
+   "por_instrumento": {
+    "NQ": 0.06198728005691063,
+    "ES": 0.08160601531351654,
+    "YM": 0.053401315006544686,
+    "GC": 0.06617203195733684
+   },
+   "pasa": true
+  },
+  "E240V177": {
+   "definicion": "E240V177",
+   "estrategia": "EXT-QC-FISHER-AROON-PSAR",
+   "familia": "EXT_QC_LAB_TEMPLATES",
+   "escala_min": 240,
+   "parametros": {
+    "modelo": "psar",
+    "mult_tp": 2.5
+   },
+   "n_desc": 5250,
+   "sesiones_desc": 5250,
+   "friccion_R_mediana": 0.06466642022132874,
+   "por_instrumento": {
+    "NQ": 0.06198728005691063,
+    "ES": 0.08160601531351654,
+    "YM": 0.053401315006544686,
+    "GC": 0.06617203195733684
+   },
+   "pasa": true
+  },
+  "E240V178": {
+   "definicion": "E240V178",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 240,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 6
+   },
+   "n_desc": 4611,
+   "sesiones_desc": 4611,
+   "friccion_R_mediana": 0.06329707056283951,
+   "por_instrumento": {
+    "NQ": 0.05894044147819387,
+    "ES": 0.0806788508126175,
+    "YM": 0.052794711605964245,
+    "GC": 0.06538747604453564
+   },
+   "pasa": true
+  },
+  "E240V179": {
+   "definicion": "E240V179",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 240,
+   "parametros": {
+    "len_bb": 20,
+    "len_rsi": 14
+   },
+   "n_desc": 4046,
+   "sesiones_desc": 4046,
+   "friccion_R_mediana": 0.06222642958164215,
+   "por_instrumento": {
+    "NQ": 0.05700517237244887,
+    "ES": 0.0794013394606086,
+    "YM": 0.05245060200823507,
+    "GC": 0.06524194079137002
+   },
+   "pasa": true
+  },
+  "E240V180": {
+   "definicion": "E240V180",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 240,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 6
+   },
+   "n_desc": 3656,
+   "sesiones_desc": 3656,
+   "friccion_R_mediana": 0.06062734127044678,
+   "por_instrumento": {
+    "NQ": 0.05592018646936684,
+    "ES": 0.07816625252851185,
+    "YM": 0.049888455174468646,
+    "GC": 0.06285169293385735
+   },
+   "pasa": true
+  },
+  "E240V181": {
+   "definicion": "E240V181",
+   "estrategia": "EXT-BOLLINGER-RSI-DOUBLE",
+   "familia": "EXT_TV_BB_RSI",
+   "escala_min": 240,
+   "parametros": {
+    "len_bb": 50,
+    "len_rsi": 14
+   },
+   "n_desc": 3554,
+   "sesiones_desc": 3554,
+   "friccion_R_mediana": 0.060430483892560005,
+   "por_instrumento": {
+    "NQ": 0.05557833704766692,
+    "ES": 0.07764663401696338,
+    "YM": 0.04951914506219898,
+    "GC": 0.06302659499955271
+   },
+   "pasa": true
+  },
+  "E240V182": {
+   "definicion": "E240V182",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 240,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.0
+   },
+   "n_desc": 4013,
+   "sesiones_desc": 4013,
+   "friccion_R_mediana": 0.06925182044506073,
+   "por_instrumento": {
+    "NQ": 0.06351265208335911,
+    "ES": 0.08571547068958582,
+    "YM": 0.056963577975992996,
+    "GC": 0.07295287111858799
+   },
+   "pasa": true
+  },
+  "E240V183": {
+   "definicion": "E240V183",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 240,
+   "parametros": {
+    "rsi_os": 10,
+    "atr_mult": 1.5
+   },
+   "n_desc": 3624,
+   "sesiones_desc": 3624,
+   "friccion_R_mediana": 0.06982096657156944,
+   "por_instrumento": {
+    "NQ": 0.06676354637725115,
+    "ES": 0.0852250484263275,
+    "YM": 0.05693196566164315,
+    "GC": 0.07387523822544148
+   },
+   "pasa": true
+  },
+  "E240V184": {
+   "definicion": "E240V184",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 240,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.0
+   },
+   "n_desc": 5165,
+   "sesiones_desc": 5165,
+   "friccion_R_mediana": 0.07135038077831268,
+   "por_instrumento": {
+    "NQ": 0.06510462257250395,
+    "ES": 0.09051838279569671,
+    "YM": 0.05890598649963759,
+    "GC": 0.0726286953987465
+   },
+   "pasa": true
+  },
+  "E240V185": {
+   "definicion": "E240V185",
+   "estrategia": "EXT-CONNORS-RSI2-ATR-MR",
+   "familia": "EXT_TV_CONNORS_ATR",
+   "escala_min": 240,
+   "parametros": {
+    "rsi_os": 15,
+    "atr_mult": 1.5
+   },
+   "n_desc": 4900,
+   "sesiones_desc": 4900,
+   "friccion_R_mediana": 0.07157807424664497,
+   "por_instrumento": {
+    "NQ": 0.06662836857113043,
+    "ES": 0.0904930620793245,
+    "YM": 0.05857980893135599,
+    "GC": 0.07297411295412919
+   },
+   "pasa": true
+  },
+  "E240V186": {
+   "definicion": "E240V186",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 240,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 1.5
+   },
+   "n_desc": 5387,
+   "sesiones_desc": 5387,
+   "friccion_R_mediana": 0.0709211453795433,
+   "por_instrumento": {
+    "NQ": 0.06713240271615939,
+    "ES": 0.08938556424300151,
+    "YM": 0.05905958536947542,
+    "GC": 0.07332171768503593
+   },
+   "pasa": true
+  },
+  "E240V187": {
+   "definicion": "E240V187",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 240,
+   "parametros": {
+    "z_entry": 1.8,
+    "mult_tp": 2.0
+   },
+   "n_desc": 5387,
+   "sesiones_desc": 5387,
+   "friccion_R_mediana": 0.0709211453795433,
+   "por_instrumento": {
+    "NQ": 0.06713240271615939,
+    "ES": 0.08938556424300151,
+    "YM": 0.05905958536947542,
+    "GC": 0.07332171768503593
+   },
+   "pasa": true
+  },
+  "E240V188": {
+   "definicion": "E240V188",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 240,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 1.5
+   },
+   "n_desc": 3619,
+   "sesiones_desc": 3619,
+   "friccion_R_mediana": 0.06998013705015182,
+   "por_instrumento": {
+    "NQ": 0.06564199444973248,
+    "ES": 0.08785127000895734,
+    "YM": 0.05931601356414054,
+    "GC": 0.07081880230313728
+   },
+   "pasa": true
+  },
+  "E240V189": {
+   "definicion": "E240V189",
+   "estrategia": "EXT-KALMAN-ZSCORE",
+   "familia": "EXT_QC_KALMAN",
+   "escala_min": 240,
+   "parametros": {
+    "z_entry": 2.2,
+    "mult_tp": 2.0
+   },
+   "n_desc": 3619,
+   "sesiones_desc": 3619,
+   "friccion_R_mediana": 0.06998013705015182,
+   "por_instrumento": {
+    "NQ": 0.06564199444973248,
+    "ES": 0.08785127000895734,
+    "YM": 0.05931601356414054,
+    "GC": 0.07081880230313728
+   },
+   "pasa": true
+  },
+  "E240V190": {
+   "definicion": "E240V190",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 240,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 15
+   },
+   "n_desc": 940,
+   "sesiones_desc": 940,
+   "friccion_R_mediana": 0.07991614565253258,
+   "por_instrumento": {
+    "NQ": 0.06719354454051646,
+    "ES": 0.09914916924909607,
+    "YM": 0.06414130702967846,
+    "GC": 0.08593784248965076
+   },
+   "pasa": true
+  },
+  "E240V191": {
+   "definicion": "E240V191",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 240,
+   "parametros": {
+    "disp_atr": 0.8,
+    "max_edad": 30
+   },
+   "n_desc": 940,
+   "sesiones_desc": 940,
+   "friccion_R_mediana": 0.07991614565253258,
+   "por_instrumento": {
+    "NQ": 0.06719354454051646,
+    "ES": 0.09914916924909607,
+    "YM": 0.06414130702967846,
+    "GC": 0.08593784248965076
+   },
+   "pasa": true
+  },
+  "E240V192": {
+   "definicion": "E240V192",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 240,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 15
+   },
+   "n_desc": 370,
+   "sesiones_desc": 370,
+   "friccion_R_mediana": 0.07920697331428528,
+   "por_instrumento": {
+    "NQ": 0.08219427046538291,
+    "ES": 0.09587308545432106,
+    "YM": 0.06332069850595903,
+    "GC": 0.07865078887997669
+   },
+   "pasa": true
+  },
+  "E240V193": {
+   "definicion": "E240V193",
+   "estrategia": "EXT-SMC-FVG-OB",
+   "familia": "EXT_TV_LUX_SMC",
+   "escala_min": 240,
+   "parametros": {
+    "disp_atr": 1.2,
+    "max_edad": 30
+   },
+   "n_desc": 370,
+   "sesiones_desc": 370,
+   "friccion_R_mediana": 0.07920697331428528,
+   "por_instrumento": {
+    "NQ": 0.08219427046538291,
+    "ES": 0.09587308545432106,
+    "YM": 0.06332069850595903,
+    "GC": 0.07865078887997669
+   },
+   "pasa": true
+  },
+  "E240V194": {
+   "definicion": "E240V194",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 240,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.2
+   },
+   "n_desc": 2612,
+   "sesiones_desc": 2612,
+   "friccion_R_mediana": 0.052356844767928123,
+   "por_instrumento": {
+    "NQ": 0.04932004352754793,
+    "ES": 0.06399438946941077,
+    "YM": 0.042896198393073764,
+    "GC": 0.05579975184848851
+   },
+   "pasa": true
+  },
+  "E240V195": {
+   "definicion": "E240V195",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 240,
+   "parametros": {
+    "base_len": 20,
+    "bb_mult": 1.8
+   },
+   "n_desc": 1411,
+   "sesiones_desc": 1411,
+   "friccion_R_mediana": 0.050508465617895126,
+   "por_instrumento": {
+    "NQ": 0.04514610982903751,
+    "ES": 0.06244029947134201,
+    "YM": 0.043142498124456204,
+    "GC": 0.053091167485346306
+   },
+   "pasa": true
+  },
+  "E240V196": {
+   "definicion": "E240V196",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 240,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.2
+   },
+   "n_desc": 2607,
+   "sesiones_desc": 2607,
+   "friccion_R_mediana": 0.052245136350393295,
+   "por_instrumento": {
+    "NQ": 0.04927075591892546,
+    "ES": 0.06355725187234797,
+    "YM": 0.04288598803318982,
+    "GC": 0.05579975184848851
+   },
+   "pasa": true
+  },
+  "E240V197": {
+   "definicion": "E240V197",
+   "estrategia": "EXT-DYNAMIC-BREAKOUT-II",
+   "familia": "EXT_QC_DYN_BREAKOUT",
+   "escala_min": 240,
+   "parametros": {
+    "base_len": 30,
+    "bb_mult": 1.8
+   },
+   "n_desc": 1407,
+   "sesiones_desc": 1407,
+   "friccion_R_mediana": 0.05039244145154953,
+   "por_instrumento": {
+    "NQ": 0.04485273084951036,
+    "ES": 0.06207988599564242,
+    "YM": 0.0429572810264687,
+    "GC": 0.053091167485346306
+   },
+   "pasa": true
+  }
+ }
+}
