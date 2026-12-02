@@ -32,3 +32,7 @@ tools/sqx_tanda_t5.py T5
 tools/sqx_tanda_orb_v2.py ORB2K03 K03
 tools/sqx_tanda_orb_v2.py placebos 1 10
 tools/sqx_tanda_t4.py placebos 3 10 CL
+# 2026-12-02 04:4x: YM (sólo s1), RTY y NG terminaron sin carpetas mientras corría el BUILDER-PILOTO en SQX (≈ 63 min c/u = tope de import 3600 s); re-encolados
+tools/sqx_tanda_t4.py placebos 2 10 YM
+tools/sqx_tanda_t4.py placebos 1 10 RTY
+tools/sqx_tanda_t4.py placebos 1 10 NG
