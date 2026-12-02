@@ -145,6 +145,51 @@ def explorar(mod, T: pd.DataFrame, top: int = 25, n_min: int = 30) -> dict:
     return out
 
 
+def _bloque_confianza_v3(c: dict, res: dict) -> list[str]:
+    arriba = [r for r in c.get("arriba", []) if float(r.get("fric_r", 1.0)) <= FRICCION_MAX_R][:5]
+    if not arriba:
+        return []
+    try:
+        from edgelab.metasimu import confianza_v3 as V3
+        cal = V3.cargar_calibracion()
+        if not cal:
+            return []
+    except Exception:
+        return []
+    m_celdas = max(int(c.get("celdas", 1)), 1)
+    lin = [
+        "### Calibración histórica de confianza (V3)",
+        "",
+        V3.resumen_linea(cal),
+        "",
+        "| definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in arriba:
+        blq = float(r.get("bloques") or 0) / 5.0
+        ev = V3.evaluar_candidata(
+            t_is=float(r.get("t", 0.0)),
+            retencion_2x=max(0.0, (float(r.get("r_neto", 0.0)) - float(r.get("fric_r", 0.0))) / max(float(r.get("r_neto", 0.0)), 1e-6))
+            if float(r.get("r_neto", 0.0)) > 0 else 0.0,
+            pct_anios_pos=blq,
+            timeframe="H1",
+            archetype="TREND_BO",
+            fric_r=float(r.get("fric_r", 0.05)),
+            t_reciente=float(r.get("t", 0.0)) * (0.7 if blq >= 0.6 else 0.2),
+            m_pruebas=m_celdas,
+            n_eff_actual=1.0,
+            cal=cal,
+        )
+        esp = ev.get("esperado_oos") or {}
+        sh_s = f"{esp.get('sh_oos_medio', float('nan')):+.2f} / {esp.get('tim_oos_medio', float('nan')):+.2f}" if esp else "—"
+        lin.append(
+            f"| {r['defn']} | {r['filtro']} | {ev['t_observado']:+.2f} | {ev['t_ajustado_m']:+.2f} | "
+            f"`{ev['banda']}` | {ev['peso_sugerido']:.2f} | `{ev['veredicto_cartera']}` | {sh_s} |"
+        )
+    lin.append("")
+    return lin
+
+
 def informe_exploracion(res: dict) -> str:
     md = [f"# Exploración — {res['modulo']} (NO confirma nada)", "",
           "Generado por `edgelab/research/analizar_tabla.py`. Una celda por debajo del percentil 95 del nulo de la búsqueda no se distingue",
@@ -160,6 +205,7 @@ def informe_exploracion(res: dict) -> str:
             mejores = sorted(c["control"], key=lambda x: -x["diferencia"])[:5]
             md += ["", "Real − control (misma ejecución, R neto): " + "; ".join(f"{x['defn']} vs {x['control']} {x['ejec']}: {x['diferencia']:+.3f}" for x in mejores)]
         md += [""]
+        md += _bloque_confianza_v3(c, res)
     return "\n".join(md) + "\n"
 
 

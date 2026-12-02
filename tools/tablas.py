@@ -62,9 +62,19 @@ def _leer():
     return [json.loads(l) for l in LANZADAS.read_text(encoding="utf-8").splitlines() if l.strip()] if LANZADAS.exists() else []
 
 
+def _imprimir_resumen_confianza_v3():
+    try:
+        from edgelab.metasimu.confianza_v3 import resumen_linea
+        print(resumen_linea())
+    except Exception:
+        pass
+
+
 def preflight(modulo):
     e = TB.preflight(modulo)
-    print("PREFLIGHT OK" if not e else "PREFLIGHT FALLA:\n- " + "\n- ".join(e)); return e
+    print("PREFLIGHT OK" if not e else "PREFLIGHT FALLA:\n- " + "\n- ".join(e))
+    _imprimir_resumen_confianza_v3()
+    return e
 
 
 DATASET_SELLADO = "nicolasbuttaro/edgelab-holdout-sellado"
