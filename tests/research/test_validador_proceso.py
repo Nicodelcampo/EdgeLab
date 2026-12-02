@@ -114,3 +114,25 @@ def test_simular_proceso_pasado_causalidad_topes_y_compuerta():
     )
     assert res_block["compuerta_lanzamiento"] == "NO_LANZAR"
     assert any("timing_neto_negativo" in m for m in res_block["motivos_compuerta"])
+
+
+def test_calibracion_k28_contra_calculo_independiente():
+    """K28: en un caso determinístico (la mejor estrategia por mucho, k=1, pesos iguales) el resultado del simulador debe coincidir con el
+    cálculo a mano sobre la serie elegida: misma selección por origen, Sharpe mensual anualizado y retorno anual del tramo fuera de muestra."""
+    d = pd.bdate_range("2018-01-02", "2021-12-31")
+    rng = np.random.default_rng(1)
+    ret = pd.DataFrame({"A": 0.001 + rng.normal(0, 0.002, len(d)), "B": rng.normal(0, 0.002, len(d)),
+                        "C": -0.001 + rng.normal(0, 0.002, len(d))}, index=d)
+    meta = pd.DataFrame({"instrumento": ["NQ", "ES", "CL"], "arquetipo": ["a", "b", "c"], "edge_requerido": [0.0, 0.0, 0.0]},
+                        index=list("ABC"))
+    r = VP.simular_proceso_pasado(ret, meta, (2020, 2021), k=1, tope_activo=1, tope_arq=1, corr_max=0.9, edge_req_max=None,
+                                  min_dias_is=100, equal_weight=True)
+    assert r["seleccion_ultima"] == ["A"]
+    oos = ret.loc["2020-01-01":"2021-12-31", "A"]
+    m = oos.groupby(oos.index.to_period("M")).sum()
+    sh = m.mean() / m.std(ddof=1) * np.sqrt(12)
+    assert r["exceso"]["meses"] == 24
+    assert abs(r["exceso"]["sh"] - sh) < 2e-3
+    for y in (2020, 2021):
+        my = m[m.index.year == y]
+        assert abs(r["por_origen"][y]["sh"] - my.mean() / my.std(ddof=1) * np.sqrt(12)) < 2e-3
