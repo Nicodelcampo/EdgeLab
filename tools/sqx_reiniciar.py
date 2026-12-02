@@ -57,9 +57,40 @@ def reiniciar(espera_max_s=300) -> None:
     raise SystemExit("SQX no volvió a levantar el MCP")
 
 
-def asegurar_memoria(umbral_gb: float = UMBRAL_GB) -> None:
-    if memoria_gb() > umbral_gb or not mcp_vivo():
-        reiniciar()
+def proyectos_ajenos_corriendo() -> list:
+    """Proyectos de SQX corriendo que NO son de la fábrica (p. ej. una búsqueda del usuario o del asistente de SQX). 2026-12-01: el
+    reinicio por memoria cortó una búsqueda que Nico había lanzado con el asistente (quedó en BeforeStart, sin estrategias)."""
+    import json
+    from sqx_correr_familia import llamar
+    try:
+        nombres = [p["name"] for p in llamar("list_projects", {}).get("projects", [])]
+    except Exception:
+        return []
+    out = []
+    for n in nombres:
+        if n.startswith("FABRICA_SQX"): continue
+        try:
+            st = llamar("get_project_status", {"name": n})
+            if isinstance(st, dict) and st.get("running"): out.append(n)
+        except Exception:
+            pass
+    return out
+
+
+def asegurar_memoria(umbral_gb: float = UMBRAL_GB, espera_max_s: int = 6 * 3600) -> None:
+    """Reinicia SQX si la memoria pasa el umbral o el MCP no responde, pero NUNCA mientras corre un proyecto ajeno a la fábrica: espera
+    (consultando cada 5 min, hasta `espera_max_s`) a que termine."""
+    import time
+    if not mcp_vivo():
+        reiniciar(); return
+    if memoria_gb() <= umbral_gb: return
+    t0 = time.time()
+    while (ajenos := proyectos_ajenos_corriendo()) and time.time() - t0 < espera_max_s:
+        print(f"SQX: memoria {memoria_gb():.1f} GB pero corre {ajenos}: no se reinicia; espero", flush=True)
+        time.sleep(300)
+    if proyectos_ajenos_corriendo():
+        raise SystemExit("SQX: proyecto ajeno sigue corriendo tras la espera máxima; no se reinicia (cola detenida en este punto)")
+    reiniciar()
 
 
 if __name__ == "__main__":
