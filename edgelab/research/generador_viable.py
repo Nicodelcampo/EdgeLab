@@ -288,8 +288,9 @@ def viabilidad(reglas: list, ctx: dict, inst: str, familia: str = "GENERADOR") -
         alfa = LibroLord().nivel(familia)
     except Exception:
         alfa = 0.01
-    from scipy.stats import norm
-    z = norm.ppf(1 - alfa) + norm.ppf(UMBRALES["potencia"])
+    from statistics import NormalDist
+    norm = NormalDist()                      # sin scipy (fuera del lock): inv_cdf == scipy.stats.norm.ppf
+    z = norm.inv_cdf(1 - alfa) + norm.inv_cdf(UMBRALES["potencia"])
     nr = _no_repetir(); filas = []
     for rg in reglas:
         m = E[rg["id"]].to_numpy(bool) if rg["id"] in E else np.zeros(0, bool)
@@ -388,7 +389,8 @@ def agrupar(V: pd.DataFrame, rets: dict) -> pd.DataFrame:
     Σ n_i / (1 + (m̄ − 1)·ρ̄), con m̄ = instrumentos que operan el mismo día (de los días de cada regla, sin signo) y ρ̄ = correlación media
     de los retornos diarios de mercado entre esos instrumentos. Pasa si G1, G2 y G3 valen en TODOS sus instrumentos y el MDE agrupado ≤ la
     ventaja creíble (0,07 × media |R|)."""
-    from scipy.stats import norm
+    from statistics import NormalDist
+    norm = NormalDist()                      # sin scipy (fuera del lock): inv_cdf == scipy.stats.norm.ppf
     dias = V.attrs.get("dias", {})
     V = V.copy(); V["grupo"] = [i.replace(f"_{x}", "", 1) for i, x in zip(V.id, V.inst)]
     R = pd.DataFrame(rets).dropna(); rho = R.corr()
@@ -401,7 +403,7 @@ def agrupar(V: pd.DataFrame, rets: dict) -> pd.DataFrame:
         par = [rho.loc[a, b] for k, a in enumerate(insts) for b in insts[k + 1:] if a in rho and b in rho]
         rb = float(np.mean(par)) if par else 0.0
         neff = nl / (1 + (max(m, 1) - 1) * max(rb, 0))
-        alfa = float(G.alfa.iloc[0]); z = norm.ppf(1 - alfa) + norm.ppf(UMBRALES["potencia"])
+        alfa = float(G.alfa.iloc[0]); z = norm.inv_cdf(1 - alfa) + norm.inv_cdf(UMBRALES["potencia"])
         sd = float(np.sqrt(np.average(G.sd_R ** 2, weights=G.n_desc.clip(lower=1))))
         mar = float(np.average(G.media_abs_R, weights=G.n_desc.clip(lower=1)))
         mde = z * sd / np.sqrt(neff) if neff > 0 else float("inf")

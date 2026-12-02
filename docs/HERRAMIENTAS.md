@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-836 scripts.
+859 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -13,6 +13,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/a20_multiactivo.py` | A20-MULTIACTIVO (2026-11-19): A20 de FundedSync (fábrica + 8 vecinos a un paso) en índices donde nunca se midió (YM, RTY, EMD), con el |
 | `tools/a20_terminal.py` | A20 NQ en el holdout terminal (desde la sesión CME del 2026-10-01), apertura pedida por Nico el 2026-11-20. |
 | `tools/a5_campana.py` | Campaña con la partición HOLDOUT-A5 sobre M1 real de futuros (NT8) para un módulo con el contrato de `edgelab/research/tablas.py`. |
+| `tools/a5_desde_tabla.py` | Paso «correr» de `a5_campana` cuando la tabla se calculó en Kaggle (`tools/tablas.py lanzar <modulo> M1NT8:<INST>:D0:D1`). |
 | `tools/actualizar_y_arrancar_debian_v2.py` | Bootstrap de un solo paso para que el Agente del Debian se actualice a la troncal y arranque en Modo Multi-Agente Espiral v2. |
 | `tools/adaptar_presente.py` | ADAPTAR-PRESENTE 1 (2026-11-26): T y F de FundedSync con el tope en puntos escalado por el precio (escala_precio_ref = mediana del |
 | `tools/adaptar_presente_v2.py` | ADAPTAR-PRESENTE 2 (2026-11-26): Auditoria estructural de limites fijos en puntos/USD en V, C, N y O |
@@ -338,6 +339,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/export_head_snapshot.py` | Exporta un snapshot de CÓDIGO del commit HEAD como un .tar.gz chico, para que un auditor externo lo descargue de una vez y corra los tests. |
 | `tools/exportar_vix_nt8.py` | Exporta series diarias causales de volatilidad CBOE (VIX, VXN, VIX9D) para `EdgeLabCandidataCarril2` en NT8. |
 | `tools/externas_a5.py` | EXTERNAS-28, fase 0 (EF2, sin retornos): fricción en R de cada una de las 114 variantes (pre-registro |
+| `tools/externas_escala_a5.py` | EXTERNAS-ESCALA, fase 0 (EF2, sin retornos): fricción en R por variante, con la MISMA regla de EXTERNAS-28 (mediana fricción canónica / |
+| `tools/externas_escala_correr.py` | EXTERNAS-ESCALA, corrida DESC/REP: `a5_campana.correr` con el lector rápido de M1 (verificado igual al estándar por |
 | `tools/externas_estructurales_a5.py` | Conductor vectorizado para EXTERNAS-ESTRUCTURALES-A5 y auditoría rápida de |
 | `tools/fabrica_sqx.py` | FABRICA_SQX (2026-11-30): muchas estrategias simples generadas con grillas fijas (SQX o EdgeLab), elegidas con una regla simple sólo sobre |
 | `tools/factores.py` | Registro de factores con ventaja (edgelab/research/factores.py). |
@@ -368,6 +371,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/fundedsync_tanda2.py` | FundedSync tanda 2 (pre-registro docs/research/fundedsyncstack_20261115/PREREGISTRO_TANDA2.md). |
 | `tools/futuros_no_equity_v2.py` | FUTUROS-NO-EQUITY v2 (2026-11-27): 22 futuros continuos reales de 5 clases balanceadas (Energia, Metales, |
 | `tools/fx_macro_fix_20261127.py` | FX-MACRO-FIX-20Y: Reloj de Sesión FX (K58), Oro Asia/Londres vs NY, Rebalanceo Treasury Fin de Mes y XS-Momentum No-Equity (2006–2026-09). |
+| `tools/gaussian_h4_sin_forward.py` | GAUSSIAN-H4 sin forward (pre-registro: docs/research/gaussian_h4_sin_forward_20261201/PREREGISTRO.md). |
 | `tools/gc_current_logic_l2_census.py` | GC May31 current-logic event census; target-free, never mirror.run/outcomes. |
 | `tools/gc_exact4_prepare.py` | Local metadata capture / exact4 target-free census. Never computes outcomes. |
 | `tools/gc_exact4_review.py` | Audit private exact4 census; bind layers to the original chart bundle. |
@@ -379,6 +383,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/gc_pressure_atlas_v2.py` | GC: presión, avance y trayectorias — V2 sobre la release canónica (manifiesto docs/research/GC_PRESSURE_PROGRESS_V2_MANIFIESTO_20261014.md). |
 | `tools/gc_pressure_panel.py` | C2 and prospective mirror50 pressure panel. No future labels or fitted model. |
 | `tools/gen_avcl_sim.py` | Genera nt8/aVolClusterPOISim.cs a partir de aVolClusterPOI.cs (que NO se modifica: tiene paridad validada). |
+| `tools/generador_viable.py` | Generador de estrategias con punto de partida válido (edgelab/research/generador_viable.py). |
 | `tools/generar_graficos_audit_20261127.py` | Genera los 3 graficos dark-mode post-auditoria (Iteraciones 1 y 2) del Marco Sin Forward. |
 | `tools/generar_graficos_cartera.py` | Paso 7: Genera las 4 figuras comparativas dark-mode de la auditoria, expansion, cripto y optimizacion OOS + Multi-Prop. |
 | `tools/generar_graficos_frentes_20261127.py` | Genera 2 graficos dark-mode para CRIPTO-PIT v3 + Frentes Ortogonales y Super-Canasta v2. |
@@ -623,6 +628,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/orb0100/orb_franjas.py` | ORB0100 NQ + franjas OG/VI. Reglas: docs/research/orb0100_20261021/MANIFIESTO_ORB0100_FRANJAS_OGVI_20261021.md |
 | `tools/orb0100/orb_horarios.py` | ORB-HORARIOS: barrido de 44 ventanas x 2 reglas x 8 activos + embudo de confirmacion. |
 | `tools/orb_confirmacion_o1.py` | Confirmación de ORB-A5 O1 (ORB de 5 min) en una sola lectura: holdout A5 de NQ/ES/YM + MidCap (EMD) y Russell (RTY) completos. |
+| `tools/oro_a5.py` | ORO-A5, fase 0 (EF2, sin retornos con signo): por regla, mediana de fricción / riesgo (≤ 0,08 R, regla de EXTERNAS-28) y mediana del |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
@@ -752,10 +758,26 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/sqx_cola.py` | Cola de corridas de SQX, un proyecto por vez (8 GB de RAM). Pre-registro: docs/research/sqx_lote2_20261116/PREREGISTRO.md. |
 | `tools/sqx_correr_familia.py` | Corre una familia de la fábrica en StrategyQuant X por MCP (http://localhost:8080/mcp) y exporta las operaciones de TODAS las celdas. |
 | `tools/sqx_corrida.py` | Corridas de StrategyQuant X gobernadas por EdgeLab (2026-11-14). Docs: docs/infra/SQX_MT5_EDGELAB_INFRA.md. |
+| `tools/sqx_futuros_nt8.py` | Importa a SQX el M1 REAL de futuros de NT8 (no ajustado, UTC) como símbolo `FUT_<INST>_EST7`, en el reloj de la fábrica (NY + 7 h). |
+| `tools/sqx_lote.py` | Corrida EN LOTE de la fábrica SQX: carga todos los .sqx de un instrumento en el databank del proyecto y corre el Retester UNA vez |
 | `tools/sqx_nulo.py` | Nulo de la búsqueda para corridas de SQX (2026-11-14): una serie SINTÉTICA con la misma volatilidad, estacionalidad intrasemanal |
+| `tools/sqx_paridad_futuros.py` | (sin docstring) |
 | `tools/sqx_placebo_local.py` | Placebo de la fábrica SQX armado desde el CSV M1 exportado por SQX (sin leer barras de a 1.000 por MCP) e importado como símbolo nuevo. |
+| `tools/sqx_placebo_semillas.py` | Placebo multisemilla de la fábrica SQX (ADENDA_V3, V4): por cada semilla e instrumento sintetiza el placebo (modo `barras`), lo importa y |
 | `tools/sqx_plantillas.py` | Plantillas de estrategias fijas para StrategyQuant X (fábrica SQX, pedido de Nico 2026-11-30). |
+| `tools/sqx_plantillas_orb_v2.py` | Fábrica SQX, tanda ORB-V2 (2026-12-01): 48 estrategias de 5 familias estructurales (K01–K05). |
+| `tools/sqx_plantillas_t4.py` | Fábrica SQX, tanda 4 (ADENDA_V4, 2026-12-01): 48 estrategias de 8 familias (H01–H05, F14, G15, F15). Reusa los bloques de |
+| `tools/sqx_plantillas_t5.py` | Fábrica SQX, tanda 5 (ADENDA_V5, 2026-12-01): propuesta de Antigravity (PROPUESTA_TANDA_5_ANTIGRAVITY.md) en lo ejecutable con los datos |
+| `tools/sqx_reiniciar.py` | Guarda de memoria de StrategyQuant X para corridas largas de la fábrica (2026-11-30). |
+| `tools/sqx_reloj_est7.py` | Clona un símbolo de SQX con hora UTC a la hora de los demás (EST+07: Nueva York + 7 h, sigue el horario de verano de NY). |
+| `tools/sqx_resumen_familias.py` | Resumen por celda de las familias de la fábrica SQX: real contra placebo, SÓLO meses DESC de A5 (nunca REP, HOLDOUT ni EMBARGO). |
+| `tools/sqx_tanda.py` | Corre en lote las estrategias REALES de varias familias de la fábrica SQX, un lote por instrumento (proyecto FABRICA_SQX_<INST>). |
+| `tools/sqx_tanda_orb_v2.py` | Tanda ORB-V2 de la fábrica SQX (2026-12-01): genera y corre en lote las 48 estrategias de PLAN_ORB_V2.csv (y sus NULO_). |
+| `tools/sqx_tanda_t4.py` | Tanda 4 de la fábrica SQX (ADENDA_V4): corre en lote, por símbolo, las 48 estrategias de PLAN_T4.csv (o sus placebos NULO_). |
+| `tools/sqx_tanda_t5.py` | Tanda 5 (ADENDA_V5): el lanzador de la tanda 4 con PLAN_T5.csv y carpetas T5_*. |
 | `tools/sqx_verificar_f01.py` | Verificación independiente de F01 en SQX (fábrica SQX, piloto 2026-11-30): reproduce la regla en Python sobre el MISMO M1 de |
+| `tools/sqx_verificar_horas.py` | Verifica las horas de entrada y salida de las operaciones exportadas por SQX contra lo que declara la regla (hora de Nueva York). |
+| `tools/sqx_vivo.py` | Resultados EN VIVO de la fábrica SQX: se llama al terminar cada lote. Reingiere todas las operaciones y reescribe |
 | `tools/ssrn_brain_cli.py` | (sin docstring) |
 | `tools/ssrn_corpus_bootstrap.py` | Materialize the in-repo CerebroSSRN corpus (Edge Brain bibliographic hippocampus). |
 | `tools/store_audit.py` | store_audit.py — gate P3 sobre el store del bridge (F6.3). |
@@ -806,6 +828,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/universe_design.py` | Cruza el mapa de volatilidad (UNIVERSE_SIGMA.json) con los umbrales de las cuentas (THRESHOLDS.json): para cada celda instrumento × franja × horizonte elige el tamaño |
 | `tools/universe_sigma.py` | Mapa descriptivo de volatilidad por instrumento × franja horaria (CT) × horizonte, para diseñar el universo de corridas (no prueba ninguna hipótesis; no mira retornos futuros condicionados a nada). |
 | `tools/uso_agente.py` | Uso del agente del Debian por día (arranque 2026-11-11, §4 y §5): LLM por rol y modelo, Kaggle por cuenta, tiempo muerto y producción. |
+| `tools/validar_proceso_pasado.py` | CLI del Validador Histórico de Procesos (`edgelab/metasimu/validador_proceso.py`). |
 | `tools/validate_hft_v2_certification.py` | Fail-closed preflight for an HFTZones V2 shared-input SQLite export. |
 | `tools/validate_hft_v2_export_readiness.py` | Static guardrails for the audited HFT V2 exporter source. |
 | `tools/validate_l2_session_boundaries.py` | Valida la continuidad entre sesiones L2 consecutivas de un mismo instrumento+contrato. |

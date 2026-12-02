@@ -8,9 +8,15 @@ import sys
 import time
 from pathlib import Path
 
-import matplotlib
+try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+    import matplotlib
+except ImportError as _e:  # pragma: no cover
+    raise SystemExit(f"falta {_e.name}: instalalo para usar tools/metasimu_m2_n_y_protocolos.py") from _e
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+    import matplotlib.pyplot as plt
+except ImportError as _e:  # pragma: no cover
+    raise SystemExit(f"falta {_e.name}: instalalo para usar tools/metasimu_m2_n_y_protocolos.py") from _e
 import numpy as np
 import pandas as pd
 

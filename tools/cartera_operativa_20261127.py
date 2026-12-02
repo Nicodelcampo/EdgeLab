@@ -873,9 +873,15 @@ def disenar_protocolo_eproceso(hm: pd.DataFrame) -> dict:
 
 # ------------------------------------------------------------------------------------------------- 5. Grafico 2x2
 def generar_grafico(ftmo: dict, lucid: dict, maestra: dict, proto: dict) -> None:
-    import matplotlib
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        import matplotlib
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/cartera_operativa_20261127.py") from _e
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        import matplotlib.pyplot as plt
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/cartera_operativa_20261127.py") from _e
     fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.5), dpi=140)
     fig.suptitle("EdgeLab #6 — Cartera Operativa Calibrada en Vivo (NO Historica)", fontsize=13, fontweight="bold", y=0.98)
 

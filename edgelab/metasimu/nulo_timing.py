@@ -25,8 +25,11 @@ DESPL_MIN = 60
 SEMILLA = 20261128
 
 
-def desfases(n: int, k: int = N_DESPL, minimo: int = DESPL_MIN, semilla: int = SEMILLA) -> np.ndarray:
+def desfases(n: int, k: int | None = None, minimo: int | None = None, semilla: int | None = None) -> np.ndarray:
     """k desfases circulares en [minimo, n − minimo), reproducibles."""
+    k = N_DESPL if k is None else k
+    minimo = DESPL_MIN if minimo is None else minimo
+    semilla = SEMILLA if semilla is None else semilla
     if n <= 2 * minimo:
         raise ValueError(f"serie de {n} barras: no alcanza para desfases de al menos {minimo}")
     return np.random.default_rng(semilla).integers(minimo, n - minimo, size=k)
@@ -37,9 +40,11 @@ def desplazar(pos: np.ndarray, L: int) -> np.ndarray:
     return np.roll(np.asarray(pos, dtype=np.float64), int(L), axis=0)
 
 
-def descomponer(evaluar: Callable[[np.ndarray], np.ndarray], pos: np.ndarray, k: int = N_DESPL,
-                semilla: int = SEMILLA) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def descomponer(evaluar: Callable[[np.ndarray], np.ndarray], pos: np.ndarray, k: int | None = None,
+                semilla: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """`evaluar(pos) -> retornos diarios`. Devuelve (total, timing, exposición), alineados día a día."""
+    k = N_DESPL if k is None else k
+    semilla = SEMILLA if semilla is None else semilla
     total = np.asarray(evaluar(np.asarray(pos, dtype=np.float64)), dtype=np.float64)
     nul = [np.asarray(evaluar(desplazar(pos, L)), dtype=np.float64) for L in desfases(len(pos), k, semilla=semilla)]
     with np.errstate(all="ignore"):
@@ -47,9 +52,11 @@ def descomponer(evaluar: Callable[[np.ndarray], np.ndarray], pos: np.ndarray, k:
     return total, total - expo, expo
 
 
-def descomponer_pesos(evaluar: Callable[[pd.DataFrame], np.ndarray], W: pd.DataFrame, k: int = N_DESPL,
-                      semilla: int = SEMILLA) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def descomponer_pesos(evaluar: Callable[[pd.DataFrame], np.ndarray], W: pd.DataFrame, k: int | None = None,
+                      semilla: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Igual que `descomponer`, para estrategias multi-activo: desplaza las filas de la matriz de pesos."""
+    k = N_DESPL if k is None else k
+    semilla = SEMILLA if semilla is None else semilla
     def ev(arr: np.ndarray) -> np.ndarray:
         return evaluar(pd.DataFrame(arr, index=W.index, columns=W.columns))
     return descomponer(ev, W.to_numpy(np.float64), k=k, semilla=semilla)
@@ -65,14 +72,17 @@ def descomponer_causal(
     evaluar_prefijo: Callable[[np.ndarray], np.ndarray],
     pos: np.ndarray,
     fin_idx: int,
-    k: int = N_DESPL,
-    minimo: int = DESPL_MIN,
-    semilla: int = SEMILLA,
+    k: int | None = None,
+    minimo: int | None = None,
+    semilla: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Descompone estrictamente sobre el prefijo `pos[:fin_idx]` para evitar fugas circulares desde barras futuras (`>= fin_idx`).
 
     `evaluar_prefijo(pos_pref)` debe devolver retornos de longitud `fin_idx`.
     """
+    k = N_DESPL if k is None else k
+    minimo = DESPL_MIN if minimo is None else minimo
+    semilla = SEMILLA if semilla is None else semilla
     p_pref = np.asarray(pos[:fin_idx], dtype=np.float64)
     total = np.asarray(evaluar_prefijo(p_pref), dtype=np.float64)
     ls = desfases(len(p_pref), k=k, minimo=minimo, semilla=semilla)

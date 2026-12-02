@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-11-30
+**Fecha:** 2026-12-02
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-11-30
+**Corte:** 2026-12-02
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
@@ -10,7 +10,18 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 **Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
 
-## Estado al 2026-11-30 (leer primero)
+## Estado al 2026-12-02 (leer primero)
+
+- **0 edges promovidos.**
+- **Fábrica SQX v2** (`docs/research/fabrica_sqx_20261130/`, PR #203): catálogo de 71 familias y 440 estrategias. La prueba principal usa
+  sólo las 302 nuevas, con selección en DESC y la canasta leída una vez en REP; 423 pruebas contadas. La sesión local corre en SQX las
+  familias de motor SQX (piloto F01 hecho; F02/F19 con paridad entre futuros y CFD).
+- **C2_VZ:** la ventaja es nocturna. La versión intradía no sirve; la de sesión CME (18:00 → 09:30) apunta bien en REP sin potencia
+  (`c2vz_intradia_20261130/RESULTADO.md`).
+- **Paridad FundedSync:** R, E, C y S coinciden operación por operación con el producto. Z, O y F del producto siguen la hora de la PC:
+  NT8 tiene que estar en hora de Chicago (`paridad_imagen_vendedor_20261130/RESULTADO.md` §6).
+
+## Estado al 2026-11-30
 
 - **0 edges promovidos.**
 - **EdgeLabCartera en NT8: NO usar en cuenta real todavía.** En el Strategy Analyzer RQ5, T y Z casi no operan (salidas trabadas

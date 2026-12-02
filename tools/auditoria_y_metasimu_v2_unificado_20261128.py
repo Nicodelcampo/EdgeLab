@@ -24,12 +24,21 @@ import sys
 import time
 from pathlib import Path
 
-import matplotlib
+try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+    import matplotlib
+except ImportError as _e:  # pragma: no cover
+    raise SystemExit(f"falta {_e.name}: instalalo para usar tools/auditoria_y_metasimu_v2_unificado_20261128.py") from _e
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+    import matplotlib.pyplot as plt
+except ImportError as _e:  # pragma: no cover
+    raise SystemExit(f"falta {_e.name}: instalalo para usar tools/auditoria_y_metasimu_v2_unificado_20261128.py") from _e
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
+try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+    from scipy.stats import spearmanr
+except ImportError as _e:  # pragma: no cover
+    raise SystemExit(f"falta {_e.name}: instalalo para usar tools/auditoria_y_metasimu_v2_unificado_20261128.py") from _e
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:

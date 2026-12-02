@@ -57,8 +57,14 @@ def fecha_px(x, desfase_anios: float = 0.0):
 
 
 def vectorizar() -> pd.DataFrame:
-    from PIL import Image
-    from scipy import ndimage
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from PIL import Image
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from scipy import ndimage
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
     im = np.asarray(Image.open(IMG).convert("RGB")).astype(float)[Y0:Y1]
     C = np.array([[int(COLOR[m][i:i + 2], 16) for i in (1, 3, 5)] for m in MODULOS], dtype=float)
     v, u = im - FONDO, C - FONDO
@@ -216,10 +222,19 @@ def comparar() -> dict:
 
 
 def _graficar(pts, usd, tabla) -> None:
-    import matplotlib
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        import matplotlib
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
     matplotlib.use("Agg")
-    import matplotlib.dates as mdates
-    import matplotlib.pyplot as plt
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        import matplotlib.dates as mdates
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        import matplotlib.pyplot as plt
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
     fig, ax = plt.subplots(4, 4, figsize=(18, 13))
     ax = ax.ravel()
     f0 = fecha_px(X_INICIO)
@@ -243,7 +258,10 @@ def _graficar(pts, usd, tabla) -> None:
 
 
 def _superponer(pts) -> None:
-    from PIL import Image, ImageDraw
+    try:  # dependencia opcional fuera del lock (tests/test_dependencias_lock.py)
+        from PIL import Image, ImageDraw
+    except ImportError as _e:  # pragma: no cover
+        raise SystemExit(f"falta {_e.name}: instalalo para usar tools/paridad_imagen_vendedor_20261130.py") from _e
     im = Image.open(IMG).convert("RGB")
     a = (np.asarray(im) * 0.3).astype(np.uint8)
     can = Image.fromarray(a).resize((im.width * 2, im.height * 2))

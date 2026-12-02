@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (59)
+## PISTA_VIVA (60)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en DESC; REP sin potencia** (`F-EXTERNAS-ESCALA-GAUSSIAN-H4`, 2026-12-01, sesion)
+  - Efecto: Fase 0: 67/198 pasan fricción; 47 calibran; DESC BH: 2 nominadas (V137 bruto +0,118 R p 0,0008, neto +0,032; 85 % años +; meseta V132–V139). REP SIN_POTENCIA_PREVIA (0,06–0,07)
+  - Dónde: NQ, ES, YM, GC (H4)
+  - Siguiente: Gaussian H4 en índices/oro sigue viva sin potencia: forward o más N (RTY/EMD reservados)
+  - Evidencia: `docs/research/externas_escala_a5_20261130/RESULTADO.md`
 - **El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo mecanismo: FXF3 (TLT/IEF), el TOM del motor V2 sobre SHY/IEI y el patrón diario de SHY** (`F-FIN-DE-MES-TESOROS-TRES-SENALES`, 2026-11-30, sesion)
   - Efecto: FXF3 DR Sh 0,39 (t 1,55, elegida entre 4); el motor elige TOM_L en SHY e IEI con t 3,84 y 3,56 en desarrollo; SHY gana 2,76 pb en los dos últimos días hábiles del mes contra 0,53 pb el resto (t 3,9, Yahoo ajustado, sin verificar con otra fuente). FXF3 tenía nivel PISTA sin muestra limpia: severidad excesiva para un mecanismo documentado con tres señales coherentes.
   - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
@@ -635,7 +640,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (38)
+## EN_SEGUIMIENTO (39)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -644,6 +649,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, ES, YM, RTY M1 de NT8 (Kaggle)
   - Siguiente: Pre-feriado a la canasta o a prueba propia con más N; no repetir reversiones intradía de sesión en índices; la continuación del viernes (VIE con t≈+2,2 en el canal opuesto) se anota como observación contra el alcance de F-DIA-TENDENCIA-NO-ANTICIPABLE, sólo con pre-registro propio
   - Evidencia: `docs/research/gen_sesion2/RESULTADO.md`, `docs/research/gen_sesion2/DESC.json`
+- **F02 (noche Globex tras día bajista) y F19 (día siguiente a rango ancho): paridad futuros/CFD y período previo sin potencia** (`F-FABRICA-F02-F19-PARIDAD-FUTUROS`, 2026-12-01, sesion)
+  - Efecto: Misma señal en futuros y CFD (corr 0,94–1,00, lado 96–100 %); el CFD pierde 25–32 % de las noches de F02; neto en futuros NQ F02 +5,5 pts (t 1,72), F19 +18,5 (t 1,86); 2006–2011 con potencia ≈ 0,10: no confirma ni refuta
+  - Dónde: NQ, ES, YM, RTY (fábrica SQX)
+  - Siguiente: Medir la fábrica en futuros (no CFD) para las reglas nocturnas; confirmación por la canasta (REP/HOLDOUT A5) y forward
+  - Evidencia: `docs/research/f02_f19_sin_forward_20261201/RESULTADO.md`
 - **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
   - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
   - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
@@ -830,7 +840,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (77)
+## NO_REPETIR (78)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -839,6 +849,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC M1 de NT8 2008–2025
   - Siguiente: No repetir reglas intradía de una decisión por día en oro con salida por hora; el oro vuelve a escalas largas (tendencia) o a ejecución de menor fricción. El sesgo de fixings sólo como información de horario.
   - Evidencia: `docs/research/oro_a5_20261201/RESULTADO.md`, `docs/research/oro_a5_20261201/DESC.json`
+- **Gaussian Trend H4 (V136/V137, salida genérica 3R/1R/tope) como estrategia NETA en 8 mercados no accionarios** (`F-GAUSSIAN-H4-NO-PAGA-FUERA-DE-INDICES`, 2026-12-01, sesion)
+  - Efecto: Bruto se transfiere (V137 +0,085 R, 7/8 mercados; supera al control de exposición t 3,15 / 2,13) pero neto −0,013 / −0,054 R (fricción ≈ 0,09 R); decae desde 2015. Confianza BAJA
+  - Dónde: 8 mercados no accionarios (Dukascopy M1, H4)
+  - Siguiente: Sólo con más recorrido por operación frente a la fricción (regla nueva pre-registrada); la versión en índices/oro sigue viva
+  - Evidencia: `docs/research/gaussian_h4_sin_forward_20261201/RESULTADO.md`
 - **C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SLV, USO y DBC** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
   - Efecto: Canasta 11 ETF, 290 meses, 3 pb + exceso de caja: Sharpe −0,32 (t −1,57) EN_CONTRA; FX bruto −0,02 y neto −0,82 (t −3,72); materias primas bruto 0,09. En Tesoros el bruto existe: 0,68 (t 3,36), 0,43 en exceso (t 2,1), 0,28 con 1,5 pb, 0,13 con 3 pb.
   - Dónde: FXE FXY FXA FXB UUP SLV USO DBC (diario Yahoo ajustado 2006–2026)

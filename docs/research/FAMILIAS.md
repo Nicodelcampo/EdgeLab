@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-334 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+339 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -135,8 +135,9 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `EXECUTION_VARIANTS` |  | — | 3 | — | — | — | — |
 | `EXPANSION_ZONAS` | 2026-10-24 | LUXIMB_FADE_VISOR, LUXIMB_IMPULSOS, AREAS_EXP_1_CRUZADO | 1866376 | 4 | EXPZ-CFD-R: PISTAS_VIVAS; EXPZ-NQ-R: PISTAS_VIVAS | — | `expansion_zonas_20261023`, `relanzamiento_R_20261102` |
 | `EXTERNAS_A5` |  | — | 114 | — | — | F-EXTERNAS28-DUAL-THRUST (NO_REPETIR) | `externas_a5_20261118` |
+| `EXTERNAS_ESCALA_A5` |  | EXTERNAS_A5 | 202 | — | — | F-EXTERNAS-ESCALA-GAUSSIAN-H4 (PISTA_VIVA) | `externas_escala_a5_20261130` |
 | `EXTERNAS_ESTRUCTURALES_A5` |  | EXTERNAS_A5 | 16 | — | — | F-EXTERNAS-ESTRUCTURALES-REFUTADA (NO_REPETIR) | `externas_estructurales_a5_20261118` |
-| `FABRICA_SQX` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 423 | — | — | — | `fabrica_sqx_20261130` |
+| `FABRICA_SQX` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 547 | — | — | — | `fabrica_sqx_20261130` |
 | `FILTROS_CONTEXTO` | 2026-11-20 | FUNDEDSYNC, RQ5_REGIMEN, GEX, DIA_TENDENCIA_A5 | 35 | — | — | F-A20-SOLO-CORTA-HOLDOUT-TERMINAL (PISTA_VIVA); F-FILTROS-CONTEXTO-SIN-FILTRO (NO_REPETIR) | `filtros_contexto_20261120` |
 | `FILTRO_PICOS_A5` | 2026-11-18 | LUXIMB_A5_ZONAS25, IB_MADONNA_A5, ESCALONADAS_M1_A5, LUXIMB_HVN | 80 | — | — | F-FILTRO-PICOS-NO-AGREGA (NO_REPETIR) | `filtro_picos_20261118` |
 | `FLUJOS_INST_20Y` | 2026-11-28 | FX_MACRO_FIX_20Y, MACRO_RISK_PREMIA | 5 | — | — | F-FLUJOS-INST-20Y (NO_REPETIR) | `flujos_inst_20y_20261128` |
@@ -149,6 +150,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `GAP_RTH` | 2026-10-25 | C_TICKS_MULTI | 480 | — | — | — | — |
 | `GC_CELL_0415_SPOT_DIRECTION_NULL` |  | — | 4 | — | — | — | — |
 | `GC_ESCALONADAS_150T` |  | — | 450 | — | — | — | — |
+| `GEN_INDICES1` |  | — | 84 | — | — | — | — |
+| `GEN_SESION2` |  | — | 11 | — | — | — | — |
 | `GEX1_GAMMA_REGIME_INFO` |  | — | 12 | — | — | — | — |
 | `GEX_GAMMA_LOW_EXTENSION` |  | — | 24 | — | — | — | — |
 | `GEX_U1` | 2026-11-08 | CANASTA_GLOBAL | 1 | — | — | F-U1-BAJA-FRECUENCIA (EN_SEGUIMIENTO) | `gex_u1_20261108` |
@@ -221,8 +224,10 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ORB_HORARIOS` |  | — | 705 | — | — | — | — |
 | `ORB_NQ_FILTROS` | 2026-11-08 | ORB_HORARIOS, ORB0100 | 720 | — | — | — | — |
 | `ORB_RR_MENOR` | 2026-11-08 | ORB_VARIANTES, ORB_NQ_FILTROS, ORB_HORARIOS, ORB0100 | 72 | — | — | F-REELS-20261108 (NO_REPETIR); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `orb_nq_20261108` |
+| `ORB_V2_MC` |  | — | 8 | — | — | — | — |
 | `ORB_VARIANTES` | 2026-11-08 | ORB_NQ_FILTROS, ORB_HORARIOS, ORB0100 | 96 | — | — | F-REELS-20261108 (NO_REPETIR); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `orb_nq_20261108` |
 | `ORO_0530_UTC` | 2026-10-25 | TIME_SLOT_HOLD_COND_SCAN | 88 | — | — | — | — |
+| `ORO_A5` |  | — | 25 | — | — | — | — |
 | `ORO_ALMUERZO_RUPTURA_CFD` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-CFD-R: PISTAS_VIVAS; ORO-ALM-CFD: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_ALMUERZO_RUPTURA_GC` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-GC-R: PISTAS_VIVAS; ORO-ALM-GC: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_RANGO` | 2026-11-08 | — | 8 | — | — | F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-REELS-20261108 (NO_REPETIR) | `estrategias_scrapeadas_20261108` |
