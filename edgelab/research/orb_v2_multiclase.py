@@ -29,7 +29,11 @@ from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
 from edgelab.research.ib_madonna import minuto_ny
 
 NOMBRE = "ORB-V2-MC"
-ACEPTA_SPREAD_ESTIMADO = "docs/research/orb_v2_multiclase_20261201/PREREGISTRO.md — CL y 6J usan spread estimado 1 tick (K33)"
+ACEPTA_SPREAD_ESTIMADO = (
+    "docs/research/orb_v2_multiclase_20261201/PREREGISTRO.md y "
+    "docs/research/orb_v2_multiclase_20261201/PREREGISTRO_M1NT8_EXPANSION.md — "
+    "CL, NG, SI, HG, 6J, ZB y ZN usan spread estimado (K33)"
+)
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin_t")]
 DEFINICIONES = [
     "V1_ORB5_ATR",
@@ -55,6 +59,14 @@ FUENTE_COSTO = {
     "M1NT8:RTY": "RTY",
     "M1NT8:EMD": "EMD",
     "M1NT8:GC": "GC",
+    "M1NT8:CL": "CL",
+    "M1NT8:NG": "NG",
+    "M1NT8:SI": "SI",
+    "M1NT8:HG": "HG",
+    "M1NT8:6E": "6E",
+    "M1NT8:6B": "6B",
+    "M1NT8:ZB": "ZB",
+    "M1NT8:ZN": "ZN",
     "M1DK:LIGHTCMDUSD": "CL",
     "M1DK:EURUSD_M1_dukas": "6E",
     "M1DK:USDJPY_M1_dukas": "6J",
@@ -72,19 +84,25 @@ _VENTANAS = {
     "GC": (500, 504, 529, 900, 990, 1000),
     "CL": (540, 544, 569, 900, 990, 1000),
     "FX": (180, 184, 209, 900, 990, 1000),
+    "BONO": (500, 504, 529, 840, 900, 905),
     "EQ": (570, 574, 599, 870, 955, 960),
 }
 
 
 def _perfil_fuente(fuente: str, c_arr: np.ndarray) -> tuple[int, int, int, int, int, int]:
     f = str(fuente or "").upper()
-    if any(k in f for k in ("GC", "XAUUSD")):
+    sym = f.split(":", 1)[-1]
+    if sym in {"GC", "SI", "HG"} or "XAUUSD" in f:
         return _VENTANAS["GC"]
-    if any(k in f for k in ("CL", "LIGHTCMDUSD")):
+    if sym in {"CL", "NG"} or "LIGHTCMDUSD" in f:
         return _VENTANAS["CL"]
-    if any(k in f for k in ("6E", "6J", "EURUSD", "USDJPY")):
+    if sym in {"6E", "6B", "6J"} or any(k in f for k in ("EURUSD", "USDJPY")):
         return _VENTANAS["FX"]
-    if any(k in f for k in ("NQ", "ES", "YM", "RTY", "EMD", "USATECH", "USA500", "USA30", "USSC2000", "SINT")):
+    if sym in {"ZB", "ZN"}:
+        return _VENTANAS["BONO"]
+    if sym in {"NQ", "ES", "YM", "RTY", "EMD", "SINT"} or any(
+        k in f for k in ("NQ_M1", "SP_M1", "DJ_M1", "USATECH", "USA500", "USA30", "USSC2000")
+    ):
         return _VENTANAS["EQ"]
     # Respaldo por escala de precio sólo si no viene FUENTE declarada
     if len(c_arr):

@@ -202,6 +202,23 @@ def test_slugs_unicos_ocho_fuentes():
         assert len(s) <= 49
 
 
+def test_perfiles_m1nt8_expansion_y_sint():
+    from edgelab.research import fuentes_ticks as FT
+
+    dummy = np.array([100.0])
+    assert ORB2._perfil_fuente("M1NT8:SI", dummy) == ORB2._VENTANAS["GC"]
+    assert ORB2._perfil_fuente("M1NT8:HG", dummy) == ORB2._VENTANAS["GC"]
+    assert ORB2._perfil_fuente("M1NT8:NG", dummy) == ORB2._VENTANAS["CL"]
+    assert ORB2._perfil_fuente("M1NT8:6B", dummy) == ORB2._VENTANAS["FX"]
+    assert ORB2._perfil_fuente("M1NT8:ZB", dummy) == ORB2._VENTANAS["BONO"]
+    assert ORB2._perfil_fuente("M1NT8:ZN", dummy) == ORB2._VENTANAS["BONO"]
+    assert ORB2._perfil_fuente("SINT", dummy) == ORB2._VENTANAS["EQ"]
+    for sym in ("CL", "NG", "SI", "HG", "6E", "6B", "ZB", "ZN"):
+        assert f"M1NT8:{sym}" in ORB2.FUENTE_COSTO
+        _, tk = FT.resolver(f"M1NT8:{sym}")
+        assert tk > 0.0
+
+
 def test_sqx_orb_v2_genera_48_xml_validos(tmp_path):
     tools_dir = str(ROOT / "tools")
     if tools_dir not in sys.path:

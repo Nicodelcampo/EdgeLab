@@ -173,7 +173,8 @@ def _tablas(modulo, sub):
         js = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())
         if (viejo := codigo_vigente(js, ROOT)):                                 # K41: nada se interpreta con código que cambió después
             raise SystemExit(f"{f.name}: tabla NO VIGENTE ({viejo[:3]}): python tools/tablas.py traer {modulo} y relanzar")
-        T = pd.read_csv(f); T["fuente"] = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())["fuente"].replace("DK:", ""); partes.append(T)
+        f_js = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())["fuente"]
+        T = pd.read_csv(f); T["fuente"] = f_js[3:] if f_js.startswith("DK:") else f_js; partes.append(T)
     return pd.concat(partes, ignore_index=True)
 
 
@@ -197,7 +198,7 @@ def confirmar(modulo, cong):
     from edgelab.research import analizar_tabla as AT
     C = AT.verificar_congeladas(Path(cong)); out = carpeta(modulo) / f"RESULTADO_CONFIRMACION_{C['sha256'][:8]}.json"
     if out.exists(): raise SystemExit(f"ya confirmado: {out.relative_to(ROOT)} (una sola vez)")
-    ven = {(v["fuente"].replace("DK:", ""), v["desde"], v["hasta"]) for v in C["ventana_confirmacion"]}
+    ven = {(v["fuente"][3:] if v["fuente"].startswith("DK:") else v["fuente"], v["desde"], v["hasta"]) for v in C["ventana_confirmacion"]}
     T = _tablas(modulo, "confirmacion")
     T = T[T.apply(lambda r: any(r.fuente == f and d0 <= r.ses <= d1 for f, d0, d1 in ven), axis=1)]
     res = AT.confirmar(modulo, T.reset_index(drop=True), Path(cong))
