@@ -63,8 +63,9 @@ def correr(minutos=90, solo=None):
             st = llamar("get_project_status", {"name": nombre})
             if isinstance(st, dict) and not st.get("running") and time.time() - t0 > 120: break
             if time.time() - t0 > (int(minutos) + 60) * 60:
-                llamar("stop_project", {"name": nombre}) if False else None
+                llamar("stop_project", {"name": nombre})  # 2026-12-02: antes estaba desactivado (if False) y las corridas se superponían
                 break
+        llamar("stop_project", {"name": nombre})  # la StopCondition por tiempo NO detiene el proyecto: se detiene explícitamente
         q = llamar("query_databank", {"name": nombre, "databank": "Results", "limit": 1000})
         DIR.mkdir(parents=True, exist_ok=True)
         (DIR / f"DATABANK_{nombre}.json").write_text(json.dumps(dict(estado=st, databank=q), ensure_ascii=False), encoding="utf-8")

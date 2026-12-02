@@ -30,3 +30,14 @@ Estado: RESULTADO — NO_CONCLUYENTE (regla pre-registrada). Pre-registro: `PRER
   estrategias en vez de tiempo, y costos realistas (spread 2).
 - **Si el real sigue arriba del q90 de 10 placebos:** el Builder pasa a ser generador de ideas. Se extraen los bloques recurrentes del
   top real, se reescriben como reglas fijas y se miden en ≥ 2012 con la cadena normal.
+
+## Corrección 2026-12-02 10:4x: las corridas se superpusieron (defecto que debilita el resultado)
+- **Qué pasó:** la StopCondition por tiempo de SQX NO detuvo los proyectos, y `correr` tenía la detención desactivada (`if False`).
+  Cada proyecto siguió corriendo después de sus 90 min. Tiempos acumulados: b1 39.546 s, b2 30.500 s, b3 21.452 s, REAL 11.937 s.
+  La REAL corrió en paralelo con los 3 placebos.
+- **Consecuencia:** el databank de cada corrida se leyó a los ~90 min de SU arranque, pero con la CPU repartida entre varios proyectos.
+  Por eso el presupuesto efectivo no es comparable entre corridas, lo que explica la diferencia en candidatas generadas.
+- **El resultado queda como NO_CONCLUYENTE, debilitado.** La réplica (10 placebos, presupuesto por número de candidatas, spread 2,
+  una corrida por vez) es la que decide.
+- **Corrección en código:** `tools/sqx_builder_piloto.py` detiene explícitamente cada proyecto antes de leer su databank. Los 4 proyectos
+  se detuvieron a mano (stop_project, sin borrar datos).
