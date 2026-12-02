@@ -41,6 +41,9 @@ Estado: VIGENTE. Claude deja la sesión por falta de créditos; sigue el agente 
   - Probar primero con ejemplos de AlgoWizard o con una búsqueda nueva.
 - **Marco general:** `SQX_HERRAMIENTAS_PARA_EDGELAB.md`. SQX construye y diagnostica; EdgeLab decide.
 
+## Antes de cada push (obligatorio; el CI de la PR #203 falla si no)
+Correr los regeneradores de `docs/infra/HANDOFF_SESION_LOCAL_20261130.md` línea 30: `contexto_vivo`, `remediciones`, `familias`, `docs_index`, `existente catalogo` (todos `--write`), asentar resultados nuevos en FACTORES y correr los tests de registro. La sesión de Claude no lo hizo y la sesión en la nube tuvo que arreglar el CI cada vez.
+
 ## Restricciones que siguen
 - No borrar datos de SQX ni usar `execute_shell`/`run_python`.
 - No tocar el holdout; rangos hasta 2026-09-29.

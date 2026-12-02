@@ -1,6 +1,6 @@
 # Fábrica SQX — resultados en vivo (sólo DESC)
 
-Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-02 14:32. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
+Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-02 14:49. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
 
 - `pctl_vs_placebo`: fracción de semillas placebo de la MISMA estrategia con t menor que el real (0,5 = como el azar).
 - Mirar esto no elige nada: la selección es mecánica y está pre-registrada; ningún umbral se cambia por lo que muestre.
@@ -149,7 +149,7 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H03__EURUSD__L21-63-126-252 | H03 | EURUSD | nueva | 357 | 0.001 | 0.927 | 0 |  |  | True | True | True |
 | H03__GBPUSD__L21-63-126-252 | H03 | GBPUSD | nueva | 353 | -0 | -0.198 | 10 | -0.585 | 0.6 | True | True | True |
 | H03__GC__L21-63-126-252 | H03 | GC | nueva | 360 | -0.874 | -0.243 | 1 | -0.733 | 1 | True | True | True |
-| H03__HG__L21-63-126-252 | H03 | HG | nueva | 221 | -0.007 | -0.719 | 2 | 0.573 | 0 | True | True | True |
+| H03__HG__L21-63-126-252 | H03 | HG | nueva | 221 | -0.007 | -0.719 | 4 | -0.138 | 0.25 | True | True | True |
 | H03__NG__L21-63-126-252 | H03 | NG | nueva | 220 | -0.014 | -0.495 | 0 |  |  | True | True | True |
 | H03__NQ__L21-63-126-252 | H03 | NQ | nueva | 323 | 12.2 | 0.588 | 10 | 0.515 | 0.7 | True | True | True |
 | H03__RTY__L21-63-126-252 | H03 | RTY | nueva | 140 | 4.01 | 0.574 | 0 |  |  | True | True | True |
@@ -161,7 +161,7 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H04__EURUSD__L10-21-42-63 | H04 | EURUSD | nueva | 361 | -0.001 | -1.15 | 0 |  |  | True | True | True |
 | H04__GBPUSD__L10-21-42-63 | H04 | GBPUSD | nueva | 349 | -0.001 | -0.34 | 10 | -0.817 | 0.5 | True | True | True |
 | H04__GC__L10-21-42-63 | H04 | GC | nueva | 361 | -2.4 | -0.679 | 1 | -1.21 | 1 | True | True | True |
-| H04__HG__L10-21-42-63 | H04 | HG | nueva | 218 | -0.008 | -0.737 | 2 | 0.705 | 0 | True | True | True |
+| H04__HG__L10-21-42-63 | H04 | HG | nueva | 218 | -0.008 | -0.737 | 4 | 0.531 | 0 | True | True | True |
 | H04__NG__L10-21-42-63 | H04 | NG | nueva | 219 | -0.024 | -0.96 | 0 |  |  | True | True | True |
 | H04__NQ__L10-21-42-63 | H04 | NQ | nueva | 316 | 25.3 | 1.28 | 10 | -0.137 | 0.9 | True | True | True |
 | H04__RTY__L10-21-42-63 | H04 | RTY | nueva | 139 | 7.67 | 1.12 | 0 |  |  | True | True | True |
