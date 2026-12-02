@@ -38,3 +38,5 @@ tools/sqx_tanda_t4.py placebos 1 10 RTY
 tools/sqx_tanda_t4.py placebos 1 10 NG
 # 2026-12-02 10:4x: GC terminó con sólo s1 (la guarda esperó a los proyectos del piloto, que seguían "corriendo"); re-encolado
 tools/sqx_tanda_t4.py placebos 2 10 GC
+# 2026-12-02 12:4x: EURUSD falló en s1 (FileNotFoundError: no se escribió el CSV de NULO_H03__EURUSD__L21-63-126-252) tras un reinicio de SQX; reintento
+tools/sqx_tanda_t4.py placebos 1 10 EURUSD
