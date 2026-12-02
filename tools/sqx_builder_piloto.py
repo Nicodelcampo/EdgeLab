@@ -53,9 +53,9 @@ def preparar(minutos=90):
         print("preparado", nombre, sym, flush=True)
 
 
-def correr(minutos=90):
+def correr(minutos=90, solo=None):
     preparar(minutos)
-    for nombre in CORRIDAS:
+    for nombre in ([solo] if solo else CORRIDAS):
         llamar("run_project", {"name": nombre, "mode": "this-task-only", "task": TAREA})
         t0 = time.time()
         while True:
@@ -91,4 +91,4 @@ def comparar():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"preparar": lambda: preparar(*a[1:]), "correr": lambda: correr(*a[1:]), "comparar": comparar}[a[0]]()
+    {"preparar": lambda: preparar(*a[1:]), "correr": lambda: correr(*a[1:3]), "comparar": comparar}[a[0]]()

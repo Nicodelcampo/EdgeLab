@@ -1,6 +1,6 @@
 # Fábrica SQX — resultados en vivo (sólo DESC)
 
-Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-01 20:13. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
+Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Última: 2026-12-02 00:09. No selecciona ni lee REP/HOLDOUT: la decisión es `fabrica_sqx.py seleccionar` + `confirmar` (ADENDA_V3).
 
 - `pctl_vs_placebo`: fracción de semillas placebo de la MISMA estrategia con t menor que el real (0,5 = como el azar).
 - Mirar esto no elige nada: la selección es mecánica y está pre-registrada; ningún umbral se cambia por lo que muestre.
@@ -13,8 +13,8 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F02 | 12 | 11 | 0.93 | 0.83 | 10 | 0.8 |
 | F03 | 16 | 14 | -0.26 | 0.19 | 10 | 0.5 |
 | F05 | 12 | 4 | 0.36 | 0.83 | 10 | 0.6 |
-| F14 | 4 | 4 | -0.79 | 0.5 | 0 |  |
-| F15 | 2 | 2 | 2.04 | 1 | 0 |  |
+| F14 | 4 | 4 | -0.79 | 0.5 | 2 | 0.25 |
+| F15 | 2 | 2 | 2.04 | 1 | 10 | 1 |
 | F17 | 4 | 4 | -1.99 | 0.25 | 10 | 0.3 |
 | F18 | 4 | 4 | -1.87 | 0 | 10 | 0.55 |
 | F19 | 16 | 16 | -0.58 | 0.44 | 10 | 0.25 |
@@ -25,13 +25,12 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H01 | 4 | 3 | 0.52 | 1 | 0 | 0.66 |
 | H02 | 4 | 3 | 0.56 | 0.75 | 0 | 0.65 |
 | H03 | 12 | 12 | 0.03 | 0.5 | 0 | 0.5 |
-| H04 | 12 | 12 | 0.07 | 0.5 | 0 | 0.85 |
+| H04 | 12 | 12 | 0.07 | 0.5 | 0 | 0.8 |
 | H05 | 8 | 0 | -0.02 | 0.5 | 0 | 0.75 |
-| K01 | 2 | 2 | 0.2 | 0.5 | 0 |  |
-| K02 | 2 | 1 | -0.08 | 0.5 | 0 |  |
-| K03 | 2 | 2 | -1.01 | 0 | 0 |  |
-| K04 | 2 | 2 | 0.38 | 0.5 | 0 |  |
-| K05 | 2 | 2 | -2.48 | 0 | 0 |  |
+| K01 | 12 | 12 | -0.83 | 0.25 | 0 |  |
+| K02 | 12 | 5 | -0.36 | 0.33 | 0 |  |
+| K04 | 8 | 8 | -0.47 | 0.12 | 0 |  |
+| K05 | 8 | 5 | -1.46 | 0 | 0 |  |
 
 ## Por estrategia
 
@@ -89,12 +88,12 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | F05__YM__k0.0 | F05 | YM | nueva | 163 | 6.32 | 0.211 | 10 | 0.517 | 0.5 | True | True | True |
 | F05__YM__k1.0 | F05 | YM | nueva | 77 | 29.1 | 0.528 | 10 | 0.077 | 0.7 | False | False | True |
 | F05__YM__k2.0 | F05 | YM | nueva | 31 | 0.602 | 0.005 | 10 | -0.348 | 0.5 | False | False | True |
-| F14__CL__sentidocont_u0.0 | F14 | CL | nueva | 420 | 0.027 | 0.662 | 0 |  |  | True | True | True |
-| F14__CL__sentidocont_u0.15 | F14 | CL | nueva | 171 | 0.012 | 0.212 | 0 |  |  | True | True | True |
-| F14__CL__sentidorev_u0.0 | F14 | CL | nueva | 420 | -0.083 | -1.79 | 0 |  |  | True | True | True |
-| F14__CL__sentidorev_u0.15 | F14 | CL | nueva | 171 | -0.124 | -2.15 | 0 |  |  | True | True | True |
-| F15__USDJPY__e0300 | F15 | USDJPY | nueva | 468 | 0.034 | 2.73 | 0 |  |  | True | True | True |
-| F15__USDJPY__e0700 | F15 | USDJPY | nueva | 579 | 0.011 | 1.35 | 0 |  |  | True | True | True |
+| F14__CL__sentidocont_u0.0 | F14 | CL | nueva | 420 | 0.027 | 0.662 | 2 | -0.56 | 0.5 | True | True | True |
+| F14__CL__sentidocont_u0.15 | F14 | CL | nueva | 171 | 0.012 | 0.212 | 2 | 0.666 | 0.5 | True | True | True |
+| F14__CL__sentidorev_u0.0 | F14 | CL | nueva | 420 | -0.083 | -1.79 | 2 | -0.089 | 0 | True | True | True |
+| F14__CL__sentidorev_u0.15 | F14 | CL | nueva | 171 | -0.124 | -2.15 | 2 | -0.908 | 0 | True | True | True |
+| F15__USDJPY__e0300 | F15 | USDJPY | nueva | 468 | 0.034 | 2.73 | 10 | -2.5 | 1 | True | True | True |
+| F15__USDJPY__e0700 | F15 | USDJPY | nueva | 579 | 0.011 | 1.35 | 10 | -3.92 | 1 | True | True | True |
 | F17__GC__sentidocont_u0.2 | F17 | GC | nueva | 914 | -0.341 | -0.912 | 10 | -1.47 | 0.4 | True | True | True |
 | F17__GC__sentidocont_u0.4 | F17 | GC | nueva | 308 | 0.658 | 0.825 | 10 | -0.877 | 0.8 | True | True | True |
 | F17__GC__sentidorev_u0.2 | F17 | GC | nueva | 914 | -1.03 | -3.06 | 10 | -2.6 | 0.2 | True | True | True |
@@ -145,7 +144,7 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H02__NQ__u0.85 | H02 | NQ | nueva | 215 | 7.62 | 0.778 | 10 | 0.57 | 0.7 | True | True | True |
 | H02__RTY__u0.85 | H02 | RTY | nueva | 80 | -0.784 | -0.189 | 0 |  |  | False | False | True |
 | H02__YM__u0.85 | H02 | YM | nueva | 226 | 7.29 | 0.348 | 0 |  |  | True | True | True |
-| H03__CL__L21-63-126-252 | H03 | CL | nueva | 224 | 0.05 | 0.147 | 0 |  |  | True | True | True |
+| H03__CL__L21-63-126-252 | H03 | CL | nueva | 224 | 0.05 | 0.147 | 2 | -0.22 | 0.5 | True | True | True |
 | H03__ES__L21-63-126-252 | H03 | ES | nueva | 326 | 1.46 | 0.293 | 10 | 0.796 | 0.3 | True | True | True |
 | H03__EURUSD__L21-63-126-252 | H03 | EURUSD | nueva | 357 | 0.001 | 0.927 | 0 |  |  | True | True | True |
 | H03__GBPUSD__L21-63-126-252 | H03 | GBPUSD | nueva | 353 | -0 | -0.198 | 0 |  |  | True | True | True |
@@ -155,9 +154,9 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H03__NQ__L21-63-126-252 | H03 | NQ | nueva | 323 | 12.2 | 0.588 | 10 | 0.515 | 0.7 | True | True | True |
 | H03__RTY__L21-63-126-252 | H03 | RTY | nueva | 140 | 4.01 | 0.574 | 0 |  |  | True | True | True |
 | H03__SI__L21-63-126-252 | H03 | SI | nueva | 350 | 0.081 | 0.851 | 0 |  |  | True | True | True |
-| H03__USDJPY__L21-63-126-252 | H03 | USDJPY | nueva | 368 | -0.009 | -0.08 | 0 |  |  | True | True | True |
+| H03__USDJPY__L21-63-126-252 | H03 | USDJPY | nueva | 368 | -0.009 | -0.08 | 10 | -0.036 | 0.5 | True | True | True |
 | H03__YM__L21-63-126-252 | H03 | YM | nueva | 322 | -23.5 | -0.563 | 0 |  |  | True | True | True |
-| H04__CL__L10-21-42-63 | H04 | CL | nueva | 218 | 0.311 | 0.904 | 0 |  |  | True | True | True |
+| H04__CL__L10-21-42-63 | H04 | CL | nueva | 218 | 0.311 | 0.904 | 2 | 0.553 | 0.5 | True | True | True |
 | H04__ES__L10-21-42-63 | H04 | ES | nueva | 321 | 6.38 | 1.27 | 10 | -0.042 | 0.8 | True | True | True |
 | H04__EURUSD__L10-21-42-63 | H04 | EURUSD | nueva | 361 | -0.001 | -1.15 | 0 |  |  | True | True | True |
 | H04__GBPUSD__L10-21-42-63 | H04 | GBPUSD | nueva | 349 | -0.001 | -0.34 | 0 |  |  | True | True | True |
@@ -167,7 +166,7 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H04__NQ__L10-21-42-63 | H04 | NQ | nueva | 316 | 25.3 | 1.28 | 10 | -0.137 | 0.9 | True | True | True |
 | H04__RTY__L10-21-42-63 | H04 | RTY | nueva | 139 | 7.67 | 1.12 | 0 |  |  | True | True | True |
 | H04__SI__L10-21-42-63 | H04 | SI | nueva | 352 | -0.032 | -0.33 | 0 |  |  | True | True | True |
-| H04__USDJPY__L10-21-42-63 | H04 | USDJPY | nueva | 369 | 0.094 | 0.863 | 0 |  |  | True | True | True |
+| H04__USDJPY__L10-21-42-63 | H04 | USDJPY | nueva | 369 | 0.094 | 0.863 | 10 | -0.259 | 0.8 | True | True | True |
 | H04__YM__L10-21-42-63 | H04 | YM | nueva | 322 | 17.4 | 0.463 | 0 |  |  | True | True | True |
 | H05__ES__dia | H05 | ES | nueva | 88 | -0.731 | -0.378 | 10 | -0.812 | 0.7 | False | False | True |
 | H05__ES__noche | H05 | ES | nueva | 88 | 1.82 | 0.772 | 10 | -0.169 | 0.9 | False | False | True |
@@ -179,11 +178,41 @@ Estado: VIVO — se regenera al terminar cada lote (`tools/sqx_vivo.py`). Últim
 | H05__YM__noche | H05 | YM | nueva | 88 | 7.39 | 0.406 | 0 |  |  | False | False | True |
 | K01__CL__u0.20_s0.75 | K01 | CL | nueva | 398 | 0.076 | 1.17 | 0 |  |  | True | True | True |
 | K01__ES__u0.20_s0.75 | K01 | ES | nueva | 875 | -0.755 | -0.766 | 0 |  |  | True | True | True |
+| K01__EURUSD__u0.20_s0.75 | K01 | EURUSD | nueva | 342 | -0 | -0.888 | 0 |  |  | True | True | True |
+| K01__GBPUSD__u0.20_s0.75 | K01 | GBPUSD | nueva | 340 | -0.001 | -2.5 | 0 |  |  | True | True | True |
+| K01__GC__u0.20_s0.75 | K01 | GC | nueva | 742 | -0.049 | -0.107 | 0 |  |  | True | True | True |
+| K01__HG__u0.20_s0.75 | K01 | HG | nueva | 199 | -0.008 | -3.76 | 0 |  |  | True | True | True |
+| K01__NG__u0.20_s0.75 | K01 | NG | nueva | 442 | -0.001 | -0.23 | 0 |  |  | True | True | True |
+| K01__NQ__u0.20_s0.75 | K01 | NQ | nueva | 1074 | 5.19 | 1.45 | 0 |  |  | True | True | True |
+| K01__RTY__u0.20_s0.75 | K01 | RTY | nueva | 536 | 0.097 | 0.107 | 0 |  |  | True | True | True |
+| K01__SI__u0.20_s0.75 | K01 | SI | nueva | 682 | -0.034 | -2.33 | 0 |  |  | True | True | True |
+| K01__USDJPY__u0.20_s0.75 | K01 | USDJPY | nueva | 219 | -0.081 | -2.02 | 0 |  |  | True | True | True |
+| K01__YM__u0.20_s0.75 | K01 | YM | nueva | 974 | -11.3 | -1.71 | 0 |  |  | True | True | True |
 | K02__CL__u0.15_c0.85 | K02 | CL | nueva | 71 | 0.291 | 2.07 | 0 |  |  | False | False | True |
 | K02__ES__u0.15_c0.85 | K02 | ES | nueva | 224 | -2.87 | -2.23 | 0 |  |  | True | True | True |
-| K03__CL__k0.60_s0.70 | K03 | CL | nueva | 807 | -0.039 | -1.21 | 0 |  |  | True | True | True |
-| K03__ES__k0.60_s0.70 | K03 | ES | nueva | 1069 | -0.61 | -0.807 | 0 |  |  | True | True | True |
+| K02__EURUSD__u0.15_c0.85 | K02 | EURUSD | nueva | 44 | -0 | -0.46 | 0 |  |  | False | False | True |
+| K02__GBPUSD__u0.15_c0.85 | K02 | GBPUSD | nueva | 44 | -0.001 | -1.43 | 0 |  |  | False | False | True |
+| K02__GC__u0.15_c0.85 | K02 | GC | nueva | 112 | 0.909 | 0.944 | 0 |  |  | True | True | True |
+| K02__HG__u0.15_c0.85 | K02 | HG | nueva | 31 | -0.015 | -2.54 | 0 |  |  | False | False | True |
+| K02__NG__u0.15_c0.85 | K02 | NG | nueva | 86 | 0.002 | 0.227 | 0 |  |  | False | False | True |
+| K02__NQ__u0.15_c0.85 | K02 | NQ | nueva | 233 | -1.34 | -0.255 | 0 |  |  | True | True | True |
+| K02__RTY__u0.15_c0.85 | K02 | RTY | nueva | 91 | 0.318 | 0.197 | 0 |  |  | False | False | True |
+| K02__SI__u0.15_c0.85 | K02 | SI | nueva | 103 | -0.062 | -1.1 | 0 |  |  | True | True | True |
+| K02__USDJPY__u0.15_c0.85 | K02 | USDJPY | nueva | 38 | -0.014 | -0.165 | 0 |  |  | False | False | True |
+| K02__YM__u0.15_c0.85 | K02 | YM | nueva | 239 | -24.1 | -2.75 | 0 |  |  | True | True | True |
 | K04__CL__g0.15_u0.15 | K04 | CL | nueva | 228 | 0.098 | 1.18 | 0 |  |  | True | True | True |
 | K04__ES__g0.15_u0.15 | K04 | ES | nueva | 442 | -0.503 | -0.423 | 0 |  |  | True | True | True |
+| K04__EURUSD__g0.15_u0.15 | K04 | EURUSD | nueva | 182 | -0.001 | -2.1 | 0 |  |  | True | True | True |
+| K04__GBPUSD__g0.15_u0.15 | K04 | GBPUSD | nueva | 195 | -0.001 | -1.01 | 0 |  |  | True | True | True |
+| K04__GC__g0.15_u0.15 | K04 | GC | nueva | 403 | -0.2 | -0.332 | 0 |  |  | True | True | True |
+| K04__NQ__g0.15_u0.15 | K04 | NQ | nueva | 458 | -0.338 | -0.066 | 0 |  |  | True | True | True |
+| K04__RTY__g0.15_u0.15 | K04 | RTY | nueva | 205 | -1.78 | -1.25 | 0 |  |  | True | True | True |
+| K04__YM__g0.15_u0.15 | K04 | YM | nueva | 497 | -4.35 | -0.514 | 0 |  |  | True | True | True |
 | K05__CL__e0.90_s0.75 | K05 | CL | nueva | 111 | -0.471 | -3.27 | 0 |  |  | True | True | True |
 | K05__ES__e0.90_s0.75 | K05 | ES | nueva | 169 | -5.22 | -1.7 | 0 |  |  | True | True | True |
+| K05__EURUSD__e0.90_s0.75 | K05 | EURUSD | nueva | 43 | -0 | -0.242 | 0 |  |  | False | False | True |
+| K05__GC__e0.90_s0.75 | K05 | GC | nueva | 182 | -3.63 | -2.73 | 0 |  |  | True | True | True |
+| K05__NQ__e0.90_s0.75 | K05 | NQ | nueva | 162 | -18.8 | -1.7 | 0 |  |  | True | True | True |
+| K05__RTY__e0.90_s0.75 | K05 | RTY | nueva | 59 | -2.88 | -0.907 | 0 |  |  | False | False | True |
+| K05__USDJPY__e0.90_s0.75 | K05 | USDJPY | nueva | 99 | -0.091 | -1.24 | 0 |  |  | False | False | True |
+| K05__YM__e0.90_s0.75 | K05 | YM | nueva | 197 | -1.88 | -0.097 | 0 |  |  | True | True | True |
