@@ -41,7 +41,31 @@ def mcp_vivo() -> bool:
         return False
 
 
+def respaldar_databanks() -> list:
+    """2026-12-01: el reinicio forzado (taskkill /F) borró el databank «Results» (8 estrategias) de la búsqueda de Nico, que estaba PAUSADA
+    (no corriendo) y sólo vivía en memoria. Antes de matar SQX se guarda cada databank con estrategias de todo proyecto que no sea de la
+    fábrica en user/respaldos/<fecha>/<proyecto>/<databank> (.sqx; se recupera con manage_databank load_reports). Si un respaldo falla,
+    NO se reinicia."""
+    from sqx_correr_familia import llamar
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    hechos = []
+    for p in llamar("list_projects", {}).get("projects", []):
+        if p["name"].startswith("FABRICA_SQX"): continue
+        for db in p.get("databanks", []):
+            if db.get("strategies", 0) > 0:
+                carpeta = f"user/respaldos/{ts}/{p['name']}/{db['name']}"
+                try:
+                    llamar("manage_databank", {"action": "save_reports", "project": p["name"], "databank": db["name"], "folder": carpeta})
+                except Exception as e:  # noqa: BLE001
+                    raise SystemExit(f"SQX: no se pudo respaldar {p['name']}/{db['name']} ({e}); no se reinicia")
+                hechos.append(carpeta)
+    if hechos: print("SQX: respaldados", hechos, flush=True)
+    return hechos
+
+
 def reiniciar(espera_max_s=300) -> None:
+    if mcp_vivo():
+        respaldar_databanks()
     print(f"SQX: reinicio (memoria {memoria_gb():.1f} GB)", flush=True)
     for im in ("StrategyQuantX.exe", "StrategyQuantX_ui.exe"):
         subprocess.run(["taskkill", "/F", "/IM", im], capture_output=True)

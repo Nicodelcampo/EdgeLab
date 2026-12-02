@@ -82,6 +82,10 @@ def preparar(origen, desde="2005.1.1", hasta="2025.7.31", spread="2"):
             setups.append(s)
         cc = cc[: bloque.start(2)] + "\n        " + "\n        ".join(setups) + "\n      " + cc[bloque.end(2):]
     llamar("set_task_config", {"name": dest, "taskFile": tf, "section": "CrossChecks", "xml": cc})
+    # Rankings de la tarea: sus condiciones (PF > 1,3, Ret/DD > 4 en el modelo) filtrarían la salida; se apagan todas (2026-12-01)
+    rk = llamar("get_project_config", {"name": dest, "taskFile": tf, "section": "Rankings"})["xml"]
+    llamar("set_task_config", {"name": dest, "taskFile": tf, "section": "Rankings",
+                               "xml": rk.replace('<Condition use="true">', '<Condition use="false">')})
     # el clon no trae estrategias: se COPIAN (nunca move) del databank de entrada del origen al del destino
     dbs = llamar("get_project_config", {"name": dest, "taskFile": tf, "section": "Databanks"})["xml"]
     entrada = re.search(r'name="Input" value="([^"]+)"', dbs).group(1)
