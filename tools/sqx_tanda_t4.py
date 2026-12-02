@@ -71,7 +71,7 @@ def placebos(desde, hasta, instrumentos=""):
             if not _existe(nom):
                 if not csvp.exists(): llamar("export_data_csv", {"symbols": sym, "timeframe": "M1", "waitSeconds": 300})
                 PL.main(str(csvp), sym, INSTRUMENTO.get(inst, "USATECH.IDX_dukascopy"), s, "barras")
-                esperar_import(nom, SQX_DIR / "user/mcp-work/nulos" / f"{nom}.csv")
+                esperar_import(nom, SQX_DIR / "user/mcp-work/nulos" / f"{nom}.csv", tope_s=3600)   # 1200 s no alcanzó con SQX cargado (CL s3, 2026-12-01)
             sys.argv = ["sqx_lote.py"]
             LOTE.main(CLAVE[inst], f"user/mcp-work/lote_{PREF.lower()}n_{inst}", str(ROOT / "sqx/fabrica" / f"{PREF}_{inst}_nulo_s{s}"), "--nulo", f"b{s}")
             print("listo", inst, "semilla", s, flush=True)
