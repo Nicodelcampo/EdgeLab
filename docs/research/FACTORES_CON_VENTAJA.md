@@ -640,10 +640,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (39)
+## EN_SEGUIMIENTO (40)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
+  - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
+  - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)
+  - Siguiente: 7 placebos más con presupuesto igual en candidatas y spread 2; si el real queda arriba del q90 de 10 placebos, el Builder sirve como generador de ideas (bloques recurrentes → reglas fijas medidas en ≥ 2012)
+  - Evidencia: `docs/research/builder_piloto_20261201/RESULTADO.md`
 - **Generador viable v2 (exploratorio): 9 mecanismos de sesión entera aptos para prop en NQ/ES/YM/RTY (reversión tras noche/Londres/Asia/falso quiebre/viernes, compresión en precio, víspera de feriado)** (`F-GEN-SESION2-REVERSION-SESION-NO`, 2026-12-01, sesion)
   - Efecto: DESC A5 2008–2025: 0/9 nominadas. Reversiones negativas (AFS −0,007 con MDE 0,024; NDR −0,026; VIE −0,091 p 0,986 en los 4 índices). Compresión en precio no supera a la compra de sesión (−0,022). Víspera de feriado +0,071 bruto / +0,045 neto, 72 % años +, p 0,082, sin calibrar (pocas sesiones de ticks): PISTA
   - Dónde: NQ, ES, YM, RTY M1 de NT8 (Kaggle)
