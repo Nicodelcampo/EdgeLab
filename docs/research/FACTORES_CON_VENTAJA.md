@@ -305,10 +305,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (54)
+## PALANCA_DE_DISENO (55)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
+  - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
+  - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m
+  - Siguiente: No operar ORB-V3-MEC solo (sin candidatos C1/C2); usar CONSOL + VWAP alineado + día previo estrecho/inside como capa estructural de entrada combinada con un demorador de desequilibrio intradía real (Noise Area / VIX9D-VIX / VIX1D) en futuras corridas ORB
+  - Evidencia: `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.json`
 - **El cuello de botella es N independiente, no ideas: forward automático de todo lo PROBABLE/POSIBLE, foto mensual del motor, transferencia de mecanismos confirmados a clases no miradas y datos nuevos antes que reglas nuevas** (`F-PALANCA-N-INDEPENDIENTE-FABRICA-CONTINUA`, 2026-11-30, sesion)
   - Efecto: Fallas del motor: K66 nativo, selección que premia carry (SHY en 17/17 orígenes), concentración (70 % del riesgo en un activo), apalancamiento irreal en ETF, nulo de timing para reglas lentas sin verificar en SHY, sin forward automático. Simuladores: K28 cerrado; faltan swaps de CFD en FTMO; creencias escritas a mano en vez del posterior del libro.
   - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia
