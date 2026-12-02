@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-860 scripts.
+861 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -772,6 +772,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/sqx_reiniciar.py` | Guarda de memoria de StrategyQuant X para corridas largas de la fábrica (2026-11-30). |
 | `tools/sqx_reloj_est7.py` | Clona un símbolo de SQX con hora UTC a la hora de los demás (EST+07: Nueva York + 7 h, sigue el horario de verano de NY). |
 | `tools/sqx_resumen_familias.py` | Resumen por celda de las familias de la fábrica SQX: real contra placebo, SÓLO meses DESC de A5 (nunca REP, HOLDOUT ni EMBARGO). |
+| `tools/sqx_robustez.py` | Plantilla de robustez estándar de SQX (docs/research/SQX_ROBUSTEZ_ESTANDAR.md). |
 | `tools/sqx_tanda.py` | Corre en lote las estrategias REALES de varias familias de la fábrica SQX, un lote por instrumento (proyecto FABRICA_SQX_<INST>). |
 | `tools/sqx_tanda_orb_v2.py` | Tanda ORB-V2 de la fábrica SQX (2026-12-01): genera y corre en lote las 48 estrategias de PLAN_ORB_V2.csv (y sus NULO_). |
 | `tools/sqx_tanda_t4.py` | Tanda 4 de la fábrica SQX (ADENDA_V4): corre en lote, por símbolo, las 48 estrategias de PLAN_T4.csv (o sus placebos NULO_). |

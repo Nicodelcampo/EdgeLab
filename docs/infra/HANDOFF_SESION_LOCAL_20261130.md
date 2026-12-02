@@ -27,6 +27,9 @@ posteriores los hace la nube.
 - **No correr** `python tools/fabrica_sqx.py seleccionar` ni `rep`: los corre la nube. Una sola lectura REP por proceso.
 - **Un escritor por directorio:** la sesión local escribe sólo en `sqx/fabrica/**` y, si hace falta, en el diccionario `COLS` o
   `SIMBOLO_A_FUTURO` de `tools/fabrica_sqx.py`. Commits chicos, `git show --stat` después de cada uno y push a la misma rama.
+- **Antes de cada push** (el CI falla si no): `python tools/docs_index.py --write`, `python tools/existente.py catalogo --write` y, si se
+  agregó un resultado, `python tools/factores.py agregar …` y `python tools/remediciones.py --write`. Después,
+  `python -m pytest tests/foundation/test_product_registry.py tests/test_existente.py tests/research/test_factores.py tests/test_current_md.py -q`.
 - Ningún secreto en el repo ni en el chat (túnel ngrok incluido). Operar con dinero real es sólo de Nico.
 
 ## 2. Tarea A — generar las familias SQX de la fábrica (la principal)
