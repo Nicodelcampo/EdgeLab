@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sqx_plantillas import (  # noqa: E402
+    _o,
     _vars_base,
     asignar,
     atr,
@@ -171,9 +172,17 @@ def k02(nombre, inst, celda, desfase):
 def k03(nombre, inst, celda, desfase):
     """K03: Ruptura intradía Dual-Thrust `Open ± k*ATR20_D1[1]` en ventana horaria lineal EST+07."""
     info, vs_win = _ventana_vars(inst, desfase)
+    h_op, m_op, _, _, h_sa, m_sa, _ = VENTANA_INST[inst]
+    ini = divmod(h_op * 60 + m_op + 60, 60)                            # apertura + 1 h
+    fin = divmod(h_sa * 60 + m_sa - 120, 60)                           # cierre − 2 h
     borrar, guardar, sal_l, sal_s = _reglas_base("MultStopORB")
-    # En EST+07, h_ev .. h_sa-1 no cruza medianoche en ninguno de los perfiles (10..22 / 15..22 / 16..22)
-    en_horas = entre(tiempo("BarHour", 0, "Shift0"), "HoraEntLo", "HoraEntHi")
+    # 2026-12-01 (Claude, integridad antes de leer P&L): la ventana declarada es «apertura + 1 h → cierre − 2 h»; la versión anterior
+    # usaba hora de evaluación → hora de salida sin minutos (entraba en el oro a las 08:21 y hasta las 15:59). Ahora:
+    # EQ 10:30–13:54, metales 09:20–14:29, energía 10:00–14:29, FX 04:00–14:29 (NY).
+    h = tiempo("BarHour", 0, "Shift0"); mi = tiempo("BarMinute", 0, "Shift0")
+    en_horas = _o(y(op2("Equals", h, num("HoraIni")), op2("IsGreater", mi, num("MinIniLo"))),
+                  y(op2("IsGreater", h, num("HoraIni")), op2("IsLower", h, num("HoraFin"))),
+                  y(op2("Equals", h, num("HoraFin")), op2("IsLower", mi, num("MinFin"))))
     ventana = y(en_horas, var_bool("RefHoy"), no(var_bool("Evaluada")), no_posicion())
     mov = op2("Minus", precio("Close", 0, "Shift1"), var_num("Ref"))
     sube = op2("IsGreater", mov, op2("Multiplication", num("UmbralK"), atr(1, "PeriodoATR", "Shift1")))
@@ -191,8 +200,8 @@ def k03(nombre, inst, celda, desfase):
         V("MultStopORB", celda["stop"]),
         V("UmbralK", celda["k"]),
         V("MenosK", -float(celda["k"])),
-        V("HoraEntLo", info["h_ev"] - 1),
-        V("HoraEntHi", info["h_sa"]),
+        V("HoraIni", _h(ini[0], desfase)), V("MinIniLo", ini[1] - 1),
+        V("HoraFin", _h(fin[0], desfase)), V("MinFin", fin[1]),
     ]
     return estrategia(nombre, reglas, variables, charts=2)
 
