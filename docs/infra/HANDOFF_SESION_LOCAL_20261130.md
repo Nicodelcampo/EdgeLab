@@ -132,6 +132,20 @@ equivocado (Z a las 06:32 ET). Ver `docs/research/paridad_imagen_vendedor_202611
 - `docs/forward/FLUJO_SEMANAL.md`: exportar el M1 de NT8 (NQ, ES, YM, RTY y GC) de la última semana y subirlo como está documentado.
 - Sin esto, la confirmación por forward no avanza.
 
+## 5b. Tarea E — exportar el Builder V2 para validarlo en 2012–2026 (prioridad alta, 2026-12-03)
+Pre-registro ya contado: `docs/research/builder_v2_validacion_20261203/PREREGISTRO.md` (14 mecanismos). **No mirar resultados de 2012 en
+adelante en SQX** (ni curvas ni métricas): sólo exportar.
+1. Re-correr el extractor con la corrección del 2026-12-03 (`python tools/sqx_extraer_mecanismos.py …`, misma línea que en
+   `PROPUESTA_MECANISMOS_BUILDER_SQX.md`) y quedarse con los mecanismos PROMOVER (deberían ser 14; los de Sharpe OOS < 0 sin nulo ya no pasan).
+2. Para cada mecanismo: **todas** las estrategias de `BUILDER_V2_REAL` con esa firma, y las de `BUILDER_V2_NULO_b1..b5` con la misma
+   firma (control). Exportar su `.sqx` a `sqx/fabrica/builder_v2_valid/sqx/<corrida>/<estrategia>.sqx`.
+3. Backtest de cada una **sin cambiar nada**: EURUSD H1 Dukascopy, 2003-06-01 → 2026-09-29, costos 0, 1 lote fijo. Sin optimizar, sin
+   Monte Carlo que elija. Exportar las operaciones a `sqx/fabrica/builder_v2_valid/trades/<corrida>/<estrategia>.csv` (apertura, cierre,
+   sentido, precios y stop inicial si SQX lo da).
+4. Manifiesto `sqx/fabrica/builder_v2_valid/manifest.json`: versión de SQX, símbolo, zona horaria de los datos, rango, cantidad de
+   estrategias por mecanismo y por corrida.
+5. Commit y push (antes, los regeneradores de la sección 1). La nube corre el análisis pre-registrado y la única lectura de REP.
+
 ## 6. Al terminar cada tarea
 - Commit con mensaje claro, `git show --stat` y push a `claude/vibrant-clarke-s9z6e2`.
 - Avisar en la conversación de la nube (o dejar una nota en `sqx/fabrica/ESTADO.md`): qué se generó, qué no y por qué.

@@ -115,3 +115,15 @@ def test_cli_extremo_a_extremo(tmp_path):
     assert rc == 0
     txt = out_md.read_text(encoding="utf-8")
     assert "ATR_COMP" in txt and "PROMOVER" in txt
+
+
+def test_sin_nulo_no_promueve_sharpe_oos_negativo():
+    """2026-12-03: sin Sharpe OOS de nulos, un mecanismo con Sharpe OOS real < 0 salía PROMOVER (`STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME`)."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    import inspect
+    import sqx_extraer_mecanismos as X
+    src = inspect.getsource(X.enriquecimiento_vs_nulos)
+    assert "(not np.isfinite(max_sh_n)) or" not in src
+    assert "(not np.isfinite(sh_real)) or (delta_oos > 0.0)" in src
