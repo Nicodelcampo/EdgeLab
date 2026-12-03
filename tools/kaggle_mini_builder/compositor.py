@@ -96,6 +96,7 @@ def ejecutar_fase1(
             cols.append(np.where(c_mask, g_sig, 0).astype(np.float32))
 
     S_TM = np.column_stack(cols)
+    fechas_T = datos.timestamps.normalize().asi8
     res = evaluar_matriz_gpu_o_numpy(
         S_TM,
         sal_info["retornos_brutos"],
@@ -104,6 +105,7 @@ def ejecutar_fase1(
         barras_por_mes=barras_por_mes,
         usar_gpu=usar_gpu,
         friccion=float(friccion),
+        fechas_T=fechas_T,
     )
 
     resultados = [
@@ -114,8 +116,10 @@ def ejecutar_fase1(
             rho_canasta=float(res["rho_canasta"][i]),
             t_max_nulo=float(res["t_max_nulo"][i]),
             lift_vs_max_nulo=float(res["lift_vs_max_nulo"][i]),
+            delta_t=float(res["delta_t"][i]),
+            pctl_nulo=float(res["pctl_nulo"][i]),
         )
         for i in range(len(firmas))
     ]
-    resultados.sort(key=lambda r: (r.lift_vs_max_nulo, r.t_real), reverse=True)
+    resultados.sort(key=lambda r: (r.pctl_nulo, r.delta_t, r.t_real), reverse=True)
     return resultados

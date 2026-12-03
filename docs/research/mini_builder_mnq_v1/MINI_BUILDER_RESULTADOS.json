@@ -1,0 +1,355 @@
+{
+  "instrumento": "MNQ",
+  "freq": "1h",
+  "n_barras": 2422,
+  "friccion": 0.9,
+  "n_nulos": 5,
+  "lift_min": 2.0,
+  "ops_mes_min": 2.0,
+  "rho_max": 0.2,
+  "total_fase1": 6930,
+  "n_sobrevivientes": 304,
+  "duracion_s": 203.76,
+  "top_mecanismos": [
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.75)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=10-21-42-63)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 4.4523234367370605,
+      "ops_mes": 27.795209884643555,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.24261748790740967,
+      "lift_vs_max_nulo": 17.809293746948242,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1072.2499999999893,
+        "n_trades": 30
+      },
+      "fase2_trail": {
+        "pnl_total": 2341.9499999999985,
+        "n_trades": 31
+      }
+    },
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.75)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=21-63-126)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 3.8930909633636475,
+      "ops_mes": 34.51692581176758,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.10304783284664154,
+      "lift_vs_max_nulo": 15.57236385345459,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 907.6374999999981,
+        "n_trades": 38
+      },
+      "fase2_trail": {
+        "pnl_total": 733.2000000000057,
+        "n_trades": 38
+      }
+    },
+    {
+      "firma": "CTX_TENDENCIA_LARGA_SMA(ventana_sma=126)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=10-21-42-63)|SAL_HORIZONTE_EOD(hora_cierre=16:45)",
+      "t_real": 3.8350682258605957,
+      "ops_mes": 23.980180740356445,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.12851782143115997,
+      "lift_vs_max_nulo": 15.340272903442383,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1049.2250000000024,
+        "n_trades": 30
+      },
+      "fase2_trail": {
+        "pnl_total": 1352.8750000000016,
+        "n_trades": 36
+      }
+    },
+    {
+      "firma": "CTX_TENDENCIA_LARGA_SMA(ventana_sma=126)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=10-21-42-63)|SAL_HORIZONTE_EOD(hora_cierre=15:55)",
+      "t_real": 3.673435688018799,
+      "ops_mes": 23.980180740356445,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.07193837314844131,
+      "lift_vs_max_nulo": 14.693742752075195,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1049.2250000000024,
+        "n_trades": 30
+      },
+      "fase2_trail": {
+        "pnl_total": 1352.8750000000016,
+        "n_trades": 36
+      }
+    },
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.85)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=21-63-126)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 3.967156410217285,
+      "ops_mes": 55.95375442504883,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.417616605758667,
+      "lift_vs_max_nulo": 9.499517440795898,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 664.1937500000109,
+        "n_trades": 53
+      },
+      "fase2_trail": {
+        "pnl_total": -604.4499999999981,
+        "n_trades": 50
+      }
+    },
+    {
+      "firma": "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=3)|GAT_IBS_EXTREMO_LONG(ibs_max=0.25)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "t_real": 3.245558977127075,
+      "ops_mes": 13.080098152160645,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.3665405809879303,
+      "lift_vs_max_nulo": 8.854569435119629,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1322.3187500000015,
+        "n_trades": 22
+      },
+      "fase2_trail": {
+        "pnl_total": 8135.449999999999,
+        "n_trades": 20
+      }
+    },
+    {
+      "firma": "CTX_TENDENCIA_LARGA_SMA(ventana_sma=63)|GAT_RETROCESO_HACIA_VWAP_LONG(desvio_vwap_atr=1.0)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "t_real": 2.1396820545196533,
+      "ops_mes": 8.9017333984375,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.4405089318752289,
+      "lift_vs_max_nulo": 8.558728218078613,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": -194.97500000000517,
+        "n_trades": 28
+      },
+      "fase2_trail": {
+        "pnl_total": -598.1749999999993,
+        "n_trades": 25
+      }
+    },
+    {
+      "firma": "CTX_EFICIENCIA_FLUJO_VOL(ratio_vol_min=1.2,ventana_ef=14)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.0)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "t_real": 2.1017959117889404,
+      "ops_mes": 10.53674602508545,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.08981018513441086,
+      "lift_vs_max_nulo": 8.407183647155762,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 544.8562500000011,
+        "n_trades": 33
+      },
+      "fase2_trail": {
+        "pnl_total": 4131.000000000016,
+        "n_trades": 33
+      }
+    },
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.85)|GAT_RUPTURA_RANGO_SHORT(lookback_barras=12)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 2.065835475921631,
+      "ops_mes": 7.448389530181885,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.09821514785289764,
+      "lift_vs_max_nulo": 8.263341903686523,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 349.6874999999982,
+        "n_trades": 26
+      },
+      "fase2_trail": {
+        "pnl_total": 721.4500000000023,
+        "n_trades": 26
+      }
+    },
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.75)|GAT_RUPTURA_RANGO_SHORT(lookback_barras=12)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 2.0393431186676025,
+      "ops_mes": 4.36003303527832,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.46822988986968994,
+      "lift_vs_max_nulo": 8.15737247467041,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 374.30624999999714,
+        "n_trades": 17
+      },
+      "fase2_trail": {
+        "pnl_total": 175.0250000000007,
+        "n_trades": 17
+      }
+    },
+    {
+      "firma": "CTX_TENDENCIA_LARGA_SMA(ventana_sma=252)|GAT_RETROCESO_HACIA_VWAP_LONG(desvio_vwap_atr=1.0)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "t_real": 1.9068934917449951,
+      "ops_mes": 16.53179168701172,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -1.0793346166610718,
+      "lift_vs_max_nulo": 7.6275739669799805,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": -1321.8562500000035,
+        "n_trades": 34
+      },
+      "fase2_trail": {
+        "pnl_total": -490.1999999999996,
+        "n_trades": 33
+      }
+    },
+    {
+      "firma": "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.85)|GAT_RUPTURA_RANGO_SHORT(lookback_barras=12)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "t_real": 2.2821900844573975,
+      "ops_mes": 7.630057334899902,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.2995382249355316,
+      "lift_vs_max_nulo": 7.619028091430664,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 803.2499999999959,
+        "n_trades": 27
+      },
+      "fase2_trail": {
+        "pnl_total": 195.5749999999999,
+        "n_trades": 27
+      }
+    },
+    {
+      "firma": "CTX_EFICIENCIA_FLUJO_VOL(ratio_vol_min=1.2,ventana_ef=14)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "t_real": 1.901444673538208,
+      "ops_mes": 5.268373012542725,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.2432194948196411,
+      "lift_vs_max_nulo": 7.605778694152832,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 584.2812500000053,
+        "n_trades": 21
+      },
+      "fase2_trail": {
+        "pnl_total": 3885.125000000006,
+        "n_trades": 21
+      }
+    },
+    {
+      "firma": "CTX_EFICIENCIA_FLUJO_VOL(ratio_vol_min=1.0,ventana_ef=14)|GAT_IBS_EXTREMO_LONG(ibs_max=0.15)|SAL_HORIZONTE_EOD(hora_cierre=15:55)",
+      "t_real": 1.894384503364563,
+      "ops_mes": 15.260114669799805,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.15824294090270996,
+      "lift_vs_max_nulo": 7.577538013458252,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 229.3875000000073,
+        "n_trades": 47
+      },
+      "fase2_trail": {
+        "pnl_total": 6995.724999999996,
+        "n_trades": 47
+      }
+    },
+    {
+      "firma": "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=2)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_OVERNIGHT_APERTURA(hora_salida=09:30)",
+      "t_real": 1.780324101448059,
+      "ops_mes": 2.361684560775757,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.03709472715854645,
+      "lift_vs_max_nulo": 7.121296405792236,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 863.8500000000008,
+        "n_trades": 4
+      },
+      "fase2_trail": {
+        "pnl_total": 2456.7250000000004,
+        "n_trades": 4
+      }
+    },
+    {
+      "firma": "CTX_EFICIENCIA_FLUJO_VOL(ratio_vol_min=1.0,ventana_ef=14)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "t_real": 1.7417705059051514,
+      "ops_mes": 9.446738243103027,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.04229412600398064,
+      "lift_vs_max_nulo": 6.9670820236206055,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 151.9062499999977,
+        "n_trades": 38
+      },
+      "fase2_trail": {
+        "pnl_total": 3499.025000000004,
+        "n_trades": 36
+      }
+    },
+    {
+      "firma": "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=3)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_OVERNIGHT_APERTURA(hora_salida=09:30)",
+      "t_real": 1.7481738328933716,
+      "ops_mes": 5.8133769035339355,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.2554524838924408,
+      "lift_vs_max_nulo": 6.843440532684326,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1279.3624999999993,
+        "n_trades": 10
+      },
+      "fase2_trail": {
+        "pnl_total": 3434.9750000000004,
+        "n_trades": 9
+      }
+    },
+    {
+      "firma": "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=2)|GAT_IBS_EXTREMO_LONG(ibs_max=0.25)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "t_real": 1.700886845588684,
+      "ops_mes": 8.538397789001465,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.1606551557779312,
+      "lift_vs_max_nulo": 6.803547382354736,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1788.806250000005,
+        "n_trades": 15
+      },
+      "fase2_trail": {
+        "pnl_total": 8612.775000000001,
+        "n_trades": 14
+      }
+    },
+    {
+      "firma": "CTX_REGIMEN_CALMA_HMM(percentil_calma_max=0.8,ventana_vol=21)|GAT_RETROCESO_HACIA_VWAP_LONG(desvio_vwap_atr=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "t_real": 1.6797751188278198,
+      "ops_mes": 14.715110778808594,
+      "rho_canasta": 0.0,
+      "t_max_nulo": -0.024560527876019478,
+      "lift_vs_max_nulo": 6.719100475311279,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": -442.10624999999595,
+        "n_trades": 38
+      },
+      "fase2_trail": {
+        "pnl_total": -260.724999999998,
+        "n_trades": 40
+      }
+    },
+    {
+      "firma": "CTX_EFICIENCIA_FLUJO_VOL(ratio_vol_min=1.0,ventana_ef=14)|GAT_REBALANCEO_TOM_LONG(dias_antes_cierre_mes=3)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "t_real": 2.3287508487701416,
+      "ops_mes": 18.16680335998535,
+      "rho_canasta": 0.0,
+      "t_max_nulo": 0.349446564912796,
+      "lift_vs_max_nulo": 6.664111614227295,
+      "estado": "CANDIDATO_F1",
+      "fase2_sltp": {
+        "pnl_total": 1286.3937500000038,
+        "n_trades": 18
+      },
+      "fase2_trail": {
+        "pnl_total": 7884.200000000004,
+        "n_trades": 17
+      }
+    }
+  ]
+}

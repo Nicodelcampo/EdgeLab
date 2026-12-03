@@ -138,7 +138,30 @@ def test_compositor_toggle_on_off_y_fase1_end_to_end():
     # GAT_RUPTURA_RANGO_LONG (3) + GAT_IBS_EXTREMO_LONG (2) = 5 gatillos -> 45 combinaciones
     assert len(res) == 45
     assert all(r.firma.endswith("SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)") for r in res)
-    assert res[0].lift_vs_max_nulo >= res[-1].lift_vs_max_nulo
+    assert all(0.0 <= r.pctl_nulo <= 1.0 and np.isfinite(r.delta_t) for r in res)
+    # Ordenamiento por (pctl_nulo, delta_t, t_real)
+    claves = [(r.pctl_nulo, r.delta_t, r.t_real) for r in res]
+    assert claves == sorted(claves, reverse=True)
+
+
+def test_fase1_agregacion_diaria_no_solapada_y_piso_lift():
+    # 10 días con 10 barras/día; 5 episodios (0->1) de 5 barras cada uno -> 5 ops en 10/21 meses
+    T = 100
+    fechas = np.repeat(np.arange(10, dtype=np.int64), 10)
+    S = np.zeros((T, 1), dtype=np.float32)
+    for d in range(0, 10, 2):
+        S[d * 10 : d * 10 + 5, 0] = 1.0
+    R = np.full(T, 0.5, dtype=np.float32)
+    nulos = np.zeros((5, T), dtype=np.float32)  # t_max_nulo = 0 -> denom_lift debe tener piso 0.50
+
+    res = fase1_gpu_matricial.evaluar_matriz_gpu_o_numpy(
+        S, R, nulos_retornos_NT=nulos, usar_gpu=False, friccion=0.0, fechas_T=fechas
+    )
+    assert res["ops_mes"][0] == pytest.approx(5.0 / (10.0 / 21.0), rel=1e-4)
+    assert res["t_real"][0] > 0.0
+    assert res["lift_vs_max_nulo"][0] == pytest.approx(res["t_real"][0] / 0.50, rel=1e-4)
+    assert res["delta_t"][0] == pytest.approx(res["t_real"][0], rel=1e-4)
+    assert res["pctl_nulo"][0] == pytest.approx(1.0)
 
 
 def test_friccion_simetrica_en_shorts():
@@ -173,6 +196,8 @@ def test_fase2_trailing_atr_conservador():
     )
     assert res["n_trades"][0] == 1
     assert res["pnl_total"][0] > 0.0
+    assert "t_trade" in res and "max_dd" in res
+    assert np.isfinite(res["t_trade"][0]) and res["max_dd"][0] >= 0.0
 
 
 def test_nan_en_precios_y_atr_no_contamina_metricas():

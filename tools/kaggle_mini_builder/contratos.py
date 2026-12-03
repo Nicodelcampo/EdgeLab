@@ -36,6 +36,8 @@ class ResultadoMecanismo:
     rho_canasta: float
     t_max_nulo: float
     lift_vs_max_nulo: float
+    delta_t: float = 0.0
+    pctl_nulo: float = 0.0
 
 
 def firma_mecanismo(contexto_id: str, gatillo_id: str, salida_id: str) -> str:

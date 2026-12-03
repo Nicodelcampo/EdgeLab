@@ -49,6 +49,43 @@ def test_nulos_signo_por_sesion_preserva_calendario():
             assert np.allclose(ratios[m], ratios[m][0])
 
 
+def test_nulos_bloque_5_dias_mantiene_signo_en_bloque():
+    ts = pd.date_range("2021-01-04 09:00", periods=24 * 10, freq="h")
+    rng = np.random.default_rng(19)
+    ret = rng.normal(0.0, 2.0, len(ts)).astype(np.float32)
+    nulos = loader_datos.generar_nulos_retornos_barras(ret, ts, n_nulos=4, seed=99, bloque_dias=5)
+    assert nulos.shape == (4, len(ts))
+    ratios = np.where(np.abs(ret) > 1e-6, nulos[0] / ret, 1.0)
+    # Primeros 5 días (120 barras) deben compartir el mismo signo
+    m0 = np.abs(ret[:120]) > 1e-6
+    assert np.allclose(ratios[:120][m0], ratios[:120][m0][0])
+
+
+def test_cargar_desde_m1nt8_sintetico_con_cross_y_holdout(tmp_path):
+    ts_utc = pd.date_range("2020-01-02 14:00", periods=400, freq="30min", tz="UTC")
+    # Incluir barras post-holdout para verificar recorte estricto
+    ts_hold = pd.date_range("2026-10-05 14:00", periods=10, freq="30min", tz="UTC")
+    ts_all = ts_utc.append(ts_hold)
+    for sym, base in (("NQ", 9000.0), ("ZB", 160.0), ("ES", 3200.0)):
+        df = pd.DataFrame(
+            {
+                "datetime": ts_all,
+                "open": np.full(len(ts_all), base),
+                "high": np.full(len(ts_all), base + 2.0),
+                "low": np.full(len(ts_all), base - 2.0),
+                "close": np.full(len(ts_all), base + 0.5),
+                "volume": np.full(len(ts_all), 100.0),
+            }
+        )
+        df.to_parquet(tmp_path / f"{sym}_M1_nonadj_utc.parquet", index=False)
+
+    datos, fric = loader_datos.cargar_desde_m1nt8("NQ", start="2020-01-01", end="2026-12-31", freq="1h", entrada=tmp_path)
+    assert datos.n > 0
+    assert (datos.timestamps < pd.Timestamp("2026-10-01")).all()
+    assert "ZB" in datos.cross_asset and "HERMANO" in datos.cross_asset
+    assert fric > 0.0
+
+
 def test_runner_local_csv_end_to_end(tmp_path):
     # Generar 2 años de barras horarias para garantizar suficientes barras DESC
     ts = pd.date_range("2020-01-02 09:00", periods=2400, freq="h")

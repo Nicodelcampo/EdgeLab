@@ -146,10 +146,11 @@ def construir_datos_desde_df(
 def generar_nulos_retornos_barras(
     retornos_brutos_T: np.ndarray,
     timestamps: pd.DatetimeIndex,
-    n_nulos: int = 5,
+    n_nulos: int = 20,
     seed: int = 20261203,
+    bloque_dias: int = 1,
 ) -> np.ndarray:
-    """Genera `n_nulos` series nulas por sign-flip diario (preserva calendario y vol intradía, EXP-004b)."""
+    """Genera `n_nulos` series nulas por sign-flip de bloques de `bloque_dias` sesiones (EXP-004b)."""
     r = np.nan_to_num(np.asarray(retornos_brutos_T, dtype=np.float32).reshape(-1), nan=0.0, posinf=0.0, neginf=0.0)
     T = len(r)
     if T == 0 or n_nulos <= 0:
@@ -157,10 +158,12 @@ def generar_nulos_retornos_barras(
 
     fechas = pd.DatetimeIndex(timestamps).normalize().asi8
     _, inv = np.unique(fechas, return_inverse=True)
-    n_dias = int(inv.max()) + 1
+    b = max(int(bloque_dias), 1)
+    bloques = inv // b
+    n_bloques = int(bloques.max()) + 1
     rng = np.random.default_rng(int(seed))
-    signos_dia = rng.choice(np.array([-1.0, 1.0], dtype=np.float32), size=(int(n_nulos), n_dias))
-    signos_bar = signos_dia[:, inv]
+    signos_blq = rng.choice(np.array([-1.0, 1.0], dtype=np.float32), size=(int(n_nulos), n_bloques))
+    signos_bar = signos_blq[:, bloques]
     return (signos_bar * r[None, :]).astype(np.float32)
 
 
@@ -177,6 +180,73 @@ def friccion_canonica(inst: str) -> float:
         return float(FRICCION_FALLBACK.get(clave, 0.0))
 
 
+def _file_m1_ohlcv_rapido(path: Path, minute_session_fn) -> pd.DataFrame:
+    """Agrega ticks parquet a M1 OHLCV leyendo SOLO `ts_utc_ns`, `price_ticks`, `volume` (evita bug `aggressor.dictionary`)."""
+    import pyarrow.parquet as pq  # noqa: PLC0415
+
+    pf = pq.ParquetFile(path)
+    min_ns = 60_000_000_000
+    rows = []
+    for i in range(pf.num_row_groups):
+        t = pf.read_row_group(i, columns=["ts_utc_ns", "price_ticks", "volume"])
+        ts = t.column("ts_utc_ns").to_numpy()
+        n = len(ts)
+        if not n:
+            continue
+        px = t.column("price_ticks").to_numpy()
+        vol = t.column("volume").to_numpy().astype(np.int64)
+        minute = (ts // min_ns) * min_ns
+        st = np.r_[0, np.flatnonzero(minute[1:] != minute[:-1]) + 1]
+        en = np.r_[st[1:], n]
+        rows.append(
+            pd.DataFrame(
+                {
+                    "minute": minute[st],
+                    "open": px[st],
+                    "high": np.maximum.reduceat(px, st),
+                    "low": np.minimum.reduceat(px, st),
+                    "close": px[en - 1],
+                    "volume": np.add.reduceat(vol, st),
+                }
+            )
+        )
+    if not rows:
+        return pd.DataFrame()
+    m = pd.concat(rows, ignore_index=True)
+    m = (
+        m.groupby("minute", sort=True)
+        .agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), volume=("volume", "sum"))
+        .reset_index()
+    )
+    m.insert(0, "session_date", minute_session_fn(m["minute"].to_numpy()))
+    return m
+
+
+def _cargar_m1_en_puntos(ed, inst: str, start: str, end: str) -> pd.DataFrame:
+    """Carga M1 vía RESOLVER de `edgelab_data`, convierte `price_ticks * tick_size` a puntos y `minute` a `timestamp`."""
+    ed.check_inputs((inst, start, end))
+    s = ed.resolve_sources(inst, start, end, include_rejected=False)
+    s = s[s.source_note != "falta"]
+    if s.empty:
+        return pd.DataFrame()
+    tick_size = float(ed.RESOLVER["instruments"][inst]["tick_size"])
+    out = []
+    for (ds, fl), g in s.groupby(["dataset", "file"]):
+        try:
+            m = ed._m1_cached(ds, fl)
+        except AttributeError:
+            m = _file_m1_ohlcv_rapido(ed._path(ds, fl), ed._minute_session_date)
+        if not m.empty:
+            out.append(m[m.session_date.isin(set(g.date))])
+    if not out:
+        return pd.DataFrame()
+    m1 = pd.concat(out, ignore_index=True).sort_values(["session_date", "minute"], kind="stable").reset_index(drop=True)
+    m1["timestamp"] = pd.to_datetime(m1["minute"], unit="ns")
+    for col in ("open", "high", "low", "close"):
+        m1[col] = m1[col].astype(np.float64) * tick_size
+    return m1[["timestamp", "open", "high", "low", "close", "volume"]]
+
+
 def cargar_desde_edgelab_data(
     inst: str,
     start: str = "2012-02-01",
@@ -184,18 +254,88 @@ def cargar_desde_edgelab_data(
     freq: str = "1h",
     cross_insts: dict[str, str] | None = None,
 ) -> tuple[DatosMercado, float]:
-    """Carga barras M1 vía `edgelab_data` (Kaggle o local), recorta solo `DESC` y arma `DatosMercado`."""
-    for cand in (Path("/kaggle/input/edgelab-data-catalog"), ROOT / "docs" / "data_catalog"):
+    """Carga barras M1 vía `edgelab_data` (Kaggle o local), recorta solo `DESC` y arma `DatosMercado` en puntos."""
+    import os  # noqa: PLC0415
+
+    cands = [Path("/kaggle/input/edgelab-data-catalog"), ROOT / "docs" / "data_catalog"]
+    k_in = Path("/kaggle/input")
+    if k_in.exists():
+        cands = [p.parent for p in sorted(k_in.glob("**/edgelab_data.py"))] + cands
+    for cand in cands:
         if cand.exists() and str(cand) not in sys.path:
             sys.path.insert(0, str(cand))
+    if k_in.exists() and "EDGELAB_DATA_ROOTS" not in os.environ:
+        raices = [str(k_in)] + [str(c.parent) for c in cands if c.exists() and c.parent != k_in]
+        os.environ["EDGELAB_DATA_ROOTS"] = os.pathsep.join(dict.fromkeys(raices))
     import edgelab_data as ed  # type: ignore # noqa: PLC0415
 
-    df_m1 = ed.load_m1(inst, start, end)
+    df_m1 = _cargar_m1_en_puntos(ed, inst, start, end)
     cross_dfs: dict[str, pd.DataFrame] = {}
     for alias, c_inst in (cross_insts or {}).items():
         try:
-            cross_dfs[alias] = ed.load_m1(c_inst, start, end)
+            cdf = _cargar_m1_en_puntos(ed, c_inst, start, end)
+            if not cdf.empty:
+                cross_dfs[alias] = cdf
         except Exception:  # noqa: BLE001
             continue
     datos = construir_datos_desde_df(df_m1, cross_dfs=cross_dfs, freq=freq, solo_desc=True)
     return datos, friccion_canonica(inst)
+
+
+HERMANO_M1NT8 = {"NQ": "ES", "ES": "NQ", "YM": "ES", "RTY": "ES", "GC": "SI", "SI": "GC", "CL": "NG", "NG": "CL", "6E": "6B", "6B": "6E", "ZB": "ZN", "ZN": "ZB"}
+
+
+def _leer_parquet_m1nt8(simbolo: str, start: str, end: str, entrada: str | Path = "/kaggle/input") -> pd.DataFrame:
+    """Lee `{simbolo}_M1_nonadj_utc.parquet`, corta en frontera holdout y convierte UTC -> America/New_York."""
+    import pyarrow.parquet as pq  # noqa: PLC0415
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from edgelab.holdout import HOLDOUT_APERTURA_UTC_NS  # noqa: PLC0415
+
+    raiz = Path(entrada)
+    fs = sorted(raiz.glob(f"**/{simbolo}_M1_nonadj_utc.parquet"))
+    if not fs:
+        raise FileNotFoundError(f"No se encontró {simbolo}_M1_nonadj_utc.parquet en {raiz}")
+    df = pq.read_table(fs[0]).to_pandas()
+    if "ts_utc_ns" in df.columns:
+        t0 = df["ts_utc_ns"].to_numpy(dtype=np.int64)
+    else:
+        col_dt = "datetime" if "datetime" in df.columns else ("timestamp" if "timestamp" in df.columns else None)
+        serie_dt = df[col_dt] if col_dt is not None else df.index
+        idx_utc = pd.DatetimeIndex(pd.to_datetime(serie_dt, utc=True))
+        if hasattr(idx_utc, "as_unit"):
+            idx_utc = idx_utc.as_unit("ns")
+        t0 = idx_utc.asi8.astype(np.int64)
+    ok = t0 < HOLDOUT_APERTURA_UTC_NS
+    df = df.loc[ok].copy()
+    ny = pd.to_datetime(t0[ok], unit="ns", utc=True).tz_convert("America/New_York").tz_localize(None)
+    df["timestamp"] = ny
+    t_ini = pd.Timestamp(start)
+    t_fin = pd.Timestamp(end) + pd.Timedelta(days=1)
+    df = df[(df["timestamp"] >= t_ini) & (df["timestamp"] < t_fin)]
+    return df[["timestamp", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+
+
+def cargar_desde_m1nt8(
+    simbolo: str,
+    start: str = "2008-01-02",
+    end: str = "2025-07-31",
+    freq: str = "1h",
+    entrada: str | Path = "/kaggle/input",
+    cargar_cross: bool = True,
+) -> tuple[DatosMercado, float]:
+    """Carga 17 años de M1 NT8 (solo DESC) + `ZB` y `HERMANO` del mismo dataset `edgelab-nt8-m1-futuros`."""
+    sym = simbolo.upper().strip()
+    df_main = _leer_parquet_m1nt8(sym, start, end, entrada=entrada)
+    cross_dfs: dict[str, pd.DataFrame] = {}
+    if cargar_cross:
+        for alias, c_sym in (("ZB", "ZB"), ("HERMANO", HERMANO_M1NT8.get(sym, ""))):
+            if not c_sym or c_sym == sym:
+                continue
+            try:
+                cross_dfs[alias] = _leer_parquet_m1nt8(c_sym, start, end, entrada=entrada)
+            except Exception:  # noqa: BLE001
+                continue
+    datos = construir_datos_desde_df(df_main, cross_dfs=cross_dfs, freq=freq, solo_desc=True)
+    return datos, friccion_canonica(sym)

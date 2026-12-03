@@ -12,7 +12,6 @@ CATALOGO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
 OUT_DEFECTO = PKG_DIR / "mini_builder_kaggle_bundle.py"
 
 ARCHIVOS_A_EMBEBER = (
-    "edgelab/__init__.py",
     "edgelab/holdout.py",
     "tools/kaggle_mini_builder/__init__.py",
     "tools/kaggle_mini_builder/contratos.py",
@@ -54,6 +53,7 @@ def empacar(out_path: Path = OUT_DEFECTO) -> Path:
         "        dest = base / rel\n"
         "        dest.parent.mkdir(parents=True, exist_ok=True)\n"
         "        dest.write_text(contenido, encoding='utf-8')\n"
+        "    (base / 'edgelab' / '__init__.py').touch()\n"
         "    (base / 'tools' / '__init__.py').touch()\n"
         "    sys.path.insert(0, str(base))\n"
         "    os.environ.setdefault('MINI_CATALOGO', str(base / 'config/mini_builder/catalogo_bloques.json'))\n"

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Runner extremo-a-extremo del Mini-Builder Kaggle (Fase 1 GPU + 5 Nulos -> Fase 2 CPU Numba).
+"""Runner extremo-a-extremo del Mini-Builder Kaggle (Fase 1 diaria + 20 Nulos por bloque -> Fase 2 CPU Numba).
 
 Uso local (smoke test sobre CSV/Parquet):
   python tools/kaggle_mini_builder/run_kaggle_mini_builder.py --csv ruta.csv --out-dir salida
 
-Uso en Kaggle (vía tools/kaggle_launch.py --gpu --env MINI_INST=MNQ --env MINI_FREQ=1h):
-  python tools/kaggle_mini_builder/run_kaggle_mini_builder.py --inst MNQ --start 2012-02-01 --end 2026-09-29
+Uso en Kaggle (historia larga M1NT8 2008-2025, 17 años):
+  python tools/kaggle_launch.py --slug nicolasbuttaro/mini-builder-m1nt8-nq-v1 \
+    --script tools/kaggle_mini_builder/mini_builder_kaggle_bundle.py \
+    --extra-dataset nicolasbuttaro/edgelab-nt8-m1-futuros \
+    --env MINI_FUENTE=M1NT8:NQ --env MINI_FREQ=1h
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ from tools.kaggle_mini_builder.bloques_base import REGISTRO_CONTEXTOS, REGISTRO_
 from tools.kaggle_mini_builder.contratos import cargar_catalogo  # noqa: E402
 from tools.kaggle_mini_builder.loader_datos import (  # noqa: E402
     cargar_desde_edgelab_data,
+    cargar_desde_m1nt8,
     construir_datos_desde_df,
     friccion_canonica,
     generar_nulos_retornos_barras,
@@ -37,6 +41,15 @@ from tools.kaggle_mini_builder.loader_datos import (  # noqa: E402
 
 CATALOGO_DEFECTO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
 BARRAS_POR_MES_FREQ = {"1h": 440.0, "60min": 440.0, "15min": 1760.0, "5min": 5280.0, "1D": 21.0, "1d": 21.0}
+
+
+def _bloque_dias_salida(salida_id: str, salida_params: dict[str, Any]) -> int:
+    """Garantiza que el bloque del sign-flip nulo sea >= horizonte de la salida (evita sesgo)."""
+    if salida_id == "SAL_SEMANAL_VIERNES":
+        return 5
+    if salida_id == "SAL_HORIZONTE_FIJO_N_BARRAS" and int(salida_params.get("barras", 4)) >= 24:
+        return 5
+    return 1
 
 
 def _reconstruir_senal_desde_firma(datos, firma: str) -> np.ndarray:
@@ -74,39 +87,51 @@ def _reconstruir_senal_desde_firma(datos, firma: str) -> np.ndarray:
 
 def _escribir_markdown(resumen: dict[str, Any], out_md: Path) -> None:
     lineas = [
-        f"# Mini-Builder Kaggle — {resumen['instrumento']} ({resumen['freq']}, solo DESC)",
+        f"# Mini-Builder Kaggle — {resumen['fuente']} ({resumen['freq']}, solo DESC)",
         "",
-        f"- Barras DESC: `{resumen['n_barras']}` | Fricción: `{resumen['friccion']}` | Nulos: `{resumen['n_nulos']}` | Tiempo: `{resumen['duracion_s']:.1f} s`",
-        f"- Combinaciones Fase 1 evaluadas: `{resumen['total_fase1']}` | Sobrevivientes filtro (`lift >= {resumen['lift_min']}x`, `ops/mes >= {resumen['ops_mes_min']}`): `{resumen['n_sobrevivientes']}`",
+        f"- Rango DESC: `{resumen['fecha_ini']} .. {resumen['fecha_fin']}` | Días hábiles DESC: `{resumen['n_dias_desc']}` | Barras: `{resumen['n_barras']}` | Cross-asset: `{resumen['cross_asset']}`",
+        f"- Fricción: `{resumen['friccion']}` pts | Nulos por bloque: `{resumen['n_nulos']}` | Tiempo: `{resumen['duracion_s']:.1f} s`",
+        f"- Combinaciones Fase 1: `{resumen['total_fase1']}` | Sobrevivientes (`t >= {resumen['t_min']}`, `delta_t >= {resumen['delta_t_min']}`, `pctl >= {resumen['pctl_min']:.2f}`, `ops/mes >= {resumen['ops_mes_min']}`): `{resumen['n_sobrevivientes']}`",
         "",
-        "## Top mecanismos (Fase 1 GPU + Fase 2 CPU Numba)",
-        "| Firma | t_real | ops/mes | rho_canasta | t_max_nulo | Lift vs max | Estado | F2 SL/TP PnL (trades) | F2 Trail PnL (trades) |",
+        "## Top mecanismos (Fase 1 t diario sin solapamiento + Fase 2 CPU Numba)",
+        "| Firma | t_diario | t_max_nulo | delta_t | pctl_nulo | ops/mes | Estado | F2 SL/TP PnL (n / t / MaxDD) | F2 Trail PnL (n / t / MaxDD) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
     ]
     for fila in resumen["top_mecanismos"]:
         f2_sl = fila.get("fase2_sltp", {})
         f2_tr = fila.get("fase2_trail", {})
-        s_sl = f"{f2_sl.get('pnl_total', 0.0):+.2f} ({f2_sl.get('n_trades', 0)})" if f2_sl else "—"
-        s_tr = f"{f2_tr.get('pnl_total', 0.0):+.2f} ({f2_tr.get('n_trades', 0)})" if f2_tr else "—"
+        s_sl = (
+            f"{f2_sl.get('pnl_total', 0.0):+.1f} ({f2_sl.get('n_trades', 0)} / t={f2_sl.get('t_trade', 0.0):+.2f} / DD={f2_sl.get('max_dd', 0.0):.0f})"
+            if f2_sl
+            else "—"
+        )
+        s_tr = (
+            f"{f2_tr.get('pnl_total', 0.0):+.1f} ({f2_tr.get('n_trades', 0)} / t={f2_tr.get('t_trade', 0.0):+.2f} / DD={f2_tr.get('max_dd', 0.0):.0f})"
+            if f2_tr
+            else "—"
+        )
         lineas.append(
-            f"| `{fila['firma']}` | {fila['t_real']:+.2f} | {fila['ops_mes']:.1f} | {fila['rho_canasta']:+.2f} | "
-            f"{fila['t_max_nulo']:+.2f} | **{fila['lift_vs_max_nulo']:.2f}x** | `{fila['estado']}` | {s_sl} | {s_tr} |"
+            f"| `{fila['firma']}` | {fila['t_real']:+.2f} | {fila['t_max_nulo']:+.2f} | **{fila['delta_t']:+.2f}** | "
+            f"{fila['pctl_nulo']:.2f} | {fila['ops_mes']:.1f} | `{fila['estado']}` | {s_sl} | {s_tr} |"
         )
     out_md.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--inst", default=os.environ.get("MINI_INST", "MNQ"))
-    ap.add_argument("--start", default=os.environ.get("MINI_START", "2012-02-01"))
-    ap.add_argument("--end", default=os.environ.get("MINI_END", "2026-09-29"))
+    ap.add_argument("--fuente", default=os.environ.get("MINI_FUENTE", ""), help="Ej: M1NT8:NQ (historia larga) o vacío para --inst")
+    ap.add_argument("--inst", default=os.environ.get("MINI_INST", "NQ"))
+    ap.add_argument("--start", default=os.environ.get("MINI_START", "2008-01-02"))
+    ap.add_argument("--end", default=os.environ.get("MINI_END", "2025-07-31"))
     ap.add_argument("--freq", default=os.environ.get("MINI_FREQ", "1h"))
-    ap.add_argument("--csv", type=Path, default=None, help="CSV/Parquet local opcional en vez de edgelab_data")
+    ap.add_argument("--csv", type=Path, default=None, help="CSV/Parquet local opcional")
     ap.add_argument("--friccion", type=float, default=None)
     ap.add_argument("--catalogo", type=Path, default=Path(os.environ.get("MINI_CATALOGO", str(CATALOGO_DEFECTO))))
     ap.add_argument("--activos", default=os.environ.get("MINI_ACTIVOS", ""), help="Lista separada por comas de bloques ON")
-    ap.add_argument("--nulos", type=int, default=int(os.environ.get("MINI_NULOS", "5")))
-    ap.add_argument("--lift-min", type=float, default=2.0)
+    ap.add_argument("--nulos", type=int, default=int(os.environ.get("MINI_NULOS", "20")))
+    ap.add_argument("--t-min", type=float, default=1.5)
+    ap.add_argument("--delta-t-min", type=float, default=0.5)
+    ap.add_argument("--pctl-min", type=float, default=0.90)
     ap.add_argument("--ops-mes-min", type=float, default=2.0)
     ap.add_argument("--rho-max", type=float, default=0.20)
     ap.add_argument("--top-fase2", type=int, default=20)
@@ -116,10 +141,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     t0 = time.time()
+    fuente_etq = args.fuente.strip() or args.inst
     if args.csv is not None:
         df = pd.read_parquet(args.csv) if args.csv.suffix.lower() == ".parquet" else pd.read_csv(args.csv)
         datos = construir_datos_desde_df(df, freq=args.freq, solo_desc=True)
         fric = float(args.friccion) if args.friccion is not None else friccion_canonica(args.inst)
+    elif args.fuente.upper().startswith("M1NT8:"):
+        sym = args.fuente.split(":", 1)[1].strip().upper()
+        datos, fric_auto = cargar_desde_m1nt8(sym, start=args.start, end=args.end, freq=args.freq)
+        fric = float(args.friccion) if args.friccion is not None else fric_auto
     else:
         datos, fric_auto = cargar_desde_edgelab_data(args.inst, args.start, args.end, freq=args.freq)
         fric = float(args.friccion) if args.friccion is not None else fric_auto
@@ -137,7 +167,10 @@ def main(argv: list[str] | None = None) -> int:
         sid = sb["id"]
         for s_params in compositor.expandir_celdas(sb.get("parametros")):
             sal_info = REGISTRO_SALIDAS[sid](datos, s_params, fric)
-            nulos_NT = generar_nulos_retornos_barras(sal_info["retornos_brutos"], datos.timestamps, n_nulos=args.nulos)
+            blq = _bloque_dias_salida(sid, s_params)
+            nulos_NT = generar_nulos_retornos_barras(
+                sal_info["retornos_brutos"], datos.timestamps, n_nulos=args.nulos, bloque_dias=blq
+            )
             res = compositor.ejecutar_fase1(
                 datos,
                 args.catalogo,
@@ -151,10 +184,14 @@ def main(argv: list[str] | None = None) -> int:
             )
             todos_f1.extend(res)
 
-    todos_f1.sort(key=lambda r: (r.lift_vs_max_nulo, r.t_real), reverse=True)
+    todos_f1.sort(key=lambda r: (r.pctl_nulo, r.delta_t, r.t_real), reverse=True)
     sobrevivientes = [
         r for r in todos_f1
-        if r.lift_vs_max_nulo >= args.lift_min and r.ops_mes >= args.ops_mes_min and abs(r.rho_canasta) <= args.rho_max
+        if r.t_real >= args.t_min
+        and r.delta_t >= args.delta_t_min
+        and r.pctl_nulo >= args.pctl_min
+        and r.ops_mes >= args.ops_mes_min
+        and abs(r.rho_canasta) <= args.rho_max
     ]
     a_evaluar_f2 = sobrevivientes[: args.top_fase2] if sobrevivientes else todos_f1[: min(args.top_fase2, len(todos_f1))]
     estado_default = "CANDIDATO_F1" if sobrevivientes else "SOLO_DIAGNOSTICO"
@@ -175,18 +212,35 @@ def main(argv: list[str] | None = None) -> int:
         for i, r in enumerate(a_evaluar_f2):
             d = asdict(r)
             d["estado"] = estado_default
-            d["fase2_sltp"] = {"pnl_total": float(f2_sl["pnl_total"][i]), "n_trades": int(f2_sl["n_trades"][i])}
-            d["fase2_trail"] = {"pnl_total": float(f2_tr["pnl_total"][i]), "n_trades": int(f2_tr["n_trades"][i])}
+            d["fase2_sltp"] = {
+                "pnl_total": float(f2_sl["pnl_total"][i]),
+                "n_trades": int(f2_sl["n_trades"][i]),
+                "t_trade": float(f2_sl["t_trade"][i]),
+                "max_dd": float(f2_sl["max_dd"][i]),
+            }
+            d["fase2_trail"] = {
+                "pnl_total": float(f2_tr["pnl_total"][i]),
+                "n_trades": int(f2_tr["n_trades"][i]),
+                "t_trade": float(f2_tr["t_trade"][i]),
+                "max_dd": float(f2_tr["max_dd"][i]),
+            }
             top_filas.append(d)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    n_dias_desc = int(datos.timestamps.normalize().nunique())
     resumen = {
-        "instrumento": args.inst,
+        "fuente": fuente_etq,
         "freq": args.freq,
+        "fecha_ini": str(datos.timestamps[0].date()),
+        "fecha_fin": str(datos.timestamps[-1].date()),
+        "n_dias_desc": n_dias_desc,
         "n_barras": datos.n,
+        "cross_asset": sorted(datos.cross_asset.keys()),
         "friccion": fric,
         "n_nulos": args.nulos,
-        "lift_min": args.lift_min,
+        "t_min": args.t_min,
+        "delta_t_min": args.delta_t_min,
+        "pctl_min": args.pctl_min,
         "ops_mes_min": args.ops_mes_min,
         "rho_max": args.rho_max,
         "total_fase1": len(todos_f1),
@@ -198,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     out_md = args.out_dir / "MINI_BUILDER_RESULTADOS.md"
     out_json.write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
     _escribir_markdown(resumen, out_md)
-    print(f"escrito {out_json} ({len(todos_f1)} combos F1, {len(sobrevivientes)} sobrevivientes)", flush=True)
+    print(f"escrito {out_json} ({len(todos_f1)} combos F1, {len(sobrevivientes)} sobrevivientes, {n_dias_desc} dias DESC)", flush=True)
     return 0
 
 

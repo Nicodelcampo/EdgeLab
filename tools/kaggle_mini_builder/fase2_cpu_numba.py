@@ -2,8 +2,11 @@
 
 Diseñado para reglas con dependencia de trayectoria (orden intrabarra SL/TP, trailing stop,
 1 posición simultánea) sobre CPU multi-core (4 vCPUs en Kaggle).
+Reporta `pnl_total`, `n_trades`, `t_trade` y `max_dd` (en puntos).
 """
 from __future__ import annotations
+
+import math
 
 import numpy as np
 
@@ -34,15 +37,20 @@ def _kernel_estado_sl_tp(
     max_barras: int,
     friccion: float,
     trail_atr: float = 0.0,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Evalúa `M` columnas en paralelo: entrada al `open[t+1]`, SL conservador primero si ambos tocan."""
     T, M = senales_TM.shape
     pnl_total = np.zeros(M, dtype=np.float64)
     n_trades = np.zeros(M, dtype=np.int64)
+    t_trade = np.zeros(M, dtype=np.float64)
+    max_dd = np.zeros(M, dtype=np.float64)
 
     for m in prange(M):
         t = 0
         acc = 0.0
+        acc_sq = 0.0
+        peak = 0.0
+        mdd = 0.0
         cnt = 0
         while t < T - 2:
             sig = senales_TM[t, m]
@@ -86,12 +94,25 @@ def _kernel_estado_sl_tp(
                 if k == fin:
                     salida = close[k]
                 k += 1
-            acc += lado * (salida - entrada) - friccion
+            r_tr = lado * (salida - entrada) - friccion
+            acc += r_tr
+            acc_sq += r_tr * r_tr
             cnt += 1
+            if acc > peak:
+                peak = acc
+            dd = peak - acc
+            if dd > mdd:
+                mdd = dd
             t = k + 1
         pnl_total[m] = acc
         n_trades[m] = cnt
-    return pnl_total, n_trades
+        max_dd[m] = mdd
+        if cnt > 2:
+            mu = acc / cnt
+            var = (acc_sq - cnt * mu * mu) / (cnt - 1)
+            if var > 1e-12:
+                t_trade[m] = mu / math.sqrt(var / cnt)
+    return pnl_total, n_trades, t_trade, max_dd
 
 
 def simular_estado_cpu(
@@ -108,7 +129,7 @@ def simular_estado_cpu(
     trail_atr: float = 0.0,
 ) -> dict[str, np.ndarray | str]:
     """Ejecuta simulación secuencial estricta SL/TP conservador para `M` candidatas."""
-    pnl_total, n_trades = _kernel_estado_sl_tp(
+    pnl_total, n_trades, t_trade, max_dd = _kernel_estado_sl_tp(
         np.ascontiguousarray(open_, dtype=np.float64),
         np.ascontiguousarray(high, dtype=np.float64),
         np.ascontiguousarray(low, dtype=np.float64),
@@ -125,4 +146,6 @@ def simular_estado_cpu(
         "backend": "numba" if NUMBA_DISPONIBLE else "python",
         "pnl_total": pnl_total,
         "n_trades": n_trades,
+        "t_trade": t_trade,
+        "max_dd": max_dd,
     }
