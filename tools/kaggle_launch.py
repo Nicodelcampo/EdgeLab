@@ -66,7 +66,8 @@ def main():
     script_path=inject_manifest(a.script,manifest,dict(x.split('=',1) for x in a.env))
     cmd=[sys.executable,str(ROOT/"tools/kaggle_kernel.py"),"push","--slug",a.slug,"--title",a.title or a.slug.split("/")[1],"--script",script_path]+(["--gpu"] if a.gpu else [])+(["--internet"] if a.internet else [])
     for d in datasets:cmd+=["--dataset",d]
-    out=subprocess.run(cmd,capture_output=True,text=True,encoding="utf-8",errors="replace").stdout;print(out)
+    res=subprocess.run(cmd,capture_output=True,text=True,encoding="utf-8",errors="replace");out=res.stdout;print(out)
+    if res.stderr.strip():print("STDERR:",res.stderr.strip())
     if '"hasError":false' in out or '"error":""' in out:                                     # registro común de lanzamientos de la cuenta (tope diario de prudencia)
         try:
             sys.path.insert(0,str(ROOT));from edgelab.autopilot import account;account.record(a.slug)

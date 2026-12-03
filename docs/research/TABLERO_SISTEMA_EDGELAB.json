@@ -1,0 +1,342 @@
+{
+  "generado_en": "2026-12-03 01:15:36",
+  "resumen": {
+    "kaggle_modulos": 8,
+    "kaggle_C1": 0,
+    "kaggle_C2": 1,
+    "kaggle_C3": 2,
+    "sqx_aprobadas_v4": 11,
+    "sqx_pendientes_placebo": 4,
+    "k_nucleo": 12,
+    "neff_rho_010": 5.71,
+    "neff_rho_025": 3.2,
+    "semaforo_compuerta_4": "EN_CONSTRUCCION"
+  },
+  "kaggle_modulos": [
+    {
+      "modulo": "CAMPANA-EMA-POC",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 1,
+      "mejor": "M1NT8:NQ/DESC: CAMP_EMA_CRUCE+vwapNY_lejos (t=+2.31, C3)"
+    },
+    {
+      "modulo": "EUROPE-BREAK",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "mejor": "M1NT8:6B/DESC: EUR_BRK_M15_BUF01+vwapNY_hacia (t=+0.93, C4)"
+    },
+    {
+      "modulo": "EXTERNAS-ESTRUCTURALES",
+      "cortes": 8,
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "mejor": "M1NT8:6E/DESC: ES6+vwapNY_contra (t=+1.12, C4)"
+    },
+    {
+      "modulo": "IMP-ESF-PICOS",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "mejor": "M1NT8:6E/DESC: REV_ESF_ALTO_FADE+vwapNY_contra (t=+1.33, C4)"
+    },
+    {
+      "modulo": "ORB-30M-RR1",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "mejor": "M1NT8:CL/DESC: OR30_SL125_RR1+cuerpo_fuerte (t=+0.41, C4)"
+    },
+    {
+      "modulo": "ORB-V2-MC",
+      "cortes": 9,
+      "C1": 0,
+      "C2": 1,
+      "C3": 0,
+      "mejor": "M1NT8:6E/DESC: V2_NOISE_STRUCT+vwapD_lejos_hacia (t=+2.49, C2)"
+    },
+    {
+      "modulo": "ORB-V3-MEC",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 1,
+      "mejor": "M1NT8:CL/DESC: OR30_CONSOL+vwapD_hacia (t=+2.36, C3)"
+    },
+    {
+      "modulo": "REV-EXTREMOS-MC",
+      "cortes": 5,
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "mejor": "M1NT8:YM/DESC: REV_EXT_110+tarde_ny (t=+1.48, C4)"
+    }
+  ],
+  "kaggle_candidatas": [
+    {
+      "fuente": "Kaggle",
+      "modulo": "ORB-V2-MC",
+      "corte": "M1NT8:6E/DESC",
+      "defn": "V2_NOISE_STRUCT",
+      "filtro": "vwapD_lejos_hacia",
+      "n": 94,
+      "ops_mes": 0.5,
+      "frec_tag": "BAJA",
+      "t_observado": 2.49,
+      "t_ajustado_m": 1.5,
+      "fric_r": 0.034,
+      "sobre_nulo_p95": false,
+      "banda": "C2",
+      "peso": 0.6
+    },
+    {
+      "fuente": "Kaggle",
+      "modulo": "ORB-V3-MEC",
+      "corte": "M1NT8:CL/DESC",
+      "defn": "OR30_CONSOL",
+      "filtro": "vwapD_hacia",
+      "n": 76,
+      "ops_mes": 0.4,
+      "frec_tag": "BAJA",
+      "t_observado": 2.36,
+      "t_ajustado_m": 1.25,
+      "fric_r": 0.03,
+      "sobre_nulo_p95": false,
+      "banda": "C3",
+      "peso": 0.25
+    },
+    {
+      "fuente": "Kaggle",
+      "modulo": "CAMPANA-EMA-POC",
+      "corte": "M1NT8:NQ/DESC",
+      "defn": "CAMP_EMA_CRUCE",
+      "filtro": "vwapNY_lejos",
+      "n": 92,
+      "ops_mes": 0.5,
+      "frec_tag": "BAJA",
+      "t_observado": 2.31,
+      "t_ajustado_m": 1.37,
+      "fric_r": 0.041,
+      "sobre_nulo_p95": false,
+      "banda": "C3",
+      "peso": 0.25
+    }
+  ],
+  "sqx_candidatas": [
+    {
+      "fuente": "SQX",
+      "estrategia": "F15__USDJPY__e0300",
+      "familia": "F15",
+      "inst": "USDJPY",
+      "ops": 468,
+      "t": 2.73,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "J01__USDJPY__e0300",
+      "familia": "J01",
+      "inst": "USDJPY",
+      "ops": 468,
+      "t": 2.56,
+      "semillas": 0,
+      "pctl_vs_placebo": null,
+      "estado_gate": "PEND_PLACEBO"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F02__NQ__k0.0",
+      "familia": "F02",
+      "inst": "NQ",
+      "ops": 1936,
+      "t": 2.4,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F19__NQ__k1.5_sentidorev",
+      "familia": "F19",
+      "inst": "NQ",
+      "ops": 666,
+      "t": 2.32,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "J01__USDJPY__e0100",
+      "familia": "J01",
+      "inst": "USDJPY",
+      "ops": 468,
+      "t": 2.19,
+      "semillas": 0,
+      "pctl_vs_placebo": null,
+      "estado_gate": "PEND_PLACEBO"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F02__RTY__k0.0",
+      "familia": "F02",
+      "inst": "RTY",
+      "ops": 1131,
+      "t": 1.76,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "K01__NQ__u0.20_s0.75",
+      "familia": "K01",
+      "inst": "NQ",
+      "ops": 1074,
+      "t": 1.45,
+      "semillas": 0,
+      "pctl_vs_placebo": null,
+      "estado_gate": "PEND_PLACEBO"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F02__NQ__k0.5",
+      "familia": "F02",
+      "inst": "NQ",
+      "ops": 675,
+      "t": 1.4,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.9,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F15__USDJPY__e0700",
+      "familia": "F15",
+      "inst": "USDJPY",
+      "ops": 579,
+      "t": 1.35,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "H04__NQ__L10-21-42-63",
+      "familia": "H04",
+      "inst": "NQ",
+      "ops": 316,
+      "t": 1.28,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.9,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "H04__ES__L10-21-42-63",
+      "familia": "H04",
+      "inst": "ES",
+      "ops": 321,
+      "t": 1.27,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.8,
+      "estado_gate": "BORDE_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F02__RTY__k0.5",
+      "familia": "F02",
+      "inst": "RTY",
+      "ops": 401,
+      "t": 1.24,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F19__YM__k2.0_sentidorev",
+      "familia": "F19",
+      "inst": "YM",
+      "ops": 203,
+      "t": 1.23,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F19__NQ__k2.0_sentidorev",
+      "familia": "F19",
+      "inst": "NQ",
+      "ops": 199,
+      "t": 1.21,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.8,
+      "estado_gate": "BORDE_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F02__ES__k0.5",
+      "familia": "F02",
+      "inst": "ES",
+      "ops": 677,
+      "t": 1.19,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.8,
+      "estado_gate": "BORDE_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "H04__RTY__L10-21-42-63",
+      "familia": "H04",
+      "inst": "RTY",
+      "ops": 139,
+      "t": 1.12,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.9,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F19__ES__k2.0_sentidorev",
+      "familia": "F19",
+      "inst": "ES",
+      "ops": 214,
+      "t": 1.11,
+      "semillas": 10,
+      "pctl_vs_placebo": 0.8,
+      "estado_gate": "BORDE_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "F03__RTY__sentidorev_u0.2",
+      "familia": "F03",
+      "inst": "RTY",
+      "ops": 289,
+      "t": 1.09,
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
+    },
+    {
+      "fuente": "SQX",
+      "estrategia": "J06__ES__u0.75",
+      "familia": "J06",
+      "inst": "ES",
+      "ops": 194,
+      "t": 1.07,
+      "semillas": 0,
+      "pctl_vs_placebo": null,
+      "estado_gate": "PEND_PLACEBO"
+    }
+  ]
+}
