@@ -84,6 +84,7 @@ Definiciones:
 """
 from __future__ import annotations
 
+import os
 from collections import deque
 
 import numpy as np
@@ -94,6 +95,10 @@ from edgelab.research.option_alpha_a5 import FILTROS, _macro_sesion
 
 
 NOMBRE = "EXTERNAS-ESTRUCTURALES"
+ACEPTA_SPREAD_ESTIMADO = (
+    "docs/research/externas_estructurales_a5_20261118/PREREGISTRO_M1NT8_20261201.md — "
+    "CL, NG, SI, HG, ZB y ZN usan spread estimado (K33)"
+)
 EJECUCIONES = [("PRECIOS", "obj", "stop", "fin")]
 DEFINICIONES = ["ES1", "ES2", "ES3", "ES4", "ES5", "ES6", "ES7", "ES8"]
 CONTROL = {
@@ -106,9 +111,47 @@ CONTROL = {
     "ES7": "ES7N",
     "ES8": "ES8N",
 }
+FUENTE_COSTO = {
+    "M1NT8:NQ": "NQ",
+    "M1NT8:ES": "ES",
+    "M1NT8:YM": "YM",
+    "M1NT8:RTY": "RTY",
+    "M1NT8:EMD": "EMD",
+    "M1NT8:GC": "GC",
+    "M1NT8:CL": "CL",
+    "M1NT8:NG": "NG",
+    "M1NT8:SI": "SI",
+    "M1NT8:HG": "HG",
+    "M1NT8:6E": "6E",
+    "M1NT8:6B": "6B",
+    "M1NT8:ZB": "ZB",
+    "M1NT8:ZN": "ZN",
+    "SINT": "NQ",
+}
 
 RTH0, RTH1 = 570, 960
 LEJOS = 1000.0
+_VENTANAS = {
+    "EQ": (570, 960),
+    "GC": (500, 990),
+    "CL": (540, 990),
+    "FX": (180, 990),
+    "BONO": (500, 900),
+}
+
+
+def _perfil_fuente(fuente: str) -> tuple[int, int]:
+    f = str(fuente or "").upper()
+    sym = f.split(":", 1)[-1]
+    if sym in {"GC", "SI", "HG"} or "XAUUSD" in f:
+        return _VENTANAS["GC"]
+    if sym in {"CL", "NG"} or "LIGHTCMDUSD" in f:
+        return _VENTANAS["CL"]
+    if sym in {"6E", "6B", "6J"} or any(k in f for k in ("EURUSD", "USDJPY")):
+        return _VENTANAS["FX"]
+    if sym in {"ZB", "ZN"}:
+        return _VENTANAS["BONO"]
+    return _VENTANAS["EQ"]
 
 
 def _rsi_wilder_step(
@@ -139,6 +182,12 @@ def eventos(ctx: dict) -> pd.DataFrame:
     o, h, l, c = (x.astype(float) for x in (o, h, l, c))
     t_arr = np.asarray(ctx["t"], np.int64)
     mo = minuto_ny(t_arr)
+    ses0, ses1 = _perfil_fuente(str(ctx.get("fuente") or os.environ.get("FUENTE", "") or ""))
+    m_30m = ses0 + 29
+    m_last1h = ses1 - 61
+    win_ini = ses0 + 5
+    win_fin = ses1 - 90
+    h1_end = ses1 - 60
     ext_defs = DEFINICIONES + sorted(set(CONTROL.values()))
 
     # Estado diario estrictamente causal (actualizado únicamente al final de cada sesión RTH)
@@ -176,7 +225,7 @@ def eventos(ctx: dict) -> pd.DataFrame:
     filas: list[dict] = []
 
     def hasta_cierre(k: int) -> int:
-        return int(k) + int(RTH1 - 1 - mo[k])
+        return int(k) + int(ses1 - 1 - mo[k])
 
     def emit(
         defn: str,
@@ -209,7 +258,7 @@ def eventos(ctx: dict) -> pd.DataFrame:
         )
 
     for s in np.unique(ses):
-        m = np.flatnonzero((ses == s) & (mo >= RTH0) & (mo < RTH1))
+        m = np.flatnonzero((ses == s) & (mo >= ses0) & (mo < ses1))
         if not len(m):
             continue
         mm = mo[m]
@@ -242,9 +291,9 @@ def eventos(ctx: dict) -> pd.DataFrame:
             bb_m = float(np.mean(c_lb))
             bb_sd = float(np.std(c_lb))
 
-            # ---------- ES1 / ES1N: Gao et al. (2017) First-30m -> 15:00 NY ----------
-            i1000 = m[mm == 599]
-            i1500 = m[mm == 899]
+            # ---------- ES1 / ES1N: Gao et al. (2017) First-30m -> Última hora ----------
+            i1000 = m[mm == m_30m]
+            i1500 = m[mm == m_last1h]
             if len(i1000) and len(i1500):
                 k1000 = int(i1000[0])
                 k1500 = int(i1500[0])
@@ -278,8 +327,8 @@ def eventos(ctx: dict) -> pd.DataFrame:
                             macro,
                         )
 
-            # ---------- Ventana M1 (09:35..14:30 NY) para ES2, ES3 y ES4 ----------
-            win_m = m[(mm >= 575) & (mm <= 870)]
+            # ---------- Ventana M1 para ES2, ES3 y ES4 ----------
+            win_m = m[(mm >= win_ini) & (mm <= win_fin)]
             if len(win_m):
                 # ES2 / ES2N: Dual Thrust 4-Session Range Breakout
                 dt_k = max(0.45 * rng4, 0.40 * ATR)
@@ -330,9 +379,9 @@ def eventos(ctx: dict) -> pd.DataFrame:
         es6_done = es7_done = es8_done = False
 
         for q in m:
-            if mo[q] >= 900:
+            if mo[q] >= h1_end:
                 break
-            bq = int((mo[q] - RTH0) // 60)
+            bq = int((mo[q] - ses0) // 60)
             if bq != cur_b:
                 cur_b, bo, bh, bl, bc, bcnt = bq, float(o[q]), float(h[q]), float(l[q]), float(c[q]), 1
             else:
@@ -343,8 +392,8 @@ def eventos(ctx: dict) -> pd.DataFrame:
                 bc = float(c[q])
                 bcnt += 1
 
-            # Cierre completo de la barra H1 RTH (ej. 10:29, 11:29, 12:29, 13:29, 14:29 NY)
-            if (mo[q] - RTH0) % 60 == 59 and bcnt >= 30:
+            # Cierre completo de la barra H1 de sesión
+            if (mo[q] - ses0) % 60 == 59 and bcnt >= 30:
                 rng_h1 = max(bh - bl, 1e-9)
                 atr_ref = ATR if (np.isfinite(ATR) and ATR > 0.0) else rng_h1
 

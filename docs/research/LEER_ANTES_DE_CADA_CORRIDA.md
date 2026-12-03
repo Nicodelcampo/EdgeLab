@@ -1,4 +1,4 @@
-# Leer antes de cada corrida — índice obligatorio (v5, 2026-11-28)
+# Leer antes de cada corrida — índice obligatorio (v6, 2026-12-01)
 
 Estado: VIGENTE — pedido de Nico: «un documento que sea obligatorio leer para cada corrida, que sea un índice de todos los otros
 documentos que se deberían leer». La v3 responde a su segundo pedido: «asegurate que la cadena estándar no te permita cometerlos […] no
@@ -188,3 +188,9 @@ Detalle de cada uno: `ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md` (K58–K64).
 - compuerta de calibración del circuito de datos;
 - auditoría cruzada entre agentes con revisión de admisibilidad;
 - localizar un mecanismo por dónde no se transfiere.
+
+## 9. Calibración histórica de confianza por canastas (v6, 2026-12-01 — K67)
+Referencia viva: `config/metasimu/calibracion_confianza_v3.json` y `python tools/calibrar_confianza_v3.py resumen` (`edgelab/metasimu/confianza_v3.py`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`).
+- **Al diseñar / pre-registrar:** si la estrategia se evalúa como pieza de canasta (no aislada), declarar su arquetipo, timeframe, `M_efectivo` y banda esperada (`C1..C4`). Recordar que sobre-diluir con `> 20` estrategias débiles correlacionadas empeora el Sharpe neto OOS y la retención a `2x`.
+- **Al lanzar (`tools/tablas.py`):** muestra automáticamente la política V3 vigente (`Solo_C1` / `C1+C2` escalonada, `N_eff` objetivo y pesos).
+- **Al interpretar (`analizar_tabla.py`):** toda exploración adjunta la tabla **Calibración histórica de confianza (V3)** (`evaluar_candidata`: banda `C1..C4`, `t` ajustado por `M_pruebas`, peso sugerido `1,0 / 0,6 / 0,25 / 0,0` y comparabilidad Presente ↔ Pasado por `(banda, TF, arquetipo, N_eff, fric_R)`).

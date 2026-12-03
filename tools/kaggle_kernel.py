@@ -37,7 +37,7 @@ def main():
     ap.add_argument("--internet",action="store_true");ap.add_argument("--dataset",action="append",default=[]);ap.add_argument("--file");ap.add_argument("--out");a=ap.parse_args()
     owner,slug=a.slug.split("/");API=api_de(owner)
     if a.cmd=="push":
-        validate_push(a.slug,a.dataset);text=open(a.script).read()
+        validate_push(a.slug,a.dataset);text=open(a.script,encoding="utf-8").read()
         print(json.dumps({"payload_sha256":hashlib.sha256(text.encode()).hexdigest()}))      # identidad de lo que se sube
         body=json.dumps({"slug":a.slug,"newTitle":a.title or slug,"text":text,"language":"python","kernelType":"script","isPrivate":True,"enableGpu":a.gpu,"enableInternet":a.internet,
                          "datasetDataSources":a.dataset,"competitionDataSources":[],"kernelDataSources":[],"modelDataSources":[],"categoryIds":[]})

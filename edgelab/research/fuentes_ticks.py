@@ -202,8 +202,8 @@ def bloques_m1dk(simbolo, desde, hasta, entrada="/kaggle/input"):
 # desde 2008-01; MergeNonBackAdjusted (precios reales), índice `datetime` = APERTURA de la vela en UTC (manifest.json). El archivo llega
 # hasta la fecha del export, holdout incluido: este lector corta SIEMPRE en la frontera única (nunca entrega nada desde su apertura).
 M1NT8_DATASET = "nicolasbuttaro/edgelab-nt8-m1-futuros"
-M1NT8_INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "EMD", "RTY")             # EMD y RTY: subidos por Nico el 2026-11-17 (m1_largo, índices)
-TICK_M1NT8_EXTRA = {"EMD": 0.1}                                            # fuera del catálogo de ticks del release (RESOLVER.json)
+M1NT8_INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "EMD", "RTY", "CL", "NG", "SI", "HG", "6E", "6B", "ZB", "ZN")
+TICK_M1NT8_EXTRA = {"EMD": 0.1, "CL": 0.01, "NG": 0.001, "SI": 0.005, "HG": 0.0005, "ZB": 0.03125, "ZN": 0.015625}
 
 
 def _velas_a_ticks(t0, o, h, l, c, v, td, desde, hasta, tk):

@@ -24,3 +24,17 @@ def test_causalidad_y_columnas_externas_estructurales():
         ctrl = mod.CONTROL[d]
         assert ctrl in T.columns
     assert (T["rg"] > 0).all()
+
+
+def test_perfiles_multiclase_y_fuente_costo():
+    assert mod._perfil_fuente("M1NT8:CL") == (540, 990)
+    assert mod._perfil_fuente("M1NT8:NG") == (540, 990)
+    assert mod._perfil_fuente("M1NT8:SI") == (500, 990)
+    assert mod._perfil_fuente("M1NT8:HG") == (500, 990)
+    assert mod._perfil_fuente("M1NT8:6E") == (180, 990)
+    assert mod._perfil_fuente("M1NT8:6B") == (180, 990)
+    assert mod._perfil_fuente("M1NT8:ZB") == (500, 900)
+    assert mod._perfil_fuente("M1NT8:ZN") == (500, 900)
+    assert mod._perfil_fuente("SINT") == (570, 960)
+    for sym in ("CL", "NG", "SI", "HG", "6E", "6B", "ZB", "ZN"):
+        assert f"M1NT8:{sym}" in mod.FUENTE_COSTO

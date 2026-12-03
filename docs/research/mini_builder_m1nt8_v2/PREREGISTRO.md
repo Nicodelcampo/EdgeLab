@@ -1,0 +1,20 @@
+# Pre-registro — Mini-Builder M1NT8 NQ v2 (Placebo con Tendencia, ATR, FDR y Fase 2 en R)
+
+Estado: preregistrado
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v6 — aplican K1–K56 (causalidad K48, potencia K49, K32 pre-registro antes de P&L, K51 conteo global previo, custodia A5 estricta solo `DESC` < 2025-08-01).
+North Star (`docs/NORTH_STAR.md`): sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+Protocolo: `EF2` / A5 estricto (`solo DESC` entre `2008-01-02 .. 2025-07-31`, `3,134` días hábiles, `59,249` barras H1 en `M1NT8:NQ` con cross-asset `ZB` + `ES`, sin tocar `REP` ni `HOLDOUT >= 2025-08-01`).
+
+Antecedentes: «mini builder bloques ruptura momentum» — `tools/antecedentes.py` (familias parecidas `HFT_RUPTURA_OTROS`, `HFT_RUPTURA`, `REBOTE_NIVEL_SESION`; `NO_REPETIR`: `F-HFT-RUPTURA-RASGOS-SIN-EFECTO`, `F-REELS-20261108`), `tools/existente.py` (`grilla_generica.py`, `edgelab/research/rango_ruptura.py:114`, `edgelab/research/eod_momentum.py:49`, `tools/kaggle_mini_builder/`), fricción canónica `edgelab/costos.py` (`0.9` pts NQ), y la corrida exploratoria `docs/research/mini_builder_m1nt8_nq_v1/MINI_BUILDER_RESULTADOS.md` (descartada como selección por nulo `sign-flip` sin tendencia y Fase 2 en puntos).
+
+Cambio respecto a falla previa:
+1. Respecto a `F-HFT-RUPTURA-RASGOS-SIN-EFECTO`, `F-REELS-20261108` (`[NO_REPETIR]`) y la corrida exploratoria `mini-builder-m1nt8-nq-v1`: el tamiz no usa `sign-flip` de media cero sino **desplazamiento circular por días manteniendo hora del día y bloques contiguos (`circular_con_tendencia`)**, preservando el drift secular 2008–2025 de NQ, la frecuencia, el lado monodireccional y la estacionalidad intradía de cada regla.
+2. En Fase 1 se normalizan los retornos por `ATR(20)` y se evalúa agregación diaria sin solapamiento por flanco de entrada más control de multiplicidad **FDR Benjamini-Hochberg (`q_fdr <= 0.10`)** sobre las `6,930` combinaciones de bloques causales del catálogo (`catalogo_bloques.json`).
+3. En Fase 2 (CPU Numba) todo el desempeño se mide exclusivamente en unidades de riesgo inicial **`R`** (`1R = sl_atr * atr` o `trail_atr * atr`) con piso mínimo de `30` operaciones (`--min-trades-f2 30`).
+
+Potencia previa: Universo de `3,134` días hábiles `DESC` (~12.5 años efectivos, `6,930` celdas = `11` contextos expandidos × `12` gatillos monodireccionales expandidos × `6` salidas matriciales en `1h`), con umbral mínimo de frecuencia `ops/mes >= 2.0` (~300 operaciones totales) y `n >= 30` trades reales en Fase 2 en `R`.
+
+Diagnóstico de mecanismo: El compositor modular (`compositor.py` + `fase1_gpu_matricial.py` + `fase2_cpu_numba.py`) evalúa qué combinaciones `contexto|gatillo|salida` superan tanto el exceso sobre el máximo y la media de `20` placebos circulares con tendencia (`delta_t >= 0.5`, `pctl_nulo >= 0.90`, `q_fdr <= 0.10`) como la simulación secuencial intrabarra SL/TP/Trailing conservadora en `R` (`t_trade >= 1.5`, `n >= 30`), reportando `ops/mes` por episodios (flanco de entrada) y ortogonalidad `rho_canasta`.
+
+- **Justificación económica:** Separar contextos macro/microestructura (régimen de calma, eficiencia de flujo/volumen, ventanas institucionales NY/globex, pendiente de bonos `ZB`, divergencia con `ES`), gatillos estrictamente monodireccionales (`_LONG` / `_SHORT`) y horizontes de salida evita la mezcla direccional y permite identificar si algún mecanismo estructural sobrevive tras descontar completamente el drift alcista de largo plazo de NQ, los costos canónicos y la selección múltiple por FDR.
+- **Cómo podría refutarse:** (a) Si ninguna de las `6,930` combinaciones supera simultáneamente `delta_t >= 0.5`, `pctl_nulo >= 0.90`, `q_fdr <= 0.10` frente al placebo circular con tendencia en `DESC`; (b) si las candidatas de Fase 1 caen por debajo de `t_trade >= 1.5`, `pnl_R > 0` o `n >= 30` al simularse secuencialmente en unidades `R` en Fase 2; (c) si al repetir el mismo protocolo sobre el resto de futuros (`ES, GC, CL, 6E`) y leer una sola vez `REP` no replican los mismos signos de mecanismo.

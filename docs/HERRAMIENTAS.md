@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-863 scripts.
+880 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -169,6 +169,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/build_zone_def_batch.py` | Tanda ✓/✗ para validar definiciones de zona de IPC (target-free, a ciegas). Diseño: DISENO_IPC_ABANICO_DE_MECANISMOS_20260927.md §5. |
 | `tools/c2vz_globex_20261130.py` | C2VZ_GLOBEX (EF3, sólo meses REP de A5): la señal C2_VZ llevada dentro de la sesión CME, de la apertura de Globex a la apertura regular. |
 | `tools/c2vz_intradia_20261130.py` | C2VZ_INTRADIA (EF2, sólo meses DESC de A5): ¿la ventaja de C2_VZ se cobra en la sesión regular o de noche? y versión intradía. |
+| `tools/calibrar_confianza_v3.py` | CLI del Calibrador Histórico de Canastas por Nivel de Confianza (V3). |
 | `tools/calibrate_hftzones_universal_profiles.py` | Perfiles escalados de HFTZones (motor NQ congelado) para todos los activos. **Target-free**: solo ticks. |
 | `tools/camp001_dryrun.py` | Dry run de CAMP-001 — SIN acceso a retornos ni P&L. |
 | `tools/camp001_integrity.py` | CAMP-001 A3 — INTEGRIDAD ANTES DE ABRIR. |
@@ -293,6 +294,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/emasep_stage2.py` | EMA-SEP análisis (manifiesto docs/research/EMASEP_CONTRA_MANIFIESTO_20261007.md + enmienda de agotamiento). |
 | `tools/embudo_correr.py` | Corre el embudo automático sobre una o más campañas hasta que terminan o quedan esperando datos del holdout (mismo código que |
 | `tools/embudo_simulacion_potencia.py` | Simulación con verdad conocida: ¿cuántos edges reales confirma cada diseño de decisión y cuántos falsos deja pasar? |
+| `tools/embudo_sistema.py` | Tablero ejecutable del Sistema de 4 Compuertas (EdgeLab 2026-12-03). |
 | `tools/emisor_senales_nt8.py` | Emisor de Señales y Validador de Paridad para NinjaTrader 8 (`EdgeLabSpiralBasketExecutor.cs`, 2026-10-29). |
 | `tools/equity_pistas.py` | Curvas de equity IS + OOS de las celdas congeladas (pistas/candidatas) de campañas del embudo (2026-11-01, pedido de Nico: «de las |
 | `tools/equivalence_check.py` | Mide qué tan buen sustituto es una serie de ticks de otra fuente (p. ej. spot XAU/USD de Dukascopy) para la EMA 200/500/2000 de barras de 25 ticks de MGC. |
@@ -503,6 +505,21 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_hippocampus_ingest.py` | Verified aggregate evidence -> existing durable Hipocampo. Never a trial/edge. |
 | `tools/kaggle_kernel.py` | Lanza y consulta kernels PRIVADOS de Kaggle (con GPU opcional) por la API de www.kaggle.com, usando la credencial que el entorno inyecta |
 | `tools/kaggle_launch.py` | Lanza un kernel de Kaggle SOLO si todos los datos que necesita existen hoy en Kaggle. Antes de gastar tiempo de kernel: |
+| `tools/kaggle_mini_builder/__init__.py` | Mini-Builder vectorizado para Kaggle (Fase 1 GPU matricial + Fase 2 CPU Numba + bloques modulares). |
+| `tools/kaggle_mini_builder/bloques_base.py` | Base modular para bloques del Mini-Builder Kaggle (registros tipo SQX + utilidades causales). |
+| `tools/kaggle_mini_builder/bloques_contexto.py` | Implementación modular de los 11 bloques de CONTEXTO de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/bloques_gatillo.py` | Implementación modular de los 12 bloques de GATILLO de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/bloques_salida.py` | Implementación modular de los 6 bloques de SALIDA de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/compositor.py` | Compositor modular del Mini-Builder Kaggle: activa/desactiva bloques estilo SQX y corre Fase 1. |
+| `tools/kaggle_mini_builder/contratos.py` | Contratos y validadores del catálogo de bloques del Mini-Builder Kaggle. |
+| `tools/kaggle_mini_builder/empacar_kaggle.py` | Empaqueta el Mini-Builder en un script autocontenido de 1 archivo listo para `tools/kaggle_launch.py --gpu`. |
+| `tools/kaggle_mini_builder/fase1_gpu_matricial.py` | Fase 1 (GPU matricial con fallback NumPy): barrido masivo REAL + N nulos + ortogonalidad. |
+| `tools/kaggle_mini_builder/fase2_cpu_numba.py` | Fase 2 (CPU Numba con fallback Python): simulación secuencial estricta para sobrevivientes de Fase 1. |
+| `tools/kaggle_mini_builder/loader_datos.py` | Cargador de datos DESC-only + generador de nulos por sesión para el Mini-Builder Kaggle. |
+| `tools/kaggle_mini_builder/mini_builder_kaggle_bundle.py` | Bundle autocontenido del Mini-Builder Kaggle (Fase 1 GPU + 5 Nulos -> Fase 2 CPU Numba). |
+| `tools/kaggle_mini_builder/orquestar_builder.py` | Orquestador CLI del Mini-Builder Kaggle (validación de catálogo y dimensionamiento). |
+| `tools/kaggle_mini_builder/run_kaggle_mini_builder.py` | Runner extremo-a-extremo del Mini-Builder Kaggle (Fase 1 diaria + 20 Nulos por bloque -> Fase 2 CPU Numba). |
+| `tools/kaggle_orquestador.py` | Orquestador automático zero-token para las 3 cuentas de Kaggle (EdgeLab 2026-12-03). |
 | `tools/kaggle_publish_release.py` | Publica la release como dataset PRIVADO de Kaggle y verifica lo publicado. |
 | `tools/kaggle_space_index.py` | Genera KAGGLE_SPACE_INDEX.md/json: el mapa del espacio de Kaggle (datasets por estado y kernels por familia). |
 | `tools/kaggle_space_label.py` | Señaliza el espacio de datasets de Kaggle según config/kaggle_space_map_*.json. |

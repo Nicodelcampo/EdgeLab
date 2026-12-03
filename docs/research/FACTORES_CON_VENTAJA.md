@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (60)
+## PISTA_VIVA (61)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, ES, YM, GC (H4)
   - Siguiente: Gaussian H4 en índices/oro sigue viva sin potencia: forward o más N (RTY/EMD reservados)
   - Evidencia: `docs/research/externas_escala_a5_20261130/RESULTADO.md`
+- **En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0, C2=0.6, C3=0.25, C4=0.0) superan al control C4 y al nulo de exposición** (`F-METASIMU-CONFIANZA-V3`, 2026-12-01, sesion)
+  - Efecto: 16 orígenes anuales 2010–2025 (DESC+REP A5, 10% vol causal): Solo_C1 Sh OOS +0.929 (Timing +0.792, P(OOS>0) 0.733); N_eff=3 Sh OOS +1.135 (Timing +1.021, Sh 2x +1.024, P(OOS>0) 0.812, MDD -20.41%); Control_C4 +0.047; NULO_SIM_P2 -0.414
+  - Dónde: Carteras multi-estrategia C1..C4 en DESC+REP A5
+  - Siguiente: Aplicar banda Solo_C1 / escalado C1..C3 con N_eff objetivo en [3, 8] en forward; no promover C4
+  - Evidencia: `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.json`
 - **El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo mecanismo: FXF3 (TLT/IEF), el TOM del motor V2 sobre SHY/IEI y el patrón diario de SHY** (`F-FIN-DE-MES-TESOROS-TRES-SENALES`, 2026-11-30, sesion)
   - Efecto: FXF3 DR Sh 0,39 (t 1,55, elegida entre 4); el motor elige TOM_L en SHY e IEI con t 3,84 y 3,56 en desarrollo; SHY gana 2,76 pb en los dos últimos días hábiles del mes contra 0,53 pb el resto (t 3,9, Yahoo ajustado, sin verificar con otra fuente). FXF3 tenía nivel PISTA sin muestra limpia: severidad excesiva para un mecanismo documentado con tres señales coherentes.
   - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
@@ -310,10 +315,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (54)
+## PALANCA_DE_DISENO (55)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
+  - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
+  - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m
+  - Siguiente: No operar ORB-V3-MEC solo (sin candidatos C1/C2); usar CONSOL + VWAP alineado + día previo estrecho/inside como capa estructural de entrada combinada con un demorador de desequilibrio intradía real (Noise Area / VIX9D-VIX / VIX1D) en futuras corridas ORB
+  - Evidencia: `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.json`
 - **El cuello de botella es N independiente, no ideas: forward automático de todo lo PROBABLE/POSIBLE, foto mensual del motor, transferencia de mecanismos confirmados a clases no miradas y datos nuevos antes que reglas nuevas** (`F-PALANCA-N-INDEPENDIENTE-FABRICA-CONTINUA`, 2026-11-30, sesion)
   - Efecto: Fallas del motor: K66 nativo, selección que premia carry (SHY en 17/17 orígenes), concentración (70 % del riesgo en un activo), apalancamiento irreal en ETF, nulo de timing para reglas lentas sin verificar en SHY, sin forward automático. Simuladores: K28 cerrado; faltan swaps de CFD en FTMO; creencias escritas a mano en vez del posterior del libro.
   - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia

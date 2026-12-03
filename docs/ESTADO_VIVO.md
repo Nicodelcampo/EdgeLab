@@ -7,8 +7,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
-- Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v5 (2026-11-28)
-- Contador global: `825` campanas / `538,658,283` pruebas registradas
+- Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
+- Contador global: `835` campanas / `538,665,652` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,13 +21,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 60 | Palancas (`PALANCA_DE_DISENO`): 54
+- Pistas vivas (`PISTA_VIVA`): 61 | Palancas (`PALANCA_DE_DISENO`): 55
+  - `F-METASIMU-CONFIANZA-V3` (2026-12-01): En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0,…
   - `F-EXTERNAS-ESCALA-GAUSSIAN-H4` (2026-12-01): EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en D…
   - `F-TESOROS-FIN-DE-MES-PREMUESTRA` (2026-11-30): La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la regla FXF3…
   - `F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE` (2026-11-30): Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora en exceso de…
   - `F-FIN-DE-MES-TESOROS-TRES-SENALES` (2026-11-30): El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo me…
   - `F-C2VZ-GLOBEX-SESION-CME` (2026-11-30): La señal C2_VZ llevada dentro de la sesión CME (compra 18:00 ET, salida 09:30 ET, stop 0,5…
-  - `F-METASIMU-V2-MOTOR-TIMING` (2026-11-29): Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
 ## 4. Bloqueado / NO_REPETIR (78 vigentes en FACTORES.jsonl)
