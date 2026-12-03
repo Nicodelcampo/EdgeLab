@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-02
+Fecha: 2026-12-03
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
-- Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v5 (2026-11-28)
-- Contador global: `825` campanas / `538,658,283` pruebas registradas
+- Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
+- Contador global: `837` campanas / `538,665,668` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,16 +21,17 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 60 | Palancas (`PALANCA_DE_DISENO`): 54
+- Pistas vivas (`PISTA_VIVA`): 61 | Palancas (`PALANCA_DE_DISENO`): 55
+  - `F-NYO-RUPTURA-INFORMA-NO-PAGA` (2026-12-03): Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra compr…
   - `F-EXTERNAS-ESCALA-GAUSSIAN-H4` (2026-12-01): EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en D…
   - `F-TESOROS-FIN-DE-MES-PREMUESTRA` (2026-11-30): La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la regla FXF3…
   - `F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE` (2026-11-30): Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora en exceso de…
   - `F-FIN-DE-MES-TESOROS-TRES-SENALES` (2026-11-30): El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo me…
   - `F-C2VZ-GLOBEX-SESION-CME` (2026-11-30): La señal C2_VZ llevada dentro de la sesión CME (compra 18:00 ET, salida 09:30 ET, stop 0,5…
-  - `F-METASIMU-V2-MOTOR-TIMING` (2026-11-29): Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (78 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (79 vigentes en FACTORES.jsonl)
+- `F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO` (2026-12-03): Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en…
 - `F-ORO-INTRADIA-NO-PAGA-COSTO` (2026-12-01): Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX,…
 - `F-GAUSSIAN-H4-NO-PAGA-FUERA-DE-INDICES` (2026-12-01): Gaussian Trend H4 (V136/V137, salida genérica 3R/1R/tope) como estrategia NET…
 - `F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES` (2026-11-30): C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SL…
@@ -64,8 +65,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-SELECTIVIDAD-INVERSA` (2026-11-19): Pureza del día de tendencia (1 − retroceso máximo / rango, percentil causal d…
 - `F-PICOS-DEFENDIDOS-ES-REFUTADA` (2026-11-19): PICOS-DEFENDIDOS en ES con la grilla de 207.360 celdas (8 meses de DESC)
 - `F-FRANKLIN-FILTRO-ATR-NO-SIRVE-POR-MES` (2026-11-19): Franklin sólo en días de ATR alto (mejora de MEJORA-SF) medido por mes en el…
-- `F-EXTERNAS28-DUAL-THRUST` (2026-11-19): Catálogo externo de 28 estrategias (114 variantes) en M1 de futuros con A5
-- Ver lista completa `NO_REPETIR` (78) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (79) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

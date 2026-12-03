@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (60)
+## PISTA_VIVA (61)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra comprar a la misma hora sin ruptura** (`F-NYO-RUPTURA-INFORMA-NO-PAGA`, 2026-12-03, sesion)
+  - Efecto: DESC 2006–2026: contraste +0,104 R en ES (t 1,74) y +0,133 R en YM (t 2,25), pasan BH en activos no minados; NQ +0,169 (referencia). Neto por operación ≈ 0: ES −0,019, YM +0,055 (t 1,02); la fricción se come el bruto (+0,13–0,16)
+  - Dónde: ES, YM, NQ; barras H1; stop 1,5×ATR20, objetivo 3×ATR20, 24 barras
+  - Siguiente: No abrir la réplica sola (potencia ≈ 0,1). Usar la ruptura como filtro de una regla de apertura con más bruto, o canasta NQ+ES+YM, en una hipótesis nueva pre-registrada
+  - Evidencia: `docs/research/nyo_ruptura_20261203/RESULTADO.md`, `docs/research/nyo_ruptura_20261203/RESULTADO.json`
 - **EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en DESC; REP sin potencia** (`F-EXTERNAS-ESCALA-GAUSSIAN-H4`, 2026-12-01, sesion)
   - Efecto: Fase 0: 67/198 pasan fricción; 47 calibran; DESC BH: 2 nominadas (V137 bruto +0,118 R p 0,0008, neto +0,032; 85 % años +; meseta V132–V139). REP SIN_POTENCIA_PREVIA (0,06–0,07)
   - Dónde: NQ, ES, YM, GC (H4)
@@ -310,10 +315,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (54)
+## PALANCA_DE_DISENO (55)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
+  - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
+  - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m
+  - Siguiente: No operar ORB-V3-MEC solo (sin candidatos C1/C2); usar CONSOL + VWAP alineado + día previo estrecho/inside como capa estructural de entrada combinada con un demorador de desequilibrio intradía real (Noise Area / VIX9D-VIX / VIX1D) en futuras corridas ORB
+  - Evidencia: `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.json`
 - **El cuello de botella es N independiente, no ideas: forward automático de todo lo PROBABLE/POSIBLE, foto mensual del motor, transferencia de mecanismos confirmados a clases no miradas y datos nuevos antes que reglas nuevas** (`F-PALANCA-N-INDEPENDIENTE-FABRICA-CONTINUA`, 2026-11-30, sesion)
   - Efecto: Fallas del motor: K66 nativo, selección que premia carry (SHY en 17/17 orígenes), concentración (70 % del riesgo en un activo), apalancamiento irreal en ETF, nulo de timing para reglas lentas sin verificar en SHY, sin forward automático. Simuladores: K28 cerrado; faltan swaps de CFD en FTMO; creencias escritas a mano en vez del posterior del libro.
   - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia
@@ -640,7 +650,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (40)
+## EN_SEGUIMIENTO (41)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -659,6 +669,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, ES, YM, RTY (fábrica SQX)
   - Siguiente: Medir la fábrica en futuros (no CFD) para las reglas nocturnas; confirmación por la canasta (REP/HOLDOUT A5) y forward
   - Evidencia: `docs/research/f02_f19_sin_forward_20261201/RESULTADO.md`
+- **En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0, C2=0.6, C3=0.25, C4=0.0) superan al control C4 y al nulo de exposición** (`F-METASIMU-CONFIANZA-V3`, 2026-12-01, sesion)
+  - Efecto: 16 orígenes anuales 2010–2025 (DESC+REP A5, 10% vol causal): Solo_C1 Sh OOS +0.929 (Timing +0.792, P(OOS>0) 0.733); N_eff=3 Sh OOS +1.135 (Timing +1.021, Sh 2x +1.024, P(OOS>0) 0.812, MDD -20.41%); Control_C4 +0.047; NULO_SIM_P2 -0.414
+  - Dónde: Carteras multi-estrategia C1..C4 en DESC+REP A5
+  - Siguiente: Forward sin subir la confianza (2026-12-03): congelada en la foto mensual (tools/forward_mensual.py, METASIMU_V3_C1_NEFF3), sin tamaño. Es la mejor de 12 configuraciones sobre 16 años (P(OOS>0) 0,81, p10 Sharpe −0,25) y usa meses REP: no es confirmación
+  - Evidencia: `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.json`
 - **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
   - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
   - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
@@ -845,10 +860,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (78)
+## NO_REPETIR (79)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
+  - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
+  - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
+  - Siguiente: No repetir la grilla de 6.930 en otros activos. Si se sigue: pocas hipótesis con mecanismo declarado; la ruptura de ny_open se puede probar como una sola hipótesis en ES/YM DESC (no minados)
+  - Evidencia: `docs/research/mini_builder_m1nt8_nq_v2/MINI_BUILDER_RESULTADOS.md`, `docs/research/mini_builder_m1nt8_v2/PREREGISTRO.md`
 - **Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX, momentum, almuerzo, dato 08:30, hora grande, compresión GVZ/realizada, Asia, Londres→NY, viernes, post-COMEX (19 reglas que pasan fricción, stop 0,75·ATR20, salida por hora)** (`F-ORO-INTRADIA-NO-PAGA-COSTO`, 2026-12-01, sesion)
   - Efecto: DESC A5 2008–2025 (Kaggle M1NT8): 0/19 nominadas; brutos −0,04…+0,02 R con MDE 0,014–0,07 en las frecuentes; fricción ≈ 0,04 R → neto −0,02…−0,08. La venta hacia los fixings supera a su control (PM +0,018 p 0,043; AM +0,013 p 0,025) pero no pasa BH ni calibra: sesgo de horario, no operable
   - Dónde: GC M1 de NT8 2008–2025

@@ -363,7 +363,9 @@ def enriquecimiento_vs_nulos(
         delta_oos = (sh_real - max_sh_n) if (np.isfinite(sh_real) and np.isfinite(max_sh_n)) else sh_real
 
         pasa_freq = dr["clusters"] >= min_clusters_real and lift_max >= umbral_lift
-        pasa_oos = (not np.isfinite(sh_real)) or (not np.isfinite(max_sh_n)) or (delta_oos > 0.0)
+        # Sin Sharpe OOS real se decide sólo por frecuencia. Con Sharpe real y sin Sharpe de nulos, delta_oos = sh_real y se exige > 0
+        # (hasta el 2026-12-03 PROMOVÍA mecanismos con Sharpe OOS < 0, p. ej. STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME).
+        pasa_oos = (not np.isfinite(sh_real)) or (delta_oos > 0.0)
         if pasa_freq and pasa_oos:
             veredicto = "PROMOVER"
         elif dr["clusters"] >= min_clusters_real and lift_med >= umbral_lift:

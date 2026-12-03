@@ -84,6 +84,7 @@ Recordatorios:
 > - **30-nov, los 7 pasos ejecutados** (`revision_motor_20261130/REVISION.md` §6): forward mensual (`docs/forward/`), Tesoros fin de mes a forward,
 >   K66 medido (Macro RP 0,29), motor V3-T con topes (0,66), swaps CFD se comen a Carril 2 (operarlo en futuros/ETF), Carril 2 no transfiere
 >   fuera de acciones, A20 cubre a Carril 2 (corr −0,38).
+- **1-dic, calibrador V3 por niveles de confianza (`C1..C4`):** `python tools/calibrar_confianza_v3.py resumen` (`config/metasimu/calibracion_confianza_v3.json`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`). Al crear, lanzar (`tools/tablas.py`) e interpretar (`analizar_tabla.py`), ubicar cada candidata por banda causal (`C1` `1,0x`, `C2` `0,6x`, `C3` `0,25x` solo si `|corr|<=0,25`, `C4` descarte) ajustada por `M_pruebas` y `N_eff` (óptimo medido en `N_eff ≈ 3–6`, ~5–9 estrategias; `N_eff >= 15` diluye).
 
 ### Estado al 2026-11-20
 

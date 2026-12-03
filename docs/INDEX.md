@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1761 |
+| `docs/research` | 1789 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
@@ -41,11 +41,11 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| PLAN | 15 | `PLAN_SISTEMA_EDGELAB_BUILDER_CONFIANZA_20261202.md` | 2026-12-02 | VIGENTE (arquitectura operativa + roadmap Go/No-Go) |
 | HANDOFF | 24 | `HANDOFF_ANTIGRAVITY_20261202.md` | 2026-12-02 | VIGENTE. Claude deja la sesión por falta de créditos; sigue el agente local de A |
 | DISENO | 4 | `DISENO_MOTOR_Y_GENERADOR_UNIFICADO_20261201.md` | 2026-12-01 | PROPUESTA DE ARQUITECTURA Y OPERACIÓN (auditoría Antigravity, basada en leyes em |
 | AUDITORIA | 19 | `AUDITORIA_ANTIGRAVITY_SESION_20261201.md` | 2026-12-01 | VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE |
 | DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
-| PLAN | 14 | `PLAN_ESPIRAL_20261127.md` | 2026-11-27 | PLAN — propuesta para que Nico elija. No se corrió nada nuevo; cada punto necesi |
 | ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
 | REVISION | 10 | `REVISION_DESCARTADAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas. No abre holdout ni  |
 | REPORTE | 6 | `REPORTE_PARA_ANTIGRAVITY_20261119.md` | 2026-11-19 | VIGENTE — pedido de auditoría; se supera cuando Antigravity deje su respuesta (a |

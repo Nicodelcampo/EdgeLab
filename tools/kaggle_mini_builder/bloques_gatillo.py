@@ -1,0 +1,148 @@
+"""Implementación modular de los 12 bloques de GATILLO de `catalogo_bloques.json`.
+
+Cada función devuelve un vector `np.ndarray[int8]` estrictamente MONODIRECCIONAL:
+  - Bloques `*_LONG`: valores en `{0, +1}`
+  - Bloques `*_SHORT`: valores en `{0, -1}`
+Evaluado en `t` usando solo barras `<= t` (ejecución en `open[t+1]`).
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from .bloques_base import (
+    DatosMercado,
+    dias_habiles_restantes_mes,
+    registrar_gatillo,
+    rolling_max_prev,
+    rolling_min_prev,
+    rolling_std,
+    zscore_causal,
+)
+
+
+def _tsmom_promedio(close: np.ndarray, horizontes_str: str) -> np.ndarray:
+    hs = [int(x) for x in str(horizontes_str).split("-") if x.strip()]
+    s = pd.Series(close, dtype=np.float64)
+    comps = []
+    for h in hs:
+        prev = s.shift(h)
+        ret = ((s - prev) / prev.replace(0.0, np.nan)).to_numpy(dtype=np.float64)
+        comps.append(ret)
+    if not comps:
+        return np.full(len(close), np.nan, dtype=np.float64)
+    mat = np.vstack(comps)
+    valid = np.all(np.isfinite(mat), axis=0)
+    out = np.full(len(close), np.nan, dtype=np.float64)
+    out[valid] = mat[:, valid].mean(axis=0)
+    return out
+
+
+@registrar_gatillo("GAT_REV_DIA_EXTREMO_LONG")
+def gat_rev_dia_extremo_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    dias_neg = int(params.get("dias_neg", 2))
+    z_min = float(params.get("z_ret_min", -1.0))
+    r = datos.retornos()
+    neg = (r < 0.0).astype(np.int32)
+    racha = pd.Series(neg).rolling(dias_neg, min_periods=dias_neg).sum().to_numpy(dtype=np.float64)
+    z = zscore_causal(r, 20)
+    cond = (racha == dias_neg) & np.isfinite(z) & (z <= z_min)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_REV_DIA_EXTREMO_SHORT")
+def gat_rev_dia_extremo_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    z_max = float(params.get("z_ret_max", 1.5))
+    z = zscore_causal(datos.retornos(), 20)
+    cond = np.isfinite(z) & (z >= z_max)
+    return np.where(cond, -1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_RUPTURA_RANGO_LONG")
+def gat_ruptura_rango_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    lb = int(params.get("lookback_barras", 12))
+    techo = rolling_max_prev(datos.high, lb)
+    cond = np.isfinite(techo) & (datos.close > techo)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_RUPTURA_RANGO_SHORT")
+def gat_ruptura_rango_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    lb = int(params.get("lookback_barras", 12))
+    piso = rolling_min_prev(datos.low, lb)
+    cond = np.isfinite(piso) & (datos.close < piso)
+    return np.where(cond, -1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_TSMOM_MULTI_HORIZONTE_LONG")
+def gat_tsmom_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    horizontes = str(params.get("horizontes", "21-63-126"))
+    mom = _tsmom_promedio(datos.close, horizontes)
+    cond = np.isfinite(mom) & (mom > 0.0)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_TSMOM_MULTI_HORIZONTE_SHORT")
+def gat_tsmom_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    horizontes = str(params.get("horizontes", "21-63-126"))
+    mom = _tsmom_promedio(datos.close, horizontes)
+    cond = np.isfinite(mom) & (mom < 0.0)
+    return np.where(cond, -1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_RETROCESO_HACIA_VWAP_LONG")
+def gat_retroceso_vwap_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    k = float(params.get("desvio_vwap_atr", 1.0))
+    vwap = datos.vwap_diario()
+    atr20 = datos.atr(20)
+    cond = np.isfinite(atr20) & (atr20 > 1e-12) & ((vwap - datos.close) >= k * atr20)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_FUERZA_RELATIVA_CROSS_LONG")
+def gat_fuerza_relativa_cross_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    hermano = datos.cross_asset.get("HERMANO")
+    if hermano is None:
+        return np.zeros(datos.n, dtype=np.int8)
+    w = int(params.get("ventana_spread", 12))
+    z_u = float(params.get("z_umbral", 1.5))
+    valid = (datos.close > 1e-12) & (hermano > 1e-12)
+    spread = np.where(valid, np.log(np.where(valid, datos.close / np.where(valid, hermano, 1.0), 1.0)), np.nan)
+    z = zscore_causal(spread, w)
+    cond = np.isfinite(z) & (z <= -z_u)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_TURTLES_DONCHIAN_LONG")
+def gat_turtles_donchian_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    canal = int(params.get("canal_dias", 20))
+    techo = rolling_max_prev(datos.high, canal)
+    cond = np.isfinite(techo) & (datos.close > techo)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_IBS_EXTREMO_LONG")
+def gat_ibs_extremo_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    ibs_max = float(params.get("ibs_max", 0.20))
+    rango = datos.high - datos.low
+    ibs = np.where(rango > 1e-12, (datos.close - datos.low) / np.where(rango > 1e-12, rango, 1.0), np.nan)
+    cond = np.isfinite(ibs) & (ibs < ibs_max)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_BANDA_RUIDO_MOMENTUM_LONG")
+def gat_banda_ruido_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    k_sigma = float(params.get("k_sigma", 1.0))
+    velas_abs = np.abs(datos.close - datos.open)
+    sigma = rolling_std(velas_abs, 20)
+    cond = np.isfinite(sigma) & (sigma > 1e-12) & (datos.close > (datos.open + k_sigma * sigma))
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_REBALANCEO_TOM_LONG")
+def gat_rebalanceo_tom_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    dias = int(params.get("dias_antes_cierre_mes", 2))
+    restantes = dias_habiles_restantes_mes(datos.timestamps)
+    return np.where(restantes <= dias, 1, 0).astype(np.int8)
