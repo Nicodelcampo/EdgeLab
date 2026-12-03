@@ -103,3 +103,17 @@ def test_vwap_causal_y_anclado():
     assert ctx["l"][i] - 1e-9 <= W["vwap_d"][i] <= ctx["h"][i] + 1e-9
     T = TB.generar(P, GG.contexto_m1(list(sintetico.bloques(dias=40, planta=False, seed=3)), tick=0.25))
     assert {"vwapd_hacia", "vwapny_dist", "vwap_ambos"} <= set(T.columns) and "vwapD_hacia" in TB.filtros(P, T)
+
+
+def test_metrica_frecuencia_ops_mes_no_excluyente():
+    T = _tabla(3, dias=60, desde=20200101).iloc[:60].copy()
+    for c in [col for col in T.columns if col.startswith("k_")]:
+        T[c] = T[c] * 10.0  # baja fric_r de ~0.17 a ~0.017 <= FRICCION_MAX_R para aislar la métrica de frecuencia
+    meses = np.array([y * 10000 + m * 100 + 10 for y in range(2020, 2025) for m in range(1, 13)])  # 60 meses DESC
+    T["ses"] = meses[:len(T)]
+    res = AT.explorar(P, T, top=5)
+    arriba = res["cortes"]["todos"]["arriba"]
+    assert len(arriba) > 0
+    assert all(r["ops_mes"] <= 1.0 and r["frec_tag"] == "BAJA" for r in arriba)
+    txt = AT.informe_exploracion(res)
+    assert "ops/mes" in txt and "(BAJA)" in txt

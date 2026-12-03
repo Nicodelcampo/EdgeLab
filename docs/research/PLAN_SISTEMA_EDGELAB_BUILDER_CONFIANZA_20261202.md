@@ -132,3 +132,28 @@ Atacar exclusivamente los **huecos vacíos de la Matriz de Demanda**:
 3. **Papel en vivo (`30–60` días) → Capital real escalonado:**
    - Operar la canasta congelada en sim/papel verificando que slippage y latencia coincidan con el modelo `1x` canónico.
    - Pasar a dinero real escalonado (`1 micro` → tamaño objetivo) con **vigilancia secuencial (e-proceso)**, parada automática si cae el e-valor o supera la pérdida máxima estructural esperada, y **recalibración causal de pesos cada `12` meses** sin tocar parámetros internos.
+
+---
+
+## 7. Reglas Metodológicas Validadas (Actualización 2026-12-02)
+
+Cuatro mejoras concretas incorporadas al método tras evaluar `212` estrategias SQX + `7` tandas multi-activo en Kaggle:
+
+1. **Meseta Monodireccional (corrección crítica detectada en `F19`):**
+   - Nunca mezclar direcciones opuestas (`cont` + `rev`) dentro de la misma `familia` en la fábrica SQX. En `F19`, `sentidocont` (`t = -3.5..-4.5`) destruyó la mediana y la regla `>= 2/3` de meseta de `sentidorev` (`t = +1.11..+2.32`, `pctl_vs_placebo = 0.8..1.0`).
+   - **Regla estándar:** cada `familia` debe tener **una sola tesis direccional**; la dirección opuesta se declara aparte como `CONTROL` (igual que en `analizar_tabla.py`), jamás promediada en la misma meseta.
+2. **Embudo de Placebos en 2 Pasos (ahorro masivo de cómputo):**
+   - Antes de encolar placebos multisemilla (`10` semillas) para una tanda nueva, correr primero los **reales en `DESC`** (~5 min).
+   - No gastar cómputo en placebos de familias que ya fallan en reales (`t_mediano <= 0` o `viables == 0`, como `ORB2 K01–K05` o `T5 J03–J05`), salvo cuando el pre-registro de una tanda cerrada (`T4`) lo exija para la compuerta `V4`.
+   - Además, mantener la optimización de `sqx_placebo_local.py` (CSV cacheado por instrumento + escritura vectorizada + `sqx_vivo.py` 1 vez por instrumento), que redujo los placebos de `~9.5 min/semilla` a `~1–3.4 min/semilla`.
+3. **Métrica de Frecuencia Informativa No Excluyente (`ops/mes`):**
+   - Integrada en `edgelab/research/analizar_tabla.py` (`OPS_MES_MIN = 2.0`, `OPS_MES_IDEAL = 15.0`) con etiquetas `BAJA` (`< 2/mes`), `OK` (`>= 2/mes`) y `ALTA` (`>= 15/mes` ≈ ~1/día) visibles tanto en la tabla principal de `EXPLORACION.md` como en la tabla de `Confianza V3`.
+   - No excluye celdas de baja frecuencia (que igual pueden aportar a una canasta combinada), pero diferencia de inmediato estrategias de flujo diario confirmables solas de nichos raros.
+4. **Priorización por Arquetipos con Fricción Viable (`H1/D1` + Flujos + Reversión Extrema):**
+   - Las reglas M1 de objetivo corto (`RR 1:1`, `ORB-30M-RR1`) pierden sistemáticamente contra la fricción (`0.05–0.08 R` vs `~0.01 R` bruto).
+   - El motor de descubrimiento (Kaggle 3 cuentas + piloto `BUILDER-V2`) concentra cómputo en los **4 arquetipos con ventaja observada + viabilidad `V1+V2` en `DESC`**:
+     1. **Flujo horario FX** (`USDJPY`: `F15` `t=+2.73`, `J01` `t=+2.56`, `pctl=1.0`).
+     2. **Reversión extrema intradía** (`NQ/YM/ES`: `F19 rev` `t=+1.11..+2.32`, `pctl=0.8–1.0`).
+     3. **Sesión / Noche en índices** (`F02`: `NQ t=+2.40`, `RTY t=+1.76`, `pctl=1.0`).
+     4. **Tendencia `H1/D1`** (`H04/H03` + descubrimiento estructural con `BUILDER-V2`).
+

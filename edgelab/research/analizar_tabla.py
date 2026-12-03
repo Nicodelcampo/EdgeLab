@@ -25,6 +25,8 @@ from edgelab.research import banco_eventos as BE
 from edgelab.research import tablas as TB
 
 FRICCION_MAX_R = 0.08
+OPS_MES_MIN = 2.0  # referencia no excluyente por activo (~24/año)
+OPS_MES_IDEAL = 15.0  # referencia ideal (~1/día hábil)
 K_MAX = 10
 Q_BH = 0.10
 
@@ -115,11 +117,15 @@ def explorar(mod, T: pd.DataFrame, top: int = 25, n_min: int = 30) -> dict:
     out = dict(modulo=mod.__name__, eventos=int(len(T)), cortes={})
     for clave, S in cortes:
         S = S.reset_index(drop=True); filas, sumas = [], []
+        meses_corte = max(len({int(x) // 100 for x in S.ses}), 1)
+        n_fuentes = max(int(S["fuente"].nunique()), 1)
         for dfn, ej, fn, m, y, cr in celdas(mod, S):
             n = int(np.isfinite(y).sum())
             if n < 20: continue
+            ops_mes = float(n / (meses_corte * n_fuentes))
+            frec_tag = "ALTA" if ops_mes >= OPS_MES_IDEAL else ("OK" if ops_mes >= OPS_MES_MIN else "BAJA")
             s = _ses_sum(y, S.ses.to_numpy()); r = S[f"r_{ej}"].to_numpy(float)
-            filas.append(dict(defn=dfn, ejec=ej, filtro=fn, n=n, sesiones=int(len(s)), r_bruto=float(np.nanmean(np.where(m, r, np.nan))),
+            filas.append(dict(defn=dfn, ejec=ej, filtro=fn, n=n, ops_mes=ops_mes, frec_tag=frec_tag, sesiones=int(len(s)), r_bruto=float(np.nanmean(np.where(m, r, np.nan))),
                               r_neto=float(np.nanmean(y)), t=_t(s), fric_r=float(np.nanmedian(np.where(m, cr, np.nan)))))
             if n >= n_min: sumas.append(s)
         P = pd.DataFrame(filas)
@@ -162,8 +168,8 @@ def _bloque_confianza_v3(c: dict, res: dict) -> list[str]:
         "",
         V3.resumen_linea(cal),
         "",
-        "| definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| definición | filtro | ops/mes | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in arriba:
         blq = float(r.get("bloques") or 0) / 5.0
@@ -182,8 +188,9 @@ def _bloque_confianza_v3(c: dict, res: dict) -> list[str]:
         )
         esp = ev.get("esperado_oos") or {}
         sh_s = f"{esp.get('sh_oos_medio', float('nan')):+.2f} / {esp.get('tim_oos_medio', float('nan')):+.2f}" if esp else "—"
+        frec_s = f"{r.get('ops_mes', float('nan')):.1f} ({r.get('frec_tag', '—')})"
         lin.append(
-            f"| {r['defn']} | {r['filtro']} | {ev['t_observado']:+.2f} | {ev['t_ajustado_m']:+.2f} | "
+            f"| {r['defn']} | {r['filtro']} | {frec_s} | {ev['t_observado']:+.2f} | {ev['t_ajustado_m']:+.2f} | "
             f"`{ev['banda']}` | {ev['peso_sugerido']:.2f} | `{ev['veredicto_cartera']}` | {sh_s} |"
         )
     lin.append("")
@@ -193,13 +200,13 @@ def _bloque_confianza_v3(c: dict, res: dict) -> list[str]:
 def informe_exploracion(res: dict) -> str:
     md = [f"# Exploración — {res['modulo']} (NO confirma nada)", "",
           "Generado por `edgelab/research/analizar_tabla.py`. Una celda por debajo del percentil 95 del nulo de la búsqueda no se distingue",
-          f"del azar; las de fricción > {FRICCION_MAX_R} R no son elegibles. Lo que se congele se prueba en datos no mirados (`congelar`).", ""]
+          f"del azar; las de fricción > {FRICCION_MAX_R} R no son elegibles. `ops/mes` es informativo (no excluyente; referencia ≥ {OPS_MES_MIN:.0f}/mes, ideal ~1/día ≥ {OPS_MES_IDEAL:.0f}/mes). Lo que se congele se prueba en datos no mirados (`congelar`).", ""]
     for clave, c in res["cortes"].items():
         nu = c.get("nulo_busqueda") or {}
         md += [f"## {clave} — {c.get('eventos', 0)} eventos, {c.get('celdas', 0)} celdas", "",
                f"Nulo de la búsqueda: mejor t por azar mediana {nu.get('t_max_p50', float('nan')):.2f}, p95 {nu.get('t_max_p95', float('nan')):.2f}.", "",
-               "| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-        md += [f"| {r['defn']} | {r['ejec']} | {r['filtro']} | {r['n']} | {r['r_bruto']:+.3f} | {r['r_neto']:+.3f} | {r['t']:+.2f} | {r['bloques']} | "
+               "| definición | ejecución | filtro | n | ops/mes | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        md += [f"| {r['defn']} | {r['ejec']} | {r['filtro']} | {r['n']} | {r.get('ops_mes', float('nan')):.1f} ({r.get('frec_tag', '—')}) | {r['r_bruto']:+.3f} | {r['r_neto']:+.3f} | {r['t']:+.2f} | {r['bloques']} | "
                f"{r['p']:.3f} | {r['fric_r']:.3f} | {'sí' if r['sobre_nulo_p95'] else 'no'} |" for r in c.get("arriba", [])]
         if c.get("control"):
             mejores = sorted(c["control"], key=lambda x: -x["diferencia"])[:5]
