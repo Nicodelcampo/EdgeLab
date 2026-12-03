@@ -225,6 +225,62 @@ def test_fase2_invariante_a_escala_en_unidades_R():
     assert r1["max_dd_R"][0] == pytest.approx(r10["max_dd_R"][0], rel=1e-6)
 
 
+def test_K28_calibracion_fase2_vs_caminata_y_ejecucion():
+    """K28: (a) sesgo cero en caminata aleatoria simétrica; (b) paridad en R contra edgelab/research/ejecucion.py."""
+    from edgelab.research import ejecucion as EJ, grilla_generica as GG, sintetico
+
+    # (a) Caminata simétrica sin deriva: media en R cercana a 0 (5 semillas × ~150 trades)
+    medias = []
+    for seed in (3, 4, 5, 6, 7):
+        rng = np.random.default_rng(seed)
+        T = 4000
+        pasos = rng.normal(0.0, 1.0, T)
+        c = 1000.0 + np.cumsum(pasos)
+        o = np.r_[c[0], c[:-1]]
+        h = np.maximum(o, c) + 0.4
+        l = np.minimum(o, c) - 0.4
+        atr = np.full(T, 2.0)
+        senales = np.zeros((T, 1), dtype=np.int8)
+        idx = np.arange(10, T - 30, 25)
+        senales[idx, 0] = rng.choice([-1, 1], size=len(idx))
+        res = fase2_cpu_numba.simular_estado_cpu(o, h, l, c, atr, senales, sl_atr=1.5, tp_atr=1.5, max_barras=20, friccion=0.0)
+        medias.append(res["pnl_R"][0] / max(int(res["n_trades"][0]), 1))
+    assert abs(float(np.mean(medias))) < 0.08, medias
+
+    # (b) Paridad en R contra el motor único edgelab/research/ejecucion.py (en modo M1 continuo)
+    ctx_raw = GG.contexto_m1(sintetico.bloques(dias=8, planta=False, seed=11), tick=0.25)
+    ctx_m1 = EJ._como_m1(ctx_raw)
+    o = ctx_m1["o"].astype(np.float64)
+    h = ctx_m1["h"].astype(np.float64)
+    l = ctx_m1["l"].astype(np.float64)
+    c = ctx_m1["c"].astype(np.float64)
+    T = len(o)
+    atr = np.full(T, 4.0)
+    sl_atr, tp_atr = 1.5, 3.0
+
+    # Disparos espaciados dentro del mismo tramo continuo (sin salto de sesión)
+    ks = np.array([20, 140], dtype=np.int64)
+    senales = np.zeros((T, 1), dtype=np.int8)
+    senales[ks, 0] = 1
+    res_f2 = fase2_cpu_numba.simular_estado_cpu(o, h, l, c, atr, senales, sl_atr=sl_atr, tp_atr=tp_atr, max_barras=240, friccion=0.0)
+
+    ent = o[ks + 1]
+    D = pd.DataFrame({
+        "k": ks,
+        "lado": np.ones(len(ks), dtype=np.int64),
+        "ref": ent + tp_atr * atr[ks],
+        "ext": ent - sl_atr * atr[ks],
+        "rg": atr[ks],
+        "col_obj": ent + tp_atr * atr[ks],
+        "col_stop": ent - sl_atr * atr[ks],
+    })
+    out_ej = EJ.desenlaces(D, ctx_m1, [("PRECIOS", "col_obj", "col_stop")])
+    col_r = f"r_{EJ.nombre(('PRECIOS', 'col_obj', 'col_stop'))}"
+    r_ej = out_ej[col_r].dropna().to_numpy(dtype=np.float64)
+    assert res_f2["n_trades"][0] == len(r_ej)
+    assert res_f2["pnl_R"][0] == pytest.approx(float(r_ej.sum()), abs=0.15)
+
+
 def test_nan_en_precios_y_atr_no_contamina_metricas():
     datos = _datos_sinteticos(n=180, seed=55, con_cross=False)
     c_nan = datos.close.copy()
