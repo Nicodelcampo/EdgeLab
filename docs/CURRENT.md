@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-01
+**Fecha:** 2026-12-03
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-01
+**Corte:** 2026-12-03
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
@@ -10,7 +10,13 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 **Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
 
-## Estado al 2026-12-01 (leer primero)
+## Estado al 2026-12-03 (leer primero)
+
+- **0 edges promovidos.**
+- **Fábrica SQX:** la sesión local completó la tanda T4 (12/12), sumó T5 (USDJPY/ES), el Builder V2 con sus nulos y un selector V3
+  «antidelución» (`fabrica_sqx_20261130/SELECCION_V3.json`, `VIVO.md`). Es exploratorio: la lectura REP única sigue sin hacerse.
+
+## Estado al 2026-12-01
 
 - **0 edges promovidos.**
 - **Fábrica SQX v2** (`docs/research/fabrica_sqx_20261130/`, PR #203): catálogo de 71 familias y 440 estrategias. La prueba principal usa
