@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-861 scripts.
+863 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -755,10 +755,12 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/som_transfer.py` | SOM en la apertura propia de otros mercados (docs/research/som_transfer_20261117/PREREGISTRO.md): RTY 09:30, GC 08:20, 6E 03:00 NY. |
 | `tools/sqx_barras.py` | Exporta barras de StrategyQuant X (Dukascopy) a CSV para medir ideas de pocos parámetros en EdgeLab/Kaggle sin pasar por el Builder |
 | `tools/sqx_builder_piloto.py` | BUILDER-PILOTO (pre-registro: docs/research/builder_piloto_20261201/PREREGISTRO.md): el Builder de SQX sobre EURUSD H1 contra su nulo. |
+| `tools/sqx_builder_v2.py` | BUILDER-V2: unificación de piloto secuencial SQX + embudo <= 2011 + extracción XML. |
 | `tools/sqx_catalogo_medir.py` | Mide las candidatas del catálogo de SQX (docs/research/sqx_catalogo_20261117/PREREGISTRO_MEDICION.md) con `edgelab.research.sqx_catalogo`. |
 | `tools/sqx_cola.py` | Cola de corridas de SQX, un proyecto por vez (8 GB de RAM). Pre-registro: docs/research/sqx_lote2_20261116/PREREGISTRO.md. |
 | `tools/sqx_correr_familia.py` | Corre una familia de la fábrica en StrategyQuant X por MCP (http://localhost:8080/mcp) y exporta las operaciones de TODAS las celdas. |
 | `tools/sqx_corrida.py` | Corridas de StrategyQuant X gobernadas por EdgeLab (2026-11-14). Docs: docs/infra/SQX_MT5_EDGELAB_INFRA.md. |
+| `tools/sqx_extraer_mecanismos.py` | Extractor objetivo de mecanismos recurrentes desde XML/.sqx de SQX Builder (2026-12-01). |
 | `tools/sqx_futuros_nt8.py` | Importa a SQX el M1 REAL de futuros de NT8 (no ajustado, UTC) como símbolo `FUT_<INST>_EST7`, en el reloj de la fábrica (NY + 7 h). |
 | `tools/sqx_lote.py` | Corrida EN LOTE de la fábrica SQX: carga todos los .sqx de un instrumento en el databank del proyecto y corre el Retester UNA vez |
 | `tools/sqx_nulo.py` | Nulo de la búsqueda para corridas de SQX (2026-11-14): una serie SINTÉTICA con la misma volatilidad, estacionalidad intrasemanal |

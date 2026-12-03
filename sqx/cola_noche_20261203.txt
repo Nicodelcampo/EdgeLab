@@ -1,0 +1,11 @@
+# Cola nocturna blindada 2026-12-03 (correr desde PowerShell interactiva del usuario para auto-reinicio Electron a 8 GB)
+# 1) Selección inicial V3 con T4 12/12 completa (solo DESC, nunca toca REP/HOLDOUT)
+tools/fabrica_sqx.py seleccionar
+# 2) Placebos rápidos T5 ganadores (USDJPY para J01, ES para J06; 10/10 NULO_ ya importados en SQX)
+tools/sqx_tanda_t5.py placebos 1 10 USDJPY
+tools/sqx_tanda_t5.py placebos 1 10 ES
+tools/fabrica_sqx.py seleccionar
+# 3) Piloto metodológico BUILDER-V2 (EURUSD H1, IS 2003-2008 / OOS 2009-2011, 1 REAL + 5 NULOS, 10k candidatas c/u, tope 45 min/proyecto)
+tools/sqx_builder_v2.py correr --prefijo BUILDER_V2 --simbolo EURUSD_M1_dukas --nulos 5 --objetivo-candidatas 10000 --timeout-min 45
+tools/sqx_builder_v2.py embudo --prefijo BUILDER_V2 --simbolo EURUSD_M1_dukas --nulos 5 --timeout-min 45
+tools/sqx_builder_v2.py extraer --real-dir C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_REAL --nulos-dirs C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b1 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b2 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b3 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b4 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b5

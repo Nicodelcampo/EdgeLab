@@ -67,15 +67,21 @@ def placebos(desde, hasta, instrumentos=""):
         for r in filas:
             if r["instrumento"] == inst: shutil.copy(SQX_DIR / "user/mcp-work/fabrica" / r["familia"] / f"NULO_{r['estrategia']}.sqx", lote)
         for s in range(int(desde), int(hasta) + 1):
+            salida_s = ROOT / "sqx/fabrica" / f"{PREF}_{inst}_nulo_s{s}"
+            if (salida_s / "resumen_lote.json").exists():
+                print("ya listo (skip)", inst, "semilla", s, flush=True)
+                continue
+            from sqx_reiniciar import asegurar_memoria
+            asegurar_memoria()
             nom = f"NULO_{sym}_M1_b{s}"
             if not _existe(nom):
                 if not csvp.exists(): llamar("export_data_csv", {"symbols": sym, "timeframe": "M1", "waitSeconds": 300})
                 PL.main(str(csvp), sym, INSTRUMENTO.get(inst, "USATECH.IDX_dukascopy"), s, "barras")
                 esperar_import(nom, SQX_DIR / "user/mcp-work/nulos" / f"{nom}.csv", tope_s=3600)   # 1200 s no alcanzó con SQX cargado (CL s3, 2026-12-01)
             sys.argv = ["sqx_lote.py"]
-            LOTE.main(CLAVE[inst], f"user/mcp-work/lote_{PREF.lower()}n_{inst}", str(ROOT / "sqx/fabrica" / f"{PREF}_{inst}_nulo_s{s}"), "--nulo", f"b{s}")
+            LOTE.main(CLAVE[inst], f"user/mcp-work/lote_{PREF.lower()}n_{inst}", str(salida_s), "--nulo", f"b{s}")
             print("listo", inst, "semilla", s, flush=True)
-            import sqx_vivo; sqx_vivo.main()
+        import sqx_vivo; sqx_vivo.main()
         if csvp.exists(): csvp.unlink()                    # el export intermedio pesa cientos de MB
     return 0
 

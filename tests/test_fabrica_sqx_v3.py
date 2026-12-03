@@ -98,3 +98,43 @@ def test_viabilidad_expone_edge_requerido_y_v2_honesta():
     assert "edge_requerido" in v.columns and "V2_honesta" in v.columns
     assert v.loc["BUENA", "V2_honesta"] and v.loc["BUENA", "edge_requerido"] <= 0.07
     assert v.loc["CARA", "V2_mov_friccion"] and not v.loc["CARA", "V2_honesta"]
+
+
+def test_meseta_separa_familias_por_sentido_monodireccional(monkeypatch):
+    monkeypatch.setattr(F, "potencia_lectura", lambda c: dict(potencia=0.1, n_dias=1609, alfa=0.01))
+    todos = pd.bdate_range("2012-02-01", "2026-09-29")
+    rng = np.random.default_rng(11)
+    c1 = _ops("F19__NQ__k1.5_sentidocont", todos[::3], rng.normal(-3.0, 1.0, len(todos[::3])), fric=0.5, familia="F19", inst="NQ", arq="REVERSION")
+    c2 = _ops("F19__NQ__k2.0_sentidocont", todos[::3], rng.normal(-2.5, 1.0, len(todos[::3])), fric=0.5, familia="F19", inst="NQ", arq="REVERSION")
+    r1 = _ops("F19__NQ__k1.5_sentidorev", todos[::3], rng.normal(4.0, 1.0, len(todos[::3])), fric=0.5, familia="F19", inst="NQ", arq="REVERSION")
+    r2 = _ops("F19__NQ__k2.0_sentidorev", todos[::3], rng.normal(3.0, 1.0, len(todos[::3])), fric=0.5, familia="F19", inst="NQ", arq="REVERSION")
+    o = pd.concat([c1, c2, r1, r2])
+    v = F.viabilidad(o)
+    r = F.elegir_v3(o, v)
+    assert r["meseta"]["F19_rev|NQ"]["meseta"] is True
+    assert r["meseta"]["F19_cont|NQ"]["meseta"] is False
+    assert any("sentidorev" in e for e in r["seleccion"])
+
+
+def test_elegir_v3_filtra_t_minimo_y_no_diluye(monkeypatch):
+    monkeypatch.setattr(F, "potencia_lectura", lambda c: dict(potencia=0.1, n_dias=1609, alfa=0.01))
+    monkeypatch.setattr(F, "K", 2)
+    todos = pd.bdate_range("2012-02-01", "2026-09-29")
+    rng = np.random.default_rng(22)
+    f1 = _ops("S1", todos, rng.normal(5.0, 4.0, len(todos)), fric=0.5, familia="A1", inst="NQ", arq="ARQ1")
+    f2 = _ops("S2", todos, rng.normal(4.0, 4.0, len(todos)), fric=0.5, familia="A2", inst="ES", arq="ARQ2")
+    # S3 pasa t >= 0.5 pero es mucho más débil y al agregarla después de K=2 baja el t de la canasta
+    s3_ruido = rng.normal(0.0, 50.0, len(todos))
+    s3_ruido = s3_ruido - s3_ruido.mean() + 3.0
+    f3 = _ops("S3", todos, s3_ruido, fric=0.5, familia="A3", inst="YM", arq="ARQ3")
+    # S4 queda por debajo de T_MIN_INDIVIDUAL (0 < t < 0.5) en DESC
+    desc_mask = np.array([F.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" for d in todos])
+    s4_ruido = rng.normal(0.0, 100.0, len(todos))
+    s4_ruido = s4_ruido - s4_ruido[desc_mask].mean() + 1.2
+    f4 = _ops("S4", todos, s4_ruido, fric=0.5, familia="A4", inst="RTY", arq="ARQ4")
+    o = pd.concat([f1, f2, f3, f4])
+    v = F.viabilidad(o)
+    r = F.elegir_v3(o, v)
+    assert r["seleccion"] == ["S1", "S2"]
+    assert "S4" in r["saltadas"] and r["saltadas"]["S4"].startswith("t<")
+    assert "S3" in r["saltadas"] and "diluye" in r["saltadas"]["S3"]

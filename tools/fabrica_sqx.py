@@ -20,6 +20,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +44,7 @@ POT_MIN = 0.8                        # potencia mínima de la lectura de confirm
 MIN_OPS_LECTURA = 30                 # K29: operaciones esperadas en REP y en HOLDOUT por estrategia
 RATIO_MOV_FRICCION = 3.0             # |bruto| medio / fricción (sin signo: no usa la dirección del P&L), como embudo.DEFECTOS
 CORR_MAX = 0.5                       # correlación diaria DESC máxima con lo ya elegido (diversificar = más Sharpe de canasta)
+T_MIN_INDIVIDUAL = 0.5                 # t diario DESC mínimo individual para no diluir la canasta
 K_MAX, TOPE_INST_V3, TOPE_ARQ_V3 = 24, 4, 5
 SEMILLAS_MIN, PCTL_PLACEBO = 10, 0.90
 INICIO, FIN = "2012-02-01", "2026-09-29"
@@ -120,6 +122,10 @@ def ingerir(carpeta: str) -> pd.DataFrame:
         nombre = f.stem
         nulo = nombre.startswith("NULO_")
         base = nombre[5:] if nulo else nombre
+        if base not in p.index and base.startswith("F19__") and "sentidorev" in base:
+            cand = "F19_rev__" + base[5:]
+            if cand in p.index:
+                base = cand
         if base not in p.index:
             print("sin plan:", nombre)
             continue
@@ -310,6 +316,16 @@ def potencia_lectura(c_desc: pd.Series) -> dict:
     return A5.plan_lectura(FAMILIA_LORD, c.index.strftime("%Y%m%d").astype(int), c.to_numpy(), n, factor=FACTOR_EFECTO)
 
 
+def _familia_monodireccional(familia: str, estrategia: str) -> str:
+    """Separa direcciones opuestas (cont/rev, fade/cont, go/fill) en familias distintas para no destruir mesetas."""
+    m = re.search(r"(?:^|_)sentido([A-Za-z0-9]+)(?:_|$)", str(estrategia))
+    if not m:
+        return str(familia)
+    suf = f"_{m.group(1)}"
+    fam = str(familia)
+    return fam if fam.endswith(suf) else f"{fam}{suf}"
+
+
 def elegir_v3(o: pd.DataFrame, viab: pd.DataFrame) -> dict:
     """Selección sólo en DESC. Pool: estrategias viables (V1–V2). Meseta y representante de t mediano por familia-instrumento (como v2,
     con t diario). Orden por t; topes por instrumento y arquetipo; V3 diversificación: se salta una candidata con correlación diaria
@@ -317,7 +333,8 @@ def elegir_v3(o: pd.DataFrame, viab: pd.DataFrame) -> dict:
     se informa SIN_POTENCIA_PREVIA (no se lee nada: K49)."""
     D = diario(o, "DESC")
     viables = [e for e in D.columns if e in viab.index and viab.loc[e, "viable"]]
-    meta = o.drop_duplicates("estrategia").set_index("estrategia")[["familia", "instrumento", "arquetipo"]]
+    meta = o.drop_duplicates("estrategia").set_index("estrategia")[["familia", "instrumento", "arquetipo"]].copy()
+    meta["familia"] = [_familia_monodireccional(f, e) for e, f in meta["familia"].items()]
     t = pd.Series({e: _t(D[e]) for e in viables}).dropna()
     s = meta.loc[t.index].assign(t=t)
     reps, meseta = [], {}
@@ -329,11 +346,20 @@ def elegir_v3(o: pd.DataFrame, viab: pd.DataFrame) -> dict:
     sd = D.std(ddof=1)
     sel, pi, pa, saltadas, planes = [], {}, {}, {}, {}
     for e, r in orden.iterrows():
+        if r.t < T_MIN_INDIVIDUAL:
+            saltadas[e] = f"t<{T_MIN_INDIVIDUAL}"
+            continue
         if pi.get(r.instrumento, 0) >= TOPE_INST_V3 or pa.get(r.arquetipo, 0) >= TOPE_ARQ_V3:
             saltadas[e] = "tope"; continue
         if sel:
             cmax = float(D[sel].corrwith(D[e]).abs().max())
             if cmax > CORR_MAX: saltadas[e] = f"correlación {cmax:.2f}"; continue
+        if len(sel) >= K:
+            t_actual = _t(canasta_diaria(D, sel, sd))
+            t_nuevo = _t(canasta_diaria(D, sel + [e], sd))
+            if not (t_nuevo > t_actual):
+                saltadas[e] = f"diluye ({t_nuevo:.2f}<={t_actual:.2f})"
+                continue
         sel.append(e); pi[r.instrumento] = pi.get(r.instrumento, 0) + 1; pa[r.arquetipo] = pa.get(r.arquetipo, 0) + 1
         if len(sel) >= K:
             planes[len(sel)] = potencia_lectura(canasta_diaria(D, sel, sd))

@@ -13,6 +13,7 @@ ya exportó sus operaciones) y se vuelve a abrir; el servidor MCP arranca solo (
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -70,7 +71,7 @@ def reiniciar(espera_max_s=300) -> None:
     for im in ("StrategyQuantX.exe", "StrategyQuantX_ui.exe"):
         subprocess.run(["taskkill", "/F", "/IM", im], capture_output=True)
     time.sleep(10)
-    subprocess.Popen([EXE], cwd=r"C:\StrategyQuantX145", creationflags=0x00000008)   # DETACHED_PROCESS
+    os.startfile(EXE)
     t0 = time.time()
     while time.time() - t0 < espera_max_s:
         time.sleep(10)

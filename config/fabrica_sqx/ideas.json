@@ -481,7 +481,36 @@
   },
   {
    "id": "F19",
-   "nombre": "Día siguiente a un rango ancho",
+   "nombre": "Día siguiente a un rango ancho (continuación)",
+   "motor": "SQX",
+   "arquetipo": "CONTINUACION",
+   "timeframe": "M5",
+   "instrumentos": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "entrada": "Si el día previo tuvo rango > k·ATR20: a las 09:31 a favor (cont) del cierre previo",
+   "salida": "Salida 15:55; stop 0,5·ATR20",
+   "grilla": {
+    "k": [
+     1.5,
+     2.0
+    ],
+    "sentido": [
+     "cont"
+    ]
+   },
+   "justificacion_economica": "Tras días de liquidación forzada, el día siguiente sigue si el flujo continúa",
+   "como_podria_refutarse": "Ninguna celda > 0",
+   "estado": "nueva",
+   "origen": "EdgeLab (catálogo v1)",
+   "antecedente": null
+  },
+  {
+   "id": "F19_rev",
+   "nombre": "Día siguiente a un rango ancho (reversión)",
    "motor": "SQX",
    "arquetipo": "REVERSION",
    "timeframe": "M5",
@@ -491,7 +520,7 @@
     "YM",
     "RTY"
    ],
-   "entrada": "Si el día previo tuvo rango > k·ATR20: a las 09:31 en contra (rev) o a favor (cont) del cierre previo",
+   "entrada": "Si el día previo tuvo rango > k·ATR20: a las 09:31 en contra (rev) del cierre previo",
    "salida": "Salida 15:55; stop 0,5·ATR20",
    "grilla": {
     "k": [
@@ -499,11 +528,10 @@
      2.0
     ],
     "sentido": [
-     "cont",
      "rev"
     ]
    },
-   "justificacion_economica": "Tras días de liquidación forzada, el día siguiente revierte o sigue según quién completó su flujo",
+   "justificacion_economica": "Tras días de liquidación forzada, el día siguiente revierte cuando el flujo ya agotó la presión",
    "como_podria_refutarse": "Ninguna celda > 0",
    "estado": "nueva",
    "origen": "EdgeLab (catálogo v1)",

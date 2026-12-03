@@ -28,24 +28,21 @@ def _existe(simbolo) -> bool:
 
 
 def esperar_import(simbolo, csv: Path, tope_s=1200):
-    """La importación de SQX es asíncrona: espera a que el CSV se libere (SQX terminó de leerlo) y el símbolo figure con datos; después
-    borra el CSV intermedio."""
-    import json
+    """La importación de SQX es asíncrona: espera a que el símbolo figure con rows > 0 y readyToUse ANTES de borrar el CSV intermedio
+    (evita borrar el archivo antes de que SQX abra el handle en Windows, bug detectado en NG b1 el 2026-12-03)."""
     import time
     from sqx_correr_familia import llamar
     t0 = time.time()
     while time.time() - t0 < tope_s:
-        try:
-            csv.unlink(); libre = True
-        except FileNotFoundError:
-            libre = True
-        except PermissionError:
-            libre = False
-        if libre:
-            d = llamar("list_data", {"filter": simbolo})
-            filas = [x for x in (d.get("data", []) if isinstance(d, dict) else []) if x.get("symbol") == simbolo]
-            if filas and filas[0].get("rows", 0) > 0 and filas[0].get("readyToUse"): return
-        time.sleep(10)
+        d = llamar("list_data", {"filter": simbolo})
+        filas = [x for x in (d.get("data", []) if isinstance(d, dict) else []) if x.get("symbol") == simbolo]
+        if filas and filas[0].get("rows", 0) > 0 and filas[0].get("readyToUse"):
+            try:
+                csv.unlink()
+            except (FileNotFoundError, PermissionError):
+                pass
+            return
+        time.sleep(3)
     raise SystemExit(f"{simbolo}: la importación no terminó en {tope_s} s")
 
 

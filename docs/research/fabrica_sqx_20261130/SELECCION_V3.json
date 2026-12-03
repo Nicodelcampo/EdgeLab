@@ -1,0 +1,860 @@
+{
+ "seleccion": [
+  "F15__USDJPY__e0300",
+  "K01__NQ__u0.20_s0.75",
+  "K01__CL__u0.20_s0.75",
+  "H04__RTY__L10-21-42-63",
+  "F01__ES__k0.0",
+  "H02__ES__u0.85",
+  "H02__NQ__u0.85",
+  "H04__NQ__L10-21-42-63",
+  "H04__CL__L10-21-42-63",
+  "H04__ES__L10-21-42-63",
+  "F03__RTY__sentidorev_u0.2",
+  "K02__GC__u0.15_c0.85",
+  "J06__ES__u0.75",
+  "H03__EURUSD__L21-63-126-252",
+  "G15__NG__sentidocont",
+  "F14__CL__sentidocont_u0.0"
+ ],
+ "K": 16,
+ "meseta": {
+  "F01|ES": {
+   "celdas": 2,
+   "t_mediana": 1.42,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F01|NQ": {
+   "celdas": 3,
+   "t_mediana": 0.66,
+   "positivas": 0.67,
+   "meseta": true
+  },
+  "F01|RTY": {
+   "celdas": 2,
+   "t_mediana": 0.98,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F01|YM": {
+   "celdas": 2,
+   "t_mediana": 0.62,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F02|ES": {
+   "celdas": 3,
+   "t_mediana": 0.79,
+   "positivas": 0.67,
+   "meseta": true
+  },
+  "F02|NQ": {
+   "celdas": 3,
+   "t_mediana": 1.02,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F02|RTY": {
+   "celdas": 2,
+   "t_mediana": 1.16,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F02|YM": {
+   "celdas": 3,
+   "t_mediana": 0.41,
+   "positivas": 0.67,
+   "meseta": true
+  },
+  "F03_cont|ES": {
+   "celdas": 2,
+   "t_mediana": -1.75,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_cont|NQ": {
+   "celdas": 2,
+   "t_mediana": -0.51,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_cont|RTY": {
+   "celdas": 1,
+   "t_mediana": -1.28,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_cont|YM": {
+   "celdas": 2,
+   "t_mediana": -1.3,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_rev|ES": {
+   "celdas": 2,
+   "t_mediana": -0.16,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_rev|NQ": {
+   "celdas": 2,
+   "t_mediana": -0.37,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F03_rev|RTY": {
+   "celdas": 1,
+   "t_mediana": 1.09,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F03_rev|YM": {
+   "celdas": 2,
+   "t_mediana": 0.2,
+   "positivas": 0.5,
+   "meseta": false
+  },
+  "F05|ES": {
+   "celdas": 1,
+   "t_mediana": 0.51,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F05|NQ": {
+   "celdas": 1,
+   "t_mediana": 0.44,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F05|RTY": {
+   "celdas": 1,
+   "t_mediana": -0.2,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F05|YM": {
+   "celdas": 1,
+   "t_mediana": 0.21,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F14_cont|CL": {
+   "celdas": 2,
+   "t_mediana": 0.37,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F14_rev|CL": {
+   "celdas": 2,
+   "t_mediana": -1.87,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F15|USDJPY": {
+   "celdas": 2,
+   "t_mediana": 1.4,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F17_cont|GC": {
+   "celdas": 2,
+   "t_mediana": -0.04,
+   "positivas": 0.5,
+   "meseta": false
+  },
+  "F17_rev|GC": {
+   "celdas": 2,
+   "t_mediana": -3.23,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F18_cont|EURUSD": {
+   "celdas": 2,
+   "t_mediana": -1.73,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F18_rev|EURUSD": {
+   "celdas": 2,
+   "t_mediana": -1.86,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F19_cont|ES": {
+   "celdas": 2,
+   "t_mediana": -2.68,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F19_cont|NQ": {
+   "celdas": 2,
+   "t_mediana": -2.23,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F19_cont|RTY": {
+   "celdas": 2,
+   "t_mediana": -0.78,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F19_cont|YM": {
+   "celdas": 2,
+   "t_mediana": -2.4,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "F19_rev|ES": {
+   "celdas": 2,
+   "t_mediana": 0.57,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F19_rev|NQ": {
+   "celdas": 2,
+   "t_mediana": 1.26,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "F19_rev|RTY": {
+   "celdas": 2,
+   "t_mediana": -0.01,
+   "positivas": 0.5,
+   "meseta": false
+  },
+  "F19_rev|YM": {
+   "celdas": 2,
+   "t_mediana": 0.51,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "G06|EURUSD": {
+   "celdas": 2,
+   "t_mediana": -2.33,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "G06|GBPUSD": {
+   "celdas": 2,
+   "t_mediana": -2.99,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "G07|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -0.53,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "G07|USDJPY": {
+   "celdas": 2,
+   "t_mediana": -2.03,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "G15_cont|NG": {
+   "celdas": 1,
+   "t_mediana": 0.66,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "G15_rev|NG": {
+   "celdas": 1,
+   "t_mediana": -3.35,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H01|ES": {
+   "celdas": 1,
+   "t_mediana": 0.68,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H01|NQ": {
+   "celdas": 1,
+   "t_mediana": 0.45,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H01|YM": {
+   "celdas": 1,
+   "t_mediana": 0.72,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H02|ES": {
+   "celdas": 1,
+   "t_mediana": 1.32,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H02|NQ": {
+   "celdas": 1,
+   "t_mediana": 1.31,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H02|YM": {
+   "celdas": 1,
+   "t_mediana": 0.5,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|CL": {
+   "celdas": 1,
+   "t_mediana": 0.16,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|ES": {
+   "celdas": 1,
+   "t_mediana": 0.36,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|EURUSD": {
+   "celdas": 1,
+   "t_mediana": 0.8,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|GBPUSD": {
+   "celdas": 1,
+   "t_mediana": -0.57,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H03|GC": {
+   "celdas": 1,
+   "t_mediana": -0.48,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H03|HG": {
+   "celdas": 1,
+   "t_mediana": -0.45,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H03|NG": {
+   "celdas": 1,
+   "t_mediana": 0.12,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|NQ": {
+   "celdas": 1,
+   "t_mediana": 0.51,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|RTY": {
+   "celdas": 1,
+   "t_mediana": 0.81,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|SI": {
+   "celdas": 1,
+   "t_mediana": 0.21,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|USDJPY": {
+   "celdas": 1,
+   "t_mediana": 0.22,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H03|YM": {
+   "celdas": 1,
+   "t_mediana": -0.3,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|CL": {
+   "celdas": 1,
+   "t_mediana": 1.24,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H04|ES": {
+   "celdas": 1,
+   "t_mediana": 1.23,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H04|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -0.89,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|GBPUSD": {
+   "celdas": 1,
+   "t_mediana": -0.25,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|GC": {
+   "celdas": 1,
+   "t_mediana": -0.28,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|HG": {
+   "celdas": 1,
+   "t_mediana": -0.37,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|NG": {
+   "celdas": 1,
+   "t_mediana": -0.16,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|NQ": {
+   "celdas": 1,
+   "t_mediana": 1.28,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H04|RTY": {
+   "celdas": 1,
+   "t_mediana": 1.42,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H04|SI": {
+   "celdas": 1,
+   "t_mediana": -0.46,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "H04|USDJPY": {
+   "celdas": 1,
+   "t_mediana": 0.22,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "H04|YM": {
+   "celdas": 1,
+   "t_mediana": 0.5,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "J01|USDJPY": {
+   "celdas": 2,
+   "t_mediana": 2.1,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "J02|USDJPY": {
+   "celdas": 1,
+   "t_mediana": 0.26,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "J03|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -1.64,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J03|GBPUSD": {
+   "celdas": 1,
+   "t_mediana": -3.04,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J03|USDJPY": {
+   "celdas": 1,
+   "t_mediana": -1.97,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J04|CL": {
+   "celdas": 2,
+   "t_mediana": -1.03,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J04|ES": {
+   "celdas": 2,
+   "t_mediana": -1.02,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J04|EURUSD": {
+   "celdas": 2,
+   "t_mediana": -1.14,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J04|GBPUSD": {
+   "celdas": 2,
+   "t_mediana": -3.9,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J04|NQ": {
+   "celdas": 2,
+   "t_mediana": -1.3,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J05|CL": {
+   "celdas": 1,
+   "t_mediana": -1.01,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J05|ES": {
+   "celdas": 1,
+   "t_mediana": -1.95,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J05|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -3.44,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J05|NQ": {
+   "celdas": 1,
+   "t_mediana": -1.16,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "J06|ES": {
+   "celdas": 1,
+   "t_mediana": 0.93,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "J06|NQ": {
+   "celdas": 1,
+   "t_mediana": -0.56,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|CL": {
+   "celdas": 1,
+   "t_mediana": 1.45,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K01|ES": {
+   "celdas": 1,
+   "t_mediana": -0.85,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -0.84,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|GBPUSD": {
+   "celdas": 1,
+   "t_mediana": -1.33,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|GC": {
+   "celdas": 1,
+   "t_mediana": 0.46,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K01|HG": {
+   "celdas": 1,
+   "t_mediana": -3.65,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|NG": {
+   "celdas": 1,
+   "t_mediana": -0.18,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|NQ": {
+   "celdas": 1,
+   "t_mediana": 1.55,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K01|RTY": {
+   "celdas": 1,
+   "t_mediana": 0.11,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K01|SI": {
+   "celdas": 1,
+   "t_mediana": -1.63,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|USDJPY": {
+   "celdas": 1,
+   "t_mediana": -1.14,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K01|YM": {
+   "celdas": 1,
+   "t_mediana": -1.38,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K02|ES": {
+   "celdas": 1,
+   "t_mediana": -2.07,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K02|GC": {
+   "celdas": 1,
+   "t_mediana": 1.06,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K02|NQ": {
+   "celdas": 1,
+   "t_mediana": -0.18,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K02|SI": {
+   "celdas": 1,
+   "t_mediana": -1.1,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K02|YM": {
+   "celdas": 1,
+   "t_mediana": -2.28,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|CL": {
+   "celdas": 1,
+   "t_mediana": -1.03,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|ES": {
+   "celdas": 1,
+   "t_mediana": -0.15,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|GC": {
+   "celdas": 1,
+   "t_mediana": -0.56,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|NG": {
+   "celdas": 1,
+   "t_mediana": -1.08,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|NQ": {
+   "celdas": 1,
+   "t_mediana": 0.7,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K03|RTY": {
+   "celdas": 1,
+   "t_mediana": -1.41,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|SI": {
+   "celdas": 1,
+   "t_mediana": -2.06,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K03|YM": {
+   "celdas": 1,
+   "t_mediana": -1.26,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|CL": {
+   "celdas": 1,
+   "t_mediana": 1.33,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K04|ES": {
+   "celdas": 1,
+   "t_mediana": -0.69,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|EURUSD": {
+   "celdas": 1,
+   "t_mediana": -1.17,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|GBPUSD": {
+   "celdas": 1,
+   "t_mediana": -1.16,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|GC": {
+   "celdas": 1,
+   "t_mediana": 0.32,
+   "positivas": 1.0,
+   "meseta": true
+  },
+  "K04|NQ": {
+   "celdas": 1,
+   "t_mediana": -0.04,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|RTY": {
+   "celdas": 1,
+   "t_mediana": -1.25,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K04|YM": {
+   "celdas": 1,
+   "t_mediana": -0.8,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K05|CL": {
+   "celdas": 1,
+   "t_mediana": -3.14,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K05|ES": {
+   "celdas": 1,
+   "t_mediana": -1.35,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K05|GC": {
+   "celdas": 1,
+   "t_mediana": -2.1,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K05|NQ": {
+   "celdas": 1,
+   "t_mediana": -1.62,
+   "positivas": 0.0,
+   "meseta": false
+  },
+  "K05|YM": {
+   "celdas": 1,
+   "t_mediana": 0.05,
+   "positivas": 1.0,
+   "meseta": true
+  }
+ },
+ "saltadas": {
+  "J01__USDJPY__e0300": "correlación 0.98",
+  "K04__CL__g0.15_u0.15": "correlación 0.54",
+  "F01__RTY__k0.0": "correlación 0.73",
+  "F02__NQ__k0.5": "correlación 0.55",
+  "F01__YM__k0.5": "correlación 0.64",
+  "F02__RTY__k0.5": "correlación 0.54",
+  "F19__NQ__k2.0_sentidorev": "diluye (4.42<=4.54)",
+  "H03__RTY__L21-63-126-252": "diluye (4.48<=4.54)",
+  "F02__ES__k0.0": "tope",
+  "F19__YM__k2.0_sentidorev": "diluye (4.43<=4.55)",
+  "H01__YM__u0.75": "diluye (4.41<=4.55)",
+  "K03__NQ__k0.60_s0.70": "correlación 0.58",
+  "H01__ES__u0.75": "tope",
+  "F01__NQ__k0.5": "correlación 0.51",
+  "H03__NQ__L21-63-126-252": "tope",
+  "F05__ES__k0.0": "tope",
+  "H02__YM__u0.85": "t<0.5",
+  "H04__YM__L10-21-42-63": "t<0.5",
+  "K01__GC__u0.20_s0.75": "t<0.5",
+  "H01__NQ__u0.75": "t<0.5",
+  "F05__NQ__k0.0": "t<0.5",
+  "F02__YM__k0.5": "t<0.5",
+  "F19__ES__k1.5_sentidorev": "t<0.5",
+  "H03__ES__L21-63-126-252": "t<0.5",
+  "K04__GC__g0.15_u0.15": "t<0.5",
+  "J02__USDJPY__u0.0": "t<0.5",
+  "H03__USDJPY__L21-63-126-252": "t<0.5",
+  "H04__USDJPY__L10-21-42-63": "t<0.5",
+  "F05__YM__k0.0": "t<0.5",
+  "H03__SI__L21-63-126-252": "t<0.5",
+  "H03__CL__L21-63-126-252": "t<0.5",
+  "H03__NG__L21-63-126-252": "t<0.5",
+  "K01__RTY__u0.20_s0.75": "t<0.5",
+  "K05__YM__e0.90_s0.75": "t<0.5"
+ },
+ "plan_lectura": {
+  "tipo": "fijo",
+  "efecto": 0.0008799841839292142,
+  "sd_op": 0.01756251929190026,
+  "alfa": 0.010937333410740489,
+  "fuente_efecto": "0.5 × media por sesión de DESC (K49)",
+  "problemas": [
+   "potencia 0.39 < 0.8 con N 1609 (hacen falta 3913): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 3913,
+  "n": 1609,
+  "potencia": 0.389,
+  "sd_dia": 0.01756251929190026,
+  "n_dias": 1609
+ },
+ "potencia_por_K": {
+  "12": 0.368,
+  "13": 0.372,
+  "14": 0.374,
+  "15": 0.381,
+  "16": 0.389
+ },
+ "canasta_DESC": {
+  "dias": 2143,
+  "t": 4.64,
+  "sharpe_anual": 1.59
+ },
+ "estado": "SIN_POTENCIA_PREVIA",
+ "viabilidad": {
+  "evaluadas": 212,
+  "viables": 167,
+  "sin_frecuencia": 45,
+  "sin_mov_friccion": 0
+ },
+ "placebo": {
+  "estado": "NO_PASA",
+  "semillas": 10,
+  "percentil_real": 0.6,
+  "t_placebo": {
+   "1": 3.91,
+   "2": 5.23,
+   "3": 5.71,
+   "4": 3.86,
+   "5": 4.06,
+   "6": 4.82,
+   "7": 3.32,
+   "8": 3.56,
+   "9": 4.98,
+   "10": 3.81
+  }
+ }
+}

@@ -23,9 +23,9 @@ def _correr(proj, carpeta_sqx, nombres):
         llamar("manage_databank", {"action": "clear", "project": proj, "databank": "Results"})
         r = llamar("manage_databank", {"action": "load_reports", "project": proj, "databank": "Results", "folder": carpeta_sqx})
         print("cargadas:", str(r)[:200], flush=True)
-        for _ in range(60):                  # la carga es asíncrona: esperar a que el databank tenga todas antes de correr
+        for _ in range(300):                 # la carga es asíncrona: esperar a que el databank tenga todas antes de correr
             if _filas(proj) >= len(nombres): break
-            time.sleep(5)
+            time.sleep(1)
         rr = llamar("run_project", {"name": proj})
         if "unresolved" in str(rr).lower() or "cannot start" in str(rr).lower():
             print(f"{proj} no arranca: {str(rr)[:200]}", flush=True); return
