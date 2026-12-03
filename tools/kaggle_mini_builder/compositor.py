@@ -55,6 +55,7 @@ def ejecutar_fase1(
     nulos_retornos_NT: np.ndarray | None = None,
     barras_por_mes: float = 440.0,
     usar_gpu: bool = True,
+    normalizar_atr: bool = True,
 ) -> list[ResultadoMecanismo]:
     """Combina contextos × gatillos activos con una salida GPU matricial y rankea por Lift vs nulos."""
     if salida_id not in REGISTRO_SALIDAS:
@@ -97,6 +98,7 @@ def ejecutar_fase1(
 
     S_TM = np.column_stack(cols)
     fechas_T = datos.timestamps.normalize().asi8
+    escala_T = datos.atr(20) if normalizar_atr else None
     res = evaluar_matriz_gpu_o_numpy(
         S_TM,
         sal_info["retornos_brutos"],
@@ -106,6 +108,7 @@ def ejecutar_fase1(
         usar_gpu=usar_gpu,
         friccion=float(friccion),
         fechas_T=fechas_T,
+        escala_T=escala_T,
     )
 
     resultados = [
@@ -118,6 +121,8 @@ def ejecutar_fase1(
             lift_vs_max_nulo=float(res["lift_vs_max_nulo"][i]),
             delta_t=float(res["delta_t"][i]),
             pctl_nulo=float(res["pctl_nulo"][i]),
+            t_mean_nulo=float(res["t_mean_nulo"][i]),
+            p_valor=float(res["p_valor"][i]),
         )
         for i in range(len(firmas))
     ]

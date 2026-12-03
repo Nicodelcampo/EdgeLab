@@ -76,7 +76,8 @@ def test_fase2_simular_estado_cpu_conservador():
     senales[5, 0] = 1  # compra en barra 6; high=105 toca TP=104 y low=95 toca SL=98 -> SL primero (conservador)
     res = fase2_cpu_numba.simular_estado_cpu(open_, high, low, close, atr, senales, sl_atr=1.0, tp_atr=2.0, max_barras=10, friccion=0.5)
     assert res["n_trades"][0] == 1
-    assert res["pnl_total"][0] == pytest.approx(-2.5)
+    assert res["unidad"] == "R"
+    assert res["pnl_total"][0] == pytest.approx(-1.25)  # -2.5 pts / (1.0 * atr=2.0) = -1.25R
 
 
 def test_cli_orquestar_validar():

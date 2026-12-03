@@ -38,6 +38,9 @@ class ResultadoMecanismo:
     lift_vs_max_nulo: float
     delta_t: float = 0.0
     pctl_nulo: float = 0.0
+    t_mean_nulo: float = 0.0
+    p_valor: float = 1.0
+    q_fdr: float = 1.0
 
 
 def firma_mecanismo(contexto_id: str, gatillo_id: str, salida_id: str) -> str:

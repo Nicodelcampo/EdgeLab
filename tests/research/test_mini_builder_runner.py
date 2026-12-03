@@ -61,6 +61,17 @@ def test_nulos_bloque_5_dias_mantiene_signo_en_bloque():
     assert np.allclose(ratios[:120][m0], ratios[:120][m0][0])
 
 
+def test_nulos_con_tendencia_preserva_drift_y_forma():
+    ts = pd.date_range("2020-01-02 00:00", periods=24 * 60, freq="h")
+    rng = np.random.default_rng(77)
+    ret = rng.normal(0.15, 0.8, len(ts)).astype(np.float32)  # drift positivo fuerte
+    nulos = loader_datos.generar_nulos_con_tendencia(ret, ts, n_nulos=6, seed=101, bloque_dias=5)
+    assert nulos.shape == (6, len(ts))
+    assert np.isfinite(nulos).all()
+    for row in nulos:
+        assert abs(float(row.mean()) - float(ret.mean())) < 1e-3
+
+
 def test_cargar_desde_m1nt8_sintetico_con_cross_y_holdout(tmp_path):
     ts_utc = pd.date_range("2020-01-02 14:00", periods=400, freq="30min", tz="UTC")
     # Incluir barras post-holdout para verificar recorte estricto
@@ -126,7 +137,12 @@ def test_runner_local_csv_end_to_end(tmp_path):
     assert res["n_barras"] > 500
     assert res["total_fase1"] > 0
     assert len(res["top_mecanismos"]) > 0
+    assert res["modo_nulo"] == "circular_con_tendencia"
+    assert res["unidad_f2"] == "R"
+    assert "q_fdr" in res["top_mecanismos"][0]
     assert "fase2_sltp" in res["top_mecanismos"][0]
+    assert res["top_mecanismos"][0]["fase2_sltp"]["unidad"] == "R"
+    assert "pnl_R" in res["top_mecanismos"][0]["fase2_sltp"]
     assert "fase2_trail" in res["top_mecanismos"][0]
 
 

@@ -2,7 +2,7 @@
 
 Diseñado para reglas con dependencia de trayectoria (orden intrabarra SL/TP, trailing stop,
 1 posición simultánea) sobre CPU multi-core (4 vCPUs en Kaggle).
-Reporta `pnl_total`, `n_trades`, `t_trade` y `max_dd` (en puntos).
+Reporta `pnl_total` (`pnl_R`), `n_trades`, `t_trade` y `max_dd` (`max_dd_R`) en unidades de riesgo inicial `R`.
 """
 from __future__ import annotations
 
@@ -63,6 +63,10 @@ def _kernel_estado_sl_tp(
             if (sl_atr > 0.0 or tp_atr > 0.0 or trail_atr > 0.0) and (a != a or a <= 0.0):
                 t += 1
                 continue
+            riesgo_pts = sl_atr * a if sl_atr > 0.0 else (trail_atr * a if trail_atr > 0.0 else a)
+            if riesgo_pts != riesgo_pts or riesgo_pts <= 1e-9:
+                t += 1
+                continue
             sl = entrada - lado * sl_atr * a if sl_atr > 0.0 else -1e18 * lado
             tp = entrada + lado * tp_atr * a if tp_atr > 0.0 else 1e18 * lado
             salida = close[min(t + max_barras, T - 1)]
@@ -94,7 +98,7 @@ def _kernel_estado_sl_tp(
                 if k == fin:
                     salida = close[k]
                 k += 1
-            r_tr = lado * (salida - entrada) - friccion
+            r_tr = (lado * (salida - entrada) - friccion) / riesgo_pts
             acc += r_tr
             acc_sq += r_tr * r_tr
             cnt += 1
@@ -144,8 +148,11 @@ def simular_estado_cpu(
     )
     return {
         "backend": "numba" if NUMBA_DISPONIBLE else "python",
+        "unidad": "R",
         "pnl_total": pnl_total,
+        "pnl_R": pnl_total,
         "n_trades": n_trades,
         "t_trade": t_trade,
         "max_dd": max_dd,
+        "max_dd_R": max_dd,
     }

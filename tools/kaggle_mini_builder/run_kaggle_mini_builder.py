@@ -17,7 +17,7 @@ import json
 import os
 import sys
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +36,7 @@ from tools.kaggle_mini_builder.loader_datos import (  # noqa: E402
     cargar_desde_m1nt8,
     construir_datos_desde_df,
     friccion_canonica,
-    generar_nulos_retornos_barras,
+    generar_nulos_con_tendencia,
 )
 
 CATALOGO_DEFECTO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
@@ -85,34 +85,52 @@ def _reconstruir_senal_desde_firma(datos, firma: str) -> np.ndarray:
     return np.where(c_mask, g_sig, 0).astype(np.int8)
 
 
+def _aplicar_fdr_bh(resultados: list[Any]) -> list[Any]:
+    """Aplica corrección Benjamini-Hochberg por tasa de descubrimiento falso sobre `p_valor`."""
+    m = len(resultados)
+    if m == 0:
+        return []
+    orden = sorted(range(m), key=lambda i: resultados[i].p_valor)
+    qs = [1.0] * m
+    acum_min = 1.0
+    for rank_inv in range(m - 1, -1, -1):
+        idx = orden[rank_inv]
+        p = float(resultados[idx].p_valor)
+        cand = min(1.0, (m * p) / float(rank_inv + 1))
+        if cand < acum_min:
+            acum_min = cand
+        qs[idx] = acum_min
+    return [replace(r, q_fdr=float(qs[i])) for i, r in enumerate(resultados)]
+
+
 def _escribir_markdown(resumen: dict[str, Any], out_md: Path) -> None:
     lineas = [
         f"# Mini-Builder Kaggle — {resumen['fuente']} ({resumen['freq']}, solo DESC)",
         "",
         f"- Rango DESC: `{resumen['fecha_ini']} .. {resumen['fecha_fin']}` | Días hábiles DESC: `{resumen['n_dias_desc']}` | Barras: `{resumen['n_barras']}` | Cross-asset: `{resumen['cross_asset']}`",
-        f"- Fricción: `{resumen['friccion']}` pts | Nulos por bloque: `{resumen['n_nulos']}` | Tiempo: `{resumen['duracion_s']:.1f} s`",
-        f"- Combinaciones Fase 1: `{resumen['total_fase1']}` | Sobrevivientes (`t >= {resumen['t_min']}`, `delta_t >= {resumen['delta_t_min']}`, `pctl >= {resumen['pctl_min']:.2f}`, `ops/mes >= {resumen['ops_mes_min']}`): `{resumen['n_sobrevivientes']}`",
+        f"- Fricción: `{resumen['friccion']}` pts | Nulos (`{resumen['modo_nulo']}`): `{resumen['n_nulos']}` | Tiempo: `{resumen['duracion_s']:.1f} s`",
+        f"- Combinaciones Fase 1: `{resumen['total_fase1']}` | Sobrevivientes (`t >= {resumen['t_min']}`, `delta_t >= {resumen['delta_t_min']}`, `pctl >= {resumen['pctl_min']:.2f}`, `q_fdr <= {resumen['q_fdr_max']:.2f}`, `ops/mes >= {resumen['ops_mes_min']}`): `{resumen['n_sobrevivientes']}`",
         "",
-        "## Top mecanismos (Fase 1 t diario sin solapamiento + Fase 2 CPU Numba)",
-        "| Firma | t_diario | t_max_nulo | delta_t | pctl_nulo | ops/mes | Estado | F2 SL/TP PnL (n / t / MaxDD) | F2 Trail PnL (n / t / MaxDD) |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
+        "## Top mecanismos (Fase 1 norm ATR vs nulo con tendencia + FDR + Fase 2 en R)",
+        "| Firma | t_atr | t_max_nulo | delta_t | pctl_nulo | q_fdr | ops/mes | Estado | F2 SL/TP R (n / t / MaxDD) | F2 Trail R (n / t / MaxDD) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
     ]
     for fila in resumen["top_mecanismos"]:
         f2_sl = fila.get("fase2_sltp", {})
         f2_tr = fila.get("fase2_trail", {})
         s_sl = (
-            f"{f2_sl.get('pnl_total', 0.0):+.1f} ({f2_sl.get('n_trades', 0)} / t={f2_sl.get('t_trade', 0.0):+.2f} / DD={f2_sl.get('max_dd', 0.0):.0f})"
+            f"{f2_sl.get('pnl_R', 0.0):+.1f}R ({f2_sl.get('n_trades', 0)} / t={f2_sl.get('t_trade', 0.0):+.2f} / DD={f2_sl.get('max_dd_R', 0.0):.1f}R)"
             if f2_sl
             else "—"
         )
         s_tr = (
-            f"{f2_tr.get('pnl_total', 0.0):+.1f} ({f2_tr.get('n_trades', 0)} / t={f2_tr.get('t_trade', 0.0):+.2f} / DD={f2_tr.get('max_dd', 0.0):.0f})"
+            f"{f2_tr.get('pnl_R', 0.0):+.1f}R ({f2_tr.get('n_trades', 0)} / t={f2_tr.get('t_trade', 0.0):+.2f} / DD={f2_tr.get('max_dd_R', 0.0):.1f}R)"
             if f2_tr
             else "—"
         )
         lineas.append(
             f"| `{fila['firma']}` | {fila['t_real']:+.2f} | {fila['t_max_nulo']:+.2f} | **{fila['delta_t']:+.2f}** | "
-            f"{fila['pctl_nulo']:.2f} | {fila['ops_mes']:.1f} | `{fila['estado']}` | {s_sl} | {s_tr} |"
+            f"{fila['pctl_nulo']:.2f} | {fila['q_fdr']:.3f} | {fila['ops_mes']:.1f} | `{fila['estado']}` | {s_sl} | {s_tr} |"
         )
     out_md.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
@@ -132,8 +150,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--t-min", type=float, default=1.5)
     ap.add_argument("--delta-t-min", type=float, default=0.5)
     ap.add_argument("--pctl-min", type=float, default=0.90)
+    ap.add_argument("--q-fdr-max", type=float, default=0.10)
     ap.add_argument("--ops-mes-min", type=float, default=2.0)
     ap.add_argument("--rho-max", type=float, default=0.20)
+    ap.add_argument("--min-trades-f2", type=int, default=30)
     ap.add_argument("--top-fase2", type=int, default=20)
     ap.add_argument("--sin-gpu", action="store_true")
     default_out = "/kaggle/working" if Path("/kaggle/working").exists() else str(ROOT / "docs" / "research" / "mini_builder_local")
@@ -168,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         for s_params in compositor.expandir_celdas(sb.get("parametros")):
             sal_info = REGISTRO_SALIDAS[sid](datos, s_params, fric)
             blq = _bloque_dias_salida(sid, s_params)
-            nulos_NT = generar_nulos_retornos_barras(
+            nulos_NT = generar_nulos_con_tendencia(
                 sal_info["retornos_brutos"], datos.timestamps, n_nulos=args.nulos, bloque_dias=blq
             )
             res = compositor.ejecutar_fase1(
@@ -184,17 +204,19 @@ def main(argv: list[str] | None = None) -> int:
             )
             todos_f1.extend(res)
 
+    todos_f1 = _aplicar_fdr_bh(todos_f1)
     todos_f1.sort(key=lambda r: (r.pctl_nulo, r.delta_t, r.t_real), reverse=True)
     sobrevivientes = [
         r for r in todos_f1
         if r.t_real >= args.t_min
         and r.delta_t >= args.delta_t_min
         and r.pctl_nulo >= args.pctl_min
+        and r.q_fdr <= args.q_fdr_max
         and r.ops_mes >= args.ops_mes_min
         and abs(r.rho_canasta) <= args.rho_max
     ]
     a_evaluar_f2 = sobrevivientes[: args.top_fase2] if sobrevivientes else todos_f1[: min(args.top_fase2, len(todos_f1))]
-    estado_default = "CANDIDATO_F1" if sobrevivientes else "SOLO_DIAGNOSTICO"
+    sobrev_f1_set = {r.firma for r in sobrevivientes}
 
     top_filas: list[dict[str, Any]] = []
     if a_evaluar_f2:
@@ -211,19 +233,34 @@ def main(argv: list[str] | None = None) -> int:
         )
         for i, r in enumerate(a_evaluar_f2):
             d = asdict(r)
-            d["estado"] = estado_default
-            d["fase2_sltp"] = {
+            sl_dict = {
+                "unidad": "R",
                 "pnl_total": float(f2_sl["pnl_total"][i]),
+                "pnl_R": float(f2_sl["pnl_R"][i]),
                 "n_trades": int(f2_sl["n_trades"][i]),
                 "t_trade": float(f2_sl["t_trade"][i]),
                 "max_dd": float(f2_sl["max_dd"][i]),
+                "max_dd_R": float(f2_sl["max_dd_R"][i]),
             }
-            d["fase2_trail"] = {
+            tr_dict = {
+                "unidad": "R",
                 "pnl_total": float(f2_tr["pnl_total"][i]),
+                "pnl_R": float(f2_tr["pnl_R"][i]),
                 "n_trades": int(f2_tr["n_trades"][i]),
                 "t_trade": float(f2_tr["t_trade"][i]),
                 "max_dd": float(f2_tr["max_dd"][i]),
+                "max_dd_R": float(f2_tr["max_dd_R"][i]),
             }
+            pasa_sl = sl_dict["n_trades"] >= args.min_trades_f2 and sl_dict["t_trade"] >= 1.5 and sl_dict["pnl_R"] > 0.0
+            pasa_tr = tr_dict["n_trades"] >= args.min_trades_f2 and tr_dict["t_trade"] >= 1.5 and tr_dict["pnl_R"] > 0.0
+            if r.firma not in sobrev_f1_set:
+                d["estado"] = "SOLO_DIAGNOSTICO"
+            elif pasa_sl or pasa_tr:
+                d["estado"] = "CANDIDATO_F2_R"
+            else:
+                d["estado"] = "DESCARTADO_F2"
+            d["fase2_sltp"] = sl_dict
+            d["fase2_trail"] = tr_dict
             top_filas.append(d)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -238,10 +275,14 @@ def main(argv: list[str] | None = None) -> int:
         "cross_asset": sorted(datos.cross_asset.keys()),
         "friccion": fric,
         "n_nulos": args.nulos,
+        "modo_nulo": "circular_con_tendencia",
+        "unidad_f2": "R",
         "t_min": args.t_min,
         "delta_t_min": args.delta_t_min,
         "pctl_min": args.pctl_min,
+        "q_fdr_max": args.q_fdr_max,
         "ops_mes_min": args.ops_mes_min,
+        "min_trades_f2": args.min_trades_f2,
         "rho_max": args.rho_max,
         "total_fase1": len(todos_f1),
         "n_sobrevivientes": len(sobrevivientes),

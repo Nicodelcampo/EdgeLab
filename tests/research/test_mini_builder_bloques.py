@@ -196,8 +196,33 @@ def test_fase2_trailing_atr_conservador():
     )
     assert res["n_trades"][0] == 1
     assert res["pnl_total"][0] > 0.0
+    assert res["unidad"] == "R"
+    assert res["pnl_R"][0] == pytest.approx(res["pnl_total"][0])
     assert "t_trade" in res and "max_dd" in res
-    assert np.isfinite(res["t_trade"][0]) and res["max_dd"][0] >= 0.0
+    assert np.isfinite(res["t_trade"][0]) and res["max_dd_R"][0] >= 0.0
+
+
+def test_fase2_invariante_a_escala_en_unidades_R():
+    T = 80
+    rng = np.random.default_rng(71)
+    c = 100.0 + np.cumsum(rng.normal(0.05, 1.0, T))
+    o = np.r_[c[0], c[:-1]]
+    h = np.maximum(o, c) + 0.8
+    l = np.minimum(o, c) - 0.8
+    atr = np.full(T, 2.0)
+    senales = np.zeros((T, 1), dtype=np.int8)
+    senales[[5, 25, 45], 0] = 1
+    fric = 0.2
+
+    r1 = fase2_cpu_numba.simular_estado_cpu(o, h, l, c, atr, senales, sl_atr=1.5, tp_atr=3.0, max_barras=15, friccion=fric)
+    r10 = fase2_cpu_numba.simular_estado_cpu(
+        o * 10.0, h * 10.0, l * 10.0, c * 10.0, atr * 10.0, senales, sl_atr=1.5, tp_atr=3.0, max_barras=15, friccion=fric * 10.0
+    )
+    assert r1["unidad"] == "R" and r10["unidad"] == "R"
+    assert r1["n_trades"][0] == r10["n_trades"][0] > 0
+    assert r1["pnl_R"][0] == pytest.approx(r10["pnl_R"][0], rel=1e-6)
+    assert r1["t_trade"][0] == pytest.approx(r10["t_trade"][0], rel=1e-6)
+    assert r1["max_dd_R"][0] == pytest.approx(r10["max_dd_R"][0], rel=1e-6)
 
 
 def test_nan_en_precios_y_atr_no_contamina_metricas():

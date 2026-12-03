@@ -167,6 +167,49 @@ def generar_nulos_retornos_barras(
     return (signos_bar * r[None, :]).astype(np.float32)
 
 
+def generar_nulos_con_tendencia(
+    retornos_brutos_T: np.ndarray,
+    timestamps: pd.DatetimeIndex,
+    n_nulos: int = 20,
+    seed: int = 20261203,
+    bloque_dias: int = 1,
+) -> np.ndarray:
+    """Genera `n_nulos` series nulas por desplazamiento circular en días preservando drift, estacionalidad intradía y bloques."""
+    r = np.nan_to_num(np.asarray(retornos_brutos_T, dtype=np.float32).reshape(-1), nan=0.0, posinf=0.0, neginf=0.0)
+    T = len(r)
+    if T == 0 or n_nulos <= 0:
+        return np.zeros((max(n_nulos, 0), T), dtype=np.float32)
+
+    ts = pd.DatetimeIndex(timestamps)
+    fechas = ts.normalize().asi8
+    _, dia_idx = np.unique(fechas, return_inverse=True)
+    D = int(dia_idx.max()) + 1
+    rng = np.random.default_rng(int(seed))
+
+    if D < 4:
+        shifts = rng.integers(1, max(T, 2), size=int(n_nulos))
+        return np.vstack([np.roll(r, int(s)) for s in shifts]).astype(np.float32)
+
+    minutos = ts.hour.to_numpy(dtype=np.int32) * 60 + ts.minute.to_numpy(dtype=np.int32)
+    _, hora_idx = np.unique(minutos, return_inverse=True)
+    H = int(hora_idx.max()) + 1
+    mat = np.full((D, H), np.nan, dtype=np.float32)
+    mat[dia_idx, hora_idx] = r
+
+    min_shift = max(20, 4 * max(int(bloque_dias), 1))
+    if D <= 2 * min_shift:
+        min_shift = max(1, D // 4)
+    hi_shift = max(min_shift + 1, D - min_shift)
+    shifts = rng.integers(min_shift, hi_shift, size=int(n_nulos))
+
+    out = np.empty((int(n_nulos), T), dtype=np.float32)
+    for i, s in enumerate(shifts):
+        mat_rot = np.roll(mat, int(s), axis=0)
+        vals = mat_rot[dia_idx, hora_idx]
+        out[i] = np.where(np.isnan(vals), np.float32(0.0), vals)
+    return out
+
+
 def friccion_canonica(inst: str) -> float:
     """Devuelve la fricción round-trip canónica en puntos del instrumento."""
     clave = str(inst).upper().strip()
