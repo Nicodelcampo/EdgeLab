@@ -49,18 +49,30 @@ _INDICADOR_MAP = (
     ("CCI", "OSC_CCI"),
     ("Williams", "OSC_WPR"),
     ("Bollinger", "BB_BAND"),
+    ("BBBar", "BB_BAND"),
+    ("BBRange", "BB_BAND"),
     ("Keltner", "KC_CHANNEL"),
+    ("KCBar", "KC_CHANNEL"),
+    ("KCLower", "KC_CHANNEL"),
+    ("KCUpper", "KC_CHANNEL"),
+    ("MTKeltner", "KC_CHANNEL"),
     ("ADX", "ADX"),
     ("VWAP", "VWAP"),
     ("MACD", "MACD"),
     ("SuperTrend", "SUPERTREND"),
     ("ParabolicSAR", "PSAR"),
+    ("PSAR", "PSAR"),
     ("MovingAverage", "MA_TREND"),
     ("EMA", "MA_TREND"),
     ("SMA", "MA_TREND"),
+    ("LWMA", "MA_TREND"),
     ("Highest", "BREAKOUT_HL"),
     ("Lowest", "BREAKOUT_HL"),
     ("Donchian", "BREAKOUT_HL"),
+    ("BiggestRange", "RANGE_EXP"),
+    ("BarRange", "RANGE_EXP"),
+    ("ATRRising", "ATR"),
+    ("MTATR", "ATR"),
     ("BarHour", "TIME_SESSION"),
     ("BarDayOfWeek", "CALENDAR_DOW"),
     ("BarDayOfMonth", "CALENDAR_DOM"),
@@ -149,7 +161,7 @@ def parsear_firma_sqx(fuente: str | Path | bytes) -> FirmaMecanismo:
     nombre_def, raw = _leer_xml_bytes(fuente)
     root = ET.fromstring(raw)
     strat = root.find("./Strategy")
-    nombre = strat.attrib.get("name", nombre_def) if strat is not None else nombre_def
+    nombre = (strat.attrib.get("name", "").strip() if strat is not None else "") or nombre_def
 
     ordenes: set[str] = set()
     dirs: set[int] = set()
@@ -162,6 +174,7 @@ def parsear_firma_sqx(fuente: str | Path | bytes) -> FirmaMecanismo:
         then_el = rule.find("Then")
         has_entry = False
         has_close = False
+        has_signal_assign = False
 
         if then_el is not None:
             for item in then_el.iter("Item"):
@@ -186,11 +199,18 @@ def parsear_firma_sqx(fuente: str | Path | bytes) -> FirmaMecanismo:
                                 salidas.add("EOD_TIME")
                 elif "ClosePosition" in k or "Exit" in k:
                     has_close = True
+                elif "Assign" in k or k == "BooleanVariable":
+                    has_signal_assign = True
 
         if has_entry:
             n_entradas += 1
             if if_el is not None:
                 if_items.extend(list(if_el.iter("Item")))
+        elif has_signal_assign and not has_close:
+            if if_el is not None:
+                if_items.extend(list(if_el.iter("Item")))
+            if then_el is not None:
+                if_items.extend(list(then_el.iter("Item")))
         if has_close and if_el is not None:
             keys_close = {it.attrib.get("key", "") for it in if_el.iter("Item")}
             if any("BarHour" in x or "BarMinute" in x or "Time" in x for x in keys_close):
@@ -219,7 +239,7 @@ def parsear_firma_sqx(fuente: str | Path | bytes) -> FirmaMecanismo:
     else:
         salida = "SL_ONLY"
 
-    inds = _extraer_indicadores(if_items)
+    inds = _extraer_indicadores(root.iter("Item"))
     d1_shift0 = _detectar_d1_shift0(root)
     firma = f"{orden}|{'+'.join(inds)}|{salida}|{simetria}"
     return FirmaMecanismo(
