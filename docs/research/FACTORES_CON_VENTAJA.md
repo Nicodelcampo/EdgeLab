@@ -855,10 +855,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (78)
+## NO_REPETIR (79)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
+  - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
+  - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
+  - Siguiente: No repetir la grilla de 6.930 en otros activos. Si se sigue: pocas hipótesis con mecanismo declarado; la ruptura de ny_open se puede probar como una sola hipótesis en ES/YM DESC (no minados)
+  - Evidencia: `docs/research/mini_builder_m1nt8_nq_v2/MINI_BUILDER_RESULTADOS.md`, `docs/research/mini_builder_m1nt8_v2/PREREGISTRO.md`
 - **Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX, momentum, almuerzo, dato 08:30, hora grande, compresión GVZ/realizada, Asia, Londres→NY, viernes, post-COMEX (19 reglas que pasan fricción, stop 0,75·ATR20, salida por hora)** (`F-ORO-INTRADIA-NO-PAGA-COSTO`, 2026-12-01, sesion)
   - Efecto: DESC A5 2008–2025 (Kaggle M1NT8): 0/19 nominadas; brutos −0,04…+0,02 R con MDE 0,014–0,07 en las frecuentes; fricción ≈ 0,04 R → neto −0,02…−0,08. La venta hacia los fixings supera a su control (PM +0,018 p 0,043; AM +0,013 p 0,025) pero no pasa BH ni calibra: sesgo de horario, no operable
   - Dónde: GC M1 de NT8 2008–2025

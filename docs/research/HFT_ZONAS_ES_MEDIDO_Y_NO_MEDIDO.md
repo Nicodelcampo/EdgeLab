@@ -1807,3 +1807,9 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:**
   - el holdout A5 y el TERMINAL de las dos reglas;
   - variantes de stop.
+
+## 2026-12-03 — Mini-Builder v2, grilla masiva en NQ (Antigravity)
+
+- **MEDIDO:** 6.930 cruces H1 en NQ, meses DESC 2008–2025, contra 20 placebos circulares que conservan la tendencia, con BH: 0 con
+  q ≤ 0,10. La v1 (sin tendencia en el placebo y con barras solapadas) daba 384 falsos positivos.
+- **NO MEDIDO:** cada mecanismo como hipótesis única con potencia; la ruptura de ny_open en ES/YM; los meses REP (no se leyeron).
