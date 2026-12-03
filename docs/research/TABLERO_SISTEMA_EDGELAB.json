@@ -1,15 +1,15 @@
 {
-  "generado_en": "2026-12-03 01:15:36",
+  "generado_en": "2026-12-03 13:52:51",
   "resumen": {
     "kaggle_modulos": 8,
     "kaggle_C1": 0,
     "kaggle_C2": 1,
     "kaggle_C3": 2,
-    "sqx_aprobadas_v4": 11,
-    "sqx_pendientes_placebo": 4,
-    "k_nucleo": 12,
-    "neff_rho_010": 5.71,
-    "neff_rho_025": 3.2,
+    "sqx_aprobadas_v4": 13,
+    "sqx_pendientes_placebo": 1,
+    "k_nucleo": 14,
+    "neff_rho_010": 6.09,
+    "neff_rho_025": 3.29,
     "semaforo_compuerta_4": "EN_CONSTRUCCION"
   },
   "kaggle_modulos": [
@@ -71,7 +71,7 @@
     },
     {
       "modulo": "REV-EXTREMOS-MC",
-      "cortes": 5,
+      "cortes": 6,
       "C1": 0,
       "C2": 0,
       "C3": 0,
@@ -147,9 +147,9 @@
       "inst": "USDJPY",
       "ops": 468,
       "t": 2.56,
-      "semillas": 0,
-      "pctl_vs_placebo": null,
-      "estado_gate": "PEND_PLACEBO"
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
     },
     {
       "fuente": "SQX",
@@ -180,9 +180,9 @@
       "inst": "USDJPY",
       "ops": 468,
       "t": 2.19,
-      "semillas": 0,
-      "pctl_vs_placebo": null,
-      "estado_gate": "PEND_PLACEBO"
+      "semillas": 10,
+      "pctl_vs_placebo": 1.0,
+      "estado_gate": "APROBADA_V4"
     },
     {
       "fuente": "SQX",
@@ -326,17 +326,6 @@
       "semillas": 10,
       "pctl_vs_placebo": 1.0,
       "estado_gate": "APROBADA_V4"
-    },
-    {
-      "fuente": "SQX",
-      "estrategia": "J06__ES__u0.75",
-      "familia": "J06",
-      "inst": "ES",
-      "ops": 194,
-      "t": 1.07,
-      "semillas": 0,
-      "pctl_vs_placebo": null,
-      "estado_gate": "PEND_PLACEBO"
     }
   ]
 }

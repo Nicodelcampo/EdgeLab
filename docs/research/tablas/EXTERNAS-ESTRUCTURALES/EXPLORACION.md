@@ -3,37 +3,37 @@
 Generado por `edgelab/research/analizar_tabla.py`. Una celda por debajo del percentil 95 del nulo de la búsqueda no se distingue
 del azar; las de fricción > 0.08 R no son elegibles. Lo que se congele se prueba en datos no mirados (`congelar`).
 
-## todos — 50983 eventos, 124 celdas
+## todos — 83370 eventos, 124 celdas
 
-Nulo de la búsqueda: mejor t por azar mediana 2.16, p95 3.10.
+Nulo de la búsqueda: mejor t por azar mediana 2.20, p95 3.03.
 
 | definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ES3 | P_obj_stop_fin | vwapD_lejos_hacia | 53 | +0.230 | +0.163 | +1.12 | 4 | 0.128 | 0.063 | no |
-| ES4 | P_obj_stop_fin | ivr_20 | 937 | +0.083 | +0.020 | +0.74 | 4 | 0.217 | 0.054 | no |
-| ES2 | P_obj_stop_fin | vwapNY_hacia | 39 | +0.208 | +0.120 | +0.68 | 4 | 0.254 | 0.077 | no |
-| ES4 | P_obj_stop_fin | vwapD_contra | 91 | +0.122 | +0.054 | +0.60 | 3 | 0.271 | 0.057 | no |
-| ES4 | P_obj_stop_fin | vwapNY_contra | 34 | +0.075 | +0.011 | +0.08 | 3 | 0.472 | 0.051 | no |
-| ES8 | P_obj_stop_fin | vwapNY_hacia | 159 | +0.070 | -0.002 | -0.04 | 3 | 0.512 | 0.065 | no |
-| ES8 | P_obj_stop_fin | vwapNY_lejos_hacia | 48 | +0.042 | -0.026 | -0.21 | 2 | 0.579 | 0.070 | no |
-| ES4 | P_obj_stop_fin | vwapNY_lejos | 1893 | +0.063 | -0.006 | -0.31 | 2 | 0.644 | 0.059 | no |
-| ES4 | P_obj_stop_fin | vwap_ambos_contra | 32 | +0.018 | -0.044 | -0.33 | 2 | 0.622 | 0.051 | no |
-| ES4 | P_obj_stop_fin | no_fomc | 2023 | +0.063 | -0.006 | -0.33 | 2 | 0.613 | 0.059 | no |
-| ES4 | P_obj_stop_fin | vwapNY_lejos_hacia | 1889 | +0.063 | -0.006 | -0.34 | 2 | 0.645 | 0.059 | no |
-| ES8 | P_obj_stop_fin | vwap_ambos_hacia | 57 | +0.046 | -0.033 | -0.35 | 2 | 0.629 | 0.078 | no |
-| ES8 | P_obj_stop_fin | vwapD_hacia | 100 | +0.051 | -0.025 | -0.35 | 2 | 0.634 | 0.073 | no |
-| ES4 | P_obj_stop_fin | vix_40 | 2031 | +0.063 | -0.007 | -0.37 | 2 | 0.658 | 0.060 | no |
-| ES4 | P_obj_stop_fin | sin_early_close | 2077 | +0.061 | -0.008 | -0.44 | 2 | 0.659 | 0.059 | no |
-| ES4 | P_obj_stop_fin | todos | 2117 | +0.060 | -0.010 | -0.53 | 2 | 0.721 | 0.059 | no |
-| ES4 | P_obj_stop_fin | vwapNY_hacia | 2083 | +0.060 | -0.010 | -0.54 | 2 | 0.723 | 0.060 | no |
-| ES4 | P_obj_stop_fin | vwapD_hacia | 2026 | +0.057 | -0.012 | -0.68 | 2 | 0.777 | 0.060 | no |
-| ES4 | P_obj_stop_fin | vwap_ambos_hacia | 2024 | +0.056 | -0.013 | -0.72 | 2 | 0.777 | 0.060 | no |
-| ES4 | P_obj_stop_fin | vix_bajo | 1710 | +0.059 | -0.015 | -0.77 | 2 | 0.799 | 0.063 | no |
-| ES6 | P_obj_stop_fin | vwapNY_contra | 841 | +0.040 | -0.022 | -0.84 | 2 | 0.808 | 0.051 | no |
-| ES6 | P_obj_stop_fin | vwap_ambos_contra | 206 | +0.014 | -0.051 | -0.99 | 2 | 0.843 | 0.056 | no |
-| ES5 | P_obj_stop_fin | vwapNY_lejos | 891 | +0.031 | -0.047 | -1.24 | 1 | 0.893 | 0.064 | no |
-| ES5 | P_obj_stop_fin | vwapD_lejos | 950 | +0.028 | -0.048 | -1.32 | 1 | 0.916 | 0.062 | no |
-| ES5 | P_obj_stop_fin | vwapNY_lejos_hacia | 152 | -0.047 | -0.120 | -1.33 | 1 | 0.904 | 0.058 | no |
+| ES3 | P_obj_stop_fin | vwapNY_lejos_hacia | 41 | +0.323 | +0.220 | +1.23 | 4 | 0.106 | 0.073 | no |
+| ES4 | P_obj_stop_fin | vwap_ambos_contra | 45 | -0.004 | -0.098 | -0.74 | 3 | 0.797 | 0.074 | no |
+| ES4 | P_obj_stop_fin | vwapD_contra | 135 | +0.030 | -0.071 | -0.87 | 2 | 0.829 | 0.080 | no |
+| ES3 | P_obj_stop_fin | vwap_ambos_hacia | 172 | -0.006 | -0.100 | -1.16 | 1 | 0.875 | 0.073 | no |
+| ES3 | P_obj_stop_fin | vwapNY_hacia | 173 | -0.007 | -0.101 | -1.17 | 1 | 0.903 | 0.073 | no |
+| ES4 | P_obj_stop_fin | ivr_20 | 1494 | +0.042 | -0.043 | -1.84 | 1 | 0.982 | 0.068 | no |
+| ES8 | P_obj_stop_fin | vwapNY_hacia | 230 | +0.006 | -0.087 | -1.86 | 1 | 0.978 | 0.079 | no |
+| ES6 | P_obj_stop_fin | vwapNY_contra | 1011 | +0.032 | -0.044 | -1.91 | 0 | 0.973 | 0.058 | no |
+| ES6 | P_obj_stop_fin | vwap_ambos_contra | 268 | -0.003 | -0.090 | -1.92 | 1 | 0.976 | 0.065 | no |
+| ES5 | P_obj_stop_fin | vwapNY_lejos_hacia | 241 | -0.052 | -0.156 | -1.99 | 0 | 0.985 | 0.079 | no |
+| ES3 | P_obj_stop_fin | ivr_20 | 3372 | +0.044 | -0.048 | -2.39 | 0 | 1.000 | 0.073 | no |
+| ES8 | P_obj_stop_fin | ivr_20 | 709 | +0.003 | -0.076 | -2.62 | 1 | 0.996 | 0.062 | no |
+| ES2 | P_obj_stop_fin | ivr_20 | 3603 | +0.034 | -0.046 | -3.18 | 1 | 1.000 | 0.062 | no |
+| ES8 | P_obj_stop_fin | vwapD_lejos | 979 | +0.009 | -0.075 | -3.20 | 0 | 1.000 | 0.067 | no |
+| ES8 | P_obj_stop_fin | vwapNY_lejos | 993 | -0.003 | -0.089 | -3.69 | 0 | 1.000 | 0.069 | no |
+| ES8 | P_obj_stop_fin | vwap_ambos_contra | 1276 | +0.009 | -0.077 | -3.75 | 0 | 1.000 | 0.068 | no |
+| ES3 | P_obj_stop_fin | vwapD_lejos | 5270 | +0.040 | -0.055 | -3.77 | 0 | 1.000 | 0.075 | no |
+| ES8 | P_obj_stop_fin | vwapD_contra | 1423 | +0.011 | -0.075 | -3.91 | 0 | 1.000 | 0.069 | no |
+| ES8 | P_obj_stop_fin | vwapNY_contra | 1358 | +0.006 | -0.081 | -4.02 | 0 | 1.000 | 0.069 | no |
+| ES2 | P_obj_stop_fin | no_fomc | 7906 | +0.048 | -0.040 | -4.14 | 0 | 1.000 | 0.067 | no |
+| ES8 | P_obj_stop_fin | vix_40 | 1509 | +0.009 | -0.081 | -4.19 | 0 | 1.000 | 0.072 | no |
+| ES4 | P_obj_stop_fin | vwapNY_lejos | 3113 | +0.028 | -0.068 | -4.26 | 1 | 1.000 | 0.076 | no |
+| ES2 | P_obj_stop_fin | vix_bajo | 6761 | +0.048 | -0.046 | -4.27 | 0 | 1.000 | 0.071 | no |
+| ES4 | P_obj_stop_fin | vwapNY_lejos_hacia | 3107 | +0.028 | -0.068 | -4.28 | 1 | 1.000 | 0.076 | no |
+| ES8 | P_obj_stop_fin | vix_bajo | 1275 | +0.004 | -0.090 | -4.31 | 0 | 1.000 | 0.074 | no |
 
 ### Calibración histórica de confianza (V3)
 
@@ -41,11 +41,55 @@ Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0
 
 | definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |
 |---|---|---|---|---|---|---|---|
-| ES3 | vwapD_lejos_hacia | +1.12 | +0.04 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| ES4 | ivr_20 | +0.74 | -0.35 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| ES2 | vwapNY_hacia | +0.68 | -0.40 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| ES4 | vwapD_contra | +0.60 | -0.49 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| ES4 | vwapNY_contra | +0.08 | -1.01 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES3 | vwapNY_lejos_hacia | +1.23 | +0.14 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES4 | vwap_ambos_contra | -0.74 | -1.83 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES4 | vwapD_contra | -0.87 | -1.96 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES3 | vwap_ambos_hacia | -1.16 | -2.24 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES3 | vwapNY_hacia | -1.17 | -2.26 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+
+## M1NT8:6B/DESC — 12494 eventos, 110 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 2.08, p95 3.23.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ES3 | P_obj_stop_fin | ivr_20 | 515 | +0.081 | +0.013 | +0.29 | 3 | 0.397 | 0.065 | no |
+| ES6 | P_obj_stop_fin | vwapNY_contra | 67 | +0.091 | +0.022 | +0.27 | 3 | 0.398 | 0.070 | no |
+| ES3 | P_obj_stop_fin | vwapD_lejos | 833 | +0.079 | +0.005 | +0.16 | 3 | 0.444 | 0.071 | no |
+| ES3 | P_obj_stop_fin | vwapD_hacia | 51 | +0.086 | +0.018 | +0.13 | 4 | 0.460 | 0.067 | no |
+| ES5 | P_obj_stop_fin | vwapNY_hacia | 81 | +0.069 | -0.010 | -0.09 | 3 | 0.526 | 0.076 | no |
+| ES3 | P_obj_stop_fin | vwapNY_lejos | 957 | +0.070 | -0.003 | -0.09 | 3 | 0.532 | 0.071 | no |
+| ES3 | P_obj_stop_fin | vix_bajo | 760 | +0.068 | -0.010 | -0.27 | 3 | 0.589 | 0.075 | no |
+| ES3 | P_obj_stop_fin | no_fomc | 951 | +0.063 | -0.010 | -0.31 | 3 | 0.617 | 0.071 | no |
+| ES3 | P_obj_stop_fin | sin_early_close | 976 | +0.059 | -0.013 | -0.42 | 3 | 0.654 | 0.071 | no |
+| ES6 | P_obj_stop_fin | vwapD_contra | 77 | +0.023 | -0.044 | -0.45 | 2 | 0.684 | 0.069 | no |
+| ES3 | P_obj_stop_fin | vwapNY_contra | 992 | +0.058 | -0.014 | -0.46 | 2 | 0.684 | 0.071 | no |
+| ES3 | P_obj_stop_fin | todos | 1009 | +0.057 | -0.016 | -0.50 | 2 | 0.685 | 0.071 | no |
+| ES3 | P_obj_stop_fin | vwap_ambos_contra | 958 | +0.056 | -0.017 | -0.54 | 2 | 0.689 | 0.071 | no |
+| ES3 | P_obj_stop_fin | vwapD_contra | 958 | +0.056 | -0.017 | -0.54 | 2 | 0.689 | 0.071 | no |
+| ES6 | P_obj_stop_fin | vwapNY_lejos_hacia | 639 | +0.051 | -0.019 | -0.69 | 1 | 0.769 | 0.068 | no |
+| ES6 | P_obj_stop_fin | ivr_20 | 414 | +0.040 | -0.024 | -0.71 | 2 | 0.770 | 0.062 | no |
+| ES3 | P_obj_stop_fin | vix_40 | 954 | +0.051 | -0.023 | -0.72 | 2 | 0.770 | 0.072 | no |
+| ES6 | P_obj_stop_fin | vwapNY_lejos | 661 | +0.048 | -0.023 | -0.84 | 1 | 0.800 | 0.069 | no |
+| ES6 | P_obj_stop_fin | vwapD_hacia | 805 | +0.048 | -0.023 | -0.96 | 1 | 0.823 | 0.068 | no |
+| ES6 | P_obj_stop_fin | vwap_ambos_hacia | 759 | +0.045 | -0.025 | -1.02 | 1 | 0.852 | 0.068 | no |
+| ES6 | P_obj_stop_fin | todos | 882 | +0.045 | -0.025 | -1.06 | 2 | 0.848 | 0.068 | no |
+| ES6 | P_obj_stop_fin | vwapD_lejos | 527 | +0.041 | -0.030 | -1.07 | 2 | 0.859 | 0.070 | no |
+| ES6 | P_obj_stop_fin | vwapNY_hacia | 815 | +0.042 | -0.029 | -1.17 | 2 | 0.883 | 0.068 | no |
+| ES6 | P_obj_stop_fin | vix_40 | 831 | +0.043 | -0.029 | -1.20 | 1 | 0.877 | 0.069 | no |
+| ES6 | P_obj_stop_fin | sin_early_close | 862 | +0.042 | -0.028 | -1.20 | 2 | 0.885 | 0.068 | no |
+
+### Calibración histórica de confianza (V3)
+
+Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0.43, pesos={'C1': 1.0, 'C2': 0.6, 'C3': 0.25, 'C4': 0.0}
+
+| definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |
+|---|---|---|---|---|---|---|---|
+| ES3 | ivr_20 | +0.29 | -0.79 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES6 | vwapNY_contra | +0.27 | -0.80 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES3 | vwapD_lejos | +0.16 | -0.91 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES3 | vwapD_hacia | +0.13 | -0.94 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| ES5 | vwapNY_hacia | -0.09 | -1.16 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 
 ## M1NT8:6E/DESC — 12511 eventos, 110 celdas
 
@@ -221,4 +265,18 @@ Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0
 | ES8 | vwapD_contra | -0.77 | -1.84 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 | ES8 | todos | -0.80 | -1.87 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 | ES8 | vwap_ambos_contra | -0.82 | -1.90 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+
+## M1NT8:ZB/DESC — 8532 eventos, 111 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 2.15, p95 3.10.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## M1NT8:ZN/DESC — 11361 eventos, 114 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 2.06, p95 2.97.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
 

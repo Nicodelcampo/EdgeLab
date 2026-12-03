@@ -165,7 +165,7 @@ def traer(modulo=None):
         if not js.exists(): pend.append((L["slug"], "sin salida (¿ERROR_KERNEL.txt?)")); continue
         viejo = codigo_vigente(json.loads(js.read_text(encoding="utf-8")), ROOT)
         if viejo:
-            for ext in ("json", "csv.gz"): (dest / f"{nom}.{ext}").rename(dest / f"{nom}.NO_VIGENTE.{ext}")
+            for ext in ("json", "csv.gz"): (dest / f"{nom}.{ext}").replace(dest / f"{nom}.NO_VIGENTE.{ext}")
             pend.append((L["slug"], f"NO VIGENTE ({viejo[:3]}): no se interpreta; relanzar")); continue
         print("traída", nom)
     for p in pend: print("pendiente", *p)

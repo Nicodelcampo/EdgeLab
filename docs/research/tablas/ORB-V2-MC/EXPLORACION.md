@@ -3,37 +3,37 @@
 Generado por `edgelab/research/analizar_tabla.py`. Una celda por debajo del percentil 95 del nulo de la búsqueda no se distingue
 del azar; las de fricción > 0.08 R no son elegibles. Lo que se congele se prueba en datos no mirados (`congelar`).
 
-## todos — 63377 eventos, 58 celdas
+## todos — 98999 eventos, 58 celdas
 
-Nulo de la búsqueda: mejor t por azar mediana 1.81, p95 2.83.
+Nulo de la búsqueda: mejor t por azar mediana 1.79, p95 2.86.
 
 | definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
 |---|---|---|---|---|---|---|---|---|---|---|
-| V6_ORB30_FADE | P_obj_stop_fin_t | vwap_ambos_contra | 43 | +0.083 | +0.039 | +0.30 | 4 | 0.399 | 0.037 | no |
-| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_contra | 79 | +0.048 | +0.000 | +0.00 | 3 | 0.512 | 0.045 | no |
-| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_contra | 66 | +0.022 | -0.014 | -0.13 | 4 | 0.571 | 0.028 | no |
-| V1_ORB5_ATR | P_obj_stop_fin_t | vwapD_lejos_hacia | 1049 | +0.046 | -0.004 | -0.18 | 2 | 0.579 | 0.043 | no |
-| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapD_lejos_hacia | 452 | +0.044 | -0.006 | -0.18 | 1 | 0.578 | 0.042 | no |
-| V5_ORB30_GAP | P_obj_stop_fin_t | vwap_ambos_hacia | 38 | +0.004 | -0.050 | -0.44 | 3 | 0.682 | 0.045 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_lejos_hacia | 132 | -0.000 | -0.062 | -0.83 | 1 | 0.811 | 0.055 | no |
-| V5_ORB30_GAP | P_obj_stop_fin_t | vwapD_hacia | 137 | -0.004 | -0.057 | -0.98 | 2 | 0.836 | 0.045 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapD_hacia | 299 | +0.009 | -0.050 | -1.10 | 1 | 0.859 | 0.051 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwap_ambos_hacia | 260 | -0.001 | -0.062 | -1.32 | 1 | 0.905 | 0.054 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_hacia | 611 | +0.014 | -0.041 | -1.38 | 2 | 0.926 | 0.048 | no |
-| V5_ORB30_GAP | P_obj_stop_fin_t | vwapNY_hacia | 91 | -0.083 | -0.132 | -1.63 | 1 | 0.951 | 0.042 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_contra | 2539 | +0.021 | -0.020 | -1.77 | 0 | 0.970 | 0.034 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | todos | 2540 | +0.021 | -0.020 | -1.78 | 0 | 0.972 | 0.034 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_lejos | 2504 | +0.020 | -0.021 | -1.82 | 0 | 0.973 | 0.034 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwap_ambos_contra | 2530 | +0.020 | -0.021 | -1.82 | 0 | 0.967 | 0.034 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_contra | 2531 | +0.020 | -0.021 | -1.82 | 0 | 0.969 | 0.034 | no |
-| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapD_lejos | 4154 | +0.022 | -0.022 | -1.89 | 1 | 0.971 | 0.037 | no |
-| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_lejos | 2495 | +0.018 | -0.023 | -2.04 | 0 | 0.976 | 0.034 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_lejos | 2006 | +0.011 | -0.041 | -2.24 | 0 | 0.989 | 0.043 | no |
-| V1_ORB5_ATR | P_obj_stop_fin_t | vwapNY_lejos_hacia | 2571 | +0.012 | -0.034 | -2.29 | 0 | 0.992 | 0.039 | no |
-| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapNY_lejos_hacia | 1228 | -0.005 | -0.051 | -2.37 | 0 | 0.994 | 0.039 | no |
-| V5_ORB30_GAP | P_obj_stop_fin_t | vwapD_lejos | 7336 | +0.024 | -0.023 | -2.69 | 1 | 0.998 | 0.040 | no |
-| V5_ORB30_GAP | P_obj_stop_fin_t | vwapNY_lejos | 7662 | +0.025 | -0.023 | -2.75 | 1 | 0.999 | 0.040 | no |
-| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_contra | 2545 | +0.004 | -0.046 | -2.87 | 1 | 0.999 | 0.041 | no |
+| V5_ORB30_GAP | P_obj_stop_fin_t | vwap_ambos_hacia | 58 | +0.048 | -0.022 | -0.22 | 2 | 0.600 | 0.056 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_contra | 142 | +0.048 | -0.030 | -0.42 | 3 | 0.669 | 0.069 | no |
+| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_lejos_hacia | 181 | +0.048 | -0.027 | -0.43 | 2 | 0.680 | 0.064 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwapD_lejos_hacia | 1483 | +0.044 | -0.016 | -0.82 | 1 | 0.814 | 0.050 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwap_ambos_contra | 59 | -0.031 | -0.090 | -0.83 | 2 | 0.810 | 0.045 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_contra | 82 | -0.048 | -0.097 | -1.04 | 2 | 0.862 | 0.035 | no |
+| V5_ORB30_GAP | P_obj_stop_fin_t | vwapD_hacia | 194 | +0.003 | -0.064 | -1.18 | 1 | 0.900 | 0.053 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapD_lejos_hacia | 677 | +0.027 | -0.037 | -1.25 | 1 | 0.906 | 0.051 | no |
+| V5_ORB30_GAP | P_obj_stop_fin_t | vwapNY_hacia | 146 | -0.033 | -0.094 | -1.37 | 2 | 0.926 | 0.051 | no |
+| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapD_hacia | 392 | +0.016 | -0.057 | -1.41 | 1 | 0.924 | 0.060 | no |
+| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwap_ambos_hacia | 337 | +0.003 | -0.069 | -1.63 | 1 | 0.953 | 0.062 | no |
+| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_hacia | 897 | +0.019 | -0.056 | -2.09 | 1 | 0.986 | 0.062 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwapNY_lejos_hacia | 4033 | +0.031 | -0.030 | -2.32 | 1 | 0.997 | 0.049 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapNY_lejos_hacia | 1945 | +0.009 | -0.053 | -2.94 | 0 | 1.000 | 0.048 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_lejos | 3957 | +0.028 | -0.028 | -2.94 | 0 | 0.999 | 0.043 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_contra | 3997 | +0.028 | -0.028 | -2.98 | 0 | 1.000 | 0.043 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwap_ambos_contra | 3986 | +0.028 | -0.028 | -2.99 | 0 | 1.000 | 0.043 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_contra | 3987 | +0.028 | -0.028 | -2.99 | 0 | 1.000 | 0.043 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | todos | 4000 | +0.028 | -0.029 | -3.00 | 0 | 0.999 | 0.043 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_lejos | 3933 | +0.026 | -0.031 | -3.22 | 0 | 1.000 | 0.043 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_hacia | 1940 | -0.011 | -0.083 | -3.96 | 0 | 1.000 | 0.062 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | todos | 2022 | -0.012 | -0.084 | -4.07 | 0 | 1.000 | 0.061 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwap_ambos_hacia | 1857 | -0.016 | -0.088 | -4.10 | 0 | 1.000 | 0.061 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_hacia | 1880 | -0.017 | -0.088 | -4.11 | 0 | 1.000 | 0.061 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_lejos_hacia | 1622 | -0.021 | -0.095 | -4.18 | 0 | 1.000 | 0.064 | no |
 
 ### Calibración histórica de confianza (V3)
 
@@ -41,11 +41,55 @@ Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0
 
 | definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |
 |---|---|---|---|---|---|---|---|
-| V6_ORB30_FADE | vwap_ambos_contra | +0.30 | -0.69 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| V6_ORB30_FADE | vwapD_contra | +0.00 | -1.00 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| V6_ORB30_FADE | vwapNY_contra | -0.13 | -1.13 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| V1_ORB5_ATR | vwapD_lejos_hacia | -0.18 | -1.18 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
-| V2_NOISE_STRUCT | vwapD_lejos_hacia | -0.18 | -1.18 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V5_ORB30_GAP | vwap_ambos_hacia | -0.22 | -1.22 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V6_ORB30_FADE | vwapD_contra | -0.42 | -1.42 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V4_DRIVE30_NEUTRO | vwapNY_lejos_hacia | -0.43 | -1.43 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V1_ORB5_ATR | vwapD_lejos_hacia | -0.82 | -1.82 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V6_ORB30_FADE | vwap_ambos_contra | -0.83 | -1.83 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+
+## M1NT8:6B/DESC — 11973 eventos, 53 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 1.75, p95 2.97.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_hacia | 57 | +0.118 | +0.073 | +0.58 | 3 | 0.282 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_lejos | 38 | +0.102 | +0.059 | +0.39 | 3 | 0.348 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | todos | 60 | +0.088 | +0.044 | +0.36 | 2 | 0.362 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_lejos_hacia | 36 | +0.088 | +0.045 | +0.29 | 2 | 0.403 | 0.044 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwapNY_lejos_hacia | 658 | +0.055 | +0.008 | +0.29 | 3 | 0.407 | 0.046 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_lejos | 48 | +0.058 | +0.014 | +0.12 | 2 | 0.445 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapNY_lejos_hacia | 48 | +0.058 | +0.014 | +0.12 | 2 | 0.445 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwap_ambos_hacia | 52 | +0.060 | +0.015 | +0.12 | 4 | 0.452 | 0.044 | no |
+| V6_ORB30_FADE | P_obj_stop_fin_t | vwapD_hacia | 52 | +0.060 | +0.015 | +0.12 | 4 | 0.452 | 0.044 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwapD_lejos_hacia | 197 | +0.051 | +0.004 | +0.07 | 1 | 0.462 | 0.047 | no |
+| V4_DRIVE30_NEUTRO | P_obj_stop_fin_t | vwapNY_hacia | 77 | +0.019 | -0.038 | -0.39 | 2 | 0.651 | 0.056 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_contra | 665 | +0.025 | -0.019 | -0.98 | 0 | 0.843 | 0.042 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwap_ambos_contra | 665 | +0.025 | -0.019 | -0.98 | 0 | 0.843 | 0.042 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_lejos | 666 | +0.025 | -0.019 | -0.99 | 1 | 0.835 | 0.042 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapD_lejos_hacia | 90 | -0.033 | -0.079 | -1.00 | 1 | 0.839 | 0.045 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapNY_lejos | 955 | +0.022 | -0.025 | -1.02 | 3 | 0.864 | 0.047 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwap_ambos_hacia | 425 | +0.011 | -0.036 | -1.02 | 2 | 0.849 | 0.046 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapNY_lejos_hacia | 306 | +0.003 | -0.043 | -1.02 | 2 | 0.842 | 0.044 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapD_contra | 667 | +0.024 | -0.021 | -1.05 | 1 | 0.851 | 0.042 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwap_ambos_hacia | 918 | +0.020 | -0.027 | -1.11 | 1 | 0.870 | 0.047 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | todos | 669 | +0.023 | -0.022 | -1.12 | 0 | 0.873 | 0.042 | no |
+| V3_DUAL_THRUST_EOD | P_obj_stop_fin_t | vwapNY_lejos | 659 | +0.022 | -0.023 | -1.15 | 0 | 0.874 | 0.042 | no |
+| V5_ORB30_GAP | P_obj_stop_fin_t | vwapNY_hacia | 34 | -0.122 | -0.169 | -1.20 | 1 | 0.873 | 0.050 | no |
+| V1_ORB5_ATR | P_obj_stop_fin_t | vwapD_hacia | 1122 | +0.020 | -0.027 | -1.22 | 2 | 0.889 | 0.046 | no |
+| V2_NOISE_STRUCT | P_obj_stop_fin_t | vwapD_hacia | 527 | +0.001 | -0.045 | -1.40 | 1 | 0.916 | 0.045 | no |
+
+### Calibración histórica de confianza (V3)
+
+Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0.43, pesos={'C1': 1.0, 'C2': 0.6, 'C3': 0.25, 'C4': 0.0}
+
+| definición | filtro | t obs | t adj(M) | banda | peso | veredicto cartera | OOS equiv. (Sh / Tim) |
+|---|---|---|---|---|---|---|---|
+| V6_ORB30_FADE | vwapNY_hacia | +0.58 | -0.40 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V6_ORB30_FADE | vwapD_lejos | +0.39 | -0.60 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V6_ORB30_FADE | todos | +0.36 | -0.62 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V6_ORB30_FADE | vwapD_lejos_hacia | +0.29 | -0.70 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+| V1_ORB5_ATR | vwapNY_lejos_hacia | +0.28 | -0.70 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 
 ## M1NT8:6E/DESC — 12703 eventos, 53 celdas
 
@@ -310,4 +354,18 @@ Confianza V3 [Solo_C1 | N_eff objetivo=3]: Sh_tot=+0.93, Sh_timing=+0.79, p10=-0
 | V3_DUAL_THRUST_EOD | vwapD_lejos | +0.21 | -0.78 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 | V3_DUAL_THRUST_EOD | vwapD_contra | +0.01 | -0.98 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
 | V3_DUAL_THRUST_EOD | todos | +0.01 | -0.98 | `C4` | 0.00 | `DESCARTAR_C4` | -0.29 / +0.14 |
+
+## M1NT8:ZB/DESC — 10140 eventos, 52 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 1.70, p95 2.82.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## M1NT8:ZN/DESC — 13509 eventos, 53 celdas
+
+Nulo de la búsqueda: mejor t por azar mediana 1.86, p95 2.86.
+
+| definición | ejecución | filtro | n | R bruto | R neto | t | bloques + | p | fricción R | ¿sobre el nulo? |
+|---|---|---|---|---|---|---|---|---|---|---|
 
