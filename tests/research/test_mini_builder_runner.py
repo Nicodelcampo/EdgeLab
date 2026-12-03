@@ -151,3 +151,13 @@ def test_empacar_kaggle_genera_bundle_compilable(tmp_path):
     out = empacar_kaggle.empacar(dest)
     assert out.exists() and out.stat().st_size > 10_000
     py_compile.compile(str(out), doraise=True)
+
+
+def test_mas_de_30_hipotesis_no_nomina_candidatas():
+    """2026-12-03: una grilla masiva sólo da diagnóstico (F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO)."""
+    import inspect
+    from tools.kaggle_mini_builder import run_kaggle_mini_builder as R
+    assert R.MAX_HIPOTESIS == 30
+    src = inspect.getsource(R)
+    assert "exploracion_masiva = len(todos_f1) > args.max_hipotesis" in src
+    assert "EXPLORACION_MASIVA_SOLO_DIAGNOSTICO" in src

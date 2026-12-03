@@ -15,6 +15,13 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 - **0 edges promovidos.**
 - **Fábrica SQX:** la sesión local completó la tanda T4 (12/12), sumó T5 (USDJPY/ES), el Builder V2 con sus nulos y un selector V3
   «antidelución» (`fabrica_sqx_20261130/SELECCION_V3.json`, `VIVO.md`). Es exploratorio: la lectura REP única sigue sin hacerse.
+- **Mini-Builder v2 (Antigravity):** 0/6.930 contra un placebo que conserva la tendencia de NQ. Desde ahora, más de 30 hipótesis sólo da
+  diagnóstico (`MAX_HIPOTESIS` en `run_kaggle_mini_builder.py`).
+- **NYO_RUPTURA** (`nyo_ruptura_20261203/RESULTADO.md`): la ruptura comprada en la apertura de Nueva York informa en ES y YM (+0,10 y
+  +0,13 R contra comprar sin ruptura, pasa BH) pero el neto por operación es ≈ 0. Pista para usar como filtro, no regla sola.
+- **Builder V2:** validación pre-registrada en 2012–2026 DESC (14 mecanismos; el extractor promovía Sharpe OOS negativos y se corrigió).
+  Falta la exportación desde SQX (tarea E del handoff de la sesión local).
+- **MetaSimu V3:** a forward en la foto mensual, sin tamaño.
 
 ## Estado al 2026-12-01
 

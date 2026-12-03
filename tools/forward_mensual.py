@@ -34,6 +34,11 @@ SALIDAS = {
 }
 TESOROS = dict(id="TESOROS_FIN_MES_LARGO", regla="comprar TLT/IEF (o ZN/ZF) al cierre del antepenúltimo día hábil del mes, vender al cierre "
                "del último", origen="docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md")
+# 2026-12-03: regla de cartera del Meta-Simulador V3, a forward SIN subir la confianza (es la mejor de 12 configuraciones sobre 16 años,
+# P(OOS>0) 0,81, p10 del Sharpe −0,25). Se congela y se mide; no da tamaño.
+METASIMU_V3 = dict(id="METASIMU_V3_C1_NEFF3", regla="canasta escalonada C1 1,0 / C2 0,6 / C3 0,25 / C4 0, N_eff objetivo 3 (rango 3–8), "
+                   "regenerada cada 12 meses, 10 % de volatilidad causal", nivel="PISTA (sin tamaño)",
+                   origen="docs/research/metasimu_confianza_v3_20261201/RESULTADO.md")
 
 
 def _sha(p: Path) -> str:
@@ -59,7 +64,7 @@ def foto(mes: str | None = None) -> dict:
              for x in E.clasificar(libro, cfg) if x["nivel"] != "PISTA"]
     motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3T_2026"]
     f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
-             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS])
+             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS, METASIMU_V3])
     DIR.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
     with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:

@@ -40,6 +40,10 @@ from tools.kaggle_mini_builder.loader_datos import (  # noqa: E402
 )
 
 CATALOGO_DEFECTO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
+# 2026-12-03 (paso 4 tras la v2): con 6.930 cruces el FDR exige z > 4,2 sobre el placebo con tendencia y ninguna ventaja realista llega.
+# Una corrida que nomina candidatas tiene a lo sumo 30 hipótesis, cada una con su mecanismo declarado en el pre-registro; más que eso es
+# exploración masiva y sólo da diagnóstico.
+MAX_HIPOTESIS = 30
 BARRAS_POR_MES_FREQ = {"1h": 440.0, "60min": 440.0, "15min": 1760.0, "5min": 5280.0, "1D": 21.0, "1d": 21.0}
 
 
@@ -155,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rho-max", type=float, default=0.20)
     ap.add_argument("--min-trades-f2", type=int, default=30)
     ap.add_argument("--top-fase2", type=int, default=20)
+    ap.add_argument("--max-hipotesis", type=int, default=MAX_HIPOTESIS,
+                    help="Más combinaciones que esto = exploración masiva: no nomina candidatas (F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO)")
     ap.add_argument("--sin-gpu", action="store_true")
     default_out = "/kaggle/working" if Path("/kaggle/working").exists() else str(ROOT / "docs" / "research" / "mini_builder_local")
     ap.add_argument("--out-dir", type=Path, default=Path(os.environ.get("MINI_OUT_DIR", default_out)))
@@ -215,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
         and r.ops_mes >= args.ops_mes_min
         and abs(r.rho_canasta) <= args.rho_max
     ]
+    exploracion_masiva = len(todos_f1) > args.max_hipotesis
+    if exploracion_masiva:
+        sobrevivientes = []                                   # sólo diagnóstico: no se nomina nada con más de MAX_HIPOTESIS pruebas
     a_evaluar_f2 = sobrevivientes[: args.top_fase2] if sobrevivientes else todos_f1[: min(args.top_fase2, len(todos_f1))]
     sobrev_f1_set = {r.firma for r in sobrevivientes}
 
@@ -286,6 +295,9 @@ def main(argv: list[str] | None = None) -> int:
         "rho_max": args.rho_max,
         "total_fase1": len(todos_f1),
         "n_sobrevivientes": len(sobrevivientes),
+        "modo": "EXPLORACION_MASIVA_SOLO_DIAGNOSTICO" if exploracion_masiva else "HIPOTESIS_PREREGISTRADAS",
+        "n_hipotesis": len(todos_f1),
+        "max_hipotesis": args.max_hipotesis,
         "duracion_s": round(time.time() - t0, 2),
         "top_mecanismos": top_filas,
     }

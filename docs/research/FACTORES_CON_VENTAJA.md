@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (62)
+## PISTA_VIVA (61)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,11 +19,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, ES, YM, GC (H4)
   - Siguiente: Gaussian H4 en índices/oro sigue viva sin potencia: forward o más N (RTY/EMD reservados)
   - Evidencia: `docs/research/externas_escala_a5_20261130/RESULTADO.md`
-- **En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0, C2=0.6, C3=0.25, C4=0.0) superan al control C4 y al nulo de exposición** (`F-METASIMU-CONFIANZA-V3`, 2026-12-01, sesion)
-  - Efecto: 16 orígenes anuales 2010–2025 (DESC+REP A5, 10% vol causal): Solo_C1 Sh OOS +0.929 (Timing +0.792, P(OOS>0) 0.733); N_eff=3 Sh OOS +1.135 (Timing +1.021, Sh 2x +1.024, P(OOS>0) 0.812, MDD -20.41%); Control_C4 +0.047; NULO_SIM_P2 -0.414
-  - Dónde: Carteras multi-estrategia C1..C4 en DESC+REP A5
-  - Siguiente: Aplicar banda Solo_C1 / escalado C1..C3 con N_eff objetivo en [3, 8] en forward; no promover C4
-  - Evidencia: `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.json`
 - **El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo mecanismo: FXF3 (TLT/IEF), el TOM del motor V2 sobre SHY/IEI y el patrón diario de SHY** (`F-FIN-DE-MES-TESOROS-TRES-SENALES`, 2026-11-30, sesion)
   - Efecto: FXF3 DR Sh 0,39 (t 1,55, elegida entre 4); el motor elige TOM_L en SHY e IEI con t 3,84 y 3,56 en desarrollo; SHY gana 2,76 pb en los dos últimos días hábiles del mes contra 0,53 pb el resto (t 3,9, Yahoo ajustado, sin verificar con otra fuente). FXF3 tenía nivel PISTA sin muestra limpia: severidad excesiva para un mecanismo documentado con tres señales coherentes.
   - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
@@ -655,7 +650,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (40)
+## EN_SEGUIMIENTO (41)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -674,6 +669,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, ES, YM, RTY (fábrica SQX)
   - Siguiente: Medir la fábrica en futuros (no CFD) para las reglas nocturnas; confirmación por la canasta (REP/HOLDOUT A5) y forward
   - Evidencia: `docs/research/f02_f19_sin_forward_20261201/RESULTADO.md`
+- **En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0, C2=0.6, C3=0.25, C4=0.0) superan al control C4 y al nulo de exposición** (`F-METASIMU-CONFIANZA-V3`, 2026-12-01, sesion)
+  - Efecto: 16 orígenes anuales 2010–2025 (DESC+REP A5, 10% vol causal): Solo_C1 Sh OOS +0.929 (Timing +0.792, P(OOS>0) 0.733); N_eff=3 Sh OOS +1.135 (Timing +1.021, Sh 2x +1.024, P(OOS>0) 0.812, MDD -20.41%); Control_C4 +0.047; NULO_SIM_P2 -0.414
+  - Dónde: Carteras multi-estrategia C1..C4 en DESC+REP A5
+  - Siguiente: Forward sin subir la confianza (2026-12-03): congelada en la foto mensual (tools/forward_mensual.py, METASIMU_V3_C1_NEFF3), sin tamaño. Es la mejor de 12 configuraciones sobre 16 años (P(OOS>0) 0,81, p10 Sharpe −0,25) y usa meses REP: no es confirmación
+  - Evidencia: `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.json`
 - **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
   - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
   - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
