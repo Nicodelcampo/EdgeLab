@@ -73,7 +73,7 @@ def simular(b: pd.DataFrame, cand: np.ndarray, fr: float) -> pd.DataFrame:
         sl, tp = e - r0, e + TP * a[t]
         fin = min(t + N_BARRAS, T - 1)
         sal, k = c[fin], t + 1
-        while k <= fin:
+        while k <= fin:                        # misma convención que el motor calibrado de la Fase 2 (fase2_cpu_numba, K28)
             if lo[k] <= sl:
                 sal = sl
                 break
@@ -81,9 +81,8 @@ def simular(b: pd.DataFrame, cand: np.ndarray, fr: float) -> pd.DataFrame:
                 sal = tp
                 break
             k += 1
-        k = min(k, fin)
         ops.append((b.index[t], b.dia.iloc[t], (sal - e - fr) / r0, (sal - e) / r0))
-        while j < len(idx) and idx[j] <= k:   # una posición a la vez
+        while j < len(idx) and idx[j] < k + 1:  # una posición a la vez: la próxima señal se busca desde la barra k + 1
             j += 1
     return pd.DataFrame(ops, columns=["ts", "dia", "R", "R_bruto"])
 

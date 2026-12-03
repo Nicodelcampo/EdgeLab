@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (61)
+## PISTA_VIVA (62)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra comprar a la misma hora sin ruptura** (`F-NYO-RUPTURA-INFORMA-NO-PAGA`, 2026-12-03, sesion)
+  - Efecto: DESC 2006–2026: contraste +0,104 R en ES (t 1,74) y +0,133 R en YM (t 2,25), pasan BH en activos no minados; NQ +0,169 (referencia). Neto por operación ≈ 0: ES −0,019, YM +0,055 (t 1,02); la fricción se come el bruto (+0,13–0,16)
+  - Dónde: ES, YM, NQ; barras H1; stop 1,5×ATR20, objetivo 3×ATR20, 24 barras
+  - Siguiente: No abrir la réplica sola (potencia ≈ 0,1). Usar la ruptura como filtro de una regla de apertura con más bruto, o canasta NQ+ES+YM, en una hipótesis nueva pre-registrada
+  - Evidencia: `docs/research/nyo_ruptura_20261203/RESULTADO.md`, `docs/research/nyo_ruptura_20261203/RESULTADO.json`
 - **EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en DESC; REP sin potencia** (`F-EXTERNAS-ESCALA-GAUSSIAN-H4`, 2026-12-01, sesion)
   - Efecto: Fase 0: 67/198 pasan fricción; 47 calibran; DESC BH: 2 nominadas (V137 bruto +0,118 R p 0,0008, neto +0,032; 85 % años +; meseta V132–V139). REP SIN_POTENCIA_PREVIA (0,06–0,07)
   - Dónde: NQ, ES, YM, GC (H4)

@@ -1813,3 +1813,8 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO:** 6.930 cruces H1 en NQ, meses DESC 2008–2025, contra 20 placebos circulares que conservan la tendencia, con BH: 0 con
   q ≤ 0,10. La v1 (sin tendencia en el placebo y con barras solapadas) daba 384 falsos positivos.
 - **NO MEDIDO:** cada mecanismo como hipótesis única con potencia; la ruptura de ny_open en ES/YM; los meses REP (no se leyeron).
+
+## 2026-12-03 — NYO_RUPTURA (ruptura comprada en la apertura de Nueva York, ES y YM DESC)
+
+- **MEDIDO:** contraste señal − control +0,10 R (ES) y +0,13 R (YM), pasa BH; neto por operación ≈ 0 en ES y +0,055 R en YM.
+- **NO MEDIDO:** réplica REP (potencia ≈ 0,1, no se abre); la ruptura como filtro de otra regla de apertura; canasta de los tres índices.
