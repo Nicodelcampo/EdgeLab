@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (62)
+## PISTA_VIVA (63)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
   - Siguiente: Validar el MOTOR: unidad = corrida del Builder. ≥ 19 corridas nulas y varias reales (otros símbolos/períodos), pipeline congelado, lectura en meses REP no mirados. Diversidad: correr el motor en otros símbolos y marcos, no más estrategias en EURUSD H1
   - Evidencia: `docs/research/builder_v2_validacion_20261203/RESULTADO.md`, `docs/research/builder_v2_validacion_20261203/RESULTADO.json`
+- **El motor Mini-Builder (Top-30 en DESC por bloques causales) supera a 39 corridas nulas por bloques de 5 días en lectura única de REP en NQ, ES y YM (p_Fisher = 0.0340)** (`F-MOTOR-MINI-BUILDER-INDICES-REP`, 2026-12-04, sesion)
+  - Efecto: REP real neto en R (30/30 evaluables): ES R/op +1.3094 (t=+2.16, 0/39 nulos, p=0.0250), YM +0.2832 (6/39, p=0.1750), NQ +0.2594 (9/39, p=0.2500); Fisher chi2=13.64, p=0.0340 (matiz: 3 índices correlacionados)
+  - Dónde: Futuros M1NT8 NQ, ES, YM (1h, 2008-2025 REP A5)
+  - Siguiente: Replicar el mismo protocolo MOTOR_MINI_BUILDER en activos no correlacionados (GC, 6E) con pre-registro antes de usar como fábrica multiactivo
+  - Evidencia: `docs/research/motor_mini_builder_20261204/RESULTADO.md`, `docs/research/motor_mini_builder_20261204/MOTOR_MINI_BUILDER_ES.json`, `docs/research/motor_mini_builder_20261204/MOTOR_MINI_BUILDER_NQ.json`, `docs/research/motor_mini_builder_20261204/MOTOR_MINI_BUILDER_YM.json`
 - **Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra comprar a la misma hora sin ruptura** (`F-NYO-RUPTURA-INFORMA-NO-PAGA`, 2026-12-03, sesion)
   - Efecto: DESC 2006–2026: contraste +0,104 R en ES (t 1,74) y +0,133 R en YM (t 2,25), pasan BH en activos no minados; NQ +0,169 (referencia). Neto por operación ≈ 0: ES −0,019, YM +0,055 (t 1,02); la fricción se come el bruto (+0,13–0,16)
   - Dónde: ES, YM, NQ; barras H1; stop 1,5×ATR20, objetivo 3×ATR20, 24 barras
