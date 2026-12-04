@@ -19,44 +19,6 @@
     "nota_shift0_real": 0
   },
   {
-    "firma": "STOP|ATR+BREAKOUT_HL+PSAR|EOD_TIME|SIMETRICA",
-    "n_raw_real": 3,
-    "clusters_real": 3,
-    "freq_real": 0.003,
-    "max_freq_nulo": 0.0005,
-    "lift_vs_max": 6.01,
-    "lift_vs_med": 6.01,
-    "sharpe_oos_real_med": -0.04,
-    "max_sharpe_oos_nulo": null,
-    "delta_oos": -0.04,
-    "veredicto": "PROMOVER",
-    "ejemplos": [
-      "Strategy 1.13.180",
-      "Strategy 1.8.197",
-      "Strategy 1.9.124"
-    ],
-    "nota_shift0_real": 0
-  },
-  {
-    "firma": "STOP|ATR+BB_BAND+RANGE_EXP|TRAILING|SIMETRICA",
-    "n_raw_real": 3,
-    "clusters_real": 3,
-    "freq_real": 0.003,
-    "max_freq_nulo": 0.0005,
-    "lift_vs_max": 6.01,
-    "lift_vs_med": 6.01,
-    "sharpe_oos_real_med": -0.6,
-    "max_sharpe_oos_nulo": null,
-    "delta_oos": -0.6,
-    "veredicto": "PROMOVER",
-    "ejemplos": [
-      "Strategy 3.12.177",
-      "Strategy 3.15.184",
-      "Strategy 3.17.164"
-    ],
-    "nota_shift0_real": 0
-  },
-  {
     "firma": "STOP|BB_BAND+BREAKOUT_HL+RANGE_EXP|TP_AMPLIO|SIMETRICA",
     "n_raw_real": 7,
     "clusters_real": 7,
@@ -90,24 +52,6 @@
     "ejemplos": [
       "Strategy 1.12.173",
       "Strategy 1.19.104"
-    ],
-    "nota_shift0_real": 0
-  },
-  {
-    "firma": "STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME|SIMETRICA",
-    "n_raw_real": 2,
-    "clusters_real": 2,
-    "freq_real": 0.002,
-    "max_freq_nulo": 0.0005,
-    "lift_vs_max": 4.0,
-    "lift_vs_med": 4.0,
-    "sharpe_oos_real_med": -0.945,
-    "max_sharpe_oos_nulo": null,
-    "delta_oos": -0.945,
-    "veredicto": "PROMOVER",
-    "ejemplos": [
-      "Strategy 3.16.143",
-      "Strategy 3.19.152"
     ],
     "nota_shift0_real": 0
   },
@@ -340,6 +284,44 @@
     "nota_shift0_real": 0
   },
   {
+    "firma": "STOP|ATR+BREAKOUT_HL+PSAR|EOD_TIME|SIMETRICA",
+    "n_raw_real": 3,
+    "clusters_real": 3,
+    "freq_real": 0.003,
+    "max_freq_nulo": 0.0005,
+    "lift_vs_max": 6.01,
+    "lift_vs_med": 6.01,
+    "sharpe_oos_real_med": -0.04,
+    "max_sharpe_oos_nulo": null,
+    "delta_oos": -0.04,
+    "veredicto": "REVISAR",
+    "ejemplos": [
+      "Strategy 1.13.180",
+      "Strategy 1.8.197",
+      "Strategy 1.9.124"
+    ],
+    "nota_shift0_real": 0
+  },
+  {
+    "firma": "STOP|ATR+BB_BAND+RANGE_EXP|TRAILING|SIMETRICA",
+    "n_raw_real": 3,
+    "clusters_real": 3,
+    "freq_real": 0.003,
+    "max_freq_nulo": 0.0005,
+    "lift_vs_max": 6.01,
+    "lift_vs_med": 6.01,
+    "sharpe_oos_real_med": -0.6,
+    "max_sharpe_oos_nulo": null,
+    "delta_oos": -0.6,
+    "veredicto": "REVISAR",
+    "ejemplos": [
+      "Strategy 3.12.177",
+      "Strategy 3.15.184",
+      "Strategy 3.17.164"
+    ],
+    "nota_shift0_real": 0
+  },
+  {
     "firma": "STOP|ATR+BB_BAND|EOD_TIME|SIMETRICA",
     "n_raw_real": 54,
     "clusters_real": 54,
@@ -374,6 +356,24 @@
       "Strategy 1.13.156",
       "Strategy 4.10.99",
       "Strategy 4.13.130"
+    ],
+    "nota_shift0_real": 0
+  },
+  {
+    "firma": "STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME|SIMETRICA",
+    "n_raw_real": 2,
+    "clusters_real": 2,
+    "freq_real": 0.002,
+    "max_freq_nulo": 0.0005,
+    "lift_vs_max": 4.0,
+    "lift_vs_med": 4.0,
+    "sharpe_oos_real_med": -0.945,
+    "max_sharpe_oos_nulo": null,
+    "delta_oos": -0.945,
+    "veredicto": "REVISAR",
+    "ejemplos": [
+      "Strategy 3.16.143",
+      "Strategy 3.19.152"
     ],
     "nota_shift0_real": 0
   },

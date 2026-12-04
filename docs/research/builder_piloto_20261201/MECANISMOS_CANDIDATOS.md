@@ -5,11 +5,8 @@
 | Firma de mecanismo | Clústeres real (raw) | Freq real | Max freq nulo | Lift vs max | Sharpe OOS real | Max Sharpe nulo | Delta OOS | Veredicto | Ejemplos |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `STOP|ATR+BB_BAND+BREAKOUT_HL|TP_AMPLIO|SIMETRICA` | 21 (21) | 0.021 | 0.004 | **6.01x** | 0.80 | -0.04 | +0.84 | **PROMOVER** | Strategy 2.11.114, Strategy 2.13.153, Strategy 2.15.167 |
-| `STOP|ATR+BREAKOUT_HL+PSAR|EOD_TIME|SIMETRICA` | 3 (3) | 0.003 | 0.001 | **6.01x** | -0.04 | — | -0.04 | **PROMOVER** | Strategy 1.13.180, Strategy 1.8.197, Strategy 1.9.124 |
-| `STOP|ATR+BB_BAND+RANGE_EXP|TRAILING|SIMETRICA` | 3 (3) | 0.003 | 0.001 | **6.01x** | -0.60 | — | -0.60 | **PROMOVER** | Strategy 3.12.177, Strategy 3.15.184, Strategy 3.17.164 |
 | `STOP|BB_BAND+BREAKOUT_HL+RANGE_EXP|TP_AMPLIO|SIMETRICA` | 7 (7) | 0.007 | 0.002 | **4.67x** | 0.27 | -0.49 | +0.76 | **PROMOVER** | Strategy 2.12.102, Strategy 2.16.102, Strategy 2.16.151 |
 | `STOP|ATR+BREAKOUT_HL+PSAR|TP_AMPLIO|SIMETRICA` | 2 (2) | 0.002 | 0.001 | **4.00x** | 0.40 | — | +0.40 | **PROMOVER** | Strategy 1.12.173, Strategy 1.19.104 |
-| `STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME|SIMETRICA` | 2 (2) | 0.002 | 0.001 | **4.00x** | -0.94 | — | -0.94 | **PROMOVER** | Strategy 3.16.143, Strategy 3.19.152 |
 | `STOP|BB_BAND+KC_CHANNEL|EOD_TIME|SIMETRICA` | 33 (33) | 0.033 | 0.009 | **3.48x** | 0.16 | -0.06 | +0.22 | **PROMOVER** | Strategy 1.15.129, Strategy 1.19.197, Strategy 1.2.117 |
 | `STOP|BB_BAND+BREAKOUT_HL+RANGE_EXP|TRAILING|SIMETRICA` | 12 (12) | 0.012 | 0.004 | **3.43x** | 0.17 | -0.82 | +0.98 | **PROMOVER** | Strategy 2.12.108, Strategy 2.13.115, Strategy 2.14.186 |
 | `STOP|ATR+BREAKOUT_HL+MACD|TP_AMPLIO|SIMETRICA` | 8 (8) | 0.008 | 0.003 | **3.20x** | 0.86 | -0.43 | +1.29 | **PROMOVER** | Strategy 1.16.126, Strategy 1.17.161, Strategy 1.18.105 |
@@ -22,8 +19,11 @@
 | `STOP|BB_BAND+BREAKOUT_HL|EOD_TIME|SIMETRICA` | 7 (7) | 0.007 | 0.004 | **2.00x** | 0.09 | -0.27 | +0.36 | **PROMOVER** | Strategy 1.4.176, Strategy 2.21.134, Strategy 2.9.141 |
 | `STOP|ATR+BREAKOUT_HL+MACD|TRAILING|SIMETRICA` | 5 (5) | 0.005 | 0.003 | **2.00x** | 0.22 | -0.01 | +0.23 | **PROMOVER** | Strategy 1.13.161, Strategy 1.14.124, Strategy 1.14.138 |
 | `STOP|BB_BAND+BREAKOUT_HL+RANGE_EXP|EOD_TIME|SIMETRICA` | 64 (64) | 0.064 | 0.003 | **25.63x** | -0.19 | 0.01 | -0.20 | **REVISAR** | Strategy 2.10.101, Strategy 2.10.116, Strategy 2.10.167 |
+| `STOP|ATR+BREAKOUT_HL+PSAR|EOD_TIME|SIMETRICA` | 3 (3) | 0.003 | 0.001 | **6.01x** | -0.04 | — | -0.04 | **REVISAR** | Strategy 1.13.180, Strategy 1.8.197, Strategy 1.9.124 |
+| `STOP|ATR+BB_BAND+RANGE_EXP|TRAILING|SIMETRICA` | 3 (3) | 0.003 | 0.001 | **6.01x** | -0.60 | — | -0.60 | **REVISAR** | Strategy 3.12.177, Strategy 3.15.184, Strategy 3.17.164 |
 | `STOP|ATR+BB_BAND|EOD_TIME|SIMETRICA` | 54 (54) | 0.054 | 0.013 | **4.00x** | -0.23 | 0.11 | -0.34 | **REVISAR** | Strategy 2.12.193, Strategy 2.13.194, Strategy 2.14.152 |
 | `STOP|ATR+BB_BAND+MACD|EOD_TIME|SIMETRICA` | 10 (10) | 0.010 | 0.003 | **4.00x** | 0.14 | 0.22 | -0.07 | **REVISAR** | Strategy 1.13.156, Strategy 4.10.99, Strategy 4.13.130 |
+| `STOP|ATR+BB_BAND+RANGE_EXP|EOD_TIME|SIMETRICA` | 2 (2) | 0.002 | 0.001 | **4.00x** | -0.94 | — | -0.94 | **REVISAR** | Strategy 3.16.143, Strategy 3.19.152 |
 | `STOP|ATR+BB_BAND|TRAILING|SIMETRICA` | 28 (28) | 0.028 | 0.009 | **3.30x** | 0.17 | 0.49 | -0.33 | **REVISAR** | Strategy 2.14.104, Strategy 2.14.115, Strategy 2.15.190 |
 | `STOP|ATR+RANGE_EXP|TP_AMPLIO|SIMETRICA` | 4 (4) | 0.004 | 0.002 | **2.67x** | -0.07 | 0.01 | -0.09 | **REVISAR** | Strategy 3.13.115, Strategy 3.5.126, Strategy 3.6.103 |
 | `STOP|BB_BAND+KC_CHANNEL+RANGE_EXP|EOD_TIME|SIMETRICA` | 13 (13) | 0.013 | 0.005 | **2.37x** | -0.20 | 0.12 | -0.32 | **REVISAR** | Strategy 1.19.124, Strategy 2.21.164, Strategy 3.3.141 |
