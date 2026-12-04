@@ -80,16 +80,23 @@ def _estandarizar_df(df: pd.DataFrame, ts_col: str | None = None) -> pd.DataFram
     return out[["timestamp", "open", "high", "low", "close", "volume"]]
 
 
-def filtrar_solo_desc(df: pd.DataFrame, ts_col: str | None = None) -> pd.DataFrame:
-    """Conserva ÚNICAMENTE filas cuyo día pertenece a `DESC` de A5 y es < 2026-10-01."""
+def filtrar_bloque_a5(df: pd.DataFrame, bloque: str = "DESC", ts_col: str | None = None) -> pd.DataFrame:
+    """Conserva únicamente filas cuyo día pertenece a `bloque` ('DESC' o 'REP') de A5 y < 2026-10-01."""
+    if bloque not in ("DESC", "REP"):
+        raise ValueError(f"Bloque A5 no permitido: {bloque!r} (solo 'DESC' o 'REP')")
     clean = _estandarizar_df(df, ts_col=ts_col)
     clean = clean[clean["timestamp"] < HOLDOUT_TECHO]
     if clean.empty:
         return clean
     a5_bloque = _a5_bloque_fn()
     yyyymmdd = clean["timestamp"].dt.strftime("%Y%m%d").astype(int).to_numpy()
-    mask = np.fromiter((a5_bloque(int(d)) == "DESC" for d in yyyymmdd), dtype=bool, count=len(yyyymmdd))
+    mask = np.fromiter((a5_bloque(int(d)) == bloque for d in yyyymmdd), dtype=bool, count=len(yyyymmdd))
     return clean.loc[mask].reset_index(drop=True)
+
+
+def filtrar_solo_desc(df: pd.DataFrame, ts_col: str | None = None) -> pd.DataFrame:
+    """Conserva ÚNICAMENTE filas cuyo día pertenece a `DESC` de A5 y es < 2026-10-01."""
+    return filtrar_bloque_a5(df, bloque="DESC", ts_col=ts_col)
 
 
 def resample_ohlcv(df: pd.DataFrame, freq: str = "1h", ts_col: str | None = None) -> pd.DataFrame:
@@ -112,18 +119,20 @@ def construir_datos_desde_df(
     cross_dfs: dict[str, pd.DataFrame] | None = None,
     freq: str | None = "1h",
     solo_desc: bool = True,
+    bloque_a5: str | None = None,
 ) -> DatosMercado:
-    """Construye `DatosMercado` alineado, opcionalmente re-muestreado y filtrado solo a `DESC`."""
-    base = filtrar_solo_desc(df) if solo_desc else _estandarizar_df(df)
+    """Construye `DatosMercado` alineado, re-muestreado y filtrado a `bloque_a5` ('DESC'/'REP') o `solo_desc`."""
+    blq = bloque_a5 if bloque_a5 is not None else ("DESC" if solo_desc else None)
+    base = filtrar_bloque_a5(df, bloque=blq) if blq else _estandarizar_df(df)
     if freq:
         base = resample_ohlcv(base, freq=freq)
     if base.empty:
-        raise ValueError("Sin barras válidas tras filtrar DESC / resample")
+        raise ValueError(f"Sin barras válidas tras filtrar {blq or 'TODO'} / resample")
 
     ts = pd.DatetimeIndex(base["timestamp"])
     cross_aligned: dict[str, np.ndarray] = {}
     for k, cdf in (cross_dfs or {}).items():
-        c_clean = filtrar_solo_desc(cdf) if solo_desc else _estandarizar_df(cdf)
+        c_clean = filtrar_bloque_a5(cdf, bloque=blq) if blq else _estandarizar_df(cdf)
         if freq:
             c_clean = resample_ohlcv(c_clean, freq=freq)
         if c_clean.empty:
@@ -228,8 +237,13 @@ def generar_precio_nulo_bloques_dias(
     grupos = [g for g in grupos if len(g) > 0]
 
     rng = np.random.default_rng(int(seed))
-    elegidos = rng.integers(0, len(grupos), size=len(grupos))
-    idx_perm = np.concatenate([grupos[i] for i in elegidos])[:n]
+    partes = []
+    acum = 0
+    while acum < n:
+        g = grupos[int(rng.integers(0, len(grupos)))]
+        partes.append(g)
+        acum += len(g)
+    idx_perm = np.concatenate(partes)[:n]
 
     o_src = np.maximum(datos.open[idx_perm], 1e-6)
     h_ratio = np.maximum(datos.high[idx_perm] / o_src, 1.0)
@@ -419,8 +433,9 @@ def cargar_desde_m1nt8(
     freq: str = "1h",
     entrada: str | Path = "/kaggle/input",
     cargar_cross: bool = True,
+    bloque_a5: str = "DESC",
 ) -> tuple[DatosMercado, float]:
-    """Carga 17 años de M1 NT8 (solo DESC) + `ZB` y `HERMANO` del mismo dataset `edgelab-nt8-m1-futuros`."""
+    """Carga 17 años de M1 NT8 (solo `bloque_a5` 'DESC' o 'REP') + `ZB` y `HERMANO` del dataset `edgelab-nt8-m1-futuros`."""
     sym = simbolo.upper().strip()
     df_main = _leer_parquet_m1nt8(sym, start, end, entrada=entrada)
     cross_dfs: dict[str, pd.DataFrame] = {}
@@ -432,5 +447,5 @@ def cargar_desde_m1nt8(
                 cross_dfs[alias] = _leer_parquet_m1nt8(c_sym, start, end, entrada=entrada)
             except Exception:  # noqa: BLE001
                 continue
-    datos = construir_datos_desde_df(df_main, cross_dfs=cross_dfs, freq=freq, solo_desc=True)
+    datos = construir_datos_desde_df(df_main, cross_dfs=cross_dfs, freq=freq, bloque_a5=bloque_a5)
     return datos, friccion_canonica(sym)

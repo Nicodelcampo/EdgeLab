@@ -18,6 +18,54 @@ try:
 except Exception:  # pragma: no cover
     torch = None
 
+try:
+    from numba import njit, prange  # type: ignore
+    _NUMBA_F1 = True
+except Exception:  # pragma: no cover
+    _NUMBA_F1 = False
+
+    def njit(*_a, **_kw):
+        return lambda fn: fn
+
+    prange = range
+
+
+@njit(parallel=True)
+def _agrupar_por_dia_nb(mat_TM: np.ndarray, inv_dias: np.ndarray, n_dias: int) -> np.ndarray:
+    T, M = mat_TM.shape
+    out = np.zeros((n_dias, M), dtype=np.float32)
+    for m in prange(M):
+        for t in range(T):
+            out[inv_dias[t], m] += mat_TM[t, m]
+    return out
+
+
+@njit(parallel=True)
+def _fase1_diaria_nb(
+    S_eval: np.ndarray,
+    abs_S: np.ndarray,
+    r_vec: np.ndarray,
+    escala_vec: np.ndarray,
+    fric: float,
+    inv_dias: np.ndarray,
+    n_dias: int,
+    usar_escala: bool,
+) -> np.ndarray:
+    """Funde retorno, fricción, normalización y suma por día sin matrices [T, M] temporales."""
+    T, M = S_eval.shape
+    out = np.zeros((n_dias, M), dtype=np.float32)
+    for m in prange(M):
+        for t in range(T):
+            s = S_eval[t, m]
+            a = abs_S[t, m]
+            if s == 0.0 and a == 0.0:
+                continue
+            val = s * r_vec[t] - a * fric
+            if usar_escala:
+                val = val / escala_vec[t]
+            out[inv_dias[t], m] += val
+    return out
+
 
 def _t_stat_cols_np(pnl: np.ndarray) -> np.ndarray:
     """Calcula t-stat por columna sobre matriz [N_obs, M]."""
@@ -44,6 +92,8 @@ def _corr_contra_vector_np(pnl: np.ndarray, ref: np.ndarray) -> np.ndarray:
 
 def _agrupar_por_dia_np(mat_TM: np.ndarray, inv_dias: np.ndarray, n_dias: int) -> np.ndarray:
     """Suma filas por día calendario (`[T, M] -> [D, M]`) para evitar solapamiento intradía."""
+    if _NUMBA_F1 and mat_TM.shape[0] > 0 and mat_TM.shape[1] > 0:
+        return _agrupar_por_dia_nb(np.ascontiguousarray(mat_TM, dtype=np.float32), np.ascontiguousarray(inv_dias, dtype=np.int64), int(n_dias))
     out = np.zeros((n_dias, mat_TM.shape[1]), dtype=np.float32)
     np.add.at(out, inv_dias, mat_TM)
     return out
@@ -155,10 +205,19 @@ def evaluar_matriz_gpu_o_numpy(
             pctl_nulo = np.zeros(M, dtype=np.float32)
     else:
         abs_S = np.abs(S_eval)
-        pnl_bar = S_eval * R[:, None] - abs_S * fr_f
-        if escala_clean is not None:
-            pnl_bar = pnl_bar / escala_clean[:, None]
-        pnl = _agrupar_por_dia_np(pnl_bar, inv_dias, n_dias) if inv_dias is not None else pnl_bar
+        usar_nb_rapido = bool(_NUMBA_F1 and inv_dias is not None and T > 0 and M > 0)
+        if usar_nb_rapido:
+            S_c = np.ascontiguousarray(S_eval, dtype=np.float32)
+            a_c = np.ascontiguousarray(abs_S, dtype=np.float32)
+            inv_c = np.ascontiguousarray(inv_dias, dtype=np.int64)
+            esc_c = np.ascontiguousarray(escala_clean, dtype=np.float32) if escala_clean is not None else np.ones(1, dtype=np.float32)
+            usar_esc = escala_clean is not None
+            pnl = _fase1_diaria_nb(S_c, a_c, np.ascontiguousarray(R, dtype=np.float32), esc_c, fr_f, inv_c, n_dias, usar_esc)
+        else:
+            pnl_bar = S_eval * R[:, None] - abs_S * fr_f
+            if escala_clean is not None:
+                pnl_bar = pnl_bar / escala_clean[:, None]
+            pnl = _agrupar_por_dia_np(pnl_bar, inv_dias, n_dias) if inv_dias is not None else pnl_bar
         t_real = _t_stat_cols_np(pnl)
         if canasta_clean is not None:
             ref = _agrupar_por_dia_np(canasta_clean[:, None], inv_dias, n_dias)[:, 0] if (inv_dias is not None and len(canasta_clean) == T) else canasta_clean
@@ -168,10 +227,13 @@ def evaluar_matriz_gpu_o_numpy(
         if nulos_clean is not None:
             t_nulos_list = []
             for rn in nulos_clean:
-                pn_bar = S_eval * rn[:, None] - abs_S * fr_f
-                if escala_clean is not None:
-                    pn_bar = pn_bar / escala_clean[:, None]
-                pn = _agrupar_por_dia_np(pn_bar, inv_dias, n_dias) if inv_dias is not None else pn_bar
+                if usar_nb_rapido:
+                    pn = _fase1_diaria_nb(S_c, a_c, np.ascontiguousarray(rn, dtype=np.float32), esc_c, fr_f, inv_c, n_dias, usar_esc)
+                else:
+                    pn_bar = S_eval * rn[:, None] - abs_S * fr_f
+                    if escala_clean is not None:
+                        pn_bar = pn_bar / escala_clean[:, None]
+                    pn = _agrupar_por_dia_np(pn_bar, inv_dias, n_dias) if inv_dias is not None else pn_bar
                 t_nulos_list.append(_t_stat_cols_np(pn))
             mat_nulos = np.vstack(t_nulos_list)
             t_max_nulo = np.max(mat_nulos, axis=0).astype(np.float32)

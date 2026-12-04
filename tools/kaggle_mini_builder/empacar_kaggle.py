@@ -24,6 +24,7 @@ ARCHIVOS_A_EMBEBER = (
     "tools/kaggle_mini_builder/compositor.py",
     "tools/kaggle_mini_builder/loader_datos.py",
     "tools/kaggle_mini_builder/run_kaggle_mini_builder.py",
+    "tools/kaggle_mini_builder/run_motor_mini_builder.py",
     "config/mini_builder/catalogo_bloques.json",
 )
 
@@ -57,6 +58,9 @@ def empacar(out_path: Path = OUT_DEFECTO) -> Path:
         "    (base / 'tools' / '__init__.py').touch()\n"
         "    sys.path.insert(0, str(base))\n"
         "    os.environ.setdefault('MINI_CATALOGO', str(base / 'config/mini_builder/catalogo_bloques.json'))\n"
+        "    if os.environ.get('MINI_MODO', '').lower() == 'motor':\n"
+        "        from tools.kaggle_mini_builder import run_motor_mini_builder\n"
+        "        return run_motor_mini_builder.main()\n"
         "    from tools.kaggle_mini_builder import run_kaggle_mini_builder\n"
         "    return run_kaggle_mini_builder.main()\n\n"
         "if __name__ == '__main__':\n"

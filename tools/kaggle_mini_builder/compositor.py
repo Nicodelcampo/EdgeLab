@@ -44,31 +44,17 @@ def _tag_params(params: dict[str, Any]) -> str:
     return "(" + ",".join(f"{k}={params[k]}" for k in sorted(params)) + ")"
 
 
-def ejecutar_fase1(
+def construir_matriz_ctx_gat(
     datos: DatosMercado,
     catalogo_path: str | Path,
-    salida_id: str,
-    salida_params: dict[str, Any] | None = None,
-    friccion: float = 0.0,
     activos: set[str] | None = None,
-    canasta_T: np.ndarray | None = None,
-    nulos_retornos_NT: np.ndarray | None = None,
-    barras_por_mes: float = 440.0,
-    usar_gpu: bool = True,
-    normalizar_atr: bool = True,
-) -> list[ResultadoMecanismo]:
-    """Combina contextos × gatillos activos con una salida GPU matricial y rankea por Lift vs nulos."""
-    if salida_id not in REGISTRO_SALIDAS:
-        raise KeyError(f"Salida no registrada: {salida_id!r}")
-    sal_info = REGISTRO_SALIDAS[salida_id](datos, salida_params or {}, float(friccion))
-    if sal_info["fase"] != "gpu_matricial":
-        raise ValueError(f"La salida {salida_id!r} es de fase {sal_info['fase']!r}, no 'gpu_matricial'")
-
+) -> tuple[list[str], np.ndarray]:
+    """Precalcula `(tags_ctx_gat, S_TM)` para reutilizar entre múltiples salidas sin recalcular bloques."""
     cat = cargar_catalogo(catalogo_path)
     ctx_activos = [b for b in cat["contextos"] if activos is None or b["id"] in activos]
     gat_activos = [b for b in cat["gatillos"] if activos is None or b["id"] in activos]
     if not ctx_activos or not gat_activos:
-        return []
+        return [], np.zeros((datos.n, 0), dtype=np.float32)
 
     ctx_evaluados: list[tuple[str, np.ndarray]] = []
     for b in ctx_activos:
@@ -88,15 +74,45 @@ def ejecutar_fase1(
         for p in expandir_celdas(b.get("parametros")):
             gat_evaluados.append((f"{bid}{_tag_params(p)}", np.asarray(fn(datos, p), dtype=np.int8)))
 
-    firmas: list[str] = []
+    tags: list[str] = []
     cols: list[np.ndarray] = []
-    sal_tag = f"{salida_id}{_tag_params(salida_params or {})}"
     for cid, c_mask in ctx_evaluados:
         for gid, g_sig in gat_evaluados:
-            firmas.append(firma_mecanismo(cid, gid, sal_tag))
+            tags.append(f"{cid}|{gid}")
             cols.append(np.where(c_mask, g_sig, 0).astype(np.float32))
+    return tags, np.column_stack(cols)
 
-    S_TM = np.column_stack(cols)
+
+def ejecutar_fase1(
+    datos: DatosMercado,
+    catalogo_path: str | Path,
+    salida_id: str,
+    salida_params: dict[str, Any] | None = None,
+    friccion: float = 0.0,
+    activos: set[str] | None = None,
+    canasta_T: np.ndarray | None = None,
+    nulos_retornos_NT: np.ndarray | None = None,
+    barras_por_mes: float = 440.0,
+    usar_gpu: bool = True,
+    normalizar_atr: bool = True,
+    cache_ctx_gat: tuple[list[str], np.ndarray] | None = None,
+) -> list[ResultadoMecanismo]:
+    """Combina contextos × gatillos activos con una salida GPU matricial y rankea por Lift vs nulos."""
+    if salida_id not in REGISTRO_SALIDAS:
+        raise KeyError(f"Salida no registrada: {salida_id!r}")
+    sal_info = REGISTRO_SALIDAS[salida_id](datos, salida_params or {}, float(friccion))
+    if sal_info["fase"] != "gpu_matricial":
+        raise ValueError(f"La salida {salida_id!r} es de fase {sal_info['fase']!r}, no 'gpu_matricial'")
+
+    if cache_ctx_gat is None:
+        tags, S_TM = construir_matriz_ctx_gat(datos, catalogo_path, activos=activos)
+    else:
+        tags, S_TM = cache_ctx_gat
+    if not tags:
+        return []
+
+    sal_tag = f"{salida_id}{_tag_params(salida_params or {})}"
+    firmas = [f"{tag}|{sal_tag}" for tag in tags]
     fechas_T = datos.timestamps.normalize().asi8
     escala_T = datos.atr(20) if normalizar_atr else None
     res = evaluar_matriz_gpu_o_numpy(

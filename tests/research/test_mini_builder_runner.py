@@ -178,6 +178,43 @@ def test_corrida_nula_bloques_dias_y_cli(tmp_path):
     assert res["n_barras"] > 100
 
 
+def test_motor_mini_builder_end_to_end_sintetico(tmp_path):
+    from tools.kaggle_mini_builder import run_motor_mini_builder
+
+    ts_d = pd.date_range("2020-01-02 09:00", periods=400, freq="h")
+    ts_r = pd.date_range("2022-01-03 09:00", periods=300, freq="h")
+    rng = np.random.default_rng(13)
+    d_desc = loader_datos.construir_datos_desde_df(
+        pd.DataFrame({"timestamp": ts_d, "open": 1000 + np.cumsum(rng.normal(0, 1, 400)), "high": 1002 + np.cumsum(rng.normal(0, 1, 400)), "low": 998 + np.cumsum(rng.normal(0, 1, 400)), "close": 1001 + np.cumsum(rng.normal(0, 1, 400)), "volume": 100.0}),
+        solo_desc=False,
+    )
+    # Garantizar invariante OHLC high >= open/close >= low
+    d_desc = loader_datos.DatosMercado(d_desc.timestamps, d_desc.open, np.maximum(d_desc.open, d_desc.close) + 1.0, np.minimum(d_desc.open, d_desc.close) - 1.0, d_desc.close, d_desc.volume)
+    d_rep = loader_datos.DatosMercado(
+        ts_r,
+        d_desc.open[:300].copy(),
+        np.maximum(d_desc.open[:300], d_desc.close[:300]) + 1.0,
+        np.minimum(d_desc.open[:300], d_desc.close[:300]) - 1.0,
+        d_desc.close[:300].copy(),
+        d_desc.volume[:300].copy(),
+    )
+    res = run_motor_mini_builder.correr_motor(
+        "NQ",
+        n_motor_nulos=2,
+        nulos_internos=2,
+        top_k=3,
+        ops_mes_min=0.5,
+        activos={"CTX_SIN_FILTRO_BASE", "GAT_RUPTURA_RANGO_LONG", "SAL_HORIZONTE_FIJO_N_BARRAS"},
+        datos_desc_override=d_desc,
+        datos_rep_override=d_rep,
+        fric_override=0.5,
+        out_dir=tmp_path / "motor_out",
+    )
+    assert res["n_motor_nulos"] == 2
+    assert 0.0 < res["p_motor"] <= 1.0
+    assert (tmp_path / "motor_out" / "MOTOR_MINI_BUILDER_NQ.json").exists()
+
+
 def test_mas_de_30_hipotesis_no_nomina_candidatas():
     """2026-12-03: una grilla masiva sólo da diagnóstico (F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO)."""
     import inspect
