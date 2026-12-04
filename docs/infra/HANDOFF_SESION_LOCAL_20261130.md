@@ -146,6 +146,17 @@ adelante en SQX** (ni curvas ni métricas): sólo exportar.
    estrategias por mecanismo y por corrida.
 5. Commit y push (antes, los regeneradores de la sección 1). La nube corre el análisis pre-registrado y la única lectura de REP.
 
+## 5c. Tarea F — corridas del motor del Builder (validación del motor, 2026-12-04)
+Pre-registro: `docs/research/motor_builder_20261204/PREREGISTRO.md`. **No mirar ningún resultado de 2012 en adelante.**
+1. Mismo Builder congelado que `tools/sqx_builder_v2.py` (IS 2003-06-01 → 2008-12-31, OOS 2009-01-01 → 2011-12-30), sin cambiar bloques ni filtros.
+2. EURUSD H1: re-exportar el **top-200 por Sharpe OOS 2009–2011** COMPLETO (no sólo las firmas promovidas) de `BUILDER_V2_REAL` y
+   `BUILDER_V2_NULO_b1..b5`; correr 15 nulos nuevos (`python tools/sqx_nulo.py crear EURUSD H1 <semilla 6..20> --modo semanas`).
+3. USDJPY, XAUUSD y NQ_M1_dukas H1: 1 corrida real + 20 nulas cada uno (semillas 1..20).
+4. Cada estrategia del top-200 de cada corrida (real o nula) se corre en el símbolo **real** 2003-06-01 → 2026-09-29, costos 0, 1 lote.
+   Exportar `.sqx` y CSV de operaciones (mismas columnas que la tarea E) en `sqx/fabrica/motor_builder/{sqx,trades}/<SIMBOLO>/<corrida>/`,
+   con `manifest.json` (corridas completas, semillas, estrategias por corrida). Si no da el tiempo, priorizar: EURUSD completo, luego un símbolo
+   por vez con sus 20 nulos (un símbolo con < 19 nulos no entra).
+
 ## 6. Al terminar cada tarea
 - Commit con mensaje claro, `git show --stat` y push a `claude/vibrant-clarke-s9z6e2`.
 - Avisar en la conversación de la nube (o dejar una nota en `sqx/fabrica/ESTADO.md`): qué se generó, qué no y por qué.
