@@ -37,6 +37,7 @@ from tools.kaggle_mini_builder.loader_datos import (  # noqa: E402
     construir_datos_desde_df,
     friccion_canonica,
     generar_nulos_con_tendencia,
+    generar_precio_nulo_bloques_dias,
 )
 
 CATALOGO_DEFECTO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
@@ -161,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--top-fase2", type=int, default=20)
     ap.add_argument("--max-hipotesis", type=int, default=MAX_HIPOTESIS,
                     help="Más combinaciones que esto = exploración masiva: no nomina candidatas (F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO)")
+    ap.add_argument("--corrida-nula", type=int, default=None, help="Semilla para correr el motor sobre serie sintética por bloques de días")
     ap.add_argument("--sin-gpu", action="store_true")
     default_out = "/kaggle/working" if Path("/kaggle/working").exists() else str(ROOT / "docs" / "research" / "mini_builder_local")
     ap.add_argument("--out-dir", type=Path, default=Path(os.environ.get("MINI_OUT_DIR", default_out)))
@@ -179,6 +181,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         datos, fric_auto = cargar_desde_edgelab_data(args.inst, args.start, args.end, freq=args.freq)
         fric = float(args.friccion) if args.friccion is not None else fric_auto
+
+    if args.corrida_nula is not None:
+        datos = generar_precio_nulo_bloques_dias(datos, seed=int(args.corrida_nula))
 
     activos = {x.strip() for x in args.activos.split(",") if x.strip()} if args.activos.strip() else None
     cat = cargar_catalogo(args.catalogo)
@@ -285,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
         "friccion": fric,
         "n_nulos": args.nulos,
         "modo_nulo": "circular_con_tendencia",
+        "corrida_nula_seed": args.corrida_nula,
         "unidad_f2": "R",
         "t_min": args.t_min,
         "delta_t_min": args.delta_t_min,

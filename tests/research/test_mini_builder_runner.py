@@ -153,6 +153,31 @@ def test_empacar_kaggle_genera_bundle_compilable(tmp_path):
     py_compile.compile(str(out), doraise=True)
 
 
+def test_corrida_nula_bloques_dias_y_cli(tmp_path):
+    ts = pd.date_range("2020-01-02 09:00", periods=24 * 30, freq="h")
+    rng = np.random.default_rng(7)
+    c = 1000.0 + np.cumsum(rng.normal(0.05, 1.5, len(ts)))
+    o = np.r_[c[0], c[:-1]]
+    h = np.maximum(o, c) + 1.0
+    l = np.minimum(o, c) - 1.0
+    df = pd.DataFrame({"timestamp": ts, "open": o, "high": h, "low": l, "close": c, "volume": np.full(len(ts), 100.0)})
+    csv_path = tmp_path / "nq_nula.csv"
+    df.to_csv(csv_path, index=False)
+
+    out_dir = tmp_path / "out_nula"
+    rc = run_kaggle_mini_builder.main(
+        [
+            "--inst", "NQ", "--csv", str(csv_path), "--freq", "1h", "--nulos", "3",
+            "--activos", "CTX_SIN_FILTRO_BASE,GAT_RUPTURA_RANGO_LONG,SAL_HORIZONTE_FIJO_N_BARRAS",
+            "--corrida-nula", "42", "--top-fase2", "3", "--sin-gpu", "--out-dir", str(out_dir),
+        ]
+    )
+    assert rc == 0
+    res = json.loads((out_dir / "MINI_BUILDER_RESULTADOS.json").read_text(encoding="utf-8"))
+    assert res["corrida_nula_seed"] == 42
+    assert res["n_barras"] > 100
+
+
 def test_mas_de_30_hipotesis_no_nomina_candidatas():
     """2026-12-03: una grilla masiva sólo da diagnóstico (F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO)."""
     import inspect

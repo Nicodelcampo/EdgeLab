@@ -210,6 +210,58 @@ def generar_nulos_con_tendencia(
     return out
 
 
+def generar_precio_nulo_bloques_dias(
+    datos: DatosMercado,
+    seed: int = 20261204,
+    bloque_dias: int = 5,
+) -> DatosMercado:
+    """Construye una serie OHLCV sintética permutando bloques de `bloque_dias` días completos (conserva vol intradía, destruye >1 día)."""
+    n = datos.n
+    if n < 4:
+        return datos
+    fechas = datos.timestamps.normalize().asi8
+    _, dia_idx = np.unique(fechas, return_inverse=True)
+    b = max(int(bloque_dias), 1)
+    bloques_id = dia_idx // b
+    n_blq = int(bloques_id.max()) + 1
+    grupos = [np.flatnonzero(bloques_id == k) for k in range(n_blq)]
+    grupos = [g for g in grupos if len(g) > 0]
+
+    rng = np.random.default_rng(int(seed))
+    elegidos = rng.integers(0, len(grupos), size=len(grupos))
+    idx_perm = np.concatenate([grupos[i] for i in elegidos])[:n]
+
+    o_src = np.maximum(datos.open[idx_perm], 1e-6)
+    h_ratio = np.maximum(datos.high[idx_perm] / o_src, 1.0)
+    l_ratio = np.clip(datos.low[idx_perm] / o_src, 1e-6, 1.0)
+    c_ratio = np.maximum(datos.close[idx_perm] / o_src, 1e-6)
+
+    o_new = np.empty(n, dtype=np.float64)
+    c_new = np.empty(n, dtype=np.float64)
+    o_new[0] = float(datos.open[0])
+    c_new[0] = o_new[0] * c_ratio[0]
+    for t in range(1, n):
+        # Dentro del mismo día/bloque preservamos el ratio open_t / close_{t-1} original; entre bloques pegamos sin gap
+        same_blk = (idx_perm[t] == idx_perm[t - 1] + 1) and (idx_perm[t - 1] + 1 < n)
+        gap = (datos.open[idx_perm[t]] / max(datos.close[idx_perm[t - 1]], 1e-6)) if same_blk else 1.0
+        o_new[t] = c_new[t - 1] * gap
+        c_new[t] = o_new[t] * c_ratio[t]
+    h_new = o_new * h_ratio
+    l_new = o_new * l_ratio
+    vol_new = datos.volume[idx_perm].copy()
+    cross_new = {k: v[idx_perm].copy() for k, v in datos.cross_asset.items()}
+
+    return DatosMercado(
+        timestamps=datos.timestamps[:n],
+        open=o_new,
+        high=h_new,
+        low=l_new,
+        close=c_new,
+        volume=vol_new,
+        cross_asset=cross_new,
+    )
+
+
 def friccion_canonica(inst: str) -> float:
     """Devuelve la fricción round-trip canónica en puntos del instrumento."""
     clave = str(inst).upper().strip()
