@@ -1822,4 +1822,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 ## 2026-12-04 — BUILDER_V2_VALIDACION (14 mecanismos del Builder SQX V2, EURUSD H1, 2012–2026 DESC)
 
 - **MEDIDO:** 0/14 pasan BH (mejor p 0,15); 13/14 con Sharpe neto > 0 (mediana +0,16) y por encima del nulo de la misma firma. NO_CONCLUYENTE.
-- **NO MEDIDO:** meses REP (no se abrieron); la canasta de las 14 como una sola hipótesis; otros símbolos y marcos.
+- **MEDIDO (exploratorio, post hoc):** nivel motor — reales +0,13 vs nulos −0,14 de Sharpe neto mediano; canasta real primera de 6 corridas (p ≥ 0,17).
+- **NO MEDIDO:** meses REP (no se abrieron); el motor con ≥ 19 corridas nulas; otros símbolos y marcos.

@@ -47,3 +47,30 @@ Episodios: meses positivos 46–55 % por mecanismo; peor mes −4,1 a −6,9 (un
 - Si se quiere seguir con el carril, la única pregunta con potencia es una sola hipótesis pre-registrada para la **canasta de las 14**
   (rupturas con orden stop en EURUSD H1), con el mismo método, en los meses REP: un Sharpe de 0,15–0,2 necesita décadas para
   distinguirse de cero, así que su valor sería como diversificador en una cartera, no como edge propio.
+
+## Adenda (2026-12-04): la pregunta del motor, no la del mecanismo — EXPLORATORIO, no pre-registrado
+
+Nico reformuló el objetivo: validar el **motor** (Builder + extractor) como generador de reglas por encima del azar, con volumen y
+diversidad. Esta comparación se hizo después de ver la tabla de arriba, sobre los mismos días DESC: es exploratoria y su confirmación va a
+los meses REP (sin mirar), con un pre-registro propio.
+
+| 2012–2026 DESC, por estrategia | Reales (226) | Nulos (170, misma firma, corridos en EURUSD real) |
+|---|---:|---:|
+| Sharpe neto, mediana | **+0,13** | −0,14 |
+| % con Sharpe neto > 0 | 67 % | 36 % |
+| Sharpe bruto, mediana | +0,45 | +0,15 |
+| Días con operación, mediana | 478 | 429 |
+
+| Canasta de toda la corrida (representantes de clúster, misma construcción) | Sharpe neto | t |
+|---|---:|---:|
+| Real (226 estrategias, 134 clústeres) | **+0,21** | 0,61 |
+| Nulos b1 … b5 | −0,18 / −0,81 / −0,62 / −0,26 / +0,06 | −0,53 / −2,36 / −1,73 / −0,70 / 0,17 |
+
+Lectura:
+- **La señal del motor persiste 15 años después.** Lo que el Builder elige sobre datos reales rinde ≈ +0,27 de Sharpe por estrategia más
+  que lo que elige sobre ruido, con frecuencia parecida (no es un artefacto de costos). La caída del nivel (0,8 → 0,13) es lo esperable
+  de algo elegido en pocos años; la diferencia contra el nulo es lo que mide al motor.
+- **Pero todavía no es prueba.** La unidad independiente es la corrida del Builder, no la estrategia: la real queda primera entre 6
+  corridas, y con 5 nulos el mejor p posible es 1/6 ≈ 0,17.
+- **El volumen no da diversidad.** 226 estrategias en 134 clústeres dan una canasta de Sharpe 0,21, apenas mejor que una sola: todas cargan
+  el mismo factor (ruptura/momentum en EURUSD H1). El motor genera muchas variantes de un mecanismo, no muchos mecanismos.

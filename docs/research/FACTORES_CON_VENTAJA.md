@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (61)
+## PISTA_VIVA (62)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
+  - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
+  - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
+  - Siguiente: Validar el MOTOR: unidad = corrida del Builder. ≥ 19 corridas nulas y varias reales (otros símbolos/períodos), pipeline congelado, lectura en meses REP no mirados. Diversidad: correr el motor en otros símbolos y marcos, no más estrategias en EURUSD H1
+  - Evidencia: `docs/research/builder_v2_validacion_20261203/RESULTADO.md`, `docs/research/builder_v2_validacion_20261203/RESULTADO.json`
 - **Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra comprar a la misma hora sin ruptura** (`F-NYO-RUPTURA-INFORMA-NO-PAGA`, 2026-12-03, sesion)
   - Efecto: DESC 2006–2026: contraste +0,104 R en ES (t 1,74) y +0,133 R en YM (t 2,25), pasan BH en activos no minados; NQ +0,169 (referencia). Neto por operación ≈ 0: ES −0,019, YM +0,055 (t 1,02); la fricción se come el bruto (+0,13–0,16)
   - Dónde: ES, YM, NQ; barras H1; stop 1,5×ATR20, objetivo 3×ATR20, 24 barras
@@ -650,15 +655,10 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (42)
+## EN_SEGUIMIENTO (41)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
-- **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
-  - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección
-  - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
-  - Siguiente: No re-optimizar ni elegir la mejor fila. Si se sigue: una sola hipótesis pre-registrada para la canasta de las 14 en REP, como diversificador de cartera (Sharpe ≈ 0,15–0,2 no tiene potencia como edge propio)
-  - Evidencia: `docs/research/builder_v2_validacion_20261203/RESULTADO.md`, `docs/research/builder_v2_validacion_20261203/RESULTADO.json`
 - **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
   - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
   - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)
