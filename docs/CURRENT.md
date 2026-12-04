@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-03
+**Fecha:** 2026-12-04
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-03
+**Corte:** 2026-12-04
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
@@ -10,7 +10,7 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 **Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
 
-## Estado al 2026-12-03 (leer primero)
+## Estado al 2026-12-04 (leer primero)
 
 - **0 edges promovidos.**
 - **Fábrica SQX:** la sesión local completó la tanda T4 (12/12), sumó T5 (USDJPY/ES), el Builder V2 con sus nulos y un selector V3
@@ -19,8 +19,8 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
   diagnóstico (`MAX_HIPOTESIS` en `run_kaggle_mini_builder.py`).
 - **NYO_RUPTURA** (`nyo_ruptura_20261203/RESULTADO.md`): la ruptura comprada en la apertura de Nueva York informa en ES y YM (+0,10 y
   +0,13 R contra comprar sin ruptura, pasa BH) pero el neto por operación es ≈ 0. Pista para usar como filtro, no regla sola.
-- **Builder V2:** validación pre-registrada en 2012–2026 DESC (14 mecanismos; el extractor promovía Sharpe OOS negativos y se corrigió).
-  Falta la exportación desde SQX (tarea E del handoff de la sesión local).
+- **Builder V2** (`builder_v2_validacion_20261203/RESULTADO.md`): 0/14 mecanismos pasan en 2012–2026 DESC (mejor p 0,15); 13/14 con
+  Sharpe neto chico y positivo (mediana +0,16) y mejores que el nulo. NO_CONCLUYENTE: el Sharpe 0,8 de 2009–2011 era sobre todo selección.
 - **MetaSimu V3:** a forward en la foto mensual, sin tamaño.
 
 ## Estado al 2026-12-01

@@ -1818,3 +1818,8 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 
 - **MEDIDO:** contraste señal − control +0,10 R (ES) y +0,13 R (YM), pasa BH; neto por operación ≈ 0 en ES y +0,055 R en YM.
 - **NO MEDIDO:** réplica REP (potencia ≈ 0,1, no se abre); la ruptura como filtro de otra regla de apertura; canasta de los tres índices.
+
+## 2026-12-04 — BUILDER_V2_VALIDACION (14 mecanismos del Builder SQX V2, EURUSD H1, 2012–2026 DESC)
+
+- **MEDIDO:** 0/14 pasan BH (mejor p 0,15); 13/14 con Sharpe neto > 0 (mediana +0,16) y por encima del nulo de la misma firma. NO_CONCLUYENTE.
+- **NO MEDIDO:** meses REP (no se abrieron); la canasta de las 14 como una sola hipótesis; otros símbolos y marcos.
