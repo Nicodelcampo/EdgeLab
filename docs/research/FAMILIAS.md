@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-351 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+352 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -223,6 +223,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
 | `MODELO_ASIA_CFD_NQ` | 2026-11-01 | ASIA_BOS_GAPS_CFD_NQ | 2160 | 2 | MODELO-ASIA-V2-CFD-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-CFD-NQ: SIN_CANDIDATAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MODELO_ASIA_NQ` | 2026-11-01 | ASIA_BOS_GAPS_NQ | 2161 | 2 | MODELO-ASIA-V2-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-NQ: PISTAS_VIVAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
+| `MOTOR_BUILDER` |  | BUILDER_V2_VALIDACION | 1 | — | — | — | `motor_builder_20261204` |
 | `MOTOR_V3` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 3 | — | — | F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE (PISTA_VIVA) | `motor_v3_20261130` |
 | `MULTIACTIVO_MECANISMOS` | 2026-11-27 | DIVERSIFICACION_MULTIACTIVO, TRANSFERENCIA_MULTIACTIVO | 120 | — | — | F-CRIPTO-TENDENCIA-DECORRELACIONADA (PISTA_VIVA); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES (PALANCA_DE_DISENO); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B (PALANCA_DE_DISENO); F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR (NO_REPETIR); F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA (NO_REPETIR); F-REGLA-CARTERA-DECORRELACIONADA (PISTA_VIVA); F-REGLA-CARTERA-DECORRELACIONADA-B (PISTA_VIVA) | `auditoria_cartera_20261126` |
 | `NYO_RUPTURA` |  | MINI_BUILDER | 2 | — | — | F-NYO-RUPTURA-INFORMA-NO-PAGA (PISTA_VIVA) | `nyo_ruptura_20261203` |
