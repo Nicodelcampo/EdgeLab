@@ -82,3 +82,35 @@ def test_eleccion_respeta_topk_y_diversidad():
     assert len(el) <= M.TOP_K
     mecs = [f.split("|")[1].rsplit("_", 1)[0] for f in el]
     assert all(mecs.count(m) <= M.MAX_POR_MEC for m in set(mecs))
+
+
+def test_K28_paridad_contra_fase2_calibrada():
+    """K28: `_simular` da lo mismo que el kernel calibrado de la Fase 2 (`fase2_cpu_numba.resultado_por_entrada`, calibrado contra la
+    caminata y contra ejecucion.py) con velas continuas (apertura = cierre previo), stop, objetivo y salida por tiempo."""
+    from tools.kaggle_mini_builder.fase2_cpu_numba import resultado_por_entrada
+    rng = np.random.default_rng(11)
+    T = 4000
+    c = 1000 + np.cumsum(rng.normal(0, 2, T))
+    o = np.r_[c[0], c[:-1]]
+    h = np.maximum(o, c) + rng.exponential(1.0, T)
+    l = np.minimum(o, c) - rng.exponential(1.0, T)
+    x = np.full(T, 6.0)
+    mins = np.zeros(T, np.int64)                                 # sin tope horario dentro del fixture
+    for lado in (1, -1):
+        for sk, ok_, nb in ((1.0, 0.0, 24), (2.0, 0.0, 12), (1.0, 2.0, 40), (1.0, 1.0, 8)):
+            pts, _ = resultado_por_entrada(o, h, l, c, x, lado, sk, ok_, nb)
+            t = np.arange(50, T - nb - 2, 7)
+            r = M._simular(o, h, l, c, mins, np.full(len(t), T - 1, np.int64), (t + 1).astype(np.int64), np.full(len(t), float(lado)),
+                           x[t], sk, ok_, nb, 10_000, 0.0)
+            assert np.allclose(r * 6.0, pts[t], atol=1e-9), (lado, sk, ok_, nb)
+
+
+def test_gap_llena_a_la_apertura_y_respeta_el_tope():
+    o = np.array([100., 100., 95., 96., 97.]); h = np.array([101., 101., 96., 97., 98.]); l = np.array([99., 99., 94., 95., 96.])
+    c = np.array([100., 100., 95., 96., 97.]); mins = np.array([570, 575, 580, 585, 590], np.int64)
+    # compra en la vela 1 (apertura 100), stop 1x con x = 2 → 98; la vela 2 abre en 95: se llena a 95, no a 98
+    r = M._simular(o, h, l, c, mins, np.array([4]), np.array([1]), np.array([1.0]), np.array([2.0]), 1.0, 0.0, 0, 10_000, 0.0)
+    assert np.isclose(r[0], (95 - 100) / 2)
+    # sin stop alcanzable y tope en 580: sale al cierre de la vela que abre a las 580
+    r = M._simular(o, h + 10, l - 10, c, mins, np.array([4]), np.array([1]), np.array([1.0]), np.array([20.0]), 1.0, 0.0, 0, 580, 0.0)
+    assert np.isclose(r[0], (95 - 100) / 20)

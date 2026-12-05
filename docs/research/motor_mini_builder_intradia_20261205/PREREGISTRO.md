@@ -39,8 +39,10 @@ Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v6 — K1–K69:
 - **K58 (hora):** el M1 de NT8 viene sellado en la apertura de la vela. Lo verifiqué: el volumen máximo cae en 09:30 y en 15:59 (ES
   2024-03). Las velas de 5 min se arman en hora de Nueva York.
 - **K34 (costos):** fricción canónica (`a5_campana._fric`, `edgelab/costos.py`). Los cuatro índices tienen costo medido.
-- **K28:** el simulador intradía nuevo (`_simular`) está fijado por test. Stop antes que objetivo en la misma vela, llenado a la apertura
-  si hay gap, y nada cruza la sesión. Sirve sólo para esta prueba y no se registra en `config/simuladores_baseline.json`.
+- **K28:** el simulador intradía nuevo (`_simular`) da exactamente lo mismo que el kernel calibrado de la Fase 2
+  (`fase2_cpu_numba.resultado_por_entrada`) con velas continuas (`test_K28_paridad_contra_fase2_calibrada`). Está registrado en
+  `config/simuladores_baseline.json`. Agrega dos cosas: el tope horario de la sesión y el llenado a la apertura si hay gap; las dos tienen
+  test propio. (Enmienda del 2026-12-05, antes de correr: la versión committeada decía que no se registraba; la guarda K28 lo exige.)
 - **K55/K56:** el diagnóstico va abajo.
 - **K69:** las cifras salen de la misma corrida; no se reutiliza nada en caché.
 - **Causalidad:** el test por prefijo verifica que los gatillos y los contextos de una sesión no cambien al cortar los datos después.

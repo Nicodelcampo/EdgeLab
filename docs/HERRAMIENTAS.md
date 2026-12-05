@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-891 scripts.
+892 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -518,6 +518,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_mini_builder/fase2_cpu_numba.py` | Fase 2 (CPU Numba con fallback Python): simulación secuencial estricta para sobrevivientes de Fase 1. |
 | `tools/kaggle_mini_builder/loader_datos.py` | Cargador de datos DESC-only + generador de nulos por sesión para el Mini-Builder Kaggle. |
 | `tools/kaggle_mini_builder/mini_builder_kaggle_bundle.py` | Bundle autocontenido del Mini-Builder Kaggle (Fase 1 GPU + 5 Nulos -> Fase 2 CPU Numba). |
+| `tools/kaggle_mini_builder/motor_intradia.py` | Mini-Builder INTRADÍA con bloques de mecanismos con señal conocida (MOTOR_MINI_BUILDER_INTRADIA, 2026-12-05). |
 | `tools/kaggle_mini_builder/orquestar_builder.py` | Orquestador CLI del Mini-Builder Kaggle (validación de catálogo y dimensionamiento). |
 | `tools/kaggle_mini_builder/run_kaggle_mini_builder.py` | Runner extremo-a-extremo del Mini-Builder Kaggle (Fase 1 diaria + 20 Nulos por bloque -> Fase 2 CPU Numba). |
 | `tools/kaggle_mini_builder/run_motor_mini_builder.py` | Validador del Mini-Builder como MOTOR (pre-registrable): Real vs >=39 corridas nulas por bloques de días. |
