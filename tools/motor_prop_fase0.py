@@ -94,10 +94,16 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
     print(inst, "barras", len(c), "sesiones DESC", int(desc_ses.sum()), "meses DESC", meses_desc, f"{time.time()-t0:.0f}s", flush=True)
     CRUDO.mkdir(parents=True, exist_ok=True)
     res, activas = {}, {}
+    parcial = CRUDO / f"{inst}_parcial"; parcial.mkdir(parents=True, exist_ok=True)   # reanudable tras un corte del contenedor
     for d, (m, p) in zip(X.DEFINICIONES, X.VARIANTES):
+        if (parcial / f"{d}.json").exists():
+            res[d] = json.loads((parcial / f"{d}.json").read_text())
+            if (parcial / f"{d}.npy").exists():
+                activas[d] = np.load(parcial / f"{d}.npy")
+            continue
         S = m.senales(B, **p)
         if not S:
-            res[d] = dict(n=0); continue
+            res[d] = dict(n=0); (parcial / f"{d}.json").write_text(json.dumps(res[d])); continue
         k = np.searchsorted(ts, np.array([s["available_at"] for s in S], np.int64), side="right") - 1
         sl = np.array([s["stop_pts"] for s in S], float)
         tm = np.array([s.get("time_stop_min") or 10_000 for s in S], float)
@@ -106,7 +112,7 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
         dm = np.array([es_desc[int(x)] for x in ses[k]], bool)
         k, sl, tm = k[dm], sl[dm], tm[dm]
         if not len(k):
-            res[d] = dict(n=0); continue
+            res[d] = dict(n=0); (parcial / f"{d}.json").write_text(json.dumps(res[d])); continue
         o_ = np.argsort(k, kind="stable")
         k, sl, tm = k[o_], sl[o_], tm[o_]
         kx = np.minimum(k + tm.astype(np.int64), flat[k])
@@ -135,6 +141,8 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
             salida_por_flat=round(float(np.mean(kx == flat[k])), 3),
         )
         activas[d] = np.unique(ses_k).astype(np.int64)
+        np.save(parcial / f"{d}.npy", activas[d])
+        (parcial / f"{d}.json").write_text(json.dumps(res[d], ensure_ascii=False, default=str))
         print(inst, d, m.NOMBRE, res[d]["n"], res[d]["ops_mes"], res[d]["fric_R_nativa"], res[d]["fric_R_sesion"],
               res[d]["fric_sobre_recorrido"], flush=True)
     np.savez_compressed(CRUDO / f"{inst}_sesiones.npz", **activas)
