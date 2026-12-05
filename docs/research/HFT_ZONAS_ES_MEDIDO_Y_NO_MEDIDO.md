@@ -1824,3 +1824,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO:** 0/14 pasan BH (mejor p 0,15); 13/14 con Sharpe neto > 0 (mediana +0,16) y por encima del nulo de la misma firma. NO_CONCLUYENTE.
 - **MEDIDO (exploratorio, post hoc):** nivel motor — reales +0,13 vs nulos −0,14 de Sharpe neto mediano; canasta real primera de 6 corridas (p ≥ 0,17).
 - **NO MEDIDO:** meses REP (no se abrieron); el motor con ≥ 19 corridas nulas; otros símbolos y marcos.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER v2 (MEDIDO):** motor Mini-Builder contra 39 nulas por índice en REP: p_Fisher 0,029 (ES 0,025, NQ 0,10, YM 0,35); R/op neto +0,01 a +0,09. La v1 (0,034) descartada por operaciones que cruzaban huecos entre meses REP. NO MEDIDO: transferencia fuera de índices de EE.UU.

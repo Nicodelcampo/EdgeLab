@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-04
+Fecha: 2026-12-05
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `838` campanas / `538,665,669` pruebas registradas
+- Contador global: `839` campanas / `538,665,670` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,13 +21,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 62 | Palancas (`PALANCA_DE_DISENO`): 55
+- Pistas vivas (`PISTA_VIVA`): 63 | Palancas (`PALANCA_DE_DISENO`): 55
+  - `F-MOTOR-MINI-BUILDER-INDICES-REP` (2026-12-05): El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lectura única d…
   - `F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA` (2026-12-04): Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 20…
   - `F-NYO-RUPTURA-INFORMA-NO-PAGA` (2026-12-03): Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra compr…
   - `F-EXTERNAS-ESCALA-GAUSSIAN-H4` (2026-12-01): EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en D…
   - `F-TESOROS-FIN-DE-MES-PREMUESTRA` (2026-11-30): La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la regla FXF3…
   - `F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE` (2026-11-30): Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora en exceso de…
-  - `F-FIN-DE-MES-TESOROS-TRES-SENALES` (2026-11-30): El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo me…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
 ## 4. Bloqueado / NO_REPETIR (79 vigentes en FACTORES.jsonl)
