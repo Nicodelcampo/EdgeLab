@@ -241,8 +241,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--top-k", type=int, default=int(os.environ.get("MINI_TOP_K", "30")))
     default_out = "/kaggle/working" if Path("/kaggle/working").exists() else str(ROOT / "docs" / "research" / "motor_mini_builder_local")
     ap.add_argument("--out-dir", type=Path, default=Path(os.environ.get("MINI_OUT_DIR", default_out)))
+    ap.add_argument("--preregistro", type=Path, default=None,
+                    help="Pre-registro contado: exige el conteo global y habilita los spreads ESTIMADOS que declara (K33)")
     args = ap.parse_args(argv)
 
+    import contextlib
+    ctx = contextlib.nullcontext()
+    if args.preregistro is not None:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from registro_global import exigir_contada  # noqa: PLC0415
+        from edgelab import costos  # noqa: PLC0415
+        exigir_contada(args.preregistro)
+        ctx = costos.estimados_permitidos(str(args.preregistro))
+    with ctx:
+        return _correr_todos(args)
+
+
+def _correr_todos(args) -> int:
     syms = [s.strip().upper() for s in args.simbolos.split(",") if s.strip()]
     res_all = {}
     for sym in syms:
@@ -257,6 +272,11 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out_dir,
         )
         r = res_all[sym]
+        if args.preregistro is not None:
+            from edgelab import costos  # noqa: PLC0415
+            esperado = float(costos.friccion_rt_puntos(sym))
+            if abs(r["friccion"] - esperado) > 1e-12:
+                raise RuntimeError(f"{sym}: fricción {r['friccion']} distinta de la canónica {esperado} (no se usa la tabla local)")
         print(f"  -> {sym} listo en {r['duracion_s']}s | R/op REAL={r['real']['mediana_R_op']:+.4f} vs NULO={r['mediana_R_op_nulos']:+.4f} | p={r['p_motor']:.4f}", flush=True)
     return 0
 
