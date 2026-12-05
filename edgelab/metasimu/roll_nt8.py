@@ -73,14 +73,28 @@ def detectar_rolls(D: pd.DataFrame, simbolo: str, k: float = K_MEDIANA) -> pd.Da
     return pd.DataFrame(out, columns=cols).set_index("t") if out else pd.DataFrame(columns=cols[1:])
 
 
-def ajustar(D: pd.DataFrame, rolls: pd.DataFrame) -> pd.DataFrame:
-    """Back-adjust aditivo: a cada vela anterior a un roll se le suma el salto de ese roll."""
+def ajustar(D: pd.DataFrame, rolls: pd.DataFrame, modo: str = "suma") -> pd.DataFrame:
+    """Back-adjust del continuo: el tramo vigente no se toca y cada vela anterior a un roll se corrige por su salto.
+    `suma`: se le suma el salto (retornos en puntos exactos). `razon`: se multiplica por (cierre previo + salto) / cierre previo (retornos
+    porcentuales exactos y precios siempre positivos; usar éste para retornos en % de varios años, sobre todo en energía)."""
     if rolls.empty:
         return D.copy()
-    desplaz = np.zeros(len(D))
-    for i, s in zip(rolls["i"].to_numpy(int), rolls["salto"].to_numpy(float)):
-        desplaz[:i] += s
     A = D.copy()
+    if modo == "suma":
+        desplaz = np.zeros(len(D))
+        for i, s in zip(rolls["i"].to_numpy(int), rolls["salto"].to_numpy(float)):
+            desplaz[:i] += s
+        for c in ("o", "h", "l", "c"):
+            A[c] = A[c].to_numpy() + desplaz
+        return A
+    if modo != "razon":
+        raise ValueError(f"modo desconocido: {modo}")
+    factor = np.ones(len(D))
+    cierre = D["c"].to_numpy(float)
+    for i, s in zip(rolls["i"].to_numpy(int), rolls["salto"].to_numpy(float)):
+        previo = cierre[i - 1]
+        if previo > 0 and previo + s > 0:
+            factor[:i] *= (previo + s) / previo
     for c in ("o", "h", "l", "c"):
-        A[c] = A[c].to_numpy() + desplaz
+        A[c] = A[c].to_numpy() * factor
     return A

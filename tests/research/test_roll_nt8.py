@@ -41,3 +41,13 @@ def test_detecta_roll_por_hora_de_reapertura_y_no_el_feriado():
 def test_sin_roll_en_ventana_no_inventa():
     D = _serie("2099-01-01", 0.0, "2024-03-05", 8.0)
     assert detectar_rolls(D, "ES").empty
+
+
+def test_ajuste_por_razon_conserva_retornos_porcentuales():
+    D = _serie("2024-03-14", 50.0, "2024-03-05", 8.0)
+    R = detectar_rolls(D, "ES")
+    A = ajustar(D, R, modo="razon")
+    i = int(R["i"].iloc[0])
+    assert abs(A["o"].iloc[i] / A["c"].iloc[i - 1] - 1) < 2e-3
+    r_d, r_a = D["c"].pct_change().iloc[1:i], A["c"].pct_change().iloc[1:i]
+    assert np.allclose(r_d, r_a)                                    # antes del roll, mismos retornos en %

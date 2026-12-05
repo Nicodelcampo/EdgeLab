@@ -336,8 +336,10 @@ def generate_universe_v2(
     include_nulls: bool = True,
     save_h1_pos_dir: str | None = None,
     compute_timing_100: bool = True,
+    cross_asset: bool = True,
 ) -> dict:
-    """Genera el universo V2 completo con Alpha, Timing 100 despl., Delay1, Slippage DynVol, P_daily y H1 int8."""
+    """Genera el universo V2 completo con Alpha, Timing 100 despl., Delay1, Slippage DynVol, P_daily y H1 int8.
+    `cross_asset=False` omite las reglas de pesos cruzados de ETF (universo sólo de futuros, `datos_fut`)."""
     metas: list[dict] = []
     buckets = {k: [] for k in ("r1", "r_dyn", "r2", "r_delay1", "r_alpha", "r_timing", "r_expo", "p_daily", "tr")}
     dates_int = np.asarray(calendar_dates.strftime("%Y%m%d"), dtype=np.int64)
@@ -407,7 +409,7 @@ def generate_universe_v2(
             )
 
     # Cross-Asset D1
-    for meta, C_sub, W_sub, F_sub in _weights_cross_asset_v2(bars, calendar_dates):
+    for meta, C_sub, W_sub, F_sub in (_weights_cross_asset_v2(bars, calendar_dates) if cross_asset else []):
         res = backtest_weights_matrix_v2(C_sub, W_sub, F_sub, calendar_dates, compute_timing_100=compute_timing_100)
         _push(meta, res)
         if include_nulls:

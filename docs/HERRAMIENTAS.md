@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-885 scripts.
+886 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -602,6 +602,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mejora_turtles_oro.py` | Turtles 55/20 en oro con cierre del viernes: réplica en 2004–2010 (no mirado) y mejora con el método de |
 | `tools/mejoras_cartera.py` | Mejoras de la cartera (pre-registro docs/research/cartera_20261116/PREREGISTRO_MEJORAS.md). |
 | `tools/metaanalisis_embudo.py` | Meta-análisis entre instrumentos de UNA regla congelada a partir de los estados del embudo (2026-10-26). |
+| `tools/metasimu_futuros_20261205.py` | METASIMU_FUTUROS: el motor del MetaSimu (V2_ref y V3-T) sobre 14 futuros CME ajustados por roll, sin ETF (pre-registro |
 | `tools/metasimu_m1_construir_universo.py` | Módulo 1 (`META_SIMULADOR_EDGELAB`): construye y cachea el universo 20y multi-activo/D1+H1 y sella HOLDOUT A5 en NaN. |
 | `tools/metasimu_m2_n_y_protocolos.py` | Módulo 2 (`META_SIMULADOR_EDGELAB`): Máquina del Tiempo (7 orígenes 2012..2024), competencia de protocolos y 4 ejes de N. |
 | `tools/metasimu_m3_predictores_y_decaimiento.py` | Módulo 3 (`META_SIMULADOR_EDGELAB`): Predictores causales, curvas de decaimiento (Half-Life), regeneración y régimen. |
