@@ -1906,3 +1906,11 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - El HOLDOUT A5 de la familia (no se abre).
   - SOM NQ y NYO YM como candidatas propias.
 - Ver `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`.
+
+## 2026-12-05 — NQ_LARGOS_APERTURA: HOLDOUT A5 2020–2026-09 (K27 levantado por Nico)
+- **MEDIDO:** lectura única de SOM_L + FRANKLIN_L en NQ. **NO_CONCLUYENTE**:
+  - canasta +0,072 R/op (n 320, p 0,09);
+  - SOM_L sin exceso sobre la exposición (+0,005): es deriva de la apertura;
+  - FRANKLIN_L con exceso +0,109 (t 1,43).
+- **NO MEDIDO:** Franklin en el forward y en el TERMINAL; FRANKLIN_L en ES/YM; antes de 2020 en el HOLDOUT (fuera de la ventana declarada).
+- Ver `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`.

@@ -1,0 +1,113 @@
+{
+ "familia": "NQ_LARGOS_APERTURA",
+ "cid": "NQ_LARGOS_APERTURA::holdout_A5_2020_a_20260930",
+ "autorizacion": "Nico, 2026-12-05, chat de la sesión de Claude Code: «Dale levanta k27» (compuerta K27 levantada para esta apertura)",
+ "friccion_pts": 1.5454999999999999,
+ "salida": "CIERRE_RTH_s1",
+ "sesiones_leidas": 450,
+ "meses_leidos": [
+  202004,
+  202011,
+  202012,
+  202102,
+  202107,
+  202112,
+  202204,
+  202208,
+  202212,
+  202301,
+  202302,
+  202306,
+  202404,
+  202406,
+  202409,
+  202509,
+  202510,
+  202512,
+  202601,
+  202604,
+  202609
+ ],
+ "n_ops": 320,
+ "R_op": 0.07225252119036009,
+ "sd_op": 0.8122419991250454,
+ "ic90_por_dia": [
+  -0.017663596737052922,
+  0.1621686391177731
+ ],
+ "t_diario": 1.3218475185293395,
+ "p_unilateral": 0.0931094656600463,
+ "veredicto": "NO_CONCLUYENTE",
+ "por_regla": {
+  "SOM_L": {
+   "n": 219,
+   "R_op": 0.04991759348251602,
+   "t": 0.8863423080218977
+  },
+  "FRANKLIN_L": {
+   "n": 101,
+   "R_op": 0.12068172087370513,
+   "t": 1.5832450354862213
+  }
+ },
+ "comparador_exposicion": {
+  "SOM_L": {
+   "R_comparador": 0.04485996885607243,
+   "exceso": 0.005057624626443586,
+   "t_exceso": 0.08980374196285193
+  },
+  "FRANKLIN_L": {
+   "R_comparador": 0.01154557685392878,
+   "exceso": 0.10913614401977638,
+   "t_exceso": 1.4317765520782242
+  }
+ },
+ "episodios_por_anio": {
+  "2020": {
+   "ops": 38,
+   "R_op": -0.11010649099798238
+  },
+  "2021": {
+   "ops": 44,
+   "R_op": 0.0665153198514738
+  },
+  "2022": {
+   "ops": 42,
+   "R_op": -0.10682155402097288
+  },
+  "2023": {
+   "ops": 55,
+   "R_op": 0.11048944038507365
+  },
+  "2024": {
+   "ops": 42,
+   "R_op": 0.06592669910721115
+  },
+  "2025": {
+   "ops": 51,
+   "R_op": 0.10972965790349172
+  },
+  "2026": {
+   "ops": 48,
+   "R_op": 0.30047148953113695
+  }
+ },
+ "meses_positivos": "13/21",
+ "dias_con_las_dos": 87,
+ "plan": {
+  "tipo": "fijo",
+  "efecto": 0.112,
+  "sd_op": 0.924,
+  "alfa": 0.05,
+  "fuente_efecto": "DESC/REP 2020+ (PREREGISTRO §7), supuesto optimista",
+  "n_necesarias": 421,
+  "n": 342,
+  "potencia": 0.725,
+  "problemas": [],
+  "problemas_levantados_por_humano": [
+   "potencia 0.72 < 0.8 con N 342 (hacen falta 421): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "autorizacion": "Nico, 2026-12-05, chat de la sesión de Claude Code: «Dale levanta k27» (compuerta K27 levantada para esta apertura)",
+  "hasta": 20260930
+ }
+}
