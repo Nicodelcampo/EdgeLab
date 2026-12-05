@@ -1,0 +1,407 @@
+{
+  "simbolo": "GC",
+  "freq": "1h",
+  "friccion": 0.605,
+  "n_dias_desc": 3103,
+  "n_dias_rep": 865,
+  "top_k": 30,
+  "n_motor_nulos": 39,
+  "nulos_internos": 5,
+  "real": {
+    "n_firmas": 30,
+    "evaluables": 29,
+    "mediana_R_op": 0.003445884720728687,
+    "mediana_t": 0.05742211606364962,
+    "mediana_pnl_R": 1.0992372259124512,
+    "n_trades_tot": 4925,
+    "firmas": [
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.75)|GAT_FUERZA_RELATIVA_CROSS_LONG(ventana_spread=24,z_umbral=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=6)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.85)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.75)|GAT_FUERZA_RELATIVA_CROSS_LONG(ventana_spread=24,z_umbral=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=24)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=6)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=24)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=24)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=24)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=6)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.75)|GAT_RUPTURA_RANGO_LONG(lookback_barras=12)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_VENTANA_SESION_INST(ventana=london_open)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.5)|SAL_SEMANAL_VIERNES(dia_salida=viernes)",
+      "CTX_RISK_ON_BONOS_ZB(signo_zb=1,ventana_zb=63)|GAT_TSMOM_MULTI_HORIZONTE_LONG(horizontes=21-63-126)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.85)|GAT_RUPTURA_RANGO_LONG(lookback_barras=6)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_REBALANCEO_TOM_LONG(dias_antes_cierre_mes=2)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=63,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_OVERNIGHT_APERTURA(hora_salida=09:30)",
+      "CTX_RISK_ON_BONOS_ZB(signo_zb=1,ventana_zb=63)|GAT_FUERZA_RELATIVA_CROSS_LONG(ventana_spread=24,z_umbral=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=4)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=63,umbral=0.75)|GAT_FUERZA_RELATIVA_CROSS_LONG(ventana_spread=24,z_umbral=1.5)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=8)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.75)|GAT_TSMOM_MULTI_HORIZONTE_LONG(horizontes=10-21-42-63)|SAL_OVERNIGHT_APERTURA(hora_salida=09:30)",
+      "CTX_COMP_ATR_BAJA(atr_corto=10,atr_largo=50,umbral=0.75)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.0)|SAL_HORIZONTE_FIJO_N_BARRAS(barras=24)",
+      "CTX_COMP_ATR_BAJA(atr_corto=5,atr_largo=50,umbral=0.75)|GAT_TURTLES_DONCHIAN_LONG(canal_dias=20)|SAL_OVERNIGHT_APERTURA(hora_salida=09:30)"
+    ]
+  },
+  "nulos": [
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.030418645498829944,
+      "mediana_t": -0.49147765875296834,
+      "mediana_pnl_R": -6.727237383850344,
+      "n_trades_tot": 8015,
+      "seed": 1
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.0007897918017538625,
+      "mediana_t": 0.01192507633272883,
+      "mediana_pnl_R": 0.21956212088757376,
+      "n_trades_tot": 7328,
+      "seed": 2
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.0016185041267553872,
+      "mediana_t": -0.013944417973000653,
+      "mediana_pnl_R": -0.06732738405387284,
+      "n_trades_tot": 5648,
+      "seed": 3
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.007553512700871331,
+      "mediana_t": -0.11270173534703701,
+      "mediana_pnl_R": -1.8248098166470372,
+      "n_trades_tot": 7662,
+      "seed": 4
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.026015900735199195,
+      "mediana_t": -0.4477825880714643,
+      "mediana_pnl_R": -7.912468549553678,
+      "n_trades_tot": 7326,
+      "seed": 5
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.016032694974248248,
+      "mediana_t": -0.15614653825762295,
+      "mediana_pnl_R": -1.688074598289165,
+      "n_trades_tot": 5009,
+      "seed": 6
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.014710959858605769,
+      "mediana_t": -0.22070436243325856,
+      "mediana_pnl_R": -3.574763245641202,
+      "n_trades_tot": 8214,
+      "seed": 7
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.011540168680495818,
+      "mediana_t": -0.13121325024213895,
+      "mediana_pnl_R": -1.280969453863153,
+      "n_trades_tot": 8452,
+      "seed": 8
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.009717004303736489,
+      "mediana_t": 0.15084241756038136,
+      "mediana_pnl_R": 2.65587413869193,
+      "n_trades_tot": 6573,
+      "seed": 9
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.0007870752972425378,
+      "mediana_t": -0.00956897077122161,
+      "mediana_pnl_R": -0.13285308298563916,
+      "n_trades_tot": 5484,
+      "seed": 10
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.07150697062561964,
+      "mediana_t": -1.1437425106120083,
+      "mediana_pnl_R": -21.850734114572663,
+      "n_trades_tot": 9101,
+      "seed": 11
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.015037439449836574,
+      "mediana_t": 0.20730897781568597,
+      "mediana_pnl_R": 3.199730512929592,
+      "n_trades_tot": 11273,
+      "seed": 12
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 29,
+      "mediana_R_op": -0.08166200109794423,
+      "mediana_t": -1.1916215298347808,
+      "mediana_pnl_R": -16.35899176531615,
+      "n_trades_tot": 6340,
+      "seed": 13
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.007076320793838126,
+      "mediana_t": 0.08072149174879166,
+      "mediana_pnl_R": 1.2179598169825092,
+      "n_trades_tot": 6340,
+      "seed": 14
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.017855715650262345,
+      "mediana_t": -0.2056542221888803,
+      "mediana_pnl_R": -2.174628271893755,
+      "n_trades_tot": 5491,
+      "seed": 15
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.0192034861523582,
+      "mediana_t": -0.21404087129345223,
+      "mediana_pnl_R": -2.0515926916040557,
+      "n_trades_tot": 4587,
+      "seed": 16
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.050484215495915974,
+      "mediana_t": -0.9934814430011532,
+      "mediana_pnl_R": -21.704863470979408,
+      "n_trades_tot": 13630,
+      "seed": 17
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.09654160470026513,
+      "mediana_t": -1.396694557423999,
+      "mediana_pnl_R": -19.662101325972625,
+      "n_trades_tot": 8600,
+      "seed": 18
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.004306340776182525,
+      "mediana_t": 0.07309569001146674,
+      "mediana_pnl_R": 1.1524930467560572,
+      "n_trades_tot": 6823,
+      "seed": 19
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.023349988287914757,
+      "mediana_t": -0.2582554282669594,
+      "mediana_pnl_R": -3.464243801887715,
+      "n_trades_tot": 7866,
+      "seed": 20
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.013846084947121034,
+      "mediana_t": -0.20309760307416275,
+      "mediana_pnl_R": -2.805192018561307,
+      "n_trades_tot": 7567,
+      "seed": 21
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.007114100983011947,
+      "mediana_t": -0.12416862331147455,
+      "mediana_pnl_R": -2.976757183689924,
+      "n_trades_tot": 9242,
+      "seed": 22
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.14481434853974143,
+      "mediana_t": -2.1450297334444133,
+      "mediana_pnl_R": -27.488208366752133,
+      "n_trades_tot": 9943,
+      "seed": 23
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.024290877030326237,
+      "mediana_t": -0.2922132234373117,
+      "mediana_pnl_R": -4.749399927791923,
+      "n_trades_tot": 5466,
+      "seed": 24
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.007837424783335361,
+      "mediana_t": -0.14691392600131273,
+      "mediana_pnl_R": -3.1918502174931076,
+      "n_trades_tot": 8206,
+      "seed": 25
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.027619272236451747,
+      "mediana_t": -0.38510841123993966,
+      "mediana_pnl_R": -3.865888959207134,
+      "n_trades_tot": 6676,
+      "seed": 26
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.03536982093232971,
+      "mediana_t": -0.29580649410066023,
+      "mediana_pnl_R": -3.188712164258927,
+      "n_trades_tot": 5827,
+      "seed": 27
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.018226762815946894,
+      "mediana_t": -0.1710276610171828,
+      "mediana_pnl_R": -1.9858444915441273,
+      "n_trades_tot": 5037,
+      "seed": 28
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.026439916427022515,
+      "mediana_t": -0.4129281398439639,
+      "mediana_pnl_R": -5.735054984515562,
+      "n_trades_tot": 7473,
+      "seed": 29
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.020187082845560603,
+      "mediana_t": -0.1710276610171828,
+      "mediana_pnl_R": -1.9858444915441273,
+      "n_trades_tot": 4084,
+      "seed": 30
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 0.028069806005954503,
+      "mediana_t": 0.23278366014561042,
+      "mediana_pnl_R": 4.33007489203018,
+      "n_trades_tot": 6965,
+      "seed": 31
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.024728153930177098,
+      "mediana_t": -0.27953969627536407,
+      "mediana_pnl_R": -2.8911338165802314,
+      "n_trades_tot": 4872,
+      "seed": 32
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": 6.282631479340075e-05,
+      "mediana_t": -0.004280670131556495,
+      "mediana_pnl_R": -0.24430703483373817,
+      "n_trades_tot": 3687,
+      "seed": 33
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.037978254045762445,
+      "mediana_t": -0.6099934155563648,
+      "mediana_pnl_R": -6.359245270712493,
+      "n_trades_tot": 5979,
+      "seed": 34
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.02471810532081344,
+      "mediana_t": -0.27953969627536407,
+      "mediana_pnl_R": -1.2553980959552251,
+      "n_trades_tot": 7304,
+      "seed": 35
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.02953291668922017,
+      "mediana_t": -0.2515919371271531,
+      "mediana_pnl_R": -2.0515926916040557,
+      "n_trades_tot": 5333,
+      "seed": 36
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.04145550458892934,
+      "mediana_t": -0.8436077062953729,
+      "mediana_pnl_R": -9.34174178259094,
+      "n_trades_tot": 8785,
+      "seed": 37
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 27,
+      "mediana_R_op": -0.014710959858605769,
+      "mediana_t": -0.22070436243325856,
+      "mediana_pnl_R": -3.574763245641202,
+      "n_trades_tot": 7211,
+      "seed": 38
+    },
+    {
+      "n_firmas": 30,
+      "evaluables": 30,
+      "mediana_R_op": -0.062260484247690685,
+      "mediana_t": -0.9050850361831244,
+      "mediana_pnl_R": -15.340192737143735,
+      "n_trades_tot": 7239,
+      "seed": 39
+    }
+  ],
+  "mediana_R_op_nulos": -0.0192034861523582,
+  "max_R_op_nulos": 0.028069806005954503,
+  "p_motor": 0.15,
+  "duracion_s": 3387.06
+}

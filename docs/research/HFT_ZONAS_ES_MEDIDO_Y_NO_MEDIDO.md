@@ -1826,3 +1826,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** meses REP (no se abrieron); el motor con ≥ 19 corridas nulas; otros símbolos y marcos.
 
 - **2026-12-05 — MOTOR_MINI_BUILDER v2 (MEDIDO):** motor Mini-Builder contra 39 nulas por índice en REP: p_Fisher 0,029 (ES 0,025, NQ 0,10, YM 0,35); R/op neto +0,01 a +0,09. La v1 (0,034) descartada por operaciones que cruzaban huecos entre meses REP. NO MEDIDO: transferencia fuera de índices de EE.UU.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER_TRANSFERENCIA (MEDIDO):** GC, 6E, CL, ZB en REP: p_Fisher 0,198, no transfiere; neto ≈ 0 o negativo. NO MEDIDO: spread real de CL y ZB.
