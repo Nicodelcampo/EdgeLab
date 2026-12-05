@@ -95,6 +95,10 @@ como diversificador (F-MULTIACTIVO), FXF3 con pata vendida, MOTOR_V4 desmediado 
      - Ver `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md`.
 3. **Generador viable multiclase v3 (B) bajo el validador de procesos (C):** una corrida da el veredicto del proceso para 8 mecanismos × 9
    futuros.
+   - **Hecho (2026-12-05), NO_LANZAR:**
+     - v3 Sharpe −0,70 y ampliado −0,03, ninguno supera a sus placebos de dirección.
+     - Queda el banco `tools/proceso_generador.py` para medir cualquier generador como proceso.
+     - Ver `docs/research/proceso_generador_viable_20261205/RESULTADO.md`.
 4. **Canasta de pistas sin potencia en RTY/EMD (F)**, pre-registrada como una sola prueba.
 5. ~~Forward en papel de la salida del motor Mini-Builder (I)~~: descartado por MOTOR_MINI_BUILDER_MEJORAS (2026-12-05); vuelve a evaluarse tras el paso 2.
 

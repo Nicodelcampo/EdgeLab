@@ -880,7 +880,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (81)
+## NO_REPETIR (82)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -894,6 +894,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: familia MOTOR_MINI_BUILDER_MEJORAS
   - Siguiente: No pasar la salida del Mini-Builder a forward; corregir primero el catálogo (bloques diarios a 1 h, salidas CPU) y medir cada bloque contra su placebo
   - Evidencia: `docs/research/motor_mini_builder_mejoras_20261205/RESULTADO.md`
+- **Generador viable multiclase v3 (reglas de sesión genéricas: reversión tras noche/Londres/Asia/falso quiebre/viernes/lunes, compresión, víspera) medido como proceso con el validador causal por orígenes contra placebos de dirección, DESC** (`F-PROCESO-GENERADOR-V3-SIN-VENTAJA`, 2026-12-05, humano)
+  - Efecto: Sin ventaja: P1 (61 reglas) Sharpe OOS −0,70, percentil 0,40; P2 ampliado (272 reglas, 685 ops/mes) −0,03, percentil 0,85, p 0,19; placebo medio negativo (fricción). Ampliar ayuda relativo pero la materia prima no tiene dirección; el selector por t elige reglas raras (4,4 ops/mes)
+  - Dónde: docs/research/proceso_generador_viable_20261205/RESULTADO.md
+  - Siguiente: No usar el v3 de sesión genérica como fábrica. Medir con tools/proceso_generador.py un universo de materia prima con prima conocida (IBS, fin de mes en ventana, SOM/Franklin, mecanismos E); recién con ventaja, probar un selector por información por mes
+  - Evidencia: `docs/research/proceso_generador_viable_20261205/RESULTADO_P1.json`, `docs/research/proceso_generador_viable_20261205/RESULTADO_P2.json`, `docs/research/proceso_generador_viable_20261205/PREREGISTRO.md`
 - **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
   - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
   - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)

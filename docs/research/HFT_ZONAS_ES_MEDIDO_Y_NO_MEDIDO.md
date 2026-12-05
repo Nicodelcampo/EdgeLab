@@ -1851,3 +1851,16 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - IBS en REP, HOLDOUT A5 y forward.
   - El motor con el catálogo v2.
 - Ver `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md`.
+
+## 2026-12-05 — PROCESO_GENERADOR_VIABLE (generador multiclase v3 medido como proceso, DESC, 13 futuros)
+- **MEDIDO:**
+  - El proceso «generar reglas de sesión genéricas → elegir K = 10 por t con lo pasado → operar el año siguiente» no supera a sus
+    placebos de dirección.
+    - v3 tal cual: Sharpe −0,70, p 0,62.
+    - v3 ampliado a 272 reglas: −0,03, p 0,19.
+  - Los placebos pierden la fricción.
+- **NO MEDIDO:**
+  - El mismo proceso con materia prima de prima conocida.
+  - Un selector por información por mes.
+  - REP del proceso.
+- Ver `docs/research/proceso_generador_viable_20261205/RESULTADO.md`.
