@@ -110,6 +110,10 @@ def ejecutar_fase1(
         tags, S_TM = cache_ctx_gat
     if not tags:
         return []
+    invalido = ~np.isfinite(np.asarray(sal_info["retornos_brutos"], dtype=np.float64))
+    if invalido.any():                                       # CORTAR_HUECOS: esas entradas no se pueden simular, no son operaciones
+        S_TM = S_TM * (~invalido)[:, None].astype(np.float32)
+        sal_info = {**sal_info, "retornos_brutos": np.where(invalido, 0.0, sal_info["retornos_brutos"]).astype(np.float32)}
 
     sal_tag = f"{salida_id}{_tag_params(salida_params or {})}"
     firmas = [f"{tag}|{sal_tag}" for tag in tags]

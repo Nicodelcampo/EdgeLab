@@ -231,3 +231,28 @@ def test_motor_no_cruza_huecos_entre_bloques_a5():
     ts = pd.DatetimeIndex(list(pd.date_range("2020-01-06", periods=100, freq="h")) + list(pd.date_range("2020-05-04", periods=100, freq="h")))
     m = _mascara_cruce_huecos(ts, 48)
     assert m[99] and m[51] and not m[50] and not m[100:].any()
+
+
+def test_cortar_huecos_en_seleccion_anula_entradas_que_cruzan():
+    from tools.kaggle_mini_builder import bloques_salida
+    from tools.kaggle_mini_builder.bloques_base import DatosMercado
+    ts = pd.DatetimeIndex(list(pd.date_range("2020-01-06", periods=30, freq="h")) + list(pd.date_range("2020-05-04", periods=30, freq="h")))
+    c = np.r_[np.full(30, 100.0), np.full(30, 200.0)]
+    d = DatosMercado(timestamps=ts, open=c, high=c, low=c, close=c, volume=np.ones(60))
+    ex = np.minimum(np.arange(60) + 5, 59)
+    assert bloques_salida._retornos_desde_indices(d, ex)[27] == 100.0          # motor congelado: hereda el hueco
+    bloques_salida.CORTAR_HUECOS = True
+    try:
+        r = bloques_salida._retornos_desde_indices(d, ex)
+    finally:
+        bloques_salida.CORTAR_HUECOS = False
+    assert np.isnan(r[27]) and r[10] == 0.0 and r[40] == 0.0
+
+
+def test_partir_desc_alterna_meses():
+    from tools.motor_mini_builder_mejoras_20261205 import partir_desc
+    from tools.kaggle_mini_builder.bloques_base import DatosMercado
+    ts = pd.date_range("2020-01-01", "2020-06-30", freq="D")
+    x = np.ones(len(ts))
+    A, B = partir_desc(DatosMercado(timestamps=ts, open=x, high=x, low=x, close=x, volume=x))
+    assert set(A.timestamps.month) == {1, 3, 5} and set(B.timestamps.month) == {2, 4, 6}

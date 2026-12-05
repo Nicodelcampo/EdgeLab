@@ -19,6 +19,12 @@ def _hhmm_a_minutos(hhmm: str) -> int:
     return int(h) * 60 + int(m)
 
 
+# 2026-12-05 (MOTOR_MINI_BUILDER_MEJORAS): con True, una entrada cuya salida cae después de un hueco entre bloques A5 (> 4 días sin
+# barras) da NaN en vez del movimiento del hueco; `compositor.ejecutar_fase1` anula esas señales. False conserva el motor congelado v1/v2.
+CORTAR_HUECOS = False
+HUECO_MIN_NS = 4 * 86_400 * 10**9
+
+
 def _retornos_desde_indices(datos: DatosMercado, exit_idx: np.ndarray) -> np.ndarray:
     T = datos.n
     ret = np.zeros(T, dtype=np.float32)
@@ -28,6 +34,12 @@ def _retornos_desde_indices(datos: DatosMercado, exit_idx: np.ndarray) -> np.nda
     ex = np.clip(exit_idx[:-1], t + 1, T - 1)
     raw = datos.close[ex] - datos.open[t + 1]
     ret[:-1] = np.where(np.isfinite(raw), raw, 0.0).astype(np.float32)
+    if CORTAR_HUECOS:
+        dif = np.diff(datos.timestamps.values)                # no asi8: la unidad depende de la versión de pandas
+        hueco_acum = np.r_[0, np.cumsum(dif > np.timedelta64(HUECO_MIN_NS, "ns"))]
+        cruza = hueco_acum[ex] != hueco_acum[t + 1]
+        ret[:-1][cruza] = np.nan
+        ret[-1] = np.nan
     return ret
 
 
