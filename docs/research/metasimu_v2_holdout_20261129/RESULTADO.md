@@ -1,5 +1,12 @@
 # META_SIMULADOR_EDGELAB_V2: el motor confirma en su HOLDOUT A5 medido en exceso de caja (Sharpe 0,84, t 1,73); diseñar una vez decae y regenerar cada año sostiene ≈ 0,6 hasta hoy (resultado, 2026-11-29)
 
+> **Aviso K69 (2026-12-05): esta corrida usó el universo armado antes de corregir la fricción de USDJPY** (≈ 10.000 veces menor; corregida
+> el 1-dic en `ea6de4ae6`).
+> - Las cifras de DESC+REP, corregidas, bajan: V2 en exceso 0,56 → 0,33.
+> - El HOLDOUT A5 (0,84, t 1,73) **no se recalculó**: hacerlo es leer de nuevo los meses HOLDOUT de una familia ya abierta, y decidirlo le
+>   corresponde a Nico.
+> - Hasta entonces, esa cifra queda «con código viejo». Ver `docs/research/motor_v4_primas_20261205/RESULTADO.md`.
+
 Estado: RESULTADO — EF4. Pre-registros:
 - [PREREGISTRO.md](PREREGISTRO.md): 1 prueba;
 - [ADENDA_DISENO_EN_EL_PASADO.md](ADENDA_DISENO_EN_EL_PASADO.md): 1 prueba;

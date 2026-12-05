@@ -665,7 +665,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (43)
+## EN_SEGUIMIENTO (44)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -679,6 +679,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md
   - Siguiente: Medirlo en REP + HOLDOUT A5 (una apertura por familia) o en forward; todo mecanismo que cruza meses pierde ≈ la mitad del N dentro de una partición mensual: considerarlo en el plan de potencia
   - Evidencia: `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.json`, `docs/research/mini_builder_tom_ventana_20261205/PREREGISTRO.md`
+- **Motor V3-T con primas fechadas nuevas (víspera de feriado, pre-FOMC, ciclo FOMC, Halloween, pendiente de la curva) como materia prima, contra 20 placebos NULO_DIR de esas reglas, DESC+REP 2010–2025** (`F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: V4 0,502 contra base 0,452 (exceso de caja), p 0,19 contra placebos (media 0,436). El motor elige 2,7 reglas nuevas de 10; sin 2010 la mejora por origen es −0,21. Además (K69): la base publicada de 0,663 tenía la fricción de USDJPY ≈ 10.000× menor; corregida, V3-T 0,452 y V2 0,334
+  - Dónde: docs/research/motor_v4_primas_20261205/RESULTADO.md
+  - Siguiente: No adoptar V4. Antes: relanzar el HOLDOUT A5 del motor con la fricción corregida (decisión de Nico) y revisar MOTOR_V2 en el libro de evidencia; las primas L tienen exposición positiva sola (PREHOL, PREFOMC, HALLOWEEN, mediana ≈ +0,3) pero no ganan al motor más que una exposición igual al azar
+  - Evidencia: `docs/research/motor_v4_primas_20261205/RESULTADO.json`, `docs/research/motor_v4_primas_20261205/PREREGISTRO.md`, `docs/research/motor_v4_primas_20261205/RESULTADO.md`
 - **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
   - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
   - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)

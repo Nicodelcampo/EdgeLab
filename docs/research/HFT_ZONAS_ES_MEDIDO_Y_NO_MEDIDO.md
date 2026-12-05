@@ -1872,3 +1872,14 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - Sólo quedan 69 operaciones por índice: A5 descarta las ventanas que cruzan un mes no DESC.
 - **NO MEDIDO:** el mismo bloque en REP, HOLDOUT A5 o forward, que es donde se recupera el N.
 - Ver `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MOTOR_V4_PRIMAS (motor V3-T con primas fechadas contra placebo, DESC+REP) y K69
+- **MEDIDO:**
+  - Dar al motor V3-T víspera de feriado, pre-FOMC, ciclo FOMC, Halloween y pendiente de la curva sube el Sharpe en exceso de 0,452 a 0,502,
+    pero no supera a sus placebos (p 0,19). Veredicto: NO_CONCLUYENTE. El motor elige 2,7 reglas nuevas por origen.
+  - K69: la base publicada (V3-T 0,663, V2 0,558) usaba la fricción de USDJPY ≈ 10.000× menor. Corregida: V3-T 0,452 (t 1,57), V2 0,334.
+    Reproducción exacta del 0,663 con la fricción vieja.
+- **NO MEDIDO:**
+  - El HOLDOUT A5 del motor con la fricción corregida (decisión de Nico).
+  - V4 en forward.
+- Ver `docs/research/motor_v4_primas_20261205/RESULTADO.md`.

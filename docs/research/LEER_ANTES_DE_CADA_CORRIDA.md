@@ -182,6 +182,7 @@ Detalle de cada uno: `ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md` (K58–K64).
 | Veredicto fuerte sin IC ni costo representativo (K65) | «edge = exposición» con IC hasta 0,80; GD30/AL30 EN_CONTRA con costo ×2,5 | guía | IC y MDE en todo nulo; sensibilidad de costo antes del veredicto |
 | Apalancamiento sin financiación (K66) | motor V2 con SHY a lev 2,5: un tercio del Sharpe era la tasa de la caja | guía | medir ETF y contado en exceso de caja (`r − exposición × tasa`) |
 | Continuo de futuros sin ajustar el roll (K68) | motor V2/V3 y Carril 2 sobre el M1 de NT8 sin ajustar: un comprado en GC gana +2,5 %/año falso | código | tenencias de más de una sesión sobre `roll_nt8.ajustar` o con `tools/roll_nt8.py cruces` |
+| Cifra publicada con un caché anterior a una corrección (K69) | motor V2/V3 citado en 0,56/0,66 con la fricción de USDJPY ≈ 10.000× menor; corregido 0,33/0,45 | guía | la base regenerada reproduce la cifra publicada antes de leer; un arreglo de costos o datos lista y regenera lo afectado |
 | `ESTADO_VIVO.md` sin regenerar tras tocar FACTORES | CI en rojo (5 tests) | código (CI) | `tools/contexto_vivo.py --write` en el mismo commit |
 
 **Lo que salió bien y se reutiliza** (prácticas ATJ-28 a ATJ-31 de `docs/research_funnel_playbook.md`):

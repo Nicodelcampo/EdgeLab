@@ -274,6 +274,17 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
     salto (`tools/roll_nt8.py cruces`). Las reglas intradía (salida antes del cierre de la sesión) no se tocan.
   - Guarda: `edgelab/metasimu/roll_nt8.py` (detector por la hora de reapertura del empalme: 4 rolls/año en índices, bonos y divisas, 5–6 en
     metales, 12 en energía) y `tests/research/test_roll_nt8.py`; `auditoria_descartes_20261205/AUDITORIA.md`.
+- **K69, cifras publicadas con un caché anterior a una corrección de código (2026-12-05, MOTOR_V4_PRIMAS).**
+  - Qué pasó: el 1-dic (`ea6de4ae6`) se corrigió la fricción de USDJPY en el MetaSimu V2. USDJPY cotiza al revés que 6J, y la fricción
+    era ≈ 10.000 veces menor. El universo `universo_v2.npz` del 28–30-nov no se regeneró, y las cifras del motor (V2 0,558, V3-T 0,663,
+    HOLDOUT A5 0,84) siguieron citándose. Regenerado, V3-T da 0,452 (t 1,57) y V2 0,334. Reproducción exacta del 0,663 con la fricción
+    vieja en `motor_v4_primas_20261205/RESULTADO.md`.
+  - Regla: una corrección de costos, datos o motor invalida toda cifra calculada con un caché anterior. En el mismo commit del arreglo se
+    listan los resultados afectados y se regeneran o se marcan «con código viejo».
+  - Regla: antes de comparar contra una cifra publicada, la línea base regenerada la reproduce (paridad). Si no la reproduce, se busca la
+    causa antes de leer nada nuevo.
+  - Guarda: paridad antes de leer (guía); `tests/research/test_metasimu_v2.py` cubre la fricción corregida.
+  - Pendiente (Nico): relanzar el HOLDOUT A5 del motor con la fricción corregida y revisar MOTOR_V2 en `EDGES_PROBABLES`.
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.

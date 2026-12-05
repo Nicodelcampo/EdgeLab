@@ -1,5 +1,15 @@
 # MOTOR_V3: con topes de concentración el motor mejora en exceso de caja (0,56 → 0,66) y diversifica el doble; elegir por timing acierta el momento (1,29) pero pierde en exposición (resultado, 2026-11-30)
 
+> **Aviso K69 (2026-12-05): las cifras de abajo usan la fricción vieja de USDJPY, ≈ 10.000 veces menor (corregida el 1-dic en
+> `ea6de4ae6`).** Corregidas (DESC+REP, exceso de caja):
+> - V2 de referencia 0,334 (t 1,16);
+> - V3-T 0,452 (t 1,57);
+> - V3-X 0,123;
+> - V3-M −0,256.
+>
+> V3-T sigue adoptado (+0,12 sobre V2). En la cartera del origen 2026, `H1_TSMOM24_LS__USDJPY_H1` se reemplaza por `RSI2_L__NQ`. Detalle y
+> reproducción exacta en `docs/research/motor_v4_primas_20261205/RESULTADO.md`.
+
 Estado: RESULTADO — EF2, pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (3 pruebas, `MOTOR_V3`). Sólo DESC+REP: el holdout de la línea
 del motor ya se usó. Herramienta: `python tools/motor_v3_20261130.py` → `RESULTADO.json`.
 
