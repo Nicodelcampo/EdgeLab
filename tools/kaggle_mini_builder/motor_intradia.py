@@ -442,11 +442,11 @@ def contar(inst: str) -> dict:
 
 
 def juntar() -> dict:
-    from scipy.stats import chi2
     R = {i: json.loads((OUT / f"RESULTADO_{i}.json").read_text()) for i in INST if (OUT / f"RESULTADO_{i}.json").exists()}
     ps = [r["p_motor"] for r in R.values()]
     chi = -2 * sum(math.log(p) for p in ps)
-    pf = float(chi2.sf(chi, 2 * len(ps))) if ps else None
+    # supervivencia de chi² con gl = 2k (forma cerrada; sin scipy): exp(−x/2) Σ_{i<k} (x/2)^i / i!
+    pf = float(math.exp(-chi / 2) * sum((chi / 2) ** i / math.factorial(i) for i in range(len(ps)))) if ps else None
     exceso = {i: [f["exceso"] for f in r["real"]["reglas"] if f.get("exceso") is not None] for i, r in R.items()}
     out = dict(instrumentos=list(R), p_por_instrumento={i: r["p_motor"] for i, r in R.items()},
                mediana_real={i: r["real"]["mediana_R_op"] for i, r in R.items()},

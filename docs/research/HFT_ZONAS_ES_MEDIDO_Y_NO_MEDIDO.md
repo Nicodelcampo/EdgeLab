@@ -1894,3 +1894,15 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - El lado y su acuerdo entre variantes.
   - Los retornos contra el comparador «comprar la sesión» (fase 1).
 - Ver `docs/research/motor_prop_20261205/FASE0.md`.
+
+## 2026-12-05 — MOTOR_MINI_BUILDER_INTRADIA (builder intradía con mecanismos con señal como bloques; REP de NQ/ES/YM/RTY)
+- **MEDIDO:**
+  - Builder con SOM, Franklin, RQ5, NYO e IBS como bloques, 5 contextos y 7 salidas de sesión (350 reglas), que elige 6 por t en DESC.
+  - Contra 99 nulos por franja horaria por índice: p_Fisher 0,88, real por debajo de la mediana nula en 3/4 índices, R neto negativo en
+    los 4. Veredicto: REFUTA.
+  - Los nulos eligen las mismas familias que la real.
+- **NO MEDIDO:**
+  - Selección por estabilidad en lugar de por t.
+  - El HOLDOUT A5 de la familia (no se abre).
+  - SOM NQ y NYO YM como candidatas propias.
+- Ver `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`.

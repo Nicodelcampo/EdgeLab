@@ -890,7 +890,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (82)
+## NO_REPETIR (83)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -909,6 +909,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/proceso_generador_viable_20261205/RESULTADO.md
   - Siguiente: No usar el v3 de sesión genérica como fábrica. Medir con tools/proceso_generador.py un universo de materia prima con prima conocida (IBS, fin de mes en ventana, SOM/Franklin, mecanismos E); recién con ventaja, probar un selector por información por mes
   - Evidencia: `docs/research/proceso_generador_viable_20261205/RESULTADO_P1.json`, `docs/research/proceso_generador_viable_20261205/RESULTADO_P2.json`, `docs/research/proceso_generador_viable_20261205/PREREGISTRO.md`
+- **Builder intradía con los mecanismos con señal como bloques (SOM, Franklin, RQ5, NYO, IBS; 5 contextos, 7 salidas de sesión, 350 reglas), elige 6 por t en DESC, contra 99 nulos por franja horaria por índice, lectura única en REP de NQ/ES/YM/RTY** (`F-MOTOR-MINI-BUILDER-INTRADIA-REFUTA`, 2026-12-05, humano)
+  - Efecto: REFUTA: p_Fisher 0,88; real por debajo de la mediana nula en ES, YM y RTY; R neto real −0,02 a −0,11 en los 4. Los nulos eligen las mismas familias que la real: el t de DESC de estas reglas es ruido. Descriptivo: SOM compra NQ +0,07 (exceso +0,06, t 1,25) y NYO compra YM +0,07 (exceso +0,08, t 1,8), coherentes con su evidencia suelta
+  - Dónde: docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md
+  - Siguiente: No volver a armar un builder que elija por t entre cientos de reglas con efectos de ≈ 0,04 R/op. Para props: pocas reglas pre-especificadas (SOM NQ, NYO YM/ES, RQ5 régimen, Franklin), cada una confirmada con potencia, y canasta por diversificación
+  - Evidencia: `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`, `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.json`, `docs/research/motor_mini_builder_intradia_20261205/PREREGISTRO.md`
 - **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
   - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
   - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
