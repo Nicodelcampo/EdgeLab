@@ -129,7 +129,20 @@ La ventana de sesión CME recupera para la prop las primas que hoy sólo cobra C
   igual en días al azar.
 - Fase 3: con media contraída, el EV por mes en la cuenta no supera al de «sin ventaja» por al menos el costo de las evaluaciones.
 
-## 7. Decisiones de Nico antes de la fase 0
+## 7. Decisiones de Nico (2026-12-05)
+> «Lo ideal es intradía, pero usemos reglas generales; la idea es obtener edge y después vemos qué hacemos con eso. Construí sobre lo que
+> ya hay, que es mucho.»
+
+- **Ventana:** intradía, con cierre diario antes de las 16:40 ET (regla general de las props de futuros); nada de reglas de una firma en
+  particular.
+  - Los bloques de sesión CME (desde la reapertura de las 18:00) quedan como variante a medir aparte. No son el camino principal.
+- **Instrumentos:** sólo con costo medido (ES, NQ, YM, RTY, GC, 6E, 6B). No se pidió autorizar costos estimados.
+- **Objetivo:** edge neto, no un plan de cuenta. El simulador de prop (fase 3) se usa después.
+- **Construir sobre lo existente.** La primera materia prima son las entradas de las 28 estrategias externas (114 variantes de
+  `edgelab/research/estrategias/`). Murieron en EXTERNAS-28 por su stop de 1 minuto, no por sus entradas, y la fase 0
+  (`tools/motor_prop_fase0.py`) las vuelve a medir con un stop de sesión, sin mirar retornos.
+
+### Preguntas originales (quedan como referencia)
 1. Confirmar en las reglas de las firmas objetivo que se puede mantener una posición desde la reapertura de las 18:00 hasta las 16:40 ET
    del mismo día de operación. Es el supuesto que habilita el bloque B.
 2. Autorizar o no costos estimados (K33) para CL, ZN, ZB y EMD, que son la principal vía de decorrelación del camino C.
