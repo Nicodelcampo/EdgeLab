@@ -895,7 +895,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (83)
+## NO_REPETIR (84)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -919,6 +919,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md
   - Siguiente: No volver a armar un builder que elija por t entre cientos de reglas con efectos de ≈ 0,04 R/op. Para props: pocas reglas pre-especificadas (SOM NQ, NYO YM/ES, RQ5 régimen, Franklin), cada una confirmada con potencia, y canasta por diversificación
   - Evidencia: `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`, `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.json`, `docs/research/motor_mini_builder_intradia_20261205/PREREGISTRO.md`
+- **Momentum de la última media hora (Gao y otros 2018: signo de r1 10:00 vs cierre previo, de rp 15:00–15:30, o ambos), entrada 15:30, salida 16:00, stop 0,5 ATR, NQ/ES/YM/RTY M1 A5 DESC 2008–2025** (`F-EOD-MOM-M1-FRICCION`, 2026-12-05, humano)
+  - Efecto: Neto −0,018 a −0,062 R/op en 12/12 (t −1,9 a −8,5, n hasta 2.433, potencia 0,99): REFUTADA neto. Exceso sobre la exposición de la franja +0,002 a +0,019 en 11/12 (mejor YM RP t 2,05): el mecanismo existe (≈ 0,01 R) pero el viaje de media hora cuesta ≈ 0,05 R
+  - Dónde: docs/research/eod_momentum_m1_20261205/RESULTADO.md
+  - Siguiente: No como entrada ni bloque del builder. Hipótesis nueva sin costo de viaje: mantener hasta las 16:00 las posiciones intradía abiertas que van a favor del día (r1 con el lado) y cerrar antes las que van en contra, sobre Franklin/T en tabla no mirada
+  - Evidencia: `docs/research/eod_momentum_m1_20261205/RESULTADO.md`, `docs/research/eod_momentum_m1_20261205/DESC.json`, `docs/research/eod_momentum_m1_20261205/PREREGISTRO.md`
 - **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
   - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
   - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)

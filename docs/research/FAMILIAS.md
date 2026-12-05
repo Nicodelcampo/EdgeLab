@@ -99,7 +99,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `EMA_CROSS_CONTROL` |  | — | 42 | — | — | — | — |
 | `EMA_VWAP` | 2026-11-08 | — | 36 | — | — | F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-REELS-20261108 (NO_REPETIR) | `estrategias_scrapeadas_20261108` |
 | `EOD_MOM_ES` | 2026-10-31 | — | 977 | 2 | EOD-ES-R: PISTAS_VIVAS; EOD-ES: PISTAS_VIVAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
-| `EOD_MOM_M1` |  | EOD_MOM_ES, EOD_MOM_NQ, EOD_MOM_YM | 12 | — | — | — | `eod_momentum_m1_20261205` |
+| `EOD_MOM_M1` |  | EOD_MOM_ES, EOD_MOM_NQ, EOD_MOM_YM | 12 | — | — | F-EOD-MOM-M1-FRICCION (NO_REPETIR) | `eod_momentum_m1_20261205` |
 | `EOD_MOM_NQ` | 2026-10-31 | — | 972 | 2 | EOD-NQ-R: SIN_CANDIDATAS; EOD-NQ: SIN_CANDIDATAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
 | `EOD_MOM_YM` | 2026-10-31 | — | 972 | 2 | EOD-YM-R: SIN_CANDIDATAS; EOD-YM: SIN_CANDIDATAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
 | `ESCALONADAS_6ENTRADAS_3ESCALAS_MAXT` |  | — | 648 | — | — | — | — |

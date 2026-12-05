@@ -1925,3 +1925,10 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - B intradía no tiene efecto que condicionar.
 - **NO MEDIDO:** Carril 2 diario × gamma (no tiene muestra limpia; sólo forward); fuentes nuevas (MOC, vencimiento de opciones, rolls,
   macro), que sí tienen el HOLDOUT A5 intacto.
+
+## 2026-12-05 — EOD_MOM_M1: momentum de la última media hora en M1 largo
+- **MEDIDO:** 12 pruebas (R1, RP y AMBAS × NQ/ES/YM/RTY) en DESC de A5 2008–2025. Neto −0,018 a −0,062 R/op y 0 nominadas: REFUTADA neto,
+  con potencia. El exceso sobre la exposición es ≈ +0,01 R (11/12 positivos); la fricción del viaje es ≈ 0,05 R.
+- **NO MEDIDO:** REP y HOLDOUT A5 (sin nominadas, no se leen); la palanca de salida «mantener hasta las 16:00 a favor del día» sobre
+  Franklin/T.
+- Ver `docs/research/eod_momentum_m1_20261205/RESULTADO.md`.
