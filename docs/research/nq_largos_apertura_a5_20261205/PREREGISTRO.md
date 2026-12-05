@@ -91,3 +91,24 @@ Con N 850 y sd 0,9, la potencia de la lectura fija es:
      holdout ni el forward deciden pronto. Gastar la apertura ahora tiene más costo que valor.
 
 Hasta la decisión: sin registro en `TRIAL_REGISTRY_GLOBAL.jsonl`, sin `registrar_apertura` y sin runner de holdout.
+
+## 7. Adenda 2026-12-05: Nico elige la opción 2 y el plan de potencia la frena
+Recalculé la opción 2 con las operaciones de desarrollo desde 2020 (las 651 de DESC/REP 2020+ del CSV adjunto):
+- R/op +0,112 (SOM_L +0,089, FRANKLIN_L +0,159), sd 0,924.
+- Frecuencia: 16,3 operaciones por mes, no 9,4.
+- Meses HOLDOUT de A5 desde 2020-01 con datos (el M1 llega a 2026-11): 21. Son los 15 de 2020–2024, más 2025-09, 2025-10, 2025-12,
+  2026-01, 2026-04 y 2026-09. Eso da N ≈ 342.
+
+| Efecto supuesto | Potencia a α 0,05 |
+|---|---:|
+| +0,112 (completo) | 0,725 |
+| +0,10 | 0,64 |
+| +0,056 (mitad, encogido por selección) | 0,30 |
+
+A α 0,10 sería 0,83, pero cambiar α es cambiar la semántica de validación, así que no lo toco.
+
+**El §6.2 estaba mal calculado:** decía 270 operaciones y 0,8 con +0,12. Lo corrijo acá. `registrar_apertura` rechaza la apertura
+(potencia < 0,8, K27) y no hay vía legítima de abrirla sin que Nico levante K27 de forma explícita. Además, la ventana 2020+ se eligió
+mirando desarrollo; un levantamiento debería declarar el efecto completo como supuesto optimista.
+
+Estado: sigue BORRADOR, sin registro ni apertura.
