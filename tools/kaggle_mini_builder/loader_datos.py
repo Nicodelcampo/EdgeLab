@@ -90,7 +90,8 @@ def filtrar_bloque_a5(df: pd.DataFrame, bloque: str = "DESC", ts_col: str | None
         return clean
     a5_bloque = _a5_bloque_fn()
     yyyymmdd = clean["timestamp"].dt.strftime("%Y%m%d").astype(int).to_numpy()
-    mask = np.fromiter((a5_bloque(int(d)) == bloque for d in yyyymmdd), dtype=bool, count=len(yyyymmdd))
+    uniq, inv = np.unique(yyyymmdd, return_inverse=True)        # una llamada por día, no por fila (M1: millones de filas)
+    mask = np.array([a5_bloque(int(d)) == bloque for d in uniq], dtype=bool)[inv]
     return clean.loc[mask].reset_index(drop=True)
 
 
