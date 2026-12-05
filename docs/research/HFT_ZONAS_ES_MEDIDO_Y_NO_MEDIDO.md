@@ -1837,3 +1837,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - Detalle: `auditoria_descartes_20261205/AUDITORIA.md`.
 
 - **2026-12-05 — MOTOR_MINI_BUILDER_MEJORAS (MEDIDO):** 4 variantes de selección, DESC-A → DESC-B, contra 19 nulas: ninguna pasa BH (p_Fisher 0,38–0,99). La congelada queda debajo de sus nulas en NQ, ES y YM (elige cortos de tendencia en ES/YM). NO MEDIDO: catálogo con bloques diarios nativos y salidas CPU.
+
+- **2026-12-05 — METASIMU_FUTUROS (MEDIDO):** motor V3-T sobre 14 futuros CME ajustados por roll, DESC+REP 2010–2025: Sharpe 0,15 (t 0,51), NO_CONCLUYENTE (con ETF era 0,66). Las reglas H1 genéricas pierden por costo en las cinco clases. NO MEDIDO: el selector alimentado con mecanismos de prima propia en futuros.

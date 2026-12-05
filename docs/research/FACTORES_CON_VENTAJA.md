@@ -660,10 +660,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (41)
+## EN_SEGUIMIENTO (42)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases con roll ajustado, sin ETF** (`F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA`, 2026-12-05, humano)
+  - Efecto: Sharpe 0,15 (t 0,51) en DESC+REP 2010–2025, contra 0,66 con ETF; las reglas H1 genéricas pierden por costo en todas las clases y las D1 rondan cero salvo la reversión de corto plazo en índices
+  - Dónde: familia METASIMU_FUTUROS
+  - Siguiente: Alimentar el selector con mecanismos de prima propia en futuros (fin de mes en ZN/ZF, tendencia lenta en metales y energía, Carril 2, bloques nativos que pasen su placebo) y sacar las reglas H1 genéricas
+  - Evidencia: `docs/research/metasimu_futuros_20261205/RESULTADO.md`
 - **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
   - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
   - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)
