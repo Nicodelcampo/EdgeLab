@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (63)
+## PISTA_VIVA (64)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros M1NT8 NQ, ES, YM (1h, 2008-2025 REP A5)
   - Siguiente: Replicar el mismo protocolo MOTOR_MINI_BUILDER en activos no correlacionados (GC, 6E) con pre-registro antes de usar como fábrica multiactivo
   - Evidencia: `docs/research/motor_mini_builder_20261204/RESULTADO.md`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_ES.json`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_NQ.json`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_YM.json`
+- **SOM_L + FRANKLIN_L en NQ (CIERRE_RTH_s1, sin filtro), lectura única del HOLDOUT A5 2020-01..2026-09 con K27 levantado** (`F-NQ-LARGOS-APERTURA-A5`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: +0,072 R/op (n 320, IC90 por día [−0,018, +0,162], p 0,09). SOM_L = exposición (exceso +0,005). FRANKLIN_L conserva exceso +0,109 (t 1,43, n 101). 2023–2026 positivos; 2020 y 2022 negativos
+  - Dónde: docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md
+  - Siguiente: HOLDOUT A5 de NQ_LARGOS_APERTURA gastado. Franklin compra NQ al forward como pista de mecanismo; SOM_L no se sigue como mecanismo propio (es deriva de la apertura). Sin tamaño real
+  - Evidencia: `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`, `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.json`, `docs/research/nq_largos_apertura_a5_20261205/PREREGISTRO.md`
 - **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
   - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
