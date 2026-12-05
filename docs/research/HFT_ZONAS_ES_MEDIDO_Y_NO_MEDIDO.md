@@ -1828,3 +1828,10 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **2026-12-05 — MOTOR_MINI_BUILDER v2 (MEDIDO):** motor Mini-Builder contra 39 nulas por índice en REP: p_Fisher 0,029 (ES 0,025, NQ 0,10, YM 0,35); R/op neto +0,01 a +0,09. La v1 (0,034) descartada por operaciones que cruzaban huecos entre meses REP. NO MEDIDO: transferencia fuera de índices de EE.UU.
 
 - **2026-12-05 — MOTOR_MINI_BUILDER_TRANSFERENCIA (MEDIDO):** GC, 6E, CL, ZB en REP: p_Fisher 0,198, no transfiere; neto ≈ 0 o negativo. NO MEDIDO: spread real de CL y ZB.
+
+- **2026-12-05 — Auditoría de descartes y K68, roll de futuros sin ajustar (MEDIDO):**
+  - Detector de cambio de contrato del M1 de NT8: 4 rolls/año en índices, bonos y divisas, 5–6 en metales, 12 en energía.
+  - Deriva falsa de un comprado sin ajustar: GC +2,5, NQ +1,25, CL +5,6, NG +27 y ZN −1,4 %/año.
+  - Carril 2 sin el salto: REP t 6,24 → 6,01 y 4,70 → 4,39.
+  - NO MEDIDO: efecto en las selecciones pasadas del motor V2/V3 (se mide en el MetaSimu en futuros).
+  - Detalle: `auditoria_descartes_20261205/AUDITORIA.md`.

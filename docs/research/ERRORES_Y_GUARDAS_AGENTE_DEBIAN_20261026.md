@@ -265,6 +265,15 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
     futuros y el FX al contado ya lo están. Antes de leer un Sharpe de algo comprado en un activo de poca volatilidad, verificar que no sea
     la tasa.
   - Guarda: `tools/metasimu_v2_holdout.py::rf_diaria` y `cobra_rf`; guía §8; `metasimu_v2_holdout_20261129/ADENDA_K66_FINANCIACION.md`.
+- **K68, continuo de futuros sin ajustar el roll en tenencias de más de una sesión (2026-12-05, auditoría de descartes).**
+  - Qué pasó: el M1 de NT8 (`edgelab-nt8-m1-futuros`) es `MergeNonBackAdjusted`: el día del cambio de contrato el precio salta por la
+    diferencia entre contratos. El motor V2/V3 (ES, NQ, YM, RTY, EMD, GC en D1 y H1), Carril 2 y toda regla de varios días lo midieron
+    sobre ese continuo. Un comprado sin ajustar gana una deriva que no se cobra: GC +2,5 %/año, SI +3,1, NQ +1,25, RTY +1,2, CL +5,6, NG +27,
+    ZN −1,4, ZB −1,3 (2006–2026). En Carril 2 el efecto es chico (REP t 6,24 → 6,01; Double Seven en GC 0,09 → 0,05 R).
+  - Regla: toda tenencia que cruce una sesión de cambio de contrato se mide sobre el continuo ajustado (`roll_nt8.ajustar`) o restando el
+    salto (`tools/roll_nt8.py cruces`). Las reglas intradía (salida antes del cierre de la sesión) no se tocan.
+  - Guarda: `edgelab/metasimu/roll_nt8.py` (detector por la hora de reapertura del empalme: 4 rolls/año en índices, bonos y divisas, 5–6 en
+    metales, 12 en energía) y `tests/research/test_roll_nt8.py`; `auditoria_descartes_20261205/AUDITORIA.md`.
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.
