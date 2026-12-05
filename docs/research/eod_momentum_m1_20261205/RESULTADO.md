@@ -48,3 +48,24 @@ operan (Franklin, T) en una tabla no mirada.
 
 Aporte al referente: con 15 veces más N que la medición vieja, el momentum del cierre queda refutado neto: el mecanismo mueve ≈ 0,01 R y
 la fricción cuesta ≈ 0,05 R. No se transfiere como entrada al builder; queda como posible palanca de salida para reglas abiertas.
+
+## Adenda (2026-12-05): palanca de salida y revisión de re-mediciones (sin corrida)
+**Palanca de salida «a favor del día hasta las 16:00».** No se corre, por K27:
+- **Franklin ya sale a las 16:00.** Su salida es CIERRE_RTH_s1, cierre de la vela de las 15:55. Lo único nuevo sería cerrar a las 15:30 las
+  posiciones que van contra el día.
+- **El efecto esperado es muy chico.** Esas posiciones son una minoría, y la continuación de 15:30 a 16:00 vale ≈ 0,01 R. El efecto queda
+  en ≈ +0,005 R por operación de la regla.
+- **La potencia no alcanza.** Con 2.000 operaciones (Franklin NQ+ES, DESC) da 0,18; harían falta ≈ 22.000. Con +0,01 R/op, 0,44.
+- **T no se porta** (lógica del producto con licencia).
+
+Queda como ajuste de diseño de costo nulo, no como edge.
+
+**Revisión de `REMEDICIONES_CANDIDATAS.md` contra lo hecho.** La re-medición de fondo («de 14 meses a M1 largo») ya se hizo para todo lo
+medible en barras: `VEREDICTO_M1_20261117.md` (17/18-nov), `oro_a5_20261201`, `gen_sesion2` (1-dic) y esta. Las 40 familias de mayor
+prioridad de la lista son zonas, footprint, ticks o señales de CFD y no se pueden re-medir en M1 sin ticks largos. Lo que quedó con
+señal bruta y es transferible al builder como bloque o filtro:
+- Franklin (bloque, ya en el catálogo intradía);
+- víspera de feriado (+0,045 R neto, p 0,08, pista);
+- la reversión LuxImb con zonas al 25 % (bruta real en 17 años, neta refutada por fricción): sólo como filtro de contexto o con stop amplio.
+
+SOM es exposición (`nq_largos_apertura_a5_20261205`). R, Z y T son del producto con licencia y no se transfieren.
