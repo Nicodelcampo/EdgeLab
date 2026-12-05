@@ -20,6 +20,7 @@ from tools.kaggle_mini_builder.bloques_base import REGISTRO_CONTEXTOS, REGISTRO_
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
+CATALOGO_V2 = ROOT / "config" / "mini_builder" / "catalogo_bloques_v2.json"
 
 
 def _datos_sinteticos(n: int = 300, seed: int = 7, con_cross: bool = True) -> DatosMercado:
@@ -49,15 +50,17 @@ def test_cobertura_total_catalogo_29_bloques():
     gat_cat = {b["id"] for b in cat["gatillos"]}
     sal_cat = {b["id"] for b in cat["salidas"]}
 
-    assert ctx_cat == set(reg["contextos"])
-    assert gat_cat == set(reg["gatillos"])
-    assert sal_cat == set(reg["salidas"])
-    assert len(ctx_cat) + len(gat_cat) + len(sal_cat) == 29
+    assert len(ctx_cat) + len(gat_cat) + len(sal_cat) == 29              # v1 congelado
+    v2 = cargar_catalogo(CATALOGO_V2)                                     # registro = v1 ∪ v2 (2026-12-05)
+    assert ctx_cat | {b["id"] for b in v2["contextos"]} == set(reg["contextos"])
+    assert gat_cat | {b["id"] for b in v2["gatillos"]} == set(reg["gatillos"])
+    assert sal_cat | {b["id"] for b in v2["salidas"]} == set(reg["salidas"])
 
 
-def test_causalidad_estricta_todos_los_bloques():
+@pytest.mark.parametrize("catalogo", [CATALOGO, CATALOGO_V2])
+def test_causalidad_estricta_todos_los_bloques(catalogo):
     """Muta las barras >= 150 con valores extremos: las señales en [:150] deben ser bit-a-bit idénticas."""
-    cat = cargar_catalogo(CATALOGO)
+    cat = cargar_catalogo(catalogo)
     orig = _datos_sinteticos(n=300, seed=11, con_cross=True)
 
     corte = 150
@@ -87,8 +90,9 @@ def test_causalidad_estricta_todos_los_bloques():
             assert np.array_equal(out1[:corte], out2[:corte]), f"Fuga futura en gatillo {b['id']} ({p})"
 
 
-def test_monodireccionalidad_estricta_todos_los_gatillos():
-    cat = cargar_catalogo(CATALOGO)
+@pytest.mark.parametrize("catalogo", [CATALOGO, CATALOGO_V2])
+def test_monodireccionalidad_estricta_todos_los_gatillos(catalogo):
+    cat = cargar_catalogo(catalogo)
     datos = _datos_sinteticos(n=350, seed=29, con_cross=True)
     for b in cat["gatillos"]:
         bid = b["id"]

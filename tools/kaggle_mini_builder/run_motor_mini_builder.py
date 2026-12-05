@@ -71,6 +71,8 @@ def _seleccionar_top_k_en_desc(
             nulos_NT = generar_nulos_con_tendencia(
                 sal_info["retornos_brutos"], datos_desc.timestamps, n_nulos=nulos_internos, bloque_dias=blq
             )
+            nulos_corto_NT = (generar_nulos_con_tendencia(sal_info["retornos_corto"], datos_desc.timestamps, n_nulos=nulos_internos, bloque_dias=blq)
+                              if "retornos_corto" in sal_info else None)
             res = compositor.ejecutar_fase1(
                 datos_desc,
                 catalogo_path,
@@ -79,6 +81,7 @@ def _seleccionar_top_k_en_desc(
                 friccion=fric,
                 activos=activos,
                 nulos_retornos_NT=nulos_NT,
+                nulos_retornos_corto_NT=nulos_corto_NT,
                 barras_por_mes=barras_mes,
                 usar_gpu=usar_gpu,
                 cache_ctx_gat=cache,

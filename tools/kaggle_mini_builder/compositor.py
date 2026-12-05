@@ -96,6 +96,7 @@ def ejecutar_fase1(
     usar_gpu: bool = True,
     normalizar_atr: bool = True,
     cache_ctx_gat: tuple[list[str], np.ndarray] | None = None,
+    nulos_retornos_corto_NT: np.ndarray | None = None,
 ) -> list[ResultadoMecanismo]:
     """Combina contextos × gatillos activos con una salida GPU matricial y rankea por Lift vs nulos."""
     if salida_id not in REGISTRO_SALIDAS:
@@ -110,6 +111,9 @@ def ejecutar_fase1(
         tags, S_TM = cache_ctx_gat
     if not tags:
         return []
+    if sal_info.get("direccional"):
+        return _fase1_direccional(datos, tags, S_TM, sal_info, salida_id, salida_params, friccion, canasta_T, nulos_retornos_NT,
+                                  nulos_retornos_corto_NT, barras_por_mes, usar_gpu, normalizar_atr)
     invalido = ~np.isfinite(np.asarray(sal_info["retornos_brutos"], dtype=np.float64))
     if invalido.any():                                       # CORTAR_HUECOS: esas entradas no se pueden simular, no son operaciones
         S_TM = S_TM * (~invalido)[:, None].astype(np.float32)
@@ -131,6 +135,10 @@ def ejecutar_fase1(
         escala_T=escala_T,
     )
 
+    return _a_resultados(firmas, res)
+
+
+def _a_resultados(firmas: list[str], res: dict) -> list[ResultadoMecanismo]:
     resultados = [
         ResultadoMecanismo(
             firma=firmas[i],
@@ -148,3 +156,31 @@ def ejecutar_fase1(
     ]
     resultados.sort(key=lambda r: (r.pctl_nulo, r.delta_t, r.t_real), reverse=True)
     return resultados
+
+
+def _fase1_direccional(datos, tags, S_TM, sal_info, salida_id, salida_params, friccion, canasta_T, nulos_L, nulos_S, barras_por_mes,
+                       usar_gpu, normalizar_atr) -> list[ResultadoMecanismo]:
+    """Salida que depende de la dirección (stop/objetivo/trailing): las columnas largas se evalúan con `retornos_brutos` y sus nulos, las
+    cortas con `retornos_corto` (puntos a favor del corto) y los suyos, como señal +1. Exige gatillos de una sola dirección por columna."""
+    pos, neg = (S_TM > 0).any(axis=0), (S_TM < 0).any(axis=0)
+    if (pos & neg).any():
+        raise ValueError("salida direccional con columnas de dos direcciones: separar el gatillo en _LONG y _SHORT")
+    if nulos_L is not None and nulos_S is None:
+        raise ValueError("salida direccional: pasar también nulos_retornos_corto_NT (nulos del lado corto)")
+    sal_tag = f"{salida_id}{_tag_params(salida_params or {})}"
+    fechas_T = datos.timestamps.normalize().asi8
+    escala_T = datos.atr(20) if normalizar_atr else None
+    out: list[ResultadoMecanismo] = []
+    for cols, R, nul, signo in ((np.flatnonzero(~neg), sal_info["retornos_brutos"], nulos_L, 1.0),
+                                (np.flatnonzero(neg), sal_info["retornos_corto"], nulos_S, -1.0)):
+        if not len(cols):
+            continue
+        R = np.asarray(R, dtype=np.float64)
+        invalido = ~np.isfinite(R)
+        S = (signo * S_TM[:, cols]) * (~invalido)[:, None].astype(np.float32)
+        res = evaluar_matriz_gpu_o_numpy(S, np.where(invalido, 0.0, R).astype(np.float32), canasta_T=canasta_T, nulos_retornos_NT=nul,
+                                         barras_por_mes=barras_por_mes, usar_gpu=usar_gpu, friccion=float(friccion),
+                                         fechas_T=fechas_T, escala_T=escala_T)
+        out.extend(_a_resultados([f"{tags[i]}|{sal_tag}" for i in cols], res))
+    out.sort(key=lambda r: (r.pctl_nulo, r.delta_t, r.t_real), reverse=True)
+    return out

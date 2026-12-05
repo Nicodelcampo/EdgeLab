@@ -78,6 +78,16 @@ como diversificador (F-MULTIACTIVO), FXF3 con pata vendida, MOTOR_V4 desmediado 
    - Pre-registro antes de correr.
 2. **Bloques nativos (D):** IBS/TOM/REV_DIA en barras D1 de sesión, TOM de un disparo, salidas CPU dentro de la búsqueda; paridad de cada
    bloque contra su placebo en DESC.
+   - **Estado (2026-12-05): construido, sin medir.** Catálogo `config/mini_builder/catalogo_bloques_v2.json` (v1 congelado):
+     - `GAT_IBS_DIARIO_LONG`, `GAT_REV_DIA_DIARIO_LONG` y `GAT_TOM_DIARIO_LONG` calculan el OHLC de la sesión CME y disparan una sola
+       vez, en la última barra de la sesión; TOM dispara una vez por mes. Reemplazan a `GAT_IBS_EXTREMO_LONG` y
+       `GAT_REBALANCEO_TOM_LONG`, que se calculaban en cada barra de 1 h.
+     - `SAL_SL_TP_ATR_DIR` y `SAL_TRAILING_ATR_DIR` llevan stop, objetivo y trailing a la Fase 1 matricial. Cada barra de entrada
+       tiene un resultado para el largo y otro para el corto (`fase2_cpu_numba.resultado_por_entrada`, con la lógica intrabarra del
+       simulador calibrado K28). Un test exige que reproduzca exactamente a `simular_estado_cpu`.
+     - `compositor.ejecutar_fase1` evalúa las columnas largas y cortas por separado, cada una con sus nulos.
+     - Tests: `tests/research/test_mini_builder_v2.py`; la causalidad y la monodireccionalidad se exigen en v1 y en v2.
+   - Falta la paridad de cada bloque contra su placebo en DESC, que se pre-registra aparte.
 3. **Generador viable multiclase v3 (B) bajo el validador de procesos (C):** una corrida da el veredicto del proceso para 8 mecanismos × 9
    futuros.
 4. **Canasta de pistas sin potencia en RTY/EMD (F)**, pre-registrada como una sola prueba.

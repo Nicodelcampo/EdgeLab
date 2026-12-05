@@ -146,3 +146,62 @@ def gat_rebalanceo_tom_long(datos: DatosMercado, params: dict[str, Any]) -> np.n
     dias = int(params.get("dias_antes_cierre_mes", 2))
     restantes = dias_habiles_restantes_mes(datos.timestamps)
     return np.where(restantes <= dias, 1, 0).astype(np.int8)
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# Gatillos DIARIOS NATIVOS (catálogo v2, 2026-12-05, paso 2 de auditoria_descartes_20261205/AUDITORIA.md).
+# IBS, la racha diaria y el fin de mes son mecanismos de la SESIÓN CME completa (18:00 → 17:00 NY), no de cada barra de 1 h: los bloques
+# del catálogo v1 los calculaban en cada barra y TOM disparaba en todas las barras de los últimos días. Éstos calculan el OHLC de la
+# sesión y disparan UNA vez, en la última barra de la sesión (entrada a la apertura de la barra siguiente, como todo el motor).
+# ------------------------------------------------------------------------------------------------------------------------------------
+def _sesiones(datos: DatosMercado) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
+    """(id de sesión por barra, máscara de última barra de cada sesión, OHLC por sesión indexado por id)."""
+    clave = "sesiones_cme"
+    if clave not in datos._cache:
+        ses = (datos.timestamps + pd.Timedelta(hours=6)).normalize()
+        cod, uniq = pd.factorize(ses)
+        ultima = np.r_[cod[1:] != cod[:-1], True]
+        df = pd.DataFrame({"s": cod, "o": datos.open, "h": datos.high, "l": datos.low, "c": datos.close})
+        g = df.groupby("s").agg(o=("o", "first"), h=("h", "max"), l=("l", "min"), c=("c", "last"))
+        g["fecha"] = pd.DatetimeIndex(uniq)[g.index]
+        datos._cache[clave] = (cod, ultima, g)
+    return datos._cache[clave]
+
+
+def _en_cierre(datos: DatosMercado, cond_sesion: np.ndarray, signo: int) -> np.ndarray:
+    cod, ultima, _ = _sesiones(datos)
+    out = np.zeros(datos.n, dtype=np.int8)
+    out[ultima & np.asarray(cond_sesion, dtype=bool)[cod]] = signo
+    return out
+
+
+@registrar_gatillo("GAT_IBS_DIARIO_LONG")
+def gat_ibs_diario_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    ibs_max = float(params.get("ibs_max", 0.20))
+    _, _, g = _sesiones(datos)
+    rango = (g.h - g.l).to_numpy()
+    ibs = np.where(rango > 1e-12, (g.c - g.l).to_numpy() / np.where(rango > 1e-12, rango, 1.0), np.nan)
+    return _en_cierre(datos, np.isfinite(ibs) & (ibs < ibs_max), 1)
+
+
+@registrar_gatillo("GAT_REV_DIA_DIARIO_LONG")
+def gat_rev_dia_diario_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    dias_neg = int(params.get("dias_neg", 2))
+    z_min = float(params.get("z_ret_min", -1.0))
+    _, _, g = _sesiones(datos)
+    r = g.c.pct_change().to_numpy()
+    racha = pd.Series((r < 0).astype(float)).rolling(dias_neg, min_periods=dias_neg).sum().to_numpy()
+    z = zscore_causal(np.nan_to_num(r), 20)
+    return _en_cierre(datos, (racha == dias_neg) & np.isfinite(z) & (z <= z_min), 1)
+
+
+@registrar_gatillo("GAT_TOM_DIARIO_LONG")
+def gat_tom_diario_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Un disparo por mes: al cierre de la sesión a la que le quedan `dias_antes_cierre_mes` + 1 días hábiles (entra para los últimos N)."""
+    dias = int(params.get("dias_antes_cierre_mes", 3))
+    _, _, g = _sesiones(datos)
+    rest = dias_habiles_restantes_mes(pd.DatetimeIndex(g["fecha"]))
+    mes = pd.DatetimeIndex(g["fecha"]).to_period("M").to_numpy()
+    cond = rest <= dias + 1
+    primera = cond & ~pd.Series(cond).groupby(mes).shift(1, fill_value=False).to_numpy(dtype=bool)
+    return _en_cierre(datos, primera, 1)

@@ -133,3 +133,38 @@ def sal_trailing_atr_seguro(datos: DatosMercado, params: dict[str, Any], friccio
         "max_barras": int(params.get("max_barras", 48)),
         "friccion": float(friccion),
     }
+
+
+# 2026-12-05 (paso 2 de la auditoría de descartes, catálogo v2): las salidas con stop/objetivo/trailing quedaban fuera de la búsqueda
+# (sólo Fase 2). Estas dos son la misma lógica en Fase 1 matricial: dan el resultado por barra de entrada para el lado largo
+# (`retornos_brutos`) y para el corto (`retornos_corto`, en puntos a favor del corto); `compositor.ejecutar_fase1` usa cada vector con
+# las columnas de su dirección.
+def _salida_direccional(datos: DatosMercado, sl: float, tp: float, trail: float, max_barras: int, friccion: float) -> dict[str, Any]:
+    from .fase2_cpu_numba import resultado_por_entrada
+    atr = datos.atr(20)
+    out = {}
+    for lado, clave in ((1, "retornos_brutos"), (-1, "retornos_corto")):
+        pts, ex = resultado_por_entrada(datos.open, datos.high, datos.low, datos.close, atr, lado, sl, tp, max_barras, trail)
+        r = pts.astype(np.float32)
+        if CORTAR_HUECOS:
+            dif = np.diff(datos.timestamps.values)
+            hueco_acum = np.r_[0, np.cumsum(dif > np.timedelta64(HUECO_MIN_NS, "ns"))]
+            t = np.arange(datos.n)
+            ok = ex >= 0
+            cruza = np.zeros(datos.n, dtype=bool)
+            cruza[ok] = hueco_acum[ex[ok]] != hueco_acum[np.minimum(t[ok] + 1, datos.n - 1)]
+            r[cruza] = np.nan
+        out[clave] = r                                       # NaN = no simulable (ATR inválido o cruza hueco): la Fase 1 la anula
+    return {"fase": "gpu_matricial", "direccional": True, **out, "friccion": float(friccion)}
+
+
+@registrar_salida("SAL_SL_TP_ATR_DIR")
+def sal_sl_tp_atr_dir(datos: DatosMercado, params: dict[str, Any], friccion: float = 0.0) -> dict[str, Any]:
+    return _salida_direccional(datos, float(params.get("sl_atr", 1.5)), float(params.get("tp_atr", 3.0)), 0.0,
+                               int(params.get("max_barras", 24)), friccion)
+
+
+@registrar_salida("SAL_TRAILING_ATR_DIR")
+def sal_trailing_atr_dir(datos: DatosMercado, params: dict[str, Any], friccion: float = 0.0) -> dict[str, Any]:
+    trail = float(params.get("trail_atr", 2.0))
+    return _salida_direccional(datos, trail, 0.0, trail, int(params.get("max_barras", 48)), friccion)

@@ -54,6 +54,8 @@ def _bloque_dias_salida(salida_id: str, salida_params: dict[str, Any]) -> int:
         return 5
     if salida_id == "SAL_HORIZONTE_FIJO_N_BARRAS" and int(salida_params.get("barras", 4)) >= 24:
         return 5
+    if salida_id in ("SAL_SL_TP_ATR_DIR", "SAL_TRAILING_ATR_DIR") and int(salida_params.get("max_barras", 24)) >= 24:
+        return 5
     return 1
 
 
@@ -202,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
             nulos_NT = generar_nulos_con_tendencia(
                 sal_info["retornos_brutos"], datos.timestamps, n_nulos=args.nulos, bloque_dias=blq
             )
+            nulos_corto_NT = (generar_nulos_con_tendencia(sal_info["retornos_corto"], datos.timestamps, n_nulos=args.nulos, bloque_dias=blq)
+                              if "retornos_corto" in sal_info else None)
             res = compositor.ejecutar_fase1(
                 datos,
                 args.catalogo,
@@ -210,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
                 friccion=fric,
                 activos=activos,
                 nulos_retornos_NT=nulos_NT,
+                nulos_retornos_corto_NT=nulos_corto_NT,
                 barras_por_mes=barras_mes,
                 usar_gpu=not args.sin_gpu,
             )

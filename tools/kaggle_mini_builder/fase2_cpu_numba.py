@@ -156,3 +156,61 @@ def simular_estado_cpu(
         "max_dd": max_dd,
         "max_dd_R": max_dd,
     }
+
+
+@njit(parallel=True)
+def _kernel_por_entrada(open_, high, low, close, atr, lado, sl_atr, tp_atr, max_barras, trail_atr):
+    """Resultado en puntos (sin fricción) y barra de salida de UNA operación por cada barra de señal t (entrada `open[t+1]`), con la
+    misma lógica intrabarra que `_kernel_estado_sl_tp` (SL primero si ambos tocan; trailing desde el extremo de la barra). NaN si el ATR
+    no es válido o no hay barra de entrada."""
+    T = open_.shape[0]
+    pts = np.full(T, np.nan)
+    sal = np.full(T, -1, dtype=np.int64)
+    for t in prange(T - 2):
+        a = atr[t]
+        if a != a or a <= 0.0:
+            continue
+        entrada = open_[t + 1]
+        sl = entrada - lado * sl_atr * a if sl_atr > 0.0 else -1e18 * lado
+        tp = entrada + lado * tp_atr * a if tp_atr > 0.0 else 1e18 * lado
+        fin = min(t + max_barras, T - 1)
+        salida = close[fin]
+        k = t + 1
+        while k <= fin:
+            if lado > 0.0:
+                if sl_atr > 0.0 and low[k] <= sl:
+                    salida = sl
+                    break
+                if tp_atr > 0.0 and high[k] >= tp:
+                    salida = tp
+                    break
+                if trail_atr > 0.0:
+                    cand = high[k] - trail_atr * a
+                    if cand > sl:
+                        sl = cand
+            else:
+                if sl_atr > 0.0 and high[k] >= sl:
+                    salida = sl
+                    break
+                if tp_atr > 0.0 and low[k] <= tp:
+                    salida = tp
+                    break
+                if trail_atr > 0.0:
+                    cand = low[k] + trail_atr * a
+                    if cand < sl:
+                        sl = cand
+            if k == fin:
+                salida = close[k]
+            k += 1
+        pts[t] = lado * (salida - entrada)
+        sal[t] = min(k, fin)
+    return pts, sal
+
+
+def resultado_por_entrada(open_, high, low, close, atr, lado: int, sl_atr: float, tp_atr: float, max_barras: int,
+                          trail_atr: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+    """(puntos a favor de `lado` sin fricción, índice de la barra de salida) de una operación por barra de señal. Mismo motor que
+    `simular_estado_cpu` (calibrado K28) pero sin estado: para que la Fase 1 matricial evalúe salidas que dependen de la dirección."""
+    f = lambda x: np.ascontiguousarray(x, dtype=np.float64)  # noqa: E731
+    return _kernel_por_entrada(f(open_), f(high), f(low), f(close), f(atr), float(lado), float(sl_atr), float(tp_atr),
+                               int(max_barras), float(trail_atr))
