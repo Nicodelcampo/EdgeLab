@@ -222,7 +222,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `META_SIMULADOR_EDGELAB_V2` | 2026-11-28 | META_SIMULADOR_EDGELAB | 20 | — | — | F-METASIMU-V2-MOTOR-TIMING (PISTA_VIVA) | `metasimu_v2_20261128` |
 | `MGC_EMA_200_500_2000_SPOT_T2` |  | — | 5 | — | — | — | — |
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
-| `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 3 | — | — | — | `mini_builder_bloques_nativos_20261205` |
+| `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 3 | — | — | F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA (PALANCA_DE_DISENO) | `mini_builder_bloques_nativos_20261205` |
 | `MODELO_ASIA_CFD_NQ` | 2026-11-01 | ASIA_BOS_GAPS_CFD_NQ | 2160 | 2 | MODELO-ASIA-V2-CFD-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-CFD-NQ: SIN_CANDIDATAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MODELO_ASIA_NQ` | 2026-11-01 | ASIA_BOS_GAPS_NQ | 2161 | 2 | MODELO-ASIA-V2-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-NQ: PISTAS_VIVAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MOTOR_BUILDER` |  | BUILDER_V2_VALIDACION | 1 | — | — | — | `motor_builder_20261204` |

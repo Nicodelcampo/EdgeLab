@@ -325,10 +325,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (55)
+## PALANCA_DE_DISENO (56)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Bloques diarios nativos del Mini-Builder (catálogo v2) contra placebo de sesiones al azar en la barra de cierre, DESC de ES/NQ/YM/RTY/EMD** (`F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA`, 2026-12-05, humano)
+  - Efecto: IBS de sesión supera al placebo (p_Fisher 0,014, +0,06 R/op medio, 4/5 índices; ES/NQ/YM +0,07–0,09 R/op). La racha negativa no (p 0,90). TOM no (p 0,99) porque mide el día −2 del mes, fuera de la ventana del cambio de mes: bloque mal especificado, mecanismo no refutado. Calibración, no descubrimiento: DESC se solapa con el desarrollo de Carril 2
+  - Dónde: docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md
+  - Siguiente: Usar sólo IBS de los bloques nuevos en el motor (ES/NQ/YM); re-especificar TOM como último día hábil → día 3 con salida de varias sesiones y pre-registrarlo aparte; no usar la racha con esta definición
+  - Evidencia: `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.json`, `docs/research/mini_builder_bloques_nativos_20261205/PREREGISTRO.md`
 - **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
   - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
   - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m

@@ -87,7 +87,12 @@ como diversificador (F-MULTIACTIVO), FXF3 con pata vendida, MOTOR_V4 desmediado 
        simulador calibrado K28). Un test exige que reproduzca exactamente a `simular_estado_cpu`.
      - `compositor.ejecutar_fase1` evalúa las columnas largas y cortas por separado, cada una con sus nulos.
      - Tests: `tests/research/test_mini_builder_v2.py`; la causalidad y la monodireccionalidad se exigen en v1 y en v2.
-   - Falta la paridad de cada bloque contra su placebo en DESC, que se pre-registra aparte.
+   - **Paridad contra placebo (MINI_BUILDER_BLOQUES_NATIVOS, 2026-12-05):**
+     - IBS SUPERA_PLACEBO (p_Fisher 0,014).
+     - La racha negativa NO_SUPERA_PLACEBO.
+     - TOM NO_SUPERA_PLACEBO porque está mal especificado: medía el día −2 del mes.
+     - Sólo IBS queda habilitado. TOM se re-especifica en un pre-registro aparte.
+     - Ver `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md`.
 3. **Generador viable multiclase v3 (B) bajo el validador de procesos (C):** una corrida da el veredicto del proceso para 8 mecanismos × 9
    futuros.
 4. **Canasta de pistas sin potencia en RTY/EMD (F)**, pre-registrada como una sola prueba.
