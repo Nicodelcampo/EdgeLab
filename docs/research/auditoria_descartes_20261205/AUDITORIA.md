@@ -100,6 +100,8 @@ como diversificador (F-MULTIACTIVO), FXF3 con pata vendida, MOTOR_V4 desmediado 
      - Queda el banco `tools/proceso_generador.py` para medir cualquier generador como proceso.
      - Ver `docs/research/proceso_generador_viable_20261205/RESULTADO.md`.
 4. **Canasta de pistas sin potencia en RTY/EMD (F)**, pre-registrada como una sola prueba.
+   - **No se corre (2026-12-05):** potencia previa ≈ 0,3 combinando Franklin en días volátiles (0,18–0,23, `mejora_sf_20261119/CONF.json`),
+     Gaussian H4 (REP 0,06–0,07) y víspera de feriado. RTY/EMD quedan reservados (K27). Ver `docs/research/paneo_conexion_20261205/PANEO.md` §3.
 5. ~~Forward en papel de la salida del motor Mini-Builder (I)~~: descartado por MOTOR_MINI_BUILDER_MEJORAS (2026-12-05); vuelve a evaluarse tras el paso 2.
 
 Diagnóstico de grilla: sin grilla. Auditoría de lectura y contabilidad (resta del salto de roll) sobre operaciones ya registradas.
