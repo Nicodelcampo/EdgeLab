@@ -1864,3 +1864,11 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - Un selector por información por mes.
   - REP del proceso.
 - Ver `docs/research/proceso_generador_viable_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MINI_BUILDER_TOM_VENTANA (fin de mes corregido del Mini-Builder contra placebo, DESC de 5 índices)
+- **MEDIDO:**
+  - Entrar al cierre del penúltimo día hábil y mantener 4 sesiones da un exceso positivo en ES, NQ y YM (+0,2 a +0,36 unidades de
+    2 ATR1h), pero sin potencia (p_Fisher 0,42).
+  - Sólo quedan 69 operaciones por índice: A5 descarta las ventanas que cruzan un mes no DESC.
+- **NO MEDIDO:** el mismo bloque en REP, HOLDOUT A5 o forward, que es donde se recupera el N.
+- Ver `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md`.

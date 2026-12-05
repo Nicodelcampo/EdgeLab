@@ -665,7 +665,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (42)
+## EN_SEGUIMIENTO (43)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -674,6 +674,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: familia METASIMU_FUTUROS
   - Siguiente: Alimentar el selector con mecanismos de prima propia en futuros (fin de mes en ZN/ZF, tendencia lenta en metales y energía, Carril 2, bloques nativos que pasen su placebo) y sacar las reglas H1 genéricas
   - Evidencia: `docs/research/metasimu_futuros_20261205/RESULTADO.md`
+- **Fin de mes en su ventana (penúltimo día hábil → 4 sesiones) como bloque del Mini-Builder, contra placebo de sesión al azar del mismo mes, DESC de 5 índices** (`F-MINI-BUILDER-TOM-VENTANA-SIN-POTENCIA`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: exceso +0,36/+0,28/+0,20 en ES/NQ/YM (signo dado vuelta respecto del TOM del día −2), p_Fisher 0,42; sólo 69 ops por índice porque la ventana cruza al mes siguiente y A5 descarta las que cruzan meses no DESC (≈ la mitad del N)
+  - Dónde: docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md
+  - Siguiente: Medirlo en REP + HOLDOUT A5 (una apertura por familia) o en forward; todo mecanismo que cruza meses pierde ≈ la mitad del N dentro de una partición mensual: considerarlo en el plan de potencia
+  - Evidencia: `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.json`, `docs/research/mini_builder_tom_ventana_20261205/PREREGISTRO.md`
 - **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
   - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
   - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)
