@@ -94,25 +94,34 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
     print(inst, "barras", len(c), "sesiones DESC", int(desc_ses.sum()), "meses DESC", meses_desc, f"{time.time()-t0:.0f}s", flush=True)
     CRUDO.mkdir(parents=True, exist_ok=True)
     res, activas = {}, {}
-    parcial = CRUDO / f"{inst}_parcial"; parcial.mkdir(parents=True, exist_ok=True)   # reanudable tras un corte del contenedor
+    parcial = CRUDO / f"{inst}_{desde}_{hasta}_parcial"; parcial.mkdir(parents=True, exist_ok=True)   # reanudable tras un corte del contenedor
     for d, (m, p) in zip(X.DEFINICIONES, X.VARIANTES):
         if (parcial / f"{d}.json").exists():
             res[d] = json.loads((parcial / f"{d}.json").read_text())
-            if (parcial / f"{d}.npy").exists():
-                activas[d] = np.load(parcial / f"{d}.npy")
+            for suf in ("", "_b"):
+                if (parcial / f"{d}{suf}.npy").exists():
+                    activas[d + suf] = np.load(parcial / f"{d}{suf}.npy")
             continue
-        S = m.senales(B, **p)
-        if not S:
-            res[d] = dict(n=0); (parcial / f"{d}.json").write_text(json.dumps(res[d])); continue
-        k = np.searchsorted(ts, np.array([s["available_at"] for s in S], np.int64), side="right") - 1
-        sl = np.array([s["stop_pts"] for s in S], float)
-        tm = np.array([s.get("time_stop_min") or 10_000 for s in S], float)
-        ok = (k >= 0) & (sl > 0)
-        k, sl, tm = k[ok], sl[ok], tm[ok]
-        dm = np.array([es_desc[int(x)] for x in ses[k]], bool)
-        k, sl, tm = k[dm], sl[dm], tm[dm]
+        cache = parcial / f"{d}_senales.npz"
+        if cache.exists():                                   # señales ya calculadas (DESC, sin ordenar): sólo se rehacen las métricas
+            z = np.load(cache); k, sl, tm = z["k"], z["sl"], z["tm"]
+        else:
+            S = m.senales(B, **p)
+            if not S:
+                k = sl = tm = np.zeros(0)
+            else:
+                k = np.searchsorted(ts, np.array([s["available_at"] for s in S], np.int64), side="right") - 1
+                sl = np.array([s["stop_pts"] for s in S], float)
+                tm = np.array([s.get("time_stop_min") or 10_000 for s in S], float)
+                ok = (k >= 0) & (sl > 0)
+                k, sl, tm = k[ok], sl[ok], tm[ok]
+                dm = np.array([es_desc[int(x)] for x in ses[k]], bool)
+                k, sl, tm = k[dm], sl[dm], tm[dm]
+            np.savez_compressed(cache, k=np.asarray(k, np.int64), sl=np.asarray(sl, float), tm=np.asarray(tm, float))
+        k = np.asarray(k, np.int64)
         if not len(k):
             res[d] = dict(n=0); (parcial / f"{d}.json").write_text(json.dumps(res[d])); continue
+        k_all_b = k.copy()
         o_ = np.argsort(k, kind="stable")
         k, sl, tm = k[o_], sl[o_], tm[o_]
         kx = np.minimum(k + tm.astype(np.int64), flat[k])
@@ -140,8 +149,20 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
             recorrido_en_stop_sesion=round(float(np.median(mov[fin] / s_new[fin])), 3) if fin.any() else None,
             salida_por_flat=round(float(np.mean(kx == flat[k])), 3),
         )
+        # E0-b (adenda §8 del diseño): primera señal de cada sesión, sin salida por tiempo, hasta el cierre plano de las 16:40
+        kb_all = np.sort(k_all_b)
+        _, prim = np.unique(ses[kb_all], return_index=True)
+        kb = kb_all[prim]; kbx = flat[kb]; vb = kbx > kb; kb, kbx = kb[vb], kbx[vb]
+        sb = K_ATR * atr[kb]; movb = np.abs(c[kbx] - c[kb]); finb = np.isfinite(sb) & (sb > 0)
+        res[d]["b"] = dict(
+            n=int(len(kb)), ops_mes=round(len(kb) / max(meses_desc, 1), 2),
+            fric_R_sesion=round(float(np.median(f / sb[finb])), 4) if finb.any() else None,
+            fric_sobre_recorrido=round(float(f / np.median(movb[movb > 0])), 4) if (movb > 0).any() else None,
+            recorrido_en_stop_sesion=round(float(np.median(movb[finb] / sb[finb])), 3) if finb.any() else None,
+        )
         activas[d] = np.unique(ses_k).astype(np.int64)
-        np.save(parcial / f"{d}.npy", activas[d])
+        activas[d + "_b"] = np.unique(ses[kb]).astype(np.int64)
+        np.save(parcial / f"{d}.npy", activas[d]); np.save(parcial / f"{d}_b.npy", activas[d + "_b"])
         (parcial / f"{d}.json").write_text(json.dumps(res[d], ensure_ascii=False, default=str))
         print(inst, d, m.NOMBRE, res[d]["n"], res[d]["ops_mes"], res[d]["fric_R_nativa"], res[d]["fric_R_sesion"],
               res[d]["fric_sobre_recorrido"], flush=True)
@@ -152,44 +173,52 @@ def correr(inst: str, desde: int = 20060101, hasta: int = 20250731) -> None:
     print("listo", inst, f"{time.time()-t0:.0f}s")
 
 
-def juntar() -> None:
-    from edgelab.research import externas_a5 as X
-    P = {i: json.loads((CRUDO / f"{i}.json").read_text()) for i in INST if (CRUDO / f"{i}.json").exists()}
+def _evaluar(P: dict, geo: str) -> dict:
+    """Regla de paso de una geometría ('a' = salidas nativas por tiempo; 'b' = hasta el cierre plano, adenda §8)."""
     filas = []
     for i, R in P.items():
         for d, r in R["variantes"].items():
-            if r.get("n"):
-                filas.append(dict(inst=i, variante=d, **{k: v for k, v in r.items() if k != "parametros"}))
+            q = r if geo == "a" else r.get("b", {})
+            if r.get("n") and q.get("n"):
+                filas.append(dict(inst=i, variante=d, estrategia=r["estrategia"],
+                                  **{k: q.get(k) for k in ("n", "ops_mes", "fric_R_sesion", "fric_sobre_recorrido", "recorrido_en_stop_sesion")}))
     T = pd.DataFrame(filas)
     # regla de paso (declarada en el diseño): con el stop de sesión, fricción/riesgo ≤ 0,08 R Y fricción/recorrido ≤ 0,08,
-    # y al menos 1 señal por mes en el instrumento
+    # y al menos 1 operación por mes en el instrumento
     T["pasa"] = (T["fric_R_sesion"] <= UMBRAL_R) & (T["fric_sobre_recorrido"] <= UMBRAL_R) & (T["ops_mes"] >= 1.0)
-    # solapamiento de sesiones activas entre variantes que pasan, por instrumento (Jaccard)
-    solap = {}
+    # solapamiento de sesiones activas entre variantes que pasan, por instrumento (Jaccard) y N efectivo por autovalores
+    solap, suf = {}, "" if geo == "a" else "_b"
     for i in P:
         z = np.load(CRUDO / f"{i}_sesiones.npz")
         vs = T[(T.inst == i) & T.pasa].variante.tolist()
         J = np.eye(len(vs))
         for a in range(len(vs)):
             for b in range(a + 1, len(vs)):
-                sa, sb = set(z[vs[a]].tolist()), set(z[vs[b]].tolist())
+                sa, sb = set(z[vs[a] + suf].tolist()), set(z[vs[b] + suf].tolist())
                 J[a, b] = J[b, a] = len(sa & sb) / max(len(sa | sb), 1)
         if len(vs) > 1:
             ev = np.linalg.eigvalsh(J)
             solap[i] = dict(variantes=len(vs), jaccard_medio=round(float(J[np.triu_indices(len(vs), 1)].mean()), 3),
                             n_efectivo_actividad=round(float(ev.sum() ** 2 / (ev ** 2).sum()), 1))
-    resumen = T.groupby("inst").agg(variantes=("variante", "size"), pasan=("pasa", "sum"),
-                                    fric_nativa_med=("fric_R_nativa", "median"), fric_sesion_med=("fric_R_sesion", "median"),
-                                    fric_recorrido_med=("fric_sobre_recorrido", "median")).round(3)
+    resumen = T.groupby("inst").agg(variantes=("variante", "size"), pasan=("pasa", "sum"), ops_mes_med=("ops_mes", "median"),
+                                    fric_sesion_med=("fric_R_sesion", "median"),
+                                    fric_recorrido_med=("fric_sobre_recorrido", "median"),
+                                    recorrido_en_stop_med=("recorrido_en_stop_sesion", "median")).round(3)
     por_estr = T[T.pasa].groupby("estrategia").agg(instrumentos=("inst", "nunique"), variantes=("variante", "nunique"),
                                                    ops_mes=("ops_mes", "median")).sort_values("instrumentos", ascending=False)
-    out = dict(diseno="docs/research/motor_prop_20261205/DISENO.md",
+    print(f"== geometría {geo}"); print(resumen.to_string()); print(json.dumps(solap, indent=1)); print(por_estr.to_string())
+    return dict(resumen=resumen.reset_index().to_dict("records"), solapamiento=solap,
+                estrategias_que_pasan=por_estr.reset_index().to_dict("records"), detalle=T.to_dict("records"))
+
+
+def juntar() -> None:
+    P = {i: json.loads((CRUDO / f"{i}.json").read_text()) for i in INST if (CRUDO / f"{i}.json").exists()}
+    out = dict(diseno="docs/research/motor_prop_20261205/DISENO.md", instrumentos=list(P),
                regla="stop de sesión 0,5×ATR14 diario; pasa si fricción/riesgo ≤ 0,08 R, fricción/recorrido ≤ 0,08 y ≥ 1 operación/mes",
-               resumen=resumen.reset_index().to_dict("records"), solapamiento=solap,
-               estrategias_que_pasan=por_estr.reset_index().to_dict("records"),
-               detalle=T.to_dict("records"))
+               geometria_a=dict(descripcion="salidas nativas de cada externa (tiempo, objetivo), una posición por vez", **_evaluar(P, "a")),
+               geometria_b=dict(descripcion="primera señal de la sesión, sin salida por tiempo, hasta las 16:40 ET (adenda §8)",
+                                **_evaluar(P, "b")))
     (OUT / "FASE0.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-    print(resumen.to_string()); print(json.dumps(solap, indent=1)); print(por_estr.to_string())
 
 
 if __name__ == "__main__":
