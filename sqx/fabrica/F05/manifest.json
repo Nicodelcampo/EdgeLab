@@ -1,0 +1,13 @@
+{
+ "corrida": "F05",
+ "familia": "F05",
+ "fecha": "2026-11-30",
+ "maquina": "PC de Nico (sesión local de Claude)",
+ "sqx": "StrategyQuant X Build 145, MCP http://localhost:8080/mcp",
+ "generacion": "tools/sqx_plantillas.py (XML fijo por celda, sin búsqueda genética) + tools/sqx_correr_familia.py",
+ "datos": "NQ_M1_dukas, SP_M1_dukas, DJ_M1_dukas (EST+07) y USSC2000IDXUSD_EST7 (RTY clonado a EST+07 con tools/sqx_reloj_est7.py, desde 2019-03-20); M1 + D1 (ATR Wilder)",
+ "rango": "2012-02-01 -> 2026-09-29",
+ "costos_en_sqx": "0 (EdgeLab resta la fricción canónica)",
+ "regla": "Viernes 15:59 ET compra si cierre 15:58 - cierre 15:58 del viernes anterior < -k*ATR20 diario; vende al primer 15:59 ET que no sea viernes; sin stop.",
+ "verificacion_horas": "tools/sqx_verificar_horas.py: entradas 100% viernes 15:59, salidas 100% 15:59"
+}

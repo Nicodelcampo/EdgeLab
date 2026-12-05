@@ -1,0 +1,17 @@
+# Pre-registro — CRIPTO_MICROESTRUCTURA_PIT: 4 Mecanismos Estructurales No-OHLC sobre `226` Perpetuos PIT (`2021–2026-09`)
+
+Estado: PREREGISTRO — EF2 exploración pre-registrada en `CRIPTO_MICROESTRUCTURA_PIT` (`5` pruebas en `TRIAL_REGISTRY_GLOBAL.jsonl`). **`HOLDOUT A5` (`18m`) y sesiones `>= 2026-10-01` permanecen estrictamente SELLADOS (`NaN`).** North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v5 — §0–§8 (K32, K36 causalidad `shift(1)`, K51 registro global, K58/K64 cero cruce hacia meses `HOLDOUT A5` o `TERMINAL`).
+Antecedentes: «crowding unwind amihud reversal lead lag crypto» — familias parecidas: CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT; NO_REPETIR: F-CRIPTO-FUNDING-CARRY-PIT; evidencia previa: docs/research/cripto_pit_v3_20261127/RESULTADO.md, docs/research/cripto_ofi_20261127/RESULTADO.md, docs/research/cripto_funding_carry_20261127/RESULTADO.md.
+Cambio respecto a falla previa: `F-CRIPTO-FUNDING-CARRY-PIT` refutó operar únicamente el carry/choque aislado de funding (`Sh=-0,20` y `+0,06`), mientras que `CRIPTO_ORDERFLOW_PIT` midió únicamente `OFI` puro (`21d`) y `OFI - Ret`. Aquí cruzamos **las tres capas ya descargadas en disco** (`OHLC+funding`, `premiumIndex` basis y flujo `taker_qvol/count`) mediante 4 mecanismos nuevos de microestructura (`crowding unwind`, `reversión Amihud de iliquidez 5d`, `reversión residual beta-BTC 5d` y `eficiencia de flujo normalizado por actividad 14d`) manteniendo `HOLDOUT A5 (18m)` sellado.
+Diagnóstico de mecanismo: cero grilla paramétrica (`4` mecanismos estructurales fijos + `1` canasta causal `DESC` `1/sd`; universo PIT ex-TradFi `226` perpetuos `vol60 >= 25%`, histéresis `<=20/>25`, patas `top-4 / bot-4` `inv_vol`, escalonado `5d`, señal `shift(1)`, costo base `20 bps RT + funding real` y estrés `40 bps RT + funding`).
+Potencia previa: evaluación exploratoria estricta en `DESC (39m) + REP (12m) = 51m` (`HOLDOUT A5` sellado sin lectura). Exige `DR Sh >= 0,70` (`t >= 1,45`) y baja correlación mensual con `CR3_XSMOM_21d_Stag5d` y `OFI1_TakerFlow_21d_Stag5d` (`|corr| < 0,45`) para nominar candidatas a futuros pools sin forward.
+
+## Justificación económica
+1. **`CM1_Crowding_Unwind`:** cuando una moneda acumula posicionamiento extremo (`funding_7d` + `basis_7d` elevados) pero el flujo agresor reciente (`ofi_5d`) gira a signo opuesto, se dispara un desarme asimétrico de apalancamiento (`crowding unwind`), mecanismo condicional distinto del carry pasivo refutado.
+2. **`CM2_Amihud_Illiq_Rev_5d`:** las caídas/subidas de corto plazo (`5d`) en activos de alta ratio de iliquidez Amihud (`|ret|/qvol`) sobre-reaccionan por impacto de orden y revierten cuando el libro se recompone.
+3. **`CM3_ResidRev_5d_BTC`:** aislar el retorno idiosincrático de `5d` neto del beta móvil `60d` a `BTC` captura reversión a la media de shocks específicos por token sin tomar beta direccional crypto.
+4. **`CM4_Flow_Efficiency_14d`:** la eficiencia direccional `|c(t)-c(t-14)| / sum(|dc|)` multiplicada por la aceleración de número de operaciones (`log(count_14d / count_60d)`) separa tendencias respaldadas por participación creciente de ruido ilíquido.
+
+## Cómo podría refutarse
+- Si ningún mecanismo supera `DR Sh >= 0,70` neto de `20 bps + funding`, si se degrada por debajo de `0,35` al `40 bps` estrés, si concentra `>= 65%` en `5` días, o si su correlación mensual con `XSMOM` o `OFI1` supera `0,60`.

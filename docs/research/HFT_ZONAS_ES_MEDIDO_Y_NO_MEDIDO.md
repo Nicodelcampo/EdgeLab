@@ -1452,3 +1452,483 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 ## 2026-11-21 — REMEDICION-FS-IL
 - **MEDIDO:** los 15 módulos con la traducción corregida; V pasa a t 2,87 desde 2022. `docs/research/remedicion_fs_il_20261121/RESULTADO.md`.
 - **NO MEDIDO:** la correlación de V con la canasta; A20-REGIMEN, FILTROS-CONTEXTO y CANASTA-CORRELACION con la A20 nueva.
+
+## 2026-11-26 — CARTERAS-LOCALES-CORRELACION
+- **MEDIDO:** correlación y curvas de INTRADIA8, INTERDIA3, C2VZ_2, P_OPT_SF_v2 y la canasta TRZQ, por bloque A5. `docs/research/carteras_locales_correlacion_20261126/RESULTADO.md`.
+- **NO MEDIDO:** el terminal de las carteras distintas de P_OPT_SF_v2.
+
+## 2026-11-26 — ESTABILIDAD-CARTERA
+- **MEDIDO:** caída may–sep 2026 por estrategia; 3 mitigaciones walk-forward; tamiz de ≈ 60 series por aporte de estabilidad. `docs/research/estabilidad_cartera_20261126/RESULTADO.md`.
+- **NO MEDIDO:**
+  - Carril 2 (salvo C2_VZ/EVRP) después de 2025-07;
+  - N y F por la cadena A5;
+  - forward de la cartera mixta.
+
+## 2026-11-26 — ADAPTAR-PRESENTE 1 y FS-NFCO-A5
+- **MEDIDO:**
+  - topes de T y F escalados por precio: no se adoptan;
+  - O confirma en REP de A5 y N queda NO_CONCLUYENTE;
+  - F y C sin nominar.
+- **NO MEDIDO:**
+  - la fracción en el tope de la variante de T (el kernel reporta el riesgo con el tope fijo);
+  - O con tamaño fijo;
+  - E con stop y objetivo en proporción.
+
+## 2026-11-26 — CARRIL2-EXTENSION
+- **MEDIDO:** 24 definiciones de Carril 2 hasta 2026-09 (DESC/REP). `docs/research/carril2_extension_20261126/RESULTADO.md`.
+- **NO MEDIDO:** el holdout A5 de CARRIL2_A5 (sin abrir).
+
+## 2026-11-26 — REGLA-CARTERA
+- **MEDIDO:** regla fija de suma decorrelacionada con validación fuera de tiempo (2023-07 → 2026-09). `docs/research/regla_cartera_20261126/RESULTADO.md`.
+- **NO MEDIDO:**
+  - el forward;
+  - F, C, N y O dentro de EdgeLabCartera en NT8.
+
+## 2026-11-27 — AUDITORÍA DE CARTERA (Antigravity) y revisión de Claude
+- **MEDIDO (EF2, sin pre-registro, contado después: 169 pruebas):**
+  - auditoría de REGLA-CARTERA a igual volatilidad (la regla no supera a la actual);
+  - variantes FUNDEDSYNC con stop ATR, leyendo los meses HOLDOUT A5;
+  - 6 mecanismos en 15 mercados M1 + 8 M1DK (8/99 positivos en DESC y REP, ninguno con t ≥ 2 en REP);
+  - 5 reglas cripto en 8 perpetuos de Binance (3 positivas en DESC y REP);
+  - 7 asignadores en walk-forward;
+  - Monte Carlo de props (simuladores calibrados K28; reglas de retiro distintas a `cartera_lucid.py`).
+
+  Fuentes: `docs/research/auditoria_cartera_20261126/RESULTADO.md` y `REVISION_CLAUDE.md`.
+- **NO MEDIDO:**
+  - cripto con universo punto en el tiempo, deslizamiento y su HOLDOUT A5;
+  - tendencia diversificada no-equity como hipótesis única pre-registrada;
+  - paridad NT8 de N y SOMEOD;
+  - tamaño por cuenta con el simulador calibrado de LucidFlex;
+  - variantes FUNDEDSYNC en el terminal y el forward.
+
+## 2026-11-27 — PRESET-DIVERSIFICADA (NT8 + cuentas)
+- **MEDIDO:**
+  - paridad del arnés de la cartera de 10 (≥ 98,8 % emparejadas contra NT8; 0 descuadres), con la zona horaria corregida;
+  - tamaño por cuenta LucidFlex de 8 contra 10: la de 10 baja la P(cobrar) en 25K, 50K y 150K.
+
+  Fuente: `docs/research/preset_diversificada_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - N en el Strategy Analyzer de NT8;
+  - el precio de entrada de Franklin y ES5N en NT8 contra el arnés;
+  - la cartera de 10 en una cuenta personal.
+
+## 2026-11-27 — TENDENCIA-NO-EQUITY
+- **MEDIDO:** TSMOM mensual en 14 ETFs no-equity, DESC de A5 (t 0,96, SIN_EVIDENCIA, MDE Sharpe 0,76).
+  Fuente: `docs/research/tendencia_no_equity_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - la réplica (REP) y el HOLDOUT A5 (DESC no pasó);
+  - futuros reales con más mercados.
+
+## 2026-11-27 — CRIPTO-PIT
+- **MEDIDO:** 3 reglas cripto congeladas con universo top-25 punto en el tiempo (239 monedas, con dadas de baja) y 20 pb ida y vuelta.
+  El 1/N da DESC+REP t 1,21 y REP negativa: viva sin evidencia, no pasa al holdout.
+  Fuente: `docs/research/cripto_pit_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - HOLDOUT A5 de `CRIPTO_BINANCE` (sigue sellado);
+  - ejecución real (maker contra taker) y forward.
+
+## 2026-11-27 — Revisión «demasiado estricto» (pedida por Nico)
+- **MEDIDO:**
+  - planes de cuenta por ventaja por mes (`preset_diversificada_20261127/VENTAJA_POR_MES.csv`);
+  - persistencia del barrido de Kaggle (Fisher p 0,014);
+  - potencia del overnight del Russell (228 meses);
+  - diagnóstico cripto top-8 punto en el tiempo (`cripto_pit_20261127/RESULTADO_TOP8.md`).
+- **Corregido:**
+  - stops ATR de FundedSync (vienen de `fundedsync_prop_opt_20261122`, no del holdout);
+  - universo de `Regla_V2_Clean`;
+  - «al nivel del azar».
+- **NO MEDIDO:**
+  - el modelo de retiros de Lucid contra las reglas reales;
+  - `Regla_V2_Clean` con micros enteros en NT8.
+
+## 2026-11-27 — DLL intradía en el simulador de cuentas
+- **MEDIDO:** camino intradía minuto a minuto de las 10 estrategias de la cartera NT8; planes LucidFlex con el DLL sobre el mínimo
+  intradía. El tamaño grande se infla 35–40 % si el DLL se aplica al cierre; en la 150K, 2 micros es el punto robusto.
+  Fuente: `docs/research/preset_diversificada_20261127/RESULTADO.md` §6.
+- **NO MEDIDO:**
+  - deslizamiento creciente con el tamaño;
+  - el DLL de otras props (Tradeify y Topstep no tienen DLL; sus planes no se recalcularon).
+
+## 2026-11-27 — Segunda revisión «demasiado estricto»
+- **MEDIDO:** sensibilidad del DLL intradía con la cota optimista (cierre de cada vela) en la 150K (`SENSIBILIDAD_DLL_150K.csv`).
+- **Corregido:** la regla de cartera a igual riesgo baja la caída ≈ 35 % (números de la auditoría, `AUDITORIA_RESUMEN.json`).
+- **NO MEDIDO:** la versión operable de la regla (sin F/C, pesos acotados) en el simulador de cuentas con DLL intradía.
+
+## 2026-11-27 — CANASTA-AMPLIA (el N diluye)
+- **MEDIDO (EF2, registro posterior):**
+  - encogimiento DESC → REP/HOLDOUT en el pozo de 40 series (b 0,43 / 0,70);
+  - canasta por regla fija (DESC > 0);
+  - pozos sellados (Carril 2 replica como canasta: REP t 3,11; Kaggle y cripto no);
+  - la intradía ampliada con más de lo mismo empeora.
+
+  Fuente: `docs/research/canasta_amplia_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - HOLDOUT A5 de la canasta Carril 2 sellada (pre-registrado, bloqueado por K27);
+  - forward de Carril 2.
+
+## 2026-11-27 — CONFIANZA-SIN-FORWARD (Carril 2 fuera de mercado, fuera de período y contra placebo)
+- **MEDIDO:**
+  - **Transferencia:** Carril 2 (5 reglas) en 8 índices extranjeros 1990–2026: Sharpe 0,50, t 3,02. Afuera decae: 0,24 desde 2009
+    y 0,16 desde 2019.
+  - **Período anterior:** EE. UU. 1990–2005: Sharpe 1,01, t 4,05. Es la muestra de publicación de varias de estas reglas.
+  - **Placebo:** canasta sellada menos control N, Sharpe 0,46, t 2,07. En el HOLDOUT, regla 1,06 contra control 0,37.
+  - **Sharpe deflactado:** Carril 2 (DESC+REP) 0,90.
+
+  Fuente: `docs/research/confianza_sin_forward_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - cripto 2019-09 → 2020-12;
+  - T, R y Z en índices extranjeros con M1 de Dukascopy;
+  - TERMINAL y forward de Carril 2.
+
+## 2026-11-27 — BONOS-RATIOS (ratio GD/AL de bonos argentinos, diario)
+- **MEDIDO:**
+  - Reversión a la media de 20 ruedas con salto de una rueda: 4/4 pares en DESC; replica en GD35/AL35, GD41/AL41 y GD38/AE38, no en
+    GD30/AL30.
+  - Fuerte con cepo (2021–2023); sin significancia desde 2025-04. Desvío de 2 sd 0,8–1,7 % contra un costo de ≈ 0,36 %.
+
+  Fuente: `docs/research/bonos_ratios_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - el intradía y el spread real, que hay que grabar hacia adelante;
+  - el P&L de cualquier regla;
+  - los meses HOLDOUT de A5.
+
+## 2026-11-27 — CRIPTO-V3-2019 (canasta v3 congelada antes de su muestra)
+- **MEDIDO:**
+  - Meses DESC+REP 2019-10 → 2020-12: +234 USD/mes, t 1,64 (NO_CONCLUYENTE, potencia ≈ 0,18).
+  - XSMOM t 2,27; BAB t −0,26.
+
+  Fuente: `docs/research/cripto_v3_2019_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - los meses HOLDOUT de 2019–2020, sellados porque la familia ya usó su apertura;
+  - el forward.
+
+## 2026-11-27 — TRZ-EXTRANJEROS (T, R y Z de la cartera en índices europeos)
+- **MEDIDO:**
+  - Calibración del circuito HistData → arnés con el Nasdaq CFD: T y R calibran; Z no.
+  - Canasta T+R en DAX, FTSE, CAC y EuroStoxx (2010–2026): t −4,57, EN_CONTRA.
+  - T bruto ≈ +0,03 R (≤ 0 sin cortes de datos); R bruto ≈ 0.
+
+  Fuente: `docs/research/trz_extranjeros_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - Z (no calibra con CFD);
+  - Nikkei y ASX (hora no confiable);
+  - futuros reales FDAX/FESX/Z/NKD.
+
+## 2026-11-27 — BONOS-ROTACION (técnica swing de la charla con comisión cero)
+- **MEDIDO:**
+  - Canasta EN_CONTRA (DESC t −8,1).
+  - El bruto es positivo en 3/4 pares, pero menor que el spread; GD30/AL30 da ≈ 0 bruto en REP.
+  - Condiciones de VetaFLAT relevadas: 0 % de aranceles, cupo de 175–400 %, bonos de aire de un día.
+
+  Fuente: `docs/research/bonos_rotacion_20261127/RESULTADO.md`.
+- **NO MEDIDO:** la versión intradía (velas de 5 s a 30 min). Falta intradía histórico, y el endpoint de Open BYMA Data no fue autorizado
+  desde el entorno.
+
+## 2026-11-27 — AL29/AL30: operaciones del amigo en Matriz (descriptivo, sin prueba contada)
+- **MEDIDO (descriptivo):**
+  - Reconstrucción: 2026-11-26, ratio 1,0389 → 1,0274 en 11 minutos, +47.500 $ sobre ≈ 4,3 M; toda la ganancia en la pata AL29.
+  - Liquidez: AL29 ≈ 120× menos volumen que AL30, spread 0,73 % contra 0,085 %, exceso de rango diario mediano 0,65 % desde la salida del cepo.
+  - Ratio al cierre: autocorrelación −0,16 y Roll 0,54 % desde la salida del cepo, probablemente por precios viejos de AL29.
+
+  Fuente: `docs/research/biblioteca_ideas_20261028/OPERACIONES_AMIGO_AL29_AL30_MATRIZ_20261127.md`.
+- **NO MEDIDO:** la regla intradía pasiva (límite en AL29 cubierta en AL30). Falta intradía: historial del amigo, API de Primary vía Veta
+  (cobertura de BYMA sin verificar) o grabación hacia adelante.
+
+## 2026-11-28 — METASIMU_BETA_TIMING (M5, auditoría del meta-simulador)
+- **MEDIDO:** CME D1+H1 (241 estrategias del catálogo, 7 orígenes, 126 meses DESC+REP):
+  - Top-10 timing 0,29 (t 0,95) y exposición 0,38 (t 1,22) en la v3, con 100 desplazamientos (la v1 decía 0,19 y 0,52);
+  - no validadas promediadas: timing 0,21;
+  - el prior es sesgo comprado.
+
+  Fuente: `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`.
+- **NO MEDIDO:**
+  - FX H1, 16 ETFs y las 12 reglas multi-activo (datos en la máquina de Antigravity; `--completo`);
+  - el nulo multi-activo;
+  - el timing en M2–M4 completos (M6 propuesto).
+
+## 2026-11-29 — META_SIMULADOR_EDGELAB_V2 + M5 completo + auditorías cripto y ASX (corrida en la nube)
+- **MEDIDO:**
+  - V2 (56 series, 16 orígenes): timing P1/P2 0,59–0,66 (t 2,0–2,3, pasan BH); P5 0,34; K óptimo 5–15; neteo sin ahorro; regenerar cada 12 m
+    0,32 (no significativo).
+  - M5 completo: Top-10 timing 0,49 (t 1,59).
+  - Cripto spot: CM4 resiste (compradora t 2,93; post-margen t 1,91); OFI no.
+  - ASX con AXVI: nada.
+
+  Fuentes: `metasimu_v2_20261128/RESULTADO.md`, `metasimu_beta_timing_20261128/RESULTADO.md`,
+  `cripto_ofi_pre_2017_2020_20261128/RESULTADO.md` y `carril2_vol_local_20261127/RESULTADO.md`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 de la familia del motor (63 meses sellados);
+  - el forward;
+  - el motor con datos de Yahoo idénticos a los de la copia local de Antigravity.
+
+## 2026-11-29 — VÍAS DE RENTABILIDAD: libro de evidencia unificado (síntesis, sin prueba contada)
+- **MEDIDO (descriptivo, sobre números ya publicados):** posterior del Sharpe neto en vivo por candidata, usando sólo muestras limpias.
+  - Carril 2: 0,47, P(>0) 0,98.
+  - CM4 / OFI: 0,54 / 0,49.
+  - Macro RP: 0,33.
+  - Motor V2: 0,37.
+  - NQ T+R: 0,42, bimodal.
+  - Cartera de capital propio: Sharpe 0,89, P(>0) 0,98, estable en 4 sensibilidades.
+
+  Fuentes: `vias_rentabilidad_20261129/VIAS.md` y `TABLAS.md`, `tools/vias_rentabilidad.py`.
+- **NO MEDIDO:**
+  - las correlaciones del motor y de CM4 con Carril 2 (hoy son supuestos declarados);
+  - los HOLDOUT A5 del motor, CM4, MVC1 y FXF3;
+  - el forward de la cartera completa;
+  - los simuladores de cuenta calibrados (K28).
+
+## 2026-11-29 — Correlaciones de las vías y pre-registro de la apertura del motor V2 (descriptivo; 1 prueba contada, sin leer)
+- **MEDIDO (DESC+REP):** correlaciones mensuales con IC90.
+  - motor–Carril 2: −0,09 (supuesto 0,4);
+  - motor–Macro RP: 0,02;
+  - motor–MVC1: 0,49;
+  - CM4–Carril 2: −0,01.
+- **Ensayo del motor:** reproduce el V2 publicado. Sin reglas de Carril 2 da total 0,55 y timing 0,31.
+
+  Fuentes: `vias_rentabilidad_20261129/CORRELACIONES.json` y `metasimu_v2_holdout_20261129/ENSAYO_DR.json`.
+- **NO MEDIDO:**
+  - el HOLDOUT A5 del motor (51 meses; pre-registrado y bloqueado por K27);
+  - el control nulo del motor en el holdout.
+
+## 2026-11-29 (tarde) — Apertura del HOLDOUT A5 del motor V2, «diseñar en el pasado» y K66
+- **MEDIDO (exceso de caja, regla congelada):**
+  - holdout de 51 meses: Sharpe 0,84 (t 1,73), CONFIRMA por poco;
+  - timing: 1,17;
+  - sin reglas de Carril 2: 0,57;
+  - residuo contra Carril 2: 0,98;
+  - congelado: decae en ≈ 9 años;
+  - regenerado cada 12 meses: ≈ 0,6 desde cualquier origen;
+  - diseños de al menos un año: 0,35, NO_CONCLUYENTE.
+
+  Error K66 encontrado (apalancamiento sin financiación). Fuentes: `metasimu_v2_holdout_20261129/RESULTADO.md` y `RESULTADO_EXCESO.json`.
+- **NO MEDIDO:**
+  - Macro RP, MVC1 y FXF3 en exceso de caja;
+  - SHY con una serie de retorno total independiente;
+  - el forward de la cartera vigente del motor;
+  - el control nulo del motor en el holdout.
+
+## 2026-11-30 — TESOROS_FIN_DE_MES (pre-muestra 2002–2004)
+- **MEDIDO:**
+  - FXF3 congelada, 29 meses: Sharpe 0,02, NO_CONCLUYENTE;
+  - últimos 2 días del mes contra el resto: TLT +21,8/+1,7, IEF +15,2/+1,5, SHY +4,6/+0,5 pb/día (t 2,0–3,1).
+
+  Fuente: `tesoros_fin_de_mes_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - la regla sólo compradora en forward;
+  - futuros ZN/ZF;
+  - el HOLDOUT A5 de FXF3 (contaminado para este mecanismo; no se abre).
+
+## 2026-11-30 — K66 medido en Macro RP y MVC1
+- **MEDIDO (exceso de caja):**
+  - Macro RP, HOLDOUT: 0,38 → 0,29;
+  - Macro RP, DESC+REP: 0,37 → 0,28;
+  - MVC1, DESC+REP: 0,43 → 0,24.
+
+  Fuente: `k66_remedicion_20261130/RESULTADO.md`.
+- **NO MEDIDO:** el HOLDOUT de MVC1 (sellado).
+
+## 2026-11-30 — MOTOR_V3 (EF2, DESC+REP)
+- **MEDIDO (exceso de caja):**
+  - V2: 0,56;
+  - V3-T (con topes): 0,66, con 8,2 activos y 26 % de riesgo en el principal;
+  - V3-X: 0,51;
+  - V3-M: total 0,20, timing 1,29.
+
+  Fuente: `motor_v3_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - V3-T fuera de muestra (sólo forward);
+  - la señal desmediada (MOTOR_V4).
+
+## 2026-11-30 — Swaps de CFD en FTMO con Carril 2
+- **MEDIDO (sensibilidad con recargo estimado):**
+  - arrastre de Sharpe 0,15–0,31 (2019–2026);
+  - FTMO R 300 con recargo 2,5 %: valor esperado −92.
+
+  Fuente: `ftmo_swap_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - los swaps reales de cada firma;
+  - las posiciones cortas cobrando en lugar de pagar.
+
+## 2026-11-30 — CARRIL2_MULTICLASE (transferencia a tasas, materias primas y FX)
+- **MEDIDO:**
+  - canasta neta: −0,32, EN_CONTRA;
+  - FX: −0,82;
+  - materias primas: ≈ 0;
+  - Tesoros: bruto 0,68, en exceso 0,43, neto con 3 pb 0,13.
+
+  Fuente: `carril2_multiclase_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - Tesoros con costo real de futuros ZN/ZF;
+  - el forward de Tesoros.
+
+## 2026-11-30 — A20 como cobertura de Carril 2
+- **MEDIDO:**
+  - correlación mensual −0,38 (t −2,37), CUBRE;
+  - con 20 % del riesgo en A20: Sharpe igual y caída máxima −38 %.
+
+  Fuente: `a20_cobertura_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - la cobertura en forward;
+  - con Carril 2 en CFD.
+
+## 2026-11-30 — Paridad de FundedSync contra la imagen del vendedor
+- **MEDIDO:**
+  - arranque del backtest del vendedor ≈ 2021-09-01, y la imagen recortada en 2026-04-19;
+  - coinciden T, R, A20, V, P y A1 (incrementos mensuales 0,34–0,74, sobre el nulo cruzado salvo A1);
+  - no coinciden O, S, W, Q, E y Z;
+  - la imagen no tiene escala común (R² 0,23).
+
+  Fuente: `paridad_imagen_vendedor_20261130/RESULTADO.md`.
+- **NO MEDIDO:**
+  - C (tapada, 21 puntos);
+  - operación por operación contra el producto original (falta su exportación del Strategy Analyzer);
+  - qué parte de la diferencia es código y qué parte son datos.
+
+## 2026-11-30 — FundedSync contra el producto en NT8, operación por operación
+- **MEDIDO:**
+  - E 0,98, R 0,96, C 0,96 y S 0,76 de misma entrada, con precio igual al tick (grilla 18317f22);
+  - V, A20, A1 y W en los mismos días y sentido pero no a la misma hora;
+  - Z, O y F del producto en hora local de la PC;
+  - el ajuste hacia atrás de NQ DEC26: 11 escalones.
+
+  Fuente: `paridad_imagen_vendedor_20261130/RESULTADO.md` §6.
+- **NO MEDIDO:**
+  - T, Q y N (no están en las grillas);
+  - el producto en hora de Chicago;
+  - P&L por módulo del producto (modo cartera, FIFO entre módulos).
+
+## 2026-11-30 — C2VZ_INTRADIA
+- **MEDIDO:**
+  - la ventaja de C2_VZ es nocturna: noche +0,067 ATR (t 3,72), sesión regular −0,005;
+  - la versión intradía de sesión regular: −0,036 R (IC −0,105/+0,033).
+
+  Fuente: `c2vz_intradia_20261130/RESULTADO.md`.
+  - la versión dentro de la sesión CME (18:00 → 09:30), en REP: neto +0,034 R (IC −0,065/+0,133), NO_CONCLUYENTE; bruto +0,084.
+- **NO MEDIDO:**
+  - el holdout A5 y el TERMINAL de las dos reglas;
+  - variantes de stop.
+
+## 2026-12-03 — Mini-Builder v2, grilla masiva en NQ (Antigravity)
+
+- **MEDIDO:** 6.930 cruces H1 en NQ, meses DESC 2008–2025, contra 20 placebos circulares que conservan la tendencia, con BH: 0 con
+  q ≤ 0,10. La v1 (sin tendencia en el placebo y con barras solapadas) daba 384 falsos positivos.
+- **NO MEDIDO:** cada mecanismo como hipótesis única con potencia; la ruptura de ny_open en ES/YM; los meses REP (no se leyeron).
+
+## 2026-12-03 — NYO_RUPTURA (ruptura comprada en la apertura de Nueva York, ES y YM DESC)
+
+- **MEDIDO:** contraste señal − control +0,10 R (ES) y +0,13 R (YM), pasa BH; neto por operación ≈ 0 en ES y +0,055 R en YM.
+- **NO MEDIDO:** réplica REP (potencia ≈ 0,1, no se abre); la ruptura como filtro de otra regla de apertura; canasta de los tres índices.
+
+## 2026-12-04 — BUILDER_V2_VALIDACION (14 mecanismos del Builder SQX V2, EURUSD H1, 2012–2026 DESC)
+
+- **MEDIDO:** 0/14 pasan BH (mejor p 0,15); 13/14 con Sharpe neto > 0 (mediana +0,16) y por encima del nulo de la misma firma. NO_CONCLUYENTE.
+- **MEDIDO (exploratorio, post hoc):** nivel motor — reales +0,13 vs nulos −0,14 de Sharpe neto mediano; canasta real primera de 6 corridas (p ≥ 0,17).
+- **NO MEDIDO:** meses REP (no se abrieron); el motor con ≥ 19 corridas nulas; otros símbolos y marcos.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER v2 (MEDIDO):** motor Mini-Builder contra 39 nulas por índice en REP: p_Fisher 0,029 (ES 0,025, NQ 0,10, YM 0,35); R/op neto +0,01 a +0,09. La v1 (0,034) descartada por operaciones que cruzaban huecos entre meses REP. NO MEDIDO: transferencia fuera de índices de EE.UU.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER_TRANSFERENCIA (MEDIDO):** GC, 6E, CL, ZB en REP: p_Fisher 0,198, no transfiere; neto ≈ 0 o negativo. NO MEDIDO: spread real de CL y ZB.
+
+- **2026-12-05 — Auditoría de descartes y K68, roll de futuros sin ajustar (MEDIDO):**
+  - Detector de cambio de contrato del M1 de NT8: 4 rolls/año en índices, bonos y divisas, 5–6 en metales, 12 en energía.
+  - Deriva falsa de un comprado sin ajustar: GC +2,5, NQ +1,25, CL +5,6, NG +27 y ZN −1,4 %/año.
+  - Carril 2 sin el salto: REP t 6,24 → 6,01 y 4,70 → 4,39.
+  - NO MEDIDO: efecto en las selecciones pasadas del motor V2/V3 (se mide en el MetaSimu en futuros).
+  - Detalle: `auditoria_descartes_20261205/AUDITORIA.md`.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER_MEJORAS (MEDIDO):** 4 variantes de selección, DESC-A → DESC-B, contra 19 nulas: ninguna pasa BH (p_Fisher 0,38–0,99). La congelada queda debajo de sus nulas en NQ, ES y YM (elige cortos de tendencia en ES/YM). NO MEDIDO: catálogo con bloques diarios nativos y salidas CPU.
+
+- **2026-12-05 — METASIMU_FUTUROS (MEDIDO):** motor V3-T sobre 14 futuros CME ajustados por roll, DESC+REP 2010–2025: Sharpe 0,15 (t 0,51), NO_CONCLUYENTE (con ETF era 0,66). Las reglas H1 genéricas pierden por costo en las cinco clases. NO MEDIDO: el selector alimentado con mecanismos de prima propia en futuros.
+
+## 2026-12-05 — MINI_BUILDER_BLOQUES_NATIVOS (gatillos diarios del catálogo v2 del Mini-Builder contra placebo, DESC de 5 índices)
+- **MEDIDO:**
+  - IBS de sesión < 0,20, con una sesión de tenencia y stop de 2 ATR, supera al placebo de sesiones al azar en la barra de cierre
+    (p_Fisher 0,014, ES/NQ/YM +0,07 a +0,09 R/op). No lo supera en EMD; en RTY es débil.
+  - La racha de 2 sesiones negativas no supera al placebo (p 0,90).
+  - TOM, con la definición de v1, no supera al placebo (p 0,99).
+- **NO MEDIDO:**
+  - El cambio de mes en su ventana documentada (último día hábil → día 3). El bloque TOM medía el día −2.
+  - IBS en REP, HOLDOUT A5 y forward.
+  - El motor con el catálogo v2.
+- Ver `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md`.
+
+## 2026-12-05 — PROCESO_GENERADOR_VIABLE (generador multiclase v3 medido como proceso, DESC, 13 futuros)
+- **MEDIDO:**
+  - El proceso «generar reglas de sesión genéricas → elegir K = 10 por t con lo pasado → operar el año siguiente» no supera a sus
+    placebos de dirección.
+    - v3 tal cual: Sharpe −0,70, p 0,62.
+    - v3 ampliado a 272 reglas: −0,03, p 0,19.
+  - Los placebos pierden la fricción.
+- **NO MEDIDO:**
+  - El mismo proceso con materia prima de prima conocida.
+  - Un selector por información por mes.
+  - REP del proceso.
+- Ver `docs/research/proceso_generador_viable_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MINI_BUILDER_TOM_VENTANA (fin de mes corregido del Mini-Builder contra placebo, DESC de 5 índices)
+- **MEDIDO:**
+  - Entrar al cierre del penúltimo día hábil y mantener 4 sesiones da un exceso positivo en ES, NQ y YM (+0,2 a +0,36 unidades de
+    2 ATR1h), pero sin potencia (p_Fisher 0,42).
+  - Sólo quedan 69 operaciones por índice: A5 descarta las ventanas que cruzan un mes no DESC.
+- **NO MEDIDO:** el mismo bloque en REP, HOLDOUT A5 o forward, que es donde se recupera el N.
+- Ver `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MOTOR_V4_PRIMAS (motor V3-T con primas fechadas contra placebo, DESC+REP) y K69
+- **MEDIDO:**
+  - Dar al motor V3-T víspera de feriado, pre-FOMC, ciclo FOMC, Halloween y pendiente de la curva sube el Sharpe en exceso de 0,452 a 0,502,
+    pero no supera a sus placebos (p 0,19). Veredicto: NO_CONCLUYENTE. El motor elige 2,7 reglas nuevas por origen.
+  - K69: la base publicada (V3-T 0,663, V2 0,558) usaba la fricción de USDJPY ≈ 10.000× menor. Corregida: V3-T 0,452 (t 1,57), V2 0,334.
+    Reproducción exacta del 0,663 con la fricción vieja.
+- **NO MEDIDO:**
+  - El HOLDOUT A5 del motor con la fricción corregida (decisión de Nico).
+  - V4 en forward.
+- Ver `docs/research/motor_v4_primas_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MOTOR_PROP fase 0 (E0, sin retornos): 114 entradas externas con stop de sesión, 7 instrumentos
+- **MEDIDO:**
+  - Con las salidas nativas por tiempo y stop de sesión pasan 4 de 788 combinaciones variante × instrumento (Dual Thrust en RTY). La
+    fricción contra el riesgo pasa siempre (0,02–0,07 R); lo que falla es el recorrido hasta la salida (fricción/recorrido 0,12–0,28).
+  - Manteniendo hasta las 16:40 pasan 534 de 788, pero el N efectivo es ≈ 1. La primera señal cae en la primera hora tras las 18:00 ET,
+    así que es una sola apuesta (la sesión CME) y la variante sólo elige el lado.
+- **NO MEDIDO:**
+  - El lado y su acuerdo entre variantes.
+  - Los retornos contra el comparador «comprar la sesión» (fase 1).
+- Ver `docs/research/motor_prop_20261205/FASE0.md`.
+
+## 2026-12-05 — MOTOR_MINI_BUILDER_INTRADIA (builder intradía con mecanismos con señal como bloques; REP de NQ/ES/YM/RTY)
+- **MEDIDO:**
+  - Builder con SOM, Franklin, RQ5, NYO e IBS como bloques, 5 contextos y 7 salidas de sesión (350 reglas), que elige 6 por t en DESC.
+  - Contra 99 nulos por franja horaria por índice: p_Fisher 0,88, real por debajo de la mediana nula en 3/4 índices, R neto negativo en
+    los 4. Veredicto: REFUTA.
+  - Los nulos eligen las mismas familias que la real.
+- **NO MEDIDO:**
+  - Selección por estabilidad en lugar de por t.
+  - El HOLDOUT A5 de la familia (no se abre).
+  - SOM NQ y NYO YM como candidatas propias.
+- Ver `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`.
+
+## 2026-12-05 — NQ_LARGOS_APERTURA: HOLDOUT A5 2020–2026-09 (K27 levantado por Nico)
+- **MEDIDO:** lectura única de SOM_L + FRANKLIN_L en NQ. **NO_CONCLUYENTE**:
+  - canasta +0,072 R/op (n 320, p 0,09);
+  - SOM_L sin exceso sobre la exposición (+0,005): es deriva de la apertura;
+  - FRANKLIN_L con exceso +0,109 (t 1,43).
+- **NO MEDIDO:** Franklin en el forward y en el TERMINAL; FRANKLIN_L en ES/YM; antes de 2020 en el HOLDOUT (fuera de la ventana declarada).
+- Ver `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`.
+
+## 2026-12-05 — Fuentes × gamma: chequeo previo (sin corrida)
+- **MEDIDO (sólo para el plan de potencia):** IBS de sesión intradía de `motor_intradia` (entrada a las 09:30, salida CIERRE_RTH_s1), DESC
+  y REP desde 2011-11, NQ/ES/YM/RTY: n 4.674, **−0,033 R/op**, sd 0,98. Las 8 combinaciones de instrumento y lado dan entre −0,07 y −0,003.
+  La reversión que paga en Carril 2 es de cierre a cierre (cruza la noche) y no aparece dentro del día.
+- **Bloqueos del diseño «A en gamma baja, B en gamma alta»:**
+  - el filtro de gamma sobre T+Franklin+SOM es NO_REPETIR (`F-GEX-DIA-TENDENCIA`);
+  - DIA_TENDENCIA_A5 y CARRIL2_A5 ya gastaron su HOLDOUT A5;
+  - B intradía no tiene efecto que condicionar.
+- **NO MEDIDO:** Carril 2 diario × gamma (no tiene muestra limpia; sólo forward); fuentes nuevas (MOC, vencimiento de opciones, rolls,
+  macro), que sí tienen el HOLDOUT A5 intacto.
+
+## 2026-12-05 — EOD_MOM_M1: momentum de la última media hora en M1 largo
+- **MEDIDO:** 12 pruebas (R1, RP y AMBAS × NQ/ES/YM/RTY) en DESC de A5 2008–2025. Neto −0,018 a −0,062 R/op y 0 nominadas: REFUTADA neto,
+  con potencia. El exceso sobre la exposición es ≈ +0,01 R (11/12 positivos); la fricción del viaje es ≈ 0,05 R.
+- **NO MEDIDO:** REP y HOLDOUT A5 (sin nominadas, no se leen); la palanca de salida «mantener hasta las 16:00 a favor del día» sobre
+  Franklin/T.
+- Ver `docs/research/eod_momentum_m1_20261205/RESULTADO.md`.

@@ -1,0 +1,155 @@
+{
+ "mes": "202612",
+ "creada": "2026-11-30T01:31:32+00:00",
+ "commit": "dee5c7e3ea1e2e5cffecf07ee8832af7ad39d380",
+ "sha_libro": "9025ad769753966ad1c1c16f3832ed53f857558df14eb3d3a25248f98721cd0d",
+ "sha_motor": "aa597f7a2bccc46344e3d124d178ae52523b1d61e5821446431fad9d3d375e25",
+ "edges": [
+  {
+   "id": "CARRIL2",
+   "nivel": "PROBABLE",
+   "p_pos": 0.977,
+   "factor": 1.0,
+   "ejecucion": "micros CME con >= 150K; si no, ETF o CFD (US500, US100, US30, US2000, XAUUSD)"
+  },
+  {
+   "id": "OFI",
+   "nivel": "PROBABLE",
+   "p_pos": 0.915,
+   "factor": 0.882,
+   "ejecucion": "Binance USDT-M (en perpetuos la pata vendida es operable)"
+  },
+  {
+   "id": "CM4",
+   "nivel": "PROBABLE",
+   "p_pos": 0.913,
+   "factor": 0.875,
+   "ejecucion": "Binance USDT-M, cohortes escalonadas 5 días, mínimo ≈ USD 2.500–3.500"
+  },
+  {
+   "id": "MACRO_RP",
+   "nivel": "PROBABLE",
+   "p_pos": 0.885,
+   "factor": 0.785,
+   "ejecucion": "ETF (RP4: rotación curva/crédito, casi neutral en exposición); K66 medido"
+  },
+  {
+   "id": "MOTOR_V2",
+   "nivel": "PROBABLE",
+   "p_pos": 0.863,
+   "factor": 0.712,
+   "ejecucion": "cartera V3-T del origen 2026 (topes: ≤ 2 por activo, ≤ 4 por arquetipo; motor_v3_20261130) en futuros/ETF; regenerar 2027-01-01"
+  },
+  {
+   "id": "TESOROS_FIN_MES_LARGO",
+   "nivel": "POSIBLE",
+   "p_pos": 0.797,
+   "factor": 0.491,
+   "ejecucion": "ZN/ZF o TLT/IEF: comprar al cierre del antepenúltimo día hábil, vender al cierre del último"
+  },
+  {
+   "id": "NQ_TR",
+   "nivel": "POSIBLE",
+   "p_pos": 0.774,
+   "factor": 0.412,
+   "ejecucion": "NT8, 1–2 micros MNQ por estrategia en una cuenta prop"
+  },
+  {
+   "id": "MVC1",
+   "nivel": "POSIBLE",
+   "p_pos": 0.749,
+   "factor": 0.329,
+   "ejecucion": "ETF; casi redundante con el motor (corr 0,49)"
+  },
+  {
+   "id": "RQ5",
+   "nivel": "POSIBLE",
+   "p_pos": 0.692,
+   "factor": 0.142,
+   "ejecucion": "NT8 EdgeLabRQ5.cs"
+  },
+  {
+   "id": "SOM_FRANKLIN",
+   "nivel": "POSIBLE",
+   "p_pos": 0.691,
+   "factor": 0.136,
+   "ejecucion": "NT8/MT5"
+  },
+  {
+   "id": "PRE_FOMC",
+   "nivel": "POSIBLE",
+   "p_pos": 0.684,
+   "factor": 0.115,
+   "ejecucion": "ES/MES o US500 el día del comunicado"
+  }
+ ],
+ "motor_v3t": [
+  {
+   "strat_id": "EMA20_100_LS__SHY",
+   "rule_name": "EMA20_100_LS",
+   "asset_key": "SHY",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "DONCH50_C_LS__SHY",
+   "rule_name": "DONCH50_C_LS",
+   "asset_key": "SHY",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "H1_TSMOM24_LS__USDJPY_H1",
+   "rule_name": "H1_TSMOM24_LS",
+   "asset_key": "USDJPY_H1",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "IBS_L__NQ",
+   "rule_name": "IBS_L",
+   "asset_key": "NQ",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "TOM_L__IEI",
+   "rule_name": "TOM_L",
+   "asset_key": "IEI",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "TURN_TUE_L__XLK",
+   "rule_name": "TURN_TUE_L",
+   "asset_key": "XLK",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "TOM_L__TIP",
+   "rule_name": "TOM_L",
+   "asset_key": "TIP",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "IBS_L__ES",
+   "rule_name": "IBS_L",
+   "asset_key": "ES",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "TSMOM126_LS__GLD",
+   "rule_name": "TSMOM126_LS",
+   "asset_key": "GLD",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "TURN_TUE_L__SPY",
+   "rule_name": "TURN_TUE_L",
+   "asset_key": "SPY",
+   "archetype": "CALENDAR_SESS"
+  }
+ ],
+ "reglas_nuevas": [
+  {
+   "id": "TESOROS_FIN_MES_LARGO",
+   "regla": "comprar TLT/IEF (o ZN/ZF) al cierre del antepenúltimo día hábil del mes, vender al cierre del último",
+   "origen": "docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md"
+  }
+ ]
+}

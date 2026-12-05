@@ -285,7 +285,11 @@ def desenlaces(E: pd.DataFrame, ctx, specs) -> pd.DataFrame:
             jw_s, ok_s = jw, ok
             if len(s) == 4:                                    # salida por hora (2026-11-18, ORB-A5): vela de salida por fila; reemplaza
                 n_v = len(ts) - 1; kk = E.k.to_numpy(np.int64)  # al tope de TOPE velas pero nunca pasa el fin del tramo continuo
-                vf = E[s[3]].to_numpy(float); vf = np.where(np.isfinite(vf), vf, kk + TOPE).astype(np.int64)
+                vf = E[s[3]].to_numpy(float)
+                if s[3].endswith("_t"):                        # 2026-12-01: salida por HORA (segundos UTC del cierre de la última vela
+                    tc = np.asarray(ctx["t"], float)           # que se mantiene): la vela es la última que cierra a más tardar a esa hora.
+                    vf = np.where(np.isfinite(vf), np.searchsorted(tc, vf, side="right") - 1, np.nan)   # «k + minutos» se corría
+                vf = np.where(np.isfinite(vf), vf, kk + TOPE).astype(np.int64)                           # cuando faltaban minutos
                 jw_s = ts[np.minimum(np.minimum(np.maximum(vf, kk) + 1, fin[np.minimum(kk, n_v - 1)]), n_v)]; ok_s = jw_s > j0 + 1
             o = _lote_precios(tpx, aper, j0, jw_s, ok_s, lado, E[s[1]].to_numpy(float), E[s[2]].to_numpy(float))
             cols[f"r_{nombre(s)}"] = o[:, 0]; cols[f"k_{nombre(s)}"] = o[:, 1]; continue

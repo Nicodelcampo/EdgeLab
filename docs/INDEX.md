@@ -4,7 +4,7 @@
 
 ## Entrada vigente
 
-`docs/HANDOFF_OPERATIVO_20261125_PRODUCCION.md` (2026-11-25)
+`docs/research/HANDOFF_ANTIGRAVITY_20261202.md` (2026-12-02)
 
 Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) → `PENDIENTE.md` (decisiones abiertas).
 
@@ -12,26 +12,27 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 117 |
+| `docs` | 118 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 2 |
+| `docs/cartera` | 3 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
+| `docs/forward` | 1 |
 | `docs/foundation` | 2 |
 | `docs/incidents` | 18 |
 | `docs/indicadores` | 1 |
-| `docs/infra` | 27 |
+| `docs/infra` | 29 |
 | `docs/notion` | 2 |
 | `docs/parity` | 5 |
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1578 |
+| `docs/research` | 1832 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
@@ -40,14 +41,19 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
-| HANDOFF | 21 | `HANDOFF_2026-11-20_FILTROS_HOLDOUTS_CANASTA_NT8.md` | 2026-11-20 | VIGENTE — punto de entrada de esta etapa, escrito para seguir sin la conversació |
+| PENDIENTE | 2 | `PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md` | 2026-12-04 | PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res |
+| PLAN | 15 | `PLAN_SISTEMA_EDGELAB_BUILDER_CONFIANZA_20261202.md` | 2026-12-02 | VIGENTE (arquitectura operativa + roadmap Go/No-Go) |
+| HANDOFF | 24 | `HANDOFF_ANTIGRAVITY_20261202.md` | 2026-12-02 | VIGENTE. Claude deja la sesión por falta de créditos; sigue el agente local de A |
+| DISENO | 4 | `DISENO_MOTOR_Y_GENERADOR_UNIFICADO_20261201.md` | 2026-12-01 | PROPUESTA DE ARQUITECTURA Y OPERACIÓN (auditoría Antigravity, basada en leyes em |
+| AUDITORIA | 19 | `AUDITORIA_ANTIGRAVITY_SESION_20261201.md` | 2026-12-01 | VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE |
+| DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
+| ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
 | REVISION | 10 | `REVISION_DESCARTADAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas. No abre holdout ni  |
 | REPORTE | 6 | `REPORTE_PARA_ANTIGRAVITY_20261119.md` | 2026-11-19 | VIGENTE — pedido de auditoría; se supera cuando Antigravity deje su respuesta (a |
 | RE | 1 | `RE_INDAGACION_PISTAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas en DESC (no abre REP |
 | MIRADA | 1 | `MIRADA_HUMANA_20261119.md` | 2026-11-19 | VIGENTE — revisión descriptiva sobre operaciones ya medidas (no cuenta pruebas). |
 | FRENTES | 1 | `FRENTES_ABIERTOS_20261119.md` | 2026-11-19 | VIGENTE — tablero de frentes de la sesión de Claude; pedido de Nico: «no olvides |
 | FRECUENCIA | 1 | `FRECUENCIA_PROP_20261119.md` | 2026-11-19 | VIGENTE — directiva de Nico y datos descriptivos sobre operaciones ya medidas (n |
-| AUDITORIA | 17 | `AUDITORIA_ANTIGRAVITY_20261119.md` | 2026-11-19 | VIGENTE — respuesta formal de auditoría a [REPORTE_PARA_ANTIGRAVITY_20261119.md] |
 | VEREDICTO | 1 | `VEREDICTO_M1_20261117.md` | 2026-11-17 | VIGENTE (actualizado el 2026-11-18 con el «atrás» v2: motor corregido por K40; m |
 | INVESTIGACION | 4 | `INVESTIGACION_ORIGEN_CARTERA_V2_20261117.md` | 2026-11-17 | VIGENTE — pedido de Nico: «las estrategias de la cartera v2 aparecieron todas en |
 | DECISION | 5 | `DECISION_RESERVA_PREFRONTERA_20261117.md` | 2026-11-17 | SUPERADA por HOLDOUT-A5 (2026-11-17, docs/incidents/AMENDMENT_HOLDOUT-A5_2026-11 |
@@ -77,13 +83,11 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | PROPUESTA | 2 | `PROPUESTA_MODELO_REVERSION_GRILLA_MULTIESCALA_20261015.md` | 2026-10-15 | PROPUESTA — NO APROBADA, NO EJECUTADA. Nada de este documento autoriza medir ret |
 | PAUTAS | 1 | `PAUTAS_PARA_GEMINI_CONTINUACION_EXP_REV_GRID_20261015.md` | 2026-10-15 | VIGENTE (instrucciones de trabajo; Claude tiene pocos créditos y delega la conti |
 | MANIFIESTO | 35 | `MANIFIESTO_PASADA3_CONFIRMATORIA_CORREDOR_20261015.md` | 2026-10-15 | BORRADOR PARA AUDITORÍA Y OK DE NICO. NO EJECUTAR. Ninguna medición sobre retorn |
-| ESTADO | 3 | `ESTADO_IDEA_ENTRENAMIENTO_IA_20261015.md` | 2026-10-15 | VIGENTE (se actualiza al cierre de cada hito) |
 | EMACORRIDORTRENDVOL | 2 | `EMACORRIDORTRENDVOL_VARIANTE_20261015.md` | 2026-10-15 | VIGENTE (indicador compilado y verificado con csc; no probado en gráfico) |
 | ADENDA | 1 | `ADENDA_D_DESARROLLO_FILTROS_CORREDOR_20261015.md` | 2026-10-15 | BORRADOR PARA OK DE NICO. NO EJECUTAR. Es una búsqueda sobre retornos: aplica el |
 | REFERENCIA | 1 | `REFERENCIA_COSTOS_PROPS_BROKERS_20261014.md` | 2026-10-14 | referencia, no medición. Sin P&L, sin retornos. Insumo para el ledger de costos  |
 | R3 | 3 | `R3_DIRECCION_15_60M_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL (partición de descubrimiento; la replicación no se abrió) |
 | R2 | 2 | `R2_RECORRIDO_VS_FRICCION_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL (descriptivo, target-free; release v4 aprobada, purpose=provisional_ |
-| PLAN | 13 | `PLAN_HACIA_EDGE_NETO_20261014.md` | 2026-10-14 | PROPUESTA |
 | INVENTARIO | 1 | `INVENTARIO_LINEA_MAIN_20261014.md` | 2026-10-14 | VIGENTE (unificación ejecutada el 2026-10-14; ver docs/DECISIONES_20261014.md) |
 | GC | 1 | `GC_PRESSURE_PROGRESS_V2_MANIFIESTO_20261014.md` | 2026-10-14 | fase RTH (08:30–15:00 CT) / OTHER, y dirección del flujo previo (±1). Celdas fas |
 | AVZP2 | 10 | `AVZP2_RACIMO_REPLICA_ES_NQ_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL. Todo lo de esta acta se calculó sobre la release liquid_tick_v1 v3, |
@@ -97,9 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | EMAALIGN | 2 | `EMAALIGN_RESULTADOS_20261007.md` | 2026-10-07 | - |
 | VTD | 8 | `VTD_VOL1_RESULTADOS_20261006.md` | 2026-10-06 | - |
 | REGIMEN | 2 | `REGIMEN_ETAPA0_RESULTADOS_20261006.md` | 2026-10-06 | - |
-| PENDIENTE | 1 | `PENDIENTE_AVCL_SIM_NQ5T_20261006.md` | 2026-10-06 | OBSERVACIÓN VISUAL, no evidencia. Registrada para no perderla; requiere prueba f |
-| IDEA | 11 | `IDEA_LUXIMB_TENDENCIA_DESANDADA_20261006.md` | 2026-10-06 | PENDIENTE, no ejecutada. Pertenece a la familia LUX-IMB (H-COND-1_LUX-IMB_PROTOC |
-| HFTV4 | 2 | `HFTV4_RETORNO_RESULTADOS_20261006.md` | 2026-10-06 | - |
 
 ## Superados (9)
 

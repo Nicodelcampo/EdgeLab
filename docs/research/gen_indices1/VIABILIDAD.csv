@@ -1,0 +1,85 @@
+id,mecanismo,inst,n_desc,por_anio,n_rep_esp,n_hold_esp,friccion_R,friccion_R_micro,mov_friccion,sd_R,mde_R,alfa,prop_intradia,riesgo_usd_micro,G1,G2,G3,G4,G5,G6,viable,control,elegida,motivo
+VCN_NQ_u0p7,compresion_precio_noche,NQ,151,14.6,43.6,63.0,0.029,0.0371,6.96,0.325,0.0988,0.010937333410740489,True,106.6,True,True,True,True,True,True,True,False,False,tope de mecanismo
+VCN_NQ_u0p8,compresion_precio_noche,NQ,421,40.6,121.5,175.6,0.0286,0.0367,7.44,0.365,0.0664,0.010937333410740489,True,107.9,True,True,True,True,True,True,True,False,True,
+NOCHE_SIEMPRE_NQ,control_noche,NQ,2547,245.6,735.0,1062.5,0.0303,0.0387,9.54,0.43,0.0318,0.010937333410740489,True,102.1,True,True,True,True,True,True,False,True,False,control de exposición (no se nomina)
+NDR_NQ_u0p3,noche_vs_dia_reversion,NQ,872,84.1,251.6,363.8,0.0264,0.0338,19.01,0.648,0.0819,0.010937333410740489,True,116.9,True,True,True,True,True,True,True,False,True,
+NDR_NQ_u0p6,noche_vs_dia_reversion,NQ,212,20.4,61.2,88.4,0.0241,0.0309,22.81,0.704,0.1804,0.010937333410740489,True,128.0,True,True,True,False,True,True,False,False,False,falla G4
+NDC_NQ_u0p3,noche_vs_dia_continuacion,NQ,872,84.1,251.6,363.8,0.0264,0.0338,19.01,0.648,0.0819,0.010937333410740489,True,116.9,True,True,True,True,True,False,False,False,False,falla G6
+NDC_NQ_u0p6,noche_vs_dia_continuacion,NQ,212,20.4,61.2,88.4,0.0241,0.0309,22.81,0.704,0.1804,0.010937333410740489,True,128.0,True,True,True,False,True,False,False,False,False,"falla G4,G6"
+MIT_NQ_u0p2,momentum_intradia_tarde,NQ,1248,120.4,360.1,520.6,0.0318,0.0407,8.33,0.391,0.0413,0.010937333410740489,True,97.2,True,True,True,True,True,False,False,False,False,falla G6
+MIT_NQ_u0p4,momentum_intradia_tarde,NQ,483,46.6,139.4,201.5,0.0357,0.0457,7.76,0.409,0.0694,0.010937333410740489,True,86.6,True,True,True,True,True,False,False,False,False,falla G6
+AFQ_NQ,almuerzo_falso_quiebre,NQ,1512,145.8,436.3,630.7,0.0271,0.0347,10.43,0.43,0.0413,0.010937333410740489,True,113.9,True,True,True,True,True,True,True,False,True,
+QTA_NQ,quiebre_tarde,NQ,1430,137.9,412.6,596.5,0.0285,0.0365,7.93,0.371,0.0366,0.010937333410740489,True,108.3,True,True,True,True,True,False,False,False,False,falla G6
+D0830_NQ_ladorev,dato_0830_indices,NQ,161,15.5,46.5,67.2,0.0272,0.0348,4.69,0.224,0.0659,0.010937333410740489,True,113.7,True,True,True,True,True,True,True,False,True,
+D0830_NQ_ladocont,dato_0830_indices,NQ,161,15.5,46.5,67.2,0.0272,0.0348,4.69,0.224,0.0659,0.010937333410740489,True,113.7,True,True,True,True,True,True,True,False,True,
+LNY_NQ_ladocont,londres_a_nueva_york,NQ,381,36.7,109.9,158.9,0.0316,0.0404,13.59,0.525,0.1003,0.010937333410740489,True,97.9,True,True,True,False,True,True,False,False,False,falla G4
+LNY_NQ_ladorev,londres_a_nueva_york,NQ,381,36.7,109.9,158.9,0.0316,0.0404,13.59,0.525,0.1003,0.010937333410740489,True,97.9,True,True,True,False,True,True,False,False,False,falla G4
+HRV_NQ,hora_grande_reversion,NQ,137,13.2,39.5,57.1,0.0324,0.0415,9.22,0.46,0.1466,0.010937333410740489,True,95.3,True,True,True,False,True,True,False,False,False,falla G4
+VIS_NQ,vispera_feriado,NQ,87,8.4,25.1,36.3,0.0232,0.0297,13.91,0.477,0.1909,0.010937333410740489,True,133.4,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+CRR_NQ,cierre_regular_reversion,NQ,322,31.1,92.9,134.3,0.0295,0.0377,7.44,0.333,0.0693,0.010937333410740489,True,104.9,True,True,True,True,True,True,True,False,True,
+AEU_NQ_ladorev,asia_a_europa,NQ,323,31.2,93.2,134.7,0.0215,0.0275,7.93,0.338,0.0701,0.010937333410740489,True,143.8,True,True,True,True,True,True,True,False,False,tope de mecanismo
+AEU_NQ_ladocont,asia_a_europa,NQ,323,31.2,93.2,134.7,0.0215,0.0275,7.93,0.338,0.0701,0.010937333410740489,True,143.8,True,True,True,True,True,True,True,False,False,tope de mecanismo
+VIE_NQ,viernes_reversion_manana,NQ,76,7.3,21.9,31.7,0.0243,0.0311,15.77,0.512,0.2193,0.010937333410740489,True,127.3,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+VCN_ES_u0p7,compresion_precio_noche,ES,221,21.3,63.7,92.2,0.0428,0.0557,5.35,0.329,0.0827,0.010937333410740489,True,103.7,True,True,True,True,True,True,True,False,True,
+VCN_ES_u0p8,compresion_precio_noche,ES,489,47.1,141.1,203.9,0.0436,0.0567,5.63,0.377,0.0637,0.010937333410740489,True,101.9,True,True,True,True,True,True,True,False,True,
+NOCHE_SIEMPRE_ES,control_noche,ES,2548,245.6,735.0,1062.5,0.0452,0.0588,7.04,0.455,0.0336,0.010937333410740489,True,98.2,True,True,True,True,True,True,False,True,False,control de exposición (no se nomina)
+NDR_ES_u0p3,noche_vs_dia_reversion,ES,970,93.5,279.8,404.5,0.0455,0.0592,11.27,0.624,0.0748,0.010937333410740489,True,97.5,True,True,True,True,True,True,True,False,True,
+NDR_ES_u0p6,noche_vs_dia_reversion,ES,264,25.5,76.1,110.1,0.0421,0.0548,12.53,0.651,0.1494,0.010937333410740489,True,105.3,True,True,True,False,True,True,False,False,False,falla G4
+NDC_ES_u0p3,noche_vs_dia_continuacion,ES,970,93.5,279.8,404.5,0.0455,0.0592,11.27,0.624,0.0748,0.010937333410740489,True,97.5,True,True,True,True,True,False,False,False,False,falla G6
+NDC_ES_u0p6,noche_vs_dia_continuacion,ES,264,25.5,76.1,110.1,0.0421,0.0548,12.53,0.651,0.1494,0.010937333410740489,True,105.3,True,True,True,False,True,False,False,False,False,"falla G4,G6"
+MIT_ES_u0p2,momentum_intradia_tarde,ES,1054,101.6,304.0,439.5,0.0495,0.0644,5.63,0.422,0.0485,0.010937333410740489,True,89.7,True,True,True,True,True,False,False,False,False,falla G6
+MIT_ES_u0p4,momentum_intradia_tarde,ES,343,33.1,98.9,143.0,0.0525,0.0684,6.2,0.46,0.0927,0.010937333410740489,True,84.5,True,True,True,True,True,False,False,False,False,falla G6
+AFQ_ES,almuerzo_falso_quiebre,ES,1543,148.8,445.1,643.4,0.0422,0.0549,6.48,0.439,0.0417,0.010937333410740489,True,105.1,True,True,True,True,True,True,True,False,True,
+QTA_ES,quiebre_tarde,ES,1504,145.0,433.8,627.1,0.0429,0.0558,5.35,0.386,0.0372,0.010937333410740489,True,103.6,True,True,True,True,True,False,False,False,False,falla G6
+D0830_ES_ladorev,dato_0830_indices,ES,187,18.0,53.9,78.0,0.0472,0.0615,3.1,0.242,0.0661,0.010937333410740489,True,93.9,True,True,True,True,True,True,True,False,True,
+D0830_ES_ladocont,dato_0830_indices,ES,187,18.0,53.9,78.0,0.0472,0.0615,3.1,0.242,0.0661,0.010937333410740489,True,93.9,True,True,True,True,True,True,True,False,True,
+LNY_ES_ladocont,londres_a_nueva_york,ES,458,44.2,132.1,191.0,0.0472,0.0614,8.45,0.493,0.0859,0.010937333410740489,True,94.0,True,True,True,True,True,True,True,False,True,
+LNY_ES_ladorev,londres_a_nueva_york,ES,458,44.2,132.1,191.0,0.0472,0.0614,8.45,0.493,0.0859,0.010937333410740489,True,94.0,True,True,True,True,True,True,True,False,True,
+HRV_ES,hora_grande_reversion,ES,125,12.1,36.1,52.1,0.0432,0.0562,7.04,0.484,0.1615,0.010937333410740489,True,102.7,True,True,True,False,True,True,False,False,False,falla G4
+VIS_ES,vispera_feriado,ES,87,8.4,25.1,36.3,0.0344,0.0448,8.45,0.477,0.1907,0.010937333410740489,True,129.0,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+CRR_ES,cierre_regular_reversion,ES,289,27.9,83.4,120.5,0.0453,0.0589,4.51,0.354,0.0776,0.010937333410740489,True,98.0,True,True,True,True,True,True,True,False,True,
+AEU_ES_ladorev,asia_a_europa,ES,395,38.1,113.9,164.7,0.0424,0.0551,4.79,0.35,0.0657,0.010937333410740489,True,104.8,True,True,True,True,True,True,True,False,True,
+AEU_ES_ladocont,asia_a_europa,ES,395,38.1,113.9,164.7,0.0424,0.0551,4.79,0.35,0.0657,0.010937333410740489,True,104.8,True,True,True,True,True,True,True,False,True,
+VIE_ES,viernes_reversion_manana,ES,66,6.4,19.0,27.5,0.0352,0.0458,10.28,0.581,0.2666,0.010937333410740489,True,126.2,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+VCN_YM_u0p7,compresion_precio_noche,YM,187,18.0,53.4,78.0,0.0326,0.0483,6.93,0.328,0.0898,0.010937333410740489,True,77.5,True,True,True,True,True,True,True,False,False,tope de mecanismo
+VCN_YM_u0p8,compresion_precio_noche,YM,438,42.2,125.2,182.6,0.0287,0.0425,8.41,0.381,0.0681,0.010937333410740489,True,88.1,True,True,True,True,True,True,True,False,True,
+NOCHE_SIEMPRE_YM,control_noche,YM,2549,245.7,728.4,1062.9,0.0293,0.0434,10.29,0.453,0.0335,0.010937333410740489,True,86.3,True,True,True,True,True,True,False,True,False,control de exposición (no se nomina)
+NDR_YM_u0p3,noche_vs_dia_reversion,YM,959,92.5,274.1,399.9,0.03,0.0445,15.04,0.613,0.074,0.010937333410740489,True,84.1,True,True,True,True,True,True,True,False,True,
+NDR_YM_u0p6,noche_vs_dia_reversion,YM,271,26.1,77.4,113.0,0.0292,0.0433,17.81,0.651,0.1478,0.010937333410740489,True,86.5,True,True,True,False,True,True,False,False,False,falla G4
+NDC_YM_u0p3,noche_vs_dia_continuacion,YM,959,92.5,274.1,399.9,0.03,0.0445,15.04,0.613,0.074,0.010937333410740489,True,84.1,True,True,True,True,True,False,False,False,False,falla G6
+NDC_YM_u0p6,noche_vs_dia_continuacion,YM,271,26.1,77.4,113.0,0.0292,0.0433,17.81,0.651,0.1478,0.010937333410740489,True,86.5,True,True,True,False,True,False,False,False,False,"falla G4,G6"
+MIT_YM_u0p2,momentum_intradia_tarde,YM,1118,107.8,319.5,466.2,0.0306,0.0453,7.82,0.398,0.0445,0.010937333410740489,True,82.6,True,True,True,True,True,False,False,False,False,falla G6
+MIT_YM_u0p4,momentum_intradia_tarde,YM,387,37.3,110.6,161.4,0.0327,0.0485,8.31,0.425,0.0808,0.010937333410740489,True,77.2,True,True,True,True,True,False,False,False,False,falla G6
+AFQ_YM,almuerzo_falso_quiebre,YM,1529,147.4,436.9,637.6,0.0262,0.0389,9.7,0.426,0.0407,0.010937333410740489,True,96.3,True,True,True,True,True,True,True,False,True,
+QTA_YM,quiebre_tarde,YM,1407,135.6,402.1,586.7,0.0279,0.0414,7.92,0.385,0.0384,0.010937333410740489,True,90.5,True,True,True,True,True,False,False,False,False,falla G6
+D0830_YM_ladorev,dato_0830_indices,YM,172,16.6,49.2,71.7,0.0317,0.0471,4.26,0.239,0.0682,0.010937333410740489,True,79.6,True,True,True,True,True,True,True,False,False,tope de mecanismo
+D0830_YM_ladocont,dato_0830_indices,YM,172,16.6,49.2,71.7,0.0317,0.0471,4.26,0.239,0.0682,0.010937333410740489,True,79.6,True,True,True,True,True,True,True,False,False,tope de mecanismo
+LNY_YM_ladocont,londres_a_nueva_york,YM,478,46.1,136.6,199.3,0.0305,0.0452,11.68,0.494,0.0846,0.010937333410740489,True,82.9,True,True,True,True,True,True,True,False,True,
+LNY_YM_ladorev,londres_a_nueva_york,YM,478,46.1,136.6,199.3,0.0305,0.0452,11.68,0.494,0.0846,0.010937333410740489,True,82.9,True,True,True,True,True,True,True,False,True,
+HRV_YM,hora_grande_reversion,YM,117,11.3,33.4,48.8,0.032,0.0475,8.51,0.473,0.1635,0.010937333410740489,True,78.8,True,True,True,False,True,True,False,False,False,falla G4
+VIS_YM,vispera_feriado,YM,87,8.4,24.9,36.3,0.0215,0.0319,15.64,0.487,0.1953,0.010937333410740489,True,117.4,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+CRR_YM,cierre_regular_reversion,YM,269,25.9,76.9,112.2,0.0289,0.0429,5.74,0.322,0.0734,0.010937333410740489,True,87.4,True,True,True,True,True,True,True,False,True,
+AEU_YM_ladorev,asia_a_europa,YM,379,36.5,108.3,158.0,0.0285,0.0422,6.93,0.339,0.0651,0.010937333410740489,True,88.8,True,True,True,True,True,True,True,False,True,
+AEU_YM_ladocont,asia_a_europa,YM,379,36.5,108.3,158.0,0.0285,0.0422,6.93,0.339,0.0651,0.010937333410740489,True,88.8,True,True,True,True,True,True,True,False,True,
+VIE_YM,viernes_reversion_manana,YM,56,5.4,16.0,23.4,0.0266,0.0395,13.26,0.514,0.2566,0.010937333410740489,True,94.9,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+VCN_RTY_u0p7,compresion_precio_noche,RTY,51,10.7,15.0,20.9,0.0128,0.0159,15.55,0.3,0.1568,0.010937333410740489,True,172.8,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+VCN_RTY_u0p8,compresion_precio_noche,RTY,153,32.2,45.1,62.6,0.0148,0.0183,13.3,0.378,0.114,0.010937333410740489,True,150.3,True,True,True,False,True,True,False,False,False,falla G4
+NOCHE_SIEMPRE_RTY,control_noche,RTY,1149,241.9,338.8,470.4,0.0158,0.0196,15.78,0.423,0.0466,0.010937333410740489,True,140.4,True,True,True,True,True,True,False,True,False,control de exposición (no se nomina)
+NDR_RTY_u0p3,noche_vs_dia_reversion,RTY,391,82.3,115.3,160.1,0.0155,0.0192,27.95,0.615,0.1162,0.010937333410740489,True,143.5,True,True,True,False,True,True,False,False,False,falla G4
+NDR_RTY_u0p6,noche_vs_dia_reversion,RTY,92,19.4,27.1,37.7,0.0153,0.019,32.8,0.649,0.2526,0.010937333410740489,True,144.9,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+NDC_RTY_u0p3,noche_vs_dia_continuacion,RTY,391,82.3,115.3,160.1,0.0155,0.0192,27.95,0.615,0.1162,0.010937333410740489,True,143.5,True,True,True,False,True,False,False,False,False,"falla G4,G6"
+NDC_RTY_u0p6,noche_vs_dia_continuacion,RTY,92,19.4,27.1,37.7,0.0153,0.019,32.8,0.649,0.2526,0.010937333410740489,True,144.9,True,True,False,False,True,False,False,False,False,"falla G3,G4,G6"
+MIT_RTY_u0p2,momentum_intradia_tarde,RTY,598,125.9,176.4,244.8,0.0164,0.0204,10.82,0.372,0.0568,0.010937333410740489,True,134.9,True,True,True,True,True,False,False,False,False,falla G6
+MIT_RTY_u0p4,momentum_intradia_tarde,RTY,248,52.2,73.1,101.5,0.0172,0.0213,10.37,0.357,0.0846,0.010937333410740489,True,129.1,True,True,True,True,True,False,False,False,False,falla G6
+AFQ_RTY,almuerzo_falso_quiebre,RTY,710,149.5,209.4,290.6,0.0158,0.0196,14.2,0.423,0.0593,0.010937333410740489,True,140.4,True,True,True,True,True,True,True,False,True,
+QTA_RTY,quiebre_tarde,RTY,591,124.4,174.3,241.9,0.0155,0.0192,11.95,0.385,0.0591,0.010937333410740489,True,143.3,True,True,True,True,True,False,False,False,False,falla G6
+D0830_RTY_ladorev,dato_0830_indices,RTY,84,17.7,24.8,34.4,0.0151,0.0187,11.16,0.305,0.1243,0.010937333410740489,True,146.8,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+D0830_RTY_ladocont,dato_0830_indices,RTY,84,17.7,24.8,34.4,0.0151,0.0187,11.16,0.305,0.1243,0.010937333410740489,True,146.8,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+LNY_RTY_ladocont,londres_a_nueva_york,RTY,181,38.1,53.4,74.1,0.0157,0.0194,22.54,0.53,0.1471,0.010937333410740489,True,141.4,True,True,True,False,True,True,False,False,False,falla G4
+LNY_RTY_ladorev,londres_a_nueva_york,RTY,181,38.1,53.4,74.1,0.0157,0.0194,22.54,0.53,0.1471,0.010937333410740489,True,141.4,True,True,True,False,True,True,False,False,False,falla G4
+HRV_RTY,hora_grande_reversion,RTY,67,14.1,19.8,27.4,0.017,0.0211,19.16,0.526,0.2401,0.010937333410740489,True,130.4,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+VIS_RTY,vispera_feriado,RTY,39,8.2,11.5,16.0,0.0111,0.0138,25.02,0.451,0.2698,0.010937333410740489,True,199.3,True,True,False,False,True,True,False,False,False,"falla G3,G4"
+CRR_RTY,cierre_regular_reversion,RTY,140,29.5,41.3,57.3,0.0172,0.0213,11.5,0.314,0.099,0.010937333410740489,True,128.8,True,True,True,True,True,True,True,False,True,
+AEU_RTY_ladorev,asia_a_europa,RTY,139,29.3,41.0,56.9,0.0159,0.0197,10.14,0.334,0.1058,0.010937333410740489,True,139.5,True,True,True,False,True,True,False,False,False,falla G4
+AEU_RTY_ladocont,asia_a_europa,RTY,139,29.3,41.0,56.9,0.0159,0.0197,10.14,0.334,0.1058,0.010937333410740489,True,139.5,True,True,True,False,True,True,False,False,False,falla G4
+VIE_RTY,viernes_reversion_manana,RTY,42,8.8,12.4,17.2,0.0162,0.0201,18.71,0.541,0.312,0.010937333410740489,True,136.5,True,True,False,False,True,True,False,False,False,"falla G3,G4"

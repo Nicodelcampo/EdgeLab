@@ -4,15 +4,19 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-752 scripts.
+894 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
 | `tools/_manifiesto_comun.py` | Lógica compartida de los manifiestos de identidad. **Un solo lugar.** |
+| `tools/a20_cobertura_20261130.py` | A20_COBERTURA: correlación mensual de A20 con Carril 2 (DESC+REP) y cartera descriptiva con 20 % del riesgo en A20. |
 | `tools/a20_multiactivo.py` | A20-MULTIACTIVO (2026-11-19): A20 de FundedSync (fábrica + 8 vecinos a un paso) en índices donde nunca se midió (YM, RTY, EMD), con el |
 | `tools/a20_terminal.py` | A20 NQ en el holdout terminal (desde la sesión CME del 2026-10-01), apertura pedida por Nico el 2026-11-20. |
 | `tools/a5_campana.py` | Campaña con la partición HOLDOUT-A5 sobre M1 real de futuros (NT8) para un módulo con el contrato de `edgelab/research/tablas.py`. |
+| `tools/a5_desde_tabla.py` | Paso «correr» de `a5_campana` cuando la tabla se calculó en Kaggle (`tools/tablas.py lanzar <modulo> M1NT8:<INST>:D0:D1`). |
 | `tools/actualizar_y_arrancar_debian_v2.py` | Bootstrap de un solo paso para que el Agente del Debian se actualice a la troncal y arranque en Modo Multi-Agente Espiral v2. |
+| `tools/adaptar_presente.py` | ADAPTAR-PRESENTE 1 (2026-11-26): T y F de FundedSync con el tope en puntos escalado por el precio (escala_precio_ref = mediana del |
+| `tools/adaptar_presente_v2.py` | ADAPTAR-PRESENTE 2 (2026-11-26): Auditoria estructural de limites fijos en puntos/USD en V, C, N y O |
 | `tools/agentes.py` | Tabla de agentes del Debian (config/autopilot/AGENTES.json): imprime o regenera docs/autopilot/AGENTES.md. |
 | `tools/aggressor_validate.py` | Valida la columna `aggressor` de research-v2 contra el agresor por cotización del L2 (target-free). |
 | `tools/agotamiento.py` | AGOT-EXT: agotamiento en extremo (divergencia de RSI y de delta). Manifiesto aprobado por Nico el 25/09 |
@@ -52,10 +56,14 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/audit_kaggle_raw_ticks.py` | Structural canonical_tick_v1 QA only, never sanitation/liquidity approval. |
 | `tools/audit_live_execution.py` | Audit live/demo NT8 execution quality CSVs emitted by EdgeLabFundedSyncPortfolio & EdgeLabExecutionProbe. |
 | `tools/audit_mnq_l2_v2_first_session.py` | (sin docstring) |
+| `tools/audit_regla_cartera.py` | Auditoria forense completa de REGLA-CARTERA / ESTABILIDAD-CARTERA / FS-NFCO-A5 / EdgeLabCartera (Claude 709ef588). |
 | `tools/auditar_canasta.py` | Experimento 4 (canasta_7_20261030/auditoria_vela_a_vela/PREREGISTRO.md): auditoría vela a vela de las 7 reglas de la canasta |
 | `tools/auditar_corridas_nube_20261029.py` | Herramienta ejecutable de auditoría de las corridas cosechadas y preparadas desde la sesión en la nube (Olas 1-10). |
 | `tools/auditar_procedencia.py` | Barre un directorio temporal y busca evidencia que sostenga afirmaciones vivas. |
+| `tools/auditoria_claude_20261127.py` | Auditoria forense de los 33 commits de Claude (8d7706d4 -> 80164f3d, PR #203). |
+| `tools/auditoria_espiral_20261128.py` | Auditoría Claude 2026-11-28 de la Espiral (Antigravity): re-mide CARRIL2_VOL_LOCAL sólo con meses DESC+REP de A5. |
 | `tools/auditoria_exclusiones_fs.py` | AUDITORIA-EXCLUSIONES (pre-registro docs/research/auditoria_exclusiones_fs_20261119/PREREGISTRO.md): T y R de FundedSync en NQ con las |
+| `tools/auditoria_y_metasimu_v2_unificado_20261128.py` | Suite unificada de auditoria a Claude + M5 --completo (V1) + META_SIMULADOR_EDGELAB_V2 (56 series, 100 despl., fechado). |
 | `tools/autopilot_activar_escalera.py` | Activa la regla de decisión `escalera_v1` en el autopilot del Debian, en dos pasos (decisión de Nico, 2026-10-22: «hacé lo que |
 | `tools/autopilot_doctor.py` | Chequeo previo al arranque del autopilot en el Debian (solo lectura). Sale con 0 si todo lo imprescindible está bien. |
 | `tools/autopilot_generate.py` | Genera candidatas (borradores) a partir de la evidencia propia, la literatura y los resultados vivos; las ordena por valor esperado de información. |
@@ -110,6 +118,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/bigtrap2_inventory.py` | Inventario TARGET-FREE de BigTrap2 sobre los folds de desarrollo (time:1). |
 | `tools/blind_espejo_eventos.py` | Eventos de espejo para la calibración A CIEGAS «¿hay picos acumulados antes de A?» (idea de Nico, 30/09). |
 | `tools/blind_espejo_outcomes.py` | Exploración pedida por Nico (30/09): ¿los espejos que juzgó «con picos» antes de A tienen ventaja sobre los «sin picos»? |
+| `tools/bonos_masella_grabar.py` | Graba cada día la planilla pública «Arbitraje Ratios» de Martín Masella (Google Sheets), que guarda SÓLO la rueda en curso. |
+| `tools/bonos_ratios.py` | BONOS-RATIOS (pre-registro docs/research/bonos_ratios_20261127/PREREGISTRO.md): ¿el ratio ley NY / ley local de bonos argentinos con |
+| `tools/bonos_rotacion.py` | BONOS-ROTACION (pre-registro docs/research/bonos_rotacion_20261127/PREREGISTRO.md): la versión swing de la técnica de Gus Lucioni |
 | `tools/brain_register_20260928.py` | Registro en el Cerebro (hipocampo) de lo medido y aprendido el 27–28/09/2026. Idempotente por episodio: si un |
 | `tools/bruto_neto_pistas.py` | ¿Señal bruta o fricción? Bruto contra neto de las pistas en la réplica (protocolo: docs/research/bruto_neto_pistas_20261108/). |
 | `tools/bt2_absorption_audit_rolls.py` | (sin docstring) |
@@ -156,6 +167,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/build_tbz_e2_layer.py` | Capa TBZ-E2 para el visor unificado: TODA la lógica medida, sobre el gráfico continuo de 25 ticks. |
 | `tools/build_viewer.py` | build_viewer.py — exporta un STORE a un bundle para el visor v2 (F6.5). |
 | `tools/build_zone_def_batch.py` | Tanda ✓/✗ para validar definiciones de zona de IPC (target-free, a ciegas). Diseño: DISENO_IPC_ABANICO_DE_MECANISMOS_20260927.md §5. |
+| `tools/builder_v2_validacion_20261203.py` | BUILDER_V2_VALIDACION (EF3): los 14 mecanismos del Builder SQX V2 en EURUSD H1, 2012-01 → 2026-09, meses DESC de A5. |
+| `tools/c2vz_globex_20261130.py` | C2VZ_GLOBEX (EF3, sólo meses REP de A5): la señal C2_VZ llevada dentro de la sesión CME, de la apertura de Globex a la apertura regular. |
+| `tools/c2vz_intradia_20261130.py` | C2VZ_INTRADIA (EF2, sólo meses DESC de A5): ¿la ventaja de C2_VZ se cobra en la sesión regular o de noche? y versión intradía. |
+| `tools/calibrar_confianza_v3.py` | CLI del Calibrador Histórico de Canastas por Nivel de Confianza (V3). |
 | `tools/calibrate_hftzones_universal_profiles.py` | Perfiles escalados de HFTZones (motor NQ congelado) para todos los activos. **Target-free**: solo ticks. |
 | `tools/camp001_dryrun.py` | Dry run de CAMP-001 — SIN acceso a retornos ni P&L. |
 | `tools/camp001_integrity.py` | CAMP-001 A3 — INTEGRIDAD ANTES DE ABRIR. |
@@ -165,6 +180,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/campaign_ticks_multi.py` | Campaña multi-instrumento sobre ticks (5 familias x 4 variantes x 5 instrumentos = 100 pruebas). |
 | `tools/campaign_ticks_multi_rerun.py` | Re-corrida CORREGIDA de F3/F4 de la campaña multi-instrumento (bug de apertura RTH, 2026-09-23). |
 | `tools/canasta.py` | Canasta de estrategias de régimen (edgelab/funnel/canasta.py): estado, altas desde el embudo, operaciones forward y retiros. |
+| `tools/canasta_amplia.py` | CANASTA-AMPLIA (2026-11-27): la ventaja medida a nivel canasta, donde el N de operaciones y el N de estrategias se suman |
 | `tools/canasta_correlacion.py` | CANASTA-CORRELACION (2026-11-20): correlación diaria y mensual entre A20, T, R, Z-banda y RQ5 (fábricas, R neto) y la canasta |
 | `tools/canasta_estatica_ledger.py` | Libro de la canasta estática PREAPERTURA-ES, PREAPERTURA-NQ, DRC-YM-4. |
 | `tools/canasta_global.py` | CANASTA-GLOBAL en tandas paralelas (docs/research/canasta_global_20261108/PREREGISTRO.md). |
@@ -173,16 +189,24 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/canastas_vigentes.py` | Documento único y auditable de las canastas vigentes (pedido de Nico, 2026-11-17: «subí las canastas a donde se lean y puedan auditar»). |
 | `tools/candidata_referencia.py` | Referencia Python de una variante FundedSync tal como la corre `EdgeLabCandidataFS` en NT8 (para la paridad). |
 | `tools/carril2.py` | CARRIL2-LOTE1: IBS+VIX, Double Seven, Turnaround Tuesday y cambio de mes sobre el motor de barras calibrado |
+| `tools/carril2_canonica_h3_20261127.py` | CARRIL2-CANONICA-H3: Reconciliación descriptiva (#7 de PLAN_ESPIRAL_20261127.md) entre OPS_H3_PLACEBO y OPS_LOTE1/2. |
 | `tools/carril2_cierre.py` | CARRIL2-CIERRE (pre-registro docs/research/carril2_20261119/PREREGISTRO_CIERRE.md): las reglas del lote 1 entrando a las 15:56 (cierre RTH) |
 | `tools/carril2_crash.py` | CARRIL2-CRASH (pre-registro docs/research/carril2_20261119/PREREGISTRO_CRASH.md): IBS, Double Seven y pico de VIX con el filtro «no comprar con |
+| `tools/carril2_emd_20261127.py` | CARRIL2-EMD: Transferencia congelada de Carril 2 a E-mini S&P MidCap 400 (EMD, M1 NT8, 2006–2026-09). |
+| `tools/carril2_extension.py` | CARRIL2-EXTENSION (2026-11-26): las definiciones de Carril 2 (lotes 1 y 2) hasta 2026-09-30 con `tools/carril2.py::correr` sin |
+| `tools/carril2_multiclase_20261130.py` | CARRIL2_MULTICLASE: reglas congeladas de Carril 2 (IBS, D7, TT, TOM) en ETF de tasas, materias primas y FX, en exceso de caja. |
+| `tools/carril2_vol_local_20261127.py` | CARRIL2-VOL-LOCAL: Corrección K61 de volatilidad implícita local en C2_VBB, C2_VZ y C2_EVRP. |
+| `tools/cartera_cripto_binance.py` | NUEVO FRENTE CRIPTO (2026-11-26): Descarga historica limpia de Binance Futures USDT-M (2020-09 -> 2026-09, |
 | `tools/cartera_diaria.py` | Ciclo diario de la cartera viva (docs/CARTERA_VIVA.md). Lo corre el Debian después del cierre de CME (timer |
 | `tools/cartera_gestion_analisis.py` | Lectura de RESULTADOS_GESTION.json (kernel Kaggle edgelab-cartera-gestion-20261125) con el criterio pre-registrado |
 | `tools/cartera_lucid.py` | Cartera Lucid inverso-volatilidad (plan `docs/research/cartera_lucid_20261125/PLAN.md`). |
 | `tools/cartera_matriz_diaria.py` | Matriz diaria de P&L por estrategia y activo, 1 micro, costos canónicos de micros (pre-registro |
 | `tools/cartera_nov.py` | Cartera con el período nuevo (pre-registro docs/research/cartera_20261116/PREREGISTRO.md, 2026-11-16). |
 | `tools/cartera_nov_analisis.py` | Análisis de la cartera del período nuevo (pre-registro docs/research/cartera_20261116/PREREGISTRO.md). |
+| `tools/cartera_operativa_20261127.py` | PLAN_ESPIRAL #6: Cartera Operativa Calibrada en Vivo por Cuenta + Protocolo Congelado de Forward. |
 | `tools/cartera_tanda4.py` | Tanda 4 (pre-registro docs/research/cartera_20261116/PREREGISTRO_TANDA4.md). |
 | `tools/cartera_v2_forward.py` | Seguimiento forward de la cartera v2 con e-proceso (pre-registro docs/research/cartera_20261116/PREREGISTRO_FORWARD_V2.md). |
+| `tools/carteras_locales_correlacion.py` | CARTERAS-LOCALES-CORRELACION (2026-11-26): correlación y curvas de capital de las carteras de la sesión local (INTRADIA8, INTERDIA3, |
 | `tools/censo_es_nq.py` | CENSO DE INTEGRIDAD para `es_full_ticks` y `nq_ticks_clean`. |
 | `tools/censo_integridad.py` | CENSO DE INTEGRIDAD — todos los días de todos los parquets. |
 | `tools/censo_zonas_nq.py` | Censo target-free de zonas HFT sobre NQ, con barrido de umbrales gratis. |
@@ -199,12 +223,14 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/compare_session_parity.py` | Comparador de paridad por sesion CME, con veredictos separados por capa. |
 | `tools/compilar_nt8_cs.py` | T6 — gate REAL de compilación de un NinjaScript. Sin abrir NinjaTrader. |
 | `tools/compile_emacorridortrendvol.py` | (sin docstring) |
+| `tools/confianza_sin_forward.py` | CONFIANZA-SIN-FORWARD (pre-registro docs/research/confianza_sin_forward_20261127/PREREGISTRO.md): subir o bajar la confianza en |
 | `tools/confirmar_no_defiende.py` | Análisis CONGELADO de la confirmación «el cluster HFT grande no defiende» (docs/research/hft_clusters_u1_20261110/CONFIRMACION_NO_DEFIENDE.md). |
 | `tools/confluencia.py` | CONFLUENCIA (pre-registro docs/research/confluencia_20261119/PREREGISTRO.md): señales intradía con bruto real (SOM, Franklin, FM1, FM2, |
 | `tools/contexto_vivo.py` | Genera o verifica `docs/ESTADO_VIVO.md`, el snapshot compacto de contexto (<= 150 lineas). |
 | `tools/contraccion_empirica.py` | Paso 2 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: contracción empírica por selección (edgelab/research/contraccion.py) |
 | `tools/convert_l2_to_parquet.py` | Batch conversion script for CME Level 2 depth CSV files to compressed Parquets. |
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
+| `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
 | `tools/correr_gates.py` | Corre los gates de paridad de todos los oráculos y clasifica los FAIL. |
 | `tools/corridor_anchors.py` | Anclas del sector de volumen de EmaCorridorTrendVol (espejo en Python de ComputeAnchors del indicador de NT8). |
 | `tools/corridor_hft_census/build_census_script.py` | Arma el kernel de Kaggle del censo corredor x HFT: Pasada 2 + DET_NT8 + dev addon (sin main_dev) + port HFT Flat + census_addon. |
@@ -215,7 +241,18 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/corridor_pass2/edgelab_es_corridor_pass2_falsification_v4_sym.py` | EDGELAB — PASADA 2: BATERÍA COMPLETA ANTI-OVERFIT Y FALSACIÓN DE FALSOS EDGES |
 | `tools/corridor_pass2/ema_corridor_trend.py` | EmaCorridorTrend v4.0 — Detector de Zonas y Corredores Tendenciales Estables sobre EMA. |
 | `tools/cosecha_pozo.py` | Cosecha del pozo de pistas vivas (pre-registro docs/research/cosecha_pozo_20261117/PREREGISTRO.md, 2026-11-17). |
+| `tools/cripto_cm4_pre_2017_2020_20261128.py` | CRIPTO-CM4-PRE-2017-2020: Prueba Pre-Muestra de CM4_Flow_Efficiency_14d en Binance Spot (2017-08 -> 2020-12). |
+| `tools/cripto_funding_carry_20261127.py` | CRIPTO-FUNDING-CARRY-PIT: Carry de funding 8h, choques y crowding en 226 perpetuos PIT (2021-2026-09). |
+| `tools/cripto_microestructura_20261128.py` | CRIPTO-MICROESTRUCTURA-PIT: 4 Mecanismos Estructurales No-OHLC en 226 Perpetuos PIT (2021 -> 2026-09). |
+| `tools/cripto_ofi_20261127.py` | CRIPTO-OFI-PIT: Flujo de Ordenes Taker Buy/Sell (No-OHLC) en 226 Perpetuos PIT (2021-2026-09). |
+| `tools/cripto_ofi_pre_2017_2020_20261128.py` | CRIPTO-OFI-PRE-2017-2020: Confirmacion Pre-Muestra de Flujo Taker (OFI1 y OFI_Canasta) en Binance Spot (2017-08 -> 2020-12). |
+| `tools/cripto_pit.py` | CRIPTO-PIT (2026-11-27): universo punto en el tiempo de perpetuos USDT-M de Binance y réplica de las 3 reglas cripto de la |
+| `tools/cripto_pit_v2.py` | CRIPTO-PIT v2 (2026-11-27): Universo PIT limpio + correccion del bug de neutralizacion + 5 mecanismos de baja rotacion. |
+| `tools/cripto_pit_v3.py` | CRIPTO-PIT v3 (Pre-registrado): Microestructura Basis (premiumIndexKlines) + Beta-Neutralizacion + 5 Mecanismos Escalonados. |
+| `tools/cripto_v3_2019.py` | CRIPTO-V3-2019 (pre-registro docs/research/cripto_v3_2019_20261127/PREREGISTRO.md): la canasta CRIPTO-PIT v3, sin cambios, en el |
+| `tools/cripto_xsmom_spot_2017_2019.py` | CRIPTO-XSMOM-SPOT-PRE: CR3_XSMOM_21d_Stag5d y CR3_XSMOM_BetaNeut_Stag5d en Binance Spot (2017-08 → 2019-08). |
 | `tools/cubos_regimen.py` | Cubos de operaciones para buscar regímenes offline (`edgelab/research/regimen_offline.py`). |
+| `tools/curvas_confirma_forward.py` | Curvas de las canastas que confirman en HOLDOUT A5 o van a forward (lee series ya publicadas; no abre nada). Uso: PYTHONPATH=. python tools/curvas_confirma_forward.py |
 | `tools/daily_data_health.py` | Chequeo diario de datos (R0: captura continua). Detecta que la captura se haya cortado y que el respaldo de L2 este al dia. |
 | `tools/data_catalog_build.py` | Construye el catálogo legible (docs/data_catalog) desde el inventario crudo. |
 | `tools/data_curate.py` | Selección de datos APROBADOS para análisis: aplica reglas fijas, por sesión, al catálogo y escribe docs/data_catalog/{curated.json,CURATED.md,REEXPORT.md}. |
@@ -245,6 +282,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/edge_brain_load_speed_pins_20261012.py` | Carga en el Edge Brain (append-only, idempotente) los aprendizajes de 2026-10-12: perfil a escala real, manifiesto de lanzamiento, estadísticos por construcción y fallos silenciosos en Kaggle. Lecciones solo PROPOSED/LOW |
 | `tools/edgelab_catalog.py` | Read-only repository navigation. No market data, network or module imports. |
 | `tools/edgereplica_usatech.py` | EdgeReplica (60 reglas) sobre USATECH CFD Dukascopy M1 bid/ask. Pre-registro: docs/research/edgereplica_usatech/PREREG.md. |
+| `tools/edges_probables.py` | Edges probables: nivel OPERATIVO (PROBABLE / POSIBLE / PISTA) y tamaño por probabilidad posterior, calculado del libro de evidencia. |
 | `tools/ema_calibrate_screens.py` | Calibra el detector de zonas EMA-estables contra las capturas del usuario (1 píxel ≈ 1 barra de 25 ticks; escala ajustada con la propia EMA dibujada). |
 | `tools/ema_digitize.py` | Digitaliza capturas de NinjaTrader (velas rojo/verde, EMA naranja, línea azul del usuario) a series por columna de píxeles. |
 | `tools/ema_feedback_lines.py` | Mide las líneas azules de las capturas del usuario (22-31): extensión, pendiente, desplazamiento en ATR, toques, distancia media y máxima al precio. Sirve para calibrar qué líneas el usuario considera buenas o malas. |
@@ -257,7 +295,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/emasep_stage2.py` | EMA-SEP análisis (manifiesto docs/research/EMASEP_CONTRA_MANIFIESTO_20261007.md + enmienda de agotamiento). |
 | `tools/embudo_correr.py` | Corre el embudo automático sobre una o más campañas hasta que terminan o quedan esperando datos del holdout (mismo código que |
 | `tools/embudo_simulacion_potencia.py` | Simulación con verdad conocida: ¿cuántos edges reales confirma cada diseño de decisión y cuántos falsos deja pasar? |
+| `tools/embudo_sistema.py` | Tablero ejecutable del Sistema de 4 Compuertas (EdgeLab 2026-12-03). |
 | `tools/emisor_senales_nt8.py` | Emisor de Señales y Validador de Paridad para NinjaTrader 8 (`EdgeLabSpiralBasketExecutor.cs`, 2026-10-29). |
+| `tools/eod_momentum_m1.py` | EOD_MOM_M1 (2026-12-05): momentum de la última media hora (Gao, Han, Li y Zhou 2018) re-medido sobre M1 largo de NT8 con el motor |
 | `tools/equity_pistas.py` | Curvas de equity IS + OOS de las celdas congeladas (pistas/candidatas) de campañas del embudo (2026-11-01, pedido de Nico: «de las |
 | `tools/equivalence_check.py` | Mide qué tan buen sustituto es una serie de ticks de otra fuente (p. ej. spot XAU/USD de Dukascopy) para la EMA 200/500/2000 de barras de 25 ticks de MGC. |
 | `tools/equivalence_m1_gc.py` | Equivalencia de M1 spot (Dukascopy) con GC para horas fijas. Umbrales en docs/research/equivalence_20261004/PREREGISTRO_EQUIVALENCIA_M1.md. |
@@ -283,6 +323,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/espejo_semejanza_diag.py` | Diagnóstico target-free de la semejanza v1 vs v2 de ESPEJO-IND (2026-09-27). Sin desenlaces ni P&L. |
 | `tools/espejo_semejanza_nico.py` | Semejanza «a lo Nico» entre la ida A→B y la vuelta, validada contra sus órdenes por tandas de a tres (target-free). |
 | `tools/espejo_vollimp.py` | ESPEJO-VOLLIMP-100T — descubrimiento (OK de Nico 28/09). Manifiesto: docs/research/MANIFIESTO_ESPEJO_VOLUMEN_LIMPIEZA_100T_20260928.md |
+| `tools/espiral_fase2_sintesis_20261127.py` | ESPIRAL-FASE2-SINTESIS: Síntesis descriptiva Multi-Frente Fase 1 + Fase 2 (estrictamente DESC+REP; HOLDOUT A5 sellado). |
+| `tools/espiral_sintesis_20261127.py` | Espiral Fase 1 — Síntesis de correlación, N_eff y potencia K27 en DESC+REP (HOLDOUT A5 100% sellado). |
+| `tools/estabilidad_cartera.py` | ESTABILIDAD-CARTERA (2026-11-26): caída del final de las carteras INTRADIA8/INTERDIA3, mitigaciones declaradas (inverso de |
 | `tools/estado.py` | estado.py — UN comando que dice dónde estás parado. Correlo al abrir sesión. |
 | `tools/estado_produccion.py` | Estado de producción: cuentas prop/demo, bot de cada una, reglas y auditorías de ejecución. |
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
@@ -294,12 +337,16 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/existente.py` | Antes de construir, buscar lo que ya existe (pedido de Nico, 2026-10-24: «la mayoría de las herramientas ya se encuentran |
 | `tools/exp7_estabilizadores.py` | EXP-7 (pre-registro `docs/research/caida_2026_20261125/PREREGISTRO_EXP7_ESTABILIZADORES.md`, contado: 12 pruebas). |
 | `tools/exp8_mitigacion.py` | EXP-8 (pre-registro `docs/research/caida_2026_20261125/PREREGISTRO_EXP8_MITIGACION.md`, contado: 24 pruebas). |
+| `tools/expansion_cartera_multiactivo.py` | Paso 4: Expansion multi-activo y multi-estrategia (2026-11-26). |
 | `tools/explo_asimetria_excursion.py` | Exploración (descriptiva, sin decisión): asimetría de la excursión posterior a la creación de zonas. |
 | `tools/explo_edgereplica_mgc_20261006.py` | Exploración (decisión de Nico 2026-10-06, sin custodia de holdout): EdgeReplica en MNQ 12-26 y celda MGC 04:15 |
 | `tools/export_head_snapshot.py` | Exporta un snapshot de CÓDIGO del commit HEAD como un .tar.gz chico, para que un auditor externo lo descargue de una vez y corra los tests. |
 | `tools/exportar_vix_nt8.py` | Exporta series diarias causales de volatilidad CBOE (VIX, VXN, VIX9D) para `EdgeLabCandidataCarril2` en NT8. |
 | `tools/externas_a5.py` | EXTERNAS-28, fase 0 (EF2, sin retornos): fricción en R de cada una de las 114 variantes (pre-registro |
+| `tools/externas_escala_a5.py` | EXTERNAS-ESCALA, fase 0 (EF2, sin retornos): fricción en R por variante, con la MISMA regla de EXTERNAS-28 (mediana fricción canónica / |
+| `tools/externas_escala_correr.py` | EXTERNAS-ESCALA, corrida DESC/REP: `a5_campana.correr` con el lector rápido de M1 (verificado igual al estándar por |
 | `tools/externas_estructurales_a5.py` | Conductor vectorizado para EXTERNAS-ESTRUCTURALES-A5 y auditoría rápida de |
+| `tools/fabrica_sqx.py` | FABRICA_SQX (2026-11-30): muchas estrategias simples generadas con grillas fijas (SQX o EdgeLab), elegidas con una regla simple sólo sobre |
 | `tools/factores.py` | Registro de factores con ventaja (edgelab/research/factores.py). |
 | `tools/falsification_battery.py` | tools/falsification_battery.py |
 | `tools/familias.py` | Índice de FAMILIAS de investigación: un renglón por familia con su linaje, pruebas contadas, campañas, último desenlace del embudo |
@@ -307,8 +354,13 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/filtros_contexto.py` | FILTROS-CONTEXTO (2026-11-20): ¿algún indicador de contexto diario (VIX, VVIX, GEX, DIX, SKEW, estructura VIX9D/VIX, COT) separa |
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
 | `tools/fixture_p0.py` | fixture_p0.py — Fase A del puente NT8 → EdgeLab: selección de fixture + gate P0. |
+| `tools/flujos_inst_20y_20261128.py` | FLUJOS-INST-20Y: Rebalanceo Pension 60/40, Ciclo OpEx/VIX-Expiry, Oro Overnight vs BH y eVRP CBOE Neutral (2006 -> 2026-09). |
+| `tools/forward_mensual.py` | Forward automático: foto mensual congelada de lo que se opera y estado de frescura de cada serie de forward. |
 | `tools/franklin_seguimiento.py` | FRANKLIN en datos no vistos: apertura del holdout y forward (docs/research/reels_20261116/ACTA_HOLDOUT_FRANKLIN.md, cartera PREREGISTRO_TANDA5). |
+| `tools/frentes_ortogonales_20261127.py` | FRENTES-ORTOGONALES-20261127 (Pre-registrado): |
 | `tools/friccion_rq.py` | FRICCION-RQ: curva bruto–stop y palancas de fricción de RQ2, RQ5 y RQ6 en DESC (pre-registro docs/research/friccion_rq_20261119/PREREGISTRO.md). |
+| `tools/fs_nfco_a5.py` | FS-NFCO-A5 (2026-11-26): N, F, C y O de FundedSync (traducción corregida) en R por bloque A5: DESC (BH q 0,10) → REP. |
+| `tools/ftmo_swap_20261130.py` | Swaps de CFD en FTMO Swing 100K con Carril 2: arrastre de Sharpe por financiación nocturna y su efecto en la cuenta. |
 | `tools/fundedsync_bar_phase_shift.py` | Bar-open phase shift sensitivity analysis on real CME NQ and CFD USATECHIDXUSD ticks. |
 | `tools/fundedsync_cadena.py` | FUNDEDSYNCSTACK por la cadena (pre-registro docs/research/fundedsyncstack_20261115/PREREGISTRO_CADENA.md). |
 | `tools/fundedsync_frecuencia_y_roadmap.py` | Audit of Overnight O (2020..2026-11 + CFD Swaps), Anti-Overfit Structural Frequency Expansion, |
@@ -321,6 +373,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/fundedsync_prop_opt.py` | Iteracion 4 FUNDEDSYNC: busqueda exhaustiva de factores de edge y optimizacion prop firm (LucidFlex). |
 | `tools/fundedsync_satelites_prop.py` | Quantified Monte Carlo & Portfolio proposals to monetize excluded profitable strategies. |
 | `tools/fundedsync_tanda2.py` | FundedSync tanda 2 (pre-registro docs/research/fundedsyncstack_20261115/PREREGISTRO_TANDA2.md). |
+| `tools/futuros_no_equity_v2.py` | FUTUROS-NO-EQUITY v2 (2026-11-27): 22 futuros continuos reales de 5 clases balanceadas (Energia, Metales, |
+| `tools/fx_macro_fix_20261127.py` | FX-MACRO-FIX-20Y: Reloj de Sesión FX (K58), Oro Asia/Londres vs NY, Rebalanceo Treasury Fin de Mes y XS-Momentum No-Equity (2006–2026-09). |
+| `tools/gaussian_h4_sin_forward.py` | GAUSSIAN-H4 sin forward (pre-registro: docs/research/gaussian_h4_sin_forward_20261201/PREREGISTRO.md). |
 | `tools/gc_current_logic_l2_census.py` | GC May31 current-logic event census; target-free, never mirror.run/outcomes. |
 | `tools/gc_exact4_prepare.py` | Local metadata capture / exact4 target-free census. Never computes outcomes. |
 | `tools/gc_exact4_review.py` | Audit private exact4 census; bind layers to the original chart bundle. |
@@ -332,6 +387,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/gc_pressure_atlas_v2.py` | GC: presión, avance y trayectorias — V2 sobre la release canónica (manifiesto docs/research/GC_PRESSURE_PROGRESS_V2_MANIFIESTO_20261014.md). |
 | `tools/gc_pressure_panel.py` | C2 and prospective mirror50 pressure panel. No future labels or fitted model. |
 | `tools/gen_avcl_sim.py` | Genera nt8/aVolClusterPOISim.cs a partir de aVolClusterPOI.cs (que NO se modifica: tiene paridad validada). |
+| `tools/generador_viable.py` | Generador de estrategias con punto de partida válido (edgelab/research/generador_viable.py). |
+| `tools/generar_graficos_audit_20261127.py` | Genera los 3 graficos dark-mode post-auditoria (Iteraciones 1 y 2) del Marco Sin Forward. |
+| `tools/generar_graficos_cartera.py` | Paso 7: Genera las 4 figuras comparativas dark-mode de la auditoria, expansion, cripto y optimizacion OOS + Multi-Prop. |
+| `tools/generar_graficos_frentes_20261127.py` | Genera 2 graficos dark-mode para CRIPTO-PIT v3 + Frentes Ortogonales y Super-Canasta v2. |
+| `tools/generar_graficos_v3_20261127.py` | Genera 2 graficos dark-mode para MACRO_RISK_PREMIA, CRIPTO_OFI_PIT y SUPERCARTERA v3. |
 | `tools/generate_cme_policy_pdf.py` | Generates an official, rigorous 1-page PDF compliance memorandum regarding CME Market Data & Kaggle policies. |
 | `tools/generate_density_field_golden_vectors.py` | Genera los vectores dorados que atan `density_field.js` a `density_field.py`. |
 | `tools/generate_hypothesis_backlog.py` | (sin docstring) |
@@ -355,6 +415,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/hft_reversion_explore.py` | HFT-REV-EXP: ¿una zona HFTZonesNQPureV4 anticipa la reversión cuando el precio vuelve a ella? (exploratorio) |
 | `tools/hftv4_retorno_stage1.py` | HFTV4-RETORNO etapa 1 (manifiesto docs/research/HFTV4_RETORNO_MANIFIESTO_20261006.md): zonas HFTZonesNQPureV4 + flecha + pseudo-zonas. |
 | `tools/hftv4_retorno_stage2.py` | HFTV4-RETORNO análisis (manifiesto docs/research/HFTV4_RETORNO_MANIFIESTO_20261006.md). |
+| `tools/holdout_a5_nocme_20261127.py` | HOLDOUT-A5-NOCME (EF4, 2026-11-27): Apertura unica conjunta de 4 frentes No-CME (< 2026-10-01) con K27 levantado por Nico. |
 | `tools/holdout_canasta.py` | Holdout de la CANASTA de pistas de una familia que terminó PISTAS_VIVAS (decisión de Nico, 2026-10-26, auditoría del filtro: |
 | `tools/holdout_canasta_global.py` | Holdout exploratorio de CANASTA-GLOBAL (pre-registro docs/research/canasta_global_20261108/PREREGISTRO_HOLDOUT.md). |
 | `tools/holdout_en_r.py` | Holdout en R (pedido de Nico 2026-11-02): re-corre las 16 reglas congeladas sobre el mismo sellado (10-01 -> 10-30) con el riesgo |
@@ -367,6 +428,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ib_vwap_pmh_pml_nq_raw_audit_20260929.py` | Independent trade execution check directly against raw Parquet ticks. |
 | `tools/ideas.py` | Banco de ideas multi-fuente (edgelab/research/ideas.py). |
 | `tools/ingest_cycle001_lessons.py` | Build the CYCLE-001 genesis ledger for the durable Experimental Hippocampus. |
+| `tools/intradia_min_cartera.py` | Camino intradía (minuto a minuto) del P&L de cada estrategia de la cartera NT8, por sesión, en USD con 1 micro |
 | `tools/ipc.py` | IPC: ¿las acumulaciones de picos consecutivos son imanes? Etapa A (información), ES y NQ, exploración. |
 | `tools/ipc_macro.py` | IPC macro: la misma lógica sobre ES en velas de 500 ticks. Etapa A. |
 | `tools/ipc_mnq_hybrid.py` | MNQ IPC hybrid v0.1: geometry only, append-only causal events. |
@@ -376,6 +438,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ipc_nivel_run.py` | IPC-NIVEL-MES — descubrimiento (OK de Nico 28/09). Manifiesto: docs/research/MANIFIESTO_IPC_NIVEL_MES_20260928.md |
 | `tools/ipc_robust.py` | IPC-ROB: prueba de robustez del positivo de la etapa A 25t. Manifiesto: docs/research/MANIFIESTO_IPC_ROBUSTEZ_20260928.md. |
 | `tools/ivc_largo.py` | IVC-L: información de horizonte largo con historia de años sobre proxies ETF (manifiesto |
+| `tools/k66_remedicion_etf_20261130.py` | K66: remedición en exceso de caja de las familias en ETF (Macro RP = RP4, MVC1), sin cambiar reglas. |
 | `tools/kaggle_areas/areas_main.py` | (sin docstring) |
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
@@ -444,6 +507,23 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_hippocampus_ingest.py` | Verified aggregate evidence -> existing durable Hipocampo. Never a trial/edge. |
 | `tools/kaggle_kernel.py` | Lanza y consulta kernels PRIVADOS de Kaggle (con GPU opcional) por la API de www.kaggle.com, usando la credencial que el entorno inyecta |
 | `tools/kaggle_launch.py` | Lanza un kernel de Kaggle SOLO si todos los datos que necesita existen hoy en Kaggle. Antes de gastar tiempo de kernel: |
+| `tools/kaggle_mini_builder/__init__.py` | Mini-Builder vectorizado para Kaggle (Fase 1 GPU matricial + Fase 2 CPU Numba + bloques modulares). |
+| `tools/kaggle_mini_builder/bloques_base.py` | Base modular para bloques del Mini-Builder Kaggle (registros tipo SQX + utilidades causales). |
+| `tools/kaggle_mini_builder/bloques_contexto.py` | Implementación modular de los 11 bloques de CONTEXTO de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/bloques_gatillo.py` | Implementación modular de los 12 bloques de GATILLO de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/bloques_salida.py` | Implementación modular de los 6 bloques de SALIDA de `catalogo_bloques.json`. |
+| `tools/kaggle_mini_builder/compositor.py` | Compositor modular del Mini-Builder Kaggle: activa/desactiva bloques estilo SQX y corre Fase 1. |
+| `tools/kaggle_mini_builder/contratos.py` | Contratos y validadores del catálogo de bloques del Mini-Builder Kaggle. |
+| `tools/kaggle_mini_builder/empacar_kaggle.py` | Empaqueta el Mini-Builder en un script autocontenido de 1 archivo listo para `tools/kaggle_launch.py --gpu`. |
+| `tools/kaggle_mini_builder/fase1_gpu_matricial.py` | Fase 1 (GPU matricial con fallback NumPy): barrido masivo REAL + N nulos + ortogonalidad. |
+| `tools/kaggle_mini_builder/fase2_cpu_numba.py` | Fase 2 (CPU Numba con fallback Python): simulación secuencial estricta para sobrevivientes de Fase 1. |
+| `tools/kaggle_mini_builder/loader_datos.py` | Cargador de datos DESC-only + generador de nulos por sesión para el Mini-Builder Kaggle. |
+| `tools/kaggle_mini_builder/mini_builder_kaggle_bundle.py` | Bundle autocontenido del Mini-Builder Kaggle (Fase 1 GPU + 5 Nulos -> Fase 2 CPU Numba). |
+| `tools/kaggle_mini_builder/motor_intradia.py` | Mini-Builder INTRADÍA con bloques de mecanismos con señal conocida (MOTOR_MINI_BUILDER_INTRADIA, 2026-12-05). |
+| `tools/kaggle_mini_builder/orquestar_builder.py` | Orquestador CLI del Mini-Builder Kaggle (validación de catálogo y dimensionamiento). |
+| `tools/kaggle_mini_builder/run_kaggle_mini_builder.py` | Runner extremo-a-extremo del Mini-Builder Kaggle (Fase 1 diaria + 20 Nulos por bloque -> Fase 2 CPU Numba). |
+| `tools/kaggle_mini_builder/run_motor_mini_builder.py` | Validador del Mini-Builder como MOTOR (pre-registrable): Real vs >=39 corridas nulas por bloques de días. |
+| `tools/kaggle_orquestador.py` | Orquestador automático zero-token para las 3 cuentas de Kaggle (EdgeLab 2026-12-03). |
 | `tools/kaggle_publish_release.py` | Publica la release como dataset PRIVADO de Kaggle y verifica lo publicado. |
 | `tools/kaggle_space_index.py` | Genera KAGGLE_SPACE_INDEX.md/json: el mapa del espacio de Kaggle (datasets por estado y kernels por familia). |
 | `tools/kaggle_space_label.py` | Señaliza el espacio de datasets de Kaggle según config/kaggle_space_map_*.json. |
@@ -501,8 +581,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/luximb_parity/vi_coincidentes_reaccion_rep.py` | Prueba pre-registrada (`docs/research/luximb_parity_20261020/PREREGISTRO_VI_COINCIDENTES_REACCION_20261022.md`): ¿los VI del |
 | `tools/m1_intradia.py` | ORB y pre-rango 08:12 sobre M1 de Dukascopy en Kaggle (edgelab/research/m1_intradia.py). |
 | `tools/m1_largo.py` | M1 real de futuros (NT8, 2006 → frontera) sobre las estrategias externas y prueba de régimen análogo |
+| `tools/m1_relval_eventos_20261127.py` | M1-RELVAL-EVENTOS-20Y: Dispersión Cross-Índice, Overnight vs RTH, Pre-FOMC y Varianza Realizada M1 (2006-2026-09). |
 | `tools/m1_speed_check.py` | Compara `edgelab_data.load_m1` (rápida) con `_load_m1_slow` (original): tiempo y igualdad exacta. Uso: EDGELAB_DATA_ROOTS=/data/fakeroot python tools/m1_speed_check.py GC 2026-04-01 2026-06-30 |
+| `tools/macro_cta_vrp_20261127.py` | MACRO-CTA-VRP-20Y: Tendencia Multi-Horizonte No-Equity, Term Structure VIX/VIX3M, Tasas Reales y Vol-Managed (2006-2026-09). |
 | `tools/macro_literatura.py` | Ideas de la literatura en Kaggle (edgelab/research/macro_literatura.py). |
+| `tools/macro_risk_premia_20261127.py` | MACRO-RISK-PREMIA: 5 Primas de Riesgo y Momentum Multi-Clase sobre ETFs Ajustados (2006-2026-09). |
 | `tools/make_agent_readme.py` | Escribe README_AGENTES.md de la release con tablas calculadas a partir de las partes por activo. |
 | `tools/make_discovery_family_specs.py` | Genera las especificaciones por familia (config/discovery/families/*.json) y los grupos de activos. Cada familia = una hipótesis económica. |
 | `tools/make_release_report.py` | Genera docs/infra/LIQUID_RELEASE_20261014.md y ISSUE_RESOLUTION_LOG_20261014.json desde los metadatos de la release. |
@@ -510,6 +593,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/manifiesto_oraculos.py` | Manifiesto de identidad de `oracles/` — hashes versionados, contenido afuera. |
 | `tools/mapa_info_costo_analisis.py` | IVC: mapa de información contra costo (manifiesto docs/research/MANIFIESTO_MAPA_INFO_COSTO_20260926.md §5-6). |
 | `tools/mapa_info_costo_kaggle.py` | IVC: grilla de 5 minutos con estados causales y retornos futuros del medio, por sesión (manifiesto |
+| `tools/marco_sin_forward.py` | Paso 3 (Post-Auditoria): Marco Estadistico Sin Forward Corregido + Kernel Kaggle CSCV/DSR/Bayes 20k. |
 | `tools/mcp_cliente.py` | Cliente MCP (HTTP «streamable», JSON-RPC) para StrategyQuant X y MetaTrader 5 desde EdgeLab (2026-11-14). |
 | `tools/mcpt_mgc_ema.py` | Full-pipeline intraday permutation test for the MGC EMA headline. |
 | `tools/medir_spread_main.py` | Kernel de Kaggle: spread MEDIDO de un futuro del release con el criterio del atlas v4 (para instrumentos sin spread en costos). |
@@ -520,12 +604,22 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mejora_turtles_oro.py` | Turtles 55/20 en oro con cierre del viernes: réplica en 2004–2010 (no mirado) y mejora con el método de |
 | `tools/mejoras_cartera.py` | Mejoras de la cartera (pre-registro docs/research/cartera_20261116/PREREGISTRO_MEJORAS.md). |
 | `tools/metaanalisis_embudo.py` | Meta-análisis entre instrumentos de UNA regla congelada a partir de los estados del embudo (2026-10-26). |
+| `tools/metasimu_futuros_20261205.py` | METASIMU_FUTUROS: el motor del MetaSimu (V2_ref y V3-T) sobre 14 futuros CME ajustados por roll, sin ETF (pre-registro |
+| `tools/metasimu_m1_construir_universo.py` | Módulo 1 (`META_SIMULADOR_EDGELAB`): construye y cachea el universo 20y multi-activo/D1+H1 y sella HOLDOUT A5 en NaN. |
+| `tools/metasimu_m2_n_y_protocolos.py` | Módulo 2 (`META_SIMULADOR_EDGELAB`): Máquina del Tiempo (7 orígenes 2012..2024), competencia de protocolos y 4 ejes de N. |
+| `tools/metasimu_m3_predictores_y_decaimiento.py` | Módulo 3 (`META_SIMULADOR_EDGELAB`): Predictores causales, curvas de decaimiento (Half-Life), regeneración y régimen. |
+| `tools/metasimu_m4_benchmark_actual.py` | Módulo 4 (`META_SIMULADOR_EDGELAB`): Benchmark de confianza del EdgeLab actual + síntesis ejecutiva M1-M4. |
+| `tools/metasimu_m5_beta_timing.py` | METASIMU_BETA_TIMING (M5, auditoría Claude 2026-11-28): ¿lo que elige el meta-simulador acierta el momento o sólo está expuesto? |
+| `tools/metasimu_v2_holdout.py` | Apertura única del HOLDOUT A5 de `META_SIMULADOR_EDGELAB_V2`: el motor configurado (generador fechado simétrico + P1 Top-10 por t, |
+| `tools/metasimu_v2_m1_universo.py` | Módulo V2-M1 (`META_SIMULADOR_EDGELAB_V2`): construye o enriquece universo 56 series 20y + timing 100 despl. + estado macro + guarda A5. |
 | `tools/mgc_direction_diagnostic.py` | MGC EMA headline: long/short split, random-direction nulls, concentration, D0/D1/D2. Pre-registered in |
 | `tools/mgc_direction_maxnull.py` | Enmienda 1 del pre-registro: nulo de máximo sobre 21 celdas normales con dirección sorteada por sesión. |
 | `tools/mgc_family_t1.py` | PREREGISTRO_FAMILIA_20261004 T1: media de las 21 celdas normales bajo dirección sorteada por sesión. |
 | `tools/mgc_family_t2.py` | PREREGISTRO_FAMILIA_20261004 T2: información direccional por horizonte, sin SL/TP, nulo por sesión. |
 | `tools/migrate_canonical_ticks.py` | (sin docstring) |
 | `tools/migrate_edgelab_to_kaggle.py` | (sin docstring) |
+| `tools/mini_builder_paridad_placebo_20261205.py` | MINI_BUILDER_BLOQUES_NATIVOS (EF2, sólo DESC): ¿los gatillos diarios nativos del catálogo v2 le ganan a su placebo? |
+| `tools/mini_builder_tom_ventana_20261205.py` | MINI_BUILDER_TOM_VENTANA (EF2, sólo DESC): ¿el fin de mes corregido del catálogo v3 le gana a su placebo? |
 | `tools/mirror_l2_attempts.py` | Frozen causal A/B attempts, not a retrospective completed-mirror detector. |
 | `tools/mirror_landmark.py` | Freeze a causal A/B candidate; expose progress landmarks without outcomes. |
 | `tools/missing_exports_report.py` | Lista de exports NT8 que faltan para completar o mejorar la release (por activo, contrato y rango de fechas). |
@@ -533,6 +627,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mnq_escalonadas_grid.py` | MNQ-ESCALONADAS-ESCALAS — docs/research/MANIFIESTO_MNQ_ESCALONADAS_ESCALAS_20260930.md (+ enmienda 1). |
 | `tools/mnq_l2_prepare.py` | One-command LOCAL export. Target-free only; no return/fill/SL/TP engine. |
 | `tools/mnq_l2_prepare_v2.py` | V2 DIAGNOSTIC CANDIDATE: observed publication boundary + peak-time snapshots. |
+| `tools/motor_mini_builder_mejoras_20261205.py` | MOTOR_MINI_BUILDER_MEJORAS (EF2, sólo DESC): variantes del motor Mini-Builder en índices, desarrollo DESC-A → evaluación DESC-B. |
+| `tools/motor_prop_fase0.py` | MOTOR_PROP, fase 0 (E0, sin retornos): ¿las entradas que ya existen sirven en una cuenta prop intradía con un stop operable? |
+| `tools/motor_v3_20261130.py` | MOTOR_V3 (EF2, sólo DESC+REP): exceso de caja nativo, topes por activo y arquetipo y tres criterios de selección. |
+| `tools/motor_v4_primas_20261205.py` | MOTOR_V4_PRIMAS (EF2, sólo DESC+REP): ¿darle al motor V3-T primas fechadas nuevas mejora el proceso contra su placebo? |
 | `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
 | `tools/nominacion_forzada.py` | Nominación forzada al holdout (relanzamiento_causal_20261102/PREREGISTRO_NOMINACION_FORZADA.md, decisión de Nico): por familia del |
 | `tools/noticias_calendario.py` | Construye `config/noticias/calendario_usd_tier1.csv` desde las transcripciones de `config/noticias/crudo/`. |
@@ -541,13 +639,17 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/nq_cruce25_clima.py` | NQ-CRUCE25-CLIMA — pre-registro docs/research/MANIFIESTO_NQ_CRUCE25_POR_CLIMA_L2_20260929.md (v2, tras Entrada 067). |
 | `tools/nq_l2_explore.py` | Exploración L2 de NQ (manifiesto docs/research/MANIFIESTO_NQ_L2_EXPLORACION_20260924.md, OK de Nico 2026-09-24). |
 | `tools/nq_l2_synergy.py` | Absorción como amplificador de contexto, NQ L2 (manifiesto docs/research/MANIFIESTO_NQ_L2_SINERGIA_ABSORCION_20260924.md, |
+| `tools/nq_largos_apertura_a5.py` | NQ_LARGOS_APERTURA (EF5, 2026-12-05): lectura única de los meses HOLDOUT de A5 desde 2020-01 hasta 2026-09-30 de SOM_L + FRANKLIN_L |
 | `tools/nt8_cartera_paridad.py` | Paridad de EdgeLabCartera fuera de NT8 (2026-11-25). |
+| `tools/nt8_compilar.py` | Compila estrategias NT8 del repo FUERA de NinjaTrader (mono mcs + stub de la API en tools/nt8_stub/NT8Stub.cs). |
 | `tools/nt8_limpiar_csproj.py` | Saca del proyecto de NinjaTrader los artefactos de build que compila como fuente. |
 | `tools/nt8_reexport_merge.py` | Fusiona la re-exportación NT8 del 2026-10-04/05 (AddOn EdgeLab Tick History) con el parquet canónico previo de |
 | `tools/nt8_sellado_diario.py` | Ticks diarios de NT8 -> dataset sellado de Kaggle (2026-11-01, Nico: «para los ticks tengo NT8»; «el SV1 tiene que usar Kaggle»). |
+| `tools/nyo_ruptura_20261203.py` | NYO_RUPTURA (EF2, sólo meses DESC de A5): la ruptura comprada en la apertura de Nueva York, como UNA hipótesis, en ES y YM. |
 | `tools/op1_niveles.py` | Análisis CONGELADO de OP-1 (docs/research/hft_clusters_u1_20261110/PREREGISTRO_OP1.md): R neto de la orden límite en el nivel limpio, |
 | `tools/op2_clusters.py` | Análisis CONGELADO de OP-2 (docs/research/hft_clusters_u1_20261110/PREREGISTRO_OP2.md): R neto de la continuación a mercado en el |
 | `tools/op2_holdout.py` | Análisis CONGELADO de la apertura exploratoria del holdout de HFT_RUPTURA |
+| `tools/optimizar_cartera_v2.py` | Paso 6: Optimizacion de Carteras OOS (Walk-Forward Expandido 2021-07 -> 2026-09) + Generacion Kernel Kaggle MC 20K. |
 | `tools/orb0100/gc_nocturno.py` | GC nocturno en abr-jun 2026 (preregistro PREREGISTRO_GC_NOCTURNO_20261021.md). Uso: gc_nocturno.py <out.json> <bundle>... |
 | `tools/orb0100/orb0100.py` | ORB0100: rango 01:00-01:15 NY, ruptura por cierre de vela de 5 min. Grilla del manifiesto |
 | `tools/orb0100/orb0100_replica.py` | Replicacion NQ abr-sep 2026 de la celda congelada (preregistro REPLICACION_NQ_ABR_SEP_PREREGISTRO_20261021.md). |
@@ -555,6 +657,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/orb0100/orb_franjas.py` | ORB0100 NQ + franjas OG/VI. Reglas: docs/research/orb0100_20261021/MANIFIESTO_ORB0100_FRANJAS_OGVI_20261021.md |
 | `tools/orb0100/orb_horarios.py` | ORB-HORARIOS: barrido de 44 ventanas x 2 reglas x 8 activos + embudo de confirmacion. |
 | `tools/orb_confirmacion_o1.py` | Confirmación de ORB-A5 O1 (ORB de 5 min) en una sola lectura: holdout A5 de NQ/ES/YM + MidCap (EMD) y Russell (RTY) completos. |
+| `tools/oro_a5.py` | ORO-A5, fase 0 (EF2, sin retornos con signo): por regla, mediana de fricción / riesgo (≤ 0,08 R, regla de EXTERNAS-28) y mediana del |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
@@ -564,6 +667,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/paridad_hftimpulse.py` | Paridad NT8 ↔ Python de HFTImpulseZones_P. |
 | `tools/paridad_hftzones_nq.py` | Paridad del motor de zonas HFT: NT8 (`.cs`) contra el espejo Python. |
 | `tools/paridad_hftzones_nq_v2.py` | Comparador y arnés de paridad HFTZones NQ V2. |
+| `tools/paridad_imagen_vendedor_20261130.py` | Paridad de las 14 curvas de FundedSync contra la imagen del vendedor (2026-11-30), con tramos limpios y sin ajustes por módulo. |
 | `tools/paridad_jforex_u1.py` | Paridad JForex ↔ Python de la señal U1-CRUZADO causal (2026-11-02). |
 | `tools/paridad_oraculo.py` | Driver de paridad kernel Python <-> oraculo NT8, para un indicador y un contrato. |
 | `tools/paridad_proveedor_lucid_nt8.py` | Paridad de proveedor Lucid (research-v2) ↔ NinjaTrader (solape jul-2025 → jun-2026), sesión por sesión. Target-free. |
@@ -577,7 +681,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/picos_robustos_visor.py` | Capa del visor «Picos robustos» (diseño de Nico 2026-11-19): pares de picos y grupos con puntaje, por variante. M1. |
 | `tools/pivotes_barrido.py` | PIVOTES-BARRIDO-MES — OK de Nico 28/09. Manifiesto: docs/research/MANIFIESTO_PIVOTES_BARRIDO_MES_20260928.md |
 | `tools/potencia_previa.py` | Potencia y frecuencia ANTES de invertir en una estrategia (mejora, holdout o forward): K27–K29 de |
+| `tools/pre_fomc_limpio_20261127.py` | PRE-FOMC-LIMPIO-20Y: Deriva Pre-FOMC con calendario 100% programado ex ante, salida 5 min antes del comunicado real, |
 | `tools/pred004_analyze.py` | pred004_analyze.py — el instrumento que mide PRED-004 COMO FUE ESCRITA. |
+| `tools/probe_new_ticks_deep.py` | Validacion profunda de muestras de ticks NUEVOS (fuera de los datasets Kaggle de Nico): |
+| `tools/probe_tick_sources.py` | Sonda de solo lectura para verificar fuentes gratuitas de datos de tick (Dukascopy, Binance Futures, Exness). |
+| `tools/proceso_generador.py` | Banco de pruebas de GENERADORES: mide un generador como proceso, no regla por regla (2026-12-05, pedido de Nico: «lo que más |
 | `tools/propfirm_ev_report.py` | Reporte de prop firms: para cada cuenta del catálogo, (1) el EV del participante sin ventaja (control de Hall), |
 | `tools/propfirm_match.py` | La cuenta que mejor le calza a una estrategia (camino inverso del universo): dado instrumento, σ de la operación (ticks) y z bruto por operación (esperanza bruta / σ), |
 | `tools/propfirm_refresh.py` | Refresca las reglas públicas de Lucid con el crawler existente (`edgelab.propfirm.crawl`) y avisa si cambió alguna página respecto de la línea base. |
@@ -611,6 +719,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/registrar_campanias_20261020.py` | Registro retroactivo en el contador GLOBAL de las campanias con desenlaces corridas entre 2026-10-20 y 2026-10-22 |
 | `tools/registrar_resultado_h2_65s.py` | Registra los resultados de la corrida de 65 sesiones de H2 + Escalon 5 en documentacion y git. |
 | `tools/registro_global.py` | Contador GLOBAL de pruebas del proyecto (revisión 2026-10-04): consolida los registros por familia en un único |
+| `tools/regla_cartera.py` | REGLA-CARTERA (2026-11-26): regla fija de construcción de cartera por suma de estrategias decorrelacionadas (elegible t ≥ 1,5 y ≥ 60 % |
 | `tools/release_io.py` | Lector mínimo y seguro de la release `liquid_tick_v1` para scripts de research del repo de investigación. |
 | `tools/remediciones.py` | Re-mediciones candidatas: cruza los cambios de medición (docs/research/CAMBIOS_DE_MEDICION.jsonl) con el índice de familias y con |
 | `tools/remedir_canasta_causal.py` | Re-medición CAUSAL de las 7 reglas de la canasta del holdout (2026-11-02, Nico: «asegurate de que todas las estrategias sean |
@@ -648,6 +757,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/review_avzvol_exposed_o5.py` | AVZVOL exposed-export descriptive review, not a market/certification runner. |
 | `tools/review_avzvol_indicator_screen.py` | Reproduce a descriptive screen of already-exposed export labels. |
 | `tools/review_avzvol_o5_robustness.py` | Descriptive robustness of exposed O5, not new endpoints or certified research. |
+| `tools/roll_nt8.py` | Cambio de contrato del M1 continuo de NT8 (`MergeNonBackAdjusted`): fechas detectadas y cuánto aporta el salto a operaciones ya medidas. |
 | `tools/rq5_regimen.py` | RQ5-REGIMEN: lectura pre-registrada (docs/research/rq5_regimen_20261119/PREREGISTRO.md) sobre OPS_DESC_REP.csv.gz de `a5_campana correr`. |
 | `tools/run_batch_gc_jun26.py` | Batch converter para todas las sesiones de GC JUN26 excepto la sellada 20260618.csv. |
 | `tools/run_campaign.py` | run_campaign.py — runner de campañas de fuerza bruta (F6.4). |
@@ -675,10 +785,34 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/som_seguimiento.py` | SessionOpenMomentum (celda sin_finde) en datos no vistos: holdout (ACTA_HOLDOUT_SOM.md) y forward bajo demanda. |
 | `tools/som_transfer.py` | SOM en la apertura propia de otros mercados (docs/research/som_transfer_20261117/PREREGISTRO.md): RTY 09:30, GC 08:20, 6E 03:00 NY. |
 | `tools/sqx_barras.py` | Exporta barras de StrategyQuant X (Dukascopy) a CSV para medir ideas de pocos parámetros en EdgeLab/Kaggle sin pasar por el Builder |
+| `tools/sqx_builder_piloto.py` | BUILDER-PILOTO (pre-registro: docs/research/builder_piloto_20261201/PREREGISTRO.md): el Builder de SQX sobre EURUSD H1 contra su nulo. |
+| `tools/sqx_builder_v2.py` | BUILDER-V2: unificación de piloto secuencial SQX + embudo <= 2011 + extracción XML. |
 | `tools/sqx_catalogo_medir.py` | Mide las candidatas del catálogo de SQX (docs/research/sqx_catalogo_20261117/PREREGISTRO_MEDICION.md) con `edgelab.research.sqx_catalogo`. |
 | `tools/sqx_cola.py` | Cola de corridas de SQX, un proyecto por vez (8 GB de RAM). Pre-registro: docs/research/sqx_lote2_20261116/PREREGISTRO.md. |
+| `tools/sqx_correr_familia.py` | Corre una familia de la fábrica en StrategyQuant X por MCP (http://localhost:8080/mcp) y exporta las operaciones de TODAS las celdas. |
 | `tools/sqx_corrida.py` | Corridas de StrategyQuant X gobernadas por EdgeLab (2026-11-14). Docs: docs/infra/SQX_MT5_EDGELAB_INFRA.md. |
+| `tools/sqx_extraer_mecanismos.py` | Extractor objetivo de mecanismos recurrentes desde XML/.sqx de SQX Builder (2026-12-01). |
+| `tools/sqx_futuros_nt8.py` | Importa a SQX el M1 REAL de futuros de NT8 (no ajustado, UTC) como símbolo `FUT_<INST>_EST7`, en el reloj de la fábrica (NY + 7 h). |
+| `tools/sqx_lote.py` | Corrida EN LOTE de la fábrica SQX: carga todos los .sqx de un instrumento en el databank del proyecto y corre el Retester UNA vez |
 | `tools/sqx_nulo.py` | Nulo de la búsqueda para corridas de SQX (2026-11-14): una serie SINTÉTICA con la misma volatilidad, estacionalidad intrasemanal |
+| `tools/sqx_paridad_futuros.py` | (sin docstring) |
+| `tools/sqx_placebo_local.py` | Placebo de la fábrica SQX armado desde el CSV M1 exportado por SQX (sin leer barras de a 1.000 por MCP) e importado como símbolo nuevo. |
+| `tools/sqx_placebo_semillas.py` | Placebo multisemilla de la fábrica SQX (ADENDA_V3, V4): por cada semilla e instrumento sintetiza el placebo (modo `barras`), lo importa y |
+| `tools/sqx_plantillas.py` | Plantillas de estrategias fijas para StrategyQuant X (fábrica SQX, pedido de Nico 2026-11-30). |
+| `tools/sqx_plantillas_orb_v2.py` | Fábrica SQX, tanda ORB-V2 (2026-12-01): 48 estrategias de 5 familias estructurales (K01–K05). |
+| `tools/sqx_plantillas_t4.py` | Fábrica SQX, tanda 4 (ADENDA_V4, 2026-12-01): 48 estrategias de 8 familias (H01–H05, F14, G15, F15). Reusa los bloques de |
+| `tools/sqx_plantillas_t5.py` | Fábrica SQX, tanda 5 (ADENDA_V5, 2026-12-01): propuesta de Antigravity (PROPUESTA_TANDA_5_ANTIGRAVITY.md) en lo ejecutable con los datos |
+| `tools/sqx_reiniciar.py` | Guarda de memoria de StrategyQuant X para corridas largas de la fábrica (2026-11-30). |
+| `tools/sqx_reloj_est7.py` | Clona un símbolo de SQX con hora UTC a la hora de los demás (EST+07: Nueva York + 7 h, sigue el horario de verano de NY). |
+| `tools/sqx_resumen_familias.py` | Resumen por celda de las familias de la fábrica SQX: real contra placebo, SÓLO meses DESC de A5 (nunca REP, HOLDOUT ni EMBARGO). |
+| `tools/sqx_robustez.py` | Plantilla de robustez estándar de SQX (docs/research/SQX_ROBUSTEZ_ESTANDAR.md). |
+| `tools/sqx_tanda.py` | Corre en lote las estrategias REALES de varias familias de la fábrica SQX, un lote por instrumento (proyecto FABRICA_SQX_<INST>). |
+| `tools/sqx_tanda_orb_v2.py` | Tanda ORB-V2 de la fábrica SQX (2026-12-01): genera y corre en lote las 48 estrategias de PLAN_ORB_V2.csv (y sus NULO_). |
+| `tools/sqx_tanda_t4.py` | Tanda 4 de la fábrica SQX (ADENDA_V4): corre en lote, por símbolo, las 48 estrategias de PLAN_T4.csv (o sus placebos NULO_). |
+| `tools/sqx_tanda_t5.py` | Tanda 5 (ADENDA_V5): el lanzador de la tanda 4 con PLAN_T5.csv y carpetas T5_*. |
+| `tools/sqx_verificar_f01.py` | Verificación independiente de F01 en SQX (fábrica SQX, piloto 2026-11-30): reproduce la regla en Python sobre el MISMO M1 de |
+| `tools/sqx_verificar_horas.py` | Verifica las horas de entrada y salida de las operaciones exportadas por SQX contra lo que declara la regla (hora de Nueva York). |
+| `tools/sqx_vivo.py` | Resultados EN VIVO de la fábrica SQX: se llama al terminar cada lote. Reingiere todas las operaciones y reescribe |
 | `tools/ssrn_brain_cli.py` | (sin docstring) |
 | `tools/ssrn_corpus_bootstrap.py` | Materialize the in-repo CerebroSSRN corpus (Edge Brain bibliographic hippocampus). |
 | `tools/store_audit.py` | store_audit.py — gate P3 sobre el store del bridge (F6.3). |
@@ -686,9 +820,12 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/streaming_escalonadas.py` | Causal completed-bar emission of the existing price-confirmed geometry. |
 | `tools/study_slot_effect.py` | Estudio paramétrico de efectos por franja horaria (CT) con nulo de signos y Holm. La configuración llega por STUDY_CFG (JSON) y debe figurar TEXTUALMENTE en el pre-registro |
 | `tools/summarize_mgc_tick_stability.py` | (sin docstring) |
+| `tools/supercartera_v2_20261127.py` | SUPERCARTERA v2: Integracion Multi-Frente Ortogonal + Kernel Kaggle CSCV/DSR/Bayes/Boot20k. |
+| `tools/supercartera_v3_20261127.py` | SUPERCARTERA v3: Pozo Limpio 63m Cero-Iteracion + CRIPTO-OFI + HRP Corregido + Kaggle CSCV. |
 | `tools/sweep_bigtrap2_tickframes.py` | Barrido de Tickframes para BigTrap2 (10t, 25t, 50t, 100t, 200t) sobre Oro (GC). |
 | `tools/sync_ctrader_mt5_bots.py` | Syncs, installs, and compiles the EdgeLabFundedSync NT8, cTrader (C#), and MT5 (MQL5) bot suites. |
 | `tools/sync_jforex_bin_sellado.py` | Merge JForex4 E:\dukascopy_HOLDOUT_SELLADO\<INST>\ticks\2026-11-16..*.bin into C:\EdgeLab\sellado. |
+| `tools/t_mecanismo_etf_apalancados_20261127.py` | T-MECANISMO-ETF-APALANCADOS (`PLAN_ESPIRAL_20261127 #2`): prueba si la ventaja de T (apertura NT8) sigue el flujo de |
 | `tools/t_regimen.py` | T-REGIMEN: meseta de parámetros y PBO del T de FundedSync en NQ (pre-registro docs/research/t_regimen_20261118/PREREGISTRO.md). |
 | `tools/tabla_decision_pnk.py` | TABLA DE DECISIÓN P/N/K — para elegir la geometría ANTES de mirar zonas. |
 | `tools/tablas.py` | Tablas de eventos de punta a punta con UNA herramienta (edgelab/research/tablas.py; AUTOMATIZACION_PROCESOS_20261111). |
@@ -700,6 +837,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/tbzx_r3_brain.py` | TBZX-R3 en el cerebro: partición, lecciones de método y una observación por corrida (con auditoría de controles). |
 | `tools/tbzx_r3_macro.py` | TBZX-R3 iteración 4: escenarios macro contra la fricción (manifiesto §10, fijado antes de medir). |
 | `tools/tbzx_reingreso_kaggle.py` | TBZX-R3: se crea la zona -> se aleja D -> vuelve -> se introduce p -> retrocede r -> entrada; TP y SL en {3, 6, 10, 20}. |
+| `tools/tendencia_no_equity.py` | TENDENCIA-NO-EQUITY (2026-11-27): momentum de serie de tiempo mensual (Moskowitz, Ooi y Pedersen 2012) en 14 ETFs de tasas, metales, |
+| `tools/tesoros_fin_de_mes_20261130.py` | TESOROS_FIN_DE_MES: la regla FXF3 (tools/fx_macro_fix_20261127.py) congelada, en la pre-muestra no usada 2002-07-30 → 2004-12-31. |
 | `tools/test_corredores_vacio.py` | tools/test_corredores_vacio.py |
 | `tools/test_cortes_sesion_gc0226.py` | Prueba: el kernel Python, corta las sesiones igual que el .cs? |
 | `tools/test_js_match.py` | (sin docstring) |
@@ -711,6 +850,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/transferencia_multiactivo.py` | TRANSFERENCIA-MULTIACTIVO (pre-registro docs/research/transferencia_multiactivo_20261108/PREREGISTRO.md): reglas congeladas |
 | `tools/trayectorias_v5.py` | Trayectorias en R por operación (etapa TRAYECTORIAS) de las 8 reglas de la canasta v5, en DESC y réplica (nunca el holdout). |
 | `tools/trend_micro.py` | TREND-MICRO: rupturas con filtro de microestructura. Manifiesto con iteración 1: |
+| `tools/trz_extranjeros.py` | TRZ-EXTRANJEROS (pre-registro docs/research/trz_extranjeros_20261127/PREREGISTRO.md): T, R y Z de la cartera NT8, sin cambios, en |
 | `tools/turtles_oro_seguimiento.py` | TURTLES-ORO (base congelada) en datos no vistos: holdout (ACTA_HOLDOUT.md, una apertura) y forward bajo demanda. |
 | `tools/u1/u1_regimen_mensual_causal.py` | Experimento 1 (regimen_causal/PREREGISTRO_REGIMEN_MENSUAL_CAUSAL.md): U1-CRUZADO causal, media neta mensual (E1A/T3/S3, tope mult:3) |
 | `tools/u1/u1_regimen_rango.py` | U1-CRUZADO: régimen de rango como explicación del nulo 2023-25 (PREREGISTRO_REGIMEN_RANGO_U1.md). Sólo datos ya en el repo. |
@@ -723,6 +863,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/universe_design.py` | Cruza el mapa de volatilidad (UNIVERSE_SIGMA.json) con los umbrales de las cuentas (THRESHOLDS.json): para cada celda instrumento × franja × horizonte elige el tamaño |
 | `tools/universe_sigma.py` | Mapa descriptivo de volatilidad por instrumento × franja horaria (CT) × horizonte, para diseñar el universo de corridas (no prueba ninguna hipótesis; no mira retornos futuros condicionados a nada). |
 | `tools/uso_agente.py` | Uso del agente del Debian por día (arranque 2026-11-11, §4 y §5): LLM por rol y modelo, Kaggle por cuenta, tiempo muerto y producción. |
+| `tools/validar_proceso_pasado.py` | CLI del Validador Histórico de Procesos (`edgelab/metasimu/validador_proceso.py`). |
 | `tools/validate_hft_v2_certification.py` | Fail-closed preflight for an HFTZones V2 shared-input SQLite export. |
 | `tools/validate_hft_v2_export_readiness.py` | Static guardrails for the audited HFT V2 exporter source. |
 | `tools/validate_l2_session_boundaries.py` | Valida la continuidad entre sesiones L2 consecutivas de un mismo instrumento+contrato. |
@@ -747,6 +888,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/verify_parity_gc0226.py` | Harness forense de paridad BigTrap2Absorption <-> export NT8 sobre calendario irregular. |
 | `tools/verify_release.py` | Verifica una release ya escrita, de forma independiente del escritor. |
 | `tools/verify_tree.py` | tools/verify_tree.py@v1 |
+| `tools/vias_rentabilidad.py` | Vías de rentabilidad con confianza: unifica la evidencia de todas las candidatas en una sola escala y arma carteras por lugar de |
 | `tools/vida_ventaja_medir.py` | Paso 1 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: vida de una ventaja (edgelab/research/vida_ventaja.py) sobre la |
 | `tools/vio1_zones.py` | VIO-1 — zonas VIOLETA (lógica de aVolClusterPOI v0.5) aplicadas a las zonas de aVolZonePOI2 (paridad NT8 verificada, config 25T) en MGC 25 ticks. |
 | `tools/vrev.py` | VREV: reversión al VWAP desde un alejamiento X·ATR, con confirmaciones. E1 con economía incluida. |

@@ -5,10 +5,140 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (38)
+## PISTA_VIVA (64)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lectura única de REP en NQ, ES y YM (p_Fisher 0,029, v2 con la evaluación corregida; la v1 de 0,034 era artefacto de huecos entre meses)** (`F-MOTOR-MINI-BUILDER-INDICES-REP`, 2026-12-05, sesion)
+  - Efecto: R/op neto real en REP: ES +0,089 (p 0,025), NQ +0,066 (p 0,10), YM +0,008 (p 0,35); ninguna regla sola significativa
+  - Dónde: Futuros M1NT8 NQ, ES, YM (1h, 2008-2025 REP A5)
+  - Siguiente: Replicar el mismo protocolo MOTOR_MINI_BUILDER en activos no correlacionados (GC, 6E) con pre-registro antes de usar como fábrica multiactivo
+  - Evidencia: `docs/research/motor_mini_builder_20261204/RESULTADO.md`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_ES.json`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_NQ.json`, `docs/research/motor_mini_builder_20261204/v2/MOTOR_MINI_BUILDER_YM.json`
+- **SOM_L + FRANKLIN_L en NQ (CIERRE_RTH_s1, sin filtro), lectura única del HOLDOUT A5 2020-01..2026-09 con K27 levantado** (`F-NQ-LARGOS-APERTURA-A5`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: +0,072 R/op (n 320, IC90 por día [−0,018, +0,162], p 0,09). SOM_L = exposición (exceso +0,005). FRANKLIN_L conserva exceso +0,109 (t 1,43, n 101). 2023–2026 positivos; 2020 y 2022 negativos
+  - Dónde: docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md
+  - Siguiente: HOLDOUT A5 de NQ_LARGOS_APERTURA gastado. Franklin compra NQ al forward como pista de mecanismo; SOM_L no se sigue como mecanismo propio (es deriva de la apertura). Sin tamaño real
+  - Evidencia: `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`, `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.json`, `docs/research/nq_largos_apertura_a5_20261205/PREREGISTRO.md`
+- **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
+  - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
+  - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
+  - Siguiente: Validar el MOTOR: unidad = corrida del Builder. ≥ 19 corridas nulas y varias reales (otros símbolos/períodos), pipeline congelado, lectura en meses REP no mirados. Diversidad: correr el motor en otros símbolos y marcos, no más estrategias en EURUSD H1
+  - Evidencia: `docs/research/builder_v2_validacion_20261203/RESULTADO.md`, `docs/research/builder_v2_validacion_20261203/RESULTADO.json`
+- **Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), contra comprar a la misma hora sin ruptura** (`F-NYO-RUPTURA-INFORMA-NO-PAGA`, 2026-12-03, sesion)
+  - Efecto: DESC 2006–2026: contraste +0,104 R en ES (t 1,74) y +0,133 R en YM (t 2,25), pasan BH en activos no minados; NQ +0,169 (referencia). Neto por operación ≈ 0: ES −0,019, YM +0,055 (t 1,02); la fricción se come el bruto (+0,13–0,16)
+  - Dónde: ES, YM, NQ; barras H1; stop 1,5×ATR20, objetivo 3×ATR20, 24 barras
+  - Siguiente: No abrir la réplica sola (potencia ≈ 0,1). Usar la ruptura como filtro de una regla de apertura con más bruto, o canasta NQ+ES+YM, en una hipótesis nueva pre-registrada
+  - Evidencia: `docs/research/nyo_ruptura_20261203/RESULTADO.md`, `docs/research/nyo_ruptura_20261203/RESULTADO.json`
+- **EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) nomina en DESC; REP sin potencia** (`F-EXTERNAS-ESCALA-GAUSSIAN-H4`, 2026-12-01, sesion)
+  - Efecto: Fase 0: 67/198 pasan fricción; 47 calibran; DESC BH: 2 nominadas (V137 bruto +0,118 R p 0,0008, neto +0,032; 85 % años +; meseta V132–V139). REP SIN_POTENCIA_PREVIA (0,06–0,07)
+  - Dónde: NQ, ES, YM, GC (H4)
+  - Siguiente: Gaussian H4 en índices/oro sigue viva sin potencia: forward o más N (RTY/EMD reservados)
+  - Evidencia: `docs/research/externas_escala_a5_20261130/RESULTADO.md`
+- **El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes del mismo mecanismo: FXF3 (TLT/IEF), el TOM del motor V2 sobre SHY/IEI y el patrón diario de SHY** (`F-FIN-DE-MES-TESOROS-TRES-SENALES`, 2026-11-30, sesion)
+  - Efecto: FXF3 DR Sh 0,39 (t 1,55, elegida entre 4); el motor elige TOM_L en SHY e IEI con t 3,84 y 3,56 en desarrollo; SHY gana 2,76 pb en los dos últimos días hábiles del mes contra 0,53 pb el resto (t 3,9, Yahoo ajustado, sin verificar con otra fuente). FXF3 tenía nivel PISTA sin muestra limpia: severidad excesiva para un mecanismo documentado con tres señales coherentes.
+  - Dónde: Tesoros EE. UU. (SHY, IEI, IEF, TLT; futuros ZT/ZF/ZN)
+  - Siguiente: Pre-registrar las reglas congeladas sobre futuros de tasas y el HOLDOUT A5 de FXF3 con plan de potencia combinado; verificar SHY con retorno total independiente
+  - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `docs/research/fx_macro_fix_20261127/RESULTADO.md`, `docs/research/metasimu_v2_holdout_20261129/RESULTADO.md`
+- **La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la regla FXF3 (con pata vendida los primeros 3 días) la diluye a cero** (`F-TESOROS-FIN-DE-MES-PREMUESTRA`, 2026-11-30, sesion)
+  - Efecto: FXF3 congelada 29 m: Sharpe 0,02 (t 0,03; IC95 −1,24/1,28; MDE 1,60) NO_CONCLUYENTE. Descriptivo pre-declarado: últimos 2 días contra el resto, TLT +21,8/+1,7 pb (t 2,0), IEF +15,2/+1,5 (t 2,3), SHY +4,6/+0,5 (t 3,1). HOLDOUT A5 de FXF3 contaminado para el mecanismo (patrón de SHY medido sobre todos los meses el 29-nov).
+  - Dónde: Tesoros EE. UU. (TLT, IEF, SHY; ZN/ZF)
+  - Siguiente: Forward desde 2026-12 de la regla sólo compradora congelada (comprar al cierre del antepenúltimo día hábil, vender al cierre del último); no rediseñar con más ventanas
+  - Evidencia: `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md`, `docs/research/tesoros_fin_de_mes_20261130/RESULTADO.json`
+- **Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora en exceso de caja y diversifica; elegir por timing acierta el momento fuera de muestra pero pierde en exposición** (`F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE`, 2026-11-30, sesion)
+  - Efecto: DESC+REP, 16 orígenes, exceso de caja: V2 0,56 (t 1,93), V3-T 0,66 (t 2,30; 8,2 activos; activo principal 26 % del riesgo contra 45 %), V3-X 0,51, V3-M total 0,20 pero timing 1,29 (t 4,47). EF2; MDE 0,77.
+  - Dónde: Motor de 56 series
+  - Siguiente: Forward con la cartera V3-T; pre-registrar MOTOR_V4: operar la señal desmediada (posición menos exposición media causal) de las elegidas por timing
+  - Evidencia: `docs/research/motor_v3_20261130/RESULTADO.md`, `docs/research/motor_v3_20261130/RESULTADO.json`
+- **La señal C2_VZ llevada dentro de la sesión CME (compra 18:00 ET, salida 09:30 ET, stop 0,5 ATR20): forma compatible con el plano diario de las props** (`F-C2VZ-GLOBEX-SESION-CME`, 2026-11-30, sesion)
+  - Efecto: REP A5 2011–2026, 4 índices: neto +0,034 R (n 563, IC95 −0,065/+0,133, MDE 0,126) NO_CONCLUYENTE; bruto +0,084 (p 0,049); positiva en los 4 índices y cada año 2023–2026
+  - Dónde: NQ, ES, YM, RTY (micros) en cuentas prop con plano diario
+  - Siguiente: Forward en papel con la regla congelada; cualquier cambio de stop (para bajar la fricción en R) es regla nueva con pre-registro propio, probada en forward
+  - Evidencia: `docs/research/c2vz_intradia_20261130/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO_GLOBEX.json`
+- **Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección simple (Top-10 por t o corte cronológico) produce carteras con timing fuera de muestra contra un nulo de exposición igual** (`F-METASIMU-V2-MOTOR-TIMING`, 2026-11-29, sesion)
+  - Efecto: 56 series, 1.574 estrategias, 16 orígenes, 144 meses: timing P1 0,59 (t 2,03), P2 0,66 (t 2,29), pasan BH q 0,10 (5 de 9); alpha de beta estática 0,3 (t 1,1–1,3). P5 «completo» peor (0,34). K óptimo 5–15 (timing K=5 0,49; K=25 0,15). Neteo sin ahorro. Regenerar cada 12 m 0,32 (t 1,13); congelado −0,38. Las métricas IS predicen el total, no el timing. Nulos: total 0,07–0,19.
+  - Dónde: Motor de estrategias multi-activo (CME, FX, ETF, índices) D1/H1
+  - Siguiente: Pre-registrar la confirmación del motor fechado + P1/P2 + K=10 + regenerar cada 12 m en el HOLDOUT A5 de la familia (potencia antes) y en forward
+  - Evidencia: `docs/research/metasimu_v2_20261128/RESULTADO.md`, `docs/research/metasimu_v2_20261128/V2_RESULTADOS_UNIFICADOS.json`, `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`
+- **En spot 2018–2020, CM4 sobrevive a medir sólo la pata compradora y sólo el período con margen; OFI no** (`F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN`, 2026-11-29, sesion)
+  - Efecto: CM4: sólo compradora 1,79 (t 2,93), compra-venta post-margen 1,61 (t 1,91, 17 m). OFI1/canasta: sólo compradora 0,76–0,89 (t 1,25–1,45), post-margen negativa (t −0,42..−0,47, sin potencia).
+  - Dónde: Binance spot USDT 2018-05 → 2020-12
+  - Siguiente: CM4 queda como la candidata cripto más sólida para su holdout A5 (18 m) con plan de potencia; OFI pasa a NO_CONCLUYENTE en lo operable
+  - Evidencia: `docs/research/cripto_ofi_pre_2017_2020_20261128/AUDITORIA_LONG_ONLY_Y_MARGEN.json`, `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.md`
+- **El motor V2 configurado (fechado + P1 Top-10, regenerar cada 12 m) confirma en su HOLDOUT A5 medido en exceso de caja; su ventaja es el proceso de regenerar, no las reglas elegidas** (`F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO`, 2026-11-29, sesion)
+  - Efecto: HOLDOUT A5 51 m, regla congelada, exceso de caja: Sharpe 0,84 (t 1,73, p 0,042, IC95 −0,11/1,79) CONFIRMA por poco; timing 1,17 (t 2,41); sin reglas de Carril 2 0,57 (t 1,17); residuo contra Carril 2 0,98 (t 2,02). Sin corregir K66 daba 1,38. Diseñar en el pasado: congelado decae (años 0-8 Sharpe 0,3-0,6, ≈0 a 10-11 años, negativo después); diseños ≥1 año 0,35 (t 1,40) NO_CONCLUYENTE; regenerado cada 12 m desde cualquier origen 2010-2025 hasta hoy Sharpe 0,33-1,12 (desde 2010: 0,62, 6,5 %/año a 10 % vol, +173 %, caída −26 %). Cartera vigente (origen 2026): 70 % del riesgo en tendencia de SHY.
+  - Dónde: Motor de 56 series D1/H1 (CME, ETF, FX, índices)
+  - Siguiente: Forward en papel de la cartera vigente; verificar SHY (fin de mes) con retorno total independiente; regenerar 2027-01-01 (decidir uso del TERMINAL); remedir Macro RP, MVC1 y FXF3 en exceso de caja (K66)
+  - Evidencia: `docs/research/metasimu_v2_holdout_20261129/RESULTADO.md`, `docs/research/metasimu_v2_holdout_20261129/RESULTADO_EXCESO.json`
+- **4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, HOLDOUT A5 18m sellado)** (`F-CRIPTO-MICROESTRUCTURA-PIT`, 2026-11-28, sesion)
+  - Efecto: Descubre CM4_Flow_Efficiency_14d (eff_14 * log1p(cnt_14/cnt_60)): DESC Sh=1,40 t=2,52, REP Sh=1,32 t=1,32, DR 51m Sh=1,38 t=2,85 (p=0,0022), +414,3 USD/mes, MDD -3367, 40pb Sh=1,18 (t=2,43), corr_BTC=+0,023, corr_XSMOM=+0,423, corr_OFI1=+0,439. Descarta CM2_Amihud_Illiq_Rev_5d (DR Sh=-1,01 t=-2,08) y CM3_ResidRev_5d_BTC (DR Sh=-1,05 t=-2,16). CM1_Crowding_Unwind queda SIN_DISPAROS_K53 (0 trades por filtro demasiado estricto).
+  - Dónde: 226 perpetuos PIT USDT-M (51m DESC+REP; HOLDOUT A5 18m sellado)
+  - Siguiente: Integrar CM4_Flow_Efficiency_14d en análisis conjunto de cartera cripto (ver pre-confirmación en F-CRIPTO-CM4-PRE-2017-2020) manteniendo HOLDOUT A5 sellado; no repetir CM2 ni CM3.
+  - Evidencia: `docs/research/cripto_microestructura_20261128/RESULTADO.md`, `docs/research/cripto_microestructura_20261128/RESULTADO.json`
+- **Regla fija de cartera: elegibles t ≥ 1,5 y ≥ 60 % años +, orden por t, corr ≤ 0,4 con la cartera y ≤ 0,6 con cada miembro, riesgo parejo** (`F-REGLA-CARTERA-DECORRELACIONADA-B`, 2026-11-27, agente)
+  - Efecto: A igual volatilidad (números de la auditoría de Antigravity): Sharpe igual en walk-forward 2021–2026 (1,91 vs 1,89) pero Calmar intradía 2,03 vs 1,37 y caída intradía −9.364 vs −14.499 en 2023–2026 (−35 %). La versión operable en NT8 (sin F/C, pesos [0,5; 2]) da Calmar 1,97 y caída −8.470. El 55–60 % de la baja de caída del primer informe era tamaño; el resto es real. Frágil al corte temprano (2021-12, 2022-12 debajo de la actual).
+  - Dónde: MNQ/MES USD 1 micro, 2019-07 → 2026-09
+  - Siguiente: Medir la versión operable (pesos acotados, sin F/C) en el simulador de cuentas con DLL intradía por ventaja/mes contra 1 y 2 micros iguales.
+  - Evidencia: `docs/research/regla_cartera_20261126/RESULTADO.md`, `docs/research/auditoria_cartera_20261126/REVISION_CLAUDE.md`, `docs/research/auditoria_cartera_20261126/AUDITORIA_RESUMEN.json`
+- **Momentum transversal cripto 21d escalonado en 5 tranches (top-4/bot-4 patas activas, ex-TradFi, vol60>=25%, histeresis<=20/>25) en Binance PIT** (`F-CRIPTO-XSMOM-STAG5D-EX-TRADFI`, 2026-11-27, sesion)
+  - Efecto: DESC+REP (51m, 20 bps+funding): Sh=1.08 (t=2.23, +.7/m), ex-2021 Sh=0.98, 40 bps Sh=0.80, beta_BTC=+0.004, top5=27.7%, delist_hits=0, 5/5 fases positivas; HOLDOUT A5 (18m) sellado
+  - Dónde: Binance USDT-M PIT 226 monedas crypto (1D + funding)
+  - Siguiente: Integrar CRIPTO-PIT v3 con ResidMom y microestructura OI/Basis bajo pre-registro antes de apertura conjunta HOLDOUT A5 (18m)
+  - Evidencia: `docs/research/auditoria_claude_20261127/RESULTADO.md`, `docs/research/auditoria_claude_20261127/CRIPTO_PIT_V2.json`
+- **Transferencia global F-COMPRESION-VOL-CRECE (C2_VZ y C2_EVRP + CBOE VIX/VXN/VIX9D) sobre indices no-US y oro M1DK; diagnostico FundedSync O 1 MNQ fijo** (`F-GLOBAL-VOLCOMP-M1DK`, 2026-11-27, sesion)
+  - Efecto: Global_VolComp_M1DK (7 pares causales en DAX, EuroStoxx, FTSE, Nikkei, Oro a 8 bps RT): DESC Sh=0.415, REP Sh=0.562, 19-26 Sh=1.132, 21-26 DR Sh=1.162 (t=2.39, p=0.0083), corr mensual vs Carril2_Sell16=+0.130 y vs CME_TRZV=-0.327. Cautela: EuroStoxx y FTSE caen a negativo con 16 bps. FundedSync O 1 MNQ fijo destraba 36 ops en 25-10..26-09 (-3041 USD; 21-26 Sh=0.263) y empeora carteras.
+  - Dónde: DAX, EuroStoxx, FTSE, Nikkei, XAUUSD M1DK (2014-07 -> 2026-09 DESC+REP, HOLDOUT sellado)
+  - Siguiente: Mantener Global_VolComp_M1DK como 3er frente limpio no-CME; descartar FundedSync O para cartera CME 21-26.
+  - Evidencia: `docs/research/frentes_ortogonales_20261127/RESULTADO.md`, `docs/research/frentes_ortogonales_20261127/RESULTADO.json`
+- **Super-Canasta v2 multi-frente ortogonal a volatilidad identica 10% (W-FRI/M) y CSCV limpio no-CME** (`F-SUPERCARTERA-V2-MULTIFRENTE`, 2026-11-27, sesion)
+  - Efecto: 3 frentes limpios (Carril2_Sell16 + Global_VolComp_M1DK + Cripto_v3) suben en 21-26 DR a Sh=1.563 (t=3.22, REP=3.375, MDD@10%=-5.97%, Calmar=2.62 vs 0.45 de Carril2 solo; Boot 20k Calmar=2.65, Bayes P(>0.5)=0.903); CSCV limpio 28 reglas no-CME OOS med=1.146 (P>0=0.991). Con CME_TRZV (caveat sesgo vendedor): Sh=2.859 (REP=4.93, Calmar=6.27; estres CME 0.5x/Oth 0.7x Sh=1.738). Potencia conjunta holdout No-CME (0.7x): 0.38 en 18m y 0.539 en 63m dinamicos.
+  - Dónde: CME + M1 NT8 + M1DK Global + Binance PIT Crypto (2006/2014/2021 -> 2026-09 DESC+REP, HOLDOUT A5 sellado)
+  - Siguiente: Auditoría cruzada de Claude sobre rama claude/vibrant-clarke-s9z6e2 y decisión de Nico sobre K27/holdout o más frentes no-equity limpios.
+  - Evidencia: `docs/research/supercartera_v2_20261127/RESULTADO.md`, `docs/research/supercartera_v2_20261127/SUPERCARTERA_V2.json`
+- **MACRO_RISK_PREMIA (41 ETFs adjclose 2006-2026, cero =F): evaluacion unica en HOLDOUT A5 (63m, K27 autorizado por Nico)** (`F-MACRO-RISK-PREMIA-HOLDOUT-A5-B`, 2026-11-27, sesion)
+  - Efecto: RP_Canasta_InvVol (RP4): Sh=0.380, t=0.87, p=0.1920, MDD=-12.73% -> NO_CONCLUYENTE (retencion 104% vs DR 0.365, corr 0.382 vs Carril2 en 63m). Diag RP2+RP4+RP5: Sh=0.593 (t=1.36, corr 0.112 vs Carril2). RP1_Sector_XSMOM Sh=-0.743 (t=-1.70); RP5_NonEq_Trend Sh=0.681 (t=1.56).
+  - Dónde: ETFs Yahoo adjclose + ^TNX/^IRX (2006-01 -> 2026-09 HOLDOUT A5 63m)
+  - Siguiente: Operable como pata diversificadora de bajo costo/rotacion junto a Carril 2 (Clean63m CONFIRMA Sh=0.829, t=1.90); evaluar incorporacion de RP2+RP5 solo con pre-registro para TERMINAL/forward.
+  - Evidencia: `docs/research/holdout_a5_nocme_20261127/RESULTADO.md`, `docs/research/holdout_a5_nocme_20261127/HOLDOUT_NOCME_RESULTADO.json`, `docs/research/macro_risk_premia_20261127/RESULTADO.md`, `docs/research/macro_risk_premia_20261127/RESULTADO.json`
+- **Carril 2 (IBS-VIX, Double 7, Turnaround Tuesday, cambio de mes, VBB) es un mecanismo y no un artefacto de EE. UU. 2006–2026, pero su tamaño decae fuera de EE. UU. después de 2009** (`F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO-B`, 2026-11-27, sesion)
+  - Efecto: 8 índices extranjeros 1990–2026: 5 reglas Sh=0,50 (t=3,02); sin C2_VBB (usaba ^VIX de EE. UU. en Asia/Europa) sube a Sh=0,64 (t=3,84; 2009+ Sh=0,31, 2019+ Sh=0,26). DAX total-return cae igual post-2009 (Sh=0,093) que los 7 price-return (0,256): no es artefacto ex-dividendo. Afuera contra placebo: TOM t=+2,23 y TT t=+2,05 ganan en 1990–2026, pero desde 2009 ninguna de las 5 supera al placebo (4 sin VBB t=-1,42). H3 DESC 1,072 vs 0,801 se explica por 279 ops de frontera censuradas en canasta_amplia (~95 % de retención real). DSR único corregido: HOLDOUT 0,992 (sin deflactar N=1) y DESC+REP 0,897.
+  - Dónde: DAX, FTSE, CAC, EuroStoxx, Nikkei, Hang Seng, ASX, TSX y S&P, Nasdaq 100, Dow, Russell (Yahoo D1); canasta sellada de 16 en M1 NT8
+  - Siguiente: Expectativa calibrada para Carril 2 en vivo: Sharpe ≈ 0,5–0,7; vigilar TERMINAL >= 2026-10-01 y forward sin cambiar pesos.
+  - Evidencia: `docs/research/confianza_sin_forward_20261127/RESULTADO.md`, `docs/research/confianza_sin_forward_20261127/RESULTADO.json`, `docs/research/confianza_sin_forward_20261127/DSR_HAIRCUT.json`, `docs/research/confianza_sin_forward_20261127/AUDITORIA_H1_H3.json`
+- **Efectos de calendario/eventos y relative-value en futuros CME M1 (ES, NQ, YM, GC; 2008-01→2026-09, 129m DESC + 38m REP = 167m DR, 159 eventos FOMC, HOLDOUT 63m sellado)** (`F-M1-RELVAL-EVENTOS-20Y`, 2026-11-27, sesion)
+  - Efecto: Falla el RV intradía puro (MRV1 dispersión 5d DR Sh=-0,344 t=-1,28; MRV2 overnight vs RTH DR Sh=-0,452 t=-1,69) y el VRP M1 de ES/NQ/GC frente a igual exposición BH (MRV4 exceso sobre BH Sh=-0,205 t=-0,77, aunque bruto Sh=0,713). Sobrevive limpiamente MRV3_PreFOMC_Drift_M1 (8,43x/año): DESC Sh=0,733 (t=2,40), REP Sh=0,577 (t=1,03), DR 167m Sh=0,685 (t=2,56, p=0,0053), 2x=0,618, MDD@10%=-7,70%, Calmar=0,89, ortogonal a Carril 2 (corr=-0,038) y RP4 (corr=-0,207). Auditoría Claude 2026-11-28: pre-FOMC se sostiene después de publicarse (2015-03→2026-09 Sh 0,79 t 2,32; 2022+ t 2,49); sin reuniones no programadas (mira el futuro) t 2,51; 5 eventos = 75 % de la ganancia pero sin el mayor t 2,62. Corregir calendario (sólo programadas, salida 5 min antes del comunicado real) antes de su holdout. Corrección Claude 2026-11-28: con calendario limpio y salida 5 min antes (PRE_FOMC_LIMPIO), neto t 1,45 y desde 2015 t 0,68: la robustez post-publicación de la auditoría anterior no se sostiene.
+  - Dónde: Futuros CME M1 (ES, NQ, YM, GC) 2008-01 → 2026-09 (129m DESC + 38m REP = 167m DR)
+  - Siguiente: Mantener HOLDOUT 63m sellado. No repetir RV intradía ni VRP en índices sin exceso sobre BH. Combinar MRV3 con MVC_Canasta_InvVol (corr=+0,021) y buscar 1 frente macro/FX adicional de 20 años para elevar el poder K27 del pool sellado desde 0,714 (1,0x) / 0,461 (0,7x) hasta >=0,80 antes de abrir A5.
+  - Evidencia: `docs/research/m1_relval_eventos_20261127/RESULTADO.md`, `docs/research/m1_relval_eventos_20261127/RESULTADO.json`, `docs/research/espiral_sintesis_20261127/RESUMEN.md`
+- **CTA multi-horizonte sin equity (16 ETFs macro, 21/63/126/252d) + Vol-Managed Moreira-Muir (TLT, IEF, GLD, DBC, HYG, 1/var_21d), 2006-01→2026-09 (186m DESC+REP, HOLDOUT 63m sellado)** (`F-MACRO-CTA-VRP-20Y`, 2026-11-27, sesion)
+  - Efecto: Excluidos MVC2 (VIX term structure FTQ: DR Sh=0,070) y MVC3 (carry tasas/real yield: DR Sh=-0,299). Sobreviven MVC1_CTA_NonEq_MultiHorizon (alfa direccional ortogonal genuino: DR Sh=0,426 t=1,68, corrC2=-0,036, corrRP4=+0,046, corrSPY=-0,256) y MVC4_MoreiraMuir_VolManaged (risk-parity multiactivo long-only vol-escalado: DESC Sh=0,578, REP Sh=1,495, DR Sh=0,766 t=3,02, 2x=0,731, MDD=-17,22%, Calmar=0,45, corrC2=+0,101, corrRP4=+0,475; aclaración: MVC4 NO supera a la referencia estática 1/vol sobre los mismos 5 ETFs, Sh=0,838, MDD=-19,43%, Calmar=0,43). Canasta MVC_Canasta_InvVol (59,72% MVC1 + 40,28% MVC4): DESC Sh=0,663, REP Sh=1,138, DR 186m Sh=0,773 (t=3,04, p=0,0012; 0,693 t=2,59 en el solape 167m con MRV), 2x=0,667, MDD@10%=-15,18%, 81,0% años+, corrC2=+0,042. Pool nuevo sellado 2F (50% MVC + 50% MRV, 167m): DR Sh=0,964 (t=3,59, MDD=-10,29%, K27 1,0x=0,714, 0,7x=0,461); arquitectura 20y 4F (Carril2+RP4+MVC+MRV): DR Sh=1,211 (t=4,52, MDD=-9,02%, N_eff=3,70/4,00). Auditoría Claude 2026-11-28: MVC4 es exposición sólo comprada en bonos/oro/crédito y su control estático 1/vol rinde más (0,838 vs 0,766); es beta, no alfa. Sólo MVC1 (t 1,68) es candidata. Revisión propia 28-nov: MVC4 no es timing pero sí una prima no-equity diversificadora (corr 0,04 con Carril 2), válida en cartera a Sharpe esperado bajo.
+  - Dónde: 16 ETFs macro no-equity + TLT/IEF/GLD/DBC/HYG, 2006-01 → 2026-09 (186m DESC+REP)
+  - Siguiente: Mantener HOLDOUT A5 63m sellado. Expandir la espiral en 2 frentes antes de abrir A5: (a) 1 frente ortogonal de 20 años (calendario/carry FX Dukascopy EURUSD/USDJPY/WTI o commodities/bonos) para acercar K27@0,7x a 0,80 sobre el pool nuevo; (b) Binance daily/metrics (OI + Top-Trader L/S) para N en cripto.
+  - Evidencia: `docs/research/macro_cta_vrp_20261127/RESULTADO.md`, `docs/research/macro_cta_vrp_20261127/RESULTADO.json`, `docs/research/espiral_sintesis_20261127/RESUMEN.md`
+- **Corrección K61 de volatilidad implícita local (^AXVI, ^VXD, ^RVX, ^GVZ) vs ^VIX exógeno de EE. UU. en C2_VBB, C2_VZ_1F y C2_EVRP_1F (2006/2008 → 2026-09) + reconciliación canónica H3 (#7)** (`F-CARRIL2-VOL-LOCAL-K61`, 2026-11-27, sesion)
+  - Efecto: Al corregir a IV local verificada, C2_VBB sube de Sh=-0,075 (t=-0,26) a Sh=+0,427 (t=1,73, diff vs N=+0,589 t=2,32) y C2_EVRP_1F a Sh=+0,614 (t=2,80, diff=+0,584 t=2,49); C2_VZ_1F queda en Sh=+0,357 (diff=+0,045). Destapa que ASX200+VIX_EEUU en confianza_sin_forward tenía look-ahead horario de 14h (cierre Sydney 02:00 NY vs CBOE 16:15 NY), inflando C2_VZ en ASX200 a t=12,11 frente a t=0,71 con ^AXVI simultáneo. Además #7 fija SERIE_CANONICA_CARRIL2 sin censura en bordes: DESC=1,068, REP=1,256, HOLDOUT=1,057, todo 249m=1,098 (t=5,00). Auditoría Claude 2026-11-28: la corrida leyó meses HOLDOUT en Dow/Russell/GC sin apertura; sin ellos (EE. UU., 186 meses) VBB local contra su control da t −0,88 y local ≈ VIX. Lo que queda es el desfase horario del VIX en Asia. docs/research/auditoria_claude_20261128/REVISION_ESPIRAL_ANTIGRAVITY.md
+  - Dónde: ASX200/^AXVI, Dow/^VXD, Russell2000/^RVX, GC/^GVZ (2006–2026-09) y canasta canónica Carril 2 (16 pares)
+  - Siguiente: Aplicar regla estricta de cierre simultáneo al transferir indicadores diarios entre husos horarios (Sydney/Tokio vs NY/CBOE). Usar SERIE_CANONICA_CARRIL2.csv.gz como referencia única de Carril 2.
+  - Evidencia: `docs/research/carril2_vol_local_20261127/RESULTADO.md`, `docs/research/carril2_vol_local_20261127/RESULTADO.json`, `docs/research/canasta_amplia_20261127/SERIE_CANONICA_H3.md`
+- **Correlación de las carteras locales (INTRADIA8, INTERDIA3, C2VZ_2, P_OPT_SF_v2) y la canasta T+R+ZB+RQ5 NQ, con HOLDOUT A5** (`F-CARTERAS-LOCALES-INTRADIA-REDUNDANTES`, 2026-11-26, humano)
+  - Efecto: Intradía entre sí 0,6–0,7 mensual (una sola apuesta); INTERDIA3 y C2VZ_2 diversifican (−0,33 a 0,25). Todas positivas en HOLDOUT A5; CANASTA_TRZQ la más pareja (t 2,77 en HOLDOUT, 6,28 total).
+  - Dónde: NQ/ES, 2019-07 → 2026-09 (P_OPT desde 2025, con terminal)
+  - Siguiente: Repartir cuentas entre una intradía y INTERDIA3; no apilar intradías.
+  - Evidencia: `docs/research/carteras_locales_correlacion_20261126/RESULTADO.md`
+- **Caída de may–sep 2026 de la cartera Intradía (INTRADIA8) y mitigaciones/candidatas** (`F-CAIDA-2026-ESTRATEGIAS-DE-LA-MANANA`, 2026-11-26, humano)
+  - Efecto: INTRADIA8 −10.831 USD (percentil 99, 2.ª peor) concentrada en RQ5, Franklin y ES5N (percentil 96–99, ninguna pasa su peor caída); no es factor común (corr media 0,21 vs 0,26); NQ +10,6 % con vol baja. T, R, Z e Interdía ganaron. Mitigaciones: ninguna mejora Sharpe ≥ 0,2; el freno por curva de 3 m corta la caída máx. a la mitad (−13.964 → −7.661) a costa de Sharpe 1,80 → 1,67. Suman estabilidad: C2_VZ NQ/ES, N, F (FundedSync); INTERDIA3 + T+R+Z+F+Franklin+N: Sharpe 2,25, caída −9.101 (descriptivo).
+  - Dónde: MNQ/MES 1 micro, 2019-07 → 2026-09
+  - Siguiente: Re-medir Carril 2 hasta 2026-09; N y F por la cadena A5; vigilancia secuencial de RQ5/Franklin/ES5N; forward de la cartera mixta.
+  - Evidencia: `docs/research/estabilidad_cartera_20261126/RESULTADO.md`
+- **O y N de FundedSync (traducción corregida) en R/ATR20 por DESC → REP de A5 (2018 → 2026-09)** (`F-FS-O-N-A5`, 2026-11-26, humano)
+  - Efecto: O: DESC +0,028 (q 0,088), REP +0,055 (p 0,025) → CONFIRMA_REP, pero sin operar desde 2025-10 por su techo de margen. N: DESC +0,021 (q 0,088), REP +0,008 (p 0,35) → NO_CONCLUYENTE. F y C sin nominar.
+  - Dónde: NQ, meses DESC/REP de A5 (holdout A5 no limpio para FundedSync)
+  - Siguiente: O con tamaño fijo de 1 micro como candidata de cartera; N sigue en observación; confirmación limpia: forward.
+  - Evidencia: `docs/research/fs_nfco_a5_20261126/RESULTADO.md`
+- **Carril 2 (24 definiciones) extendido a 2025-08 → 2026-09, sólo DESC/REP** (`F-CARRIL2-EXTENSION-2026`, 2026-11-26, humano)
+  - Efecto: C2_VZ NQ +0,104 / ES +0,179 (n 16/17); C2_VBBN NQ −0,29 y C2_TOMN −0,19 a −0,32 (n 7–8); lote 1 −0,033, lote 2 +0,023. Sin potencia.
+  - Dónde: ES/NQ/YM/RTY/GC M1 de NT8
+  - Siguiente: Sólo C2_VZ entra a la cartera; el resto espera forward o apertura del holdout A5 de CARRIL2_A5 con plan de potencia.
+  - Evidencia: `docs/research/carril2_extension_20261126/RESULTADO.md`
 - **Re-medición de los 15 módulos de FundedSync con la traducción IL corregida (commit 7965e7fb)** (`F-FS-IL-REMEDICION-V-CANDIDATA`, 2026-11-21, humano)
   - Efecto: T, R, Z, C, F, O, P, Q y W idénticas en puntos. A20 t 2,57 → 2,77. V t 1,09 → 2,87 (2022–26), +5.115 pts, positiva también en 2010–21 (t 1,28) y desde 2025-09 (t 1,53).
   - Dónde: NQ M1 de NT8, 2010 → 2026-09
@@ -200,10 +330,105 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (37)
+## PALANCA_DE_DISENO (56)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Bloques diarios nativos del Mini-Builder (catálogo v2) contra placebo de sesiones al azar en la barra de cierre, DESC de ES/NQ/YM/RTY/EMD** (`F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA`, 2026-12-05, humano)
+  - Efecto: IBS de sesión supera al placebo (p_Fisher 0,014, +0,06 R/op medio, 4/5 índices; ES/NQ/YM +0,07–0,09 R/op). La racha negativa no (p 0,90). TOM no (p 0,99) porque mide el día −2 del mes, fuera de la ventana del cambio de mes: bloque mal especificado, mecanismo no refutado. Calibración, no descubrimiento: DESC se solapa con el desarrollo de Carril 2
+  - Dónde: docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md
+  - Siguiente: Usar sólo IBS de los bloques nuevos en el motor (ES/NQ/YM); re-especificar TOM como último día hábil → día 3 con salida de varias sesiones y pre-registrarlo aparte; no usar la racha con esta definición
+  - Evidencia: `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.json`, `docs/research/mini_builder_bloques_nativos_20261205/PREREGISTRO.md`
+- **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
+  - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
+  - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m
+  - Siguiente: No operar ORB-V3-MEC solo (sin candidatos C1/C2); usar CONSOL + VWAP alineado + día previo estrecho/inside como capa estructural de entrada combinada con un demorador de desequilibrio intradía real (Noise Area / VIX9D-VIX / VIX1D) en futuras corridas ORB
+  - Evidencia: `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.json`
+- **El cuello de botella es N independiente, no ideas: forward automático de todo lo PROBABLE/POSIBLE, foto mensual del motor, transferencia de mecanismos confirmados a clases no miradas y datos nuevos antes que reglas nuevas** (`F-PALANCA-N-INDEPENDIENTE-FABRICA-CONTINUA`, 2026-11-30, sesion)
+  - Efecto: Fallas del motor: K66 nativo, selección que premia carry (SHY en 17/17 orígenes), concentración (70 % del riesgo en un activo), apalancamiento irreal en ETF, nulo de timing para reglas lentas sin verificar en SHY, sin forward automático. Simuladores: K28 cerrado; faltan swaps de CFD en FTMO; creencias escritas a mano en vez del posterior del libro.
+  - Dónde: Meta-simulador V2, simuladores de cuenta, libro de evidencia
+  - Siguiente: Motor V3 pre-registrado (exceso nativo, topes por activo y arquetipo, futuros, nulo lento); runner mensual del motor; swaps CFD
+  - Evidencia: `docs/research/revision_motor_20261130/REVISION.md`, `tests/research/test_cartera_operativa_k28_calibracion.py`
+- **La financiación nocturna de los CFD se come la mitad o más de la ventaja de Carril 2: ejecutarlo en futuros o ETF, no en CFD de prop** (`F-SWAP-CFD-COME-CARRIL2`, 2026-11-30, sesion)
+  - Efecto: Nocional medio ≈ USD 126 por unidad de riesgo; arrastre de Sharpe 0,15 (sin recargo) a 0,31 (recargo 3 %) en 2019–2026. FTMO Swing 100K con Sharpe base 0,50 y recargo 2,5 %: R 300 valor esperado −92 (antes +559), ventaja +12/mes (antes +39).
+  - Dónde: Carril 2 y toda estrategia swing en CFD
+  - Siguiente: Pedir los swaps reales del bróker o prop antes de cualquier cuenta CFD swing; Carril 2 en futuros o ETF
+  - Evidencia: `docs/research/ftmo_swap_20261130/RESULTADO.md`, `docs/research/ftmo_swap_20261130/RESULTADO.json`
+- **A20 (corta en NQ) cubre a Carril 2 (comprada, de reversión): correlación mensual negativa; con 20 % del riesgo no cuesta Sharpe y recorta la cola** (`F-A20-CUBRE-CARRIL2`, 2026-11-30, sesion)
+  - Efecto: 38 meses DESC+REP 2018–2025: corr −0,38 (IC90 −0,59/−0,12, t −2,37) CUBRE; Carril 2 sola Sharpe 0,40, peor mes −2,21, caída −3,34 (desvíos); con 20 % A20: 0,40, −1,42, −2,07. A20 sola −0,10 en esos meses.
+  - Dónde: Cartera con Carril 2 en futuros (NT8, A20 sólo con el producto FundedSync)
+  - Siguiente: Si Carril 2 se opera en NT8 con FundedSync disponible, sumar A20 al 20 % del riesgo como cobertura; seguir su correlación en forward
+  - Evidencia: `docs/research/a20_cobertura_20261130/RESULTADO.md`, `docs/research/a20_cobertura_20261130/RESULTADO.json`
+- **La imagen del vendedor de FundedSync es un backtest que arranca el 2021-09-01 con el tamaño propio de cada módulo; con eso T, R, A20, V, P y A1 de EdgeLab se superponen a la imagen y O, S, W, Q, E y Z no** (`F-PARIDAD-IMAGEN-FUNDEDSYNC-ARRANQUE-2021-09`, 2026-11-30, sesion)
+  - Efecto: Incrementos mensuales imagen contra EdgeLab: A20 0,74, R 0,73, V 0,69 (0,51 con historia desde 2020), T 0,56; O, S, W, Q, E, Z entre 0,12 y 0,27 o con nivel distinto; escala común R² 0,23 (cada módulo tiene su escala); vectorización con ruido < 0,5 px
+  - Dónde: Paridad de la traducción Python/NT8 de FundedSync contra el producto (NQ, 2021-09 → 2026-04)
+  - Siguiente: Exportar operaciones del FundedSync original en el Strategy Analyzer (2021-09-01 → 2026-09-01) y comparar operación por operación O, S y W primero; no ajustar parámetros a la imagen
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.json`
+- **En el FUNDEDSYNCSTACK original, Z, O y F siguen el reloj de la PC: con hora de Argentina operan a la hora de reloj de Chicago en el huso equivocado (Z a las 06:32 ET en invierno, no en la apertura regular); R, E, C y S de EdgeLab reproducen al producto operación por operación** (`F-FUNDEDSYNC-HORA-LOCAL-Z-O-F`, 2026-11-30, sesion)
+  - Efecto: Grilla NT8 18317f22 (2024-01 → 2026-09, modo cartera, NQ DEC26 ajustado): misma entrada ±1 min E 0,98, R 0,96, C 0,96, S 0,76 (precio igual al tick); V 0,55 y A20 0,32 con 0,95 y 0,85 en mismo día y sentido; Z 0,41 y O 0,86 sólo leyendo la hora local como Chicago, con precio distinto; W 0,19, P 0,04, F 0,03
+  - Dónde: Operación del producto FundedSync en NT8 (PC de Nico) y paridad de la traducción EdgeLab
+  - Siguiente: Poner NT8 (o la PC) en hora de Chicago, volver a exportar la grilla con T y Z y verificar que T entra a la apertura regular de Nueva York antes de operarlo; cargar un año de historia antes del inicio en el Strategy Analyzer
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_GRILLAS_NT8.json`
+- **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
+  - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
+  - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
+  - Siguiente: Medir las correlaciones supuestas (motor y CM4 contra Carril 2); pre-registrar la apertura exploratoria del HOLDOUT A5 del motor y la conjunta CM4+MVC1+FXF3; cada resultado nuevo se agrega al libro y se recorre la herramienta
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/VIAS.md`, `docs/research/vias_rentabilidad_20261129/TABLAS.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
+- **Medir todo retorno de ETF/contado en exceso de caja: con vol-targeting, un activo de baja volatilidad comprado y apalancado gana la tasa corta multiplicada sin acertar nada** (`F-PALANCA-EXCESO-DE-CAJA-K66`, 2026-11-29, sesion)
+  - Efecto: Motor V2: desarrollo 0,85 → 0,56 y holdout 1,38 → 0,84 al restar exposición × tasa a 13 semanas; SHY (lev ≈ 2,5) entraba en todos los orígenes. Macro RP, MVC1 y FXF3 miden retorno total de ETF sin restar la tasa (pendiente de remedir).
+  - Dónde: Toda medición con ETF, acciones o canastas al contado, sobre todo con escalado por volatilidad
+  - Siguiente: Remedir Macro RP, MVC1, FXF3 y el M5 en exceso de caja; llevar rf_diaria/cobra_rf a un módulo común si se reutiliza
+  - Evidencia: `docs/research/metasimu_v2_holdout_20261129/ADENDA_K66_FINANCIACION.md`, `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`
+- **Para operar no se usa la vara binaria de promoción: tamaño proporcional a la probabilidad posterior de ventaja (PROBABLE ≥ 0,85 con muestra limpia; POSIBLE 0,65–0,85 sólo en vehículos de pérdida acotada; PISTA < 0,65 en papel), con freno** (`F-PALANCA-TAMANO-POR-PROBABILIDAD`, 2026-11-29, sesion)
+  - Efecto: PROBABLE: Carril 2 (P 0,98, factor 1,0), OFI y CM4 (0,91, 0,88), motor V2 (0,86, 0,71), Macro RP (0,85, 0,68, pendiente K66). POSIBLE: NQ T+R (p(real) revisada 0,35 → 0,55; media 0,66, P 0,77, factor 0,41), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Se mantienen refutadas las canastas del embudo, bonos sin dato, cripto v3 redundante, A20.
+  - Dónde: Capa operativa de todas las vías (no cambia gates ni promoción)
+  - Siguiente: Cada resultado nuevo entra al libro y se recalculan niveles; propuesta a Nico: contracción empírica 0,70 en lugar de «la mitad del efecto» en K27
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`, `docs/cartera/EDGES_PROBABLES.md`, `config/cartera/edges_probables.json`
+- **Subir o bajar la confianza de una regla congelada sin esperar el forward: otros mercados con insumos locales, período anterior, placebo con la misma exposición (control N) y Sharpe deflactado parejo (N = 1 en un holdout único)** (`F-PALANCA-CONFIANZA-SIN-FORWARD`, 2026-11-28, sesion)
+  - Efecto: Carril 2: se transfiere a 8 índices (Sh 0,50, t 3,02) y le gana al placebo (t 2,07); afuera decae desde 2009, así que el tamaño esperado en vivo es 0,4–0,6. T y R: no se transfieren a Europa ni antes de costos, así que baja su confianza previa. En días, en vez de los 13–15 meses del forward
+  - Dónde: Cualquier regla congelada con un mecanismo que debería existir en otros mercados o períodos
+  - Siguiente: Aplicarla a cada candidata antes de pedir forward (ATJ-28); Carril 2 en EMD y con volatilidad local son las próximas (PLAN_ESPIRAL_20261127 #2–#3)
+  - Evidencia: `docs/research/confianza_sin_forward_20261127/RESULTADO.md`, `docs/research/trz_extranjeros_20261127/RESULTADO.md`, `docs/research_funnel_playbook.md`
+- **Antes de leer una prueba con datos transformados o de una fuente nueva, pasar una referencia conocida por el mismo circuito, calibrar módulo por módulo contra la corrida canónica y alinear la hora (K58)** (`F-PALANCA-CALIBRAR-CIRCUITO-DE-DATOS`, 2026-11-28, sesion)
+  - Efecto: TRZ-EXTRANJEROS: la compuerta destapó que HistData sella en hora de Nueva York con horario de verano (no EST fijo, como dice su documentación) y dejó Z sin leer (no calibra con CFD) en vez de reportarlo como refutado
+  - Dónde: Toda transferencia a otro instrumento, CFD contra futuros, fuentes intradía nuevas
+  - Siguiente: Usar a5.calibrar_por_sesion y alineacion_horaria.exigir_alineada en cada fuente nueva (ATJ-29)
+  - Evidencia: `docs/research/trz_extranjeros_20261127/PREREGISTRO.md`, `docs/research/trz_extranjeros_20261127/CALIBRACION_DIAGNOSTICO.json`, `edgelab/research/alineacion_horaria.py`
+- **Guardas en código para impedir sesgo por desfase fino de 1 min (exigir_alineada ±5 min), look-ahead diario entre husos horario UTC (exigir_cierre_causal_diario K58-D1) y lecturas de HOLDOUT A5 sin apertura registrada (mascara_a5_limpia y exigir_sin_holdout_no_abierto K60/A5)** (`F-PALANCA-GUARDAS-HORA-Y-HOLDOUT`, 2026-11-28, sesion)
+  - Efecto: Cierra brechas de código detectadas tras la auditoría de la Espiral (ASX200 06:00 UTC vs ^VIX 20:15 UTC y lectura sin máscara A5 en CARRIL2_EMD/VOL_LOCAL), y ajusta bonos_masella_grabar.py a (17, 5) BA.
+  - Dónde: edgelab/research/alineacion_horaria.py, edgelab/holdout.py, tools/bonos_masella_grabar.py y tests/
+  - Siguiente: Llamar exigir_cierre_causal_diario, mascara_a5_limpia y exigir_sin_holdout_no_abierto en todo script nuevo desde el pre-registro.
+  - Evidencia: `docs/research/auditoria_claude_20261128/RESPUESTA_AUDITORIA_ANTIGRAVITY.md`, `tests/research/test_alineacion_horaria.py`, `tests/test_guardas_20261127.py`
+- **Meta-Simulador histórico ciego al futuro (7 orígenes 2012..2024, 27 series reales D1+H1 20y, 1.370 estrategias reales vs nulas, A5/TERMINAL sellados en NaN)** (`F-META-SIMULADOR-EDGELAB`, 2026-11-28, sesion)
+  - Efecto: Demuestra en 14a walk-forward que el motor P5+GEN_EDGELAB_PRIOR produce +0,703 Sh OOS (+7,0%/año @10% vol) frente a +0,180 de NEUTRO+P1 y -0,313 del azar GEN_NULO. Cuantifica las 4 leyes de N: (1) N_assets (1->27) es la palanca #1 (Sh OOS 0,310->0,829); (2) N_strats rescata señales sin validación individual 0,8<=t<2,0 (K=1:-0,024 -> K=50:+0,620) y alcanza su óptimo en K*=10-25 decorrelacionadas/equilibradas por arquetipo (Arch_Balanced K=10: 1,096; Greedy_Decorr K=10..50: 0,77-0,89, P>0=100%); (3) N_time Expanding>=10y casi duplica a 4-6y (0,940 vs 0,489-0,514); (4) P5 baja el FDR_OOS a 0,29-0,30 (vs 0,48 P1). Predictores causales líderes (N=4.679): t_IS (+0,325), Calmar (+0,313), multiasset_pass_rate (+0,312, t=+8,09), retencion_2x (+0,238, t=+10,94); sorpresa: R2_linealidad tiene IC negativo (-0,169, t=-10,38). Regenerar rápido (<6-12m) o rotar por Sharpe reciente 12m empeora OOS (0,473-0,586 vs 0,703 congelado / 0,668 cada 24m).
+  - Dónde: Universo multi-activo 20y (5 CME D1, 4 CME H1, 2 FX H1 K58, 16 ETFs D1) evaluado en 2012-2026-09 DESC+REP
+  - Siguiente: Aplicar K*=10-25 decorrelacionado (|corr|<0,25) multi-activo y multi-arquetipo sobre Expanding (>=10y) con P5 + prueba 2x, evitando sobre-regenerar (<24m) o perseguir curvas lineales frágiles en IS.
+  - Evidencia: `docs/research/metasimu_edgelab_20261128/RESULTADO.md`, `docs/research/metasimu_edgelab_20261128/M2_LEYES_N_Y_PROTOCOLOS.md`, `docs/research/metasimu_edgelab_20261128/M3_PREDICTORES_DECAIMIENTO_REGIMEN.md`
+- **La medida del meta-simulador (Sharpe contra un nulo de signo aleatorio) mezcla exposición con timing; hay que medir el timing contra un nulo de exposición igual** (`F-METASIMU-EDGE-DEL-MOTOR-ES-EXPOSICION`, 2026-11-28, sesion)
+  - Efecto: M5 v3 (100 desplazamientos), CME D1+H1, 241 estrategias, 7 orígenes, 126 meses: Top-10 total Sh 0,47 = timing 0,29 (t 0,95) + exposición 0,38 (t 1,22); no validadas: timing 0,21. Ninguna parte se distingue de cero (MDE 0,51). Más K sube la exposición, no el timing. Con 20 desplazamientos la partición se movía hasta 0,1: usar 100.
+  - Dónde: META_SIMULADOR_EDGELAB y toda evaluación de un motor o ensamble de estrategias
+  - Siguiente: M5 --completo (FX, ETFs, multi-activo) en la máquina de Antigravity; M6 con timing como medida principal. Ver docs/research/DECISIONES_COMO_SEGUIR_20261128.md
+  - Evidencia: `docs/research/metasimu_beta_timing_20261128/RESULTADO.md`, `docs/research/auditoria_claude_20261128/REVISION_METASIMU_Y_FASE3.md`
+- **Las series FundedSync de los estudios de cartera usan todos los meses, también los HOLDOUT de A5** (`F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B`, 2026-11-27, agente)
+  - Efecto: Corrección 2026-11-27: los stops ATR de R/Z/N/W NO se eligieron mirando el holdout; son la configuración de fundedsync_prop_opt_20261122 (DESC→REP) y la que corre en NT8. Sólo V_nm30_tp1400 y T_ES_adapt son variantes nuevas. Sigue en pie que los estudios de cartera (Antigravity y Claude) leyeron los 478 días HOLDOUT A5 de las series FundedSync. A igual volatilidad la regla de Claude no supera a la actual (WF 1,91 vs 1,89); Regla_V2_Clean (motores operables en NT8, pesos acotados) sí baja la caída intradía (−8.712 vs −14.499, Sharpe 1,94 vs 1,89).
+  - Dónde: NQ/ES MNQ/MES 1 micro, 2019-07 → 2026-09
+  - Siguiente: Confirmar FundedSync sólo en terminal y forward. Llevar Regla_V2_Clean (sin la V re-preciada) a NT8 con micros enteros y medirla con el simulador de cuentas por ventaja/mes.
+  - Evidencia: `docs/research/auditoria_cartera_20261126/REVISION_CLAUDE.md`, `docs/research/auditoria_cartera_20261126/RESULTADO.md`
+- **Elegir el plan de una cuenta prop por ventaja por mes (EV/mes con la media contraída menos EV/mes sin ventaja) y no por P(cobrar) por intento; con el límite diario aplicado al mínimo intradía** (`F-PROP-POR-MES-VS-POR-INTENTO-C`, 2026-11-27, agente)
+  - Efecto: Con DLL intradía (Lucid liquida al tocarlo): 150K 1 micro +$125 (8) / +$152 (10); 2 micros +$222 / +$229 (P 0,15 / 0,11; 26–52 días tocan el DLL en 6,7 años); 4 micros +$213 / +$241 (antes +$330 / +$337; P 0,05 / 0,03). Con las dos cotas intradía (extremo adverso / cierre de la vela) 2 micros es estable (+$217–222 con 8, +$229–234 con 10); 4 micros con 8 rinde entre +$213 y +$309: la inflación del tamaño grande está entre 6 y 35 % por días que tocaban −$2.700 y se recuperaban. 25K y 50K se desarman (+$75 y +$149/mes, P 1–10 %).
+  - Dónde: MNQ/MES 1 micro, corridas NT8 + arnés, 2020 → 2026-09; simulador calibrado tools/cartera_lucid.py
+  - Siguiente: 150K: 2 micros por estrategia es el punto robusto (cerca del máximo por mes, P por intento 2–3× la de los planes grandes); 8 o 10 empatan. Decide Nico. Todo simulador de prop con DLL debe usar el mínimo intradía.
+  - Evidencia: `docs/research/preset_diversificada_20261127/RESULTADO.md`, `docs/research/preset_diversificada_20261127/VENTAJA_POR_MES.csv`, `docs/research/preset_diversificada_20261127/VENTAJA_POR_MES_DLLINTRA.csv`, `docs/research/preset_diversificada_20261127/SENSIBILIDAD_DLL_150K.csv`
+- **La ventaja medible de la cartera está en T, R, V y Z de NQ; el tiempo para confirmarla lo fija su señal/ruido, no el diseño del e-proceso** (`F-CONFIRMACION-LA-FIJA-LA-SENAL`, 2026-11-27, agente)
+  - Efecto: Información/mes: T 0,33, R 0,21, V 0,17, RQ5 NQ 0,11, Z 0,11; N/SOMEOD ≤ 0,06; RQ5 ES, Franklin, ES5N ≤ 0,02. T+R+Z+V 0,50/mes (12 meses a t 2,5) contra las 10 juntas 0,25 (25 meses): sumar estrategias débiles alarga la confirmación. E-proceso T+R vigente: EDGE en ≈ 14,5 meses con el efecto de desarrollo (≈ 33 con la mitad); núcleo T+R+Z ≈ 13,1 (≈ 27), y repartir α entre dos series se come la ganancia. La fracción de apuesta ya está cerca de Kelly (0,083 vs ≈ 0,10).
+  - Dónde: NQ/ES, corridas NT8 2021-01 → 2026-09 (desarrollo); forward desde 2026-11-14
+  - Siguiente: Para acercar la confirmación: flujo de datos forward (subida semanal del M1/USATECH sellado), ejecución fiel en NT8, e información nueva (ticks/flujo, opciones) para ventajas nuevas; no más variantes sobre las mismas velas.
+  - Evidencia: `docs/research/ESTADO_DEL_EDGE_20261127.md`, `docs/research/regimen_forward_20261119/ADENDA_POTENCIA.md`
+- **Sumar estrategias a una canasta: el N diluye las exigencias sólo si suma mecanismos distintos y descorrelacionados** (`F-N-DILUYE-SOLO-CON-MECANISMOS-DISTINTOS`, 2026-11-27, agente)
+  - Efecto: Pozo de 40 series CME: elegidas por DESC > 0 conservan el 43 % (REP) y el 70 % (HOLDOUT) del Sharpe; canasta DESC > 0 (27) HOLDOUT SR 1,81 t 2,45. Pero ampliar la intradía con más de lo mismo (16 operables o 23, corr. 0,25) baja la REP (SR 0,81 → 0,10–0,55) y duplica la caída (−14k → −28,5k); Carril 2 (otro mecanismo, corr. 0,14) replica como canasta.
+  - Dónde: NQ, ES, YM, RTY, GC; 2019-07 → 2026-09 (pozo) y 2006 → 2026-09 (Carril 2)
+  - Siguiente: Juzgar estrategias por su aporte a una canasta de mecanismos distintos, no una por una; no ampliar con transferencias de la misma familia intradía.
+  - Evidencia: `docs/research/canasta_amplia_20261127/RESULTADO.md`, `docs/research/canasta_amplia_20261127/EXPLORACION.json`
 - **Peso por estrategia ∝ 1/sd del R mensual de los 12 meses previos (recorte [0,25; 2]) en la cartera de 11 candidatas** (`F-CARTERA-INV-VOL-BAJA-DD`, 2026-11-25, sesion)
   - Efecto: 2020–2025: DD −22,1 vs −45,5 R (igual peso), peor semestre −9,6 vs −22,6, R/mes÷DD 0,24 vs 0,20; a igual media DD ≈ −36. 2026 (descriptivo): DD −6,7 vs −17,7.
   - Dónde: Cartera NT8 NQ/ES, 1 R por operación
@@ -445,10 +670,140 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (18)
+## EN_SEGUIMIENTO (44)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases con roll ajustado, sin ETF** (`F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA`, 2026-12-05, humano)
+  - Efecto: Sharpe 0,15 (t 0,51) en DESC+REP 2010–2025, contra 0,66 con ETF; las reglas H1 genéricas pierden por costo en todas las clases y las D1 rondan cero salvo la reversión de corto plazo en índices
+  - Dónde: familia METASIMU_FUTUROS
+  - Siguiente: Alimentar el selector con mecanismos de prima propia en futuros (fin de mes en ZN/ZF, tendencia lenta en metales y energía, Carril 2, bloques nativos que pasen su placebo) y sacar las reglas H1 genéricas
+  - Evidencia: `docs/research/metasimu_futuros_20261205/RESULTADO.md`
+- **Fin de mes en su ventana (penúltimo día hábil → 4 sesiones) como bloque del Mini-Builder, contra placebo de sesión al azar del mismo mes, DESC de 5 índices** (`F-MINI-BUILDER-TOM-VENTANA-SIN-POTENCIA`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: exceso +0,36/+0,28/+0,20 en ES/NQ/YM (signo dado vuelta respecto del TOM del día −2), p_Fisher 0,42; sólo 69 ops por índice porque la ventana cruza al mes siguiente y A5 descarta las que cruzan meses no DESC (≈ la mitad del N)
+  - Dónde: docs/research/mini_builder_tom_ventana_20261205/RESULTADO.md
+  - Siguiente: Medirlo en REP + HOLDOUT A5 (una apertura por familia) o en forward; todo mecanismo que cruza meses pierde ≈ la mitad del N dentro de una partición mensual: considerarlo en el plan de potencia
+  - Evidencia: `docs/research/mini_builder_tom_ventana_20261205/RESULTADO.json`, `docs/research/mini_builder_tom_ventana_20261205/PREREGISTRO.md`
+- **Motor V3-T con primas fechadas nuevas (víspera de feriado, pre-FOMC, ciclo FOMC, Halloween, pendiente de la curva) como materia prima, contra 20 placebos NULO_DIR de esas reglas, DESC+REP 2010–2025** (`F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE`, 2026-12-05, humano)
+  - Efecto: NO_CONCLUYENTE: V4 0,502 contra base 0,452 (exceso de caja), p 0,19 contra placebos (media 0,436). El motor elige 2,7 reglas nuevas de 10; sin 2010 la mejora por origen es −0,21. Además (K69): la base publicada de 0,663 tenía la fricción de USDJPY ≈ 10.000× menor; corregida, V3-T 0,452 y V2 0,334
+  - Dónde: docs/research/motor_v4_primas_20261205/RESULTADO.md
+  - Siguiente: No adoptar V4. Antes: relanzar el HOLDOUT A5 del motor con la fricción corregida (decisión de Nico) y revisar MOTOR_V2 en el libro de evidencia; las primas L tienen exposición positiva sola (PREHOL, PREFOMC, HALLOWEEN, mediana ≈ +0,3) pero no ganan al motor más que una exposición igual al azar
+  - Evidencia: `docs/research/motor_v4_primas_20261205/RESULTADO.json`, `docs/research/motor_v4_primas_20261205/PREREGISTRO.md`, `docs/research/motor_v4_primas_20261205/RESULTADO.md`
+- **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
+  - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
+  - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)
+  - Siguiente: 7 placebos más con presupuesto igual en candidatas y spread 2; si el real queda arriba del q90 de 10 placebos, el Builder sirve como generador de ideas (bloques recurrentes → reglas fijas medidas en ≥ 2012)
+  - Evidencia: `docs/research/builder_piloto_20261201/RESULTADO.md`
+- **Generador viable v2 (exploratorio): 9 mecanismos de sesión entera aptos para prop en NQ/ES/YM/RTY (reversión tras noche/Londres/Asia/falso quiebre/viernes, compresión en precio, víspera de feriado)** (`F-GEN-SESION2-REVERSION-SESION-NO`, 2026-12-01, sesion)
+  - Efecto: DESC A5 2008–2025: 0/9 nominadas. Reversiones negativas (AFS −0,007 con MDE 0,024; NDR −0,026; VIE −0,091 p 0,986 en los 4 índices). Compresión en precio no supera a la compra de sesión (−0,022). Víspera de feriado +0,071 bruto / +0,045 neto, 72 % años +, p 0,082, sin calibrar (pocas sesiones de ticks): PISTA
+  - Dónde: NQ, ES, YM, RTY M1 de NT8 (Kaggle)
+  - Siguiente: Pre-feriado a la canasta o a prueba propia con más N; no repetir reversiones intradía de sesión en índices; la continuación del viernes (VIE con t≈+2,2 en el canal opuesto) se anota como observación contra el alcance de F-DIA-TENDENCIA-NO-ANTICIPABLE, sólo con pre-registro propio
+  - Evidencia: `docs/research/gen_sesion2/RESULTADO.md`, `docs/research/gen_sesion2/DESC.json`
+- **F02 (noche Globex tras día bajista) y F19 (día siguiente a rango ancho): paridad futuros/CFD y período previo sin potencia** (`F-FABRICA-F02-F19-PARIDAD-FUTUROS`, 2026-12-01, sesion)
+  - Efecto: Misma señal en futuros y CFD (corr 0,94–1,00, lado 96–100 %); el CFD pierde 25–32 % de las noches de F02; neto en futuros NQ F02 +5,5 pts (t 1,72), F19 +18,5 (t 1,86); 2006–2011 con potencia ≈ 0,10: no confirma ni refuta
+  - Dónde: NQ, ES, YM, RTY (fábrica SQX)
+  - Siguiente: Medir la fábrica en futuros (no CFD) para las reglas nocturnas; confirmación por la canasta (REP/HOLDOUT A5) y forward
+  - Evidencia: `docs/research/f02_f19_sin_forward_20261201/RESULTADO.md`
+- **En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo = 3 (C1=1.0, C2=0.6, C3=0.25, C4=0.0) superan al control C4 y al nulo de exposición** (`F-METASIMU-CONFIANZA-V3`, 2026-12-01, sesion)
+  - Efecto: 16 orígenes anuales 2010–2025 (DESC+REP A5, 10% vol causal): Solo_C1 Sh OOS +0.929 (Timing +0.792, P(OOS>0) 0.733); N_eff=3 Sh OOS +1.135 (Timing +1.021, Sh 2x +1.024, P(OOS>0) 0.812, MDD -20.41%); Control_C4 +0.047; NULO_SIM_P2 -0.414
+  - Dónde: Carteras multi-estrategia C1..C4 en DESC+REP A5
+  - Siguiente: Forward sin subir la confianza (2026-12-03): congelada en la foto mensual (tools/forward_mensual.py, METASIMU_V3_C1_NEFF3), sin tamaño. Es la mejor de 12 configuraciones sobre 16 años (P(OOS>0) 0,81, p10 Sharpe −0,25) y usa meses REP: no es confirmación
+  - Evidencia: `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.json`
+- **Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tendencia comprada en bonos y oro) pierde la mitad** (`F-K66-MEDIDO-ETF`, 2026-11-30, sesion)
+  - Efecto: Macro RP DESC+REP 0,37 → 0,28, HOLDOUT 63 m 0,38 → 0,29 (t 0,67); MVC1 DESC+REP 0,43 → 0,24 (t 0,93). FXF3 neto ≈ 0. Libro v6: Macro RP P(>0) 0,89 PROBABLE; MVC1 POSIBLE.
+  - Dónde: Familias en ETF (MACRO_RISK_PREMIA, MACRO_CTA_VRP_20Y)
+  - Siguiente: Forward en exceso de caja; toda medición nueva en ETF se hace en exceso (K66)
+  - Evidencia: `docs/research/k66_remedicion_20261130/RESULTADO.md`, `docs/research/k66_remedicion_20261130/RESULTADO.json`
+- **El motor V2 (fechado + P1 Top-10) es casi ortogonal mes a mes a Carril 2 y a las primas no-equity, pero un tercio de su total y la mitad de su timing vienen de reglas de la familia de Carril 2 aplicadas a otros activos** (`F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO`, 2026-11-29, sesion)
+  - Efecto: DESC+REP: corr mensual motor–Carril 2 −0,09 [−0,22; 0,05] (144 m), motor–Macro RP 0,02, motor–MVC1 0,49; CM4–Carril 2 −0,01. Sin D7/TOM/TURN_TUE/IBS el motor baja de 0,86 a 0,55 (t 1,95) en total y de 0,60 a 0,31 en timing. Con las correlaciones medidas la vía swing pasa de 0,62 a 0,73 y la cartera propia de 0,89 a 0,96. Apertura del HOLDOUT A5 del motor pre-registrada y bloqueada por K27 (potencia 0,22-0,55 con 51 meses fijos).
+  - Dónde: Motor V2 de 56 series; vías de rentabilidad
+  - Siguiente: Decisión de Nico sobre levantar K27 para la apertura (la ventana A5 no crece); si se abre, leer el primario y los secundarios sin reglas de Carril 2 y residuo, y agregar la evidencia al libro
+  - Evidencia: `docs/research/vias_rentabilidad_20261129/CORRELACIONES.json`, `docs/research/metasimu_v2_holdout_20261129/ENSAYO_DR.json`, `docs/research/metasimu_v2_holdout_20261129/PREREGISTRO.md`
+- **Deriva Pre-FOMC sobre calendario ex ante puro (165 reuniones programadas, excluidas 18 de emergencia/Jackson Hole/duplicado) y salida 5 min antes del horario histórico real (12:25 / 14:10 / 13:55 NY) en ES/NQ/YM + transferencia ATJ-28 (EMD, RTY, GC, DAX, EuroStoxx, FTSE, Nikkei), DESC+REP (HOLDOUT A5 sellado)** (`F-PRE-FOMC-LIMPIO-20Y`, 2026-11-28, sesion)
+  - Efecto: Al limpiar además las 8 fechas de emergencia/repo/Jackson Hole (2013-10-16, 2019-10-04/11, 2020-03-02, 2020-08-27, 2025-08-22) y fijar 12:25/14:10 ET, el núcleo ES+NQ+YM baja de Sh=0,685 (t=2,56) a Mini Sh=0,387 (t=1,45, DESC 0,369, REP 0,498; Micro MES/MNQ/MYM Sh=0,338 t=1,26; Bruto Sh=0,529 t=1,98). Placebo ATJ-28: +7,42 vs +0,76 pb (+6,66 pb/ev, Welch t=1,29). Post-2015-03: Sh=0,234 (t=0,68), 2022+: Sh=0,929 (t=1,74); sin top-5 eventos t=0,21. Transferencia: EMD +4,64 pb (t=0,80), RTY +3,94 (t=0,56), GC +2,70 (t=0,51), Europa negativa (DAX -0,21, EuroStoxx -0,73, FTSE -0,42), Nikkei +0,37. Plan K27/K42 en 41 eventos de HOLDOUT A5: potencia 0,235 (alfa=0,05) y 0,085 (LORD++ alfa=0,01094).
+  - Dónde: ES, NQ, YM, EMD, RTY, GC (M1 NT8) y DAX, EuroStoxx, FTSE, Nikkei (M1DK K58), 2008-01 → 2026-09 DESC+REP
+  - Siguiente: NO abrir HOLDOUT A5 (potencia K42 0,085 << 0,80 y t=1,45 no concluyente tras limpiar reuniones no programadas). Dejar sólo como seguimiento pasivo sin peso autónomo ni apertura.
+  - Evidencia: `docs/research/pre_fomc_limpio_20261127/RESULTADO.md`, `docs/research/pre_fomc_limpio_20261127/RESULTADO.json`
+- **Explicación de la ventaja de T (apertura NT8) por el flujo de rebalanceo de ETFs apalancados 3x (TQQQ/SQQQ, UPRO/SPXL/SPXU/SPXS, UDOW/SDOW, TNA/TZA) sobre futuros M1, 2010–2026-09 DESC+REP (PLAN_ESPIRAL #2)** (`F-T-MECANISMO-ETF-APALANCADOS`, 2026-11-28, sesion)
+  - Efecto: En orden cross-seccional (2021–2026-09 DESC+REP): RTY tiene ratio_3x = 5,09% (7,40% pre-2021, 990M USD/d), MAYOR que NQ (4,05%, 7.225M/d) y 10x mayor que ES (0,51%, 1.842M/d; YM 1,57%, EMD 0,00%), invirtiendo la predicción porque T es débil en RTY y fuerte en ES. Correlación Spearman mensual R vs ratio60_lag: NQ=-0,068, ES=+0,057 (65m DESC+REP). Presión causal día previo t-1->t alta vs baja: NQ t=1,29 (p=0,0991), ES t=0,25; alineación de signo en NQ FUNDEDSYNC_OPS t=0,86.
+  - Dónde: ETFs 3x Yahoo + futuros M1 NT8 (NQ, ES, YM, RTY, EMD) + SERIES_DIARIAS / FUNDEDSYNC_OPS, 2010 → 2026-09 DESC+REP
+  - Siguiente: La hipótesis de rebalanceo de ETFs 3x no explica ni la serie temporal ni el orden entre índices (RTY>NQ>>ES); mantener baja la confianza previa de T (sizing mínimo) hasta acumulación natural de forward.
+  - Evidencia: `docs/research/t_mecanismo_etf_apalancados_20261127/RESULTADO.md`, `docs/research/t_mecanismo_etf_apalancados_20261127/RESULTADO.json`
+- **Flujo agresor taker en Binance Spot virgen 2018-05..2020-12 (32m, 89 pares) + HOLDOUT A5 18m = N=50m limpios sin forward** (`F-CRIPTO-OFI-PRE-2017-2020`, 2026-11-28, sesion)
+  - Efecto: CONFIRMA fuera de muestra sin esperar forward: OFI1_TakerFlow_21d_Stag5d da 20pb Sh=1,16 t=1,89 (p=0,0293), 40pb Sh=1,02, corr_XSMOM=-0,034, Stouffer(32m Spot + 18m HO)=2,262 (p=0,01186); OFI_Canasta_InvVol (0,5317/0,4683) da Sh=0,93 t=1,52, los 3 años 2018-2020 positivos (+3051,6/+1989,3/+554,7), corr_XSMOM=-0,028, Stouffer N=50m z=2,049 (p=0,02025). Suma un segundo motor cripto independiente confirmado.
+  - Dónde: 89 pares Binance Spot (2018-05 -> 2020-12, < 2021-01-01) combinados con 18m HOLDOUT A5
+  - Siguiente: Mantener OFI_Canasta_InvVol congelada en seguimiento y cartera operativa Piloto Binance Futures USDTM junto a CR3.
+  - Evidencia: `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.md`, `docs/research/cripto_ofi_pre_2017_2020_20261128/RESULTADO.json`, `docs/research/espiral_fase3_sintesis_20261128/RESUMEN.md`
+- **Pre-confirmación en Binance Spot virgen 2018-05..2020-12 (32m) de CM4_Flow_Efficiency_14d congelada** (`F-CRIPTO-CM4-PRE-2017-2020`, 2026-11-28, sesion)
+  - Efecto: CONFIRMA_PRE (1 prueba EF3): a 20pb RT Spot da Sh=1,49, t=2,44 (p=0,0073), +363,2 USD/mes, MDD -2969, 40pb Sh=1,24 (t=2,03), todos los años positivos a 20pb y 40pb (2018:+2418,2, 2019:+2207,1, 2020:+6998,5), corr_BTC=+0,132, corr_OFI1=-0,041 (ortogonal a OFI1). Aclaración: comparte fuerte señal cross-sectional momentum en Spot (corr_XSMOM=+0,842, aunque supera a XSMOM_21d Sh=0,98 y MDD -3452). HOLDOUT A5 18m sigue 100% sellado.
+  - Dónde: 89 pares Binance Spot cacheados (< 2021-01-01, 32m primarios 2018-05 -> 2020-12)
+  - Siguiente: Evaluar junto a XSMOM_21d si CM4 reemplaza o pondera dentro del bloque momentum cripto antes de abrir HOLDOUT A5 (18m) en bloque.
+  - Evidencia: `docs/research/cripto_cm4_pre_2017_2020_20261128/RESULTADO.md`, `docs/research/cripto_cm4_pre_2017_2020_20261128/RESULTADO.json`
+- **Asignación por cuenta con creencias en vivo (no Sharpes de backtest): Carril 2 en FTMO Swing y cuenta propia, Bayes 75/25 con Macro RP, intradía CME en LucidFlex, piloto cripto 40/60 en Binance** (`F-CARTERA-OPERATIVA-TAMANOS-EN-VIVO`, 2026-11-28, sesion)
+  - Efecto: Carril 2 base en vivo Sh 0,50 (0,35–0,65); reconstrucción MTM exacta (3.740 operaciones), gap overnight y concurrencia medidos. Salvedad de Claude 28-nov: sus seis simuladores de cuenta no están calibrados (guarda K28 en rojo); los números por cuenta no son evidencia hasta calibrarlos (Lucid contra cartera_lucid._sim_cuenta, DLL intradía K57).
+  - Dónde: Cuentas FTMO Swing 100K, propia, LucidFlex 150K/25K, Binance USDT-M
+  - Siguiente: Calibrar los simuladores de cuenta (K28) y recién después usar los tamaños; operar con dinero real lo decide Nico
+  - Evidencia: `docs/research/cartera_operativa_20261127/RESULTADO.md`, `docs/research/auditoria_claude_20261128/REVISION_METASIMU_Y_FASE3.md`
+- **Momentum de serie de tiempo mensual (signo 12 meses, riesgo inverso a vol 63 d) en 14 ETFs de tasas, metales, energía, granos y divisas** (`F-TENDENCIA-NO-EQUITY-MENSUAL`, 2026-11-27, agente)
+  - Efecto: DESC de A5 (130 meses 2008–2026): +0,29 %/mes, t 0,96, Sharpe 0,29, MDE Sharpe 0,76; energía 40 % y metales 38 % de la ganancia (USO 37 %); pierde en 2021–2024; corr. mensual con Intradía +0,07. SIN_EVIDENCIA, viva (REP no leída, HOLDOUT sellado).
+  - Dónde: ETFs Yahoo ajustados 2005 → 2026-09, partición A5 por mes
+  - Siguiente: Retomar sólo con más información por mes (futuros reales, 40–60 mercados) o como filtro de régimen; nunca eligiendo energía y metales porque ganaron.
+  - Evidencia: `docs/research/tendencia_no_equity_20261127/RESULTADO.md`
+- **Tendencia (Donchian 1D, EMA 4H) y momentum transversal neutral en perpetuos USDT-M, universo top-25 punto en el tiempo (incluye monedas dadas de baja)** (`F-CRIPTO-TENDENCIA-DECORRELACIONADA-C`, 2026-11-27, agente)
+  - Efecto: Con 20 pb ida y vuelta + funding: 1/N DESC+REP +$76/mes sobre $10k (t 1,21, p 0,11); REP −$84 (las 3 reglas negativas en REP). Con las 8 monedas de hoy y sólo comisión la REP daba +$382: la réplica venía de la selección de monedas. Ninguna pasa BH q 0,10. Correlación con CME +0,02 (auditoría). Diagnóstico top-8 punto en el tiempo: REP −$28/mes con 20 pb y ≈ $0 con 10 pb → la REP positiva de la auditoría era selección de monedas (supervivencia), no amplitud.
+  - Dónde: Binance USDT-M 2021-01 → 2026-09, DESC y REP de A5 (HOLDOUT sellado)
+  - Siguiente: No sumar a la cartera ni abrir el HOLDOUT A5. Papel/forward sólo si Nico abre una cuenta cripto; una campaña nueva con reglas pre-registradas en DESC y su propia REP, sin re-optimizar éstas.
+  - Evidencia: `docs/research/cripto_pit_20261127/RESULTADO.md`, `docs/research/cripto_pit_20261127/RESULTADO_TOP8.md`
+- **C2_VZ y C2_EVRP (señal del VIX/GVZ de EE. UU.) aplicados a DAX, EuroStoxx, FTSE, Nikkei y oro M1 de Dukascopy: transferencia del mecanismo, no frente independiente** (`F-GLOBAL-VOLCOMP-M1DK-B`, 2026-11-27, sesion)
+  - Efecto: DESC+REP 109 meses: SR 0,45, t 1,37 (el t 2,39 es la subventana 2021–2026). Correlación mensual con C2_VZ+C2_EVRP de ES/NQ 0,48 (2014–2026), 0,37 (2021–2026); el 0,13 informado era contra Carril 2 sin VZ ni EVRP. Costo 8 pb no canónico; EuroStoxx y FTSE negativos a 16 pb.
+  - Dónde: DAX, EuroStoxx, FTSE, Nikkei, XAUUSD M1DK, 2014-07 → 2026-09, DESC y REP de A5
+  - Siguiente: Medir con costos canónicos (NKD, GC; componer FDAX/FESX/Z si se operan) y, si entra a un pozo de apertura, con su correlación real con Carril 2 completa en el plan de potencia.
+  - Evidencia: `docs/research/auditoria_claude_20261127/REVISION_CLAUDE.md`, `docs/research/frentes_ortogonales_20261127/RESULTADO.md`
+- **Canasta Carril 2 Sellada 16 (swing en futuros ES/NQ/YM/RTY/GC, sin VZ/EVRP) confirmada en HOLDOUT A5 (63 meses, K27 autorizado por Nico)** (`F-CANASTA-CARRIL2-HOLDOUT-A5`, 2026-11-27, nico)
+  - Efecto: HOLDOUT A5 (63m, 902 ops): Sh=1.057, t=2.42, p=0.0077, 14/16 series+, MDD@10%=-9.30%, Stouffer=3.13 -> CONFIRMA (21-26 18m Sh=1.451, t=1.78). RETENCION 123% vs DR (0.857). TERMINAL >= 2026-10-01 sellado.
+  - Dónde: ES, NQ, YM, RTY, GC (M1 NT8 D1), 2006 -> 2026-09 (HOLDOUT A5 63m)
+  - Siguiente: Activar en cuenta de broker personal con margen overnight (no Lucid) junto a Macro RP y vigilar en TERMINAL/forward.
+  - Evidencia: `docs/research/canasta_amplia_20261127/RESULTADO_HOLDOUT_CARRIL2.md`, `docs/research/canasta_amplia_20261127/HOLDOUT_CARRIL2.json`
+- **CRIPTO-PIT v3 (226 perpetuos PIT ex-TradFi, 20 bps + funding): evaluacion unica en HOLDOUT A5 (18m, K27 autorizado por Nico)** (`F-CRIPTO-PIT-V3-HOLDOUT-A5-B`, 2026-11-27, sesion)
+  - Efecto: CR3_Canasta_InvVol: Sh=0.493, t=0.60, p=0.2732, MDD=-7.27% -> NO_CONCLUYENTE (retencion 38% vs DR 1.289 inflado por REP iterada v1-v3; corr_H=-0.27 vs Carril2 y -0.37 vs MacroRP). CR3_XSMOM_21d sostuvo Sh=0.85 (t=1.04) mientras CR3_BAB_LowVol dio Sh=0.00.
+  - Dónde: Binance USDT-M PIT 226 monedas (2021-01 -> 2026-09 HOLDOUT A5 18m)
+  - Siguiente: Mantener CR3_XSMOM_21d como pata principal en Binance; vigilar BAB_LowVol antes de asignarle peso pleno en vivo.
+  - Evidencia: `docs/research/holdout_a5_nocme_20261127/RESULTADO.md`, `docs/research/holdout_a5_nocme_20261127/HOLDOUT_NOCME_RESULTADO.json`, `docs/research/cripto_pit_v3_20261127/RESULTADO.md`, `docs/research/cripto_pit_v3_20261127/RESULTADO.json`
+- **CRIPTO-OFI-PIT no-OHLC (taker buy/sell 226 perpetuos PIT, cero iteracion REP): evaluacion unica en HOLDOUT A5 (18m, K27)** (`F-CRIPTO-OFI-HOLDOUT-A5-B`, 2026-11-27, sesion)
+  - Efecto: OFI_Canasta_InvVol: Sh=1.133, t=1.39, p=0.0826, MDD=-3.97%, Calmar=2.86, 83.3% anios+ -> NO_CONCLUYENTE por N=18 (retencion 190% vs DR 0.596). OFI1/2/3 todos Sh=1.01-1.02 a 20 bps (OFI1 Sh=0.94 aun a 40 bps); corr_H -0.02..+0.05 vs los otros 3 frentes.
+  - Dónde: Binance USDT-M PIT 226 monedas taker_buy_quote_volume + count (2021 -> 2026-09 HOLDOUT A5 18m)
+  - Siguiente: Frente crypto prioritario junto a XSMOM en Binance; seguimiento abierto en TERMINAL >= 2026-10-01.
+  - Evidencia: `docs/research/holdout_a5_nocme_20261127/RESULTADO.md`, `docs/research/holdout_a5_nocme_20261127/HOLDOUT_NOCME_RESULTADO.json`, `docs/research/cripto_ofi_20261127/RESULTADO.md`, `docs/research/cripto_ofi_20261127/RESULTADO.json`
+- **Apertura unica conjunta HOLDOUT A5 No-CME (Carril 2 + Macro RP + Cripto v3 + Cripto OFI) con K27 autorizado por Nico: 5/5 carteras CONFIRMAN (< 2026-10-01)** (`F-HOLDOUT-A5-NOCME-CONJUNTO-B`, 2026-11-27, sesion)
+  - Efecto: CONFIRMA Super_v3_Clean63m_EQ (63m Sh=0.829, t=1.90, p=0.0287), Clean63m_HRP (Sh=0.814, t=1.86), Pool_NoCME_Dyn_4F_63m (63m Sh=0.923, t=2.12, p=0.0172, Stouffer=2.84), Super_v3_NoCME_EQ (18m Sh=1.583, t=1.94, p=0.0262, MDD=-4.97%), Super_v3_NoCME_HRP (18m Sh=1.538, t=1.88, p=0.0298, MDD=-5.75%, retencion 99%). Fisher 4F p=0.0082 (Clean63m p=0.0111). Diag3Pos EQ Sh=1.106 (t=2.53). TERMINAL sellado.
+  - Dónde: Futuros M1 NT8 + ETFs adjclose 20y + Binance PIT Crypto + OFI (< 2026-10-01)
+  - Siguiente: Activar arquitectura ejecutable separada (Intradia8 en LucidFlex 150K 2 micros; Carril 2 + Macro RP en IB; XSMOM + OFI1 en Binance) bajo vigilancia continua en TERMINAL >= 2026-10-01 sin tocar parametros.
+  - Evidencia: `docs/research/holdout_a5_nocme_20261127/RESULTADO.md`, `docs/research/holdout_a5_nocme_20261127/HOLDOUT_NOCME_RESULTADO.json`, `docs/research/HOLDOUT_VENTANAS.jsonl`, `docs/research/supercartera_v3_20261127/RESULTADO.md`, `docs/research/supercartera_v3_20261127/SUPERCARTERA_V3.json`
+- **Ratio ley NY / ley local de bonos soberanos argentinos con el mismo flujo (GD/AL) vuelve a su media de 20 ruedas** (`F-RATIOS-BONOS-AR-PRIMA-LEY`, 2026-11-27, sesion)
+  - Efecto: Diario 2021-09 → 2026-11 (data912), salto de 1 rueda: DESC 4/4 pares nominados (t −1,5 a −2,8), REP replica en GD35/AL35 (t −2,93), GD41/AL41 (−2,26) y GD38/AE38 (−1,90); GD30/AL30 no (t +0,14). Vida media de 7 a 24 ruedas. El efecto se concentra con cepo (2021–2023, desvío de 2 sd 4–6 %); desde 2025-04 el desvío es de 0,8–1,7 % y no hay reversión significativa (t +0,11 a −1,53). Costo de ida y vuelta ≈ 0,36 %.
+  - Dónde: AL30, GD30, AL35, GD35, AE38, GD38, AL41, GD41 en pesos (BYMA, cierres diarios)
+  - Siguiente: La versión operable es intradía: grabar puntas hacia adelante (data912 /live o IOL) y medir en el régimen actual; con cierres diarios hoy no hay evidencia. Decisión de Nico.
+  - Evidencia: `docs/research/bonos_ratios_20261127/RESULTADO.md`, `docs/research/bonos_ratios_20261127/RESULTADO.json`
+- **Canasta CRIPTO-PIT v3 (XSMOM + BetaNeut + BAB, pesos congelados) en el tramo anterior a su muestra (2019-10 → 2020-12), recortada desde el primer día activo** (`F-CRIPTO-V3-2019-FUERA-DE-MUESTRA-B`, 2026-11-27, sesion)
+  - Efecto: Excluidos 2020-01..03 con 0,0 exactos (< 10 contratos elegibles), sobre los 6 meses activos reales (2020-05 → 2020-10, 20 pb + funding): +351,5 USD/mes, Sh=2,45, t=1,73 (p=0,0414), 5/6 meses positivos (sensibilidad post hoc, antes t=1,64 sobre los 9 meses pre-registrados). Revisión Claude: el veredicto pre-registrado sigue NO_CONCLUYENTE; excluir los meses en cero después de ver el resultado no es admisible y n=6 no alcanza (potencia declarada «control de signo»). Convergencia en dos tramos vírgenes (2020 y HOLDOUT A5 2021–2026): XSMOM gana en ambos (2020 t=2,67 / HOLDOUT Sh=0,85) mientras BAB LowVol falla en ambos (t=-0,26 / Sh=0,00). DSR simétrico sin doble castigo al HOLDOUT: DESC+REP 0,698 y HOLDOUT 0,721.
+  - Dónde: Perpetuos USDT-M de Binance, universo PIT top-25 (2020-05 → 2020-10 activos)
+  - Siguiente: Priorizar CR3_XSMOM_21d + CRIPTO_OFI en Binance y vigilar BAB_LowVol antes de darle peso pleno en vivo.
+  - Evidencia: `docs/research/cripto_v3_2019_20261127/RESULTADO.md`, `docs/research/cripto_v3_2019_20261127/RESULTADO.json`, `docs/research/confianza_sin_forward_20261127/DSR_HAIRCUT.json`
+- **Reloj horario FX K58 (EURUSD/USDJPY Dukascopy), oro Asia/Londres vs COMEX NY, rebalanceo Treasury fin de mes (TLT/IEF) y XS-Momentum 12 ETFs non-equity (2006-01→2026-09, DESC+REP 186m, HOLDOUT 63m sellado)** (`F-FX-MACRO-FIX-20Y`, 2026-11-27, sesion)
+  - Efecto: K58 superado minuto a minuto tras corregir Dukascopy=-7h→America/New_York (invierno corr=0,9255, gap DST US-UE mar corr=0,9863, verano corr=0,8548, desfase=0). FXF1 reloj FX pierde neto (DR Sh=-0,938 t=-3,69, 1002x/año); FXF4 XS-Mom non-equity cae en REP (-1,112, DR=-0,001); FXF2 oro ovn-shortRTH da DR=+0,306 (la pierna overnight larga da +1,281 t=5,04, pero el short COMEX RTH +0,068 y doble fricción 501x/año matan el neto a 2x=-0,409); FXF_Canasta_InvVol cae en REP (-0,737, DR=0,265). Sobrevive estable FXF3_Treasury_MonthEnd_Rebal (DESC=0,427, REP=0,254, DR=0,394 t=1,55, corrMVC=-0,023, corrMRV3=-0,141, corrSPY=+0,014): sumada al pool sellado (MVC+MRV+FXF3, 63m HO sellados) eleva K27 1,0x a 0,783 (40/40/20: 0,791) y N_eff 5F a 4,62/5,00.
+  - Dónde: EURUSD/USDJPY/XAUUSD M1 Dukascopy + 12 ETFs non-equity 2006-01 → 2026-09 (186m DESC+REP)
+  - Siguiente: No repetir rotación intradía FX Breedon-Ranaldo (FXF1) ni shorts COMEX diarios por fricción (500–1000x/año). Conservar FXF3_Treasury_MonthEnd_Rebal como pata ortogonal candidata de baja rotación (24,2x/año) y mantener HOLDOUT A5 sellado.
+  - Evidencia: `docs/research/fx_macro_fix_20261127/RESULTADO.md`, `docs/research/fx_macro_fix_20261127/RESULTADO.json`, `docs/research/espiral_fase2_sintesis_20261127/RESUMEN.md`
+- **Transferencia congelada de Carril 2 (9 reglas de tools/carril2.py) a E-mini S&P MidCap 400 (EMD, M1 NT8, 2006–2026-09) contra control N exacto (K33 costo estimado declarado)** (`F-CARRIL2-EMD-VIRGEN`, 2026-11-27, sesion)
+  - Efecto: En la muestra completa virgen (249m), nucleo_5 (IBS,D7,TT,TOM,VBB) da Sh=0,611 (t=2,78) vs control N Sh=0,095 (diff +0,443, t=2,02, p=0,0218). Pero en el criterio de refutación post-2009 (213m) el exceso cae a NO_CONCLUYENTE (Sh=+0,220, t=0,93; todas_9 2009+ diff Sh=+0,097, t=0,41; 2019+ -0,217). En HOLDOUT (63m): nucleo_5 +0,364 (diff +0,169 t=0,39). Valida el mecanismo en un índice que nunca se usó y confirma la calibración conservadora de tamaño en vivo de Carril 2 (0,4–0,6). Auditoría Claude 2026-11-28: «todo» y «desde 2009» incluyen meses HOLDOUT de A5 sin apertura registrada; se lee en DESC (t 2,06) y REP (t 0,46): NO_CONCLUYENTE.
+  - Dónde: EMD M1 NT8 (2006-01 → 2026-09), fricción estimada K33 base 0,4378 pts
+  - Siguiente: Usar como evidencia confirmatoria de mecanismo global (~0,4–0,5 Sh neto esperado, inferior en post-2009) sin sobreponderar Carril 2 en sizing en vivo.
+  - Evidencia: `docs/research/carril2_emd_20261127/RESULTADO.md`, `docs/research/carril2_emd_20261127/RESULTADO.json`
+- **Reglas congeladas CR3_XSMOM_21d_Stag5d y CR3_XSMOM_BetaNeut_Stag5d en Binance Spot USDT PIT (2017-10 → 2019-08, 64 pares cargados, 20 pb RT, 0 funding, muestra primaria K60 completa)** (`F-CRIPTO-XSMOM-SPOT-2017-2019`, 2026-11-27, sesion)
+  - Efecto: En los 23 meses pre-registrados (sin excluir ceros de 2017-10..2018-06 con n<10 por regla K60): XSMOM_21d Sh=0,44 (t=0,61, p=0,2698; ex-2017 20m Sh=0,47 t=0,61; pierna corta +0,34 vs larga -0,06); BetaNeut Sh=0,45 (t=0,62; ex-2017 Sh=0,48). Sensibilidad live30+n>=6 consistente en signo positivo; alta volatilidad en Q2-2019 (-2.557 USD mayo–ago). Veredicto honesto: NO_CONCLUYENTE por potencia insuficiente (t=0,61), aunque consistente en signo positivo ex-2017.
+  - Dónde: Binance Vision Spot USDT 1d PIT (2017-08 → 2019-08, 64 pares)
+  - Siguiente: No sobrevender como confirmación estadística (t=0,61); la única vía pendiente en cripto para ampliar muestra ortogonal sigue siendo Binance futures daily/metrics (OI y Top-Trader L/S) y forward en CR3_XSMOM + OFI.
+  - Evidencia: `docs/research/cripto_xsmom_spot_2017_2019_20261127/RESULTADO.md`, `docs/research/cripto_xsmom_spot_2017_2019_20261127/RESULTADO.json`
 - **Caída 2026Q2-Q3 de las estrategias de la mañana (RQ5, ES5N, Franklin, T_ES): ¿sizing o precio?** (`F-CAIDA-2026-PRECIO-NO-SIZING`, 2026-11-25, sesion)
   - Efecto: La caída está en R/op (independiente del sizing): RQ5_ES +0,086->-0,109, RQ5_NQ +0,115->-0,093, ES5N +0,123->-0,246, Franklin +0,049->-0,065, T_ES +0,194->-0,054; con riesgo constante sigue negativa. Apertura: continuación de la ruptura normal/alta (NQ p55, ES p82); ES eficiencia p99 con autocorrelación 5 min p7,7 (más reversión de corto plazo); NQ movimiento nocturno p94,5. Subieron las que mantienen overnight (SOM sin_finde, C2_VZ) y R.
   - Dónde: NQ y ES M1 NT8 2018-2026-09; corridas NT8 1 contrato
@@ -540,10 +895,95 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (67)
+## NO_REPETIR (84)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
+  - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
+  - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
+  - Siguiente: Usar el motor sólo en índices de EE.UU.; no repetir la transferencia con el mismo motor sin una hipótesis nueva
+  - Evidencia: `docs/research/motor_mini_builder_transferencia_20261205/RESULTADO.md`, `docs/research/motor_mini_builder_transferencia_20261205/resultados/MOTOR_MINI_BUILDER_GC.json`
+- **Cambiar la selección del Mini-Builder (sin cruces entre meses, diversificada K=10, ranking conjunto de NQ+ES+YM) eligiendo en meses DESC pares y evaluando en los impares** (`F-MOTOR-MINI-BUILDER-MEJORAS-DESC`, 2026-12-05, humano)
+  - Efecto: Ninguna de las 4 variantes supera a sus 19 nulas (p_Fisher 0,38–0,99); la congelada queda debajo de la mediana nula en los tres índices: con la mitad de los meses elige cortos de tendencia en ES/YM que pierden
+  - Dónde: familia MOTOR_MINI_BUILDER_MEJORAS
+  - Siguiente: No pasar la salida del Mini-Builder a forward; corregir primero el catálogo (bloques diarios a 1 h, salidas CPU) y medir cada bloque contra su placebo
+  - Evidencia: `docs/research/motor_mini_builder_mejoras_20261205/RESULTADO.md`
+- **Generador viable multiclase v3 (reglas de sesión genéricas: reversión tras noche/Londres/Asia/falso quiebre/viernes/lunes, compresión, víspera) medido como proceso con el validador causal por orígenes contra placebos de dirección, DESC** (`F-PROCESO-GENERADOR-V3-SIN-VENTAJA`, 2026-12-05, humano)
+  - Efecto: Sin ventaja: P1 (61 reglas) Sharpe OOS −0,70, percentil 0,40; P2 ampliado (272 reglas, 685 ops/mes) −0,03, percentil 0,85, p 0,19; placebo medio negativo (fricción). Ampliar ayuda relativo pero la materia prima no tiene dirección; el selector por t elige reglas raras (4,4 ops/mes)
+  - Dónde: docs/research/proceso_generador_viable_20261205/RESULTADO.md
+  - Siguiente: No usar el v3 de sesión genérica como fábrica. Medir con tools/proceso_generador.py un universo de materia prima con prima conocida (IBS, fin de mes en ventana, SOM/Franklin, mecanismos E); recién con ventaja, probar un selector por información por mes
+  - Evidencia: `docs/research/proceso_generador_viable_20261205/RESULTADO_P1.json`, `docs/research/proceso_generador_viable_20261205/RESULTADO_P2.json`, `docs/research/proceso_generador_viable_20261205/PREREGISTRO.md`
+- **Builder intradía con los mecanismos con señal como bloques (SOM, Franklin, RQ5, NYO, IBS; 5 contextos, 7 salidas de sesión, 350 reglas), elige 6 por t en DESC, contra 99 nulos por franja horaria por índice, lectura única en REP de NQ/ES/YM/RTY** (`F-MOTOR-MINI-BUILDER-INTRADIA-REFUTA`, 2026-12-05, humano)
+  - Efecto: REFUTA: p_Fisher 0,88; real por debajo de la mediana nula en ES, YM y RTY; R neto real −0,02 a −0,11 en los 4. Los nulos eligen las mismas familias que la real: el t de DESC de estas reglas es ruido. Descriptivo: SOM compra NQ +0,07 (exceso +0,06, t 1,25) y NYO compra YM +0,07 (exceso +0,08, t 1,8), coherentes con su evidencia suelta
+  - Dónde: docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md
+  - Siguiente: No volver a armar un builder que elija por t entre cientos de reglas con efectos de ≈ 0,04 R/op. Para props: pocas reglas pre-especificadas (SOM NQ, NYO YM/ES, RQ5 régimen, Franklin), cada una confirmada con potencia, y canasta por diversificación
+  - Evidencia: `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.md`, `docs/research/motor_mini_builder_intradia_20261205/RESULTADO.json`, `docs/research/motor_mini_builder_intradia_20261205/PREREGISTRO.md`
+- **Momentum de la última media hora (Gao y otros 2018: signo de r1 10:00 vs cierre previo, de rp 15:00–15:30, o ambos), entrada 15:30, salida 16:00, stop 0,5 ATR, NQ/ES/YM/RTY M1 A5 DESC 2008–2025** (`F-EOD-MOM-M1-FRICCION`, 2026-12-05, humano)
+  - Efecto: Neto −0,018 a −0,062 R/op en 12/12 (t −1,9 a −8,5, n hasta 2.433, potencia 0,99): REFUTADA neto. Exceso sobre la exposición de la franja +0,002 a +0,019 en 11/12 (mejor YM RP t 2,05): el mecanismo existe (≈ 0,01 R) pero el viaje de media hora cuesta ≈ 0,05 R
+  - Dónde: docs/research/eod_momentum_m1_20261205/RESULTADO.md
+  - Siguiente: No como entrada ni bloque del builder. Hipótesis nueva sin costo de viaje: mantener hasta las 16:00 las posiciones intradía abiertas que van a favor del día (r1 con el lado) y cerrar antes las que van en contra, sobre Franklin/T en tabla no mirada
+  - Evidencia: `docs/research/eod_momentum_m1_20261205/RESULTADO.md`, `docs/research/eod_momentum_m1_20261205/DESC.json`, `docs/research/eod_momentum_m1_20261205/PREREGISTRO.md`
+- **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
+  - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
+  - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
+  - Siguiente: No repetir la grilla de 6.930 en otros activos. Si se sigue: pocas hipótesis con mecanismo declarado; la ruptura de ny_open se puede probar como una sola hipótesis en ES/YM DESC (no minados)
+  - Evidencia: `docs/research/mini_builder_m1nt8_nq_v2/MINI_BUILDER_RESULTADOS.md`, `docs/research/mini_builder_m1nt8_v2/PREREGISTRO.md`
+- **Oro (GC) intradía, una decisión por día: fixings de Londres, noche vs COMEX, momentum, almuerzo, dato 08:30, hora grande, compresión GVZ/realizada, Asia, Londres→NY, viernes, post-COMEX (19 reglas que pasan fricción, stop 0,75·ATR20, salida por hora)** (`F-ORO-INTRADIA-NO-PAGA-COSTO`, 2026-12-01, sesion)
+  - Efecto: DESC A5 2008–2025 (Kaggle M1NT8): 0/19 nominadas; brutos −0,04…+0,02 R con MDE 0,014–0,07 en las frecuentes; fricción ≈ 0,04 R → neto −0,02…−0,08. La venta hacia los fixings supera a su control (PM +0,018 p 0,043; AM +0,013 p 0,025) pero no pasa BH ni calibra: sesgo de horario, no operable
+  - Dónde: GC M1 de NT8 2008–2025
+  - Siguiente: No repetir reglas intradía de una decisión por día en oro con salida por hora; el oro vuelve a escalas largas (tendencia) o a ejecución de menor fricción. El sesgo de fixings sólo como información de horario.
+  - Evidencia: `docs/research/oro_a5_20261201/RESULTADO.md`, `docs/research/oro_a5_20261201/DESC.json`
+- **Gaussian Trend H4 (V136/V137, salida genérica 3R/1R/tope) como estrategia NETA en 8 mercados no accionarios** (`F-GAUSSIAN-H4-NO-PAGA-FUERA-DE-INDICES`, 2026-12-01, sesion)
+  - Efecto: Bruto se transfiere (V137 +0,085 R, 7/8 mercados; supera al control de exposición t 3,15 / 2,13) pero neto −0,013 / −0,054 R (fricción ≈ 0,09 R); decae desde 2015. Confianza BAJA
+  - Dónde: 8 mercados no accionarios (Dukascopy M1, H4)
+  - Siguiente: Sólo con más recorrido por operación frente a la fricción (regla nueva pre-registrada); la versión en índices/oro sigue viva
+  - Evidencia: `docs/research/gaussian_h4_sin_forward_20261201/RESULTADO.md`
+- **C2_IBS, C2_D7, C2_TT y C2_TOM sin ventaja neta en FXE, FXY, FXA, FXB, UUP, SLV, USO y DBC** (`F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES`, 2026-11-30, sesion)
+  - Efecto: Canasta 11 ETF, 290 meses, 3 pb + exceso de caja: Sharpe −0,32 (t −1,57) EN_CONTRA; FX bruto −0,02 y neto −0,82 (t −3,72); materias primas bruto 0,09. En Tesoros el bruto existe: 0,68 (t 3,36), 0,43 en exceso (t 2,1), 0,28 con 1,5 pb, 0,13 con 3 pb.
+  - Dónde: FXE FXY FXA FXB UUP SLV USO DBC (diario Yahoo ajustado 2006–2026)
+  - Siguiente: No transferir Carril 2 a FX ni materias primas. En Tesoros: medir con costo real de ZN/ZF, junto con la regla de fin de mes, en forward
+  - Evidencia: `docs/research/carril2_multiclase_20261130/RESULTADO.md`, `docs/research/carril2_multiclase_20261130/RESULTADO.json`
+- **La ventaja de C2_VZ (compra con compresión de VXN/VIX y VIX9D) se cobra de noche; la versión intradía de sesión regular (compra 09:31, stop 0,5 ATR20, salida 15:55) no tiene ventaja** (`F-C2VZ-VENTAJA-NOCTURNA`, 2026-11-30, sesion)
+  - Efecto: DESC A5 2011–2026, 4 índices: días comprados noche +0,067 ATR (t 3,72), sesión regular −0,005 (t −0,19); intradía neto −0,036 R (n 1.597, IC95 −0,105/+0,033, MDE 0,087), control −0,061
+  - Dónde: NQ, ES, YM, RTY (C2_VZ y su versión intradía de sesión regular)
+  - Siguiente: No proponer C2_VZ intradía en sesión regular; la única versión compatible con prop es dentro de la sesión CME (18:00 → 09:30) y se prueba sólo en REP de A5 con pre-registro propio
+  - Evidencia: `docs/research/c2vz_intradia_20261130/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO.json`
+- **4 flujos institucionales 20 años TradFi (Pensión 60/40 fin de mes, ciclo OpEx/VIX, Oro Overnight vs BH, eVRP cross-index CBOE) en DESC+REP 186m (HOLDOUT 63m sellado)** (`F-FLUJOS-INST-20Y`, 2026-11-28, sesion)
+  - Efecto: Descarte limpio sin forward: INST1_Pension_60_40_Rebal DR Sh=+0,056 (t=0,22, 2x=-0,074, superado por placebo mid-month +0,193, Intl -0,286); INST2_OpEx_Cycle_Spread DR Sh=-0,528 (t=-2,08, pre-OpEx excess -0,316, M1DK -0,332); INST3_Gold_Metals_Ovn_vs_BH DESCARTA_DERIVA_BH (GC_Ovn_Excess_BH_Mini DR=-0,383 t=-1,51 2x=-1,431, Micro=-0,541 t=-2,13, vs RTH=-0,449, WTI=-0,493, beta_C2C=0,449 — aunque XAUUSD 2pb dio +0,403, en futuros reales CME pierde contra BH); INST4_CBOE_CrossIdx_eVRP_Neut DR Sh=-0,035 (t=-0,14, 2x=-0,191).
+  - Dónde: ETFs SPY/TLT/IEF + futuros CME ES/GC/MGC + M1DK XAUUSD/WTI + CBOE VIX/VXN/RVX (2006..2026-09, 186m DESC+REP)
+  - Siguiente: No repetir Pension 60/40 fin de mes, OpEx Spread, Oro Overnight (FXF2 cerrado como deriva de Buy&Hold en CME) ni eVRP cross-index CBOE.
+  - Evidencia: `docs/research/flujos_inst_20y_20261128/RESULTADO.md`, `docs/research/flujos_inst_20y_20261128/RESULTADO.json`
+- **Barrido de 6 mecanismos canónicos (Donchian, ORB, overnight, volbreak, fade, precierre) en 15 mercados M1 + 8 M1DK, eligiendo los positivos en DESC y REP** (`F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA`, 2026-11-27, agente)
+  - Efecto: Corrección 2026-11-27: no está al nivel del azar. 8 positivos en DESC y REP contra 3,9 esperados (Fisher una cola p 0,014); la persistencia más fuerte es la de los negativos (overnight ES/EMD/FTSE pierden en ambos). Ninguno con t ≥ 2 en REP; el mejor (CME_RTY_OVN_RAW, DESC t 2,17, REP 0,61) necesita 228 meses para decidir (K27).
+  - Dónde: 15 mercados M1 Kaggle + 8 M1DK, 2012 → 2026-09, A5 DESC/REP
+  - Siguiente: No elegir sobrevivientes de una grilla de mecanismos genéricos; si se sigue, una hipótesis única con más información por mes (canasta multi-activo pre-registrada).
+  - Evidencia: `docs/research/auditoria_cartera_20261126/REVISION_CLAUDE.md`, `docs/research/auditoria_cartera_20261126/RESULTADO.md`
+- **Usar futuros continuos =F de Yahoo Finance (CL=F, NG=F, RB=F, etc.) para medir tendencia o breakouts no-equity** (`F-YAHOO-FUTUROS-ROLL-NO-AJUSTADO`, 2026-11-27, sesion)
+  - Efecto: Empalmes crudos sin back-adjustment generan saltos diarios ficticios (NG=F 208 dias >8% / 31 >15%, CL=F 78 >8%, RB=F 67 >8%; paridad M1 solo 0.76); invalida tanto aprobaciones como rechazos
+  - Dónde: 22 futuros continuos Yahoo =F (2004-2026)
+  - Siguiente: Re-evaluar futuros no-equity unicamente con series back-adjusted reales (Stooq/Databento/NT8 continuo ajustado) o M1 continuos sin roll
+  - Evidencia: `docs/research/auditoria_claude_20261127/RESULTADO.md`, `docs/research/auditoria_claude_20261127/FUTUROS_NO_EQUITY_V2.json`
+- **T (ruptura de apertura) y R (AtrPhase) de la cartera NT8, congelados, en índices europeos (DAX, FTSE, CAC, EuroStoxx) con apertura local alineada a 09:30 NY** (`F-TR-NO-TRANSFIERE-EUROPA-B`, 2026-11-27, sesion)
+  - Efecto: Auditoría de fricción: restar 1,5455 pts fijos (calibrados a NQ 15.000 pts) sobre precios de 2010–2019 (2.200–4.500 pts) infló el costo a 0,12–0,14 R/op (3,5–5x), exagerando t=-4,57. Con fricción proporcional (~1 pb RT), T+R da t=-1,37 (Sh=-0,34; 1/sd t=-1,11) y bruto t=+1,05 (T t=+1,03, R t=+0,39). Pero en 2020–2026 (sin distorsión de escala), el bruto en Europa sigue ≈ 0 (DAX -0,0012, CAC +0,0104, FTSE -0,0069 vs +0,164/+0,215 en NQ): no transfiere.
+  - Dónde: HistData M1 CFD GRXEUR, UKXGBP, FRXEUR, ETXEUR; arnés C# de la cartera
+  - Siguiente: No transferir T y R a otros índices; mantener sizing prudente (2 micros) en LucidFlex mientras el forward de NQ acumula muestra. Diagnosticar T_EuroStoxx=0 ops.
+  - Evidencia: `docs/research/trz_extranjeros_20261127/RESULTADO.md`, `docs/research/trz_extranjeros_20261127/RESULTADO.json`, `docs/research/trz_extranjeros_20261127/CALIBRACION.json`, `docs/research/trz_extranjeros_20261127/AUDITORIA_FRICCION.json`
+- **Rebalanceo continuo diario lineal sin banda muerta de ratios de bonos AR (w=0,5−0,3·clip(z/2,−1,1), 15/7 ruedas, ejecución al cierre t+1) y swing diario de GD30/AL30 sin cepo** (`F-BONOS-ROTACION-SWING-SPREAD-B`, 2026-11-27, sesion)
+  - Efecto: La rotación continua diaria generó churn de 10,5–11,1 %/día (~220 %/mes) sobre spreads post-cierre BYMA (19:07 BA), volviendo negativo un bruto DESC positivo en 3/4 pares (GD30/AL30 +0,37 %/m t=2,88; GD35/AL35 +0,22 %/m t=2,48). En REP, el bruto de GD30/AL30 cayó a +0,01 % (t=0,04) por compresión de brecha sin cepo. Medición grabada en rueda (Masella) confirma spread medio intradía de 0,10 pp en GD30/AL30 vs 0,31 pp post-cierre. Revisión Claude 28-nov: con costo de rueda medido (×0,4), GD30/AL30 DESC +0,25 %/mes (t 2,01), REP 11 meses sin potencia: NO_CONCLUYENTE para ese par (la canasta sigue EN_CONTRA).
+  - Dónde: GD30/AL30, GD35/AL35, GD38/AE38, GD41/AL41 en pesos, diario data912, 2021-09 → 2026-09 (DESC y REP de A5)
+  - Siguiente: No repetir rebalanceo continuo diario ni swing GD30/AL30 post-cepo. Para swing eventual en GD35/38/41 usar banda muerta (|z|>=1,5) + spreads de rueda; para intradía usar TradingView+Masella o BYMA Market Data.
+  - Evidencia: `docs/research/bonos_rotacion_20261127/RESULTADO.md`, `docs/research/bonos_rotacion_20261127/RESULTADO.json`
+- **Carry puro y reversión por shock de funding rate 8h + XSMOM filtrado por carry en 226 perpetuos USDT-M PIT de Binance (2021→2026-09, 39m DESC + 12m REP = 51m DR, HOLDOUT 18m sellado, escalonado 5d, neto 20 pb RT + funding real)** (`F-CRIPTO-FUNDING-CARRY-PIT`, 2026-11-27, sesion)
+  - Efecto: DESC+REP (51m, HOLDOUT 18m sellado): carry puro CFC1 Sh=-0,20 (t=-0,41) y reversión por shock CFC2 Sh=+0,06 (t=+0,12) no generan ventaja neta tras fricción. XSMOM filtrado por carry CFC3 alcanza DESC Sh=+1,24 pero colapsa en REP Sh=-1,03 (DR Sh=+0,68, t=+1,40; corr_CR3=+0,441, corr_OFI=+0,518). Canasta CFC (100% CFC3): +257,3 USD/m, Sh=0,68, p=0,0802.
+  - Dónde: 226 perpetuos USDT-M PIT de Binance Vision, 2021 → 2026-09 (DESC 39m + REP 12m de A5)
+  - Siguiente: No repetir carry puro ni reversión por shock de funding 8h sin otro filtro. Próximo paso ortogonal en cripto: evaluar Open Interest y Top-Trader Long/Short ratio diarios (data.binance.vision/data/futures/um/daily/metrics, HTTP 200 verificado).
+  - Evidencia: `docs/research/cripto_funding_carry_20261127/RESULTADO.md`, `docs/research/cripto_funding_carry_20261127/RESULTADO.json`
+- **Topes en puntos fijos de T (stop ≤ 100 pts) y F (riesgo ≤ 125 pts) escalados por precio / mediana 2022-01→2025-08** (`F-ADAPTAR-TOPE-PUNTOS-T-F`, 2026-11-26, humano)
+  - Efecto: T: Sharpe 1,26 → 1,09 (2022+: 2,60 → 2,22); F: 0,22 → 0,17 aunque recupera frecuencia (2026: 18 → 77). No se adopta: el tope fijo activo es parte de cómo gana T hoy.
+  - Dónde: NQ M1 de NT8, 2012 → 2026-09, USD con 1 MNQ
+  - Siguiente: No escalar topes por precio sin medir. Pendientes: O (tamaño fijo) y E (stop/objetivo en puntos). Corregir el riesgo de T en fundedsync_main (_orb_t usa el tope fijo).
+  - Evidencia: `docs/research/adaptar_presente_20261126/RESULTADO.md`
 - **Entrar en el retroceso (límite a k=0,25/0,50 del riesgo, 30 min) en vez de en la ruptura, para T_NQ, RQ5_NQ y RQ5_ES** (`F-ENTRADA-RETROCESO-SELECCION-ADVERSA`, 2026-11-25, sesion)
   - Efecto: DESC: diferencia mensual −0,6 a −2,3 R (p 0,81–1,00); REP también negativa salvo RQ5_ES k0,25 (+0,11). Se llena sobre las que iban a perder (R original −0,15 a −0,49) y pierde las ganadoras.
   - Dónde: NQ/ES, corridas NT8 2020–2025

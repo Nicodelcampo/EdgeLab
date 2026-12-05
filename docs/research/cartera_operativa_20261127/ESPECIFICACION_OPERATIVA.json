@@ -1,0 +1,296 @@
+{
+  "estado": "VIGENTE_DISENO_OPERATIVO",
+  "plan_ref": "docs/research/PLAN_ESPIRAL_20261127.md #6",
+  "fecha_corte_datos": "2026-09-30",
+  "terminal_sellado": true,
+  "creencias_en_vivo": {
+    "Carril2_Sell16": {
+      "nulo": 0.0,
+      "pesimista": 0.35,
+      "base": 0.5,
+      "optimista": 0.65,
+      "ref_ho": 1.06
+    },
+    "Macro_RP_Canasta": {
+      "nulo": 0.0,
+      "pesimista": 0.1,
+      "base": 0.25,
+      "optimista": 0.38,
+      "ref_ho": 0.38
+    },
+    "Cripto_v3_Canasta": {
+      "nulo": 0.0,
+      "pesimista": 0.0,
+      "base": 0.25,
+      "optimista": 0.45,
+      "ref_ho": 0.49
+    },
+    "Cripto_OFI_Canasta": {
+      "nulo": 0.0,
+      "pesimista": 0.05,
+      "base": 0.35,
+      "optimista": 0.55,
+      "ref_ho": 1.13
+    }
+  },
+  "cuentas": {
+    "FTMO_Swing_100K": {
+      "motor": "Carril2_Sell16 (16 pares congelados, PESOS_CARRIL2_SELLADA.json)",
+      "R_base_usd_recomendado": 600,
+      "techo_seguro_R_base_usd": 300,
+      "metricas_sh050": {
+        "sh_vivo": 0.5,
+        "R_base_usd": 600,
+        "p_p1": 0.4817,
+        "p_p2": 0.314,
+        "p_cobrar": 0.2515,
+        "p_ganar": 0.2515,
+        "ev_neto": 1482.1,
+        "ev_mes": 182.4,
+        "ventaja_neta": 1211.7,
+        "ventaja_mes": 146.9,
+        "dias_medios": 170.6,
+        "p_quiebra_dll": 0.6696,
+        "p_quiebra_ml": 0.2346,
+        "lev_p95": 1.99,
+        "margin_pico_1a15_pct": 38.5
+      },
+      "freno_diario_interno_usd": -3500
+    },
+    "Cuenta_Propia_Swing": {
+      "composicion": "Bayes_Calibrada_75_25 (75% Carril2_Sell16 / 25% Macro_RP_Canasta en presupuesto de vol)",
+      "vol_objetivo_anual": 0.08,
+      "capital_minimo_etfs_cfd_usd": 10000,
+      "capital_minimo_micro_futuros_cme_usd": 150000,
+      "implementacion_por_capital": [
+        {
+          "capital_usd": 10000,
+          "R_base_c2_usd": 30.3,
+          "ret_base_1y_usd": 448.0,
+          "mdd_p95_usd": -1431.0,
+          "micro_futuros_cme_viable": false,
+          "vehiculo_recomendado": "ETFs IBKR fraccionados / CFDs regulados 0.01 lote"
+        },
+        {
+          "capital_usd": 25000,
+          "R_base_c2_usd": 75.7,
+          "ret_base_1y_usd": 1120.0,
+          "mdd_p95_usd": -3578.0,
+          "micro_futuros_cme_viable": false,
+          "vehiculo_recomendado": "ETFs IBKR fraccionados / CFDs regulados 0.01 lote"
+        },
+        {
+          "capital_usd": 50000,
+          "R_base_c2_usd": 151.4,
+          "ret_base_1y_usd": 2240.0,
+          "mdd_p95_usd": -7155.0,
+          "micro_futuros_cme_viable": false,
+          "vehiculo_recomendado": "ETFs IBKR fraccionados / CFDs regulados 0.01 lote"
+        },
+        {
+          "capital_usd": 100000,
+          "R_base_c2_usd": 302.7,
+          "ret_base_1y_usd": 4480.0,
+          "mdd_p95_usd": -14310.0,
+          "micro_futuros_cme_viable": false,
+          "vehiculo_recomendado": "ETFs IBKR fraccionados / CFDs regulados 0.01 lote"
+        },
+        {
+          "capital_usd": 200000,
+          "R_base_c2_usd": 605.4,
+          "ret_base_1y_usd": 8960.0,
+          "mdd_p95_usd": -28620.0,
+          "micro_futuros_cme_viable": true,
+          "vehiculo_recomendado": "Micro Futuros CME + ETFs IBKR"
+        }
+      ]
+    },
+    "LucidFlex_150K": {
+      "universo_recomendado": "INTRA8_2m (alternativa TR_NUCLEO_2m si Sh_vivo >= 0.60)",
+      "nota_sh_rebajado": "Debajo de Sh_vivo ~0.40 la ventaja neta mensual con DLL intradia es negativa/marginal; requiere confirmar edge en forward.",
+      "presupuesto_max_cuotas_prop_pct_anual": 0.06
+    },
+    "LucidFlex_25K_Activa": {
+      "id": "LFE02575951920002",
+      "estado": "RESCATE (colchon <= 270.10 USD)",
+      "regla": "NO apta para INTRA8/DIVERSIFICADA10 por DLL intradia; solo 1 MNQ o 1 MES modo rescate ($120 DLL)."
+    },
+    "Binance_Futures_USDTM": {
+      "composicion": "Piloto_40_60 (40% CR3_Canasta_InvVol + 60% OFI_Canasta_InvVol en vol)",
+      "vol_objetivo_anual": 0.1,
+      "gross_leverage": 0.46,
+      "capital_minimo_usd": 2500,
+      "nota": "Solo piloto de forward; no retirar BAB de CR3 hasta registrar prueba en forward."
+    }
+  },
+  "cartera_maestra_recomendada": {
+    "conservadora_4F": {
+      "Carril2_Sell16": 0.5,
+      "Macro_RP_Canasta": 0.15,
+      "Cripto_v3_Canasta": 0.15,
+      "Cripto_OFI_Canasta": 0.2
+    },
+    "kelly_bayesiano_4F": {
+      "Carril2_Sell16": 0.3706,
+      "Macro_RP_Canasta": 0.1426,
+      "Cripto_v3_Canasta": 0.19,
+      "Cripto_OFI_Canasta": 0.2968
+    },
+    "vol_objetivo_anual": 0.08
+  },
+  "protocolo_forward_eproceso": {
+    "patas_mensuales": [
+      {
+        "nombre": "Carril2_Sell16_mensual",
+        "unidad": "wR / mes",
+        "sd_mensual": 5.125,
+        "min_hist": -13.954,
+        "max_hist": 13.542,
+        "mu0": 0.0,
+        "mu_util": 0.5918,
+        "sh_util_anual": 0.4,
+        "anios_teoricos_e20_a_sh_base": 49.0,
+        "piso": -23.06,
+        "techo": 23.06,
+        "freno_reducir_50pct": -30.0,
+        "freno_pausa_auditoria": -45.0,
+        "simulaciones": [
+          {
+            "sh_simulado": 0.0,
+            "p_edge_20": 0.0,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.85,
+            "p_sin_decidir_15y": 0.15,
+            "meses_med_a_edge": null,
+            "meses_med_a_decision": 68.0
+          },
+          {
+            "sh_simulado": 0.35,
+            "p_edge_20": 0.015,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.532,
+            "p_sin_decidir_15y": 0.452,
+            "meses_med_a_edge": 167.0,
+            "meses_med_a_decision": 83.0
+          },
+          {
+            "sh_simulado": 0.5,
+            "p_edge_20": 0.043,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.413,
+            "p_sin_decidir_15y": 0.544,
+            "meses_med_a_edge": 156.0,
+            "meses_med_a_decision": 93.0
+          },
+          {
+            "sh_simulado": 0.65,
+            "p_edge_20": 0.139,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.282,
+            "p_sin_decidir_15y": 0.579,
+            "meses_med_a_edge": 156.5,
+            "meses_med_a_decision": 122.0
+          }
+        ]
+      },
+      {
+        "nombre": "Macro_RP_8pct_mensual",
+        "unidad": "% mensual (@8% vol)",
+        "sd_mensual": 2.309,
+        "min_hist": -10.518,
+        "max_hist": 12.185,
+        "mu0": 0.0,
+        "mu_util": 0.1667,
+        "sh_util_anual": 0.25,
+        "anios_teoricos_e20_a_sh_base": 96.0,
+        "piso": -15.78,
+        "techo": 18.28,
+        "freno_reducir_50pct": -16.0,
+        "freno_pausa_auditoria": -24.0,
+        "simulaciones": [
+          {
+            "sh_simulado": 0.0,
+            "p_edge_20": 0.0,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.726,
+            "p_sin_decidir_15y": 0.274,
+            "meses_med_a_edge": null,
+            "meses_med_a_decision": 80.0
+          },
+          {
+            "sh_simulado": 0.25,
+            "p_edge_20": 0.0,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.466,
+            "p_sin_decidir_15y": 0.534,
+            "meses_med_a_edge": null,
+            "meses_med_a_decision": 94.0
+          },
+          {
+            "sh_simulado": 0.38,
+            "p_edge_20": 0.0,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.335,
+            "p_sin_decidir_15y": 0.665,
+            "meses_med_a_edge": null,
+            "meses_med_a_decision": 99.0
+          }
+        ]
+      },
+      {
+        "nombre": "Cripto_Piloto_40_60_10pct",
+        "unidad": "% mensual (@10% vol)",
+        "sd_mensual": 2.887,
+        "min_hist": -6.9,
+        "max_hist": 9.298,
+        "mu0": 0.0,
+        "mu_util": 0.2917,
+        "sh_util_anual": 0.35,
+        "anios_teoricos_e20_a_sh_base": 49.0,
+        "piso": -12.99,
+        "techo": 13.95,
+        "freno_reducir_50pct": -20.0,
+        "freno_pausa_auditoria": -30.0,
+        "simulaciones": [
+          {
+            "sh_simulado": 0.0,
+            "p_edge_20": 0.0,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.749,
+            "p_sin_decidir_15y": 0.251,
+            "meses_med_a_edge": null,
+            "meses_med_a_decision": 79.0
+          },
+          {
+            "sh_simulado": 0.35,
+            "p_edge_20": 0.009,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.329,
+            "p_sin_decidir_15y": 0.662,
+            "meses_med_a_edge": 148.5,
+            "meses_med_a_decision": 98.0
+          },
+          {
+            "sh_simulado": 0.55,
+            "p_edge_20": 0.06,
+            "p_futilidad_10": 0.0,
+            "p_corte_dd": 0.17,
+            "p_sin_decidir_15y": 0.77,
+            "meses_med_a_edge": 159.0,
+            "meses_med_a_decision": 122.0
+          }
+        ]
+      }
+    ],
+    "cme_vigente": {
+      "nombre": "CME_CANASTA_TR (tools/regimen_forward.py, vigente desde 2026-11-14)",
+      "unidad": "R combinado / sesion",
+      "mu0": 0.0,
+      "mu_util": 0.13,
+      "piso": -6.0,
+      "techo": 16.0,
+      "freno_pausa_auditoria": -26.0,
+      "nota": "No se crea una segunda serie para T+R+Z: dividir alfa anularia la ganancia (ESTADO_DEL_EDGE #2)."
+    }
+  }
+}

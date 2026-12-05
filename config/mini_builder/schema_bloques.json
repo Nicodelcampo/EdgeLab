@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Catalogo de Bloques Mini-Builder Kaggle (EdgeLab)",
+  "type": "object",
+  "required": ["version", "estado", "reglas", "contextos", "gatillos", "salidas", "lista_negra"],
+  "properties": {
+    "version": { "type": "string" },
+    "estado": { "type": "string", "enum": ["PENDIENTE_MINERIA", "EN_REVISION", "LISTO"] },
+    "reglas": {
+      "type": "object",
+      "required": [
+        "solo_desc_y_literatura",
+        "monodireccional_obligatorio",
+        "corr_max_dedup_features",
+        "corr_max_contra_canasta",
+        "lift_min_vs_max_nulo",
+        "n_nulos_min"
+      ]
+    },
+    "contextos": { "type": "array", "items": { "$ref": "#/definitions/bloque" } },
+    "gatillos": { "type": "array", "items": { "$ref": "#/definitions/bloque" } },
+    "salidas": { "type": "array", "items": { "$ref": "#/definitions/bloque" } },
+    "lista_negra": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "motivo", "evidencia_edgelab"],
+        "properties": {
+          "id": { "type": "string" },
+          "motivo": { "type": "string" },
+          "evidencia_edgelab": { "type": "string" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "bloque": {
+      "type": "object",
+      "required": [
+        "id",
+        "tipo",
+        "mecanismo_economico",
+        "fuente",
+        "requiere_datos",
+        "parametros",
+        "fase_compatible",
+        "monodireccional"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+        "tipo": { "type": "string", "enum": ["contexto", "gatillo", "salida"] },
+        "mecanismo_economico": { "type": "string", "minLength": 10 },
+        "fuente": { "type": "string", "enum": ["edgelab", "paper", "sqx"] },
+        "referencia": { "type": "string" },
+        "requiere_datos": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["ohlcv", "calendario", "cross_asset", "m1"] },
+          "minItems": 1
+        },
+        "parametros": { "type": "object" },
+        "fase_compatible": { "type": "string", "enum": ["gpu_matricial", "cpu_numba"] },
+        "monodireccional": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}

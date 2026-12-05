@@ -147,7 +147,21 @@ def _spot_df(t, td, desde, hasta, red):
 
 # M1 de Dukascopy (CFD, 2003/2012 → 2026-09-29) exportadas de SQX: dataset privado `edgelab-sqx-m1` (2026-11-15). Cada símbolo se mide
 # con el tick y los costos del futuro equivalente (precios de la misma escala).
-M1DK_FUTURO = {"NQ_M1_dukas": "NQ", "SP_M1_dukas": "ES", "DJ_M1_dukas": "YM", "USSC2000IDXUSD": "RTY", "XAUUSD_M1_dukas": "GC"}
+M1DK_FUTURO = {
+    "NQ_M1_dukas": "NQ",
+    "SP_M1_dukas": "ES",
+    "DJ_M1_dukas": "YM",
+    "USSC2000IDXUSD": "RTY",
+    "XAUUSD_M1_dukas": "GC",
+    "LIGHTCMDUSD": "CL",
+    "EURUSD_M1_dukas": "6E",
+    "USDJPY_M1_dukas": "6J",
+}
+TICK_M1DK_SERIES = {
+    "LIGHTCMDUSD": 0.01,
+    "EURUSD_M1_dukas": 0.00005,
+    "USDJPY_M1_dukas": 0.001,
+}
 M1DK_DATASET = "nicolasbuttaro/edgelab-sqx-m1"
 SERVIDOR_MENOS_NY_H = 7                                          # hora del servidor de datos de SQX (EST+07, sigue el horario de NY)
 M1_EN_UTC = ("USSC2000IDXUSD", "DEUIDXEUR", "EUSIDXEUR", "GBRIDXGBP", "JPNIDXJPY", "LIGHTCMDUSD",
@@ -160,7 +174,7 @@ def bloques_m1dk(simbolo, desde, hasta, entrada="/kaggle/input"):
     mínimo; si cierra a la baja, primero el máximo—; cierre) a +0/15/30/45 s, volumen repartido. Sesión CME (desde las 18:00 de NY es el
     día siguiente). Precio redondeado al tick del futuro equivalente. Nunca entrega nada desde la apertura del holdout."""
     _check(desde, hasta)
-    f = sorted(glob.glob(entrada + f"/**/{simbolo}-M1-*.csv", recursive=True))[0]; tk = TICK_FUTURO[M1DK_FUTURO[simbolo]]
+    f = sorted(glob.glob(entrada + f"/**/{simbolo}-M1-*.csv", recursive=True))[0]; tk = TICK_M1DK_SERIES.get(simbolo) or TICK_FUTURO[M1DK_FUTURO[simbolo]]
     D = pd.read_csv(f, dtype={"Date": str, "Time": str})
     raw = pd.to_datetime(D.Date + " " + D.Time, format="%Y%m%d %H:%M:%S")
     if simbolo.startswith(M1_EN_UTC): ny = raw.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None)   # 2026-11-16
@@ -188,8 +202,8 @@ def bloques_m1dk(simbolo, desde, hasta, entrada="/kaggle/input"):
 # desde 2008-01; MergeNonBackAdjusted (precios reales), índice `datetime` = APERTURA de la vela en UTC (manifest.json). El archivo llega
 # hasta la fecha del export, holdout incluido: este lector corta SIEMPRE en la frontera única (nunca entrega nada desde su apertura).
 M1NT8_DATASET = "nicolasbuttaro/edgelab-nt8-m1-futuros"
-M1NT8_INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "EMD", "RTY")             # EMD y RTY: subidos por Nico el 2026-11-17 (m1_largo, índices)
-TICK_M1NT8_EXTRA = {"EMD": 0.1}                                            # fuera del catálogo de ticks del release (RESOLVER.json)
+M1NT8_INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "EMD", "RTY", "CL", "NG", "SI", "HG", "6E", "6B", "ZB", "ZN")
+TICK_M1NT8_EXTRA = {"EMD": 0.1, "CL": 0.01, "NG": 0.001, "SI": 0.005, "HG": 0.0005, "ZB": 0.03125, "ZN": 0.015625}
 
 
 def _velas_a_ticks(t0, o, h, l, c, v, td, desde, hasta, tk):
@@ -233,7 +247,7 @@ def resolver(nombre: str, libro: bool = False):
         return (lambda d0, d1, e="/kaggle/input": bloques_m1nt8(sym, d0, d1, e)), TICK_FUTURO.get(sym) or TICK_M1NT8_EXTRA[sym]
     if nombre.startswith("M1DK:"):
         sym = nombre[5:]
-        return (lambda d0, d1, e="/kaggle/input": bloques_m1dk(sym, d0, d1, e)), TICK_FUTURO[M1DK_FUTURO[sym]]
+        return (lambda d0, d1, e="/kaggle/input": bloques_m1dk(sym, d0, d1, e)), TICK_M1DK_SERIES.get(sym) or TICK_FUTURO[M1DK_FUTURO[sym]]
     if nombre.startswith("DK:"):
         sym = nombre[3:]
         return (lambda d0, d1, e="/kaggle/input": bloques_dukascopy(sym, d0, d1, e)), REDONDEO_SPOT[sym]

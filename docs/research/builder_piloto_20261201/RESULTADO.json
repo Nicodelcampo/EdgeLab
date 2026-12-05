@@ -1,0 +1,47 @@
+{
+ "corridas": {
+  "BUILDER_PILOTO_REAL": {
+   "metrica": "Sharpe Ratio (IS)",
+   "generadas": 11792,
+   "n": 1000,
+   "q50": 1.01,
+   "q90": 1.31,
+   "q99": 1.5201999999999998,
+   "maximo": 1.71
+  },
+  "BUILDER_PILOTO_NULO_b1": {
+   "metrica": "Sharpe Ratio (IS)",
+   "generadas": 55147,
+   "n": 1000,
+   "q50": 0.96,
+   "q90": 1.14,
+   "q99": 1.4001,
+   "maximo": 1.71
+  },
+  "BUILDER_PILOTO_NULO_b2": {
+   "metrica": "Sharpe Ratio (IS)",
+   "generadas": 28244,
+   "n": 1000,
+   "q50": 0.59,
+   "q90": 0.8,
+   "q99": 0.9501999999999998,
+   "maximo": 1.19
+  },
+  "BUILDER_PILOTO_NULO_b3": {
+   "metrica": "Sharpe Ratio (IS)",
+   "generadas": 19642,
+   "n": 1000,
+   "q50": 0.8,
+   "q90": 1.06,
+   "q99": 1.32,
+   "maximo": 1.48
+  }
+ },
+ "real_supera_a_los_3_nulos": {
+  "q50": true,
+  "q90": true,
+  "q99": true,
+  "maximo": false
+ },
+ "veredicto": "NO_CONCLUYENTE"
+}

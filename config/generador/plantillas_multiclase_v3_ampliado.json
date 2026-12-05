@@ -1,0 +1,379 @@
+[
+ {
+  "id": "MC_SES_SIEMPRE",
+  "mecanismo": "control_sesion",
+  "control": true,
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "siempre"
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Control de exposición pasiva de sesión completa (18:00 -> 16:40 NY).",
+  "refutacion": "Es control",
+  "fuente": "control"
+ },
+ {
+  "id": "MC_VCS",
+  "mecanismo": "compresion_sesion_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "compresion",
+   "u": 0.75
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "grilla": {
+   "cond.u": [
+    0.6,
+    0.7,
+    0.8
+   ]
+  },
+  "justificacion": "Compresión ATR5 < u·ATR20 medida al cierre previo con tenencia de sesión completa para mantener fricción/movimiento <= 7% y diversificar en índices, bonos y oro.",
+  "refutacion": "Neto <= 0 o indistinguible del control MC_SES_SIEMPRE",
+  "fuente": "F-COMPRESION-VOL-CRECE / META_SIMULADOR V3-T",
+  "control_de": "MC_SES_SIEMPRE"
+ },
+ {
+  "id": "MC_NDR",
+  "mecanismo": "noche_vs_dia_rev_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "09:25",
+   "u": 0.5
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  },
+  "justificacion": "Reversión simétrica L/S entre inventario nocturno (18:00->09:25 NY) y sesión regular (09:31->16:40 NY) sobre 4 clases descorrelacionadas (rho ~ 0.15 vs 0.87 en 4 índices).",
+  "refutacion": "Neto <= 0 o no supera placebo de desplazamiento",
+  "fuente": "GEN-SESION2 + expansión multi-clase para N efectivo"
+ },
+ {
+  "id": "MC_LNR",
+  "mecanismo": "londres_ny_rev_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "03:00",
+   "t1": "08:00",
+   "u": 0.4
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Ajuste de flujo entre sesión europea (03:00->08:00 NY) y liquidez americana (09:31->16:40 NY), canal reversión simétrico.",
+  "refutacion": "Neto <= 0",
+  "fuente": "traspaso multi-sesión (excluye continuación por NO_REPETIR)",
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "MC_AER",
+  "mecanismo": "asia_sesion_rev_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "02:00",
+   "u": 0.4
+  },
+  "lado": "rev",
+  "entrada": "02:00",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Reversión simétrica cuando el tramo asiático ilíquido (18:00->02:00 NY) desplaza > 0.4 ATR20.",
+  "refutacion": "Neto <= 0",
+  "fuente": "flujo Asia->Londres/NY multi-clase",
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "MC_AFS",
+  "mecanismo": "falso_quiebre_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "falso_quiebre",
+   "t0": "09:30",
+   "t1": "10:30",
+   "t2": "12:00"
+  },
+  "lado": "rev",
+  "entrada": "cond",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Falso quiebre del rango inicial 09:30-10:30 NY con cierre de vuelta adentro en vela posterior (corregido el bug de mecha M1) hasta las 16:40 NY.",
+  "refutacion": "Neto <= 0",
+  "fuente": "GEN-SESION2 AFS corregido + multi-clase"
+ },
+ {
+  "id": "MC_WMR",
+  "mecanismo": "londres_wmr_fx_reversion",
+  "instrumentos": [
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "08:00",
+   "t1": "10:30",
+   "u": 0.35
+  },
+  "lado": "rev",
+  "entrada": "10:35",
+  "salida": "16:40",
+  "stop_atr": 0.75,
+  "justificacion": "Desequilibrios pre-fixing WM/Refinitiv en divisas G3 durante la mañana de NY con reversión post-fixing hacia el cierre NY.",
+  "refutacion": "Neto <= 0 o no supera placebo de desplazamiento",
+  "fuente": "microestructura fixing WMR FX",
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "MC_VIE",
+  "mecanismo": "viernes_rev_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "11:00",
+   "u": 0.6
+  },
+  "filtro": {
+   "tipo": "dia",
+   "dias": [
+    4
+   ]
+  },
+  "lado": "rev",
+  "entrada": "11:00",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Desarme simétrico de inventario antes del fin de semana los viernes tras extensión > 0.6 ATR20.",
+  "refutacion": "Neto <= 0",
+  "fuente": "D11 adaptado a reloj multi-clase",
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "MC_LUN",
+  "mecanismo": "lunes_gap_rev_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "CL",
+   "NG",
+   "ZN",
+   "ZB",
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "09:25",
+   "u": 0.5
+  },
+  "filtro": {
+   "tipo": "dia",
+   "dias": [
+    0
+   ]
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Reversión de excesos acumulados entre apertura dominical y apertura RTH del lunes.",
+  "refutacion": "Neto <= 0",
+  "fuente": "efecto lunes multi-clase",
+  "grilla": {
+   "cond.u": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "MC_VIS",
+  "mecanismo": "vispera_feriado_multiclase",
+  "instrumentos": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY",
+   "EMD",
+   "ZN",
+   "ZB"
+  ],
+  "reloj": "NY",
+  "cond": {
+   "tipo": "vispera"
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "12:55",
+  "stop_atr": 1.0,
+  "justificacion": "Deriva previa a feriados EE. UU. (Ariel 1990) extendida a índices + bonos del Tesoro antes del cierre anticipado.",
+  "refutacion": "Neto <= 0 o no supera control MC_SES_SIEMPRE",
+  "fuente": "F04 / H05 multi-clase",
+  "control_de": "MC_SES_SIEMPRE"
+ }
+]

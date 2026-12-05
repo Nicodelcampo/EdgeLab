@@ -1,0 +1,4 @@
+# Reanudación BUILDER-V2 (saltea BUILDER_V2_REAL ya guardado y corre NULO_b1..b5 + embudo + extraer)
+tools/sqx_builder_v2.py correr --prefijo BUILDER_V2 --simbolo EURUSD_M1_dukas --nulos 5 --objetivo-candidatas 10000 --timeout-min 45
+tools/sqx_builder_v2.py embudo --prefijo BUILDER_V2 --simbolo EURUSD_M1_dukas --nulos 5 --timeout-min 45
+tools/sqx_builder_v2.py extraer --real-dir C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_REAL --nulos-dirs C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b1 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b2 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b3 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b4 C:/StrategyQuantX145/user/mcp-work/builder_v2/BUILDER_V2_NULO_b5

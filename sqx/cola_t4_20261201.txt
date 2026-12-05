@@ -1,0 +1,40 @@
+# tanda 4 (ADENDA_V4): reales y después placebos de 10 semillas, instrumento por instrumento
+tools/sqx_tanda_t4.py T4
+tools/sqx_tanda_t4.py placebos 1 10 NQ
+tools/sqx_tanda_t4.py placebos 1 10 ES
+tools/sqx_tanda_t4.py placebos 1 10 CL
+tools/sqx_tanda_t4.py placebos 1 10 USDJPY
+tools/sqx_tanda_t4.py placebos 1 10 YM
+tools/sqx_tanda_t4.py placebos 1 10 RTY
+tools/sqx_tanda_t4.py placebos 1 10 NG
+tools/sqx_tanda_t4.py placebos 1 10 GC
+tools/sqx_tanda_t4.py placebos 1 10 EURUSD
+tools/sqx_tanda_t4.py placebos 1 10 GBPUSD
+tools/sqx_tanda_t4.py placebos 1 10 SI
+tools/sqx_tanda_t4.py placebos 1 10 HG
+# tanda 5 (ADENDA_V5): reales; los placebos se encolan después de revisar la integridad sin P&L
+tools/sqx_tanda_t5.py T5
+# ORB-V2 (ADENDA_ORB_V2): reales; los placebos se encolan después de revisar la integridad sin P&L
+tools/sqx_tanda_orb_v2.py ORB2
+# 2026-12-01 20:1x: re-encolado tras el error de precedencia en sqx_tanda_t4.py (Path + str); fallaron al instante sin tocar SQX
+tools/sqx_tanda_t4.py placebos 1 10 CL
+tools/sqx_tanda_t4.py placebos 1 10 USDJPY
+tools/sqx_tanda_t4.py placebos 1 10 YM
+tools/sqx_tanda_t4.py placebos 1 10 RTY
+tools/sqx_tanda_t4.py placebos 1 10 NG
+tools/sqx_tanda_t4.py placebos 1 10 GC
+tools/sqx_tanda_t4.py placebos 1 10 EURUSD
+tools/sqx_tanda_t4.py placebos 1 10 GBPUSD
+tools/sqx_tanda_t4.py placebos 1 10 SI
+tools/sqx_tanda_t4.py placebos 1 10 HG
+tools/sqx_tanda_t5.py T5
+# 2026-12-02 15:4x: cola reordenada por eficiencia/valor (cierra HG 10/10, completa K03, termina toda T4 de menor a mayor faltante, luego placebos ORB-V2)
+tools/sqx_tanda_t4.py placebos 9 10 HG
+tools/sqx_tanda_orb_v2.py ORB2K03 K03
+tools/sqx_tanda_t4.py placebos 3 10 CL
+tools/sqx_tanda_t4.py placebos 2 10 GC
+tools/sqx_tanda_t4.py placebos 2 10 YM
+tools/sqx_tanda_t4.py placebos 1 10 EURUSD
+tools/sqx_tanda_t4.py placebos 1 10 RTY
+tools/sqx_tanda_t4.py placebos 1 10 NG
+tools/sqx_tanda_orb_v2.py placebos 1 10

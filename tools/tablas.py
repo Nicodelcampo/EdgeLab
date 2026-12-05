@@ -40,7 +40,12 @@ def slug(mod, fuente, d0, d1, owner) -> str:
     que LUXIMB-AMARILLA, -R y -R2 compartieran slug y cada lanzamiento pisara al anterior)."""
     import hashlib
     nom = TB.cargar(mod).NOMBRE; h = hashlib.sha256(nom.encode()).hexdigest()[:6]
-    f = fuente.replace("DK:", "").replace("IDXUSD", "").lower()[:4]
+    # 2026-12-01: «M1NT8:NQ», «M1NT8:ES» y «M1NT8:YM» daban todos «m1nt» y los kernels del mismo módulo se pisaban: el instrumento va en el slug
+    f = (
+        ("m" + fuente[6:].lower()) if fuente.startswith("M1NT8:")
+        else ("d" + fuente[5:].split("_")[0].lower()[:3]) if fuente.startswith("M1DK:")
+        else fuente.replace("DK:", "").replace("IDXUSD", "").lower()[:4]
+    )
     s = f"t-{nom.lower()[:5].rstrip('-')}-{h}-{f}-{str(d0)[2:]}-{str(d1)[2:]}".replace("_", "-")
     if len(s) > 49 - len(owner) - 1: raise ValueError(f"slug demasiado largo: {s}")
     return f"{owner}/{s}"
@@ -57,9 +62,19 @@ def _leer():
     return [json.loads(l) for l in LANZADAS.read_text(encoding="utf-8").splitlines() if l.strip()] if LANZADAS.exists() else []
 
 
+def _imprimir_resumen_confianza_v3():
+    try:
+        from edgelab.metasimu.confianza_v3 import resumen_linea
+        print(resumen_linea())
+    except Exception:
+        pass
+
+
 def preflight(modulo):
     e = TB.preflight(modulo)
-    print("PREFLIGHT OK" if not e else "PREFLIGHT FALLA:\n- " + "\n- ".join(e)); return e
+    print("PREFLIGHT OK" if not e else "PREFLIGHT FALLA:\n- " + "\n- ".join(e))
+    _imprimir_resumen_confianza_v3()
+    return e
 
 
 DATASET_SELLADO = "nicolasbuttaro/edgelab-holdout-sellado"
@@ -69,7 +84,10 @@ def insumos_externos(modulo) -> list:
     """K54 (2026-11-19): un módulo que lee los parquets de CBOE o del calendario (viven en el dataset M1NT8) los necesita también en el kernel
     de ticks; sin ellos cae a su respaldo en silencio y ticks y M1 miden reglas distintas (FM7 de FLUJOS-MACRO: 42/209 sesiones comunes)."""
     from edgelab.research.fuentes_ticks import M1NT8_DATASET
-    src = Path(importlib.import_module(modulo).__file__).read_text(encoding="utf-8")
+    # 2026-12-01: también en sus dependencias del repo (un módulo generado importa `generador_viable`, que es quien lee el calendario:
+    # GEN-SESION2/VIS calibró con 0 sesiones comunes porque el kernel de ticks no tenía el parquet)
+    ruta = Path(importlib.import_module(modulo).__file__).resolve().relative_to(ROOT).as_posix()
+    src = "".join((ROOT / f).read_text(encoding="utf-8-sig") for f in TB._deps_nivel_superior(ruta, []))
     return [M1NT8_DATASET] if ("cboe_volatility_daily" in src or "us_market_events_calendar" in src) else []
 
 
@@ -129,7 +147,10 @@ def traer(modulo=None):
     anuladas = {(x.get("modulo"), x["slug"]) for x in todas if x.get("estado") == "anulada"}   # kernel pisado por otro módulo
     for L in [x for x in todas if x.get("estado") not in ("en_cola", "movida", "anulada") and (x.get("modulo"), x["slug"]) not in anuladas]:
         if modulo and L["modulo"] != modulo: continue
-        nom = f"TABLA_{TB.cargar(L['modulo']).NOMBRE}_{L['fuente'].replace('DK:', '')}_{L['desde']}_{L['hasta']}"
+        nom_k = f"TABLA_{TB.cargar(L['modulo']).NOMBRE}_{L['fuente'].replace('DK:', '')}_{L['desde']}_{L['hasta']}"   # nombre en el kernel
+        # 2026-12-01: en Windows «:» (fuente M1NT8:GC) no es válido en un nombre de archivo: NTFS lo guardaba como flujo alternativo de un
+        # archivo de 0 bytes (git no lo ve). Localmente va con «-».
+        nom = nom_k.replace(":", "-")
         dest = carpeta(L["modulo"]) / {"confirmacion": "confirmacion", "holdout": "holdout"}.get(L["uso"], "tablas"); dest.mkdir(parents=True, exist_ok=True)
         if (dest / f"{nom}.json").exists():
             # K41 (2026-11-18): una tabla ya bajada se revisa igual; antes se salteaba y una tabla de código viejo quedaba como vigente
@@ -141,13 +162,13 @@ def traer(modulo=None):
         st = _estado(L["slug"])
         if st != "complete": pend.append((L["slug"], st)); continue
         for ext in ("json", "csv.gz"):
-            subprocess.run([sys.executable, str(ROOT / "tools/kaggle_kernel.py"), "output", "--slug", L["slug"], "--file", f"{nom}.{ext}", "--out", str(dest / f"{nom}.{ext}")],
+            subprocess.run([sys.executable, str(ROOT / "tools/kaggle_kernel.py"), "output", "--slug", L["slug"], "--file", f"{nom_k}.{ext}", "--out", str(dest / f"{nom}.{ext}")],
                            capture_output=True, text=True, env=_env_cuenta(L["slug"]))
         js = dest / f"{nom}.json"
         if not js.exists(): pend.append((L["slug"], "sin salida (¿ERROR_KERNEL.txt?)")); continue
         viejo = codigo_vigente(json.loads(js.read_text(encoding="utf-8")), ROOT)
         if viejo:
-            for ext in ("json", "csv.gz"): (dest / f"{nom}.{ext}").rename(dest / f"{nom}.NO_VIGENTE.{ext}")
+            for ext in ("json", "csv.gz"): (dest / f"{nom}.{ext}").replace(dest / f"{nom}.NO_VIGENTE.{ext}")
             pend.append((L["slug"], f"NO VIGENTE ({viejo[:3]}): no se interpreta; relanzar")); continue
         print("traída", nom)
     for p in pend: print("pendiente", *p)
@@ -165,7 +186,8 @@ def _tablas(modulo, sub):
         js = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())
         if (viejo := codigo_vigente(js, ROOT)):                                 # K41: nada se interpreta con código que cambió después
             raise SystemExit(f"{f.name}: tabla NO VIGENTE ({viejo[:3]}): python tools/tablas.py traer {modulo} y relanzar")
-        T = pd.read_csv(f); T["fuente"] = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())["fuente"].replace("DK:", ""); partes.append(T)
+        f_js = json.loads(f.with_name(f.name.replace(".csv.gz", ".json")).read_text())["fuente"]
+        T = pd.read_csv(f); T["fuente"] = f_js[3:] if f_js.startswith("DK:") else f_js; partes.append(T)
     return pd.concat(partes, ignore_index=True)
 
 
@@ -189,7 +211,7 @@ def confirmar(modulo, cong):
     from edgelab.research import analizar_tabla as AT
     C = AT.verificar_congeladas(Path(cong)); out = carpeta(modulo) / f"RESULTADO_CONFIRMACION_{C['sha256'][:8]}.json"
     if out.exists(): raise SystemExit(f"ya confirmado: {out.relative_to(ROOT)} (una sola vez)")
-    ven = {(v["fuente"].replace("DK:", ""), v["desde"], v["hasta"]) for v in C["ventana_confirmacion"]}
+    ven = {(v["fuente"][3:] if v["fuente"].startswith("DK:") else v["fuente"], v["desde"], v["hasta"]) for v in C["ventana_confirmacion"]}
     T = _tablas(modulo, "confirmacion")
     T = T[T.apply(lambda r: any(r.fuente == f and d0 <= r.ses <= d1 for f, d0, d1 in ven), axis=1)]
     res = AT.confirmar(modulo, T.reset_index(drop=True), Path(cong))

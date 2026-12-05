@@ -54,11 +54,24 @@ def test_K28_ningun_simulador_nuevo_sin_calibracion():
             assert (ROOT / archivo).exists() and f"def {test}(" in (ROOT / archivo).read_text(encoding="utf-8"), f"{k}: calibración {v} no existe"
 
 
+def _fuera_de_cadena() -> dict:
+    """Campañas declaradas fuera de la cadena: pruebas contadas, sólo exploración, no promueven (lista cerrada, decisión de Nico)."""
+    return json.loads((ROOT / "config/registro_global_fuera_de_cadena.json").read_text(encoding="utf-8"))["campanas"]
+
+
+def test_fuera_de_cadena_es_cerrada_y_esta_contada():
+    fuera = _fuera_de_cadena()
+    assert len(fuera) <= 1, "agregar una campaña fuera de la cadena es decisión de Nico"
+    ids = {json.loads(x)["campaign_id"] for x in (ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()}
+    assert set(fuera) <= ids, "una campaña fuera de la cadena sigue contada en el registro global"
+
+
 def test_K30_K32_preregistros_nuevos_cumplen_lo_que_pide_edgelab():
     """Todo PREREGISTRO*.md nuevo: hash del North Star, Estado, justificación económica, cómo podría refutarse, etapa EF, Antecedentes y
     Potencia previa (preflight.validar_preregistro). Línea base: config/preregistros_baseline.json."""
     from edgelab.research.preflight import validar_preregistro
     base = set(json.loads((ROOT / "config/preregistros_baseline.json").read_text(encoding="utf-8")))
+    base |= {v["preregistro_invalido"] for v in _fuera_de_cadena().values()}
     mal = {p.relative_to(ROOT).as_posix(): validar_preregistro(p, ROOT, exigir_commit=False) for p in ROOT.glob("docs/research/**/PREREGISTRO*.md")
            if p.relative_to(ROOT).as_posix() not in base}
     assert not {k: v for k, v in mal.items() if v}, mal
@@ -70,11 +83,13 @@ def test_K32_toda_prueba_nueva_del_contador_pasa_por_edgelab():
     import sys; sys.path.insert(0, str(ROOT / "tools"))
     from registro_global import PREFIJOS_MAQUINARIA
     from edgelab.research.preflight import validar_preregistro
+    fuera = _fuera_de_cadena()
     n0 = json.loads((ROOT / "config/registro_global_baseline.json").read_text(encoding="utf-8"))["filas"]
     filas = [json.loads(x) for x in (ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()][n0:]
     mal = {}
     for r in filas:
         if r["campaign_id"].startswith(PREFIJOS_MAQUINARIA) or "/confirmacion_" in r["campaign_id"]: continue
+        if r["campaign_id"] in fuera: continue                        # exploración declarada fuera de la cadena (lista cerrada)
         nota = r.get("note", "")
         e = validar_preregistro(nota, ROOT, exigir_commit=False) if nota.endswith(".md") else ["la nota no es un pre-registro (.md)"]
         if e: mal[r["campaign_id"]] = e

@@ -1,0 +1,731 @@
+{
+  "version": "2.0",
+  "estado": "LISTO",
+  "reglas": {
+    "solo_desc_y_literatura": true,
+    "monodireccional_obligatorio": true,
+    "corr_max_dedup_features": 0.85,
+    "corr_max_contra_canasta": 0.15,
+    "lift_min_vs_max_nulo": 2.0,
+    "n_nulos_min": 5
+  },
+  "contextos": [
+    {
+      "id": "CTX_COMP_ATR_BAJA",
+      "tipo": "contexto",
+      "mecanismo_economico": "Compresión de volatilidad previa (ATR_corto / ATR_largo < u): precede expansiones direccionales limpias con menor fricción relativa",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab K01/K02 + V2_NOISE_STRUCT (SELECCION_V3 DESC)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "atr_corto": [
+          5,
+          10
+        ],
+        "atr_largo": [
+          50,
+          63
+        ],
+        "umbral": [
+          0.75,
+          0.85
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_REGIMEN_CALMA_HMM",
+      "tipo": "contexto",
+      "mecanismo_economico": "Filtro de régimen de 2 estados (calma vs turbulento por vol realizada y autocorrelación): suprime entradas en crisis reduciendo drawdown",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 122 / doc 291 / doc 399 (HMM 2-state gating)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "ventana_vol": [
+          21,
+          63
+        ],
+        "percentil_calma_max": [
+          0.7,
+          0.8
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_EXPANSION_PREVIA_EXTREMA",
+      "tipo": "contexto",
+      "mecanismo_economico": "Día previo con rango > k·ATR20: señal de liquidación forzada o agotamiento de flujo institucional",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F19_rev (t=+2.32 en NQ, APROBADA_V4)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "k_atr": [
+          1.5,
+          2.0
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_RISK_ON_BONOS_ZB",
+      "tipo": "contexto",
+      "mecanismo_economico": "Régimen intermarket vía ZB/ZN (bonos en tendencia alcista vs bajista) para filtrar apuestas de riesgo en índices",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 220 / EdgeLab MVC1_CTA_NonEq",
+      "requiere_datos": [
+        "ohlcv",
+        "cross_asset"
+      ],
+      "parametros": {
+        "ventana_zb": [
+          21,
+          63
+        ],
+        "signo_zb": [
+          1,
+          -1
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_TENDENCIA_LARGA_SMA",
+      "tipo": "contexto",
+      "mecanismo_economico": "Sesgo estructural de mediano/largo plazo (precio > SMA_L) para alinear entradas intradía con el flujo macro",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab H01/H02 + CerebroSSRN doc 18 (TSMOM)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "ventana_sma": [
+          63,
+          126,
+          252
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_VENTANA_SESION_INST",
+      "tipo": "contexto",
+      "mecanismo_economico": "Estacionalidad intradía: >94% del descubrimiento de valor ocurre en aperturas/cierres institucionales (NY 09:30, Londres, fix CME)",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 95 / doc 236 + EdgeLab F15/J06",
+      "requiere_datos": [
+        "ohlcv",
+        "calendario"
+      ],
+      "parametros": {
+        "ventana": [
+          "ny_open",
+          "london_open",
+          "overnight_cme"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_CALENDARIO_TOM_MACRO",
+      "tipo": "contexto",
+      "mecanismo_economico": "Rebalanceo institucional determinístico de fin de mes (Turn-of-the-Month) y víspera de anuncios programados",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-FIN-DE-MES-TESOROS + MRV3_PreFOMC",
+      "requiere_datos": [
+        "calendario"
+      ],
+      "parametros": {
+        "dias_fin_mes": [
+          2,
+          3
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_VOL_TARGET_INVERSE",
+      "tipo": "contexto",
+      "mecanismo_economico": "Condicionamiento por régimen de volatilidad moderada/baja (1/vol_21d sin apalancar extremos) para evitar saltos de cola",
+      "fuente": "paper",
+      "referencia": "EdgeLab MVC4 Moreira-Muir + CerebroSSRN doc 87",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "ventana_vol": [
+          21
+        ],
+        "techo_vol_rel": [
+          1.5,
+          2.0
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_COMPRESION_IV_LOCAL",
+      "tipo": "contexto",
+      "mecanismo_economico": "Compresión de volatilidad implícita simultánea (z-score de VIX/VXN/GVZ en el mismo huso horario, regla K61) < -1",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-COMPRESION-VOL-CRECE + F-CARRIL2-VOL-LOCAL-K61",
+      "requiere_datos": [
+        "ohlcv",
+        "cross_asset"
+      ],
+      "parametros": {
+        "z_iv_max": [
+          -1.0
+        ],
+        "ventana_z": [
+          6,
+          20
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_EFICIENCIA_FLUJO_VOL",
+      "tipo": "contexto",
+      "mecanismo_economico": "Eficiencia direccional del precio modulada por expansión de volumen/actividad (proxy OHLCV de trading-time y flujo limpio)",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 317/378 (trading time Sharpe 1.1->1.51) + EdgeLab CM4_Flow_Efficiency",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "ventana_ef": [
+          14
+        ],
+        "ratio_vol_min": [
+          1.0,
+          1.2
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_SIN_FILTRO_BASE",
+      "tipo": "contexto",
+      "mecanismo_economico": "Control incondicional (siempre activo) para medir el aporte marginal real de cada contexto",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-CONTROL-COMO-HALLAZGO",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "gatillos": [
+    {
+      "id": "GAT_REV_DIA_EXTREMO_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Compra en apertura/sesión tras caída previa extrema o 2 días negativos consecutivos (autocorrelación diaria negativa post-1997)",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 210 (S&P 500 1998-2016) + EdgeLab F19_rev",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "dias_neg": [
+          1,
+          2
+        ],
+        "z_ret_min": [
+          -1.5,
+          -1.0
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_REV_DIA_EXTREMO_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Venta tras extensión alcista extrema intradía o cierre muy por encima de media móvil corta en régimen lateral",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F03_rev / F19_rev (separado monodireccional)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "z_ret_max": [
+          1.5,
+          2.0
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_RUPTURA_RANGO_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura alcista del rango de apertura (ORB) o máximo de N barras tras compresión previa: captura días de tendencia",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-RUPTURA-VIVE-DEL-DIA-DE-TENDENCIA + ORB-V2/V3",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "lookback_barras": [
+          6,
+          12,
+          24
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_RUPTURA_RANGO_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura bajista del mínimo de N barras tras compresión previa: captura liquidaciones y cascadas de stops",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-RUPTURA-VIVE-DEL-DIA-DE-TENDENCIA + K01",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "lookback_barras": [
+          6,
+          12,
+          24
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_TSMOM_MULTI_HORIZONTE_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Time-Series Momentum alcista multi-horizonte (21/63/126/252d) normalizado por volatilidad en futuros macro y commodities",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 18 (Moskowitz 2012) + EdgeLab H04/MVC1",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "horizontes": [
+          "21-63-126",
+          "10-21-42-63"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_TSMOM_MULTI_HORIZONTE_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Time-Series Momentum bajista multi-horizonte normalizado por volatilidad en materias primas, FX e índices",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 18 (Moskowitz 2012) + EdgeLab H04",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "horizontes": [
+          "21-63-126",
+          "10-21-42-63"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_RETROCESO_HACIA_VWAP_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Reversión alcista cuando el precio está extendido por debajo del VWAP diario hacia su media en activos con flujo institucional",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab ORB-V2-MC (vwapD_lejos_hacia, C2) + CAMPANA-EMA-POC (C3)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "desvio_vwap_atr": [
+          1.0,
+          1.5
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_FUERZA_RELATIVA_CROSS_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Fuerza relativa / divergencia de corto plazo entre activos hermanos (NQ vs ES/YM, GC vs SI, CL vs NG) sin exigir cointegración rígida",
+      "fuente": "paper",
+      "referencia": "CerebroSSRN doc 217 (correlación parcial) + doc 206 (lead-lag)",
+      "requiere_datos": [
+        "ohlcv",
+        "cross_asset"
+      ],
+      "parametros": {
+        "ventana_spread": [
+          12,
+          24
+        ],
+        "z_umbral": [
+          1.5,
+          2.0
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_TURTLES_DONCHIAN_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura Donchian de mediano/largo plazo (máximo de 20 o 55 días) en commodities/FX con salida semanal",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-TURTLES-ORO-MESETA + CerebroSSRN doc 18 (Baltas 2012)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "canal_dias": [
+          20,
+          55
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_BANDA_RUIDO_MOMENTUM_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura por encima de la banda de ruido intradía (precio > open + k·sigma_hora_previa) capturando flujo institucional tendencial",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-RQ5-REGIMEN-ROBUSTO (Noise-Band Momentum Zarattini)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "k_sigma": [
+          1.0,
+          1.5
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_IBS_DIARIO_LONG",
+      "mecanismo_economico": "Reversión de corto plazo en índices: cierre de sesión cerca del mínimo del día (IBS bajo) por presión de liquidez que se revierte al día siguiente",
+      "referencia": "EdgeLab METASIMU_FUTUROS (IBS NQ/ES las mejores reglas D1); literatura IBS (Pagonidis)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "ibs_max": [
+          0.15,
+          0.25
+        ]
+      },
+      "tipo": "gatillo",
+      "fuente": "edgelab",
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_REV_DIA_DIARIO_LONG",
+      "mecanismo_economico": "Reversión tras racha de sesiones negativas con caída extrema: provisión de liquidez a vendedores forzados",
+      "referencia": "EdgeLab auditoria_descartes_20261205 §2-D",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "dias_neg": [
+          2,
+          3
+        ],
+        "z_ret_min": [
+          -1.0
+        ]
+      },
+      "tipo": "gatillo",
+      "fuente": "edgelab",
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_TOM_DIARIO_LONG",
+      "mecanismo_economico": "Flujos sistemáticos de fin de mes (rebalanceo, aportes): una compra por mes al cierre de la sesión previa a los últimos días hábiles",
+      "referencia": "EdgeLab F-FIN-DE-MES-TESOROS-TRES-SENALES; turn-of-the-month (Ariel 1987, Lakonishok-Smidt 1988)",
+      "requiere_datos": [
+        "ohlcv",
+        "calendario"
+      ],
+      "parametros": {
+        "dias_antes_cierre_mes": [
+          2,
+          3
+        ]
+      },
+      "tipo": "gatillo",
+      "fuente": "edgelab",
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "salidas": [
+    {
+      "id": "SAL_HORIZONTE_EOD",
+      "tipo": "salida",
+      "mecanismo_economico": "Cierre al final de la sesión NY/CME (evita salidas técnicas prematuras que regalan la ganancia)",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-SALIDA-TECNICA-REGALA-LA-GANANCIA + F19_rev",
+      "requiere_datos": [
+        "ohlcv",
+        "calendario"
+      ],
+      "parametros": {
+        "hora_cierre": [
+          "15:55",
+          "16:45"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_HORIZONTE_FIJO_N_BARRAS",
+      "tipo": "salida",
+      "mecanismo_economico": "Salida por horizonte fijo de N barras (1h, 4h, 1d, 5d) ideal para barrido matricial limpio en GPU",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-METASIMU-V2 + doc 83 (persistencia por horizonte)",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "parametros": {
+        "barras": [
+          4,
+          8,
+          24
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_OVERNIGHT_APERTURA",
+      "tipo": "salida",
+      "mecanismo_economico": "Salida al cierre del tramo nocturno / apertura RTH 09:30 ET para capturar primas overnight (solo cuentas swing/sin cierre 16:45)",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-C2VZ-GLOBEX-SESION-CME + F-C2VZ-VENTAJA-NOCTURNA",
+      "requiere_datos": [
+        "ohlcv",
+        "calendario"
+      ],
+      "parametros": {
+        "hora_salida": [
+          "09:30"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_SEMANAL_VIERNES",
+      "tipo": "salida",
+      "mecanismo_economico": "Cierre semanal al final del viernes para swing en commodities/FX evitando riesgo de fin de semana",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-TURTLES-ORO-VIERNES / F-TURTLES-ORO-MESETA",
+      "requiere_datos": [
+        "ohlcv",
+        "calendario"
+      ],
+      "parametros": {
+        "dia_salida": [
+          "viernes"
+        ]
+      },
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_SL_TP_ATR_ANCHO",
+      "tipo": "salida",
+      "mecanismo_economico": "Stop y Take-Profit anchos en múltiplos de ATR (|mov|/fric >= 3) para que la fricción no supere 0.05 R",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab F-STOP-GRANDE-FRENTE-A-FRICCION + PUENTE_ECOSISTEMA Uso 5",
+      "requiere_datos": [
+        "ohlcv",
+        "m1"
+      ],
+      "parametros": {
+        "sl_atr": [
+          1.5,
+          2.0
+        ],
+        "tp_atr": [
+          3.0,
+          4.0
+        ],
+        "max_barras": [
+          24,
+          48
+        ]
+      },
+      "fase_compatible": "cpu_numba",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_TRAILING_ATR_SEGURO",
+      "tipo": "salida",
+      "mecanismo_economico": "Trailing stop amplio en ATR simulado barra a barra en CPU Numba con prioridad conservadora de SL",
+      "fuente": "edgelab",
+      "referencia": "EdgeLab K01/K02 + F-AJUSTE-FINO-NO-PAGA",
+      "requiere_datos": [
+        "ohlcv",
+        "m1"
+      ],
+      "parametros": {
+        "trail_atr": [
+          2.0,
+          2.5
+        ],
+        "max_barras": [
+          48
+        ]
+      },
+      "fase_compatible": "cpu_numba",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_SL_TP_ATR_DIR",
+      "mecanismo_economico": "Stop y objetivo en ATR evaluados en Fase 1 con el resultado de cada dirección (misma lógica intrabarra que la Fase 2 calibrada)",
+      "referencia": "EdgeLab auditoria_descartes_20261205 §2-D; fase2_cpu_numba.resultado_por_entrada",
+      "parametros": {
+        "sl_atr": [
+          1.5,
+          3.0
+        ],
+        "tp_atr": [
+          3.0
+        ],
+        "max_barras": [
+          24
+        ]
+      },
+      "tipo": "salida",
+      "fuente": "edgelab",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_TRAILING_ATR_DIR",
+      "mecanismo_economico": "Trailing amplio en ATR evaluado en Fase 1 con el resultado de cada dirección",
+      "referencia": "EdgeLab K01/K02 + F-AJUSTE-FINO-NO-PAGA; fase2_cpu_numba.resultado_por_entrada",
+      "parametros": {
+        "trail_atr": [
+          2.0,
+          3.0
+        ],
+        "max_barras": [
+          48
+        ]
+      },
+      "tipo": "salida",
+      "fuente": "edgelab",
+      "requiere_datos": [
+        "ohlcv"
+      ],
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "lista_negra": [
+    {
+      "id": "LN_REBOTE_ZONAS_HFT_GENERICO",
+      "motivo": "Rebote genérico en zonas HFT/Absorb/Predator colapsó OOS con DSR=0.000",
+      "evidencia_edgelab": "EXP-001 PUENTE_ECOSISTEMA + FACTORES.jsonl F-HFT-CLUSTERS-K4-INFO"
+    },
+    {
+      "id": "LN_REVERSION_FRICCION_ALTA",
+      "motivo": "Micro-reversiones o stops cortos con edge_requerido > 0.07 (fricción destruye la señal)",
+      "evidencia_edgelab": "VIABILIDAD.csv (F15/F17/F18/G06/G07/J01/J03 V2_honesta=0) + F-STOP-CORTO-ES-FRICCION"
+    },
+    {
+      "id": "LN_REGLA_BIDIRECCIONAL_MEZCLADA",
+      "motivo": "Mezclar sentidos opuestos (cont + rev) en la misma familia destruye la meseta de parámetros",
+      "evidencia_edgelab": "SELECCION_V3.json F19 antes de separar F19_rev"
+    },
+    {
+      "id": "LN_FILTRO_BAJA_FRECUENCIA",
+      "motivo": "Reglas con < 2 ops/mes (< 30 ops en REP/HOLDOUT) carecen de potencia estadística",
+      "evidencia_edgelab": "FACTORES.jsonl F-FRECUENCIA-POR-SELECCION + VIABILIDAD.csv G01/H05"
+    },
+    {
+      "id": "LN_SALIDA_TECNICA_PREMATURA",
+      "motivo": "Salidas técnicas rápidas (giro SuperTrend, recruce VWAP) regalan la ganancia frente a mantener al cierre",
+      "evidencia_edgelab": "FACTORES.jsonl F-SALIDA-TECNICA-REGALA-LA-GANANCIA"
+    },
+    {
+      "id": "LN_ROTACION_REGIMEN_OFFLINE",
+      "motivo": "Rotar reglas según los últimos 1-3 meses sobreajusta al ruido reciente",
+      "evidencia_edgelab": "FACTORES.jsonl F-REGIMEN-OFFLINE"
+    },
+    {
+      "id": "LN_PAIRS_COINTEGRACION_ESTATICA",
+      "motivo": "Pairs trading clásico por Engle-Granger pierde cointegración OOS y no cubre costos",
+      "evidencia_edgelab": "CerebroSSRN doc 7 / doc 61 / doc 214"
+    },
+    {
+      "id": "LN_GAP_Y_MAX_MIN_PREVIO_M1",
+      "motivo": "Relleno/continuación de gap de apertura y ruptura de max/min del día previo en M1 refutados",
+      "evidencia_edgelab": "FACTORES.jsonl F-GAP-Y-RUPTURA-PREVIO-M1"
+    },
+    {
+      "id": "LN_ORB5_Y_IB_FADE",
+      "motivo": "ORB de 5 min (bruto chico no paga fricción) y fade del borde del Initial Balance refutados",
+      "evidencia_edgelab": "FACTORES.jsonl F-ORB5-BRUTO-ESTABLE + F-IB-MADONNA-NO-DEFIENDE"
+    },
+    {
+      "id": "LN_NR7_INSIDE_DAY_Y_PICOS",
+      "motivo": "NR7, día interior, ubicación cierre previo y pivotes/barridos simples de 1 vela sin señal",
+      "evidencia_edgelab": "FACTORES.jsonl F-DIA-TENDENCIA-CLASES-NUEVAS-NULAS + F-FILTRO-PICOS-NO-AGREGA"
+    },
+    {
+      "id": "LN_IV_EXOGENA_DESFASADA_HUSO",
+      "motivo": "Usar VIX de EE. UU. sobre mercados de Asia/Europa introduce look-ahead horario de hasta 14h",
+      "evidencia_edgelab": "FACTORES.jsonl F-CARRIL2-VOL-LOCAL-K61 (solo IV simultánea)"
+    },
+    {
+      "id": "LN_ORO_INTRADIA_Y_ENTRADAS_PASIVAS",
+      "motivo": "Oro (GC) intradía no paga costos y entradas límite en retrocesos sufren selección adversa",
+      "evidencia_edgelab": "FACTORES.jsonl F-ORO-INTRADIA-NO-PAGA-COSTO + F-ENTRADA-RETROCESO-SELECCION-ADVERSA"
+    },
+    {
+      "id": "LN_FUTUROS_YAHOO_SIN_AJUSTE_ROLL",
+      "motivo": "Prohibido usar continuos =F sin ajuste de roll para medir breakouts o tendencia",
+      "evidencia_edgelab": "FACTORES.jsonl F-YAHOO-FUTUROS-ROLL-NO-AJUSTADO"
+    },
+    {
+      "id": "LN_C2VZ_SOLO_INTRADIA_SIN_NOCHE",
+      "motivo": "La ventaja de C2_VZ se cobra overnight; recortarla a solo intradía la destruye",
+      "evidencia_edgelab": "FACTORES.jsonl F-C2VZ-VENTAJA-NOCTURNA"
+    }
+  ],
+  "nota_v2": "2026-12-05, paso 2 de docs/research/auditoria_descartes_20261205/AUDITORIA.md: IBS y fin de mes pasan a bloques diarios nativos (OHLC de la sesión CME, un disparo en la última barra de la sesión) y reemplazan a GAT_IBS_EXTREMO_LONG y GAT_REBALANCEO_TOM_LONG, que en 1 h se calculaban por barra; se suma la racha diaria; las salidas con stop, objetivo y trailing entran a la Fase 1 matricial con resultado por dirección (SAL_*_DIR). El catálogo v1 queda congelado."
+}

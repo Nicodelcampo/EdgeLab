@@ -1,0 +1,30 @@
+{
+  "campana": "ORB_V2_MC",
+  "modulo": "edgelab.research.orb_v2_multiclase",
+  "descripcion": "ORB estructural multi-clase A5: 6 definiciones + 2 controles sobre 8 activos (equities, metales, energía, FX)",
+  "preregistro": "docs/research/orb_v2_multiclase_20261201/PREREGISTRO.md",
+  "familia": "ORB_V2_MC",
+  "n_pruebas_planeadas": 8,
+  "definiciones": [
+    "V1_ORB5_ATR",
+    "V2_NOISE_STRUCT",
+    "V3_DUAL_THRUST_EOD",
+    "V4_DRIVE30_NEUTRO",
+    "V5_ORB30_GAP",
+    "V6_ORB30_FADE"
+  ],
+  "controles": [
+    "V1_CTRL",
+    "V4_EXTREMO"
+  ],
+  "fuentes": [
+    ["M1NT8:NQ", 20080102, 20250731],
+    ["M1NT8:GC", 20080102, 20250731],
+    ["M1DK:LIGHTCMDUSD", 20110103, 20250731],
+    ["M1DK:EURUSD_M1_dukas", 20080102, 20250731],
+    ["M1DK:USDJPY_M1_dukas", 20080102, 20250731],
+    ["M1NT8:ES", 20080102, 20250731],
+    ["M1NT8:YM", 20080102, 20250731],
+    ["M1NT8:RTY", 20170710, 20250731]
+  ]
+}

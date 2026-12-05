@@ -1,0 +1,181 @@
+[
+ {
+  "id": "AER",
+  "mecanismo": "asia_reversion_sesion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "02:00",
+   "u": 0.4
+  },
+  "lado": "rev",
+  "entrada": "02:00",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Europa y Nueva York corrigen un movimiento grande de Asia (poca liquidez)",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "sesiones"
+ },
+ {
+  "id": "AFS",
+  "mecanismo": "falso_quiebre_manana_sesion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "falso_quiebre",
+   "t0": "09:30",
+   "t1": "10:30",
+   "t2": "12:00"
+  },
+  "lado": "rev",
+  "entrada": "cond",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "El rango de la primera hora que se rompe y vuelve adentro antes del mediodía marca un día de rango: la vuelta al lado opuesto dura hasta el cierre",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "pista «almuerzo» (COSECHA_POZO) con tenencia larga"
+ },
+ {
+  "id": "LNR",
+  "mecanismo": "londres_a_nueva_york_rev",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "03:00",
+   "t1": "08:00",
+   "u": 0.4
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Nueva York corrige el movimiento de la sesión europea (liquidez distinta); sólo el canal de reversión: la continuación es F-DIA-TENDENCIA-NO-ANTICIPABLE",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "sesiones"
+ },
+ {
+  "id": "NDR_u0p4",
+  "mecanismo": "noche_vs_dia_reversion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "09:25",
+   "u": 0.4
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "La sesión regular corrige lo que movió la noche (inventario de dealers, tira y afloje noche/día), hasta el cierre",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "literatura overnight-intraday reversal"
+ },
+ {
+  "id": "NDR_u0p7",
+  "mecanismo": "noche_vs_dia_reversion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "09:25",
+   "u": 0.7
+  },
+  "lado": "rev",
+  "entrada": "09:31",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "La sesión regular corrige lo que movió la noche (inventario de dealers, tira y afloje noche/día), hasta el cierre",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "literatura overnight-intraday reversal"
+ },
+ {
+  "id": "VCS_u0p7",
+  "mecanismo": "compresion_precio_sesion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "compresion",
+   "u": 0.7
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Volatilidad comprimida → deriva compradora; la sesión CME entera (18:00 → 16:40) da recorrido suficiente para que el costo sea < 7 % del movimiento",
+  "refutacion": "Neto ≤ 0 o no supera a la compra de la sesión entera sin condición (control)",
+  "fuente": "F-COMPRESION-VOL-CRECE / C2VZ-Globex (en precio)",
+  "control_de": "SES_SIEMPRE"
+ },
+ {
+  "id": "VCS_u0p8",
+  "mecanismo": "compresion_precio_sesion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "compresion",
+   "u": 0.8
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Volatilidad comprimida → deriva compradora; la sesión CME entera (18:00 → 16:40) da recorrido suficiente para que el costo sea < 7 % del movimiento",
+  "refutacion": "Neto ≤ 0 o no supera a la compra de la sesión entera sin condición (control)",
+  "fuente": "F-COMPRESION-VOL-CRECE / C2VZ-Globex (en precio)",
+  "control_de": "SES_SIEMPRE"
+ },
+ {
+  "id": "VIE",
+  "mecanismo": "viernes_reversion_sesion",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "mov",
+   "t0": "apertura",
+   "t1": "11:00",
+   "u": 0.7
+  },
+  "filtro": {
+   "tipo": "dia",
+   "dias": [
+    4
+   ]
+  },
+  "lado": "rev",
+  "entrada": "11:00",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "El viernes se reducen posiciones antes del fin de semana: un movimiento grande de la sesión se corrige hasta el cierre",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "D11 en forma de reloj"
+ },
+ {
+  "id": "VIS",
+  "mecanismo": "vispera_feriado",
+  "reloj": "NY",
+  "cond": {
+   "tipo": "vispera"
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "12:55",
+  "stop_atr": 1.0,
+  "justificacion": "Efecto pre-feriado (Ariel 1990)",
+  "refutacion": "Neto ≤ 0",
+  "fuente": "F04 / H05"
+ },
+ {
+  "id": "SES_SIEMPRE",
+  "mecanismo": "control_sesion",
+  "control": true,
+  "reloj": "NY",
+  "cond": {
+   "tipo": "siempre"
+  },
+  "lado": 1,
+  "entrada": "apertura",
+  "salida": "16:40",
+  "stop_atr": 1.0,
+  "justificacion": "Control de exposición: compra de la sesión entera",
+  "refutacion": "Es control",
+  "fuente": "control"
+ }
+]

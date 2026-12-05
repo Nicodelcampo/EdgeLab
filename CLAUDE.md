@@ -55,6 +55,37 @@ Recordatorios:
 > **Una sola `CLAUDE.md` vigente: ésta (`foundation`).** Un árbol que cite otro hash de North Star está desactualizado: al 2026-10-14 `E:\EdgeLab` (rama `claude/focused-fermat-qjt805`) estaba 376 commits atrás de `foundation` y no incluía las enmiendas HOLDOUT-A1/A2/A3. Trabajar desde un árbol al día de `foundation`.
 > `main` **no** es baseline: se integró en `foundation` y se alineó con ella el 2026-10-14 (mismo commit). Ver `docs/DECISIONES_20261014.md`.
 
+### Estado al 2026-11-27
+
+> **Handoff auditable (sin depender del chat): `docs/research/HANDOFF_2026-11-27_CANASTA_EDGE_AUDITORIA.md`.**
+> - **Edge:** ventaja medible en T, R, V y Z de NQ; su confirmación es el forward (≈ 13–15 meses). El vendedor de FundedSync vende desde
+>   2026-09-01, así que 2020–2026 está dentro de su muestra.
+> - **Canasta:** el N diluye sólo con mecanismos distintos. Carril 2 replica como canasta (REP t 3,11) aunque ninguna regla sola lo
+>   hacía. La apertura de su HOLDOUT A5 sellado está pre-registrada y bloqueada por K27 (decisión de Nico).
+> - **Errores corregidos:** `ResolveTz` caía a UTC en mono; el simulador de cuentas aplicaba el DLL al cierre (K57).
+> - **Cripto y tendencia no-equity:** sin evidencia.
+> - **Cierre 28-nov:** errores K58–K64 con sus guardas (`LEER_ANTES_DE_CADA_CORRIDA.md` v5 §8), prácticas ATJ-28–31 y plan siguiente en
+>   `docs/research/PLAN_ESPIRAL_20261127.md` (handoff §15).
+> - **Cómo seguir (28-nov):** `docs/research/DECISIONES_COMO_SEGUIR_20261128.md`. El motor del meta-simulador da ≈ 0,3 de timing + 0,4 de exposición,
+>   sin significancia (M5); falta N independiente. Carril 2 es la única pata confirmada.
+> - **29-nov, V2 con 56 series:** el motor acierta el momento fuera de muestra (timing 0,59–0,66, t 2,0–2,3, BH) con selección simple y K = 5–15;
+>   P5 complejo y K > 25 empeoran. Falta su HOLDOUT A5 y el forward (`metasimu_v2_20261128/RESULTADO.md`).
+> - **29-nov, vías de rentabilidad (unifica el mes):** `docs/research/vias_rentabilidad_20261129/VIAS.md` (libro de evidencia y
+>   `tools/vias_rentabilidad.py`). Mayor rentabilidad con confianza: Carril 2 + primas no-equity + cripto de flujo en capital propio (Sharpe ≈ 0,9,
+>   P(>0) 0,98); NQ T+R es una opción prop que decide el forward.
+> - **29-nov (tarde), motor V2 abierto (K27 levantado por Nico):** confirma en su HOLDOUT A5 en exceso de caja (Sharpe 0,84, t 1,73);
+>   regenerar cada año sostiene ≈ 0,6 y congelar decae. Error **K66**: apalancar ETF sin restar la tasa inflaba un tercio
+>   (`metasimu_v2_holdout_20261129/RESULTADO.md`). Carteras para aplicar ya: `vias_rentabilidad_20261129/VIAS.md` §9.
+> - **29-nov (noche), edges probables (Nico: «demasiado estricto»):** nivel OPERATIVO por probabilidad posterior, no de validación:
+>   `docs/cartera/EDGES_PROBABLES.md` (`tools/edges_probables.py`, `config/cartera/edges_probables.json`). PROBABLE: Carril 2, OFI, CM4, motor V2,
+>   Macro RP; POSIBLE: NQ T+R (p(real) 0,55), MVC1, RQ5, SOM+Franklin, Pre-FOMC. Qué se aflojó y qué no: `vias_rentabilidad_20261129/REVISION_SEVERIDAD.md`.
+> - **30-nov, revisión del motor, simuladores y estrategias:** `docs/research/revision_motor_20261130/REVISION.md` (fallas M1–M8 y S1–S6, estructura
+>   «fábrica bayesiana continua», K28 de `cartera_operativa` calibrado). Candidata subestimada: fin de mes en Tesoros (tres señales del mismo mecanismo).
+> - **30-nov, los 7 pasos ejecutados** (`revision_motor_20261130/REVISION.md` §6): forward mensual (`docs/forward/`), Tesoros fin de mes a forward,
+>   K66 medido (Macro RP 0,29), motor V3-T con topes (0,66), swaps CFD se comen a Carril 2 (operarlo en futuros/ETF), Carril 2 no transfiere
+>   fuera de acciones, A20 cubre a Carril 2 (corr −0,38).
+- **1-dic, calibrador V3 por niveles de confianza (`C1..C4`):** `python tools/calibrar_confianza_v3.py resumen` (`config/metasimu/calibracion_confianza_v3.json`, `docs/research/metasimu_confianza_v3_20261201/RESULTADO.md`). Al crear, lanzar (`tools/tablas.py`) e interpretar (`analizar_tabla.py`), ubicar cada candidata por banda causal (`C1` `1,0x`, `C2` `0,6x`, `C3` `0,25x` solo si `|corr|<=0,25`, `C4` descarte) ajustada por `M_pruebas` y `N_eff` (óptimo medido en `N_eff ≈ 3–6`, ~5–9 estrategias; `N_eff >= 15` diluye).
+
 ### Estado al 2026-11-20
 
 > **Handoff: `docs/research/HANDOFF_2026-11-20_FILTROS_HOLDOUTS_CANASTA_NT8.md`.** 0 edges promovidos. RQ5-REGIMEN robusta en desarrollo

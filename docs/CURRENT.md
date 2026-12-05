@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-11-30
+**Fecha:** 2026-12-04
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-11-30
+**Corte:** 2026-12-04
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
@@ -10,7 +10,31 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 **Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
 
-## Estado al 2026-11-30 (leer primero)
+## Estado al 2026-12-04 (leer primero)
+
+- **0 edges promovidos.**
+- **Fábrica SQX:** la sesión local completó la tanda T4 (12/12), sumó T5 (USDJPY/ES), el Builder V2 con sus nulos y un selector V3
+  «antidelución» (`fabrica_sqx_20261130/SELECCION_V3.json`, `VIVO.md`). Es exploratorio: la lectura REP única sigue sin hacerse.
+- **Mini-Builder v2 (Antigravity):** 0/6.930 contra un placebo que conserva la tendencia de NQ. Desde ahora, más de 30 hipótesis sólo da
+  diagnóstico (`MAX_HIPOTESIS` en `run_kaggle_mini_builder.py`).
+- **NYO_RUPTURA** (`nyo_ruptura_20261203/RESULTADO.md`): la ruptura comprada en la apertura de Nueva York informa en ES y YM (+0,10 y
+  +0,13 R contra comprar sin ruptura, pasa BH) pero el neto por operación es ≈ 0. Pista para usar como filtro, no regla sola.
+- **Builder V2** (`builder_v2_validacion_20261203/RESULTADO.md`): 0/14 mecanismos pasan en 2012–2026 DESC (mejor p 0,15); 13/14 con
+  Sharpe neto chico y positivo (mediana +0,16) y mejores que el nulo. NO_CONCLUYENTE: el Sharpe 0,8 de 2009–2011 era sobre todo selección.
+- **MetaSimu V3:** a forward en la foto mensual, sin tamaño.
+
+## Estado al 2026-12-01
+
+- **0 edges promovidos.**
+- **Fábrica SQX v2** (`docs/research/fabrica_sqx_20261130/`, PR #203): catálogo de 71 familias y 440 estrategias. La prueba principal usa
+  sólo las 302 nuevas, con selección en DESC y la canasta leída una vez en REP; 423 pruebas contadas. La sesión local corre en SQX las
+  familias de motor SQX (piloto F01 hecho; F02/F19 con paridad entre futuros y CFD).
+- **C2_VZ:** la ventaja es nocturna. La versión intradía no sirve; la de sesión CME (18:00 → 09:30) apunta bien en REP sin potencia
+  (`c2vz_intradia_20261130/RESULTADO.md`).
+- **Paridad FundedSync:** R, E, C y S coinciden operación por operación con el producto. Z, O y F del producto siguen la hora de la PC:
+  NT8 tiene que estar en hora de Chicago (`paridad_imagen_vendedor_20261130/RESULTADO.md` §6).
+
+## Estado al 2026-11-30
 
 - **0 edges promovidos.**
 - **EdgeLabCartera en NT8: NO usar en cuenta real todavía.** En el Strategy Analyzer RQ5, T y Z casi no operan (salidas trabadas
@@ -20,6 +44,36 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 - **StrategyQuant X conectado por MCP** (`localhost:8080/mcp`, 72 herramientas); datos Dukascopy actualizados y nuevos (RTY, CL, ZB, NG,
   SI, HG); costos de Lucid y NG/QG estimados. Fábrica SQX: rama `claude/vibrant-clarke-s9z6e2` (PR #203), informe `SQX_LOCAL_20261130.md` en `docs/infra` de esa rama
   (auditoría: zonas horarias mezcladas EST+07/UTC, RTY y ZB desde 2019, CFD vs futuro, ZN sin datos).
+
+## Estado al 2026-11-27
+
+- **Handoff auditable de la sesión:** `docs/research/HANDOFF_2026-11-27_CANASTA_EDGE_AUDITORIA.md`; canasta amplia en `docs/research/canasta_amplia_20261127/`.
+
+- **Auditoría de cartera de Antigravity** (`docs/research/auditoria_cartera_20261126/`, EF2 sin pre-registro, 169 pruebas contadas
+  después) y su revisión (`REVISION_CLAUDE.md`): a igual riesgo la regla de cartera del 26-nov empata en Sharpe y baja la caída ≈ 35 % (corregido en la segunda revisión); F/C/O no tienen
+  motor NT8; las variantes FundedSync con stop ATR leyeron el HOLDOUT A5 (sólo se confirman en terminal y forward); cripto Binance es
+  la pista más decorrelacionada (+0,02) y todavía sin evidencia. Orden propuesto: preset NT8 sin F/C/O con tamaño por cuenta → cripto
+  pre-registrado → tendencia no-equity como hipótesis única.
+- **Frentes ejecutados el 2026-11-27** (`preset_diversificada_20261127`, `cripto_pit_20261127`, `tendencia_no_equity_20261127`):
+  - el arnés NT8 tenía el reloj en UTC en Linux (`ResolveTz`, corregido); la cartera de 10 empareja ≥ 98,8 % con NT8;
+  - en LucidFlex sumar N y SOMEOD baja la P(cobrar) (1 micro mínimo suma riesgo): sigue Intradía 8;
+  - cripto con universo punto en el tiempo y deslizamiento: REP negativa, no se abre el holdout;
+  - TSMOM no-equity: DESC t 0,96, sin evidencia.
+- **Revisión «demasiado estricto»** (pedida por Nico, 2026-11-27):
+  - los stops ATR de FundedSync vienen de una campaña pre-registrada, no del holdout;
+  - el barrido de Kaggle tiene persistencia (p 0,014), pero sin potencia;
+  - en cuentas prop, por ventaja/mes, la cartera de 10 iguala o supera a la de 8 en la 150K, y más tamaño rinde más por mes (decide Nico;
+    composiciones NT8 en `preset_diversificada_20261127/RESULTADO.md` §5);
+  - cripto: confirmado que era selección de monedas.
+- **DLL intradía (2026-11-27):**
+  - el simulador de cuentas aplicaba el límite diario al cierre; Lucid liquida al tocarlo, y ahora se usa el mínimo intradía real;
+  - el tamaño grande estaba inflado 35–40 %;
+  - en la 150K, 2 micros por estrategia es el punto robusto (+$222 a +$229 por mes, P 0,11 a 0,15);
+  - 25K y 50K no tienen plan sensato (`preset_diversificada_20261127/RESULTADO.md` §6).
+- **Segunda revisión «demasiado estricto» (2026-11-27):**
+  - el DLL intradía usaba sólo la cota pesimista: 2 micros sigue estable en las dos cotas, y 4 micros con 8 estrategias rinde entre +$213
+    y +$309 por mes;
+  - a igual riesgo, la regla de cartera baja la caída ≈ 35 % con el mismo Sharpe.
 
 ## Estado al 2026-11-25
 
