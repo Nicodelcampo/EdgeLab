@@ -1,0 +1,15 @@
+{
+ "version": "intradia-1",
+ "estado": "PRE-REGISTRADO 2026-12-05 (docs/research/motor_mini_builder_intradia_20261205/PREREGISTRO.md)",
+ "implementacion": "tools/kaggle_mini_builder/motor_intradia.py",
+ "gatillos": [
+  {"id": "SOM", "mecanismo_economico": "Continuación de la dirección de la apertura de NY (flujo institucional de la primera vela)", "evidencia": "F-SOM-QUANTLAB-NQ", "como_podria_refutarse": "El builder no lo elige sobre los nulos por franja o su exceso sobre la franja es ≤ 0"},
+  {"id": "FRANKLIN", "mecanismo_economico": "Desequilibrio Londres → Nueva York: aceptación por encima/debajo del rango de Londres y del VWAP", "evidencia": "F-FRANKLIN-NY-LONDRES-VWAP", "como_podria_refutarse": "Ídem"},
+  {"id": "RQ5", "mecanismo_economico": "Ruptura de la banda de ruido intradía (Zarattini): movimiento anómalo para su franja", "evidencia": "F-RQ5-REGIMEN-ROBUSTO", "como_podria_refutarse": "Ídem"},
+  {"id": "NYO", "mecanismo_economico": "Ruptura del rango de un día en la apertura de NY (informa en ES y YM)", "evidencia": "docs/research/nyo_ruptura_20261203/RESULTADO.md", "como_podria_refutarse": "Ídem"},
+  {"id": "IBS", "mecanismo_economico": "Reversión del cierre extremo de la sesión previa (IBS)", "evidencia": "F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA", "como_podria_refutarse": "Ídem"}
+ ],
+ "contextos": ["SIN_FILTRO", "TEND_SMA50", "TEND_SMA200", "COMP_ATR", "SIN_GAP"],
+ "salidas": ["CIERRE_RTH_s1", "CIERRE_RTH_s2", "STOP_OBJ_tp1", "STOP_OBJ_tp2", "N_MIN_60", "N_MIN_120", "CIERRE_PLANO"],
+ "excluidos": {"T, R, Z, A20": "lógica de un producto con licencia", "C2VZ intradía": "F-C2VZ-VENTAJA-NOCTURNA", "PRE_FOMC": "< 2 ops/mes", "ORB": "NO_REPETIR"}
+}
