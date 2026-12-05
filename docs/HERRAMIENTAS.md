@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-887 scripts.
+888 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -679,6 +679,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/pred004_analyze.py` | pred004_analyze.py — el instrumento que mide PRED-004 COMO FUE ESCRITA. |
 | `tools/probe_new_ticks_deep.py` | Validacion profunda de muestras de ticks NUEVOS (fuera de los datasets Kaggle de Nico): |
 | `tools/probe_tick_sources.py` | Sonda de solo lectura para verificar fuentes gratuitas de datos de tick (Dukascopy, Binance Futures, Exness). |
+| `tools/proceso_generador.py` | Banco de pruebas de GENERADORES: mide un generador como proceso, no regla por regla (2026-12-05, pedido de Nico: «lo que más |
 | `tools/propfirm_ev_report.py` | Reporte de prop firms: para cada cuenta del catálogo, (1) el EV del participante sin ventaja (control de Hall), |
 | `tools/propfirm_match.py` | La cuenta que mejor le calza a una estrategia (camino inverso del universo): dado instrumento, σ de la operación (ticks) y z bruto por operación (esperanza bruta / σ), |
 | `tools/propfirm_refresh.py` | Refresca las reglas públicas de Lucid con el crawler existente (`edgelab.propfirm.crawl`) y avisa si cambió alguna página respecto de la línea base. |

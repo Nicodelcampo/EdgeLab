@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-357 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+358 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -279,6 +279,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `PRIMERA_HORA_CONT_ES` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `PRIMERA_HORA_CONT_NQ` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `PRIMERA_HORA_CONT_YM` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `PROCESO_GENERADOR_VIABLE` |  | GEN_SESION2, METASIMU_FUTUROS | 2 | — | — | — | `proceso_generador_viable_20261205` |
 | `PROGRAMA_R_SALIDAS` |  | — | 35 | — | — | — | — |
 | `RANGO_ASIA0100_ES` | 2026-10-31 | ASIA_BOS_GAPS_ES | 2592 | 2 | RANGO0100-ES-R: SIN_CANDIDATAS; RANGO0100-ES: SIN_CANDIDATAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
 | `RANGO_ASIA0100_GC` | 2026-10-31 | ASIA_BOS_GAPS_GC | 2614 | 2 | RANGO0100-GC-R: PISTAS_VIVAS; RANGO0100-GC: SIN_POTENCIA_HOLDOUT | — | `paquete_20261031`, `relanzamiento_R_20261102` |
