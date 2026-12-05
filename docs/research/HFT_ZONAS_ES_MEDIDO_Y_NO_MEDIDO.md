@@ -1835,3 +1835,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - Carril 2 sin el salto: REP t 6,24 → 6,01 y 4,70 → 4,39.
   - NO MEDIDO: efecto en las selecciones pasadas del motor V2/V3 (se mide en el MetaSimu en futuros).
   - Detalle: `auditoria_descartes_20261205/AUDITORIA.md`.
+
+- **2026-12-05 — MOTOR_MINI_BUILDER_MEJORAS (MEDIDO):** 4 variantes de selección, DESC-A → DESC-B, contra 19 nulas: ninguna pasa BH (p_Fisher 0,38–0,99). La congelada queda debajo de sus nulas en NQ, ES y YM (elige cortos de tendencia en ES/YM). NO MEDIDO: catálogo con bloques diarios nativos y salidas CPU.

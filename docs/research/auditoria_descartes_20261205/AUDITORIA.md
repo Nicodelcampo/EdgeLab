@@ -61,7 +61,7 @@ Ordenado por estrategias nuevas por unidad de esfuerzo. «Falla» es por qué no
 | F | **Pistas que sólo esperan más N, en instrumentos nunca mirados** | Gaussian H4 (RTY/EMD reservados), Z en RTY, Franklin días volátiles (YM/EMD/RTY/GC), pre-feriado (GEN-SESION2), ruptura tras rechazo del IB | Una prueba pre-registrada de canasta en RTY/EMD (ahora locales) junta potencia que ninguna tiene sola | Bajo–medio |
 | G | **Hijo operable de LUX-IMB** | Reversión bruta estable 2006–2022 en NQ, medida sólo con stops de 0,2–0,5·D (fricción) | Stop amplio (fricción ≤ 0,08 R) o la zona como filtro de fades | Bajo |
 | H | **RQ5 + RQ6 en ES+NQ** (F-ROBOQUANT-BRUTO-SIN-NETO) | Pre-registro pedido, nunca escrito | Dos reglas de baja correlación con la mañana | Bajo |
-| I | **Salida del motor Mini-Builder como fábrica** | Validado como proceso (p_Fisher 0,029), pero su Top-30 no entró a forward ni a cartera | 30 reglas por índice al forward en papel, regeneradas por año | Bajo |
+| I | **Salida del motor Mini-Builder como fábrica** | Validado en REP (p_Fisher 0,029), pero en DESC partido no le gana a sus nulas (MEJORAS, p 0,99): ventaja frágil | Recién después de corregir el catálogo (D, E) | — |
 | J | **Cripto OI y Top-Trader L/S** | Sugerido el 27-nov, nunca medido | Frente no-OHLC ortogonal a XSMOM/OFI/CM4 | Medio (datos de data.binance.vision) |
 
 Lo que **no** se rescata (descartado con potencia y por el mecanismo correcto): fade del borde del IB, escaleras de picos como señal,
@@ -81,7 +81,7 @@ como diversificador (F-MULTIACTIVO), FXF3 con pata vendida, MOTOR_V4 desmediado 
 3. **Generador viable multiclase v3 (B) bajo el validador de procesos (C):** una corrida da el veredicto del proceso para 8 mecanismos × 9
    futuros.
 4. **Canasta de pistas sin potencia en RTY/EMD (F)**, pre-registrada como una sola prueba.
-5. **Forward en papel de la salida del motor Mini-Builder (I)**, sin tamaño.
+5. ~~Forward en papel de la salida del motor Mini-Builder (I)~~: descartado por MOTOR_MINI_BUILDER_MEJORAS (2026-12-05); vuelve a evaluarse tras el paso 2.
 
 Diagnóstico de grilla: sin grilla. Auditoría de lectura y contabilidad (resta del salto de roll) sobre operaciones ya registradas.
 Episodios: rolls por año por producto (§1); Carril 2 por lote y bloque (§1).

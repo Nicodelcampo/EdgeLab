@@ -870,7 +870,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (80)
+## NO_REPETIR (81)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -879,6 +879,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
   - Siguiente: Usar el motor sólo en índices de EE.UU.; no repetir la transferencia con el mismo motor sin una hipótesis nueva
   - Evidencia: `docs/research/motor_mini_builder_transferencia_20261205/RESULTADO.md`, `docs/research/motor_mini_builder_transferencia_20261205/resultados/MOTOR_MINI_BUILDER_GC.json`
+- **Cambiar la selección del Mini-Builder (sin cruces entre meses, diversificada K=10, ranking conjunto de NQ+ES+YM) eligiendo en meses DESC pares y evaluando en los impares** (`F-MOTOR-MINI-BUILDER-MEJORAS-DESC`, 2026-12-05, humano)
+  - Efecto: Ninguna de las 4 variantes supera a sus 19 nulas (p_Fisher 0,38–0,99); la congelada queda debajo de la mediana nula en los tres índices: con la mitad de los meses elige cortos de tendencia en ES/YM que pierden
+  - Dónde: familia MOTOR_MINI_BUILDER_MEJORAS
+  - Siguiente: No pasar la salida del Mini-Builder a forward; corregir primero el catálogo (bloques diarios a 1 h, salidas CPU) y medir cada bloque contra su placebo
+  - Evidencia: `docs/research/motor_mini_builder_mejoras_20261205/RESULTADO.md`
 - **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
   - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
   - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
