@@ -1883,3 +1883,14 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - El HOLDOUT A5 del motor con la fricción corregida (decisión de Nico).
   - V4 en forward.
 - Ver `docs/research/motor_v4_primas_20261205/RESULTADO.md`.
+
+## 2026-12-05 — MOTOR_PROP fase 0 (E0, sin retornos): 114 entradas externas con stop de sesión, 7 instrumentos
+- **MEDIDO:**
+  - Con las salidas nativas por tiempo y stop de sesión pasan 4 de 788 combinaciones variante × instrumento (Dual Thrust en RTY). La
+    fricción contra el riesgo pasa siempre (0,02–0,07 R); lo que falla es el recorrido hasta la salida (fricción/recorrido 0,12–0,28).
+  - Manteniendo hasta las 16:40 pasan 534 de 788, pero el N efectivo es ≈ 1. La primera señal cae en la primera hora tras las 18:00 ET,
+    así que es una sola apuesta (la sesión CME) y la variante sólo elige el lado.
+- **NO MEDIDO:**
+  - El lado y su acuerdo entre variantes.
+  - Los retornos contra el comparador «comprar la sesión» (fase 1).
+- Ver `docs/research/motor_prop_20261205/FASE0.md`.
