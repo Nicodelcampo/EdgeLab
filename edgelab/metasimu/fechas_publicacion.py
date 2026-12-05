@@ -18,6 +18,10 @@ ANIO = {
     "NR_BO": 1990, "VOL_PANIC": 2008, "VOL_SPIKE": 2008, "LOWVOL_MOM": 2015, "HIGHVOL_MR": 2008,
     # Calendario y sesión (Ariel 1987; French 1980; Turnaround Tuesday ~2008; deriva nocturna Cliff et al. 2008)
     "TOM": 1987, "MIDMO": 1987, "TURN_TUE": 2008, "MON_EFF": 1980,
+    # Primas nuevas de MOTOR_V4_PRIMAS (2026-12-05): Ariel 1990 (víspera de feriado), Bouman y Jacobsen 2002 (Halloween), Lucca y
+    # Moench 2011 (deriva pre-FOMC, informe del NY Fed), Cieslak, Morse y Vissing-Jorgensen
+    # (ciclo FOMC; borrador 2014, se toma 2016 por prudencia), Fama y Bliss 1987 / Campbell y Shiller 1991 (pendiente de la curva)
+    "PREHOL": 1990, "HALLOWEEN": 2002, "PREFOMC": 2011, "FOMCCYC": 2016, "TERM": 1991,
     # Intradía H1
     "H1_IBS": 2011, "H1_RSI3": 2004, "H1_RSI6": 2004, "H1_Z6": 1990, "H1_FADE_2ATR": 1990, "H1_DONCH12": 1983, "H1_DONCH24": 1983,
     "H1_DONCH48": 1983, "H1_EMA8_32": 1980, "H1_EMA24_96": 1980, "H1_TSMOM24": 2010, "H1_ORB_NY": 1990, "H1_ORB_LON": 1990,
