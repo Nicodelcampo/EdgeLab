@@ -81,8 +81,10 @@ SALIDAS = {  # nombre: (tipo, stop_k, obj_k, minutos, minuto_tope)  · minuto_to
 
 
 # ------------------------------------------------------------------------------------------------------------------------- datos
-def cargar_5m(inst: str, carpeta: Path | None = None) -> pd.DataFrame:
-    """M1 de NT8 (UTC) → velas de 5 min en hora NY, sólo sesiones DESC y REP de A5 (HOLDOUT, EMBARGO y TERMINAL nunca se leen)."""
+def cargar_5m(inst: str, carpeta: Path | None = None, bloques: tuple = ("DESC", "REP"), hasta: str = HASTA) -> pd.DataFrame:
+    """M1 de NT8 (UTC) → velas de 5 min en hora NY, sólo las sesiones de A5 en `bloques` (por omisión DESC y REP; HOLDOUT y EMBARGO
+    sólo los pide un lector de holdout con apertura registrada, y TERMINAL nunca)."""
+    if "TERMINAL" in bloques: raise ValueError("TERMINAL no se lee")
     from edgelab.holdout import a5_bloque
     carpeta = carpeta or ROOT / "data/m1nt8"
     df = pd.read_parquet(carpeta / f"{inst}_M1_nonadj_utc.parquet")
@@ -94,13 +96,14 @@ def cargar_5m(inst: str, carpeta: Path | None = None) -> pd.DataFrame:
     ny = idx.tz_convert("America/New_York").tz_localize(None)
     m1 = pd.DataFrame({"o": df["open"].to_numpy(), "h": df["high"].to_numpy(), "l": df["low"].to_numpy(),
                        "c": df["close"].to_numpy(), "v": df["volume"].to_numpy(float)}, index=ny)
-    m1 = m1[(m1.index >= DESDE) & (m1.index < pd.Timestamp(HASTA) + pd.Timedelta(days=1))]
+    m1 = m1[(m1.index >= DESDE) & (m1.index < pd.Timestamp(hasta) + pd.Timedelta(days=1))]
     b = m1.resample("5min").agg({"o": "first", "h": "max", "l": "min", "c": "last", "v": "sum"}).dropna(subset=["o", "h", "l", "c"])
     ses = (b.index + pd.Timedelta(hours=6)).strftime("%Y%m%d").astype(np.int64)
     blq = pd.Series(ses).map({s: a5_bloque(int(s)) for s in np.unique(ses)}).to_numpy()
-    b = b[np.isin(blq, ("DESC", "REP"))].copy()
-    b["ses"] = ses[np.isin(blq, ("DESC", "REP"))]
-    b["blq"] = blq[np.isin(blq, ("DESC", "REP"))]
+    sel = np.isin(blq, bloques)
+    b = b[sel].copy()
+    b["ses"] = ses[sel]
+    b["blq"] = blq[sel]
     return b
 
 

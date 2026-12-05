@@ -1,7 +1,6 @@
 # NQ_LARGOS_APERTURA: confirmar en el HOLDOUT A5 las compras de la apertura de NQ (SOM_L + FRANKLIN_L) (pre-registro, 2026-12-05)
 
-Estado: BORRADOR — **bloqueado por K27 (potencia previa insuficiente)**. No se cuenta en el registro global ni se abre nada hasta que Nico
-decida una de las salidas de §6. Etapa EF5 (confirmación) en los meses HOLDOUT de A5 de NQ (2008-01 → 2025-07), nunca leídos para esta
+Estado: PRE-REGISTRO CONGELADO (2026-12-05) — opción 2 de §6 con K27 levantado por Nico («Dale levanta k27»); la lectura vigente es la de §8. Etapa EF5 (confirmación) en los meses HOLDOUT de A5 de NQ (2008-01 → 2025-07), nunca leídos para esta
 regla.
 - Familia nueva `NQ_LARGOS_APERTURA` (padres `SOM`, `FRANKLIN`, `MOTOR_MINI_BUILDER_INTRADIA`). **Pruebas: 1.**
 - North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
@@ -111,4 +110,24 @@ A α 0,10 sería 0,83, pero cambiar α es cambiar la semántica de validación, 
 (potencia < 0,8, K27) y no hay vía legítima de abrirla sin que Nico levante K27 de forma explícita. Además, la ventana 2020+ se eligió
 mirando desarrollo; un levantamiento debería declarar el efecto completo como supuesto optimista.
 
-Estado: sigue BORRADOR, sin registro ni apertura.
+En ese momento seguía en borrador, sin registro ni apertura (superado por §8).
+
+## 8. Lectura congelada (vigente; reemplaza §3 donde difieran)
+- **Autorización:** Nico, 2026-12-05, en el chat de la sesión: «Dale levanta k27». La compuerta K27 queda levantada **sólo para esta
+  apertura**, con potencia 0,725 en el supuesto optimista (+0,112 R/op) y 0,30 con la mitad del efecto. Queda registrada en
+  `plan.problemas_levantados_por_humano` de `HOLDOUT_VENTANAS.jsonl`.
+- **Ventana:** las sesiones NQ en meses HOLDOUT de A5 entre 2020-01-01 y 2026-09-30 (21 meses). Embargo y TERMINAL no se leen. DESC,
+  REP y EMBARGO se cargan sólo como historia causal: ATR14 de días previos y EMA de velas previas.
+- **N fijo:** todas las operaciones de la ventana (plan ≈ 342). Una sola lectura; no se reintenta ni se ajusta nada.
+- **Runner:** `python tools/nq_largos_apertura_a5.py leer`. Registra la apertura antes de cargar datos; `cargar_5m` gana el parámetro
+  `bloques`, y por omisión sigue leyendo sólo DESC y REP.
+- **Prueba (1, α 0,05 unilateral):** R neto medio por operación, con el desvío agrupado por día (suma de R por sesión).
+  - CONFIRMA: el límite inferior del IC 90 % es > 0.
+  - EN_CONTRA: el límite superior es < 0.
+  - NO_CONCLUYENTE: el resto.
+- **Descriptivo:**
+  - por regla;
+  - exceso sobre la exposición (comprar a la misma hora todos los días HOLDOUT, misma salida);
+  - episodios por año y meses positivos;
+  - días con las dos reglas.
+- Refutación (a)–(c) como en §4.
