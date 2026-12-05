@@ -1914,3 +1914,14 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   - FRANKLIN_L con exceso +0,109 (t 1,43).
 - **NO MEDIDO:** Franklin en el forward y en el TERMINAL; FRANKLIN_L en ES/YM; antes de 2020 en el HOLDOUT (fuera de la ventana declarada).
 - Ver `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`.
+
+## 2026-12-05 — Fuentes × gamma: chequeo previo (sin corrida)
+- **MEDIDO (sólo para el plan de potencia):** IBS de sesión intradía de `motor_intradia` (entrada a las 09:30, salida CIERRE_RTH_s1), DESC
+  y REP desde 2011-11, NQ/ES/YM/RTY: n 4.674, **−0,033 R/op**, sd 0,98. Las 8 combinaciones de instrumento y lado dan entre −0,07 y −0,003.
+  La reversión que paga en Carril 2 es de cierre a cierre (cruza la noche) y no aparece dentro del día.
+- **Bloqueos del diseño «A en gamma baja, B en gamma alta»:**
+  - el filtro de gamma sobre T+Franklin+SOM es NO_REPETIR (`F-GEX-DIA-TENDENCIA`);
+  - DIA_TENDENCIA_A5 y CARRIL2_A5 ya gastaron su HOLDOUT A5;
+  - B intradía no tiene efecto que condicionar.
+- **NO MEDIDO:** Carril 2 diario × gamma (no tiene muestra limpia; sólo forward); fuentes nuevas (MOC, vencimiento de opciones, rolls,
+  macro), que sí tienen el HOLDOUT A5 intacto.
