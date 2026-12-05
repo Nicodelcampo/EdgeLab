@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+import pandas as pd
 
 from .bloques_base import DatosMercado, registrar_salida
 
@@ -168,3 +169,18 @@ def sal_sl_tp_atr_dir(datos: DatosMercado, params: dict[str, Any], friccion: flo
 def sal_trailing_atr_dir(datos: DatosMercado, params: dict[str, Any], friccion: float = 0.0) -> dict[str, Any]:
     trail = float(params.get("trail_atr", 2.0))
     return _salida_direccional(datos, trail, 0.0, trail, int(params.get("max_barras", 48)), friccion)
+
+
+@registrar_salida("SAL_N_SESIONES")
+def sal_n_sesiones(datos: DatosMercado, params: dict[str, Any], friccion: float = 0.0) -> dict[str, Any]:
+    """Salida al cierre de la `sesiones`-ésima sesión CME (18:00 → 17:00 NY) contada desde la de la entrada (2026-12-05): para
+    mecanismos de varios días (cambio de mes) sin depender de cuántas barras tiene cada sesión."""
+    n = max(int(params.get("sesiones", 4)), 1)
+    T = datos.n
+    ses = pd.factorize((datos.timestamps + pd.Timedelta(hours=6)).normalize())[0]
+    ultima_de = np.full(ses.max() + 1 if T else 0, -1, dtype=np.int64)
+    ultima_de[ses] = np.arange(T)                                       # última barra de cada sesión
+    ent = np.minimum(np.arange(T) + 1, max(T - 1, 0))
+    obj = np.minimum(ses[ent] + n - 1, ses.max() if T else 0)
+    exit_idx = np.maximum(ultima_de[obj], ent)
+    return {"fase": "gpu_matricial", "retornos_brutos": _retornos_desde_indices(datos, exit_idx), "friccion": float(friccion)}

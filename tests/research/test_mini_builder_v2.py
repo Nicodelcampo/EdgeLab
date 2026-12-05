@@ -86,3 +86,18 @@ def test_catalogo_v2_valido_y_v1_congelado():
     assert "GAT_IBS_EXTREMO_LONG" not in ids
     v1 = cargar_catalogo(ROOT / "config/mini_builder/catalogo_bloques.json")
     assert v1["version"] == "1.0" and "GAT_IBS_EXTREMO_LONG" in {b["id"] for b in v1["gatillos"]}
+
+
+def test_tom_ventana_dispara_el_penultimo_dia_y_sale_a_las_4_sesiones():
+    d = _datos(dias=70, seed=4)
+    s = REGISTRO_GATILLOS["GAT_TOM_VENTANA_LONG"](d, {"dias_restantes": 2})
+    t = d.timestamps[s == 1]
+    assert len(t) == len(set(t.to_period("M"))) and (t.hour == 16).all()
+    for x in t:                                                          # penúltimo día hábil del mes
+        hab = pd.bdate_range(x.normalize(), x.normalize() + pd.offsets.MonthEnd(0))
+        assert len(hab) == 2
+    info = REGISTRO_SALIDAS["SAL_N_SESIONES"](d, {"sesiones": 4}, 0.0)
+    i = int(np.flatnonzero(s == 1)[0])
+    ses = pd.factorize((d.timestamps + pd.Timedelta(hours=6)).normalize())[0]
+    ex = int(np.flatnonzero(ses == ses[i + 1] + 3)[-1])                  # cierre de la 4.ª sesión desde la entrada
+    assert info["retornos_brutos"][i] == pytest.approx(d.close[ex] - d.open[i + 1], rel=1e-6)

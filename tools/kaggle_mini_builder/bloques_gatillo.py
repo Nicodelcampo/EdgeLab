@@ -205,3 +205,17 @@ def gat_tom_diario_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarr
     cond = rest <= dias + 1
     primera = cond & ~pd.Series(cond).groupby(mes).shift(1, fill_value=False).to_numpy(dtype=bool)
     return _en_cierre(datos, primera, 1)
+
+
+@registrar_gatillo("GAT_TOM_VENTANA_LONG")
+def gat_tom_ventana_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Cambio de mes en su ventana documentada (2026-12-05, corrige a GAT_TOM_DIARIO_LONG, que medía el día −2): dispara al cierre de la
+    sesión a la que le quedan `dias_restantes` días hábiles contando la actual (2 = penúltimo día hábil), una vez por mes. Con
+    `SAL_N_SESIONES` (sesiones = 4) la tenencia cubre el último día hábil y los tres primeros del mes siguiente."""
+    objetivo = int(params.get("dias_restantes", 2))
+    _, _, g = _sesiones(datos)
+    rest = dias_habiles_restantes_mes(pd.DatetimeIndex(g["fecha"]))
+    mes = pd.DatetimeIndex(g["fecha"]).to_period("M").to_numpy()
+    cond = rest == objetivo
+    primera = cond & ~pd.Series(cond).groupby(mes).shift(1, fill_value=False).to_numpy(dtype=bool)
+    return _en_cierre(datos, primera, 1)
