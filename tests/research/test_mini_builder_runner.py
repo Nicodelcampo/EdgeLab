@@ -223,3 +223,11 @@ def test_mas_de_30_hipotesis_no_nomina_candidatas():
     src = inspect.getsource(R)
     assert "exploracion_masiva = len(todos_f1) > args.max_hipotesis" in src
     assert "EXPLORACION_MASIVA_SOLO_DIAGNOSTICO" in src
+
+
+def test_motor_no_cruza_huecos_entre_bloques_a5():
+    """2026-12-05: las operaciones no pueden quedar abiertas a través del hueco entre meses REP sueltos."""
+    from tools.kaggle_mini_builder.run_motor_mini_builder import _mascara_cruce_huecos
+    ts = pd.DatetimeIndex(list(pd.date_range("2020-01-06", periods=100, freq="h")) + list(pd.date_range("2020-05-04", periods=100, freq="h")))
+    m = _mascara_cruce_huecos(ts, 48)
+    assert m[99] and m[51] and not m[50] and not m[100:].any()

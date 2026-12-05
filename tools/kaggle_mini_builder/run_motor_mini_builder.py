@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -90,6 +91,27 @@ def _seleccionar_top_k_en_desc(
     return [r.firma for r in elegibles[:top_k]]
 
 
+MAX_BARRAS_EVAL = 48
+HUECO_MIN = pd.Timedelta(days=4)
+
+
+def _mascara_cruce_huecos(ts: pd.DatetimeIndex, max_barras: int) -> np.ndarray:
+    """True en las barras cuya entrada podría seguir abierta al saltar un hueco entre bloques A5 (> 4 días).
+
+    Corrección del 2026-12-05: REP (y DESC) son meses sueltos concatenados; una operación abierta al final de un mes se
+    cerraba meses después con todo el movimiento del hueco (ES real: +1,48 R/op con cruces, −0,07 sin ellos). Con salida
+    a lo sumo en `max_barras` barras, anular las señales de las `max_barras + 1` barras previas a cada hueco basta.
+    """
+    ts = pd.DatetimeIndex(ts)
+    m = np.zeros(len(ts), dtype=bool)
+    if len(ts) < 2:
+        return m
+    hueco = np.flatnonzero((ts[1:] - ts[:-1]) > HUECO_MIN)
+    for i in hueco:
+        m[max(0, i - max_barras): i + 1] = True
+    return m
+
+
 def _evaluar_firmas_en_rep(
     datos_rep,
     atr_rep: np.ndarray,
@@ -102,9 +124,10 @@ def _evaluar_firmas_en_rep(
         return {"n_firmas": 0, "mediana_R_op": 0.0, "mediana_t": 0.0, "mediana_pnl_R": 0.0, "n_trades_tot": 0}
     cols = [_reconstruir_senal_desde_firma(datos_rep, f) for f in firmas]
     S = np.column_stack(cols).astype(np.int8)
+    S[_mascara_cruce_huecos(datos_rep.timestamps, MAX_BARRAS_EVAL)] = 0
     sim = fase2_cpu_numba.simular_estado_cpu(
         datos_rep.open, datos_rep.high, datos_rep.low, datos_rep.close, atr_rep, S,
-        sl_atr=2.0, tp_atr=0.0, max_barras=48, friccion=fric, trail_atr=2.0,
+        sl_atr=2.0, tp_atr=0.0, max_barras=MAX_BARRAS_EVAL, friccion=fric, trail_atr=2.0,
     )
     r_ops = []
     t_vals = []
@@ -149,8 +172,8 @@ def correr_motor(
         datos_desc, datos_rep = datos_desc_override, datos_rep_override
         fric = float(fric_override or 0.0)
     else:
-        datos_desc, fric = cargar_desde_m1nt8(simbolo, freq=freq, bloque_a5="DESC")
-        datos_rep, _ = cargar_desde_m1nt8(simbolo, freq=freq, bloque_a5="REP")
+        datos_desc, fric = cargar_desde_m1nt8(simbolo, freq=freq, bloque_a5="DESC", entrada=os.environ.get("MINI_ENTRADA", "/kaggle/input"))
+        datos_rep, _ = cargar_desde_m1nt8(simbolo, freq=freq, bloque_a5="REP", entrada=os.environ.get("MINI_ENTRADA", "/kaggle/input"))
 
     atr_rep = datos_rep.atr(20)
     firmas_real = _seleccionar_top_k_en_desc(
