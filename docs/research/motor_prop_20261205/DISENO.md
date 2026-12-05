@@ -147,3 +147,29 @@ La ventana de sesión CME recupera para la prop las primas que hoy sólo cobra C
    del mismo día de operación. Es el supuesto que habilita el bloque B.
 2. Autorizar o no costos estimados (K33) para CL, ZN, ZB y EMD, que son la principal vía de decorrelación del camino C.
 3. Firmas y tamaños objetivo (LucidFlex 25K/50K/150K u otras), para fijar el simulador de la fase 3.
+
+## 8. Adenda E0-b (2026-12-05, escrita antes de calcular; sigue sin retornos)
+**Qué se vio en E0 (NQ, ES, YM y RTY terminados; GC, 6E y 6B en curso):**
+- Con el stop de sesión (0,5 × ATR diario), las 114 variantes pasan la fricción contra el riesgo en los cuatro índices (mediana 0,02–0,07 R).
+- La regla declarada también exige fricción ≤ 0,08 contra el movimiento mediano hasta la salida. Esa parte falla: sólo pasan 4 variantes
+  de Dual Thrust en RTY.
+- La causa es la salida, no la entrada. Las externas cierran por tiempo a los 120–180 min (más objetivo y stop), con un movimiento
+  mediano de ≈ 0,2 del stop de sesión. La regla no se afloja: queda como veredicto de la geometría E0-a.
+
+**Geometría alternativa E0-b, declarada ahora.**
+- Misma vela de entrada y dirección.
+- Stop de sesión 0,5 × ATR.
+- **Sin salida por tiempo:** se mantiene hasta el cierre plano de las 16:40 ET.
+- Una posición por sesión, la primera señal del día.
+- La regla de paso es la misma (fricción/riesgo ≤ 0,08, fricción/recorrido ≤ 0,08, ≥ 1 operación por mes).
+
+**Justificación económica:**
+- Es la «palanca de diseño» de `FACTORES_CON_VENTAJA` (stop grande frente a la fricción) llevada a la salida.
+- La entrada sólo elige el día y el lado. Lo que paga la fricción es el recorrido de la sesión.
+
+**Cómo podría refutarse:** si E0-b tampoco deja variantes, las entradas externas no sirven como materia prima intradía en estos
+instrumentos, y el motor depende de las piezas A y B (§3).
+
+**Riesgo declarado:** E0-b se eligió después de ver la métrica de recorrido de E0-a. Esa métrica no contiene retornos con signo, y E0 es la
+etapa prevista para ajustar la geometría a la fricción. Igual, las dos geometrías cuentan como especificaciones distintas en la fase 1.
+Las señales se guardan (`data/motor_prop_fase0/<INST>_parcial/<variante>_senales.npz`) para no recalcularlas.
