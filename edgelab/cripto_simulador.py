@@ -60,6 +60,39 @@ PERFILES_VENUE: dict[str, dict[str, Any]] = {
         "k_chase": 0.12,
         "adverse_bps": 1.5,
     },
+    "binance_bnb_po_60m": {
+        "mode": "post_only_fallback",
+        "maker_bps": 1.5,
+        "taker_bps": 3.75,
+        "base_spread_bps": 3.0,
+        "k_impact": 0.15,
+        "k_chase": 0.10,
+        "adverse_bps": 1.5,
+        "p_fill_cap": 0.80,
+        "chase_bps_fijo": 1.0,
+    },
+    "hyperliquid_po_60m": {
+        "mode": "post_only_fallback",
+        "maker_bps": 1.5,
+        "taker_bps": 4.5,
+        "base_spread_bps": 3.5,
+        "k_impact": 0.18,
+        "k_chase": 0.10,
+        "adverse_bps": 1.5,
+        "p_fill_cap": 0.80,
+        "chase_bps_fijo": 1.0,
+    },
+    "lighter_po_60m": {
+        "mode": "post_only_fallback",
+        "maker_bps": 0.0,
+        "taker_bps": 0.0,
+        "base_spread_bps": 4.0,
+        "k_impact": 0.22,
+        "k_chase": 0.12,
+        "adverse_bps": 2.0,
+        "p_fill_cap": 0.80,
+        "chase_bps_fijo": 1.0,
+    },
     "stress_40bps": {
         "mode": "taker",
         "maker_bps": 10.0,
@@ -151,14 +184,28 @@ def simular_cartera_cripto(
             dtype=bool,
         )
         maker_cost_1w = maker_bps + adverse_bps + 0.5 * impact_bps
-        fallback_cost_1w = taker_cost_1w + 10_000.0 * k_chase * sigma_d
-        cost_1w_bps = maker_cost_1w.where(is_maker, fallback_cost_1w)
-        total_abs_dw = float(abs_dw.to_numpy().sum())
-        maker_fill_rate = (
-            float(abs_dw.where(is_maker, 0.0).to_numpy().sum() / total_abs_dw)
-            if total_abs_dw > 1e-12
-            else 0.0
-        )
+        chase_extra = float(cfg.get("chase_bps_fijo", 0.0))
+        fallback_cost_1w = taker_cost_1w + 10_000.0 * k_chase * sigma_d + chase_extra
+        p_cap = cfg.get("p_fill_cap")
+        if p_cap is not None:
+            # Limita el % de fill pasivo a la tasa medida intradia (p. ej. 60m)
+            p_eff = np.clip(float(p_cap), 0.0, 1.0)
+            blended_maker_1w = p_eff * maker_cost_1w + (1.0 - p_eff) * fallback_cost_1w
+            cost_1w_bps = blended_maker_1w.where(is_maker, fallback_cost_1w)
+            total_abs_dw = float(abs_dw.to_numpy().sum())
+            maker_fill_rate = (
+                float((abs_dw.where(is_maker, 0.0) * p_eff).to_numpy().sum() / total_abs_dw)
+                if total_abs_dw > 1e-12
+                else 0.0
+            )
+        else:
+            cost_1w_bps = maker_cost_1w.where(is_maker, fallback_cost_1w)
+            total_abs_dw = float(abs_dw.to_numpy().sum())
+            maker_fill_rate = (
+                float(abs_dw.where(is_maker, 0.0).to_numpy().sum() / total_abs_dw)
+                if total_abs_dw > 1e-12
+                else 0.0
+            )
     else:
         cost_1w_bps = taker_cost_1w
         total_abs_dw = float(abs_dw.to_numpy().sum())
