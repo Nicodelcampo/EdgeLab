@@ -919,6 +919,34 @@
       ]
     },
     {
+      "id": "fabrica-bloques",
+      "name": "Registro de bloques y fábrica STOP (SQX + AlgoCloud)",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Registro transversal único de bloques validados/candidatos/rechazados (SQX, AlgoCloud, Mini-Builder, MetaSimu) y motor STOP intrabarra K28/K40 con selector por estabilidad temporal.",
+      "paths": [
+        "edgelab/bloques_registro.py",
+        "config/bloques_estado.json",
+        "tools/kaggle_mini_builder/bloques_stop.py",
+        "config/mini_builder/catalogo_bloques_v4_stop.json"
+      ],
+      "inputs": [
+        "data/m1nt8",
+        "config/costos/costos_canonicos.json"
+      ],
+      "outputs": [
+        "config/bloques_estado.json",
+        "candidatas STOP filtradas por estabilidad y friccion"
+      ],
+      "depends_on": [
+        "config-core"
+      ],
+      "doc": "docs/research/motor_builder_20261204/ANATOMIA_SQX_ALGOCLOUD_Y_BLUEPRINT_V3.md",
+      "tests": [
+        "tests/research/test_conexion_fabrica_20261205.py"
+      ]
+    },
+    {
       "id": "metasimu",
       "name": "Meta-simulador histórico de EdgeLab",
       "layer": 4,
@@ -939,7 +967,9 @@
         "edgelab/metasimu/confianza_v3.py",
         "edgelab/metasimu/roll_nt8.py",
         "edgelab/metasimu/datos_fut.py",
-        "edgelab/metasimu/primas_v4.py"
+        "edgelab/metasimu/primas_v4.py",
+        "edgelab/metasimu/bloques_transferidos.py",
+        "tools/metasimu_futuros_d1_conectado.py"
       ],
       "inputs": [
         "data/m1nt8",
@@ -951,7 +981,8 @@
         "métricas fuera de muestra por origen"
       ],
       "depends_on": [
-        "config-core"
+        "config-core",
+        "fabrica-bloques"
       ],
       "doc": "docs/research/metasimu_edgelab_20261128/ARQUITECTURA_MODULOS.md",
       "tests": [
@@ -959,7 +990,8 @@
         "tests/research/test_metasimu_nulo_timing.py",
         "tests/research/test_metasimu_v2.py",
         "tests/research/test_confianza_v3.py",
-        "tests/research/test_roll_nt8.py"
+        "tests/research/test_roll_nt8.py",
+        "tests/research/test_conexion_fabrica_20261205.py"
       ]
     }
   ],

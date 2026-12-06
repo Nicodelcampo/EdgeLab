@@ -75,25 +75,24 @@ def stop_kc_channel(datos: DatosMercado, params: dict[str, Any]) -> tuple[np.nda
 
 
 def mascara_cierre_sesion(timestamps: pd.DatetimeIndex, hora_cierre: str = "16:00") -> np.ndarray:
-    """Devuelve máscara int8 (1 en la última barra <= `hora_cierre` de cada día hábil o sesión) para modo prop sin overnight."""
+    """Devuelve máscara int8 por sesión CME (18:00 → 17:00 NY): marca el último cierre `<= hora_cierre` sin cerrar domingos nocturnos."""
     ts = pd.DatetimeIndex(timestamps)
     n = len(ts)
     mask = np.zeros(n, dtype=np.int8)
     if n == 0:
         return mask
     h_str, m_str = str(hora_cierre).strip().split(":")
-    lim_min = int(h_str) * 60 + int(m_str)
-    fechas = ts.normalize().asi8
-    mins = ts.hour * 60 + ts.minute
-    ultimo_dia: dict[int, int] = {}
+    lim_min_ses = ((int(h_str) - 18) % 24) * 60 + int(m_str)
+    ses = (ts + pd.Timedelta(hours=6)).normalize().asi8
+    min_ses = ((ts.hour.to_numpy(dtype=np.int32) - 18) % 24) * 60 + ts.minute.to_numpy(dtype=np.int32)
+    ultimo_ses: dict[int, int] = {}
     for i in range(n):
-        f = int(fechas[i])
-        if mins[i] <= lim_min:
-            ultimo_dia[f] = i
-        elif f not in ultimo_dia:
-            ultimo_dia[f] = i
-    for idx in ultimo_dia.values():
-        mask[idx] = 1
+        s = int(ses[i])
+        if min_ses[i] <= lim_min_ses:
+            ultimo_ses[s] = i
+    for idx in ultimo_ses.values():
+        if min_ses[idx] >= 600:  # >= 04:00 ET: evita cerrar en sesiones parciales solo nocturnas
+            mask[idx] = 1
     return mask
 
 
@@ -108,6 +107,68 @@ def cortar_huecos_stop(timestamps: pd.DatetimeIndex, max_barras: int) -> np.ndar
     for i in huecos:
         m[max(0, i - margen): i + 1] = True
     return m
+
+
+def _recorrer_salida(
+    high: np.ndarray,
+    low: np.ndarray,
+    close: np.ndarray,
+    eod: np.ndarray,
+    bar_ent: int,
+    entrada: float,
+    a: float,
+    lado: float,
+    sl_atr: float,
+    tp_atr: float,
+    trail_atr: float,
+    max_barras: int,
+) -> tuple[float, int]:
+    """Recorre barra a barra desde `bar_ent` aplicando SL conservador, TP, cierre EOD y trailing (K28)."""
+    T = len(close)
+    sl = entrada - lado * sl_atr * a if sl_atr > 0.0 else -1e18 * lado
+    tp = entrada + lado * tp_atr * a if tp_atr > 0.0 else 1e18 * lado
+    fin = min(bar_ent + max(int(max_barras), 1) - 1, T - 1)
+    salida = float(close[fin])
+    k = bar_ent
+    while k <= fin:
+        if lado > 0.0:
+            if sl_atr > 0.0 and low[k] <= sl:
+                salida = sl
+                break
+            if tp_atr > 0.0 and high[k] >= tp and k > bar_ent:
+                salida = tp
+                break
+            if eod[k] != 0:
+                salida = float(close[k])
+                break
+            if tp_atr > 0.0 and high[k] >= tp and k == bar_ent:
+                salida = tp
+                break
+            if trail_atr > 0.0:
+                cand = float(high[k]) - trail_atr * a
+                if cand > sl:
+                    sl = cand
+        else:
+            if sl_atr > 0.0 and high[k] >= sl:
+                salida = sl
+                break
+            if tp_atr > 0.0 and low[k] <= tp and k > bar_ent:
+                salida = tp
+                break
+            if eod[k] != 0:
+                salida = float(close[k])
+                break
+            if tp_atr > 0.0 and low[k] <= tp and k == bar_ent:
+                salida = tp
+                break
+            if trail_atr > 0.0:
+                cand = float(low[k]) + trail_atr * a
+                if cand < sl:
+                    sl = cand
+        if k == fin:
+            salida = float(close[k])
+        k += 1
+    return salida, min(k, fin)
 
 
 def simular_detalle_stop_secuencial(
@@ -167,52 +228,10 @@ def simular_detalle_stop_secuencial(
             t += 1
             continue
 
-        sl = entrada - lado * sl_atr * a if sl_atr > 0.0 else -1e18 * lado
-        tp = entrada + lado * tp_atr * a if tp_atr > 0.0 else 1e18 * lado
-        fin = min(bar_ent + max(int(max_barras), 1) - 1, T - 1)
-        salida = float(close[fin])
-        k = bar_ent
-        while k <= fin:
-            if lado > 0.0:
-                if sl_atr > 0.0 and low[k] <= sl:
-                    salida = sl
-                    break
-                if tp_atr > 0.0 and high[k] >= tp and k > bar_ent:
-                    salida = tp
-                    break
-                if eod[k] != 0:
-                    salida = float(close[k])
-                    break
-                if tp_atr > 0.0 and high[k] >= tp and k == bar_ent:
-                    salida = tp
-                    break
-                if trail_atr > 0.0:
-                    cand = float(high[k]) - trail_atr * a
-                    if cand > sl:
-                        sl = cand
-            else:
-                if sl_atr > 0.0 and high[k] >= sl:
-                    salida = sl
-                    break
-                if tp_atr > 0.0 and low[k] <= tp and k > bar_ent:
-                    salida = tp
-                    break
-                if eod[k] != 0:
-                    salida = float(close[k])
-                    break
-                if tp_atr > 0.0 and low[k] <= tp and k == bar_ent:
-                    salida = tp
-                    break
-                if trail_atr > 0.0:
-                    cand = float(low[k]) + trail_atr * a
-                    if cand < sl:
-                        sl = cand
-            if k == fin:
-                salida = float(close[k])
-            k += 1
-        bar_sal = min(k, fin)
+        salida, bar_sal = _recorrer_salida(high, low, close, eod, bar_ent, entrada, a, lado, sl_atr, tp_atr, trail_atr, max_barras)
+        salida_op, _ = _recorrer_salida(high, low, close, eod, bar_ent, entrada, a, -lado, sl_atr, tp_atr, trail_atr, max_barras)
         pnl_pts_bruto = lado * (salida - entrada)
-        pnl_pts_opuesto = -pnl_pts_bruto
+        pnl_pts_opuesto = (-lado) * (salida_op - entrada)
         r_bruto = pnl_pts_bruto / riesgo_pts
         r_neto = (pnl_pts_bruto - friccion) / riesgo_pts
         r_bruto_op = pnl_pts_opuesto / riesgo_pts
@@ -326,11 +345,15 @@ def evaluar_candidatas_stop(
                 mdd = float(sim["max_dd_R"][i])
                 ops_mes = n_tr / n_meses
 
-                trades = simular_detalle_stop_secuencial(
-                    datos.open, datos.high, datos.low, datos.close, atr, sig_col, niv_arr,
-                    sl_atr=sl_atr, tp_atr=tp_atr, max_barras=max_barras,
-                    friccion=float(friccion), trail_atr=trail_atr,
-                    expiracion_barras=int(expiracion_barras), cierre_eod_mask=eod_mask,
+                trades = (
+                    simular_detalle_stop_secuencial(
+                        datos.open, datos.high, datos.low, datos.close, atr, sig_col, niv_arr,
+                        sl_atr=sl_atr, tp_atr=tp_atr, max_barras=max_barras,
+                        friccion=float(friccion), trail_atr=trail_atr,
+                        expiracion_barras=int(expiracion_barras), cierre_eod_mask=eod_mask,
+                    )
+                    if n_tr > 0
+                    else []
                 )
                 if trades:
                     r_arr = np.array([tr["r_neto"] for tr in trades], dtype=np.float64)

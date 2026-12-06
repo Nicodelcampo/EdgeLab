@@ -278,3 +278,90 @@ def test_vias_rentabilidad_fusionar_resultados_limpios(tmp_path):
     # No duplica en segunda pasada
     nuevo2 = vias_rentabilidad.fusionar_resultados_limpios(nuevo, root=tmp_path)
     assert len(nuevo2["candidatas"][0]["evidencias"]) == 2
+
+
+@pytest.mark.parametrize("sl,tp,trail", [(2.0, 4.0, 0.0), (2.0, 0.0, 2.0)])
+def test_K28_calibracion_stop_vs_caminata_y_simulador_calibrado(sl, tp, trail):
+    # (a) Paridad exacta contra simular_estado_cpu (ya calibrado K28) cuando la orden STOP se llena al open[t+1]
+    d = _datos_sinteticos(dias=100, seed=42)
+    atr = d.atr(20)
+    S = np.zeros((d.n, 2), dtype=np.int8)
+    S[25:-5:15, 0] = 1
+    S[28:-5:15, 1] = -1
+    N = np.where(S > 0, -1e9, np.where(S < 0, 1e9, np.nan))
+    fric, mb = 0.08, 12
+
+    ref = fase2_cpu_numba.simular_estado_cpu(d.open, d.high, d.low, d.close, atr, S, sl_atr=sl, tp_atr=tp, max_barras=mb, friccion=fric, trail_atr=trail)
+    stop = fase2_cpu_numba.simular_estado_stop_cpu(d.open, d.high, d.low, d.close, atr, S, N, sl_atr=sl, tp_atr=tp, max_barras=mb, friccion=fric, trail_atr=trail, expiracion_barras=1)
+    assert np.array_equal(stop["n_trades"], ref["n_trades"])
+    assert np.allclose(stop["pnl_R"], ref["pnl_R"], rtol=1e-9, atol=1e-9)
+
+    # (b) Paridad exacta simular_detalle_stop_secuencial vs simular_estado_stop_cpu con niveles reales
+    up, _ = bloques_stop.REGISTRO_NIVELES_STOP["STOP_HIGH_LOW_ATR"](d, {"atr_w": 14, "k_atr": 0.2})
+    S_real = np.zeros(d.n, dtype=np.int8)
+    S_real[25:-5:7] = 1
+    stop_real = fase2_cpu_numba.simular_estado_stop_cpu(
+        d.open, d.high, d.low, d.close, atr, S_real[:, None], up[:, None],
+        sl_atr=sl, tp_atr=tp, max_barras=mb, friccion=fric, trail_atr=trail,
+    )
+    trades = bloques_stop.simular_detalle_stop_secuencial(
+        d.open, d.high, d.low, d.close, atr, S_real, up,
+        sl_atr=sl, tp_atr=tp, max_barras=mb, friccion=fric, trail_atr=trail,
+    )
+    assert len(trades) == int(stop_real["n_trades"][0]) and len(trades) > 0
+    assert sum(t["r_neto"] for t in trades) == pytest.approx(float(stop_real["pnl_R"][0]), rel=1e-9, abs=1e-9)
+
+    # (c) Caminata aleatoria simétrica sin deriva ni fricción (SL = TP = 2 ATR): esperanza ~ 0
+    rng = np.random.default_rng(123)
+    T = 4000
+    pasos = rng.choice([-1.0, 1.0], size=T)
+    c = 100.0 + np.cumsum(pasos)
+    o = np.r_[100.0, c[:-1]]
+    h = np.maximum(o, c) + 0.5
+    low = np.minimum(o, c) - 0.5
+    atr_rw = np.full(T, 1.5)
+    S_rw = np.zeros((T, 1), dtype=np.int8)
+    S_rw[10:T - 20:5, 0] = 1
+    N_rw = o[:, None] + 0.25
+    rw = fase2_cpu_numba.simular_estado_stop_cpu(o, h, low, c, atr_rw, S_rw, N_rw, sl_atr=2.0, tp_atr=2.0, max_barras=15, friccion=0.0)
+    assert int(rw["n_trades"][0]) > 50
+    assert abs(float(rw["pnl_R"][0]) / int(rw["n_trades"][0])) < 0.15
+
+
+def test_mascara_cierre_sesion_cme_no_cierra_domingo():
+    # Domingo 18:00..23:00 ET + Lunes 00:00..16:00 ET (sesión CME única del lunes)
+    ts = pd.date_range("2024-01-07 18:00", "2024-01-08 16:00", freq="1h")
+    mask = bloques_stop.mascara_cierre_sesion(ts, hora_cierre="16:00")
+    domingo = ts.dayofweek == 6
+    assert mask[domingo].sum() == 0
+    assert mask.sum() == 1
+    assert ts[mask == 1][0] == pd.Timestamp("2024-01-08 16:00")
+
+
+def test_placebo_direccion_asim_sl_tp_realmente_simulado():
+    # Entrada=100 (barra 1), sl_atr=1, tp_atr=3, atr=2 -> Largo SL=98 TP=106; Corto SL=102 TP=94.
+    # Barra 1 hace low=99 high=103 (toca SL del corto=102, pero NO SL del largo=98).
+    # Barra 2 hace high=106 low=100 (toca TP del largo=106).
+    o = np.array([99.0, 100.0, 101.0, 101.0], dtype=np.float64)
+    h = np.array([100.0, 103.0, 106.0, 106.0], dtype=np.float64)
+    low = np.array([98.0, 99.0, 100.0, 100.0], dtype=np.float64)
+    c = np.array([99.5, 101.0, 105.0, 105.0], dtype=np.float64)
+    atr = np.full(4, 2.0, dtype=np.float64)
+    S = np.array([1, 0, 0, 0], dtype=np.int8)
+    N = np.array([99.5, np.nan, np.nan, np.nan], dtype=np.float64)
+    trades = bloques_stop.simular_detalle_stop_secuencial(o, h, low, c, atr, S, N, sl_atr=1.0, tp_atr=3.0, max_barras=3, friccion=0.0)
+    assert len(trades) == 1
+    assert trades[0]["r_bruto"] == pytest.approx(3.0, abs=1e-9)
+    assert trades[0]["r_bruto_opuesto"] == pytest.approx(-1.0, abs=1e-9)
+
+
+def test_metasimu_futuros_d1_no_duplica_ibs():
+    syms = ("ES", "NQ", "YM", "GC")
+    bars = {s: SerieActivaV2(key=s, symbol=s, timeframe="D1", asset_class="Fut", has_ohlc=True, df=_df_d1_fut(n=120, seed=50 + i)) for i, s in enumerate(syms)}
+    cal = pd.to_datetime(bars["ES"].df["fecha"].astype(str), format="%Y%m%d")
+    u = construir_universo_futuros_d1_conectado(bars, cal, include_nulls=False, solo_habilitados=True)
+    sids = set(u["cat"]["strat_id"].astype(str))
+    assert "IBS_L__ES" in sids and "MB_IBS_NATIVO_L__ES" not in sids
+    assert "IBS_S__ES" in sids and "MB_IBS_NATIVO_S__ES" not in sids
+    assert "SQX_STOP_BB_HL_LS__ES" in sids and "XSEC_AC_ROC__FUT_XSEC" in sids
+

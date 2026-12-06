@@ -252,8 +252,13 @@ def construir_universo_futuros_d1_conectado(
         for c in campos:
             buckets[c].append(res[c])
 
+    existentes = set(base["cat"]["strat_id"].astype(str))
     for key, sa in d1_bars.items():
         for rname, arch, dtype, hold_b, p1, psym, pos in reglas_d1_transferidas(sa.df, key, solo_habilitados=solo_habilitados):
+            if rname == "MB_IBS_NATIVO_L" and f"IBS_L__{key}" in existentes:
+                continue
+            if rname == "MB_IBS_NATIVO_S" and f"IBS_S__{key}" in existentes:
+                continue
             sid = f"{rname}__{key}"
             meta = MetaEstrategiaV2(
                 strat_id=sid, rule_name=rname, archetype=arch, timeframe="D1",
