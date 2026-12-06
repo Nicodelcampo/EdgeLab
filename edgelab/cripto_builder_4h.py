@@ -61,9 +61,10 @@ FAMILIAS_4H: dict[str, tuple[str, ...]] = {
 }
 
 
-def _dl_one_4h(args: tuple[str, str]) -> tuple[str, pd.DataFrame | None]:
-    sym, ym = args
-    b = _get(f"{VIS}/data/futures/um/monthly/klines/{sym}/4h/{sym}-4h-{ym}.zip", timeout=15)
+def _dl_one_4h(args: tuple[str, str, str]) -> tuple[str, pd.DataFrame | None]:
+    sym, ym, market = args
+    u = f"{VIS}/data/{market}/monthly/klines/{sym}/4h/{sym}-4h-{ym}.zip"
+    b = _get(u, timeout=15)
     if b is None:
         return sym, None
     try:
@@ -120,7 +121,7 @@ def fetch_all_4h_pit_fast(u: pd.DataFrame) -> dict[str, pd.DataFrame]:
                 bars[sym] = df
             continue
         for ym in ms:
-            todo.append((sym, ym))
+            todo.append((sym, ym, "futures/um"))
 
     if todo:
         print(f"  Descargando {len(todo)} archivos mensuales klines/4h PIT (32 hilos)...", flush=True)
@@ -430,3 +431,78 @@ def ejecutar_builder_4h(
         "placebo_wf_sh_dr": [round(float(x), 3) for x in placebo_sh],
         "p_placebo_wf": p_placebo_wf,
     }
+
+
+def aplicar_control_squeeze_4h(
+    W: pd.DataFrame,
+    r_safe: pd.DataFrame,
+    max_w_short: float = 0.125,
+    target_vol_ann: float = 0.35,
+) -> pd.DataFrame:
+    """Control causal de short-squeeze y volatilidad 4H: tope corto + neutralidad USD + vol-targeting."""
+    w_long = W.clip(lower=0.0)
+    w_short = (-W).clip(lower=0.0).clip(upper=float(max_w_short))
+    lsum = w_long.sum(axis=1)
+    ssum = w_short.sum(axis=1)
+    both = (lsum > 1e-12) & (ssum > 1e-12)
+    target_leg = np.minimum(0.50, np.minimum(lsum, ssum))
+    wl_n = w_long.div(lsum.replace(0.0, np.nan), axis=0).fillna(0.0).mul(target_leg, axis=0)
+    ws_n = w_short.div(ssum.replace(0.0, np.nan), axis=0).fillna(0.0).mul(target_leg, axis=0)
+    w_cap = wl_n - ws_n
+    w_cap[~both] = 0.0
+
+    # Vol-targeting causal sobre retornos realizados previos de la cartera (sin mirar futuro)
+    ret_p = (w_cap.shift(1).fillna(0.0) * r_safe.reindex(index=W.index, columns=W.columns).fillna(0.0)).sum(axis=1)
+    vol_ann = (ret_p.rolling(30, min_periods=12).std() * np.sqrt(365.0 * 6.0)).fillna(float(target_vol_ann)).clip(lower=0.05)
+    scale = (float(target_vol_ann) / vol_ann).clip(upper=1.0)
+    return w_cap.mul(scale, axis=0)
+
+
+SPOT_4H_DIR = ROOT / "data/crypto_binance_spot_4h_pre2021"
+SPOT_4H_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def load_spot_4h_pre2021() -> dict[str, pd.DataFrame]:
+    """Descarga y cachea barras 4H Spot 2018-03..2020-12 (< 2021-01-01) para validacion pre-2021."""
+    from cripto_ofi_pre_2017_2020_20261128 import CANDIDATOS, CORTE_SPOT, STABLES  # noqa: E402
+
+    syms = [s for s in dict.fromkeys(CANDIDATOS) if s not in STABLES]
+    meses = pd.period_range("2018-03", "2020-12", freq="M").strftime("%Y-%m").tolist()
+    bars: dict[str, pd.DataFrame] = {}
+    todo: list[tuple[str, str, str]] = []
+    for sym in syms:
+        pq = SPOT_4H_DIR / f"{sym}_spot_4h.parquet"
+        if pq.exists():
+            df = _norm_idx(pd.read_parquet(pq))
+            assert not (df.index >= CORTE_SPOT).any(), f"Brecha pre2021 en {sym}"
+            if len(df) >= 120:
+                bars[sym] = df
+            continue
+        for ym in meses:
+            todo.append((sym, ym, "spot"))
+
+    if todo:
+        print(f"  Descargando Spot 4H 2018-03..2020-12 ({len(todo)} zips mensuales, 32 hilos)...", flush=True)
+        acc: dict[str, list[pd.DataFrame]] = {}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
+            for sym, part in ex.map(_dl_one_4h, todo):
+                if part is not None and len(part):
+                    acc.setdefault(sym, []).append(part)
+        for sym in syms:
+            if sym in bars:
+                continue
+            pq = SPOT_4H_DIR / f"{sym}_spot_4h.parquet"
+            parts = acc.get(sym, [])
+            if not parts:
+                pd.DataFrame(columns=["open", "high", "low", "close", "qvol", "count", "taker_qvol"]).to_parquet(pq)
+                continue
+            df = pd.concat(parts, ignore_index=True).drop_duplicates("t").sort_values("t")
+            df["dt"] = pd.to_datetime(df["t"].astype("int64"), unit="ms", utc=True).dt.tz_localize(None)
+            df = df[df["dt"] < CORTE_SPOT].drop_duplicates("dt").set_index("dt")
+            df = df[["open", "high", "low", "close", "qvol", "count", "taker_qvol"]]
+            assert not (df.index >= CORTE_SPOT).any()
+            df.to_parquet(pq)
+            if len(df) >= 120:
+                bars[sym] = _norm_idx(df)
+    return bars
+
