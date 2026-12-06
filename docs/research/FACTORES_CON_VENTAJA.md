@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (64)
+## PISTA_VIVA (65)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md
   - Siguiente: HOLDOUT A5 de NQ_LARGOS_APERTURA gastado. Franklin compra NQ al forward como pista de mecanismo; SOM_L no se sigue como mecanismo propio (es deriva de la apertura). Sin tamaño real
   - Evidencia: `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.md`, `docs/research/nq_largos_apertura_a5_20261205/RESULTADO.json`, `docs/research/nq_largos_apertura_a5_20261205/PREREGISTRO.md`
+- **Builder cripto v2 por familias (OFI taker, CM4 eficiencia × conteo, XSMOM) con signal netting y simulador realista K28 por venue (post-only con fallback TWAP), perpetuos Binance PIT** (`F-CRIPTO-BUILDER-V2-FAMILIAS`, 2026-12-05, sesion)
+  - Efecto: Veredicto del autor CONFIRMA: V2_WF_FAMILIA_NET DR Sharpe 1,25 (t 2,2, q 0,014); V2_ENS_FAMILIA_NET DR 1,51 (t 3,11, q 0,002); REP sola 2,01 (t 1,83) y 1,80 (t 1,80); p placebo WF 0,095; capacidad estable hasta 2M USD. Cautela: DR incluye DESC, donde se fijaron los pesos del ensamble; el ensamble es CM4 + XSMOM (pilares ya PROBABLE), no un mecanismo nuevo
+  - Dónde: docs/research/cripto_builder_v2_20261205/RESULTADO.md
+  - Siguiente: Confirmar sólo con REP (t 1,8, ya leída) más HOLDOUT A5 sellado de 18 m con plan de potencia; contarlo como la misma fuente que CM4/XSMOM en la cartera, no como diversificación nueva
+  - Evidencia: `docs/research/cripto_builder_v2_20261205/RESULTADO.md`, `docs/research/cripto_builder_v2_20261205/RESULTADO.json`, `docs/research/cripto_builder_v2_20261205/PREREGISTRO.md`
 - **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
   - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
@@ -675,7 +680,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (44)
+## EN_SEGUIMIENTO (45)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -694,6 +699,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/motor_v4_primas_20261205/RESULTADO.md
   - Siguiente: No adoptar V4. Antes: relanzar el HOLDOUT A5 del motor con la fricción corregida (decisión de Nico) y revisar MOTOR_V2 en el libro de evidencia; las primas L tienen exposición positiva sola (PREHOL, PREFOMC, HALLOWEEN, mediana ≈ +0,3) pero no ganan al motor más que una exposición igual al azar
   - Evidencia: `docs/research/motor_v4_primas_20261205/RESULTADO.json`, `docs/research/motor_v4_primas_20261205/PREREGISTRO.md`, `docs/research/motor_v4_primas_20261205/RESULTADO.md`
+- **Builder de flujo PIT en perpetuos Binance (18 candidatos OFI, volumen firmado, eficiencia, impacto; walk-forward y ensamble con pesos de DESC), 20 pb + funding** (`F-CRIPTO-BUILDER-FLUJO`, 2026-12-05, sesion)
+  - Efecto: WF_BUILDER_FLUJO DR Sharpe 0,55 (t 0,96, q 0,17); ENS_DESC_FLUJO DR 1,02 (t 2,11, q 0,035), pero REP −0,19 y pesos entrenados en DESC (DR incluye DESC); corr con CM4 0,81–0,83; p placebo WF 0,19
+  - Dónde: docs/research/cripto_builder_flujo_20261205/RESULTADO.md
+  - Siguiente: Seguimiento; el ensamble no sostiene REP y es casi CM4. Leer sólo REP o HOLDOUT A5 para cualquier confirmación
+  - Evidencia: `docs/research/cripto_builder_flujo_20261205/RESULTADO.md`, `docs/research/cripto_builder_flujo_20261205/RESULTADO.json`, `docs/research/cripto_builder_flujo_20261205/PREREGISTRO.md`, `docs/research/cripto_builder_flujo_20261205/BROKERS_Y_ORDENES_LIMITE.md`
 - **El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separa lo real del azar como proceso?** (`F-BUILDER-PILOTO-EURUSD-H1`, 2026-12-02, sesion)
   - Efecto: Top-1000 por Sharpe IS: real q50/q90/q99 1,01/1,31/1,52 contra placebos 0,59–0,96 / 0,80–1,14 / 0,95–1,40; máximo empata con un placebo (1,71). NO_CONCLUYENTE por la regla; el real generó menos candidatas (11,8 mil contra 19–55 mil)
   - Dónde: SQX Builder, EURUSD H1, 2003–2011 (sin costos realistas)

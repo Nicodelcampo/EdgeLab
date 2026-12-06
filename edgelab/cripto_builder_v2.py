@@ -67,13 +67,7 @@ REFERENCIAS_V2: tuple[str, ...] = (
 )
 
 
-def _norm_idx(df: pd.DataFrame) -> pd.DataFrame:
-    d = df.copy()
-    idx = pd.to_datetime(d.index, utc=True).tz_localize(None)
-    if hasattr(idx, "as_unit"):
-        idx = idx.as_unit("ns")
-    d.index = idx
-    return d
+from edgelab.cripto_builder_flujo import _norm_idx  # noqa: E402  (la misma; no copiar)
 
 
 def cargar_paneles_ohlc_flujo() -> dict:
