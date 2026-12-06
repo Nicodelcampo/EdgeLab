@@ -28,7 +28,7 @@ OUT = ROOT / "docs/research/cripto_pre2021_universo_completo_20261206"
 DATA = ROOT / "data/crypto_binance_spot_full_2017_2020"
 EXTRA_STABLE = {"FDUSDUSDT", "USDPUSDT", "TRYUSDT", "BRLUSDT", "AUDUSDT", "RUBUSDT", "NGNUSDT", "UAHUSDT", "BIDRUSDT", "IDRTUSDT",
                 "ZARUSDT", "BKRWUSDT", "USTUSDT", "USDTUSDT", "AEURUSDT", "EURIUSDT", "XUSDUSDT", "PAXGUSDT"}
-APALANCADOS = re.compile(r".+(UP|DOWN|BULL|BEAR)USDT$")
+APALANCADOS = re.compile(r".*(UP|DOWN|BULL|BEAR)USDT$")  # 2026-12-06: ".+" dejaba pasar BULLUSDT/BEARUSDT (tokens apalancados de BTC)
 
 
 def simbolos_spot() -> list[str]:
@@ -75,6 +75,8 @@ def descargar() -> None:
 def universo_completo() -> dict[str, pd.DataFrame]:
     bars = {}
     for f in sorted(DATA.glob("*.parquet")):
+        if APALANCADOS.match(f.stem) or f.stem in EXTRA_STABLE or f.stem in ofi.STABLES:
+            continue
         df = pd.read_parquet(f)
         if len(df) >= 30:
             assert not (df.index >= ofi.CORTE_SPOT).any(), f.name
