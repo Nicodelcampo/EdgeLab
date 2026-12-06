@@ -1,0 +1,416 @@
+{
+  "version": "1.0",
+  "descripcion": "Registro transversal de estado de bloques, reglas y órdenes para Mini-Builder, MetaSimu y Prop (PANEO.md §1).",
+  "bloques": [
+    {
+      "id": "GAT_IBS_DIARIO_LONG",
+      "tipo": "gatillo",
+      "origen": "mini_builder",
+      "estado": "VALIDADO",
+      "motores": ["mini_builder", "metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "MINI_BUILDER_BLOQUES_NATIVOS (2026-12-05): p_Fisher 0.014 vs placebo"
+    },
+    {
+      "id": "SAL_SL_TP_ATR_DIR",
+      "tipo": "salida",
+      "origen": "mini_builder",
+      "estado": "VALIDADO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "test_mini_builder_v2.py: paridad exacta con simular_estado_cpu (calibrado K28)"
+    },
+    {
+      "id": "SAL_TRAILING_ATR_DIR",
+      "tipo": "salida",
+      "origen": "mini_builder",
+      "estado": "VALIDADO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "test_mini_builder_v2.py: paridad exacta con simular_estado_cpu (calibrado K28)"
+    },
+    {
+      "id": "SAL_HORIZONTE_EOD",
+      "tipo": "salida",
+      "origen": "edgelab",
+      "estado": "VALIDADO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "F-SALIDA-TECNICA-REGALA-LA-GANANCIA / F-LUCID-SIN-OVERNIGHT"
+    },
+    {
+      "id": "SAL_N_SESIONES",
+      "tipo": "salida",
+      "origen": "mini_builder",
+      "estado": "VALIDADO",
+      "motores": ["mini_builder"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "test_mini_builder_v2.py: salida al cierre de N sesiones CME"
+    },
+    {
+      "id": "CTX_NR7_COMPRESION",
+      "tipo": "contexto",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ENTRY_VOL (lc NR7 Breakout): compresión de rango previo"
+    },
+    {
+      "id": "CTX_ATR_EXPANDING",
+      "tipo": "contexto",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX EURUSD 2003-2011 lift 2.14x + AlgoCloud ENTRY_VOL (lc ATR Expanding)"
+    },
+    {
+      "id": "CTX_MACD_DIR_LONG",
+      "tipo": "contexto",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX EURUSD 1.25x / USDJPY 1.44x REAL vs NULOS 2003-2011"
+    },
+    {
+      "id": "CTX_MACD_DIR_SHORT",
+      "tipo": "contexto",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX EURUSD 1.25x / USDJPY 1.44x REAL vs NULOS 2003-2011 (lado corto)"
+    },
+    {
+      "id": "CTX_ESTACIONAL_NOV_ABR",
+      "tipo": "contexto",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud FILTER_SEAS (lc Seasonal Nov-Apr) / Bouman & Jacobsen 2002"
+    },
+    {
+      "id": "CTX_COMP_ATR_BAJA",
+      "tipo": "contexto",
+      "origen": "edgelab",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "EdgeLab K01/K02 + V2_NOISE_STRUCT"
+    },
+    {
+      "id": "CTX_EXPANSION_PREVIA_EXTREMA",
+      "tipo": "contexto",
+      "origen": "edgelab",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "EdgeLab F19_rev / SQX RANGE_EXP 2.13x en USDJPY 2003-2011"
+    },
+    {
+      "id": "CTX_VENTANA_SESION_INST",
+      "tipo": "contexto",
+      "origen": "edgelab",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "Sesiones institucionales CME (ny_open, london_open, overnight_cme)"
+    },
+    {
+      "id": "CTX_SIN_FILTRO_BASE",
+      "tipo": "contexto",
+      "origen": "edgelab",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "Baseline sin filtro para comparar lift del contexto"
+    },
+    {
+      "id": "GAT_BREAKOUT_BB_LONG",
+      "tipo": "gatillo",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX BB_BAND (lift 1.68x EURUSD, 1.14x USDJPY 2003-2011)"
+    },
+    {
+      "id": "GAT_BREAKOUT_BB_SHORT",
+      "tipo": "gatillo",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX BB_BAND (lift 1.68x EURUSD, 1.14x USDJPY 2003-2011)"
+    },
+    {
+      "id": "GAT_BREAKOUT_KC_LONG",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX KC_CHANNEL + AlgoCloud ENTRY_BO (lc Keltner BO Long)"
+    },
+    {
+      "id": "GAT_BREAKOUT_KC_SHORT",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX KC_CHANNEL + AlgoCloud ENTRY_BO (lc Keltner BO Short)"
+    },
+    {
+      "id": "GAT_INSIDE_BAR_BO_LONG",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ENTRY_BO (lc Inside Bar BO Long)"
+    },
+    {
+      "id": "GAT_INSIDE_BAR_BO_SHORT",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ENTRY_BO (lc Inside Bar BO Short)"
+    },
+    {
+      "id": "GAT_NR7_BO_LONG",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ENTRY_VOL (lc NR7 Breakout Long)"
+    },
+    {
+      "id": "GAT_NR7_BO_SHORT",
+      "tipo": "gatillo",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ENTRY_VOL (lc NR7 Breakout Short)"
+    },
+    {
+      "id": "GAT_TOM_VENTANA_LONG",
+      "tipo": "gatillo",
+      "origen": "mini_builder",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "MINI_BUILDER_TOM_VENTANA (signo correcto en ES/NQ/YM)"
+    },
+    {
+      "id": "GAT_BANDA_RUIDO_MOMENTUM_LONG",
+      "tipo": "gatillo",
+      "origen": "edgelab",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "Zarattini/RQ5 banda de ruido momentum"
+    },
+    {
+      "id": "STOP_BREAKOUT_HL",
+      "tipo": "orden_stop",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX BREAKOUT_HL (2.80x EURUSD, 1.25x USDJPY) + AlgoCloud lc Order Breakout High/Low"
+    },
+    {
+      "id": "STOP_HIGH_LOW_ATR",
+      "tipo": "orden_stop",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud ORDERS (lc Order High + ATR / Low - ATR) + SQX ATR"
+    },
+    {
+      "id": "STOP_BB_BAND",
+      "tipo": "orden_stop",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX BB_BAND (lift 140x en firma con ATR+BREAKOUT_HL) + AlgoCloud lc Order BB Upper/Lower"
+    },
+    {
+      "id": "STOP_KC_CHANNEL",
+      "tipo": "orden_stop",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX KC_CHANNEL (lift 40x con TRAILING) + AlgoCloud lc Order KC Upper/Lower"
+    },
+    {
+      "id": "XSEC_AC_ROC",
+      "tipo": "score_xsec",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud SCORES (lc Score ROC) adaptado a ranking D1 futuros"
+    },
+    {
+      "id": "XSEC_AC_NEG_RSI",
+      "tipo": "score_xsec",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud SCORES (lc Score Neg RSI) adaptado a reversión D1 futuros"
+    },
+    {
+      "id": "XSEC_AC_LINREG_SLOPE",
+      "tipo": "score_xsec",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud SCORES (lc Score LinReg Slope) adaptado a ranking D1 futuros"
+    },
+    {
+      "id": "XSEC_AC_REL_STRENGTH",
+      "tipo": "score_xsec",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud SCORES (lc Score Rel Strength) adaptado a ranking D1 futuros"
+    },
+    {
+      "id": "SQX_STOP_BB_HL_LS",
+      "tipo": "regla_d1",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX EURUSD top firma (ATR + BB_BAND + BREAKOUT_HL) adaptada a D1"
+    },
+    {
+      "id": "SQX_STOP_KC_ATR_LS",
+      "tipo": "regla_d1",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX EURUSD firma (ATR + KC_CHANNEL + MACD) adaptada a D1"
+    },
+    {
+      "id": "SQX_STOP_NR7_BO_LS",
+      "tipo": "regla_d1",
+      "origen": "algocloud",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "AlgoCloud NR7 Breakout adaptado a D1 simétrico L/S"
+    },
+    {
+      "id": "SQX_STOP_RANGE_BO_LS",
+      "tipo": "regla_d1",
+      "origen": "sqx",
+      "estado": "CANDIDATO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "SQX USDJPY top firma (BREAKOUT_HL + RANGE_EXP, lift 20.25x) adaptada a D1"
+    },
+    {
+      "id": "GAT_IBS_EXTREMO_LONG",
+      "tipo": "gatillo",
+      "origen": "mini_builder",
+      "estado": "RECHAZADO",
+      "motores": ["mini_builder"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "Catálogo v1 roto: IBS diario evaluado en barras H1"
+    },
+    {
+      "id": "GAT_REBALANCEO_TOM_LONG",
+      "tipo": "gatillo",
+      "origen": "mini_builder",
+      "estado": "RECHAZADO",
+      "motores": ["mini_builder"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "Catálogo v1 roto: TOM disparaba en todas las barras H1"
+    },
+    {
+      "id": "GAT_REV_DIA_DIARIO_LONG",
+      "tipo": "gatillo",
+      "origen": "mini_builder",
+      "estado": "RECHAZADO",
+      "motores": ["mini_builder"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "MINI_BUILDER_BLOQUES_NATIVOS (2026-12-05): no superó placebo"
+    },
+    {
+      "id": "EXIT_TECNICA_INDICADOR",
+      "tipo": "salida",
+      "origen": "algocloud",
+      "estado": "RECHAZADO",
+      "motores": ["mini_builder", "prop"],
+      "sin_overnight": true,
+      "friccion_r_max": 0.08,
+      "referencia": "F-SALIDA-TECNICA-REGALA-LA-GANANCIA: salidas EXIT_TREND/MOM/CDL regalan ganancia"
+    },
+    {
+      "id": "H1_GENERICO_FUTUROS",
+      "tipo": "regla_d1",
+      "origen": "metasimu",
+      "estado": "RECHAZADO",
+      "motores": ["metasimu"],
+      "sin_overnight": false,
+      "friccion_r_max": 0.08,
+      "referencia": "METASIMU_FUTUROS (2026-12-05): pool H1 genérico pierde -0.61 a -2.52 Sharpe por fricción"
+    }
+  ]
+}

@@ -89,6 +89,121 @@ def ops_de_plantillas(plantillas: list, insts: list[str], semillas: int = 20, bl
     return pd.concat(partes, ignore_index=True)
 
 
+def ops_de_mini_builder_stop(
+    datos_por_inst: dict,
+    candidatas_stop: list[dict],
+    friccion_por_inst: dict[str, float],
+    semillas: int = 20,
+    sin_overnight: bool = False,
+    hora_cierre_eod: str = "16:00",
+    bloque: str = "DESC",
+) -> pd.DataFrame:
+    """Convierte candidatas STOP del Mini-Builder en tabla OPS (`real` + `semillas` placebos de dirección) para `validador_proceso`."""
+    from tools.kaggle_mini_builder.bloques_stop import (
+        REGISTRO_NIVELES_STOP,
+        cortar_huecos_stop,
+        mascara_cierre_sesion,
+        simular_detalle_stop_secuencial,
+    )
+    from tools.kaggle_mini_builder.bloques_base import REGISTRO_CONTEXTOS
+    from tools.kaggle_mini_builder.run_kaggle_mini_builder import _reconstruir_senal_desde_firma  # noqa: F401
+
+    rng = np.random.default_rng(20261205)
+    partes: list[pd.DataFrame] = []
+
+    def _parse_tag(tag: str) -> tuple[str, dict]:
+        if "(" not in tag:
+            return tag.strip(), {}
+        bid, resto = tag.split("(", 1)
+        params = {}
+        for item in resto.rstrip(")").split(","):
+            if "=" not in item:
+                continue
+            k, v = item.split("=", 1)
+            try:
+                val = int(v)
+            except ValueError:
+                try:
+                    val = float(v)
+                except ValueError:
+                    val = v
+            params[k.strip()] = val
+        return bid.strip(), params
+
+    for inst, datos in datos_por_inst.items():
+        fric = float(friccion_por_inst.get(inst, 0.0))
+        atr = datos.atr(20)
+        eod_mask = mascara_cierre_sesion(datos.timestamps, hora_cierre_eod) if (sin_overnight) else None
+        for cand in candidatas_stop:
+            firma = str(cand["firma"])
+            sal_p = cand.get("salida_params", {})
+            sl_atr = float(sal_p.get("sl_atr", 2.0))
+            tp_atr = float(sal_p.get("tp_atr", 4.0))
+            trail_atr = float(sal_p.get("trail_atr", 0.0))
+            max_barras = int(sal_p.get("max_barras", 24))
+            expir = int(cand.get("expiracion_barras", 1))
+            use_eod = bool(cand.get("sin_overnight", sin_overnight))
+            eod_c = mascara_cierre_sesion(datos.timestamps, hora_cierre_eod) if (use_eod and eod_mask is None) else (eod_mask if use_eod else None)
+
+            if "sig_col" in cand and "niv_arr" in cand:
+                sig_col = np.asarray(cand["sig_col"], dtype=np.int8)
+                niv_arr = np.asarray(cand["niv_arr"], dtype=np.float64)
+            else:
+                cid, c_params = _parse_tag(cand["contexto_tag"])
+                nid, n_params = _parse_tag(cand["nivel_tag"])
+                cmask = np.asarray(REGISTRO_CONTEXTOS[cid](datos, c_params), dtype=bool)
+                cmask = cmask & (~cortar_huecos_stop(datos.timestamps, max_barras))
+                up, lo = REGISTRO_NIVELES_STOP[nid](datos, n_params)
+                lado = int(cand.get("lado", 1))
+                sig_col = np.where(cmask, lado, 0).astype(np.int8)
+                niv_arr = np.asarray(up if lado > 0 else lo, dtype=np.float64)
+
+            trades = simular_detalle_stop_secuencial(
+                datos.open, datos.high, datos.low, datos.close, atr, sig_col, niv_arr,
+                sl_atr=sl_atr, tp_atr=tp_atr, max_barras=max_barras,
+                friccion=fric, trail_atr=trail_atr, expiracion_barras=expir, cierre_eod_mask=eod_c,
+            )
+            if not trades:
+                continue
+
+            dias_ent = pd.DatetimeIndex(datos.timestamps[[int(t["bar_ent"]) for t in trades]]).normalize()
+            dias_sal = pd.DatetimeIndex(datos.timestamps[[int(t["bar_sal"]) for t in trades]]).normalize()
+            rb = np.array([t["r_bruto"] for t in trades], dtype=np.float64)
+            rn = np.array([t["r_neto"] for t in trades], dtype=np.float64)
+            rbo = np.array([t["r_bruto_opuesto"] for t in trades], dtype=np.float64)
+            rno = np.array([t["r_neto_opuesto"] for t in trades], dtype=np.float64)
+
+            estrat_id = f"{firma}__{inst}"
+            arq = str(cand.get("nivel_tag", firma)).split("(", 1)[0]
+            base = pd.DataFrame({
+                "dia": dias_ent,
+                "salida": dias_sal,
+                "estrategia": estrat_id,
+                "instrumento": inst,
+                "arquetipo": arq,
+                "familia": firma,
+                "bruto": rb,
+                "neto": rn,
+                "nulo": False,
+                "semilla": 0,
+                "bloque": bloque,
+            })
+            partes.append(base)
+
+            for s in range(1, int(semillas) + 1):
+                usa_op = rng.random(len(trades)) < 0.5
+                p = base.copy()
+                p["bruto"] = np.where(usa_op, rbo, rb)
+                p["neto"] = np.where(usa_op, rno, rn)
+                p["nulo"] = True
+                p["semilla"] = s
+                partes.append(p)
+
+    if not partes:
+        return pd.DataFrame(columns=["dia", "salida", "estrategia", "instrumento", "arquetipo", "familia", "bruto", "neto", "nulo", "semilla", "bloque"])
+    return pd.concat(partes, ignore_index=True)
+
+
 def validar(ops_csv: Path, k: int = 10, corr: float = 0.5, edge: float | None = 0.07, origenes=ORIGENES) -> dict:
     from edgelab.metasimu.validador_proceso import cargar_matriz_desde_ops, simular_proceso_pasado
     ret, meta, ex = cargar_matriz_desde_ops(ops_csv, ("DESC",), excluir_nulos=False, corregir_6j=False)

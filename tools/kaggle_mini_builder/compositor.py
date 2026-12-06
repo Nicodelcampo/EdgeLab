@@ -48,11 +48,17 @@ def construir_matriz_ctx_gat(
     datos: DatosMercado,
     catalogo_path: str | Path,
     activos: set[str] | None = None,
+    solo_habilitados: bool = False,
 ) -> tuple[list[str], np.ndarray]:
     """Precalcula `(tags_ctx_gat, S_TM)` para reutilizar entre múltiples salidas sin recalcular bloques."""
     cat = cargar_catalogo(catalogo_path)
-    ctx_activos = [b for b in cat["contextos"] if activos is None or b["id"] in activos]
-    gat_activos = [b for b in cat["gatillos"] if activos is None or b["id"] in activos]
+    filtro = activos
+    if solo_habilitados:
+        from edgelab.bloques_registro import bloques_habilitados
+        hab = bloques_habilitados(motor="mini_builder")
+        filtro = hab if filtro is None else (filtro & hab)
+    ctx_activos = [b for b in cat["contextos"] if filtro is None or b["id"] in filtro]
+    gat_activos = [b for b in cat["gatillos"] if filtro is None or b["id"] in filtro]
     if not ctx_activos or not gat_activos:
         return [], np.zeros((datos.n, 0), dtype=np.float32)
 

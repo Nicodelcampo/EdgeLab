@@ -26,6 +26,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 LIBRO = ROOT / "docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json"
 Z_CRIT = 1.6448536269514722  # una cola, alfa 0,05
+_trapz = getattr(np, "trapezoid", None) or np.trapz
 
 
 def phi(x: float) -> float:
@@ -50,8 +51,8 @@ def _normal(x, m, s):
 
 def _resumen(dens: np.ndarray) -> dict:
     g = GRILLA
-    d = dens / np.trapezoid(dens, g)
-    m = float(np.trapezoid(g * d, g)); sd = float(math.sqrt(np.trapezoid((g - m) ** 2 * d, g)))
+    d = dens / _trapz(dens, g)
+    m = float(_trapz(g * d, g)); sd = float(math.sqrt(_trapz((g - m) ** 2 * d, g)))
     cdf = np.cumsum(d) * (g[1] - g[0])
     q = lambda a: float(g[np.searchsorted(cdf, a)])  # noqa: E731
     return dict(media=m, sd=sd, p_pos=float(1 - np.interp(0.0, g, cdf)), p_03=float(1 - np.interp(0.3, g, cdf)), q20=q(0.2), q80=q(0.8))
@@ -129,13 +130,13 @@ def valor_informacion(c: dict, p: dict) -> list[dict]:
     """Por prueba pendiente: probabilidad de confirmar (potencia una cola 0,05 integrada sobre el posterior) y desvío esperado del
     posterior después de la prueba (aprox. normal)."""
     g = GRILLA
-    d = p["dens"] / np.trapezoid(p["dens"], g)
+    d = p["dens"] / _trapz(p["dens"], g)
     filas = []
     for t in c.get("pendientes", []):
         v = se_sharpe_anual(t["meses"]) ** 2 + float(t.get("h", 0.0)) ** 2
         pot = 1.0 - np.array([phi(Z_CRIT - x / math.sqrt(v)) for x in g])
         sd_desp = math.sqrt(1.0 / (1.0 / p["sd"] ** 2 + 1.0 / v))
-        filas.append(dict(prueba=t["prueba"], meses=t["meses"], cuando=t.get("cuando", ""), p_confirmar=float(np.trapezoid(pot * d, g)),
+        filas.append(dict(prueba=t["prueba"], meses=t["meses"], cuando=t.get("cuando", ""), p_confirmar=float(_trapz(pot * d, g)),
                           sd_antes=p["sd"], sd_despues=sd_desp, reduccion=1.0 - sd_desp / p["sd"]))
     return filas
 
@@ -253,13 +254,60 @@ def informe(libro: dict, r: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def fusionar_resultados_limpios(libro: dict, root: Path = ROOT) -> dict:
+    """Devuelve una copia del libro enriquecida con `muestras_limpias` declaradas en `docs/research/*/RESULTADO.json`.
+
+    Ignora entradas con `tipo == "seleccion"` y evita duplicados por `(fuente, tipo)` dentro de cada candidata.
+    """
+    import copy
+    out = copy.deepcopy(libro)
+    cands = {c["id"]: c for c in out.get("candidatas", [])}
+    rutas = [root / p for p in out.get("fuentes_resultado", [])]
+    if not rutas:
+        rutas = sorted((root / "docs/research").glob("*/RESULTADO.json"))
+
+    for ruta in rutas:
+        if not ruta.exists():
+            continue
+        try:
+            data = json.loads(ruta.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        muestras = data.get("muestras_limpias")
+        if not isinstance(muestras, list):
+            continue
+        for m in muestras:
+            if not isinstance(m, dict):
+                continue
+            cid = m.get("candidata_id")
+            tipo = str(m.get("tipo", ""))
+            fuente = str(m.get("fuente", ""))
+            if cid not in cands or not tipo or tipo == "seleccion" or not fuente:
+                continue
+            evs = cands[cid].setdefault("evidencias", [])
+            ya_esta = any((str(e.get("fuente", "")), str(e.get("tipo", ""))) == (fuente, tipo) for e in evs)
+            if ya_esta:
+                continue
+            evs.append({
+                "fuente": fuente,
+                "tipo": tipo,
+                "sharpe": float(m["sharpe"]),
+                "meses": int(m["meses"]),
+                "h": float(m.get("h", 0.0)),
+            })
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--libro", default=str(LIBRO))
     ap.add_argument("--write", action="store_true", help="escribe TABLAS.md y RESULTADO.json junto al libro")
+    ap.add_argument("--sync-resultados", action="store_true", help="incorpora muestras_limpias de docs/research/*/RESULTADO.json")
     a = ap.parse_args()
     ruta = Path(a.libro)
     libro = json.loads(ruta.read_text(encoding="utf-8"))
+    if a.sync_resultados:
+        libro = fusionar_resultados_limpios(libro, root=ROOT)
     r = evaluar(libro)
     txt = informe(libro, r)
     print(txt)

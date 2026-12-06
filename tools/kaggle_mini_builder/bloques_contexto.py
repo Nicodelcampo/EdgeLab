@@ -126,3 +126,55 @@ def ctx_eficiencia_flujo_vol(datos: DatosMercado, params: dict[str, Any]) -> np.
 @registrar_contexto("CTX_SIN_FILTRO_BASE")
 def ctx_sin_filtro_base(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
     return np.ones(datos.n, dtype=bool)
+
+
+def _ema_np(x: np.ndarray, span: int) -> np.ndarray:
+    return pd.Series(x, dtype=np.float64).ewm(span=int(span), adjust=False, min_periods=int(span)).mean().to_numpy(dtype=np.float64)
+
+
+@registrar_contexto("CTX_NR7_COMPRESION")
+def ctx_nr7_compresion(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Compresión de rango (AlgoCloud ENTRY_VOL / NR7): rango[t] es el mínimo de las últimas `ventana` barras."""
+    w = max(int(params.get("ventana", 7)), 2)
+    rango = datos.high - datos.low
+    r_min = pd.Series(rango, dtype=np.float64).rolling(w, min_periods=w).min().to_numpy(dtype=np.float64)
+    return np.isfinite(r_min) & (rango > 0.0) & (rango <= r_min + 1e-12)
+
+
+@registrar_contexto("CTX_ATR_EXPANDING")
+def ctx_atr_expanding(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Expansión de volatilidad (SQX ATR + AlgoCloud ATR Expanding): ATR corto > umbral * ATR largo."""
+    atr_c = datos.atr(int(params.get("atr_corto", 5)))
+    atr_l = datos.atr(int(params.get("atr_largo", 20)))
+    umbral = float(params.get("umbral", 1.05))
+    return np.isfinite(atr_c) & np.isfinite(atr_l) & (atr_l > 1e-12) & (atr_c > umbral * atr_l)
+
+
+def _macd_hist(close: np.ndarray, params: dict[str, Any]) -> np.ndarray:
+    fast = int(params.get("fast", 12))
+    slow = int(params.get("slow", 26))
+    sig = int(params.get("signal", 9))
+    macd = _ema_np(close, fast) - _ema_np(close, slow)
+    linea = pd.Series(macd, dtype=np.float64).ewm(span=sig, adjust=False, min_periods=sig).mean().to_numpy(dtype=np.float64)
+    return macd - linea
+
+
+@registrar_contexto("CTX_MACD_DIR_LONG")
+def ctx_macd_dir_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Sesgo MACD alcista (SQX EURUSD 1.25x / USDJPY 1.44x): MACD > Signal."""
+    h = _macd_hist(datos.close, params)
+    return np.isfinite(h) & (h > 0.0)
+
+
+@registrar_contexto("CTX_MACD_DIR_SHORT")
+def ctx_macd_dir_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Sesgo MACD bajista (SQX simétrico): MACD < Signal."""
+    h = _macd_hist(datos.close, params)
+    return np.isfinite(h) & (h < 0.0)
+
+
+@registrar_contexto("CTX_ESTACIONAL_NOV_ABR")
+def ctx_estacional_nov_abr(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Filtro estacional Noviembre-Abril (AlgoCloud FILTER_SEAS / Halloween)."""
+    meses = np.asarray(datos.timestamps.month, dtype=np.int32)
+    return np.isin(meses, (11, 12, 1, 2, 3, 4))

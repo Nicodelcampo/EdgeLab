@@ -68,3 +68,7 @@ sobre datos reales no debería rendir fuera de muestra más que lo que entrega s
 ## Cómo podría refutarse
 - Las corridas reales caen dentro de la distribución de sus nulas en REP (p_Fisher alto, diferencias ≈ 0 o negativas).
 - La ventaja real − nula aparece sólo en EURUSD (el símbolo donde se diseñó el proceso) y no en los otros tres.
+
+## Adenda pre-lectura (2026-12-05, sin haber leído REP)
+- `NQ_M1_dukas` no entra porque su histórico disponible en SQX comienza en `2012-01-19` (sin barras `2003–2011` para el `BUILDER_V2`). La prueba queda con **3 símbolos** (`EURUSD`, `USDJPY`, `XAUUSD`), cumpliendo la condición pre-registrada (`≥ 2` símbolos con `≥ 19` nulas).
+- En `EURUSD`, las `20` corridas nulas se componen de `b1..b5` (reutilizadas de `BUILDER_V2`, según pre-registro) más `s6..s20` (modo `semanas`).

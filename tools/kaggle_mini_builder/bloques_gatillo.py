@@ -219,3 +219,112 @@ def gat_tom_ventana_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndar
     cond = rest == objetivo
     primera = cond & ~pd.Series(cond).groupby(mes).shift(1, fill_value=False).to_numpy(dtype=bool)
     return _en_cierre(datos, primera, 1)
+
+
+def _bb_bandas(datos: DatosMercado, w: int, k: float) -> tuple[np.ndarray, np.ndarray]:
+    s = pd.Series(datos.close, dtype=np.float64)
+    ma = s.rolling(w, min_periods=w).mean().to_numpy(dtype=np.float64)
+    sd = s.rolling(w, min_periods=w).std(ddof=1).to_numpy(dtype=np.float64)
+    return ma + k * sd, ma - k * sd
+
+
+def _kc_bandas(datos: DatosMercado, w: int, k: float) -> tuple[np.ndarray, np.ndarray]:
+    ema = pd.Series(datos.close, dtype=np.float64).ewm(span=w, adjust=False, min_periods=w).mean().to_numpy(dtype=np.float64)
+    atr = datos.atr(w)
+    return ema + k * atr, ema - k * atr
+
+
+@registrar_gatillo("GAT_BREAKOUT_BB_LONG")
+def gat_breakout_bb_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura superior de banda Bollinger causal (SQX BB_BAND 1.68x)."""
+    w = int(params.get("ventana", 20))
+    k = float(params.get("k_std", 2.0))
+    up, _ = _bb_bandas(datos, w, k)
+    cond = np.isfinite(up) & (datos.close > up)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_BREAKOUT_BB_SHORT")
+def gat_breakout_bb_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura inferior de banda Bollinger causal (SQX BB_BAND)."""
+    w = int(params.get("ventana", 20))
+    k = float(params.get("k_std", 2.0))
+    _, lo = _bb_bandas(datos, w, k)
+    cond = np.isfinite(lo) & (datos.close < lo)
+    return np.where(cond, -1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_BREAKOUT_KC_LONG")
+def gat_breakout_KC_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura superior de canal Keltner causal (SQX KC_CHANNEL + AlgoCloud Keltner BO)."""
+    w = int(params.get("ventana", 20))
+    k = float(params.get("k_atr", 1.5))
+    up, _ = _kc_bandas(datos, w, k)
+    cond = np.isfinite(up) & (datos.close > up)
+    return np.where(cond, 1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_BREAKOUT_KC_SHORT")
+def gat_breakout_KC_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura inferior de canal Keltner causal (SQX KC_CHANNEL + AlgoCloud Keltner BO)."""
+    w = int(params.get("ventana", 20))
+    k = float(params.get("k_atr", 1.5))
+    _, lo = _kc_bandas(datos, w, k)
+    cond = np.isfinite(lo) & (datos.close < lo)
+    return np.where(cond, -1, 0).astype(np.int8)
+
+
+@registrar_gatillo("GAT_INSIDE_BAR_BO_LONG")
+def gat_inside_bar_bo_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura alcista tras inside bar en `t-1` respecto a `t-2` (AlgoCloud ENTRY_BO Inside Bar BO Long)."""
+    h, low, c = datos.high, datos.low, datos.close
+    out = np.zeros(datos.n, dtype=np.int8)
+    if datos.n < 3:
+        return out
+    ib = (h[1:-1] <= h[:-2]) & (low[1:-1] >= low[:-2])
+    bo = ib & (c[2:] > h[:-2])
+    out[2:] = np.where(bo, 1, 0).astype(np.int8)
+    return out
+
+
+@registrar_gatillo("GAT_INSIDE_BAR_BO_SHORT")
+def gat_inside_bar_bo_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura bajista tras inside bar en `t-1` respecto a `t-2` (AlgoCloud ENTRY_BO Inside Bar BO Short)."""
+    h, low, c = datos.high, datos.low, datos.close
+    out = np.zeros(datos.n, dtype=np.int8)
+    if datos.n < 3:
+        return out
+    ib = (h[1:-1] <= h[:-2]) & (low[1:-1] >= low[:-2])
+    bo = ib & (c[2:] < low[:-2])
+    out[2:] = np.where(bo, -1, 0).astype(np.int8)
+    return out
+
+
+@registrar_gatillo("GAT_NR7_BO_LONG")
+def gat_nr7_bo_long(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura alcista de barra `t-1` que fue rango mínimo de `ventana` previas (AlgoCloud NR7 Breakout Long)."""
+    w = max(int(params.get("ventana", 7)), 2)
+    rango = datos.high - datos.low
+    r_min = pd.Series(rango, dtype=np.float64).rolling(w, min_periods=w).min().to_numpy(dtype=np.float64)
+    out = np.zeros(datos.n, dtype=np.int8)
+    if datos.n <= w:
+        return out
+    nr_prev = np.isfinite(r_min[:-1]) & (rango[:-1] > 0.0) & (rango[:-1] <= r_min[:-1] + 1e-12)
+    bo = nr_prev & (datos.close[1:] > datos.high[:-1])
+    out[1:] = np.where(bo, 1, 0).astype(np.int8)
+    return out
+
+
+@registrar_gatillo("GAT_NR7_BO_SHORT")
+def gat_nr7_bo_short(datos: DatosMercado, params: dict[str, Any]) -> np.ndarray:
+    """Ruptura bajista de barra `t-1` que fue rango mínimo de `ventana` previas (AlgoCloud NR7 Breakout Short)."""
+    w = max(int(params.get("ventana", 7)), 2)
+    rango = datos.high - datos.low
+    r_min = pd.Series(rango, dtype=np.float64).rolling(w, min_periods=w).min().to_numpy(dtype=np.float64)
+    out = np.zeros(datos.n, dtype=np.int8)
+    if datos.n <= w:
+        return out
+    nr_prev = np.isfinite(r_min[:-1]) & (rango[:-1] > 0.0) & (rango[:-1] <= r_min[:-1] + 1e-12)
+    bo = nr_prev & (datos.close[1:] < datos.low[:-1])
+    out[1:] = np.where(bo, -1, 0).astype(np.int8)
+    return out

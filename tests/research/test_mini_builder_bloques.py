@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOGO = ROOT / "config" / "mini_builder" / "catalogo_bloques.json"
 CATALOGO_V2 = ROOT / "config" / "mini_builder" / "catalogo_bloques_v2.json"
 CATALOGO_V3 = ROOT / "config" / "mini_builder" / "catalogo_bloques_v3.json"
+CATALOGO_V4 = ROOT / "config" / "mini_builder" / "catalogo_bloques_v4_stop.json"
 
 
 def _datos_sinteticos(n: int = 300, seed: int = 7, con_cross: bool = True) -> DatosMercado:
@@ -52,12 +53,12 @@ def test_cobertura_total_catalogo_29_bloques():
     sal_cat = {b["id"] for b in cat["salidas"]}
 
     assert len(ctx_cat) + len(gat_cat) + len(sal_cat) == 29              # v1 congelado
-    vs = [cargar_catalogo(c) for c in (CATALOGO_V2, CATALOGO_V3)]        # registro = v1 ∪ v2 ∪ v3 (2026-12-05)
+    vs = [cargar_catalogo(c) for c in (CATALOGO_V2, CATALOGO_V3, CATALOGO_V4)]  # registro = v1 ∪ v2 ∪ v3 ∪ v4
     for tipo, base in (("contextos", ctx_cat), ("gatillos", gat_cat), ("salidas", sal_cat)):
         assert base.union(*({b["id"] for b in v[tipo]} for v in vs)) == set(reg[tipo])
 
 
-@pytest.mark.parametrize("catalogo", [CATALOGO, CATALOGO_V2, CATALOGO_V3])
+@pytest.mark.parametrize("catalogo", [CATALOGO, CATALOGO_V2, CATALOGO_V3, CATALOGO_V4])
 def test_causalidad_estricta_todos_los_bloques(catalogo):
     """Muta las barras >= 150 con valores extremos: las señales en [:150] deben ser bit-a-bit idénticas."""
     cat = cargar_catalogo(catalogo)

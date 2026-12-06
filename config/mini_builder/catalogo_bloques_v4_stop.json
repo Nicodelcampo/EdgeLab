@@ -1,0 +1,252 @@
+{
+  "version": "4.0",
+  "estado": "LISTO",
+  "descripcion": "Catálogo v4 STOP + AlgoCloud + bloques nativos validados. Alta frecuencia limpia (friccion/R <= 0.08) y sin salidas técnicas.",
+  "reglas": {
+    "solo_desc_y_literatura": true,
+    "monodireccional_obligatorio": true,
+    "corr_max_dedup_features": 0.85,
+    "corr_max_contra_canasta": 0.50,
+    "max_friccion_r": 0.08,
+    "n_nulos_min": 19
+  },
+  "contextos": [
+    {
+      "id": "CTX_SIN_FILTRO_BASE",
+      "tipo": "contexto",
+      "mecanismo_economico": "Sin filtro de contexto para medir lift neto frente a baseline",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_ATR_EXPANDING",
+      "tipo": "contexto",
+      "mecanismo_economico": "Expansión de volatilidad reciente (SQX ATR 2.14x en EURUSD + AlgoCloud ATR Expanding)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"atr_corto": [5], "atr_largo": [20], "umbral": [1.05]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_MACD_DIR_LONG",
+      "tipo": "contexto",
+      "mecanismo_economico": "Sesgo direccional alcista por cruce MACD > Signal (SQX EURUSD 1.25x / USDJPY 1.44x)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"fast": [12], "slow": [26], "signal": [9]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_MACD_DIR_SHORT",
+      "tipo": "contexto",
+      "mecanismo_economico": "Sesgo direccional bajista simétrico por cruce MACD < Signal (SQX EURUSD/USDJPY)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"fast": [12], "slow": [26], "signal": [9]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_NR7_COMPRESION",
+      "tipo": "contexto",
+      "mecanismo_economico": "Compresión extrema de rango previo (AlgoCloud NR7) como filtro antes de orden STOP",
+      "fuente": "paper",
+      "referencia": "AlgoCloud ENTRY_VOL (lc NR7) con orden STOP y salida amplia",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [7]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_COMP_ATR_BAJA",
+      "tipo": "contexto",
+      "mecanismo_economico": "Compresión relativa de ATR previo antes de expansión direccional",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"atr_corto": [5], "atr_largo": [50], "umbral": [0.85]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_VENTANA_SESION_INST",
+      "tipo": "contexto",
+      "mecanismo_economico": "Ventanas de liquidez institucional (ny_open / london_open) para reglas intradía prop",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": ["ny_open", "london_open"]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "CTX_ESTACIONAL_NOV_ABR",
+      "tipo": "contexto",
+      "mecanismo_economico": "Estacionalidad Noviembre-Abril (AlgoCloud FILTER_SEAS Seasonal Nov-Apr / Bouman & Jacobsen 2002)",
+      "fuente": "paper",
+      "requiere_datos": ["ohlcv", "calendario"],
+      "parametros": {},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "gatillos": [
+    {
+      "id": "GAT_IBS_DIARIO_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Reversión diaria nativa validada en MINI_BUILDER_BLOQUES_NATIVOS (p_Fisher 0.014)",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ibs_max": [0.20]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_TOM_VENTANA_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Flujo institucional de cambio de mes desde el penúltimo día hábil",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv", "calendario"],
+      "parametros": {"dias_restantes": [2]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_BREAKOUT_BB_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura alcista de banda Bollinger causal (SQX BB_BAND 1.68x)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [20], "k_std": [2.0]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_BREAKOUT_BB_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura bajista simétrica de banda Bollinger causal (SQX BB_BAND)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [20], "k_std": [2.0]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_BREAKOUT_KC_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura alcista de canal Keltner causal (SQX KC_CHANNEL + AlgoCloud Keltner BO)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [20], "k_atr": [1.5]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_BREAKOUT_KC_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura bajista simétrica de canal Keltner causal (SQX KC_CHANNEL + AlgoCloud Keltner BO)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [20], "k_atr": [1.5]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_INSIDE_BAR_BO_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura alcista tras inside bar previa en H1 con salida amplia ATR/EOD (AlgoCloud Inside Bar BO)",
+      "fuente": "paper",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_INSIDE_BAR_BO_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura bajista tras inside bar previa en H1 con salida amplia ATR/EOD (AlgoCloud Inside Bar BO)",
+      "fuente": "paper",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_NR7_BO_LONG",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura alcista tras barra de compresión NR7 en H1 con salida amplia ATR/EOD (AlgoCloud NR7 Breakout)",
+      "fuente": "paper",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [7]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "GAT_NR7_BO_SHORT",
+      "tipo": "gatillo",
+      "mecanismo_economico": "Ruptura bajista tras barra de compresión NR7 en H1 con salida amplia ATR/EOD (AlgoCloud NR7 Breakout)",
+      "fuente": "paper",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"ventana": [7]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "salidas": [
+    {
+      "id": "SAL_SL_TP_ATR_DIR",
+      "tipo": "salida",
+      "mecanismo_economico": "Stop amplio y TP amplio en unidades ATR (SQX TP_AMPLIO + F-STOP-GRANDE-FRENTE-A-FRICCION)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"sl_atr": [2.0], "tp_atr": [4.0], "max_barras": [24]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_TRAILING_ATR_DIR",
+      "tipo": "salida",
+      "mecanismo_economico": "Trailing stop amplio en ATR calibrado K28 (SQX TRAILING + AlgoCloud Chandelier)",
+      "fuente": "sqx",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"trail_atr": [2.0], "max_barras": [36]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_HORIZONTE_EOD",
+      "tipo": "salida",
+      "mecanismo_economico": "Salida al cierre plano intradía antes de 16:45 ET (F-SALIDA-TECNICA + F-LUCID-SIN-OVERNIGHT)",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"hora_cierre": ["15:55", "16:30"]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    },
+    {
+      "id": "SAL_N_SESIONES",
+      "tipo": "salida",
+      "mecanismo_economico": "Tenencia por sesiones CME completas para primas multi-día (TOM/IBS)",
+      "fuente": "edgelab",
+      "requiere_datos": ["ohlcv"],
+      "parametros": {"sesiones": [4]},
+      "fase_compatible": "gpu_matricial",
+      "monodireccional": true
+    }
+  ],
+  "ordenes_stop": [
+    {"id": "STOP_BREAKOUT_HL", "parametros": {"lookback": [12, 24]}},
+    {"id": "STOP_HIGH_LOW_ATR", "parametros": {"atr_w": [14], "k_atr": [0.25, 0.50]}},
+    {"id": "STOP_BB_BAND", "parametros": {"ventana": [20], "k_std": [1.5, 2.0]}},
+    {"id": "STOP_KC_CHANNEL", "parametros": {"ventana": [20], "k_atr": [1.5]}}
+  ],
+  "lista_negra": [
+    {"id": "GAT_IBS_EXTREMO_LONG", "motivo": "IBS diario evaluado por barra H1 en v1"},
+    {"id": "GAT_REBALANCEO_TOM_LONG", "motivo": "Disparaba en todas las barras de fin de mes en v1"},
+    {"id": "GAT_REV_DIA_DIARIO_LONG", "motivo": "No superó placebo en MINI_BUILDER_BLOQUES_NATIVOS"},
+    {"id": "EXIT_TECNICA_INDICADOR", "motivo": "F-SALIDA-TECNICA-REGALA-LA-GANANCIA"}
+  ]
+}
