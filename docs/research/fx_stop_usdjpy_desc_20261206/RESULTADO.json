@@ -1,0 +1,367 @@
+{
+  "veredicto": "NO_CONFIRMA",
+  "confirmadas": [],
+  "dias_desc": 2165,
+  "usdjpy_px_ini_desc": 76.9,
+  "usdjpy_px_fin_desc": 158.22,
+  "pruebas_bh": [
+    {
+      "nombre": "CANASTA_REAL_170",
+      "n_estrategias": 200,
+      "n_clusteres": 170,
+      "sharpe_neto_desc": -0.033,
+      "sharpe_bruto_desc": 0.657,
+      "t_nw": -0.09,
+      "p_raw": 0.53399,
+      "sharpe_buy_desc": 0.623,
+      "sharpe_sell_desc": -0.665,
+      "pct_ops_buy": 51.1,
+      "alfa_drift": {
+        "beta": -0.0471,
+        "r2": 0.0,
+        "alpha_sharpe": -0.033,
+        "t_nw_alpha": -0.08,
+        "p_alpha": 0.533192
+      },
+      "placebo_timing_flip": {
+        "p_timing_flip": 0.00498,
+        "med_sharpe_null": -3.158,
+        "max_sharpe_null": -2.31
+      },
+      "q_bh": 0.7115,
+      "confirma_individual": false
+    },
+    {
+      "nombre": "FAM_BREAKOUT_HL_RANGE_EXP",
+      "n_estrategias": 36,
+      "n_clusteres": 22,
+      "sharpe_neto_desc": -0.201,
+      "sharpe_bruto_desc": 0.204,
+      "t_nw": -0.56,
+      "p_raw": 0.711541,
+      "sharpe_buy_desc": 0.193,
+      "sharpe_sell_desc": -0.466,
+      "pct_ops_buy": 50.0,
+      "alfa_drift": {
+        "beta": -0.5861,
+        "r2": 6e-05,
+        "alpha_sharpe": -0.195,
+        "t_nw_alpha": -0.54,
+        "p_alpha": 0.705797
+      },
+      "placebo_timing_flip": {
+        "p_timing_flip": 0.00498,
+        "med_sharpe_null": -1.124,
+        "max_sharpe_null": -0.217
+      },
+      "q_bh": 0.7115,
+      "confirma_individual": false
+    },
+    {
+      "nombre": "FAM_BB_BAND_MACD",
+      "n_estrategias": 25,
+      "n_clusteres": 25,
+      "sharpe_neto_desc": -0.154,
+      "sharpe_bruto_desc": 0.279,
+      "t_nw": -0.41,
+      "p_raw": 0.658295,
+      "sharpe_buy_desc": 0.453,
+      "sharpe_sell_desc": -0.672,
+      "pct_ops_buy": 49.9,
+      "alfa_drift": {
+        "beta": 0.4169,
+        "r2": 4e-05,
+        "alpha_sharpe": -0.159,
+        "t_nw_alpha": -0.42,
+        "p_alpha": 0.663185
+      },
+      "placebo_timing_flip": {
+        "p_timing_flip": 0.00498,
+        "med_sharpe_null": -1.064,
+        "max_sharpe_null": -0.249
+      },
+      "q_bh": 0.7115,
+      "confirma_individual": false
+    },
+    {
+      "nombre": "FAM_ATR_MA_TREND",
+      "n_estrategias": 11,
+      "n_clusteres": 7,
+      "sharpe_neto_desc": 0.383,
+      "sharpe_bruto_desc": 0.826,
+      "t_nw": 1.07,
+      "p_raw": 0.143372,
+      "sharpe_buy_desc": 0.651,
+      "sharpe_sell_desc": -0.156,
+      "pct_ops_buy": 55.8,
+      "alfa_drift": {
+        "beta": -0.9825,
+        "r2": 0.00016,
+        "alpha_sharpe": 0.393,
+        "t_nw_alpha": 1.09,
+        "p_alpha": 0.137661
+      },
+      "placebo_timing_flip": {
+        "p_timing_flip": 0.00498,
+        "med_sharpe_null": -0.67,
+        "max_sharpe_null": 0.252
+      },
+      "q_bh": 0.5735,
+      "confirma_individual": false
+    }
+  ],
+  "diagnostico_nulos_desc": {
+    "real_mediana_sh_neto": -0.0011,
+    "real_mediana_sh_bruto": 0.2355,
+    "nulas_mediana_sh_neto": 0.2959,
+    "nulas_rango_sh_neto": [
+      0.0324,
+      0.4791
+    ],
+    "nulas_canasta_mediana_sh": 0.583,
+    "p_mediana_vs_nulos_desc": 1.0,
+    "p_canasta_vs_nulos_desc": 1.0
+  },
+  "cartera_multifrente": {
+    "DESC_REP_51m": {
+      "Cripto_1D_4H": {
+        "meses": 51,
+        "sh": 1.645,
+        "t": 3.39,
+        "p": 0.00035,
+        "ret_anual_pct": 15.55,
+        "mdd_pct": -6.67,
+        "calmar": 2.33,
+        "pct_pos": 68.6
+      },
+      "Carril2": {
+        "meses": 51,
+        "sh": 0.569,
+        "t": 1.17,
+        "p": 0.12052,
+        "ret_anual_pct": 5.19,
+        "mdd_pct": -11.08,
+        "calmar": 0.47,
+        "pct_pos": 62.7
+      },
+      "USDJPY_STOP": {
+        "meses": 51,
+        "sh": 0.236,
+        "t": 0.49,
+        "p": 0.31321,
+        "ret_anual_pct": 2.35,
+        "mdd_pct": -13.17,
+        "calmar": 0.18,
+        "pct_pos": 58.8
+      },
+      "Cartera_2F_Cripto_C2": {
+        "meses": 51,
+        "sh": 1.592,
+        "t": 3.28,
+        "p": 0.00051,
+        "ret_anual_pct": 10.37,
+        "mdd_pct": -6.21,
+        "calmar": 1.67,
+        "pct_pos": 68.6
+      },
+      "Cartera_3F_Eq_USDJPY": {
+        "meses": 51,
+        "sh": 1.349,
+        "t": 2.78,
+        "p": 0.00271,
+        "ret_anual_pct": 7.7,
+        "mdd_pct": -5.09,
+        "calmar": 1.51,
+        "pct_pos": 68.6
+      },
+      "Cartera_3F_40_40_20": {
+        "meses": 51,
+        "sh": 1.525,
+        "t": 3.14,
+        "p": 0.00084,
+        "ret_anual_pct": 8.77,
+        "mdd_pct": -4.02,
+        "calmar": 2.18,
+        "pct_pos": 68.6
+      }
+    },
+    "DESC_39m": {
+      "Cripto_1D_4H": {
+        "meses": 39,
+        "sh": 1.67,
+        "t": 3.01,
+        "p": 0.0013,
+        "ret_anual_pct": 16.7,
+        "mdd_pct": -5.56,
+        "calmar": 3.0,
+        "pct_pos": 69.2
+      },
+      "Carril2": {
+        "meses": 39,
+        "sh": 0.296,
+        "t": 0.53,
+        "p": 0.2965,
+        "ret_anual_pct": 2.96,
+        "mdd_pct": -12.96,
+        "calmar": 0.23,
+        "pct_pos": 59.0
+      },
+      "USDJPY_STOP": {
+        "meses": 39,
+        "sh": 0.389,
+        "t": 0.7,
+        "p": 0.24158,
+        "ret_anual_pct": 3.89,
+        "mdd_pct": -10.97,
+        "calmar": 0.35,
+        "pct_pos": 56.4
+      },
+      "Cartera_2F_Cripto_C2": {
+        "meses": 39,
+        "sh": 1.419,
+        "t": 2.56,
+        "p": 0.00527,
+        "ret_anual_pct": 9.83,
+        "mdd_pct": -5.4,
+        "calmar": 1.82,
+        "pct_pos": 66.7
+      },
+      "Cartera_3F_Eq_USDJPY": {
+        "meses": 39,
+        "sh": 1.351,
+        "t": 2.44,
+        "p": 0.00742,
+        "ret_anual_pct": 7.85,
+        "mdd_pct": -5.09,
+        "calmar": 1.54,
+        "pct_pos": 69.2
+      },
+      "Cartera_3F_40_40_20": {
+        "meses": 39,
+        "sh": 1.447,
+        "t": 2.61,
+        "p": 0.00454,
+        "ret_anual_pct": 8.65,
+        "mdd_pct": -3.91,
+        "calmar": 2.21,
+        "pct_pos": 66.7
+      }
+    },
+    "REP_12m_2021_2026": {
+      "Cripto_1D_4H": {
+        "meses": 12,
+        "sh": 1.536,
+        "t": 1.54,
+        "p": 0.06221,
+        "ret_anual_pct": 11.8,
+        "mdd_pct": -2.82,
+        "calmar": 4.19,
+        "pct_pos": 66.7
+      },
+      "Carril2": {
+        "meses": 12,
+        "sh": 2.374,
+        "t": 2.37,
+        "p": 0.00879,
+        "ret_anual_pct": 12.44,
+        "mdd_pct": -0.54,
+        "calmar": 23.08,
+        "pct_pos": 75.0
+      },
+      "USDJPY_STOP": {
+        "meses": 12,
+        "sh": -0.263,
+        "t": -0.26,
+        "p": 0.6037,
+        "ret_anual_pct": -2.65,
+        "mdd_pct": -10.78,
+        "calmar": -0.25,
+        "pct_pos": 66.7
+      },
+      "FX_50_50_REP": {
+        "meses": 12,
+        "sh": 0.083,
+        "t": 0.08,
+        "p": 0.46701,
+        "ret_anual_pct": 0.83,
+        "mdd_pct": -9.26,
+        "calmar": 0.09,
+        "pct_pos": 58.3
+      },
+      "Cartera_2F_REP": {
+        "meses": 12,
+        "sh": 2.35,
+        "t": 2.35,
+        "p": 0.00937,
+        "ret_anual_pct": 12.12,
+        "mdd_pct": -1.45,
+        "calmar": 8.35,
+        "pct_pos": 75.0
+      },
+      "Cartera_3F_con_FX5050_REP": {
+        "meses": 12,
+        "sh": 1.631,
+        "t": 1.63,
+        "p": 0.05144,
+        "ret_anual_pct": 8.35,
+        "mdd_pct": -1.82,
+        "calmar": 4.59,
+        "pct_pos": 66.7
+      }
+    },
+    "corr_mensual_DR_51m": {
+      "Cripto_1D_4H": {
+        "Cripto_1D_4H": 1.0,
+        "Carril2": -0.017,
+        "USDJPY_STOP": 0.08
+      },
+      "Carril2": {
+        "Cripto_1D_4H": -0.017,
+        "Carril2": 1.0,
+        "USDJPY_STOP": 0.051
+      },
+      "USDJPY_STOP": {
+        "Cripto_1D_4H": 0.08,
+        "Carril2": 0.051,
+        "USDJPY_STOP": 1.0
+      }
+    },
+    "corr_mensual_REP_12m": {
+      "Cripto_1D_4H": {
+        "Cripto_1D_4H": 1.0,
+        "Carril2": 0.248,
+        "USDJPY_STOP": 0.313,
+        "EURUSD_REP": -0.064,
+        "FX_50_50_REP": 0.23
+      },
+      "Carril2": {
+        "Cripto_1D_4H": 0.248,
+        "Carril2": 1.0,
+        "USDJPY_STOP": 0.241,
+        "EURUSD_REP": -0.407,
+        "FX_50_50_REP": -0.052
+      },
+      "USDJPY_STOP": {
+        "Cripto_1D_4H": 0.313,
+        "Carril2": 0.241,
+        "USDJPY_STOP": 1.0,
+        "EURUSD_REP": -0.145,
+        "FX_50_50_REP": 0.773
+      },
+      "EURUSD_REP": {
+        "Cripto_1D_4H": -0.064,
+        "Carril2": -0.407,
+        "USDJPY_STOP": -0.145,
+        "EURUSD_REP": 1.0,
+        "FX_50_50_REP": 0.516
+      },
+      "FX_50_50_REP": {
+        "Cripto_1D_4H": 0.23,
+        "Carril2": -0.052,
+        "USDJPY_STOP": 0.773,
+        "EURUSD_REP": 0.516,
+        "FX_50_50_REP": 1.0
+      }
+    }
+  }
+}

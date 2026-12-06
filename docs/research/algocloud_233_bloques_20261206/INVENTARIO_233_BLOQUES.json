@@ -1,0 +1,5838 @@
+{
+  "n_bloques": 233,
+  "n_grupos": 43,
+  "n_con_shift0": 98,
+  "conteo_categorias": {
+    "ENTRY_MR": 27,
+    "ORDERS": 24,
+    "SCORES": 22,
+    "EXIT_TREND": 21,
+    "ENTRY_TF": 20,
+    "EXIT_MR": 18,
+    "ENTRY_CDL": 18,
+    "ENTRY_MOM": 18,
+    "EXIT_MOM": 14,
+    "EXIT_CDL": 12,
+    "FILTER_TREND": 10,
+    "ENTRY_BO": 6,
+    "ENTRY_VOL": 5,
+    "ENTRY_PB": 4,
+    "FILTER_VOL": 4,
+    "FILTER_STOCK": 4,
+    "FILTER_SEAS": 4,
+    "EXIT_VOL": 2
+  },
+  "conteo_tiers": {
+    "TIER_3_DESCARTAR": 89,
+    "TIER_3_DESCARTAR_PARCIAL": 41,
+    "TIER_2_SEGUIMIENTO": 38,
+    "TIER_1_EXPLOTAR": 33,
+    "TIER_2_FILTRO_REGIMEN": 18,
+    "TIER_1_EXPLOTAR_PARCIAL": 10,
+    "TIER_3_PRECAUCION": 4
+  },
+  "bloques": [
+    {
+      "name": "lc RSI Oversold",
+      "key": "CBlock_lc_e_rsioversold",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsioverbought",
+      "help": "lc RSI Oversold",
+      "formula": "((RSI(5) < 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "5",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc RSI Overbought",
+      "key": "CBlock_lc_e_rsioverbought",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsioversold",
+      "help": "lc RSI Overbought",
+      "formula": "((RSI(5) > 80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "5",
+        "#Int3#": "80"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc CCI Oversold",
+      "key": "CBlock_lc_e_ccioversold",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ccioverbought",
+      "help": "lc CCI Oversold",
+      "formula": "((CCI(14) < -100))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-100"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc CCI Overbought",
+      "key": "CBlock_lc_e_ccioverbought",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ccioversold",
+      "help": "lc CCI Overbought",
+      "formula": "((CCI(14) > 100))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc MFI Oversold",
+      "key": "CBlock_lc_e_mfioversold",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_mfioverbought",
+      "help": "lc MFI Oversold",
+      "formula": "((MFI(14) < 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc MFI Overbought",
+      "key": "CBlock_lc_e_mfioverbought",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_mfioversold",
+      "help": "lc MFI Overbought",
+      "formula": "((MFI(14) > 80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "80"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc WillR Oversold",
+      "key": "CBlock_lc_e_willroversold",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_willroverbought",
+      "help": "lc WillR Oversold",
+      "formula": "((WILLR(14) < -80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-80"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc WillR Overbought",
+      "key": "CBlock_lc_e_willroverbought",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_willroversold",
+      "help": "lc WillR Overbought",
+      "formula": "((WILLR(14) > -20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-20"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc BB Bounce Long",
+      "key": "CBlock_lc_e_bbbounce_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_bbbounce_short",
+      "help": "lc BB Bounce Long",
+      "formula": "((Close[s0] < (SMA(20) - (1.5 * STDDEV(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc BB Bounce Short",
+      "key": "CBlock_lc_e_bbbounce_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_bbbounce_long",
+      "help": "lc BB Bounce Short",
+      "formula": "((Close[s0] > (SMA(20) + (1.5 * STDDEV(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc IBS Oversold",
+      "key": "CBlock_lc_e_ibsoversold",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ibsoverbought",
+      "help": "lc IBS Oversold",
+      "formula": "((((Close[s0] - Low[s0]) / (High[s0] - Low[s0])) < 0.2))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.2"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc IBS Overbought",
+      "key": "CBlock_lc_e_ibsoverbought",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ibsoversold",
+      "help": "lc IBS Overbought",
+      "formula": "((((Close[s0] - Low[s0]) / (High[s0] - Low[s0])) > 0.8))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.8"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Cumulative RSI Long",
+      "key": "CBlock_lc_e_cumrsi_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cumrsi_short",
+      "help": "Connors Cumulative RSI: Close > SMA(trend) AND RSI(2)[1]+RSI(2)[2] < thr",
+      "formula": "((Close[s0] > SMA(175)) ; ((RSI(2) + RSI(2)[s2]) < 35))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "175",
+        "#Int3#": "35"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Cumulative RSI Short",
+      "key": "CBlock_lc_e_cumrsi_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cumrsi_long",
+      "help": "Connors Cumulative RSI short: Close < SMA(trend) AND RSI(2)[1]+RSI(2)[2] > thr",
+      "formula": "((Close[s0] < SMA(175)) ; ((RSI(2) + RSI(2)[s2]) > 165))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "175",
+        "#Int3#": "165"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc PctB Strategy Long",
+      "key": "CBlock_lc_e_pctb_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_pctb_short",
+      "help": "Connors %b: Close > SMA(200) AND %b(20,2) < thr for 3 bars",
+      "formula": "((Close[s0] > SMA(200)) ; (((Close[s0] - (SMA(20) - (2 * STDDEV(20)))) / (4 * STDDEV(20))) < 0.2) ; (((Close[s1] - (SMA(20)[s2] - (2 * STDDEV(20)[s2]))) / (4 * STDDEV(20)[s2])) < 0.2) ; (((Close[s2] - (SMA(20)[s3] - (2 * STDDEV(20)[s3]))) / (4 * STDDEV(20)[s3])) < 0.2))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.2"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc PctB Strategy Short",
+      "key": "CBlock_lc_e_pctb_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_pctb_long",
+      "help": "Connors %b short: Close < SMA(200) AND %b(20,2) > (1-thr) for 3 bars",
+      "formula": "((Close[s0] < SMA(200)) ; (((Close[s0] - (SMA(20) - (2 * STDDEV(20)))) / (4 * STDDEV(20))) > (1 - 0.2)) ; (((Close[s1] - (SMA(20)[s2] - (2 * STDDEV(20)[s2]))) / (4 * STDDEV(20)[s2])) > (1 - 0.2)) ; (((Close[s2] - (SMA(20)[s3] - (2 * STDDEV(20)[s3]))) / (4 * STDDEV(20)[s3])) > (1 - 0.2)))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.2"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc R3 Strategy Long",
+      "key": "CBlock_lc_e_r3_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "Connors R3: Close > SMA(200), RSI(2) falling 3 bars, RSI(2)[1] < thr, RSI(2)[3] < 60",
+      "formula": "((Close[s0] > SMA(200)) ; (RSI(2) < 10) ; (RSI(2) < RSI(2)[s2]) ; (RSI(2)[s2] < RSI(2)[s3]) ; (RSI(2)[s3] < 60))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Z-Score MR Long",
+      "key": "CBlock_lc_e_zscore_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_zscore_short",
+      "help": "(Close - SMA(N)) / STDDEV(N) < entryZ (oversold z-score)",
+      "formula": "((((Close[s0] - SMA(30)) / STDDEV(30)) < -2.0))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "30",
+        "#Double3#": "-2.0"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Z-Score MR Short",
+      "key": "CBlock_lc_e_zscore_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_zscore_long",
+      "help": "(Close - SMA(N)) / STDDEV(N) > entryZ (overbought z-score)",
+      "formula": "((((Close[s0] - SMA(30)) / STDDEV(30)) > 2.0))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "30",
+        "#Double3#": "2.0"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Consecutive Down 3",
+      "key": "CBlock_lc_e_consdown",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_consup",
+      "help": "lc Consecutive Down 3",
+      "formula": "((Close[s0] < Close[s1]) ; (Close[s1] < Close[s2]) ; (Close[s2] < Close[s3]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Consecutive Up 3",
+      "key": "CBlock_lc_e_consup",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_consdown",
+      "help": "lc Consecutive Up 3",
+      "formula": "((Close[s0] > Close[s1]) ; (Close[s1] > Close[s2]) ; (Close[s2] > Close[s3]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc New N-day Low",
+      "key": "CBlock_lc_e_newlow",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_newhigh",
+      "help": "lc New N-day Low",
+      "formula": "((Close[s0] < MIN(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc New N-day High",
+      "key": "CBlock_lc_e_newhigh",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_newlow",
+      "help": "lc New N-day High",
+      "formula": "((Close[s0] > MAX(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Breakout High",
+      "key": "CBlock_lc_e_breakouthigh",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_breakoutlow",
+      "help": "lc Breakout High",
+      "formula": "((Close[s0] > MAX(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY BO LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Breakout Low",
+      "key": "CBlock_lc_e_breakoutlow",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_breakouthigh",
+      "help": "lc Breakout Low",
+      "formula": "((Close[s0] < MIN(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY BO SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Keltner BO Long",
+      "key": "CBlock_lc_e_keltnerbo_long",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_keltnerbo_short",
+      "help": "lc Keltner BO Long",
+      "formula": "((Close[s0] > (EMA(20) + (1.5 * ATR(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ENTRY BO LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Keltner BO Short",
+      "key": "CBlock_lc_e_keltnerbo_short",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_keltnerbo_long",
+      "help": "lc Keltner BO Short",
+      "formula": "((Close[s0] < (EMA(20) - (1.5 * ATR(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ENTRY BO SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Inside Bar BO Long",
+      "key": "CBlock_lc_e_insidebar_long",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_insidebar_short",
+      "help": "lc Inside Bar BO Long",
+      "formula": "((High[s1] < High[s2]) ; (Low[s1] > Low[s2]) ; (Close[s0] > High[s1]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY BO LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Inside Bar BO Short",
+      "key": "CBlock_lc_e_insidebar_short",
+      "category": "ENTRY_BO",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_insidebar_long",
+      "help": "lc Inside Bar BO Short",
+      "formula": "((High[s1] < High[s2]) ; (Low[s1] > Low[s2]) ; (Close[s0] < Low[s1]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY BO SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rupturas de rango/canal (Keltner, Donchian, InsideBar) alineadas con motor STOP K40."
+    },
+    {
+      "name": "lc Close Above EMA",
+      "key": "CBlock_lc_e_closeaboveema",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_closebelowema",
+      "help": "Close > EMA(N) — price above EMA, trend confirmed",
+      "formula": "((Close[s0] > EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Close Below EMA",
+      "key": "CBlock_lc_e_closebelowema",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_closeaboveema",
+      "help": "Close < EMA(N) — price below EMA, downtrend confirmed",
+      "formula": "((Close[s0] < EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc SMA Cross Long",
+      "key": "CBlock_lc_e_smacross_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_smacross_short",
+      "help": "lc SMA Cross Long",
+      "formula": "((SMA(20) > SMA(100)) ; (SMA(20)[s2] <= SMA(100)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc SMA Cross Short",
+      "key": "CBlock_lc_e_smacross_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_smacross_long",
+      "help": "lc SMA Cross Short",
+      "formula": "((SMA(20) < SMA(100)) ; (SMA(20)[s2] >= SMA(100)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc EMA Cross Long",
+      "key": "CBlock_lc_e_emacross_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_emacross_short",
+      "help": "lc EMA Cross Long",
+      "formula": "((EMA(20) > EMA(100)) ; (EMA(20)[s2] <= EMA(100)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc EMA Cross Short",
+      "key": "CBlock_lc_e_emacross_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_emacross_long",
+      "help": "lc EMA Cross Short",
+      "formula": "((EMA(20) < EMA(100)) ; (EMA(20)[s2] >= EMA(100)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc ADX Trend Long",
+      "key": "CBlock_lc_e_adxtrend_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_adxtrend_short",
+      "help": "lc ADX Trend Long",
+      "formula": "((ADX(14) > 25) ; (PLUS_DI(14) > MINUS_DI(14)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "25"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc ADX Trend Short",
+      "key": "CBlock_lc_e_adxtrend_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_adxtrend_long",
+      "help": "lc ADX Trend Short",
+      "formula": "((ADX(14) > 25) ; (MINUS_DI(14) > PLUS_DI(14)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "25"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Price Cross SMA Long",
+      "key": "CBlock_lc_e_pricecrosssma_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_pricecrosssma_short",
+      "help": "lc Price Cross SMA Long",
+      "formula": "((Close[s0] > SMA(50)) ; (Close[s1] <= SMA(50)[s2]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Price Cross SMA Short",
+      "key": "CBlock_lc_e_pricecrosssma_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_pricecrosssma_long",
+      "help": "lc Price Cross SMA Short",
+      "formula": "((Close[s0] < SMA(50)) ; (Close[s1] >= SMA(50)[s2]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc TRIX Cross Long",
+      "key": "CBlock_lc_e_trixcross_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_trixcross_short",
+      "help": "lc TRIX Cross Long",
+      "formula": "((TRIX(15) > 0) ; (TRIX(15)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "15"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc TRIX Cross Short",
+      "key": "CBlock_lc_e_trixcross_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_trixcross_long",
+      "help": "lc TRIX Cross Short",
+      "formula": "((TRIX(15) < 0) ; (TRIX(15)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "15"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Pullback Below SMA",
+      "key": "CBlock_lc_e_pullbacksma",
+      "category": "ENTRY_PB",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rallysma",
+      "help": "Close < SMA(N) — price pulled back below short-term MA",
+      "formula": "((Close[s0] < SMA(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY PB LONG"
+      ],
+      "tier": "TIER_3_PRECAUCION",
+      "evaluacion_edgelab": "Pullbacks limitados; útiles sólo dentro de tendencia y evitando fills limit pasivos ciegos."
+    },
+    {
+      "name": "lc Rally Above SMA",
+      "key": "CBlock_lc_e_rallysma",
+      "category": "ENTRY_PB",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_pullbacksma",
+      "help": "Close > SMA(N) — rally above short-term MA (short pullback in downtrend)",
+      "formula": "((Close[s0] > SMA(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY PB SHORT"
+      ],
+      "tier": "TIER_3_PRECAUCION",
+      "evaluacion_edgelab": "Pullbacks limitados; útiles sólo dentro de tendencia y evitando fills limit pasivos ciegos."
+    },
+    {
+      "name": "lc Dual CCI Pullback Long",
+      "key": "CBlock_lc_e_dualcci_long",
+      "category": "ENTRY_PB",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_dualcci_short",
+      "help": "lc Dual CCI Pullback Long",
+      "formula": "((CCI(100) > 0) ; (CCI(20) < -75))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "100",
+        "#Int3#": "20",
+        "#Int4#": "-75"
+      },
+      "random_groups": [
+        "ENTRY PB LONG"
+      ],
+      "tier": "TIER_3_PRECAUCION",
+      "evaluacion_edgelab": "Pullbacks limitados; útiles sólo dentro de tendencia y evitando fills limit pasivos ciegos."
+    },
+    {
+      "name": "lc Dual CCI Pullback Short",
+      "key": "CBlock_lc_e_dualcci_short",
+      "category": "ENTRY_PB",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_dualcci_long",
+      "help": "lc Dual CCI Pullback Short",
+      "formula": "((CCI(100) < 0) ; (CCI(20) > 75))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "100",
+        "#Int3#": "20",
+        "#Int4#": "75"
+      },
+      "random_groups": [
+        "ENTRY PB SHORT"
+      ],
+      "tier": "TIER_3_PRECAUCION",
+      "evaluacion_edgelab": "Pullbacks limitados; útiles sólo dentro de tendencia y evitando fills limit pasivos ciegos."
+    },
+    {
+      "name": "lc Exit Close < SMA",
+      "key": "CBlock_lc_x_closesma_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closesma_short",
+      "help": "lc Exit Close < SMA",
+      "formula": "((Close[s0] < SMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > SMA",
+      "key": "CBlock_lc_x_closesma_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closesma_long",
+      "help": "lc Exit Close > SMA",
+      "formula": "((Close[s0] > SMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close < EMA",
+      "key": "CBlock_lc_x_closeema_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closeema_short",
+      "help": "lc Exit Close < EMA",
+      "formula": "((Close[s0] < EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > EMA",
+      "key": "CBlock_lc_x_closeema_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closeema_long",
+      "help": "lc Exit Close > EMA",
+      "formula": "((Close[s0] > EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close < KAMA",
+      "key": "CBlock_lc_x_closekama_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closekama_short",
+      "help": "lc Exit Close < KAMA",
+      "formula": "((Close[s0] < KAMA(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > KAMA",
+      "key": "CBlock_lc_x_closekama_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closekama_long",
+      "help": "lc Exit Close > KAMA",
+      "formula": "((Close[s0] > KAMA(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit RSI OB",
+      "key": "CBlock_lc_x_rsioverbought",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_rsioversold",
+      "help": "lc Exit RSI OB",
+      "formula": "((RSI(5) > 80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "5",
+        "#Int3#": "80"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit RSI OS",
+      "key": "CBlock_lc_x_rsioversold",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_rsioverbought",
+      "help": "lc Exit RSI OS",
+      "formula": "((RSI(5) < 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "5",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CCI OB",
+      "key": "CBlock_lc_x_ccioverbought",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ccioversold",
+      "help": "lc Exit CCI OB",
+      "formula": "((CCI(14) > 100))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "100"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CCI OS",
+      "key": "CBlock_lc_x_ccioversold",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ccioverbought",
+      "help": "lc Exit CCI OS",
+      "formula": "((CCI(14) < -100))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-100"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit LinReg Slope < 0",
+      "key": "CBlock_lc_x_linregslope_long",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_linregslope_short",
+      "help": "lc Exit LinReg Slope < 0",
+      "formula": "((LINEARREG_SLOPE(20) < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit LinReg Slope > 0",
+      "key": "CBlock_lc_x_linregslope_short",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_linregslope_long",
+      "help": "lc Exit LinReg Slope > 0",
+      "formula": "((LINEARREG_SLOPE(20) > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit TRIX < 0",
+      "key": "CBlock_lc_x_trixzero_long",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_trixzero_short",
+      "help": "lc Exit TRIX < 0",
+      "formula": "((TRIX(15) < 0) ; (TRIX(15)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "15"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit TRIX > 0",
+      "key": "CBlock_lc_x_trixzero_short",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_trixzero_long",
+      "help": "lc Exit TRIX > 0",
+      "formula": "((TRIX(15) > 0) ; (TRIX(15)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "15"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Score ROC",
+      "key": "CBlock_lc_s_roc",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score ROC",
+      "formula": "ROC(50)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Neg RSI",
+      "key": "CBlock_lc_s_negrsi",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Neg RSI",
+      "formula": "(0 - RSI(2))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "2"
+      },
+      "random_groups": [
+        "SCORE MR"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score RSI",
+      "key": "CBlock_lc_s_rsi",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score RSI",
+      "formula": "RSI(14)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "SCORE MR"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score ADX",
+      "key": "CBlock_lc_s_adx",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score ADX",
+      "formula": "ADX(14)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "SCORE TF",
+        "SCORE BO",
+        "SCORE PB"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Aroon Osc",
+      "key": "CBlock_lc_s_aroonosc",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Aroon Osc",
+      "formula": "AROONOSC(25)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "25"
+      },
+      "random_groups": [
+        "SCORE TF"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score TRIX",
+      "key": "CBlock_lc_s_trix",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score TRIX",
+      "formula": "TRIX(15)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "15"
+      },
+      "random_groups": [
+        "SCORE TF"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score CCI",
+      "key": "CBlock_lc_s_cci",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score CCI",
+      "formula": "CCI(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score LinReg Slope",
+      "key": "CBlock_lc_s_linregslope",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score LinReg Slope",
+      "formula": "LINEARREG_SLOPE(90)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "90"
+      },
+      "random_groups": [
+        "SCORE TF",
+        "SCORE PB"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Order Breakout High",
+      "key": "CBlock_lc_o_breakouthigh",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_breakoutlow",
+      "help": "lc Order Breakout High",
+      "formula": "MAX(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS STOP"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV Breakout High",
+      "key": "CBlock_lc_ov_breakouthigh",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_breakoutlow",
+      "help": "lc OrderV Breakout High",
+      "formula": "MAX(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS STOP VALUE"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order Breakout Low",
+      "key": "CBlock_lc_o_breakoutlow",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_breakouthigh",
+      "help": "lc Order Breakout Low",
+      "formula": "MIN(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV Breakout Low",
+      "key": "CBlock_lc_ov_breakoutlow",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_breakouthigh",
+      "help": "lc OrderV Breakout Low",
+      "formula": "MIN(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order SMA Level",
+      "key": "CBlock_lc_o_smalevel",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_null",
+      "help": "lc Order SMA Level",
+      "formula": "SMA(50)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV SMA Level",
+      "key": "CBlock_lc_ov_smalevel",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc OrderV SMA Level",
+      "formula": "SMA(50)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order EMA Level",
+      "key": "CBlock_lc_o_emalevel",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_null",
+      "help": "lc Order EMA Level",
+      "formula": "EMA(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV EMA Level",
+      "key": "CBlock_lc_ov_emalevel",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc OrderV EMA Level",
+      "formula": "EMA(20)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order High + ATR",
+      "key": "CBlock_lc_o_highatr",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_lowatr",
+      "help": "lc Order High + ATR",
+      "formula": "(High[s0] + (0.5 * ATR(14)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.5"
+      },
+      "random_groups": [
+        "ORDERS STOP"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV High + ATR",
+      "key": "CBlock_lc_ov_highatr",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_lowatr",
+      "help": "lc OrderV High + ATR",
+      "formula": "(High[s0] + (0.5 * ATR(14)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.5"
+      },
+      "random_groups": [
+        "ORDERS STOP VALUE"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order Low - ATR",
+      "key": "CBlock_lc_o_lowatr",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_highatr",
+      "help": "lc Order Low - ATR",
+      "formula": "(Low[s0] - (0.5 * ATR(14)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.5"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV Low - ATR",
+      "key": "CBlock_lc_ov_lowatr",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_highatr",
+      "help": "lc OrderV Low - ATR",
+      "formula": "(Low[s0] - (0.5 * ATR(14)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.5"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order Close - Offset",
+      "key": "CBlock_lc_o_closeoffdown",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_closeoffup",
+      "help": "Price level below close: Close * mult (long limit / short stop)",
+      "formula": "(Close[s0] * 0.97)",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.97"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV Close - Offset",
+      "key": "CBlock_lc_ov_closeoffdown",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_closeoffup",
+      "help": "Price level below close: Close * mult (long limit / short stop)",
+      "formula": "(Close[s0] * 0.97)",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.97"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order Close + Offset",
+      "key": "CBlock_lc_o_closeoffup",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_closeoffdown",
+      "help": "Price level above close: Close * mult (long stop / short limit)",
+      "formula": "(Close[s0] * 1.03)",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "1.03"
+      },
+      "random_groups": [
+        "ORDERS STOP"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV Close + Offset",
+      "key": "CBlock_lc_ov_closeoffup",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_closeoffdown",
+      "help": "Price level above close: Close * mult (long stop / short limit)",
+      "formula": "(Close[s0] * 1.03)",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "1.03"
+      },
+      "random_groups": [
+        "ORDERS STOP VALUE"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order BB Upper",
+      "key": "CBlock_lc_o_bbupper",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_bblower",
+      "help": "lc Order BB Upper",
+      "formula": "(SMA(20) + (1.5 * STDDEV(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ORDERS STOP"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV BB Upper",
+      "key": "CBlock_lc_ov_bbupper",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_bblower",
+      "help": "lc OrderV BB Upper",
+      "formula": "(SMA(20) + (1.5 * STDDEV(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ORDERS STOP VALUE"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order BB Lower",
+      "key": "CBlock_lc_o_bblower",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_bbupper",
+      "help": "lc Order BB Lower",
+      "formula": "(SMA(20) - (1.5 * STDDEV(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV BB Lower",
+      "key": "CBlock_lc_ov_bblower",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_bbupper",
+      "help": "lc OrderV BB Lower",
+      "formula": "(SMA(20) - (1.5 * STDDEV(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order KC Upper",
+      "key": "CBlock_lc_o_kcupper",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_kclower",
+      "help": "lc Order KC Upper",
+      "formula": "(EMA(20) + (1.0 * ATR(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.0"
+      },
+      "random_groups": [
+        "ORDERS STOP"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV KC Upper",
+      "key": "CBlock_lc_ov_kcupper",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_kclower",
+      "help": "lc OrderV KC Upper",
+      "formula": "(EMA(20) + (1.0 * ATR(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.0"
+      },
+      "random_groups": [
+        "ORDERS STOP VALUE"
+      ],
+      "tier": "TIER_1_EXPLOTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Order KC Lower",
+      "key": "CBlock_lc_o_kclower",
+      "category": "ORDERS",
+      "return_type": "price",
+      "type": "Price level",
+      "opposite": "CBlock_lc_o_kcupper",
+      "help": "lc Order KC Lower",
+      "formula": "(EMA(20) - (1.0 * ATR(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.0"
+      },
+      "random_groups": [
+        "ORDERS LIMIT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc OrderV KC Lower",
+      "key": "CBlock_lc_ov_kclower",
+      "category": "ORDERS",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_lc_ov_kcupper",
+      "help": "lc OrderV KC Lower",
+      "formula": "(EMA(20) - (1.0 * ATR(20)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.0"
+      },
+      "random_groups": [
+        "ORDERS LIMIT VALUE"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Usar solo ORDERS STOP (KC/BB/High+ATR/Breakout) en futuros/FX; descartar ORDERS LIMIT por F-SELECCION-ADVERSA-PASIVA."
+    },
+    {
+      "name": "lc Filter Bench > SMA",
+      "key": "CBlock_lc_f_benchsma",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchsma_bear",
+      "help": "Benchmark Close > SMA",
+      "formula": "((Close[s0] > SMA(200)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "200"
+      },
+      "random_groups": [
+        "FILTER BENCH BULL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench < SMA",
+      "key": "CBlock_lc_f_benchsma_bear",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchsma",
+      "help": "Benchmark Close < SMA (bear regime)",
+      "formula": "((Close[s0] < SMA(200)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "200"
+      },
+      "random_groups": [
+        "FILTER BENCH BEAR",
+        "FILTER BENCH BEAR FIXED"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench ADX >",
+      "key": "CBlock_lc_f_benchadx",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchadx_low",
+      "help": "Benchmark ADX > threshold (trending)",
+      "formula": "((ADX(14) > 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "FILTER BENCH BULL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench ADX <",
+      "key": "CBlock_lc_f_benchadx_low",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchadx",
+      "help": "Benchmark ADX < threshold (sideways / not trending)",
+      "formula": "((ADX(14) < 25))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "25"
+      },
+      "random_groups": [
+        "FILTER BENCH BEAR"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc ATR Expanding",
+      "key": "CBlock_lc_e_atrexpanding",
+      "category": "ENTRY_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "ATR(N)[0] > ATR(N)[1] — volatility is expanding",
+      "formula": "((ATR(14) > ATR(14)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "ENTRY VOL LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Compresión/expansión de volatilidad (NR7, WR7, ATR Expanding) con alta asimetría de colas."
+    },
+    {
+      "name": "lc NR7 Breakout Long",
+      "key": "CBlock_lc_e_nr7_long",
+      "category": "ENTRY_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_nr7_short",
+      "help": "lc NR7 Breakout Long",
+      "formula": "(((High[s0] - Low[s0]) < (High[s1] - Low[s1])) ; ((High[s0] - Low[s0]) < (High[s2] - Low[s2])) ; ((High[s0] - Low[s0]) < (High[s3] - Low[s3])) ; ((High[s0] - Low[s0]) < (High[s4] - Low[s4])) ; ((High[s0] - Low[s0]) < (High[s5] - Low[s5])) ; ((High[s0] - Low[s0]) < (High[s6] - Low[s6])))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY VOL LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Compresión/expansión de volatilidad (NR7, WR7, ATR Expanding) con alta asimetría de colas."
+    },
+    {
+      "name": "lc NR7 Breakout Short",
+      "key": "CBlock_lc_e_nr7_short",
+      "category": "ENTRY_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_nr7_long",
+      "help": "lc NR7 Breakout Short",
+      "formula": "(((High[s0] - Low[s0]) < (High[s1] - Low[s1])) ; ((High[s0] - Low[s0]) < (High[s2] - Low[s2])) ; ((High[s0] - Low[s0]) < (High[s3] - Low[s3])) ; ((High[s0] - Low[s0]) < (High[s4] - Low[s4])) ; ((High[s0] - Low[s0]) < (High[s5] - Low[s5])) ; ((High[s0] - Low[s0]) < (High[s6] - Low[s6])))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY VOL SHORT"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Compresión/expansión de volatilidad (NR7, WR7, ATR Expanding) con alta asimetría de colas."
+    },
+    {
+      "name": "lc WR7 Long",
+      "key": "CBlock_lc_e_wr7_long",
+      "category": "ENTRY_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_wr7_short",
+      "help": "lc WR7 Long",
+      "formula": "(((High[s0] - Low[s0]) > (High[s1] - Low[s1])) ; ((High[s0] - Low[s0]) > (High[s2] - Low[s2])) ; ((High[s0] - Low[s0]) > (High[s3] - Low[s3])) ; ((High[s0] - Low[s0]) > (High[s4] - Low[s4])) ; ((High[s0] - Low[s0]) > (High[s5] - Low[s5])) ; ((High[s0] - Low[s0]) > (High[s6] - Low[s6])) ; (Close[s0] > Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY VOL LONG"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Compresión/expansión de volatilidad (NR7, WR7, ATR Expanding) con alta asimetría de colas."
+    },
+    {
+      "name": "lc WR7 Short",
+      "key": "CBlock_lc_e_wr7_short",
+      "category": "ENTRY_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_wr7_long",
+      "help": "lc WR7 Short",
+      "formula": "(((High[s0] - Low[s0]) > (High[s1] - Low[s1])) ; ((High[s0] - Low[s0]) > (High[s2] - Low[s2])) ; ((High[s0] - Low[s0]) > (High[s3] - Low[s3])) ; ((High[s0] - Low[s0]) > (High[s4] - Low[s4])) ; ((High[s0] - Low[s0]) > (High[s5] - Low[s5])) ; ((High[s0] - Low[s0]) > (High[s6] - Low[s6])) ; (Close[s0] < Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY VOL SHORT"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Compresión/expansión de volatilidad (NR7, WR7, ATR Expanding) con alta asimetría de colas."
+    },
+    {
+      "name": "lc CDL Hammer",
+      "key": "CBlock_lc_e_cdl_cdlhammer_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlshootingstar_short",
+      "help": "lc CDL Hammer",
+      "formula": "((CDLHAMMER() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Shooting Star",
+      "key": "CBlock_lc_e_cdl_cdlshootingstar_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlhammer_long",
+      "help": "lc CDL Shooting Star",
+      "formula": "((CDLSHOOTINGSTAR() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Engulfing Bull",
+      "key": "CBlock_lc_e_cdl_cdlengulfing_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlengulfing_short",
+      "help": "lc CDL Engulfing Bull",
+      "formula": "((CDLENGULFING() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Engulfing Bear",
+      "key": "CBlock_lc_e_cdl_cdlengulfing_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlengulfing_long",
+      "help": "lc CDL Engulfing Bear",
+      "formula": "((CDLENGULFING() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Morning Star",
+      "key": "CBlock_lc_e_cdl_cdlmorningstar_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdleveningstar_short",
+      "help": "lc CDL Morning Star",
+      "formula": "((CDLMORNINGSTAR() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Evening Star",
+      "key": "CBlock_lc_e_cdl_cdleveningstar_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlmorningstar_long",
+      "help": "lc CDL Evening Star",
+      "formula": "((CDLEVENINGSTAR() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Piercing Line",
+      "key": "CBlock_lc_e_cdl_cdlpiercing_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdldarkcloudcover_short",
+      "help": "lc CDL Piercing Line",
+      "formula": "((CDLPIERCING() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Dark Cloud",
+      "key": "CBlock_lc_e_cdl_cdldarkcloudcover_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlpiercing_long",
+      "help": "lc CDL Dark Cloud",
+      "formula": "((CDLDARKCLOUDCOVER() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL 3 White Soldiers",
+      "key": "CBlock_lc_e_cdl_cdl3whitesoldiers_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdl3blackcrows_short",
+      "help": "lc CDL 3 White Soldiers",
+      "formula": "((CDL3WHITESOLDIERS() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL 3 Black Crows",
+      "key": "CBlock_lc_e_cdl_cdl3blackcrows_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdl3whitesoldiers_long",
+      "help": "lc CDL 3 Black Crows",
+      "formula": "((CDL3BLACKCROWS() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL 3 Line Strike Bull",
+      "key": "CBlock_lc_e_cdl_cdl3linestrike_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdl3linestrike_short",
+      "help": "lc CDL 3 Line Strike Bull",
+      "formula": "((CDL3LINESTRIKE() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL 3 Line Strike Bear",
+      "key": "CBlock_lc_e_cdl_cdl3linestrike_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdl3linestrike_long",
+      "help": "lc CDL 3 Line Strike Bear",
+      "formula": "((CDL3LINESTRIKE() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Abandoned Baby Bull",
+      "key": "CBlock_lc_e_cdl_cdlabandonedbaby_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlabandonedbaby_short",
+      "help": "lc CDL Abandoned Baby Bull",
+      "formula": "((CDLABANDONEDBABY() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Abandoned Baby Bear",
+      "key": "CBlock_lc_e_cdl_cdlabandonedbaby_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlabandonedbaby_long",
+      "help": "lc CDL Abandoned Baby Bear",
+      "formula": "((CDLABANDONEDBABY() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Kicking Bull",
+      "key": "CBlock_lc_e_cdl_cdlkicking_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlkicking_short",
+      "help": "lc CDL Kicking Bull",
+      "formula": "((CDLKICKING() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Kicking Bear",
+      "key": "CBlock_lc_e_cdl_cdlkicking_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlkicking_long",
+      "help": "lc CDL Kicking Bear",
+      "formula": "((CDLKICKING() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Hikkake Bull",
+      "key": "CBlock_lc_e_cdl_cdlhikkake_long",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlhikkake_short",
+      "help": "lc CDL Hikkake Bull",
+      "formula": "((CDLHIKKAKE() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc CDL Hikkake Bear",
+      "key": "CBlock_lc_e_cdl_cdlhikkake_short",
+      "category": "ENTRY_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_cdl_cdlhikkake_long",
+      "help": "lc CDL Hikkake Bear",
+      "formula": "((CDLHIKKAKE() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Patrones de vela discreta (18 bloques): sobreajustan ruido intrabarra sin prima estructural."
+    },
+    {
+      "name": "lc SAR Flip Long",
+      "key": "CBlock_lc_e_sarflip_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_sarflip_short",
+      "help": "lc SAR Flip Long",
+      "formula": "((SAR() < Close[s0]) ; (SAR()[s2] > Close[s1]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc SAR Flip Short",
+      "key": "CBlock_lc_e_sarflip_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_sarflip_long",
+      "help": "lc SAR Flip Short",
+      "formula": "((SAR() > Close[s0]) ; (SAR()[s2] < Close[s1]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc PPO Cross Long",
+      "key": "CBlock_lc_e_ppocross_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ppocross_short",
+      "help": "lc PPO Cross Long",
+      "formula": "((PPO(12,26) > 0) ; (PPO(12,26)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc PPO Cross Short",
+      "key": "CBlock_lc_e_ppocross_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_ppocross_long",
+      "help": "lc PPO Cross Short",
+      "formula": "((PPO(12,26) < 0) ; (PPO(12,26)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Aroon Cross Long",
+      "key": "CBlock_lc_e_arooncross_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_arooncross_short",
+      "help": "lc Aroon Cross Long",
+      "formula": "((AROONOSC(25) > 50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "25",
+        "#Int3#": "50"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Aroon Cross Short",
+      "key": "CBlock_lc_e_arooncross_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_arooncross_long",
+      "help": "lc Aroon Cross Short",
+      "formula": "((AROONOSC(25) < -50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "25",
+        "#Int3#": "-50"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc HH + HL Long",
+      "key": "CBlock_lc_e_hhhl_long",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_lllh_short",
+      "help": "lc HH + HL Long",
+      "formula": "((High[s0] > High[s1]) ; (Low[s0] > Low[s1]) ; (High[s1] > High[s2]) ; (Low[s1] > Low[s2]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc LL + LH Short",
+      "key": "CBlock_lc_e_lllh_short",
+      "category": "ENTRY_TF",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_hhhl_long",
+      "help": "lc LL + LH Short",
+      "formula": "((Low[s0] < Low[s1]) ; (High[s0] < High[s1]) ; (Low[s1] < Low[s2]) ; (High[s1] < High[s2]))",
+      "shifts_detectados": [
+        0,
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY TF SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Seguimiento de tendencia clásico D1 (SAR, Aroon, TRIX, HH+HL); menor densidad STOP que ENTRY_BO."
+    },
+    {
+      "name": "lc Stoch Pop Long",
+      "key": "CBlock_lc_e_stochpop_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_stochpop_short",
+      "help": "lc Stoch Pop Long",
+      "formula": "((STOCHRSI(14) > 80) ; (STOCHRSI(14)[s2] < 80))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Stoch Pop Short",
+      "key": "CBlock_lc_e_stochpop_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_stochpop_long",
+      "help": "lc Stoch Pop Short",
+      "formula": "((STOCHRSI(14) < 20) ; (STOCHRSI(14)[s2] > 20))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Gap Down Reversal",
+      "key": "CBlock_lc_e_gaprev_long",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_gaprev_short",
+      "help": "lc Gap Down Reversal",
+      "formula": "((Open[s0] < Close[s1]) ; (Close[s0] > Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Gap Up Reversal",
+      "key": "CBlock_lc_e_gaprev_short",
+      "category": "ENTRY_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_gaprev_long",
+      "help": "lc Gap Up Reversal",
+      "formula": "((Open[s0] > Close[s1]) ; (Close[s0] < Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MR SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR_PARCIAL",
+      "evaluacion_edgelab": "Mean reversion de corto plazo: frágil a selección adversa pasiva salvo como factor rank (-RSI2) en universo líquido."
+    },
+    {
+      "name": "lc Exit Chandelier Long",
+      "key": "CBlock_lc_x_chandelier_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_chandelier_short",
+      "help": "lc Exit Chandelier Long",
+      "formula": "((Close[s0] < (MAX(22) - (3.0 * ATR(22)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "22",
+        "#Double3#": "3.0"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Chandelier Short",
+      "key": "CBlock_lc_x_chandelier_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_chandelier_long",
+      "help": "lc Exit Chandelier Short",
+      "formula": "((Close[s0] > (MIN(22) + (3.0 * ATR(22)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "22",
+        "#Double3#": "3.0"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit SAR Long",
+      "key": "CBlock_lc_x_sar_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_sar_short",
+      "help": "lc Exit SAR Long",
+      "formula": "((Close[s0] < SAR()))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit SAR Short",
+      "key": "CBlock_lc_x_sar_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_sar_long",
+      "help": "lc Exit SAR Short",
+      "formula": "((Close[s0] > SAR()))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Donchian Long",
+      "key": "CBlock_lc_x_donchian_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_donchian_short",
+      "help": "lc Exit Donchian Long",
+      "formula": "((Close[s0] < MIN(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Donchian Short",
+      "key": "CBlock_lc_x_donchian_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_donchian_long",
+      "help": "lc Exit Donchian Short",
+      "formula": "((Close[s0] > MAX(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit ADX Collapse",
+      "key": "CBlock_lc_x_adxcollapse",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "lc Exit ADX Collapse",
+      "formula": "((ADX(14) < 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "EXIT TREND LONG",
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit DMI Cross Long",
+      "key": "CBlock_lc_x_dmicross_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_dmicross_short",
+      "help": "lc Exit DMI Cross Long",
+      "formula": "((MINUS_DI(14) > PLUS_DI(14)) ; (MINUS_DI(14)[s2] <= PLUS_DI(14)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit DMI Cross Short",
+      "key": "CBlock_lc_x_dmicross_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_dmicross_long",
+      "help": "lc Exit DMI Cross Short",
+      "formula": "((PLUS_DI(14) > MINUS_DI(14)) ; (PLUS_DI(14)[s2] <= MINUS_DI(14)[s2]))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit WillR OB",
+      "key": "CBlock_lc_x_willrob",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_willros",
+      "help": "lc Exit WillR OB",
+      "formula": "((WILLR(14) > -20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-20"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit WillR OS",
+      "key": "CBlock_lc_x_willros",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_willrob",
+      "help": "lc Exit WillR OS",
+      "formula": "((WILLR(14) < -80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-80"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit MFI OB",
+      "key": "CBlock_lc_x_mfiob",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_mfios",
+      "help": "lc Exit MFI OB",
+      "formula": "((MFI(14) > 80))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "80"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit MFI OS",
+      "key": "CBlock_lc_x_mfios",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_mfiob",
+      "help": "lc Exit MFI OS",
+      "formula": "((MFI(14) < 20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "20"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CMO OB",
+      "key": "CBlock_lc_x_cmoob",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cmoos",
+      "help": "lc Exit CMO OB",
+      "formula": "((CMO(14) > 50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "50"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CMO OS",
+      "key": "CBlock_lc_x_cmoos",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cmoob",
+      "help": "lc Exit CMO OS",
+      "formula": "((CMO(14) < -50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "-50"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit BB Upper Touch",
+      "key": "CBlock_lc_x_bbtouch_long",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_bbtouch_short",
+      "help": "Close >= BB Upper — long profit exit at upper band",
+      "formula": "((Close[s0] >= (SMA(20) + (1.5 * STDDEV(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit BB Lower Touch",
+      "key": "CBlock_lc_x_bbtouch_short",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_bbtouch_long",
+      "help": "Close <= BB Lower — short profit exit at lower band",
+      "formula": "((Close[s0] <= (SMA(20) - (1.5 * STDDEV(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "1.5"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit KC Upper Touch",
+      "key": "CBlock_lc_x_kctouch_long",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_kctouch_short",
+      "help": "Close >= EMA + mult*ATR — long profit exit at upper Keltner",
+      "formula": "((Close[s0] >= (EMA(20) + (2.0 * ATR(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "2.0"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit KC Lower Touch",
+      "key": "CBlock_lc_x_kctouch_short",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_kctouch_long",
+      "help": "Close <= EMA - mult*ATR — short profit exit at lower Keltner",
+      "formula": "((Close[s0] <= (EMA(20) - (2.0 * ATR(20)))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "2.0"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CumRSI Long",
+      "key": "CBlock_lc_x_cumrsi_long",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cumrsi_short",
+      "help": "Connors exit: RSI(2)[1]+RSI(2)[2] > thr — MR long bounce done",
+      "formula": "(((RSI(2) + RSI(2)[s2]) > 65))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "65"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CumRSI Short",
+      "key": "CBlock_lc_x_cumrsi_short",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cumrsi_long",
+      "help": "Connors exit: RSI(2)[1]+RSI(2)[2] < thr — MR short fade done",
+      "formula": "(((RSI(2) + RSI(2)[s2]) < 135))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "135"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit Z-Score Long",
+      "key": "CBlock_lc_x_zscore_long",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_zscore_short",
+      "help": "Z-score > exitZ — long MR reverted to mean",
+      "formula": "((((Close[s0] - SMA(30)) / STDDEV(30)) > 0.0))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "30",
+        "#Double3#": "0.0"
+      },
+      "random_groups": [
+        "EXIT MR LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit Z-Score Short",
+      "key": "CBlock_lc_x_zscore_short",
+      "category": "EXIT_MR",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_zscore_long",
+      "help": "Z-score < exitZ — short MR reverted to mean",
+      "formula": "((((Close[s0] - SMA(30)) / STDDEV(30)) < 0.0))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "30",
+        "#Double3#": "0.0"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas MR (18 bloques): redundantes fuera de sistemas MR puros."
+    },
+    {
+      "name": "lc Exit CDL Engulfing Bear",
+      "key": "CBlock_lc_x_cdl_cdlengulfing_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlengulfing_short",
+      "help": "lc Exit CDL Engulfing Bear",
+      "formula": "((CDLENGULFING() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Engulfing Bull",
+      "key": "CBlock_lc_x_cdl_cdlengulfing_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlengulfing_long",
+      "help": "lc Exit CDL Engulfing Bull",
+      "formula": "((CDLENGULFING() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Evening Star",
+      "key": "CBlock_lc_x_cdl_cdleveningstar_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlmorningstar_short",
+      "help": "lc Exit CDL Evening Star",
+      "formula": "((CDLEVENINGSTAR() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Morning Star",
+      "key": "CBlock_lc_x_cdl_cdlmorningstar_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdleveningstar_long",
+      "help": "lc Exit CDL Morning Star",
+      "formula": "((CDLMORNINGSTAR() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Shooting Star",
+      "key": "CBlock_lc_x_cdl_cdlshootingstar_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlhammer_short",
+      "help": "lc Exit CDL Shooting Star",
+      "formula": "((CDLSHOOTINGSTAR() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Hammer",
+      "key": "CBlock_lc_x_cdl_cdlhammer_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlshootingstar_long",
+      "help": "lc Exit CDL Hammer",
+      "formula": "((CDLHAMMER() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Dark Cloud",
+      "key": "CBlock_lc_x_cdl_cdldarkcloudcover_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlpiercing_short",
+      "help": "lc Exit CDL Dark Cloud",
+      "formula": "((CDLDARKCLOUDCOVER() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Piercing Line",
+      "key": "CBlock_lc_x_cdl_cdlpiercing_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdldarkcloudcover_long",
+      "help": "lc Exit CDL Piercing Line",
+      "formula": "((CDLPIERCING() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL 3 Black Crows",
+      "key": "CBlock_lc_x_cdl_cdl3blackcrows_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdl3whitesoldiers_short",
+      "help": "lc Exit CDL 3 Black Crows",
+      "formula": "((CDL3BLACKCROWS() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL 3 White Soldiers",
+      "key": "CBlock_lc_x_cdl_cdl3whitesoldiers_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdl3blackcrows_long",
+      "help": "lc Exit CDL 3 White Soldiers",
+      "formula": "((CDL3WHITESOLDIERS() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Harami Bear",
+      "key": "CBlock_lc_x_cdl_cdlharami_long",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlharami_short",
+      "help": "lc Exit CDL Harami Bear",
+      "formula": "((CDLHARAMI() < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit CDL Harami Bull",
+      "key": "CBlock_lc_x_cdl_cdlharami_short",
+      "category": "EXIT_CDL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_cdl_cdlharami_long",
+      "help": "lc Exit CDL Harami Bull",
+      "formula": "((CDLHARAMI() > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT CDL SHORT"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas por patrón de vela (12 bloques): ruido puro en H1/D1."
+    },
+    {
+      "name": "lc Exit ROC < 0",
+      "key": "CBlock_lc_x_roczero_long",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_roczero_short",
+      "help": "lc Exit ROC < 0",
+      "formula": "((ROC(10) < 0) ; (ROC(10)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit ROC > 0",
+      "key": "CBlock_lc_x_roczero_short",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_roczero_long",
+      "help": "lc Exit ROC > 0",
+      "formula": "((ROC(10) > 0) ; (ROC(10)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit PPO < 0",
+      "key": "CBlock_lc_x_ppozero_long",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ppozero_short",
+      "help": "lc Exit PPO < 0",
+      "formula": "((PPO(12,26) < 0) ; (PPO(12,26)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit PPO > 0",
+      "key": "CBlock_lc_x_ppozero_short",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ppozero_long",
+      "help": "lc Exit PPO > 0",
+      "formula": "((PPO(12,26) > 0) ; (PPO(12,26)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit Aroon Osc < 0",
+      "key": "CBlock_lc_x_aroonosc_long",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_aroonosc_short",
+      "help": "lc Exit Aroon Osc < 0",
+      "formula": "((AROONOSC(25) < 0) ; (AROONOSC(25)[s2] >= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "25"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit Aroon Osc > 0",
+      "key": "CBlock_lc_x_aroonosc_short",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_aroonosc_long",
+      "help": "lc Exit Aroon Osc > 0",
+      "formula": "((AROONOSC(25) > 0) ; (AROONOSC(25)[s2] <= 0))",
+      "shifts_detectados": [
+        1,
+        2
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "25"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit N-day Low",
+      "key": "CBlock_lc_x_ndaylow",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ndayhigh",
+      "help": "lc Exit N-day Low",
+      "formula": "((Close[s0] < MIN(10)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "EXIT MR SHORT",
+        "EXIT MOM LONG",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit N-day High",
+      "key": "CBlock_lc_x_ndayhigh",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_ndaylow",
+      "help": "lc Exit N-day High",
+      "formula": "((Close[s0] > MAX(10)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "EXIT MR LONG",
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit LL+LH",
+      "key": "CBlock_lc_x_lllh",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_hhhl",
+      "help": "lc Exit LL+LH",
+      "formula": "((Low[s0] < Low[s1]) ; (High[s0] < High[s1]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT MOM LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit HH+HL",
+      "key": "CBlock_lc_x_hhhl",
+      "category": "EXIT_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_lllh",
+      "help": "lc Exit HH+HL",
+      "formula": "((High[s0] > High[s1]) ; (Low[s0] > Low[s1]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "EXIT MOM SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas de momentum: cortan ganadores prematuramente en sistemas breakout/trend."
+    },
+    {
+      "name": "lc Exit Vol Climax Long",
+      "key": "CBlock_lc_x_volclmax_long",
+      "category": "EXIT_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_volclmax_short",
+      "help": "lc Exit Vol Climax Long",
+      "formula": "((Volume[s0] > (2.0 * SMA(20))) ; (Close[s0] < Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "2.0"
+      },
+      "random_groups": [
+        "EXIT VOL LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Clímax de volumen como salida discreta; requiere calibración por instrumento."
+    },
+    {
+      "name": "lc Exit Vol Climax Short",
+      "key": "CBlock_lc_x_volclmax_short",
+      "category": "EXIT_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_volclmax_long",
+      "help": "lc Exit Vol Climax Short",
+      "formula": "((Volume[s0] > (2.0 * SMA(20))) ; (Close[s0] > Open[s0]))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "2.0"
+      },
+      "random_groups": [
+        "EXIT VOL SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Clímax de volumen como salida discreta; requiere calibración por instrumento."
+    },
+    {
+      "name": "lc Exit Close < DEMA",
+      "key": "CBlock_lc_x_closedema_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closedema_short",
+      "help": "lc Exit Close < DEMA",
+      "formula": "((Close[s0] < DEMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > DEMA",
+      "key": "CBlock_lc_x_closedema_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closedema_long",
+      "help": "lc Exit Close > DEMA",
+      "formula": "((Close[s0] > DEMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close < TEMA",
+      "key": "CBlock_lc_x_closetema_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closetema_short",
+      "help": "lc Exit Close < TEMA",
+      "formula": "((Close[s0] < TEMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > TEMA",
+      "key": "CBlock_lc_x_closetema_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closetema_long",
+      "help": "lc Exit Close > TEMA",
+      "formula": "((Close[s0] > TEMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close < WMA",
+      "key": "CBlock_lc_x_closewma_long",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closewma_short",
+      "help": "lc Exit Close < WMA",
+      "formula": "((Close[s0] < WMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND LONG"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Exit Close > WMA",
+      "key": "CBlock_lc_x_closewma_short",
+      "category": "EXIT_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_x_closewma_long",
+      "help": "lc Exit Close > WMA",
+      "formula": "((Close[s0] > WMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "EXIT TREND SHORT",
+        "EXIT SHORT ALL"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Salidas discretas por cruce de indicador; inferiores a trailing/TP amplio STOP en SQX y MetaSimu."
+    },
+    {
+      "name": "lc Score Composite Mom",
+      "key": "CBlock_lc_s_compositemom",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Composite Mom",
+      "formula": "((ROC(10) + (ROC(20) + ROC(50))) / 3)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score MFI",
+      "key": "CBlock_lc_s_mfi",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score MFI",
+      "formula": "MFI(14)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score PPO",
+      "key": "CBlock_lc_s_ppo",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score PPO",
+      "formula": "PPO(12,26)",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score 52w Proximity",
+      "key": "CBlock_lc_s_52wprox",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score 52w Proximity",
+      "formula": "(Close[s0] / MAX(252))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE MOM",
+        "SCORE TF",
+        "SCORE BO"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Neg NATR",
+      "key": "CBlock_lc_s_negnatr",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Neg NATR",
+      "formula": "(0 - NATR(20))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "SCORE BO",
+        "SCORE MR",
+        "SCORE VOL"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Neg WillR",
+      "key": "CBlock_lc_s_negwillr",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Neg WillR",
+      "formula": "(0 - WILLR(14))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14"
+      },
+      "random_groups": [
+        "SCORE MR"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Vol Surge",
+      "key": "CBlock_lc_s_volsurge",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "lc Score Vol Surge",
+      "formula": "(Volume[s0] / SMA(20))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE BO",
+        "SCORE VOL"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Price Position",
+      "key": "CBlock_lc_s_priceposition",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "Position within N-day close range (1 = at high, 0 = at low)",
+      "formula": "((Close[s0] - MIN(20)) / (MAX(20) - MIN(20)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "SCORE BO"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score ATR-Norm Mom",
+      "key": "CBlock_lc_s_atrnormmom",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "ROC(N) / NATR(14) — momentum per unit of volatility",
+      "formula": "(ROC(20) / NATR(14))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "SCORE MOM",
+        "SCORE TF"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Dist From MA",
+      "key": "CBlock_lc_s_distma",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "(SMA(N) - Close) / SMA(N) — stretch below MA (MR/pullback ranking)",
+      "formula": "((SMA(50) - Close[s0]) / SMA(50))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "SCORE MR",
+        "SCORE PB"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Neg Z-Score",
+      "key": "CBlock_lc_s_negzscore",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "-(Close - SMA(N)) / STDDEV(N) — oversold z-score ranking",
+      "formula": "(0 - ((Close[s0] - SMA(30)) / STDDEV(30)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "30"
+      },
+      "random_groups": [
+        "SCORE MR"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Neg StochRSI",
+      "key": "CBlock_lc_s_negstochrsi",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "-STOCHRSI(14) — oversold StochRSI ranking",
+      "formula": "(0 - STOCHRSI(14))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE MR"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score Rel Strength",
+      "key": "CBlock_lc_s_relstrength",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "ROC(Stock,N) - ROC(Benchmark,N) — relative strength ranking",
+      "formula": "(ROC(20) - ROC(20,C1))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": true,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Chart2#": "1",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "SCORE MOM",
+        "SCORE TF"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Score JT 12-1",
+      "key": "CBlock_lc_s_jt12_1",
+      "category": "SCORES",
+      "return_type": "number",
+      "type": "Value",
+      "opposite": "CBlock_null",
+      "help": "ROC(252) - ROC(21) -- 12-month momentum minus 1-month reversal",
+      "formula": "(ROC(252) - ROC(21))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "SCORE MOM"
+      ],
+      "tier": "TIER_1_EXPLOTAR",
+      "evaluacion_edgelab": "Rankings cross-sectional (Shift=1) ideales para Cripto PIT / rotación multi-activo."
+    },
+    {
+      "name": "lc Filter Bench EMA Cross",
+      "key": "CBlock_lc_f_benchemacross",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchemacross_bear",
+      "help": "Benchmark EMA(fast) > EMA(slow)",
+      "formula": "((EMA(50) > EMA(200)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50",
+        "#Int3#": "200"
+      },
+      "random_groups": [
+        "FILTER BENCH BULL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench EMA Cross Bear",
+      "key": "CBlock_lc_f_benchemacross_bear",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchemacross",
+      "help": "Benchmark EMA(fast) < EMA(slow) -- bear regime",
+      "formula": "((EMA(50) < EMA(200)))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50",
+        "#Int3#": "200"
+      },
+      "random_groups": [
+        "FILTER BENCH BEAR"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench RSI",
+      "key": "CBlock_lc_f_benchrsi",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchrsi_low",
+      "help": "Benchmark RSI > threshold (not in crash)",
+      "formula": "((RSI(14) > 40))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "40"
+      },
+      "random_groups": [
+        "FILTER BENCH BULL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench RSI Low",
+      "key": "CBlock_lc_f_benchrsi_low",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchrsi",
+      "help": "Benchmark RSI < threshold -- weak regime (short strategie)",
+      "formula": "((RSI(14) < 45))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "45"
+      },
+      "random_groups": [
+        "FILTER BENCH BEAR"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench > KAMA",
+      "key": "CBlock_lc_f_benchkama",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchkama_bear",
+      "help": "Benchmark Close > KAMA",
+      "formula": "((Close[s0] > KAMA(10)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "FILTER BENCH BULL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Bench < KAMA",
+      "key": "CBlock_lc_f_benchkama_bear",
+      "category": "FILTER_TREND",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_benchkama",
+      "help": "Benchmark Close < KAMA (bear regime)",
+      "formula": "((Close[s0] < KAMA(10)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "10"
+      },
+      "random_groups": [
+        "FILTER BENCH BEAR"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros EMA/KAMA/ADX útiles en niveles altos o cruzando contra benchmark."
+    },
+    {
+      "name": "lc Filter Vol ATR Ratio",
+      "key": "CBlock_lc_f_volatr",
+      "category": "FILTER_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_volatr_high",
+      "help": "ATR/Close < threshold (low volatility)",
+      "formula": "(((ATR(14) / Close[s0]) < 0.03))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.03"
+      },
+      "random_groups": [
+        "FILTER STOCK"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros NATR / ATR/Close útiles como gates causales de volatilidad/squeeze."
+    },
+    {
+      "name": "lc Filter Vol ATR High",
+      "key": "CBlock_lc_f_volatr_high",
+      "category": "FILTER_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_volatr",
+      "help": "ATR/Close > threshold (high volatility stock — MR/panic strategie)",
+      "formula": "(((ATR(14) / Close[s0]) > 0.03))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Double3#": "0.03"
+      },
+      "random_groups": [
+        "FILTER STOCK"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros NATR / ATR/Close útiles como gates causales de volatilidad/squeeze."
+    },
+    {
+      "name": "lc Filter Bench VIX Proxy",
+      "key": "CBlock_lc_f_bench_volatr",
+      "category": "FILTER_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_bench_volatr_high",
+      "help": "NATR(Bench) < threshold = low vol regime (VIX proxy)",
+      "formula": "((NATR(20) < 2.5))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "2.5"
+      },
+      "random_groups": [
+        "FILTER BENCH VOL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros NATR / ATR/Close útiles como gates causales de volatilidad/squeeze."
+    },
+    {
+      "name": "lc Filter Bench High Vol",
+      "key": "CBlock_lc_f_bench_volatr_high",
+      "category": "FILTER_VOL",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_bench_volatr",
+      "help": "NATR(Bench) > threshold = high vol regime (VIX proxy)",
+      "formula": "((NATR(20) > 2.5))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20",
+        "#Double3#": "2.5"
+      },
+      "random_groups": [
+        "FILTER BENCH VOL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Filtros NATR / ATR/Close útiles como gates causales de volatilidad/squeeze."
+    },
+    {
+      "name": "lc Filter Price > SMA",
+      "key": "CBlock_lc_f_priceabovesma",
+      "category": "FILTER_STOCK",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_pricebelowsma",
+      "help": "Stock Close > SMA (trend filter)",
+      "formula": "((Close[s0] > SMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "FILTER STOCK"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Supuestos específicos de equities/AWCloud (Min Price $5, Volume > Avg stock)."
+    },
+    {
+      "name": "lc Filter Price < SMA",
+      "key": "CBlock_lc_f_pricebelowsma",
+      "category": "FILTER_STOCK",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_priceabovesma",
+      "help": "Stock Close < SMA (downtrend filter, short strategie)",
+      "formula": "((Close[s0] < SMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "FILTER STOCK BEAR"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Supuestos específicos de equities/AWCloud (Min Price $5, Volume > Avg stock)."
+    },
+    {
+      "name": "lc Filter Min Price",
+      "key": "CBlock_lc_f_minprice",
+      "category": "FILTER_STOCK",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "Stock Close >= min price",
+      "formula": "((Close[s0] >= 5.0))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "5.0"
+      },
+      "random_groups": [
+        "FILTER STOCK"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Supuestos específicos de equities/AWCloud (Min Price $5, Volume > Avg stock)."
+    },
+    {
+      "name": "lc Filter Volume > Avg",
+      "key": "CBlock_lc_f_volavg",
+      "category": "FILTER_STOCK",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "Volume > multiplier * SMA(Volume, 20)",
+      "formula": "((Volume[s0] > (1.0 * SMA(20))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "1.0"
+      },
+      "random_groups": [
+        "FILTER STOCK"
+      ],
+      "tier": "TIER_3_DESCARTAR",
+      "evaluacion_edgelab": "Supuestos específicos de equities/AWCloud (Min Price $5, Volume > Avg stock)."
+    },
+    {
+      "name": "lc Seasonal Nov-Apr",
+      "key": "CBlock_lc_f_sellinmay",
+      "category": "FILTER_SEAS",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_sellinmay_inv",
+      "help": "Halloween effect: Month >= 11 OR Month <= 4 (Nov-Apr window)",
+      "formula": "((BarMonth(#Shift#=0) >= 11) ; (BarMonth(#Shift#=0) <= 4))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "FILTER SEASONAL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Turn of Month (ya validado en MetaSimu V3-T TOM); Nov-Apr / DoW son específicos de equities."
+    },
+    {
+      "name": "lc Seasonal May-Oct",
+      "key": "CBlock_lc_f_sellinmay_inv",
+      "category": "FILTER_SEAS",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_f_sellinmay",
+      "help": "Inverse Halloween: Month >= 5 AND Month <= 10 (May-Oct window)",
+      "formula": "((BarMonth(#Shift#=0) >= 5) ; (BarMonth(#Shift#=0) <= 10))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "FILTER SEASONAL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Turn of Month (ya validado en MetaSimu V3-T TOM); Nov-Apr / DoW son específicos de equities."
+    },
+    {
+      "name": "lc Turn of Month",
+      "key": "CBlock_lc_f_turnofmonth",
+      "category": "FILTER_SEAS",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "Turn-of-month: Month[0] != Month[3] (first 3 trading days, exact) OR DayOfMonth >= 26 (last days, calendar approx)",
+      "formula": "((BarMonth(#Shift#=0) > BarMonth(#Shift#=3)) ; (BarMonth(#Shift#=0) < BarMonth(#Shift#=3)) ; (BarDayOfMonth(#Shift#=0) >= 26))",
+      "shifts_detectados": [
+        0,
+        3
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "FILTER SEASONAL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Turn of Month (ya validado en MetaSimu V3-T TOM); Nov-Apr / DoW son específicos de equities."
+    },
+    {
+      "name": "lc Avoid Day of Week",
+      "key": "CBlock_lc_f_dayofweek",
+      "category": "FILTER_SEAS",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_null",
+      "help": "DayOfWeek != avoidDay (Sunday=0, Monday=1, ... Friday=5). Default 1 = skip Monday entries.",
+      "formula": "((BarDayOfWeek(#Shift#=0) < 1) ; (BarDayOfWeek(#Shift#=0) > 1))",
+      "shifts_detectados": [
+        0
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "1"
+      },
+      "random_groups": [
+        "FILTER SEASONAL"
+      ],
+      "tier": "TIER_2_FILTRO_REGIMEN",
+      "evaluacion_edgelab": "Turn of Month (ya validado en MetaSimu V3-T TOM); Nov-Apr / DoW son específicos de equities."
+    },
+    {
+      "name": "lc ROC Positive",
+      "key": "CBlock_lc_e_rocpositive",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rocnegative",
+      "help": "ROC(N) > 0 -- positive momentum",
+      "formula": "((ROC(60) > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "60"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc ROC Negative",
+      "key": "CBlock_lc_e_rocnegative",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rocpositive",
+      "help": "ROC(N) < 0 -- negative momentum",
+      "formula": "((ROC(60) < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "60"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc ROC Accelerating",
+      "key": "CBlock_lc_e_rocaccel",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rocdecel",
+      "help": "ROC(N)[1] > ROC(N)[6] -- momentum accelerating",
+      "formula": "((ROC(20) > ROC(20)[s6]))",
+      "shifts_detectados": [
+        1,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc ROC Decelerating",
+      "key": "CBlock_lc_e_rocdecel",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rocaccel",
+      "help": "ROC(N)[1] < ROC(N)[6] -- momentum decelerating (short)",
+      "formula": "((ROC(20) < ROC(20)[s6]))",
+      "shifts_detectados": [
+        1,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc RS vs Benchmark",
+      "key": "CBlock_lc_e_rsvsbench",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsweakbench",
+      "help": "ROC(Stock,N) > ROC(Benchmark,N) -- relative strength",
+      "formula": "(((ROC(20) - ROC(20,C1)) > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": true,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Chart2#": "1",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc RS Weak vs Benchmark",
+      "key": "CBlock_lc_e_rsweakbench",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsvsbench",
+      "help": "ROC(Stock,N) < ROC(Benchmark,N) -- relative weakness (short)",
+      "formula": "(((ROC(20) - ROC(20,C1)) < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": true,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Chart2#": "1",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc Near 52-Week High",
+      "key": "CBlock_lc_e_near52whigh",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_near52wlow",
+      "help": "Close > pct * Highest(Close, 252) -- near 52w high",
+      "formula": "((Close[s0] > (0.9 * MAX(252))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "0.9"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc Near 52-Week Low",
+      "key": "CBlock_lc_e_near52wlow",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_near52whigh",
+      "help": "Close < pct * Lowest(Close, 252) -- near 52w low (short continuation)",
+      "formula": "((Close[s0] < (1.1 * MIN(252))))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Double2#": "1.1"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc RSI Above 50",
+      "key": "CBlock_lc_e_rsiabove50",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsibelow50",
+      "help": "RSI > threshold -- trending momentum",
+      "formula": "((RSI(14) > 50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "50"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc RSI Below 50",
+      "key": "CBlock_lc_e_rsibelow50",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_rsiabove50",
+      "help": "RSI < threshold -- bearish momentum (short)",
+      "formula": "((RSI(14) < 50))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "14",
+        "#Int3#": "50"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc MACD Positive",
+      "key": "CBlock_lc_e_macdpositive",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_macdnegative",
+      "help": "PPO(12,26) > 0 -- MACD positive (using PPO as proxy)",
+      "formula": "((PPO(12,26) > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc MACD Negative",
+      "key": "CBlock_lc_e_macdnegative",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_macdpositive",
+      "help": "PPO(12,26) < 0 -- MACD negative",
+      "formula": "((PPO(12,26) < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc EMA Slope Positive",
+      "key": "CBlock_lc_e_emaslopepos",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_emaslopeneg",
+      "help": "EMA(N)[1] > EMA(N)[6] -- rising EMA slope",
+      "formula": "((EMA(20) > EMA(20)[s6]))",
+      "shifts_detectados": [
+        1,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc EMA Slope Negative",
+      "key": "CBlock_lc_e_emaslopeneg",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_emaslopepos",
+      "help": "EMA(N)[1] < EMA(N)[6] -- falling EMA slope (short)",
+      "formula": "((EMA(20) < EMA(20)[s6]))",
+      "shifts_detectados": [
+        1,
+        6
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "20"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc Price > EMA(20) > EMA(50)",
+      "key": "CBlock_lc_e_multima",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_multima_down",
+      "help": "Close > EMA(20) > EMA(50) -- MA stack alignment",
+      "formula": "((Close[s0] > EMA(20)) ; (EMA(20) > EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc Price < EMA(20) < EMA(50)",
+      "key": "CBlock_lc_e_multima_down",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_multima",
+      "help": "Close < EMA(20) < EMA(50) -- bearish MA stack (short)",
+      "formula": "((Close[s0] < EMA(20)) ; (EMA(20) < EMA(50)))",
+      "shifts_detectados": [
+        0,
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc LinReg Slope Positive",
+      "key": "CBlock_lc_e_linregslopepos",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_linregslopeneg",
+      "help": "LINEARREG_SLOPE(N) > 0 -- positive trend slope",
+      "formula": "((LINEARREG_SLOPE(50) > 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY MOM LONG"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    },
+    {
+      "name": "lc LinReg Slope Negative",
+      "key": "CBlock_lc_e_linregslopeneg",
+      "category": "ENTRY_MOM",
+      "return_type": "boolean",
+      "type": "Condition",
+      "opposite": "CBlock_lc_e_linregslopepos",
+      "help": "LINEARREG_SLOPE(N) < 0 -- negative trend slope",
+      "formula": "((LINEARREG_SLOPE(50) < 0))",
+      "shifts_detectados": [
+        1
+      ],
+      "uses_chart2": false,
+      "params_default": {
+        "#Chart1#": "0",
+        "#Int2#": "50"
+      },
+      "random_groups": [
+        "ENTRY MOM SHORT",
+        "ENTRY SHORT MARKET"
+      ],
+      "tier": "TIER_2_SEGUIMIENTO",
+      "evaluacion_edgelab": "Condiciones binarias de momentum (LinRegSlope, 52wHigh, ROC accel); versiones continuas ya viven en SCORES."
+    }
+  ],
+  "random_groups": [
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY MR LONG",
+      "n_items": 14
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY MR SHORT",
+      "n_items": 13
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY BO LONG",
+      "n_items": 3
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY BO SHORT",
+      "n_items": 3
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY TF LONG",
+      "n_items": 10
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY TF SHORT",
+      "n_items": 10
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY PB LONG",
+      "n_items": 2
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY PB SHORT",
+      "n_items": 2
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY VOL LONG",
+      "n_items": 3
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY VOL SHORT",
+      "n_items": 2
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY MOM LONG",
+      "n_items": 9
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY MOM SHORT",
+      "n_items": 9
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY CDL LONG",
+      "n_items": 9
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY CDL SHORT",
+      "n_items": 9
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT TREND LONG",
+      "n_items": 11
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT TREND SHORT",
+      "n_items": 11
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT MR LONG",
+      "n_items": 10
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT MR SHORT",
+      "n_items": 10
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT MOM LONG",
+      "n_items": 7
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT MOM SHORT",
+      "n_items": 7
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT VOL LONG",
+      "n_items": 1
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT VOL SHORT",
+      "n_items": 1
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT CDL LONG",
+      "n_items": 6
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT CDL SHORT",
+      "n_items": 6
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE MOM",
+      "n_items": 9
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE TF",
+      "n_items": 7
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE BO",
+      "n_items": 5
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE MR",
+      "n_items": 7
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE PB",
+      "n_items": 3
+    },
+    {
+      "category": "SCORES",
+      "name": "SCORE VOL",
+      "n_items": 2
+    },
+    {
+      "category": "ORDERS",
+      "name": "ORDERS LIMIT",
+      "n_items": 7
+    },
+    {
+      "category": "ORDERS",
+      "name": "ORDERS STOP",
+      "n_items": 5
+    },
+    {
+      "category": "ORDERS",
+      "name": "ORDERS LIMIT VALUE",
+      "n_items": 7
+    },
+    {
+      "category": "ORDERS",
+      "name": "ORDERS STOP VALUE",
+      "n_items": 5
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER BENCH BULL",
+      "n_items": 6
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER BENCH BEAR",
+      "n_items": 6
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER BENCH VOL",
+      "n_items": 3
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER STOCK",
+      "n_items": 6
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER STOCK BEAR",
+      "n_items": 2
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER SEASONAL",
+      "n_items": 5
+    },
+    {
+      "category": "ENTRIES",
+      "name": "ENTRY SHORT MARKET",
+      "n_items": 22
+    },
+    {
+      "category": "EXITS",
+      "name": "EXIT SHORT ALL",
+      "n_items": 29
+    },
+    {
+      "category": "FILTERS",
+      "name": "FILTER BENCH BEAR FIXED",
+      "n_items": 1
+    }
+  ]
+}
