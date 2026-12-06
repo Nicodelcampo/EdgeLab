@@ -246,15 +246,10 @@ def construir_pesos_oi(
 
 
 def _bh_q(pvals: list[float]) -> list[float]:
-    m = len(pvals)
-    orden = sorted(range(m), key=lambda i: pvals[i])
-    qs = [1.0] * m
-    acum = 1.0
-    for r in range(m - 1, -1, -1):
-        idx = orden[r]
-        acum = min(acum, (m * pvals[idx]) / float(r + 1))
-        qs[idx] = acum
-    return qs
+    """q de BH: la misma implementación que `tools/run_mini_builder_stop_v4.py::_bh_q` (importada, no copiada)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from run_mini_builder_stop_v4 import _bh_q as bh
+    return bh(pvals)
 
 
 def compute_cripto_oi_daily() -> dict:
