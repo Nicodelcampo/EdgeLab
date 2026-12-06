@@ -1,0 +1,156 @@
+{
+  "scales_10pct_vol_DESC": {
+    "Cripto_1D_4H": 0.338,
+    "Carril2": 0.004,
+    "Macro_MVC": 2.656
+  },
+  "DESC_REP_51m": {
+    "Cripto_1D_4H": {
+      "meses": 51,
+      "sh": 1.645,
+      "t": 3.39,
+      "p": 0.00035,
+      "ret_anual_pct": 15.55,
+      "mdd_pct": -6.67,
+      "calmar": 2.33,
+      "pct_pos": 68.6
+    },
+    "Carril2": {
+      "meses": 51,
+      "sh": 0.569,
+      "t": 1.17,
+      "p": 0.12052,
+      "ret_anual_pct": 5.19,
+      "mdd_pct": -11.08,
+      "calmar": 0.47,
+      "pct_pos": 62.7
+    },
+    "Macro_MVC": {
+      "meses": 51,
+      "sh": 0.393,
+      "t": 0.81,
+      "p": 0.20868,
+      "ret_anual_pct": 3.68,
+      "mdd_pct": -14.87,
+      "calmar": 0.25,
+      "pct_pos": 47.1
+    },
+    "Cartera_2F_Cripto_C2": {
+      "meses": 51,
+      "sh": 1.592,
+      "t": 3.28,
+      "p": 0.00051,
+      "ret_anual_pct": 10.37,
+      "mdd_pct": -6.21,
+      "calmar": 1.67,
+      "pct_pos": 68.6
+    },
+    "Cartera_3F_DESC_REP": {
+      "meses": 51,
+      "sh": 1.624,
+      "t": 3.35,
+      "p": 0.00041,
+      "ret_anual_pct": 8.14,
+      "mdd_pct": -4.39,
+      "calmar": 1.85,
+      "pct_pos": 66.7
+    }
+  },
+  "HOLDOUT_A5_18m_2F": {
+    "Cripto_1D_4H": {
+      "meses": 18,
+      "sh": 1.467,
+      "t": 1.8,
+      "p": 0.03615,
+      "ret_anual_pct": 13.55,
+      "mdd_pct": -3.69,
+      "calmar": 3.67,
+      "pct_pos": 61.1
+    },
+    "Carril2": {
+      "meses": 18,
+      "sh": 1.451,
+      "t": 1.78,
+      "p": 0.03775,
+      "ret_anual_pct": 12.46,
+      "mdd_pct": -6.05,
+      "calmar": 2.06,
+      "pct_pos": 61.1
+    },
+    "Cartera_2F_Cripto_C2": {
+      "meses": 18,
+      "sh": 1.85,
+      "t": 2.27,
+      "p": 0.01172,
+      "ret_anual_pct": 13.0,
+      "mdd_pct": -2.52,
+      "calmar": 5.15,
+      "pct_pos": 61.1
+    }
+  },
+  "corr_DESC_REP": {
+    "Cripto_1D_4H": {
+      "Cripto_1D_4H": 1.0,
+      "Carril2": -0.017,
+      "Macro_MVC": -0.138,
+      "Macro_MVC1": -0.005
+    },
+    "Carril2": {
+      "Cripto_1D_4H": -0.017,
+      "Carril2": 1.0,
+      "Macro_MVC": -0.038,
+      "Macro_MVC1": -0.109
+    },
+    "Macro_MVC": {
+      "Cripto_1D_4H": -0.138,
+      "Carril2": -0.038,
+      "Macro_MVC": 1.0,
+      "Macro_MVC1": 0.636
+    },
+    "Macro_MVC1": {
+      "Cripto_1D_4H": -0.005,
+      "Carril2": -0.109,
+      "Macro_MVC": 0.636,
+      "Macro_MVC1": 1.0
+    }
+  },
+  "corr_HOLDOUT_2F": {
+    "Cripto_1D_4H": {
+      "Cripto_1D_4H": 1.0,
+      "Carril2": 0.243
+    },
+    "Carril2": {
+      "Cripto_1D_4H": 0.243,
+      "Carril2": 1.0
+    }
+  },
+  "demo_repeg_dryrun": {
+    "n_ordenes": 4,
+    "estados": {
+      "BTCUSDT": {
+        "lado": -1,
+        "usd": 200.0,
+        "estado": "LLENA_MAKER",
+        "motivo": "fill_postonly"
+      },
+      "DOGEUSDT": {
+        "lado": -1,
+        "usd": 600.0,
+        "estado": "LLENA_MAKER",
+        "motivo": "fill_postonly"
+      },
+      "ETHUSDT": {
+        "lado": 1,
+        "usd": 1200.0,
+        "estado": "POST_ONLY",
+        "motivo": "repeg_1"
+      },
+      "SOLUSDT": {
+        "lado": 1,
+        "usd": 400.0,
+        "estado": "TAKER_FALLBACK",
+        "motivo": "cap_chase_33.3bps"
+      }
+    }
+  }
+}
