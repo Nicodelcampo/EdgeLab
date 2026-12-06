@@ -242,3 +242,97 @@ def auditar_fills_postonly_15m(
             "rt_lighter_bps": _rt(0.0, 0.0, 2.0),
         }
     return res
+
+
+def auditar_repeg_postonly_15m(
+    bars_15m: dict[str, pd.DataFrame],
+    caps_bps: tuple[float, ...] = (10.0, 15.0, 25.0),
+    tick_thresh: float = 0.0005,
+) -> dict[str, dict]:
+    """Audita protocolo Re-Peg Dinamico cada 15m en ventana 60m (4 barras) con tope de chase."""
+    acum: dict[float, dict[str, list[float]]] = {
+        float(c): {"filled": [], "early_cut": [], "maker_cost_slip": [], "adv": [], "chase": []}
+        for c in caps_bps
+    }
+    n_dias_sym = 0
+    for _sym, df in sorted(bars_15m.items()):
+        if df.empty:
+            continue
+        df_c = _filtrar_custodia_15m(df)
+        for _d, grp in df_c.groupby(df_c.index.normalize()):
+            grp = grp.sort_index()
+            if len(grp) < 4 or grp.index[0].hour != 0 or grp.index[0].minute != 0:
+                continue
+            op = grp["open"].to_numpy(dtype=float)[:4]
+            hi = grp["high"].to_numpy(dtype=float)[:4]
+            lo = grp["low"].to_numpy(dtype=float)[:4]
+            cl = grp["close"].to_numpy(dtype=float)[:4]
+            if op[0] <= 0.0 or not np.isfinite(op[0]):
+                continue
+            n_dias_sym += 1
+            o0 = op[0]
+            c_end = cl[3]
+
+            for cap in caps_bps:
+                cap_f = float(cap)
+                for side in (1.0, -1.0):
+                    filled = False
+                    early_cut = False
+                    for j in range(4):
+                        drift_open_bps = side * (op[j] - o0) / o0 * 10_000.0
+                        if j > 0 and drift_open_bps > cap_f:
+                            acum[cap_f]["filled"].append(0.0)
+                            acum[cap_f]["early_cut"].append(1.0)
+                            acum[cap_f]["chase"].append(drift_open_bps)
+                            early_cut = True
+                            break
+                        lim = op[j] * (1.0 - side * tick_thresh)
+                        hit = (lo[j] < lim) if side > 0 else (hi[j] > lim)
+                        if hit:
+                            acum[cap_f]["filled"].append(1.0)
+                            acum[cap_f]["early_cut"].append(0.0)
+                            drift_fill_bps = side * (lim - o0) / o0 * 10_000.0
+                            adv_bps = side * (lim - c_end) / lim * 10_000.0
+                            acum[cap_f]["maker_cost_slip"].append(drift_fill_bps)
+                            acum[cap_f]["adv"].append(adv_bps)
+                            filled = True
+                            break
+                    if not filled and not early_cut:
+                        acum[cap_f]["filled"].append(0.0)
+                        acum[cap_f]["early_cut"].append(0.0)
+                        acum[cap_f]["chase"].append(side * (c_end - o0) / o0 * 10_000.0)
+
+    out: dict[str, dict] = {"_meta": {"n_simbolos": len(bars_15m), "n_dias_simbolo": n_dias_sym}}
+    for cap in caps_bps:
+        cap_f = float(cap)
+        key = f"repeg_60m_cap_{int(cap_f)}bps"
+        f_arr = np.asarray(acum[cap_f]["filled"], dtype=float)
+        ec_arr = np.asarray(acum[cap_f]["early_cut"], dtype=float)
+        ms_arr = np.asarray(acum[cap_f]["maker_cost_slip"], dtype=float)
+        a_arr = np.asarray(acum[cap_f]["adv"], dtype=float)
+        c_arr = np.asarray(acum[cap_f]["chase"], dtype=float)
+        p_fill = float(f_arr.mean()) if f_arr.size else 0.0
+        p_cut = float(ec_arr.mean()) if ec_arr.size else 0.0
+        drift_m = float(ms_arr.mean()) if ms_arr.size else 0.0
+        adv_m = float(a_arr.mean()) if a_arr.size else 0.0
+        chase_m = float(c_arr.mean()) if c_arr.size else 0.0
+        maker_eff = max(0.0, drift_m + adv_m)
+        chase_eff = max(0.0, chase_m)
+
+        def _rt_rp(maker_bps: float, taker_bps: float, half_sp_bps: float) -> float:
+            c1 = p_fill * (maker_bps + maker_eff) + (1.0 - p_fill) * (taker_bps + half_sp_bps + chase_eff)
+            return round(2.0 * c1, 2)
+
+        out[key] = {
+            "n_ordenes": int(f_arr.size),
+            "maker_fill_rate": round(p_fill, 4),
+            "pct_cut_early": round(p_cut, 4),
+            "drift_maker_bps": round(drift_m, 2),
+            "adverse_bps_1h": round(adv_m, 2),
+            "chase_fallback_bps": round(chase_m, 2),
+            "rt_binance_bnb_bps": _rt_rp(1.5, 3.75, 1.5),
+            "rt_hyperliquid_bps": _rt_rp(1.5, 4.5, 1.75),
+            "rt_lighter_bps": _rt_rp(0.0, 0.0, 2.0),
+        }
+    return out
+

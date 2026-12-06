@@ -216,15 +216,17 @@ def _seleccionar_por_familia(
     cand_d: pd.DataFrame,
     train_periods: list[pd.Period],
     min_sh: float = 0.20,
+    familias: dict[str, tuple[str, ...]] | None = None,
 ) -> dict[str, float]:
     """Elige el mejor candidato estable de cada familia (Sharpe > min_sh, top5 < 0.65) con shrinkage 50/50."""
     if len(train_periods) < 6:
         return {}
+    fams = FAMILIAS_V2 if familias is None else familias
     m_tr = cand_m.loc[train_periods]
     d_tr = cand_d.loc[cand_d.index.to_period("M").isin(train_periods)]
 
     elegidos: list[str] = []
-    for _fam, miembros in FAMILIAS_V2.items():
+    for _fam, miembros in fams.items():
         mejor_c: str | None = None
         mejor_sc = -1e9
         for c in miembros:
@@ -262,6 +264,7 @@ def _correr_wf_familia(
     blq: pd.Series,
     min_train_m: int = 12,
     min_sh: float = 0.20,
+    familias: dict[str, tuple[str, ...]] | None = None,
 ) -> tuple[pd.Series, list[dict]]:
     """Walk-forward mensual causal con seleccion por familia (sin netting)."""
     mask_dr = blq.isin(["DESC", "REP"])
@@ -286,7 +289,7 @@ def _correr_wf_familia(
         train_p = [dp for dp in meses_desc if dp < p]
         if len(train_p) < min_train_m:
             continue
-        w = _seleccionar_por_familia(cand_m, cand_dr, train_p, min_sh=min_sh)
+        w = _seleccionar_por_familia(cand_m, cand_dr, train_p, min_sh=min_sh, familias=familias)
         m_mask = (p_idx == p) & mask_dr
         wf_s.loc[m_mask] = sum(wt * cand_dr.loc[m_mask, c] for c, wt in w.items()) if w else 0.0
         hist.append({"mes": str(p), "bloque": mes_blq[p], "elegidos": {k: round(float(v), 4) for k, v in w.items()}})

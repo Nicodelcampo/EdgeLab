@@ -137,18 +137,30 @@ def simular_cartera_cripto(
     delist_hits = int(delist_mask.to_numpy().sum())
     r_clean = r_raw.fillna(0.0)
 
+    if len(C.index) >= 3:
+        med_h = float(pd.Series(C.index).diff().dropna().median().total_seconds()) / 3600.0
+        bpd = max(1, int(round(24.0 / med_h))) if med_h > 0 else 1
+    else:
+        bpd = 1
+
     adv20 = (
-        QV.reindex(index=C.index, columns=C.columns)
-        .rolling(20, min_periods=5)
-        .median()
-        .shift(1)
+        (
+            QV.reindex(index=C.index, columns=C.columns)
+            .rolling(20 * bpd, min_periods=5 * bpd)
+            .median()
+            .shift(1)
+            * float(bpd)
+        )
         .fillna(5e7)
         .clip(lower=1e5)
     )
     sigma_d = (
-        r_clean.rolling(20, min_periods=10)
-        .std()
-        .shift(1)
+        (
+            r_clean.rolling(20 * bpd, min_periods=10 * bpd)
+            .std()
+            .shift(1)
+            * np.sqrt(float(bpd))
+        )
         .fillna(0.03)
         .clip(lower=0.005, upper=0.25)
     )
@@ -234,7 +246,7 @@ def simular_cartera_cripto(
     mdd_intradia_usd = float((eq_intradia_min - eq_cum.cummax()).min()) if len(eq_cum) else 0.0
     max_squeeze_usd = float(squeeze_diario.min()) if len(squeeze_diario) else 0.0
 
-    turnover_x_mes = float(total_abs_dw * 0.5) / max(1.0, len(C) / 30.4)
+    turnover_x_mes = float(total_abs_dw * 0.5) / max(1.0, (len(C) / float(bpd)) / 30.4)
     total_cost_usd = float((-pnl_costos).sum())
     avg_cost_bps_rt = (
         2.0 * (total_cost_usd / (total_abs_dw * float(capital_usd))) * 10_000.0
