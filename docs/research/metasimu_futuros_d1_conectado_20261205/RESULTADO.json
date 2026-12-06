@@ -1,0 +1,145 @@
+{
+ "V2_ref": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.26,
+   "t": 0.9,
+   "p_1c": 0.1836
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 0.253,
+   "t": 0.88,
+   "p_1c": 0.1901
+  },
+  "activos_distintos_medio": 5.9,
+  "clases_distintas_medio": 4.1,
+  "retorno_por_origen": {
+   "2010": -0.0016,
+   "2011": 0.0785,
+   "2012": -0.0236,
+   "2013": 0.0275,
+   "2014": 0.0304,
+   "2015": -0.0349,
+   "2016": -0.0206,
+   "2017": 0.0069,
+   "2018": -0.0018,
+   "2019": 0.0295,
+   "2020": 0.0363,
+   "2021": 0.01,
+   "2022": 0.0087,
+   "2023": -0.0083,
+   "2024": -0.0076,
+   "2025": -0.0035
+  }
+ },
+ "V3-T": {
+  "exceso": {
+   "meses": 144,
+   "sh": 0.388,
+   "t": 1.34,
+   "p_1c": 0.0894
+  },
+  "timing": {
+   "meses": 144,
+   "sh": 0.314,
+   "t": 1.09,
+   "p_1c": 0.1383
+  },
+  "activos_distintos_medio": 7.8,
+  "clases_distintas_medio": 4.7,
+  "retorno_por_origen": {
+   "2010": 0.0065,
+   "2011": 0.0464,
+   "2012": 0.0018,
+   "2013": 0.0281,
+   "2014": -0.0094,
+   "2015": 0.0021,
+   "2016": -0.0234,
+   "2017": -0.0027,
+   "2018": -0.0009,
+   "2019": 0.0367,
+   "2020": 0.0363,
+   "2021": 0.01,
+   "2022": 0.0052,
+   "2023": -0.0016,
+   "2024": -0.0059,
+   "2025": 0.0176
+  }
+ },
+ "diagnostico_por_familia": {
+  "D1_BASE": {
+   "n_reglas": 448,
+   "sharpe_mediano": -0.035,
+   "max_sharpe": 1.091
+  },
+  "MB_TOM_VENTANA": {
+   "n_reglas": 28,
+   "sharpe_mediano": -0.103,
+   "max_sharpe": 0.256
+  },
+  "SQX_STOP_D1": {
+   "n_reglas": 56,
+   "sharpe_mediano": -0.115,
+   "max_sharpe": 0.543
+  },
+  "XSEC_ALGOCLOUD": {
+   "n_reglas": 4,
+   "sharpe_mediano": 0.007,
+   "max_sharpe": 0.064
+  }
+ },
+ "cartera_V3T_2026": [
+  {
+   "strat_id": "IBS_L__NQ",
+   "asset_key": "NQ",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "IBS_L__ES",
+   "asset_key": "ES",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "TSMOM126_LS__GC",
+   "asset_key": "GC",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "RSI2_L__NQ",
+   "asset_key": "NQ",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "EMA20_100_LS__6E",
+   "asset_key": "6E",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "TSMOM126_LS__SI",
+   "asset_key": "SI",
+   "archetype": "TREND_BO"
+  },
+  {
+   "strat_id": "TOM_L__ZN",
+   "asset_key": "ZN",
+   "archetype": "CALENDAR_SESS"
+  },
+  {
+   "strat_id": "IBS_L__YM",
+   "asset_key": "YM",
+   "archetype": "MEAN_REV"
+  },
+  {
+   "strat_id": "NR_BO_LS__YM",
+   "asset_key": "YM",
+   "archetype": "VOL_REGIME"
+  },
+  {
+   "strat_id": "NR_BO_LS__ZN",
+   "asset_key": "ZN",
+   "archetype": "VOL_REGIME"
+  }
+ ],
+ "veredicto": "NO_CONCLUYENTE"
+}

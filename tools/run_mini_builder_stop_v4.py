@@ -167,33 +167,45 @@ def correr(pre_path: str, out_dir: Path) -> dict[str, Any]:
 
     for nom in nombres:
         cfg = variantes[nom]
-        ops_partes = []
-        n_cands = 0
-        for s in INSTS:
-            d_s = cfg["datos"][s]
-            cands = _generar_candidatas_variante(
-                d_s, fric_inst[s], cfg["sin_overnight"], cfg["sl_atr"], cfg["tp_atr"], cfg["max_barras"], cfg["ctx_specs"],
-            )
-            n_cands += len(cands)
-            df_ops = proceso_generador.ops_de_mini_builder_stop(
-                {s: d_s}, cands, {s: fric_inst[s]}, semillas=SEMILLAS, sin_overnight=cfg["sin_overnight"], bloque="DESC",
-            )
-            ops_partes.append(df_ops)
-        ops_all = pd.concat(ops_partes, ignore_index=True)
         tmp_csv = out_dir / f"_tmp_ops_{nom}.csv.gz"
-        ops_all.to_csv(tmp_csv, index=False)
+        if tmp_csv.exists():
+            n_cands = -1
+        else:
+            ops_partes = []
+            n_cands = 0
+            for s in INSTS:
+                d_s = cfg["datos"][s]
+                cands = _generar_candidatas_variante(
+                    d_s, fric_inst[s], cfg["sin_overnight"], cfg["sl_atr"], cfg["tp_atr"], cfg["max_barras"], cfg["ctx_specs"],
+                )
+                n_cands += len(cands)
+                df_ops = proceso_generador.ops_de_mini_builder_stop(
+                    {s: d_s}, cands, {s: fric_inst[s]}, semillas=SEMILLAS, sin_overnight=cfg["sin_overnight"], bloque="DESC",
+                )
+                if not df_ops.empty:
+                    ops_partes.append(df_ops)
+            ops_all = pd.concat(ops_partes, ignore_index=True)
+            ops_all.to_csv(tmp_csv, index=False)
         val = proceso_generador.validar(tmp_csv, k=10, corr=0.5, edge=0.07)
         tmp_csv.unlink(missing_ok=True)
+        if n_cands < 0:
+            n_cands = int(val.get("universo", {}).get("estrategias", 0))
 
-        sh_real = float(val["oos_global"]["sh"])
-        pl_shs = [float(x) for x in val.get("placebo", {}).get("sharpes_nulos", [])]
-        if not pl_shs and "placebo" in val and "p95" in val["placebo"]:
-            p_val = 1.0 - float(val["placebo"].get("percentil", 0.5))
-        else:
-            p_val = (1.0 + sum(1 for x in pl_shs if x >= sh_real)) / float(1 + len(pl_shs)) if pl_shs else 1.0
+        sh_real = float(val["exceso"]["sh"])
+        pl_dict = (val.get("placebo") or {}).get("sh_por_semilla") or {}
+        pl_shs = [float(x) for x in pl_dict.values()]
+        p_val = (1.0 + sum(1 for x in pl_shs if x >= sh_real)) / float(1 + len(pl_shs)) if pl_shs else 1.0
         pvals.append(p_val)
         res_vars[nom] = {"n_candidatas_inst": n_cands, "p_valor": round(p_val, 4), "validador": val}
-        print(nom, "Sharpe:", sh_real, "t:", val["oos_global"]["t"], "compuerta:", val["compuerta"], "ops/mes sel:", val["universo"]["ops_mes_seleccion_ultima"], "p:", round(p_val, 4))
+        print(
+            nom,
+            "Sharpe:", sh_real,
+            "t:", val["exceso"]["t"],
+            "compuerta:", val["compuerta_lanzamiento"],
+            "ops/mes sel:", val["universo"]["ops_mes_seleccion_ultima"],
+            "p:", round(p_val, 4),
+            flush=True,
+        )
 
     qs = _bh_q(pvals)
     for nom, q in zip(nombres, qs):
