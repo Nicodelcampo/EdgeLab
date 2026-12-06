@@ -1,0 +1,723 @@
+{
+  "n_coins": 221,
+  "n_bars_4h": 13146,
+  "veredicto": "CONFIRMA",
+  "p_placebo_wf": 0.0952,
+  "placebo_wf_sh_dr": [
+    -0.16,
+    -0.68,
+    -0.43,
+    -0.05,
+    -0.27,
+    0.0,
+    0.0,
+    -1.1,
+    0.0,
+    -0.94,
+    -0.13,
+    -0.03,
+    -0.05,
+    0.0,
+    -0.06,
+    0.19,
+    0.8,
+    -0.68,
+    0.13,
+    0.0
+  ],
+  "ens_pesos_desc": {
+    "H4_CM4_42b_S12": 0.4789,
+    "H4_XSMOM_CNT_42b_S12": 0.5211
+  },
+  "repeg_15m": {
+    "_meta": {
+      "n_simbolos": 15,
+      "n_dias_simbolo": 7965
+    },
+    "repeg_60m_cap_10bps": {
+      "n_ordenes": 15930,
+      "maker_fill_rate": 0.8818,
+      "pct_cut_early": 0.1181,
+      "drift_maker_bps": -4.92,
+      "adverse_bps_1h": 0.04,
+      "chase_fallback_bps": 44.77,
+      "rt_binance_bnb_bps": 14.47,
+      "rt_hyperliquid_bps": 14.71,
+      "rt_lighter_bps": 11.06
+    },
+    "repeg_60m_cap_15bps": {
+      "n_ordenes": 15930,
+      "maker_fill_rate": 0.8923,
+      "pct_cut_early": 0.1075,
+      "drift_maker_bps": -4.78,
+      "adverse_bps_1h": 0.11,
+      "chase_fallback_bps": 48.45,
+      "rt_binance_bnb_bps": 14.25,
+      "rt_hyperliquid_bps": 14.46,
+      "rt_lighter_bps": 10.87
+    },
+    "repeg_60m_cap_25bps": {
+      "n_ordenes": 15930,
+      "maker_fill_rate": 0.9169,
+      "pct_cut_early": 0.0827,
+      "drift_maker_bps": -4.24,
+      "adverse_bps_1h": 0.42,
+      "chase_fallback_bps": 58.45,
+      "rt_binance_bnb_bps": 13.34,
+      "rt_hyperliquid_bps": 13.51,
+      "rt_lighter_bps": 10.05
+    }
+  },
+  "pruebas": {
+    "H4_WF_FAMILIA_NET": {
+      "q_BH_taker": 0.0825,
+      "top5_days_share_DESC": 0.648,
+      "corr_mensual_1D_V2_ENS": 0.655,
+      "combo_50_1D_50_4H": {
+        "DESC": {
+          "usd_mes": 408.7,
+          "t_mes": 2.14,
+          "p_una_cola": 0.0161,
+          "sharpe": 1.43,
+          "pct_meses_pos": 0.74,
+          "caida_max": -2161.0,
+          "meses": 27
+        },
+        "REP": {
+          "usd_mes": 209.2,
+          "t_mes": 1.03,
+          "p_una_cola": 0.1521,
+          "sharpe": 1.13,
+          "pct_meses_pos": 0.5,
+          "caida_max": -1670.0,
+          "meses": 10
+        },
+        "DESC_REP": {
+          "usd_mes": 354.8,
+          "t_mes": 2.38,
+          "p_una_cola": 0.0086,
+          "sharpe": 1.36,
+          "pct_meses_pos": 0.68,
+          "caida_max": -2343.0,
+          "meses": 37
+        }
+      },
+      "por_perfil": {
+        "binance_taker": {
+          "DESC": {
+            "usd_mes": 295.4,
+            "t_mes": 1.46,
+            "p_una_cola": 0.0718,
+            "sharpe": 0.97,
+            "pct_meses_pos": 0.56,
+            "caida_max": -3067.0,
+            "meses": 27
+          },
+          "REP": {
+            "usd_mes": 31.1,
+            "t_mes": 0.13,
+            "p_una_cola": 0.4499,
+            "sharpe": 0.14,
+            "pct_meses_pos": 0.4,
+            "caida_max": -3399.0,
+            "meses": 10
+          },
+          "DESC_REP": {
+            "usd_mes": 224.0,
+            "t_mes": 1.39,
+            "p_una_cola": 0.0825,
+            "sharpe": 0.79,
+            "pct_meses_pos": 0.51,
+            "caida_max": -4457.0,
+            "meses": 37
+          },
+          "turnover_x_mes": 3.75,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.0,
+          "avg_cost_bps_rt": 13.42,
+          "max_squeeze_usd": -842.4,
+          "mdd_intradia_usd": -4865.1
+        },
+        "binance_bnb_postonly": {
+          "DESC": {
+            "usd_mes": 333.5,
+            "t_mes": 1.66,
+            "p_una_cola": 0.0488,
+            "sharpe": 1.1,
+            "pct_meses_pos": 0.59,
+            "caida_max": -2880.0,
+            "meses": 27
+          },
+          "REP": {
+            "usd_mes": 55.3,
+            "t_mes": 0.22,
+            "p_una_cola": 0.4115,
+            "sharpe": 0.24,
+            "pct_meses_pos": 0.4,
+            "caida_max": -3381.0,
+            "meses": 10
+          },
+          "DESC_REP": {
+            "usd_mes": 258.3,
+            "t_mes": 1.6,
+            "p_una_cola": 0.0543,
+            "sharpe": 0.91,
+            "pct_meses_pos": 0.54,
+            "caida_max": -4433.0,
+            "meses": 37
+          },
+          "turnover_x_mes": 3.75,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.9673,
+          "avg_cost_bps_rt": 8.71,
+          "max_squeeze_usd": -842.4,
+          "mdd_intradia_usd": -4841.6
+        },
+        "lighter_postonly": {
+          "DESC": {
+            "usd_mes": 344.5,
+            "t_mes": 1.71,
+            "p_una_cola": 0.0434,
+            "sharpe": 1.14,
+            "pct_meses_pos": 0.63,
+            "caida_max": -2824.0,
+            "meses": 27
+          },
+          "REP": {
+            "usd_mes": 63.6,
+            "t_mes": 0.26,
+            "p_una_cola": 0.3986,
+            "sharpe": 0.28,
+            "pct_meses_pos": 0.4,
+            "caida_max": -3376.0,
+            "meses": 10
+          },
+          "DESC_REP": {
+            "usd_mes": 268.6,
+            "t_mes": 1.67,
+            "p_una_cola": 0.0475,
+            "sharpe": 0.95,
+            "pct_meses_pos": 0.57,
+            "caida_max": -4425.0,
+            "meses": 37
+          },
+          "turnover_x_mes": 3.75,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.9673,
+          "avg_cost_bps_rt": 7.29,
+          "max_squeeze_usd": -842.4,
+          "mdd_intradia_usd": -4834.1
+        },
+        "stress_40bps": {
+          "DESC": {
+            "usd_mes": 136.0,
+            "t_mes": 0.67,
+            "p_una_cola": 0.2514,
+            "sharpe": 0.45,
+            "pct_meses_pos": 0.56,
+            "caida_max": -3881.0,
+            "meses": 27
+          },
+          "REP": {
+            "usd_mes": -130.6,
+            "t_mes": -0.53,
+            "p_una_cola": 0.7005,
+            "sharpe": -0.58,
+            "pct_meses_pos": 0.4,
+            "caida_max": -3542.0,
+            "meses": 10
+          },
+          "DESC_REP": {
+            "usd_mes": 64.0,
+            "t_mes": 0.39,
+            "p_una_cola": 0.3466,
+            "sharpe": 0.22,
+            "pct_meses_pos": 0.51,
+            "caida_max": -4602.0,
+            "meses": 37
+          },
+          "turnover_x_mes": 3.75,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.0,
+          "avg_cost_bps_rt": 35.74,
+          "max_squeeze_usd": -842.4,
+          "mdd_intradia_usd": -5007.9
+        }
+      }
+    },
+    "H4_ENS_FAMILIA_NET": {
+      "q_BH_taker": 0.0074,
+      "top5_days_share_DESC": 0.332,
+      "corr_mensual_1D_V2_ENS": 0.401,
+      "combo_50_1D_50_4H": {
+        "DESC": {
+          "usd_mes": 478.0,
+          "t_mes": 3.09,
+          "p_una_cola": 0.001,
+          "sharpe": 1.72,
+          "pct_meses_pos": 0.74,
+          "caida_max": -2113.0,
+          "meses": 39
+        },
+        "REP": {
+          "usd_mes": 286.6,
+          "t_mes": 1.52,
+          "p_una_cola": 0.0648,
+          "sharpe": 1.52,
+          "pct_meses_pos": 0.58,
+          "caida_max": -1670.0,
+          "meses": 12
+        },
+        "DESC_REP": {
+          "usd_mes": 433.0,
+          "t_mes": 3.44,
+          "p_una_cola": 0.0003,
+          "sharpe": 1.67,
+          "pct_meses_pos": 0.71,
+          "caida_max": -2289.0,
+          "meses": 51
+        }
+      },
+      "por_perfil": {
+        "binance_taker": {
+          "DESC": {
+            "usd_mes": 501.3,
+            "t_mes": 2.56,
+            "p_una_cola": 0.0053,
+            "sharpe": 1.42,
+            "pct_meses_pos": 0.67,
+            "caida_max": -2766.0,
+            "meses": 39
+          },
+          "REP": {
+            "usd_mes": 207.9,
+            "t_mes": 0.82,
+            "p_una_cola": 0.2064,
+            "sharpe": 0.82,
+            "pct_meses_pos": 0.5,
+            "caida_max": -3399.0,
+            "meses": 12
+          },
+          "DESC_REP": {
+            "usd_mes": 432.3,
+            "t_mes": 2.68,
+            "p_una_cola": 0.0037,
+            "sharpe": 1.3,
+            "pct_meses_pos": 0.63,
+            "caida_max": -4457.0,
+            "meses": 51
+          },
+          "turnover_x_mes": 6.74,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.0,
+          "avg_cost_bps_rt": 13.49,
+          "max_squeeze_usd": -3821.3,
+          "mdd_intradia_usd": -4880.1
+        },
+        "binance_bnb_postonly": {
+          "DESC": {
+            "usd_mes": 535.0,
+            "t_mes": 2.74,
+            "p_una_cola": 0.0031,
+            "sharpe": 1.52,
+            "pct_meses_pos": 0.69,
+            "caida_max": -2643.0,
+            "meses": 39
+          },
+          "REP": {
+            "usd_mes": 229.3,
+            "t_mes": 0.9,
+            "p_una_cola": 0.1838,
+            "sharpe": 0.9,
+            "pct_meses_pos": 0.5,
+            "caida_max": -3381.0,
+            "meses": 12
+          },
+          "DESC_REP": {
+            "usd_mes": 463.1,
+            "t_mes": 2.88,
+            "p_una_cola": 0.002,
+            "sharpe": 1.4,
+            "pct_meses_pos": 0.65,
+            "caida_max": -4433.0,
+            "meses": 51
+          },
+          "turnover_x_mes": 6.74,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.969,
+          "avg_cost_bps_rt": 8.79,
+          "max_squeeze_usd": -3821.3,
+          "mdd_intradia_usd": -4880.1
+        },
+        "lighter_postonly": {
+          "DESC": {
+            "usd_mes": 544.8,
+            "t_mes": 2.79,
+            "p_una_cola": 0.0026,
+            "sharpe": 1.55,
+            "pct_meses_pos": 0.69,
+            "caida_max": -2604.0,
+            "meses": 39
+          },
+          "REP": {
+            "usd_mes": 236.8,
+            "t_mes": 0.93,
+            "p_una_cola": 0.1762,
+            "sharpe": 0.93,
+            "pct_meses_pos": 0.5,
+            "caida_max": -3376.0,
+            "meses": 12
+          },
+          "DESC_REP": {
+            "usd_mes": 472.3,
+            "t_mes": 2.94,
+            "p_una_cola": 0.0017,
+            "sharpe": 1.42,
+            "pct_meses_pos": 0.65,
+            "caida_max": -4425.0,
+            "meses": 51
+          },
+          "turnover_x_mes": 6.74,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.969,
+          "avg_cost_bps_rt": 7.39,
+          "max_squeeze_usd": -3821.3,
+          "mdd_intradia_usd": -4880.1
+        },
+        "stress_40bps": {
+          "DESC": {
+            "usd_mes": 354.8,
+            "t_mes": 1.8,
+            "p_una_cola": 0.0358,
+            "sharpe": 1.0,
+            "pct_meses_pos": 0.64,
+            "caida_max": -3361.0,
+            "meses": 39
+          },
+          "REP": {
+            "usd_mes": 59.9,
+            "t_mes": 0.23,
+            "p_una_cola": 0.4076,
+            "sharpe": 0.23,
+            "pct_meses_pos": 0.5,
+            "caida_max": -3490.0,
+            "meses": 12
+          },
+          "DESC_REP": {
+            "usd_mes": 285.4,
+            "t_mes": 1.76,
+            "p_una_cola": 0.039,
+            "sharpe": 0.85,
+            "pct_meses_pos": 0.61,
+            "caida_max": -4602.0,
+            "meses": 51
+          },
+          "turnover_x_mes": 6.74,
+          "delist_hits": 0,
+          "maker_fill_rate": 0.0,
+          "avg_cost_bps_rt": 35.86,
+          "max_squeeze_usd": -3821.3,
+          "mdd_intradia_usd": -5007.9
+        }
+      }
+    }
+  },
+  "candidatos": {
+    "H4_CM4_24b_S6": {
+      "DESC": {
+        "usd_mes": 422.5,
+        "t_mes": 2.07,
+        "p_una_cola": 0.0191,
+        "sharpe": 1.15,
+        "pct_meses_pos": 0.56,
+        "caida_max": -5202.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 251.8,
+        "t_mes": 1.2,
+        "p_una_cola": 0.1151,
+        "sharpe": 1.2,
+        "pct_meses_pos": 0.58,
+        "caida_max": -2938.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 382.4,
+        "t_mes": 2.35,
+        "p_una_cola": 0.0095,
+        "sharpe": 1.14,
+        "pct_meses_pos": 0.57,
+        "caida_max": -5727.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 12.57,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.53,
+      "max_squeeze_usd": -3869.8,
+      "mdd_intradia_usd": -6145.9,
+      "top5_days_share_DESC": 0.444,
+      "corr_mensual_1D_V2_ENS": 0.18
+    },
+    "H4_CM4_42b_S12": {
+      "DESC": {
+        "usd_mes": 534.9,
+        "t_mes": 2.48,
+        "p_una_cola": 0.0066,
+        "sharpe": 1.38,
+        "pct_meses_pos": 0.72,
+        "caida_max": -2690.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 223.3,
+        "t_mes": 0.87,
+        "p_una_cola": 0.1918,
+        "sharpe": 0.87,
+        "pct_meses_pos": 0.58,
+        "caida_max": -3551.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 461.6,
+        "t_mes": 2.63,
+        "p_una_cola": 0.0043,
+        "sharpe": 1.28,
+        "pct_meses_pos": 0.69,
+        "caida_max": -4550.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 6.81,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.49,
+      "max_squeeze_usd": -3822.3,
+      "mdd_intradia_usd": -4898.3,
+      "top5_days_share_DESC": 0.367,
+      "corr_mensual_1D_V2_ENS": 0.343
+    },
+    "H4_EFF_SIGNEDVOL_24b_S6": {
+      "DESC": {
+        "usd_mes": 240.8,
+        "t_mes": 1.52,
+        "p_una_cola": 0.0643,
+        "sharpe": 0.84,
+        "pct_meses_pos": 0.46,
+        "caida_max": -5410.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 302.3,
+        "t_mes": 1.2,
+        "p_una_cola": 0.1154,
+        "sharpe": 1.2,
+        "pct_meses_pos": 0.5,
+        "caida_max": -2813.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 255.2,
+        "t_mes": 1.91,
+        "p_una_cola": 0.0282,
+        "sharpe": 0.93,
+        "pct_meses_pos": 0.47,
+        "caida_max": -6295.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 11.09,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.54,
+      "max_squeeze_usd": -2605.7,
+      "mdd_intradia_usd": -5451.7,
+      "top5_days_share_DESC": 0.614,
+      "corr_mensual_1D_V2_ENS": 0.236
+    },
+    "H4_EFF_OFIACCEL_24b_S12": {
+      "DESC": {
+        "usd_mes": 242.0,
+        "t_mes": 1.53,
+        "p_una_cola": 0.0633,
+        "sharpe": 0.85,
+        "pct_meses_pos": 0.59,
+        "caida_max": -4632.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": -59.3,
+        "t_mes": -0.4,
+        "p_una_cola": 0.6547,
+        "sharpe": -0.4,
+        "pct_meses_pos": 0.33,
+        "caida_max": -3787.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 171.1,
+        "t_mes": 1.35,
+        "p_una_cola": 0.0885,
+        "sharpe": 0.65,
+        "pct_meses_pos": 0.53,
+        "caida_max": -5625.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 10.26,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.5,
+      "max_squeeze_usd": -2926.5,
+      "mdd_intradia_usd": -6491.3,
+      "top5_days_share_DESC": 0.764,
+      "corr_mensual_1D_V2_ENS": 0.2
+    },
+    "H4_XSMOM_CNT_24b_S6": {
+      "DESC": {
+        "usd_mes": 325.2,
+        "t_mes": 1.87,
+        "p_una_cola": 0.0304,
+        "sharpe": 1.04,
+        "pct_meses_pos": 0.59,
+        "caida_max": -6476.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 250.9,
+        "t_mes": 1.08,
+        "p_una_cola": 0.14,
+        "sharpe": 1.08,
+        "pct_meses_pos": 0.58,
+        "caida_max": -3098.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 307.7,
+        "t_mes": 2.16,
+        "p_una_cola": 0.0154,
+        "sharpe": 1.05,
+        "pct_meses_pos": 0.59,
+        "caida_max": -7139.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 12.48,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.53,
+      "max_squeeze_usd": -3851.5,
+      "mdd_intradia_usd": -7646.4,
+      "top5_days_share_DESC": 0.441,
+      "corr_mensual_1D_V2_ENS": 0.391
+    },
+    "H4_XSMOM_CNT_42b_S12": {
+      "DESC": {
+        "usd_mes": 469.7,
+        "t_mes": 2.58,
+        "p_una_cola": 0.005,
+        "sharpe": 1.43,
+        "pct_meses_pos": 0.67,
+        "caida_max": -2837.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 193.0,
+        "t_mes": 0.76,
+        "p_una_cola": 0.2247,
+        "sharpe": 0.76,
+        "pct_meses_pos": 0.58,
+        "caida_max": -3260.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 404.6,
+        "t_mes": 2.67,
+        "p_una_cola": 0.0038,
+        "sharpe": 1.3,
+        "pct_meses_pos": 0.65,
+        "caida_max": -4373.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 6.73,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.49,
+      "max_squeeze_usd": -3820.4,
+      "mdd_intradia_usd": -4966.6,
+      "top5_days_share_DESC": 0.303,
+      "corr_mensual_1D_V2_ENS": 0.454
+    },
+    "H4_OFI_Z_42b_S12": {
+      "DESC": {
+        "usd_mes": 86.4,
+        "t_mes": 0.37,
+        "p_una_cola": 0.357,
+        "sharpe": 0.2,
+        "pct_meses_pos": 0.59,
+        "caida_max": -6106.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 460.3,
+        "t_mes": 2.05,
+        "p_una_cola": 0.0202,
+        "sharpe": 2.05,
+        "pct_meses_pos": 0.75,
+        "caida_max": -1673.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 174.4,
+        "t_mes": 0.93,
+        "p_una_cola": 0.1771,
+        "sharpe": 0.45,
+        "pct_meses_pos": 0.63,
+        "caida_max": -6388.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 4.2,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.56,
+      "max_squeeze_usd": -1239.9,
+      "mdd_intradia_usd": -6523.9,
+      "top5_days_share_DESC": 1.946,
+      "corr_mensual_1D_V2_ENS": 0.34
+    },
+    "H4_XSMOM_OFI_42b_S12": {
+      "DESC": {
+        "usd_mes": 269.9,
+        "t_mes": 1.3,
+        "p_una_cola": 0.0966,
+        "sharpe": 0.72,
+        "pct_meses_pos": 0.59,
+        "caida_max": -3757.0,
+        "meses": 39
+      },
+      "REP": {
+        "usd_mes": 382.8,
+        "t_mes": 1.46,
+        "p_una_cola": 0.0726,
+        "sharpe": 1.46,
+        "pct_meses_pos": 0.58,
+        "caida_max": -2380.0,
+        "meses": 12
+      },
+      "DESC_REP": {
+        "usd_mes": 296.4,
+        "t_mes": 1.75,
+        "p_una_cola": 0.0399,
+        "sharpe": 0.85,
+        "pct_meses_pos": 0.59,
+        "caida_max": -3703.0,
+        "meses": 51
+      },
+      "turnover_x_mes": 5.62,
+      "delist_hits": 0,
+      "maker_fill_rate": 0.0,
+      "avg_cost_bps_rt": 13.51,
+      "max_squeeze_usd": -1018.3,
+      "mdd_intradia_usd": -4312.3,
+      "top5_days_share_DESC": 0.599,
+      "corr_mensual_1D_V2_ENS": 0.528
+    }
+  }
+}
