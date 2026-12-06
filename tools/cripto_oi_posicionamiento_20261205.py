@@ -20,8 +20,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
-from requests.adapters import HTTPAdapter
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -121,7 +119,7 @@ def fechas_lunes_metricas(u_top: pd.DataFrame, bars: dict[str, pd.DataFrame]) ->
     return sym_dates
 
 
-def _dl_one_metric(session: requests.Session, sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
+def _dl_one_metric(session: "requests.Session", sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
     url = f"{VIS}/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{d_str}.zip"
     for _ in range(2):
         try:
@@ -161,6 +159,8 @@ def fetch_all_metrics_weekly(sym_dates: dict[str, list[str]]) -> dict[str, pd.Da
 
     if todo:
         print(f"  Descargando {len(todo)} snapshots semanales daily/metrics ({len(sym_dates)} monedas, 48 hilos)...", flush=True)
+        import requests                                  # sólo para descargar (no es dependencia del CI)
+        from requests.adapters import HTTPAdapter
         sess = requests.Session()
         sess.headers.update({"User-Agent": "edgelab-research"})
         sess.mount("https://", HTTPAdapter(pool_connections=64, pool_maxsize=64))
