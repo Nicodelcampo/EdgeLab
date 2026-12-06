@@ -1,8 +1,9 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-04
+**Fecha:** 2026-12-06
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-04
+**Corte:** 2026-12-06
+**Último cambio de estado (2026-12-06):** NQ_LARGOS_APERTURA (HOLDOUT A5 NO_CONCLUYENTE; SOM_L es exposición, FRANKLIN_L conserva exceso +0,11), EOD_MOM_M1 (REFUTADA neto por fricción) y exports EURUSD 21/21 de MOTOR_BUILDER (lectura REP pendiente de USDJPY/XAUUSD y de la decisión sobre los nulos `b1..b5`).
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es

@@ -52,7 +52,8 @@ def reaperturas(D: pd.DataFrame, pausa_min: int = 30) -> pd.DataFrame:
     return pd.DataFrame({"i": i, "salto": salto, "horas": horas, "tipo": tipo}, index=t[i])
 
 
-def detectar_rolls(D: pd.DataFrame, simbolo: str, k: float = K_MEDIANA) -> pd.DataFrame:
+def detectar_rolls(D: pd.DataFrame, simbolo: str, k: float | None = None) -> pd.DataFrame:
+    k = K_MEDIANA if k is None else k
     meses, (d0, d1) = CALENDARIO[simbolo]
     r = reaperturas(D)
     med_larga = float(np.median(np.abs(r.loc[r["tipo"] == "larga", "salto"]))) or 1e-12
