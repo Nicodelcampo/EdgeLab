@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-374 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+375 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -74,6 +74,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_CM4_PRE_2017_2020` | 2026-11-28 | CRIPTO_MICROESTRUCTURA_PIT | 1 | — | — | F-CRIPTO-CM4-PRE-2017-2020 (EN_SEGUIMIENTO) | `cripto_cm4_pre_2017_2020_20261128` |
 | `CRIPTO_COMBO_HOLDOUT_A5` |  | CRIPTO_BUILDER_V2_PRE2021, CRIPTO_BUILDER_4H_PRE2021 | 1 | — | — | F-CRIPTO-COMBO-HOLDOUT-A5 (PISTA_VIVA) | `cripto_combo_holdout_a5_20261205` |
 | `CRIPTO_FUNDING_CARRY_PIT` | 2026-11-28 | CRIPTO_BINANCE | 4 | — | — | F-CRIPTO-FUNDING-CARRY-PIT (NO_REPETIR) | `cripto_funding_carry_20261127` |
+| `CRIPTO_HIBRIDO_V31D_V24H` |  | CRIPTO_BUILDER_V3, CRIPTO_BUILDER_FLUJO_4H, CRIPTO_BUILDER_FLUJO_V2 | 1 | — | — | — | — |
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |
 | `CRIPTO_OFI_PRE_2017_2020` | 2026-11-28 | CRIPTO_ORDERFLOW_PIT | 2 | — | — | F-CRIPTO-OFI-PRE-2017-2020 (EN_SEGUIMIENTO); F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN (PISTA_VIVA) | `cripto_ofi_pre_2017_2020_20261128` |
 | `CRIPTO_OI_POSICIONAMIENTO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 5 | — | — | F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR) | `cripto_oi_posicionamiento_20261205` |

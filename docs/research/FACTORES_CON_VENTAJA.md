@@ -710,10 +710,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (45)
+## EN_SEGUIMIENTO (46)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Híbrido cripto 50/50: v3 diario + v2 a 4H limpio, con bruto 1,00x y neutralidad estricta** (`F-CRIPTO-HIBRIDO-V31D-V24H`, 2026-12-06, sesion)
+  - Efecto: CONFIRMA del autor: DR Sharpe 1,71 (t 3,53) contra 1,64 del combo v2 en taker; 1,74 en lighter, 1,20 con 40 pb y 1,52 sin funding. La diferencia con v2 es chica (+0,07) y la pata v3 1D se eligió después de ver AlgoCloud en DR. Fill maker medido 92 %
+  - Dónde: docs/research/cripto_hibrido_v31d_v24h_20261206/RESULTADO.md
+  - Siguiente: El HOLDOUT A5 de cripto ya se leyó con v2: el híbrido se confirma sólo en forward contra v2, no con otra apertura
+  - Evidencia: `docs/research/cripto_hibrido_v31d_v24h_20261206/RESULTADO.md`
 - **Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases con roll ajustado, sin ETF** (`F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA`, 2026-12-05, humano)
   - Efecto: Sharpe 0,15 (t 0,51) en DESC+REP 2010–2025, contra 0,66 con ETF; las reglas H1 genéricas pierden por costo en todas las clases y las D1 rondan cero salvo la reversión de corto plazo en índices
   - Dónde: familia METASIMU_FUTUROS
