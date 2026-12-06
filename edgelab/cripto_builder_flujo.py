@@ -104,15 +104,22 @@ def cargar_paneles_flujo() -> dict:
     bars = {s: df for s, df in fetch_all_pit_fast(u).items() if s in ascii_syms}
     ofi_map = fetch_all_ofi_fast(u, set(bars.keys()))
 
+    def _norm_idx(df: pd.DataFrame) -> pd.DataFrame:
+        d = df.copy()
+        idx = pd.to_datetime(d.index, utc=True).tz_localize(None)
+        if hasattr(idx, "as_unit"):
+            idx = idx.as_unit("ns")
+        d.index = idx
+        return d
+
+    bars = {s: _norm_idx(df) for s, df in bars.items()}
+    ofi_map = {s: _norm_idx(df) for s, df in ofi_map.items()}
+
     C = pd.DataFrame({s: df["close"] for s, df in bars.items()}).sort_index()
     F = pd.DataFrame({s: df["funding"] for s, df in bars.items()}).reindex(C.index).fillna(0.0)
     QV = pd.DataFrame({s: df["qvol"] for s, df in ofi_map.items()}).reindex(C.index)
     CNT = pd.DataFrame({s: df["count"] for s, df in ofi_map.items()}).reindex(C.index)
     TQV = pd.DataFrame({s: df["taker_qvol"] for s, df in ofi_map.items()}).reindex(C.index)
-
-    for df in (C, F, QV, CNT, TQV):
-        if df.index.tz is not None:
-            df.index = df.index.tz_convert("UTC").tz_localize(None)
 
     _assert_sin_terminal(C.index)
     C = C[C.index < CORTE]
@@ -328,7 +335,8 @@ def _seleccionar_en_entrenamiento(
 
     scored.sort(reverse=True, key=lambda x: x[0])
     chosen: list[str] = []
-    corr_mat = m_tr.corr().fillna(0.0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        corr_mat = m_tr.corr().fillna(0.0)
     for _, c, _ in scored:
         if any(abs(float(corr_mat.loc[c, sel])) >= corr_max for sel in chosen):
             continue
