@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-367 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+368 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -66,6 +66,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_BINANCE` | 2026-11-27 | — | 33 | — | — | F-CRIPTO-TENDENCIA-DECORRELACIONADA (PISTA_VIVA); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES (PALANCA_DE_DISENO); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B (PALANCA_DE_DISENO); F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR (NO_REPETIR); F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA (NO_REPETIR); F-REGLA-CARTERA-DECORRELACIONADA (PISTA_VIVA); F-REGLA-CARTERA-DECORRELACIONADA-B (PISTA_VIVA) | `auditoria_cartera_20261126` |
 | `CRIPTO_BUILDER_FLUJO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 2 | — | — | F-CRIPTO-BUILDER-FLUJO (EN_SEGUIMIENTO) | `cripto_builder_flujo_20261205` |
 | `CRIPTO_BUILDER_FLUJO_V2` |  | CRIPTO_BUILDER_FLUJO, CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 2 | — | — | F-CRIPTO-BUILDER-V2-FAMILIAS (PISTA_VIVA) | `cripto_builder_v2_20261205` |
+| `CRIPTO_BUILDER_V2_PRE2021` |  | CRIPTO_BUILDER_FLUJO_V2, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_ORDERFLOW_PIT | 1 | — | — | F-CRIPTO-BUILDER-V2-PRE2021-SPOT (PISTA_VIVA) | `cripto_builder_v2_pre2021_20261205` |
 | `CRIPTO_CM4_PRE_2017_2020` | 2026-11-28 | CRIPTO_MICROESTRUCTURA_PIT | 1 | — | — | F-CRIPTO-CM4-PRE-2017-2020 (EN_SEGUIMIENTO) | `cripto_cm4_pre_2017_2020_20261128` |
 | `CRIPTO_FUNDING_CARRY_PIT` | 2026-11-28 | CRIPTO_BINANCE | 4 | — | — | F-CRIPTO-FUNDING-CARRY-PIT (NO_REPETIR) | `cripto_funding_carry_20261127` |
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |

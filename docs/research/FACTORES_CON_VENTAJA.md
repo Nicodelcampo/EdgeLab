@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (65)
+## PISTA_VIVA (66)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: docs/research/cripto_builder_v2_20261205/RESULTADO.md
   - Siguiente: Confirmar sólo con REP (t 1,8, ya leída) más HOLDOUT A5 sellado de 18 m con plan de potencia; contarlo como la misma fuente que CM4/XSMOM en la cartera, no como diversificación nueva
   - Evidencia: `docs/research/cripto_builder_v2_20261205/RESULTADO.md`, `docs/research/cripto_builder_v2_20261205/RESULTADO.json`, `docs/research/cripto_builder_v2_20261205/PREREGISTRO.md`
+- **Ensamble congelado del builder cripto v2 (CM4 eficiencia × conteo + XSMOM, pesos de DESC 2021–2026) aplicado sin re-optimizar a Binance Spot 2018-05 → 2020-12 (89 pares, 32 meses no usados), 20 pb** (`F-CRIPTO-BUILDER-V2-PRE2021-SPOT`, 2026-12-05, sesion)
+  - Efecto: CONFIRMA en muestra externa previa: V2_ENS L/S Sharpe 1,37 (t 2,24, p 0,013), 40 pb 1,16; CM4 sola 1,49 (t 2,44), XSMOM 1,19 (t 1,94); post-margen 17 m 1,44 (t 1,71). Calibración 15 m: con ejecución pasiva a 60 m el costo real sube a ≈ 26–27 pb y el Sharpe 2021–2026 baja de 1,51 a 1,39
+  - Dónde: docs/research/cripto_builder_v2_pre2021_20261205/RESULTADO.md
+  - Siguiente: Evidencia fuera de muestra real para CM4 + XSMOM (la misma fuente, no una nueva). Falta el HOLDOUT A5 sellado y forward; operar con taker o post-only calibrado, no con el costo teórico de maker
+  - Evidencia: `docs/research/cripto_builder_v2_pre2021_20261205/RESULTADO.md`, `docs/research/cripto_builder_v2_pre2021_20261205/PREREGISTRO.md`
 - **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
   - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
