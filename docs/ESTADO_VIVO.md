@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `856` campanas / `538,665,712` pruebas registradas
+- Contador global: `858` campanas / `538,665,714` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,13 +21,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 67 | Palancas (`PALANCA_DE_DISENO`): 57
+- Pistas vivas (`PISTA_VIVA`): 69 | Palancas (`PALANCA_DE_DISENO`): 57
   - `F-NQ-LARGOS-APERTURA-A5` (2026-12-05): SOM_L + FRANKLIN_L en NQ (CIERRE_RTH_s1, sin filtro), lectura única del HOLDOUT A5 2020-01.…
   - `F-MOTOR-MINI-BUILDER-INDICES-REP` (2026-12-05): El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lectura única d…
+  - `F-CRIPTO-COMBO-HOLDOUT-A5` (2026-12-05): Combo cripto 50 % 1D + 50 % 4H (CM4/XSMOM) con lectura única del HOLDOUT A5 (potencia K27 0…
   - `F-CRIPTO-BUILDER-V2-PRE2021-SPOT` (2026-12-05): Ensamble congelado del builder cripto v2 (CM4 eficiencia × conteo + XSMOM, pesos de DESC 20…
   - `F-CRIPTO-BUILDER-V2-FAMILIAS` (2026-12-05): Builder cripto v2 por familias (OFI taker, CM4 eficiencia × conteo, XSMOM) con signal netti…
-  - `F-CRIPTO-BUILDER-4H` (2026-12-05): Builder cripto en barras 4H PIT (CM4 y XSMOM a 4 horas, walk-forward y ensamble con pesos d…
-  - `F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA` (2026-12-04): Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 20…
+  - `F-CRIPTO-BUILDER-4H-PRE2021` (2026-12-05): Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un control de…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
 ## 4. Bloqueado / NO_REPETIR (85 vigentes en FACTORES.jsonl)
@@ -68,7 +68,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 39 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 40 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

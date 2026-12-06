@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (67)
+## PISTA_VIVA (69)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: docs/research/cripto_builder_4h_20261205/RESULTADO.md
   - Siguiente: Misma fuente (CM4/XSMOM) en otra frecuencia: diversifica en el tiempo, no en el mecanismo. Confirmar con HOLDOUT A5 o con una muestra previa no usada (como la Spot 2018–2020), no con DR que incluye DESC
   - Evidencia: `docs/research/cripto_builder_4h_20261205/RESULTADO.md`, `docs/research/cripto_builder_4h_20261205/PREREGISTRO.md`
+- **Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un control de short-squeeze** (`F-CRIPTO-BUILDER-4H-PRE2021`, 2026-12-05, sesion)
+  - Efecto: Spot 4H 2018-05 a 2020-12 (32 meses, 20 pb): H4_ENS Sharpe 2,81 (t 4,59), 2,15 con 40 pb. El control de squeeze baja la peor racha de -3.821 a -1.857 USD en 2021–2026, con Sharpe DR 1,19 contra 1,30. Spot no es perpetuo: no tiene funding ni margen hasta 2019
+  - Dónde: docs/research/cripto_builder_4h_pre2021_20261205/RESULTADO.md
+  - Siguiente: Muestra externa a favor; falta la lectura del HOLDOUT A5 (ver F-CRIPTO-COMBO-HOLDOUT-A5)
+  - Evidencia: `docs/research/cripto_builder_4h_pre2021_20261205/RESULTADO.md`
+- **Combo cripto 50 % 1D + 50 % 4H (CM4/XSMOM) con lectura única del HOLDOUT A5 (potencia K27 0,967)** (`F-CRIPTO-COMBO-HOLDOUT-A5`, 2026-12-05, sesion)
+  - Efecto: CONFIRMA: HOLDOUT A5 18 meses, Sharpe 1,47 (t 1,80, p 0,036), retención HO/DR 91 %. Con los 32 meses Spot pre-2021, Stouffer z 4,06 (p 2,5e-5). El tramo pre-2021 es Spot y el HO es perpetuo point-in-time
+  - Dónde: docs/research/cripto_combo_holdout_a5_20261205/RESULTADO.md
+  - Siguiente: Pasar a forward y paper con costos de ejecución real (taker contra post-only); el TERMINAL desde 2026-10-01 sigue sellado y da el tamaño
+  - Evidencia: `docs/research/cripto_combo_holdout_a5_20261205/RESULTADO.md`
 - **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
   - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
@@ -635,10 +645,15 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: En cada pre-registro declarar la fricción en R esperada (fricción / stop mediano); una familia con más de ~0,08 R de fricción por operación se rediseña antes de correr. Todo filtro o variante se juzga también en bruto.
   - Evidencia: `docs/research/programa_r_20261103/REVISION_ATLAS_CONTEXTO_FRICCION_20261104.md`, `docs/research/programa_r_20261103/RESULTADO_PISO_RIESGO_20261104.md`, `docs/research/orb_nq_20261108/RESULTADO_VARIANTES.md`
 
-## PROPUESTO_META (10)
+## PROPUESTO_META (11)
 
 _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 
+- **Cartera de frentes a 10 % de volatilidad: cripto 1D+4H, Carril 2 y Macro CTA (MVC)** (`F-CARTERA-MULTIFRENTE`, 2026-12-05, sesion)
+  - Efecto: DESC+REP 51 meses: cripto 1,65, Carril 2 0,57, Macro 0,39; 3 frentes 1,62 con MDD -4,4 %. HOLDOUT A5 18 meses (sólo cripto y Carril 2): 2 frentes Sharpe 1,85 (t 2,27), correlación 0,24. El HOLDOUT A5 de Macro_MVC sigue sin abrir
+  - Dónde: docs/research/cartera_multifrente_20261205/RESULTADO.md
+  - Siguiente: Abrir el HOLDOUT A5 de Macro_MVC con plan de potencia antes de sumarlo con peso; la cartera de 2 frentes ya tiene los dos HO a favor
+  - Evidencia: `docs/research/cartera_multifrente_20261205/RESULTADO.md`
 - **Auditoría forense de bots descargados (HFTCode) con la cadena EdgeLab** (`F-ANTIGRAVITY-AUDITORIA-BOTS-HFTCODE`, 2026-11-25, sesion)
   - Efecto: Documento de Antigravity; resultado sin asentar en el registro hasta 2026-11-25.
   - Dónde: trabajo de Antigravity (2026-11-22…25)
