@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (66)
+## PISTA_VIVA (67)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: docs/research/cripto_builder_v2_pre2021_20261205/RESULTADO.md
   - Siguiente: Evidencia fuera de muestra real para CM4 + XSMOM (la misma fuente, no una nueva). Falta el HOLDOUT A5 sellado y forward; operar con taker o post-only calibrado, no con el costo teórico de maker
   - Evidencia: `docs/research/cripto_builder_v2_pre2021_20261205/RESULTADO.md`, `docs/research/cripto_builder_v2_pre2021_20261205/PREREGISTRO.md`
+- **Builder cripto en barras 4H PIT (CM4 y XSMOM a 4 horas, walk-forward y ensamble con pesos de DESC), perpetuos Binance, más re-peg dinámico de órdenes pasivas a 15 m** (`F-CRIPTO-BUILDER-4H`, 2026-12-05, sesion)
+  - Efecto: Veredicto del autor CONFIRMA: H4_ENS DR Sharpe 1,30 (t 2,68, q 0,007), pero REP sola 0,82 (t 0,82) y los pesos se fijaron en DESC; H4_WF DR 0,79 con REP 0,14; p placebo WF 0,095. Correlación 0,40 con el ensamble 1D: 50 % 1D + 50 % 4H da DR 1,67 (t 3,44). Con 40 pb el ensamble cae a 0,85
+  - Dónde: docs/research/cripto_builder_4h_20261205/RESULTADO.md
+  - Siguiente: Misma fuente (CM4/XSMOM) en otra frecuencia: diversifica en el tiempo, no en el mecanismo. Confirmar con HOLDOUT A5 o con una muestra previa no usada (como la Spot 2018–2020), no con DR que incluye DESC
+  - Evidencia: `docs/research/cripto_builder_4h_20261205/RESULTADO.md`, `docs/research/cripto_builder_4h_20261205/PREREGISTRO.md`
 - **Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, elegidas con 2003–2011) medidos congelados en 2012–2026 DESC** (`F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA`, 2026-12-04, sesion)
   - Efecto: 0/14 nominados (mejor p 0,15). 13/14 canastas con Sharpe neto > 0, mediana +0,16; la real supera al nulo de la misma firma en 13/13. Correlacionadas: no son 13 pruebas independientes. El Sharpe 0,8 de 2009–2011 era sobre todo selección. Adenda exploratoria (nivel motor): reales Sharpe neto mediano +0,13 contra −0,14 de los nulos de la misma firma (frecuencia parecida); canasta real +0,21 contra −0,81…+0,06 de las 5 corridas nulas (rango 1/6, p ≥ 0,17). 226 estrategias = 134 clústeres pero un solo factor
   - Dónde: EURUSD H1 Dukascopy, días DESC de A5 2012–2026-09, fricción canónica de 6E (2,08 pips)
