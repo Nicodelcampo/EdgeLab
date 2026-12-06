@@ -1,0 +1,311 @@
+{
+  "n_holdout_macro_mvc": 63,
+  "k27_macro_mvc_63m": {
+    "MVC_Canasta_InvVol": {
+      "meses_dr": 186,
+      "sharpe_dr": 0.773,
+      "media_m": 0.00267,
+      "sd_m": 0.01197,
+      "eff_100": {
+        "potencia": 0.55,
+        "n_necesarias": 125,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.55 < 0.8 con N 63 (hacen falta 125): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.343,
+        "n_necesarias": 254,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.34 < 0.8 con N 63 (hacen falta 254): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.224,
+        "n_necesarias": 498,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.22 < 0.8 con N 63 (hacen falta 498): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    },
+    "MVC1_CTA_NonEq_MultiHorizon": {
+      "meses_dr": 186,
+      "sharpe_dr": 0.426,
+      "media_m": 0.00161,
+      "sd_m": 0.01312,
+      "eff_100": {
+        "potencia": 0.252,
+        "n_necesarias": 410,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.25 < 0.8 con N 63 (hacen falta 410): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.168,
+        "n_necesarias": 836,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.17 < 0.8 con N 63 (hacen falta 836): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.124,
+        "n_necesarias": 1638,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.12 < 0.8 con N 63 (hacen falta 1638): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    },
+    "MVC4_MoreiraMuir_VolManaged": {
+      "meses_dr": 186,
+      "sharpe_dr": 0.766,
+      "media_m": 0.00423,
+      "sd_m": 0.01915,
+      "eff_100": {
+        "potencia": 0.544,
+        "n_necesarias": 127,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.54 < 0.8 con N 63 (hacen falta 127): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.339,
+        "n_necesarias": 258,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.34 < 0.8 con N 63 (hacen falta 258): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.222,
+        "n_necesarias": 506,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.22 < 0.8 con N 63 (hacen falta 506): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    }
+  },
+  "k27_metasimu_etfs_51m": {
+    "meses_holdout": 51,
+    "potencia_100": 0.545,
+    "potencia_050": 0.222,
+    "n_necesarias_050": 408
+  },
+  "carteras_51m_DR": {
+    "Cripto_v3": {
+      "meses": 51,
+      "sh": 1.494,
+      "t": 3.08,
+      "p": 0.00103,
+      "ret_anual_pct": 13.99,
+      "mdd_pct": -7.63,
+      "calmar": 1.83,
+      "pct_pos": 70.6
+    },
+    "Cripto_v2": {
+      "meses": 51,
+      "sh": 1.618,
+      "t": 3.34,
+      "p": 0.00043,
+      "ret_anual_pct": 15.25,
+      "mdd_pct": -6.99,
+      "calmar": 2.18,
+      "pct_pos": 70.6
+    },
+    "Carril2": {
+      "meses": 51,
+      "sh": 0.569,
+      "t": 1.17,
+      "p": 0.12052,
+      "ret_anual_pct": 5.19,
+      "mdd_pct": -11.08,
+      "calmar": 0.47,
+      "pct_pos": 62.7
+    },
+    "Macro_MVC": {
+      "meses": 51,
+      "sh": 0.393,
+      "t": 0.81,
+      "p": 0.20868,
+      "ret_anual_pct": 3.68,
+      "mdd_pct": -14.87,
+      "calmar": 0.25,
+      "pct_pos": 47.1
+    },
+    "Cartera_2F_V2_C2": {
+      "meses": 51,
+      "sh": 1.556,
+      "t": 3.21,
+      "p": 0.00067,
+      "ret_anual_pct": 10.22,
+      "mdd_pct": -6.37,
+      "calmar": 1.6,
+      "pct_pos": 66.7
+    },
+    "Cartera_2F_V3_C2": {
+      "meses": 51,
+      "sh": 1.438,
+      "t": 2.97,
+      "p": 0.00151,
+      "ret_anual_pct": 9.59,
+      "mdd_pct": -6.69,
+      "calmar": 1.43,
+      "pct_pos": 64.7
+    },
+    "Cartera_3F_V2_C2_MVC": {
+      "meses": 51,
+      "sh": 1.604,
+      "t": 3.31,
+      "p": 0.00047,
+      "ret_anual_pct": 8.04,
+      "mdd_pct": -4.47,
+      "calmar": 1.8,
+      "pct_pos": 64.7
+    },
+    "Cartera_3F_V3_C2_MVC": {
+      "meses": 51,
+      "sh": 1.5,
+      "t": 3.09,
+      "p": 0.00099,
+      "ret_anual_pct": 7.62,
+      "mdd_pct": -4.64,
+      "calmar": 1.64,
+      "pct_pos": 68.6
+    },
+    "Cartera_3F_40_40_20_V3": {
+      "meses": 51,
+      "sh": 1.553,
+      "t": 3.2,
+      "p": 0.00068,
+      "ret_anual_pct": 8.41,
+      "mdd_pct": -4.12,
+      "calmar": 2.04,
+      "pct_pos": 72.5
+    }
+  },
+  "k27_carteras_18m": {
+    "Cartera_2F_V3_C2": {
+      "meses_dr": 51,
+      "sharpe_dr": 1.438,
+      "media_m": 0.00799,
+      "sd_m": 0.01925,
+      "eff_100": {
+        "potencia": 0.546,
+        "n_necesarias": 36,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.55 < 0.8 con N 18 (hacen falta 36): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.34,
+        "n_necesarias": 74,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.34 < 0.8 con N 18 (hacen falta 74): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.222,
+        "n_necesarias": 144,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.22 < 0.8 con N 18 (hacen falta 144): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    },
+    "Cartera_3F_V3_C2_MVC": {
+      "meses_dr": 51,
+      "sharpe_dr": 1.5,
+      "media_m": 0.00635,
+      "sd_m": 0.01466,
+      "eff_100": {
+        "potencia": 0.576,
+        "n_necesarias": 33,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.58 < 0.8 con N 18 (hacen falta 33): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.36,
+        "n_necesarias": 68,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.36 < 0.8 con N 18 (hacen falta 68): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.234,
+        "n_necesarias": 132,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.23 < 0.8 con N 18 (hacen falta 132): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    },
+    "Cripto_v3": {
+      "meses_dr": 51,
+      "sharpe_dr": 1.494,
+      "media_m": 0.01166,
+      "sd_m": 0.02703,
+      "eff_100": {
+        "potencia": 0.573,
+        "n_necesarias": 34,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.57 < 0.8 con N 18 (hacen falta 34): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_070": {
+        "potencia": 0.358,
+        "n_necesarias": 68,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.36 < 0.8 con N 18 (hacen falta 68): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      },
+      "eff_050": {
+        "potencia": 0.233,
+        "n_necesarias": 133,
+        "habilitado": false,
+        "problemas": [
+          "potencia 0.23 < 0.8 con N 18 (hacen falta 133): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+        ]
+      }
+    }
+  },
+  "corr_mensual_51m": {
+    "Cripto_v3": {
+      "Cripto_v3": 1.0,
+      "Cripto_v2": 0.976,
+      "Carril2": 0.04,
+      "Macro_MVC": -0.151
+    },
+    "Cripto_v2": {
+      "Cripto_v3": 0.976,
+      "Cripto_v2": 1.0,
+      "Carril2": 0.002,
+      "Macro_MVC": -0.154
+    },
+    "Carril2": {
+      "Cripto_v3": 0.04,
+      "Cripto_v2": 0.002,
+      "Carril2": 1.0,
+      "Macro_MVC": -0.038
+    },
+    "Macro_MVC": {
+      "Cripto_v3": -0.151,
+      "Cripto_v2": -0.154,
+      "Carril2": -0.038,
+      "Macro_MVC": 1.0
+    }
+  }
+}

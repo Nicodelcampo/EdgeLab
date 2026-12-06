@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-909 scripts.
+911 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -333,6 +333,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_motor_builder.py` | Evaluador oficial de MOTOR_BUILDER (EF4): lectura unica en REP (2012-01 -> 2026-09) para EURUSD y USDJPY. |
+| `tools/evaluar_tercer_frente_k27.py` | Evaluador de preparación K27 del 3er Frente Ortogonal (`Macro_MVC` vs `MetaSimu ETFs/Futuros D1`) + Sintesis Multi-Frente. |
 | `tools/eventos_desde_noticias.py` | Genera `edgelab/research/eventos_datos.py` desde el calendario canónico de noticias (`edgelab/noticias.py`, |
 | `tools/evx.py` | EVX: cruces EMA × VWAP de sesión. Etapas E0 (censo) y E1 (información, sin P&L). |
 | `tools/exec_qi.py` | EXEC-QI: costo de entrar pasivo vs agresivo, condicionado al desequilibrio del libro (QI). |
@@ -772,6 +773,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_cripto_builder_4h_y_repeg.py` | Runner pre-registrado de CRIPTO_BUILDER_FLUJO_4H (EF2) + auditoria Re-Peg Dinamico 15m. |
 | `tools/run_cripto_builder_flujo.py` | Runner pre-registrado de CRIPTO_BUILDER_FLUJO (EF2). |
 | `tools/run_cripto_builder_v2.py` | Runner pre-registrado de CRIPTO_BUILDER_FLUJO_V2 sobre el Simulador Cripto Realista K28 (EF2). |
+| `tools/run_cripto_builder_v3.py` | Runner EF2/EF3 de CRIPTO_BUILDER_V3 (1D+4H con AroonOsc + -NATR20 + Signal Netting y Spot 2018-2020). |
 | `tools/run_cripto_combo_holdout_a5.py` | Confirmacion unica EF4 de CRIPTO_COMBO_HOLDOUT_A5 en HOLDOUT A5 (18m) + 32m pre-2021 (50m limpios). |
 | `tools/run_cripto_v2_pre2021_y_15m.py` | Runner pre-registrado de CRIPTO_BUILDER_V2_PRE2021 (EF3) + Calibracion intradia 15m. |
 | `tools/run_edge_factory_census.py` | (sin docstring) |
