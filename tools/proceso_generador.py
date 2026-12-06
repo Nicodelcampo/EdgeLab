@@ -166,8 +166,8 @@ def ops_de_mini_builder_stop(
             if not trades:
                 continue
 
-            dias_ent = pd.DatetimeIndex(datos.timestamps[[int(t["bar_ent"]) for t in trades]]).normalize()
-            dias_sal = pd.DatetimeIndex(datos.timestamps[[int(t["bar_sal"]) for t in trades]]).normalize()
+            dias_ent = pd.DatetimeIndex(datos.timestamps[[int(t["bar_ent"]) for t in trades]] + pd.Timedelta(hours=6)).normalize()
+            dias_sal = pd.DatetimeIndex(datos.timestamps[[int(t["bar_sal"]) for t in trades]] + pd.Timedelta(hours=6)).normalize()
             rb = np.array([t["r_bruto"] for t in trades], dtype=np.float64)
             rn = np.array([t["r_neto"] for t in trades], dtype=np.float64)
             rbo = np.array([t["r_bruto_opuesto"] for t in trades], dtype=np.float64)
