@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-05
+Fecha: 2026-12-06
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `858` campanas / `538,665,714` pruebas registradas
+- Contador global: `860` campanas / `538,665,724` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -30,7 +30,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
   - `F-CRIPTO-BUILDER-4H-PRE2021` (2026-12-05): Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un control de…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (85 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (87 vigentes en FACTORES.jsonl)
+- `F-MOTOR-BUILDER-REP-FX` (2026-12-06): 8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP con…
+- `F-FX-STOP-USDJPY-DESC` (2026-12-06): Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing
 - `F-PROCESO-GENERADOR-V3-SIN-VENTAJA` (2026-12-05): Generador viable multiclase v3 (reglas de sesión genéricas: reversión tras no…
 - `F-MOTOR-MINI-BUILDER-NO-TRANSFIERE` (2026-12-05): Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fi…
 - `F-MOTOR-MINI-BUILDER-MEJORAS-DESC` (2026-12-05): Cambiar la selección del Mini-Builder (sin cruces entre meses, diversificada…
@@ -62,9 +64,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-FM2-CONCRETUM-NO-REPLICA` (2026-11-24): FM2 (Concretum Band)
 - `F-ES5N-NQ` (2026-11-24): ES5N en NQ (10:00 NY)
 - `F-DUAL-THRUST-GC-X038` (2026-11-24): Dual Thrust GC (X038)
-- `F-DRC-TORI-FRICCION` (2026-11-24): DRC-NQ-R, TORI-NQ-R, U1-ZONAS-AVCL-ES/NQ, CVGAP-CFD-NQ (ejecución)
-- `F-CVGAP-COMEX-CIERRE-ATRAS` (2026-11-24): CVGAP-ES-C, CVGAP2-GC#11, COMEX-CIERRE-GC-R#0
-- Ver lista completa `NO_REPETIR` (85) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (87) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

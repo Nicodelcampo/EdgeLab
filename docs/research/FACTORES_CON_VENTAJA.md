@@ -935,10 +935,20 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (85)
+## NO_REPETIR (87)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing** (`F-FX-STOP-USDJPY-DESC`, 2026-12-06, sesion)
+  - Efecto: NO_CONFIRMA: canasta Sharpe neto -0,03 contra nulos sintéticos de mediana 0,30 (p 1,0); lo que daba ruptura era el drift largo de USDJPY
+  - Dónde: docs/research/fx_stop_usdjpy_desc_20261206/RESULTADO.md
+  - Siguiente: No repetir ruptura STOP en USDJPY sin un mecanismo nuevo; el drift no es timing
+  - Evidencia: `docs/research/fx_stop_usdjpy_desc_20261206/RESULTADO.md`
+- **8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP contra 20 nulos sintéticos por símbolo** (`F-MOTOR-BUILDER-REP-FX`, 2026-12-06, sesion)
+  - Efecto: NO_CONFIRMA: p Fisher 0,55 (EURUSD 0,29, USDJPY 0,76). La canasta 50/50 da REP Sharpe 1,35 (t 1,96), pero es descriptiva y no supera a los nulos
+  - Dónde: docs/research/motor_builder_20261204/RESULTADO.md
+  - Siguiente: No relanzar el builder genérico en FX mayores con estos bloques; XAUUSD queda sin leer
+  - Evidencia: `docs/research/motor_builder_20261204/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
@@ -1365,10 +1375,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (3)
+## SIN_FACTOR (4)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Seis arquetipos de los scores de AlgoCloud como rotación cripto 1D en el simulador K28** (`F-ALGOCLOUD-SCORES-CRIPTO`, 2026-12-06, sesion)
+  - Efecto: Veredicto CONFIRMA del autor, pero son momentum disfrazado: correlación 0,71 a 0,84 con V2. Sólo AroonOsc25 suma (+0,03 de Sharpe en 75/25, dentro del ruido); MFI cae en REP, RSI2 negativo
+  - Dónde: docs/research/algocloud_scores_cripto_20261206/RESULTADO.md
+  - Siguiente: No suma una fuente nueva: no agregarlo a la cartera sin una prueba de HOLDOUT A5 del incremento
+  - Evidencia: `docs/research/algocloud_scores_cripto_20261206/RESULTADO.md`
 - **Open interest, Top-Trader L/S y crowding minorista PIT de Binance USDT-M (4 señales semanales fijas + canasta causal), 2022–2026-09, 20 pb + funding** (`F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA`, 2026-12-05, sesion)
   - Efecto: 0/5 pasan BH q 0,10; canasta vacía en DESC. OI1 (smart vs retail) único positivo en DESC y REP (DR Sharpe +0,39, t 0,73), sin significancia; OI4 positivo en DESC colapsa en REP (−2,15) y correlaciona +0,61 con CM4
   - Dónde: docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.md
