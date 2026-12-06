@@ -355,10 +355,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (57)
+## PALANCA_DE_DISENO (58)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Compuerta de potencia K27 para un tercer frente (Macro_MVC, MVC1, MVC4, MetaSimu)** (`F-TERCER-FRENTE-K27`, 2026-12-06, sesion)
+  - Efecto: Ninguno llega a potencia en HOLDOUT A5: 0,12 a 0,22 (n requerido 408 a 1.638). Sumar MVC a cripto y Carril 2 baja el MDD (-6,7 % a -4,6 %) sin mejorar el Sharpe (1,44 a 1,50)
+  - Dónde: docs/research/tercer_frente_k27_20261206/ANALISIS_K27_TERCER_FRENTE.md
+  - Siguiente: No abrir esos holdouts: los tercer frentes van directo a forward con e-proceso; el HOLDOUT A5 de MVC queda sellado
+  - Evidencia: `docs/research/tercer_frente_k27_20261206/ANALISIS_K27_TERCER_FRENTE.md`
 - **Bloques diarios nativos del Mini-Builder (catálogo v2) contra placebo de sesiones al azar en la barra de cierre, DESC de ES/NQ/YM/RTY/EMD** (`F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA`, 2026-12-05, humano)
   - Efecto: IBS de sesión supera al placebo (p_Fisher 0,014, +0,06 R/op medio, 4/5 índices; ES/NQ/YM +0,07–0,09 R/op). La racha negativa no (p 0,90). TOM no (p 0,99) porque mide el día −2 del mes, fuera de la ventana del cambio de mes: bloque mal especificado, mecanismo no refutado. Calibración, no descubrimiento: DESC se solapa con el desarrollo de Carril 2
   - Dónde: docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md
@@ -935,7 +940,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (87)
+## NO_REPETIR (88)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -949,6 +954,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/motor_builder_20261204/RESULTADO.md
   - Siguiente: No relanzar el builder genérico en FX mayores con estos bloques; XAUUSD queda sin leer
   - Evidencia: `docs/research/motor_builder_20261204/RESULTADO.md`
+- **Cripto v3: v2 más AroonOsc, -NATR20 y netting de señales (1D y 4H)** (`F-CRIPTO-BUILDER-V3`, 2026-12-06, sesion)
+  - Efecto: Veredicto CONFIRMA del autor, pero el combo v3 (DR Sharpe 1,49) queda por debajo del v2 (1,62), y el 4H v3 (0,92) por debajo del 4H v2 (1,19). Sólo el 1D v3 mejora (1,63 contra 1,51), con REP 2,75 elegido después de ver AlgoCloud en DR. El netting baja la rotación de 2,42x a 1,97x por mes
+  - Dónde: docs/research/cripto_builder_v3_20261206/RESULTADO.md
+  - Siguiente: Mantener v2 como versión de cartera; el netting de señales es lo único transferible. No abrir el HOLDOUT A5 de v3 encima del de v2 ya leído
+  - Evidencia: `docs/research/cripto_builder_v3_20261206/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
