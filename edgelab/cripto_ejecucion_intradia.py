@@ -248,28 +248,37 @@ def auditar_repeg_postonly_15m(
     bars_15m: dict[str, pd.DataFrame],
     caps_bps: tuple[float, ...] = (10.0, 15.0, 25.0),
     tick_thresh: float = 0.0005,
+    horas_inicio: tuple[int, ...] = (0,),
 ) -> dict[str, dict]:
     """Audita protocolo Re-Peg Dinamico cada 15m en ventana 60m (4 barras) con tope de chase."""
     acum: dict[float, dict[str, list[float]]] = {
         float(c): {"filled": [], "early_cut": [], "maker_cost_slip": [], "adv": [], "chase": []}
         for c in caps_bps
     }
-    n_dias_sym = 0
+    horas_set = {int(h) % 24 for h in horas_inicio}
+    n_ventanas = 0
     for _sym, df in sorted(bars_15m.items()):
         if df.empty:
             continue
-        df_c = _filtrar_custodia_15m(df)
-        for _d, grp in df_c.groupby(df_c.index.normalize()):
-            grp = grp.sort_index()
-            if len(grp) < 4 or grp.index[0].hour != 0 or grp.index[0].minute != 0:
+        df_c = _filtrar_custodia_15m(df).sort_index()
+        idx_c = df_c.index
+        op_all = df_c["open"].to_numpy(dtype=float)
+        hi_all = df_c["high"].to_numpy(dtype=float)
+        lo_all = df_c["low"].to_numpy(dtype=float)
+        cl_all = df_c["close"].to_numpy(dtype=float)
+        starts = np.where(np.isin(idx_c.hour, list(horas_set)) & (idx_c.minute == 0))[0]
+        for i0 in starts:
+            if i0 + 3 >= len(idx_c):
                 continue
-            op = grp["open"].to_numpy(dtype=float)[:4]
-            hi = grp["high"].to_numpy(dtype=float)[:4]
-            lo = grp["low"].to_numpy(dtype=float)[:4]
-            cl = grp["close"].to_numpy(dtype=float)[:4]
+            if (idx_c[i0 + 3] - idx_c[i0]) != pd.Timedelta(minutes=45):
+                continue
+            op = op_all[i0 : i0 + 4]
+            hi = hi_all[i0 : i0 + 4]
+            lo = lo_all[i0 : i0 + 4]
+            cl = cl_all[i0 : i0 + 4]
             if op[0] <= 0.0 or not np.isfinite(op[0]):
                 continue
-            n_dias_sym += 1
+            n_ventanas += 1
             o0 = op[0]
             c_end = cl[3]
 
@@ -302,7 +311,14 @@ def auditar_repeg_postonly_15m(
                         acum[cap_f]["early_cut"].append(0.0)
                         acum[cap_f]["chase"].append(side * (c_end - o0) / o0 * 10_000.0)
 
-    out: dict[str, dict] = {"_meta": {"n_simbolos": len(bars_15m), "n_dias_simbolo": n_dias_sym}}
+    out: dict[str, dict] = {
+        "_meta": {
+            "n_simbolos": len(bars_15m),
+            "n_dias_simbolo": n_ventanas,
+            "n_ventanas": n_ventanas,
+            "horas_inicio": sorted(horas_set),
+        }
+    }
     for cap in caps_bps:
         cap_f = float(cap)
         key = f"repeg_60m_cap_{int(cap_f)}bps"

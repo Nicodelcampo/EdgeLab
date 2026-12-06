@@ -45,6 +45,59 @@ from run_cripto_v2_pre2021_y_15m import _long_only_weights, _ls_weights  # noqa:
 SPOT_1D_DIR = ROOT / "data/crypto_binance_spot_ofi_2017_2020"
 
 
+def reneutralizar_y_escalar_pesos(
+    W: pd.DataFrame,
+    bruto_objetivo: float | None = 1.0,
+    max_w: float = 0.20,
+    max_w_short: float | None = None,
+) -> pd.DataFrame:
+    """Re-neutraliza y escala pesos fila por fila respetando topes por lado (causal, 0 look-ahead)."""
+    pos_arr = np.clip(W.to_numpy(dtype=np.float64), 0.0, None)
+    neg_arr = np.clip(-W.to_numpy(dtype=np.float64), 0.0, None)
+    cap_l = float(max_w)
+    cap_s = float(max_w if max_w_short is None else max_w_short)
+
+    out = np.zeros_like(pos_arr)
+    for i in range(pos_arr.shape[0]):
+        p = pos_arr[i]
+        n = neg_arr[i]
+        sp = float(p.sum())
+        sn = float(n.sum())
+        if sp <= 1e-12 or sn <= 1e-12:
+            continue
+        half_g = (0.5 * float(bruto_objetivo)) if bruto_objetivo is not None else min(sp, sn)
+        # Escala y recorta iterativamente cada pata manteniendo factibilidad de suma
+        def _fit_side(v: np.ndarray, s0: float, tgt: float, cap: float) -> np.ndarray:
+            cur = v * (tgt / s0)
+            for _ in range(4):
+                if cur.max() <= cap + 1e-12:
+                    break
+                capped = cur >= cap - 1e-12
+                cur = np.minimum(cur, cap)
+                rem = tgt - float(cur[capped].sum())
+                free = (~capped) & (cur > 0.0)
+                s_free = float(cur[free].sum())
+                if rem <= 1e-12 or s_free <= 1e-12:
+                    break
+                cur[free] *= rem / s_free
+            return np.minimum(cur, cap)
+
+        p_fit = _fit_side(p, sp, half_g, cap_l)
+        n_fit = _fit_side(n, sn, half_g, cap_s)
+        sp_f = float(p_fit.sum())
+        sn_f = float(n_fit.sum())
+        tgt_eq = min(sp_f, sn_f)
+        if tgt_eq <= 1e-12:
+            continue
+        if sp_f > tgt_eq + 1e-12:
+            p_fit = p_fit * (tgt_eq / sp_f)
+        if sn_f > tgt_eq + 1e-12:
+            n_fit = n_fit * (tgt_eq / sn_f)
+        out[i] = p_fit - n_fit
+
+    return pd.DataFrame(out, index=W.index, columns=W.columns)
+
+
 def calcular_aroon_4h(H: pd.DataFrame, L: pd.DataFrame, period: int = 42) -> pd.DataFrame:
     """Aroon Oscillator causal en barras 4H (default 42b = 7 dias)."""
     idx, cols = H.index, H.columns

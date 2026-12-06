@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-911 scripts.
+912 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -775,6 +775,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_cripto_builder_v2.py` | Runner pre-registrado de CRIPTO_BUILDER_FLUJO_V2 sobre el Simulador Cripto Realista K28 (EF2). |
 | `tools/run_cripto_builder_v3.py` | Runner EF2/EF3 de CRIPTO_BUILDER_V3 (1D+4H con AroonOsc + -NATR20 + Signal Netting y Spot 2018-2020). |
 | `tools/run_cripto_combo_holdout_a5.py` | Confirmacion unica EF4 de CRIPTO_COMBO_HOLDOUT_A5 en HOLDOUT A5 (18m) + 32m pre-2021 (50m limpios). |
+| `tools/run_cripto_hibrido_v31d_v24h.py` | Runner EF3 de CRIPTO_HIBRIDO_V31D_V24H (50% V3_1D [1.00x re-neutralizado] + 50% V2_4H_SQZ + Re-Peg 15m). |
 | `tools/run_cripto_v2_pre2021_y_15m.py` | Runner pre-registrado de CRIPTO_BUILDER_V2_PRE2021 (EF3) + Calibracion intradia 15m. |
 | `tools/run_edge_factory_census.py` | (sin docstring) |
 | `tools/run_funnel_arrays.py` | CPU exploratory outcome runner with a supplied frozen split (+ optional EF0 custody and E4 multiplicity). |
