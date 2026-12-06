@@ -72,3 +72,8 @@ sobre datos reales no debería rendir fuera de muestra más que lo que entrega s
 ## Adenda pre-lectura (2026-12-05, sin haber leído REP)
 - `NQ_M1_dukas` no entra porque su histórico disponible en SQX comienza en `2012-01-19` (sin barras `2003–2011` para el `BUILDER_V2`). La prueba queda con **3 símbolos** (`EURUSD`, `USDJPY`, `XAUUSD`), cumpliendo la condición pre-registrada (`≥ 2` símbolos con `≥ 19` nulas).
 - En `EURUSD`, las `20` corridas nulas se componen de `b1..b5` (reutilizadas de `BUILDER_V2`, según pre-registro) más `s6..s20` (modo `semanas`).
+
+## Adenda pre-lectura #2 (2026-12-06, sin haber leído `REP` de ningún símbolo)
+- Con autorización explícita del usuario (2026-12-06), la prueba única combinada de Fisher (`1` prueba ya registrada en `TRIAL_REGISTRY_GLOBAL.jsonl`) se cierra sobre los **2 símbolos completos (`EURUSD` `21/21` y `USDJPY` `21/21`, `8.400` estrategias `.sqx` y `8.400` CSVs)**, cumpliendo el mínimo pre-registrado (`>= 2` símbolos con `>= 19` nulas).
+- `XAUUSD` queda excluido de esta prueba primaria por fallo de exportación de `BUILDER_V2_REAL` (`0/200` CSVs tras pico de RAM `10,1 GB`) y avance parcial en curso (`s2/20`); si luego se completa y re-exporta, se analizará como réplica independiente fuera de muestra sin alterar el veredicto de esta prueba.
+- Conversión canónica de fricción por operación (`edgelab/costos.py`): `EURUSD` usa `costos.friccion_rt_puntos("6E") / 0,0001` (`≈ 2,080` pips); `USDJPY` usa `costos.friccion_rt_puntos("6J") * (openPrice ** 2) / 0,01` (dentro de `costos.estimados_permitidos`, ajustando recíprocamente por cotización spot de cada operación, regla `K69`), reportando además el bruto (`0` pips) junto al neto (`CM-BRUTO-ADEMAS-DE-NETO`).
