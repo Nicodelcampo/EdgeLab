@@ -51,8 +51,9 @@ def barras_futuro(sym: str, tf: str, pre_path: str, ajuste: str = "razon", datos
     return B
 
 
-def load_bars_fut(pre_path: str, ajuste: str = "razon", h1: bool = True, simbolos=FUTUROS) -> Dict[str, SerieActivaV2]:
-    """Universo `{clave: SerieActivaV2}`: `SYM` en D1 y `SYM_H1` en H1 (has_ohlc=True en ambos)."""
+def load_bars_fut(pre_path: str, ajuste: str = "razon", h1: bool = True, simbolos=None) -> Dict[str, SerieActivaV2]:
+    """Universo `{clave: SerieActivaV2}`: `SYM` en D1 y `SYM_H1` en H1 (has_ohlc=True en ambos). `simbolos` None = FUTUROS."""
+    simbolos = FUTUROS if simbolos is None else simbolos
     out: Dict[str, SerieActivaV2] = {}
     for s in simbolos:
         out[s] = SerieActivaV2(key=s, symbol=s, timeframe="D1", asset_class=CLASE[s], has_ohlc=True,

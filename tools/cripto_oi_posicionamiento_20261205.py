@@ -20,8 +20,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
-from requests.adapters import HTTPAdapter
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -121,15 +119,27 @@ def fechas_lunes_metricas(u_top: pd.DataFrame, bars: dict[str, pd.DataFrame]) ->
     return sym_dates
 
 
-def _dl_one_metric(session: requests.Session, sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
+def _get(url: str, timeout: float = 12) -> tuple[int, bytes]:
+    """GET con la biblioteca estándar (sin `requests`, que no está en los locks)."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "edgelab-research"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+def _dl_one_metric(session, sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
     url = f"{VIS}/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{d_str}.zip"
     for _ in range(2):
         try:
-            r = session.get(url, timeout=12)
-            if r.status_code == 404:
+            code, content = _get(url)
+            if code == 404:
                 return sym, d_str, None
-            if r.status_code == 200:
-                with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
+            if code == 200:
+                with zipfile.ZipFile(io.BytesIO(content)) as zf:
                     raw = pd.read_csv(zf.open(zf.namelist()[0]))
                 if raw.empty:
                     return sym, d_str, None
@@ -161,9 +171,7 @@ def fetch_all_metrics_weekly(sym_dates: dict[str, list[str]]) -> dict[str, pd.Da
 
     if todo:
         print(f"  Descargando {len(todo)} snapshots semanales daily/metrics ({len(sym_dates)} monedas, 48 hilos)...", flush=True)
-        sess = requests.Session()
-        sess.headers.update({"User-Agent": "edgelab-research"})
-        sess.mount("https://", HTTPAdapter(pool_connections=64, pool_maxsize=64))
+        sess = None                                      # urllib: una conexión por pedido
         by_sym: dict[str, dict[str, dict[str, float]]] = {}
         hechos = 0
         with ThreadPoolExecutor(max_workers=48) as ex:
@@ -246,15 +254,10 @@ def construir_pesos_oi(
 
 
 def _bh_q(pvals: list[float]) -> list[float]:
-    m = len(pvals)
-    orden = sorted(range(m), key=lambda i: pvals[i])
-    qs = [1.0] * m
-    acum = 1.0
-    for r in range(m - 1, -1, -1):
-        idx = orden[r]
-        acum = min(acum, (m * pvals[idx]) / float(r + 1))
-        qs[idx] = acum
-    return qs
+    """q de BH: la misma implementación que `tools/run_mini_builder_stop_v4.py::_bh_q` (importada, no copiada)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from run_mini_builder_stop_v4 import _bh_q as bh
+    return bh(pvals)
 
 
 def compute_cripto_oi_daily() -> dict:

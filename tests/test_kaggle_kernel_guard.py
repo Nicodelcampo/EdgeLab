@@ -32,4 +32,9 @@ def test_datasets_compartidos_por_cuentas_declaradas(monkeypatch):
 
 def test_host_de_la_api_por_cuenta():
     from kaggle_kernel import api_de, API
-    assert api_de("nicobuttaro") == "https://api.kaggle.com/v1" and api_de("nicolasbuttaro") == API and api_de("otra") == API
+    import json
+    from pathlib import Path
+    cfg = json.loads((Path(__file__).resolve().parents[1] / "config/kaggle_cuentas.json").read_text(encoding="utf-8"))
+    for cuenta in ("nicobuttaro", "nicolasbuttaro"):
+        assert api_de(cuenta) == cfg.get(cuenta, API)     # el host de cada cuenta lo decide config/kaggle_cuentas.json
+    assert api_de("otra") == API
