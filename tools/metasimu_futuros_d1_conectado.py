@@ -82,8 +82,47 @@ def correr(pre_path: str, out_dir: Path, ajuste: str = "razon") -> dict:
             clases_distintas_medio=round(float(np.mean(n_cls)), 1),
             retorno_por_origen=anual,
         )
+
+    # Diagnóstico descriptivo por familia de regla en DESC+REP (dr)
+    def _grupo_familia(rname: str) -> str:
+        if rname.startswith("SQX_STOP_"):
+            return "SQX_STOP_D1"
+        if rname.startswith("MB_TOM_VENTANA"):
+            return "MB_TOM_VENTANA"
+        if rname.startswith("XSEC_AC_"):
+            return "XSEC_ALGOCLOUD"
+        return "D1_BASE"
+
+    por_fam: dict[str, list[float]] = {}
+    meses_dr = cal[dr].to_period("M")
+    for j, rname in enumerate(cat["rule_name"].astype(str)):
+        fam = _grupo_familia(rname)
+        s_m = pd.Series(R1[dr, j], index=cal[dr]).groupby(meses_dr).sum().dropna()
+        if len(s_m) >= 6:
+            sd = float(s_m.std(ddof=1))
+            sh = float(np.sqrt(12.0) * s_m.mean() / sd) if sd > 1e-12 else 0.0
+            por_fam.setdefault(fam, []).append(sh)
+
+    res["diagnostico_por_familia"] = {
+        fam: {"n_reglas": len(vals), "sharpe_mediano": round(float(np.median(vals)), 3), "max_sharpe": round(float(np.max(vals)), 3)}
+        for fam, vals in sorted(por_fam.items())
+    }
+    sel26 = M3.seleccionar_con_topes(cat, R1, TR, f, dr, 20260101, True)
+    res["cartera_V3T_2026"] = cat.iloc[sel26][["strat_id", "asset_key", "archetype"]].to_dict("records")
+    p = res["V3-T"]["exceso"]
+    res["veredicto"] = (
+        "MOTOR_D1_CONECTADO_FUNCIONA" if p["t"] >= 1.645
+        else ("NO_CONCLUYENTE" if p["sh"] > 0 else "NO_FUNCIONA")
+    )
+
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "RESULTADO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    print(json.dumps({
+        "veredicto": res["veredicto"],
+        "V3-T": res["V3-T"]["exceso"] | {"timing_sh": res["V3-T"]["timing"]["sh"], "timing_t": res["V3-T"]["timing"]["t"], "clases": res["V3-T"]["clases_distintas_medio"]},
+        "V2_ref": res["V2_ref"]["exceso"] | {"timing_sh": res["V2_ref"]["timing"]["sh"], "timing_t": res["V2_ref"]["timing"]["t"], "clases": res["V2_ref"]["clases_distintas_medio"]},
+        "diagnostico_por_familia": res["diagnostico_por_familia"],
+    }, indent=1, ensure_ascii=False))
     return res
 
 
