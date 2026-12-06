@@ -97,20 +97,22 @@ def _elegibilidad_pit_hyst(
     return E_hyst
 
 
+def _norm_idx(df: pd.DataFrame) -> pd.DataFrame:
+    """Índice UTC naive en ns (lo comparten flujo y v2)."""
+    d = df.copy()
+    idx = pd.to_datetime(d.index, utc=True).tz_localize(None)
+    if hasattr(idx, "as_unit"):
+        idx = idx.as_unit("ns")
+    d.index = idx
+    return d
+
+
 def cargar_paneles_flujo() -> dict:
     """Carga universo PIT Binance USDT-M y flujo diario klines/1d (< 2026-10-01)."""
     u = pd.read_csv(ROOT / "docs/research/cripto_pit_20261127/UNIVERSO_PIT.csv")
     ascii_syms = {s for s in u["simbolo"].unique() if str(s).isascii() and s not in TRADFI_EXCLUDE}
     bars = {s: df for s, df in fetch_all_pit_fast(u).items() if s in ascii_syms}
     ofi_map = fetch_all_ofi_fast(u, set(bars.keys()))
-
-    def _norm_idx(df: pd.DataFrame) -> pd.DataFrame:
-        d = df.copy()
-        idx = pd.to_datetime(d.index, utc=True).tz_localize(None)
-        if hasattr(idx, "as_unit"):
-            idx = idx.as_unit("ns")
-        d.index = idx
-        return d
 
     bars = {s: _norm_idx(df) for s, df in bars.items()}
     ofi_map = {s: _norm_idx(df) for s, df in ofi_map.items()}
