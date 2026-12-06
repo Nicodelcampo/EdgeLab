@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-362 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+365 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -68,6 +68,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_FUNDING_CARRY_PIT` | 2026-11-28 | CRIPTO_BINANCE | 4 | — | — | F-CRIPTO-FUNDING-CARRY-PIT (NO_REPETIR) | `cripto_funding_carry_20261127` |
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |
 | `CRIPTO_OFI_PRE_2017_2020` | 2026-11-28 | CRIPTO_ORDERFLOW_PIT | 2 | — | — | F-CRIPTO-OFI-PRE-2017-2020 (EN_SEGUIMIENTO); F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN (PISTA_VIVA) | `cripto_ofi_pre_2017_2020_20261128` |
+| `CRIPTO_OI_POSICIONAMIENTO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 5 | — | — | F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR) | `cripto_oi_posicionamiento_20261205` |
 | `CRIPTO_ORDERFLOW_PIT` |  | — | 5 | — | — | — | — |
 | `CRIPTO_XSMOM_SPOT_PRE` | 2026-11-28 | CRIPTO_BINANCE | 2 | — | — | F-CRIPTO-XSMOM-SPOT-2017-2019 (EN_SEGUIMIENTO) | `cripto_xsmom_spot_2017_2019_20261127` |
 | `CVGAP2_CFD_ES` | 2026-11-04 | CORREDOR_VOL_GAPS_CFD_ES | 933140 | 1 | CVGAP2-CFD-ES: PISTAS_VIVAS | — | `cvgap2_20261104` |
@@ -218,12 +219,14 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MEJORA_20261116` | 2026-11-16 | SOM, FUNDEDSYNC, FRANKLIN | 8 | — | — | F-AJUSTE-FINO-NO-PAGA (PALANCA_DE_DISENO) | `mejora_estrategias_20261116` |
 | `METASIMU_BETA_TIMING` | 2026-11-28 | META_SIMULADOR_EDGELAB | 3 | — | — | F-METASIMU-EDGE-DEL-MOTOR-ES-EXPOSICION (PALANCA_DE_DISENO); F-METASIMU-V2-MOTOR-TIMING (PISTA_VIVA) | `metasimu_beta_timing_20261128` |
 | `METASIMU_FUTUROS` |  | MOTOR_V3 | 1 | — | — | F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA (EN_SEGUIMIENTO) | `metasimu_futuros_20261205` |
+| `METASIMU_FUTUROS_D1_CONECTADO` |  | METASIMU_FUTUROS, MOTOR_V3 | 1 | — | — | F-METASIMU-FUTUROS-D1-SIN-H1 (PALANCA_DE_DISENO) | `metasimu_futuros_d1_conectado_20261205` |
 | `META_SIMULADOR_CONFIANZA_V3` |  | — | 7 | — | — | — | — |
 | `META_SIMULADOR_EDGELAB` | 2026-11-28 | CARRIL2_A5, MACRO_RISK_PREMIA, FX_MACRO_FIX_20Y | 15 | — | — | F-META-SIMULADOR-EDGELAB (PALANCA_DE_DISENO) | `metasimu_edgelab_20261128` |
 | `META_SIMULADOR_EDGELAB_V2` | 2026-11-28 | META_SIMULADOR_EDGELAB | 20 | — | — | F-METASIMU-V2-MOTOR-TIMING (PISTA_VIVA) | `metasimu_v2_20261128` |
 | `MGC_EMA_200_500_2000_SPOT_T2` |  | — | 5 | — | — | — | — |
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
 | `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 4 | — | — | F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA (PALANCA_DE_DISENO) | `mini_builder_bloques_nativos_20261205` |
+| `MINI_BUILDER_STOP_V4` |  | MOTOR_MINI_BUILDER, PROCESO_GENERADOR_VIABLE, MOTOR_BUILDER | 2 | — | — | F-MINI-BUILDER-STOP-V4-NO-LANZAR (NO_REPETIR) | `mini_builder_stop_v4_20261205` |
 | `MODELO_ASIA_CFD_NQ` | 2026-11-01 | ASIA_BOS_GAPS_CFD_NQ | 2160 | 2 | MODELO-ASIA-V2-CFD-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-CFD-NQ: SIN_CANDIDATAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MODELO_ASIA_NQ` | 2026-11-01 | ASIA_BOS_GAPS_NQ | 2161 | 2 | MODELO-ASIA-V2-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-NQ: PISTAS_VIVAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MOTOR_BUILDER` |  | BUILDER_V2_VALIDACION | 1 | — | — | — | `motor_builder_20261204` |

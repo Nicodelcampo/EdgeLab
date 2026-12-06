@@ -330,7 +330,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (56)
+## PALANCA_DE_DISENO (57)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -339,6 +339,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md
   - Siguiente: Usar sólo IBS de los bloques nuevos en el motor (ES/NQ/YM); re-especificar TOM como último día hábil → día 3 con salida de varias sesiones y pre-registrarlo aparte; no usar la racha con esta definición
   - Evidencia: `docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.json`, `docs/research/mini_builder_bloques_nativos_20261205/PREREGISTRO.md`
+- **MetaSimu V3-T en futuros CME sólo D1 (sin reglas H1 genéricas) con bloques transferidos (SQX STOP D1, AlgoCloud, TOM en ventana), DESC+REP A5 2010–2025** (`F-METASIMU-FUTUROS-D1-SIN-H1`, 2026-12-05, sesion)
+  - Efecto: NO_CONCLUYENTE: Sharpe 0,388 (t 1,34, p 0,089) contra 0,15 con H1; timing t 0,74 → 1,09; la cartera la domina D1_BASE (IBS, RSI2, TSMOM, NR_BO, TOM); SQX_STOP_D1 y XSEC_ALGOCLOUD no desplazan a ninguna
+  - Dónde: docs/research/metasimu_futuros_d1_conectado_20261205/RESULTADO.md
+  - Siguiente: Sacar el H1 genérico del pozo del MetaSimu en futuros (resta Sharpe). No mandar V3-T futuros a forward; buscar primas netas nuevas antes de ampliar el pozo
+  - Evidencia: `docs/research/metasimu_futuros_d1_conectado_20261205/RESULTADO.md`, `docs/research/metasimu_futuros_d1_conectado_20261205/RESULTADO.json`, `docs/research/metasimu_futuros_d1_conectado_20261205/PREREGISTRO.md`
 - **En ORB multi-clase (CL, 6E, GC, ES, NQ), esperar consolidación estrecha post-ruptura (CONSOL: >=3 velas M5 en caja <0,35 ATR20 y <0,60 ATR20 del OR) combinada con VWAP alineado (vwapD_hacia/vwapNY_hacia) o día previo en rango/inside day (prev_range/prev_inside) supera consistentemente a entradas directas (DIR) y retrocesos (RETRO), aunque sola no alcanza calibre C1/C2** (`F-ORB-CONSOL-VWAP-PREV-RANGE`, 2026-12-02, sesion)
   - Efecto: DESC A5 2006/2008-2025 (112.366 eventos, 155 celdas): CL OR30_CONSOL+vwapD_hacia n=76, R neto=+0,178, t=+2,36, 4/5 blq +, fric=0,030 R -> t_adj=+1,25 (C3 CONDICIONAL_DECORR_C3); 6E OR30_CONSOL+prev_inside n=203, R neto=+0,093, t=+1,55, 4/5 blq + (C4); NQ OR15_CONSOL+vwapNY_hacia n=36, R neto=+0,146, t=+1,30, 5/5 blq + (C4); agregado todos en C4
   - Dónde: M1NT8 multi-clase (CL, 6E, GC, ES, NQ), ORB post-ruptura 15m/30m
@@ -895,7 +900,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (84)
+## NO_REPETIR (85)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -924,6 +929,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/eod_momentum_m1_20261205/RESULTADO.md
   - Siguiente: No como entrada ni bloque del builder. Hipótesis nueva sin costo de viaje: mantener hasta las 16:00 las posiciones intradía abiertas que van a favor del día (r1 con el lado) y cerrar antes las que van en contra, sobre Franklin/T en tabla no mirada
   - Evidencia: `docs/research/eod_momentum_m1_20261205/RESULTADO.md`, `docs/research/eod_momentum_m1_20261205/DESC.json`, `docs/research/eod_momentum_m1_20261205/PREREGISTRO.md`
+- **Mini-Builder v4 con órdenes STOP H1 genéricas en futuros CME (ES, NQ, YM, RTY, GC, 6E), modos prop sin overnight y swing con roll K68, DESC A5 2008–2025** (`F-MINI-BUILDER-STOP-V4-NO-LANZAR`, 2026-12-05, sesion)
+  - Efecto: 0/2 pasan BH ni la compuerta: P1 prop Sharpe OOS −1,19 (1/7 orígenes +, p 0,52 contra placebo); P2 swing −1,95 (0/16 orígenes +, 127 ops/mes, p 0,19). Real y placebo se hunden por fricción de alta rotación
+  - Dónde: docs/research/mini_builder_stop_v4_20261205/RESULTADO.md
+  - Siguiente: Cerrar los generadores H1 genéricos de alta rotación en futuros CME, a mercado o con STOP; nada a forward
+  - Evidencia: `docs/research/mini_builder_stop_v4_20261205/RESULTADO.md`, `docs/research/mini_builder_stop_v4_20261205/RESULTADO.json`, `docs/research/mini_builder_stop_v4_20261205/PREREGISTRO.md`
 - **Grilla masiva del Mini-Builder (6.930 cruces contexto×gatillo×salida, H1) en NQ: ninguna celda supera a un placebo que conserva la tendencia tras BH sobre 6.930** (`F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO`, 2026-12-03, sesion)
   - Efecto: 3.134 días DESC 2008–2025, 20 placebos circulares con tendencia: 0/6.930 con q ≤ 0,10 (mejor: ny_open + ruptura de 24 barras comprada, t 4,62 contra media del placebo, q 0,50). La v1 (384 «sobrevivientes») era la suba del índice más solapamiento
   - Dónde: NQ H1, meses DESC de A5; alcance: esta grilla y este placebo, no cada mecanismo por separado (sin potencia por celda)
@@ -1320,10 +1330,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (2)
+## SIN_FACTOR (3)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Open interest, Top-Trader L/S y crowding minorista PIT de Binance USDT-M (4 señales semanales fijas + canasta causal), 2022–2026-09, 20 pb + funding** (`F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA`, 2026-12-05, sesion)
+  - Efecto: 0/5 pasan BH q 0,10; canasta vacía en DESC. OI1 (smart vs retail) único positivo en DESC y REP (DR Sharpe +0,39, t 0,73), sin significancia; OI4 positivo en DESC colapsa en REP (−2,15) y correlaciona +0,61 con CM4
+  - Dónde: docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.md
+  - Siguiente: Cerrar como bloque independiente semanal; no pasa a HOLDOUT A5 ni a forward. En Binance siguen OFI1 y CM4
+  - Evidencia: `docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.md`, `docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.json`, `docs/research/cripto_oi_posicionamiento_20261205/PREREGISTRO.md`
 - **Hora del día como palanca de fricción (spread real por hora CT en NQ, ES, YM)** (`F-SPREAD-HORA-NO-PALANCA`, 2026-11-19, humano)
   - Efecto: Spread canónico coincide con lo medido (NQ 3,03, ES 1,09, YM 1,90 ticks); operar después de las 10:00 CT ahorra ≈ 0,2–0,3 ticks en NQ (≈ 4 % de su fricción) y nada en ES. No es palanca.
   - Dónde: NQ, ES, YM

@@ -119,15 +119,27 @@ def fechas_lunes_metricas(u_top: pd.DataFrame, bars: dict[str, pd.DataFrame]) ->
     return sym_dates
 
 
-def _dl_one_metric(session: "requests.Session", sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
+def _get(url: str, timeout: float = 12) -> tuple[int, bytes]:
+    """GET con la biblioteca estándar (sin `requests`, que no está en los locks)."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "edgelab-research"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+def _dl_one_metric(session, sym: str, d_str: str) -> tuple[str, str, dict[str, float] | None]:
     url = f"{VIS}/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{d_str}.zip"
     for _ in range(2):
         try:
-            r = session.get(url, timeout=12)
-            if r.status_code == 404:
+            code, content = _get(url)
+            if code == 404:
                 return sym, d_str, None
-            if r.status_code == 200:
-                with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
+            if code == 200:
+                with zipfile.ZipFile(io.BytesIO(content)) as zf:
                     raw = pd.read_csv(zf.open(zf.namelist()[0]))
                 if raw.empty:
                     return sym, d_str, None
@@ -159,11 +171,7 @@ def fetch_all_metrics_weekly(sym_dates: dict[str, list[str]]) -> dict[str, pd.Da
 
     if todo:
         print(f"  Descargando {len(todo)} snapshots semanales daily/metrics ({len(sym_dates)} monedas, 48 hilos)...", flush=True)
-        import requests                                  # sólo para descargar (no es dependencia del CI)
-        from requests.adapters import HTTPAdapter
-        sess = requests.Session()
-        sess.headers.update({"User-Agent": "edgelab-research"})
-        sess.mount("https://", HTTPAdapter(pool_connections=64, pool_maxsize=64))
+        sess = None                                      # urllib: una conexión por pedido
         by_sym: dict[str, dict[str, dict[str, float]]] = {}
         hechos = 0
         with ThreadPoolExecutor(max_workers=48) as ex:
