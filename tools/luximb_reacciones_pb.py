@@ -60,7 +60,7 @@ def sesiones_es(bloques=("DESC", "REP")) -> dict:
         d = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True)
         tc = pd.to_datetime(d.time_utc, utc=True); to = tc - pd.Timedelta(minutes=1)
         td = (to.dt.tz_convert("America/Chicago") + pd.Timedelta(hours=7)).dt.strftime("%Y%m%d").astype(int)
-        d = d.assign(t=(to.astype("int64") // 10**9).astype(np.int64), td=td.to_numpy())
+        d = d.assign(t=((to - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(seconds=1)).astype(np.int64), td=td.to_numpy())   # unidad-agnóstico (pandas parsea en µs)
         quiero = set(g.td)
         for x, s in d[d.td.isin(quiero)].groupby("td"):
             s = s.sort_values("t").drop_duplicates("t")

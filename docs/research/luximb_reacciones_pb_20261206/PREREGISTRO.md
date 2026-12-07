@@ -86,3 +86,8 @@ Diagnóstico de mecanismo:
 
 ## 3. Contador
 - 54 pruebas en `TRIAL_REGISTRY_GLOBAL.jsonl`, campaña `luximb_reacciones_pb_20261206`, familia `LUXIMB_REACCIONES`.
+
+## Adenda 1 (2026-12-06, antes de cualquier resultado de mercado)
+- **Corrida 1 descartada:** cargó 0 sesiones. `pd.to_datetime` parsea en µs y `// 10**9` colapsaba los minutos (todas las sesiones
+  quedaban con < 200 velas). No produjo ninguna operación ni métrica de mercado. Fix: conversión a segundos independiente de la unidad.
+  Se relanza la misma corrida sin otro cambio (1.696 sesiones DESC).
