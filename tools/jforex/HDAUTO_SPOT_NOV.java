@@ -6,19 +6,25 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 /**
- * HDAUTO_SPOT_NOV (EdgeLab, 2026-11-24): descarga en 1 clic los ticks faltantes de
- * USATECHIDXUSD, USA500IDXUSD y XAUUSD desde 2026-11-16 hasta ayer (UTC)
+ * HDAUTO_SPOT_NOV (EdgeLab, 2026-12-07): descarga en 1 clic los ticks faltantes de
+ * los 7 CFDs del holdout sellado (USATECHIDXUSD, USA500IDXUSD, USA30IDXUSD, XAUUSD,
+ * EURUSD, GBPUSD, USDJPY) desde 2026-11-16 hasta ayer (UTC), saltando dias ya descargados,
  * directo en E:\dukascopy_HOLDOUT_SELLADO\<INST>\ticks\YYYY-MM-DD.bin
  */
 public class HDAUTO_SPOT_NOV implements IStrategy {
     @Configurable("Desde (UTC, yyyy-MM-dd)") public String desdeDia = "2026-11-16";
     @Configurable("Hasta inclusive (vacio = ayer UTC)") public String hastaDia = "";
+    @Configurable("Simbolos CSV (vacio = los 7 CFD del holdout)") public String symbolsCsv = "";
     @Configurable("Carpeta de salida base") public String outDir = "E:\\dukascopy";
 
-    private static final Instrument[] INSTS = new Instrument[]{
+    private static final Instrument[] DEFAULT_INSTS = new Instrument[]{
         Instrument.USATECHIDXUSD,
         Instrument.USA500IDXUSD,
-        Instrument.XAUUSD
+        Instrument.USA30IDXUSD,
+        Instrument.XAUUSD,
+        Instrument.EURUSD,
+        Instrument.GBPUSD,
+        Instrument.USDJPY
     };
 
     private IHistory history;
@@ -30,7 +36,8 @@ public class HDAUTO_SPOT_NOV implements IStrategy {
         context = ctx;
         history = ctx.getHistory();
         console = ctx.getConsole();
-        ctx.setSubscribedInstruments(new HashSet<Instrument>(Arrays.asList(INSTS)), true);
+        List<Instrument> instList = resolveInstruments(symbolsCsv);
+        ctx.setSubscribedInstruments(new HashSet<Instrument>(instList), true);
 
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd");
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -42,9 +49,9 @@ public class HDAUTO_SPOT_NOV implements IStrategy {
                 : (hoy - 86400000L);
 
             console.getOut().println("HDAUTO_SPOT_NOV: descargando ticks " + f.format(new Date(d0))
-                + " -> " + f.format(new Date(d1)) + " para USATECH, USA500 y XAUUSD");
+                + " -> " + f.format(new Date(d1)) + " para " + instList.size() + " CFDs del holdout");
 
-            for (Instrument instObj : INSTS) {
+            for (Instrument instObj : instList) {
                 if (context.isStopped()) break;
                 String inst = instObj.name().replace("/", "");
                 File base = new File(outDir + "_HOLDOUT_SELLADO", inst);
@@ -109,6 +116,26 @@ public class HDAUTO_SPOT_NOV implements IStrategy {
             }
         }
         return -1;
+    }
+
+    private List<Instrument> resolveInstruments(String csv) {
+        if (csv == null || csv.trim().isEmpty()) {
+            return Arrays.asList(DEFAULT_INSTS);
+        }
+        List<Instrument> out = new ArrayList<Instrument>();
+        for (String tok : csv.split(",")) {
+            String s = tok.trim().toUpperCase(Locale.ROOT).replace("/", "").replace(".", "");
+            if (s.isEmpty()) continue;
+            try {
+                Instrument inst = Instrument.valueOf(s);
+                if (!out.contains(inst)) out.add(inst);
+            } catch (IllegalArgumentException e) {
+                Instrument inst = Instrument.fromString(tok.trim());
+                if (inst != null && !out.contains(inst)) out.add(inst);
+                else console.getErr().println("Simbolo desconocido ignorado: " + tok);
+            }
+        }
+        return out.isEmpty() ? Arrays.asList(DEFAULT_INSTS) : out;
     }
 
     public void onTick(Instrument i, ITick t) {}

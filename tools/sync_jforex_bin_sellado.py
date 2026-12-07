@@ -7,7 +7,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-sys.path.insert(0, r"E:\EdgeLab-fundedsync\tools")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dukascopy_descarga import leer_jforex_bin  # noqa: E402
 
 SELLADO = Path(r"C:\EdgeLab\sellado")
@@ -20,7 +20,7 @@ SCHEMA = pa.schema([
     ("ask_vol", pa.float64()),
 ])
 
-for sym in ("USATECHIDXUSD", "USA500IDXUSD", "XAUUSD"):
+for sym in ("USATECHIDXUSD", "USA500IDXUSD", "USA30IDXUSD", "XAUUSD", "EURUSD", "GBPUSD", "USDJPY"):
     tdir = JF_HOL / sym / "ticks"
     bins = sorted(p for p in tdir.glob("2026-11-*.bin") if p.stem >= "2026-11-16")
     if not bins:
