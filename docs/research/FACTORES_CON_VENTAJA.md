@@ -974,7 +974,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
-- **Motor de timing desmediado de alta frecuencia sobre 995 estrategias en 42 series D1 (todas y sin equity)** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
+- **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
   - Siguiente: No repetir el timing desmediado sobre este universo; la canasta maestra empírica (N_eff 4,6) sigue sin este motor
