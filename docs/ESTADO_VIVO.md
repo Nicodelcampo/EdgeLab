@@ -30,7 +30,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
   - `F-CRIPTO-BUILDER-4H-PRE2021` (2026-12-05): Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un control de…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (89 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (90 vigentes en FACTORES.jsonl)
+- `F-MOTOR-SWING-PROP` (2026-12-06): Motor swing D1 para prop: IBS largo con tendencia, TSMOM, Donchian 55/20 y ex…
 - `F-MOTOR-PROP-RETIROS` (2026-12-06): Motor intradía unificado sin overnight para retiros de prop: Gap ATR, ORB30,…
 - `F-MOTOR-BUILDER-REP-FX` (2026-12-06): 8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP con…
 - `F-FX-STOP-USDJPY-DESC` (2026-12-06): Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing
@@ -61,8 +62,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-RQ2-ES-NQ` (2026-11-24): RQ2 ES/NQ
 - `F-PREAPERTURA-NQ-INTENTO1-SUBMINUTO` (2026-11-24): PREAPERTURA-NQ Intento 1
 - `F-PREAPERTURA-INTENTO0` (2026-11-24): PREAPERTURA Intento 0 (NQ_OP_SAL, GC_OP_SAL, ES/YM)
-- `F-HOBBIECODE-SUPERTREND-ORO` (2026-11-24): HobbieCode Supertrend Oro H1
-- Ver lista completa `NO_REPETIR` (89) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (90) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

@@ -950,7 +950,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (89)
+## NO_REPETIR (90)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -974,6 +974,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/motor_prop_retiros_20261206/RESULTADO.md
   - Siguiente: No relanzar la unión de bloques intradía para prop sin un bloque con señal propia confirmada; la fricción baja no alcanza
   - Evidencia: `docs/research/motor_prop_retiros_20261206/RESULTADO.md`
+- **Motor swing D1 para prop: IBS largo con tendencia, TSMOM, Donchian 55/20 y expansión de volatilidad en 14 futuros CME** (`F-MOTOR-SWING-PROP`, 2026-12-06, sesion)
+  - Efecto: NO_CONFIRMA a nivel de motor (2 pruebas BH). La mejor celda es IBS largo con tendencia en NQ (Sharpe 0,71, en desarrollo) y en ES 0,51; Donchian tiene 50 a 57 operaciones. Las 70 celdas cumplen fricción/R <= 0,05
+  - Dónde: docs/research/motor_swing_prop_20261206/RESULTADO.md
+  - Siguiente: IBS largo con tendencia en NQ/ES es la misma fuente de reversión que Carril 2: no se suma como pata nueva; no relanzar el motor sin un mecanismo distinto
+  - Evidencia: `docs/research/motor_swing_prop_20261206/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
@@ -1400,7 +1405,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (5)
+## SIN_FACTOR (6)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1414,6 +1419,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: docs/research/cripto_deadband_v2_20261206/RESULTADO.md
   - Siguiente: No repetir: la rotación no es la palanca de retorno de V2
   - Evidencia: `docs/research/cripto_deadband_v2_20261206/RESULTADO.md`
+- **Censo unificado de las series de prop swing e intradía (C2, GVC, MVC1, RP5, PreFOMC): correlaciones y aporte** (`F-CENSO-PROP-SWING-INTRADIA`, 2026-12-06, sesion)
+  - Efecto: Diagnóstico sin pruebas nuevas. MVC1 y RP5 son la misma fuente (corr 0,95). C2, GVC y PreFOMC casi no correlacionan entre sí (|corr| <= 0,10)
+  - Dónde: docs/research/censo_prop_swing_intradia_20261206/RESULTADO.md
+  - Siguiente: Contar MVC1 y RP5 como una sola pata al armar canastas (N efectivo)
+  - Evidencia: `docs/research/censo_prop_swing_intradia_20261206/RESULTADO.md`
 - **Open interest, Top-Trader L/S y crowding minorista PIT de Binance USDT-M (4 señales semanales fijas + canasta causal), 2022–2026-09, 20 pb + funding** (`F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA`, 2026-12-05, sesion)
   - Efecto: 0/5 pasan BH q 0,10; canasta vacía en DESC. OI1 (smart vs retail) único positivo en DESC y REP (DR Sharpe +0,39, t 0,73), sin significancia; OI4 positivo en DESC colapsa en REP (−2,15) y correlaciona +0,61 con CM4
   - Dónde: docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.md
