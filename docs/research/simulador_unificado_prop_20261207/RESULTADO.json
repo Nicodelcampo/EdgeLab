@@ -1,0 +1,1429 @@
+{
+  "n_fuentes_unificadas": 21,
+  "origenes_oos": "2015-01-01 -> 2026-09-30 (DESC+REP)",
+  "retencion_por_banda": {
+    "C1": {
+      "n": 40,
+      "sh_is_med": 0.936,
+      "sh_oos_med": 0.754,
+      "retencion_med": 0.628,
+      "pct_oos_pos": 65.0
+    },
+    "C2": {
+      "n": 21,
+      "sh_is_med": 0.707,
+      "sh_oos_med": 0.405,
+      "retencion_med": 0.637,
+      "pct_oos_pos": 76.2
+    },
+    "C3": {
+      "n": 22,
+      "sh_is_med": 0.639,
+      "sh_oos_med": 0.742,
+      "retencion_med": 1.005,
+      "pct_oos_pos": 59.1
+    },
+    "C4": {
+      "n": 163,
+      "sh_is_med": -0.052,
+      "sh_oos_med": -0.387,
+      "retencion_med": -0.047,
+      "pct_oos_pos": 36.2
+    }
+  },
+  "esquemas_oos_2015_2026": {
+    "UNIF_SOLO_C1": {
+      "n_eff_medio": 2.85,
+      "1x": {
+        "dias": 2224,
+        "sharpe": 1.154,
+        "t": 3.43,
+        "p_1c": 0.000303,
+        "pct_meses_pos": 64.8,
+        "racha": 5,
+        "mdd_10vol_pct": -14.09,
+        "p_placebo": 0.0196
+      },
+      "2x": {
+        "dias": 2224,
+        "sharpe": 1.031,
+        "t": 3.06,
+        "p_1c": 0.001094,
+        "pct_meses_pos": 62.9,
+        "racha": 5,
+        "mdd_10vol_pct": -15.02,
+        "p_placebo": 0.0476
+      }
+    },
+    "UNIF_ESCALONADA_C1_C2": {
+      "n_eff_medio": 3.52,
+      "1x": {
+        "dias": 2224,
+        "sharpe": 1.249,
+        "t": 3.71,
+        "p_1c": 0.000104,
+        "pct_meses_pos": 64.8,
+        "racha": 5,
+        "mdd_10vol_pct": -15.45,
+        "p_placebo": 0.0196
+      },
+      "2x": {
+        "dias": 2224,
+        "sharpe": 1.129,
+        "t": 3.35,
+        "p_1c": 0.000399,
+        "pct_meses_pos": 62.9,
+        "racha": 5,
+        "mdd_10vol_pct": -16.55,
+        "p_placebo": 0.0476
+      }
+    },
+    "UNIF_COMPLETA_C1_C2_C3": {
+      "n_eff_medio": 3.64,
+      "1x": {
+        "dias": 2224,
+        "sharpe": 1.238,
+        "t": 3.68,
+        "p_1c": 0.000117,
+        "pct_meses_pos": 65.7,
+        "racha": 5,
+        "mdd_10vol_pct": -15.58,
+        "p_placebo": 0.0196
+      },
+      "2x": {
+        "dias": 2224,
+        "sharpe": 1.106,
+        "t": 3.29,
+        "p_1c": 0.000508,
+        "pct_meses_pos": 62.9,
+        "racha": 5,
+        "mdd_10vol_pct": -16.81,
+        "p_placebo": 0.0476
+      }
+    },
+    "UNIF_CONTROL_C4": {
+      "n_eff_medio": 11.7,
+      "1x": {
+        "dias": 2224,
+        "sharpe": 0.222,
+        "t": 0.66,
+        "p_1c": 0.254528,
+        "pct_meses_pos": 41.9,
+        "racha": 5,
+        "mdd_10vol_pct": -39.99,
+        "p_placebo": 0.2745
+      },
+      "2x": {
+        "dias": 2224,
+        "sharpe": 0.191,
+        "t": 0.57,
+        "p_1c": 0.28473,
+        "pct_meses_pos": 36.2,
+        "racha": 7,
+        "mdd_10vol_pct": -40.42,
+        "p_placebo": 0.2857
+      }
+    }
+  },
+  "eval_presente": {
+    "Carril2_Sell16": {
+      "banda": "C1",
+      "t_is": 3.065,
+      "t_dsr": 2.202,
+      "sh_is": 0.779,
+      "sh_2x_is": 0.676,
+      "ret_2x": 0.868,
+      "pct_anios_pos": 0.81,
+      "pct_dias_activos": 89.8,
+      "corr_norm": 1.0,
+      "corr_cola": 1.0,
+      "sd_is": 1.5157238626443892,
+      "pasa_ortogonal": true
+    },
+    "Global_VolComp_M1DK": {
+      "banda": "C2",
+      "t_is": 1.727,
+      "t_dsr": 0.864,
+      "sh_is": 0.518,
+      "sh_2x_is": 0.49,
+      "ret_2x": 0.946,
+      "pct_anios_pos": 0.733,
+      "pct_dias_activos": 25.2,
+      "corr_norm": 0.0876,
+      "corr_cola": -0.0162,
+      "sd_is": 0.12204562922243314,
+      "pasa_ortogonal": true
+    },
+    "RP_Canasta_InvVol": {
+      "banda": "C3",
+      "t_is": 1.345,
+      "t_dsr": 0.481,
+      "sh_is": 0.346,
+      "sh_2x_is": 0.234,
+      "ret_2x": 0.677,
+      "pct_anios_pos": 0.714,
+      "pct_dias_activos": 100.0,
+      "corr_norm": 0.1027,
+      "corr_cola": 0.1575,
+      "sd_is": 0.0025593452376872308,
+      "pasa_ortogonal": true
+    },
+    "CME_Div10": {
+      "banda": "C1",
+      "t_is": 3.236,
+      "t_dsr": 2.372,
+      "sh_is": 1.44,
+      "sh_2x_is": 1.328,
+      "ret_2x": 0.922,
+      "pct_anios_pos": 1.0,
+      "pct_dias_activos": 99.2,
+      "corr_norm": 0.0957,
+      "corr_cola": 0.0115,
+      "sd_is": 1237.3761846313128,
+      "pasa_ortogonal": true
+    },
+    "FAM_CALENDARIO_FLUJOS": {
+      "banda": "C1",
+      "t_is": 3.534,
+      "t_dsr": 2.67,
+      "sh_is": 1.043,
+      "sh_2x_is": 0.781,
+      "ret_2x": 0.749,
+      "pct_anios_pos": 0.938,
+      "pct_dias_activos": 22.2,
+      "corr_norm": 0.0385,
+      "corr_cola": -0.0508,
+      "sd_is": 0.000511015722235126,
+      "pasa_ortogonal": true
+    },
+    "FAM_XSEC_FX_G10": {
+      "banda": "C4",
+      "t_is": -2.985,
+      "t_dsr": -3.849,
+      "sh_is": -0.923,
+      "sh_2x_is": -1.097,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.188,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.1061,
+      "corr_cola": -0.0919,
+      "sd_is": 0.0024026284453325625,
+      "pasa_ortogonal": true
+    },
+    "FAM_XSEC_CME_NO_EQ": {
+      "banda": "C4",
+      "t_is": 0.188,
+      "t_dsr": -0.675,
+      "sh_is": 0.055,
+      "sh_2x_is": -0.043,
+      "ret_2x": -0.784,
+      "pct_anios_pos": 0.5,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.0965,
+      "corr_cola": -0.0758,
+      "sd_is": 0.007483436334580576,
+      "pasa_ortogonal": true
+    },
+    "FAM_SQX_BLOQUES_NO_EQ": {
+      "banda": "C4",
+      "t_is": -1.628,
+      "t_dsr": -2.492,
+      "sh_is": -0.475,
+      "sh_2x_is": -0.729,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.312,
+      "pct_dias_activos": 99.8,
+      "corr_norm": -0.1743,
+      "corr_cola": -0.073,
+      "sd_is": 0.21492069143455372,
+      "pasa_ortogonal": true
+    },
+    "FAM_CTA_TREND_NO_EQ_FX": {
+      "banda": "C4",
+      "t_is": -0.199,
+      "t_dsr": -1.063,
+      "sh_is": -0.058,
+      "sh_2x_is": -0.179,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.438,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.0343,
+      "corr_cola": -0.0233,
+      "sd_is": 0.3376749834496083,
+      "pasa_ortogonal": true
+    },
+    "FAM_XSEC_FX_G10_MEANREV": {
+      "banda": "C4",
+      "t_is": -1.026,
+      "t_dsr": -1.889,
+      "sh_is": -0.317,
+      "sh_2x_is": -0.785,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.312,
+      "pct_dias_activos": 100.0,
+      "corr_norm": 0.1521,
+      "corr_cola": 0.0414,
+      "sd_is": 0.0024418564598647093,
+      "pasa_ortogonal": true
+    },
+    "FAM_XSEC_SECTORES_BAB": {
+      "banda": "C4",
+      "t_is": 0.191,
+      "t_dsr": -0.673,
+      "sh_is": 0.056,
+      "sh_2x_is": 0.048,
+      "ret_2x": 0.845,
+      "pct_anios_pos": 0.375,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.3294,
+      "corr_cola": -0.132,
+      "sd_is": 0.004317794607133493,
+      "pasa_ortogonal": false
+    },
+    "FAM_CREDITO_FTQ_ROTACION": {
+      "banda": "C2",
+      "t_is": 1.887,
+      "t_dsr": 1.023,
+      "sh_is": 0.557,
+      "sh_2x_is": 0.53,
+      "ret_2x": 0.951,
+      "pct_anios_pos": 0.562,
+      "pct_dias_activos": 100.0,
+      "corr_norm": 0.0345,
+      "corr_cola": -0.0113,
+      "sd_is": 0.0054510841194532434,
+      "pasa_ortogonal": true
+    },
+    "FAM_ESTAC_METALES_ENERGIA": {
+      "banda": "C1",
+      "t_is": 3.019,
+      "t_dsr": 2.156,
+      "sh_is": 0.892,
+      "sh_2x_is": 0.881,
+      "ret_2x": 0.988,
+      "pct_anios_pos": 0.75,
+      "pct_dias_activos": 60.4,
+      "corr_norm": 0.0748,
+      "corr_cola": 0.046,
+      "sd_is": 0.005363391429503831,
+      "pasa_ortogonal": true
+    },
+    "FAM_GLOBAL_DUAL_MOM": {
+      "banda": "C4",
+      "t_is": 1.945,
+      "t_dsr": 1.081,
+      "sh_is": 0.574,
+      "sh_2x_is": 0.567,
+      "ret_2x": 0.987,
+      "pct_anios_pos": 0.688,
+      "pct_dias_activos": 96.3,
+      "corr_norm": 0.5114,
+      "corr_cola": 0.1094,
+      "sd_is": 0.009368904011709847,
+      "pasa_ortogonal": false
+    },
+    "FAM_CURVA_TASAS_STEEPENER": {
+      "banda": "C4",
+      "t_is": -2.137,
+      "t_dsr": -3.001,
+      "sh_is": -0.625,
+      "sh_2x_is": -0.918,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.312,
+      "pct_dias_activos": 96.0,
+      "corr_norm": -0.0189,
+      "corr_cola": 0.0115,
+      "sd_is": 0.0008441252463929615,
+      "pasa_ortogonal": true
+    },
+    "FAM_COMMOD_XSEC_MOM": {
+      "banda": "C4",
+      "t_is": -0.843,
+      "t_dsr": -1.706,
+      "sh_is": -0.246,
+      "sh_2x_is": -0.281,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.375,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.037,
+      "corr_cola": -0.0335,
+      "sd_is": 0.009019470340775855,
+      "pasa_ortogonal": true
+    },
+    "FAM_METALES_RATIO_MACRO": {
+      "banda": "C4",
+      "t_is": -0.666,
+      "t_dsr": -1.529,
+      "sh_is": -0.195,
+      "sh_2x_is": -0.273,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.375,
+      "pct_dias_activos": 96.4,
+      "corr_norm": -0.0398,
+      "corr_cola": -0.0722,
+      "sd_is": 0.0039334953016144725,
+      "pasa_ortogonal": true
+    },
+    "FAM_EVENTOS_FOMC_DRIFT": {
+      "banda": "C2",
+      "t_is": 1.505,
+      "t_dsr": 0.642,
+      "sh_is": 0.446,
+      "sh_2x_is": 0.281,
+      "ret_2x": 0.629,
+      "pct_anios_pos": 0.688,
+      "pct_dias_activos": 9.3,
+      "corr_norm": 0.1402,
+      "corr_cola": 0.0169,
+      "sd_is": 0.0014376337550359517,
+      "pasa_ortogonal": true
+    },
+    "FAM_SECTORES_XSEC_MOM": {
+      "banda": "C4",
+      "t_is": -0.971,
+      "t_dsr": -1.835,
+      "sh_is": -0.287,
+      "sh_2x_is": -0.306,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.375,
+      "pct_dias_activos": 100.0,
+      "corr_norm": 0.1047,
+      "corr_cola": 0.014,
+      "sd_is": 0.003972575038521818,
+      "pasa_ortogonal": true
+    },
+    "FAM_BONOS_METALES_MOM_ACTIVO": {
+      "banda": "C1",
+      "t_is": 2.895,
+      "t_dsr": 2.031,
+      "sh_is": 0.855,
+      "sh_2x_is": 0.81,
+      "ret_2x": 0.947,
+      "pct_anios_pos": 0.812,
+      "pct_dias_activos": 92.8,
+      "corr_norm": 0.032,
+      "corr_cola": 0.0292,
+      "sd_is": 0.002492471439645448,
+      "pasa_ortogonal": true
+    },
+    "FAM_FX_G10_TREND_ACTIVO": {
+      "banda": "C4",
+      "t_is": -1.527,
+      "t_dsr": -2.391,
+      "sh_is": -0.472,
+      "sh_2x_is": -0.61,
+      "ret_2x": 0.0,
+      "pct_anios_pos": 0.25,
+      "pct_dias_activos": 100.0,
+      "corr_norm": -0.0477,
+      "corr_cola": 0.0331,
+      "sd_is": 0.0027718197756655466,
+      "pasa_ortogonal": true
+    }
+  },
+  "pesos_presente_c1_c2": {
+    "Carril2_Sell16": 0.1667,
+    "Global_VolComp_M1DK": 0.1,
+    "CME_Div10": 0.1667,
+    "FAM_CALENDARIO_FLUJOS": 0.0833,
+    "FAM_CREDITO_FTQ_ROTACION": 0.1,
+    "FAM_ESTAC_METALES_ENERGIA": 0.1667,
+    "FAM_EVENTOS_FOMC_DRIFT": 0.05,
+    "FAM_BONOS_METALES_MOM_ACTIVO": 0.1667
+  },
+  "pesos_presente_c1_c2_c3": {
+    "Carril2_Sell16": 0.16,
+    "Global_VolComp_M1DK": 0.096,
+    "RP_Canasta_InvVol": 0.04,
+    "CME_Div10": 0.16,
+    "FAM_CALENDARIO_FLUJOS": 0.08,
+    "FAM_CREDITO_FTQ_ROTACION": 0.096,
+    "FAM_ESTAC_METALES_ENERGIA": 0.16,
+    "FAM_EVENTOS_FOMC_DRIFT": 0.048,
+    "FAM_BONOS_METALES_MOM_ACTIVO": 0.16
+  },
+  "props_esquemas": {
+    "UNIF_ESCALONADA_C1_C2": {
+      "sh_base_calibrado": 0.85,
+      "sh_oos_real_19_26": 1.372,
+      "escenarios": {
+        "OOS_Real_10x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.803,
+              "ev": 6299.0,
+              "ev_mes": 277.9,
+              "p_ganar": 0.803,
+              "q_dll": 0.0,
+              "q_ml": 0.155,
+              "dias": 476.0
+            },
+            "sd_750": {
+              "p_cobro": 0.653,
+              "ev": 6589.0,
+              "ev_mes": 506.5,
+              "p_ganar": 0.653,
+              "q_dll": 0.351,
+              "q_ml": 0.173,
+              "dias": 273.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.527,
+              "ev": 5791.0,
+              "ev_mes": 715.8,
+              "p_ganar": 0.527,
+              "q_dll": 0.533,
+              "q_ml": 0.175,
+              "dias": 170.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.438,
+              "ev": 5202.0,
+              "ev_mes": 942.4,
+              "p_ganar": 0.438,
+              "q_dll": 0.607,
+              "q_ml": 0.199,
+              "dias": 116.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.626,
+                "cobra": 0.522,
+                "retiros": 1.322,
+                "cobrado": 918.704,
+                "ev": 823.504,
+                "p_ganar": 0.522,
+                "dias": 152.23,
+                "ev_por_mes": 113.602
+              },
+              "sd_300": {
+                "pasa": 0.57,
+                "cobra": 0.441,
+                "retiros": 1.062,
+                "cobrado": 825.675,
+                "ev": 730.475,
+                "p_ganar": 0.441,
+                "dias": 83.081,
+                "ev_por_mes": 184.638
+              },
+              "sd_400": {
+                "pasa": 0.517,
+                "cobra": 0.372,
+                "retiros": 0.869,
+                "cobrado": 778.536,
+                "ev": 683.336,
+                "p_ganar": 0.372,
+                "dias": 54.808,
+                "ev_por_mes": 261.826
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.509,
+                "cobra": 0.457,
+                "retiros": 1.071,
+                "cobrado": 1137.128,
+                "ev": 922.878,
+                "p_ganar": 0.457,
+                "dias": 174.45,
+                "ev_por_mes": 111.095
+              },
+              "sd_600": {
+                "pasa": 0.546,
+                "cobra": 0.467,
+                "retiros": 1.071,
+                "cobrado": 1368.714,
+                "ev": 1154.464,
+                "p_ganar": 0.467,
+                "dias": 105.65,
+                "ev_por_mes": 229.473
+              }
+            }
+          }
+        },
+        "Base_10x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.549,
+              "ev": 3264.0,
+              "ev_mes": 134.9,
+              "p_ganar": 0.549,
+              "q_dll": 0.0,
+              "q_ml": 0.234,
+              "dias": 508.0
+            },
+            "sd_750": {
+              "p_cobro": 0.504,
+              "ev": 4223.0,
+              "ev_mes": 302.7,
+              "p_ganar": 0.504,
+              "q_dll": 0.37,
+              "q_ml": 0.292,
+              "dias": 293.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.394,
+              "ev": 3624.0,
+              "ev_mes": 442.9,
+              "p_ganar": 0.394,
+              "q_dll": 0.537,
+              "q_ml": 0.288,
+              "dias": 172.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.329,
+              "ev": 3169.0,
+              "ev_mes": 591.8,
+              "p_ganar": 0.329,
+              "q_dll": 0.605,
+              "q_ml": 0.287,
+              "dias": 112.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.485,
+                "cobra": 0.369,
+                "retiros": 0.807,
+                "cobrado": 532.163,
+                "ev": 436.963,
+                "p_ganar": 0.369,
+                "dias": 143.816,
+                "ev_por_mes": 63.805
+              },
+              "sd_300": {
+                "pasa": 0.452,
+                "cobra": 0.327,
+                "retiros": 0.715,
+                "cobrado": 531.272,
+                "ev": 436.072,
+                "p_ganar": 0.327,
+                "dias": 78.524,
+                "ev_por_mes": 116.621
+              },
+              "sd_400": {
+                "pasa": 0.426,
+                "cobra": 0.28,
+                "retiros": 0.594,
+                "cobrado": 505.92,
+                "ev": 410.72,
+                "p_ganar": 0.28,
+                "dias": 51.027,
+                "ev_por_mes": 169.029
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.344,
+                "cobra": 0.294,
+                "retiros": 0.593,
+                "cobrado": 585.916,
+                "ev": 371.666,
+                "p_ganar": 0.294,
+                "dias": 167.563,
+                "ev_por_mes": 46.579
+              },
+              "sd_600": {
+                "pasa": 0.413,
+                "cobra": 0.337,
+                "retiros": 0.67,
+                "cobrado": 796.242,
+                "ev": 581.992,
+                "p_ganar": 0.337,
+                "dias": 100.269,
+                "ev_por_mes": 121.891
+              }
+            }
+          }
+        },
+        "Pesimista_05x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.298,
+              "ev": 1193.0,
+              "ev_mes": 50.2,
+              "p_ganar": 0.298,
+              "q_dll": 0.0,
+              "q_ml": 0.329,
+              "dias": 499.0
+            },
+            "sd_750": {
+              "p_cobro": 0.333,
+              "ev": 2163.0,
+              "ev_mes": 159.3,
+              "p_ganar": 0.333,
+              "q_dll": 0.356,
+              "q_ml": 0.423,
+              "dias": 285.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.275,
+              "ev": 2006.0,
+              "ev_mes": 256.8,
+              "p_ganar": 0.275,
+              "q_dll": 0.517,
+              "q_ml": 0.388,
+              "dias": 164.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.21,
+              "ev": 1450.0,
+              "ev_mes": 314.8,
+              "p_ganar": 0.21,
+              "q_dll": 0.642,
+              "q_ml": 0.312,
+              "dias": 97.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.363,
+                "cobra": 0.243,
+                "retiros": 0.466,
+                "cobrado": 297.658,
+                "ev": 202.458,
+                "p_ganar": 0.243,
+                "dias": 132.192,
+                "ev_por_mes": 32.163
+              },
+              "sd_300": {
+                "pasa": 0.351,
+                "cobra": 0.228,
+                "retiros": 0.448,
+                "cobrado": 320.434,
+                "ev": 225.234,
+                "p_ganar": 0.228,
+                "dias": 71.527,
+                "ev_por_mes": 66.127
+              },
+              "sd_400": {
+                "pasa": 0.342,
+                "cobra": 0.206,
+                "retiros": 0.404,
+                "cobrado": 337.6,
+                "ev": 242.4,
+                "p_ganar": 0.206,
+                "dias": 47.515,
+                "ev_por_mes": 107.132
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.21,
+                "cobra": 0.17,
+                "retiros": 0.318,
+                "cobrado": 301.15,
+                "ev": 86.9,
+                "p_ganar": 0.17,
+                "dias": 156.12,
+                "ev_por_mes": 11.689
+              },
+              "sd_600": {
+                "pasa": 0.3,
+                "cobra": 0.234,
+                "retiros": 0.435,
+                "cobrado": 492.976,
+                "ev": 278.726,
+                "p_ganar": 0.234,
+                "dias": 93.137,
+                "ev_por_mes": 62.846
+              }
+            }
+          }
+        },
+        "Nulo_00x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.121,
+              "ev": 15.0,
+              "ev_mes": 0.7,
+              "p_ganar": 0.121,
+              "q_dll": 0.0,
+              "q_ml": 0.5,
+              "dias": 453.0
+            },
+            "sd_750": {
+              "p_cobro": 0.176,
+              "ev": 666.0,
+              "ev_mes": 54.4,
+              "p_ganar": 0.176,
+              "q_dll": 0.318,
+              "q_ml": 0.561,
+              "dias": 257.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.163,
+              "ev": 763.0,
+              "ev_mes": 107.2,
+              "p_ganar": 0.163,
+              "q_dll": 0.469,
+              "q_ml": 0.488,
+              "dias": 149.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.136,
+              "ev": 588.0,
+              "ev_mes": 137.8,
+              "p_ganar": 0.136,
+              "q_dll": 0.592,
+              "q_ml": 0.386,
+              "dias": 90.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.244,
+                "cobra": 0.139,
+                "retiros": 0.244,
+                "cobrado": 151.054,
+                "ev": 55.854,
+                "p_ganar": 0.139,
+                "dias": 119.92,
+                "ev_por_mes": 9.781
+              },
+              "sd_300": {
+                "pasa": 0.263,
+                "cobra": 0.148,
+                "retiros": 0.265,
+                "cobrado": 183.33,
+                "ev": 88.13,
+                "p_ganar": 0.148,
+                "dias": 64.96,
+                "ev_por_mes": 28.49
+              },
+              "sd_400": {
+                "pasa": 0.267,
+                "cobra": 0.146,
+                "retiros": 0.257,
+                "cobrado": 207.693,
+                "ev": 112.493,
+                "p_ganar": 0.146,
+                "dias": 43.378,
+                "ev_por_mes": 54.46
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.123,
+                "cobra": 0.087,
+                "retiros": 0.138,
+                "cobrado": 122.812,
+                "ev": -91.438,
+                "p_ganar": 0.087,
+                "dias": 140.586,
+                "ev_por_mes": -13.659
+              },
+              "sd_600": {
+                "pasa": 0.201,
+                "cobra": 0.14,
+                "retiros": 0.251,
+                "cobrado": 280.169,
+                "ev": 65.919,
+                "p_ganar": 0.14,
+                "dias": 84.76,
+                "ev_por_mes": 16.332
+              }
+            }
+          }
+        }
+      }
+    },
+    "UNIF_COMPLETA_C1_C2_C3": {
+      "sh_base_calibrado": 0.85,
+      "sh_oos_real_19_26": 1.434,
+      "escenarios": {
+        "OOS_Real_10x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.823,
+              "ev": 6632.0,
+              "ev_mes": 296.9,
+              "p_ganar": 0.823,
+              "q_dll": 0.0,
+              "q_ml": 0.151,
+              "dias": 469.0
+            },
+            "sd_750": {
+              "p_cobro": 0.666,
+              "ev": 6861.0,
+              "ev_mes": 533.6,
+              "p_ganar": 0.666,
+              "q_dll": 0.343,
+              "q_ml": 0.162,
+              "dias": 270.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.54,
+              "ev": 6110.0,
+              "ev_mes": 754.3,
+              "p_ganar": 0.54,
+              "q_dll": 0.534,
+              "q_ml": 0.16,
+              "dias": 170.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.459,
+              "ev": 5606.0,
+              "ev_mes": 1005.6,
+              "p_ganar": 0.459,
+              "q_dll": 0.596,
+              "q_ml": 0.196,
+              "dias": 117.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.644,
+                "cobra": 0.538,
+                "retiros": 1.377,
+                "cobrado": 962.379,
+                "ev": 867.179,
+                "p_ganar": 0.538,
+                "dias": 152.313,
+                "ev_por_mes": 119.561
+              },
+              "sd_300": {
+                "pasa": 0.59,
+                "cobra": 0.458,
+                "retiros": 1.12,
+                "cobrado": 873.291,
+                "ev": 778.091,
+                "p_ganar": 0.458,
+                "dias": 83.679,
+                "ev_por_mes": 195.268
+              },
+              "sd_400": {
+                "pasa": 0.518,
+                "cobra": 0.369,
+                "retiros": 0.9,
+                "cobrado": 810.101,
+                "ev": 714.901,
+                "p_ganar": 0.369,
+                "dias": 54.394,
+                "ev_por_mes": 276.001
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.537,
+                "cobra": 0.486,
+                "retiros": 1.16,
+                "cobrado": 1260.888,
+                "ev": 1046.638,
+                "p_ganar": 0.486,
+                "dias": 177.504,
+                "ev_por_mes": 123.825
+              },
+              "sd_600": {
+                "pasa": 0.566,
+                "cobra": 0.485,
+                "retiros": 1.136,
+                "cobrado": 1471.363,
+                "ev": 1257.113,
+                "p_ganar": 0.485,
+                "dias": 107.005,
+                "ev_por_mes": 246.711
+              }
+            }
+          }
+        },
+        "Base_10x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.549,
+              "ev": 3279.0,
+              "ev_mes": 135.7,
+              "p_ganar": 0.549,
+              "q_dll": 0.0,
+              "q_ml": 0.235,
+              "dias": 507.0
+            },
+            "sd_750": {
+              "p_cobro": 0.504,
+              "ev": 4242.0,
+              "ev_mes": 303.9,
+              "p_ganar": 0.504,
+              "q_dll": 0.367,
+              "q_ml": 0.295,
+              "dias": 293.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.398,
+              "ev": 3682.0,
+              "ev_mes": 448.6,
+              "p_ganar": 0.398,
+              "q_dll": 0.54,
+              "q_ml": 0.286,
+              "dias": 172.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.34,
+              "ev": 3308.0,
+              "ev_mes": 610.3,
+              "p_ganar": 0.34,
+              "q_dll": 0.587,
+              "q_ml": 0.3,
+              "dias": 114.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.491,
+                "cobra": 0.369,
+                "retiros": 0.791,
+                "cobrado": 517.517,
+                "ev": 422.317,
+                "p_ganar": 0.369,
+                "dias": 142.462,
+                "ev_por_mes": 62.253
+              },
+              "sd_300": {
+                "pasa": 0.456,
+                "cobra": 0.327,
+                "retiros": 0.701,
+                "cobrado": 518.229,
+                "ev": 423.029,
+                "p_ganar": 0.327,
+                "dias": 77.646,
+                "ev_por_mes": 114.412
+              },
+              "sd_400": {
+                "pasa": 0.415,
+                "cobra": 0.274,
+                "retiros": 0.57,
+                "cobrado": 490.349,
+                "ev": 395.149,
+                "p_ganar": 0.274,
+                "dias": 50.363,
+                "ev_por_mes": 164.768
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.337,
+                "cobra": 0.284,
+                "retiros": 0.594,
+                "cobrado": 596.129,
+                "ev": 381.879,
+                "p_ganar": 0.284,
+                "dias": 167.349,
+                "ev_por_mes": 47.92
+              },
+              "sd_600": {
+                "pasa": 0.412,
+                "cobra": 0.336,
+                "retiros": 0.678,
+                "cobrado": 807.415,
+                "ev": 593.165,
+                "p_ganar": 0.336,
+                "dias": 100.403,
+                "ev_por_mes": 124.065
+              }
+            }
+          }
+        },
+        "Pesimista_05x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.302,
+              "ev": 1200.0,
+              "ev_mes": 50.7,
+              "p_ganar": 0.302,
+              "q_dll": 0.0,
+              "q_ml": 0.335,
+              "dias": 497.0
+            },
+            "sd_750": {
+              "p_cobro": 0.332,
+              "ev": 2177.0,
+              "ev_mes": 160.1,
+              "p_ganar": 0.332,
+              "q_dll": 0.349,
+              "q_ml": 0.428,
+              "dias": 286.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.274,
+              "ev": 2015.0,
+              "ev_mes": 256.7,
+              "p_ganar": 0.274,
+              "q_dll": 0.519,
+              "q_ml": 0.387,
+              "dias": 165.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.223,
+              "ev": 1648.0,
+              "ev_mes": 338.5,
+              "p_ganar": 0.223,
+              "q_dll": 0.601,
+              "q_ml": 0.348,
+              "dias": 102.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.358,
+                "cobra": 0.24,
+                "retiros": 0.46,
+                "cobrado": 292.343,
+                "ev": 197.143,
+                "p_ganar": 0.24,
+                "dias": 131.926,
+                "ev_por_mes": 31.381
+              },
+              "sd_300": {
+                "pasa": 0.356,
+                "cobra": 0.234,
+                "retiros": 0.453,
+                "cobrado": 320.95,
+                "ev": 225.75,
+                "p_ganar": 0.234,
+                "dias": 71.508,
+                "ev_por_mes": 66.297
+              },
+              "sd_400": {
+                "pasa": 0.338,
+                "cobra": 0.202,
+                "retiros": 0.388,
+                "cobrado": 323.815,
+                "ev": 228.615,
+                "p_ganar": 0.202,
+                "dias": 46.62,
+                "ev_por_mes": 102.979
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.216,
+                "cobra": 0.173,
+                "retiros": 0.321,
+                "cobrado": 297.534,
+                "ev": 83.284,
+                "p_ganar": 0.173,
+                "dias": 155.888,
+                "ev_por_mes": 11.219
+              },
+              "sd_600": {
+                "pasa": 0.306,
+                "cobra": 0.231,
+                "retiros": 0.429,
+                "cobrado": 491.958,
+                "ev": 277.708,
+                "p_ganar": 0.231,
+                "dias": 93.467,
+                "ev_por_mes": 62.395
+              }
+            }
+          }
+        },
+        "Nulo_00x": {
+          "ftmo_100k": {
+            "sd_500": {
+              "p_cobro": 0.122,
+              "ev": 23.0,
+              "ev_mes": 1.1,
+              "p_ganar": 0.122,
+              "q_dll": 0.0,
+              "q_ml": 0.509,
+              "dias": 451.0
+            },
+            "sd_750": {
+              "p_cobro": 0.176,
+              "ev": 672.0,
+              "ev_mes": 54.9,
+              "p_ganar": 0.176,
+              "q_dll": 0.313,
+              "q_ml": 0.564,
+              "dias": 257.0
+            },
+            "sd_1000": {
+              "p_cobro": 0.165,
+              "ev": 797.0,
+              "ev_mes": 112.0,
+              "p_ganar": 0.165,
+              "q_dll": 0.47,
+              "q_ml": 0.487,
+              "dias": 149.0
+            },
+            "sd_1250": {
+              "p_cobro": 0.147,
+              "ev": 701.0,
+              "ev_mes": 155.9,
+              "p_ganar": 0.147,
+              "q_dll": 0.554,
+              "q_ml": 0.422,
+              "dias": 94.0
+            }
+          },
+          "lucid": {
+            "50K": {
+              "sd_200": {
+                "pasa": 0.24,
+                "cobra": 0.144,
+                "retiros": 0.254,
+                "cobrado": 157.293,
+                "ev": 62.093,
+                "p_ganar": 0.144,
+                "dias": 119.9,
+                "ev_por_mes": 10.875
+              },
+              "sd_300": {
+                "pasa": 0.271,
+                "cobra": 0.153,
+                "retiros": 0.273,
+                "cobrado": 189.239,
+                "ev": 94.039,
+                "p_ganar": 0.153,
+                "dias": 65.3,
+                "ev_por_mes": 30.242
+              },
+              "sd_400": {
+                "pasa": 0.265,
+                "cobra": 0.143,
+                "retiros": 0.251,
+                "cobrado": 200.537,
+                "ev": 105.337,
+                "p_ganar": 0.143,
+                "dias": 42.731,
+                "ev_por_mes": 51.768
+              }
+            },
+            "150K": {
+              "sd_400": {
+                "pasa": 0.119,
+                "cobra": 0.087,
+                "retiros": 0.141,
+                "cobrado": 125.833,
+                "ev": -88.417,
+                "p_ganar": 0.087,
+                "dias": 140.396,
+                "ev_por_mes": -13.225
+              },
+              "sd_600": {
+                "pasa": 0.201,
+                "cobra": 0.142,
+                "retiros": 0.253,
+                "cobrado": 284.32,
+                "ev": 70.07,
+                "p_ganar": 0.142,
+                "dias": 84.482,
+                "ev_por_mes": 17.418
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "politicas_riesgo_bayes": {
+    "UNIF_ESCALONADA_C1_C2": {
+      "pesos_bayes": {
+        "Nulo_00x": 0.25,
+        "Pesimista_05x": 0.45,
+        "Base_10x": 0.3
+      },
+      "ftmo_100k": {
+        "recomendado": "sd_500",
+        "tabla": {
+          "sd_500": {
+            "ev_bayes_mes": 63.2,
+            "ev_base_mes": 134.9,
+            "ev_pes05_mes": 50.2,
+            "ev_nulo_mes": 0.7,
+            "q_dll_base": 0.0,
+            "p_cobro_base": 0.549,
+            "pasa_guardas": true
+          },
+          "sd_750": {
+            "ev_bayes_mes": 176.1,
+            "ev_base_mes": 302.7,
+            "ev_pes05_mes": 159.3,
+            "ev_nulo_mes": 54.4,
+            "q_dll_base": 0.37,
+            "p_cobro_base": 0.504,
+            "pasa_guardas": false
+          },
+          "sd_1000": {
+            "ev_bayes_mes": 275.2,
+            "ev_base_mes": 442.9,
+            "ev_pes05_mes": 256.8,
+            "ev_nulo_mes": 107.2,
+            "q_dll_base": 0.537,
+            "p_cobro_base": 0.394,
+            "pasa_guardas": false
+          },
+          "sd_1250": {
+            "ev_bayes_mes": 353.6,
+            "ev_base_mes": 591.8,
+            "ev_pes05_mes": 314.8,
+            "ev_nulo_mes": 137.8,
+            "q_dll_base": 0.605,
+            "p_cobro_base": 0.329,
+            "pasa_guardas": false
+          }
+        }
+      },
+      "lucid": {
+        "recomendado": {
+          "50K": "sd_400",
+          "150K": "sd_600"
+        },
+        "tabla": {
+          "50K": {
+            "sd_200": {
+              "ev_bayes_mes": 36.1,
+              "ev_base_mes": 63.8,
+              "ev_pes05_mes": 32.2,
+              "ev_nulo_mes": 9.8,
+              "p_ganar_base": 0.369,
+              "pasa_guardas": true
+            },
+            "sd_300": {
+              "ev_bayes_mes": 71.9,
+              "ev_base_mes": 116.6,
+              "ev_pes05_mes": 66.1,
+              "ev_nulo_mes": 28.5,
+              "p_ganar_base": 0.327,
+              "pasa_guardas": true
+            },
+            "sd_400": {
+              "ev_bayes_mes": 112.5,
+              "ev_base_mes": 169.0,
+              "ev_pes05_mes": 107.1,
+              "ev_nulo_mes": 54.5,
+              "p_ganar_base": 0.28,
+              "pasa_guardas": true
+            }
+          },
+          "150K": {
+            "sd_400": {
+              "ev_bayes_mes": 15.8,
+              "ev_base_mes": 46.6,
+              "ev_pes05_mes": 11.7,
+              "ev_nulo_mes": -13.7,
+              "p_ganar_base": 0.294,
+              "pasa_guardas": true
+            },
+            "sd_600": {
+              "ev_bayes_mes": 68.9,
+              "ev_base_mes": 121.9,
+              "ev_pes05_mes": 62.8,
+              "ev_nulo_mes": 16.3,
+              "p_ganar_base": 0.337,
+              "pasa_guardas": true
+            }
+          }
+        }
+      }
+    },
+    "UNIF_COMPLETA_C1_C2_C3": {
+      "pesos_bayes": {
+        "Nulo_00x": 0.25,
+        "Pesimista_05x": 0.45,
+        "Base_10x": 0.3
+      },
+      "ftmo_100k": {
+        "recomendado": "sd_500",
+        "tabla": {
+          "sd_500": {
+            "ev_bayes_mes": 63.8,
+            "ev_base_mes": 135.7,
+            "ev_pes05_mes": 50.7,
+            "ev_nulo_mes": 1.1,
+            "q_dll_base": 0.0,
+            "p_cobro_base": 0.549,
+            "pasa_guardas": true
+          },
+          "sd_750": {
+            "ev_bayes_mes": 176.9,
+            "ev_base_mes": 303.9,
+            "ev_pes05_mes": 160.1,
+            "ev_nulo_mes": 54.9,
+            "q_dll_base": 0.367,
+            "p_cobro_base": 0.504,
+            "pasa_guardas": false
+          },
+          "sd_1000": {
+            "ev_bayes_mes": 278.1,
+            "ev_base_mes": 448.6,
+            "ev_pes05_mes": 256.7,
+            "ev_nulo_mes": 112.0,
+            "q_dll_base": 0.54,
+            "p_cobro_base": 0.398,
+            "pasa_guardas": false
+          },
+          "sd_1250": {
+            "ev_bayes_mes": 374.4,
+            "ev_base_mes": 610.3,
+            "ev_pes05_mes": 338.5,
+            "ev_nulo_mes": 155.9,
+            "q_dll_base": 0.587,
+            "p_cobro_base": 0.34,
+            "pasa_guardas": false
+          }
+        }
+      },
+      "lucid": {
+        "recomendado": {
+          "50K": "sd_400",
+          "150K": "sd_600"
+        },
+        "tabla": {
+          "50K": {
+            "sd_200": {
+              "ev_bayes_mes": 35.5,
+              "ev_base_mes": 62.3,
+              "ev_pes05_mes": 31.4,
+              "ev_nulo_mes": 10.9,
+              "p_ganar_base": 0.369,
+              "pasa_guardas": true
+            },
+            "sd_300": {
+              "ev_bayes_mes": 71.7,
+              "ev_base_mes": 114.4,
+              "ev_pes05_mes": 66.3,
+              "ev_nulo_mes": 30.2,
+              "p_ganar_base": 0.327,
+              "pasa_guardas": true
+            },
+            "sd_400": {
+              "ev_bayes_mes": 108.7,
+              "ev_base_mes": 164.8,
+              "ev_pes05_mes": 103.0,
+              "ev_nulo_mes": 51.8,
+              "p_ganar_base": 0.274,
+              "pasa_guardas": true
+            }
+          },
+          "150K": {
+            "sd_400": {
+              "ev_bayes_mes": 16.1,
+              "ev_base_mes": 47.9,
+              "ev_pes05_mes": 11.2,
+              "ev_nulo_mes": -13.2,
+              "p_ganar_base": 0.284,
+              "pasa_guardas": true
+            },
+            "sd_600": {
+              "ev_bayes_mes": 69.7,
+              "ev_base_mes": 124.1,
+              "ev_pes05_mes": 62.4,
+              "ev_nulo_mes": 17.4,
+              "p_ganar_base": 0.336,
+              "pasa_guardas": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

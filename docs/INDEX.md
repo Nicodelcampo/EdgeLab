@@ -32,10 +32,10 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1891 |
+| `docs/research` | 1892 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
-| `raiz` | 12 |
+| `raiz` | 13 |
 
 ## Familias en `docs/research` (por actividad reciente)
 
