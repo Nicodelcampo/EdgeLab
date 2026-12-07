@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-383 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+384 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -155,6 +155,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `EXTERNAS_ESCALA_A5` |  | EXTERNAS_A5 | 202 | — | — | F-EXTERNAS-ESCALA-GAUSSIAN-H4 (PISTA_VIVA) | `externas_escala_a5_20261130` |
 | `EXTERNAS_ESTRUCTURALES` |  | — | 8 | — | — | — | — |
 | `EXTERNAS_ESTRUCTURALES_A5` |  | EXTERNAS_A5 | 16 | — | — | F-EXTERNAS-ESTRUCTURALES-REFUTADA (NO_REPETIR) | `externas_estructurales_a5_20261118` |
+| `FABRICA_FRECUENTE_PROP_V4` |  | FABRICA_PRIMAS_PROP_V3, FABRICA_PRIMAS_PROP_V2, MOTOR_PROP_RETIROS | 2 | — | — | — | — |
 | `FABRICA_PRIMAS_PROP` |  | MOTOR_SWING_MULTIACTIVO_PROP, FX_MACRO_FIX_20Y, TESOROS_FIN_DE_MES | 2 | — | — | — | — |
 | `FABRICA_PRIMAS_PROP_V2` |  | FABRICA_PRIMAS_PROP, MACRO_RISK_PREMIA | 2 | — | — | — | — |
 | `FABRICA_PRIMAS_PROP_V3` |  | FABRICA_PRIMAS_PROP_V2, FABRICA_PRIMAS_PROP, PRE_FOMC_LIMPIO_20Y | 2 | — | — | — | — |

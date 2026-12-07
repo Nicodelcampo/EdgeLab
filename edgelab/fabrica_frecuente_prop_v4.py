@@ -36,6 +36,7 @@ from edgelab.fabrica_primas_prop import (  # noqa: E402
     aplicar_posiciones_y_costos_d1,
 )
 from edgelab.fabrica_primas_prop_v2 import _rf_diaria  # noqa: E402
+from edgelab.fabrica_primas_prop_v2 import _cargar_yahoo_v2 as _cargar_yahoo_v4  # noqa: E402
 from edgelab.holdout import a5_bloque  # noqa: E402
 from edgelab.motor_prop_retiros import _ejecutar_salida_k40  # noqa: E402
 from edgelab.research.m1_intradia import leer_m1nt8  # noqa: E402
@@ -46,23 +47,6 @@ LONDON_FX_INSTS: tuple[str, ...] = ("6E", "6B")
 NOISE_BAND_INSTS: tuple[str, ...] = ("GC", "CL", "ZB", "6E")
 BONOS_METALES_ETFS: tuple[str, ...] = ("TLT", "IEF", "GLD", "DBC", "HYG", "LQD")
 TODOS_YAHOO_V4: tuple[str, ...] = tuple(dict.fromkeys((*FX_PARES, "SHY", *BONOS_METALES_ETFS)))
-
-
-def _cargar_yahoo_v4(primas_dir: Path | None = None, fecha_fin: int = 20260930) -> dict[str, pd.DataFrame]:
-    if fecha_fin >= 20261001:
-        raise ValueError(f"Violacion TERMINAL en fecha_fin={fecha_fin}")
-    base = primas_dir or (ROOT / "data/fabrica_primas_prop")
-    out: dict[str, pd.DataFrame] = {}
-    for sym in TODOS_YAHOO_V4:
-        fp = base / f"{sym}.parquet"
-        if not fp.exists():
-            continue
-        df = pd.read_parquet(fp)
-        df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-        if "fecha" not in df.columns:
-            df["fecha"] = df.index.strftime("%Y%m%d").astype(np.int64)
-        out[sym] = df.loc[df["fecha"] <= fecha_fin, ["o", "h", "l", "c", "v", "fecha"]].sort_index()
-    return out
 
 
 def _prep_sesiones_m1(df_m1: pd.DataFrame) -> dict[str, Any]:
