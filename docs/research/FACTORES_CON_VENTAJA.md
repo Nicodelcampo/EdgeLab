@@ -950,7 +950,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (88)
+## NO_REPETIR (89)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -969,6 +969,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/cripto_builder_v3_20261206/RESULTADO.md
   - Siguiente: Mantener v2 como versión de cartera; el netting de señales es lo único transferible. No abrir el HOLDOUT A5 de v3 encima del de v2 ya leído
   - Evidencia: `docs/research/cripto_builder_v3_20261206/RESULTADO.md`
+- **Motor intradía unificado sin overnight para retiros de prop: Gap ATR, ORB30, NR7 STOP y C2VZ Globex en 6 futuros CME, con selección decorrelacionada y simulador K28 de prop** (`F-MOTOR-PROP-RETIROS`, 2026-12-06, sesion)
+  - Efecto: NO_CONFIRMA. Las 30 celdas cumplen fricción/R <= 0,08, pero lo mejor es GAP_FADE en RTY (Sharpe 0,39) y NR7 en CL (0,31). Gap fade y continuación en NQ, GC e YM dan negativo
+  - Dónde: docs/research/motor_prop_retiros_20261206/RESULTADO.md
+  - Siguiente: No relanzar la unión de bloques intradía para prop sin un bloque con señal propia confirmada; la fricción baja no alcanza
+  - Evidencia: `docs/research/motor_prop_retiros_20261206/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
