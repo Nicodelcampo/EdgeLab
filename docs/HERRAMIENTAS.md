@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-923 scripts.
+924 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -784,6 +784,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_cripto_hibrido_v31d_v24h.py` | Runner EF3 de CRIPTO_HIBRIDO_V31D_V24H (50% V3_1D [1.00x re-neutralizado] + 50% V2_4H_SQZ + Re-Peg 15m). |
 | `tools/run_cripto_v2_pre2021_y_15m.py` | Runner pre-registrado de CRIPTO_BUILDER_V2_PRE2021 (EF3) + Calibracion intradia 15m. |
 | `tools/run_edge_factory_census.py` | (sin docstring) |
+| `tools/run_fabrica_frecuente_prop_v4.py` | Runner EF2/EF3 de FABRICA_FRECUENTE_PROP_V4 (Tanda 4 alta frecuencia ortogonal, HOLDOUT A5 sellado). |
 | `tools/run_fabrica_primas_prop.py` | Runner EF2/EF3 de FABRICA_PRIMAS_PROP (2 pruebas BH en DESC+REP; HOLDOUT A5 y >= 2026-10-01 sellados). |
 | `tools/run_fabrica_primas_prop_v2.py` | Runner EF2/EF3 de FABRICA_PRIMAS_PROP_V2 (Tanda 2, HOLDOUT A5 y >= 2026-10-01 sellados). |
 | `tools/run_fabrica_primas_prop_v3.py` | Runner EF2/EF3 de FABRICA_PRIMAS_PROP_V3 (Tanda 3 sin sesgo equity, HOLDOUT A5 y >= 2026-10-01 sellados). |
