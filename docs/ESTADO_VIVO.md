@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `866` campanas / `538,665,735` pruebas registradas
+- Contador global: `868` campanas / `538,665,790` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -30,10 +30,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
   - `F-CRIPTO-BUILDER-4H-PRE2021` (2026-12-05): Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un control de…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (90 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (91 vigentes en FACTORES.jsonl)
 - `F-MOTOR-SWING-PROP` (2026-12-06): Motor swing D1 para prop: IBS largo con tendencia, TSMOM, Donchian 55/20 y ex…
 - `F-MOTOR-PROP-RETIROS` (2026-12-06): Motor intradía unificado sin overnight para retiros de prop: Gap ATR, ORB30,…
 - `F-MOTOR-BUILDER-REP-FX` (2026-12-06): 8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP con…
+- `F-LUXIMB-RETROCESO-EN-SECUENCIA` (2026-12-06): Retroceso límite a zona LUX-IMB dentro de una secuencia de reacciones en tend…
 - `F-FX-STOP-USDJPY-DESC` (2026-12-06): Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing
 - `F-CRIPTO-BUILDER-V3` (2026-12-06): Cripto v3: v2 más AroonOsc, -NATR20 y netting de señales (1D y 4H)
 - `F-PROCESO-GENERADOR-V3-SIN-VENTAJA` (2026-12-05): Generador viable multiclase v3 (reglas de sesión genéricas: reversión tras no…
@@ -60,13 +61,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-Z-RTY-REP-COLAPSA` (2026-11-24): Z (ZetaTrend) en Russell M2K — supera a F-Z-TRANSFER-RTY
 - `F-RQ6-ES-NQ` (2026-11-24): RQ6 ES/NQ
 - `F-RQ2-ES-NQ` (2026-11-24): RQ2 ES/NQ
-- `F-PREAPERTURA-NQ-INTENTO1-SUBMINUTO` (2026-11-24): PREAPERTURA-NQ Intento 1
-- `F-PREAPERTURA-INTENTO0` (2026-11-24): PREAPERTURA Intento 0 (NQ_OP_SAL, GC_OP_SAL, ES/YM)
-- Ver lista completa `NO_REPETIR` (90) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (91) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 40 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 41 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

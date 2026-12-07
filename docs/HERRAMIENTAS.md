@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-920 scripts.
+921 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -589,6 +589,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/luximb_parity/luximb_recalculo_canonico_release.py` | Recálculo del candidato LUX-IMB (regla del visor, congelada el 2026-10-21) sobre el release canónico de Kaggle con costos canónicos. |
 | `tools/luximb_parity/parity_luximb.py` | Paridad NT8 -> Python del ImbalanceDetectorLuxAlgoMTF (OG/VI sobre velas M1), en tres capas. |
 | `tools/luximb_parity/vi_coincidentes_reaccion_rep.py` | Prueba pre-registrada (`docs/research/luximb_parity_20261020/PREREGISTRO_VI_COINCIDENTES_REACCION_20261022.md`): ¿los VI del |
+| `tools/luximb_reacciones_pb.py` | LXR-PB (pre-registro: docs/research/luximb_reacciones_pb_20261206/PREREGISTRO.md). |
 | `tools/m1_intradia.py` | ORB y pre-rango 08:12 sobre M1 de Dukascopy en Kaggle (edgelab/research/m1_intradia.py). |
 | `tools/m1_largo.py` | M1 real de futuros (NT8, 2006 → frontera) sobre las estrategias externas y prueba de régimen análogo |
 | `tools/m1_relval_eventos_20261127.py` | M1-RELVAL-EVENTOS-20Y: Dispersión Cross-Índice, Overnight vs RTH, Pre-FOMC y Varianza Realizada M1 (2006-2026-09). |
