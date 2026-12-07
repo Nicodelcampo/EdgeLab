@@ -970,10 +970,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (92)
+## NO_REPETIR (93)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
+  - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
+  - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
+  - Siguiente: No repetir el timing desmediado sobre este universo; la canasta maestra empírica (N_eff 4,6) sigue sin este motor
+  - Evidencia: `docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md`
 - **Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing** (`F-FX-STOP-USDJPY-DESC`, 2026-12-06, sesion)
   - Efecto: NO_CONFIRMA: canasta Sharpe neto -0,03 contra nulos sintéticos de mediana 0,30 (p 1,0); lo que daba ruptura era el drift largo de USDJPY
   - Dónde: docs/research/fx_stop_usdjpy_desc_20261206/RESULTADO.md
