@@ -370,10 +370,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (58)
+## PALANCA_DE_DISENO (59)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Simulador unificado causal de EdgeLab para prop: 21 fuentes reales, bandas de confianza C1–C4, walk-forward 2015–2026-09 sin reoptimizar y política de riesgo diario B*** (`F-SIMULADOR-UNIFICADO-PROP`, 2026-12-07, sesion)
+  - Efecto: Diagnóstico sin pruebas nuevas. Retención OOS por banda: C1 0,75, C2 0,41, C3 0,74, C4 -0,39. Walk-forward: sólo C1 Sharpe 1,15 (t 3,43); C1+C2 1,25 (t 3,71); con C3 1,24; control C4 0,22 con MDD -40 %. Agregar C2 y C3 suma poco Sharpe sobre C1. La banda calibrada sí separa lo que retiene de lo que no
+  - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
+  - Siguiente: Usar la banda C1–C4 calibrada para dar tamaño en prop: C4 no entra; C2/C3 sólo con peso reducido. El Sharpe por banda incluye DESC usado para elegir: el forward es la confirmación
+  - Evidencia: `docs/research/simulador_unificado_prop_20261207/RESULTADO.md`
 - **Compuerta de potencia K27 para un tercer frente (Macro_MVC, MVC1, MVC4, MetaSimu)** (`F-TERCER-FRENTE-K27`, 2026-12-06, sesion)
   - Efecto: Ninguno llega a potencia en HOLDOUT A5: 0,12 a 0,22 (n requerido 408 a 1.638). Sumar MVC a cripto y Carril 2 baja el MDD (-6,7 % a -4,6 %) sin mejorar el Sharpe (1,44 a 1,50)
   - Dónde: docs/research/tercer_frente_k27_20261206/ANALISIS_K27_TERCER_FRENTE.md
