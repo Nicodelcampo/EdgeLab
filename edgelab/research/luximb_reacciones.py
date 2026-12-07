@@ -34,7 +34,8 @@ GRILLA = dict(w=[2, 3, 5], vida=[60, 240, 500], pen=[0.25, 0.5, 1.0, 2.0], tol=[
               L=[30], vuelta=[2.0, 3.0, 5.0], M=[15, 30, 60], n_min=[2, 3], gap=[120, 240, 480], tendencia=[1])
 
 
-def versiones(grilla: dict = GRILLA):
+def versiones(grilla: dict | None = None):
+    grilla = GRILLA if grilla is None else grilla
     claves = list(grilla)
     for vals in itertools.product(*(grilla[k] for k in claves)):
         yield dict(zip(claves, vals))

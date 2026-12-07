@@ -30,5 +30,7 @@ def test_no_hay_paginas_competidoras_en_el_visor():
 # (decision 2026-10-14, ver docs/DECISIONES_20261014.md). Cualquier otra pagina nueva sigue siendo una pagina competidora.
     # 2026-11-08: espejo_macro_10t.html (detector de espejos macro en velas de 10 ticks, commit 70a37308, trabajo de espejos pedido por
     # Nico) es de la misma familia de herramientas de juicio de espejo: se declara como excepcion explicita, no es un visor competidor.
+    # 2026-12-07: luximb_reacciones.html (detector de secuencias de picos sobre zonas LUX-IMB con sliders, commit 07656fefe) es una
+    # herramienta de juicio visual de la familia LUX-IMB, no un visor competidor: se declara como excepción explícita.
     assert html == ["blind_espejo.html", "espejo_macro_10t.html", "espejo_triads.html", "index.html", "index_invariant.html",
-                    "spec_review.html", "store_viewer.html"], html
+                    "luximb_reacciones.html", "spec_review.html", "store_viewer.html"], html

@@ -710,7 +710,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (47)
+## EN_SEGUIMIENTO (48)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -724,6 +724,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/cripto_pre2021_universo_completo_20261206/RESULTADO.md
   - Siguiente: Operar V2 (no el híbrido); auditar fills en alts de rango 11-25 antes de escalar
   - Evidencia: `docs/research/cripto_pre2021_universo_completo_20261206/RESULTADO.md`
+- **Cartera congelada 70 % Carril2_Sell15 + 30 % INTRADIA8, lectura única en TERMINAL (2026-10-01 a 2026-11-23, 38 sesiones)** (`F-COMBINACION-TERMINAL-C2-INTRADIA8`, 2026-12-06, sesion)
+  - Efecto: Cartera -2,56 % (Sharpe -1,43): Carril 2 sola -4,16 %, INTRADIA8 +3,04 %; correlación diaria entre patas -0,54. 38 sesiones no tienen potencia para confirmar ni refutar
+  - Dónde: docs/research/combinacion_terminal_20261206/RESULTADO.md
+  - Siguiente: Seguir en forward con e-proceso; no re-ponderar con este tramo (sería ajuste post-hoc sobre el TERMINAL)
+  - Evidencia: `docs/research/combinacion_terminal_20261206/RESULTADO.md`
 - **Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases con roll ajustado, sin ETF** (`F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA`, 2026-12-05, humano)
   - Efecto: Sharpe 0,15 (t 0,51) en DESC+REP 2010–2025, contra 0,66 con ETF; las reglas H1 genéricas pierden por costo en todas las clases y las D1 rondan cero salvo la reversión de corto plazo en índices
   - Dónde: familia METASIMU_FUTUROS
