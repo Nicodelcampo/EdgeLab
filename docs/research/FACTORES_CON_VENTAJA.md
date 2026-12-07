@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (72)
+## PISTA_VIVA (73)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido 2026-10-01 a 2026-12-03** (`F-U1-CRUZADO-HOLDOUT-20261206`, 2026-12-07, sesion)
+  - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48)
+  - Dónde: docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md
+  - Siguiente: Seguir en forward con el e-proceso hasta que decida; R medio 0,09 con cola de -2,5 R por operación: dar tamaño mínimo hasta que el e-proceso confirme
+  - Evidencia: `docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/areas_expansion_20261022/u1/ACTA_APERTURA_U1_CRUZADO_20261207.md`
 - **Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio causal en DESC: Sharpe > 0,15, 2x > 0, cola izquierda |corr| <= 0,25)** (`F-FABRICA-PRIMAS-PROP-V1`, 2026-12-06, sesion)
   - Efecto: CONFIRMA. Pasa sólo calendario de flujos (C1): DESC 1,18, REP 0,63, DR 1,04 (t 3,53), p placebo 0,02, corr 0,04 con Carril 2. XSEC FX G10, XSEC CME no equity, SQX no equity y CTA no equity/FX caen a C4
   - Dónde: docs/research/fabrica_primas_prop_20261206/RESULTADO.md
@@ -370,7 +375,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (59)
+## PALANCA_DE_DISENO (60)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -379,6 +384,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
   - Siguiente: Usar la banda C1–C4 calibrada para dar tamaño en prop: C4 no entra; C2/C3 sólo con peso reducido. El Sharpe por banda incluye DESC usado para elegir: el forward es la confirmación
   - Evidencia: `docs/research/simulador_unificado_prop_20261207/RESULTADO.md`
+- **Motor de régimen en 2 etapas (descubrimiento reciente + réplica inmediata congelada) que codifica el proceso que produjo U1-CRUZADO, con nulo de volteo de signo por sesión** (`F-MOTOR-REGIMEN-2ETAPAS`, 2026-12-07, sesion)
+  - Efecto: Pool A (100 estrategias EdgeLab): sobrevivientes 0,31 por fold contra 0,13 del nulo (FDR empírico 42 %); motor incondicional Sharpe 0,43, peor que el estático Top-5 (1,40) y que 1 etapa (1,46). Pool B (grilla 540 celdas): sobrevivientes 0,19 contra 0,26 del nulo (FDR 100 %): la selección por régimen no supera al azar
+  - Dónde: docs/research/motor_regimen_2etapas_20261207/RESULTADO_MOTOR_REGIMEN.md
+  - Siguiente: El proceso de dos etapas no es un generador de edges por sí solo: sobre grilla genérica su tasa de falsos es ~100 %. Usarlo sólo con idea económica previa y filtro de meseta, como en U1
+  - Evidencia: `docs/research/motor_regimen_2etapas_20261207/RESULTADO_MOTOR_REGIMEN.md`, `docs/research/motor_regimen_2etapas_20261207/MAPA_PROCESO_U1_Y_MOTOR_REGIMEN.md`
 - **Compuerta de potencia K27 para un tercer frente (Macro_MVC, MVC1, MVC4, MetaSimu)** (`F-TERCER-FRENTE-K27`, 2026-12-06, sesion)
   - Efecto: Ninguno llega a potencia en HOLDOUT A5: 0,12 a 0,22 (n requerido 408 a 1.638). Sumar MVC a cripto y Carril 2 baja el MDD (-6,7 % a -4,6 %) sin mejorar el Sharpe (1,44 a 1,50)
   - Dónde: docs/research/tercer_frente_k27_20261206/ANALISIS_K27_TERCER_FRENTE.md
