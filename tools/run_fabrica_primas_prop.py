@@ -30,6 +30,7 @@ from edgelab.fabrica_primas_prop import (  # noqa: E402
 )
 from edgelab.holdout import exigir_sin_holdout_no_abierto  # noqa: E402
 from registro_global import exigir_contada  # noqa: E402
+from run_motor_swing_prop import _bh_qvalues  # noqa: E402
 
 OUT = ROOT / "docs/research/fabrica_primas_prop_20261206"
 PRE = "docs/research/fabrica_primas_prop_20261206/PREREGISTRO.md"
@@ -61,19 +62,6 @@ BELIEFS_BASE = {
 
 def _norm_cdf(z: float) -> float:
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
-
-
-def _bh_qvalues(p_vals: list[float]) -> list[float]:
-    m = len(p_vals)
-    idx = np.argsort(p_vals)
-    q = np.empty(m, dtype=np.float64)
-    prev = 1.0
-    for rank in range(m - 1, -1, -1):
-        i = idx[rank]
-        val = min(prev, p_vals[i] * m / (rank + 1))
-        q[i] = val
-        prev = val
-    return q.tolist()
 
 
 def _stats_serie(s: pd.Series, n_placebos: int = 50, seed: int = 20261206) -> dict:
