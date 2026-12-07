@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (71)
+## PISTA_VIVA (72)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md
   - Siguiente: La estacionalidad de metales y energía es la candidata ortogonal; dual momentum no diversifica a Carril 2. Las tres patas necesitan HOLDOUT A5
   - Evidencia: `docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md`
+- **Fábrica de primas para prop, tanda 4 de alta frecuencia: fade overnight-intradía, London fix FX, banda de ruido no equity, momentum activo bonos/metales, tendencia FX G10** (`F-FABRICA-FRECUENTE-PROP-V4`, 2026-12-06, sesion)
+  - Efecto: CONFIRMA por una sola familia: momentum activo de bonos y metales, DR 0,80 (t 2,7), DESC 0,54 y REP 1,89, p placebo 0,098, corr 0,06 con Carril 2. Las tres intradía dan Sharpe -1,1 a -2,2 (t hasta -7,7): la fricción se las come. Tendencia FX G10, -0,47
+  - Dónde: docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md
+  - Siguiente: Bonos/metales y estacionalidad de metales/energía (v2) pueden compartir fuente: medir su correlación antes de contarlas como dos patas; las tres intradía no se repiten sin bajar la fricción
+  - Evidencia: `docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md`
 - **El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lectura única de REP en NQ, ES y YM (p_Fisher 0,029, v2 con la evaluación corregida; la v1 de 0,034 era artefacto de huecos entre meses)** (`F-MOTOR-MINI-BUILDER-INDICES-REP`, 2026-12-05, sesion)
   - Efecto: R/op neto real en REP: ES +0,089 (p 0,025), NQ +0,066 (p 0,10), YM +0,008 (p 0,35); ninguna regla sola significativa
   - Dónde: Futuros M1NT8 NQ, ES, YM (1h, 2008-2025 REP A5)

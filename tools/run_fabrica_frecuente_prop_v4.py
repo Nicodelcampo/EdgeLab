@@ -28,6 +28,7 @@ from edgelab.fabrica_primas_prop_v2 import generar_familias_v2_dr  # noqa: E402
 from edgelab.fabrica_primas_prop_v3 import tamizar_v3_ortogonal  # noqa: E402
 from edgelab.holdout import exigir_sin_holdout_no_abierto  # noqa: E402
 from registro_global import exigir_contada  # noqa: E402
+from run_fabrica_primas_prop_v2 import _armar_viva  # noqa: E402
 
 OUT = ROOT / "docs/research/fabrica_frecuente_prop_v4_20261206"
 PRE = "docs/research/fabrica_frecuente_prop_v4_20261206/PREREGISTRO.md"
@@ -47,36 +48,6 @@ BELIEFS_V4 = {
     "FAM_BONOS_METALES_MOM_ACTIVO": 0.35,
     "FAM_FX_G10_TREND_ACTIVO": 0.35,
 }
-
-
-def _armar_viva(
-    df_win: pd.DataFrame,
-    low_exc_c2: pd.Series,
-    weights: dict[str, float],
-    mult_creencia: float,
-) -> tuple[np.ndarray, np.ndarray, dict]:
-    sub = df_win[list(weights.keys())].fillna(0.0)
-    idx = sub.index
-    c2_sd = max(float(sub["Carril2_Sell16"].std(ddof=1)), 1e-12) if "Carril2_Sell16" in sub.columns else 1.0
-    c2_lex = low_exc_c2.reindex(idx).fillna(0.0).to_numpy(dtype=np.float64) / c2_sd
-
-    y_p = np.zeros(len(sub), dtype=np.float64)
-    l_exc = np.zeros(len(sub), dtype=np.float64)
-    for col, w in weights.items():
-        raw = sub[col].to_numpy(dtype=np.float64)
-        sd = max(float(raw.std(ddof=1)), 1e-12)
-        norm = raw / sd
-        cal, _ = CO.recentrar_serie(norm, sh_tgt=BELIEFS_V4[col] * mult_creencia, ann=252.0)
-        y_p += w * cal
-        if col == "Carril2_Sell16":
-            l_exc += w * c2_lex
-        else:
-            l_exc += w * (0.35 * np.minimum(cal, 0.0))
-
-    sd_p = max(float(np.std(y_p, ddof=1)), 1e-12)
-    yn = y_p / sd_p
-    lwn = np.minimum(yn + (l_exc / sd_p), np.minimum(yn, 0.0))
-    return yn, lwn, V1_RUN._stats_serie(pd.Series(yn, index=idx))
 
 
 def _pesos_tope25(cols: list[str]) -> dict[str, float]:
