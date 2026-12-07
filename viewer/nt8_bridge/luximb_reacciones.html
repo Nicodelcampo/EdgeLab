@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>EdgeLab — LuxImb: secuencias de reacciones</title>
+<style>
+  body { margin: 0; font: 12px system-ui, sans-serif; background: #fff; color: #111; display: flex; height: 100vh; }
+  #panel { width: 270px; padding: 10px; border-right: 1px solid #ddd; overflow-y: auto; box-sizing: border-box; }
+  #main { flex: 1; position: relative; }
+  #chart { position: absolute; inset: 0; }
+  #ov { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+  h3 { margin: 4px 0 8px; font-size: 13px; }
+  .row { margin: 7px 0; }
+  .row label { display: flex; justify-content: space-between; }
+  .row input[type=range] { width: 100%; }
+  .help { color: #666; font-size: 11px; }
+  button { margin: 2px 2px 2px 0; font-size: 11px; }
+  #stats { background: #f4f4f5; padding: 6px; border-radius: 4px; margin: 8px 0; }
+  #vid { font-family: monospace; font-size: 10px; word-break: break-all; }
+  select { width: 100%; }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h3>LuxImb · secuencias de reacciones</h3>
+  <div class="row"><select id="asset"></select></div>
+  <div class="row"><b>Versiones guardadas</b><br>
+    <button data-pre='{}'>Base</button>
+    <button data-pre='{"ida":2,"vuelta":2}'>Sensible</button>
+    <button data-pre='{"w":5,"ida":5,"vuelta":5}'>Estricta</button>
+    <button data-pre='{"n_min":3}'>3+ reacciones</button>
+    <button data-pre='{"vida":60,"pen":0.5,"tol":0}'>Zonas frescas</button>
+  </div>
+  <div id="sliders"></div>
+  <div class="row"><label><span>Exigir tendencia (pico más alto/bajo)</span><input type="checkbox" id="tendencia" checked></label></div>
+  <div class="row"><label><span>Mostrar todas las zonas</span><input type="checkbox" id="todas" checked></label></div>
+  <div id="stats"></div>
+  <div class="row"><button id="prev">◀ secuencia</button><button id="next">secuencia ▶</button></div>
+  <div class="row help">Versión (para pedirla en el embudo):</div>
+  <div id="vid"></div>
+  <p class="help">Verde = soporte (picos bajos en tendencia alcista), naranja = resistencia. Triángulo = pico que reaccionó; el tramo
+  grueso es la zona en la que reaccionó. Línea vertical punteada = vela en que la secuencia queda DETECTADA (causal). Hora: ART (UTC−3).
+  Lógica: <code>edgelab/research/luximb_reacciones.py</code> (paridad exacta con este visor).</p>
+</div>
+<div id="main"><div id="chart"></div><canvas id="ov"></canvas></div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="luximb_reacciones.js"></script>
+<script>
+var SL = [
+  ["w", "Semiventana del pico (velas)", 1, 10, 1, "fractal: velas a cada lado"],
+  ["vida", "Vida de la zona (min)", 15, 1440, 15, "desde que nace la zona"],
+  ["pen", "Penetración permitida (pts)", 0, 5, 0.25, "cuánto puede entrar el pico desde el borde"],
+  ["tol", "Casi-toque (pts)", 0, 3, 0.25, "el pico puede quedar a esta distancia sin tocar"],
+  ["ida", "Distancia de la que viene (pts)", 0.5, 15, 0.5, "el precio estuvo a ≥ esto del borde antes"],
+  ["L", "…dentro de las últimas (velas)", 5, 120, 5, ""],
+  ["vuelta", "Distancia a la que se aleja (pts)", 0.5, 15, 0.5, "para contar como interacción"],
+  ["M", "…dentro de las siguientes (velas)", 5, 120, 5, ""],
+  ["n_min", "Reacciones mínimas por secuencia", 2, 6, 1, ""],
+  ["gap", "Separación máxima entre reacciones (velas)", 30, 960, 30, ""]
+];
+var OFF = -3 * 3600, P = Object.assign({}, LXR.DEFAULT), D = null, R = null, chart, series, cur = -1;
+var box = document.getElementById("sliders");
+SL.forEach(function (s) {
+  var d = document.createElement("div"); d.className = "row";
+  d.innerHTML = '<label><span>' + s[1] + '</span><b id="v_' + s[0] + '"></b></label><input type="range" id="s_' + s[0] + '" min="' + s[2] + '" max="' + s[3] + '" step="' + s[4] + '">' + (s[5] ? '<div class="help">' + s[5] + '</div>' : "");
+  box.appendChild(d);
+  d.querySelector("input").addEventListener("input", function (e) { P[s[0]] = +e.target.value; run(); });
+});
+document.getElementById("tendencia").addEventListener("change", function (e) { P.tendencia = e.target.checked ? 1 : 0; run(); });
+document.getElementById("todas").addEventListener("change", draw);
+document.querySelectorAll("[data-pre]").forEach(function (b) {
+  b.addEventListener("click", function () { P = Object.assign({}, LXR.DEFAULT, JSON.parse(b.dataset.pre)); syncUI(); run(); });
+});
+function syncUI() {
+  SL.forEach(function (s) { document.getElementById("s_" + s[0]).value = P[s[0]]; document.getElementById("v_" + s[0]).textContent = P[s[0]]; });
+  document.getElementById("tendencia").checked = !!P.tendencia;
+}
+function run() {
+  if (!D) return; syncUI();
+  R = LXR.detectar(D.t, D.h, D.l, D.z, P); cur = -1;
+  var s = R.secuencias, nr = s.reduce(function (a, x) { return a + x.reacciones.length; }, 0);
+  document.getElementById("stats").innerHTML = "<b>" + s.length + "</b> secuencias (" + s.filter(function (x) { return x.lado === 1; }).length +
+    " alcistas, " + s.filter(function (x) { return x.lado === -1; }).length + " bajistas)<br>" + nr + " reacciones en secuencia · " +
+    R.reacciones.length + " reacciones sueltas en total<br>" + D.z.length + " zonas · " + D.t.length + " velas";
+  document.getElementById("vid").textContent = R.version;
+  history.replaceState(null, "", "?asset=" + encodeURIComponent(D.id) + "&" + Object.keys(P).map(function (k) { return k + "=" + P[k]; }).join("&"));
+  draw();
+}
+function draw() {
+  var cv = document.getElementById("ov"), m = document.getElementById("main");
+  cv.width = m.clientWidth; cv.height = m.clientHeight; var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!R) return;
+  var ts = chart.timeScale(), X = function (t) { return ts.timeToCoordinate(t + OFF); }, Y = function (p) { return series.priceToCoordinate(p); };
+  var vr = ts.getVisibleRange(); if (!vr) return; var a = vr.from - OFF, b = vr.to - OFF, tEnd = D.t[D.t.length - 1];
+  var xr = function (t) { var x = X(t); if (x !== null) return x; return t < a ? 0 : cv.width - 60; };
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cv.width - 60, cv.height); ctx.clip();
+  if (document.getElementById("todas").checked) {
+    D.z.forEach(function (z) {
+      var t1 = Math.min(z.t0 + P.vida * 60, tEnd); if (t1 < a || z.t0 > b) return;
+      var x0 = xr(z.t0), x1 = xr(t1), y0 = Y(z.top), y1 = Y(z.bottom); if (y0 === null || y1 === null) return;
+      ctx.fillStyle = z.color === "#2157f3" ? "rgba(33,87,243,0.10)" : "rgba(255,17,0,0.10)";
+      ctx.fillRect(x0, y0, x1 - x0, Math.max(1, y1 - y0));
+      ctx.strokeStyle = z.color === "#2157f3" ? "rgba(33,87,243,0.35)" : "rgba(255,17,0,0.35)"; ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke(); ctx.setLineDash([]);
+    });
+  }
+  var zid = {}; D.z.forEach(function (z) { zid[z.id] = z; });
+  R.secuencias.forEach(function (s, si) {
+    var rr = s.reacciones, col = s.lado === 1 ? "22,163,74" : "234,88,12", sel = si === cur;
+    if (rr[rr.length - 1].t < a - 3600 || rr[0].t > b + 3600) return;
+    rr.forEach(function (r) {                                  // zona en la que reaccionó: tramo grueso
+      var z = zid[r.zona]; if (!z) return; var y0 = Y(z.top), y1 = Y(z.bottom); if (y0 === null) return;
+      ctx.fillStyle = "rgba(" + col + "," + (sel ? 0.55 : 0.35) + ")"; var x0 = xr(z.t0), x1 = xr(D.t[r.k]);
+      ctx.fillRect(x0, Math.min(y0, y1) - 1, x1 - x0, Math.max(3, Math.abs(y1 - y0) + 2));
+    });
+    ctx.strokeStyle = "rgba(" + col + ",0.95)"; ctx.lineWidth = sel ? 3 : 2; ctx.beginPath();
+    rr.forEach(function (r, k) { var x = xr(r.t), y = Y(r.precio); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.stroke();
+    rr.forEach(function (r) {
+      var x = xr(r.t), y = Y(r.precio), o = s.lado === 1 ? 1 : -1; ctx.fillStyle = "rgba(" + col + ",1)";
+      ctx.beginPath(); ctx.moveTo(x, y + o * 2); ctx.lineTo(x - 5, y + o * 11); ctx.lineTo(x + 5, y + o * 11); ctx.closePath(); ctx.fill();
+    });
+    var xd = xr(D.t[s.det_i]), r0 = rr[0];
+    ctx.strokeStyle = "rgba(37,99,235,0.8)"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(xd, 0); ctx.lineTo(xd, cv.height); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(" + col + ",1)"; ctx.font = "bold 11px system-ui";
+    ctx.fillText("×" + rr.length, xr(rr[rr.length - 1].t) + 6, Y(rr[rr.length - 1].precio) + (s.lado === 1 ? 14 : -6));
+  });
+  ctx.restore();
+}
+function ir(d) {
+  if (!R || !R.secuencias.length) return; cur = (cur + d + R.secuencias.length) % R.secuencias.length;
+  var s = R.secuencias[cur], a = s.reacciones[0].i, b = Math.max(s.det_i, s.reacciones[s.reacciones.length - 1].k);
+  chart.timeScale().setVisibleLogicalRange({ from: a - 60, to: b + 60 }); draw();
+}
+document.getElementById("prev").onclick = function () { ir(-1); };
+document.getElementById("next").onclick = function () { ir(1); };
+function load(id) {
+  fetch("bundles/" + id + ".json").then(function (r) { return r.json(); }).then(function (b) {
+    var c = b.bar_series.time_1m.candles; D = { id: id, t: [], h: [], l: [], z: b.runs[0].zones };
+    c.forEach(function (x) { D.t.push(x.time); D.h.push(x.high); D.l.push(x.low); });
+    series.setData(c.map(function (x) { return { time: x.time + OFF, open: x.open, high: x.high, low: x.low, close: x.close }; }));
+    series.applyOptions({ priceFormat: { type: "price", precision: b.meta.precision || 2, minMove: b.meta.tick_size || 0.01 } });
+    chart.timeScale().fitContent(); run();
+  });
+}
+chart = LightweightCharts.createChart(document.getElementById("chart"), { autoSize: true, layout: { background: { color: "#fff" }, textColor: "#333" },
+  grid: { vertLines: { color: "#f0f0f0" }, horzLines: { color: "#f0f0f0" } }, timeScale: { timeVisible: true, secondsVisible: false },
+  crosshair: { mode: 0 } });
+series = chart.addCandlestickSeries({ upColor: "#26a69a", downColor: "#ef5350", borderVisible: false, wickUpColor: "#26a69a", wickDownColor: "#ef5350" });
+chart.timeScale().subscribeVisibleLogicalRangeChange(function () { requestAnimationFrame(draw); });
+window.addEventListener("resize", function () { requestAnimationFrame(draw); });
+new ResizeObserver(function () { requestAnimationFrame(draw); }).observe(document.getElementById("main"));
+var q = new URLSearchParams(location.search);
+Object.keys(LXR.DEFAULT).forEach(function (k) { if (q.has(k)) P[k] = +q.get(k); });
+var s0 = document.createElement("script"); s0.src = "bundles/manifest.js";
+s0.onload = function () {
+  var sel = document.getElementById("asset"), lst = (window.ASSET_CATALOG || []).filter(function (e) { return e.kind === "M1_LUX_IMB"; });
+  lst.forEach(function (e) { var o = document.createElement("option"); o.value = e.id; o.textContent = e.name; sel.appendChild(o); });
+  sel.value = q.get("asset") || "USA500IDXUSD_DUKAS_SPOT_M1_LUXIMB"; if (!sel.value && lst.length) sel.value = lst[0].id;
+  sel.onchange = function () { load(sel.value); }; load(sel.value);
+};
+document.head.appendChild(s0);
+</script>
+</body>
+</html>
