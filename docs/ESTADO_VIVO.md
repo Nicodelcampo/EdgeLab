@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-06
+Fecha: 2026-12-07
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `872` campanas / `538,665,798` pruebas registradas
+- Contador global: `873` campanas / `538,665,800` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -30,7 +30,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
   - `F-CRIPTO-COMBO-HOLDOUT-A5` (2026-12-05): Combo cripto 50 % 1D + 50 % 4H (CM4/XSMOM) con lectura única del HOLDOUT A5 (potencia K27 0…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
-## 4. Bloqueado / NO_REPETIR (92 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (93 vigentes en FACTORES.jsonl)
+- `F-MOTOR-TIMING-DESMEDIADO-V5` (2026-12-07): Motor de timing desmediado de alta frecuencia sobre 995 estrategias en 42 ser…
 - `F-MOTOR-SWING-PROP` (2026-12-06): Motor swing D1 para prop: IBS largo con tendencia, TSMOM, Donchian 55/20 y ex…
 - `F-MOTOR-PROP-RETIROS` (2026-12-06): Motor intradía unificado sin overnight para retiros de prop: Gap ATR, ORB30,…
 - `F-MOTOR-BUILDER-REP-FX` (2026-12-06): 8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP con…
@@ -59,8 +60,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-MULTIACTIVO-INDICES-ORO-NO-DIVERSIFICA` (2026-11-25): Sumar RQ5/Franklin/ES5N en YM, RTY y GC, y Franklin/T/R en ES (micros) a la c…
 - `F-ESTADO-APERTURA-20S-NO-FILTRA` (2026-11-25): Filtro por estado de la apertura de las 20 sesiones previas (cont_orb, ac5_ma…
 - `F-ENTRADA-RETROCESO-SELECCION-ADVERSA` (2026-11-25): Entrar en el retroceso (límite a k=0,25/0,50 del riesgo, 30 min) en vez de en…
-- `F-Z-RTY-REP-COLAPSA` (2026-11-24): Z (ZetaTrend) en Russell M2K — supera a F-Z-TRANSFER-RTY
-- Ver lista completa `NO_REPETIR` (92) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (93) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-384 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+385 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -253,6 +253,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MOTOR_MINI_BUILDER_TRANSFERENCIA` |  | MOTOR_MINI_BUILDER | 1 | — | — | F-MOTOR-MINI-BUILDER-NO-TRANSFIERE (NO_REPETIR) | `motor_mini_builder_transferencia_20261205` |
 | `MOTOR_PROP_RETIROS` |  | MOTOR_MINI_BUILDER, META_SIMULADOR_EDGELAB | 2 | — | — | — | — |
 | `MOTOR_SWING_MULTIACTIVO_PROP` |  | MOTOR_PROP_RETIROS, METASIMU_FUTUROS_D1_CONECTADO | 2 | — | — | — | — |
+| `MOTOR_TIMING_DESMEDIADO_V5` |  | MOTOR_V3, FABRICA_FRECUENTE_PROP_V4, META_SIMULADOR_EDGELAB_V2 | 2 | — | — | — | — |
 | `MOTOR_V3` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 3 | — | — | F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE (PISTA_VIVA) | `motor_v3_20261130` |
 | `MOTOR_V4_PRIMAS` |  | MOTOR_V3, META_SIMULADOR_EDGELAB_V2 | 1 | — | — | F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE (EN_SEGUIMIENTO) | `motor_v4_primas_20261205` |
 | `MULTIACTIVO_MECANISMOS` | 2026-11-27 | DIVERSIFICACION_MULTIACTIVO, TRANSFERENCIA_MULTIACTIVO | 120 | — | — | F-CRIPTO-TENDENCIA-DECORRELACIONADA (PISTA_VIVA); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES (PALANCA_DE_DISENO); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B (PALANCA_DE_DISENO); F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR (NO_REPETIR); F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA (NO_REPETIR); F-REGLA-CARTERA-DECORRELACIONADA (PISTA_VIVA); F-REGLA-CARTERA-DECORRELACIONADA-B (PISTA_VIVA) | `auditoria_cartera_20261126` |
