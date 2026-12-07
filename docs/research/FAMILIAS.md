@@ -150,7 +150,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `EUROPE-BREAK` |  | — | 45 | — | — | — | — |
 | `EURUSD_ESCALONADAS` |  | — | 655 | — | — | — | — |
 | `EXECUTION_VARIANTS` |  | — | 3 | — | — | — | — |
-| `EXPANSION_ZONAS` | 2026-10-24 | LUXIMB_FADE_VISOR, LUXIMB_IMPULSOS, AREAS_EXP_1_CRUZADO | 1866376 | 4 | EXPZ-CFD-R: PISTAS_VIVAS; EXPZ-NQ-R: PISTAS_VIVAS | — | `expansion_zonas_20261023`, `relanzamiento_R_20261102` |
+| `EXPANSION_ZONAS` | 2026-10-24 | LUXIMB_FADE_VISOR, LUXIMB_IMPULSOS, AREAS_EXP_1_CRUZADO | 1866377 | 4 | EXPZ-CFD-R: PISTAS_VIVAS; EXPZ-NQ-R: PISTAS_VIVAS | — | `expansion_zonas_20261023`, `relanzamiento_R_20261102` |
 | `EXTERNAS_A5` |  | — | 114 | — | — | F-EXTERNAS28-DUAL-THRUST (NO_REPETIR) | `externas_a5_20261118` |
 | `EXTERNAS_ESCALA_A5` |  | EXTERNAS_A5 | 202 | — | — | F-EXTERNAS-ESCALA-GAUSSIAN-H4 (PISTA_VIVA) | `externas_escala_a5_20261130` |
 | `EXTERNAS_ESTRUCTURALES` |  | — | 8 | — | — | — | — |
