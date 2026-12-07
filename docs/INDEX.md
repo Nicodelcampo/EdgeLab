@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 719 |
+| `docs/research` | 1879 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 12 |
@@ -101,33 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | EMAALIGN | 2 | `EMAALIGN_RESULTADOS_20261007.md` | 2026-10-07 | - |
 | VTD | 8 | `VTD_VOL1_RESULTADOS_20261006.md` | 2026-10-06 | - |
 | REGIMEN | 2 | `REGIMEN_ETAPA0_RESULTADOS_20261006.md` | 2026-10-06 | - |
-| PENDIENTE | 1 | `PENDIENTE_AVCL_SIM_NQ5T_20261006.md` | 2026-10-06 | OBSERVACIÓN VISUAL, no evidencia. Registrada para no perderla; requiere prueba f |
-| IDEA | 12 | `IDEA_LUXIMB_TENDENCIA_DESANDADA_20261006.md` | 2026-10-06 | PENDIENTE, no ejecutada. Pertenece a la familia LUX-IMB (H-COND-1_LUX-IMB_PROTOC |
-| HFTV4 | 2 | `HFTV4_RETORNO_RESULTADOS_20261006.md` | 2026-10-06 | - |
-| GEX | 3 | `GEX_FUENTES_Y_EVIDENCIA_20261006.md` | 2026-10-06 | INVESTIGACIÓN, nada ejecutado sobre retornos. Complementa la información que Nic |
-| EXPLO | 1 | `EXPLO_ASIMETRIA_EXCURSION_20261006.md` | 2026-10-06 | - |
-| ESTADOS | 1 | `ESTADOS_MERCADO_LITERATURA_Y_DISENO_20261006.md` | 2026-10-06 | - |
-| EDGEREPLICA | 1 | `EDGEREPLICA_OOS_POST_PUBLICACION_PROTOCOLO_20261006.md` | 2026-10-06 | SUPERADO 2026-10-06. Nico decidió tratar esto como exploración, sin custodia de  |
-| AVCL | 25 | `AVCL_VOL3_ROBUSTEZ_MANIFIESTO_20261006.md` | 2026-10-06 | - |
-| GEX1B | 2 | `GEX1B_RESULTADO_20261005.md` | 2026-10-05 | - |
-| CANONICAL | 1 | `CANONICAL_DATA_AUDIT_20261004.md` | 2026-10-04 | - |
-| FUNNEL | 1 | `FUNNEL_AUDIT_20261003.md` | 2026-10-03 | - |
-| CUDA | 2 | `CUDA_PARITY_RESULT_20261003.md` | 2026-10-03 | - |
-| RESULTADO | 38 | `RESULTADO_MNQ_L2_V2_PRIMERA_SESION_TARGETFREE_20260930.md` | 2026-09-30 | - |
-| PREPARACION | 2 | `PREPARACION_MNQ_ESCALONADAS_L2_20260930.md` | 2026-09-30 | PREPARADO / NO MEDIDO EN MNQ REAL. R02/I-3; no rescate de climas. |
-| ENTREGA | 2 | `ENTREGA_LOCAL_L2_GC_ES_20260930.md` | 2026-09-30 | - |
-| BORRADOR | 3 | `BORRADOR_PROTOCOLO_ESPEJO_L2_PREDICTIBILIDAD_20260930.md` | 2026-09-30 | - |
-| PROTOCOLO | 4 | `PROTOCOLO_CONTEXTOS_L2_ES_MES_MNQ_20260929.md` | 2026-09-29 | escrito antes de extraer ni entrenar (pedido de Nico: «ejecutá todos los pasos») |
-| PREREG | 5 | `PREREG_TOXIC_ES_ESTABILIDAD_20260929.md` | 2026-09-29 | - |
-| PENDIENTES | 1 | `PENDIENTES_L2_APLICACIONES_20260929.md` | 2026-09-29 | PENDIENTE DE INVESTIGACIÓN. Autorización de Nico en chat: registrar las opciones |
-| IPC | 1 | `IPC_MNQ_HYBRID_DRAFT_20260929.md` | 2026-09-29 | IMPLEMENTADO, PRUEBAS SINTÉTICAS PASS; SIN CALIBRACIÓN NI CENSO REAL MNQ. |
-| EJECUCION | 1 | `EJECUCION_IB_VWAP_PMH_PML_NQ_20260929.md` | 2026-09-29 | - |
-| PARIDAD | 8 | `PARIDAD_PROVEEDOR_LUCID_NT8_20260928.md` | 2026-09-28 | - |
-| FUENTES | 1 | `FUENTES_TERCEROS_LILFISH_YOUTUBE_20260928.md` | 2026-09-28 | - |
-| ESPEJO | 2 | `ESPEJO_JUICIOS_TRIADAS_100T_20260928.md` | 2026-09-28 | - |
-| DECISION | 4 | `DECISION_PROVEEDOR_CANONICO_NT8_20260928.md` | 2026-09-28 | - |
-| DISENO | 3 | `DISENO_IPC_ABANICO_DE_MECANISMOS_20260927.md` | 2026-09-27 | DISEÑO. Nada medido con esto. Pedido enfático de Nico: iterar sobre todas las ma |
-| TBZX | 1 | `TBZX_R3_ACTA_CIERRE_20260926.md` | 2026-09-26 | TBZX_R3_CERRADA con el alcance de abajo. Abr–jun (confirmación) y holdout intact |
 
 ## Superados (9)
 

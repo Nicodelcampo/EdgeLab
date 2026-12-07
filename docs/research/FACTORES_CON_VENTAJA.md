@@ -950,7 +950,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (90)
+## NO_REPETIR (91)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -979,6 +979,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/motor_swing_prop_20261206/RESULTADO.md
   - Siguiente: IBS largo con tendencia en NQ/ES es la misma fuente de reversión que Carril 2: no se suma como pata nueva; no relanzar el motor sin un mecanismo distinto
   - Evidencia: `docs/research/motor_swing_prop_20261206/RESULTADO.md`
+- **Retroceso límite a zona LUX-IMB dentro de una secuencia de reacciones en tendencia, objetivo en el pico, stop estructural (ES M1, alta frecuencia)** (`F-LUXIMB-RETROCESO-EN-SECUENCIA`, 2026-12-06, sesion)
+  - Efecto: 0/54 nominadas en DESC A5 (1.695 sesiones): neto −1,12 a −1,47 pts/op, bruto −0,23 a −0,58 ≈ sesgo del simulador en random walk; placebo de zonas desplazadas igual o mejor que el real
+  - Dónde: docs/research/luximb_reacciones_pb_20261206/RESULTADO.md
+  - Siguiente: No repetir en ES M1 con objetivos cortos; la reacción en tendencia que se ve en el visor no es propia de las zonas (placebo). Otro instrumento sólo con mecanismo nuevo y stop grande frente a la fricción
+  - Evidencia: `docs/research/luximb_reacciones_pb_20261206/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA

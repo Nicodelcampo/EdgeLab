@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-378 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+379 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -217,6 +217,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `LUXIMB_HVN` | 2026-11-11 | LUXIMB_FADE_VISOR, LUXIMB_GRILLA, EXPANSION_ZONAS | 27602 | — | — | F-LUXIMB-HVN-DEFINICION (PALANCA_DE_DISENO); F-LUXIMB-ZONAS-VS-CONTROL (PISTA_VIVA); F-LUXIMB-ZONAS-VS-CONTROL-B (PISTA_VIVA) | `luximb_hvn_20261111` |
 | `LUXIMB_HVN2` | 2026-11-11 | LUXIMB_HVN | 6400 | — | — | F-LUXIMB-HVN-DEFINICION (PALANCA_DE_DISENO); F-LUXIMB-ZONAS-VS-CONTROL (PISTA_VIVA); F-LUXIMB-ZONAS-VS-CONTROL-B (PISTA_VIVA) | `luximb_hvn_20261111` |
 | `LUXIMB_IMPULSOS` | 2026-10-24 | LUXIMB_FADE_VISOR | 40 | — | — | — | — |
+| `LUXIMB_REACCIONES` |  | — | 54 | — | — | — | — |
 | `M1LARGO_EXTERNAS_20261117` | 2026-11-17 | FUNDEDSYNC, SOM, ATRAS_M1_V2V4_20261117 | 23 | — | — | F-AUDITORIA-UNIDADES-Y-VIEJAS (NO_REPETIR); F-FRICCION-RELATIVA-REGIMEN (PISTA_VIVA); F-FUNDEDSYNC-CAPA2-Y-VEREDICTO (PALANCA_DE_DISENO); F-SENALES-ESTABLES-SOM-FRANKLIN (PISTA_VIVA); F-T-REVISADO-EN-R (PISTA_VIVA) | `m1_largo_20261117` |
 | `M1_INTRADIA` | 2026-11-15 | ORB_SCRAPEADAS, YM_PRERANGE | 551 | — | — | F-GAP-Y-RUPTURA-PREVIO-M1 (NO_REPETIR); F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-PRERANGO-0812 (NO_REPETIR); F-VWAP-BANDA3-REVERSION (NO_REPETIR) | `m1_intradia_20261114` |
 | `M1_RELVAL_EVENTOS_20Y` | 2026-11-28 | — | 5 | — | — | F-M1-RELVAL-EVENTOS-20Y (PISTA_VIVA) | `m1_relval_eventos_20261127` |

@@ -26,6 +26,7 @@
 
 - 2026-10-24 RECÁLCULO del candidato sobre el **release de Kaggle** (`edgelab-liquid-ticks-20261014`, NQ sha256 `cccc7c80…`) con **costos canónicos** (`edgelab/costos.py`, base 1,5455 / adverso 2,0455 pts), 1 prueba registrada: reproduce exacto los 6 períodos (500 op., 212 sesiones). Neto **+4,05 pts/op** (IC90 [+0,36, +7,56]), adverso +3,55; en R +0,198 [+0,013, +0,375], 47 pruebas en la familia, DSR 0,33 -> **SIN_POTENCIA** (igual que el 22/10, ahora sin depender de bundles locales). PROVISIONAL (release candidato). `RESULTADOS_RECALCULO_CANONICO_RELEASE_20261024.md`, `RECALCULO_CANONICO_RELEASE_20261024.json`.
 
+- 2026-12-06 LXR-PB (familia LUXIMB_REACCIONES, independiente): retroceso límite a zona dentro de una secuencia de reacciones en tendencia, objetivo en el pico, ES M1 2015-2026 DESC A5 (1.695 sesiones, 54 celdas): **REFUTADA**, 0/54 nominadas, neto −1,1 a −1,5 pts/op, placebo de zonas igual o mejor. `docs/research/luximb_reacciones_pb_20261206/RESULTADO.md`.
 ## NO MEDIDO
 - Holdout (>= 2026-10-01) de la regla del visor original en NQ: **CONGELADA** 2026-10-21 (`CANDIDATO_HOLDOUT_REGLA_VISOR_NQ_20261021.md`); faltan datos de oct en adelante y alta en el protocolo del autopilot.
 - M5 en ES/YM (unico camino para mas potencia en descubrimiento).
