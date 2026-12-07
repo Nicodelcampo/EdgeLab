@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (69)
+## PISTA_VIVA (71)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio causal en DESC: Sharpe > 0,15, 2x > 0, cola izquierda |corr| <= 0,25)** (`F-FABRICA-PRIMAS-PROP-V1`, 2026-12-06, sesion)
+  - Efecto: CONFIRMA. Pasa sólo calendario de flujos (C1): DESC 1,18, REP 0,63, DR 1,04 (t 3,53), p placebo 0,02, corr 0,04 con Carril 2. XSEC FX G10, XSEC CME no equity, SQX no equity y CTA no equity/FX caen a C4
+  - Dónde: docs/research/fabrica_primas_prop_20261206/RESULTADO.md
+  - Siguiente: Calendario de flujos es la misma fuente que TOM/SOM/Tesoros fin de mes: confirmar en HOLDOUT A5 con plan de potencia antes de contarla como pata nueva
+  - Evidencia: `docs/research/fabrica_primas_prop_20261206/RESULTADO.md`
+- **Fábrica de primas para prop, tanda 2: FX G10 reversión, sectores BAB, rotación de crédito FTQ, estacionalidad de metales y energía, dual momentum global** (`F-FABRICA-PRIMAS-PROP-V2`, 2026-12-06, sesion)
+  - Efecto: CONFIRMA. Pasan estacionalidad de metales y energía (C1, DR 0,89, t 3,02, pero 39 % de meses positivos), crédito FTQ (C2, 0,56) y dual momentum (C2, 0,57, corr 0,51 con Carril 2: no ortogonal). Canasta 0,99 (t 3,41), MDD -15,6 % a 10 % de volatilidad
+  - Dónde: docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md
+  - Siguiente: La estacionalidad de metales y energía es la candidata ortogonal; dual momentum no diversifica a Carril 2. Las tres patas necesitan HOLDOUT A5
+  - Evidencia: `docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md`
 - **El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lectura única de REP en NQ, ES y YM (p_Fisher 0,029, v2 con la evaluación corregida; la v1 de 0,034 era artefacto de huecos entre meses)** (`F-MOTOR-MINI-BUILDER-INDICES-REP`, 2026-12-05, sesion)
   - Efecto: R/op neto real en REP: ES +0,089 (p 0,025), NQ +0,066 (p 0,10), YM +0,008 (p 0,35); ninguna regla sola significativa
   - Dónde: Futuros M1NT8 NQ, ES, YM (1h, 2008-2025 REP A5)
@@ -955,7 +965,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (91)
+## NO_REPETIR (92)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -989,6 +999,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/luximb_reacciones_pb_20261206/RESULTADO.md
   - Siguiente: No repetir en ES M1 con objetivos cortos; la reacción en tendencia que se ve en el visor no es propia de las zonas (placebo). Otro instrumento sólo con mecanismo nuevo y stop grande frente a la fricción
   - Evidencia: `docs/research/luximb_reacciones_pb_20261206/RESULTADO.md`
+- **Fábrica de primas para prop, tanda 3: steepener, momentum transversal de commodities y sectores, ratio de metales, drift pre-FOMC** (`F-FABRICA-PRIMAS-PROP-V3`, 2026-12-06, sesion)
+  - Efecto: NO_CONFIRMA. Sólo pasa el drift FOMC (DR 0,45, t 1,51); canasta 0,44 (q 0,066 sobre 2 pruebas, p placebo 0,078). Steepener -0,63, momentum de commodities y de sectores negativos
+  - Dónde: docs/research/fabrica_primas_prop_v3_20261206/RESULTADO.md
+  - Siguiente: No repetir esos momentum transversales; el drift FOMC ya está registrado como Pre-FOMC (POSIBLE): no es una pata nueva
+  - Evidencia: `docs/research/fabrica_primas_prop_v3_20261206/RESULTADO.md`
 - **Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fisher 0,198)** (`F-MOTOR-MINI-BUILDER-NO-TRANSFIERE`, 2026-12-05, humano)
   - Efecto: real − mediana nula: GC +0,022, ZB +0,025, CL +0,006, 6E −0,038 R/op; neto absoluto ≈ 0 o negativo
   - Dónde: familia MOTOR_MINI_BUILDER_TRANSFERENCIA
