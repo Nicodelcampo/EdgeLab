@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-913 scripts.
+915 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -243,6 +243,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/corridor_pass2/ema_corridor_trend.py` | EmaCorridorTrend v4.0 — Detector de Zonas y Corredores Tendenciales Estables sobre EMA. |
 | `tools/cosecha_pozo.py` | Cosecha del pozo de pistas vivas (pre-registro docs/research/cosecha_pozo_20261117/PREREGISTRO.md, 2026-11-17). |
 | `tools/cripto_cm4_pre_2017_2020_20261128.py` | CRIPTO-CM4-PRE-2017-2020: Prueba Pre-Muestra de CM4_Flow_Efficiency_14d en Binance Spot (2017-08 -> 2020-12). |
+| `tools/cripto_deadband_v2.py` | CRIPTO_DEADBAND_V2 (pre-registro: docs/research/cripto_deadband_v2_20261206/PREREGISTRO.md). |
 | `tools/cripto_funding_carry_20261127.py` | CRIPTO-FUNDING-CARRY-PIT: Carry de funding 8h, choques y crowding en 226 perpetuos PIT (2021-2026-09). |
 | `tools/cripto_microestructura_20261128.py` | CRIPTO-MICROESTRUCTURA-PIT: 4 Mecanismos Estructurales No-OHLC en 226 Perpetuos PIT (2021 -> 2026-09). |
 | `tools/cripto_ofi_20261127.py` | CRIPTO-OFI-PIT: Flujo de Ordenes Taker Buy/Sell (No-OHLC) en 226 Perpetuos PIT (2021-2026-09). |
@@ -251,6 +252,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cripto_pit.py` | CRIPTO-PIT (2026-11-27): universo punto en el tiempo de perpetuos USDT-M de Binance y réplica de las 3 reglas cripto de la |
 | `tools/cripto_pit_v2.py` | CRIPTO-PIT v2 (2026-11-27): Universo PIT limpio + correccion del bug de neutralizacion + 5 mecanismos de baja rotacion. |
 | `tools/cripto_pit_v3.py` | CRIPTO-PIT v3 (Pre-registrado): Microestructura Basis (premiumIndexKlines) + Beta-Neutralizacion + 5 Mecanismos Escalonados. |
+| `tools/cripto_pre2021_universo_completo.py` | CRIPTO_PRE2021_UNIVERSO_COMPLETO (pre-registro: docs/research/cripto_pre2021_universo_completo_20261206/PREREGISTRO.md). |
 | `tools/cripto_v3_2019.py` | CRIPTO-V3-2019 (pre-registro docs/research/cripto_v3_2019_20261127/PREREGISTRO.md): la canasta CRIPTO-PIT v3, sin cambios, en el |
 | `tools/cripto_xsmom_spot_2017_2019.py` | CRIPTO-XSMOM-SPOT-PRE: CR3_XSMOM_21d_Stag5d y CR3_XSMOM_BetaNeut_Stag5d en Binance Spot (2017-08 → 2019-08). |
 | `tools/cubos_regimen.py` | Cubos de operaciones para buscar regímenes offline (`edgelab/research/regimen_offline.py`). |

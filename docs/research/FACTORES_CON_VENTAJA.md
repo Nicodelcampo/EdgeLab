@@ -710,7 +710,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (46)
+## EN_SEGUIMIENTO (47)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -719,6 +719,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/cripto_hibrido_v31d_v24h_20261206/RESULTADO.md
   - Siguiente: El HOLDOUT A5 de cripto ya se leyó con v2: el híbrido se confirma sólo en forward contra v2, no con otra apertura
   - Evidencia: `docs/research/cripto_hibrido_v31d_v24h_20261206/RESULTADO.md`
+- **Confirmación spot 2018-2020 de V2 re-medida con todos los pares USDT de Binance (vivos y muertos) en vez de la lista a mano** (`F-CRIPTO-PRE2021-UNIVERSO-COMPLETO`, 2026-12-06, sesion)
+  - Efecto: SOBREVIVE: L/S 20 bps Sharpe 1,52 (t 2,48, p 0,007) contra 1,37 con la lista a mano; sólo 6 monedas reales del top-25 faltaban. Refuta la sospecha de sesgo de supervivencia
+  - Dónde: docs/research/cripto_pre2021_universo_completo_20261206/RESULTADO.md
+  - Siguiente: Operar V2 (no el híbrido); auditar fills en alts de rango 11-25 antes de escalar
+  - Evidencia: `docs/research/cripto_pre2021_universo_completo_20261206/RESULTADO.md`
 - **Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases con roll ajustado, sin ETF** (`F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA`, 2026-12-05, humano)
   - Efecto: Sharpe 0,15 (t 0,51) en DESC+REP 2010–2025, contra 0,66 con ETF; las reglas H1 genéricas pierden por costo en todas las clases y las D1 rondan cero salvo la reversión de corto plazo en índices
   - Dónde: familia METASIMU_FUTUROS
@@ -1390,7 +1395,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (4)
+## SIN_FACTOR (5)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1399,6 +1404,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: docs/research/algocloud_scores_cripto_20261206/RESULTADO.md
   - Siguiente: No suma una fuente nueva: no agregarlo a la cartera sin una prueba de HOLDOUT A5 del incremento
   - Evidencia: `docs/research/algocloud_scores_cripto_20261206/RESULTADO.md`
+- **Banda muerta de rebalanceo (0,01 y 0,015) sobre la cartera V2** (`F-CRIPTO-DEADBAND-V2`, 2026-12-06, sesion)
+  - Efecto: No se adopta: la mejor (0,01) da +0,02 de Sharpe en DESC (P(Δ≤0) 0,10) y rompe la neutralidad 4H (neta 0,06 > 0,05); ahorro ~4 USD/mes cada $10k
+  - Dónde: docs/research/cripto_deadband_v2_20261206/RESULTADO.md
+  - Siguiente: No repetir: la rotación no es la palanca de retorno de V2
+  - Evidencia: `docs/research/cripto_deadband_v2_20261206/RESULTADO.md`
 - **Open interest, Top-Trader L/S y crowding minorista PIT de Binance USDT-M (4 señales semanales fijas + canasta causal), 2022–2026-09, 20 pb + funding** (`F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA`, 2026-12-05, sesion)
   - Efecto: 0/5 pasan BH q 0,10; canasta vacía en DESC. OI1 (smart vs retail) único positivo en DESC y REP (DR Sharpe +0,39, t 0,73), sin significancia; OI4 positivo en DESC colapsa en REP (−2,15) y correlaciona +0,61 con CM4
   - Dónde: docs/research/cripto_oi_posicionamiento_20261205/RESULTADO.md
