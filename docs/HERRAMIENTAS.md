@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-924 scripts.
+925 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -797,6 +797,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_mini_builder_stop_v4.py` | MINI_BUILDER_STOP_V4: fábrica de órdenes STOP intrabarra SQX/AlgoCloud bajo el validador de procesos (sólo DESC A5). |
 | `tools/run_motor_prop_retiros.py` | Runner EF2/EF3 de MOTOR_PROP_RETIROS (motor unificado intradia sin_overnight + retiros Lucid). |
 | `tools/run_motor_swing_prop.py` | Ejecuta MOTOR_SWING_MULTIACTIVO_PROP (2 pruebas BH en DESC+REP, HOLDOUT A5 y TERMINAL sellados). |
+| `tools/run_motor_timing_desmediado_v5.py` | Runner EF2/EF3 de MOTOR_TIMING_DESMEDIADO_V5 (senales desmediadas alta frecuencia, HOLDOUT A5 sellado). |
 | `tools/run_nt8_bridge.py` | CLI del bridge NT8 -> EdgeLab: kernels + paridad + visor multi-run. |
 | `tools/run_overnight_master.py` | Master Overnight Orchestrator for EdgeLab (2026-08-26). |
 | `tools/run_suite_estabilidad_20261125.py` | Runner unificado de la Suite de Rentabilidad y Estabilidad (2026-11-25): EXP-1 a EXP-6C. |
