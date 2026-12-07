@@ -16,6 +16,19 @@ Antecedentes (historial revisado):
 - Observación de Nico en el visor (S&P 500 CFD, 2026-12-06): en tendencia el precio reacciona zona tras zona. Regla «idea del visor →
   primero la regla exacta con entrada realista y costos»: esto es esa medición.
 
+Antecedentes: «retroceso zona luxalgo OG VI tendencia secuencia reacciones pico objetivo continuacion» — familias parecidas: HFT_CLUSTERS_INFO, HFT_RUPTURA, HFT_RUPTURA_OTROS, DOBLE_RETROCESO_ES; NO_REPETIR: F-SELECCION-EN-GRILLAS-GRANDES, F-OP2-CONTINUACION-CLUSTER, F-REBOTE-NIVEL-SESION-B, F-OP1-FADE-NIVEL-LIMPIO, F-ORB-EMA20-NQ-STOP-OPUESTO; PALANCA: F-STOP-GRANDE-FRENTE-A-FRICCION; código: edgelab/research/luximb_reacciones.py, tools/luximb_reacciones_pb.py (ficha de `tools/antecedentes.py`, 2026-12-06)
+
+Cambio respecto a falla previa:
+- **F-SELECCION-EN-GRILLAS-GRANDES:** 54 celdas (no cientos de miles como DOBLE-RETROCESO), una sola regla económica, FDR BH y réplica
+  única en REP; la mejor celda no se elige por P&L.
+- **F-OP2-CONTINUACION-CLUSTER / F-REBOTE-NIVEL-SESION-B / F-OP1:** aquéllas operaban el PRIMER regreso a un nivel o cluster aislado
+  con stop y objetivo fijos (X). Acá el objeto es otro: una zona LUX-IMB **dentro de una secuencia ya confirmada de reacciones a
+  favor** (estado de tendencia observado), con entrada límite y objetivo en el pico (estructura), no en X.
+- **F-ORB-EMA20:** no es ruptura de rango de apertura ni filtro de media.
+- **F-STOP-GRANDE-FRENTE-A-FRICCION (fricción en R declarada):** stop estructural ≈ 2–6 u; en ES u ≈ 1–2,5 pts → fricción esperada
+  ≈ 0,1–0,3 R por operación, por encima del 0,08 R que pide la palanca. Se corre igual porque el pedido es alta frecuencia; la tensión
+  frecuencia/fricción queda declarada y se reporta la fricción en R medida. Si no hay nominadas, la conclusión incluye esto.
+
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v6 — §0–§9:
 - §4: selección. 54 celdas, decisión por FDR (BH, q 0,10) en DESC; nunca por P&L máximo aislado.
 - K60: muestra fija, partición A5; HOLDOUT A5 y TERMINAL no se leen (`exigir_sin_holdout_no_abierto`).
