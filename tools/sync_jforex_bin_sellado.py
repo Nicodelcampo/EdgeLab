@@ -22,7 +22,7 @@ SCHEMA = pa.schema([
 
 for sym in ("USATECHIDXUSD", "USA500IDXUSD", "USA30IDXUSD", "XAUUSD", "EURUSD", "GBPUSD", "USDJPY"):
     tdir = JF_HOL / sym / "ticks"
-    bins = sorted(p for p in tdir.glob("2026-11-*.bin") if p.stem >= "2026-11-16")
+    bins = sorted(p for p in tdir.glob("2026-*.bin") if p.stem >= "2026-11-16")
     if not bins:
         print(f"[SKIP] No .bin >= 2026-11-16 found in {tdir}")
         continue
