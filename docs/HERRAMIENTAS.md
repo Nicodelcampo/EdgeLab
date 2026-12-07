@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-921 scripts.
+922 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -785,6 +785,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_cripto_v2_pre2021_y_15m.py` | Runner pre-registrado de CRIPTO_BUILDER_V2_PRE2021 (EF3) + Calibracion intradia 15m. |
 | `tools/run_edge_factory_census.py` | (sin docstring) |
 | `tools/run_fabrica_primas_prop.py` | Runner EF2/EF3 de FABRICA_PRIMAS_PROP (2 pruebas BH en DESC+REP; HOLDOUT A5 y >= 2026-10-01 sellados). |
+| `tools/run_fabrica_primas_prop_v2.py` | Runner EF2/EF3 de FABRICA_PRIMAS_PROP_V2 (Tanda 2, HOLDOUT A5 y >= 2026-10-01 sellados). |
 | `tools/run_funnel_arrays.py` | CPU exploratory outcome runner with a supplied frozen split (+ optional EF0 custody and E4 multiplicity). |
 | `tools/run_fx_stop_usdjpy_desc.py` | Evaluacion EF2/EF3 de estructuras STOP en USDJPY DESC virgen (2012-01 -> 2026-09). |
 | `tools/run_mgc_ema_screen.py` | (sin docstring) |

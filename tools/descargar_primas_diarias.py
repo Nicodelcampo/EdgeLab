@@ -29,7 +29,11 @@ FX_G10 = {
     "CHFUSD": ("USDCHF=X", True),
     "NZDUSD": ("NZDUSD=X", False),
 }
-ETFS_MACRO = ("SHY", "IEI", "IEF", "TLT", "GLD", "DBC", "SPY", "QQQ", "EFA", "EEM")
+ETFS_MACRO = (
+    "SHY", "IEI", "IEF", "TLT", "GLD", "DBC", "SPY", "QQQ", "EFA", "EEM",
+    "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "XLB",
+    "HYG", "LQD",
+)
 
 
 def _yahoo_ohlc(sym: str, ajustar_adjclose: bool = False, invertir: bool = False) -> tuple[pd.DataFrame, str]:
