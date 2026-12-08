@@ -29,7 +29,13 @@ TASA_MIN, TASA_MAX = 0.005, 0.80          # fracción de sesiones con entrada: <
 PARIDAD_MIN = 0.95                       # recall y precisión de disparos para declarar dos bloques «el mismo mecanismo»
 STOP_CATASTROFE_ATR = 3.0                # plantillas sin stop propio (MetaSimu): unidad de riesgo declarada
 INDICES = ("ES", "NQ", "YM", "RTY", "EMD")
-UNIVERSO_INST = ("ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B")
+N_MIN_ENTRADAS = 30                      # celda de cartera (mecanismo en todos sus instrumentos): entradas mínimas en el bloque para poder medirla
+FRIC_R_MAX = 0.08                        # fricción por operación en R (mediana sobre las entradas): más que esto no es viable (K-rule «fricción en R ≤ 0,08»)
+FUTUROS_NT8 = ("ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B")
+# Activos sin M1 de NT8 con costo canónico en `config/costos/costos_canonicos.json`: se miden con el M1 de Dukascopy como proxy del futuro
+# (USDJPY invertido = 6J; Nikkei en yenes ≈ NKD) y la fricción del futuro. DAX (sin costo canónico), EURUSD (= 6E) y crudo (= CL) no entran.
+DUKASCOPY = {"6J": ("USDJPY_M1_dukas-M1-.csv", True), "NKD": ("JPNIDXJPY-M1-.csv", False)}
+UNIVERSO_INST = FUTUROS_NT8 + tuple(DUKASCOPY)
 
 
 class DatoFaltante(RuntimeError):
@@ -118,7 +124,69 @@ def tesoros_fin_de_mes(B) -> dict:
 
 
 def _propias(B, ctx):
-    return {"TESOROS_FIN_MES": tesoros_fin_de_mes(B)}
+    out = {"TESOROS_FIN_MES": tesoros_fin_de_mes(B)} if ctx["inst"] in ("ZN", "ZB") else {}
+    if ctx["inst"] in INDICES:
+        if ctx.get("ev") is None: raise DatoFaltante("los mecanismos de eventos necesitan el calendario de eventos de EE. UU.")
+        out.update(eventos(B, ctx["ev"]))
+    if ctx.get("xs") is None: raise DatoFaltante("XSMOM necesita el panel de cierres mensuales de todo el universo")
+    out["XSMOM_12_1"] = posicion_a_sig(posicion_mensual(B, ctx["xs"].get(ctx["inst"], pd.Series(dtype=float))), B)
+    out["TSMOM252_LS"] = posicion_a_sig(posicion_mensual(B, tsmom_mensual(B, 12)), B)
+    return out
+
+
+def _ultimo_del_mes(f: np.ndarray) -> np.ndarray:
+    mes = f // 100; return np.r_[mes[1:] != mes[:-1], True]
+
+
+def posicion_mensual(B, pos_mes: pd.Series) -> np.ndarray:
+    """Posición decidida al cierre de la última sesión del mes m (`pos_mes[m]`, con datos hasta ese cierre) y mantenida hasta la última
+    sesión del mes siguiente. Mes sin dato → 0."""
+    f = B["fecha"].to_numpy(); mes = f // 100; ult = _ultimo_del_mes(f)
+    prev = np.where(mes % 100 == 1, mes - 89, mes - 1)                   # AAAAMM anterior (enero → diciembre del año previo)
+    clave = np.where(ult, mes, prev)
+    return np.nan_to_num(pos_mes.reindex(clave).to_numpy(float))
+
+
+def tsmom_mensual(B, meses: int) -> pd.Series:
+    """Signo del retorno de `meses` meses al cierre de cada mes (Moskowitz, Ooi y Pedersen 2012)."""
+    cm = B.assign(mes=B["fecha"] // 100).groupby("mes")["c"].last()
+    return np.sign(cm / cm.shift(meses) - 1)
+
+
+def xsmom_panel(B_por_inst: dict, extremos: int = 4, minimo: int = 10) -> dict:
+    """Momentum de corte transversal 12-1 (Asness, Moskowitz y Pedersen 2013): al cierre de cada mes, retorno del mes −12 al −1 de cada
+    activo; largo en los `extremos` mejores y corto en los peores si hay al menos `minimo` activos con dato. {inst: Series por AAAAMM}."""
+    cm = pd.DataFrame({k: b.assign(mes=b["fecha"] // 100).groupby("mes")["c"].last() for k, b in B_por_inst.items()}).sort_index()
+    r = cm.shift(1) / cm.shift(12) - 1
+    n = r.notna().sum(axis=1); rk = r.rank(axis=1, ascending=False)
+    pos = pd.DataFrame(0.0, index=r.index, columns=r.columns)
+    pos[(rk <= extremos) & (n >= minimo).to_numpy()[:, None]] = 1.0
+    pos[(rk > n.to_numpy()[:, None] - extremos) & r.notna() & (n >= minimo).to_numpy()[:, None]] = -1.0
+    return {k: pos[k] for k in pos}
+
+
+def eventos(B, ev: pd.DataFrame) -> dict:
+    """Mecanismos de calendario conocido de antemano (calendario de EE. UU. `us_market_events_calendar_2006_2026`), sólo índices de EE. UU.:
+    - PRE_FOMC_D1 (Lucca y Moench 2015): entra en la apertura de la sesión del comunicado FOMC y sale a su cierre (incluye el anuncio,
+      a diferencia de la versión intradía que sale antes de las 14:00).
+    - PRE_FERIADO (Ariel 1990): la sesión previa a un feriado bursátil de día hábil.
+    - OPEX_SEMANA (Stivers y Sun 2013): de la primera sesión de la semana del vencimiento mensual al cierre del vencimiento."""
+    from edgelab.research import sqx_catalogo as Q
+    f = B["fecha"].to_numpy(); n = len(f); h, l, c = (B[k].to_numpy(float) for k in "hlc"); sl = STOP_CATASTROFE_ATR * Q.atr(h, l, c, 20)
+    d = pd.to_datetime(ev.index).normalize(); fi = np.asarray(d.strftime("%Y%m%d"), dtype=np.int64)
+    sig_dia = lambda flags: np.isin(f, fi[np.asarray(flags, bool)])
+    nxt = np.r_[fi[1:], fi[-1]]
+    habiles = np.busday_count(d.values.astype("datetime64[D]"), pd.to_datetime(nxt.astype(str)).values.astype("datetime64[D]"))
+    pre_fer = sig_dia(habiles > 1)
+    fomc = sig_dia(ev["is_fomc_statement_day"].to_numpy())
+    opex = sig_dia(ev["is_monthly_opex"].to_numpy())
+    sem = pd.to_datetime(pd.Series(f).astype(str)).dt.to_period("W").to_numpy()
+    ini_sem = np.r_[True, sem[1:] != sem[:-1]]
+    sem_opex = set(sem[opex]); ini_opex = ini_sem & np.array([w in sem_opex for w in sem])
+    previa = lambda x: np.r_[x[1:], False].astype(int)                  # la señal es al cierre de la sesión ANTERIOR (entrada a la apertura)
+    mk = lambda lado, fin, tope: dict(lado=lado, tipo="mkt", sl=sl, tp=np.nan, salida=lambda i, ld: bool(fin[i]), tope=tope)
+    return {"PRE_FOMC_D1": mk(previa(fomc), fomc, 2), "PRE_FERIADO": mk(previa(pre_fer), pre_fer, 2),
+            "OPEX_SEMANA": mk(previa(ini_opex), opex, 6)}
 
 
 FUENTES: dict[str, Callable] = {"CARRIL2_L1": _carril2_l1, "CARRIL2_L2": _carril2_l2, "METASIMU": _metasimu, "METASIMU_ETF": _metasimu_etf, "SQX_PUBLICA": _sqx,
@@ -155,13 +223,20 @@ CATALOGO: tuple[Mecanismo, ...] = (
         ("MR_A", "L"), ("MR_B", "LS"), ("BUY_DIPS", "L"), ("PRICE_DIP", "L"), ("DOUBLE7", "L"), ("TURTLE_55_20", "LS"),
         ("TURTLE_20_10", "LS"))),
     Mecanismo("TESOROS_FIN_MES", "tools/mecanismos_v5.py::tesoros_fin_de_mes", "EDGELAB_PROPIA", "L", True, (), ("ZN", "ZB")),
+    # Ampliación 2026-12-08 (revisión de Nico: más hipótesis con razón económica): eventos de calendario, momentum de corte transversal y
+    # TSMOM de 12 meses canónico (el MetaSimu sólo tenía 21/63/126 sesiones)
+    Mecanismo("PRE_FOMC_D1", "tools/mecanismos_v5.py::eventos", "EDGELAB_PROPIA", "L", True, ("eventos",), INDICES),
+    Mecanismo("PRE_FERIADO", "tools/mecanismos_v5.py::eventos", "EDGELAB_PROPIA", "L", True, ("eventos",), INDICES),
+    Mecanismo("OPEX_SEMANA", "tools/mecanismos_v5.py::eventos", "EDGELAB_PROPIA", "L", True, ("eventos",), INDICES),
+    Mecanismo("XSMOM_12_1", "tools/mecanismos_v5.py::xsmom_panel", "EDGELAB_PROPIA", "LS", True, ("panel",)),
+    Mecanismo("TSMOM252_LS", "tools/mecanismos_v5.py::tsmom_mensual", "EDGELAB_PROPIA", "LS", True),
 )
 POR_ID = {m.id: m for m in CATALOGO}
 _FUENTE_DE = {m.id: ("CARRIL2_L1" if m.fuente.endswith("_senales") else "CARRIL2_L2" if m.fuente.endswith("_senales2") else
                      m.familia) for m in CATALOGO}
 
 # Contextos pre-declarados (condición conocida al cierre de la barra de señal). Sólo filtran la entrada.
-CONTEXTOS = ("SIN_FILTRO", "TEND_SMA200", "VIX_ALTO", "COMPRESION_ATR")
+CONTEXTOS = ("SIN_FILTRO", "TEND_SMA200", "VIX_ALTO", "COMPRESION_ATR", "VIX_INVERTIDO")
 
 
 def contexto(nombre: str, B, ctx) -> tuple[np.ndarray, np.ndarray]:
@@ -177,6 +252,9 @@ def contexto(nombre: str, B, ctx) -> tuple[np.ndarray, np.ndarray]:
     if nombre == "VIX_ALTO":
         if ctx.get("vix_ok") is None: raise DatoFaltante("VIX_ALTO necesita vix_ok")
         m = np.asarray(ctx["vix_ok"], bool); return m, m
+    if nombre == "VIX_INVERTIDO":                     # estrés: VIX(t−1) > VIX3M(t−1); la provisión de liquidez paga más (Nagel 2012)
+        if ctx.get("vix_inv") is None: raise DatoFaltante("VIX_INVERTIDO necesita VIX y VIX3M")
+        m = np.asarray(ctx["vix_inv"], bool); return m, m
     if nombre == "COMPRESION_ATR":
         with np.errstate(invalid="ignore", divide="ignore"):
             m = np.nan_to_num(Q.atr(h, l, c, 5) / Q.atr(h, l, c, 20) < 0.8, nan=0).astype(bool)
@@ -235,6 +313,18 @@ def compuerta_tasa(sig: dict, validas: np.ndarray | None = None) -> tuple[bool, 
     return (TASA_MIN <= t <= TASA_MAX), t
 
 
+def compuerta_friccion(sig: dict, B, validas: np.ndarray | None = None) -> tuple[bool, float]:
+    """(pasa, mediana de la fricción en R sobre las barras de entrada): fricción ida y vuelta en precio / distancia del stop inicial. Sin
+    retornos: sólo costos canónicos y el stop de la regla. Con más de FRIC_R_MAX la regla tiene que ganar demasiado sólo para empatar."""
+    e = entradas(sig)
+    if validas is not None: e = e & validas
+    if not e.any(): return False, float("nan")
+    sl = np.broadcast_to(np.asarray(sig["sl"], float), e.shape)
+    fr = (B["fric_rt_pct"].to_numpy(float) * B["c"].to_numpy(float))[e] / sl[e]
+    m = float(np.nanmedian(fr)) if np.isfinite(fr).any() else float("nan")
+    return bool(np.isfinite(m) and m <= FRIC_R_MAX), m
+
+
 def paridad(a: np.ndarray, b: np.ndarray) -> dict:
     """Disparos de `a` contra `b` (bool por barra): recall de b, precisión de a y si son el mismo mecanismo (ambas ≥ PARIDAD_MIN)."""
     a, b = np.asarray(a, bool), np.asarray(b, bool); ab = int((a & b).sum())
@@ -251,12 +341,16 @@ def n_efectivo(X: np.ndarray) -> float:
     return float(lam.sum() ** 2 / (lam ** 2).sum())
 
 
-def contexto_datos(B_por_inst: dict, V: pd.DataFrame | None) -> dict:
-    """Datos externos compartidos: VIX(t−1) > SMA100(t−1) por fecha, razón mensual ES/GC (lote 2) y S&P sobre su SMA200."""
-    ctx = {"V": V}
+def contexto_datos(B_por_inst: dict, V: pd.DataFrame | None, ev: pd.DataFrame | None = None, vix3m: pd.Series | None = None) -> dict:
+    """Datos externos compartidos: VIX(t−1) > SMA100(t−1), VIX(t−1) > VIX3M(t−1), razón mensual ES/GC (lote 2), S&P sobre su SMA200,
+    calendario de eventos y panel de momentum de corte transversal (con TODO el universo cargado)."""
+    ctx = {"V": V, "ev": ev, "xs": xsmom_panel(B_por_inst) if len(B_por_inst) >= 10 else None}
     if V is not None:
         vc = V.vix_close.copy(); vc.index = pd.to_datetime(vc.index).normalize()
         ctx["vix_reg"] = (vc > vc.rolling(100).mean()).shift(1)
+        if vix3m is not None:
+            v3 = vix3m.copy(); v3.index = pd.to_datetime(v3.index).normalize()
+            ctx["vix_inv_reg"] = (vc > v3.reindex(vc.index)).where(v3.reindex(vc.index).notna()).shift(1)
     if "ES" in B_por_inst and "GC" in B_por_inst:
         cm = {k: B_por_inst[k].assign(mes=lambda b: b.fecha // 100).groupby("mes").c.last() for k in ("ES", "GC")}
         mens = (cm["ES"] / cm["GC"]).dropna(); mens.attrs["sma"] = mens.rolling(20).mean(); ctx["mens"] = mens
@@ -266,21 +360,47 @@ def contexto_datos(B_por_inst: dict, V: pd.DataFrame | None) -> dict:
 
 
 def ctx_inst(ctx: dict, inst: str, B) -> dict:
-    c = dict(ctx); f = B.fecha.to_numpy()
-    if "vix_reg" in ctx:
-        c["vix_ok"] = ctx["vix_reg"].reindex(pd.to_datetime(B.fecha.astype(str))).fillna(False).to_numpy(bool)
+    c = dict(ctx); f = B.fecha.to_numpy(); fd = pd.to_datetime(B.fecha.astype(str))
+    if "vix_reg" in ctx: c["vix_ok"] = ctx["vix_reg"].reindex(fd).fillna(False).to_numpy(bool)
+    if "vix_inv_reg" in ctx: c["vix_inv"] = ctx["vix_inv_reg"].reindex(fd).fillna(False).to_numpy(bool)
     if "es_sma200" in ctx:
         c["es_sobre_sma200"] = ctx["es_sma200"].reindex(f).fillna(False).to_numpy(bool)
     c["fric_pts"] = float(np.nanmedian(B["fric_rt_pct"].to_numpy(float) * B["c"].to_numpy(float))) if "fric_rt_pct" in B else 0.0
     return c
 
 
-def cargar(pre_path: str, insts=UNIVERSO_INST) -> tuple[dict, dict]:
-    """Barras D1 ajustadas por roll (K68) y contexto de datos. Lee sólo hasta antes del TERMINAL (lo garantiza `barras_futuro`)."""
+def barras_dukascopy(inst: str, pre_path: str, con_m1: bool = False):
+    """D1 de sesión del proxy Dukascopy de `inst` (6J = USDJPY invertido; NKD = Nikkei), cortado antes del TERMINAL, con la fricción
+    canónica del FUTURO expresada como fracción del precio del futuro (para 6J el precio del futuro es 1/USDJPY: se usa la serie invertida)."""
+    from edgelab import costos
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT
+    from edgelab.research import m1_intradia, sqx_catalogo as Q
+    archivo, invertir = DUKASCOPY[inst]
+    D = m1_intradia.leer_m1(ROOT / "data/m1dk" / archivo)
+    D = D[D.index < pd.Timestamp("2026-09-30 17:00:00")]
+    if invertir: D = pd.DataFrame(dict(o=1 / D.o, h=1 / D.l, l=1 / D.h, c=1 / D.c, v=D.v), index=D.index)
+    B = Q.barras_desde_m1(D, "D1")
+    B = B[(B["fecha"] >= 20060101) & (B["fecha"] < HOLDOUT_PRIMERA_SESION_INT)].copy()
+    with costos.estimados_permitidos(pre_path):
+        pts = float(costos.friccion_rt_puntos(inst, "base"))
+    B["fric_rt_pct"] = (pts / B["c"].abs().clip(lower=1e-12)).astype(np.float64)
+    return (B, Q.indices_m1(B, D, "D1")) if con_m1 else B
+
+
+def cargar(pre_path: str, insts=UNIVERSO_INST, con_m1: bool = False):
+    """Barras D1 (roll ajustado K68 en NT8; proxy Dukascopy para 6J/NKD) y contexto de datos. Nada desde el TERMINAL. Con `con_m1`
+    devuelve también los índices M1 para que `simular` resuelva el orden dentro de la barra con el minuto real."""
     from edgelab.metasimu.datos_fut import barras_futuro
-    B = {s: barras_futuro(s, "D1", pre_path) for s in insts}
+    B, M1 = {}, {}
+    for s in insts:
+        r = barras_dukascopy(s, pre_path, con_m1) if s in DUKASCOPY else barras_futuro(s, "D1", pre_path, con_m1=con_m1)
+        if con_m1: B[s], M1[s] = r
+        else: B[s] = r
     V = pd.read_parquet(ROOT / "data/m1nt8/cboe_volatility_daily.parquet")
-    return B, contexto_datos(B, V)
+    ev = pd.read_parquet(ROOT / "data/m1nt8/us_market_events_calendar_2006_2026.parquet")
+    v3 = pd.read_parquet(ROOT / "data/macro_risk_premia/IDX_VIX3M.parquet")["val"]
+    ctx = contexto_datos(B, V, ev, v3)
+    return (B, ctx, M1) if con_m1 else (B, ctx)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ auditoría
@@ -289,6 +409,7 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
     idénticos (sobre el catálogo SIN deduplicar, para verificar DUPLICADOS) y si cada duplicado declarado es idéntico donde coexiste."""
     from edgelab.holdout import a5_bloque
     B, ctx = cargar(pre_path, insts); tasas, dup, verif, mens_e = {}, [], [], {}
+    cart = {}                                 # (mecanismo, contexto) → {fechas con entrada, n entradas, fricciones en R por instrumento}
     for inst in insts:
         b = B[inst]; ci = ctx_inst(ctx, inst, b)
         val = np.array([a5_bloque(int(f)) == bloque for f in b.fecha.to_numpy()])
@@ -296,9 +417,13 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
         for k, sig in S.items():
             if not aplica(POR_ID[k], inst): continue
             for cx in CONTEXTOS:
-                if cx == "VIX_ALTO" and "vix_ok" not in ci: continue
-                ok, t = compuerta_tasa(con_contexto(sig, contexto(cx, b, ci)), val)
-                tasas[f"{inst}|{k}|{cx}"] = dict(tasa=round(t, 4), pasa=ok)
+                sc = con_contexto(sig, contexto(cx, b, ci))
+                ok, t = compuerta_tasa(sc, val); okf, fr = compuerta_friccion(sc, b, val)
+                tasas[f"{inst}|{k}|{cx}"] = dict(tasa=round(t, 4), fric_R=None if not np.isfinite(fr) else round(fr, 4), pasa_tasa=ok,
+                                                 pasa_friccion=okf, pasa=bool(ok and okf))
+                e = entradas(sc) & val; ac = cart.setdefault((k, cx), dict(fechas=set(), n=0, fr=[], sesiones=set()))
+                ac["fechas"] |= set(b.fecha.to_numpy()[e].tolist()); ac["n"] += int(e.sum()); ac["sesiones"] |= set(b.fecha.to_numpy()[val].tolist())
+                if np.isfinite(fr): ac["fr"].append(fr)
         ids = sorted(S)
         E = {k: entradas(S[k]) & val for k in ids}
         for i, x in enumerate(ids):
@@ -314,6 +439,12 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
                     mens_e[f"{inst}|{k}|{cx}"] = pd.Series(e.astype(float)).groupby(b.fecha.to_numpy() // 100).sum()
         for d, keep in DUPLICADOS.items():
             if d in E and keep in E: verif.append(dict(inst=inst, duplicado=d, conserva=keep, **paridad(E[d], E[keep])))
+    carteras = {}
+    for (k, cx), ac in cart.items():
+        u = len(ac["fechas"]) / max(len(ac["sesiones"]), 1); fr = float(np.median(ac["fr"])) if ac["fr"] else float("nan")
+        ok = ac["n"] >= N_MIN_ENTRADAS and u <= TASA_MAX and np.isfinite(fr) and fr <= FRIC_R_MAX
+        carteras[f"CARTERA|{k}|{cx}"] = dict(entradas=ac["n"], tasa_union=round(u, 4), fric_R=None if not np.isfinite(fr) else round(fr, 4),
+                                             pasa=bool(ok))
     mens_e.pop("_mes", None)
     M = pd.DataFrame(mens_e).fillna(0.0); M = M[M.sum(axis=1) > 0]
     fam = {k: k.split("|")[1] for k in M.columns}
@@ -321,7 +452,7 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
                 n_efectivo_sin_filtro=round(n_efectivo(M[[k for k in M if k.endswith("SIN_FILTRO")]].to_numpy()), 1),
                 n_efectivo_mecanismos=round(n_efectivo(M.T.groupby(pd.Series(fam)).sum().T.to_numpy()), 1),
                 nota="correlación de entradas por mes DESC (target-free, sin retornos): proxy del número efectivo de hipótesis")
-    return dict(bloque=bloque, tasas=tasas, parecidos=dup, duplicados_verificados=verif, n_efectivo=neff)
+    return dict(bloque=bloque, tasas=tasas, carteras=carteras, parecidos=dup, duplicados_verificados=verif, n_efectivo=neff)
 
 
 if __name__ == "__main__":
@@ -333,4 +464,4 @@ if __name__ == "__main__":
     Path(ROOT / a.out).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / a.out).write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8")
     malos = {k: v for k, v in r["tasas"].items() if not v["pasa"]}
-    print(f"{len(r['tasas'])} combinaciones; {len(malos)} no pasan la compuerta de tasa; {sum(d['mismo'] for d in r['parecidos'])} pares idénticos (sin deduplicar); duplicados declarados idénticos: {sum(v['mismo'] for v in r['duplicados_verificados'])}/{len(r['duplicados_verificados'])}"); print(r["n_efectivo"])
+    print(f"{len(r['tasas'])} celdas por instrumento; {len(malos)} no pasan tasa o fricción; carteras {sum(v['pasa'] for v in r['carteras'].values())}/{len(r['carteras'])} pasan; {sum(d['mismo'] for d in r['parecidos'])} pares idénticos (sin deduplicar); duplicados declarados idénticos: {sum(v['mismo'] for v in r['duplicados_verificados'])}/{len(r['duplicados_verificados'])}"); print(r["n_efectivo"])

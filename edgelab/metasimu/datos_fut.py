@@ -35,8 +35,10 @@ ESTIMADOS = ("EMD", "ZN", "ZB", "SI", "HG", "CL", "NG")      # costo canónico e
 FECHA_MIN = 20060101
 
 
-def barras_futuro(sym: str, tf: str, pre_path: str, ajuste: str = "razon", datos: Path | None = None) -> pd.DataFrame:
-    """Barras `tf` ('D1' de sesión o 'H1') del futuro `sym`, ajustadas por roll, con `fric_rt_pct` sobre el precio REAL (sin ajustar)."""
+def barras_futuro(sym: str, tf: str, pre_path: str, ajuste: str = "razon", datos: Path | None = None, con_m1: bool = False):
+    """Barras `tf` ('D1' de sesión o 'H1') del futuro `sym`, ajustadas por roll, con `fric_rt_pct` sobre el precio REAL (sin ajustar).
+    `con_m1=True` devuelve `(B, m1)`, con `m1` = `sqx_catalogo.indices_m1` sobre el MISMO M1 ajustado, para que `simular` resuelva el orden
+    dentro de la barra con el minuto real en vez de suponer lo peor (stop en la barra de entrada si su rango lo toca)."""
     datos = datos or ROOT / "data/m1nt8"
     D = m1_intradia.leer_m1nt8(datos / f"{sym}_M1_nonadj_utc.parquet")
     D = D[D.index < pd.Timestamp("2026-09-30 17:00:00")]
@@ -48,7 +50,7 @@ def barras_futuro(sym: str, tf: str, pre_path: str, ajuste: str = "razon", datos
     with costos.estimados_permitidos(pre_path):
         pts = float(costos.friccion_rt_puntos(sym, "base"))
     B["fric_rt_pct"] = (pts / real.reindex(B.index).abs().clip(lower=1e-9)).astype(np.float64)
-    return B
+    return (B, sqx_catalogo.indices_m1(B, A, tf)) if con_m1 else B
 
 
 def load_bars_fut(pre_path: str, ajuste: str = "razon", h1: bool = True, simbolos=None) -> Dict[str, SerieActivaV2]:

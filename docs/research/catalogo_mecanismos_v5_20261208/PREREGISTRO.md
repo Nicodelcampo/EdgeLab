@@ -23,36 +23,56 @@ HOLDOUT A5 y TERMINAL no se leen.
   - El proceso queda dentro de sus placebos de dirección o de momento con el mismo lado: lo que gana es exposición, no acierto.
   - O no supera a la canasta de pesos fijos de los mismos mecanismos: combinar no agrega nada a operarlos todos.
 
-## Universo (enumerado antes de mirar; nada se agrega después)
+## Enmienda 1 (2026-12-08, ANTES de correr: no se leyó ningún retorno ni existe el módulo de la corrida)
 
-- **50 mecanismos D1:**
+Pedido de Nico: revisión de errores y ampliación del universo con fundamento (`CATALOGO.md` §Revisión 2, `MAPA_HIPOTESIS.md`).
+- **Qué cambia:** universo, M1 en el motor, celdas de cartera, compuerta de fricción y `viernes=False`.
+- **Qué no cambia:** las pruebas (k = 3), el selector, K, los topes ni la lectura.
+- **Conteo:** el que ya estaba en el registro global (3 pruebas) sigue siendo el correcto. La multiplicidad del universo mayor la paga
+  el nulo que repite la elección entera.
+
+## Universo (enumerado antes de mirar; nada se agrega después) — vigente tras la enmienda 1
+
+- **55 mecanismos D1:**
   - Carril 2: 10;
   - MetaSimu CME: 28;
   - MetaSimu sólo ETF: 5;
   - SQX públicas: 6;
-  - Tesoros fin de mes: 1.
-- **14 futuros:** ES, NQ, YM, RTY, EMD, ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG.
-- **4 contextos:** SIN_FILTRO, TEND_SMA200 (direccional), VIX_ALTO y COMPRESION_ATR.
-- **Tamaño:** 550 pares mecanismo × instrumento (cada mecanismo sólo donde lo declara su fuente) y 2.200 celdas.
-- **Compuerta de tasa:** quedan **1.706 celdas**, auditadas sin retornos en `AUDITORIA_V5.json`.
-- **N efectivo (proxy de entradas):** ≈ 44 celdas y ≈ 8 mecanismos.
+  - propios: 6 (TESOROS_FIN_MES, PRE_FOMC_D1, PRE_FERIADO, OPEX_SEMANA, XSMOM_12_1, TSMOM252_LS).
+- **16 activos:**
+  - 14 futuros con M1 de NT8: ES, NQ, YM, RTY, EMD, ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG;
+  - 2 con proxy de Dukascopy y la fricción canónica del futuro: 6J (USDJPY invertido) y NKD (Nikkei, desde 2011-09).
+- **5 contextos:** SIN_FILTRO, TEND_SMA200 (direccional), VIX_ALTO, COMPRESION_ATR y VIX_INVERTIDO (VIX(t−1) > VIX3M(t−1)).
+- **Celdas por instrumento:** 669 pares mecanismo × instrumento (cada mecanismo sólo donde lo declara su fuente) y 3.345 celdas.
+  Pasan la tasa y la fricción en R ≤ 0,08: **2.210**.
+- **Celdas de cartera:** cada mecanismo × contexto sobre todos sus instrumentos. Son 275 y pasan **254**: ≥ 30 entradas en DESC, tasa
+  de la unión ≤ 80 % y fricción ≤ 0,08 R.
+- **Conjunto de elección: 2.464 celdas**, auditadas sin retornos en `AUDITORIA_V5.json`.
+- **N efectivo (proxy de entradas):** ≈ 40 celdas y ≈ 8 mecanismos.
 - **Sin perillas.** Cada mecanismo usa su lado y su salida de origen. No hay grilla de parámetros, ni salidas intercambiadas, ni
   combinaciones Y entre mecanismos. Una combinación es una cartera de celdas elegida as-of.
 
 ## Ejecución (fija)
 
-- **Datos:** `edgelab.metasimu.datos_fut.barras_futuro(sym, "D1", <este pre-registro>)`, con roll ajustado por razón (K68). Las señales se
-  calculan sobre la serie completa anterior al TERMINAL (son causales) y se usan sólo en sesiones DESC.
-- **Motor:** `edgelab.research.sqx_catalogo.simular`, calibrado y sin cambios, con el `sig` de cada celda (`mecanismos_v5.senales` +
-  `con_contexto`).
+- **Datos:** `mecanismos_v5.cargar(<este pre-registro>, con_m1=True)`.
+  - Futuros: `barras_futuro(..., con_m1=True)`, con roll ajustado por razón (K68).
+  - 6J y NKD: `barras_dukascopy`.
+  - Las señales se calculan sobre la serie completa anterior al TERMINAL (son causales) y se usan sólo en sesiones DESC.
+- **Motor:** `edgelab.research.sqx_catalogo.simular(B, sig, viernes=False, m1=<índices M1>)`, calibrado y sin cambios, con el `sig` de
+  cada celda (`mecanismos_v5.senales` + `con_contexto`).
+  - El M1 resuelve el minuto de llenado y el orden stop/objetivo dentro de la barra. Sin M1, el motor supone lo peor y sesga en
+    contra de la reversión (enmienda 1, error 1).
   - Entradas anuladas fuera de DESC y en la última sesión de cada bloque DESC.
   - Salida forzada al cierre de la última sesión del bloque: ninguna operación cruza a REP, HOLDOUT ni al embargo.
 - **R** = (puntos netos) / distancia del stop inicial de la celda. Los stops son de origen, salvo el de catástrofe de 3 ATR20 en las
   series de posición del MetaSimu.
 - **Fricción:**
   - canónica (`edgelab/costos.py`, escenario base), convertida con `fric_rt_pct` × precio de entrada;
-  - **estimados declarados (K33): EMD, ZN, ZB, SI, HG, CL, NG.**
+  - **estimados declarados (K33): EMD, ZN, ZB, SI, HG, CL, NG, 6J y NKD**;
+  - para 6J y NKD: costo del futuro sobre el precio del proxy (con 6J como 1/USDJPY).
 - **Serie de cada celda:** R por mes DESC, imputado al mes de salida. Un mes sin operaciones vale 0.
+- **Serie de una celda de cartera:** la suma de R de sus instrumentos dividida por el número de instrumentos del mecanismo (1 R de riesgo
+  por celda). En los topes cuenta como el «instrumento» CARTERA (≤ 2).
 
 ## Proceso que se prueba (el mismo selector del MetaSimu V2/V3, sin tocar)
 
@@ -138,11 +158,12 @@ Diagnóstico de mecanismo:
   - mecanismos e instrumentos distintos elegidos;
   - cuántas veces una celda con contexto le ganó la elección a su gemela SIN_FILTRO (dosis-respuesta del contexto);
   - fricción en R por familia;
-  - paisaje completo: el Sharpe de las 1.706 celdas en desarrollo, publicado entero y nunca usado para elegir fuera del selector
+  - paisaje completo: el Sharpe de las 2.464 celdas en desarrollo, publicado entero y nunca usado para elegir fuera del selector
     declarado.
 
 Frecuencia:
-- Estimada sin retornos con las tasas de `AUDITORIA_V5.json`: mediana de la tasa SIN_FILTRO ≈ 3–5 % de las sesiones, o sea ≈ 0,6–1
+- Cota superior, estimada sin retornos con las tasas de `AUDITORIA_V5.json` (la tasa cuenta barras con señal, no entradas
+  efectivas): mediana de la tasa SIN_FILTRO ≈ 3–5 % de las sesiones, o sea ≈ 0,6–1
   entrada por mes por celda.
 - Con K = 10: **≈ 6–10 operaciones por mes DESC**.
 - Se reportan R/mes, t de la serie mensual y % de meses positivos del proceso, de la canasta fija y de cada mecanismo solo. Las

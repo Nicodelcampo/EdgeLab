@@ -119,3 +119,52 @@ def test_catalogo_sin_ids_repetidos_y_con_fuente():
     ids = [m.id for m in M.CATALOGO]
     assert len(ids) == len(set(ids))
     for m in M.CATALOGO: assert (ROOT / m.fuente.split("::")[0]).exists() and m.lado in ("L", "S", "LS")
+
+
+def test_posicion_mensual_y_tsmom():
+    B = _barras(400); f = B.fecha.to_numpy(); mes = f // 100
+    pm = pd.Series({m: (1.0 if i % 2 else -1.0) for i, m in enumerate(np.unique(mes))})
+    p = M.posicion_mensual(B, pm); ult = M._ultimo_del_mes(f)
+    for i in range(len(f)):
+        prev = mes[i] - 89 if mes[i] % 100 == 1 else mes[i] - 1
+        assert p[i] == (pm.get(mes[i], 0) if ult[i] else pm.get(prev, 0))
+    t = M.tsmom_mensual(B, 12); cm = B.assign(m=mes).groupby("m").c.last()
+    assert t.iloc[12] == np.sign(cm.iloc[12] / cm.iloc[0] - 1) and np.isnan(t.iloc[11])
+
+
+def test_xsmom_panel_extremos_y_causalidad():
+    P = {f"A{k}": _barras(500, semilla=k) for k in range(12)}
+    X = M.xsmom_panel(P, extremos=3, minimo=10)
+    df = pd.DataFrame(X)
+    ok = df.abs().sum(axis=1) > 0
+    assert ((df[ok] == 1).sum(axis=1) == 3).all() and ((df[ok] == -1).sum(axis=1) == 3).all()
+    # cambiar el último mes de un activo no cambia la posición decidida antes de ese mes
+    P2 = dict(P); b = P2["A0"].copy(); m_ult = b.fecha.iloc[-1] // 100; b.loc[b.fecha // 100 == m_ult, "c"] *= 3; P2["A0"] = b
+    pd.testing.assert_frame_equal(df.iloc[:-1], pd.DataFrame(M.xsmom_panel(P2, extremos=3, minimo=10)).iloc[:-1])
+
+
+def test_eventos_entran_la_sesion_previa_y_salen_el_dia():
+    B = _barras(120); d = pd.to_datetime(B.fecha.astype(str))
+    ev = pd.DataFrame(dict(is_fomc_statement_day=False, is_monthly_opex=False), index=d)
+    ev.iloc[30, 0] = True; ev.iloc[50, 1] = True
+    ev = ev.drop(index=d[70])                                   # un feriado de día hábil: la sesión 69 es previa a feriado
+    B = B[B.fecha != int(d[70].strftime("%Y%m%d"))].reset_index(drop=True)
+    E = M.eventos(B, ev)
+    assert np.flatnonzero(E["PRE_FOMC_D1"]["lado"]).tolist() == [29] and E["PRE_FOMC_D1"]["salida"](30, 1)
+    assert 68 in np.flatnonzero(E["PRE_FERIADO"]["lado"]) and E["PRE_FERIADO"]["salida"](69, 1)
+    i_opex = 50; ini = np.flatnonzero(E["OPEX_SEMANA"]["lado"]) + 1
+    assert any(i <= i_opex < i + 5 for i in ini) and E["OPEX_SEMANA"]["salida"](i_opex, 1)
+
+
+def test_compuerta_friccion():
+    B = _barras(100); sig = dict(lado=(np.arange(100) % 10 == 0).astype(int), sl=np.full(100, 1.0))
+    B = B.assign(c=100.0, fric_rt_pct=0.0005)                  # 0,05 puntos de fricción contra 1 punto de stop
+    assert M.compuerta_friccion(sig, B) == (True, pytest.approx(0.05))
+    assert M.compuerta_friccion(dict(sig, sl=np.full(100, 0.5)), B)[0] is False
+
+
+def test_contexto_vix_invertido_exige_dato():
+    B = _barras(50)
+    with pytest.raises(M.DatoFaltante): M.contexto("VIX_INVERTIDO", B, {})
+    ml, ms = M.contexto("VIX_INVERTIDO", B, {"vix_inv": np.arange(50) % 2 == 0})
+    assert (ml == ms).all() and ml.sum() == 25

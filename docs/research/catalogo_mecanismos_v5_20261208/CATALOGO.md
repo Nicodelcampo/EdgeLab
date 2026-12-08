@@ -31,7 +31,8 @@ más mecanismos con señal repartidos en otras fuentes. Este es el inventario co
 | Macro RP crédito, OFI, CM4 | 3 | 0 | ETF y cripto: otro builder |
 | T, R, Z, A20 (FundedSync) | 4 | 0 | Lógica de un producto con licencia: no se porta |
 
-Total D1 en v5: **50 mecanismos** (10 + 28 + 5 + 6 + 1). Lo excluido queda con su motivo; nada se descartó por resultado.
+Total D1 en v5 (revisión 1): **50 mecanismos** (10 + 28 + 5 + 6 + 1). La revisión 2 (abajo) suma 5 y 2 activos. Lo excluido queda con su
+motivo; nada se descartó por resultado.
 
 ## Compuertas (en código, con test)
 
@@ -58,7 +59,7 @@ Total D1 en v5: **50 mecanismos** (10 + 28 + 5 + 6 + 1). Lo excluido queda con s
 Antecedente que baja el prior de los contextos: `F-FILTROS-CONTEXTO-SIN-FILTRO` (NO_REPETIR, 0/35 en intradía). Entran igual porque
 el pedido es probar combinaciones, y el nulo que repite la búsqueda entera paga su multiplicidad.
 
-## Auditoría sin retornos (DESC de A5, 14 futuros D1 con roll ajustado)
+## Auditoría sin retornos, revisión 1 (DESC de A5, 14 futuros D1 con roll ajustado; superada por la revisión 2)
 
 - **Universo:** 550 pares mecanismo × instrumento y 2.200 celdas con contexto. **1.706 pasan la tasa**: SIN_FILTRO 531, TEND_SMA200 492,
   VIX_ALTO 478, COMPRESION_ATR 205.
@@ -88,3 +89,56 @@ el pedido es probar combinaciones, y el nulo que repite la búsqueda entera paga
 3. Universo de las SQX públicas: aplicarlas a los 14 instrumentos ampliaba el universo más allá de lo que declara su fuente. Ahora cada
    una vive en su lista de `ESTRATEGIAS`, como Carril 2: 34 pares mecanismo × instrumento en vez de 7 × 14 = 98.
 4. Duplicados exactos (DOUBLE7, TURN_TUE_L) que habrían contado dos veces la misma hipótesis.
+
+## Revisión 2 (2026-12-08): errores y ampliación con fundamento (vigente)
+
+Pedido de Nico: «revisión de errores y una mejora: aumentar cantidad de hipótesis válidas y viables […] cubrir el universo completo de
+activos, de temporalidades/escalas, y de fundamentos». El mapa completo, con lo pendiente y lo excluido, está en `MAPA_HIPOTESIS.md`.
+
+### Errores encontrados y corregidos (antes de leer un solo retorno)
+
+1. **Orden dentro de la barra.** El v5 corría `simular` sin M1, y así el motor supone lo peor: stop en la barra de entrada si su rango
+   lo toca, y stop antes que objetivo. Carril 2 original resuelve ese orden con el M1 real.
+   - Sin M1, la reversión a la media (que entra tras una caída y suele tocar más abajo el mismo día) quedaba sesgada en contra.
+   - **Corrección:** `datos_fut.barras_futuro(..., con_m1=True)` devuelve los índices M1 del mismo M1 ajustado. `cargar(con_m1=True)` los
+     entrega para la corrida.
+2. **La compuerta de tasa por instrumento descartaba mecanismos vivos de baja rotación.** TSMOM de 12 meses y momentum de corte
+   transversal cambian de posición ≈ 1 vez por año, así que caían por «muertos» aunque están casi siempre posicionados.
+   - Su unidad económica es la cartera.
+   - **Corrección:** nuevas **celdas de cartera** (cada mecanismo × contexto sobre todos sus instrumentos, 1 R de riesgo por celda),
+     con su propia compuerta: ≥ 30 entradas en DESC, tasa de la unión ≤ 80 % y fricción ≤ 0,08 R.
+   - También rescata MR_B y PRICE_DIP, raros por instrumento pero con 73 y 42 entradas como cartera.
+3. **Fin de semana.** `simular(viernes=...)` cierra todo el viernes si se pasa `True`. La corrida usa `viernes=False` (tenencias de
+   varios días); queda declarado en el pre-registro.
+4. **Frecuencia sobrestimada.** La tasa cuenta barras con señal, no entradas efectivas: el motor ignora señales con posición abierta.
+   La línea «Frecuencia:» del pre-registro pasa a ser una cota superior. Las operaciones reales las da la corrida.
+
+### Ampliación (todas con fundamento declarado y test)
+
+- **Nuevos mecanismos (5):**
+  - PRE_FOMC_D1 (Lucca y Moench 2015);
+  - PRE_FERIADO (Ariel 1990);
+  - OPEX_SEMANA (Stivers y Sun 2013);
+  - XSMOM_12_1 (Asness, Moskowitz y Pedersen 2013);
+  - TSMOM252_LS (Moskowitz, Ooi y Pedersen 2012; el MetaSimu sólo tenía 21/63/126 sesiones).
+  - Los de eventos usan el calendario de EE. UU. conocido de antemano y sólo índices de EE. UU.
+- **Nuevo contexto:** VIX_INVERTIDO (VIX(t−1) > VIX3M(t−1)): estrés, donde la provisión de liquidez cobra más.
+- **Nuevos activos:** 6J (USDJPY invertido) y NKD (Nikkei), con M1 de Dukascopy como proxy y la fricción canónica del futuro.
+- **Nueva compuerta de viabilidad:** fricción por operación en R ≤ 0,08 (mediana sobre las entradas, sólo costos y stop de la regla).
+  - En D1 no restringe: mediana ≈ 0,01 R.
+  - Queda en código para H4/H1 e intradía, donde sí manda.
+
+### Universo auditado (revisión 2)
+
+- **55 mecanismos** (10 Carril 2 + 28 MetaSimu + 5 MetaSimu-ETF + 6 SQX + 6 propios).
+- **16 activos** y **5 contextos**.
+- **Por instrumento:** 669 pares mecanismo × instrumento y 3.345 celdas. **2.210 pasan tasa y fricción**: SIN_FILTRO 625, TEND_SMA200
+  578, VIX_ALTO 556, COMPRESION_ATR 251, VIX_INVERTIDO 200.
+- **Carteras:** 275 celdas (55 × 5); **254 pasan**. Las 21 que no pasan son combinaciones raras de COMPRESION_ATR o VIX_INVERTIDO con
+  mecanismos de pocas entradas.
+- **Conjunto de elección de la corrida: 2.464 celdas.**
+- **N efectivo (proxy de entradas por mes):** ≈ 40 celdas y ≈ 8 mecanismos. Sube poco frente a la revisión 1: las celdas nuevas
+  correlacionan con las viejas en el tiempo; en retornos se espera más diversidad (activos y fundamentos nuevos).
+- Los duplicados declarados siguen idénticos (11/11) y no aparecen pares nuevos.
+- **Tests:** 16 (`tests/research/test_mecanismos_v5.py`).
+
