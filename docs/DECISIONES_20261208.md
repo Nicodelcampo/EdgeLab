@@ -54,3 +54,10 @@ Entonces, lo que tiene expectativa razonable de repetir es **el mismo mecanismo 
 - **U1 en oro (USATECH → GC o XAU → GC):** el linaje `U1_ORO` ya leyó el terminal; repetirlo con otra variante sería un segundo intento
   sobre los mismos datos.
 - **Pares «FRANKLIN_SUB»:** son módulos de FundedSync con REP dentro de la muestra del vendedor (`F-MESETAS-PARES-FRANKLIN-SUB`).
+
+## Resultado del traslado (agregado el mismo día)
+
+ES −0,109 y YM −0,133 R/op (30 y 19 operaciones, SIN_DECIDIR). El diagnóstico muestra que la escala de precio por sí sola borra el
+resultado de U1-CRUZADO en NQ (−0,018 contra +0,089 en el mismo terminal). La decisión 7 se mantiene, pero con menos convicción: U1-CRUZADO
+depende de un valor exacto de la banda. Recomendación: papel hasta que el e-proceso de NQ decida, sin pasar a 1 MNQ. Detalle:
+`docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`.

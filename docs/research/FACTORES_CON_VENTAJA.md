@@ -10,10 +10,10 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 - **U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido 2026-10-01 a 2026-12-03** (`F-U1-CRUZADO-HOLDOUT-20261206`, 2026-12-07, sesion)
-  - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48)
+  - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48) | 2026-12-08: con W y G escalados ≈ 1,22× y zonas por mes, el mismo terminal da 32 ops −0,018 R/op (u1_cruzado_traslado_20261208): el resultado depende de un valor exacto de la banda, lo que baja la probabilidad de edge real
   - Dónde: docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md
   - Siguiente: Seguir en forward con el e-proceso hasta que decida; R medio 0,09 con cola de -2,5 R por operación: dar tamaño mínimo hasta que el e-proceso confirme
-  - Evidencia: `docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/areas_expansion_20261022/u1/ACTA_APERTURA_U1_CRUZADO_20261207.md`
+  - Evidencia: `docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/areas_expansion_20261022/u1/ACTA_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`
 - **Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio causal en DESC: Sharpe > 0,15, 2x > 0, cola izquierda |corr| <= 0,25)** (`F-FABRICA-PRIMAS-PROP-V1`, 2026-12-06, sesion)
   - Efecto: CONFIRMA. Pasa sólo calendario de flujos (C1): DESC 1,18, REP 0,63, DR 1,04 (t 3,53), p placebo 0,02, corr 0,04 con Carril 2. XSEC FX G10, XSEC CME no equity, SQX no equity y CTA no equity/FX caen a C4
   - Dónde: docs/research/fabrica_primas_prop_20261206/RESULTADO.md
@@ -755,7 +755,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (57)
+## EN_SEGUIMIENTO (58)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -794,6 +794,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md
   - Siguiente: A5 gastado: no reabrir ni ajustar. Sólo TERMINAL (desde 2026-10-01) o forward, a N fijo con plan de potencia. Lección para el par: descorrelación que persiste no implica rentabilidad que persiste
   - Evidencia: `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md`, `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.json`, `docs/research/zgap_macro_a5_20261208/BORRADOR_PREREGISTRO_ZGAP_M15.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **Regla congelada de U1-CRUZADO trasladada a US500 → ES y USA30 → YM con la banda escalada por el rango M1 del mes anterior, en el TERMINAL sellado** (`F-U1-CRUZADO-TRASLADO-20261208`, 2026-12-08, agente)
+  - Efecto: ES 30 ops −0,109 R/op (p 0,77), YM 19 ops −0,133 (p 0,77); SIN_DECIDIR por e-proceso. Diagnóstico: la misma escala sobre USATECH → NQ da 32 ops −0,018 R/op contra 79 ops +0,089 de la regla original en el mismo terminal: la variante escalada no reproduce U1-CRUZADO ni en su par, así que el negativo no se atribuye al par, y U1-CRUZADO resulta frágil a ≈ 20 % de cambio en W
+  - Dónde: TERMINAL sellado 2026-10-01 → 2026-12-06; US500/USA30/USATECH (Dukascopy) → ES/YM/NQ
+  - Siguiente: Seguimiento secuencial sin ajustes; no leer otra escala sobre este terminal. Separar escala de partición sólo en forward con las dos variantes pre-registradas a la vez
+  - Evidencia: `docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`, `docs/research/u1_cruzado_traslado_20261208/RESULTADOS.json`, `docs/research/u1_cruzado_traslado_20261208/PREREGISTRO.md`
 - **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
   - Efecto: Auditado el 08-12: el Sharpe 0,6–0,9 del gap ATR en NQ está en puntos. Reproducido en R con código del repo, DIR r0.0 k0.25 da +0,012 R/op (t 1,50, Sharpe ≈ 0,4), concentrado desde 2020 (t 2,44); con filtro de brecha no queda nada. Es la continuación de la apertura de T, no un mecanismo nuevo. Sin script versionado ni registro global
   - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md
