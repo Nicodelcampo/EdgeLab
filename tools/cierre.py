@@ -20,7 +20,8 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/research/test_kernel_areas_al_dia.py", "tests/research/test_luximb_grilla.py::test_kernel_e0_al_dia", "tests/test_costos_canonicos.py",
          "tests/research/test_embudo_runners.py", "tests/test_autopilot_promocion.py", "tests/research/test_holdout_ventanas.py",
          "tests/foundation/test_product_registry.py", "tests/research/test_canastas_vigentes.py",
-         "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py"]
+         "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
+         "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py"]   # frecuencia y diagnóstico (2026-12-08)
 
 
 def main() -> int:
