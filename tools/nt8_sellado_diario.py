@@ -39,7 +39,7 @@ from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT  # noqa: E402
 from edgelab.research.fuentes_ticks import TICK_FUTURO, _td  # noqa: E402
 
 DATASET = "nicolasbuttaro/edgelab-holdout-sellado"
-INSTRUMENTOS = ("NQ", "ES", "YM", "GC")
+INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "RTY")
 TOL_MIN = 15
 COLUMNAS = ["ts_utc_ns", "price_ticks", "volume", "trade_date", "contract", "bid_ticks", "ask_ticks"]
 
