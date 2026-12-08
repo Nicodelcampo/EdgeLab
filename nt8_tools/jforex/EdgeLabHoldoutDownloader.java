@@ -28,22 +28,27 @@ import java.util.*;
 public class EdgeLabHoldoutDownloader implements IStrategy {
 
     @Configurable("Simbolos separados por coma (vacio = los 7 de EdgeLab)")
-    public String symbolsCsv = "USATECHIDXUSD,USA500IDXUSD,USA30IDXUSD,XAUUSD,EURUSD,GBPUSD,USDJPY";
+    public String symbolsCsv = "USSC2000IDXUSD";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
 
     @Configurable("Desde UTC inclusive (yyyy-MM-dd)")
-    public String fromDay = "2026-10-29";
+    public String fromDay = "2017-01-01";
 
-    @Configurable("Hasta UTC inclusive (yyyy-MM-dd)")
-    public String toDay = "2026-11-15";
+    @Configurable("Hasta UTC inclusive (yyyy-MM-dd; vacio = ayer UTC)")
+    public String toDay = "";
 
-    @Configurable("Carpeta de salida")
-    public String outDir = "C:\\EdgeLab\\jforex_holdout";
+    @Configurable("Carpeta de DESARROLLO (dias < 2026-10-01)")
+    public String outDir = "E:\\dukascopy_desarrollo";
+
+    @Configurable("Carpeta SELLADA del holdout (dias >= 2026-10-01; debe contener HOLDOUT_SELLADO)")
+    public String holdoutDir = "E:\\dukascopy_HOLDOUT_SELLADO";
 
     @Configurable("Escribir .bin de 32B (formato nativo EdgeLab)")
     public boolean writeBin = true;
 
     @Configurable("Escribir .csv (time_utc_ns,bid,ask,bid_vol,ask_vol)")
     public boolean writeCsv = false;
+
+    private static final long HOLDOUT_MS = 1790812800000L;   // 2026-10-01T00:00Z: dias UTC >= esto van a la carpeta sellada
 
     private IContext context;
     private IHistory history;
@@ -73,7 +78,10 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
         long d1;
         try {
             d0 = f.parse(fromDay.trim()).getTime();
-            d1 = f.parse(toDay.trim()).getTime();
+            d1 = (toDay == null || toDay.trim().isEmpty())
+                    ? f.parse(f.format(new Date(System.currentTimeMillis() - 86400000L))).getTime()
+                    : f.parse(toDay.trim()).getTime();
+            if (holdoutDir.toUpperCase(Locale.ROOT).indexOf("HOLDOUT_SELLADO") < 0) throw new Exception("holdoutDir debe contener HOLDOUT_SELLADO");
         } catch (Exception e) {
             console.getErr().println("EdgeLabHoldoutDownloader: fechas invalidas (" + fromDay + " -> " + toDay + "): " + e);
             ctx.stop();
@@ -81,14 +89,14 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
         }
 
         long tGlobal = System.currentTimeMillis();
-        console.getOut().println("EdgeLabHoldoutDownloader: iniciando descarga UTC [" + fromDay + " .. " + toDay + "] hacia " + outDir);
+        console.getOut().println("EdgeLabHoldoutDownloader: iniciando descarga UTC [" + fromDay + " .. " + toDay + "] desarrollo=" + outDir + " holdout=" + holdoutDir);
 
         for (Instrument inst : instruments) {
             if (context.isStopped()) break;
             String instName = inst.name().replace("/", "");
-            File base = new File(outDir, instName);
-            if (writeBin) new File(base, "ticks").mkdirs();
-            if (writeCsv) new File(base, "csv").mkdirs();
+            File baseDev = new File(outDir, instName);
+            File baseHo = new File(holdoutDir, instName);
+            boolean selloEscrito = false;
 
             long tInst = System.currentTimeMillis();
             int diasOk = 0;
@@ -105,6 +113,17 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
                     continue; // Sabado UTC: mercado cerrado
                 }
                 String ds = f.format(new Date(day));
+                boolean esHoldout = day >= HOLDOUT_MS;
+                File base = esHoldout ? baseHo : baseDev;
+                if (writeBin) new File(base, "ticks").mkdirs();
+                if (writeCsv) new File(base, "csv").mkdirs();
+                if (esHoldout && !selloEscrito) {
+                    new File(holdoutDir).mkdirs();
+                    try (FileWriter w = new FileWriter(new File(holdoutDir, "SELLADO.txt"), true)) {
+                        w.write(new Date().toInstant() + " EdgeLabHoldoutDownloader " + instName + " desde " + ds + " - datos de HOLDOUT: no mirar; solo la apertura registrada"+System.lineSeparator());
+                    } catch (IOException ignore) {}
+                    selloEscrito = true;
+                }
                 long nTicks = bajarDia(inst, instName, base, ds, day);
                 if (nTicks >= 0) {
                     diasOk++;
@@ -133,13 +152,22 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
             else if ("USA500".equals(s) || "ES".equals(s)) s = "USA500IDXUSD";
             else if ("USA30".equals(s) || "YM".equals(s)) s = "USA30IDXUSD";
             else if ("XAU".equals(s) || "GOLD".equals(s)) s = "XAUUSD";
+            else if ("RTY".equals(s) || "RUSSELL".equals(s) || "US2000".equals(s) || "USA2000".equals(s)) s = "USSC2000IDXUSD";
             try {
                 Instrument inst = Instrument.valueOf(s);
                 if (!list.contains(inst)) list.add(inst);
             } catch (IllegalArgumentException e) {
                 Instrument inst = Instrument.fromString(tok.trim());
-                if (inst != null && !list.contains(inst)) list.add(inst);
-                else console.getErr().println("Simbolo desconocido ignorado: " + tok);
+                if (inst == null && s.startsWith("USSC2000")) {   // Russell: el nombre exacto varia segun version de la API
+                    for (String alt : new String[]{"USSC2000.IDX/USD", "US2000.IDX/USD", "USA2000.IDX/USD"}) {
+                        inst = Instrument.fromString(alt);
+                        if (inst != null) break;
+                    }
+                    if (inst == null) for (Instrument x : Instrument.values())
+                        if (x.name().contains("2000") && x.name().endsWith("USD")) { inst = x; break; }
+                }
+                if (inst != null && !list.contains(inst)) { list.add(inst); console.getOut().println("Instrumento: " + inst); }
+                else if (inst == null) console.getErr().println("Simbolo desconocido ignorado: " + tok);
             }
         }
         return list;
