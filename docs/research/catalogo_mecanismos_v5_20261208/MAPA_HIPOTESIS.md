@@ -25,7 +25,7 @@ Más hipótesis sin estas condiciones sólo agregan multiplicidad.
 | Momentum de corte transversal | Lo que más subió sigue ganando relativo al resto (Asness, Moskowitz y Pedersen 2013) | **XSMOM_12_1** (16 activos; largo 4 mejores, corto 4 peores) | — |
 | Flujos de calendario / institucionales | Pagos de sueldos, rebalanceos de fin de mes, flujos de fondos | TOM_L, C2_TOM, C2_TT, TURN_TUE_L/S, MON_EFF_L, TESOROS_FIN_MES, **PRE_FERIADO**, **OPEX_SEMANA** | — |
 | Prima de anuncio macro | Prima de riesgo antes y durante el FOMC (Lucca y Moench 2015) | **PRE_FOMC_D1** | CPI y empleo: el calendario local no los tiene |
-| Prima de volatilidad / estrés | La volatilidad implícita paga una prima; el estrés encarece la liquidez | C2_EVRP, C2_VZ, VOL_SPIKE_S; contextos VIX_ALTO y **VIX_INVERTIDO** (VIX > VIX3M) | — |
+| Prima de volatilidad / estrés | La volatilidad implícita paga una prima; el estrés encarece la liquidez | C2_EVRP, C2_VZ, VOL_SPIKE_S; contextos VIX_ALTO y **VIX_INVERTIDO** (VIX > VIX3M), sólo en índices de EE. UU. (K61) | Contexto con insumo local para oro (GVZ, en el archivo de CBOE) |
 | Valor relativo / rotación | Reversión de la razón entre clases de activos | C2_ROT (ES/GC) | Otras razones (bonos/acciones): pendiente |
 | Carry | Rendimiento por roll de la curva (Koijen y otros 2018) | — | Necesita la pendiente de la curva. Ver §4 |
 | Reversión de largo plazo (valor) | Sobrerreacción de 3 a 5 años | — | Con 20 años hay pocos episodios independientes: baja potencia. No entra |
@@ -35,7 +35,7 @@ Más hipótesis sin estas condiciones sólo agregan multiplicidad.
 
 | Universo | Activos | Estado | Motivo |
 |---|---|---|---|
-| Futuros CME (M1 real de NT8) | ES, NQ, YM, RTY, EMD, GC, SI, HG, CL, NG, ZN, ZB, 6E, 6B | **v5** | Operables en las prop |
+| Futuros CME (M1 real de NT8) | ES, NQ, YM, RTY, EMD, GC, SI, HG, CL, NG, ZN, ZB, 6E, 6B | **v5** | Operables en las prop. RTY desde 2017-07 (M1 de Kaggle del 2026-12-02); sus ticks están en el sellado (TERMINAL) |
 | Proxy Dukascopy con costo del futuro | **6J** (USDJPY invertido), **NKD** (Nikkei) | **v5 (nuevo)** | Hay costo canónico. Señal en el proxy y costo del futuro, declarado |
 | Micros (MES, MNQ, MYM, M2K, MGC…) | Mismo subyacente | No suma hipótesis | Es una decisión de ejecución (tamaño), no una señal nueva |
 | DAX | Dukascopy | Pendiente | Sin costo canónico de FDAX: medirlo antes |

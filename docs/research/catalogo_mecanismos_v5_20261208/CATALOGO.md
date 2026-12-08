@@ -142,3 +142,44 @@ activos, de temporalidades/escalas, y de fundamentos». El mapa completo, con lo
 - Los duplicados declarados siguen idénticos (11/11) y no aparecen pares nuevos.
 - **Tests:** 16 (`tests/research/test_mecanismos_v5.py`).
 
+
+## Revisión 3 (2026-12-08): pasada contra el historial de errores K (vigente)
+
+Pedido de Nico: «revisando el historial de errores y recaudos de EdgeLab pulir lo que pueda quedar flojo, y maximizar el valor esperado
+de este artefacto». Se cruzó el catálogo con `LEER_ANTES_DE_CADA_CORRIDA.md` §6–§10 (K40–K69) y con la enmienda A5.
+
+| K / recaudo | Qué estaba flojo | Corrección | Dónde |
+|---|---|---|---|
+| Fidelidad (nuevo) | Una regla de posición que tocaba el stop de catástrofe quedaba plana hasta el próximo cambio de signo, y en TSMOM de 12 meses eso significa meses fuera | Señal continua: re-entra si la posición sigue. Las entradas que se cuentan son las transiciones | `posicion_a_sig`, `entradas`; test `test_posicion_continua_reentra_tras_el_stop` |
+| K61 | VIX de EE. UU. como contexto de oro, bonos, monedas y Nikkei | VIX_ALTO y VIX_INVERTIDO sólo en índices de EE. UU. | `contexto_aplica`; test K61 |
+| K42 (resolución) | Con 20 placebos el p mínimo (0,048) no alcanzaba el umbral de BH de una prueba sola (0,033) | 200 placebos en P1 y P2 | `PREREGISTRO.md`, enmienda 2 |
+| K58 | Hora de los proxies Dukascopy no verificada | Correlación minuto a minuto contra ES en invierno y en verano: 6J y NKD con desfase 0 | `verificar_hora_proxies` → `HORA_PROXIES_K58.json` |
+| K54 | Un insumo externo ausente se volvía «fuera de contexto» sin aviso | Cobertura publicada por instrumento (VIX ≈ 97,5 % de DESC; VIX3M desde 2006-07) | `AUDITORIA_V5.json::cobertura_externos_desc` |
+| K38 | Anomalías publicadas medidas dentro de la muestra de sus autores | Descriptivo pre/post publicación con los años declarados de antemano | `PREREGISTRO.md` |
+| K67 | Sin banda de confianza esperada | C3 (0,25x) aun si pasa en DESC, hasta REP y forward | `PREREGISTRO.md` |
+| §10 Frecuencia | Faltaban «por qué no más» y la variante más frecuente | La canasta fija (P3) y K = 20 descriptivo, comparados por R/mes | `PREREGISTRO.md` |
+
+**Revisado sin cambios necesarios:**
+- **K64 / A5 §2:** los indicadores se calculan de corrido porque son target-free; los desenlaces no cruzan bordes, con salida forzada al
+  fin de bloque y embargo por `a5_bloque`.
+- **K68:** roll ajustado por razón.
+- **K59 / K34:** costo canónico fijo en puntos dividido por el precio real de cada barra (6J: 1/USDJPY).
+- **K53:** tasa, carteras y entradas por mecanismo.
+- **K55 / K56:** N efectivo y diagnóstico.
+- **K32 / K51:** contada antes de correr; el módulo llamará `exigir_contada`.
+- **K40:** motor D1 calibrado, con M1.
+- **K66:** futuros en R, sin caja.
+
+**RTY:**
+- El M1 actualizado en Kaggle (2026-12-02) coincide con la copia local y ya está en el universo, desde 2017-07.
+- Los ticks subidos van al dataset sellado (TERMINAL): no se leen acá, y sirven para vigilar y dar tamaño a lo que confirme.
+- El Russell 2000 de Dukascopy empieza en 2019-03: no extiende la historia.
+
+**Universo vigente:**
+- 55 mecanismos, 16 activos y 5 contextos (los de VIX, sólo en índices de EE. UU.).
+- Celdas por instrumento: 2.485, de las que **pasan 2.138**.
+- Carteras: 267, de las que **pasan 248**.
+- **Conjunto de elección: 2.386.**
+- N efectivo ≈ 46 celdas y ≈ 8 mecanismos.
+- COMPRESION_ATR pasa en 492 celdas (antes 251): con señal continua, un mecanismo de tendencia puede entrar cuando aparece la compresión.
+- Tests: 18.

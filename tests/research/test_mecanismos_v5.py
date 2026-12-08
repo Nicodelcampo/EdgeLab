@@ -57,7 +57,8 @@ def test_metasimu_entra_en_cada_transicion_de_posicion():
     assert S and not any(k.endswith("_PLAC") for k in S)
     for k, sig in S.items():
         p = np.sign(np.nan_to_num(np.asarray(reglas[k], float))); prev = np.r_[0, p[:-1]]
-        np.testing.assert_array_equal(sig["lado"], np.where((p != prev) & (p != 0), p, 0))
+        np.testing.assert_array_equal(sig["lado"], p)                                   # señal continua = la posición
+        np.testing.assert_array_equal(M.entradas(sig), (p != prev) & (p != 0))          # entradas = transiciones
 
 
 def test_metasimu_etf_trae_solo_las_exclusivas():
@@ -70,8 +71,26 @@ def test_metasimu_etf_trae_solo_las_exclusivas():
 def test_posicion_a_sig_sintetico():
     B = _barras(8); pos = np.array([0, 1, 1, 0, -1, -1, 1, 0])
     s = M.posicion_a_sig(pos, B)
-    np.testing.assert_array_equal(s["lado"], [0, 1, 0, 0, -1, 0, 1, 0])
+    np.testing.assert_array_equal(s["lado"], pos) and s["continua"]
+    np.testing.assert_array_equal(M.entradas(s), [0, 1, 0, 0, 1, 0, 1, 0])
     assert s["salida"](3, 1) and not s["salida"](2, 1) and s["salida"](6, -1)
+
+
+def test_posicion_continua_reentra_tras_el_stop():
+    """Tendencia larga sostenida: un stop de catástrofe a mitad de camino no deja la posición plana hasta el próximo cambio de signo."""
+    from edgelab.research import sqx_catalogo as Q
+    n = 120; c = np.r_[np.linspace(100, 130, 60), [110.0], np.linspace(111, 140, 59)]        # una caída de un día que toca el stop
+    d = pd.bdate_range("2020-01-01", periods=n)
+    B = pd.DataFrame(dict(o=c, h=c + 0.5, l=c - 0.5, c=c, v=1.0, fecha=d.strftime("%Y%m%d").astype(int), dow=d.dayofweek))
+    B.loc[60, "l"] = 100.0
+    s = M.posicion_a_sig(np.r_[np.zeros(25), np.ones(n - 25)], B)
+    ops = Q.simular(B, s, viernes=False)
+    assert len(ops) >= 2 and ops.iloc[-1]["fecha"] > B.fecha.iloc[60]                   # volvió a entrar después del stop
+
+
+def test_contextos_de_vix_solo_en_indices_k61():
+    assert M.contexto_aplica("VIX_ALTO", "ES") and not M.contexto_aplica("VIX_ALTO", "GC")
+    assert not M.contexto_aplica("VIX_INVERTIDO", "NKD") and M.contexto_aplica("TEND_SMA200", "ZN")
 
 
 def test_tesoros_fin_de_mes_antepenultimo_a_ultimo():

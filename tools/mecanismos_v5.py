@@ -68,14 +68,15 @@ def _carril2_l2(B, ctx):
 
 
 def posicion_a_sig(pos, B) -> dict:
-    """Serie de posición (−1/0/+1 por barra, decidida al cierre) → sig del motor: entra cuando la posición cambia a un lado no nulo y sale al
-    cierre de la barra en que deja de ser ese lado. Stop de catástrofe 3 × ATR20."""
+    """Serie de posición (−1/0/+1 por barra, decidida al cierre) → sig del motor. La señal es CONTINUA (`lado` = la posición en cada barra,
+    `continua=True`): el motor entra cuando está plano y la posición es no nula, y sale al cierre de la barra en que deja de ser ese lado.
+    Así, tras el stop de catástrofe (3 × ATR20) vuelve a entrar si la posición sigue: sin esto una tendencia de meses quedaba plana hasta
+    el próximo cambio de signo (revisión 3). Las entradas que cuentan tasa, paridad y fricción son las transiciones (`entradas`)."""
     from edgelab.research import sqx_catalogo as Q
-    p = np.nan_to_num(np.asarray(pos, float)); p = np.sign(p)
-    prev = np.r_[0.0, p[:-1]]
-    lado = np.where((p != prev) & (p != 0), p, 0).astype(int)
+    p = np.sign(np.nan_to_num(np.asarray(pos, float))).astype(int)
     h, l, c = (B[k].to_numpy(float) for k in "hlc")
-    return dict(lado=lado, tipo="mkt", sl=STOP_CATASTROFE_ATR * Q.atr(h, l, c, 20), tp=np.nan, salida=lambda i, ld: p[i] != ld)
+    return dict(lado=p, continua=True, tipo="mkt", sl=STOP_CATASTROFE_ATR * Q.atr(h, l, c, 20), tp=np.nan,
+                salida=lambda i, ld: p[i] != ld)
 
 
 def _metasimu(B, ctx):
@@ -267,6 +268,14 @@ def contexto(nombre: str, B, ctx) -> tuple[np.ndarray, np.ndarray]:
 DUPLICADOS = {"DOUBLE7": "C2_D7", "TURN_TUE_L": "C2_TT"}
 
 
+CONTEXTOS_SOLO_INDICES = ("VIX_ALTO", "VIX_INVERTIDO")   # K61: el VIX es insumo local sólo de los índices de EE. UU.
+
+
+def contexto_aplica(cx: str, inst: str) -> bool:
+    """K61 (insumo exógeno de otro mercado al transferir): los contextos de VIX sólo en índices de EE. UU."""
+    return cx not in CONTEXTOS_SOLO_INDICES or inst in INDICES
+
+
 def aplica(m: Mecanismo, inst: str, dedup: bool = True) -> bool:
     if inst not in (m.solo or UNIVERSO_INST): return False
     if dedup and m.id in DUPLICADOS: return not aplica(POR_ID[DUPLICADOS[m.id]], inst, dedup=False)
@@ -297,10 +306,12 @@ def con_contexto(sig: dict, mascaras) -> dict:
 
 
 def entradas(sig: dict) -> np.ndarray:
-    """Barras con señal de entrada (cualquier lado), como bool."""
+    """Barras con entrada nueva (cualquier lado), como bool. Señal de evento: lado ≠ 0. Señal continua (posición): el lado cambia a no nulo."""
     x = np.zeros(len(next(np.asarray(sig[k]) for k in ("lado", "lado_l", "lado_s") if k in sig)), bool)
     for k in ("lado", "lado_l", "lado_s"):
-        if k in sig: x |= np.nan_to_num(np.asarray(sig[k], float)) != 0
+        if k not in sig: continue
+        v = np.nan_to_num(np.asarray(sig[k], float))
+        x |= ((v != 0) & (v != np.r_[0.0, v[:-1]])) if sig.get("continua") else (v != 0)
     return x
 
 
@@ -361,8 +372,10 @@ def contexto_datos(B_por_inst: dict, V: pd.DataFrame | None, ev: pd.DataFrame | 
 
 def ctx_inst(ctx: dict, inst: str, B) -> dict:
     c = dict(ctx); f = B.fecha.to_numpy(); fd = pd.to_datetime(B.fecha.astype(str))
-    if "vix_reg" in ctx: c["vix_ok"] = ctx["vix_reg"].reindex(fd).fillna(False).to_numpy(bool)
-    if "vix_inv_reg" in ctx: c["vix_inv"] = ctx["vix_inv_reg"].reindex(fd).fillna(False).to_numpy(bool)
+    if "vix_reg" in ctx:
+        r = ctx["vix_reg"].reindex(fd); c["vix_ok"] = r.fillna(False).to_numpy(bool); c["cob_vix"] = r.notna().to_numpy()
+    if "vix_inv_reg" in ctx:
+        r = ctx["vix_inv_reg"].reindex(fd); c["vix_inv"] = r.fillna(False).to_numpy(bool); c["cob_vix3m"] = r.notna().to_numpy()
     if "es_sma200" in ctx:
         c["es_sobre_sma200"] = ctx["es_sma200"].reindex(f).fillna(False).to_numpy(bool)
     c["fric_pts"] = float(np.nanmedian(B["fric_rt_pct"].to_numpy(float) * B["c"].to_numpy(float))) if "fric_rt_pct" in B else 0.0
@@ -403,20 +416,43 @@ def cargar(pre_path: str, insts=UNIVERSO_INST, con_m1: bool = False):
     return (B, ctx, M1) if con_m1 else (B, ctx)
 
 
+def verificar_hora_proxies(periodos=(("2020-01-06", "2020-02-28"), ("2020-07-06", "2020-08-28"), ("2024-01-08", "2024-02-28"),
+                                     ("2024-07-08", "2024-08-28"))) -> dict:
+    """K58: hora de los proxies Dukascopy contra el M1 de ES de NT8, en invierno y en verano (retornos de 1 minuto; sin desenlaces).
+    Un período informa si su correlación en desfase 0 es ≥ 0,2; PASA si todos los que informan dan desfase 0 y hay al menos uno de
+    invierno y uno de verano."""
+    from edgelab.research import m1_intradia as MI
+    from edgelab.research.alineacion_horaria import mejor_desfase
+    ES = MI.leer_m1nt8(ROOT / "data/m1nt8/ES_M1_nonadj_utc.parquet").c; out = {}
+    for inst, (archivo, _inv) in DUKASCOPY.items():
+        D = MI.leer_m1(ROOT / "data/m1dk" / archivo).c; filas = []
+        for a, b in periodos:
+            k, c = mejor_desfase(D.loc[a:b], ES.loc[a:b], range(-180, 181, 30)); kf, cf = mejor_desfase(D.loc[a:b], ES.loc[a:b], range(-5, 6))
+            filas.append(dict(desde=a, hasta=b, verano=a[5:7] in ("04", "05", "06", "07", "08", "09"), desfase=k, corr=round(c, 3),
+                              desfase_fino=kf, corr_fina=round(cf, 3), informa=bool(c >= 0.2)))
+        inf = [f for f in filas if f["informa"]]
+        out[inst] = dict(periodos=filas, pasa=bool(inf and all(f["desfase"] == 0 and f["desfase_fino"] == 0 for f in inf)
+                                                   and any(f["verano"] for f in inf) and any(not f["verano"] for f in inf)))
+    return out
+
+
 # ------------------------------------------------------------------------------------------------------------------------------ auditoría
 def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
     """Target-free: tasa de entrada por mecanismo × instrumento × contexto en `bloque` (catálogo deduplicado), pares de mecanismos casi
     idénticos (sobre el catálogo SIN deduplicar, para verificar DUPLICADOS) y si cada duplicado declarado es idéntico donde coexiste."""
     from edgelab.holdout import a5_bloque
     B, ctx = cargar(pre_path, insts); tasas, dup, verif, mens_e = {}, [], [], {}
+    cobertura = {}
     cart = {}                                 # (mecanismo, contexto) → {fechas con entrada, n entradas, fricciones en R por instrumento}
     for inst in insts:
         b = B[inst]; ci = ctx_inst(ctx, inst, b)
         val = np.array([a5_bloque(int(f)) == bloque for f in b.fecha.to_numpy()])
         S = senales(inst, b, ci, dedup=False)
+        cobertura[inst] = {k: round(float(ci[k][val].mean()), 4) for k in ("cob_vix", "cob_vix3m") if k in ci}   # K54: dato externo presente
         for k, sig in S.items():
             if not aplica(POR_ID[k], inst): continue
             for cx in CONTEXTOS:
+                if not contexto_aplica(cx, inst): continue
                 sc = con_contexto(sig, contexto(cx, b, ci))
                 ok, t = compuerta_tasa(sc, val); okf, fr = compuerta_friccion(sc, b, val)
                 tasas[f"{inst}|{k}|{cx}"] = dict(tasa=round(t, 4), fric_R=None if not np.isfinite(fr) else round(fr, 4), pasa_tasa=ok,
@@ -433,7 +469,7 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
         for k, sig in S.items():                                   # entradas por mes DESC de cada celda que pasa (para N efectivo)
             if not aplica(POR_ID[k], inst): continue
             for cx in CONTEXTOS:
-                if tasas.get(f"{inst}|{k}|{cx}", {}).get("pasa"):
+                if contexto_aplica(cx, inst) and tasas.get(f"{inst}|{k}|{cx}", {}).get("pasa"):
                     e = entradas(con_contexto(sig, contexto(cx, b, ci))) & val
                     mens_e.setdefault("_mes", {})[inst] = b.fecha.to_numpy() // 100
                     mens_e[f"{inst}|{k}|{cx}"] = pd.Series(e.astype(float)).groupby(b.fecha.to_numpy() // 100).sum()
@@ -452,14 +488,19 @@ def auditar(pre_path: str, insts=UNIVERSO_INST, bloque: str = "DESC") -> dict:
                 n_efectivo_sin_filtro=round(n_efectivo(M[[k for k in M if k.endswith("SIN_FILTRO")]].to_numpy()), 1),
                 n_efectivo_mecanismos=round(n_efectivo(M.T.groupby(pd.Series(fam)).sum().T.to_numpy()), 1),
                 nota="correlación de entradas por mes DESC (target-free, sin retornos): proxy del número efectivo de hipótesis")
-    return dict(bloque=bloque, tasas=tasas, carteras=carteras, parecidos=dup, duplicados_verificados=verif, n_efectivo=neff)
+    return dict(bloque=bloque, cobertura_externos_desc=cobertura, tasas=tasas, carteras=carteras, parecidos=dup, duplicados_verificados=verif, n_efectivo=neff)
 
 
 if __name__ == "__main__":
     import argparse
-    ap = argparse.ArgumentParser(); ap.add_argument("accion", choices=["auditar"]); ap.add_argument("--pre", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("accion", choices=["auditar", "hora"]); ap.add_argument("--pre", default="")
     ap.add_argument("--out", default="docs/research/catalogo_mecanismos_v5_20261208/AUDITORIA_V5.json")
     a = ap.parse_args()
+    if a.accion == "hora":
+        h = verificar_hora_proxies(); out = ROOT / "docs/research/catalogo_mecanismos_v5_20261208/HORA_PROXIES_K58.json"
+        out.write_text(json.dumps(h, indent=1, ensure_ascii=False), encoding="utf-8"); print({k: v["pasa"] for k, v in h.items()})
+        if not all(v["pasa"] for v in h.values()): raise SystemExit("K58: un proxy no está alineado; no se usa")
+        raise SystemExit(0)
     r = auditar(a.pre)
     Path(ROOT / a.out).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / a.out).write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8")
