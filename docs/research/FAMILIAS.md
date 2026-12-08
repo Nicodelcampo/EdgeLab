@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-387 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+388 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -330,7 +330,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `SEGUNDO_INTENTO_EURUSD` | 2026-11-03 | U1_6E_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-EURUSD-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_GBPUSD` | 2026-11-03 | U1_6B_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-GBPUSD-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_GC` | 2026-11-03 | U1_ORO_GRILLA, IF_HACIA_LUX_NQ | 648 | 1 | SI-GC-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
-| `SEGUNDO_INTENTO_NQ` | 2026-11-03 | IF_HACIA_LUX_NQ, AREAS_EXP_1_CRUZADO | 649 | 1 | SI-NQ-R: PISTAS_VIVAS | — | `segundo_intento_20261103` |
+| `SEGUNDO_INTENTO_NQ` | 2026-11-03 | IF_HACIA_LUX_NQ, AREAS_EXP_1_CRUZADO | 651 | 1 | SI-NQ-R: PISTAS_VIVAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USA30` | 2026-11-03 | U1_YM_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-USA30-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USA500` | 2026-11-03 | U1_ES_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-USA500-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USATECH` | 2026-11-03 | IF_HACIA_LUX_CFD_NQ, AREAS_EXP_1_CRUZADO | 648 | 1 | SI-USATECH-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
@@ -394,3 +394,4 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `WM_FIXING_EURUSD` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `WM_FIXING_GC` | 2026-11-03 | — | 216 | 1 | WM-FIXING-GC-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ZONAS_GAPS` | 2026-10-25 | LUXIMB_GRILLA, AREAS_EXP_1_CRUZADO | 7465101 | 4 | ZGAP-CFD-R: SIN_CANDIDATAS; ZGAP-NQ-R: SIN_CANDIDATAS | — | `relanzamiento_R_20261102`, `zonas_gaps_20261025` |
+| `ZONAS_GAPS_M15` |  | — | 2 | — | — | — | — |

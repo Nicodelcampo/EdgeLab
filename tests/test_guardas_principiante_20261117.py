@@ -61,7 +61,7 @@ def _fuera_de_cadena() -> dict:
 
 def test_fuera_de_cadena_es_cerrada_y_esta_contada():
     fuera = _fuera_de_cadena()
-    assert len(fuera) <= 1, "agregar una campaña fuera de la cadena es decisión de Nico"
+    assert len(fuera) <= 3, "agregar una campaña fuera de la cadena es decisión de Nico (2 y 3: delegadas el 2026-12-08, docs/DECISIONES_20261208.md)"
     ids = {json.loads(x)["campaign_id"] for x in (ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()}
     assert set(fuera) <= ids, "una campaña fuera de la cadena sigue contada en el registro global"
 
