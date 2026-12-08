@@ -40,6 +40,24 @@ METASIMU_V3 = dict(id="METASIMU_V3_C1_NEFF3", regla="canasta escalonada C1 1,0 /
                    "regenerada cada 12 meses, 10 % de volatilidad causal", nivel="PISTA (sin tamaño)",
                    origen="docs/research/metasimu_confianza_v3_20261201/RESULTADO.md")
 
+# 2026-12-08 (reencauce, `docs/research/reencauce_20261208/REENCAUCE.md`): familias de la fábrica de primas que pasaron su tamiz causal.
+# Su HOLDOUT A5 tiene potencia 0,32–0,55 con N 48 meses (E8: no se gasta la apertura única); la ruta con potencia es el forward. Se
+# congelan con el código del commit de la foto (función y parámetros por defecto) y se miden en exceso de caja. Sin tamaño (PISTA).
+FABRICA_PRIMAS = [dict(id=i, regla=f"{mod}::{fn} con sus parámetros por defecto, 1x costos, exceso de caja", nivel="PISTA (sin tamaño)",
+                       refuta="Sharpe del forward con IC 90 % debajo de 0,30 (lectura en dos preguntas, pregunta 1) o e-proceso por futilidad",
+                       origen=o)
+                  for i, mod, fn, o in (
+                      ("FAM_CALENDARIO_FLUJOS", "edgelab/fabrica_primas_prop.py", "generar_familia_calendario",
+                       "docs/research/fabrica_primas_prop_20261206/RESULTADO.md"),
+                      ("FAM_ESTAC_METALES_ENERGIA", "edgelab/fabrica_primas_prop_v2.py", "generar_estacionalidad_commodities",
+                       "docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md"),
+                      ("FAM_CREDITO_FTQ_ROTACION", "edgelab/fabrica_primas_prop_v2.py", "generar_credito_ftq",
+                       "docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md"),
+                      ("FAM_GLOBAL_DUAL_MOM", "edgelab/fabrica_primas_prop_v2.py", "generar_global_dual_mom",
+                       "docs/research/fabrica_primas_prop_v2_20261206/RESULTADO.md"),
+                      ("FAM_BONOS_METALES_MOM_ACTIVO", "edgelab/fabrica_frecuente_prop_v4.py", "generar_bonos_metales_mom_activo",
+                       "docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md"))]
+
 
 def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -64,7 +82,7 @@ def foto(mes: str | None = None) -> dict:
              for x in E.clasificar(libro, cfg) if x["nivel"] != "PISTA"]
     motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3T_2026"]
     f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
-             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS, METASIMU_V3])
+             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
     DIR.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
     with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:

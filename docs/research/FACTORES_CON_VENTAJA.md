@@ -375,7 +375,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (63)
+## PALANCA_DE_DISENO (64)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -389,6 +389,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: docs/research/firma_regimen_generador_20261208/RESULTADO.md
   - Siguiente: No buscar edges con un generador de régimen sobre grillas genéricas: la rentabilidad la pone la materia prima con dirección. Usar el selector sólo para ordenar dentro de pools con mecanismo propio, validado en muestra larga
   - Evidencia: `docs/research/firma_regimen_generador_20261208/RESULTADO.md`, `docs/research/firma_regimen_generador_20261208/RESULTADOS.json`, `docs/research/firma_regimen_generador_20261208/PREREGISTRO.md`
+- **Leer cada prueba en dos preguntas: ¿gana? (neto contra cero en meses no usados para elegir, BH de la familia, NO_GANA sólo con potencia) y ¿de dónde gana? (placebos de dirección y momento con el mismo lado y exposición equivalente; clasifica ACIERTO/LADO/EXPOSICION y no mata)** (`F-LECTURA-DOS-PREGUNTAS`, 2026-12-08, Pedido de Nico 2026-12-08: «un mecanismo real puede ser peor que el mejor placebo»)
+  - Efecto: Una prima con prior que gana contra cero en datos nuevos ya no se descarta por no superar a su placebo de exposición: se opera su forma más simple. Algo que gana sobre los datos con que se eligió queda en TRIAJE (el código no deja salir GANA). Caso de origen: catálogo v5, bruto por operación igual al del placebo de momento (+0,016 contra +0,022 R); el placebo ganaba en Sharpe sólo por no cortar en el stop
+  - Dónde: edgelab/research/lectura_dos_preguntas.py (enmienda propuesta LECTURA-A1, pendiente de firma)
+  - Siguiente: Firma de Nico; al firmar, preflight exige «Pregunta 1:»/«Pregunta 2:» y el placebo de momento trunca en el stop
+  - Evidencia: `docs/incidents/AMENDMENT_LECTURA-A1_2026-12-08.md`, `docs/research/reencauce_20261208/REENCAUCE.md`, `docs/research/catalogo_mecanismos_v5_20261208/RESULTADO.md`
 - **Simulador unificado causal de EdgeLab para prop: 21 fuentes reales, bandas de confianza C1–C4, walk-forward 2015–2026-09 sin reoptimizar y política de riesgo diario B*** (`F-SIMULADOR-UNIFICADO-PROP`, 2026-12-07, sesion)
   - Efecto: Diagnóstico sin pruebas nuevas. Retención OOS por banda: C1 0,75, C2 0,41, C3 0,74, C4 -0,39. Walk-forward: sólo C1 Sharpe 1,15 (t 3,43); C1+C2 1,25 (t 3,71); con C3 1,24; control C4 0,22 con MDD -40 %. Agregar C2 y C3 suma poco Sharpe sobre C1. La banda calibrada sí separa lo que retiene de lo que no
   - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
@@ -695,10 +700,15 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: En cada pre-registro declarar la fricción en R esperada (fricción / stop mediano); una familia con más de ~0,08 R de fricción por operación se rediseña antes de correr. Todo filtro o variante se juzga también en bruto.
   - Evidencia: `docs/research/programa_r_20261103/REVISION_ATLAS_CONTEXTO_FRICCION_20261104.md`, `docs/research/programa_r_20261103/RESULTADO_PISO_RIESGO_20261104.md`, `docs/research/orb_nq_20261108/RESULTADO_VARIANTES.md`
 
-## PROPUESTO_META (11)
+## PROPUESTO_META (12)
 
 _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 
+- **Reencauce: edge como estrategia = primas con prior diversificadas medidas por mes; edge como motor = asignación entre piezas ya filtradas (motor V3-T, selector), no descubrimiento de reglas. Builders y catálogos pasan a ser bibliotecas de mecanismos con paridad, no buscadores** (`F-REENCAUCE-20261208`, 2026-12-08, Pedido de Nico 2026-12-08: «reencaucen los recursos, mecanismos, builders y motores hacia donde haya mayor probabilidad de edges como estrategias y como motor»)
+  - Efecto: Lo que gana con muestra limpia es cripto, Carril 2, motor V2 y Macro RP; lo que gana en DR son las primas de la fábrica. 13 factores NO_REPETIR de builders y motores de reglas y 31 familias de rescate intradía en A5 sin ningún sobreviviente en un mes. Las 5 familias de la fábrica que pasaron su tamiz van al forward (su HOLDOUT A5 tiene potencia 0,32–0,55 con 48 meses: E8)
+  - Dónde: docs/research/reencauce_20261208/REENCAUCE.md; tools/forward_mensual.py (FABRICA_PRIMAS)
+  - Siguiente: 1) datos diarios de primas con procedencia (Yahoo 429 desde la nube; sin hashes de la descarga original); 2) runner de forward de las familias de la fábrica; 3) firma de LECTURA-A1; 4) regenerar motor V3-T el 2027-01-01; 5) motor sobre primas en forward
+  - Evidencia: `docs/research/reencauce_20261208/REENCAUCE.md`, `docs/research/reencauce_20261208/TRIAJE_DOS_PREGUNTAS.json`
 - **Cartera de frentes a 10 % de volatilidad: cripto 1D+4H, Carril 2 y Macro CTA (MVC)** (`F-CARTERA-MULTIFRENTE`, 2026-12-05, sesion)
   - Efecto: DESC+REP 51 meses: cripto 1,65, Carril 2 0,57, Macro 0,39; 3 frentes 1,62 con MDD -4,4 %. HOLDOUT A5 18 meses (sólo cripto y Carril 2): 2 frentes Sharpe 1,85 (t 2,27), correlación 0,24. El HOLDOUT A5 de Macro_MVC sigue sin abrir
   - Dónde: docs/research/cartera_multifrente_20261205/RESULTADO.md

@@ -1,0 +1,1059 @@
+{
+ "nota": "TRIAJE: datos ya usados; ordena qué medir en datos nuevos, no promueve (enmienda propuesta LECTURA-A1)",
+ "catalogo_v5": {
+  "proceso": {
+   "pregunta_1": {
+    "meses": 105,
+    "sharpe": 0.306,
+    "t": 0.91,
+    "p": 0.18266,
+    "ic90": [
+     -0.193,
+     0.932
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": true,
+    "estado": "NO_CONCLUYENTE",
+    "pasa_bh": false
+   },
+   "pregunta_2": {
+    "p_direccion": 0.0796,
+    "p_momento": 1.0,
+    "fuente": "LADO"
+   },
+   "decision": "FORWARD_LO_MAS_SIMPLE",
+   "nota": "fuente LADO: el lado elegido (95 % largo) cobra y el momento no agrega; su forma más simple es la exposición larga a índices, que ya está en la cartera como beta y no es un edge nuevo"
+  },
+  "mecanismos_solos": {
+   "PRE_FERIADO": {
+    "meses": 105,
+    "sharpe": 0.936,
+    "t": 2.77,
+    "p": 0.00281,
+    "ic90": [
+     0.404,
+     1.485
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "PRICE_DIP": {
+    "meses": 105,
+    "sharpe": 0.827,
+    "t": 2.45,
+    "p": 0.00724,
+    "ic90": [
+     0.46,
+     1.151
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "C2_VZ": {
+    "meses": 105,
+    "sharpe": 0.786,
+    "t": 2.33,
+    "p": 0.01004,
+    "ic90": [
+     0.313,
+     1.32
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "C2_VBB": {
+    "meses": 105,
+    "sharpe": 0.762,
+    "t": 2.25,
+    "p": 0.01209,
+    "ic90": [
+     0.234,
+     1.38
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "TESOROS_FIN_MES": {
+    "meses": 105,
+    "sharpe": 0.684,
+    "t": 2.02,
+    "p": 0.02148,
+    "ic90": [
+     0.129,
+     1.208
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "MR_A": {
+    "meses": 105,
+    "sharpe": 0.667,
+    "t": 1.97,
+    "p": 0.02425,
+    "ic90": [
+     0.246,
+     1.12
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "BUY_DIPS": {
+    "meses": 105,
+    "sharpe": 0.615,
+    "t": 1.82,
+    "p": 0.03451,
+    "ic90": [
+     0.023,
+     1.28
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "C2_D7": {
+    "meses": 105,
+    "sharpe": 0.553,
+    "t": 1.64,
+    "p": 0.0509,
+    "ic90": [
+     0.017,
+     1.209
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "C2_EVRP": {
+    "meses": 105,
+    "sharpe": 0.483,
+    "t": 1.43,
+    "p": 0.07657,
+    "ic90": [
+     0.007,
+     0.968
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "NR_BO_LS": {
+    "meses": 105,
+    "sharpe": 0.46,
+    "t": 1.36,
+    "p": 0.08668,
+    "ic90": [
+     0.002,
+     0.936
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "D7_L": {
+    "meses": 105,
+    "sharpe": 0.458,
+    "t": 1.36,
+    "p": 0.08766,
+    "ic90": [
+     -0.05,
+     1.064
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "TURTLE_55_20": {
+    "meses": 105,
+    "sharpe": 0.422,
+    "t": 1.25,
+    "p": 0.10615,
+    "ic90": [
+     -0.126,
+     0.821
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "PB_SMA20_L": {
+    "meses": 105,
+    "sharpe": 0.345,
+    "t": 1.02,
+    "p": 0.154,
+    "ic90": [
+     -0.187,
+     0.942
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU_ETF"
+   },
+   "C2_ROT": {
+    "meses": 105,
+    "sharpe": 0.332,
+    "t": 0.98,
+    "p": 0.16302,
+    "ic90": [
+     -0.232,
+     0.854
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "TSMOM63_LS": {
+    "meses": 105,
+    "sharpe": 0.33,
+    "t": 0.98,
+    "p": 0.1644,
+    "ic90": [
+     -0.111,
+     0.677
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "DONCH50_LS": {
+    "meses": 105,
+    "sharpe": 0.311,
+    "t": 0.92,
+    "p": 0.17862,
+    "ic90": [
+     -0.138,
+     0.644
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "XSMOM_12_1": {
+    "meses": 105,
+    "sharpe": 0.304,
+    "t": 0.9,
+    "p": 0.18461,
+    "ic90": [
+     -0.268,
+     0.805
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "TSMOM126_LS": {
+    "meses": 105,
+    "sharpe": 0.298,
+    "t": 0.88,
+    "p": 0.18919,
+    "ic90": [
+     -0.165,
+     0.652
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "C2_TOM": {
+    "meses": 105,
+    "sharpe": 0.297,
+    "t": 0.88,
+    "p": 0.18957,
+    "ic90": [
+     -0.199,
+     0.804
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "EMA20_100_LS": {
+    "meses": 105,
+    "sharpe": 0.297,
+    "t": 0.88,
+    "p": 0.18959,
+    "ic90": [
+     -0.166,
+     0.633
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "C2_TT": {
+    "meses": 105,
+    "sharpe": 0.268,
+    "t": 0.79,
+    "p": 0.21364,
+    "ic90": [
+     -0.176,
+     0.756
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "DONCH50_C_LS": {
+    "meses": 105,
+    "sharpe": 0.25,
+    "t": 0.74,
+    "p": 0.22943,
+    "ic90": [
+     -0.219,
+     0.603
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU_ETF"
+   },
+   "TURTLE_20_10": {
+    "meses": 105,
+    "sharpe": 0.174,
+    "t": 0.52,
+    "p": 0.30323,
+    "ic90": [
+     -0.491,
+     0.611
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "LOWVOL_MOM_L": {
+    "meses": 105,
+    "sharpe": 0.152,
+    "t": 0.45,
+    "p": 0.32617,
+    "ic90": [
+     -0.387,
+     0.627
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "MR_B": {
+    "meses": 105,
+    "sharpe": 0.091,
+    "t": 0.27,
+    "p": 0.39434,
+    "ic90": [
+     -0.44,
+     0.711
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "SQX_PUBLICA"
+   },
+   "RSI5_S": {
+    "meses": 105,
+    "sharpe": 0.067,
+    "t": 0.2,
+    "p": 0.42176,
+    "ic90": [
+     -0.452,
+     0.682
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU_ETF"
+   },
+   "EMA10_40_LS": {
+    "meses": 105,
+    "sharpe": 0.052,
+    "t": 0.15,
+    "p": 0.43856,
+    "ic90": [
+     -0.467,
+     0.438
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "PRE_FOMC_D1": {
+    "meses": 105,
+    "sharpe": 0.015,
+    "t": 0.05,
+    "p": 0.48174,
+    "ic90": [
+     -0.517,
+     0.543
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "TSMOM252_LS": {
+    "meses": 105,
+    "sharpe": -0.002,
+    "t": -0.01,
+    "p": 0.50214,
+    "ic90": [
+     -0.688,
+     0.481
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "C2_IBS": {
+    "meses": 105,
+    "sharpe": -0.006,
+    "t": -0.02,
+    "p": 0.50732,
+    "ic90": [
+     -0.544,
+     0.569
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "Z3_MR_S": {
+    "meses": 105,
+    "sharpe": -0.024,
+    "t": -0.07,
+    "p": 0.52843,
+    "ic90": [
+     -0.629,
+     0.484
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "DONCH20_LS": {
+    "meses": 105,
+    "sharpe": -0.027,
+    "t": -0.08,
+    "p": 0.53203,
+    "ic90": [
+     -0.571,
+     0.386
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "FADE_ATR_L": {
+    "meses": 105,
+    "sharpe": -0.029,
+    "t": -0.09,
+    "p": 0.53468,
+    "ic90": [
+     -0.546,
+     0.579
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "RSI5_L": {
+    "meses": 105,
+    "sharpe": -0.073,
+    "t": -0.22,
+    "p": 0.58532,
+    "ic90": [
+     -0.599,
+     0.485
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU_ETF"
+   },
+   "RSI2_L": {
+    "meses": 105,
+    "sharpe": -0.079,
+    "t": -0.23,
+    "p": 0.59278,
+    "ic90": [
+     -0.562,
+     0.457
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "Z3_MR_L": {
+    "meses": 105,
+    "sharpe": -0.079,
+    "t": -0.23,
+    "p": 0.59286,
+    "ic90": [
+     -0.581,
+     0.485
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "OPEX_SEMANA": {
+    "meses": 105,
+    "sharpe": -0.102,
+    "t": -0.3,
+    "p": 0.61853,
+    "ic90": [
+     -0.659,
+     0.464
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "EDGELAB_PROPIA"
+   },
+   "VOL_SPIKE_S": {
+    "meses": 105,
+    "sharpe": -0.128,
+    "t": -0.38,
+    "p": 0.64716,
+    "ic90": [
+     -0.664,
+     0.374
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "HIGHVOL_MR_L": {
+    "meses": 105,
+    "sharpe": -0.136,
+    "t": -0.4,
+    "p": 0.65653,
+    "ic90": [
+     -0.65,
+     0.461
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "TSMOM21_LS": {
+    "meses": 105,
+    "sharpe": -0.221,
+    "t": -0.65,
+    "p": 0.74307,
+    "ic90": [
+     -0.781,
+     0.241
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "C2_P80": {
+    "meses": 105,
+    "sharpe": -0.223,
+    "t": -0.66,
+    "p": 0.74527,
+    "ic90": [
+     -0.671,
+     0.35
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "DONCH20_L": {
+    "meses": 105,
+    "sharpe": -0.233,
+    "t": -0.69,
+    "p": 0.75445,
+    "ic90": [
+     -0.79,
+     0.219
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "KELT20_LS": {
+    "meses": 105,
+    "sharpe": -0.257,
+    "t": -0.76,
+    "p": 0.77616,
+    "ic90": [
+     -0.984,
+     0.277
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "VOL_PANIC_L": {
+    "meses": 105,
+    "sharpe": -0.268,
+    "t": -0.79,
+    "p": 0.78604,
+    "ic90": [
+     -0.711,
+     0.272
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "DONCH20_C_L": {
+    "meses": 105,
+    "sharpe": -0.329,
+    "t": -0.97,
+    "p": 0.83449,
+    "ic90": [
+     -0.96,
+     0.144
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU_ETF"
+   },
+   "TOM_L": {
+    "meses": 105,
+    "sharpe": -0.358,
+    "t": -1.06,
+    "p": 0.8555,
+    "ic90": [
+     -0.952,
+     0.213
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "IBS_S": {
+    "meses": 105,
+    "sharpe": -0.387,
+    "t": -1.14,
+    "p": 0.87357,
+    "ic90": [
+     -0.879,
+     0.096
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "C2_DBO": {
+    "meses": 105,
+    "sharpe": -0.395,
+    "t": -1.17,
+    "p": 0.87846,
+    "ic90": [
+     -1.05,
+     0.095
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "CARRIL2"
+   },
+   "FADE_ATR_S": {
+    "meses": 105,
+    "sharpe": -0.399,
+    "t": -1.18,
+    "p": 0.88109,
+    "ic90": [
+     -1.08,
+     0.205
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "IBS_L": {
+    "meses": 105,
+    "sharpe": -0.487,
+    "t": -1.44,
+    "p": 0.92495,
+    "ic90": [
+     -0.984,
+     0.058
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   },
+   "TURN_TUE_S": {
+    "meses": 105,
+    "sharpe": -0.488,
+    "t": -1.44,
+    "p": 0.92546,
+    "ic90": [
+     -1.065,
+     0.019
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "RSI2_S": {
+    "meses": 105,
+    "sharpe": -0.542,
+    "t": -1.6,
+    "p": 0.94555,
+    "ic90": [
+     -1.053,
+     -0.022
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "D7_S": {
+    "meses": 105,
+    "sharpe": -0.621,
+    "t": -1.84,
+    "p": 0.96685,
+    "ic90": [
+     -1.106,
+     -0.151
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "MON_EFF_L": {
+    "meses": 105,
+    "sharpe": -0.75,
+    "t": -2.22,
+    "p": 0.98676,
+    "ic90": [
+     -1.235,
+     -0.259
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": false,
+    "familia": "METASIMU"
+   },
+   "TURN_TUE_L": {
+    "meses": 105,
+    "sharpe": -1.401,
+    "t": -4.15,
+    "p": 0.99998,
+    "ic90": [
+     -1.971,
+     -0.895
+    ],
+    "mde": 0.718,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": false,
+    "estado": "TRIAJE",
+    "pasa_bh": false,
+    "prior": true,
+    "familia": "METASIMU"
+   }
+  },
+  "pasarian_bh_si_fueran_nuevos": []
+ },
+ "fabrica_primas_v1": {
+  "FAM_CALENDARIO_FLUJOS": {
+   "meses": 141,
+   "sharpe": 1.181,
+   "t": 4.05,
+   "p": 3e-05,
+   "ic90": [
+    0.693,
+    1.649
+   ],
+   "mde": 0.619,
+   "debajo_de_lo_util": false,
+   "no_usados_para_elegir": false,
+   "estado": "TRIAJE",
+   "pasa_bh": true,
+   "banda": "C1_ALTA",
+   "p_placebo": 0.0196,
+   "sharpe_rep_publicado": 0.634
+  },
+  "FAM_XSEC_FX_G10": {
+   "meses": 141,
+   "sharpe": -0.951,
+   "t": -3.26,
+   "p": 0.99945,
+   "ic90": [
+    -1.436,
+    -0.492
+   ],
+   "mde": 0.619,
+   "debajo_de_lo_util": true,
+   "no_usados_para_elegir": false,
+   "estado": "TRIAJE",
+   "pasa_bh": false,
+   "banda": "C4_DESCARTE",
+   "p_placebo": 1.0,
+   "sharpe_rep_publicado": -0.684
+  },
+  "FAM_XSEC_CME_NO_EQ": {
+   "meses": 141,
+   "sharpe": 0.06,
+   "t": 0.21,
+   "p": 0.41805,
+   "ic90": [
+    -0.45,
+    0.511
+   ],
+   "mde": 0.619,
+   "debajo_de_lo_util": false,
+   "no_usados_para_elegir": false,
+   "estado": "TRIAJE",
+   "pasa_bh": false,
+   "banda": "C4_DESCARTE",
+   "p_placebo": 0.5098,
+   "sharpe_rep_publicado": 0.143
+  },
+  "FAM_SQX_BLOQUES_NO_EQ": {
+   "meses": 141,
+   "sharpe": -0.531,
+   "t": -1.82,
+   "p": 0.96563,
+   "ic90": [
+    -1.056,
+    -0.09
+   ],
+   "mde": 0.619,
+   "debajo_de_lo_util": true,
+   "no_usados_para_elegir": false,
+   "estado": "TRIAJE",
+   "pasa_bh": false,
+   "banda": "C4_DESCARTE",
+   "p_placebo": 0.9804,
+   "sharpe_rep_publicado": -0.846
+  },
+  "FAM_CTA_TREND_NO_EQ_FX": {
+   "meses": 141,
+   "sharpe": -0.05,
+   "t": -0.17,
+   "p": 0.56737,
+   "ic90": [
+    -0.508,
+    0.351
+   ],
+   "mde": 0.619,
+   "debajo_de_lo_util": false,
+   "no_usados_para_elegir": false,
+   "estado": "TRIAJE",
+   "pasa_bh": false,
+   "banda": "C4_DESCARTE",
+   "p_placebo": 0.5294,
+   "sharpe_rep_publicado": -0.007
+  }
+ }
+}
