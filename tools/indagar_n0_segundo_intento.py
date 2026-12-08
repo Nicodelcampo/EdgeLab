@@ -102,7 +102,7 @@ def bootstrap_sesiones_media(
     }
 
 
-def _simular_universo(
+def _evaluar_universo(
     sym: str,
     cands: list[dict[str, Any]],
     *,
@@ -408,7 +408,7 @@ def main() -> None:
     cands = _construir_vecindad_n0()
 
     print("[1/3] Forense NQ sobre N0_r2_ah2_d0_CONF_2R (DESC, REP y HOLDOUT A5 ya abierto)...", flush=True)
-    sim_nq = _simular_universo("NQ", cands, permitir_holdout_abierto=True)
+    sim_nq = _evaluar_universo("NQ", cands, permitir_holdout_abierto=True)
     mc_n0 = GM.mascara(sim_nq["P"], sim_nq["idx_sub"], tuple(CELDA_N0)) & sim_nq["op_ok"]
     blq = sim_nq["bloque"]
     ses = sim_nq["ses"]
@@ -444,11 +444,11 @@ def main() -> None:
     vec_nq_pos_rep = [v for v in vec_nq_eval if v["rep"]["n"] >= 5 and v["rep"]["neto"] > 0]
 
     print("[2/3] Transferencia CERO-HOLDOUT a ES (DESC+REP estrictos)...", flush=True)
-    sim_es = _simular_universo("ES", cands, permitir_holdout_abierto=False)
+    sim_es = _evaluar_universo("ES", cands, permitir_holdout_abierto=False)
     vec_es = _resumen_vecindad_sin_ho(sim_es, cands)
 
     print("[3/3] Transferencia CERO-HOLDOUT a YM (DESC+REP estrictos)...", flush=True)
-    sim_ym = _simular_universo("YM", cands, permitir_holdout_abierto=False)
+    sim_ym = _evaluar_universo("YM", cands, permitir_holdout_abierto=False)
     vec_ym = _resumen_vecindad_sin_ho(sim_ym, cands)
 
     res = {

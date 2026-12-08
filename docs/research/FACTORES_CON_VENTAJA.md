@@ -375,7 +375,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (62)
+## PALANCA_DE_DISENO (63)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -384,6 +384,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
   - Siguiente: Modo pool_asof en motor_regimen_2etapas, ledger de uso de REP por serie y curva de ventaja sobre el azar por meses desde la elección
   - Evidencia: `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`, `docs/research/auditoria_generador_pool_curado_20261208/RESULTADOS_AUDITORIA.json`
+- **Sobre el Pool B as-of (540 celdas M1 genéricas), elegir por rendimiento reciente le gana al azar con una ventaja PLANA de 12 meses (estructural, sin vida media), y lo elegido queda en R neto ≈ 0** (`F-SELECTOR-VENTAJA-ESTRUCTURAL-PLANA`, 2026-12-08, sesion)
+  - Efecto: Top-10 ingenuo +0,032 R/celda-día sobre el azar en meses 1–3 y +0,022 en 10–12 (p < 0,002); G3 +0,023 y +0,020; 2 etapas p 0,08 con 12/89 folds. R neto elegido: +0,005 (t 1,58), −0,005 y +0,011. Meseta y decorrelación no mejoran al top-k ingenuo
+  - Dónde: docs/research/firma_regimen_generador_20261208/RESULTADO.md
+  - Siguiente: No buscar edges con un generador de régimen sobre grillas genéricas: la rentabilidad la pone la materia prima con dirección. Usar el selector sólo para ordenar dentro de pools con mecanismo propio, validado en muestra larga
+  - Evidencia: `docs/research/firma_regimen_generador_20261208/RESULTADO.md`, `docs/research/firma_regimen_generador_20261208/RESULTADOS.json`, `docs/research/firma_regimen_generador_20261208/PREREGISTRO.md`
 - **Simulador unificado causal de EdgeLab para prop: 21 fuentes reales, bandas de confianza C1–C4, walk-forward 2015–2026-09 sin reoptimizar y política de riesgo diario B*** (`F-SIMULADOR-UNIFICADO-PROP`, 2026-12-07, sesion)
   - Efecto: Diagnóstico sin pruebas nuevas. Retención OOS por banda: C1 0,75, C2 0,41, C3 0,74, C4 -0,39. Walk-forward: sólo C1 Sharpe 1,15 (t 3,43); C1+C2 1,25 (t 3,71); con C3 1,24; control C4 0,22 con MDD -40 %. Agregar C2 y C3 suma poco Sharpe sobre C1. La banda calibrada sí separa lo que retiene de lo que no
   - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
@@ -750,7 +755,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (54)
+## EN_SEGUIMIENTO (56)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -774,6 +779,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/rescate_macro_tf_a5_20261208/INFORME_MACRO_TF_A5.md
   - Siguiente: ZGAP NQ M15 a réplica no mirada o forward con potencia previa; el resto no repetir
   - Evidencia: `docs/research/rescate_macro_tf_a5_20261208/INFORME_MACRO_TF_A5.md`
+- **Celda N0_r2_ah2_d0_CONF_2R de SEGUNDO_INTENTO: REP NQ negativo entre DESC y holdout positivos; transferencia a ES y YM** (`F-N0-SEGUNDO-INTENTO-FORENSE`, 2026-12-08, sesion)
+  - Efecto: REP NQ -0,134 R no lo explica un outlier ni la mezcla de regímenes; vecindad DESC con 24 % de celdas positivas (meseta estrecha). ES falla DESC (-0,090); YM DESC +0,191 R pero REP -0,005. Combinación sin el bloque de selección: +0,081 R, z 0,87
+  - Dónde: docs/research/indagacion_n0_segundo_intento_20261208/INFORME_INDAGACION_N0.md
+  - Siguiente: Sólo forward con la celda congelada; el holdout A5 de NQ ya se gastó en la primaria
+  - Evidencia: `docs/research/indagacion_n0_segundo_intento_20261208/INFORME_INDAGACION_N0.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **ZONAS_GAPS en NQ M15 con entrada límite (M1_c0_o0_m1_e11 FAV_LIM): profundización M15/M30 en NQ, ES y YM** (`F-ZGAP-MACRO-M15-NQ`, 2026-12-08, sesion)
+  - Efecto: NQ M15 REP n 651 +0,112 R (p 0,050); depende de la límite inmediata (latencia +1 vela: -0,148 R). No transfiere: YM REP -0,049, ES y M30 sin elegibles. Mejor de 11 familias macro (BH q 0,55); potencia del HOLDOUT A5 0,64 con el efecto observado y 0,26 con la mitad. Las cifras de cartera junto a G3 heredan la anomalía REP de G3
+  - Dónde: docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md
+  - Siguiente: No abrir el HOLDOUT A5 sin plan de potencia >= 0,8 (K27); el borrador queda como BORRADOR_PREREGISTRO_ZGAP_M15.md. Alternativa: seguirla en el TERMINAL/forward a N fijo
+  - Evidencia: `docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
 - **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
   - Efecto: Exploratorio, 0 lecturas fuera de DESC. Lo mejor es el gap ATR en NQ: DIR r1.0 k0.50 SL1.5 con Sharpe neto 0,91 (349 ops) y DIR r0.0 k0.25 SL1.5 con 0,88 (1.652 ops). Es el top-12 de una grilla, así que está inflado por selección
   - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md

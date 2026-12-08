@@ -4,14 +4,14 @@
 Gobernanza estricta (`HOLDOUT-A5` limpio):
   - Ventana 2018-01-02 .. 2026-09-30 filtrada estrictamente a `DESC` y `REP`.
   - CERO sesiones `HOLDOUT A5`, `EMBARGO` ni `TERMINAL >= 2026-10-01` (validado con `holdout.exigir_sin_holdout_no_abierto`).
-  - El archivo `PREREGISTRO_ZGAP_M15.md` se genera como BORRADOR PARA APROBACIÓN DE NICO (NO modifica
+  - El archivo `BORRADOR_PREREGISTRO_ZGAP_M15.md` se genera como BORRADOR PARA APROBACIÓN DE NICO (NO modifica
     `HOLDOUT_VENTANAS.jsonl` ni abre `HOLDOUT A5`).
 
 Salidas en `docs/research/zgap_macro_a5_20261208/`:
   - INFORME_ZGAP_MACRO_A5.md
   - RESULTADOS_ZGAP_MACRO_A5.json
   - OPS_ZGAP_MACRO_A5.csv.gz
-  - PREREGISTRO_ZGAP_M15.md
+  - BORRADOR_PREREGISTRO_ZGAP_M15.md
 """
 from __future__ import annotations
 
@@ -662,7 +662,7 @@ def main() -> None:
         "  4. `sesgo_puntos_ok == True` (`PF_R > 1,0` y coherencia entre `R` y puntos).",
         "- Se reportará en la misma lectura el desempeño del combo 50/50 `FAV_LIM + CON_LIM` y la correlación realizada frente a `G3_1ET_MESETA_DECORR`.",
     ]
-    pre_path = OUT_DIR / "PREREGISTRO_ZGAP_M15.md"
+    pre_path = OUT_DIR / "BORRADOR_PREREGISTRO_ZGAP_M15.md"
     pre_path.write_text("\n".join(prereg), encoding="utf-8")
     print(f"OK -> {md_path} y {pre_path} ({res['tiempo_s']}s)")
 
