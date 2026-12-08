@@ -98,7 +98,7 @@ def _cargar_factores() -> list[dict[str, Any]]:
     return [json.loads(line) for line in fp.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def _simes(pvals: list[float], k_total: int) -> float:
+def _p_simes(pvals: list[float], k_total: int) -> float:
     if not pvals or k_total <= 0:
         return 1.0
     k = max(k_total, len(pvals))
@@ -218,7 +218,7 @@ def _parsear_estado(ep: Path, en_cartera_set: set[str], abiertas_fam: set[str]) 
         if mejor_celda is None or (r_mu > 0 and (mejor_celda["rep_p"] > r_p or mejor_celda["rep_media"] <= 0)):
             mejor_celda = info_c
 
-    p_simes_recalc = _simes(p_one_list, k_frozen or celdas_eval)
+    p_simes_recalc = _p_simes(p_one_list, k_frozen or celdas_eval)
     celdas_rescatables.sort(key=lambda x: (not x["meseta"], not x["friccion_ok_12x"], x["rep_p"], -x["rep_media"]))
 
     cid_up = cid.upper()
