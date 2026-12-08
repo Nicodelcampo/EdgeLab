@@ -158,8 +158,16 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
                 if (!list.contains(inst)) list.add(inst);
             } catch (IllegalArgumentException e) {
                 Instrument inst = Instrument.fromString(tok.trim());
-                if (inst != null && !list.contains(inst)) list.add(inst);
-                else console.getErr().println("Simbolo desconocido ignorado: " + tok);
+                if (inst == null && s.startsWith("USSC2000")) {   // Russell: el nombre exacto varia segun version de la API
+                    for (String alt : new String[]{"USSC2000.IDX/USD", "US2000.IDX/USD", "USA2000.IDX/USD"}) {
+                        inst = Instrument.fromString(alt);
+                        if (inst != null) break;
+                    }
+                    if (inst == null) for (Instrument x : Instrument.values())
+                        if (x.name().contains("2000") && x.name().endsWith("USD")) { inst = x; break; }
+                }
+                if (inst != null && !list.contains(inst)) { list.add(inst); console.getOut().println("Instrumento: " + inst); }
+                else if (inst == null) console.getErr().println("Simbolo desconocido ignorado: " + tok);
             }
         }
         return list;
