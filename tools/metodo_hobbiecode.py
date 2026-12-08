@@ -132,7 +132,7 @@ def operaciones_instrumento_d1(sym: str) -> dict:
     ret = np.asarray(bloques_salida.sal_horizonte_fijo(datos, {"barras": BARRAS})["retornos_brutos"], np.float64)
     atr = np.asarray(datos.atr(20), np.float64)
     T = datos.n
-    ses_i = datos.timestamps.asi8
+    ses_i = pd.DatetimeIndex(datos.timestamps).as_unit("ns").asi8   # el D1 llega en µs: asi8 sin convertir rompe el calendario
     ent = np.minimum(np.arange(T) + 1, T - 1)
     valido = np.isfinite(ret) & np.isfinite(atr) & (atr > 0) & np.isfinite(fr_pts) & (np.arange(T) + BARRAS < T)
     j, t, lado = _operaciones_sin_solape(np.ascontiguousarray(S, np.int8), valido, BARRAS)
