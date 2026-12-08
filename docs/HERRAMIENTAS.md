@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-930 scripts.
+937 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -170,9 +170,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/build_viewer.py` | build_viewer.py — exporta un STORE a un bundle para el visor v2 (F6.5). |
 | `tools/build_zone_def_batch.py` | Tanda ✓/✗ para validar definiciones de zona de IPC (target-free, a ciegas). Diseño: DISENO_IPC_ABANICO_DE_MECANISMOS_20260927.md §5. |
 | `tools/builder_v2_validacion_20261203.py` | BUILDER_V2_VALIDACION (EF3): los 14 mecanismos del Builder SQX V2 en EURUSD H1, 2012-01 → 2026-09, meses DESC de A5. |
+| `tools/buscar_mesetas_decorrelacionadas.py` | Escaneo de pares de meseta amplia decorrelacionados, mapa causal de regímenes y benchmark del generador (2026-12-08). |
 | `tools/c2vz_globex_20261130.py` | C2VZ_GLOBEX (EF3, sólo meses REP de A5): la señal C2_VZ llevada dentro de la sesión CME, de la apertura de Globex a la apertura regular. |
 | `tools/c2vz_intradia_20261130.py` | C2VZ_INTRADIA (EF2, sólo meses DESC de A5): ¿la ventaja de C2_VZ se cobra en la sesión regular o de noche? y versión intradía. |
 | `tools/calibrar_confianza_v3.py` | CLI del Calibrador Histórico de Canastas por Nivel de Confianza (V3). |
+| `tools/calibrar_generador_a5.py` | Calibración causal del Generador de Regímenes bajo `HOLDOUT-A5` (2019-07 .. 2026-09). |
 | `tools/calibrate_hftzones_universal_profiles.py` | Perfiles escalados de HFTZones (motor NQ congelado) para todos los activos. **Target-free**: solo ticks. |
 | `tools/camp001_dryrun.py` | Dry run de CAMP-001 — SIN acceso a retornos ni P&L. |
 | `tools/camp001_integrity.py` | CAMP-001 A3 — INTEGRIDAD ANTES DE ABRIR. |
@@ -339,6 +341,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_combinacion_terminal_20261206.py` | Evaluacion unica en TERMINAL (2026-10-01 -> 2026-11-23) de 70% Carril2_Sell15 + 30% INTRADIA8. |
+| `tools/evaluar_holdout_a5_segundo_intento.py` | Evaluación única confirmatoria en HOLDOUT A5 de `T3_2A_SEGUNDO_INTENTO_NQ` (2018-01 .. 2026-09). |
 | `tools/evaluar_motor_builder.py` | Evaluador oficial de MOTOR_BUILDER (EF4): lectura unica en REP (2012-01 -> 2026-09) para EURUSD y USDJPY. |
 | `tools/evaluar_tercer_frente_k27.py` | Evaluador de preparación K27 del 3er Frente Ortogonal (`Macro_MVC` vs `MetaSimu ETFs/Futuros D1`) + Sintesis Multi-Frente. |
 | `tools/eventos_desde_noticias.py` | Genera `edgelab/research/eventos_datos.py` desde el calendario canónico de noticias (`edgelab/noticias.py`, |
@@ -643,6 +646,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mnq_l2_prepare_v2.py` | V2 DIAGNOSTIC CANDIDATE: observed publication boundary + peak-time snapshots. |
 | `tools/motor_mini_builder_mejoras_20261205.py` | MOTOR_MINI_BUILDER_MEJORAS (EF2, sólo DESC): variantes del motor Mini-Builder en índices, desarrollo DESC-A → evaluación DESC-B. |
 | `tools/motor_prop_fase0.py` | MOTOR_PROP, fase 0 (E0, sin retornos): ¿las entradas que ya existen sirven en una cuenta prop intradía con un stop operable? |
+| `tools/motor_regimen_unificado_a5.py` | Motor 2 Etapas Unificado sobre Toda la Base (`SERIES_DIARIAS` + Tier 1A + Tier 1B + Tier 2/3) bajo HOLDOUT-A5. |
 | `tools/motor_v3_20261130.py` | MOTOR_V3 (EF2, sólo DESC+REP): exceso de caja nativo, topes por activo y arquetipo y tres criterios de selección. |
 | `tools/motor_v4_primas_20261205.py` | MOTOR_V4_PRIMAS (EF2, sólo DESC+REP): ¿darle al motor V3-T primas fechadas nuevas mejora el proceso contra su placebo? |
 | `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
@@ -739,7 +743,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/remedir_canasta_causal.py` | Re-medición CAUSAL de las 7 reglas de la canasta del holdout (2026-11-02, Nico: «asegurate de que todas las estrategias sean |
 | `tools/replay_p2_es_0626.py` | P2 Parity Replay for ES 06-26 aVolClusterPOI v0.5. |
 | `tools/reportes.py` | Índice de los reportes del repo — generado del disco, nunca escrito a mano. |
+| `tools/rescate_macro_tf_a5.py` | Re-corrida con enfoque más macro (`M5` y `M15`) bajo `HOLDOUT-A5` (`2018-01 .. 2026-09`). |
 | `tools/rescate_tier1a_a5.py` | Rescate sistemático del Tier 1A bajo partición HOLDOUT-A5 distribuida (2018-01 .. 2026-09). |
+| `tools/rescate_tier1b_a5.py` | Rescate sistemático del Tier 1B bajo partición HOLDOUT-A5 distribuida (2018-01 .. 2026-09). |
+| `tools/rescate_tier2_3_a5.py` | Rescate sistemático del Tier 2 (Cruzados) y Tier 3 (Indicadores Propios en R) bajo HOLDOUT-A5 (2018-01 .. 2026-09). |
 | `tools/research_ema_reversion_nq.py` | tools/research_ema_reversion_nq.py |
 | `tools/research_hft_absorption_probe.py` | tools/research_hft_absorption_probe.py |
 | `tools/research_ops/__init__.py` | Bounded operational prototype; not a research authority or ccbus replacement. |
