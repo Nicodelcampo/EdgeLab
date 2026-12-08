@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-948 scripts.
+949 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -239,6 +239,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
 | `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
 | `tools/correr_gates.py` | Corre los gates de paridad de todos los oráculos y clasifica los FAIL. |
+| `tools/corrida_mecanismos_v5.py` | Corrida de CATALOGO_MECANISMOS_V5 (pre-registro `docs/research/catalogo_mecanismos_v5_20261208/PREREGISTRO.md`, enmienda 2). |
 | `tools/corridor_anchors.py` | Anclas del sector de volumen de EmaCorridorTrendVol (espejo en Python de ComputeAnchors del indicador de NT8). |
 | `tools/corridor_hft_census/build_census_script.py` | Arma el kernel de Kaggle del censo corredor x HFT: Pasada 2 + DET_NT8 + dev addon (sin main_dev) + port HFT Flat + census_addon. |
 | `tools/corridor_hft_census/census_addon.py` | (sin docstring) |
