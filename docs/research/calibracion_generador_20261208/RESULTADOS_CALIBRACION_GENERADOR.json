@@ -1,0 +1,253 @@
+{
+ "fecha": "2026-12-08",
+ "tiempo_s": 46.2,
+ "ventana_vivo": [
+  20210121,
+  20260828
+ ],
+ "variantes": [
+  {
+   "nombre": "G1_2ET_BASE",
+   "config": {
+    "usar_e2": true,
+    "usar_eproc_ind": false,
+    "w_is": 189,
+    "w_rep": 84,
+    "k_top": 15,
+    "alpha_bh": 0.15,
+    "min_meseta": 0.35,
+    "max_corr": 0.45
+   },
+   "metricas": {
+    "dias": 1066,
+    "folds_totales": 51,
+    "folds_activos": 5,
+    "media_elegidos": 0.09803921568627451,
+    "r_total": 13.975484322531832,
+    "r_medio_dia": 0.013110210433894777,
+    "sharpe_anual": 0.42917723871784064,
+    "mdd_r": -8.693704457854409,
+    "ret_mdd": 1.6075407658820917
+   },
+   "nulo": {
+    "p_regimen_sharpe": 0.1,
+    "p_regimen_r_medio": 0.11666666666666667,
+    "null_sharpe_med": -0.11615801500153404,
+    "null_eleg_media": 0.14150326797385618
+   },
+   "regimen_vivo_perfil": "SIN_SENAL",
+   "regimen_vivo_base1": 0.0,
+   "regimen_vivo_base2": 0.026220420867789557,
+   "eprocess_cartera": {
+    "n_ses": 1066,
+    "base": {
+     "sum_R": 13.975484322531832,
+     "mdd_R": 8.693704457854409,
+     "ret_mdd": 1.6075407658820917
+    },
+    "gestionada": {
+     "sum_R": 6.230097973426816,
+     "mdd_R": 7.407123222802699,
+     "ret_mdd": 0.841095494975373
+    },
+    "pct_dias_full": 0.9709193245778611,
+    "estado_final": "ACTIVO"
+   }
+  },
+  {
+   "nombre": "G2_2ET_CALIBRADO_A5",
+   "config": {
+    "usar_e2": true,
+    "usar_eproc_ind": false,
+    "w_is": 189,
+    "w_rep": 126,
+    "k_top": 15,
+    "alpha_bh": 0.25,
+    "min_meseta": 0.25,
+    "max_corr": 0.45
+   },
+   "metricas": {
+    "dias": 1066,
+    "folds_totales": 51,
+    "folds_activos": 19,
+    "media_elegidos": 0.5098039215686274,
+    "r_total": -49.997394437297935,
+    "r_medio_dia": -0.04690187095431326,
+    "sharpe_anual": -0.5521633890149713,
+    "mdd_r": -50.889324862906186,
+    "ret_mdd": -0.9824731330586312
+   },
+   "nulo": {
+    "p_regimen_sharpe": 0.9,
+    "p_regimen_r_medio": 0.9166666666666666,
+    "null_sharpe_med": -0.007545949221258681,
+    "null_eleg_media": 0.29999999999999993
+   },
+   "regimen_vivo_perfil": "REGIMEN_VOL_MEDIA",
+   "regimen_vivo_base1": -0.07903184597763165,
+   "regimen_vivo_base2": -0.014771895930994875,
+   "eprocess_cartera": {
+    "n_ses": 1066,
+    "base": {
+     "sum_R": -49.997394437297935,
+     "mdd_R": 50.889324862906186,
+     "ret_mdd": -0.9824731330586312
+    },
+    "gestionada": {
+     "sum_R": -53.41290560267836,
+     "mdd_R": 54.188093073727444,
+     "ret_mdd": -0.9856945054332438
+    },
+    "pct_dias_full": 0.5600375234521576,
+    "estado_final": "SONDA"
+   }
+  },
+  {
+   "nombre": "G3_1ET_MESETA_DECORR",
+   "config": {
+    "usar_e2": false,
+    "usar_eproc_ind": false,
+    "w_is": 189,
+    "w_rep": 0,
+    "k_top": 10,
+    "alpha_bh": 1.0,
+    "min_meseta": 0.35,
+    "max_corr": 0.45
+   },
+   "metricas": {
+    "dias": 1066,
+    "folds_totales": 51,
+    "folds_activos": 50,
+    "media_elegidos": 3.4313725490196076,
+    "r_total": 61.858838407885635,
+    "r_medio_dia": 0.05802892908807283,
+    "sharpe_anual": 0.842497937842362,
+    "mdd_r": -26.498516187904322,
+    "ret_mdd": 2.3344265003080475
+   },
+   "nulo": {
+    "p_regimen_sharpe": 0.05,
+    "p_regimen_r_medio": 0.03333333333333333,
+    "null_sharpe_med": 0.0,
+    "null_eleg_media": 2.450980392156863
+   },
+   "regimen_vivo_perfil": "ESTRUCTURAL_ESTABLE",
+   "regimen_vivo_base1": 0.045421836531274344,
+   "regimen_vivo_base2": 0.07063602164487133,
+   "eprocess_cartera": {
+    "n_ses": 1066,
+    "base": {
+     "sum_R": 61.858838407885635,
+     "mdd_R": 26.498516187904322,
+     "ret_mdd": 2.3344265003080475
+    },
+    "gestionada": {
+     "sum_R": 19.262178219223117,
+     "mdd_R": 15.374810070020393,
+     "ret_mdd": 1.2528400761699665
+    },
+    "pct_dias_full": 0.48592870544090055,
+    "estado_final": "SONDA"
+   }
+  },
+  {
+   "nombre": "G4_1ET_MESETA_DECORR_EPROC",
+   "config": {
+    "usar_e2": false,
+    "usar_eproc_ind": true,
+    "w_is": 189,
+    "w_rep": 0,
+    "k_top": 10,
+    "alpha_bh": 1.0,
+    "min_meseta": 0.35,
+    "max_corr": 0.45
+   },
+   "metricas": {
+    "dias": 1066,
+    "folds_totales": 51,
+    "folds_activos": 50,
+    "media_elegidos": 3.4313725490196076,
+    "r_total": 51.26115843184053,
+    "r_medio_dia": 0.04808739064900612,
+    "sharpe_anual": 0.6847452595799194,
+    "mdd_r": -24.798989350571595,
+    "ret_mdd": 2.0670664319092102
+   },
+   "nulo": {
+    "p_regimen_sharpe": 0.06666666666666667,
+    "p_regimen_r_medio": 0.05,
+    "null_sharpe_med": 0.0,
+    "null_eleg_media": 2.450980392156863
+   },
+   "regimen_vivo_perfil": "ESTRUCTURAL_ESTABLE",
+   "regimen_vivo_base1": 0.03662776865338527,
+   "regimen_vivo_base2": 0.059547012644626966,
+   "eprocess_cartera": {
+    "n_ses": 1066,
+    "base": {
+     "sum_R": 51.26115843184053,
+     "mdd_R": 24.798989350571595,
+     "ret_mdd": 2.0670664319092102
+    },
+    "gestionada": {
+     "sum_R": 18.645508370998513,
+     "mdd_R": 12.82986552262072,
+     "ret_mdd": 1.4532894626310822
+    },
+    "pct_dias_full": 0.4052532833020638,
+    "estado_final": "SONDA"
+   }
+  }
+ ],
+ "ganadora": "G3_1ET_MESETA_DECORR",
+ "tablero_hoy": [
+  {
+   "nombre": "T1A:3_ORO_ALMUERZO_GC:HIST_ORO_GC",
+   "familia": "T1A_3_ORO_ALMUERZO_GC",
+   "instrumento": "GC",
+   "n_ops_reciente": 53,
+   "mu_r_reciente": 0.4539770891392754,
+   "t_ses_reciente": 2.784162382688287,
+   "meseta": 1.0,
+   "regimen_perfil": "REGIMEN_VOL_BAJA",
+   "eprocess_estado": "SONDA",
+   "eprocess_ret_mdd": -0.7338252959676953
+  },
+  {
+   "nombre": "T1A:3_ORO_ALMUERZO_GC:v1_g2_s1_RUP_SIG_TP_100H_S_MID50",
+   "familia": "T1A_3_ORO_ALMUERZO_GC",
+   "instrumento": "GC",
+   "n_ops_reciente": 64,
+   "mu_r_reciente": 0.33924631458579435,
+   "t_ses_reciente": 2.303918758961427,
+   "meseta": 1.0,
+   "regimen_perfil": "ESTRUCTURAL_ESTABLE",
+   "eprocess_estado": "ACTIVO",
+   "eprocess_ret_mdd": 3.4712423690800978
+  },
+  {
+   "nombre": "FS_O_NQ",
+   "familia": "FRANKLIN_SUB",
+   "instrumento": "NQ",
+   "n_ops_reciente": 29,
+   "mu_r_reciente": 1.0069154138566618,
+   "t_ses_reciente": 2.2391753911741814,
+   "meseta": 0.6,
+   "regimen_perfil": "REGIMEN_CONTANGO",
+   "eprocess_estado": "SONDA",
+   "eprocess_ret_mdd": 2.2575689464704456
+  },
+  {
+   "nombre": "SOMSF_NQ",
+   "familia": "SOMSF",
+   "instrumento": "NQ",
+   "n_ops_reciente": 143,
+   "mu_r_reciente": 0.5320061703155293,
+   "t_ses_reciente": 1.8673950585122134,
+   "meseta": 0.6666666666666666,
+   "regimen_perfil": "ESTRUCTURAL_ESTABLE",
+   "eprocess_estado": "SONDA",
+   "eprocess_ret_mdd": 1.4723575316624082
+  }
+ ]
+}
