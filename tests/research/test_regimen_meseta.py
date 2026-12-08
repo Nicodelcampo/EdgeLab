@@ -1,6 +1,8 @@
 """Tests unitarios para `edgelab/research/regimen_meseta.py` y mejora del generador."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -8,7 +10,13 @@ import pytest
 from edgelab.research import motor_regimen_2etapas as MR
 from edgelab.research import regimen_meseta as RG
 
+_SIN_VIX = pytest.mark.skipif(
+    not (RG.DATA_M1_DEF / "cboe_volatility_daily.parquet").exists(),
+    reason="Parquets CBOE/eventos locales ausentes en CI",
+)
 
+
+@_SIN_VIX
 def test_cargar_tabla_regimenes_causales_real():
     tab = RG.cargar_tabla_regimenes_causales()
     assert len(tab) > 4000
@@ -16,6 +24,7 @@ def test_cargar_tabla_regimenes_causales_real():
     assert int((tab["vol_reg_NQ"] != "VOL_NA").sum()) > 3000
 
 
+@_SIN_VIX
 def test_analizar_regimenes_detecta_vol_alta_y_mejora_rep():
     tab = RG.cargar_tabla_regimenes_causales()
     sub = tab.loc[(tab.index >= 20200102) & (tab.index <= 20250930)].copy()

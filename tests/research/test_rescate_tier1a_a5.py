@@ -55,6 +55,10 @@ def test_compuerta_friccion_y_simes():
     assert q[0] == pytest.approx(0.04)
 
 
+_SIN_M1 = pytest.mark.skipif(not (RT.DATA_M1 / "GC_M1_nonadj_utc.parquet").exists() or not (RT.DATA_M1 / "ES_M1_nonadj_utc.parquet").exists(), reason="M1 NT8 local ausente (dato gitignorado, no esta en CI)")
+
+
+@_SIN_M1
 def test_bloques_m1nt8_paridad_exacta_parquet_en_windows():
     """Regresión crítica: evita overflow int32 de numpy en `[0,15,30,45] * 1_000_000_000` en Windows."""
     ctx = RT.cargar_ctx_m1("GC", 0.10, d0=20240102, d1=20240104)
@@ -90,7 +94,6 @@ def test_simular_cierre_linea_rechaza_gap_mas_alla_del_stop():
     tpx = np.array([], dtype=float)
     tstart = np.zeros(n + 1, dtype=np.int64)
     lin = np.empty((0, n), dtype=float)
-    # Gap al abrir en o[1]=112 > tp=115? No, stop=105 vs o[1]=112: sl=105 < o[1] pero si sl=113 > o[1]=112 (s=+1):
     pnl, amb, fb, xb = AX.simular_cierre_linea(
         np.array([0], dtype=np.int64), np.array([1.0]), np.array([2], dtype=np.int8), np.array([100.0]),
         np.array([113.0]), np.array([120.0]), np.array([0.0]),
@@ -102,6 +105,7 @@ def test_simular_cierre_linea_rechaza_gap_mas_alla_del_stop():
     assert int(fb[0]) == -1
 
 
+@_SIN_M1
 def test_cvgap2_q1_2025_evalua_vecindad_no_vacia():
     ctx = RT.cargar_ctx_m1("ES", 0.25, d0=20250102, d1=20250331)
     r = RT.evaluar_familia_a5("SMOKE_CVGAP2", cvgap2, ctx, "ES", RT._construir_celdas_cvgap2, k_top=3)

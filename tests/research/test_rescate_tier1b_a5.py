@@ -1,11 +1,17 @@
 """Tests unitarios de humo para `tools/rescate_tier1b_a5.py`."""
 from __future__ import annotations
 
+import pytest
+
 from edgelab.research import confluencia_cvgap_racimos, intento_fallido_hacia_lux, regimen_meseta as RG, u1_cfd
 from tools import rescate_tier1a_a5 as RT1A
 from tools import rescate_tier1b_a5 as RT1B
 
 
+@pytest.mark.skipif(
+    not (RT1A.DATA_M1 / "NQ_M1_nonadj_utc.parquet").exists(),
+    reason="M1 NT8 local ausente en CI",
+)
 def test_constructores_celdas_tier1b_validos():
     ctx = RT1A.cargar_ctx_m1("NQ", 0.25, d0=20241101, d1=20250201)
     tab_reg = RG.cargar_tabla_regimenes_causales()
