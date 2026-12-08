@@ -1050,7 +1050,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (98)
+## NO_REPETIR (99)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1074,6 +1074,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: cubos de régimen intradía (futuros y CFD), 2025-08 → 2026-09
   - Siguiente: Usar la descorrelación sólo sobre reglas con ventaja confirmada (Carril 2, OFI, CM4), sumando variantes con eventos disjuntos pre-registradas y confirmadas aparte; nunca como sustituto de ventaja
   - Evidencia: `docs/research/ortogonalidad_mesetas_20261208/RESULTADO.md`, `docs/research/ortogonalidad_mesetas_20261208/RESULTADOS.json`, `docs/research/ortogonalidad_mesetas_20261208/PREREGISTRO.md`, `docs/research/REVISION_SESGO_20261208.md`
+- **Método público de un usuario de StrategyQuant con cuentas auditadas (entrada con cierre a 7 barras, filtros de estabilidad, cartera multiactivo regenerada por año) sobre 13.860 reglas del catálogo del Mini-Builder en 14 futuros H1, DESC de A5** (`F-METODO-HOBBIECODE-H1-FRICCION`, 2026-12-08, METODO-HOBBIECODE-20261208 (pedido de Nico tras investigar a hobbiecode, 2026-12-08))
+  - Efecto: NO_LANZAR: Sharpe OOS −1,47 (t −4,4), 3/16 años positivos; sin filtros −1,26. Fricción 0,21 R por operación contra bruto +0,007 R (R = 1 ATR H1). Contra placebo de dirección +0,24 (p 0,29); contra placebo de timing con el mismo lado −0,07 (p 0,62): lo que gana sobre el azar es exposición larga (77 % del universo), no momento. Filtros: 0–2 reglas los pasan todos (la racha < 7 no se cumple con cientos de operaciones). Alcance: H1 con 7 barras y este catálogo; no cubre horizontes D1/H8, salidas con stop grande ni la búsqueda genética de SQX
+  - Dónde: 14 futuros M1NT8 H1 (índices, metales, energía, tasas, FX), DESC de A5 2008–2025
+  - Siguiente: Si se sigue: misma idea con 7 barras D1/H8 sobre series con roll ajustado (fricción ≈ 0,03–0,06 R), pre-registro propio y nulo de timing
+  - Evidencia: `docs/research/metodo_hobbiecode_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_20261208/PREREGISTRO.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md

@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-391 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+392 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -241,6 +241,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `META_SIMULADOR_CONFIANZA_V3` |  | — | 7 | — | — | — | — |
 | `META_SIMULADOR_EDGELAB` | 2026-11-28 | CARRIL2_A5, MACRO_RISK_PREMIA, FX_MACRO_FIX_20Y | 15 | — | — | F-META-SIMULADOR-EDGELAB (PALANCA_DE_DISENO) | `metasimu_edgelab_20261128` |
 | `META_SIMULADOR_EDGELAB_V2` | 2026-11-28 | META_SIMULADOR_EDGELAB | 20 | — | — | F-METASIMU-V2-MOTOR-TIMING (PISTA_VIVA) | `metasimu_v2_20261128` |
+| `METODO_HOBBIECODE` | 2026-12-08 | PROCESO_GENERADOR_VIABLE, MOTOR_MINI_BUILDER | 2 | — | — | F-METODO-HOBBIECODE-H1-FRICCION (NO_REPETIR) | `metodo_hobbiecode_20261208` |
 | `MGC_EMA_200_500_2000_SPOT_T2` |  | — | 5 | — | — | — | — |
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
 | `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 4 | — | — | F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA (PALANCA_DE_DISENO) | `mini_builder_bloques_nativos_20261205` |
