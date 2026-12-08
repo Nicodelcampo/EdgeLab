@@ -1050,7 +1050,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (100)
+## NO_REPETIR (101)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1084,6 +1084,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 14 futuros D1 de sesión con roll ajustado, DESC de A5 2006–2025
   - Siguiente: No repetir con este catálogo. La parte del método no probada es la búsqueda genética de SQX con salida Improve; sólo con un nulo de timing
   - Evidencia: `docs/research/metodo_hobbiecode_d1_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_d1_20261208/PREREGISTRO.md`
+- **Elección as-of (Top-10 por t, ≤ 2 por instrumento y mecanismo, |ρ| ≤ 0,5, orígenes anuales 2011–2025) entre 2.386 celdas mecanismo × instrumento × contexto: 55 mecanismos D1 con su función de origen (Carril 2, MetaSimu, SQX públicas, propios), 16 activos y 5 contextos, DESC de A5** (`F-CATALOGO-MECANISMOS-V5-D1-SIN-COMBINACION`, 2026-12-08, CATALOGO_MECANISMOS_V5 (pedido de Nico «escribí el módulo de la corrida y ejecutala», 2026-12-08))
+  - Efecto: NO_LANZAR: Sharpe OOS +0,31 (IC 90 % −0,20 a +0,92, t 0,91, 105 meses). P1 dirección p 0,080; P2 momento con el mismo lado p 1,0 (placebos +1,09); P3 contra la canasta fija de 482 celdas p 0,32 (+0,31 contra +0,14). Por operación el bruto real (+0,016 R) no supera al del placebo de momento (+0,022 R); 95 % de las operaciones son largas: cobra exposición, no momento. Decae: +32 R en 2011–2019, −11 R en 2020–2025. K = 20 da +0,01. MDE 0,72–0,90: un proceso de 0,3–0,5 no se detectaría. Alcance: este catálogo D1 y este selector; no cubre H4/intradía, otros selectores ni un placebo truncado en el stop
+  - Dónde: 14 futuros D1 con roll ajustado + 6J/NKD (proxy Dukascopy), DESC de A5 2006–2025
+  - Siguiente: No repetir la elección as-of sobre este catálogo D1. Lo que quedó arriba solo con prior (PRE_FERIADO, TESOROS_FIN_MES, C2_VZ, C2_VBB) ya tiene camino propio: calendario de flujos (F-FABRICA-PRIMAS-PROP-V1) y Carril 2
+  - Evidencia: `docs/research/catalogo_mecanismos_v5_20261208/RESULTADO.md`, `docs/research/catalogo_mecanismos_v5_20261208/PREREGISTRO.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md

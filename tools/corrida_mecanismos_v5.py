@@ -77,7 +77,7 @@ def ops_celda(B, sig, val, fin, bid, m1) -> pd.DataFrame:
     return op
 
 
-def _simular_inst(inst: str) -> pd.DataFrame:
+def _celdas_inst(inst: str) -> pd.DataFrame:
     import mecanismos_v5 as M
     B, ctx, M1 = _G["B"][inst], _G["ctx"], _G["M1"][inst]
     tasas = _G["tasas"]; ci = M.ctx_inst(ctx, inst, B)
@@ -107,7 +107,7 @@ def _simular_inst(inst: str) -> pd.DataFrame:
 _G: dict = {}
 
 
-def simular(insts=None, procesos: int = 4) -> pd.DataFrame:
+def correr_celdas(insts=None, procesos: int = 4) -> pd.DataFrame:
     import multiprocessing as mp
     import mecanismos_v5 as M
     import registro_global
@@ -116,7 +116,7 @@ def simular(insts=None, procesos: int = 4) -> pd.DataFrame:
     t0 = time.time(); B, ctx, M1 = M.cargar(str(PRE), con_m1=True); print(f"datos cargados en {time.time() - t0:.0f} s", flush=True)
     _G.update(B=B, ctx=ctx, M1=M1, tasas=json.loads((CARPETA / "AUDITORIA_V5.json").read_text())["tasas"])
     with mp.get_context("fork").Pool(procesos) as pool:
-        partes = pool.map(_simular_inst, insts, chunksize=1)
+        partes = pool.map(_celdas_inst, insts, chunksize=1)
     ops = pd.concat([p for p in partes if len(p)], ignore_index=True)
     ops["neto_R"] = ops.bruto_R - ops.fric_R
     # cierres DESC por instrumento para el placebo de momento (sólo sesiones DESC: nada de REP/HOLDOUT/embargo)
@@ -428,5 +428,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("fase", choices=["simular", "analizar", "todo"])
     ap.add_argument("--insts", nargs="*"); ap.add_argument("--procesos", type=int, default=4); ap.add_argument("--placebos", type=int, default=N_PLACEBOS)
     a = ap.parse_args()
-    if a.fase in ("simular", "todo"): simular(a.insts, a.procesos)
+    if a.fase in ("simular", "todo"): correr_celdas(a.insts, a.procesos)
     if a.fase in ("analizar", "todo"): analizar(a.placebos)
