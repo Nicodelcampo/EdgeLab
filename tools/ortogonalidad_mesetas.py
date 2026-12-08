@@ -42,14 +42,18 @@ def niveles_celda(p: GM.Perilla, c: int) -> np.ndarray:
     raise ValueError(p.modo)
 
 
-def mascara(cubo: RO.Cubo, coord, ejec_fija: int | None = None) -> np.ndarray:
-    ok = np.ones(len(cubo.net), bool)
+def mascara(cubo: RO.Cubo, coord, ejec_fija: int | None = None, omitir_eje: int | None = None) -> np.ndarray:
+    """Operaciones que caen en la celda `coord` (tabla de búsqueda por eje). `omitir_eje` no filtra ese eje."""
+    ok = np.isfinite(cubo.net).copy()
     for ax, (p, c) in enumerate(zip(cubo.perillas, coord)):
-        lv = niveles_celda(p, c)
-        if ejec_fija is not None and p.nombre == EJEC:
-            lv = niveles_celda(p, ejec_fija)
-        ok &= np.isin(cubo.idx[:, ax], lv)
-    return ok & np.isfinite(cubo.net)
+        ix = cubo.idx[:, ax]
+        lut = np.zeros(p.niveles + 1, bool)
+        if ax != omitir_eje:
+            lut[niveles_celda(p, int(ejec_fija if (ejec_fija is not None and p.nombre == EJEC) else c))] = True
+        else:
+            lut[:p.niveles] = True
+        ok &= lut[np.where((ix >= 0) & (ix < p.niveles), ix, p.niveles)]
+    return ok
 
 
 def verificar_pertenencia(cubo: RO.Cubo, coords, C_tot) -> None:
@@ -95,65 +99,58 @@ def analizar_cubo(path: str, rng) -> dict | None:
     if len(elig) < MIN_MESETA: return None
     dias = np.unique(cubo.ses[cubo.ses <= FIN_REP])
     dd, dr = dias < CORTE_REP, dias >= CORTE_REP
-    pos = np.searchsorted(dias, cubo.ses)
-
-    def serie(m):
-        return np.bincount(pos[m], weights=cubo.net[m], minlength=len(dias))
-
-    # t diario en DESC de cada celda elegible (calcula sólo celdas con R/op > 0 para acotar)
     rop = S_d.ravel()[elig] / C_d.ravel()[elig]
     cand = elig[rop > 0]
-    coords_all = np.array(np.unravel_index(cand, C_d.shape)).T if len(cand) else np.zeros((0, len(cubo.perillas)), int)
-    if len(cand) > 4000:                                   # tope de cómputo: las 4000 de mayor R/op (determinista)
-        o = np.argsort(-rop[rop > 0])[:4000]; cand = cand[o]; coords_all = coords_all[o]
-    verificar_pertenencia(cubo, [tuple(c) for c in coords_all], C_tot)
-    tt = np.array([_t_diario(serie(mascara(cubo, c))[dd]) for c in coords_all]) if len(cand) else np.array([])
+    sm = elig[rng.choice(len(elig), min(300, len(elig)), replace=False)]
+    juntar = np.unique(np.r_[cand, sm])
+    # series diarias por celda con el tensor del día (misma semántica que regimen_offline.series_diarias)
+    Xall = np.zeros((len(dias), len(juntar)), np.float32)
+    orden = np.argsort(cubo.ses, kind="stable"); ses_o = cubo.ses[orden]
+    cortes = np.searchsorted(ses_o, dias, side="left").tolist() + [int(np.searchsorted(ses_o, FIN_REP, side="right"))]
+    for t in range(len(dias)):
+        o = orden[cortes[t]:cortes[t + 1]]
+        if len(o):
+            St, _, _ = GM.tensor(cubo.perillas, [ix[o] for ix in idx], cubo.net[o])
+            Xall[t] = St.ravel()[juntar]
+    col = {int(c): i for i, c in enumerate(juntar)}
+    tt = np.array([_t_diario(Xall[dd, col[int(c)]].astype(float)) for c in cand])
     ok = tt >= T_MIN
-    mes_c, mes_t = coords_all[ok], tt[ok]
-    if len(mes_c) < MIN_MESETA:
-        return dict(cubo=nombre, elegibles=int(len(elig)), meseta=int(len(mes_c)), entra=False)
-    o = np.argsort(-mes_t)[:MAX_MESETA]; mes_c, mes_t = mes_c[o], mes_t[o]
+    mes_flat, mes_t = cand[ok], tt[ok]
+    if len(mes_flat) < MIN_MESETA:
+        return dict(cubo=nombre, elegibles=int(len(elig)), meseta=int(len(mes_flat)), entra=False)
+    o = np.argsort(-mes_t)[:MAX_MESETA]; mes_flat, mes_t = mes_flat[o], mes_t[o]
+    mes_c = np.array(np.unravel_index(mes_flat, C_d.shape)).T
     m = len(mes_c)
-    masks = [mascara(cubo, c) for c in mes_c]
-    X = np.array([serie(mk) for mk in masks]).T              # (días, m)
+    verificar_pertenencia(cubo, [tuple(c) for c in mes_c], C_tot)
+    X = Xall[:, [col[int(c)] for c in mes_flat]].astype(float)
+    pos = np.searchsorted(dias, cubo.ses)
+    for i in range(min(3, m)):                                # la serie del tensor = la de la pertenencia por operación
+        mk = mascara(cubo, mes_c[i]) & (cubo.ses <= FIN_REP)
+        assert np.allclose(np.bincount(pos[mk], weights=cubo.net[mk], minlength=len(dias)), X[:, i], atol=1e-3), nombre
     XD, XR = X[dd], X[dr]
     if XR.shape[0] < 40: return None
     Cd, Cr = _corr(XD), _corr(XR)
-    ia = [p.nombre for p in cubo.perillas].index(EJEC) if EJEC in [p.nombre for p in cubo.perillas] else None
-    # Jaccard de eventos (ejecución evaluada en el nivel de la primera celda del par)
-    # Matricial: para cada nivel e de ejecución, intersección = M_e·M_eᵀ sobre las filas con ejecución == e (o todas las
-    # filas de los niveles que abarca la celda a, si su índice acumulado abarca varios). J[a, b] usa el nivel de a.
-    if ia is None:
-        M = np.array(masks, dtype=np.float32)
-        I = M @ M.T; n_ = M.sum(1)
-        J = I / np.maximum(n_[:, None] + n_[None, :] - I, 1)
-    else:
-        p_ej = cubo.perillas[ia]
-        base = []
-        for c in mes_c:
-            ok = np.isfinite(cubo.net).copy()
-            for ax, (p, cc) in enumerate(zip(cubo.perillas, c)):
-                if ax != ia: ok &= np.isin(cubo.idx[:, ax], niveles_celda(p, cc))
-            ok &= (cubo.idx[:, ia] >= 0) & (cubo.idx[:, ia] < p_ej.niveles)
-            base.append(ok)
-        base = np.array(base, dtype=np.float32)
-        J = np.zeros((m, m))
-        for e in np.unique(mes_c[:, ia]):
-            filas = np.isin(cubo.idx[:, ia], niveles_celda(p_ej, int(e)))
-            Bm = base[:, filas]
-            I = Bm @ Bm.T; n_ = Bm.sum(1)
-            Je = I / np.maximum(n_[:, None] + n_[None, :] - I, 1)
-            sel = mes_c[:, ia] == e
-            J[sel] = Je[sel]
-    J = np.minimum(J, J.T) if ia is None else J
+    nombres = [p.nombre for p in cubo.perillas]
+    ia = nombres.index(EJEC) if EJEC in nombres else None
+    # Jaccard de eventos con bits empaquetados; la ejecución se evalúa en el nivel de la primera celda del par
+    base = [mascara(cubo, c, omitir_eje=ia) for c in mes_c]
+    J = np.zeros((m, m))
+    niveles_e = [None] if ia is None else sorted({int(c[ia]) for c in mes_c})
+    for e in niveles_e:
+        filas = np.ones(len(cubo.net), bool) if e is None else np.isin(cubo.idx[:, ia], niveles_celda(cubo.perillas[ia], e))
+        P = np.array([np.packbits(bm[filas]) for bm in base])
+        n_ = np.bitwise_count(P).sum(1).astype(float)
+        sel = np.arange(m) if e is None else np.flatnonzero(mes_c[:, ia] == e)
+        for a in sel:
+            inter = np.bitwise_count(P[a] & P).sum(1).astype(float)
+            J[a] = inter / np.maximum(n_[a] + n_ - inter, 1)
     cls = np.full((m, m), "", dtype=object)
     for a in range(m):
         for b in range(m):
             if a == b: continue
             dif_ej = ia is not None and mes_c[a][ia] != mes_c[b][ia]
             cls[a, b] = "disjuntos" if J[a, b] == 0 else ("misma_entrada_otra_salida" if dif_ej and J[a, b] >= 0.8 else "solapados")
-    # el greedy B3 exige Jaccard 0 en ambos sentidos
-    J = np.maximum(J, J.T)
+    J = np.maximum(J, J.T)                                    # el greedy B3 exige Jaccard 0 en ambos sentidos
     iu = np.triu_indices(m, 1)
     if len(iu[0]) > MAX_PARES:
         s = rng.choice(len(iu[0]), MAX_PARES, replace=False); iu = (iu[0][s], iu[1][s])
@@ -176,11 +173,9 @@ def analizar_cubo(path: str, rng) -> dict | None:
     for i in can["B2"][1:]:
         for ax, p in enumerate(cubo.perillas):
             if mes_c[i][ax] != mes_c[0][ax]: perillas_dif[p.nombre] = perillas_dif.get(p.nombre, 0) + 1
-    # rentabilidad REP de la meseta frente a todas las elegibles (contracción por selección)
+    # rentabilidad REP de la meseta frente a una muestra de las elegibles (contracción por selección)
     rep_mes = XR.sum(0)
-    sm = rng.choice(len(elig), min(300, len(elig)), replace=False)
-    co_e = np.array(np.unravel_index(elig[sm], C_d.shape)).T
-    rep_all = np.array([serie(mascara(cubo, c))[dr].sum() for c in co_e])
+    rep_all = np.array([Xall[dr, col[int(c)]].sum() for c in sm])
     return dict(
         cubo=nombre, familia=nombre.rsplit("-", 2)[0], entra=True, elegibles=int(len(elig)), meseta=int(m),
         n_eff_meseta=float(ev.sum() ** 2 / (ev ** 2).sum()), canastas=res,
