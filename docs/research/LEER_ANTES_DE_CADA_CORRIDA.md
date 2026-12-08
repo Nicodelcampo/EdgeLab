@@ -1,4 +1,4 @@
-# Leer antes de cada corrida — índice obligatorio (v7, 2026-12-08)
+# Leer antes de cada corrida — índice obligatorio (v8, 2026-12-08)
 
 Estado: VIGENTE — pedido de Nico: «un documento que sea obligatorio leer para cada corrida, que sea un índice de todos los otros
 documentos que se deberían leer». La v3 responde a su segundo pedido: «asegurate que la cadena estándar no te permita cometerlos […] no
@@ -208,3 +208,14 @@ D1 de hobbiecode se diseñó para bajar la fricción en R sin compararla por mes
   cuentan como 0). La exige `tests/test_frecuencia_obligatoria.py`, que corre en `tools/cierre.py`.
 - Las variantes se ordenan por R/mes y consistencia mensual; la elección sigue pre-registrada (nunca la mejor sobre datos mirados).
 - Excepciones cerradas: `config/preregistros_sin_frecuencia.json` y `config/resultados_sin_frecuencia.json`.
+
+## 11. Lectura en dos preguntas (v8, 2026-12-08 — enmienda LECTURA-A1, firmada por Nico)
+
+- Todo pre-registro nuevo lleva «Pregunta 1:» (¿gana? neto contra cero en meses no usados para elegir, familia BH) y «Pregunta 2:» (¿de dónde?
+  placebos de dirección y de momento con el mismo lado, y la exposición equivalente). Lo exige `preflight.validar_preregistro`.
+- Todo RESULTADO nuevo lleva «Lectura en dos preguntas:» con la salida de `edgelab.research.lectura_dos_preguntas.decidir`
+  (`tests/research/test_lectura_a1_activa.py`). `decidir` exige el estado de `leer_familia`: una salida cruda de `pregunta_gana` falla.
+- Perder contra el placebo de exposición NO mata una prima con prior: se opera o sigue la forma más simple. Lo ya usado para elegir es TRIAJE.
+- El placebo de momento trunca en el stop si la regla lo tiene (si no, gana por menor dispersión, no por acierto).
+- Error del 8-dic (K70): el caché del motor (`datos_v2`) arma los futuros CME sin ajustar el roll; la mitad del Sharpe de V3-T venía de ahí y
+  de H1 (`motor_v3c_20261208/RESULTADO.md`). El motor se mide sobre V3-C.
