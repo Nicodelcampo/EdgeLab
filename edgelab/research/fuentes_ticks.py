@@ -191,7 +191,7 @@ def bloques_m1dk(simbolo, desde, hasta, entrada="/kaggle/input"):
     p1 = np.where(sube, l, h); p2 = np.where(sube, h, l)
     for d in np.unique(td[(td >= desde) & (td <= hasta)]):
         m = np.flatnonzero(td == d)
-        ts = (t0[m][:, None] + np.array([0, 15, 30, 45]) * 1_000_000_000).ravel()
+        ts = (t0[m][:, None] + np.array([0, 15, 30, 45], dtype=np.int64) * 1_000_000_000).ravel()
         px = np.column_stack([o[m], p1[m], p2[m], c[m]]).ravel(); px = np.round(px / tk) * tk
         vv = np.repeat(v[m] / 4.0, 4); keep = ts < HOLDOUT_APERTURA_UTC_NS
         yield pd.DataFrame(dict(ts_ns=ts[keep], px=px[keep], vol=vv[keep], sesion=np.full(int(keep.sum()), int(d), np.int64),
@@ -212,7 +212,7 @@ def _velas_a_ticks(t0, o, h, l, c, v, td, desde, hasta, tk):
     sube = c >= o; p1 = np.where(sube, l, h); p2 = np.where(sube, h, l)
     for d in np.unique(td[(td >= desde) & (td <= hasta)]):
         m = np.flatnonzero(td == d)
-        ts = (t0[m][:, None] + np.array([0, 15, 30, 45]) * 1_000_000_000).ravel()
+        ts = (t0[m][:, None] + np.array([0, 15, 30, 45], dtype=np.int64) * 1_000_000_000).ravel()
         px = np.column_stack([o[m], p1[m], p2[m], c[m]]).ravel(); px = np.round(px / tk) * tk
         vv = np.repeat(v[m] / 4.0, 4); keep = ts < HOLDOUT_APERTURA_UTC_NS
         if keep.any():
