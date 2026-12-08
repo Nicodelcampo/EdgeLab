@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (74)
+## PISTA_VIVA (73)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Arquitectura de una etapa con meseta y pares decorrelacionados (G3) frente al motor de 2 etapas** (`F-CALIBRACION-GENERADOR-G3`, 2026-12-08, sesion)
-  - Efecto: G3 +61,9 R, Sharpe 0,84, Ret/MDD 2,33, p_regimen 0,05 con nulo B=60 en VIVO 2021-2026; G2 calibrado a A5 pierde -50 R. Cuatro variantes comparadas sobre los mismos días: la elegida lleva multiplicidad 4 y nulo chico
-  - Dónde: docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md
-  - Siguiente: Congelar G3 y medirlo en forward; nulo con B >= 500 antes de dar tamaño
-  - Evidencia: `docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md`
 - **U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido 2026-10-01 a 2026-12-03** (`F-U1-CRUZADO-HOLDOUT-20261206`, 2026-12-07, sesion)
   - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48)
   - Dónde: docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md
@@ -380,10 +375,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (61)
+## PALANCA_DE_DISENO (62)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
+  - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
+  - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
+  - Siguiente: Modo pool_asof en motor_regimen_2etapas, ledger de uso de REP por serie y curva de ventaja sobre el azar por meses desde la elección
+  - Evidencia: `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`, `docs/research/auditoria_generador_pool_curado_20261208/RESULTADOS_AUDITORIA.json`
 - **Simulador unificado causal de EdgeLab para prop: 21 fuentes reales, bandas de confianza C1–C4, walk-forward 2015–2026-09 sin reoptimizar y política de riesgo diario B*** (`F-SIMULADOR-UNIFICADO-PROP`, 2026-12-07, sesion)
   - Efecto: Diagnóstico sin pruebas nuevas. Retención OOS por banda: C1 0,75, C2 0,41, C3 0,74, C4 -0,39. Walk-forward: sólo C1 Sharpe 1,15 (t 3,43); C1+C2 1,25 (t 3,71); con C3 1,24; control C4 0,22 con MDD -40 %. Agregar C2 y C3 suma poco Sharpe sobre C1. La banda calibrada sí separa lo que retiene de lo que no
   - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
@@ -750,7 +750,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (53)
+## EN_SEGUIMIENTO (54)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -764,6 +764,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/motor_regimen_unificado_20261208/INFORME_MOTOR_UNIFICADO.md
   - Siguiente: Comparar contra la arquitectura de una etapa G3 en la misma ventana VIVO
   - Evidencia: `docs/research/motor_regimen_unificado_20261208/INFORME_MOTOR_UNIFICADO.md`
+- **Arquitectura de una etapa con meseta y pares decorrelacionados (G3) frente al motor de 2 etapas** (`F-CALIBRACION-GENERADOR-G3`, 2026-12-08, sesion)
+  - Efecto: G3 +61,9 R, Sharpe 0,84, Ret/MDD 2,33, p_regimen 0,05 con nulo B=60 en VIVO 2021-2026; G2 calibrado a A5 pierde -50 R. Cuatro variantes comparadas sobre los mismos días: la elegida lleva multiplicidad 4 y nulo chico. Auditoría 08-dic: contra elegir al azar del mismo pool G3 no gana (p 0,30); iguala a tomar todas las activas (0,84 vs 0,80); en días DESC rinde peor (0,34); el 70 % del R viene de días REP. Mide la curaduría del pool, no al generador
+  - Dónde: docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md
+  - Siguiente: Recalibrar arquitecturas sólo sobre un pool as-of (grillas crudas por fold, como Pool B) con nulo de selección
+  - Evidencia: `docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
 - **Re-corrida macro en M5/M15 de TORI, ZGAP, CVGAP2, doble retroceso, CONF_CVR, espejo y segundo intento** (`F-RESCATE-MACRO-M5-M15`, 2026-12-08, sesion)
   - Efecto: 10/11 DESCARTADA_EN_A5; ZGAP NQ M15 queda PISTA_REGIMEN_DEBIL (n 651, +0,112 R, p 0,05, q 0,05 dentro de 11 familias)
   - Dónde: docs/research/rescate_macro_tf_a5_20261208/INFORME_MACRO_TF_A5.md
