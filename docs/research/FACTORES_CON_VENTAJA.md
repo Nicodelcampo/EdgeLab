@@ -740,10 +740,20 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (48)
+## EN_SEGUIMIENTO (50)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
+  - Efecto: Exploratorio, 0 lecturas fuera de DESC. Lo mejor es el gap ATR en NQ: DIR r1.0 k0.50 SL1.5 con Sharpe neto 0,91 (349 ops) y DIR r0.0 k0.25 SL1.5 con 0,88 (1.652 ops). Es el top-12 de una grilla, así que está inflado por selección
+  - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md
+  - Siguiente: Si se sigue, congelar 1–3 configuraciones de la meseta (no el máximo) con pre-registro y leerlas en REP; gap ATR ya figura en el motor de retiros prop como NO_CONFIRMA en otros instrumentos
+  - Evidencia: `docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md`
+- **Expectativas de T, R, Z, SOM y Franklin contra holdout y forward hasta el 2026-12-06, más exploración en DESC de Data Highs & Lows (08:30 macro y 14:00 FOMC) en NQ/ES** (`F-TRZSF-EXPECTATIVAS-Y-DATA-HL`, 2026-12-07, sesion)
+  - Efecto: T y Z siguen dentro de lo esperado (T +445 pts en 36 ops, percentil 60 %; Z +758 pts en 10, percentil 99 %). R cae al percentil 0,5 % (-528 pts en 8 ops: -1.970 en las 3 del forward), señal de alarma con muestra mínima. SOM sigue en su media (+4,6 R en 43). Data Highs & Lows en ES da Sharpe negativo en casi todas las variantes
+  - Dónde: docs/research/exploracion_trzsf_datahl_20261207/ANALISIS_COMPLETO.md
+  - Siguiente: R: vigilar con su e-proceso, no retirar por 3 operaciones (sin potencia); Data Highs & Lows en ES no se sigue
+  - Evidencia: `docs/research/exploracion_trzsf_datahl_20261207/ANALISIS_COMPLETO.md`
 - **Híbrido cripto 50/50: v3 diario + v2 a 4H limpio, con bruto 1,00x y neutralidad estricta** (`F-CRIPTO-HIBRIDO-V31D-V24H`, 2026-12-06, sesion)
   - Efecto: CONFIRMA del autor: DR Sharpe 1,71 (t 3,53) contra 1,64 del combo v2 en taker; 1,74 en lighter, 1,20 con 40 pb y 1,52 sin funding. La diferencia con v2 es chica (+0,07) y la pata v3 1D se eligió después de ver AlgoCloud en DR. Fill maker medido 92 %
   - Dónde: docs/research/cripto_hibrido_v31d_v24h_20261206/RESULTADO.md
