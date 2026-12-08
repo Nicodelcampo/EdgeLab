@@ -8,7 +8,7 @@
 // formato yyyy-MM-ddTHH:mm:ssZ. Mas <root>\<CONTRATO>\manifest.jsonl: una linea por mes (velas, primera/ultima UTC,
 // zona de NT8, conexion, sha256).
 //
-// Reglas: solo fechas ANTERIORES al holdout (2026-10-01, fail-closed). Escritura atomica (.partial -> rename). Un mes sin
+// Reglas: solo fechas ANTERIORES al holdout (2026-10-01, fail-closed), salvo MODO HOLDOUT SELLADO (2026-12-08, igual que Tick History: casilla, carpeta HOLDOUT_SELLADO, SELLADO.txt, sin dias de desarrollo). Escritura atomica (.partial -> rename). Un mes sin
 // datos se registra como NO_DATA, nunca como archivo vacio. Mes ya descargado = SKIP. "Probar" pide un mes de cada tres
 // y no escribe. Trading hours 24x7 y DoNotMerge: el contrato exacto, sin pegar contratos ni recortar sesiones.
 #region Using declarations
@@ -47,7 +47,7 @@ namespace NinjaTrader.Gui.NinjaScript
   static readonly Regex ContractRx=new Regex(@"^[A-Za-z0-9]{1,8}\s+[0-9]{2}-[0-9]{2}$",RegexOptions.Compiled);
   const int TimeoutSeconds=600;
   string feed="";
-  TextBox contracts,from,to,root,log;Button probe,download,stop;volatile bool running,cancel;
+  TextBox contracts,from,to,root,log;CheckBox sealedBox;Button probe,download,stop;volatile bool running,cancel;
   public WorkspaceOptions WorkspaceOptions{get;set;}
   public void Restore(System.Xml.Linq.XDocument d,System.Xml.Linq.XElement e){}
   public void Save(System.Xml.Linq.XDocument d,System.Xml.Linq.XElement e){}
@@ -67,6 +67,7 @@ namespace NinjaTrader.Gui.NinjaScript
    from=Field(f,m,"Desde, inclusive (yyyy-MM-dd):","2015-01-01");
    to=Field(f,m,"Hasta, inclusive (yyyy-MM-dd):","2026-09-30");
    root=Field(f,m,"Carpeta de salida (no usar el disco C):",@"E:\DatosNT8\m1_history");
+   sealedBox=new CheckBox{Content="Modo HOLDOUT SELLADO (fechas >= 2026-10-01; la carpeta debe contener HOLDOUT_SELLADO)",Foreground=FindResource("FontLabelBrush") as Brush,Margin=new Thickness(m,m,m,0)};f.Children.Add(sealedBox);
    Grid.SetRow(f,0);g.Children.Add(f);
    StackPanel b=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(m)};
    probe=new Button{Content="_Probar (1 mes de cada 3, sin escribir)",Padding=new Thickness(m,2,m,2),Margin=new Thickness(0,0,m,0)};
@@ -97,10 +98,18 @@ namespace NinjaTrader.Gui.NinjaScript
    DateTime a,z;
    if(!DateTime.TryParseExact(from.Text.Trim(),"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out a)||!DateTime.TryParseExact(to.Text.Trim(),"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out z)||a>z)
    {Log("ERROR: fechas invalidas");return;}
-   if(z>=HoldoutStart){Log("ERROR: 'Hasta' toca el holdout (desde 2026-10-01).");return;}
    string dir=root.Text.Trim();
+   bool sellado=sealedBox.IsChecked==true;
+   if(sellado)
+   {
+    if(a<HoldoutStart){Log("ERROR: en modo sellado 'Desde' tiene que ser 2026-10-01 o posterior (no se mezclan dias de desarrollo).");return;}
+    if(probeOnly){Log("ERROR: en modo sellado no se usa 'Probar'.");return;}
+    if(dir.IndexOf("HOLDOUT_SELLADO",StringComparison.OrdinalIgnoreCase)<0){Log("ERROR: en modo sellado la carpeta debe contener HOLDOUT_SELLADO.");return;}
+   }
+   else if(z>=HoldoutStart){Log("ERROR: 'Hasta' toca el holdout (desde 2026-10-01). Para el holdout usar el modo sellado.");return;}
    if(!probeOnly&&(dir.Length==0||!Path.IsPathRooted(dir))){Log("ERROR: la carpeta de salida tiene que ser una ruta absoluta");return;}
    if(!probeOnly&&dir.StartsWith("C:",StringComparison.OrdinalIgnoreCase)){Log("ERROR: no escribir en el disco C");return;}
+   if(sellado){try{Directory.CreateDirectory(dir);File.AppendAllText(Path.Combine(dir,"SELLADO.txt"),DateTime.UtcNow.ToString("o",CultureInfo.InvariantCulture)+" "+Build+"_HOLDOUT_SELLADO "+string.Join(";",list)+" "+a.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)+".."+z.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)+" - datos de HOLDOUT: no mirar; solo la apertura registrada"+Environment.NewLine);}catch(Exception ex){Log("ERROR: no se pudo escribir SELLADO.txt: "+ex.Message);return;}Log("MODO HOLDOUT SELLADO: "+dir);}
    cancel=false;Running(true);
    Thread t=new Thread(()=>Run(list,a.Date,z.Date,dir,probeOnly));t.IsBackground=true;t.Start();
   }
