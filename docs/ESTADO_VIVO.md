@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v6 (2026-12-01)
-- Contador global: `874` campanas / `538,665,801` pruebas registradas
+- Contador global: `875` campanas / `538,665,804` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,7 +21,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 73 | Palancas (`PALANCA_DE_DISENO`): 62
+- Pistas vivas (`PISTA_VIVA`): 73 | Palancas (`PALANCA_DE_DISENO`): 63
   - `F-U1-CRUZADO-HOLDOUT-20261206` (2026-12-07): U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido…
   - `F-FABRICA-PRIMAS-PROP-V2` (2026-12-06): Fábrica de primas para prop, tanda 2: FX G10 reversión, sectores BAB, rotación de crédito F…
   - `F-FABRICA-PRIMAS-PROP-V1` (2026-12-06): Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio causal en…

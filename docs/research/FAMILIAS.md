@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-385 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+386 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -173,6 +173,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `GAP_RTH` | 2026-10-25 | C_TICKS_MULTI | 480 | — | — | — | — |
 | `GC_CELL_0415_SPOT_DIRECTION_NULL` |  | — | 4 | — | — | — | — |
 | `GC_ESCALONADAS_150T` |  | — | 450 | — | — | — | — |
+| `GENERADOR_POOL_ASOF` |  | — | 3 | — | — | — | — |
 | `GEN_INDICES1` |  | — | 84 | — | — | — | — |
 | `GEN_SESION2` |  | — | 11 | — | — | — | — |
 | `GEX1_GAMMA_REGIME_INFO` |  | — | 12 | — | — | — | — |
