@@ -55,9 +55,9 @@ Entonces, lo que tiene expectativa razonable de repetir es **el mismo mecanismo 
   sobre los mismos datos.
 - **Pares «FRANKLIN_SUB»:** son módulos de FundedSync con REP dentro de la muestra del vendedor (`F-MESETAS-PARES-FRANKLIN-SUB`).
 
-## Resultado del traslado (agregado el mismo día)
+## Resultado del traslado (agregado el mismo día, corregido en la revisión de sesgo)
 
-ES −0,109 y YM −0,133 R/op (30 y 19 operaciones, SIN_DECIDIR). El diagnóstico muestra que la escala de precio por sí sola borra el
-resultado de U1-CRUZADO en NQ (−0,018 contra +0,089 en el mismo terminal). La decisión 7 se mantiene, pero con menos convicción: U1-CRUZADO
-depende de un valor exacto de la banda. Recomendación: papel hasta que el e-proceso de NQ decida, sin pasar a 1 MNQ. Detalle:
-`docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`.
+ES −0,109 y YM −0,133 R/op (30 y 19 operaciones, SIN_DECIDIR). La variante escalada sobre NQ dio −0,018 (32 operaciones), a ≈ 1,2
+errores estándar del +0,089 original: compatible con fragilidad o con ruido. **La decisión 7 se mantiene como estaba** (1 MNQ fijo hasta
+que el e-proceso decida; activa Nico). Una primera versión de esta sección recomendaba bajarla a papel; con este N no corresponde.
+Detalle: `docs/research/u1_cruzado_traslado_20261208/RESULTADO.md` y `docs/research/REVISION_SESGO_20261208.md`.

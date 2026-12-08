@@ -7,7 +7,12 @@ Fecha: 2026-12-08 · Herramienta: `tools/evaluar_u1_cruzado_traslado.py` · Dato
 
 ## Veredicto
 
-**El traslado no muestra ventaja, y el diagnóstico indica que la regla escalada ya no es U1-CRUZADO.**
+**El traslado no muestra ventaja, con N chico; el diagnóstico deja dudas sobre la regla escalada, pero no prueba que U1-CRUZADO sea frágil.**
+
+> Corrección del 2026-12-08 (revisión de sesgo, `docs/research/REVISION_SESGO_20261208.md`): la primera versión afirmaba que la escala
+> «borra» el resultado de U1-CRUZADO y que es «frágil». Con 32 operaciones (error estándar ≈ 0,09 R), −0,018 está a ≈ 1,2 errores del
+> +0,089 original: es compatible con fragilidad y también con ruido. ES y YM (30 y 19 operaciones) tampoco excluyen el efecto de NQ:
+> el IC 90 % de ES llega a +0,10.
 
 | Par | Operaciones (sesiones) | R/op | IC 90 % | p bootstrap | p sign-flip | e a favor / futilidad | q BH |
 |---|---:|---:|---|---:|---:|---|---:|
@@ -18,15 +23,15 @@ Fecha: 2026-12-08 · Herramienta: `tools/evaluar_u1_cruzado_traslado.py` · Dato
 
 - Formalmente **SIN_DECIDIR**: ningún e-proceso cruzó (confirmación e ≥ 20, futilidad e ≥ 10) y la futilidad por N (198 operaciones
   por par) no se alcanzó. Los dos pares juntos: 49 operaciones, −0,118 R/op, 1,9 errores estándar por debajo del +0,089 de NQ.
-- **Lo que más pesa es el diagnóstico.** Sobre las mismas sesiones de NQ, la regla con W y G escalados (factor 1,22 en octubre) y zonas
+- **El diagnóstico pesa, con N chico.** Sobre las mismas sesiones de NQ, la regla con W y G escalados (factor 1,22 en octubre) y zonas
   armadas por mes da 32 operaciones y −0,018 R/op, contra 79 y +0,089 de la regla original. La escala cambia qué señales salen
-  (octubre 11 contra 18, noviembre 19 contra 46, diciembre 2 contra 15) y con eso desaparece el resultado.
+  (octubre 11 contra 18, noviembre 19 contra 46, diciembre 2 contra 15) y el resultado queda en ≈ 0, dentro del ruido del original.
 - Consecuencias:
   1. El traslado, tal como se pre-registró, **no prueba el mecanismo de U1-CRUZADO en otros pares**: prueba una variante que ni en NQ
      reproduce el original. El resultado negativo de ES/YM no se puede atribuir al par.
-  2. **U1-CRUZADO es frágil a su parámetro de escala.** Mover la banda ≈ 20 % y partir las zonas por mes borra su resultado terminal.
-     Un edge con mecanismo real se degrada suave ante un cambio así; uno que vive en un valor exacto de W es más compatible con suerte
-     (fue 1 de ≈ 30 selecciones del método que salió positiva, y en R valía −0,06 / +0,015 en desarrollo y réplica).
+  2. **Señal de posible fragilidad, no demostrada.** La variante escalada da menos señales (32 contra 79) y ≈ 0 R, pero la diferencia
+     con el original está dentro del ruido (≈ 1,2 errores estándar). Con el resto de la evidencia de U1-CRUZADO (en R −0,06 / +0,015 en
+     desarrollo y réplica, +0,089 con p 0,028 en el terminal) la probabilidad de edge real queda donde estaba: incierta.
   3. No se separan los dos cambios (escala y partición por mes): hacerlo exigiría otra lectura del mismo terminal con una variante
      elegida después de ver esta, que es justo lo que el pre-registro prohíbe.
 
@@ -38,8 +43,8 @@ negativo se concentra en noviembre en los dos pares; con 2 meses no hay estabili
 
 ## Qué cambia
 
-- **Tamaño de U1-CRUZADO (decisión 7 del 08-12):** se mantiene en papel o en 1 MNQ como máximo, y este resultado **baja** la
-  probabilidad de que su terminal sea un edge: su resultado depende de un valor exacto de la banda. Activarlo sigue siendo de Nico.
+- **Tamaño de U1-CRUZADO (decisión 7 del 08-12):** queda como se decidió (1 MNQ fijo hasta que el e-proceso decida, activación de
+  Nico). Este resultado no tiene N para moverla en ningún sentido.
 - **Los dos pares siguen en seguimiento secuencial** con los datos que entren (el e-proceso es válido mirando en cualquier momento),
   sin ajustar nada. Con ≈ 12 operaciones por mes por par, la futilidad por N llega en ≈ 16 meses.
 - **No se re-corre otra escala ni otra partición sobre este terminal.** Si se quiere separar escala de partición, se hace en forward

@@ -16,7 +16,7 @@ Fecha: 2026-12-08 · Herramienta: `tools/reproducir_gap_atr_marketplace.py` · D
    registro global (K32).
 3. **No hay contradicción con el motor de retiros prop.** `PROP_GAP_CONT_RTH__NQ` (entrada a mercado, brecha > 0,35 ATR)
    da negativo; la versión filtrada por brecha de esta reproducción (r 0,5, 340 operaciones) da ≈ 0 (t 0,43). Lo único
-   con algo de señal es operar TODOS los días a favor de la brecha con entrada STOP, y es la misma «continuación de la
+   con algo de señal es operar TODOS los días a favor de la brecha con entrada STOP, emparentado (corr 0,27, no idéntico) con la «continuación de la
    apertura desde 2020» que ya describe T en NQ.
 4. **Sharpe y R con signos opuestos** en 15 de las 110 filas publicadas. Es la firma de medir en puntos sobre un precio
    que se multiplicó por 15 (NQ ≈ 1.700 → 25.000): los años recientes pesan 10× más.
@@ -93,8 +93,10 @@ que dimensiona por riesgo, es una regla perdedora. Regla del proyecto (`MEDIR_EN
 
 ## Qué queda y qué se hace
 
-- **Gap ATR NQ:** no es un hallazgo nuevo; es T («continuación de la apertura desde 2020») con otra entrada. Su valor
-  incremental se juzga por la correlación con T en la canasta, no solo. No abrir ningún holdout por el informe del 07-12.
+- **Gap ATR NQ:** emparentado con T pero **no es T** (medido después, revisión de sesgo del 2026-12-08: correlación diaria 0,27 con T
+  en 2020–2026 DESC; 0,38 en los 503 días en que operan los dos, misma dirección 67 %). Tiene un componente propio. Su valor se juzga
+  como pata adicional de la canasta T+R (aporte marginal con la correlación medida), con pre-registro y sin abrir holdout por el
+  informe del 07-12. La primera versión de esta auditoría lo daba por igual a T sin haberlo medido.
 - **NR7:** el único bloque AlgoCloud con señal repetida. Si se sigue, pre-registrar una sola especificación (NR7 STOP
   simétrico, NQ/GC/CL) y leerla en REP de A5.
 - **Para toda corrida de Antigravity sobre SQX:** script versionado que regenere el JSON, ranking en R y registro global
