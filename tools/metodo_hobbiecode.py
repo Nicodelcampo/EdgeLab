@@ -99,6 +99,52 @@ def operaciones_instrumento(sym: str) -> dict:
                 outliers=int((np.abs(bruto) > 20).sum()))
 
 
+OUT_D1 = ROOT / "docs/research/metodo_hobbiecode_d1_20261208"
+N_MIN_D1 = 60            # D1: 7 barras sin solape en meses DESC dan ≈ 20 operaciones por año; 200 no se alcanza antes de 2018
+
+
+def _df_d1(sym: str, pre: str) -> pd.DataFrame:
+    """D1 de sesión con roll ajustado por razón (`datos_fut.barras_futuro`, K68), sello = fecha de sesión, con fricción en puntos
+    ajustados (fric_rt_pct sobre el precio real × precio ajustado)."""
+    from edgelab.metasimu.datos_fut import barras_futuro
+    B = barras_futuro(sym, "D1", pre)
+    return pd.DataFrame(dict(timestamp=pd.to_datetime(B["fecha"].astype(str), format="%Y%m%d"), open=B["o"].to_numpy(),
+                             high=B["h"].to_numpy(), low=B["l"].to_numpy(), close=B["c"].to_numpy(), volume=B["v"].to_numpy(),
+                             fric_pts=(B["fric_rt_pct"] * B["c"]).to_numpy()))
+
+
+def operaciones_instrumento_d1(sym: str) -> dict:
+    """Como `operaciones_instrumento`, en D1 con roll ajustado: entra en la apertura siguiente, sale al cierre de la 7.ª barra (≈ 1,5
+    semanas), sin cruzar huecos entre bloques A5. R = neto / ATR(20) D1; fricción canónica en puntos ajustados de la barra de señal."""
+    from tools.kaggle_mini_builder import bloques_salida
+    from tools.kaggle_mini_builder.compositor import construir_matriz_ctx_gat
+    from tools.kaggle_mini_builder.loader_datos import HERMANO_M1NT8, construir_datos_desde_df
+    bloques_salida.CORTAR_HUECOS = True
+    pre = str((OUT_D1 / "PREREGISTRO.md").relative_to(ROOT))
+    df = _df_d1(sym, pre)
+    cross = {}
+    for alias, c in (("ZB", "ZB"), ("HERMANO", HERMANO_M1NT8.get(sym, ""))):
+        if c and c != sym:
+            cross[alias] = _df_d1(c, pre).drop(columns="fric_pts")
+    datos = construir_datos_desde_df(df.drop(columns="fric_pts"), cross_dfs=cross, freq=None, bloque_a5="DESC")
+    fr_pts = df.set_index("timestamp")["fric_pts"].reindex(datos.timestamps).to_numpy(np.float64)
+    tags, S = construir_matriz_ctx_gat(datos, CAT)
+    ret = np.asarray(bloques_salida.sal_horizonte_fijo(datos, {"barras": BARRAS})["retornos_brutos"], np.float64)
+    atr = np.asarray(datos.atr(20), np.float64)
+    T = datos.n
+    ses_i = datos.timestamps.asi8
+    ent = np.minimum(np.arange(T) + 1, T - 1)
+    valido = np.isfinite(ret) & np.isfinite(atr) & (atr > 0) & np.isfinite(fr_pts) & (np.arange(T) + BARRAS < T)
+    j, t, lado = _operaciones_sin_solape(np.ascontiguousarray(S, np.int8), valido, BARRAS)
+    bruto = lado * ret[t] / atr[t]
+    fr = fr_pts[t] / atr[t]
+    anio = datos.timestamps.year.to_numpy()
+    validas = np.flatnonzero(valido)
+    return dict(dia_valida=ses_i[ent[validas]], sym=sym, tags=list(tags), j=j, t=t, lado=lado, bruto=bruto, fric=fr, dia=ses_i[ent[t]],
+                anio_t=anio[t], ret=ret, atr=atr, validas=validas, anio=anio, friccion_pts=fr_pts, T=T,
+                outliers=int((np.abs(bruto) > 20).sum()))
+
+
 # ---------------------------------------------------------------- filtros causales -----------------------------------------------
 @njit(cache=True)
 def _prefijos(rid, dia_d, r):
@@ -215,7 +261,8 @@ def beta_referencia(B: list[dict], cal: pd.DatetimeIndex) -> dict:
     filas = []
     for b in B:
         v = b["validas"]
-        rr = b["ret"][v] / b["atr"][v] - b["friccion_pts"] / b["atr"][v]
+        fp = b["friccion_pts"][v] if np.ndim(b["friccion_pts"]) else b["friccion_pts"]
+        rr = b["ret"][v] / b["atr"][v] - fp / b["atr"][v]
         d = pd.Series(rr, index=pd.DatetimeIndex(b["dia_valida"])).groupby(level=0).mean()
         filas.append(d.reindex(cal))
     s = pd.concat(filas, axis=1).mean(axis=1).fillna(0.0)
@@ -228,13 +275,18 @@ def main(argv=None) -> int:
     ap.add_argument("accion", choices=["correr"])
     ap.add_argument("--semillas", type=int, default=20)
     ap.add_argument("--inst", default=",".join(INSTS))
+    ap.add_argument("--tf", choices=["H1", "D1"], default="H1")
     a = ap.parse_args(argv)
+    global OUT
+    if a.tf == "D1":
+        OUT = OUT_D1
+        FILTROS["n_min"] = N_MIN_D1
     t0 = time.time()
     B = []
     for sym in a.inst.split(","):
-        b = operaciones_instrumento(sym)
+        b = operaciones_instrumento_d1(sym) if a.tf == "D1" else operaciones_instrumento(sym)
         B.append(b)
-        print(sym, len(b["tags"]), "reglas,", len(b["j"]), "operaciones, fricción", round(b["friccion_pts"], 4), "pts,",
+        print(sym, len(b["tags"]), "reglas,", len(b["j"]), "operaciones, fricción", round(float(np.nanmedian(b["friccion_pts"])), 4), "pts,",
               "|R bruto| > 20:", b["outliers"], f"({time.time() - t0:.0f}s)", flush=True)
     # índices globales de columnas y calendario
     cols, arq, inst, off = [], [], [], 0
@@ -289,7 +341,8 @@ def main(argv=None) -> int:
                 pool = banco[(n, int(y))]
                 tp = pool[rng.integers(0, len(pool), len(sel))]
                 lad = lado_n[(sel - idx[0])]
-                r_tim[sel] = lad * b["ret"][tp] / b["atr"][tp] - b["friccion_pts"] / b["atr"][tp]
+                fp = b["friccion_pts"][tp] if np.ndim(b["friccion_pts"]) else b["friccion_pts"]
+                r_tim[sel] = lad * b["ret"][tp] / b["atr"][tp] - fp / b["atr"][tp]
         plac["TIMING"][s] = correr_proceso(rid, dia, r_tim, cal, cols, meta)["exceso"]
         print("semilla", s, "dir", plac["DIRECCION"][s]["sh"], "tim", plac["TIMING"][s]["sh"], f"({time.time() - t0:.0f}s)", flush=True)
 
