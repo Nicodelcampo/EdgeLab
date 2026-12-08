@@ -1,0 +1,76 @@
+{
+ "V3-T": {
+  "meses": 144,
+  "sh": 0.452,
+  "t": 1.57,
+  "p_1c": 0.0586
+ },
+ "V3-C": {
+  "meses": 144,
+  "sh": 0.223,
+  "t": 0.77,
+  "p_1c": 0.2203
+ },
+ "V3-C_timing": {
+  "meses": 144,
+  "sh": 0.265,
+  "t": 0.92,
+  "p_1c": 0.179
+ },
+ "NULO_SIM": {
+  "meses": 144,
+  "sh": -0.138,
+  "t": -0.48,
+  "p_1c": 0.6841
+ },
+ "NULO_DIR": {
+  "meses": 144,
+  "sh": -0.108,
+  "t": -0.38,
+  "p_1c": 0.6464
+ },
+ "pregunta_1": {
+  "meses": 144,
+  "sharpe": 0.223,
+  "t": 0.77,
+  "p": 0.22026,
+  "ic90": [
+   -0.224,
+   0.694
+  ],
+  "mde": 0.613,
+  "debajo_de_lo_util": false,
+  "no_usados_para_elegir": false,
+  "estado": "TRIAJE",
+  "pasa_bh": false
+ },
+ "pregunta_2": {
+  "p_direccion_pareado": 0.188,
+  "p_momento_pareado": 0.1467,
+  "fuente": "EXPOSICION",
+  "seleccion_al_azar": {
+   "media": -0.233,
+   "p95": 0.208,
+   "p": 0.0448
+  }
+ },
+ "decision": "TRIAJE",
+ "regla_operativa": {
+  "adopta": "V3-C",
+  "motivo": "corrección de integridad (K68 y H1 sin costo/ajuste): se adopta sea cual sea el resultado; el número decide sólo si el forward la sigue con o sin cambio de tamaño"
+ },
+ "activos_distintos_medio": 8.2,
+ "cartera_V3C_2025": [
+  "EMA20_100_LS@SHY",
+  "DONCH50_C_LS@SHY",
+  "TOM_L@IEI",
+  "TURN_TUE_L@XLK",
+  "TOM_L@TIP",
+  "TSMOM126_LS@UUP",
+  "TSMOM126_LS@FXE",
+  "D7_L@XLK",
+  "TURN_TUE_L@EWS",
+  "PB_SMA20_L@TLT"
+ ],
+ "excluidas": 467
+}

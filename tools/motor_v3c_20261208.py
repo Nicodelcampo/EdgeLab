@@ -104,7 +104,7 @@ def main():
     sh_azar = np.asarray([L2.sharpe_anual(pd.concat(a)) for a in azar])
     res = {k: H.stats(v) for k, v in S.items()}
     sh_c = L2.sharpe_anual(S["V3-C"])
-    gana = L2.pregunta_gana(S["V3-C"], no_usados_para_elegir=False)
+    gana = L2.leer_familia({"V3-C": S["V3-C"]}, no_usados_para_elegir=False)["V3-C"]
     p_dir, p_mom = p_pareado(S["V3-C"], S["NULO_SIM"]), p_pareado(S["V3-C"], S["NULO_DIR"])
     fuente = "ACIERTO" if p_mom <= L2.Q_FUENTE else ("LADO" if p_dir <= L2.Q_FUENTE else "EXPOSICION")
     q2 = dict(p_direccion_pareado=p_dir, p_momento_pareado=p_mom, fuente=fuente,

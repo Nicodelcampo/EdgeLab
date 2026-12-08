@@ -48,3 +48,14 @@ def test_bh_es_de_la_familia_y_mde_al_nivel_corregido():
     assert sum(e["estado"] == "GANA" for e in fam.values()) <= 2
     assert L.mde_sharpe(105, 0.10 / 3) > L.mde_sharpe(105, 0.10) > L.mde_sharpe(420, 0.10)
     assert abs(L.mde_sharpe(105, 0.10 / 3) - 0.90) < 0.05                 # el MDE declarado en el pre-registro del catálogo v5
+
+
+def test_decidir_exige_estado_y_no_opera_lo_ya_usado():
+    import numpy as np
+    import pytest
+    from edgelab.research import lectura_dos_preguntas as L
+    r = np.random.default_rng(1).normal(0.02, 0.03, 120)
+    with pytest.raises(ValueError):
+        L.decidir(L.pregunta_gana(r, no_usados_para_elegir=False), {"fuente": "ACIERTO"}, prior_economico=True)
+    g = dict(L.pregunta_gana(r, no_usados_para_elegir=False), estado="GANA")     # estado forzado a mano
+    assert L.decidir(g, {"fuente": "ACIERTO"}, prior_economico=True) == "TRIAJE"

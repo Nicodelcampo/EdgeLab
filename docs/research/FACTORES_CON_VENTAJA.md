@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (73)
+## PISTA_VIVA (74)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
+  - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
+  - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
+  - Siguiente: Forward del motor como V3-C a medio tamaño 12 meses; no reabrir el HOLDOUT A5; no medir el motor sobre datos_v2 con CME sin ajustar o H1 sin costo canónico
+  - Evidencia: `docs/research/motor_v3c_20261208/RESULTADO.md`
 - **U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido 2026-10-01 a 2026-12-03** (`F-U1-CRUZADO-HOLDOUT-20261206`, 2026-12-07, sesion)
   - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48) | 2026-12-08: con W y G escalados ≈ 1,22× y zonas por mes, el mismo terminal da 32 ops −0,018 R/op (u1_cruzado_traslado_20261208): diferencia dentro del ruido (≈ 1,2 errores estándar): posible fragilidad, no demostrada (revisión de sesgo)
   - Dónde: docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md

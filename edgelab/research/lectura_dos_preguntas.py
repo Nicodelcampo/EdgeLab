@@ -98,7 +98,9 @@ def pregunta_fuente(real: float, placebos_direccion=None, placebos_momento=None,
 def decidir(gana: dict, fuente: dict, *, prior_economico: bool) -> str:
     """Decisión operativa de la lectura en dos preguntas (ver docstring del módulo)."""
     e = gana.get("estado")
-    if e in ("TRIAJE", "SIN_DATOS"): return "TRIAJE"
+    if e is None:                                   # 2026-12-08: una salida cruda de pregunta_gana no tiene estado y caía en OPERAR
+        raise ValueError("decidir necesita el estado de la pregunta 1: pasá la salida de leer_familia, no la de pregunta_gana")
+    if e in ("TRIAJE", "SIN_DATOS") or gana.get("no_usados_para_elegir") is False: return "TRIAJE"
     if e == "NO_GANA": return "DESCARTAR"
     if e == "NO_CONCLUYENTE":
         if not prior_economico: return "DESCARTAR"
