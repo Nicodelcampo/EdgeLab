@@ -68,22 +68,6 @@ def _registrar_apertura_si_falta() -> None:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def _sign_flip(ses: np.ndarray, r: np.ndarray, B: int = 500, seed: int = 20261208) -> float:
-    if len(r) < 5:
-        return 1.0
-    obs = float(np.mean(r))
-    us, inv = np.unique(ses, return_inverse=True)
-    if len(us) < 3:
-        return 1.0
-    rng = np.random.default_rng(seed)
-    ge = 0
-    for _ in range(B):
-        flips = rng.choice([-1.0, 1.0], size=len(us))[inv]
-        if float(np.mean(r * flips)) >= obs:
-            ge += 1
-    return float(ge / B)
-
-
 def _metricas_particion(ses, pnl_neto, r_bruto, r_neto, r_adv, risk, fric_base, mask) -> dict[str, Any]:
     n = int(np.sum(mask))
     if n == 0:
@@ -102,7 +86,7 @@ def _metricas_particion(ses, pnl_neto, r_bruto, r_neto, r_adv, risk, fric_base, 
         "adv_R": float(m_a),
         "se_R": float(se_n),
         "p_ses": float(p_n),
-        "p_null": _sign_flip(s, rn, B=500),
+        "p_null": RT1A._sign_flip_rep(s, rn, B=500, seed=20261208),
         "frac_anios_pos": float(A5.frac_anios_positivos(s, rn)),
         "diag": diag,
     }

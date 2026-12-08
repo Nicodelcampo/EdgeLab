@@ -375,10 +375,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (61)
+## PALANCA_DE_DISENO (62)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
+  - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
+  - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
+  - Siguiente: Modo pool_asof en motor_regimen_2etapas, ledger de uso de REP por serie y curva de ventaja sobre el azar por meses desde la elección
+  - Evidencia: `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`, `docs/research/auditoria_generador_pool_curado_20261208/RESULTADOS_AUDITORIA.json`
 - **Simulador unificado causal de EdgeLab para prop: 21 fuentes reales, bandas de confianza C1–C4, walk-forward 2015–2026-09 sin reoptimizar y política de riesgo diario B*** (`F-SIMULADOR-UNIFICADO-PROP`, 2026-12-07, sesion)
   - Efecto: Diagnóstico sin pruebas nuevas. Retención OOS por banda: C1 0,75, C2 0,41, C3 0,74, C4 -0,39. Walk-forward: sólo C1 Sharpe 1,15 (t 3,43); C1+C2 1,25 (t 3,71); con C3 1,24; control C4 0,22 con MDD -40 %. Agregar C2 y C3 suma poco Sharpe sobre C1. La banda calibrada sí separa lo que retiene de lo que no
   - Dónde: docs/research/simulador_unificado_prop_20261207/RESULTADO.md
@@ -745,10 +750,30 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (50)
+## EN_SEGUIMIENTO (54)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Pares decorrelacionados de submecanismos Franklin en NQ (FS_O+FS_S, FS_N+FS_O) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
+  - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward
+  - Dónde: docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md
+  - Siguiente: Abrir HOLDOUT A5 de la canasta Franklin_sub congelada, una vez, con plan de potencia
+  - Evidencia: `docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md`
+- **Motor de régimen unificado: 2 etapas con max_corr 0,45 sobre los pares de meseta** (`F-MOTOR-REGIMEN-UNIFICADO`, 2026-12-08, sesion)
+  - Efecto: 1.092 ops, +13,98 R, Sharpe 0,42, MDD -8,7 R: débil; 6 de 17 pares confirman OOS
+  - Dónde: docs/research/motor_regimen_unificado_20261208/INFORME_MOTOR_UNIFICADO.md
+  - Siguiente: Comparar contra la arquitectura de una etapa G3 en la misma ventana VIVO
+  - Evidencia: `docs/research/motor_regimen_unificado_20261208/INFORME_MOTOR_UNIFICADO.md`
+- **Arquitectura de una etapa con meseta y pares decorrelacionados (G3) frente al motor de 2 etapas** (`F-CALIBRACION-GENERADOR-G3`, 2026-12-08, sesion)
+  - Efecto: G3 +61,9 R, Sharpe 0,84, Ret/MDD 2,33, p_regimen 0,05 con nulo B=60 en VIVO 2021-2026; G2 calibrado a A5 pierde -50 R. Cuatro variantes comparadas sobre los mismos días: la elegida lleva multiplicidad 4 y nulo chico. Auditoría 08-dic: contra elegir al azar del mismo pool G3 no gana (p 0,30); iguala a tomar todas las activas (0,84 vs 0,80); en días DESC rinde peor (0,34); el 70 % del R viene de días REP. Mide la curaduría del pool, no al generador
+  - Dónde: docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md
+  - Siguiente: Recalibrar arquitecturas sólo sobre un pool as-of (grillas crudas por fold, como Pool B) con nulo de selección
+  - Evidencia: `docs/research/calibracion_generador_20261208/INFORME_CALIBRACION_GENERADOR.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **Re-corrida macro en M5/M15 de TORI, ZGAP, CVGAP2, doble retroceso, CONF_CVR, espejo y segundo intento** (`F-RESCATE-MACRO-M5-M15`, 2026-12-08, sesion)
+  - Efecto: 10/11 DESCARTADA_EN_A5; ZGAP NQ M15 queda PISTA_REGIMEN_DEBIL (n 651, +0,112 R, p 0,05, q 0,05 dentro de 11 familias)
+  - Dónde: docs/research/rescate_macro_tf_a5_20261208/INFORME_MACRO_TF_A5.md
+  - Siguiente: ZGAP NQ M15 a réplica no mirada o forward con potencia previa; el resto no repetir
+  - Evidencia: `docs/research/rescate_macro_tf_a5_20261208/INFORME_MACRO_TF_A5.md`
 - **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
   - Efecto: Exploratorio, 0 lecturas fuera de DESC. Lo mejor es el gap ATR en NQ: DIR r1.0 k0.50 SL1.5 con Sharpe neto 0,91 (349 ops) y DIR r0.0 k0.25 SL1.5 con 0,88 (1.652 ops). Es el top-12 de una grilla, así que está inflado por selección
   - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md
@@ -1000,10 +1025,25 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (94)
+## NO_REPETIR (97)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
+  - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
+  - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
+  - Siguiente: No reabrir Tier 1B con esta grilla M1
+  - Evidencia: `docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md`
+- **Rescate Tier 2/3: U1 NQ cruzado a ES/YM, doble retroceso NQ/ES, segundo intento ES-NQ, expansión de zonas, espejo regla** (`F-TIER2-3-RESCATE-A5`, 2026-12-08, sesion)
+  - Efecto: 7/7 DESCARTADA_EN_A5; pares decorrelacionados con Sharpe DESC 2-2,7 caen a -0,85/-0,97 en REP (maldición del ganador en pares)
+  - Dónde: docs/research/rescate_tier2_3_a5_20261208/INFORME_TIER2_3_A5.md
+  - Siguiente: No reabrir estas familias Tier 2/3 con la misma grilla; un par elegido por Sharpe DESC no es evidencia
+  - Evidencia: `docs/research/rescate_tier2_3_a5_20261208/INFORME_TIER2_3_A5.md`
+- **SEGUNDO_INTENTO_NQ celda N2_r1_ah0_d0_CONF_Z1 rechazada** (`F-SEGUNDO-INTENTO-NQ-HOLDOUT-A5`, 2026-12-08, sesion)
+  - Efecto: -0,107 R neto (n 40, p 0,93) tras +0,18 R en REP. La celda N0_r2 da +0,206 R pero había fallado REP (-0,134): rescatarla sería elegir mirando
+  - Dónde: docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md
+  - Siguiente: SEGUNDO_INTENTO_NQ cerrada; N0_r2 sólo con forward
+  - Evidencia: `docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
