@@ -1,0 +1,449 @@
+{
+ "universo": {
+  "reglas": 13860,
+  "operaciones": 672228,
+  "instrumentos": [
+   "NQ",
+   "ES",
+   "YM",
+   "RTY",
+   "EMD",
+   "GC",
+   "SI",
+   "HG",
+   "CL",
+   "NG",
+   "6E",
+   "6B",
+   "ZN",
+   "ZB"
+  ],
+  "R_neto_medio": -0.03187219597293254,
+  "R_bruto_medio": 0.0029189637358767425,
+  "fraccion_largos": 0.8035428455821537,
+  "friccion_R_media": 0.034791159708809284,
+  "outliers": 0
+ },
+ "beta_largo_todo": {
+  "meses": 116,
+  "sh": -0.121,
+  "t": -0.38,
+  "p_1c": 0.6472,
+  "ic95": [
+   -0.752,
+   0.509
+  ],
+  "mde_p80": 0.8,
+  "ret_anual": -3.98
+ },
+ "real": {
+  "exceso": {
+   "meses": 105,
+   "sh": 0.093,
+   "t": 0.27,
+   "p_1c": 0.3919,
+   "ic95": [
+    -0.57,
+    0.755
+   ],
+   "mde_p80": 0.841,
+   "ret_anual": 0.0042
+  },
+  "timing_neto": null,
+  "origenes_activos": 15,
+  "frac_origenes_pos": 0.467,
+  "activos_distintos_medio": 6.0,
+  "riesgo_activo_max_medio": 0.281,
+  "bayes_p_sh_pos": 0.5782,
+  "curva_antiguedad_anios": {
+   "0": {
+    "meses": 105,
+    "sh": 0.093
+   },
+   "1": {
+    "meses": 102,
+    "sh": 0.254
+   },
+   "2": {
+    "meses": 95,
+    "sh": 0.297
+   },
+   "3": {
+    "meses": 88,
+    "sh": -0.031
+   },
+   "4": {
+    "meses": 81,
+    "sh": 0.082
+   },
+   "5": {
+    "meses": 74,
+    "sh": 0.171
+   },
+   "6": {
+    "meses": 67,
+    "sh": -0.002
+   },
+   "7": {
+    "meses": 60,
+    "sh": -0.112
+   },
+   "8": {
+    "meses": 53,
+    "sh": -0.451
+   },
+   "9": {
+    "meses": 46,
+    "sh": -1.089
+   },
+   "10": {
+    "meses": 39,
+    "sh": -1.068
+   },
+   "11": {
+    "meses": 32,
+    "sh": -0.302
+   },
+   "12": {
+    "meses": 25,
+    "sh": -0.731
+   },
+   "13": {
+    "meses": 18,
+    "sh": -0.54
+   },
+   "14": {
+    "meses": 11,
+    "sh": -0.782
+   },
+   "15": {
+    "meses": 4,
+    "sh": -4.176
+   }
+  },
+  "por_origen": {
+   "2011": {
+    "k": 10,
+    "sh": 1.792,
+    "ret_anual": 0.062
+   },
+   "2012": {
+    "k": 10,
+    "sh": -0.408,
+    "ret_anual": -0.0119
+   },
+   "2013": {
+    "k": 9,
+    "sh": 1.107,
+    "ret_anual": 0.0738
+   },
+   "2014": {
+    "k": 10,
+    "sh": -0.019,
+    "ret_anual": -0.0009
+   },
+   "2015": {
+    "k": 10,
+    "sh": -0.165,
+    "ret_anual": -0.0042
+   },
+   "2016": {
+    "k": 7,
+    "sh": -2.422,
+    "ret_anual": -0.0771
+   },
+   "2017": {
+    "k": 5,
+    "sh": 1.08,
+    "ret_anual": 0.0631
+   },
+   "2018": {
+    "k": 6,
+    "sh": -0.175,
+    "ret_anual": -0.0136
+   },
+   "2019": {
+    "k": 9,
+    "sh": 2.114,
+    "ret_anual": 0.0721
+   },
+   "2020": {
+    "k": 10,
+    "sh": -1.059,
+    "ret_anual": -0.0708
+   },
+   "2021": {
+    "k": 10,
+    "sh": 0.303,
+    "ret_anual": 0.0109
+   },
+   "2022": {
+    "k": 9,
+    "sh": -1.813,
+    "ret_anual": -0.0732
+   },
+   "2023": {
+    "k": 10,
+    "sh": -0.433,
+    "ret_anual": -0.0154
+   },
+   "2024": {
+    "k": 10,
+    "sh": 1.072,
+    "ret_anual": 0.0463
+   },
+   "2025": {
+    "k": 10,
+    "sh": 0.078,
+    "ret_anual": 0.0026
+   }
+  },
+  "seleccion_ultima": [
+   "CTX_TENDENCIA_LARGA_SMA(ventana_sma=252)|GAT_BANDA_RUIDO_MOMENTUM_LONG(k_sigma=1.5)__NQ",
+   "CTX_TENDENCIA_LARGA_SMA(ventana_sma=126)|GAT_IBS_EXTREMO_LONG(ibs_max=0.25)__NQ",
+   "CTX_TENDENCIA_LARGA_SMA(ventana_sma=63)|GAT_REV_DIA_EXTREMO_LONG(dias_neg=2,z_ret_min=-1.0)__EMD",
+   "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=3)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=21-63-126)__6B",
+   "CTX_EXPANSION_PREVIA_EXTREMA(k_atr=1.5)|GAT_IBS_EXTREMO_LONG(ibs_max=0.15)__ES",
+   "CTX_REGIMEN_CALMA_HMM(percentil_calma_max=0.7,ventana_vol=63)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=10-21-42-63)__6E",
+   "CTX_RISK_ON_BONOS_ZB(signo_zb=1,ventana_zb=63)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=10-21-42-63)__6E",
+   "CTX_CALENDARIO_TOM_MACRO(dias_fin_mes=2)|GAT_TSMOM_MULTI_HORIZONTE_SHORT(horizontes=21-63-126)__6B",
+   "CTX_EXPANSION_PREVIA_EXTREMA(k_atr=1.5)|GAT_TSMOM_MULTI_HORIZONTE_LONG(horizontes=10-21-42-63)__EMD",
+   "CTX_TENDENCIA_LARGA_SMA(ventana_sma=126)|GAT_IBS_EXTREMO_LONG(ibs_max=0.15)__ES"
+  ],
+  "pesos_ultima": [
+   0.0014,
+   0.0012,
+   0.002,
+   0.0021,
+   0.0015,
+   0.0014,
+   0.0015,
+   0.0021,
+   0.0018,
+   0.0014
+  ],
+  "placebo": null,
+  "compuerta_lanzamiento": "NO_LANZAR",
+  "motivos_compuerta": [
+   "sharpe_oos (0.093 < 0.40)",
+   "t_oos (0.27 < 1.645)",
+   "origenes_pos (0.47 < 0.65)"
+  ],
+  "elegibles_por_origen": {
+   "2010": 0,
+   "2011": 46,
+   "2012": 77,
+   "2013": 43,
+   "2014": 68,
+   "2015": 111,
+   "2016": 44,
+   "2017": 40,
+   "2018": 61,
+   "2019": 56,
+   "2020": 100,
+   "2021": 118,
+   "2022": 134,
+   "2023": 110,
+   "2024": 118,
+   "2025": 142
+  },
+  "pasan_los_6_por_origen": {
+   "2010": 0,
+   "2011": 0,
+   "2012": 1,
+   "2013": 0,
+   "2014": 1,
+   "2015": 0,
+   "2016": 1,
+   "2017": 0,
+   "2018": 0,
+   "2019": 0,
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "umbral_por_origen": {
+   "2010": null,
+   "2011": 2,
+   "2012": 3,
+   "2013": 4,
+   "2014": 4,
+   "2015": 4,
+   "2016": 5,
+   "2017": 5,
+   "2018": 5,
+   "2019": 5,
+   "2020": 5,
+   "2021": 5,
+   "2022": 5,
+   "2023": 5,
+   "2024": 5,
+   "2025": 5
+  }
+ },
+ "selector_t_sin_filtros": {
+  "exceso": {
+   "meses": 112,
+   "sh": 0.325,
+   "t": 0.99,
+   "p_1c": 0.1606,
+   "ic95": [
+    -0.317,
+    0.966
+   ],
+   "mde_p80": 0.814,
+   "ret_anual": 0.0159
+  },
+  "frac_origenes_pos": 0.562,
+  "por_origen": {
+   "2010": {
+    "k": 10,
+    "sh": 1.907,
+    "ret_anual": 0.0517
+   },
+   "2011": {
+    "k": 10,
+    "sh": 0.296,
+    "ret_anual": 0.0242
+   },
+   "2012": {
+    "k": 10,
+    "sh": -1.08,
+    "ret_anual": -0.043
+   },
+   "2013": {
+    "k": 10,
+    "sh": 0.737,
+    "ret_anual": 0.057
+   },
+   "2014": {
+    "k": 10,
+    "sh": -0.542,
+    "ret_anual": -0.0243
+   },
+   "2015": {
+    "k": 10,
+    "sh": 2.604,
+    "ret_anual": 0.0495
+   },
+   "2016": {
+    "k": 10,
+    "sh": -0.195,
+    "ret_anual": -0.0074
+   },
+   "2017": {
+    "k": 10,
+    "sh": 1.257,
+    "ret_anual": 0.05
+   },
+   "2018": {
+    "k": 10,
+    "sh": 1.531,
+    "ret_anual": 0.0997
+   },
+   "2019": {
+    "k": 10,
+    "sh": 2.478,
+    "ret_anual": 0.1516
+   },
+   "2020": {
+    "k": 10,
+    "sh": -1.295,
+    "ret_anual": -0.0602
+   },
+   "2021": {
+    "k": 10,
+    "sh": 0.952,
+    "ret_anual": 0.0269
+   },
+   "2022": {
+    "k": 10,
+    "sh": -0.991,
+    "ret_anual": -0.0436
+   },
+   "2023": {
+    "k": 10,
+    "sh": -1.996,
+    "ret_anual": -0.081
+   },
+   "2024": {
+    "k": 10,
+    "sh": 1.81,
+    "ret_anual": 0.0789
+   },
+   "2025": {
+    "k": 10,
+    "sh": -2.267,
+    "ret_anual": -0.0753
+   }
+  }
+ },
+ "pruebas": {
+  "DIRECCION": {
+   "sh_real": 0.093,
+   "sh_placebo_medio": -0.12585,
+   "sh_placebo_sd": 0.33140296269679076,
+   "diferencia": 0.21885,
+   "p": 0.2857142857142857,
+   "percentil": 0.75,
+   "sh_por_semilla": [
+    -0.347,
+    -0.235,
+    0.012,
+    0.506,
+    0.249,
+    -0.27,
+    -0.289,
+    0.137,
+    -0.511,
+    -0.007,
+    -0.263,
+    -0.478,
+    -0.698,
+    0.011,
+    0.124,
+    -0.316,
+    -0.027,
+    -0.624,
+    0.091,
+    0.418
+   ],
+   "q_bh": 0.5714285714285714
+  },
+  "TIMING": {
+   "sh_real": 0.093,
+   "sh_placebo_medio": 0.6231,
+   "sh_placebo_sd": 0.36713842219608617,
+   "diferencia": -0.5301,
+   "p": 0.9523809523809523,
+   "percentil": 0.05,
+   "sh_por_semilla": [
+    1.25,
+    0.925,
+    0.41,
+    0.204,
+    0.941,
+    0.281,
+    0.508,
+    0.96,
+    0.383,
+    0.505,
+    1.178,
+    0.396,
+    0.277,
+    0.998,
+    0.828,
+    -0.139,
+    0.425,
+    0.653,
+    0.994,
+    0.485
+   ],
+   "q_bh": 0.9523809523809523
+  }
+ },
+ "segundos": 410
+}

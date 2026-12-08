@@ -1050,7 +1050,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (99)
+## NO_REPETIR (100)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1079,6 +1079,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 14 futuros M1NT8 H1 (índices, metales, energía, tasas, FX), DESC de A5 2008–2025
   - Siguiente: Si se sigue: misma idea con 7 barras D1/H8 sobre series con roll ajustado (fricción ≈ 0,03–0,06 R), pre-registro propio y nulo de timing
   - Evidencia: `docs/research/metodo_hobbiecode_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_20261208/PREREGISTRO.md`
+- **Método de hobbiecode (entrada con cierre a 7 barras, filtros de estabilidad, cartera regenerada por año) en 13.860 reglas del Mini-Builder sobre 14 futuros D1 con roll ajustado, DESC de A5** (`F-METODO-HOBBIECODE-D1-SIN-SENAL`, 2026-12-08, METODO-HOBBIECODE-D1-20261208 (pedido de Nico «Continuá», 2026-12-08))
+  - Efecto: NO_LANZAR: Sharpe OOS +0,09 (t 0,27), 7/15 años positivos; sin filtros +0,33. Fricción 0,035 R contra bruto +0,003 R. Contra placebo de dirección +0,22 (p 0,29); contra placebo de timing con el mismo lado −0,53 (p 0,95): el momento elegido es peor que uno al azar. Frecuencia: ≈ 3,5 ops/mes contra ≈ 77 en H1; ninguna rinde por mes. Alcance: este catálogo, 7 sesiones; no cubre búsqueda genética de SQX, salidas con Improve, CFD/FX ni H4/H8
+  - Dónde: 14 futuros D1 de sesión con roll ajustado, DESC de A5 2006–2025
+  - Siguiente: No repetir con este catálogo. La parte del método no probada es la búsqueda genética de SQX con salida Improve; sólo con un nulo de timing
+  - Evidencia: `docs/research/metodo_hobbiecode_d1_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_d1_20261208/PREREGISTRO.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
