@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-928 scripts.
+930 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -335,6 +335,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/estabilidad_cartera.py` | ESTABILIDAD-CARTERA (2026-11-26): caída del final de las carteras INTRADIA8/INTERDIA3, mitigaciones declaradas (inverso de |
 | `tools/estado.py` | estado.py — UN comando que dice dónde estás parado. Correlo al abrir sesión. |
 | `tools/estado_produccion.py` | Estado de producción: cuentas prop/demo, bot de cada una, reglas y auditorías de ejecución. |
+| `tools/estudio_asignacion_riesgo.py` | Estudio Empírico de Asignación de Riesgo por Operación y Cartera Multi-Estrategia (2026-12-07). |
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_combinacion_terminal_20261206.py` | Evaluacion unica en TERMINAL (2026-10-01 -> 2026-11-23) de 70% Carril2_Sell15 + 30% INTRADIA8. |
@@ -738,6 +739,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/remedir_canasta_causal.py` | Re-medición CAUSAL de las 7 reglas de la canasta del holdout (2026-11-02, Nico: «asegurate de que todas las estrategias sean |
 | `tools/replay_p2_es_0626.py` | P2 Parity Replay for ES 06-26 aVolClusterPOI v0.5. |
 | `tools/reportes.py` | Índice de los reportes del repo — generado del disco, nunca escrito a mano. |
+| `tools/rescate_tier1a_a5.py` | Rescate sistemático del Tier 1A bajo partición HOLDOUT-A5 distribuida (2018-01 .. 2026-09). |
 | `tools/research_ema_reversion_nq.py` | tools/research_ema_reversion_nq.py |
 | `tools/research_hft_absorption_probe.py` | tools/research_hft_absorption_probe.py |
 | `tools/research_ops/__init__.py` | Bounded operational prototype; not a research authority or ccbus replacement. |

@@ -375,7 +375,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (60)
+## PALANCA_DE_DISENO (61)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -389,6 +389,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: docs/research/motor_regimen_2etapas_20261207/RESULTADO_MOTOR_REGIMEN.md
   - Siguiente: El proceso de dos etapas no es un generador de edges por sí solo: sobre grilla genérica su tasa de falsos es ~100 %. Usarlo sólo con idea económica previa y filtro de meseta, como en U1
   - Evidencia: `docs/research/motor_regimen_2etapas_20261207/RESULTADO_MOTOR_REGIMEN.md`, `docs/research/motor_regimen_2etapas_20261207/MAPA_PROCESO_U1_Y_MOTOR_REGIMEN.md`
+- **Sizing por trade: en U1-CRUZADO NQ el contrato fijo (1 micro) rinde mas que 1R exacto porque las ganancias se concentran en stops grandes; en USATECH el sesgo se invierte** (`F-ASIGNACION-RIESGO-R-VS-PUNTOS`, 2026-12-07, sesion)
+  - Efecto: U1-CRUZADO fijo $+7.241 (Ret/MDD 12,7) contra 1R exacto $+2.093; USATECH sólo cap 1,5x da positivo ($+846). Medido en DESC+REP, sin holdout. Buckets de stop congelados en train; Spearman(stop,R) +0,34/+0,59 en NQ; la política ganadora depende del instrumento y se eligió viendo OOS, así que no está confirmada
+  - Dónde: docs/research/asignacion_riesgo_20261207/INFORME_ASIGNACION_RIESGO.md
+  - Siguiente: Pre-registrar la política de sizing por instrumento antes del forward; no elegir la mejor de las 10 sobre datos ya mirados
+  - Evidencia: `docs/research/asignacion_riesgo_20261207/INFORME_ASIGNACION_RIESGO.md`
 - **Compuerta de potencia K27 para un tercer frente (Macro_MVC, MVC1, MVC4, MetaSimu)** (`F-TERCER-FRENTE-K27`, 2026-12-06, sesion)
   - Efecto: Ninguno llega a potencia en HOLDOUT A5: 0,12 a 0,22 (n requerido 408 a 1.638). Sumar MVC a cripto y Carril 2 baja el MDD (-6,7 % a -4,6 %) sin mejorar el Sharpe (1,44 a 1,50)
   - Dónde: docs/research/tercer_frente_k27_20261206/ANALISIS_K27_TERCER_FRENTE.md
@@ -995,7 +1000,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (93)
+## NO_REPETIR (94)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1004,6 +1009,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
   - Siguiente: No repetir el timing desmediado sobre este universo; la canasta maestra empírica (N_eff 4,6) sigue sin este motor
   - Evidencia: `docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md`
+- **Rescate Tier 1A (CVGAP2 ES/NQ, ORO almuerzo GC, TORI, ZGAP) bajo HOLDOUT-A5 distribuido 2018-2026 tras fix int64 de bloques_m1** (`F-TIER1A-RESCATE-A5`, 2026-12-07, sesion)
+  - Efecto: 7/7 familias DESCARTADA_EN_A5; mejor 1B CVGAP2 NQ->ES +0,107 R en REP con n 22, p 0,12; ESPEJOPICOS2-GC canasta REFUTADA (-0,106 R). El bug int32 en Windows creaba falsos positivos (ORO p_Simes 0,0015 -> 0,64); 1B queda sin potencia (n 22), no refutada
+  - Dónde: docs/research/rescate_tier1a_a5_20261207/INFORME_TIER1A_A5.md
+  - Siguiente: No reabrir estas familias Tier 1A con la misma grilla; 1B CVGAP2 cruzado sólo con N nuevo a potencia fija
+  - Evidencia: `docs/research/rescate_tier1a_a5_20261207/INFORME_TIER1A_A5.md`
 - **Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing** (`F-FX-STOP-USDJPY-DESC`, 2026-12-06, sesion)
   - Efecto: NO_CONFIRMA: canasta Sharpe neto -0,03 contra nulos sintéticos de mediana 0,30 (p 1,0); lo que daba ruptura era el drift largo de USDJPY
   - Dónde: docs/research/fx_stop_usdjpy_desc_20261206/RESULTADO.md
