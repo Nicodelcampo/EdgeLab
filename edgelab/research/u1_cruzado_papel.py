@@ -21,9 +21,10 @@ EJECUCION = "E1A/T3/S3"
 TOPE = ("mult", 3.0)
 
 
-def operar_papel(ctx_us: dict, ctx_nq: dict, friccion: float, desde: int | None = None) -> dict:
-    """Operaciones de la regla congelada: {celda, ses, neto, t} en puntos de NQ netos de fricción. Sólo sesiones >= `desde`."""
-    F = U1C.operar(ctx_us, ctx_nq, tope=TOPE)
+def operar_papel(ctx_us: dict, ctx_nq: dict, friccion: float, desde: int | None = None, S=None) -> dict:
+    """Operaciones de la regla congelada: {celda, ses, neto, t} en puntos de NQ netos de fricción. Sólo sesiones >= `desde`.
+    `S`: señales ya calculadas (u1_cruzado_traslado las pasa escaladas); None = las de U1-CRUZADO, sin cambios."""
+    F = U1C.operar(ctx_us, ctx_nq, tope=TOPE) if S is None else U1C.operar(ctx_us, ctx_nq, S=S, tope=TOPE)
     if not len(F): return dict(operaciones={})
     g = F[(F.ejecucion == EJECUCION) & F.bruto.notna()]
     if desde is not None: g = g[g.ses >= int(desde)]
