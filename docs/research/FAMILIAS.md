@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-386 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+387 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -276,6 +276,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ORO_ALMUERZO_RUPTURA_CFD` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-CFD-R: PISTAS_VIVAS; ORO-ALM-CFD: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_ALMUERZO_RUPTURA_GC` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-GC-R: PISTAS_VIVAS; ORO-ALM-GC: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_RANGO` | 2026-11-08 | — | 8 | — | — | F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-REELS-20261108 (NO_REPETIR) | `estrategias_scrapeadas_20261108` |
+| `ORTOGONALIDAD_MESETAS` |  | — | 3 | — | — | — | — |
 | `OTR_930_SWEEP_CFD_ES` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-CFD-ES-R: PISTAS_VIVAS; OTR930-CFD-ES: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |
 | `OTR_930_SWEEP_CFD_NQ` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-CFD-NQ-R: PISTAS_VIVAS; OTR930-CFD-NQ: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |
 | `OTR_930_SWEEP_ES` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-ES-R: PISTAS_VIVAS; OTR930-ES: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |

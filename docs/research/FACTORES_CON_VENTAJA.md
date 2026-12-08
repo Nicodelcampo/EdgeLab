@@ -755,7 +755,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (56)
+## EN_SEGUIMIENTO (57)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -789,11 +789,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md
   - Siguiente: No abrir el HOLDOUT A5 sin plan de potencia >= 0,8 (K27); el borrador queda como BORRADOR_PREREGISTRO_ZGAP_M15.md. Alternativa: seguirla en el TERMINAL/forward a N fijo
   - Evidencia: `docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **Apertura única del HOLDOUT A5 de ZONAS_GAPS_M15 en NQ (FAV_LIM primaria y CON_LIM como par descorrelacionado), autorizada por Nico** (`F-ZGAP-M15-HOLDOUT-A5-ABIERTO`, 2026-12-08, sesion)
+  - Efecto: Primaria −0,001 R/op en HOLDOUT A5 2018–26 (n 670, IC 95 % ≈ ±0,13) contra +0,10 en DESC y +0,11 en REP; el par CON_LIM −0,045. La descorrelación del par se mantuvo (corr −0,015) pero ninguna pata rindió. Se abrió con potencia 0,186 (K27 pide 0,8) y citando PREREGISTRO_ZGAP_M15.md, que no existe: el borrador no pasa preflight. El RECHAZADA del autor es formalmente NO_CONCLUYENTE
+  - Dónde: docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md
+  - Siguiente: A5 gastado: no reabrir ni ajustar. Sólo TERMINAL (desde 2026-10-01) o forward, a N fijo con plan de potencia. Lección para el par: descorrelación que persiste no implica rentabilidad que persiste
+  - Evidencia: `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md`, `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.json`, `docs/research/zgap_macro_a5_20261208/BORRADOR_PREREGISTRO_ZGAP_M15.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
 - **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
-  - Efecto: Exploratorio, 0 lecturas fuera de DESC. Lo mejor es el gap ATR en NQ: DIR r1.0 k0.50 SL1.5 con Sharpe neto 0,91 (349 ops) y DIR r0.0 k0.25 SL1.5 con 0,88 (1.652 ops). Es el top-12 de una grilla, así que está inflado por selección
+  - Efecto: Auditado el 08-12: el Sharpe 0,6–0,9 del gap ATR en NQ está en puntos. Reproducido en R con código del repo, DIR r0.0 k0.25 da +0,012 R/op (t 1,50, Sharpe ≈ 0,4), concentrado desde 2020 (t 2,44); con filtro de brecha no queda nada. Es la continuación de la apertura de T, no un mecanismo nuevo. Sin script versionado ni registro global
   - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md
-  - Siguiente: Si se sigue, congelar 1–3 configuraciones de la meseta (no el máximo) con pre-registro y leerlas en REP; gap ATR ya figura en el motor de retiros prop como NO_CONFIRMA en otros instrumentos
-  - Evidencia: `docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md`
+  - Siguiente: Juzgar el gap ATR por su correlación con T dentro de la canasta, no solo; no abrir holdout por este informe. NR7 es el único bloque AlgoCloud con señal repetida (D1 NQ/GC, M15 NQ, prop CL/NQ): una especificación pre-registrada a REP de A5
+  - Evidencia: `docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md`, `docs/research/exploracion_marketplace_sqx_20261207/AUDITORIA_PROFUNDIDAD.md`, `docs/research/exploracion_marketplace_sqx_20261207/REPRODUCCION_GAP_ATR.json`
 - **Expectativas de T, R, Z, SOM y Franklin contra holdout y forward hasta el 2026-12-06, más exploración en DESC de Data Highs & Lows (08:30 macro y 14:00 FOMC) en NQ/ES** (`F-TRZSF-EXPECTATIVAS-Y-DATA-HL`, 2026-12-07, sesion)
   - Efecto: T y Z siguen dentro de lo esperado (T +445 pts en 36 ops, percentil 60 %; Z +758 pts en 10, percentil 99 %). R cae al percentil 0,5 % (-528 pts en 8 ops: -1.970 en las 3 del forward), señal de alarma con muestra mínima. SOM sigue en su media (+4,6 R en 43). Data Highs & Lows en ES da Sharpe negativo en casi todas las variantes
   - Dónde: docs/research/exploracion_trzsf_datahl_20261207/ANALISIS_COMPLETO.md
