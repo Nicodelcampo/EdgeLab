@@ -10,10 +10,10 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 - **U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellado extendido 2026-10-01 a 2026-12-03** (`F-U1-CRUZADO-HOLDOUT-20261206`, 2026-12-07, sesion)
-  - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48)
+  - Efecto: 79 operaciones, +1.296 pts NQ (+16,4 pts/op, +7,0 R, R medio +0,089), p bootstrap por sesión 0,016, P(azar) sign-flip 0,021, 3/3 meses positivos. Tramo nuevo no mirado (>= 2026-10-31): 61 ops, +13,6 pts/op, p 0,061. Peor operación -251 pts, MDD -496 pts. El e-proceso sigue SIN_DECIDIR (e 1,48) | 2026-12-08: con W y G escalados ≈ 1,22× y zonas por mes, el mismo terminal da 32 ops −0,018 R/op (u1_cruzado_traslado_20261208): diferencia dentro del ruido (≈ 1,2 errores estándar): posible fragilidad, no demostrada (revisión de sesgo)
   - Dónde: docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md
   - Siguiente: Seguir en forward con el e-proceso hasta que decida; R medio 0,09 con cola de -2,5 R por operación: dar tamaño mínimo hasta que el e-proceso confirme
-  - Evidencia: `docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/areas_expansion_20261022/u1/ACTA_APERTURA_U1_CRUZADO_20261207.md`
+  - Evidencia: `docs/research/areas_expansion_20261022/u1/RESULTADO_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/areas_expansion_20261022/u1/ACTA_APERTURA_U1_CRUZADO_20261207.md`, `docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`, `docs/research/REVISION_SESGO_20261208.md`
 - **Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio causal en DESC: Sharpe > 0,15, 2x > 0, cola izquierda |corr| <= 0,25)** (`F-FABRICA-PRIMAS-PROP-V1`, 2026-12-06, sesion)
   - Efecto: CONFIRMA. Pasa sólo calendario de flujos (C1): DESC 1,18, REP 0,63, DR 1,04 (t 3,53), p placebo 0,02, corr 0,04 con Carril 2. XSEC FX G10, XSEC CME no equity, SQX no equity y CTA no equity/FX caen a C4
   - Dónde: docs/research/fabrica_primas_prop_20261206/RESULTADO.md
@@ -755,15 +755,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (56)
+## EN_SEGUIMIENTO (58)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
-- **Pares decorrelacionados de submecanismos Franklin en NQ (FS_O+FS_S, FS_N+FS_O) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
-  - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward
+- **Pares decorrelacionados de módulos FundedSync en NQ (FS_O+FS_S, FS_N+FS_O; el informe los rotula «FRANKLIN_SUB», pero FS_ son módulos de FundedSync, no Franklin) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
+  - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward | Auditoría 2026-12-08: (1) FS_ = FundedSync (FS_O Overnight, FS_F FabioOrb, FS_C CapstoneGap), cuyo vendedor diseñó con 2020–2026 a la vista: REP no es fuera de muestra; (2) FS_O_NQ tiene 0 días activos desde 2025-10-14 (auditoria_cartera_20261126); (3) «CONFIRMADO_OOS» sólo exige media > 0 en las dos patas, sin prueba: con 341 días el error del Sharpe es ≈ 0,86; (4) corr ≈ 0 entre módulos de sesiones distintas es mecanismo distinto, no la misma regla con otros parámetros; (5) los filtros de régimen ayudan en REP en 2 de 4 casos y empeoran en 2 (Z_NQ, FR_ES), y el gestor E-process empeora Ret/MDD en 6 de 10 (T_NQ 14,95→9,58) pero baja el MDD en 8 de 10 (R_ES 31,5→21,2, FR_NQ 15,6→7,5): para una prop es un control de caída, no una palanca de retorno, todavía medido dentro de la muestra; (6) la ablación del generador da resultados idénticos con y sin tope de correlación. No refutado ni confirmado: sin evidencia nueva.
   - Dónde: docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md
   - Siguiente: Abrir HOLDOUT A5 de la canasta Franklin_sub congelada, una vez, con plan de potencia
-  - Evidencia: `docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md`
+  - Evidencia: `docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md`, `docs/research/REVISION_SESGO_20261208.md`
 - **Motor de régimen unificado: 2 etapas con max_corr 0,45 sobre los pares de meseta** (`F-MOTOR-REGIMEN-UNIFICADO`, 2026-12-08, sesion)
   - Efecto: 1.092 ops, +13,98 R, Sharpe 0,42, MDD -8,7 R: débil; 6 de 17 pares confirman OOS
   - Dónde: docs/research/motor_regimen_unificado_20261208/INFORME_MOTOR_UNIFICADO.md
@@ -789,11 +789,21 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md
   - Siguiente: No abrir el HOLDOUT A5 sin plan de potencia >= 0,8 (K27); el borrador queda como BORRADOR_PREREGISTRO_ZGAP_M15.md. Alternativa: seguirla en el TERMINAL/forward a N fijo
   - Evidencia: `docs/research/zgap_macro_a5_20261208/INFORME_ZGAP_MACRO_A5.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **Apertura única del HOLDOUT A5 de ZONAS_GAPS_M15 en NQ (FAV_LIM primaria y CON_LIM como par descorrelacionado), autorizada por Nico** (`F-ZGAP-M15-HOLDOUT-A5-ABIERTO`, 2026-12-08, sesion)
+  - Efecto: Primaria −0,001 R/op en HOLDOUT A5 2018–26 (n 670, IC 95 % ≈ ±0,13) contra +0,10 en DESC y +0,11 en REP; el par CON_LIM −0,045. La descorrelación del par se mantuvo (corr −0,015) pero ninguna pata rindió. Se abrió con potencia 0,186 (K27 pide 0,8) y citando PREREGISTRO_ZGAP_M15.md, que no existe: el borrador no pasa preflight. El RECHAZADA del autor es formalmente NO_CONCLUYENTE
+  - Dónde: docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md
+  - Siguiente: A5 gastado: no reabrir ni ajustar. Sólo TERMINAL (desde 2026-10-01) o forward, a N fijo con plan de potencia. Lección para el par: descorrelación que persiste no implica rentabilidad que persiste
+  - Evidencia: `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md`, `docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.json`, `docs/research/zgap_macro_a5_20261208/BORRADOR_PREREGISTRO_ZGAP_M15.md`, `docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md`
+- **Regla congelada de U1-CRUZADO trasladada a US500 → ES y USA30 → YM con la banda escalada por el rango M1 del mes anterior, en el TERMINAL sellado** (`F-U1-CRUZADO-TRASLADO-20261208`, 2026-12-08, agente)
+  - Efecto: ES 30 ops −0,109 R/op (p 0,77), YM 19 ops −0,133 (p 0,77); SIN_DECIDIR por e-proceso, N chico (el IC 90 % de ES llega a +0,10). Diagnóstico: la misma escala sobre USATECH → NQ da 32 ops −0,018 R/op contra 79 ops +0,089 de la regla original en el mismo terminal; la diferencia está a ≈ 1,2 errores estándar: compatible con fragilidad a la banda o con ruido (corregido en la revisión de sesgo)
+  - Dónde: TERMINAL sellado 2026-10-01 → 2026-12-06; US500/USA30/USATECH (Dukascopy) → ES/YM/NQ
+  - Siguiente: Seguimiento secuencial sin ajustes; no leer otra escala sobre este terminal. Separar escala de partición sólo en forward con las dos variantes pre-registradas a la vez
+  - Evidencia: `docs/research/u1_cruzado_traslado_20261208/RESULTADO.md`, `docs/research/u1_cruzado_traslado_20261208/RESULTADOS.json`, `docs/research/u1_cruzado_traslado_20261208/PREREGISTRO.md`, `docs/research/REVISION_SESGO_20261208.md`
 - **Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR en NQ/NDX, bloques AlgoCloud ENTRY_BO/ENTRY_VOL y diagnóstico Aroon/NATR en cripto** (`F-EXPLORACION-MARKETPLACE-SQX`, 2026-12-07, sesion)
-  - Efecto: Exploratorio, 0 lecturas fuera de DESC. Lo mejor es el gap ATR en NQ: DIR r1.0 k0.50 SL1.5 con Sharpe neto 0,91 (349 ops) y DIR r0.0 k0.25 SL1.5 con 0,88 (1.652 ops). Es el top-12 de una grilla, así que está inflado por selección
+  - Efecto: Auditado el 08-12: el Sharpe 0,6–0,9 del gap ATR en NQ está en puntos. Reproducido en R con código del repo, DIR r0.0 k0.25 da +0,012 R/op (t 1,50, Sharpe ≈ 0,4), concentrado desde 2020 (t 2,44); con filtro de brecha no queda nada. Es la continuación de la apertura de T, no un mecanismo nuevo. Sin script versionado ni registro global | Revisión de sesgo 2026-12-08: el gap ATR NQ DIR correlaciona 0,27 con T por día (2020–26 DESC; 0,38 en días comunes): emparentado con T, no idéntico; vale como pata adicional de la canasta T+R con pre-registro
   - Dónde: docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md
-  - Siguiente: Si se sigue, congelar 1–3 configuraciones de la meseta (no el máximo) con pre-registro y leerlas en REP; gap ATR ya figura en el motor de retiros prop como NO_CONFIRMA en otros instrumentos
-  - Evidencia: `docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md`
+  - Siguiente: Juzgar el gap ATR por su correlación con T dentro de la canasta, no solo; no abrir holdout por este informe. NR7 es el único bloque AlgoCloud con señal repetida (D1 NQ/GC, M15 NQ, prop CL/NQ): una especificación pre-registrada a REP de A5
+  - Evidencia: `docs/research/exploracion_marketplace_sqx_20261207/EXPLORACION_DESC.md`, `docs/research/exploracion_marketplace_sqx_20261207/AUDITORIA_PROFUNDIDAD.md`, `docs/research/exploracion_marketplace_sqx_20261207/REPRODUCCION_GAP_ATR.json`, `docs/research/REVISION_SESGO_20261208.md`
 - **Expectativas de T, R, Z, SOM y Franklin contra holdout y forward hasta el 2026-12-06, más exploración en DESC de Data Highs & Lows (08:30 macro y 14:00 FOMC) en NQ/ES** (`F-TRZSF-EXPECTATIVAS-Y-DATA-HL`, 2026-12-07, sesion)
   - Efecto: T y Z siguen dentro de lo esperado (T +445 pts en 36 ops, percentil 60 %; Z +758 pts en 10, percentil 99 %). R cae al percentil 0,5 % (-528 pts en 8 ops: -1.970 en las 3 del forward), señal de alarma con muestra mínima. SOM sigue en su media (+4,6 R en 43). Data Highs & Lows en ES da Sharpe negativo en casi todas las variantes
   - Dónde: docs/research/exploracion_trzsf_datahl_20261207/ANALISIS_COMPLETO.md
@@ -1040,7 +1050,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (97)
+## NO_REPETIR (100)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1059,6 +1069,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md
   - Siguiente: SEGUNDO_INTENTO_NQ cerrada; N0_r2 sólo con forward
   - Evidencia: `docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md`
+- **Canasta de variantes descorrelacionadas de una misma regla como FUENTE de rentabilidad (no como reductor de riesgo)** (`F-MESETAS-DECORRELACIONADAS-NO-RINDEN`, 2026-12-08, agente)
+  - Efecto: 105 cubos, 37 familias con meseta, A3 DESC→REP. La descorrelación persiste (pares disjuntos 0,04→0,02; 97 % siguen ≤ 0,45) y baja un poco la pérdida diaria (R/día REP: B0 mejor celda −0,027, B2 descorrelacionada −0,023, B3 disjunta −0,022), pero todas pierden: las mesetas no tenían ventaja fuera de muestra. En Sharpe B2 −1,13 contra B0 −0,64 es artefacto de la menor varianza con media negativa (corregido en la revisión de sesgo). Contra canastas al azar de la misma meseta, B2 no agrega (t 0,42). Misma entrada con otra salida: corr 0,87, no diversifica
+  - Dónde: cubos de régimen intradía (futuros y CFD), 2025-08 → 2026-09
+  - Siguiente: Usar la descorrelación sólo sobre reglas con ventaja confirmada (Carril 2, OFI, CM4), sumando variantes con eventos disjuntos pre-registradas y confirmadas aparte; nunca como sustituto de ventaja
+  - Evidencia: `docs/research/ortogonalidad_mesetas_20261208/RESULTADO.md`, `docs/research/ortogonalidad_mesetas_20261208/RESULTADOS.json`, `docs/research/ortogonalidad_mesetas_20261208/PREREGISTRO.md`, `docs/research/REVISION_SESGO_20261208.md`
+- **Método público de un usuario de StrategyQuant con cuentas auditadas (entrada con cierre a 7 barras, filtros de estabilidad, cartera multiactivo regenerada por año) sobre 13.860 reglas del catálogo del Mini-Builder en 14 futuros H1, DESC de A5** (`F-METODO-HOBBIECODE-H1-FRICCION`, 2026-12-08, METODO-HOBBIECODE-20261208 (pedido de Nico tras investigar a hobbiecode, 2026-12-08))
+  - Efecto: NO_LANZAR: Sharpe OOS −1,47 (t −4,4), 3/16 años positivos; sin filtros −1,26. Fricción 0,21 R por operación contra bruto +0,007 R (R = 1 ATR H1). Contra placebo de dirección +0,24 (p 0,29); contra placebo de timing con el mismo lado −0,07 (p 0,62): lo que gana sobre el azar es exposición larga (77 % del universo), no momento. Filtros: 0–2 reglas los pasan todos (la racha < 7 no se cumple con cientos de operaciones). Alcance: H1 con 7 barras y este catálogo; no cubre horizontes D1/H8, salidas con stop grande ni la búsqueda genética de SQX
+  - Dónde: 14 futuros M1NT8 H1 (índices, metales, energía, tasas, FX), DESC de A5 2008–2025
+  - Siguiente: Si se sigue: misma idea con 7 barras D1/H8 sobre series con roll ajustado (fricción ≈ 0,03–0,06 R), pre-registro propio y nulo de timing
+  - Evidencia: `docs/research/metodo_hobbiecode_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_20261208/PREREGISTRO.md`
+- **Método de hobbiecode (entrada con cierre a 7 barras, filtros de estabilidad, cartera regenerada por año) en 13.860 reglas del Mini-Builder sobre 14 futuros D1 con roll ajustado, DESC de A5** (`F-METODO-HOBBIECODE-D1-SIN-SENAL`, 2026-12-08, METODO-HOBBIECODE-D1-20261208 (pedido de Nico «Continuá», 2026-12-08))
+  - Efecto: NO_LANZAR: Sharpe OOS +0,09 (t 0,27), 7/15 años positivos; sin filtros +0,33. Fricción 0,035 R contra bruto +0,003 R. Contra placebo de dirección +0,22 (p 0,29); contra placebo de timing con el mismo lado −0,53 (p 0,95): el momento elegido es peor que uno al azar. Frecuencia: ≈ 3,5 ops/mes contra ≈ 77 en H1; ninguna rinde por mes. Alcance: este catálogo, 7 sesiones; no cubre búsqueda genética de SQX, salidas con Improve, CFD/FX ni H4/H8
+  - Dónde: 14 futuros D1 de sesión con roll ajustado, DESC de A5 2006–2025
+  - Siguiente: No repetir con este catálogo. La parte del método no probada es la búsqueda genética de SQX con salida Improve; sólo con un nulo de timing
+  - Evidencia: `docs/research/metodo_hobbiecode_d1_20261208/RESULTADO.md`, `docs/research/metodo_hobbiecode_d1_20261208/PREREGISTRO.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md

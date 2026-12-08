@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-941 scripts.
+947 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -63,6 +63,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/auditar_corridas_nube_20261029.py` | Herramienta ejecutable de auditoría de las corridas cosechadas y preparadas desde la sesión en la nube (Olas 1-10). |
 | `tools/auditar_generador_pool_curado.py` | Auditoría de profundidad del generador de regímenes (G3) y de U1-CRUZADO en R. |
 | `tools/auditar_procedencia.py` | Barre un directorio temporal y busca evidencia que sostenga afirmaciones vivas. |
+| `tools/auditoria_bloques_builder.py` | Auditoría de bloques del Mini-Builder contra la regla fuente (2026-12-08): paridad de DISPAROS, sin retornos (target-free). |
 | `tools/auditoria_claude_20261127.py` | Auditoria forense de los 33 commits de Claude (8d7706d4 -> 80164f3d, PR #203). |
 | `tools/auditoria_espiral_20261128.py` | Auditoría Claude 2026-11-28 de la Espiral (Antigravity): re-mide CARRIL2_VOL_LOCAL sólo con meses DESC+REP de A5. |
 | `tools/auditoria_exclusiones_fs.py` | AUDITORIA-EXCLUSIONES (pre-registro docs/research/auditoria_exclusiones_fs_20261119/PREREGISTRO.md): T y R de FundedSync en NQ con las |
@@ -343,8 +344,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_combinacion_terminal_20261206.py` | Evaluacion unica en TERMINAL (2026-10-01 -> 2026-11-23) de 70% Carril2_Sell15 + 30% INTRADIA8. |
 | `tools/evaluar_holdout_a5_segundo_intento.py` | Evaluación única confirmatoria en HOLDOUT A5 de `T3_2A_SEGUNDO_INTENTO_NQ` (2018-01 .. 2026-09). |
+| `tools/evaluar_holdout_a5_zgap_m15.py` | Evaluación única confirmatoria en HOLDOUT A5 de `ZONAS_GAPS_M15` (`NQ` M15, 2018-01 .. 2026-09). |
 | `tools/evaluar_motor_builder.py` | Evaluador oficial de MOTOR_BUILDER (EF4): lectura unica en REP (2012-01 -> 2026-09) para EURUSD y USDJPY. |
 | `tools/evaluar_tercer_frente_k27.py` | Evaluador de preparación K27 del 3er Frente Ortogonal (`Macro_MVC` vs `MetaSimu ETFs/Futuros D1`) + Sintesis Multi-Frente. |
+| `tools/evaluar_u1_cruzado_traslado.py` | Evaluación de U1-CRUZADO trasladado (US500 → ES, USA30 → YM) sobre el TERMINAL sellado, según su pre-registro. |
 | `tools/eventos_desde_noticias.py` | Genera `edgelab/research/eventos_datos.py` desde el calendario canónico de noticias (`edgelab/noticias.py`, |
 | `tools/evx.py` | EVX: cruces EMA × VWAP de sesión. Etapas E0 (censo) y E1 (información, sin P&L). |
 | `tools/exec_qi.py` | EXEC-QI: costo de entrar pasivo vs agresivo, condicionado al desequilibrio del libro (QI). |
@@ -632,6 +635,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/metasimu_m5_beta_timing.py` | METASIMU_BETA_TIMING (M5, auditoría Claude 2026-11-28): ¿lo que elige el meta-simulador acierta el momento o sólo está expuesto? |
 | `tools/metasimu_v2_holdout.py` | Apertura única del HOLDOUT A5 de `META_SIMULADOR_EDGELAB_V2`: el motor configurado (generador fechado simétrico + P1 Top-10 por t, |
 | `tools/metasimu_v2_m1_universo.py` | Módulo V2-M1 (`META_SIMULADOR_EDGELAB_V2`): construye o enriquece universo 56 series 20y + timing 100 despl. + estado macro + guarda A5. |
+| `tools/metodo_hobbiecode.py` | METODO_HOBBIECODE (EF2, sólo DESC de A5): el método de un usuario de StrategyQuant con cuentas auditadas, medido como proceso. |
 | `tools/mgc_direction_diagnostic.py` | MGC EMA headline: long/short split, random-direction nulls, concentration, D0/D1/D2. Pre-registered in |
 | `tools/mgc_direction_maxnull.py` | Enmienda 1 del pre-registro: nulo de máximo sobre 21 celdas normales con dirección sorteada por sesión. |
 | `tools/mgc_family_t1.py` | PREREGISTRO_FAMILIA_20261004 T1: media de las 21 celdas normales bajo dirección sorteada por sesión. |
@@ -679,6 +683,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/orb0100/orb_horarios.py` | ORB-HORARIOS: barrido de 44 ventanas x 2 reglas x 8 activos + embudo de confirmacion. |
 | `tools/orb_confirmacion_o1.py` | Confirmación de ORB-A5 O1 (ORB de 5 min) en una sola lectura: holdout A5 de NQ/ES/YM + MidCap (EMD) y Russell (RTY) completos. |
 | `tools/oro_a5.py` | ORO-A5, fase 0 (EF2, sin retornos con signo): por regla, mediana de fricción / riesgo (≤ 0,08 R, regla de EXTERNAS-28) y mediana del |
+| `tools/ortogonalidad_mesetas.py` | Ortogonalidad de las mesetas amplias: ¿la misma regla con otros parámetros es una estrategia descorrelacionada? |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
@@ -747,6 +752,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/remedir_canasta_causal.py` | Re-medición CAUSAL de las 7 reglas de la canasta del holdout (2026-11-02, Nico: «asegurate de que todas las estrategias sean |
 | `tools/replay_p2_es_0626.py` | P2 Parity Replay for ES 06-26 aVolClusterPOI v0.5. |
 | `tools/reportes.py` | Índice de los reportes del repo — generado del disco, nunca escrito a mano. |
+| `tools/reproducir_gap_atr_marketplace.py` | Reproducción del frente 1 de la exploración del marketplace SQX (gap ATR en NQ) con código versionado. |
 | `tools/rescate_macro_tf_a5.py` | Re-corrida con enfoque más macro (`M5` y `M15`) bajo `HOLDOUT-A5` (`2018-01 .. 2026-09`). |
 | `tools/rescate_tier1a_a5.py` | Rescate sistemático del Tier 1A bajo partición HOLDOUT-A5 distribuida (2018-01 .. 2026-09). |
 | `tools/rescate_tier1b_a5.py` | Rescate sistemático del Tier 1B bajo partición HOLDOUT-A5 distribuida (2018-01 .. 2026-09). |

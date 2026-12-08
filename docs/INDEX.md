@@ -12,7 +12,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 119 |
+| `docs` | 120 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1915 |
+| `docs/research` | 1930 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -41,6 +41,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| REVISION | 11 | `REVISION_SESGO_20261208.md` | 2026-12-08 | VIGENTE — revisión pedida por Nico el 2026-12-08: «noto demasiada diferencia ent |
 | PENDIENTE | 2 | `PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md` | 2026-12-04 | PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res |
 | PLAN | 15 | `PLAN_SISTEMA_EDGELAB_BUILDER_CONFIANZA_20261202.md` | 2026-12-02 | VIGENTE (arquitectura operativa + roadmap Go/No-Go) |
 | HANDOFF | 24 | `HANDOFF_ANTIGRAVITY_20261202.md` | 2026-12-02 | VIGENTE. Claude deja la sesión por falta de créditos; sigue el agente local de A |
@@ -48,7 +49,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | AUDITORIA | 19 | `AUDITORIA_ANTIGRAVITY_SESION_20261201.md` | 2026-12-01 | VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE |
 | DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
 | ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
-| REVISION | 10 | `REVISION_DESCARTADAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas. No abre holdout ni  |
 | REPORTE | 6 | `REPORTE_PARA_ANTIGRAVITY_20261119.md` | 2026-11-19 | VIGENTE — pedido de auditoría; se supera cuando Antigravity deje su respuesta (a |
 | RE | 1 | `RE_INDAGACION_PISTAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas en DESC (no abre REP |
 | MIRADA | 1 | `MIRADA_HUMANA_20261119.md` | 2026-11-19 | VIGENTE — revisión descriptiva sobre operaciones ya medidas (no cuenta pruebas). |

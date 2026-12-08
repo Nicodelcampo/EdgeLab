@@ -73,3 +73,19 @@ def episodios(ops: pd.DataFrame, valor: str = "R", mes: str = "mes", k: int = 3)
     d["linea"] = (f"Episodios: media {d['media']:+.3f} (n {d['n']}); sin los {k} peores meses {d['media_sin_peores']:+.3f}; sin los {k} mejores "
                   f"{d['media_sin_mejores']:+.3f}; peores {d['peores']}; mejores {d['mejores']}.")
     return d
+
+
+def frecuencia(ops, meses_totales=None) -> dict:
+    """Línea «Frecuencia:» obligatoria en RESULTADO nuevo (Nico 2026-11-19 y 2026-12-08, FRECUENCIA_PROP_20261119): R neto por mes, operaciones
+    por mes, t de la serie mensual y % de meses positivos. `ops` tiene columnas R y mes; `meses_totales` cuenta los meses sin operaciones (R 0)."""
+    import numpy as np
+    m = ops.groupby("mes")["R"].agg(["sum", "size"])
+    n_m = max(int(meses_totales or 0), len(m))
+    r = np.concatenate([m["sum"].to_numpy(float), np.zeros(n_m - len(m))])
+    sd = r.std(ddof=1) if n_m > 1 else float("nan")
+    t = float(r.mean() / sd * np.sqrt(n_m)) if sd and sd > 0 else float("nan")
+    d = dict(meses=n_m, ops_mes=float(m["size"].sum() / n_m), r_mes=float(r.mean()), t_mensual=t, pct_meses_pos=float((r > 0).mean()),
+             r_op=float(ops["R"].mean()))
+    d["linea"] = (f"Frecuencia: {d['ops_mes']:.2f} ops/mes, {d['r_mes']:+.3f} R/mes ({d['r_op']:+.3f} R/op), t mensual {t:.2f}, "
+                  f"{100*d['pct_meses_pos']:.0f} % de meses positivos, {n_m} meses")
+    return d

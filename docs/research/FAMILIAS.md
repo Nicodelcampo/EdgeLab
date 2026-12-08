@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-386 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+393 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -241,6 +241,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `META_SIMULADOR_CONFIANZA_V3` |  | — | 7 | — | — | — | — |
 | `META_SIMULADOR_EDGELAB` | 2026-11-28 | CARRIL2_A5, MACRO_RISK_PREMIA, FX_MACRO_FIX_20Y | 15 | — | — | F-META-SIMULADOR-EDGELAB (PALANCA_DE_DISENO) | `metasimu_edgelab_20261128` |
 | `META_SIMULADOR_EDGELAB_V2` | 2026-11-28 | META_SIMULADOR_EDGELAB | 20 | — | — | F-METASIMU-V2-MOTOR-TIMING (PISTA_VIVA) | `metasimu_v2_20261128` |
+| `METODO_HOBBIECODE` | 2026-12-08 | PROCESO_GENERADOR_VIABLE, MOTOR_MINI_BUILDER | 2 | — | — | F-METODO-HOBBIECODE-H1-FRICCION (NO_REPETIR) | `metodo_hobbiecode_20261208` |
+| `METODO_HOBBIECODE_D1` | 2026-12-08 | METODO_HOBBIECODE | 2 | — | — | F-METODO-HOBBIECODE-D1-SIN-SENAL (NO_REPETIR) | `metodo_hobbiecode_d1_20261208` |
 | `MGC_EMA_200_500_2000_SPOT_T2` |  | — | 5 | — | — | — | — |
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
 | `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 4 | — | — | F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA (PALANCA_DE_DISENO) | `mini_builder_bloques_nativos_20261205` |
@@ -276,6 +278,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ORO_ALMUERZO_RUPTURA_CFD` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-CFD-R: PISTAS_VIVAS; ORO-ALM-CFD: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_ALMUERZO_RUPTURA_GC` | 2026-10-29 | U1_ORO_GRILLA | 2519444 | 2 | ORO-ALM-GC-R: PISTAS_VIVAS; ORO-ALM-GC: PISTAS_VIVAS | — | `oro_almuerzo_20261028`, `relanzamiento_R_20261102` |
 | `ORO_RANGO` | 2026-11-08 | — | 8 | — | — | F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-REELS-20261108 (NO_REPETIR) | `estrategias_scrapeadas_20261108` |
+| `ORTOGONALIDAD_MESETAS` |  | — | 3 | — | — | — | — |
 | `OTR_930_SWEEP_CFD_ES` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-CFD-ES-R: PISTAS_VIVAS; OTR930-CFD-ES: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |
 | `OTR_930_SWEEP_CFD_NQ` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-CFD-NQ-R: PISTAS_VIVAS; OTR930-CFD-NQ: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |
 | `OTR_930_SWEEP_ES` | 2026-10-29 | ZONAS_GAPS | 2239508 | 2 | OTR930-ES-R: PISTAS_VIVAS; OTR930-ES: PISTAS_VIVAS | — | `otr_930_sweep_20261028`, `relanzamiento_R_20261102` |
@@ -329,7 +332,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `SEGUNDO_INTENTO_EURUSD` | 2026-11-03 | U1_6E_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-EURUSD-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_GBPUSD` | 2026-11-03 | U1_6B_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-GBPUSD-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_GC` | 2026-11-03 | U1_ORO_GRILLA, IF_HACIA_LUX_NQ | 648 | 1 | SI-GC-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
-| `SEGUNDO_INTENTO_NQ` | 2026-11-03 | IF_HACIA_LUX_NQ, AREAS_EXP_1_CRUZADO | 649 | 1 | SI-NQ-R: PISTAS_VIVAS | — | `segundo_intento_20261103` |
+| `SEGUNDO_INTENTO_NQ` | 2026-11-03 | IF_HACIA_LUX_NQ, AREAS_EXP_1_CRUZADO | 651 | 1 | SI-NQ-R: PISTAS_VIVAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USA30` | 2026-11-03 | U1_YM_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-USA30-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USA500` | 2026-11-03 | U1_ES_GRILLA, IF_HACIA_LUX_CFD_NQ | 648 | 1 | SI-USA500-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_USATECH` | 2026-11-03 | IF_HACIA_LUX_CFD_NQ, AREAS_EXP_1_CRUZADO | 648 | 1 | SI-USATECH-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
@@ -367,6 +370,9 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `U1_6E_CONFIRMA_GBP` | 2026-10-26 | U1_6E_GRILLA, U1_ES_GRILLA, AREAS_EXP_1_CRUZADO | 107495504 | 3 | U1-6E-CONFIRMA-GBP-C-R: SIN_CANDIDATAS; U1-6E-CONFIRMA-GBP-C: SIN_CANDIDATAS; U1-6E-CONFIRMA-GBP: SIN_CANDIDATAS | — | `relanzamiento_R_20261102`, `relanzamiento_causal_20261102`, `u1_cfd_20261025` |
 | `U1_6E_FUT_GRILLA` | 2026-10-26 | U1_6E_GRILLA, U1_ES_GRILLA, AREAS_EXP_1_CRUZADO | 26873921 | 3 | U1-6E-FUT-GRILLA-C-R: PISTAS_VIVAS; U1-6E-FUT-GRILLA-C: SIN_CANDIDATAS; U1-6E-FUT-GRILLA: SIN_CANDIDATAS | — | `relanzamiento_R_20261102`, `relanzamiento_causal_20261102`, `u1_cfd_20261025` |
 | `U1_6E_GRILLA` | 2026-10-25 | U1_ORO_GRILLA, AREAS_EXP_1_CRUZADO | 26873916 | 3 | U1-6E-GRILLA-C-R: SIN_CANDIDATAS; U1-6E-GRILLA-C: SIN_CANDIDATAS; U1-6E-GRILLA: PISTAS_VIVAS | — | `relanzamiento_R_20261102`, `relanzamiento_causal_20261102`, `u1_cfd_20261025` |
+| `U1_CRUZADO_TRASLADO` |  | — | 2 | — | — | — | — |
+| `U1_CRUZADO_TRASLADO_ES` | 2026-12-08 | AREAS_EXP_1_CRUZADO | — | — | — | F-U1-CRUZADO-HOLDOUT-20261206 (PISTA_VIVA); F-U1-CRUZADO-TRASLADO-20261208 (EN_SEGUIMIENTO) | `u1_cruzado_traslado_20261208` |
+| `U1_CRUZADO_TRASLADO_YM` | 2026-12-08 | AREAS_EXP_1_CRUZADO | — | — | — | F-U1-CRUZADO-HOLDOUT-20261206 (PISTA_VIVA); F-U1-CRUZADO-TRASLADO-20261208 (EN_SEGUIMIENTO) | `u1_cruzado_traslado_20261208` |
 | `U1_ES_GRILLA` | 2026-10-25 | U1_ORO_GRILLA, AREAS_EXP_1_CRUZADO | 17915935 | 2 | U1-ES-GRILLA-R: INTEGRIDAD_FALLA | — | `relanzamiento_R_20261102`, `u1_cfd_20261025` |
 | `U1_ORO` | 2026-10-25 | AREAS_EXP_1_CRUZADO | 4 | — | — | — | — |
 | `U1_ORO_GRILLA` | 2026-10-25 | U1_ORO, AREAS_EXP_1_CRUZADO | 17915930 | 2 | U1-ORO-GRILLA-R: INTEGRIDAD_FALLA | — | `relanzamiento_R_20261102`, `u1_oro_20261025` |
@@ -393,3 +399,4 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `WM_FIXING_EURUSD` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `WM_FIXING_GC` | 2026-11-03 | — | 216 | 1 | WM-FIXING-GC-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ZONAS_GAPS` | 2026-10-25 | LUXIMB_GRILLA, AREAS_EXP_1_CRUZADO | 7465101 | 4 | ZGAP-CFD-R: SIN_CANDIDATAS; ZGAP-NQ-R: SIN_CANDIDATAS | — | `relanzamiento_R_20261102`, `zonas_gaps_20261025` |
+| `ZONAS_GAPS_M15` |  | — | 2 | — | — | — | — |

@@ -200,12 +200,19 @@ REQUISITOS_PREREGISTRO = (      # (descripción, regex sobre el texto, de dónde
 
 
 LECTURA_PREVIA_RX = r"^Lectura previa:.*LEER_ANTES_DE_CADA_CORRIDA v\d+"
-DIAGNOSTICO_RX = r"^Diagn[oó]stico de mecanismo:"      # K55/K56 (2026-11-19): ver edgelab/research/diagnostico_grilla.py
+DIAGNOSTICO_RX = r"^Diagn[oó]stico de mecanismo:"
+FRECUENCIA_RX = r"^Frecuencia:"                         # Nico 2026-12-08: la preferencia por operar seguido (FRECUENCIA_PROP_20261119), en código      # K55/K56 (2026-11-19): ver edgelab/research/diagnostico_grilla.py
 
 
 def _sin_diagnostico(repo: Path) -> set:
     """Pre-registros anteriores a K55/K56 (2026-11-19): exentos sólo de «Diagnóstico de mecanismo:». Lista cerrada; no se agrega nada."""
     f = Path(repo) / "config/preregistros_sin_diagnostico.json"
+    return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
+
+
+def _sin_frecuencia(repo: Path) -> set:
+    """Pre-registros anteriores a la línea «Frecuencia:» (2026-12-08): exentos sólo de esa línea. Lista cerrada; no se agrega nada."""
+    f = Path(repo) / "config/preregistros_sin_frecuencia.json"
     return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
 
 
@@ -235,6 +242,9 @@ def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = Tr
     if rel_p not in _sin_diagnostico(repo) and not re.search(DIAGNOSTICO_RX, t, re.M):
         e.append("falta la línea «Diagnóstico de mecanismo: …» (K55/K56): qué mueve cada perilla y cómo se va a leer la grilla con "
                  "edgelab.research.diagnostico_grilla (operaciones por celda, número efectivo de variantes, episodios), o «no aplica — motivo»")
+    if rel_p not in _sin_frecuencia(repo) and not re.search(FRECUENCIA_RX, t, re.M):
+        e.append("falta la línea «Frecuencia: …» (Nico 2026-11-19 y 2026-12-08, docs/research/FRECUENCIA_PROP_20261119.md): operaciones por "
+                 "mes esperadas, por qué no más, y contra qué variante más frecuente se compara en R neto por mes y consistencia mensual")
     base_f = repo / "config/preregistros_baseline.json"
     base_pre = set(json.loads(base_f.read_text(encoding="utf-8"))) if base_f.exists() else set()
     ex_ma_f = repo / "config/preregistros_sin_memoria_activa.json"

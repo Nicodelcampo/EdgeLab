@@ -101,7 +101,7 @@ def test_memoria_activa_bloquea_no_repetir_y_exige_cambio_estructural(tmp_path):
         "Cómo podría refutarse: R <= 0 en REP\n"
         "Antecedentes: x\nPotencia previa: 20 ops/mes OK\n"
         "Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v4 — §0\n"
-        "Diagnóstico de mecanismo: una regla\n",
+        "Diagnóstico de mecanismo: una regla\nFrecuencia: no aplica, fixture\n",
         encoding="utf-8",
     )
     errs = validar_preregistro(prereg_malo, repo, exigir_commit=False)
@@ -159,7 +159,7 @@ def test_puerta_kernel_y_puerta_corrida_fail_closed(tmp_path):
     pr.write_text(
         f"# P\nEstado: PRE-REGISTRO\nNorth Star {sha}\nEF3\nJustificación económica: test\n"
         "Cómo podría refutarse: R<=0\nAntecedentes: x\nPotencia previa: OK\n"
-        "Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v4 — §0\nDiagnóstico de mecanismo: no aplica\n",
+        "Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v4 — §0\nDiagnóstico de mecanismo: no aplica\nFrecuencia: no aplica\n",
         encoding="utf-8",
     )
     sc = repo / "kernel_ok.py"

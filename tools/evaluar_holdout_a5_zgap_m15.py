@@ -34,6 +34,7 @@ from edgelab.research import (  # noqa: E402
 )
 from tools import rescate_macro_tf_a5 as RMT  # noqa: E402
 from tools import rescate_tier1a_a5 as RT1A  # noqa: E402
+from tools.evaluar_holdout_a5_segundo_intento import _metricas_particion  # noqa: E402
 
 FAMILIA = "ZONAS_GAPS_M15"
 CID = "ZONAS_GAPS_M15::holdout_a5_20261208"
@@ -70,46 +71,6 @@ def _registrar_apertura_si_falta(plan_pot: dict[str, Any]) -> None:
     }
     with HV.LIBRO.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
-def _sign_flip(ses: np.ndarray, r: np.ndarray, B: int = 500, seed: int = 20261208) -> float:
-    if len(r) < 5:
-        return 1.0
-    obs = float(np.mean(r))
-    us, inv = np.unique(ses, return_inverse=True)
-    if len(us) < 3:
-        return 1.0
-    rng = np.random.default_rng(seed)
-    ge = 0
-    for _ in range(B):
-        flips = rng.choice([-1.0, 1.0], size=len(us))[inv]
-        if float(np.mean(r * flips)) >= obs:
-            ge += 1
-    return float(ge / B)
-
-
-def _metricas_particion(ses, pnl_neto, r_bruto, r_neto, r_adv, risk, fric_base, mask) -> dict[str, Any]:
-    n = int(np.sum(mask))
-    if n == 0:
-        return {"n": 0, "n_ses": 0, "bruto_R": np.nan, "neto_R": np.nan, "adv_R": np.nan, "p_ses": 1.0, "p_null": 1.0, "diag": {}}
-    s = ses[mask]
-    rn = r_neto[mask]
-    m_b, _, _ = A5.cluster(s, r_bruto[mask])
-    m_n, se_n, p_n = A5.cluster(s, rn)
-    m_a, _, _ = A5.cluster(s, r_adv[mask])
-    diag = RM.diagnostico_r_vs_puntos(s, pnl_neto[mask], risk[mask], fric_base, mult_usd=MULT_USD)
-    return {
-        "n": n,
-        "n_ses": int(len(np.unique(s))),
-        "bruto_R": float(m_b),
-        "neto_R": float(m_n),
-        "adv_R": float(m_a),
-        "se_R": float(se_n),
-        "p_ses": float(p_n),
-        "p_null": _sign_flip(s, rn, B=500),
-        "frac_anios_pos": float(A5.frac_anios_positivos(s, rn)),
-        "diag": diag,
-    }
 
 
 def _desglose_anual_ho(ses: np.ndarray, r_neto: np.ndarray) -> list[dict[str, Any]]:

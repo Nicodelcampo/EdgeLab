@@ -1,4 +1,4 @@
-# Leer antes de cada corrida — índice obligatorio (v6, 2026-12-01)
+# Leer antes de cada corrida — índice obligatorio (v7, 2026-12-08)
 
 Estado: VIGENTE — pedido de Nico: «un documento que sea obligatorio leer para cada corrida, que sea un índice de todos los otros
 documentos que se deberían leer». La v3 responde a su segundo pedido: «asegurate que la cadena estándar no te permita cometerlos […] no
@@ -196,3 +196,15 @@ Referencia viva: `config/metasimu/calibracion_confianza_v3.json` y `python tools
 - **Al diseñar / pre-registrar:** si la estrategia se evalúa como pieza de canasta (no aislada), declarar su arquetipo, timeframe, `M_efectivo` y banda esperada (`C1..C4`). Recordar que sobre-diluir con `> 20` estrategias débiles correlacionadas empeora el Sharpe neto OOS y la retención a `2x`.
 - **Al lanzar (`tools/tablas.py`):** muestra automáticamente la política V3 vigente (`Solo_C1` / `C1+C2` escalonada, `N_eff` objetivo y pesos).
 - **Al interpretar (`analizar_tabla.py`):** toda exploración adjunta la tabla **Calibración histórica de confianza (V3)** (`evaluar_candidata`: banda `C1..C4`, `t` ajustado por `M_pruebas`, peso sugerido `1,0 / 0,6 / 0,25 / 0,0` y comparabilidad Presente ↔ Pasado por `(banda, TF, arquetipo, N_eff, fric_R)`).
+
+## 10. Frecuencia: se compara por mes, no por operación (v7, 2026-12-08 — obligatorio)
+
+Directiva de Nico (2026-11-19, `FRECUENCIA_PROP_20261119.md`): preferir más operaciones siempre que el resultado **por mes** sea igual o
+mejor; operar poco sólo si es la única manera. Hasta el 2026-12-08 estaba sólo en `CLAUDE.md` y no la aplicaba ninguna guarda: la variante
+D1 de hobbiecode se diseñó para bajar la fricción en R sin compararla por mes contra la H1.
+- **Pre-registro:** línea «Frecuencia: …» con las operaciones por mes esperadas, por qué no más, y contra qué variante más frecuente se
+  compara (R neto por mes, t mensual, % de meses positivos). La exige `preflight.validar_preregistro`.
+- **RESULTADO:** la línea que imprime `edgelab.research.diagnostico_grilla.frecuencia(ops, meses_totales)` (los meses sin operaciones
+  cuentan como 0). La exige `tests/test_frecuencia_obligatoria.py`, que corre en `tools/cierre.py`.
+- Las variantes se ordenan por R/mes y consistencia mensual; la elección sigue pre-registrada (nunca la mejor sobre datos mirados).
+- Excepciones cerradas: `config/preregistros_sin_frecuencia.json` y `config/resultados_sin_frecuencia.json`.
