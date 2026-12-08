@@ -769,6 +769,7 @@ def nulo_volteo_sesion(
     min_meseta: float = 0.50,
     max_por_grupo: int = 2,
     alpha_bh: float = 0.15,
+    max_corr_mismo_grupo: float | None = None,
 ) -> dict[str, Any]:
     """Control 1 obligatorio: volteo de signo por SESIÓN (±1 común a todas las columnas) B veces.
 
@@ -813,6 +814,7 @@ def nulo_volteo_sesion(
             e1 = seleccionar_etapa1(
                 u_null, s0, s1, k_top=k_top, min_ops_is=min_ops_is, min_dias_is=min_dias_is,
                 max_friccion_rel=max_friccion_rel, min_meseta=min_meseta, max_por_grupo=max_por_grupo,
+                max_corr_mismo_grupo=max_corr_mismo_grupo,
             )
             e2 = replicar_etapa2(
                 u_null, e1["indices"], r0, r1, min_ops_rep=min_ops_rep, min_dias_rep=min_dias_rep, alpha_bh=alpha_bh
