@@ -1,7 +1,8 @@
 # Enmienda LECTURA-A1: leer cada prueba en dos preguntas, «¿gana?» y «¿de dónde gana?» (2026-12-08)
 
-Estado: PROPUESTA — pendiente de la firma de Nico. Cambia cómo se lee un veredicto (semántica de validación): sólo rige cuando Nico la
-firme. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+Estado: VIGENTE — FIRMADA por Nico el 2026-12-08 («Si firmo la enmienda»). Cambia cómo se lee un veredicto (semántica de validación); rige desde la firma
+(antes: «sólo rige cuando Nico la
+firme»). North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 
 - **Código:** `edgelab/research/lectura_dos_preguntas.py`.
 - **Test:** `tests/research/test_lectura_dos_preguntas.py`.

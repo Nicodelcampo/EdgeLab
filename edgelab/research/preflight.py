@@ -216,6 +216,16 @@ def _sin_frecuencia(repo: Path) -> set:
     return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
 
 
+PREGUNTA1_RX = r"^Pregunta 1:"                           # LECTURA-A1 (firmada por Nico 2026-12-08): ¿gana? neto contra cero en meses no usados para elegir
+PREGUNTA2_RX = r"^Pregunta 2:"                           # LECTURA-A1: ¿de dónde? placebos de dirección y momento + exposición equivalente
+
+
+def _sin_dos_preguntas(repo: Path) -> set:
+    """Pre-registros anteriores a LECTURA-A1 (2026-12-08): exentos sólo de «Pregunta 1:»/«Pregunta 2:». Lista cerrada; no se agrega nada."""
+    f = Path(repo) / "config/preregistros_sin_dos_preguntas.json"
+    return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
+
+
 def _sin_lectura_previa(repo: Path) -> set:
     """Pre-registros anteriores al índice obligatorio (2026-11-18): exentos sólo de «Lectura previa:». Lista cerrada; no se agrega nada."""
     f = Path(repo) / "config/preregistros_sin_lectura_previa.json"
@@ -245,6 +255,11 @@ def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = Tr
     if rel_p not in _sin_frecuencia(repo) and not re.search(FRECUENCIA_RX, t, re.M):
         e.append("falta la línea «Frecuencia: …» (Nico 2026-11-19 y 2026-12-08, docs/research/FRECUENCIA_PROP_20261119.md): operaciones por "
                  "mes esperadas, por qué no más, y contra qué variante más frecuente se compara en R neto por mes y consistencia mensual")
+    if rel_p not in _sin_dos_preguntas(repo):
+        for rx, linea, que in ((PREGUNTA1_RX, "Pregunta 1", "¿gana? serie neta, meses no usados para elegir y familia de BH"),
+                               (PREGUNTA2_RX, "Pregunta 2", "¿de dónde? placebos de dirección y de momento con el mismo lado, y exposición equivalente")):
+            if not re.search(rx, t, re.M):
+                e.append(f"falta la línea «{linea}: …» (enmienda LECTURA-A1, docs/incidents/AMENDMENT_LECTURA-A1_2026-12-08.md): {que}")
     base_f = repo / "config/preregistros_baseline.json"
     base_pre = set(json.loads(base_f.read_text(encoding="utf-8"))) if base_f.exists() else set()
     ex_ma_f = repo / "config/preregistros_sin_memoria_activa.json"
