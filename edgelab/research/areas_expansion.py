@@ -341,7 +341,10 @@ def simular_cierre_linea(start, s, limite, nivel, stop0, tp, be, o, h, l, c, ses
         elif limite[t] == 2:                                               # E1A: llenado en el primer tick de la vela siguiente
             f = k + 1
             if f >= n or sesion[f] != sesion[k]: continue
-            e = o[f]; fb[t] = f; xb[t] = f
+            e = o[f]
+            if (e - st) * d <= 0.0 or (obj - e) * d <= 0.0:
+                continue
+            fb[t] = f; xb[t] = f
             if tstart[f + 1] > tstart[f]:
                 cod, px = _primero_en_ticks(tpx, tstart[f] + 1, tstart[f + 1], d, st, obj, tick, aper)
                 if cod == 1: pnl[t] = (px - e) * d; amb[t] = 1; continue

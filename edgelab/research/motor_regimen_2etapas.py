@@ -272,8 +272,9 @@ def seleccionar_etapa1(
     min_meseta: float = 0.50,
     max_por_grupo: int = 2,
     exigir_ic90_pos: bool = True,
+    max_corr_mismo_grupo: float | None = None,
 ) -> dict[str, Any]:
-    """Etapa 1: selecciona Top-K deduplicado en IS por `t_ses` con meseta y IC90_low > 0."""
+    """Etapa 1: selecciona Top-K deduplicado en IS por `t_ses` con meseta, IC90_low > 0 y tope de correlación intra-grupo."""
     st = estadisticas_ventana(u.R[s0:s1], u.C[s0:s1])
     base = (
         (st["n_ops"] >= min_ops_is)
@@ -292,14 +293,31 @@ def seleccionar_etapa1(
 
     orden = cand_idx[np.argsort(-st["t_ses"][cand_idx], kind="stable")]
     elegidos: list[int] = []
-    conteo_grupo: dict[tuple[str, str], int] = {}
+    elegidos_por_grupo: dict[tuple[str, str], list[int]] = {}
+    R_is = u.R[s0:s1]
     for j in orden:
         j_int = int(j)
         grp = (u.familias[j_int], u.instrumentos[j_int])
-        if conteo_grupo.get(grp, 0) >= max_por_grupo:
+        prevs = elegidos_por_grupo.get(grp, [])
+        if len(prevs) >= max_por_grupo:
             continue
+        if max_corr_mismo_grupo is not None and prevs:
+            col_j = R_is[:, j_int]
+            sj = float(np.std(col_j))
+            demasiado_igual = False
+            if sj > 1e-12:
+                for p_idx in prevs:
+                    col_p = R_is[:, p_idx]
+                    sp = float(np.std(col_p))
+                    if sp > 1e-12:
+                        c_val = float(np.corrcoef(col_j, col_p)[0, 1])
+                        if np.isfinite(c_val) and c_val > float(max_corr_mismo_grupo):
+                            demasiado_igual = True
+                            break
+            if demasiado_igual:
+                continue
         elegidos.append(j_int)
-        conteo_grupo[grp] = conteo_grupo.get(grp, 0) + 1
+        elegidos_por_grupo.setdefault(grp, []).append(j_int)
         if len(elegidos) >= k_top:
             break
 
@@ -500,6 +518,7 @@ def ejecutar_walk_forward(
     horizonte_eval_dias: int = 63,
     n_estatico_fijo: int = 5,
     exigir_a5: bool = False,
+    max_corr_mismo_grupo: float | None = None,
 ) -> dict[str, Any]:
     """Corre walk-forward estricto del Motor 2 Etapas + Controles Estático, 1 Etapa, Sin Meseta y Azar."""
     validar_universo_sin_holdout(u, exigir_a5=exigir_a5)
@@ -547,6 +566,7 @@ def ejecutar_walk_forward(
         e1 = seleccionar_etapa1(
             u, s0, s1, k_top=k_top, min_ops_is=min_ops_is, min_dias_is=min_dias_is,
             max_friccion_rel=max_friccion_rel, min_meseta=min_meseta, max_por_grupo=max_por_grupo,
+            max_corr_mismo_grupo=max_corr_mismo_grupo,
         )
         e2 = replicar_etapa2(
             u, e1["indices"], r0, r1, min_ops_rep=min_ops_rep, min_dias_rep=min_dias_rep, alpha_bh=alpha_bh
@@ -844,6 +864,7 @@ def generar_candidatos_hoy(
     max_por_grupo: int = 2,
     alpha_bh: float = 0.15,
     exigir_a5: bool = False,
+    max_corr_mismo_grupo: float | None = None,
 ) -> dict[str, Any]:
     """Ejecuta Etapa 1 + Etapa 2 sobre el tramo más reciente limpio hasta `u.fechas[-1]`."""
     validar_universo_sin_holdout(u, exigir_a5=exigir_a5)
@@ -856,6 +877,7 @@ def generar_candidatos_hoy(
     e1 = seleccionar_etapa1(
         u, s0, s1, k_top=k_top, min_ops_is=min_ops_is, min_dias_is=min_dias_is,
         max_friccion_rel=max_friccion_rel, min_meseta=min_meseta, max_por_grupo=max_por_grupo,
+        max_corr_mismo_grupo=max_corr_mismo_grupo,
     )
     e2 = replicar_etapa2(
         u, e1["indices"], r0, r1, min_ops_rep=min_ops_rep, min_dias_rep=min_dias_rep, alpha_bh=alpha_bh

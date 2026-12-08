@@ -79,6 +79,29 @@ def test_guarda_geometria_invertida():
     assert g.tolist() == [True, False]
 
 
+def test_simular_cierre_linea_rechaza_gap_mas_alla_del_stop():
+    from edgelab.research import areas_expansion as AX
+    n = 3
+    o = np.array([100.0, 112.0, 112.0], dtype=float)
+    h = np.array([101.0, 115.0, 113.0], dtype=float)
+    l = np.array([99.0, 110.0, 111.0], dtype=float)
+    c = np.array([100.0, 114.0, 112.0], dtype=float)
+    ses = np.array([20250102, 20250102, 20250102], dtype=np.int64)
+    tpx = np.array([], dtype=float)
+    tstart = np.zeros(n + 1, dtype=np.int64)
+    lin = np.empty((0, n), dtype=float)
+    # Gap al abrir en o[1]=112 > tp=115? No, stop=105 vs o[1]=112: sl=105 < o[1] pero si sl=113 > o[1]=112 (s=+1):
+    pnl, amb, fb, xb = AX.simular_cierre_linea(
+        np.array([0], dtype=np.int64), np.array([1.0]), np.array([2], dtype=np.int8), np.array([100.0]),
+        np.array([113.0]), np.array([120.0]), np.array([0.0]),
+        o, h, l, c, ses, 0.25, tpx, tstart,
+        lin, np.array([-1], dtype=np.int64), np.array([0.0]),
+        tope_barras=10, aper=np.zeros(0, dtype=bool),
+    )
+    assert np.isnan(pnl[0])
+    assert int(fb[0]) == -1
+
+
 def test_cvgap2_q1_2025_evalua_vecindad_no_vacia():
     ctx = RT.cargar_ctx_m1("ES", 0.25, d0=20250102, d1=20250331)
     r = RT.evaluar_familia_a5("SMOKE_CVGAP2", cvgap2, ctx, "ES", RT._construir_celdas_cvgap2, k_top=3)
