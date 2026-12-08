@@ -759,8 +759,8 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
-- **Pares decorrelacionados de submecanismos Franklin en NQ (FS_O+FS_S, FS_N+FS_O) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
-  - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward
+- **Pares decorrelacionados de módulos FundedSync en NQ (FS_O+FS_S, FS_N+FS_O; el informe los rotula «FRANKLIN_SUB», pero FS_ son módulos de FundedSync, no Franklin) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
+  - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward | Auditoría 2026-12-08: (1) FS_ = FundedSync (FS_O Overnight, FS_F FabioOrb, FS_C CapstoneGap), cuyo vendedor diseñó con 2020–2026 a la vista: REP no es fuera de muestra; (2) FS_O_NQ tiene 0 días activos desde 2025-10-14 (auditoria_cartera_20261126); (3) «CONFIRMADO_OOS» sólo exige media > 0 en las dos patas, sin prueba: con 341 días el error del Sharpe es ≈ 0,86; (4) corr ≈ 0 entre módulos de sesiones distintas es mecanismo distinto, no la misma regla con otros parámetros; (5) los filtros de régimen ayudan en REP en 2 de 4 casos y empeoran en 2 (Z_NQ, FR_ES), y el gestor E-process empeora Ret/MDD en 6 de 10 (T_NQ 14,95→9,58); (6) la ablación del generador da resultados idénticos con y sin tope de correlación. No refutado ni confirmado: sin evidencia nueva.
   - Dónde: docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md
   - Siguiente: Abrir HOLDOUT A5 de la canasta Franklin_sub congelada, una vez, con plan de potencia
   - Evidencia: `docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md`
