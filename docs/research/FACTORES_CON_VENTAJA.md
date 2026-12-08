@@ -1050,7 +1050,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (97)
+## NO_REPETIR (98)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1069,6 +1069,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md
   - Siguiente: SEGUNDO_INTENTO_NQ cerrada; N0_r2 sólo con forward
   - Evidencia: `docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md`
+- **Canasta de variantes descorrelacionadas de una misma regla (misma meseta, |corr| ≤ 0,45 en DESC o eventos disjuntos) como fuente de rentabilidad** (`F-MESETAS-DECORRELACIONADAS-NO-RINDEN`, 2026-12-08, agente)
+  - Efecto: 105 cubos, 37 familias con meseta, A3 DESC→REP. La descorrelación persiste (pares disjuntos 0,04→0,02; 97 % siguen ≤ 0,45), pero las canastas pierden en REP: B0 mejor celda −0,64 de Sharpe, B2 descorrelacionada −1,13, B3 disjunta −1,27, toda la meseta −1,81. B2 contra B0 t −1,83; contra canastas al azar t 0,42; B3 contra B2 t −1,23. El Sharpe predicho por la correlación DESC (4,7) cae a −1,0: juntar variantes descorrelacionadas suma ruido elegido. Misma entrada con otra salida: corr 0,87, no diversifica
+  - Dónde: cubos de régimen intradía (futuros y CFD), 2025-08 → 2026-09
+  - Siguiente: Usar la descorrelación sólo sobre reglas con ventaja confirmada (Carril 2, OFI, CM4), sumando variantes con eventos disjuntos pre-registradas y confirmadas aparte; nunca como sustituto de ventaja
+  - Evidencia: `docs/research/ortogonalidad_mesetas_20261208/RESULTADO.md`, `docs/research/ortogonalidad_mesetas_20261208/RESULTADOS.json`, `docs/research/ortogonalidad_mesetas_20261208/PREREGISTRO.md`
 - **V5 desmediado: 995 reglas SQX diarias, cada una sin su deriva propia (resta de su promedio rodante), para aislar si el instante de entrada aporta; agregado equiponderado sobre 42 series** (`F-MOTOR-TIMING-DESMEDIADO-V5`, 2026-12-07, sesion)
   - Efecto: NO_CONFIRMA: DR Sharpe -0,27 (todas) y -0,40 (sin equity); REP cerca de -0,9; p placebo 0,59 y 0,78. Quitar la media de cada estrategia deja sólo el timing, y el timing no tiene señal
   - Dónde: docs/research/motor_timing_desmediado_v5_20261207/RESULTADO.md
