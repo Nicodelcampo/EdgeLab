@@ -1,0 +1,156 @@
+# CATALOGO_MECANISMOS_V5: ¿combinar mecanismos con señal y contextos supera a los mecanismos solos? (pre-registro, 2026-12-08)
+
+Estado: PRE-REGISTRO — EF2. Sólo meses **DESC** de A5 (14 futuros D1 de sesión, roll ajustado por razón, 2006-01 → 2025-07); REP,
+HOLDOUT A5 y TERMINAL no se leen.
+- Familia nueva `CATALOGO_MECANISMOS_V5`. Padres: `METASIMU_FUTUROS_D1_CONECTADO`, `CARRIL2_A5` y `MOTOR_MINI_BUILDER`.
+- **Pruebas:** 3, BH q 0,10.
+- North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+- Pedido de Nico: «probemos realmente el universo de combinaciones rentables y no cometamos errores o sesgos al hacerlo», y luego
+  «armá el catálogo que proponés pero considerá que quizás hay más».
+- Catálogo, compuertas y auditoría sin retornos: `CATALOGO.md` de esta carpeta (`tools/mecanismos_v5.py`, 11 tests).
+- El módulo de la corrida se commitea antes de correr y llama a `registro_global.exigir_contada` antes de leer datos.
+
+## Hipótesis
+
+- **Justificación económica.** Los mecanismos del catálogo tienen prima declarada por su fuente:
+  - reversión de corto plazo por provisión de liquidez (IBS, D7, RSI2, TT);
+  - flujos de calendario (TOM, fin de mes en Tesoros);
+  - primas de volatilidad (VBB, EVRP, VZ);
+  - tendencia por subreacción (TSMOM, Donchian, Turtle).
+  Si las primas dependen del estado (tendencia, régimen de VIX, compresión) y difieren entre instrumentos, un proceso que elige
+  as-of qué mecanismo × instrumento × contexto operar debería superar a sus placebos y a la canasta fija que no elige.
+- **Cómo podría refutarse.**
+  - El proceso queda dentro de sus placebos de dirección o de momento con el mismo lado: lo que gana es exposición, no acierto.
+  - O no supera a la canasta de pesos fijos de los mismos mecanismos: combinar no agrega nada a operarlos todos.
+
+## Universo (enumerado antes de mirar; nada se agrega después)
+
+- **50 mecanismos D1:**
+  - Carril 2: 10;
+  - MetaSimu CME: 28;
+  - MetaSimu sólo ETF: 5;
+  - SQX públicas: 6;
+  - Tesoros fin de mes: 1.
+- **14 futuros:** ES, NQ, YM, RTY, EMD, ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG.
+- **4 contextos:** SIN_FILTRO, TEND_SMA200 (direccional), VIX_ALTO y COMPRESION_ATR.
+- **Tamaño:** 550 pares mecanismo × instrumento (cada mecanismo sólo donde lo declara su fuente) y 2.200 celdas.
+- **Compuerta de tasa:** quedan **1.706 celdas**, auditadas sin retornos en `AUDITORIA_V5.json`.
+- **N efectivo (proxy de entradas):** ≈ 44 celdas y ≈ 8 mecanismos.
+- **Sin perillas.** Cada mecanismo usa su lado y su salida de origen. No hay grilla de parámetros, ni salidas intercambiadas, ni
+  combinaciones Y entre mecanismos. Una combinación es una cartera de celdas elegida as-of.
+
+## Ejecución (fija)
+
+- **Datos:** `edgelab.metasimu.datos_fut.barras_futuro(sym, "D1", <este pre-registro>)`, con roll ajustado por razón (K68). Las señales se
+  calculan sobre la serie completa anterior al TERMINAL (son causales) y se usan sólo en sesiones DESC.
+- **Motor:** `edgelab.research.sqx_catalogo.simular`, calibrado y sin cambios, con el `sig` de cada celda (`mecanismos_v5.senales` +
+  `con_contexto`).
+  - Entradas anuladas fuera de DESC y en la última sesión de cada bloque DESC.
+  - Salida forzada al cierre de la última sesión del bloque: ninguna operación cruza a REP, HOLDOUT ni al embargo.
+- **R** = (puntos netos) / distancia del stop inicial de la celda. Los stops son de origen, salvo el de catástrofe de 3 ATR20 en las
+  series de posición del MetaSimu.
+- **Fricción:**
+  - canónica (`edgelab/costos.py`, escenario base), convertida con `fric_rt_pct` × precio de entrada;
+  - **estimados declarados (K33): EMD, ZN, ZB, SI, HG, CL, NG.**
+- **Serie de cada celda:** R por mes DESC, imputado al mes de salida. Un mes sin operaciones vale 0.
+
+## Proceso que se prueba (el mismo selector del MetaSimu V2/V3, sin tocar)
+
+- **Orígenes:** el 1-ene de 2011 a 2025.
+- **Datos para elegir:** todos los meses DESC anteriores al origen.
+- **Elegible:** ≥ 30 operaciones antes del origen.
+- **Orden:** por t de la serie mensual.
+- **Elección:** K = 10 celdas con los topes siguientes:
+  - ≤ 2 por instrumento;
+  - ≤ 2 por mecanismo (en cualquier contexto e instrumento);
+  - |ρ| ≤ 0,5 entre series mensuales previas.
+- **Fuera de muestra:** los meses DESC del año del origen, con la suma de R de las 10 celdas (1 R de riesgo por operación).
+- **Serie del proceso:** la concatenación de esos meses, ≈ 105 meses.
+
+## Pruebas (k = 3, BH q 0,10; estadístico: Sharpe de la serie mensual fuera de muestra)
+
+1. **P1 DIRECCIÓN.** 20 placebos con el lado de cada operación al azar: R = ±bruto − fricción. Cada placebo **repite la elección entera**
+   en cada origen. p = (1 + #placebos ≥ real) / 21.
+2. **P2 MOMENTO, MISMO LADO.** 20 placebos. Cada operación conserva su lado, sus barras de tenencia y su stop, pero el movimiento sale de
+   otra sesión DESC al azar del mismo año e instrumento:
+   - bruto = lado · (c[j+b] − c[j]) / stop;
+   - **repite la elección entera**;
+   - p como en P1.
+3. **P3 CONTRA LO SIMPLE.** Diferencia de Sharpe entre el proceso y la **canasta de pesos fijos**: todas las celdas SIN_FILTRO de
+   mecanismos con prior que pasan la tasa, cada una con 1 R por operación, sin elegir.
+   - Bootstrap estacionario pareado de los meses fuera de muestra: bloque medio de 3 meses y 2.000 réplicas.
+   - p unilateral.
+
+**Lectura:**
+
+| Resultado | Veredicto |
+|---|---|
+| P1, P2 y P3 pasan BH | `COMBINACION_APORTA` |
+| P1 y P2 pasan, P3 no | `MECANISMOS_SI_COMBINACION_NO`: operar la canasta fija; la elección no agrega |
+| Otro caso | `NO_LANZAR` |
+
+Un p alto es NO_CONCLUYENTE (ver potencia), no refutación del catálogo.
+
+**Descriptivos (no cuentan como pruebas):**
+- Cada mecanismo solo (sus celdas SIN_FILTRO con igual peso) en el mismo período fuera de muestra.
+- La canasta sellada de Carril 2 como referencia.
+- La canasta fija con los 4 contextos.
+- Sharpe por origen.
+- Fricción media en R por familia.
+
+## Lectura previa, antecedentes, potencia, diagnóstico y frecuencia
+
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v7 — §0 estado y factores, §2 datos A5 (sólo DESC, salida forzada al fin de bloque), §3 R y
+escala K35–K39 (R por stop de origen), §5 conteo K32 y potencia K27, §10 frecuencia; K28 (motor `simular` calibrado y selector del MetaSimu
+sin cambios), K33 (costos estimados), K66 (sin apalancamiento ni tasa: R por operación), K68 (roll ajustado por razón).
+
+Antecedentes:
+- `F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO` (NO_REPETIR).
+  - Bloques genéricos con nombre de mecanismo.
+  - La auditoría del 2026-12-08 (`auditoria_bloques_builder_20261208/AUDITORIA.md`) mostró 0/16 patas de Carril 2 bien traducidas.
+- `F-METODO-HOBBIECODE-D1-SIN-SENAL` (NO_REPETIR con ese catálogo genérico).
+- `F-METASIMU-FUTUROS-D1-SIN-H1`: sacar H1 y «buscar primas netas nuevas antes de ampliar el pozo».
+- `F-METASIMU-V2-MOTOR-TIMING`: el selector Top-10 por t da timing fuera de muestra.
+- `F-FILTROS-CONTEXTO-SIN-FILTRO` (NO_REPETIR en intradía): baja el prior de los contextos.
+- `F-N-DILUYE-SOLO-CON-MECANISMOS-DISTINTOS`.
+- `F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO`.
+- `tools/antecedentes.py "catalogo mecanismos D1 contexto seleccion K celdas placebo direccion timing canasta pesos fijos"`.
+
+Cambio respecto a falla previa:
+- **Builder y hobbiecode** probaron bloques genéricos que no eran los mecanismos. Acá cada mecanismo es su función de origen con su
+  salida (paridad por construcción, con test).
+- **MetaSimu en futuros** no tenía a Carril 2 fiel, ni las SQX públicas, ni Tesoros, ni contextos, ni deduplicación.
+- **Comparador nuevo:** la canasta fija (P3). Sin él, un proceso que «gana» podría estar sólo operando todo.
+
+Potencia previa:
+- La serie fuera de muestra tiene ≈ 105 meses DESC (15 orígenes × 7).
+- MDE del Sharpe anual con potencia 0,8 (unilateral, α 0,05): ≈ 0,84.
+- La canasta sellada de Carril 2 (Sharpe esperado en vivo 0,4–0,6) no se detectaría sola: P1/P2 altos con efecto chico son
+  NO_CONCLUYENTE.
+- Resolución del p: 1/21.
+- P3 sólo detecta una mejora grande sobre la canasta fija (diferencia de Sharpe ≳ 0,6 con correlación ≈ 0,5 entre ambas).
+
+Diagnóstico de mecanismo:
+- No hay perillas que barrer. Las celdas son mecanismo × instrumento × contexto, con lado y salida fijos.
+- Se reporta:
+  - operaciones por celda y tasa;
+  - qué celdas eligió cada origen (episodios);
+  - mecanismos e instrumentos distintos elegidos;
+  - cuántas veces una celda con contexto le ganó la elección a su gemela SIN_FILTRO (dosis-respuesta del contexto);
+  - fricción en R por familia;
+  - paisaje completo: el Sharpe de las 1.706 celdas en desarrollo, publicado entero y nunca usado para elegir fuera del selector
+    declarado.
+
+Frecuencia:
+- Estimada sin retornos con las tasas de `AUDITORIA_V5.json`: mediana de la tasa SIN_FILTRO ≈ 3–5 % de las sesiones, o sea ≈ 0,6–1
+  entrada por mes por celda.
+- Con K = 10: **≈ 6–10 operaciones por mes DESC**.
+- Se reportan R/mes, t de la serie mensual y % de meses positivos del proceso, de la canasta fija y de cada mecanismo solo. Las
+  variantes se comparan por R/mes y consistencia, no por R por operación.
+
+## Qué NO se hace
+
+- No se cambian catálogo, contextos, K, topes, selector ni costos después de ver resultados.
+- No se agregan mecanismos al universo después de mirar. Uno nuevo va a un pre-registro aparte, con su propio conteo.
+- Si algo pasa, la lectura siguiente es REP con el proceso congelado, pre-registrada aparte.
+- No se mira REP, HOLDOUT ni TERMINAL.

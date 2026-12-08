@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-393 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+394 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -48,6 +48,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CARTERA_20261116` | 2026-11-16 | CORREDOR_VOL_GAPS_NQ, CORREDOR_VOL_GAPS_CFD_NQ, CVGAP2_CFD_NQ, CORREDOR_VOL_GAPS_ES, CORREDOR_VOL_GAPS_CFD_ES, U1_ZONAS_NQ, U1_ZONAS_ES, U1_ZONAS_BT2_NQ, U1_ZONAS_BT2_ES, U1_ZONAS_AVCL_NQ, U1_ZONAS_AVCL_ES, U1_RACIMOS_GRILLA_NQ, U1_RACIMOS_GRILLA_ES, U1_ES_GRILLA, U1_YM_GRILLA, U1_ORO_GRILLA, TORI_TREND_TOQUE3_NQ, CONFLUENCIA_CVGAP_RACIMOS_CFD_NQ, DOBLE_RETROCESO, RANGO_PREAPERTURA | 10 | — | — | F-CARTERA-8-NOV (PISTA_VIVA); F-FIN-DE-RUEDA-NO (NO_REPETIR); F-FRENO-DIARIO-NO (NO_REPETIR); F-NOCHE-MOVIDA-Z-Y-PREAPERTURA-ES (PISTA_VIVA); F-STOP-CORTO-ES-FRICCION (PALANCA_DE_DISENO); F-TZR-TAMANO-EN-CARTERA (PALANCA_DE_DISENO) | `cartera_20261116` |
 | `CARTERA_CANASTA` |  | — | 1 | — | — | — | — |
 | `CARTERA_FORWARD` |  | — | 8 | — | — | — | — |
+| `CATALOGO_MECANISMOS_V5` | 2026-12-08 | METASIMU_FUTUROS_D1_CONECTADO, CARRIL2_A5, MOTOR_MINI_BUILDER | — | — | — | — | `catalogo_mecanismos_v5_20261208` |
 | `COMBINACION_HIBRIDA_TERMINAL` |  | CARRIL2_A5, CANASTA_AMPLIA, FUNDEDSYNC | 1 | — | — | — | — |
 | `COMEX_CIERRE_ORO_GC` | 2026-11-03 | — | 217 | 1 | COMEX-CIERRE-GC-R: PISTAS_VIVAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `COMEX_CIERRE_ORO_XAU` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |

@@ -97,3 +97,6 @@ La condición del plan se cumple de sobra: hay al menos 8 mecanismos de estrateg
 ROT, IBS con VIX, Tesoros fin de mes, la pata de curva de Macro RP) y 3 intradía con salidas genéricas (SOM, Franklin, RQ5). Propuesta:
 catálogo v5 de mecanismos con paridad ≥ 0,95 y sus salidas propias, las compuertas 1–2 en código y test, y recién después el pre-registro
 de la corrida con el universo enumerado (3–7).
+
+**Hecho (2026-12-08):** catálogo v5 con 50 mecanismos D1, compuertas en código y test, y pre-registro de la corrida con el universo
+enumerado: `docs/research/catalogo_mecanismos_v5_20261208/CATALOGO.md` y `PREREGISTRO.md`.
