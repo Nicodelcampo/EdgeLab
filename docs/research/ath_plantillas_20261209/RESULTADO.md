@@ -1,0 +1,28 @@
+# ATH-PLANTILLAS: resultado (2026-12-09)
+
+Estado: RESULTADO. Pre-registro: `PREREGISTRO.md` (commit previo a correr). Código: `tools/ath_plantillas.py` (tests en
+`tests/research/test_ath_plantillas.py`). Datos: M1 NT8 NQ y GC, roll ajustado por razón, meses DESC/REP de A5 (holdout A5 y TERMINAL no
+leídos). Costos canónicos (base; adverso aparte). Detalle: `RESULTADO_<regla>_<bloque>.json`, operaciones `OPS_*.csv.gz`.
+
+| Regla | Bloque | n | ops/mes | R neto | IC 90 % | p | MDE | placebo | regla − placebo (p) | 2006–11 / 2012–17 / 2018+ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| IBS en NQ | DESC | 226 | 2,0 | **+0,181** (adverso +0,173) | +0,079 / +0,273 | 0,003 | 0,15 | +0,050 | +0,131 (0,01) | +0,18 / +0,22 / +0,17 |
+| IBS en NQ | REP (una vez) | 64 | 2,1 | **+0,181** (adverso +0,175) | −0,035 / +0,374 | 0,080 | 0,32 | +0,037 | +0,145 (0,11) | +0,37 / +0,05 / +0,16 |
+| ATR-oro en GC | DESC | 1.379 | 10,7 | +0,081 (adverso +0,054) | −0,052 / +0,227 | 0,16 | 0,21 | +0,032 | +0,049 (0,23) | +0,18 / +0,11 / +0,02 |
+| RB-USDJPY | — | pendiente: faltan velas 2016–2022 (Nico las baja con JForex) | | | | | | | | |
+| TT-DE40 | — | sin datos (DEUIDXEUR / FDAX) | | | | | | | | |
+
+**Decisión (reglas pre-registradas):**
+- **IBS en NQ: NOMINADA en DESC (BH q 0,10 con m = 3: p 0,003 ≤ 0,033) y REPLICA en REP** (misma dirección, p 0,080 < 0,10). Supera al
+  placebo de exposición en DESC (p 0,01); en REP la diferencia tiene el mismo tamaño (+0,145) con p 0,11. No se apagó en 2018+ (+0,17
+  DESC, +0,16 REP) — a diferencia de la variante IBS+VIX de Carril 2 (F-REVERSION-CORTA-APAGADA-2018): umbral 0,10 y salida IBS > 0,5
+  son otra regla. Pierde en meses de crisis (DESC +0,08, REP −0,04). Mantiene posición de noche: **no operable en Lucid**.
+  Confirmación: forward/TERMINAL (el HOLDOUT A5 quedó gastado por la corrida en AlgoTradingHub). Potencia: con efecto +0,18 R y sd 0,85
+  hacen falta ≈ 140 operaciones ≈ 70 meses para decidir solo; como pata de la canasta de Carril 2 se lee antes.
+- **ATR-oro en GC: NO NOMINADA, SIN_EVIDENCIA.** IC cruza 0, no supera al placebo (vela cualquiera con la misma geometría rinde +0,03)
+  y decae a +0,02 en 2018+. Los costos se comen la mitad del bruto (+0,16 → +0,08). No se refuta (IC superior +0,23 > 0), pero lo que
+  la plataforma muestra en el CFD es en su mayor parte la geometría 1:7 sobre un oro alcista y sin swap cobrado.
+- 29 salidas forzadas en oro (posición que entraría a un mes no permitido) y 3/1 en IBS: cerradas al último cierre permitido.
+
+Contra la plataforma (2016–2026 CFD, sin comisión ni swap): IBS US100 Sharpe 1,12 / PF 2,56; ATR-oro Sharpe 0,85 / PF 1,40. En futuros
+con costos y placebo: IBS se sostiene; oro no se distingue del placebo.

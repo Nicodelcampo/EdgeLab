@@ -1,0 +1,13 @@
+# ATH-PLANTILLAS: medido y no medido
+
+Estado: VIGENTE (2026-12-09).
+
+**Medido:** IBS en NQ (DESC + REP, PISTA_VIVA), ATR-oro en GC (DESC, SIN_EVIDENCIA); placebos de exposición, períodos, crisis, costos base
+y adverso; reglas literales de la revisión 1 de cada plantilla.
+
+**No medido:**
+- RB-USDJPY (rango 03:00–06:00 servidor): faltan velas Dukascopy 2016–2022 (2023+ está en Kaggle).
+- TT-DE40: sin datos de DAX (DEUIDXEUR o FDAX).
+- Paridad contra la plataforma en CFD (USATECH 2023+, XAUUSD 2022-07+): fechas de operación, target-free.
+- Las mismas reglas en el CFD con swap, y en ES/YM/RTY (transferencia); variantes (umbral, salida, stop por ATR, filtros).
+- HOLDOUT A5 de estas 4 reglas: gastado (se vio en la plataforma); la confirmación es forward/TERMINAL.
