@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (76)
+## PISTA_VIVA (78)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: CME D1 con roll ajustado y ETF, 2011–2026-09, meses HOLDOUT A5
   - Siguiente: Forward de la canasta entera (nunca elegir familias por el holdout); mirar si el resultado depende de 2020/2025/2026
   - Evidencia: `docs/research/primas_holdout_a6_20261209/RESULTADO.md`
+- **Canasta de 5 primas (reglas congeladas) en 2006-07 → 2010-12, meses DESC+REP que las fábricas nunca midieron: Sharpe 0,73 (t 1,32, p 0,094, 39 meses), con 2008 adentro** (`F-PRIMAS-PREMUESTRA-2006-2010`, 2026-12-09, agente)
+  - Efecto: Tercer período no usado con el mismo signo (desarrollo 1,12, holdout 1,02, pre-muestra 0,73); las familias rotan entre períodos (calendario: 1,22 / −0,44 / 1,30), 4 de 5 positivas en los tres. Posterior de la canasta 0,49 → 0,53
+  - Dónde: CME D1 con roll ajustado y ETF, 2006–2010, meses DESC+REP
+  - Siguiente: Operar la canasta entera, nunca la familia ganadora del tramo; forward
+  - Evidencia: `docs/research/primas_premuestra_20261209/RESULTADO.md`
+- **El combo cripto 1D + 4H (CM4 + XSMOM) tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot (2,28) pero no estaba en el libro de evidencia: ahora es la candidata CRIPTO_COMBO y reemplaza a CM4 y CRIPTO_V3 (los contiene: corr 0,87 y 0,59)** (`F-CRIPTO-COMBO-AL-LIBRO`, 2026-12-09, agente)
+  - Efecto: Posterior media 0,95, P(>0) 1,00 → PROBABLE; la vía cripto pasa de 0,61 a 0,99 y la de todo capital propio de 0,97 a 1,26. Correlación ≈ 0 con Carril 2, primas, motor y Macro RP
+  - Dónde: Binance USDT-M perpetuos PIT, diario + 4H
+  - Siguiente: Forward con costos reales de ejecución (con 40 pb el Sharpe cae a 1,0); revisar que cada resultado con holdout leído esté en el libro
+  - Evidencia: `docs/research/cripto_combo_holdout_a5_20261205/RESULTADO.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
