@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-405 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+406 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -255,6 +255,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MODELO_ASIA_NQ` | 2026-11-01 | ASIA_BOS_GAPS_NQ | 2161 | 2 | MODELO-ASIA-V2-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-NQ: PISTAS_VIVAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MOTOR_BUILDER` |  | BUILDER_V2_VALIDACION | 1 | — | — | F-MOTOR-BUILDER-REP-FX (NO_REPETIR) | `motor_builder_20261204` |
 | `MOTOR_ESTADOS` |  | CARRIL2_A5 | 2 | — | — | F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS (NO_REPETIR) | `motor_estados_20261209` |
+| `MOTOR_ESTADOS_EXTREMO` |  | MOTOR_ESTADOS_SALIDA, CARRIL2_A5 | — | — | — | — | `motor_estados_extremo_20261209` |
 | `MOTOR_ESTADOS_SALIDA` |  | MOTOR_ESTADOS, CARRIL2_A5 | 2 | — | — | F-MOTOR-ESTADOS-SALIDA-SIN-NOMINADOS (NO_REPETIR) | `motor_estados_salida_20261209` |
 | `MOTOR_MINI_BUILDER` |  | MINI_BUILDER | 1 | — | — | F-MOTOR-MINI-BUILDER-INDICES-REP (PISTA_VIVA); F-MOTOR-MINI-BUILDER-K68-REFUTADO (NO_REPETIR) | `motor_mini_builder_20261204` |
 | `MOTOR_MINI_BUILDER_INTRADIA` |  | MOTOR_MINI_BUILDER | 1 | — | — | F-MOTOR-MINI-BUILDER-INTRADIA-REFUTA (NO_REPETIR) | `motor_mini_builder_intradia_20261205` |
