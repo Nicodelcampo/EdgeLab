@@ -1,0 +1,51 @@
+# Inventario: qué tiene EdgeLab para sumar estrategias rentables y frecuencia sin esperar el forward (2026-12-09)
+
+Estado: VIGENTE — inventario y plan (no es un resultado). Pedido de Nico, 2026-12-09: «revisá en edgelab, artefactos, módulos,
+complementos, herramientas, técnicas, estrategias, motores, aprendizajes, generadores, simuladores que aporten, mejoren, encuentren nuevas
+estrategias y mejoren la frecuencia. Y evitando tener que ir a forward. importante: mas estrategias rentables, mas frecuencia».
+North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+
+## 1. Qué se hizo hoy con este pedido
+| Acción | Qué aportó | Dónde |
+|---|---|---|
+| **Combo cripto 1D + 4H al libro de evidencia** | Tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot (2,28) pero no estaba en el libro. Ahora es `CRIPTO_COMBO`: PROBABLE, media 0,95; vía cripto 0,61 → 0,99, vía de todo capital propio 0,97 → 1,26 | `LIBRO_EVIDENCIA.json`, `F-CRIPTO-COMBO-AL-LIBRO` |
+| **Pre-muestra 2006–2010 de la canasta de primas** | Las fábricas cortaban en 2011: 39 meses DESC+REP nunca medidos. Canasta 0,73 (t 1,32, no concluyente) con 2008 adentro; posterior 0,49 → 0,53 | `primas_premuestra_20261209/RESULTADO.md` |
+| **K68 en el Mini-Builder** | Su loader leía el continuo sin ajustar el roll (70 saltos ≈ 10× la barra de 1h). Corregido; REP se re-mide antes de abrir su holdout | `motor_mini_builder_k68_20261209/PREREGISTRO.md` |
+| Primas y motor V3-C por HOLDOUT-A6 (antes) | Canasta de primas 1,02 en el holdout (PROBABLE); motor 1,10 (informativa) | `primas_holdout_a6_20261209`, `motor_v3c_20261208/RESULTADO_HOLDOUT_A6.md` |
+
+## 2. De dónde sale la frecuencia con evidencia (lo que el repo ya midió)
+- **Amplitud, no velocidad.** Lo que paga con frecuencia es operar muchos activos a la vez: combo cripto (226 perpetuos, rebalanceo diario y
+  cada 4 horas), canasta de primas (posiciones diarias en 5 familias), Carril 2 (5 índices), motor V3-C (10 piezas). Cada una suma meses
+  positivos sin depender de una operación.
+- **Lo intradía de alta frecuencia sin mecanismo no paga neto.** Fábrica V4 de alta frecuencia (fade overnight, fixing de Londres, banda de
+  ruido no-equity): las tres descartadas con Sharpe −1,1 a −2,2. Mini-Builder intradía con bloques: refutado. Grillas intradía masivas:
+  `NO_REPETIR` (la fricción se come el bruto). No se repite.
+- **Única fuente intradía de alta frecuencia con evidencia de proceso:** el Mini-Builder como motor en NQ/ES/YM (≈ 3–9 operaciones por día
+  por índice en REP; eligió mejor que 39 nulas, p_Fisher 0,029). Hoy está bajo re-medición por K68; si sobrevive, es el próximo HOLDOUT A5.
+
+## 3. Evidencia sin forward que queda, ordenada por valor
+| # | Fuente | Candidata | Qué haría | Estado |
+|---|---|---|---|---|
+| 1 | Re-medición por integridad + HOLDOUT A5 sin abrir | Mini-Builder NQ/ES/YM (frecuencia alta) | Si REP con roll ajustado pasa Fisher: apertura del HOLDOUT A5 (≈ 54 meses 2008–2026, miles de operaciones: potencia alta) | **corriendo** |
+| 2 | HOLDOUT A5 sin abrir, lectura informativa (A6-2) | `MACRO_CTA_VRP_20Y` (MVC1) | 63 meses; posterior hoy 0,15 | pendiente |
+| 3 | HOLDOUT A5 sin abrir, A6-2 o A6-3 | `PRE_FOMC_LIMPIO_20Y` + `FAM_EVENTOS_FOMC_DRIFT` (mismo mecanismo) | lectura combinada de los eventos FOMC del holdout | pendiente (potencia individual 0,12) |
+| 4 | HOLDOUT A5 sin abrir | `EXTERNAS_ESCALA_A5` (Gaussian Trend H4 en índices y oro) | A6-3 combinando instrumentos del mismo mecanismo; RTY/EMD reservados como transferencia | pendiente |
+| 5 | HOLDOUT A5 sin abrir | `C2VZ_INTRADIA` (C2_VZ dentro de la sesión CME, apto prop) | REP 4/4 índices positivos, neto +0,034 R | pendiente |
+| 6 | Transferencia a instrumentos nunca medidos | Canasta de primas (más metales/energía, más regiones de dual momentum); combo cripto en más monedas | amplía N por mes y suma evidencia independiente | pendiente |
+| 7 | Revisión de que cada holdout leído esté en el libro | todas | el combo cripto estaba afuera; puede haber otros | pendiente |
+
+Reglas que no cambian: cada apertura se registra antes de leer, una por familia (A6 permite relectura sólo por un error de integridad),
+y nunca se elige con el holdout.
+
+## 4. Lo que el repo dice que NO aporta (no repetir)
+- Elegir por la curva de los últimos meses («2 meses → 3ro»): sin ganancia en 5 niveles de rigor (`F-DOS-MESES-TERCERO-SIN-GANANCIA`).
+- Builder SQX en FX y mejoras de selección del Mini-Builder sobre DESC (`F-MOTOR-BUILDER-REP-FX`, `F-MOTOR-MINI-BUILDER-MEJORAS-DESC`).
+- Elegir la familia de primas ganadora del momento: el ranking rota entre períodos (calendario 1,22 / −0,44 / 1,30).
+- Motor intradía unificado y motor swing para prop (`F-MOTOR-PROP-RETIROS`, `F-MOTOR-SWING-PROP`).
+
+## 5. Carteras al día (posterior del libro, `docs/cartera/EDGES_PROBABLES.md`)
+PROBABLE: CRIPTO_COMBO 0,95 · PRIMAS_CANASTA 0,53 · OFI 0,49 · CARRIL2 0,47 · MOTOR (V3-C, medio tamaño) 0,42 · MACRO_RP 0,30.
+Vía de todo capital propio: Sharpe esperado 1,26 (P(>0) 1,00). Operar con dinero real lo decide Nico.
+
+Aporte al referente: ordena lo que queda para sumar estrategias y frecuencia con datos que ya tenemos, y suma hoy dos candidatas PROBABLE
+(combo cripto, canasta de primas) sin forward.
