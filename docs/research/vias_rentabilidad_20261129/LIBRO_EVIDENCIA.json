@@ -97,13 +97,20 @@
      "sharpe": 0.09,
      "meses": 134,
      "h": 0.2
+    },
+    {
+     "fuente": "HOLDOUT A5 63 m 2006–2026-09, lectura informativa A6-2 (mvc1_holdout_a6_20261209), exceso de caja: Sharpe 0,55, t 1,26, p 0,10, IC 90 % −0,17 a 1,27; 36/63 meses positivos; se apoya en 2008, 2020 y 2022 (sin esos años 0,03), lo propio de una prima de tendencia",
+     "tipo": "holdout",
+     "sharpe": 0.55,
+     "meses": 63,
+     "h": 0.0
     }
    ],
    "pendientes": [
     {
-     "prueba": "HOLDOUT A5 sellado",
-     "meses": 63,
-     "cuando": "apertura con plan de potencia (K27)"
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "si pasa a operable"
     }
    ]
   },

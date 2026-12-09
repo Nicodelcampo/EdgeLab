@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (78)
+## PISTA_VIVA (79)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Binance USDT-M perpetuos PIT, diario + 4H
   - Siguiente: Forward con costos reales de ejecución (con 40 pb el Sharpe cae a 1,0); revisar que cada resultado con holdout leído esté en el libro
   - Evidencia: `docs/research/cripto_combo_holdout_a5_20261205/RESULTADO.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
+- **La tendencia CTA no-equity (MVC1) en su HOLDOUT A5 sellado, leída como informativa (A6-2) y en exceso de caja: Sharpe 0,55 (t 1,26, p 0,10), más alto que DESC+REP (0,24), apoyado en las crisis (2008, 2020, 2022)** (`F-MVC1-HOLDOUT-A6-INFORMATIVA`, 2026-12-09, agente)
+  - Efecto: Posterior 0,15 → 0,24 (P(>0) 0,88, PROBABLE); pesos en las vías ≈ 0 por correlación 0,49 con el motor V3-C; sin 2008/2020/2022 el Sharpe es 0,03
+  - Dónde: 15 ETF no-equity (bonos, metales, materias primas, monedas), diario escalonado
+  - Siguiente: Forward en exceso de caja como cobertura de crisis; no suma frecuencia; la apertura de MACRO_CTA_VRP_20Y está gastada
+  - Evidencia: `docs/research/mvc1_holdout_a6_20261209/RESULTADO.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP

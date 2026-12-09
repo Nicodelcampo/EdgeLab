@@ -1932,3 +1932,10 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP y HOLDOUT A5 (sin nominadas, no se leen); la palanca de salida «mantener hasta las 16:00 a favor del día» sobre
   Franklin/T.
 - Ver `docs/research/eod_momentum_m1_20261205/RESULTADO.md`.
+
+## 2026-12-09 — MVC1_HOLDOUT_A6 y libro de evidencia (SOM+Franklin)
+- **MEDIDO:** HOLDOUT A5 de MVC1 (`MACRO_CTA_VRP_20Y`, 63 meses), lectura informativa A6-2 en exceso de caja: Sharpe 0,55 (t 1,26,
+  p 0,10), NO_CONCLUYENTE; se apoya en 2008, 2020 y 2022. Posterior 0,15 → 0,24. La lectura A5 de `NQ_LARGOS_APERTURA` (2026-12-05) faltaba
+  en el libro: SOM_FRANKLIN 0,15 → 0,27.
+- **NO MEDIDO:** placebos de dirección de MVC1 (pregunta 2) y su forward; MVC2–MVC4 en el holdout (no se leen: no eran candidatas).
+- Ver `docs/research/mvc1_holdout_a6_20261209/RESULTADO.md`.

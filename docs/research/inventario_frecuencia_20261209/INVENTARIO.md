@@ -27,7 +27,7 @@ North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e
 | # | Fuente | Candidata | Qué haría | Estado |
 |---|---|---|---|---|
 | 1 | Re-medición por integridad + HOLDOUT A5 sin abrir | Mini-Builder NQ/ES/YM (frecuencia alta) | Si REP con roll ajustado pasa Fisher: apertura del HOLDOUT A5 (≈ 54 meses 2008–2026, miles de operaciones: potencia alta) | **corriendo** |
-| 2 | HOLDOUT A5 sin abrir, lectura informativa (A6-2) | `MACRO_CTA_VRP_20Y` (MVC1) | 63 meses; posterior hoy 0,15 | pendiente |
+| 2 | HOLDOUT A5 sin abrir, lectura informativa (A6-2) | `MACRO_CTA_VRP_20Y` (MVC1) | 63 meses; posterior hoy 0,15 | **hecho**: Sharpe 0,55 (t 1,26), NO_CONCLUYENTE, posterior 0,24; peso ≈ 0 (corr 0,49 con el motor) — `mvc1_holdout_a6_20261209` |
 | 3 | HOLDOUT A5 sin abrir, A6-2 o A6-3 | `PRE_FOMC_LIMPIO_20Y` + `FAM_EVENTOS_FOMC_DRIFT` (mismo mecanismo) | lectura combinada de los eventos FOMC del holdout | pendiente (potencia individual 0,12) |
 | 4 | HOLDOUT A5 sin abrir | `EXTERNAS_ESCALA_A5` (Gaussian Trend H4 en índices y oro) | A6-3 combinando instrumentos del mismo mecanismo; RTY/EMD reservados como transferencia | pendiente |
 | 5 | HOLDOUT A5 sin abrir | `C2VZ_INTRADIA` (C2_VZ dentro de la sesión CME, apto prop) | REP 4/4 índices positivos, neto +0,034 R | pendiente |
