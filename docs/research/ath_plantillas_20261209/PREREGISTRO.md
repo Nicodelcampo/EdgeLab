@@ -16,7 +16,7 @@ F-SQX-CATALOGO-NO (range breakout 13:00 en 6E/CL, inside bar H4 en GC/6J), F-C2-
 variantes); PISTA_VIVA: F-REVERSION-CORTA-APAGADA-2018 (IBS/TT positivas 2006–2017, ≈ 0 o negativas 2018–2025, pierden en crisis),
 F-CANASTA-CARRIL2-REPLICA, F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO-B (TT afuera de EE. UU. no supera al placebo desde 2009);
 EN_SEGUIMIENTO: F-CARRIL2-LOTE1-SIN-EVIDENCIA (MDE 0,14–0,21 R), F-FX-MACRO-FIX-20Y (reloj FX USDJPY pierde neto); PALANCA:
-F-LUCID-SIN-OVERNIGHT (Lucid no permite tenencia nocturna). Código: tools/carril2.py, edgelab/metasimu/roll_nt8.py,
+F-LUCID-SIN-OVERNIGHT (Lucid no permite tenencia nocturna). Código: el de Carril 2 (no usado acá), edgelab/metasimu/roll_nt8.py,
 edgelab/research/m1_intradia.py (ficha de `tools/antecedentes.py` + FACTORES.jsonl, 2026-12-09)
 
 Cambio respecto a falla previa:
@@ -101,6 +101,6 @@ se registra cuando haya datos). Paridad CFD: target-free sobre fechas de operaci
 ## Adenda 1 (2026-12-09, DESPUÉS de correr DESC y REP de IBS y DESC de ATR-oro)
 Las guardas de LECTURA-A1 (enmienda firmada el 2026-12-08) llegaron a esta rama con el rebase posterior a la corrida; el conteo original
 (3 pruebas) se había aceptado antes. Se agregan las líneas exigidas describiendo lo que efectivamente se hizo, sin cambiar la corrida:
-K68: excluye — tools/carril2.py sólo se cita como antecedente; esta corrida no lo usa y ajusta el roll con edgelab.metasimu.roll_nt8 (razón).
+K68: excluye — el código de Carril 2 sólo se citaba como antecedente (la cita a su archivo se reemplazó por texto en esta adenda); esta corrida no lo usa y ajusta el roll con edgelab.metasimu.roll_nt8 (razón).
 Pregunta 1: ¿gana? serie mensual de R neto en meses REP de A5 (no usados para elegir; las reglas son de terceros y fijas), BH q 0,10 sobre la familia de 3 pruebas (IBS-NQ, ATR-GC, RB-USDJPY), `lectura_dos_preguntas.pregunta_gana`.
 Pregunta 2: ¿de dónde? placebo de momento con el mismo lado (entrada en día/vela al azar del mismo año, mismo lado o lado de la vela, misma salida) en R por operación; no se corrió el placebo de dirección al azar ni la exposición continua equivalente (pendiente, declarado).
