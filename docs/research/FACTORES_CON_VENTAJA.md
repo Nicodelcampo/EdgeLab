@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (74)
+## PISTA_VIVA (76)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exceso 1,10 (t 2,26, IC90 0,30–2,08) en 51 meses no usados; el selector le gana al azar del mismo pozo (p 0,015)** (`F-MOTOR-V3C-HOLDOUT-A6`, 2026-12-09, agente)
+  - Efecto: Lectura informativa (potencia 0,07, relectura 2): sube la posterior del motor a media 0,42, P(>0) 0,91; el tamaño sigue a la mitad por la regla pre-registrada de V3-C
+  - Dónde: 39 ETF D1 y canastas, orígenes 2010–2026, meses HOLDOUT A5 < 2026-10-01
+  - Siguiente: Forward de la cartera V3-C del origen 2026 a medio tamaño 12 meses; la ventana ya tiene 2 lecturas: A6-1 deja una relectura más, sólo por un K nuevo que afecte al motor, nunca por el resultado
+  - Evidencia: `docs/research/motor_v3c_20261208/RESULTADO_HOLDOUT_A6.md`
+- **Canasta de pesos iguales de 5 primas con mecanismo conocido (calendario, estacionalidad metales/energía, crédito, dual momentum, bonos/metales), roll ajustado: Sharpe en exceso 1,02 (t 2,03, IC90 0,11–2,03) en 48 meses HOLDOUT A5 no usados, contra 1,12 de desarrollo** (`F-PRIMAS-CANASTA-HOLDOUT-A6`, 2026-12-09, agente)
+  - Efecto: Entra al libro como PRIMAS_CANASTA: posterior media 0,49, P(>0) 0,97 → PROBABLE; la familia de calendario (la mejor del desarrollo, 1,22) da −0,44 en el holdout: el ranking de familias no replicó, la canasta sí
+  - Dónde: CME D1 con roll ajustado y ETF, 2011–2026-09, meses HOLDOUT A5
+  - Siguiente: Forward de la canasta entera (nunca elegir familias por el holdout); mirar si el resultado depende de 2020/2025/2026
+  - Evidencia: `docs/research/primas_holdout_a6_20261209/RESULTADO.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP

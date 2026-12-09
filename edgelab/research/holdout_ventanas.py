@@ -153,8 +153,9 @@ A6_H_POR_RELECTURA = 0.15
 ERRORES_AFECTADOS = Path(__file__).resolve().parents[2] / "config/errores_afectados.json"
 
 
-def lecturas_previas(familia: str, ancestros: tuple = (), libro: Path = LIBRO) -> int:
+def lecturas_previas(familia: str, ancestros: tuple = (), libro: Path | None = None) -> int:
     """Aperturas vigentes de la familia y de los ancestros que leyeron la misma ventana (linaje declarado por quien llama)."""
+    libro = LIBRO if libro is None else libro
     return sum(len(aperturas_vigentes(f, libro)) for f in (familia, *ancestros))
 
 
@@ -164,11 +165,13 @@ def alfa_a6(i_lectura: int, alfa: float | None = None) -> float:
 
 
 def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, plan: dict, ancestros: tuple = (),
-                          motivo_k: str | None = None, informativa: bool = False, libro: Path = LIBRO,
-                          errores: Path = ERRORES_AFECTADOS, ahora=None) -> dict:
+                          motivo_k: str | None = None, informativa: bool = False, libro: Path | None = None,
+                          errores: Path | None = None, ahora=None) -> dict:
     """Registra una lectura bajo A6 ANTES de calcular. Primera lectura: sólo si `informativa` (A6-2; si no, `registrar_apertura`).
     Relectura (hay lecturas previas en la familia o sus ancestros): exige `motivo_k` registrado en `errores_afectados.json` con la
     familia (o un ancestro) en `familias`, a lo sumo A6_RELECTURAS_MAX relecturas, y `plan['alfa']` ≤ α / 2^(i-1)."""
+    libro = LIBRO if libro is None else libro
+    errores = ERRORES_AFECTADOS if errores is None else errores
     if any(r["cid"] == cid for r in aperturas_vigentes(familia, libro)):
         return {}
     prev = lecturas_previas(familia, ancestros, libro)
@@ -197,9 +200,10 @@ def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, pl
 
 
 def registrar_apertura_combinada(familias: list, cid: str, desde: int, n_fijo: int, *, plan: dict, informativa: bool = False,
-                                 libro: Path = LIBRO, ahora=None) -> list:
+                                 libro: Path | None = None, ahora=None) -> list:
     """A6-3: varias familias del mismo mecanismo con UNA prueba combinada (declarada en el pre-registro). Exige que ninguna se haya
     abierto, potencia COMBINADA ≥ 0,8 (o `informativa`, A6-2). Consume la apertura de cada familia."""
+    libro = LIBRO if libro is None else libro
     for f in familias:
         if aperturas_vigentes(f, libro): raise ValueError(f"{f}: ya abierta; A6-3 combina sólo familias sin abrir")
     if plan.get("problemas") and not informativa: raise ValueError(f"{cid}: no se abre: " + "; ".join(plan["problemas"]))

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fecha": "2026-11-29",
+ "fecha": "2026-12-09",
  "pedido": "Nico, 2026-11-29: «Estas siendo demasiado estricto. Instala en edgelab los edges muy probables y los metodos o estrategias en los que fuiste demasiado fulminante (sin ser complaciente)»",
  "que_es": "Nivel OPERATIVO, no de validación: ordena qué se opera y con qué tamaño según la probabilidad posterior de ventaja (libro de evidencia), en vez de un umbral binario confirmado/no confirmado. No cambia gates, FDR, holdout ni el protocolo de apertura. No es «promovido»: los edges promovidos siguen en 0 hasta pasar los gates. Operar con dinero real lo decide Nico.",
  "criterios": {
@@ -32,13 +32,18 @@
   },
   "MOTOR_V2": {
    "via": "A_SWING_PERSONAL",
-   "ejecucion": "cartera V3-C del origen 2026 (motor_v3c_20261208: sin CME sin ajuste de roll ni H1, K70; topes ≤ 2 por activo, ≤ 4 por arquetipo) en ETF, A MEDIO TAMAÑO 12 meses (la mitad del Sharpe de V3-T era artefacto); regenerar 2027-01-01",
+   "ejecucion": "cartera V3-C del origen 2026 (motor_v3c_20261208: sin CME sin ajuste de roll ni H1, K70; topes ≤ 2 por activo, ≤ 4 por arquetipo) en ETF, A MEDIO TAMAÑO 12 meses aunque la posterior dé más (regla pre-registrada de V3-C por K70; la relectura A6 del HOLDOUT A5, 1,10, es informativa y no cambia el tamaño); regenerar 2027-01-01",
    "refuta": "12 m de forward en exceso de caja <= 0; verificar antes SHY con retorno total independiente"
   },
   "MACRO_RP": {
    "via": "A_SWING_PERSONAL",
    "ejecucion": "ETF (RP4: rotación curva/crédito, casi neutral en exposición); K66 medido",
    "refuta": "12 m de forward en exceso de caja <= 0"
+  },
+  "PRIMAS_CANASTA": {
+   "via": "A_SWING_PERSONAL",
+   "ejecucion": "las 5 reglas de tools/forward_mensual.FABRICA_PRIMAS a pesos iguales (micros CME con roll ajustado + ETF), 1x; tamaño por la posterior; nunca elegir familias por su número en el holdout",
+   "refuta": "12 m de forward en exceso de caja <= 0 (tramo sellado en Kaggle, edgelab-holdout-sellado/primas_diarias)"
   },
   "NQ_TR": {
    "via": "C_PROP_INTRADIA",

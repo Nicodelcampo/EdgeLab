@@ -39,6 +39,8 @@ Episodios: años positivos 11/16; peores 2018 (−2,7 %), 2015 (−2,5 %) y 2023
 ## Qué implica
 - **El 0,84 del HOLDOUT A5 de V2 también incluía esas series** (mismo caché). No se puede volver a leer ese holdout con el pozo corregido:
   la apertura de la familia ya se usó. La confirmación del motor corregido es su forward.
+  **Superado el 2026-12-09:** con HOLDOUT-A6 firmado, la ventana se releyó por integridad (A6-1, relectura 2, informativa):
+  V3-C da 1,10 en esos 51 meses ([RESULTADO_HOLDOUT_A6.md](RESULTADO_HOLDOUT_A6.md)); el medio tamaño de acá se mantiene.
 - El motor que se transfiere al experimento de «2 meses → 3ro» es V3-C.
 
 Aporte al referente: se sacó del motor una ventaja que era artefacto de datos (mitad del Sharpe) y se midió que el selector agrega sobre el

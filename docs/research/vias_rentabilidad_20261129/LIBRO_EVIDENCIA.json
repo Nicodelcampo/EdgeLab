@@ -1,6 +1,6 @@
 {
  "version": 6,
- "fecha": "2026-11-29",
+ "fecha": "2026-12-09",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
  "candidatas": [
@@ -309,6 +309,14 @@
      "tipo": "seleccion",
      "sharpe": 0.223,
      "meses": 144
+    },
+    {
+     "fuente": "V3-C, relectura 2 del HOLDOUT A5 por HOLDOUT-A6 (A6-1 por K69/K70 + A6-2 informativa, potencia 0,07), 51 m, regla congelada, exceso de caja, IC90 0,30-2,08; azar del pozo -0,01, p 0,015 (motor_v3c_20261208/RESULTADO_HOLDOUT_A6.json)",
+     "tipo": "holdout",
+     "sharpe": 1.095,
+     "meses": 51,
+     "h": 0.0,
+     "relectura": 2
     }
    ],
    "pendientes": [
@@ -458,6 +466,38 @@
      "prueba": "forward desde 2026-12 con la regla congelada",
      "meses": 12,
      "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "PRIMAS_CANASTA",
+   "mecanismo": "canasta de pesos iguales de 5 primas con mecanismo conocido (calendario de flujos, estacionalidad metales/energía, rotación de crédito, momentum dual global, momentum bonos/metales), CME D1 con roll ajustado (K71) y ETF, exceso de caja",
+   "lugar": "swing personal",
+   "prior": {
+    "mu0": 0.3,
+    "tau": 0.3,
+    "por_que": "primas de riesgo con mecanismo documentado (pre-registro primas_holdout_a6_20261209)"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 141 m, roll ajustado (primas_holdout_a6_20261209/POTENCIA.json; reglas de la fábrica elegidas acá)",
+     "tipo": "seleccion",
+     "sharpe": 1.123,
+     "meses": 141
+    },
+    {
+     "fuente": "HOLDOUT A5 48 m, apertura combinada informativa HOLDOUT-A6 (A6-3 + A6-2, potencia 0,30), IC90 0,11-2,03, Stouffer z 1,99 (primas_holdout_a6_20261209/RESULTADO.json)",
+     "tipo": "holdout",
+     "sharpe": 1.017,
+     "meses": 48,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward en papel de la canasta",
+     "meses": 12,
+     "cuando": "desde ya (tramo sellado en Kaggle)"
     }
    ]
   }
@@ -610,6 +650,38 @@
   "TESOROS_FIN_MES_LARGO|MOTOR_V2": {
    "r": 0.3,
    "fuente": "NO MEDIDA: el motor elige TOM en SHY/IEI"
+  },
+  "PRIMAS_CANASTA|CARRIL2": {
+   "r": 0.289,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 141 meses DESC+REP, IC90 [0.156, 0.411]"
+  },
+  "PRIMAS_CANASTA|MACRO_RP": {
+   "r": 0.306,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 141 meses DESC+REP, IC90 [0.175, 0.427]"
+  },
+  "PRIMAS_CANASTA|MVC1": {
+   "r": 0.315,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 141 meses DESC+REP, IC90 [0.184, 0.435]"
+  },
+  "PRIMAS_CANASTA|CM4": {
+   "r": -0.078,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.305, 0.158]"
+  },
+  "PRIMAS_CANASTA|OFI": {
+   "r": -0.024,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.256, 0.21]"
+  },
+  "PRIMAS_CANASTA|CRIPTO_V3": {
+   "r": 0.098,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.139, 0.323]"
+  },
+  "PRIMAS_CANASTA|NQ_TR": {
+   "r": -0.129,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 51 meses DESC+REP, IC90 [-0.351, 0.107]"
+  },
+  "PRIMAS_CANASTA|MOTOR_V2": {
+   "r": 0.207,
+   "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 135 meses DESC+REP, IC90 [0.067, 0.339]"
   }
  },
  "vias": [
@@ -623,7 +695,8 @@
     "FXF3",
     "PRE_FOMC",
     "MOTOR_V2",
-    "TESOROS_FIN_MES_LARGO"
+    "TESOROS_FIN_MES_LARGO",
+    "PRIMAS_CANASTA"
    ]
   },
   {
@@ -677,7 +750,8 @@
     "OFI",
     "CM4",
     "CRIPTO_V3",
-    "TESOROS_FIN_MES_LARGO"
+    "TESOROS_FIN_MES_LARGO",
+    "PRIMAS_CANASTA"
    ]
   },
   {

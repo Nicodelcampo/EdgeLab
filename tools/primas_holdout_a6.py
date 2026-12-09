@@ -6,6 +6,7 @@ Pre-registro: docs/research/primas_holdout_a6_20261209/PREREGISTRO.md. Familias 
 FAM_BONOS_METALES_MOM_ACTIVO. Datos: primas diarias de desarrollo (artifacts/datos/primas_diarias_dev_20261208, procedencia) y CME D1
 ajustado por roll (K68/K71).
 
+    python tools/primas_holdout_a6.py correlaciones  # descriptivo DESC+REP contra las patas del libro (no suma pruebas)
     python tools/primas_holdout_a6.py potencia     # sólo DESC+REP: Sharpe por familia y de la canasta, sensibilidad al roll, potencia
     python tools/primas_holdout_a6.py leer         # registra la apertura combinada ANTES de calcular y lee los meses HOLDOUT A5
 """
@@ -125,5 +126,21 @@ def leer() -> dict:
     return res
 
 
+def correlaciones() -> dict:
+    """Descriptivo, sólo DESC+REP (no suma pruebas): correlación mensual de la canasta con las patas del libro, para las vías."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import correlaciones_vias_20261129 as CV
+    df = series_diarias()
+    c = canasta(mensual(df, np.isin(bloques(df.index), ("DESC", "REP"))))
+    patas = {k: v for k, v in CV.series().items() if k != "MOTOR_V2"}
+    v3c = pd.read_csv(ROOT / "docs/research/motor_v3c_20261208/SERIES_MENSUALES.csv", index_col=0)["V3-C"]
+    v3c.index = pd.PeriodIndex(v3c.index, freq="M")
+    patas["MOTOR_V2"] = v3c
+    res = {f"PRIMAS_CANASTA|{k}": CV.corr_ic(c, v) for k, v in patas.items()}
+    (OUT / "CORRELACIONES.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+    return res
+
+
 if __name__ == "__main__":
-    {"potencia": potencia, "leer": leer}[sys.argv[1]]()
+    {"potencia": potencia, "leer": leer, "correlaciones": correlaciones}[sys.argv[1]]()
