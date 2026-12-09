@@ -8,6 +8,7 @@ Pre-registro: docs/research/motor_estados_20261209/PREREGISTRO.md. Reutiliza `da
   python tools/motor_estados.py correr   # operaciones de las tres acciones (largo, corto) en cada estado → OPS.csv.gz (DESC y REP)
   python tools/motor_estados.py desc     # nominación por estado en DESC (BH q 0,10) → DESC.json (commitear antes de rep)
   python tools/motor_estados.py rep      # canasta de los estados nominados en REP, placebo de etiquetas → REP.json
+  python tools/motor_estados.py correr|desc|rep salida   # MOTOR_ESTADOS_SALIDA (motor_estados_salida_20261209): salida por señal
 
 Estado del día t (al cierre, sin mirar t+1): IBS = (c − l)/(h − l) en tercios fijos a < 1/3 ≤ b ≤ 2/3 < c; rango: expansión si
 (h − l) > 1,2 × ATR20(t−1). H9: IBS(t−1)·IBS(t) (9 estados). H18: H9 × expansión(t) (18 estados).
@@ -35,6 +36,13 @@ EXPANSION = 1.2
 SL_ATR = 1.0
 N_PLACEBO = 1000
 SEMILLA = 20261209
+SALIDA = False      # MOTOR_ESTADOS_SALIDA: salida por señal (largo: c > h(t−1) o IBS > 0,8; corto: c < l(t−1) o IBS < 0,2), tope 10, stop 1,5 ATR
+
+
+def _modo_salida():
+    global DIR, PRE, FAM, SALIDA, SL_ATR
+    DIR = ROOT / "docs/research/motor_estados_salida_20261209"; PRE = "docs/research/motor_estados_salida_20261209/PREREGISTRO.md"
+    FAM = "MOTOR_ESTADOS_SALIDA"; SALIDA = True; SL_ATR = 1.5
 _N = NormalDist()
 
 
@@ -63,9 +71,15 @@ def correr() -> None:
     for inst in INST:
         B, m1 = barras_futuro(inst, "D1", PRE, con_m1=True); B = B.reset_index(drop=True)
         E = estados(B); f = B.fecha.to_numpy()
-        for lado in (1, -1):
-            sig = dict(lado=np.where(E.H9.to_numpy() != "", lado, 0).astype(int), tipo="mkt", sl=SL_ATR * E.atr.to_numpy(),
+        grupos = [(H, E[H].to_numpy() == e) for H in ("H9", "H18") for e in sorted(set(E[H]) - {""})] if SALIDA \
+            else [("", E.H9.to_numpy() != "")]                               # con tenencia de varios días, cada estado por separado
+        for (grupo, mask), lado in ((g, ld) for g in grupos for ld in (1, -1)):
+            sig = dict(lado=np.where(mask, lado, 0).astype(int), tipo="mkt", sl=SL_ATR * E.atr.to_numpy(),
                        tp=np.nan, tope=1)
+            if SALIDA:                                                       # salida por señal al cierre (Carril 2: IBS / TT)
+                hh, ll, cc = (B[k].to_numpy(float) for k in "hlc"); ib = (cc - ll) / np.maximum(hh - ll, 1e-12)
+                sig.update(tope=10, salida=lambda i, ld: bool((cc[i] > hh[i - 1]) or (ib[i] > 0.8)) if ld == 1
+                           else bool((cc[i] < ll[i - 1]) or (ib[i] < 0.2)))
             O = Q.simular(B, sig, viernes=False, m1=m1)
             if not len(O): continue
             i_sen = O.i0.to_numpy() - 1                                  # barra de la señal (estado conocido al cierre)
@@ -74,14 +88,14 @@ def correr() -> None:
             O["R"] = (O.lado * (O.salida_px - O.entrada) - fr) / rg
             O["H9"], O["H18"] = E.H9.to_numpy()[i_sen], E.H18.to_numpy()[i_sen]
             O["fecha_senal"] = f[i_sen]; O["fecha_salida"] = f[np.minimum(O.i0 + O.barras - 1, len(f) - 1)]
-            O["inst"] = inst; partes.append(O[(rg > 0) & (O.H9 != "")])
+            O["inst"] = inst; O["H"] = grupo; partes.append(O[(rg > 0) & (O.H9 != "")])
         print(inst, flush=True)
     T = pd.concat(partes, ignore_index=True)
     bl = {int(x): a5_bloque(int(x)) for x in pd.unique(np.r_[T.fecha.to_numpy(), T.fecha_salida.to_numpy()])}
     T["bloque"] = T.fecha.map(bl); T["bloque_salida"] = T.fecha_salida.map(bl)
     T = T[(T.fecha_salida <= FIN) & T.bloque.isin(["DESC", "REP"]) & (T.bloque == T.bloque_salida)]
     assert not T.bloque_salida.isin(["HOLDOUT", "EMBARGO"]).any()
-    cols = ["inst", "fecha", "fecha_senal", "fecha_salida", "lado", "H9", "H18", "R", "bloque"]
+    cols = ["inst", "fecha", "fecha_senal", "fecha_salida", "lado", "H9", "H18", "R", "bloque"] + (["H"] if SALIDA else [])
     T[cols].to_csv(DIR / "OPS.csv.gz", index=False)
     print(T.groupby(["bloque", "lado"]).size().to_string())
 
@@ -104,12 +118,22 @@ def _bh(p: dict, q=0.10) -> set:
 def desc() -> None:
     T = pd.read_csv(DIR / "OPS.csv.gz"); D = T[T.bloque == "DESC"]; out = {}
     for H in ("H9", "H18"):
-        L = D[D.lado == 1]; filas, p = {}, {}
+        L = D[(D.lado == 1) & ((D.H == H) if "H" in D else True)]; filas, p = {}, {}
         for e, g in L.groupby(H):
             m, se = _media_sesion(g.fecha.to_numpy(), g.R.to_numpy())
             if not np.isfinite(se) or se <= 0: continue
             z = m / se; filas[e] = dict(n=int(len(g)), R_largo=m, se=se, z=z)
             p[e] = 2 * (1 - _N.cdf(abs(z)))                                  # dos colas: largo o corto
+        if SALIDA:                                    # el corto tiene su propia salida: cada lado se mide, una cola, BH sobre estados × lados
+            filas, p = {}, {}
+            for (e, ld), g in D[D.H == H].groupby([H, "lado"]):
+                m, se = _media_sesion(g.fecha.to_numpy(), g.R.to_numpy())
+                if not np.isfinite(se) or se <= 0: continue
+                k = f"{e}|{ld:+d}"; filas[k] = dict(n=int(len(g)), R=m, se=se, z=m / se); p[k] = 1 - _N.cdf(m / se)
+            nomk = _bh(p); nominados = {}
+            for k in sorted(nomk, key=lambda k: -filas[k]["z"]):
+                e, ld = k.split("|"); nominados.setdefault(e, int(ld))
+            out[H] = dict(estados=filas, nominados=nominados, q=0.10, m=len(p)); continue
         nom = _bh(p)
         out[H] = dict(estados=filas, nominados={e: (1 if filas[e]["z"] > 0 else -1) for e in sorted(nom)}, q=0.10, m=len(p))
     (DIR / "DESC.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -124,7 +148,9 @@ def _canasta_mensual(R: pd.DataFrame, nom: dict, H: str) -> pd.Series:
 def rep() -> None:
     T = pd.read_csv(DIR / "OPS.csv.gz"); R = T[T.bloque == "REP"].copy(); dsc = json.loads((DIR / "DESC.json").read_text())
     rng = np.random.default_rng(SEMILLA); out, p = {}, {}
+    R0 = R
     for H in ("H9", "H18"):
+        R = R0[R0.H == H] if "H" in R0 else R0
         nom = {k: int(v) for k, v in dsc[H]["nominados"].items()}
         if not nom: out[H] = dict(nominados=0); continue
         m = _canasta_mensual(R, nom, H); x = m.to_numpy()
@@ -147,4 +173,5 @@ def rep() -> None:
 
 
 if __name__ == "__main__":
+    if sys.argv[2:3] == ["salida"]: _modo_salida()
     {"correr": correr, "desc": desc, "rep": rep}[sys.argv[1]]()
