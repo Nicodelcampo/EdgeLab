@@ -27,8 +27,8 @@ import java.util.*;
  */
 public class EdgeLabHoldoutDownloader implements IStrategy {
 
-    @Configurable("Simbolos separados por coma (vacio = los 7 de EdgeLab)")
-    public String symbolsCsv = "USSC2000IDXUSD";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
+    @Configurable("Simbolos separados por coma; opcional SIMBOLO:desde:hasta por simbolo (vacio = usa Desde/Hasta)")
+    public String symbolsCsv = "USDJPY:2016-01-01:2022-12-31,DEUIDXEUR:2016-01-01:";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
 
     @Configurable("Desde UTC inclusive (yyyy-MM-dd)")
     public String fromDay = "2017-01-01";
@@ -60,7 +60,16 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
         this.history = ctx.getHistory();
         this.console = ctx.getConsole();
 
-        List<Instrument> instruments = resolveInstruments(symbolsCsv);
+        Map<String, String[]> rangos = new HashMap<String, String[]>();
+        StringBuilder limpio = new StringBuilder();
+        for (String tok : symbolsCsv.split(",")) {
+            String[] p = tok.trim().split(":", -1);
+            if (p[0].isEmpty()) continue;
+            if (limpio.length() > 0) limpio.append(",");
+            limpio.append(p[0]);
+            if (p.length == 3) rangos.put(p[0].trim().toUpperCase(Locale.ROOT).replace("/", "").replace(".", ""), new String[]{p[1].trim(), p[2].trim()});
+        }
+        List<Instrument> instruments = resolveInstruments(limpio.toString());
         if (instruments.isEmpty()) {
             console.getErr().println("EdgeLabHoldoutDownloader: ningun instrumento valido en '" + symbolsCsv + "'");
             ctx.stop();
@@ -94,6 +103,15 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
         for (Instrument inst : instruments) {
             if (context.isStopped()) break;
             String instName = inst.name().replace("/", "");
+            long dA = d0, dZ = d1;
+            String[] rg = rangos.get(instName.toUpperCase(Locale.ROOT).replace(".", ""));
+            if (rg != null) {
+                try {
+                    if (!rg[0].isEmpty()) dA = f.parse(rg[0]).getTime();
+                    if (!rg[1].isEmpty()) dZ = f.parse(rg[1]).getTime();
+                } catch (Exception e) { console.getErr().println("Rango invalido para " + instName); continue; }
+            }
+            console.getOut().println(instName + ": " + f.format(new Date(dA)) + " .. " + f.format(new Date(dZ)));
             File baseDev = new File(outDir, instName);
             File baseHo = new File(holdoutDir, instName);
             boolean selloEscrito = false;
@@ -102,7 +120,7 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
             int diasOk = 0;
             long totalTicksInst = 0;
 
-            for (long day = d0; day <= d1; day += 86400_000L) {
+            for (long day = dA; day <= dZ; day += 86400_000L) {
                 if (context.isStopped()) {
                     console.getOut().println("DETENIDA por usuario en " + instName + " " + f.format(new Date(day)));
                     break;
@@ -158,6 +176,8 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
                 if (!list.contains(inst)) list.add(inst);
             } catch (IllegalArgumentException e) {
                 Instrument inst = Instrument.fromString(tok.trim());
+                if (inst == null && s.endsWith("IDXEUR")) inst = Instrument.fromString(s.substring(0, s.length() - 6) + ".IDX/EUR");
+                if (inst == null && s.endsWith("IDXUSD") && !s.startsWith("USSC2000")) inst = Instrument.fromString(s.substring(0, s.length() - 6) + ".IDX/USD");
                 if (inst == null && s.startsWith("USSC2000")) {   // Russell: el nombre exacto varia segun version de la API
                     for (String alt : new String[]{"USSC2000.IDX/USD", "US2000.IDX/USD", "USA2000.IDX/USD"}) {
                         inst = Instrument.fromString(alt);
