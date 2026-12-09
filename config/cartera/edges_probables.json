@@ -22,13 +22,18 @@
   },
   "CM4": {
    "via": "B_CRIPTO_PERPETUOS",
-   "ejecucion": "Binance USDT-M, cohortes escalonadas 5 días, mínimo ≈ USD 2.500–3.500",
-   "refuta": "HOLDOUT A5 de 18 m (si se abre) <= 0, o 12 m de forward <= 0"
+   "ejecucion": "contenida en CRIPTO_COMBO (corr 0,87): no se opera aparte",
+   "refuta": "la de CRIPTO_COMBO (su HOLDOUT A5 ya se leyó dentro del combo)"
   },
   "OFI": {
    "via": "B_CRIPTO_PERPETUOS",
    "ejecucion": "Binance USDT-M (en perpetuos la pata vendida es operable)",
    "refuta": "12 m de forward <= 0"
+  },
+  "CRIPTO_COMBO": {
+   "via": "B_CRIPTO_PERPETUOS",
+   "ejecucion": "Binance USDT-M: 50 % diario (CM4 eficiencia×conteo + XSMOM, escalonado 5/10 d) + 50 % 4H (CM4 + XSMOM 42 barras, control de short-squeeze), neutral, taker o post-only calibrado; reemplaza a CM4 y CRIPTO_V3 (los contiene)",
+   "refuta": "12 m de forward <= 0 con costos reales de ejecución; Sharpe con 40 pb ya cae a 1,0: si el costo real supera 25 pb, reducir"
   },
   "MOTOR_V2": {
    "via": "A_SWING_PERSONAL",
@@ -72,7 +77,7 @@
   },
   "CRIPTO_V3": {
    "via": "B_CRIPTO_PERPETUOS",
-   "ejecucion": "redundante con CM4 (corr 0,54)",
+   "ejecucion": "contenida en CRIPTO_COMBO (corr 0,59): no se opera aparte",
    "refuta": "forward"
   },
   "FXF3": {

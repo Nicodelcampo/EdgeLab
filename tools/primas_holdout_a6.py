@@ -6,6 +6,7 @@ Pre-registro: docs/research/primas_holdout_a6_20261209/PREREGISTRO.md. Familias 
 FAM_BONOS_METALES_MOM_ACTIVO. Datos: primas diarias de desarrollo (artifacts/datos/primas_diarias_dev_20261208, procedencia) y CME D1
 ajustado por roll (K68/K71).
 
+    python tools/primas_holdout_a6.py premuestra     # 2006-07..2010-12 DESC+REP, nunca medido por las fábricas (pre-registro propio)
     python tools/primas_holdout_a6.py correlaciones  # descriptivo DESC+REP contra las patas del libro (no suma pruebas)
     python tools/primas_holdout_a6.py potencia     # sólo DESC+REP: Sharpe por familia y de la canasta, sensibilidad al roll, potencia
     python tools/primas_holdout_a6.py leer         # registra la apertura combinada ANTES de calcular y lee los meses HOLDOUT A5
@@ -31,8 +32,8 @@ FAMILIAS = ("FAM_CALENDARIO_FLUJOS", "FAM_ESTAC_METALES_ENERGIA", "FAM_CREDITO_F
 FRACCION_EFECTO = 0.5          # elegidas en un tamiz entre varias familias: mitad del efecto de desarrollo (K27)
 
 
-def series_diarias(ajuste: str | None = None) -> pd.DataFrame:
-    """net_1x diario de las 5 familias, 2011 → 2026-09-30, SIN máscara (quien llama decide qué bloques mira)."""
+def series_diarias(ajuste: str | None = None, desde: str = "2011-01-01") -> pd.DataFrame:
+    """net_1x diario de las 5 familias, `desde` → 2026-09-30, SIN máscara (quien llama decide qué bloques mira)."""
     from edgelab import fabrica_primas_prop as F1
     from edgelab import fabrica_primas_prop_v2 as F2
     from edgelab import fabrica_frecuente_prop_v4 as F4
@@ -51,7 +52,7 @@ def series_diarias(ajuste: str | None = None) -> pd.DataFrame:
         "FAM_BONOS_METALES_MOM_ACTIVO": F4.generar_bonos_metales_mom_activo(y4, cboe),
     }
     df = pd.DataFrame({k: v["net_1x"] for k, v in fam.items()}).sort_index()
-    df = df[(df.index >= "2011-01-01") & (df.index <= "2026-09-30")]
+    df = df[(df.index >= desde) & (df.index <= "2026-09-30")]
     return df
 
 
@@ -126,6 +127,38 @@ def leer() -> dict:
     return res
 
 
+PRE_DIR = ROOT / "docs/research/primas_premuestra_20261209"
+CID_PRE = "primas_premuestra_20261209"
+
+
+def premuestra() -> dict:
+    """Pre-muestra 2006-07 → 2010-12, sólo meses DESC+REP (las fábricas midieron desde 2011; HOLDOUT de esos años sigue sellado).
+    Cada familia entra desde su primer mes con retorno distinto de cero (calentamiento); la canasta promedia las activas."""
+    from edgelab.research.lectura_dos_preguntas import leer_familia
+    from registro_global import exigir_contada
+    exigir_contada(PRE_DIR / "PREREGISTRO.md")
+    df = series_diarias(desde="2006-07-01")
+    df = df[df.index <= "2010-12-31"]
+    blq = bloques(df.index)
+    m = mensual(df, np.isin(blq, ("DESC", "REP")))
+    for k in FAMILIAS:                                  # calentamiento: NaN hasta el primer mes con retorno
+        nz = m[k].fillna(0).ne(0)
+        if nz.any(): m.loc[m.index < m.index[nz.argmax()], k] = np.nan
+        else: m[k] = np.nan
+    c = canasta(m).dropna()
+    prim = leer_familia({"CANASTA": c.to_numpy()}, no_usados_para_elegir=True, q=0.05)["CANASTA"]
+    fam = leer_familia({k: m[k].dropna().to_numpy() for k in FAMILIAS if m[k].notna().sum() >= 12},
+                       no_usados_para_elegir=True, q=0.10)
+    res = dict(cid=CID_PRE, ventana="2006-07..2010-12 DESC+REP", canasta=dict(_st(c), **{k: prim[k] for k in ("p", "ic90", "mde", "estado")}),
+               familias={k: dict(_st(m[k]), inicio=str(m[k].first_valid_index()), **{x: fam[k][x] for x in ("estado", "p", "ic90")})
+                         for k in fam},
+               meses=[str(p) for p in c.index], serie_canasta=[round(float(x), 6) for x in c.to_numpy()])
+    PRE_DIR.mkdir(parents=True, exist_ok=True)
+    (PRE_DIR / "RESULTADO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in res.items() if k not in ("meses", "serie_canasta")}, indent=1, ensure_ascii=False, default=str))
+    return res
+
+
 def correlaciones() -> dict:
     """Descriptivo, sólo DESC+REP (no suma pruebas): correlación mensual de la canasta con las patas del libro, para las vías."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -143,4 +176,4 @@ def correlaciones() -> dict:
 
 
 if __name__ == "__main__":
-    {"potencia": potencia, "leer": leer, "correlaciones": correlaciones}[sys.argv[1]]()
+    {"potencia": potencia, "leer": leer, "correlaciones": correlaciones, "premuestra": premuestra}[sys.argv[1]]()

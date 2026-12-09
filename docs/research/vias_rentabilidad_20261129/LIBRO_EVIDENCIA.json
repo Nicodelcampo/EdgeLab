@@ -212,7 +212,7 @@
   },
   {
    "id": "CM4",
-   "mecanismo": "eficiencia del flujo a 14 días (cripto)",
+   "mecanismo": "eficiencia del flujo a 14 días (cripto) (su HOLDOUT A5 se leyó dentro de CRIPTO_COMBO, 2026-12-05: no se reabre sola)",
    "lugar": "Binance perpetuos",
    "prior": {
     "mu0": 0.0,
@@ -235,11 +235,6 @@
     }
    ],
    "pendientes": [
-    {
-     "prueba": "HOLDOUT A5 sellado",
-     "meses": 18,
-     "cuando": "apertura con plan de potencia (K27)"
-    },
     {
      "prueba": "forward en perpetuos",
      "meses": 12,
@@ -500,6 +495,45 @@
      "cuando": "desde ya (tramo sellado en Kaggle)"
     }
    ]
+  },
+  {
+   "id": "CRIPTO_COMBO",
+   "mecanismo": "50 % diario + 50 % 4H de CM4 (eficiencia del flujo × conteo) y XSMOM entre perpetuos PIT de Binance, con control de short-squeeze en 4H; contiene a CM4 (corr 0,87) y a CRIPTO_V3 (0,59)",
+   "lugar": "Binance perpetuos",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.5,
+    "por_que": "igual que CM4: descubierta por EdgeLab, sin prima conocida ex ante"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP 51 m perpetuos, taker (builders v2 y 4H elegidos acá; cripto_combo_holdout_a5_20261205)",
+     "tipo": "seleccion",
+     "sharpe": 1.62,
+     "meses": 51
+    },
+    {
+     "fuente": "HOLDOUT A5 18 m, apertura única registrada (potencia K27 0,967), taker 13,5 pb; CONFIRMA (cripto_combo_holdout_a5_20261205/RESULTADO.md)",
+     "tipo": "holdout",
+     "sharpe": 1.47,
+     "meses": 18,
+     "h": 0.0
+    },
+    {
+     "fuente": "Spot 2018-05..2020-12 no mirado, cartera congelada (sin funding ni margen hasta 2019: h como CM4)",
+     "tipo": "pre_muestra",
+     "sharpe": 2.28,
+     "meses": 32,
+     "h": 0.25
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward en perpetuos con ejecución real (taker vs post-only)",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
   }
  ],
  "correlaciones": {
@@ -682,6 +716,42 @@
   "PRIMAS_CANASTA|MOTOR_V2": {
    "r": 0.207,
    "fuente": "MEDIDA 2026-12-09 (primas_holdout_a6_20261209/CORRELACIONES.json): 135 meses DESC+REP, IC90 [0.067, 0.339]"
+  },
+  "CRIPTO_COMBO|MOTOR_V2": {
+   "r": -0.05,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 45 meses, IC90 [-0.295, 0.201]"
+  },
+  "CRIPTO_COMBO|CARRIL2": {
+   "r": 0.05,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.186, 0.28]"
+  },
+  "CRIPTO_COMBO|MACRO_RP": {
+   "r": -0.01,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.243, 0.224]"
+  },
+  "CRIPTO_COMBO|MVC1": {
+   "r": -0.035,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.266, 0.2]"
+  },
+  "CRIPTO_COMBO|CM4": {
+   "r": 0.872,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [0.801, 0.918]"
+  },
+  "CRIPTO_COMBO|OFI": {
+   "r": 0.246,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [0.014, 0.453]"
+  },
+  "CRIPTO_COMBO|CRIPTO_V3": {
+   "r": 0.588,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [0.411, 0.722]"
+  },
+  "CRIPTO_COMBO|NQ_TR": {
+   "r": -0.252,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.458, -0.02]"
+  },
+  "CRIPTO_COMBO|PRIMAS_CANASTA": {
+   "r": -0.023,
+   "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.254, 0.211]"
   }
  },
  "vias": [
@@ -716,8 +786,7 @@
    "descripcion": "Binance USDT-M",
    "candidatas": [
     "OFI",
-    "CM4",
-    "CRIPTO_V3"
+    "CRIPTO_COMBO"
    ]
   },
   {
@@ -748,10 +817,9 @@
     "PRE_FOMC",
     "MOTOR_V2",
     "OFI",
-    "CM4",
-    "CRIPTO_V3",
     "TESOROS_FIN_MES_LARGO",
-    "PRIMAS_CANASTA"
+    "PRIMAS_CANASTA",
+    "CRIPTO_COMBO"
    ]
   },
   {

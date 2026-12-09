@@ -190,6 +190,20 @@
    ],
    "peso_dato": 0.2647058823529409,
    "mezcla": false
+  },
+  "CRIPTO_COMBO": {
+   "media": 0.9525688073394496,
+   "sd": 0.3583857795343965,
+   "p_pos": 0.9960527423791335,
+   "p_03": 0.9655794510935832,
+   "q20": 0.6510000000000002,
+   "q80": 1.2540000000000004,
+   "limpias": [
+    "HOLDOUT A5 18 m, apertura única registrada (potencia K27 0,967), taker 13,5 pb; CONFIRMA (cripto_combo_holdout_a5_20261205/RESULTADO.md)",
+    "Spot 2018-05..2020-12 no mirado, cartera congelada (sin funding ni margen hasta 2019: h como CM4)"
+   ],
+   "peso_dato": 0.48623851338055835,
+   "mezcla": false
   }
  },
  "vias": {
@@ -246,20 +260,19 @@
   },
   "B_CRIPTO_PERPETUOS": {
    "pesos": {
-    "OFI": 0.437,
-    "CM4": 0.563
+    "OFI": 0.236,
+    "CRIPTO_COMBO": 0.764
    },
-   "sharpe": 0.610231159644414,
-   "sd": 0.3638983792321613,
-   "p_pos": 0.9532216594096131,
-   "q20": 0.303974283682627,
-   "kelly_medio": 0.1519871418413135,
+   "sharpe": 0.9887769600412095,
+   "sd": 0.3631474866499312,
+   "p_pos": 0.9967634109712906,
+   "q20": 0.6831520352766274,
+   "kelly_medio": 0.3415760176383137,
    "vol_objetivo": 0.1,
    "descripcion": "Binance USDT-M",
    "candidatas": [
     "OFI",
-    "CM4",
-    "CRIPTO_V3"
+    "CRIPTO_COMBO"
    ]
   },
   "C_PROP_INTRADIA": {
@@ -299,20 +312,20 @@
   },
   "E_TODO_CAPITAL_PROPIO": {
    "pesos": {
-    "CARRIL2": 0.212,
-    "MACRO_RP": 0.094,
-    "PRE_FOMC": 0.083,
-    "MOTOR_V2": 0.089,
-    "OFI": 0.154,
-    "CM4": 0.171,
-    "TESOROS_FIN_MES_LARGO": 0.08,
-    "PRIMAS_CANASTA": 0.118
+    "CARRIL2": 0.161,
+    "MACRO_RP": 0.083,
+    "PRE_FOMC": 0.07,
+    "MOTOR_V2": 0.115,
+    "OFI": 0.099,
+    "TESOROS_FIN_MES_LARGO": 0.056,
+    "PRIMAS_CANASTA": 0.092,
+    "CRIPTO_COMBO": 0.323
    },
-   "sharpe": 0.9936639924518464,
-   "sd": 0.4509414181375467,
-   "p_pos": 0.9862213744573582,
-   "q20": 0.6141516949472872,
-   "kelly_medio": 0.3070758474736436,
+   "sharpe": 1.2560463479861261,
+   "sd": 0.4451999592283129,
+   "p_pos": 0.9976085894595391,
+   "q20": 0.881366062299578,
+   "kelly_medio": 0.440683031149789,
    "vol_objetivo": 0.1,
    "descripcion": "swing personal + cripto (sin prop)",
    "candidatas": [
@@ -323,10 +336,9 @@
     "PRE_FOMC",
     "MOTOR_V2",
     "OFI",
-    "CM4",
-    "CRIPTO_V3",
     "TESOROS_FIN_MES_LARGO",
-    "PRIMAS_CANASTA"
+    "PRIMAS_CANASTA",
+    "CRIPTO_COMBO"
    ]
   },
   "F_BONOS_AR": {
@@ -411,15 +423,6 @@
    }
   ],
   "CM4": [
-   {
-    "prueba": "HOLDOUT A5 sellado",
-    "meses": 18,
-    "cuando": "apertura con plan de potencia (K27)",
-    "p_confirmar": 0.1889731696166962,
-    "sd_antes": 0.3988620176087328,
-    "sd_despues": 0.3583857795343965,
-    "reduccion": 0.10147929932511612
-   },
    {
     "prueba": "forward en perpetuos",
     "meses": 12,
@@ -526,6 +529,17 @@
     "sd_despues": 0.24913643956121992,
     "reduccion": 0.03153160377699549
    }
+  ],
+  "CRIPTO_COMBO": [
+   {
+    "prueba": "forward en perpetuos con ejecución real (taker vs post-only)",
+    "meses": 12,
+    "cuando": "desde ya",
+    "p_confirmar": 0.25729843565292154,
+    "sd_antes": 0.3583857795343965,
+    "sd_despues": 0.3373738848983159,
+    "reduccion": 0.058629264429460926
+   }
   ]
  },
  "forward": {
@@ -588,6 +602,10 @@
   "PRIMAS_CANASTA": {
    "si_media": 0,
    "si_real": null
+  },
+  "CRIPTO_COMBO": {
+   "si_media": 0,
+   "si_real": null
   }
  },
  "sensibilidad": {
@@ -607,7 +625,8 @@
     "SOM_FRANKLIN": 0.14999999999999997,
     "BONOS_GD30_AL30": -0.1622033893762782,
     "TESOROS_FIN_MES_LARGO": 0.24999999999999994,
-    "PRIMAS_CANASTA": 0.48979411764705877
+    "PRIMAS_CANASTA": 0.48979411764705877,
+    "CRIPTO_COMBO": 0.9525688073394496
    },
    "p_pos": {
     "CARRIL2": 0.9766534106736248,
@@ -624,7 +643,8 @@
     "SOM_FRANKLIN": 0.69087552273615,
     "BONOS_GD30_AL30": 0.35913518116781296,
     "TESOROS_FIN_MES_LARGO": 0.7972015483860074,
-    "PRIMAS_CANASTA": 0.9714166999537979
+    "PRIMAS_CANASTA": 0.9714166999537979,
+    "CRIPTO_COMBO": 0.9960527423791335
    },
    "vias": {
     "A_SWING_PERSONAL": {
@@ -638,9 +658,9 @@
      "q20": 0.34715392463031
     },
     "B_CRIPTO_PERPETUOS": {
-     "sharpe": 0.610231159644414,
-     "p_pos": 0.9532216594096131,
-     "q20": 0.303974283682627
+     "sharpe": 0.9887769600412095,
+     "p_pos": 0.9967634109712906,
+     "q20": 0.6831520352766274
     },
     "C_PROP_INTRADIA": {
      "sharpe": 0.7140786317708054,
@@ -653,9 +673,9 @@
      "q20": 0.2732007235490267
     },
     "E_TODO_CAPITAL_PROPIO": {
-     "sharpe": 0.9936639924518464,
-     "p_pos": 0.9862213744573582,
-     "q20": 0.6141516949472872
+     "sharpe": 1.2560463479861261,
+     "p_pos": 0.9976085894595391,
+     "q20": 0.881366062299578
     },
     "F_BONOS_AR": {
      "sharpe": 0.0,
@@ -680,7 +700,8 @@
     "SOM_FRANKLIN": 1.3931997916438732e-17,
     "BONOS_GD30_AL30": -0.1622033893762782,
     "TESOROS_FIN_MES_LARGO": 1.3931997916438732e-17,
-    "PRIMAS_CANASTA": 0.2692058823529411
+    "PRIMAS_CANASTA": 0.2692058823529411,
+    "CRIPTO_COMBO": 0.9525688073394496
    },
    "p_pos": {
     "CARRIL2": 0.9639693159275894,
@@ -697,7 +718,8 @@
     "SOM_FRANKLIN": 0.4993350961993861,
     "BONOS_GD30_AL30": 0.35913518116781296,
     "TESOROS_FIN_MES_LARGO": 0.4993350961993861,
-    "PRIMAS_CANASTA": 0.8518825061802615
+    "PRIMAS_CANASTA": 0.8518825061802615,
+    "CRIPTO_COMBO": 0.9960527423791335
    },
    "vias": {
     "A_SWING_PERSONAL": {
@@ -711,9 +733,9 @@
      "q20": 0.20879841798227872
     },
     "B_CRIPTO_PERPETUOS": {
-     "sharpe": 0.610231159644414,
-     "p_pos": 0.9532216594096131,
-     "q20": 0.303974283682627
+     "sharpe": 0.9887769600412095,
+     "p_pos": 0.9967634109712906,
+     "q20": 0.6831520352766274
     },
     "C_PROP_INTRADIA": {
      "sharpe": 0.2579468291883991,
@@ -726,9 +748,9 @@
      "q20": 0.22776922137192634
     },
     "E_TODO_CAPITAL_PROPIO": {
-     "sharpe": 0.8819244352158824,
-     "p_pos": 0.978016530408107,
-     "q20": 0.5134646238809948
+     "sharpe": 1.1781883437688356,
+     "p_pos": 0.9966801104574502,
+     "q20": 0.8128896854056733
     },
     "F_BONOS_AR": {
      "sharpe": 0.0,
@@ -753,7 +775,8 @@
     "SOM_FRANKLIN": 0.14999999999999997,
     "BONOS_GD30_AL30": -0.1622033893762782,
     "TESOROS_FIN_MES_LARGO": 0.24999999999999994,
-    "PRIMAS_CANASTA": 0.4780137931034482
+    "PRIMAS_CANASTA": 0.4780137931034482,
+    "CRIPTO_COMBO": 0.8198820139936891
    },
    "p_pos": {
     "CARRIL2": 0.9707042807345229,
@@ -770,7 +793,8 @@
     "SOM_FRANKLIN": 0.69087552273615,
     "BONOS_GD30_AL30": 0.35913518116781296,
     "TESOROS_FIN_MES_LARGO": 0.7972015483860074,
-    "PRIMAS_CANASTA": 0.9668096063038193
+    "PRIMAS_CANASTA": 0.9668096063038193,
+    "CRIPTO_COMBO": 0.9852137279882912
    },
    "vias": {
     "A_SWING_PERSONAL": {
@@ -784,9 +808,9 @@
      "q20": 0.37732236265141356
     },
     "B_CRIPTO_PERPETUOS": {
-     "sharpe": 0.5125405179761707,
-     "p_pos": 0.9124482310012423,
-     "q20": 0.19442955265199696
+     "sharpe": 0.8572056731023019,
+     "p_pos": 0.9875912568273293,
+     "q20": 0.5357485619253288
     },
     "C_PROP_INTRADIA": {
      "sharpe": 0.7106604745773043,
@@ -799,9 +823,9 @@
      "q20": 0.3028173616550539
     },
     "E_TODO_CAPITAL_PROPIO": {
-     "sharpe": 0.9609196728966385,
-     "p_pos": 0.9770876785865256,
-     "q20": 0.55595823922285
+     "sharpe": 1.1676822670339295,
+     "p_pos": 0.9928859797919016,
+     "q20": 0.7668093852064736
     },
     "F_BONOS_AR": {
      "sharpe": 0.0,
@@ -826,7 +850,8 @@
     "SOM_FRANKLIN": 0.14999999999999997,
     "BONOS_GD30_AL30": -0.1622033893762782,
     "TESOROS_FIN_MES_LARGO": 0.24999999999999994,
-    "PRIMAS_CANASTA": 0.48979411764705877
+    "PRIMAS_CANASTA": 0.48979411764705877,
+    "CRIPTO_COMBO": 0.9525688073394496
    },
    "p_pos": {
     "CARRIL2": 0.9766534106736248,
@@ -843,7 +868,8 @@
     "SOM_FRANKLIN": 0.69087552273615,
     "BONOS_GD30_AL30": 0.35913518116781296,
     "TESOROS_FIN_MES_LARGO": 0.7972015483860074,
-    "PRIMAS_CANASTA": 0.9714166999537979
+    "PRIMAS_CANASTA": 0.9714166999537979,
+    "CRIPTO_COMBO": 0.9960527423791335
    },
    "vias": {
     "A_SWING_PERSONAL": {
@@ -857,9 +883,9 @@
      "q20": 0.27635373087694015
     },
     "B_CRIPTO_PERPETUOS": {
-     "sharpe": 0.610231159644414,
-     "p_pos": 0.9355487354360978,
-     "q20": 0.27200954980813064
+     "sharpe": 0.9887769600412095,
+     "p_pos": 0.9945337830144656,
+     "q20": 0.6617815283492043
     },
     "C_PROP_INTRADIA": {
      "sharpe": 0.7140786317708054,
@@ -872,9 +898,9 @@
      "q20": 0.25640442589617557
     },
     "E_TODO_CAPITAL_PROPIO": {
-     "sharpe": 0.9936639924518464,
-     "p_pos": 0.9577529468110562,
-     "q20": 0.5089232076218673
+     "sharpe": 1.2560463479861261,
+     "p_pos": 0.9885104803919849,
+     "q20": 0.7911433099260126
     },
     "F_BONOS_AR": {
      "sharpe": 0.0,
@@ -899,7 +925,8 @@
     "SOM_FRANKLIN": 0.14999999999999997,
     "BONOS_GD30_AL30": -0.1622033893762782,
     "TESOROS_FIN_MES_LARGO": 0.24999999999999994,
-    "PRIMAS_CANASTA": 0.48979411764705877
+    "PRIMAS_CANASTA": 0.48979411764705877,
+    "CRIPTO_COMBO": 0.9525688073394496
    },
    "p_pos": {
     "CARRIL2": 0.9766534106736248,
@@ -916,7 +943,8 @@
     "SOM_FRANKLIN": 0.69087552273615,
     "BONOS_GD30_AL30": 0.35913518116781296,
     "TESOROS_FIN_MES_LARGO": 0.7972015483860074,
-    "PRIMAS_CANASTA": 0.9714166999537979
+    "PRIMAS_CANASTA": 0.9714166999537979,
+    "CRIPTO_COMBO": 0.9960527423791335
    },
    "vias": {
     "A_SWING_PERSONAL": {
@@ -930,9 +958,9 @@
      "q20": 0.34715392463031
     },
     "B_CRIPTO_PERPETUOS": {
-     "sharpe": 0.610231159644414,
-     "p_pos": 0.9532216594096131,
-     "q20": 0.303974283682627
+     "sharpe": 0.9887769600412095,
+     "p_pos": 0.9967634109712906,
+     "q20": 0.6831520352766274
     },
     "C_PROP_INTRADIA": {
      "sharpe": 0.7140786317708054,
@@ -945,9 +973,9 @@
      "q20": 0.2732007235490267
     },
     "E_TODO_CAPITAL_PROPIO": {
-     "sharpe": 0.9136092122763915,
-     "p_pos": 0.9777371387283046,
-     "q20": 0.5309052155569812
+     "sharpe": 0.8440990805160435,
+     "p_pos": 0.9734580257275918,
+     "q20": 0.4768257593474621
     },
     "F_BONOS_AR": {
      "sharpe": 0.0,
