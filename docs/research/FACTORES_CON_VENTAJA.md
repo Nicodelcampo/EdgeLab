@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (82)
+## PISTA_VIVA (81)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,11 +44,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/YM M1 NT8 (o MES/US500), 8 comunicados por año
   - Siguiente: Operar a tamaño de la posterior en vías A/D; FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) tiene su HOLDOUT sin abrir: revisar su runner por K71 antes
   - Evidencia: `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`, `docs/research/pre_fomc_limpio_20261127/RESULTADO.md`
-- **El conjunto congelado de firmas v2 del Mini-Builder (Top-30 por índice, tal como se publicó) gana en REP con el roll ajustado: ES +0,098 R/op (2.384 ops), NQ +0,068 (7.781), YM +0,015 (3.112), mediana** (`F-MINI-BUILDER-V2-CONGELADO-PISTA`, 2026-12-09, agente)
-  - Efecto: Pista viva de alta frecuencia (≈ 10.000+ operaciones en REP). REP ya mirado y selección hecha sobre DESC con el artefacto: no es réplica nueva. Lo decide una apertura única de su HOLDOUT A5 (sin abrir) con el lector ajustado
-  - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
-  - Siguiente: Pre-registrar la apertura única del HOLDOUT A5 del conjunto v2 congelado con el lector ajustado (K68), con plan de potencia
-  - Evidencia: `docs/research/motor_mini_builder_k68_20261209/AUDITORIA_DESCARTE.md`, `docs/research/motor_mini_builder_k68_20261209/CRUCE.jsonl`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
@@ -1105,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (103)
+## NO_REPETIR (104)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1119,6 +1114,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
   - Siguiente: No repetir búsquedas masivas intradía sin mecanismo en índices; la frecuencia viene de amplitud de mecanismos (instrumentos y primas), no de miles de reglas
   - Evidencia: `docs/research/motor_mini_builder_k68_20261209/RESULTADO.md`, `docs/research/motor_mini_builder_20261204/RESULTADO.md`, `docs/research/motor_mini_builder_k68_20261209/AUDITORIA_DESCARTE.md`
+- **El conjunto congelado de firmas v2 del Mini-Builder (Top-30 por índice, tal como se publicó) gana en REP con el roll ajustado: ES +0,098 R/op (2.384 ops), NQ +0,068 (7.781), YM +0,015 (3.112), mediana** (`F-MINI-BUILDER-V2-CONGELADO-PISTA`, 2026-12-09, agente)
+  - Efecto: HOLDOUT A5 (A6-2, 51 meses, 19.727 operaciones, 387/mes): canasta −0,107 R/mes (t −0,71); ES −0,054, NQ −0,031, YM +0,014 R/op; no supera el placebo de momento (percentil 60). La ventaja de REP no se sostuvo
+  - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
+  - Siguiente: No repetir: la frecuencia en índices viene de mecanismos con razón económica (estados de 1–2 días tipo Carril 2), no de búsqueda masiva de firmas
+  - Evidencia: `docs/research/motor_mini_builder_k68_20261209/AUDITORIA_DESCARTE.md`, `docs/research/motor_mini_builder_k68_20261209/CRUCE.jsonl`, `docs/research/mini_builder_v2_holdout_20261209/RESULTADO.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md

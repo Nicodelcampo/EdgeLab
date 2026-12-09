@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-402 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+403 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -250,6 +250,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MINI_BUILDER` |  | — | 6930 | — | — | F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO (NO_REPETIR) | `mini_builder_m1nt8_v2` |
 | `MINI_BUILDER_BLOQUES_NATIVOS` |  | MOTOR_MINI_BUILDER | 4 | — | — | F-MINI-BUILDER-BLOQUES-NATIVOS-IBS-CALIBRA (PALANCA_DE_DISENO) | `mini_builder_bloques_nativos_20261205` |
 | `MINI_BUILDER_STOP_V4` |  | MOTOR_MINI_BUILDER, PROCESO_GENERADOR_VIABLE, MOTOR_BUILDER | 2 | — | — | F-MINI-BUILDER-STOP-V4-NO-LANZAR (NO_REPETIR) | `mini_builder_stop_v4_20261205` |
+| `MINI_BUILDER_V2_CONGELADO` |  | MOTOR_MINI_BUILDER, MOTOR_MINI_BUILDER_K68 | 1 | — | — | F-MINI-BUILDER-V2-CONGELADO-PISTA (NO_REPETIR) | `mini_builder_v2_holdout_20261209` |
 | `MODELO_ASIA_CFD_NQ` | 2026-11-01 | ASIA_BOS_GAPS_CFD_NQ | 2160 | 2 | MODELO-ASIA-V2-CFD-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-CFD-NQ: SIN_CANDIDATAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MODELO_ASIA_NQ` | 2026-11-01 | ASIA_BOS_GAPS_NQ | 2161 | 2 | MODELO-ASIA-V2-NQ-R: SIN_CANDIDATAS; MODELO-ASIA-V2-NQ: PISTAS_VIVAS | — | `modelo_asia_20261101`, `relanzamiento_R_20261102` |
 | `MOTOR_BUILDER` |  | BUILDER_V2_VALIDACION | 1 | — | — | F-MOTOR-BUILDER-REP-FX (NO_REPETIR) | `motor_builder_20261204` |
