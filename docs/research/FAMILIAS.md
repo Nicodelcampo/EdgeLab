@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-408 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+409 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -108,6 +108,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `DOBLE_RETROCESO_USATECH` | 2026-11-04 | — | 1493012 | 1 | DRC-USATECH-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_XAU` | 2026-11-04 | — | 1493012 | 1 | DRC-XAU-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_YM` | 2026-11-04 | — | 1493012 | 1 | DRC-YM-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
+| `DONCH_TRANSFER` |  | — | 31 | — | — | — | — |
 | `DOS_MESES_TERCERO` |  | — | 10 | — | — | F-DOS-MESES-TERCERO-SIN-GANANCIA (NO_REPETIR) | `dos_meses_tercero_20261208` |
 | `DOS_VELAS` | 2026-11-16 | ORB_EMA20, M1_INTRADIA | 6 | — | — | — | — |
 | `EJECUCION_Y_SATELITES` |  | — | 7 | — | — | — | — |

@@ -1115,7 +1115,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (109)
+## NO_REPETIR (110)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1159,6 +1159,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES futuros 2006–2025 DESC
   - Siguiente: No repetir tal cual
   - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`
+- **Donchian de AlgoTradingHub (175 H1, stop 0,5 %, objetivo 1 %, trailing) transferido a 13 futuros (literal y escalado por ATR) y BTC/ETH en 15 min** (`F-DONCH-SOLO-ORO`, 2026-12-09, humano)
+  - Efecto: 26/26 futuros fuera del oro sin efecto o negativos (bruto +0,02…+0,09 R, los costos lo dan vuelta; EMD, SI, NG con IC bajo 0). ETH escalado +0,55 R en DESC (n 41, 2024–25) no replica en REP (n 17, −0,10, MDE 0,56). Donchian-GC correlaciona +0,09 con la canasta IBS: su valor es de cartera
+  - Dónde: futuros M1 NT8 2006–2025 DESC; Binance 15m 2024-01→2025-11
+  - Siguiente: No transferir a otros futuros; cripto sólo con M1 2017–2026 (descarga pendiente de OK); Donchian-GC + canasta IBS como cartera en forward
+  - Evidencia: `docs/research/donch_transfer_20261209/RESULTADO.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
