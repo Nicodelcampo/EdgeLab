@@ -37,5 +37,5 @@ def test_trailing_sube_el_stop():
 def test_donch_bloquea_el_lado_hasta_cruzar_el_medio():
     n = 8; c = np.array([10., 12, 12.5, 13, 9, 12, 12, 12]); h = c + .01; l = c - .01; o = c.copy()
     up = np.full(n, 11.); lo = np.full(n, 8.); mid = np.full(n, 10.); ok = np.ones(n, bool)
-    k = L2._donch(c, h, l, o, ok, up, lo, mid, ok, 1)
+    k = L2._donch(c, h, l, o, ok, up, lo, mid, ok, 1, np.full(n, 0.005))
     assert list(k) == [1, 5]                                         # 2 y 3 bloqueadas; reabre tras cerrar bajo el medio (vela 4)

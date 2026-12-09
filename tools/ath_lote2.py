@@ -117,7 +117,10 @@ def escanear(B, X: pd.DataFrame):
 
 def r_de(B, X, px, esc):
     bruto = X.lado.to_numpy() * (px - X.e.to_numpy()) / X.unit.to_numpy()
-    costo = fric(B["sym"], esc) / (X.unit.to_numpy() * B["ratio"][X.k0.to_numpy()])
+    if "fric_pct" in B:                                                              # cripto: costo en % del precio
+        costo = B["fric_pct"][esc] * X.e.to_numpy() / X.unit.to_numpy()
+    else:
+        costo = fric(B["sym"], esc) / (X.unit.to_numpy() * B["ratio"][X.k0.to_numpy()])
     return bruto, bruto - costo
 
 
@@ -428,8 +431,8 @@ def regla_tjr(B):
 
 
 @njit(cache=True)
-def _donch(c, h, l, o, ok, up2, lo2, mid, inb, lado):
-    n = len(c); ents = np.empty(n, np.int64); ne = 0; pos = False; reset = True; e = 0.0; sl = 0.0; tp = 0.0; best = 0.0
+def _donch(c, h, l, o, ok, up2, lo2, mid, inb, lado, fsl):
+    n = len(c); ents = np.empty(n, np.int64); ne = 0; pos = False; f = 0.005; reset = True; e = 0.0; sl = 0.0; tp = 0.0; best = 0.0
     for k in range(n):
         if pos:
             if not ok[k]:
@@ -439,27 +442,27 @@ def _donch(c, h, l, o, ok, up2, lo2, mid, inb, lado):
                     pos = False
                 else:
                     best = max(best, h[k])
-                    if best >= e * 1.005:
-                        sl = max(sl, best - 0.001 * e)
+                    if best >= e * (1 + f):
+                        sl = max(sl, best - 0.2 * f * e)
             else:
                 if h[k] >= sl or l[k] <= tp:
                     pos = False
                 else:
                     best = min(best, l[k])
-                    if best <= e * 0.995:
-                        sl = min(sl, best + 0.001 * e)
+                    if best <= e * (1 - f):
+                        sl = min(sl, best + 0.2 * f * e)
         if pos:
             reset = False
         elif (lado > 0 and c[k] < mid[k]) or (lado < 0 and c[k] > mid[k]):
             reset = True
-        if (not pos) and reset and ok[k] and inb[k] and up2[k] == up2[k]:
+        if (not pos) and reset and ok[k] and inb[k] and up2[k] == up2[k] and fsl[k] == fsl[k]:
             if (lado > 0 and c[k] > up2[k]) or (lado < 0 and c[k] < lo2[k]):
-                pos = True; reset = False; e = c[k]; best = e
-                sl = e * (1 - 0.005 * lado); tp = e * (1 + 0.01 * lado); ents[ne] = k; ne += 1
+                pos = True; reset = False; e = c[k]; best = e; f = fsl[k]
+                sl = e * (1 - f * lado); tp = e * (1 + 2 * f * lado); ents[ne] = k; ne += 1
     return ents[:ne]
 
 
-def regla_donch(B, bloque):
+def regla_donch(B, bloque, fsl=None):
     t = B["t"]; hk = t.floor("h").asi8
     Hh = pd.Series(B["h"]).groupby(hk).max(); Hl = pd.Series(B["l"]).groupby(hk).min()
     up = Hh.rolling(175).max(); lo = Hl.rolling(175).min()
@@ -468,10 +471,11 @@ def regla_donch(B, bloque):
     sh = lambda arr, j: np.where(pos - j >= 0, arr[np.maximum(pos - j, 0)], np.nan)  # noqa: E731
     up2, lo2 = sh(upv, 2), sh(lov, 2); mid = (sh(upv, 1) + sh(lov, 1)) / 2
     inb = B["blq"] == bloque; out = []
+    fsl = np.full(len(B["c"]), 0.005) if fsl is None else fsl
     for lado in (1, -1):
-        k = _donch(B["c"], B["h"], B["l"], B["o"], B["ok"], up2, lo2, mid, inb, lado)
-        e = B["c"][k]
-        out.append(spec(k0=k, lado=float(lado), e=e, sld=0.005 * e, tpd=0.01 * e, kx=-1, act=0.005, dist=0.001, unit=0.005 * e))
+        k = _donch(B["c"], B["h"], B["l"], B["o"], B["ok"], up2, lo2, mid, inb, lado, fsl)
+        e = B["c"][k]; fk = fsl[k]
+        out.append(spec(k0=k, lado=float(lado), e=e, sld=fk * e, tpd=2 * fk * e, kx=-1, act=fk, dist=0.2 * fk, unit=fk * e))
     return pd.concat(out, ignore_index=True).sort_values("k0").reset_index(drop=True)
 
 
