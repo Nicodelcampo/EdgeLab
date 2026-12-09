@@ -1966,3 +1966,4 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP de MOTOR_ESTADOS (no se lee sin nominados); estados con salida por señal de varios días.
 - **MEDIDO (2026-12-09):** MOTOR_ESTADOS_SALIDA (estados de dos días con salida por señal de Carril 2): sin nominados en DESC (mejor baX +0,147 R, z 2,32).
 - **NO MEDIDO:** REP de MOTOR_ESTADOS_SALIDA; estados extremos de IBS y expansión como hipótesis propia.
+- **MEDIDO (2026-12-09):** MOTOR_ESTADOS_EXTREMO: dentro de IBS<0,2 la expansión resta en REP (D1 −0,325, z −2,15); la reversión del IBS es mayor en días normales (+0,32 R).

@@ -1100,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (106)
+## NO_REPETIR (107)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1129,6 +1129,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
   - Siguiente: No repetir estados de IBS en tercios. Si se retoma el filtrado por estados: estados extremos (IBS < 0,2 / > 0,8) y expansión como hipótesis propia, pre-registrada, sobre el REP todavía limpio
   - Evidencia: `docs/research/motor_estados_salida_20261209/RESULTADO.md`, `docs/research/motor_estados_salida_20261209/DESC.json`
+- **Dentro de IBS(t) < 0,2 (largo con salida de Carril 2, ES/NQ/YM/RTY D1): la expansión del rango (> 1,2 ATR) no agrega a la reversión; en REP resta (X −0,001 R vs N +0,324; D1 −0,325, z −2,15). Dos cierres extremos seguidos: sin muestra** (`F-MOTOR-ESTADOS-EXTREMO-EXPANSION-REFUTADA`, 2026-12-09, agente)
+  - Efecto: La pista de expansión de MOTOR_ESTADOS_SALIDA (baX, aaX) era ruido de selección en DESC. La reversión del IBS sigue en REP (+0,19 R) y es mayor en días de rango normal
+  - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC y REP A5 2008–2025
+  - Siguiente: No usar la expansión como filtro del IBS. El filtrado por estados de 1–2 días no agrega a Carril 2 en tres formas probadas; los estados que requieren investigación (volatilidad implícita, flujos, posicionamiento) van como familias nuevas
+  - Evidencia: `docs/research/motor_estados_extremo_20261209/RESULTADO.md`, `docs/research/motor_estados_extremo_20261209/REP.json`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
