@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-956 scripts.
+957 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -714,6 +714,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/picos_robustos_visor.py` | Capa del visor «Picos robustos» (diseño de Nico 2026-11-19): pares de picos y grupos con puntaje, por variante. M1. |
 | `tools/pivotes_barrido.py` | PIVOTES-BARRIDO-MES — OK de Nico 28/09. Manifiesto: docs/research/MANIFIESTO_PIVOTES_BARRIDO_MES_20260928.md |
 | `tools/potencia_previa.py` | Potencia y frecuencia ANTES de invertir en una estrategia (mejora, holdout o forward): K27–K29 de |
+| `tools/pre_fomc_holdout_a6.py` | PRE_FOMC_HOLDOUT_A6: lectura informativa (HOLDOUT-A6 §A6-2) del HOLDOUT A5 de PRE_FOMC_LIMPIO_20Y (núcleo ES/NQ/YM), roll ajustado. |
 | `tools/pre_fomc_limpio_20261127.py` | PRE-FOMC-LIMPIO-20Y: Deriva Pre-FOMC con calendario 100% programado ex ante, salida 5 min antes del comunicado real, |
 | `tools/pred004_analyze.py` | pred004_analyze.py — el instrumento que mide PRED-004 COMO FUE ESCRITA. |
 | `tools/primas_holdout_a6.py` | PRIMAS_HOLDOUT_A6: apertura combinada (HOLDOUT-A6-3) del HOLDOUT A5 de las 5 familias de primas que pasaron el tamiz de la fábrica. |
