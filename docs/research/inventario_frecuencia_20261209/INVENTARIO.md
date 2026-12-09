@@ -26,7 +26,7 @@ North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e
 ## 3. Evidencia sin forward que queda, ordenada por valor
 | # | Fuente | Candidata | Qué haría | Estado |
 |---|---|---|---|---|
-| 1 | Re-medición por integridad + HOLDOUT A5 sin abrir | Mini-Builder NQ/ES/YM (frecuencia alta) | Si REP con roll ajustado pasa Fisher: apertura del HOLDOUT A5 (≈ 54 meses 2008–2026, miles de operaciones: potencia alta) | **corriendo** |
+| 1 | Re-medición por integridad + HOLDOUT A5 sin abrir | Mini-Builder NQ/ES/YM (frecuencia alta) | Si REP con roll ajustado pasa Fisher: apertura del HOLDOUT A5 (≈ 54 meses 2008–2026, miles de operaciones: potencia alta) | **REFUTADA**: Fisher 0,249 (ES −0,061, NQ +0,069, YM −0,027 R/op); la v2 era artefacto del roll; no se abre el holdout — `motor_mini_builder_k68_20261209` |
 | 2 | HOLDOUT A5 sin abrir, lectura informativa (A6-2) | `MACRO_CTA_VRP_20Y` (MVC1) | 63 meses; posterior hoy 0,15 | **hecho**: Sharpe 0,55 (t 1,26), NO_CONCLUYENTE, posterior 0,24; peso ≈ 0 (corr 0,49 con el motor) — `mvc1_holdout_a6_20261209` |
 | 3 | HOLDOUT A5 sin abrir, A6-2 o A6-3 | `PRE_FOMC_LIMPIO_20Y` + `FAM_EVENTOS_FOMC_DRIFT` (mismo mecanismo) | lectura combinada de los eventos FOMC del holdout | **hecho PRE_FOMC sola** (roll ajustado, K68): Sharpe 0,79, t 1,73, p 0,042 (informativa) → posterior 0,13 → 0,30 PROBABLE — `pre_fomc_holdout_a6_20261209`; FOMC_DRIFT sin abrir (runner sin revisar por K71) |
 | 4 | HOLDOUT A5 sin abrir | `EXTERNAS_ESCALA_A5` (Gaussian Trend H4 en índices y oro) | A6-3 combinando instrumentos del mismo mecanismo; RTY/EMD reservados como transferencia | pendiente |
@@ -43,9 +43,22 @@ y nunca se elige con el holdout.
 - Elegir la familia de primas ganadora del momento: el ranking rota entre períodos (calendario 1,22 / −0,44 / 1,30).
 - Motor intradía unificado y motor swing para prop (`F-MOTOR-PROP-RETIROS`, `F-MOTOR-SWING-PROP`).
 
-## 5. Carteras al día (posterior del libro, `docs/cartera/EDGES_PROBABLES.md`)
-PROBABLE: CRIPTO_COMBO 0,95 · PRIMAS_CANASTA 0,53 · OFI 0,49 · CARRIL2 0,47 · MOTOR (V3-C, medio tamaño) 0,42 · MACRO_RP 0,30.
-Vía de todo capital propio: Sharpe esperado 1,26 (P(>0) 1,00). Operar con dinero real lo decide Nico.
+## 5. Carteras al día (posterior del libro, `docs/cartera/EDGES_PROBABLES.md`, después de las lecturas del 2026-12-09)
+PROBABLE: CRIPTO_COMBO 0,95 · PRIMAS_CANASTA 0,53 · OFI 0,49 · CARRIL2 0,47 · MOTOR (V3-C, medio tamaño) 0,42 · PRE_FOMC 0,30 (antes 0,13) ·
+MACRO_RP 0,30 · MVC1 0,24 (antes 0,15). POSIBLE: NQ_TR 0,66 · SOM_FRANKLIN 0,27 (antes 0,15) · TESOROS_FIN_MES_LARGO 0,25 · C2VZ_GLOBEX 0,18
+(nueva) · RQ5 0,15.
+Vías: todo capital propio 1,30 (P(>0) 1,00) · cripto 0,99 · swing personal 0,84 · prop intradía 0,71 · FTMO swing 0,57. Operar con dinero
+real lo decide Nico.
+
+## 6. Balance de la tanda sin forward (2026-12-09, tarde)
+- **Suman:** PRE_FOMC confirma su signo en el holdout (0,79, p 0,04); MVC1 0,55 y SOM+Franklin (lectura que faltaba en el libro) suben su
+  posterior.
+- **No suman frecuencia neta:** C2VZ_GLOBEX (16 operaciones por mes, +0,02 R/op: la fricción se come el bruto) y el Mini-Builder (refutado
+  con el roll ajustado).
+- **Integridad:** K68 apareció en dos lectores más (C2VZ y PRE_FOMC). Ambos se corrigieron antes de leer, sin resultados de desarrollo
+  afectados. La lista `config/lectores_nonadj_sin_revisar.json` baja en 3.
+- **Lo que queda sin forward:** EXTERNAS_ESCALA_A5 en índices y oro (primero revisar su lector por K68: es swing H4 y cruza rolls);
+  FAM_EVENTOS_FOMC_DRIFT (revisar su runner por K71); transferencias de primas y del combo cripto a instrumentos nuevos.
 
 Aporte al referente: ordena lo que queda para sumar estrategias y frecuencia con datos que ya tenemos, y suma hoy dos candidatas PROBABLE
 (combo cripto, canasta de primas) sin forward.

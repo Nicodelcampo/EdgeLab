@@ -1100,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (102)
+## NO_REPETIR (103)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1109,6 +1109,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
   - Siguiente: No elegir por ventana corta; usar la ventana corta sólo para descartar (cola contraria −8,5 R/mes) y la fricción relativa como criterio previo
   - Evidencia: `docs/research/dos_meses_tercero_20261208/RESULTADO.md`
+- **El Mini-Builder (6.930 combinaciones en 1 h, Top-30 de DESC) re-medido en REP con el roll de NT8 ajustado: Fisher 0,249 (v2 sin ajuste 0,029); ES pasa de +0,089 a −0,061 R/op, YM −0,027, NQ +0,069 (p 0,05 sola, no se rescata)** (`F-MOTOR-MINI-BUILDER-K68-REFUTADO`, 2026-12-09, agente)
+  - Efecto: La ventaja de REP de la v2 era artefacto del roll; no se abre el HOLDOUT A5. La fuente de frecuencia más alta del repo no tiene ventaja neta
+  - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
+  - Siguiente: No repetir búsquedas masivas intradía sin mecanismo en índices; la frecuencia viene de amplitud de mecanismos (instrumentos y primas), no de miles de reglas
+  - Evidencia: `docs/research/motor_mini_builder_k68_20261209/RESULTADO.md`, `docs/research/motor_mini_builder_20261204/RESULTADO.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md

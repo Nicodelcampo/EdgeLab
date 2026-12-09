@@ -1953,3 +1953,9 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   Posterior 0,13 → 0,30.
 - **NO MEDIDO:** FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) en su HOLDOUT; transferencia a EMD/RTY/GC en el HOLDOUT; micros.
 - Ver `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`.
+
+## 2026-12-09 — MOTOR_MINI_BUILDER_K68
+- **MEDIDO:** REP del Mini-Builder (NQ/ES/YM, 1 h, Top-30 de 6.930 combinaciones) con el roll ajustado: Fisher 0,249 (v2 sin ajuste
+  0,029). ES −0,061, NQ +0,069 (p 0,05), YM −0,027 R/op. REFUTADA: la v2 era artefacto del roll.
+- **NO MEDIDO:** HOLDOUT A5 del Mini-Builder (no se abre, por la regla pre-registrada).
+- Ver `docs/research/motor_mini_builder_k68_20261209/RESULTADO.md`.
