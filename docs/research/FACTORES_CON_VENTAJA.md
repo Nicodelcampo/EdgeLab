@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (82)
+## PISTA_VIVA (83)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,6 +49,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ futuro, 15:55 NY, tenencia de 1–5 días
   - Siguiente: Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma); transferencia a ES/YM/RTY y como pata de la canasta de Carril 2, con pre-registro propio
   - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`
+- **Donchian de AlgoTradingHub en GC: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-ACIERTO`, 2026-12-09, humano)
+  - Efecto: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07, 2018+ +0,30); supera placebo de momento y de dirección en DESC y REP (ACIERTO). LECTURA-A1: NO_CONCLUYENTE → FORWARD_REGLA
+  - Dónde: GC futuro, M1 con canal H1
+  - Siguiente: Forward secuencial; transferencia a SI/HG/CL y paridad con XAUUSD CFD, con pre-registro propio
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
@@ -1110,7 +1115,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (108)
+## NO_REPETIR (109)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1149,6 +1154,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ETF de contado Yahoo D1, costos estimados 3/5 pb
   - Siguiente: No ampliar Carril 2 por más mercados con las mismas reglas; la frecuencia se busca por mecanismos distintos
   - Evidencia: `docs/research/carril2_etf_20261209/RESULTADO.md`
+- **Plantillas AlgoTradingHub Go Long US100, RSI+EMA H4 US100 y TJR Asian Session Sweep US100 medidas en NQ** (`F-ATH-LOTE2-REFUTADAS`, 2026-12-09, humano)
+  - Efecto: DESC: Go Long −0,014 R (n 1.313, IC −0,025/−0,002), RSI+EMA −0,20 R (n 693), TJR −0,27 R (n 1.977); IC entero bajo 0. FU Retest ES −0,02 sin efecto; Friday-Monday sin potencia. IBS-ES, IBS10-ES y TT-YM nominadas en DESC no replican en REP (placebo de momento igual)
+  - Dónde: NQ/ES futuros 2006–2025 DESC
+  - Siguiente: No repetir tal cual
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md

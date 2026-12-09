@@ -11,3 +11,7 @@ y adverso; reglas literales de la revisión 1 de cada plantilla.
 - Paridad contra la plataforma en CFD (USATECH 2023+, XAUUSD 2022-07+): fechas de operación, target-free.
 - Las mismas reglas en el CFD con swap, y en ES/YM/RTY (transferencia); variantes (umbral, salida, stop por ATR, filtros).
 - HOLDOUT A5 de estas 4 reglas: gastado (se vio en la plataforma); la confirmación es forward/TERMINAL.
+
+**Lote 2 (2026-12-09), medido:** IBS-ES/YM (0,20 y 0,10), IBS10-RTY, canasta IBS, TT-NQ, TT-YM, Go Long, Friday-Monday, RSI+EMA, TJR,
+FU Retest, Donchian oro, ATR Expansion oro (DESC; REP de las 7 nominadas). Ver `RESULTADO_LOTE2.md`.
+**Lote 2, no medido:** JP225 y canasta oficial (sin datos), DE40 ×2, USDJPY ×2; paridad de TJR/FU Retest con la plataforma.
