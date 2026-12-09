@@ -39,10 +39,13 @@ def k_gc() -> float:
     return float(0.005 / np.nanmedian(pct.to_numpy()[blq == "DESC"]))
 
 
-def base_cripto(sym: str) -> dict:
-    d = pd.read_parquet(ROOT / f"data/crypto_binance_15m_calib/{sym}_15m.parquet").sort_index()
+def base_cripto(sym: str, m1: bool = False, excluir_vistos: bool = False) -> dict:
+    ruta = ROOT / (f"data/crypto_binance_um_1m/{sym}_1m.parquet" if m1 else f"data/crypto_binance_15m_calib/{sym}_15m.parquet")
+    d = pd.read_parquet(ruta, columns=["open", "high", "low", "close"]).sort_index()
     t = pd.DatetimeIndex(d.index); dia = t.normalize()
     fechas = pd.Index(dia.unique()); bmap = {f: a5_bloque(int(f.strftime("%Y%m%d"))) for f in fechas}
+    if excluir_vistos:                                     # meses ya leídos en 15 min (PREREGISTRO_CRIPTO_M1): fuera, como no permitidos
+        bmap = {f: ("VISTO" if pd.Timestamp("2024-01-01") <= f < pd.Timestamp("2025-12-01") else b) for f, b in bmap.items()}
     blq = np.array([bmap[f] for f in dia])
     B = dict(sym=sym, t=t, o=d.open.to_numpy(float), h=d.high.to_numpy(float), l=d.low.to_numpy(float), c=d.close.to_numpy(float),
              ratio=np.ones(len(d)), ses=np.asarray(dia), blq=blq, ok=np.isin(blq, P.PERMITIDOS), hm=np.asarray(t.hour * 60 + t.minute),
@@ -57,10 +60,16 @@ def pruebas() -> list:
     return [f"L-{s}" for s in FUT_L] + [f"V-{s}" for s in FUT_V] + [f"C-{m}-{s}" for s in CRIPTO for m in ("L", "V")]
 
 
+def pruebas_m1() -> list:
+    return [f"M1-{m}-{s}" for s in CRIPTO for m in ("L", "V")] + [f"M1TODO-{m}-{s}" for s in CRIPTO for m in ("L", "V")]
+
+
 def correr(nombre: str, bloque: str, k: float) -> dict:
     partes = nombre.split("-")
     if partes[0] == "C":
         modo, sym = partes[1], partes[2]; B = base_cripto(sym)
+    elif partes[0] in ("M1", "M1TODO"):
+        modo, sym = partes[1], partes[2]; B = base_cripto(sym, m1=True, excluir_vistos=partes[0] == "M1")
     else:
         modo, sym = partes[0], partes[1]; B = L2.base(sym)
     fsl = np.full(len(B["c"]), 0.005) if modo == "L" else k * atr_pct_por_vela(B)
@@ -75,7 +84,7 @@ def main() -> int:
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True); L2.OUT = OUT
     k = k_gc(); print("k", k, flush=True)
-    pedidas = [p for p in a.pruebas.split(",") if p] or pruebas()
+    pedidas = ([p for p in a.pruebas.split(",") if p] if a.pruebas not in ("", "M1") else (pruebas_m1() if a.pruebas == "M1" else pruebas()))
     orden = sorted(pedidas, key=lambda n: n.split("-")[-1])                         # agrupa por símbolo (caché de datos)
     f = OUT / f"RESULTADO_{a.bloque}.json"; res = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     res["_k"] = k
