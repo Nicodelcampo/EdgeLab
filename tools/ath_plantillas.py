@@ -90,12 +90,12 @@ def r_ibs(T, i, j, forz, sym, esc):
     return bruto, bruto - costo
 
 
-def correr_ibs(bloque: str, sym="NQ"):
+def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10):
     T = tabla_ibs(sym); sal, forz = salidas_ibs(T)
     ok = T.blq.to_numpy() == bloque; ibs = T.ibs.to_numpy(); n = len(T)
     ent = []; i = 0
     while i < n:
-        if ok[i] and ibs[i] < 0.10 and sal[i] >= 0:
+        if ok[i] and ibs[i] < umbral and sal[i] >= 0:
             ent.append(i); i = sal[i] + 1
         else:
             i += 1
@@ -105,7 +105,7 @@ def correr_ibs(bloque: str, sym="NQ"):
         b, r = r_ibs(T, ent, j, f, sym, esc); res[esc] = r
     ops = pd.DataFrame(dict(entrada=T.index[ent], salida=T.index[j], forzada=f, R_bruto=b, R=res["base"], R_adverso=res["adverso"]))
     # placebo: días al azar del mismo bloque y año con IBS >= 0,10, misma salida
-    cand = np.where(ok & (ibs >= 0.10) & (sal >= 0))[0]
+    cand = np.where(ok & (ibs >= umbral) & (sal >= 0))[0]
     anio_c = T.index.year.to_numpy()[cand]; anio_e = T.index.year.to_numpy()[ent]
     plac = []
     for _ in range(300):
