@@ -34,15 +34,31 @@ IV = {"NQ": "vxn_close", "ES": "vix_close", "YM": "vxd_close", "RTY": "rvx_close
 K_STOP, TOPE = 0.5, 10
 
 
+def leer_m1(raiz: str, ajuste_roll: str = "suma") -> pd.DataFrame:
+    """M1 de NT8 cortado antes del TERMINAL, con el roll ajustado (K68, 2026-12-09: el empalme del continuo cae a las 22:00–23:00 ET,
+    dentro del tramo 18:00 → 09:30 de C2VZ_GLOBEX y de la noche de P2). El ajuste se hace después del corte; «ninguno» sólo para
+    sensibilidad. Devuelve el índice en hora de Nueva York sin zona (sello = apertura de la vela)."""
+    from edgelab.metasimu.roll_nt8 import ajustar, detectar_rolls
+    m = pd.read_parquet(ROOT / f"data/m1nt8/{raiz}_M1_nonadj_utc.parquet")
+    m = m[m.index < "2026-09-30 21:00"]
+    if ajuste_roll != "ninguno":
+        cols = dict(open="o", high="h", low="l", close="c")
+        D = m.rename(columns=cols)[list(cols.values())]
+        A = ajustar(D, detectar_rolls(D, raiz), ajuste_roll)
+        m = m.copy()
+        for k, v in cols.items():
+            m[k] = A[v].to_numpy()
+    m.index = m.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
+    return m
+
+
 def senal(iv: pd.Series, v9: pd.Series) -> pd.Series:
     z = lambda s: (s - s.rolling(6).mean()) / s.rolling(6).std()
     return (0.5 * (z(iv) + z(v9)) < -1.0)
 
 
 def sesiones(raiz: str) -> pd.DataFrame:
-    m = pd.read_parquet(ROOT / f"data/m1nt8/{raiz}_M1_nonadj_utc.parquet")
-    m = m[m.index < "2026-09-30 21:00"]
-    m.index = m.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)   # sello = apertura de la vela
+    m = leer_m1(raiz)                                     # sello = apertura de la vela; roll ajustado (K68)
     dia = m.index.normalize()
     hm = m.index.hour * 60 + m.index.minute
     rth = m[(hm >= 570) & (hm < 960)]

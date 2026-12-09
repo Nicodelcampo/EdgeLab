@@ -27,9 +27,7 @@ OUT = C.OUT
 
 
 def operaciones(raiz: str, col: str, cb: pd.DataFrame, solo_senal: bool) -> pd.DataFrame:
-    m = pd.read_parquet(ROOT / f"data/m1nt8/{raiz}_M1_nonadj_utc.parquet")
-    m = m[m.index < "2026-09-30 21:00"]
-    m.index = m.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
+    m = C.leer_m1(raiz)                                   # roll ajustado (K68)
     s = C.sesiones(raiz)
     c = cb[[col, "vix9d_close"]].dropna()
     sig = C.senal(c[col], c["vix9d_close"])

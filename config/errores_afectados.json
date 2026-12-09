@@ -15,7 +15,8 @@
    "MOTOR_MINI_BUILDER"
   ],
   "notas": [
-   "2026-12-09: el loader del Mini-Builder (tools/kaggle_mini_builder/loader_datos.py) leía el continuo sin ajustar (70 rolls ≈ 10× la barra de 1h); corregido, REP se re-mide en motor_mini_builder_k68_20261209"
+   "2026-12-09: el loader del Mini-Builder (tools/kaggle_mini_builder/loader_datos.py) leía el continuo sin ajustar (70 rolls ≈ 10× la barra de 1h); corregido, REP se re-mide en motor_mini_builder_k68_20261209",
+   "2026-12-09: los lectores de C2VZ (tools/c2vz_intradia_20261130.py, c2vz_globex_20261130.py) leían el continuo sin ajustar; el empalme de NT8 cae a las 22:00–23:00 ET, dentro del tramo 18:00 → 09:30. Corregido (leer_m1 con roll ajustado). REP de C2VZ_GLOBEX idéntico (ninguna de las 9 noches de roll REP por índice tuvo señal: 563 ops, +0,0341 R antes y después); la noche de P2 en DESC queda descriptiva (no se re-mide)"
   ]
  },
  "K69": {
