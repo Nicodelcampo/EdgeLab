@@ -1065,10 +1065,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (101)
+## NO_REPETIR (102)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
+  - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
+  - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
+  - Siguiente: No elegir por ventana corta; usar la ventana corta sólo para descartar (cola contraria −8,5 R/mes) y la fricción relativa como criterio previo
+  - Evidencia: `docs/research/dos_meses_tercero_20261208/RESULTADO.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md

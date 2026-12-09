@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-394 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+396 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -105,6 +105,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `DOBLE_RETROCESO_USATECH` | 2026-11-04 | — | 1493012 | 1 | DRC-USATECH-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_XAU` | 2026-11-04 | — | 1493012 | 1 | DRC-XAU-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_YM` | 2026-11-04 | — | 1493012 | 1 | DRC-YM-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
+| `DOS_MESES_TERCERO` |  | — | 10 | — | — | — | — |
 | `DOS_VELAS` | 2026-11-16 | ORB_EMA20, M1_INTRADIA | 6 | — | — | — | — |
 | `EJECUCION_Y_SATELITES` |  | — | 7 | — | — | — | — |
 | `EJEMPLO_ANALIZADOR` |  | — | 8 | — | — | — | — |
@@ -259,6 +260,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MOTOR_SWING_MULTIACTIVO_PROP` |  | MOTOR_PROP_RETIROS, METASIMU_FUTUROS_D1_CONECTADO | 2 | — | — | — | — |
 | `MOTOR_TIMING_DESMEDIADO_V5` |  | MOTOR_V3, FABRICA_FRECUENTE_PROP_V4, META_SIMULADOR_EDGELAB_V2 | 2 | — | — | — | — |
 | `MOTOR_V3` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 3 | — | — | F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE (PISTA_VIVA) | `motor_v3_20261130` |
+| `MOTOR_V3C` |  | — | 1 | — | — | — | — |
 | `MOTOR_V4_PRIMAS` |  | MOTOR_V3, META_SIMULADOR_EDGELAB_V2 | 1 | — | — | F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE (EN_SEGUIMIENTO) | `motor_v4_primas_20261205` |
 | `MULTIACTIVO_MECANISMOS` | 2026-11-27 | DIVERSIFICACION_MULTIACTIVO, TRANSFERENCIA_MULTIACTIVO | 120 | — | — | F-CRIPTO-TENDENCIA-DECORRELACIONADA (PISTA_VIVA); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES (PALANCA_DE_DISENO); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B (PALANCA_DE_DISENO); F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR (NO_REPETIR); F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA (NO_REPETIR); F-REGLA-CARTERA-DECORRELACIONADA (PISTA_VIVA); F-REGLA-CARTERA-DECORRELACIONADA-B (PISTA_VIVA) | `auditoria_cartera_20261126` |
 | `NQ_LARGOS_APERTURA` |  | SOM, FRANKLIN, MOTOR_MINI_BUILDER_INTRADIA | 1 | — | — | F-NQ-LARGOS-APERTURA-A5 (PISTA_VIVA) | `nq_largos_apertura_a5_20261205` |

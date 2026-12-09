@@ -225,8 +225,7 @@ def resumir(res: dict) -> dict:
     df, A = res["df"], res["azar"]
     out = dict(origenes=len(df), pozo_mediano=int(df["pozo"].median()), universo=_m(df["universo"]),
                azar_media=round(float(A.mean()), 4), contraria=_m(df["contraria"]),
-               ic_rango=dict(media=round(float(res["ic"].mean()), 4), t=round(float(res["ic"].mean() / (res["ic"].std(ddof=1) / np.sqrt(len(res["ic"])))), 2),
-                             orígenes=len(res["ic"])), niveles={})
+               ic_rango=_ic(res["ic"]), niveles={})
     media_azar = A.mean(axis=0)                                     # promedio de los orígenes, por sorteo
     for nv in NIVELES:
         y = df[f"{nv}_top"]
@@ -242,6 +241,12 @@ def resumir(res: dict) -> dict:
             p_azar=round((1 + int((media_azar >= y.mean()).sum())) / (len(media_azar) + 1), 4),
             pct_pos=round(float((yv > 0).mean()), 3) if con else None)
     return out
+
+
+def _ic(ic: np.ndarray) -> dict:
+    """IC medio sin los orígenes con IC indefinido (un mes 3 constante da NaN: el 9-dic eso dejó el IC de U1 en NaN; ver IC_U1.csv)."""
+    x = np.asarray(ic, float); x = x[np.isfinite(x)]
+    return dict(media=round(float(x.mean()), 4), t=round(float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))), 2), origenes=len(x))
 
 
 def _m(x) -> dict:
