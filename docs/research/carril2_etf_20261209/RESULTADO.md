@@ -6,6 +6,7 @@ Estado: RESULTADO — EF4 pre-registrada en [PREREGISTRO.md](PREREGISTRO.md) (`C
 **Veredicto: NO_CONFIRMA en los dos grupos.** Ninguno pasa como pieza de Carril 2. Ningún mercado ni regla se rescata con estos datos.
 
 ## Lectura en dos preguntas
+Lectura en dos preguntas: ¿gana? NO_CONFIRMA en los dos grupos; ¿de dónde? de la señal antes de 2009, de la exposición desde entonces.
 Pregunta 1 (¿gana?), R neto por mes de la canasta, DESC+REP, costos base:
 | Grupo | Meses | Ops | Sharpe | t | Desde 2009 | Regla − control desde 2009 | BH | Veredicto |
 |---|---|---|---|---|---|---|---|---|
