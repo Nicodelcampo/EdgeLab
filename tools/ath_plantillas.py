@@ -68,7 +68,7 @@ def tabla_ibs(sym="NQ"):
     return T.dropna(subset=["atr"])
 
 
-def salidas_ibs(T):
+def salidas_ibs(T, salida: float = 0.5):
     """Para cada día i: índice de salida j (> i) = primer día con IBS > 0,5; si antes aparece un día no permitido, salida forzada al
     cierre de sesión del último día permitido."""
     n = len(T); ibs = T.ibs.to_numpy(); ok = np.isin(T.blq.to_numpy(), PERMITIDOS)
@@ -77,7 +77,7 @@ def salidas_ibs(T):
         sal[i], forz[i] = nxt, nxt_forz
         if not ok[i]:
             nxt, nxt_forz = i - 1, True                                   # día prohibido: el anterior cierra forzado
-        elif ibs[i] > 0.5:
+        elif ibs[i] > salida:
             nxt, nxt_forz = i, False
     return sal, forz
 
@@ -90,8 +90,8 @@ def r_ibs(T, i, j, forz, sym, esc):
     return bruto, bruto - costo
 
 
-def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10):
-    T = tabla_ibs(sym); sal, forz = salidas_ibs(T)
+def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10, salida: float = 0.5, placebo: bool = True):
+    T = tabla_ibs(sym); sal, forz = salidas_ibs(T, salida)
     ok = T.blq.to_numpy() == bloque; ibs = T.ibs.to_numpy(); n = len(T)
     ent = []; i = 0
     while i < n:
@@ -108,7 +108,7 @@ def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10):
     cand = np.where(ok & (ibs >= umbral) & (sal >= 0))[0]
     anio_c = T.index.year.to_numpy()[cand]; anio_e = T.index.year.to_numpy()[ent]
     plac = []
-    for _ in range(300):
+    for _ in range(300 if placebo else 0):
         pick = np.concatenate([RNG.choice(cand[anio_c == y], (anio_e == y).sum(), replace=True) for y in np.unique(anio_e) if (anio_c == y).any()])
         plac.append(r_ibs(T, pick, sal[pick], forz[pick], sym, "base")[1].mean())
     return ops, np.array(plac)

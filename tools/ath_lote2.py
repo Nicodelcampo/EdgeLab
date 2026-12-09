@@ -462,10 +462,10 @@ def _donch(c, h, l, o, ok, up2, lo2, mid, inb, lado, fsl):
     return ents[:ne]
 
 
-def regla_donch(B, bloque, fsl=None):
+def regla_donch(B, bloque, fsl=None, canal: int = 175):
     t = B["t"]; hk = t.floor("h").asi8
     Hh = pd.Series(B["h"]).groupby(hk).max(); Hl = pd.Series(B["l"]).groupby(hk).min()
-    up = Hh.rolling(175).max(); lo = Hl.rolling(175).min()
+    up = Hh.rolling(canal).max(); lo = Hl.rolling(canal).min()
     pos = Hh.index.get_indexer(hk)                                                     # vela H1 en formación = [0]
     upv, lov = up.to_numpy(), lo.to_numpy()
     sh = lambda arr, j: np.where(pos - j >= 0, arr[np.maximum(pos - j, 0)], np.nan)  # noqa: E731
