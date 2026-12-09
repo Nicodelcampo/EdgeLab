@@ -1962,3 +1962,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   HOLDOUT A5 del conjunto v2 congelado (A6-2, 51 meses, 387 operaciones por mes): −0,107 R/mes, t −0,71, NO_CONFIRMA; P2 sin ventaja
   (`mini_builder_v2_holdout_20261209/RESULTADO.md`). Mini-Builder cerrado en motor y en conjunto congelado.
 - Ver `docs/research/motor_mini_builder_k68_20261209/RESULTADO.md`.
+- **MEDIDO (2026-12-09):** MOTOR_ESTADOS (estado de dos días IBS × expansión, ES/NQ/YM/RTY D1): ningún estado nominado en DESC (z máx 1,67).
+- **NO MEDIDO:** REP de MOTOR_ESTADOS (no se lee sin nominados); estados con salida por señal de varios días.

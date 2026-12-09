@@ -1100,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (104)
+## NO_REPETIR (105)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1119,6 +1119,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
   - Siguiente: No repetir: la frecuencia en índices viene de mecanismos con razón económica (estados de 1–2 días tipo Carril 2), no de búsqueda masiva de firmas
   - Evidencia: `docs/research/motor_mini_builder_k68_20261209/AUDITORIA_DESCARTE.md`, `docs/research/motor_mini_builder_k68_20261209/CRUCE.jsonl`, `docs/research/mini_builder_v2_holdout_20261209/RESULTADO.md`
+- **Estado de dos días (IBS en tercios × expansión de rango) → largo/corto del día siguiente apertura-cierre con stop 1 ATR en ES/NQ/YM/RTY D1: ningún estado nominado en DESC (BH q 0,10; z máx 1,67 en bc, 1,51 en aa)** (`F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS`, 2026-12-09, agente)
+  - Efecto: La dirección acompaña al mecanismo (reversión tras aa, +0,09 R) pero sin fuerza con tenencia de un día. REP sin leer
+  - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
+  - Siguiente: No repetir estados con tenencia fija de un día. Si se retoma: familia nueva con salida por señal (como IBS/Double Seven de Carril 2), pre-registrada, sobre el REP todavía limpio
+  - Evidencia: `docs/research/motor_estados_20261209/RESULTADO.md`, `docs/research/motor_estados_20261209/DESC.json`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
