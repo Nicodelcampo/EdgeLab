@@ -32,7 +32,7 @@ North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e
 | 4 | HOLDOUT A5 sin abrir | `EXTERNAS_ESCALA_A5` (Gaussian Trend H4 en índices y oro) | A6-3 combinando instrumentos del mismo mecanismo; RTY/EMD reservados como transferencia | pendiente |
 | 5 | HOLDOUT A5 sin abrir | `C2VZ_INTRADIA` (C2_VZ dentro de la sesión CME, apto prop) | REP 4/4 índices positivos, neto +0,034 R | pendiente |
 | 6 | Transferencia a instrumentos nunca medidos | Canasta de primas (más metales/energía, más regiones de dual momentum); combo cripto en más monedas | amplía N por mes y suma evidencia independiente | pendiente |
-| 7 | Revisión de que cada holdout leído esté en el libro | todas | el combo cripto estaba afuera; puede haber otros | pendiente |
+| 7 | Revisión de que cada holdout leído esté en el libro | todas | el combo cripto estaba afuera; puede haber otros | **hecho**: faltaba sólo la lectura A5 de `NQ_LARGOS_APERTURA` (SOM+Franklin, 21 m, t 1,32 → Sharpe 1,0): SOM_FRANKLIN pasa de 0,15 a 0,27 (POSIBLE). Las aperturas terminales del 16-nov (T/Z/R, SOM, Franklin) son el forward mismo, ≈ 1,5 meses sin potencia: no se cargan como holdout |
 
 Reglas que no cambian: cada apertura se registra antes de leer, una por familia (A6 permite relectura sólo por un error de integridad),
 y nunca se elige con el holdout.

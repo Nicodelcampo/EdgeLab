@@ -13,12 +13,12 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 | OFI | N(0,00; 0,50) | 2 | 0,49 | **0,49** | 0,36 | 0,91 | 0,70 | 0,19 | 42 |
 | MOTOR_V2 | N(0,00; 0,40) | 1 | 0,38 | **0,42** | 0,31 | 0,91 | 0,65 | 0,16 | 64 |
 | MACRO_RP | N(0,30; 0,30) | 1 | 0,32 | **0,30** | 0,25 | 0,89 | 0,50 | 0,09 | 172 |
+| SOM_FRANKLIN | N(0,15; 0,30) | 1 | 0,14 | **0,27** | 0,28 | 0,83 | 0,45 | 0,03 | 308 |
 | TESOROS_FIN_MES_LARGO | N(0,25; 0,30) | 0 | 0,00 | **0,25** | 0,30 | 0,80 | 0,43 | -0,00 | — |
 | NQ_TR | 0,55·N(1,20; 0,40) + 0,45·N(0,00; 0,15) | 0 | 0,00 | **0,66** | 0,67 | 0,77 | 0,55 | -0,02 | 119 (30) |
 | MVC1 | N(0,20; 0,30) | 1 | 0,41 | **0,15** | 0,23 | 0,75 | 0,26 | -0,04 | — |
 | PRE_FOMC | N(0,00; 0,40) | 1 | 0,55 | **0,13** | 0,27 | 0,68 | 0,26 | -0,10 | — |
 | RQ5 | N(0,00; 0,40) | 1 | 0,45 | **0,15** | 0,30 | 0,69 | 0,30 | -0,10 | — |
-| SOM_FRANKLIN | N(0,15; 0,30) | 0 | 0,00 | **0,15** | 0,30 | 0,69 | 0,31 | -0,10 | — |
 | CRIPTO_V3 | N(0,00; 0,50) | 1 | 0,27 | **0,13** | 0,43 | 0,62 | 0,35 | -0,22 | — |
 | FXF3 | N(0,00; 0,30) | 1 | 0,17 | **0,00** | 0,27 | 0,50 | 0,14 | -0,23 | — |
 | BONOS_GD30_AL30 | N(0,00; 0,50) | 1 | 0,19 | **-0,16** | 0,45 | 0,36 | 0,15 | -0,54 | — |
@@ -49,10 +49,10 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 | PRE_FOMC | HOLDOUT A5 (41 eventos) | 63 | en pausa: potencia 0,12 | 0,13 | 0,27 → 0,23 | 15 % |
 | MOTOR_V2 | forward en papel de la cartera vigente | 12 | desde ya | 0,12 | 0,31 → 0,30 | 5 % |
 | MACRO_RP | forward | 12 | desde ya | 0,10 | 0,25 → 0,24 | 3 % |
+| SOM_FRANKLIN | forward | 12 | corriendo | 0,09 | 0,28 → 0,27 | 4 % |
 | TESOROS_FIN_MES_LARGO | forward desde 2026-12 con la regla congelada | 12 | desde ya | 0,09 | 0,30 → 0,29 | 4 % |
 | FXF3 | HOLDOUT A5 sellado | 63 | apertura con plan de potencia (K27) | 0,08 | 0,27 → 0,23 | 15 % |
 | CRIPTO_V3 | forward | 12 | desde ya | 0,08 | 0,43 → 0,39 | 8 % |
-| SOM_FRANKLIN | forward | 12 | corriendo | 0,08 | 0,30 → 0,29 | 4 % |
 | RQ5 | forward | 12 | a decidir | 0,08 | 0,30 → 0,28 | 4 % |
 | BONOS_GD30_AL30 | intradía histórico (BYMADATA Prefer) | 12 | si Nico lo compra | 0,05 | 0,45 → 0,41 | 9 % |
 | BONOS_GD30_AL30 | grabación diaria Masella | 3 | corriendo | 0,05 | 0,45 → 0,44 | 2 % |
@@ -80,12 +80,12 @@ Variantes: prior escéptico (mu0 = 0 en todas; NQ_TR con p(real) 0,15); heteroge
 | OFI | 0,49 | 0,49 | 0,44 | 0,49 | 0,49 |
 | MOTOR_V2 | 0,42 | 0,42 | 0,36 | 0,42 | 0,42 |
 | MACRO_RP | 0,30 | 0,09 | 0,30 | 0,30 | 0,30 |
+| SOM_FRANKLIN | 0,27 | 0,14 | 0,26 | 0,27 | 0,27 |
 | TESOROS_FIN_MES_LARGO | 0,25 | 0,00 | 0,25 | 0,25 | 0,25 |
 | NQ_TR | 0,66 | 0,18 | 0,66 | 0,66 | 0,66 |
 | MVC1 | 0,15 | 0,04 | 0,17 | 0,15 | 0,15 |
 | PRE_FOMC | 0,13 | 0,13 | 0,12 | 0,13 | 0,13 |
 | RQ5 | 0,15 | 0,15 | 0,14 | 0,15 | 0,15 |
-| SOM_FRANKLIN | 0,15 | 0,00 | 0,15 | 0,15 | 0,15 |
 | CRIPTO_V3 | 0,13 | 0,13 | 0,13 | 0,13 | 0,13 |
 | FXF3 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
 | BONOS_GD30_AL30 | -0,16 | -0,16 | -0,16 | -0,16 | -0,16 |
