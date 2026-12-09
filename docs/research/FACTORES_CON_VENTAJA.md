@@ -815,7 +815,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (59)
+## EN_SEGUIMIENTO (60)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -824,6 +824,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: GC futuro, H1 UTC
   - Siguiente: No repetir tal cual; una variante necesita prior propio (p. ej. stop por ATR en vez de % fijo) y pre-registro
   - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`
+- **Donchian de AlgoTradingHub en BTC/ETH perpetuos con M1 2020–2026 (literal y escalado por ATR)** (`F-DONCH-CRIPTO-M1`, 2026-12-09, humano)
+  - Efecto: Meses DESC nunca vistos: ninguna nominada (BH 35). BTC nada; ETH escalado +0,09 R neto, bruto +0,20 con acierto (placebos p 0,01); literal muere por costos (20 pb = 0,4 R). Combo cripto correlaciona −0,30 con canasta IBS y +0,06 con Donchian-GC (39 meses DESC)
+  - Dónde: Binance USDT-M M1 2020-01 → 2026-09
+  - Siguiente: No es pata de la cartera cripto con taker; prioridad: TERMINAL y paper post-only del combo cripto
+  - Evidencia: `docs/research/donch_transfer_20261209/RESULTADO_CRIPTO_M1.md`, `docs/research/cripto_combo_holdout_a5_20261205/PROPUESTAS_20261209.md`
 - **Pares decorrelacionados de módulos FundedSync en NQ (FS_O+FS_S, FS_N+FS_O; el informe los rotula «FRANKLIN_SUB», pero FS_ son módulos de FundedSync, no Franklin) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
   - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward | Auditoría 2026-12-08: (1) FS_ = FundedSync (FS_O Overnight, FS_F FabioOrb, FS_C CapstoneGap), cuyo vendedor diseñó con 2020–2026 a la vista: REP no es fuera de muestra; (2) FS_O_NQ tiene 0 días activos desde 2025-10-14 (auditoria_cartera_20261126); (3) «CONFIRMADO_OOS» sólo exige media > 0 en las dos patas, sin prueba: con 341 días el error del Sharpe es ≈ 0,86; (4) corr ≈ 0 entre módulos de sesiones distintas es mecanismo distinto, no la misma regla con otros parámetros; (5) los filtros de régimen ayudan en REP en 2 de 4 casos y empeoran en 2 (Z_NQ, FR_ES), y el gestor E-process empeora Ret/MDD en 6 de 10 (T_NQ 14,95→9,58) pero baja el MDD en 8 de 10 (R_ES 31,5→21,2, FR_NQ 15,6→7,5): para una prop es un control de caída, no una palanca de retorno, todavía medido dentro de la muestra; (6) la ablación del generador da resultados idénticos con y sin tope de correlación. No refutado ni confirmado: sin evidencia nueva.
   - Dónde: docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md
