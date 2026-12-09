@@ -78,3 +78,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+# K68: ajusta — CLI del detector/ajustador edgelab.metasimu.roll_nt8

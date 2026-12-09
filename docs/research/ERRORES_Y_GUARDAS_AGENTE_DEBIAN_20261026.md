@@ -307,6 +307,18 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
   - Un insumo intermedio construido con código corregido después (CSV del arnés con la hora mal) se borra antes de relanzar (familia
     de K41).
   - pandas con `datetime64[us]`: para pasar a segundos usar `.dt.as_unit("s")`; `// 10**9` da valores errados.
+- **K72, la guarda de K68 se podía cumplir sin ajustar nada (2026-12-09, pedido de Nico: «asegurate que no vuelva a suceder el artefacto del roll»).**
+  - Qué pasó: la guarda de K70/K71 sólo pedía que la palabra «K68» apareciera en el archivo, y no veía la lectura por
+    `datos_v2.load_or_build_bars_v2` ni por `m1_intradia.leer_m1nt8`: nueve lectores (FundedSync multiprop, MetaSimu V2 holdout y
+    universo M1, motor V4 primas, validador de procesos) leían el continuo sin ajustar sin figurar en ningún lado. Además, nada impedía
+    registrar una corrida nueva cuyo corredor fuera uno de los lectores viejos sin revisar.
+  - Regla: todo lector declara `K68: ajusta|intrasesión|excluye|delega — motivo`. «ajusta» exige la llamada a `roll_nt8` / `ajuste_roll` /
+    `barras_futuro` en el mismo archivo. «delega» sólo vale para las bibliotecas (`datos_v2`, `m1_intradia`), cuyos consumidores se buscan
+    y declaran lo suyo.
+  - Guarda: `tests/test_k68_lectores_nonadj.py` (declaración estricta, lectura indirecta, lista cerrada de 74 que no crece y se vacía
+    cuando un lector se revisa) y `preflight.errores_k68_preregistro`, que hace fallar `validar_preregistro` (y por lo tanto
+    `registro_global.py preregistrado`) si el pre-registro nombra un lector sin revisar. Los 55 pre-registros anteriores quedan en la lista
+    cerrada `config/preregistros_sin_k68.json`.
 
 - **Ranking móvil con huecos (2026-11-18).** `rolling(250).apply` devolvía NaN las 250 sesiones siguientes a cada sesión sin barras
   nocturnas: la mitad de algunos años quedaba sin estado. **Arreglo:** el ranking se calcula sobre las sesiones con dato.

@@ -70,3 +70,4 @@ def calendario(bars: Dict[str, SerieActivaV2]) -> np.ndarray:
     """Días de sesión de ES (calendario CME de índices) entre 2006-01-03 y 2026-09-30."""
     f = bars["ES"].df["fecha"].to_numpy(np.int64)
     return f[(f >= 20060103) & (f <= 20260930)]
+# K68: ajusta — barras_futuro ajusta por roll_nt8 (razón por defecto; «ninguno» sólo para medir sensibilidad)

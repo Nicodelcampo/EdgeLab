@@ -578,3 +578,4 @@ def diagnostico_rr_prop_sqx(
         out[pname] = {"mtm": p_m, "low": p_l}
     return out
 
+# K68: ajusta — cargar_cme_d1_limpio ajusta por razón con edgelab.metasimu.roll_nt8 (K71)

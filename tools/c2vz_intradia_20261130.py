@@ -167,3 +167,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+# K68: ajusta — leer_m1 ajusta por suma con roll_nt8 antes de pasar a hora de NY

@@ -506,3 +506,4 @@ if __name__ == "__main__":
     (ROOT / a.out).write_text(json.dumps(r, indent=1, ensure_ascii=False), encoding="utf-8")
     malos = {k: v for k, v in r["tasas"].items() if not v["pasa"]}
     print(f"{len(r['tasas'])} celdas por instrumento; {len(malos)} no pasan tasa o fricción; carteras {sum(v['pasa'] for v in r['carteras'].values())}/{len(r['carteras'])} pasan; {sum(d['mismo'] for d in r['parecidos'])} pares idénticos (sin deduplicar); duplicados declarados idénticos: {sum(v['mismo'] for v in r['duplicados_verificados'])}/{len(r['duplicados_verificados'])}"); print(r["n_efectivo"])
+# K68: ajusta — D1 desde datos_fut.barras_futuro (roll ajustado)

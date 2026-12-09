@@ -326,3 +326,4 @@ def familia2(DD: dict, spreads: dict) -> dict:
         reg, *par = clave.split("|"); miembros = [v for k, v in F.items() if k.split("|")[0] == reg and k.split("|")[2:] == par]
         out[f"CANASTA|{clave}"] = pd.concat(miembros, ignore_index=True)
     return out
+# K68: delega — leer_m1nt8 entrega el continuo sin ajustar; cada consumidor declara su propio K68

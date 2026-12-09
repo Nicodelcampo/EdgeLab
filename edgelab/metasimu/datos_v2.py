@@ -242,3 +242,4 @@ def mascara_dr_fechas_v2(fechas_int: np.ndarray) -> np.ndarray:
 def verificar_sin_holdout_v2(fechas_int: np.ndarray, mask_valida: np.ndarray) -> None:
     activas = np.asarray(fechas_int, dtype=np.int64)[np.asarray(mask_valida, dtype=bool)]
     exigir_sin_holdout_no_abierto(activas.tolist(), FAMILIA_V2)
+# K68: delega — entrega CME sin ajustar; cada consumidor declara su propio K68 (lo verifica tests/test_k68_lectores_nonadj.py)

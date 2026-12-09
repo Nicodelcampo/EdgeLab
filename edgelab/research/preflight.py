@@ -232,6 +232,20 @@ def _sin_lectura_previa(repo: Path) -> set:
     return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
 
 
+def errores_k68_preregistro(texto: str, repo: Path | None = None) -> list:
+    """K72 (2026-12-09, Nico: «asegurate que no vuelva a suceder el artefacto del roll»): un pre-registro que nombra como corredor un
+    lector del M1 de NT8 todavía sin revisar por K68 (config/lectores_nonadj_sin_revisar.json) no se registra: primero se ajusta el
+    roll o se declara por qué no hace falta (tests/test_k68_lectores_nonadj.py)."""
+    repo = ROOT if repo is None else Path(repo)
+    f = repo / "config/lectores_nonadj_sin_revisar.json"
+    if not f.exists():
+        return []
+    citados = set(re.findall(r"((?:tools|edgelab)/[\w/.-]+\.py)", texto))
+    malos = sorted(citados & set(json.loads(f.read_text(encoding="utf-8"))))
+    return [f"K68/K72: {m} lee el M1 de NT8 sin ajuste de roll y no está revisado; ajustarlo (edgelab.metasimu.roll_nt8) o declarar "
+            f"«K68: intrasesión|excluye — motivo» y sacarlo de config/lectores_nonadj_sin_revisar.json" for m in malos]
+
+
 def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = True) -> list:
     """K32 (Nico, 2026-11-17: «salteártela demuestra que hay que cambiarlo: tiene que usarse todo EdgeLab, y bien»): lo que CLAUDE.md
     pide de un pre-registro, verificado en código. Vacío = válido. Lo usan `tools/registro_global.py preregistrado` (antes de contar
@@ -242,6 +256,9 @@ def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = Tr
     if not p.exists(): return [f"el pre-registro {path} no existe"]
     t = p.read_text(encoding="utf-8", errors="ignore"); e = []
     if north_star_sha256(repo) not in t: e.append("no cita el sha256 vigente de docs/NORTH_STAR.md")
+    _sin_k68 = repo / "config/preregistros_sin_k68.json"     # lista cerrada: pre-registros anteriores a K72 (no crece)
+    if p.relative_to(repo).as_posix() not in (set(json.loads(_sin_k68.read_text(encoding="utf-8"))) if _sin_k68.exists() else set()):
+        e.extend(errores_k68_preregistro(t, repo))
     for desc, rx, fuente in REQUISITOS_PREREGISTRO:
         if not re.search(rx, t, re.M | re.I): e.append(f"falta {desc} ({fuente})")
     try: rel_p = p.relative_to(repo).as_posix()

@@ -371,3 +371,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+# K68: intrasesión — revisado 2026-12-09: en DESC+REP ninguna tenencia cruza un empalme; pre_fomc_holdout_a6.py ajusta por razón

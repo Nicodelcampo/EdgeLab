@@ -187,3 +187,4 @@ def holdout() -> dict:
 
 if __name__ == "__main__":
     holdout() if sys.argv[1:] == ["holdout"] else main()
+# K68: excluye — el motor V3-C saca las series CME sin ajuste del pozo (K70)

@@ -56,5 +56,16 @@
    "FAM_ESTAC_METALES_ENERGIA"
   ],
   "resuelto": "2026-12-09: cargador ajusta por razón; primas_holdout_a6 mide la versión ajustada"
+ },
+ "K72": {
+  "fecha": "2026-12-09",
+  "que": "la guarda de K68 se cumplía con sólo nombrar «K68» y no veía la lectura por datos_v2.load_or_build_bars_v2 / m1_intradia.leer_m1nt8 (9 lectores)",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "los 9 lectores indirectos entran a la lista cerrada de lectores sin revisar: sus resultados de varios días no se citan sin revisarlos; los ya afectados (metasimu_v2_holdout) figuran en K68/K70",
+   "2026-12-09: Carril 2 re-medido con el roll ajustado en DESC+REP (verificación de K68): ver docs/research/carril2_20261119/K68_SENSIBILIDAD_20261209.md"
+  ],
+  "resuelto": "2026-12-09: declaración estricta en tests/test_k68_lectores_nonadj.py y preflight.errores_k68_preregistro"
  }
 }
