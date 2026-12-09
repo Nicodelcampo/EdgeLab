@@ -116,6 +116,8 @@ def main():
                                     "resultado; el número decide sólo si el forward la sigue con o sin cambio de tamaño"),
                activos_distintos_medio=round(float(np.mean(n_act)), 1), cartera_V3C_2025=carteras[2025],
                excluidas=int(excl["V3-C"][cat["null_kind"].to_numpy() == "REAL"].sum()))
+    sel26 = con_topes(cat, pozo(cat, R1, TR, f, dr, 20260101, excl["V3-C"]))
+    res["cartera_vigente_V3C_2026"] = cat.iloc[sel26][["strat_id", "rule_name", "asset_key", "archetype"]].to_dict("records")
     meses = pd.DataFrame({k: v for k, v in S.items()})
     meses.index = meses.index.astype(str)
     (OUT / "RESULTADO.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")

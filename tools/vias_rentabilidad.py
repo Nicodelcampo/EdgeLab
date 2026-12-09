@@ -70,7 +70,7 @@ def posterior(c: dict) -> dict:
     """Posterior del Sharpe en vivo (grilla): prior normal o mezcla de normales × verosimilitud de las evidencias limpias."""
     comps = _componentes(c["prior"])
     prior = sum(k["p"] * _normal(GRILLA, k["mu0"], k["tau"]) for k in comps)
-    evs = [e for e in c.get("evidencias", []) if e["tipo"] != "seleccion"]
+    evs = [e for e in c.get("evidencias", []) if e["tipo"] != "seleccion" and not e.get("invalidada")]   # invalidada: K de config/errores_afectados.json
     dens = prior * _verosimilitud(evs)
     r = _resumen(dens)
     sd_prior = _resumen(prior)["sd"]

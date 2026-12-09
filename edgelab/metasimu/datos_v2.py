@@ -122,7 +122,10 @@ def _build_dukascopy_h1_v2(csv_name: str) -> pd.DataFrame:
 
 
 def load_or_build_bars_v2(use_cache: bool = True) -> Dict[str, SerieActivaV2]:
-    """Carga o construye las 56 series reales 20y (< 2026-10-01 estricto) con caché parquet en `barras_v2/`."""
+    """Carga o construye las 56 series reales 20y (< 2026-10-01 estricto) con caché parquet en `barras_v2/`.
+
+    K68/K70: las series CME (ES, NQ, YM, RTY, EMD, GC en D1 y H1) salen de M1 NT8 SIN ajustar el roll; quien las use con tenencias de
+    varios días las excluye (motor V3-C, `tools/motor_v3c_20261208.py`) o usa `edgelab.metasimu.datos_fut.barras_futuro`."""
     BARRAS_V2_DIR.mkdir(parents=True, exist_ok=True)
     # Reutilizar barras ya cacheadas de v1 si existen y son válidas
     v1_dir = CACHE_DIR / "barras_v1"

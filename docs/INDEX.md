@@ -24,7 +24,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/decisions` | 1 |
 | `docs/forward` | 1 |
 | `docs/foundation` | 2 |
-| `docs/incidents` | 19 |
+| `docs/incidents` | 20 |
 | `docs/indicadores` | 1 |
 | `docs/infra` | 29 |
 | `docs/notion` | 2 |
@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 1935 |
+| `docs/research` | 1938 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |

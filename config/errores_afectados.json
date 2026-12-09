@@ -1,0 +1,9 @@
+{
+ "_doc": "Errores (K) con resultados afectados, legible por código. Un directorio listado acá no puede sostener evidencia ni ejecución operativa mientras no se invalide: lo verifica tests/test_errores_afectados.py. Nace del 2026-12-09 (pedido de Nico: «repasá qué elementos del repo se hubieran podido saber o leer y no eran tan accesibles y dejaron pasar errores»): K68 y K69 decían en texto que el motor estaba afectado y que había un pendiente, pero el libro de evidencia, EDGES_PROBABLES y el forward siguieron usando las cifras viejas.",
+ "K68": {"fecha": "2026-12-05", "que": "continuo de futuros NT8 sin ajustar el roll en tenencias de más de una sesión",
+         "afecta": ["docs/research/metasimu_v2_20261128", "docs/research/metasimu_v2_holdout_20261129", "docs/research/motor_v3_20261130"]},
+ "K69": {"fecha": "2026-12-05", "que": "cifras del motor calculadas con el caché anterior a la corrección de fricción de USDJPY",
+         "afecta": ["docs/research/metasimu_v2_holdout_20261129", "docs/research/motor_v3_20261130"]},
+ "K70": {"fecha": "2026-12-08", "que": "el pozo del motor (datos_v2) incluye CME sin ajuste de roll y H1 sin costo canónico; la mitad del Sharpe de V3-T era eso",
+         "afecta": ["docs/research/metasimu_v2_holdout_20261129", "docs/research/motor_v3_20261130"]}
+}

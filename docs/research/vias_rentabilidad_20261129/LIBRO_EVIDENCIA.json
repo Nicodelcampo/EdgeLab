@@ -281,7 +281,7 @@
   },
   {
    "id": "MOTOR_V2",
-   "mecanismo": "generador fechado + P1 Top-10 por t (retorno total) sobre 56 series, regenerar cada 12 m; retornos en exceso de caja (K66)",
+   "mecanismo": "generador fechado + Top-10 por t con topes (V3-C: sin CME sin ajuste de roll ni H1, K70) sobre ETF D1, regenerar cada 12 m; exceso de caja (K66)",
    "lugar": "swing personal",
    "prior": {
     "mu0": 0.0,
@@ -293,14 +293,22 @@
      "fuente": "16 orígenes DESC+REP en exceso de caja (RESULTADO_EXCESO.json; el 0,85 publicado era retorno total sin financiación, K66)",
      "tipo": "seleccion",
      "sharpe": 0.558,
-     "meses": 144
+     "meses": 144,
+     "invalidada": "K69/K70: reemplazada por V3-C"
     },
     {
      "fuente": "HOLDOUT A5 51 m, apertura única autorizada por Nico, regla congelada, exceso de caja (metasimu_v2_holdout_20261129/RESULTADO_EXCESO.json)",
      "tipo": "holdout",
      "sharpe": 0.837,
      "meses": 51,
-     "h": 0.0
+     "h": 0.0,
+     "invalidada": "K69 (fricción USDJPY vieja en el caché) y K70 (CME sin ajuste de roll y H1 en el pozo): la cifra mide un motor con artefactos (motor_v3c_20261208/RESULTADO.md)"
+    },
+    {
+     "fuente": "V3-C, 16 orígenes DESC+REP en exceso de caja, pozo sin artefactos (motor_v3c_20261208/RESULTADO.json); selector le gana al azar del pozo p 0,045",
+     "tipo": "seleccion",
+     "sharpe": 0.223,
+     "meses": 144
     }
    ],
    "pendientes": [

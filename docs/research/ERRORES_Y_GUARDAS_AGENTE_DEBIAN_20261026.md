@@ -284,7 +284,17 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
   - Regla: antes de comparar contra una cifra publicada, la línea base regenerada la reproduce (paridad). Si no la reproduce, se busca la
     causa antes de leer nada nuevo.
   - Guarda: paridad antes de leer (guía); `tests/research/test_metasimu_v2.py` cubre la fricción corregida.
-  - Pendiente (Nico): relanzar el HOLDOUT A5 del motor con la fricción corregida y revisar MOTOR_V2 en `EDGES_PROBABLES`.
+  - Pendiente (Nico): relanzar el HOLDOUT A5 del motor con la fricción corregida y revisar MOTOR_V2 en `EDGES_PROBABLES`. **Resuelto el 9-dic
+    por K70:** evidencia invalidada, motor en PISTA a medio tamaño, forward sobre V3-C.
+- **K70, una corrección documentada sin propagar a lo que dependía de ella (2026-12-08/09, MOTOR_V3C).**
+  - Qué pasó: K68 (5-dic) ya decía que el motor V2/V3 se había medido sobre futuros sin ajuste de roll, y K69 dejaba «Pendiente (Nico):
+    relanzar el HOLDOUT A5 del motor». Nadie lo hizo: el libro de evidencia siguió contando el 0,84 del holdout, `EDGES_PROBABLES` daba el
+    motor como PROBABLE y el forward seguía la cartera V3-T. Sacando del pozo las series CME sin ajuste y las H1, el motor baja de 0,45 a 0,22
+    (`motor_v3c_20261208/RESULTADO.md`). Además, ≈ 50 lectores de `*_M1_nonadj_utc.parquet` no declaraban si sus tenencias cruzan el roll.
+  - Regla: un error con resultados afectados entra el mismo día a `config/errores_afectados.json` (qué directorios afecta). Mientras esté
+    ahí, esos resultados no sostienen evidencia (`invalidada` en el libro), ni ejecución en `edges_probables.json`, ni el forward.
+  - Regla: todo lector nuevo de `*_M1_nonadj_utc.parquet` declara en el archivo «K68: …» (intrasesión o ajusta el roll).
+  - Guarda: `tests/test_errores_afectados.py` y `tests/test_k68_lectores_nonadj.py` (lista cerrada de lectores viejos sin revisar).
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.

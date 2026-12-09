@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 DIR = ROOT / "docs/forward"
 REGISTRO = DIR / "REGISTRO_FORWARD.jsonl"
 LIBRO = ROOT / "docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json"
-MOTOR = ROOT / "docs/research/motor_v3_20261130/RESULTADO.json"
+MOTOR = ROOT / "docs/research/motor_v3c_20261208/RESULTADO.json"   # V3-C (K70): sin CME sin ajuste de roll ni H1; medio tamaño
 SALIDAS = {
     "regimen_forward (T, R, Z-banda, SOM, Franklin, canasta T+R)": ("docs/research/regimen_forward_20261119", r"FORWARD_(\d{8})\.json"),
     "cartera v2/v3 (embudo, sólo vigilancia)": ("docs/research/cartera_20261116", r"FORWARD(?:_V3)?\.json"),
@@ -80,9 +80,9 @@ def foto(mes: str | None = None) -> dict:
     libro = json.loads(LIBRO.read_text(encoding="utf-8"))
     edges = [dict(id=x["id"], nivel=x["nivel"], p_pos=round(x["p_pos"], 3), factor=round(x["factor"], 3), ejecucion=x["ejecucion"])
              for x in E.clasificar(libro, cfg) if x["nivel"] != "PISTA"]
-    motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3T_2026"]
+    motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3C_2026"]
     f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
-             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3t=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
+             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3c=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
     DIR.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
     with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:
