@@ -90,6 +90,10 @@ Recordatorios:
   / `_combinada`). Errores K68–K71 con registro de afectados (`config/errores_afectados.json`). Motor V3-C (sin artefactos): DESC+REP 0,22, HOLDOUT
   relectura 1,10 (informativa), sigue a medio tamaño. Canasta de 5 primas: HOLDOUT 1,02 (IC 0,11–2,03) → PROBABLE; el calendario no replicó (−0,44).
   Ver `motor_v3c_20261208/RESULTADO_HOLDOUT_A6.md` y `primas_holdout_a6_20261209/RESULTADO.md`.
+- **9-dic (tarde), más estrategias sin forward** (`docs/research/inventario_frecuencia_20261209/INVENTARIO.md`): lecturas informativas A6-2 de
+  PRE_FOMC (0,79, p 0,04 → 0,30 PROBABLE), MVC1 (0,55 → 0,24) y C2VZ_GLOBEX (+0,02 R/op, 16 por mes: la fricción se come el bruto). El
+  Mini-Builder con el roll ajustado queda REFUTADO (Fisher 0,25): la frecuencia alta en índices no salió de la búsqueda masiva. K68 corregido
+  en los lectores de C2VZ y PRE_FOMC antes de leer.
 
 ### Estado al 2026-11-20
 
