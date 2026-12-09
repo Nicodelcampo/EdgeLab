@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-957 scripts.
+958 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -649,6 +649,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/migrate_edgelab_to_kaggle.py` | (sin docstring) |
 | `tools/mini_builder_paridad_placebo_20261205.py` | MINI_BUILDER_BLOQUES_NATIVOS (EF2, sólo DESC): ¿los gatillos diarios nativos del catálogo v2 le ganan a su placebo? |
 | `tools/mini_builder_tom_ventana_20261205.py` | MINI_BUILDER_TOM_VENTANA (EF2, sólo DESC): ¿el fin de mes corregido del catálogo v3 le gana a su placebo? |
+| `tools/mini_builder_v2_holdout.py` | MINI_BUILDER_V2_CONGELADO: apertura única del HOLDOUT A5 del conjunto de firmas v2 del Mini-Builder, congelado tal como se publicó |
 | `tools/mirror_l2_attempts.py` | Frozen causal A/B attempts, not a retrospective completed-mirror detector. |
 | `tools/mirror_landmark.py` | Freeze a causal A/B candidate; expose progress landmarks without outcomes. |
 | `tools/missing_exports_report.py` | Lista de exports NT8 que faltan para completar o mejorar la release (por activo, contrato y rango de fechas). |

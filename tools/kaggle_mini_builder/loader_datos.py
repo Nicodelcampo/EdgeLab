@@ -80,9 +80,25 @@ def _estandarizar_df(df: pd.DataFrame, ts_col: str | None = None) -> pd.DataFram
     return out[["timestamp", "open", "high", "low", "close", "volume"]]
 
 
+_HOLDOUT_HABILITADO: str | None = None
+
+
+def habilitar_holdout_registrado(familia: str, cid: str) -> None:
+    """Permite leer el bloque HOLDOUT A5 sólo después de registrar la apertura única de la familia en el libro de aperturas
+    (`holdout_ventanas.registrar_apertura`). Sin registro, `filtrar_bloque_a5(..., "HOLDOUT")` falla."""
+    global _HOLDOUT_HABILITADO
+    from edgelab.research import holdout_ventanas as HV
+    if not any(r["cid"] == cid for r in HV.aperturas_vigentes(familia)):
+        raise PermissionError(f"{familia}/{cid}: apertura no registrada; no se lee el HOLDOUT")
+    _HOLDOUT_HABILITADO = f"{familia}/{cid}"
+
+
 def filtrar_bloque_a5(df: pd.DataFrame, bloque: str = "DESC", ts_col: str | None = None) -> pd.DataFrame:
-    """Conserva únicamente filas cuyo día pertenece a `bloque` ('DESC' o 'REP') de A5 y < 2026-10-01."""
-    if bloque not in ("DESC", "REP"):
+    """Conserva únicamente filas cuyo día pertenece a `bloque` ('DESC' o 'REP'; 'HOLDOUT' sólo con apertura registrada) de A5 y
+    < 2026-10-01."""
+    if bloque == "HOLDOUT" and _HOLDOUT_HABILITADO is None:
+        raise PermissionError("HOLDOUT A5 sin apertura registrada (habilitar_holdout_registrado)")
+    if bloque not in ("DESC", "REP", "HOLDOUT"):
         raise ValueError(f"Bloque A5 no permitido: {bloque!r} (solo 'DESC' o 'REP')")
     clean = _estandarizar_df(df, ts_col=ts_col)
     clean = clean[clean["timestamp"] < HOLDOUT_TECHO]

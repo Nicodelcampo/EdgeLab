@@ -1,0 +1,25 @@
+{
+  "meses_REP": 36,
+  "ops_mes_REP": 369.8888888888889,
+  "ops_mes_por_indice": {
+    "ES": 66.25,
+    "NQ": 216.80555555555554,
+    "YM": 86.83333333333333
+  },
+  "media_mensual_REP": 0.1323440108505672,
+  "t_REP": 0.7651154538231827,
+  "sd_mensual_REP": 1.037835611783252,
+  "plan": {
+    "tipo": "fijo",
+    "efecto": 0.0661720054252836,
+    "sd_op": 1.037835611783252,
+    "alfa": 0.05,
+    "fuente_efecto": "REP ajustado: media mensual canasta 0.1323 (t 0.77); se usa la mitad",
+    "problemas": [
+      "potencia 0.12 < 0.8 con N 57 (hacen falta 1521): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+    ],
+    "n_necesarias": 1521,
+    "n": 57,
+    "potencia": 0.122
+  }
+}
