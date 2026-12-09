@@ -1,0 +1,99 @@
+{
+ "razon": {
+  "familias": {
+   "FAM_CALENDARIO_FLUJOS": {
+    "meses": 141,
+    "sharpe": 1.219,
+    "t": 4.18
+   },
+   "FAM_ESTAC_METALES_ENERGIA": {
+    "meses": 141,
+    "sharpe": 0.747,
+    "t": 2.56
+   },
+   "FAM_CREDITO_FTQ_ROTACION": {
+    "meses": 141,
+    "sharpe": 0.618,
+    "t": 2.12
+   },
+   "FAM_GLOBAL_DUAL_MOM": {
+    "meses": 141,
+    "sharpe": 0.657,
+    "t": 2.25
+   },
+   "FAM_BONOS_METALES_MOM_ACTIVO": {
+    "meses": 141,
+    "sharpe": 0.8,
+    "t": 2.74
+   }
+  },
+  "canasta": {
+   "meses": 141,
+   "sharpe": 1.123,
+   "t": 3.85
+  },
+  "corr_media": 0.146
+ },
+ "plan": {
+  "tipo": "fijo",
+  "efecto": 0.002024341345456899,
+  "sd_op": 0.012484154347718506,
+  "alfa": 0.05,
+  "fuente_efecto": "canasta de 5 familias, DESC+REP con roll ajustado × 0.5",
+  "problemas": [
+   "potencia 0.30 < 0.8 con N 48 (hacen falta 236): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 236,
+  "n": 48,
+  "potencia": 0.301
+ },
+ "plan_efecto_completo": {
+  "tipo": "fijo",
+  "efecto": 0.004048682690913798,
+  "sd_op": 0.012484154347718506,
+  "alfa": 0.05,
+  "fuente_efecto": "efecto completo",
+  "problemas": [
+   "potencia 0.73 < 0.8 con N 48 (hacen falta 59): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 59,
+  "n": 48,
+  "potencia": 0.726
+ },
+ "meses_holdout": 48,
+ "ninguno": {
+  "familias": {
+   "FAM_CALENDARIO_FLUJOS": {
+    "meses": 141,
+    "sharpe": 1.181,
+    "t": 4.05
+   },
+   "FAM_ESTAC_METALES_ENERGIA": {
+    "meses": 141,
+    "sharpe": 0.779,
+    "t": 2.67
+   },
+   "FAM_CREDITO_FTQ_ROTACION": {
+    "meses": 141,
+    "sharpe": 0.618,
+    "t": 2.12
+   },
+   "FAM_GLOBAL_DUAL_MOM": {
+    "meses": 141,
+    "sharpe": 0.657,
+    "t": 2.25
+   },
+   "FAM_BONOS_METALES_MOM_ACTIVO": {
+    "meses": 141,
+    "sharpe": 0.8,
+    "t": 2.74
+   }
+  },
+  "canasta": {
+   "meses": 141,
+   "sharpe": 1.136,
+   "t": 3.9
+  },
+  "corr_media": 0.148
+ }
+}

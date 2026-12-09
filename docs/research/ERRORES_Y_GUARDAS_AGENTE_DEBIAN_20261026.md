@@ -295,6 +295,12 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
     ahí, esos resultados no sostienen evidencia (`invalidada` en el libro), ni ejecución en `edges_probables.json`, ni el forward.
   - Regla: todo lector nuevo de `*_M1_nonadj_utc.parquet` declara en el archivo «K68: …» (intrasesión o ajusta el roll).
   - Guarda: `tests/test_errores_afectados.py` y `tests/test_k68_lectores_nonadj.py` (lista cerrada de lectores viejos sin revisar).
+- **K71, lectura indirecta del M1 sin ajuste de roll (2026-12-09, PRIMAS_HOLDOUT_A6).**
+  - Qué pasó: `fabrica_primas_prop.cargar_cme_d1_limpio` leía el M1 de NT8 por `m1_largo.cargar` (sin nombrar el archivo) y armaba D1 sin
+    ajustar el roll para familias de varios días (Tesoros a fin de mes, donde cae el roll de ZN; metales y energía, CL rolea todos los
+    meses). La guarda de K70 buscaba el nombre del archivo y no lo veía. Sensibilidad en DESC+REP: canasta 1,136 → 1,123.
+  - Regla: el cargador ajusta por razón por defecto (`ajuste="ninguno"` sólo para sensibilidad).
+  - Guarda: `tests/test_k68_lectores_nonadj.py` también detecta `m1_largo.cargar` (lista cerrada de 69 lectores viejos sin revisar).
 - **Prácticas del 27-nov (sin K):**
   - Al tocar `FACTORES.jsonl`, regenerar `ESTADO_VIVO.md` en el mismo commit (`tools/contexto_vivo.py --write`); si no, la compuerta
     de corridas y el CI quedan en rojo.

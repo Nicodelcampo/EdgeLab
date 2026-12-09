@@ -45,14 +45,22 @@ FRIC_FX_BPS = 4.0     # K33 declarado en PREREGISTRO: 4 bps RT base FX G10
 FRIC_ETF_BPS = 3.0    # K33 declarado en PREREGISTRO: 3 bps RT base ETFs
 
 
-def cargar_cme_d1_limpio(insts: tuple[str, ...], m1_dir: Path | None = None, fecha_fin: int = 20260930) -> dict[str, pd.DataFrame]:
-    """Carga M1NT8 y arma barras diarias D1 de sesion CME cortadas <= fecha_fin (< 2026-10-01)."""
+def cargar_cme_d1_limpio(insts: tuple[str, ...], m1_dir: Path | None = None, fecha_fin: int = 20260930,
+                         ajuste: str | None = None) -> dict[str, pd.DataFrame]:
+    """Carga M1NT8 y arma barras diarias D1 de sesion CME cortadas <= fecha_fin (< 2026-10-01).
+
+    K68 (corregido el 2026-12-09, K71): las familias tienen posiciones de varios días, así que el continuo se ajusta por roll
+    (`roll_nt8.ajustar`, modo `ajuste`, por defecto «razon»). `ajuste="ninguno"` reproduce las cifras viejas (sólo para sensibilidad)."""
+    from edgelab.metasimu.roll_nt8 import ajustar, detectar_rolls
+    ajuste = "razon" if ajuste is None else ajuste
     if fecha_fin >= 20261001:
         raise ValueError(f"Violacion TERMINAL en fecha_fin={fecha_fin}")
     base = str(m1_dir or (ROOT / "data/m1nt8"))
     out: dict[str, pd.DataFrame] = {}
     for inst in insts:
         D = cargar_m1(inst, base)
+        if ajuste != "ninguno":
+            D = ajustar(D, detectar_rolls(D, inst), modo=ajuste)
         B = Q.barras_desde_m1(D, "D1")
         del D
         B = B[B["fecha"] <= fecha_fin].copy()

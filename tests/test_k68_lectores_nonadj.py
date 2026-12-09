@@ -2,15 +2,18 @@
 (intrasesión, o ajusta con `edgelab.metasimu.roll_nt8` / `datos_fut.barras_futuro`). Los lectores anteriores al 2026-12-09 sin revisar
 son una lista cerrada (config/lectores_nonadj_sin_revisar.json): sus resultados de varios días no se citan sin revisarlos."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# K71 (2026-12-09): también la lectura indirecta (m1_largo.cargar), que la búsqueda del nombre del archivo no veía
+PATRON = re.compile(r"M1_nonadj_utc|from m1_largo import cargar|m1_largo\.cargar\(")
 
 
 def _lectores():
     fs = [p for p in list(ROOT.glob("edgelab/**/*.py")) + list(ROOT.glob("tools/**/*.py")) if "__pycache__" not in str(p)]
     return {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8", errors="ignore") for p in fs
-            if "M1_nonadj_utc" in p.read_text(encoding="utf-8", errors="ignore")}
+            if PATRON.search(p.read_text(encoding="utf-8", errors="ignore"))}
 
 
 def test_lectores_nuevos_declaran_k68():
@@ -21,4 +24,4 @@ def test_lectores_nuevos_declaran_k68():
 
 def test_lista_cerrada():
     viejos = json.loads((ROOT / "config/lectores_nonadj_sin_revisar.json").read_text(encoding="utf-8"))
-    assert len(viejos) <= 46, "la lista de lectores sin revisar no crece"
+    assert len(viejos) <= 69, "la lista de lectores sin revisar no crece (69 desde K71: incluye la lectura indirecta por m1_largo.cargar)"

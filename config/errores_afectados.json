@@ -36,5 +36,18 @@
    "META_SIMULADOR_EDGELAB_V2",
    "MOTOR_V3"
   ]
+ },
+ "K71": {
+  "fecha": "2026-12-09",
+  "que": "fabrica_primas_prop.cargar_cme_d1_limpio armaba D1 de CME sin ajuste de roll (vía m1_largo.cargar, invisible para la búsqueda del nombre de archivo); sensibilidad chica en DESC+REP (canasta 1,136 → 1,123)",
+  "afecta": [
+   "docs/research/fabrica_primas_prop_20261206",
+   "docs/research/fabrica_primas_prop_v2_20261206"
+  ],
+  "familias": [
+   "FAM_CALENDARIO_FLUJOS",
+   "FAM_ESTAC_METALES_ENERGIA"
+  ],
+  "resuelto": "2026-12-09: cargador ajusta por razón; primas_holdout_a6 mide la versión ajustada"
  }
 }
