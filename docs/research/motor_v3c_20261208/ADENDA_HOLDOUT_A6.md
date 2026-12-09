@@ -17,3 +17,14 @@ Autorización: Nico, 2026-12-09, «Sí, releer» y «Firmo HOLDOUT-A6, dale con 
 Pregunta 1: Sharpe en exceso de caja de los 51 meses HOLDOUT A5 de V3-C contra cero, α 0,025 (una prueba).
 Pregunta 2: contra la selección al azar del mismo pozo y topes (200 sorteos).
 Frecuencia: igual que el pre-registro (10 piezas D1, rotación anual).
+
+## Líneas del pre-registro (completadas el 2026-12-09 mientras la corrida regeneraba el universo, antes de cualquier número del holdout)
+Etapa EF4 (lectura de datos no usados, informativa por A6-2).
+Justificación económica: la del pre-registro (`PREREGISTRO.md`): el motor asigna entre reglas conocidas según dónde rinden hoy.
+Cómo podría refutarse: Sharpe en exceso de caja ≤ 0 en los 51 meses HOLDOUT con el selector debajo de la mediana del azar del pozo: la
+posterior del motor baja y queda sin tamaño hasta el forward.
+Antecedentes: «motor V3» — `motor_v3c_20261208/RESULTADO.md` (DESC+REP 0,223), `metasimu_v2_holdout_20261129` (lectura 1, invalidada por
+K69/K70).
+Potencia previa: 51 meses, efecto completo de DESC+REP (Sharpe 0,22), α 0,025: potencia 0,07, MDE 1,36 (informativa, A6-2).
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — §2 (A5), §3 (K66, K68), §11 (dos preguntas, K70).
+Diagnóstico de mecanismo: no aplica — una sola regla congelada, sin grilla.
