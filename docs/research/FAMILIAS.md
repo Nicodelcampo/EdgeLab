@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-401 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+402 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -312,7 +312,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `PRERANGE_ZONAS_ES` | 2026-10-31 | PRERANGE_HFT_ES, OTR_930_SWEEP_ES, U1_ZONAS_ES, U1_ZONAS_BT2_ES | 114088 | 2 | PRERANGE-ZONAS-ES-R: SIN_CANDIDATAS; PRERANGE-ZONAS-ES: SIN_CANDIDATAS | — | `prerange_zonas_20261031`, `relanzamiento_R_20261102` |
 | `PRERANGE_ZONAS_NQ` | 2026-10-31 | PRERANGE_HFT_NQ, OTR_930_SWEEP_NQ, U1_ZONAS_NQ, U1_ZONAS_BT2_NQ | 114069 | 2 | PRERANGE-ZONAS-NQ-R: PISTAS_VIVAS; PRERANGE-ZONAS-NQ: PISTAS_VIVAS | — | `prerange_zonas_20261031`, `relanzamiento_R_20261102` |
 | `PRERANGE_ZONAS_YM` | 2026-10-31 | PRERANGE_HFT_YM, U1_ZONAS_GRILLA_YM | 114056 | 2 | PRERANGE-ZONAS-YM-R: PISTAS_VIVAS; PRERANGE-ZONAS-YM: PISTAS_VIVAS | — | `prerange_zonas_20261031`, `relanzamiento_R_20261102` |
-| `PRE_FOMC_LIMPIO_20Y` | 2026-11-28 | M1_RELVAL_EVENTOS_20Y | 5 | — | — | F-PRE-FOMC-LIMPIO-20Y (EN_SEGUIMIENTO) | `pre_fomc_limpio_20261127` |
+| `PRE_FOMC_HOLDOUT_A6` |  | PRE_FOMC_LIMPIO_20Y | 1 | — | — | F-PRE-FOMC-HOLDOUT-A6 (PISTA_VIVA) | `pre_fomc_holdout_a6_20261209` |
+| `PRE_FOMC_LIMPIO_20Y` | 2026-11-28 | M1_RELVAL_EVENTOS_20Y | 5 | — | — | F-PRE-FOMC-HOLDOUT-A6 (PISTA_VIVA); F-PRE-FOMC-LIMPIO-20Y (EN_SEGUIMIENTO) | `pre_fomc_limpio_20261127` |
 | `PRIMAS_HOLDOUT_A6` |  | FAM_CALENDARIO_FLUJOS, FAM_ESTAC_METALES_ENERGIA, FAM_CREDITO_FTQ_ROTACION, FAM_GLOBAL_DUAL_MOM, FAM_BONOS_METALES_MOM_ACTIVO | 6 | — | — | F-PRIMAS-CANASTA-HOLDOUT-A6 (PISTA_VIVA) | `primas_holdout_a6_20261209` |
 | `PRIMAS_PREMUESTRA` |  | PRIMAS_HOLDOUT_A6, MACRO_RISK_PREMIA | 6 | — | — | — | — |
 | `PRIMERA_HORA_CONT_ES` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |

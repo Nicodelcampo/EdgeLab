@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (80)
+## PISTA_VIVA (81)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -39,6 +39,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ/ES/YM/RTY M1 NT8, noche dentro de la sesión CME
   - Siguiente: Papel; un stop más ancho (fricción en R menor) sería una regla nueva con pre-registro y sólo en datos no usados (TERMINAL/forward). La apertura de C2VZ_INTRADIA está gastada
   - Evidencia: `docs/research/c2vz_globex_holdout_a6_20261209/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO.md`
+- **La deriva pre-FOMC (ES/NQ/YM, 14:00 del día previo → 5 min antes del comunicado) en su HOLDOUT A5 sellado, informativa con roll ajustado: Sharpe 0,79 (t 1,73, p 0,042, 38 comunicados) contra 0,40 en DESC+REP** (`F-PRE-FOMC-HOLDOUT-A6`, 2026-12-09, agente)
+  - Efecto: Posterior 0,13 → 0,30 (PROBABLE, P(>0) 0,90); vías A 0,79 → 0,84, D 0,50 → 0,57, E 1,26 → 1,30. Concentrada: sin los 3 mejores meses 0,37
+  - Dónde: ES/NQ/YM M1 NT8 (o MES/US500), 8 comunicados por año
+  - Siguiente: Operar a tamaño de la posterior en vías A/D; FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) tiene su HOLDOUT sin abrir: revisar su runner por K71 antes
+  - Evidencia: `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`, `docs/research/pre_fomc_limpio_20261127/RESULTADO.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP

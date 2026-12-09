@@ -3,6 +3,8 @@
 transferencia multi-mercado ATJ-28 (EMD, RTY, GC y 4 índices Dukascopy tras K58) y plan formal K27/K42 (HOLDOUT sellado).
 
 Pre-registro: docs/research/pre_fomc_limpio_20261127/PREREGISTRO.md (K32/K33/K42/K51/K58/K60/A5).
+Revisado por K68 (2026-12-09): lee el continuo NT8 sin ajustar; en DESC+REP ninguna tenencia cruza un empalme y el ajuste sólo mueve el
+vol20 del tamaño (Sharpe 0,387 → 0,397). La lectura del HOLDOUT usa `tools/pre_fomc_holdout_a6.py`, con el roll ajustado.
 """
 from __future__ import annotations
 

@@ -1946,3 +1946,10 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   (t 0,38), NO_CONCLUYENTE. Candidata C2VZ_GLOBEX, posterior 0,18.
 - **NO MEDIDO:** la noche de P2 en DESC con el roll ajustado (descriptiva, no se re-mide); stops más anchos (regla nueva); placebos.
 - Ver `docs/research/c2vz_globex_holdout_a6_20261209/RESULTADO.md`.
+
+## 2026-12-09 — PRE_FOMC_HOLDOUT_A6
+- **MEDIDO:** HOLDOUT A5 de la deriva pre-FOMC (57 m, 38 comunicados), informativa con roll ajustado: Sharpe 0,79 (t 1,73, p 0,042);
+  DESC+REP con el ajuste 0,397 (sin ajuste reproduce 0,387). Sólo un comunicado (2012-09-13) tenía un empalme NT8 dentro de la tenencia.
+  Posterior 0,13 → 0,30.
+- **NO MEDIDO:** FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) en su HOLDOUT; transferencia a EMD/RTY/GC en el HOLDOUT; micros.
+- Ver `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`.

@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `890` campanas / `538,665,847` pruebas registradas
+- Contador global: `891` campanas / `538,665,848` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -21,13 +21,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 80 | Palancas (`PALANCA_DE_DISENO`): 64
+- Pistas vivas (`PISTA_VIVA`): 81 | Palancas (`PALANCA_DE_DISENO`): 64
   - `F-PRIMAS-PREMUESTRA-2006-2010` (2026-12-09): Canasta de 5 primas (reglas congeladas) en 2006-07 → 2010-12, meses DESC+REP que las fábric…
   - `F-PRIMAS-CANASTA-HOLDOUT-A6` (2026-12-09): Canasta de pesos iguales de 5 primas con mecanismo conocido (calendario, estacionalidad met…
+  - `F-PRE-FOMC-HOLDOUT-A6` (2026-12-09): La deriva pre-FOMC (ES/NQ/YM, 14:00 del día previo → 5 min antes del comunicado) en su HOLD…
   - `F-MVC1-HOLDOUT-A6-INFORMATIVA` (2026-12-09): La tendencia CTA no-equity (MVC1) en su HOLDOUT A5 sellado, leída como informativa (A6-2) y…
   - `F-MOTOR-V3C-HOLDOUT-A6` (2026-12-09): Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exce…
   - `F-CRIPTO-COMBO-AL-LIBRO` (2026-12-09): El combo cripto 1D + 4H (CM4 + XSMOM) tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot…
-  - `F-C2VZ-GLOBEX-HOLDOUT-A6` (2026-12-09): C2_VZ dentro de la sesión CME (compra 18:00, sale 09:30 ET, stop 0,5 ATR) en su HOLDOUT A5…
 - Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
 
 ## 4. Bloqueado / NO_REPETIR (102 vigentes en FACTORES.jsonl)
@@ -64,7 +64,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 53 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 54 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

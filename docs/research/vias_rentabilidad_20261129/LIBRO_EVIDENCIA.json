@@ -168,13 +168,20 @@
      "sharpe": 0.234,
      "meses": 100,
      "h": 0.1
+    },
+    {
+     "fuente": "HOLDOUT A5 57 m (38 comunicados), lectura informativa A6-2 con roll ajustado (pre_fomc_holdout_a6_20261209): Sharpe 0,79, t 1,73, p 0,042, IC 90 % 0,04 a 1,55 (bootstrap −0,00 a 1,63); sin los 3 mejores meses 0,37",
+     "tipo": "holdout",
+     "sharpe": 0.794,
+     "meses": 57,
+     "h": 0.0
     }
    ],
    "pendientes": [
     {
-     "prueba": "HOLDOUT A5 (41 eventos)",
-     "meses": 63,
-     "cuando": "en pausa: potencia 0,12"
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "8 comunicados por año"
     }
    ]
   },
