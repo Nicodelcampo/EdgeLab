@@ -33,9 +33,16 @@ Pregunta 2: ¿de dónde? placebo de momento y de dirección (300 réplicas cada 
 Las de `PREREGISTRO.md` (L: stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %; V: k = 0,352 × ATR20% diario UTC). Costo 20 pb ida y
 vuelta base, 30 pb adverso; funding omitido (declarado; tenencias de horas a pocos días).
 
-## Decisión y refutación
+## Decisión, justificación económica y cómo podría refutarse
 DESC (meses nunca vistos): BH → REP (meses nunca vistos) una vez. Refuta: placebos iguales o R neto ≤ 0. Justificación: continuación
 tras romper el rango de ~1 semana (175 H1 en un mercado 24/7) por flujo de tendencia y liquidaciones en cascada.
 
 ## Registro
 `tools/registro_global.py preregistrado DONCH_CRIPTO_M1_20261209 DONCH_TRANSFER 4 <este archivo>`.
+
+## Justificación económica
+Ruptura del rango de ~1 semana en un mercado 24/7 con apalancamiento: liquidaciones en cascada y flujo de seguidores de tendencia
+extienden el movimiento; el trailing lo captura.
+
+## Cómo podría refutarse
+Si el placebo de momento (mismo lado y geometría en otro momento) rinde igual, o el R neto de los meses nunca vistos es ≤ 0.
