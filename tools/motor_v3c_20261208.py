@@ -8,7 +8,8 @@ Correcciones (decididas por integridad, no por resultado):
 Pregunta 2: placebos hermanos del generador (NULO_SIM = dirección al azar en las mismas ventanas; NULO_DIR = mismo lado, momento al azar)
 de las mismas piezas elegidas, y selección al azar del mismo pozo con los mismos topes (¿el selector agrega?).
 
-Uso: python tools/motor_v3c_20261208.py
+Uso: python tools/motor_v3c_20261208.py            (DESC+REP)
+     python tools/motor_v3c_20261208.py holdout    (relectura del HOLDOUT A5 por HOLDOUT-A6, ADENDA_HOLDOUT_A6.md; registra antes de leer)
 """
 from __future__ import annotations
 
@@ -125,5 +126,64 @@ def main():
     print(json.dumps(res, indent=1, ensure_ascii=False, default=str))
 
 
+CID_HO = "motor_v3c_holdout_a6_20261209"
+
+
+def holdout() -> dict:
+    """Relectura informativa (A6-1 por K70 + A6-2) del HOLDOUT A5 con la regla congelada de V3-C."""
+    from edgelab.research import holdout_ventanas as HV
+    from edgelab.metasimu.datos_v2 import load_or_build_bars_v2
+    from edgelab.metasimu.generador_v2 import generate_universe_v2
+    cat, z, f, dr, cal = H._cache()
+    R1s, TR, P = (z[k].astype(np.float64) for k in ("r1", "tr", "p_daily"))
+    m = pd.read_csv(OUT / "SERIES_MENSUALES.csv", index_col=0)["V3-C"]
+    n = len(H.meses_holdout())
+    plan = HV.plan_potencia("fijo", float(m.mean()), float(m.std(ddof=1)), n=n, alfa=HV.alfa_a6(2),
+                            fuente_efecto="V3-C DESC+REP, efecto completo (ADENDA_HOLDOUT_A6.md)")
+    HV.registrar_apertura_a6("MOTOR_V3C", CID_HO, 20100101, n, plan=plan, ancestros=("MOTOR_V3", "META_SIMULADOR_EDGELAB_V2"),
+                             motivo_k="K70", informativa=True)                                   # ANTES de calcular
+    uni = generate_universe_v2(load_or_build_bars_v2(use_cache=True), cal, include_nulls=False, save_h1_pos_dir="NONE",
+                               compute_timing_100=True)
+    idx = {s: i for i, s in enumerate(uni["cat"]["strat_id"])}
+    reales = np.flatnonzero(cat["null_kind"].to_numpy() == "REAL")
+    R1, RT = np.full_like(R1s, np.nan), np.full_like(R1s, np.nan)
+    for j in reales:
+        if cat["strat_id"].iloc[j] in idx:
+            i = idx[cat["strat_id"].iloc[j]]
+            R1[:, j], RT[:, j] = uni["r1"][:, i], uni["r_timing"][:, i]
+    ok = ~excluidas_v3c(cat)[reales]
+    dif = float(np.nanmax(np.abs(np.nan_to_num(R1[dr][:, reales[ok]]) - np.nan_to_num(R1s[dr][:, reales[ok]]))))
+    if dif > 1e-5:
+        raise SystemExit(f"paridad DESC+REP del universo regenerado contra el caché: {dif:.2e} > 1e-5; no se interpreta")
+    rf = H.rf_diaria(f)[:, None] * H.cobra_rf(cat)[None, :]
+    RXh = R1 - np.nan_to_num(P) * rf
+    from edgelab.holdout import a5_bloque
+    blq = np.asarray([a5_bloque(int(x)) for x in f])
+    excl = excluidas_v3c(cat)
+    rng = np.random.default_rng(SEMILLA)
+    tot, tim, azar = [], [], [[] for _ in range(N_AZAR)]
+    for y in range(2010, 2027):
+        org = y * 10000 + 101
+        filas = (f // 10000 == y) & (f < 20261001) & (blq == "HOLDOUT")
+        if not filas.any():
+            continue
+        orden = pozo(cat, R1s, TR, f, dr, org, excl)
+        sel = con_topes(cat, orden)
+        tot.append(H.serie(RXh, f, cal, filas, sel)); tim.append(H.serie(RT, f, cal, filas, sel))
+        for i in range(N_AZAR):
+            azar[i].append(H.serie(RXh, f, cal, filas, con_topes(cat, rng.permutation(orden))))
+    S, T = pd.concat(tot), pd.concat(tim)
+    sh_az = np.asarray([L2.sharpe_anual(pd.concat(a)) for a in azar])
+    gana = L2.leer_familia({"V3-C_HOLDOUT": S}, no_usados_para_elegir=True, q=HV.alfa_a6(2))["V3-C_HOLDOUT"]
+    sh = L2.sharpe_anual(S)
+    res = dict(cid=CID_HO, paridad_dr=dif, plan=plan, holdout=H.stats(S), timing=H.stats(T), pregunta_1=gana,
+               pregunta_2=dict(azar_media=round(float(sh_az.mean()), 3), p_azar=round((1 + int((sh_az >= sh).sum())) / (N_AZAR + 1), 4)),
+               meses=[str(p) for p in S.index], serie=[round(float(x), 6) for x in S.to_numpy()],
+               uso="sólo posterior del libro (A6-2), relectura 2 (h + 0,15)")
+    (OUT / "RESULTADO_HOLDOUT_A6.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    print(json.dumps({k: v for k, v in res.items() if k not in ("serie", "meses")}, indent=1, ensure_ascii=False, default=str))
+    return res
+
+
 if __name__ == "__main__":
-    main()
+    holdout() if sys.argv[1:] == ["holdout"] else main()

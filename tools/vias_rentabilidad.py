@@ -61,7 +61,8 @@ def _resumen(dens: np.ndarray) -> dict:
 def _verosimilitud(evs: list[dict]) -> np.ndarray:
     lik = np.ones_like(GRILLA)
     for e in evs:
-        v = se_sharpe_anual(e["meses"]) ** 2 + float(e.get("h", 0.0)) ** 2
+        h = float(e.get("h", 0.0)) + 0.15 * max(int(e.get("relectura", 1)) - 1, 0)    # HOLDOUT-A6: cada relectura pesa menos
+        v = se_sharpe_anual(e["meses"]) ** 2 + h ** 2
         lik = lik * _normal(GRILLA, float(e["sharpe"]), math.sqrt(v))
     return lik
 

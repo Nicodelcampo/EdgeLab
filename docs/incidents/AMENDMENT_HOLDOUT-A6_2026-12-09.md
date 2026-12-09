@@ -1,6 +1,7 @@
 # Enmienda HOLDOUT-A6: aperturas del holdout más permisivas, con el costo cobrado en α y en peso de la evidencia (2026-12-09)
 
-Estado: PROPUESTA — pendiente de la firma de Nico. Cambia el protocolo de apertura del holdout (sólo humanos). North Star sha256
+Estado: VIGENTE — FIRMADA por Nico el 2026-12-09 («Firmo HOLDOUT-A6, dale con la relectura y las primas»). Cambia el protocolo de apertura
+del holdout (decisión humana). North Star sha256
 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 
 Pedido de Nico (2026-12-09): «aunque es lo recomendable no puedo esperar forward así que hay que validar lo más posible con lo que tenemos»

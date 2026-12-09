@@ -144,6 +144,76 @@ def registrar_apertura(familia: str, cid: str, desde: int, n_fijo: int, libro: P
     return row
 
 
+# ---------------------------------------------------------------- HOLDOUT-A6 (firmada por Nico 2026-12-09) ---------------------------
+# docs/incidents/AMENDMENT_HOLDOUT-A6_2026-12-09.md: relectura por integridad (A6-1), lectura informativa sin potencia (A6-2) y apertura
+# combinada de familias del mismo mecanismo (A6-3). El costo se cobra en α (α / 2^(i-1) en la i-ésima lectura) y en peso de la evidencia.
+A6_RELECTURAS_MAX = 2
+A6_ALFA_BASE = 0.05
+A6_H_POR_RELECTURA = 0.15
+ERRORES_AFECTADOS = Path(__file__).resolve().parents[2] / "config/errores_afectados.json"
+
+
+def lecturas_previas(familia: str, ancestros: tuple = (), libro: Path = LIBRO) -> int:
+    """Aperturas vigentes de la familia y de los ancestros que leyeron la misma ventana (linaje declarado por quien llama)."""
+    return sum(len(aperturas_vigentes(f, libro)) for f in (familia, *ancestros))
+
+
+def alfa_a6(i_lectura: int, alfa: float | None = None) -> float:
+    """α de la i-ésima lectura (1 = primera): α / 2^(i-1)."""
+    return float(A6_ALFA_BASE if alfa is None else alfa) / 2 ** (int(i_lectura) - 1)
+
+
+def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, plan: dict, ancestros: tuple = (),
+                          motivo_k: str | None = None, informativa: bool = False, libro: Path = LIBRO,
+                          errores: Path = ERRORES_AFECTADOS, ahora=None) -> dict:
+    """Registra una lectura bajo A6 ANTES de calcular. Primera lectura: sólo si `informativa` (A6-2; si no, `registrar_apertura`).
+    Relectura (hay lecturas previas en la familia o sus ancestros): exige `motivo_k` registrado en `errores_afectados.json` con la
+    familia (o un ancestro) en `familias`, a lo sumo A6_RELECTURAS_MAX relecturas, y `plan['alfa']` ≤ α / 2^(i-1)."""
+    if any(r["cid"] == cid for r in aperturas_vigentes(familia, libro)):
+        return {}
+    prev = lecturas_previas(familia, ancestros, libro)
+    i = prev + 1
+    if prev:
+        if prev > A6_RELECTURAS_MAX:
+            raise ValueError(f"{familia}: ya tiene {prev} lecturas; A6-1 permite a lo sumo {A6_RELECTURAS_MAX} relecturas")
+        import json as _j
+        reg = _j.loads(Path(errores).read_text(encoding="utf-8")) if Path(errores).exists() else {}
+        k = reg.get(motivo_k or "", {})
+        if not k or not set(k.get("familias", [])) & {familia, *ancestros}:
+            raise ValueError(f"{familia}: relectura sin un K de errores_afectados.json que afecte a la familia (A6-1); motivo {motivo_k!r}")
+    elif not informativa:
+        raise ValueError(f"{familia}: primera lectura sin potencia: usar registrar_apertura (E8) o declararla informativa (A6-2)")
+    if float(plan.get("alfa", 1.0)) > alfa_a6(i) * (1 + 1e-9):
+        raise ValueError(f"{familia}: lectura {i} a α {plan.get('alfa')} > {alfa_a6(i):.4g} (A6-1: α / 2^(i-1))")
+    if plan.get("problemas") and not informativa:
+        raise ValueError(f"{cid}: no se abre: " + "; ".join(plan["problemas"]))
+    row = dict(tipo="apertura", familia=familia, cid=cid, desde=int(desde), n_fijo=int(n_fijo), ts=ahora or time.time(),
+               plan={k: v for k, v in plan.items() if k != "problemas"},
+               a6=dict(lectura=i, motivo_k=motivo_k, informativa=bool(informativa), ancestros=list(ancestros),
+                       h_extra=round(A6_H_POR_RELECTURA * (i - 1), 3), problemas_aceptados=list(plan.get("problemas", []))))
+    Path(libro).parent.mkdir(parents=True, exist_ok=True)
+    with Path(libro).open("a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return row
+
+
+def registrar_apertura_combinada(familias: list, cid: str, desde: int, n_fijo: int, *, plan: dict, informativa: bool = False,
+                                 libro: Path = LIBRO, ahora=None) -> list:
+    """A6-3: varias familias del mismo mecanismo con UNA prueba combinada (declarada en el pre-registro). Exige que ninguna se haya
+    abierto, potencia COMBINADA ≥ 0,8 (o `informativa`, A6-2). Consume la apertura de cada familia."""
+    for f in familias:
+        if aperturas_vigentes(f, libro): raise ValueError(f"{f}: ya abierta; A6-3 combina sólo familias sin abrir")
+    if plan.get("problemas") and not informativa: raise ValueError(f"{cid}: no se abre: " + "; ".join(plan["problemas"]))
+    filas = []
+    for f in familias:
+        row = dict(tipo="apertura", familia=f, cid=cid, desde=int(desde), n_fijo=int(n_fijo), ts=ahora or time.time(),
+                   plan={k: v for k, v in plan.items() if k != "problemas"},
+                   a6=dict(lectura=1, combinada=list(familias), informativa=bool(informativa), h_extra=0.0,
+                           problemas_aceptados=list(plan.get("problemas", []))))
+        with Path(libro).open("a", encoding="utf-8", newline="\n") as fh: fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        filas.append(row)
+    return filas
+
+
 def sincronizar(origen: Path = LIBRO, destino: Path | None = None) -> int:
     """Agrega a `destino` las filas de `origen` que le faltan (unión append-only; no borra ni reordena). En el Debian el embudo
     escribe sus aperturas en el clon de ESTADO (que sync_state.sh sube a `autopilot/state`), no en el clon de código fijado: antes
