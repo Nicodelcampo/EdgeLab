@@ -12,7 +12,15 @@ leídos). Costos canónicos (base; adverso aparte). Detalle: `RESULTADO_<regla>_
 | RB-USDJPY | — | pendiente: faltan velas 2016–2022 (Nico las baja con JForex) | | | | | | | | |
 | TT-DE40 | — | sin datos (DEUIDXEUR / FDAX) | | | | | | | | |
 
-**Decisión (reglas pre-registradas):**
+**Lectura en dos preguntas (LECTURA-A1, firmada 2026-12-08; manda sobre el criterio de réplica del pre-registro):**
+- **IBS-NQ, pregunta 1 (¿gana?):** REP, 42 meses, Sharpe anual 0,73 (IC 90 % −0,08 / 2,05), p 0,087, MDE 1,14. Con BH sobre la familia de 3
+  el umbral es 0,033 → **NO_CONCLUYENTE** (no `GANA`, no `NO_GANA`: falta potencia). **Pregunta 2 (¿de dónde?):** le gana al momento al
+  azar con el mismo lado (DESC p 0,01; REP p 0,11) → **ACIERTO**. **Decisión: FORWARD_REGLA** (prior económico: reversión por liquidez
+  al cierre). El criterio de réplica del pre-registro (REP p < 0,10) también se cumple, pero la lectura vigente es la de arriba.
+- **ATR-oro-GC:** sólo DESC (no llegó a REP): no hay pregunta 1 con datos no usados; pregunta 2: no le gana al momento con el lado de la
+  vela (p 0,23) → **EXPOSICION** en DESC. Decisión: no se opera; una variante necesita prior y pre-registro.
+
+**Decisión (criterio original del pre-registro):**
 - **IBS en NQ: NOMINADA en DESC (BH q 0,10 con m = 3: p 0,003 ≤ 0,033) y REPLICA en REP** (misma dirección, p 0,080 < 0,10). Supera al
   placebo de exposición en DESC (p 0,01); en REP la diferencia tiene el mismo tamaño (+0,145) con p 0,11. No se apagó en 2018+ (+0,17
   DESC, +0,16 REP) — a diferencia de la variante IBS+VIX de Carril 2 (F-REVERSION-CORTA-APAGADA-2018): umbral 0,10 y salida IBS > 0,5

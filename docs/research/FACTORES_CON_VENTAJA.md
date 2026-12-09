@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (81)
+## PISTA_VIVA (82)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,6 +44,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/YM M1 NT8 (o MES/US500), 8 comunicados por año
   - Siguiente: Operar a tamaño de la posterior en vías A/D; FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) tiene su HOLDOUT sin abrir: revisar su runner por K71 antes
   - Evidencia: `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`, `docs/research/pre_fomc_limpio_20261127/RESULTADO.md`
+- **IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ** (`F-ATH-IBS-NQ-REPLICA`, 2026-12-09, humano)
+  - Efecto: DESC A5 2006–2025: +0,181 R neto (n 226, IC90 +0,08/+0,27, p 0,003, placebo +0,05, regla−placebo p 0,01), 2018+ +0,17; REP una vez: +0,181 R (n 64, p 0,08). Pierde en crisis. No operable en Lucid (overnight). LECTURA-A1: pregunta 1 NO_CONCLUYENTE (REP Sharpe 0,73, p 0,087 > 0,033 por BH de 3), pregunta 2 ACIERTO → FORWARD_REGLA
+  - Dónde: NQ futuro, 15:55 NY, tenencia de 1–5 días
+  - Siguiente: Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma); transferencia a ES/YM/RTY y como pata de la canasta de Carril 2, con pre-registro propio
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
@@ -805,10 +810,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (58)
+## EN_SEGUIMIENTO (59)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Vela H1 > 2,5 ATR(200) que cierra en su 25 % extremo, entrada a favor con stop 0,5 % y objetivo 3,5 % (plantilla AlgoTradingHub) en futuro GC** (`F-ATH-ATR-ORO-SIN-EVIDENCIA`, 2026-12-09, humano)
+  - Efecto: DESC A5 2008–2025: +0,081 R neto (n 1.379, IC90 −0,05/+0,23, p 0,16, MDE 0,21); placebo con la misma geometría +0,032 (p 0,23); 2018+ +0,02. Los costos se llevan la mitad del bruto. El resultado de la plataforma (CFD sin swap) es mayormente geometría 1:7 en oro alcista
+  - Dónde: GC futuro, H1 UTC
+  - Siguiente: No repetir tal cual; una variante necesita prior propio (p. ej. stop por ATR en vez de % fijo) y pre-registro
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`
 - **Pares decorrelacionados de módulos FundedSync en NQ (FS_O+FS_S, FS_N+FS_O; el informe los rotula «FRANKLIN_SUB», pero FS_ son módulos de FundedSync, no Franklin) y RQ5_ES+R_NQ** (`F-MESETAS-PARES-FRANKLIN-SUB`, 2026-12-08, sesion)
   - Efecto: 5 pares intra-activo y 1 cruzado confirman en REP (Sharpe combo REP 0,75-1,75, corr <= 0,55). La selección de pares se hizo con REP a la vista del conjunto: falta HOLDOUT A5 y forward | Auditoría 2026-12-08: (1) FS_ = FundedSync (FS_O Overnight, FS_F FabioOrb, FS_C CapstoneGap), cuyo vendedor diseñó con 2020–2026 a la vista: REP no es fuera de muestra; (2) FS_O_NQ tiene 0 días activos desde 2025-10-14 (auditoria_cartera_20261126); (3) «CONFIRMADO_OOS» sólo exige media > 0 en las dos patas, sin prueba: con 341 días el error del Sharpe es ≈ 0,86; (4) corr ≈ 0 entre módulos de sesiones distintas es mecanismo distinto, no la misma regla con otros parámetros; (5) los filtros de régimen ayudan en REP en 2 de 4 casos y empeoran en 2 (Z_NQ, FR_ES), y el gestor E-process empeora Ret/MDD en 6 de 10 (T_NQ 14,95→9,58) pero baja el MDD en 8 de 10 (R_ES 31,5→21,2, FR_NQ 15,6→7,5): para una prop es un control de caída, no una palanca de retorno, todavía medido dentro de la muestra; (6) la ablación del generador da resultados idénticos con y sin tope de correlación. No refutado ni confirmado: sin evidencia nueva.
   - Dónde: docs/research/mesetas_y_regimenes_20261208/INFORME_MESETAS_Y_REGIMENES.md
