@@ -556,6 +556,39 @@
      "cuando": "desde ya"
     }
    ]
+  },
+  {
+   "id": "C2VZ_GLOBEX",
+   "mecanismo": "prima nocturna de índices cuando cae la implícita (señal C2_VZ), comprada 18:00 → 09:30 ET dentro de la sesión CME",
+   "lugar": "prop intradía",
+   "prior": {
+    "mu0": 0.1,
+    "tau": 0.3,
+    "por_que": "prima nocturna publicada (Cliff-Cooper-Gulen 2008; Lou-Polk-Skouras 2019), declarada en c2vz_globex_holdout_a6_20261209/PREREGISTRO.md antes de leer"
+   },
+   "evidencias": [
+    {
+     "fuente": "REP 32 m de A5 (c2vz_intradia_20261130, PREREGISTRO_GLOBEX): 563 ops, +0,034 R/op, 4/4 índices positivos; contaminación declarada (curvas descriptivas de C2_VZ swing)",
+     "tipo": "replica",
+     "sharpe": 0.529,
+     "meses": 32,
+     "h": 0.1
+    },
+    {
+     "fuente": "HOLDOUT A5 48 m, lectura informativa A6-2 con roll ajustado (c2vz_globex_holdout_a6_20261209): 767 ops, +0,018 R/op neto (bruto +0,068), t 0,38, 24/48 meses positivos",
+     "tipo": "holdout",
+     "sharpe": 0.188,
+     "meses": 48,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "en papel"
+    }
+   ]
   }
  ],
  "correlaciones": {
@@ -774,6 +807,22 @@
   "CRIPTO_COMBO|PRIMAS_CANASTA": {
    "r": -0.023,
    "fuente": "MEDIDA 2026-12-09 (SERIES_HOLDOUT_A5.csv.gz del combo, sólo DESC+REP): 51 meses, IC90 [-0.254, 0.211]"
+  },
+  "C2VZ_GLOBEX|NQ_TR": {
+   "r": 0.3,
+   "nota": "declarada en el pre-registro, no medida"
+  },
+  "C2VZ_GLOBEX|RQ5": {
+   "r": 0.3,
+   "nota": "declarada en el pre-registro, no medida"
+  },
+  "C2VZ_GLOBEX|CARRIL2": {
+   "r": 0.5,
+   "nota": "declarada en el pre-registro, no medida (misma señal)"
+  },
+  "C2VZ_GLOBEX|SOM_FRANKLIN": {
+   "r": 0.3,
+   "nota": "declarada, no medida (índices intradía)"
   }
  },
  "vias": [
@@ -817,7 +866,8 @@
    "candidatas": [
     "NQ_TR",
     "RQ5",
-    "SOM_FRANKLIN"
+    "SOM_FRANKLIN",
+    "C2VZ_GLOBEX"
    ]
   },
   {

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (79)
+## PISTA_VIVA (80)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 15 ETF no-equity (bonos, metales, materias primas, monedas), diario escalonado
   - Siguiente: Forward en exceso de caja como cobertura de crisis; no suma frecuencia; la apertura de MACRO_CTA_VRP_20Y está gastada
   - Evidencia: `docs/research/mvc1_holdout_a6_20261209/RESULTADO.md`, `docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json`
+- **C2_VZ dentro de la sesión CME (compra 18:00, sale 09:30 ET, stop 0,5 ATR) en su HOLDOUT A5 (informativa, roll ajustado): +0,018 R/op neto en 767 operaciones, bruto +0,068; Sharpe mensual 0,19, t 0,38** (`F-C2VZ-GLOBEX-HOLDOUT-A6`, 2026-12-09, agente)
+  - Efecto: Candidata nueva C2VZ_GLOBEX, posterior 0,18 (POSIBLE), peso 0 en la vía de props; 16 operaciones por mes dentro del plano diario. La fricción se come ≈ 3/4 del bruto con stop de 0,5 ATR
+  - Dónde: NQ/ES/YM/RTY M1 NT8, noche dentro de la sesión CME
+  - Siguiente: Papel; un stop más ancho (fricción en R menor) sería una regla nueva con pre-registro y sólo en datos no usados (TERMINAL/forward). La apertura de C2VZ_INTRADIA está gastada
+  - Evidencia: `docs/research/c2vz_globex_holdout_a6_20261209/RESULTADO.md`, `docs/research/c2vz_intradia_20261130/RESULTADO.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP

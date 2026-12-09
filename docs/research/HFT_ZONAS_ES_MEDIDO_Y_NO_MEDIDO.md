@@ -1939,3 +1939,10 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
   en el libro: SOM_FRANKLIN 0,15 → 0,27.
 - **NO MEDIDO:** placebos de dirección de MVC1 (pregunta 2) y su forward; MVC2–MVC4 en el holdout (no se leen: no eran candidatas).
 - Ver `docs/research/mvc1_holdout_a6_20261209/RESULTADO.md`.
+
+## 2026-12-09 — C2VZ_GLOBEX_HOLDOUT_A6 (y K68 en los lectores de C2VZ)
+- **MEDIDO:** el empalme del continuo NT8 cae a las 22:00–23:00 ET, dentro del tramo 18:00 → 09:30; lectores corregidos, REP idéntico (ninguna
+  noche de roll REP con señal). HOLDOUT A5 de C2VZ_GLOBEX (48 m, informativa): +0,018 R/op neto en 767 ops, bruto +0,068, Sharpe 0,19
+  (t 0,38), NO_CONCLUYENTE. Candidata C2VZ_GLOBEX, posterior 0,18.
+- **NO MEDIDO:** la noche de P2 en DESC con el roll ajustado (descriptiva, no se re-mide); stops más anchos (regla nueva); placebos.
+- Ver `docs/research/c2vz_globex_holdout_a6_20261209/RESULTADO.md`.

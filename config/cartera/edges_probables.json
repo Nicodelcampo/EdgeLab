@@ -94,6 +94,11 @@
    "via": "A_SWING_PERSONAL",
    "ejecucion": "ZN/ZF o TLT/IEF: comprar al cierre del antepenúltimo día hábil, vender al cierre del último",
    "refuta": "12 m de forward <= 0"
+  },
+  "C2VZ_GLOBEX": {
+   "via": "C_PROP_INTRADIA",
+   "ejecucion": "NT8: señal C2_VZ al cierre CBOE, compra 18:00 ET y sale 09:30 ET dentro de la sesión CME (no cruza el plano diario), stop 0,5 × ATR20, NQ/ES/YM/RTY; sólo papel (peso 0 en la vía)",
+   "refuta": "12 m de forward con R neto por mes <= 0; la fricción se come ≈ 3/4 del bruto: con stop más ancho sería otra regla (pre-registro nuevo)"
   }
  }
 }

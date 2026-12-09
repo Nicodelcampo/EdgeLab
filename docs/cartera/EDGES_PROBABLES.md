@@ -22,6 +22,7 @@ Estado: VIGENTE (GENERADO por `python tools/edges_probables.py --write` de `conf
 | MVC1 | **PROBABLE** | 0,24 | 0,88 | 0,07 | 2 | 0,77 | A_SWING_PERSONAL | ETF; casi redundante con el motor (corr 0,49) | 12 m de forward en exceso de caja <= 0 |
 | SOM_FRANKLIN | **POSIBLE** | 0,27 | 0,83 | 0,03 | 1 | 0,60 | C_PROP_INTRADIA | NT8/MT5 | forward |
 | TESOROS_FIN_MES_LARGO | **POSIBLE** | 0,25 | 0,80 | -0,00 | 0 | 0,49 | A_SWING_PERSONAL | ZN/ZF o TLT/IEF: comprar al cierre del antepenúltimo día hábil, vender al cierre del último | 12 m de forward <= 0 |
+| C2VZ_GLOBEX | **POSIBLE** | 0,18 | 0,78 | -0,02 | 2 | 0,43 | C_PROP_INTRADIA | NT8: señal C2_VZ al cierre CBOE, compra 18:00 ET y sale 09:30 ET dentro de la sesión CME (no cruza el plano diario), stop 0,5 × ATR20, NQ/ES/YM/RTY; sólo papel (peso 0 en la vía) | 12 m de forward con R neto por mes <= 0; la fricción se come ≈ 3/4 del bruto: con stop más ancho sería otra regla (pre-registro nuevo) |
 | NQ_TR | **POSIBLE** | 0,66 | 0,77 | -0,02 | 0 | 0,41 | C_PROP_INTRADIA | NT8, 1–2 micros MNQ por estrategia en una cuenta prop | corte por caída del e-proceso de regimen_forward (CANASTA_TR) |
 | RQ5 | **POSIBLE** | 0,15 | 0,69 | -0,10 | 1 | 0,14 | C_PROP_INTRADIA | NT8 EdgeLabRQ5.cs | forward |
 | PRE_FOMC | **POSIBLE** | 0,13 | 0,68 | -0,10 | 1 | 0,11 | A_SWING_PERSONAL / FTMO | ES/MES o US500 el día del comunicado | forward por calendario |

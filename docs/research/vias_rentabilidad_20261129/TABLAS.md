@@ -16,6 +16,7 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 | MVC1 | N(0,20; 0,30) | 2 | 0,54 | **0,24** | 0,20 | 0,88 | 0,39 | 0,07 | 273 |
 | SOM_FRANKLIN | N(0,15; 0,30) | 1 | 0,14 | **0,27** | 0,28 | 0,83 | 0,45 | 0,03 | 308 |
 | TESOROS_FIN_MES_LARGO | N(0,25; 0,30) | 0 | 0,00 | **0,25** | 0,30 | 0,80 | 0,43 | -0,00 | — |
+| C2VZ_GLOBEX | N(0,10; 0,30) | 2 | 0,37 | **0,18** | 0,24 | 0,78 | 0,31 | -0,02 | — |
 | NQ_TR | 0,55·N(1,20; 0,40) + 0,45·N(0,00; 0,15) | 0 | 0,00 | **0,66** | 0,67 | 0,77 | 0,55 | -0,02 | 119 (30) |
 | PRE_FOMC | N(0,00; 0,40) | 1 | 0,55 | **0,13** | 0,27 | 0,68 | 0,26 | -0,10 | — |
 | RQ5 | N(0,00; 0,40) | 1 | 0,45 | **0,15** | 0,30 | 0,69 | 0,30 | -0,10 | — |
@@ -53,6 +54,7 @@ Estado: GENERADO — síntesis descriptiva del libro `LIBRO_EVIDENCIA.json`; sin
 | MVC1 | forward | 12 | si pasa a operable | 0,08 | 0,20 → 0,20 | 2 % |
 | FXF3 | HOLDOUT A5 sellado | 63 | apertura con plan de potencia (K27) | 0,08 | 0,27 → 0,23 | 15 % |
 | CRIPTO_V3 | forward | 12 | desde ya | 0,08 | 0,43 → 0,39 | 8 % |
+| C2VZ_GLOBEX | forward | 12 | en papel | 0,08 | 0,24 → 0,23 | 3 % |
 | RQ5 | forward | 12 | a decidir | 0,08 | 0,30 → 0,28 | 4 % |
 | BONOS_GD30_AL30 | intradía histórico (BYMADATA Prefer) | 12 | si Nico lo compra | 0,05 | 0,45 → 0,41 | 9 % |
 | BONOS_GD30_AL30 | grabación diaria Masella | 3 | corriendo | 0,05 | 0,45 → 0,44 | 2 % |
@@ -83,6 +85,7 @@ Variantes: prior escéptico (mu0 = 0 en todas; NQ_TR con p(real) 0,15); heteroge
 | MVC1 | 0,24 | 0,15 | 0,26 | 0,24 | 0,24 |
 | SOM_FRANKLIN | 0,27 | 0,14 | 0,26 | 0,27 | 0,27 |
 | TESOROS_FIN_MES_LARGO | 0,25 | 0,00 | 0,25 | 0,25 | 0,25 |
+| C2VZ_GLOBEX | 0,18 | 0,12 | 0,18 | 0,18 | 0,18 |
 | NQ_TR | 0,66 | 0,18 | 0,66 | 0,66 | 0,66 |
 | PRE_FOMC | 0,13 | 0,13 | 0,12 | 0,13 | 0,13 |
 | RQ5 | 0,15 | 0,15 | 0,14 | 0,15 | 0,15 |
