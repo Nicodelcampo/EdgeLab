@@ -1964,3 +1964,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - Ver `docs/research/motor_mini_builder_k68_20261209/RESULTADO.md`.
 - **MEDIDO (2026-12-09):** MOTOR_ESTADOS (estado de dos días IBS × expansión, ES/NQ/YM/RTY D1): ningún estado nominado en DESC (z máx 1,67).
 - **NO MEDIDO:** REP de MOTOR_ESTADOS (no se lee sin nominados); estados con salida por señal de varios días.
+- **MEDIDO (2026-12-09):** MOTOR_ESTADOS_SALIDA (estados de dos días con salida por señal de Carril 2): sin nominados en DESC (mejor baX +0,147 R, z 2,32).
+- **NO MEDIDO:** REP de MOTOR_ESTADOS_SALIDA; estados extremos de IBS y expansión como hipótesis propia.

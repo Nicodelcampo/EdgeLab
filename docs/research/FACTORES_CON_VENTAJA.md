@@ -1100,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (105)
+## NO_REPETIR (106)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1124,6 +1124,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
   - Siguiente: No repetir estados con tenencia fija de un día. Si se retoma: familia nueva con salida por señal (como IBS/Double Seven de Carril 2), pre-registrada, sobre el REP todavía limpio
   - Evidencia: `docs/research/motor_estados_20261209/RESULTADO.md`, `docs/research/motor_estados_20261209/DESC.json`
+- **Estados de dos días (IBS en tercios, con o sin expansión) con salida por señal de Carril 2 (stop 1,5 ATR, tope 10), cada estado por separado, ES/NQ/YM/RTY D1: ningún estado × lado nominado en DESC (BH q 0,10; mejor baX largo +0,147 R, z 2,32, n 303)** (`F-MOTOR-ESTADOS-SALIDA-SIN-NOMINADOS`, 2026-12-09, agente)
+  - Efecto: Ni la salida de un día ni la salida por señal hacen nominable el estado de dos días en tercios. Pista débil: expansión seguida de cierre no mínimo → largo +0,09 a +0,15 R. REP sin leer
+  - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
+  - Siguiente: No repetir estados de IBS en tercios. Si se retoma el filtrado por estados: estados extremos (IBS < 0,2 / > 0,8) y expansión como hipótesis propia, pre-registrada, sobre el REP todavía limpio
+  - Evidencia: `docs/research/motor_estados_salida_20261209/RESULTADO.md`, `docs/research/motor_estados_salida_20261209/DESC.json`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
