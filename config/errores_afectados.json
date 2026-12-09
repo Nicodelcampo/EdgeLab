@@ -6,11 +6,16 @@
   "afecta": [
    "docs/research/metasimu_v2_20261128",
    "docs/research/metasimu_v2_holdout_20261129",
-   "docs/research/motor_v3_20261130"
+   "docs/research/motor_v3_20261130",
+   "docs/research/motor_mini_builder_20261204"
   ],
   "familias": [
    "META_SIMULADOR_EDGELAB_V2",
-   "MOTOR_V3"
+   "MOTOR_V3",
+   "MOTOR_MINI_BUILDER"
+  ],
+  "notas": [
+   "2026-12-09: el loader del Mini-Builder (tools/kaggle_mini_builder/loader_datos.py) leía el continuo sin ajustar (70 rolls ≈ 10× la barra de 1h); corregido, REP se re-mide en motor_mini_builder_k68_20261209"
   ]
  },
  "K69": {

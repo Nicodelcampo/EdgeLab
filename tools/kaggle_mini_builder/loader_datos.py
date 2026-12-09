@@ -395,8 +395,27 @@ def cargar_desde_edgelab_data(
 HERMANO_M1NT8 = {"NQ": "ES", "ES": "NQ", "YM": "ES", "RTY": "ES", "GC": "SI", "SI": "GC", "CL": "NG", "NG": "CL", "6E": "6B", "6B": "6E", "ZB": "ZN", "ZN": "ZB"}
 
 
-def _leer_parquet_m1nt8(simbolo: str, start: str, end: str, entrada: str | Path = "/kaggle/input") -> pd.DataFrame:
-    """Lee `{simbolo}_M1_nonadj_utc.parquet`, corta en frontera holdout y convierte UTC -> America/New_York."""
+def _ajustar_roll(df: pd.DataFrame, t0: np.ndarray, simbolo: str, modo: str) -> pd.DataFrame:
+    """K68 (2026-12-09): el continuo de NT8 trae el salto de cada roll como si fuera precio. Back-adjust con `roll_nt8` (modo
+    `suma`: puntos exactos, que es lo que usan los stops por ATR y el R) sobre la serie entera antes de cortar."""
+    from edgelab.metasimu.roll_nt8 import CALENDARIO, ajustar, detectar_rolls  # noqa: PLC0415
+
+    if simbolo not in CALENDARIO:
+        return df
+    D = pd.DataFrame({"o": df["open"].to_numpy(float), "h": df["high"].to_numpy(float), "l": df["low"].to_numpy(float),
+                      "c": df["close"].to_numpy(float)}, index=pd.to_datetime(t0, unit="ns"))
+    A = ajustar(D, detectar_rolls(D, simbolo), modo=modo)
+    out = df.copy()
+    for a, b in (("o", "open"), ("h", "high"), ("l", "low"), ("c", "close")):
+        out[b] = A[a].to_numpy()
+    return out
+
+
+def _leer_parquet_m1nt8(simbolo: str, start: str, end: str, entrada: str | Path = "/kaggle/input",
+                        ajuste_roll: str | None = None) -> pd.DataFrame:
+    """Lee `{simbolo}_M1_nonadj_utc.parquet`, corta en frontera holdout y convierte UTC -> America/New_York.
+    K68: ajusta el roll por defecto (`ajuste_roll=None` → «suma»); `"ninguno"` reproduce las cifras viejas (sólo sensibilidad)."""
+    ajuste_roll = "suma" if ajuste_roll is None else ajuste_roll
     import pyarrow.parquet as pq  # noqa: PLC0415
 
     if str(ROOT) not in sys.path:
@@ -419,6 +438,8 @@ def _leer_parquet_m1nt8(simbolo: str, start: str, end: str, entrada: str | Path 
         t0 = idx_utc.asi8.astype(np.int64)
     ok = t0 < HOLDOUT_APERTURA_UTC_NS
     df = df.loc[ok].copy()
+    if ajuste_roll != "ninguno":
+        df = _ajustar_roll(df, t0[ok], simbolo, ajuste_roll)
     ny = pd.to_datetime(t0[ok], unit="ns", utc=True).tz_convert("America/New_York").tz_localize(None)
     df["timestamp"] = ny
     t_ini = pd.Timestamp(start)
@@ -435,17 +456,19 @@ def cargar_desde_m1nt8(
     entrada: str | Path = "/kaggle/input",
     cargar_cross: bool = True,
     bloque_a5: str = "DESC",
+    ajuste_roll: str | None = None,
 ) -> tuple[DatosMercado, float]:
-    """Carga 17 años de M1 NT8 (solo `bloque_a5` 'DESC' o 'REP') + `ZB` y `HERMANO` del dataset `edgelab-nt8-m1-futuros`."""
+    """Carga 17 años de M1 NT8 (solo `bloque_a5` 'DESC' o 'REP') + `ZB` y `HERMANO` del dataset `edgelab-nt8-m1-futuros`.
+    K68: roll ajustado por defecto (ver `_leer_parquet_m1nt8`)."""
     sym = simbolo.upper().strip()
-    df_main = _leer_parquet_m1nt8(sym, start, end, entrada=entrada)
+    df_main = _leer_parquet_m1nt8(sym, start, end, entrada=entrada, ajuste_roll=ajuste_roll)
     cross_dfs: dict[str, pd.DataFrame] = {}
     if cargar_cross:
         for alias, c_sym in (("ZB", "ZB"), ("HERMANO", HERMANO_M1NT8.get(sym, ""))):
             if not c_sym or c_sym == sym:
                 continue
             try:
-                cross_dfs[alias] = _leer_parquet_m1nt8(c_sym, start, end, entrada=entrada)
+                cross_dfs[alias] = _leer_parquet_m1nt8(c_sym, start, end, entrada=entrada, ajuste_roll=ajuste_roll)
             except Exception:  # noqa: BLE001
                 continue
     datos = construir_datos_desde_df(df_main, cross_dfs=cross_dfs, freq=freq, bloque_a5=bloque_a5)
