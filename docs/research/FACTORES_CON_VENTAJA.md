@@ -1100,7 +1100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (107)
+## NO_REPETIR (108)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1134,6 +1134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC y REP A5 2008–2025
   - Siguiente: No usar la expansión como filtro del IBS. El filtrado por estados de 1–2 días no agrega a Carril 2 en tres formas probadas; los estados que requieren investigación (volatilidad implícita, flujos, posicionamiento) van como familias nuevas
   - Evidencia: `docs/research/motor_estados_extremo_20261209/RESULTADO.md`, `docs/research/motor_estados_extremo_20261209/REP.json`
+- **Reglas de Carril 2 congeladas en 9 ETF sectoriales (+IYR) y 12 de países, DESC+REP A5 1996–2026: le ganan al control N en todo el período (t 2,0–2,3) pero no desde 2009 (diferencia −0,011 y −0,029 R/mes)** (`F-CARRIL2-ETF-NO-TRANSFIERE-DESDE-2009`, 2026-12-09, CARRIL2_ETF)
+  - Efecto: NO_CONFIRMA en los dos grupos (sectores Sharpe 0,39 t 1,75; países 0,26 t 1,23); la prima de Carril 2 se gastó fuera de los futuros de índices de EE. UU., igual que en los 8 índices extranjeros
+  - Dónde: ETF de contado Yahoo D1, costos estimados 3/5 pb
+  - Siguiente: No ampliar Carril 2 por más mercados con las mismas reglas; la frecuencia se busca por mecanismos distintos
+  - Evidencia: `docs/research/carril2_etf_20261209/RESULTADO.md`
 - **Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CVR NQ/ES, IFH LUX** (`F-TIER1B-RESCATE-A5`, 2026-12-08, sesion)
   - Efecto: 7/7 familias DESCARTADA_EN_A5; p_Simes de REP entre 0,94 y 1,0 y mejores finalistas con neto negativo
   - Dónde: docs/research/rescate_tier1b_a5_20261208/INFORME_TIER1B_A5.md
