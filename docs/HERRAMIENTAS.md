@@ -294,6 +294,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/download_options_gex_history.py` | Downloads canonical historical options chains and computes daily GEX history (SPY / QQQ). |
 | `tools/dukascopy_descarga.py` | Descarga autónoma de ticks de Dukascopy por HTTP (sin JForex; corre en el Debian). Formato público del datafeed: |
 | `tools/dukascopy_diario.py` | Descarga diaria de Dukascopy para el embudo (la corre edgelab-datos-dukascopy.timer en el Debian). |
+| `tools/dukascopy_sondeo_cobertura.py` | Sondeo de cobertura M1 de Dukascopy (2026-12-11, item 11 del plan): primer día con velas y densidad por trimestre. |
 | `tools/dukascopy_velas_m1.py` | Velas M1 BID y ASK de Dukascopy por día (datafeed público, 1 archivo por día y lado), sólo desarrollo (< 2026-10-01). |
 | `tools/edge_brain_cli.py` | Command-line interface for the Edge Discovery Brain. |
 | `tools/edge_brain_load_data_perf.py` | Carga en el Edge Brain (hipocampo durable, append-only y encadenado por hash) el aprendizaje de la corrida GEX-1 de Kaggle del 2026-10-05: |
@@ -679,6 +680,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/nq_l2_explore.py` | Exploración L2 de NQ (manifiesto docs/research/MANIFIESTO_NQ_L2_EXPLORACION_20260924.md, OK de Nico 2026-09-24). |
 | `tools/nq_l2_synergy.py` | Absorción como amplificador de contexto, NQ L2 (manifiesto docs/research/MANIFIESTO_NQ_L2_SINERGIA_ABSORCION_20260924.md, |
 | `tools/nq_largos_apertura_a5.py` | NQ_LARGOS_APERTURA (EF5, 2026-12-05): lectura única de los meses HOLDOUT de A5 desde 2020-01 hasta 2026-09-30 de SOM_L + FRANKLIN_L |
+| `tools/nt8_cartera_harness/barras_sinteticas.py` | Velas M1 sinteticas tipo NQ (paseo aleatorio con volatilidad intradia y rachas de tendencia) en horario CME Globex. |
 | `tools/nt8_cartera_paridad.py` | Paridad de EdgeLabCartera fuera de NT8 (2026-11-25). |
 | `tools/nt8_compilar.py` | Compila estrategias NT8 del repo FUERA de NinjaTrader (mono mcs + stub de la API en tools/nt8_stub/NT8Stub.cs). |
 | `tools/nt8_limpiar_csproj.py` | Saca del proyecto de NinjaTrader los artefactos de build que compila como fuente. |
