@@ -15,7 +15,9 @@ forward_eproceso_20261211 FORWARD_EPROCESO 7 docs/research/forward_eproceso_2026
   (< 2026-10-01) reconstruidos con los mismos descargadores del repo (`tools/kaggle_armar_desarrollo.py`: Yahoo v8 con corte en la
   fuente, y la tasa de `cboe_volatility_daily` del dataset privado de M1), congelados como salida versionada de ese notebook; el
   notebook semanal adjunta esa misma salida. Desviación declarada: sin el caché del metasimulador en Kaggle, la paridad del motor
-  contra el caché queda SIN_CACHE hasta que el caché esté ahí.
+  contra el caché queda SIN_CACHE hasta que el caché esté ahí. La herramienta calcula y calibra además `IDX_REVERSION_CORTA`, que es
+  una hipótesis aparte con su propio pre-registro y familia (`forward_reversion_indices_20261211`): no es una pata de esta familia ni
+  entra en su BH de 7, y sólo se calcula si su pre-registro está contado.
 - Pedido de Nico: item 4 del handoff (`docs/research/HANDOFF_PLAN_NICO_20261211.md`) y acción 4 del plan de generadores («forward automático
   con e-proceso para toda la cola»); aprobó el handoff completo el 2026-12-11 («Si con todas y con lo que requiera kaggle»).
 Cambio respecto a falla previa: el forward de las piezas de ETF dependía de que alguien bajara Yahoo a mano y no tenía fuente versionada

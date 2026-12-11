@@ -68,7 +68,13 @@ FAMILIAS = {   # mismas cinco que forward_mensual.FABRICA_PRIMAS
     "FAM_GLOBAL_DUAL_MOM": ("edgelab.fabrica_primas_prop_v2", "generar_global_dual_mom"),
     "FAM_BONOS_METALES_MOM_ACTIVO": ("edgelab.fabrica_frecuente_prop_v4", "generar_bonos_metales_mom_activo"),
 }
-PATAS = ("MOTOR_V3C", "TESOROS_FIN_MES_LARGO", *FAMILIAS)
+# Hipótesis aparte, con su propio pre-registro y familia (F-CONNORS-INDICES-SQX; generador ronda 2, PR 211, EVALUADOR_NULLIUS.md):
+# reversión corta diaria en índices, canasta SPY+QQQ, dos variantes de Connors prespecificadas, plana el fin de semana.
+PRE_IDX = "docs/research/forward_reversion_indices_20261211/PREREGISTRO.md"
+IDX_ACTIVOS = ("SPY", "QQQ")
+TX_INDICES_BPS = 2.0                    # por lado, ETF líquidos
+PATAS = ("MOTOR_V3C", "TESOROS_FIN_MES_LARGO", *FAMILIAS, "IDX_REVERSION_CORTA")
+PREREG_DE = {**{p: PRE for p in PATAS}, "IDX_REVERSION_CORTA": PRE_IDX}
 
 
 class EmpalmeError(RuntimeError):
@@ -262,6 +268,65 @@ def pata_tesoros(F: Fuentes, desde: int, hasta: int | None) -> pd.Series:
     return pd.Series(x[ok], index=fechas[ok])
 
 
+def _rsi(c: pd.Series, n: int) -> pd.Series:
+    d = c.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn.replace(0.0, np.nan))
+
+
+def senal_reversion(c: pd.Series, variante: str, ultimo_semana: np.ndarray) -> np.ndarray:
+    """Posición (0/1) al cierre de cada día, decidida con datos hasta ese cierre. Entra al cierre con la señal, sale al cierre con la
+    salida o el último día hábil de la semana (sin fin de semana; la salida forzada cierra la operación). Sólo cierres."""
+    v = c.to_numpy(float)
+    sma200 = c.rolling(200).mean().to_numpy()
+    if variante == "DOBLE7":               # Connors: cierre > SMA200 y mínimo de 7 cierres → entra; máximo de 7 cierres → sale
+        mn, mx = c.rolling(7).min().to_numpy(), c.rolling(7).max().to_numpy()
+        entra, sale = (v > sma200) & (v <= mn), v >= mx
+    elif variante == "RSI2":               # Connors: cierre > SMA200 y RSI(2) < 10 → entra; cierre > SMA5 → sale
+        r2, sma5 = _rsi(c, 2).to_numpy(), c.rolling(5).mean().to_numpy()
+        entra, sale = (v > sma200) & (r2 < 10), v > sma5
+    else:
+        raise ValueError(variante)
+    pos = np.zeros(len(v))
+    dentro = False
+    for t in range(len(v)):
+        if dentro and sale[t]:
+            dentro = False
+        elif not dentro and entra[t]:
+            dentro = True
+        if ultimo_semana[t]:
+            dentro = False
+        pos[t] = 1.0 if dentro else 0.0
+    return pos
+
+
+def pata_reversion_indices(F: Fuentes, desde: int, hasta: int | None) -> pd.Series:
+    """Canasta SPY+QQQ × {DOBLE7, RSI2}, peso 1/4 cada combinación; retorno del día siguiente, costos por lado, exceso de caja."""
+    cols = {}
+    for s in IDX_ACTIVOS:
+        d = F.dev_fabrica(s)
+        cols[s] = empalmar(pd.Series(d["c"].to_numpy(float), index=_fechas(d.index)), F.forward(s), hasta)
+    c = pd.DataFrame(cols).dropna()
+    fechas = c.index.to_numpy(np.int64)
+    dt_ = pd.to_datetime(fechas.astype(str), format="%Y%m%d")
+    semana = dt_.isocalendar().year.to_numpy() * 100 + dt_.isocalendar().week.to_numpy()
+    ultimo = np.r_[semana[1:] != semana[:-1], True]
+    W = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    for s in IDX_ACTIVOS:
+        for var in ("DOBLE7", "RSI2"):
+            W[s] += 0.25 * senal_reversion(c[s], var, ultimo)
+    W.loc[fechas < desde] = 0.0           # arranca plano: nada heredado de antes de `desde`
+    Wp = W.shift(1).fillna(0.0)          # posición tomada al cierre de ayer
+    R = c.pct_change().fillna(0.0)
+    gross = (Wp * R).sum(axis=1)
+    tx = Wp.diff().abs().fillna(Wp.abs()).sum(axis=1) * (TX_INDICES_BPS / 10_000.0)
+    rf = rf_diaria(_irx_total(F, hasta), fechas)
+    x = (gross - tx - Wp.sum(axis=1) * rf).to_numpy()
+    ok = (fechas >= desde) & ((fechas <= hasta) if hasta else True)
+    return pd.Series(x[ok], index=fechas[ok])
+
+
 def _cboe_total(F: Fuentes, hasta: int | None) -> pd.DataFrame:
     """risk_free_dtb3_prev del desarrollo + la letra a 13 semanas del diario sellado (del día anterior) en el forward."""
     dev = F.dev_cboe()
@@ -312,16 +377,19 @@ def pata_familia(F: Fuentes, nombre: str, desde: int, hasta: int | None) -> pd.S
     return s[ok].fillna(0.0)
 
 
-def series_patas(F: Fuentes, desde: int, hasta: int | None, carteras: dict | None = None, piezas: dict | None = None) -> dict:
+def series_patas(F: Fuentes, desde: int, hasta: int | None, carteras: dict | None = None, piezas: dict | None = None,
+                 patas: tuple | None = None) -> dict:
     """{pata: Serie diaria} o {pata: 'ERROR: …'} si la pata no se pudo armar (no frena a las demás)."""
     out = {}
     carteras = carteras_motor() if carteras is None else carteras
-    for p in PATAS:
+    for p in (PATAS if patas is None else patas):
         try:
             if p == "MOTOR_V3C":
                 out[p] = pata_motor(F, carteras, desde, hasta, piezas)
             elif p == "TESOROS_FIN_MES_LARGO":
                 out[p] = pata_tesoros(F, desde, hasta)
+            elif p == "IDX_REVERSION_CORTA":
+                out[p] = pata_reversion_indices(F, desde, hasta)
             else:
                 out[p] = pata_familia(F, p, desde, hasta)
         except Exception as exc:  # una pata rota se informa; nunca se rellena
@@ -415,13 +483,19 @@ def _commit() -> str:
 
 def correr(hasta: int, espejo: Path = ESPEJO_DEF, F: Fuentes | None = None, calib: dict | None = None, escribir: bool = True,
            exigir: bool = True, cache=None) -> dict:
-    if exigir:
+    sin_registro = []
+    if exigir:                            # K51 por pre-registro: una pata cuyo pre-registro no está contado no se calcula
         from registro_global import exigir_contada
         exigir_contada(PRE)
+        for pre in sorted(set(PREREG_DE.values()) - {PRE}):
+            try:
+                exigir_contada(pre)
+            except SystemExit:
+                sin_registro += [p for p, q in PREREG_DE.items() if q == pre]
     calib = json.loads(CALIB.read_text(encoding="utf-8")) if calib is None else calib
     F = fuentes_pc(espejo) if F is None else F
     piezas: dict = {}
-    S = series_patas(F, INICIO, int(hasta), piezas=piezas)
+    S = series_patas(F, INICIO, int(hasta), piezas=piezas, patas=tuple(p for p in PATAS if p not in sin_registro))
     irx = _irx_total(F, int(hasta))
     par = paridad_motor(piezas, cache, lambda f: rf_diaria(irx, f)) if piezas else dict(estado="SIN_PIEZAS")
     res = {}
@@ -435,6 +509,8 @@ def correr(hasta: int, espejo: Path = ESPEJO_DEF, F: Fuentes | None = None, cali
             res[k] = dict(estado="PARIDAD_FALLA", detalle=par)
         else:
             res[k] = vigilar_pata(s, c)
+    for k in sin_registro:
+        res[k] = dict(estado="NO_REGISTRADA", detalle=f"{PREREG_DE[k]} no está contado (K51): no se calculó")
     sha = {}
     if espejo is not None and (Path(espejo) / FD.CARPETA).exists():
         sha = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((Path(espejo) / FD.CARPETA).glob("*.parquet"))}

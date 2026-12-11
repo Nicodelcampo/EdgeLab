@@ -191,3 +191,38 @@ def test_ohlc_incoherente_se_cuenta_y_no_cambia_ninguna_pata(monkeypatch):
     cal = {"patas": {k: dict(sigma_diaria=0.01, cota=8.0, dd_corte=-60.0, mu_util=0.0189) for k in FE.PATAS}}
     out = FE.correr(HASTA, espejo=None, F=F2, calib=cal, escribir=False, exigir=False, cache=lambda: (_ for _ in ()).throw(RuntimeError()))
     assert out["ohlc_incoherente_forward"]["SPY"] > 0 and "IRX" not in out["ohlc_incoherente_forward"]
+
+
+def test_reversion_indices_sin_mirar_adelante_y_plana_el_fin_de_semana():
+    """Pata de la hipótesis aparte (F-CONNORS-INDICES-SQX): la posición de un día no depende de cierres posteriores y nunca cruza un
+    fin de semana."""
+    c = _precio("SPY", deriva=0.0).iloc[:900]
+    d = pd.to_datetime(c.index)
+    sem = d.isocalendar().year.to_numpy() * 100 + d.isocalendar().week.to_numpy()
+    ult = np.r_[sem[1:] != sem[:-1], True]
+    for var in ("DOBLE7", "RSI2"):
+        p = FE.senal_reversion(c, var, ult)
+        assert set(np.unique(p)) <= {0.0, 1.0} and p.sum() > 0
+        assert not p[ult].any()                    # al cierre del último día de la semana siempre plano
+        c2 = c.copy()
+        c2.iloc[600:] *= 1.7                       # cambiar el futuro no cambia el pasado
+        assert np.array_equal(FE.senal_reversion(c2, var, ult)[:600], p[:600])
+    F = fuentes()
+    s = FE.pata_reversion_indices(F, FE.INICIO, HASTA)
+    assert s.index.min() >= FE.INICIO and s.index.max() <= HASTA and np.isfinite(s).all()
+    dev = FE.pata_reversion_indices(F, 20120101, FE.INICIO - 1)
+    assert (dev != 0).mean() > 0.05                # opera en desarrollo
+
+
+def test_pata_de_otro_preregistro_no_se_calcula_si_no_esta_contado(monkeypatch):
+    import registro_global as RG
+    monkeypatch.setattr(RG, "exigir_contada", lambda pre: (_ for _ in ()).throw(SystemExit("K51")) if pre == FE.PRE_IDX else None)
+    monkeypatch.setattr(FE, "carteras_motor", lambda: {2026: CARTERA})
+    llamadas = []
+    orig = FE.pata_reversion_indices
+    monkeypatch.setattr(FE, "pata_reversion_indices", lambda *a: llamadas.append(1) or orig(*a))
+    cal = {"patas": {k: dict(sigma_diaria=0.01, cota=8.0, dd_corte=-60.0, mu_util=0.0189) for k in FE.PATAS}}
+    out = FE.correr(HASTA, espejo=None, F=fuentes(), calib=cal, escribir=False, exigir=True,
+                    cache=lambda: (_ for _ in ()).throw(RuntimeError()))
+    assert out["resultado"]["IDX_REVERSION_CORTA"]["estado"] == "NO_REGISTRADA" and not llamadas
+    assert out["resultado"]["TESOROS_FIN_MES_LARGO"]["estado"] != "NO_REGISTRADA"
