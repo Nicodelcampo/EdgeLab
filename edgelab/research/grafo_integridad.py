@@ -74,8 +74,9 @@ def _modulo_a_ruta(mod: str, root: Path, desde: Path | None = None) -> str | Non
     return None
 
 
-def imports_locales(ruta: str, root: Path = ROOT) -> set[str]:
+def imports_locales(ruta: str, root: Path | None = None) -> set[str]:
     """Archivos del repo que `ruta` importa (directo). Un archivo que no parsea no aporta aristas (se informa en `grafo`)."""
+    root = ROOT if root is None else root
     f = root / ruta
     try:
         arbol = ast.parse(f.read_text(encoding="utf-8", errors="ignore"))
@@ -96,7 +97,8 @@ def imports_locales(ruta: str, root: Path = ROOT) -> set[str]:
     return out
 
 
-def cierre_codigo(rutas: set[str], root: Path = ROOT, cache: dict | None = None) -> set[str]:
+def cierre_codigo(rutas: set[str], root: Path | None = None, cache: dict | None = None) -> set[str]:
+    root = ROOT if root is None else root
     cache = {} if cache is None else cache
     vistos, cola = set(), deque(sorted(rutas))
     while cola:
@@ -111,7 +113,8 @@ def cierre_codigo(rutas: set[str], root: Path = ROOT, cache: dict | None = None)
 
 
 # -------------------------------------------------------------------------------------------------------------------- el grafo
-def carpetas_resultado(root: Path = ROOT) -> list[str]:
+def carpetas_resultado(root: Path | None = None) -> list[str]:
+    root = ROOT if root is None else root
     base = root / RESEARCH
     return sorted(d.name for d in base.iterdir() if d.is_dir() and any(d.glob("RESULTADO*.md"))) if base.is_dir() else []
 
@@ -134,15 +137,17 @@ def _datasets_conocidos(root: Path) -> dict[str, str]:
     return dict(re.findall(r'"(\w+)":\s*dict\(dataset="([\w/-]+)"', t))
 
 
-def corredores_por_nombre(carpeta: str, root: Path = ROOT) -> set[str]:
+def corredores_por_nombre(carpeta: str, root: Path | None = None) -> set[str]:
     """El corredor que una carpeta no cita pero que lleva su nombre (`fabrica_primas_prop_20261206` → `tools/run_fabrica_primas_prop.py`)."""
+    root = ROOT if root is None else root
     base = re.sub(r"_20\d{6}.*$", "", carpeta)
     cands = [f"tools/{carpeta}.py", f"tools/{base}.py", f"tools/run_{base}.py", f"edgelab/{base}.py", f"edgelab/research/{base}.py"]
     return {c for c in cands if (root / c).is_file()}
 
 
-def dependencias_directas(carpeta: str, root: Path = ROOT, todas: set[str] | None = None) -> dict:
+def dependencias_directas(carpeta: str, root: Path | None = None, todas: set[str] | None = None) -> dict:
     """Lo que una carpeta de resultado cita: código (sin cierre), datos y otras carpetas de resultado."""
+    root = ROOT if root is None else root
     d = root / RESEARCH / carpeta
     t = _textos(d)
     codigo = {c for c in RX_CODIGO.findall(t) if (root / c).is_file()} | corredores_por_nombre(carpeta, root)
@@ -162,8 +167,9 @@ def dependencias_directas(carpeta: str, root: Path = ROOT, todas: set[str] | Non
     return dict(codigo=sorted(codigo), datos=sorted(datos), resultados=sorted(citas))
 
 
-def grafo(root: Path = ROOT) -> dict:
+def grafo(root: Path | None = None) -> dict:
     """{carpeta: {codigo (cierre transitivo), codigo_citado, datos, resultados}} para todas las carpetas con RESULTADO."""
+    root = ROOT if root is None else root
     todas = set(carpetas_resultado(root))
     cache: dict = {}
     g = {}
@@ -225,14 +231,16 @@ def afectados_por(g: dict, codigo: set[str] = frozenset(), resultados: set[str] 
 
 
 # ------------------------------------------------------------------------------------------------------------------ errores K
-def leer_errores(root: Path = ROOT) -> dict:
+def leer_errores(root: Path | None = None) -> dict:
+    root = ROOT if root is None else root
     f = root / ERRORES
     return {k: v for k, v in json.loads(f.read_text(encoding="utf-8")).items() if RX_K.match(k)} if f.is_file() else {}
 
 
-def propagacion(k: str, root: Path = ROOT, g: dict | None = None) -> dict:
+def propagacion(k: str, root: Path | None = None, g: dict | None = None) -> dict:
     """Para un K del registro: carpetas declaradas, candidatas del grafo, cuáles faltan decidir (ni en `afecta` ni en
     `revisado_no_afecta`) y los comandos para re-ejecutar cada afectada."""
+    root = ROOT if root is None else root
     e = leer_errores(root)[k]
     g = grafo(root) if g is None else g
     declaradas = {Path(d).name for d in e.get("afecta", [])}
@@ -245,8 +253,9 @@ def propagacion(k: str, root: Path = ROOT, g: dict | None = None) -> dict:
                 reejecutar={c: comandos(c, root) for c in sorted(declaradas)})
 
 
-def comandos(carpeta: str, root: Path = ROOT) -> list[str]:
+def comandos(carpeta: str, root: Path | None = None) -> list[str]:
     """Comandos `python tools/…` que la carpeta deja escritos (pre-registro y resultado): el plan para re-ejecutarla."""
+    root = ROOT if root is None else root
     d = root / RESEARCH / carpeta
     vistos: list[str] = []
     for f in sorted(d.glob("*.md")):
@@ -264,8 +273,9 @@ def _aviso(k: str, e: dict) -> str:
             f"la carpeta figure en `{ERRORES}`.{res} (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)")
 
 
-def avisos_faltantes(root: Path = ROOT) -> list[tuple[str, str]]:
+def avisos_faltantes(root: Path | None = None) -> list[tuple[str, str]]:
     """(archivo RESULTADO, K) para cada resultado afectado que no menciona su K."""
+    root = ROOT if root is None else root
     out = []
     for k, e in sorted(leer_errores(root).items(), key=lambda kv: int(kv[0][1:])):
         for d in e.get("afecta", []):
@@ -275,7 +285,8 @@ def avisos_faltantes(root: Path = ROOT) -> list[tuple[str, str]]:
     return out
 
 
-def escribir_avisos(root: Path = ROOT) -> list[tuple[str, str]]:
+def escribir_avisos(root: Path | None = None) -> list[tuple[str, str]]:
+    root = ROOT if root is None else root
     errores = leer_errores(root)
     hechos = avisos_faltantes(root)
     for ruta, k in reversed(hechos):                       # al revés: en cada archivo los K quedan en orden (K68 antes que K70)
@@ -296,9 +307,10 @@ def _git(root: Path, *args: str, entrada: bytes | None = None) -> subprocess.Com
     return subprocess.run(["git", *args], cwd=root, capture_output=True, input=entrada)
 
 
-def commit_del_resultado(carpeta: str, root: Path = ROOT) -> str | None:
+def commit_del_resultado(carpeta: str, root: Path | None = None) -> str | None:
     """Commit que agregó el primer RESULTADO de la carpeta: el código con que corrió. Las ediciones posteriores (una nota, un aviso de K)
     no mueven el sello; una re-medición con código nuevo se sella a mano (`sellar <carpeta>` después de re-ejecutar)."""
+    root = ROOT if root is None else root
     r = _git(root, "log", "--diff-filter=A", "--format=%H", "--", f"{RESEARCH}/{carpeta}/RESULTADO*.md")
     hs = r.stdout.decode().split()
     return hs[-1] if hs else None
@@ -323,8 +335,9 @@ def _hashes_en(commit: str, rutas: list[str], root: Path) -> dict[str, str | Non
     return res
 
 
-def versiones_previas(archivos: list[str], corregido_en: str, root: Path = ROOT) -> dict[str, set[str]]:
+def versiones_previas(archivos: list[str], corregido_en: str, root: Path | None = None) -> dict[str, set[str]]:
     """{archivo: sellos de cada versión que tuvo antes del commit del arreglo (sin incluirlo)}. Necesita la historia de git."""
+    root = ROOT if root is None else root
     out = {}
     for a in archivos:
         commits = _git(root, "log", "--format=%H", f"{corregido_en}^", "--", a).stdout.decode().split()
@@ -337,13 +350,15 @@ def versiones_previas(archivos: list[str], corregido_en: str, root: Path = ROOT)
     return out
 
 
-def es_superficial(root: Path = ROOT) -> bool:
+def es_superficial(root: Path | None = None) -> bool:
+    root = ROOT if root is None else root
     return _git(root, "rev-parse", "--is-shallow-repository").stdout.decode().strip() == "true"
 
 
-def sellar(carpetas: list[str] | None = None, root: Path = ROOT, g: dict | None = None) -> dict:
+def sellar(carpetas: list[str] | None = None, root: Path | None = None, g: dict | None = None) -> dict:
     """Sella cada carpeta (un sello no se rehace solo: un aviso agregado después a un RESULTADO no lo mueve): commit de su RESULTADO y sha256 de cada archivo de su código en ese commit. En un clon superficial (sin la
     historia del resultado) sella contra HEAD y lo dice (`origen: HEAD`): sirve para detectar cambios de acá en adelante, no hacia atrás."""
+    root = ROOT if root is None else root
     g = grafo(root) if g is None else g
     carpetas = sorted(g) if carpetas is None else carpetas
     superficial = es_superficial(root)
@@ -357,12 +372,14 @@ def sellar(carpetas: list[str] | None = None, root: Path = ROOT, g: dict | None 
     return sellos
 
 
-def leer_sellos(root: Path = ROOT) -> dict:
+def leer_sellos(root: Path | None = None) -> dict:
+    root = ROOT if root is None else root
     f = root / SELLOS
     return json.loads(f.read_text(encoding="utf-8"))["carpetas"] if f.is_file() else {}
 
 
-def escribir_sellos(sellos: dict, root: Path = ROOT, reemplazar: bool = False) -> Path:
+def escribir_sellos(sellos: dict, root: Path | None = None, reemplazar: bool = False) -> Path:
+    root = ROOT if root is None else root
     f = root / SELLOS
     previos = {} if reemplazar else leer_sellos(root)
     previos.update(sellos)
@@ -374,8 +391,9 @@ def escribir_sellos(sellos: dict, root: Path = ROOT, reemplazar: bool = False) -
     return f
 
 
-def vigencia(root: Path = ROOT, sellos: dict | None = None) -> dict[str, list[str]]:
+def vigencia(root: Path | None = None, sellos: dict | None = None) -> dict[str, list[str]]:
     """{carpeta: [archivos de código que cambiaron (o desaparecieron) desde su sello]}; sólo las que tienen cambios."""
+    root = ROOT if root is None else root
     sellos = leer_sellos(root) if sellos is None else sellos
     out = {}
     for c, s in sorted(sellos.items()):
