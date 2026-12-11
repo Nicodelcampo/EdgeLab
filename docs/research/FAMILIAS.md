@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-409 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+411 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -25,7 +25,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ASIA_BOS_GAPS_GC` | 2026-10-29 | ORO_ALMUERZO_RUPTURA_GC, U1_ORO_GRILLA | 2239508 | 2 | ASIA-GC-R: PISTAS_VIVAS; ASIA-GC: PISTAS_VIVAS | — | `asia_bos_20261029`, `relanzamiento_R_20261102` |
 | `ASIA_BOS_GAPS_NQ` | 2026-10-29 | OTR_930_SWEEP_NQ, ZONAS_GAPS | 2239510 | 2 | ASIA-NQ-R: PISTAS_VIVAS; ASIA-NQ: PISTAS_VIVAS | — | `asia_bos_20261029`, `relanzamiento_R_20261102` |
 | `ASIA_NOCHE_PREVIA` |  | ASIA_BOS_GAPS_NQ | 1 | — | — | — | — |
-| `ATH_PLANTILLAS` |  | — | 18 | — | — | — | — |
+| `ATH_PLANTILLAS` |  | — | 83 | — | — | — | — |
 | `ATLAS_BARRERAS_HFT_R` | 2026-11-05 | HFT_GC_P10, ATLAS_CONTEXTO_VETOS_R | — | — | — | — | `hft_gc_p10_20261105` |
 | `ATLAS_CONTEXTO_VETOS_R` | 2026-11-04 | ATLAS_IDEAS_R, PROGRAMA_R_SALIDAS | 231 | — | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ATLAS_IDEAS_R` |  | — | 200 | — | — | — | — |
@@ -168,6 +168,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `FABRICA_SQX` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 547 | — | — | — | `fabrica_sqx_20261130` |
 | `FILTROS_CONTEXTO` | 2026-11-20 | FUNDEDSYNC, RQ5_REGIMEN, GEX, DIA_TENDENCIA_A5 | 35 | — | — | F-A20-SOLO-CORTA-HOLDOUT-TERMINAL (PISTA_VIVA); F-FILTROS-CONTEXTO-SIN-FILTRO (NO_REPETIR) | `filtros_contexto_20261120` |
 | `FILTRO_PICOS_A5` | 2026-11-18 | LUXIMB_A5_ZONAS25, IB_MADONNA_A5, ESCALONADAS_M1_A5, LUXIMB_HVN | 80 | — | — | F-FILTRO-PICOS-NO-AGREGA (NO_REPETIR) | `filtro_picos_20261118` |
+| `FLUJOS_FORZADOS` |  | — | 4 | — | — | — | — |
 | `FLUJOS_INST_20Y` | 2026-11-28 | FX_MACRO_FIX_20Y, MACRO_RISK_PREMIA | 5 | — | — | F-FLUJOS-INST-20Y (NO_REPETIR) | `flujos_inst_20y_20261128` |
 | `FLUJOS_MACRO_A5` |  | ORB_A5, ROBOQUANT_A5, RANGO_ASIA0100_GC, EXTERNAS_A5, DIA_TENDENCIA_A5 | 16 | — | — | F-FLUJOS-MACRO-C1 (EN_SEGUIMIENTO) | `flujos_macro_20261119` |
 | `FRANKLIN` | 2026-11-16 | EMA_VWAP, LONDRES_IMPULSO_NQ, FUNDEDSYNC | 91 | — | — | — | — |
@@ -404,6 +405,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `U1_ZONAS_ES` | 2026-10-25 | U1_ORO_GRILLA, AREAS_EXP_1_CRUZADO | 17915936 | 2 | U1-ZONAS-ES-R: SIN_REGLA_OPERABLE | — | `relanzamiento_R_20261102`, `u1_zonas_20261025` |
 | `U1_ZONAS_GRILLA_YM` | 2026-10-26 | U1_RACIMOS_GRILLA_YM, U1_YM_GRILLA, AREAS_EXP_1_CRUZADO | 23340 | 3 | U1-ZONAS-GRILLA-YM-C-R: PISTAS_VIVAS; U1-ZONAS-GRILLA-YM-C: PISTAS_VIVAS; U1-ZONAS-GRILLA-YM: SIN_REGLA_OPERABLE | — | `relanzamiento_R_20261102`, `relanzamiento_causal_20261102`, `u1_zonas_20261025` |
 | `U1_ZONAS_NQ` | 2026-10-25 | U1_ORO_GRILLA, AREAS_EXP_1_CRUZADO | 17915936 | 2 | U1-ZONAS-NQ-R: SIN_REGLA_OPERABLE | — | `relanzamiento_R_20261102`, `zonas_gaps_20261025` |
+| `USDJPY_RUPTURA_3H` |  | — | 28 | — | — | — | — |
 | `VARIANTE_TAU_ACTAS` |  | — | 30 | — | — | — | — |
 | `VERSIONES_20261118` | 2026-11-18 | CARTERA_20261116, FUNDEDSYNC, SOM, COSECHA_POZO_20261117 | 5 | — | — | — | `versiones_20261118` |
 | `VIDA_VENTAJA` | 2026-11-17 | SQX_CATALOGO | 12 | — | — | F-CONTRACCION-EMPIRICA-EMBUDO (PALANCA_DE_DISENO); F-VIDA-VENTAJA-DERIVA-LENTA (PALANCA_DE_DISENO); F-VIDA-VENTAJA-INTRADIA-FRICCION (PALANCA_DE_DISENO) | `urgencia_vs_evidencia_20261117` |

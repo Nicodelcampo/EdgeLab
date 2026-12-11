@@ -63,7 +63,37 @@ def _resumen_canastas(root: Path) -> list[str]:
     if not p.exists():
         return []
     heads = [l[3:].strip() for l in p.read_text(encoding="utf-8", errors="ignore").splitlines() if l.startswith("## ")]
-    return [h for h in heads if not h.startswith(("Cómo", "En una", "Lo que"))]
+    return [h for h in heads if not h.startswith(("Cómo", "En una", "Lo que", "Retiradas"))]
+
+
+def _edges_probables(root: Path) -> list[str]:
+    """Edges en nivel PROBABLE de `docs/cartera/EDGES_PROBABLES.md` (papel/forward; ninguno promovido)."""
+    p = root / "docs" / "cartera" / "EDGES_PROBABLES.md"
+    if not p.exists():
+        return []
+    return re.findall(r"^\| ([A-Z0-9_]+) \| \*\*PROBABLE\*\* \|", p.read_text(encoding="utf-8", errors="ignore"), re.M)
+
+
+def _enmiendas_firmadas(root: Path) -> list[str]:
+    """Enmiendas de `docs/incidents/AMENDMENT_*.md` que no dicen PROPUESTA/BORRADOR en su encabezado, por fecha."""
+    out = []
+    for f in sorted((root / "docs" / "incidents").glob("AMENDMENT_*.md")):
+        cab = f.read_text(encoding="utf-8", errors="ignore")[:1500].upper()
+        if "PROPUESTA" in cab.split("\n\n", 2)[0] or "BORRADOR" in cab[:600]:
+            continue
+        m = re.match(r"AMENDMENT_(.+?)_(\d{4}-\d{2}-\d{2})", f.stem)
+        if m:
+            out.append((m.group(2), m.group(1)))
+    return [n for _, n in sorted(out)]
+
+
+def _avisos_k(root: Path) -> list[str]:
+    """K del registro `config/errores_afectados.json` con sus carpetas afectadas."""
+    p = root / "config" / "errores_afectados.json"
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return [f"{k}: {len(v.get('afecta', []))} afectadas" for k, v in sorted(d.items(), key=lambda kv: kv[0]) if k.startswith("K")]
 
 
 def _invalidaciones_hipocampo(root: Path) -> list[str]:
@@ -126,6 +156,9 @@ def recopilar_estado(root: Path | None = None) -> dict[str, Any]:
         "palancas": palancas,
         "no_repetir": no_repetir,
         "canastas": _resumen_canastas(base),
+        "probables": _edges_probables(base),
+        "enmiendas": _enmiendas_firmadas(base),
+        "avisos_k": _avisos_k(base),
         "consumidas": sorted(consumidas.items()),
         "aperturas_activas": aperturas_activas,
         "invalidaciones_hipocampo": _invalidaciones_hipocampo(base),
@@ -149,6 +182,10 @@ def renderizar_estado_vivo(root: Path | None = None) -> str:
         f"- Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` {st['lectura_previa_ver']}",
         f"- Contador global: `{st['trials_campanias']}` campanas / `{st['trials_totales']:,}` pruebas registradas",
         f"- Edges promovidos: `{st['edges_estado']}` (`EDGES_DISCOVERED.md`)",
+        "- Enmiendas firmadas (`docs/incidents/`): " + (", ".join(st["enmiendas"][-8:]) or "ninguna")
+        + "; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)",
+        "- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): "
+        + ("; ".join(st["avisos_k"]) or "ninguno") + "; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`",
         "",
         "## 2. Guardas y Leyes Empiricas Activas",
         "- Costos canonicos unicos: `edgelab/costos.py` (`config/costos/costos_canonicos.json`); prohibido tablas ad-hoc",
@@ -164,8 +201,11 @@ def renderizar_estado_vivo(root: Path | None = None) -> str:
     ]
     for pv in st["pistas_vivas"][:6]:
         fijo_top.append(f"  - `{pv['id']}` ({pv['fecha']}): {_acortar(pv['factor'], 92)}")
+    if st["probables"]:
+        fijo_top.append("- Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): " + ", ".join(st["probables"][:10]))
     if st["canastas"]:
         fijo_top.append("- Canastas papel: " + " | ".join(_acortar(c, 55) for c in st["canastas"][:4]))
+    fijo_top.append("- Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)")
 
     fijo_bot = [
         "",
