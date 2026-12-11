@@ -143,3 +143,15 @@ def test_corrida_completa_sintetica(tmp_path, monkeypatch):
     eq = [r for r in res["TESOROS_FIN_MES_LARGO"]["por_mercado"] if r["clase"] == "Equity_US"]
     assert all(r["media"] > 0 for r in eq)
     assert res["PRE_FOMC"]["canasta_neta"]["n_fechas"] > 0
+
+
+def test_misma_clase_es_el_multiplicador_de_n():
+    from edgelab.generador_prior import transferir as T
+    tes, pre = T.POR_ID["TESOROS_FIN_MES_LARGO"], T.POR_ID["PRE_FOMC"]
+    assert T.misma_clase(tes) == ()  # ZN y ZB son toda la clase Rates del universo y ya están mirados
+    assert T.misma_clase(pre) == ()  # ES NQ YM EMD RTY: toda la renta variable ya está mirada
+    m = T.Mecanismo(id="X", regla="", justificacion_economica="", como_podria_refutarse="", origen=("GC",), mirados=("GC",),
+                    fuente="", libro="PISTA")
+    assert T.misma_clase(m) == ("SI", "HG")
+    assert T.hipotesis(mecanismos=(m,), solo_misma_clase=True) == [("X", "SI"), ("X", "HG")]
+    assert len(T.hipotesis(mecanismos=(m,))) == 13

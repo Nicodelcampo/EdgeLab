@@ -18,3 +18,9 @@ Se actualiza en el mismo commit que cada resultado de la familia (`docs/DOCUMENT
 | Lado opuesto de TESOROS en renta variable y metales | Sería elegir por el resultado de esta corrida | Sólo con un mecanismo propio pre-registrado y datos que no sean estos |
 | Mercados por separado como pruebas | La prueba es la canasta; por mercado es descriptivo | No se nomina ninguno por su máximo |
 | Costo micro y estrés 2 × | El pre-registro fijó la fricción base de `costos.py` | Con el forward |
+
+## Diagnóstico de tasa base (TASA_BASE_TRANSFERENCIA.md)
+| | Qué |
+|---|---|
+| MEDIDO | Tasa base de transferencia desde FACTORES.jsonl: 5 de 12 dentro de la clase, 0 de 6 entre clases; cola del libro cotejada contra NO_REPETIR (vacía) |
+| NO MEDIDO | Ninguna transferencia nueva: el lote CARRIL2, C2VZ_GLOBEX, FXF3 no se corrió porque choca con antecedentes NO_REPETIR |

@@ -66,8 +66,18 @@ MECANISMOS = (
 POR_ID = {m.id: m for m in MECANISMOS}
 
 
-def hipotesis(universo=UNIVERSO, mecanismos=MECANISMOS) -> list:
-    """[(mecanismo, mercado)] con mercado nunca mirado para ese mecanismo: las hipótesis que genera la transferencia."""
+def misma_clase(m: Mecanismo, universo=UNIVERSO) -> tuple:
+    """Mercados nunca mirados de la misma clase que el origen del mecanismo (`TASA_BASE_TRANSFERENCIA.md`: dentro de la clase la
+    transferencia sobrevivió en 5 de 12 casos; entre clases en 0 de 6, más PRE_FOMC no concluyente)."""
+    clases = {CLASE[s] for s in m.origen if s in CLASE}
+    return tuple(s for s in universo if CLASE.get(s) in clases and s not in m.mirados)
+
+
+def hipotesis(universo=UNIVERSO, mecanismos=MECANISMOS, solo_misma_clase: bool = False) -> list:
+    """[(mecanismo, mercado)] con mercado nunca mirado para ese mecanismo: las hipótesis que genera la transferencia.
+    Con `solo_misma_clase`, sólo los de la clase del origen: el multiplicador de N que se le adjunta a cada mecanismo nuevo."""
+    if solo_misma_clase:
+        return [(m.id, s) for m in mecanismos for s in misma_clase(m, universo)]
     return [(m.id, s) for m in mecanismos for s in universo if s not in m.mirados]
 
 
