@@ -1120,10 +1120,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (110)
+## NO_REPETIR (111)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
+  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
+  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
+  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
+  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
