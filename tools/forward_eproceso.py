@@ -269,8 +269,10 @@ def _cboe_total(F: Fuentes, hasta: int | None) -> pd.DataFrame:
     fw = irx[irx.index >= FD.ANCLA].shift(1)
     fw = fw[fw.index >= INICIO]
     fw.index = pd.to_datetime(fw.index.astype(str), format="%Y%m%d")
-    base = dev[["risk_free_dtb3_prev"]] if dev is not None and "risk_free_dtb3_prev" in dev else pd.DataFrame(columns=["risk_free_dtb3_prev"])
-    return pd.concat([base, fw.to_frame("risk_free_dtb3_prev")])
+    partes = [fw.to_frame("risk_free_dtb3_prev")] if len(fw) else []
+    if dev is not None and "risk_free_dtb3_prev" in dev:
+        partes.insert(0, dev[["risk_free_dtb3_prev"]])
+    return pd.concat(partes) if partes else pd.DataFrame(columns=["risk_free_dtb3_prev"])
 
 
 def simbolos_fabrica() -> tuple[str, ...]:

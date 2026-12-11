@@ -19,6 +19,7 @@ Notebook (privado, con internet, con `nicolasbuttaro/edgelab-nt8-m1-futuros` adj
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -175,6 +176,18 @@ def main(argv=None):
         FE.calibrar()
         shutil.copy2(FE.CALIB, out / FE.CALIB.name)
         print("salida:", out / FE.CALIB.name)
+    for nombre in ("MANIFIESTO_DESARROLLO.json", "POZO_V3C.json", "CALIBRACION.json"):
+        volcar(out / nombre)
+
+
+def volcar(p: Path) -> None:
+    """Copia textual del archivo en el log, con su sha256, para versionarlo en el repo sin bajar la salida."""
+    if not p.exists():
+        return
+    b = p.read_bytes()
+    print(f"=== {p.name} sha256={hashlib.sha256(b).hexdigest()} bytes={len(b)} ===", flush=True)
+    print(b.decode("utf-8"), flush=True)
+    print(f"=== fin {p.name} ===", flush=True)
 
 
 if __name__ == "__main__":
