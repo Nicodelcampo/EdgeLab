@@ -1125,7 +1125,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (111)
+## NO_REPETIR (112)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1134,6 +1134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
   - Siguiente: FORWARD_REGLA de V1 congelada, leyendo aparte la parte fuera de fin de mes; para potencia, canasta pre-especificada con ZT/ZF y bonos de otros países con sus propias subastas, no más ventanas sobre ZN/ZB. V2 no se sigue.
   - Evidencia: `docs/research/subastas_tesoro_20261211/RESULTADO.md`, `docs/research/subastas_tesoro_20261211/RESULTADO.json`, `docs/research/subastas_tesoro_20261211/PREREGISTRO.md`
+- **Reversión de un día después de una sesión con volumen anormal alto (Campbell, Grossman y Wang 1993; Llorente, Michaely, Saar y Wang 2002), en futuros** (`F-VOLUMEN-REVERSION-DIARIA`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 metales y energía (GC SI HG CL NG) −0,31 desvíos/mes neto, t −2,10, IC90 del Sharpe −1,16 a −0,14, NO_GANA. V2 tasas y monedas (ZN ZB 6E 6B) −0,18, t −1,28, IC90 −0,79 a 0,05, NO_GANA. MDE80 0,36 y 0,35. En V2 el bruto por evento es positivo (ZN +0,08, ZB +0,05) pero el costo base es 0,12 a 0,13.
+  - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
+  - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
+  - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
