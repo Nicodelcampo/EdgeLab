@@ -7,7 +7,7 @@
 el modelo completo debe reproducir `metamodelo_validacion.csv`. `comparar` deja afuera una familia por vez y mide, para el modelo
 completo, el modelo sin fric_r y ordenar por t: AUC fuera de familia (todas las congeladas y sólo la primera), y los falsos al congelar
 1 o 3 por mundo según cada orden. Con --neto también entrena en el mundo realista y mide en el mundo neto_cero, donde no hay artefacto de
-fricción (cada celda nula rinde 0 neto).
+fricción (cada celda nula rinde 0 neto). Con --mezcla entrena con los dos mundos de las otras familias (exploratorio, anexo 2).
 """
 from __future__ import annotations
 
@@ -36,10 +36,13 @@ def _falsos_al_congelar(te: pd.DataFrame, score: np.ndarray, k: int) -> dict:
                 frac_falsas=float(1 - con["sum"].sum() / con["size"].sum()))
 
 
-def comparar(C: pd.DataFrame, N: pd.DataFrame | None, l2: float = 1.0) -> pd.DataFrame:
+def comparar(C: pd.DataFrame, N: pd.DataFrame | None, l2: float = 1.0, mezcla: bool = False) -> pd.DataFrame:
+    """mezcla=True entrena con los dos mundos juntos (realista + neto_cero) de las otras familias."""
     filas = []
     for fam in sorted(C.familia.unique()):
         tr, te = C[C.familia != fam], C[C.familia == fam]
+        if mezcla:
+            tr = pd.concat([tr, N[N.familia != fam]], ignore_index=True)
         modelos = {"completo": MM.ajustar_logistica(tr[list(COMPLETO)].to_numpy(), tr.verdadera.to_numpy(), l2),
                    "sin_fric": MM.ajustar_logistica(tr[list(SIN_FRIC)].to_numpy(), tr.verdadera.to_numpy(), l2)}
         ras = {"completo": COMPLETO, "sin_fric": SIN_FRIC}
@@ -67,6 +70,7 @@ def main(argv=None):
     ap.add_argument("--reps", type=int, default=2000)
     ap.add_argument("--mundo", default="realista", choices=["realista", "neto_cero"])
     ap.add_argument("--neto", nargs="*", default=None)
+    ap.add_argument("--mezcla", action="store_true")
     a = ap.parse_args(argv)
     if a.modo == "candidatas":
         P = BP.panel_desde_tabla(a.entrada[0])
@@ -75,10 +79,11 @@ def main(argv=None):
     C = pd.concat([pd.read_csv(f) for f in a.entrada], ignore_index=True)
     N = pd.concat([pd.read_csv(f) for f in a.neto], ignore_index=True) if a.neto else None
     os.makedirs(a.salida, exist_ok=True)
-    R = comparar(C, N)
-    R.to_csv(os.path.join(a.salida, "metamodelo_sin_friccion_validacion.csv"), index=False)
+    R = comparar(C, N, mezcla=a.mezcla)
+    suf = "_mezcla" if a.mezcla else ""
+    R.to_csv(os.path.join(a.salida, f"metamodelo_sin_friccion_validacion{suf}.csv"), index=False)
     coef = pd.DataFrame({"completo": MM.coeficientes(C, COMPLETO), "sin_fric": MM.coeficientes(C, SIN_FRIC)})
-    coef.to_csv(os.path.join(a.salida, "metamodelo_sin_friccion_coef.csv"))
+    coef.to_csv(os.path.join(a.salida, f"metamodelo_sin_friccion_coef{suf}.csv"))
     pd.set_option("display.width", 220)
     print(R.round(3).to_string())
     print(coef.round(3).to_string())

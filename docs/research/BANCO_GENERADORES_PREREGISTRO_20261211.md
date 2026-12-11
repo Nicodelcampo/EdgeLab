@@ -65,3 +65,10 @@ Regla fijada ahora: **se adopta** el orden sin `fric_r` si la ganancia media de 
 realista **y** no es negativa en el mundo neto_cero (donde no hay artefacto de fricción). Si la ganancia queda entre 0 y 0,02, sigue t.
 Falsos: por mundo se congelan 1 y 3 candidatas según cada orden y se informa la fracción de congeladas falsas y si la plantada entra;
 es descriptivo (no decide), porque el conteo de pruebas no cambia con el orden.
+
+## Anexo 2 (antes de correr, exploratorio): metamodelo entrenado con los dos mundos
+Resultado del anexo 1: sin `fric_r` gana +0,038 en realista y pierde −0,017 en neto_cero → no se adopta. Pregunta siguiente, fijada
+antes de mirarla: ¿un metamodelo entrenado con realista + neto_cero de las otras familias gana en los dos mundos? Mismas candidatas
+(salida del notebook del anexo 1, sin regenerar), misma validación por familia. Regla: se propone para RONDA2 sólo si la ganancia media
+de AUC sobre t es ≥ 0,02 en cada mundo y no es negativa en más de 1 de 4 familias. Es exploratorio: los mundos de prueba son los mismos
+que los de entrenamiento (de otras familias), así que un resultado favorable pide confirmación con un tercer mundo antes de usarse.
