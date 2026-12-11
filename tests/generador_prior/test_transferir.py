@@ -155,3 +155,21 @@ def test_misma_clase_es_el_multiplicador_de_n():
     assert T.misma_clase(m) == ("SI", "HG")
     assert T.hipotesis(mecanismos=(m,), solo_misma_clase=True) == [("X", "SI"), ("X", "HG")]
     assert len(T.hipotesis(mecanismos=(m,))) == 13
+
+
+def test_canasta_que_suma_solo_agrega_lo_que_sube_n_efectivo():
+    from edgelab.generador_prior import transferir as T
+    corr = {"ZN": {"ZB": 0.93, "GC": 0.33}, "ZB": {"ZN": 0.93, "GC": 0.30}, "GC": {"ZN": 0.33, "ZB": 0.30}}
+    r = T.canasta_que_suma(["ZN"], ["ZB", "GC", "XX"], corr, minimo=0.2)
+    assert r["canasta"] == ["ZN", "GC"] and r["sin_dato"] == ["XX"]
+    assert "ZB" in r["descartados"] and r["descartados"]["ZB"] < 0.2
+    assert 1.6 < r["n_efectivo"] < 2.0
+    # dos mercados independientes suman 1 entero
+    assert abs(T.n_efectivo_corr([[1, 0], [0, 1]]) - 2.0) < 1e-9
+
+
+def test_canasta_que_suma_exige_origen_medido():
+    import pytest
+    from edgelab.generador_prior import transferir as T
+    with pytest.raises(ValueError):
+        T.canasta_que_suma(["ZZ"], ["ZN"], {"ZN": {}})

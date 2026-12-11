@@ -53,6 +53,13 @@ el fin de mes, donde los Tesoros suben por la extensión de los índices (F-TESO
 - **Lo que suma al libro:** evidencia descriptiva, solapada y no independiente, a favor de TESOROS_FIN_DE_MES, que ya está en forward con
   su regla congelada. No cambia su nivel: estos eventos comparten días con su forward.
 
+## 4. Coincidencia con la ronda 2 (PR 211)
+La ronda 2 del generador midió el mismo mecanismo el mismo día, en otra familia (`subastas_tesoro_20261211`, SUBASTAS_TESORO, 2 pruebas,
+2011–2026, costos propios más livianos que `costos.py`): V1 corto antes + largo después NO_CONCLUYENTE con ACIERTO débil, dos tercios del
+efecto en el fin de mes; V2 sólo corto NO_CONCLUYENTE cerca de cero. Las dos lecturas coinciden. Son **4 pruebas sobre una idea** y se
+cuentan juntas. Esta corrida, con costo canónico, contesta la duda que quedó abierta allá: la parte fuera de fin de mes no paga
+(ZN −2,6 pb, ZB −0,7 pb neto por evento), así que el forward de V1 no aporta nada propio fuera del forward de TESOROS_FIN_DE_MES.
+
 Frecuencia: PRE 4,21 ops/mes, −0,003 R/mes (t mensual −2,47, 44 % de meses positivos); POST 3,91 ops/mes, +0,000 R/mes (t mensual 0,21,
 50 % de meses positivos); 144 meses DESC. La exposición equivalente (el mismo lado todos los días DESC) rinde Sharpe 0,245 en la pierna
 larga, más que la regla.

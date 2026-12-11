@@ -84,6 +84,41 @@ def hipotesis(universo=None, mecanismos=None, solo_misma_clase: bool = False) ->
     return [(m.id, s) for m in mecanismos for s in universo if s not in m.mirados]
 
 
+def n_efectivo_corr(C) -> float:
+    """N efectivo (participación de autovalores) de una matriz de correlación ya calculada."""
+    C = np.asarray(C, float)
+    if C.ndim != 2 or C.shape[0] < 2:
+        return float(C.shape[0]) if C.ndim == 2 else 1.0
+    lam = np.clip(np.linalg.eigvalsh((C + C.T) / 2), 0, None)
+    return float(lam.sum() ** 2 / (lam ** 2).sum())
+
+
+def canasta_que_suma(origen, candidatos, corr, minimo: float = 0.2) -> dict:
+    """Arma la canasta de una hipótesis sumando un mercado sólo si agrega N efectivo (decisión de la ronda 2 del generador,
+    `generador_ronda2_20261211/RONDA2.md`: «se suma un mercado sólo si agrega N efectivo»). `corr` es la correlación de los
+    rendimientos diarios escalados medida ANTES y sólo en DESC (el mapa de potencia), nunca la de los eventos de la prueba: así la
+    canasta se fija sin mirar el resultado. Agrega en orden voraz el candidato que más sube el N efectivo, mientras suba al menos
+    `minimo`. Devuelve la canasta, su N efectivo y los descartados con lo que habrían sumado."""
+    corr = {a: dict(b) for a, b in dict(corr).items()}
+    dentro = [s for s in dict.fromkeys(origen) if s in corr]
+    if not dentro:
+        raise ValueError("ningún mercado de origen tiene correlación medida")
+    resto = [s for s in dict.fromkeys(candidatos) if s in corr and s not in dentro]
+    sin_dato = [s for s in candidatos if s not in corr]
+
+    def neff(ms):
+        return n_efectivo_corr([[corr[a].get(b, 0.0) if a != b else 1.0 for b in ms] for a in ms])
+    actual, descartados = neff(dentro), {}
+    while resto:
+        suma = {s: neff(dentro + [s]) - actual for s in resto}
+        mejor = max(suma, key=suma.get)
+        if suma[mejor] < minimo:
+            descartados.update({s: round(v, 3) for s, v in suma.items()})
+            break
+        dentro.append(mejor); resto.remove(mejor); actual += suma[mejor]
+    return dict(canasta=dentro, n_efectivo=round(actual, 3), descartados=descartados, sin_dato=sin_dato)
+
+
 # ------------------------------------------------------------------------------------------------------------ eventos (reglas congeladas)
 def peso_vol(vol_anual):
     v = np.asarray(vol_anual, float)
