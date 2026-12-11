@@ -24,8 +24,8 @@ Lo primero a resolver es mergear el #209: trae `.gitattributes` con las reglas d
 | 2 | #206 | ninguno | — |
 | 3 | #210 | ninguno | — |
 | 4 | #212 | ninguno (comparte archivos del banco con el #210, pero sobre el mismo primer commit) | — |
-| 5 | #207 | `TRIAL_REGISTRY_GLOBAL.jsonl` | `python tools/unir_registros.py resolver` (re-encadena sus 2 filas) |
-| 6 | #211 | `TRIAL_REGISTRY_GLOBAL.jsonl` (FACTORES.jsonl y `tools/familias.py` se unen solos) | `python tools/unir_registros.py resolver` |
+| 5 | #207 | ninguno (es el primero que agrega filas al registro global) | — |
+| 6 | #211 | `TRIAL_REGISTRY_GLOBAL.jsonl` (FACTORES.jsonl y `tools/familias.py` se unen solos) | `python tools/unir_registros.py resolver` (re-encadena sus 3 filas detrás de las del #207) |
 | 7 | #205 | `TRIAL_REGISTRY_GLOBAL.jsonl`, `FACTORES_CON_VENTAJA.md`, `tools/familias.py` | en `tools/familias.py` quedarse con la línea ya mergeada (`git checkout --ours -- tools/familias.py`: hace lo mismo que la del #205); después `python tools/unir_registros.py resolver`, que re-encadena el registro y regenera los índices |
 
 El #205 va último porque es el único con una línea de código en conflicto: tres hilos arreglaron por separado la misma línea de `tools/familias.py` (la que se caía con las 4 entradas mal formadas de FACTORES). El #209 usa exactamente la misma línea que el #211, así que entre ellos no hay conflicto; la del #205 dice lo mismo con otra sintaxis.
@@ -48,7 +48,7 @@ Guardas nuevas para lo que la unión por líneas no ve: `test_factores` nombra l
 Con los siete unidos en el orden de §1, estos tests fallan por contenido de una rama (no por el merge):
 
 - **#211:** `docs/research/generador_ronda2_20261211/` tiene RESULTADO y no está en FACTORES.jsonl (test de cierre de ciclo; hoy no se ve porque el test se cae antes por las 4 entradas viejas). Además `edgelab/generador_prior/concentracion.py` (`Q_RECORTE`) y `presupuesto.py` (`DEFLACTOR`, 3 funciones) usan constantes como valor por defecto de un parámetro (`test_parametros_por_defecto`); falla también con la rama sola.
-- **#205:** sus carpetas `transferencia_generador_20261211` y `literatura_subasta_tesoro_20261211` alcanzan el código corregido por K69. El #209 ya las deja decididas en `revisado_no_afecta` (corrieron el 11, después del arreglo `ea6de4ae6` del 1 de diciembre), así que el test del grafo no depende del orden.
+- **#205:** sus carpetas `transferencia_generador_20261211` y `literatura_subasta_tesoro_20261211` alcanzan el código corregido por K69 y por K71. El #209 ya las deja decididas en `revisado_no_afecta` de los dos (corrieron el 11, después de los arreglos `ea6de4ae6` del 1 de diciembre y `befb8d617` del 9), así que el test del grafo no depende del orden.
 - **#205 y #211 midieron el mismo mecanismo** (el ciclo de subastas del Tesoro) por separado: familias `SUBASTA_TESORO` y `SUBASTAS_TESORO`, 2 pruebas cada una, y dos entradas NO_REPETIR (`F-SUBASTA-TESORO-24H`, `F-SUBASTAS-TESORO-CICLO`). No chocan y los dos desenlaces coinciden. Contar las pruebas dos veces es conservador para la multiplicidad, y el registro sólo se agrega, así que no se borra ninguna; conviene que la próxima indagación de esa familia cite las dos carpetas.
 - **#207:** `subir_desarrollo_kaggle.py` y `motor_v3c_regenerar_20270101.py` usan el `universo_v2.npz` local sin comprobar que sea posterior a `ea6de4ae6` (K69). Verificar la fecha del caché antes de correrlos.
 - **#206:** mergearlo sólo agrega el registro. Correr `borrar.sh` borra ramas del remoto: es decisión de Nico, y 38 de esas ramas cerrarían PR abiertos.
@@ -60,7 +60,7 @@ No las causa ningún PR de hoy y siguen después de unir los siete: `test_lectur
 
 ## 5. Resultado de la simulación completa (orden de §1)
 
-Los siete unidos: `python tools/indices.py --check` sin desactualizados; `test_factores`, `test_unir_registros`, `test_indices`, `test_grafo_integridad`, `test_errores_afectados`, `test_north_star_hash` en verde salvo lo listado en §3; la cadena de `TRIAL_REGISTRY_GLOBAL.jsonl` válida con 915 filas.
+Los siete unidos: `python tools/indices.py --check` sin desactualizados; `test_factores`, `test_unir_registros`, `test_indices`, `test_grafo_integridad`, `test_errores_afectados`, `test_north_star_hash` en verde salvo los dos tests del #211 de §3 (cierre de ciclo y parámetros por defecto); la cadena de `TRIAL_REGISTRY_GLOBAL.jsonl` válida con 915 filas. Los tests que necesitan numba no se corrieron en la copia local; los corre el CI de cada PR.
 
 ## 6. Cómo repetir la simulación
 

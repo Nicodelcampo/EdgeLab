@@ -91,7 +91,9 @@
   "corregido_en": "befb8d617",
   "revisado_no_afecta": {
    "fabrica_frecuente_prop_v4_20261206": "intradía sin overnight; de fabrica_primas_prop sólo importa constantes de fricción, _sellar_a5 y aplicar_posiciones_y_costos_d1, no cargar_cme_d1_limpio",
-   "primas_holdout_a6_20261209": "corrió después de befb8d617 con el roll ajustado (lo declara su pre-registro); cita fabrica_primas_prop como antecedente"
+   "primas_holdout_a6_20261209": "corrió después de befb8d617 con el roll ajustado (lo declara su pre-registro); cita fabrica_primas_prop como antecedente",
+   "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con fabrica_primas_prop.py posterior al arreglo befb8d617 (2026-12-09)",
+   "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada"
   },
   "notas": [
    "2026-12-11: grafo de integridad: fabrica_primas_prop_v3 y motor_timing_desmediado_v5 llaman a cargar_cme_d1_limpio sin ajuste de roll; simulador_unificado_prop vuelve a generar las familias v2 y v3 con ese cargador"
