@@ -47,9 +47,17 @@ def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
     return out
 
 
-def fuente(mod, quitar_lineas=()) -> str:
-    src = inspect.getsource(mod)
-    return "\n".join(l for i, l in enumerate(src.splitlines(), 1) if i not in quitar_lineas)
+def fuente(mod_o_src, quitar=()) -> str:
+    """Fuente sin docstrings ni comentarios (`ast.unparse`): mismo código, texto más corto para el notebook."""
+    import ast
+    src = mod_o_src if isinstance(mod_o_src, str) else inspect.getsource(mod_o_src)
+    arbol = ast.parse(src)
+    for n in ast.walk(arbol):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and n.body and isinstance(n.body[0], ast.Expr) \
+                and isinstance(getattr(n.body[0], "value", None), ast.Constant) and isinstance(n.body[0].value.value, str):
+            n.body = n.body[1:] or [ast.Pass()]
+    arbol.body = [n for n in arbol.body if not (isinstance(n, ast.FunctionDef) and n.name in quitar)]   # funciones que la medición no usa
+    return ast.unparse(arbol)
 
 
 CUERPO = r'''
@@ -204,20 +212,25 @@ if __name__ == "__main__":
 '''
 
 
+def _cadena(nombre: str, src: str) -> str:
+    assert "\'\'\'" not in src and not src.endswith("\\"), nombre
+    return f"{nombre} = r\'\'\'\n{src}\n\'\'\'"
+
+
 def armar() -> str:
     with costos.estimados_permitidos(PRE):
         fric = {s: costos.friccion_rt_puntos(s) for s in T.UNIVERSO}
     from edgelab.metasimu import roll_nt8
     from edgelab.research import diagnostico_grilla, lectura_dos_preguntas
     src_t = fuente(T)
-    bh = inspect.getsource(audit.benjamini_hochberg)
+    bh = fuente(inspect.getsource(audit.benjamini_hochberg))
     cab = ["# EdgeLab: generador por transferencia, medicion pre-registrada (" + PRE + ").",
            "# Generado por tools/kaggle_transferencia_20261211.py; no editar a mano.",
            f"PRE = {PRE!r}", f"TRAMOS = {json.dumps(tramos_desc())}", f"FRIC = {json.dumps(fric)}",
-           f"SRC_AUDIT = {('import numpy as np' + chr(10) + chr(10) + bh)!r}",
-           f"SRC_ROLL = {fuente(roll_nt8)!r}", f"SRC_GRILLA = {fuente(diagnostico_grilla)!r}",
-           f"SRC_LECTURA = {fuente(lectura_dos_preguntas)!r}", f"SRC_TRANSFERIR = {src_t!r}"]
-    txt = "\n".join(cab) + "\n" + CUERPO
+           _cadena("SRC_AUDIT", "import numpy as np" + chr(10) + bh),
+           _cadena("SRC_ROLL", fuente(roll_nt8, ("detectar_rolls", "ajustar"))), _cadena("SRC_GRILLA", fuente(diagnostico_grilla, ("numero_efectivo", "diagnostico"))),
+           _cadena("SRC_LECTURA", fuente(lectura_dos_preguntas)), _cadena("SRC_TRANSFERIR", src_t)]
+    txt = "\n".join(cab) + "\n" + fuente(CUERPO)
     malas = PALABRAS_VEDADAS.findall(txt)
     if malas: raise SystemExit(f"el script menciona palabras que el puente rechaza: {sorted(set(malas))}")
     return txt
