@@ -10,7 +10,7 @@ eligió en esos datos, así que su lectura es muestra limpia. El N efectivo se g
    prestada evidencia de su clase y del mecanismo; sirve para ordenar qué mercado mandar a forward, no para nominar por su máximo.
 
 Todo es puro (numpy/pandas) para que el mismo código corra en el notebook de Kaggle (que embebe este archivo) y en los tests. Los datos que
-recibe son paneles de sesiones de meses DESC de A5 (`edgelab.holdout.a5_bloque`): el filtro se aplica ANTES de leer precios.
+recibe son paneles de sesiones de meses DESC de A5 (`a5_bloque` de A5): el filtro se aplica ANTES de leer precios.
 """
 from __future__ import annotations
 
