@@ -1,10 +1,10 @@
 # FORWARD-EPROCESO: vigilancia semanal con e-proceso del motor V3-C, Tesoros fin de mes y la fábrica de primas sobre el diario sellado (pre-registro, 2026-12-11)
 
-Estado: PROPUESTA — pendiente de la firma de Nico. Fija parámetros de validación (cotas, umbrales, drawdown de corte), así que por AGENTS.md
-(«todo cambio de semántica de validación requiere decisión explícita de Nico») no se registra ni se corre hasta que él lo apruebe. Al
-aprobarlo: (1) `python tools/forward_eproceso.py calibrar` (sólo datos de desarrollo DESC+REP) y commit de `CALIBRACION.json`; (2) cambiar
-esta línea a PRE-REGISTRO con el sha256 de `CALIBRACION.json`; (3) `python tools/registro_global.py preregistrado forward_eproceso_20261211
-FORWARD_EPROCESO 7 docs/research/forward_eproceso_20261211/PREREGISTRO.md`; (4) recién ahí el primer `correr`.
+Estado: PRE-REGISTRO — firmado por Nico el 2026-12-11 («si firmá»): aprobó las cotas, los umbrales y el drawdown de corte tal como
+están abajo. Falta, en su PC y en este orden: (1) `python tools/forward_eproceso.py calibrar` (sólo datos de desarrollo DESC+REP) y commit
+de `CALIBRACION.json`, que queda congelado (la herramienta no lo reescribe); (2) `python tools/registro_global.py preregistrado
+forward_eproceso_20261211 FORWARD_EPROCESO 7 docs/research/forward_eproceso_20261211/PREREGISTRO.md` y commit; (3) recién ahí el primer
+`correr`, que se niega sin el paso 2 (K51).
 - North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 - Etapa EF5 (forward). Familia nueva `FORWARD_EPROCESO`. Pruebas: 7 (una por pata; edge y futilidad de cada pata son un solo
   procedimiento secuencial con dos hipótesis). Runner pre-registrado de HOLDOUT-A4: es el único que lee los diarios ≥ 2026-10-01.

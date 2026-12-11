@@ -2,8 +2,8 @@
 """FORWARD-EPROCESO: vigilancia con e-proceso (edge y futilidad, válida en todo momento) de las piezas diarias de ETF en el forward.
 
 Item 4 del handoff (docs/research/HANDOFF_PLAN_NICO_20261211.md) y acción 4 del plan de generadores: el forward se mide solo, cada semana,
-después del ritual, sobre la fuente diaria sellada (`tools/forward_diario_sellado.py`). Pre-registro (PROPUESTA hasta que Nico la firme y
-la registre): docs/research/forward_eproceso_20261211/PREREGISTRO.md. Es un runner pre-registrado de HOLDOUT-A4: el único que lee los
+después del ritual, sobre la fuente diaria sellada (`tools/forward_diario_sellado.py`). Pre-registro (firmado por Nico el 2026-12-11; cuenta cuando se
+registra después de calibrar): docs/research/forward_eproceso_20261211/PREREGISTRO.md. Es un runner pre-registrado de HOLDOUT-A4: el único que lee los
 diarios ≥ 2026-10-01; no imprime precios ni retornos diarios, sólo estados, e-valores y resúmenes.
 
 Patas (cada una, una serie diaria en exceso de caja):
