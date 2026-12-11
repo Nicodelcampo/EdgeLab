@@ -5,6 +5,9 @@ registro global. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1
 Corrida: Kaggle, notebook privado `nicolasbuttaro/edgelab-mapa-potencia-20261211` (versión 1, 816 s), dataset
 `nicolasbuttaro/edgelab-nt8-m1-futuros`, sin internet. Script enviado tal cual: `script_kaggle_enviado.py` (md5
 `87de1edd60cb41e2fd1cdf4f936f1e56`; es la versión compactada de `tools/kaggle_mapa_potencia_20261211.py`). Salida: `MAPA_POTENCIA.json`.
+Lectura en dos preguntas: no aplica. Es una calibración del proceso, no evalúa ninguna estrategia ni gasta una prueba, así que no hay
+salida de `decidir`.
+
 Datos: 14 futuros CME (M1 sin ajustar, roll K68), sólo sesiones DESC de A5 entre 2008-02 y 2026-07 (3.060 sesiones, 130 meses DESC);
 el script verifica que cada sesión leída sea DESC. Rendimiento diario cierre a cierre escalado por su volatilidad de 20 días.
 
