@@ -3,7 +3,7 @@
 > **Estado de hoy (generado):** `docs/ESTADO_VIVO.md` · **estado narrativo:** `docs/CURRENT.md` · **qué está en papel:** `docs/cartera/EDGES_PROBABLES.md`.  
 > **Antes de cada corrida:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` (versión vigente en su título) y la guía de errores `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.  
 > **Reglas completas:** `CLAUDE.md` (una sola vigente, la de `foundation`). **Rama viva:** `foundation/f0b-compatibility-probe`.  
-> **Índices:** `docs/INDEX.md` · herramientas `docs/HERRAMIENTAS.md` · módulos `docs/MODULES.md` · protocolo `docs/DOCUMENTATION_PROTOCOL.md`. `PROJECT_INDEX.md` y `docs/BRANCH_REGISTRY_2026-09-02.md` son del 2-sep (históricos).
+> **Índices:** `docs/INDEX.md` · herramientas `docs/HERRAMIENTAS.md` · módulos `docs/MODULES.md` · protocolo `docs/DOCUMENTATION_PROTOCOL.md`. `PROJECT_INDEX.md` y `docs/BRANCH_REGISTRY_2026-09-02.md` son del 2-sep (históricos). Estado de Kaggle y del repo: `docs/ESTADO_Y_PENDIENTES.md`.
 
 El referente canónico es `docs/NORTH_STAR.md`; sha256 del cuerpo anterior al marcador: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345` (`edgelab.research.preflight.north_star_sha256`; `tests/test_north_star_hash.py` exige que este archivo lo cite). Las enmiendas firmadas por Nico están en `docs/incidents/AMENDMENT_*.md` y mandan sobre el texto del North Star en lo que cambian. Si Notion, memoria del chat y repo divergen, manda el repo. Un spec o manifest congelado manda sobre un resumen general para el objeto que gobierna.
 
