@@ -92,3 +92,28 @@ def test_semanal_detecta_una_fila_reescrita():
         KS.verificar_append_only({"SPY": viejo}, {"SPY": mal})
     with pytest.raises(SystemExit):
         KS.verificar_append_only({"SPY": viejo}, {})
+
+
+def test_armado_en_kaggle_recorta_cboe_y_no_pide_cache(tmp_path, monkeypatch):
+    import kaggle_armar_desarrollo as KA
+    ent, root = tmp_path / "input", tmp_path / "repo"
+    (ent / "edgelab-nt8-m1-futuros").mkdir(parents=True)
+    idx = pd.date_range("2026-09-28", "2026-10-03", tz="America/New_York")
+    pd.DataFrame({"risk_free_dtb3_prev": np.arange(len(idx), dtype=float)}, index=idx).to_parquet(
+        ent / "edgelab-nt8-m1-futuros/cboe_volatility_daily.parquet")
+    dst = KA.cboe(ent, root)
+    d = pd.read_parquet(dst)
+    assert d.index.max() < pd.Timestamp("2026-10-01", tz="America/New_York") and len(d) == 3
+    f = pd.DataFrame({"fecha": [20260929, 20260930, 20261001], "c": [1.0, 2, 3]})
+    f.to_parquet(tmp_path / "f.parquet", index=False)
+    assert KA.leer_antes_del_corte(tmp_path / "f.parquet")["fecha"].max() == 20260930
+    for sub, nombre in (("macro_risk_premia", "SPY"), ("fabrica_primas_prop", "EURUSD")):
+        (root / "data" / sub).mkdir(parents=True)
+        pd.DataFrame({"val": [1.0, 2.0]}, index=pd.to_datetime(["2026-09-29", "2026-09-30"])).to_parquet(root / f"data/{sub}/{nombre}.parquet")
+    man = KA.armar(tmp_path / "out", root)
+    assert "data/m1nt8/cboe_volatility_daily.parquet" in man["archivos"] and man["origen"].startswith("reconstruido")
+    assert not any("metasimu_cache" in k for k in man["archivos"])
+    sellado = ent / "x-sellado"
+    sellado.mkdir()
+    (ent / "edgelab-nt8-m1-futuros/cboe_volatility_daily.parquet").rename(sellado / "cboe_volatility_daily.parquet")
+    assert KA.cboe(ent, tmp_path / "repo2") is None

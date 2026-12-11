@@ -5,11 +5,12 @@ e-proceso y el motor V3-C, los pasos en la PC de `FLUJO_SEMANAL.md` y `REGENERAC
 siguen saliendo de la PC (NinjaTrader y JForex corren ahí).
 
 ## Una sola vez (Nico)
-1. **Subir el caché de desarrollo:** `python tools/subir_desarrollo_kaggle.py` en la PC (o `--solo-armar` y arrastrar la carpeta
-   `C:\EdgeLab\desarrollo_forward` en la web de Kaggle como dataset privado `edgelab-desarrollo-forward`). Sólo datos < 2026-10-01: el
-   script recorta lo posterior y escribe `MANIFIESTO.json` con filas, fechas y sha256.
+1. **Datos de desarrollo:** ya no hace falta subirlos desde la PC. Claude los arma en Kaggle con `tools/kaggle_armar_desarrollo.py`
+   (notebook privado `edgelab-forward-desarrollo`, con internet y con `edgelab-nt8-m1-futuros` adjunto) y quedan como salida
+   versionada de ese notebook, con `MANIFIESTO.json`. `tools/subir_desarrollo_kaggle.py` sigue sirviendo para subir el caché del
+   metasimulador (catálogo y universo V2), que sólo está en la PC y hace falta para la paridad del motor y para el 1 de enero.
 2. **Notebook semanal propio** (privado, Python, tipo script, con internet), por ejemplo `edgelab forward semanal`:
-   - adjuntar sólo el dataset `edgelab-desarrollo-forward`;
+   - adjuntar sólo la salida del notebook `edgelab-forward-desarrollo` (Add data → Notebook output);
    - Add-ons → Secrets: `KAGGLE_USERNAME` y `KAGGLE_KEY` (una credencial de API de Kaggle nueva, sólo para este notebook);
    - código:
      ```
@@ -19,7 +20,7 @@ siguen saliendo de la PC (NinjaTrader y JForex corren ahí).
    Si el repo pasa a privado, el clon necesita un token de GitHub de sólo lectura como secreto (`GITHUB_TOKEN`) en la URL del clon.
 
 ## Lo hace Claude (sólo datos de desarrollo, por los puentes de Kaggle)
-- **Calibración:** notebook con el dataset de desarrollo y `python tools/kaggle_forward_desarrollo.py calibrar`. Claude commitea
+- **Calibración:** notebook `edgelab-forward-desarrollo` con `python tools/kaggle_armar_desarrollo.py calibrar`. Claude commitea
   `CALIBRACION.json`, anota su sha256 en el pre-registro y lo registra (`tools/registro_global.py preregistrado …`).
 - **1 de enero de 2027:** el mismo notebook con `motor2027` (se niega antes de esa fecha); Claude commitea `CARTERA_2027.json` y corre
   `python tools/forward_mensual.py foto --mes 202701`.

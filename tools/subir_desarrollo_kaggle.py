@@ -73,13 +73,13 @@ def recortar(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     return df.loc[ok], int((~ok).sum())
 
 
-def armar(destino: Path, root: Path = ROOT) -> dict:
+def armar(destino: Path, root: Path = ROOT, fuentes=FUENTES, origen: str | None = None) -> dict:
     destino = Path(destino)
     if destino.exists():
         shutil.rmtree(destino)
     (destino / "data").mkdir(parents=True)
-    man = dict(corte=CORTE, origen=str(root), archivos={})
-    for patron, obligatorio in FUENTES:
+    man = dict(corte=CORTE, origen=origen or str(root), archivos={})
+    for patron, obligatorio in fuentes:
         hallados = sorted(root.glob(patron))
         if not hallados:
             if obligatorio:

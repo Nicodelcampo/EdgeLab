@@ -11,7 +11,11 @@ forward_eproceso_20261211 FORWARD_EPROCESO 7 docs/research/forward_eproceso_2026
 - Herramientas: `tools/forward_diario_sellado.py` (fuente diaria sellada y versionada en Kaggle) y `tools/forward_eproceso.py`
   (e-procesos de `edgelab/funnel/secuencial.py` vía `regimen_forward.vigilar`). Dónde corren (cambio operativo del 2026-12-11, a pedido
   de Nico de no usar su PC; no cambia ningún parámetro): el diario vive en su propio dataset privado sellado `edgelab-diario-sellado` y
-  ambas corren en un notebook de Nico (`tools/kaggle_forward_semanal.py`); la calibración, en Kaggle sobre `edgelab-desarrollo-forward`.
+  ambas corren en un notebook de Nico (`tools/kaggle_forward_semanal.py`); la calibración, en Kaggle sobre los datos de desarrollo
+  (< 2026-10-01) reconstruidos con los mismos descargadores del repo (`tools/kaggle_armar_desarrollo.py`: Yahoo v8 con corte en la
+  fuente, y la tasa de `cboe_volatility_daily` del dataset privado de M1), congelados como salida versionada de ese notebook; el
+  notebook semanal adjunta esa misma salida. Desviación declarada: sin el caché del metasimulador en Kaggle, la paridad del motor
+  contra el caché queda SIN_CACHE hasta que el caché esté ahí.
 - Pedido de Nico: item 4 del handoff (`docs/research/HANDOFF_PLAN_NICO_20261211.md`) y acción 4 del plan de generadores («forward automático
   con e-proceso para toda la cola»); aprobó el handoff completo el 2026-12-11 («Si con todas y con lo que requiera kaggle»).
 Cambio respecto a falla previa: el forward de las piezas de ETF dependía de que alguien bajara Yahoo a mano y no tenía fuente versionada
