@@ -83,11 +83,12 @@ def main() -> int:
         d = cargar(fu, zona, desp)
         ops = pd.concat([correr(d, a.bloque, m0, None, L, m0 + 720).assign(m0=m0) for m0 in range(180, 721, 60)], ignore_index=True)
         ops["codigo"] = 0; res = AP.resumen(ops, np.array([0.0])); res["costo_base_adverso"] = [cb, ca]; res["regla"] = a.regla
+        res["por_lado"] = ops.groupby("lado").R.agg(["count", "mean"]).round(4).reset_index().to_dict("records")
         res["por_hora"] = ops.groupby("m0").R.agg(["count", "mean"]).round(4).reset_index().to_dict("records")
         out = ROOT / "docs/research/usdjpy_ruptura3h_20261211"; ops.to_csv(out / f"OPS_{a.bloque}.csv.gz", index=False)
         (out / f"RESULTADO_{a.bloque}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
         print(json.dumps({k: res[k] for k in ("n", "ops_por_mes", "R_neto", "R_bruto", "R_adverso", "IC90", "p_unilateral", "MDE", "por_periodo",
-                                              "meses_positivos", "por_hora")}, indent=1, default=str)); return 0
+                                              "meses_positivos", "por_hora", "por_lado")}, indent=1, default=str)); return 0
     d = cargar(fu, zona, desp); ops = correr(d, a.bloque, ini + L, None, L, mfin)
     ops["codigo"] = 0
     dias = set(ops.entrada); plac = []

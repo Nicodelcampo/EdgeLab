@@ -15,6 +15,7 @@ Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v6 — §0–§9:
 - DESC ya está mirado (es de donde salió la idea): no cuenta como evidencia. Decide sólo REP.
 K68: excluye — no se usa código de Carril 2.
 Pregunta 1: ¿gana en REP con LECTURA-A1 (R neto medio > 0, p unilateral < 0,05, bootstrap por mes)?
+Pregunta 2: ¿de dónde? (no mata) placebo de momento = ya es la canasta de horas; placebo de dirección = lado al azar con el mismo rango y momento (equivale a promediar ruptura y desvanecimiento: ≈ −costo); exposición equivalente = R por lado (largos vs cortos: ¿es sólo la deriva alcista del USDJPY 2021–2024?).
 
 ## Regla (congelada)
 Hora servidor = NY + 7 h. Para cada hora de cierre del rango m0 ∈ {03:00, 04:00, …, 12:00} servidor (10 horas) y cada día: rango =
