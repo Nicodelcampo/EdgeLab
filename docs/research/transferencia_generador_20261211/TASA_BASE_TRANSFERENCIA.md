@@ -95,4 +95,6 @@ de V1 que recomendó la ronda 2 no suma nada propio**; lo que paga ya está en e
   pre-registros y los factores nuevos de los PR abiertos hacia foundation de los últimos dos días (sección «Ramas abiertas» y cola
   «ramas abiertas: …» en la línea final). Con la idea de las subastas devuelve `subastas_tesoro_20261211 (PR 211)` y
   `F-SUBASTAS-TESORO-CICLO`: habría frenado el duplicado. Sin red lo dice («sin consultar») y sigue; `--sin-ramas` lo apaga. El
-  registro global todavía sólo ve la rama propia.
+  registro global también mira las otras ramas: `python tools/registro_global.py --total --proyecto` suma, sin escribir, las campañas
+  que sólo existen en PR abiertos (una vez cada una), y `preregistrado` imprime esa cuenta al contar. El 2026-12-11 dio PR 211 +4
+  pruebas (COT_LIQUIDEZ, SUBASTAS_TESORO) y PR 207 +8 (FORWARD_EPROCESO, FORWARD_REVERSION_INDICES).
