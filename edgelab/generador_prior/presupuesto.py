@@ -10,9 +10,15 @@ Antes de gastar una prueba (y la REP de A5) pregunta tres cosas por candidata y 
      trabajo (`MAPA_POTENCIA.json`), nunca con los datos de la propia candidata.
   α  falso por familia del protocolo (banco: 0,01 cadena estándar; 0,05 t unilateral).
 
+  κ  costo por evento contra bruto esperado por evento, los dos en desvíos del retorno del horizonte de tenencia:
+     el bruto sale del paper o de una medición previa declarada, el costo de `edgelab/costos.py`.
+
 Con eso calcula el FDR de una confirmación, α(1−π) / (α(1−π) + βπ), y el valor por unidad de costo,
 π·β·pago / costo. Decide, ANTES de mirar resultados:
 
+  COSTO_ALTO   el bruto esperado por evento no llega a MULT_COSTO veces el costo ida y vuelta: no se gasta la prueba;
+               alargar la tenencia o buscar ejecución más barata antes (VOLUMEN_REVERSION 2026-12-11: en ZN y ZB el bruto
+               fue 0,05 a 0,08 desvíos contra 0,12 a 0,13 de costo, y la prueba se gastó para aprender eso).
   SUBIR_N      β < 0,5: no se gasta la prueba. Primero más muestra (canasta de la misma clase,
                más historia DESC, más frecuencia). Es la puerta de potencia puesta antes de la REP y
                no después de un resultado (LECTURA-A1: GANA = pasa BH; el MDE se publica).
@@ -40,6 +46,7 @@ TASA_ORIGEN = {
 DEFLACTOR = 0.25          # P(real | sigue en seguimiento): declarado, sin evidencia directa (0 promovidos)
 BETA_MIN = 0.5
 FDR_MAX = 0.5
+MULT_COSTO = 2.0          # bruto esperado por evento ≥ 2 × costo ida y vuelta (declarado; los efectos se achican fuera de la muestra)
 
 
 def potencia_a_alfa(beta: float, alfa: float, alfa_medida: float = 0.05) -> float:
@@ -50,6 +57,12 @@ def potencia_a_alfa(beta: float, alfa: float, alfa_medida: float = 0.05) -> floa
     b = min(max(beta, 1e-6), 1 - 1e-6)
     d = norm.ppf(1 - alfa_medida) + norm.ppf(b)
     return float(norm.cdf(d - norm.ppf(1 - alfa)))
+
+
+def costo_evento_desvios(instrumento: str, precio: float, vol_retorno: float, escenario: str = "base") -> float:
+    """Costo ida y vuelta de `edgelab/costos.py` expresado en desvíos del retorno del horizonte (vol_retorno, fracción del precio)."""
+    from edgelab import costos
+    return float(costos.friccion_rt_puntos(instrumento, escenario) / precio / vol_retorno)
 
 
 def tasa_suavizada(exitos: int, n: int) -> float:
@@ -66,6 +79,8 @@ class Candidata:
     costo: float = 1.0              # unidades de cómputo y trabajo
     pago: float = 1.0               # valor relativo si es real (capacidad, frecuencia)
     k_pruebas: int = 1
+    bruto_evento: float | None = None   # bruto esperado por evento, en desvíos del horizonte (fuente declarada en `nota`)
+    costo_evento: float | None = None   # costo ida y vuelta por evento, en las mismas unidades (costo_evento_desvios)
     nota: str = ""
     calc: dict = field(default_factory=dict)
 
@@ -84,7 +99,9 @@ def fdr_confirmacion(alfa: float, beta: float, pi: float) -> float:
 def evaluar(c: Candidata, deflactor: float = DEFLACTOR) -> Candidata:
     pi = prior(c, deflactor)
     fdr = fdr_confirmacion(c.alfa, c.potencia, pi)
-    if c.potencia < BETA_MIN:
+    if c.bruto_evento is not None and c.costo_evento is not None and c.bruto_evento < MULT_COSTO * c.costo_evento:
+        dec = "COSTO_ALTO"
+    elif c.potencia < BETA_MIN:
         dec = "SUBIR_N"
     elif fdr > FDR_MAX:
         dec = "BAJA_PRIOR"
@@ -98,7 +115,7 @@ def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor:
     """Evalúa y ordena: primero CORRER por valor; marca FUERA_DE_PRESUPUESTO lo que no entra en k pruebas."""
     for c in cands:
         evaluar(c, deflactor)
-    orden = {"CORRER": 0, "SUBIR_N": 1, "BAJA_PRIOR": 2}
+    orden = {"CORRER": 0, "SUBIR_N": 1, "BAJA_PRIOR": 2, "COSTO_ALTO": 3}
     cands = sorted(cands, key=lambda c: (orden[c.calc["decision"]], -c.calc["valor"]))
     usado = 0
     for c in cands:

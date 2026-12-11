@@ -92,3 +92,17 @@ Detalle en `RESULTADO_MAPA.md`. Lo que cambia en las decisiones:
 - **Transferencia, siguiente paso (decidido):** (a) sólo dentro de la clase; (b) una transferencia dentro de Equity_US o Rates cuenta
   como robustez, no como réplica, porque es casi el mismo dato; (c) el motor de hipótesis prioriza mecanismos de 4 o más eventos por
   mes, o los de baja frecuencia en Metals/Energy; (d) los de ≤ 1 evento/mes no gastan REP: forward con e-proceso o pre-muestra.
+
+## Lotes de mecanismos nuevos (2026-12-11), resultado y lo que cambió en el motor
+
+| Lote | Lectura | Qué aprendió el motor |
+|---|---|---|
+| Subastas del Tesoro (ZN/ZB) | sin forward propio (ver `docs/research/subastas_tesoro_20261211/`) | — |
+| COT liquidez, 14 futuros | V1 FORWARD_LO_MAS_SIMPLE, V2 DESCARTAR | datos con rezago de publicación necesitan un prior de que el efecto dura más que el rezago; señales semanales piden 10 o más mercados |
+| Volumen anormal y reversión, 9 futuros | NO_GANA en las dos canastas, DESCARTAR | **puerta de costo**: el bruto esperado por evento tiene que llegar al doble del costo ida y vuelta |
+
+**Puerta de costo (`COSTO_ALTO`), hecha en esta rama.** La candidata declara su bruto esperado por evento (del paper o de una
+medición previa, en desvíos del horizonte) y el costo por evento sale de `edgelab/costos.py` (`costo_evento_desvios`, que respeta K33:
+un spread estimado sólo vale dentro de un pre-registro que lo declare). Si el bruto no llega a `MULT_COSTO` = 2 veces el costo, el
+asignador no gasta la prueba y pide alargar la tenencia o abaratar la ejecución primero. Se aplica antes que la puerta de potencia,
+porque es más barata y no necesita el mapa. Con esta puerta, la canasta de tasas del lote de volumen no se habría corrido.

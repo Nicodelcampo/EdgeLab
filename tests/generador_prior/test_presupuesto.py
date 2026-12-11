@@ -1,4 +1,4 @@
-from edgelab.generador_prior.presupuesto import Candidata, fdr_confirmacion, ordenar, potencia_a_alfa, potencia_mapa, prior
+from edgelab.generador_prior.presupuesto import Candidata, costo_evento_desvios, fdr_confirmacion, ordenar, potencia_a_alfa, potencia_mapa, prior
 
 
 def test_fdr_formula():
@@ -40,3 +40,22 @@ def test_potencia_mapa():
 def test_potencia_a_alfa():
     assert abs(potencia_a_alfa(0.8, 0.05) - 0.8) < 1e-9
     assert potencia_a_alfa(0.8, 0.005) < 0.5
+
+
+def test_puerta_de_costo_antes_que_la_potencia():
+    # VOLUMEN_REVERSION 2026-12-11, ZN: bruto 0,077 contra costo 0,129 por evento
+    r = ordenar([Candidata("zn", "economico", 0.95, alfa=0.01, bruto_evento=0.077, costo_evento=0.129),
+                 Candidata("ok", "economico", 0.95, alfa=0.01, bruto_evento=0.30, costo_evento=0.10)])
+    d = {c.id: c.calc["decision"] for c in r}
+    assert d == {"zn": "COSTO_ALTO", "ok": "CORRER"} and r[0].id == "ok"
+    assert ordenar([Candidata("sin", "economico", 0.95, alfa=0.01)])[0].calc["decision"] == "CORRER"   # sin declarar no frena
+
+
+def test_costo_evento_desvios():
+    import pytest
+    from edgelab import costos
+    with pytest.raises(costos.CostoNoMedido):   # K33: un spread estimado no se usa sin pre-registro que lo declare
+        costo_evento_desvios("ZN", 110.0, 0.004)
+    with costos.estimados_permitidos("docs/research/volumen_reversion_20261211/PREREGISTRO.md"):
+        c = costo_evento_desvios("ZN", 110.0, 0.004)
+        assert abs(c - costos.friccion_rt_puntos("ZN", "base") / 110.0 / 0.004) < 1e-12 and c > 0
