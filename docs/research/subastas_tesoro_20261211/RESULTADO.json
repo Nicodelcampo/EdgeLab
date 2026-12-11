@@ -1,0 +1,129 @@
+{
+ "kernel": "nicolasbuttaro/edgelab-subastas-tesoro-20261211",
+ "version": 1,
+ "script_md5": "1de133d9d5262d17e1b64a0e49a6909b",
+ "commit_script": "67ca4c9ed",
+ "dias": 2160,
+ "meses": 109,
+ "primera": 20110125,
+ "ultima": 20260731,
+ "subastas": 1391,
+ "pregunta1": {
+  "V1": {
+   "media_dia": 0.038544934603141394,
+   "dias_con_pos_mes": 11.678899082568808,
+   "cambios_mes": 6.36697247706422,
+   "r_mes": 0.37035305761183,
+   "sd_mes": 3.557668782342242,
+   "t": 1.086835136865687,
+   "p_boot": 0.1363,
+   "meses_pos": 0.5596330275229358,
+   "r_mes_adverso": 0.08229077482268553,
+   "por_mercado": {
+    "ZN": 0.3716897144538442,
+    "ZB": 0.3690164007698154
+   },
+   "mde80_mes": 0.8472983031500555,
+   "pasa_bh_q010": false
+  },
+  "V2": {
+   "media_dia": 0.017688739103374686,
+   "dias_con_pos_mes": 5.4495412844036695,
+   "cambios_mes": 4.229357798165138,
+   "r_mes": 0.04070853860087271,
+   "sd_mes": 2.5141826485068157,
+   "t": 0.16904484675182324,
+   "p_boot": 0.4274,
+   "meses_pos": 0.5229357798165137,
+   "r_mes_adverso": -0.13798627199339344,
+   "por_mercado": {
+    "ZN": 0.037453817200940716,
+    "ZB": 0.04396326000080461
+   },
+   "mde80_mes": 0.5987804998774081,
+   "pasa_bh_q010": false
+  }
+ },
+ "pregunta2": {
+  "V1": {
+   "sin_fin_de_mes_r_mes": 0.12278025877465819,
+   "momento_desplazado": {
+    "-10": -0.41609178520351775,
+    "10": -0.11324730406085795
+   },
+   "direccion_azar_media": -0.17648613770036614,
+   "direccion_azar_p": 0.048,
+   "corto_siempre_misma_fraccion_r_mes": -0.15992193180198988
+  },
+  "V2": {
+   "sin_fin_de_mes_r_mes": 0.06403565516688808,
+   "momento_desplazado": {
+    "-10": -0.2116338928003884,
+    "10": -0.10487298170815189
+   },
+   "direccion_azar_media": -0.09380229175392088,
+   "direccion_azar_p": 0.26,
+   "corto_siempre_misma_fraccion_r_mes": -0.07462185977249175
+  }
+ },
+ "curva_evento": {
+  "ZN": {
+   "n": 321,
+   "media": [
+    -0.07067129884828818,
+    -0.05101452522253959,
+    -0.017363235880116158,
+    -0.047778226600048684,
+    -0.12080714731898311,
+    -0.0772235609262907,
+    0.002435478839148881,
+    0.03903575182125417,
+    -0.05937915144216903,
+    -0.04246440956145746,
+    -0.059553701503947766,
+    -0.026648411015448327,
+    0.027954375422620463
+   ]
+  },
+  "ZB": {
+   "n": 321,
+   "media": [
+    -0.03656430694161964,
+    -0.01956184502159117,
+    -0.006225684005553727,
+    -0.08133192624554737,
+    -0.14371644429251568,
+    -0.11231523359100724,
+    0.00992909112665055,
+    0.03780266181749657,
+    -0.04770137186837916,
+    -0.03144681358151688,
+    -0.0132064582475916,
+    -0.009841188840579163,
+    0.0537850057566954
+   ]
+  }
+ },
+ "lectura_a1": {
+  "V1": {
+   "p1": "NO_CONCLUYENTE",
+   "sharpe_anual": 0.361,
+   "ic90_aprox": [
+    -0.187,
+    0.908
+   ],
+   "p2": "ACIERTO (debil: el placebo de momento son 2 corrimientos, sin p)",
+   "decision": "FORWARD_REGLA"
+  },
+  "V2": {
+   "p1": "NO_CONCLUYENTE",
+   "sharpe_anual": 0.056,
+   "ic90_aprox": [
+    -0.49,
+    0.602
+   ],
+   "p2": "sin fuente distinguible (no le gana a la direccion al azar, p 0,26)",
+   "decision": "no se sigue: estimacion ~0 y negativa con costo adverso; queda NO_CONCLUYENTE con su MDE"
+  }
+ }
+}

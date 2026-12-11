@@ -1,0 +1,56 @@
+# SUBASTAS-TESORO, resultado en DESC (2026-12-11)
+
+Pre-registro: `PREREGISTRO.md` (commit 50b166ea4, contado en `TRIAL_REGISTRY_GLOBAL.jsonl`: 2 pruebas).
+Corrida: Kaggle `nicolasbuttaro/edgelab-subastas-tesoro-20261211` v1, script generado por `tools/kaggle_subastas_tesoro_20261211.py`
+en 67ca4c9ed (md5 1de133d9d5262d17e1b64a0e49a6909b). El calendario lo bajó la propia corrida de la API del Tesoro y el script exigió el
+mismo sha256 que el CSV commiteado (el `assert` pasó). Sólo meses DESC: 2.160 días, 109 meses, 2011-01-25 a 2026-07-31
+(los futuros de tasas del dataset empiezan a fines de 2010). Números crudos en `RESULTADO.json`.
+
+## Pregunta 1, ¿gana? (LECTURA-A1)
+
+Serie neta mensual de la canasta ZN+ZB en desvíos (r / vol20 previa), costo base.
+
+| Variante | Neto por mes | t | p bootstrap | BH q 0,10 | Costo adverso | MDE80 | Sharpe anual (IC 90 % aprox.) | Lectura |
+|---|---|---|---|---|---|---|---|---|
+| V1 (corto antes, largo después) | +0,37 | 1,09 | 0,136 | no | +0,08 | 0,85 | 0,36 (−0,19 a 0,91) | NO_CONCLUYENTE |
+| V2 (sólo corto antes) | +0,04 | 0,17 | 0,427 | no | −0,14 | 0,60 | 0,06 (−0,49 a 0,60) | NO_CONCLUYENTE |
+
+Ninguna pasa BH. NO_GANA exige que el extremo superior del IC 90 % del Sharpe anual quede debajo de 0,30; ambos superiores están muy
+arriba, así que no hay potencia para descartar. El IC es la aproximación normal del Sharpe con 109 meses, no el bootstrap estacionario
+de bloque 3 que pide la enmienda (la corrida no devolvió la serie mensual); el veredicto no cambia, el margen es de más de 0,3.
+ZN y ZB dan casi lo mismo (+0,37 y +0,37 en V1), así que no es un mercado solo.
+
+## Pregunta 2, ¿de dónde? (no mata)
+
+| Variante | Placebo de momento ±10 hábiles | Dirección al azar (500, por tramo) | Corto siempre, misma fracción | Sin los 3 últimos hábiles del mes |
+|---|---|---|---|---|
+| V1 | −0,42 / −0,11 | media −0,18, p 0,048 | −0,16 | +0,12 |
+| V2 | −0,21 / −0,10 | media −0,09, p 0,26 | −0,07 | +0,06 |
+
+- V1 le gana a la dirección al azar (p 0,048) y a los dos corrimientos del calendario: el momento y el lado importan. Lo clasifico
+  ACIERTO, débil, porque el placebo de momento son dos corrimientos y no da p.
+- **Dos tercios de V1 vienen del fin de mes.** Sin los 3 últimos hábiles del mes, V1 cae de +0,37 a +0,12. Las subastas de 2, 5 y 7
+  años caen la última semana del mes, así que la pata larga posterior a la subasta se superpone con la compra de fin de mes de Tesoros,
+  que ya es `PISTA_VIVA` (F-FIN-DE-MES-TESOROS-TRES-SENALES, F-TESOROS-FIN-DE-MES-PREMUESTRA) y ya tiene forward propio.
+- V2 no se distingue de la dirección al azar (p 0,26) y con costo adverso pierde.
+
+Curva de evento (descriptiva, 321 subastas con los 13 días en DESC, desvíos diarios, día −6 a +6): en ZN y ZB los días −2 y −1 son los
+más negativos (ZN −0,12 y −0,08; ZB −0,14 y −0,11), el día de la subasta queda en cero y el +1 sube (+0,04). Tiene el signo de Lou, Yan
+y Zhang (2013), pero chico: unos 0,2 desvíos en el ciclo, y la vuelta posterior no se sostiene después del día +1.
+
+## Decisión (tabla `decidir` de LECTURA-A1)
+
+- V1: NO_CONCLUYENTE con prior económico + ACIERTO → `FORWARD_REGLA`. Recomendación al hilo del forward: seguir la regla V1 congelada
+  y leer aparte su parte fuera de fin de mes (+0,12 en DESC), porque la parte de fin de mes ya está en el forward de Tesoros y contarla
+  dos veces sería multiplicidad escondida.
+- V2: NO_CONCLUYENTE, estimación cercana a cero y negativa con costo adverso. No se sigue; queda registrada con su MDE (0,60 por mes).
+- Pre-muestra: el pre-registro nombraba 2002–2007, pero 2006–2007 ya están dentro de A5. Lo limpio es sólo 2002–2005 (unos 42 meses con
+  IEF/TLT diarios), con MDE mayor que el de DESC. No vale la pena para V1 sola.
+- No se mira REP ni HOLDOUT de esta familia: nada pasó Pregunta 1.
+
+## Qué aprende el generador
+
+El mapa de potencia predijo bien: con unos 6 cambios por mes y 109 meses, el MDE80 quedó en 0,85 desvíos por mes, y un efecto
+económico real del tamaño publicado (≈0,2 desvíos por ciclo) no alcanza a verse en DESC solo. Para eventos de calendario de tasas, la
+palanca es sumar mercados con el mismo mecanismo (ZT, ZF, y bonos de otros países con sus propias subastas) en una canasta
+pre-especificada, no más ventanas sobre ZN/ZB.
