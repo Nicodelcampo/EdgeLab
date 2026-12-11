@@ -62,3 +62,16 @@ def test_foto_de_2027_exige_la_cartera_regenerada():
             FM.cartera_motor("202701")
     with pytest.raises(SystemExit, match="no hay cartera"):
         FM.cartera_motor("202801")
+
+
+def test_xasset_es_gc_fuera_del_pozo_aunque_sea_multi_activo():
+    """K68/K70: la rotación ES/GC opera cierres CME sin ajuste aunque su asset_key sea MULTI_ASSET."""
+    base = cache_falso()
+    cat, z, f, dr, d = base()
+    fila = dict(strat_id="XASSET_EQ_GOLD_ROT_63d__MULTI_ASSET", rule_name="XASSET_EQ_GOLD_ROT_63d", asset_key="MULTI_ASSET",
+                archetype="CROSS_ASSET", null_kind="REAL", is_prior_sym=True, timeframe="D1", is_multi_asset=True)
+    cat2 = pd.concat([cat, pd.DataFrame([fila])], ignore_index=True)
+    z2 = {k: np.column_stack([v, v[:, -1] + 0.03]) for k, v in z.items()}     # la mejor de todas
+    r = RG.regenerar(hoy=dt.date(2027, 1, 1), cache=lambda: (cat2, z2, f, dr, d), escribir=False, exigir=False)
+    assert "XASSET_EQ_GOLD_ROT_63d__MULTI_ASSET" not in {p["strat_id"] for p in r["cartera_vigente_V3C_2027"]}
+    assert RG.excluidas_2027(cat2, __import__("motor_v3c_20261208"))[-1]

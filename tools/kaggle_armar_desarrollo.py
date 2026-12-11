@@ -30,6 +30,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+# K68: excluye — arma ES y GC D1 del M1 sin ajuste sólo porque el generador V2 los pide para XASSET_EQ_GOLD_ROT_63d; esa regla
+# y toda serie CME sin ajuste quedan fuera del pozo V3-C (motor_v3c_regenerar_20270101.excluidas_2027).
 for _p in (ROOT, ROOT / "tools"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
@@ -139,8 +141,12 @@ def pozo_v3c(root: Path = ROOT, entrada: Path = ENTRADA) -> dict:
     sel = MV.con_topes(cat, MV.pozo(cat, R1, TR, f, dr, 20260101, MV.excluidas_v3c(cat)))
     mia = cat.iloc[sel]["strat_id"].astype(str).tolist()
     ref = [p["strat_id"] for p in json.loads(MOTOR_RES.read_text(encoding="utf-8"))["cartera_vigente_V3C_2026"]]
+    import motor_v3c_regenerar_20270101 as RG
+    p27 = MV.pozo(cat, R1, TR, f, dr, 20260101, RG.excluidas_2027(cat, MV))
+    con27 = cat.iloc[MV.con_topes(cat, p27)]["strat_id"].astype(str).tolist()
     ver = dict(estrategias=int(len(cat)), ultima=int(f.max()), cartera_2026_reproducida=mia == ref,
-               misma_composicion=sorted(mia) == sorted(ref), rearmada=mia, oficial=ref)
+               misma_composicion=sorted(mia) == sorted(ref), rearmada=mia, oficial=ref,
+               cartera_2026_igual_con_exclusion_2027=con27 == ref)
     (CACHE_DIR / "POZO_V3C.json").write_text(json.dumps(ver, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"pozo V3-C: {len(cat)} estrategias; cartera 2026 reproducida: {ver['cartera_2026_reproducida']} "
           f"(misma composición: {ver['misma_composicion']})", flush=True)

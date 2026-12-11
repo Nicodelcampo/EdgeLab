@@ -55,6 +55,17 @@ def _commit() -> str:
         return ""
 
 
+# K68/K70: XASSET_EQ_GOLD_ROT_63d tiene asset_key MULTI_ASSET pero opera ES y GC con el cierre del M1 de NT8 SIN ajustar el roll
+# (generador_v2._weights_cross_asset_v2): es una serie CME sin ajuste, que la regla V3-C declara fuera del pozo, y excluidas_v3c no la ve
+# porque filtra por asset_key. Encontrado el 2026-12-11 al reconstruir el pozo en Kaggle. No cambia la cartera 2026 (no estaba elegida:
+# sacar una candidata no elegida no altera la selección voraz con topes); en 2027 evita que entre una pieza con saltos de roll.
+REGLAS_CME_SIN_AJUSTE = ("XASSET_EQ_GOLD_ROT_63d",)
+
+
+def excluidas_2027(cat, M) -> np.ndarray:
+    return M.excluidas_v3c(cat) | cat["rule_name"].isin(REGLAS_CME_SIN_AJUSTE).to_numpy()
+
+
 def regenerar(hoy: dt.date | None = None, cache: Callable[[], tuple] | None = None, escribir: bool = True, exigir: bool = True) -> dict:
     hoy = hoy or hoy_ba()
     if hoy < NO_ANTES:
@@ -70,7 +81,7 @@ def regenerar(hoy: dt.date | None = None, cache: Callable[[], tuple] | None = No
     if int(f.max()) >= CORTE_DATOS:
         raise SystemExit(f"el caché tiene fechas ≥ {CORTE_DATOS}: no es el caché sellado de desarrollo")
     R1, TR = z["r1"].astype(np.float64), z["tr"].astype(np.float64)
-    excl = M.excluidas_v3c(cat)
+    excl = excluidas_2027(cat, M)
     sel = M.con_topes(cat, M.pozo(cat, R1, TR, f, dr, ORIGEN, excl))
     if len(sel) == 0:
         raise SystemExit("el pozo quedó vacío: revisar el caché")
@@ -80,7 +91,7 @@ def regenerar(hoy: dt.date | None = None, cache: Callable[[], tuple] | None = No
     from edgelab.metasimu import CACHE_DIR
     shas = {n: _sha(CACHE_DIR / n) for n in ("catalogo_v2.parquet", "universo_v2.npz") if (CACHE_DIR / n).exists()}
     res = dict(origen=ORIGEN, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
-               regla="V3-C (motor_v3c_20261208.pozo + con_topes): K 10, ≤ 2 por activo, ≤ 4 por arquetipo, sin CME sin ajuste ni H1",
+               regla="V3-C (motor_v3c_20261208.pozo + con_topes): K 10, ≤ 2 por activo, ≤ 4 por arquetipo, sin CME sin ajuste ni H1 (también XASSET_EQ_GOLD_ROT_63d, que opera ES y GC sin ajuste)",
                datos_hasta_desc_rep=int(f[dr].max()), datos_hasta_cache=int(f.max()), sha256_cache=shas,
                cartera_vigente_V3C_2027=cartera,
                cambio_contra_2026=dict(se_mantienen=sorted(ids_prev & {p["strat_id"] for p in cartera}),

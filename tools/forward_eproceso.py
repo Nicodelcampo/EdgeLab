@@ -43,6 +43,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+# K68: excluye — sólo lee ETF y FX de Yahoo; la cartera V3-C no tiene series CME (motor_v3c_20261208.excluidas_v3c y
+# motor_v3c_regenerar_20270101.excluidas_2027); el caché barras_v2 se usa sólo para ETF.
 for _p in (ROOT, ROOT / "tools"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))

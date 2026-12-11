@@ -26,3 +26,10 @@ de 2027 o el primer día que se pueda después:
 ## Qué no se hace
 - No se corre antes del 1 de enero aunque el resultado ya esté determinado por los datos.
 - No se cambia K, los topes ni el pozo: eso sería otra prueba y necesita un pre-registro nuevo.
+
+## Corrección K68/K70 del 2026-12-11 (antes de regenerar)
+`XASSET_EQ_GOLD_ROT_63d` (asset_key MULTI_ASSET) opera ES y GC con el cierre del M1 de NT8 sin ajustar el roll: es una serie CME sin
+ajuste que la regla V3-C ya declara fuera del pozo, pero `excluidas_v3c` filtra por asset_key y no la veía. La regeneración 2027 la saca
+(`motor_v3c_regenerar_20270101.excluidas_2027`). No cambia la cartera 2026: no estaba elegida, y el pozo reconstruido en Kaggle lo verifica
+(`cartera_2026_igual_con_exclusion_2027`). No toca el resultado ni el holdout A6 ya leídos de `motor_v3c_20261208`.
+
