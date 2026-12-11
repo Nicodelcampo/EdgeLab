@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPA = ROOT / "docs/research/generador_ronda2_20261211/script_kaggle_enviado.py"
+SHA_KAGGLE = "6085e7bd2425b11caf811244765edea5e6efe1e85419bb00b9cd1888fbab8af9"   # texto CRLF que imprimió el notebook del calendario
 CAL = ROOT / "docs/research/subastas_tesoro_20261211/subastas_tesoro.csv"
 
 def _codificar(fechas):
@@ -146,13 +147,26 @@ def main():
     head = re.sub(r"\A(#.*\n)+", "", head)
     sub = sorted({int(r["auction_date"].replace("-", "")) for r in csv.DictReader(CAL.open(encoding="utf-8"))
                   if r["inflation_index_security"] != "Yes" and r["floating_rate"] != "Yes"})
-    dec = ("def _decodificar(t):\n    d0 = dt.date(2007, 1, 1); n = 0; out = []\n"
-           "    for ch in t:\n        n += ord(ch) - 40; d = d0 + dt.timedelta(days=n); out.append(d.year * 10000 + d.month * 100 + d.day)\n"
-           "    return out\n")
+    dec = ('import csv, hashlib, io, urllib.request\n'
+           'def _calendario():\n'
+           '    """Baja el calendario de la API pública del Tesoro y exige el mismo texto que el commiteado (hasta 2026-10-22)."""\n'
+           '    B = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query"\n'
+           '    F = "auction_date,issue_date,security_type,security_term,reopening,inflation_index_security,floating_rate,cusip,offering_amt"\n'
+           '    rows = []; p = 1\n'
+           '    while True:\n'
+           '        u = f"{B}?fields={F}&filter=auction_date:gte:2007-01-01,security_type:in:(Note,Bond)&sort=auction_date&page%5Bsize%5D=1000&page%5Bnumber%5D={p}"\n'
+           '        d = json.load(urllib.request.urlopen(u, timeout=60)); rows += d["data"]\n'
+           '        if p >= d["meta"]["total-pages"]: break\n'
+           '        p += 1\n'
+           '    rows = [r for r in rows if r["auction_date"] <= "2026-10-22"]\n'
+           '    out = io.StringIO(); w = csv.writer(out); w.writerow(F.split(","))\n'
+           '    for r in rows: w.writerow([r.get(k) for k in F.split(",")])\n'
+           f'    assert hashlib.sha256(out.getvalue().encode()).hexdigest() == "{SHA_KAGGLE}", "el calendario cambio"\n'
+           '    return sorted({int(r["auction_date"].replace("-", "")) for r in rows if r["inflation_index_security"] != "Yes" and r["floating_rate"] != "Yes"})\n')
     head = head + dec
     sys.stdout.write("# EdgeLab SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). Solo meses DESC.\n"
                      "# Generado por tools/kaggle_subastas_tesoro_20261211.py; no editar a mano.\n"
-                     + head + f"_SUB = _decodificar({_codificar(sub)!r})\n" + CUERPO)
+                     + head + "_SUB = _calendario()\n" + CUERPO)
 
 
 if __name__ == "__main__":
