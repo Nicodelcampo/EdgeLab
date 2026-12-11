@@ -17,29 +17,33 @@ ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.p
 from edgelab.holdout import HOLDOUT_APERTURA_UTC_NS, a5_bloque  # noqa: E402
 import ath_plantillas as AP  # noqa: E402
 
-FUENTES = [Path("E:/dukascopy_parquet_dev/USDJPY/USDJPY_m1.parquet"), Path("E:/dukascopy_parquet_dev/USDJPY_kaggle/USDJPY_m1.parquet")]
+FUENTES_JPY = [Path("E:/dukascopy_parquet_dev/USDJPY/USDJPY_m1.parquet"), Path("E:/dukascopy_parquet_dev/USDJPY_kaggle/USDJPY_m1.parquet")]
 PIP = 0.01
-COSTO = {"base": (0.7 + 0.4) * PIP, "adverso": (1.4 + 0.4) * PIP}
+# nombre: (fuentes, zona, desplazamiento h, inicio rango min, largo rango min, cierre min, costo base, costo adverso)
+REGLAS = {"RB-USDJPY": (FUENTES_JPY, "America/New_York", 7, 180, 180, 1080, 1.1 * PIP, 1.8 * PIP),
+          "DRB-USDJPY": (FUENTES_JPY, "Europe/Bucharest", 0, 0, 360, 1260, 1.1 * PIP, 1.8 * PIP),
+          "RB-DE40": ([Path("E:/dukascopy_parquet_dev/DEUIDXEUR/DEUIDXEUR_m1.parquet")], "America/New_York", 7, 480, 180, 1080, 1.0, 2.0)}
+COSTO = {}
 RNG = np.random.default_rng(20261211)
 
 
-def cargar() -> pd.DataFrame:
+def cargar(fuentes, zona, desp) -> pd.DataFrame:
     cols = ["time_utc_ns", "bid_open", "bid_high", "bid_low", "bid_close", "ask_open", "ask_high", "ask_low", "ask_close"]
-    d = pd.concat([pd.read_parquet(f, columns=cols) for f in FUENTES]).drop_duplicates("time_utc_ns").sort_values("time_utc_ns")
+    d = pd.concat([pd.read_parquet(f, columns=cols) for f in fuentes]).drop_duplicates("time_utc_ns").sort_values("time_utc_ns")
     d = d[d.time_utc_ns < HOLDOUT_APERTURA_UTC_NS]
-    t = pd.to_datetime(d.time_utc_ns, utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta(hours=7)
+    t = pd.to_datetime(d.time_utc_ns, utc=True).dt.tz_convert(zona).dt.tz_localize(None) + pd.Timedelta(hours=desp)
     d.index = pd.DatetimeIndex(t.to_numpy()); d["dia"] = d.index.normalize(); d["minuto"] = d.index.hour * 60 + d.index.minute
     return d
 
 
-def un_dia(g: pd.DataFrame, m0: int):
+def un_dia(g: pd.DataFrame, m0: int, L: int = 180, mfin: int = 1080):
     """Rango con las 180 velas que abren en [m0-180, m0); órdenes desde m0 hasta 1080. Devuelve (lado, entrada, salida, ancho) o None."""
     mi = g.minuto.to_numpy()
-    rg = (mi >= m0 - 180) & (mi < m0)
-    if rg.sum() < 150: return None
+    rg = (mi >= m0 - L) & (mi < m0)
+    if rg.sum() < 0.8 * L: return None
     hi = g.bid_high.to_numpy()[rg].max(); lo = g.bid_low.to_numpy()[rg].min(); w = hi - lo
     if not w > 0: return None
-    ve = (mi >= m0) & (mi < 1080)
+    ve = (mi >= m0) & (mi < mfin)
     if not ve.any(): return None
     x = g[ve]
     ah, ao, bl, bo = x.ask_high.to_numpy(), x.ask_open.to_numpy(), x.bid_low.to_numpy(), x.bid_open.to_numpy()
@@ -58,12 +62,12 @@ def un_dia(g: pd.DataFrame, m0: int):
     return None
 
 
-def correr(d: pd.DataFrame, bloque: str, m0: int = 360, dias=None):
+def correr(d: pd.DataFrame, bloque: str, m0: int = 360, dias=None, L: int = 180, mfin: int = 1080):
     filas = []
     for dia, g in d.groupby("dia", sort=True):
         if dias is not None and dia not in dias: continue
         if a5_bloque(int(dia.strftime("%Y%m%d"))) != bloque: continue
-        r = un_dia(g, m0)
+        r = un_dia(g, m0, L, mfin)
         if r is None: continue
         lado, e, s, w = r; bruto = lado * (s - e) / w
         filas.append(dict(entrada=dia, lado=lado, ancho=w, R_bruto=bruto, R=bruto - COSTO["base"] / w, R_adverso=bruto - COSTO["adverso"] / w))
@@ -71,17 +75,18 @@ def correr(d: pd.DataFrame, bloque: str, m0: int = 360, dias=None):
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--bloque", choices=AP.PERMITIDOS, required=True); ap.add_argument("--placebos", type=int, default=300)
+    ap = argparse.ArgumentParser(); ap.add_argument("--bloque", choices=AP.PERMITIDOS, required=True); ap.add_argument("--regla", choices=list(REGLAS), default="RB-USDJPY"); ap.add_argument("--placebos", type=int, default=300)
     a = ap.parse_args()
-    d = cargar(); ops = correr(d, a.bloque)
+    fu, zona, desp, ini, L, mfin, cb, ca = REGLAS[a.regla]; COSTO.update(base=cb, adverso=ca)
+    d = cargar(fu, zona, desp); ops = correr(d, a.bloque, ini + L, None, L, mfin)
     ops["codigo"] = 0
     dias = set(ops.entrada); plac = []
     for k in range(a.placebos):
-        m0 = int(RNG.integers(240, 900))                                       # hora del rango al azar con >= 3 h de órdenes
-        plac.append(correr(d, a.bloque, m0, dias).R.mean())
-    res = AP.resumen(ops, np.array(plac)); res["costos_pips_base_adverso"] = [1.1, 1.8]
-    out = AP.OUT; ops.to_csv(out / f"OPS_RB-USDJPY_{a.bloque}.csv.gz", index=False)
-    (out / f"RESULTADO_RB-USDJPY_{a.bloque}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
+        dur = mfin - ini - L; m0 = int(RNG.integers(L, 1440 - dur + 1))        # hora del rango al azar, misma duración de órdenes
+        plac.append(correr(d, a.bloque, m0, dias, L, m0 + dur).R.mean())
+    res = AP.resumen(ops, np.array(plac)); res["costo_base_adverso"] = [cb, ca]; res["regla"] = a.regla
+    out = AP.OUT; ops.to_csv(out / f"OPS_{a.regla}_{a.bloque}.csv.gz", index=False)
+    (out / f"RESULTADO_{a.regla}_{a.bloque}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("n", "ops_por_mes", "R_neto", "R_bruto", "R_adverso", "IC90", "p_unilateral", "MDE",
                                           "placebo_media", "p_vs_placebo", "por_periodo", "meses_positivos")}, indent=1, default=str))
     return 0
