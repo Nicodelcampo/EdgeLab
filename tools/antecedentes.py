@@ -68,9 +68,9 @@ def ficha(q: str, familia: str | None = None) -> str:
     md += ["## Familias parecidas", "", "| familia | padres | pruebas | último desenlace | factores |", "|---|---|---|---|---|"]
     md += [f"| {f['familia']} | {', '.join(f['padres'])} | {f['pruebas']} | {(f['desenlaces'] or ['—'])[-1]} | {', '.join(f['factores'][:3])} |"
            for s, f in fam[:8] if s > 0]
-    fac = sorted(((_puntaje(e["factor"] + " " + e.get("donde", "") + " " + e.get("efecto", ""), ws), e) for e in _jsonl(R / "FACTORES.jsonl")), key=lambda x: -x[0])
+    fac = sorted(((_puntaje(e.get("factor", e.get("resumen", "")) + " " + e.get("donde", "") + " " + e.get("efecto", ""), ws), e) for e in _jsonl(R / "FACTORES.jsonl")), key=lambda x: -x[0])
     md += ["", "## Factores relacionados (NO_REPETIR primero)", ""]
-    md += [f"- **{e['estado']}** `{e['id']}`: {e['factor']} — {e.get('siguiente', '')[:160]}"
+    md += [f"- **{e['estado']}** `{e['id']}`: {e.get('factor', e.get('resumen', ''))} — {e.get('siguiente', '')[:160]}"
            for s, e in sorted([x for x in fac[:12] if x[0] > 0], key=lambda x: (x[1]["estado"] != "NO_REPETIR", -x[0]))]
     docs = []
     for p in R.glob("**/*.md"):
