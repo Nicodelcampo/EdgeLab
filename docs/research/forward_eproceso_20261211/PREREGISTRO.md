@@ -1,15 +1,17 @@
 # FORWARD-EPROCESO: vigilancia semanal con e-proceso del motor V3-C, Tesoros fin de mes y la fábrica de primas sobre el diario sellado (pre-registro, 2026-12-11)
 
 Estado: PRE-REGISTRO — firmado por Nico el 2026-12-11 («si firmá»): aprobó las cotas, los umbrales y el drawdown de corte tal como
-están abajo. Falta, en su PC y en este orden: (1) `python tools/forward_eproceso.py calibrar` (sólo datos de desarrollo DESC+REP) y commit
+están abajo. Falta, en este orden (en Kaggle, `docs/forward/KAGGLE_FORWARD.md`): (1) `forward_eproceso.calibrar` (sólo datos de desarrollo DESC+REP) y commit
 de `CALIBRACION.json`, que queda congelado (la herramienta no lo reescribe); (2) `python tools/registro_global.py preregistrado
 forward_eproceso_20261211 FORWARD_EPROCESO 7 docs/research/forward_eproceso_20261211/PREREGISTRO.md` y commit; (3) recién ahí el primer
 `correr`, que se niega sin el paso 2 (K51).
 - North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 - Etapa EF5 (forward). Familia nueva `FORWARD_EPROCESO`. Pruebas: 7 (una por pata; edge y futilidad de cada pata son un solo
   procedimiento secuencial con dos hipótesis). Runner pre-registrado de HOLDOUT-A4: es el único que lee los diarios ≥ 2026-10-01.
-- Herramientas: `tools/forward_diario_sellado.py` (fuente diaria sellada y versionada en Kaggle junto con los ticks) y
-  `tools/forward_eproceso.py` (e-procesos de `edgelab/funnel/secuencial.py` vía `regimen_forward.vigilar`).
+- Herramientas: `tools/forward_diario_sellado.py` (fuente diaria sellada y versionada en Kaggle) y `tools/forward_eproceso.py`
+  (e-procesos de `edgelab/funnel/secuencial.py` vía `regimen_forward.vigilar`). Dónde corren (cambio operativo del 2026-12-11, a pedido
+  de Nico de no usar su PC; no cambia ningún parámetro): el diario vive en su propio dataset privado sellado `edgelab-diario-sellado` y
+  ambas corren en un notebook de Nico (`tools/kaggle_forward_semanal.py`); la calibración, en Kaggle sobre `edgelab-desarrollo-forward`.
 - Pedido de Nico: item 4 del handoff (`docs/research/HANDOFF_PLAN_NICO_20261211.md`) y acción 4 del plan de generadores («forward automático
   con e-proceso para toda la cola»); aprobó el handoff completo el 2026-12-11 («Si con todas y con lo que requiera kaggle»).
 Cambio respecto a falla previa: el forward de las piezas de ETF dependía de que alguien bajara Yahoo a mano y no tenía fuente versionada

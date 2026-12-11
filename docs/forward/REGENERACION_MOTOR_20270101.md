@@ -8,7 +8,10 @@ Elige las 10 piezas del motor para 2027 con el mismo código que la cartera 2026
 DESC+REP, K = 10, ≤ 2 por activo, ≤ 4 por arquetipo), con datos hasta 2026-09-30. En la práctica las filas DESC+REP llegan hasta
 2026-08: septiembre de 2026 es mes HOLDOUT de A5. El TERMINAL no entra: el caché termina antes de 2026-10-01 y la herramienta lo verifica.
 
-## Pasos (PC de Nico, el 1 de enero de 2027 o el primer día que se pueda después)
+## Pasos
+Camino normal desde el 2026-12-11: Claude lo corre en Kaggle con `python tools/kaggle_forward_desarrollo.py motor2027` sobre el
+dataset `edgelab-desarrollo-forward` y commitea la salida (`docs/forward/KAGGLE_FORWARD.md`). Respaldo en la PC de Nico, el 1 de enero
+de 2027 o el primer día que se pueda después:
 1. `git pull` de la rama de trabajo.
 2. `python tools/motor_v3c_regenerar_20270101.py`
    - se niega antes del 2027-01-01, si `CARTERA_2027.json` ya existe, si el pre-registro del motor no está contado (K51) o si el caché
