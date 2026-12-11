@@ -91,6 +91,8 @@ de V1 que recomendó la ronda 2 no suma nada propio**; lo que paga ya está en e
 - Orden del próximo lote (para el motor de hipótesis de la ronda 2, que es quien lo reparte): primero mecanismos económicos de 4 o más
   eventos por mes, o de baja frecuencia en Metals y Energy, donde la canasta sí suma; después todo lo demás. Un mecanismo de calendario
   en bonos que cae cerca del fin de mes se separa del fin de mes antes de contarse (lección de las subastas).
-- Coordinación (propuesta, no implementada): cada mecanismo se mide en una sola familia. Hoy `tools/antecedentes.py` y el registro
-  global sólo ven la rama propia, y por eso hubo dos familias de subastas el mismo día; conviene que consulten también las ramas
-  abiertas antes de pre-registrar.
+- Coordinación (aplicada en esta rama): cada mecanismo se mide en una sola familia. `tools/antecedentes.py` ahora lee también los
+  pre-registros y los factores nuevos de los PR abiertos hacia foundation de los últimos dos días (sección «Ramas abiertas» y cola
+  «ramas abiertas: …» en la línea final). Con la idea de las subastas devuelve `subastas_tesoro_20261211 (PR 211)` y
+  `F-SUBASTAS-TESORO-CICLO`: habría frenado el duplicado. Sin red lo dice («sin consultar») y sigue; `--sin-ramas` lo apaga. El
+  registro global todavía sólo ve la rama propia.
