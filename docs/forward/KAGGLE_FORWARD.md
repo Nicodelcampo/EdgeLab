@@ -5,12 +5,15 @@ e-proceso y el motor V3-C, los pasos en la PC de `FLUJO_SEMANAL.md` y `REGENERAC
 siguen saliendo de la PC (NinjaTrader y JForex corren ahí).
 
 ## Una sola vez (Nico)
-1. **Datos de desarrollo:** ya no hace falta subirlos desde la PC. Claude los arma en Kaggle con `tools/kaggle_armar_desarrollo.py`
-   (notebook privado `edgelab-forward-desarrollo`, con internet y con `edgelab-nt8-m1-futuros` adjunto) y quedan como salida
-   versionada de ese notebook, con `MANIFIESTO.json`. `tools/subir_desarrollo_kaggle.py` sigue sirviendo para subir el caché del
-   metasimulador (catálogo y universo V2), que sólo está en la PC y hace falta para la paridad del motor y para el 1 de enero.
+1. **Datos de desarrollo:** no hace falta subir nada desde la PC. Claude los armó en Kaggle con `tools/kaggle_armar_desarrollo.py`
+   (notebook privado `edgelab-forward-desarrollo`, con internet y con `edgelab-nt8-m1-futuros` adjunto). La **versión 3** (2026-12-11,
+   commit `7ea02551`) es la congelada: de ella sale `CALIBRACION.json`, y su salida trae también el caché del pozo V3-C reconstruido
+   (`metasimu_cache`: catálogo, universo y barras), que reprodujo la cartera 2026 oficial pieza por pieza (`POZO_V3C_KAGGLE.json`). Con
+   eso la paridad del motor y la regeneración del 1 de enero corren en Kaggle; el caché completo de la PC ya no hace falta.
+   No volver a correr ese notebook: Yahoo reajusta precios viejos con cada dividendo, y una versión nueva no sería la calibrada.
 2. **Notebook semanal propio** (privado, Python, tipo script, con internet), por ejemplo `edgelab forward semanal`:
-   - adjuntar sólo la salida del notebook `edgelab-forward-desarrollo` (Add data → Notebook output);
+   - adjuntar sólo la salida del notebook `edgelab-forward-desarrollo`, **versión 3** (Add data → Notebook output; si Kaggle ofrece
+     actualizarla a una versión más nueva, no aceptarlo);
    - Add-ons → Secrets: `KAGGLE_USERNAME` y `KAGGLE_KEY` (una credencial de API de Kaggle nueva, sólo para este notebook);
    - código:
      ```
@@ -20,10 +23,11 @@ siguen saliendo de la PC (NinjaTrader y JForex corren ahí).
    Si el repo pasa a privado, el clon necesita un token de GitHub de sólo lectura como secreto (`GITHUB_TOKEN`) en la URL del clon.
 
 ## Lo hace Claude (sólo datos de desarrollo, por los puentes de Kaggle)
-- **Calibración:** notebook `edgelab-forward-desarrollo` con `python tools/kaggle_armar_desarrollo.py calibrar`. Claude commitea
-  `CALIBRACION.json`, anota su sha256 en el pre-registro y lo registra (`tools/registro_global.py preregistrado …`).
-- **1 de enero de 2027:** el mismo notebook con `motor2027` (se niega antes de esa fecha); Claude commitea `CARTERA_2027.json` y corre
-  `python tools/forward_mensual.py foto --mes 202701`.
+- **Calibración:** hecha el 2026-12-11 (v3 de `edgelab-forward-desarrollo`, `CALIBRACION.json` sha256 `cfefff1e…5426`), commiteada
+  y con los dos pre-registros contados (`FORWARD_EPROCESO`, 7, y `FORWARD_REVERSION_INDICES`, 1).
+- **1 de enero de 2027:** un notebook privado nuevo (por ejemplo `edgelab-motor-2027`) con la salida v3 de `edgelab-forward-desarrollo`
+  adjunta y `python tools/kaggle_forward_desarrollo.py motor2027` (se niega antes de esa fecha y si el caché pasa del 2026-09-30); Claude
+  commitea `CARTERA_2027.json` y corre `python tools/forward_mensual.py foto --mes 202701`.
 
 ## Cada semana (Nico, desde el navegador o el celular)
 Abrir el notebook semanal y «Save version». Hace, en orden: baja la última versión del diario sellado (`edgelab-diario-sellado`, por la
