@@ -1,0 +1,289 @@
+{
+ "RB-DE40": {
+  "meseta": {
+   "celdas": [
+    {
+     "inicio": 420,
+     "largo": 120,
+     "cierre": 1020,
+     "n": 1117,
+     "R": -0.0013
+    },
+    {
+     "inicio": 420,
+     "largo": 120,
+     "cierre": 1080,
+     "n": 1117,
+     "R": 0.03
+    },
+    {
+     "inicio": 420,
+     "largo": 180,
+     "cierre": 1020,
+     "n": 1164,
+     "R": 0.0615
+    },
+    {
+     "inicio": 420,
+     "largo": 180,
+     "cierre": 1080,
+     "n": 1164,
+     "R": 0.0911
+    },
+    {
+     "inicio": 420,
+     "largo": 240,
+     "cierre": 1020,
+     "n": 1117,
+     "R": 0.0456
+    },
+    {
+     "inicio": 420,
+     "largo": 240,
+     "cierre": 1080,
+     "n": 1144,
+     "R": 0.0633
+    },
+    {
+     "inicio": 480,
+     "largo": 120,
+     "cierre": 1020,
+     "n": 1202,
+     "R": 0.0567
+    },
+    {
+     "inicio": 480,
+     "largo": 120,
+     "cierre": 1080,
+     "n": 1202,
+     "R": 0.0801
+    },
+    {
+     "inicio": 480,
+     "largo": 180,
+     "cierre": 1020,
+     "n": 1142,
+     "R": 0.0404
+    },
+    {
+     "inicio": 480,
+     "largo": 180,
+     "cierre": 1080,
+     "n": 1169,
+     "R": 0.0574
+    },
+    {
+     "inicio": 480,
+     "largo": 240,
+     "cierre": 1020,
+     "n": 1054,
+     "R": 0.0172
+    },
+    {
+     "inicio": 480,
+     "largo": 240,
+     "cierre": 1080,
+     "n": 1111,
+     "R": 0.0315
+    },
+    {
+     "inicio": 540,
+     "largo": 120,
+     "cierre": 1020,
+     "n": 1448,
+     "R": 0.0295
+    },
+    {
+     "inicio": 540,
+     "largo": 120,
+     "cierre": 1080,
+     "n": 1475,
+     "R": 0.0403
+    },
+    {
+     "inicio": 540,
+     "largo": 180,
+     "cierre": 1020,
+     "n": 1335,
+     "R": 0.011
+    },
+    {
+     "inicio": 540,
+     "largo": 180,
+     "cierre": 1080,
+     "n": 1402,
+     "R": 0.0218
+    },
+    {
+     "inicio": 540,
+     "largo": 240,
+     "cierre": 1020,
+     "n": 1185,
+     "R": 0.0027
+    },
+    {
+     "inicio": 540,
+     "largo": 240,
+     "cierre": 1080,
+     "n": 1292,
+     "R": 0.0126
+    }
+   ],
+   "frac_positivas": 0.9444444444444444,
+   "lectura": "MESETA"
+  },
+  "stouffer": {
+   "z": 1.901,
+   "p": 0.0286,
+   "p_bonferroni_20": 0.5725
+  },
+  "mc": {
+   "meses": 75,
+   "R_mes": 0.995248702601273,
+   "p_perm_signo": 0.0192,
+   "MDD_R_p5_p50_p95": [
+    -33.93552650346405,
+    -17.535958160408978,
+    -9.834088711513578
+   ],
+   "racha_meses_neg": [
+    3.0,
+    4.0,
+    7.0
+   ],
+   "frac_ventanas_12m_negativas": [
+    0.013333333333333334,
+    0.16,
+    0.38666666666666666
+   ]
+  },
+  "plan_holdout": {
+   "tipo": "fijo",
+   "efecto": 0.4976243513006365,
+   "sd_op": 4.061882554061014,
+   "alfa": 0.05,
+   "fuente_efecto": "RB-DE40: mitad de la media mensual DESC+REP (0.995 R/mes)",
+   "problemas": [
+    "potencia 0.16 < 0.8 con N 27 (hacen falta 412): no se gasta la \u00fanica apertura (E8); esperar m\u00e1s datos o ir directo al forward secuencial"
+   ],
+   "n_necesarias": 412,
+   "n": 27,
+   "potencia": 0.157
+  }
+ },
+ "USDJPY-RUPTURA-3H": {
+  "meseta": {
+   "celdas": [
+    {
+     "largo": 120,
+     "duracion": 480,
+     "n": 15388,
+     "R": -0.0017
+    },
+    {
+     "largo": 120,
+     "duracion": 720,
+     "n": 15542,
+     "R": 0.0292
+    },
+    {
+     "largo": 120,
+     "duracion": 960,
+     "n": 15577,
+     "R": 0.0328
+    },
+    {
+     "largo": 180,
+     "duracion": 480,
+     "n": 15165,
+     "R": 0.0063
+    },
+    {
+     "largo": 180,
+     "duracion": 720,
+     "n": 15454,
+     "R": 0.0369
+    },
+    {
+     "largo": 180,
+     "duracion": 960,
+     "n": 15519,
+     "R": 0.0348
+    },
+    {
+     "largo": 240,
+     "duracion": 480,
+     "n": 13401,
+     "R": 0.0167
+    },
+    {
+     "largo": 240,
+     "duracion": 720,
+     "n": 13819,
+     "R": 0.046
+    },
+    {
+     "largo": 240,
+     "duracion": 960,
+     "n": 13903,
+     "R": 0.0371
+    }
+   ],
+   "frac_positivas": 0.8888888888888888,
+   "lectura": "MESETA"
+  },
+  "mc": {
+   "meses": 96,
+   "R_mes": 9.310894203557714,
+   "p_perm_signo": 0.0245,
+   "MDD_R_p5_p50_p95": [
+    -440.21866987387915,
+    -230.30335778554388,
+    -128.0969080005811
+   ],
+   "racha_meses_neg": [
+    3.0,
+    5.0,
+    8.0
+   ],
+   "frac_ventanas_12m_negativas": [
+    0.041666666666666664,
+    0.19791666666666666,
+    0.4166666666666667
+   ]
+  },
+  "mc_solo_REP": {
+   "meses": 22,
+   "R_mes": 14.687245010922357,
+   "p_perm_signo": 0.1144,
+   "MDD_R_p5_p50_p95": [
+    -308.3383565124293,
+    -136.7807498348726,
+    -52.93953032352647
+   ],
+   "racha_meses_neg": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "frac_ventanas_12m_negativas": [
+    0.0,
+    0.0,
+    0.4090909090909091
+   ]
+  },
+  "plan_holdout": {
+   "tipo": "fijo",
+   "efecto": 4.655447101778857,
+   "sd_op": 45.10005496075626,
+   "alfa": 0.05,
+   "fuente_efecto": "USDJPY-RUPTURA-3H: mitad de la media mensual DESC+REP (9.311 R/mes)",
+   "problemas": [
+    "potencia 0.15 < 0.8 con N 33 (hacen falta 581): no se gasta la \u00fanica apertura (E8); esperar m\u00e1s datos o ir directo al forward secuencial"
+   ],
+   "n_necesarias": 581,
+   "n": 33,
+   "potencia": 0.146
+  }
+ }
+}
