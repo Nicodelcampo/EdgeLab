@@ -815,10 +815,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (60)
+## EN_SEGUIMIENTO (61)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando cuando el informe ya es público** (`F-COT-LIQUIDEZ-SEMANAL`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 materias primas (GC SI HG CL NG) +0,10 desvíos/mes neto, t 0,48, MDE80 0,50, NO_CONCLUYENTE, fuente EXPOSICION (dirección al azar p 0,13). V2 financieros +0,06, t 0,39, LADO (p 0,06) pero largo siempre rinde más.
+  - Dónde: Futuros de materias primas (V1); financieros descartados (V2)
+  - Siguiente: V1: FORWARD_LO_MAS_SIMPLE con la regla congelada y e-process desde 2027-01, prioridad baja. V2: DESCARTAR.
+  - Evidencia: `docs/research/cot_liquidez_20261211/RESULTADO.md`, `docs/research/cot_liquidez_20261211/RESULTADO.json`, `docs/research/cot_liquidez_20261211/PREREGISTRO.md`
 - **Vela H1 > 2,5 ATR(200) que cierra en su 25 % extremo, entrada a favor con stop 0,5 % y objetivo 3,5 % (plantilla AlgoTradingHub) en futuro GC** (`F-ATH-ATR-ORO-SIN-EVIDENCIA`, 2026-12-09, humano)
   - Efecto: DESC A5 2008–2025: +0,081 R neto (n 1.379, IC90 −0,05/+0,23, p 0,16, MDE 0,21); placebo con la misma geometría +0,032 (p 0,23); 2018+ +0,02. Los costos se llevan la mitad del bruto. El resultado de la plataforma (CFD sin swap) es mayormente geometría 1:7 en oro alcista
   - Dónde: GC futuro, H1 UTC
@@ -1120,10 +1125,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (110)
+## NO_REPETIR (111)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
+  - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
+  - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
+  - Siguiente: FORWARD_REGLA de V1 congelada, leyendo aparte la parte fuera de fin de mes; para potencia, canasta pre-especificada con ZT/ZF y bonos de otros países con sus propias subastas, no más ventanas sobre ZN/ZB. V2 no se sigue.
+  - Evidencia: `docs/research/subastas_tesoro_20261211/RESULTADO.md`, `docs/research/subastas_tesoro_20261211/RESULTADO.json`, `docs/research/subastas_tesoro_20261211/PREREGISTRO.md`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
