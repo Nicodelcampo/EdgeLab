@@ -158,7 +158,11 @@ def test_paridad_y_correr_de_punta_a_punta(tmp_path, monkeypatch):
     assert out["resultado"]["TESOROS_FIN_MES_LARGO"]["estado"] in ("SIN_DECIDIR", "EDGE", "SUSPENDER_FUTILIDAD", "SUSPENDER_DRAWDOWN")
 
 
-def test_correr_exige_preregistro_contado():
+def test_correr_exige_preregistro_contado(tmp_path, monkeypatch):
+    import registro_global as RG
+    vacio = tmp_path / "TRIAL_REGISTRY_GLOBAL.jsonl"
+    vacio.write_text("", encoding="utf-8")
+    monkeypatch.setattr(RG, "GLOBAL", vacio)      # el pre-registro real ya está contado: se prueba contra un registro vacío
     with pytest.raises(SystemExit, match="K51"):
         FE.correr(HASTA, espejo=None, F=fuentes(), calib={"patas": {}}, escribir=False)
 
