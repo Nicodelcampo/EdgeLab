@@ -120,9 +120,10 @@ def test_brain_sink_records_hit_and_miss(tmp_path):
     h = DurableHippocampus(tmp_path / "h.jsonl"); assert {"AUTOPILOT-h1", "AUTOPILOT-m1"} <= set(h.memory.episodes)
 
 
-def test_generator_scores_learns_and_drafts_match_env(repo, tmp_path):
+def test_generator_scores_learns_and_drafts_match_env(repo, tmp_path, monkeypatch):
     from edgelab.autopilot import evidence
     from edgelab.autopilot.generate import draft_prereg, generate, load_json, research_gaps, to_runspec
+    import edgelab.autopilot.generate as _G; monkeypatch.setattr(_G, "busqueda_ciega_congelada", lambda repo=None: False)   # prueba el generador sin congelar
     cs = generate([]); ids = [c.cid for c in cs]; assert {"IDM-1", "SLOT-1", "OU-2", "GEX-2", "AVCL-2"} <= set(ids) and cs[0].score >= cs[-1].score
     lits = load_json("config/autopilot/literature_leads.json"); c = next(x for x in cs if x.cid == "IDM-1"); assert len(c.pro) == 2 and len(c.contra) == 1     # procedencia a favor y en contra
     base = c.score; boosted = next(x for x in generate([("IDM", "MULTI", True)] * 4) if x.cid == "IDM-1").score; assert boosted > base                          # aprende de aciertos de su familia
