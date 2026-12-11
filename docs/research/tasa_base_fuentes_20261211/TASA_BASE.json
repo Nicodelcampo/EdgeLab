@@ -1,0 +1,104 @@
+{
+ "definiciones": {
+  "acierto": "EN_SEGUIMIENTO",
+  "pista": "PISTA_VIVA",
+  "fallo": "NO_REPETIR",
+  "reglas": [
+   [
+    "redes_sociales",
+    "reel|instagram|tiktok|youtube|funded ?cove|reqsearch|lilfish|hobbiecode|scrap"
+   ],
+   [
+    "plantilla_terceros",
+    "\\bath\\b|algotradinghub|ath_|quantlab|\\bea[s]?\\b mt5|mt5|sqx_catalogo|catalogo sqx|plantilla|fundedsync|lux|luxalgo"
+   ],
+   [
+    "literatura",
+    "paper|literatura|acad[eé]mic|ssrn|arxiv|literature"
+   ],
+   [
+    "busqueda_ciega",
+    "grilla|barrido|autopilot|discovery|f[aá]brica|fabrica|espiral|builder|mini_builder|motor|canasta_amplia|zoo|scan|generador|sweep|grid"
+   ],
+   [
+    "observacion_nico",
+    "\\bnico\\b|visor|chart"
+   ]
+  ]
+ },
+ "filas": [
+  {
+   "fuente": "busqueda_ciega",
+   "campanas": 171,
+   "pruebas": 171150097,
+   "factores_hipotesis": 76,
+   "aciertos": 19,
+   "pistas": 28,
+   "fallos": 29,
+   "tasa_acierto": 0.25,
+   "tasa_acierto_o_pista": 0.618,
+   "aciertos_por_1000_pruebas": 0.0
+  },
+  {
+   "fuente": "hipotesis_agente",
+   "campanas": 633,
+   "pruebas": 366039797,
+   "factores_hipotesis": 144,
+   "aciertos": 34,
+   "pistas": 50,
+   "fallos": 60,
+   "tasa_acierto": 0.236,
+   "tasa_acierto_o_pista": 0.583,
+   "aciertos_por_1000_pruebas": 0.0
+  },
+  {
+   "fuente": "literatura",
+   "campanas": 1,
+   "pruebas": 148,
+   "factores_hipotesis": 1,
+   "aciertos": 0,
+   "pistas": 0,
+   "fallos": 1,
+   "tasa_acierto": 0.0,
+   "tasa_acierto_o_pista": 0.0,
+   "aciertos_por_1000_pruebas": 0.0
+  },
+  {
+   "fuente": "observacion_nico",
+   "campanas": 7,
+   "pruebas": 219534,
+   "factores_hipotesis": 8,
+   "aciertos": 5,
+   "pistas": 2,
+   "fallos": 1,
+   "tasa_acierto": 0.625,
+   "tasa_acierto_o_pista": 0.875,
+   "aciertos_por_1000_pruebas": 0.02
+  },
+  {
+   "fuente": "plantilla_terceros",
+   "campanas": 86,
+   "pruebas": 1256269,
+   "factores_hipotesis": 46,
+   "aciertos": 11,
+   "pistas": 20,
+   "fallos": 15,
+   "tasa_acierto": 0.239,
+   "tasa_acierto_o_pista": 0.674,
+   "aciertos_por_1000_pruebas": 0.01
+  },
+  {
+   "fuente": "redes_sociales",
+   "campanas": 10,
+   "pruebas": 162,
+   "factores_hipotesis": 8,
+   "aciertos": 0,
+   "pistas": 1,
+   "fallos": 7,
+   "tasa_acierto": 0.0,
+   "tasa_acierto_o_pista": 0.125,
+   "aciertos_por_1000_pruebas": 0.0
+  }
+ ],
+ "nota": "0 edges promovidos en el proyecto: 'acierto' = sobrevivió réplica, no edge confirmado."
+}

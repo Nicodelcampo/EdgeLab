@@ -177,11 +177,21 @@ def campanas_grilla(carpeta: str | Path = CAMPANAS_GRILLA) -> list:
     return out
 
 
+def busqueda_ciega_congelada(repo: Path | None = None) -> bool:
+    """`config/congelamientos.json` (decisión de Nico 2026-12-11). Sin el archivo, no hay congelamiento."""
+    f = (repo or REPO) / "config/congelamientos.json"
+    return bool(f.exists() and json.loads(f.read_text(encoding="utf-8")).get("busqueda_ciega", {}).get("activo"))
+
+
 def generate(outcomes: list, seed_evidence: str = "config/autopilot/evidence_seed.json", leads: str = "config/autopilot/literature_leads.json", seen_ids: set = frozenset(), runtime: Path | None = None) -> list:
     from .evidence import apply_runtime
     ev, lits = load_json(seed_evidence), load_json(leads)
     if runtime: ev = apply_runtime(ev, runtime)
-    cands = [score(c, outcomes, lits) for c in rules(ev, lits) + campanas_grilla() if c.cid not in seen_ids]
+    if busqueda_ciega_congelada():                                       # Nico 2026-12-11: sólo campañas marcadas fuera de la búsqueda ciega
+        base = [c for c in campanas_grilla() if c.cfg.get("fuera_de_ciega") and c.cfg.get("motivo_fuera_de_ciega")]
+    else:
+        base = rules(ev, lits) + campanas_grilla()
+    cands = [score(c, outcomes, lits) for c in base if c.cid not in seen_ids]
     return sorted(cands, key=lambda c: -c.score)
 
 
