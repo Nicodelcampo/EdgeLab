@@ -12,6 +12,10 @@ Estado: RESULTADO — EF4. Pre-registros:
 - [ADENDA_DISENO_EN_EL_PASADO.md](ADENDA_DISENO_EN_EL_PASADO.md): 1 prueba;
 - [ADENDA_K66_FINANCIACION.md](ADENDA_K66_FINANCIACION.md): misma prueba, medida bien.
 
+> **AFECTADO por K68 (2026-12-05)**: continuo de futuros NT8 sin ajustar el roll en tenencias de más de una sesión. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
+> **AFECTADO por K70 (2026-12-08)**: el pozo del motor (datos_v2) incluye CME sin ajuste de roll y H1 sin costo canónico; la mitad del Sharpe de V3-T era eso. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 Detalles de la apertura:
 - **Única apertura de la familia**, registrada en `HOLDOUT_VENTANAS.jsonl` antes de calcular.
 - **K27** levantado por Nico por escrito: «autorizo levantar K27 para la apertura del motor. la idea es obtener carteras para aplicar
