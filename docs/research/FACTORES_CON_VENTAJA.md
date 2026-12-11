@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (83)
+## PISTA_VIVA (84)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **La deriva pre-FOMC transferida fuera de los índices (bonos, divisas, metales y energía, 24 h hasta el comunicado) acierta el momento: exceso sobre placebo +10,8 pb (t 2,82)** (`F-PRE-FOMC-TRANSFER-CLASES`, 2026-12-11, agente)
+  - Efecto: Canasta de 8 futuros neta +6,0 pb por fecha (t 1,59), Sharpe mensual 0,48 (130 meses DESC), NO_CONCLUYENTE; placebo de momento p 0,002; N efectivo 5,03
+  - Dónde: ZN ZB 6E 6B SI HG CL NG, M1 NT8, DESC A5 2008–2026, 8 comunicados por año
+  - Siguiente: Forward de la regla congelada junto al pre-FOMC de índices; con 0,4–0,67 eventos por mes la confirmación es por forward o e-process, no por REP
+  - Evidencia: `docs/research/transferencia_generador_20261211/RESULTADO.md`
 - **Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exceso 1,10 (t 2,26, IC90 0,30–2,08) en 51 meses no usados; el selector le gana al azar del mismo pozo (p 0,015)** (`F-MOTOR-V3C-HOLDOUT-A6`, 2026-12-09, agente)
   - Efecto: Lectura informativa (potencia 0,07, relectura 2): sube la posterior del motor a media 0,42, P(>0) 0,91; el tamaño sigue a la mitad por la regla pre-registrada de V3-C
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2026, meses HOLDOUT A5 < 2026-10-01
@@ -1120,10 +1125,20 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (110)
+## NO_REPETIR (112)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **La compra de fin de mes de los Tesoros llevada a renta variable, divisas, metales y energía (12 futuros, antepenúltimo → último día) no se transfiere: va en contra** (`F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES`, 2026-12-11, agente)
+  - Efecto: Canasta neta −13,1 pb por fecha (t −2,02), Sharpe mensual −0,56 en 144 meses DESC, NO_GANA y EXPOSICION; ES, YM, EMD y SI ≈ −22 a −24 pb
+  - Dónde: ES NQ YM RTY EMD 6E 6B GC SI HG CL NG, M1 NT8, DESC A5 2006–2026
+  - Siguiente: No proponer el lado opuesto (se elegiría por este resultado); el fin de mes queda como mecanismo propio de los bonos
+  - Evidencia: `docs/research/transferencia_generador_20261211/RESULTADO.md`
+- **El ciclo de las subastas del Tesoro (Lou, Yan y Zhang 2013) en ZN y ZB con ventanas de 24 h a las 13:00: la venta previa no paga y la recuperación posterior es el fin de mes** (`F-SUBASTA-TESORO-24H`, 2026-12-11, agente)
+  - Efecto: PRE corto neto −6,7 pb (t −2,50), bruto +0,7: DESCARTAR. POST largo bruto +8,4 pb (t 2,49), neto +1,0, exceso sobre placebo t 2,02, pero fuera de fin de mes neto ZN −2,6 y ZB −0,7 pb contra +9,3 y +4,6 en fin de mes: la cláusula pre-registrada lo atribuye al fin de mes
+  - Dónde: ZN ZB, M1 NT8, DESC A5 2006–2026, 616 rachas de subastas de cupón
+  - Siguiente: Un evento de calendario en bonos cerca del fin de mes se separa del fin de mes antes de contarse como mecanismo propio; suma descriptivo, no independiente, a TESOROS_FIN_DE_MES
+  - Evidencia: `docs/research/literatura_subasta_tesoro_20261211/RESULTADO.md`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025

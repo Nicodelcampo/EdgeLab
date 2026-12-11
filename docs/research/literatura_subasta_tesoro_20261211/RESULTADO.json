@@ -1,0 +1,269 @@
+{
+ "preregistro": "docs/research/literatura_subasta_tesoro_20261211/PREREGISTRO.md",
+ "sesiones_desc": 3060,
+ "friccion_rt_puntos": {
+  "ZN": 0.049495,
+  "ZB": 0.09651
+ },
+ "resultados": {
+  "SUBASTA_PRE_CORTO": {
+   "mercados": [
+    "ZN",
+    "ZB"
+   ],
+   "canasta_neta": {
+    "n_fechas": 339,
+    "media": -0.0006677929842936416,
+    "sd": 0.004923200801642194,
+    "se": 0.0002673915634061731,
+    "t": -2.4974347574281945,
+    "p": 0.9927503624818759,
+    "frac_pos": 0.46607669616519176
+   },
+   "canasta_bruta": {
+    "n_fechas": 339,
+    "media": 6.98623298270302e-05,
+    "sd": 0.004919797685471837,
+    "se": 0.0002672067315071896,
+    "t": 0.26145422846561206,
+    "p": 0.3993800309984501,
+    "frac_pos": 0.5132743362831859
+   },
+   "ganancia_n": {
+    "ganancia": 1.0655206661589056,
+    "n_efectivo_autovalores": 1.0867877121081435,
+    "mercados": 2
+   },
+   "placebo": {
+    "n_fechas": 719,
+    "media": -0.0007476081667944693
+   },
+   "exceso_sobre_placebo": {
+    "media": 7.981518250082772e-05,
+    "se": 0.0003582549845146566,
+    "t": 0.222788756474545
+   },
+   "n_efectivo_eventos": 1.0867877121081435,
+   "sharpe_mensual": -0.6771091805489179,
+   "meses": 144,
+   "por_mercado": {
+    "ZN": {
+     "n": 339,
+     "bruto_pb": 1.7060024832887375,
+     "neto_pb": -5.398579100925633,
+     "t_neto": -2.186786712410065,
+     "placebo_neto_pb": -6.643428390584394,
+     "n_placebo": 719,
+     "pos": 0.45132743362831856,
+     "neto_pb_fin_mes": 7.071851476137404,
+     "n_fin_mes": 13,
+     "neto_pb_resto": -5.895866209826919
+    },
+    "ZB": {
+     "n": 267,
+     "bruto_pb": -1.5054169371982276,
+     "neto_pb": -9.384597279079125,
+     "t_neto": -2.754557018241738,
+     "placebo_neto_pb": -9.945745438706403,
+     "n_placebo": 476,
+     "pos": 0.43820224719101125,
+     "neto_pb_fin_mes": 9.871101416367106,
+     "n_fin_mes": 5,
+     "neto_pb_resto": -9.752072445022756
+    }
+   },
+   "frecuencia": {
+    "meses": 144,
+    "ops_mes": 4.208333333333333,
+    "r_mes": -0.0030109762421721645,
+    "t_mensual": -2.469172030983475,
+    "pct_meses_pos": 0.4444444444444444,
+    "r_op": -0.0007154795030904152,
+    "linea": "Frecuencia: 4.21 ops/mes, -0.003 R/mes (-0.001 R/op), t mensual -2.47, 44 % de meses positivos, 144 meses"
+   },
+   "episodios": {
+    "media": -0.0007154795030904152,
+    "n": 606,
+    "peores": {
+     "202205": -0.05,
+     "202308": -0.04,
+     "202006": -0.04
+    },
+    "mejores": {
+     "202507": 0.03,
+     "202003": 0.03,
+     "202008": 0.03
+    },
+    "media_sin_peores": -0.000518976274161412,
+    "media_sin_mejores": -0.000887519065377838,
+    "linea": "Episodios: media -0.001 (n 606); sin los 3 peores meses -0.001; sin los 3 mejores -0.001; peores {'202205': -0.05, '202308': -0.04, '202006': -0.04}; mejores {'202507': 0.03, '202003': 0.03, '202008': 0.03}."
+   },
+   "placebo_direccion_p95": 0.46487254959776375,
+   "placebo_momento_media": -0.613339300589193,
+   "pregunta_1": {
+    "meses": 144,
+    "sharpe": -0.677,
+    "t": -2.35,
+    "p": 0.9905,
+    "ic90": [
+     -1.109,
+     -0.244
+    ],
+    "mde": 0.613,
+    "debajo_de_lo_util": true,
+    "no_usados_para_elegir": true,
+    "estado": "NO_GANA",
+    "pasa_bh": false
+   },
+   "pregunta_2": {
+    "p_direccion": 0.9875,
+    "p_momento": 0.5609,
+    "fuente": "EXPOSICION",
+    "exposicion_equivalente": -0.245,
+    "lo_simple_rinde_igual_o_mas": true
+   },
+   "decision": "DESCARTAR"
+  },
+  "SUBASTA_POST_LARGO": {
+   "mercados": [
+    "ZN",
+    "ZB"
+   ],
+   "canasta_neta": {
+    "n_fechas": 314,
+    "media": 0.0001022177593172263,
+    "sd": 0.005992402054009829,
+    "se": 0.0003381708118918736,
+    "t": 0.3022666525989514,
+    "p": 0.38368081595920206,
+    "frac_pos": 0.535031847133758
+   },
+   "canasta_bruta": {
+    "n_fechas": 314,
+    "media": 0.0008400074842097106,
+    "sd": 0.005986701595450185,
+    "se": 0.0003378491164045055,
+    "t": 2.486339147928902,
+    "p": 0.006599670016499175,
+    "frac_pos": 0.5605095541401274
+   },
+   "ganancia_n": {
+    "ganancia": 1.0219231984032147,
+    "n_efectivo_autovalores": 1.0892094438282318,
+    "mercados": 2
+   },
+   "placebo": {
+    "n_fechas": 719,
+    "media": -0.0007348094788597023
+   },
+   "exceso_sobre_placebo": {
+    "media": 0.0008370272381769287,
+    "se": 0.0004134628833439087,
+    "t": 2.0244313864582355
+   },
+   "n_efectivo_eventos": 1.0892094438282318,
+   "sharpe_mensual": 0.0840926080132825,
+   "meses": 144,
+   "por_mercado": {
+    "ZN": {
+     "n": 314,
+     "bruto_pb": 7.8413596176946605,
+     "neto_pb": 0.7205047107090958,
+     "t_neto": 0.22289743998604925,
+     "placebo_neto_pb": -7.633397380987618,
+     "n_placebo": 719,
+     "pos": 0.5095541401273885,
+     "neto_pb_fin_mes": 9.28094193316431,
+     "n_fin_mes": 87,
+     "neto_pb_resto": -2.560367704945544
+    },
+    "ZB": {
+     "n": 249,
+     "bruto_pb": 8.607904444075922,
+     "neto_pb": 0.7264076846612317,
+     "t_neto": 0.17993133561413688,
+     "placebo_neto_pb": -6.303760432614139,
+     "n_placebo": 476,
+     "pos": 0.5381526104417671,
+     "neto_pb_fin_mes": 4.575394264758179,
+     "n_fin_mes": 66,
+     "neto_pb_resto": -0.6617514097999633
+    }
+   },
+   "frecuencia": {
+    "meses": 144,
+    "ops_mes": 3.9097222222222223,
+    "r_mes": 0.00028271805044673793,
+    "t_mensual": 0.20702887673571158,
+    "pct_meses_pos": 0.5,
+    "r_op": 7.231154398637689e-05,
+    "linea": "Frecuencia: 3.91 ops/mes, +0.000 R/mes (+0.000 R/op), t mensual 0.21, 50 % de meses positivos, 144 meses"
+   },
+   "episodios": {
+    "media": 7.231154398637689e-05,
+    "n": 563,
+    "peores": {
+     "202103": -0.05,
+     "202412": -0.05,
+     "202607": -0.04
+    },
+    "mejores": {
+     "202108": 0.03,
+     "202303": 0.04,
+     "201412": 0.04
+    },
+    "media_sin_peores": 0.00033534282377775904,
+    "media_sin_mejores": -0.00012258801274657634,
+    "linea": "Episodios: media +0.000 (n 563); sin los 3 peores meses +0.000; sin los 3 mejores -0.000; peores {'202103': -0.05, '202412': -0.05, '202607': -0.04}; mejores {'202108': 0.03, '202303': 0.04, '201412': 0.04}."
+   },
+   "placebo_direccion_p95": 0.4912666119471366,
+   "placebo_momento_media": -0.8169954359157284,
+   "pregunta_1": {
+    "meses": 144,
+    "sharpe": 0.084,
+    "t": 0.29,
+    "p": 0.38541,
+    "ic90": [
+     -0.371,
+     0.555
+    ],
+    "mde": 0.613,
+    "debajo_de_lo_util": false,
+    "no_usados_para_elegir": true,
+    "estado": "NO_CONCLUYENTE",
+    "pasa_bh": false
+   },
+   "pregunta_2": {
+    "p_direccion": 0.3993,
+    "p_momento": 0.002,
+    "fuente": "ACIERTO",
+    "exposicion_equivalente": 0.245,
+    "lo_simple_rinde_igual_o_mas": true
+   },
+   "decision": "FORWARD_REGLA"
+  }
+ },
+ "segundos": 59.536996,
+ "corrida": {
+  "notebook": "nicolasbuttaro/edgelab-subasta-tesoro-20261211",
+  "version": 2,
+  "log": {
+   "ZN": {
+    "velas": 3610333,
+    "sesiones": 3004,
+    "eventos_pre": 339,
+    "eventos_post": 314,
+    "sin_precio_1300": 3
+   },
+   "ZB": {
+    "velas": 2640197,
+    "sesiones": 2283,
+    "eventos_pre": 267,
+    "eventos_post": 249,
+    "sin_precio_1300": 1
+   },
+   "rachas": 616
+  },
+  "nota": "Copiado del log del notebook (RESULTADO_JSON_INICIO..FIN); la clave 'corrida' la agrega este archivo. La version 1 se detuvo en el assert del calendario antes de leer datos."
+ }
+}
