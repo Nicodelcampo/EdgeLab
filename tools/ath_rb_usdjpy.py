@@ -22,6 +22,7 @@ PIP = 0.01
 # nombre: (fuentes, zona, desplazamiento h, inicio rango min, largo rango min, cierre min, costo base, costo adverso)
 REGLAS = {"RB-USDJPY": (FUENTES_JPY, "America/New_York", 7, 180, 180, 1080, 1.1 * PIP, 1.8 * PIP),
           "DRB-USDJPY": (FUENTES_JPY, "Europe/Bucharest", 0, 0, 360, 1260, 1.1 * PIP, 1.8 * PIP),
+          "RUPTURA3H-USDJPY": (FUENTES_JPY, "America/New_York", 7, None, 180, None, 1.2 * PIP, 1.95 * PIP),
           "RB-DE40": ([Path("E:/dukascopy_parquet_dev/DEUIDXEUR/DEUIDXEUR_m1.parquet")], "America/New_York", 7, 480, 180, 1080, 1.0, 2.0)}
 COSTO = {}
 RNG = np.random.default_rng(20261211)
@@ -78,6 +79,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--bloque", choices=AP.PERMITIDOS, required=True); ap.add_argument("--regla", choices=list(REGLAS), default="RB-USDJPY"); ap.add_argument("--placebos", type=int, default=300)
     a = ap.parse_args()
     fu, zona, desp, ini, L, mfin, cb, ca = REGLAS[a.regla]; COSTO.update(base=cb, adverso=ca)
+    if a.regla == "RUPTURA3H-USDJPY":                                         # canasta de 10 horas, sin placebo (la idea salió del placebo)
+        d = cargar(fu, zona, desp)
+        ops = pd.concat([correr(d, a.bloque, m0, None, L, m0 + 720).assign(m0=m0) for m0 in range(180, 721, 60)], ignore_index=True)
+        ops["codigo"] = 0; res = AP.resumen(ops, np.array([0.0])); res["costo_base_adverso"] = [cb, ca]; res["regla"] = a.regla
+        res["por_hora"] = ops.groupby("m0").R.agg(["count", "mean"]).round(4).reset_index().to_dict("records")
+        out = ROOT / "docs/research/usdjpy_ruptura3h_20261211"; ops.to_csv(out / f"OPS_{a.bloque}.csv.gz", index=False)
+        (out / f"RESULTADO_{a.bloque}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
+        print(json.dumps({k: res[k] for k in ("n", "ops_por_mes", "R_neto", "R_bruto", "R_adverso", "IC90", "p_unilateral", "MDE", "por_periodo",
+                                              "meses_positivos", "por_hora")}, indent=1, default=str)); return 0
     d = cargar(fu, zona, desp); ops = correr(d, a.bloque, ini + L, None, L, mfin)
     ops["codigo"] = 0
     dias = set(ops.entrada); plac = []
