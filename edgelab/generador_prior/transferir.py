@@ -75,7 +75,7 @@ def misma_clase(m: Mecanismo, universo=None) -> tuple:
 
 
 def hipotesis(universo=None, mecanismos=None, solo_misma_clase: bool = False) -> list:
-"""[(mecanismo, mercado)] con mercado nunca mirado para ese mecanismo: las hipótesis que genera la transferencia.
+    """[(mecanismo, mercado)] con mercado nunca mirado para ese mecanismo: las hipótesis que genera la transferencia.
     Con `solo_misma_clase`, sólo los de la clase del origen: el multiplicador de N que se le adjunta a cada mecanismo nuevo."""
     universo = UNIVERSO if universo is None else universo
     mecanismos = MECANISMOS if mecanismos is None else mecanismos
