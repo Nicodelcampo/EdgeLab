@@ -83,6 +83,12 @@ de su libro. Dos huecos:
    confirmación es esperable por azar. Cerrar eso cambia cómo se lee un veredicto, así que es una enmienda y necesita la firma de
    Nico: borrador en `ENMIENDA_MULTIPLICIDAD_GLOBAL_BORRADOR.md`. Nada de esta ronda depende de que se firme.
 
-## Mapa de potencia (acción 3)
+## Mapa de potencia (acción 3), resultado
 
-(pendiente de la corrida de Kaggle)
+Detalle en `RESULTADO_MAPA.md`. Lo que cambia en las decisiones:
+- **La palanca es la frecuencia.** 1 evento/mes con efecto 0,10 desvíos: potencia 0,25 en un mercado; 4/mes: 0,65; 20/mes: 0,99.
+- **Las canastas de Equity_US (N efectivo 1,28) y Rates (1,07) casi no suman potencia;** Metals (1,90) y Energy (1,96) sí.
+- **Juntar clases diluye** cuando el mecanismo vive en una sola: Equity 0,26 → 0,15 en la canasta de 14.
+- **Transferencia, siguiente paso (decidido):** (a) sólo dentro de la clase; (b) una transferencia dentro de Equity_US o Rates cuenta
+  como robustez, no como réplica, porque es casi el mismo dato; (c) el motor de hipótesis prioriza mecanismos de 4 o más eventos por
+  mes, o los de baja frecuencia en Metals/Energy; (d) los de ≤ 1 evento/mes no gastan REP: forward con e-proceso o pre-muestra.
