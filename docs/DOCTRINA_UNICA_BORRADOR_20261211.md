@@ -12,7 +12,7 @@ la fuente que la fija. Lo que una enmienda posterior dejó sin efecto figura en 
 
 - **[NS]** es `docs/NORTH_STAR.md`. Las enmiendas se citan por su nombre (A4 es `AMENDMENT_HOLDOUT-A4_2026-10-22.md`, y así).
 - **[D-AAAAMMDD]** es `docs/DECISIONES_AAAAMMDD*.md`: decisiones de Nico registradas, que no son enmiendas del North Star pero rigen.
-- El §8 lista lo que este borrador no puede resolver solo y queda para Nico.
+- El §8 lista siete puntos abiertos: el primero (si este texto pasa a ser el North Star) es de Nico; los otros seis traen una lectura recomendada según el North Star, sin cambiar ninguna regla.
 
 ## 1. Objetivo y jerarquía
 
@@ -135,22 +135,40 @@ enmienda firmada por Nico, nunca un cambio de código (regla 95, INC-006).
 - Todo checkpoint de turno termina con «Aporte al referente: …» [NS].
 - **F9 (nuevos indicadores) pausada** hasta una campaña formal sobre los 5 indicadores existentes [NS]. (Ver §8.)
 
-## 8. Decisiones abiertas para Nico
+## 8. Decisiones abiertas
 
-Este borrador encontró estos puntos donde el texto vigente y la práctica no coinciden, o donde unir los documentos exige elegir:
+Este borrador encontró siete puntos donde el texto vigente y la práctica no coinciden, o donde unir los documentos exige elegir. La
+primera es sólo de Nico: cambiar el North Star exige su firma. Las otras seis tienen una respuesta recomendada que sale del propio
+North Star (su jerarquía: lo firmado manda, y una enmienda firmada posterior prevalece sobre el párrafo que modifica). Ninguna
+respuesta cambia una regla ni un archivo de gobierno: dicen cómo leer lo que ya está firmado. Donde llevarla al texto del North Star
+cambiaría la semántica de validación, queda marcado que eso necesita la decisión explícita de Nico.
 
-1. **¿Este texto pasa a ser el North Star?** Si sí, el cuerpo cambia de hash: hay que actualizar la autocita, `tests/test_north_star_hash.py`
-   y cada documento que cita el hash. Si no, este archivo queda como guía de lectura y el North Star sigue con sus enmiendas aparte.
+1. **¿Este texto pasa a ser el North Star?** *Decisión de Nico, sin respuesta recomendada.* Si sí, el cuerpo cambia de hash: hay que
+   firmar una enmienda, actualizar la autocita, `tests/test_north_star_hash.py` y cada documento rector que cita el hash. Si no, este
+   archivo queda como guía de lectura y el North Star sigue con sus enmiendas aparte. Mientras no decida, rige lo segundo.
 2. **Firewall del North Star desactualizado frente a A5 y A6.** El NS dice «una sola apertura por candidato» y no menciona los bloques
-   A5 ni los tres permisos de A6. ¿Se reescribe ese párrafo en el NS (cambia el hash) o se deja una línea que remita a las enmiendas?
+   A5 ni los tres permisos de A6.
+   *Recomendado:* no tocar el párrafo ahora. A5 y A6 están firmadas y son posteriores, así que ya prevalecen; esta guía (§4) y
+   `AGENTS.md` remiten a ellas. Reescribir el párrafo cambia el hash y la semántica del firewall, y va junto con la decisión 1.
 3. **AUTONOMIA-A1 sigue PROPUESTA.** Se firmó en el chat el 2026-10-16 pero su propio texto dice que no rige hasta entrar al North Star.
-   Mientras tanto, D-20261020 ya delega corridas y aperturas al agente. ¿Se incorpora al NS, se reemplaza por D-20261020 o se archiva?
-4. **«Por candidato» o «por familia».** El NS dice una apertura por candidato; A5, A6 y D-20261020 hablan de familia y linaje. ¿Se
-   unifica en «familia y su linaje»?
-5. **F9 pausada.** ¿Sigue vigente? El NS la condiciona a una campaña sobre los 5 indicadores existentes; este borrador no verificó si
-   esa campaña se hizo.
-6. **Búsqueda a ciegas congelada.** Hoy vive en el plan del 2026-12-11. ¿Pasa a doctrina o queda como decisión de etapa?
-7. **G2-A1 cita un hash viejo del North Star** (`21bb3b01…`). Es historia de su época; ¿se agrega una nota o se deja como está?
+   *Recomendado:* dejarla como está, PROPUESTA y sin efecto, y leer las delegaciones del agente desde D-20261020, que sí está firmada y
+   cubre lo mismo (aprobar corridas y aperturas). No se archiva ni se borra: queda como antecedente de D-20261020.
+4. **«Por candidato» o «por familia».** El NS dice una apertura por candidato; A5, A6 y D-20261020 hablan de familia y linaje.
+   *Recomendado:* para lo que cubren A5 y A6, leer «familia y su linaje», porque son enmiendas firmadas posteriores; fuera de ellas
+   sigue «por candidato». Unificar la palabra en el North Star cambia la semántica de validación: necesita la decisión explícita de
+   Nico.
+5. **F9 pausada.** El NS la pausa hasta una campaña formal de descubrimiento sobre los 5 indicadores existentes.
+   *Recomendado:* sigue pausada. Este borrador no encontró en `docs/research` un resultado que se presente como esa campaña, y abrir
+   indicadores nuevos agranda el espacio de búsqueda, que es justo lo que el congelamiento de la búsqueda a ciegas (punto 6) intenta
+   achicar. Si alguien encuentra esa campaña, la pausa se levanta citándola, sin enmienda.
+6. **Búsqueda a ciegas congelada.** Hoy vive en el plan del 2026-12-11.
+   *Recomendado:* que quede como decisión de etapa, no como doctrina. Ya está hecha cumplir en código (`config/congelamientos.json`,
+   `edgelab/autopilot/generate.py::busqueda_ciega_congelada`, `tests/test_congelamiento_busqueda_ciega.py`) y se apoya en una tasa
+   base medida (`docs/research/tasa_base_fuentes_20261211`), que puede cambiar. Es coherente con el North Star, que ya exige
+   «justificación económica» y «cómo podría refutarse» en toda plantilla generadora.
+7. **G2-A1 cita un hash viejo del North Star** (`21bb3b01…`).
+   *Recomendado:* dejarla como está. Es el hash vigente cuando se firmó, igual que en INC-007; corregir un documento firmado le cambia
+   la historia. Los documentos rectores de hoy citan el hash vigente y un test lo verifica.
 
 ## 9. Historia (lo que quedó sin efecto y por qué)
 
@@ -175,5 +193,5 @@ Este borrador encontró estos puntos donde el texto vigente y la práctica no co
 `docs/DECISIONES_20261102_PREFLIGHT_RUIDO.md`, `docs/DECISIONES_20261103_COLA_T_FDR.md`, `docs/DECISIONES_20261108.md`,
 `docs/DECISIONES_20261126.md`, `docs/DECISIONES_20261208.md`; `docs/research/HANDOFF_PLAN_NICO_20261211.md`.
 
-Aporte al referente: junta en un solo lugar qué cuenta como evidencia y cómo se abre el holdout hoy, y deja explícitas las siete
-decisiones que faltan para que el North Star vuelva a decir lo que el proyecto hace.
+Aporte al referente: junta en un solo lugar qué cuenta como evidencia y cómo se abre el holdout hoy, deja una lectura recomendada para seis
+de los siete puntos abiertos y deja para Nico el único que cambia el North Star.
