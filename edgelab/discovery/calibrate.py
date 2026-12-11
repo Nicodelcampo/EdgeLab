@@ -1,7 +1,9 @@
 """Calibración con señal plantada: mide potencia y falsos positivos del propio protocolo.
 
 Falsos positivos: se sortea el signo de cada sesión de los datos reales (nulo exacto por construcción) y se cuenta con qué frecuencia el
-protocolo rechaza. Potencia: se suma a una celda al azar un efecto conocido por operación (en desvíos de la celda) y se cuenta la detección."""
+protocolo rechaza. Potencia: se suma a una celda al azar un efecto conocido por operación (en desvíos de la celda) y se cuenta la detección.
+
+El banco completo sobre tablas de eventos reales y las cadenas vigentes está en `banco_plantado.py` (2026-12-11)."""
 from __future__ import annotations
 import numpy as np
 from .scan import cell_z,max_null,p_value
