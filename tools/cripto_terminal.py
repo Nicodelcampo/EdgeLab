@@ -3,7 +3,7 @@
   python tools/cripto_terminal.py abrir <commit>            # registra la apertura (acta + plan K27) y lanza 2026-10-01 → 2026-11-30
   python tools/cripto_terminal.py traer <slug_sufijo>
 Acta: docs/research/cripto_combo_holdout_a5_20261205/ACTA_TERMINAL.md."""
-import base64, io, json, subprocess, sys, zipfile
+import base64, io, json, subprocess, sys, time, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 FAMILIA = "CRIPTO_COMBO_HOLDOUT_A5"; CID = "cripto_combo_holdout_a5_20261205"; ACTA = "docs/research/cripto_combo_holdout_a5_20261205/ACTA_TERMINAL.md"  # CID: continuación de la apertura existente (Nico 2026-12-11)
@@ -30,11 +30,9 @@ def abrir(commit, desde="2026-10-01", hasta="2026-11-30"):
     plan = json.loads((ROOT / "docs/research/cripto_combo_holdout_a5_20261205/PLAN_TERMINAL.json").read_text())
     if (pr := HV.problemas(FAMILIA, 20261001, CID)): raise SystemExit("no se abre: " + "; ".join(pr))
     if not any(r.get("tipo") == "continuacion" and r["cid"] == CID for r in HV.leer()):     # misma apertura: registrar_apertura sería no-op
-        with HV.LIBRO.open("a", encoding="utf-8", newline="
-") as f:
+        with HV.LIBRO.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(dict(tipo="continuacion", familia=FAMILIA, cid=CID, desde=20261001, plan=plan, acta=ACTA,
-                                    decision="Nico 2026-12-11: TERMINAL como continuación con e-proceso", ts=time.time()), ensure_ascii=False) + "
-")
+                                    decision="Nico 2026-12-11: TERMINAL como continuación con e-proceso", ts=time.time()), ensure_ascii=False) + "\n")
     k = construir(dict(DESDE=desde, HASTA=hasta, ACTA_JSON=json.dumps(dict(acta=ACTA, commit=commit, familia=FAMILIA, cid=CID))))
     slug = f"{KS}-{hasta.replace('-', '')}"
     cmd = [sys.executable, "tools/kaggle_kernel.py", "push", "--slug", slug, "--title", f"edgelab cripto terminal {hasta}", "--script", str(k)]
