@@ -63,3 +63,22 @@ El mapa de potencia predijo bien: con unos 6 cambios por mes y 109 meses, el MDE
 económico real del tamaño publicado (≈0,2 desvíos por ciclo) no alcanza a verse en DESC solo. Para eventos de calendario de tasas, la
 palanca es sumar mercados con el mismo mecanismo (ZT, ZF, y bonos de otros países con sus propias subastas) en una canasta
 pre-especificada, no más ventanas sobre ZN/ZB.
+
+## Revisión de la decisión (2026-12-11, después de la medición independiente del PR 205)
+
+La misma idea se midió dos veces el mismo día: esta familia (`SUBASTAS_TESORO`, 2 pruebas) y `SUBASTA_TESORO` del hilo de
+transferencia (rama `claude/generador-transferencia-20261211`, 2 pruebas, ventanas de 24 h a las 13:00, costos canónicos). Son
+**4 pruebas para una sola idea**: cualquier lectura futura del ciclo de subastas aplica BH sobre las 4.
+
+Lo que agrega esa medición: con costos canónicos la venta previa pierde (−6,7 pb, t −2,50) y la compra posterior queda en +1,0 pb
+neto, pero fuera de fin de mes pierde (ZN −2,6 pb, ZB −0,7 pb). Coincide con lo de acá: con costo canónico (≈ nuestro adverso) V1
+queda en +0,08 desvíos/mes, y la parte fuera de fin de mes (+0,12 con costo liviano) no paga el canónico.
+
+Releída con LECTURA-A1:
+- Pregunta 1: sigue NO_CONCLUYENTE (con +0,08 y sd 3,56 el Sharpe anual es ≈ 0,08; el IC 90 % sigue pasando 0,30 por arriba).
+- Pregunta 2: lo que le gana a los placebos de momento y de dirección es el fin de mes; lo propio de la subasta, separado del fin
+  de mes, no le gana a nada con costo canónico. Para el mecanismo de subastas la fuente es **EXPOSICION** (de fin de mes), no ACIERTO.
+- Tabla `decidir`: NO_CONCLUYENTE con prior + EXPOSICION → `FORWARD_LO_MAS_SIMPLE`. Lo más simple es la compra de Tesoros de fin
+  de mes, que **ya está en forward** con su familia. Así que V1 **no pasa a forward como regla propia**: queda subsumida, y seguirla
+  aparte sería contar el fin de mes dos veces.
+- V2 sigue descartada. F-SUBASTAS-TESORO-CICLO pasa a `NO_REPETIR` en FACTORES (igual que F-SUBASTA-TESORO-24H del PR 205).

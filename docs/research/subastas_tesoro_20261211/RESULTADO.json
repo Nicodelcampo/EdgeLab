@@ -113,7 +113,13 @@
     0.908
    ],
    "p2": "ACIERTO (debil: el placebo de momento son 2 corrimientos, sin p)",
-   "decision": "FORWARD_REGLA"
+   "decision": "FORWARD_REGLA",
+   "revision_20261211": {
+    "p1": "NO_CONCLUYENTE (costo canonico ~ +0,08/mes)",
+    "p2": "EXPOSICION de fin de mes: la parte propia de la subasta no paga el costo canonico (confirmado por SUBASTA_TESORO del PR 205)",
+    "decision": "FORWARD_LO_MAS_SIMPLE = fin de mes de Tesoros, ya en forward; V1 no tiene forward propio",
+    "multiplicidad": "4 pruebas para la idea (SUBASTAS_TESORO 2 + SUBASTA_TESORO 2)"
+   }
   },
   "V2": {
    "p1": "NO_CONCLUYENTE",
