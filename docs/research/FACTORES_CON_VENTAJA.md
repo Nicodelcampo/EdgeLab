@@ -425,10 +425,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (64)
+## PALANCA_DE_DISENO (65)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
+  - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
+  - Dónde: Todas las familias del generador sobre futuros M1 de NT8
+  - Siguiente: El asignador (edgelab/generador_prior/presupuesto.py) aplica la puerta SUBIR_N con esta potencia; priorizar mecanismos de 4 o más eventos por mes o canastas en Metals y Energy.
+  - Evidencia: `docs/research/generador_ronda2_20261211/RESULTADO_MAPA.md`, `docs/research/generador_ronda2_20261211/MAPA_POTENCIA.json`
 - **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
   - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md

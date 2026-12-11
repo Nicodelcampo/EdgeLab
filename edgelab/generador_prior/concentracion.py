@@ -13,13 +13,15 @@ Q_RECORTE = 0.05
 CURTOSIS_MAX = 3.0
 
 
-def media_sin_top(y, q: float = Q_RECORTE) -> float:
+def media_sin_top(y, q: float | None = None) -> float:
+    q = Q_RECORTE if q is None else q
     y = np.sort(np.asarray(y, float))
     k = max(1, int(np.ceil(q * len(y))))
     return float(y[:-k].mean()) if len(y) > k else float("nan")
 
 
-def concentracion(y, dias=None, q: float = Q_RECORTE, k_dias: int = 5) -> dict:
+def concentracion(y, dias=None, q: float | None = None, k_dias: int = 5) -> dict:
+    q = Q_RECORTE if q is None else q
     y = np.asarray(y, float)
     total = float(y.sum())
     k = max(1, int(np.ceil(q * len(y))))

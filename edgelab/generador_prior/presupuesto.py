@@ -85,7 +85,8 @@ class Candidata:
     calc: dict = field(default_factory=dict)
 
 
-def prior(c: Candidata, deflactor: float = DEFLACTOR) -> float:
+def prior(c: Candidata, deflactor: float | None = None) -> float:
+    deflactor = DEFLACTOR if deflactor is None else deflactor
     s, n = TASA_ORIGEN.get(c.origen) or TASA_TIPO.get(c.tipo, TASA_TIPO["otro"])
     return tasa_suavizada(s, n) * deflactor
 
@@ -96,7 +97,7 @@ def fdr_confirmacion(alfa: float, beta: float, pi: float) -> float:
     return a / (a + b) if a + b > 0 else 1.0
 
 
-def evaluar(c: Candidata, deflactor: float = DEFLACTOR) -> Candidata:
+def evaluar(c: Candidata, deflactor: float | None = None) -> Candidata:
     pi = prior(c, deflactor)
     fdr = fdr_confirmacion(c.alfa, c.potencia, pi)
     if c.bruto_evento is not None and c.costo_evento is not None and c.bruto_evento < MULT_COSTO * c.costo_evento:
@@ -111,7 +112,7 @@ def evaluar(c: Candidata, deflactor: float = DEFLACTOR) -> Candidata:
     return c
 
 
-def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor: float = DEFLACTOR) -> list[Candidata]:
+def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor: float | None = None) -> list[Candidata]:
     """Evalúa y ordena: primero CORRER por valor; marca FUERA_DE_PRESUPUESTO lo que no entra en k pruebas."""
     for c in cands:
         evaluar(c, deflactor)
