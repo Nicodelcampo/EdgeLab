@@ -13,6 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPA = ROOT / "docs/research/generador_ronda2_20261211/script_kaggle_enviado.py"
 CAL = ROOT / "docs/research/subastas_tesoro_20261211/subastas_tesoro.csv"
 
+def _codificar(fechas):
+    """Fechas como saltos en días desde 2007-01-01, un carácter por salto (chr(40 + salto)): el texto del notebook queda corto."""
+    import datetime as dt
+    d0 = dt.date(2007, 1, 1); prev = 0; out = []
+    for f in fechas:
+        n = (dt.date(f // 10000, f // 100 % 100, f % 100) - d0).days; g = n - prev; assert 0 < g < 80; out.append(chr(40 + g)); prev = n
+    return "".join(out)
+
+
 CUERPO = r'''
 SUBASTAS = sorted(set(_SUB))
 A = np.array([np.datetime64(f"{s//10000:04d}-{s//100%100:02d}-{s%100:02d}") for s in SUBASTAS], dtype="datetime64[D]")
@@ -137,9 +146,13 @@ def main():
     head = re.sub(r"\A(#.*\n)+", "", head)
     sub = sorted({int(r["auction_date"].replace("-", "")) for r in csv.DictReader(CAL.open(encoding="utf-8"))
                   if r["inflation_index_security"] != "Yes" and r["floating_rate"] != "Yes"})
+    dec = ("def _decodificar(t):\n    d0 = dt.date(2007, 1, 1); n = 0; out = []\n"
+           "    for ch in t:\n        n += ord(ch) - 40; d = d0 + dt.timedelta(days=n); out.append(d.year * 10000 + d.month * 100 + d.day)\n"
+           "    return out\n")
+    head = head + dec
     sys.stdout.write("# EdgeLab SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). Solo meses DESC.\n"
                      "# Generado por tools/kaggle_subastas_tesoro_20261211.py; no editar a mano.\n"
-                     + head + f"_SUB = {sub}\n" + CUERPO)
+                     + head + f"_SUB = _decodificar({_codificar(sub)!r})\n" + CUERPO)
 
 
 if __name__ == "__main__":
