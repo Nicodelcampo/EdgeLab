@@ -81,9 +81,11 @@ def main() -> int:
     d = cargar(fu, zona, desp); ops = correr(d, a.bloque, ini + L, None, L, mfin)
     ops["codigo"] = 0
     dias = set(ops.entrada); plac = []
-    for k in range(a.placebos):
+    while len(plac) < a.placebos:
         dur = mfin - ini - L; m0 = int(RNG.integers(L, 1440 - dur + 1))        # hora del rango al azar, misma duración de órdenes
-        plac.append(correr(d, a.bloque, m0, dias, L, m0 + dur).R.mean())
+        x = correr(d, a.bloque, m0, dias, L, m0 + dur)
+        if len(x) < 0.5 * len(ops): continue                                    # hora sin mercado (DAX de noche): se descarta y se sortea otra
+        plac.append(x.R.mean())
     res = AP.resumen(ops, np.array(plac)); res["costo_base_adverso"] = [cb, ca]; res["regla"] = a.regla
     out = AP.OUT; ops.to_csv(out / f"OPS_{a.regla}_{a.bloque}.csv.gz", index=False)
     (out / f"RESULTADO_{a.regla}_{a.bloque}.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")

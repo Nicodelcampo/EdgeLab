@@ -18,3 +18,4 @@ FU Retest, Donchian oro, ATR Expansion oro (DESC; REP de las 7 nominadas). Ver `
 - 2026-12-09 MEDIDO: mesetas, permutación de signo y MC de IBS-NQ, Donchian-GC, TT-NQ (RESULTADO_ROBUSTEZ.md).
 - 2026-12-10 MEDIDO: IBS10 en GC (+0,10, p 0,13) y 6E (−0,05); ninguno nominado.
 - 2026-12-10 MEDIDO: IBS día completo, salidas 0,90 y día siguiente, 5 activos (RESULTADO_IBS_DIA_COMPLETO.md).
+- RB-DE40: MEDIDO 2026-12-11, DESC +0,057 R (supera placebo de hora), REP +0,022 SIN_POTENCIA. DRB-USDJPY: REFUTADA por placebo. Ver RESULTADO_RB_DE40_DRB.md.
