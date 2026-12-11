@@ -16,3 +16,4 @@ y adverso; reglas literales de la revisión 1 de cada plantilla.
 FU Retest, Donchian oro, ATR Expansion oro (DESC; REP de las 7 nominadas). Ver `RESULTADO_LOTE2.md`.
 **Lote 2, no medido:** JP225 y canasta oficial (sin datos), DE40 ×2, USDJPY ×2; paridad de TJR/FU Retest con la plataforma.
 - 2026-12-09 MEDIDO: mesetas, permutación de signo y MC de IBS-NQ, Donchian-GC, TT-NQ (RESULTADO_ROBUSTEZ.md).
+- 2026-12-10 MEDIDO: IBS10 en GC (+0,10, p 0,13) y 6E (−0,05); ninguno nominado.
