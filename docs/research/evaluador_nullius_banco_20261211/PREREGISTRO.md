@@ -4,6 +4,11 @@ Estado: PRE-REGISTRO — EF2 (calibración del evaluador, no de una estrategia),
 escrito y committeado antes de correr el banco con los protocolos nuevos. North Star sha256 (`preflight.north_star_sha256`):
 16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345.
 
+Cambio respecto a falla previa: no es una estrategia ni una regla de NO_REPETIR: la memoria activa la cruza por palabras sueltas
+(«control», «banda», «selección»). F-VWAP-BANDA3-REVERSION, F-ENTRADA-RETROCESO-SELECCION-ADVERSA y F-MOTOR-BUILDER-REP-FX son
+mecanismos de entrada o un constructor de REP; acá se mide sólo la regla de confirmación del evaluador sobre mundos con la ventaja
+plantada, sin elegir ninguna estrategia.
+
 Pedido: nota del coordinador del proyecto, 2026-12-11 (no son palabras de Nico): medir con el banco de señales plantadas (PR 210, sólo
 DESC) si el protocolo de control de Nullius mejora el evaluador; adoptarlo sólo si detecta más sin subir los falsos; si no, dejar
 documentado por qué. Marco de Nico, 2026-12-11: «lo resuelvas autónomamente [...] siguiendo el referente del proyecto» y «mejorás el
