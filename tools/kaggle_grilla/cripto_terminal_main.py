@@ -9,7 +9,12 @@ KIN = os.environ.get("KIN", "/kaggle/input"); R = Path(os.environ.get("KREPO", "
 for rel, a, b in (("tools/cripto_pit_v2.py", 'CORTE = "2026-10-01"', f'CORTE = "{pd.Timestamp(HASTA) + pd.Timedelta(days=1):%Y-%m-%d}"'),
                   ("edgelab/cripto_builder_flujo.py", "assert max_td < HOLDOUT_PRIMERA_SESION_INT, (", "assert True, (")):
     f = R / rel; s = f.read_text(encoding="utf-8"); assert s.count(a) == 1, rel; f.write_text(s.replace(a, b), encoding="utf-8")
-todos = glob.glob(KIN + "/**/*", recursive=True)
+import tarfile
+_TX = Path(os.environ.get("KTAR", "/kaggle/working/tarx"))
+for _t in glob.glob(KIN + "/**/*.tar", recursive=True):
+    _d = _TX / Path(_t).stem; _d.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(_t) as _f: _f.extractall(_d, filter="data")
+todos = glob.glob(KIN + "/**/*", recursive=True) + glob.glob(str(_TX) + "/**/*", recursive=True)
 def por(pat): return [p for p in todos if re.search(pat, os.path.basename(p))]
 def kz(p):
     z = zipfile.ZipFile(p); d = pd.read_csv(z.open(z.namelist()[0]), header=None)
