@@ -14,3 +14,10 @@ North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e
   ≈ 35 meses para decidir. La lectura de oct–nov es la **primera del forward**: informativa, no decide; el e-proceso se actualiza mes a mes.
 - **Paridad previa:** el mismo kernel corrido localmente sobre septiembre (sólo desarrollo) reproduce la serie publicada antes de lanzar: **diferencia máxima 0,0 USD** en combo, pata 1D y pata 4H (2026-12-11).
 - **Prohibido:** usar el resultado para cambiar pesos, perfiles, universo o costos, o relanzar con otra configuración.
+
+## Decisión de Nico (2026-12-11): continuación de la apertura existente
+El protocolo admite una sola apertura por familia y `CRIPTO_COMBO_HOLDOUT_A5` ya la tenía (`cripto_combo_holdout_a5_20261205`, plan fijo
+n = 50 hasta 2026-09-30, cerrado). Nico eligió que el TERMINAL (2026-10-01 en adelante) sea la **continuación de esa misma apertura**,
+leída con el e-proceso (válido ante miradas repetidas), no una apertura nueva ni un nombre de familia distinto. La línea nueva del
+libro `HOLDOUT_VENTANAS.jsonl` lleva el mismo `cid`, `desde` 20261001 y el plan e_proceso de `PLAN_TERMINAL.json`. La regla del combo
+no cambia (congelada en el commit ec058dfb0).
