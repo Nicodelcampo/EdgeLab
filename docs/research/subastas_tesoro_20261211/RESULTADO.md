@@ -3,7 +3,8 @@
 Pre-registro: `PREREGISTRO.md` (commit 50b166ea4, contado en `TRIAL_REGISTRY_GLOBAL.jsonl`: 2 pruebas).
 Corrida: Kaggle `nicolasbuttaro/edgelab-subastas-tesoro-20261211` v1, script generado por `tools/kaggle_subastas_tesoro_20261211.py`
 en 67ca4c9ed (md5 1de133d9d5262d17e1b64a0e49a6909b). El calendario lo bajó la propia corrida de la API del Tesoro y el script exigió el
-mismo sha256 que el CSV commiteado (el `assert` pasó). Sólo meses DESC: 2.160 días, 109 meses, 2011-01-25 a 2026-07-31
+mismo sha256 que el CSV commiteado (el `assert` pasó). Desvío del pre-registro: el notebook corrió con internet (decía «sin
+internet») sólo para bajar ese calendario; las fechas son las mismas, byte a byte. Sólo meses DESC: 2.160 días, 109 meses, 2011-01-25 a 2026-07-31
 (los futuros de tasas del dataset empiezan a fines de 2010). Números crudos en `RESULTADO.json`.
 
 ## Pregunta 1, ¿gana? (LECTURA-A1)
