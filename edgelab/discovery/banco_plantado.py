@@ -28,12 +28,11 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import sparse
 
 from edgelab.holdout import a5_bloque
 
@@ -82,8 +81,6 @@ class Panel:
     ejecuciones: list
     celdas: pd.DataFrame          # corte, defn, ejec, filtro, j, n, fric_r, elegible, plantable
     A: list                       # por celda: índices de eventos (np.ndarray)
-    B_dia: sparse.csr_matrix = field(repr=False, default=None)     # (E, D)
-    B_uni: sparse.csr_matrix = field(repr=False, default=None)     # (E, U)
 
 
 def panel_desde_tabla(modulo: str, T: pd.DataFrame | None = None) -> Panel:
@@ -125,10 +122,7 @@ def panel_desde_tabla(modulo: str, T: pd.DataFrame | None = None) -> Panel:
     C = pd.DataFrame(filas)
     C["elegible"] = (C.n >= N_MIN) & (C.fric_r <= FRICCION_MAX_R)
     C["plantable"] = (C.n >= N_MIN_PLANTAR) & (C.fric_r <= FRICCION_MAX_R)
-    E = len(T)
-    B_dia = sparse.csr_matrix((np.ones(E), (np.arange(E), dia)), shape=(E, len(fechas)))
-    B_uni = sparse.csr_matrix((np.ones(E), (np.arange(E), unidad)), shape=(E, len(uni)))
-    return Panel(modulo, fechas, dia, unidad, uni_fecha, R, FR, ejs, C, A, B_dia, B_uni)
+    return Panel(modulo, fechas, dia, unidad, uni_fecha, R, FR, ejs, C, A)
 
 
 def particion_meses(fechas: np.ndarray, frac_rep: float = 2 / 9, seed: int = 20261211) -> np.ndarray:
@@ -142,15 +136,29 @@ def particion_meses(fechas: np.ndarray, frac_rep: float = 2 / 9, seed: int = 202
 
 # ------------------------------------------------------------------------------------------------------------------ réplica
 def _incidencia(P: Panel):
-    """Matriz celda × evento (una por ejecución, filas en el orden de P.celdas)."""
+    """Pares (celda, evento) de todas las celdas, en el orden de P.celdas, y conteo de eventos por celda y día (P._N_dia).
+    Sólo numpy (scipy no está en el entorno declarado: tests/test_dependencias_lock.py)."""
     if getattr(P, "_inc", None) is None:
-        E = len(P.dia_ev); rows, cols = [], []
-        for c, idx in enumerate(P.A):
-            rows.append(np.full(len(idx), c)); cols.append(idx)
-        P._inc = sparse.csr_matrix((np.ones(sum(len(x) for x in cols)), (np.concatenate(rows), np.concatenate(cols))),
-                                   shape=(len(P.A), E))
-        P._N_dia = np.asarray((P._inc @ P.B_dia).todense())
+        filas = np.concatenate([np.full(len(idx), c, np.int64) for c, idx in enumerate(P.A)])
+        cols = np.concatenate([np.asarray(idx, np.int64) for idx in P.A])
+        P._inc = (filas, cols)
+        P._N_dia = _agrupar(P, filas, cols, None, "dia")
     return P._inc
+
+
+def _agrupar(P: Panel, filas, cols, pesos, por: str, celdas=None):
+    """Suma de `pesos` (o conteo si es None) por (celda, día) o (celda, unidad fuente|fecha). `celdas` elige y ordena filas."""
+    clave = P.dia_ev if por == "dia" else P.unidad_ev
+    K = len(P.fechas) if por == "dia" else len(P.unidad_fecha)
+    if celdas is None:
+        n_c, pos = len(P.A), filas
+    else:
+        mapa = np.full(len(P.A), -1, np.int64); mapa[np.asarray(celdas)] = np.arange(len(celdas))
+        pos = mapa[filas]; m = pos >= 0
+        filas, cols, pos = filas[m], cols[m], pos[m]
+        pesos = None if pesos is None else pesos[m]
+        n_c = len(celdas)
+    return np.bincount(pos * K + clave[cols], weights=pesos, minlength=n_c * K).reshape(n_c, K).astype(float)
 
 
 def replica(P: Panel, efecto: float, rng: np.random.Generator, mundo: str = "realista"):
@@ -171,16 +179,9 @@ def replica(P: Panel, efecto: float, rng: np.random.Generator, mundo: str = "rea
 
 def sumas(P: Panel, Y: np.ndarray, por: str = "dia"):
     """(celdas × días) o (celdas × unidades): suma de R neto de cada celda."""
-    inc = _incidencia(P)
-    B = P.B_dia if por == "dia" else P.B_uni
-    out = np.zeros((len(P.A), B.shape[1]))
+    filas, cols = _incidencia(P)
     js = P.celdas.j.to_numpy()
-    for j in range(Y.shape[1]):
-        rows = np.flatnonzero(js == j)
-        if not len(rows): continue
-        y = np.nan_to_num(Y[:, j])
-        out[rows] = np.asarray((inc[rows].multiply(y[None, :]) @ B).todense())
-    return out
+    return _agrupar(P, filas, cols, np.nan_to_num(Y[cols, js[filas]]), por)
 
 
 def verdad(P: Panel, info: dict) -> np.ndarray:
@@ -220,8 +221,8 @@ def cadena_tablas(P, Y, rep_mask, rng, n_perm=2000, mde_max=0.1):
     # confirmación UNA vez en pseudo-REP, unidad fuente|fecha como banco_eventos.estabilidad
     Su = sumas(P, Y, "uni")[hip]
     rep_u = np.isin(P.unidad_fecha, P.fechas[rep_mask])
-    inc = _incidencia(P)
-    Nu = np.asarray((inc[hip] @ P.B_uni).todense())[:, rep_u]
+    filas, cols = _incidencia(P)
+    Nu = _agrupar(P, filas, cols, None, "uni", celdas=hip)[:, rep_u]
     Su = Su[:, rep_u]
     fu = P.unidad_fecha[rep_u]
     F = rng.choice(np.array([-1.0, 1.0]), (n_perm, Su.shape[1]))

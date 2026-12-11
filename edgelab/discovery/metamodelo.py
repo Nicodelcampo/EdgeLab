@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 from edgelab.discovery.banco_plantado import RASGOS
 
@@ -56,7 +55,7 @@ def auc(y, s) -> float:
     n1 = y.sum(); n0 = len(y) - n1
     if n1 == 0 or n0 == 0:
         return float("nan")
-    r = stats.rankdata(s)
+    r = pd.Series(s).rank(method="average").to_numpy()   # rangos promedio en empates (como scipy.stats.rankdata)
     return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 

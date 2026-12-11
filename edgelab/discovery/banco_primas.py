@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from edgelab.research.motor_regimen_2etapas import _t_ppf_scalar, _t_sf_scalar   # t de Student sin scipy (no está en el entorno)
 
 from edgelab.holdout import a5_meses
 
@@ -40,8 +40,19 @@ def _t_col(X):
     return m / (s / np.sqrt(np.maximum(n, 2))), n
 
 
+def _t_sf(t, df):
+    """P(T >= t) de Student, elemento a elemento."""
+    t, df = np.broadcast_arrays(np.asarray(t, float), np.asarray(df, int))
+    return np.array([_t_sf_scalar(float(a), int(b)) for a, b in zip(t.ravel(), df.ravel())]).reshape(t.shape)
+
+
+def _t_crit(alpha, df):
+    """Valor crítico de una cola: P(T >= t_crit) = alpha."""
+    return _t_ppf_scalar(1.0 - alpha, int(df))
+
+
 def _p_dos_colas(t, n):
-    return 2 * stats.t.sf(np.abs(t), np.maximum(n - 1, 1))
+    return 2 * _t_sf(np.abs(t), np.maximum(n - 1, 1))
 
 
 def _bh(p, q):
@@ -83,13 +94,13 @@ def correr_primas(R: pd.DataFrame, sharpes=(0.0, 0.3, 0.5, 0.8), reps=2000, anio
             # prespecificada: la primera verdadera, signo conocido (bajo Sharpe 0 mide el falso positivo de una hipótesis)
             j = verdaderas[0]
             t, n = _t_col(signo[0] * X[:, [j]])
-            filas.append(dict(sharpe=sh, rep=r, protocolo="prespecificada", meses=int(n[0]), descubiertas=int(t[0] > stats.t.isf(alpha, n[0] - 1)),
-                              verdaderas=int(t[0] > stats.t.isf(alpha, n[0] - 1) and sh > 0), detecto=bool(t[0] > stats.t.isf(alpha, n[0] - 1) and sh > 0)))
+            filas.append(dict(sharpe=sh, rep=r, protocolo="prespecificada", meses=int(n[0]), descubiertas=int(t[0] > _t_crit(alpha, n[0] - 1)),
+                              verdaderas=int(t[0] > _t_crit(alpha, n[0] - 1) and sh > 0), detecto=bool(t[0] > _t_crit(alpha, n[0] - 1) and sh > 0)))
             # canasta: las verdaderas a volatilidad igual, con su signo
             Z = signo * X[:, verdaderas] / sd[verdaderas]
             c = np.nanmean(Z, 1)
             t, n = _t_col(c[:, None])
-            pasa = bool(t[0] > stats.t.isf(alpha, n[0] - 1))
+            pasa = bool(t[0] > _t_crit(alpha, n[0] - 1))
             filas.append(dict(sharpe=sh, rep=r, protocolo=f"canasta_{len(verdaderas)}", meses=int(n[0]), descubiertas=int(pasa),
                               verdaderas=int(pasa and sh > 0), detecto=pasa and sh > 0))
             # búsqueda: todas las primas disponibles, BH dos colas
@@ -104,7 +115,7 @@ def correr_primas(R: pd.DataFrame, sharpes=(0.0, 0.3, 0.5, 0.8), reps=2000, anio
             t1, n1 = _t_col(Xd[~m_rep])
             dec1 = _bh(_p_dos_colas(t1, n1), q)
             t2, n2 = _t_col(Xd[m_rep] * np.sign(t1))
-            p2 = stats.t.sf(t2, np.maximum(n2 - 1, 1))
+            p2 = _t_sf(t2, np.maximum(n2 - 1, 1))
             dec2 = dec1 & (p2 <= alpha)
             v = int((dec2 & es_v[disp]).sum()) if sh > 0 else 0
             filas.append(dict(sharpe=sh, rep=r, protocolo="busqueda_rep", meses=int(np.median(n1 + n2)), descubiertas=int(dec2.sum()),

@@ -3,12 +3,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-pytest.importorskip("scipy")
-
-from edgelab.discovery import banco_plantado as BP  # noqa: E402
-from edgelab.discovery import banco_primas as BQ  # noqa: E402
-from edgelab.discovery import metamodelo as MM  # noqa: E402
-from edgelab.holdout import a5_bloque, a5_meses  # noqa: E402
+from edgelab.discovery import banco_plantado as BP
+from edgelab.discovery import banco_primas as BQ
+from edgelab.discovery import metamodelo as MM
+from edgelab.holdout import a5_bloque, a5_meses
 
 MOD = "edgelab.research.reversion_extremos_mc"
 
