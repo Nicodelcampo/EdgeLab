@@ -6,7 +6,7 @@ Acta: docs/research/cripto_combo_holdout_a5_20261205/ACTA_TERMINAL.md."""
 import base64, io, json, subprocess, sys, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-FAMILIA = "CRIPTO_COMBO_HOLDOUT_A5"; CID = "cripto_combo_holdout_a5_20261205"  # continuación de la apertura existente (decisión de Nico 2026-12-11); ACTA = "docs/research/cripto_combo_holdout_a5_20261205/ACTA_TERMINAL.md"
+FAMILIA = "CRIPTO_COMBO_HOLDOUT_A5"; CID = "cripto_combo_holdout_a5_20261205"; ACTA = "docs/research/cripto_combo_holdout_a5_20261205/ACTA_TERMINAL.md"  # CID: continuación de la apertura existente (Nico 2026-12-11)
 KS = "nicolasbuttaro/edgelab-cripto-terminal"; OUT = ROOT / "docs/research/cripto_combo_holdout_a5_20261205/terminal"
 DS = ["nicolasbuttaro/edgelab-cripto-pit-desarrollo", "nicolasbuttaro/edgelab-cripto-terminal-sellado"]
 STUB = "def exigir_contada(*a, **k):\n    return None  # en el kernel el conteo se exige localmente antes de abrir\n"
@@ -29,7 +29,12 @@ def abrir(commit, desde="2026-10-01", hasta="2026-11-30"):
     from edgelab.research import holdout_ventanas as HV
     plan = json.loads((ROOT / "docs/research/cripto_combo_holdout_a5_20261205/PLAN_TERMINAL.json").read_text())
     if (pr := HV.problemas(FAMILIA, 20261001, CID)): raise SystemExit("no se abre: " + "; ".join(pr))
-    HV.registrar_apertura(FAMILIA, CID, 20261001, n_fijo=0, plan=plan)
+    if not any(r.get("tipo") == "continuacion" and r["cid"] == CID for r in HV.leer()):     # misma apertura: registrar_apertura sería no-op
+        with HV.LIBRO.open("a", encoding="utf-8", newline="
+") as f:
+            f.write(json.dumps(dict(tipo="continuacion", familia=FAMILIA, cid=CID, desde=20261001, plan=plan, acta=ACTA,
+                                    decision="Nico 2026-12-11: TERMINAL como continuación con e-proceso", ts=time.time()), ensure_ascii=False) + "
+")
     k = construir(dict(DESDE=desde, HASTA=hasta, ACTA_JSON=json.dumps(dict(acta=ACTA, commit=commit, familia=FAMILIA, cid=CID))))
     slug = f"{KS}-{hasta.replace('-', '')}"
     cmd = [sys.executable, "tools/kaggle_kernel.py", "push", "--slug", slug, "--title", f"edgelab cripto terminal {hasta}", "--script", str(k)]
