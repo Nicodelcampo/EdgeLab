@@ -38,6 +38,14 @@ Curva de evento (descriptiva, 321 subastas con los 13 días en DESC, desvíos di
 más negativos (ZN −0,12 y −0,08; ZB −0,14 y −0,11), el día de la subasta queda en cero y el +1 sube (+0,04). Tiene el signo de Lou, Yan
 y Zhang (2013), pero chico: unos 0,2 desvíos en el ciclo, y la vuelta posterior no se sostiene después del día +1.
 
+## Nota de costos (encontrada después de correr)
+
+El pre-registro fijó costos propios (base: medio tick + 2,5 USD por pata; adverso: 1,5 ticks + 2,5 USD), más livianos que los
+canónicos de `edgelab/costos.py`. Con los canónicos (spreads de ZN y ZB todavía ESTIMADOS, K33) la fricción ida y vuelta es 3,17 ticks
+en ZN y 3,09 en ZB, unos 0,025 puntos por pata en ZN: equivale a nuestro escenario adverso. Con costo canónico base, V1 queda cerca de
++0,08 desvíos por mes, no +0,37. El veredicto no cambia (NO_CONCLUYENTE), pero el forward de V1 se mide con costo canónico, y la parte
+fuera de fin de mes (+0,12 con costo liviano) probablemente no paga el canónico. Los lotes siguientes usan `edgelab/costos.py`.
+
 ## Decisión (tabla `decidir` de LECTURA-A1)
 
 - V1: NO_CONCLUYENTE con prior económico + ACIERTO → `FORWARD_REGLA`. Recomendación al hilo del forward: seguir la regla V1 congelada
