@@ -101,7 +101,10 @@ import numpy as np, pandas as pd, pyarrow as pa, pyarrow.parquet as pq, pyarrow.
 OUT = os.environ.get("SALIDA", "/kaggle/working"); ENTRADA = os.environ.get("ENTRADA", "/kaggle/input")
 os.makedirs(OUT + "/m1", exist_ok=True)
 SOLO = [s for s in os.environ.get("SOLO", "").split(",") if s] or GRUPO or []
-HILOS = int(os.environ.get("HILOS", "16"))
+HILOS = int(os.environ.get("HILOS", str(CONF.get("hilos", 16))))
+LADOS = tuple(CONF.get("lados", ("BID", "ASK")))
+DESDE = CONF.get("desde")                       # YYYYMMDD: arranque fijo (sin sondeo) cuando el servidor corta pedidos
+PLAZO = time.time() + 3600 * CONF["plazo_horas"] if CONF.get("plazo_horas") else None
 URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y:04d}/{m:02d}/{d:02d}/{lado}_candles_min_1.bi5"
 REC = np.dtype([("t", ">u4"), ("o", ">i4"), ("c", ">i4"), ("l", ">i4"), ("h", ">i4"), ("v", ">f4")])
 T0 = time.time()
@@ -124,6 +127,7 @@ def sesion(ts_ns):
 
 def bajar(url):
     for i in range(7):
+        if PLAZO and time.time() > PLAZO: return None
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40)
             return r.read()
@@ -176,7 +180,7 @@ def orden_ok(a):
     return float(((l <= np.minimum(o, c)) & (h >= np.maximum(o, c))).mean())
 
 def bajar_simbolo(s):
-    t0 = time.time(); ini = primer_mes(s)
+    t0 = time.time(); ini = fecha(DESDE) if DESDE else primer_mes(s)
     if ini is None: return dict(simbolo=s, estado="SIN_DATOS")
     dias = []
     d = ini
@@ -184,7 +188,7 @@ def bajar_simbolo(s):
         f, f1 = ent(d), ent(d + dt.timedelta(days=1))
         if d.weekday() != 5 and (f in GUARDA or f1 in GUARDA): dias.append(d)
         d += dt.timedelta(days=1)
-    tareas = [(d, lado) for d in dias for lado in ("BID", "ASK")]
+    tareas = [(d, lado) for d in reversed(dias) for lado in LADOS]          # de lo más reciente hacia atrás: si se acaba el plazo queda lo nuevo
     res, fallas = {}, []
     with cf.ThreadPoolExecutor(HILOS) as ex:
         fut = {ex.submit(dia, s, d, lado): (d, lado) for d, lado in tareas}
@@ -193,6 +197,7 @@ def bajar_simbolo(s):
             if a is None: fallas.append(k)
             else: res[k] = a
     for k in list(fallas):                                    # segundo intento, en serie
+        if PLAZO and time.time() > PLAZO: break
         a = dia(s, *k)
         if a is not None: res[k] = a; fallas.remove(k)
     partes = {"BID": [], "ASK": []}
@@ -205,6 +210,7 @@ def bajar_simbolo(s):
     B = pd.concat(partes["BID"]).sort_values("ts").drop_duplicates("ts")
     A = pd.concat(partes["ASK"]).sort_values("ts").drop_duplicates("ts") if partes["ASK"] else B.iloc[:0]
     dv = divisor(s, B.to_records(index=False).astype([("ts", "i8"), ("o", "i4"), ("h", "i4"), ("l", "i4"), ("c", "i4"), ("v", "f4")]))
+    if not len(A): A = B.iloc[:0].copy()
     M = B.merge(A, on="ts", how="outer", suffixes=("_bid", "_ask")).sort_values("ts")
     M = M[(M.v_bid.fillna(0) > 0) | (M.v_ask.fillna(0) > 0)]          # minuto sin ticks en ningún lado = sin vela
     ses = sesion(M.ts.to_numpy())
@@ -214,7 +220,7 @@ def bajar_simbolo(s):
     assert int(M.ts.max()) < 1_790_805_600_000_000_000, "una vela pasó la frontera de desarrollo"
     assert set(np.unique(lab)) <= {"DESC", "REP"}
     D = pd.DataFrame(dict(ts_utc=pd.to_datetime(M.ts.to_numpy(), utc=True), sesion=ses, particion=pd.Categorical(lab, ["DESC", "REP"])))
-    for lado in ("bid", "ask"):
+    for lado in [x.lower() for x in LADOS]:
         for k in "ohlc":
             D[f"{k}_{lado}"] = (M[f"{k}_{lado}"].to_numpy(float) / dv)
         D[f"v_{lado}"] = M[f"v_{lado}"].to_numpy(np.float32)
@@ -224,8 +230,10 @@ def bajar_simbolo(s):
     sha = hashlib.sha256(open(ruta, "rb").read()).hexdigest()
     # calidad (agregados, sin precios)
     bid_ok = orden_ok(np.rec.fromarrays([B.o, B.c, B.l, B.h, B.v], names="o,c,l,h,v"))
-    mid = (D.c_bid + D.c_ask) / 2
-    spr = ((D.c_ask - D.c_bid) / mid * 1e4).replace([np.inf, -np.inf], np.nan)
+    if "c_ask" not in D: D_ask = pd.Series(np.nan, index=D.index)
+    else: D_ask = D.c_ask
+    mid = D.c_bid if "c_ask" not in D else (D.c_bid + D.c_ask) / 2
+    spr = ((D_ask - D.c_bid) / mid * 1e4).replace([np.inf, -np.inf], np.nan)
     r1 = np.log(mid).diff()
     r1[D.sesion.ne(D.sesion.shift())] = np.nan
     porses = D.groupby("sesion").size()
@@ -235,10 +243,10 @@ def bajar_simbolo(s):
              sesiones_desc=int(D.loc[D.particion == "DESC", "sesion"].nunique()), sesiones_rep=int(D.loc[D.particion == "REP", "sesion"].nunique()),
              minutos_mediana_sesion_habil=float(porses[dias_sem].median()), sesiones_habiles_cortas=int((porses[dias_sem] < 0.5 * porses[dias_sem].median()).sum()),
              orden_ohlc_ok=bid_ok, ohlc_incoherente_bid=int(((D.l_bid > D[["o_bid", "c_bid"]].min(axis=1) + 1e-12) | (D.h_bid < D[["o_bid", "c_bid"]].max(axis=1) - 1e-12)).sum()),
-             sin_ask=int(D.c_ask.isna().sum()), sin_bid=int(D.c_bid.isna().sum()),
+             sin_ask=int(D_ask.isna().sum()), sin_bid=int(D.c_bid.isna().sum()),
              spread_bps_mediana=float(spr.median()), spread_bps_p95=float(spr.quantile(0.95)), spread_negativo=int((spr < 0).sum()),
              saltos_1m_mayores_5pct=int((r1.abs() > 0.05).sum()), duplicados=int(D.ts_utc.duplicated().sum()),
-             dias_pedidos=len(dias), archivos_fallidos=len(fallas), segundos=round(time.time() - t0, 1))
+             dias_pedidos=len(dias), lados=list(LADOS), archivos_fallidos=len(fallas), dias_sin_bid=int(sum(1 for d in dias if (d, "BID") not in res)), segundos=round(time.time() - t0, 1))
     return q
 
 # ------------------------------------------------------------------------------------------------ lectura filtrada de lo que ya existe
@@ -280,7 +288,7 @@ def validar_existente(s, ref):
         info.update(solapan=int(len(comun)), solo_mio=int(len(mio.index.difference(T.index))), solo_existente=int(len(T.index.difference(mio.index))))
         for c in cand:
             x = T.loc[comun, c].to_numpy(float)
-            for mc in ("c_bid", "c_ask"):
+            for mc in [m for m in ("c_bid", "c_ask") if m in mio]:
                 y = mio.loc[comun, mc].to_numpy(float); rel = pd.Series(np.abs(x - y) / y * 1e4)
                 info[f"{c}_vs_{mc}"] = dict(iguales_1e7=float((np.abs(x - y) <= 1e-7 * y).mean()) if len(y) else None,
                                             dif_bps_mediana=float(rel.median()) if len(rel) else None, dif_bps_p99=float(rel.quantile(0.99)) if len(rel) else None)
@@ -289,8 +297,8 @@ def validar_existente(s, ref):
 
 def triangular(cruce, p1, p2, modo):
     def m(s):
-        D = pd.read_parquet(f"{OUT}/m1/{s}_m1.parquet", columns=["ts_utc", "c_bid", "c_ask"]).set_index("ts_utc")
-        return (D.c_bid + D.c_ask) / 2
+        D = pd.read_parquet(f"{OUT}/m1/{s}_m1.parquet").set_index("ts_utc")
+        return (D.c_bid + D.c_ask) / 2 if "c_ask" in D else D.c_bid
     X, A, B = m(cruce), m(p1), m(p2)
     idx = X.index.intersection(A.index).intersection(B.index)
     imp = A[idx] * B[idx] if modo == "mul" else A[idx] / B[idx]
@@ -315,7 +323,8 @@ def yahoo(ticker, a, b):
 
 def validar_indice(s):
     _, _, tk, zona, hora = INFO[s]
-    D = pd.read_parquet(f"{OUT}/m1/{s}_m1.parquet", columns=["ts_utc", "c_bid", "c_ask"])
+    D = pd.read_parquet(f"{OUT}/m1/{s}_m1.parquet")
+    if "c_ask" not in D: D["c_ask"] = D.c_bid
     loc = D.ts_utc.dt.tz_convert(zona)
     D["fl"] = loc.dt.tz_localize(None).dt.normalize()
     hh, mm = map(int, hora.split(":"))
@@ -381,11 +390,17 @@ print("RESUMEN " + json.dumps(RES, default=str), flush=True)
 '''
 
 
-def armar(solo=None) -> str:
+def armar(solo=None, conf=None) -> str:
+    conf = conf or {}
     tr = tramos()
+    if conf.get("desde"):            # con arranque fijo, los tramos anteriores no sirven: se dejan afuera para achicar el script
+        tr = [x for x in tr if x[1] >= conf["desde"]]
+    sim = {k: v for k, v in SIMBOLOS.items() if not solo or k in solo}
+    val = {k: v for k, v in VALIDAR.items() if k in sim}
+    tri = {k: v for k, v in TRIANGULOS.items() if {k, *v[:2]} <= set(sim)}
     cab = ("# EdgeLab: M1 bid/ask de Dukascopy para los mercados que faltan (sólo sesiones DESC y REP de A5). Armado por "
            "tools/kaggle_datos_crudos_20261211.py; no editar a mano.\n"
-           f"TRAMOS = {tr!r}\nSIMBOLOS = {SIMBOLOS!r}\nVALIDAR = {VALIDAR!r}\nTRIANGULOS = {TRIANGULOS!r}\nGRUPO = {solo!r}\n")
+           f"TRAMOS = {tr!r}\nSIMBOLOS = {sim!r}\nVALIDAR = {val!r}\nTRIANGULOS = {tri!r}\nGRUPO = {solo!r}\nCONF = {conf!r}\n")
     sha = hashlib.sha256((cab + CUERPO).encode()).hexdigest()
     texto = cab + f"CODIGO_SHA = {json.dumps(sha)}\n" + CUERPO
     m = PALABRAS_VEDADAS.search(texto)
@@ -395,6 +410,12 @@ def armar(solo=None) -> str:
     return texto
 
 
+CONFS = {  # Dukascopy corta ~la mitad de los pedidos que salen de Kaggle (sondeo del 2026-12-11): un índice por notebook, sólo BID,
+           # desde 2016 (como el DAX que ya está), de lo reciente hacia atrás y con plazo para cerrar antes del límite de 12 h de Kaggle
+    "fra": (["FRAIDXEUR"], dict(hilos=6, lados=["BID"], desde=20160101, plazo_horas=10.5)),
+    "hkg": (["HKGIDXHKD"], dict(hilos=6, lados=["BID"], desde=20160101, plazo_horas=10.5)),
+    "aus": (["AUSIDXAUD"], dict(hilos=6, lados=["BID"], desde=20160101, plazo_horas=10.5)),
+}
 GRUPOS = {  # dos notebooks en paralelo; los mayores van con los cruces porque la triangulación los necesita juntos
     "a": ["FRAIDXEUR", "HKGIDXHKD", "AUSIDXAUD", "EURJPY", "GBPJPY", "AUDJPY", "CADJPY", "CHFJPY", "NZDJPY",
           "EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "NZDUSD", "USDCAD", "USDCHF"],
@@ -403,4 +424,5 @@ GRUPOS = {  # dos notebooks en paralelo; los mayores van con los cruces porque l
 
 if __name__ == "__main__":
     g = sys.argv[1] if len(sys.argv) > 1 else ""
-    sys.stdout.write(armar(GRUPOS[g] if g else None))
+    if g in CONFS: sys.stdout.write(armar(*CONFS[g]))
+    else: sys.stdout.write(armar(GRUPOS[g] if g else None))
