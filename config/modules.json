@@ -1055,6 +1055,34 @@
         "tests/research/test_roll_nt8.py",
         "tests/research/test_conexion_fabrica_20261205.py"
       ]
+    },
+    {
+      "id": "generador-prior-asignador",
+      "name": "Asignador de presupuesto de pruebas del generador",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Antes de gastar una prueba decide CORRER, SUBIR_N, BAJA_PRIOR o COSTO_ALTO por candidata con tasa base de la fuente, potencia medida antes, FDR de una confirmación y costo por evento contra bruto esperado; mide la concentración de la cartera.",
+      "paths": [
+        "edgelab/generador_prior/__init__.py",
+        "edgelab/generador_prior/presupuesto.py",
+        "edgelab/generador_prior/concentracion.py"
+      ],
+      "inputs": [
+        "metadatos declarados de cada candidata",
+        "docs/research/generador_ronda2_20261211/MAPA_POTENCIA.json",
+        "config/costos/costos_canonicos.json"
+      ],
+      "outputs": [
+        "cola ordenada de candidatas con su decisión"
+      ],
+      "depends_on": [
+        "config-core"
+      ],
+      "doc": "docs/research/generador_ronda2_20261211/RONDA2.md",
+      "tests": [
+        "tests/generador_prior/test_presupuesto.py",
+        "tests/generador_prior/test_concentracion.py"
+      ]
     }
   ],
   "unowned_ok": [
