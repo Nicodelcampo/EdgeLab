@@ -102,7 +102,42 @@ def _subastas_compactas(sub: list) -> str:
     """El calendario como días corridos entre subastas (1.446 fechas en ~3 KB en vez de ~14 KB): el notebook lo reconstruye igual."""
     d = pd.to_datetime([str(x) for x in sub]); dif = [0] + [int(v) for v in (d[1:] - d[:-1]).days]
     return ("import numpy as np" + chr(10) + "import pandas as pd" + chr(10) + f"_D = pd.Timestamp('{d[0].date()}') + pd.to_timedelta(np.cumsum([{','.join(map(str, dif))}]), unit='D')" + chr(10)
-            + "SUBASTAS = [int(x.strftime('%Y%m%d')) for x in _D]")
+            + "SUBASTAS = [int(x.strftime('%Y%m%d')) for x in _D]" + chr(10)
+            + f"assert len(SUBASTAS) == {len(sub)} and SUBASTAS[-1] == {sub[-1]}, (len(SUBASTAS), SUBASTAS[-1])")
+
+
+USA_DE_TRANSFERIR = ("peso_vol", "vol20", "phi", "matriz_eventos", "n_efectivo", "canasta", "ganancia_n", "medir_mecanismo",
+                     "fecha_operativa", "filtrar_desc", "_consecutivas", "sesiones_con_roll")
+
+
+def _transferir_recortado() -> str:
+    """`transferir` con sólo lo que usa esta medición. De `medir_mecanismo` se saca el bloque por mercado y la contracción
+    jerárquica entre clases: el script reporta su propio `por_mercado` y con una sola clase (tasas) no hay nada que contraer."""
+    import ast
+    arbol = ast.parse(KT.fuente(T)); cuerpo = []
+    for n in arbol.body:
+        if isinstance(n, ast.ImportFrom) and n.module == "dataclasses":
+            continue
+        if isinstance(n, (ast.Import, ast.ImportFrom)) or (isinstance(n, ast.Assign) and ast.unparse(n).startswith("VOL_OBJETIVO")):
+            cuerpo.append(n)
+        elif isinstance(n, ast.FunctionDef) and n.name in USA_DE_TRANSFERIR:
+            if n.name == "medir_mecanismo":
+                fuera = ("por = ", "for s in X.columns", "est = ", "for c in (", "k = contraer")
+                n.body = [b for b in n.body if not ast.unparse(b).startswith(fuera)]
+                ret = n.body[-1].value
+                ret.keywords = [kw for kw in ret.keywords if kw.arg not in ("por_mercado", "contraccion")]
+            cuerpo.append(n)
+    arbol.body = cuerpo
+    return ast.unparse(arbol)
+
+
+_HUELLA = ("hashlib.sha256((SRC_AUDIT + SRC_ROLL + SRC_GRILLA + SRC_LECTURA + SRC_TRANSFERIR + SRC_LITERATURA"
+           " + json.dumps([TRAMOS, FRIC, SUBASTAS])).encode()).hexdigest()")
+
+
+def _huella(ns: dict) -> str:
+    import hashlib
+    return eval(_HUELLA, {"hashlib": hashlib, "json": json, **ns})
 
 
 def armar() -> str:
@@ -117,9 +152,14 @@ def armar() -> str:
            KT._cadena("SRC_AUDIT", "import numpy as np" + chr(10) + KT.fuente(KT.inspect.getsource(audit.benjamini_hochberg))),
            KT._cadena("SRC_ROLL", KT.fuente(roll_nt8, ("detectar_rolls", "ajustar"))),
            KT._cadena("SRC_GRILLA", KT.fuente(diagnostico_grilla, ("numero_efectivo", "diagnostico"))),
-           KT._cadena("SRC_LECTURA", KT.fuente(lectura_dos_preguntas)), KT._cadena("SRC_TRANSFERIR", KT.fuente(T)),
+           KT._cadena("SRC_LECTURA", KT.fuente(lectura_dos_preguntas)), KT._cadena("SRC_TRANSFERIR", _transferir_recortado()),
            KT._cadena("SRC_LITERATURA", KT.fuente(LIT))]
-    txt = "\n".join(cab) + "\n" + KT.fuente(CUERPO)
+    ns = {}; exec("\n".join(cab), ns)                                 # huella de lo que se copia a mano al puente: si una letra cambia, el
+    huella = _huella(ns)                                               # notebook se detiene antes de leer un precio
+    cab.append("import hashlib, json" + chr(10) + "assert " + _HUELLA + f" == {huella!r}, 'el script no es el del repo'")
+    cuerpo = KT.fuente(CUERPO)
+    cuerpo = "\n".join(l for l in cuerpo.split("\n") if not l.startswith("DESDE = "))   # sólo lo usa la transferencia
+    txt = "\n".join(cab) + "\n" + cuerpo
     malas = KT.PALABRAS_VEDADAS.findall(txt)
     if malas: raise SystemExit(f"el script menciona palabras que el puente rechaza: {sorted(set(malas))}")
     return txt
