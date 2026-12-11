@@ -98,6 +98,13 @@ if __name__ == "__main__":
 '''
 
 
+def _subastas_compactas(sub: list) -> str:
+    """El calendario como días corridos entre subastas (1.446 fechas en ~3 KB en vez de ~14 KB): el notebook lo reconstruye igual."""
+    d = pd.to_datetime([str(x) for x in sub]); dif = [0] + [int(v) for v in (d[1:] - d[:-1]).days]
+    return ("import numpy as np" + chr(10) + "import pandas as pd" + chr(10) + f"_D = pd.Timestamp('{d[0].date()}') + pd.to_timedelta(np.cumsum([{','.join(map(str, dif))}]), unit='D')" + chr(10)
+            + "SUBASTAS = [int(x.strftime('%Y%m%d')) for x in _D]")
+
+
 def armar() -> str:
     with costos.estimados_permitidos(PRE):
         fric = {s: costos.friccion_rt_puntos(s) for s in LIT.CANASTA}
@@ -106,7 +113,7 @@ def armar() -> str:
     sub = sorted({int(x.replace("-", "")) for x in pd.read_csv(ROOT / LIT.CALENDARIO)["auction_date"]})
     cab = ["# EdgeLab: SUBASTA_TESORO, medicion pre-registrada (" + PRE + ").",
            "# Generado por tools/kaggle_subasta_tesoro_20261211.py; no editar a mano.",
-           f"PRE = {PRE!r}", f"TRAMOS = {json.dumps(KT.tramos_desc())}", f"FRIC = {json.dumps(fric)}", f"SUBASTAS = {json.dumps(sub)}",
+           f"PRE = {PRE!r}", f"TRAMOS = {json.dumps(KT.tramos_desc())}", f"FRIC = {json.dumps(fric)}", _subastas_compactas(sub),
            KT._cadena("SRC_AUDIT", "import numpy as np" + chr(10) + KT.fuente(KT.inspect.getsource(audit.benjamini_hochberg))),
            KT._cadena("SRC_ROLL", KT.fuente(roll_nt8, ("detectar_rolls", "ajustar"))),
            KT._cadena("SRC_GRILLA", KT.fuente(diagnostico_grilla, ("numero_efectivo", "diagnostico"))),
