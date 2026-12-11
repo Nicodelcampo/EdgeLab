@@ -1,0 +1,491 @@
+{
+ "campaña": "EVALUADOR_NULLIUS_DIAS_20261211",
+ "familia": "EVALUADOR_NULLIUS",
+ "pruebas": 3,
+ "codigo": {
+  "rama": "6371d13ae59ce6c7ed4f8358fde5c004c54702b3",
+  "banco_pr210": "8a19862224db8b299f3431fa76ab3d4823a3c66a"
+ },
+ "corrida": "nube de Duet, 1018 s (Kaggle: cuenta principal con 5 sesiones ocupadas)",
+ "B_control": 10000,
+ "repite_corrida_anterior": "sí: las 21.600 filas de E, E0, N, N_ctrl, N_rec y E0_np son idénticas a evaluador_nullius_banco_20261211",
+ "decision": {
+  "potencia": {
+   "Z_ctrl-E0": {
+    "a": "Z_ctrl",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.0275,
+    "lo": 0.0,
+    "hi": 0.0575
+   },
+   "Z_rec-E0": {
+    "a": "Z_rec",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.02,
+    "lo": -0.0075,
+    "hi": 0.0475
+   },
+   "Z_ctrl-E": {
+    "a": "Z_ctrl",
+    "b": "E",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.2475,
+    "lo": 0.2025,
+    "hi": 0.2925
+   },
+   "Z_ctrl-N_ctrl": {
+    "a": "Z_ctrl",
+    "b": "N_ctrl",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": -0.0925,
+    "lo": -0.13,
+    "hi": -0.055
+   },
+   "Z_rec-Z_ctrl": {
+    "a": "Z_rec",
+    "b": "Z_ctrl",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": -0.0075,
+    "lo": -0.03,
+    "hi": 0.015
+   },
+   "Z-Z_ctrl": {
+    "a": "Z",
+    "b": "Z_ctrl",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": -0.0125,
+    "lo": -0.025,
+    "hi": -0.0025
+   }
+  },
+  "falsos": {
+   "Z_ctrl-E0@neto_cero": {
+    "a": "Z_ctrl",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.035,
+    "lo": 0.02,
+    "hi": 0.05125
+   },
+   "Z_rec-E0@neto_cero": {
+    "a": "Z_rec",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0275,
+    "lo": 0.01375,
+    "hi": 0.04125
+   },
+   "Z_ctrl-E@neto_cero": {
+    "a": "Z_ctrl",
+    "b": "E",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.08625,
+    "lo": 0.06625,
+    "hi": 0.10625
+   },
+   "Z_ctrl-N_ctrl@neto_cero": {
+    "a": "Z_ctrl",
+    "b": "N_ctrl",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.04875,
+    "lo": 0.03125,
+    "hi": 0.0675
+   },
+   "Z_rec-Z_ctrl@neto_cero": {
+    "a": "Z_rec",
+    "b": "Z_ctrl",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0075,
+    "lo": -0.02,
+    "hi": 0.005
+   },
+   "Z-Z_ctrl@neto_cero": {
+    "a": "Z",
+    "b": "Z_ctrl",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0125,
+    "lo": -0.02125,
+    "hi": -0.005
+   },
+   "Z_ctrl-E0@realista": {
+    "a": "Z_ctrl",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.035,
+    "lo": 0.0225,
+    "hi": 0.04875
+   },
+   "Z_rec-E0@realista": {
+    "a": "Z_rec",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0175,
+    "lo": 0.0075,
+    "hi": 0.02875
+   },
+   "Z_ctrl-E@realista": {
+    "a": "Z_ctrl",
+    "b": "E",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.05125,
+    "lo": 0.03625,
+    "hi": 0.0675
+   },
+   "Z_ctrl-N_ctrl@realista": {
+    "a": "Z_ctrl",
+    "b": "N_ctrl",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0125,
+    "lo": -0.0275,
+    "hi": 0.00125
+   },
+   "Z_rec-Z_ctrl@realista": {
+    "a": "Z_rec",
+    "b": "Z_ctrl",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0175,
+    "lo": -0.02875,
+    "hi": -0.0075
+   },
+   "Z-Z_ctrl@realista": {
+    "a": "Z",
+    "b": "Z_ctrl",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "fdr_010": {
+   "E": 0.0,
+   "E0": 0.009594882729211088,
+   "E0_np": 0.010856453558504222,
+   "N": 0.030204962243797196,
+   "N_ctrl": 0.02635542168674699,
+   "N_rec": 0.019652305366591082,
+   "Z": 0.013001083423618635,
+   "Z_ctrl": 0.011363636363636364,
+   "Z_rec": 0.009737098344693282
+  },
+  "Z_ctrl_vs_E0": {
+   "detecta_mas": false,
+   "sin_subir_falsos": false,
+   "fdr_ok": true,
+   "cumple": false
+  },
+  "Z_rec_vs_E0": {
+   "detecta_mas": false,
+   "sin_subir_falsos": false,
+   "fdr_ok": true,
+   "cumple": false
+  },
+  "adoptar_Z_ctrl": false,
+  "adoptar_Z_rec": false,
+  "recortada_pierde_en_familias": 2,
+  "vuelve_la_media": false,
+  "puertas_nullius": {
+   "dpot": -0.0125,
+   "baja_falsos": false,
+   "adoptar": false
+  },
+  "potencia_por_familia_010": {
+   "Z_ctrl": {
+    "edgelab.research.externas_estructurales_a5": 0.32,
+    "edgelab.research.orb_v2_multiclase": 0.49,
+    "edgelab.research.orb_v3_mecanica": 0.45,
+    "edgelab.research.reversion_extremos_mc": 0.36
+   },
+   "Z_rec": {
+    "edgelab.research.externas_estructurales_a5": 0.33,
+    "edgelab.research.orb_v2_multiclase": 0.47,
+    "edgelab.research.orb_v3_mecanica": 0.45,
+    "edgelab.research.reversion_extremos_mc": 0.34
+   }
+  }
+ },
+ "decision_corrida_anterior": {
+  "potencia": {
+   "N-E": {
+    "a": "N",
+    "b": "E",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.275,
+    "lo": 0.2275,
+    "hi": 0.32
+   },
+   "N-E0": {
+    "a": "N",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.055,
+    "lo": 0.0175,
+    "hi": 0.09006249999999966
+   },
+   "N_ctrl-E0": {
+    "a": "N_ctrl",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.12,
+    "lo": 0.07993750000000001,
+    "hi": 0.1625
+   },
+   "E0_np-E0": {
+    "a": "E0_np",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": -0.0125,
+    "lo": -0.025,
+    "hi": -0.0025
+   },
+   "N_rec-N_ctrl": {
+    "a": "N_rec",
+    "b": "N_ctrl",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.0125,
+    "lo": -0.0075,
+    "hi": 0.0325
+   },
+   "E0-E": {
+    "a": "E0",
+    "b": "E",
+    "mundo": "realista",
+    "efecto": 0.1,
+    "medida": "detecto",
+    "n": 400,
+    "dif": 0.22,
+    "lo": 0.1799375,
+    "hi": 0.2625
+   }
+  },
+  "falsos": {
+   "N-E@neto_cero": {
+    "a": "N",
+    "b": "E",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.02875,
+    "lo": 0.015,
+    "hi": 0.04375
+   },
+   "N-E0@neto_cero": {
+    "a": "N",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0225,
+    "lo": -0.0375,
+    "hi": -0.00625
+   },
+   "N_ctrl-E0@neto_cero": {
+    "a": "N_ctrl",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01375,
+    "lo": -0.03,
+    "hi": 0.0025
+   },
+   "E0_np-E0@neto_cero": {
+    "a": "E0_np",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.0025,
+    "lo": -0.00625,
+    "hi": 0.0
+   },
+   "N_rec-N_ctrl@neto_cero": {
+    "a": "N_rec",
+    "b": "N_ctrl",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0,
+    "lo": -0.01125,
+    "hi": 0.01125
+   },
+   "N-E@realista": {
+    "a": "N",
+    "b": "E",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.06,
+    "lo": 0.04375,
+    "hi": 0.0775
+   },
+   "N-E0@realista": {
+    "a": "N",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.04375,
+    "lo": 0.02875,
+    "hi": 0.06
+   },
+   "N_ctrl-E0@realista": {
+    "a": "N_ctrl",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0475,
+    "lo": 0.03125,
+    "hi": 0.065
+   },
+   "E0_np-E0@realista": {
+    "a": "E0_np",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "N_rec-N_ctrl@realista": {
+    "a": "N_rec",
+    "b": "N_ctrl",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01625,
+    "lo": -0.0275,
+    "hi": -0.005
+   }
+  },
+  "fdr_010": {
+   "E": 0.0,
+   "E0": 0.009594882729211088,
+   "E0_np": 0.010856453558504222,
+   "N": 0.030204962243797196,
+   "N_ctrl": 0.02635542168674699,
+   "N_rec": 0.019652305366591082,
+   "Z": 0.013001083423618635,
+   "Z_ctrl": 0.011363636363636364,
+   "Z_rec": 0.009737098344693282
+  },
+  "N_vs_E": {
+   "detecta_mas": true,
+   "sin_subir_falsos": false,
+   "fdr_ok": true,
+   "cumple": false
+  },
+  "N_vs_E0": {
+   "detecta_mas": true,
+   "sin_subir_falsos": false,
+   "fdr_ok": true,
+   "cumple": false
+  },
+  "adoptar_N": false,
+  "mejora_solo_por_sacar_mde": false,
+  "puertas_nullius": {
+   "dpot": -0.0125,
+   "baja_falsos": false,
+   "adoptar": false
+  },
+  "recortada_pierde_en_familias": 1,
+  "vuelve_la_media": false,
+  "potencia_por_familia_010": {
+   "N_ctrl": {
+    "edgelab.research.externas_estructurales_a5": 0.43,
+    "edgelab.research.orb_v2_multiclase": 0.62,
+    "edgelab.research.orb_v3_mecanica": 0.62,
+    "edgelab.research.reversion_extremos_mc": 0.32
+   },
+   "N_rec": {
+    "edgelab.research.externas_estructurales_a5": 0.45,
+    "edgelab.research.orb_v2_multiclase": 0.64,
+    "edgelab.research.orb_v3_mecanica": 0.65,
+    "edgelab.research.reversion_extremos_mc": 0.3
+   }
+  },
+  "segundos": 1018
+ }
+}
