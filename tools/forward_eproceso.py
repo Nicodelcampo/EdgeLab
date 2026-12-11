@@ -436,7 +436,17 @@ def correr(hasta: int, espejo: Path = ESPEJO_DEF, F: Fuentes | None = None, cali
     sha = {}
     if espejo is not None and (Path(espejo) / FD.CARPETA).exists():
         sha = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((Path(espejo) / FD.CARPETA).glob("*.parquet"))}
+    calidad = {}
+    for sym in FD.SIMBOLOS:
+        try:
+            fw = F.forward(sym)
+        except Exception:
+            fw = None
+        if fw is not None and not fw.empty:
+            fw = fw[(fw["fecha"] >= INICIO) & (fw["fecha"] <= int(hasta))]
+            calidad[sym] = FD.ohlc_incoherente(fw)
     out = dict(hasta=int(hasta), inicio=INICIO, commit=_commit(), paridad_motor=par,
+               ohlc_incoherente_forward={k: v for k, v in calidad.items() if v},
                carteras_motor={str(y): [p["strat_id"] for p in cs] for y, cs in carteras_motor().items()},
                desviaciones=["familias de la fábrica sin patas CME", "tasa corta del forward: ^IRX del diario sellado"],
                sha256_diario=sha, resultado=res)

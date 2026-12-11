@@ -183,12 +183,28 @@ def diario(espejo: Path, hoy: int | None = None, bajar: Callable[[str, int], dic
     return linea
 
 
+def ohlc_incoherente(df: pd.DataFrame, tol: float = 1e-9) -> int:
+    """Días con máximo < max(apertura, cierre) o mínimo > min(apertura, cierre). Sólo se cuenta: el diario guarda lo que da la fuente.
+
+    Decisión (2026-12-11, chequeo 2005-2025 en Kaggle): Yahoo trae FX con apertura de otro corte que el máximo y el mínimo (77 a 261 días
+    por par en 21 años; 0 en los ETF). No se corrige ni se descarta: el diario es append-only y ninguna pata medida usa o/h/l (motor,
+    tesoros y las cinco familias leen sólo el cierre), así que corregir cambiaría datos sin cambiar ninguna medición. Se informa el conteo.
+    """
+    if df is None or df.empty or not {"o", "h", "l", "c"} <= set(df.columns):
+        return 0
+    o, h, l, c = (df[k].to_numpy(float) for k in ("o", "h", "l", "c"))
+    ok = np.isfinite(o) & np.isfinite(h) & np.isfinite(l) & np.isfinite(c)
+    mal = (h < np.maximum(o, c) - tol * np.abs(c)) | (l > np.minimum(o, c) + tol * np.abs(c))
+    return int((mal & ok).sum())
+
+
 def estado(espejo: Path) -> dict:
     out = {}
     for p in sorted((Path(espejo) / CARPETA).glob("*.parquet")):
-        d = pd.read_parquet(p, columns=["fecha"])
-        out[p.stem] = dict(filas=int(len(d)), ultima=int(d["fecha"].max()) if len(d) else None)
-        print(f"{p.stem:8s} {out[p.stem]['filas']:5d} filas, última {out[p.stem]['ultima']}")
+        d = pd.read_parquet(p)
+        out[p.stem] = dict(filas=int(len(d)), ultima=int(d["fecha"].max()) if len(d) else None, ohlc_incoherente=ohlc_incoherente(d))
+        print(f"{p.stem:8s} {out[p.stem]['filas']:5d} filas, última {out[p.stem]['ultima']}, "
+              f"OHLC incoherente {out[p.stem]['ohlc_incoherente']}")
     faltan = sorted(set(SIMBOLOS) - set(out))
     if faltan:
         print("faltan:", ", ".join(faltan))

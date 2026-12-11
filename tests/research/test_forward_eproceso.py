@@ -161,3 +161,33 @@ def test_paridad_y_correr_de_punta_a_punta(tmp_path, monkeypatch):
 def test_correr_exige_preregistro_contado():
     with pytest.raises(SystemExit, match="K51"):
         FE.correr(HASTA, espejo=None, F=fuentes(), calib={"patas": {}}, escribir=False)
+
+
+def test_ohlc_incoherente_se_cuenta_y_no_cambia_ninguna_pata(monkeypatch):
+    """Decisión del chequeo de ingesta: el OHLC incoherente del FX de Yahoo se informa, no se corrige, porque ninguna pata medida usa o/h/l."""
+    d = pd.DataFrame({"o": [1.0, 1.0, 1.0, np.nan], "h": [1.1, 0.9, 1.1, 1.0], "l": [0.9, 0.9, 1.05, 1.0], "c": [1.0, 1.0, 1.0, 1.0]})
+    assert FD.ohlc_incoherente(d) == 2
+    assert FD.ohlc_incoherente(pd.DataFrame({"fecha": [1]})) == 0
+    base = fuentes()
+
+    def roto(s):
+        fw = base.forward(s)
+        if s == "IRX":
+            return fw
+        fw = fw.copy()
+        fw["h"] = fw["c"] * 0.5            # máximo por debajo del cierre todos los días
+        fw["l"] = fw["c"] * 2.0
+        fw["o"] = fw["c"] * 3.0
+        return fw
+
+    F2 = FE.Fuentes(base.dev_motor, base.dev_fabrica, base.dev_irx, base.dev_cboe, roto)
+    A = FE.series_patas(base, FE.INICIO, HASTA, carteras={2026: CARTERA})
+    B = FE.series_patas(F2, FE.INICIO, HASTA, carteras={2026: CARTERA})
+    for k in FE.PATAS:
+        if isinstance(A[k], str):
+            continue
+        pd.testing.assert_series_equal(A[k], B[k], check_names=False)
+    monkeypatch.setattr(FE, "carteras_motor", lambda: {2026: CARTERA})
+    cal = {"patas": {k: dict(sigma_diaria=0.01, cota=8.0, dd_corte=-60.0, mu_util=0.0189) for k in FE.PATAS}}
+    out = FE.correr(HASTA, espejo=None, F=F2, calib=cal, escribir=False, exigir=False, cache=lambda: (_ for _ in ()).throw(RuntimeError()))
+    assert out["ohlc_incoherente_forward"]["SPY"] > 0 and "IRX" not in out["ohlc_incoherente_forward"]
