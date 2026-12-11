@@ -70,7 +70,7 @@ R = _modulo("edgelab.metasimu.roll_nt8", SRC_ROLL)
 
 SEMILLA = 20261211
 OUT = os.environ.get("SALIDA", "/kaggle/working"); ENTRADA = os.environ.get("ENTRADA", "/kaggle/input")
-REPS = int(os.environ.get("REPS", "2000"))
+REPS = int(os.environ.get("REPS", "1000"))
 
 def sesiones_desc():
     out = set()
@@ -100,7 +100,7 @@ def leer(path, desc):
     t = pd.DatetimeIndex(D[col] if col in D.columns else D.index)
     if t.tz is not None: t = t.tz_convert("UTC").tz_localize(None)
     ny = t.astype("datetime64[ns]").tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
-    M = pd.DataFrame(dict(open=D.open.to_numpy(float), high=D.high.to_numpy(float), low=D.low.to_numpy(float), close=D.close.to_numpy(float)), index=ny)
+    M = pd.DataFrame(dict(o=D.open.to_numpy(float), h=D.high.to_numpy(float), l=D.low.to_numpy(float), c=D.close.to_numpy(float)), index=ny)
     M = M[np.isin(fecha_operativa(M.index), np.fromiter(desc, int))].sort_index()
     assert set(np.unique(fecha_operativa(M.index))) <= desc, "una vela fuera de DESC paso el filtro"
     return M
@@ -122,7 +122,7 @@ def siguiente_desc(desc):
     return prev
 
 def z_diario(M, s, desc, prev):
-    f = fecha_operativa(M.index); c = pd.Series(M["close"].to_numpy(), index=f).groupby(level=0).last()
+    f = fecha_operativa(M.index); c = pd.Series(M["c"].to_numpy(), index=f).groupby(level=0).last()
     roll = sesiones_con_roll(M, s)
     r = {}
     for b, v in c.items():
