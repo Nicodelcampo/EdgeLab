@@ -42,6 +42,16 @@ BETA_MIN = 0.5
 FDR_MAX = 0.5
 
 
+def potencia_a_alfa(beta: float, alfa: float, alfa_medida: float = 0.05) -> float:
+    """Traslada una potencia medida a `alfa_medida` (unilateral) al nivel con que se confirmará de verdad, por aproximación
+    normal: β(α) = Φ(δ − z₁₋α), δ = z₁₋α₀ + Φ⁻¹(β₀). El mapa y el banco miden a 0,05; una apertura gasta el nivel LORD++
+    de su familia (0,004–0,011 en las aperturas de 2026), así que la potencia real es menor."""
+    from scipy.stats import norm
+    b = min(max(beta, 1e-6), 1 - 1e-6)
+    d = norm.ppf(1 - alfa_medida) + norm.ppf(b)
+    return float(norm.cdf(d - norm.ppf(1 - alfa)))
+
+
 def tasa_suavizada(exitos: int, n: int) -> float:
     return (exitos + 1) / (n + 2)
 

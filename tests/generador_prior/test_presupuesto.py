@@ -1,4 +1,4 @@
-from edgelab.generador_prior.presupuesto import Candidata, fdr_confirmacion, ordenar, potencia_mapa, prior
+from edgelab.generador_prior.presupuesto import Candidata, fdr_confirmacion, ordenar, potencia_a_alfa, potencia_mapa, prior
 
 
 def test_fdr_formula():
@@ -35,3 +35,8 @@ def test_potencia_mapa():
     m = {"potencia": [{"escenario": "clase:FX", "eventos_por_mes": 1, "efecto_desvios": 0.1, "potencia": 0.42}]}
     assert potencia_mapa(m, "clase:FX", 1.0, 0.1) == 0.42
     assert potencia_mapa(m, "clase:FX", 4.0, 0.1) is None
+
+
+def test_potencia_a_alfa():
+    assert abs(potencia_a_alfa(0.8, 0.05) - 0.8) < 1e-9
+    assert potencia_a_alfa(0.8, 0.005) < 0.5
