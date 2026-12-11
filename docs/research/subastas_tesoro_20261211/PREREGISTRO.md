@@ -35,7 +35,7 @@ serie sin los últimos 3 hábiles de cada mes; reparto por mercado (ZN, ZB).
 - Precios: dataset privado `nicolasbuttaro/edgelab-nt8-m1-futuros`, ZN y ZB M1 sin ajustar, sólo sesiones DESC de A5 (filtro y
   verificación del mapa de potencia: una vela fuera de DESC corta la corrida). Cierre diario = último M1 de la sesión CME; retorno
   cierre a cierre entre sesiones DESC contiguas; se excluyen las sesiones con roll. Escala: desvío de 20 días previo (causal).
-- Calendario: `subastas_tesoro.csv` (sha256 `6085e7bd2425b11caf811244765edea5e6efe1e85419bb00b9cd1888fbab8af9`), bajado de la API pública de fiscaldata.treasury.gov (auctions_query) en un
+- Calendario: `subastas_tesoro.csv` (sha256 `7cc78a536cd348fc44a7394de2fb3a90b1c15113e7be1fa7d607a32636762eae` con fin de línea LF; el texto que imprimió Kaggle, con CRLF, tiene `6085e7bd2425b11caf811244765edea5e6efe1e85419bb00b9cd1888fbab8af9`), bajado de la API pública de fiscaldata.treasury.gov (auctions_query) en un
   notebook de Kaggle sin precios (`nicolasbuttaro/edgelab-calendario-subastas-20261211`). Se usan las subastas de notas y bonos
   nominales (sin TIPS ni FRN), incluidas reaperturas. Las fechas se conocen antes de cada subasta (el Tesoro las anuncia).
 
