@@ -1,0 +1,119 @@
+"""Asignador de presupuesto de pruebas (generador ronda 2, 2026-12-11).
+
+Antes de gastar una prueba (y la REP de A5) pregunta tres cosas por candidata y las ordena:
+
+  π  tasa base de la fuente: tipo de hipótesis (económica / mixta / regla técnica / otra) de
+     `tools/tasa_base_v2.py`, o la tasa propia del origen cuando existe (transferencia misma clase 5/12,
+     otra clase 0/6, PR 205). Se suaviza con Beta(1, 1) y se multiplica por un deflactor declarado,
+     porque «seguir viva» no es «ventaja real» (0 promovidos): la tasa observada es una cota alta de π.
+  β  potencia a un efecto útil, medida con el banco plantado (PR 210) o el mapa de potencia de este
+     trabajo (`MAPA_POTENCIA.json`), nunca con los datos de la propia candidata.
+  α  falso por familia del protocolo (banco: 0,01 cadena estándar; 0,05 t unilateral).
+
+Con eso calcula el FDR de una confirmación, α(1−π) / (α(1−π) + βπ), y el valor por unidad de costo,
+π·β·pago / costo. Decide, ANTES de mirar resultados:
+
+  SUBIR_N      β < 0,5: no se gasta la prueba. Primero más muestra (canasta de la misma clase,
+               más historia DESC, más frecuencia). Es la puerta de potencia puesta antes de la REP y
+               no después de un resultado (LECTURA-A1: GANA = pasa BH; el MDE se publica).
+  BAJA_PRIOR   con β suficiente, una confirmación seguiría siendo más probablemente falsa que real
+               (FDR > 0,5): la fuente no alcanza; buscar hipótesis con mecanismo económico.
+  CORRER       el resto, en orden de valor por costo, hasta agotar el presupuesto declarado.
+
+No lee datos de mercado ni resultados: sólo metadatos declarados. Cada candidata que se corre cuenta en el
+registro global como siempre (k pruebas).
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+# Tasa «sigue en seguimiento» por tipo (TASA_BASE_V2.md, FACTORES.jsonl, 2026-12-11): (éxitos, n)
+TASA_TIPO = {"economico": (21, 53), "mixto": (12, 30), "regla": (15, 98), "otro": (21, 102)}
+# Tasas propias de un origen, que reemplazan la del tipo cuando existen: (éxitos, n)
+TASA_ORIGEN = {
+    "transferencia_misma_clase": (5, 12),   # PR 205
+    "transferencia_otra_clase": (0, 6),     # PR 205
+    "plantilla_terceros": (24, 100),        # tasa_base_fuentes v1, categorías que no dependen de la regex de Nico
+}
+DEFLACTOR = 0.25          # P(real | sigue en seguimiento): declarado, sin evidencia directa (0 promovidos)
+BETA_MIN = 0.5
+FDR_MAX = 0.5
+
+
+def tasa_suavizada(exitos: int, n: int) -> float:
+    return (exitos + 1) / (n + 2)
+
+
+@dataclass
+class Candidata:
+    id: str
+    tipo: str                       # economico | mixto | regla | otro
+    potencia: float                 # β al efecto útil, medida antes (banco o mapa)
+    origen: str = ""
+    alfa: float = 0.05              # falso por familia del protocolo
+    costo: float = 1.0              # unidades de cómputo y trabajo
+    pago: float = 1.0               # valor relativo si es real (capacidad, frecuencia)
+    k_pruebas: int = 1
+    nota: str = ""
+    calc: dict = field(default_factory=dict)
+
+
+def prior(c: Candidata, deflactor: float = DEFLACTOR) -> float:
+    s, n = TASA_ORIGEN.get(c.origen) or TASA_TIPO.get(c.tipo, TASA_TIPO["otro"])
+    return tasa_suavizada(s, n) * deflactor
+
+
+def fdr_confirmacion(alfa: float, beta: float, pi: float) -> float:
+    a = alfa * (1 - pi)
+    b = beta * pi
+    return a / (a + b) if a + b > 0 else 1.0
+
+
+def evaluar(c: Candidata, deflactor: float = DEFLACTOR) -> Candidata:
+    pi = prior(c, deflactor)
+    fdr = fdr_confirmacion(c.alfa, c.potencia, pi)
+    if c.potencia < BETA_MIN:
+        dec = "SUBIR_N"
+    elif fdr > FDR_MAX:
+        dec = "BAJA_PRIOR"
+    else:
+        dec = "CORRER"
+    c.calc = dict(pi=round(pi, 4), fdr=round(fdr, 3), valor=round(pi * c.potencia * c.pago / max(c.costo, 1e-9), 5), decision=dec)
+    return c
+
+
+def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor: float = DEFLACTOR) -> list[Candidata]:
+    """Evalúa y ordena: primero CORRER por valor; marca FUERA_DE_PRESUPUESTO lo que no entra en k pruebas."""
+    for c in cands:
+        evaluar(c, deflactor)
+    orden = {"CORRER": 0, "SUBIR_N": 1, "BAJA_PRIOR": 2}
+    cands = sorted(cands, key=lambda c: (orden[c.calc["decision"]], -c.calc["valor"]))
+    usado = 0
+    for c in cands:
+        if c.calc["decision"] != "CORRER":
+            continue
+        if presupuesto_k is not None and usado + c.k_pruebas > presupuesto_k:
+            c.calc["decision"] = "FUERA_DE_PRESUPUESTO"
+        else:
+            usado += c.k_pruebas
+    return cands
+
+
+def potencia_mapa(mapa: dict | str | Path, escenario: str, eventos_por_mes: float, efecto_desvios: float) -> float | None:
+    """Busca la potencia medida en MAPA_POTENCIA.json (escenario, frecuencia y efecto exactos)."""
+    if not isinstance(mapa, dict):
+        mapa = json.loads(Path(mapa).read_text(encoding="utf-8"))
+    for f in mapa.get("potencia", []):
+        if f["escenario"] == escenario and abs(f["eventos_por_mes"] - eventos_por_mes) < 1e-9 and abs(f["efecto_desvios"] - efecto_desvios) < 1e-9:
+            return float(f["potencia"])
+    return None
+
+
+def tabla(cands: list[Candidata]) -> str:
+    L = ["| candidata | tipo | origen | β | π | FDR | valor | decisión |", "|---|---|---|---|---|---|---|---|"]
+    for c in cands:
+        k = c.calc
+        L.append(f"| {c.id} | {c.tipo} | {c.origen or '—'} | {c.potencia:.2f} | {k['pi']:.3f} | {k['fdr']:.2f} | {k['valor']:.4f} | {k['decision']} |")
+    return "\n".join(L)
