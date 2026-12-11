@@ -55,3 +55,33 @@ def test_cargador_estricto_solo_parsea_desc():
     from edgelab.holdout import a5_bloque
     T = CN.cargar_tabla_desc_estricta("edgelab.research.reversion_extremos_mc")
     assert {a5_bloque(s) for s in pd.unique(T.ses)} == {"DESC"}
+
+
+def _pool(dias, por_dia, rng, desplazar=0.0, efecto_dia=1.0, ruido=0.1):
+    """Pool con efecto de día: todas las entradas de un día comparten un signo (como los mundos del banco)."""
+    s = rng.choice([-1.0, 1.0], dias) * efecto_dia
+    v = np.repeat(s, por_dia) + rng.normal(0, ruido, dias * por_dia) + desplazar
+    d = np.repeat(np.arange(dias), por_dia)
+    return v, d
+
+
+def test_control_por_dias_respeta_que_las_operaciones_de_un_dia_van_juntas():
+    rng = np.random.default_rng(5)
+    v, d = _pool(2000, 20, rng)
+    zv, zi, zl = CN._pool_dias(np.arange(len(v)), d, v)
+    # celda: 30 días con 20 operaciones cada uno, con suerte de días (18 positivos de 30): media ≈ +0,2 sin ventaja real
+    k = np.full(30, 20); y = np.repeat(np.r_[np.ones(18), -np.ones(12)], 20) + rng.normal(0, 0.1, 600)
+    p_sueltas = CN.p_control(y, v, np.random.default_rng(6), B=2000)
+    p_dias = CN.p_control_dias(k, float(y.mean()), zv, zi, zl, np.random.default_rng(6), B=2000)
+    assert p_sueltas < 0.01 and p_dias > 0.05
+
+
+def test_control_por_dias_pregunta_contra_cero_no_contra_el_pool():
+    rng = np.random.default_rng(7)
+    v, d = _pool(4000, 5, rng, desplazar=-0.3, efecto_dia=0.0, ruido=1.0)   # todas las entradas pierden 0,3 (la fricción)
+    zv, zi, zl = CN._pool_dias(np.arange(len(v)), d, v)
+    k = np.full(100, 5); y = rng.normal(0.0, 1.0, 500)                       # celda que no pierde ni gana
+    assert CN.p_control(y, v, np.random.default_rng(8), B=2000) < 0.01       # el control contra el pool la confirma
+    assert CN.p_control_dias(k, float(y.mean()), zv, zi, zl, np.random.default_rng(8), B=2000) > 0.05
+    y2 = y + 0.3
+    assert CN.p_control_dias(k, float(y2.mean()), zv, zi, zl, np.random.default_rng(8), B=2000) < 0.01

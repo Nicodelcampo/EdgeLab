@@ -81,6 +81,37 @@ def decision(D: pd.DataFrame) -> dict:
         potencia_por_familia_010=porfam.round(3).to_dict())
 
 
+def decision_dias(D: pd.DataFrame) -> dict:
+    """Regla del pre-registro docs/research/evaluador_nullius_dias_20261211/: Z_ctrl (control centrado en cero, por días) se adopta
+    sólo si detecta más que E0 a 0,10 R (IC > 0) sin subir los falsos (punto ≤ y cota superior ≤ +0,01 en los dos nulos) y con FDR a
+    0,10 R no más de 0,05 sobre E0. Z_rec contra Z_ctrl decide la media recortada; Z contra Z_ctrl, las dos puertas."""
+    from edgelab.discovery import control_nullius as CN
+    dp = CN.diferencia_pareada
+    pares = (("Z_ctrl", "E0"), ("Z_rec", "E0"), ("Z_ctrl", "E"), ("Z_ctrl", "N_ctrl"), ("Z_rec", "Z_ctrl"), ("Z", "Z_ctrl"))
+    pot = {f"{a}-{b}": dp(D, a, b, "realista", 0.10, "detecto") for a, b in pares}
+    fal = {f"{a}-{b}@{m}": dp(D, a, b, m, 0.0, "algun_falso") for m in ("neto_cero", "realista") for a, b in pares}
+    R = CN.resumir(D)
+    fdr = R[(R.mundo == "realista") & (R.efecto == 0.10)].set_index("protocolo").fdr.to_dict()
+
+    def gana(a, b):
+        p = pot[f"{a}-{b}"]
+        sin_falsos = all(fal[f"{a}-{b}@{m}"]["dif"] <= 0 and fal[f"{a}-{b}@{m}"]["hi"] <= 0.01 for m in ("neto_cero", "realista"))
+        fa, fb = fdr.get(a, np.nan), fdr.get(b, np.nan)
+        fdr_ok = bool(fa <= fb + 0.05) if np.isfinite(fa) and np.isfinite(fb) else True
+        return dict(detecta_mas=bool(p["lo"] > 0), sin_subir_falsos=bool(sin_falsos), fdr_ok=fdr_ok,
+                    cumple=bool(p["lo"] > 0 and sin_falsos and fdr_ok))
+
+    porfam = (D[(D.mundo == "realista") & (D.efecto == 0.10) & D.protocolo.isin(["Z_rec", "Z_ctrl"])]
+              .groupby(["familia", "protocolo"]).detecto.mean().unstack())
+    pierde_rec = int((porfam["Z_rec"] < porfam["Z_ctrl"]).sum())
+    zc, zr = gana("Z_ctrl", "E0"), gana("Z_rec", "E0")
+    puertas = dict(dpot=pot["Z-Z_ctrl"]["dif"], baja_falsos=all(fal[f"Z-Z_ctrl@{m}"]["dif"] < 0 for m in ("neto_cero", "realista")))
+    puertas["adoptar"] = bool(puertas["baja_falsos"] and puertas["dpot"] >= -0.02)
+    return dict(potencia=pot, falsos=fal, fdr_010=fdr, Z_ctrl_vs_E0=zc, Z_rec_vs_E0=zr,
+                adoptar_Z_ctrl=zc["cumple"], adoptar_Z_rec=zr["cumple"], recortada_pierde_en_familias=pierde_rec,
+                vuelve_la_media=bool(pierde_rec >= 3), puertas_nullius=puertas, potencia_por_familia_010=porfam.round(3).to_dict())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("salida")
@@ -106,6 +137,8 @@ def main(argv=None):
                   [CN.resumir(g).assign(familia=f) for f, g in D.groupby("familia")])
     R.to_csv(out / "resumen.csv", index=False)
     dec = decision(D)
+    if "Z_ctrl" in set(D.protocolo):
+        dec["dias"] = decision_dias(D)
     dec["segundos"] = round(time.time() - t0)
     (out / "decision.json").write_text(json.dumps(dec, indent=1, default=float), encoding="utf-8")
     print(R[R.familia == "todas"].round(3).to_string())

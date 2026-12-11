@@ -32,8 +32,8 @@ B_CONTROL = 10_000
 Q_TOP = 0.05
 Q_BH = 0.10
 SES_MIN = 30
-PROTOCOLOS = ("E", "E0", "N", "N_ctrl", "N_rec", "E0_np")
-NUEVOS = ("N", "N_ctrl", "N_rec", "E0_np")
+PROTOCOLOS = ("E", "E0", "N", "N_ctrl", "N_rec", "E0_np", "Z", "Z_ctrl", "Z_rec")
+NUEVOS = ("N", "N_ctrl", "N_rec", "E0_np", "Z", "Z_ctrl", "Z_rec")
 
 
 # ------------------------------------------------------------------------------------------------------------------ datos
@@ -104,6 +104,47 @@ def p_control(y: np.ndarray, pool: np.ndarray, rng: np.random.Generator, B: int 
     return (1 + cnt) / (B + 1)
 
 
+def p_control_dias(k: np.ndarray, obs: float, pool_v: np.ndarray, pool_ini: np.ndarray, pool_len: np.ndarray,
+                   rng: np.random.Generator, B: int = B_CONTROL, recortar: bool = False) -> float:
+    """Control centrado en cero con sorteo por días enteros (pre-registro docs/research/evaluador_nullius_dias_20261211/).
+
+    `k[d]` = operaciones de la celda en su d-ésimo día. Cada corrida sortea, para cada día de la celda, un día del pool (con
+    reposición) y dentro de ese día k[d] entradas (con reposición): las operaciones de un mismo día salen del mismo día, como en la
+    celda. `pool_v` ya viene centrado en cero (se le restó su media): la pregunta es «¿gana más que cero?», no «¿gana más que una
+    entrada al azar?». `obs` es la media (o la media sin el 5 % mejor, con `recortar`) de la celda."""
+    n = int(k.sum()); m = len(pool_len)
+    if n < 2 or m < 2:
+        return 1.0
+    dia_de = np.repeat(np.arange(len(k)), k)                     # a qué día de la celda pertenece cada operación
+    q = max(1, int(math.ceil(Q_TOP * n)))
+    cnt, hecho, paso = 0, 0, max(1, min(B, 2_000_000 // max(n, 1)))
+    while hecho < B:
+        b = min(paso, B - hecho)
+        D = rng.integers(0, m, (b, len(k)))[:, dia_de]            # día del pool para cada operación (compartido dentro del día)
+        G = pool_v[pool_ini[D] + (rng.random((b, n)) * pool_len[D]).astype(np.int64)]
+        if recortar and n > q:
+            top = np.partition(G, n - q, axis=1)[:, n - q:].sum(1)
+            st = (G.sum(1) - top) / (n - q)
+        else:
+            st = G.mean(1)
+        cnt += int((st >= obs).sum()); hecho += b
+    return (1 + cnt) / (B + 1)
+
+
+def _pool_dias(pi: np.ndarray, dia_ev: np.ndarray, v: np.ndarray, cache: dict | None = None):
+    """Eventos del pool ordenados por día: valores centrados en cero, inicio y largo de cada día. El orden sólo depende del pool."""
+    key = (id(pi), len(pi))
+    if cache is not None and key in cache:
+        o, ini, ln = cache[key]
+    else:
+        o = np.argsort(dia_ev[pi], kind="stable")
+        _, ini, ln = np.unique(dia_ev[pi][o], return_index=True, return_counts=True)
+        ini, ln = ini.astype(np.int64), ln.astype(np.int64)
+        if cache is not None:
+            cache[key] = (o, ini, ln)
+    return v[o] - v.mean(), ini, ln
+
+
 def _bh(ps, q=Q_BH):
     ps = np.asarray(ps, float); m = len(ps); o = np.argsort(ps)
     ok = ps[o] <= q * np.arange(1, m + 1) / max(m, 1)
@@ -130,6 +171,7 @@ def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int = B_
     hip = congeladas(P, Y, rep_mask)
     rep_dia = rep_mask[P.dia_ev]
     rng = np.random.default_rng(seeds + (11,))
+    rng_z = np.random.default_rng(seeds + (13,))                 # aparte: N, N_ctrl y N_rec quedan iguales a la corrida anterior
     js = P.celdas.j.to_numpy(); cortes = P.celdas.corte.to_numpy()
     filas = []
     for c in hip:
@@ -142,11 +184,15 @@ def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int = B_
             pi = pi[rep_dia[pi] & np.isfinite(Y[pi, j])]
             pool = P._pool_cache[(cortes[c], j)] = pi
         pv = Y[pool, j]
-        ses = len(np.unique(P.dia_ev[idx])) if len(idx) else 0
+        dias_c, k = np.unique(P.dia_ev[idx], return_counts=True) if len(idx) else (np.array([]), np.array([], int))
+        ses = len(dias_c)
+        zv, zi, zl = _pool_dias(pool, P.dia_ev, pv, P.__dict__.setdefault("_dias_cache", {})) if len(pool) else (pv, np.array([], np.int64), np.array([], np.int64))
         adv = Y[idx, j] - np.nan_to_num(P.fr[idx, j])            # slippage doble: una fricción más por operación
         filas.append(dict(c=int(c), n=len(y), ses=ses, media=float(y.mean()) if len(y) else 0.0,
                           sin_top=media_sin_top(y) if len(y) else float("nan"), adv=float(adv.mean()) if len(adv) else 0.0,
-                          p=p_control(y, pv, rng, B), p_rec=p_control(y, pv, rng, B, recortar=True)))
+                          p=p_control(y, pv, rng, B), p_rec=p_control(y, pv, rng, B, recortar=True),
+                          pz=p_control_dias(k, float(y.mean()) if len(y) else 0.0, zv, zi, zl, rng_z, B),
+                          pz_rec=p_control_dias(k, media_sin_top(y) if len(y) else 0.0, zv, zi, zl, rng_z, B, recortar=True)))
     if not filas:
         return {**out, **{k: [] for k in NUEVOS}}
     F = pd.DataFrame(filas)
@@ -158,6 +204,10 @@ def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int = B_
     out["N_rec"] = F.c[bh_rec & base].tolist()
     ok_np = set(F.c[np_ok])
     out["E0_np"] = [c for c in out["E0"] if c in ok_np]
+    bz = _bh(F.pz.to_numpy()); bz_rec = _bh(F.pz_rec.to_numpy())
+    out["Z_ctrl"] = F.c[bz & base].tolist()
+    out["Z"] = F.c[bz & base & np_ok].tolist()
+    out["Z_rec"] = F.c[bz_rec & base].tolist()
     return out
 
 
