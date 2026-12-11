@@ -43,6 +43,8 @@ el head real que ve el PR — confuso para cualquiera que solo tenga acceso al r
 - **EdgeLabCartera en NT8: NO usar en cuenta real todavía.** En el Strategy Analyzer RQ5, T y Z casi no operan (salidas trabadas
   esperando la cancelación de su stop/objetivo). Corregidos el bucle de órdenes (13 GB) y las referencias viejas; agregado un vigilante
   (`DESTRABE`/`DESCUADRE`) para ubicar la causa en la próxima corrida. Estado: `docs/research/cartera_nt8_20261125/RESULTADO.md` §7.
+  2026-12-11: refuerzo de salidas (fills sin aviso, órdenes muertas sin aviso, avisos `ESPERA`) y pasos de demo en el §10; falta la corrida
+  en NT8 en la PC de Nico.
   Las estrategias NT8 (EdgeLabCartera, FundedSync, candidatas y las 15 instaladas en el NT8 de Nico) ya están en `foundation`.
 - **StrategyQuant X conectado por MCP** (`localhost:8080/mcp`, 72 herramientas); datos Dukascopy actualizados y nuevos (RTY, CL, ZB, NG,
   SI, HG); costos de Lucid y NG/QG estimados. Fábrica SQX: rama `claude/vibrant-clarke-s9z6e2` (PR #203), informe `SQX_LOCAL_20261130.md` en `docs/infra` de esa rama
