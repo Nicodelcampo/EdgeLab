@@ -28,7 +28,7 @@ import java.util.*;
 public class EdgeLabHoldoutDownloader implements IStrategy {
 
     @Configurable("Simbolos separados por coma; opcional SIMBOLO:desde:hasta por simbolo (vacio = usa Desde/Hasta)")
-    public String symbolsCsv = "USDJPY:2016-01-01:2022-12-31,DEUIDXEUR:2016-01-01:";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
+    public String symbolsCsv = "USDJPY:2017-12-31:2022-12-31,DEUIDXEUR:2016-01-01:";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
 
     @Configurable("Desde UTC inclusive (yyyy-MM-dd)")
     public String fromDay = "2017-01-01";
