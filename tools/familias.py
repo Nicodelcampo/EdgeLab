@@ -36,7 +36,7 @@ def tabla() -> list:
         if finales: fam[f]["desenlaces"].append(f"{m.parent.name}: {finales[-1]}")
         fam[f]["carpetas"].add(m.relative_to(R).parts[0])
     for e in _jsonl(R / "FACTORES.jsonl"):
-        for p in e["evidencia"]:
+        for p in e.get("evidencia") or ([e["fuente"]] if e.get("fuente") else []):   # 4 entradas del 9–11-dic traen `fuente` en vez de `evidencia`
             for k, f in fam.items():
                 if any(p.startswith(f"docs/research/{c}/") for c in f["carpetas"]): f["factores"].append(f"{e['id']} ({e['estado']})")
     return [dict(familia=k, **{a: (sorted(v[a]) if isinstance(v[a], set) else v[a]) for a in v}) for k, v in sorted(fam.items())]
