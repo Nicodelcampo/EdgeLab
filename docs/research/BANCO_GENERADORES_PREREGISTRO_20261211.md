@@ -54,3 +54,14 @@ confirmado según π con la fórmula de `prior_zoo.csv`: α(1−π) / (α(1−π
 
 ## Cómo podría refutarse
 Si con la REP real (2/7) o con precios reales el motor o el contrato detectan ≥ 0,5 a 0,10 R con falso ≤ 0,05, la recomendación cambia.
+
+## Anexo (antes de correr): metamodelo sin `fric_r` (pedido de RONDA2.md, decisión 7, PR 211)
+RONDA2 adopta el metamodelo como orden de congelamiento sólo si, reentrenado sin `fric_r`, mantiene ≥ 0,02 de AUC fuera de familia
+sobre ordenar por t. Lo mido con la misma medición del PR 210: `banco_plantado.candidatas` sin cambios (semilla 20261212, 2.000 mundos
+realistas por familia, top-10 congeladas, rasgos sólo de pseudo-DESC), más 1.000 mundos neto_cero por familia sólo para probar.
+Herramienta: `tools/banco_metamodelo_sin_friccion.py`. Control: el modelo completo debe reproducir `metamodelo_validacion.csv` del PR 210.
+
+Regla fijada ahora: **se adopta** el orden sin `fric_r` si la ganancia media de AUC fuera de familia sobre t es ≥ 0,02 en el mundo
+realista **y** no es negativa en el mundo neto_cero (donde no hay artefacto de fricción). Si la ganancia queda entre 0 y 0,02, sigue t.
+Falsos: por mundo se congelan 1 y 3 candidatas según cada orden y se informa la fracción de congeladas falsas y si la plantada entra;
+es descriptivo (no decide), porque el conteo de pruebas no cambia con el orden.
