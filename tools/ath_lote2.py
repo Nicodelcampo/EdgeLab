@@ -504,7 +504,7 @@ REGLAS = {
     "DONCH-GC": ("GC", regla_donch), "ATREXP-GC": ("GC", lambda B, b: regla_atrexp(B)),
 }
 IBS = {"IBS-ES": ("ES", 0.20), "IBS-YM": ("YM", 0.20), "IBS10-ES": ("ES", 0.10), "IBS10-YM": ("YM", 0.10), "IBS10-RTY": ("RTY", 0.10),
-       "IBS10-NQ": ("NQ", 0.10)}
+       "IBS10-NQ": ("NQ", 0.10), "IBS10-GC": ("GC", 0.10), "IBS10-6E": ("6E", 0.10)}
 
 
 def correr_ibs(nombre, bloque):
