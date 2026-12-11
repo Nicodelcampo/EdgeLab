@@ -504,12 +504,13 @@ REGLAS = {
     "DONCH-GC": ("GC", regla_donch), "ATREXP-GC": ("GC", lambda B, b: regla_atrexp(B)),
 }
 IBS = {"IBS-ES": ("ES", 0.20), "IBS-YM": ("YM", 0.20), "IBS10-ES": ("ES", 0.10), "IBS10-YM": ("YM", 0.10), "IBS10-RTY": ("RTY", 0.10),
-       "IBS10-NQ": ("NQ", 0.10), "IBS10-GC": ("GC", 0.10), "IBS10-6E": ("6E", 0.10)}
+       "IBS10-NQ": ("NQ", 0.10), "IBS10-GC": ("GC", 0.10), "IBS10-6E": ("6E", 0.10),
+       **{f"IBSD-{s}-{x}": (s, 0.10, sal, "completo") for s in ("NQ", "ES", "YM", "GC", "6E") for x, sal in (("X90", 0.90), ("X1D", -1.0))}}
 
 
 def correr_ibs(nombre, bloque):
-    sym, umbral = IBS[nombre]
-    ops, plac = P.correr_ibs(bloque, sym=sym, umbral=umbral)
+    sym, umbral, *ex = IBS[nombre]
+    ops, plac = P.correr_ibs(bloque, sym=sym, umbral=umbral, **(dict(salida=ex[0], dia=ex[1]) if ex else {}))
     res = P.resumen(ops, plac)
     pdir = np.array([(RNG.choice([-1.0, 1.0], len(ops)) * ops.R_bruto - (ops.R_bruto - ops.R)).mean() for _ in range(REPS)])
     res.update(placebo_direccion_media=float(pdir.mean()), p_vs_placebo_direccion=float((pdir >= ops.R.mean()).mean()))

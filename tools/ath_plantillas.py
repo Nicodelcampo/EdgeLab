@@ -45,15 +45,22 @@ def friccion_pct(sym: str, real: np.ndarray, esc: str) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ IBS
-def tabla_ibs(sym="NQ"):
+def tabla_ibs(sym="NQ", dia: str = "rth"):
+    """dia='rth': vela 09:30-15:55 NY; dia='completo': sesión CME entera (18:00-17:00 NY), cierre = último minuto de la sesión."""
     D, A, ses, blq = cargar(sym)
+    if dia == "completo":
+        T = pd.DataFrame(dict(h=A.h, l=A.l, c=A.c, creal=D.c, s=ses)).groupby("s").agg(h=("h", "max"), l=("l", "min"), c=("c", "last"), creal=("creal", "last"))
+        T = T[T.index.weekday < 5]
+    else:
+        T = None
     t = A.index; hm = t.hour * 60 + t.minute
+    T_c = T
     dia = t.normalize()
     rth = (hm >= 570) & (hm < 955) & (t.weekday < 5)
     g = pd.DataFrame(dict(h=A.h[rth], l=A.l[rth], d=dia[rth])).groupby("d").agg(h=("h", "max"), l=("l", "min"))
     ult = (hm == 954) & (t.weekday < 5)                                   # vela que abre 15:54 → su cierre es el de las 15:55
     c = pd.Series(A.c.to_numpy()[ult], index=dia[ult]); creal = pd.Series(D.c.to_numpy()[ult], index=dia[ult])
-    T = g.join(c.rename("c"), how="inner").join(creal.rename("creal"), how="inner")
+    T = g.join(c.rename("c"), how="inner").join(creal.rename("creal"), how="inner") if T_c is None else T_c
     T = T[T.h > T.l]
     T["ibs"] = (T.c - T.l) / (T.h - T.l)
     # ATR(20) diario de sesiones completas previas (serie ajustada)
@@ -90,8 +97,8 @@ def r_ibs(T, i, j, forz, sym, esc):
     return bruto, bruto - costo
 
 
-def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10, salida: float = 0.5, placebo: bool = True):
-    T = tabla_ibs(sym); sal, forz = salidas_ibs(T, salida)
+def correr_ibs(bloque: str, sym="NQ", umbral: float = 0.10, salida: float = 0.5, placebo: bool = True, dia: str = "rth"):
+    T = tabla_ibs(sym, dia); sal, forz = salidas_ibs(T, salida)
     ok = T.blq.to_numpy() == bloque; ibs = T.ibs.to_numpy(); n = len(T)
     ent = []; i = 0
     while i < n:
