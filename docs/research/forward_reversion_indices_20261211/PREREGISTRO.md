@@ -9,6 +9,11 @@ calibración de esta pata en `forward_eproceso_20261211/CALIBRACION.json` (sólo
 tools/registro_global.py preregistrado forward_reversion_indices_20261211 FORWARD_REVERSION_INDICES 1
 docs/research/forward_reversion_indices_20261211/PREREGISTRO.md` y commit; (3) recién ahí `forward_eproceso.correr` calcula la pata
 (sin el paso 2 la informa NO_REGISTRADA y no la calcula: K51 por pre-registro).
+Paso 1 hecho el 2026-12-11, después de congelar esta especificación (commit `7ea02551`): `CALIBRACION.json` sha256
+`cfefff1eaf36753f59ebdca88dfc5a2a05004feddfbc3bd0bc55cc8570375426`. Dato de la calibración que no cambia nada de lo de arriba: en
+DESC+REP, esta canasta sin fin de semana tiene Sharpe 0,03 (coherente con la pista: «con cierre del viernes cae»). Se registra igual,
+porque cambiar la hipótesis después de ver el desarrollo sería elegir con datos ya mirados; el forward decide, y la futilidad del
+e-proceso la saca si no hay nada.
 - North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 - Etapa EF5 (forward). Familia nueva `FORWARD_REVERSION_INDICES`. Pruebas: 1 (una hipótesis de familia: la canasta; las variantes y los
   activos no se leen por separado). Lee los diarios ≥ 2026-10-01 sólo a través del runner pre-registrado de HOLDOUT-A4

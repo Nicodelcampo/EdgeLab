@@ -5,6 +5,10 @@ están abajo. Falta, en este orden (en Kaggle, `docs/forward/KAGGLE_FORWARD.md`)
 de `CALIBRACION.json`, que queda congelado (la herramienta no lo reescribe); (2) `python tools/registro_global.py preregistrado
 forward_eproceso_20261211 FORWARD_EPROCESO 7 docs/research/forward_eproceso_20261211/PREREGISTRO.md` y commit; (3) recién ahí el primer
 `correr`, que se niega sin el paso 2 (K51).
+Paso 1 hecho el 2026-12-11: `CALIBRACION.json` sha256 `cfefff1eaf36753f59ebdca88dfc5a2a05004feddfbc3bd0bc55cc8570375426`, calculada en
+Kaggle (notebook privado `edgelab-forward-desarrollo` v3, commit `7ea02551`) sobre los datos de desarrollo reconstruidos
+(`MANIFIESTO_DESARROLLO_KAGGLE.json`, última fecha 2026-09-30). En la misma corrida, el caché del pozo V3-C reconstruido reprodujo la
+cartera 2026 oficial pieza por pieza (`POZO_V3C_KAGGLE.json`). Ninguna pata dio error.
 - North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 - Etapa EF5 (forward). Familia nueva `FORWARD_EPROCESO`. Pruebas: 7 (una por pata; edge y futilidad de cada pata son un solo
   procedimiento secuencial con dos hipótesis). Runner pre-registrado de HOLDOUT-A4: es el único que lee los diarios ≥ 2026-10-01.
