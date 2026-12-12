@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy import stats
+import pandas as pd   # curtosis corregida sin scipy (no está en el entorno declarado: tests/test_dependencias_lock.py)
 
 Q_RECORTE = 0.05
 CURTOSIS_MAX = 3.0
@@ -40,7 +40,7 @@ def concentracion(y, dias=None, q: float | None = None, k_dias: int = 5) -> dict
 def elegir_estadistico(pagos_desc, hay_dias_de_noticia: bool = False) -> dict:
     y = np.asarray(pagos_desc, float)
     y = y[np.isfinite(y)]
-    curt = float(stats.kurtosis(y, fisher=True, bias=False)) if len(y) > 3 else float("nan")
+    curt = float(pd.Series(y, dtype=float).kurt()) if len(y) > 3 else float("nan")
     recortar = hay_dias_de_noticia or (np.isfinite(curt) and curt > CURTOSIS_MAX)
     return dict(estadistico="media_recortada_5" if recortar else "media", curtosis_exceso=curt, dias_de_noticia=hay_dias_de_noticia)
 
