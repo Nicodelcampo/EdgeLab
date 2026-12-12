@@ -1968,3 +1968,7 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP de MOTOR_ESTADOS_SALIDA; estados extremos de IBS y expansión como hipótesis propia.
 - **MEDIDO (2026-12-09):** MOTOR_ESTADOS_EXTREMO: dentro de IBS<0,2 la expansión resta en REP (D1 −0,325, z −2,15); la reversión del IBS es mayor en días normales (+0,32 R).
 - **MEDIDO (2026-12-09):** CARRIL2_ETF: Carril 2 en 21 ETF (sectores y países) NO_CONFIRMA; le gana al control antes de 2009 y no después (`carril2_etf_20261209/RESULTADO.md`).
+
+## 2026-12-12 — LIDERAZGO_ES_EMD (amplitud de índices)
+- **MEDIDO (2026-12-12):** EMD no adelanta a ES en 1 ni 5 minutos (t −0,08 y 0,23; DESC 2018–2026); ES adelanta a EMD en 1 minuto (corr 0,09, sincrónica). `filtros_masivos_20261212/RESULTADO_LIDERAZGO.md`.
+- **NO MEDIDO:** liderazgo alrededor de datos macro de las 08:30/10:00; rezago EMD como regla operable en EMD (sin costo medido, K33); filtros de amplitud diarios y divergencia 10:30 (lote 3, pendiente).
