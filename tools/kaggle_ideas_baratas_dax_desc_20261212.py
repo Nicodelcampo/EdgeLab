@@ -205,7 +205,7 @@ REPO_RAW = "https://raw.githubusercontent.com/Nicodelcampo/EdgeLab"
 
 def kernel() -> str:
     """El script con la cabecera de kernel generado: se commitea y el cuaderno lo baja del commit (no se pega a mano)."""
-    return "# Kernel generado por tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write; no editar a mano.\n" + armar()
+    return "# Kernel generado por tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write; no editar a mano.\n" + "# K68: ajusta — empalmes detectados con roll_nt8 (catalogo_condiciones.saltos_por_empalme) y ajustados por suma a nivel sesión; ninguna ventana cruza un empalme\n" + armar()
 
 
 def cargador(commit: str) -> str:
