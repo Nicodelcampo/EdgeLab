@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (93)
+## PISTA_VIVA (94)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Rebote tras caída fuerte de 1h con volumen alto en perpetuos cripto del top 20 (S3_LIQUIDACION_REBOTE)** (`F-CRIPTO-LIQUIDACION-REBOTE-1H`, 2026-12-12, CRIPTO_INTRADIA_20261212)
+  - Efecto: DESC 39 meses: bruto 44 pb contra costo 14 pb, neto 30 pb por operación, 36 por mes, t 1,0, 61 % meses positivos. Pasa la puerta de costo pero no GANA_DESC.
+  - Dónde: tools/kaggle_cripto_intradia.py S3; universo PIT top 20
+  - Siguiente: Leer REP sólo para S3 (sin pruebas nuevas) o subir potencia con más símbolos o barras de 15m en un pre-registro propio
+  - Evidencia: `docs/research/cripto_intradia_20261212/RESULTADO.md`, `docs/research/cripto_intradia_20261212/RESULTADO.json`
 - **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
   - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
@@ -1205,7 +1210,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (118)
+## NO_REPETIR (119)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1229,6 +1234,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Prior del generador
   - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
+- **Flujo taker y eficiencia transversal 4-8h, funding por hora, BTC lidera alts, ruptura de Asia en mayores, OFI de serie en mayores y compresión-ruptura en cripto 1h** (`F-CRIPTO-INTRADIA-SIN-BRUTO`, 2026-12-12, CRIPTO_INTRADIA_20261212)
+  - Efecto: DESC: bruto entre −7 y 16 pb contra costo 10-35 pb; ninguna pasa bruto ≥ 2× costo. El fade de euforia pierde 35 pb bruto (la euforia continúa).
+  - Dónde: tools/kaggle_cripto_intradia.py S1, S2, S4-S9
+  - Siguiente: No repetir con costo taker y barras de 1h. Lo que cambiaría esto: ejecución maker con costo medido, o continuación de euforia con pre-registro propio
+  - Evidencia: `docs/research/cripto_intradia_20261212/RESULTADO.md`, `docs/research/cripto_intradia_20261212/RESULTADO.json`
 - **Carry de futuros (Koijen y otros 2018) medido con el salto del empalme de contratos en M1, signo temporal, 14 mercados y 5 clases** (`F-CARRY-FUTUROS-EMPALME`, 2026-12-12, sesion)
   - Efecto: DESC: −0,19 desvíos/mes neto, t −0,92, p 0,82, Sharpe −0,27 (IC 90 −0,71 a 0,18), MDE80 0,51: NO_GANA. Bruto 0,052 por mercado y mes contra costo 0,041; signo al azar p 0,77; dosis carry alto +0,16.
   - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG

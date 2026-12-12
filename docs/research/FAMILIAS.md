@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-428 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+433 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -85,6 +85,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_COMBO_HOLDOUT_A5` |  | CRIPTO_BUILDER_V2_PRE2021, CRIPTO_BUILDER_4H_PRE2021 | 1 | — | — | F-CRIPTO-COMBO-AL-LIBRO (PISTA_VIVA); F-CRIPTO-COMBO-HOLDOUT-A5 (PISTA_VIVA); F-DONCH-CRIPTO-M1 (EN_SEGUIMIENTO) | `cripto_combo_holdout_a5_20261205` |
 | `CRIPTO_FUNDING_CARRY_PIT` | 2026-11-28 | CRIPTO_BINANCE | 4 | — | — | F-CRIPTO-FUNDING-CARRY-PIT (NO_REPETIR) | `cripto_funding_carry_20261127` |
 | `CRIPTO_HIBRIDO_V31D_V24H` |  | CRIPTO_BUILDER_V3, CRIPTO_BUILDER_FLUJO_4H, CRIPTO_BUILDER_FLUJO_V2 | 1 | — | — | — | — |
+| `CRIPTO_INTRADIA` |  | — | 9 | — | — | — | — |
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |
 | `CRIPTO_OFI_PRE_2017_2020` | 2026-11-28 | CRIPTO_ORDERFLOW_PIT | 2 | — | — | F-CRIPTO-OFI-PRE-2017-2020 (EN_SEGUIMIENTO); F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN (PISTA_VIVA) | `cripto_ofi_pre_2017_2020_20261128` |
 | `CRIPTO_OI_POSICIONAMIENTO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 5 | — | — | F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR) | `cripto_oi_posicionamiento_20261205` |
@@ -203,6 +204,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `IB_MADONNA_A5` | 2026-11-18 | LUXIMB_A5_ZONAS25 | 16 | — | — | F-IB-MADONNA-NO-DEFIENDE (NO_REPETIR) | `ib_madonna_20261118` |
 | `IDEAS_BARATAS_T1` |  | — | 40 | — | — | — | — |
 | `IDEAS_BARATAS_T2` |  | — | 101 | — | — | — | — |
+| `IDEAS_BARATAS_T3` |  | — | 3 | — | — | — | — |
+| `IDEAS_BARATAS_T4` |  | — | 87 | — | — | — | — |
 | `IDEAS_BARATAS_VARIANTES_L9` | 2026-12-12 | IDEAS_BARATAS_T1, CARRIL2_A5, ATH_PLANTILLAS | 34 | — | — | F-IBS-DAX-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-REP (PISTA_VIVA); F-IBS-U20-YM-DESC (PISTA_VIVA); F-TEMPORADA-RESULTADOS-VARIANTES-NO (NO_REPETIR) | `ideas_baratas_20261212` |
 | `IF_HACIA_LUX_CFD_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_CFD_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA_CFD | 472416 | 1 | IFH-LUX-CFD-NQ-R: SIN_CANDIDATAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_LUX_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA | 472406 | 1 | IFH-LUX-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
@@ -228,6 +231,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `LONDRES_IMPULSO_6E` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `LONDRES_IMPULSO_GC` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `LONDRES_IMPULSO_NQ` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `LOTE8_ESTRATEGIAS` |  | — | 7 | — | — | — | — |
+| `LOTE9_INTRADIA` |  | — | 6 | — | — | — | — |
 | `LUXIMB_A5_ZONAS25` | 2026-11-18 | LUXIMB_HVN, LUXIMB_GRILLA, LUXIMB_FADE_VISOR | 21 | — | — | F-LUXIMB-A5-REVERSION-BRUTA (EN_SEGUIMIENTO); F-LUXIMB-A5-REVERSION-BRUTA-B (PISTA_VIVA) | `luximb_a5_20261118` |
 | `LUXIMB_AMARILLA` | 2026-11-11 | LUXIMB_GRILLA, LUXIMB_HVN, CORREDOR_VOL_GAPS | 171662 | — | — | F-AMARILLA-DESPUES-VWAP-LEJOS (PISTA_VIVA); F-LUXIMB-AMARILLA (EN_SEGUIMIENTO); F-LUXIMB-AMARILLA-B (EN_SEGUIMIENTO) | `luximb_amarilla_20261111` |
 | `LUXIMB_CONCENTRACION` | 2026-11-11 | — | 3696 | — | — | F-BANDAS-EURUSD-APROX (EN_SEGUIMIENTO) | `bandas_concentracion_20261111` |
