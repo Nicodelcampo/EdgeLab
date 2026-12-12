@@ -49,8 +49,15 @@ def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
     return out
 
 
-def fuente(mod, quitar=()) -> str:
+def fuente(mod, quitar=(), sin_textos=False) -> str:
+    """Código del módulo sin docstrings (y, con `sin_textos`, sin las justificaciones de `CONDICIONES`, que viven en el repo)."""
     arbol = ast.parse(inspect.getsource(mod))
+    if sin_textos:
+        for n in ast.walk(arbol):
+            if isinstance(n, ast.Call) and getattr(n.func, "id", None) == "_c" and len(n.args) >= 5:
+                n.args[3] = ast.Constant(""); n.args[4] = ast.Constant("")
+            if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "_REF_FREC" for t in n.targets):
+                n.value = ast.Constant("")
     for n in ast.walk(arbol):
         if isinstance(n, (ast.Module, ast.FunctionDef)) and n.body and isinstance(n.body[0], ast.Expr) \
                 and isinstance(getattr(n.body[0], "value", None), ast.Constant) and isinstance(n.body[0].value.value, str):
@@ -213,6 +220,10 @@ def _eventos_compactos() -> str:
     return ",".join(b36(tipos.index(k)) + b36(t // 60) for t, k, _ in EVENTOS if k in TIPOS_TIER1)
 
 
+def _trozos(txt: str, n: int) -> list:
+    return [txt[i:i + n] for i in range(0, len(txt), n)]
+
+
 def _cadena(nombre: str, src: str) -> str:
     assert "'''" not in src, nombre
     return f"{nombre} = r'''\n{src}\n'''"
@@ -221,13 +232,13 @@ def _cadena(nombre: str, src: str) -> str:
 def armar() -> str:
     cab = ["# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
            "# Generado por tools/kaggle_catalogo_condiciones_20261212.py; no editar a mano.",
-           f"TRAMOS = {json.dumps(tramos_desc())}",
+           f"TRAMOS = {json.dumps(tramos_desc(), separators=(',', ':'))}",
            f"TIPOS_EV = {json.dumps(sorted(TIPOS_TIER1))}",
-           f"EVENTOS_C = {json.dumps(_eventos_compactos())}",
+           "EVENTOS_C = (" + "\n".join(json.dumps(c) for c in _trozos(_eventos_compactos(), 140)) + ")",
            "EVENTOS = [(60 * int(e[1:], 36), TIPOS_EV[int(e[0], 36)], 'tier1') for e in EVENTOS_C.split(',')]",
            f"TIER1 = {json.dumps(list(TIPOS_TIER1))}",
            _cadena("SRC_ROLL", fuente(roll_nt8, ("detectar_rolls", "ajustar"))),
-           _cadena("SRC_CATALOGO", fuente(catalogo_condiciones))]
+           _cadena("SRC_CATALOGO", fuente(catalogo_condiciones, sin_textos=True))]
     txt = "\n".join(cab) + "\n" + CUERPO
     malas = PALABRAS_VEDADAS.findall(txt)
     if malas: raise SystemExit(f"el script menciona palabras que el puente rechaza: {sorted(set(malas))}")
