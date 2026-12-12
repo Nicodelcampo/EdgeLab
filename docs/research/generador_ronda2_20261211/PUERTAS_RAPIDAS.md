@@ -10,7 +10,7 @@ todo sale del paper, del mapa de potencia (sólo DESC) y de `edgelab/costos.py`.
 1. **Costo.** `d_bruto ≥ 2 × c`, los dos en desvíos del retorno del horizonte de tenencia.
    `c = fricción ida y vuelta / precio / vol del horizonte`. Como el costo es fijo por operación y la vol crece con
    √tenencia, **alargar la tenencia es la palanca más barata**: un día entero cuesta ~0,03 desvíos en ES y RTY; una
-   barra de 30 min cuesta 4 a 5 veces más; en ZN y ZB el día cuesta 0,12 a 0,13 y casi nada económico lo paga.
+   barra de 30 min cuesta varias veces más (la vol baja con √tiempo); en ZN y ZB el día cuesta 0,12 a 0,13 y casi nada económico lo paga.
 2. **Potencia.** Con 130 meses DESC (10,8 años) el Sharpe anual neto que se necesita es fijo:
 
    | α de la prueba | potencia 0,5 | potencia 0,8 |
