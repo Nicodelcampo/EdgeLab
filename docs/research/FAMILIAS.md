@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-429 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+431 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -249,6 +249,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MACRO_CTA_VRP_20Y` | 2026-11-28 | MACRO_RISK_PREMIA | 5 | — | — | F-MACRO-CTA-VRP-20Y (PISTA_VIVA) | `macro_cta_vrp_20261127` |
 | `MACRO_RISK_PREMIA` |  | — | 7 | — | — | — | — |
 | `MARTES_DEBIL` | 2026-11-08 | — | 4 | — | — | F-ORB-EMA20-NQ-STOP-OPUESTO (NO_REPETIR); F-REELS-20261108 (NO_REPETIR) | `estrategias_scrapeadas_20261108` |
+| `MECANISMOS_PIEZAS` | 2026-12-12 | FUNDEDSYNC, SOM, FRANKLIN, LOTE9_INTRADIA | 25 | — | — | — | `mecanismos_trz_20261212` |
 | `MEDIODIA_SUBASTA_ES` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `MEDIODIA_SUBASTA_NQ` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `MEDIODIA_SUBASTA_YM` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
@@ -430,6 +431,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `VOLUMEN_REVERSION` |  | — | 2 | — | — | — | — |
 | `VWAP_REV_ES` | 2026-11-03 | — | 144 | 1 | VWAP-ES-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `VWAP_REV_NQ` | 2026-11-03 | — | 144 | 1 | VWAP-NQ-R: INTEGRIDAD_FALLA | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `V_CURVA_ESTABLE` | 2026-12-12 | FUNDEDSYNC | 14 | — | — | — | `mecanismos_trz_20261212` |
 | `WM_FIXING_6B` | 2026-11-03 | — | 216 | 1 | WM-FIXING-6B-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `WM_FIXING_6E` | 2026-11-03 | — | 216 | 1 | WM-FIXING-6E-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `WM_FIXING_EURUSD` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
