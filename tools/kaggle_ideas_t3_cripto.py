@@ -14,6 +14,7 @@ Uso: python tools/kaggle_ideas_t3_cripto.py DESC > /tmp/ideas_t3_desc.py
 from __future__ import annotations
 
 import datetime as dt
+import datetime as _dt
 import json
 import re
 import sys
@@ -68,6 +69,7 @@ def archivos(pat): return sorted(p for p in glob.glob(KIN + "/**/*", recursive=T
 def sym(p, suf): return os.path.basename(p).split("__")[-1].replace(suf, "")
 D1 = {sym(p, "_1d_funding.parquet"): leer(p) for p in archivos("_1d_funding.parquet")}
 H4 = {sym(p, "_4h.parquet"): leer(p) for p in archivos("_4h.parquet") if sym(p, "_4h.parquet") in ("BTCUSDT", "ETHUSDT")}
+assert "BTCUSDT" in D1 and "BTCUSDT" in H4, "faltan datos de entrada: " + KIN
 UNI = pd.read_csv(archivos("UNIVERSO_PIT.csv")[0])
 def mes_ok(m):  # el mes entero debe estar en la fase: así no se usa la fila de un mes de otro bloque
     d0 = pd.Timestamp(m + "-01"); ds = pd.date_range(d0, d0 + pd.offsets.MonthEnd(0))
@@ -134,10 +136,26 @@ json.dump(out, open("RESULTADO_T3.json", "w"), indent=1, default=str); print(jso
 '''
 
 
+def rangos(dias: list[int]) -> list[list[int]]:
+    """Agrupa días corridos consecutivos en tramos [desde, hasta] (el script los expande y verifica el total)."""
+    out = []
+    for d in dias:
+        f = _dt.date(d // 10000, d // 100 % 100, d % 100)
+        if out and (f - out[-1][2]).days == 1:
+            out[-1][1], out[-1][2] = d, f
+        else:
+            out.append([d, d, f])
+    return [[a, b] for a, b, _ in out]
+
+
 def armar(fase: str) -> str:
     cab = [f"# EdgeLab: ideas baratas T3 cripto, medicion pre-registrada ({PRE}), fase {fase}.",
            "# Generado por tools/kaggle_ideas_t3_cripto.py; no editar a mano.", f"PRE = {PRE!r}", f"FASE = {fase!r}",
-           f"DIAS = {json.dumps(dias_fase(fase))}"]
+           f"RANGOS = {json.dumps(rangos(dias_fase(fase)))}  # tramos [desde, hasta] de días corridos de la fase",
+           "import datetime as _dt",
+           "def _dia(x): return _dt.date(x // 10000, x // 100 % 100, x % 100)",
+           "DIAS = [int((_dia(a) + _dt.timedelta(days=i)).strftime('%Y%m%d')) for a, b in RANGOS for i in range((_dia(b) - _dia(a)).days + 1)]",
+           f"assert len(DIAS) == {len(dias_fase(fase))} and DIAS[0] == {dias_fase(fase)[0]} and DIAS[-1] == {dias_fase(fase)[-1]}"]
     txt = "\n".join(cab) + "\n" + CUERPO
     malas = VEDADAS.findall(txt)
     if malas:
