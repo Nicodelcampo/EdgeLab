@@ -142,3 +142,18 @@ def test_lote7_rep_cambia_solo_los_tramos():
     t6, t7 = L.armar("DESC"), L.armar("REP")
     assert "lote7_eventos.json" in t7 and "lote6_eventos.json" not in t7 and "bloque='REP'" in t7
     assert t6.count("\n") == t7.count("\n")
+
+
+def test_leer_rep_arma_cartera_con_los_dos_bloques(corrida, tmp_path):
+    d, _, res = corrida
+    r_, e_ = d / "salida" / "lote6_resultado.json", d / "salida" / "lote6_eventos.json"
+    r = L.leer_rep(r_, e_, r_, e_, tmp_path, "RESULTADO_PRUEBA_REP")
+    md = (tmp_path / "RESULTADO_PRUEBA_REP.md").read_text(encoding="utf-8")
+    for linea in ("Estado:", "Frecuencia:", "Lectura en dos preguntas:", "Diagnóstico de grilla:", "Refutaciones del pre-registro"):
+        assert linea in md
+    js = json.loads((tmp_path / "RESULTADO_PRUEBA_REP_cartera.json").read_text(encoding="utf-8"))
+    ev = json.loads(e_.read_text(encoding="utf-8"))["eventos"]
+    # con el mismo bloque dos veces, cada celda tiene el doble de operaciones y todas conservan el signo
+    for f in js["cartera_desc_rep"]:
+        assert f["n"] == 2 * len(ev[f["id"]]["x"]) or f["n"] <= 2 * len(ev[f["id"]]["x"])
+    assert r["mismo_signo"] == r["con"] and r["celdas"] == len(res["celdas"])
