@@ -1,8 +1,8 @@
 # Catálogo de condiciones — parte de calendario y eventos macro (2026-12-12)
 
 Estado: RESULTADO PARCIAL — calibración descriptiva del PROCESO, no prueba. Sólo fechas: no lee precios, retornos ni desenlaces y no
-suma al contador global. La parte por mercado (volatilidad, posición, apertura de NY), el VIX y la correlación entre mercados salen de la
-corrida M1 en Kaggle, pendiente porque la cuenta tenía sus 5 corridas simultáneas ocupadas.
+suma al contador global. La parte por mercado (volatilidad, posición, apertura de NY), el VIX y la correlación entre mercados están en
+`RESULTADO.md` (corrida M1 en Kaggle).
 North Star sha256 (`preflight.north_star_sha256`): 16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345.
 
 Lectura en dos preguntas: no aplica. Es una calibración del proceso, no evalúa ninguna estrategia ni gasta una prueba, así que no hay
