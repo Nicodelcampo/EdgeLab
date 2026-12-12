@@ -13,6 +13,16 @@ corre desde las 22:14 UTC con las 4 familias en paralelo, un proceso cada una. K
 Para acelerar las familias ORB se preparó una versión repartida en 4 procesos por familia (`kaggle/repartida_*.py`, commit
 `303caa2a`, opción `--tramos`, mismas semillas, filas idénticas). No se pudo lanzar: la cuenta principal tiene sus 5 sesiones
 de CPU ocupadas y las dos cuentas extra no tienen internet en sus notebooks, así que no pueden clonar el repo.
+
+**Avance 2026-12-12 02:10 UTC, orb_v2_multiclase terminada** (Kaggle `edgelab-gen-orb-v2-multiclase` v1, commit `303caa2a`, repartida
+en 4 procesos, 27 min; tabla en `banco_generadores_20261211/resumen_orb_v2_multiclase.csv`, transcripta del log). A 0,10 R, poder y
+P(algún falso) en neto_cero, contra la cadena estándar del PR 210 en esta familia (0,17 y 0,015):
+- `mini_builder_f1`: poder 0,76 pero P(algún falso) 0,925 (10,2 descubrimientos falsos de media por mundo nulo).
+- `mini_builder_top30`: poder 0,26 con P(algún falso) 1,00 (siempre entrega 30 celdas).
+- `mini_builder_motor`: poder 0,03, P(algún falso) 0,065.
+- `sqx_contrato`: poder 0,09, P(algún falso) 0,005.
+Ninguno cumple la regla en esta familia. La regla se aplica al promedio de las 4 familias cuando estén todas.
+
 Al terminar: `tools/banco_generadores_leer_log.py` reconstruye las tablas del log y `tools/banco_generadores_comparar.py --resumen`
 aplica la regla pre-registrada contra el resumen del PR 210.
 
