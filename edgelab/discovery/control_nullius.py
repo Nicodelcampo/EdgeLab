@@ -77,15 +77,17 @@ def pools(P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------------ estadísticos
-def media_sin_top(y: np.ndarray, q: float = Q_TOP) -> float:
+def media_sin_top(y: np.ndarray, q: float | None = None) -> float:
+    q = Q_TOP if q is None else q
     y = np.sort(np.asarray(y, float))
     k = max(1, int(math.ceil(q * len(y))))
     return float(y[:-k].mean()) if len(y) > k else float("nan")
 
 
-def p_control(y: np.ndarray, pool: np.ndarray, rng: np.random.Generator, B: int = B_CONTROL, recortar: bool = False) -> float:
+def p_control(y: np.ndarray, pool: np.ndarray, rng: np.random.Generator, B: int | None = None, recortar: bool = False) -> float:
     """p unilateral de la celda contra B corridas al azar del mismo tamaño sorteadas del pool (con reposición). Con `recortar`, el
     estadístico de la celda y el de cada corrida es la media sin el 5 % mejor."""
+    B = B_CONTROL if B is None else B
     n = len(y)
     if n < 2 or len(pool) < 2:
         return 1.0
@@ -105,13 +107,14 @@ def p_control(y: np.ndarray, pool: np.ndarray, rng: np.random.Generator, B: int 
 
 
 def p_control_dias(k: np.ndarray, obs: float, pool_v: np.ndarray, pool_ini: np.ndarray, pool_len: np.ndarray,
-                   rng: np.random.Generator, B: int = B_CONTROL, recortar: bool = False) -> float:
+                   rng: np.random.Generator, B: int | None = None, recortar: bool = False) -> float:
     """Control centrado en cero con sorteo por días enteros (pre-registro docs/research/evaluador_nullius_dias_20261211/).
 
     `k[d]` = operaciones de la celda en su d-ésimo día. Cada corrida sortea, para cada día de la celda, un día del pool (con
     reposición) y dentro de ese día k[d] entradas (con reposición): las operaciones de un mismo día salen del mismo día, como en la
     celda. `pool_v` ya viene centrado en cero (se le restó su media): la pregunta es «¿gana más que cero?», no «¿gana más que una
     entrada al azar?». `obs` es la media (o la media sin el 5 % mejor, con `recortar`) de la celda."""
+    B = B_CONTROL if B is None else B
     n = int(k.sum()); m = len(pool_len)
     if n < 2 or m < 2:
         return 1.0
@@ -145,10 +148,9 @@ def _pool_dias(pi: np.ndarray, dia_ev: np.ndarray, v: np.ndarray, cache: dict | 
     return v[o] - v.mean(), ini, ln
 
 
-def _bh(ps, q=Q_BH):
-    """Benjamini-Hochberg: la del banco plantado (misma función y mismo Q_BH = 0,10; test_repo_sin_copias_nuevas)."""
-    from edgelab.discovery.banco_plantado import _bh as bh_banco
-    return bh_banco(ps, q)
+def _bh(ps, q=None):
+    from edgelab.discovery.banco_plantado import _bh as _bh_banco
+    return _bh_banco(ps, Q_BH if q is None else q)
 
 
 def congeladas(P, Y, rep_mask) -> np.ndarray:
@@ -161,8 +163,9 @@ def congeladas(P, Y, rep_mask) -> np.ndarray:
     return cand[np.argsort(-t[cand])][:BP.K_MAX]
 
 
-def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int = B_CONTROL) -> dict:
+def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int | None = None) -> dict:
     """Los seis protocolos sobre el mismo mundo. E y E0 con el mismo rng que el banco (reproducen sus números)."""
+    B = B_CONTROL if B is None else B
     from edgelab.discovery import banco_plantado as BP
     out = {"E": BP.cadena_tablas(P, Y, rep_mask, np.random.default_rng(seeds + (7,)))[0],
            "E0": BP.cadena_tablas_sin_mde(P, Y, rep_mask, np.random.default_rng(seeds + (7,)))[0]}
@@ -210,8 +213,9 @@ def evaluar(P, Y, rep_mask, seeds: tuple, pool_ix: dict, mundo: str, B: int = B_
 
 
 # ------------------------------------------------------------------------------------------------------------------ banco
-def correr(P, efectos, reps: int, mundo: str = "realista", seed: int = 20261211, B: int = B_CONTROL, rep_mask=None) -> pd.DataFrame:
+def correr(P, efectos, reps: int, mundo: str = "realista", seed: int = 20261211, B: int | None = None, rep_mask=None) -> pd.DataFrame:
     """Una fila por (protocolo, efecto, réplica). Mismos mundos que `banco_plantado.correr` (misma semilla y orden)."""
+    B = B_CONTROL if B is None else B
     from edgelab.discovery import banco_plantado as BP
     rep_mask = BP.particion_meses(P.fechas) if rep_mask is None else rep_mask
     BP._incidencia(P)
