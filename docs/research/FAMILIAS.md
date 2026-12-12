@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-423 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+424 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -200,6 +200,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `IB_MADONNA_A5` | 2026-11-18 | LUXIMB_A5_ZONAS25 | 16 | — | — | F-IB-MADONNA-NO-DEFIENDE (NO_REPETIR) | `ib_madonna_20261118` |
 | `IDEAS_BARATAS_T1` |  | — | 40 | — | — | — | — |
 | `IDEAS_BARATAS_T2` |  | — | 72 | — | — | — | — |
+| `IDEAS_BARATAS_T3` |  | — | 3 | — | — | — | — |
 | `IF_HACIA_LUX_CFD_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_CFD_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA_CFD | 472416 | 1 | IFH-LUX-CFD-NQ-R: SIN_CANDIDATAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_LUX_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA | 472406 | 1 | IFH-LUX-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_RACIMOS_NQ` | 2026-11-03 | INTENTO_FALLIDO_RACIMOS_NQ, U1_RACIMOS_GRILLA_NQ, AREAS_EXP_1_CRUZADO | 472396 | 1 | IFH-RACIMOS-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |

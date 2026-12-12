@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1003 scripts.
+1004 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -554,6 +554,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_grilla/vwapb_holdout_main.py` | Kernel: holdout de la banda 3 del VWAP (reversión, objetivo VWAP, stop extremo; edgelab/research/m1_intradia.py::vwap_banda) sobre los |
 | `tools/kaggle_grilla/vwapb_ops_main.py` | Kernel: operaciones POR DÍA de la reversión/continuación desde la banda del VWAP (edgelab/research/m1_intradia.py::vwap_banda) en |
 | `tools/kaggle_hippocampus_ingest.py` | Verified aggregate evidence -> existing durable Hipocampo. Never a trial/edge. |
+| `tools/kaggle_ideas_t3_cripto.py` | Arma el script autocontenido que mide en Kaggle las 3 celdas cripto de la tanda 3 que pasaron la puerta de costo. |
 | `tools/kaggle_kernel.py` | Lanza y consulta kernels PRIVADOS de Kaggle (con GPU opcional) por la API de www.kaggle.com, usando la credencial que el entorno inyecta |
 | `tools/kaggle_launch.py` | Lanza un kernel de Kaggle SOLO si todos los datos que necesita existen hoy en Kaggle. Antes de gastar tiempo de kernel: |
 | `tools/kaggle_mapa_potencia_20261211.py` | Arma el script autocontenido del «mapa de potencia y N efectivo por clase» (segunda ronda del generador, 2026-12-11) para un notebook |
