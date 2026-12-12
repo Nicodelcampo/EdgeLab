@@ -8,6 +8,14 @@ Corridas en Kaggle (cuenta nicolasbuttaro), nada en la máquina de Nico.
 ## Mini-Builder y SQX
 PENDIENTE: la corrida `nicolasbuttaro/edgelab-banco-generadores-20261211` sigue en Kaggle; esta sección se completa con su salida.
 
+Estado al 2026-12-12 01:15 UTC: la corrida entera (commit `756fb0d1`, script en `banco_generadores_20261211/kaggle/corrida_entera.py`)
+corre desde las 22:14 UTC con las 4 familias en paralelo, un proceso cada una. Kaggle no muestra el log hasta que termina.
+Para acelerar las familias ORB se preparó una versión repartida en 4 procesos por familia (`kaggle/repartida_*.py`, commit
+`303caa2a`, opción `--tramos`, mismas semillas, filas idénticas). No se pudo lanzar: la cuenta principal tiene sus 5 sesiones
+de CPU ocupadas y las dos cuentas extra no tienen internet en sus notebooks, así que no pueden clonar el repo.
+Al terminar: `tools/banco_generadores_leer_log.py` reconstruye las tablas del log y `tools/banco_generadores_comparar.py --resumen`
+aplica la regla pre-registrada contra el resumen del PR 210.
+
 ## Metamodelo sin `fric_r` (pedido de RONDA2.md, decisión 7)
 Misma medición del PR 210: `banco_plantado.candidatas` sin cambios (semilla 20261212), 2.000 mundos realistas por familia (80.000
 candidatas congeladas) y, sólo para probar, 1.000 mundos neto_cero por familia (40.000). Validación dejando afuera una familia entera.
