@@ -24,7 +24,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 3. Pistas Vivas y Canastas en Papel
 - Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 69
-  - `F-USDJPY-RUPTURA-3H-HISTORIA` (2026-12-12): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)
+  - `F-USDJPY-RUPTURA-3H-REGIMEN` (2026-12-12): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas) como ventaja de régimen
   - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
   - `F-IBS-INDICES-TRANSFIERE-REP` (2026-12-12): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5
   - `F-IBS-INDICES-TRANSFIERE-DESC` (2026-12-12): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con…
@@ -59,7 +59,6 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-TIER2-3-RESCATE-A5` (2026-12-08): Rescate Tier 2/3: U1 NQ cruzado a ES/YM, doble retroceso NQ/ES, segundo inten…
 - `F-TIER1B-RESCATE-A5` (2026-12-08): Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CV…
 - `F-SEGUNDO-INTENTO-NQ-HOLDOUT-A5` (2026-12-08): SEGUNDO_INTENTO_NQ celda N2_r1_ah0_d0_CONF_Z1 rechazada
-- `F-METODO-HOBBIECODE-H1-FRICCION` (2026-12-08): Método público de un usuario de StrategyQuant con cuentas auditadas (entrada…
 - Ver lista completa `NO_REPETIR` (119) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
