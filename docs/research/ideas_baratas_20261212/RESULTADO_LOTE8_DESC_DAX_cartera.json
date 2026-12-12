@@ -1,0 +1,102 @@
+{
+ "lote": "IDEAS_BARATAS_DESC_LOTE8_DAX",
+ "cobertura": {
+  "DAX": {
+   "dias_con_velas": 1547,
+   "sesiones": 1545,
+   "descartadas": 2,
+   "velas": 788189,
+   "meses": 74,
+   "primera": 20160104,
+   "ultima": 20260731,
+   "spread": {
+    "apertura_0900": {
+     "n": 1545,
+     "mediana": 1.34599999999773,
+     "p90": 1.481999999999971
+    },
+    "ibs_1724": {
+     "n": 1547,
+     "mediana": 1.342000000000553,
+     "p90": 1.4799999999995634
+    },
+    "cierre_1729": {
+     "n": 1547,
+     "mediana": 1.3320000000003347,
+     "p90": 1.4799999999995634
+    }
+   },
+   "atr_mediana": 186.00476250000003
+  }
+ },
+ "nominadas_bh": [
+  "IBS__DAX"
+ ],
+ "cartera_provisional_desc": [
+  {
+   "id": "IBS__DAX",
+   "tipo": "mixto",
+   "pi": 0.1071,
+   "n": 114,
+   "media_muestra": 0.21596087719298246,
+   "p_real": 0.5423432171100858,
+   "media_post": 0.05661842964176056,
+   "peso": 0.24461284880594011,
+   "opera": true,
+   "piso": -3.82242,
+   "techo": 3.7553399999999995
+  },
+  {
+   "id": "ESTIRADO_REV__DAX",
+   "tipo": "regla",
+   "pi": 0.04,
+   "n": 74,
+   "media_muestra": 0.10991743243243249,
+   "p_real": 0.04452330556030066,
+   "media_post": -0.004216262228858586,
+   "peso": 0.0,
+   "opera": false,
+   "piso": -8.281305,
+   "techo": 4.8149999999999995
+  },
+  {
+   "id": "RACHA_REV__DAX",
+   "tipo": "regla",
+   "pi": 0.04,
+   "n": 147,
+   "media_muestra": -0.045963061224489794,
+   "p_real": 0.030538519756193767,
+   "media_post": -0.005898447491063452,
+   "peso": 0.0,
+   "opera": false,
+   "piso": -11.56527,
+   "techo": 8.354804999999999
+  },
+  {
+   "id": "EXTREMO10_TEND__DAX",
+   "tipo": "regla",
+   "pi": 0.04,
+   "n": 142,
+   "media_muestra": -0.2073743661971831,
+   "p_real": 0.017281840318893467,
+   "media_post": -0.007362051584875688,
+   "peso": 0.0,
+   "opera": false,
+   "piso": -7.060919999999999,
+   "techo": 7.0598399999999994
+  },
+  {
+   "id": "SHOCK_REV__DAX",
+   "tipo": "regla",
+   "pi": 0.04,
+   "n": 35,
+   "media_muestra": -0.06326657142857149,
+   "p_real": 0.03703144864601867,
+   "media_post": -0.005203799773053606,
+   "peso": 0.0,
+   "opera": false,
+   "piso": -11.414475,
+   "techo": 5.5811399999999995
+  }
+ ]
+}

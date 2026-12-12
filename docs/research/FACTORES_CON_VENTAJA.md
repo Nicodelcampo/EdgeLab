@@ -5,10 +5,30 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (89)
+## PISTA_VIVA (93)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
+  - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
+  - Siguiente: REP de las cuatro celdas a N fijo dentro de la cartera débil; sumarla a Carril 2 sólo como pata de la misma familia (su linaje), no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE6_DESC.md`
+- **IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5** (`F-IBS-INDICES-TRANSFIERE-REP`, 2026-12-12, sesion)
+  - Efecto: REP: positivo en los cuatro índices (+0,06 a +0,13 R/op, 35-73 operaciones), ninguno GANA. Con DESC+REP la cartera débil da IBS__ES P(real) 0,97 peso 0,25 e IBS__RTY 0,34 peso 0,09. Pata dependiente de Carril 2. TEMPORADA_RESULTADOS__RTY GANA en REP (33 ops, +0,50 R/op) pero entra con peso 0,008.
+  - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
+  - Siguiente: Escribir el lector de operaciones del forward para las 3 celdas y congelar la cartera en CARTERA_DEBIL.json; en la cartera conjunta pesarla junto con Carril 2, no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE7_REP.md`
+- **IBS intradía (compra al cierre con IBS bajo, salida al primer cierre con IBS > 0,5) llevado sin tocar al DAX con M1 de Dukascopy, sólo DESC** (`F-IBS-DAX-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2016-2026: 114 operaciones, +0,216 R/op neto (fricción 0,007 R), t 2,60, IC 90 del Sharpe 0,40 a 1,69: GANA y única nominada por BH entre 5 celdas DAX. Cartera débil provisional: P(real) 0,54, peso 0,245. Mismo mecanismo que Carril 2 y la familia IBS de índices de EE. UU.: pata dependiente, no evidencia independiente. Las otras 4 reglas baratas no ganan en el DAX y no le ganan a su placebo de momento (−0,043 R/op).
+  - Dónde: DAX (CFD Dukascopy M1), DESC
+  - Siguiente: Leer su REP una vez a N fijo dentro de la cartera débil y resolver una fuente versionada para el forward del DAX antes de sumarla; pesarla con la familia IBS, no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE8_DESC_DAX.md`
+- **IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo DESC** (`F-IBS-U20-YM-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2006-2026: 352 operaciones (2,4 por mes), +0,122 R/op neto, +0,298 R/mes, t 2,76, IC 90 del Sharpe 0,41 a 1,25: GANA y nominada por BH entre 34. Le gana a su madre IBS__YM pareado por mes: +0,168 R/mes (IC 95 % +0,043 a +0,292). Única variante elegida por la regla del lote 9. En ES, NQ y EMD el umbral 0,20 también gana o es nominado, pero no supera a la madre con un IC que excluya 0: ahí la madre sigue siendo la pata.
+  - Dónde: YM (M1 NT8), DESC
+  - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -1175,15 +1195,30 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (115)
+## NO_REPETIR (118)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Prima de los días de anuncios macro (Savor y Wilson 2013): largo ES y RTY sólo en días de CPI, PPI y empleo sin FOMC** (`F-ANUNCIOS-MACRO-DIAS`, 2026-12-12, sesion)
+  - Efecto: DESC 144 meses: −0,090 desvíos/mes neto, t −0,56, Sharpe −0,16 (IC90 −0,56 a 0,26), MDE80 0,40, NO_GANA. Bruto por evento ES +0,0005 y RTY −0,071 contra 0,10 publicado; costo medido ES 0,053. No le gana a días al azar (p 0,47).
+  - Dónde: ES y RTY (y bonos ZN ZB como contraste), meses DESC 2006–2026
+  - Siguiente: DESCARTAR. Lección para el asignador: usar el efecto publicado encogido y el costo con el desvío medido.
+  - Evidencia: `docs/research/anuncios_macro_20261212/RESULTADO.md`, `docs/research/anuncios_macro_20261212/RESULTADO.json`, `docs/research/anuncios_macro_20261212/PREREGISTRO.md`
 - **Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda, intradía, condicional, complejidad, antecedente) sumado al tipo económico/regla para ordenar ideas antes de probarlas** (`F-TRIAGE-SENALES-TEXTO-NO-SUMAN`, 2026-12-12, humano)
   - Efecto: FACTORES, 185 ideas: AUC 0,636 contra 0,638 del tipo solo; fuera de tiempo 0,54 contra 0,64. Filtrar la banda baja pierde 17 de 70 ideas que siguieron. Pesos ajustados: 0,48 fuera de tiempo.
   - Dónde: Prior del generador
   - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
+- **Carry de futuros (Koijen y otros 2018) medido con el salto del empalme de contratos en M1, signo temporal, 14 mercados y 5 clases** (`F-CARRY-FUTUROS-EMPALME`, 2026-12-12, sesion)
+  - Efecto: DESC: −0,19 desvíos/mes neto, t −0,92, p 0,82, Sharpe −0,27 (IC 90 −0,71 a 0,18), MDE80 0,51: NO_GANA. Bruto 0,052 por mercado y mes contra costo 0,041; signo al azar p 0,77; dosis carry alto +0,16.
+  - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG
+  - Siguiente: Ninguno con este dato. Sólo con la curva de dos contratos vivos a la vez, como familia nueva.
+  - Evidencia: `docs/research/carry_futuros_20261212/RESULTADO.md`, `docs/research/carry_futuros_20261212/RESULTADO.json`, `docs/research/carry_futuros_20261212/PREREGISTRO.md`
+- **Temporada de resultados en ES y RTY con horario Globex, horario RTH, stop 20 y el hermano en NQ, YM y EMD, sólo DESC** (`F-TEMPORADA-RESULTADOS-VARIANTES-NO`, 2026-12-12, sesion)
+  - Efecto: Ninguna de las 9 variantes gana. TR_RTH en ES (−0,040 R/op, t −2,46) y RTY (−0,032) y TR_GLOBEX__ES (−0,016) leen NO_GANA; el resto NO_CONCLUYENTE. La madre tampoco gana en este recorte A5 (ES +0,010 R/op, RTY +0,016). Alcance: estas variantes de horario y stop, en DESC; no mata el mecanismo de la temporada en otra ejecución.
+  - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
+  - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
@@ -1755,10 +1790,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (11)
+## SIN_FACTOR (12)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Catálogo v1 de condiciones baratas (PR 216): frecuencia y redundancia entre mercados de cada condición, sin leer retornos** (`F-CATALOGO-CONDICIONES-FRECUENCIA`, 2026-12-12, sesion)
+  - Efecto: Insumo de proceso, no prueba: dice qué condiciones tienen episodios independientes suficientes por mes (abre_fuera_rango, cierre_extremo, gap_grande, racha_3, nr7, noche_estrecha aptas en canasta de 14). Asentado al integrar el PR 216 en la ronda 2 (PR 211) porque el lector de las tandas T1/T2 lo reutiliza.
+  - Dónde: 14 futuros NT8 M1, sólo DESC de A5 hasta 2026-07-31
+  - Siguiente: Usar las condiciones aptas en lotes pre-registrados (tandas T1/T2 de ideas baratas); no es evidencia de dirección
+  - Evidencia: `docs/research/catalogo_condiciones_20261212/RESULTADO.md`, `docs/research/catalogo_condiciones_20261212/CATALOGO_CONDICIONES.json`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC

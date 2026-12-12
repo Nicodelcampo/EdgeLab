@@ -35,6 +35,8 @@ con el signo cambiando dentro de la misma clase (ZN +0,69 y ZB −0,87).
 - En V1 la señal coincide con la reversión de precio de la semana el 71 % de las veces, y la reversión pura pierde (−0,07). Lo poco que
   hay no es reversión de precio disfrazada.
 
+Frecuencia: V1 3,26 rebalanceos/mes (2,1 cambios por mercado), +0,097 desvíos/mes, t mensual 0,48, 54 % de meses positivos, 130 meses; V2 3,25 rebalanceos/mes, +0,062 desvíos/mes, t mensual 0,39, 54 % de meses positivos, 144 meses. Unidad: desvíos del retorno diario, no R.
+
 Lectura en dos preguntas: V1 = NO_CONCLUYENTE + EXPOSICION + prior económico (Kang, Rouwenhorst y Tang 2020, medido en materias primas) → FORWARD_LO_MAS_SIMPLE; V2 = NO_CONCLUYENTE + LADO, sin prior propio (extensión a financieros declarada en el pre-registro) → DESCARTAR.
 
 Salida de `edgelab.research.lectura_dos_preguntas.decidir` con p de dirección (1+k)/(n+1) reconstruida de la fracción reportada y sin

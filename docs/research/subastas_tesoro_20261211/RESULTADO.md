@@ -81,6 +81,8 @@ Releída con LECTURA-A1:
 - Tabla `decidir`: NO_CONCLUYENTE con prior + EXPOSICION → `FORWARD_LO_MAS_SIMPLE`. Lo más simple es la compra de Tesoros de fin
   de mes, que **ya está en forward** con su familia. Así que V1 **no pasa a forward como regla propia**: queda subsumida, y seguirla
   aparte sería contar el fin de mes dos veces.
+Frecuencia: V1 6,37 cambios de posición/mes (11,7 días con posición por mes), +0,370 desvíos/mes, t mensual 1,09, 56 % de meses positivos, 109 meses; V2 4,23 cambios/mes, +0,041 desvíos/mes, t mensual 0,17, 52 % de meses positivos. Unidad: desvíos del retorno diario, no R (cartera de futuros, sin stop).
+
 Lectura en dos preguntas: V1 = NO_CONCLUYENTE + EXPOSICION (fin de mes) + prior económico → FORWARD_LO_MAS_SIMPLE, subsumida en el forward de fin de mes que ya existe; V2 = NO_CONCLUYENTE con estimación cercana a cero → no se sigue.
 
 - V2 sigue descartada. F-SUBASTAS-TESORO-CICLO pasa a `NO_REPETIR` en FACTORES (igual que F-SUBASTA-TESORO-24H del PR 205).
