@@ -40,6 +40,10 @@ de Kaggle de los hilos no puede crear ni subir datasets. Nombres propuestos: `ed
 - 2026-12-12 02:20 UTC: Hong Kong y Australia relanzados en la segunda cuenta de Kaggle (`nicobuttaro`), con el mismo código
   (SHA c8b75963… y 939a57b2…) y sin datasets adjuntos: `nicobuttaro/edgelab-m1-indice-hkg` y `nicobuttaro/edgelab-m1-indice-aus`.
   La salida queda en esa cuenta; los datasets privados se crean ahí y no se comparten entre cuentas sin preguntarle a Nico.
+- 2026-12-12 02:45 UTC: la primera versión en `nicobuttaro` se guardó antes de que Nico verificara el teléfono y esa cuenta todavía
+  no resolvía nombres (lo comprobó otro hilo con un notebook mínimo), así que probablemente no bajaba nada. Con la cuenta ya verificada
+  y la red confirmada, se guardó la versión 2 de los dos notebooks con el mismo código (SHA c8b75963… y 939a57b2…), internet activado
+  y sin datasets adjuntos. Esa versión es la que vale.
 
 ## Decisiones metodológicas (tomadas según el North Star, sin consultar)
 
