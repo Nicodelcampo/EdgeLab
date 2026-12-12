@@ -37,6 +37,9 @@ de Kaggle de los hilos no puede crear ni subir datasets. Nombres propuestos: `ed
 - 2026-12-12 01:20 UTC: Nico cortó `edgelab-m1-indice-hkg` y `edgelab-m1-indice-aus` (Kaggle: CANCEL_ACKNOWLEDGED) para dar lugar
   al generador y al banco. Se pierde lo bajado (escriben al final). Se rehacen con el mismo código (SHA c8b75963… y 939a57b2…)
   cuando termine `cruces-yen-hf` o `indice-fra` y quede un lugar libre después; siguen corriendo esos dos.
+- 2026-12-12 02:20 UTC: Hong Kong y Australia relanzados en la segunda cuenta de Kaggle (`nicobuttaro`), con el mismo código
+  (SHA c8b75963… y 939a57b2…) y sin datasets adjuntos: `nicobuttaro/edgelab-m1-indice-hkg` y `nicobuttaro/edgelab-m1-indice-aus`.
+  La salida queda en esa cuenta; los datasets privados se crean ahí y no se comparten entre cuentas sin preguntarle a Nico.
 
 ## Decisiones metodológicas (tomadas según el North Star, sin consultar)
 
