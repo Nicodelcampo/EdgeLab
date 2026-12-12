@@ -98,7 +98,7 @@ def serie_l2(nombre: str, bloque: str = "DESC") -> pd.DataFrame:
     o = o.reset_index(drop=True); ses = CC.fecha_operativa(pd.DatetimeIndex(o.ts))
     o = pd.DataFrame(dict(mercado=o.mercado.to_numpy(), sesion=ses, ts_entrada=o.ts.to_numpy(), r_neto=o.R.astype(float).to_numpy()))
     desc = np.array([a5_bloque(int(x)) == bloque for x in o["sesion"]])     # bloque REP sólo con pre-registro de confirmación
-    return FM.validar_operaciones(o[desc & np.isfinite(o.r_neto.to_numpy())])
+    return FM.validar_operaciones(o[desc & np.isfinite(o.r_neto.to_numpy())], bloque=bloque)
 
 
 # ------------------------------------------------------------------------------- lote 3: amplitud (ES/EMD/RTY) sobre índices

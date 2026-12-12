@@ -47,7 +47,9 @@ MOMENTOS = ("calendario", "cierre_previo", "apertura_ny", "rango_inicial", "entr
 
 
 # ----------------------------------------------------------------------------------------------------------- operaciones
-def validar_operaciones(ops: pd.DataFrame) -> pd.DataFrame:
+def validar_operaciones(ops: pd.DataFrame, bloque: str = "DESC") -> pd.DataFrame:
+    """bloque: DESC (descubrimiento) o REP (sólo para la réplica pre-registrada de un nominado). Nunca HOLDOUT/TERMINAL."""
+    if bloque not in ("DESC", "REP"): raise ValueError(f"bloque no permitido: {bloque}")
     falt = {"mercado", "sesion", "ts_entrada", "r_neto"} - set(ops.columns)
     if falt: raise ValueError(f"faltan columnas {sorted(falt)}")
     o = ops.copy()
@@ -57,8 +59,8 @@ def validar_operaciones(ops: pd.DataFrame) -> pd.DataFrame:
     if not np.isfinite(o["r_neto"].to_numpy(float)).all(): raise ValueError("r_neto con valores no finitos")
     for col in ("sesion", "sesion_salida"):
         if col in o.columns:
-            malos = sorted({int(s) for s in o[col].unique() if a5_bloque(int(s)) != "DESC"})
-            if malos: raise ValueError(f"{col} fuera de DESC (A5): {malos[:5]}… — la medición es sólo DESC")
+            malos = sorted({int(s) for s in o[col].unique() if a5_bloque(int(s)) != bloque})
+            if malos: raise ValueError(f"{col} fuera de {bloque} (A5): {malos[:5]}… — la medición es sólo {bloque}")
     o["mes"] = o["sesion"] // 100
     return o.reset_index(drop=True)
 
