@@ -323,9 +323,10 @@ def tramos_a5(bloque: str, desde: int = 20060101, hasta: int = 20260930) -> list
     return [[a, b] for a, b, _ in out]
 
 
-def armar(bloque: str = "DESC") -> str:
+def armar(bloque: str = "DESC", cs: list | None = None, fric: dict | None = None) -> str:
     """Script del lote para Kaggle. `bloque` DESC es el lote 6; REP es el lote 7 (lectura única de REP, `LOTE7_REP.md`): mismo código,
-    mismas celdas y misma semilla, sólo cambian los tramos que el lector deja pasar (y su huella) y los nombres de salida."""
+    mismas celdas y misma semilla, sólo cambian los tramos que el lector deja pasar (y su huella) y los nombres de salida.
+    `cs` y `fric` reemplazan las celdas NT8 y su fricción canónica (lote 8, DAX de Dukascopy: `kaggle_ideas_baratas_dax_desc_20261212.py`)."""
     cab = _modulo_tool("kaggle_catalogo_condiciones_20261212").armar()
     cab = cab[:cab.index("\ndef marcas():")]
     cab = cab.replace("# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
@@ -335,9 +336,10 @@ def armar(bloque: str = "DESC") -> str:
     cab = cab[:i0] + cab[i1 + 1:]
     cab = cab.replace("_h(MARCAS_C), ", "").replace("HUELLAS = ['795de1ad5b62f336', '470566e60573fc52', ", "HUELLAS = ['795de1ad5b62f336', ")
     assert "MARCAS_C" not in cab
-    cs = celdas()
+    cs = celdas() if cs is None else cs
+    fric = friccion(c["mercado"] for c in cs) if fric is None else fric
     cuerpo = (CUERPO.replace("__SEMILLA__", str(SEMILLA)).replace("__CELDAS__", json.dumps(cs, ensure_ascii=True))
-              .replace("__FRIC__", json.dumps(friccion(c["mercado"] for c in cs))).replace("__VENTANA__", json.dumps(VENTANA))
+              .replace("__FRIC__", json.dumps(fric)).replace("__VENTANA__", json.dumps(VENTANA))
               .replace("__MESES_ROLO__", json.dumps(MESES_ROLO)).replace("__IBS_TOPE__", str(IBS_TOPE)).replace("__AYUDAS__", ayudas()))
     txt = cab + "\n" + cuerpo
     if bloque == "REP":
@@ -457,7 +459,9 @@ def _bloque(res: dict, ev: dict, ideas: dict, etiqueta: str) -> dict:
                 tabla=tabla, medio=medio)
 
 
-def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = "RESULTADO_LOTE6_DESC") -> dict:
+def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = "RESULTADO_LOTE6_DESC",
+         titulo: str = "Lote 6 de la ronda 2: ideas baratas T1/T2 sobre futuros NT8, lectura DESC (2026-12-12)",
+         plan: str = "LOTE6_DESC.md", script: str = "tools/kaggle_ideas_baratas_desc_20261212.py") -> dict:
     """Lee la salida de Kaggle y escribe `<nombre>.md` y `<nombre>.json` (con las operaciones como `Medida` y la cartera débil
     provisional sólo con DESC: la definitiva usa DESC+REP)."""
     from edgelab.generador_prior import cartera_debil_uso as U
@@ -467,10 +471,10 @@ def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = 
     cel, ok, medidas, n_lect = B["cel"], B["ok"], B["medidas"], B["n_lect"]
     cartera = U.armar_cartera(medidas)
     opera = [f for f in cartera if f["opera"]]
-    L = ["# Lote 6 de la ronda 2: ideas baratas T1/T2 sobre futuros NT8, lectura DESC (2026-12-12)", "",
+    L = [f"# {titulo}", "",
          "Estado: RESULTADO DESC (EF2). No agrega pruebas: las celdas ya están contadas en IDEAS_BARATAS_T1 e IDEAS_BARATAS_T2. REP no se leyó.",
-         "North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`. Plan: `LOTE6_DESC.md`. Script: "
-         "`tools/kaggle_ideas_baratas_desc_20261212.py`.", "", *B["tabla"], *B["medio"], "",
+         f"North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`. Plan: `{plan}`. Script: "
+         f"`{script}`.", "", *B["tabla"], *B["medio"], "",
          "## Cartera débil provisional (sólo DESC)", "",
          f"`cartera_debil_uso.armar_cartera` con las {len(medidas)} medidas: {len(opera)} celdas operarían, suma de pesos "
          f"{sum(f['peso'] for f in opera):.3f}. Es provisional: la cartera que se congela para el forward usa DESC+REP.", ""]
