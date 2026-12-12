@@ -118,8 +118,11 @@ def condiciones():
     A, B = _1030(M["ES"]).reindex(desc), _1030(M["EMD"]).reindex(desc)
     ok = (A.n >= 50) & (B.n >= 20) & (A.h > A.l) & (B.h > B.l)
     pa_, pb = (A.c - A.l) / (A.h - A.l), (B.c - B.l) / (B.h - B.l)           # posición del cierre de las 10:30 en su rango
-    F["div_1030_techo"] = CC._bool((pa_ >= 0.9) & (pb <= 0.5), ok.to_numpy())  # ES en máximos, EMD no acompaña
-    F["div_1030_piso"] = CC._bool((pa_ <= 0.1) & (pb >= 0.5), ok.to_numpy())   # ES en mínimos, EMD no acompaña
+    # v2 (2026-12-12, por cobertura y sin mirar R): con 0,9/0,5 la condición salía en 0,9 % / 0,4 % de las sesiones (correlación
+    # 0,85 entre los dos). Divergencia = ES en el tercio alto (bajo) de su primera hora y EMD al menos 0,25 por debajo (encima).
+    d = pa_ - pb
+    F["div_1030_techo"] = CC._bool((pa_ >= 0.67) & (d >= 0.25), ok.to_numpy())
+    F["div_1030_piso"] = CC._bool((pa_ <= 0.33) & (d <= -0.25), ok.to_numpy())
     FMC.CACHE.mkdir(parents=True, exist_ok=True)
     F.reset_index().to_parquet(FMC.CACHE / "amplitud.parquet")
     print(F.mean().round(3).to_dict(), F.notna().mean().round(2).to_dict())
