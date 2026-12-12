@@ -92,8 +92,8 @@ def _matrices(medidas: list[Medida]):
 
 def armar_cartera(medidas: list[Medida], deflactor: float | None = None, n_min: int = 30, dd_max: float | None = None,
                   horizonte: int = C.HORIZONTE_SESIONES) -> list[dict]:
-    """La regla final medida en el banco (RESULTADO_R6): regla por tamaño de tanda y tope de riesgo total. Una fila por medida, en el
-    mismo orden. `pi_tipo` (el prior del asignador por tipo) queda como información: la decisión usa el π aprendido de la tanda.
+    """La regla final medida en el banco (RESULTADO_R6 y R7): regla por tamaño de tanda y tope de riesgo total con holgura. Una fila
+    por medida, en el mismo orden. `pi_tipo` (el prior del asignador por tipo) queda como información: la decisión usa el π aprendido de la tanda.
     `deflactor` sólo afecta a `pi_tipo`. `horizonte`: sesiones del forward para las que vale el tope (por defecto, las del banco)."""
     if not medidas:
         return []
@@ -145,7 +145,7 @@ def congelar(filas: list[dict], celdas: dict[str, dict], path: Path | None = Non
     if falta:
         raise ValueError(f"celdas sin preregistro, modulo o funcion: {falta}")
     reglas = sorted({f.get("regla", "BAYES") for f in sel})
-    out = dict(creada=creada, regla="edgelab/generador_prior/cartera_debil.py (RESULTADO_R6: regla por tanda con tope de riesgo)",
+    out = dict(creada=creada, regla="edgelab/generador_prior/cartera_debil.py (RESULTADO_R6 y R7: regla por tanda con tope de riesgo, holgura 1,44)",
                regla_tanda=reglas[0] if len(reglas) == 1 else reglas,
                celdas=[dict(id=f["id"], peso=f["peso"], piso=f["piso"], techo=f["techo"], p_real=f["p_real"], pi=f["pi"],
                             **{k: celdas[f["id"]][k] for k in ("preregistro", "modulo", "funcion")}) for f in sel])
