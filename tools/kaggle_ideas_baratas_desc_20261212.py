@@ -311,6 +311,11 @@ def armar() -> str:
     cab = cab[:cab.index("\ndef marcas():")]
     cab = cab.replace("# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
                       "# EdgeLab: lote 6 de la ronda 2, lectura DESC de ideas baratas T1/T2 sobre futuros NT8 (2026-12-12).", 1)
+    # el lote no usa las marcas de calendario: se sacan (texto más corto para pegar en el puente) y su huella deja de chequearse
+    i0 = cab.index("MARCAS_C = ("); i1 = cab.index("\nSRC_ROLL = ")
+    cab = cab[:i0] + cab[i1 + 1:]
+    cab = cab.replace("_h(MARCAS_C), ", "").replace("HUELLAS = ['795de1ad5b62f336', '470566e60573fc52', ", "HUELLAS = ['795de1ad5b62f336', ")
+    assert "MARCAS_C" not in cab
     cs = celdas()
     cuerpo = (CUERPO.replace("__SEMILLA__", str(SEMILLA)).replace("__CELDAS__", json.dumps(cs, ensure_ascii=True))
               .replace("__FRIC__", json.dumps(friccion(c["mercado"] for c in cs))).replace("__VENTANA__", json.dumps(VENTANA))
