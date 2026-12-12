@@ -21,7 +21,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 from edgelab.holdout import a5_bloque  # noqa: E402
 from edgelab.metasimu import roll_nt8 as R  # noqa: E402
 from edgelab.research import catalogo_condiciones as CC  # noqa: E402
@@ -101,6 +101,21 @@ def serie_l2(nombre: str) -> pd.DataFrame:
     return FM.validar_operaciones(o[desc & np.isfinite(o.r_neto.to_numpy())])
 
 
+# ------------------------------------------------------------------------------- lote 3: amplitud (ES/EMD/RTY) sobre índices
+LOTE3 = [k for k, v in ATH.items() if v[1] in ("NQ", "ES", "YM", "RTY")] + list(LOTE2)
+
+
+def series_del_lote():
+    return list(ATH) if LOTE == 1 else list(LOTE2) if LOTE == 2 else LOTE3
+
+
+def preparar_l3():
+    A = pd.read_parquet(CACHE / "amplitud.parquet")
+    C = pd.concat([A.assign(mercado=mk) for mk in ("NQ", "ES", "YM", "RTY")], ignore_index=True)
+    C.to_parquet(CACHE / "condiciones_lote3.parquet"); print("condiciones:", C.shape)
+    return C
+
+
 def _int(d) -> int:
     return d.year * 10000 + d.month * 100 + d.day
 
@@ -115,7 +130,7 @@ def sesiones_desc(desde=20050101, hasta=20260930) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------------------- series
 def serie(nombre: str) -> pd.DataFrame:
-    if LOTE == 2: return serie_l2(nombre)
+    if nombre in LOTE2: return serie_l2(nombre)
     arch, mk, hora, _ = ATH[nombre]
     d = pd.read_csv(OPS_DIR / f"{arch}_DESC.csv.gz")
     if hora is None:
@@ -217,6 +232,9 @@ def preparar():
 
 
 def momentos() -> dict:
+    if LOTE == 3:
+        import amplitud_es_emd as AMP
+        return dict(AMP.MOMENTO)
     F = json.loads((OUT / "FILTROS.json").read_text(encoding="utf-8")); F = F if isinstance(F, list) else F["filtros"]
     m = {f["id"]: f["momento"] for f in F if f["estado"] == "CONSTRUIDO"}
     m.update(NUEVOS)
@@ -240,7 +258,7 @@ def estado_sin_r(ops, x) -> dict:
 
 def celdas(C, solo_estado=True):
     mom = momentos(); filas = []
-    for nombre in (ATH if LOTE == 1 else LOTE2):
+    for nombre in series_del_lote():
         ops = serie(nombre)
         for f, m in mom.items():
             if LOTE == 2 and f in NO_REPETIR_L2: continue
@@ -254,10 +272,10 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("paso", choices=["preparar", "correr"]); a.add_argument("--ruido", action="store_true"); a.add_argument("--falsos", action="store_true"); a.add_argument("--lote", type=int, default=1); p = a.parse_args()
     global LOTE; LOTE = p.lote
     if p.paso == "preparar":
-        C = preparar(); T = celdas(C)
+        C = preparar() if LOTE != 3 else preparar_l3(); T = celdas(C)
         T.to_csv(OUT / f"CELDAS_LOTE{LOTE}.csv", index=False)
         lados = int(T["medibles"].dropna().map(len).sum())
-        resumen = dict(excluidas_no_desc={k: v for k, v in EXCLUIDAS.items() if v}, series=len(ATH) if LOTE == 1 else len(LOTE2), celdas=len(T), por_estado=T["estado"].value_counts().to_dict(), lados_medibles=lados)
+        resumen = dict(excluidas_no_desc={k: v for k, v in EXCLUIDAS.items() if v}, series=len(series_del_lote()), celdas=len(T), por_estado=T["estado"].value_counts().to_dict(), lados_medibles=lados)
         (OUT / f"CELDAS_LOTE{LOTE}.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False), encoding="utf-8")
         print(json.dumps(resumen, ensure_ascii=False))
     else:
