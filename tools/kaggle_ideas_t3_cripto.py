@@ -132,6 +132,21 @@ for k in (10, 20):
     E = pd.DataFrame(ev)
     G = E.groupby("mes")[["bruto", "neto"]].mean() if len(E) else pd.DataFrame(columns=["bruto", "neto"])
     out["celdas"][f"LISTADO_CORTO_K{k}__NUEVOS"] = dict(eventos=int(len(E)), meses=int(len(G)), bruto=resumen(G.bruto), neto=resumen(G.neto))
+# ---- embudo del corto de listados: sólo conteos de elegibilidad, ningún retorno
+emb = dict(meses_universo=int(UNI.mes.nunique()), filas_top25=int(len(top)), simbolos_top25=int(top.simbolo.nunique()),
+           simbolos_d1=len(D1), ejemplo_universo=sorted(top.simbolo.unique())[:3], ejemplo_d1=sorted(D1)[:3])
+c = dict(en_d1=0, dia_previo_en_fase=0, listado_31d=0, contiguo=0)
+for m, g in top.groupby("mes"):
+    inicio = pd.Timestamp(m + "-01", tz="UTC"); sal = inicio + pd.Timedelta(days=11)
+    for s in g.simbolo:
+        if s in ("BTCUSDT", "ETHUSDT") or s not in D1: continue
+        c["en_d1"] += 1; d0 = D1[s].index.min()
+        if dia(d0 - pd.Timedelta(days=1)) not in PERMS: continue
+        c["dia_previo_en_fase"] += 1
+        if not (inicio - pd.Timedelta(days=31) <= d0 < inicio): continue
+        c["listado_31d"] += 1
+        if contiguo(d0 - pd.Timedelta(days=1), sal): c["contiguo"] += 1
+emb.update(c); out["embudo_listados"] = emb
 json.dump(out, open("RESULTADO_T3.json", "w"), indent=1, default=str); print(json.dumps(out, indent=1, default=str))
 '''
 
