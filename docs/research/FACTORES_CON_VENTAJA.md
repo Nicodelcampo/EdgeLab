@@ -425,10 +425,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (64)
+## PALANCA_DE_DISENO (65)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Para tenencias overnight y multi-día en futuros fuera de índices (tasas, FX, metales, energía), prespecificar una hipótesis por mecanismo (E0 contra placebo y neto) y no buscarla con la cadena** (`F-BANCO-TENENCIA-PRESPECIFICAR`, 2026-12-12, agente)
+  - Efecto: Banco plantado sobre 144 meses DESC: la cadena vigente no puede probar (la puerta de potencia corta las 5 congeladas en todas las réplicas, SUBIR_N); sin puertas detecta 0,05–0,23 con 0,20 desvíos. E0 confirma desde 0,12–0,24 desvíos (canasta de clase), con 0–4 % de falsos; corrido un parámetro pierde 0,02–0,25 de potencia. Fin de mes en un solo contrato no se confirma ni con 0,30.
+  - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
+  - Siguiente: Pre-FOMC, Connors, COT y fin de mes de Tesoros: una hipótesis prespecificada como canasta de clase, con placebo y neto; no gastar REP en búsqueda. En reversión, nunca el placebo solo.
+  - Evidencia: `docs/research/banco_tenencia_20261212/RESULTADO.md`, `docs/research/banco_tenencia_20261212/PLAN.md`
 - **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
   - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
