@@ -72,9 +72,13 @@ def test_confirma_y_tope_de_riesgo():
     assert w[0] > 0 and w.sum() <= 1 + 1e-12
     w2, esc = C.tope_riesgo(w, S, dd_max=1e9, k_dd=2.0)
     assert esc == 1.0 and np.allclose(w2, w)
-    w3, esc3 = C.tope_riesgo(w, S, dd_max=0.5, k_dd=2.0)
+    w3, esc3 = C.tope_riesgo(w, S, dd_max=0.5, k_dd=2.0, holgura=1.0)
     assert 0 < esc3 < 1 and np.isclose(2.0 * C.sd_diaria(w3, S) * np.sqrt(C.HORIZONTE_SESIONES), 0.5)
     assert np.isclose(C.k_dd_tanda(20), C.K_DD_TANDA[20]) and np.isclose(C.k_dd_tanda(500), C.K_DD_TANDA[160])
     assert C.K_DD_TANDA[80] > C.k_dd_tanda(100) > C.K_DD_TANDA[160]
-    w4, _ = C.tope_riesgo(w, S, dd_max=0.5)                     # por defecto, el multiplicador de la tanda (40 filas)
+    w4, _ = C.tope_riesgo(w, S, dd_max=0.5, holgura=1.0)        # por defecto, el multiplicador de la tanda (40 filas)
     assert np.isclose(C.k_dd_tanda(40) * C.sd_diaria(w4, S) * np.sqrt(C.HORIZONTE_SESIONES), 0.5)
+    w5, _ = C.tope_riesgo(w, S, dd_max=0.5, k_dd=2.0, holgura=1.44)   # la holgura sólo mueve el objetivo: 1,44 × dd_max
+    assert np.isclose(2.0 * C.sd_diaria(w5, S) * np.sqrt(C.HORIZONTE_SESIONES), 0.72)
+    w6, _ = C.tope_riesgo(w, S, dd_max=0.5, k_dd=2.0)                 # sin holgura, la de la constante HOLGURA_TOPE
+    assert np.isclose(2.0 * C.sd_diaria(w6, S) * np.sqrt(C.HORIZONTE_SESIONES), 0.5 * C.HOLGURA_TOPE)

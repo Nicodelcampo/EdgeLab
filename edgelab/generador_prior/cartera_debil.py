@@ -215,7 +215,7 @@ DD_MAX_R = 8.0            # config/cartera/cartera.json reglas.dd_max_r (decisi�
 # sin tope, mundo FACTOR del banco, 1.000 rondas por tanda, semilla 20261219 (calibracion_r6.json; vista antes de PREREGISTRO_R6.md).
 K_DD_TANDA = {20: 1.689, 40: 1.276, 80: 1.132, 160: 1.016}
 HORIZONTE_SESIONES = 742  # sesiones del pseudo-forward del banco (35 meses) con el que se calibró K_DD_TANDA
-HOLGURA_TOPE = 1.0        # objetivo del tope = HOLGURA_TOPE × dd_max (ronda 7, PREREGISTRO_R7.md: 1,44 si T16 y T17 pasan)
+HOLGURA_TOPE = 1.44       # objetivo del tope = HOLGURA_TOPE × dd_max (ronda 7: T16 y T17 pasan, RESULTADO_R7.md)
 
 
 def k_dd_tanda(k: int) -> float:
