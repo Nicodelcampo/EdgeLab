@@ -9,7 +9,7 @@ Antecedentes: FILTROS_MASIVOS_COMBINADOS (DESC, fuera de muestra por año): RQ5 
 (p 0,044), TT-NQ 0,65 → 1,05 (p 0,046); 0/34 por BH. T-NQ (p 0,012) queda fuera: su REP ya se leyó en esta familia.
 REP de RQ5, ZB-NQ y TT-NQ: no leído en FILTROS_MASIVOS. (RQ5 tiene lecturas REP de otras familias, de la estrategia sin estos filtros.)
 Selección: las tres se eligieron por su p en DESC; REP es dato no usado para elegirlas, que es lo que corrige esa selección.
-Potencia previa (operaciones contadas sin leer R): RQ5 1.892 en 40 meses REP; ZB-NQ 82 en 34; TT-NQ 94 en 40. **ZB-NQ y TT-NQ casi no
+Potencia previa: operaciones contadas sin leer R: RQ5 1.892 en 40 meses REP; ZB-NQ 82 en 34; TT-NQ 94 en 40. **ZB-NQ y TT-NQ casi no
 tienen potencia**: un nulo ahí no refuta. RQ5 es la única lectura informativa.
 Chequeo target-free ya pasado: las condiciones REP de las tres series coinciden exactamente con `FM.condicion_por_operacion`.
 Diagnóstico de mecanismo: nulo con las condiciones REP de cada mercado permutadas en bloques de 3 meses, pesos fijos (2.000 réplicas).
