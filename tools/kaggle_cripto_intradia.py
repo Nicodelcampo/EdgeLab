@@ -327,8 +327,20 @@ print("RESULTADO_JSON " + json.dumps(dict(version=VERSION, meses_desc=len(MESES)
 def script() -> str:
     dias = dias_desc()
     uni = universo(dias)
+    tramos, ini = [], None                                               # días DESC como tramos contiguos (texto corto)
+    for i, d in enumerate(dias):
+        if ini is None: ini = d
+        sig = dias[i + 1] if i + 1 < len(dias) else None
+        f0 = dt.datetime.strptime(str(d), "%Y%m%d").date()
+        if sig is None or dt.datetime.strptime(str(sig), "%Y%m%d").date() != f0 + dt.timedelta(days=1):
+            tramos.append(f"{ini}-{d}"); ini = None
+    u = {m: " ".join(x[:-4] for x in v) for m, v in uni.items()}
     cab = (f"# EdgeLab {VERSION}: 9 estrategias cripto intradía, sólo días DESC (pre-registro {PRE}).\n"
-           f"VERSION = {VERSION!r}\nDIAS = {json.dumps(dias)}\nUNI = {json.dumps(uni)}\n")
+           f"import datetime as _d\nVERSION = {VERSION!r}\nTRAMOS = {json.dumps(' '.join(tramos))}\nU = {json.dumps(u)}\n"
+           "DIAS = []\nfor _t in TRAMOS.split():\n    _a, _b = (_d.datetime.strptime(x, '%Y%m%d').date() for x in _t.split('-'))\n"
+           "    while _a <= _b: DIAS.append(int(_a.strftime('%Y%m%d'))); _a += _d.timedelta(days=1)\n"
+           "UNI = {m: [x + 'USDT' for x in v.split()] for m, v in U.items()}\n"
+           f"assert len(DIAS) == {len(dias)} and sum(map(len, UNI.values())) == {sum(map(len, uni.values()))}\n")
     s = cab + CUERPO
     assert not VEDADAS.search(s), "texto con palabras que el puente rechaza"
     return s
