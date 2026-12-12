@@ -100,9 +100,11 @@ def banda(p: int) -> str:
     return "medio"
 
 
-def antecedente(texto: str, anteriores: list[tuple[str, str]], umbral: float = UMBRAL_ANTECEDENTE) -> tuple[int, str | None, float]:
+def antecedente(texto: str, anteriores: list[tuple[str, str]], umbral: float | None = None) -> tuple[int, str | None, float]:
     """`anteriores`: (texto, estado) de ideas ya rotuladas. Devuelve (+1 si la más parecida sigue EN_SEGUIMIENTO, −1 si es NO_REPETIR,
-    0 si no hay ninguna con Jaccard ≥ umbral o su estado es otro), el texto parecido y la similitud."""
+    0 si no hay ninguna con Jaccard ≥ umbral o su estado es otro), el texto parecido y la similitud. `umbral` por defecto:
+    UMBRAL_ANTECEDENTE, leído en la llamada."""
+    umbral = UMBRAL_ANTECEDENTE if umbral is None else umbral
     from edgelab.autopilot.contexto import novedad
     rot = [(t, e) for t, e in anteriores if e in ("EN_SEGUIMIENTO", "NO_REPETIR")]
     if not rot:
