@@ -202,6 +202,12 @@ def condiciones_sesion_extra(S: pd.DataFrame) -> pd.DataFrame:
     X["sobre_sma20"] = np.where(np.isfinite(sp), (cp > sp).astype(float), np.nan)
     mp = _previo(mom20)
     X["mom20_pos"] = np.where(np.isfinite(mp), (mp > 0).astype(float), np.nan)
+    # 2026-12-12: la ventana de 20 contiguas queda definida en ~50 % de las sesiones bajo A5; la de 10 (VENTANA_NIVEL del catálogo)
+    # es la versión medible. Elegida por cobertura de definición, sin mirar resultados.
+    sma10 = ventana(c, 10, np.mean); s10 = _previo(sma10)
+    X["sobre_sma10"] = np.where(np.isfinite(s10), (cp > s10).astype(float), np.nan)
+    mom10 = ventana(np.nan_to_num(ret, nan=0.0), 10, np.sum); mom10[~np.isfinite(sma10)] = np.nan; m10 = _previo(mom10)
+    X["mom10_pos"] = np.where(np.isfinite(m10), (m10 > 0).astype(float), np.nan)
     p930 = S["p930"].to_numpy(float) if "p930" in S else np.full(n, np.nan)
     c16p = _previo(S["c16"].to_numpy(float)) if "c16" in S else np.full(n, np.nan)
     atr = _previo(pd.Series(rng).rolling(20, min_periods=15).mean().to_numpy())
@@ -214,7 +220,7 @@ def condiciones_sesion_extra(S: pd.DataFrame) -> pd.DataFrame:
 
 MOMENTO_EXTRA = {**{k: "calendario" for k in ("pre_feriado", "turn_of_month_4", "mitad_mes", "semana_post_opex", "enero",
                                                "sell_in_may", "fin_trimestre", "luna_nueva", "semana_eleccion_us")},
-                 **{k: "cierre_previo" for k in ("ibs_bajo", "ibs_alto", "sobre_sma20", "mom20_pos")},
+                 **{k: "cierre_previo" for k in ("ibs_bajo", "ibs_alto", "sobre_sma20", "mom20_pos", "sobre_sma10", "mom10_pos")},
                  **{k: "apertura_ny" for k in ("gap_arriba", "gap_abajo", "noche_sube")}}
 
 
@@ -298,3 +304,90 @@ def bh(pvals, q: float = 0.10) -> np.ndarray:
         if p[j] <= q * i / m: k = i
     out[orden[:k]] = True
     return out
+
+
+# ------------------------------------------------------------------------------------- placebo vectorizado (v2, 2026-12-12)
+# Revisión del 2026-12-12: (a) `p_placebo` no servía para filtros horarios (no tienen tabla por sesión); (b) con miles de celdas era
+# lento. `RotacionesMercado` sortea UNA vez por mercado las rotaciones de meses (mismas rotaciones para todos los filtros) y cada
+# celda es un gather vectorizado. Para filtros `entrada` el nulo permuta la condición entre operaciones del mismo mes (conserva la
+# cobertura mensual). La equivalencia con `p_placebo` (misma regla de rotación) está en el test.
+
+def rotacion_indices(fechas: np.ndarray, k: int) -> np.ndarray:
+    """Índice fuente para cada sesión cuando los meses se rotan k lugares (misma regla que `placebo_meses`)."""
+    fechas = np.asarray(fechas); mes = fechas // 100; meses = np.unique(mes)
+    pos = {m: np.where(mes == m)[0] for m in meses}
+    out = np.empty(len(fechas), np.int64)
+    for i, m in enumerate(meses):
+        src = pos[meses[(i + k) % len(meses)]]; dst = pos[m]
+        out[dst] = np.resize(src, len(dst))
+    return out
+
+
+class RotacionesMercado:
+    def __init__(self, fechas_por_mercado: dict, n: int = N_PLACEBO, semilla: int = 0):
+        rng = np.random.default_rng(semilla); self.n = n; self.fechas = {}; self.rot = {}
+        for mk in sorted(fechas_por_mercado):
+            f = np.asarray(sorted(set(int(x) for x in fechas_por_mercado[mk])), np.int64); nm = len(np.unique(f // 100))
+            if nm < 3: continue
+            ks = rng.integers(1, nm, size=n)
+            self.fechas[mk] = f; self.rot[mk] = np.stack([rotacion_indices(f, int(k)) for k in ks])
+
+
+def _stats(r: np.ndarray, X: np.ndarray) -> np.ndarray:
+    """con − sin por fila de X (filas = réplicas)."""
+    d = np.isfinite(X); a = d & (X == 1); b = d & (X == 0)
+    na, nb = a.sum(1), b.sum(1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where((na > 0) & (nb > 0), (a * r).sum(1) / na - (b * r).sum(1) / nb, np.nan)
+
+
+def p_placebo_rapido(ops: pd.DataFrame, x: np.ndarray, cond: pd.DataFrame | None, filtro: str, momento: str,
+                     rot: RotacionesMercado | None, semilla: int = 0) -> dict:
+    """p unilateral de los dos lados ({'con': (obs, p), 'sin': (obs, p)}) contra el nulo de igual cobertura."""
+    r = ops["r_neto"].to_numpy(float); obs = float(_stats(r, x[None, :])[0])
+    disp = disponible(momento, ops["sesion"].to_numpy(), ops["ts_entrada"]) if momento != "entrada" else np.ones(len(ops), bool)
+    if momento == "entrada":
+        rng = np.random.default_rng(semilla); mes = ops["mes"].to_numpy(); X = np.empty((N_PLACEBO, len(ops)))
+        grupos = [np.where(mes == m)[0] for m in np.unique(mes)]
+        for i in range(N_PLACEBO):
+            xi = x.copy()
+            for g in grupos: xi[g] = x[rng.permutation(g)]
+            X[i] = xi
+    else:
+        X = np.full((rot.n, len(ops)), np.nan)
+        C = cond.reset_index() if "fecha" not in cond.columns else cond
+        for mk, g in C.groupby("mercado"):
+            if mk not in rot.fechas: continue
+            f = rot.fechas[mk]; s = g.set_index("fecha")[filtro].reindex(f).to_numpy(float)
+            sel = np.where(ops["mercado"].to_numpy() == mk)[0]
+            j = np.searchsorted(f, ops["sesion"].to_numpy()[sel]); ok = (j < len(f))
+            ok[ok] = f[j[ok]] == ops["sesion"].to_numpy()[sel][ok]
+            cols = sel[ok]; X[:, cols] = s[rot.rot[mk][:, j[ok]]]
+        X[:, ~disp] = np.nan
+    nul = _stats(r, X); nul = nul[np.isfinite(nul)]
+    if not np.isfinite(obs) or not len(nul): return {"con": (obs, math.nan), "sin": (-obs if np.isfinite(obs) else obs, math.nan)}
+    return {"con": (obs, float((1 + (nul >= obs).sum()) / (1 + len(nul)))),
+            "sin": (-obs, float((1 + (nul <= obs).sum()) / (1 + len(nul))))}
+
+
+# ------------------------------------------------------------------------------- estado target-free de una celda (v2)
+MIN_DEFINIDAS = 0.30   # sin dato: el filtro tiene que estar definido en >= 30 % de las operaciones (DIX/VIX9D empiezan en 2011)
+
+
+def estado_celda(ops: pd.DataFrame, x: np.ndarray, momento: str) -> dict:
+    """Controles sin mirar R. Separa NO_CAUSAL (el filtro no se conoce a la hora de entrada en > 20 % de las operaciones) de
+    SIN_DATO (el dato no existe: serie que empieza tarde o mercado sin M1). Las operaciones sin dato se excluyen de la celda y la
+    madre de comparación es la misma estrategia en las operaciones definidas; los meses se cuentan sobre los meses definidos."""
+    disp = disponible(momento, ops["sesion"].to_numpy(), ops["ts_entrada"]) if momento != "entrada" else np.ones(len(ops), bool)
+    res = dict(n=len(ops), no_causal=round(float(1 - disp.mean()), 3))
+    if 1 - disp.mean() > MAX_SIN_DEFINIR: return {**res, "estado": "NO_CAUSAL"}
+    defin = np.isfinite(x); res["definidas"] = round(float(defin.mean()), 3)
+    if defin.mean() < MIN_DEFINIDAS: return {**res, "estado": "SIN_DATO"}
+    con = defin & (x == 1); sin = defin & (x == 0); cob = con.sum() / defin.sum(); res["cobertura"] = round(float(cob), 3)
+    if not (COB_MIN <= cob <= 1 - COB_MIN): return {**res, "estado": "DEGENERADO"}
+    mes = ops["mes"].to_numpy(); nm = len(np.unique(mes[defin])); med = []
+    for lado, mk in (("con", con), ("sin", sin)):
+        res[f"n_{lado}"] = int(mk.sum())
+        if mk.sum() >= MIN_OPS and len(np.unique(mes[mk])) / nm >= MIN_FRAC_MESES: med.append(lado)
+    res["medibles"] = med; res["estado"] = "MEDIBLE" if med else "POCAS_OPERACIONES"
+    return res

@@ -110,3 +110,51 @@ def test_falsos_bajo_el_nulo_cerca_de_alfa():
         ps.append(FM.p_placebo(ops, C, "f", "cierre_previo", "con", n=99, semilla=k)[1])
     assert np.mean(np.array(ps) < 0.10) <= 0.25                 # 40 réplicas: tolerancia amplia alrededor de 0,10
     assert FM.bh(ps).sum() <= 1
+
+
+def test_rotacion_rapida_igual_a_placebo_meses():
+    ses = _sesiones_desc(n=500); s = pd.Series(np.random.default_rng(3).random(len(ses)), index=ses)
+    nm = len(np.unique(np.asarray(ses) // 100))
+    for semilla in range(5):
+        k = int(np.random.default_rng(semilla).integers(1, nm))
+        lento = FM.placebo_meses(s, np.random.default_rng(semilla)).to_numpy()
+        rapido = s.to_numpy()[FM.rotacion_indices(np.asarray(ses), k)]
+        assert np.allclose(lento, rapido)
+
+
+def test_placebo_rapido_detecta_plantado_y_controla_el_nulo():
+    ses = _sesiones_desc(); rng = np.random.default_rng(1)
+    f = (rng.random(len(ses)) < 0.4).astype(float)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, f=f))
+    rot = FM.RotacionesMercado({"ES": ses}, semilla=2)
+    r = rng.normal(0, 1, len(ses)) + 0.35 * f
+    ops = _ops(ses, r=r)
+    x = FM.condicion_por_operacion(ops, C, "f", "cierre_previo")
+    assert FM.p_placebo_rapido(ops, x, C, "f", "cierre_previo", rot)["con"][1] < 0.02
+    falsos = 0
+    for i in range(30):
+        ops0 = _ops(ses, seed=100 + i); x0 = FM.condicion_por_operacion(ops0, C, "f", "cierre_previo")
+        falsos += FM.p_placebo_rapido(ops0, x0, C, "f", "cierre_previo", rot)["con"][1] < 0.10
+    assert falsos <= 8
+
+
+def test_placebo_horario_permuta_dentro_del_mes():
+    ses = _sesiones_desc(n=600); rng = np.random.default_rng(5)
+    horas = rng.choice([3, 10, 14], len(ses))
+    ts = [pd.Timestamp(str(s)) + pd.Timedelta(hours=int(h), minutes=5) for s, h in zip(ses, horas)]
+    r = rng.normal(0, 1, len(ses)) + 0.4 * (horas == 10)
+    ops = FM.validar_operaciones(pd.DataFrame(dict(mercado="ES", sesion=ses, ts_entrada=ts, r_neto=r)))
+    x = FM.condicion_por_operacion(ops, None, "ses_ny_apertura", "entrada")
+    res = FM.p_placebo_rapido(ops, x, None, "ses_ny_apertura", "entrada", None)
+    assert res["con"][1] < 0.02 and res["sin"][1] > 0.5
+
+
+def test_estado_separa_no_causal_de_sin_dato():
+    ses = _sesiones_desc(); ops = _ops(ses, hora=3)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, f=np.tile([0.0, 1.0], len(ses))[:len(ses)]))
+    assert FM.estado_celda(ops, FM.condicion_por_operacion(ops, C, "f", "apertura_ny"), "apertura_ny")["estado"] == "NO_CAUSAL"
+    g = C.copy(); g.loc[g.index[: int(len(g) * 0.6)], "f"] = np.nan          # dato que empieza tarde: 40 % definido
+    e = FM.estado_celda(ops, FM.condicion_por_operacion(ops, g, "f", "cierre_previo"), "cierre_previo")
+    assert e["estado"] == "MEDIBLE" and e["no_causal"] == 0
+    g.loc[g.index[: int(len(g) * 0.8)], "f"] = np.nan
+    assert FM.estado_celda(ops, FM.condicion_por_operacion(ops, g, "f", "cierre_previo"), "cierre_previo")["estado"] == "SIN_DATO"
