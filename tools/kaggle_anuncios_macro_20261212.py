@@ -46,7 +46,14 @@ def comprimir(dias: dict) -> dict:
     return {k: "".join(cod(f) for f in v if 20080101 <= f <= 20251231) for k, v in dias.items()}
 
 
+def huella(cod: dict) -> str:
+    import hashlib
+    return hashlib.md5("|".join(k + ":" + cod[k] for k in sorted(cod)).encode()).hexdigest()
+
+
 CUERPO = r'''
+import hashlib
+assert hashlib.md5("|".join(k + ":" + DIAS_COD[k] for k in sorted(DIAS_COD)).encode()).hexdigest() == HUELLA, "fechas copiadas con error"
 def expandir(x):
     o = dt.date(2008, 1, 1)
     return [int((o + dt.timedelta(days=int(x[i:i + 3], 36))).strftime("%Y%m%d")) for i in range(0, len(x), 3)]
@@ -159,12 +166,14 @@ def main():
     src = MAPA.read_text(encoding="utf-8")
     head = src[:src.index("def z_diario")]
     head = re.sub(r"\A(#.*\n)+", "", head)
+    cod = comprimir(dias_evento())
     with costos.estimados_permitidos(PRE):
         rt = {s: {"base": round(costos.friccion_rt_puntos(s), 8), "adverso": round(costos.friccion_rt_puntos(s, "adverso"), 8)} for s in MERCADOS}
     sys.stdout.write("# EdgeLab ANUNCIOS-MACRO (pre-registro docs/research/anuncios_macro_20261212/PREREGISTRO.md). Solo meses DESC.\n"
                      "# Generado por tools/kaggle_anuncios_macro_20261212.py; no editar a mano.\n"
                      + head + f"COSTO_RT = {rt!r}   # edgelab/costos.py, fricción ida y vuelta en puntos (ZN y ZB estimados, K33)\n"
-                     + f"DIAS_COD = {comprimir(dias_evento())!r}   # edgelab/research/eventos_datos.py, fechas de Nueva York codificadas\n" + CUERPO)
+                     + f"DIAS_COD = {cod!r}   # edgelab/research/eventos_datos.py, fechas de Nueva York codificadas\n"
+                     + f"HUELLA = {huella(cod)!r}   # md5 de las fechas: si el texto pegado en Kaggle se copió mal, el script se detiene\n" + CUERPO)
 
 
 if __name__ == "__main__":
