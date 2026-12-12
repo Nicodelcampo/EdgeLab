@@ -314,8 +314,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 {
                     if (_mesDiag > 0)
                         Print(string.Format(CultureInfo.InvariantCulture,
-                            "EdgeLabCartera DIAG {0}: velas {1} | ordenes enviadas {2} cambios {3} cancel {4} fills {5} rechazos {6} eventos {7} | ordenes en mapa {8} | destrabes {9} | descuadres {10} | memoria {11:F0} MB",
-                            _mesDiag, _nBars, _nSub, _nChg, _nCan, _nFill, _nRej, _nUpd, _orders.Count, _books.Sum(x => x.Destrabes), _descuadres, GC.GetTotalMemory(false) / 1048576.0));
+                            "EdgeLabCartera DIAG {0}: velas {1} | ordenes enviadas {2} cambios {3} cancel {4} fills {5} rechazos {6} eventos {7} | ordenes en mapa {8} | destrabes {9} | fills sin aviso {12} | esperas {13} | descuadres {10} | memoria {11:F0} MB | operaciones {14}",
+                            _mesDiag, _nBars, _nSub, _nChg, _nCan, _nFill, _nRej, _nUpd, _orders.Count, _books.Sum(x => x.Destrabes), _descuadres, GC.GetTotalMemory(false) / 1048576.0,
+                            _books.Sum(x => x.FillsRecuperados), _books.Sum(x => x.Esperas), OperacionesPorEstrategia()));
                     _mesDiag = mes;
                 }
             }
@@ -376,6 +377,28 @@ namespace NinjaTrader.NinjaScript.Strategies
         }
 
         public void Log(string msg) { Print("EdgeLabCartera " + msg); }
+
+        // 2026-12-11: una orden que NT8 ya da por llenada pero cuyo OnOrderUpdate(Filled) no llego al libro (el libro la cierra
+        // con este precio; ver CarteraBook.Vigilar)
+        public bool FillInfo(string tag, out double avgPx, out int qty)
+        {
+            avgPx = double.NaN; qty = 0;
+            Order o;
+            if (!_orders.TryGetValue(tag, out o) || o == null || o.OrderState != OrderState.Filled) return false;
+            avgPx = o.AverageFillPrice; qty = o.Filled;
+            return qty > 0 && avgPx > 0;
+        }
+
+        // operaciones cerradas por estrategia (para ver en el Output, mes a mes, si alguna deja de operar)
+        private string OperacionesPorEstrategia()
+        {
+            var cuenta = new SortedDictionary<string, int>();
+            foreach (var bk in _books) foreach (var r in bk.Coord.CompletedTrades)
+            {
+                string k = bk.Root + ":" + r.ModuleId; int n; cuenta.TryGetValue(k, out n); cuenta[k] = n + 1;
+            }
+            return string.Join(" ", cuenta.Select(kv => kv.Key + "=" + kv.Value));
+        }
 
         public CarteraOrderStatus Status(string tag)
         {

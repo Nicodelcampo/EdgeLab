@@ -2,6 +2,8 @@
 
 Estado: RESULTADO — `15` pruebas pre-registradas en [PREREGISTRO.md](PREREGISTRO.md), simulando `EdgeLab` en `7` orígenes (`2012..2024`) sobre `27` series reales de 20 años (`21` D1 + `6` H1 intradía) y `1.370` estrategias (`685` reales + `685` placebos `GEN_NULO`). **`HOLDOUT A5` (`1.403` días) y `TERMINAL >= 2026-10-01` sellados en `NaN`.**
 
+> **AFECTADO por K69 (2026-12-05)**: cifras del motor calculadas con el caché anterior a la corrección de fricción de USDJPY. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ![Benchmark EdgeLab Actual](m4_benchmark_edgelab_actual.png)
 
 ## 1. Respuestas Cuantitativas Directas del Simulador

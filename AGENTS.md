@@ -1,13 +1,22 @@
 # EdgeLab — instrucciones permanentes de sesión
 
-> **Punto de entrada obligatorio:** `PROJECT_INDEX.md`.  
-> **Arranque del auditor:** `AUDITOR_START_HERE.md`.  
-> **Estado vivo:** `docs/CURRENT.md`.  
-> **Ramas:** `docs/BRANCH_REGISTRY_2026-09-02.md`.  
-> **Rama viva:** `foundation/f0b-compatibility-probe`.  
-> **Entrada 2026-10-14:** `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` · producto y roadmap `docs/PRODUCT.md` · módulos `docs/MODULES.md` · protocolo `docs/DOCUMENTATION_PROTOCOL.md` · estado Kaggle/repo `docs/ESTADO_Y_PENDIENTES.md`.
+> **Estado de hoy (generado):** `docs/ESTADO_VIVO.md` · **estado narrativo:** `docs/CURRENT.md` · **qué está en papel:** `docs/cartera/EDGES_PROBABLES.md`.  
+> **Antes de cada corrida:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` (versión vigente en su título) y la guía de errores `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.  
+> **Reglas completas:** `CLAUDE.md` (una sola vigente, la de `foundation`). **Rama viva:** `foundation/f0b-compatibility-probe`.  
+> **Índices:** `docs/INDEX.md` · herramientas `docs/HERRAMIENTAS.md` · módulos `docs/MODULES.md` · protocolo `docs/DOCUMENTATION_PROTOCOL.md`. `PROJECT_INDEX.md` y `docs/BRANCH_REGISTRY_2026-09-02.md` son del 2-sep (históricos). Estado de Kaggle y del repo: `docs/ESTADO_Y_PENDIENTES.md`.
 
-El referente canónico es `docs/NORTH_STAR.md`; sha256 del cuerpo anterior al marcador: `d85364e21951980c0e9273ed1883ce14413db157052162ed38ac9ab2403375a1`. Si Notion, memoria del chat y repo divergen, manda el repo. Un spec o manifest congelado manda sobre un resumen general para el objeto que gobierna.
+El referente canónico es `docs/NORTH_STAR.md`; sha256 del cuerpo anterior al marcador: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345` (`edgelab.research.preflight.north_star_sha256`; `tests/test_north_star_hash.py` exige que este archivo lo cite). Las enmiendas firmadas por Nico están en `docs/incidents/AMENDMENT_*.md` y mandan sobre el texto del North Star en lo que cambian. Si Notion, memoria del chat y repo divergen, manda el repo. Un spec o manifest congelado manda sobre un resumen general para el objeto que gobierna.
+
+## Enmiendas y avisos vigentes (al 2026-12-11)
+
+- **HOLDOUT-A4** (2026-10-22): una sola frontera, `2026-10-01`, para todos los instrumentos; todo lo posterior es holdout sellado (forward).
+- **HOLDOUT-A5** (2026-11-17): holdout intercalado para campañas nuevas, por año 7 meses DESC, 2 REP y 3 HOLDOUT (`edgelab/holdout.py`, `docs/incidents/AMENDMENT_HOLDOUT-A5_2026-11-17.md`).
+- **LECTURA-A1** (firmada el 2026-12-08): todo resultado responde dos preguntas, «¿gana?» (serie neta en meses no usados para elegir, familia de BH) y «¿de dónde?» (placebos de dirección y de momento, exposición equivalente). Las líneas `Pregunta 1:` y `Pregunta 2:` del pre-registro son obligatorias (`docs/incidents/AMENDMENT_LECTURA-A1_2026-12-08.md`).
+- **HOLDOUT-A6** (firmada el 2026-12-09): relectura por integridad (≤ 2, α/2^(i−1)), lectura informativa sin potencia y apertura combinada (`docs/incidents/AMENDMENT_HOLDOUT-A6_2026-12-09.md`).
+- **Aperturas y P&L:** desde el 2026-10-20 los aprueba el agente con pre-registro publicado, doble revisión y guardas (`docs/DECISIONES_20261020.md`). `AUTONOMIA-A1` sigue como PROPUESTA.
+- **Errores con resultados afectados (K66–K72):** el registro legible por código es `config/errores_afectados.json`; esos resultados no sostienen evidencia, ejecución ni forward. K66 (financiación de ETF apalancados) está remedido en `docs/research/k66_remedicion_20261130`; K68 (roll de NT8), K69 (caché de USDJPY), K70 (corrección sin propagar), K71 (lectura indirecta sin roll) y K72 (guarda estricta del roll) en la guía de errores. Antes de cerrar un K: `python tools/grafo_integridad.py afectados --codigo <archivos corregidos> --corregido-en <commit>`.
+- **Retiradas:** las carteras v2, v3 y B están refutadas (forward −18,3 R y −25,1 R; T sin señal en la historia larga) y ya no figuran como vigentes (`docs/cartera/CANASTAS_VIGENTES.md`).
+- **Búsqueda a ciegas congelada** (2026-12-11, `docs/research/HANDOFF_PLAN_NICO_20261211.md`): hipótesis con antecedente antes que barridos.
 
 ## Objetivo rector
 
@@ -22,7 +31,7 @@ Encontrar edges netos, robustos y ejecutables. Prioridad:
 
 Paridad exacta, infraestructura, una zona o un backtest aislado no son un edge.
 
-## Estado obligatorio al 2026-09-02
+## Estado al 2026-09-02 (histórico: lo vigente está arriba y en `docs/ESTADO_VIVO.md`)
 
 - Rama primaria: `foundation/f0b-compatibility-probe`; resolver el HEAD remoto al comenzar. No fijarlo por memoria porque avanzó durante la auditoría.
 - 60 ramas remotas observadas, 17 PR abiertas, 0 ramas protegidas.
@@ -76,11 +85,11 @@ Antes de medir:
 
 ## Firewall de outcomes y holdout
 
-Holdout (enmienda `HOLDOUT-A3`, aprobada por Nico, `docs/incidents/AMENDMENT_HOLDOUT-A3_2026-09-27.md`): descubrimiento hasta `2026-03-31`; `2026-04-01 → 2026-09-30` es replicación, **una sola apertura por familia** y con manifiesto aprobado; holdout sellado **forward desde la sesión del 1-oct-2026**. Para preguntas condicionadas a climas L2, abr–sep es desarrollo y la confirmación sólo usa oct+. (Hasta el 28/09 este archivo seguía diciendo `2026-07-01 → 2026-12-31`; lo señaló la auditoría 054/056.)
+Holdout: frontera única `2026-10-01` (HOLDOUT-A4), intercalado A5 para campañas nuevas y relecturas según HOLDOUT-A6 (ver «Enmiendas y avisos vigentes» arriba y `edgelab/holdout.py`). La enmienda `HOLDOUT-A3` (2026-09-27: descubrimiento hasta `2026-03-31`, replicación `2026-04-01 → 2026-09-30` con una sola apertura por familia) quedó reemplazada por A4 y A5; su texto sigue en `docs/incidents/AMENDMENT_HOLDOUT-A3_2026-09-27.md`.
 
 - Prohibido usarlo para elegir dirección, parámetros, contexto, entradas/salidas, costos o candidatos.
 - Una validación target-free no autoriza outcomes.
-- Antes de cualquier búsqueda sobre retornos/P&L: manifest de campaña, número efectivo de hipótesis, riesgos, datos faltantes y OK explícito de Nico.
+- Antes de cualquier búsqueda sobre retornos/P&L: manifest de campaña, número efectivo de hipótesis, riesgos, datos faltantes y aprobación (desde el 2026-10-20 la da el agente con las guardas de `docs/DECISIONES_20261020.md`).
 - MAE/MFE, TP/SL, WinRate, Net, retornos futuros y cualquier rescate post-hoc son outcomes.
 - No trasladar costos ni parámetros entre instrumentos sin justificación y preregistro.
 
