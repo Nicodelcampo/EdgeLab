@@ -29,16 +29,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM (M1 NT8), DESC
   - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)** (`F-USDJPY-RUPTURA-3H-HISTORIA`, 2026-12-12, agente)
+  - Efecto: REP: +0,070 R neto (1,2 pip), p 0,107, SIN_POTENCIA, mismo efecto que DESC (+0,035). Con más historia (DESC 2003–2015, bid M1 + spread declarado) pierde: −0,028 R/op neto, p neto 0,91, MDE ≈ 0,05 R/op (NO_CONFIRMA); 2003–05 −0,13, 2006–11 −0,06, 2012–15 +0,09; 2016–17 −0,03; 2018+ +0,05. Es un efecto de USDJPY 2018+, posible régimen, no un mecanismo estable.
+  - Dónde: USDJPY M1, DESC 2003–2026 y REP (22 meses)
+  - Siguiente: No buscar más historia ni otra fuente previa a 2016 (ya medida). El forward con e-proceso sigue, con prioridad baja: sólo decide si el régimen 2018+ continúa. No elegir horas de la tabla por hora.
+  - Evidencia: `docs/research/usdjpy_ruptura3h_20261211/RESULTADO.md`, `docs/research/usdjpy_ruptura3h_20261211/RESULTADO_ROBUSTEZ.md`, `docs/research/rupturas_historia_20261212/RESULTADO.md`
+- **Donchian de AlgoTradingHub en el oro: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-XAUUSD`, 2026-12-12, agente)
+  - Efecto: GC: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07); ACIERTO, LECTURA-A1 NO_CONCLUYENTE → FORWARD_REGLA. XAUUSD CFD DESC 2003–2026 (canal dentro de cada tramo DESC): n 379, bruto +0,182 R, neto +0,083 con fricción base 0,10 R/op, adverso −0,016; le gana a las fechas corridas (p 0,006) pero no al neto mensual (p 0,067): SIN_POTENCIA. 2003–05 −0,39 (40 ops), 2018+ +0,03. El costo del CFD se come la mitad del bruto.
+  - Dónde: GC futuro y XAUUSD CFD (Dukascopy), M1 con canal H1
+  - Siguiente: Forward secuencial en el venue más barato (GC o MGC, no CFD de oro con fricción ≥ 0,03 %). No transferir a otros futuros (F-DONCH-SOLO-ORO). No leer REP de XAUUSD por este resultado.
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`, `docs/research/donch_transfer_20261209/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`, `docs/research/rupturas_historia_20261212/RESULTADO.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
   - Siguiente: Sin edge neto como operación aislada; queda abierto (no medido) como regla de salida o timing de otras posiciones intradía de índices, o con costo menor que el canónico
   - Evidencia: `docs/research/flujos_forzados_20261210/RESULTADO_FF1.md`
-- **Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)** (`F-USDJPY-RUPTURA-3H`, 2026-12-11, sesion)
-  - Efecto: REP: +0,070 R neto (1,2 pip), IC90 por mes −0,022/+0,158, p 0,107, MDE 0,137: SIN_POTENCIA, mismo efecto que DESC. Meseta 8/9 celdas; permutación de signo DESC+REP p 0,025. Antes de 2018 no aparece (−0,04)
-  - Dónde: USDJPY M1, DESC y REP (22 meses)
-  - Siguiente: No abrir el HOLDOUT A5 (potencia 0,15); decide el forward con e-proceso o más historia previa a 2016 en otra fuente
-  - Evidencia: `docs/research/usdjpy_ruptura3h_20261211/RESULTADO.md`, `docs/research/usdjpy_ruptura3h_20261211/RESULTADO_ROBUSTEZ.md`
 - **La deriva pre-FOMC transferida fuera de los índices (bonos, divisas, metales y energía, 24 h hasta el comunicado) acierta el momento: exceso sobre placebo +10,8 pb (t 2,82)** (`F-PRE-FOMC-TRANSFER-CLASES`, 2026-12-11, agente)
   - Efecto: Canasta de 8 futuros neta +6,0 pb por fecha (t 1,59), Sharpe mensual 0,48 (130 meses DESC), NO_CONCLUYENTE; placebo de momento p 0,002; N efectivo 5,03
   - Dónde: ZN ZB 6E 6B SI HG CL NG, M1 NT8, DESC A5 2008–2026, 8 comunicados por año
@@ -49,11 +54,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, ES, YM, RTY futuros M1 (NT8) con GEX/DIX de SqueezeMetrics
   - Siguiente: No re-probarlo sobre la canasta T+Franklin+SOM ni con datos ya usados (REP y HOLDOUT A5 gastados). Lo más barato: el proxy del percentil del VIX como una sola prueba pre-especificada (gamma baja → magnitud del día) en datos no usados, con la potencia calculada antes, o seguimiento pasivo en forward sin tamaño.
   - Evidencia: `docs/research/anclaje_proxy_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/MECANISMO.json`, `docs/research/gex_tendencia_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/CONFIRMACION_FILTRO.json`, `docs/research/gex_tendencia_20261118/RESULTADO_EXPLORACION.md`, `docs/research/dia_tendencia_20261118/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
-- **Donchian de AlgoTradingHub en GC: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-ACIERTO-REV`, 2026-12-11, sesion)
-  - Efecto: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07, 2018+ +0,30); supera placebo de momento y de dirección en DESC y REP (ACIERTO). LECTURA-A1: NO_CONCLUYENTE → FORWARD_REGLA | Revisión 2026-12-11: el siguiente paso proponía transferir a SI, HG y CL, que F-DONCH-SOLO-ORO ya midió el mismo día (26 de 26 futuros fuera del oro sin efecto); el mapa de potencia de la ronda 2 (PR 211) da que SI suma 0,06 de N efectivo al oro.
-  - Dónde: GC futuro, M1 con canal H1
-  - Siguiente: Forward secuencial y paridad con XAUUSD CFD, con pre-registro propio. No transferir a otros futuros (F-DONCH-SOLO-ORO).
-  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`, `docs/research/donch_transfer_20261209/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
 - **IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ** (`F-ATH-IBS-NQ-REPLICA-REV`, 2026-12-11, sesion)
   - Efecto: DESC A5 2006–2025: +0,181 R neto (n 226, IC90 +0,08/+0,27, p 0,003, placebo +0,05, regla−placebo p 0,01), 2018+ +0,17; REP una vez: +0,181 R (n 64, p 0,08). Pierde en crisis. No operable en Lucid (overnight). LECTURA-A1: pregunta 1 NO_CONCLUYENTE (REP Sharpe 0,73, p 0,087 > 0,033 por BH de 3), pregunta 2 ACIERTO → FORWARD_REGLA | Revisión 2026-12-11: pasarla a ES, YM y RTY no es una réplica: el mapa de potencia de la ronda 2 (PR 211) da N efectivo 1,28 para los 5 índices de EE. UU., e IBS-ES e IBS10-ES ya no replicaron en REP (F-ATH-LOTE2-REFUTADAS).
   - Dónde: NQ futuro, 15:55 NY, tenencia de 1–5 días
@@ -1205,7 +1205,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (118)
+## NO_REPETIR (119)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1239,6 +1239,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
   - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Ruptura del rango de 3 horas de USDJPY llevada sin tocar a EURUSD** (`F-RUPTURA3H-EURUSD-NO`, 2026-12-12, agente)
+  - Efecto: DESC 2003–2026 (162 meses, 34.246 operaciones): −0,073 R/op neto, −0,023 bruto, +0,013 sin spread; p neto 1,00, NO_CONFIRMA con potencia (MDE ≈ 0,05 R/op). Negativa en 4 de 5 períodos. No transfiere dentro de FX.
+  - Dónde: EURUSD M1 (Dukascopy bid, spread declarado), DESC
+  - Siguiente: No transferir la ruptura de 3 h a otros pares de FX sin un mecanismo propio del par y su pre-registro.
+  - Evidencia: `docs/research/rupturas_historia_20261212/RESULTADO.md`, `docs/research/rupturas_historia_20261212/PREREGISTRO.md`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
