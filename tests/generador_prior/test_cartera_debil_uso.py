@@ -18,20 +18,44 @@ def test_elegibles_saca_solo_costo_alto_y_mantiene_las_sin_potencia():
     assert ids == ["a", "b"] and cs[1].calc["decision"] == "SUBIR_N"
 
 
-def test_armar_cartera_es_la_regla_medida_con_pi_por_candidata():
+def test_armar_cartera_tanda_chica_usa_bayes_con_pi_aprendido():
     rng = np.random.default_rng(0)
     e1 = _medida("e1", "economico", 0.08, 400, rng)
     r1 = U.Medida(P.Candidata(id="r1", tipo="regla", potencia=0.2), e1.x.copy(), e1.dia + 10_000, 0.1)   # mismos datos, otro tipo
     ms = [e1, r1, _medida("nula", "economico", -0.1, 400, rng)]
-    filas = U.armar_cartera(ms)
+    filas = U.armar_cartera(ms, dd_max=1e9)                       # sin tope activo
     S, N = U._matrices(ms)
     m, se, n = C.media_y_error(S, N)
-    pi = np.array([P.prior(x.candidata) for x in ms])
-    ref = C.decision(m, se, n, np.full(3, 0.1), pi, np.array([np.var(x.x, ddof=1) for x in ms]), S)
-    assert np.allclose([f["peso"] for f in filas], ref["pesos"])
-    assert filas[0]["pi"] > filas[1]["pi"] and filas[0]["p_real"] > filas[1]["p_real"]     # el prior del tipo pesa
+    fric = np.full(3, 0.1)
+    pi = C.pi_aprendido(m, se, fric, n)
+    ref = C.decision(m, se, n, fric, pi, np.array([np.var(x.x, ddof=1) for x in ms]), S)
+    assert {f["regla"] for f in filas} == {"BAYES_APRENDIDO"} and filas[0]["pi"] == round(pi, 4)
+    assert np.allclose([f["peso"] for f in filas], ref["pesos"]) and filas[0]["escala_tope"] == 1.0
+    assert filas[0]["pi_tipo"] > filas[1]["pi_tipo"]                                       # el prior del tipo queda como información
     assert not filas[2]["opera"] and sum(f["peso"] for f in filas) <= 1 + 1e-12
     assert all(f["piso"] < 0 < f["techo"] for f in filas)
+
+
+def test_armar_cartera_tanda_de_40_o_mas_confirma():
+    rng = np.random.default_rng(4)
+    ms = [_medida(f"i{j}", "economico", 0.0 if j else 0.35, 300, rng) for j in range(40)]
+    filas = U.armar_cartera(ms, dd_max=1e9)
+    S, N = U._matrices(ms)
+    m, se, n = C.media_y_error(S, N)
+    ref = C.pesos_confirma(m, se, np.full(40, 0.1), np.array([np.var(x.x, ddof=1) for x in ms]), S, N)
+    assert {f["regla"] for f in filas} == {"CONFIRMA"}
+    assert np.allclose([f["peso"] for f in filas], ref)
+    assert filas[0]["opera"] and filas[0]["confirma"] and all(f["opera"] == f["confirma"] for f in filas)
+
+
+def test_tope_de_riesgo_achica_toda_la_cartera_y_lee_la_config():
+    rng = np.random.default_rng(5)
+    ms = [_medida("a", "economico", 0.3, 400, rng), _medida("b", "economico", 0.3, 400, rng)]
+    libre = U.armar_cartera(ms, dd_max=1e9)
+    tope = U.armar_cartera(ms, dd_max=1.0)
+    esc = tope[0]["escala_tope"]
+    assert 0 < esc < 1 and np.allclose([f["peso"] for f in tope], [f["peso"] * esc for f in libre])
+    assert U.dd_max_config() == 8.0 and U.dd_max_config(U.CONFIG_CARTERA.parent / "no_existe.json") == C.DD_MAX_R
 
 
 def test_sin_muestra_suficiente_no_opera():
