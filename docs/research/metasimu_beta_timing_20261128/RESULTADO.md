@@ -11,6 +11,8 @@ TERMINAL nunca se leen.
   - v3 usa 100 desplazamientos y es la vigente.
   - Las conclusiones de la v1 («el edge es exposición») quedan descartadas: ver `auditoria_claude_20261128/REVISION_PROPIA_20261128.md`.
 
+> **AFECTADO por K69 (2026-12-05)**: cifras del motor calculadas con el caché anterior a la corrección de fricción de USDJPY. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ## 1. Fuera de muestra (7 orígenes 2012…2024, 126 meses DESC+REP)
 | Cartera elegida con datos < T_k | Total: Sharpe (t) | Timing | Exposición |
 |---|---|---|---|
