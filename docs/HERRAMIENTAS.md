@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1003 scripts.
+1006 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -212,6 +212,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/carril2_multiclase_20261130.py` | CARRIL2_MULTICLASE: reglas congeladas de Carril 2 (IBS, D7, TT, TOM) en ETF de tasas, materias primas y FX, en exceso de caja. |
 | `tools/carril2_vol_local_20261127.py` | CARRIL2-VOL-LOCAL: Corrección K61 de volatilidad implícita local en C2_VBB, C2_VZ y C2_EVRP. |
 | `tools/cartera_cripto_binance.py` | NUEVO FRENTE CRIPTO (2026-11-26): Descarga historica limpia de Binance Futures USDT-M (2020-09 -> 2026-09, |
+| `tools/cartera_debil_banco.py` | ¿Una cartera de muchas ventajas débiles, elegidas por valor esperado con prior y sin confirmación, gana neto en el forward? |
 | `tools/cartera_diaria.py` | Ciclo diario de la cartera viva (docs/CARTERA_VIVA.md). Lo corre el Debian después del cierre de CME (timer |
 | `tools/cartera_gestion_analisis.py` | Lectura de RESULTADOS_GESTION.json (kernel Kaggle edgelab-cartera-gestion-20261125) con el criterio pre-registrado |
 | `tools/cartera_lucid.py` | Cartera Lucid inverso-volatilidad (plan `docs/research/cartera_lucid_20261125/PLAN.md`). |
@@ -957,6 +958,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/transferencia_multiactivo.py` | TRANSFERENCIA-MULTIACTIVO (pre-registro docs/research/transferencia_multiactivo_20261108/PREREGISTRO.md): reglas congeladas |
 | `tools/trayectorias_v5.py` | Trayectorias en R por operación (etapa TRAYECTORIAS) de las 8 reglas de la canasta v5, en DESC y réplica (nunca el holdout). |
 | `tools/trend_micro.py` | TREND-MICRO: rupturas con filtro de microestructura. Manifiesto con iteración 1: |
+| `tools/triage_banco.py` | ¿La potencia previa calculada con lápiz (n, desvío, efecto, multiplicidad) predice si la cadena detecta una señal plantada? |
+| `tools/triage_ideas.py` | Mide las señales de triage de ideas contra el historial de FACTORES (pre-registro docs/research/triage_ideas_20261212/PREREGISTRO.md). |
 | `tools/triaje_dos_preguntas.py` | Triaje con la lectura en dos preguntas (enmienda propuesta LECTURA-A1) sobre resultados que ya existen. |
 | `tools/trz_extranjeros.py` | TRZ-EXTRANJEROS (pre-registro docs/research/trz_extranjeros_20261127/PREREGISTRO.md): T, R y Z de la cartera NT8, sin cambios, en |
 | `tools/turtles_oro_seguimiento.py` | TURTLES-ORO (base congelada) en datos no vistos: holdout (ACTA_HOLDOUT.md, una apertura) y forward bajo demanda. |

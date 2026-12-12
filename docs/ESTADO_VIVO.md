@@ -1,14 +1,14 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-11
+Fecha: 2026-12-12
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `911` campanas / `538,666,019` pruebas registradas
+- Contador global: `918` campanas / `538,666,034` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): G2-A1, HOLDOUT-A1, HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
 - Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 89 | Palancas (`PALANCA_DE_DISENO`): 64
+- Pistas vivas (`PISTA_VIVA`): 89 | Palancas (`PALANCA_DE_DISENO`): 67
   - `F-USDJPY-RUPTURA-3H` (2026-12-11): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)
   - `F-PRE-FOMC-TRANSFER-CLASES` (2026-12-11): La deriva pre-FOMC transferida fuera de los índices (bonos, divisas, metales y energía, 24…
   - `F-GEX-DIA-TENDENCIA-REV` (2026-12-11): Gamma de los dealers (GEX del cierre previo): baja → días de más magnitud y reglas de tende…
@@ -33,8 +33,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, PRIMAS_CANASTA, CARRIL2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP, MVC1
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (107 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (110 vigentes en FACTORES.jsonl)
+- `F-TRIAGE-SENALES-TEXTO-NO-SUMAN` (2026-12-12): Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda,…
+- `F-VOLUMEN-REVERSION-DIARIA` (2026-12-11): Reversión de un día después de una sesión con volumen anormal alto (Campbell,…
 - `F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES` (2026-12-11): La compra de fin de mes de los Tesoros llevada a renta variable, divisas, met…
+- `F-SUBASTAS-TESORO-CICLO` (2026-12-11): Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días…
 - `F-SUBASTA-TESORO-24H` (2026-12-11): El ciclo de las subastas del Tesoro (Lou, Yan y Zhang 2013) en ZN y ZB con ve…
 - `F-MOTOR-MINI-BUILDER-K68-REFUTADO` (2026-12-09): El Mini-Builder (6.930 combinaciones en 1 h, Top-30 de DESC) re-medido en REP…
 - `F-MOTOR-ESTADOS-SALIDA-SIN-NOMINADOS` (2026-12-09): Estados de dos días (IBS en tercios, con o sin expansión) con salida por seña…
@@ -56,11 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-MOTOR-SWING-PROP` (2026-12-06): Motor swing D1 para prop: IBS largo con tendencia, TSMOM, Donchian 55/20 y ex…
 - `F-MOTOR-PROP-RETIROS` (2026-12-06): Motor intradía unificado sin overnight para retiros de prop: Gap ATR, ORB30,…
 - `F-MOTOR-BUILDER-REP-FX` (2026-12-06): 8.400 estrategias del Builder SQX (EURUSD + USDJPY) leídas una vez en REP con…
-- `F-LUXIMB-RETROCESO-EN-SECUENCIA` (2026-12-06): Retroceso límite a zona LUX-IMB dentro de una secuencia de reacciones en tend…
-- `F-FX-STOP-USDJPY-DESC` (2026-12-06): Estructuras STOP de ruptura en USDJPY DESC contra el drift pasivo y el timing
-- `F-FABRICA-PRIMAS-PROP-V3` (2026-12-06): Fábrica de primas para prop, tanda 3: steepener, momentum transversal de comm…
-- `F-CRIPTO-BUILDER-V3` (2026-12-06): Cripto v3: v2 más AroonOsc, -NATR20 y netting de señales (1D y 4H)
-- Ver lista completa `NO_REPETIR` (107) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (110) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

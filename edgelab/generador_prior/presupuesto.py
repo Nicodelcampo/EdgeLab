@@ -55,10 +55,11 @@ def potencia_a_alfa(beta: float, alfa: float, alfa_medida: float = 0.05) -> floa
     """Traslada una potencia medida a `alfa_medida` (unilateral) al nivel con que se confirmará de verdad, por aproximación
     normal: β(α) = Φ(δ − z₁₋α), δ = z₁₋α₀ + Φ⁻¹(β₀). El mapa y el banco miden a 0,05; una apertura gasta el nivel LORD++
     de su familia (0,004–0,011 en las aperturas de 2026), así que la potencia real es menor."""
-    from scipy.stats import norm
+    from statistics import NormalDist   # sin scipy: no está en el entorno declarado (tests/test_dependencias_lock.py)
+    N = NormalDist()
     b = min(max(beta, 1e-6), 1 - 1e-6)
-    d = norm.ppf(1 - alfa_medida) + norm.ppf(b)
-    return float(norm.cdf(d - norm.ppf(1 - alfa)))
+    d = N.inv_cdf(1 - alfa_medida) + N.inv_cdf(b)
+    return float(N.cdf(d - N.inv_cdf(1 - alfa)))
 
 
 def costo_evento_desvios(instrumento: str, precio: float, vol_retorno: float, escenario: str = "base") -> float:
@@ -139,6 +140,25 @@ def potencia_mapa(mapa: dict | str | Path, escenario: str, eventos_por_mes: floa
         if f["escenario"] == escenario and abs(f["eventos_por_mes"] - eventos_por_mes) < 1e-9 and abs(f["efecto_desvios"] - efecto_desvios) < 1e-9:
             return float(f["potencia"])
     return None
+
+
+def potencia_lapiz(n_desc: int, n_rep: int, efecto_fuente: float, sd: float, competidoras: int, publicado: bool | None = None,
+                   ses_rep: int | None = None, mde_max: float | None = 0.1) -> tuple[float, dict]:
+    """β de UNA candidata con lo que declara antes de correr (triage, 2026-12-12): el efecto de la fuente achicado (publicado −58 %,
+    propio −26 %; `publicado=None` no achica, para un efecto que ya viene achicado) y la potencia de la cadena en dos etapas
+    (`triage.potencia_previa`, medida contra el banco plantado: AUC 0,94 dentro de cada efecto, pendiente 0,98). Reemplaza la potencia
+    promedio de la familia cuando la candidata declara n en DESC y REP y el desvío por evento. Devuelve (β, detalle para `nota`)."""
+    from edgelab.generador_prior.triage import efecto_esperado, potencia_previa
+    ef = efecto_fuente if publicado is None else efecto_esperado(efecto_fuente, publicado)
+    k = potencia_previa(n_desc, n_rep, ef, sd, competidoras, ses_rep, mde_max)
+    k["efecto_usado"] = ef
+    return k["potencia"], k
+
+
+def bruto_esperado(bruto_fuente: float, publicado: bool) -> float:
+    """El bruto por evento que va a `Candidata.bruto_evento` para la puerta COSTO_ALTO, achicado como el efecto (McLean-Pontiff 2016)."""
+    from edgelab.generador_prior.triage import efecto_esperado
+    return efecto_esperado(bruto_fuente, publicado)
 
 
 def tabla(cands: list[Candidata]) -> str:
