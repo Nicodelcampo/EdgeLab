@@ -8,6 +8,9 @@ Dos placebos por regla (300 réplicas): momento (misma hora del día en un día 
 y dirección (mismo momento y salida, lado al azar).
 
   python tools/ath_lote2.py --bloque DESC [--reglas TT-NQ,GOLONG-NQ,...]
+
+K68: ajusta — los precios vienen de ath_plantillas.cargar, que llama a roll_nt8.ajustar(detectar_rolls, modo="razon"); la lectura
+cruda del M1 en `regla_atrexp` sólo toma las marcas de hora UTC, y la serie sin ajustar sólo entra en el costo (precio real).
 """
 from __future__ import annotations
 

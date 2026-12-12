@@ -18,3 +18,12 @@ Pregunta 2: no es la deriva alcista del USDJPY (los cortos rinden más que los l
 04:00–07:00 servidor (Tokio → Londres) y desaparece desde las 09:00; esto es descriptivo, no se usa para elegir.
 Antes de 2018 no aparece (−0,04 en 2012–2017): posible dependencia de régimen (era de divergencia de tasas BoJ/Fed).
 Siguiente dato que decide: el forward (TERMINAL, desde 2026-10-01) con e-proceso; o más historia previa a 2016 en otra fuente.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: Pregunta 1 NO_CONCLUYENTE (REP 22 meses, Sharpe anual 0,92, IC 90 % −0,10 / 2,14, p 0,106, MDE 1,57); Pregunta 2 SIN_PLACEBO en REP (el lado no lo explica: los cortos rinden más; en DESC el placebo de hora mostró que es la ruptura en general, no la hora); prior económico: continuación intradía tras ruptura (RESULTADO_RB_USDJPY.md); `decidir` → `FORWARD_LO_MAS_SIMPLE`.
+
+Frecuencia: 210.27 ops/mes, +14.687 R/mes (+0.070 R/op), t mensual 1.25, 73 % de meses positivos, 22 meses (REP; 10 horas correlacionadas, valen como pocas operaciones independientes).
