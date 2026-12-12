@@ -722,7 +722,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/muestra_banco.py` | Corre las cuatro fuentes de muestra para la confirmación contra su base en el banco de señales plantadas (2026-12-12). |
 | `tools/muestra_nulos.py` | Falsos de F12, P12 y F24 con 1.000 mundos nulos nuevos por familia y nulo (MUESTRA_NULOS, 2026-12-12). |
 | `tools/mvc1_holdout_a6.py` | MVC1_HOLDOUT_A6: lectura informativa (HOLDOUT-A6 §A6-2) del HOLDOUT A5 de MVC1 (`MACRO_CTA_VRP_20Y`), en exceso de caja (K66). |
-| `tools/neto_pistas.py` | (sin docstring) |
+| `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
 | `tools/nominacion_forzada.py` | Nominación forzada al holdout (relanzamiento_causal_20261102/PREREGISTRO_NOMINACION_FORZADA.md, decisión de Nico): por familia del |
 | `tools/noticias_calendario.py` | Construye `config/noticias/calendario_usd_tier1.csv` desde las transcripciones de `config/noticias/crudo/`. |
 | `tools/noticias_fed_historico.py` | Transcribe las fechas FOMC 2008-2022 de las páginas oficiales de la Fed a `config/noticias/crudo/fed_2008_2022.txt`. |
@@ -954,7 +954,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/sync_ctrader_mt5_bots.py` | Syncs, installs, and compiles the EdgeLabFundedSync NT8, cTrader (C#), and MT5 (MQL5) bot suites. |
 | `tools/sync_jforex_bin_sellado.py` | Merge JForex4 E:\dukascopy_HOLDOUT_SELLADO\<INST>\ticks\2026-11-16..*.bin into C:\EdgeLab\sellado. |
 | `tools/t_mecanismo_etf_apalancados_20261127.py` | T-MECANISMO-ETF-APALANCADOS (`PLAN_ESPIRAL_20261127 #2`): prueba si la ventaja de T (apertura NT8) sigue el flujo de |
-| `tools/t_regimen.py` | (sin docstring) |
+| `tools/t_regimen.py` | T-REGIMEN: meseta de parámetros y PBO del T de FundedSync en NQ (pre-registro docs/research/t_regimen_20261118/PREREGISTRO.md). |
 | `tools/tabla_decision_pnk.py` | TABLA DE DECISIÓN P/N/K — para elegir la geometría ANTES de mirar zonas. |
 | `tools/tablas.py` | Tablas de eventos de punta a punta con UNA herramienta (edgelab/research/tablas.py; AUTOMATIZACION_PROCESOS_20261111). |
 | `tools/tamano_k52.py` | TAMANO-K52: tamaño ∝ 1/ATR20 (W1) o intermedio (W2) contra riesgo constante (S0) en RQ5, RQ6, SOM y Franklin |
