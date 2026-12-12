@@ -207,5 +207,5 @@ def test_script_kaggle_sin_palabras_vedadas():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     txt = m.armar()
     compile(txt, "catalogo_kaggle", "exec")
-    assert "SRC_CATALOGO" in txt and "EVENTOS = [" in txt
+    assert "SRC_CATALOGO" in txt and "EVENTOS = [" in txt and len(txt) < 120_000
     assert max(b for _, b in m.tramos_desc()) < 20261001

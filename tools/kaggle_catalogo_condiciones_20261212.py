@@ -200,6 +200,19 @@ if __name__ == "__main__":
 '''
 
 
+def _eventos_compactos() -> str:
+    """Eventos de primer nivel como «tipo en base 36 + minuto UTC en base 36» (el script tiene que entrar en el puente)."""
+    tipos = sorted(TIPOS_TIER1); assert len(tipos) <= 36
+
+    def b36(n: int) -> str:
+        d = "0123456789abcdefghijklmnopqrstuvwxyz"; out = ""
+        while True:
+            n, r = divmod(n, 36); out = d[r] + out
+            if not n: return out
+    assert all(t % 60 == 0 for t, _, _ in EVENTOS)
+    return ",".join(b36(tipos.index(k)) + b36(t // 60) for t, k, _ in EVENTOS if k in TIPOS_TIER1)
+
+
 def _cadena(nombre: str, src: str) -> str:
     assert "'''" not in src, nombre
     return f"{nombre} = r'''\n{src}\n'''"
@@ -209,7 +222,9 @@ def armar() -> str:
     cab = ["# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
            "# Generado por tools/kaggle_catalogo_condiciones_20261212.py; no editar a mano.",
            f"TRAMOS = {json.dumps(tramos_desc())}",
-           f"EVENTOS = {json.dumps([list(e) for e in EVENTOS])}",
+           f"TIPOS_EV = {json.dumps(sorted(TIPOS_TIER1))}",
+           f"EVENTOS_C = {json.dumps(_eventos_compactos())}",
+           "EVENTOS = [(60 * int(e[1:], 36), TIPOS_EV[int(e[0], 36)], 'tier1') for e in EVENTOS_C.split(',')]",
            f"TIER1 = {json.dumps(list(TIPOS_TIER1))}",
            _cadena("SRC_ROLL", fuente(roll_nt8, ("detectar_rolls", "ajustar"))),
            _cadena("SRC_CATALOGO", fuente(catalogo_condiciones))]
