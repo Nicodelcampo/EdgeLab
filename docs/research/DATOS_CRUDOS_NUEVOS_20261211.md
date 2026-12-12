@@ -1,5 +1,7 @@
 # Datos crudos nuevos para el generador: Francia, Hong Kong, Australia y cruces del yen (2026-12-11)
 
+Estado: EN CURSO. Cuatro notebooks corriendo en Kaggle; faltan sus resultados y que Nico cree los datasets privados desde cada salida.
+
 Frente 3 del plan de Nico (`docs/research/HANDOFF_PLAN_NICO_20261211.md`). Objetivo: más mercados por clase, para que el generador por
 transferencia (PR 205: la transferencia sobrevive dentro de la clase, 5/12, y no entre clases, 0/6) tenga canastas de la misma clase más
 grandes. Huecos del inventario de Kaggle: índices de Francia, Hong Kong y Australia; cruces del yen.
