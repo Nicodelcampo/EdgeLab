@@ -1,0 +1,45 @@
+{
+ "sigma_op": 1.379,
+ "escenarios": [
+  {
+   "escenario": "A. PR 221: sólo forward 24 m (145 ops), μ de la posterior",
+   "ops": 145,
+   "mundos": 4000,
+   "semilla": 20261215,
+   "p_menor_q": 0.264,
+   "pasa_prueba": 0.226,
+   "confirmada_con_puerta_mde": 0.0,
+   "mde80_mediana": 0.316
+  },
+  {
+   "escenario": "B. sólo forward 24 m, μ = media de muestra DESC+REP (+0,1246, sin achicar)",
+   "ops": 145,
+   "mundos": 4000,
+   "semilla": 20261216,
+   "p_menor_q": 0.331,
+   "pasa_prueba": 0.288,
+   "confirmada_con_puerta_mde": 0.0,
+   "mde80_mediana": 0.315
+  },
+  {
+   "escenario": "C. REEVALUACION: REP limpia (~210 ops) + forward (145), μ = DESC lote 6 (+0,140)",
+   "ops": 355,
+   "mundos": 4000,
+   "semilla": 20261217,
+   "p_menor_q": 0.603,
+   "pasa_prueba": 0.541,
+   "confirmada_con_puerta_mde": 0.0,
+   "mde80_mediana": 0.206
+  },
+  {
+   "escenario": "D. REP limpia + forward (355 ops), μ de la posterior",
+   "ops": 355,
+   "mundos": 4000,
+   "semilla": 20261218,
+   "p_menor_q": 0.41,
+   "pasa_prueba": 0.36,
+   "confirmada_con_puerta_mde": 0.0,
+   "mde80_mediana": 0.205
+  }
+ ]
+}
