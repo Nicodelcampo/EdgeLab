@@ -22,7 +22,9 @@ usa datos de desarrollo y se congela en CALIBRACION.json ANTES del primer `corre
 Cartera débil (PR 221, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`): si existe `CARTERA_DEBIL.json` (lo escribe
 `cartera_debil_uso.congelar` antes del forward), cada celda se vigila con el freno medido (`cartera_debil_uso.vigilar_celda`, cotas
 congeladas) en una sección aparte del resultado, `cartera_debil`; no cambia ninguna pata de arriba ni su pre-registro. Cada celda exige su
-propio pre-registro contado (K51) y no publica el valor que rompe una cota.
+propio pre-registro contado (K51) y no publica el valor que rompe una cota. Las celdas de futuros (cartera v2, 2026-12-12) leen velas M1
+de `Fuentes.m1_futuro`, armadas con `forward_cartera_r2.m1_de_ticks` desde `<espejo>/ticks_nt8` (ticks del registrador de NT8; el runner
+de Kaggle baja ahí la última versión del dataset `edgelab-holdout-sellado`, sólo los contratos de la cartera).
 
 Uso (PC de Nico):
   python tools/forward_eproceso.py calibrar                       # una vez, antes de registrar el pre-registro (sólo desarrollo)
@@ -83,6 +85,7 @@ TX_INDICES_BPS = 2.0                    # por lado, ETF líquidos
 PATAS = ("MOTOR_V3C", "TESOROS_FIN_MES_LARGO", *FAMILIAS, "IDX_REVERSION_CORTA")
 PREREG_DE = {**{p: PRE for p in PATAS}, "IDX_REVERSION_CORTA": PRE_IDX}
 CARTERA_DEBIL = DIR / "CARTERA_DEBIL.json"      # cartera_debil_uso.congelar; ausente = sin cartera débil
+CARPETA_TICKS = "ticks_nt8"     # <espejo>/ticks_nt8: ticks diarios del registrador de NT8 (dataset edgelab-holdout-sellado)
 
 
 class EmpalmeError(RuntimeError):
@@ -103,6 +106,7 @@ class Fuentes:
     dev_irx: Callable[[], pd.Series]                   # nivel de la letra a 13 semanas (%) por fecha int
     dev_cboe: Callable[[], pd.DataFrame | None]
     forward: Callable[[str], pd.DataFrame | None]      # filas del diario sellado (None en calibración)
+    m1_futuro: Callable[[str], pd.DataFrame | None] | None = None   # velas M1 de futuros desde los ticks de NT8 (cartera débil)
 
 
 def _dev_motor_archivo(sym: str) -> pd.Series:
@@ -163,7 +167,11 @@ def fuentes_pc(espejo: Path | None) -> Fuentes:
             return None
         p = Path(espejo) / FD.CARPETA / f"{sym}.parquet"
         return pd.read_parquet(p) if p.exists() else None
-    return Fuentes(_dev_motor_archivo, _dev_fabrica_archivo, _dev_irx_archivo, _dev_cboe_archivo, fw)
+    m1 = None
+    if espejo is not None:
+        from edgelab.generador_prior.forward_cartera_r2 import lector_m1
+        m1 = lector_m1(Path(espejo) / CARPETA_TICKS)
+    return Fuentes(_dev_motor_archivo, _dev_fabrica_archivo, _dev_irx_archivo, _dev_cboe_archivo, fw, m1)
 
 
 # ───────────────────────────── empalme ─────────────────────────────
