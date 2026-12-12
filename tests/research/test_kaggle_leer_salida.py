@@ -33,3 +33,10 @@ def test_lector_corre_y_vuelca(tmp_path):
 def test_nombres_vedados():
     with pytest.raises(ValueError):
         K.armar(["tools/kaggle_leer_salida.py"], "tools/kaggle_leer_salida.py {ENTRADA}/x_holdout.json {SALIDA}", [], [])
+
+
+def test_modo_commit_lleva_hashes_y_no_contenido(tmp_path):
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "a.py").write_text("print('hola')\n")
+    s = K.armar(["tools/a.py"], "tools/a.py", [], [], raiz=tmp_path, commit="abc123")
+    assert "sha256:" in s and "hola" not in s and "raw.githubusercontent.com" in s and '"abc123"' in s

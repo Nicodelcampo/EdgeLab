@@ -40,17 +40,27 @@ def _inits(rels: list[str]) -> list[str]:
     return extra
 
 
-def armar(embeber: list[str], comando: str, volcar: list[str], volcar_claves: list[str], raiz: Path = ROOT) -> str:
+def armar(embeber: list[str], comando: str, volcar: list[str], volcar_claves: list[str], raiz: Path = ROOT,
+          commit: str | None = None, repo_github: str = "Nicodelcampo/EdgeLab") -> str:
+    """Con `commit`, el script no lleva los archivos: los baja de GitHub en ese commit (repo público; el notebook necesita
+    internet) y verifica el sha256 de cada uno contra el del árbol local, que tiene que coincidir con el commit. Así el texto
+    que se envía a Kaggle pesa unos pocos KB y no hay que copiar base64."""
     rels = list(dict.fromkeys(embeber))
     rels += [i for i in _inits(rels) if i not in rels] if raiz == ROOT else []
     for t in [comando, *rels, *volcar, *volcar_claves]:
         if PALABRAS_VEDADAS.search(t):
             raise ValueError(f"nombre vedado en {t!r}")
-    archivos = {r: base64.b64encode(gzip.compress((raiz / r).read_bytes(), mtime=0)).decode() for r in rels}
+    if commit:
+        import hashlib
+        archivos = {r: "sha256:" + hashlib.sha256((raiz / r).read_bytes()).hexdigest() for r in rels}
+    else:
+        archivos = {r: base64.b64encode(gzip.compress((raiz / r).read_bytes(), mtime=0)).decode() for r in rels}
     primero = next((a for a in comando.split() if a.startswith("{ENTRADA}/")), None)
     return f'''# EdgeLab: lector de la salida de otro notebook. Generado por tools/kaggle_leer_salida.py; no editar a mano.
-import base64, gzip, glob, hashlib, json, os, runpy, shlex, sys
-ARCHIVOS = {json.dumps(archivos)}
+import base64, gzip, glob, hashlib, json, os, runpy, shlex, sys, urllib.request
+ARCHIVOS = {json.dumps(archivos, indent=0)}
+COMMIT = {json.dumps(commit)}
+REPO_GITHUB = {json.dumps(repo_github)}
 TRABAJO = os.environ.get("LECTOR_TRABAJO", "/kaggle/working")
 ENTRADAS = os.environ.get("LECTOR_ENTRADAS", "/kaggle/input")
 REPO = os.path.join(TRABAJO, "repo")
@@ -58,7 +68,13 @@ SALIDA = os.path.join(TRABAJO, "salida")
 os.makedirs(SALIDA, exist_ok=True)
 for rel, b in ARCHIVOS.items():
     p = os.path.join(REPO, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "wb").write(gzip.decompress(base64.b64decode(b)))
+    if b.startswith("sha256:"):
+        url = "https://raw.githubusercontent.com/" + REPO_GITHUB + "/" + COMMIT + "/" + rel
+        datos = urllib.request.urlopen(url, timeout=60).read()
+        assert hashlib.sha256(datos).hexdigest() == b[7:], "sha256 distinto en " + rel
+    else:
+        datos = gzip.decompress(base64.b64decode(b))
+    open(p, "wb").write(datos)
 PRIMERO = {json.dumps(primero)}
 ENTRADA = ""
 if PRIMERO:
@@ -95,8 +111,15 @@ def main() -> None:
     a.add_argument("--comando", required=True)
     a.add_argument("--volcar", nargs="*", default=[])
     a.add_argument("--volcar-claves", nargs="*", default=[])
+    a.add_argument("--commit", help="bajar los archivos de GitHub en este commit en vez de embeberlos (necesita internet)")
     x = a.parse_args()
-    sys.stdout.write(armar(x.embeber, x.comando, x.volcar, x.volcar_claves))
+    if x.commit:
+        import subprocess
+        for r in x.embeber + _inits(x.embeber):
+            remoto = subprocess.run(["git", "-C", str(ROOT), "show", f"{x.commit}:{r}"], capture_output=True, check=True).stdout
+            if remoto != (ROOT / r).read_bytes():
+                raise SystemExit(f"{r} difiere del commit {x.commit}: commitear y pushear antes")
+    sys.stdout.write(armar(x.embeber, x.comando, x.volcar, x.volcar_claves, commit=x.commit))
 
 
 if __name__ == "__main__":
