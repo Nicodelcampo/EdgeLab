@@ -1,0 +1,253 @@
+{
+ "version": "catalogo_condiciones_v1_20261212",
+ "dias_habiles_desc": 3060,
+ "primera": 20060103,
+ "ultima": 20260731,
+ "eventos_desde": 20080102,
+ "eventos_hasta": 20261223,
+ "condiciones": {
+  "cal_fomc": {
+   "mecanismo": "día de decisión de tasas de la Fed",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 85,
+    "tasa_base": 0.03074141048824593,
+    "eventos_mes_media": 0.6538461538461539,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.6384615384615384,
+    "n_meses": 130,
+    "cv_anual": 0.1740558153201198,
+    "n_episodios": 85,
+    "episodios_mes_media": 0.6538461538461539,
+    "persistencia": -0.03172825681224343
+   },
+   "apto": "raro"
+  },
+  "cal_pre_fomc": {
+   "mecanismo": "sesión hábil anterior a la decisión de la Fed",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 89,
+    "tasa_base": 0.03218806509945751,
+    "eventos_mes_media": 0.6846153846153846,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.6615384615384615,
+    "n_meses": 130,
+    "cv_anual": 0.1832150182674981,
+    "n_episodios": 89,
+    "episodios_mes_media": 0.6846153846153846,
+    "persistencia": -0.033271028037383056
+   },
+   "apto": "raro"
+  },
+  "cal_cpi": {
+   "mecanismo": "día de publicación del IPC de EE.UU.",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 134,
+    "tasa_base": 0.0484629294755877,
+    "eventos_mes_media": 1.0307692307692307,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.9923076923076923,
+    "n_meses": 130,
+    "cv_anual": 0.0787361920339638,
+    "n_episodios": 134,
+    "episodios_mes_media": 1.0307692307692307,
+    "persistencia": -0.05095057034220556
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_nfp": {
+   "mecanismo": "día del informe de empleo (NFP)",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 131,
+    "tasa_base": 0.04737793851717902,
+    "eventos_mes_media": 1.0076923076923077,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.9923076923076923,
+    "n_meses": 130,
+    "cv_anual": 0.05465928965955699,
+    "n_episodios": 130,
+    "episodios_mes_media": 1.0,
+    "persistencia": -0.0415108456514558
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_tier1": {
+   "mecanismo": "día con cualquier dato de primer nivel del calendario canónico",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 1164,
+    "tasa_base": 0.4209764918625678,
+    "eventos_mes_media": 8.953846153846154,
+    "eventos_mes_mediana": 9.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 130,
+    "cv_anual": 0.07573415397491678,
+    "n_episodios": 639,
+    "episodios_mes_media": 4.915384615384616,
+    "persistencia": 0.05228706260386689
+   },
+   "apto": "apto"
+  },
+  "cal_tier1_0830": {
+   "mecanismo": "día con dato de primer nivel a las 08:30 NY",
+   "frecuencia": {
+    "n_sesiones": 2765,
+    "n_eventos": 728,
+    "tasa_base": 0.26329113924050634,
+    "eventos_mes_media": 5.6,
+    "eventos_mes_mediana": 6.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 130,
+    "cv_anual": 0.05749428203015812,
+    "n_episodios": 470,
+    "episodios_mes_media": 3.6153846153846154,
+    "persistencia": 0.12409677945508964
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_opex": {
+   "mecanismo": "tercer viernes del mes (vencimiento mensual de opciones)",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 144,
+    "tasa_base": 0.047058823529411764,
+    "eventos_mes_media": 1.0,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.015076007011651734,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": -0.04939965694682717
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_semana_opex": {
+   "mecanismo": "lunes a viernes de la semana del vencimiento mensual",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 720,
+    "tasa_base": 0.23529411764705882,
+    "eventos_mes_media": 5.0,
+    "eventos_mes_mediana": 5.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.015076007011651727,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": 0.7384352287302262
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_vto_trimestral": {
+   "mecanismo": "semana del vencimiento trimestral (mar, jun, sep, dic)",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 260,
+    "tasa_base": 0.08496732026143791,
+    "eventos_mes_media": 1.8055555555555556,
+    "eventos_mes_mediana": 0.0,
+    "meses_con_evento": 0.3611111111111111,
+    "n_meses": 144,
+    "cv_anual": 0.2998787989877758,
+    "n_episodios": 52,
+    "episodios_mes_media": 0.3611111111111111,
+    "persistencia": 0.7814219364058606
+   },
+   "apto": "raro"
+  },
+  "cal_fin_mes": {
+   "mecanismo": "últimos 2 días hábiles del mes",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 250,
+    "tasa_base": 0.08169934640522876,
+    "eventos_mes_media": 1.7361111111111112,
+    "eventos_mes_mediana": 2.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.0689390155872233,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": 0.37377410847476733
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_inicio_mes": {
+   "mecanismo": "primeros 2 días hábiles del mes",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 247,
+    "tasa_base": 0.08071895424836602,
+    "eventos_mes_media": 1.7152777777777777,
+    "eventos_mes_mediana": 2.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.08011210141982143,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": 0.36682879739906904
+   },
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_lunes": {
+   "mecanismo": "lunes",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 606,
+    "tasa_base": 0.1980392156862745,
+    "eventos_mes_media": 4.208333333333333,
+    "eventos_mes_mediana": 4.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.02627186952813046,
+    "n_episodios": 602,
+    "episodios_mes_media": 4.180555555555555,
+    "persistencia": -0.23881311898005814
+   },
+   "apto": "apto"
+  },
+  "cal_viernes": {
+   "mecanismo": "viernes",
+   "frecuencia": {
+    "n_sesiones": 3060,
+    "n_eventos": 600,
+    "tasa_base": 0.19607843137254902,
+    "eventos_mes_media": 4.166666666666667,
+    "eventos_mes_mediana": 4.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.03124145696580179,
+    "n_episodios": 599,
+    "episodios_mes_media": 4.159722222222222,
+    "persistencia": -0.2416740054941891
+   },
+   "apto": "apto"
+  }
+ },
+ "redundancia": [
+  [
+   "cal_tier1",
+   "cal_tier1_0830",
+   0.713
+  ],
+  [
+   "cal_semana_opex",
+   "cal_vto_trimestral",
+   0.549
+  ],
+  [
+   "cal_opex",
+   "cal_viernes",
+   0.45
+  ],
+  [
+   "cal_opex",
+   "cal_semana_opex",
+   0.401
+  ]
+ ]
+}
