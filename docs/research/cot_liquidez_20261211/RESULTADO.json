@@ -1,0 +1,141 @@
+{
+ "kernel": "nicolasbuttaro/edgelab-cot-liquidez-20261211",
+ "version": 2,
+ "nota_version": "v1 fue un guardado sin correr (QuickSave) con texto de relleno; v2 es la corrida",
+ "script_md5": "e91396ce1523a56956d24d1884b8f8da",
+ "commit_script": "60739cc56",
+ "pregunta1": {
+  "V1": {
+   "meses": 130,
+   "r_mes": 0.09652,
+   "sd_mes": 2.2817,
+   "t": 0.482,
+   "p_boot": 0.3147,
+   "meses_pos": 0.538,
+   "r_mes_adverso": 0.0603,
+   "sharpe_anual": 0.147,
+   "ic90_sharpe": [
+    -0.335,
+    0.61
+   ],
+   "mde80_mes": 0.498,
+   "por_mercado": {
+    "GC": 0.25,
+    "SI": -0.221,
+    "HG": 0.15,
+    "CL": 0.224,
+    "NG": 0.118
+   },
+   "por_clase": {
+    "Metals": 0.023,
+    "Energy": 0.103
+   },
+   "cambios_mes_por_mercado": 2.1,
+   "fraccion_dias_con_pos": 0.74,
+   "rebalanceos_mes": 3.26,
+   "pasa_bh_q010": false
+  },
+  "V2": {
+   "meses": 144,
+   "r_mes": 0.06179,
+   "sd_mes": 1.9063,
+   "t": 0.389,
+   "p_boot": 0.3402,
+   "meses_pos": 0.542,
+   "r_mes_adverso": -0.019,
+   "sharpe_anual": 0.112,
+   "ic90_sharpe": [
+    -0.382,
+    0.579
+   ],
+   "mde80_mes": 0.395,
+   "por_mercado": {
+    "ES": -0.431,
+    "NQ": 0.029,
+    "YM": 0.38,
+    "RTY": 0.752,
+    "EMD": 0.314,
+    "6E": -0.058,
+    "6B": 0.122,
+    "ZN": 0.688,
+    "ZB": -0.871
+   },
+   "por_clase": {
+    "Equity_US": 0.164,
+    "FX": 0.008,
+    "Rates": 0.04
+   },
+   "cambios_mes_por_mercado": 2.3,
+   "fraccion_dias_con_pos": 0.74,
+   "rebalanceos_mes": 3.25,
+   "pasa_bh_q010": false
+  }
+ },
+ "pregunta2": {
+  "V1": {
+   "momento_retrasado_semanas": {
+    "4": -0.166,
+    "8": -0.142
+   },
+   "direccion_azar_media": -0.109,
+   "direccion_azar_p": 0.1233,
+   "largo_siempre_misma_fraccion_r_mes": -0.0236,
+   "reversion_pura_r_mes": -0.0677,
+   "acuerdo_con_reversion": 0.713
+  },
+  "V2": {
+   "momento_retrasado_semanas": {
+    "4": -0.022,
+    "8": -0.198
+   },
+   "direccion_azar_media": -0.142,
+   "direccion_azar_p": 0.06,
+   "largo_siempre_misma_fraccion_r_mes": 0.1125,
+   "reversion_pura_r_mes": -0.1013,
+   "acuerdo_con_reversion": 0.549
+  }
+ },
+ "lectura_a1": {
+  "V1": {
+   "p1": "NO_CONCLUYENTE",
+   "fuente": {
+    "p_direccion": 0.1262,
+    "p_momento": null,
+    "fuente": "EXPOSICION",
+    "exposicion_equivalente": -0.024,
+    "lo_simple_rinde_igual_o_mas": false
+   },
+   "prior_economico": true,
+   "decision": "FORWARD_LO_MAS_SIMPLE"
+  },
+  "V2": {
+   "p1": "NO_CONCLUYENTE",
+   "fuente": {
+    "p_direccion": 0.0631,
+    "p_momento": null,
+    "fuente": "LADO",
+    "exposicion_equivalente": 0.113,
+    "lo_simple_rinde_igual_o_mas": true
+   },
+   "prior_economico": false,
+   "decision": "DESCARTAR"
+  }
+ },
+ "mercados_dias": {
+  "ES": 2829,
+  "NQ": 2828,
+  "YM": 2822,
+  "RTY": 1232,
+  "EMD": 2777,
+  "6E": 2825,
+  "6B": 2690,
+  "ZN": 2847,
+  "ZB": 2165,
+  "GC": 2527,
+  "SI": 2549,
+  "HG": 1987,
+  "CL": 2374,
+  "NG": 2434
+ },
+ "informes_por_mercado": 541
+}

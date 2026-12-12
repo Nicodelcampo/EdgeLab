@@ -1,0 +1,26 @@
+"""Tanda T1 de ideas baratas (2026-12-12): la definición congelada y sus cuentas no cambian sin nuevo pre-registro."""
+from edgelab.generador_prior import ideas_baratas_t1 as T
+
+
+def test_conteos_congelados():
+    I = T.evaluar()
+    assert len(I) == 77
+    assert len({i.id for i in I}) == 77
+    el = [i for i in I if i.calc["decision"] != "COSTO_ALTO"]
+    assert len(el) == 40
+
+
+def test_ninguna_confirmable_y_desc_mirado_solo_rep():
+    for i in T.evaluar():
+        assert not i.calc["confirmable"]
+        if i.desc_ya_mirado:
+            assert i.calc["n_desc"] == 0
+
+
+def test_tanda_2_congelada():
+    from edgelab.generador_prior import ideas_baratas_t2 as T2
+    I = T2.evaluar()
+    assert len(I) == 145 and len({i.id for i in I}) == 145
+    assert sum(i.calc["decision"] != "COSTO_ALTO" for i in I) == 72
+    assert not any(i.mercado in T2.INDICES and ("GAP" in i.id or "FUERA_RANGO" in i.id) for i in I)
+    assert not any(i.calc["confirmable"] for i in I)

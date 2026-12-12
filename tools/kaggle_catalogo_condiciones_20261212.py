@@ -31,10 +31,17 @@ from edgelab.metasimu import roll_nt8  # noqa: E402
 from edgelab.research import catalogo_condiciones  # noqa: E402
 from edgelab.research.eventos import TIPOS_TIER1  # noqa: E402
 from edgelab.research.eventos_datos import EVENTOS  # noqa: E402
-from tools.kaggle_transferencia_20261211 import tramos_desc  # noqa: E402  (tramos DESC de A5: la misma función, no una copia)
 
 # K68: ajusta — empalmes con el criterio conservador de roll_nt8 y ajuste por suma a nivel sesión (catalogo_condiciones.saltos_por_empalme)
 PALABRAS_VEDADAS = re.compile(r"hold\s*out|termina[l]|sellad", re.I)
+
+
+def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
+    """Tramos DESC de A5 (de `tools/kaggle_transferencia_20261211.py`, sin copiarla)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_transf", Path(__file__).resolve().parent / "kaggle_transferencia_20261211.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.tramos_desc(desde, hasta)
 
 
 def fuente(mod, quitar=(), sin_textos=False) -> str:
