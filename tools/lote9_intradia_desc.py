@@ -59,10 +59,11 @@ def sesiones_desc_a5(desde=DESDE, hasta=HASTA) -> set[int]:
     return out
 
 
-def sesiones_desc() -> set[int]:
-    """Días hábiles DESC de A5 entre DESDE y HASTA, desde el JSON generado con `sesiones --write` (un test lo compara con a5_bloque)."""
+def sesiones_desc(ruta: Path = SESIONES) -> set[int]:
+    """Días hábiles DESC de A5 entre DESDE y HASTA, desde el JSON generado con `sesiones --write` (un test lo compara con a5_bloque).
+    Con otra `ruta` lee los tramos de otro bloque con el mismo formato (lote10_som_rep: REP)."""
     out = set()
-    for a, b in json.loads(SESIONES.read_text(encoding="utf-8"))["tramos"]:
+    for a, b in json.loads(Path(ruta).read_text(encoding="utf-8"))["tramos"]:
         d, fin = dt.date(a // 10000, a // 100 % 100, a % 100), dt.date(b // 10000, b // 100 % 100, b % 100)
         while d <= fin:
             if d.weekday() < 5: out.add(int(d.strftime("%Y%m%d")))
