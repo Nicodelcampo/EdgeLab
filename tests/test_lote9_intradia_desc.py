@@ -31,3 +31,12 @@ def test_sesiones_desc_igual_a5():
     sys.path.insert(0, str(ROOT / "tools"))
     import lote9_intradia_desc as L
     assert L.sesiones_desc() == L.sesiones_desc_a5()
+
+
+def test_kernel_carga_frontera_y_pasa_puerta():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import lote9_intradia_desc as L
+    txt = L.kernel("0" * 40)
+    assert "sys.modules['edgelab.holdout']" in txt and "PREREGISTRO_LOTE9" in txt
+    assert "edgelab/holdout.py" not in txt.split("ARCHIVOS = ", 1)[1].split("}", 1)[0]   # la frontera no se baja: va como código

@@ -449,6 +449,32 @@ def correr(p_es, p_ym, p_nq, p_gc, p_cal, salida):
     print("listo", json.dumps(ps), flush=True)
 
 
+EMBEBER = ["edgelab/instruments.py", "edgelab/research/estrategias_scrapeadas.py", "edgelab/metasimu/roll_nt8.py",
+           *sorted(str(x.relative_to(ROOT)) for x in (ROOT / "edgelab/research/fundedsyncstack").glob("*.py")),
+           "tools/m1_largo.py", "tools/neto_pistas.py", "tools/t_regimen.py", "tools/kaggle_grilla/fundedsync_main.py",
+           "tools/lote9_intradia_desc.py", "config/lote9_intradia_desc_sesiones.json"]
+ARCH = ("ES_M1_nonadj_utc.parquet", "YM_M1_nonadj_utc.parquet", "NQ_M1_nonadj_utc.parquet", "GC_M1_nonadj_utc.parquet",
+        "us_market_events_calendar_2006_2026.parquet")
+
+
+def kernel(commit: str) -> str:
+    """Script de Kaggle (PREREGISTRO_LOTE9): baja el código del commit (tools/kaggle_leer_salida.armar) y, antes, carga como
+    `edgelab.holdout` el módulo de la frontera (sólo constantes y funciones, sin datos), igual que tools/fundedsync_cadena.py,
+    porque paridad_vendedor lo importa. Valida con puerta_kernel antes de devolverlo."""
+    sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT))
+    from kaggle_leer_salida import armar
+    from edgelab.research.puerta_kernel import validar_script_kernel
+    ruta = "edgelab/holdout.py"
+    pre = ("# EdgeLab lote intradía sin IBS, sólo DESC (docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md)\n"
+           "import sys, types\n"
+           "_m = types.ModuleType('edgelab.holdout'); sys.modules['edgelab.holdout'] = _m\n"
+           f"exec(compile({(ROOT / ruta).read_text(encoding='utf-8')!r}, {ruta!r}, 'exec'), _m.__dict__)\n")
+    cmd = "tools/lote9_intradia_desc.py correr " + " ".join("{ENTRADA}/" + a for a in ARCH) + " {SALIDA}"
+    txt = pre + armar(EMBEBER, cmd, ["RESULTADO_LOTE9_INTRADIA.json"], [], commit=commit)
+    errs = validar_script_kernel(txt, require_canonical=True)
+    if errs: raise SystemExit("puerta_kernel: " + "; ".join(errs))
+    return txt
+
 if __name__ == "__main__":
     if sys.argv[1] == "sesiones":
         tx = json.dumps(dict(desde=DESDE, hasta=HASTA, origen="edgelab.holdout.a5_bloque == DESC, días hábiles",
@@ -457,3 +483,5 @@ if __name__ == "__main__":
         else: print(tx)
     elif sys.argv[1] == "correr":
         correr(*sys.argv[2:8])
+    elif sys.argv[1] == "kernel":
+        print(kernel(sys.argv[2]))
