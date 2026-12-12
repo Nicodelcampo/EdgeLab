@@ -2,6 +2,7 @@
 
 Estado: RESULTADO (lectura de lo ya medido; no agrega pruebas, no lee bloques nuevos ni toca HOLDOUT/EMBARGO/TERMINAL).
 North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+Frecuencia: la cartera final (IBS como familia, con el tope directo) opera ≈ 8,8 ops/mes de muestra (75 meses, 1.610 sesiones) con +0,093 R/mes esperado con la media posterior; esta lectura no mide t mensual ni % de meses positivos (`cartera_provisional_r2_desc_rep.json`, `despues.riesgo`).
 Herramienta: `tools/cartera_provisional_r2_20261212.py` (`leer` sólo DESC, `leer_rep` DESC+REP). Corridas en Kaggle:
 `nicolasbuttaro/edgelab-cartera-provisional-r2-20261212` versión 3 (commit `0b2899ce`, DESC) y
 `nicolasbuttaro/edgelab-cartera-provisional-rep-20261212` versión 1 (commit `969efa01`, DESC+REP). Entradas: lote 6 `4376b54c…`,
