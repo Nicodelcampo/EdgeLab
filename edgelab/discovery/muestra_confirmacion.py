@@ -373,3 +373,35 @@ def correr_w3(X: Contexto, efectos, reps, escenario, mundo="realista", seed=2026
             res = armas_m(X, Y, s + [7, code], nuevos)
             filas += _filas(P.familia, mundo, "W3", escenario, ef, r, res, fv, ARMAS_M)
     return pd.DataFrame(filas)
+
+
+# ------------------------------------------------------------------------------------------------------- nulos ampliados
+ARMAS_NULOS = ("E0", "P12", "E0_sinfwd", "F12", "F24")
+
+
+def armas_nulos(X: Contexto, Y, perm_seed) -> dict:
+    """Sólo las armas de MUESTRA_NULOS_20261212 (E0 y P12; E0_sinfwd, F12 y F24), con el mismo código que `armas_w1`."""
+    P = X.P
+    Sd = _sumar(P, Y, X.unos, "dia"); Nd = P._N_dia
+    rep = X.rep; des = ~rep
+    out = {}
+    out["E0"], _ = e0_con(X, Y, des, rep, perm_seed, Sd=Sd, Nd=Nd)
+    rp = X.rep_p["P12"]
+    out["P12"], _ = e0_con(X, Y, ~rp, rp, perm_seed, Sd=Sd, Nd=Nd)
+    d0, r0 = des & ~X.fwd, rep & ~X.fwd
+    out["E0_sinfwd"], hip = e0_con(X, Y, d0, r0, perm_seed, Sd=Sd, Nd=Nd)
+    for h in HORIZ_F:
+        out[f"F{h}"] = confirmar(X, Y, hip, r0 | X.fwd_h[h], np.random.default_rng(perm_seed))[0] if len(hip) else []
+    return out
+
+
+def correr_nulos(X: Contexto, r_ini: int, r_fin: int, mundo="realista", seed=20261212) -> pd.DataFrame:
+    """Mundos nulos de `banco_plantado.replica` con efecto 0 y semillas nuevas (20261212, no las 20261211 ya usadas)."""
+    from edgelab.discovery import banco_plantado as BP
+    P = X.P; filas = []
+    for r in range(r_ini, r_fin):
+        s = [seed, 0, r]
+        Y, info = BP.replica(P, 0.0, np.random.default_rng(s + [1 if mundo == "realista" else 2]), mundo)
+        fv = BP.verdad(P, info)
+        filas += _filas(P.familia, mundo, "W1", "constante", 0.0, r, armas_nulos(X, Y, s + [7]), fv, ARMAS_NULOS)
+    return pd.DataFrame(filas)

@@ -46,3 +46,22 @@ def test_e0_reproduce_el_banco():
         Y, _ = BP.replica(P, 0.10, np.random.default_rng(s + [1]), "realista")
         a = BP.cadena_tablas_sin_mde(P, Y, BP.particion_meses(P.fechas), np.random.default_rng(s + [7]))[0]
         assert sorted(a) == sorted(MC.armas_w1(X, Y, s + [7])["E0"])
+
+
+def test_armas_nulos_coinciden_con_armas_w1():
+    """MUESTRA_NULOS usa el mismo código: en un mundo nulo, sus armas dan lo mismo que `armas_w1`."""
+    import numpy as np
+    import pytest
+    try:
+        from edgelab.discovery import banco_plantado as BP, control_nullius as CN, muestra_confirmacion as MC
+        modulo = "edgelab.research.reversion_extremos_mc"
+        T = CN.cargar_tabla_desc_estricta(modulo)
+    except (ImportError, FileNotFoundError):
+        pytest.skip("sin banco o sin tabla DESC")
+    X = MC.Contexto(BP.panel_desde_tabla(modulo, T), T.fuente.to_numpy())
+    for r in range(2):
+        s = [20261212, 0, r]
+        Y, _ = BP.replica(X.P, 0.0, np.random.default_rng(s + [2]), "neto_cero")
+        a, b = MC.armas_nulos(X, Y, s + [7]), MC.armas_w1(X, Y, s + [7])
+        for k in MC.ARMAS_NULOS:
+            assert sorted(a[k]) == sorted(b[k])
