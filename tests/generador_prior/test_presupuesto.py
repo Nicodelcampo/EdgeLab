@@ -59,3 +59,18 @@ def test_costo_evento_desvios():
     with costos.estimados_permitidos("docs/research/volumen_reversion_20261211/PREREGISTRO.md"):
         c = costo_evento_desvios("ZN", 110.0, 0.004)
         assert abs(c - costos.friccion_rt_puntos("ZN", "base") / 110.0 / 0.004) < 1e-12 and c > 0
+
+
+def test_calibracion_solo_endurece_la_puerta():
+    # CARRY_FUTUROS 2026-12-12: con el bruto del paper (≈ 0,35 contra costo 0,04) pasaba; con el propio (0,052) no
+    paper = Candidata("carry", "economico", 0.95, alfa=0.01, bruto_evento=0.35, costo_evento=0.0415)
+    assert ordenar([paper])[0].calc["decision"] == "CORRER"
+    cal = Candidata("carry", "economico", 0.95, alfa=0.01, bruto_evento=0.35, bruto_calibracion=0.052, costo_evento=0.0415)
+    r = ordenar([cal])[0]
+    assert r.calc["decision"] == "COSTO_ALTO" and r.calc["bruto_puerta"] == 0.052
+    # una calibración alta no salva al bruto declarado bajo
+    alta = Candidata("zn", "economico", 0.95, alfa=0.01, bruto_evento=0.077, bruto_calibracion=0.9, costo_evento=0.129)
+    assert ordenar([alta])[0].calc["decision"] == "COSTO_ALTO"
+    # sólo la calibración declarada también frena
+    solo = Candidata("s", "economico", 0.95, alfa=0.01, bruto_calibracion=0.01, costo_evento=0.1)
+    assert ordenar([solo])[0].calc["decision"] == "COSTO_ALTO"

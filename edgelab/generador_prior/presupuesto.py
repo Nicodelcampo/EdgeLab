@@ -12,6 +12,10 @@ Antes de gastar una prueba (y la REP de A5) pregunta tres cosas por candidata y 
 
   κ  costo por evento contra bruto esperado por evento, los dos en desvíos del retorno del horizonte de tenencia:
      el bruto sale del paper o de una medición previa declarada, el costo de `edgelab/costos.py`.
+     Si la candidata declara además `bruto_calibracion` (el bruto de la señal tal como la construye NUESTRO dato, medido en meses
+     de calibración que el pre-registro saca de la muestra de prueba y cuenta dentro de sus k pruebas), la puerta usa el menor de
+     los dos: la calibración sólo puede endurecer la puerta, nunca dejar pasar lo que el paper no deja. CARRY_FUTUROS (2026-12-12)
+     pasó la puerta con el bruto del paper (≈ 0,35) y midió 0,05 contra 0,04 de costo: el salto del empalme medía mal el carry.
 
 Con eso calcula el FDR de una confirmación, α(1−π) / (α(1−π) + βπ), y el valor por unidad de costo,
 π·β·pago / costo. Decide, ANTES de mirar resultados (sólo el costo descarta; la potencia y el prior clasifican):
@@ -83,6 +87,7 @@ class Candidata:
     pago: float = 1.0               # valor relativo si es real (capacidad, frecuencia)
     k_pruebas: int = 1
     bruto_evento: float | None = None   # bruto esperado por evento, en desvíos del horizonte (fuente declarada en `nota`)
+    bruto_calibracion: float | None = None  # bruto con nuestro dato en meses de calibración excluidos de la prueba (sólo endurece)
     costo_evento: float | None = None   # costo ida y vuelta por evento, en las mismas unidades (costo_evento_desvios)
     nota: str = ""
     calc: dict = field(default_factory=dict)
@@ -103,7 +108,8 @@ def fdr_confirmacion(alfa: float, beta: float, pi: float) -> float:
 def evaluar(c: Candidata, deflactor: float | None = None) -> Candidata:
     pi = prior(c, deflactor)
     fdr = fdr_confirmacion(c.alfa, c.potencia, pi)
-    if c.bruto_evento is not None and c.costo_evento is not None and c.bruto_evento < MULT_COSTO * c.costo_evento:
+    bruto = bruto_puerta(c)
+    if bruto is not None and c.costo_evento is not None and bruto < MULT_COSTO * c.costo_evento:
         dec = "COSTO_ALTO"
     elif c.potencia < BETA_MIN:
         dec = "VALOR_ESPERADO"
@@ -111,8 +117,14 @@ def evaluar(c: Candidata, deflactor: float | None = None) -> Candidata:
         dec = "BAJA_PRIOR"
     else:
         dec = "CORRER"
-    c.calc = dict(pi=round(pi, 4), fdr=round(fdr, 3), valor=round(pi * c.potencia * c.pago / max(c.costo, 1e-9), 5), decision=dec)
+    c.calc = dict(pi=round(pi, 4), fdr=round(fdr, 3), valor=round(pi * c.potencia * c.pago / max(c.costo, 1e-9), 5), decision=dec, bruto_puerta=bruto)
     return c
+
+
+def bruto_puerta(c: Candidata) -> float | None:
+    """Bruto que usa la puerta COSTO_ALTO: el menor entre el declarado (paper achicado) y el de calibración con nuestro dato."""
+    vals = [b for b in (c.bruto_evento, c.bruto_calibracion) if b is not None]
+    return min(vals) if vals else None
 
 
 def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor: float | None = None) -> list[Candidata]:

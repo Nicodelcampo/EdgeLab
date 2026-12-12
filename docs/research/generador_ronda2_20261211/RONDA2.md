@@ -114,4 +114,6 @@ VALOR_ESPERADO. Es de baja rotación, así que el costo no lo mata como a los do
 Resultado (2026-12-12, `carry_futuros_20261212/RESULTADO.md`): **NO_GANA** (−0,19 desvíos/mes, Sharpe −0,27, IC 90 −0,71 a 0,18). El
 bruto medido fue 0,052 por mercado y mes contra 0,041 de costo, no los 0,35 esperados: el salto del empalme de M1 mide mal el carry.
 Lección para la puerta de costo: el bruto esperado que se declara tiene que salir de la señal construida con nuestro dato (un año de
-desarrollo alcanza), no del paper; con el bruto del paper la puerta dejó pasar una candidata que con el bruto propio no pasaba.
+desarrollo alcanza), no del paper; con el bruto del paper la puerta dejó pasar una candidata que con el bruto propio no pasaba. Hecho en esta rama: `Candidata.bruto_calibracion`
+(`presupuesto.bruto_puerta`) toma el menor entre el bruto declarado y el medido con nuestro dato en meses de calibración que el
+pre-registro saca de la muestra de prueba y cuenta en sus k pruebas; sólo endurece la puerta.
