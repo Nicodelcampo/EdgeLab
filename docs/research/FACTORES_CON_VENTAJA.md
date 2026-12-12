@@ -1205,7 +1205,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (118)
+## NO_REPETIR (121)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1239,6 +1239,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
   - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Fábricas T, R y Z-banda de NQ llevadas sin tocar a ES y YM con micros (MES, MYM), sólo DESC** (`F-TRZ-MICROS-ES-YM-COSTO-R`, 2026-12-12, sesion)
+  - Efecto: DESC A5: T en ES y YM bruto +0,081 R contra costo 0,076 R (NQ: +0,178 contra 0,025), neto +0,005 R/op; R canasta bruto +0,184 contra 0,154 (YM −0,079 neto); Z en ES −0,021. Ninguna pasa la puerta bruto ≥ 2 × costo. El bruto existe (placebo de momento de T en ES −0,18) pero el rango de apertura de ES/YM es chico frente al viaje del micro: es fricción relativa entre mercados. En los mismos meses T en NQ da +0,153 R/op, t mensual 3,65.
+  - Dónde: ES, YM (M1 NT8, micros), DESC
+  - Siguiente: T, R y Z quedan en NQ. No volver a llevar ruptura de apertura a mercados con costo en R tres veces mayor; si vuelve, primero medir el costo en R del contrato.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
+- **Pre-FOMC intradía: compra 09:30 NY del día de comunicado programado, salida 13:55, en MES, MNQ, MYM y MGC, sólo DESC** (`F-PRE-FOMC-MANANA-NO`, 2026-12-12, sesion)
+  - Efecto: DESC A5: 319 eventos, bruto +0,001 R, neto −0,035 R/op (t −2,23), peor que la madre de 24 h en los mismos eventos (+0,030 R/op, que tampoco pasa la puerta de costo: 1,8 ×). La deriva pre-FOMC no está en la mañana del día.
+  - Dónde: ES, NQ, YM, GC (M1 NT8, micros), DESC
+  - Siguiente: Queda la madre de 24 h (forward ya existente). No recortar la ventana pre-FOMC a la mañana.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
+- **Salida a las 15:30 NY de las posiciones de Franklin (NQ, ES) y T (NQ) que van contra el signo del día; las que van a favor siguen** (`F-SALIDA-CON-EL-DIA-NULA`, 2026-12-12, sesion)
+  - Efecto: DESC A5: 1.024 posiciones abiertas a las 15:30, sólo 117 en contra; diferencia pareada +0,0025 R/op (t 0,69), +0,02 R por mes. Sobrevive por la letra (> 0) pero no vale la regla.
+  - Dónde: NQ, ES (M1 NT8), DESC
+  - Siguiente: La salida de fábrica queda. El momentum de la última media hora no sirve ni como entrada (F-EOD-MOM-M1-FRICCION) ni como salida.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
