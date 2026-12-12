@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (90)
+## PISTA_VIVA (89)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Darle más meses a la réplica de la confirmación: forward de una sola mirada (F12, F24) o partición 1/2 en vez de 2/9 (P12)** (`F-MUESTRA-REPLICA-MAS-MESES`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
-  - Efecto: Potencia a 0,10 R: F24 0,505 y P12 0,525 contra 0,338-0,378 (+0,17 y +0,15); F12 +0,10. Falsos en neto_cero +0,011 (F24) y +0,016 (P12) con IC hasta +0,03; F12 −0,004 con IC hasta +0,014. Ninguna pasa la regla (cota ≤ +0,01). Mercados nuevos sólo ayudan si la idea transfiere (−0,33 si no)
-  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210
-  - Siguiente: Medir falsos de F12, F24 y P12 con unos 1.000 mundos nulos por familia en Kaggle, con pre-registro propio, antes de proponer enmienda a A5
-  - Evidencia: `docs/research/muestra_confirmacion_20261212/RESULTADO.md`, `docs/research/muestra_confirmacion_20261212/RESULTADO.json`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -1160,7 +1155,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (111)
+## NO_REPETIR (112)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1169,6 +1164,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
   - Siguiente: El e-proceso queda para vigilar en vivo; la confirmación usa una sola mirada
   - Evidencia: `docs/research/muestra_confirmacion_20261212/RESULTADO.md`
+- **Darle más meses a la réplica de la confirmación (forward de una sola mirada F12, F24 o partición 1/2 P12) con el mismo corte** (`F-MUESTRA-REPLICA-MAS-MESES-NULOS`, 2026-12-12, MUESTRA_NULOS_20261212)
+  - Efecto: Con 4.000 mundos nulos nuevos por nulo, los tres suben P(algún falso): neto cero F12 +0,006 [−0,003, +0,015], F24 +0,007 [−0,002, +0,017], P12 +0,011 [+0,000, +0,021]; realista +0,001 a +0,003. Ninguno cumple la cota ≤ +0,01. El −0,004 de F12 con 800 mundos era ruido. Detectan más (+0,10 a +0,15 a 0,10 R) pero no gratis
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: No proponer más muestra sola con el mismo corte; si se busca más detección, medir el corte (q de BH, filtro de bloques) junto con la muestra, con pre-registro propio
+  - Evidencia: `docs/research/muestra_nulos_20261212/RESULTADO.md`, `docs/research/muestra_nulos_20261212/RESULTADO.json`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
