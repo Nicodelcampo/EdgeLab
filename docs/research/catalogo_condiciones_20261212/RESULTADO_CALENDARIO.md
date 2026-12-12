@@ -5,6 +5,10 @@ suma al contador global. La parte por mercado (volatilidad, posición, apertura 
 corrida M1 en Kaggle, pendiente porque la cuenta tenía sus 5 corridas simultáneas ocupadas.
 North Star sha256 (`preflight.north_star_sha256`): 16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345.
 
+Lectura en dos preguntas: no aplica. Es una calibración del proceso, no evalúa ninguna estrategia ni gasta una prueba, así que no hay
+salida de `decidir`.
+Frecuencia: no aplica en R/mes (no hay operaciones ni retornos); la frecuencia que mide este documento es la de cada condición, en la tabla.
+
 Cómo: `python tools/catalogo_calendario_20261212.py docs/research/catalogo_condiciones_20261212/CALENDARIO.json`. Días hábiles de los
 meses DESC de A5 hasta 2026-09-30 (3060 días, 144 meses) y las marcas del calendario canónico del repo (`eventos_datos.EVENTOS`, que
 cubre desde 2008: 130 meses DESC). Los feriados no se descuentan (exceso de 0 a 1 día por mes; la corrida M1 lo corrige con sesiones reales).

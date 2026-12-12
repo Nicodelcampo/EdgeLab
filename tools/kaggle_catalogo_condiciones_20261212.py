@@ -32,6 +32,7 @@ from edgelab.research import catalogo_condiciones  # noqa: E402
 from edgelab.research.eventos import TIPOS_TIER1  # noqa: E402
 from edgelab.research.eventos_datos import EVENTOS  # noqa: E402
 
+# K68: ajusta — empalmes con el criterio conservador de roll_nt8 y ajuste por suma a nivel sesión (catalogo_condiciones.saltos_por_empalme)
 PALABRAS_VEDADAS = re.compile(r"hold\s*out|termina[l]|sellad", re.I)
 
 

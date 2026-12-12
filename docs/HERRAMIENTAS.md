@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-964 scripts.
+978 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -29,7 +29,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/antecedentes.py` | Ficha de antecedentes de una idea y presupuesto de datos de su linaje, en una página (AUTOMATIZACION_PROCESOS_20261111 R1/R2). |
 | `tools/apply_hft_v2_headless_patch.py` | Fail-closed source patch for HFTZonesNQPureV4_V2 export mode. |
 | `tools/asia_noche.py` | ASIA-NQ y la «noche movida», versión causal (pre-registro docs/research/asia_noche_20261118/PREREGISTRO.md). |
+| `tools/ath_donch_transfer.py` | DONCH-TRANSFER (pre-registro docs/research/donch_transfer_20261209/PREREGISTRO.md): el Donchian de AlgoTradingHub en 14 futuros |
+| `tools/ath_lote2.py` | ATH-PLANTILLAS lote 2 (pre-registro docs/research/ath_plantillas_20261209/PREREGISTRO_LOTE2.md). |
 | `tools/ath_plantillas.py` | ATH-PLANTILLAS (pre-registro docs/research/ath_plantillas_20261209/PREREGISTRO.md): IBS en NQ y ATR-oro en GC, reglas fijas de |
+| `tools/ath_rb_usdjpy.py` | RB-USDJPY (pre-registro docs/research/ath_plantillas_20261209/PREREGISTRO.md): ruptura del rango de 180 M1 que cierra a las 06:00 |
+| `tools/ath_robustez.py` | Robustez de las candidatas ATH (pre-registro docs/research/ath_plantillas_20261209/PREREGISTRO_ROBUSTEZ.md): mesetas en DESC, |
 | `tools/atlas_asimetrico.py` | Atlas nulo — grilla ASIMÉTRICA P/N y horizontes finos. **NULL / DESCRIPTIVO.** |
 | `tools/atlas_barreras_hft_r.py` | Atlas transversal de Barreras HFT frontales en R (Vía 2, 2026-11-05). |
 | `tools/atlas_contexto_r.py` | Atlas de Contexto Causal Común y Vetos Estructurales en R (2026-11-04). |
@@ -121,6 +125,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/bateria_cobertura_estimando_ratio.py` | Cobertura de G2 para theta_trade=sum_d(u_d)/sum_d(v_d). |
 | `tools/bench_grilla.py` | Benchmark reproducible del núcleo de grilla masiva (2026-10-24). Datos sintéticos, sin mercado: mide tiempo, no edges. |
 | `tools/bigtrap2_inventory.py` | Inventario TARGET-FREE de BigTrap2 sobre los folds de desarrollo (time:1). |
+| `tools/binance_m1.py` | Velas M1 de perpetuos USDT-M de Binance desde el archivo público oficial (data.binance.vision), corte estricto < 2026-10-01 (A4). |
 | `tools/blind_espejo_eventos.py` | Eventos de espejo para la calibración A CIEGAS «¿hay picos acumulados antes de A?» (idea de Nico, 30/09). |
 | `tools/blind_espejo_outcomes.py` | Exploración pedida por Nico (30/09): ¿los espejos que juzgó «con picos» antes de A tienen ventaja sobre los «sin picos»? |
 | `tools/bonos_masella_grabar.py` | Graba cada día la planilla pública «Arbitraje Ratios» de Martín Masella (Google Sheets), que guarda SÓLO la rueda en curso. |
@@ -216,6 +221,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cartera_tanda4.py` | Tanda 4 (pre-registro docs/research/cartera_20261116/PREREGISTRO_TANDA4.md). |
 | `tools/cartera_v2_forward.py` | Seguimiento forward de la cartera v2 con e-proceso (pre-registro docs/research/cartera_20261116/PREREGISTRO_FORWARD_V2.md). |
 | `tools/carteras_locales_correlacion.py` | CARTERAS-LOCALES-CORRELACION (2026-11-26): correlación y curvas de capital de las carteras de la sesión local (INTRADIA8, INTERDIA3, |
+| `tools/catalogo_calendario_20261212.py` | Parte de calendario del catálogo de condiciones (2026-12-12), sin datos de mercado. |
 | `tools/censo_es_nq.py` | CENSO DE INTEGRIDAD para `es_full_ticks` y `nq_ticks_clean`. |
 | `tools/censo_integridad.py` | CENSO DE INTEGRIDAD — todos los días de todos los parquets. |
 | `tools/censo_prop_swing_intradia.py` | Censo Unificado Swing + Intradia y Evaluador de Cuentas Prop (FTMO Swing + Lucid). |
@@ -263,6 +269,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cripto_pit_v2.py` | CRIPTO-PIT v2 (2026-11-27): Universo PIT limpio + correccion del bug de neutralizacion + 5 mecanismos de baja rotacion. |
 | `tools/cripto_pit_v3.py` | CRIPTO-PIT v3 (Pre-registrado): Microestructura Basis (premiumIndexKlines) + Beta-Neutralizacion + 5 Mecanismos Escalonados. |
 | `tools/cripto_pre2021_universo_completo.py` | CRIPTO_PRE2021_UNIVERSO_COMPLETO (pre-registro: docs/research/cripto_pre2021_universo_completo_20261206/PREREGISTRO.md). |
+| `tools/cripto_terminal.py` | Cartera cripto congelada en TERMINAL (>= 2026-10-01) y su forward: arma el kernel, lo lanza en Kaggle y trae el resultado. |
+| `tools/cripto_terminal_descarga.py` | Baja a la carpeta SELLADA los zips públicos de Binance UM (klines 1d y 4h, fundingRate) de los meses TERMINAL (>= 2026-10). |
 | `tools/cripto_v3_2019.py` | CRIPTO-V3-2019 (pre-registro docs/research/cripto_v3_2019_20261127/PREREGISTRO.md): la canasta CRIPTO-PIT v3, sin cambios, en el |
 | `tools/cripto_xsmom_spot_2017_2019.py` | CRIPTO-XSMOM-SPOT-PRE: CR3_XSMOM_21d_Stag5d y CR3_XSMOM_BetaNeut_Stag5d en Binance Spot (2017-08 → 2019-08). |
 | `tools/cubos_regimen.py` | Cubos de operaciones para buscar regímenes offline (`edgelab/research/regimen_offline.py`). |
@@ -376,6 +384,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/factores.py` | Registro de factores con ventaja (edgelab/research/factores.py). |
 | `tools/falsification_battery.py` | tools/falsification_battery.py |
 | `tools/familias.py` | Índice de FAMILIAS de investigación: un renglón por familia con su linaje, pruebas contadas, campañas, último desenlace del embudo |
+| `tools/ff1_cierre_letf.py` | FF1: continuación del día en la última media hora (rebalanceo de ETF apalancados). Pre-registro |
 | `tools/filtro_picos_a5.py` | FILTRO-PICOS con la partición A5 (pre-registro docs/research/filtro_picos_20261118/PREREGISTRO.md): análisis PAREADO por gatillo. |
 | `tools/filtros_contexto.py` | FILTROS-CONTEXTO (2026-11-20): ¿algún indicador de contexto diario (VIX, VVIX, GEX, DIX, SKEW, estructura VIX9D/VIX, COT) separa |
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
@@ -471,6 +480,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
 | `tools/kaggle_cartera_gestion_kernel.py` | Kernel de Kaggle: gestión del tamaño de carteras en cuentas LucidFlex (pre-registro |
+| `tools/kaggle_catalogo_condiciones_20261212.py` | Arma el script autocontenido del «catálogo de condiciones baratas» (insumo de la ronda 2 del generador, 2026-12-12) para un |
 | `tools/kaggle_cobertura_preholdout.py` | Cobertura REAL de los datos en Kaggle hasta la apertura del holdout (pedido de Nico, 2026-10-22). Corre DENTRO de un kernel. |
 | `tools/kaggle_data.py` | Baja un archivo de un dataset propio de Kaggle con la credencial que el entorno ya inyecta para www.kaggle.com (reintenta ante 429). |
 | `tools/kaggle_data_entrypoint.py` | Offline Kaggle dataset discovery; no secret handling or research approval. |
@@ -497,6 +507,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_grilla/construir_kernel_experimento.py` | Kernel autocontenido para CUALQUIER experimento de grilla genérica (edgelab/research/grilla_generica.py). |
 | `tools/kaggle_grilla/construir_kernel_u1_combo_e0.py` | python tools/kaggle_grilla/construir_kernel_u1_combo_e0.py <salida.py> |
 | `tools/kaggle_grilla/construir_kernel_u1_cruzado.py` | python tools/kaggle_grilla/construir_kernel_u1_cruzado.py tools/kaggle_grilla/kernel_u1_cruzado.py |
+| `tools/kaggle_grilla/cripto_terminal_main.py` | Kernel: cartera cripto congelada (50% 1D V2_ENS_FAMILIA_NET + 50% 4H H4_ENS_SQUEEZE_CTRL) en TERMINAL (>= 2026-10-01). |
 | `tools/kaggle_grilla/embudo_main.py` | (sin docstring) |
 | `tools/kaggle_grilla/estrategias_scrapeadas_main.py` | (sin docstring) |
 | `tools/kaggle_grilla/franklin_main.py` | Kernel: FRANKLIN (regla congelada) sobre desarrollo + spot sellado de Dukascopy (USATECH → NQ, USA500 → ES), más el sesgo por minuto de NQ |
@@ -743,6 +754,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/rango_sesion_preholdout.py` | Rango de sesión (max − min) por trade_date, un contrato por día. |
 | `tools/rank_hft_corridor_configs.py` | Evaluate target-free visual ranking of HFT corridor configurations. |
 | `tools/razon_de_varianzas.py` | RAZÓN DE VARIANZAS (Lo–MacKinlay 1988) — ¿hay algo que ganarle a la tabla nula? |
+| `tools/rb_usdjpy_ticks_check.py` | Chequeo de artefacto (sin selección, sin P&L nuevo de diseño): re-simula tick a tick las operaciones DESC 2016–2022 de RB-USDJPY |
 | `tools/rebuild_hft_bundles_scaled.py` | Regenera los bundles 25t + HFT de los activos no-NQ con el perfil escalado (SCALED_FUNNEL_V1). |
 | `tools/recomputo_canasta_estatica.py` | Recomputo contra ticks de la canasta estática del régimen corto (PREAPERTURA-ES, PREAPERTURA-NQ, DRC-YM-4) con los cortes congelados |
 | `tools/reconstruct_avzvol_candidate_bar_map.py` | Timestamp-only structural QA of candidate AVZVOL bar identity, NOT research. |
@@ -805,6 +817,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/review_avzvol_exposed_o5.py` | AVZVOL exposed-export descriptive review, not a market/certification runner. |
 | `tools/review_avzvol_indicator_screen.py` | Reproduce a descriptive screen of already-exposed export labels. |
 | `tools/review_avzvol_o5_robustness.py` | Descriptive robustness of exposed O5, not new endpoints or certified research. |
+| `tools/robustez_rupturas.py` | Confianza sin forward para RB-DE40 y USDJPY-RUPTURA-3H (pre-registro docs/research/usdjpy_ruptura3h_20261211/PREREGISTRO_ROBUSTEZ.md): |
 | `tools/roll_nt8.py` | Cambio de contrato del M1 continuo de NT8 (`MergeNonBackAdjusted`): fechas detectadas y cuánto aporta el salto a operaciones ya medidas. |
 | `tools/rq5_regimen.py` | RQ5-REGIMEN: lectura pre-registrada (docs/research/rq5_regimen_20261119/PREREGISTRO.md) sobre OPS_DESC_REP.csv.gz de `a5_campana correr`. |
 | `tools/run_algocloud_scores_cripto.py` | Runner EF2 de ALGOCLOUD_SCORES_CRIPTO (6 arquetipos SCORES AlgoCloud en Cripto PIT 1D). |
@@ -899,6 +912,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/tabla_decision_pnk.py` | TABLA DE DECISIÓN P/N/K — para elegir la geometría ANTES de mirar zonas. |
 | `tools/tablas.py` | Tablas de eventos de punta a punta con UNA herramienta (edgelab/research/tablas.py; AUTOMATIZACION_PROCESOS_20261111). |
 | `tools/tamano_k52.py` | TAMANO-K52: tamaño ∝ 1/ATR20 (W1) o intermedio (W2) contra riesgo constante (S0) en RQ5, RQ6, SOM y Franklin |
+| `tools/tasa_base_fuentes.py` | Tasa base de acierto por fuente de ideas (punto 1 del plan de Nico, 2026-12-11). Sin P&L nuevo: clasifica cada factor de |
 | `tools/tbz_e2.py` | TBZ-E2: la expansión como área de patinaje. Diseño y enmiendas: docs/research/TBZ_E2_PARAMETRIZACION_HOLISTICA_20260924.md |
 | `tools/tbz_stage1.py` | Familia TBZ, etapa E1 target-free (protocolo: docs/research/FAMILIA_TBZ_FRANJAS_BAJA_PERMANENCIA_20260924.md). |
 | `tools/tbzx_espejo.py` | TBZX: impulsos de poco volumen por tick; qué hace el precio AFUERA de la franja y cómo REINGRESA. |
