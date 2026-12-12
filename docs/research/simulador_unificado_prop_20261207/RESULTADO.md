@@ -2,6 +2,8 @@
 
 Estado: DIAGNOSTICO — Simulador unificado causal (`21` fuentes reales de EdgeLab: Base + `V1–V4` activas; corrido en `94.0s`). CERO pruebas estadisticas nuevas en `TRIAL_REGISTRY_GLOBAL.jsonl`. **`HOLDOUT A5` y `>= 2026-10-01` SELLADOS.**
 
+> **AFECTADO por K71 (2026-12-09)**: fabrica_primas_prop.cargar_cme_d1_limpio armaba D1 de CME sin ajuste de roll (vía m1_largo.cargar, invisible para la búsqueda del nombre de archivo); sensibilidad chica en DESC+REP (canasta 1,136 → 1,123). Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. Resuelto: 2026-12-09: cargador ajusta por razón; primas_holdout_a6 mide la versión ajustada. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ## 1. Matriz Pasado <-> Presente: Retencion OOS Empirica por Banda (`2015–2026-09`)
 
 | Banda causal IS | Casos (`yr x est`) | `Sh IS` mediano | `Sh OOS` mediano | Retencion media | `% OOS > 0` |

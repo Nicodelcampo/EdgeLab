@@ -13,6 +13,10 @@
 Estado: RESULTADO — EF2, pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (3 pruebas, `MOTOR_V3`). Sólo DESC+REP: el holdout de la línea
 del motor ya se usó. Herramienta: `python tools/motor_v3_20261130.py` → `RESULTADO.json`.
 
+> **AFECTADO por K68 (2026-12-05)**: continuo de futuros NT8 sin ajustar el roll en tenencias de más de una sesión. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
+> **AFECTADO por K70 (2026-12-08)**: el pozo del motor (datos_v2) incluye CME sin ajuste de roll y H1 sin costo canónico; la mitad del Sharpe de V3-T era eso. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 | Variante (16 orígenes, 144 meses, exceso de caja) | Sharpe en exceso | Timing | Activos distintos (medio) | Riesgo del activo más pesado |
 |---|---|---|---|---|
 | V2, referencia (t del total, sin topes) | 0,56 (t 1,93) | 0,59 | 5,4 | 45 % |

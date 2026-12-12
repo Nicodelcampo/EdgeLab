@@ -33,3 +33,11 @@ config/research/*.json -text
 specs/research/*.json -text
 validation/*.csv -text
 tools/ulp_sweep_baseline.json -text
+
+# --- registros que sólo se agregan: al unir ramas quedan las líneas de las dos (2026-12-11) ---
+# FACTORES.jsonl: unión de líneas de git (no hace falta configurar nada). Un id repetido o reemplazado dos veces lo frena
+# tests/research/test_factores.py. TRIAL_REGISTRY_GLOBAL.jsonl está encadenado por hash: pegar las filas de dos ramas rompe la
+# cadena, así que usa el driver de tools/unir_registros.py (sin configurarlo git marca el conflicto de siempre y se resuelve con
+# `python tools/unir_registros.py resolver`). Ver docs/research/ORDEN_MERGE_20261211.md.
+docs/research/FACTORES.jsonl merge=union
+docs/research/TRIAL_REGISTRY_GLOBAL.jsonl merge=registro_encadenado

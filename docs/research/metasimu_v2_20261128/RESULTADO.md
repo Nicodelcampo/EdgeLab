@@ -13,6 +13,10 @@ EMBARGO y TERMINAL sellados.
   - timing = real − desplazamiento circular (100 desplazamientos, nulo de exposición igual, M5);
   - alpha = real − exposición media causal × retorno del activo (definición de Antigravity, que descuenta una beta estática).
 
+> **AFECTADO por K69 (2026-12-05)**: cifras del motor calculadas con el caché anterior a la corrección de fricción de USDJPY. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
+> **AFECTADO por K68 (2026-12-05)**: continuo de futuros NT8 sin ajustar el roll en tenencias de más de una sesión. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ## 1. El motor acierta el momento con selección simple (16 orígenes anuales, 144 meses DESC+REP)
 | Generador | Protocolo | Total | **Timing (t; t por origen)** | Exposición | Alpha |
 |---|---|---|---|---|---|
