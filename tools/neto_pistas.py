@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
+"""NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM
+(pre-registro docs/research/neto_pistas_20261119/PREREGISTRO.md).
+
 K68: intrasesión — R, Z y T (FundedSync) entran y salen dentro de la sesión de NY (09:30–16:00 ET), ninguna tenencia cruza la
 reapertura de las 18:00 ET; la unidad ATR20 es la media del rango máximo−mínimo de cada sesión CME (`m1_largo.atr20`), sin el cierre
 previo, así que el salto del empalme no entra ni al P&L ni a la escala. Revisado el 2026-12-12 para el lote 9 (PREREGISTRO_LOTE9.md).
-"""NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM
-(pre-registro docs/research/neto_pistas_20261119/PREREGISTRO.md).
 
 Reusa `fundedsyncstack.correr_modulo`, el kernel de `tools/m1_largo.py` (`cargar`, `_kernel_fs`, `atr20`), la fricción canónica,
 `g2.pbo_cscv`, `g2.parameter_sensitivity` y las operaciones versionadas de Franklin y SOM (`docs/research/m1_largo_20261117/`).
