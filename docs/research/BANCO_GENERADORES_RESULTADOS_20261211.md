@@ -23,6 +23,18 @@ P(algún falso) en neto_cero, contra la cadena estándar del PR 210 en esta fami
 - `sqx_contrato`: poder 0,09, P(algún falso) 0,005.
 Ninguno cumple la regla en esta familia. La regla se aplica al promedio de las 4 familias cuando estén todas.
 
+**Avance 2026-12-12 02:50 UTC, orb_v3_mecanica terminada** (Kaggle `edgelab-gen-orb-v3-mecanica`, commit `303caa2a`, repartida
+en 4 procesos, 70 min; tabla en `banco_generadores_20261211/resumen_orb_v3_mecanica.csv`, transcripta del log). A 0,10 R, poder y
+P(algún falso) en neto_cero, contra la cadena estándar del PR 210 en esta familia (0,28 y 0,015):
+- `mini_builder_f1`: poder 0,79 pero P(algún falso) 0,995 (23,6 descubrimientos falsos de media por mundo nulo).
+- `mini_builder_top30`: poder 0,77 con P(algún falso) 1,00.
+- `mini_builder_motor`: poder 0,22, P(algún falso) 0,075; FDR 0,42 en realista a 0,10 R.
+- `sqx_contrato`: poder 0,16, P(algún falso) 0,005.
+Tampoco cumple ninguno. El motor se acerca en poder pero pasa el tope de falsos (0,075 > 0,05) y su FDR es alto.
+
+Cuentas de Kaggle: tras verificar el teléfono, `nicobuttaro` ya resuelve nombres y clona el repo (prueba de red v2, 02:43 UTC);
+`nicolasbutta` sigue sin red. La familia de reversión corre repartida en `nicobuttaro/edgelab-banco-gen-reversion` v2.
+
 Al terminar: `tools/banco_generadores_leer_log.py` reconstruye las tablas del log y `tools/banco_generadores_comparar.py --resumen`
 aplica la regla pre-registrada contra el resumen del PR 210.
 
