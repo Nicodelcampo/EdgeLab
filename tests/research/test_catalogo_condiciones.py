@@ -1,5 +1,6 @@
 """Catálogo de condiciones (2026-12-12): causalidad por prefijo, casos borde, calendario y estadística. Fixtures sintéticos chicos."""
 import datetime as dt
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -216,3 +217,17 @@ def test_script_kaggle_sin_palabras_vedadas():
     from edgelab.research.eventos_datos import EVENTOS
     assert g["marcas"]() == cc.marcas_por_dia(EVENTOS, TIPOS_TIER1)
     assert max(b for _, b in m.tramos_desc()) < 20261001
+
+
+def test_calendario_sin_mercado_solo_dias_desc():
+    import importlib.util
+    from edgelab.holdout import a5_bloque
+    p = Path(__file__).resolve().parents[2] / "tools" / "catalogo_calendario_20261212.py"
+    spec = importlib.util.spec_from_file_location("cal_tool", p)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    dias = m.dias_desc()
+    assert dias and max(dias) <= 20260930 and all(a5_bloque(f) == "DESC" for f in dias[::25])
+    out = m.catalogo_calendario()
+    opex = out["condiciones"]["cal_opex"]["frecuencia"]
+    assert abs(opex["eventos_mes_media"] - 1.0) < 0.05
+    assert out["condiciones"]["cal_lunes"]["apto"] == "apto"
