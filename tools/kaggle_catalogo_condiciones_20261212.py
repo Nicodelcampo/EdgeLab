@@ -152,7 +152,10 @@ def main():
         print(s, cobertura[s], round(time.time() - t0), "s", flush=True); del M, S
     fechas = sorted(set().union(*[set(x.index) for x in X.values()]))
     CAL = CC.condiciones_calendario(fechas, marcas=marcas())
-    V = leer_vix(desc)
+    try:
+        V = leer_vix(desc)
+    except Exception as e:
+        print("vix no disponible:", repr(e), flush=True); V = None
     VX = CC.condiciones_vix(V) if V is not None and "vix_prev_close" in V.columns else None
     comunes = pd.concat([CAL, VX], axis=1) if VX is not None else CAL
     out = dict(version=CC.VERSION, generado=dt.datetime.utcnow().isoformat(timespec="seconds") + "Z", cobertura=cobertura,
