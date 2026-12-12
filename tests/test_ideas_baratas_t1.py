@@ -24,3 +24,28 @@ def test_tanda_2_congelada():
     assert sum(i.calc["decision"] != "COSTO_ALTO" for i in I) == 72
     assert not any(i.mercado in T2.INDICES and ("GAP" in i.id or "FUERA_RANGO" in i.id) for i in I)
     assert not any(i.calc["confirmable"] for i in I)
+
+
+def test_tanda_3_cripto_congelada():
+    from edgelab.generador_prior import ideas_baratas_t3 as T3
+    I = T3.evaluar()
+    assert len(I) == 64 and len({i.id for i in I}) == 64
+    el = sorted(i.id for i in I if i.calc["decision"] != "COSTO_ALTO")
+    assert el == ["CME_HUECO_K3__MAYORES", "LISTADO_CORTO_K10__NUEVOS", "LISTADO_CORTO_K20__NUEVOS"]
+    assert not any(i.calc["confirmable"] for i in I)
+    assert all(i.calc["decision"] == "COSTO_ALTO" for i in I if i.lote == "B3")
+
+
+def test_cuaderno_t3_filtra_dentro_y_sin_palabras_vedadas():
+    import importlib.util
+    from pathlib import Path
+    from edgelab.holdout import a5_bloque
+    p = Path(__file__).resolve().parents[1] / "tools" / "kaggle_ideas_t3_cripto.py"
+    spec = importlib.util.spec_from_file_location("kt3", p)
+    K = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(K)
+    for fase in ("DESC", "REP"):
+        dias = K.dias_fase(fase)
+        assert dias and all(a5_bloque(d) == fase for d in dias)
+        txt = K.armar(fase)
+        assert not K.VEDADAS.search(txt) and "pc.is_in" in txt and "assert all" in txt
