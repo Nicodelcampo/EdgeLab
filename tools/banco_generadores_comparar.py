@@ -2,12 +2,12 @@
 # Uso: python tools/banco_generadores_comparar.py --resumen <resumen.csv>  |  <banco_gen_*.csv ...>
 import sys, glob, pandas as pd, numpy as np
 sys.path.insert(0, ".")
-from edgelab.discovery import banco_plantado as BP
 base = pd.read_csv("docs/research/banco_plantado_20261211/resumen_banco.csv")
 if sys.argv[1] == "--resumen":
     nuevo = pd.read_csv(sys.argv[2])
     nuevo = nuevo[[c for c in base.columns if c in nuevo.columns]]
 else:
+    from edgelab.discovery import banco_plantado as BP  # solo hace falta para resumir CSV crudos
     D = pd.concat([pd.read_csv(f) for f in sys.argv[1:]], ignore_index=True)
     nuevo = BP.resumir(D)
 todo = pd.concat([base, nuevo], ignore_index=True)
