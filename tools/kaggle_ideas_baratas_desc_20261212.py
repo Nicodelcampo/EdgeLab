@@ -322,5 +322,93 @@ def armar() -> str:
     return txt
 
 
+def _candidata(i: dict):
+    from edgelab.generador_prior import presupuesto as P
+    c = i["calc"]
+    return P.Candidata(i["id"], i["tipo"], c["beta"], i.get("origen", ""), bruto_evento=c["bruto"], costo_evento=c["costo"], nota=i.get("fuente", ""))
+
+
+def _f(v, nd=3):
+    return "—" if v is None else f"{v:+.{nd}f}".replace(".", ",")
+
+
+def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = "RESULTADO_LOTE6_DESC") -> dict:
+    """Lee la salida de Kaggle y escribe `<nombre>.md` y `<nombre>.json` (con las operaciones como `Medida` y la cartera débil
+    provisional sólo con DESC: la definitiva usa DESC+REP)."""
+    import numpy as np
+    import pandas as pd
+    from edgelab.generador_prior import cartera_debil_uso as U
+    from edgelab.research.diagnostico_grilla import diagnostico
+    res = json.loads(Path(res_json).read_text(encoding="utf-8"))
+    ev = json.loads(Path(eventos_json).read_text(encoding="utf-8"))["eventos"]
+    ideas = {}
+    for f in ("IDEAS_T1.json", "IDEAS_T2.json"):
+        ideas.update({i["id"]: i for i in json.loads((DOCS / f).read_text(encoding="utf-8"))["ideas"]})
+    cel = {c["id"]: c for c in res["celdas"]}
+    medidas = [U.Medida(_candidata(ideas[k]), np.asarray(ev[k]["x"], float), np.asarray(ev[k]["dia"], np.int64),
+                        float(np.mean(ev[k]["fric"])) if ev[k]["fric"] else 0.0) for k in cel if len(ev[k]["x"]) >= 10]
+    cartera = U.armar_cartera(medidas)
+    ok = [c for c in cel.values() if c["lectura"] != "SIN_EVENTOS"]
+    # T2: tenencias del mismo par regla × mercado (3, 5 de T1 y 10) — diagnóstico y comparación en R por mes
+    pares, lineas_diag, k10_k3 = {}, [], []
+    for c in ok:
+        if c["regla"] in VENTANA:
+            pares.setdefault((c["regla"], c["mercado"]), {})[c["k"]] = c
+    for (regla, s), por_k in sorted(pares.items()):
+        if len(por_k) < 2:
+            continue
+        filas = [dict(variante=f"{regla}|{k}", R=x, mes=d // 100) for k, c in por_k.items() for x, d in zip(ev[c["id"]]["x"], ev[c["id"]]["dia"])]
+        dg = diagnostico(pd.DataFrame(filas), perillas={"tenencia": lambda v: v.split("|")[1]})
+        lineas_diag.append(f"{regla} {s}: {len(por_k)} tenencias, número efectivo {dg['numero_efectivo']:.1f}")
+        if 3 in por_k and 10 in por_k:
+            k10_k3.append(por_k[10]["r_mes"] - por_k[3]["r_mes"])
+    pl = [c for c in ok if c.get("placebo_momento")]
+    gana_placebo = float(np.mean([c["x_op"] - c["placebo_momento"]["media"] for c in pl])) if pl else None
+    xs = np.array([c["x_op"] for c in ok]) if ok else np.zeros(0)
+    ic = (float(xs.mean() - 1.96 * xs.std(ddof=1) / np.sqrt(len(xs))), float(xs.mean() + 1.96 * xs.std(ddof=1) / np.sqrt(len(xs)))) if len(xs) > 2 else (None, None)
+    n_lect = {k: sum(1 for c in cel.values() if c["lectura"] == k) for k in ("GANA", "NO_CONCLUYENTE", "NO_GANA", "SIN_EVENTOS")}
+    opera = [f for f in cartera if f["opera"]]
+    ev_mes = sum(c.get("eventos_mes", 0.0) for c in ok)
+    L = ["# Lote 6 de la ronda 2: ideas baratas T1/T2 sobre futuros NT8, lectura DESC (2026-12-12)", "",
+         "Estado: RESULTADO DESC (EF2). No agrega pruebas: las celdas ya están contadas en IDEAS_BARATAS_T1 e IDEAS_BARATAS_T2. REP no se leyó.",
+         "North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`. Plan: `LOTE6_DESC.md`. Script: "
+         "`tools/kaggle_ideas_baratas_desc_20261212.py`.", "",
+         f"Celdas medidas: {len(cel)} ({len(ok)} con 10 operaciones o más). Lecturas: GANA {n_lect['GANA']}, NO_CONCLUYENTE "
+         f"{n_lect['NO_CONCLUYENTE']}, NO_GANA {n_lect['NO_GANA']}, sin eventos {n_lect['SIN_EVENTOS']}. BH q 0,10 (descriptiva): "
+         f"{', '.join(res['nominadas_bh']) or 'ninguna'}.",
+         f"Media igual peso de R neto por operación: {_f(float(xs.mean()) if len(xs) else None)} (IC 95 % {_f(ic[0])} a {_f(ic[1])}).", "",
+         "| celda | ops | ops/mes | bruto R | fricción R | neto R/op | R/mes | t | IC90 Sharpe | lectura | placebo momento (media, p) | exceso |",
+         "|" + "---|" * 12]
+    for c in sorted(cel.values(), key=lambda c: (c["tanda"], c["id"])):
+        if c["lectura"] == "SIN_EVENTOS":
+            L.append(f"| {c['id']} | {c['eventos']} | — | — | — | — | — | — | — | SIN_EVENTOS | — | — |"); continue
+        pm = c.get("placebo_momento"); ex = c.get("exceso")
+        L.append(f"| {c['id']} | {c['eventos']} | {c['eventos_mes']:.2f} | {_f(c['bruto_op'])} | {_f(c['fric_op'])} | {_f(c['x_op'])} | "
+                 f"{_f(c['r_mes'])} | {c['t']:.2f} | {_f(c['ic90_sharpe'][0], 2)} a {_f(c['ic90_sharpe'][1], 2)} | {c['lectura']} | "
+                 f"{'—' if not pm else _f(pm['media']) + ', ' + f'{pm['p']:.2f}'} | {'—' if not ex else _f(ex['exceso_op'])} |")
+    L += ["", "## Pregunta 2 y refutaciones del pre-registro (parte DESC)", "",
+          f"- Celdas con placebo de momento: {len(pl)}; media de (neto − placebo) = {_f(gana_placebo)} R por operación.",
+          f"- T2, tenencia 10 contra 3 en R por mes (pares con las dos): {len(k10_k3)} pares, media {_f(float(np.mean(k10_k3)) if k10_k3 else None)}.",
+          "", "Diagnóstico de grilla: " + ("; ".join(lineas_diag) or "no aplica — ningún par con dos tenencias medidas") + ".", "",
+          "## Cartera débil provisional (sólo DESC)", "",
+          f"`cartera_debil_uso.armar_cartera` con las {len(medidas)} medidas: {len(opera)} celdas operarían, suma de pesos "
+          f"{sum(f['peso'] for f in opera):.3f}. Es provisional: la cartera que se congela para el forward usa DESC+REP.", ""]
+    for f in sorted(opera, key=lambda f: -f["peso"]):
+        L.append(f"- {f['id']}: π {f['pi']}, n {f['n']}, media {_f(f['media_muestra'])}, P(real) {f['p_real']:.2f}, peso {f['peso']:.3f}")
+    L += ["", f"Frecuencia: {ev_mes:.1f} operaciones por mes sumando las celdas con eventos; por celda entre "
+          f"{min((c['eventos_mes'] for c in ok), default=0):.2f} y {max((c['eventos_mes'] for c in ok), default=0):.2f}.",
+          f"Lectura en dos preguntas: ¿gana? {n_lect['GANA']} de {len(cel)} celdas con IC90 del Sharpe sobre 0,30 en DESC y {n_lect['NO_GANA']} "
+          f"con el techo por debajo; ¿de dónde? neto menos placebo de momento {_f(gana_placebo)} R por operación en la media. Decide la "
+          "cartera débil con DESC+REP y el freno del forward, no esta lectura sola.", ""]
+    salida = Path(salida)
+    (salida / f"{nombre}.md").write_text("\n".join(L), encoding="utf-8")
+    out = dict(res, cartera_provisional_desc=cartera, medidas={m.candidata.id: dict(dia=m.dia.tolist(), x=m.x.tolist(), fric=m.fric) for m in medidas})
+    (salida / f"{nombre}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    return dict(celdas=len(cel), opera=len(opera), lecturas=n_lect, gana_placebo=gana_placebo)
+
+
 if __name__ == "__main__":
-    sys.stdout.write(armar())
+    if len(sys.argv) > 1 and sys.argv[1] == "leer":
+        print(json.dumps(leer(Path(sys.argv[2]), Path(sys.argv[3]), *(Path(a) for a in sys.argv[4:5])), ensure_ascii=False, default=float))
+    else:
+        sys.stdout.write(armar())

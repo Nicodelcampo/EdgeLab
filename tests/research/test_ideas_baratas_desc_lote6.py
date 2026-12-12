@@ -115,3 +115,14 @@ def test_lados_causales_por_prefijo(corrida):
             for col in ("o", "h", "l", "c", "p930", "c16", "noche_h", "noche_l", "c_crudo"):
                 S2.iloc[k:, S2.columns.get_loc(col)] *= 1.2 if i % 2 else 0.8
             assert g["direcciones"](regla, S2, CC.condiciones_mercado(S2))[k] == lado[k], (regla, k)
+
+
+def test_leer_escribe_resultado_con_medidas_y_lineas_obligatorias(corrida, tmp_path):
+    d, _, res = corrida
+    r = L.leer(d / "salida" / "lote6_resultado.json", d / "salida" / "lote6_eventos.json", tmp_path, "RESULTADO_PRUEBA")
+    md = (tmp_path / "RESULTADO_PRUEBA.md").read_text(encoding="utf-8")
+    for linea in ("Estado:", "Frecuencia:", "Lectura en dos preguntas:", "Diagnóstico de grilla:"):
+        assert linea in md
+    js = json.loads((tmp_path / "RESULTADO_PRUEBA.json").read_text(encoding="utf-8"))
+    assert r["celdas"] == len(res["celdas"]) and "TEMPORADA_RESULTADOS__ES" in js["medidas"]
+    assert {f["id"] for f in js["cartera_provisional_desc"]} == set(js["medidas"])
