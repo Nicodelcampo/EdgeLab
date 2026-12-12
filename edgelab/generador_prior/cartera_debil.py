@@ -192,3 +192,80 @@ def decision(m, se, n, fric, pi, s2, S_dia=None, n_min: int = 30, igual: bool = 
 def valor_esperado_cartera(post: dict, w: np.ndarray, ops_por_mes: np.ndarray) -> float:
     """R neto esperado por mes de la cartera con pesos w: Σ w·E[μ]·operaciones por mes."""
     return float(np.sum(np.asarray(w) * np.asarray(post["media"]) * np.asarray(ops_por_mes)))
+
+
+# --- Regla por tamaño de tanda y tope de riesgo total (RESULTADO_R5.md y PREREGISTRO_R6.md) ---------------------------------------
+TANDA_CONFIRMA = 40       # RESULTADO_R5: con 40 ideas o más gana (o empata con menos capital) confirmar con toda la muestra
+Q_CONFIRMA = 0.10         # BH sobre la tanda
+BLOQUES_MIN = 4           # de 5 bloques de días con operaciones, con suma positiva
+DD_MAX_R = 8.0            # config/cartera/cartera.json reglas.dd_max_r (decisión humana, propuesta 2026-10-31)
+# Multiplicador del tope por tamaño de tanda: percentil 95 de caída del forward / (σ diaria en muestra · √sesiones) de la regla final
+# sin tope, mundo FACTOR del banco, 1.000 rondas por tanda, semilla 20261219 (calibracion_r6.json; vista antes de PREREGISTRO_R6.md).
+K_DD_TANDA = {20: 1.689, 40: 1.276, 80: 1.132, 160: 1.016}
+HORIZONTE_SESIONES = 742  # sesiones del pseudo-forward del banco (35 meses) con el que se calibró K_DD_TANDA
+
+
+def k_dd_tanda(k: int) -> float:
+    """Multiplicador del tope para una tanda de k ideas: interpolación lineal en log2(k) entre las tandas calibradas, fija fuera de ellas."""
+    ks = np.array(sorted(K_DD_TANDA), float)
+    return float(np.interp(np.log2(max(int(k), 1)), np.log2(ks), [K_DD_TANDA[int(v)] for v in ks]))
+
+
+def regla_por_tanda(k: int) -> str:
+    """Qué regla usa el generador para una tanda de k ideas prefijadas: BAYES con prior aprendido de la tanda si k < 40; si no, CONFIRMA."""
+    return "CONFIRMA" if int(k) >= TANDA_CONFIRMA else "BAYES_APRENDIDO"
+
+
+def _bh(ps: np.ndarray, q: float) -> np.ndarray:
+    """Benjamini-Hochberg (misma cuenta que `edgelab.discovery.banco_plantado._bh`)."""
+    ps = np.asarray(ps, float); m = len(ps); o = np.argsort(ps)
+    ok = ps[o] <= q * np.arange(1, m + 1) / max(m, 1)
+    k = (np.flatnonzero(ok).max() + 1) if ok.any() else 0
+    nom = np.zeros(m, bool); nom[o[:k]] = True
+    return nom
+
+
+def confirma(m, se, S_dia: np.ndarray, N_dia: np.ndarray, q: float = Q_CONFIRMA, n_min: int = 30, bloques_min: int = BLOQUES_MIN):
+    """Confirmación con toda la muestra, idéntica a la regla CONFIRMA del banco: p unilateral normal de m/se, BH q sobre la tanda,
+    media > 0, ≥ n_min sesiones con operaciones y ≥ bloques_min de 5 bloques (de días con operaciones) con suma positiva."""
+    from math import erf, sqrt
+    m, se = np.asarray(m, float), np.asarray(se, float)
+    t = np.where(np.isfinite(se) & (se > 0), m / np.where(se > 0, se, 1), 0.0)
+    ps = np.array([0.5 * (1 - erf(v / sqrt(2))) for v in t])
+    nom = _bh(ps, q)
+    ok = np.zeros(len(m), bool)
+    for i in range(len(m)):
+        dias = np.flatnonzero(N_dia[i] > 0)
+        if not (nom[i] and m[i] > 0 and len(dias) >= n_min):
+            continue
+        sd = S_dia[i, dias]
+        ok[i] = sum(b.sum() > 0 for b in np.array_split(sd, min(5, len(sd))) if len(b)) >= bloques_min
+    return ok
+
+
+def pesos_confirma(m, se, fric, s2, S_dia: np.ndarray, N_dia: np.ndarray) -> np.ndarray:
+    """Pesos de CONFIRMA: Kelly fraccional con π = 1 sobre las celdas que confirman (sin filtro de correlación, como se midió)."""
+    conf = confirma(m, se, S_dia, N_dia)
+    post1 = posterior_mezcla(m, se, fric, 1.0)
+    raw = np.where(conf & (post1["media"] > 0), post1["media"] / (np.asarray(s2, float) + post1["var"]), 0.0)
+    return escalar(raw)
+
+
+def sd_diaria(w: np.ndarray, S_dia: np.ndarray, sesiones: int | None = None) -> float:
+    """Desvío del P&L diario de la cartera en la muestra (incluye la correlación entre celdas). `sesiones`: sesiones de la muestra,
+    contando las que ninguna celda operó (P&L 0); por defecto, las columnas de S_dia."""
+    P = np.asarray(w, float) @ np.asarray(S_dia, float)
+    D = max(int(sesiones or P.shape[0]), 1)
+    return float(np.sqrt(max((P ** 2).sum() / D - (P.sum() / D) ** 2, 0.0)))
+
+
+def tope_riesgo(w: np.ndarray, S_dia: np.ndarray, sesiones: int | None = None, dd_max: float = DD_MAX_R,
+                horizonte: int = HORIZONTE_SESIONES, k_dd: float | None = None, tanda: int | None = None) -> tuple[np.ndarray, float]:
+    """Tope de riesgo total: achica toda la cartera (en proporción) para que la caída prevista con 95 %, k_dd·σ_diaria·√horizonte, no
+    pase de dd_max R. La caída de la cartera es lineal en la escala de los pesos (el freno corta por celda, no por peso). k_dd por
+    defecto: `k_dd_tanda(tanda)` (tanda = filas de S_dia si no se da). Devuelve (pesos, escala)."""
+    k = k_dd_tanda(len(S_dia) if tanda is None else tanda) if k_dd is None else k_dd
+    s = sd_diaria(w, S_dia, sesiones)
+    pred = k * s * np.sqrt(horizonte)
+    esc = 1.0 if pred <= dd_max or pred == 0 else dd_max / pred
+    return np.asarray(w, float) * esc, float(esc)
