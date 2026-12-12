@@ -13,7 +13,7 @@ Máquina: `PAPEL_PROXIMA_CONGELACION.json`, en esta misma carpeta.
 - Por qué sólo YM: en ES y NQ la variante también gana, pero su diferencia con la madre cruza 0 (ES −0,069 a +0,216; NQ −0,039 a +0,293), así que la regla del plan deja a la madre como pata. En EMD y RTY no gana.
 - Cómo entra al papel: pata dependiente de la familia IBS (Carril 2), no evidencia independiente. Peso 0, sin tamaño. Se registra día a día al lado de la cartera, con el mismo motor del forward y los mismos ticks de YM.
 - Qué cambia en la próxima congelación: si el forward la sostiene, `IBS_U20__YM` reemplaza a YM dentro de `IBS__INDICES` (no se suma: comparten casi todas las entradas). El peso lo vuelve a fijar la regla de la cartera con DESC+REP y el forward, no este registro.
-- Lo que falta en código para correrla: `forward_cartera_r2.ops_familia` usa el umbral fijo de la madre. Hace falta pasarle el umbral de entrada como argumento (0,10 por defecto, 0,20 para esta línea) y una función `ibs_u20_ym(F, desde, hasta)` con la misma firma que `ibs_indices`. Ese módulo vive todavía en el PR 221; el cambio va cuando el 221 esté en foundation, para no pisar a integridad.
+- Código: `edgelab.generador_prior.forward_cartera_r2.ibs_u20_ym(F, desde, hasta)`, con la misma firma que `ibs_indices`. `ops_familia` toma `umbral`: con None es la madre congelada sin cambios (`forward_ideas_baratas.ops_ibs`); con 0,20 usa `_ibs_umbral`, que con el umbral de la madre da exactamente las mismas operaciones y el mismo corte (lo prueba `tests/research/test_forward_cartera_r2.py`). La línea está en `forward_cartera_r2.PAPEL`, no en `CELDAS`: el congelado no la ve.
 
 ## Pendiente de fuente: IBS en el DAX (`IBS__DAX`)
 

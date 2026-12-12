@@ -195,3 +195,33 @@ def test_filas_y_congelado(tmp_path, mercado):
     for c in out["celdas"]:
         x = getattr(importlib.import_module(c["modulo"]), c["funcion"])(F, 20261001, 20270601)
         assert np.isfinite(x).all()
+
+
+def test_ibs_umbral_con_el_de_la_madre_es_la_madre(mercado):
+    """`_ibs_umbral` con el umbral de la madre da las mismas operaciones y el mismo corte que `ops_ibs` y `_corte_ibs`."""
+    _, M = mercado
+    for h in sorted(set(FW.CC.fecha_operativa(M["YM"].index)))[30::5]:
+        m = _sin_excluidas(M["YM"], "YM"); m = m[FW.CC.fecha_operativa(m.index) <= h]
+        S, T = FW.sesiones(m, FW.saltos_por_contrato(m))
+        ops, c = R2._ibs_umbral(S, T, FRIC, FW.UMBRAL_ENTRA)
+        assert ops == FW.ops_ibs(S, T, FRIC, forward=True)
+        assert c == R2._corte_ibs(S, T)
+
+
+def test_linea_de_papel_u20_ym(mercado):
+    """IBS_U20__YM: sólo YM, umbral 0,20, opera y no cambia la celda congelada."""
+    raiz, M = mercado
+    F = SimpleNamespace(m1_futuro=R2.lector_m1(raiz))
+    fric = {s: FRIC for s in R2.FAMILIA_IBS}
+    hasta = int(FW.CC.fecha_operativa(M["YM"].index).max())
+    u20, leidos = R2.ops_familia(F, 20261001, hasta, simbolos=("YM",), fric=fric, umbral=R2.UMBRAL_U20)
+    madre, _ = R2.ops_familia(F, 20261001, hasta, simbolos=("YM",), fric=fric)
+    assert leidos == ["YM"] and {o["sim"] for o in u20} == {"YM"}
+    assert len(u20) > 0 and len(madre) > 0 and u20 != madre
+    antes = R2.ops_familia(F, 20261001, hasta, fric=fric)[0]
+    R2.ops_familia(F, 20261001, hasta, simbolos=("YM",), fric=fric, umbral=0.20)
+    assert R2.ops_familia(F, 20261001, hasta, fric=fric)[0] == antes
+    assert R2.PAPEL["IBS_U20__YM"]["funcion"] == "ibs_u20_ym" and R2.UMBRAL_U20 == 0.20
+    j = json.loads((ROOT / "docs/research/cartera_debil_20261212/PAPEL_PROXIMA_CONGELACION.json").read_text(encoding="utf-8"))
+    linea = j["lineas_papel"][0]
+    assert linea["id"] == "IBS_U20__YM" and linea["peso"] == 0.0 and linea["cambio_sobre_la_madre"]["umbral_entrada"] == R2.UMBRAL_U20
