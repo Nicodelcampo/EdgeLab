@@ -53,10 +53,11 @@ def potencia_a_alfa(beta: float, alfa: float, alfa_medida: float = 0.05) -> floa
     """Traslada una potencia medida a `alfa_medida` (unilateral) al nivel con que se confirmará de verdad, por aproximación
     normal: β(α) = Φ(δ − z₁₋α), δ = z₁₋α₀ + Φ⁻¹(β₀). El mapa y el banco miden a 0,05; una apertura gasta el nivel LORD++
     de su familia (0,004–0,011 en las aperturas de 2026), así que la potencia real es menor."""
-    from scipy.stats import norm
+    from statistics import NormalDist   # sin scipy: no está en el entorno declarado (tests/test_dependencias_lock.py)
+    N = NormalDist()
     b = min(max(beta, 1e-6), 1 - 1e-6)
-    d = norm.ppf(1 - alfa_medida) + norm.ppf(b)
-    return float(norm.cdf(d - norm.ppf(1 - alfa)))
+    d = N.inv_cdf(1 - alfa_medida) + N.inv_cdf(b)
+    return float(N.cdf(d - N.inv_cdf(1 - alfa)))
 
 
 def costo_evento_desvios(instrumento: str, precio: float, vol_retorno: float, escenario: str = "base") -> float:
