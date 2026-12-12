@@ -4,6 +4,8 @@ Estado: RESULTADO — EF4, lectura única de los meses REP de A5 (NQ, ES, YM, M1
 (1 prueba, Fisher). La v1 (p_Fisher 0,034) está descartada: sus operaciones cruzaban los huecos entre meses REP (`DESCARTADA_V1.md`).
 North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`. Datos: `v2/MOTOR_MINI_BUILDER_*.json`.
 
+> **AFECTADO por K68 (2026-12-05)**: continuo de futuros NT8 sin ajustar el roll en tenencias de más de una sesión. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 | Índice | R/op real (mediana de 30 reglas) | t mediano | Operaciones | Mediana de las 39 nulas | Máx. nula | p del motor |
 |---|---:|---:|---:|---:|---:|---:|
 | ES | +0,089 | 0,44 | 2.402 | −0,012 | +0,055 | **0,025** (1.º de 40) |

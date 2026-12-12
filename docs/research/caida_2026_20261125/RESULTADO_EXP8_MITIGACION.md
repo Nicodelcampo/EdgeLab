@@ -5,6 +5,8 @@ Fecha: 2026-11-25
 Herramienta: `tools/exp8_mitigacion.py`. Corrida que cuenta: **2** (`exp8/EXP8_corrida2.json`, `exp8/CARTERAS_MENSUALES_corrida2.csv`); corrida 1 publicada.  
 Diagnóstico de grilla: no aplica (sin perillas: un umbral fijo, la mediana expansiva; pesos por regla fija).
 
+> **Revisión 2026-12-11 (potencia): con MDE 0,16–0,47 R/op la Parte A no veía filtros realistas. Sólo RQ5_NQ × ac5 queda descartado (se dio vuelta en REP); el resto no está refutado (`F-ESTADO-APERTURA-20S-NO-FILTRA-REV`, SIN_FACTOR).** Motivo y fuentes en `docs/research/conclusiones_revisadas_20261211/REVISION.md`.
+
 ## Auditoría (iteración pedida por Nico)
 1. **Corregido — unidad de la prueba**: la corrida 1 comparaba operaciones; V tiene ≈ 1,5 operaciones por día y las del mismo día
    no son independientes (p demasiado chico). Corrida 2: R sumado por sesión. Sólo cambia V (las demás operan una vez por día).

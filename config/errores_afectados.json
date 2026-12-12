@@ -25,11 +25,37 @@
   "que": "cifras del motor calculadas con el caché anterior a la corrección de fricción de USDJPY",
   "afecta": [
    "docs/research/metasimu_v2_holdout_20261129",
-   "docs/research/motor_v3_20261130"
+   "docs/research/motor_v3_20261130",
+   "docs/research/metasimu_beta_timing_20261128",
+   "docs/research/metasimu_edgelab_20261128",
+   "docs/research/metasimu_v2_20261128"
   ],
   "familias": [
    "META_SIMULADOR_EDGELAB_V2",
    "MOTOR_V3"
+  ],
+  "codigo": [
+   "edgelab/metasimu/datos.py",
+   "edgelab/metasimu/datos_v2.py"
+  ],
+  "corregido_en": "ea6de4ae6",
+  "revisado_no_afecta": {
+   "gen_sesion2": "usa datos_v2.py anterior al arreglo, pero su universo es NQ, ES, YM y RTY; el arreglo sólo cambia la fricción de 6J/USDJPY",
+   "oro_a5_20261201": "usa datos_v2.py anterior al arreglo, pero sólo lee GC; el arreglo sólo cambia la fricción de 6J/USDJPY",
+   "catalogo_mecanismos_v5_20261208": "sólo cita metasimu_beta_timing como inventario de mecanismos (cuántos había); no usa sus cifras",
+   "fx_stop_usdjpy_desc_20261206": "cita metasimu_beta_timing por la obligación de separar timing de exposición; regla de método, no una cifra",
+   "k66_remedicion_20261130": "cita la adenda K66 de metasimu_v2_holdout por su auditoría de alcance; no usa la fricción de 6J",
+   "metasimu_futuros_20261205": "cita metasimu_v2_holdout como antecedente en su pre-registro; corrió con datos posteriores al arreglo",
+   "metasimu_futuros_d1_conectado_20261205": "cita motor_v3 como antecedente en su pre-registro; corrió con código posterior al arreglo",
+   "motor_builder_20261204": "cita metasimu_v2_holdout como otro motor validado como proceso; contexto, no una cifra",
+   "motor_timing_desmediado_v5_20261207": "cita la hipótesis de motor_v3 como motivación; corrió con código posterior al arreglo (queda afectada por K71)",
+   "motor_v3c_20261208": "usa la cifra de motor_v3 ya corregida por K69 (0,452)",
+   "motor_v4_primas_20261205": "regeneró la base de motor_v3 y usa la cifra corregida (0,452), no la publicada",
+   "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con el código posterior al arreglo ea6de4ae6 (2026-12-01); llega a datos.py por roll_nt8, no por la fricción de 6J/USDJPY",
+   "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada"
+  },
+  "notas": [
+   "2026-12-11: grafo de integridad (docs/research/integridad_grafo_20261211/PROPAGACION.md): metasimu_beta_timing (universo con USDJPY_H1), metasimu_edgelab (fricción K33 de 6J) y metasimu_v2 (6J estimado en su universo) corrieron con datos.py anterior a ea6de4ae6"
   ]
  },
  "K70": {
@@ -49,13 +75,29 @@
   "que": "fabrica_primas_prop.cargar_cme_d1_limpio armaba D1 de CME sin ajuste de roll (vía m1_largo.cargar, invisible para la búsqueda del nombre de archivo); sensibilidad chica en DESC+REP (canasta 1,136 → 1,123)",
   "afecta": [
    "docs/research/fabrica_primas_prop_20261206",
-   "docs/research/fabrica_primas_prop_v2_20261206"
+   "docs/research/fabrica_primas_prop_v2_20261206",
+   "docs/research/fabrica_primas_prop_v3_20261206",
+   "docs/research/motor_timing_desmediado_v5_20261207",
+   "docs/research/simulador_unificado_prop_20261207"
   ],
   "familias": [
    "FAM_CALENDARIO_FLUJOS",
    "FAM_ESTAC_METALES_ENERGIA"
   ],
-  "resuelto": "2026-12-09: cargador ajusta por razón; primas_holdout_a6 mide la versión ajustada"
+  "resuelto": "2026-12-09: cargador ajusta por razón; primas_holdout_a6 mide la versión ajustada",
+  "codigo": [
+   "edgelab/fabrica_primas_prop.py"
+  ],
+  "corregido_en": "befb8d617",
+  "revisado_no_afecta": {
+   "fabrica_frecuente_prop_v4_20261206": "intradía sin overnight; de fabrica_primas_prop sólo importa constantes de fricción, _sellar_a5 y aplicar_posiciones_y_costos_d1, no cargar_cme_d1_limpio",
+   "primas_holdout_a6_20261209": "corrió después de befb8d617 con el roll ajustado (lo declara su pre-registro); cita fabrica_primas_prop como antecedente",
+   "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con fabrica_primas_prop.py posterior al arreglo befb8d617 (2026-12-09)",
+   "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada"
+  },
+  "notas": [
+   "2026-12-11: grafo de integridad: fabrica_primas_prop_v3 y motor_timing_desmediado_v5 llaman a cargar_cme_d1_limpio sin ajuste de roll; simulador_unificado_prop vuelve a generar las familias v2 y v3 con ese cargador"
+  ]
  },
  "K72": {
   "fecha": "2026-12-09",
