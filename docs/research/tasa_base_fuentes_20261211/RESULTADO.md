@@ -14,3 +14,12 @@ Estado: RESULTADO. Código: `tools/tasa_base_fuentes.py` (clasificación por pal
 
 Limitaciones: la fuente se infiere por palabras clave (sin etiqueta en los registros); "acierto" no es edge (0 promovidos); la
 búsqueda ciega aporta 171 M pruebas con ~0 aciertos por cada 1.000. Siguiente: etiquetar `fuente` en cada factor nuevo.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: no aplica: es un conteo de fuentes de hipótesis, no prueba una regla; no hay serie que leer y `decidir` no se llama.
+
+Frecuencia: no aplica (no hay operaciones).

@@ -15,3 +15,12 @@ Estado: RESULTADO. Pre-registro `PREREGISTRO_IBS_DIA_COMPLETO.md`, 10 pruebas. B
 - **Índices: el efecto existe en DESC con las dos salidas** y la salida al día siguiente (que no está ajustada) también gana; o sea, la salida 0,90
   no es la que crea el efecto. En REP las cuatro son positivas pero ninguna significativa: N 43–69 → SIN_POTENCIA, no muertas.
 - NQ sigue siendo la más fuerte; ES es la que más se desinfla en REP (igual que la versión RTH).
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: Pregunta 1 NO_CONCLUYENTE para las cuatro de REP (BH sobre 4; p 0,19 / 0,19 / 0,25 / 0,37 sobre el Sharpe mensual, MDE 1,14); Pregunta 2 ACIERTO en IBSD-NQ-X1D (placebo de momento p 0,08) y EXPOSICION en las otras tres; prior económico: reversión por liquidez al cierre; `decidir` → `FORWARD_REGLA` para IBSD-NQ-X1D y `FORWARD_LO_MAS_SIMPLE` para las otras. Lo más simple es IBS-NQ del lote 1, que ya está en forward: estas variantes no agregan un forward nuevo.
+
+Frecuencia: IBSD-NQ-X90 1.02 ops/mes, +0.165 R/mes (+0.161 R/op), t mensual 0.89, 50 % de meses positivos, 42 meses; IBSD-NQ-X1D 1.38 ops/mes, +0.163 R/mes, t 0.89; IBSD-YM-X1D 1.43 ops/mes, +0.153 R/mes, t 0.66; IBSD-ES-X1D 1.64 ops/mes, +0.072 R/mes, t 0.34 (REP).
