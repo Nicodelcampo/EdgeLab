@@ -1,0 +1,29 @@
+{
+ "creada": "2026-12-12",
+ "regla": "edgelab/generador_prior/cartera_debil.py (RESULTADO_R6 y R7: regla por tanda con tope de riesgo, holgura 1,44)",
+ "regla_tanda": "BAYES_APRENDIDO",
+ "celdas": [
+  {
+   "id": "TEMPORADA_RESULTADOS__RTY",
+   "peso": 0.0498,
+   "piso": -5.4008400000000005,
+   "techo": 8.081100000000001,
+   "p_real": 0.533,
+   "pi": 0.3776,
+   "preregistro": "docs/research/ideas_baratas_20261212/PREREGISTRO.md",
+   "modulo": "edgelab.generador_prior.forward_ideas_baratas",
+   "funcion": "temporada_rty"
+  },
+  {
+   "id": "IBS__INDICES",
+   "peso": 0.1668,
+   "piso": -8.848995,
+   "techo": 3.96942,
+   "p_real": 0.963,
+   "pi": 0.3776,
+   "preregistro": "docs/research/ideas_baratas_20261212/PREREGISTRO.md",
+   "modulo": "edgelab.generador_prior.forward_cartera_r2",
+   "funcion": "ibs_indices"
+  }
+ ]
+}
