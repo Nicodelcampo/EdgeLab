@@ -1200,7 +1200,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (116)
+## NO_REPETIR (118)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1224,6 +1224,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
   - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Eventos diarios por moneda en perpetuos cripto del top 20 con tenencia de 3-5 días: rebote tras caída diaria > 2,5σ, continuación tras subida diaria > 2,5σ y ruptura tras compresión de 5 días** (`F-CRIPTO-INTERDIA-EVENTO-RUIDOSO`, 2026-12-12, CRIPTO_INTERDIA_20261212)
+  - Efecto: DESC 39 meses: bruto 119, 67 y 74 pb contra costo 14 pb (pasan la puerta) pero t mensual 0,61, 0,40 y 0,32; p_info 0,25-0,37. En la caída y la subida el placebo gana 122 y 149 pb por mes: el bruto es mayormente exposición larga. Compresión-ruptura: placebo 7 pb/mes, 75 % de meses positivos, pero sólo 3,8 operaciones por mes.
+  - Dónde: tools/kaggle_cripto_interdia.py D1, D2, D4
+  - Siguiente: No repetir con estos umbrales y tenencias. Lo que cambiaría esto: compresión-ruptura con un universo mucho mayor (top 100) o cubierta con BTC para quitar la exposición, con pre-registro propio
+  - Evidencia: `docs/research/cripto_interdia_20261212/RESULTADO.md`, `docs/research/cripto_interdia_20261212/RESULTADO.json`
+- **Reversión del fin de semana, racha de tres semanas, alts rezagadas tras día fuerte de BTC y volumen extremo con cierre en el extremo, en perpetuos cripto del top 20** (`F-CRIPTO-INTERDIA-SIN-BRUTO`, 2026-12-12, CRIPTO_INTERDIA_20261212)
+  - Efecto: DESC: fin de semana bruto 12 pb contra 14 de costo; racha semanal −126 pb; alts rezagadas −279 pb (siguen rezagadas, 17 % de meses positivos); volumen extremo −319 pb con 32 eventos. Ninguna pasa la puerta.
+  - Dónde: tools/kaggle_cripto_interdia.py D3, D5, D6, D7
+  - Siguiente: No repetir. Lo que cambiaría esto: continuación del residuo de alts frente a BTC (signo contrario de D5) como hipótesis nueva con pre-registro propio
+  - Evidencia: `docs/research/cripto_interdia_20261212/RESULTADO.md`, `docs/research/cripto_interdia_20261212/RESULTADO.json`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
