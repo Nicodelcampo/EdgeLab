@@ -115,14 +115,15 @@ def ops_mercado(P: B.Panel, km: int, signo: pd.Series, k: int, apertura: bool, l
     return B.Ops(np.array(b0s, int), np.array(b1s, int), np.full(n, km, int), np.array(ss, float), np.array(cl, int))
 
 
-def bh(p: np.ndarray, q: float = Q_BH) -> np.ndarray:
-    return B.bh(np.asarray(p, float), q)
+def bh(p: np.ndarray, q: float | None = None) -> np.ndarray:
+    return B.bh(np.asarray(p, float), Q_BH if q is None else q)
 
 
-def medir(P: B.Panel, ops: list, atr: np.ndarray, rng: np.random.Generator, n_placebo: int = N_PLACEBO) -> dict:
+def medir(P: B.Panel, ops: list, atr: np.ndarray, rng: np.random.Generator, n_placebo: int | None = None) -> dict:
     """E0 de una canasta (lista de Ops, uno por mercado) sobre todos los meses del panel (todos DESC), más los descriptivos: desvíos
     netos por operación y por mes, R neto (R = ATR20 al abrir) por operación y por mes, placebo de dirección (signo invertido) y
     exposición equivalente (la misma ventana siempre comprada). `atr` es [día, mercado]."""
+    n_placebo = N_PLACEBO if n_placebo is None else n_placebo
     cum = B._acum(P, np.ones(P.n_dias), None)
     todos = np.arange(P.n_meses)
     res = B.e0(P, ops, cum, "realista", todos, rng, n_placebo=n_placebo)

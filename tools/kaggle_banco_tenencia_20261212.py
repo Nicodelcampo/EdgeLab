@@ -8,7 +8,7 @@ ruido con el signo de cada sesión sorteado; no se evalúa ninguna regla y no va
 de potencia del PR 211, de cuyo lector `tools/kaggle_mapa_potencia_20261211.py` se copia `leer`).
 
 Datos: sólo sesiones DESC de A5 hasta 2026-09-30, filtradas en pyarrow por tramos antes de llegar a pandas y con `assert` por
-sesión. K68: el roll se detecta y se ajusta
+sesión. K68: ajusta — el roll se detecta y se ajusta
 (aditivo) dentro de cada tramo DESC contiguo; la columna `roll` marca la sesión del cambio de contrato.
 
   python tools/kaggle_banco_tenencia_20261212.py > /tmp/banco_tenencia.py
