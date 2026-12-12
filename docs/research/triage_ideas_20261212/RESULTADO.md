@@ -9,6 +9,14 @@ Procedencia: pre-registro `PREREGISTRO.md` (commit 10ab9f95, contado en 5d1e93ee
 del PR 210): sólo metadatos de FACTORES y tablas de eventos DESC del repo; nada en la PC de Nico, nada sellado.
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — §A5 (sólo DESC), K41, K51.
 
+Lectura en dos preguntas: no hay regla de trading que leer (esto calibra un filtro sobre ideas, no opera), así que las dos preguntas se
+aplican al filtro tal como las fijó el pre-registro. Pregunta 1 (¿predice?): las señales de texto `NO_PREDICE` (AUC 0,636 en FACTORES, igual
+que el tipo de fuente solo, Δ con IC que cruza 0; fuera de tiempo 0,542); la potencia previa `VINCULANTE` en el banco (AUC dentro 0,943,
+pendiente 0,98). Pregunta 2 (¿de dónde?): lo que predice en FACTORES es el tipo de fuente, que el asignador ya usa como prior; la potencia
+previa predice porque replica las dos etapas de la cadena (selección en DESC y confirmación). Decisión: integrar sólo la potencia previa.
+
+Frecuencia: no aplica — no es una estrategia; no opera. Mide un filtro sobre ideas.
+
 ## Resumen
 1. **El puntaje de señales textuales NO PREDICE mejor que lo que ya usa el asignador.** AUC 0,636 (IC 90 % 0,564–0,702) contra
    EN_SEGUIMIENTO vs NO_REPETIR, pero el tipo solo (económico / regla) da 0,638, y fuera de tiempo el puntaje cae a 0,54 mientras el tipo
