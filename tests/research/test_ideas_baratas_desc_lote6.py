@@ -62,7 +62,7 @@ def _sintetico(carpeta: Path, efecto=0.6, seed=5):
 @pytest.fixture(scope="module")
 def corrida(tmp_path_factory):
     d = tmp_path_factory.mktemp("lote6"); _sintetico(d)
-    script = d / "lote6.py"; script.write_text(L.armar(), encoding="utf-8")
+    script = d / "lote6.py"; script.write_text(L.sin_scipy(L.armar()), encoding="utf-8")   # sin scipy (fuera del lock del CI); Φ⁻¹ igual a ≤ 1e-15
     (d / "salida").mkdir()
     env = dict(os.environ, ENTRADA=str(d), SALIDA=str(d / "salida"))
     out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env, timeout=900)
