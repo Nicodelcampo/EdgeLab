@@ -29,23 +29,12 @@ sys.path.insert(0, str(ROOT))
 from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque  # noqa: E402
 from edgelab.metasimu import roll_nt8  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tools"))
+from kaggle_transferencia_20261211 import tramos_desc  # noqa: E402,F401  (mismos tramos DESC de A5; no copiar)
+
 PALABRAS_VEDADAS = re.compile(r"hold\s*out|termina[l]|sellad", re.I)
 MERCADOS = ("ZN", "ZB", "6E", "6B", "GC", "SI", "HG", "CL", "NG")
 MOMENTOS = {"p_0930": (9, 30), "p_1400": (14, 0), "p_1600": (16, 0)}      # hora de Nueva York
-
-
-def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
-    out, d, cur = [], desde, None
-    while d <= hasta:
-        f = int(d.strftime("%Y%m%d"))
-        if d.weekday() < 5:
-            if f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == "DESC":
-                cur = [f, f] if cur is None else [cur[0], f]
-            elif cur is not None:
-                out.append(cur); cur = None
-        d += dt.timedelta(days=1)
-    if cur is not None: out.append(cur)
-    return out
 
 
 def fuente(mod, quitar=()) -> str:

@@ -21,6 +21,7 @@ namespace EdgeLabHarness
     {
         public string Tag; public CarteraBook Book; public int Side, Qty; public CarteraOrderType Type; public double Price; public string Oco;
         public long ActiveFrom;
+        public bool CancelPend;            // modo 3/4: cancelacion pedida, se procesa al empezar la vela siguiente
     }
 
     internal sealed class SimGateway : ICarteraGateway
@@ -58,12 +59,20 @@ namespace EdgeLabHarness
         // OcoCascada (2026-11-26, como NT8): cancelar una orden de un grupo OCO cancela tambien las demas del grupo.
         //   0 = sin cascada (comportamiento anterior del arnes); 1 = cascada con aviso de cada cancelacion;
         //   2 = cascada sin aviso para la hermana (la orden queda terminal pero el libro no recibe el evento).
+        // 2026-12-11, condiciones mas duras que las de NT8 conocidas, para probar que ninguna estrategia queda trabada:
+        //   3 = cancelacion ASINCRONA: la orden queda "pendiente de cancelar" (viva, puede llenarse) hasta la vela siguiente;
+        //       ahi se cancela con aviso, y su hermana OCO sin aviso;
+        //   4 = como 3 pero sin NINGUN aviso de cancelacion (el libro solo puede ver el estado);
+        //   5 = como 2 y ademas uno de cada 3 fills de stop/objetivo no avisa al libro (queda llenado en el estado del broker).
         public int OcoCascada = int.Parse(Environment.GetEnvironmentVariable("HARNESS_OCO") ?? "0");
+        public int FillsSinAviso; private int _nFillProt;
+        public readonly Dictionary<string, double[]> FillPx = new Dictionary<string, double[]>();
         public readonly Dictionary<string, string> Estado = new Dictionary<string, string>();
         public void Cancel(CarteraBook book, string tag)
         {
             Cans++; var o = Working.FirstOrDefault(x => x.Tag == tag);
             if (o == null) return;
+            if (OcoCascada == 3 || OcoCascada == 4) { o.CancelPend = true; return; }
             Working.Remove(o); Estado[tag] = "CANCELADA";
             if (!string.IsNullOrEmpty(o.Oco)) OcoUsados.Add(o.Oco);
             var hermanas = OcoCascada > 0 && !string.IsNullOrEmpty(o.Oco) ? Working.Where(x => x.Oco == o.Oco).ToList() : new List<SimOrder>();
@@ -77,11 +86,34 @@ namespace EdgeLabHarness
             string e; return Estado.TryGetValue(tag, out e) ? (e == "LLENADA" ? CarteraOrderStatus.Filled : CarteraOrderStatus.Dead) : CarteraOrderStatus.Unknown;
         }
         public void Log(string msg) { Console.Error.WriteLine(msg); }
+        public bool FillInfo(string tag, out double avgPx, out int qty)
+        {
+            double[] f; avgPx = double.NaN; qty = 0;
+            if (!FillPx.TryGetValue(tag, out f)) return false;
+            avgPx = f[0]; qty = (int)f[1]; return true;
+        }
+
+        /// <summary>Modos 3/4: las cancelaciones pedidas en la vela anterior se hacen efectivas al empezar esta.</summary>
+        private void ProcesarCancelaciones(CarteraBook book)
+        {
+            foreach (var o in Working.Where(x => x.Book == book && x.CancelPend).ToList())
+            {
+                if (!Working.Contains(o)) continue;
+                Working.Remove(o); Estado[o.Tag] = "CANCELADA";
+                if (!string.IsNullOrEmpty(o.Oco))
+                {
+                    OcoUsados.Add(o.Oco);
+                    foreach (var s in Working.Where(x => x.Oco == o.Oco).ToList()) { Working.Remove(s); Estado[s.Tag] = "CANCELADA"; }
+                }
+                if (OcoCascada == 3) o.Book.OnTerminal(o.Tag, false);
+            }
+        }
 
         /// <summary>Llena las ordenes activas del libro con la vela b (antes de que el libro procese la vela).</summary>
         public void ProcessBar(CarteraBook book, Bar b, TimeZoneInfo ny)
         {
             DateTime cNy = TimeZoneInfo.ConvertTimeFromUtc(DateTimeOffset.FromUnixTimeSeconds(b.T).UtcDateTime, ny);
+            if (OcoCascada == 3 || OcoCascada == 4) ProcesarCancelaciones(book);
             bool any = true;
             while (any)
             {
@@ -108,8 +140,12 @@ namespace EdgeLabHarness
                     { int n0; Net.TryGetValue(o.Book, out n0); Net[o.Book] = n0 + o.Side * o.Qty; }
                     { var k2 = o.Tag.Substring(0, o.Tag.LastIndexOf('|')); int c2; FillsPor.TryGetValue(k2, out c2); FillsPor[k2] = c2 + 1; }
                     if (!string.IsNullOrEmpty(o.Oco)) OcoUsados.Add(o.Oco);
+                    FillPx[o.Tag] = new[] { px, o.Qty };
+                    bool silencio = OcoCascada >= 4;   // en 4 y 5 las cancelaciones por OCO tampoco avisan
                     if (!string.IsNullOrEmpty(o.Oco))
-                        foreach (var s in Working.Where(x => x.Oco == o.Oco).ToList()) { Working.Remove(s); Estado[s.Tag] = "CANCELADA"; s.Book.OnTerminal(s.Tag, false); }
+                        foreach (var s in Working.Where(x => x.Oco == o.Oco).ToList()) { Working.Remove(s); Estado[s.Tag] = "CANCELADA"; if (!silencio) s.Book.OnTerminal(s.Tag, false); }
+                    bool prot = o.Tag.Contains("|Stop|") || o.Tag.Contains("|Target|");
+                    if (OcoCascada == 5 && prot && ++_nFillProt % 3 == 0) { FillsSinAviso++; any = true; break; }
                     o.Book.OnFilled(o.Tag, px, o.Qty, cNy);
                     any = true;
                     break;   // la lista cambio (nuevas ordenes o cancelaciones): se vuelve a recorrer
@@ -266,6 +302,7 @@ namespace EdgeLabHarness
             foreach (var bk in books)
                 Console.WriteLine(bk.Root + " operaciones " + bk.Coord.CompletedTrades.Count + " | neto esperado al final " + bk.ExpectedNet);
             Console.WriteLine("descuadres broker/libro: " + descuadres);
+            foreach (var bk in books) Console.WriteLine(bk.Root + " destrabes " + bk.Destrabes + " | fills recuperados " + bk.FillsRecuperados + " | esperas " + bk.Esperas + " | fills sin aviso del broker " + gw.FillsSinAviso);
             foreach (var kv in gw.FillsPor.OrderByDescending(x => x.Value).Take(8)) Console.WriteLine("  fills " + kv.Key + " " + kv.Value);
             Console.WriteLine("fills " + gw.Fills + " | envios " + gw.Subs + " | cambios " + gw.Chgs + " | cancelaciones " + gw.Cans + " | ordenes vivas al final " + gw.Working.Count);
             return 0;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Documento único y auditable de las canastas vigentes (pedido de Nico, 2026-11-17: «subí las canastas a donde se lean y puedan auditar»).
-Se GENERA de los archivos que la operación usa (no se edita a mano): CARTERA_V2/V3_OPERATIVA.json y BATERIA.json (cartera_20261116),
-CARTERA_B_OPERATIVA.json y las operaciones de FundedSync (fundedsyncstack_20261115), y la simulación de Lucid (CANASTAS_LUCID.json).
+Desde el 2026-12-11 (handoff de Nico, punto 7) las carteras v2, v3 y B figuran sólo como retiradas: se refutaron. Lo vigente en papel y
+forward está en EDGES_PROBABLES. `_tabla_v`, `_tabla_b` y `_lucid` quedan para quien necesite reconstruir las tablas viejas.
   python tools/canastas_vigentes.py --write     # -> docs/cartera/CANASTAS_VIGENTES.md (tests/research/test_canastas_vigentes.py lo exige al día)
 """
 import json, sys
@@ -64,35 +64,45 @@ def _lucid():
     return out
 
 
+RETIRADAS = [   # handoff de Nico del 2026-12-11, punto 7: v2, v3 y B salen de lo vigente (refutadas); sus archivos operativos quedan
+    ("Cartera v2", "cartera_20261116/CARTERA_V2_OPERATIVA.json",
+     "holdout +14,2 R (p 0,13) y después forward −18,3 R con la regla congelada", "docs/DECISIONES_20261208.md; VEREDICTO_M1_20261117"),
+    ("Cartera v3", "cartera_20261116/CARTERA_V3_OPERATIVA.json",
+     "forward −25,1 R con la regla congelada", "docs/DECISIONES_20261208.md; VEREDICTO_M1_20261117"),
+    ("Cartera B (T + Z + R de FundedSync)", "fundedsyncstack_20261115/CARTERA_B_OPERATIVA.json",
+     "T, la pieza que la sostenía, no tiene señal en la historia larga",
+     "docs/research/validacion_maestra_20261124/VEREDICTO_MAESTRO_CARTERAS_20261124.md"),
+]
+
+
 def render() -> str:
-    v2, v3 = _j(C / "CARTERA_V2_OPERATIVA.json"), _j(C / "CARTERA_V3_OPERATIVA.json"); b = _j(F / "CARTERA_B_OPERATIVA.json")
     md = ["# Canastas vigentes — qué se opera, con qué evidencia y cómo auditarlo", "",
-          "Estado: VIGENTE (GENERADO por `python tools/canastas_vigentes.py --write` de los archivos que usa la operación; no editar a mano). "
-          "0 edges promovidos: todas en papel/forward; operar con dinero real lo decide Nico. North Star sha256 "
-          "`16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.", "",
+          "Estado: VIGENTE (GENERADO por `python tools/canastas_vigentes.py --write`; no editar a mano). "
+          "0 edges promovidos: nada se opera con dinero real; operar lo decide Nico. North Star sha256 "
+          f"`{_north_star()}`.", "",
+          "Lo que hoy está en papel o forward, con su nivel y su tamaño, está en `docs/cartera/EDGES_PROBABLES.md` "
+          "(`python tools/edges_probables.py --write`). Este documento ya no lista canastas propias: las tres que listaba se refutaron.", "",
           "## Cómo auditar", "",
-          "- Cada número sale de un archivo committeado (columna «Operaciones»); el historial de git dice quién y cuándo lo cambió.",
-          "- Pre-registros (escritos antes de mirar): `docs/research/cartera_20261116/PREREGISTRO.md`, `PREREGISTRO_TANDA4.md`, `PREREGISTRO_FORWARD_V2.md`, "
-          "`docs/research/fundedsyncstack_20261115/PREREGISTRO_CARTERA_B.md`; aperturas del holdout en `docs/research/HOLDOUT_VENTANAS.jsonl`; pruebas "
-          "contadas en `docs/research/TRIAL_REGISTRY_GLOBAL.jsonl`.",
-          "- Recalcular: `python tools/cartera_nov_analisis.py seleccion|noviembre|prop`, `python tools/fundedsync_cadena.py cartera_b <AAAAMMDD>`, "
-          "`python tools/lucid_canastas.py`, `python tools/seguimiento_forward.py <AAAAMMDD>` (forward bajo demanda).",
+          "- Cada número sale de un archivo committeado; el historial de git dice quién y cuándo lo cambió.",
+          "- Aperturas del holdout en `docs/research/HOLDOUT_VENTANAS.jsonl`; pruebas contadas en `docs/research/TRIAL_REGISTRY_GLOBAL.jsonl`.",
           "- Costos: sólo `config/costos/costos_canonicos.json` (`edgelab/costos.py`).", "",
-          f"## Cartera v2 ({v2['fecha']}) — {len(v2['reglas'])} reglas, base de `{v2['base']}`", "",
-          "Mejoras aplicadas: " + "; ".join(v2["mejoras"]) + ".", ""] + _tabla_v(v2) + [
-          "", "Fricción R = fricción mediana antes del filtro M1 (con M1 no se opera cuando supera 0,08 R).", "",
-          f"## Cartera v3 ({v3['fecha']}) — {len(v3['reglas'])} reglas (forward en paralelo con la v2), base de `{v3['base']}`", ""] + _tabla_v(v3) + [
-          "", f"## Cartera B ({b['fecha']}) — T + Z + R de FundedSync en {b['instrumento']} (canasta aparte, otra lógica de riesgo)", "",
-          f"Pre-registro: `{b['preregistro']}`. Variante paralela: {b['variante_paralela']}. Cuenta de referencia: {b['cuenta_referencia']}. "
-          "Puntos netos de fricción canónica por operación (desarrollo sin el stop de catástrofe de Z y R).", ""] + _tabla_b() + [
-          "", "## En una cuenta LucidFlex 25K (simulación, descriptiva)", ""] + _lucid() + [
-          "", "## Lo que NO está demostrado (leer antes de operar)", "",
-          "- Ninguna canasta tiene confirmación fuera de muestra con potencia: el holdout de oct–nov es corto y a favor; decide el forward.",
-          "- La media de desarrollo viene de reglas elegidas entre muchas: usar la columna **contraída**, no la de desarrollo.",
-          "- La vida de una ventaja en este dominio (NQ/ES intradía) todavía no está medida (paso 1b de "
-          "`docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md`).", ""]
+          "## Retiradas (refutadas, no se operan)", "",
+          "| Canasta | Por qué se retiró | Fuente | Archivo operativo (queda como registro) |", "|---|---|---|---|"]
+    for nombre, archivo, por_que, fuente in RETIRADAS:
+        md.append(f"| {nombre} | {por_que} | {fuente} | `docs/research/{archivo}` |")
+    md += ["", "Las tablas por regla y la simulación en LucidFlex de estas canastas están en la versión de este archivo anterior al "
+           "2026-12-11 (historial de git) y en `docs/research/propfirm_lucidflex_20261117/CANASTAS_LUCID.json`.", "",
+           "## Lo que NO está demostrado (leer antes de operar)", "",
+           "- Ningún edge está promovido: lo que está en papel decide en el forward, con la regla congelada.",
+           "- Una media de desarrollo de reglas elegidas entre muchas es optimista: la expectativa honesta está entre cero y la contraída.",
+           "- La vida de una ventaja en este dominio (NQ/ES intradía) todavía no está medida (paso 1b de "
+           "`docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md`).", ""]
     return "\n".join(md)
 
+
+def _north_star() -> str:
+    sys.path.insert(0, str(ROOT)); from edgelab.research.preflight import north_star_sha256
+    return north_star_sha256(ROOT)
 
 if __name__ == "__main__":
     t = render()
