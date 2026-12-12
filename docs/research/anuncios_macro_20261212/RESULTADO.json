@@ -1,0 +1,113 @@
+{
+ "campaign_id": "ANUNCIOS_MACRO_20261212",
+ "family_id": "ANUNCIOS_MACRO",
+ "n_trials": 1,
+ "veredicto": "NO_GANA",
+ "clase_factores": "NO_REPETIR",
+ "kernel": "nicolasbuttaro/edgelab-anuncios-macro-20261212",
+ "version": 1,
+ "kernel_id": 151425813,
+ "script_md5_local": "80347ae3abbb1f298070f60cf313fc93",
+ "preregistro": "docs/research/anuncios_macro_20261212/PREREGISTRO.md",
+ "resultado": {
+  "mercados": {
+   "ES": {
+    "dias": 2745,
+    "primera": 20060127,
+    "ultima": 20260731
+   },
+   "RTY": {
+    "dias": 1204,
+    "primera": 20170801,
+    "ultima": 20260731
+   },
+   "ZN": {
+    "dias": 2800,
+    "primera": 20060131,
+    "ultima": 20260731
+   },
+   "ZB": {
+    "dias": 2134,
+    "primera": 20110125,
+    "ultima": 20260731
+   }
+  },
+  "meses_desc": 144,
+  "pregunta1": {
+   "meses": 144,
+   "r_mes": -0.08968986837567733,
+   "sd_mes": 1.929586907389899,
+   "t": -0.5577765978750245,
+   "p_boot": 0.7104,
+   "meses_pos": 0.4583333333333333,
+   "r_mes_adverso": -0.1412150108192156,
+   "sharpe_anual": -0.16101623446540947,
+   "ic90_sharpe": [
+    -0.5598153580039074,
+    0.2614651851557366
+   ],
+   "mde80_mes": 0.39982244470183176,
+   "eventos_por_mercado": {
+    "ES": 335,
+    "RTY": 158
+   },
+   "eventos_mes": 2.326388888888889,
+   "bruto_por_evento": {
+    "ES": 0.0005319497326262289,
+    "RTY": -0.07127615404963374
+   },
+   "costo_por_evento_base": {
+    "ES": 0.05303819278637338,
+    "RTY": 0.017667952226085117
+   },
+   "por_mercado": {
+    "ES": -0.09561313026982138,
+    "RTY": -0.09486535155819686
+   },
+   "pasa_p005": false
+  },
+  "pregunta2": {
+   "largo_siempre_misma_fraccion_r_mes": 0.04069462862647502,
+   "fraccion_dias": {
+    "ES": 0.122040072859745,
+    "RTY": 0.13122923588039867
+   },
+   "dia_antes_r_mes": -0.159010468599208,
+   "dia_despues_r_mes": 0.14516860530677203,
+   "dias_al_azar_media": -0.0991367428154647,
+   "dias_al_azar_p": 0.47,
+   "amplio_r_mes": 0.050474533373558055,
+   "amplio_eventos_mes": 5.430555555555555,
+   "por_tipo": {
+    "CPI": {
+     "r_mes": -0.027691274080630397,
+     "bruto_por_evento": -0.05042553665195986
+    },
+    "PPI": {
+     "r_mes": -0.1290967513327076,
+     "bruto_por_evento": -0.14706683873220755
+    },
+    "EMPLEO": {
+     "r_mes": 0.041733984653381566,
+     "bruto_por_evento": 0.08427067002097118
+    }
+   },
+   "bonos_bruto_por_evento": {
+    "ZN": 0.06704562496241595,
+    "ZB": 0.09862988223607587
+   },
+   "bonos_bruto_dias_sin_anuncio": {
+    "ZN": 0.0009899432635770051,
+    "ZB": 0.002613595460228797
+   },
+   "bonos_costo_por_evento_base": {
+    "ZN": 0.1297302129312815,
+    "ZB": 0.1243959289589745
+   },
+   "acciones_bruto_dias_sin_anuncio": {
+    "ES": 0.018171378437927408,
+    "RTY": -0.04798480688613762
+   }
+  }
+ }
+}

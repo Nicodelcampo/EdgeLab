@@ -1,0 +1,2770 @@
+{
+ "n": 185,
+ "n_pos": 70,
+ "n_neg": 115,
+ "prereg": "docs/research/triage_ideas_20261212/PREREGISTRO.md",
+ "auc_puntaje": 0.636335403726708,
+ "auc_puntaje_ic90": [
+  0.5642901282051282,
+  0.7020362163528778
+ ],
+ "auc_puntaje_delta_ic90": [
+  -0.055941460945612094,
+  0.05201304670126012
+ ],
+ "auc_puntaje_p_delta_pos": 0.486,
+ "auc_tipo": 0.6382608695652174,
+ "auc_fuera_de_tiempo": 0.5415441176470588,
+ "n_fuera_de_tiempo": 74,
+ "auc_tipo_fuera_de_tiempo": 0.6404411764705882,
+ "auc_sin_contaminados": 0.6218066337332392,
+ "n_sin_contaminados": 174,
+ "auc_pista_como_0": 0.5968253968253968,
+ "auc_viva_vs_no_repetir": 0.611212814645309,
+ "senales": {
+  "mecanismo": {
+   "n1": 30,
+   "tasa_1": 0.667,
+   "tasa_0": 0.323,
+   "signo_declarado": 1,
+   "auc_con_signo": 0.599,
+   "signo_ok": true
+  },
+  "prima": {
+   "n1": 14,
+   "tasa_1": 0.357,
+   "tasa_0": 0.38,
+   "signo_declarado": 1,
+   "auc_con_signo": 0.497,
+   "signo_ok": false
+  },
+  "literatura": {
+   "n1": 13,
+   "tasa_1": 0.538,
+   "tasa_0": 0.366,
+   "signo_declarado": 1,
+   "auc_con_signo": 0.524,
+   "signo_ok": true
+  },
+  "amplitud": {
+   "n1": 43,
+   "tasa_1": 0.279,
+   "tasa_0": 0.408,
+   "signo_declarado": 1,
+   "auc_con_signo": 0.451,
+   "signo_ok": false
+  },
+  "antecedente_pos": {
+   "n1": 11,
+   "tasa_1": 0.909,
+   "tasa_0": 0.345,
+   "signo_declarado": 1,
+   "auc_con_signo": 0.567,
+   "signo_ok": true
+  },
+  "regla": {
+   "n1": 72,
+   "tasa_1": 0.278,
+   "tasa_0": 0.442,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.583,
+   "signo_ok": true
+  },
+  "condicional": {
+   "n1": 20,
+   "tasa_1": 0.25,
+   "tasa_0": 0.394,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.53,
+   "signo_ok": true
+  },
+  "busqueda": {
+   "n1": 43,
+   "tasa_1": 0.256,
+   "tasa_0": 0.415,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.561,
+   "signo_ok": true
+  },
+  "intradia": {
+   "n1": 61,
+   "tasa_1": 0.279,
+   "tasa_0": 0.427,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.57,
+   "signo_ok": true
+  },
+  "complejo": {
+   "n1": 71,
+   "tasa_1": 0.38,
+   "tasa_0": 0.377,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.498,
+   "signo_ok": false
+  },
+  "antecedente_neg": {
+   "n1": 12,
+   "tasa_1": 0.5,
+   "tasa_0": 0.37,
+   "signo_declarado": -1,
+   "auc_con_signo": 0.483,
+   "signo_ok": false
+  }
+ },
+ "bandas": {
+  "bajo": {
+   "n": 57,
+   "exitos": 17,
+   "tasa": 0.298
+  },
+  "medio": {
+   "n": 98,
+   "exitos": 33,
+   "tasa": 0.337
+  },
+  "alto": {
+   "n": 30,
+   "exitos": 20,
+   "tasa": 0.667
+  }
+ },
+ "filtro_bajo": {
+  "no_repetir_filtradas": 40,
+  "no_repetir_total": 115,
+  "en_seguimiento_perdidas": [
+   "F-HFT-RUPTURA-RETROCESO-CONTRA-SESION-C",
+   "F-PIVOTE-CERCA-DE-ZONAS-HFT",
+   "F-DELTASWEEP-SEQ2-AM",
+   "F-LUXIMB-A5-REVERSION-BRUTA",
+   "F-ROBOQUANT-BRUTO-SIN-NETO",
+   "F-A20-DESDE-2017",
+   "F-FLUJOS-MACRO-C1",
+   "F-CRIPTO-TENDENCIA-DECORRELACIONADA-B",
+   "F-CRIPTO-TENDENCIA-DECORRELACIONADA-C",
+   "F-CARRIL2-EMD-VIRGEN",
+   "F-EXPLORACION-MARKETPLACE-SQX",
+   "F-RESCATE-MACRO-M5-M15",
+   "F-N0-SEGUNDO-INTENTO-FORENSE",
+   "F-ZGAP-MACRO-M15-NQ",
+   "F-U1-CRUZADO-TRASLADO-20261208",
+   "F-ATH-ATR-ORO-SIN-EVIDENCIA",
+   "F-DONCH-CRIPTO-M1"
+  ],
+  "en_seguimiento_total": 70
+ },
+ "exploratorio_logistica": {
+  "coef": {
+   "const": -0.564,
+   "mecanismo": 0.686,
+   "prima": 0.022,
+   "literatura": 0.216,
+   "amplitud": 0.665,
+   "antecedente_pos": 1.549,
+   "regla": 0.039,
+   "condicional": -0.736,
+   "busqueda": -0.524,
+   "intradia": -1.002,
+   "complejo": 0.155,
+   "antecedente_neg": 0.274
+  },
+  "auc_fuera_de_tiempo": 0.4827205882352941
+ },
+ "decision": {
+  "a_ic90_inferior_mayor_055": true,
+  "b_fuera_de_tiempo_mayor_055": false,
+  "c_suma_sobre_tipo": false,
+  "vinculante": false,
+  "lectura": "NO_PREDICE"
+ },
+ "ideas": [
+  {
+   "id": "F-HUIDA-CONTINUACION",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-U1-BAJA-FRECUENCIA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-ORB-EMA20-NQ-STOP-OPUESTO",
+   "estado": "NO_REPETIR",
+   "puntaje": -4,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ATLAS-CONTEXTO-ES-FRICCION",
+   "estado": "NO_REPETIR",
+   "puntaje": -4,
+   "banda": "bajo",
+   "contaminado": true,
+   "regla": 1,
+   "condicional": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SELECCION-EN-GRILLAS-GRANDES",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-REGIMEN-OFFLINE",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-FRECUENCIA-POR-SELECCION",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-REELS-20261108",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-CLUSTERS-K4-INFO",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-CLUSTERS-GRANDES-RUPTURA-NQ",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-RUPTURA-RETROCESO-CONTRA-SESION",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-RUPTURA-RASGOS-SIN-EFECTO",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-CONTEXTO-CLUSTERS-GRANDES",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-HFT-CLUSTER-GRANDE-NO-DEFIENDE",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-RUPTURA-RETROCESO-CONTRA-SESION-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-CLUSTER-GRANDE-NO-DEFIENDE-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-RUPTURA-RETROCESO-CONTRA-SESION-C",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-REBOTE-NIVEL-SESION",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-ZONAS-NO-SON-SOPORTE",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-REBOTE-NIVEL-SESION-B",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-HFT-CLUSTER-GRANDE-NO-DEFIENDE-C",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-HFT-RUPTURA-RETROCESO-CONTRA-SESION-D",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-OP1-FADE-NIVEL-LIMPIO",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-PIVOTE-CERCA-DE-ZONAS-HFT",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-OP2-CONTINUACION-CLUSTER",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-OP2-YM",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-HFT-CLUSTER-GRANDE-NO-DEFIENDE-D",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-OP2-YM-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-LUXIMB-ZONAS-VS-CONTROL",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-LUXIMB-ZONAS-VS-CONTROL-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-LUXIMB-HFT-ZONAS",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-BANDAS-EURUSD-APROX",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-LUXIMB-AMARILLA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-LUXIMB-AMARILLA-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-AMARILLA-DESPUES-VWAP-LEJOS",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-DELTASWEEP-SEQ2-AM",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-DELTASWEEP-PATRONES",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-LIT-MACRO-CFD",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "literatura": 1
+  },
+  {
+   "id": "F-SQX-TSMOM-SP-D1",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-ASIA-NQ-NOCHE-MOVIDA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-VWAP-BANDA3-REVERSION",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-PRERANGO-0812",
+   "estado": "NO_REPETIR",
+   "puntaje": -4,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-GAP-Y-RUPTURA-PREVIO-M1",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-OTR930-SIN-REGIMEN",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-SQX-REVERSION-SP-H4",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-CARTERA-8-NOV",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FIN-DE-RUEDA-NO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-FUNDEDSYNC-T-KNN",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-FUNDEDSYNC-SIN-VENTAJA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-SQX-INTRADIA-PLANTILLA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-CANASTA-TZR",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-DIA-TENDENCIA-NO-ANTICIPABLE",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-KNN-VOTO-NO-TRANSFIERE",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-FRENO-DIARIO-NO",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-NOCHE-MOVIDA-Z-Y-PREAPERTURA-ES",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "condicional": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-REELS-20261116-NO",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FRANKLIN-NY-LONDRES-VWAP",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SOM-QUANTLAB-NQ",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": true,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SOM-TRANSFER-NO",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CONNORS-INDICES-SQX",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-TURTLES-ORO-VIERNES",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "condicional": 1,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SQX-CATALOGO-NO",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TURTLES-ORO-MESETA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TURTLES-ORO-MESETA-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TURTLES-ORO-MESETA-C",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CANASTAS-EN-LUCID",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-COSECHA-POZO-V4",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-COSECHA-POZO-V4-HOLDOUT",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-ATRAS-M1-V2V4-REFUTADA",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FRICCION-RELATIVA-REGIMEN",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SENALES-ESTABLES-SOM-FRANKLIN",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": true
+  },
+  {
+   "id": "F-T-REVISADO-EN-R",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-AUDITORIA-UNIDADES-Y-VIEJAS",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-LUXIMB-A5-REVERSION-BRUTA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "complejo": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-LUXIMB-A5-REVERSION-BRUTA-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ESCALONADAS-M1-SIN-SENAL",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-IB-MADONNA-NO-DEFIENDE",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-ORB5-BRUTO-ESTABLE",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-FILTRO-PICOS-NO-AGREGA",
+   "estado": "NO_REPETIR",
+   "puntaje": -4,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FRANKLIN-OTROS-INDICES",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-GEX-DIA-TENDENCIA",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-DIA-TENDENCIA-CLASES-NUEVAS-NULAS",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1
+  },
+  {
+   "id": "F-LUXIMB-EJECUCION-TIMING",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-OPTION-ALPHA-FUTUROS",
+   "estado": "NO_REPETIR",
+   "puntaje": -4,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ROBOQUANT-BRUTO-SIN-NETO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-R-ATRPHASE-EN-R",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-A20-DESDE-2017",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-FRANKLIN-DIAS-VOLATILES",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1,
+   "intradia": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-CARRIL2-LOTE1-SIN-EVIDENCIA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1
+  },
+  {
+   "id": "F-FLUJOS-MACRO-C1",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-LOTE2-VOL",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-EXTERNAS-ESTRUCTURALES-REFUTADA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-REVERSION-CORTA-APAGADA-2018",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-COMPRESION-VOL-CRECE",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-EXTERNAS28-DUAL-THRUST",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-Z-TRANSFER-RTY",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-Z-SEVERIDAD-DOSIS-RESPUESTA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1
+  },
+  {
+   "id": "F-CONFLUENCIA-MISMA-INFORMACION",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-CRASH-VIX-INVERTIDA-REFUTADO",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1
+  },
+  {
+   "id": "F-SELECTIVIDAD-INVERSA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1
+  },
+  {
+   "id": "F-FRANKLIN-FILTRO-ATR-NO-SIRVE-POR-MES",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-CANASTA-T-R-ZBANDA-PROP",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-LUCID-GUIA-TAMANOS",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-LUCID-PERIODO-MINIS",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-LUCID-PLAN",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-PICOS-DEFENDIDOS-ES-REFUTADA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-RQ5-REGIMEN-ACTUAL",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-A20-FUERA-DEL-FORWARD",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-A20-NO-TRANSFIERE",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-RQ5-REGIMEN-ROBUSTO",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-RQ5-HOLDOUT-NO-CONCLUYENTE",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-FILTROS-CONTEXTO-SIN-FILTRO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-A20-SOLO-CORTA-HOLDOUT-TERMINAL",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-CANASTA-T-R-Z-RQ5-DIVERSIFICA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-BAJA-FRICCION-A5-BF1-BF8",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-PREAPERTURA-INTENTO0",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-PREAPERTURA-NQ-INTENTO1-SUBMINUTO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-Z-RTY-REP-COLAPSA",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-FM2-CONCRETUM-NO-REPLICA",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-RQ2-ES-NQ",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-RQ6-ES-NQ",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-C2-VBB-DBO-P80",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ES5N-NQ",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-HOBBIECODE-GANN-HILO-ORO",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-HOBBIECODE-SUPERTREND-ORO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-DUAL-THRUST-GC-X038",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-CVGAP-COMEX-CIERRE-ATRAS",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-DRC-TORI-FRICCION",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-VENDEDOR-FUNDEDSYNC-CURVAS-2022",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "literatura": 1
+  },
+  {
+   "id": "F-FS-IL-REMEDICION-V-CANDIDATA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-CAIDA-2026-PRECIO-NO-SIZING",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-ENTRADA-RETROCESO-SELECCION-ADVERSA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ESTABILIZADORES-MANANA-SIN-POTENCIA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-ESTADO-APERTURA-20S-NO-FILTRA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1
+  },
+  {
+   "id": "F-MULTIACTIVO-INDICES-ORO-NO-DIVERSIFICA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-RESCATE-25K-T-SOLA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-CARTERAS-LOCALES-INTRADIA-REDUNDANTES",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CAIDA-2026-ESTRATEGIAS-DE-LA-MANANA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-ADAPTAR-TOPE-PUNTOS-T-F",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FS-O-N-A5",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-EXTENSION-2026",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-REGLA-CARTERA-DECORRELACIONADA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-TENDENCIA-DECORRELACIONADA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TENDENCIA-NO-EQUITY-MENSUAL",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "prima": 1
+  },
+  {
+   "id": "F-CRIPTO-TENDENCIA-DECORRELACIONADA-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-TENDENCIA-DECORRELACIONADA-C",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-REGLA-CARTERA-DECORRELACIONADA-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CANASTA-CARRIL2-REPLICA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-XSMOM-STAG5D-EX-TRADFI",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-YAHOO-FUTUROS-ROLL-NO-AJUSTADO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-CRIPTO-PIT-V3-ORT",
+   "estado": "PISTA_VIVA",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-GLOBAL-VOLCOMP-M1DK",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-SUPERCARTERA-V2-MULTIFRENTE",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "amplitud": 1
+  },
+  {
+   "id": "F-GLOBAL-VOLCOMP-M1DK-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-MACRO-RISK-PREMIA-20Y",
+   "estado": "PISTA_VIVA",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-OFI-TAKER-PIT",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1
+  },
+  {
+   "id": "F-SUPERCARTERA-V3-CLEAN63M",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CANASTA-CARRIL2-HOLDOUT-A5",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": true,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MACRO-RISK-PREMIA-HOLDOUT-A5",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-PIT-V3-HOLDOUT-A5",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-OFI-HOLDOUT-A5",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-HOLDOUT-A5-NOCME-CONJUNTO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-MACRO-RISK-PREMIA-HOLDOUT-A5-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-CRIPTO-PIT-V3-HOLDOUT-A5-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-CRIPTO-OFI-HOLDOUT-A5-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-HOLDOUT-A5-NOCME-CONJUNTO-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-RATIOS-BONOS-AR-PRIMA-LEY",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1
+  },
+  {
+   "id": "F-CRIPTO-V3-2019-FUERA-DE-MUESTRA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "literatura": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-TR-NO-TRANSFIERE-EUROPA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-BONOS-ROTACION-SWING-SPREAD",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO-B",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-V3-2019-FUERA-DE-MUESTRA-B",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "literatura": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-TR-NO-TRANSFIERE-EUROPA-B",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-BONOS-ROTACION-SWING-SPREAD-B",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-FUNDING-CARRY-PIT",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1,
+   "prima": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-M1-RELVAL-EVENTOS-20Y",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MACRO-CTA-VRP-20Y",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FX-MACRO-FIX-20Y",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-EMD-VIRGEN",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-XSMOM-SPOT-2017-2019",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-VOL-LOCAL-K61",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-PRE-FOMC-LIMPIO-20Y",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-T-MECANISMO-ETF-APALANCADOS",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-OFI-PRE-2017-2020",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-MICROESTRUCTURA-PIT",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "literatura": 1,
+   "complejo": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-CRIPTO-CM4-PRE-2017-2020",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": true,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-FLUJOS-INST-20Y",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARTERA-OPERATIVA-TAMANOS-EN-VIVO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-METASIMU-V2-MOTOR-TIMING",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "busqueda": 1
+  },
+  {
+   "id": "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1
+  },
+  {
+   "id": "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-K66-MEDIDO-ETF",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1
+  },
+  {
+   "id": "F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-CARRIL2-NO-TRANSFIERE-FUERA-DE-ACCIONES",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-C2VZ-VENTAJA-NOCTURNA",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-C2VZ-GLOBEX-SESION-CME",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ORO-INTRADIA-NO-PAGA-COSTO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1
+  },
+  {
+   "id": "F-GEN-SESION2-REVERSION-SESION-NO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-EXTERNAS-ESCALA-GAUSSIAN-H4",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-GAUSSIAN-H4-NO-PAGA-FUERA-DE-INDICES",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FABRICA-F02-F19-PARIDAD-FUTUROS",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-BUILDER-PILOTO-EURUSD-H1",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "literatura": 1
+  },
+  {
+   "id": "F-METASIMU-CONFIANZA-V3",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-MINI-BUILDER-GRILLA-MASIVA-NQ-SIN-EXCESO",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-NYO-RUPTURA-INFORMA-NO-PAGA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-MINI-BUILDER-INDICES-REP",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-MINI-BUILDER-NO-TRANSFIERE",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-MOTOR-MINI-BUILDER-MEJORAS-DESC",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-PROCESO-GENERADOR-V3-SIN-VENTAJA",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "regla": 1,
+   "amplitud": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-MINI-BUILDER-TOM-VENTANA-SIN-POTENCIA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "prima": 1
+  },
+  {
+   "id": "F-MOTOR-MINI-BUILDER-INTRADIA-REFUTA",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "condicional": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-NQ-LARGOS-APERTURA-A5",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "condicional": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-EOD-MOM-M1-FRICCION",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MINI-BUILDER-STOP-V4-NO-LANZAR",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-FLUJO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-V2-FAMILIAS",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-V2-PRE2021-SPOT",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-4H",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1,
+   "complejo": 1,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-4H-PRE2021",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-CRIPTO-COMBO-HOLDOUT-A5",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-FX-STOP-USDJPY-DESC",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-MOTOR-BUILDER-REP-FX",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-CRIPTO-BUILDER-V3",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-HIBRIDO-V31D-V24H",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-PRE2021-UNIVERSO-COMPLETO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-MOTOR-PROP-RETIROS",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-SWING-PROP",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-LUXIMB-RETROCESO-EN-SECUENCIA",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1
+  },
+  {
+   "id": "F-COMBINACION-TERMINAL-C2-INTRADIA8",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FABRICA-PRIMAS-PROP-V1",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-FABRICA-PRIMAS-PROP-V2",
+   "estado": "PISTA_VIVA",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1,
+   "prima": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-FABRICA-PRIMAS-PROP-V3",
+   "estado": "NO_REPETIR",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "prima": 1
+  },
+  {
+   "id": "F-FABRICA-FRECUENTE-PROP-V4",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "prima": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-MOTOR-TIMING-DESMEDIADO-V5",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-U1-CRUZADO-HOLDOUT-20261206",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "complejo": 1
+  },
+  {
+   "id": "F-EXPLORACION-MARKETPLACE-SQX",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "busqueda": 1
+  },
+  {
+   "id": "F-TRZSF-EXPECTATIVAS-Y-DATA-HL",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TIER1A-RESCATE-A5",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MESETAS-PARES-FRANKLIN-SUB",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false
+  },
+  {
+   "id": "F-MOTOR-REGIMEN-UNIFICADO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1
+  },
+  {
+   "id": "F-TIER1B-RESCATE-A5",
+   "estado": "NO_REPETIR",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-TIER2-3-RESCATE-A5",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-CALIBRACION-GENERADOR-G3",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": false,
+   "antecedente_pos": 1
+  },
+  {
+   "id": "F-SEGUNDO-INTENTO-NQ-HOLDOUT-A5",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "busqueda": 1
+  },
+  {
+   "id": "F-RESCATE-MACRO-M5-M15",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "mecanismo": 1,
+   "regla": 1,
+   "intradia": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-N0-SEGUNDO-INTENTO-FORENSE",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "busqueda": 1,
+   "amplitud": 1,
+   "complejo": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-ZGAP-MACRO-M15-NQ",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ZGAP-M15-HOLDOUT-A5-ABIERTO",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-U1-CRUZADO-TRASLADO-20261208",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MESETAS-DECORRELACIONADAS-NO-RINDEN",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1
+  },
+  {
+   "id": "F-METODO-HOBBIECODE-H1-FRICCION",
+   "estado": "NO_REPETIR",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "condicional": 1,
+   "busqueda": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-METODO-HOBBIECODE-D1-SIN-SENAL",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "condicional": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-CATALOGO-MECANISMOS-V5-D1-SIN-COMBINACION",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "condicional": 1,
+   "busqueda": 1,
+   "literatura": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-V3C-SIN-ARTEFACTOS",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "mecanismo": 1,
+   "condicional": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-DOS-MESES-TERCERO-SIN-GANANCIA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-V3C-HOLDOUT-A6",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "complejo": 1
+  },
+  {
+   "id": "F-PRIMAS-CANASTA-HOLDOUT-A6",
+   "estado": "PISTA_VIVA",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-PRIMAS-PREMUESTRA-2006-2010",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CRIPTO-COMBO-AL-LIBRO",
+   "estado": "PISTA_VIVA",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "complejo": 1
+  },
+  {
+   "id": "F-MVC1-HOLDOUT-A6-INFORMATIVA",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": true,
+   "literatura": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-C2VZ-GLOBEX-HOLDOUT-A6",
+   "estado": "PISTA_VIVA",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": true,
+   "mecanismo": 1,
+   "intradia": 1,
+   "prima": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-PRE-FOMC-HOLDOUT-A6",
+   "estado": "PISTA_VIVA",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "intradia": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-MINI-BUILDER-K68-REFUTADO",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MINI-BUILDER-V2-CONGELADO-PISTA",
+   "estado": "NO_REPETIR",
+   "puntaje": 1,
+   "banda": "alto",
+   "contaminado": true,
+   "mecanismo": 1,
+   "busqueda": 1,
+   "prima": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS",
+   "estado": "NO_REPETIR",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-MOTOR-ESTADOS-SALIDA-SIN-NOMINADOS",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "amplitud": 1,
+   "complejo": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-MOTOR-ESTADOS-EXTREMO-EXPANSION-REFUTADA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "regla": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-CARRIL2-ETF-NO-TRANSFIERE-DESDE-2009",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": true,
+   "complejo": 1
+  },
+  {
+   "id": "F-ATH-IBS-NQ-REPLICA",
+   "estado": "PISTA_VIVA",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ATH-ATR-ORO-SIN-EVIDENCIA",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ATH-DONCHIAN-ORO-ACIERTO",
+   "estado": "PISTA_VIVA",
+   "puntaje": -3,
+   "banda": "bajo",
+   "contaminado": false,
+   "regla": 1,
+   "intradia": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-ATH-LOTE2-REFUTADAS",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1
+  },
+  {
+   "id": "F-DONCH-SOLO-ORO",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "intradia": 1,
+   "amplitud": 1,
+   "complejo": 1
+  },
+  {
+   "id": "F-DONCH-CRIPTO-M1",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": -2,
+   "banda": "bajo",
+   "contaminado": false,
+   "intradia": 1,
+   "antecedente_neg": 1
+  },
+  {
+   "id": "F-SUBASTAS-TESORO-CICLO",
+   "estado": "NO_REPETIR",
+   "puntaje": 2,
+   "banda": "alto",
+   "contaminado": false,
+   "mecanismo": 1,
+   "literatura": 1
+  },
+  {
+   "id": "F-COT-LIQUIDEZ-SEMANAL",
+   "estado": "EN_SEGUIMIENTO",
+   "puntaje": 0,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "condicional": 1,
+   "prima": 1,
+   "literatura": 1
+  },
+  {
+   "id": "F-VOLUMEN-REVERSION-DIARIA",
+   "estado": "NO_REPETIR",
+   "puntaje": -1,
+   "banda": "medio",
+   "contaminado": false,
+   "regla": 1,
+   "literatura": 1,
+   "complejo": 1
+  }
+ ]
+}

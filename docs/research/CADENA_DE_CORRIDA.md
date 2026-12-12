@@ -32,7 +32,7 @@ velas, fin de sesión o hueco; límite con fill «atraviesa». Salidas `r_<ejecu
 | explorar | `python tools/tablas.py explorar <modulo>` | R neto con costos de `edgelab/costos.py`, DESC/REP por separado, control, fricción ≤ 0,08 R, estabilidad, **nulo de la búsqueda completa** |
 | curva | `python tools/tablas.py curva <modulo> <definición> <ejecución> [filtro]` | IS / OOS / confirmación / holdout en R neto (SVG + JSON) |
 | congelar | `python tools/tablas.py congelar <modulo> hip.json --familia F <ventanas de confirmación>` | ≤ 10 hipótesis con hash, registro global, lanza la confirmación |
-| confirmar | `python tools/tablas.py confirmar <modulo> CONGELADAS_*.json` | UNA vez: BH q 0,10, sub-bloques, MDE, veredicto por regla |
+| confirmar | `python tools/tablas.py confirmar <modulo> CONGELADAS_*.json` | UNA vez: BH q 0,10, sub-bloques, MDE publicado sin veto, veredicto por regla (MDE-A1: la potencia se planea al congelar y clasifica, no descarta) |
 | holdout | `python tools/tablas.py holdout <modulo> CONGELADAS_*.json NQ:20261023:20261231 --acta <md> --p p1,…` y `confirmar_holdout` | una apertura por familia, registrada antes; Fisher con las p de desarrollo |
 
 **Campañas A5 sobre M1 largo** (HOLDOUT-A5, mismo módulo): datos con `python tools/datos.py traer M1NT8` (copia local verificada;

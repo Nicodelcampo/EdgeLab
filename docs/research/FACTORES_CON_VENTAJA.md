@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (89)
+## PISTA_VIVA (90)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
+  - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
+  - Siguiente: REP de las cuatro celdas a N fijo dentro de la cartera débil; sumarla a Carril 2 sólo como pata de la misma familia (su linaje), no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE6_DESC.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -455,10 +460,35 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (64)
+## PALANCA_DE_DISENO (69)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
+  - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
+  - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
+  - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
+- **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
+  - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
+  - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
+  - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
+- **Operar ideas sin potencia con una regla bayesiana de cartera (valor esperado neto con el prior del asignador, Kelly fraccional por incertidumbre, tope y filtro de correlación, freno en el forward) en vez de exigir confirmación estadística** (`F-CARTERA-DEBIL-SIN-CONFIRMAR`, 2026-12-12, humano)
+  - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio. Ronda 3: la ganancia escala con las ideas reales de la tanda (≈0,18 R/mes por idea real): 1 de 20 → 0,187; 1 de 40 → 0,090 R/mes, +0,104 sobre azar; el prior 0,10 sobreestimado no cuesta.
+  - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
+  - Siguiente: Medir en el forward real cuántas celdas corta el freno; medir si el costo de las ideas falsas sigue siendo ~0 con tandas de más de 20 ideas
+  - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`, `docs/research/cartera_debil_20261212/RESULTADO_R3.md`, `docs/research/cartera_debil_20261212/resultado_r3.json`
+- **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
+  - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
+  - Dónde: Todas las familias del generador sobre futuros M1 de NT8
+  - Siguiente: El asignador (edgelab/generador_prior/presupuesto.py) aplica la puerta SUBIR_N con esta potencia; priorizar mecanismos de 4 o más eventos por mes o canastas en Metals y Energy.
+  - Evidencia: `docs/research/generador_ronda2_20261211/RESULTADO_MAPA.md`, `docs/research/generador_ronda2_20261211/MAPA_POTENCIA.json`
+- **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
+  - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
+  - Dónde: Todas las familias del generador sobre futuros M1 de NT8
+  - Siguiente: El asignador (edgelab/generador_prior/presupuesto.py) aplica la puerta SUBIR_N con esta potencia; priorizar mecanismos de 4 o más eventos por mes o canastas en Metals y Energy.
+  - Evidencia: `docs/research/generador_ronda2_20261211/RESULTADO_MAPA.md`, `docs/research/generador_ronda2_20261211/MAPA_POTENCIA.json`
 - **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
   - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
@@ -850,10 +880,20 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (60)
+## EN_SEGUIMIENTO (62)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando cuando el informe ya es público** (`F-COT-LIQUIDEZ-SEMANAL`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 materias primas (GC SI HG CL NG) +0,10 desvíos/mes neto, t 0,48, MDE80 0,50, NO_CONCLUYENTE, fuente EXPOSICION (dirección al azar p 0,13). V2 financieros +0,06, t 0,39, LADO (p 0,06) pero largo siempre rinde más.
+  - Dónde: Futuros de materias primas (V1); financieros descartados (V2)
+  - Siguiente: V1: FORWARD_LO_MAS_SIMPLE con la regla congelada y e-process desde 2027-01, prioridad baja. V2: DESCARTAR.
+  - Evidencia: `docs/research/cot_liquidez_20261211/RESULTADO.md`, `docs/research/cot_liquidez_20261211/RESULTADO.json`, `docs/research/cot_liquidez_20261211/PREREGISTRO.md`
+- **Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando cuando el informe ya es público** (`F-COT-LIQUIDEZ-SEMANAL`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 materias primas (GC SI HG CL NG) +0,10 desvíos/mes neto, t 0,48, MDE80 0,50, NO_CONCLUYENTE, fuente EXPOSICION (dirección al azar p 0,13). V2 financieros +0,06, t 0,39, LADO (p 0,06) pero largo siempre rinde más.
+  - Dónde: Futuros de materias primas (V1); financieros descartados (V2)
+  - Siguiente: V1: FORWARD_LO_MAS_SIMPLE con la regla congelada y e-process desde 2027-01, prioridad baja. V2: DESCARTAR.
+  - Evidencia: `docs/research/cot_liquidez_20261211/RESULTADO.md`, `docs/research/cot_liquidez_20261211/RESULTADO.json`, `docs/research/cot_liquidez_20261211/PREREGISTRO.md`
 - **Vela H1 > 2,5 ATR(200) que cierra en su 25 % extremo, entrada a favor con stop 0,5 % y objetivo 3,5 % (plantilla AlgoTradingHub) en futuro GC** (`F-ATH-ATR-ORO-SIN-EVIDENCIA`, 2026-12-09, humano)
   - Efecto: DESC A5 2008–2025: +0,081 R neto (n 1.379, IC90 −0,05/+0,23, p 0,16, MDE 0,21); placebo con la misma geometría +0,032 (p 0,23); 2018+ +0,02. Los costos se llevan la mitad del bruto. El resultado de la plataforma (CFD sin swap) es mayormente geometría 1:7 en oro alcista
   - Dónde: GC futuro, H1 UTC
@@ -1155,10 +1195,45 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (110)
+## NO_REPETIR (121)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda, intradía, condicional, complejidad, antecedente) sumado al tipo económico/regla para ordenar ideas antes de probarlas** (`F-TRIAGE-SENALES-TEXTO-NO-SUMAN`, 2026-12-12, humano)
+  - Efecto: FACTORES, 185 ideas: AUC 0,636 contra 0,638 del tipo solo; fuera de tiempo 0,54 contra 0,64. Filtrar la banda baja pierde 17 de 70 ideas que siguieron. Pesos ajustados: 0,48 fuera de tiempo.
+  - Dónde: Prior del generador
+  - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
+- **Prima de los días de anuncios macro (Savor y Wilson 2013): largo ES y RTY sólo en días de CPI, PPI y empleo sin FOMC** (`F-ANUNCIOS-MACRO-DIAS`, 2026-12-12, sesion)
+  - Efecto: DESC 144 meses: −0,090 desvíos/mes neto, t −0,56, Sharpe −0,16 (IC90 −0,56 a 0,26), MDE80 0,40, NO_GANA. Bruto por evento ES +0,0005 y RTY −0,071 contra 0,10 publicado; costo medido ES 0,053. No le gana a días al azar (p 0,47).
+  - Dónde: ES y RTY (y bonos ZN ZB como contraste), meses DESC 2006–2026
+  - Siguiente: DESCARTAR. Lección para el asignador: usar el efecto publicado encogido y el costo con el desvío medido.
+  - Evidencia: `docs/research/anuncios_macro_20261212/RESULTADO.md`, `docs/research/anuncios_macro_20261212/RESULTADO.json`, `docs/research/anuncios_macro_20261212/PREREGISTRO.md`
+- **Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda, intradía, condicional, complejidad, antecedente) sumado al tipo económico/regla para ordenar ideas antes de probarlas** (`F-TRIAGE-SENALES-TEXTO-NO-SUMAN`, 2026-12-12, humano)
+  - Efecto: FACTORES, 185 ideas: AUC 0,636 contra 0,638 del tipo solo; fuera de tiempo 0,54 contra 0,64. Filtrar la banda baja pierde 17 de 70 ideas que siguieron. Pesos ajustados: 0,48 fuera de tiempo.
+  - Dónde: Prior del generador
+  - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
+- **Carry de futuros (Koijen y otros 2018) medido con el salto del empalme de contratos en M1, signo temporal, 14 mercados y 5 clases** (`F-CARRY-FUTUROS-EMPALME`, 2026-12-12, sesion)
+  - Efecto: DESC: −0,19 desvíos/mes neto, t −0,92, p 0,82, Sharpe −0,27 (IC 90 −0,71 a 0,18), MDE80 0,51: NO_GANA. Bruto 0,052 por mercado y mes contra costo 0,041; signo al azar p 0,77; dosis carry alto +0,16.
+  - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG
+  - Siguiente: Ninguno con este dato. Sólo con la curva de dos contratos vivos a la vez, como familia nueva.
+  - Evidencia: `docs/research/carry_futuros_20261212/RESULTADO.md`, `docs/research/carry_futuros_20261212/RESULTADO.json`, `docs/research/carry_futuros_20261212/PREREGISTRO.md`
+- **Encoger el bruto esperado de una idea con un factor medido por familia o por clase de activo (bruto medido / bruto esperado en ideas ya corridas) para decidir si pasa la puerta de costo** (`F-TRIAGE-FACTOR-FAMILIA-NO-ORDENA`, 2026-12-12, humano)
+  - Efecto: 37 celdas DESC de los lotes 4 a 6, 12 familias: AUC 0,75 del triage de hoy contra 0,62 con factor por familia y 0,47 por clase (bootstrap por familia, P(mejora) 0,12 y 0,03). Factor global −0,40: el bruto medido cae a cero o abajo, no al 42 % del publicado.
+  - Dónde: Asignador del generador (presupuesto.bruto_puerta); toda idea publicada antes de pre-registrarse
+  - Siguiente: No usar factor por familia; medir el bruto de cada idea en meses de calibración (bruto_calibracion) y contar con 3 a 5 veces menos confirmaciones que la suma de β
+  - Evidencia: `docs/research/triage_encogimiento_20261212/RESULTADO.md`, `docs/research/triage_encogimiento_20261212/resultado.json`
+- **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
+  - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
+  - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
+  - Siguiente: FORWARD_REGLA de V1 congelada, leyendo aparte la parte fuera de fin de mes; para potencia, canasta pre-especificada con ZT/ZF y bonos de otros países con sus propias subastas, no más ventanas sobre ZN/ZB. V2 no se sigue.
+  - Evidencia: `docs/research/subastas_tesoro_20261211/RESULTADO.md`, `docs/research/subastas_tesoro_20261211/RESULTADO.json`, `docs/research/subastas_tesoro_20261211/PREREGISTRO.md`
+- **Reversión de un día después de una sesión con volumen anormal alto (Campbell, Grossman y Wang 1993; Llorente, Michaely, Saar y Wang 2002), en futuros** (`F-VOLUMEN-REVERSION-DIARIA`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 metales y energía (GC SI HG CL NG) −0,31 desvíos/mes neto, t −2,10, IC90 del Sharpe −1,16 a −0,14, NO_GANA. V2 tasas y monedas (ZN ZB 6E 6B) −0,18, t −1,28, IC90 −0,79 a 0,05, NO_GANA. MDE80 0,36 y 0,35. En V2 el bruto por evento es positivo (ZN +0,08, ZB +0,05) pero el costo base es 0,12 a 0,13.
+  - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
+  - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
+  - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
@@ -1184,6 +1259,26 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ZN ZB, M1 NT8, DESC A5 2006–2026, 616 rachas de subastas de cupón
   - Siguiente: Un evento de calendario en bonos cerca del fin de mes se separa del fin de mes antes de contarse como mecanismo propio; suma descriptivo, no independiente, a TESOROS_FIN_DE_MES
   - Evidencia: `docs/research/literatura_subasta_tesoro_20261211/RESULTADO.md`
+- **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
+  - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
+  - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
+  - Siguiente: FORWARD_REGLA de V1 congelada, leyendo aparte la parte fuera de fin de mes; para potencia, canasta pre-especificada con ZT/ZF y bonos de otros países con sus propias subastas, no más ventanas sobre ZN/ZB. V2 no se sigue.
+  - Evidencia: `docs/research/subastas_tesoro_20261211/RESULTADO.md`, `docs/research/subastas_tesoro_20261211/RESULTADO.json`, `docs/research/subastas_tesoro_20261211/PREREGISTRO.md`
+- **Reversión de un día después de una sesión con volumen anormal alto (Campbell, Grossman y Wang 1993; Llorente, Michaely, Saar y Wang 2002), en futuros** (`F-VOLUMEN-REVERSION-DIARIA`, 2026-12-11, sesion)
+  - Efecto: DESC: V1 metales y energía (GC SI HG CL NG) −0,31 desvíos/mes neto, t −2,10, IC90 del Sharpe −1,16 a −0,14, NO_GANA. V2 tasas y monedas (ZN ZB 6E 6B) −0,18, t −1,28, IC90 −0,79 a 0,05, NO_GANA. MDE80 0,36 y 0,35. En V2 el bruto por evento es positivo (ZN +0,08, ZB +0,05) pero el costo base es 0,12 a 0,13.
+  - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
+  - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
+  - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
+- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
+  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
+  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
+  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
+  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
+- **Control al azar contra cero con sorteo por días enteros como regla de confirmación (Z_ctrl / Z_rec) en lugar del p por signo de sesión de E0** (`F-EVALUADOR-CONTROL-DIAS-CERO`, 2026-12-11, EVALUADOR_NULLIUS_DIAS_20261211)
+  - Efecto: Potencia +0,028 [0,000, +0,058] sobre E0 a 0,10 R; falsos +0,035 en los dos nulos (neto_cero 0,061 → 0,096). Corregir el control cuesta 0,093 de la potencia de N_ctrl: casi toda venía de comparar contra el promedio de la forma
+  - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
+  - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
+  - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
@@ -1710,10 +1805,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (11)
+## SIN_FACTOR (12)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Catálogo v1 de condiciones baratas (PR 216): frecuencia y redundancia entre mercados de cada condición, sin leer retornos** (`F-CATALOGO-CONDICIONES-FRECUENCIA`, 2026-12-12, sesion)
+  - Efecto: Insumo de proceso, no prueba: dice qué condiciones tienen episodios independientes suficientes por mes (abre_fuera_rango, cierre_extremo, gap_grande, racha_3, nr7, noche_estrecha aptas en canasta de 14). Asentado al integrar el PR 216 en la ronda 2 (PR 211) porque el lector de las tandas T1/T2 lo reutiliza.
+  - Dónde: 14 futuros NT8 M1, sólo DESC de A5 hasta 2026-07-31
+  - Siguiente: Usar las condiciones aptas en lotes pre-registrados (tandas T1/T2 de ideas baratas); no es evidencia de dirección
+  - Evidencia: `docs/research/catalogo_condiciones_20261212/RESULTADO.md`, `docs/research/catalogo_condiciones_20261212/CATALOGO_CONDICIONES.json`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC
