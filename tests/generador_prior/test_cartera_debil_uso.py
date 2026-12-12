@@ -15,7 +15,7 @@ def test_elegibles_saca_solo_costo_alto_y_mantiene_las_sin_potencia():
     cs = [P.Candidata("a", "economico", 0.9), P.Candidata("b", "regla", 0.1),
           P.Candidata("c", "economico", 0.9, bruto_evento=0.1, costo_evento=0.1)]
     ids = [c.id for c in U.elegibles(cs)]
-    assert ids == ["a", "b"] and cs[1].calc["decision"] == "SUBIR_N"
+    assert ids == ["a", "b"] and cs[1].calc["decision"] == "VALOR_ESPERADO"   # SUBIR_N hasta MDE-A1 (2026-12-12)
 
 
 def test_armar_cartera_es_la_regla_medida_con_pi_por_candidata():

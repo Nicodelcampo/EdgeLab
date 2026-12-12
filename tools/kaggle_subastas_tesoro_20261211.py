@@ -5,6 +5,7 @@
 
 Lee sólo meses DESC de A5 de ZN y ZB (el filtro y el lector son los del mapa de potencia, script_kaggle_enviado.py), con el calendario
 de subastas incrustado. Imprime el resultado entre RES_INICIO y RES_FIN.
+K68: excluye — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
 """
 import csv, re, sys
 from pathlib import Path

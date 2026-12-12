@@ -1,0 +1,203 @@
+{
+ "fuente": "Kaggle nicolasbuttaro/edgelab-carry-futuros-20261212 (kernel 151439650), bloque RES_INICIO..RES_FIN del log",
+ "script_md5": "05cd040b41655223e75806ec341f5723",
+ "commit_generador": "c9ef5b753",
+ "commit_registro": "b33026cd4",
+ "mercados": {
+  "ES": {
+   "dias": 2745,
+   "rolls": 52,
+   "primera": 20060127,
+   "ultima": 20260731,
+   "meses_con_senal": 0.6944,
+   "fraccion_largo": 0.64,
+   "carry_mediano": 0.002407
+  },
+  "NQ": {
+   "dias": 2746,
+   "rolls": 52,
+   "primera": 20060127,
+   "ultima": 20260731,
+   "meses_con_senal": 0.6736,
+   "fraccion_largo": 0.4639,
+   "carry_mediano": -0.000197
+  },
+  "YM": {
+   "dias": 2732,
+   "rolls": 52,
+   "primera": 20060127,
+   "ultima": 20260731,
+   "meses_con_senal": 0.6944,
+   "fraccion_largo": 0.66,
+   "carry_mediano": 0.003342
+  },
+  "RTY": {
+   "dias": 1204,
+   "rolls": 21,
+   "primera": 20170801,
+   "ultima": 20260731,
+   "meses_con_senal": 0.2847,
+   "fraccion_largo": 0.3659,
+   "carry_mediano": -0.00298
+  },
+  "EMD": {
+   "dias": 2679,
+   "rolls": 52,
+   "primera": 20060131,
+   "ultima": 20260731,
+   "meses_con_senal": 0.7014,
+   "fraccion_largo": 0.495,
+   "carry_mediano": -5.43e-05
+  },
+  "6E": {
+   "dias": 2748,
+   "rolls": 52,
+   "primera": 20060131,
+   "ultima": 20260731,
+   "meses_con_senal": 0.6875,
+   "fraccion_largo": 0.2525,
+   "carry_mediano": -0.002195
+  },
+  "6B": {
+   "dias": 2613,
+   "rolls": 50,
+   "primera": 20060131,
+   "ultima": 20260731,
+   "meses_con_senal": 0.7014,
+   "fraccion_largo": 0.5149,
+   "carry_mediano": -0.000186
+  },
+  "ZN": {
+   "dias": 2800,
+   "rolls": 42,
+   "primera": 20060131,
+   "ultima": 20260731,
+   "meses_con_senal": 0.6806,
+   "fraccion_largo": 0.7551,
+   "carry_mediano": 0.002113
+  },
+  "ZB": {
+   "dias": 2134,
+   "rolls": 33,
+   "primera": 20110125,
+   "ultima": 20260731,
+   "meses_con_senal": 0.5278,
+   "fraccion_largo": 0.7632,
+   "carry_mediano": 0.00611
+  },
+  "GC": {
+   "dias": 2461,
+   "rolls": 61,
+   "primera": 20080225,
+   "ultima": 20260731,
+   "meses_con_senal": 0.7361,
+   "fraccion_largo": 0.0755,
+   "carry_mediano": -0.003825
+  },
+  "SI": {
+   "dias": 2488,
+   "rolls": 49,
+   "primera": 20080225,
+   "ultima": 20260731,
+   "meses_con_senal": 0.5764,
+   "fraccion_largo": 0.2651,
+   "carry_mediano": -0.004289
+  },
+  "HG": {
+   "dias": 1945,
+   "rolls": 38,
+   "primera": 20120322,
+   "ultima": 20260731,
+   "meses_con_senal": 0.4514,
+   "fraccion_largo": 0.2,
+   "carry_mediano": -0.004776
+  },
+  "CL": {
+   "dias": 2195,
+   "rolls": 126,
+   "primera": 20080917,
+   "ultima": 20260731,
+   "meses_con_senal": 0.7014,
+   "fraccion_largo": 0.3762,
+   "carry_mediano": -0.003509
+  },
+  "NG": {
+   "dias": 2302,
+   "rolls": 126,
+   "primera": 20080724,
+   "ultima": 20260731,
+   "meses_con_senal": 0.7153,
+   "fraccion_largo": 0.2039,
+   "carry_mediano": -0.01461
+  }
+ },
+ "meses_desc": 144,
+ "pregunta1": {
+  "meses": 144,
+  "r_mes": -0.18886,
+  "sd_mes": 2.46319,
+  "t": -0.92008,
+  "p_boot": 0.8247,
+  "meses_pos": 0.4375,
+  "r_mes_adverso": -0.22867,
+  "sharpe_anual": -0.2656,
+  "ic90_sharpe": [
+   -0.70677,
+   0.18242
+  ],
+  "mde80_mes": 0.51039,
+  "meses_sin_posicion": 2,
+  "cambios_mes_por_mercado": {
+   "ES": 0.3125,
+   "NQ": 0.3611,
+   "YM": 0.3125,
+   "RTY": 0.1319,
+   "EMD": 0.3542,
+   "6E": 0.3611,
+   "6B": 0.3611,
+   "ZN": 0.3542,
+   "ZB": 0.2569,
+   "GC": 0.2292,
+   "SI": 0.3611,
+   "HG": 0.2639,
+   "CL": 0.4097,
+   "NG": 0.4028
+  },
+  "por_mercado": {
+   "ES": 0.108,
+   "NQ": 0.0857,
+   "YM": 0.3114,
+   "RTY": 0.0117,
+   "EMD": -0.0675,
+   "6E": 0.2438,
+   "6B": 0.2457,
+   "ZN": -0.4622,
+   "ZB": 0.176,
+   "GC": -0.2862,
+   "SI": -0.5028,
+   "HG": 0.235,
+   "CL": 0.2227,
+   "NG": -0.1718
+  },
+  "por_clase": {
+   "Equity_US": 0.15107,
+   "FX": 0.16038,
+   "Rates": -0.26173,
+   "Metals": -0.45271,
+   "Energy": 0.06617
+  },
+  "bruto_mes_por_mercado": 0.052167,
+  "costo_mes_por_mercado": 0.041495,
+  "pasa_p005": false
+ },
+ "pregunta2": {
+  "largo_siempre_r_mes": 0.021601,
+  "signo_azar_media": -0.06339,
+  "signo_azar_p": 0.77,
+  "tendencia_12m_r_mes": -0.11425,
+  "corr_mensual_con_tendencia": 0.27384,
+  "acuerdo_con_tendencia": 0.59699,
+  "dosis_carry_alto_r_mes": 0.15801
+ },
+ "lectura": "NO_GANA"
+}

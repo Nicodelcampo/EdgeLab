@@ -18,7 +18,7 @@ clase sobrevive 5/12 y a otra clase 0/6 (PR 205).
 
 | # | Acción | Estado | Beneficio | Costo |
 |---|---|---|---|---|
-| 1 | Asignador de presupuesto: π (tasa base por tipo u origen) × β (potencia medida antes) → CORRER / SUBIR_N / BAJA_PRIOR, FDR de una confirmación | hecho: `edgelab/generador_prior/presupuesto.py` + tests | alto: deja de gastar REP en pruebas sin potencia o con prior que no alcanza | nulo en cómputo |
+| 1 | Asignador de presupuesto: π (tasa base por tipo u origen) × β (potencia medida antes) → CORRER / VALOR_ESPERADO / BAJA_PRIOR / COSTO_ALTO, FDR de una confirmación | hecho: `edgelab/generador_prior/presupuesto.py` + tests | alto: no gasta REP en confirmaciones que no pueden ganar; lo sin potencia va a la cartera de ventajas débiles en vez de descartarse | nulo en cómputo |
 | 2 | Tasa base v2 por tipo de hipótesis; descarta la «tasa de observaciones de Nico» (artefacto de regex) | hecho: `TASA_BASE_V2.md`, `tools/tasa_base_v2.py` | alto: corrige el reparto del presupuesto | nulo |
 | 3 | Mapa de potencia y N efectivo por clase con los 14 futuros (sólo DESC) | corriendo en Kaggle (`edgelab-mapa-potencia-20261211`) | alto: dice qué canasta y qué frecuencia pueden confirmar algo | 1 corrida |
 | 4 | Estadístico de la pregunta 1 elegido antes de la REP por la forma de los pagos (media recortada contra control recortado si hay colas o días de noticia); concentración publicada en la pregunta 2 | hecho: `concentracion.py`, `EVALUADOR_NULLIUS.md` | medio: +7 a +13 puntos de potencia con colas, mismo falso | nulo |
@@ -34,8 +34,8 @@ clase sobrevive 5/12 y a otra clase 0/6 (PR 205).
 el MDE se publica y sólo separa `NO_GANA` de `NO_CONCLUYENTE`. La puerta de `analizar_tabla.confirmar` es anterior y frena después
 de ver un resultado significativo, que es justo cuando no sirve: el banco mide que corta la potencia de 0,38 a 0,16 y el falso del
 mundo realista sólo baja de 0,015 a 0. Decisión: las campañas nuevas leen con LECTURA-A1 y ponen la potencia ANTES de gastar la REP
-(asignador, `SUBIR_N` si β < 0,5). Las campañas ya pre-registradas se leen con su regla declarada (LECTURA-A1 no reabre veredictos).
-No hace falta enmienda nueva. Cambiaría si el banco con REP real (2/7) mide un falso por familia > 0,05 en el mundo realista sin la puerta.
+(asignador: con β < 0,5 la clasifica `VALOR_ESPERADO`, no la descarta). Las campañas ya pre-registradas se leen con su regla declarada (LECTURA-A1 no reabre veredictos).
+Aplicado como enmienda MDE-A1 (aprobada por Nico el 2026-12-12, `docs/incidents/AMENDMENT_MDE-A1_2026-12-12.md`). Cambiaría si el banco con REP real (2/7) mide un falso por familia > 0,05 en el mundo realista sin la puerta.
 
 **Metamodelo.** Sólo ordena qué k candidatas se congelan; k y el conteo no cambian, y se entrenó sólo con el banco (DESC). Pero pesa
 `fric_r` con signo positivo, que el propio PR 210 marca como artefacto del mundo realista. Decisión: se adopta como orden en
@@ -78,7 +78,7 @@ de su libro. Dos huecos:
 
 1. **La potencia se planea a 0,05 y se confirma al nivel LORD++.** El banco y el mapa miden a 0,05; las aperturas de 2026 se
    decidieron a 0,004–0,011. Una potencia de 0,80 a 0,05 es 0,43 a 0,004. El asignador ya traslada la potencia al nivel real
-   (`potencia_a_alfa`) y la puerta `SUBIR_N` se aplica ahí. Hecho en esta rama.
+   (`potencia_a_alfa`) y la clasificación por potencia (`VALOR_ESPERADO`) se aplica ahí. Hecho en esta rama.
 2. **No hay presupuesto entre familias.** Cada familia empieza su propio LORD++ con α 0,05: con cientos de familias, alguna
    confirmación es esperable por azar. Cerrar eso cambia cómo se lee un veredicto, así que es una enmienda y necesita la firma de
    Nico: borrador en `ENMIENDA_MULTIPLICIDAD_GLOBAL_BORRADOR.md`. Nada de esta ronda depende de que se firme.
@@ -100,9 +100,33 @@ Detalle en `RESULTADO_MAPA.md`. Lo que cambia en las decisiones:
 | Subastas del Tesoro (ZN/ZB) | sin forward propio (ver `docs/research/subastas_tesoro_20261211/`) | — |
 | COT liquidez, 14 futuros | V1 FORWARD_LO_MAS_SIMPLE, V2 DESCARTAR | datos con rezago de publicación necesitan un prior de que el efecto dura más que el rezago; señales semanales piden 10 o más mercados |
 | Volumen anormal y reversión, 9 futuros | NO_GANA en las dos canastas, DESCARTAR | **puerta de costo**: el bruto esperado por evento tiene que llegar al doble del costo ida y vuelta |
+| Anuncios macro (CPI, PPI, empleo), ES y RTY, 2026-12-12 | NO_GANA (Sharpe −0,16, IC90 hasta 0,26), DESCARTAR, NO_REPETIR | el bruto publicado (0,10 por evento, muestra pre-2009) se midió en 0 y el costo en ES salió 0,053 contra 0,032 declarado: la puerta tiene que usar el efecto encogido (aviso del PR 217) y el costo con el desvío medido, y contar eventos con el lector calibrado |
 
 **Puerta de costo (`COSTO_ALTO`), hecha en esta rama.** La candidata declara su bruto esperado por evento (del paper o de una
 medición previa, en desvíos del horizonte) y el costo por evento sale de `edgelab/costos.py` (`costo_evento_desvios`, que respeta K33:
 un spread estimado sólo vale dentro de un pre-registro que lo declare). Si el bruto no llega a `MULT_COSTO` = 2 veces el costo, el
 asignador no gasta la prueba y pide alargar la tenencia o abaratar la ejecución primero. Se aplica antes que la puerta de potencia,
 porque es más barata y no necesita el mapa. Con esta puerta, la canasta de tasas del lote de volumen no se habría corrido.
+
+**Quinto lote, carry por saltos de roll (14 futuros, mensual).** Pre-registrado en `docs/research/carry_futuros_20261212/`; con el
+efecto publicado pasa la puerta (β 0,58, FDR 0,44, costo ≈ 0,02 por mes contra bruto ≈ 0,35); con el efecto encogido quedaría en
+VALOR_ESPERADO. Es de baja rotación, así que el costo no lo mata como a los dos lotes anteriores.
+Resultado (2026-12-12, `carry_futuros_20261212/RESULTADO.md`): **NO_GANA** (−0,19 desvíos/mes, Sharpe −0,27, IC 90 −0,71 a 0,18). El
+bruto medido fue 0,052 por mercado y mes contra 0,041 de costo, no los 0,35 esperados: el salto del empalme de M1 mide mal el carry.
+Lección para la puerta de costo: el bruto esperado que se declara tiene que salir de la señal construida con nuestro dato (un año de
+desarrollo alcanza), no del paper; con el bruto del paper la puerta dejó pasar una candidata que con el bruto propio no pasaba. Hecho en esta rama: `Candidata.bruto_calibracion`
+(`presupuesto.bruto_puerta`) toma el menor entre el bruto declarado y el medido con nuestro dato en meses de calibración que el
+pre-registro saca de la muestra de prueba y cuenta en sus k pruebas; sólo endurece la puerta.
+
+**Sexto lote, ideas baratas T1/T2 sobre 14 futuros (DESC).** Resultado (2026-12-12, `ideas_baratas_20261212/RESULTADO_LOTE6_DESC.md`):
+1 GANA de 32 celdas (IBS__ES), 25 NO_CONCLUYENTE y 6 NO_GANA; media igual peso −0,058 R/op. Lo que gana es la transferencia de una regla ya
+replicada (IBS de NQ), no una idea nueva; las reversiones de shock en metales y energía pierden con t < −2. Lección para el generador: el
+prior que más pagó fue «regla ya replicada en un mercado, llevada a su clase», y el que menos, «reversión que funciona en índices, llevada a
+commodities». El banco de ideas baratas debería ordenar por esa distancia al antecedente antes de gastar pruebas.
+
+**Séptimo lote, REP de las mismas 32 celdas (lectura única).** Resultado (2026-12-12, `ideas_baratas_20261212/RESULTADO_LOTE7_REP.md`):
+1 GANA (TEMPORADA_RESULTADOS__RTY), 25 NO_CONCLUYENTE, 4 NO_GANA; 18 de 30 celdas conservan el signo y 10 de las 15 positivas en DESC
+siguen positivas. IBS replica en signo en los cuatro índices. La cartera débil con DESC+REP queda en 3 celdas (IBS__ES, IBS__RTY y un
+peso mínimo en la temporada de resultados de RTY); la refutación por placebo tumba al lote B de commodities. Confirma la lección del lote 6:
+lo que sobrevive es lo que tenía antecedente replicado. Para el generador, el embudo de ideas baratas costó 0 pruebas nuevas en REP y dejó
+una cartera operable en el forward; falta el lector de operaciones del forward por celda para congelarla.

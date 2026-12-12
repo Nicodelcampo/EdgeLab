@@ -12,16 +12,22 @@ Antes de gastar una prueba (y la REP de A5) pregunta tres cosas por candidata y 
 
   κ  costo por evento contra bruto esperado por evento, los dos en desvíos del retorno del horizonte de tenencia:
      el bruto sale del paper o de una medición previa declarada, el costo de `edgelab/costos.py`.
+     Si la candidata declara además `bruto_calibracion` (el bruto de la señal tal como la construye NUESTRO dato, medido en meses
+     de calibración que el pre-registro saca de la muestra de prueba y cuenta dentro de sus k pruebas), la puerta usa el menor de
+     los dos: la calibración sólo puede endurecer la puerta, nunca dejar pasar lo que el paper no deja. CARRY_FUTUROS (2026-12-12)
+     pasó la puerta con el bruto del paper (≈ 0,35) y midió 0,05 contra 0,04 de costo: el salto del empalme medía mal el carry.
 
 Con eso calcula el FDR de una confirmación, α(1−π) / (α(1−π) + βπ), y el valor por unidad de costo,
-π·β·pago / costo. Decide, ANTES de mirar resultados:
+π·β·pago / costo. Decide, ANTES de mirar resultados (sólo el costo descarta; la potencia y el prior clasifican):
 
   COSTO_ALTO   el bruto esperado por evento no llega a MULT_COSTO veces el costo ida y vuelta: no se gasta la prueba;
                alargar la tenencia o buscar ejecución más barata antes (VOLUMEN_REVERSION 2026-12-11: en ZN y ZB el bruto
                fue 0,05 a 0,08 desvíos contra 0,12 a 0,13 de costo, y la prueba se gastó para aprender eso).
-  SUBIR_N      β < 0,5: no se gasta la prueba. Primero más muestra (canasta de la misma clase,
-               más historia DESC, más frecuencia). Es la puerta de potencia puesta antes de la REP y
-               no después de un resultado (LECTURA-A1: GANA = pasa BH; el MDE se publica).
+  VALOR_ESPERADO  β < 0,5: no se descarta, se clasifica. Una confirmación no puede ganarla, así que no se gasta
+               como prueba de confirmación: su ruta es la cartera de ventajas débiles, que la juzga por valor esperado
+               neto después de costos (Nico, 2026-12-12: «La mayoría no tendrá potencia y eso lo sabemos. Se puede ser
+               rentable igual.»; enmienda MDE-A1). Sumar muestra (canasta de la misma clase, más historia DESC, más
+               frecuencia) la pasa a CORRER. Hasta el 2026-12-12 esta categoría se llamaba SUBIR_N y frenaba.
   BAJA_PRIOR   con β suficiente, una confirmación seguiría siendo más probablemente falsa que real
                (FDR > 0,5): la fuente no alcanza; buscar hipótesis con mecanismo económico.
   CORRER       el resto, en orden de valor por costo, hasta agotar el presupuesto declarado.
@@ -81,6 +87,7 @@ class Candidata:
     pago: float = 1.0               # valor relativo si es real (capacidad, frecuencia)
     k_pruebas: int = 1
     bruto_evento: float | None = None   # bruto esperado por evento, en desvíos del horizonte (fuente declarada en `nota`)
+    bruto_calibracion: float | None = None  # bruto con nuestro dato en meses de calibración excluidos de la prueba (sólo endurece)
     costo_evento: float | None = None   # costo ida y vuelta por evento, en las mismas unidades (costo_evento_desvios)
     nota: str = ""
     calc: dict = field(default_factory=dict)
@@ -101,23 +108,30 @@ def fdr_confirmacion(alfa: float, beta: float, pi: float) -> float:
 def evaluar(c: Candidata, deflactor: float | None = None) -> Candidata:
     pi = prior(c, deflactor)
     fdr = fdr_confirmacion(c.alfa, c.potencia, pi)
-    if c.bruto_evento is not None and c.costo_evento is not None and c.bruto_evento < MULT_COSTO * c.costo_evento:
+    bruto = bruto_puerta(c)
+    if bruto is not None and c.costo_evento is not None and bruto < MULT_COSTO * c.costo_evento:
         dec = "COSTO_ALTO"
     elif c.potencia < BETA_MIN:
-        dec = "SUBIR_N"
+        dec = "VALOR_ESPERADO"
     elif fdr > FDR_MAX:
         dec = "BAJA_PRIOR"
     else:
         dec = "CORRER"
-    c.calc = dict(pi=round(pi, 4), fdr=round(fdr, 3), valor=round(pi * c.potencia * c.pago / max(c.costo, 1e-9), 5), decision=dec)
+    c.calc = dict(pi=round(pi, 4), fdr=round(fdr, 3), valor=round(pi * c.potencia * c.pago / max(c.costo, 1e-9), 5), decision=dec, bruto_puerta=bruto)
     return c
+
+
+def bruto_puerta(c: Candidata) -> float | None:
+    """Bruto que usa la puerta COSTO_ALTO: el menor entre el declarado (paper achicado) y el de calibración con nuestro dato."""
+    vals = [b for b in (c.bruto_evento, c.bruto_calibracion) if b is not None]
+    return min(vals) if vals else None
 
 
 def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor: float | None = None) -> list[Candidata]:
     """Evalúa y ordena: primero CORRER por valor; marca FUERA_DE_PRESUPUESTO lo que no entra en k pruebas."""
     for c in cands:
         evaluar(c, deflactor)
-    orden = {"CORRER": 0, "SUBIR_N": 1, "BAJA_PRIOR": 2, "COSTO_ALTO": 3}
+    orden = {"CORRER": 0, "VALOR_ESPERADO": 1, "BAJA_PRIOR": 2, "COSTO_ALTO": 3}
     cands = sorted(cands, key=lambda c: (orden[c.calc["decision"]], -c.calc["valor"]))
     usado = 0
     for c in cands:
