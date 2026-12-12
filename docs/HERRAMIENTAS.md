@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1033 scripts.
+1034 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -399,6 +399,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/filtro_picos_a5.py` | FILTRO-PICOS con la partición A5 (pre-registro docs/research/filtro_picos_20261118/PREREGISTRO.md): análisis PAREADO por gatillo. |
 | `tools/filtros_contexto.py` | FILTROS-CONTEXTO (2026-11-20): ¿algún indicador de contexto diario (VIX, VVIX, GEX, DIX, SKEW, estructura VIX9D/VIX, COT) separa |
 | `tools/filtros_masivos_correr.py` | Filtros masivos, lote 1 (series ATH con operaciones DESC guardadas): adaptador, tablas de condiciones y medición. |
+| `tools/filtros_masivos_rep.py` | Confirmación en REP (una lectura) del nominado del lote 2: T-NQ sin `noche_estrecha` (PREREGISTRO_REP_T_NOCHE.md). |
 | `tools/filtros_masivos_universo.py` | Universo de estrategias y matriz de filtros para FILTROS_MASIVOS (2026-12-12). Sin datos de mercado ni resultados: sólo |
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
 | `tools/firma_regimen_generador.py` | Firma de régimen del generador sobre un pool as-of (Pool B): ¿lo elegido rinde más que lo elegido al azar, y cómo decae? |
