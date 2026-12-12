@@ -9,6 +9,8 @@ Orden dentro de la corrida: (1) DESC, como el lote 10: efecto de desarrollo, sd 
 cuenta sesiones REP, no lee velas de REP), y su plan de potencia MDE-A1 (`analizar_tabla.potencia_replica`); (2) recién después lee las
 velas REP y prueba. Error agrupado por mes, p unilateral por inversión de signo por mes (`banco_eventos.estabilidad`, 5 bloques).
 Se reutiliza todo del lote 10 (Velas, som_nq, som_sin_trail, media_agrupada) y del lote 9 (leer_desc, sesiones_empalme, FRIC).
+K68: excluye — como en el lote 10, toda operación cuya sesión CME es la de un empalme (`roll_nt8.detectar_rolls`, vía
+`lote9.sesiones_empalme`) se descarta, en DESC y en REP; ninguna operación cruza un roll.
 
   python tools/lote10_som_rep.py sesiones --write      # config/lote10_som_rep_sesiones.json (tramos REP, días hábiles, hasta 2026-09-30)
   python tools/lote10_som_rep.py correr <parquet de NQ> SALIDA
