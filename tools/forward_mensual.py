@@ -62,6 +62,15 @@ FABRICA_PRIMAS = [dict(id=i, regla=f"{mod}::{fn} con sus parámetros por defecto
                       ("FAM_BONOS_METALES_MOM_ACTIVO", "edgelab/fabrica_frecuente_prop_v4.py", "generar_bonos_metales_mom_activo",
                        "docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md"))]
 
+# 2026-12-12: reversión tras un shock de rango en metales (GC, SI, HG), tenencia de 10 sesiones, a papel SIN subir la confianza (pedido de
+# Nico vía el hilo del PR 218). En DESC no pasó E0: placebo de momento p 0,038, neto p 0,138 (+0,13 desvíos por operación, IC 95 %
+# −0,11 a +0,37), 0,9 operaciones por mes. Candidata débil de cartera; no cuenta como hallazgo y no da tamaño.
+SHOCK_METALES = dict(id="E0_T2_SHOCK_REV_K10_METALES",
+                     regla="edgelab/discovery/e0_canastas.py, canasta (SHOCK_REV, 10, METALES) con sus fronteras y costos canónicos",
+                     nivel="PISTA (sin tamaño)",
+                     refuta="IC 95 % del neto por operación debajo de +0,02 desvíos o e-proceso por futilidad",
+                     origen="docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md")
+
 
 def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -100,7 +109,7 @@ def foto(mes: str | None = None) -> dict:
     motor = json.loads(motor_f.read_text(encoding="utf-8"))[motor_k]
     f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
              sha_libro=_sha(LIBRO), sha_motor=_sha(motor_f), motor_origen=motor_f.relative_to(ROOT).as_posix(), edges=edges,
-             motor_v3c=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
+             motor_v3c=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS, SHOCK_METALES])
     DIR.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
     with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:

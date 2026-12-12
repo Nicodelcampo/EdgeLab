@@ -82,7 +82,9 @@ literatura, no de datos).
 
 - Lo que sigue de la decisión: las dos `FORWARD_LO_MAS_SIMPLE` no tienen nada que seguir, porque su forma más simple (estar largo los
   mismos días) también pierde (−0,07 y −0,33 desvíos por operación). `SHOCK_REV_K10__METALES` queda como `FORWARD_REGLA`: la regla
-  congelada en papel, sin tamaño, si el forward mensual la suma. Con 0,9 operaciones por mes y un efecto del tamaño medido (+0,13
+  congelada en papel, sin tamaño. Desde el 2026-12-12 está en las reglas nuevas de `tools/forward_mensual.py`
+  (`E0_T2_SHOCK_REV_K10_METALES`, nivel PISTA), así que la primera foto mensual que se tome la congela; todavía no tiene runner con
+  e-proceso que la mida (se agrega al del forward cuando haya meses nuevos que leer). Con 0,9 operaciones por mes y un efecto del tamaño medido (+0,13
   desvíos netos), harían falta varios años para decidir; un p momento de 0,038 en una de cinco canastas es lo que se espera por azar
   una vez de cada cuatro tandas así. No se abre nada por esto.
 
