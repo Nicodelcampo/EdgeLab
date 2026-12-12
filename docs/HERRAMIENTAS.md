@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-995 scripts.
+996 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -691,6 +691,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/motor_v3c_20261208.py` | MOTOR_V3C (EF2, sólo DESC+REP): el motor V3-T con los errores ya reconocidos corregidos y leído en dos preguntas (LECTURA-A1). |
 | `tools/motor_v3c_regenerar_20270101.py` | MOTOR V3-C, regeneración anual del 1 de enero de 2027 (item 6 del handoff, docs/research/HANDOFF_PLAN_NICO_20261211.md). |
 | `tools/motor_v4_primas_20261205.py` | MOTOR_V4_PRIMAS (EF2, sólo DESC+REP): ¿darle al motor V3-T primas fechadas nuevas mejora el proceso contra su placebo? |
+| `tools/muestra_banco.py` | Corre las cuatro fuentes de muestra para la confirmación contra su base en el banco de señales plantadas (2026-12-12). |
 | `tools/mvc1_holdout_a6.py` | MVC1_HOLDOUT_A6: lectura informativa (HOLDOUT-A6 §A6-2) del HOLDOUT A5 de MVC1 (`MACRO_CTA_VRP_20Y`), en exceso de caja (K66). |
 | `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
 | `tools/nominacion_forzada.py` | Nominación forzada al holdout (relanzamiento_causal_20261102/PREREGISTRO_NOMINACION_FORZADA.md, decisión de Nico): por familia del |

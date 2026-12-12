@@ -105,16 +105,14 @@ def _sumar(P, Y, evm, por, celdas=None):
     return BP._agrupar(P, filas, cols, np.nan_to_num(Y[cols, js[filas]]) * evm[cols], por, celdas=celdas)
 
 
-def _bh(ps, q=Q):
-    ps = np.asarray(ps, float); m = len(ps); o = np.argsort(ps)
-    ok = ps[o] <= q * np.arange(1, m + 1) / max(m, 1)
-    k = (np.flatnonzero(ok).max() + 1) if ok.any() else 0
-    nom = np.zeros(m, bool); nom[o[:k]] = True
-    return nom
+def _bh(ps, q=None):
+    from edgelab.discovery import banco_plantado as BP
+    return BP._bh(ps, Q if q is None else q)
 
 
-def _ebh(es, q=Q):
+def _ebh(es, q=None):
     """e-BH (Wang y Ramdas 2022): rechaza las k mayores con e_(k) ≥ m / (k q)."""
+    q = Q if q is None else q
     es = np.asarray(es, float); m = len(es); o = np.argsort(-es)
     ok = es[o] >= m / (q * np.arange(1, m + 1))
     k = (np.flatnonzero(ok).max() + 1) if ok.any() else 0
@@ -131,9 +129,10 @@ def explorar(X: Contexto, Sd, Nd, des) -> np.ndarray:
     return cand[np.argsort(-t[cand])][:BP.K_MAX]
 
 
-def confirmar(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_extra=False, n_perm=N_PERM):
+def confirmar(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_extra=False, n_perm=None):
     """El p por signo de cada unidad mercado|fecha de `cadena_tablas` y sus puertas, sobre la réplica `rep_dias` (y, si hay, las
     unidades «extra»: (celdas, máscara de eventos, máscara de días) que se suman a cada congelada). Devuelve (confirmadas, puertas)."""
+    n_perm = N_PERM if n_perm is None else n_perm
     P = X.P
     evm = X.unos if evm is None else evm
     U = P.unidad_fecha
