@@ -21,6 +21,9 @@ Decisiones (siguiendo el North Star; ninguna agrega pruebas ni toca HOLDOUT/EMBA
 Uso (en Kaggle, sobre la salida del notebook del lote 6; la sesión de Duet no puede bajarla):
     python tools/cartera_provisional_r2_20261212.py leer <lote6_resultado.json> <lote6_eventos.json> <carpeta_salida>
 Escribe `cartera_provisional_r2.json` e imprime un resumen compacto. Sólo numpy.
+Con REP (lote 7, leído una vez en el PR 211), lo nuevo sobre lo anterior:
+    python tools/cartera_provisional_r2_20261212.py leer_rep <lote6_resultado> <lote6_eventos> <lote7_resultado> <lote7_eventos> <salida>
+Escribe `cartera_provisional_r2_desc_rep.json`: celdas refutadas fuera (sin papel) y comparación contra las carteras del lote 6 y 7.
 """
 from __future__ import annotations
 
@@ -41,6 +44,10 @@ METALES = ("GC", "SI", "HG")
 # Cartera provisional de antes: docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC_cartera.json (rama del PR 211).
 ANTES = {"IBS__ES": 0.250, "IBS__EMD": 0.163, "IBS__RTY": 0.103}
 ANTES_MEDIA_POST = {"IBS__ES": 0.1356, "IBS__EMD": 0.0316, "IBS__RTY": 0.0210}
+# Cartera débil con DESC+REP del lote 7 (prior por tipo, celdas independientes):
+# docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP_cartera.json (rama del PR 211, commit 6305f210).
+ANTES_REP = {"IBS__ES": 0.2500, "IBS__RTY": 0.0936, "TEMPORADA_RESULTADOS__RTY": 0.0075}
+ANTES_REP_MEDIA_POST = {"IBS__ES": 0.1189, "IBS__RTY": 0.0232, "TEMPORADA_RESULTADOS__RTY": 0.0039}
 TIPO = {"ROLO_INDICES": "economico", "TEMPORADA_RESULTADOS": "economico", "IBS": "mixto"}
 BLOQUE = 21                 # sesiones por bloque del bootstrap (un mes)
 CAMINOS = 4000
@@ -103,8 +110,11 @@ def calendario(dias: np.ndarray) -> np.ndarray:
     return np.union1d(hab, dias)
 
 
-def armar(medidas, papel: bool = True, dd_max: float | None = None) -> dict:
-    """La regla final sobre una tanda, con la reversión de metales en papel. Devuelve filas, pesos y la matriz diaria."""
+def armar(medidas, papel: bool = True, dd_max: float | None = None, fuera=None, marca: str = "papel") -> dict:
+    """La regla final sobre una tanda, con peso 0 en las celdas que `fuera(id)` marca (por defecto la reversión de metales, en
+    papel; con REP, las celdas refutadas). Siguen en la tanda: cuentan para π y para el filtro de correlación. Devuelve filas, pesos
+    y la matriz diaria."""
+    fuera = es_papel if fuera is None else fuera
     from edgelab.generador_prior import cartera_debil as C
     from edgelab.generador_prior import cartera_debil_uso as U
     filas = U.armar_cartera(medidas, dd_max=dd_max)
@@ -112,8 +122,8 @@ def armar(medidas, papel: bool = True, dd_max: float | None = None) -> dict:
     w0 = np.array([f["peso_sin_tope"] for f in filas])
     if papel:
         for i, f in enumerate(filas):
-            if es_papel(f["id"]):
-                f["papel"] = True
+            if fuera(f["id"]):
+                f[marca] = True
                 w0[i] = 0.0
     w, esc = C.tope_riesgo(w0, S, sesiones=U._sesiones(medidas), dd_max=U.dd_max_config() if dd_max is None else dd_max,
                            tanda=len(medidas))
@@ -200,7 +210,8 @@ def chance_confirmar(m: float, se: float, n: int, ops_mes: float, fric: float, p
     return dict(p_real=p1, ops_24m=n24, **res)
 
 
-def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
+def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None, fuera=None, marca: str = "papel",
+            antes: dict | None = None) -> dict:
     """Las tres carteras sobre la misma matriz diaria por contrato y con la MISMA creencia (la de la cartera nueva: π aprendido de la
     tanda y P(real) de la familia IBS para sus cuatro contratos), así la comparación de R por mes, pérdida y caída es justa."""
     from edgelab.generador_prior import cartera_debil as C
@@ -215,7 +226,7 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
     dias = np.unique(np.concatenate([m.dia for m in med_sep]))
     # Cartera nueva: familia IBS dependiente + metales en papel + tope calibrado.
     med_f, miembros = medidas_lote(celdas, ev, familia=True)
-    rf = armar(med_f, dd_max=dd)
+    rf = armar(med_f, dd_max=dd, fuera=fuera, marca=marca)
     por_id = {f["id"]: f for f in rf["filas"]}
     fam = por_id[ID_FAMILIA]
     Sf, Nf = U._matrices(med_f)
@@ -232,13 +243,18 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
     escala_contratos = min(1.0, 1.0 / w_desp.sum()) if w_desp.sum() > 0 else 1.0
     w_desp = w_desp * escala_contratos
     # Regla final con las celdas IBS sueltas (lo nuevo sin la familia), para separar el efecto de tratarla como una idea.
-    rs = armar(med_sep, dd_max=dd)
-    w_a = np.array([ANTES.get(i, 0.0) for i in ids])
+    rs = armar(med_sep, dd_max=dd, fuera=fuera, marca=marca)
+    antes = antes or {"lote6_desc": (ANTES, ANTES_MEDIA_POST)}
+
+    def _antes(pesos, mp):
+        w_a = np.array([pesos.get(i, 0.0) for i in ids])
+        return dict(pesos=dict(pesos), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, N, dias, creencia, om, dd),
+                    r_mes_que_prometia=riesgo(w_a, S, N, dias, np.array([mp.get(i, 0.0) for i in ids]), om, dd)["r_mes_post"])
+    i_sep = {i: j for j, i in enumerate(ids)}
     salida = dict(
         creencia_ibs={i: dict(media_muestra=round(float(m_s[j]), 4), t=round(float(m_s[j] / se_s[j]), 2) if se_s[j] > 0 else 0.0,
                               media_post=round(float(creencia[j]), 4)) for j, i in enumerate(ids) if i in FAMILIA_IBS},
-        antes=dict(pesos=dict(ANTES), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, N, dias, creencia, om, dd),
-                   r_mes_que_prometia=riesgo(w_a, S, N, dias, np.array([ANTES_MEDIA_POST.get(i, 0.0) for i in ids]), om, dd)["r_mes_post"]),
+        antes={k: _antes(*v) for k, v in antes.items()},
         regla_final_sueltas=dict(k=len(med_sep), regla=rs["filas"][0]["regla"], pi=rs["filas"][0]["pi"], escala=rs["escala"],
                                  pesos={f["id"]: round(f["peso"], 4) for f in rs["filas"] if f["opera"]},
                                  p_real_ibs={f["id"]: round(f["p_real"], 3) for f in rs["filas"] if f["id"] in FAMILIA_IBS},
@@ -251,14 +267,18 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
                          peso_sin_tope=fam["peso_sin_tope"], peso_por_contrato=fam["peso"] * escala_contratos, piso=fam["piso"], techo=fam["techo"]),
             opera=[dict(id=f["id"], peso=round(f["peso"] * escala_contratos, 4), p_real=round(f["p_real"], 3), media_post=round(f["media_post"], 4),
                         n=f["n"], piso=f["piso"], techo=f["techo"]) for f in rf["filas"] if f["opera"]],
-            papel=[dict(id=f["id"], n=f["n"], media=round(f["media_muestra"], 4), p_real=round(f["p_real"], 3), piso=f["piso"],
-                        techo=f["techo"]) for f in rf["filas"] if f.get("papel")],
+            **{marca: [dict(id=f["id"], n=f["n"], media=round(f["media_muestra"], 4), p_real=round(f["p_real"], 3), piso=f["piso"],
+                            techo=f["techo"]) for f in rf["filas"] if f.get(marca)]},
             riesgo=riesgo(w_desp, S, N, dias, creencia, om, dd),
             confirmacion_ibs=chance_confirmar(float(m_f[i_f]), float(se_f[i_f]), fam["n"], float(sum(ops_mes[i] for i in FAMILIA_IBS if i in ops_mes)),
                                               med_f[i_f].fric, fam["pi"], max(sum(f["opera"] for f in rf["filas"]), 1)),
             confirmacion_contratos={i: chance_confirmar(float(m_s[j]), float(se_s[j]), int(n_s[j]), float(ops_mes[i]),
                                                         med_sep[j].fric, fam["pi"], max(int((w_desp > 0).sum()), 1))
-                                    for j, i in enumerate(ids) if i in FAMILIA_IBS}))
+                                    for j, i in enumerate(ids) if i in FAMILIA_IBS},
+            confirmacion_sueltas={f["id"]: chance_confirmar(float(m_s[i_sep[f["id"]]]), float(se_s[i_sep[f["id"]]]), int(n_s[i_sep[f["id"]]]),
+                                                            float(ops_mes[f["id"]]), med_sep[i_sep[f["id"]]].fric, fam["pi"],
+                                                            max(sum(g["opera"] for g in rf["filas"]), 1))
+                                  for f in rf["filas"] if f["opera"] and f["id"] != ID_FAMILIA}))
     return salida
 
 
@@ -272,8 +292,41 @@ def leer(res_json: str, eventos_json: str, carpeta: str) -> dict:
     return out
 
 
+def juntar(res6: dict, ev6: dict, res7: dict, ev7: dict):
+    """DESC (lote 6) + REP (lote 7) por celda, como `leer_rep` del PR 211: operaciones unidas; frecuencia = operaciones totales sobre
+    los meses de muestra de los dos bloques (cada bloque da operaciones/eventos_mes meses). Refutadas: las celdas con placebo de
+    momento (reversiones y continuaciones en metales y energía), cuya refutación del pre-registro se cumplió en DESC+REP (−0,038 R/op)."""
+    c6 = {c["id"]: c for c in res6["celdas"]}; c7 = {c["id"]: c for c in res7["celdas"]}
+    celdas, ev, refutadas = [], {}, set()
+    for k in c6:
+        if k not in c7 or k not in ev6 or k not in ev7:
+            continue
+        ev[k] = {f: list(ev6[k][f]) + list(ev7[k][f]) for f in ("x", "dia", "fric")}
+        meses = sum(len(e[k]["x"]) / c[k]["eventos_mes"] for e, c in ((ev6, c6), (ev7, c7)) if c[k].get("eventos_mes"))
+        celdas.append(dict(id=k, eventos_mes=len(ev[k]["x"]) / meses if meses else 0.0))
+        if c6[k].get("placebo_momento") or c7[k].get("placebo_momento"):
+            refutadas.add(k)
+    return celdas, ev, refutadas
+
+
+def leer_rep(res6: str, ev6: str, res7: str, ev7: str, carpeta: str) -> dict:
+    """Lo nuevo sobre lo anterior: la misma cartera (familia IBS, tope calibrado, confirmación del PR 225) con DESC+REP y las
+    refutaciones del lote 7: las celdas refutadas quedan fuera (peso 0, sin papel) y se compara contra las dos carteras de antes."""
+    carga = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+    celdas, ev, refutadas = juntar(carga(res6), carga(ev6)["eventos"], carga(res7), carga(ev7)["eventos"])
+    out = evaluar(celdas, ev, fuera=lambda i: i in refutadas, marca="refutada",
+                  antes={"lote6_desc": (ANTES, ANTES_MEDIA_POST), "lote7_desc_rep": (ANTES_REP, ANTES_REP_MEDIA_POST)})
+    out["refutadas"] = sorted(refutadas)
+    Path(carpeta).mkdir(parents=True, exist_ok=True)
+    (Path(carpeta) / "cartera_provisional_r2_desc_rep.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(out, ensure_ascii=False))
+    return out
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "leer":
         leer(*sys.argv[2:])
+    elif len(sys.argv) == 7 and sys.argv[1] == "leer_rep":
+        leer_rep(*sys.argv[2:])
     else:
         sys.exit(__doc__)
