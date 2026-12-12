@@ -68,10 +68,12 @@ def _cortes_desc(fechas: np.ndarray) -> np.ndarray:
     return out
 
 
-def armar_panel(T: pd.DataFrame, costos_pts: dict, mercados=MERCADOS, vol_ventana: int = VOL_VENTANA) -> Panel:
+def armar_panel(T: pd.DataFrame, costos_pts: dict, mercados=None, vol_ventana: int | None = None) -> Panel:
     """Del CSV de momentos por sesión DESC (`momentos_desc.csv.gz`) al panel de tramos. Todo lo que sale del CSV ya es DESC; esto lo
     vuelve a verificar con `a5_bloque` y corta los tramos donde hay un mes no DESC en el medio."""
     from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
+    mercados = MERCADOS if mercados is None else mercados
+    vol_ventana = VOL_VENTANA if vol_ventana is None else vol_ventana
     T = T[T["mercado"].isin(mercados)].copy()
     fechas = np.array(sorted(T["f"].astype(int).unique()))
     malos = [f for f in fechas if f >= HOLDOUT_PRIMERA_SESION_INT or a5_bloque(int(f)) != "DESC"]
