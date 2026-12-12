@@ -2,6 +2,8 @@
 
 Estado: RESULTADO — SIN NOMINADOS EN DESC (refutada en descubrimiento según el pre-registro; REP no se leyó y queda sin usar).
 
+> **Revisión 2026-12-11 (potencia): «sin nominados en DESC» con z máx 1,67 y REP sin leer no refuta el estado de dos días; queda sin factor, no refutado (`F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS-REV`, SIN_FACTOR).** Motivo y fuentes en `docs/research/conclusiones_revisadas_20261211/REVISION.md`.
+
 ## DESC (ES, NQ, YM, RTY; 4.815 operaciones largas, ≈ 1.200 sesiones por índice)
 R neto por operación del largo, apertura → cierre del día siguiente, stop 1 ATR (z de dos colas, bootstrap por sesión):
 
