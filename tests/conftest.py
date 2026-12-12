@@ -52,3 +52,32 @@ def _candado_causalidad(request, monkeypatch):
     except Exception:
         return
     monkeypatch.setattr(ER, "exigir_causalidad", lambda modulo: None)
+
+
+@pytest.fixture(autouse=True)
+def _modulos_edgelab_intactos():
+    """Los kernels de Kaggle (lotes 6, 8 y 9, catálogo de condiciones) se arman como un solo texto que registra a mano
+    `edgelab.metasimu.roll_nt8` y otros módulos en `sys.modules` con una copia recortada del fuente (2026-12-12). Algunas
+    pruebas ejecutan ese texto dentro del proceso de pytest, y el módulo recortado quedaba registrado para las pruebas
+    siguientes: `from edgelab.metasimu.roll_nt8 import ajustar` fallaba con "(unknown location)" según el orden de la batería.
+    Al terminar cada prueba se devuelve a su lugar todo módulo `edgelab*` reemplazado y se quita todo módulo `edgelab*`
+    nuevo creado a mano (sin `__spec__`). No cambia lo que mide ninguna prueba: sólo evita que una deje estado a la otra."""
+    antes = {k: v for k, v in sys.modules.items() if k == "edgelab" or k.startswith("edgelab.")}
+    yield
+    sacados = {}
+    for k in [k for k in sys.modules if k == "edgelab" or k.startswith("edgelab.")]:
+        m = sys.modules[k]
+        if k in antes:
+            if m is not antes[k]:
+                sys.modules[k] = antes[k]; sacados[id(m)] = k
+        elif getattr(m, "__spec__", None) is None:
+            del sys.modules[k]; sacados[id(m)] = k
+    for k, v in antes.items():
+        sys.modules.setdefault(k, v)
+    for k, v in antes.items():                         # un atributo del paquete padre que apunte a un módulo sacado
+        for nombre, hijo in list(vars(v).items()):
+            if id(hijo) in sacados and sacados[id(hijo)] == f"{k}.{nombre}":
+                if f"{k}.{nombre}" in antes:
+                    setattr(v, nombre, antes[f"{k}.{nombre}"])
+                else:
+                    delattr(v, nombre)
