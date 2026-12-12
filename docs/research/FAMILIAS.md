@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-428 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+430 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -354,6 +354,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `REV-EXTREMOS-MC` |  | — | 45 | — | — | — | — |
 | `ROBOQUANT_A5` |  | ORB_A5 | 35 | — | — | F-ROBOQUANT-BRUTO-SIN-NETO (EN_SEGUIMIENTO); F-RQ5-REGIMEN-ACTUAL (PISTA_VIVA) | `roboquant_20261118` |
 | `RQ5_REGIMEN` | 2026-11-19 | ROBOQUANT_A5 | 3574 | — | — | F-RQ5-HOLDOUT-NO-CONCLUYENTE (PISTA_VIVA); F-RQ5-REGIMEN-ROBUSTO (PISTA_VIVA) | `rq5_regimen_20261119` |
+| `RUPTURA3H_REGIMEN` |  | — | 3 | — | — | — | — |
+| `RUPTURAS_HISTORIA` |  | — | 3 | — | — | — | — |
 | `SCHEDULE_60_RULES` |  | — | 720 | — | — | — | — |
 | `SEGUNDO_INTENTO_AVCL_ES` | 2026-11-03 | U1_ZONAS_AVCL_ES, IF_HACIA_LUX_NQ | 648 | 1 | SI-AVCL-ES-R: SIN_CANDIDATAS | — | `segundo_intento_20261103` |
 | `SEGUNDO_INTENTO_AVCL_NQ` | 2026-11-03 | U1_ZONAS_AVCL_NQ, IF_HACIA_LUX_NQ | 649 | 1 | SI-AVCL-NQ-R: PISTAS_VIVAS | — | `segundo_intento_20261103` |
