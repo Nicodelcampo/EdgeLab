@@ -49,3 +49,16 @@ def test_cuaderno_t3_filtra_dentro_y_sin_palabras_vedadas():
         assert dias and all(a5_bloque(d) == fase for d in dias)
         txt = K.armar(fase)
         assert not K.VEDADAS.search(txt) and "pc.is_in" in txt and "assert all" in txt
+
+
+def test_tanda_4_cruces_congelada():
+    from edgelab.generador_prior import ideas_baratas_t4 as T4
+    out = T4.pares()
+    R = T4.resumen(out)
+    assert R["cruces"] == 198 and R["se_miden"] == 87 and R["confirmables"] == 0
+    assert R["por_decision"] == {"SE_MIDE": 87, "CASI_LA_MADRE": 3, "NO_SE_DECLARA": 44, "RARO": 64}
+    med = [d for d in out if d["decision"] == "SE_MIDE"]
+    assert all(d["rho_madre"] <= T4.RHO_MAX and d["ev_mes"] >= T4.EV_MIN for d in med)
+    assert not any(d["cond"] == "vix_invertido" for d in out)          # NO_REPETIR del libro
+    assert not any(d["cond"] in T4.DISPARA[d["regla"]] for d in med)   # nunca la condición que define a la madre
+    assert 40 < R["n_ef_agregado"] < R["se_miden"]
