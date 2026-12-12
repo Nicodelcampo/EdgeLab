@@ -29,6 +29,18 @@ FX = [("CTRL", "USDJPY_M1_dukas-M1-.csv", 0.01, "20160101", "20260930", 0.5, 1.0
 ORO = ("C3", "XAUUSD_M1_dukas-M1-.csv", "20030505", "20260930", (0.0003, 0.50), (0.0006, 1.00))
 
 
+def tramos_desc(desde="20030101", hasta="20260930") -> list[tuple[int, int]]:
+    """Días DESC como tramos (primer y último día hábil DESC consecutivos): el cuaderno los expande a días hábiles."""
+    dd = dias_desc(desde, hasta); out = []; a = prev = dd[0]
+    for d in dd[1:]:
+        p = dt.datetime.strptime(str(prev), "%Y%m%d").date(); q = dt.datetime.strptime(str(d), "%Y%m%d").date()
+        if (q - p).days > 3 or (q.weekday() != 0 and (q - p).days > 1):
+            out.append((a, prev)); a = d
+        prev = d
+    out.append((a, prev))
+    return out
+
+
 def dias_desc(desde="20030101", hasta="20260930") -> list[int]:
     from edgelab.holdout import a5_bloque
     d = dt.date(int(desde[:4]), int(desde[4:6]), int(desde[6:])); h = dt.date(int(hasta[:4]), int(hasta[4:6]), int(hasta[6:]))
@@ -45,7 +57,7 @@ def dias_desc(desde="20030101", hasta="20260930") -> list[int]:
 CUERPO = r'''
 import glob, json, os, time
 ENTRADA = os.environ.get("ENTRADA", "/kaggle/input")
-DESC = set(DESC_LISTA)
+DESC = set(int(x.strftime("%Y%m%d")) for a, b in DESC_TRAMOS for x in pd.bdate_range(str(a), str(b)))
 assert max(DESC) < 20261001
 DS = {str(d) for d in DESC}
 
@@ -122,10 +134,18 @@ principal()
 
 def armar() -> str:
     import rupturas_historia_motor as M
-    motor = inspect.getsource(M)
+    import ast
+    arbol = ast.parse(inspect.getsource(M))
+    for n in ast.walk(arbol):                                                   # sin docstrings: el cuaderno queda chico
+        if isinstance(n, (ast.FunctionDef, ast.Module)) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(getattr(n.body[0], "value", None), ast.Constant) and isinstance(n.body[0].value.value, str):
+            n.body = n.body[1:] or [ast.Pass()]
+    motor = ast.unparse(arbol)
     partes = ["# EdgeLab RUPTURAS-HISTORIA (2026-12-12): solo dias DESC de A5. Generado por tools/kaggle_rupturas_historia_20261212.py.",
-              motor, f"SEMILLA = {SEMILLA}", f"FX = {FX!r}", f"ORO = {ORO!r}", f"DESC_LISTA = {dias_desc()!r}", CUERPO]
+              motor, f"SEMILLA = {SEMILLA}", f"FX = {FX!r}", f"ORO = {ORO!r}", f"DESC_TRAMOS = {tramos_desc()!r}", CUERPO]
     txt = "\n".join(partes)
+    import pandas as pd
+    ida = sorted(int(x.strftime("%Y%m%d")) for a, b in tramos_desc() for x in pd.bdate_range(str(a), str(b)))
+    assert ida == dias_desc(), "los tramos no reproducen la lista de días DESC"
     malas = PALABRAS_VEDADAS.findall(txt)
     if malas:
         raise SystemExit(f"el script menciona palabras que el puente rechaza: {sorted(set(malas))}")
