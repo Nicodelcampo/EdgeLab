@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (92)
+## PISTA_VIVA (93)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DAX (CFD Dukascopy M1), DESC
   - Siguiente: Leer su REP una vez a N fijo dentro de la cartera débil y resolver una fuente versionada para el forward del DAX antes de sumarla; pesarla con la familia IBS, no como diversificación.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE8_DESC_DAX.md`
+- **IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo DESC** (`F-IBS-U20-YM-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2006-2026: 352 operaciones (2,4 por mes), +0,122 R/op neto, +0,298 R/mes, t 2,76, IC 90 del Sharpe 0,41 a 1,25: GANA y nominada por BH entre 34. Le gana a su madre IBS__YM pareado por mes: +0,168 R/mes (IC 95 % +0,043 a +0,292). Única variante elegida por la regla del lote 9. En ES, NQ y EMD el umbral 0,20 también gana o es nominado, pero no supera a la madre con un IC que excluya 0: ahí la madre sigue siendo la pata.
+  - Dónde: YM (M1 NT8), DESC
+  - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -1190,7 +1195,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (112)
+## NO_REPETIR (113)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1209,6 +1214,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG
   - Siguiente: Ninguno con este dato. Sólo con la curva de dos contratos vivos a la vez, como familia nueva.
   - Evidencia: `docs/research/carry_futuros_20261212/RESULTADO.md`, `docs/research/carry_futuros_20261212/RESULTADO.json`, `docs/research/carry_futuros_20261212/PREREGISTRO.md`
+- **Temporada de resultados en ES y RTY con horario Globex, horario RTH, stop 20 y el hermano en NQ, YM y EMD, sólo DESC** (`F-TEMPORADA-RESULTADOS-VARIANTES-NO`, 2026-12-12, sesion)
+  - Efecto: Ninguna de las 9 variantes gana. TR_RTH en ES (−0,040 R/op, t −2,46) y RTY (−0,032) y TR_GLOBEX__ES (−0,016) leen NO_GANA; el resto NO_CONCLUYENTE. La madre tampoco gana en este recorte A5 (ES +0,010 R/op, RTY +0,016). Alcance: estas variantes de horario y stop, en DESC; no mata el mecanismo de la temporada en otra ejecución.
+  - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
+  - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
 - **La compra de fin de mes de los Tesoros llevada a renta variable, divisas, metales y energía (12 futuros, antepenúltimo → último día) no se transfiere: va en contra** (`F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES`, 2026-12-11, agente)
   - Efecto: Canasta neta −13,1 pb por fecha (t −2,02), Sharpe mensual −0,56 en 144 meses DESC, NO_GANA y EXPOSICION; ES, YM, EMD y SI ≈ −22 a −24 pb
   - Dónde: ES NQ YM RTY EMD 6E 6B GC SI HG CL NG, M1 NT8, DESC A5 2006–2026
