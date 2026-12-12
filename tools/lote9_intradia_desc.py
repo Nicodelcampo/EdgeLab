@@ -465,10 +465,14 @@ def kernel(commit: str) -> str:
     from kaggle_leer_salida import armar
     from edgelab.research.puerta_kernel import validar_script_kernel
     ruta = "edgelab/holdout.py"
+    import hashlib
+    sha = hashlib.sha256((ROOT / ruta).read_bytes()).hexdigest()
     pre = ("# EdgeLab lote intradía sin IBS, sólo DESC (docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md)\n"
-           "import sys, types\n"
+           "import hashlib, sys, types, urllib.request\n"
+           f"_src = urllib.request.urlopen('https://raw.githubusercontent.com/Nicodelcampo/EdgeLab/{commit}/{ruta}', timeout=60).read()\n"
+           f"assert hashlib.sha256(_src).hexdigest() == '{sha}', 'frontera distinta'\n"
            "_m = types.ModuleType('edgelab.holdout'); sys.modules['edgelab.holdout'] = _m\n"
-           f"exec(compile({(ROOT / ruta).read_text(encoding='utf-8')!r}, {ruta!r}, 'exec'), _m.__dict__)\n")
+           f"exec(compile(_src.decode('utf-8'), {ruta!r}, 'exec'), _m.__dict__)\n")
     cmd = "tools/lote9_intradia_desc.py correr " + " ".join("{ENTRADA}/" + a for a in ARCH) + " {SALIDA}"
     txt = pre + armar(EMBEBER, cmd, ["RESULTADO_LOTE9_INTRADIA.json"], [], commit=commit)
     errs = validar_script_kernel(txt, require_canonical=True)
