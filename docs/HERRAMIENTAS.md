@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1029 scripts.
+1031 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -598,6 +598,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_orquestador.py` | Orquestador automático zero-token para las 3 cuentas de Kaggle (EdgeLab 2026-12-03). |
 | `tools/kaggle_publish_release.py` | Publica la release como dataset PRIVADO de Kaggle y verifica lo publicado. |
 | `tools/kaggle_recorte_desc_20261212.py` | Cuaderno de una sola corrida (cuenta principal de Kaggle) que escribe los 14 archivos M1 de futuros NT8 recortados a las sesiones DESC |
+| `tools/kaggle_rupturas_historia_20261212.py` | Arma el script autocontenido del cuaderno privado de Kaggle de RUPTURAS-HISTORIA (pre-registro |
 | `tools/kaggle_space_index.py` | Genera KAGGLE_SPACE_INDEX.md/json: el mapa del espacio de Kaggle (datasets por estado y kernels por familia). |
 | `tools/kaggle_space_label.py` | Señaliza el espacio de datasets de Kaggle según config/kaggle_space_map_*.json. |
 | `tools/kaggle_spec_v2.py` | Technical aggregate jobs only, NOT certified research data. |
@@ -897,6 +898,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_suite_estabilidad_20261125.py` | Runner unificado de la Suite de Rentabilidad y Estabilidad (2026-11-25): EXP-1 a EXP-6C. |
 | `tools/run_synthetic_smoke_census.py` | Reproducible runner for synthetic geometric bands software smoke census. |
 | `tools/run_visual_configurations.py` | Causal configuration runner and density field evaluation script for HP007-CAMP-002. |
+| `tools/rupturas_historia_motor.py` | RUPTURAS-HISTORIA (pre-registro docs/research/rupturas_historia_20261212/PREREGISTRO.md): motor autocontenido que corre dentro de un |
 | `tools/salidas_r.py` | Políticas de salida y filtros comunes en R (docs/research/programa_r_20261103/PREREGISTRO_SALIDAS_Y_FILTROS.md), evaluados OFFLINE |
 | `tools/sandbox/kaggle_streaming_parity.py` | Paridad streaming vs batch del acumulador de integridad. |
 | `tools/sandbox/l3_power.py` | Potencia de la carrera simetrica L3, con la aritmetica exacta del spec. |
