@@ -1800,7 +1800,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (13)
+## SIN_FACTOR (14)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1814,6 +1814,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: GC, SI, HG, CL, NG M1 NT8, DESC A5 2008–2026, tenencias de 5 y 10 sesiones
   - Siguiente: Lote B (yen y Europa, 24 canastas) cuando estén los datos del PR 214; SHOCK_REV_K10 en metales sólo como regla congelada en papel si el forward mensual la suma (FORWARD_REGLA, sin tamaño). No repetir ESTIRADO K10 ni SHOCK K5 en metales.
   - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
+- **E0 por clase sobre las canastas multi-día de la tanda 2 en el yen y Europa (lote B, 24 de 29) y BH final de las 29: ninguna pasa** (`F-E0-CANASTAS-T2-YEN-EUROPA`, 2026-12-12, agente)
+  - Efecto: 144 meses DESC: BH q 0,10 sobre 29 no nomina ninguna (menor p_e0 0,026 contra 0,0034). SHOCK_REV_K3 en el yen gana E0 sola (+0,21 desvíos netos/op, Sharpe +0,56) pero estar largo los mismos días rinde igual o más (+0,25) y no resta swap. EXTREMO10 K5 y K10 en Europa y FUERA_RANGO K10 en el yen NO_GANA con potencia. El placebo de momento rechaza de más en este lote (7 de 24 con p ≤ 0,05) porque las operaciones corridas a años sin datos de su mercado se pierden; la decisión no depende de él.
+  - Dónde: USDJPY, EURJPY, GBPJPY, AUDJPY, DAX, CAC (M1 Dukascopy), DESC A5 2006–2026, tenencias de 3 a 10 sesiones
+  - Siguiente: Campaña cerrada. Antes de mandar al papel la forma simple de SHOCK_REV_K3 en el yen (comprar tras una sesión de rango expandido, con swap restado), correr el placebo de momento recortado a los años con datos de cada mercado como diagnóstico declarado. No repetir EXTREMO10 K5/K10 en Europa ni FUERA_RANGO K10 en el yen.
+  - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_B.md`, `docs/research/e0_canastas_t2_20261212/ADENDA_LOTE_B.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC
