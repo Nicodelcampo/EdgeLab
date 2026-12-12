@@ -9,7 +9,7 @@ Ronda = 20 ideas prefijadas (5 celdas plantables por familia). Cada idea es real
 rinde δ ~ U{0,05; 0,07; 0,10; 0,15} R neto por operación (δ/2 en el forward en P10_DECAE); si no, rinde lo del mundo nulo.
 
 Uso:
-  python tools/cartera_debil_banco.py medir [--rondas 5000] [--salida DIR]
+  python tools/cartera_debil_banco.py medir [--ronda 1|2] [--rondas 5000] [--salida DIR]
   python tools/cartera_debil_banco.py humo            (20 rondas por escenario, no escribe nada)
 """
 from __future__ import annotations
@@ -36,6 +36,8 @@ PI_REGLA = 0.10            # presupuesto.prior(tipo «economico») = (21+1)/(53+
 PI_REGLA_REGLA = 0.04      # presupuesto.prior(tipo «regla»): descriptivo
 SEMILLA = 20261214         # la corrida de humo (20 rondas, vista) usó 20261213: la medición no la reusa
 SEMILLA_HUMO = 20261213
+SEMILLA_R2 = 20261215      # ronda 2 (PREREGISTRO_R2.md): todo se re-mide con semilla nueva
+MARGEN_NULO_R2 = 0.01      # no inferioridad en los nulos: límite inferior de BAYES − AZAR > −0,01 R/mes
 ESCENARIOS = {             # nombre: (π del mundo, mundo, factor del efecto en el forward)
     "NULO_REALISTA": (0.0, "realista", 1.0),
     "NULO_NETO_CERO": (0.0, "neto_cero", 1.0),
@@ -215,13 +217,18 @@ def resumen(D: pd.DataFrame) -> pd.DataFrame:
                  exposicion=("exposicion", "mean"), cortes=("cortes", "mean")).reset_index()
 
 
-def pruebas(D: pd.DataFrame) -> dict:
+def pruebas(D: pd.DataFrame, ronda: int = 1) -> dict:
     T1 = _ic_pareado(D, "P10", "BAYES", "AZAR")
     T2 = _ic_pareado(D, "P10", "BAYES", "CONFIRMA")
     T3 = _ic_media(D, "P04", "BAYES")
     b10 = _ic_media(D, "P10", "BAYES")
     nulos = {e: dict(bayes=_ic_media(D, e, "BAYES"), azar=_ic_media(D, e, "AZAR")) for e in ("NULO_REALISTA", "NULO_NETO_CERO")}
-    cota = all(v["bayes"]["media"] >= v["azar"]["media"] and v["bayes"]["media"] >= -0.10 for v in nulos.values())
+    if ronda == 1:   # tal como se pre-registró (planteada mal: en NULO_NETO_CERO es una moneda al aire, ver RESULTADO.md)
+        cota = all(v["bayes"]["media"] >= v["azar"]["media"] and v["bayes"]["media"] >= -0.10 for v in nulos.values())
+    else:            # ronda 2: no inferioridad con margen e IC, pareada por ronda
+        for e, v in nulos.items():
+            v["bayes_menos_azar"] = _ic_pareado(D, e, "BAYES", "AZAR")
+        cota = all(v["bayes_menos_azar"]["lo"] > -MARGEN_NULO_R2 and v["bayes"]["media"] >= -0.10 for v in nulos.values())
     t1 = T1["lo"] > 0 and b10["media"] > 0
     t2 = T2["lo"] > 0
     t3 = T3["lo"] > 0
@@ -235,19 +242,22 @@ def main():
     ap.add_argument("modo", choices=["medir", "humo"])
     ap.add_argument("--rondas", type=int, default=5000)
     ap.add_argument("--salida", default=str(REPO / "docs/research/cartera_debil_20261212"))
+    ap.add_argument("--ronda", type=int, choices=[1, 2], default=1)
     a = ap.parse_args()
     if a.modo == "humo":
         D, cal = correr(20, semilla=SEMILLA_HUMO)
         print(resumen(D).to_string()); print(json.dumps(pruebas(D), indent=1)); return
     from registro_global import exigir_contada
-    exigir_contada("docs/research/cartera_debil_20261212/PREREGISTRO.md")
-    D, cal = correr(a.rondas)
+    sufijo = "" if a.ronda == 1 else "_r2"
+    semilla = SEMILLA if a.ronda == 1 else SEMILLA_R2
+    exigir_contada(f"docs/research/cartera_debil_20261212/PREREGISTRO{sufijo.upper()}.md")
+    D, cal = correr(a.rondas, semilla=semilla)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
-    D.to_csv(out / "rondas.csv.gz", index=False)
-    R = resumen(D); R.to_csv(out / "resumen.csv", index=False)
-    res = dict(pruebas=pruebas(D), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
-               semilla=SEMILLA, pi_regla=PI_REGLA)
-    (out / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    D.to_csv(out / f"rondas{sufijo}.csv.gz", index=False)     # no se versiona (5,9 MB): ver RESULTADO.md
+    R = resumen(D); R.to_csv(out / f"resumen{sufijo}.csv", index=False)
+    res = dict(pruebas=pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
+               semilla=semilla, pi_regla=PI_REGLA, ronda=a.ronda)
+    (out / f"resultado{sufijo}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(R.to_string()); print(json.dumps(res["pruebas"], indent=1))
 
 
