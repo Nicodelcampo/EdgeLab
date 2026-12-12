@@ -1735,10 +1735,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (11)
+## SIN_FACTOR (12)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Catálogo v1 de condiciones baratas (PR 216): frecuencia y redundancia entre mercados de cada condición, sin leer retornos** (`F-CATALOGO-CONDICIONES-FRECUENCIA`, 2026-12-12, sesion)
+  - Efecto: Insumo de proceso, no prueba: dice qué condiciones tienen episodios independientes suficientes por mes (abre_fuera_rango, cierre_extremo, gap_grande, racha_3, nr7, noche_estrecha aptas en canasta de 14). Asentado al integrar el PR 216 en la ronda 2 (PR 211) porque el lector de las tandas T1/T2 lo reutiliza.
+  - Dónde: 14 futuros NT8 M1, sólo DESC de A5 hasta 2026-07-31
+  - Siguiente: Usar las condiciones aptas en lotes pre-registrados (tandas T1/T2 de ideas baratas); no es evidencia de dirección
+  - Evidencia: `docs/research/catalogo_condiciones_20261212/RESULTADO.md`, `docs/research/catalogo_condiciones_20261212/CATALOGO_CONDICIONES.json`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC
