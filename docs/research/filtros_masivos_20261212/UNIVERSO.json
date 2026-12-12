@@ -501,6 +501,19 @@
    "nota": "",
    "serie_script": "edgelab/cripto_simulador.py",
    "serie_estado": "FUERA_V1"
+  },
+  {
+   "id": "A20_NQ",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "FUNDEDSYNC A20 (filtros_contexto_20261120)",
+   "nota": "sólo corta: beta corto de NQ + alfa propia",
+   "serie_script": "tools/filtros_contexto.py",
+   "serie_estado": "VERIFICAR"
   }
  ]
 }

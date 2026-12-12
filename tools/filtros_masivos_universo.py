@@ -54,6 +54,7 @@ ESTRATEGIAS = [
     E("TT_NQ", "diario", "Equity_US", ["NQ"], "casi", "F-ATH-MESETAS-20261209-B"),
     E("FABRICA_FRECUENTE_V4", "intradia", "Equity_US", ["NQ", "ES", "YM", "RTY"], "casi", "F-FABRICA-FRECUENTE-PROP-V4"),
     E("CRIPTO_BUILDER_4H", "cripto", "Cripto", ["BINANCE_PERP"], "casi", "F-CRIPTO-BUILDER-4H"),
+    E("A20_NQ", "intradia", "Equity_US", ["NQ"], "casi", "FUNDEDSYNC A20 (filtros_contexto_20261120)", "sólo corta: beta corto de NQ + alfa propia"),
 ]
 
 # Paso 1 (2026-12-12): de dónde sale la serie por operación de cada estrategia. FUERA_V1 = cartera mensual o canasta sin
@@ -75,7 +76,8 @@ SERIE = {
     "GEX_DIA_TENDENCIA": ("tools/gex_tendencia.py", "SCRIPT"), "PRE_FOMC_OTRAS_CLASES": ("edgelab/generador_prior/transferir.py", "SCRIPT"),
     "U1_CRUZADO": ("edgelab/research/u1_cruzado.py", "SCRIPT"), "ZGAP_M15_NQ": ("tools/profundizar_zgap_macro_a5.py", "SCRIPT"),
     "MINI_BUILDER_INDICES": ("edgelab/discovery/banco_generadores.py", "VERIFICAR"), "TT_NQ": ("edgelab/research/m1_intradia.py", "SCRIPT"),
-    "FABRICA_FRECUENTE_V4": ("edgelab/fabrica_frecuente_prop_v4.py", "SCRIPT"), "CRIPTO_BUILDER_4H": ("edgelab/cripto_simulador.py", "FUERA_V1"),
+    "FABRICA_FRECUENTE_V4": ("edgelab/fabrica_frecuente_prop_v4.py", "SCRIPT"),
+    "A20_NQ": ("tools/filtros_contexto.py", "VERIFICAR"), "CRIPTO_BUILDER_4H": ("edgelab/cripto_simulador.py", "FUERA_V1"),
 }
 for _e in ESTRATEGIAS:
     _e["serie_script"], _e["serie_estado"] = SERIE[_e["id"]]
