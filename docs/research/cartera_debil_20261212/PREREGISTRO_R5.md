@@ -50,6 +50,11 @@ T10 cae si las celdas que BAYES deja afuera y CONFIRMA opera son justo las reale
 demasiado ruidoso o sesgado. T12 cae si el factor, con media cero y escala 0,25, apenas cambia la correlación de las sumas diarias (las
 ideas operan días distintos).
 
+Cambio respecto a falla previa: la memoria activa marca colisión con F-FRENO-DIARIO-NO (freno diario de cartera por P&L, que no bajó la
+quema). Esta ronda no propone ni mide un freno diario por P&L: el freno es el de las rondas 2–4 (por celda: futilidad del e-proceso,
+drawdown de la celda y cota de lo visto en muestra), y «diario» acá es el factor común de mercado del banco, no un corte de operación.
+Lo que cambia estructuralmente respecto a la ronda 4 son las reglas candidatas (combinada y π aprendido) y el mundo FACTOR.
+
 Antecedentes: rondas 1 a 4 (`RESULTADO.md` a `RESULTADO_R4.md`); en la ronda 4, con K = 160 en CATALOGO: BAYES 0,528, CONFIRMA 0,672.
 Reutilizo todo lo de las rondas anteriores.
 Potencia previa: con los desvíos de la ronda 4, una diferencia pareada de 0,02 R/mes a K = 160 se ve con potencia ≈ 0,9; T12 no tiene
