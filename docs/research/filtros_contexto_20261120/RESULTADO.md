@@ -4,6 +4,8 @@ Estado: RESULTADO — lectura pre-registrada (`PREREGISTRO.md`), 35 pruebas cont
 - **North Star** sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 - **Datos:** `RESULTADO.json` (todas las celdas), `CONTEO.json` (operaciones por tercil, sin desenlaces). Herramienta `tools/filtros_contexto.py`.
 
+> **Revisión 2026-12-11 (potencia): SIN_FILTRO con MDE 0,13–0,49 no prueba que estos indicadores no filtren: 0 de 35 es lo esperable con estos MDE aunque hubiera un filtro de 0,10 R (`F-FILTROS-CONTEXTO-SIN-FILTRO-REV`, SIN_FACTOR).** Motivo y fuentes en `docs/research/conclusiones_revisadas_20261211/REVISION.md`.
+
 Diagnóstico de grilla: no es una grilla de perillas. Son 7 indicadores × 5 estrategias = 35 contrastes. El número efectivo de indicadores es 4,1, porque VIX, GEX y VIX9D/VIX son casi un solo eje (Spearman |0,62–0,66|).
 Episodios: no aplica. No hubo nada nominado, así que no hay contraste por año para leer.
 

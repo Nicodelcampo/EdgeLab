@@ -12,7 +12,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 120 |
+| `docs` | 121 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
@@ -22,9 +22,9 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/cartera` | 3 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
-| `docs/forward` | 1 |
+| `docs/forward` | 3 |
 | `docs/foundation` | 2 |
-| `docs/incidents` | 20 |
+| `docs/incidents` | 21 |
 | `docs/indicadores` | 1 |
 | `docs/infra` | 29 |
 | `docs/notion` | 2 |
@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2017 |
+| `docs/research` | 2041 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -41,7 +41,9 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| ORDEN | 1 | `ORDEN_MERGE_20261211.md` | 2026-12-11 | PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil |
 | HANDOFF | 25 | `HANDOFF_PLAN_NICO_20261211.md` | 2026-12-11 | HANDOFF. Rama viva foundation/f0b-compatibility-probe (y main) avanzadas a 09900 |
+| BANCO | 3 | `BANCO_PLANTADO_RESULTADOS_20261211.md` | 2026-12-11 | PROVISIONAL — calibración del PROCESO (qué detecta cada generador cuando la seña |
 | REVISION | 11 | `REVISION_SESGO_20261208.md` | 2026-12-08 | VIGENTE — revisión pedida por Nico el 2026-12-08: «noto demasiada diferencia ent |
 | PENDIENTE | 2 | `PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md` | 2026-12-04 | PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res |
 | PLAN | 15 | `PLAN_SISTEMA_EDGELAB_BUILDER_CONFIANZA_20261202.md` | 2026-12-02 | VIGENTE (arquitectura operativa + roadmap Go/No-Go) |
@@ -99,8 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | KAGGLE | 4 | `KAGGLE_RUN_HARNESS_GAPS_20261009.md` | 2026-10-09 | GAPS_IDENTIFIED → se actualiza al final (sección 4) con lo que se implementó. |
 | EMASEP | 3 | `EMASEP_RESULTADOS_20261007.md` | 2026-10-07 | - |
 | EMAALIGN | 2 | `EMAALIGN_RESULTADOS_20261007.md` | 2026-10-07 | - |
-| VTD | 8 | `VTD_VOL1_RESULTADOS_20261006.md` | 2026-10-06 | - |
-| REGIMEN | 2 | `REGIMEN_ETAPA0_RESULTADOS_20261006.md` | 2026-10-06 | - |
 
 ## Superados (9)
 

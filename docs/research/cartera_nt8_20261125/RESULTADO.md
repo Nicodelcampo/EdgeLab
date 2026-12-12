@@ -141,3 +141,55 @@ comparar el CSV `Documents\NinjaTrader 8\EdgeLab\cartera\<preset>_<raiz>.csv` co
   - archivos de datos en `Documents\NinjaTrader 8\EdgeLab\`: `datos\cboe_vol_diario.csv` (RQ5; `tools/exportar_vix_nt8.py`) y
     `noticias\calendario_usd_tier1.csv` (veto de noticias). Sin ellos la estrategia se bloquea con un mensaje en el Output.
 - **No es para dinero real:** no es un edge promovido; operar con dinero real lo decide Nico.
+
+## 10. Salidas trabadas de RQ5, T y Z: refuerzo y pasos de demo (2026-12-11)
+- **Contexto:** la corrección del §8 nunca se verificó en NT8 (no hay corrida nueva del Strategy Analyzer). `docs/infra/SQX_LOCAL_20261130.md`
+  dice que «no alcanzó», sin la corrida que lo muestre; puede referirse a la versión instalada antes del §8.
+- **Huecos que quedaban en el código:**
+  - una orden que el broker da por llenada pero cuyo aviso de fill no llega al libro: la salida pedida la esperaba para siempre (la
+    purga no suelta órdenes llenadas) y, a las 2 velas, el destrabe mandaba una salida a mercado de más (la cuenta quedaba desfasada);
+  - una orden de salida o una entrada stop canceladas o rechazadas sin aviso: el libro las seguía para siempre y la estrategia no volvía
+    a operar;
+  - el destrabe soltaba el stop y el objetivo aunque siguieran vivos en el broker.
+- **Cambios** (`EdgeLabCarteraBook.cs`, `EdgeLabCartera.cs`, arnés):
+  - `ICarteraGateway.FillInfo(tag)`: precio y cantidad de una orden llenada según el broker (`Order.AverageFillPrice` y `Order.Filled`);
+  - vigilante: cada vela cierra con su precio real toda orden llenada sin aviso (`FILL SIN AVISO`); una salida que no sale en 2 velas
+    vuelve a cancelar lo vivo y avisa con los estados (`ESPERA salida … stop=Live objetivo=Dead`); recién a las 5 velas fuerza (`DESTRABE`);
+    una salida a mercado viva más de 3 velas sólo se avisa (`ESPERA orden de salida`), para no sobrellenar;
+  - la sincronización suelta sin esperar aviso una salida o entrada que el broker ya no tiene, y la reenvía si corresponde;
+  - `DIAG` mensual en el Output: suma fills sin aviso, esperas y operaciones cerradas por estrategia (para ver si alguna deja de operar).
+- **Arnés:** modos nuevos de `HARNESS_OCO`: 3 = cancelación asincrónica (la orden sigue viva hasta la vela siguiente; la hermana OCO se
+  cancela sin aviso), 4 = como 3 sin ningún aviso de cancelación, 5 = como 2 y uno de cada 3 fills de stop/objetivo sin aviso.
+- **Verificación** (velas M1 sintéticas tipo NQ, 2024, dos semillas, `tools/nt8_cartera_harness/barras_sinteticas.py`; no son datos de
+  mercado, sólo ejercitan las órdenes; composición `NQ:T=1,R=1,Z=1,RQ5=1`, modo `nt8`):
+
+  | Versión | Modos 0–4 | Modo 5 (fills sin aviso) |
+  |---|---|---|
+  | antes (11-26) | operaciones = virtual, 0 descuadres | operaciones = virtual, pero la cuenta queda desfasada en ~314.000 velas (semilla 1) y ~319.000 (semilla 2) |
+  | ahora | operaciones = virtual, 0 descuadres | operaciones = virtual, 0 descuadres; 21 y 20 fills recuperados |
+
+  Semilla 1: RQ5 181, Z 151, R 38 operaciones en todos los modos. T no opera con velas sintéticas (su admisión necesita estructura
+  real de mercado), así que T se verifica sólo en NT8. Puntos por estrategia en el modo 5 nuevo = modo 2 (diferencia con virtual ≤ 0,3 pts
+  por redondeo); en los modos 3 y 4, la cancelación demorada cambia algunos precios de salida (RQ5 +32 pts en el año).
+- **`python tools/nt8_compilar.py`:** COMPILA (2 avisos de campos sin usar, los de siempre).
+- **Límite:** el arnés no reproduce NT8. Si en NT8 la traba es otra cosa, las líneas `ESPERA` con los estados de las órdenes lo van a
+  mostrar.
+
+### Pasos de demo en la PC de Nico (Strategy Analyzer, sin dinero real)
+1. Traer la rama `claude/dukascopy-cartera-20261211` (o el PR, cuando se mergee) a `E:\EdgeLab` y correr `python tools/nt8_compilar.py`:
+   tiene que decir COMPILA.
+2. Copiar a `Documents\NinjaTrader 8\bin\Custom\Strategies\`, reemplazando los anteriores: `EdgeLabCartera.cs`,
+   `EdgeLabCarteraBook.cs`, `EdgeLabCarteraEngines.cs` y `EdgeLabFundedSyncCore.cs` (de `nt8/strategies/`). En NinjaScript Editor, F5.
+3. Datos en `Documents\NinjaTrader 8\EdgeLab\`: `datos\cboe_vol_diario.csv` (`python tools/exportar_vix_nt8.py`, lo usa RQ5) y
+   `noticias\calendario_usd_tier1.csv` (de `config/noticias/`).
+4. Strategy Analyzer, instrumento MNQ 12-26, datos cargados desde 2023-01-01, análisis 2024-01-01 → 2026-09-30, Calculate On bar close:
+   - `EdgeLabCartera`, Preset `Personalizada`, `Composicion = MNQ:T=1,R=1,Z=1,RQ5=1`, `Diagnostico mensual` activado.
+5. Con el Output abierto, guardar:
+   - el Output completo (líneas `DIAG`, `ESPERA`, `DESTRABE`, `FILL SIN AVISO`, `DESCUADRE`);
+   - la pestaña Trades exportada a CSV.
+
+   Guardarlos en `docs/research/cartera_nt8_20261125/sa_20261211/`.
+6. Qué mirar: en la última línea `DIAG`, `operaciones` por estrategia. Como referencia, el arnés con datos reales dio T 76, Z 17 y
+   RQ5 128 en NQ (§8, en el tramo de esa corrida). Si RQ5, T o Z siguen cerca de 0, las líneas `ESPERA` dicen qué orden no termina y en qué estado.
+- **Lo de la cuenta real o fondeada no cambia:** no es un edge promovido. Operar con dinero real lo decide Nico, y LucidFlex 25K sigue en
+  pausa hasta que esta demo pase.
