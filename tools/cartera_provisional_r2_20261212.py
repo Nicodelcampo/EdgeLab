@@ -130,26 +130,47 @@ def _caminos(D: np.ndarray, H: int, rng, idx=None) -> np.ndarray:
     return D[pos]
 
 
-def riesgo(w: np.ndarray, S: np.ndarray, dias: np.ndarray, media_post: np.ndarray, n: np.ndarray, dd_max: float = 8.0,
-           semilla: int = SEMILLA) -> dict:
-    """R por mes esperado (posterior) y en muestra, chance de pérdida a 24 meses, caída a 742 sesiones: conjunta e independiente."""
+def meses_activos(dias: np.ndarray) -> int:
+    """Meses calendario entre la primera y la última operación (la frecuencia de una celda se mide en su propio tramo)."""
+    d = np.asarray(dias, np.int64)
+    if not len(d):
+        return 1
+    a, b = int(d.min()) // 100, int(d.max()) // 100
+    return (b // 100 - a // 100) * 12 + (b % 100 - a % 100) + 1
+
+
+def riesgo(w: np.ndarray, S: np.ndarray, N: np.ndarray, dias: np.ndarray, media_post: np.ndarray, dd_max: float = 8.0,
+           semilla: int = SEMILLA, meses_min: int = 36) -> dict:
+    """R por mes esperado (posterior) y en muestra, chance de pérdida a 24 meses, caída a 742 sesiones: conjunta e independiente.
+
+    Cada celda rinde con su frecuencia en su propio tramo (operaciones / meses entre la primera y la última). El bootstrap usa la
+    ventana en que operan TODAS las celdas con peso (así el factor común se mide con todas presentes); si esa ventana tiene menos de
+    `meses_min` meses, usa toda la muestra."""
     from edgelab.generador_prior import cartera_debil as C
-    cal = calendario(dias)
-    T = len(cal)
-    meses = len(np.unique(cal // 100))
-    ses_mes = T / meses
     sel = np.flatnonzero(w > 0)
     if not len(sel):
         return dict(celdas=0, r_mes_post=0.0, r_mes_muestra=0.0)
+    activos = [dias[N[i] > 0] for i in sel]
+    frec = np.array([N[i].sum() / meses_activos(d) for i, d in zip(sel, activos)])     # operaciones por mes en su tramo
+    lo, hi = max(int(d.min()) for d in activos), min(int(d.max()) for d in activos)
+    cal_todo = calendario(dias)
+    cal = cal_todo[(cal_todo >= lo) & (cal_todo <= hi)] if hi > lo else cal_todo
+    if len(np.unique(cal // 100)) < meses_min:
+        cal, lo, hi = cal_todo, int(cal_todo.min()), int(cal_todo.max())
+    T = len(cal)
+    meses = len(np.unique(cal // 100))
+    ses_mes = T / meses
+    en = (dias >= lo) & (dias <= hi)
     Dc = np.zeros((T, len(sel)))
-    Dc[np.searchsorted(cal, dias)] = (S[sel] * w[sel, None]).T
-    mu_post = w[sel] * media_post[sel] * n[sel] / T          # P&L diario esperado de cada celda con la media posterior
-    Da = Dc - Dc.mean(0) + mu_post                            # cada celda con su media posterior, su forma y su correlación
+    Dc[np.searchsorted(cal, dias[en])] = (S[sel][:, en] * w[sel, None]).T
+    mu_mes = w[sel] * media_post[sel] * frec                    # R por mes esperado de cada celda con la media posterior
+    Da = Dc - Dc.mean(0) + mu_mes / ses_mes                     # cada celda con su media posterior, su forma y su correlación
     pt = Dc.sum(1)
     eq = np.cumsum(pt)
-    out = dict(celdas=int(len(sel)), sesiones=T, meses=meses, r_mes_post=float(mu_post.sum() * ses_mes),
+    out = dict(celdas=int(len(sel)), ventana=[lo, hi], sesiones=T, meses=meses, r_mes_post=float(mu_mes.sum()),
                r_mes_muestra=float(pt.mean() * ses_mes), dd_muestra=float((np.maximum.accumulate(np.maximum(eq, 0)) - eq).max()),
-               sd_diaria=float(pt.std()), dd_previsto_95=float(C.k_dd_tanda(len(S)) * pt.std() * np.sqrt(C.HORIZONTE_SESIONES)))
+               sd_diaria=float(pt.std()), dd_previsto_95=float(C.k_dd_tanda(len(S)) * pt.std() * np.sqrt(C.HORIZONTE_SESIONES)),
+               ops_mes=float(frec.sum()))
     H24 = int(round(MESES_CONF * ses_mes))
     for modo in ("comun", "independiente"):
         rng = np.random.default_rng(semilla)
@@ -210,31 +231,37 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
     creencia = np.array([fam["p_real"] * post_s["media_real"][j] + (1 - fam["p_real"]) * (-fric_s[j]) if i in FAMILIA_IBS
                          else por_id[i]["media_post"] for j, i in enumerate(ids)])
     w_desp = np.array([fam["peso"] if i in FAMILIA_IBS else por_id[i]["peso"] for i in ids])
+    # Σ pesos ≤ 1 contado por contrato (la familia pone su peso en cada uno de sus cuatro contratos): si se pasa, se achica todo.
+    escala_contratos = min(1.0, 1.0 / w_desp.sum()) if w_desp.sum() > 0 else 1.0
+    w_desp = w_desp * escala_contratos
     # Regla final con las celdas IBS sueltas (lo nuevo sin la familia), para separar el efecto de tratarla como una idea.
     rs = armar(med_sep, dd_max=dd)
     w_a = np.array([ANTES.get(i, 0.0) for i in ids])
     salida = dict(
         creencia_ibs={i: dict(media_muestra=round(float(m_s[j]), 4), t=round(float(m_s[j] / se_s[j]), 2) if se_s[j] > 0 else 0.0,
                               media_post=round(float(creencia[j]), 4)) for j, i in enumerate(ids) if i in FAMILIA_IBS},
-        antes=dict(pesos=dict(ANTES), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, dias, creencia, n_s, dd),
-                   r_mes_que_prometia=riesgo(w_a, S, dias, np.array([ANTES_MEDIA_POST.get(i, 0.0) for i in ids]), n_s, dd)["r_mes_post"]),
+        antes=dict(pesos=dict(ANTES), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, N, dias, creencia, dd),
+                   r_mes_que_prometia=riesgo(w_a, S, N, dias, np.array([ANTES_MEDIA_POST.get(i, 0.0) for i in ids]), dd)["r_mes_post"]),
         regla_final_sueltas=dict(k=len(med_sep), regla=rs["filas"][0]["regla"], pi=rs["filas"][0]["pi"], escala=rs["escala"],
                                  pesos={f["id"]: round(f["peso"], 4) for f in rs["filas"] if f["opera"]},
                                  p_real_ibs={f["id"]: round(f["p_real"], 3) for f in rs["filas"] if f["id"] in FAMILIA_IBS},
-                                 suma=float(rs["w"].sum()), riesgo=riesgo(rs["w"], S, dias, creencia, n_s, dd)),
+                                 suma=float(rs["w"].sum()), riesgo=riesgo(rs["w"], S, N, dias, creencia, dd)),
         despues=dict(
             k=len(med_f), regla=fam["regla"], pi=fam["pi"], escala=rf["escala"],
-            suma_por_contrato=float(w_desp.sum()), suma_ideas=float(rf["w"].sum()),
+            escala_contratos=escala_contratos, suma_por_contrato=float(w_desp.sum()), suma_ideas=float(rf["w"].sum() * escala_contratos),
             familia=dict(miembros=miembros, n=fam["n"], media=fam["media_muestra"], se=float(se_f[i_f]),
                          t=float(m_f[i_f] / se_f[i_f]) if se_f[i_f] > 0 else 0.0, p_real=fam["p_real"], media_post=fam["media_post"],
-                         peso_sin_tope=fam["peso_sin_tope"], peso_por_contrato=fam["peso"], piso=fam["piso"], techo=fam["techo"]),
-            opera=[dict(id=f["id"], peso=round(f["peso"], 4), p_real=round(f["p_real"], 3), media_post=round(f["media_post"], 4),
+                         peso_sin_tope=fam["peso_sin_tope"], peso_por_contrato=fam["peso"] * escala_contratos, piso=fam["piso"], techo=fam["techo"]),
+            opera=[dict(id=f["id"], peso=round(f["peso"] * escala_contratos, 4), p_real=round(f["p_real"], 3), media_post=round(f["media_post"], 4),
                         n=f["n"], piso=f["piso"], techo=f["techo"]) for f in rf["filas"] if f["opera"]],
             papel=[dict(id=f["id"], n=f["n"], media=round(f["media_muestra"], 4), p_real=round(f["p_real"], 3), piso=f["piso"],
                         techo=f["techo"]) for f in rf["filas"] if f.get("papel")],
-            riesgo=riesgo(w_desp, S, dias, creencia, n_s, dd),
-            confirmacion_ibs=chance_confirmar(float(m_f[i_f]), float(se_f[i_f]), fam["n"], len(np.unique(calendario(dias) // 100)),
-                                              med_f[i_f].fric, fam["pi"], max(sum(f["opera"] for f in rf["filas"]), 1))))
+            riesgo=riesgo(w_desp, S, N, dias, creencia, dd),
+            confirmacion_ibs=chance_confirmar(float(m_f[i_f]), float(se_f[i_f]), fam["n"], meses_activos(med_f[i_f].dia),
+                                              med_f[i_f].fric, fam["pi"], max(sum(f["opera"] for f in rf["filas"]), 1)),
+            confirmacion_contratos={i: chance_confirmar(float(m_s[j]), float(se_s[j]), int(n_s[j]), meses_activos(med_sep[j].dia),
+                                                        med_sep[j].fric, fam["pi"], max(int((w_desp > 0).sum()), 1))
+                                    for j, i in enumerate(ids) if i in FAMILIA_IBS}))
     return salida
 
 
