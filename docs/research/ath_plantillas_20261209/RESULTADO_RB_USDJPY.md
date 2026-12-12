@@ -19,3 +19,12 @@ No se corre REP.
 neto con 1,1 pip de costo estimado. Es una familia distinta (momentum intradía genérico de USDJPY), necesita pre-registro propio,
 costos de CFD con fuente (hoy son estimados) y cuenta nueva en el registro global. Sesgo posible a revisar antes: el llenado con
 hueco a la apertura y "ambos lados en la misma vela = pérdida" son conservadores, así que no explican el positivo.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: Pregunta 1 TRIAJE (sólo DESC, no se corrió REP); Pregunta 2 EXPOSICION (placebo de hora p 0,51); `decidir` → `TRIAJE`.
+
+Frecuencia: 20.77 ops/mes, +1.479 R/mes (+0.071 R/op), t mensual 2.42, 55 % de meses positivos, 74 meses (DESC).
