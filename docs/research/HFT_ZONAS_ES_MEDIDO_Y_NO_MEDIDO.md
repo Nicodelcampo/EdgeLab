@@ -1968,3 +1968,17 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP de MOTOR_ESTADOS_SALIDA; estados extremos de IBS y expansión como hipótesis propia.
 - **MEDIDO (2026-12-09):** MOTOR_ESTADOS_EXTREMO: dentro de IBS<0,2 la expansión resta en REP (D1 −0,325, z −2,15); la reversión del IBS es mayor en días normales (+0,32 R).
 - **MEDIDO (2026-12-09):** CARRIL2_ETF: Carril 2 en 21 ETF (sectores y países) NO_CONFIRMA; le gana al control antes de 2009 y no después (`carril2_etf_20261209/RESULTADO.md`).
+
+## 2026-12-12 — LIDERAZGO_ES_EMD (amplitud de índices)
+- **MEDIDO (2026-12-12):** EMD no adelanta a ES en 1 ni 5 minutos (t −0,08 y 0,23; DESC 2018–2026); ES adelanta a EMD en 1 minuto (corr 0,09, sincrónica). `filtros_masivos_20261212/RESULTADO_LIDERAZGO.md`.
+- **NO MEDIDO:** liderazgo alrededor de datos macro de las 08:30/10:00; rezago EMD como regla operable en EMD (sin costo medido, K33); filtros de amplitud diarios y divergencia 10:30 (lote 3, pendiente).
+
+## 2026-12-12 — FILTROS_MASIVOS lotes 1 y 3
+- **MEDIDO (2026-12-12):** lote 1 (30 series ATH × 70 filtros, 1.364 lados): 0 BH, p<0,05 4,5 % = nulo. Lote 3 (amplitud ES/EMD/RTY, 111 lados): 0 BH; pista coherente de rotación (lado «EMD no le ganó a ES» mejor en 15/16 series, lados dependientes). `filtros_masivos_20261212/RESULTADO_LOTES.md`.
+- **NO MEDIDO:** lote 2 (en curso); REP de la rotación como filtro único de canasta; filtros de efecto < 0,2 R (sin potencia).
+- **MEDIDO (2026-12-12):** FILTROS_MASIVOS lote 2 (A20, T, R, ZB, RQ5; 329 lados): 1 nominado (T-NQ sin noche estrecha). Réplica REP: SIN_POTENCIA en el orden (+0,03 R, p 0,32) y refutada como regla (media −0,03 R; T-NQ pierde en REP). `RESULTADO_REP_T_NOCHE.md`.
+- **NO MEDIDO:** lote 2 sin nominados en A20/R/ZB/RQ5 por BH; RQ5 con 14/41 lados p<0,05 (dependientes) queda sin lectura propia.
+- **MEDIDO (2026-12-12):** FILTROS_MASIVOS_COMBINADOS (votación de todos los filtros aprendida fuera de muestra por año, 34 series): 0 BH; pistas en T-NQ (Sharpe 0,19→0,69, p 0,012), RQ5, ZB-NQ y TT-NQ (p 0,04–0,05). `RESULTADO_COMBINADOS.md`.
+- **NO MEDIDO:** REP de la combinación en RQ5, ZB-NQ y TT-NQ; combinación con regularización (menos filtros) en vez de votación.
+- **MEDIDO (2026-12-12):** FILTROS_MASIVOS_COMBINADOS_REP: RQ5 con votación de filtros congelada CONFIRMA en REP (Sharpe 0,09→0,59, p 0,063, BH de 3); ZB-NQ CONFIRMA sin peso (19 ops tomadas); TT-NQ REFUTA. `RESULTADO_COMBINADOS_REP.md`.
+- **NO MEDIDO:** RQ5 filtrada en forward y en HOLDOUT A5; versión con menos filtros.
