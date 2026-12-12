@@ -1195,7 +1195,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (113)
+## NO_REPETIR (116)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1219,6 +1219,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, RTY, NQ, YM, EMD (M1 NT8), DESC
   - Siguiente: No insistir con horarios ni stops de la temporada de resultados en índices; si vuelve, con otro mecanismo de entrada y su propio pre-registro.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
+  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
+  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
+  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
+  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
+- **Control al azar contra cero con sorteo por días enteros como regla de confirmación (Z_ctrl / Z_rec) en lugar del p por signo de sesión de E0** (`F-EVALUADOR-CONTROL-DIAS-CERO`, 2026-12-11, EVALUADOR_NULLIUS_DIAS_20261211)
+  - Efecto: Potencia +0,028 [0,000, +0,058] sobre E0 a 0,10 R; falsos +0,035 en los dos nulos (neto_cero 0,061 → 0,096). Corregir el control cuesta 0,093 de la potencia de N_ctrl: casi toda venía de comparar contra el promedio de la forma
+  - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
+  - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
+  - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
+- **Confirmar encogiendo cada mercado hacia la canasta de su idea (pooling parcial por Bayes empírico, J / J_corr con la canasta de PR 205) en lugar del p propio de E0** (`F-EVALUADOR-CANASTA-POOLING`, 2026-12-11, EVALUADOR_CANASTA_20261211)
+  - Efecto: Potencia a 0,10 R: un mercado 0,230 contra 0,378 de E0 (−0,147); la mitad de los mercados 0,480 contra 0,505 (−0,025, IC toca cero); todos los mercados +0,005. Baja falsos sólo en el nulo realista (0,016 → 0,005). El corte «todos» ya agrupa del todo
+  - Dónde: edgelab/discovery/evaluador_canasta.py, banco plantado PR 210
+  - Siguiente: E0 sigue. La exploración ya congela la celda verdadera en 87-90 % de los mundos: lo que falta es muestra en la confirmación, no otro estadístico
+  - Evidencia: `docs/research/evaluador_canasta_20261211/RESULTADO.md`, `docs/research/evaluador_canasta_20261211/RESULTADO.json`
 - **La compra de fin de mes de los Tesoros llevada a renta variable, divisas, metales y energía (12 futuros, antepenúltimo → último día) no se transfiere: va en contra** (`F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES`, 2026-12-11, agente)
   - Efecto: Canasta neta −13,1 pb por fecha (t −2,02), Sharpe mensual −0,56 en 144 meses DESC, NO_GANA y EXPOSICION; ES, YM, EMD y SI ≈ −22 a −24 pb
   - Dónde: ES NQ YM RTY EMD 6E 6B GC SI HG CL NG, M1 NT8, DESC A5 2006–2026
