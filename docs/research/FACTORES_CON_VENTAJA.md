@@ -1120,7 +1120,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (112)
+## NO_REPETIR (113)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1134,6 +1134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
   - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
   - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
+- **Confirmar encogiendo cada mercado hacia la canasta de su idea (pooling parcial por Bayes empírico, J / J_corr con la canasta de PR 205) en lugar del p propio de E0** (`F-EVALUADOR-CANASTA-POOLING`, 2026-12-11, EVALUADOR_CANASTA_20261211)
+  - Efecto: Potencia a 0,10 R: un mercado 0,230 contra 0,378 de E0 (−0,147); la mitad de los mercados 0,480 contra 0,505 (−0,025, IC toca cero); todos los mercados +0,005. Baja falsos sólo en el nulo realista (0,016 → 0,005). El corte «todos» ya agrupa del todo
+  - Dónde: edgelab/discovery/evaluador_canasta.py, banco plantado PR 210
+  - Siguiente: E0 sigue. La exploración ya congela la celda verdadera en 87-90 % de los mundos: lo que falta es muestra en la confirmación, no otro estadístico
+  - Evidencia: `docs/research/evaluador_canasta_20261211/RESULTADO.md`, `docs/research/evaluador_canasta_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
