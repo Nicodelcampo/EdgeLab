@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-11
+Fecha: 2026-12-12
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 89 | Palancas (`PALANCA_DE_DISENO`): 64
+- Pistas vivas (`PISTA_VIVA`): 89 | Palancas (`PALANCA_DE_DISENO`): 65
   - `F-USDJPY-RUPTURA-3H` (2026-12-11): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)
   - `F-PRE-FOMC-TRANSFER-CLASES` (2026-12-11): La deriva pre-FOMC transferida fuera de los índices (bonos, divisas, metales y energía, 24…
   - `F-GEX-DIA-TENDENCIA-REV` (2026-12-11): Gamma de los dealers (GEX del cierre previo): baja → días de más magnitud y reglas de tende…

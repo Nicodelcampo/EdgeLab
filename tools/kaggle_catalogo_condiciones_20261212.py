@@ -31,23 +31,10 @@ from edgelab.metasimu import roll_nt8  # noqa: E402
 from edgelab.research import catalogo_condiciones  # noqa: E402
 from edgelab.research.eventos import TIPOS_TIER1  # noqa: E402
 from edgelab.research.eventos_datos import EVENTOS  # noqa: E402
+from tools.kaggle_transferencia_20261211 import tramos_desc  # noqa: E402  (tramos DESC de A5: la misma función, no una copia)
 
 # K68: ajusta — empalmes con el criterio conservador de roll_nt8 y ajuste por suma a nivel sesión (catalogo_condiciones.saltos_por_empalme)
 PALABRAS_VEDADAS = re.compile(r"hold\s*out|termina[l]|sellad", re.I)
-
-
-def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
-    out, d, cur = [], desde, None
-    while d <= hasta:
-        f = int(d.strftime("%Y%m%d"))
-        if d.weekday() < 5:
-            if f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == "DESC":
-                cur = [f, f] if cur is None else [cur[0], f]
-            elif cur is not None:
-                out.append(cur); cur = None
-        d += dt.timedelta(days=1)
-    if cur is not None: out.append(cur)
-    return out
 
 
 def fuente(mod, quitar=(), sin_textos=False) -> str:

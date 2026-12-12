@@ -455,10 +455,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (64)
+## PALANCA_DE_DISENO (65)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Para la ronda 2 del generador, usar como condición o filtro sólo lo que da 4 o más episodios efectivos por mes en la canasta; las fechas macro sueltas y el VIX alto son raros** (`F-CATALOGO-CONDICIONES-FRECUENCIA`, 2026-12-12, agente)
+  - Efecto: Calibración descriptiva, sin retornos. Aptas en 14 mercados (episodios efectivos por mes): abre fuera de rango 40,7, cierre extremo 35,2, gap grande 24,9, racha de 3 24,4, NR7 21,4, noche estrecha 20,7, máximo de 10 17,7, mínimo de 10 14,4, lejos de la media 12,2, expansión de rango 4,6 (N efectivo 7 a 10 de 14). Regímenes de volatilidad son filtros persistentes (persistencia cerca de 0,9). Calendario: tier 1 4,9, lunes y viernes 4,1 a 4,2; FOMC, CPI, NFP y opex 1 o menos. VIX alto 0,6, VIX invertido 1,5. Pares redundantes: tier1 y tier1 de las 8:30 (phi 0,70), semana de opex y vencimiento trimestral (0,55), gap grande y apertura fuera de rango (0,44)
+  - Dónde: 14 futuros M1 NT8 y VIX diario, 3.060 sesiones DESC de A5 2008 a 2026-09
+  - Siguiente: La ronda 2 toma las condiciones aptas como insumo y deja las raras para canastas amplias o forward; no usar a la vez las dos de cada par redundante. Ninguna condición está probada como ventaja
+  - Evidencia: `docs/research/catalogo_condiciones_20261212/RESULTADO.md`, `docs/research/catalogo_condiciones_20261212/CATALOGO_CONDICIONES.json`, `docs/research/catalogo_condiciones_20261212/CALENDARIO.json`
 - **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
   - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md
