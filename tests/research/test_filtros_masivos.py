@@ -172,3 +172,10 @@ def test_permutacion_de_bloques_conserva_cobertura_y_resuelve_p_chicos():
     x = FM.condicion_por_operacion(ops, C, "f", "cierre_previo")
     res = FM.p_permutacion(ops, x, C, "f", "cierre_previo", perm)
     assert res["con"][1] < 1e-3 and res["con"][2] > 10000          # refinado: p por debajo del piso de la rotación
+
+
+def test_rango_inicial_solo_desde_las_1031():
+    ses = _sesiones_desc(n=5)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, d=1.0))
+    assert np.isnan(FM.condicion_por_operacion(_ops(ses, hora=10), C, "d", "rango_inicial")).all()     # 10:05
+    assert (FM.condicion_por_operacion(_ops(ses, hora=11), C, "d", "rango_inicial") == 1).all()
