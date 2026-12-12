@@ -29,6 +29,11 @@ OPS_MES_MIN = 2.0  # referencia no excluyente por activo (~24/año)
 OPS_MES_IDEAL = 15.0  # referencia ideal (~1/día hábil)
 K_MAX = 10
 Q_BH = 0.10
+# Confirmación con forward de una sola mirada (UMBRAL_MUESTRA_20261212, adoptada 2026-12-12 en el PR 225): el horizonte se fija al
+# congelar (12 o 24 meses enteros después del mes en que se congela), se mira UNA vez con la tabla ya completa y BH usa q 0,08.
+# q 0,08 salió de calibrar en 8.000 mundos nulos (semilla 20261213) y verificar en 12.000 mundos nuevos (semilla 20261214).
+Q_BH_FORWARD = 0.08
+HORIZONTES_FORWARD = (12, 24)
 
 
 def fisher(ps) -> float:
@@ -217,9 +222,12 @@ def informe_exploracion(res: dict) -> str:
 
 
 # ----------------------------------------------------------------------------------------------- congelar y confirmar
-def congelar(mod, hipotesis: list, familia: str, carpeta: Path, ventana_confirmacion: dict, registro=None) -> Path:
+def congelar(mod, hipotesis: list, familia: str, carpeta: Path, ventana_confirmacion: dict, registro=None,
+             horizonte_forward_meses=None) -> Path:
     """Escribe CONGELADAS_<ts>.json con las hipótesis (defn, ejec, filtro; signo siempre > 0 en R neto), su hash, la ventana de
-    confirmación declarada y registra k pruebas en el contador global. Falla si k > K_MAX o una hipótesis no existe en el módulo."""
+    confirmación declarada y registra k pruebas en el contador global. Falla si k > K_MAX o una hipótesis no existe en el módulo.
+    Con `horizonte_forward_meses` (12 o 24) el horizonte queda dentro del hash: la confirmación junta la ventana declarada con esos
+    meses de forward, se hace una sola vez cuando están completos y usa BH q Q_BH_FORWARD. Sin él, todo sigue como antes (q Q_BH)."""
     from edgelab.research.ejecucion import nombre
     mod = TB.cargar(mod); ejs = {nombre(s) for s in mod.EJECUCIONES}; defs = set(getattr(mod, "DEFINICIONES", []) or []) | {None}
     fil = {"todos"} | set(TB.filtros(mod))
@@ -228,11 +236,34 @@ def congelar(mod, hipotesis: list, familia: str, carpeta: Path, ventana_confirma
         if h.get("ejec") not in ejs or h.get("defn") not in defs or h.get("filtro", "todos") not in fil: raise ValueError(f"hipótesis inválida: {h}")
     cuerpo = dict(modulo=mod.__name__, familia=familia, hipotesis=hipotesis, ventana_confirmacion=ventana_confirmacion,
                   ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    if horizonte_forward_meses is not None:
+        if horizonte_forward_meses not in HORIZONTES_FORWARD: raise ValueError(f"horizonte de forward: uno de {HORIZONTES_FORWARD} meses")
+        mes0 = int(cuerpo["ts"][:7].replace("-", ""))
+        cuerpo["forward"] = dict(horizonte_meses=int(horizonte_forward_meses), q_bh=Q_BH_FORWARD, mirada="una",
+                                 desde_mes=_sumar_meses(mes0, 1), hasta_mes=_sumar_meses(mes0, int(horizonte_forward_meses)))
     h = hashlib.sha256(json.dumps(cuerpo, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     p = Path(carpeta) / f"CONGELADAS_{cuerpo['ts'][:10].replace('-', '')}_{h[:8]}.json"
     p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(dict(cuerpo, sha256=h), indent=1, ensure_ascii=False), encoding="utf-8")
     if registro is not None: registro.ensure(f"{familia.lower()}/confirmacion_{h[:8]}", familia, len(hipotesis), f"congeladas en {p.name}")
     return p
+
+
+def _sumar_meses(aaaamm: int, k: int) -> int:
+    a, m = divmod(int(aaaamm), 100); i = a * 12 + (m - 1) + int(k)
+    return (i // 12) * 100 + i % 12 + 1
+
+
+def tabla_forward(C: dict, T: pd.DataFrame) -> pd.DataFrame:
+    """Recorta la tabla de una confirmación con forward: las filas hasta el día en que se congeló (la ventana declarada) más los
+    meses enteros del horizonte. Falla si los datos todavía no llegan al último mes del horizonte: no se mira antes."""
+    fw = C["forward"]; H = int(fw["horizonte_meses"])
+    if H not in HORIZONTES_FORWARD: raise ValueError(f"horizonte de forward inválido: {H}")
+    dia0 = int(C["ts"][:10].replace("-", "")); m0, m1 = int(fw["desde_mes"]), int(fw["hasta_mes"])
+    if m1 != _sumar_meses(m0, H - 1) or m0 != _sumar_meses(dia0 // 100, 1): raise ValueError("forward incoherente con la fecha de congelado")
+    ses = T.ses.astype(int).to_numpy(); mes = ses // 100
+    if not len(ses) or mes.max() < m1:
+        raise ValueError(f"mirada anticipada: el forward cierra en {m1} y los datos llegan a {int(mes.max()) if len(ses) else '—'}")
+    return T[(ses <= dia0) | ((mes >= m0) & (mes <= m1))].reset_index(drop=True)
 
 
 def verificar_congeladas(p: Path) -> dict:
@@ -241,11 +272,16 @@ def verificar_congeladas(p: Path) -> dict:
     return dict(d, sha256=h)
 
 
-def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10) -> dict:
+def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10, con_forward=None) -> dict:
     """Prueba UNA vez las hipótesis congeladas sobre la tabla de confirmación. Veredicto por regla:
-    CONFIRMADA = nominada por BH (q 0,10) y ≥ 4/5 sub-bloques positivos; EN_CONTRA = R neto ≤ 0 con potencia (MDE80 ≤ |efecto de
-    desarrollo| si se declaró, si no ≤ 0,1 R); SIN_POTENCIA = n < 30 sesiones o MDE80 > 0,1 R; NO_CONCLUYENTE = el resto."""
+    CONFIRMADA = nominada por BH (q 0,10; q 0,08 si se congeló con forward) y ≥ 4/5 sub-bloques positivos; EN_CONTRA = R neto ≤ 0 con
+    potencia (MDE80 ≤ |efecto de desarrollo| si se declaró, si no ≤ 0,1 R); SIN_POTENCIA = n < 30 sesiones o MDE80 > 0,1 R;
+    NO_CONCLUYENTE = el resto. `con_forward` None: se usa el forward si las congeladas lo declaran (la apertura del holdout pasa False)."""
     mod = TB.cargar(mod); C = verificar_congeladas(congeladas); filas = []
+    fw = C.get("forward") if (con_forward is None or con_forward) else None
+    if con_forward and not fw: raise ValueError("las congeladas no declaran forward")
+    q = Q_BH_FORWARD if fw else Q_BH
+    if fw: T = tabla_forward(C, T)
     for h in C["hipotesis"]:
         y = serie(mod, T, h.get("defn"), h["ejec"], h.get("filtro", "todos"))
         m = np.isfinite(y); S = T[m]; s = _ses_sum(y, T.ses.to_numpy())
@@ -255,7 +291,7 @@ def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10) ->
         se = float(s.std(ddof=1) * np.sqrt(len(s)) / max(m.sum(), 1)) if len(s) > 1 else np.inf    # error de la media por sesión
         filas.append(dict(h, n=int(m.sum()), sesiones=int(len(s)), r_neto=float(y[m].mean()), p=float(e.get("p_media") or 1.0),
                           bloques=e.get("bloques_pos"), mde80=float(2.49 * se)))
-    nom = BE.bh([f["p"] for f in filas], Q_BH)
+    nom = BE.bh([f["p"] for f in filas], q)
     for f, nb in zip(filas, nom):
         f["nominada_bh"] = bool(nb)
         if "veredicto" in f: continue
@@ -264,12 +300,16 @@ def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10) ->
         elif nb and (f["bloques"] or 0) >= 4 and f["r_neto"] > 0: f["veredicto"] = "CONFIRMADA"
         elif f["r_neto"] <= 0: f["veredicto"] = "EN_CONTRA"
         else: f["veredicto"] = "NO_CONCLUYENTE"
-    return dict(congeladas=str(congeladas), sha256=C["sha256"], hipotesis=filas, q_bh=Q_BH)
+    out = dict(congeladas=str(congeladas), sha256=C["sha256"], hipotesis=filas, q_bh=q)
+    if fw: out["forward"] = dict(fw, filas_tabla=int(len(T)))
+    return out
 
 
 def informe_confirmacion(res: dict) -> str:
     md = [f"# Confirmación — {Path(res['congeladas']).name}", "", f"Hash de las congeladas: `{res['sha256']}`. BH q {res['q_bh']}. "
           "Veredicto por regla fija (`analizar_tabla.confirmar`).", "",
+          *([f"Forward de una sola mirada: {res['forward']['horizonte_meses']} meses ({res['forward']['desde_mes']}–{res['forward']['hasta_mes']}), "
+             "fijado al congelar (UMBRAL_MUESTRA_20261212).", ""] if res.get("forward") else []),
           "| definición | ejecución | filtro | n | sesiones | R neto | p | bloques + | MDE80 | BH | veredicto |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for f in res["hipotesis"]:
         md.append(f"| {f.get('defn')} | {f['ejec']} | {f.get('filtro', 'todos')} | {f['n']} | {f.get('sesiones', '—')} | {f.get('r_neto', float('nan')):+.3f} | "
