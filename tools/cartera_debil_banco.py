@@ -9,7 +9,7 @@ Ronda = 20 ideas prefijadas (5 celdas plantables por familia). Cada idea es real
 rinde δ ~ U{0,05; 0,07; 0,10; 0,15} R neto por operación (δ/2 en el forward en P10_DECAE); si no, rinde lo del mundo nulo.
 
 Uso:
-  python tools/cartera_debil_banco.py medir [--ronda 1|2] [--rondas 5000] [--salida DIR]
+  python tools/cartera_debil_banco.py medir [--ronda 1|2|3] [--rondas 5000] [--salida DIR]
   python tools/cartera_debil_banco.py humo            (20 rondas por escenario, no escribe nada)
 """
 from __future__ import annotations
@@ -37,6 +37,7 @@ PI_REGLA_REGLA = 0.04      # presupuesto.prior(tipo «regla»): descriptivo
 SEMILLA = 20261214         # la corrida de humo (20 rondas, vista) usó 20261213: la medición no la reusa
 SEMILLA_HUMO = 20261213
 SEMILLA_R2 = 20261215      # ronda 2 (PREREGISTRO_R2.md): todo se re-mide con semilla nueva
+SEMILLA_R3 = 20261216      # ronda 3 (PREREGISTRO_R3.md): sensibilidad a menos ideas reales
 MARGEN_NULO_R2 = 0.01      # no inferioridad en los nulos: límite inferior de BAYES − AZAR > −0,01 R/mes
 ESCENARIOS = {             # nombre: (π del mundo, mundo, factor del efecto en el forward)
     "NULO_REALISTA": (0.0, "realista", 1.0),
@@ -46,7 +47,13 @@ ESCENARIOS = {             # nombre: (π del mundo, mundo, factor del efecto en 
     "P25": (0.25, "realista", 1.0),
     "P10_DECAE": (0.10, "realista", 0.5),
 }
+ESCENARIOS_R3 = {          # ronda 3: menos ideas reales que el prior de la regla (1 de 20, 1 de 40, y 1 de 40 con decaimiento)
+    "P05": (0.05, "realista", 1.0),
+    "P025": (0.025, "realista", 1.0),
+    "P025_DECAE": (0.025, "realista", 0.5),
+}
 REGLAS = ("BAYES", "AZAR", "CONFIRMA", "CONFIRMA_REP", "BAYES_SIN_FRENO", "BAYES_IGUAL", "BAYES_PI04", "TODAS")
+REGLAS_R3 = REGLAS + ("BAYES_PI_VERDAD",)   # prior de la regla = tasa real del mundo (lo mejor que daría calibrar π)
 Q_BH = 0.10
 N_MIN = 30
 NORMAL = NormalDist()
@@ -104,7 +111,7 @@ def _bloques_pos(x, g, k=5):
     return sum(b.sum() > 0 for b in np.array_split(sd, min(k, len(sd))) if len(b))
 
 
-def _decidir(ideas, cal, rng):
+def _decidir(ideas, cal, rng, pi_mundo: float | None = None):
     from edgelab.discovery import banco_plantado as BP
     from edgelab.generador_prior import cartera_debil as C
     D = len(cal["fechas"]); dias_is = np.flatnonzero(~cal["es_fwd"])
@@ -122,6 +129,8 @@ def _decidir(ideas, cal, rng):
     W["BAYES"] = W["BAYES_SIN_FRENO"] = dec["pesos"]
     W["BAYES_IGUAL"] = C.decision(m, se, n, fric, PI_REGLA, s2, S, igual=True)["pesos"]
     W["BAYES_PI04"] = C.decision(m, se, n, fric, PI_REGLA_REGLA, s2, S)["pesos"]
+    if pi_mundo is not None:      # no consume el generador aleatorio: AZAR sigue igual que sin esta regla
+        W["BAYES_PI_VERDAD"] = C.decision(m, se, n, fric, pi_mundo, s2, S)["pesos"]
     # AZAR: el mismo número de celdas y los mismos pesos de BAYES, en celdas sorteadas entre las 20 ideas
     w = dec["pesos"]; k = int((w > 0).sum()); wa = np.zeros(len(ideas))
     if k:
@@ -171,18 +180,19 @@ def _forward(ideas, w, cal, freno: bool):
     return mensual, dd, cortes
 
 
-def correr(rondas: int, escenarios=None, log=print, semilla: int = SEMILLA):
+def correr(rondas: int, escenarios=None, log=print, semilla: int = SEMILLA, reglas=REGLAS):
     paneles, cal = cargar()
     filas = []
+    todos = {**ESCENARIOS, **ESCENARIOS_R3}
     for e_i, nombre in enumerate(escenarios or ESCENARIOS):
-        pi, mundo, f_fwd = ESCENARIOS[nombre]
+        pi, mundo, f_fwd = todos[nombre]
         t0 = time.time()
         for r in range(rondas):
             rng = np.random.default_rng([semilla, e_i, r])
             ideas = _ronda(paneles, cal, pi, mundo, f_fwd, rng)
-            W, info = _decidir(ideas, cal, rng)
+            W, info = _decidir(ideas, cal, rng, pi if "BAYES_PI_VERDAD" in reglas else None)
             reales = np.array([it["real"] for it in ideas])
-            for regla in REGLAS:
+            for regla in reglas:
                 w = W[regla]
                 mens, dd, cortes = _forward(ideas, w, cal, freno=regla not in ("BAYES_SIN_FRENO", "TODAS"))
                 op = w > 0
@@ -217,6 +227,16 @@ def resumen(D: pd.DataFrame) -> pd.DataFrame:
                  exposicion=("exposicion", "mean"), cortes=("cortes", "mean")).reset_index()
 
 
+def pruebas_r3(D: pd.DataFrame) -> dict:
+    """Ronda 3 (PREREGISTRO_R3.md): T4 P05 BAYES > 0; T5 P025 BAYES > 0; T6 P025 BAYES − AZAR > 0 (límite inferior del IC 95 %)."""
+    T4, T5, T6 = _ic_media(D, "P05", "BAYES"), _ic_media(D, "P025", "BAYES"), _ic_pareado(D, "P025", "BAYES", "AZAR")
+    desc = {e: {f"BAYES_menos_{b}": _ic_pareado(D, e, "BAYES", b) for b in ("AZAR", "CONFIRMA", "BAYES_PI_VERDAD", "BAYES_SIN_FRENO")}
+            for e in ESCENARIOS_R3}
+    p = dict(T4=T4["lo"] > 0, T5=T5["lo"] > 0, T6=T6["lo"] > 0)
+    lectura = "SE_SOSTIENE" if all(p.values()) else ("SOLO_HASTA_1_DE_20" if p["T4"] else "NO_SE_SOSTIENE")
+    return dict(T4=dict(T4, pasa=p["T4"]), T5=dict(T5, pasa=p["T5"]), T6=dict(T6, pasa=p["T6"]), descriptivo=desc, lectura=lectura)
+
+
 def pruebas(D: pd.DataFrame, ronda: int = 1) -> dict:
     T1 = _ic_pareado(D, "P10", "BAYES", "AZAR")
     T2 = _ic_pareado(D, "P10", "BAYES", "CONFIRMA")
@@ -242,20 +262,23 @@ def main():
     ap.add_argument("modo", choices=["medir", "humo"])
     ap.add_argument("--rondas", type=int, default=5000)
     ap.add_argument("--salida", default=str(REPO / "docs/research/cartera_debil_20261212"))
-    ap.add_argument("--ronda", type=int, choices=[1, 2], default=1)
+    ap.add_argument("--ronda", type=int, choices=[1, 2, 3], default=1)
     a = ap.parse_args()
     if a.modo == "humo":
         D, cal = correr(20, semilla=SEMILLA_HUMO)
         print(resumen(D).to_string()); print(json.dumps(pruebas(D), indent=1)); return
     from registro_global import exigir_contada
-    sufijo = "" if a.ronda == 1 else "_r2"
-    semilla = SEMILLA if a.ronda == 1 else SEMILLA_R2
+    sufijo = {1: "", 2: "_r2", 3: "_r3"}[a.ronda]
+    semilla = {1: SEMILLA, 2: SEMILLA_R2, 3: SEMILLA_R3}[a.ronda]
     exigir_contada(f"docs/research/cartera_debil_20261212/PREREGISTRO{sufijo.upper()}.md")
-    D, cal = correr(a.rondas, semilla=semilla)
+    if a.ronda == 3:
+        D, cal = correr(a.rondas, escenarios=list(ESCENARIOS_R3), semilla=semilla, reglas=REGLAS_R3)
+    else:
+        D, cal = correr(a.rondas, semilla=semilla)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     D.to_csv(out / f"rondas{sufijo}.csv.gz", index=False)     # no se versiona (5,9 MB): ver RESULTADO.md
     R = resumen(D); R.to_csv(out / f"resumen{sufijo}.csv", index=False)
-    res = dict(pruebas=pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
+    res = dict(pruebas=pruebas_r3(D) if a.ronda == 3 else pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
                semilla=semilla, pi_regla=PI_REGLA, ronda=a.ronda)
     (out / f"resultado{sufijo}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(R.to_string()); print(json.dumps(res["pruebas"], indent=1))
