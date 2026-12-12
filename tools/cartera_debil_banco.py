@@ -43,6 +43,9 @@ SEMILLA_R5 = 20261218      # ronda 5 (PREREGISTRO_R5.md): regla combinada, prior
 SEMILLA_CAL_R6 = 20261219  # ronda 6: calibración del tope de riesgo (vista antes del pre-registro, no se reusa)
 SEMILLA_R6 = 20261220      # ronda 6 (PREREGISTRO_R6.md): regla final por tanda con tope de riesgo total
 REGLAS_R6 = ("FINAL", "FINAL_SIN_TOPE", "BAYES", "CONFIRMA")
+SEMILLA_R7 = 20261222      # ronda 7 (PREREGISTRO_R7.md): holgura del tope elegida con las filas de la ronda 6, medida en mundos nuevos
+HOLGURA_R7 = 1.44          # objetivo del tope = 1,44 × 8 R (eleccion_r7.json, filas de la ronda 6, K = 160 FACTOR)
+REGLAS_R7 = ("FINAL", "FINAL_HOLGURA", "FINAL_SIN_TOPE")
 FACTOR_S = 0.25            # ronda 5: parte de la varianza de cada operación que explica un factor diario común a todas las ideas
 MARGEN_NULO_R2 = 0.01      # no inferioridad en los nulos: límite inferior de BAYES − AZAR > −0,01 R/mes
 ESCENARIOS = {             # nombre: (π del mundo, mundo, factor del efecto en el forward)
@@ -342,16 +345,18 @@ def _pesos_r6(W, info, ideas, k_tanda, cal, k_dd):
     W, pi_hat = _pesos_r5(W, info, ideas)
     w0 = W[C.regla_por_tanda(k_tanda)]
     W["FINAL_SIN_TOPE"] = w0
+    esc = {}
     if k_dd is None:
-        W["FINAL"], esc = w0, 1.0
+        W["FINAL"], esc["FINAL"] = w0, 1.0
     else:
-        W["FINAL"], esc = C.tope_riesgo(w0, info["S"], horizonte=int(cal["es_fwd"].sum()), tanda=k_tanda,
-                                        k_dd=None if k_dd == "tanda" else k_dd)
+        kw = dict(horizonte=int(cal["es_fwd"].sum()), tanda=k_tanda, k_dd=None if k_dd == "tanda" else k_dd)
+        W["FINAL"], esc["FINAL"] = C.tope_riesgo(w0, info["S"], holgura=1.0, **kw)
+        W["FINAL_HOLGURA"], esc["FINAL_HOLGURA"] = C.tope_riesgo(w0, info["S"], holgura=HOLGURA_R7, **kw)
     return W, pi_hat, esc
 
 
 def _correr_r6(args):
-    nombre, e_i, rondas, semilla, k_dd = args
+    nombre, e_i, rondas, semilla, k_dd, reglas = args
     from edgelab.generador_prior import cartera_debil as C
     paneles, cal = cargar()
     pi, k, ruido = ESCENARIOS_R5[nombre]
@@ -365,7 +370,7 @@ def _correr_r6(args):
         W, info = _decidir(ideas, cal, rng)
         W, pi_hat, esc = _pesos_r6(W, info, ideas, k, cal, k_dd)
         reales = np.array([it["real"] for it in ideas])
-        for regla in REGLAS_R6:
+        for regla in reglas:
             w = W[regla]
             mens, dd, cortes = _forward(ideas, w, cal, freno=True)
             op = w > 0; sd = C.sd_diaria(w, info["S"])
@@ -373,15 +378,15 @@ def _correr_r6(args):
                               total=float(mens.sum()), dd=dd, exposicion=float(w.sum()), n_opera=int(op.sum()),
                               n_reales_opera=int((op & reales).sum()), n_reales=int(reales.sum()), cortes=int(cortes),
                               rho_medio=info["rho_medio"], rho_abs=info["rho_abs"], pi_hat=pi_hat,
-                              escala=esc if regla == "FINAL" else 1.0, sd_dia=sd,
+                              escala=esc.get(regla, 1.0), sd_dia=sd,
                               razon_dd=dd / (sd * np.sqrt(T)) if sd > 0 else np.nan, supera=bool(dd > C.DD_MAX_R)))
     print(f"{nombre}: {rondas} rondas en {time.time() - t0:.0f} s", flush=True)
     return filas
 
 
-def correr_r6(rondas: int, semilla: int = SEMILLA_R6, procesos: int = 1, escenarios=None, k_dd=None):
+def correr_r6(rondas: int, semilla: int = SEMILLA_R6, procesos: int = 1, escenarios=None, k_dd=None, reglas=REGLAS_R6):
     nombres = list(escenarios or ESCENARIOS_R5)
-    tareas = [(n, list(ESCENARIOS_R5).index(n), rondas, semilla, k_dd) for n in nombres]
+    tareas = [(n, list(ESCENARIOS_R5).index(n), rondas, semilla, k_dd, tuple(reglas)) for n in nombres]
     tareas.sort(key=lambda t: -ESCENARIOS_R5[t[0]][1])
     if procesos > 1:
         import multiprocessing as mp
@@ -426,6 +431,42 @@ def pruebas_r6(D: pd.DataFrame) -> dict:
             for e in ESCENARIOS_R5}
     return dict(T13=dict(T13, pasa=T13["lo"] > -0.01), T14=dict(T14, pasa=T14["hi"] < 0.075), T15=dict(T15, pasa=T15["lo"] > 0),
                 descriptivo=desc)
+
+
+def elegir_holgura_r7(filas_r6: str, escenario: str = "P025_K160_FACTOR", objetivo: float = 0.05) -> dict:
+    """Elección de la holgura del tope (PREREGISTRO_R7.md), con las filas de la ronda 6 (no se reusan para medir): la caída del forward es
+    lineal en la escala de los pesos, así que con la caída y la σ de la muestra de FINAL_SIN_TOPE se recalcula la caída con cualquier
+    holgura. Devuelve la mayor holgura (a 0,01) con P(caída > 8 R) ≤ objetivo."""
+    from edgelab.generador_prior import cartera_debil as C
+    D = pd.read_csv(filas_r6)
+    P = D[(D.escenario == escenario) & (D.regla == "FINAL_SIN_TOPE")].sort_values("ronda")
+    k = C.k_dd_tanda(ESCENARIOS_R5[escenario][1]); T = C.HORIZONTE_SESIONES
+    pred = k * P.sd_dia.to_numpy() * np.sqrt(T); dd = P.dd.to_numpy(); r = P.r_mes.to_numpy()
+
+    def con(h):
+        e = np.where(pred > C.DD_MAX_R * h, C.DD_MAX_R * h / np.where(pred > 0, pred, 1.0), 1.0)
+        return float((dd * e > C.DD_MAX_R).mean()), float((r * e).mean())
+    hs = np.round(np.arange(1.0, 3.001, 0.01), 2)
+    ok = [h for h in hs if con(h)[0] <= objetivo]
+    h = float(max(ok))
+    return dict(escenario=escenario, objetivo=objetivo, holgura=h, p_supera=con(h)[0], r_mes=con(h)[1], p_supera_1=con(1.0)[0],
+                r_mes_1=con(1.0)[1], rondas=int(len(P)), fuente="rondas_r6.csv.gz (semilla 20261220)")
+
+
+def pruebas_r7(D: pd.DataFrame) -> dict:
+    """T16: K=160 FACTOR, P(caída > 8 R) de FINAL_HOLGURA con IC dentro de (0,025; 0,075). T17: K=160 FACTOR, R/mes FINAL_HOLGURA − FINAL
+    (pareada) con límite inferior > 0. Se adopta la holgura si pasan las dos."""
+    T16 = _prop(D, "P025_K160_FACTOR", "FINAL_HOLGURA")
+    T17 = _ic_pareado(D, "P025_K160_FACTOR", "FINAL_HOLGURA", "FINAL")
+    desc = {e: dict(prop_supera={r: _prop(D, e, r) for r in REGLAS_R7},
+                    holgura_menos_final=_ic_pareado(D, e, "FINAL_HOLGURA", "FINAL"),
+                    holgura_menos_sin_tope=_ic_pareado(D, e, "FINAL_HOLGURA", "FINAL_SIN_TOPE"),
+                    dd_p95={r: float(D[(D.escenario == e) & (D.regla == r)].dd.quantile(0.95)) for r in REGLAS_R7},
+                    escala_media={r: float(D[(D.escenario == e) & (D.regla == r)].escala.mean()) for r in ("FINAL", "FINAL_HOLGURA")})
+            for e in ESCENARIOS_R5}
+    t16 = T16["lo"] > 0.025 and T16["hi"] < 0.075; t17 = T17["lo"] > 0
+    return dict(T16=dict(T16, pasa=t16), T17=dict(T17, pasa=t17), holgura=HOLGURA_R7,
+                veredicto="ADOPTAR_HOLGURA" if t16 and t17 else "QUEDA_TOPE_ACTUAL", descriptivo=desc)
 
 
 def _eleccion(D, esc):
@@ -565,23 +606,28 @@ def pruebas(D: pd.DataFrame, ronda: int = 1) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", choices=["medir", "humo", "calibrar"])
+    ap.add_argument("modo", choices=["medir", "humo", "calibrar", "elegir_holgura"])
     ap.add_argument("--rondas", type=int, default=5000)
     ap.add_argument("--salida", default=str(REPO / "docs/research/cartera_debil_20261212"))
-    ap.add_argument("--ronda", type=int, choices=[1, 2, 3, 4, 5, 6], default=1)
+    ap.add_argument("--ronda", type=int, choices=[1, 2, 3, 4, 5, 6, 7], default=1)
     ap.add_argument("--procesos", type=int, default=1)
     a = ap.parse_args()
     if a.modo == "calibrar":      # ronda 6: calibración del tope de riesgo (no es una prueba; semilla propia)
         res = calibrar_r6(a.rondas, a.procesos); print(json.dumps(res, indent=1))
         (Path(a.salida) / "calibracion_r6.json").write_text(json.dumps(res, indent=1)); return
+    if a.modo == "elegir_holgura":  # ronda 7: elección con las filas de la ronda 6 (no es una prueba)
+        res = elegir_holgura_r7(str(Path(a.salida) / "rondas_r6.csv.gz")); print(json.dumps(res, indent=1))
+        (Path(a.salida) / "eleccion_r7.json").write_text(json.dumps(res, indent=1)); return
     if a.modo == "humo":
         D, cal = correr(20, semilla=SEMILLA_HUMO)
         print(resumen(D).to_string()); print(json.dumps(pruebas(D), indent=1)); return
     from registro_global import exigir_contada
-    sufijo = {1: "", 2: "_r2", 3: "_r3", 4: "_r4", 5: "_r5", 6: "_r6"}[a.ronda]
-    semilla = {1: SEMILLA, 2: SEMILLA_R2, 3: SEMILLA_R3, 4: SEMILLA_R4, 5: SEMILLA_R5, 6: SEMILLA_R6}[a.ronda]
+    sufijo = {1: "", 2: "_r2", 3: "_r3", 4: "_r4", 5: "_r5", 6: "_r6", 7: "_r7"}[a.ronda]
+    semilla = {1: SEMILLA, 2: SEMILLA_R2, 3: SEMILLA_R3, 4: SEMILLA_R4, 5: SEMILLA_R5, 6: SEMILLA_R6, 7: SEMILLA_R7}[a.ronda]
     exigir_contada(f"docs/research/cartera_debil_20261212/PREREGISTRO{sufijo.upper()}.md")
-    if a.ronda == 6:
+    if a.ronda == 7:
+        D, cal = correr_r6(a.rondas, semilla=semilla, procesos=a.procesos, k_dd="tanda", reglas=REGLAS_R7)
+    elif a.ronda == 6:
         D, cal = correr_r6(a.rondas, semilla=semilla, procesos=a.procesos, k_dd="tanda")
     elif a.ronda == 5:
         D, cal = correr_r5(a.rondas, semilla=semilla, procesos=a.procesos)
@@ -594,7 +640,7 @@ def main():
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     D.to_csv(out / f"rondas{sufijo}.csv.gz", index=False)     # no se versiona (5,9 MB): ver RESULTADO.md
     R = resumen(D); R.to_csv(out / f"resumen{sufijo}.csv", index=False)
-    res = dict(pruebas=pruebas_r6(D) if a.ronda == 6 else pruebas_r5(D) if a.ronda == 5 else pruebas_r4(D) if a.ronda == 4 else pruebas_r3(D) if a.ronda == 3 else pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
+    res = dict(pruebas=pruebas_r7(D) if a.ronda == 7 else pruebas_r6(D) if a.ronda == 6 else pruebas_r5(D) if a.ronda == 5 else pruebas_r4(D) if a.ronda == 4 else pruebas_r3(D) if a.ronda == 3 else pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
                semilla=semilla, pi_regla=PI_REGLA, ronda=a.ronda)
     (out / f"resultado{sufijo}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(R.to_string()); print(json.dumps(res["pruebas"], indent=1))
