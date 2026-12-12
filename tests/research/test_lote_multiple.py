@@ -61,7 +61,7 @@ def test_criba_aplica_encogimiento_y_costo():
 def corrida(tmp_path_factory):
     d = tmp_path_factory.mktemp("lote"); _sintetico(d)
     script = d / "lote.py"; script.write_text(L.armar(SPEC), encoding="utf-8")
-    env = dict(os.environ, ENTRADA=str(d))
+    env = dict(os.environ, ENTRADA=str(d), SALIDA=str(d / "salida"))
     out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env, timeout=600)
     assert out.returncode == 0, out.stderr[-2000:]
     txt = out.stdout
@@ -75,6 +75,8 @@ def test_senal_plantada_se_nomina_y_los_nulos_no(corrida):
     assert ideas["PLANT"]["bruto_evento"] > 0.15 and ideas["PLANT"]["condicion_p_perm"] < 0.05
     assert all(ideas[k]["p_boot"] > 0.01 for k in ("NULO1", "NULO2", "NULO3", "NULO4"))
     assert res["mercados"]["ES"]["vol_mediana"] > 0
+    ev = json.loads((corrida[0] / "salida" / "lote_eventos.json").read_text())["eventos"]["PLANT"]
+    assert len(ev["dia"]) == ideas["PLANT"]["eventos"] and abs(np.mean(ev["neto"]) - ideas["PLANT"]["neto_evento"]) < 1e-4
 
 
 def test_condiciones_causales_por_prefijo(corrida):

@@ -40,6 +40,9 @@ Estado: PROPUESTO (diseño; ninguna prueba se cuenta con este documento).
   noche) y lee cada idea: eventos, bruto, costo, R/mes neto, p por bootstrap, Sharpe con IC 90 %, MDE80, lectura LECTURA-A1, la misma
   ventana todos los días y el valor de la condición contra etiquetas permutadas por año. Cierra con BH q 0,10 sobre las k ideas, N
   efectivo de la tanda y la canasta a igual peso.
+- Salida: el resumen entre RES_INICIO y RES_FIN (con la serie mensual de cada idea) y `lote_eventos.json` con el R neto y el día
+  de cada operación, que es la entrada de `cartera_debil_uso.armar_cartera` (PR 221): la cartera débil decide por valor esperado con
+  el π de cada idea y sólo deja afuera COSTO_ALTO.
 - Unidad: desvío diario (retorno de la idea / desvío de las 20 sesiones previas), la R de estas reglas sin stop.
 - K68: un evento cuya tenencia cruza la reapertura de una sesión con roll se descarta.
 - Pruebas: señal plantada (lunes de ES, 0,3 desvíos) nominada sola por BH entre cinco ideas; causalidad por prefijo (cambiar los

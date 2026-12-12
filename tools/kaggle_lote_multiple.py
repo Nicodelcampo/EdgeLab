@@ -226,6 +226,7 @@ def leer_idea(idea, D, sig, meses_desc, semilla):
             sims.append(y[cp].mean() - y[~cp].mean() if (~cp).any() else 0.0)
         out["condicion_vs_resto"] = float(obs); out["condicion_p_perm"] = float((np.array(sims) >= obs).mean())
     out["_mensual"] = m.to_numpy()
+    out["_eventos"] = dict(dia=e["f"].astype(int).tolist(), neto=[round(float(v), 5) for v in e["neto"]])
     return out
 
 def main():
@@ -256,10 +257,16 @@ def main():
     if len(Mm) > 1:
         Cc = np.nan_to_num(np.corrcoef(Mm)); lam = np.clip(np.linalg.eigvalsh(Cc), 0, None); neff = float(lam.sum() ** 2 / (lam ** 2).sum())
         canasta = Mm.mean(0); sh, ic = sharpe_ic90(canasta)
-    for x in R_: x.pop("_mensual", None)
+    for x in R_:
+        m_ = x.pop("_mensual", None)
+        if m_ is not None: x["mensual"] = [round(float(v), 4) for v in m_]   # para armar la cartera débil sin volver a correr
     out = dict(lote=LOTE, mercados=MED, ideas=R_, n_ideas=len(R_), nominadas_bh=[x["id"] for x in R_ if x["bh_q010"]], n_efectivo=neff,
                meses_desc=len(meses_desc))
     if len(Mm) > 1: out["canasta_igual_peso"] = dict(r_mes=float(canasta.mean()), sharpe_anual=sh, ic90_sharpe=ic)
+    ev = {x["id"]: x.pop("_eventos") for x in R_ if "_eventos" in x}
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "lote_eventos.json"), "w") as fh:   # R neto por operación y día: entrada de cartera_debil_uso.armar_cartera
+        json.dump(dict(lote=LOTE, unidad="desvio_diario", eventos=ev), fh)
     print("RES_INICIO"); print(json.dumps(out, indent=1)); print("RES_FIN")
 
 if __name__ == "__main__" or os.environ.get("LOTE_CORRER", "1") == "1":
