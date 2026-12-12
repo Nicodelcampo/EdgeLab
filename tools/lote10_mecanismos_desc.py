@@ -23,7 +23,7 @@ K68: excluye — toda operación cuya sesión CME es la de un empalme (`roll_nt8
 placebo; las piezas cierran el mismo día de la entrada; SOM corre por tramo DESC contiguo (no cruza los meses no DESC) y su fábrica, que
 puede quedar abierta de noche, se descarta si su salida cae en una sesión de empalme.
 
-  python tools/lote10_mecanismos_desc.py correr <carpeta con los 14 parquet> SALIDA [piezas|v|todo]
+  python tools/lote10_mecanismos_desc.py correr <carpeta con los 14 parquet, o el parquet de NQ> SALIDA [piezas|v|todo]
 Escribe SALIDA/RESULTADO_LOTE10_<parte>.json y SALIDA/OPS_LOTE10_<parte>.csv.gz.
 """
 from __future__ import annotations
@@ -289,6 +289,7 @@ def estable(c: dict, nominada: bool) -> bool:
 def correr(carpeta, salida, parte="todo"):
     """parte: «piezas» (NQ: T, R, Z, Franklin, SOM), «v» (V en los 14 mercados) o «todo». Dos kernels en paralelo en Kaggle."""
     t0 = time.time(); carpeta, salida = Path(carpeta), Path(salida); salida.mkdir(parents=True, exist_ok=True)
+    carpeta = carpeta.parent if carpeta.is_file() else carpeta               # en Kaggle llega la ruta del parquet de NQ
     rng = np.random.default_rng(SEMILLA); desc = sesiones_desc(); res = dict(piezas={}, v={}); ops = []
     log = lambda s: print(f"[{time.time() - t0:6.0f}s] {s}", flush=True)
 
@@ -392,7 +393,7 @@ def kernel(commit: str, parte: str = "todo") -> str:
            f"assert hashlib.sha256(_src).hexdigest() == '{sha}', 'frontera distinta'\n"
            "_m = types.ModuleType('edgelab.holdout'); sys.modules['edgelab.holdout'] = _m\n"
            f"exec(compile(_src.decode('utf-8'), {ruta!r}, 'exec'), _m.__dict__)\n")
-    txt = pre + armar(EMBEBER, f"tools/lote10_mecanismos_desc.py correr {{ENTRADA}} {{SALIDA}} {parte}", [f"RESULTADO_LOTE10_{parte}.json"], [],
+    txt = pre + armar(EMBEBER, f"tools/lote10_mecanismos_desc.py correr {{ENTRADA}}/NQ_M1_nonadj_utc.parquet {{SALIDA}} {parte}", [f"RESULTADO_LOTE10_{parte}.json"], [],
                       commit=commit)
     errs = validar_script_kernel(txt, require_canonical=True)
     if errs: raise SystemExit("puerta_kernel: " + "; ".join(errs))
