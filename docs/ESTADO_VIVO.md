@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 70
+- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 69
   - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
   - `F-IBS-INDICES-TRANSFIERE-REP` (2026-12-12): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5
   - `F-IBS-INDICES-TRANSFIERE-DESC` (2026-12-12): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con…
