@@ -107,14 +107,15 @@ manera).
 
 ## Qué sigue
 
-1. Paso 2 (con su propio pre-registro, sólo DESC): llevar el LADO de R (la señal de R con salida al cierre, sin depender del stop
-   ajustado) a mercados donde el costo por R baja con un riesgo más ancho: ES, YM, RTY y EMD. Es la pieza nominada con mayor efecto
-   que no es propia de una sola regla, y desde 2020 es todavía más fuerte. La transferencia de la fábrica entera ya falló
-   (F-TR-NO-TRANSFIERE-EUROPA, lote 9); esto prueba sólo el lado.
+1. El paso 2 previsto (llevar el lado de R a ES, YM, RTY y EMD con salida al cierre y riesgo más ancho) NO se corre: al revisar
+   antecedentes ya está medido. R en EMD y RTY da bruto ≈ 0 con potencia 0,93 (F-SENALES-ESTABLES-SOM-FRANKLIN), en ES e YM no pasa
+   el costo (F-TRZ-MICROS-ES-YM-COSTO-R), la salida de R ya es casi el cierre (SALIDA −0,001) y ensanchar el stop no cambia el neto
+   en puntos (F-VENTAJA-EN-PUNTOS-NO-ESCALA). El lado de R es, en la práctica, una pieza del Nasdaq: sostiene a R en NQ y su
+   confirmación es el forward.
 2. SOM sin trailing (sostener hasta el viernes): a REP con pre-registro propio.
 3. V queda en NQ; no se lleva a otros mercados.
 4. Franklin: sin pieza que llevar; no se gastan más pruebas en transferirla.
 
 Aporte al referente: identifica qué parte de las mejores reglas intradía es ventaja (el lado que acierta el día, sobre todo en R) y qué
-parte no (el stop), y cierra la búsqueda de V fuera del Nasdaq; deja una sola pieza concreta para transferir a activos con costo por R
-bajo.
+parte no (el stop), y cierra la búsqueda de V fuera del Nasdaq; muestra que el lado de R, la pieza que carga, no viaja fuera del Nasdaq, y deja una mejora concreta de SOM (sin trailing) para
+la réplica.
