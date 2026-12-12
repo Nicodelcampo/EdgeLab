@@ -99,6 +99,20 @@
    "via": "C_PROP_INTRADIA",
    "ejecucion": "NT8: señal C2_VZ al cierre CBOE, compra 18:00 ET y sale 09:30 ET dentro de la sesión CME (no cruza el plano diario), stop 0,5 × ATR20, NQ/ES/YM/RTY; sólo papel (peso 0 en la vía)",
    "refuta": "12 m de forward con R neto por mes <= 0; la fricción se come ≈ 3/4 del bruto: con stop más ancho sería otra regla (pre-registro nuevo)"
+  },
+  "IBS_NQ": {
+   "via": "C_PROP_INTRADIA",
+   "ejecucion": "NT8/MT5: compra MNQ al cierre 15:55 NY con IBS < 0,1; sale a las 15:55 del primer día con IBS > 0,5 (riesgo por ATR20 diario)",
+   "refuta": "forward 12 m con R neto por mes <= 0"
+  }
+ },
+ "coberturas": {
+  "A20": {
+   "que_es": "cobertura de Carril 2, NO edge (A20_COBERTURA 2026-11-30: correlación mensual −0,38; con 20 % del riesgo, mismo Sharpe y −38 % de caída máxima; sola Sharpe −0,10)",
+   "peso": "20 % del riesgo de la pata Carril 2, sólo donde Carril 2 se opere en futuros NQ",
+   "ejecucion": "FUNDEDSYNCSTACK5.dll (módulo RunAbsorb20m, sólo corta). VERIFICAR antes de usarla: Nico avisó (2026-12-12) que A20 quizás salió del stack de FundedSync; si la versión vigente no lo trae, no es operable sin un port propio (decisión de licencia de Nico). Hasta verificar: peso 0.",
+   "refuta": "12 m de forward con correlación con Carril 2 >= 0 o caída máxima de la combinación no menor",
+   "alta": "2026-12-12, decisión de Nico en el chat"
   }
  }
 }
