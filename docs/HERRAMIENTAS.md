@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-996 scripts.
+998 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -223,6 +223,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cartera_tanda4.py` | Tanda 4 (pre-registro docs/research/cartera_20261116/PREREGISTRO_TANDA4.md). |
 | `tools/cartera_v2_forward.py` | Seguimiento forward de la cartera v2 con e-proceso (pre-registro docs/research/cartera_20261116/PREREGISTRO_FORWARD_V2.md). |
 | `tools/carteras_locales_correlacion.py` | CARTERAS-LOCALES-CORRELACION (2026-11-26): correlación y curvas de capital de las carteras de la sesión local (INTRADIA8, INTERDIA3, |
+| `tools/catalogo_calendario_20261212.py` | Parte de calendario del catálogo de condiciones (2026-12-12), sin datos de mercado. |
 | `tools/censo_es_nq.py` | CENSO DE INTEGRIDAD para `es_full_ticks` y `nq_ticks_clean`. |
 | `tools/censo_integridad.py` | CENSO DE INTEGRIDAD — todos los días de todos los parquets. |
 | `tools/censo_prop_swing_intradia.py` | Censo Unificado Swing + Intradia y Evaluador de Cuentas Prop (FTMO Swing + Lucid). |
@@ -489,6 +490,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_banco_tenencia_20261212.py` | Arma el script autocontenido que saca, en un notebook privado de Kaggle sobre `nicolasbuttaro/edgelab-nt8-m1-futuros`, los |
 | `tools/kaggle_banco_tenencia_corrida_20261212.py` | Arma el script autocontenido que corre en Kaggle la calibración del banco de tenencia (`tools/banco_tenencia.py`) sobre la salida |
 | `tools/kaggle_cartera_gestion_kernel.py` | Kernel de Kaggle: gestión del tamaño de carteras en cuentas LucidFlex (pre-registro |
+| `tools/kaggle_catalogo_condiciones_20261212.py` | Arma el script autocontenido del «catálogo de condiciones baratas» (insumo de la ronda 2 del generador, 2026-12-12) para un |
 | `tools/kaggle_cobertura_preholdout.py` | Cobertura REAL de los datos en Kaggle hasta la apertura del holdout (pedido de Nico, 2026-10-22). Corre DENTRO de un kernel. |
 | `tools/kaggle_data.py` | Baja un archivo de un dataset propio de Kaggle con la credencial que el entorno ya inyecta para www.kaggle.com (reintenta ante 429). |
 | `tools/kaggle_data_entrypoint.py` | Offline Kaggle dataset discovery; no secret handling or research approval. |
