@@ -43,9 +43,9 @@ def cond(L: int) -> pd.DataFrame:
     return _COND[L]
 
 
-def armar(nombre: str, celdas: list):
+def armar(nombre: str, celdas: list, ops=None, condf=None):
     """ops, y por mercado: fechas ordenadas, posición de cada operación, matriz de condiciones por sesión y máscara de disponibilidad."""
-    ops = FMC.serie(nombre)
+    ops = FMC.serie(nombre) if ops is None else ops; cond = condf or globals()["cond"]
     mk = ops["mercado"].to_numpy(); ses = ops["sesion"].to_numpy()
     nombres = [f"L{L}:{f}" for L, f, _ in celdas]
     disp = np.column_stack([FM.disponible(m, ses, ops["ts_entrada"]) for _, _, m in celdas])
@@ -75,15 +75,24 @@ def fuera_de_muestra(r: np.ndarray, anio: np.ndarray, X: np.ndarray) -> np.ndarr
     con = (X == 1).astype(float); sin = (X == 0).astype(float); v = np.nan_to_num(np.where(X == 1, 1.0, np.where(X == 0, -1.0, 0.0)))
     tomar = np.ones(len(r), bool)
     for a in np.unique(anio):
-        tr = (anio != a).astype(float); rt = r * tr
-        nc, ns = tr @ con, tr @ sin
-        mc = (rt @ con) / np.maximum(nc, 1); ms = (rt @ sin) / np.maximum(ns, 1)
-        vc = ((rt ** 2) @ con) / np.maximum(nc, 1) - mc ** 2; vs = ((rt ** 2) @ sin) / np.maximum(ns, 1) - ms ** 2
-        t = (mc - ms) / np.sqrt(np.maximum(vc, 1e-12) / np.maximum(nc, 1) + np.maximum(vs, 1e-12) / np.maximum(ns, 1))
-        w = np.where((np.abs(t) >= T_MIN) & (nc >= N_MIN) & (ns >= N_MIN), np.sign(t), 0.0)
+        w = pesos(r, con, sin, (anio != a).astype(float))
         te = anio == a
         tomar[te] = (v[te] @ w) >= 0
     return tomar
+
+
+def pesos(r, con, sin, tr):
+    """Voto de cada filtro aprendido en las operaciones con tr = 1: signo del t de Welch (con − sin) si |t| >= T_MIN y N_MIN por lado."""
+    rt = r * tr
+    nc, ns = tr @ con, tr @ sin
+    mc = (rt @ con) / np.maximum(nc, 1); ms = (rt @ sin) / np.maximum(ns, 1)
+    vc = ((rt ** 2) @ con) / np.maximum(nc, 1) - mc ** 2; vs = ((rt ** 2) @ sin) / np.maximum(ns, 1) - ms ** 2
+    t = (mc - ms) / np.sqrt(np.maximum(vc, 1e-12) / np.maximum(nc, 1) + np.maximum(vs, 1e-12) / np.maximum(ns, 1))
+    return np.where((np.abs(t) >= T_MIN) & (nc >= N_MIN) & (ns >= N_MIN), np.sign(t), 0.0)
+
+
+def votos(X):
+    return np.nan_to_num(np.where(X == 1, 1.0, np.where(X == 0, -1.0, 0.0)))
 
 
 def sharpe_mes(r, mes, meses):

@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1036 scripts.
+1037 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -398,6 +398,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ff1_cierre_letf.py` | FF1: continuación del día en la última media hora (rebalanceo de ETF apalancados). Pre-registro |
 | `tools/filtro_picos_a5.py` | FILTRO-PICOS con la partición A5 (pre-registro docs/research/filtro_picos_20261118/PREREGISTRO.md): análisis PAREADO por gatillo. |
 | `tools/filtros_combinados.py` | Filtros combinados (2026-12-12): ¿varios filtros débiles juntos mejoran el Sharpe aunque ninguno pase solo? (PREREGISTRO_COMBINADOS.md) |
+| `tools/filtros_combinados_rep.py` | Réplica en REP (una lectura) de la combinación de filtros en RQ5, ZB-NQ y TT-NQ (PREREGISTRO_COMBINADOS_REP.md). |
 | `tools/filtros_contexto.py` | FILTROS-CONTEXTO (2026-11-20): ¿algún indicador de contexto diario (VIX, VVIX, GEX, DIX, SKEW, estructura VIX9D/VIX, COT) separa |
 | `tools/filtros_masivos_correr.py` | Filtros masivos, lote 1 (series ATH con operaciones DESC guardadas): adaptador, tablas de condiciones y medición. |
 | `tools/filtros_masivos_rep.py` | Confirmación en REP (una lectura) del nominado del lote 2: T-NQ sin `noche_estrecha` (PREREGISTRO_REP_T_NOCHE.md). |
