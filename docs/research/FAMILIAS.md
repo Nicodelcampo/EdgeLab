@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-413 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+415 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -368,6 +368,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `SQX_LIT-TSMOM` | 2026-11-14 | — | 549026 | — | — | F-SQX-REVERSION-SP-H4 (NO_REPETIR); F-SQX-TSMOM-SP-D1 (NO_REPETIR) | `sqx_lote1_20261114` |
 | `SQX_SQX-PLANTILLA-REVERSION` | 2026-11-14 | — | 31685 | — | — | F-SQX-REVERSION-SP-H4 (NO_REPETIR); F-SQX-TSMOM-SP-D1 (NO_REPETIR) | `sqx_lote1_20261114` |
 | `SQX_SQX-PLANTILLA-TENDENCIA` |  | — | 37869 | — | — | — | — |
+| `SUBASTA_TESORO` |  | — | 2 | — | — | — | — |
 | `TAU_TENDENCIA_ES` | 2026-10-31 | TORI_TREND_TOQUE3_ES | 2592 | 2 | TAU-ES-R: SIN_CANDIDATAS; TAU-ES: SIN_CANDIDATAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
 | `TAU_TENDENCIA_GC` | 2026-10-31 | TORI_TREND_TOQUE3_GC | 2592 | 2 | TAU-GC-R: SIN_CANDIDATAS; TAU-GC: SIN_CANDIDATAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
 | `TAU_TENDENCIA_NQ` | 2026-10-31 | TORI_TREND_TOQUE3_NQ | 2596 | 2 | TAU-NQ-R: PISTAS_VIVAS; TAU-NQ: PISTAS_VIVAS | — | `paquete_20261031`, `relanzamiento_R_20261102` |
@@ -381,6 +382,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `TORI_TREND_TOQUE3_ES` | 2026-10-29 | ZONAS_GAPS, CORREDOR_VOL_GAPS_ES | 2239497 | 2 | TORI-ES-R: SIN_CANDIDATAS; TORI-ES: SIN_CANDIDATAS | — | `relanzamiento_R_20261102`, `tori_trend_20261029` |
 | `TORI_TREND_TOQUE3_GC` | 2026-10-29 | U1_ORO_GRILLA | 2239508 | 2 | TORI-GC-R: PISTAS_VIVAS; TORI-GC: PISTAS_VIVAS | — | `relanzamiento_R_20261102`, `tori_trend_20261029` |
 | `TORI_TREND_TOQUE3_NQ` | 2026-10-29 | ZONAS_GAPS, CORREDOR_VOL_GAPS_NQ | 2239508 | 2 | TORI-NQ-R: PISTAS_VIVAS; TORI-NQ: PISTAS_VIVAS | — | `relanzamiento_R_20261102`, `tori_trend_20261029` |
+| `TRANSFERENCIA_GENERADOR` |  | — | 2 | — | — | — | — |
 | `TRANSFERENCIA_MULTIACTIVO` | 2026-11-08 | ASIA_BOS_GAPS_GC, ASIA_BOS_GAPS_NQ, CORREDOR_VOL_GAPS_NQ, RANGO_PREAPERTURA_ES, RANGO_PREAPERTURA_NQ | 1 | — | — | F-FRECUENCIA-POR-SELECCION (NO_REPETIR) | `transferencia_multiactivo_20261108` |
 | `TURTLES-ORO` | 2026-11-17 | SQX_CATALOGO | 10 | — | — | — | — |
 | `T_MECANISMO_ETF_APALANCADOS` | 2026-11-28 | FUNDEDSYNC | 3 | — | — | F-T-MECANISMO-ETF-APALANCADOS (EN_SEGUIMIENTO) | `t_mecanismo_etf_apalancados_20261127` |

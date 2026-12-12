@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-988 scripts.
+991 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -574,6 +574,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_space_index.py` | Genera KAGGLE_SPACE_INDEX.md/json: el mapa del espacio de Kaggle (datasets por estado y kernels por familia). |
 | `tools/kaggle_space_label.py` | Señaliza el espacio de datasets de Kaggle según config/kaggle_space_map_*.json. |
 | `tools/kaggle_spec_v2.py` | Technical aggregate jobs only, NOT certified research data. |
+| `tools/kaggle_subasta_tesoro_20261211.py` | Arma el script autocontenido de la medición pre-registrada SUBASTA_TESORO (ciclo de subastas del Tesoro en ZN y ZB) para un notebook |
+| `tools/kaggle_transferencia_20261211.py` | Arma el script autocontenido que corre la medición pre-registrada del generador por transferencia dentro de un notebook de Kaggle. |
 | `tools/kernels_todos_los_activos.py` | ¿Corren los 6 kernels en TODOS los activos, o sólo en 6E? |
 | `tools/l2_absorption_geometry_check.py` | Chequeo de construcción de SUG-ABS-BARRIER antes de gastar la partición reservada (2026-09-24). |
 | `tools/l2_asof_features.py` | Causal, instrument-neutral MBP-10 observables; no forecast or price outcomes. |
@@ -939,6 +941,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/toxic_es_estabilidad.py` | TOXIC-ES-1 (docs/research/PREREG_TOXIC_ES_ESTABILIDAD_20260929.md) y CLIMA-NQ-EST-1 |
 | `tools/trace_avzvol_postexpiry_identities.py` | Trace bounded post-expiry source identities; never decode prices or outcomes. |
 | `tools/transfer_rty_emd.py` | TRANSFER-RTY-EMD (pre-registro docs/research/transfer_rty_emd_20261119/PREREGISTRO.md): Z (FundedSync, stop 0,25 × ATR20) y VZ (compresión de |
+| `tools/transferencia_generador_20261211.py` | Generador por transferencia, primera lectura (handoff 2026-12-11 §3). Pre-registro: docs/research/transferencia_generador_20261211/PREREGISTRO.md. |
 | `tools/transferencia_multiactivo.py` | TRANSFERENCIA-MULTIACTIVO (pre-registro docs/research/transferencia_multiactivo_20261108/PREREGISTRO.md): reglas congeladas |
 | `tools/trayectorias_v5.py` | Trayectorias en R por operación (etapa TRAYECTORIAS) de las 8 reglas de la canasta v5, en DESC y réplica (nunca el holdout). |
 | `tools/trend_micro.py` | TREND-MICRO: rupturas con filtro de microestructura. Manifiesto con iteración 1: |
