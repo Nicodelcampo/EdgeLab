@@ -146,11 +146,9 @@ def _pool_dias(pi: np.ndarray, dia_ev: np.ndarray, v: np.ndarray, cache: dict | 
 
 
 def _bh(ps, q=Q_BH):
-    ps = np.asarray(ps, float); m = len(ps); o = np.argsort(ps)
-    ok = ps[o] <= q * np.arange(1, m + 1) / max(m, 1)
-    k = (np.flatnonzero(ok).max() + 1) if ok.any() else 0
-    nom = np.zeros(m, bool); nom[o[:k]] = True
-    return nom
+    """Benjamini-Hochberg: la del banco plantado (misma función y mismo Q_BH = 0,10; test_repo_sin_copias_nuevas)."""
+    from edgelab.discovery.banco_plantado import _bh as bh_banco
+    return bh_banco(ps, q)
 
 
 def congeladas(P, Y, rep_mask) -> np.ndarray:
