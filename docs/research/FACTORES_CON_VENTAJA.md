@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (91)
+## PISTA_VIVA (92)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
   - Siguiente: Escribir el lector de operaciones del forward para las 3 celdas y congelar la cartera en CARTERA_DEBIL.json; en la cartera conjunta pesarla junto con Carril 2, no como diversificación.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE7_REP.md`
+- **IBS intradía (compra al cierre con IBS bajo, salida al primer cierre con IBS > 0,5) llevado sin tocar al DAX con M1 de Dukascopy, sólo DESC** (`F-IBS-DAX-DESC`, 2026-12-12, sesion)
+  - Efecto: DESC A5 2016-2026: 114 operaciones, +0,216 R/op neto (fricción 0,007 R), t 2,60, IC 90 del Sharpe 0,40 a 1,69: GANA y única nominada por BH entre 5 celdas DAX. Cartera débil provisional: P(real) 0,54, peso 0,245. Mismo mecanismo que Carril 2 y la familia IBS de índices de EE. UU.: pata dependiente, no evidencia independiente. Las otras 4 reglas baratas no ganan en el DAX y no le ganan a su placebo de momento (−0,043 R/op).
+  - Dónde: DAX (CFD Dukascopy M1), DESC
+  - Siguiente: Leer su REP una vez a N fijo dentro de la cartera débil y resolver una fuente versionada para el forward del DAX antes de sumarla; pesarla con la familia IBS, no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE8_DESC_DAX.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC

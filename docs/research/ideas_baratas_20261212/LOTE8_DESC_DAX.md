@@ -59,4 +59,4 @@ tope de IBS se fijaron arriba antes de correr; además se publica la tenencia de
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — §2 (sólo DESC, filtro dentro de Kaggle), §3 (costo declarado K33 y adverso), §4
 (decisión por valor esperado sin confirmación), §10 (frecuencia por mes), §11 (dos preguntas).
 Frecuencia: la planeada en T1, 3 por mes en IBS y entre 0,35 y 4 por mes en el lote B; ≈ 13 por mes sumando las 5 celdas.
-Lectura en dos preguntas: pendiente (se completa en `RESULTADO_LOTE8_DESC_DAX.md`).
+Lectura en dos preguntas: ver `RESULTADO_LOTE8_DESC_DAX.md` (IBS gana en el DAX en DESC, +0,216 R/op, t 2,60; las otras 4 no; neto menos placebo −0,043 R por operación).
