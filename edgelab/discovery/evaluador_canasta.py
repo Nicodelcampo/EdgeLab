@@ -58,7 +58,8 @@ def correlacion_fuentes(P, fuente_ev: np.ndarray) -> dict:
     return {a: {b: float(C[i, k]) for k, b in enumerate(nombres)} for i, a in enumerate(nombres)}
 
 
-def cestas_por_fuente(corr: dict, minimo: float = MINIMO_NEFF) -> dict:
+def cestas_por_fuente(corr: dict, minimo: float | None = None) -> dict:
+    minimo = MINIMO_NEFF if minimo is None else minimo
     from edgelab.generador_prior.transferir import canasta_que_suma
     fs = sorted(corr)
     return {f: canasta_que_suma([f], [g for g in fs if g != f], corr, minimo)["canasta"] for f in fs}
@@ -170,7 +171,8 @@ def p_signo_dias(g: np.ndarray, F: np.ndarray) -> float:
     return float((1 + ((F @ g) >= obs - 1e-12).sum()) / (F.shape[0] + 1))
 
 
-def evaluar(P, Y, rep_mask, seeds: tuple, clave, por_idea, cestas, n_perm: int = N_PERM) -> tuple[dict, list]:
+def evaluar(P, Y, rep_mask, seeds: tuple, clave, por_idea, cestas, n_perm: int | None = None) -> tuple[dict, list]:
+    n_perm = N_PERM if n_perm is None else n_perm
     from edgelab.discovery import banco_plantado as BP
     from edgelab.discovery import control_nullius as CN
     out = {"E": BP.cadena_tablas(P, Y, rep_mask, np.random.default_rng(seeds + (7,)))[0],
@@ -198,8 +200,9 @@ def evaluar(P, Y, rep_mask, seeds: tuple, clave, por_idea, cestas, n_perm: int =
 
 # ------------------------------------------------------------------------------------------------------------------ banco
 def correr(P, fuente_ev, efectos, reps: int, mundo: str = "realista", escenario: str = "una_celda", seed: int = 20261211,
-           rep_mask=None, n_perm: int = N_PERM) -> pd.DataFrame:
+           rep_mask=None, n_perm: int | None = None) -> pd.DataFrame:
     """Una fila por (protocolo, efecto, réplica). En «una_celda» los mundos son los de `banco_plantado.correr`."""
+    n_perm = N_PERM if n_perm is None else n_perm
     from edgelab.discovery import banco_plantado as BP
     rep_mask = BP.particion_meses(P.fechas) if rep_mask is None else rep_mask
     BP._incidencia(P)
