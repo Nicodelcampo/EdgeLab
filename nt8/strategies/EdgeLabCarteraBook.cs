@@ -23,6 +23,9 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
         void Log(string msg);
         /// <summary>Estado real de la orden `tag` en el broker (para no esperar avisos que NT8 puede no mandar).</summary>
         CarteraOrderStatus Status(string tag);
+        /// <summary>Precio promedio y cantidad de una orden que el broker da por llenada (false si no lo sabe). Sirve para
+        /// cerrar la cuenta de una orden llenada cuyo aviso de fill nunca llego al libro (2026-12-11).</summary>
+        bool FillInfo(string tag, out double avgPx, out int qty);
     }
 
     internal sealed class SleeveExec
@@ -38,6 +41,7 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
         public bool SinObjetivo;           // el broker rechazo el objetivo: la posicion sigue con el stop y la salida de la estrategia
         public bool OcoMuerto;             // el broker cerro el grupo OCO sin pedirlo: se rearma recien en la vela siguiente
         public int VelasSalida, VelasEntrada;   // vigilante: velas que lleva una salida o una entrada a mercado sin resolverse
+        public int VelasOrdenSalida;            // vigilante: velas que lleva la orden de salida a mercado enviada sin llenarse
     }
 
     public sealed class CarteraBook
@@ -77,33 +81,64 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
             if (Coord.BrokerDriven) Vigilar();
         }
 
-        /// <summary>Vigilante (2026-11-26): una salida o una entrada a mercado que no se resuelve en 2 velas se destraba y se avisa.
-        /// En NT8 una estrategia quedaba abierta para siempre esperando la confirmacion de cancelacion de su stop/objetivo.</summary>
-        public int Destrabes;
+        /// <summary>Vigilante (2026-11-26, ampliado 2026-12-11). Cada vela, en modo broker:
+        /// 1) una orden que el broker da por LLENADA pero cuyo aviso de fill no llego se cierra con su precio real (antes la
+        ///    salida esperaba para siempre a ese stop/objetivo, o el destrabe mandaba una salida a mercado de mas);
+        /// 2) una salida pedida que en 2 velas no pudo mandar su orden a mercado (stop/objetivo sin confirmar cancelacion):
+        ///    se sueltan las que el broker ya no tiene, se vuelve a cancelar las vivas y se avisa con sus estados; a las 5 velas
+        ///    se fuerza (comportamiento del 2026-11-26);
+        /// 3) una orden de salida a mercado que no se llena en 3 velas se avisa (si el broker la rechazo o cancelo sin aviso,
+        ///    la sincronizacion la suelta y la reenvia);
+        /// 4) una entrada a mercado que no se resuelve en 2 velas se suelta (salvo que el broker la de por llenada: punto 1).</summary>
+        public int Destrabes, FillsRecuperados, Esperas;
+        private const int MaxAvisosEspera = 40;
         private void Vigilar()
         {
             foreach (string id in Coord.SleeveIds)
             {
                 var sl = Coord.Sleeves[id]; var e = Ex(id);
+                RecuperarFill(id, e.EntryTag); RecuperarFill(id, e.StopTag); RecuperarFill(id, e.TargetTag); RecuperarFill(id, e.ExitTag);
                 if (sl.IsOpen && (e.ExitRequested || sl.PendingExitReason != null) && e.ExitTag == null)
                 {
-                    if (++e.VelasSalida > 2)
+                    ++e.VelasSalida;
+                    if (e.VelasSalida > 2)
                     {
-                        Destrabes++;
-                        _gw.Log("DESTRABE salida " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " stop=" + (e.StopTag ?? "-") + " objetivo=" + (e.TargetTag ?? "-"));
+                        string estados = " stop=" + Estado(e.StopTag) + " objetivo=" + Estado(e.TargetTag);
                         if (!e.ExitRequested) { e.ExitRequested = true; e.ExitReason = sl.PendingExitReason; }
-                        DropTag(ref e.StopTag); DropTag(ref e.TargetTag);
-                        SyncSleeve(id);
-                        e.VelasSalida = 0;
+                        if (e.VelasSalida <= 5)
+                        {
+                            if (++Esperas <= MaxAvisosEspera)
+                                _gw.Log("ESPERA salida " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " velas=" + e.VelasSalida + estados);
+                            PurgarTerminada(ref e.StopTag); PurgarTerminada(ref e.TargetTag);
+                            if (e.StopTag != null) _gw.Cancel(this, e.StopTag);
+                            if (e.TargetTag != null) _gw.Cancel(this, e.TargetTag);
+                            SyncSleeve(id);
+                        }
+                        else
+                        {
+                            Destrabes++;
+                            _gw.Log("DESTRABE salida " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + estados);
+                            DropTag(ref e.StopTag); DropTag(ref e.TargetTag);
+                            SyncSleeve(id);
+                            e.VelasSalida = 0;
+                        }
                     }
                 }
                 else e.VelasSalida = 0;
+                // una salida a mercado viva no se reenvia (si se llenara despues, sobrellenaria): solo se avisa. Una que el broker
+                // ya no tiene se suelta en la sincronizacion (PurgarTerminada) y se reenvia ahi.
+                if (sl.IsOpen && e.ExitTag != null)
+                {
+                    if (++e.VelasOrdenSalida > 3 && ++Esperas <= MaxAvisosEspera)
+                        _gw.Log("ESPERA orden de salida " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " velas=" + e.VelasOrdenSalida + " estado=" + Estado(e.ExitTag));
+                }
+                else e.VelasOrdenSalida = 0;
                 if (!sl.IsOpen && e.EntryTag != null && e.EntryType == CarteraOrderType.Market)
                 {
                     if (++e.VelasEntrada > 2)
                     {
                         Destrabes++;
-                        _gw.Log("DESTRABE entrada " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " orden " + e.EntryTag);
+                        _gw.Log("DESTRABE entrada " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " orden " + e.EntryTag + " estado=" + Estado(e.EntryTag));
                         DropTag(ref e.EntryTag);
                         sl.HasPendingEntry = false; sl.PendingEntryIsStopOrder = false;
                         e.VelasEntrada = 0;
@@ -111,6 +146,20 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
                 }
                 else e.VelasEntrada = 0;
             }
+        }
+
+        private string Estado(string tag) { return tag == null ? "-" : _gw.Status(tag).ToString(); }
+
+        /// <summary>El broker da la orden por llenada y el libro todavia la sigue: el aviso de fill no llego. Se procesa el fill
+        /// con el precio real que informa el broker, como si el aviso hubiera llegado.</summary>
+        private void RecuperarFill(string id, string tag)
+        {
+            if (tag == null || !_tags.ContainsKey(tag) || _gw.Status(tag) != CarteraOrderStatus.Filled) return;
+            double px; int qty;
+            if (!_gw.FillInfo(tag, out px, out qty) || qty <= 0 || double.IsNaN(px)) return;
+            FillsRecuperados++;
+            _gw.Log("FILL SIN AVISO " + Root + " " + id + " " + LastNy.ToString("yyyy-MM-dd HH:mm") + " orden " + tag + " precio " + px);
+            OnFilled(tag, px, qty, LastNy);
         }
 
         /// <summary>Contratos netos que deberia tener la cuenta en este instrumento segun las estrategias abiertas.</summary>
@@ -218,6 +267,7 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
                     // 2026-11-26: al cancelar una pata de un OCO, NT8 cancela la otra y puede no avisarlo al libro; se consulta el
                     // estado real en vez de esperar un aviso que no llega (la salida quedaba trabada: RQ5 0 operaciones, T 3, Z 7)
                     PurgarTerminada(ref e.StopTag); PurgarTerminada(ref e.TargetTag);
+                    PurgarTerminada(ref e.ExitTag);      // 2026-12-11: una salida rechazada/cancelada sin aviso no traba la estrategia
                     // la salida a mercado sale recien cuando el broker confirmo que no queda ninguna orden de proteccion viva:
                     // si el stop se llena mientras tanto, la estrategia ya quedo cerrada y no se manda nada (sin sobrellenado)
                     if (e.StopTag == null && e.TargetTag == null && e.ExitTag == null)
@@ -252,6 +302,7 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
             {
                 bool isStop = sl.PendingEntryIsStopOrder;
                 int side = sl.PendingEntrySide;
+                PurgarTerminada(ref e.EntryTag);         // 2026-12-11: entrada cancelada/rechazada sin aviso -> se vuelve a enviar
                 if (e.EntryTag == null)
                 {
                     double refPx = isStop ? sl.PendingEntryStopPrice : LastClose;
@@ -278,6 +329,8 @@ namespace NinjaTrader.NinjaScript.Strategies.EdgeLabFundedSync
             else if (e.EntryTag != null && e.EntryType != CarteraOrderType.Market)
             {
                 _gw.Cancel(this, e.EntryTag);          // la estrategia retiro la entrada pendiente (o la cancelo una guarda)
+                // 2026-12-11: sin esperar el aviso de cancelacion (si no llegaba, la estrategia no volvia a poner entradas)
+                PurgarTerminada(ref e.EntryTag);
             }
         }
 
