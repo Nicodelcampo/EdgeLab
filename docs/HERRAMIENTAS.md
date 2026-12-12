@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-981 scripts.
+988 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -391,6 +391,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/firma_regimen_generador.py` | Firma de régimen del generador sobre un pool as-of (Pool B): ¿lo elegido rinde más que lo elegido al azar, y cómo decae? |
 | `tools/fixture_p0.py` | fixture_p0.py — Fase A del puente NT8 → EdgeLab: selección de fixture + gate P0. |
 | `tools/flujos_inst_20y_20261128.py` | FLUJOS-INST-20Y: Rebalanceo Pension 60/40, Ciclo OpEx/VIX-Expiry, Oro Overnight vs BH y eVRP CBOE Neutral (2006 -> 2026-09). |
+| `tools/forward_diario_sellado.py` | FORWARD-DIARIO: cierres diarios de ETF, FX G10 y tasas cortas al MISMO espejo sellado que los ticks de NT8 y Dukascopy. |
+| `tools/forward_eproceso.py` | FORWARD-EPROCESO: vigilancia con e-proceso (edge y futilidad, válida en todo momento) de las piezas diarias de ETF en el forward. |
 | `tools/forward_mensual.py` | Forward automático: foto mensual congelada de lo que se opera y estado de frescura de cada serie de forward. |
 | `tools/franklin_seguimiento.py` | FRANKLIN en datos no vistos: apertura del holdout y forward (docs/research/reels_20261116/ACTA_HOLDOUT_FRANKLIN.md, cartera PREREGISTRO_TANDA5). |
 | `tools/frentes_ortogonales_20261127.py` | FRENTES-ORTOGONALES-20261127 (Pre-registrado): |
@@ -480,6 +482,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/k66_remedicion_etf_20261130.py` | K66: remedición en exceso de caja de las familias en ETF (Macro RP = RP4, MVC1), sin cambiar reglas. |
 | `tools/kaggle_areas/areas_main.py` | (sin docstring) |
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
+| `tools/kaggle_armar_desarrollo.py` | Arma en Kaggle los datos de desarrollo del forward (< 2026-10-01) sin la PC de Nico, y calibra. |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
 | `tools/kaggle_cartera_gestion_kernel.py` | Kernel de Kaggle: gestión del tamaño de carteras en cuentas LucidFlex (pre-registro |
 | `tools/kaggle_cobertura_preholdout.py` | Cobertura REAL de los datos en Kaggle hasta la apertura del holdout (pedido de Nico, 2026-10-22). Corre DENTRO de un kernel. |
@@ -489,6 +492,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_discovery_gpu.py` | Script para un kernel PRIVADO de Kaggle con GPU (T4). Sin internet; no lee datos de mercado, solo tensores ya construidos. |
 | `tools/kaggle_discovery_parity_kernel.py` | (sin docstring) |
 | `tools/kaggle_drive_bridge.py` | EdgeLab <-> Google Drive <-> Kaggle local bridge and chunked transfer tool (versión endurecida). |
+| `tools/kaggle_forward_desarrollo.py` | Corre en un notebook de Kaggle las dos piezas del forward que usan SÓLO datos de desarrollo (2026-12-11). |
+| `tools/kaggle_forward_semanal.py` | FORWARD SEMANAL EN KAGGLE: ingesta diaria sellada + e-proceso, sin la PC de Nico (2026-12-11). |
 | `tools/kaggle_grilla/almacen_zonas_main.py` | (sin docstring) |
 | `tools/kaggle_grilla/canasta_frecuente_tanda0_main.py` | Kernel de Kaggle: CANASTA-GLOBAL-FRECUENTE, tanda 0 de 6 (docs/research/canasta_global_frecuente_20261108/PREREGISTRO.md). Procesa sus cubos |
 | `tools/kaggle_grilla/canasta_frecuente_tanda1_main.py` | Kernel de Kaggle: CANASTA-GLOBAL-FRECUENTE, tanda 1 de 6 (docs/research/canasta_global_frecuente_20261108/PREREGISTRO.md). Procesa sus cubos |
@@ -680,6 +685,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/motor_regimen_unificado_a5.py` | Motor 2 Etapas Unificado sobre Toda la Base (`SERIES_DIARIAS` + Tier 1A + Tier 1B + Tier 2/3) bajo HOLDOUT-A5. |
 | `tools/motor_v3_20261130.py` | MOTOR_V3 (EF2, sólo DESC+REP): exceso de caja nativo, topes por activo y arquetipo y tres criterios de selección. |
 | `tools/motor_v3c_20261208.py` | MOTOR_V3C (EF2, sólo DESC+REP): el motor V3-T con los errores ya reconocidos corregidos y leído en dos preguntas (LECTURA-A1). |
+| `tools/motor_v3c_regenerar_20270101.py` | MOTOR V3-C, regeneración anual del 1 de enero de 2027 (item 6 del handoff, docs/research/HANDOFF_PLAN_NICO_20261211.md). |
 | `tools/motor_v4_primas_20261205.py` | MOTOR_V4_PRIMAS (EF2, sólo DESC+REP): ¿darle al motor V3-T primas fechadas nuevas mejora el proceso contra su placebo? |
 | `tools/mvc1_holdout_a6.py` | MVC1_HOLDOUT_A6: lectura informativa (HOLDOUT-A6 §A6-2) del HOLDOUT A5 de MVC1 (`MACRO_CTA_VRP_20Y`), en exceso de caja (K66). |
 | `tools/neto_pistas.py` | NETO-PISTAS: R (AtrPhase) y Z (ZetaTrend) en R con los controles de T, y esquemas de tamaño para Franklin y SOM |
@@ -903,6 +909,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/strategy_viability.py` | Viabilidad de reglas operables según el MANDATO (P&L neto, estabilidad, challenge, control sin ventaja). Lee el STUDY_RESULTS.json de un estudio `strategy_pnl`. |
 | `tools/streaming_escalonadas.py` | Causal completed-bar emission of the existing price-confirmed geometry. |
 | `tools/study_slot_effect.py` | Estudio paramétrico de efectos por franja horaria (CT) con nulo de signos y Holm. La configuración llega por STUDY_CFG (JSON) y debe figurar TEXTUALMENTE en el pre-registro |
+| `tools/subir_desarrollo_kaggle.py` | SUBIDA ÚNICA del caché de desarrollo a un dataset privado de Kaggle, para correr el forward y el motor sin la PC (2026-12-11). |
 | `tools/summarize_mgc_tick_stability.py` | (sin docstring) |
 | `tools/supercartera_v2_20261127.py` | SUPERCARTERA v2: Integracion Multi-Frente Ortogonal + Kernel Kaggle CSCV/DSR/Bayes/Boot20k. |
 | `tools/supercartera_v3_20261127.py` | SUPERCARTERA v3: Pozo Limpio 63m Cero-Iteracion + CRIPTO-OFI + HRP Corregido + Kaggle CSCV. |

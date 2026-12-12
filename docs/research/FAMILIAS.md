@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-411 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+413 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -171,6 +171,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `FLUJOS_FORZADOS` |  | — | 4 | — | — | — | — |
 | `FLUJOS_INST_20Y` | 2026-11-28 | FX_MACRO_FIX_20Y, MACRO_RISK_PREMIA | 5 | — | — | F-FLUJOS-INST-20Y (NO_REPETIR) | `flujos_inst_20y_20261128` |
 | `FLUJOS_MACRO_A5` |  | ORB_A5, ROBOQUANT_A5, RANGO_ASIA0100_GC, EXTERNAS_A5, DIA_TENDENCIA_A5 | 16 | — | — | F-FLUJOS-MACRO-C1 (EN_SEGUIMIENTO) | `flujos_macro_20261119` |
+| `FORWARD_EPROCESO` |  | — | 7 | — | — | — | — |
+| `FORWARD_REVERSION_INDICES` |  | — | 1 | — | — | — | — |
 | `FRANKLIN` | 2026-11-16 | EMA_VWAP, LONDRES_IMPULSO_NQ, FUNDEDSYNC | 91 | — | — | — | — |
 | `FUNDEDSYNC` | 2026-11-16 | — | 948 | — | — | F-CANASTA-TZR (PISTA_VIVA); F-DIA-TENDENCIA-NO-ANTICIPABLE (NO_REPETIR); F-FUNDEDSYNC-SIN-VENTAJA (NO_REPETIR); F-FUNDEDSYNC-T-KNN (PISTA_VIVA); F-KNN-VOTO-NO-TRANSFIERE (NO_REPETIR); F-RUPTURA-VIVE-DEL-DIA-DE-TENDENCIA (PALANCA_DE_DISENO); F-SALIDA-TECNICA-REGALA-LA-GANANCIA (PALANCA_DE_DISENO); F-TZR-TAMANO-EN-CARTERA (PALANCA_DE_DISENO); F-VOL-RUGOSA-PRONOSTICO (PALANCA_DE_DISENO) | `fundedsyncstack_20261115` |
 | `FUNDEDSYNC_TRANSFER` | 2026-11-27 | FUNDEDSYNC | 3 | — | — | F-PALANCA-CALIBRAR-CIRCUITO-DE-DATOS (PALANCA_DE_DISENO); F-PALANCA-CONFIANZA-SIN-FORWARD (PALANCA_DE_DISENO); F-TR-NO-TRANSFIERE-EUROPA (NO_REPETIR); F-TR-NO-TRANSFIERE-EUROPA-B (NO_REPETIR) | `trz_extranjeros_20261127` |
