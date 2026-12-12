@@ -38,3 +38,15 @@ def test_pesos_topes_y_correlacion():
     assert C.escalar(np.full(10, 1.0)).sum() <= 1 + 1e-12
     wi = C.pesos(post, np.ones(4), S, igual=True)
     assert abs(wi.sum() - w.sum()) < 1e-12 and wi[0] == wi[2]
+
+
+def test_pi_aprendido_recupera_la_tasa_de_la_tanda():
+
+    rng = np.random.default_rng(7)
+    k, se, fric = 4000, 0.02, 0.03
+    real = rng.random(k) < 0.05
+    mu = np.where(real, rng.normal(C.MU_REAL, C.TAU_REAL, k), -fric)
+    m = mu + rng.normal(0, se, k)
+    pi = C.pi_aprendido(m, np.full(k, se), np.full(k, fric), np.full(k, 100))
+    assert 0.03 < pi < 0.08
+    assert C.pi_aprendido(m, np.full(k, se), np.full(k, fric), np.full(k, 5)) == 0.10   # sin dato: el prior fijo

@@ -73,6 +73,22 @@ def posterior_mezcla(m, se, fric, pi, mu_a: float = MU_REAL, tau: float = TAU_RE
     return dict(p_real=p1, media=media, var=np.maximum(var, 0.0), media_real=m1, var_real=v1)
 
 
+def pi_aprendido(m, se, fric, n, n_min: int = 30, grilla: np.ndarray | None = None, mu_a: float = MU_REAL,
+                 tau: float = TAU_REAL) -> float:
+    """Prior aprendido de la tanda (Bayes empírico): el π que maximiza la verosimilitud marginal de la mezcla de `posterior_mezcla`
+    sobre las ideas con n ≥ n_min. Grilla log entre 0,002 y 0,5 (fijada en PREREGISTRO_R5.md). Sin ideas con dato devuelve 0,10."""
+    m, se, fric, n = (np.asarray(v, float) for v in (m, se, fric, n))
+    ok = (n >= n_min) & np.isfinite(se)
+    if not ok.any():
+        return 0.10
+    g = np.geomspace(0.002, 0.5, 60) if grilla is None else np.asarray(grilla, float)
+    se2 = np.maximum(se[ok], 1e-9) ** 2
+    l0 = _npdf(m[ok], -fric[ok], se2)
+    l1 = _npdf(m[ok], mu_a, tau ** 2 + se2)
+    ll = np.log(np.maximum((1 - g[:, None]) * l0[None] + g[:, None] * l1[None], 1e-300)).sum(1)
+    return float(g[int(np.argmax(ll))])
+
+
 def media_y_error(S_dia: np.ndarray, N_dia: np.ndarray):
     """Media por operación y su error agrupado por día (la t de `banco_plantado._t`): se = √Σ_d S_d² / n."""
     n = N_dia.sum(-1)
