@@ -126,3 +126,19 @@ def test_leer_escribe_resultado_con_medidas_y_lineas_obligatorias(corrida, tmp_p
     js = json.loads((tmp_path / "RESULTADO_PRUEBA.json").read_text(encoding="utf-8"))
     assert r["celdas"] == len(res["celdas"]) and "TEMPORADA_RESULTADOS__ES" in js["medidas"]
     assert {f["id"] for f in js["cartera_provisional_desc"]} == set(js["medidas"])
+
+
+def test_lote7_rep_cambia_solo_los_tramos():
+    """El lote 7 (REP) es el mismo script del lote 6 con los tramos de REP: ninguna sesión fuera de REP, ninguna desde la terminal."""
+    import datetime as dt
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
+    rep = L.tramos_a5("REP")
+    for a, b in rep:
+        d = dt.date(a // 10000, a // 100 % 100, a % 100)
+        while int(d.strftime("%Y%m%d")) <= b:
+            f = int(d.strftime("%Y%m%d"))
+            assert f < HOLDOUT_PRIMERA_SESION_INT and (d.weekday() >= 5 or a5_bloque(f) == "REP")
+            d += dt.timedelta(days=1)
+    t6, t7 = L.armar("DESC"), L.armar("REP")
+    assert "lote7_eventos.json" in t7 and "lote6_eventos.json" not in t7 and "bloque='REP'" in t7
+    assert t6.count("\n") == t7.count("\n")

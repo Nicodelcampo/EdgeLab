@@ -306,7 +306,26 @@ def ayudas() -> str:
     return src[src.index("def bh("):src.index("def eventos(")].rstrip()
 
 
-def armar() -> str:
+def tramos_a5(bloque: str, desde: int = 20060101, hasta: int = 20260930) -> list:
+    """Tramos contiguos de sesiones hábiles de un bloque de A5 (`edgelab.holdout.a5_bloque`), nunca desde la sesión terminal."""
+    import datetime as dt
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
+    assert bloque in ("DESC", "REP"), "sólo DESC o REP"
+    out, d, fin = [], dt.date(desde // 10000, desde // 100 % 100, desde % 100), dt.date(hasta // 10000, hasta // 100 % 100, hasta % 100)
+    while d <= fin:
+        f = int(d.strftime("%Y%m%d"))
+        if d.weekday() < 5:
+            dentro = f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == bloque
+            if dentro and out and out[-1][2]: out[-1][1] = f
+            elif dentro: out.append([f, f, True])
+            elif out: out[-1][2] = False
+        d += dt.timedelta(days=1)
+    return [[a, b] for a, b, _ in out]
+
+
+def armar(bloque: str = "DESC") -> str:
+    """Script del lote para Kaggle. `bloque` DESC es el lote 6; REP es el lote 7 (lectura única de REP, `LOTE7_REP.md`): mismo código,
+    mismas celdas y misma semilla, sólo cambian los tramos que el lector deja pasar (y su huella) y los nombres de salida."""
     cab = _modulo_tool("kaggle_catalogo_condiciones_20261212").armar()
     cab = cab[:cab.index("\ndef marcas():")]
     cab = cab.replace("# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
@@ -321,6 +340,18 @@ def armar() -> str:
               .replace("__FRIC__", json.dumps(friccion(c["mercado"] for c in cs))).replace("__VENTANA__", json.dumps(VENTANA))
               .replace("__MESES_ROLO__", json.dumps(MESES_ROLO)).replace("__IBS_TOPE__", str(IBS_TOPE)).replace("__AYUDAS__", ayudas()))
     txt = cab + "\n" + cuerpo
+    if bloque == "REP":
+        import hashlib
+        h = lambda x: hashlib.sha256(x.encode()).hexdigest()[:16]
+        viejo = json.dumps(tramos_a5("DESC"), separators=(",", ":")); nuevo = json.dumps(tramos_a5("REP"), separators=(",", ":"))
+        assert f"TRAMOS = {viejo}" in txt and h(viejo) in txt, "los tramos DESC del catálogo cambiaron"
+        txt = txt.replace(f"TRAMOS = {viejo}", f"TRAMOS = {nuevo}", 1).replace(h(viejo), h(nuevo), 1)
+        for a, b in (("lectura DESC de ideas baratas", "lectura REP (única) de ideas baratas"), ("'sesiones DESC'", "'sesiones REP'"),
+                     ("una vela fuera de DESC paso el filtro", "una vela fuera de REP paso el filtro"),
+                     ("lote='IDEAS_BARATAS_DESC_LOTE6'", "lote='IDEAS_BARATAS_REP_LOTE7'"), ("bloque='DESC'", "bloque='REP'"),
+                     ("'lote6_resultado.json'", "'lote7_resultado.json'"), ("'lote6_eventos.json'", "'lote7_eventos.json'")):
+            assert a in txt, a
+            txt = txt.replace(a, b)
     malas = PALABRAS_VEDADAS.findall(txt)
     if malas:
         raise SystemExit(f"el script menciona palabras que el puente rechaza: {sorted(set(malas))}")
@@ -448,4 +479,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "leer":
         print(json.dumps(leer(Path(sys.argv[2]), Path(sys.argv[3]), *(Path(a) for a in sys.argv[4:5])), ensure_ascii=False, default=float))
     else:
-        sys.stdout.write(armar())
+        sys.stdout.write(armar(sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--bloque" else "DESC"))
