@@ -1,0 +1,904 @@
+{
+ "campaña": "EVALUADOR_CANASTA_20261211",
+ "familia": "EVALUADOR_CANASTA",
+ "pruebas": 2,
+ "codigo": {
+  "rama": "34d6c79b",
+  "banco_pr210": "8a19862224db8b299f3431fa76ab3d4823a3c66a",
+  "canasta_pr205": "b4e0ef8983cdf4759ba2494dbee0039a1da07b62"
+ },
+ "corrida": "nube de Duet, 4 núcleos, 2143 s",
+ "n_perm": 2000,
+ "repite_banco": "sí: E y E0 en «una_celda» dan exactamente la potencia y los falsos de las mediciones anteriores",
+ "decision": {
+  "potencia": {
+   "una_celda": {
+    "J-E0": {
+     "a": "J",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.1475,
+     "lo": -0.1875,
+     "hi": -0.11243750000000034
+    },
+    "J-E0_fecha": {
+     "a": "J",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.1475,
+     "lo": -0.1875,
+     "hi": -0.11
+    },
+    "J_corr-E0": {
+     "a": "J_corr",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.14,
+     "lo": -0.1775,
+     "hi": -0.105
+    },
+    "J_corr-E0_fecha": {
+     "a": "J_corr",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.14,
+     "lo": -0.18,
+     "hi": -0.1025
+    },
+    "E0_fecha-E0": {
+     "a": "E0_fecha",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.0,
+     "lo": -0.0125,
+     "hi": 0.0125
+    },
+    "J_corr-J": {
+     "a": "J_corr",
+     "b": "J",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.0075,
+     "lo": 0.0,
+     "hi": 0.0175
+    }
+   },
+   "parcial": {
+    "J-E0": {
+     "a": "J",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.025,
+     "lo": -0.0525,
+     "hi": 0.0025
+    },
+    "J-E0_fecha": {
+     "a": "J",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.01,
+     "lo": -0.0375,
+     "hi": 0.015
+    },
+    "J_corr-E0": {
+     "a": "J_corr",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.0325,
+     "lo": -0.06,
+     "hi": -0.005
+    },
+    "J_corr-E0_fecha": {
+     "a": "J_corr",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.0175,
+     "lo": -0.045,
+     "hi": 0.0075
+    },
+    "E0_fecha-E0": {
+     "a": "E0_fecha",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.015,
+     "lo": -0.03,
+     "hi": 0.0
+    },
+    "J_corr-J": {
+     "a": "J_corr",
+     "b": "J",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.0075,
+     "lo": -0.02,
+     "hi": 0.0025
+    }
+   },
+   "canasta": {
+    "J-E0": {
+     "a": "J",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.005,
+     "lo": -0.02,
+     "hi": 0.03
+    },
+    "J-E0_fecha": {
+     "a": "J",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.0325,
+     "lo": 0.0125,
+     "hi": 0.055
+    },
+    "J_corr-E0": {
+     "a": "J_corr",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.0325,
+     "lo": 0.0049375000000000035,
+     "hi": 0.0625
+    },
+    "J_corr-E0_fecha": {
+     "a": "J_corr",
+     "b": "E0_fecha",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.06,
+     "lo": 0.035,
+     "hi": 0.0875
+    },
+    "E0_fecha-E0": {
+     "a": "E0_fecha",
+     "b": "E0",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": -0.0275,
+     "lo": -0.045,
+     "hi": -0.0125
+    },
+    "J_corr-J": {
+     "a": "J_corr",
+     "b": "J",
+     "mundo": "realista",
+     "efecto": 0.1,
+     "medida": "detecto",
+     "n": 400,
+     "dif": 0.0275,
+     "lo": 0.0125,
+     "hi": 0.045
+    }
+   }
+  },
+  "falsos": {
+   "J-E0@neto_cero": {
+    "a": "J",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.00375,
+    "lo": -0.02125,
+    "hi": 0.01375
+   },
+   "J-E0_fecha@neto_cero": {
+    "a": "J",
+    "b": "E0_fecha",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.005,
+    "lo": -0.02125,
+    "hi": 0.0125
+   },
+   "J_corr-E0@neto_cero": {
+    "a": "J_corr",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.00375,
+    "lo": -0.02,
+    "hi": 0.01375
+   },
+   "J_corr-E0_fecha@neto_cero": {
+    "a": "J_corr",
+    "b": "E0_fecha",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.005,
+    "lo": -0.02125,
+    "hi": 0.01125
+   },
+   "E0_fecha-E0@neto_cero": {
+    "a": "E0_fecha",
+    "b": "E0",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.00125,
+    "lo": -0.00625,
+    "hi": 0.00875
+   },
+   "J_corr-J@neto_cero": {
+    "a": "J_corr",
+    "b": "J",
+    "mundo": "neto_cero",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0,
+    "lo": -0.0075,
+    "hi": 0.0075
+   },
+   "J-E0@realista": {
+    "a": "J",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01125,
+    "lo": -0.02125,
+    "hi": -0.0025
+   },
+   "J-E0_fecha@realista": {
+    "a": "J",
+    "b": "E0_fecha",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01375,
+    "lo": -0.02375,
+    "hi": -0.005
+   },
+   "J_corr-E0@realista": {
+    "a": "J_corr",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01125,
+    "lo": -0.02125,
+    "hi": -0.0025
+   },
+   "J_corr-E0_fecha@realista": {
+    "a": "J_corr",
+    "b": "E0_fecha",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": -0.01375,
+    "lo": -0.02375,
+    "hi": -0.005
+   },
+   "E0_fecha-E0@realista": {
+    "a": "E0_fecha",
+    "b": "E0",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0025,
+    "lo": -0.0025,
+    "hi": 0.0075
+   },
+   "J_corr-J@realista": {
+    "a": "J_corr",
+    "b": "J",
+    "mundo": "realista",
+    "efecto": 0.0,
+    "medida": "algun_falso",
+    "n": 800,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "fdr_010": {
+   "una_celda": {
+    "E": 0.0,
+    "E0": 0.009594882729211088,
+    "E0_fecha": 0.008695652173913044,
+    "J": 0.001579778830963665,
+    "J_corr": 0.0015408320493066256
+   },
+   "parcial": {
+    "E": 0.027777777777777776,
+    "E0": 0.01603849238171612,
+    "E0_fecha": 0.016488046166529265,
+    "J": 0.020990764063811923,
+    "J_corr": 0.02195945945945946
+   },
+   "canasta": {
+    "E": 0.004054054054054054,
+    "E0": 0.007149666348903718,
+    "E0_fecha": 0.007345739471106758,
+    "J": 0.005583992554676594,
+    "J_corr": 0.005491990846681922
+   }
+  },
+  "reglas": {
+   "J": {
+    "detecta_mas_parcial": false,
+    "no_pierde_una_celda": false,
+    "sin_subir_falsos": false,
+    "fdr_ok": true,
+    "cumple": false
+   },
+   "J_corr": {
+    "detecta_mas_parcial": false,
+    "no_pierde_una_celda": false,
+    "sin_subir_falsos": false,
+    "fdr_ok": true,
+    "cumple": false
+   }
+  },
+  "adoptar_J": false,
+  "adoptar_J_corr": false,
+  "potencia_por_familia_010": {
+   "una_celda": {
+    "E0": {
+     "edgelab.research.externas_estructurales_a5": 0.3,
+     "edgelab.research.orb_v2_multiclase": 0.46,
+     "edgelab.research.orb_v3_mecanica": 0.44,
+     "edgelab.research.reversion_extremos_mc": 0.31
+    },
+    "J": {
+     "edgelab.research.externas_estructurales_a5": 0.17,
+     "edgelab.research.orb_v2_multiclase": 0.19,
+     "edgelab.research.orb_v3_mecanica": 0.37,
+     "edgelab.research.reversion_extremos_mc": 0.19
+    },
+    "J_corr": {
+     "edgelab.research.externas_estructurales_a5": 0.17,
+     "edgelab.research.orb_v2_multiclase": 0.19,
+     "edgelab.research.orb_v3_mecanica": 0.4,
+     "edgelab.research.reversion_extremos_mc": 0.19
+    }
+   },
+   "parcial": {
+    "E0": {
+     "edgelab.research.externas_estructurales_a5": 0.27,
+     "edgelab.research.orb_v2_multiclase": 0.74,
+     "edgelab.research.orb_v3_mecanica": 0.61,
+     "edgelab.research.reversion_extremos_mc": 0.4
+    },
+    "J": {
+     "edgelab.research.externas_estructurales_a5": 0.3,
+     "edgelab.research.orb_v2_multiclase": 0.69,
+     "edgelab.research.orb_v3_mecanica": 0.59,
+     "edgelab.research.reversion_extremos_mc": 0.34
+    },
+    "J_corr": {
+     "edgelab.research.externas_estructurales_a5": 0.3,
+     "edgelab.research.orb_v2_multiclase": 0.69,
+     "edgelab.research.orb_v3_mecanica": 0.56,
+     "edgelab.research.reversion_extremos_mc": 0.34
+    }
+   },
+   "canasta": {
+    "E0": {
+     "edgelab.research.externas_estructurales_a5": 0.71,
+     "edgelab.research.orb_v2_multiclase": 0.9,
+     "edgelab.research.orb_v3_mecanica": 0.71,
+     "edgelab.research.reversion_extremos_mc": 0.63
+    },
+    "J": {
+     "edgelab.research.externas_estructurales_a5": 0.75,
+     "edgelab.research.orb_v2_multiclase": 0.91,
+     "edgelab.research.orb_v3_mecanica": 0.71,
+     "edgelab.research.reversion_extremos_mc": 0.6
+    },
+    "J_corr": {
+     "edgelab.research.externas_estructurales_a5": 0.75,
+     "edgelab.research.orb_v2_multiclase": 0.91,
+     "edgelab.research.orb_v3_mecanica": 0.82,
+     "edgelab.research.reversion_extremos_mc": 0.6
+    }
+   }
+  },
+  "tabla": {
+   "una_celda": [
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.01,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0612,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0625,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0,
+     "fdr": NaN
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.1575,
+     "p_algun_falso": 0.0,
+     "fdr": 0.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0162,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.3775,
+     "p_algun_falso": 0.01,
+     "fdr": 0.0096
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0188,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.3775,
+     "p_algun_falso": 0.0075,
+     "fdr": 0.0087
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.23,
+     "p_algun_falso": 0.0025,
+     "fdr": 0.0016
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.2375,
+     "p_algun_falso": 0.0025,
+     "fdr": 0.0015
+    }
+   ],
+   "parcial": [
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.01,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0612,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0625,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0,
+     "fdr": NaN
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.215,
+     "p_algun_falso": 0.015,
+     "fdr": 0.0278
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0162,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.505,
+     "p_algun_falso": 0.03,
+     "fdr": 0.016
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0188,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.49,
+     "p_algun_falso": 0.03,
+     "fdr": 0.0165
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.48,
+     "p_algun_falso": 0.0225,
+     "fdr": 0.021
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.4725,
+     "p_algun_falso": 0.025,
+     "fdr": 0.022
+    }
+   ],
+   "canasta": [
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.01,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0612,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0625,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "neto_cero",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0575,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0,
+     "fdr": NaN
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.6075,
+     "p_algun_falso": 0.0075,
+     "fdr": 0.0041
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0162,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.7375,
+     "p_algun_falso": 0.0175,
+     "fdr": 0.0071
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.0188,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "E0_fecha",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.71,
+     "p_algun_falso": 0.0175,
+     "fdr": 0.0073
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.7425,
+     "p_algun_falso": 0.015,
+     "fdr": 0.0056
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.0,
+     "reps": 800,
+     "potencia": 0.0,
+     "p_algun_falso": 0.005,
+     "fdr": 1.0
+    },
+    {
+     "mundo": "realista",
+     "protocolo": "J_corr",
+     "efecto": 0.1,
+     "reps": 400,
+     "potencia": 0.77,
+     "p_algun_falso": 0.015,
+     "fdr": 0.0055
+    }
+   ]
+  },
+  "w_mediana": [
+   {
+    "escenario": "canasta",
+    "protocolo": "J",
+    "w_mediana": 0.717
+   },
+   {
+    "escenario": "canasta",
+    "protocolo": "J_corr",
+    "w_mediana": 0.606
+   },
+   {
+    "escenario": "parcial",
+    "protocolo": "J",
+    "w_mediana": 0.587
+   },
+   {
+    "escenario": "parcial",
+    "protocolo": "J_corr",
+    "w_mediana": 0.585
+   },
+   {
+    "escenario": "una_celda",
+    "protocolo": "J",
+    "w_mediana": 0.272
+   },
+   {
+    "escenario": "una_celda",
+    "protocolo": "J_corr",
+    "w_mediana": 0.285
+   }
+  ],
+  "segundos": 2143
+ }
+}
