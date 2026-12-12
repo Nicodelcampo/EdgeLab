@@ -105,3 +105,25 @@ def test_potencia_previa_celda_mde():
     assert a["mde80"] > 0.1 and a["pred"] == 0.0                     # la puerta MDE la rechaza
     b = TB.potencia_previa_celda(P, 0, 0.25, rep, 50, "cadena_tablas_sin_mde")
     assert b["pred"] > 0 and b["pred"] == pytest.approx(b["p_sel"] * b["p_conf"])
+
+
+def test_potencia_previa_dos_etapas():
+    # hipótesis declarada sin exploración: sólo la confirmación cuenta
+    a = T.potencia_previa(0, 900, 0.10, 1.0, 1, mde_max=0.1)
+    assert a["p_sel"] == 1.0 and a["puerta"] and a["potencia"] == pytest.approx(a["p_conf"])
+    assert a["potencia"] == pytest.approx(T.potencia_analitica(900, 0.10, 1.0, alfa=0.10), abs=1e-9)
+    # puerta MDE: 200 operaciones en REP con sd 1 → MDE80 0,18 > 0,1
+    b = T.potencia_previa(800, 200, 0.25, 1.0, 50)
+    assert not b["puerta"] and b["potencia"] == 0.0
+    assert T.potencia_previa(800, 200, 0.25, 1.0, 50, mde_max=None)["potencia"] > 0
+    # más celdas compitiendo → menos potencia de selección
+    assert T.potencia_previa(800, 900, 0.1, 1.0, 500)["p_sel"] < T.potencia_previa(800, 900, 0.1, 1.0, 20)["p_sel"]
+
+
+def test_presupuesto_potencia_lapiz_y_bruto():
+    from edgelab.generador_prior import presupuesto as PZ
+    b, k = PZ.potencia_lapiz(0, 900, 0.10, 1.0, 1, publicado=True)
+    assert k["efecto_usado"] == pytest.approx(0.042) and b < 0.5
+    b2, _ = PZ.potencia_lapiz(0, 900, 0.10, 1.0, 1, publicado=None)
+    assert b2 > b
+    assert PZ.bruto_esperado(0.10, True) == pytest.approx(0.042)

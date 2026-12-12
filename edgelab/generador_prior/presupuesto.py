@@ -139,6 +139,25 @@ def potencia_mapa(mapa: dict | str | Path, escenario: str, eventos_por_mes: floa
     return None
 
 
+def potencia_lapiz(n_desc: int, n_rep: int, efecto_fuente: float, sd: float, competidoras: int, publicado: bool | None = None,
+                   ses_rep: int | None = None, mde_max: float | None = 0.1) -> tuple[float, dict]:
+    """β de UNA candidata con lo que declara antes de correr (triage, 2026-12-12): el efecto de la fuente achicado (publicado −58 %,
+    propio −26 %; `publicado=None` no achica, para un efecto que ya viene achicado) y la potencia de la cadena en dos etapas
+    (`triage.potencia_previa`, medida contra el banco plantado: AUC 0,94 dentro de cada efecto, pendiente 0,98). Reemplaza la potencia
+    promedio de la familia cuando la candidata declara n en DESC y REP y el desvío por evento. Devuelve (β, detalle para `nota`)."""
+    from edgelab.generador_prior.triage import efecto_esperado, potencia_previa
+    ef = efecto_fuente if publicado is None else efecto_esperado(efecto_fuente, publicado)
+    k = potencia_previa(n_desc, n_rep, ef, sd, competidoras, ses_rep, mde_max)
+    k["efecto_usado"] = ef
+    return k["potencia"], k
+
+
+def bruto_esperado(bruto_fuente: float, publicado: bool) -> float:
+    """El bruto por evento que va a `Candidata.bruto_evento` para la puerta COSTO_ALTO, achicado como el efecto (McLean-Pontiff 2016)."""
+    from edgelab.generador_prior.triage import efecto_esperado
+    return efecto_esperado(bruto_fuente, publicado)
+
+
 def tabla(cands: list[Candidata]) -> str:
     L = ["| candidata | tipo | origen | β | π | FDR | valor | decisión |", "|---|---|---|---|---|---|---|---|"]
     for c in cands:

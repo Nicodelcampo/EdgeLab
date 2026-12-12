@@ -131,6 +131,26 @@ def potencia_analitica(n_eventos: float, efecto: float, sd: float = 1.0, alfa: f
     return float(N.cdf(efecto * math.sqrt(n_eventos) / sd - N.inv_cdf(1 - alfa)))
 
 
+def potencia_previa(n_desc: int, n_rep: int, efecto: float, sd: float, competidoras: int, ses_rep: int | None = None,
+                    mde_max: float | None = 0.1, k_max: int = 10, q: float = 0.10) -> dict:
+    """Potencia de la cadena estándar de tablas (exploración en DESC + una confirmación en REP con BH) calculada con lápiz, sin mirar
+    desenlaces. Medida contra el banco plantado (prueba 2 del pre-registro): AUC 0,94 dentro de cada efecto y pendiente 0,98.
+      p_sel  = Φ(ef·√n_desc/sd − z_{1−k/M}): entrar entre las k mejores de M celdas que compiten en DESC;
+      p_conf = Φ(ef·√n_rep/sd − z_{1−q/k}): pasar BH q entre k hipótesis en REP;
+      puertas: ≥ 30 sesiones en REP (si se sabe) y MDE80 = 2,49·sd/√n_rep ≤ mde_max (None = cadena sin la puerta MDE).
+    Para una hipótesis declarada sin búsqueda (una celda, M = k = 1) p_sel = Φ(ef·√n_desc/sd) ≥ 0,5: usar n_desc = 0 y competidoras = 1
+    si no hay exploración y toda la prueba es la confirmación."""
+    from statistics import NormalDist
+    N = NormalDist(); sd = sd if sd > 0 else 1.0
+    z_sel = N.inv_cdf(1 - min(0.5, k_max / max(competidoras, 1)))
+    p_sel = N.cdf(efecto * math.sqrt(max(n_desc, 0)) / sd - z_sel) if n_desc > 0 else 1.0
+    z_conf = N.inv_cdf(1 - q / max(min(k_max, competidoras), 1))
+    p_conf = N.cdf(efecto * math.sqrt(n_rep) / sd - z_conf) if n_rep > 0 else 0.0
+    mde80 = 2.49 * sd / math.sqrt(n_rep) if n_rep > 0 else math.inf
+    puerta = (ses_rep is None or ses_rep >= 30) and (mde_max is None or mde80 <= mde_max)
+    return dict(potencia=float(p_sel * p_conf * puerta), p_sel=float(p_sel), p_conf=float(p_conf), puerta=bool(puerta), mde80=float(mde80))
+
+
 @dataclass
 class Calibracion:
     """Tasa de seguir viva por banda medida en FACTORES (éxitos, n) y si el pre-registro la dejó vinculante."""

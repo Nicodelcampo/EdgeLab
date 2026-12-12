@@ -425,10 +425,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (65)
+## PALANCA_DE_DISENO (66)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
+  - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
+  - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
+  - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
 - **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
   - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
   - Dónde: Todas las familias del generador sobre futuros M1 de NT8
@@ -1130,10 +1135,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (112)
+## NO_REPETIR (113)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda, intradía, condicional, complejidad, antecedente) sumado al tipo económico/regla para ordenar ideas antes de probarlas** (`F-TRIAGE-SENALES-TEXTO-NO-SUMAN`, 2026-12-12, humano)
+  - Efecto: FACTORES, 185 ideas: AUC 0,636 contra 0,638 del tipo solo; fuera de tiempo 0,54 contra 0,64. Filtrar la banda baja pierde 17 de 70 ideas que siguieron. Pesos ajustados: 0,48 fuera de tiempo.
+  - Dónde: Prior del generador
+  - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
+  - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
 - **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
   - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
   - Dónde: Futuros de tasas EE. UU. (ZN, ZB)

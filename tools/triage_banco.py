@@ -40,14 +40,11 @@ def potencia_previa_celda(P, c: int, efecto: float, rep_mask: np.ndarray, n_eleg
     r = P.r[idx, j]; sd = float(np.sqrt(np.nanmean(r ** 2))) or 1.0
     dias = P.dia_ev[idx]; rep = rep_mask[dias]
     n_desc, n_rep = int((~rep).sum()), int(rep.sum()); ses_rep = int(len(np.unique(dias[rep])))
-    z_sel = _N.inv_cdf(1 - min(0.5, BP.K_MAX / max(n_elegibles, 1)))
-    z_conf = _N.inv_cdf(1 - BP.Q_BH / BP.K_MAX)
-    p_sel = _N.cdf(efecto * np.sqrt(n_desc) / sd - z_sel)
-    p_conf = _N.cdf(efecto * np.sqrt(n_rep) / sd - z_conf) if n_rep else 0.0
-    mde80 = 2.49 * sd / np.sqrt(n_rep) if n_rep else np.inf
-    puerta = ses_rep >= 30 and (protocolo != "cadena_tablas" or mde80 <= 0.1)
-    return dict(pred=float(p_sel * p_conf * puerta), p_sel=float(p_sel), p_conf=float(p_conf), puerta=bool(puerta), sd=sd,
-                n_desc=n_desc, n_rep=n_rep, ses_rep=ses_rep, mde80=float(mde80), n_elegibles=int(n_elegibles))
+    from edgelab.generador_prior.triage import potencia_previa
+    k = potencia_previa(n_desc, n_rep, efecto, sd, n_elegibles, ses_rep, mde_max=0.1 if protocolo == "cadena_tablas" else None,
+                        k_max=BP.K_MAX, q=BP.Q_BH)
+    return dict(pred=k["potencia"], p_sel=k["p_sel"], p_conf=k["p_conf"], puerta=k["puerta"], sd=sd,
+                n_desc=n_desc, n_rep=n_rep, ses_rep=ses_rep, mde80=k["mde80"], n_elegibles=int(n_elegibles))
 
 
 def n_elegibles_desc(P, rep_mask) -> int:
