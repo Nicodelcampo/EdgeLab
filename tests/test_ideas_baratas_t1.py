@@ -62,3 +62,16 @@ def test_tanda_4_cruces_congelada():
     assert not any(d["cond"] == "vix_invertido" for d in out)          # NO_REPETIR del libro
     assert not any(d["cond"] in T4.DISPARA[d["regla"]] for d in med)   # nunca la condición que define a la madre
     assert 40 < R["n_ef_agregado"] < R["se_miden"]
+
+
+def test_lote8_estrategias_congelado():
+    from edgelab.generador_prior import lote8_estrategias as L8
+    sel = L8.seleccion()
+    ids = [e.id for e in sel]
+    assert len(sel) == 10 and L8.pruebas_nuevas() == 7
+    assert ids[:3] == ["IBS_US__SALIDA_APERTURA", "IBS_US__VOL_ALTA", "IBS_US__TENDENCIA"]
+    assert "IBS_US__CFD_SWAP" in ids and all(e.neto_r > 0 for e in sel)
+    fuera = {e.id for e in L8.pozo() if e.motivo_fuera}
+    assert fuera == {"GOTOBI__CRUCES_YEN", "GOTOBI_REVERSO__USDJPY", "U1_CRUZADO__ES", "TT__DE40"} and not fuera & set(ids)
+    assert all(e.entrada and e.salida and e.stop and e.horario and e.costo and e.datos for e in sel)
+    assert not any("YEN" in i or "USDJPY" in i for i in ids)          # el gotobi no paga 2 × costo
