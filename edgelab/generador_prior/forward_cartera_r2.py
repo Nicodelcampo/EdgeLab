@@ -10,6 +10,8 @@ Qué agrega sobre `forward_ideas_baratas` (copia sin cambios del PR 211, donde v
 2. `ibs_indices`: la familia IBS de índices (ES, YM, RTY, EMD) como una sola celda, igual que la midió la cartera v2 (una creencia
    para los cuatro contratos, mismo peso por contrato). La regla de cada contrato es `forward_ideas_baratas.ops_ibs` sin cambios; las
    operaciones se juntan por día de entrada y, en el mismo día, en el orden ES, YM, RTY, EMD.
+3. `ibs_u20_ym`: línea de papel sin peso (`docs/research/cartera_debil_20261212/PAPEL_PROXIMA_CONGELACION.json`), la IBS de YM con
+   umbral de entrada 0,20 (lote 9). Está en `PAPEL`, no en `CELDAS`: no cambia la cartera congelada.
 
 Decisiones declaradas (cartera v2, 2026-12-12):
 - Un contrato sin ticks en el dataset no entra todavía (el registrador de NT8 hoy guarda NQ, ES, YM, GC y RTY; EMD no). Entra solo
@@ -110,8 +112,32 @@ def _corte_ibs(S: pd.DataFrame, T: pd.DataFrame) -> int | None:
     return None
 
 
-def ops_familia(F, desde: int, hasta: int, simbolos=None, fric: dict | None = None) -> tuple[list[dict], list[str]]:
-    """(operaciones de la familia en orden, contratos leídos). Cada operación lleva `sim`. `simbolos` por defecto: FAMILIA_IBS."""
+def _ibs_umbral(S: pd.DataFrame, T: pd.DataFrame, fric: dict, umbral: float) -> tuple[list[dict], int | None]:
+    """(operaciones en modo forward, día de corte o None) de la IBS con otro umbral de entrada; la salida, el tope y la ventana no
+    cambian. Con `umbral = FW.UMBRAL_ENTRA` da lo mismo que `FW.ops_ibs(..., forward=True)` y `_corte_ibs` (lo prueba el test).
+    Es la variante `IBS_U20` del lote 9 (`tools/kaggle_ideas_baratas_variantes_desc_20261212.ibs_var`, umbral 0,20)."""
+    atr = FW.atr_previo(S); W = FW._Ventana(S, atr)
+    p = T["p1555"].to_numpy(float); rg = (T["rh"] - T["rl"]).to_numpy(float)
+    v = np.where(rg > 0, (p - T["rl"].to_numpy(float)) / np.where(rg > 0, rg, 1.0), np.nan)
+    out, d, fe = [], 0, S.index.to_numpy()
+    while d < len(S):
+        if not (np.isfinite(v[d]) and v[d] < umbral):
+            d += 1; continue
+        e = next((j for j in range(d + 1, min(d + FW.IBS_TOPE, len(S) - 1) + 1) if np.isfinite(v[j]) and v[j] > FW.UMBRAL_SALE), d + FW.IBS_TOPE)
+        if e >= len(S) and W.b[-1] == W.b[d]:
+            return out, int(fe[d])
+        if W.ok(p, p, d, e):
+            out.append(FW._oper(fric, fe[d], 1, (p[e] - p[d]) / atr[d], atr[d])); d = e + 1
+        else:
+            d += 1
+    return out, None
+
+
+def ops_familia(F, desde: int, hasta: int, simbolos=None, fric: dict | None = None,
+                umbral: float | None = None) -> tuple[list[dict], list[str]]:
+    """(operaciones de la familia en orden, contratos leídos). Cada operación lleva `sim`. `simbolos` por defecto: FAMILIA_IBS.
+    `umbral` None es la madre congelada (`FW.ops_ibs` sin cambios); otro valor usa `_ibs_umbral` (líneas de papel,
+    `PAPEL_PROXIMA_CONGELACION.json`)."""
     simbolos = FAMILIA_IBS if simbolos is None else simbolos
     if getattr(F, "m1_futuro", None) is None:
         raise LookupError("FALTA_FUENTE_FUTUROS: las Fuentes del forward no traen M1 de futuros (F.m1_futuro)")
@@ -126,8 +152,11 @@ def ops_familia(F, desde: int, hasta: int, simbolos=None, fric: dict | None = No
             continue
         S, T = FW.sesiones(M, FW.saltos_por_contrato(M))
         fr = FW.friccion(sym) if fric is None else fric[sym]
-        ops = FW.ops_ibs(S, T, fr, forward=True)
-        c = _corte_ibs(S, T)
+        if umbral is None:
+            ops = FW.ops_ibs(S, T, fr, forward=True)
+            c = _corte_ibs(S, T)
+        else:
+            ops, c = _ibs_umbral(S, T, fr, float(umbral))
         if c is not None:
             cortes.append(c)
         todas += [dict(o, sim=sym, orden=orden) for o in ops]
@@ -143,6 +172,19 @@ def ops_familia(F, desde: int, hasta: int, simbolos=None, fric: dict | None = No
 def ibs_indices(F, desde: int, hasta: int) -> np.ndarray:
     """`funcion(F, desde, hasta)` de la celda IBS__INDICES para `cartera_debil_uso.congelar`."""
     return np.array([o["x"] for o in ops_familia(F, desde, hasta)[0]], float)
+
+
+UMBRAL_U20 = 0.20     # lote 9, IBS_U20 (RESULTADO_LOTE9_VARIANTES_DESC.md)
+
+
+def ibs_u20_ym(F, desde: int, hasta: int) -> np.ndarray:
+    """Línea de papel IBS_U20__YM (`docs/research/cartera_debil_20261212/PAPEL_PROXIMA_CONGELACION.json`): sin peso en la cartera
+    congelada; se registra al lado para la próxima congelación, donde reemplazaría a YM dentro de IBS__INDICES."""
+    return np.array([o["x"] for o in ops_familia(F, desde, hasta, simbolos=("YM",), umbral=UMBRAL_U20)[0]], float)
+
+
+PAPEL = {"IBS_U20__YM": dict(preregistro="docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md", modulo=__name__,
+                             funcion="ibs_u20_ym", depende_de="IBS__INDICES")}
 
 
 # ───────────────────────────── congelado ─────────────────────────────
