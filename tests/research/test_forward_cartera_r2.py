@@ -57,6 +57,13 @@ def _a_ticks(M: pd.DataFrame, tick: float) -> pd.DataFrame:
     return t[["ts_utc_ns", "price_ticks", "volume", "trade_date", "contract", "bid_ticks", "ask_ticks"]]
 
 
+def _sin_excluidas(m: pd.DataFrame, sym: str) -> pd.DataFrame:
+    """Lo que debe devolver el lector: sin las sesiones declaradas incompletas del holdout (`holdout.sesion_excluida`)."""
+    from edgelab.holdout import sesion_excluida
+    f = FW.CC.fecha_operativa(pd.DatetimeIndex(m.index))
+    return m[~np.array([sesion_excluida(sym, int(d)) for d in f], bool)]
+
+
 def _escribir(raiz: Path, sym: str, t: pd.DataFrame) -> None:
     (raiz / sym).mkdir(parents=True, exist_ok=True)
     for td, g in t.groupby("trade_date"):
@@ -77,6 +84,7 @@ def test_m1_de_ticks_reproduce_las_velas(mercado):
     raiz, M = mercado
     for s, m in M.items():
         L = R2.m1_de_ticks(raiz, s)
+        m = _sin_excluidas(m, s)
         assert list(L.columns) == ["o", "h", "l", "c", "contrato"]
         assert L.index.equals(m.index)
         for k in ("o", "h", "l", "c"):
@@ -107,10 +115,10 @@ def test_mismas_operaciones_que_forward_ideas_baratas(mercado):
     raiz, M = mercado
     F = SimpleNamespace(m1_futuro=R2.lector_m1(raiz))
     hasta = int(FW.CC.fecha_operativa(M["ES"].index).max())
-    a = FW.operaciones("IBS__ES", M["ES"], 20261001, hasta, FRIC)
+    a = FW.operaciones("IBS__ES", _sin_excluidas(M["ES"], "ES"), 20261001, hasta, FRIC)
     b = FW.operaciones("IBS__ES", F.m1_futuro("ES"), 20261001, hasta, FRIC)
     assert a == b and len(a) > 3
-    t1 = FW.operaciones("TEMPORADA_RESULTADOS__RTY", M["RTY"], 20261001, hasta, FRIC)
+    t1 = FW.operaciones("TEMPORADA_RESULTADOS__RTY", _sin_excluidas(M["RTY"], "RTY"), 20261001, hasta, FRIC)
     t2 = FW.operaciones("TEMPORADA_RESULTADOS__RTY", F.m1_futuro("RTY"), 20261001, hasta, FRIC)
     assert t1 == t2
 
@@ -147,7 +155,7 @@ def test_corte_igual_a_ops_ibs(mercado):
     """`_corte_ibs` corta en la misma señal que `ops_ibs(..., forward=True)`: las cerradas con y sin corte coinciden hasta ahí."""
     _, M = mercado
     for h in sorted(set(FW.CC.fecha_operativa(M["ES"].index)))[30::5]:
-        m = M["ES"][FW.CC.fecha_operativa(M["ES"].index) <= h]
+        m = _sin_excluidas(M["ES"], "ES"); m = m[FW.CC.fecha_operativa(m.index) <= h]
         S, T = FW.sesiones(m, FW.saltos_por_contrato(m))
         c = R2._corte_ibs(S, T)
         fw = FW.ops_ibs(S, T, FRIC, forward=True)
