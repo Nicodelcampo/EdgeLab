@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1011 scripts.
+1012 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -964,6 +964,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/trayectorias_v5.py` | Trayectorias en R por operación (etapa TRAYECTORIAS) de las 8 reglas de la canasta v5, en DESC y réplica (nunca el holdout). |
 | `tools/trend_micro.py` | TREND-MICRO: rupturas con filtro de microestructura. Manifiesto con iteración 1: |
 | `tools/triage_banco.py` | ¿La potencia previa calculada con lápiz (n, desvío, efecto, multiplicidad) predice si la cadena detecta una señal plantada? |
+| `tools/triage_encogimiento.py` | Recalibra el triage con los resultados reales de la ronda 2 (pre-registro docs/research/triage_encogimiento_20261212/PREREGISTRO.md). |
 | `tools/triage_ideas.py` | Mide las señales de triage de ideas contra el historial de FACTORES (pre-registro docs/research/triage_ideas_20261212/PREREGISTRO.md). |
 | `tools/triaje_dos_preguntas.py` | Triaje con la lectura en dos preguntas (enmienda propuesta LECTURA-A1) sobre resultados que ya existen. |
 | `tools/trz_extranjeros.py` | TRZ-EXTRANJEROS (pre-registro docs/research/trz_extranjeros_20261127/PREREGISTRO.md): T, R y Z de la cartera NT8, sin cambios, en |

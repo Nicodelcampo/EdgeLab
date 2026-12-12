@@ -1195,7 +1195,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (115)
+## NO_REPETIR (116)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1219,6 +1219,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG
   - Siguiente: Ninguno con este dato. Sólo con la curva de dos contratos vivos a la vez, como familia nueva.
   - Evidencia: `docs/research/carry_futuros_20261212/RESULTADO.md`, `docs/research/carry_futuros_20261212/RESULTADO.json`, `docs/research/carry_futuros_20261212/PREREGISTRO.md`
+- **Encoger el bruto esperado de una idea con un factor medido por familia o por clase de activo (bruto medido / bruto esperado en ideas ya corridas) para decidir si pasa la puerta de costo** (`F-TRIAGE-FACTOR-FAMILIA-NO-ORDENA`, 2026-12-12, humano)
+  - Efecto: 37 celdas DESC de los lotes 4 a 6, 12 familias: AUC 0,75 del triage de hoy contra 0,62 con factor por familia y 0,47 por clase (bootstrap por familia, P(mejora) 0,12 y 0,03). Factor global −0,40: el bruto medido cae a cero o abajo, no al 42 % del publicado.
+  - Dónde: Asignador del generador (presupuesto.bruto_puerta); toda idea publicada antes de pre-registrarse
+  - Siguiente: No usar factor por familia; medir el bruto de cada idea en meses de calibración (bruto_calibracion) y contar con 3 a 5 veces menos confirmaciones que la suma de β
+  - Evidencia: `docs/research/triage_encogimiento_20261212/RESULTADO.md`, `docs/research/triage_encogimiento_20261212/resultado.json`
 - **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
   - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
   - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
