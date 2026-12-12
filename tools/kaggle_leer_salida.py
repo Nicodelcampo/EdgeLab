@@ -59,7 +59,7 @@ def armar(embeber: list[str], comando: str, volcar: list[str], volcar_claves: li
     return f'''# EdgeLab: lector de la salida de otro notebook. Generado por tools/kaggle_leer_salida.py; no editar a mano.
 import base64, gzip, glob, hashlib, json, os, runpy, shlex, sys, urllib.request
 ARCHIVOS = {json.dumps(archivos, indent=0)}
-COMMIT = {json.dumps(commit)}
+COMMIT = {commit!r}
 REPO_GITHUB = {json.dumps(repo_github)}
 TRABAJO = os.environ.get("LECTOR_TRABAJO", "/kaggle/working")
 ENTRADAS = os.environ.get("LECTOR_ENTRADAS", "/kaggle/input")
