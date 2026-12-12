@@ -455,10 +455,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (64)
+## PALANCA_DE_DISENO (65)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Si la réplica de la confirmación recibe más meses (forward de una mirada de 12 o 24 meses, o partición 1/2), bajar BH de q 0,10 a 0,08** (`F-MUESTRA-UMBRAL-008`, 2026-12-12, UMBRAL_MUESTRA_20261212)
+  - Efecto: Con falsos iguales o menores que hoy en los dos nulos (verificación en 12.000 mundos nuevos), detección a 0,10 R: F24 0,482 contra 0,340 (+0,142), P12 0,511 contra 0,389 (+0,121), F12 0,424 contra 0,340 (+0,084), IC sobre cero; FDR sin cambio
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: Propuesta en el PR 225: F24 o F12 con q 0,08 fijando el horizonte antes de congelar; P12 con q 0,08 sólo como enmienda a A5 si Nico la quiere
+  - Evidencia: `docs/research/umbral_muestra_20261212/RESULTADO.md`, `docs/research/umbral_muestra_20261212/RESULTADO.json`
 - **Validar un generador de regímenes exige pool as-of (generado en cada fold desde grillas crudas) y nulo de selección al azar dentro del mismo pool; el volteo de signo sobre un pool curado mide la curaduría** (`F-GENERADOR-POOL-ASOF-NULO-SELECCION`, 2026-12-08, sesion)
   - Efecto: Sobre el pool curado de 142 estrategias, G3 = todas las activas (0,84 vs 0,80) y p 0,30 contra azar entre positivas en IS. El pool del proyecto rinde 0,226 R/op-día en meses REP vs 0,064 en DESC (permutación de meses p 0,052): posible fatiga de REP
   - Dónde: docs/research/auditoria_generador_pool_curado_20261208/INFORME_AUDITORIA.md

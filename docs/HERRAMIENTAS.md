@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-997 scripts.
+998 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -962,6 +962,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ulp_exposure.py` | AUDIT-002 — exposición MEDIDA a la familia de bugs de 1 ULP. |
 | `tools/ulp_exposure_expr.py` | Exposicion MEDIDA de las expresiones de precio de los .cs que `ulp_exposure.py` no cubre (triaje 2026-10-14, ulp_sweep). |
 | `tools/ulp_sweep.py` | Barrido ESTÁTICO de la regla de diseño: ningún umbral de precio en `double`. |
+| `tools/umbral_muestra.py` | Umbral de BH ajustado junto con la muestra (UMBRAL_MUESTRA, 2026-12-12): para F12, P12 y F24, el q de BH más alto que deja |
 | `tools/unir_registros.py` | Unir ramas sin pelear por los registros que sólo se agregan (2026-12-11). |
 | `tools/universe_design.py` | Cruza el mapa de volatilidad (UNIVERSE_SIGMA.json) con los umbrales de las cuentas (THRESHOLDS.json): para cada celda instrumento × franja × horizonte elige el tamaño |
 | `tools/universe_sigma.py` | Mapa descriptivo de volatilidad por instrumento × franja horaria (CT) × horizonte, para diseñar el universo de corridas (no prueba ninguna hipótesis; no mira retornos futuros condicionados a nada). |
