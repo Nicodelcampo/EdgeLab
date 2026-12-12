@@ -6,7 +6,7 @@
 Lee sólo meses DESC de A5 de ES y RTY (canasta) y de ZN y ZB (dato de la pregunta 2), con el filtro y el lector del mapa de potencia
 (script_kaggle_enviado.py). Los días de anuncio salen de edgelab/research/eventos_datos.py y van embebidos como fechas. Sin internet.
 Imprime el resultado entre RES_INICIO y RES_FIN.
-K68: ajusta — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
+K68: excluye — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
 """
 import re, sys
 from pathlib import Path

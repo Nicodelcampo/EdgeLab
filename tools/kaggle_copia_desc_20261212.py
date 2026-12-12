@@ -8,7 +8,7 @@ puentes no adjuntan. Usa el mismo filtro que el mapa de potencia (`leer`: tramos
 así que la copia no tiene ni una vela REP, HOLDOUT, TERMINAL ni posterior a 2026-09-30. Escribe las filas tal como vienen del parquet
 (mismas columnas y tipo de tiempo), con el mismo nombre de archivo, y el script del lote 4 corre sin cambios sobre la copia (su `leer`
 vuelve a filtrar y da lo mismo). Imprime por mercado filas, sesiones, primera y última sesión y el md5 de cada archivo.
-K68: excluye — no hay cálculo de retornos: copia velas sin tocarlas y el lector que las use declara lo suyo (el lote 4, «ajusta»).
+K68: excluye — no hay cálculo de retornos: copia velas sin tocarlas y el lector que las use declara lo suyo (el lote 4, «excluye»).
 """
 import re, sys
 from pathlib import Path
