@@ -179,3 +179,10 @@ def test_rango_inicial_solo_desde_las_1031():
     C = pd.DataFrame(dict(mercado="ES", fecha=ses, d=1.0))
     assert np.isnan(FM.condicion_por_operacion(_ops(ses, hora=10), C, "d", "rango_inicial")).all()     # 10:05
     assert (FM.condicion_por_operacion(_ops(ses, hora=11), C, "d", "rango_inicial") == 1).all()
+
+
+def test_validar_bloque_rep_permitido_holdout_nunca():
+    import pytest
+    ops = _ops(_sesiones_desc(n=3), hora=11)
+    with pytest.raises(ValueError): FM.validar_operaciones(ops, bloque="HOLDOUT")
+    with pytest.raises(ValueError): FM.validar_operaciones(ops, bloque="REP")      # sesiones DESC no pasan como REP
