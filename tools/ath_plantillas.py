@@ -5,6 +5,9 @@ canónicos, placebo de exposición, bootstrap por mes.
 
   python tools/ath_plantillas.py IBS --bloque DESC
   python tools/ath_plantillas.py ATRORO --bloque DESC
+
+K68: ajusta — `cargar` pasa el M1 sin ajuste por roll_nt8.ajustar(detectar_rolls, modo="razon"); los precios de las reglas salen de
+la serie ajustada. La serie sin ajustar sólo se usa para el costo (precio real) y la lectura cruda sólo para las marcas de hora UTC.
 """
 from __future__ import annotations
 

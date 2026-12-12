@@ -14,3 +14,12 @@ Estado: RESULTADO. Pre-registro `PREREGISTRO_FF1.md`, 4 pruebas. **Ninguna nomin
 - **No paga como operación aislada:** el viaje cuesta ≈ 4,2 pb y el bruto de días grandes es 3–4 pb. SIN EDGE NETO en este estimando.
 - Uso que queda abierto (no medido): como **regla de salida/timing** de otras posiciones intradía de índices (no agregar costo: sostener una
   posición a favor del día hasta las 16:00 en vez de cerrarla antes), o con costo menor que el canónico.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: Pregunta 1 TRIAJE para las cuatro (sólo DESC, ninguna nominada, no hay REP); Pregunta 2 LADO en las cuatro (placebo de signo p 0,018 a 0,08); `decidir` → `TRIAJE`.
+
+Frecuencia: NQ E1 20.1 ops/mes, −62,4 pb/mes neto, t mensual −4.04, 28 % de meses positivos, 144 meses; NQ E2 7.0 ops/mes, −4,9 pb/mes, t −0.45, 135 meses; ES E1 20.1 ops/mes, −67,8 pb/mes, t −4.90, 144 meses; ES E2 7.0 ops/mes, −2,9 pb/mes, t −0.32, 134 meses (DESC; en pb porque esta prueba no mide en R).
