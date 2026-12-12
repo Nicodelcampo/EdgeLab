@@ -78,3 +78,10 @@ def test_solo_desc_y_sesion_de_xetra(tmp_path):
     assert Tb.loc[f0, "p1555"] == d0.loc[d0["m"] == 17 * 60 + 24, "c"].iloc[0]
     assert S.loc[f0, "c16"] == d0.loc[d0["m"] == 17 * 60 + 29, "c"].iloc[0] and S.loc[f0, "o"] == d0.loc[d0["m"] == 9 * 60, "o"].iloc[0]
     assert d0["m"].min() == 9 * 60 and d0["m"].max() == 17 * 60 + 29
+
+
+def test_kernel_commiteado_al_dia():
+    T = _tool("kaggle_ideas_baratas_dax_desc_20261212")
+    assert T.KERNEL.read_text(encoding="utf-8") == T.kernel(), "python tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write"
+    c = T.cargador("abc123")
+    assert "abc123/tools/kaggle_grilla/ideas_baratas_lote8_dax_main.py" in c and len(c) < 1000

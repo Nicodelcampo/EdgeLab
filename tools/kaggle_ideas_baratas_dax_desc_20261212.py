@@ -199,8 +199,36 @@ def armar() -> str:
     return txt
 
 
+KERNEL = Path(__file__).resolve().parent / "kaggle_grilla" / "ideas_baratas_lote8_dax_main.py"
+REPO_RAW = "https://raw.githubusercontent.com/Nicodelcampo/EdgeLab"
+
+
+def kernel() -> str:
+    """El script con la cabecera de kernel generado: se commitea y el cuaderno lo baja del commit (no se pega a mano)."""
+    return "# Kernel generado por tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write; no editar a mano.\n" + armar()
+
+
+def cargador(commit: str) -> str:
+    """Cuaderno de pocas líneas: baja el kernel del commit publicado, verifica su sha256 y lo corre."""
+    import hashlib
+    h = hashlib.sha256(kernel().encode()).hexdigest()
+    rel = KERNEL.relative_to(KERNEL.parents[2]).as_posix()
+    return (f"# EdgeLab lote 8 (DESC, DAX): corre el kernel {rel} del commit {commit}.\n"
+            "import hashlib, urllib.request\n"
+            f"src = urllib.request.urlopen('{REPO_RAW}/{commit}/{rel}', timeout=120).read()\n"
+            f"assert hashlib.sha256(src).hexdigest() == '{h}', 'el kernel bajado no es el del commit'\n"
+            "exec(compile(src, 'lote8_dax', 'exec'), {'__name__': '__main__'})\n")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "leer":
+    if len(sys.argv) > 1 and sys.argv[1] == "kernel":
+        if "--write" in sys.argv:
+            KERNEL.write_text(kernel(), encoding="utf-8")
+        else:
+            sys.exit(0 if KERNEL.exists() and KERNEL.read_text(encoding="utf-8") == kernel() else 1)
+    elif len(sys.argv) > 2 and sys.argv[1] == "cargador":
+        sys.stdout.write(cargador(sys.argv[2]))
+    elif len(sys.argv) > 1 and sys.argv[1] == "leer":
         print(json.dumps(L6.leer(Path(sys.argv[2]), Path(sys.argv[3]), nombre="RESULTADO_LOTE8_DESC_DAX",
                                  titulo="Lote 8 de la ronda 2: celdas DAX de ideas baratas T1 (Dukascopy), lectura DESC (2026-12-12)",
                                  plan="LOTE8_DESC_DAX.md", script="tools/kaggle_ideas_baratas_dax_desc_20261212.py"), ensure_ascii=False, default=float))
