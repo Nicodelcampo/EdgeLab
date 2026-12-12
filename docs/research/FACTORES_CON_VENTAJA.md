@@ -475,7 +475,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (70)
+## PALANCA_DE_DISENO (69)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -494,11 +494,6 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
   - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
-- **Operar ideas sin potencia con una regla bayesiana de cartera (valor esperado neto con el prior del asignador, Kelly fraccional por incertidumbre, tope y filtro de correlación, freno en el forward) en vez de exigir confirmación estadística** (`F-CARTERA-DEBIL-SIN-CONFIRMAR`, 2026-12-12, humano)
-  - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio. Ronda 3: la ganancia escala con las ideas reales de la tanda (≈0,18 R/mes por idea real): 1 de 20 → 0,187; 1 de 40 → 0,090 R/mes, +0,104 sobre azar; el prior 0,10 sobreestimado no cuesta.
-  - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
-  - Siguiente: Medir en el forward real cuántas celdas corta el freno; medir si el costo de las ideas falsas sigue siendo ~0 con tandas de más de 20 ideas
-  - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`, `docs/research/cartera_debil_20261212/RESULTADO_R3.md`, `docs/research/cartera_debil_20261212/resultado_r3.json`
 - **Operar ideas sin potencia con una regla bayesiana de cartera (valor esperado neto con el prior del asignador, Kelly fraccional por incertidumbre, tope y filtro de correlación, freno en el forward) en vez de exigir confirmación estadística** (`F-CARTERA-DEBIL-SIN-CONFIRMAR`, 2026-12-12, humano)
   - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio. Ronda 3: la ganancia escala con las ideas reales de la tanda (≈0,18 R/mes por idea real): 1 de 20 → 0,187; 1 de 40 → 0,090 R/mes, +0,104 sobre azar; el prior 0,10 sobreestimado no cuesta. Ronda 4: con 1 de 40 reales, ≈84 ideas por tanda igualan a 20 ideas con 1 de 10 (0,35 R/mes); la correlación del catálogo en el banco casi no cuesta hasta 80; con 80+ ideas confirmar con toda la muestra rinde igual o más que BAYES con prior 0,10. Ronda 5 (1 de 40 reales, con un factor de mercado común): la regla por tanda es BAYES con 20 ideas y confirmar con toda la muestra desde 40 (con 160: 0,627 contra 0,514 R/mes); combinar BAYES con confirmación empeora (−0,115 con 160) y el prior aprendido de la tanda no cambia la media (lo sobrestima 1,3 a 2,5 veces); el factor sube la |correlación| de 0,053 a 0,080, cuesta ≈0,02 R/mes y sube el drawdown p95 1 a 4 R. Regla final (ronda 6, 3 pruebas pasan): BAYES con π aprendido con menos de 40 ideas (cuesta 0,001 R/mes y baja la chance de pérdida de 13 % a 6 %), CONFIRMA desde 40, y un tope de riesgo total contra 8 R que con 160 ideas y factor baja P(caída > 8 R) de 11,2 % a 1,2 % a costa de un cuarto a un tercio del R/mes (R por R de caída igual o mejor). Ronda 7 (2 pruebas pasan): con el objetivo del tope en 1,44 × 8 R, en mundos nuevos con 160 ideas y factor la chance de pasar 8 R queda en 5,3 % y recupera +0,089 R/mes (0,491 contra 0,402); se adopta HOLGURA_TOPE = 1,44.
   - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
@@ -1210,7 +1205,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (120)
+## NO_REPETIR (118)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1279,16 +1274,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
   - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
   - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
-- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
-  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
-  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
-  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
-  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
-- **Control al azar contra cero con sorteo por días enteros como regla de confirmación (Z_ctrl / Z_rec) en lugar del p por signo de sesión de E0** (`F-EVALUADOR-CONTROL-DIAS-CERO`, 2026-12-11, EVALUADOR_NULLIUS_DIAS_20261211)
-  - Efecto: Potencia +0,028 [0,000, +0,058] sobre E0 a 0,10 R; falsos +0,035 en los dos nulos (neto_cero 0,061 → 0,096). Corregir el control cuesta 0,093 de la potencia de N_ctrl: casi toda venía de comparar contra el promedio de la forma
-  - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
-  - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
-  - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
@@ -1815,7 +1800,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (13)
+## SIN_FACTOR (14)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1829,6 +1814,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: GC, SI, HG, CL, NG M1 NT8, DESC A5 2008–2026, tenencias de 5 y 10 sesiones
   - Siguiente: Lote B (yen y Europa, 24 canastas) cuando estén los datos del PR 214; SHOCK_REV_K10 en metales sólo como regla congelada en papel si el forward mensual la suma (FORWARD_REGLA, sin tamaño). No repetir ESTIRADO K10 ni SHOCK K5 en metales.
   - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
+- **Tanda 3 de ideas baratas en cripto: reversión del hueco de fin de semana de CME (K3) en las mayores y corto a listados nuevos del top-25** (`F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR`, 2026-12-12, agente)
+  - Efecto: Hueco CME: 46 domingos DESC con hueco mayor a 1,5 %, neto −0,86 % por evento (t −0,84), va en contra de la regla; sin potencia para NO_GANA, descartada por no tener prior económico. Listados: 0 eventos porque el universo ordena por volumen de 30 días y un listado nuevo no entra al top-25 en su primer mes.
+  - Dónde: Cripto PIT de desarrollo (Kaggle), meses DESC
+  - Siguiente: No gastar REP en ninguna. Si se retoma el corto a listados, va como idea nueva con otra ventana de universo, su propio pre-registro y su propio conteo.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_T3_DESC.md`, `docs/research/ideas_baratas_20261212/PREREGISTRO_T3.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC

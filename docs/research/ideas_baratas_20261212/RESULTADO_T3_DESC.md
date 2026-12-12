@@ -19,5 +19,14 @@ a la nube de Duet sólo volvió el resumen de abajo.
   top-25 en su primer mes. La regla congelada no se dispara por construcción. No se cambia la ventana después de ver esto: si se
   retoma, va como idea nueva con su propio pre-registro y su propio conteo.
 
+Frecuencia: CME_HUECO_K3__MAYORES ≈ 1,5 ops/mes (46 eventos en los meses DESC), −0,86 % neto por op (t por evento −0,84). El t mensual y
+el % de meses positivos no se midieron: de Kaggle sólo volvió el resumen por evento, no la serie mensual. LISTADO_CORTO: 0 ops/mes.
+Unidad: % del precio por evento, no R.
+
+Lectura en dos preguntas: CME_HUECO_K3__MAYORES → pregunta 1 NO_CONCLUYENTE (IC 90 % del Sharpe anual aproximado desde los eventos
+−1,6/+0,5: el extremo superior pasa 0,30, así que no hay potencia para NO_GANA) + sin prior económico (el «relleno del hueco de CME» es
+una heurística de foro, no un mecanismo que obligue a cerrarlo) → `decidir` = DESCARTAR. LISTADO_CORTO → SIN_DATOS (0 eventos), sin
+lectura. Pregunta 2 no se corrió: no hay ganancia que explicar.
+
 ## Qué cambia
 La tanda 3 queda sin celdas vivas. Las 3 pruebas siguen contadas en el registro (IDEAS_BARATAS_T3_20261212 = 3).
