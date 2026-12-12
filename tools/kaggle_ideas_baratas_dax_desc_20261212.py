@@ -12,7 +12,7 @@ lectura por celda); lo único nuevo es el lector de Dukascopy y la sesión de Xe
 lote 6 es de futuros NT8 con sesión CME.
 
   python tools/kaggle_ideas_baratas_dax_desc_20261212.py > /tmp/lote8.py
-  python tools/kaggle_ideas_baratas_dax_desc_20261212.py leer <lote8_resultado.json> <lote8_eventos.json>
+  python tools/kaggle_ideas_baratas_dax_desc_20261212.py leer <lote8_resultado.json> <lote8_eventos.json> [carpeta de salida]
 """
 from __future__ import annotations
 
@@ -229,7 +229,7 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[1] == "cargador":
         sys.stdout.write(cargador(sys.argv[2]))
     elif len(sys.argv) > 1 and sys.argv[1] == "leer":
-        print(json.dumps(L6.leer(Path(sys.argv[2]), Path(sys.argv[3]), nombre="RESULTADO_LOTE8_DESC_DAX",
+        print(json.dumps(L6.leer(Path(sys.argv[2]), Path(sys.argv[3]), *(Path(a) for a in sys.argv[4:5]), nombre="RESULTADO_LOTE8_DESC_DAX",
                                  titulo="Lote 8 de la ronda 2: celdas DAX de ideas baratas T1 (Dukascopy), lectura DESC (2026-12-12)",
                                  plan="LOTE8_DESC_DAX.md", script="tools/kaggle_ideas_baratas_dax_desc_20261212.py"), ensure_ascii=False, default=float))
     else:
