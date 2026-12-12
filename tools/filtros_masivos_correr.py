@@ -69,7 +69,7 @@ def _ny_epoch(t):
     return pd.to_datetime(t, unit="s", utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None)
 
 
-def serie_l2(nombre: str) -> pd.DataFrame:
+def serie_l2(nombre: str, bloque: str = "DESC") -> pd.DataFrame:
     from edgelab.research.embudo_runners import friccion
     fr = {i: float(friccion(i)[0]) for i in ("NQ", "ES", "YM", "RTY")}          # EMD sin costo medido (K33): fuera, como en el acta
     if nombre in ("A20-NQ", "R-NQ", "ZB-NQ"):
@@ -97,7 +97,7 @@ def serie_l2(nombre: str) -> pd.DataFrame:
         o = pd.DataFrame(dict(ts=_ny_epoch(O.t), R=O[f"r_{en}"] - O.inst.map(fr) / O[f"k_{en}"], mercado=O.inst))
     o = o.reset_index(drop=True); ses = CC.fecha_operativa(pd.DatetimeIndex(o.ts))
     o = pd.DataFrame(dict(mercado=o.mercado.to_numpy(), sesion=ses, ts_entrada=o.ts.to_numpy(), r_neto=o.R.astype(float).to_numpy()))
-    desc = np.array([a5_bloque(int(x)) == "DESC" for x in o["sesion"]])
+    desc = np.array([a5_bloque(int(x)) == bloque for x in o["sesion"]])     # bloque REP sólo con pre-registro de confirmación
     return FM.validar_operaciones(o[desc & np.isfinite(o.r_neto.to_numpy())])
 
 
