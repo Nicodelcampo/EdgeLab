@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-998 scripts.
+1004 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -113,6 +113,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/avzvol_response_smoke.py` | Synthetic measurement demo only, no market loader or implicit policies. |
 | `tools/axf.py` | AXF: agotamiento por flujo → barrido del último extremo participante → reversión confirmada. NQ, exploración. |
 | `tools/banco_eventos.py` | Banco de eventos: muchos experimentos sobre una tabla de eventos, con exploración libre en la mitad A y pocas pruebas congeladas |
+| `tools/banco_generadores.py` | Mini-Builder y SQX sobre el banco de señales plantadas (complemento de tools/banco_plantado.py, PR 210). |
+| `tools/banco_generadores_comparar.py` | (sin docstring) |
+| `tools/banco_generadores_leer_log.py` | Lee el log de Kaggle (JSON de list_notebook_session_output guardado en archivo) y reconstruye las tablas BP.resumir por familia. |
+| `tools/banco_metamodelo_sin_friccion.py` | Reentreno del metamodelo de replicabilidad SIN fric_r (pedido de RONDA2.md, decisión 7) con la misma medición del banco (PR 210). |
 | `tools/banco_plantado.py` | Corre el banco de señales plantadas (handoff 2026-12-11, puntos 2 y 12). Ver docs/research/BANCO_PLANTADO_RESULTADOS_20261211.md. |
 | `tools/barreras_en_reglas_seguidas.py` | Barreras HFT frontales aplicadas a las reglas en seguimiento de `Estabilidad mensual en R2.html` (2026-11-05). |
 | `tools/barrido_horario_dukascopy_fetch.py` | Descarga de ticks de XAU/USD de Dukascopy (solo las horas UTC que cubren la franja 04:15 CT). Uso: python tools/barrido_horario_dukascopy_fetch.py AAAA-MM-DD AAAA-MM-DD etiqueta  (escribe en ./raw/). Límite de velocidad  |
@@ -491,9 +495,11 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_data.py` | Baja un archivo de un dataset propio de Kaggle con la credencial que el entorno ya inyecta para www.kaggle.com (reintenta ante 429). |
 | `tools/kaggle_data_entrypoint.py` | Offline Kaggle dataset discovery; no secret handling or research approval. |
 | `tools/kaggle_dataset.py` | Sube una carpeta como NUEVA VERSIÓN de un dataset PRIVADO existente de Kaggle, con la credencial que el entorno ya inyecta para www.kaggle.com. |
+| `tools/kaggle_datos_crudos_20261211.py` | Arma el script autocontenido que baja M1 bid/ask de Dukascopy para los mercados que faltan, dentro de un notebook de Kaggle. |
 | `tools/kaggle_discovery_gpu.py` | Script para un kernel PRIVADO de Kaggle con GPU (T4). Sin internet; no lee datos de mercado, solo tensores ya construidos. |
 | `tools/kaggle_discovery_parity_kernel.py` | (sin docstring) |
 | `tools/kaggle_drive_bridge.py` | EdgeLab <-> Google Drive <-> Kaggle local bridge and chunked transfer tool (versión endurecida). |
+| `tools/kaggle_espejo_hf_20261211.py` | Arma el script autocontenido que suma M1 de los cruces del yen desde la copia pública de Dukascopy en Hugging Face, en un notebook de Kaggle. |
 | `tools/kaggle_forward_desarrollo.py` | Corre en un notebook de Kaggle las dos piezas del forward que usan SÓLO datos de desarrollo (2026-12-11). |
 | `tools/kaggle_forward_semanal.py` | FORWARD SEMANAL EN KAGGLE: ingesta diaria sellada + e-proceso, sin la PC de Nico (2026-12-11). |
 | `tools/kaggle_grilla/almacen_zonas_main.py` | (sin docstring) |
