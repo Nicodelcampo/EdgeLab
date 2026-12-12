@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (88)
+## PISTA_VIVA (89)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ZN ZB 6E 6B SI HG CL NG, M1 NT8, DESC A5 2008–2026, 8 comunicados por año
   - Siguiente: Forward de la regla congelada junto al pre-FOMC de índices; con 0,4–0,67 eventos por mes la confirmación es por forward o e-process, no por REP
   - Evidencia: `docs/research/transferencia_generador_20261211/RESULTADO.md`
+- **Gamma de los dealers (GEX del cierre previo): baja → días de más magnitud y reglas de tendencia que ganan; alta → reglas de tendencia que pierden** (`F-GEX-DIA-TENDENCIA-REV`, 2026-12-11, sesion)
+  - Efecto: A5 2011–2025, NQ/ES/YM/RTY M1: AUC REP 0,553 (E1) y 0,555 (E3), 4/4 índices con el mismo signo, dosis-respuesta en DESC y REP (E1 bajo 14–16 % vs alto 11 %; E3 20 % vs 15 %); no pasa BH sobre 21 (p 0,013–0,031) por potencia (EE 0,025 por fecha, 614 días REP). | Exploración DESC (EF2): magnitud del día Spearman 0,35 (g_z20 vs rango/ATR), parcial 0,23 controlando vol; filtro en reglas: T −0,110 vs +0,035 R, Franklin −0,106 vs +0,099, SOM −0,05 vs +0,01, ORB +0,07 vs +0,18 (alta vs baja); canasta T+FR+SOM −0,077 → +0,169 R/día sin gamma alta (12/15 años). Direccional (Baltussen, continuación 10:00) no paga neto. | Confirmación única REP+HOLDOUT A5 (1.428 días): contraste baja−alta +0,65 R/día, p 0,0102 < LORD 0,0109, pero 8/15 años → NO_CONFIRMADA; gamma ALTA negativa en las 3 reglas en ambos bloques (canasta −0,52 R/día); sin gamma alta +0,199 R/día (p 0,09). | Apéndice 2 (nivel 0,0145): exclusión en EMD/RTY no confirma (−0,07 R/día, p 0,24); ORB O1 sin efecto (p 0,48); fade LUX-IMB con signo opuesto +0,018 R (p 0,026, 75 % años). Mecanismo NO confirmado; el filtro vale, como hipótesis, sólo para T/Franklin/SOM en NQ/ES/YM. | Proxy desde 2006: percentil del VIX (Spearman −0,63 con GEX) reproduce el efecto en DESC 2011+ (−0,48 R/día), pero la lectura 2006–2011 tiene potencia 0,09 (harían falta 15.633 días): K49 no la abre. | Revisión 2026-12-11: estaba en NO_REPETIR sin estar refutado. Pasó LORD en la confirmación única (p 0,0102) y cayó por la estabilidad por años (8 de 15) y por BH sobre 21 «por potencia», con el mismo signo en 4 de 4 índices y dosis-respuesta en DESC y REP. Por la definición del libro es una pista; el banco plantado del 2026-12-11 (PR 210) muestra que la cadena estándar detecta 16 % de las ventajas de 0,10 R.
+  - Dónde: NQ, ES, YM, RTY futuros M1 (NT8) con GEX/DIX de SqueezeMetrics
+  - Siguiente: No re-probarlo sobre la canasta T+Franklin+SOM ni con datos ya usados (REP y HOLDOUT A5 gastados). Lo más barato: el proxy del percentil del VIX como una sola prueba pre-especificada (gamma baja → magnitud del día) en datos no usados, con la potencia calculada antes, o seguimiento pasivo en forward sin tamaño.
+  - Evidencia: `docs/research/anclaje_proxy_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/MECANISMO.json`, `docs/research/gex_tendencia_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/CONFIRMACION_FILTRO.json`, `docs/research/gex_tendencia_20261118/RESULTADO_EXPLORACION.md`, `docs/research/dia_tendencia_20261118/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
+- **Donchian de AlgoTradingHub en GC: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-ACIERTO-REV`, 2026-12-11, sesion)
+  - Efecto: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07, 2018+ +0,30); supera placebo de momento y de dirección en DESC y REP (ACIERTO). LECTURA-A1: NO_CONCLUYENTE → FORWARD_REGLA | Revisión 2026-12-11: el siguiente paso proponía transferir a SI, HG y CL, que F-DONCH-SOLO-ORO ya midió el mismo día (26 de 26 futuros fuera del oro sin efecto); el mapa de potencia de la ronda 2 (PR 211) da que SI suma 0,06 de N efectivo al oro.
+  - Dónde: GC futuro, M1 con canal H1
+  - Siguiente: Forward secuencial y paridad con XAUUSD CFD, con pre-registro propio. No transferir a otros futuros (F-DONCH-SOLO-ORO).
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`, `docs/research/donch_transfer_20261209/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
+- **IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ** (`F-ATH-IBS-NQ-REPLICA-REV`, 2026-12-11, sesion)
+  - Efecto: DESC A5 2006–2025: +0,181 R neto (n 226, IC90 +0,08/+0,27, p 0,003, placebo +0,05, regla−placebo p 0,01), 2018+ +0,17; REP una vez: +0,181 R (n 64, p 0,08). Pierde en crisis. No operable en Lucid (overnight). LECTURA-A1: pregunta 1 NO_CONCLUYENTE (REP Sharpe 0,73, p 0,087 > 0,033 por BH de 3), pregunta 2 ACIERTO → FORWARD_REGLA | Revisión 2026-12-11: pasarla a ES, YM y RTY no es una réplica: el mapa de potencia de la ronda 2 (PR 211) da N efectivo 1,28 para los 5 índices de EE. UU., e IBS-ES e IBS10-ES ya no replicaron en REP (F-ATH-LOTE2-REFUTADAS).
+  - Dónde: NQ futuro, 15:55 NY, tenencia de 1–5 días
+  - Siguiente: Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma) y como pata de la canasta de Carril 2, con pre-registro propio. ES, YM y RTY sólo como chequeo de robustez, no como réplica.
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`, `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
 - **[ATH_PLANTILLAS] IBS<0,10 con la sesión CME completa y las salidas del reel** (`F-IBS-DIA-COMPLETO-B`, 2026-12-10, sesion)
   - Efecto: IBS<0,10 con sesión CME completa: índices nominados en DESC (NQ X90 +0,43, NQ/YM/ES X1D +0,13-0,18), REP positivas sin significancia (N 43-69); oro y euro sin efecto.
   - Dónde: NQ, ES, YM, GC y 6E, sesión CME completa, DESC y REP
@@ -64,16 +79,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/YM M1 NT8 (o MES/US500), 8 comunicados por año
   - Siguiente: Operar a tamaño de la posterior en vías A/D; FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) tiene su HOLDOUT sin abrir: revisar su runner por K71 antes
   - Evidencia: `docs/research/pre_fomc_holdout_a6_20261209/RESULTADO.md`, `docs/research/pre_fomc_limpio_20261127/RESULTADO.md`
-- **IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ** (`F-ATH-IBS-NQ-REPLICA`, 2026-12-09, humano)
-  - Efecto: DESC A5 2006–2025: +0,181 R neto (n 226, IC90 +0,08/+0,27, p 0,003, placebo +0,05, regla−placebo p 0,01), 2018+ +0,17; REP una vez: +0,181 R (n 64, p 0,08). Pierde en crisis. No operable en Lucid (overnight). LECTURA-A1: pregunta 1 NO_CONCLUYENTE (REP Sharpe 0,73, p 0,087 > 0,033 por BH de 3), pregunta 2 ACIERTO → FORWARD_REGLA
-  - Dónde: NQ futuro, 15:55 NY, tenencia de 1–5 días
-  - Siguiente: Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma); transferencia a ES/YM/RTY y como pata de la canasta de Carril 2, con pre-registro propio
-  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO.md`
-- **Donchian de AlgoTradingHub en GC: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-ACIERTO`, 2026-12-09, humano)
-  - Efecto: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07, 2018+ +0,30); supera placebo de momento y de dirección en DESC y REP (ACIERTO). LECTURA-A1: NO_CONCLUYENTE → FORWARD_REGLA
-  - Dónde: GC futuro, M1 con canal H1
-  - Siguiente: Forward secuencial; transferencia a SI/HG/CL y paridad con XAUUSD CFD, con pre-registro propio
-  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`
 - **[ATH_PLANTILLAS] IBS-NQ, Donchian-GC y TT-NQ: la celda de la plantilla en la mediana de su vecindad** (`F-ATH-MESETAS-20261209-B`, 2026-12-09, sesion)
   - Efecto: IBS-NQ 20/20, Donchian-GC 23/25 y TT-NQ 6/6 celdas positivas en DESC: mesetas, la plantilla en la mediana. Permutación de signo mensual p 0,001/0,011/0,007. MC: MDD típico 8-12 R.
   - Dónde: IBS-NQ, Donchian-GC y TT-NQ (DESC; permutación sobre DESC+REP)
@@ -1150,7 +1155,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (112)
+## NO_REPETIR (107)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1179,11 +1184,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES/YM M1 NT8 en velas de 1 h
   - Siguiente: No repetir: la frecuencia en índices viene de mecanismos con razón económica (estados de 1–2 días tipo Carril 2), no de búsqueda masiva de firmas
   - Evidencia: `docs/research/motor_mini_builder_k68_20261209/AUDITORIA_DESCARTE.md`, `docs/research/motor_mini_builder_k68_20261209/CRUCE.jsonl`, `docs/research/mini_builder_v2_holdout_20261209/RESULTADO.md`
-- **Estado de dos días (IBS en tercios × expansión de rango) → largo/corto del día siguiente apertura-cierre con stop 1 ATR en ES/NQ/YM/RTY D1: ningún estado nominado en DESC (BH q 0,10; z máx 1,67 en bc, 1,51 en aa)** (`F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS`, 2026-12-09, agente)
-  - Efecto: La dirección acompaña al mecanismo (reversión tras aa, +0,09 R) pero sin fuerza con tenencia de un día. REP sin leer
-  - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
-  - Siguiente: No repetir estados con tenencia fija de un día. Si se retoma: familia nueva con salida por señal (como IBS/Double Seven de Carril 2), pre-registrada, sobre el REP todavía limpio
-  - Evidencia: `docs/research/motor_estados_20261209/RESULTADO.md`, `docs/research/motor_estados_20261209/DESC.json`
 - **Estados de dos días (IBS en tercios, con o sin expansión) con salida por señal de Carril 2 (stop 1,5 ATR, tope 10), cada estado por separado, ES/NQ/YM/RTY D1: ningún estado × lado nominado en DESC (BH q 0,10; mejor baX largo +0,147 R, z 2,32, n 303)** (`F-MOTOR-ESTADOS-SALIDA-SIN-NOMINADOS`, 2026-12-09, agente)
   - Efecto: Ni la salida de un día ni la salida por señal hacen nominable el estado de dos días en tercios. Pista débil: expansión seguida de cierre no mínimo → largo +0,09 a +0,15 R. REP sin leer
   - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
@@ -1384,11 +1384,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES, corridas NT8 2020–2025
   - Siguiente: No repetir la entrada en retroceso de rupturas de la mañana; una variante distinta debe atacar la selección adversa (p. ej. condición previa), no el precio de entrada.
   - Evidencia: `docs/research/caida_2026_20261125/RESULTADO_EXP7_ESTABILIZADORES.md`, `docs/research/caida_2026_20261125/exp7/EXP7_corrida2.json`
-- **Filtro por estado de la apertura de las 20 sesiones previas (cont_orb, ac5_manana, frac_noche vs mediana expansiva) sobre T, R, Z, V, RQ5 NQ/ES, ES5N, Franklin** (`F-ESTADO-APERTURA-20S-NO-FILTRA`, 2026-11-25, sesion)
-  - Efecto: 0/24 en BH en DESC 2020–2025; el mejor (RQ5_NQ × ac5, p 0,0045) da al revés en REP (−0,20 R/op). MDE 0,16–0,47 R/op.
-  - Dónde: NQ/ES, corridas NT8
-  - Siguiente: No repetir interruptores de régimen de 20 sesiones sobre estas reglas; la caída no se apaga con este tipo de estado.
-  - Evidencia: `docs/research/caida_2026_20261125/RESULTADO_EXP8_MITIGACION.md`, `docs/research/caida_2026_20261125/exp8/EXP8_corrida2.json`
 - **Sumar RQ5/Franklin/ES5N en YM, RTY y GC, y Franklin/T/R en ES (micros) a la cartera intradía como diversificadores** (`F-MULTIACTIVO-INDICES-ORO-NO-DIVERSIFICA`, 2026-11-25, sesion)
   - Efecto: YM/RTY correlación diaria 0,24–0,39 con la canasta; ninguna con ventaja propia en micros (R/op −0,11 a +0,03); oro sin correlación pero sin ventaja. Cada una baja P(cobro) en la 150K de 0,30 a 0,26–0,29.
   - Dónde: 2019-07 → 2026-09, motor EdgeLabCartera (broker)
@@ -1464,11 +1459,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES
   - Siguiente: Fricción prohibitiva; retirar de ejecución (no es refutación del sensor). Cerrado en la validación maestra del 2026-11-24 (Antigravity); cargado el 2026-11-25.
   - Evidencia: `docs/research/validacion_maestra_20261124/VEREDICTO_MAESTRO_CARTERAS_20261124.md`
-- **VIX, VVIX, GEX, DIX, SKEW, VIX9D/VIX y COT (percentil móvil causal, terciles) como filtro de A20, T, R, Z-banda (NQ) y RQ5 fábrica** (`F-FILTROS-CONTEXTO-SIN-FILTRO`, 2026-11-20, humano)
-  - Efecto: 0/35 nominadas por BH q 0,10 en DESC 2018-01 → 2025-07 (p mín 0,023, ajustada 0,59). T y RQ5 planos (|alto − bajo| ≤ 0,05 y ≤ 0,10 con MDE 0,24 y 0,13). Única pista: A20 peor en días calmos de gamma larga (VIX9D/VIX bajo, GEX alto; p 0,03–0,06, MDE 0,49), un solo eje.
-  - Dónde: NQ (A20, T, R, Z-banda), NQ/ES/YM/RTY (RQ5), meses DESC de A5
-  - Siguiente: No repetir estos indicadores como filtro de T ni de RQ5. A20 × gamma, sólo como variante paralela en el forward si Nico lo pide. R y Z-banda sin potencia: no concluye.
-  - Evidencia: `docs/research/filtros_contexto_20261120/RESULTADO.md`, `docs/research/filtros_contexto_20261120/RESULTADO.json`
 - **Curvas de los 15 módulos de FundedSync que muestra el vendedor (2022–2026)** (`F-VENDEDOR-FUNDEDSYNC-CURVAS-2022`, 2026-11-20, humano)
   - Efecto: Se reproducen en forma con nuestros datos (14/15 suben en puntos netos), pero sólo T (t 5,8), R (4,5), Z (2,8) y A20 (2,6) superan t 2,5; las demás tienen t 1,1–1,8 y 7 de ellas eran negativas con t significativo en 2010–21. Fricción: A1 pierde el 70 % del bruto; W y E casi todo.
   - Dónde: NQ M1 de NT8, 15 módulos
@@ -1549,11 +1539,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES/YM M1 (NT8) calibrado contra ticks (90/110), meses DESC/REP de A5, 2006–2022
   - Siguiente: No repetir como capa de entrada sobre bases sin ventaja neta. Lo que ayuda es cancelar gatillos malos esperando, no los picos; no rescata una regla que pierde.
   - Evidencia: `docs/research/filtro_picos_20261118/RESULTADO.md`, `docs/research/filtro_picos_20261118/DESC.json`, `docs/research/filtro_picos_20261118/REP.json`
-- **Gamma de los dealers (GEX del cierre previo): baja → días de más magnitud y reglas de tendencia que ganan; alta → reglas de tendencia que pierden** (`F-GEX-DIA-TENDENCIA`, 2026-11-18, humano)
-  - Efecto: A5 2011–2025, NQ/ES/YM/RTY M1: AUC REP 0,553 (E1) y 0,555 (E3), 4/4 índices con el mismo signo, dosis-respuesta en DESC y REP (E1 bajo 14–16 % vs alto 11 %; E3 20 % vs 15 %); no pasa BH sobre 21 (p 0,013–0,031) por potencia (EE 0,025 por fecha, 614 días REP). | Exploración DESC (EF2): magnitud del día Spearman 0,35 (g_z20 vs rango/ATR), parcial 0,23 controlando vol; filtro en reglas: T −0,110 vs +0,035 R, Franklin −0,106 vs +0,099, SOM −0,05 vs +0,01, ORB +0,07 vs +0,18 (alta vs baja); canasta T+FR+SOM −0,077 → +0,169 R/día sin gamma alta (12/15 años). Direccional (Baltussen, continuación 10:00) no paga neto. | Confirmación única REP+HOLDOUT A5 (1.428 días): contraste baja−alta +0,65 R/día, p 0,0102 < LORD 0,0109, pero 8/15 años → NO_CONFIRMADA; gamma ALTA negativa en las 3 reglas en ambos bloques (canasta −0,52 R/día); sin gamma alta +0,199 R/día (p 0,09). | Apéndice 2 (nivel 0,0145): exclusión en EMD/RTY no confirma (−0,07 R/día, p 0,24); ORB O1 sin efecto (p 0,48); fade LUX-IMB con signo opuesto +0,018 R (p 0,026, 75 % años). Mecanismo NO confirmado; el filtro vale, como hipótesis, sólo para T/Franklin/SOM en NQ/ES/YM. | Proxy desde 2006: percentil del VIX (Spearman −0,63 con GEX) reproduce el efecto en DESC 2011+ (−0,48 R/día), pero la lectura 2006–2011 tiene potencia 0,09 (harían falta 15.633 días): K49 no la abre.
-  - Dónde: NQ, ES, YM, RTY futuros M1 (NT8) con GEX/DIX de SqueezeMetrics
-  - Siguiente: Filtro de gamma/VIX bajo sobre la canasta T+Franklin+SOM: no confirmable con datos ni con forward en plazo útil (ruido diario 9,5 R). No usar como filtro operativo ni re-probar sobre la canasta. Reusable: percentil del VIX como proxy de gamma desde 2006, sobre unidades de menos ruido (una regla con muchas operaciones, magnitud del día).
-  - Evidencia: `docs/research/anclaje_proxy_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/MECANISMO.json`, `docs/research/gex_tendencia_20261118/RESULTADO.md`, `docs/research/gex_tendencia_20261118/CONFIRMACION_FILTRO.json`, `docs/research/gex_tendencia_20261118/RESULTADO_EXPLORACION.md`, `docs/research/dia_tendencia_20261118/RESULTADO.md`
 - **Calendario (vencimiento mensual, vuelta de mes), NR7, día interior, ubicación del cierre previo, día de tendencia previo, DIX, eficiencia de Europa 03–09 NY, open drive y amplitud entre índices como predictores del día de tendencia** (`F-DIA-TENDENCIA-CLASES-NUEVAS-NULAS`, 2026-11-18, humano)
   - Efecto: A5 2006–2025 (REP): AUC 0,49–0,53 para E1 y E3; ninguno pasa BH (21 pruebas). Sólo GEX se separa (ver F-GEX-DIA-TENDENCIA).
   - Dónde: NQ, ES, YM, RTY futuros M1
@@ -1679,11 +1664,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ y ES, clusters del E0-b, toques D0, DESC
   - Siguiente: No repetir con esta definición; los picos sin tomar como rebote se pre-registran aparte si se siguen.
   - Evidencia: `docs/research/hft_clusters_u1_20261110/RESULTADO_RUPTURA_INDAGA.md`
-- **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES`, 2026-11-10, sesion)
-  - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos.
-  - Dónde: NQ y ES, clusters del E0-b, DESC
-  - Siguiente: Sólo con una definición de cluster más densa o con la distancia continua al vecino más cercano.
-  - Evidencia: `docs/research/hft_clusters_u1_20261110/RESULTADO_CONTEXTO.md`, `docs/research/hft_clusters_u1_20261110/RECOMENDACIONES_contexto.md`
 - **ORB 09:30–10:00 con entrada en el primer retroceso a la EMA20 de 2 min, sólo NQ y sólo con stop en el extremo opuesto del rango** (`F-ORB-EMA20-NQ-STOP-OPUESTO`, 2026-11-09, humano)
   - Efecto: +0,013 a +0,023 R (2023–2026), +0,02 a +0,07 R (desde jul-2025), +0,04 a +0,075 R (futuros jul–mar); positivo en los tres canales pero ningún IC90 excluye el cero (inferiores −0,02 a −0,07). ES no. Coherente con la palanca stop grande frente a fricción: puede ser eso y no una señal. | 2026-11-15, M1 8 índices 2012–2026 (~20 mil operaciones por variante): bruto ≈ 0 o negativo; OPUESTO −0,031 vs MITAD −0,051 en bruto: era fricción/ruido.
   - Dónde: NQ (CFD y futuro); 24 pruebas, 0 nominadas
@@ -1715,10 +1695,30 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (7)
+## SIN_FACTOR (11)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
+  - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
+  - Dónde: NQ y ES, clusters del E0-b, DESC
+  - Siguiente: Sólo con una definición de cluster más densa o con la distancia continua al vecino más cercano.
+  - Evidencia: `docs/research/hft_clusters_u1_20261110/RESULTADO_CONTEXTO.md`, `docs/research/hft_clusters_u1_20261110/RECOMENDACIONES_contexto.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
+- **Filtro por estado de la apertura de las 20 sesiones previas (cont_orb, ac5_manana, frac_noche vs mediana expansiva) sobre T, R, Z, V, RQ5 NQ/ES, ES5N, Franklin** (`F-ESTADO-APERTURA-20S-NO-FILTRA-REV`, 2026-12-11, sesion)
+  - Efecto: 0/24 en BH en DESC 2020–2025; el mejor (RQ5_NQ × ac5, p 0,0045) da al revés en REP (−0,20 R/op). MDE 0,16–0,47 R/op. | Revisión 2026-12-11: con MDE 0,16–0,47 R/op la prueba no veía filtros realistas (≤ 0,10 R). Sólo la mejor celda (RQ5_NQ × ac5) queda descartada, porque se dio vuelta en REP; el resto no está refutado.
+  - Dónde: NQ/ES, corridas NT8
+  - Siguiente: No repetir el mismo barrido de 24 cruces; RQ5_NQ × ac5 queda descartado por REP. «La caída no se apaga con este tipo de estado» no está medido con potencia: si se retoma, un solo estado pre-especificado con la potencia calculada antes.
+  - Evidencia: `docs/research/caida_2026_20261125/RESULTADO_EXP8_MITIGACION.md`, `docs/research/caida_2026_20261125/exp8/EXP8_corrida2.json`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
+- **VIX, VVIX, GEX, DIX, SKEW, VIX9D/VIX y COT (percentil móvil causal, terciles) como filtro de A20, T, R, Z-banda (NQ) y RQ5 fábrica** (`F-FILTROS-CONTEXTO-SIN-FILTRO-REV`, 2026-12-11, sesion)
+  - Efecto: 0/35 nominadas por BH q 0,10 en DESC 2018-01 → 2025-07 (p mín 0,023, ajustada 0,59). T y RQ5 planos (|alto − bajo| ≤ 0,05 y ≤ 0,10 con MDE 0,24 y 0,13). Única pista: A20 peor en días calmos de gamma larga (VIX9D/VIX bajo, GEX alto; p 0,03–0,06, MDE 0,49), un solo eje. | Revisión 2026-12-11: «planos» con MDE 0,24 (T) y 0,13 (RQ5) no excluye filtros de 0,10 R, y 0 de 35 en BH es lo esperable con estos MDE aunque hubiera un filtro real (banco plantado, PR 210). No refutado.
+  - Dónde: NQ (A20, T, R, Z-banda), NQ/ES/YM/RTY (RQ5), meses DESC de A5
+  - Siguiente: No repetir estos indicadores como filtro de T ni de RQ5. A20 × gamma, sólo como variante paralela en el forward si Nico lo pide. R y Z-banda sin potencia: no concluye. No se lee como prueba de que estos indicadores no filtran.
+  - Evidencia: `docs/research/filtros_contexto_20261120/RESULTADO.md`, `docs/research/filtros_contexto_20261120/RESULTADO.json`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
+- **Estado de dos días (IBS en tercios × expansión de rango) → largo/corto del día siguiente apertura-cierre con stop 1 ATR en ES/NQ/YM/RTY D1: ningún estado nominado en DESC (BH q 0,10; z máx 1,67 en bc, 1,51 en aa)** (`F-MOTOR-ESTADOS-DOS-DIAS-SIN-NOMINADOS-REV`, 2026-12-11, sesion)
+  - Efecto: La dirección acompaña al mecanismo (reversión tras aa, +0,09 R) pero sin fuerza con tenencia de un día. REP sin leer | Revisión 2026-12-11: «ningún estado nominado» con z máx 1,67 en DESC y REP sin leer no refuta: la dirección va con el mecanismo (+0,09 R). La expansión se refutó aparte en REP (F-MOTOR-ESTADOS-EXTREMO-EXPANSION-REFUTADA).
+  - Dónde: ES/NQ/YM/RTY D1 M1 NT8 roll ajustado, DESC A5 2008–2025
+  - Siguiente: No repetir estados con tenencia fija de un día. Si se retoma: familia nueva con salida por señal (como IBS/Double Seven de Carril 2), pre-registrada, sobre el REP todavía limpio
+  - Evidencia: `docs/research/motor_estados_20261209/RESULTADO.md`, `docs/research/motor_estados_20261209/DESC.json`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`
 - **[ATH_PLANTILLAS] IBS10 congelado transferido a oro (GC) y euro (6E)** (`F-IBS-ORO-EURO-B`, 2026-12-10, sesion)
   - Efecto: IBS10 congelado: GC +0,098 R p 0,13 (sin potencia), 6E -0,045 p 0,76 (sin efecto). Ninguno nominado; IBS sólo replica en NQ.
   - Dónde: GC y 6E, vela 09:30–15:55 NY, DESC
