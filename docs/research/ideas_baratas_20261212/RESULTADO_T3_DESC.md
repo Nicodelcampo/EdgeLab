@@ -19,5 +19,9 @@ a la nube de Duet sólo volvió el resumen de abajo.
   top-25 en su primer mes. La regla congelada no se dispara por construcción. No se cambia la ventana después de ver esto: si se
   retoma, va como idea nueva con su propio pre-registro y su propio conteo.
 
+Frecuencia: CME_HUECO_K3__MAYORES ≈ 1,5 eventos/mes (46 en DESC), −0,86 % neto por evento; el resumen es por evento, no se calcularon t mensual ni % de meses positivos. LISTADO_CORTO: 0 eventos.
+
+Lectura en dos preguntas: TRIAJE — medición en DESC, la fase con la que se elige (no_usados_para_elegir = False), así que `decidir` devuelve TRIAJE; nada pasó DESC, así que la pregunta 2 no se mide.
+
 ## Qué cambia
 La tanda 3 queda sin celdas vivas. Las 3 pruebas siguen contadas en el registro (IDEAS_BARATAS_T3_20261212 = 3).

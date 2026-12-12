@@ -22,6 +22,10 @@ Bruto = precio + funding cobrado. t sobre la serie diaria neta.
 
 Pruebas: 9 nominales, N efectivo 7,9 (autovalores de la correlación de series diarias). BH q 0,10 sobre la familia: ninguna sobrevive (S3 p una cola 0,158).
 
+Frecuencia: S3 36,3 ops/mes, +1.113 pb/mes neto (+29,9 pb/op), 61 % de meses positivos, 39 meses; su t (1,00) es sobre la serie diaria, no se calculó t mensual. Las demás, por mes según n/39 de la tabla. Unidad: pb sobre el nocional, no R.
+
+Lectura en dos preguntas: TRIAJE — es medición en DESC, la fase con la que se elige (no_usados_para_elegir = False), así que `decidir` devuelve TRIAJE; la pregunta 2 (de dónde sale lo que gana) no se mide hasta que algo pase DESC.
+
 ## S3_LIQUIDACION_REBOTE
 Única que pasa la puerta: bruto 44 pb contra 14 pb de costo, neto 30 pb por operación, 36 operaciones por mes, 131 símbolos. Aguanta costo de 20 pb (24 pb neto) y apenas 40 pb (4 pb). Top-2 meses 40 % de la ganancia de meses positivos. Placebo de momento 0,5 pb. Pero t 1,0: el ruido entre días es grande y no llega a GANA_DESC. Queda como PISTA.
 
