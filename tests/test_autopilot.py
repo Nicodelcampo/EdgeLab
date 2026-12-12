@@ -165,7 +165,9 @@ def test_hit_is_attributed_per_lead_and_new_leads_are_opened(tmp_path):
     new = next(r for r in recs if r["evidence_id"] == "x:idm/GC"); assert new["status"] == "WEAK_LEAD" and new["new_entry"]["unused_samples"] == ["new_data_after_holdout"]
 
 
-def test_idm2_candidate_is_wired_to_the_gc_lead():
+def test_idm2_candidate_is_wired_to_the_gc_lead(monkeypatch):
+    from edgelab.autopilot import generate as G
+    monkeypatch.setattr(G, "busqueda_ciega_congelada", lambda repo=None: False)   # prueba el cableado de reglas; la búsqueda ciega está congelada desde 2026-12-11
     from edgelab.autopilot.generate import generate, to_runspec
     c = next(x for x in generate([]) if x.cid == "IDM-2"); rs = to_runspec(c)
     assert rs["origin"]["GC_LH_MOMENTUM"]["tests"] == ["idmj/GC_spot_old"] and any(n.startswith("GC:") for n in rs["needs"])        # la referencia (GC futuro) también necesita datos
@@ -233,7 +235,9 @@ def test_thresholds_prioritise_but_never_exclude():
     assert hard.score > 0 and hard.score_parts["feasibility"] == FEAS_FLOOR and easy.score > hard.score >= 0.25 * easy.score - 1e-12              # prioridad más baja, nunca cero
 
 
-def test_scan1_candidate_is_ready_and_counts_cells_not_just_tests():
+def test_scan1_candidate_is_ready_and_counts_cells_not_just_tests(monkeypatch):
+    from edgelab.autopilot import generate as G
+    monkeypatch.setattr(G, "busqueda_ciega_congelada", lambda repo=None: False)   # prueba el cableado de reglas; la búsqueda ciega está congelada desde 2026-12-11
     from edgelab.autopilot.generate import generate, to_runspec
     c = next(x for x in generate([]) if x.cid == "SCAN-1"); rs = to_runspec(c)
     assert c.template == "slot_scan" and rs["n_trials"] == 495 and rs["n_tests_holm"] == 20 and rs["kind"] == "study" and not rs["internet"]
@@ -253,7 +257,9 @@ def test_scan_hit_requires_replication():
     ok = {"results_flat": res["results_flat"][:1] + [{"test": "scan/A/rep/c1", "p": 0.0001, "evaluable": True}]}; assert analyze.decide(ok, 0.02, 3)["hit"] is True
 
 
-def test_pnl1_candidate_needs_futures_for_rules():
+def test_pnl1_candidate_needs_futures_for_rules(monkeypatch):
+    from edgelab.autopilot import generate as G
+    monkeypatch.setattr(G, "busqueda_ciega_congelada", lambda repo=None: False)   # prueba el cableado de reglas; la búsqueda ciega está congelada desde 2026-12-11
     from edgelab.autopilot.generate import generate, to_runspec
     c = next(x for x in generate([]) if x.cid == "PNL-1"); rs = to_runspec(c)
     assert {n.split(":")[0] for n in rs["needs"]} == {"GC", "ES"} and rs["n_trials"] == 5 and rs["n_tests_holm"] == 2 and rs["origin"]["PNL_EVAL_1"]["tests"] == ["pnl/"]
