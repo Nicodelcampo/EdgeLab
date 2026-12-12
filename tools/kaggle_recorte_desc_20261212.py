@@ -14,7 +14,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
-# K68: delega — el recorte copia velas crudas sin ajustar; cada lector que las use aplica su propio criterio de empalme (roll_nt8)
+# K68: excluye — no calcula nada con las velas: sólo recorta las sesiones DESC y copia los archivos crudos; cada lector de la copia
+# declara su propio criterio de empalme (roll_nt8)
 MERCADOS = ("ES", "NQ", "YM", "RTY", "EMD", "6E", "6B", "ZN", "ZB", "GC", "SI", "HG", "CL", "NG")
 
 CUERPO = r'''

@@ -1,4 +1,5 @@
 # Kernel generado por tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write; no editar a mano.
+# K68: excluye — el cuerpo del lote 6 no opera ninguna ventana con un empalme de contrato (saltos_por_empalme de roll_nt8); el DAX de Dukascopy es un índice continuo, sin contratos.
 # EdgeLab: lote 8 de la ronda 2, lectura DESC de las celdas DAX de ideas baratas T1 (Dukascopy, 2026-12-12).
 # Generado por tools/kaggle_catalogo_condiciones_20261212.py; no editar a mano.
 TRAMOS = [[20060103,20060629],[20060904,20060928],[20070202,20070329],[20070502,20070629],[20070801,20070831],[20071001,20071030],[20071204,20071231],[20080201,20080429],[20080702,20080731],[20080901,20081127],[20090303,20090430],[20090702,20090731],[20090901,20091231],[20100302,20100330],[20100504,20100528],[20100702,20100930],[20101101,20110428],[20110602,20110830],[20120102,20120131],[20120301,20120329],[20120502,20120731],[20121102,20121231],[20130304,20130329],[20130604,20131030],[20131203,20140131],[20140501,20140627],[20140902,20150226],[20150402,20150731],[20151102,20151127],[20160104,20160128],[20160302,20160331],[20160502,20160629],[20160802,20161028],[20170102,20170130],[20170403,20170830],[20171201,20180131],[20180301,20180329],[20180601,20180830],[20181002,20181030],[20181204,20181228],[20190204,20190429],[20190604,20190731],[20191002,20191129],[20200101,20200131],[20200302,20200330],[20200504,20200630],[20200803,20201029],[20210104,20210128],[20210302,20210331],[20210503,20210629],[20210803,20210930],[20211101,20211129],[20220104,20220330],[20220503,20220728],[20221101,20221129],[20230302,20230331],[20230501,20230530],[20230704,20231031],[20231201,20240229],[20240502,20240530],[20240702,20240731],[20241002,20241231],[20250203,20250430],[20250602,20250828],[20251104,20251127],[20260203,20260330],[20260504,20260529],[20260701,20260731]]
@@ -397,7 +398,7 @@ def leer_vix(desc):
 
 
 from math import sqrt
-from scipy import stats
+from statistics import NormalDist
 SEMILLA = 20261212
 CELDAS = [{"id": "IBS__DAX", "tanda": "T1", "regla": "IBS", "mercado": "DAX", "k": 5}, {"id": "ESTIRADO_REV__DAX", "tanda": "T1", "regla": "ESTIRADO_REV", "mercado": "DAX", "k": 5}, {"id": "RACHA_REV__DAX", "tanda": "T1", "regla": "RACHA_REV", "mercado": "DAX", "k": 5}, {"id": "EXTREMO10_TEND__DAX", "tanda": "T1", "regla": "EXTREMO10_TEND", "mercado": "DAX", "k": 5}, {"id": "SHOCK_REV__DAX", "tanda": "T1", "regla": "SHOCK_REV", "mercado": "DAX", "k": 5}]
 FRIC = {"DAX": {"base": 1.5, "adverso": 3.0}}
@@ -575,7 +576,7 @@ def leer_celda(c, ops, meses, extra=None):
                x_op=float(e['x'].mean()), xa_op=float(e['xa'].mean()), invertido_op=float((-e['bruto'] - e['fric']).mean()),
                r_mes=float(m.mean()), r_mes_adverso=float(mes('xa').mean()), t=float(m.mean() / (sd / sqrt(len(m)))) if sd > 0 else 0.0,
                p_boot=boot_p(m.to_numpy()), meses_pos=float((m > 0).mean()), sharpe_anual=sh, ic90_sharpe=ic,
-               mde80_mes=float((stats.norm.ppf(0.95) + stats.norm.ppf(0.8)) * sd / sqrt(len(m))))
+               mde80_mes=float((NormalDist().inv_cdf(0.95) + NormalDist().inv_cdf(0.8)) * sd / sqrt(len(m))))
     out['lectura'] = 'NO_GANA' if ic[1] < 0.30 else ('GANA' if ic[0] > 0.30 else 'NO_CONCLUYENTE')
     if extra: out.update(extra)
     out['_ops'] = ops; out['_mensual'] = [round(float(v), 5) for v in m]
