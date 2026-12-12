@@ -215,6 +215,7 @@ DD_MAX_R = 8.0            # config/cartera/cartera.json reglas.dd_max_r (decisi�
 # sin tope, mundo FACTOR del banco, 1.000 rondas por tanda, semilla 20261219 (calibracion_r6.json; vista antes de PREREGISTRO_R6.md).
 K_DD_TANDA = {20: 1.689, 40: 1.276, 80: 1.132, 160: 1.016}
 HORIZONTE_SESIONES = 742  # sesiones del pseudo-forward del banco (35 meses) con el que se calibró K_DD_TANDA
+HOLGURA_TOPE = 1.0        # objetivo del tope = HOLGURA_TOPE × dd_max (ronda 7, PREREGISTRO_R7.md: 1,44 si T16 y T17 pasan)
 
 
 def k_dd_tanda(k: int) -> float:
@@ -271,14 +272,17 @@ def sd_diaria(w: np.ndarray, S_dia: np.ndarray, sesiones: int | None = None) -> 
 
 
 def tope_riesgo(w: np.ndarray, S_dia: np.ndarray, sesiones: int | None = None, dd_max: float | None = None,
-                horizonte: int | None = None, k_dd: float | None = None, tanda: int | None = None) -> tuple[np.ndarray, float]:
+                horizonte: int | None = None, k_dd: float | None = None, tanda: int | None = None,
+                holgura: float | None = None) -> tuple[np.ndarray, float]:
     """Tope de riesgo total: achica toda la cartera (en proporción) para que la caída prevista con 95 %, k_dd·σ_diaria·√horizonte, no
     pase de dd_max R. La caída de la cartera es lineal en la escala de los pesos (el freno corta por celda, no por peso). k_dd por
-    defecto: `k_dd_tanda(tanda)` (tanda = filas de S_dia si no se da). Devuelve (pesos, escala)."""
+    defecto: `k_dd_tanda(tanda)` (tanda = filas de S_dia si no se da). `holgura`: el objetivo es holgura × dd_max (dd_max sigue siendo
+    el límite de la cuenta contra el que se mide la caída); por defecto HOLGURA_TOPE. Devuelve (pesos, escala)."""
     dd_max = DD_MAX_R if dd_max is None else dd_max
     horizonte = HORIZONTE_SESIONES if horizonte is None else horizonte
     k = k_dd_tanda(len(S_dia) if tanda is None else tanda) if k_dd is None else k_dd
     s = sd_diaria(w, S_dia, sesiones)
+    objetivo = dd_max * (HOLGURA_TOPE if holgura is None else holgura)
     pred = k * s * np.sqrt(horizonte)
-    esc = 1.0 if pred <= dd_max or pred == 0 else dd_max / pred
+    esc = 1.0 if pred <= objetivo or pred == 0 else objetivo / pred
     return np.asarray(w, float) * esc, float(esc)
