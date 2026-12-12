@@ -1976,3 +1976,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 ## 2026-12-12 — FILTROS_MASIVOS lotes 1 y 3
 - **MEDIDO (2026-12-12):** lote 1 (30 series ATH × 70 filtros, 1.364 lados): 0 BH, p<0,05 4,5 % = nulo. Lote 3 (amplitud ES/EMD/RTY, 111 lados): 0 BH; pista coherente de rotación (lado «EMD no le ganó a ES» mejor en 15/16 series, lados dependientes). `filtros_masivos_20261212/RESULTADO_LOTES.md`.
 - **NO MEDIDO:** lote 2 (en curso); REP de la rotación como filtro único de canasta; filtros de efecto < 0,2 R (sin potencia).
+- **MEDIDO (2026-12-12):** FILTROS_MASIVOS lote 2 (A20, T, R, ZB, RQ5; 329 lados): 1 nominado (T-NQ sin noche estrecha). Réplica REP: SIN_POTENCIA en el orden (+0,03 R, p 0,32) y refutada como regla (media −0,03 R; T-NQ pierde en REP). `RESULTADO_REP_T_NOCHE.md`.
+- **NO MEDIDO:** lote 2 sin nominados en A20/R/ZB/RQ5 por BH; RQ5 con 14/41 lados p<0,05 (dependientes) queda sin lectura propia.
