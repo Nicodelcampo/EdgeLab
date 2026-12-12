@@ -126,14 +126,15 @@ def sesiones_empalme(D: pd.DataFrame, inst: str) -> set[int]:
 
 
 # ------------------------------------------------------------------ fábricas
-def correr_fs(D: pd.DataFrame, mod: str, cfg: dict) -> pd.DataFrame:
-    """Un módulo de FundedSync con la conversión de neto_pistas._ops: entrada, salida, lado, pnl y MAE en puntos."""
+def correr_fs(D: pd.DataFrame, mod: str, cfg: dict, tick: float | None = None) -> pd.DataFrame:
+    """Un módulo de FundedSync con la conversión de neto_pistas._ops: entrada, salida, lado, pnl y MAE en puntos. `tick` (lote 10, V en
+    otros mercados): el tick del mercado para el redondeo de la fábrica; sin él, el de NQ como siempre."""
     from m1_largo import _kernel_fs
-    ns = _kernel_fs(0.0); F = ns["F"]
-    ms = F.build_multi_series(F.load_m1_data(ns["a_utc"](D), end="2026-10-01"), tz_input="UTC")
+    ns = _kernel_fs(0.0); F = ns["F"]; kw = {} if tick is None else dict(tick_size=float(tick))
+    ms = F.build_multi_series(F.load_m1_data(ns["a_utc"](D), end="2026-10-01"), tz_input="UTC", **kw)
     x = F.correr_modulo(mod, ms, **cfg)
     if not len(x):
-        return pd.DataFrame(columns=["ses", "t_in", "t_out", "side", "p_in", "p_out", "pnl", "mae"])
+        return pd.DataFrame(columns=["ses", "t_in", "t_out", "side", "p_in", "p_out", "pnl", "mae", "entry_name", "exit_name"])
     a_ny = lambda s: pd.to_datetime(s, utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None)
     pp = pd.to_numeric(x.pnl_pts, errors="coerce"); pu = pd.to_numeric(x.pnl_usd, errors="coerce")
     pv = float((pu / pp).replace([np.inf, -np.inf], np.nan).dropna().median())
@@ -141,7 +142,8 @@ def correr_fs(D: pd.DataFrame, mod: str, cfg: dict) -> pd.DataFrame:
     return pd.DataFrame(dict(ses=sesion(pd.DatetimeIndex(ti)), t_in=ti.values, t_out=a_ny(x.exit_time_utc).values,
                              side=x.side.to_numpy(int), p_in=pd.to_numeric(x.entry_price).to_numpy(float),
                              p_out=pd.to_numeric(x.exit_price).to_numpy(float), pnl=pp.to_numpy(float),
-                             mae=(pd.to_numeric(x.mae_usd, errors="coerce").abs() / pv).to_numpy(float)))
+                             mae=(pd.to_numeric(x.mae_usd, errors="coerce").abs() / pv).to_numpy(float),
+                             entry_name=x.entry_name.astype(str).to_numpy(), exit_name=x.exit_name.astype(str).to_numpy()))
 
 
 def riesgo_t(D: pd.DataFrame) -> pd.Series:
@@ -159,10 +161,11 @@ def ops_t(D, inst):
     return o
 
 
-def ops_rz(D, inst, mod):
+def ops_rz(D, inst, mod, extra=None):
+    """R o Z de fábrica (con `extra`, la fábrica con esos campos cambiados: lo usa el lote 10 para apagar un filtro)."""
     from m1_largo import atr20
     from neto_pistas import FABRICA, _cfg
-    o = correr_fs(D, mod, _cfg(mod, FABRICA[mod])); fr = FRIC[inst]
+    o = correr_fs(D, mod, {**_cfg(mod, FABRICA[mod]), **(extra or {})}); fr = FRIC[inst]
     a = atr20(D); a.index = np.asarray(pd.DatetimeIndex(a.index).strftime("%Y%m%d"), dtype=np.int64)
     s = STOP_K * a.reindex(o.ses).to_numpy(float); res = np.where(o.mae.to_numpy(float) >= s, -s, o.pnl.to_numpy(float))
     o["riesgo"] = s; o["bruto"] = res / s; o["costo"] = fr / s; o["R"] = o.bruto - o.costo
