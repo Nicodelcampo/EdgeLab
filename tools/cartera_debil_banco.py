@@ -9,7 +9,7 @@ Ronda = 20 ideas prefijadas (5 celdas plantables por familia). Cada idea es real
 rinde δ ~ U{0,05; 0,07; 0,10; 0,15} R neto por operación (δ/2 en el forward en P10_DECAE); si no, rinde lo del mundo nulo.
 
 Uso:
-  python tools/cartera_debil_banco.py medir [--ronda 1|2|3] [--rondas 5000] [--salida DIR]
+  python tools/cartera_debil_banco.py medir [--ronda 1|2|3|4] [--rondas 5000] [--salida DIR] [--procesos 4]
   python tools/cartera_debil_banco.py humo            (20 rondas por escenario, no escribe nada)
 """
 from __future__ import annotations
@@ -38,6 +38,7 @@ SEMILLA = 20261214         # la corrida de humo (20 rondas, vista) usó 20261213
 SEMILLA_HUMO = 20261213
 SEMILLA_R2 = 20261215      # ronda 2 (PREREGISTRO_R2.md): todo se re-mide con semilla nueva
 SEMILLA_R3 = 20261216      # ronda 3 (PREREGISTRO_R3.md): sensibilidad a menos ideas reales
+SEMILLA_R4 = 20261217      # ronda 4 (PREREGISTRO_R4.md): tamaño de la tanda y correlación entre ideas
 MARGEN_NULO_R2 = 0.01      # no inferioridad en los nulos: límite inferior de BAYES − AZAR > −0,01 R/mes
 ESCENARIOS = {             # nombre: (π del mundo, mundo, factor del efecto en el forward)
     "NULO_REALISTA": (0.0, "realista", 1.0),
@@ -52,6 +53,13 @@ ESCENARIOS_R3 = {          # ronda 3: menos ideas reales que el prior de la regl
     "P025": (0.025, "realista", 1.0),
     "P025_DECAE": (0.025, "realista", 0.5),
 }
+# ronda 4: nombre: (π, mundo, f_fwd, ideas por tanda, ruido). ruido "CATALOGO" = un signo por fecha para todas las ideas (comparten
+# mercado y horario, como el catálogo de 28 condiciones y el generador por transferencia); "INDEP" = un signo por fecha POR IDEA (ideas de
+# mercados distintos: mismo ruido marginal, sin correlación entre ideas).
+ESCENARIOS_R4 = {f"P025_K{k}_{m}": (0.025, "realista", 1.0, k, m) for m in ("CATALOGO", "INDEP") for k in (20, 40, 80, 160)}
+ESCENARIOS_R4.update({f"P10_K20_{m}": (0.10, "realista", 1.0, 20, m) for m in ("CATALOGO", "INDEP")})
+TANDAS_R4 = (20, 40, 80, 160)
+REGLAS_R4 = ("BAYES", "AZAR", "CONFIRMA", "BAYES_SIN_FRENO")
 REGLAS = ("BAYES", "AZAR", "CONFIRMA", "CONFIRMA_REP", "BAYES_SIN_FRENO", "BAYES_IGUAL", "BAYES_PI04", "TODAS")
 REGLAS_R3 = REGLAS + ("BAYES_PI_VERDAD",)   # prior de la regla = tasa real del mundo (lo mejor que daría calibrar π)
 Q_BH = 0.10
@@ -77,7 +85,30 @@ def cargar():
                          corte=int(corte))
 
 
-def _ronda(paneles, cal, pi, mundo, f_fwd, rng):
+def _ronda_indep(paneles, cal, pi, f_fwd, rng, k_por_fam):
+    """Ronda 4, ruido INDEP: cada idea con su propio signo por fecha (sin correlación entre ideas); mundo realista."""
+    D = len(cal["fechas"]); es_fwd = cal["es_fwd"]
+    ideas = []
+    for P in paneles:
+        celdas = rng.choice(P._plant, k_por_fam, replace=False)
+        reales = rng.random(k_por_fam) < pi
+        deltas = rng.choice(np.array(EFECTOS), k_por_fam)
+        for c, real, d in zip(celdas, reales, deltas):
+            sg = rng.choice(np.array([-1.0, 1.0]), D)
+            j = int(P.celdas.j.iat[c]); idx = np.asarray(P.A[c])
+            g = P._g[P.dia_ev[idx]]
+            o = np.argsort(g, kind="stable"); idx, g = idx[o], g[o]
+            x = P.r[idx, j] * sg[g] - P.fr[idx, j]
+            if real:
+                x = x + np.where(es_fwd[g], d * f_fwd, d) + P.fr[idx, j]
+            x = np.nan_to_num(x)
+            f = es_fwd[g]
+            ideas.append(dict(familia=P.familia, celda=int(c), real=bool(real), delta=float(d) if real else 0.0,
+                              fric=float(P.celdas.fric_r.iat[c]), x_is=x[~f], g_is=g[~f], x_fwd=x[f], g_fwd=g[f]))
+    return ideas
+
+
+def _ronda(paneles, cal, pi, mundo, f_fwd, rng, k_por_fam: int = IDEAS_POR_FAMILIA):
     """Una ronda: devuelve lista de ideas con su muestra (diaria y por operación) y su forward (por operación, con día global)."""
     D = len(cal["fechas"]); es_fwd = cal["es_fwd"]
     sg = rng.choice(np.array([-1.0, 1.0]), D)
@@ -85,9 +116,9 @@ def _ronda(paneles, cal, pi, mundo, f_fwd, rng):
     for P in paneles:
         s = sg[P._g][P.dia_ev][:, None]
         Y = P.r * s - P.fr if mundo == "realista" else (P.r - P.fr) * s
-        celdas = rng.choice(P._plant, IDEAS_POR_FAMILIA, replace=False)
-        reales = rng.random(IDEAS_POR_FAMILIA) < pi
-        deltas = rng.choice(np.array(EFECTOS), IDEAS_POR_FAMILIA)
+        celdas = rng.choice(P._plant, k_por_fam, replace=False)
+        reales = rng.random(k_por_fam) < pi
+        deltas = rng.choice(np.array(EFECTOS), k_por_fam)
         for c, real, d in zip(celdas, reales, deltas):
             if real:
                 j = int(P.celdas.j.iat[c]); idx = P.A[c]
@@ -156,7 +187,10 @@ def _decidir(ideas, cal, rng, pi_mundo: float | None = None):
     confr = np.array([bool(nomr[i] and sesr[i] >= N_MIN and mr[i] > 0) for i in range(len(ideas))])
     W["CONFIRMA_REP"] = C.escalar(np.where(confr & (post1["media"] > 0), post1["media"] / (s2 + post1["var"]), 0.0))
     W["TODAS"] = np.full(len(ideas), 1.0 / len(ideas))
-    return W, dict(m=m, se=se, n=n, p_real=dec["post"]["p_real"], confirma=conf)
+    Z = S - S.mean(1, keepdims=True); nz = np.sqrt((Z ** 2).sum(1)); nz[nz == 0] = np.inf; Z = Z / nz[:, None]
+    Rc = Z @ Z.T; iu = np.triu_indices(len(ideas), 1)
+    return W, dict(m=m, se=se, n=n, p_real=dec["post"]["p_real"], confirma=conf, rho_medio=float(Rc[iu].mean()),
+                   rho_abs=float(np.abs(Rc[iu]).mean()))
 
 
 def _forward(ideas, w, cal, freno: bool):
@@ -204,6 +238,83 @@ def correr(rondas: int, escenarios=None, log=print, semilla: int = SEMILLA, regl
     return pd.DataFrame(filas), cal
 
 
+def _correr_r4(args):
+    """Un escenario de la ronda 4 (para repartir entre procesos)."""
+    nombre, e_i, rondas, semilla = args
+    paneles, cal = cargar()
+    pi, mundo, f_fwd, k, ruido = ESCENARIOS_R4[nombre]
+    kf = k // len(paneles)
+    filas = []; t0 = time.time()
+    for r in range(rondas):
+        rng = np.random.default_rng([semilla, e_i, r])
+        ideas = (_ronda_indep(paneles, cal, pi, f_fwd, rng, kf) if ruido == "INDEP"
+                 else _ronda(paneles, cal, pi, mundo, f_fwd, rng, kf))
+        W, info = _decidir(ideas, cal, rng)
+        reales = np.array([it["real"] for it in ideas])
+        for regla in REGLAS_R4:
+            w = W[regla]
+            mens, dd, cortes = _forward(ideas, w, cal, freno=regla not in ("BAYES_SIN_FRENO", "TODAS"))
+            op = w > 0
+            filas.append(dict(escenario=nombre, ronda=r, regla=regla, r_mes=float(mens.mean()),
+                              sd_mes=float(mens.std(ddof=1)), total=float(mens.sum()), dd=dd, exposicion=float(w.sum()),
+                              n_opera=int(op.sum()), n_reales_opera=int((op & reales).sum()), n_reales=int(reales.sum()),
+                              cortes=int(cortes), rho_medio=info["rho_medio"], rho_abs=info["rho_abs"]))
+    print(f"{nombre}: {rondas} rondas en {time.time() - t0:.0f} s", flush=True)
+    return filas
+
+
+def correr_r4(rondas: int, semilla: int = SEMILLA_R4, procesos: int = 1, escenarios=None):
+    nombres = list(escenarios or ESCENARIOS_R4)
+    tareas = [(n, list(ESCENARIOS_R4).index(n), rondas, semilla) for n in nombres]
+    tareas.sort(key=lambda t: -ESCENARIOS_R4[t[0]][3])        # las tandas grandes primero
+    if procesos > 1:
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(procesos) as pool:
+            partes = pool.map(_correr_r4, tareas, chunksize=1)
+    else:
+        partes = [_correr_r4(t) for t in tareas]
+    _, cal = cargar()
+    return pd.DataFrame([f for p in partes for f in p]), cal
+
+
+def _ic_dif(D, esc_a, esc_b, regla="BAYES"):
+    """Diferencia de medias entre dos escenarios (rondas independientes, no pareadas)."""
+    x = D[(D.escenario == esc_a) & (D.regla == regla)].r_mes.to_numpy()
+    y = D[(D.escenario == esc_b) & (D.regla == regla)].r_mes.to_numpy()
+    se = np.sqrt(x.var(ddof=1) / len(x) + y.var(ddof=1) / len(y))
+    d = x.mean() - y.mean()
+    return dict(media=float(d), lo=float(d - 1.96 * se), hi=float(d + 1.96 * se), n=int(min(len(x), len(y))))
+
+
+def cifra_objetivo(D: pd.DataFrame, ruido: str, ref: float) -> dict:
+    """Ideas por tanda con 1 de 40 reales para igualar `ref` (BAYES con 1 de 10 y 20 ideas): interpolación lineal en log2(K) entre
+    los puntos medidos; si la curva no llega a `ref` en K = 160, se informa «> 160» con lo que falta."""
+    ks = np.array(TANDAS_R4, float)
+    ys = np.array([D[(D.escenario == f"P025_K{k}_{ruido}") & (D.regla == "BAYES")].r_mes.mean() for k in TANDAS_R4])
+    for i in range(len(ks) - 1):
+        if ys[i] < ref <= ys[i + 1]:
+            t = (ref - ys[i]) / (ys[i + 1] - ys[i])
+            return dict(k=float(2 ** (np.log2(ks[i]) + t * (np.log2(ks[i + 1]) - np.log2(ks[i])))), curva=ys.tolist(), ref=ref)
+    if ys[0] >= ref:
+        return dict(k=float(ks[0]), curva=ys.tolist(), ref=ref)
+    return dict(k=None, mas_de=160, falta=float(ref - ys[-1]), curva=ys.tolist(), ref=ref)
+
+
+def pruebas_r4(D: pd.DataFrame) -> dict:
+    """Ronda 4 (PREREGISTRO_R4.md). T7: CATALOGO, BAYES(K=80) − BAYES(K=20) > 0. T8: CATALOGO K=160, BAYES − AZAR > 0 (pareada).
+    T9: K=80, BAYES INDEP − BAYES CATALOGO > 0. Límite inferior del IC 95 %."""
+    T7 = _ic_dif(D, "P025_K80_CATALOGO", "P025_K20_CATALOGO")
+    T8 = _ic_pareado(D, "P025_K160_CATALOGO", "BAYES", "AZAR")
+    T9 = _ic_dif(D, "P025_K80_INDEP", "P025_K80_CATALOGO")
+    ref = float(D[(D.escenario == "P10_K20_CATALOGO") & (D.regla == "BAYES")].r_mes.mean())
+    obj = {m: cifra_objetivo(D, m, ref) for m in ("CATALOGO", "INDEP")}
+    desc = {e: {f"BAYES_menos_{b}": _ic_pareado(D, e, "BAYES", b) for b in ("AZAR", "CONFIRMA", "BAYES_SIN_FRENO")}
+            | {"BAYES": _ic_media(D, e, "BAYES")} for e in ESCENARIOS_R4}
+    p = dict(T7=T7["lo"] > 0, T8=T8["lo"] > 0, T9=T9["lo"] > 0)
+    return dict(T7=dict(T7, pasa=p["T7"]), T8=dict(T8, pasa=p["T8"]), T9=dict(T9, pasa=p["T9"]), cifra_objetivo=obj,
+                descriptivo=desc)
+
+
 def _ic_pareado(D, esc, a, b):
     x = D[(D.escenario == esc) & (D.regla == a)].sort_values("ronda").r_mes.to_numpy()
     y = D[(D.escenario == esc) & (D.regla == b)].sort_values("ronda").r_mes.to_numpy()
@@ -224,7 +335,8 @@ def resumen(D: pd.DataFrame) -> pd.DataFrame:
     return g.agg(r_mes=("r_mes", "mean"), p_pierde=("pierde", "mean"), p_opera=("opera", "mean"), dd_mediana=("dd", "median"),
                  dd_p95=("dd", lambda s: float(np.percentile(s, 95))), sharpe_medio=("sharpe", "mean"),
                  n_opera=("n_opera", "mean"), reales_opera=("n_reales_opera", "mean"), reales=("n_reales", "mean"),
-                 exposicion=("exposicion", "mean"), cortes=("cortes", "mean")).reset_index()
+                 exposicion=("exposicion", "mean"), cortes=("cortes", "mean"),
+                 **({"rho_medio": ("rho_medio", "mean"), "rho_abs": ("rho_abs", "mean")} if "rho_medio" in D else {})).reset_index()
 
 
 def pruebas_r3(D: pd.DataFrame) -> dict:
@@ -262,23 +374,26 @@ def main():
     ap.add_argument("modo", choices=["medir", "humo"])
     ap.add_argument("--rondas", type=int, default=5000)
     ap.add_argument("--salida", default=str(REPO / "docs/research/cartera_debil_20261212"))
-    ap.add_argument("--ronda", type=int, choices=[1, 2, 3], default=1)
+    ap.add_argument("--ronda", type=int, choices=[1, 2, 3, 4], default=1)
+    ap.add_argument("--procesos", type=int, default=1)
     a = ap.parse_args()
     if a.modo == "humo":
         D, cal = correr(20, semilla=SEMILLA_HUMO)
         print(resumen(D).to_string()); print(json.dumps(pruebas(D), indent=1)); return
     from registro_global import exigir_contada
-    sufijo = {1: "", 2: "_r2", 3: "_r3"}[a.ronda]
-    semilla = {1: SEMILLA, 2: SEMILLA_R2, 3: SEMILLA_R3}[a.ronda]
+    sufijo = {1: "", 2: "_r2", 3: "_r3", 4: "_r4"}[a.ronda]
+    semilla = {1: SEMILLA, 2: SEMILLA_R2, 3: SEMILLA_R3, 4: SEMILLA_R4}[a.ronda]
     exigir_contada(f"docs/research/cartera_debil_20261212/PREREGISTRO{sufijo.upper()}.md")
-    if a.ronda == 3:
+    if a.ronda == 4:
+        D, cal = correr_r4(a.rondas, semilla=semilla, procesos=a.procesos)
+    elif a.ronda == 3:
         D, cal = correr(a.rondas, escenarios=list(ESCENARIOS_R3), semilla=semilla, reglas=REGLAS_R3)
     else:
         D, cal = correr(a.rondas, semilla=semilla)
     out = Path(a.salida); out.mkdir(parents=True, exist_ok=True)
     D.to_csv(out / f"rondas{sufijo}.csv.gz", index=False)     # no se versiona (5,9 MB): ver RESULTADO.md
     R = resumen(D); R.to_csv(out / f"resumen{sufijo}.csv", index=False)
-    res = dict(pruebas=pruebas_r3(D) if a.ronda == 3 else pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
+    res = dict(pruebas=pruebas_r4(D) if a.ronda == 4 else pruebas_r3(D) if a.ronda == 3 else pruebas(D, a.ronda), calendario=dict(corte_fwd=cal["corte"], meses_fwd=cal["n_meses_fwd"]), rondas=a.rondas,
                semilla=semilla, pi_regla=PI_REGLA, ronda=a.ronda)
     (out / f"resultado{sufijo}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(R.to_string()); print(json.dumps(res["pruebas"], indent=1))
