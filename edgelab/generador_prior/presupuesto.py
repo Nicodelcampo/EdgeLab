@@ -14,14 +14,16 @@ Antes de gastar una prueba (y la REP de A5) pregunta tres cosas por candidata y 
      el bruto sale del paper o de una medición previa declarada, el costo de `edgelab/costos.py`.
 
 Con eso calcula el FDR de una confirmación, α(1−π) / (α(1−π) + βπ), y el valor por unidad de costo,
-π·β·pago / costo. Decide, ANTES de mirar resultados:
+π·β·pago / costo. Decide, ANTES de mirar resultados (sólo el costo descarta; la potencia y el prior clasifican):
 
   COSTO_ALTO   el bruto esperado por evento no llega a MULT_COSTO veces el costo ida y vuelta: no se gasta la prueba;
                alargar la tenencia o buscar ejecución más barata antes (VOLUMEN_REVERSION 2026-12-11: en ZN y ZB el bruto
                fue 0,05 a 0,08 desvíos contra 0,12 a 0,13 de costo, y la prueba se gastó para aprender eso).
-  SUBIR_N      β < 0,5: no se gasta la prueba. Primero más muestra (canasta de la misma clase,
-               más historia DESC, más frecuencia). Es la puerta de potencia puesta antes de la REP y
-               no después de un resultado (LECTURA-A1: GANA = pasa BH; el MDE se publica).
+  VALOR_ESPERADO  β < 0,5: no se descarta, se clasifica. Una confirmación no puede ganarla, así que no se gasta
+               como prueba de confirmación: su ruta es la cartera de ventajas débiles, que la juzga por valor esperado
+               neto después de costos (Nico, 2026-12-12: «La mayoría no tendrá potencia y eso lo sabemos. Se puede ser
+               rentable igual.»; enmienda MDE-A1). Sumar muestra (canasta de la misma clase, más historia DESC, más
+               frecuencia) la pasa a CORRER. Hasta el 2026-12-12 esta categoría se llamaba SUBIR_N y frenaba.
   BAJA_PRIOR   con β suficiente, una confirmación seguiría siendo más probablemente falsa que real
                (FDR > 0,5): la fuente no alcanza; buscar hipótesis con mecanismo económico.
   CORRER       el resto, en orden de valor por costo, hasta agotar el presupuesto declarado.
@@ -103,7 +105,7 @@ def evaluar(c: Candidata, deflactor: float | None = None) -> Candidata:
     if c.bruto_evento is not None and c.costo_evento is not None and c.bruto_evento < MULT_COSTO * c.costo_evento:
         dec = "COSTO_ALTO"
     elif c.potencia < BETA_MIN:
-        dec = "SUBIR_N"
+        dec = "VALOR_ESPERADO"
     elif fdr > FDR_MAX:
         dec = "BAJA_PRIOR"
     else:
@@ -116,7 +118,7 @@ def ordenar(cands: list[Candidata], presupuesto_k: int | None = None, deflactor:
     """Evalúa y ordena: primero CORRER por valor; marca FUERA_DE_PRESUPUESTO lo que no entra en k pruebas."""
     for c in cands:
         evaluar(c, deflactor)
-    orden = {"CORRER": 0, "SUBIR_N": 1, "BAJA_PRIOR": 2, "COSTO_ALTO": 3}
+    orden = {"CORRER": 0, "VALOR_ESPERADO": 1, "BAJA_PRIOR": 2, "COSTO_ALTO": 3}
     cands = sorted(cands, key=lambda c: (orden[c.calc["decision"]], -c.calc["valor"]))
     usado = 0
     for c in cands:

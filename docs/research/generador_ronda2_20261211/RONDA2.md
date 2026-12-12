@@ -18,7 +18,7 @@ clase sobrevive 5/12 y a otra clase 0/6 (PR 205).
 
 | # | Acción | Estado | Beneficio | Costo |
 |---|---|---|---|---|
-| 1 | Asignador de presupuesto: π (tasa base por tipo u origen) × β (potencia medida antes) → CORRER / SUBIR_N / BAJA_PRIOR, FDR de una confirmación | hecho: `edgelab/generador_prior/presupuesto.py` + tests | alto: deja de gastar REP en pruebas sin potencia o con prior que no alcanza | nulo en cómputo |
+| 1 | Asignador de presupuesto: π (tasa base por tipo u origen) × β (potencia medida antes) → CORRER / VALOR_ESPERADO / BAJA_PRIOR / COSTO_ALTO, FDR de una confirmación | hecho: `edgelab/generador_prior/presupuesto.py` + tests | alto: no gasta REP en confirmaciones que no pueden ganar; lo sin potencia va a la cartera de ventajas débiles en vez de descartarse | nulo en cómputo |
 | 2 | Tasa base v2 por tipo de hipótesis; descarta la «tasa de observaciones de Nico» (artefacto de regex) | hecho: `TASA_BASE_V2.md`, `tools/tasa_base_v2.py` | alto: corrige el reparto del presupuesto | nulo |
 | 3 | Mapa de potencia y N efectivo por clase con los 14 futuros (sólo DESC) | corriendo en Kaggle (`edgelab-mapa-potencia-20261211`) | alto: dice qué canasta y qué frecuencia pueden confirmar algo | 1 corrida |
 | 4 | Estadístico de la pregunta 1 elegido antes de la REP por la forma de los pagos (media recortada contra control recortado si hay colas o días de noticia); concentración publicada en la pregunta 2 | hecho: `concentracion.py`, `EVALUADOR_NULLIUS.md` | medio: +7 a +13 puntos de potencia con colas, mismo falso | nulo |
@@ -34,8 +34,8 @@ clase sobrevive 5/12 y a otra clase 0/6 (PR 205).
 el MDE se publica y sólo separa `NO_GANA` de `NO_CONCLUYENTE`. La puerta de `analizar_tabla.confirmar` es anterior y frena después
 de ver un resultado significativo, que es justo cuando no sirve: el banco mide que corta la potencia de 0,38 a 0,16 y el falso del
 mundo realista sólo baja de 0,015 a 0. Decisión: las campañas nuevas leen con LECTURA-A1 y ponen la potencia ANTES de gastar la REP
-(asignador, `SUBIR_N` si β < 0,5). Las campañas ya pre-registradas se leen con su regla declarada (LECTURA-A1 no reabre veredictos).
-No hace falta enmienda nueva. Cambiaría si el banco con REP real (2/7) mide un falso por familia > 0,05 en el mundo realista sin la puerta.
+(asignador: con β < 0,5 la clasifica `VALOR_ESPERADO`, no la descarta). Las campañas ya pre-registradas se leen con su regla declarada (LECTURA-A1 no reabre veredictos).
+Aplicado como enmienda MDE-A1 (aprobada por Nico el 2026-12-12, `docs/incidents/AMENDMENT_MDE-A1_2026-12-12.md`). Cambiaría si el banco con REP real (2/7) mide un falso por familia > 0,05 en el mundo realista sin la puerta.
 
 **Metamodelo.** Sólo ordena qué k candidatas se congelan; k y el conteo no cambian, y se entrenó sólo con el banco (DESC). Pero pesa
 `fric_r` con signo positivo, que el propio PR 210 marca como artefacto del mundo realista. Decisión: se adopta como orden en
@@ -78,7 +78,7 @@ de su libro. Dos huecos:
 
 1. **La potencia se planea a 0,05 y se confirma al nivel LORD++.** El banco y el mapa miden a 0,05; las aperturas de 2026 se
    decidieron a 0,004–0,011. Una potencia de 0,80 a 0,05 es 0,43 a 0,004. El asignador ya traslada la potencia al nivel real
-   (`potencia_a_alfa`) y la puerta `SUBIR_N` se aplica ahí. Hecho en esta rama.
+   (`potencia_a_alfa`) y la clasificación por potencia (`VALOR_ESPERADO`) se aplica ahí. Hecho en esta rama.
 2. **No hay presupuesto entre familias.** Cada familia empieza su propio LORD++ con α 0,05: con cientos de familias, alguna
    confirmación es esperable por azar. Cerrar eso cambia cómo se lee un veredicto, así que es una enmienda y necesita la firma de
    Nico: borrador en `ENMIENDA_MULTIPLICIDAD_GLOBAL_BORRADOR.md`. Nada de esta ronda depende de que se firme.

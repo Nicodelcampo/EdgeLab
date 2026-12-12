@@ -40,9 +40,12 @@ todo sale del paper, del mapa de potencia (sólo DESC) y de `edgelab/costos.py`.
 - Lote 4 (anuncios macro): con el efecto publicado pasa justo (β 0,54); con la mitad cae en costo y potencia. La prueba
   dice si la prima sigue cerca de su tamaño publicado, que es lo único que puede decir con 3 eventos por mes y N_eff 1,2.
 - Carry por salto de roll en 14 futuros: prior fuerte y tenencia mensual (costo casi nulo), pero un Sharpe de canasta
-  ~0,56 tras encoger lo deja en `SUBIR_N` a α de confirmación. Vale como candidata de forward, no de una prueba en DESC.
+  ~0,56 tras encoger lo deja en `VALOR_ESPERADO` a α de confirmación: no confirmable en DESC, candidata de la cartera de
+  ventajas débiles y de forward.
 - Regla general: **con sólo DESC, lo que puede confirmar algo es una prima económica con Sharpe neto ≥ 0,75 en canasta
-  de varias clases, o una regla diaria o más frecuente con N_eff alto**. Todo lo demás va directo a forward o a más historia.
+  de varias clases, o una regla diaria o más frecuente con N_eff alto**. Lo demás no se descarta por eso: si pasa el costo y
+  tiene valor esperado neto positivo plausible va a la cartera de ventajas débiles (Nico, 2026-12-12: «La mayoría no tendrá
+  potencia y eso lo sabemos. Se puede ser rentable igual.»), además de forward o más historia.
 
 ## Cruces de candidatas vivas (pedido del 2026-12-12)
 
@@ -54,10 +57,11 @@ Un cruce A×B condiciona una candidata con otra. Pasa por las mismas tres cuenta
 - Las piezas que ya se probaron en DESC (GEX y días de tendencia, según `REVISION.md` del PR 215) no se re-prueban en
   DESC ni como filtro: el cruce sólo puede ir a forward o a datos nuevos.
 
-## Regla del MDE en la réplica (decisión, delegada por Nico)
+## Regla del MDE en la réplica (enmienda MDE-A1, aprobada por Nico el 2026-12-12)
 
 El MDE no frena una réplica después de verla. Antes de gastar la REP, la celda pasa sólo si la cantidad de operaciones
-REP esperada da potencia ≥ 0,5 a la mitad del efecto DESC (mínimo 0,10 R) al α que le toca en LORD++; si no, `SUBIR_N`.
+REP esperada da potencia ≥ 0,5 a la mitad del efecto DESC (mínimo 0,10 R) al α que le toca en LORD++ (`CONFIRMABLE`); si
+no, queda `SOLO_VALOR_ESPERADO` y su ruta es la cartera de ventajas débiles. La potencia clasifica, nunca descarta; el costo sí.
 Después, `NO_GANA` sólo cuando el extremo alto del IC 90 queda bajo la utilidad (LECTURA-A1). Razón: el banco del PR 210
 mide que la puerta MDE80 ≤ 0,1 R corta la potencia de 0,38 a 0,16 a 0,10 R y sólo baja el falso realista de 0,015 a 0;
 la mitad del efecto DESC descuenta la maldición del ganador. Cambiaría si el banco con REP real mide un falso por familia

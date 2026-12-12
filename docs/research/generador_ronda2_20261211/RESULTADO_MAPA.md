@@ -50,7 +50,7 @@ Al nivel con que se confirma de verdad (LORD++ de la familia, 0,004–0,011 en 2
    suman algo (≈ +0,08 a 1 evento/mes).
 2. **Un mecanismo de ≤ 1 evento por mes no puede confirmarse con DESC + REP** (≤ 0,33 a 0,05; ≤ 0,13 al nivel LORD++). Esas ideas
    (calendario mensual, FOMC, fin de mes) van directo al forward con e-proceso o a sumar historia (pre-muestra), nunca a gastar la REP.
-   El asignador lo hace solo: `SUBIR_N`.
+   El asignador lo hace solo: `SUBIR_N` (desde el 2026-12-12, `VALOR_ESPERADO`: clasifica, no descarta).
 3. **Juntar clases sólo sirve si el mecanismo está en todas.** Si está sólo en una, la canasta de 14 tiene MENOS potencia que esa
    clase sola (Equity 0,26 → 0,15; FX 0,28 → 0,08). Coincide con la transferencia: otra clase 0/6. Las canastas se arman dentro de la
    clase del mecanismo, y la de varias clases sólo con un mecanismo que la teoría pone en todas (por ejemplo, flujos de fin de mes).

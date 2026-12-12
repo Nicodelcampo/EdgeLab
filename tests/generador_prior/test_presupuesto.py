@@ -13,9 +13,9 @@ def test_prior_origen_reemplaza_tipo():
     assert prior(Candidata("c", "economico", 0.8)) > prior(b)
 
 
-def test_puerta_de_potencia_antes_de_gastar():
+def test_sin_potencia_clasifica_como_valor_esperado():
     r = ordenar([Candidata("x", "economico", 0.3)])
-    assert r[0].calc["decision"] == "SUBIR_N"
+    assert r[0].calc["decision"] == "VALOR_ESPERADO"
 
 
 def test_baja_prior_y_orden():
