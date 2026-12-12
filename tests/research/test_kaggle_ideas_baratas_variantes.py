@@ -48,7 +48,7 @@ def _sintetico(carpeta: Path, seed=7):
 @pytest.fixture(scope="module")
 def corrida(tmp_path_factory):
     d = tmp_path_factory.mktemp("lote9"); _sintetico(d)
-    script = d / "lote9.py"; script.write_text(V.armar(), encoding="utf-8"); (d / "salida").mkdir()
+    script = d / "lote9.py"; script.write_text(V.kernel(), encoding="utf-8"); (d / "salida").mkdir()   # lo que corre Kaggle (sin scipy)
     out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=900,
                          env=dict(os.environ, ENTRADA=str(d), SALIDA=str(d / "salida")))
     assert out.returncode == 0, out.stderr[-3000:]
