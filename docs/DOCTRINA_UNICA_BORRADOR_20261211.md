@@ -5,7 +5,8 @@ Estado: BORRADOR para que Nico decida. **No reemplaza, no modifica y no deroga n
 Si este texto y una fuente difieren, manda la fuente y este texto tiene un error.
 
 Pedido (plan del 2026-12-11, `docs/research/HANDOFF_PLAN_NICO_20261211.md`, ítem 9): «Borrador de doctrina única (North Star +
-enmiendas)». Lo redactó una sesión en la nube leyendo cada documento citado; no agrega reglas nuevas. Cada regla lleva entre corchetes
+enmiendas)». Lo redactó una sesión en la nube leyendo cada documento citado; no agrega reglas nuevas, salvo el §2.1, que suma un criterio que Nico fijó en
+el chat el 2026-12-12 sobre lo que ya decía ATJ-24. Cada regla lleva entre corchetes
 la fuente que la fija. Lo que una enmienda posterior dejó sin efecto figura en «Historia», no en el cuerpo.
 
 ## 0. Cómo leer este borrador
@@ -56,6 +57,38 @@ el t por operación usa cola t de Student con n−1 grados de libertad. Cada pru
 **Estabilidad y canastas** [D-20261108, D-20261126]: la unidad de evidencia es la sesión; la estabilidad se mide en sub-bloques
 independientes del desarrollo. Se prefieren canastas de reglas poco correlacionadas y de varios activos, con curvas lo más estables
 posibles, antes que la mejor regla aislada.
+
+### 2.1 Edges de régimen: un edge no tiene que haber funcionado siempre [Nico, 2026-12-12; ATJ-24]
+
+**Criterio de Nico** (chat, 2026-12-12): «no necesariamente un edge tiene que haber funcionado siempre», y se aplica a toda evaluación
+donde corresponda (generadores, banco de eventos, canastas, cartera y forward), no sólo a una campaña. Ya lo decía ATJ-24
+(`docs/research_funnel_playbook.md`, Nico, 2026-10-22: «el pasado no mata; lo reciente no se elige a posteriori») y lo aplicó T-REGIMEN
+(`docs/research/t_regimen_20261118/`). Un edge de régimen es uno que gana dentro de un período o de una condición de mercado y no fuera.
+Que pierda fuera del régimen no lo refuta; lo que se le exige es esto:
+
+1. **El régimen se declara antes de mirar el P&L**, de una de tres formas: una ventana fija en el manifiesto (canal `reciente` de
+   ATJ-24); un quiebre ubicado sin elegirlo a mano (sup-F con recorte, con p por permutación que incluye la búsqueda sobre todas las
+   fechas posibles, como en `t_regimen_20261118/PROPUESTA.md` §2); o una condición causal medida antes de la sesión (as-of), por ejemplo
+   gamma o volatilidad del cierre previo. Elegir la ventana donde algo gana después de ver el resultado es data snooping y no cuenta.
+2. **Estabilidad dentro del régimen**: se mide en sub-bloques independientes del régimen (años o bloques de sesiones, como pide
+   D-20261108), con la ganancia repartida y no concentrada en un bloque; y con meseta de parámetros y PBO por CSCV dentro del régimen.
+   Los umbrales se fijan en el pre-registro; el antecedente es T-REGIMEN (`REGIMEN_ROBUSTO` si hay meseta y PBO < 0,3;
+   `SOBREAJUSTE_PROBABLE` si PBO > 0,5 o menos de la mitad de las variantes positivas).
+3. **Explicación, si existe**: el mecanismo se prueba con una sola prueba direccional pre-registrada, que cuenta en el registro. Si no se
+   encuentra mecanismo, el edge queda como «régimen sin mecanismo»: no lo mata, pero se dice así en el resultado y en el tamaño que se
+   proponga (antecedente: prueba 3 de `t_regimen_20261118/PROPUESTA.md`).
+4. **Regla de corte fijada antes de operar o seguir en papel**: corte por drawdown y futilidad con e-proceso
+   (`edgelab/funnel/secuencial.py::EProceso`, válido mirando cuando sea), calibrados al nivel medido dentro del régimen. Se publica cuánto
+   tarda en detectar el fin del régimen y la tasa de falsa alarma, y el tamaño se elige para que la caída hasta el corte sea tolerable en
+   la cuenta. Suspender no es refutar: se revisa el mecanismo antes de volver. Antecedente: `t_regimen_20261118/VIGILANCIA.md`.
+5. **Conteo de pruebas, para no inflar falsos positivos**: cada definición de régimen que se prueba para una regla (cada ventana, cada
+   condición, cada búsqueda de quiebre) cuenta como prueba en el registro global antes de correr, y entra en la misma familia con BH
+   q 0,10 (§2). La búsqueda de quiebre cuenta como una sola prueba sólo si su p ya incluye la búsqueda sobre todas las fechas (sup-F o
+   permutación); probar varias ventanas a mano cuenta cada una. Fuera del régimen los datos son descriptivos: no matan y tampoco suman
+   evidencia a favor.
+6. **La lectura sigue siendo la de §3, dentro del régimen**: la Pregunta 1 (¿gana?) se mide en meses del régimen no usados para elegir;
+   la Pregunta 2 (¿de dónde?) compara contra la exposición más simple en el mismo régimen, porque un régimen alcista puede explicar sólo
+   el lado. La confirmación de que el régimen sigue es lo más reciente sin usar y el forward, con las reglas del holdout de §4.
 
 ## 3. Cómo se lee una prueba: dos preguntas [LECTURA-A1]
 
@@ -183,6 +216,8 @@ cambiaría la semántica de validación, queda marcado que eso necesita la decis
 - **`mcpt` como gate de G2** y `DSR_MIN = 0`: reemplazados por G2-A1.
 - **Lectura de una sola pregunta** («pierde contra el placebo» como «no hay edge»): reemplazada por LECTURA-A1 para corridas nuevas.
 - **Holdout terminal como confirmación**: para campañas A5 pasa a vigilancia y tamaño.
+- **Leer años negativos fuera del régimen como descalificantes** (respuestas del 2026-11-18 sobre T): contradecían ATJ-24; quedan
+  reemplazadas por §2.1.
 
 ## 10. Fuentes leídas
 
@@ -191,7 +226,8 @@ cambiaría la semántica de validación, queda marcado que eso necesita la decis
 `AMENDMENT_HOLDOUT-A5_2026-11-17.md`, `AMENDMENT_HOLDOUT-A6_2026-12-09.md`, `AMENDMENT_LECTURA-A1_2026-12-08.md`,
 `AMENDMENT_AUTONOMIA-A1_2026-10-16_PROPUESTA.md`; `docs/DECISIONES_20261016.md`, `docs/DECISIONES_20261020.md`,
 `docs/DECISIONES_20261102_PREFLIGHT_RUIDO.md`, `docs/DECISIONES_20261103_COLA_T_FDR.md`, `docs/DECISIONES_20261108.md`,
-`docs/DECISIONES_20261126.md`, `docs/DECISIONES_20261208.md`; `docs/research/HANDOFF_PLAN_NICO_20261211.md`.
+`docs/DECISIONES_20261126.md`, `docs/DECISIONES_20261208.md`; `docs/research/HANDOFF_PLAN_NICO_20261211.md`;
+`docs/research_funnel_playbook.md` (ATJ-24, ATJ-25); `docs/research/t_regimen_20261118/` (PROPUESTA, PREREGISTRO, RESULTADO, VIGILANCIA).
 
 Aporte al referente: junta en un solo lugar qué cuenta como evidencia y cómo se abre el holdout hoy, deja una lectura recomendada para seis
 de los siete puntos abiertos y deja para Nico el único que cambia el North Star.
