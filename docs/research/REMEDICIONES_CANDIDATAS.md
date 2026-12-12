@@ -23,7 +23,7 @@ es una prueba nueva (registro global + linaje a la familia original) y nunca usa
 | `CM-ROLL-FUTUROS-NT8` | 2026-12-05 | Las tenencias de futuros que cruzan una sesión de cambio de contrato se miden sobre el continuo ajustado por roll (edgelab/metasimu/roll_nt8.py) o restando el salto del contrato (K68). | El M1 de NT8 es MergeNonBackAdjusted: un comprado sin ajustar suma el contango como ganancia (GC +2,5 %/año, NQ +1,25, SI +3,1, CL +5,6, NG +27) y un comprado en bonos lo resta (ZN −1,4). Reglas de tendencia de semanas en GC, metales o energía cambian de signo o de tamaño. | tools/roll_nt8.py cruces <OPS> sobre las operaciones ya registradas; para series de retornos diarios, reconstruir las barras con roll_nt8.ajustar. |
 | `CM-CONFIRMACION-FORWARD-Q008` | 2026-12-12 | Las ideas congeladas con horizonte de forward (12 o 24 meses, fijado al congelar) se confirman una sola vez al completarse, juntando la ventana declarada con ese forward, con BH q 0,08 en vez de 0,10. Sin forward sigue E0 con q 0,10. | UMBRAL_MUESTRA_20261212: con q 0,08 los falsos no superan a E0 a q 0,10 (calibración 8.000 mundos nulos, semilla 20261213; verificación 12.000 mundos nuevos, semilla 20261214) y F24 detecta 0,482 contra 0,340 con efecto de 0,10 R (2.800 mundos con efecto). | No se re-mide lo ya confirmado: rige para lo que se congele desde 2026-12-12 (analizar_tabla.congelar(..., horizonte_forward_meses=24)). |
 
-## Familias candidatas (328; se listan las 40 de mayor prioridad)
+## Familias candidatas (329; se listan las 40 de mayor prioridad)
 
 | Prioridad | Familia | Registrada | Cambios que la alcanzan | Último desenlace | Carpetas |
 |---|---|---|---|---|---|
