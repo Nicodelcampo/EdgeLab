@@ -125,6 +125,13 @@ def leer_vix(desc):
     assert set(T.index) <= desc
     return T.sort_index()
 
+def marcas():
+    out, d = {}, dt.date(2007, 12, 31)
+    for i in range(0, len(MARCAS_C), 2):
+        d += dt.timedelta(days=int(MARCAS_C[i], 36)); m = int(MARCAS_C[i + 1], 36)
+        if m: out[d.year * 10000 + d.month * 100 + d.day] = m
+    return out
+
 def lista(x):
     return None if x is None else float(x)
 
@@ -144,7 +151,7 @@ def main():
                             ultima=int(S.index.max()), sin_rth=int(S["p930"].isna().sum()))
         print(s, cobertura[s], round(time.time() - t0), "s", flush=True); del M, S
     fechas = sorted(set().union(*[set(x.index) for x in X.values()]))
-    CAL = CC.condiciones_calendario(fechas, EVENTOS, tuple(TIER1))
+    CAL = CC.condiciones_calendario(fechas, marcas=marcas())
     V = leer_vix(desc)
     VX = CC.condiciones_vix(V) if V is not None and "vix_prev_close" in V.columns else None
     comunes = pd.concat([CAL, VX], axis=1) if VX is not None else CAL
@@ -207,17 +214,16 @@ if __name__ == "__main__":
 '''
 
 
-def _eventos_compactos() -> str:
-    """Eventos de primer nivel como «tipo en base 36 + minuto UTC en base 36» (el script tiene que entrar en el puente)."""
-    tipos = sorted(TIPOS_TIER1); assert len(tipos) <= 36
-
-    def b36(n: int) -> str:
-        d = "0123456789abcdefghijklmnopqrstuvwxyz"; out = ""
-        while True:
-            n, r = divmod(n, 36); out = d[r] + out
-            if not n: return out
-    assert all(t % 60 == 0 for t, _, _ in EVENTOS)
-    return ",".join(b36(tipos.index(k)) + b36(t // 60) for t, k, _ in EVENTOS if k in TIPOS_TIER1)
+def _marcas_compactas() -> str:
+    """Marcas por día de los eventos de primer nivel, en dos caracteres base 36 por día: días desde la fecha anterior y máscara."""
+    d36 = "0123456789abcdefghijklmnopqrstuvwxyz"
+    marcas = catalogo_condiciones.marcas_por_dia(EVENTOS, TIPOS_TIER1)
+    out, prev = [], dt.date(2007, 12, 31)
+    for fe in sorted(marcas):
+        d = dt.date(fe // 10000, fe // 100 % 100, fe % 100); gap = (d - prev).days
+        while gap > 35: out.append("z0"); gap -= 35                     # salto largo: «avanzar 35 días sin marca»
+        out.append(d36[gap] + d36[marcas[fe]]); prev = d
+    return "".join(out)
 
 
 def _trozos(txt: str, n: int) -> list:
@@ -233,10 +239,7 @@ def armar() -> str:
     cab = ["# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
            "# Generado por tools/kaggle_catalogo_condiciones_20261212.py; no editar a mano.",
            f"TRAMOS = {json.dumps(tramos_desc(), separators=(',', ':'))}",
-           f"TIPOS_EV = {json.dumps(sorted(TIPOS_TIER1))}",
-           "EVENTOS_C = (" + "\n".join(json.dumps(c) for c in _trozos(_eventos_compactos(), 140)) + ")",
-           "EVENTOS = [(60 * int(e[1:], 36), TIPOS_EV[int(e[0], 36)], 'tier1') for e in EVENTOS_C.split(',')]",
-           f"TIER1 = {json.dumps(list(TIPOS_TIER1))}",
+           "MARCAS_C = (" + "\n".join(json.dumps(c) for c in _trozos(_marcas_compactas(), 140)) + ")",
            _cadena("SRC_ROLL", fuente(roll_nt8, ("detectar_rolls", "ajustar"))),
            _cadena("SRC_CATALOGO", fuente(catalogo_condiciones, sin_textos=True))]
     txt = "\n".join(cab) + "\n" + CUERPO

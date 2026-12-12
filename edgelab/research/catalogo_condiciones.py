@@ -316,29 +316,39 @@ def _fecha_ny(t_utc_s: int) -> int:
     return tl.year * 10000 + tl.month * 100 + tl.day, tl.hour * 60 + tl.minute
 
 
-def condiciones_calendario(fechas, eventos=(), tier1=()) -> pd.DataFrame:
-    """Condiciones de calendario para las fechas dadas (YYYYMMDD). `eventos` = [(t_utc_s, tipo, nivel)] (como `eventos_datos.EVENTOS`);
-    `tier1` = tipos de primer nivel. Todo se conoce de antemano: no depende de precios."""
-    fechas = np.asarray(sorted(set(int(f) for f in fechas)), np.int64)
-    por_dia: dict = {}
+FOMC, IPC, NFP, TIER1, TIER1_0830 = 1, 2, 4, 8, 16       # marcas por día de los eventos programados
+
+
+def marcas_por_dia(eventos, tier1=()) -> dict:
+    """{fecha NY YYYYMMDD: máscara de bits} desde [(t_utc_s, tipo, nivel)] (como `eventos_datos.EVENTOS`)."""
+    out: dict = {}
     for t, k, _ in eventos:
         fe, mi = _fecha_ny(t)
-        por_dia.setdefault(fe, []).append((k, mi))
-    fomc = sorted(fe for fe, v in por_dia.items() if any(k == "FOMC_DECISION" for k, _ in v))
+        m = (FOMC if k == "FOMC_DECISION" else 0) | (IPC if k == "CPI" else 0) | (NFP if k == "NFP_EMPLOYMENT_SITUATION" else 0)
+        if k in tier1: m |= TIER1 | (TIER1_0830 if mi == 8 * 60 + 30 else 0)
+        if m: out[fe] = out.get(fe, 0) | m
+    return out
+
+
+def condiciones_calendario(fechas, eventos=(), tier1=(), marcas: dict | None = None) -> pd.DataFrame:
+    """Condiciones de calendario para las fechas dadas (YYYYMMDD). `eventos` = [(t_utc_s, tipo, nivel)] (como `eventos_datos.EVENTOS`);
+    `tier1` = tipos de primer nivel; o directamente `marcas` de `marcas_por_dia`. Todo se conoce de antemano: no depende de precios."""
+    fechas = np.asarray(sorted(set(int(f) for f in fechas)), np.int64)
+    if marcas is None: marcas = marcas_por_dia(eventos, tier1)
     pre_fomc = set()
-    for fe in fomc:
+    for fe in (f for f, m in marcas.items() if m & FOMC):
         d = _fecha(fe) - _dt.timedelta(days=1)
         while d.weekday() >= 5: d -= _dt.timedelta(days=1)
         pre_fomc.add(d.year * 10000 + d.month * 100 + d.day)
     X = {k: np.zeros(len(fechas)) for k in COMUNES if not k.startswith("vix_")}
     for i, fe in enumerate(fechas):
-        d = _fecha(int(fe)); ev = por_dia.get(int(fe), [])
-        X["cal_fomc"][i] = any(k == "FOMC_DECISION" for k, _ in ev)
+        d = _fecha(int(fe)); m = marcas.get(int(fe), 0)
+        X["cal_fomc"][i] = bool(m & FOMC)
         X["cal_pre_fomc"][i] = fe in pre_fomc
-        X["cal_cpi"][i] = any(k == "CPI" for k, _ in ev)
-        X["cal_nfp"][i] = any(k == "NFP_EMPLOYMENT_SITUATION" for k, _ in ev)
-        X["cal_tier1"][i] = any(k in tier1 for k, _ in ev)
-        X["cal_tier1_0830"][i] = any(k in tier1 and mi == 8 * 60 + 30 for k, mi in ev)
+        X["cal_cpi"][i] = bool(m & IPC)
+        X["cal_nfp"][i] = bool(m & NFP)
+        X["cal_tier1"][i] = bool(m & TIER1)
+        X["cal_tier1_0830"][i] = bool(m & TIER1_0830)
         tv = _tercer_viernes(d.year, d.month)
         X["cal_opex"][i] = d == tv
         lunes = tv - _dt.timedelta(days=4)

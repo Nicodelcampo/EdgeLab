@@ -207,5 +207,12 @@ def test_script_kaggle_sin_palabras_vedadas():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     txt = m.armar()
     compile(txt, "catalogo_kaggle", "exec")
-    assert "SRC_CATALOGO" in txt and "EVENTOS = [" in txt and len(txt) < 120_000
+    assert "SRC_CATALOGO" in txt and "MARCAS_C = (" in txt and len(txt) < 40_000
+    g = {"dt": dt}
+    exec(compile(txt.split("SRC_ROLL =")[0], "cab", "exec"), g)
+    cuerpo = m.CUERPO
+    exec(compile(cuerpo[cuerpo.index("def marcas():"):cuerpo.index("def lista(x):")], "marcas", "exec"), g)
+    from edgelab.research.eventos import TIPOS_TIER1
+    from edgelab.research.eventos_datos import EVENTOS
+    assert g["marcas"]() == cc.marcas_por_dia(EVENTOS, TIPOS_TIER1)
     assert max(b for _, b in m.tramos_desc()) < 20261001
