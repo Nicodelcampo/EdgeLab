@@ -65,3 +65,23 @@ def test_armas_nulos_coinciden_con_armas_w1():
         a, b = MC.armas_nulos(X, Y, s + [7]), MC.armas_w1(X, Y, s + [7])
         for k in MC.ARMAS_NULOS:
             assert sorted(a[k]) == sorted(b[k])
+
+
+def test_armas_umbral_con_q_010_coinciden_con_armas_nulos():
+    """UMBRAL_MUESTRA guarda p y puertas de las candidatas; con q 0,10 confirma lo mismo que `armas_nulos`, y q menor confirma un subconjunto."""
+    import numpy as np
+    import pytest
+    try:
+        from edgelab.discovery import banco_plantado as BP, control_nullius as CN, muestra_confirmacion as MC
+        modulo = "edgelab.research.reversion_extremos_mc"
+        T = CN.cargar_tabla_desc_estricta(modulo)
+    except (ImportError, FileNotFoundError):
+        pytest.skip("sin banco o sin tabla DESC")
+    X = MC.Contexto(BP.panel_desde_tabla(modulo, T), T.fuente.to_numpy())
+    for ef, r in ((0.0, 0), (0.10, 1)):
+        s = [20261212, int(round(ef * 1e4)), r]
+        Y, _ = BP.replica(X.P, ef, np.random.default_rng(s + [1]), "realista")
+        a, b = MC.armas_umbral(X, Y, s + [7]), MC.armas_nulos(X, Y, s + [7])
+        for k in MC.ARMAS_NULOS:
+            assert sorted(MC.confirmadas_con_q(a[k], 0.10)) == sorted(b[k])
+            assert set(MC.confirmadas_con_q(a[k], 0.02)) <= set(MC.confirmadas_con_q(a[k], 0.10))

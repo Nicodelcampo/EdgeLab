@@ -129,9 +129,9 @@ def explorar(X: Contexto, Sd, Nd, des) -> np.ndarray:
     return cand[np.argsort(-t[cand])][:BP.K_MAX]
 
 
-def confirmar(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_extra=False, n_perm=None):
+def p_confirmacion(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_extra=False, n_perm=None):
     """El p por signo de cada unidad mercado|fecha de `cadena_tablas` y sus puertas, sobre la réplica `rep_dias` (y, si hay, las
-    unidades «extra»: (celdas, máscara de eventos, máscara de días) que se suman a cada congelada). Devuelve (confirmadas, puertas)."""
+    unidades «extra»: (celdas, máscara de eventos, máscara de días) que se suman a cada congelada). Devuelve (ps, puertas)."""
     n_perm = N_PERM if n_perm is None else n_perm
     P = X.P
     evm = X.unos if evm is None else evm
@@ -168,8 +168,18 @@ def confirmar(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_ext
         o = np.argsort(fu, kind="stable")
         bpos = sum(su[b].sum() > 0 for b in np.array_split(o, min(5, len(su))) if len(b))
         G.append(dict(ses=len(su), bloques=int(bpos), media=float(m0)))
+    return ps, G
+
+
+def pasa_puertas(g) -> bool:
+    return g["ses"] >= SES_MIN and g["bloques"] >= 4 and g["media"] > 0
+
+
+def confirmar(X: Contexto, Y, hip, rep_dias, rng, evm=None, extra=None, solo_extra=False, n_perm=None):
+    """`p_confirmacion` + BH q 0,10 + puertas. Devuelve (confirmadas, puertas)."""
+    ps, G = p_confirmacion(X, Y, hip, rep_dias, rng, evm, extra, solo_extra, n_perm)
     nom = _bh(ps)
-    conf = [int(h) for h, g, nb in zip(hip, G, nom) if nb and g["ses"] >= SES_MIN and g["bloques"] >= 4 and g["media"] > 0]
+    conf = [int(h) for h, g, nb in zip(hip, G, nom) if nb and pasa_puertas(g)]
     return conf, G
 
 
@@ -404,4 +414,56 @@ def correr_nulos(X: Contexto, r_ini: int, r_fin: int, mundo="realista", seed=202
         Y, info = BP.replica(P, 0.0, np.random.default_rng(s + [1 if mundo == "realista" else 2]), mundo)
         fv = BP.verdad(P, info)
         filas += _filas(P.familia, mundo, "W1", "constante", 0.0, r, armas_nulos(X, Y, s + [7]), fv, ARMAS_NULOS)
+    return pd.DataFrame(filas)
+
+
+# ------------------------------------------------------------------------------------------------- umbral junto con la muestra
+def armas_umbral(X: Contexto, Y, perm_seed) -> dict:
+    """Las armas de `armas_nulos`, pero devolviendo las candidatas congeladas con su p y sus puertas (sin aplicar BH), para fijar
+    el q de BH después: {arma: [(celda, p, pasa_puertas), ...]}. Mismo código y mismas semillas de permutación que `armas_nulos`."""
+    P = X.P
+    Sd = _sumar(P, Y, X.unos, "dia"); Nd = P._N_dia
+    rep = X.rep; des = ~rep
+
+    def cands(d, r, hip=None):
+        hip = explorar(X, Sd, Nd, d) if hip is None else hip
+        if not len(hip):
+            return [], hip
+        ps, G = p_confirmacion(X, Y, hip, r, np.random.default_rng(perm_seed))
+        return [(int(h), float(p), pasa_puertas(g)) for h, p, g in zip(hip, ps, G)], hip
+
+    out = {}
+    out["E0"], _ = cands(des, rep)
+    rp = X.rep_p["P12"]
+    out["P12"], _ = cands(~rp, rp)
+    d0, r0 = des & ~X.fwd, rep & ~X.fwd
+    out["E0_sinfwd"], hip = cands(d0, r0)
+    for h in HORIZ_F:
+        out[f"F{h}"] = cands(d0, r0 | X.fwd_h[h], hip)[0] if len(hip) else []
+    return out
+
+
+def confirmadas_con_q(cands, q) -> list:
+    """Las candidatas de `armas_umbral` que BH con `q` rechaza y que pasan las puertas."""
+    if not cands:
+        return []
+    nom = _bh([p for _, p, _ in cands], q)
+    return [c for (c, _, ok), nb in zip(cands, nom) if nb and ok]
+
+
+def correr_umbral(X: Contexto, efecto: float, r_ini: int, r_fin: int, mundo="realista", seed=20261213) -> pd.DataFrame:
+    """Una fila por candidata congelada (familia, mundo, efecto, rep, arma, celda, p, puertas, verdadera)."""
+    from edgelab.discovery import banco_plantado as BP
+    P = X.P; filas = []
+    for r in range(r_ini, r_fin):
+        s = [seed, int(round(efecto * 1e4)), r]
+        Y, info = BP.replica(P, efecto, np.random.default_rng(s + [1 if mundo == "realista" else 2]), mundo)
+        fv = BP.verdad(P, info)
+        for a, cs in armas_umbral(X, Y, s + [7]).items():
+            if not cs:
+                filas.append(dict(familia=P.familia, mundo=mundo, efecto=efecto, rep=r, arma=a, celda=-1, p=1.0, puertas=False,
+                                  verdadera=False))
+            for c, p, ok in cs:
+                filas.append(dict(familia=P.familia, mundo=mundo, efecto=efecto, rep=r, arma=a, celda=c, p=p, puertas=ok,
+                                  verdadera=bool(fv is not None and fv[c] >= BP.FRAC_VERDAD)))
     return pd.DataFrame(filas)
