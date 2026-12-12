@@ -100,9 +100,14 @@ Detalle en `RESULTADO_MAPA.md`. Lo que cambia en las decisiones:
 | Subastas del Tesoro (ZN/ZB) | sin forward propio (ver `docs/research/subastas_tesoro_20261211/`) | — |
 | COT liquidez, 14 futuros | V1 FORWARD_LO_MAS_SIMPLE, V2 DESCARTAR | datos con rezago de publicación necesitan un prior de que el efecto dura más que el rezago; señales semanales piden 10 o más mercados |
 | Volumen anormal y reversión, 9 futuros | NO_GANA en las dos canastas, DESCARTAR | **puerta de costo**: el bruto esperado por evento tiene que llegar al doble del costo ida y vuelta |
+| Anuncios macro (CPI, PPI, empleo), ES y RTY, 2026-12-12 | NO_GANA (Sharpe −0,16, IC90 hasta 0,26), DESCARTAR, NO_REPETIR | el bruto publicado (0,10 por evento, muestra pre-2009) se midió en 0 y el costo en ES salió 0,053 contra 0,032 declarado: la puerta tiene que usar el efecto encogido (aviso del PR 217) y el costo con el desvío medido, y contar eventos con el lector calibrado |
 
 **Puerta de costo (`COSTO_ALTO`), hecha en esta rama.** La candidata declara su bruto esperado por evento (del paper o de una
 medición previa, en desvíos del horizonte) y el costo por evento sale de `edgelab/costos.py` (`costo_evento_desvios`, que respeta K33:
 un spread estimado sólo vale dentro de un pre-registro que lo declare). Si el bruto no llega a `MULT_COSTO` = 2 veces el costo, el
 asignador no gasta la prueba y pide alargar la tenencia o abaratar la ejecución primero. Se aplica antes que la puerta de potencia,
 porque es más barata y no necesita el mapa. Con esta puerta, la canasta de tasas del lote de volumen no se habría corrido.
+
+**Quinto lote, carry por saltos de roll (14 futuros, mensual).** Pre-registrado en `docs/research/carry_futuros_20261212/`; con el
+efecto publicado pasa la puerta (β 0,58, FDR 0,44, costo ≈ 0,02 por mes contra bruto ≈ 0,35); con el efecto encogido quedaría en
+VALOR_ESPERADO. Es de baja rotación, así que el costo no lo mata como a los dos lotes anteriores.

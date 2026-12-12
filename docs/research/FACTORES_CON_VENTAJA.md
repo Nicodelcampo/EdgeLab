@@ -1130,10 +1130,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (112)
+## NO_REPETIR (113)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Prima de los días de anuncios macro (Savor y Wilson 2013): largo ES y RTY sólo en días de CPI, PPI y empleo sin FOMC** (`F-ANUNCIOS-MACRO-DIAS`, 2026-12-12, sesion)
+  - Efecto: DESC 144 meses: −0,090 desvíos/mes neto, t −0,56, Sharpe −0,16 (IC90 −0,56 a 0,26), MDE80 0,40, NO_GANA. Bruto por evento ES +0,0005 y RTY −0,071 contra 0,10 publicado; costo medido ES 0,053. No le gana a días al azar (p 0,47).
+  - Dónde: ES y RTY (y bonos ZN ZB como contraste), meses DESC 2006–2026
+  - Siguiente: DESCARTAR. Lección para el asignador: usar el efecto publicado encogido y el costo con el desvío medido.
+  - Evidencia: `docs/research/anuncios_macro_20261212/RESULTADO.md`, `docs/research/anuncios_macro_20261212/RESULTADO.json`, `docs/research/anuncios_macro_20261212/PREREGISTRO.md`
 - **Ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013): ZN y ZB caen los 2 días previos a la subasta nominal y repuntan el día siguiente** (`F-SUBASTAS-TESORO-CICLO`, 2026-12-11, sesion)
   - Efecto: DESC 109 meses: V1 (corto antes, largo después) +0,37 desvíos/mes neto, t 1,09, p 0,136, MDE80 0,85, NO_CONCLUYENTE; le gana a la dirección al azar (p 0,048) y a los corrimientos ±10 hábiles, pero sin los 3 últimos hábiles del mes cae a +0,12 (se superpone con la compra de fin de mes). V2 (sólo corto antes) +0,04, t 0,17, sin fuente distinguible.
   - Dónde: Futuros de tasas EE. UU. (ZN, ZB)
