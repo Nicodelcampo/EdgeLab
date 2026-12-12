@@ -1061,13 +1061,14 @@
       "name": "Asignador de presupuesto de pruebas del generador",
       "layer": 4,
       "status": "experimental",
-      "function": "Antes de gastar una prueba decide CORRER, SUBIR_N, BAJA_PRIOR o COSTO_ALTO por candidata con tasa base de la fuente, potencia medida antes, FDR de una confirmación y costo por evento contra bruto esperado; mide la concentración de la cartera. Triage barato antes de probar: puntaje de señales declaradas (mecanismo, prima, búsqueda, intradía, complejidad, antecedentes) y efecto achicado por publicación. Cartera de ventajas débiles sin confirmación: posterior por valor esperado neto con prior por tipo, Kelly fraccional por incertidumbre, filtro de correlación y freno de futilidad por celda en el forward.",
+      "function": "Antes de gastar una prueba decide CORRER, SUBIR_N, BAJA_PRIOR o COSTO_ALTO por candidata con tasa base de la fuente, potencia medida antes, FDR de una confirmación y costo por evento contra bruto esperado; mide la concentración de la cartera. Triage barato antes de probar: puntaje de señales declaradas (mecanismo, prima, búsqueda, intradía, complejidad, antecedentes) y efecto achicado por publicación. Cartera de ventajas débiles sin confirmación: posterior por valor esperado neto con prior por tipo, Kelly fraccional por incertidumbre, filtro de correlación y freno de futilidad por celda en el forward. Uso: las candidatas sin potencia (SUBIR_N, BAJA_PRIOR) se miden igual y van a la cartera con π del asignador; cada celda lleva el freno congelado en el forward.",
       "paths": [
         "edgelab/generador_prior/__init__.py",
         "edgelab/generador_prior/presupuesto.py",
         "edgelab/generador_prior/concentracion.py",
         "edgelab/generador_prior/triage.py",
-        "edgelab/generador_prior/cartera_debil.py"
+        "edgelab/generador_prior/cartera_debil.py",
+        "edgelab/generador_prior/cartera_debil_uso.py"
       ],
       "inputs": [
         "metadatos declarados de cada candidata",
@@ -1076,7 +1077,8 @@
         "docs/research/FACTORES.jsonl (sólo el texto `factor`)"
       ],
       "outputs": [
-        "cola ordenada de candidatas con su decisión"
+        "cola ordenada de candidatas con su decisión",
+        "cartera débil: peso, P(real) y cotas del freno por candidata medida"
       ],
       "depends_on": [
         "config-core"
@@ -1086,7 +1088,8 @@
         "tests/generador_prior/test_presupuesto.py",
         "tests/generador_prior/test_concentracion.py",
         "tests/generador_prior/test_triage.py",
-        "tests/generador_prior/test_cartera_debil.py"
+        "tests/generador_prior/test_cartera_debil.py",
+        "tests/generador_prior/test_cartera_debil_uso.py"
       ]
     }
   ],

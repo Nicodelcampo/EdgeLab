@@ -66,13 +66,15 @@ cuentan 0); TODAS es la variante más frecuente y pierde por mes en todos los es
 Lectura en dos preguntas: no aplica `decidir` — es una calibración del proceso en un banco simulado, no una serie de mercado; la pregunta 1
 son T1–T3 con la cota (contadas, familia CARTERA_DEBIL) y la pregunta 2 los contrastes de arriba. Veredicto: INTEGRAR.
 
-## Qué se integra y cómo
-- **Generador:** las celdas medidas pasan por `cartera_debil.decision` con π = el prior del asignador para el tipo de idea
-  (`presupuesto.prior`), en vez de exigir confirmación. La puerta de confirmación queda como información, no como requisito.
-- **Forward:** cada celda en la cartera lleva `cartera_debil.corte_freno` (e-proceso de futilidad, drawdown máximo, cota de lo visto en
-  la muestra) obligatorio, por el riesgo de NULO_NETO_CERO.
-- **Límites que no cambian:** nada de esto toca REP, HOLDOUT ni la promoción a «soportado estadísticamente»; la cartera débil es una
-  categoría de operación aparte, con su propio freno, y su tamaño total queda acotado por el tope por celda y la suma ≤ 1.
+## Qué se integra y cómo (`edgelab/generador_prior/cartera_debil_uso.py`, PR aparte)
+- **Generador:** `elegibles` deja pasar a la cartera débil todas las candidatas del asignador salvo COSTO_ALTO: SUBIR_N y BAJA_PRIOR ya
+  no se descartan, se miden (pre-registradas y contadas como cualquier campaña). `armar_cartera` aplica la regla medida con π =
+  `presupuesto.prior(c)` por candidata, sobre las operaciones netas de su muestra de desarrollo (DESC+REP de una idea prefijada; nunca
+  HOLDOUT, EMBARGO ni TERMINAL), y congela las cotas del freno. La confirmación de la cadena queda como información, no como requisito.
+- **Forward:** `vigilar_celda` aplica el freno medido a cada celda con las cotas congeladas, obligatorio por el riesgo de NULO_NETO_CERO.
+  Se engancha en el forward del PR 207 como una pata más por celda (mismo lugar que `regimen_forward.vigilar`).
+- **Límites que no cambian:** la cartera débil es una categoría de operación aparte; no promueve nada a «soportado estadísticamente» y
+  su tamaño queda acotado por el tope por celda (0,25) y Σ pesos ≤ 1.
 
 ## Qué no se midió
 - Ventajas que mueren del todo en el forward (el banco sólo las reduce a la mitad).
