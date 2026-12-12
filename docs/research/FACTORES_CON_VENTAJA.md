@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (95)
+## PISTA_VIVA (94)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -33,11 +33,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Efecto: DESC 2008–2026, 365 ops: DIRECCION +0,52 R/op (t 3,00), SENAL_DIA +0,47 (t 2,43), STOP −0,02 (t −0,22); desde 2020 DIRECCION +1,24 (t 4,24) y SENAL_DIA +0,68 (t 2,69). Nominadas por BH q 0,10. En T también carga el lado (DIRECCION +0,20, t 2,16).
   - Dónde: NQ M1 NT8, DESC A5
   - Siguiente: No transferir: el lado de R ya se midió fuera del NQ y no viaja (EMD y RTY bruto ≈ 0 con potencia 0,93 en F-SENALES-ESTABLES-SOM-FRANKLIN; ES e YM no pasan el costo en F-TRZ-MICROS-ES-YM-COSTO-R), y el stop no es palanca (F-VENTAJA-EN-PUNTOS-NO-ESCALA; la salida de R ya es casi el cierre). Sostiene a R en NQ: su confirmación es el forward.
-  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
-- **En SOM (NQ) el trailing a la EMA120 rinde menos que sostener la misma entrada sin trailing hasta el viernes 15:55** (`F-SOM-TRAILING-RESTA`, 2026-12-12, agente)
-  - Efecto: DESC 2008–2026, 2.175 pares: −0,074 R/op con trailing (t −2,40), nominada por BH q 0,10. Elegida después de mirar. El placebo de fecha de SOM carga (+0,10, t 3,18) en toda la historia, no desde 2020.
-  - Dónde: NQ M1 NT8, DESC A5
-  - Siguiente: SOM sin trailing a REP con pre-registro propio antes de cambiar la regla.
   - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
@@ -1225,7 +1220,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (123)
+## NO_REPETIR (124)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1274,6 +1269,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES (M1 NT8), DESC
   - Siguiente: La salida de fábrica queda. El momentum de la última media hora no sirve ni como entrada (F-EOD-MOM-M1-FRICCION) ni como salida.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
+- **En SOM (NQ) el trailing a la EMA120 rinde menos que sostener la misma entrada sin trailing hasta el viernes 15:55** (`F-SOM-TRAILING-RESTA`, 2026-12-12, agente)
+  - Efecto: DESC 2008–2026, 2.175 pares: −0,074 R/op con trailing (t −2,40), nominada por BH q 0,10 y elegida después de mirar. REP A5 (620 ops, 38 meses): no se reprodujo; sin trailing rinde −0,078 R/op MENOS que con trailing (IC90 alto −0,0001) y neto −0,054: EN_CONTRA en las dos pruebas, LORD++ no rechaza. Alcance: sólo la variante 'sostener hasta el viernes 15:55' de SOM en NQ.
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: No sacar el trailing de SOM. No repetir esta variante; una pieza elegida en DESC pasa a REP antes de cambiar una regla.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_SOM_REP.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_SOM_REP.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_SOM_REP.json`
 - **VaultBreak de fábrica escalado por ATR en 13 futuros además de NQ: ningún mercado con curva estable, ni en toda la historia ni desde 2020** (`F-V-SIN-CURVA-ESTABLE-FUERA-DE-NQ`, 2026-12-12, agente)
   - Efecto: DESC 130 meses: BH q 0,10 no nomina ninguno; sólo NQ (+0,24 R/mes, t 1,69) y SI (+0,19, t 0,22, costo estimado, 1 de 19 años +) positivos. Desde 2020 NQ +0,72 R/mes (t 1,87, 6 de 7 años +, caída 15 meses) sin pasar BH; los demás pierden.
   - Dónde: 14 futuros M1 NT8, DESC A5 2008–2026
