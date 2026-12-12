@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1029 scripts.
+1030 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -503,6 +503,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_cobertura_preholdout.py` | Cobertura REAL de los datos en Kaggle hasta la apertura del holdout (pedido de Nico, 2026-10-22). Corre DENTRO de un kernel. |
 | `tools/kaggle_copia_desc_20261212.py` | Arma el script de Kaggle que copia SÓLO las sesiones DESC de A5 de ES, RTY, ZN y ZB como salida del cuaderno (cuenta principal). |
 | `tools/kaggle_cot_liquidez_20261211.py` | Arma el script de Kaggle de COT-LIQUIDEZ (pre-registro docs/research/cot_liquidez_20261211/PREREGISTRO.md). |
+| `tools/kaggle_cripto_interdia.py` | Arma el script autocontenido que mide en Kaggle las 7 estrategias cripto interdía del pre-registro CRIPTO_INTERDIA_20261212. |
 | `tools/kaggle_data.py` | Baja un archivo de un dataset propio de Kaggle con la credencial que el entorno ya inyecta para www.kaggle.com (reintenta ante 429). |
 | `tools/kaggle_data_entrypoint.py` | Offline Kaggle dataset discovery; no secret handling or research approval. |
 | `tools/kaggle_dataset.py` | Sube una carpeta como NUEVA VERSIÓN de un dataset PRIVADO existente de Kaggle, con la credencial que el entorno ya inyecta para www.kaggle.com. |
