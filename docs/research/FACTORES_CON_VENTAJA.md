@@ -425,7 +425,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (66)
+## PALANCA_DE_DISENO (67)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -434,6 +434,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
   - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
+- **Operar ideas sin potencia con una regla bayesiana de cartera (valor esperado neto con el prior del asignador, Kelly fraccional por incertidumbre, tope y filtro de correlación, freno en el forward) en vez de exigir confirmación estadística** (`F-CARTERA-DEBIL-SIN-CONFIRMAR`, 2026-12-12, humano)
+  - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio.
+  - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
+  - Siguiente: Integrar en el generador y el forward; medir en el forward real cuántas celdas corta el freno y recalibrar el prior con lo que sobreviva
+  - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`
 - **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
   - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
   - Dónde: Todas las familias del generador sobre futuros M1 de NT8
