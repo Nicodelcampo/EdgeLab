@@ -876,6 +876,37 @@
       ]
     },
     {
+      "id": "generador-transferencia",
+      "name": "Generador por transferencia",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Aplica mecanismos del libro (config/cartera/edges_probables.json) con regla congelada a los futuros donde nunca se midieron; mide cada mecanismo por su canasta de transferencia (por fecha de evento), el N efectivo que agrega y una contracción bayes empírica mercado → clase → mecanismo. Sólo sesiones DESC de A5.",
+      "paths": [
+        "edgelab/generador_prior",
+        "tools/transferencia_generador_20261211.py",
+        "docs/research/transferencia_generador_20261211"
+      ],
+      "inputs": [
+        "M1 de NT8 (edgelab-nt8-m1-futuros)",
+        "us_market_events_calendar_2006_2026.parquet",
+        "config/cartera/edges_probables.json"
+      ],
+      "outputs": [
+        "EVENTOS.csv.gz",
+        "RESULTADO.json"
+      ],
+      "depends_on": [
+        "research",
+        "holdout",
+        "costos",
+        "metasimu"
+      ],
+      "doc": "docs/research/transferencia_generador_20261211/PREREGISTRO.md",
+      "tests": [
+        "tests/generador_prior/test_transferir.py"
+      ]
+    },
+    {
       "id": "cadena-de-corrida",
       "name": "Cadena estándar de una corrida (tablas de eventos)",
       "layer": 4,

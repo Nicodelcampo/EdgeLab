@@ -5,10 +5,17 @@ documentos, código reutilizable, ventanas del holdout ya consumidas y datos que
 
   python tools/antecedentes.py "expansiones luxalgo OG VI 25% inicial"            # ficha
   python tools/antecedentes.py "..." --familia LUXIMB_HVN                          # + presupuesto de datos de esa familia y su linaje
+  python tools/antecedentes.py "..." --sin-ramas                                   # sin mirar las ramas abiertas (sin red)
+
+Ramas abiertas (2026-12-11): el mismo día se midió la subasta del Tesoro en dos familias de dos ramas (PR 205 y PR 211) porque esta
+ficha solo miraba la rama propia. Ahora también lee los pre-registros y los factores nuevos de los PR abiertos de los últimos días.
 """
 import json
 import re
+import shutil
+import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
@@ -60,7 +67,72 @@ def presupuesto(familia: str) -> list:
     return md + [""]
 
 
-def ficha(q: str, familia: str | None = None) -> str:
+def _gh(ruta: str, crudo: bool = False):
+    if not shutil.which("gh"): raise RuntimeError("sin gh")
+    cmd = ["gh", "api", ruta] + (["-H", "Accept: application/vnd.github.raw"] if crudo else [])
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=20, encoding="utf-8")
+    if r.returncode: raise RuntimeError(r.stderr.strip()[:120])
+    return r.stdout if crudo else json.loads(r.stdout)
+
+
+def _repo() -> str:
+    r = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True, text=True)
+    m = re.search(r"github\.com[:/]([^/]+/[^/.\s]+)", r.stdout)
+    return m.group(1) if m else "Nicodelcampo/EdgeLab"
+
+
+def fuente_gh(dias: int = 2, base: str = "foundation/f0b-compatibility-probe") -> list:
+    """PR abiertos hacia `base` tocados en los últimos `dias`, con sus pre-registros (cabecera) y los factores que agregan.
+    Devuelve [{pr, rama, titulo, prereg: [{ruta, texto}], factores: [dict]}]. Lee solo lo que cada PR agrega bajo docs/research."""
+    repo, desde = _repo(), datetime.now(timezone.utc) - timedelta(days=dias)
+    actual = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    out = []
+    for pr in _gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100"):
+        if pr["head"]["ref"] == actual: continue
+        if datetime.fromisoformat(pr["updated_at"].replace("Z", "+00:00")) < desde: continue
+        prereg, factores = [], []
+        for f in _gh(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100"):
+            ruta = f["filename"]
+            if f.get("status") == "removed" or not ruta.startswith("docs/research/"): continue
+            if re.search(r"/PRE_?REGISTRO[^/]*\.md$", ruta):
+                try: texto = _gh(f"repos/{repo}/contents/{ruta}?ref={pr['head']['sha']}", crudo=True)[:2000]
+                except RuntimeError: texto = ""
+                prereg.append({"ruta": ruta, "texto": texto})
+            elif ruta.endswith("FACTORES.jsonl"):
+                for l in (f.get("patch") or "").splitlines():
+                    if l.startswith("+{"):
+                        try: factores.append(json.loads(l[1:]))
+                        except ValueError: pass
+        out.append({"pr": pr["number"], "rama": pr["head"]["ref"], "titulo": pr["title"], "prereg": prereg, "factores": factores})
+    return out
+
+
+def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
+    """Pre-registros y factores de otras ramas abiertas que se parecen a la idea (puntaje ≥ `minimo`).
+    Devuelve (líneas markdown, resumen corto para la línea final). Sin red o sin gh: lo dice y sigue."""
+    try: prs = (fuente or fuente_gh)()
+    except Exception as e:
+        return ["## Ramas abiertas (otras familias en curso)", "", f"- No se pudo consultar ({str(e)[:80]}). Mirá los PR abiertos a mano antes de pre-registrar.", ""], "sin consultar"
+    hits = []
+    for pr in prs:
+        for p in pr.get("prereg", []):
+            s = _puntaje(p["ruta"] + " " + p["texto"], ws)
+            if s >= minimo:
+                tit = next((l.lstrip("# ").strip() for l in p["texto"].splitlines() if l.startswith("#")), "")
+                hits.append((s, f"- PR {pr['pr']} (`{pr['rama']}`): `{p['ruta']}` — {tit[:100]}", f"{p['ruta'].split('/')[2]} (PR {pr['pr']})"))
+        for e in pr.get("factores", []):
+            s = _puntaje(" ".join(str(e.get(k, "")) for k in ("id", "factor", "resumen", "donde", "efecto")), ws)
+            if s >= minimo:
+                hits.append((s, f"- PR {pr['pr']}: factor **{e.get('estado', '?')}** `{e.get('id', '?')}` — {str(e.get('factor', e.get('resumen', '')))[:120]}",
+                             f"{e.get('id', '?')} (PR {pr['pr']})"))
+    hits.sort(key=lambda x: -x[0])
+    md = ["## Ramas abiertas (otras familias en curso)", "", f"PR abiertos revisados: {', '.join(str(p['pr']) for p in prs) or 'ninguno'}.", ""]
+    md += [h[1] for h in hits[:10]] or ["- Ninguna rama abierta pre-registró algo parecido."]
+    if hits: md.append("- Si es la misma idea: no la midas otra vez en otra familia; sumate a esa rama o esperá su resultado (cuenta como un solo ensayo).")
+    return md + [""], (", ".join(dict.fromkeys(h[2] for h in hits[:4])) or "ninguna")
+
+
+def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -> str:
     import familias as FA
     from existente import buscar
     ws = palabras(q); md = [f"# Antecedentes: «{q}»", ""]
@@ -70,7 +142,7 @@ def ficha(q: str, familia: str | None = None) -> str:
            for s, f in fam[:8] if s > 0]
     fac = sorted(((_puntaje(e.get("factor", e.get("resumen", "")) + " " + e.get("donde", "") + " " + e.get("efecto", ""), ws), e) for e in _jsonl(R / "FACTORES.jsonl")), key=lambda x: -x[0])
     md += ["", "## Factores relacionados (NO_REPETIR primero)", ""]
-    md += [f"- **{e['estado']}** `{e['id']}`: {e['factor']} — {e.get('siguiente', '')[:160]}"
+    md += [f"- **{e['estado']}** `{e['id']}`: {e.get('factor', e.get('resumen', ''))} — {e.get('siguiente', '')[:160]}"
            for s, e in sorted([x for x in fac[:12] if x[0] > 0], key=lambda x: (x[1]["estado"] != "NO_REPETIR", -x[0]))]
     docs = []
     for p in R.glob("**/*.md"):
@@ -93,13 +165,18 @@ def ficha(q: str, familia: str | None = None) -> str:
             md.append("- Todo pre-registro relacionado exige: `Cambio respecto a falla previa: <qué cambia estructuralmente>`.")
     except Exception:
         pass
+    corto = None
+    if ramas:
+        bloque, corto = ramas_abiertas(ws, fuente)
+        md += [""] + bloque
     nr = [e["id"] for s, e in fac[:12] if s > 0 and e["estado"] == "NO_REPETIR"]
     md += ["", f"Antecedentes: «{q}» — familias parecidas: {', '.join(f['familia'] for s, f in fam[:3] if s > 0) or 'ninguna'}; "
-               f"NO_REPETIR: {', '.join(nr[:4]) or 'ninguno'}; código: {', '.join(r['ref'] for r in buscar(q, k=3)) or '—'}"]
+               f"NO_REPETIR: {', '.join(nr[:4]) or 'ninguno'}; código: {', '.join(r['ref'] for r in buscar(q, k=3)) or '—'}"
+               + (f"; ramas abiertas: {corto}" if corto is not None else "")]
     return "\n".join(md) + "\n"
 
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     fam = sys.argv[sys.argv.index("--familia") + 1] if "--familia" in sys.argv else None
-    print(ficha(a[0] if a and a[0] != fam else "", fam))
+    print(ficha(a[0] if a and a[0] != fam else "", fam, ramas="--sin-ramas" not in sys.argv))

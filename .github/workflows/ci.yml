@@ -6,7 +6,7 @@ name: CI
 #
 # Este workflow NO ejecuta ninguna medicion de research: los scripts de diag/
 # requieren data/ (gitignoreado, dato local) y abortan solos si no lo
-# encuentran. Corre la suite de tests y nada mas.
+# encuentran. Verifica que los indices generados esten al dia y corre la suite de tests; nada mas.
 
 on:
   push:
@@ -48,6 +48,11 @@ jobs:
         run: |
           python -c "import sys, platform; print(sys.version); print(platform.platform())"
           pip freeze | sha256sum
+
+      # Los índices y documentos generados (config/indices.json) tienen que estar al día: el paso los regenera, lista los que
+      # cambiaron y los deja como estaban. Para arreglarlo: python tools/indices.py --write y commitear.
+      - name: Generated indexes up to date
+        run: python tools/indices.py --check
 
       # pyproject.toml ya fija testpaths=["tests"] y pythonpath=["."].
       # Los tests que necesitan data/ estan marcados skip por si mismos.

@@ -26,7 +26,7 @@ docs/COMPONENT_KAGGLE.md,docs,,,0,"Kaggle: infraestructura, QA y acceso de resea
 docs/COMPONENT_MEMORY.md,docs,,,0,Memoria y controles: responsabilidades y acceso
 docs/CONTRATO_ANALIZADOR_PRED-004.md,docs,,,0,"Contrato del analizador de PRED-004 — **v5**, re-congelado 2026-08-05"
 docs/CORRECCION_ALTURA_ZONA_2026-08-10.md,docs,2026-08-10,,0,CORRECCIÓN — dos defectos en la geometría de las zonas nulas de F1.1
-docs/CURRENT.md,docs,2026-12-08,"VIGENTE (L0, se actualiza en cada cambio de estado)",0,CURRENT — estado vivo
+docs/CURRENT.md,docs,2026-12-11,"VIGENTE (L0, se actualiza en cada cambio de estado)",0,CURRENT — estado vivo
 docs/D2_VERSIONAR_ORACULOS_ANALISIS.md,docs,2026-08-06,"análisis, no decisión. Preparado mientras corre la curva.",0,D2 — ¿versionar los oráculos? Análisis para decisión de Nico
 docs/D3_CENSO_AUTORITATIVO_PRIMEROS_TOQUES.md,docs,2026-08-05,,0,D3 y el censo autoritativo — **cinco de seis no pueden entrar; queda UNO**
 docs/DATA_CONSUMER_MATRIX.md,docs,,,0,Entradas de datos y cobertura del gate
@@ -41,6 +41,7 @@ docs/DECISIONES_20261108.md,docs,2026-11-08,"VIGENTE — decisiones de Nico del 
 docs/DECISIONES_20261126.md,docs,2026-11-26,"VIGENTE — decisión de Nico, registrada por el agente.",0,Decisiones del 2026-11-26: carteras por suma de estrategias decorrelacionadas y adaptación estructural al presente
 docs/DECISIONES_20261208.md,docs,2026-12-08,VIGENTE — siete decisiones pendientes que Nico delegó en la sesión en la nube el,0,Decisiones del 2026-12-08 (delegadas por Nico: «Decidí todo»)
 docs/DESDE_DONDE_20261205.md,docs,2026-12-05,VIGENTE — mapa único de arranque para Nico y cualquier sesión (Antigravity o Cla,0,"EdgeLab — Punto de Partida Integrado (""Desde Dónde"", 2026-12-05)"
+docs/DOCTRINA_UNICA_BORRADOR_20261211.md,docs,2026-12-11,"BORRADOR para que Nico decida. No reemplaza, no modifica y no deroga nada. Manda",0,"Doctrina única de EdgeLab: North Star y enmiendas en un solo texto (BORRADOR, 2026-12-11)"
 docs/DOCUMENTATION_PROTOCOL.md,docs,2026-10-14,VIGENTE,0,Protocolo de documentación de EdgeLab
 docs/ENTREGA_CENSO_TASA_SENALES_COMPLETO.md,docs,,,0,Entrega — censo de tasa de señales sobre el universo COMPLETO
 docs/ENVIRONMENT.md,docs,,,0,Entorno de la base de producto
@@ -50,7 +51,7 @@ docs/ESTADO_2026-08-07_TRASPASO.md,docs,2026-08-07,,0,Estado al 2026-08-07 — t
 docs/ESTADO_2026-08-09_EMPEZAR_ACA.md,docs,2026-08-09,,0,EMPEZAR ACÁ — estado al 2026-08-09
 docs/ESTADO_2026-08-10_EMPEZAR_ACA.md,docs,2026-08-10,,0,EMPEZAR ACÁ — estado canónico al 2026-08-10
 docs/ESTADO_PRODUCCION.md,docs,,VIGENTE (GENERADO con python tools/estado_produccion.py --write desde config/cue,0,Estado de producción
-docs/ESTADO_VIVO.md,docs,2026-12-09,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
+docs/ESTADO_VIVO.md,docs,2026-12-12,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
 docs/ESTADO_Y_PENDIENTES.md,docs,,,0,Estado y pendientes de EdgeLab — repo y Kaggle
 docs/EXPORT_REQUISITOS.md,docs,,,0,Requisitos de export — qué tiene que cumplir un parquet para entrar
 docs/F0.2_CENSO_ZONAS_RESULTADO_2026-08-10.md,docs,2026-08-10,,0,F0.2 — censo completo de zonas · RESULTADO
@@ -219,7 +220,7 @@ docs/campaigns/CAMP-002_kronos_regime_filter.md,docs/campaigns,2026-07-26,"PRE-R
 docs/campaigns/INDEX.md,docs/campaigns,,,0,Índice de campañas
 docs/campaigns/TICKBAR-001_captura_nt8.md,docs/campaigns,,,0,TICKBAR-001 — instrucciones EXACTAS de captura en NT8
 docs/campaigns/TICKBAR-001_paridad_en_barras_de_tick.md,docs/campaigns,,"ABIERTA (diagnóstico), 2026-07-25.",0,TICKBAR-001 — Paridad en barras de TICK (desbloqueo de BigTrap2)
-docs/cartera/CANASTAS_VIGENTES.md,docs/cartera,,VIGENTE (GENERADO por python tools/canastas_vigentes.py --write de los archivos ,0,"Canastas vigentes — qué se opera, con qué evidencia y cómo auditarlo"
+docs/cartera/CANASTAS_VIGENTES.md,docs/cartera,,VIGENTE (GENERADO por python tools/canastas_vigentes.py --write; no editar a man,0,"Canastas vigentes — qué se opera, con qué evidencia y cómo auditarlo"
 docs/cartera/EDGES_PROBABLES.md,docs/cartera,,VIGENTE (GENERADO por python tools/edges_probables.py --write de config/cartera/,0,"Edges probables — qué se opera y con cuánto, por probabilidad posterior"
 docs/cartera/ESTRATEGIAS_CANDIDATAS.md,docs/cartera,,VIGENTE — índice para cualquier agente o persona que lea EdgeLab.,0,"Estrategias candidatas: dónde está cada una, con qué evidencia y cómo se ejecuta (2026-11-20)"
 docs/data_catalog/AUDITORIA_CONSOLIDADOS_20261014.md,docs/data_catalog,2026-10-14,NO verificados. Los datasets no aparecen en la cuenta nicolasbuttaro (40 dataset,0,Auditoría de los 7 datasets «consolidated» anunciados el 2026-10-13 (otro agente)
@@ -240,6 +241,8 @@ docs/event_identity_v2.md,docs,,implementado en Python; probe NT8 pendiente de c
 docs/execution_simulator_spec.md,docs,,,0,Spec del simulador de ejecución mínimo (CAMP-001)
 docs/external_model_contract.md,docs,2026-07-26,,0,Contrato de features de modelos EXTERNOS pre-entrenados
 docs/forward/FLUJO_SEMANAL.md,docs/forward,,VIGENTE — procedimiento operativo. Es el paso 1 de docs/research/revision_motor_,0,Flujo semanal y mensual del forward (2026-11-30)
+docs/forward/KAGGLE_FORWARD.md,docs/forward,,VIGENTE — procedimiento operativo. Nico pidió (2026-12-11) no tener que correr n,0,"Forward y motor en Kaggle, sin la PC (2026-12-11)"
+docs/forward/REGENERACION_MOTOR_20270101.md,docs/forward,2027-01-01,"VIGENTE — procedimiento operativo (item 6 del handoff, docs/research/HANDOFF_PLA",0,Regeneración del motor V3-C el 1 de enero de 2027 (2026-12-11)
 docs/foundation/F0B_COMPATIBILITY_REPORT.md,docs/foundation,,,0,F0B — Compatibility Probe + Entorno Reproducible (EdgeLab core + NT8 Bridge)
 docs/foundation/SCOPE.md,docs/foundation,,,0,EdgeLab — Project Scope Charter & Roadmap
 docs/holdout_access_log.md,docs,,,0,Log de acceso al holdout (append-only)
@@ -440,6 +443,8 @@ docs/research/AVZVOL_ZONE_NEGATIVE_TAPE_20261010.md,AVZVOL,2026-10-10,,0,"AVZVOL
 docs/research/B9_CONTEXTO_BT2_ABSORPTION_2026-08-23.md,B9,2026-08-23,,0,"B-9 — dinámica de `a_thr`, tick rate y spread sobre 115 sesiones"
 docs/research/B9_Y_NRAND_SOBRE_152_2026-08-23.md,B9,2026-08-23,,0,"B-9, capacidad `N_RAND` y auditoría de rolls sobre el universo enmendado"
 docs/research/BANCO_DE_EVENTOS.md,BANCO,,"VIGENTE (2026-11-10, pedido de Nico: «que pase a ser una estructura central en E",0,"Banco de eventos — muchos experimentos, poca multiplicidad"
+docs/research/BANCO_PLANTADO_MEDIDO_Y_NO_MEDIDO.md,BANCO,,VIGENTE — registro vivo (sólo se agrega). Fecha: 2026-12-11. Familia / módulo: d,0,Banco de señales plantadas — registro MEDIDO / NO MEDIDO
+docs/research/BANCO_PLANTADO_RESULTADOS_20261211.md,BANCO,2026-12-11,PROVISIONAL — calibración del PROCESO (qué detecta cada generador cuando la seña,0,"Banco de señales plantadas, prior del zoológico y metamodelo de replicabilidad — resultados (2026-12-11)"
 docs/research/BIGTRAP2_DISTANCE_MATCHED_NULL_PROTOCOL_2026-08-11.md,BIGTRAP2,2026-08-11,PREREGISTERED_NOT_RUN,0,BigTrap2 — adjudicación con nulo exactamente igualado por geometría
 docs/research/BIGTRAP2_F210_REGIME_WINDOW_PROTOCOL_2026-08-13.md,BIGTRAP2,2026-08-13,PREREGISTERED_NOT_RUN,0,F2.10 — Ventana de régimen después de una vela extrema (2026-08-13)
 docs/research/BIGTRAP2_F28_DISTANCE_COVERAGE_PROTOCOL_2026-08-13.md,BIGTRAP2,2026-08-13,PREREGISTERED_NOT_RUN,0,"F2.8 — Atlas de distancia, ancla, cobertura y residuales (2026-08-13)"
@@ -766,6 +771,7 @@ docs/research/ORB_CFD_5_15_30_AVANCE_20261108.md,ORB,2026-11-08,EXPLORATORIO COM
 docs/research/ORB_CFD_5_15_30_MANIFIESTO_20261108.md,ORB,2026-11-08,PRE-REGISTRO EXPLORATORIO — fijado antes de medir CFD,0,ORB USATECH CFD — tres cajas y filtros
 docs/research/ORB_NQ_FILTROS_AVANCE_20261108.md,ORB,2026-11-08,"PROVISIONAL — E0 COMPLETO, NO CONGELAR; P&L NO MEDIDO",0,"Avance — ORB NQ 5, 15 y 30 con filtros"
 docs/research/ORB_NQ_FILTROS_MANIFIESTO_20261108.md,ORB,2026-11-08,"VIGENTE — APROBADO POR NICO, LANZAMIENTO CONDICIONADO A GUARDAS",0,"ORB NQ — propuesta para 5, 15 y 30 minutos con filtros"
+docs/research/ORDEN_MERGE_20261211.md,ORDEN,2026-12-11,PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil,0,Orden de merge de los PR abiertos del 2026-12-11
 docs/research/OVERNIGHT_MASTER_REPORT_20260919.md,OVERNIGHT,2026-09-19,,0,EdgeLab — Informe Maestro de Ejecución Nocturna (2026-09-19)
 docs/research/P16_REPLICA_AUDITOR_2026-08-14.md,P16,2026-08-14,,0,P-16 — Réplica de paridad del auditor externo (sandbox) — 2026-08-14
 docs/research/P47_MARCO_PISO_SESIONES_2026-08-19.md,P47,2026-08-19,,0,"P-47 — marco para decidir el piso de sesiones (research, 2026-08-19)"
@@ -966,6 +972,7 @@ docs/research/amarilla_m1_20261115/RESULTADO.md,docs/research/amarilla_m1_202611
 docs/research/anclaje_proxy_20261118/PREREGISTRO.md,docs/research/anclaje_proxy_20261118,,PRE-REGISTRO — commiteado y contado antes de correr.,0,"Proxy de gamma desde 2006 («anclaje») y el filtro de exclusión en T + Franklin + SOM: diseño completo antes de tocar retornos (pre-registro,"
 docs/research/anclaje_proxy_20261118/RESULTADO.md,docs/research/anclaje_proxy_20261118,,RESULTADO — la lectura de 2006–2011 NO se abrió: la guarda K49 la bloqueó (poten,0,Proxy de gamma desde 2006 y el filtro de exclusión: resultado (2026-11-18)
 docs/research/anuncios_macro_20261212/PREREGISTRO.md,docs/research/anuncios_macro_20261212,,PRE-REGISTRO. 1 prueba. Familia nueva ANUNCIOS_MACRO. Etapa EF2: primera lectura,0,"ANUNCIOS-MACRO — prima de los días de CPI, PPI y empleo en índices de EE. UU. (pre-registro, 2026-12-12)"
+docs/research/archivo_ramas_20261211/README.md,docs/research/archivo_ramas_20261211,,"VERIFICADO, BORRADO PENDIENTE. El borrado desde la sesión de Claude Duet fue rec",0,Archivo de ramas del 2026-12-11
 docs/research/areas_expansion_20261022/AREAS_EXP_1_MEDIDO_Y_NO_MEDIDO.md,docs/research/areas_expansion_20261022,,"VIGENTE — 0 confirmadas. U1-B refutada en NQ; U1-CRUZADO (señal del CFD, operaci",0,"AREAS-EXP-1 (áreas de zonas LUX-IMB) — qué está medido y qué NO (registro vivo, desde 2026-10-22)"
 docs/research/areas_expansion_20261022/MANIFIESTO_DESC_AREAS_EXP_1.md,docs/research/areas_expansion_20261022,,VIGENTE — OK de Nico el 2026-10-22 («ya te doy el OK»). Réplica decidida antes d,0,"Manifiesto — AREAS-EXP-1, corrida de descubrimiento con desenlaces (DESC)"
 docs/research/areas_expansion_20261022/SPEC_AREAS_EXPANSION_V1.md,docs/research/areas_expansion_20261022,,"VIGENTE v1.3 (revisión del 2026-10-22; ningún desenlace mirado). Pedido de Nico,",0,"AREAS-EXP-1 — Áreas de zonas OG/VI, expansión y regreso: especificación exacta (v1)"
@@ -1226,6 +1233,7 @@ docs/research/censo_prop_swing_intradia_20261206/RESULTADO.md,docs/research/cens
 docs/research/cme_equity_index_calendar_20260902/README.md,docs/research/cme_equity_index_calendar_20260902,,,0,Calendario CME Equity Index con evidencia — 2026-09-02
 docs/research/combinacion_terminal_20261206/PREREGISTRO.md,docs/research/combinacion_terminal_20261206,,PRE-REGISTRO — Etapa EF4 (lectura única observacional de vigilancia/tamaño en TE,0,"COMBINACION_HIBRIDA_TERMINAL: Lectura Única de Vigilancia/Tamaño en `TERMINAL >= 2026-10-01` (`Carril2 + INTRADIA8`, pre-registro, 2026-12-0"
 docs/research/combinacion_terminal_20261206/RESULTADO.md,docs/research/combinacion_terminal_20261206,,RESULTADO — Etapa EF4 pre-registrada en [PREREGISTRO.md](PREREGISTRO.md) (1 lect,0,"COMBINACION_HIBRIDA_TERMINAL: Lectura Única `2026-10-01 → 2026-11-23` (resultado, 2026-12-06)"
+docs/research/conclusiones_revisadas_20261211/REVISION.md,docs/research/conclusiones_revisadas_20261211,2026-12-11,"PROPUESTA — revisión de lectura, no prueba: no lee precios, no suma ensayos al c",0,Revisión de conclusiones viejas con lo que se midió el 2026-12-11
 docs/research/confianza_sin_forward_20261127/DATOS_PARA_LO_PENDIENTE.md,docs/research/confianza_sin_forward_20261127,,"REFERENCIA — búsqueda y verificación de acceso, sin descargar series completas n",0,"Datos para lo que quedó pendiente de CONFIANZA-SIN-FORWARD (relevamiento, 2026-11-27)"
 docs/research/confianza_sin_forward_20261127/PREREGISTRO.md,docs/research/confianza_sin_forward_20261127,,PRE-REGISTRO — antes de calcular cualquier R. Lo único mirado: calidad de datos ,0,"CONFIANZA-SIN-FORWARD: subir o bajar la confianza en Carril 2 con datos que nadie miró (pre-registro, 2026-11-27)"
 docs/research/confianza_sin_forward_20261127/RESULTADO.md,docs/research/confianza_sin_forward_20261127,,RESULTADO — campaña EF3 pre-registrada en [PREREGISTRO.md](PREREGISTRO.md) (ecda,0,"CONFIANZA-SIN-FORWARD: qué sube y qué baja la confianza sin esperar forward (resultado, 2026-11-27)"
@@ -1342,6 +1350,7 @@ docs/research/donch_transfer_20261209/RESULTADO.md,docs/research/donch_transfer_
 docs/research/donch_transfer_20261209/RESULTADO_CRIPTO_M1.md,docs/research/donch_transfer_20261209,,RESULTADO. Pre-registro PREREGISTRO_CRIPTO_M1.md; datos tools/binance_m1.py (BTC,0,DONCH-CRIPTO-M1: resultado (2026-12-09)
 docs/research/dos_meses_tercero_20261208/PREREGISTRO.md,docs/research/dos_meses_tercero_20261208,,"PRE-REGISTRO — EF2 (exploratorio, sólo meses DESC de A5; REP, HOLDOUT, EMBARGO y",0,"DOS_MESES_TERCERO: ¿lo que se ve increíble en dos meses de backtest conserva algo en el tercero? Cinco niveles de rigor (pre-registro, 2026-"
 docs/research/dos_meses_tercero_20261208/RESULTADO.md,docs/research/dos_meses_tercero_20261208,,"RESULTADO — EF2, pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (familia DOS",0,DOS_MESES_TERCERO: lo que brilla en dos meses no gana en el tercero; lo poco que se conserva es elegir reglas que pagan menos fricción (resu
+docs/research/dukascopy_cobertura_20261211/COBERTURA.md,docs/research/dukascopy_cobertura_20261211,,sondeo indirecto. Desde la nube de Claude el datafeed de Dukascopy (datafeed.duk,0,"Cobertura de Dukascopy contra lo que ya está en Kaggle (2026-12-11, item 11 del plan)"
 docs/research/edge_brain/HIPOCAMPO.md,docs/research/edge_brain,,,0,Ledger de experimentos — Hipocampo EdgeLab
 docs/research/edgereplica_usatech/PREREG.md,docs/research/edgereplica_usatech,,,0,EdgeReplica (60 reglas) sobre USATECH CFD Dukascopy — pre-registro 2026-10-18
 docs/research/edgereplica_usatech/RESULTADO.md,docs/research/edgereplica_usatech,,,0,EdgeReplica (60 reglas) sobre USATECH CFD — resultado 2026-10-18
@@ -1475,6 +1484,9 @@ docs/research/flujos_macro_20261119/DISENO.md,docs/research/flujos_macro_2026111
 docs/research/flujos_macro_20261119/PREREGISTRO.md,docs/research/flujos_macro_20261119,,PRE-REGISTRO — se commitea antes de calibrar y de correr.,0,"FLUJOS-MACRO: ocho reglas de flujos institucionales, volatilidad implícita CBOE y sesgos de calendario/oro en M1 de ES, NQ, YM y GC 2006–202"
 docs/research/flujos_macro_20261119/RESULTADO.md,docs/research/flujos_macro_20261119,,"RESULTADO — pre-registro PREREGISTRO.md (16 pruebas en FLUJOS_MACRO_A5, linaje e",0,"FLUJOS-MACRO (Carril 1): FM1 y FM2 tienen bruto real pero neto negativo; REP sin potencia (resultado, 2026-11-19)"
 docs/research/flujos_macro_20261119/descartada_calib_v1/LEEME.md,docs/research/flujos_macro_20261119/descartada_calib_v1,,ARCHIVO — calibración de FLUJOS-MACRO con el código anterior a la corrección K53,0,
+docs/research/forward_eproceso_20261211/CHEQUEO_INGESTA.md,docs/research/forward_eproceso_20261211,,,0,Chequeo de la ingesta diaria (2026-12-11)
+docs/research/forward_eproceso_20261211/PREREGISTRO.md,docs/research/forward_eproceso_20261211,,"PRE-REGISTRO — firmado por Nico el 2026-12-11 («si firmá»): aprobó las cotas, lo",0,"FORWARD-EPROCESO: vigilancia semanal con e-proceso del motor V3-C, Tesoros fin de mes y la fábrica de primas sobre el diario sellado (pre-re"
+docs/research/forward_reversion_indices_20261211/PREREGISTRO.md,docs/research/forward_reversion_indices_20261211,,"PRE-REGISTRO. Decidido por Claude según el referente, por delegación de Nico del",0,"FORWARD-REVERSION-INDICES: reversión corta diaria en índices (Connors), sólo en forward con e-proceso (pre-registro, 2026-12-11)"
 docs/research/franklin_confirmacion_20261118/PREREGISTRO.md,docs/research/franklin_confirmacion_20261118,,PRE-REGISTRO — se commitea y se cuenta antes de correr.,0,"Franklin en instrumentos nunca medidos: YM, MidCap (EMD), Russell (RTY) y oro (GC) (pre-registro, 2026-11-18)"
 docs/research/franklin_confirmacion_20261118/RESULTADO.md,docs/research/franklin_confirmacion_20261118,,"RESULTADO — Franklin: NO_CONFIRMADA por la regla pre-registrada (59,7 % de instr",0,"Punto 1: canasta T + Franklin (+ SOM) — exploración y confirmación de Franklin en instrumentos nunca medidos (resultado, 2026-11-18)"
 docs/research/frentes_ortogonales_20261127/PREREGISTRO.md,docs/research/frentes_ortogonales_20261127,,PREREGISTRO — campaña pre-registrada antes de ejecutar run_o(qty=1) en 2018–2026,0,"FRENTES-ORTOGONALES-20261127: FundedSync O (1 micro fijo) y Compresión de Volatilidad Global en M1DK (pre-registro, 2026-11-27)"
@@ -1621,6 +1633,7 @@ docs/research/ideas_externas/reels/myles_vp3.md,docs/research/ideas_externas/ree
 docs/research/impulso_esfuerzo_picos_20261202/PREREGISTRO.md,docs/research/impulso_esfuerzo_picos_20261202,,preregistrado,0,Pre-registro — IMP-ESF-PICOS Asimetría de Esfuerzo Interno y Picos como Objetivo (2026-12-02)
 docs/research/indagacion_n0_segundo_intento_20261208/INFORME_INDAGACION_N0.md,docs/research/indagacion_n0_segundo_intento_20261208,,,0,Indagación Forense: `N0_r2_ah2_d0_CONF_2R` (`SEGUNDO_INTENTO`) + Transferencia Limpia `ES` / `YM`
 docs/research/informe_auditoria_f27.md,INFORME,,,0,Informe Técnico de Auditoría: Implementación y Validación F2.7 (Nulo Local por Reflexión v2)
+docs/research/integridad_grafo_20261211/PROPAGACION.md,docs/research/integridad_grafo_20261211,,"INFORME, con las decisiones de K69 y K71 aplicadas al registro el mismo día (§5)",0,Propagación de K66–K72 por el grafo de integridad (2026-12-11)
 docs/research/intento_fallido_20261103/PREREGISTRO_IF_HACIA.md,docs/research/intento_fallido_20261103,,"PRE-REGISTRO (commiteado antes de correr). Referente docs/NORTH_STAR.md, cuerpo ",0,"Pre-registro: INTENTO-FALLIDO-HACIA (Nico, 03/11/2026)"
 docs/research/intento_fallido_20261103/PREREGISTRO_IF_HACIA_CONFIRMACION.md,docs/research/intento_fallido_20261103,,"PRE-REGISTRO (commiteado antes de correr). Referente docs/NORTH_STAR.md, cuerpo ",0,Pre-registro: confirmación del filtro de INTENTO-FALLIDO-HACIA (03/11/2026)
 docs/research/intento_fallido_20261103/PREREGISTRO_INTENTO_FALLIDO.md,docs/research/intento_fallido_20261103,,"PRE-REGISTRO (commiteado antes de correr). Referente: docs/NORTH_STAR.md, cuerpo",0,"Pre-registro: INTENTO-FALLIDO (idea de Nico, 03/11/2026)"
@@ -1658,6 +1671,9 @@ docs/research/literatura/microestructura.md,docs/research/literatura,,,0,Literat
 docs/research/literatura/momentum_intradia.md,docs/research/literatura,,,0,Literatura — momentum_intradia (generado 2026-10-05)
 docs/research/literatura/regimenes.md,docs/research/literatura,,,0,Literatura — regimenes (generado 2026-10-05)
 docs/research/literatura/validacion.md,docs/research/literatura,,,0,Literatura — validacion (generado 2026-10-05)
+docs/research/literatura_subasta_tesoro_20261211/MEDIDO_Y_NO_MEDIDO.md,docs/research/literatura_subasta_tesoro_20261211,,,0,SUBASTA_TESORO: registro MEDIDO / NO MEDIDO
+docs/research/literatura_subasta_tesoro_20261211/PREREGISTRO.md,docs/research/literatura_subasta_tesoro_20261211,,"PRE-REGISTRO — EF3, 2 pruebas (familia SUBASTA_TESORO), escrito y committeado an",0,"SUBASTA_TESORO: el ciclo de subastas del Tesoro (Lou, Yan y Zhang 2013) en ZN y ZB (pre-registro, 2026-12-11)"
+docs/research/literatura_subasta_tesoro_20261211/RESULTADO.md,docs/research/literatura_subasta_tesoro_20261211,,"RESULTADO — EF3 pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (2 pruebas, f",0,"SUBASTA_TESORO: la venta previa a las subastas no paga y la recuperación posterior es el fin de mes, no la subasta (resultado, 2026-12-11)"
 docs/research/lucid_guia_20261119/CUMPLIMIENTO.md,docs/research/lucid_guia_20261119,,"VIGENTE — revisión de reglas contra las estrategias (descriptivo; no mide edges,",0,LucidFlex: ¿incumplen alguna regla las canastas y la forma de operar? (2026-11-19)
 docs/research/lucid_guia_20261119/RESULTADO.md,docs/research/lucid_guia_20261119,,"VIGENTE — cálculo descriptivo sobre operaciones ya medidas (no elige reglas, no ",0,"LucidFlex con el marco de la guía: EV por examen, tiempos para pasar o quemar, y la cartera con el máximo de 5 fondeadas (2026-11-19)"
 docs/research/lucid_guia_20261119/RESULTADO_PERIODO_Y_MINIS.md,docs/research/lucid_guia_20261119,,"VIGENTE — cálculo descriptivo sobre operaciones ya medidas (no elige reglas, no ",0,LucidFlex: el tramo 2025-08 → 2026-09 y operar minis en vez de micros (2026-11-19)
@@ -1750,6 +1766,7 @@ docs/research/macro_literatura_20261114/PREREGISTRO.md,docs/research/macro_liter
 docs/research/macro_literatura_20261114/RESULTADO.md,docs/research/macro_literatura_20261114,,RESULTADO (EF3). Pre-registro: PREREGISTRO.md (con la nota de la v1 descartada p,0,"Ideas de la literatura medidas directo — resultado (v2, 2026-11-15)"
 docs/research/macro_risk_premia_20261127/PREREGISTRO.md,docs/research/macro_risk_premia_20261127,,PREREGISTRO — campaña pre-registrada antes de descargar las series de Yahoo adjc,0,"MACRO-RISK-PREMIA: 5 Primas de Riesgo y Momentum Multi-Clase sobre ETFs Ajustados (`2006–2026-09`) (pre-registro, 2026-11-27)"
 docs/research/macro_risk_premia_20261127/RESULTADO.md,docs/research/macro_risk_premia_20261127,,RESULTADO — campaña pre-registrada en [PREREGISTRO.md](PREREGISTRO.md) (6 prueba,0,"MACRO-RISK-PREMIA: 5 Primas Estructurales sobre ETFs Ajustados (`2006–2026-09`, resultado 2026-11-27)"
+docs/research/mapa_estado_20261212/MAPA_ESTADO.md,docs/research/mapa_estado_20261212,,VIGENTE (corte 2026-12-12 00:20 UTC). Fuente en el repo de la sección 0 del Doc ,0,Mapa de estado de EdgeLab: lo que cambió el 11 de diciembre (PR 205 a 215)
 docs/research/mejora_estrategias_20261116/CRITERIOS_Y_PLAN.md,docs/research/mejora_estrategias_20261116,,VIGENTE — pre-registro del programa de mejora. Pedido de Nico: «definí criterios,0,"Cómo mejorar una estrategia sin engañarnos: criterios, método y plan (2026-11-16)"
 docs/research/mejora_sf_20261119/PREREGISTRO.md,docs/research/mejora_sf_20261119,,PRE-REGISTRO — se commitea antes de correr.,0,"MEJORA-SF: mejorar la curva de SOM y Franklin con filtros causales con mecanismo, elegidos en DESC y confirmados en REP (pre-registro, 2026-"
 docs/research/mejora_sf_20261119/PREREGISTRO_CONF.md,docs/research/mejora_sf_20261119,,PRE-REGISTRO — se commitea antes de correr.,0,"MEJORA-SF-CONF: confirmar «Franklin en días volátiles» en YM, EMD y RTY (pre-registro, 2026-11-19)"
@@ -2274,6 +2291,10 @@ docs/research/tori_trend_20261029/embudo/TORI-GC/MEDIDO.md,docs/research/tori_tr
 docs/research/tori_trend_20261029/embudo/TORI-NQ/MEDIDO.md,docs/research/tori_trend_20261029/embudo/TORI-NQ,,,0,
 docs/research/transfer_rty_emd_20261119/PREREGISTRO.md,docs/research/transfer_rty_emd_20261119,,PRE-REGISTRO — se commitea antes de correr.,0,"TRANSFER-RTY-EMD: Z (FundedSync) y compresión de volatilidad (VZ) en Russell y MidCap, sólo meses DESC (pre-registro, 2026-11-19)"
 docs/research/transfer_rty_emd_20261119/RESULTADO.md,docs/research/transfer_rty_emd_20261119,,"RESULTADO — pre-registro PREREGISTRO.md (1 prueba en FUNDEDSYNC, 1 en CARRIL2_A5",0,"TRANSFER-RTY-EMD: Z y la compresión de VIX tienen el mismo signo en Russell y MidCap, pero sin significancia en DESC (resultado, 2026-11-19)"
+docs/research/transferencia_generador_20261211/MEDIDO_Y_NO_MEDIDO.md,docs/research/transferencia_generador_20261211,,,0,TRANSFERENCIA_GENERADOR: registro MEDIDO / NO MEDIDO
+docs/research/transferencia_generador_20261211/PREREGISTRO.md,docs/research/transferencia_generador_20261211,,"PRE-REGISTRO — EF3, 2 pruebas (familia TRANSFERENCIA_GENERADOR), escrito y commi",0,"TRANSFERENCIA_GENERADOR: dos mecanismos del libro, congelados, en los futuros donde nunca se midieron (pre-registro, 2026-12-11)"
+docs/research/transferencia_generador_20261211/RESULTADO.md,docs/research/transferencia_generador_20261211,,"RESULTADO — EF3 pre-registrado en [PREREGISTRO.md](PREREGISTRO.md) (2 pruebas, f",0,TRANSFERENCIA_GENERADOR: resultado en DESC (2026-12-11)
+docs/research/transferencia_generador_20261211/TASA_BASE_TRANSFERENCIA.md,docs/research/transferencia_generador_20261211,,"DIAGNÓSTICO descriptivo, no prueba: no lee precios ni suma ensayos. Fuente: docs",0,"TRANSFERENCIA_GENERADOR: tasa base de la transferencia y cola pendiente (diagnóstico, 2026-12-11)"
 docs/research/transferencia_multiactivo_20261108/PREREGISTRO.md,docs/research/transferencia_multiactivo_20261108,,"PRE-REGISTRO (commiteado antes de lanzar; Nico: «Sí, armala»). Referente docs/NO",0,Pre-registro: TRANSFERENCIA-MULTIACTIVO — reglas congeladas en 10 activos (08/11/2026)
 docs/research/transferencia_multiactivo_20261108/RESULTADO.md,docs/research/transferencia_multiactivo_20261108,,"RESULTADO (pre-registro PREREGISTRO.md; datos RESULTADO.json, operaciones en ope",0,Resultado: TRANSFERENCIA-MULTIACTIVO (08/11/2026)
 docs/research/triage_ideas_20261212/MEDIDO_Y_NO_MEDIDO.md,docs/research/triage_ideas_20261212,,VIGENTE — registro vivo de qué técnica de triage está medida en EdgeLab y cuál n,0,Triage de ideas — medido y no medido (2026-12-12)

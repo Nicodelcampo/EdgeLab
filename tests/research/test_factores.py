@@ -14,7 +14,11 @@ def test_documento_generado_al_dia_y_evidencia_existe():
     assert F.SALIDA.read_text(encoding="utf-8") == F.markdown(), "correr: python tools/factores.py --write"
     es = F.cargar(); assert es and len({e["id"] for e in es}) == len(es)
     for e in es:
-        assert e["estado"] in F.ESTADOS and e["siguiente"].strip()
+        faltan = [c for c in F.CAMPOS if c not in e]
+        assert not faltan, (f"{e['id']}: le faltan {faltan}. No se edita la línea: se agrega una entrada nueva con `reemplaza` "
+                            "(python tools/factores.py agregar entrada.json)")
+        assert e["estado"] in F.ESTADOS, f"{e['id']}: estado {e['estado']!r} no existe ({', '.join(F.ESTADOS)})"
+        assert e["siguiente"].strip()
         for p in e["evidencia"]: assert (ROOT / p).exists(), f"{e['id']}: falta {p}"
 
 
@@ -78,3 +82,14 @@ def test_ninguna_entrada_se_reemplaza_a_si_misma():
     from pathlib import Path
     es = [json.loads(l) for l in (Path(__file__).resolve().parents[2] / "docs/research/FACTORES.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert not [e["id"] for e in es if e.get("reemplaza") == e["id"]]
+
+
+def test_ninguna_entrada_se_reemplaza_dos_veces():
+    """Dos ramas que corrigen la misma entrada por separado dejan dos versiones vigentes al unirse (FACTORES.jsonl se une por
+    líneas, .gitattributes merge=union): hay que quedarse con una, con una entrada nueva que reemplace a la que sobra."""
+    from collections import Counter
+    es = [json.loads(l) for l in F.LIBRO.read_text(encoding="utf-8").splitlines() if l.strip()]
+    dobles = [k for k, n in Counter(e["reemplaza"] for e in es if e.get("reemplaza")).items() if n > 1]
+    assert not dobles, f"entradas reemplazadas más de una vez: {dobles}"
+    ids = [e["id"] for e in es]
+    assert len(ids) == len(set(ids)), f"ids repetidos en el libro: {[k for k, n in Counter(ids).items() if n > 1]}"
