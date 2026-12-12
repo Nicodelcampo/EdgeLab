@@ -18,7 +18,28 @@ from pathlib import Path
 MERCADOS = ("ES", "NQ", "YM", "RTY", "EMD", "6E", "6B", "ZN", "ZB", "GC", "SI", "HG", "CL", "NG")
 
 CUERPO = r'''
+import datetime as dt, glob, hashlib, json, os
+import numpy as np, pandas as pd, pyarrow as pa, pyarrow.dataset as pds, pyarrow.parquet as pq
+assert hashlib.sha256(json.dumps(TRAMOS, separators=(',', ':')).encode()).hexdigest()[:16] == __HUELLA__, 'texto alterado'
+OUT = os.environ.get('SALIDA', '/kaggle/working'); ENTRADA = os.environ.get('ENTRADA', '/kaggle/input')
 MERCADOS_RECORTE = __MERCADOS__
+
+def fecha_operativa(idx):
+    t = pd.DatetimeIndex(idx) + pd.Timedelta(hours=6)
+    return (t.year * 10000 + t.month * 100 + t.day).to_numpy()
+
+def sesiones_desc():
+    out = set()
+    for a, b in TRAMOS:
+        d = dt.date(a // 10000, a // 100 % 100, a % 100); h = dt.date(b // 10000, b // 100 % 100, b % 100)
+        while d <= h:
+            if d.weekday() < 5: out.add(int(d.strftime('%Y%m%d')))
+            d += dt.timedelta(days=1)
+    return out
+
+def _utc(f, hh):
+    d = pd.Timestamp(str(f)) + pd.Timedelta(hours=hh)
+    return d.tz_localize('America/New_York').tz_convert('UTC').tz_localize(None)
 
 def recortar(path, desc):
     sch = pq.read_schema(path); meta = json.loads((sch.metadata or {}).get(b'pandas', b'{}') or b'{}')
@@ -32,7 +53,7 @@ def recortar(path, desc):
     t = pd.DatetimeIndex(T.column(col).to_pandas())
     if t.tz is not None: t = t.tz_convert('UTC').tz_localize(None)
     ny = t.astype('datetime64[ns]').tz_localize('UTC').tz_convert('America/New_York').tz_localize(None)
-    f = CC.fecha_operativa(ny); keep = np.isin(f, np.fromiter(desc, int))
+    f = fecha_operativa(ny); keep = np.isin(f, np.fromiter(desc, int))
     T = T.filter(pa.array(keep))
     f = f[keep]
     assert set(np.unique(f)) <= desc and (len(f) == 0 or f.max() <= 20260930), 'una vela fuera de DESC paso el recorte'
@@ -58,11 +79,15 @@ if __name__ == '__main__' and os.environ.get('LOTE_CORRER', '1') == '1':
 def armar() -> str:
     spec = importlib.util.spec_from_file_location("_cat", Path(__file__).resolve().parent / "kaggle_catalogo_condiciones_20261212.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    cab = m.armar()
-    cab = cab[:cab.index("\ndef marcas():")]
-    cab = cab.replace("# EdgeLab: catalogo de condiciones baratas para la ronda 2 (calibracion descriptiva del proceso, 2026-12-12).",
-                      "# EdgeLab: recorte DESC de los futuros M1 NT8 para otra cuenta de Kaggle (2026-12-12).", 1)
-    txt = cab + "\n" + CUERPO.replace("__MERCADOS__", repr(list(MERCADOS)))
+    tramos = m.tramos_desc()
+    huella = m.HUELLAS[0] if hasattr(m, "HUELLAS") else None
+    import hashlib, json as _j
+    h = hashlib.sha256(_j.dumps(tramos, separators=(",", ":")).encode()).hexdigest()[:16]
+    assert max(b for _, b in tramos) <= 20260930
+    cab = ("# EdgeLab: recorte DESC de los futuros M1 NT8 para otra cuenta de Kaggle (2026-12-12).\n"
+           "# Generado por tools/kaggle_recorte_desc_20261212.py; no editar a mano.\n"
+           "TRAMOS = " + _j.dumps(tramos, separators=(",", ":")) + "\n")
+    txt = cab + CUERPO.replace("__MERCADOS__", repr(list(MERCADOS))).replace("__HUELLA__", repr(h))
     if m.PALABRAS_VEDADAS.findall(txt):
         raise SystemExit("el script menciona palabras que el puente rechaza")
     return txt

@@ -38,6 +38,6 @@ def test_recorte_deja_solo_desc_y_mismo_esquema(tmp_path):
         ti = pd.DatetimeIndex(df[col] if col else df.index)
         if ti.tz is not None: ti = ti.tz_convert("UTC").tz_localize(None)
         ny = ti.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
-        f = g["CC"].fecha_operativa(ny)
+        f = g["fecha_operativa"](ny)
         assert set(np.unique(f)) <= desc and f.max() <= 20260930
     assert (sal / "RECORTE_DESC.json").exists()
