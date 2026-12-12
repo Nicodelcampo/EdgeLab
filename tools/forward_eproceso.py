@@ -19,6 +19,11 @@ E-proceso por pata (edgelab/funnel/secuencial.py, vía `regimen_forward.vigilar`
 ±b, edge e ≥ 20 (H0: media ≤ 0), futilidad e ≥ 10 (H0: Sharpe ≥ 0,30), corte por drawdown. σ, b y el drawdown salen de `calibrar`, que sólo
 usa datos de desarrollo y se congela en CALIBRACION.json ANTES del primer `correr`.
 
+Cartera débil (PR 221, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`): si existe `CARTERA_DEBIL.json` (lo escribe
+`cartera_debil_uso.congelar` antes del forward), cada celda se vigila con el freno medido (`cartera_debil_uso.vigilar_celda`, cotas
+congeladas) en una sección aparte del resultado, `cartera_debil`; no cambia ninguna pata de arriba ni su pre-registro. Cada celda exige su
+propio pre-registro contado (K51) y no publica el valor que rompe una cota.
+
 Uso (PC de Nico):
   python tools/forward_eproceso.py calibrar                       # una vez, antes de registrar el pre-registro (sólo desarrollo)
   python tools/forward_eproceso.py correr <HASTA AAAAMMDD> [--espejo C:\\EdgeLab\\sellado]   # cada semana, después del ritual
@@ -77,6 +82,7 @@ IDX_ACTIVOS = ("SPY", "QQQ")
 TX_INDICES_BPS = 2.0                    # por lado, ETF líquidos
 PATAS = ("MOTOR_V3C", "TESOROS_FIN_MES_LARGO", *FAMILIAS, "IDX_REVERSION_CORTA")
 PREREG_DE = {**{p: PRE for p in PATAS}, "IDX_REVERSION_CORTA": PRE_IDX}
+CARTERA_DEBIL = DIR / "CARTERA_DEBIL.json"      # cartera_debil_uso.congelar; ausente = sin cartera débil
 
 
 class EmpalmeError(RuntimeError):
@@ -476,6 +482,31 @@ def paridad_motor(piezas: dict, cache: Callable[[], tuple] | None = None, rf_fn:
     return dict(estado="OK" if peor <= tol else "FALLA", max_dif=peor, tol=tol)
 
 
+def vigilar_cartera_debil(F: Fuentes, hasta: int, cartera: dict | None = None, exigir: bool = True) -> dict:
+    """Freno por celda de la cartera débil congelada. {} si no hay cartera."""
+    from edgelab.generador_prior.cartera_debil_uso import vigilar_celda
+    if cartera is None:
+        if not CARTERA_DEBIL.exists():
+            return {}
+        cartera = json.loads(CARTERA_DEBIL.read_text(encoding="utf-8"))
+    res = {}
+    for c in cartera["celdas"]:
+        if exigir:
+            from registro_global import exigir_contada
+            try:
+                exigir_contada(c["preregistro"])
+            except SystemExit:
+                res[c["id"]] = dict(estado="NO_REGISTRADA", detalle=f"{c['preregistro']} no está contado (K51): no se calculó")
+                continue
+        try:
+            x = np.asarray(getattr(importlib.import_module(c["modulo"]), c["funcion"])(F, INICIO, int(hasta)), float)
+        except Exception as e:  # noqa: BLE001 — una celda rota no tumba el resto del forward
+            res[c["id"]] = dict(estado="ERROR_DATOS", detalle=f"{type(e).__name__}: {e}")
+            continue
+        res[c["id"]] = dict(vigilar_celda(x, c["piso"], c["techo"]), peso=c["peso"])
+    return res
+
+
 def _commit() -> str:
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -530,12 +561,17 @@ def correr(hasta: int, espejo: Path = ESPEJO_DEF, F: Fuentes | None = None, cali
                carteras_motor={str(y): [p["strat_id"] for p in cs] for y, cs in carteras_motor().items()},
                desviaciones=["familias de la fábrica sin patas CME", "tasa corta del forward: ^IRX del diario sellado"],
                sha256_diario=sha, resultado=res)
+    cd = vigilar_cartera_debil(F, int(hasta), exigir=exigir)
+    if cd:
+        out["cartera_debil"] = cd
     if escribir:
         DIR.mkdir(parents=True, exist_ok=True)
         (DIR / f"FORWARD_{int(hasta)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     for k, v in res.items():
         print(f"{k:30s} {v['estado']:22s} n={v.get('n', '—')} e_edge={v.get('e_edge', float('nan')):.2f} "
               f"e_fut={v.get('e_futilidad', float('nan')):.2f}")
+    for k, v in out.get("cartera_debil", {}).items():
+        print(f"débil {k:24s} {v['estado']:22s} operadas={v.get('operadas', '—')} e_fut={v.get('e_futilidad', float('nan')):.2f}")
     print("paridad del motor:", par.get("estado"))
     return out
 

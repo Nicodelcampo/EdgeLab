@@ -10,6 +10,8 @@ Generador
   `armar_cartera`   con las operaciones netas de cada candidata medida en su muestra de desarrollo (DESC+REP de una idea prefijada; nunca
                     HOLDOUT, EMBARGO ni TERMINAL), π = `presupuesto.prior(c)` por candidata y la regla medida (`cartera_debil.decision`):
                     P(real), E[μ], peso y las cotas del freno, congeladas antes del forward.
+  `congelar`        escribe las celdas que operan (peso, cotas, pre-registro y la función que produce sus operaciones del forward) en
+                    `docs/research/forward_eproceso_20261211/CARTERA_DEBIL.json`; se niega a reescribirlo (se congela antes del forward).
 Forward
   `vigilar_celda`   el freno medido (`cartera_debil.corte_freno`) sobre las operaciones netas del forward de una celda, con las cotas
                     congeladas: OPERA o SUSPENDER_FUTILIDAD / SUSPENDER_DRAWDOWN / LIMITE_VIOLADO y desde qué operación.
@@ -19,7 +21,9 @@ confirmación de la cadena (que queda como información) y no relaja el tope por
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -27,6 +31,7 @@ from edgelab.generador_prior import cartera_debil as C
 from edgelab.generador_prior import presupuesto as P
 
 NO_ELEGIBLE = ("COSTO_ALTO",)
+CARTERA_FWD = Path(__file__).resolve().parents[2] / "docs/research/forward_eproceso_20261211/CARTERA_DEBIL.json"
 
 
 @dataclass
@@ -88,3 +93,22 @@ def vigilar_celda(x_forward: np.ndarray, piso: float, techo: float) -> dict:
     dd = float((np.maximum.accumulate(np.maximum(eq, 0)) - eq).max()) if len(eq) else 0.0
     return dict(n=int(len(x)), operadas=int(k), estado=motivo or "OPERA", e_futilidad=float(e[-1]) if len(e) else 1.0,
                 drawdown=dd, R_total=float(xs.sum()))
+
+
+def congelar(filas: list[dict], celdas: dict[str, dict], path: Path = CARTERA_FWD, creada: str = "") -> dict:
+    """Congela la cartera para el forward. `celdas[id]` = dict(preregistro=..., modulo=..., funcion=...): `funcion(F, desde, hasta)`
+    devuelve las operaciones netas del forward de la celda, en orden, en R (misma unidad que la muestra de `armar_cartera`).
+    Sólo entran las filas que operan; cada una necesita su entrada en `celdas`. No reescribe un archivo existente."""
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(f"{path} ya existe: la cartera débil se congela una vez antes del forward")
+    sel = [f for f in filas if f["opera"]]
+    falta = [f["id"] for f in sel if not {"preregistro", "modulo", "funcion"} <= set(celdas.get(f["id"], {}))]
+    if falta:
+        raise ValueError(f"celdas sin preregistro, modulo o funcion: {falta}")
+    out = dict(creada=creada, regla="edgelab/generador_prior/cartera_debil.py (RESULTADO_R2: INTEGRAR)",
+               celdas=[dict(id=f["id"], peso=f["peso"], piso=f["piso"], techo=f["techo"], p_real=f["p_real"], pi=f["pi"],
+                            **{k: celdas[f["id"]][k] for k in ("preregistro", "modulo", "funcion")}) for f in sel])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
