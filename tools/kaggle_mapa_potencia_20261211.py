@@ -33,18 +33,7 @@ CLASE = {**{s: "Equity_US" for s in ("ES", "NQ", "YM", "RTY", "EMD")}, **{s: "Ra
          **{s: "FX" for s in ("6E", "6B")}, **{s: "Metals" for s in ("GC", "SI", "HG")}, **{s: "Energy" for s in ("CL", "NG")}}
 
 
-def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
-    out, d, cur = [], desde, None
-    while d <= hasta:
-        f = int(d.strftime("%Y%m%d"))
-        if d.weekday() < 5:
-            if f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == "DESC":
-                cur = [f, f] if cur is None else [cur[0], f]
-            elif cur is not None:
-                out.append(cur); cur = None
-        d += dt.timedelta(days=1)
-    if cur is not None: out.append(cur)
-    return out
+from tools.kaggle_transferencia_20261211 import tramos_desc  # noqa: E402  (misma definición de los tramos DESC)
 
 
 def fuente(mod, quitar=()) -> str:
