@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1012 scripts.
+1013 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -560,6 +560,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_hippocampus_ingest.py` | Verified aggregate evidence -> existing durable Hipocampo. Never a trial/edge. |
 | `tools/kaggle_ideas_baratas_dax_desc_20261212.py` | Lote 8 de la ronda 2 del generador (2026-12-12): lectura DESC de las 5 celdas DAX de la tanda T1 de «ideas baratas» (IBS en el |
 | `tools/kaggle_ideas_baratas_desc_20261212.py` | Lote 6 de la ronda 2 del generador (2026-12-12): lectura DESC de las celdas de las tandas T1 y T2 de «ideas baratas» que corren sobre |
+| `tools/kaggle_ideas_baratas_variantes_desc_20261212.py` | Lote 9 de la ronda 2 (2026-12-12): variantes operables de las dos reglas madre que replicaron en REP (IBS en índices y temporada de |
 | `tools/kaggle_kernel.py` | Lanza y consulta kernels PRIVADOS de Kaggle (con GPU opcional) por la API de www.kaggle.com, usando la credencial que el entorno inyecta |
 | `tools/kaggle_launch.py` | Lanza un kernel de Kaggle SOLO si todos los datos que necesita existen hoy en Kaggle. Antes de gastar tiempo de kernel: |
 | `tools/kaggle_leer_salida.py` | Arma un script de Kaggle que lee la salida de OTRO notebook (fuente de kernel) con código del repo embebido y vuelca al log |
