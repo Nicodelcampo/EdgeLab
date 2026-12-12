@@ -93,6 +93,126 @@ def principal():
 principal()
 '''
 
+BUCLE_A = CUERPO[CUERPO.index('    arch = glob.glob(ENTRADA'):CUERPO.index('del M\n') + len('del M\n')]
+
+# Lote B: yen (USDJPY de SQX, cruces del PR 214) y Europa (DAX de SQX, CAC 40 del PR 214), con `edgelab/discovery/lectura_contado.py`.
+# Ver docs/research/e0_canastas_t2_20261212/ADENDA_LOTE_B.md. Un mercado sin datos queda afuera de su canasta; una canasta sin ningún
+# mercado con datos no se mide (entra al BH final con p = 1, como dice el pre-registro).
+FUENTES_B = {"USDJPY": ("sqx", "USDJPY_M1_dukas-M1-.csv"), "DAX": ("sqx", "DEUIDXEUR-M1-.csv"), "EURJPY": ("pq", "EURJPY"),
+             "AUDJPY": ("pq", "AUDJPY"), "GBPJPY": ("pq", "GBPJPY"), "CAC": ("pq", "FRAIDXEUR")}
+# K33: fricción ida y vuelta de la tanda 2 (`ideas_baratas_t1.SPOT_FRIC` y `ideas_baratas_t2.SPOT_FRIC`, PR 224: fracción del precio
+# en el yen, 1,5 puntos en DAX y CAC), llevada a puntos fijos con un precio típico 2025-2026 declarado en la adenda.
+MOTIVO_K33 = "E0_CANASTAS_T2 lote B: fricción estimada de la tanda 2 declarada en docs/research/e0_canastas_t2_20261212/ADENDA_LOTE_B.md"
+SPOT_FRIC = {"USDJPY": 0.6e-4, "EURJPY": 1.2e-4, "GBPJPY": 1.8e-4, "AUDJPY": 1.6e-4}
+PRECIO_TIPICO = {"USDJPY": 150.0, "EURJPY": 165.0, "GBPJPY": 195.0, "AUDJPY": 98.0}
+COSTOS_B = {**{s: round(SPOT_FRIC[s] * PRECIO_TIPICO[s], 6) for s in SPOT_FRIC}, "DAX": 1.5, "CAC": 1.5}
+LOTE_B = ("YEN", "EUROPA")
+
+LECTOR_B = r"""
+import pyarrow.parquet as _pq
+FUENTES_B = %r
+
+def _fechas_csv(desc):
+    # prefiltro de texto por fecha antes de convertir precios: fechas DESC y el día anterior (la sesión CME y el corrimiento de zona)
+    out = set()
+    for f in desc:
+        d = dt.date(f // 10000, f // 100 %% 100, f %% 100)
+        for x in (d, d - dt.timedelta(days=1)): out.add(x.strftime("%%Y%%m%%d"))
+    return out
+
+def _sqx(nombre):
+    ps = sorted(glob.glob(ENTRADA + "/**/" + nombre, recursive=True))
+    if not ps: return None
+    ok = _fechas_csv(_DESC); partes = []
+    for D in pd.read_csv(ps[0], dtype={"Date": str, "Time": str}, usecols=["Date", "Time", "Open", "High", "Low", "Close"], chunksize=2_000_000):
+        D = D[D["Date"].isin(ok)]
+        if len(D): partes.append(D)
+    D = pd.concat(partes, ignore_index=True)
+    return LC.sqx_utc(D, nombre), D.Open, D.High, D.Low, D.Close
+
+def _pq_m1(sim):
+    ps = sorted(glob.glob(ENTRADA + "/**/m1/" + sim + "_m1.parquet", recursive=True))
+    if not ps: return None
+    D = _pq.read_table(ps[0], filters=[("particion", "=", "DESC")]).to_pandas()
+    assert set(D["particion"].astype(str).unique()) <= {"DESC"}
+    suf = "" if "o" in D.columns else "_bid"
+    t = pd.DatetimeIndex(D["ts_utc"]).tz_convert("UTC").tz_localize(None)
+    return t, D["o" + suf], D["h" + suf], D["l" + suf], D["c" + suf]
+
+def cargar(s):
+    tipo, nombre = FUENTES_B[s]
+    x = _sqx(nombre) if tipo == "sqx" else _pq_m1(nombre)
+    if x is None: return None
+    t, o, h, l, c = x
+    if s in LC.ZONA_EUROPA:
+        M = LC.velas(LC.a_zona(t, LC.ZONA_EUROPA[s]), o, h, l, c)
+        M = LC.solo_desc(M, LC.fecha_local(M.index), _DESC)
+        return LC.para_resumen_local(M), LC.momentos_local(M), len(M)
+    M = LC.velas(LC.a_zona(t, "America/New_York"), o, h, l, c)
+    M = LC.solo_desc(M, LC.fecha_ny(M.index), _DESC)
+    return M, momentos(M), len(M)
+"""
+
+BUCLE_B = """    mercados, filas, sig, atr, rolls, datos = [], [], {}, {}, {}, []
+    for s in [m for c in CLASES_LOTE for m in E.CLASES[c]]:
+        x = cargar(s)
+        if x is None:
+            print(s, "sin datos", flush=True); datos.append(dict(mercado=s, sesiones=0)); continue
+        Mr, P, nv = x; mercados.append(s); P["roll"] = 0; P["mercado"] = s
+        filas.append(P.reset_index().rename(columns={"index": "f"}))
+        S = CC.resumen_sesiones(Mr)
+        assert set(int(x) for x in S.index) <= _DESC
+        sig[s] = {r: E.senales(S, r) for r in E.REGLAS}; atr[s] = E.atr20_previo(S); rolls[s] = set()
+        datos.append(dict(mercado=s, sesiones=len(S), rolls=0, primera=int(S.index.min()), ultima=int(S.index.max()),
+                          **{"senales_" + r: int((sig[s][r] != 0).sum()) for r in E.REGLAS}))
+        print(s, nv, "velas", len(S), "sesiones", round(time.time() - t0), "s", flush=True); del Mr
+"""
+
+CAMBIOS_B = [
+    (BUCLE_A, BUCLE_B),
+    ("        if clase not in CLASES_LOTE: continue\n",
+     "        if clase not in CLASES_LOTE: continue\n        presentes = [s for s in E.CLASES[clase] if s in mercados]\n"
+     "        if not presentes: print(E.nombre(regla, kk, clase), 'sin datos', flush=True); continue\n"),
+    ("roll=rolls[s]) for s in E.CLASES[clase]]", "roll=rolls[s]) for s in presentes]"),
+    ('**{"ops_" + s: len(o) for s, o in zip(E.CLASES[clase], ops)}', '**{"ops_" + s: len(o) for s, o in zip(presentes, ops)}'),
+    ("    cols += [c for c in R.columns if c.startswith(\"ops_\") and c != \"ops_mes\"]\n",
+     "    cols += [c for c in R.columns if c.startswith(\"ops_\") and c != \"ops_mes\"]\n    R = R.reindex(columns=list(dict.fromkeys(list(R.columns) + cols)))\n"),
+]
+
+
+def cuerpo_b() -> str:
+    txt = CUERPO
+    for viejo, nuevo in CAMBIOS_B:
+        assert txt.count(viejo) == 1, viejo[:60]
+        txt = txt.replace(viejo, nuevo)
+    return txt
+
+
+def armar_lote_b() -> str:
+    from edgelab.discovery import lectura_contado as LC
+    lector = lectura.CUERPO.split("\ndef main():")[0]
+    partes = ["# EdgeLab: E0 por clase sobre canastas de la tanda 2 (2026-12-12), lote B (yen y Europa), solo sesiones DESC.",
+              "# Generado por tools/kaggle_e0_canastas_t2_20261212.py --lote-b; no editar a mano.",
+              "import glob, json, os, sys, types",
+              f"TRAMOS = {lectura.tramos_desc()!r}",
+              f"MOMENTOS = {json.dumps(lectura.MOMENTOS)}",
+              f"COSTOS = {COSTOS_B!r}",
+              f"CLASES_LOTE = {LOTE_B!r}",
+              f"SEMILLA = {SEMILLA}",
+              corrida._literal("SRC_ROLL", lectura.fuente(roll_nt8)),
+              corrida._literal("SRC_T", corrida.fuente_t()),
+              corrida._literal("SRC_CC", podar(CC, QUEDAN_CC)),
+              corrida._literal("SRC_BANCO", podar(B, QUEDAN_BANCO)),
+              corrida._literal("SRC_E0", podar(E)),
+              corrida._literal("SRC_LC", podar(LC)),
+              lector,
+              'LC = _modulo("edgelab.discovery.lectura_contado", SRC_LC)',
+              LECTOR_B % (FUENTES_B,),
+              cuerpo_b()]
+    txt = "\n".join(partes)
+    assert not lectura.PALABRAS_VEDADAS.search(txt), lectura.PALABRAS_VEDADAS.search(txt)
+    return txt
+
 
 def podar(mod, quedan=None) -> str:
     """Fuente del módulo con sólo las funciones y clases que el cuaderno usa (más las constantes que ellas nombran), sin docstrings ni
@@ -144,4 +264,4 @@ def armar(clases=LOTE_A) -> str:
 
 
 if __name__ == "__main__":
-    sys.stdout.write(armar())
+    sys.stdout.write(armar_lote_b() if "--lote-b" in sys.argv else armar())
