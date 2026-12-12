@@ -1,0 +1,663 @@
+{
+ "pruebas": {
+  "T10": {
+   "media": -0.11526225792937432,
+   "lo": -0.12458537463980932,
+   "hi": -0.10593914121893933,
+   "n": 5000,
+   "pasa": false
+  },
+  "T11": {
+   "media": -0.00185648410937747,
+   "lo": -0.003898041562386877,
+   "hi": 0.00018507334363193715,
+   "n": 5000,
+   "pasa": false
+  },
+  "T12": {
+   "media": 0.02008123865149586,
+   "lo": -0.0017306144353791547,
+   "hi": 0.04189309173837087,
+   "n": 5000,
+   "pasa": false
+  },
+  "veredicto_por_tanda": {
+   "20": {
+    "regla": "BAYES",
+    "catalogo": {
+     "lider": "BAYES",
+     "empatadas": [
+      "BAYES"
+     ],
+     "elegida": "BAYES",
+     "medias": {
+      "BAYES": 0.08996714886330913,
+      "CONFIRMA": 0.08555375833525831,
+      "BAYES_Y_CONFIRMA": 0.08079581052103665,
+      "BAYES_APRENDIDO": 0.08940152362538473,
+      "APRENDIDO_Y_CONFIRMA": 0.08071890555801717
+     }
+    },
+    "factor": {
+     "lider": "BAYES",
+     "empatadas": [
+      "BAYES"
+     ],
+     "elegida": "BAYES",
+     "medias": {
+      "BAYES": 0.08083586163084273,
+      "CONFIRMA": 0.07644782904892362,
+      "BAYES_Y_CONFIRMA": 0.07035960056318331,
+      "BAYES_APRENDIDO": 0.08005153951009586,
+      "APRENDIDO_Y_CONFIRMA": 0.07019796346312834
+     }
+    },
+    "coinciden": true
+   },
+   "40": {
+    "regla": "CONFIRMA",
+    "catalogo": {
+     "lider": "BAYES",
+     "empatadas": [
+      "BAYES",
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.1827845110967941,
+      "CONFIRMA": 0.17983420159483446,
+      "BAYES_Y_CONFIRMA": 0.16009393462327917,
+      "BAYES_APRENDIDO": 0.17948328153572288,
+      "APRENDIDO_Y_CONFIRMA": 0.1600658670655196
+     }
+    },
+    "factor": {
+     "lider": "BAYES",
+     "empatadas": [
+      "BAYES",
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.16448372773663225,
+      "CONFIRMA": 0.15931627714559665,
+      "BAYES_Y_CONFIRMA": 0.13909925958076094,
+      "BAYES_APRENDIDO": 0.16102493934998172,
+      "APRENDIDO_Y_CONFIRMA": 0.1390770245622038
+     }
+    },
+    "coinciden": true
+   },
+   "80": {
+    "regla": "CONFIRMA",
+    "catalogo": {
+     "lider": "CONFIRMA",
+     "empatadas": [
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.33101634969722493,
+      "CONFIRMA": 0.35873065611782906,
+      "BAYES_Y_CONFIRMA": 0.30249056740700453,
+      "BAYES_APRENDIDO": 0.3227208244087085,
+      "APRENDIDO_Y_CONFIRMA": 0.3026167633389903
+     }
+    },
+    "factor": {
+     "lider": "CONFIRMA",
+     "empatadas": [
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.3109351110457291,
+      "CONFIRMA": 0.3239314239179572,
+      "BAYES_Y_CONFIRMA": 0.2603006563130069,
+      "BAYES_APRENDIDO": 0.2974941076929051,
+      "APRENDIDO_Y_CONFIRMA": 0.26033303495828236
+     }
+    },
+    "coinciden": true
+   },
+   "160": {
+    "regla": "CONFIRMA",
+    "catalogo": {
+     "lider": "CONFIRMA",
+     "empatadas": [
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.5139173264731993,
+      "CONFIRMA": 0.6670452610437304,
+      "BAYES_Y_CONFIRMA": 0.5517830031143561,
+      "BAYES_APRENDIDO": 0.5120608423638218,
+      "APRENDIDO_Y_CONFIRMA": 0.55208974982272
+     }
+    },
+    "factor": {
+     "lider": "CONFIRMA",
+     "empatadas": [
+      "CONFIRMA"
+     ],
+     "elegida": "CONFIRMA",
+     "medias": {
+      "BAYES": 0.5135453293421195,
+      "CONFIRMA": 0.6271702998960155,
+      "BAYES_Y_CONFIRMA": 0.49064959018969156,
+      "BAYES_APRENDIDO": 0.4964160070625078,
+      "APRENDIDO_Y_CONFIRMA": 0.49071468478778263
+     }
+    },
+    "coinciden": true
+   }
+  },
+  "descriptivo": {
+   "P025_K20_CATALOGO": {
+    "BAYES_menos_CONFIRMA": {
+     "media": 0.004413390528050826,
+     "lo": 0.0022871918204754866,
+     "hi": 0.006539589235626165,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.00917133834227248,
+     "lo": 0.0077206061366373435,
+     "hi": 0.010622070547907618,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.0005656252379244029,
+     "lo": 7.644616715535226e-05,
+     "hi": 0.0010548043086934535,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.0047579478142216565,
+     "lo": -0.006348895972385286,
+     "hi": -0.0031669996560580267,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": 0.003847765290126423,
+     "lo": 0.001728326917988604,
+     "hi": 0.005967203662264242,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.008605713104348081,
+     "lo": 0.007162201160841986,
+     "hi": 0.010049225047854177,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.009248243305291974,
+     "lo": -0.010702476165547547,
+     "hi": -0.007794010445036401,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.004834852777241146,
+     "lo": -0.006431664187880757,
+     "hi": -0.0032380413666015352,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": -7.690496301948986e-05,
+     "lo": -0.000187230107533717,
+     "hi": 3.342018149473729e-05,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.008682618067367571,
+     "lo": -0.010122111193597417,
+     "hi": -0.007243124941137725,
+     "n": 5000
+    }
+   },
+   "P025_K40_CATALOGO": {
+    "BAYES_menos_CONFIRMA": {
+     "media": 0.002950309501959659,
+     "lo": -0.0016545398006884639,
+     "hi": 0.0075551588046077825,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.02269057647351495,
+     "lo": 0.020311650549081274,
+     "hi": 0.025069502397948626,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.00330122956107125,
+     "lo": 0.0024526577359289953,
+     "hi": 0.004149801386213505,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.019740266971555287,
+     "lo": -0.02363336603766082,
+     "hi": -0.015847167905449756,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": -0.00035092005911159047,
+     "lo": -0.004975037435363336,
+     "hi": 0.004273197317140155,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.019389346912443695,
+     "lo": 0.017028966548395648,
+     "hi": 0.021749727276491743,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.02271864403127451,
+     "lo": -0.025097925565397503,
+     "hi": -0.020339362497151518,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.01976833452931485,
+     "lo": -0.023661667250095355,
+     "hi": -0.015875001808534347,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": -2.8067557759562173e-05,
+     "lo": -7.974829811917738e-05,
+     "hi": 2.361318260005304e-05,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.01941741447020326,
+     "lo": -0.02177705150344609,
+     "hi": -0.01705777743696043,
+     "n": 5000
+    }
+   },
+   "P025_K80_CATALOGO": {
+    "BAYES_menos_CONFIRMA": {
+     "media": -0.027714306420604077,
+     "lo": -0.035514780765062606,
+     "hi": -0.019913832076145544,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.02852578229022045,
+     "lo": 0.024234500691489025,
+     "hi": 0.03281706388895188,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.008295525288516549,
+     "lo": 0.00695943400803492,
+     "hi": 0.009631616568998178,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.05624008871082453,
+     "lo": -0.06274818301253707,
+     "hi": -0.04973199440911199,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": -0.036009831709120636,
+     "lo": -0.043944265888766654,
+     "hi": -0.02807539752947462,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.0202302570017039,
+     "lo": 0.015717462146705913,
+     "hi": 0.024743051856701885,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.028399586358234682,
+     "lo": -0.03273840097329539,
+     "hi": -0.02406077174317398,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.05611389277883877,
+     "lo": -0.06262217827282301,
+     "hi": -0.049605607284854525,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.00012619593198576998,
+     "lo": -0.00022545336661133696,
+     "hi": 0.0004778452305828769,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.02010406106971813,
+     "lo": -0.0246518456078671,
+     "hi": -0.015556276531569161,
+     "n": 5000
+    }
+   },
+   "P025_K160_CATALOGO": {
+    "BAYES_menos_CONFIRMA": {
+     "media": -0.15312793457053123,
+     "lo": -0.16580154133925104,
+     "hi": -0.1404543278018114,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": -0.03786567664115688,
+     "lo": -0.045799570143061054,
+     "hi": -0.029931783139252703,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.00185648410937747,
+     "lo": -0.00018507334363193715,
+     "hi": 0.003898041562386877,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.11526225792937432,
+     "lo": -0.12458537463980932,
+     "hi": -0.10593914121893933,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": -0.1549844186799087,
+     "lo": -0.16762425949034263,
+     "hi": -0.14234457786947477,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": -0.03972216075053435,
+     "lo": -0.04783635570296607,
+     "hi": -0.03160796579810263,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": 0.03817242334952061,
+     "lo": 0.030237613381924565,
+     "hi": 0.04610723331711666,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.1149555112210106,
+     "lo": -0.12427927372272227,
+     "hi": -0.10563174871929892,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.00030674670836372515,
+     "lo": 8.857582507734241e-06,
+     "hi": 0.000604635834219716,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": 0.040028907458898075,
+     "lo": 0.031914836125869706,
+     "hi": 0.048142978791926444,
+     "n": 5000
+    }
+   },
+   "P025_K20_FACTOR": {
+    "BAYES_menos_CONFIRMA": {
+     "media": 0.004388032581919123,
+     "lo": 0.0016351195358272892,
+     "hi": 0.007140945628010957,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.010476261067659436,
+     "lo": 0.008719389453772418,
+     "hi": 0.012233132681546454,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.0007843221207468918,
+     "lo": 0.00023359089093665853,
+     "hi": 0.001335053350557125,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.006088228485740314,
+     "lo": -0.008211034583538503,
+     "hi": -0.003965422387942124,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": 0.003603710461172232,
+     "lo": 0.0008478993225467307,
+     "hi": 0.006359521599797733,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.009691938946912546,
+     "lo": 0.007927670583378663,
+     "hi": 0.011456207310446428,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.010637898167714394,
+     "lo": -0.012402106948231179,
+     "hi": -0.00887368938719761,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.00624986558579527,
+     "lo": -0.008383845963117887,
+     "hi": -0.004115885208472654,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": -0.00016163710005495698,
+     "lo": -0.0003831749222526475,
+     "hi": 5.9900722142733516e-05,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.009853576046967502,
+     "lo": -0.011605296728817383,
+     "hi": -0.008101855365117622,
+     "n": 5000
+    }
+   },
+   "P025_K40_FACTOR": {
+    "BAYES_menos_CONFIRMA": {
+     "media": 0.005167450591035603,
+     "lo": -0.0005475348038820275,
+     "hi": 0.010882435985953233,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.025384468155871302,
+     "lo": 0.02261065837738417,
+     "hi": 0.028158277934358433,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.0034587883866505267,
+     "lo": 0.0025228075450447725,
+     "hi": 0.004394769228256281,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.020217017564835703,
+     "lo": -0.025336872666842737,
+     "hi": -0.015097162462828669,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": 0.001708662204385076,
+     "lo": -0.003960953450451731,
+     "hi": 0.007378277859221884,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.021925679769220777,
+     "lo": 0.019221832269510866,
+     "hi": 0.02462952726893069,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.02540670317442844,
+     "lo": -0.028180415815588604,
+     "hi": -0.022632990533268275,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.02023925258339284,
+     "lo": -0.025359147577038162,
+     "hi": -0.015119357589747518,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": -2.223501855713646e-05,
+     "lo": -5.539188589129057e-05,
+     "hi": 1.092184877701765e-05,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.02194791478777791,
+     "lo": -0.024651420266710213,
+     "hi": -0.01924440930884561,
+     "n": 5000
+    }
+   },
+   "P025_K80_FACTOR": {
+    "BAYES_menos_CONFIRMA": {
+     "media": -0.012996312872228064,
+     "lo": -0.022032440257990615,
+     "hi": -0.00396018548646551,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.050634454732722226,
+     "lo": 0.04590511492235029,
+     "hi": 0.05536379454309416,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.01344100335282406,
+     "lo": 0.011701112886368194,
+     "hi": 0.015180893819279926,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.06363076760495029,
+     "lo": -0.07129401880330258,
+     "hi": -0.055967516406598,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": -0.026437316225052125,
+     "lo": -0.035698790669497535,
+     "hi": -0.017175841780606715,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.037193451379898164,
+     "lo": 0.03220818680123414,
+     "hi": 0.042178715958562187,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.05060207608744675,
+     "lo": -0.05533202417029011,
+     "hi": -0.045872128004603385,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.0635983889596748,
+     "lo": -0.07126211446506374,
+     "hi": -0.05593466345428587,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": 3.237864527547907e-05,
+     "lo": -2.0042452541243935e-05,
+     "hi": 8.479974309220207e-05,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.037161072734622685,
+     "lo": -0.04214684092739995,
+     "hi": -0.03217530454184542,
+     "n": 5000
+    }
+   },
+   "P025_K160_FACTOR": {
+    "BAYES_menos_CONFIRMA": {
+     "media": -0.11362497055389581,
+     "lo": -0.12738469456461105,
+     "hi": -0.09986524654318056,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.02289573915242791,
+     "lo": 0.014890097978524924,
+     "hi": 0.030901380326330892,
+     "n": 5000
+    },
+    "BAYES_menos_BAYES_APRENDIDO": {
+     "media": 0.017129322279611683,
+     "lo": 0.014913115183905723,
+     "hi": 0.019345529375317645,
+     "n": 5000
+    },
+    "BAYES_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.1365207097063237,
+     "lo": -0.14737561071980176,
+     "hi": -0.12566580869284566,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_CONFIRMA": {
+     "media": -0.1307542928335075,
+     "lo": -0.1446953546963277,
+     "hi": -0.11681323097068734,
+     "n": 5000
+    },
+    "BAYES_APRENDIDO_menos_BAYES_Y_CONFIRMA": {
+     "media": 0.005766416872816226,
+     "lo": -0.0026424229668855674,
+     "hi": 0.014175256712518021,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES": {
+     "media": -0.022830644554336924,
+     "lo": -0.030840610255114625,
+     "hi": -0.014820678853559224,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_CONFIRMA": {
+     "media": -0.13645561510823273,
+     "lo": -0.1473100244393144,
+     "hi": -0.12560120577715106,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_Y_CONFIRMA": {
+     "media": 6.509459809098225e-05,
+     "lo": -0.0002239748340343386,
+     "hi": 0.0003541640302163031,
+     "n": 5000
+    },
+    "APRENDIDO_Y_CONFIRMA_menos_BAYES_APRENDIDO": {
+     "media": -0.005701322274725243,
+     "lo": -0.01410962608377241,
+     "hi": 0.0027069815343219233,
+     "n": 5000
+    }
+   }
+  }
+ },
+ "calendario": {
+  "corte_fwd": 202009,
+  "meses_fwd": 35
+ },
+ "rondas": 5000,
+ "semilla": 20261218,
+ "pi_regla": 0.1,
+ "ronda": 5
+}
