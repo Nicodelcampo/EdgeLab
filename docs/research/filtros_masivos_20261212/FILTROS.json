@@ -1,0 +1,1054 @@
+{
+ "version": "filtros_masivos_filtros_v1_20261212",
+ "filtros": [
+  {
+   "id": "cal_fomc",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "día de decisión de tasas de la Fed",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_pre_fomc",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "sesión hábil anterior a la decisión de la Fed",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_cpi",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "día de publicación del IPC de EE.UU.",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_nfp",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "día del informe de empleo (NFP)",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_tier1",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "día con cualquier dato de primer nivel del calendario canónico",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_tier1_0830",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "día con dato de primer nivel a las 08:30 NY",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_opex",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "tercer viernes del mes (vencimiento mensual de opciones)",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_semana_opex",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "lunes a viernes de la semana del vencimiento mensual",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_vto_trimestral",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "semana del vencimiento trimestral (mar, jun, sep, dic)",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_fin_mes",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "últimos 2 días hábiles del mes",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_inicio_mes",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "primeros 2 días hábiles del mes",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_lunes",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "lunes",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cal_viernes",
+   "familia": "catalogo",
+   "momento": "calendario",
+   "mecanismo": "viernes",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vol_alta",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR20/precio sobre el percentil 80 de las 250 sesiones previas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vol_baja",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR20/precio bajo el percentil 20 de las 250 sesiones previas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vol_sube",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR5/ATR20 > 1,3",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "compresion_nr7",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "rango de d-1 es el menor de las últimas 7 sesiones contiguas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "expansion_rango",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "rango de d-1 > 2 × ATR20 previo",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "max_10",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en máximo de 10 sesiones contiguas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "min_10",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en mínimo de 10 sesiones contiguas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "racha_3",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "tres cierres seguidos en la misma dirección (d-3..d-1)",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "lejos_media",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "|cierre d-1 − media de 10| > 1,5 × ATR20",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "cierre_extremo",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en el 10 % superior o inferior de su rango",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "gap_grande",
+   "familia": "catalogo",
+   "momento": "apertura_ny",
+   "mecanismo": "|precio 09:30 − cierre 16:00 previo| > 0,5 × ATR20",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "abre_fuera_rango",
+   "familia": "catalogo",
+   "momento": "apertura_ny",
+   "mecanismo": "precio 09:30 fuera del rango completo de d-1",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "noche_estrecha",
+   "familia": "catalogo",
+   "momento": "apertura_ny",
+   "mecanismo": "rango nocturno (18:00–09:30)/ATR20 bajo el percentil 20 de 120 previas",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vix_alto",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX del cierre previo sobre el percentil 80 de los 252 días previos",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vix_invertido",
+   "familia": "catalogo",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX9D > VIX en el cierre previo (curva invertida en el tramo corto)",
+   "fuente": "catalogo_condiciones_v1_20261212",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_00",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 00:00 y 00:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_01",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 01:00 y 01:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_02",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 02:00 y 02:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_03",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 03:00 y 03:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_04",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 04:00 y 04:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_05",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 05:00 y 05:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_06",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 06:00 y 06:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_07",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 07:00 y 07:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_08",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 08:00 y 08:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_09",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 09:00 y 09:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_10",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 10:00 y 10:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_11",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 11:00 y 11:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_12",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 12:00 y 12:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_13",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 13:00 y 13:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_14",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 14:00 y 14:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_15",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 15:00 y 15:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_16",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 16:00 y 16:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_18",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 18:00 y 18:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_19",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 19:00 y 19:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_20",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 20:00 y 20:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_21",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 21:00 y 21:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_22",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 22:00 y 22:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "hora_23",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "entrada entre 23:00 y 23:59 NY",
+   "fuente": "F2 horario",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ses_asia",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "18:00–02:59 NY",
+   "fuente": "F2",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ses_europa",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "03:00–09:29 NY",
+   "fuente": "F2",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ses_ny_apertura",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "09:30–11:29 NY",
+   "fuente": "F2",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ses_ny_almuerzo",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "11:30–13:59 NY",
+   "fuente": "F2",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ses_ny_cierre",
+   "familia": "horario",
+   "momento": "entrada",
+   "mecanismo": "14:00–16:59 NY",
+   "fuente": "F2",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ibs_bajo",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "IBS de d-1 < 0,2",
+   "fuente": "IBS (cartera débil)",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "ibs_alto",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "IBS de d-1 > 0,8",
+   "fuente": "IBS",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "sobre_sma20",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre d-1 > SMA20 de sesiones contiguas (SMA200 no definible bajo A5)",
+   "fuente": "tendencia (MVC1/T)",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "mom20_pos",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "suma de retornos de 20 sesiones contiguas > 0",
+   "fuente": "tendencia",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "vix_bajo_REQ",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX d-1 < percentil 20 previo",
+   "fuente": "C2_VZ",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "LOCAL: data/m1nt8/cboe_volatility_daily.parquet (VIX, VXN, RVX, VXD, GVZ, VIX9D, VIX1D, 2006–2026)"
+  },
+  {
+   "id": "vix_cae",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX d-1 < VIX d-2 (C2_VZ)",
+   "fuente": "C2VZ_GLOBEX",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "LOCAL: cboe_volatility_daily.parquet"
+  },
+  {
+   "id": "gap_arriba",
+   "familia": "extraido",
+   "momento": "apertura_ny",
+   "mecanismo": "apertura NY > cierre d-1 + 0,25 ATR",
+   "fuente": "ZGAP",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "gap_abajo",
+   "familia": "extraido",
+   "momento": "apertura_ny",
+   "mecanismo": "apertura NY < cierre d-1 − 0,25 ATR",
+   "fuente": "ZGAP",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "noche_sube",
+   "familia": "extraido",
+   "momento": "apertura_ny",
+   "mecanismo": "Globex 18:00→09:30 positivo",
+   "fuente": "C2VZ / overnight",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "rango_ib_chico",
+   "familia": "extraido",
+   "momento": "apertura_ny",
+   "mecanismo": "rango 09:30–10:30 < percentil 30 previo",
+   "fuente": "ORB / NYO",
+   "aplica": [
+    "intradia"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "LOCAL: M1 NT8 (precio de las 10:30), data/m1nt8/*_M1_nonadj_utc.parquet"
+  },
+  {
+   "id": "gex_negativo",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "GEX d-1 < 0 (SqueezeMetrics)",
+   "fuente": "GEX_DIA_TENDENCIA",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "DESCARGA: SqueezeMetrics DIX.csv (público, 2011+; ya usado en tools/gex1_run.py)"
+  },
+  {
+   "id": "dix_alto",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "DIX d-1 > percentil 80",
+   "fuente": "GEX/DIX",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "DESCARGA: SqueezeMetrics DIX.csv"
+  },
+  {
+   "id": "cripto_funding_alto",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "funding medio > percentil 80",
+   "fuente": "cripto",
+   "aplica": [
+    "cripto"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "LOCAL: data/crypto_binance_pit_1d/*_1d_funding.parquet (estrategias cripto FUERA_V1)"
+  },
+  {
+   "id": "cripto_btc_sobre_sma50",
+   "familia": "extraido",
+   "momento": "cierre_previo",
+   "mecanismo": "BTC > SMA50 diaria",
+   "fuente": "cripto",
+   "aplica": [
+    "cripto"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "LOCAL: data/crypto_binance_pit_1d (estrategias cripto FUERA_V1)"
+  },
+  {
+   "id": "pre_feriado",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "sesión previa a feriado de NYSE",
+   "fuente": "Ariel 1990; Lakonishok-Smidt 1988",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "turn_of_month_4",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "último día + 3 primeros del mes",
+   "fuente": "Lakonishok-Smidt; McConnell-Xu 2008",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "mitad_mes",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "días 10–15 hábiles",
+   "fuente": "Ariel 1987 (control del TOM)",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "semana_post_opex",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "semana posterior al vencimiento mensual",
+   "fuente": "Stivers-Sun (opex)",
+   "aplica": [
+    "intradia",
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "enero",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "enero",
+   "fuente": "efecto enero",
+   "aplica": [
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "sell_in_may",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "mayo–octubre",
+   "fuente": "Bouman-Jacobsen 2002",
+   "aplica": [
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "fin_trimestre",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "últimos 5 días hábiles del trimestre",
+   "fuente": "window dressing / rebalanceo",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "momentum_12m_pos",
+   "familia": "literatura",
+   "momento": "cierre_previo",
+   "mecanismo": "retorno 12 meses del subyacente > 0",
+   "fuente": "Moskowitz-Ooi-Pedersen 2012",
+   "aplica": [
+    "diario",
+    "mensual"
+   ],
+   "estado": "FALTA_CONSTRUIR",
+   "nota_estado": "DESC 2007–2015 (HOLDOUT-A7)",
+   "subperiodo": "DESC 2007–2015 (HOLDOUT-A7)"
+  },
+  {
+   "id": "carry_contango",
+   "familia": "literatura",
+   "momento": "cierre_previo",
+   "mecanismo": "futuro siguiente > frente (contango)",
+   "fuente": "Koijen et al. 2018",
+   "aplica": [
+    "diario",
+    "mensual"
+   ],
+   "estado": "REQUIERE_DATO",
+   "nota_estado": "SUSTITUTO: signo del salto en el último roll (as-of) con roll_nt8.detectar_rolls; en índices el carry es tasa − dividendo y no informa"
+  },
+  {
+   "id": "drawdown_mercado_10",
+   "familia": "literatura",
+   "momento": "cierre_previo",
+   "mecanismo": "índice > 10 % bajo su máximo de 252 días",
+   "fuente": "regímenes de estrés",
+   "aplica": [
+    "intradia",
+    "diario",
+    "mensual"
+   ],
+   "estado": "FALTA_CONSTRUIR",
+   "nota_estado": "DESC 2007–2015 (HOLDOUT-A7)",
+   "subperiodo": "DESC 2007–2015 (HOLDOUT-A7)"
+  },
+  {
+   "id": "luna_nueva",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "±3 días de luna nueva (control placebo publicado)",
+   "fuente": "Yuan-Zheng-Zhu 2006",
+   "aplica": [
+    "diario"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  },
+  {
+   "id": "semana_eleccion_us",
+   "familia": "literatura",
+   "momento": "calendario",
+   "mecanismo": "semana de elecciones de EE.UU.",
+   "fuente": "ciclo presidencial",
+   "aplica": [
+    "diario",
+    "mensual"
+   ],
+   "estado": "CONSTRUIDO",
+   "nota_estado": ""
+  }
+ ]
+}
