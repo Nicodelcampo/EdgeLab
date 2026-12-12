@@ -117,8 +117,28 @@ def leer(ops_piezas, ops_v, ops_l9, salida) -> dict:
     return out
 
 
+def kernel(commit: str) -> str:
+    """Script de Kaggle con los tres cuadernos de origen como entrada (las operaciones no se bajan a la nube de Duet)."""
+    import lote10_mecanismos_desc as L
+    txt = L.kernel(commit, "x")
+    a, b = txt.split("import hashlib, sys, types", 1)
+    from kaggle_leer_salida import armar
+    from edgelab.research.puerta_kernel import validar_script_kernel
+    pre = ("# EdgeLab lectura de régimen desde 2020 de los lotes 9 y 10, sólo DESC (" + PREREGISTRO + ")\n"
+           + "import hashlib, sys, types" + b.split("exec(compile(", 1)[0]
+           + "exec(compile(" + b.split("exec(compile(", 1)[1].split("\n", 1)[0] + "\n")
+    cmd = ("tools/lote10_regimen.py leer {ENTRADA}/OPS_LOTE10_piezas.csv.gz {ENTRADA}/OPS_LOTE10_v.csv.gz "
+           "{ENTRADA}/OPS_LOTE9_INTRADIA.csv {SALIDA}/RESULTADO_LOTE10_REGIMEN.json")
+    txt = pre + armar(L.EMBEBER + ["tools/lote10_regimen.py"], cmd, ["RESULTADO_LOTE10_REGIMEN.json"], [], commit=commit)
+    errs = validar_script_kernel(txt, require_canonical=True)
+    if errs: raise SystemExit("puerta_kernel: " + "; ".join(errs))
+    return txt
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 6 and sys.argv[1] == "leer":
         leer(*sys.argv[2:6])
+    elif len(sys.argv) >= 3 and sys.argv[1] == "kernel":
+        print(kernel(sys.argv[2]))
     else:
         print(__doc__)
