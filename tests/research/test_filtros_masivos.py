@@ -158,3 +158,17 @@ def test_estado_separa_no_causal_de_sin_dato():
     assert e["estado"] == "MEDIBLE" and e["no_causal"] == 0
     g.loc[g.index[: int(len(g) * 0.8)], "f"] = np.nan
     assert FM.estado_celda(ops, FM.condicion_por_operacion(ops, g, "f", "cierre_previo"), "cierre_previo")["estado"] == "SIN_DATO"
+
+
+def test_permutacion_de_bloques_conserva_cobertura_y_resuelve_p_chicos():
+    ses = _sesiones_desc(20080101, 20201231); rng = np.random.default_rng(9)
+    f = (rng.random(len(ses)) < 0.3).astype(float)
+    B = FM.bloques_de_meses(np.asarray(ses))
+    idx = FM.permutacion_indices(B, np.random.default_rng(1), len(ses))
+    assert abs(f[idx].mean() - f.mean()) < 0.03
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, f=f))
+    perm = FM.PermutacionesMercado({"ES": ses}, n=500, semilla=2)
+    ops = _ops(ses, r=rng.normal(0, 1, len(ses)) + 0.5 * f)
+    x = FM.condicion_por_operacion(ops, C, "f", "cierre_previo")
+    res = FM.p_permutacion(ops, x, C, "f", "cierre_previo", perm)
+    assert res["con"][1] < 1e-3 and res["con"][2] > 10000          # refinado: p por debajo del piso de la rotación
