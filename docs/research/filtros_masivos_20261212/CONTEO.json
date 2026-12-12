@@ -1,0 +1,35 @@
+{
+ "estrategias": 36,
+ "filtros": 82,
+ "estrategias_por_serie": {
+  "SCRIPT": 24,
+  "FUERA_V1": 9,
+  "VERIFICAR": 3
+ },
+ "filtros_por_estado": {
+  "CONSTRUIDO": 72,
+  "REQUIERE_DATO": 8,
+  "FALTA_CONSTRUIR": 2
+ },
+ "filtros_por_familia": {
+  "catalogo": 28,
+  "horario": 28,
+  "extraido": 14,
+  "literatura": 12
+ },
+ "celdas_aplicables": 3456,
+ "por_origen_y_familia": {
+  "casi|catalogo": 870,
+  "casi|extraido": 360,
+  "casi|horario": 728,
+  "casi|literatura": 218,
+  "debil|catalogo": 280,
+  "debil|extraido": 80,
+  "debil|literatura": 120,
+  "libro|catalogo": 310,
+  "libro|extraido": 136,
+  "libro|horario": 280,
+  "libro|literatura": 74
+ },
+ "nota": "celda = estrategia × filtro × lado (con/sin). Antes de correr: asignador (κ, β, π) y mínimo de operaciones."
+}

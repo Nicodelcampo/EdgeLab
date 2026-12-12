@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 spec_ = importlib.util.spec_from_file_location("lote_multiple", ROOT / "tools" / "kaggle_lote_multiple.py")
 L = importlib.util.module_from_spec(spec_)
 spec_.loader.exec_module(L)
+_s6 = importlib.util.spec_from_file_location("lote6_sin_scipy", ROOT / "tools" / "kaggle_ideas_baratas_desc_20261212.py")
+L6 = importlib.util.module_from_spec(_s6)
+_s6.loader.exec_module(L6)                             # sin_scipy: el CI no tiene scipy (fuera del lock); Φ⁻¹ igual a ≤ 1e-15
 
 IDEAS = [
     dict(id="PLANT", mercado="ES", condicion="lunes", direccion=1, entrada="09:30", salida="16:00", dias=0, familia="T", mecanismo="plantada"),
@@ -60,7 +63,7 @@ def test_criba_aplica_encogimiento_y_costo():
 @pytest.fixture(scope="module")
 def corrida(tmp_path_factory):
     d = tmp_path_factory.mktemp("lote"); _sintetico(d)
-    script = d / "lote.py"; script.write_text(L.armar(SPEC), encoding="utf-8")
+    script = d / "lote.py"; script.write_text(L6.sin_scipy(L.armar(SPEC)), encoding="utf-8")
     env = dict(os.environ, ENTRADA=str(d), SALIDA=str(d / "salida"))
     out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env, timeout=600)
     assert out.returncode == 0, out.stderr[-2000:]

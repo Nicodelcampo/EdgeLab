@@ -53,7 +53,7 @@ def test_solo_desc_y_sesion_de_xetra(tmp_path):
     T = _tool("kaggle_ideas_baratas_dax_desc_20261212")
     (tmp_path / "in").mkdir(); (tmp_path / "out").mkdir()
     _fixture(tmp_path / "in" / "DEUIDXEUR_m1.parquet")
-    (tmp_path / "lote8.py").write_text(T.armar(), encoding="utf-8")
+    (tmp_path / "lote8.py").write_text(T.kernel(), encoding="utf-8")   # lo que corre Kaggle (sin scipy)
     env = dict(os.environ, ENTRADA=str(tmp_path / "in"), SALIDA=str(tmp_path / "out"))
     r = subprocess.run([sys.executable, "-I", "lote8.py"], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr[-2000:]
@@ -68,7 +68,7 @@ def test_solo_desc_y_sesion_de_xetra(tmp_path):
     ns: dict = {}
     os.environ["LOTE_CORRER"] = "0"
     try:
-        exec(compile(T.armar(), "lote8", "exec"), ns)
+        exec(compile(T.kernel(), "lote8", "exec"), ns)
     finally:
         os.environ.pop("LOTE_CORRER")
     M = ns["leer_dax"](str(tmp_path / "in" / "DEUIDXEUR_m1.parquet"), ns["sesiones_desc"]())
