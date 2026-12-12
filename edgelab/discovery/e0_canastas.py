@@ -126,7 +126,7 @@ def medir(P: B.Panel, ops: list, atr: np.ndarray, rng: np.random.Generator, n_pl
     n_placebo = N_PLACEBO if n_placebo is None else n_placebo
     cum = B._acum(P, np.ones(P.n_dias), None)
     todos = np.arange(P.n_meses)
-    res = B.e0(P, ops, cum, "realista", todos, rng, n_placebo=n_placebo)
+    res = B.e0(P, ops, cum, "realista", todos, rng, n_placebo=N_PLACEBO if n_placebo is None else n_placebo)
     C = cum[0]
     netos, rr, brutos, largos, meses = [], [], [], [], []
     for o in ops:
