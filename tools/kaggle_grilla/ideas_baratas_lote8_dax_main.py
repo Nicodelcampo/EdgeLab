@@ -398,7 +398,7 @@ def leer_vix(desc):
 
 
 from math import sqrt
-from scipy import stats
+from statistics import NormalDist
 SEMILLA = 20261212
 CELDAS = [{"id": "IBS__DAX", "tanda": "T1", "regla": "IBS", "mercado": "DAX", "k": 5}, {"id": "ESTIRADO_REV__DAX", "tanda": "T1", "regla": "ESTIRADO_REV", "mercado": "DAX", "k": 5}, {"id": "RACHA_REV__DAX", "tanda": "T1", "regla": "RACHA_REV", "mercado": "DAX", "k": 5}, {"id": "EXTREMO10_TEND__DAX", "tanda": "T1", "regla": "EXTREMO10_TEND", "mercado": "DAX", "k": 5}, {"id": "SHOCK_REV__DAX", "tanda": "T1", "regla": "SHOCK_REV", "mercado": "DAX", "k": 5}]
 FRIC = {"DAX": {"base": 1.5, "adverso": 3.0}}
@@ -576,7 +576,7 @@ def leer_celda(c, ops, meses, extra=None):
                x_op=float(e['x'].mean()), xa_op=float(e['xa'].mean()), invertido_op=float((-e['bruto'] - e['fric']).mean()),
                r_mes=float(m.mean()), r_mes_adverso=float(mes('xa').mean()), t=float(m.mean() / (sd / sqrt(len(m)))) if sd > 0 else 0.0,
                p_boot=boot_p(m.to_numpy()), meses_pos=float((m > 0).mean()), sharpe_anual=sh, ic90_sharpe=ic,
-               mde80_mes=float((stats.norm.ppf(0.95) + stats.norm.ppf(0.8)) * sd / sqrt(len(m))))
+               mde80_mes=float((NormalDist().inv_cdf(0.95) + NormalDist().inv_cdf(0.8)) * sd / sqrt(len(m))))
     out['lectura'] = 'NO_GANA' if ic[1] < 0.30 else ('GANA' if ic[0] > 0.30 else 'NO_CONCLUYENTE')
     if extra: out.update(extra)
     out['_ops'] = ops; out['_mensual'] = [round(float(v), 5) for v in m]
