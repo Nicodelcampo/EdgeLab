@@ -39,8 +39,9 @@ CARTERA_FWD = Path(__file__).resolve().parents[2] / "docs/research/forward_eproc
 CONFIG_CARTERA = Path(__file__).resolve().parents[2] / "config/cartera/cartera.json"
 
 
-def dd_max_config(path: Path = CONFIG_CARTERA) -> float:
+def dd_max_config(path: Path | None = None) -> float:
     """Límite de caída de la cartera en R (`reglas.dd_max_r`, decisión humana); `cartera_debil.DD_MAX_R` si no está."""
+    path = CONFIG_CARTERA if path is None else path
     try:
         return float(json.loads(Path(path).read_text(encoding="utf-8"))["reglas"]["dd_max_r"])
     except (OSError, KeyError, ValueError, TypeError):
@@ -131,10 +132,11 @@ def vigilar_celda(x_forward: np.ndarray, piso: float, techo: float) -> dict:
                 drawdown=dd, R_total=float(xs.sum()))
 
 
-def congelar(filas: list[dict], celdas: dict[str, dict], path: Path = CARTERA_FWD, creada: str = "") -> dict:
+def congelar(filas: list[dict], celdas: dict[str, dict], path: Path | None = None, creada: str = "") -> dict:
     """Congela la cartera para el forward. `celdas[id]` = dict(preregistro=..., modulo=..., funcion=...): `funcion(F, desde, hasta)`
     devuelve las operaciones netas del forward de la celda, en orden, en R (misma unidad que la muestra de `armar_cartera`).
     Sólo entran las filas que operan; cada una necesita su entrada en `celdas`. No reescribe un archivo existente."""
+    path = CARTERA_FWD if path is None else path
     path = Path(path)
     if path.exists():
         raise FileExistsError(f"{path} ya existe: la cartera débil se congela una vez antes del forward")
