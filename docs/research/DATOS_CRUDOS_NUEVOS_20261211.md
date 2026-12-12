@@ -34,6 +34,9 @@ de Kaggle de los hilos no puede crear ni subir datasets. Nombres propuestos: `ed
 - 2026-12-12 01:10 UTC: las 4 corridas siguen en marcha. Ninguna se puede retomar si se corta (escriben al final), por eso no se frenan.
   El sondeo viejo `edgelab-m1-sondeo-dukascopy` sigue ocupando un lugar. Las corridas nuevas o repeticiones van a la segunda o tercera
   cuenta, sin adjuntar datasets de la cuenta principal.
+- 2026-12-12 01:20 UTC: Nico cortó `edgelab-m1-indice-hkg` y `edgelab-m1-indice-aus` (Kaggle: CANCEL_ACKNOWLEDGED) para dar lugar
+  al generador y al banco. Se pierde lo bajado (escriben al final). Se rehacen con el mismo código (SHA c8b75963… y 939a57b2…)
+  cuando termine `cruces-yen-hf` o `indice-fra` y quede un lugar libre después; siguen corriendo esos dos.
 
 ## Decisiones metodológicas (tomadas según el North Star, sin consultar)
 
