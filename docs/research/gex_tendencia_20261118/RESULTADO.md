@@ -7,6 +7,8 @@ DESC y en REP + HOLDOUT.**
 - **Datos:** `RESULTADO_EXPLORACION.md` (fase 1), `APERTURA_FILTRO.json` y `CONFIRMACION_FILTRO.json`.
 - **Herramienta:** `tools/gex_tendencia.py`. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 
+> **Revisión 2026-12-11 (potencia): esto no quedó refutado. Pasó LORD y cayó por estabilidad por años y por BH «por potencia», con el mismo signo en 4 de 4 índices; el libro de factores lo pasa de NO_REPETIR a PISTA_VIVA (`F-GEX-DIA-TENDENCIA-REV`). Sigue sin re-probarse sobre la canasta ni con datos ya usados.** Motivo y fuentes en `docs/research/conclusiones_revisadas_20261211/REVISION.md`.
+
 ## Confirmación (una lectura; cortes de DESC congelados; canasta T + Franklin + SOM, R neto por día)
 | | Gamma baja | Media | Alta |
 |---|---|---|---|

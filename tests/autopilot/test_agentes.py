@@ -59,7 +59,7 @@ def test_paquete_del_proponente_trae_el_nucleo_y_recorta_solo_lo_rotativo():
 
 def test_con_nucleo_falla_en_vez_de_recortar():
     with pytest.raises(ValueError):
-        C.con_nucleo("revisor2", {"relleno": "x" * 200000})
+        C.con_nucleo("revisor2", {"relleno": "x" * A.rol("revisor2")["contexto_max_chars"]})   # siempre más que el presupuesto
     assert "errores_y_guardas" in C.con_nucleo("auditor", {"preregistro": "p"})["nucleo_proyecto"]
 
 

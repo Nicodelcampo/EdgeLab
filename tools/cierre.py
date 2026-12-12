@@ -4,14 +4,13 @@ corre los tests que los vigilan, para que ningún commit deje el CI rojo por un 
   python tools/cierre.py            # regenera y prueba; sale 1 si algo falla
   python tools/cierre.py --rapido   # sólo regenera
 """
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGENERAR = [["tools/reconstruir_kernels.py"], ["tools/contexto_vivo.py", "--write"], ["tools/docs_index.py", "--write"], ["tools/existente.py", "catalogo", "--write"], ["tools/familias.py", "--write"],
-             ["tools/factores.py", "--write"], ["tools/remediciones.py", "--write"], ["tools/agentes.py", "--write"],
-             ["tools/check_modules.py", "--write"]]
+REGENERAR = json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["generadores"]   # una sola lista (tools/indices.py)
 TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "tests/test_holdout_a5.py", "tests/research/test_m1nt8.py", "tests/research/test_u1_zonas_grilla_sellado.py", "tests/test_verify_indices.py", "tests/research/test_factores.py", "tests/test_holdout_unico.py",
          "tests/test_dependencias_lock.py", "tests/test_parametros_por_defecto.py", "tests/test_cadena_accesible.py",
          "tests/test_auditoria_patrones.py",                       # auditoría de corridas 2026-11-16
@@ -21,7 +20,8 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/research/test_embudo_runners.py", "tests/test_autopilot_promocion.py", "tests/research/test_holdout_ventanas.py",
          "tests/foundation/test_product_registry.py", "tests/research/test_canastas_vigentes.py",
          "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
-         "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py"]   # frecuencia y diagnóstico (2026-12-08)
+         "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py",
+         "tests/test_indices.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
 
 
 def main() -> int:

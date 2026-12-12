@@ -1,0 +1,19 @@
+{
+ "_doc": "Generadores de índices y documentos derivados, en orden (los que leen a otros van después). Lo leen tools/indices.py y tools/cierre.py. Todo documento con «GENERADO por `python tools/X`» fuera de las carpetas fechadas de docs/research tiene que tener su generador acá (tests/test_indices.py).",
+ "generadores": [
+  ["tools/reconstruir_kernels.py"],
+  ["tools/canastas_vigentes.py", "--write"],
+  ["tools/edges_probables.py", "--write"],
+  ["tools/factores.py", "--write"],
+  ["tools/familias.py", "--write"],
+  ["tools/remediciones.py", "--write"],
+  ["tools/ideas.py", "--write"],
+  ["tools/estado_produccion.py", "--write"],
+  ["tools/agentes.py", "--write"],
+  ["tools/check_modules.py", "--write"],
+  ["tools/existente.py", "catalogo", "--write"],
+  ["tools/grafo_integridad.py", "sellar"],
+  ["tools/contexto_vivo.py", "--write"],
+  ["tools/docs_index.py", "--write"]
+ ]
+}

@@ -27,10 +27,14 @@ DIR = ROOT / "docs/forward"
 REGISTRO = DIR / "REGISTRO_FORWARD.jsonl"
 LIBRO = ROOT / "docs/research/vias_rentabilidad_20261129/LIBRO_EVIDENCIA.json"
 MOTOR = ROOT / "docs/research/motor_v3c_20261208/RESULTADO.json"   # V3-C (K70): sin CME sin ajuste de roll ni H1; medio tamaño
+# 2027 en adelante: la cartera que regenera `tools/motor_v3c_regenerar_20270101.py` el 1 de enero (V3-C, datos a 2026-09-30).
+MOTOR_ANUAL = {2026: (MOTOR, "cartera_vigente_V3C_2026"),
+               2027: (ROOT / "docs/research/motor_v3c_20261208/CARTERA_2027.json", "cartera_vigente_V3C_2027")}
 SALIDAS = {
     "regimen_forward (T, R, Z-banda, SOM, Franklin, canasta T+R)": ("docs/research/regimen_forward_20261119", r"FORWARD_(\d{8})\.json"),
     "cartera v2/v3 (embudo, sólo vigilancia)": ("docs/research/cartera_20261116", r"FORWARD(?:_V3)?\.json"),
     "fotos mensuales": ("docs/forward", r"FOTO_(\d{6})\.json"),
+    "forward con e-proceso (motor V3-C, Tesoros, fábrica de primas)": ("docs/research/forward_eproceso_20261211", r"FORWARD_(\d{8})\.json"),
 }
 TESOROS = dict(id="TESOROS_FIN_MES_LARGO", regla="comprar TLT/IEF (o ZN/ZF) al cierre del antepenúltimo día hábil del mes, vender al cierre "
                "del último", origen="docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md")
@@ -70,6 +74,18 @@ def _commit() -> str:
         return ""
 
 
+def cartera_motor(mes: str) -> tuple[Path, str]:
+    """Archivo y clave de la cartera del motor vigente en el mes AAAAMM. Sin la cartera del año (la del 1 de enero), no hay foto."""
+    anio = int(str(mes)[:4])
+    if anio not in MOTOR_ANUAL:
+        raise SystemExit(f"no hay cartera del motor declarada para {anio}: agregarla a MOTOR_ANUAL tras regenerarla")
+    f, k = MOTOR_ANUAL[anio]
+    if not f.exists():
+        raise SystemExit(f"falta {f.relative_to(ROOT)}: correr antes la regeneración anual del motor "
+                         f"(python tools/motor_v3c_regenerar_{anio}0101.py)")
+    return f, k
+
+
 def foto(mes: str | None = None) -> dict:
     import edges_probables as E
     mes = mes or dt.date.today().strftime("%Y%m")
@@ -80,9 +96,11 @@ def foto(mes: str | None = None) -> dict:
     libro = json.loads(LIBRO.read_text(encoding="utf-8"))
     edges = [dict(id=x["id"], nivel=x["nivel"], p_pos=round(x["p_pos"], 3), factor=round(x["factor"], 3), ejecucion=x["ejecucion"])
              for x in E.clasificar(libro, cfg) if x["nivel"] != "PISTA"]
-    motor = json.loads(MOTOR.read_text(encoding="utf-8"))["cartera_vigente_V3C_2026"]
+    motor_f, motor_k = cartera_motor(mes)
+    motor = json.loads(motor_f.read_text(encoding="utf-8"))[motor_k]
     f = dict(mes=mes, creada=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), commit=_commit(),
-             sha_libro=_sha(LIBRO), sha_motor=_sha(MOTOR), edges=edges, motor_v3c=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
+             sha_libro=_sha(LIBRO), sha_motor=_sha(motor_f), motor_origen=motor_f.relative_to(ROOT).as_posix(), edges=edges,
+             motor_v3c=motor, reglas_nuevas=[TESOROS, METASIMU_V3, *FABRICA_PRIMAS])
     DIR.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(f, indent=1, ensure_ascii=False), encoding="utf-8")
     with REGISTRO.open("a", encoding="utf-8", newline="\n") as fh:
