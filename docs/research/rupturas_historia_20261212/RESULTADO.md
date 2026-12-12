@@ -42,6 +42,11 @@ Por lado: C1 compras +0,010, ventas −0,068; C3 compras +0,137, ventas +0,027. 
 +0,03 a +0,09 y las 08:00–12:00 entre −0,04 y −0,11: no se elige ninguna (sería buscar en la historia que debía confirmar).
 
 ## Lectura en dos preguntas
+Lectura en dos preguntas: C1 = NO_GANA + ACIERTO → DESCARTAR; C2 = NO_GANA + EXPOSICION → DESCARTAR; C3 = NO_CONCLUYENTE + ACIERTO
+→ FORWARD_REGLA. Salida de `edgelab.research.lectura_dos_preguntas.decidir`, con el estado de la pregunta 1 puesto desde los números
+de arriba (BH sobre 3; NO_GANA cuando el extremo superior del IC 90 % del Sharpe anual, aproximado con la t mensual, queda debajo de
+0,30: C1 ≈ 0,12, C2 ≈ −0,8) y la fuente desde el placebo de fechas (p_info ≤ 0,10 = ACIERTO), con prior económico. C3 en FORWARD_REGLA no
+cambia la decisión pre-registrada: no va a REP y su forward depende del costo del venue.
 Pregunta 1 (¿gana?): no, ninguna de las 3. C1 y C2 tienen neto negativo con potencia (MDE ≈ 0,05 R/op, menor que el +0,035 que se
 buscaba confirmar): la ruptura de 3 h no es un mecanismo de FX que viva fuera de USDJPY 2018+. C3 tiene el signo correcto sin llegar.
 Pregunta 2 (¿de dónde?): en C1 el bruto existe (+0,025 R, +0,072 sin spread) y le gana al placebo de fechas (p 0,008), pero no paga

@@ -48,6 +48,8 @@ R3 por era: 2003–2015 alto +0,014 contra bajo −0,027 R/op; 2016+ alto +0,039
 contra bajo +0,003; 2016+ alto +0,065 contra bajo +0,007 (la volatilidad alta ayuda sólo en la era buena: es el régimen, no lo explica).
 
 ## Lectura en dos preguntas
+Lectura en dos preguntas: R2, R3 y R4 = TRIAJE → TRIAJE. Salida de `edgelab.research.lectura_dos_preguntas.decidir`: los meses
+2016+ ya se usaron para elegir la ruptura, así que esta ronda ordena qué medir y no puede promover nada, pase o no pase.
 Pregunta 1 (¿gana?): no, ninguna de las 3. R2 tiene la señal que se buscaba (un filtro de desempeño propio, fijado antes, separa meses
 buenos de malos en las dos eras y le gana a prender meses al azar), pero el criterio de costo adverso lo tumba: con 1,0 pip de spread
 desde 2016 y 2,0 antes, la serie filtrada queda en −1,2 R por mes. R3 apunta bien en las dos eras sin potencia. R4 no explica el cambio.
