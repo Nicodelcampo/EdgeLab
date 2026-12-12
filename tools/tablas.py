@@ -7,6 +7,7 @@
   python tools/tablas.py estado                                               # kernels lanzados y su estado
   python tools/tablas.py explorar <modulo>                                    # análisis de desarrollo → EXPLORACION.md/json
   python tools/tablas.py congelar <modulo> <hipotesis.json> --familia F FUENTE:DESDE:HASTA [...]   # congela y lanza la confirmación
+  python tools/tablas.py congelar ... --forward 24   # además fija 12 o 24 meses de forward: una sola mirada al completarse, BH q 0,08
   python tools/tablas.py confirmar <modulo> <CONGELADAS_*.json>               # UNA vez → RESULTADO_CONFIRMACION_<hash>.md/json
   python tools/tablas.py curva <modulo> <definición|-> <ejecución> [filtro]   # curva de capital IS / OOS / confirmación / holdout (SVG)
   python tools/tablas.py holdout <modulo> <CONGELADAS_*.json> FUENTE:DESDE:HASTA --acta <md committeado> --p <p1,p2,...> --plan <efecto,sd_op,n_esperado>
@@ -199,11 +200,12 @@ def explorar(modulo):
     (d / "EXPLORACION.md").write_text(AT.informe_exploracion(res), encoding="utf-8"); print("escrito", (d / "EXPLORACION.md").relative_to(ROOT))
 
 
-def congelar(modulo, hip, familia, ventanas):
+def congelar(modulo, hip, familia, ventanas, forward=None):
     from edgelab.funnel.multiplicity import TrialRegistry
     from edgelab.research import analizar_tabla as AT
     p = AT.congelar(modulo, json.loads(Path(hip).read_text(encoding="utf-8")), familia, carpeta(modulo),
-                    [dict(fuente=f, desde=d0, hasta=d1) for f, d0, d1 in ventanas], TrialRegistry(ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl"))
+                    [dict(fuente=f, desde=d0, hasta=d1) for f, d0, d1 in ventanas], TrialRegistry(ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl"),
+                    horizonte_forward_meses=forward)
     print("congeladas", p.relative_to(ROOT), "— commitealas ANTES de mirar la confirmación"); lanzar(modulo, ventanas, uso="confirmacion", congeladas=str(p.relative_to(ROOT)))
 
 
@@ -213,7 +215,8 @@ def confirmar(modulo, cong):
     if out.exists(): raise SystemExit(f"ya confirmado: {out.relative_to(ROOT)} (una sola vez)")
     ven = {(v["fuente"][3:] if v["fuente"].startswith("DK:") else v["fuente"], v["desde"], v["hasta"]) for v in C["ventana_confirmacion"]}
     T = _tablas(modulo, "confirmacion")
-    T = T[T.apply(lambda r: any(r.fuente == f and d0 <= r.ses <= d1 for f, d0, d1 in ven), axis=1)]
+    dia0 = int(C["ts"][:10].replace("-", "")) if C.get("forward") else None     # con forward: también las filas posteriores al congelado
+    T = T[T.apply(lambda r: any(r.fuente == f and (d0 <= r.ses <= d1 or (dia0 is not None and r.ses > dia0)) for f, d0, d1 in ven), axis=1)]
     res = AT.confirmar(modulo, T.reset_index(drop=True), Path(cong))
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     out.with_suffix(".md").write_text(AT.informe_confirmacion(res), encoding="utf-8"); print("escrito", out.with_suffix(".md").relative_to(ROOT))
@@ -241,7 +244,7 @@ def confirmar_holdout(modulo, cong):
     C = AT.verificar_congeladas(Path(cong)); reg = json.loads((carpeta(modulo) / f"HOLDOUT_{C['sha256'][:8]}.json").read_text(encoding="utf-8"))
     out = carpeta(modulo) / f"RESULTADO_HOLDOUT_{C['sha256'][:8]}.json"
     if out.exists(): raise SystemExit(f"ya analizado: {out.relative_to(ROOT)} (una sola vez)")
-    res = AT.confirmar(modulo, _tablas(modulo, "holdout"), Path(cong))
+    res = AT.confirmar(modulo, _tablas(modulo, "holdout"), Path(cong), con_forward=False)
     for h, pd_ in zip(res["hipotesis"], reg["p_desarrollo"]): h["p_desarrollo"] = pd_; h["p_fisher"] = AT.fisher([pd_, h["p"]])
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     out.with_suffix(".md").write_text(AT.informe_confirmacion(res) + "\nFisher con desarrollo: " + "; ".join(
@@ -282,7 +285,9 @@ def main():
     elif op == "estado": estado()
     elif op == "explorar": explorar(a[1])
     elif op == "congelar":
-        fam = sys.argv[sys.argv.index("--familia") + 1]; congelar(a[1], a[2], fam, _ventanas([x for x in a[3:] if x != fam]))
+        fam = sys.argv[sys.argv.index("--familia") + 1]
+        fwd = int(sys.argv[sys.argv.index("--forward") + 1]) if "--forward" in sys.argv else None     # 12 o 24: una sola mirada, BH q 0,08
+        congelar(a[1], a[2], fam, _ventanas([x for x in a[3:] if x not in (fam, str(fwd))]), forward=fwd)
     elif op == "confirmar": confirmar(a[1], a[2])
     elif op == "curva": curva(*a[1:5])
     elif op == "holdout":
