@@ -10,8 +10,8 @@ Uso:
     python tools/kaggle_leer_salida.py --embeber tools/x.py edgelab/a.py docs/.../IDEAS.json \
         --comando "tools/x.py leer {ENTRADA}/res.json {ENTRADA}/eventos.json {SALIDA}" \
         --volcar RESULTADO.md --volcar-claves RESULTADO.json:lote,celdas,cartera_provisional_desc > script.py
-El notebook se guarda con `kernelDataSources` = el notebook cuya salida se lee. `{ENTRADA}` es la carpeta de /kaggle/input donde
-está el primer archivo pedido por el comando; `{SALIDA}` es /kaggle/working/salida. Los paquetes `__init__.py` de cada carpeta
+El notebook se guarda con `kernelDataSources` = el notebook cuya salida se lee. `{ENTRADA}/nombre` se resuelve por separado para cada archivo
+(pueden venir de varios notebooks fuente); `{SALIDA}` es /kaggle/working/salida. Los paquetes `__init__.py` de cada carpeta
 embebida se agregan solos si existen en el repo. Lee sólo lo que el comando pide: no lista ni abre otros datos de /kaggle/input.
 """
 from __future__ import annotations
@@ -79,16 +79,17 @@ for rel, b in ARCHIVOS.items():
         datos = gzip.decompress(base64.b64decode(b))
     open(p, "wb").write(datos)
 PRIMERO = {primero!r}
-ENTRADA = ""
-if PRIMERO:
-    nombre = PRIMERO.split("/", 1)[1]
+def hallar(nombre):
     hall = sorted(glob.glob(ENTRADAS + "/**/" + nombre, recursive=True))
     assert hall, "no aparece " + nombre + " en la salida del notebook fuente"
-    ENTRADA = os.path.dirname(hall[0])
-argv = [a.replace("{{ENTRADA}}", ENTRADA).replace("{{SALIDA}}", SALIDA) for a in shlex.split({json.dumps(comando)})]
-for a in argv:
-    if a.startswith(ENTRADA + "/") and ENTRADA:
+    return hall[0]
+ENTRADA = os.path.dirname(hallar(PRIMERO.split("/", 1)[1])) if PRIMERO else ""
+argv = []
+for a in shlex.split({json.dumps(comando)}):
+    if a.startswith("{{ENTRADA}}/"):
+        a = hallar(a.split("/", 1)[1])
         print("entrada", os.path.basename(a), hashlib.sha256(open(a, "rb").read()).hexdigest(), flush=True)
+    argv.append(a.replace("{{SALIDA}}", SALIDA))
 os.chdir(REPO); sys.path.insert(0, REPO)
 sys.argv = [os.path.join(REPO, argv[0])] + argv[1:]
 GENERADO_MD5 = {correr_generado!r}
