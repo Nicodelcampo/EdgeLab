@@ -231,11 +231,12 @@ def informe_exploracion(res: dict) -> str:
 def potencia_replica(efecto_desarrollo: float, sd_op: float, ops: float, k: int = 1, q: float | None = None) -> dict:
     """Potencia planeada de la confirmación (MDE-A1): efecto supuesto = mitad del efecto de desarrollo, mínimo UTIL_R (descuenta la
     maldición del ganador); α unilateral = q/k (el umbral más exigente de BH con k hipótesis). Sólo usa lo declarado: no mira datos."""
-    from scipy.stats import norm
+    from statistics import NormalDist   # sin scipy (fuera del lock): Φ y Φ⁻¹ difieren de scipy en ≤ 1e-15
+    norm = NormalDist()
     q = Q_BH if q is None else q
     d = max(UTIL_R, abs(float(efecto_desarrollo)) / 2.0); alfa = q / max(int(k), 1)
     se = float(sd_op) / np.sqrt(max(float(ops), 1.0))
-    beta = float(norm.cdf(d / se - norm.ppf(1 - alfa)))
+    beta = float(norm.cdf(d / se - norm.inv_cdf(1 - alfa)))
     return dict(efecto_supuesto=d, alfa=alfa, ops=float(ops), sd_op=float(sd_op), potencia=beta,
                 plan="CONFIRMABLE" if beta >= POTENCIA_MIN else "SOLO_VALOR_ESPERADO")
 

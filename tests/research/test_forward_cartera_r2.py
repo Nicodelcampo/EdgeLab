@@ -45,7 +45,7 @@ def _m1(n_ses=170, semilla=7, cambio=90, tick=0.25, nombres=("ESZ6", "ESH7")):
 def _a_ticks(M: pd.DataFrame, tick: float) -> pd.DataFrame:
     """Cuatro ticks por vela dentro de su minuto (o, h, l, c), con el esquema del registrador de NT8."""
     utc = pd.DatetimeIndex(M.index).tz_localize("America/New_York").tz_convert("UTC")
-    fin = utc.asi8                                                       # ns de la marca de cierre
+    fin = utc.as_unit("ns").asi8                                         # ns de la marca de cierre (pandas 3: sin as_unit son µs)
     partes = []
     for off, col in ((50, "o"), (40, "h"), (30, "l"), (10, "c")):
         partes.append(pd.DataFrame(dict(ts_utc_ns=fin - off * 10**9, price_ticks=np.round(M[col].to_numpy() / tick).astype(np.int64),
