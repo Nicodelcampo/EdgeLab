@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (93)
+## PISTA_VIVA (95)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM (M1 NT8), DESC
   - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **La ganancia de R (AtrPhase, NQ) sale del lado: acierta ese día (placebo de fecha desplazada) y supera a estar comprado en la misma ventana; el stop no agrega** (`F-LADO-R-CARGA-LA-GANANCIA`, 2026-12-12, agente)
+  - Efecto: DESC 2008–2026, 365 ops: DIRECCION +0,52 R/op (t 3,00), SENAL_DIA +0,47 (t 2,43), STOP −0,02 (t −0,22); desde 2020 DIRECCION +1,24 (t 4,24) y SENAL_DIA +0,68 (t 2,69). Nominadas por BH q 0,10. En T también carga el lado (DIRECCION +0,20, t 2,16).
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: Paso 2 con pre-registro propio, sólo DESC: llevar el lado de R con salida al cierre y riesgo más ancho a ES, YM, RTY y EMD (no la fábrica entera, que ya no viajó).
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
+- **En SOM (NQ) el trailing a la EMA120 rinde menos que sostener la misma entrada sin trailing hasta el viernes 15:55** (`F-SOM-TRAILING-RESTA`, 2026-12-12, agente)
+  - Efecto: DESC 2008–2026, 2.175 pares: −0,074 R/op con trailing (t −2,40), nominada por BH q 0,10. Elegida después de mirar. El placebo de fecha de SOM carga (+0,10, t 3,18) en toda la historia, no desde 2020.
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: SOM sin trailing a REP con pre-registro propio antes de cambiar la regla.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -475,7 +485,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (69)
+## PALANCA_DE_DISENO (71)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -499,6 +509,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
   - Siguiente: Medir en el forward real cuántas celdas corta el freno y si la σ de la muestra predice la del forward; probar una holgura por tanda
   - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`, `docs/research/cartera_debil_20261212/RESULTADO_R3.md`, `docs/research/cartera_debil_20261212/resultado_r3.json`, `docs/research/cartera_debil_20261212/RESULTADO_R4.md`, `docs/research/cartera_debil_20261212/resultado_r4.json`, `docs/research/cartera_debil_20261212/RESULTADO_R5.md`, `docs/research/cartera_debil_20261212/resultado_r5.json`, `docs/research/cartera_debil_20261212/RESULTADO_R6.md`, `docs/research/cartera_debil_20261212/resultado_r6.json`, `docs/research/cartera_debil_20261212/RESULTADO_R7.md`, `docs/research/cartera_debil_20261212/resultado_r7.json`
+- **En T, R, Z, SOM y Franklin el stop no agrega ganancia sobre sostener hasta el cierre: fija el riesgo y la R, no gana** (`F-STOP-NO-AGREGA-T-R-Z-SOM-FRANKLIN`, 2026-12-12, agente)
+  - Efecto: DESC: STOP entre −0,12 y −0,002 R/op en las cinco, ninguna nominada (MDE80 0,03 en SOM, 0,11–0,13 en T y Franklin, 0,23 en R, 0,31 en Z). Desde 2020 igual.
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: Al transferir estas señales, el stop se elige por costo por R (más ancho baja la fricción en R), no para ganar.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
+- **En Z (banda, NQ) la ganancia sale de la salida de fábrica, no del lado ni del stop** (`F-Z-SALIDA-CARGA`, 2026-12-12, agente)
+  - Efecto: DESC desde 2018, 126 ops: SALIDA +0,31 R/op (t 3,62), DIRECCION +0,02, SENAL_DIA +0,15 (t 0,63); desde 2020 SALIDA +0,35 (t 3,36). Propia de Z: no se transfiere como mecanismo.
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: No cambiar la salida de Z; no llevar la salida a otras reglas.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
 - **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
   - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
   - Dónde: Todas las familias del generador sobre futuros M1 de NT8
@@ -1205,7 +1225,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (121)
+## NO_REPETIR (123)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1254,6 +1274,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES (M1 NT8), DESC
   - Siguiente: La salida de fábrica queda. El momentum de la última media hora no sirve ni como entrada (F-EOD-MOM-M1-FRICCION) ni como salida.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
+- **VaultBreak de fábrica escalado por ATR en 13 futuros además de NQ: ningún mercado con curva estable, ni en toda la historia ni desde 2020** (`F-V-SIN-CURVA-ESTABLE-FUERA-DE-NQ`, 2026-12-12, agente)
+  - Efecto: DESC 130 meses: BH q 0,10 no nomina ninguno; sólo NQ (+0,24 R/mes, t 1,69) y SI (+0,19, t 0,22, costo estimado, 1 de 19 años +) positivos. Desde 2020 NQ +0,72 R/mes (t 1,87, 6 de 7 años +, caída 15 meses) sin pasar BH; los demás pierden.
+  - Dónde: 14 futuros M1 NT8, DESC A5 2008–2026
+  - Siguiente: V queda como regla del Nasdaq; no llevarla a otros mercados.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_v.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`
+- **Franklin (NQ): ninguna pieza carga y la fricción se come el bruto** (`F-FRANKLIN-SIN-PIEZA-QUE-CARGUE`, 2026-12-12, agente)
+  - Efecto: DESC 2008–2026, 1.142 ops: bruto +0,096, costo 0,104, neto −0,008 R/op; SALIDA, STOP, SENAL_DIA y DIRECCION sin nominar (MDE80 0,06–0,23); desde 2020 lo mismo.
+  - Dónde: NQ M1 NT8, DESC A5
+  - Siguiente: No gastar pruebas en transferir Franklin.
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
@@ -1815,7 +1845,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (13)
+## SIN_FACTOR (14)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1829,6 +1859,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: GC, SI, HG, CL, NG M1 NT8, DESC A5 2008–2026, tenencias de 5 y 10 sesiones
   - Siguiente: Lote B (yen y Europa, 24 canastas) cuando estén los datos del PR 214; SHOCK_REV_K10 en metales sólo como regla congelada en papel si el forward mensual la suma (FORWARD_REGLA, sin tamaño). No repetir ESTIRADO K10 ni SHOCK K5 en metales.
   - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
+- **Relectura desde 2020 (criterio de régimen de Nico) de lo que el lote 9 descartó: R en ES e YM, Z en ES y PRE_FOMC intradía** (`F-LOTE9-SIN-EDGE-DE-REGIMEN`, 2026-12-12, agente)
+  - Efecto: 46 meses DESC: ninguno nominado ni estable. R en ES baja el costo de 0,23 a 0,08 R/op y pasa la puerta de costo, pero +0,26 R/mes con t 0,68 y 4 de 7 años positivos.
+  - Dónde: ES, YM, NQ M1 NT8, DESC A5 2020–2026
+  - Siguiente: No se rescatan por régimen. R en ES vuelve a medirse sólo como parte del paso 2 (lado de R con riesgo más ancho).
+  - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC
