@@ -1061,16 +1061,18 @@
       "name": "Asignador de presupuesto de pruebas del generador",
       "layer": 4,
       "status": "experimental",
-      "function": "Antes de gastar una prueba decide CORRER, SUBIR_N, BAJA_PRIOR o COSTO_ALTO por candidata con tasa base de la fuente, potencia medida antes, FDR de una confirmación y costo por evento contra bruto esperado; mide la concentración de la cartera.",
+      "function": "Antes de gastar una prueba decide CORRER, SUBIR_N, BAJA_PRIOR o COSTO_ALTO por candidata con tasa base de la fuente, potencia medida antes, FDR de una confirmación y costo por evento contra bruto esperado; mide la concentración de la cartera. Triage barato antes de probar: puntaje de señales declaradas (mecanismo, prima, búsqueda, intradía, complejidad, antecedentes) y efecto achicado por publicación.",
       "paths": [
         "edgelab/generador_prior/__init__.py",
         "edgelab/generador_prior/presupuesto.py",
-        "edgelab/generador_prior/concentracion.py"
+        "edgelab/generador_prior/concentracion.py",
+        "edgelab/generador_prior/triage.py"
       ],
       "inputs": [
         "metadatos declarados de cada candidata",
         "docs/research/generador_ronda2_20261211/MAPA_POTENCIA.json",
-        "config/costos/costos_canonicos.json"
+        "config/costos/costos_canonicos.json",
+        "docs/research/FACTORES.jsonl (sólo el texto `factor`)"
       ],
       "outputs": [
         "cola ordenada de candidatas con su decisión"
@@ -1081,7 +1083,8 @@
       "doc": "docs/research/generador_ronda2_20261211/RONDA2.md",
       "tests": [
         "tests/generador_prior/test_presupuesto.py",
-        "tests/generador_prior/test_concentracion.py"
+        "tests/generador_prior/test_concentracion.py",
+        "tests/generador_prior/test_triage.py"
       ]
     }
   ],
