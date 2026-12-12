@@ -5,6 +5,8 @@ registro global. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1
 Corrida: Kaggle, notebook privado `nicolasbuttaro/edgelab-mapa-potencia-20261211` (versión 1, 816 s), dataset
 `nicolasbuttaro/edgelab-nt8-m1-futuros`, sin internet. Script enviado tal cual: `script_kaggle_enviado.py` (md5
 `87de1edd60cb41e2fd1cdf4f936f1e56`; es la versión compactada de `tools/kaggle_mapa_potencia_20261211.py`). Salida: `MAPA_POTENCIA.json`.
+Frecuencia: no hay operaciones reales (simulación de potencia con señal plantada); la frecuencia es la variable del mapa, de 0,4 a 20 eventos/mes.
+
 Lectura en dos preguntas: no aplica. Es una calibración del proceso, no evalúa ninguna estrategia ni gasta una prueba, así que no hay
 salida de `decidir`.
 
@@ -50,7 +52,7 @@ Al nivel con que se confirma de verdad (LORD++ de la familia, 0,004–0,011 en 2
    suman algo (≈ +0,08 a 1 evento/mes).
 2. **Un mecanismo de ≤ 1 evento por mes no puede confirmarse con DESC + REP** (≤ 0,33 a 0,05; ≤ 0,13 al nivel LORD++). Esas ideas
    (calendario mensual, FOMC, fin de mes) van directo al forward con e-proceso o a sumar historia (pre-muestra), nunca a gastar la REP.
-   El asignador lo hace solo: `SUBIR_N`.
+   El asignador lo hace solo: `SUBIR_N` (desde el 2026-12-12, `VALOR_ESPERADO`: clasifica, no descarta).
 3. **Juntar clases sólo sirve si el mecanismo está en todas.** Si está sólo en una, la canasta de 14 tiene MENOS potencia que esa
    clase sola (Equity 0,26 → 0,15; FX 0,28 → 0,08). Coincide con la transferencia: otra clase 0/6. Las canastas se arman dentro de la
    clase del mecanismo, y la de varias clases sólo con un mecanismo que la teoría pone en todas (por ejemplo, flujos de fin de mes).

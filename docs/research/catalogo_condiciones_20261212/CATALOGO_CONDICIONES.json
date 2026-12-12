@@ -1,0 +1,5205 @@
+{
+ "version": "catalogo_condiciones_v1_20261212",
+ "generado": "2026-12-12T01:36:02Z",
+ "cobertura": {
+  "ES": {
+   "velas": 3949722,
+   "sesiones": 3024,
+   "empalmes": 86,
+   "primera": 20060105,
+   "ultima": 20260731,
+   "sin_rth": 12
+  },
+  "NQ": {
+   "velas": 3704189,
+   "sesiones": 3023,
+   "empalmes": 85,
+   "primera": 20060105,
+   "ultima": 20260731,
+   "sin_rth": 12
+  },
+  "YM": {
+   "velas": 3709529,
+   "sesiones": 3022,
+   "empalmes": 92,
+   "primera": 20060105,
+   "ultima": 20260731,
+   "sin_rth": 16
+  },
+  "RTY": {
+   "velas": 1673618,
+   "sesiones": 1318,
+   "empalmes": 28,
+   "primera": 20170710,
+   "ultima": 20260731,
+   "sin_rth": 4
+  },
+  "EMD": {
+   "velas": 1741730,
+   "sesiones": 3019,
+   "empalmes": 128,
+   "primera": 20060109,
+   "ultima": 20260731,
+   "sin_rth": 19
+  },
+  "ZN": {
+   "velas": 3610333,
+   "sesiones": 3017,
+   "empalmes": 54,
+   "primera": 20060109,
+   "ultima": 20260731,
+   "sin_rth": 17
+  },
+  "ZB": {
+   "velas": 2640197,
+   "sesiones": 2286,
+   "empalmes": 36,
+   "primera": 20110103,
+   "ultima": 20260731,
+   "sin_rth": 4
+  },
+  "6E": {
+   "velas": 3946669,
+   "sesiones": 3021,
+   "empalmes": 85,
+   "primera": 20060109,
+   "ultima": 20260731,
+   "sin_rth": 9
+  },
+  "6B": {
+   "velas": 3442342,
+   "sesiones": 2877,
+   "empalmes": 83,
+   "primera": 20060109,
+   "ultima": 20260731,
+   "sin_rth": 11
+  },
+  "GC": {
+   "velas": 3622466,
+   "sesiones": 2704,
+   "empalmes": 79,
+   "primera": 20080201,
+   "ultima": 20260731,
+   "sin_rth": 8
+  },
+  "SI": {
+   "velas": 3317320,
+   "sesiones": 2708,
+   "empalmes": 63,
+   "primera": 20080201,
+   "ultima": 20260731,
+   "sin_rth": 6
+  },
+  "HG": {
+   "velas": 2681414,
+   "sesiones": 2119,
+   "empalmes": 49,
+   "primera": 20120130,
+   "ultima": 20260731,
+   "sin_rth": 4
+  },
+  "CL": {
+   "velas": 3508680,
+   "sesiones": 2657,
+   "empalmes": 188,
+   "primera": 20080721,
+   "ultima": 20260731,
+   "sin_rth": 4
+  },
+  "NG": {
+   "velas": 2835930,
+   "sesiones": 2671,
+   "empalmes": 144,
+   "primera": 20080702,
+   "ultima": 20260731,
+   "sin_rth": 6
+  }
+ },
+ "sesiones_desc": 3060,
+ "vix_dias": 2960,
+ "condiciones": {
+  "cal_fomc": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "día de decisión de tasas de la Fed",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 84,
+    "tasa_base": 0.02775941837409121,
+    "eventos_mes_media": 0.5833333333333334,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.5694444444444444,
+    "n_meses": 144,
+    "cv_anual": 0.3801775857436265,
+    "n_episodios": 84,
+    "episodios_mes_media": 0.5833333333333334,
+    "persistencia": -0.02856171370282231
+   },
+   "eventos_efectivos_mes": 0.5833333333333334,
+   "episodios_efectivos_mes": 0.5833333333333334,
+   "apto": "raro"
+  },
+  "cal_pre_fomc": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "sesión hábil anterior a la decisión de la Fed",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 88,
+    "tasa_base": 0.029081295439524125,
+    "eventos_mes_media": 0.6111111111111112,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.5902777777777778,
+    "n_meses": 144,
+    "cv_anual": 0.38618111929155774,
+    "n_episodios": 88,
+    "episodios_mes_media": 0.6111111111111112,
+    "persistencia": -0.029962546816479377
+   },
+   "eventos_efectivos_mes": 0.6111111111111112,
+   "episodios_efectivos_mes": 0.6111111111111112,
+   "apto": "raro"
+  },
+  "cal_cpi": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "día de publicación del IPC de EE.UU.",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 133,
+    "tasa_base": 0.04395241242564441,
+    "eventos_mes_media": 0.9236111111111112,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.8888888888888888,
+    "n_meses": 144,
+    "cv_anual": 0.3443467416616591,
+    "n_episodios": 133,
+    "episodios_mes_media": 0.9236111111111112,
+    "persistencia": -0.045988934993084485
+   },
+   "eventos_efectivos_mes": 0.9236111111111112,
+   "episodios_efectivos_mes": 0.9236111111111112,
+   "apto": "raro"
+  },
+  "cal_nfp": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "día del informe de empleo (NFP)",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 131,
+    "tasa_base": 0.04329147389292796,
+    "eventos_mes_media": 0.9097222222222222,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.8958333333333334,
+    "n_meses": 144,
+    "cv_anual": 0.3372957220965375,
+    "n_episodios": 130,
+    "episodios_mes_media": 0.9027777777777778,
+    "persistencia": -0.03728693743834315
+   },
+   "eventos_efectivos_mes": 0.9097222222222222,
+   "episodios_efectivos_mes": 0.9027777777777778,
+   "apto": "raro"
+  },
+  "cal_tier1": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "día con cualquier dato de primer nivel del calendario canónico",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 1159,
+    "tasa_base": 0.38301387970918704,
+    "eventos_mes_media": 8.04861111111111,
+    "eventos_mes_mediana": 9.0,
+    "meses_con_evento": 0.9027777777777778,
+    "n_meses": 144,
+    "cv_anual": 0.3417085031195043,
+    "n_episodios": 637,
+    "episodios_mes_media": 4.423611111111111,
+    "persistencia": 0.10901634720399629
+   },
+   "eventos_efectivos_mes": 8.04861111111111,
+   "episodios_efectivos_mes": 4.423611111111111,
+   "apto": "apto"
+  },
+  "cal_tier1_0830": {
+   "categoria": "evento_macro",
+   "momento": "calendario",
+   "mecanismo": "día con dato de primer nivel a las 08:30 NY",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 724,
+    "tasa_base": 0.23925974884335757,
+    "eventos_mes_media": 5.027777777777778,
+    "eventos_mes_mediana": 6.0,
+    "meses_con_evento": 0.9027777777777778,
+    "n_meses": 144,
+    "cv_anual": 0.3382502685215811,
+    "n_episodios": 470,
+    "episodios_mes_media": 3.263888888888889,
+    "persistencia": 0.14656971146342837
+   },
+   "eventos_efectivos_mes": 5.027777777777778,
+   "episodios_efectivos_mes": 3.263888888888889,
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_opex": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "tercer viernes del mes (vencimiento mensual de opciones)",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 141,
+    "tasa_base": 0.04659616655651024,
+    "eventos_mes_media": 0.9791666666666666,
+    "eventos_mes_mediana": 1.0,
+    "meses_con_evento": 0.9791666666666666,
+    "n_meses": 144,
+    "cv_anual": 0.05066907422415512,
+    "n_episodios": 141,
+    "episodios_mes_media": 0.9791666666666666,
+    "persistencia": -0.04889042995839096
+   },
+   "eventos_efectivos_mes": 0.9791666666666666,
+   "episodios_efectivos_mes": 0.9791666666666666,
+   "apto": "raro"
+  },
+  "cal_semana_opex": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "lunes a viernes de la semana del vencimiento mensual",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 717,
+    "tasa_base": 0.23694646397884997,
+    "eventos_mes_media": 4.979166666666667,
+    "eventos_mes_mediana": 5.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.015188404410427268,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": 0.7367714988071309
+   },
+   "eventos_efectivos_mes": 4.979166666666667,
+   "episodios_efectivos_mes": 1.0,
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_vto_trimestral": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "semana del vencimiento trimestral (mar, jun, sep, dic)",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 259,
+    "tasa_base": 0.08559153998678123,
+    "eventos_mes_media": 1.7986111111111112,
+    "eventos_mes_mediana": 0.0,
+    "meses_con_evento": 0.3611111111111111,
+    "n_meses": 144,
+    "cv_anual": 0.30655267933076197,
+    "n_episodios": 52,
+    "episodios_mes_media": 0.3611111111111111,
+    "persistencia": 0.7804280884541167
+   },
+   "eventos_efectivos_mes": 1.7986111111111112,
+   "episodios_efectivos_mes": 0.3611111111111111,
+   "apto": "raro"
+  },
+  "cal_fin_mes": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "últimos 2 días hábiles del mes",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 248,
+    "tasa_base": 0.08195637805684071,
+    "eventos_mes_media": 1.7222222222222223,
+    "eventos_mes_mediana": 2.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.06750572054203777,
+    "n_episodios": 144,
+    "episodios_mes_media": 1.0,
+    "persistencia": 0.36853797537194327
+   },
+   "eventos_efectivos_mes": 1.7222222222222223,
+   "episodios_efectivos_mes": 1.0,
+   "apto": "solo_canasta_amplia"
+  },
+  "cal_inicio_mes": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "primeros 2 días hábiles del mes",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 239,
+    "tasa_base": 0.07898215465961665,
+    "eventos_mes_media": 1.6597222222222223,
+    "eventos_mes_mediana": 2.0,
+    "meses_con_evento": 0.9930555555555556,
+    "n_meses": 144,
+    "cv_anual": 0.07789709056222253,
+    "n_episodios": 143,
+    "episodios_mes_media": 0.9930555555555556,
+    "persistencia": 0.35034557125135646
+   },
+   "eventos_efectivos_mes": 1.6597222222222223,
+   "episodios_efectivos_mes": 0.9930555555555556,
+   "apto": "raro"
+  },
+  "cal_lunes": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "lunes",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 597,
+    "tasa_base": 0.19729015201586253,
+    "eventos_mes_media": 4.145833333333333,
+    "eventos_mes_mediana": 4.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.02627525737544692,
+    "n_episodios": 593,
+    "episodios_mes_media": 4.118055555555555,
+    "persistencia": -0.237533769892847
+   },
+   "eventos_efectivos_mes": 4.145833333333333,
+   "episodios_efectivos_mes": 4.118055555555555,
+   "apto": "apto"
+  },
+  "cal_viernes": {
+   "categoria": "calendario",
+   "momento": "calendario",
+   "mecanismo": "viernes",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 3026,
+    "n_eventos": 589,
+    "tasa_base": 0.19464639788499669,
+    "eventos_mes_media": 4.090277777777778,
+    "eventos_mes_mediana": 4.0,
+    "meses_con_evento": 1.0,
+    "n_meses": 144,
+    "cv_anual": 0.043382780544588176,
+    "n_episodios": 587,
+    "episodios_mes_media": 4.076388888888889,
+    "persistencia": -0.23731558474383166
+   },
+   "eventos_efectivos_mes": 4.090277777777778,
+   "episodios_efectivos_mes": 4.076388888888889,
+   "apto": "apto"
+  },
+  "vol_alta": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR20/precio sobre el percentil 80 de las 250 sesiones previas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2889,
+     "n_eventos": 670,
+     "tasa_base": 0.231914157147802,
+     "eventos_mes_media": 4.890510948905109,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.36496350364963503,
+     "n_meses": 137,
+     "cv_anual": 1.0352765794989476,
+     "n_episodios": 26,
+     "episodios_mes_media": 0.1897810218978102,
+     "persistencia": 0.9494717575333428
+    },
+    "NQ": {
+     "n_sesiones": 2888,
+     "n_eventos": 687,
+     "tasa_base": 0.2378808864265928,
+     "eventos_mes_media": 5.014598540145985,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.39416058394160586,
+     "n_meses": 137,
+     "cv_anual": 0.9913435257196908,
+     "n_episodios": 34,
+     "episodios_mes_media": 0.24817518248175183,
+     "persistencia": 0.9350549159719466
+    },
+    "YM": {
+     "n_sesiones": 2887,
+     "n_eventos": 712,
+     "tasa_base": 0.24662279182542432,
+     "eventos_mes_media": 5.197080291970803,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3795620437956204,
+     "n_meses": 137,
+     "cv_anual": 0.9999220938613973,
+     "n_episodios": 36,
+     "episodios_mes_media": 0.26277372262773724,
+     "persistencia": 0.9328788646206964
+    },
+    "RTY": {
+     "n_sesiones": 1183,
+     "n_eventos": 287,
+     "tasa_base": 0.24260355029585798,
+     "eventos_mes_media": 5.125,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.42857142857142855,
+     "n_meses": 56,
+     "cv_anual": 0.7501993665116783,
+     "n_episodios": 16,
+     "episodios_mes_media": 0.2857142857142857,
+     "persistencia": 0.9263737761080728
+    },
+    "EMD": {
+     "n_sesiones": 2884,
+     "n_eventos": 649,
+     "tasa_base": 0.2250346740638003,
+     "eventos_mes_media": 4.737226277372263,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.35036496350364965,
+     "n_meses": 137,
+     "cv_anual": 1.0144783853359554,
+     "n_episodios": 29,
+     "episodios_mes_media": 0.2116788321167883,
+     "persistencia": 0.9423346709282103
+    },
+    "ZN": {
+     "n_sesiones": 2882,
+     "n_eventos": 746,
+     "tasa_base": 0.2588480222068008,
+     "eventos_mes_media": 5.445255474452555,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.41605839416058393,
+     "n_meses": 137,
+     "cv_anual": 1.1325118686977307,
+     "n_episodios": 37,
+     "episodios_mes_media": 0.27007299270072993,
+     "persistencia": 0.9330719339992841
+    },
+    "ZB": {
+     "n_sesiones": 2151,
+     "n_eventos": 474,
+     "tasa_base": 0.2203626220362622,
+     "eventos_mes_media": 4.529411764705882,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3627450980392157,
+     "n_meses": 102,
+     "cv_anual": 1.270365389492591,
+     "n_episodios": 25,
+     "episodios_mes_media": 0.23529411764705882,
+     "persistencia": 0.9336447540409905
+    },
+    "6E": {
+     "n_sesiones": 2886,
+     "n_eventos": 639,
+     "tasa_base": 0.22141372141372143,
+     "eventos_mes_media": 4.664233576642336,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3357664233576642,
+     "n_meses": 137,
+     "cv_anual": 1.248975194037678,
+     "n_episodios": 27,
+     "episodios_mes_media": 0.19708029197080293,
+     "persistencia": 0.9457251075464361
+    },
+    "6B": {
+     "n_sesiones": 2742,
+     "n_eventos": 600,
+     "tasa_base": 0.2188183807439825,
+     "eventos_mes_media": 4.615384615384615,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4,
+     "n_meses": 130,
+     "cv_anual": 1.0193831089083867,
+     "n_episodios": 37,
+     "episodios_mes_media": 0.2846153846153846,
+     "persistencia": 0.9210516892417879
+    },
+    "GC": {
+     "n_sesiones": 2569,
+     "n_eventos": 491,
+     "tasa_base": 0.191124951342935,
+     "eventos_mes_media": 4.033057851239669,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.35537190082644626,
+     "n_meses": 121,
+     "cv_anual": 1.0354278934632206,
+     "n_episodios": 35,
+     "episodios_mes_media": 0.2809917355371901,
+     "persistencia": 0.9130578565313365
+    },
+    "SI": {
+     "n_sesiones": 2573,
+     "n_eventos": 486,
+     "tasa_base": 0.18888457054022542,
+     "eventos_mes_media": 3.959016393442623,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.32786885245901637,
+     "n_meses": 122,
+     "cv_anual": 1.1776299058078998,
+     "n_episodios": 40,
+     "episodios_mes_media": 0.3114754098360656,
+     "persistencia": 0.898520017833963
+    },
+    "HG": {
+     "n_sesiones": 1984,
+     "n_eventos": 515,
+     "tasa_base": 0.2595766129032258,
+     "eventos_mes_media": 5.4787234042553195,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4787234042553192,
+     "n_meses": 94,
+     "cv_anual": 0.9225678764342644,
+     "n_episodios": 48,
+     "episodios_mes_media": 0.5106382978723404,
+     "persistencia": 0.8740985688209296
+    },
+    "CL": {
+     "n_sesiones": 2522,
+     "n_eventos": 502,
+     "tasa_base": 0.19904837430610625,
+     "eventos_mes_media": 4.183333333333334,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3416666666666667,
+     "n_meses": 120,
+     "cv_anual": 0.9638479120910541,
+     "n_episodios": 32,
+     "episodios_mes_media": 0.26666666666666666,
+     "persistencia": 0.9204055496685862
+    },
+    "NG": {
+     "n_sesiones": 2536,
+     "n_eventos": 569,
+     "tasa_base": 0.22436908517350157,
+     "eventos_mes_media": 4.741666666666666,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4083333333333333,
+     "n_meses": 120,
+     "cv_anual": 0.8528106875084944,
+     "n_episodios": 48,
+     "episodios_mes_media": 0.4,
+     "persistencia": 0.8912264203229953
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.3587545324585155,
+    "rho_dentro_clase": 0.6475151969731695,
+    "rho_entre_clases": 0.297152257362056,
+    "n_efectivo": 4.394304396458493,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.8854635927281291
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.3749652636201395
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.5787003374543562
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.54943262707285
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3714104395083682
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 8.925,
+     "episodios_mes": 0.6666666666666667,
+     "n_efectivo": 1.8854635927281291,
+     "eventos_efectivos_mes": 8.413881282549276,
+     "episodios_efectivos_mes": 0.6284878642427097,
+     "apto": "raro"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 24.96441605839416,
+     "episodios_mes": 1.1981230448383733,
+     "n_efectivo": 1.3749652636201395,
+     "eventos_efectivos_mes": 6.865040981370554,
+     "episodios_efectivos_mes": 0.32947551363911165,
+     "apto": "raro"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 9.279618192026952,
+     "episodios_mes": 0.4816956765861875,
+     "n_efectivo": 1.5787003374543562,
+     "eventos_efectivos_mes": 7.324868185600266,
+     "episodios_efectivos_mes": 0.38022656358845935,
+     "apto": "raro"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 13.470797648937612,
+     "episodios_mes": 1.103105443245596,
+     "n_efectivo": 2.54943262707285,
+     "eventos_efectivos_mes": 11.447630346299263,
+     "episodios_efectivos_mes": 0.9374310027039935,
+     "apto": "raro"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 9.974667239158437,
+     "episodios_mes": 0.5053671103477888,
+     "n_efectivo": 1.3714104395083682,
+     "eventos_efectivos_mes": 6.839681391201997,
+     "episodios_efectivos_mes": 0.3465328654575675,
+     "apto": "raro"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 66.61449913851716,
+     "episodios_mes": 3.9549579416846123,
+     "n_efectivo": 4.394304396458493,
+     "eventos_efectivos_mes": 20.908884745161888,
+     "episodios_efectivos_mes": 1.241377790782366,
+     "apto": "solo_canasta_amplia"
+    }
+   },
+   "eventos_efectivos_mes": 20.908884745161888,
+   "episodios_efectivos_mes": 1.241377790782366,
+   "apto": "solo_canasta_amplia"
+  },
+  "vol_baja": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR20/precio bajo el percentil 20 de las 250 sesiones previas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2889,
+     "n_eventos": 755,
+     "tasa_base": 0.2613361024575978,
+     "eventos_mes_media": 5.5036496350364965,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.48905109489051096,
+     "n_meses": 137,
+     "cv_anual": 0.8190336698296341,
+     "n_episodios": 50,
+     "episodios_mes_media": 0.35766423357664234,
+     "persistencia": 0.910333671755417
+    },
+    "NQ": {
+     "n_sesiones": 2888,
+     "n_eventos": 748,
+     "tasa_base": 0.2590027700831025,
+     "eventos_mes_media": 5.45985401459854,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.45985401459854014,
+     "n_meses": 137,
+     "cv_anual": 0.7551081281920003,
+     "n_episodios": 47,
+     "episodios_mes_media": 0.34306569343065696,
+     "persistencia": 0.915192890875591
+    },
+    "YM": {
+     "n_sesiones": 2887,
+     "n_eventos": 748,
+     "tasa_base": 0.25909248354693454,
+     "eventos_mes_media": 5.45985401459854,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.43795620437956206,
+     "n_meses": 137,
+     "cv_anual": 0.9133836182128614,
+     "n_episodios": 46,
+     "episodios_mes_media": 0.3357664233576642,
+     "persistencia": 0.9169872388108234
+    },
+    "RTY": {
+     "n_sesiones": 1183,
+     "n_eventos": 203,
+     "tasa_base": 0.17159763313609466,
+     "eventos_mes_media": 3.5714285714285716,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.39285714285714285,
+     "n_meses": 56,
+     "cv_anual": 0.7642861372859656,
+     "n_episodios": 27,
+     "episodios_mes_media": 0.44642857142857145,
+     "persistencia": 0.8420851198291549
+    },
+    "EMD": {
+     "n_sesiones": 2884,
+     "n_eventos": 678,
+     "tasa_base": 0.23509015256588073,
+     "eventos_mes_media": 4.9489051094890515,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.46715328467153283,
+     "n_meses": 137,
+     "cv_anual": 0.7673962883855687,
+     "n_episodios": 54,
+     "episodios_mes_media": 0.39416058394160586,
+     "persistencia": 0.8967761069314699
+    },
+    "ZN": {
+     "n_sesiones": 2882,
+     "n_eventos": 810,
+     "tasa_base": 0.28105482303955587,
+     "eventos_mes_media": 5.912408759124087,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.48175182481751827,
+     "n_meses": 137,
+     "cv_anual": 0.8511078273202388,
+     "n_episodios": 52,
+     "episodios_mes_media": 0.3795620437956204,
+     "persistencia": 0.9115196196126206
+    },
+    "ZB": {
+     "n_sesiones": 2151,
+     "n_eventos": 599,
+     "tasa_base": 0.27847512784751277,
+     "eventos_mes_media": 5.872549019607843,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5392156862745098,
+     "n_meses": 102,
+     "cv_anual": 0.6939229707448948,
+     "n_episodios": 52,
+     "episodios_mes_media": 0.5098039215686274,
+     "persistencia": 0.8807584843191546
+    },
+    "6E": {
+     "n_sesiones": 2886,
+     "n_eventos": 882,
+     "tasa_base": 0.30561330561330563,
+     "eventos_mes_media": 6.408759124087592,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.48175182481751827,
+     "n_meses": 137,
+     "cv_anual": 0.8918308376428624,
+     "n_episodios": 44,
+     "episodios_mes_media": 0.31386861313868614,
+     "persistencia": 0.9289406131470692
+    },
+    "6B": {
+     "n_sesiones": 2742,
+     "n_eventos": 821,
+     "tasa_base": 0.29941648431801604,
+     "eventos_mes_media": 6.3,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.46923076923076923,
+     "n_meses": 130,
+     "cv_anual": 0.8831447140998908,
+     "n_episodios": 49,
+     "episodios_mes_media": 0.36923076923076925,
+     "persistencia": 0.9147958536337797
+    },
+    "GC": {
+     "n_sesiones": 2569,
+     "n_eventos": 693,
+     "tasa_base": 0.26975476839237056,
+     "eventos_mes_media": 5.6115702479338845,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.49586776859504134,
+     "n_meses": 121,
+     "cv_anual": 0.7606004748929177,
+     "n_episodios": 50,
+     "episodios_mes_media": 0.4132231404958678,
+     "persistencia": 0.9011832611832611
+    },
+    "SI": {
+     "n_sesiones": 2573,
+     "n_eventos": 738,
+     "tasa_base": 0.2868247182277497,
+     "eventos_mes_media": 6.049180327868853,
+     "eventos_mes_mediana": 0.5,
+     "meses_con_evento": 0.5,
+     "n_meses": 122,
+     "cv_anual": 0.7122230978610408,
+     "n_episodios": 62,
+     "episodios_mes_media": 0.5081967213114754,
+     "persistencia": 0.8821832711238783
+    },
+    "HG": {
+     "n_sesiones": 1984,
+     "n_eventos": 436,
+     "tasa_base": 0.21975806451612903,
+     "eventos_mes_media": 4.585106382978723,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3617021276595745,
+     "n_meses": 94,
+     "cv_anual": 1.0558580957018193,
+     "n_episodios": 27,
+     "episodios_mes_media": 0.2765957446808511,
+     "persistencia": 0.9220270344186979
+    },
+    "CL": {
+     "n_sesiones": 2522,
+     "n_eventos": 782,
+     "tasa_base": 0.31007137192704204,
+     "eventos_mes_media": 6.508333333333334,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.525,
+     "n_meses": 120,
+     "cv_anual": 0.8558478042632888,
+     "n_episodios": 50,
+     "episodios_mes_media": 0.4083333333333333,
+     "persistencia": 0.9082042230120179
+    },
+    "NG": {
+     "n_sesiones": 2536,
+     "n_eventos": 809,
+     "tasa_base": 0.319006309148265,
+     "eventos_mes_media": 6.675,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5083333333333333,
+     "n_meses": 120,
+     "cv_anual": 0.825818670845543,
+     "n_episodios": 60,
+     "episodios_mes_media": 0.49166666666666664,
+     "persistencia": 0.8928169090794429
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.27203012657221043,
+    "rho_dentro_clase": 0.5234133289238696,
+    "rho_entre_clases": 0.21840171007052314,
+    "n_efectivo": 6.031896993377416,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9625972755025367
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.8383274354058374
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.795613737603882
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.4087287384564964
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.5692712538569016
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 13.183333333333334,
+     "episodios_mes": 0.8999999999999999,
+     "n_efectivo": 1.9625972755025367,
+     "eventos_efectivos_mes": 12.936787041020889,
+     "episodios_efectivos_mes": 0.8831687739761415,
+     "apto": "raro"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 24.9436913451512,
+     "episodios_mes": 1.8770855057351408,
+     "n_efectivo": 1.8383274354058374,
+     "eventos_efectivos_mes": 9.170934428017318,
+     "episodios_efectivos_mes": 0.6901395567591101,
+     "apto": "raro"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 12.708759124087592,
+     "episodios_mes": 0.6830993823694553,
+     "n_efectivo": 1.795613737603882,
+     "eventos_efectivos_mes": 11.41001123555518,
+     "episodios_efectivos_mes": 0.6132913175656606,
+     "apto": "raro"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 16.24585695878146,
+     "episodios_mes": 1.1980156064881942,
+     "n_efectivo": 2.4087287384564964,
+     "eventos_efectivos_mes": 13.043954179156787,
+     "episodios_efectivos_mes": 0.9618982068225008,
+     "apto": "raro"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 11.784957778731929,
+     "episodios_mes": 0.8893659653642478,
+     "n_efectivo": 1.5692712538569016,
+     "eventos_efectivos_mes": 9.24689773504065,
+     "episodios_efectivos_mes": 0.6978282218024034,
+     "apto": "raro"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 78.86659854008552,
+     "episodios_mes": 5.5475664599570385,
+     "n_efectivo": 6.031896993377416,
+     "eventos_efectivos_mes": 33.97965704370325,
+     "episodios_efectivos_mes": 2.3901678178840178,
+     "apto": "solo_canasta_amplia"
+    }
+   },
+   "eventos_efectivos_mes": 33.97965704370325,
+   "episodios_efectivos_mes": 2.3901678178840178,
+   "apto": "solo_canasta_amplia"
+  },
+  "vol_sube": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "ATR5/ATR20 > 1,3",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 3009,
+     "n_eventos": 409,
+     "tasa_base": 0.1359255566633433,
+     "eventos_mes_media": 2.86013986013986,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.6083916083916084,
+     "n_meses": 143,
+     "cv_anual": 0.5031050537155485,
+     "n_episodios": 106,
+     "episodios_mes_media": 0.7412587412587412,
+     "persistencia": 0.7011541118792336
+    },
+    "NQ": {
+     "n_sesiones": 3008,
+     "n_eventos": 361,
+     "tasa_base": 0.12001329787234043,
+     "eventos_mes_media": 2.5174825174825175,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5524475524475524,
+     "n_meses": 143,
+     "cv_anual": 0.5696418932281792,
+     "n_episodios": 98,
+     "episodios_mes_media": 0.6783216783216783,
+     "persistencia": 0.6927021321202375
+    },
+    "YM": {
+     "n_sesiones": 3007,
+     "n_eventos": 371,
+     "tasa_base": 0.1233787828400399,
+     "eventos_mes_media": 2.5874125874125875,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.6013986013986014,
+     "n_meses": 143,
+     "cv_anual": 0.48263487913983144,
+     "n_episodios": 99,
+     "episodios_mes_media": 0.6853146853146853,
+     "persistencia": 0.6967696407132762
+    },
+    "RTY": {
+     "n_sesiones": 1303,
+     "n_eventos": 164,
+     "tasa_base": 0.12586339217191098,
+     "eventos_mes_media": 2.6451612903225805,
+     "eventos_mes_mediana": 1.5,
+     "meses_con_evento": 0.5967741935483871,
+     "n_meses": 62,
+     "cv_anual": 0.3495931921870485,
+     "n_episodios": 43,
+     "episodios_mes_media": 0.6935483870967742,
+     "persistencia": 0.700019289296584
+    },
+    "EMD": {
+     "n_sesiones": 3004,
+     "n_eventos": 315,
+     "tasa_base": 0.1048601864181092,
+     "eventos_mes_media": 2.202797202797203,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5174825174825175,
+     "n_meses": 143,
+     "cv_anual": 0.5660214416619656,
+     "n_episodios": 82,
+     "episodios_mes_media": 0.5734265734265734,
+     "persistencia": 0.7091765873015863
+    },
+    "ZN": {
+     "n_sesiones": 3002,
+     "n_eventos": 250,
+     "tasa_base": 0.0832778147901399,
+     "eventos_mes_media": 1.7482517482517483,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.43356643356643354,
+     "n_meses": 143,
+     "cv_anual": 0.4969111042387972,
+     "n_episodios": 73,
+     "episodios_mes_media": 0.5104895104895105,
+     "persistencia": 0.6814641948382403
+    },
+    "ZB": {
+     "n_sesiones": 2271,
+     "n_eventos": 171,
+     "tasa_base": 0.07529722589167767,
+     "eventos_mes_media": 1.5833333333333333,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4166666666666667,
+     "n_meses": 108,
+     "cv_anual": 0.547781065561578,
+     "n_episodios": 57,
+     "episodios_mes_media": 0.5277777777777778,
+     "persistencia": 0.6395108781959655
+    },
+    "6E": {
+     "n_sesiones": 3006,
+     "n_eventos": 171,
+     "tasa_base": 0.05688622754491018,
+     "eventos_mes_media": 1.1958041958041958,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3146853146853147,
+     "n_meses": 143,
+     "cv_anual": 0.6234820406306212,
+     "n_episodios": 54,
+     "episodios_mes_media": 0.3776223776223776,
+     "persistencia": 0.6651561861605323
+    },
+    "6B": {
+     "n_sesiones": 2862,
+     "n_eventos": 195,
+     "tasa_base": 0.06813417190775681,
+     "eventos_mes_media": 1.4338235294117647,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.38235294117647056,
+     "n_meses": 136,
+     "cv_anual": 0.646094900964184,
+     "n_episodios": 66,
+     "episodios_mes_media": 0.4852941176470588,
+     "persistencia": 0.6367822724911997
+    },
+    "GC": {
+     "n_sesiones": 2689,
+     "n_eventos": 255,
+     "tasa_base": 0.09483079211602827,
+     "eventos_mes_media": 2.0078740157480315,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4330708661417323,
+     "n_meses": 127,
+     "cv_anual": 0.5335535801401472,
+     "n_episodios": 65,
+     "episodios_mes_media": 0.5118110236220472,
+     "persistencia": 0.7183820507241117
+    },
+    "SI": {
+     "n_sesiones": 2693,
+     "n_eventos": 218,
+     "tasa_base": 0.08095061269959153,
+     "eventos_mes_media": 1.703125,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.40625,
+     "n_meses": 128,
+     "cv_anual": 0.6554462896482838,
+     "n_episodios": 61,
+     "episodios_mes_media": 0.4765625,
+     "persistencia": 0.6955270593994031
+    },
+    "HG": {
+     "n_sesiones": 2104,
+     "n_eventos": 168,
+     "tasa_base": 0.07984790874524715,
+     "eventos_mes_media": 1.68,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.37,
+     "n_meses": 100,
+     "cv_anual": 0.8896209393384068,
+     "n_episodios": 46,
+     "episodios_mes_media": 0.46,
+     "persistencia": 0.7024178663713564
+    },
+    "CL": {
+     "n_sesiones": 2642,
+     "n_eventos": 213,
+     "tasa_base": 0.08062074186222559,
+     "eventos_mes_media": 1.6904761904761905,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.42857142857142855,
+     "n_meses": 126,
+     "cv_anual": 0.7195485709748087,
+     "n_episodios": 67,
+     "episodios_mes_media": 0.5317460317460317,
+     "persistencia": 0.6596779897271585
+    },
+    "NG": {
+     "n_sesiones": 2656,
+     "n_eventos": 172,
+     "tasa_base": 0.06475903614457831,
+     "eventos_mes_media": 1.3650793650793651,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.3492063492063492,
+     "n_meses": 126,
+     "cv_anual": 0.7678575411414035,
+     "n_episodios": 52,
+     "episodios_mes_media": 0.4126984126984127,
+     "persistencia": 0.676732010227688
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.2789875583246367,
+    "rho_dentro_clase": 0.5603933093681224,
+    "rho_entre_clases": 0.21895433143535967,
+    "n_efectivo": 5.756697904645635,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9999191880417184
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.7240418326499747
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.7658179681942772
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.3943386702100633
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.322505783623088
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 3.0555555555555554,
+     "episodios_mes": 0.9444444444444444,
+     "n_efectivo": 1.9999191880417184,
+     "eventos_efectivos_mes": 3.055432092841514,
+     "episodios_efectivos_mes": 0.9444062832419226,
+     "apto": "raro"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 12.812993458154748,
+     "episodios_mes": 3.3718700654184524,
+     "n_efectivo": 1.7240418326499747,
+     "eventos_efectivos_mes": 4.418027344665849,
+     "episodios_efectivos_mes": 1.1626490094083237,
+     "apto": "solo_canasta_amplia"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 2.6296277252159603,
+     "episodios_mes": 0.8629164952694364,
+     "n_efectivo": 1.7658179681942772,
+     "eventos_efectivos_mes": 2.321721943424093,
+     "episodios_efectivos_mes": 0.7618767261990014,
+     "apto": "raro"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 5.390999015748031,
+     "episodios_mes": 1.4483735236220472,
+     "n_efectivo": 2.3943386702100633,
+     "eventos_efectivos_mes": 4.3026258048233,
+     "episodios_efectivos_mes": 1.155965578838892,
+     "apto": "solo_canasta_amplia"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 3.3315850815850814,
+     "episodios_mes": 1.0382672882672883,
+     "n_efectivo": 1.322505783623088,
+     "eventos_efectivos_mes": 2.203020269514334,
+     "episodios_efectivos_mes": 0.6865572468400744,
+     "apto": "raro"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 27.220760836259377,
+     "episodios_mes": 7.665871817021669,
+     "n_efectivo": 5.756697904645635,
+     "eventos_efectivos_mes": 11.192978347782452,
+     "episodios_efectivos_mes": 3.152150587595048,
+     "apto": "solo_canasta_amplia"
+    }
+   },
+   "eventos_efectivos_mes": 11.192978347782452,
+   "episodios_efectivos_mes": 3.152150587595048,
+   "apto": "solo_canasta_amplia"
+  },
+  "compresion_nr7": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "rango de d-1 es el menor de las últimas 7 sesiones contiguas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2615,
+     "n_eventos": 425,
+     "tasa_base": 0.16252390057361377,
+     "eventos_mes_media": 3.0762711864406778,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9915254237288136,
+     "n_meses": 118,
+     "cv_anual": 0.17883394437647415,
+     "n_episodios": 344,
+     "episodios_mes_media": 2.5508474576271185,
+     "persistencia": 0.033438852014081366
+    },
+    "NQ": {
+     "n_sesiones": 2614,
+     "n_eventos": 404,
+     "tasa_base": 0.1545524100994644,
+     "eventos_mes_media": 2.983050847457627,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9830508474576272,
+     "n_meses": 118,
+     "cv_anual": 0.20669556826099622,
+     "n_episodios": 339,
+     "episodios_mes_media": 2.4915254237288136,
+     "persistencia": 0.0074279836313193804
+    },
+    "YM": {
+     "n_sesiones": 2613,
+     "n_eventos": 404,
+     "tasa_base": 0.15461155759663223,
+     "eventos_mes_media": 2.865546218487395,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9747899159663865,
+     "n_meses": 119,
+     "cv_anual": 0.21597053171398556,
+     "n_episodios": 321,
+     "episodios_mes_media": 2.310924369747899,
+     "persistencia": 0.06006510977184661
+    },
+    "RTY": {
+     "n_sesiones": 1113,
+     "n_eventos": 171,
+     "tasa_base": 0.15363881401617252,
+     "eventos_mes_media": 2.9791666666666665,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 48,
+     "cv_anual": 0.22924123044870454,
+     "n_episodios": 133,
+     "episodios_mes_media": 2.3125,
+     "persistencia": 0.0821429493939387
+    },
+    "EMD": {
+     "n_sesiones": 2610,
+     "n_eventos": 409,
+     "tasa_base": 0.15670498084291187,
+     "eventos_mes_media": 3.016949152542373,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9915254237288136,
+     "n_meses": 118,
+     "cv_anual": 0.18315782489113092,
+     "n_episodios": 333,
+     "episodios_mes_media": 2.457627118644068,
+     "persistencia": 0.03445543454100902
+    },
+    "ZN": {
+     "n_sesiones": 2608,
+     "n_eventos": 415,
+     "tasa_base": 0.15912576687116564,
+     "eventos_mes_media": 3.093220338983051,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9915254237288136,
+     "n_meses": 118,
+     "cv_anual": 0.15031055943464386,
+     "n_episodios": 360,
+     "episodios_mes_media": 2.7033898305084745,
+     "persistencia": -0.03170345616040834
+    },
+    "ZB": {
+     "n_sesiones": 1973,
+     "n_eventos": 319,
+     "tasa_base": 0.16168271667511405,
+     "eventos_mes_media": 3.0454545454545454,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 88,
+     "cv_anual": 0.13554418478484004,
+     "n_episodios": 277,
+     "episodios_mes_media": 2.659090909090909,
+     "persistencia": -0.035912665676730855
+    },
+    "6E": {
+     "n_sesiones": 2612,
+     "n_eventos": 391,
+     "tasa_base": 0.1496937212863706,
+     "eventos_mes_media": 2.8151260504201683,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9747899159663865,
+     "n_meses": 119,
+     "cv_anual": 0.14265475784099377,
+     "n_episodios": 345,
+     "episodios_mes_media": 2.46218487394958,
+     "persistencia": -0.03775834658187613
+    },
+    "6B": {
+     "n_sesiones": 2486,
+     "n_eventos": 351,
+     "tasa_base": 0.1411906677393403,
+     "eventos_mes_media": 2.6140350877192984,
+     "eventos_mes_mediana": 2.5,
+     "meses_con_evento": 0.9736842105263158,
+     "n_meses": 114,
+     "cv_anual": 0.10501925536219385,
+     "n_episodios": 314,
+     "episodios_mes_media": 2.3333333333333335,
+     "persistencia": -0.04172841286243354
+    },
+    "GC": {
+     "n_sesiones": 2336,
+     "n_eventos": 340,
+     "tasa_base": 0.14554794520547945,
+     "eventos_mes_media": 2.8190476190476192,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 105,
+     "cv_anual": 0.15850056281668548,
+     "n_episodios": 294,
+     "episodios_mes_media": 2.4571428571428573,
+     "persistencia": -0.011587203401728918
+    },
+    "SI": {
+     "n_sesiones": 2341,
+     "n_eventos": 375,
+     "tasa_base": 0.1601879538658693,
+     "eventos_mes_media": 3.066666666666667,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9904761904761905,
+     "n_meses": 105,
+     "cv_anual": 0.1771899550668467,
+     "n_episodios": 324,
+     "episodios_mes_media": 2.6476190476190475,
+     "persistencia": -0.028885496183206155
+    },
+    "HG": {
+     "n_sesiones": 1822,
+     "n_eventos": 288,
+     "tasa_base": 0.15806805708013172,
+     "eventos_mes_media": 3.0253164556962027,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 79,
+     "cv_anual": 0.1217328180383192,
+     "n_episodios": 241,
+     "episodios_mes_media": 2.5316455696202533,
+     "persistencia": 0.005986355729506228
+    },
+    "CL": {
+     "n_sesiones": 2296,
+     "n_eventos": 359,
+     "tasa_base": 0.1563588850174216,
+     "eventos_mes_media": 2.9903846153846154,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9903846153846154,
+     "n_meses": 104,
+     "cv_anual": 0.13689081746544934,
+     "n_episodios": 290,
+     "episodios_mes_media": 2.4038461538461537,
+     "persistencia": 0.04297250825260188
+    },
+    "NG": {
+     "n_sesiones": 2310,
+     "n_eventos": 345,
+     "tasa_base": 0.14935064935064934,
+     "eventos_mes_media": 2.826923076923077,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 104,
+     "cv_anual": 0.16291989452091785,
+     "n_episodios": 306,
+     "episodios_mes_media": 2.5384615384615383,
+     "persistencia": -0.042761002390861697
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.18220679710836535,
+    "rho_dentro_clase": 0.3920463465376967,
+    "rho_entre_clases": 0.13744102656344137,
+    "n_efectivo": 8.575593253824731,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9793695786463166
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.6117877499185274
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.8637982637813129
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.7152379053968163
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.4870493989772406
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 5.8173076923076925,
+     "episodios_mes": 4.942307692307692,
+     "n_efectivo": 1.9793695786463166,
+     "eventos_efectivos_mes": 5.757300937889527,
+     "episodios_efectivos_mes": 4.891326747231762,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 14.92098407159474,
+     "episodios_mes": 12.123424369747898,
+     "n_efectivo": 2.6117877499185274,
+     "eventos_efectivos_mes": 7.794088682984122,
+     "episodios_efectivos_mes": 6.33276225119426,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 5.429161138139467,
+     "episodios_mes": 4.795518207282914,
+     "n_efectivo": 1.8637982637813129,
+     "eventos_efectivos_mes": 5.059430551526657,
+     "episodios_efectivos_mes": 4.468939254332785,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 8.911030741410489,
+     "episodios_mes": 7.636407474382159,
+     "n_efectivo": 2.7152379053968163,
+     "eventos_efectivos_mes": 8.065189481744685,
+     "episodios_efectivos_mes": 6.911554345166002,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 6.138674884437597,
+     "episodios_mes": 5.362480739599384,
+     "n_efectivo": 1.4870493989772406,
+     "eventos_efectivos_mes": 4.564256398709805,
+     "episodios_efectivos_mes": 3.9871368804241465,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 41.217158527889985,
+     "episodios_mes": 34.86013848332004,
+     "n_efectivo": 8.575593253824731,
+     "eventos_efectivos_mes": 25.24725618668556,
+     "episodios_efectivos_mes": 21.353312028925377,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 25.24725618668556,
+   "episodios_efectivos_mes": 21.353312028925377,
+   "apto": "apto"
+  },
+  "expansion_rango": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "rango de d-1 > 2 × ATR20 previo",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 3008,
+     "n_eventos": 163,
+     "tasa_base": 0.05418882978723404,
+     "eventos_mes_media": 1.1398601398601398,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5174825174825175,
+     "n_meses": 143,
+     "cv_anual": 0.5879127276712077,
+     "n_episodios": 115,
+     "episodios_mes_media": 0.8041958041958042,
+     "persistencia": 0.25404252198148286
+    },
+    "NQ": {
+     "n_sesiones": 3007,
+     "n_eventos": 144,
+     "tasa_base": 0.04788826072497506,
+     "eventos_mes_media": 1.006993006993007,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4965034965034965,
+     "n_meses": 143,
+     "cv_anual": 0.6892333363803332,
+     "n_episodios": 114,
+     "episodios_mes_media": 0.7972027972027972,
+     "persistencia": 0.16850104821802908
+    },
+    "YM": {
+     "n_sesiones": 3006,
+     "n_eventos": 148,
+     "tasa_base": 0.049234863606121095,
+     "eventos_mes_media": 1.034965034965035,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5174825174825175,
+     "n_meses": 143,
+     "cv_anual": 0.6205478889303432,
+     "n_episodios": 109,
+     "episodios_mes_media": 0.7622377622377622,
+     "persistencia": 0.22536160591813384
+    },
+    "RTY": {
+     "n_sesiones": 1302,
+     "n_eventos": 67,
+     "tasa_base": 0.05145929339477726,
+     "eventos_mes_media": 1.0806451612903225,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5645161290322581,
+     "n_meses": 62,
+     "cv_anual": 0.6029022328197684,
+     "n_episodios": 51,
+     "episodios_mes_media": 0.8225806451612904,
+     "persistencia": 0.19747695880403612
+    },
+    "EMD": {
+     "n_sesiones": 3003,
+     "n_eventos": 133,
+     "tasa_base": 0.04428904428904429,
+     "eventos_mes_media": 0.9300699300699301,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.46853146853146854,
+     "n_meses": 143,
+     "cv_anual": 0.680291149151403,
+     "n_episodios": 100,
+     "episodios_mes_media": 0.6993006993006993,
+     "persistencia": 0.2132649504556088
+    },
+    "ZN": {
+     "n_sesiones": 3001,
+     "n_eventos": 114,
+     "tasa_base": 0.03798733755414862,
+     "eventos_mes_media": 0.7972027972027972,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.48951048951048953,
+     "n_meses": 143,
+     "cv_anual": 0.459178628725532,
+     "n_episodios": 92,
+     "episodios_mes_media": 0.6433566433566433,
+     "persistencia": 0.16110442426231963
+    },
+    "ZB": {
+     "n_sesiones": 2270,
+     "n_eventos": 78,
+     "tasa_base": 0.03436123348017621,
+     "eventos_mes_media": 0.7222222222222222,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.4351851851851852,
+     "n_meses": 108,
+     "cv_anual": 0.49042280158212714,
+     "n_episodios": 63,
+     "episodios_mes_media": 0.5833333333333334,
+     "persistencia": 0.1635536986974696
+    },
+    "6E": {
+     "n_sesiones": 3005,
+     "n_eventos": 92,
+     "tasa_base": 0.030615640599001664,
+     "eventos_mes_media": 0.6433566433566433,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.40559440559440557,
+     "n_meses": 143,
+     "cv_anual": 0.5724656731629987,
+     "n_episodios": 82,
+     "episodios_mes_media": 0.5734265734265734,
+     "persistencia": 0.08053631151457254
+    },
+    "6B": {
+     "n_sesiones": 2861,
+     "n_eventos": 84,
+     "tasa_base": 0.029360363509262497,
+     "eventos_mes_media": 0.6176470588235294,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.39705882352941174,
+     "n_meses": 136,
+     "cv_anual": 0.5197108972467505,
+     "n_episodios": 78,
+     "episodios_mes_media": 0.5735294117647058,
+     "persistencia": 0.043330588719638
+    },
+    "GC": {
+     "n_sesiones": 2688,
+     "n_eventos": 119,
+     "tasa_base": 0.044270833333333336,
+     "eventos_mes_media": 0.9291338582677166,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.47244094488188976,
+     "n_meses": 127,
+     "cv_anual": 0.5260946984878792,
+     "n_episodios": 92,
+     "episodios_mes_media": 0.7165354330708661,
+     "persistencia": 0.19106521113118016
+    },
+    "SI": {
+     "n_sesiones": 2692,
+     "n_eventos": 129,
+     "tasa_base": 0.04791976225854384,
+     "eventos_mes_media": 1.0,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.5390625,
+     "n_meses": 128,
+     "cv_anual": 0.5101134505753254,
+     "n_episodios": 101,
+     "episodios_mes_media": 0.78125,
+     "persistencia": 0.17763193725831794
+    },
+    "HG": {
+     "n_sesiones": 2103,
+     "n_eventos": 85,
+     "tasa_base": 0.04041844983357109,
+     "eventos_mes_media": 0.85,
+     "eventos_mes_mediana": 1.0,
+     "meses_con_evento": 0.51,
+     "n_meses": 100,
+     "cv_anual": 0.4897569176158086,
+     "n_episodios": 66,
+     "episodios_mes_media": 0.66,
+     "persistencia": 0.1908075476100203
+    },
+    "CL": {
+     "n_sesiones": 2641,
+     "n_eventos": 83,
+     "tasa_base": 0.03142748958727755,
+     "eventos_mes_media": 0.6587301587301587,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.35714285714285715,
+     "n_meses": 126,
+     "cv_anual": 0.8708519635218819,
+     "n_episodios": 69,
+     "episodios_mes_media": 0.5476190476190477,
+     "persistencia": 0.14168995104390958
+    },
+    "NG": {
+     "n_sesiones": 2655,
+     "n_eventos": 83,
+     "tasa_base": 0.031261770244821095,
+     "eventos_mes_media": 0.6587301587301587,
+     "eventos_mes_mediana": 0.0,
+     "meses_con_evento": 0.42857142857142855,
+     "n_meses": 126,
+     "cv_anual": 0.6310875313783307,
+     "n_episodios": 72,
+     "episodios_mes_media": 0.5714285714285714,
+     "persistencia": 0.10452545303735378
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.22359056857929188,
+    "rho_dentro_clase": 0.5151135236653928,
+    "rho_entre_clases": 0.16139900482759043,
+    "n_efectivo": 6.703228171830464,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9964487304686096
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.8794127450607547
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.889924762883742
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.4441307516239115
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3976884111686136
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 1.3174603174603174,
+     "episodios_mes": 1.119047619047619,
+     "n_efectivo": 1.9964487304686096,
+     "eventos_efectivos_mes": 1.315120989118211,
+     "episodios_efectivos_mes": 1.1170605991907696,
+     "apto": "solo_canasta_amplia"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 5.192533273178435,
+     "episodios_mes": 3.8855177080983534,
+     "n_efectivo": 1.8794127450607547,
+     "eventos_efectivos_mes": 1.9517826425527176,
+     "episodios_efectivos_mes": 1.4604983003518597,
+     "apto": "solo_canasta_amplia"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 1.2610037021801728,
+     "episodios_mes": 1.1469559851912794,
+     "n_efectivo": 1.889924762883742,
+     "eventos_efectivos_mes": 1.1916010614191919,
+     "episodios_efectivos_mes": 1.0838302591753586,
+     "apto": "solo_canasta_amplia"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 2.7791338582677163,
+     "episodios_mes": 2.157785433070866,
+     "n_efectivo": 2.4441307516239115,
+     "eventos_efectivos_mes": 2.2641888419571115,
+     "episodios_efectivos_mes": 1.757969910791541,
+     "apto": "solo_canasta_amplia"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 1.5194250194250194,
+     "episodios_mes": 1.2266899766899768,
+     "n_efectivo": 1.3976884111686136,
+     "eventos_efectivos_mes": 1.0618413706449976,
+     "episodios_efectivos_mes": 0.8572651822581387,
+     "apto": "raro"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 12.06955617051166,
+     "episodios_mes": 9.535996722098094,
+     "n_efectivo": 6.703228171830464,
+     "eventos_efectivos_mes": 5.7789277816902835,
+     "episodios_efectivos_mes": 4.565854419575064,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 5.7789277816902835,
+   "episodios_efectivos_mes": 4.565854419575064,
+   "apto": "apto"
+  },
+  "max_10": {
+   "categoria": "posicion",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en máximo de 10 sesiones contiguas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2411,
+     "n_eventos": 613,
+     "tasa_base": 0.25425134798838656,
+     "eventos_mes_media": 5.223684210526316,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.9605263157894737,
+     "n_meses": 76,
+     "cv_anual": 0.28500628568403885,
+     "n_episodios": 296,
+     "episodios_mes_media": 2.4473684210526314,
+     "persistencia": 0.3524098983170256
+    },
+    "NQ": {
+     "n_sesiones": 2410,
+     "n_eventos": 643,
+     "tasa_base": 0.26680497925311203,
+     "eventos_mes_media": 5.407894736842105,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9605263157894737,
+     "n_meses": 76,
+     "cv_anual": 0.30135731005052596,
+     "n_episodios": 290,
+     "episodios_mes_media": 2.4473684210526314,
+     "persistencia": 0.38477620299805076
+    },
+    "YM": {
+     "n_sesiones": 2409,
+     "n_eventos": 590,
+     "tasa_base": 0.244914902449149,
+     "eventos_mes_media": 5.25,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.9736842105263158,
+     "n_meses": 76,
+     "cv_anual": 0.32663368384351094,
+     "n_episodios": 278,
+     "episodios_mes_media": 2.4342105263157894,
+     "persistencia": 0.3758982677928812
+    },
+    "RTY": {
+     "n_sesiones": 1011,
+     "n_eventos": 177,
+     "tasa_base": 0.17507418397626112,
+     "eventos_mes_media": 3.6551724137931036,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.8620689655172413,
+     "n_meses": 29,
+     "cv_anual": 0.3109872464577181,
+     "n_episodios": 102,
+     "episodios_mes_media": 2.103448275862069,
+     "persistencia": 0.3012798339674845
+    },
+    "EMD": {
+     "n_sesiones": 2406,
+     "n_eventos": 533,
+     "tasa_base": 0.22152950955943473,
+     "eventos_mes_media": 4.815789473684211,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9342105263157895,
+     "n_meses": 76,
+     "cv_anual": 0.3145494449743749,
+     "n_episodios": 272,
+     "episodios_mes_media": 2.3552631578947367,
+     "persistencia": 0.344381905357515
+    },
+    "ZN": {
+     "n_sesiones": 2404,
+     "n_eventos": 450,
+     "tasa_base": 0.18718801996672213,
+     "eventos_mes_media": 3.8421052631578947,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9078947368421053,
+     "n_meses": 76,
+     "cv_anual": 0.3038118415447955,
+     "n_episodios": 252,
+     "episodios_mes_media": 2.0657894736842106,
+     "persistencia": 0.3109677419354824
+    },
+    "ZB": {
+     "n_sesiones": 1817,
+     "n_eventos": 348,
+     "tasa_base": 0.1915244909190974,
+     "eventos_mes_media": 4.105263157894737,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9473684210526315,
+     "n_meses": 57,
+     "cv_anual": 0.30816226305846434,
+     "n_episodios": 190,
+     "episodios_mes_media": 2.017543859649123,
+     "persistencia": 0.32459519559021555
+    },
+    "6E": {
+     "n_sesiones": 2408,
+     "n_eventos": 414,
+     "tasa_base": 0.1719269102990033,
+     "eventos_mes_media": 3.539473684210526,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.881578947368421,
+     "n_meses": 76,
+     "cv_anual": 0.3852526554639137,
+     "n_episodios": 229,
+     "episodios_mes_media": 2.0,
+     "persistencia": 0.33277827567225465
+    },
+    "6B": {
+     "n_sesiones": 2291,
+     "n_eventos": 393,
+     "tasa_base": 0.17154081187254475,
+     "eventos_mes_media": 3.611111111111111,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8611111111111112,
+     "n_meses": 72,
+     "cv_anual": 0.32005361797038506,
+     "n_episodios": 212,
+     "episodios_mes_media": 1.7777777777777777,
+     "persistencia": 0.34968467776862355
+    },
+    "GC": {
+     "n_sesiones": 2153,
+     "n_eventos": 406,
+     "tasa_base": 0.18857408267533673,
+     "eventos_mes_media": 4.117647058823529,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9117647058823529,
+     "n_meses": 68,
+     "cv_anual": 0.28595095447273344,
+     "n_episodios": 215,
+     "episodios_mes_media": 2.161764705882353,
+     "persistencia": 0.3473047472336496
+    },
+    "SI": {
+     "n_sesiones": 2158,
+     "n_eventos": 385,
+     "tasa_base": 0.1784059314179796,
+     "eventos_mes_media": 3.9411764705882355,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8970588235294118,
+     "n_meses": 68,
+     "cv_anual": 0.35653072240180894,
+     "n_episodios": 199,
+     "episodios_mes_media": 2.0,
+     "persistencia": 0.3708144000469068
+    },
+    "HG": {
+     "n_sesiones": 1675,
+     "n_eventos": 264,
+     "tasa_base": 0.15761194029850747,
+     "eventos_mes_media": 3.4615384615384617,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8846153846153846,
+     "n_meses": 52,
+     "cv_anual": 0.4926521153180272,
+     "n_episodios": 147,
+     "episodios_mes_media": 1.8846153846153846,
+     "persistencia": 0.33892649903288086
+    },
+    "CL": {
+     "n_sesiones": 2116,
+     "n_eventos": 403,
+     "tasa_base": 0.19045368620037806,
+     "eventos_mes_media": 3.955223880597015,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8208955223880597,
+     "n_meses": 67,
+     "cv_anual": 0.2978071059860718,
+     "n_episodios": 199,
+     "episodios_mes_media": 1.8805970149253732,
+     "persistencia": 0.3899651561884015
+    },
+    "NG": {
+     "n_sesiones": 2130,
+     "n_eventos": 355,
+     "tasa_base": 0.16666666666666666,
+     "eventos_mes_media": 3.5223880597014925,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8656716417910447,
+     "n_meses": 67,
+     "cv_anual": 0.3762332656823365,
+     "n_episodios": 189,
+     "episodios_mes_media": 1.8208955223880596,
+     "persistencia": 0.361066738650617
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.1300372877553021,
+    "rho_dentro_clase": 0.45466148504198167,
+    "rho_entre_clases": 0.060784125667477124,
+    "n_efectivo": 8.410709760440751,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9999516546733973
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.2909736423001004
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.7126903384732
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.442121153804307
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3299022758032175
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 7.477611940298507,
+     "episodios_mes": 3.701492537313433,
+     "n_efectivo": 1.9999516546733973,
+     "eventos_efectivos_mes": 7.477431186502776,
+     "episodios_efectivos_mes": 3.701403062380616,
+     "apto": "solo_canasta_amplia"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 24.352540834845737,
+     "episodios_mes": 11.787658802177859,
+     "n_efectivo": 2.2909736423001004,
+     "eventos_efectivos_mes": 11.158205835133693,
+     "episodios_efectivos_mes": 5.401043124043249,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 7.150584795321637,
+     "episodios_mes": 3.7777777777777777,
+     "n_efectivo": 1.7126903384732,
+     "eventos_efectivos_mes": 6.123368746690366,
+     "episodios_efectivos_mes": 3.2350817504493774,
+     "apto": "solo_canasta_amplia"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 11.520361990950226,
+     "episodios_mes": 6.046380090497737,
+     "n_efectivo": 2.442121153804307,
+     "eventos_efectivos_mes": 9.378039905860883,
+     "episodios_efectivos_mes": 4.921997574315241,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 7.947368421052632,
+     "episodios_mes": 4.083333333333334,
+     "n_efectivo": 1.3299022758032175,
+     "eventos_efectivos_mes": 5.284611674902259,
+     "episodios_efectivos_mes": 2.7152171464315695,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 58.44846798246874,
+     "episodios_mes": 29.39664254110014,
+     "n_efectivo": 8.410709760440751,
+     "eventos_efectivos_mes": 35.113792867354185,
+     "episodios_efectivos_mes": 17.660473453187056,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 35.113792867354185,
+   "episodios_efectivos_mes": 17.660473453187056,
+   "apto": "apto"
+  },
+  "min_10": {
+   "categoria": "posicion",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en mínimo de 10 sesiones contiguas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2411,
+     "n_eventos": 322,
+     "tasa_base": 0.13355454168394856,
+     "eventos_mes_media": 2.9473684210526314,
+     "eventos_mes_mediana": 2.0,
+     "meses_con_evento": 0.8421052631578947,
+     "n_meses": 76,
+     "cv_anual": 0.3558861727630627,
+     "n_episodios": 194,
+     "episodios_mes_media": 1.7236842105263157,
+     "persistencia": 0.3046036505556746
+    },
+    "NQ": {
+     "n_sesiones": 2410,
+     "n_eventos": 312,
+     "tasa_base": 0.12946058091286308,
+     "eventos_mes_media": 2.8157894736842106,
+     "eventos_mes_mediana": 2.0,
+     "meses_con_evento": 0.7894736842105263,
+     "n_meses": 76,
+     "cv_anual": 0.4308857895333892,
+     "n_episodios": 193,
+     "episodios_mes_media": 1.7763157894736843,
+     "persistencia": 0.2902473129748027
+    },
+    "YM": {
+     "n_sesiones": 2409,
+     "n_eventos": 364,
+     "tasa_base": 0.15110004151100043,
+     "eventos_mes_media": 3.263157894736842,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8157894736842105,
+     "n_meses": 76,
+     "cv_anual": 0.3430633084389872,
+     "n_episodios": 197,
+     "episodios_mes_media": 1.7105263157894737,
+     "persistencia": 0.36331145560708056
+    },
+    "RTY": {
+     "n_sesiones": 1011,
+     "n_eventos": 184,
+     "tasa_base": 0.18199802176063304,
+     "eventos_mes_media": 3.9310344827586206,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9655172413793104,
+     "n_meses": 29,
+     "cv_anual": 0.2937904255895685,
+     "n_episodios": 110,
+     "episodios_mes_media": 2.413793103448276,
+     "persistencia": 0.2690020002105494
+    },
+    "EMD": {
+     "n_sesiones": 2406,
+     "n_eventos": 363,
+     "tasa_base": 0.15087281795511223,
+     "eventos_mes_media": 3.3947368421052633,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8421052631578947,
+     "n_meses": 76,
+     "cv_anual": 0.33155801186439793,
+     "n_episodios": 208,
+     "episodios_mes_media": 1.894736842105263,
+     "persistencia": 0.3259956771493843
+    },
+    "ZN": {
+     "n_sesiones": 2404,
+     "n_eventos": 447,
+     "tasa_base": 0.18594009983361065,
+     "eventos_mes_media": 4.223684210526316,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9078947368421053,
+     "n_meses": 76,
+     "cv_anual": 0.3626074897409436,
+     "n_episodios": 228,
+     "episodios_mes_media": 2.1315789473684212,
+     "persistencia": 0.3733684687281262
+    },
+    "ZB": {
+     "n_sesiones": 1817,
+     "n_eventos": 296,
+     "tasa_base": 0.16290588882773804,
+     "eventos_mes_media": 3.754385964912281,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8947368421052632,
+     "n_meses": 57,
+     "cv_anual": 0.35688774789148286,
+     "n_episodios": 159,
+     "episodios_mes_media": 1.9824561403508771,
+     "persistencia": 0.35938004603759016
+    },
+    "6E": {
+     "n_sesiones": 2408,
+     "n_eventos": 470,
+     "tasa_base": 0.1951827242524917,
+     "eventos_mes_media": 4.131578947368421,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.8552631578947368,
+     "n_meses": 76,
+     "cv_anual": 0.3158957909676002,
+     "n_episodios": 243,
+     "episodios_mes_media": 2.026315789473684,
+     "persistencia": 0.35752699392568144
+    },
+    "6B": {
+     "n_sesiones": 2291,
+     "n_eventos": 396,
+     "tasa_base": 0.17285028371890004,
+     "eventos_mes_media": 3.9444444444444446,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9027777777777778,
+     "n_meses": 72,
+     "cv_anual": 0.2409924538914701,
+     "n_episodios": 209,
+     "episodios_mes_media": 1.9722222222222223,
+     "persistencia": 0.3618737533732263
+    },
+    "GC": {
+     "n_sesiones": 2153,
+     "n_eventos": 369,
+     "tasa_base": 0.17138875986994892,
+     "eventos_mes_media": 3.7058823529411766,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8088235294117647,
+     "n_meses": 68,
+     "cv_anual": 0.3518096002255173,
+     "n_episodios": 183,
+     "episodios_mes_media": 1.8088235294117647,
+     "persistencia": 0.4014290339201778
+    },
+    "SI": {
+     "n_sesiones": 2158,
+     "n_eventos": 358,
+     "tasa_base": 0.16589434661723818,
+     "eventos_mes_media": 3.411764705882353,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8529411764705882,
+     "n_meses": 68,
+     "cv_anual": 0.3355202451971436,
+     "n_episodios": 198,
+     "episodios_mes_media": 1.8823529411764706,
+     "persistencia": 0.33686622922107406
+    },
+    "HG": {
+     "n_sesiones": 1675,
+     "n_eventos": 315,
+     "tasa_base": 0.1880597014925373,
+     "eventos_mes_media": 3.8846153846153846,
+     "eventos_mes_mediana": 3.5,
+     "meses_con_evento": 0.9038461538461539,
+     "n_meses": 52,
+     "cv_anual": 0.3916510966347019,
+     "n_episodios": 160,
+     "episodios_mes_media": 2.0576923076923075,
+     "persistencia": 0.37432986439608745
+    },
+    "CL": {
+     "n_sesiones": 2116,
+     "n_eventos": 371,
+     "tasa_base": 0.17533081285444235,
+     "eventos_mes_media": 3.7313432835820897,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8507462686567164,
+     "n_meses": 67,
+     "cv_anual": 0.3087084357419582,
+     "n_episodios": 186,
+     "episodios_mes_media": 1.8208955223880596,
+     "persistencia": 0.39200091495833295
+    },
+    "NG": {
+     "n_sesiones": 2130,
+     "n_eventos": 449,
+     "tasa_base": 0.2107981220657277,
+     "eventos_mes_media": 4.611940298507463,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9402985074626866,
+     "n_meses": 67,
+     "cv_anual": 0.26806948655239166,
+     "n_episodios": 234,
+     "episodios_mes_media": 2.3582089552238807,
+     "persistencia": 0.34042951303890384
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.1681649509508355,
+    "rho_dentro_clase": 0.5440468078624283,
+    "rho_entre_clases": 0.08797682147636239,
+    "n_efectivo": 7.330353276178778,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9735228413657808
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.9040509527416538
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.677441335391345
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.3044648344829306
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.2382780998356786
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 8.343283582089553,
+     "episodios_mes": 4.17910447761194,
+     "n_efectivo": 1.9735228413657808,
+     "eventos_efectivos_mes": 8.232830360622922,
+     "episodios_efectivos_mes": 4.123779071510587,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 16.352087114337568,
+     "episodios_mes": 9.519056261343012,
+     "n_efectivo": 1.9040509527416538,
+     "eventos_efectivos_mes": 6.227041409873793,
+     "episodios_efectivos_mes": 3.6249536287223134,
+     "apto": "solo_canasta_amplia"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 8.076023391812866,
+     "episodios_mes": 3.9985380116959064,
+     "n_efectivo": 1.677441335391345,
+     "eventos_efectivos_mes": 6.773527731507157,
+     "episodios_efectivos_mes": 3.3536564709761176,
+     "apto": "solo_canasta_amplia"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 11.002262443438914,
+     "episodios_mes": 5.748868778280543,
+     "n_efectivo": 2.3044648344829306,
+     "eventos_efectivos_mes": 8.451442300219075,
+     "episodios_efectivos_mes": 4.416021979201453,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 7.978070175438597,
+     "episodios_mes": 4.114035087719298,
+     "n_efectivo": 1.2382780998356786,
+     "eventos_efectivos_mes": 4.939534788598903,
+     "episodios_efectivos_mes": 2.5471597755391806,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 51.7517267071175,
+     "episodios_mes": 27.5596026166507,
+     "n_efectivo": 7.330353276178778,
+     "eventos_efectivos_mes": 27.09703138681625,
+     "episodios_efectivos_mes": 14.43011595222505,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 27.09703138681625,
+   "episodios_efectivos_mes": 14.43011595222505,
+   "apto": "apto"
+  },
+  "racha_3": {
+   "categoria": "posicion",
+   "momento": "cierre_previo",
+   "mecanismo": "tres cierres seguidos en la misma dirección (d-3..d-1)",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2819,
+     "n_eventos": 677,
+     "tasa_base": 0.24015608371763036,
+     "eventos_mes_media": 4.701388888888889,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9930555555555556,
+     "n_meses": 144,
+     "cv_anual": 0.20148912619424172,
+     "n_episodios": 353,
+     "episodios_mes_media": 2.451388888888889,
+     "persistencia": 0.31433171607760657
+    },
+    "NQ": {
+     "n_sesiones": 2818,
+     "n_eventos": 708,
+     "tasa_base": 0.2512420156139106,
+     "eventos_mes_media": 4.916666666666667,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.1615222828592401,
+     "n_episodios": 359,
+     "episodios_mes_media": 2.4930555555555554,
+     "persistencia": 0.32334099170472885
+    },
+    "YM": {
+     "n_sesiones": 2817,
+     "n_eventos": 726,
+     "tasa_base": 0.2577209797657082,
+     "eventos_mes_media": 5.041666666666667,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.20839437523704646,
+     "n_episodios": 362,
+     "episodios_mes_media": 2.513888888888889,
+     "persistencia": 0.3287980644880995
+    },
+    "RTY": {
+     "n_sesiones": 1215,
+     "n_eventos": 277,
+     "tasa_base": 0.22798353909465022,
+     "eventos_mes_media": 4.403225806451613,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 62,
+     "cv_anual": 0.13240184348220557,
+     "n_episodios": 159,
+     "episodios_mes_media": 2.532258064516129,
+     "persistencia": 0.2576978660657413
+    },
+    "EMD": {
+     "n_sesiones": 2814,
+     "n_eventos": 681,
+     "tasa_base": 0.2420042643923241,
+     "eventos_mes_media": 4.755244755244755,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.993006993006993,
+     "n_meses": 143,
+     "cv_anual": 0.21404491899695924,
+     "n_episodios": 352,
+     "episodios_mes_media": 2.4545454545454546,
+     "persistencia": 0.3180098795227174
+    },
+    "ZN": {
+     "n_sesiones": 2812,
+     "n_eventos": 612,
+     "tasa_base": 0.21763869132290184,
+     "eventos_mes_media": 4.253521126760563,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9788732394366197,
+     "n_meses": 142,
+     "cv_anual": 0.248768593731049,
+     "n_episodios": 326,
+     "episodios_mes_media": 2.2746478873239435,
+     "persistencia": 0.3190710572541891
+    },
+    "ZB": {
+     "n_sesiones": 2129,
+     "n_eventos": 467,
+     "tasa_base": 0.21935180836073273,
+     "eventos_mes_media": 4.287037037037037,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 108,
+     "cv_anual": 0.1855035466989248,
+     "n_episodios": 268,
+     "episodios_mes_media": 2.462962962962963,
+     "persistencia": 0.264775611812498
+    },
+    "6E": {
+     "n_sesiones": 2816,
+     "n_eventos": 671,
+     "tasa_base": 0.23828125,
+     "eventos_mes_media": 4.671328671328672,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9790209790209791,
+     "n_meses": 143,
+     "cv_anual": 0.170051294198466,
+     "n_episodios": 363,
+     "episodios_mes_media": 2.5314685314685317,
+     "persistencia": 0.2903218784475231
+    },
+    "6B": {
+     "n_sesiones": 2681,
+     "n_eventos": 657,
+     "tasa_base": 0.24505781424841477,
+     "eventos_mes_media": 4.801470588235294,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.9926470588235294,
+     "n_meses": 136,
+     "cv_anual": 0.20393939295664254,
+     "n_episodios": 345,
+     "episodios_mes_media": 2.5220588235294117,
+     "persistencia": 0.3056492817892594
+    },
+    "GC": {
+     "n_sesiones": 2519,
+     "n_eventos": 546,
+     "tasa_base": 0.2167526796347757,
+     "eventos_mes_media": 4.265625,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.984375,
+     "n_meses": 128,
+     "cv_anual": 0.24886886284050536,
+     "n_episodios": 304,
+     "episodios_mes_media": 2.375,
+     "persistencia": 0.2890652282133016
+    },
+    "SI": {
+     "n_sesiones": 2524,
+     "n_eventos": 567,
+     "tasa_base": 0.22464342313787639,
+     "eventos_mes_media": 4.395348837209302,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9844961240310077,
+     "n_meses": 129,
+     "cv_anual": 0.18267150804017174,
+     "n_episodios": 308,
+     "episodios_mes_media": 2.387596899224806,
+     "persistencia": 0.2993259107778542
+    },
+    "HG": {
+     "n_sesiones": 1969,
+     "n_eventos": 444,
+     "tasa_base": 0.2254951752158456,
+     "eventos_mes_media": 4.396039603960396,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9603960396039604,
+     "n_meses": 101,
+     "cv_anual": 0.2358350993460542,
+     "n_episodios": 232,
+     "episodios_mes_media": 2.297029702970297,
+     "persistencia": 0.3261633115427204
+    },
+    "CL": {
+     "n_sesiones": 2476,
+     "n_eventos": 562,
+     "tasa_base": 0.22697899838449112,
+     "eventos_mes_media": 4.4603174603174605,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9920634920634921,
+     "n_meses": 126,
+     "cv_anual": 0.1363753090244888,
+     "n_episodios": 303,
+     "episodios_mes_media": 2.4047619047619047,
+     "persistencia": 0.3024641291184317
+    },
+    "NG": {
+     "n_sesiones": 2490,
+     "n_eventos": 550,
+     "tasa_base": 0.22088353413654618,
+     "eventos_mes_media": 4.330708661417323,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9921259842519685,
+     "n_meses": 127,
+     "cv_anual": 0.2117534840444449,
+     "n_episodios": 288,
+     "episodios_mes_media": 2.267716535433071,
+     "persistencia": 0.3278334661728172
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.10062240800571214,
+    "rho_dentro_clase": 0.3461032846303433,
+    "rho_entre_clases": 0.04825315432579083,
+    "n_efectivo": 10.037332135519714,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.999727449098752
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.854941158346001
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.8564178607625936
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.7313993619741646
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.4620096480062932
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 8.791026121734784,
+     "episodios_mes": 4.6724784401949755,
+     "n_efectivo": 1.999727449098752,
+     "eventos_efectivos_mes": 8.789828120688597,
+     "episodios_efectivos_mes": 4.671841696090007,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 23.81819278391859,
+     "episodios_mes": 12.445136852394917,
+     "n_efectivo": 2.854941158346001,
+     "eventos_efectivos_mes": 13.59990777924578,
+     "episodios_efectivos_mes": 7.10602668423017,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 9.472799259563967,
+     "episodios_mes": 5.053527354997943,
+     "n_efectivo": 1.8564178607625936,
+     "eventos_efectivos_mes": 8.79273686843661,
+     "episodios_efectivos_mes": 4.690729220835265,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 13.057013441169698,
+     "episodios_mes": 7.059626602195102,
+     "n_efectivo": 2.7313993619741646,
+     "eventos_efectivos_mes": 11.887972727499667,
+     "episodios_efectivos_mes": 6.427553199003847,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 8.5405581637976,
+     "episodios_mes": 4.737610850286906,
+     "n_efectivo": 1.4620096480062932,
+     "eventos_efectivos_mes": 6.243189217415502,
+     "episodios_efectivos_mes": 3.4632163858093774,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 63.67958977018464,
+     "episodios_mes": 33.968380100069844,
+     "n_efectivo": 10.037332135519714,
+     "eventos_efectivos_mes": 45.65522805549905,
+     "episodios_efectivos_mes": 24.35370808356996,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 45.65522805549905,
+   "episodios_efectivos_mes": 24.35370808356996,
+   "apto": "apto"
+  },
+  "lejos_media": {
+   "categoria": "posicion",
+   "momento": "cierre_previo",
+   "mecanismo": "|cierre d-1 − media de 10| > 1,5 × ATR20",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2406,
+     "n_eventos": 353,
+     "tasa_base": 0.14671654197838738,
+     "eventos_mes_media": 3.223684210526316,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.881578947368421,
+     "n_meses": 76,
+     "cv_anual": 0.45101814266221335,
+     "n_episodios": 169,
+     "episodios_mes_media": 1.4473684210526316,
+     "persistencia": 0.43888778445957694
+    },
+    "NQ": {
+     "n_sesiones": 2405,
+     "n_eventos": 419,
+     "tasa_base": 0.17422037422037423,
+     "eventos_mes_media": 3.6184210526315788,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8947368421052632,
+     "n_meses": 76,
+     "cv_anual": 0.3130550950091485,
+     "n_episodios": 178,
+     "episodios_mes_media": 1.5394736842105263,
+     "persistencia": 0.4855064535327584
+    },
+    "YM": {
+     "n_sesiones": 2404,
+     "n_eventos": 381,
+     "tasa_base": 0.15848585690515807,
+     "eventos_mes_media": 3.3157894736842106,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.868421052631579,
+     "n_meses": 76,
+     "cv_anual": 0.43704576852014076,
+     "n_episodios": 161,
+     "episodios_mes_media": 1.381578947368421,
+     "persistencia": 0.4978036870020325
+    },
+    "RTY": {
+     "n_sesiones": 1006,
+     "n_eventos": 146,
+     "tasa_base": 0.14512922465208747,
+     "eventos_mes_media": 2.8620689655172415,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8620689655172413,
+     "n_meses": 29,
+     "cv_anual": 0.31870060941869194,
+     "n_episodios": 70,
+     "episodios_mes_media": 1.4137931034482758,
+     "persistencia": 0.43905784043248486
+    },
+    "EMD": {
+     "n_sesiones": 2401,
+     "n_eventos": 353,
+     "tasa_base": 0.14702207413577675,
+     "eventos_mes_media": 3.1973684210526314,
+     "eventos_mes_mediana": 2.5,
+     "meses_con_evento": 0.8421052631578947,
+     "n_meses": 76,
+     "cv_anual": 0.3345939395616106,
+     "n_episodios": 169,
+     "episodios_mes_media": 1.4736842105263157,
+     "persistencia": 0.4386866152498447
+    },
+    "ZN": {
+     "n_sesiones": 2399,
+     "n_eventos": 368,
+     "tasa_base": 0.15339724885368905,
+     "eventos_mes_media": 3.5,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.868421052631579,
+     "n_meses": 76,
+     "cv_anual": 0.28017340192030304,
+     "n_episodios": 171,
+     "episodios_mes_media": 1.5263157894736843,
+     "persistencia": 0.4520857232769188
+    },
+    "ZB": {
+     "n_sesiones": 1812,
+     "n_eventos": 260,
+     "tasa_base": 0.1434878587196468,
+     "eventos_mes_media": 3.43859649122807,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9122807017543859,
+     "n_meses": 57,
+     "cv_anual": 0.27903153151778287,
+     "n_episodios": 129,
+     "episodios_mes_media": 1.5789473684210527,
+     "persistencia": 0.4206740068442202
+    },
+    "6E": {
+     "n_sesiones": 2403,
+     "n_eventos": 388,
+     "tasa_base": 0.16146483562213898,
+     "eventos_mes_media": 3.513157894736842,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.7763157894736842,
+     "n_meses": 76,
+     "cv_anual": 0.2807781645615739,
+     "n_episodios": 172,
+     "episodios_mes_media": 1.4605263157894737,
+     "persistencia": 0.4722872955159778
+    },
+    "6B": {
+     "n_sesiones": 2286,
+     "n_eventos": 331,
+     "tasa_base": 0.1447944006999125,
+     "eventos_mes_media": 3.013888888888889,
+     "eventos_mes_mediana": 2.0,
+     "meses_con_evento": 0.75,
+     "n_meses": 72,
+     "cv_anual": 0.3512342230294907,
+     "n_episodios": 139,
+     "episodios_mes_media": 1.2222222222222223,
+     "persistencia": 0.5089242919474182
+    },
+    "GC": {
+     "n_sesiones": 2148,
+     "n_eventos": 367,
+     "tasa_base": 0.17085661080074488,
+     "eventos_mes_media": 3.8088235294117645,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8676470588235294,
+     "n_meses": 68,
+     "cv_anual": 0.25384675076670427,
+     "n_episodios": 152,
+     "episodios_mes_media": 1.5147058823529411,
+     "persistencia": 0.5004378042433325
+    },
+    "SI": {
+     "n_sesiones": 2153,
+     "n_eventos": 331,
+     "tasa_base": 0.15373896888063168,
+     "eventos_mes_media": 3.3676470588235294,
+     "eventos_mes_mediana": 2.5,
+     "meses_con_evento": 0.8382352941176471,
+     "n_meses": 68,
+     "cv_anual": 0.3121894578964626,
+     "n_episodios": 121,
+     "episodios_mes_media": 1.2058823529411764,
+     "persistencia": 0.5679940804743586
+    },
+    "HG": {
+     "n_sesiones": 1672,
+     "n_eventos": 240,
+     "tasa_base": 0.14354066985645933,
+     "eventos_mes_media": 3.0576923076923075,
+     "eventos_mes_mediana": 2.0,
+     "meses_con_evento": 0.8076923076923077,
+     "n_meses": 52,
+     "cv_anual": 0.401409091793582,
+     "n_episodios": 98,
+     "episodios_mes_media": 1.4038461538461537,
+     "persistencia": 0.5231830887491251
+    },
+    "CL": {
+     "n_sesiones": 2116,
+     "n_eventos": 339,
+     "tasa_base": 0.16020793950850662,
+     "eventos_mes_media": 3.462686567164179,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.7910447761194029,
+     "n_meses": 67,
+     "cv_anual": 0.4098236094142732,
+     "n_episodios": 144,
+     "episodios_mes_media": 1.3582089552238805,
+     "persistencia": 0.4941401578569725
+    },
+    "NG": {
+     "n_sesiones": 2125,
+     "n_eventos": 331,
+     "tasa_base": 0.15576470588235294,
+     "eventos_mes_media": 3.4328358208955225,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8059701492537313,
+     "n_meses": 67,
+     "cv_anual": 0.31925297516239554,
+     "n_episodios": 153,
+     "episodios_mes_media": 1.4776119402985075,
+     "persistencia": 0.45354959829811947
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.14226130662741487,
+    "rho_dentro_clase": 0.4395384333615153,
+    "rho_entre_clases": 0.07884218625747343,
+    "n_efectivo": 8.516295554217308,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9998881970621303
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.26883951596854
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.8191650353614386
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.609231167174405
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3171748527676095
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 6.895522388059701,
+     "episodios_mes": 2.835820895522388,
+     "n_efectivo": 1.9998881970621303,
+     "eventos_efectivos_mes": 6.895136918229135,
+     "episodios_efectivos_mes": 2.8356623689686917,
+     "apto": "solo_canasta_amplia"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 16.21733212341198,
+     "episodios_mes": 7.2558983666061705,
+     "n_efectivo": 2.26883951596854,
+     "eventos_efectivos_mes": 7.358904793036618,
+     "episodios_efectivos_mes": 3.2924937876015328,
+     "apto": "solo_canasta_amplia"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 6.527046783625731,
+     "episodios_mes": 2.6827485380116958,
+     "n_efectivo": 1.8191650353614386,
+     "eventos_efectivos_mes": 5.936887646470133,
+     "episodios_efectivos_mes": 2.4401811695089473,
+     "apto": "solo_canasta_amplia"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 10.234162895927602,
+     "episodios_mes": 4.124434389140271,
+     "n_efectivo": 2.609231167174405,
+     "eventos_efectivos_mes": 8.901098932664722,
+     "episodios_efectivos_mes": 3.587200918370241,
+     "apto": "solo_canasta_amplia"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 6.93859649122807,
+     "episodios_mes": 3.105263157894737,
+     "n_efectivo": 1.3171748527676095,
+     "eventos_efectivos_mes": 4.569672405873592,
+     "episodios_efectivos_mes": 2.045087271402341,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 46.81266068225308,
+     "episodios_mes": 20.004165347175263,
+     "n_efectivo": 8.516295554217308,
+     "eventos_efectivos_mes": 28.476461003525376,
+     "episodios_efectivos_mes": 12.168670315141187,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 28.476461003525376,
+   "episodios_efectivos_mes": 12.168670315141187,
+   "apto": "apto"
+  },
+  "cierre_extremo": {
+   "categoria": "posicion",
+   "momento": "cierre_previo",
+   "mecanismo": "cierre de d-1 en el 10 % superior o inferior de su rango",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 3023,
+     "n_eventos": 841,
+     "tasa_base": 0.2782004631161098,
+     "eventos_mes_media": 5.840277777777778,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 0.9861111111111112,
+     "n_meses": 144,
+     "cv_anual": 0.15032323520916377,
+     "n_episodios": 597,
+     "episodios_mes_media": 4.145833333333333,
+     "persistencia": 0.016403148802679783
+    },
+    "NQ": {
+     "n_sesiones": 3022,
+     "n_eventos": 878,
+     "tasa_base": 0.29053606882859034,
+     "eventos_mes_media": 6.097222222222222,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.17411424655730223,
+     "n_episodios": 620,
+     "episodios_mes_media": 4.305555555555555,
+     "persistencia": 0.005003931867945938
+    },
+    "YM": {
+     "n_sesiones": 3017,
+     "n_eventos": 775,
+     "tasa_base": 0.2568776930725887,
+     "eventos_mes_media": 5.381944444444445,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.9861111111111112,
+     "n_meses": 144,
+     "cv_anual": 0.1629514769158477,
+     "n_episodios": 581,
+     "episodios_mes_media": 4.034722222222222,
+     "persistencia": -0.008494037335056546
+    },
+    "RTY": {
+     "n_sesiones": 1316,
+     "n_eventos": 350,
+     "tasa_base": 0.26595744680851063,
+     "eventos_mes_media": 5.555555555555555,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 63,
+     "cv_anual": 0.1980465541898301,
+     "n_episodios": 255,
+     "episodios_mes_media": 4.0476190476190474,
+     "persistencia": 0.008223638894811635
+    },
+    "EMD": {
+     "n_sesiones": 3013,
+     "n_eventos": 811,
+     "tasa_base": 0.26916694324593426,
+     "eventos_mes_media": 5.631944444444445,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.9930555555555556,
+     "n_meses": 144,
+     "cv_anual": 0.17462933988120188,
+     "n_episodios": 593,
+     "episodios_mes_media": 4.118055555555555,
+     "persistencia": -0.0006190438042119316
+    },
+    "ZN": {
+     "n_sesiones": 3011,
+     "n_eventos": 741,
+     "tasa_base": 0.24609764197940884,
+     "eventos_mes_media": 5.145833333333333,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.1578587130945979,
+     "n_episodios": 575,
+     "episodios_mes_media": 3.9930555555555554,
+     "persistencia": -0.029394009143956987
+    },
+    "ZB": {
+     "n_sesiones": 2285,
+     "n_eventos": 530,
+     "tasa_base": 0.23194748358862144,
+     "eventos_mes_media": 4.862385321100917,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 0.981651376146789,
+     "n_meses": 109,
+     "cv_anual": 0.1813190889348581,
+     "n_episodios": 412,
+     "episodios_mes_media": 3.779816513761468,
+     "persistencia": -0.012250166734794798
+    },
+    "6E": {
+     "n_sesiones": 3020,
+     "n_eventos": 609,
+     "tasa_base": 0.20165562913907284,
+     "eventos_mes_media": 4.229166666666667,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.2617953900853414,
+     "n_episodios": 491,
+     "episodios_mes_media": 3.4097222222222223,
+     "persistencia": -0.009565113078246314
+    },
+    "6B": {
+     "n_sesiones": 2876,
+     "n_eventos": 576,
+     "tasa_base": 0.20027816411682892,
+     "eventos_mes_media": 4.204379562043796,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 137,
+     "cv_anual": 0.18746673620580104,
+     "n_episodios": 470,
+     "episodios_mes_media": 3.4306569343065694,
+     "persistencia": -0.019986976814480775
+    },
+    "GC": {
+     "n_sesiones": 2703,
+     "n_eventos": 453,
+     "tasa_base": 0.16759156492785793,
+     "eventos_mes_media": 3.5078125,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9609375,
+     "n_meses": 128,
+     "cv_anual": 0.24619395683252537,
+     "n_episodios": 373,
+     "episodios_mes_media": 2.890625,
+     "persistencia": 0.011203478974355916
+    },
+    "SI": {
+     "n_sesiones": 2707,
+     "n_eventos": 453,
+     "tasa_base": 0.16734392316217214,
+     "eventos_mes_media": 3.511627906976744,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.937984496124031,
+     "n_meses": 129,
+     "cv_anual": 0.3497983557793149,
+     "n_episodios": 387,
+     "episodios_mes_media": 3.0,
+     "persistencia": -0.02565440044928959
+    },
+    "HG": {
+     "n_sesiones": 2118,
+     "n_eventos": 368,
+     "tasa_base": 0.17374881964117092,
+     "eventos_mes_media": 3.6435643564356437,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9702970297029703,
+     "n_meses": 101,
+     "cv_anual": 0.26890015636253156,
+     "n_episodios": 300,
+     "episodios_mes_media": 2.9702970297029703,
+     "persistencia": 0.013842646743840439
+    },
+    "CL": {
+     "n_sesiones": 2656,
+     "n_eventos": 620,
+     "tasa_base": 0.23343373493975902,
+     "eventos_mes_media": 4.896825396825397,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 126,
+     "cv_anual": 0.19206432672947257,
+     "n_episodios": 489,
+     "episodios_mes_media": 3.857142857142857,
+     "persistencia": -0.02900451771419525
+    },
+    "NG": {
+     "n_sesiones": 2670,
+     "n_eventos": 615,
+     "tasa_base": 0.2303370786516854,
+     "eventos_mes_media": 4.84251968503937,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 127,
+     "cv_anual": 0.18851938913367866,
+     "n_episodios": 467,
+     "episodios_mes_media": 3.677165354330709,
+     "persistencia": 0.013289160155476884
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.1085482195424081,
+    "rho_dentro_clase": 0.3895312681136311,
+    "rho_entre_clases": 0.04860516918054721,
+    "n_efectivo": 9.527160213734017,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9999982005313814
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.542918769189719
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.830472705716706
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.673771111910438
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.4895471841548638
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 9.739345081864768,
+     "episodios_mes": 7.534308211473566,
+     "n_efectivo": 1.9999982005313814,
+     "eventos_efectivos_mes": 9.739336319041847,
+     "episodios_efectivos_mes": 7.534301432597972,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 28.506944444444443,
+     "episodios_mes": 20.651785714285715,
+     "n_efectivo": 2.542918769189719,
+     "eventos_efectivos_mes": 14.49816881600527,
+     "episodios_efectivos_mes": 10.503162702028249,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 8.433546228710462,
+     "episodios_mes": 6.840379156528792,
+     "n_efectivo": 1.830472705716706,
+     "eventos_efectivos_mes": 7.718688092027281,
+     "episodios_efectivos_mes": 6.260563671389709,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 10.663004763412388,
+     "episodios_mes": 8.86092202970297,
+     "n_efectivo": 2.673771111910438,
+     "eventos_efectivos_mes": 9.503478034191813,
+     "episodios_efectivos_mes": 7.897359115970201,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 10.00821865443425,
+     "episodios_mes": 7.772872069317023,
+     "n_efectivo": 1.4895471841548638,
+     "eventos_efectivos_mes": 7.453856957559358,
+     "episodios_efectivos_mes": 5.78902985182358,
+     "apto": "apto"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 67.35105917286631,
+     "episodios_mes": 51.660267181308065,
+     "n_efectivo": 9.527160213734017,
+     "eventos_efectivos_mes": 45.83316652175554,
+     "episodios_efectivos_mes": 35.15540300861624,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 45.83316652175554,
+   "episodios_efectivos_mes": 35.15540300861624,
+   "apto": "apto"
+  },
+  "gap_grande": {
+   "categoria": "apertura_ny",
+   "momento": "apertura_ny",
+   "mecanismo": "|precio 09:30 − cierre 16:00 previo| > 0,5 × ATR20",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2921,
+     "n_eventos": 508,
+     "tasa_base": 0.17391304347826086,
+     "eventos_mes_media": 3.5454545454545454,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9440559440559441,
+     "n_meses": 143,
+     "cv_anual": 0.23490989858923272,
+     "n_episodios": 392,
+     "episodios_mes_media": 2.734265734265734,
+     "persistencia": 0.0662918736135919
+    },
+    "NQ": {
+     "n_sesiones": 2921,
+     "n_eventos": 487,
+     "tasa_base": 0.16672372475179734,
+     "eventos_mes_media": 3.3916083916083917,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8951048951048951,
+     "n_meses": 143,
+     "cv_anual": 0.27022683844897943,
+     "n_episodios": 384,
+     "episodios_mes_media": 2.6783216783216783,
+     "persistencia": 0.05458000683053176
+    },
+    "YM": {
+     "n_sesiones": 2913,
+     "n_eventos": 526,
+     "tasa_base": 0.18056985925163063,
+     "eventos_mes_media": 3.6713286713286712,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9370629370629371,
+     "n_meses": 143,
+     "cv_anual": 0.2759515203764632,
+     "n_episodios": 405,
+     "episodios_mes_media": 2.825174825174825,
+     "persistencia": 0.060762049903266765
+    },
+    "RTY": {
+     "n_sesiones": 1263,
+     "n_eventos": 188,
+     "tasa_base": 0.14885193982581155,
+     "eventos_mes_media": 3.032258064516129,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9193548387096774,
+     "n_meses": 62,
+     "cv_anual": 0.37485694000732644,
+     "n_episodios": 149,
+     "episodios_mes_media": 2.403225806451613,
+     "persistencia": 0.06871310273782644
+    },
+    "EMD": {
+     "n_sesiones": 2904,
+     "n_eventos": 443,
+     "tasa_base": 0.15254820936639119,
+     "eventos_mes_media": 3.112676056338028,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.9295774647887324,
+     "n_meses": 142,
+     "cv_anual": 0.32643375072661557,
+     "n_episodios": 354,
+     "episodios_mes_media": 2.4859154929577465,
+     "persistencia": 0.05700049551285567
+    },
+    "ZN": {
+     "n_sesiones": 2910,
+     "n_eventos": 749,
+     "tasa_base": 0.2573883161512027,
+     "eventos_mes_media": 5.2377622377622375,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 143,
+     "cv_anual": 0.09874673468137747,
+     "n_episodios": 543,
+     "episodios_mes_media": 3.797202797202797,
+     "persistencia": 0.024117978916307604
+    },
+    "ZB": {
+     "n_sesiones": 2214,
+     "n_eventos": 565,
+     "tasa_base": 0.2551942186088528,
+     "eventos_mes_media": 5.231481481481482,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 108,
+     "cv_anual": 0.12270743056552767,
+     "n_episodios": 413,
+     "episodios_mes_media": 3.824074074074074,
+     "persistencia": 0.01903763360501919
+    },
+    "6E": {
+     "n_sesiones": 2923,
+     "n_eventos": 883,
+     "tasa_base": 0.30208689702360586,
+     "eventos_mes_media": 6.174825174825175,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 143,
+     "cv_anual": 0.13321195031503097,
+     "n_episodios": 621,
+     "episodios_mes_media": 4.3426573426573425,
+     "persistencia": -0.007357245407900884
+    },
+    "6B": {
+     "n_sesiones": 2779,
+     "n_eventos": 835,
+     "tasa_base": 0.30046779417056496,
+     "eventos_mes_media": 6.139705882352941,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 0.9926470588235294,
+     "n_meses": 136,
+     "cv_anual": 0.14768627126114592,
+     "n_episodios": 561,
+     "episodios_mes_media": 4.125,
+     "persistencia": 0.039943264675887026
+    },
+    "GC": {
+     "n_sesiones": 2616,
+     "n_eventos": 649,
+     "tasa_base": 0.24808868501529052,
+     "eventos_mes_media": 5.086614173228346,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 127,
+     "cv_anual": 0.12037764296801912,
+     "n_episodios": 510,
+     "episodios_mes_media": 3.9921259842519685,
+     "persistencia": -0.04474878564964898
+    },
+    "SI": {
+     "n_sesiones": 2623,
+     "n_eventos": 653,
+     "tasa_base": 0.24895158215783453,
+     "eventos_mes_media": 5.1015625,
+     "eventos_mes_mediana": 5.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 128,
+     "cv_anual": 0.12614390505896994,
+     "n_episodios": 508,
+     "episodios_mes_media": 3.96875,
+     "persistencia": -0.03545720890814649
+    },
+    "HG": {
+     "n_sesiones": 2050,
+     "n_eventos": 629,
+     "tasa_base": 0.3068292682926829,
+     "eventos_mes_media": 6.25,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 100,
+     "cv_anual": 0.09025762877224248,
+     "n_episodios": 431,
+     "episodios_mes_media": 4.27,
+     "persistencia": 0.011973782070004947
+    },
+    "CL": {
+     "n_sesiones": 2578,
+     "n_eventos": 584,
+     "tasa_base": 0.2265321955003879,
+     "eventos_mes_media": 4.634920634920635,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9761904761904762,
+     "n_meses": 126,
+     "cv_anual": 0.19171880875755454,
+     "n_episodios": 448,
+     "episodios_mes_media": 3.5555555555555554,
+     "persistencia": 0.00808995869103488
+    },
+    "NG": {
+     "n_sesiones": 2587,
+     "n_eventos": 597,
+     "tasa_base": 0.23076923076923078,
+     "eventos_mes_media": 4.738095238095238,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9841269841269841,
+     "n_meses": 126,
+     "cv_anual": 0.28014913565249927,
+     "n_episodios": 444,
+     "episodios_mes_media": 3.5238095238095237,
+     "persistencia": 0.03305365439565853
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.19653077593547846,
+    "rho_dentro_clase": 0.5113660010980798,
+    "rho_entre_clases": 0.12936592790079013,
+    "n_efectivo": 7.198183497523424,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9976387445868713
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.869735482304083
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.8393978894483793
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.5323149618984426
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3587453820526758
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 9.373015873015873,
+     "episodios_mes": 7.079365079365079,
+     "n_efectivo": 1.9976387445868713,
+     "eventos_efectivos_mes": 9.361949830782123,
+     "episodios_efectivos_mes": 7.071006984807497,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 16.753325729245766,
+     "episodios_mes": 13.126903537171597,
+     "n_efectivo": 1.869735482304083,
+     "eventos_efectivos_mes": 6.264857512513747,
+     "episodios_efectivos_mes": 4.908767463246542,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 12.314531057178115,
+     "episodios_mes": 8.467657342657343,
+     "n_efectivo": 1.8393978894483793,
+     "eventos_efectivos_mes": 11.325661218059972,
+     "episodios_efectivos_mes": 7.7876955223279944,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 16.438176673228348,
+     "episodios_mes": 12.230875984251968,
+     "n_efectivo": 2.5323149618984426,
+     "eventos_efectivos_mes": 13.875546911982038,
+     "episodios_efectivos_mes": 10.324143417348534,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 10.46924371924372,
+     "episodios_mes": 7.621276871276871,
+     "n_efectivo": 1.3587453820526758,
+     "eventos_efectivos_mes": 7.112518278553192,
+     "episodios_efectivos_mes": 5.177687377096157,
+     "apto": "apto"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 65.34829305191182,
+     "episodios_mes": 48.52607881472286,
+     "n_efectivo": 7.198183497523424,
+     "eventos_efectivos_mes": 33.59921461697116,
+     "episodios_efectivos_mes": 24.949972837404218,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 33.59921461697116,
+   "episodios_efectivos_mes": 24.949972837404218,
+   "apto": "apto"
+  },
+  "abre_fuera_rango": {
+   "categoria": "apertura_ny",
+   "momento": "apertura_ny",
+   "mecanismo": "precio 09:30 fuera del rango completo de d-1",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2944,
+     "n_eventos": 961,
+     "tasa_base": 0.3264266304347826,
+     "eventos_mes_media": 6.673611111111111,
+     "eventos_mes_mediana": 7.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.1551131286976077,
+     "n_episodios": 695,
+     "episodios_mes_media": 4.826388888888889,
+     "persistencia": -0.07289145234493191
+    },
+    "NQ": {
+     "n_sesiones": 2943,
+     "n_eventos": 900,
+     "tasa_base": 0.3058103975535168,
+     "eventos_mes_media": 6.25,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 0.9930555555555556,
+     "n_meses": 144,
+     "cv_anual": 0.15071228105354884,
+     "n_episodios": 666,
+     "episodios_mes_media": 4.625,
+     "persistencia": -0.06521250293331853
+    },
+    "YM": {
+     "n_sesiones": 2938,
+     "n_eventos": 966,
+     "tasa_base": 0.3287950987066031,
+     "eventos_mes_media": 6.708333333333333,
+     "eventos_mes_mediana": 7.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.14627985034647276,
+     "n_episodios": 690,
+     "episodios_mes_media": 4.791666666666667,
+     "persistencia": -0.06338111803592249
+    },
+    "RTY": {
+     "n_sesiones": 1280,
+     "n_eventos": 386,
+     "tasa_base": 0.3015625,
+     "eventos_mes_media": 6.126984126984127,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 63,
+     "cv_anual": 0.18133083768597869,
+     "n_episodios": 277,
+     "episodios_mes_media": 4.396825396825397,
+     "persistencia": -0.02670681591538018
+    },
+    "EMD": {
+     "n_sesiones": 2932,
+     "n_eventos": 913,
+     "tasa_base": 0.31139154160982263,
+     "eventos_mes_media": 6.340277777777778,
+     "eventos_mes_mediana": 6.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.17153795331826452,
+     "n_episodios": 656,
+     "episodios_mes_media": 4.555555555555555,
+     "persistencia": -0.043102135033773324
+    },
+    "ZN": {
+     "n_sesiones": 2934,
+     "n_eventos": 1127,
+     "tasa_base": 0.3841172460804363,
+     "eventos_mes_media": 7.826388888888889,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.10879550120454214,
+     "n_episodios": 767,
+     "episodios_mes_media": 5.326388888888889,
+     "persistencia": -0.1052633389048233
+    },
+    "ZB": {
+     "n_sesiones": 2230,
+     "n_eventos": 833,
+     "tasa_base": 0.373542600896861,
+     "eventos_mes_media": 7.6422018348623855,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 109,
+     "cv_anual": 0.1038572364367536,
+     "n_episodios": 559,
+     "episodios_mes_media": 5.128440366972477,
+     "persistencia": -0.07149822679788227
+    },
+    "6E": {
+     "n_sesiones": 2944,
+     "n_eventos": 1202,
+     "tasa_base": 0.40828804347826086,
+     "eventos_mes_media": 8.347222222222221,
+     "eventos_mes_mediana": 9.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 144,
+     "cv_anual": 0.08916156673131903,
+     "n_episodios": 770,
+     "episodios_mes_media": 5.347222222222222,
+     "persistencia": -0.08230979435878015
+    },
+    "6B": {
+     "n_sesiones": 2801,
+     "n_eventos": 1167,
+     "tasa_base": 0.41663691538736164,
+     "eventos_mes_media": 8.518248175182482,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 137,
+     "cv_anual": 0.13626194655464569,
+     "n_episodios": 716,
+     "episodios_mes_media": 5.226277372262774,
+     "persistencia": -0.051995816784391684
+    },
+    "GC": {
+     "n_sesiones": 2635,
+     "n_eventos": 1005,
+     "tasa_base": 0.38140417457305503,
+     "eventos_mes_media": 7.8359375,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 128,
+     "cv_anual": 0.09937058103721137,
+     "n_episodios": 686,
+     "episodios_mes_media": 5.34375,
+     "persistencia": -0.10311012463148397
+    },
+    "SI": {
+     "n_sesiones": 2641,
+     "n_eventos": 1029,
+     "tasa_base": 0.3896251419916698,
+     "eventos_mes_media": 7.976744186046512,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 129,
+     "cv_anual": 0.13477361595059442,
+     "n_episodios": 687,
+     "episodios_mes_media": 5.325581395348837,
+     "persistencia": -0.09347739336784201
+    },
+    "HG": {
+     "n_sesiones": 2065,
+     "n_eventos": 828,
+     "tasa_base": 0.4009685230024213,
+     "eventos_mes_media": 8.198019801980198,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 101,
+     "cv_anual": 0.10633143704333886,
+     "n_episodios": 534,
+     "episodios_mes_media": 5.287128712871287,
+     "persistencia": -0.07696637118334022
+    },
+    "CL": {
+     "n_sesiones": 2593,
+     "n_eventos": 967,
+     "tasa_base": 0.3729271114539144,
+     "eventos_mes_media": 7.674603174603175,
+     "eventos_mes_mediana": 8.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 126,
+     "cv_anual": 0.12416276435301411,
+     "n_episodios": 657,
+     "episodios_mes_media": 5.214285714285714,
+     "persistencia": -0.083728581656193
+    },
+    "NG": {
+     "n_sesiones": 2605,
+     "n_eventos": 985,
+     "tasa_base": 0.3781190019193858,
+     "eventos_mes_media": 7.755905511811024,
+     "eventos_mes_mediana": 7.0,
+     "meses_con_evento": 1.0,
+     "n_meses": 127,
+     "cv_anual": 0.12711331825508632,
+     "n_episodios": 655,
+     "episodios_mes_media": 5.15748031496063,
+     "persistencia": -0.06954534195765383
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.1602616271126422,
+    "rho_dentro_clase": 0.471285736473642,
+    "rho_entre_clases": 0.09390981711562887,
+    "n_efectivo": 8.084477146826325,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9971705292613402
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 2.086697609123485
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.883349003844393
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.5441463206443764
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3562775805710723
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 15.4305086864142,
+     "episodios_mes": 10.371766029246345,
+     "n_efectivo": 1.9971705292613402,
+     "eventos_efectivos_mes": 15.408678600008777,
+     "episodios_efectivos_mes": 10.357092725002357,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 32.09920634920635,
+     "episodios_mes": 23.19543650793651,
+     "n_efectivo": 2.086697609123485,
+     "eventos_efectivos_mes": 13.396267428730056,
+     "episodios_efectivos_mes": 9.680372380737342,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 16.865470397404703,
+     "episodios_mes": 10.573499594484996,
+     "n_efectivo": 1.883349003844393,
+     "eventos_efectivos_mes": 15.881783436159623,
+     "episodios_efectivos_mes": 9.956794964211205,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 24.01070148802671,
+     "episodios_mes": 15.956460108220124,
+     "n_efectivo": 2.5441463206443764,
+     "eventos_efectivos_mes": 20.362245948951205,
+     "episodios_efectivos_mes": 13.531856424945666,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 15.468590723751275,
+     "episodios_mes": 10.454829255861366,
+     "n_efectivo": 1.3562775805710723,
+     "eventos_efectivos_mes": 10.489851400826755,
+     "episodios_efectivos_mes": 7.089825264211659,
+     "apto": "apto"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 103.87447764480324,
+     "episodios_mes": 70.55199149574933,
+     "n_efectivo": 8.084477146826325,
+     "eventos_efectivos_mes": 59.98363147556669,
+     "episodios_efectivos_mes": 40.741140207890766,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 59.98363147556669,
+   "episodios_efectivos_mes": 40.741140207890766,
+   "apto": "apto"
+  },
+  "noche_estrecha": {
+   "categoria": "apertura_ny",
+   "momento": "apertura_ny",
+   "mecanismo": "rango nocturno (18:00–09:30)/ATR20 bajo el percentil 20 de 120 previas",
+   "comun": false,
+   "por_mercado": {
+    "ES": {
+     "n_sesiones": 2937,
+     "n_eventos": 566,
+     "tasa_base": 0.19271365338781068,
+     "eventos_mes_media": 4.042857142857143,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.8857142857142857,
+     "n_meses": 140,
+     "cv_anual": 0.16686914308779852,
+     "n_episodios": 361,
+     "episodios_mes_media": 2.5785714285714287,
+     "persistencia": 0.20987013761536355
+    },
+    "NQ": {
+     "n_sesiones": 2936,
+     "n_eventos": 566,
+     "tasa_base": 0.1927792915531335,
+     "eventos_mes_media": 4.042857142857143,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9142857142857143,
+     "n_meses": 140,
+     "cv_anual": 0.17662163226994862,
+     "n_episodios": 355,
+     "episodios_mes_media": 2.5357142857142856,
+     "persistencia": 0.22293926109777873
+    },
+    "YM": {
+     "n_sesiones": 2932,
+     "n_eventos": 587,
+     "tasa_base": 0.20020463847203274,
+     "eventos_mes_media": 4.192857142857143,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9285714285714286,
+     "n_meses": 140,
+     "cv_anual": 0.19914096013870808,
+     "n_episodios": 383,
+     "episodios_mes_media": 2.7357142857142858,
+     "persistencia": 0.18413390816961378
+    },
+    "RTY": {
+     "n_sesiones": 1239,
+     "n_eventos": 234,
+     "tasa_base": 0.18886198547215496,
+     "eventos_mes_media": 3.9491525423728815,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9152542372881356,
+     "n_meses": 59,
+     "cv_anual": 0.21329879597305026,
+     "n_episodios": 153,
+     "episodios_mes_media": 2.5762711864406778,
+     "persistencia": 0.19376340790683333
+    },
+    "EMD": {
+     "n_sesiones": 2925,
+     "n_eventos": 549,
+     "tasa_base": 0.18769230769230769,
+     "eventos_mes_media": 3.9214285714285713,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9357142857142857,
+     "n_meses": 140,
+     "cv_anual": 0.22854295296407692,
+     "n_episodios": 364,
+     "episodios_mes_media": 2.6,
+     "persistencia": 0.1837131626881415
+    },
+    "ZN": {
+     "n_sesiones": 2926,
+     "n_eventos": 577,
+     "tasa_base": 0.19719753930280245,
+     "eventos_mes_media": 4.121428571428571,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9571428571428572,
+     "n_meses": 140,
+     "cv_anual": 0.1324345627411612,
+     "n_episodios": 396,
+     "episodios_mes_media": 2.8285714285714287,
+     "persistencia": 0.1450373340340537
+    },
+    "ZB": {
+     "n_sesiones": 2207,
+     "n_eventos": 431,
+     "tasa_base": 0.19528772088808338,
+     "eventos_mes_media": 4.104761904761904,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9428571428571428,
+     "n_meses": 105,
+     "cv_anual": 0.18688438925552606,
+     "n_episodios": 299,
+     "episodios_mes_media": 2.8476190476190477,
+     "persistencia": 0.1378137969347414
+    },
+    "6E": {
+     "n_sesiones": 2937,
+     "n_eventos": 591,
+     "tasa_base": 0.20122574055158324,
+     "eventos_mes_media": 4.2214285714285715,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9428571428571428,
+     "n_meses": 140,
+     "cv_anual": 0.20031652348416282,
+     "n_episodios": 433,
+     "episodios_mes_media": 3.092857142857143,
+     "persistencia": 0.08269529798433509
+    },
+    "6B": {
+     "n_sesiones": 2791,
+     "n_eventos": 566,
+     "tasa_base": 0.20279469724113222,
+     "eventos_mes_media": 4.2556390977443606,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9548872180451128,
+     "n_meses": 133,
+     "cv_anual": 0.21745033925732588,
+     "n_episodios": 411,
+     "episodios_mes_media": 3.0902255639097747,
+     "persistencia": 0.08904943183262568
+    },
+    "GC": {
+     "n_sesiones": 2621,
+     "n_eventos": 537,
+     "tasa_base": 0.20488363220144984,
+     "eventos_mes_media": 4.314516129032258,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9596774193548387,
+     "n_meses": 124,
+     "cv_anual": 0.14427540400055658,
+     "n_episodios": 399,
+     "episodios_mes_media": 3.2016129032258065,
+     "persistencia": 0.06543259211976696
+    },
+    "SI": {
+     "n_sesiones": 2627,
+     "n_eventos": 506,
+     "tasa_base": 0.19261515036162924,
+     "eventos_mes_media": 4.04,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.984,
+     "n_meses": 125,
+     "cv_anual": 0.13403549289310396,
+     "n_episodios": 380,
+     "episodios_mes_media": 3.032,
+     "persistencia": 0.06976657468864207
+    },
+    "HG": {
+     "n_sesiones": 2040,
+     "n_eventos": 418,
+     "tasa_base": 0.20490196078431372,
+     "eventos_mes_media": 4.288659793814433,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9587628865979382,
+     "n_meses": 97,
+     "cv_anual": 0.26518337290026234,
+     "n_episodios": 306,
+     "episodios_mes_media": 3.134020618556701,
+     "persistencia": 0.07985810630677029
+    },
+    "CL": {
+     "n_sesiones": 2578,
+     "n_eventos": 513,
+     "tasa_base": 0.19899146625290923,
+     "eventos_mes_media": 4.170731707317073,
+     "eventos_mes_mediana": 4.0,
+     "meses_con_evento": 0.9349593495934959,
+     "n_meses": 123,
+     "cv_anual": 0.17930796188450507,
+     "n_episodios": 368,
+     "episodios_mes_media": 2.991869918699187,
+     "persistencia": 0.10491791536194509
+    },
+    "NG": {
+     "n_sesiones": 2590,
+     "n_eventos": 505,
+     "tasa_base": 0.19498069498069498,
+     "eventos_mes_media": 4.073170731707317,
+     "eventos_mes_mediana": 3.0,
+     "meses_con_evento": 0.926829268292683,
+     "n_meses": 123,
+     "cv_anual": 0.16416719509211716,
+     "n_episodios": 316,
+     "episodios_mes_media": 2.5447154471544717,
+     "persistencia": 0.2232734576342501
+    }
+   },
+   "entre_mercados": {
+    "rho_media": 0.20175890893653026,
+    "rho_dentro_clase": 0.5045474563379171,
+    "rho_entre_clases": 0.13716401882423437,
+    "n_efectivo": 7.26589937930127,
+    "clases": {
+     "Energy": {
+      "mercados": [
+       "CL",
+       "NG"
+      ],
+      "n_efectivo": 1.9909768481089933
+     },
+     "Equity_US": {
+      "mercados": [
+       "ES",
+       "NQ",
+       "YM",
+       "RTY",
+       "EMD"
+      ],
+      "n_efectivo": 1.908658339800425
+     },
+     "FX": {
+      "mercados": [
+       "6E",
+       "6B"
+      ],
+      "n_efectivo": 1.8362855844368886
+     },
+     "Metals": {
+      "mercados": [
+       "GC",
+       "SI",
+       "HG"
+      ],
+      "n_efectivo": 2.6375120013866624
+     },
+     "Rates": {
+      "mercados": [
+       "ZN",
+       "ZB"
+      ],
+      "n_efectivo": 1.3964285028036911
+     }
+    }
+   },
+   "canastas": {
+    "Energy": {
+     "mercados": 2,
+     "eventos_mes": 8.24390243902439,
+     "episodios_mes": 5.536585365853659,
+     "n_efectivo": 1.9909768481089933,
+     "eventos_efectivos_mes": 8.206709447083412,
+     "episodios_efectivos_mes": 5.511606640496848,
+     "apto": "apto"
+    },
+    "Equity_US": {
+     "mercados": 5,
+     "eventos_mes": 20.14915254237288,
+     "episodios_mes": 13.026271186440677,
+     "n_efectivo": 1.908658339800425,
+     "eventos_efectivos_mes": 7.691569607982188,
+     "episodios_efectivos_mes": 4.972540227300395,
+     "apto": "apto"
+    },
+    "FX": {
+     "mercados": 2,
+     "eventos_mes": 8.477067669172932,
+     "episodios_mes": 6.183082706766918,
+     "n_efectivo": 1.8362855844368886,
+     "eventos_efectivos_mes": 7.783158579599135,
+     "episodios_efectivos_mes": 5.6769528209085545,
+     "apto": "apto"
+    },
+    "Metals": {
+     "mercados": 3,
+     "eventos_mes": 12.643175922846691,
+     "episodios_mes": 9.367633521782508,
+     "n_efectivo": 2.6375120013866624,
+     "eventos_efectivos_mes": 11.115509410717014,
+     "episodios_efectivos_mes": 8.235748612764457,
+     "apto": "apto"
+    },
+    "Rates": {
+     "mercados": 2,
+     "eventos_mes": 8.226190476190474,
+     "episodios_mes": 5.6761904761904765,
+     "n_efectivo": 1.3964285028036911,
+     "eventos_efectivos_mes": 5.743643425222324,
+     "episodios_efectivos_mes": 3.9631970841476187,
+     "apto": "solo_canasta_amplia"
+    },
+    "todas": {
+     "mercados": 14,
+     "eventos_mes": 57.73948904960737,
+     "episodios_mes": 39.78976325703424,
+     "n_efectivo": 7.26589937930127,
+     "eventos_efectivos_mes": 29.96637983190819,
+     "episodios_efectivos_mes": 20.65060115370211,
+     "apto": "apto"
+    }
+   },
+   "eventos_efectivos_mes": 29.96637983190819,
+   "episodios_efectivos_mes": 20.65060115370211,
+   "apto": "apto"
+  },
+  "vix_alto": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX del cierre previo sobre el percentil 80 de los 252 días previos",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 2840,
+    "n_eventos": 633,
+    "tasa_base": 0.22288732394366198,
+    "eventos_mes_media": 4.557971014492754,
+    "eventos_mes_mediana": 0.0,
+    "meses_con_evento": 0.4927536231884058,
+    "n_meses": 138,
+    "cv_anual": 0.9345525100605008,
+    "n_episodios": 88,
+    "episodios_mes_media": 0.6304347826086957,
+    "persistencia": 0.8220049730204113
+   },
+   "eventos_efectivos_mes": 4.557971014492754,
+   "episodios_efectivos_mes": 0.6304347826086957,
+   "apto": "raro"
+  },
+  "vix_invertido": {
+   "categoria": "regimen_vol",
+   "momento": "cierre_previo",
+   "mecanismo": "VIX9D > VIX en el cierre previo (curva invertida en el tramo corto)",
+   "comun": true,
+   "frecuencia": {
+    "n_sesiones": 2233,
+    "n_eventos": 608,
+    "tasa_base": 0.2722794446932378,
+    "eventos_mes_media": 5.577981651376147,
+    "eventos_mes_mediana": 4.0,
+    "meses_con_evento": 0.8256880733944955,
+    "n_meses": 109,
+    "cv_anual": 0.4407534735354218,
+    "n_episodios": 162,
+    "episodios_mes_media": 1.4862385321100917,
+    "persistencia": 0.6347416722986902
+   },
+   "eventos_efectivos_mes": 5.577981651376147,
+   "episodios_efectivos_mes": 1.4862385321100917,
+   "apto": "solo_canasta_amplia"
+  }
+ },
+ "redundancia": {
+  "umbral": 0.4,
+  "pares": [
+   [
+    "cal_tier1",
+    "cal_tier1_0830",
+    0.7040970364304739
+   ],
+   [
+    "cal_semana_opex",
+    "cal_vto_trimestral",
+    0.5447666939107718
+   ],
+   [
+    "cal_opex",
+    "cal_viernes",
+    0.4508421658205268
+   ],
+   [
+    "gap_grande",
+    "abre_fuera_rango",
+    0.43482914381545995
+   ],
+   [
+    "cal_nfp",
+    "cal_viernes",
+    0.4024769199892807
+   ]
+  ],
+  "matriz": {
+   "nombres": [
+    "cal_fomc",
+    "cal_pre_fomc",
+    "cal_cpi",
+    "cal_nfp",
+    "cal_tier1",
+    "cal_tier1_0830",
+    "cal_opex",
+    "cal_semana_opex",
+    "cal_vto_trimestral",
+    "cal_fin_mes",
+    "cal_inicio_mes",
+    "cal_lunes",
+    "cal_viernes",
+    "vol_alta",
+    "vol_baja",
+    "vol_sube",
+    "compresion_nr7",
+    "expansion_rango",
+    "max_10",
+    "min_10",
+    "racha_3",
+    "lejos_media",
+    "cierre_extremo",
+    "gap_grande",
+    "abre_fuera_rango",
+    "noche_estrecha",
+    "vix_alto",
+    "vix_invertido"
+   ],
+   "phi": [
+    [
+     1.0,
+     -0.031,
+     0.055,
+     -0.028,
+     0.211,
+     0.02,
+     -0.038,
+     0.057,
+     0.183,
+     0.026,
+     -0.025,
+     -0.08,
+     -0.085,
+     0.003,
+     0.002,
+     0.004,
+     -0.002,
+     0.004,
+     -0.003,
+     0.002,
+     -0.002,
+     0.002,
+     -0.004,
+     -0.017,
+     -0.024,
+     0.044,
+     0.022,
+     0.123
+    ],
+    [
+     -0.031,
+     1.0,
+     0.02,
+     -0.039,
+     0.002,
+     0.011,
+     -0.029,
+     0.057,
+     0.185,
+     0.016,
+     0.009,
+     -0.045,
+     -0.076,
+     0.002,
+     0.0,
+     0.002,
+     -0.002,
+     0.006,
+     -0.011,
+     0.007,
+     0.008,
+     0.014,
+     -0.017,
+     0.001,
+     -0.003,
+     -0.007,
+     0.023,
+     0.101
+    ],
+    [
+     0.055,
+     0.02,
+     1.0,
+     -0.048,
+     0.267,
+     0.379,
+     0.036,
+     0.178,
+     0.11,
+     -0.054,
+     -0.064,
+     -0.105,
+     -0.008,
+     0.01,
+     -0.002,
+     0.01,
+     0.005,
+     0.01,
+     0.004,
+     -0.009,
+     -0.001,
+     -0.005,
+     0.005,
+     0.005,
+     0.001,
+     -0.023,
+     0.008,
+     0.032
+    ],
+    [
+     -0.028,
+     -0.039,
+     -0.048,
+     1.0,
+     0.265,
+     0.376,
+     -0.048,
+     -0.113,
+     -0.066,
+     -0.065,
+     0.057,
+     -0.103,
+     0.402,
+     0.003,
+     -0.002,
+     0.012,
+     -0.004,
+     0.016,
+     -0.0,
+     0.03,
+     0.01,
+     0.015,
+     -0.004,
+     0.054,
+     0.037,
+     -0.054,
+     0.016,
+     -0.029
+    ],
+    [
+     0.211,
+     0.002,
+     0.267,
+     0.265,
+     1.0,
+     0.704,
+     -0.077,
+     0.004,
+     0.013,
+     0.078,
+     0.085,
+     -0.25,
+     0.122,
+     0.002,
+     -0.006,
+     0.006,
+     -0.032,
+     0.001,
+     -0.005,
+     0.014,
+     -0.004,
+     0.006,
+     -0.009,
+     0.023,
+     0.008,
+     -0.033,
+     0.016,
+     0.027
+    ],
+    [
+     0.02,
+     0.011,
+     0.379,
+     0.376,
+     0.704,
+     1.0,
+     -0.025,
+     0.105,
+     0.062,
+     0.162,
+     -0.062,
+     -0.221,
+     0.267,
+     0.005,
+     0.0,
+     0.01,
+     -0.017,
+     -0.006,
+     -0.009,
+     0.018,
+     -0.003,
+     0.004,
+     -0.004,
+     0.024,
+     0.013,
+     -0.049,
+     0.014,
+     0.008
+    ],
+    [
+     -0.038,
+     -0.029,
+     0.036,
+     -0.048,
+     -0.077,
+     -0.025,
+     1.0,
+     0.397,
+     0.218,
+     -0.066,
+     -0.065,
+     -0.11,
+     0.451,
+     -0.003,
+     0.001,
+     0.004,
+     -0.036,
+     0.015,
+     0.002,
+     0.024,
+     0.007,
+     0.032,
+     0.001,
+     -0.01,
+     -0.012,
+     -0.015,
+     0.007,
+     0.004
+    ],
+    [
+     0.057,
+     0.057,
+     0.178,
+     -0.113,
+     0.004,
+     0.105,
+     0.397,
+     1.0,
+     0.545,
+     -0.166,
+     -0.163,
+     0.005,
+     0.004,
+     0.005,
+     0.002,
+     0.018,
+     -0.02,
+     0.007,
+     -0.009,
+     0.038,
+     0.011,
+     0.041,
+     0.001,
+     -0.003,
+     -0.012,
+     -0.012,
+     0.027,
+     0.04
+    ],
+    [
+     0.183,
+     0.185,
+     0.11,
+     -0.066,
+     0.013,
+     0.062,
+     0.218,
+     0.545,
+     1.0,
+     -0.09,
+     -0.089,
+     0.002,
+     0.003,
+     0.015,
+     0.019,
+     0.037,
+     -0.027,
+     0.052,
+     -0.012,
+     0.04,
+     0.012,
+     0.046,
+     0.001,
+     0.006,
+     -0.016,
+     -0.019,
+     0.071,
+     0.133
+    ],
+    [
+     0.026,
+     0.016,
+     -0.054,
+     -0.065,
+     0.078,
+     0.162,
+     -0.066,
+     -0.166,
+     -0.09,
+     1.0,
+     -0.087,
+     -0.032,
+     0.035,
+     -0.012,
+     0.003,
+     -0.037,
+     0.004,
+     -0.017,
+     0.011,
+     -0.013,
+     -0.009,
+     -0.022,
+     0.015,
+     -0.016,
+     -0.001,
+     0.009,
+     0.005,
+     0.024
+    ],
+    [
+     -0.025,
+     0.009,
+     -0.064,
+     0.057,
+     0.085,
+     -0.062,
+     -0.065,
+     -0.163,
+     -0.089,
+     -0.087,
+     1.0,
+     0.052,
+     -0.053,
+     -0.007,
+     -0.004,
+     -0.027,
+     -0.033,
+     0.006,
+     0.007,
+     -0.012,
+     -0.005,
+     -0.008,
+     -0.005,
+     0.049,
+     0.011,
+     -0.006,
+     0.01,
+     -0.013
+    ],
+    [
+     -0.08,
+     -0.045,
+     -0.105,
+     -0.103,
+     -0.25,
+     -0.221,
+     -0.11,
+     0.005,
+     0.002,
+     -0.032,
+     0.052,
+     1.0,
+     -0.243,
+     0.008,
+     -0.01,
+     0.005,
+     -0.006,
+     0.016,
+     0.002,
+     0.007,
+     0.011,
+     0.014,
+     0.033,
+     0.007,
+     -0.01,
+     0.02,
+     0.001,
+     -0.076
+    ],
+    [
+     -0.085,
+     -0.076,
+     -0.008,
+     0.402,
+     0.122,
+     0.267,
+     0.451,
+     0.004,
+     0.003,
+     0.035,
+     -0.053,
+     -0.243,
+     1.0,
+     0.002,
+     0.003,
+     -0.005,
+     -0.024,
+     0.024,
+     -0.01,
+     0.022,
+     -0.002,
+     0.013,
+     -0.009,
+     0.025,
+     0.011,
+     -0.037,
+     0.002,
+     -0.013
+    ],
+    [
+     0.003,
+     0.002,
+     0.01,
+     0.003,
+     0.002,
+     0.005,
+     -0.003,
+     0.005,
+     0.015,
+     -0.012,
+     -0.007,
+     0.008,
+     0.002,
+     1.0,
+     -0.326,
+     0.113,
+     0.021,
+     0.052,
+     -0.074,
+     0.044,
+     -0.012,
+     0.012,
+     0.024,
+     -0.021,
+     -0.018,
+     0.096,
+     0.387,
+     0.128
+    ],
+    [
+     0.002,
+     0.0,
+     -0.002,
+     -0.002,
+     -0.006,
+     0.0,
+     0.001,
+     0.002,
+     0.019,
+     0.003,
+     -0.004,
+     -0.01,
+     0.003,
+     -0.326,
+     1.0,
+     -0.081,
+     -0.012,
+     -0.032,
+     0.056,
+     -0.03,
+     0.008,
+     0.001,
+     -0.018,
+     0.027,
+     0.008,
+     -0.071,
+     -0.223,
+     -0.085
+    ],
+    [
+     0.004,
+     0.002,
+     0.01,
+     0.012,
+     0.006,
+     0.01,
+     0.004,
+     0.018,
+     0.037,
+     -0.037,
+     -0.027,
+     0.005,
+     -0.005,
+     0.113,
+     -0.081,
+     1.0,
+     -0.055,
+     0.315,
+     -0.04,
+     0.066,
+     -0.007,
+     0.21,
+     0.041,
+     0.082,
+     -0.028,
+     -0.093,
+     0.174,
+     0.149
+    ],
+    [
+     -0.002,
+     -0.002,
+     0.005,
+     -0.004,
+     -0.032,
+     -0.017,
+     -0.036,
+     -0.02,
+     -0.027,
+     0.004,
+     -0.033,
+     -0.006,
+     -0.024,
+     0.021,
+     -0.012,
+     -0.055,
+     1.0,
+     -0.084,
+     -0.029,
+     -0.098,
+     0.002,
+     -0.074,
+     -0.096,
+     -0.001,
+     0.123,
+     0.046,
+     -0.032,
+     -0.058
+    ],
+    [
+     0.004,
+     0.006,
+     0.01,
+     0.016,
+     0.001,
+     -0.006,
+     0.015,
+     0.007,
+     0.052,
+     -0.017,
+     0.006,
+     0.016,
+     0.024,
+     0.052,
+     -0.032,
+     0.315,
+     -0.084,
+     1.0,
+     0.018,
+     0.138,
+     0.006,
+     0.201,
+     0.09,
+     0.089,
+     -0.043,
+     -0.084,
+     0.111,
+     0.134
+    ],
+    [
+     -0.003,
+     -0.011,
+     0.004,
+     -0.0,
+     -0.005,
+     -0.009,
+     0.002,
+     -0.009,
+     -0.012,
+     0.011,
+     0.007,
+     0.002,
+     -0.01,
+     -0.074,
+     0.056,
+     -0.04,
+     -0.029,
+     0.018,
+     1.0,
+     -0.222,
+     0.26,
+     0.22,
+     0.101,
+     -0.05,
+     -0.011,
+     0.074,
+     -0.078,
+     -0.06
+    ],
+    [
+     0.002,
+     0.007,
+     -0.009,
+     0.03,
+     0.014,
+     0.018,
+     0.024,
+     0.038,
+     0.04,
+     -0.013,
+     -0.012,
+     0.007,
+     0.022,
+     0.044,
+     -0.03,
+     0.066,
+     -0.098,
+     0.138,
+     -0.222,
+     1.0,
+     0.232,
+     0.309,
+     0.054,
+     0.024,
+     -0.043,
+     -0.054,
+     0.101,
+     0.109
+    ],
+    [
+     -0.002,
+     0.008,
+     -0.001,
+     0.01,
+     -0.004,
+     -0.003,
+     0.007,
+     0.011,
+     0.012,
+     -0.009,
+     -0.005,
+     0.011,
+     -0.002,
+     -0.012,
+     0.008,
+     -0.007,
+     0.002,
+     0.006,
+     0.26,
+     0.232,
+     1.0,
+     0.261,
+     0.008,
+     -0.015,
+     -0.019,
+     0.022,
+     0.011,
+     0.0
+    ],
+    [
+     0.002,
+     0.014,
+     -0.005,
+     0.015,
+     0.006,
+     0.004,
+     0.032,
+     0.041,
+     0.046,
+     -0.022,
+     -0.008,
+     0.014,
+     0.013,
+     0.012,
+     0.001,
+     0.21,
+     -0.074,
+     0.201,
+     0.22,
+     0.309,
+     0.261,
+     1.0,
+     0.093,
+     0.026,
+     -0.036,
+     -0.054,
+     0.08,
+     0.087
+    ],
+    [
+     -0.004,
+     -0.017,
+     0.005,
+     -0.004,
+     -0.009,
+     -0.004,
+     0.001,
+     0.001,
+     0.001,
+     0.015,
+     -0.005,
+     0.033,
+     -0.009,
+     0.024,
+     -0.018,
+     0.041,
+     -0.096,
+     0.09,
+     0.101,
+     0.054,
+     0.008,
+     0.093,
+     1.0,
+     0.01,
+     0.085,
+     0.006,
+     0.023,
+     0.021
+    ],
+    [
+     -0.017,
+     0.001,
+     0.005,
+     0.054,
+     0.023,
+     0.024,
+     -0.01,
+     -0.003,
+     0.006,
+     -0.016,
+     0.049,
+     0.007,
+     0.025,
+     -0.021,
+     0.027,
+     0.082,
+     -0.001,
+     0.089,
+     -0.05,
+     0.024,
+     -0.015,
+     0.026,
+     0.01,
+     1.0,
+     0.435,
+     -0.26,
+     0.047,
+     0.07
+    ],
+    [
+     -0.024,
+     -0.003,
+     0.001,
+     0.037,
+     0.008,
+     0.013,
+     -0.012,
+     -0.012,
+     -0.016,
+     -0.001,
+     0.011,
+     -0.01,
+     0.011,
+     -0.018,
+     0.008,
+     -0.028,
+     0.123,
+     -0.043,
+     -0.011,
+     -0.043,
+     -0.019,
+     -0.036,
+     0.085,
+     0.435,
+     1.0,
+     -0.201,
+     -0.015,
+     -0.038
+    ],
+    [
+     0.044,
+     -0.007,
+     -0.023,
+     -0.054,
+     -0.033,
+     -0.049,
+     -0.015,
+     -0.012,
+     -0.019,
+     0.009,
+     -0.006,
+     0.02,
+     -0.037,
+     0.096,
+     -0.071,
+     -0.093,
+     0.046,
+     -0.084,
+     0.074,
+     -0.054,
+     0.022,
+     -0.054,
+     0.006,
+     -0.26,
+     -0.201,
+     1.0,
+     -0.04,
+     -0.068
+    ],
+    [
+     0.022,
+     0.023,
+     0.008,
+     0.016,
+     0.016,
+     0.014,
+     0.007,
+     0.027,
+     0.071,
+     0.005,
+     0.01,
+     0.001,
+     0.002,
+     0.387,
+     -0.223,
+     0.174,
+     -0.032,
+     0.111,
+     -0.078,
+     0.101,
+     0.011,
+     0.08,
+     0.023,
+     0.047,
+     -0.015,
+     -0.04,
+     1.0,
+     0.386
+    ],
+    [
+     0.123,
+     0.101,
+     0.032,
+     -0.029,
+     0.027,
+     0.008,
+     0.004,
+     0.04,
+     0.133,
+     0.024,
+     -0.013,
+     -0.076,
+     -0.013,
+     0.128,
+     -0.085,
+     0.149,
+     -0.058,
+     0.134,
+     -0.06,
+     0.109,
+     0.0,
+     0.087,
+     0.021,
+     0.07,
+     -0.038,
+     -0.068,
+     0.386,
+     1.0
+    ]
+   ]
+  }
+ },
+ "segundos": 288
+}

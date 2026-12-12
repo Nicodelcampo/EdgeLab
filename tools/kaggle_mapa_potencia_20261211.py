@@ -8,7 +8,7 @@ con el signo de cada fecha sorteado. No evalúa ningún mecanismo ni produce des
 señales plantadas, PR 210). Plan escrito antes de correr: docs/research/generador_ronda2_20261211/PLAN_CALIBRACION.md.
 
 Datos: sólo sesiones DESC de A5 hasta 2026-09-30, filtradas en pyarrow por tramos antes de llegar a pandas y con `assert` por sesión.
-K68: descarta toda sesión que reabre como posible empalme (mismo criterio conservador que `transferir.sesiones_con_roll`, PR 205).
+K68: excluye — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
 
   python tools/kaggle_mapa_potencia_20261211.py > /tmp/mapa.py
 """
@@ -33,7 +33,12 @@ CLASE = {**{s: "Equity_US" for s in ("ES", "NQ", "YM", "RTY", "EMD")}, **{s: "Ra
          **{s: "FX" for s in ("6E", "6B")}, **{s: "Metals" for s in ("GC", "SI", "HG")}, **{s: "Energy" for s in ("CL", "NG")}}
 
 
-from tools.kaggle_transferencia_20261211 import tramos_desc  # noqa: E402  (misma definición de los tramos DESC)
+def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
+    """Tramos DESC de A5: los de `tools/kaggle_transferencia_20261211.py` (importados, no copiados)."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("kaggle_transferencia_20261211", ROOT / "tools" / "kaggle_transferencia_20261211.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.tramos_desc(desde, hasta)
 
 
 def fuente(mod, quitar=()) -> str:
