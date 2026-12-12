@@ -51,4 +51,4 @@ peso por contrato, t unilateral 1,645; en las reglas de reversión se exige adem
 no agrega pruebas: la decisión sigue siendo de la cartera débil con DESC+REP.
 
 Frecuencia: entre 0,4 y 4 operaciones por mes por celda (lo declarado en `IDEAS_T1.json` e `IDEAS_T2.json`).
-Lectura en dos preguntas: se completa en el RESULTADO de esta corrida.
+Lectura en dos preguntas: se completa en el RESULTADO de esta corrida (`RESULTADO_LOTE6_DESC.md`, 2026-12-12: 1 GANA de 32, IBS__ES; IBS por clase t 3,07; reversión de shock en commodities pierde).

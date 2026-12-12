@@ -117,3 +117,9 @@ Lección para la puerta de costo: el bruto esperado que se declara tiene que sal
 desarrollo alcanza), no del paper; con el bruto del paper la puerta dejó pasar una candidata que con el bruto propio no pasaba. Hecho en esta rama: `Candidata.bruto_calibracion`
 (`presupuesto.bruto_puerta`) toma el menor entre el bruto declarado y el medido con nuestro dato en meses de calibración que el
 pre-registro saca de la muestra de prueba y cuenta en sus k pruebas; sólo endurece la puerta.
+
+**Sexto lote, ideas baratas T1/T2 sobre 14 futuros (DESC).** Resultado (2026-12-12, `ideas_baratas_20261212/RESULTADO_LOTE6_DESC.md`):
+1 GANA de 32 celdas (IBS__ES), 25 NO_CONCLUYENTE y 6 NO_GANA; media igual peso −0,058 R/op. Lo que gana es la transferencia de una regla ya
+replicada (IBS de NQ), no una idea nueva; las reversiones de shock en metales y energía pierden con t < −2. Lección para el generador: el
+prior que más pagó fue «regla ya replicada en un mercado, llevada a su clase», y el que menos, «reversión que funciona en índices, llevada a
+commodities». El banco de ideas baratas debería ordenar por esa distancia al antecedente antes de gastar pruebas.
