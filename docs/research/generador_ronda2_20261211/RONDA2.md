@@ -123,3 +123,10 @@ pre-registro saca de la muestra de prueba y cuenta en sus k pruebas; sólo endur
 replicada (IBS de NQ), no una idea nueva; las reversiones de shock en metales y energía pierden con t < −2. Lección para el generador: el
 prior que más pagó fue «regla ya replicada en un mercado, llevada a su clase», y el que menos, «reversión que funciona en índices, llevada a
 commodities». El banco de ideas baratas debería ordenar por esa distancia al antecedente antes de gastar pruebas.
+
+**Séptimo lote, REP de las mismas 32 celdas (lectura única).** Resultado (2026-12-12, `ideas_baratas_20261212/RESULTADO_LOTE7_REP.md`):
+1 GANA (TEMPORADA_RESULTADOS__RTY), 25 NO_CONCLUYENTE, 4 NO_GANA; 18 de 30 celdas conservan el signo y 10 de las 15 positivas en DESC
+siguen positivas. IBS replica en signo en los cuatro índices. La cartera débil con DESC+REP queda en 3 celdas (IBS__ES, IBS__RTY y un
+peso mínimo en la temporada de resultados de RTY); la refutación por placebo tumba al lote B de commodities. Confirma la lección del lote 6:
+lo que sobrevive es lo que tenía antecedente replicado. Para el generador, el embudo de ideas baratas costó 0 pruebas nuevas en REP y dejó
+una cartera operable en el forward; falta el lector de operaciones del forward por celda para congelarla.

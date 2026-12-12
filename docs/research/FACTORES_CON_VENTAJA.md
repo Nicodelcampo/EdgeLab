@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (90)
+## PISTA_VIVA (91)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
   - Siguiente: REP de las cuatro celdas a N fijo dentro de la cartera débil; sumarla a Carril 2 sólo como pata de la misma familia (su linaje), no como diversificación.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE6_DESC_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE6_DESC.md`
+- **IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5** (`F-IBS-INDICES-TRANSFIERE-REP`, 2026-12-12, sesion)
+  - Efecto: REP: positivo en los cuatro índices (+0,06 a +0,13 R/op, 35-73 operaciones), ninguno GANA. Con DESC+REP la cartera débil da IBS__ES P(real) 0,97 peso 0,25 e IBS__RTY 0,34 peso 0,09. Pata dependiente de Carril 2. TEMPORADA_RESULTADOS__RTY GANA en REP (33 ops, +0,50 R/op) pero entra con peso 0,008.
+  - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
+  - Siguiente: Escribir el lector de operaciones del forward para las 3 celdas y congelar la cartera en CARTERA_DEBIL.json; en la cartera conjunta pesarla junto con Carril 2, no como diversificación.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE7_REP_cartera.json`, `docs/research/ideas_baratas_20261212/LOTE7_REP.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC

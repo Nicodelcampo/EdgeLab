@@ -34,4 +34,4 @@ Potencia previa: la de los pre-registros (`presupuesto.potencia_lapiz` por celda
 Diagnóstico de mecanismo: el del lote 6 (tenencias por regla y número efectivo), repetido en REP.
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — §2 (sólo DESC y REP, filtro dentro de Kaggle), §3 (fricción canónica), K68 (empalmes excluidos).
 Frecuencia: la del lote 6, entre 0,1 y 2,9 operaciones por mes por celda; ≈ 31 por mes sumando todas.
-Lectura en dos preguntas: se completa en `RESULTADO_LOTE7_REP.md`.
+Lectura en dos preguntas: completada en `RESULTADO_LOTE7_REP.md` (REP leído una vez, 2026-12-12): 1 GANA de 32, cartera de 3 celdas, refuta el placebo del lote B.
