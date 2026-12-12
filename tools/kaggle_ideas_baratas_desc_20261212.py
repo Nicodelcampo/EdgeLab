@@ -75,6 +75,19 @@ def friccion(mercados) -> dict:
                 for s in sorted(set(mercados))}
 
 
+def sin_scipy(texto: str) -> str:
+    """El cuerpo con Φ⁻¹ de la biblioteca estándar (statistics.NormalDist) en vez de scipy, que no está en el lock
+    (test_dependencias_lock). Para los kernels de los lotes 8 y 9; `armar` de los lotes 6 y 7 no cambia (corrieron así).
+    NormalDist().inv_cdf(0,95) y (0,8) difieren de scipy.stats.norm.ppf en ≤ 1e-15: `mde80_mes` cambia, como mucho, en el
+    último decimal."""
+    viejo = ("from scipy import stats\n", "(stats.norm.ppf(0.95) + stats.norm.ppf(0.8))")
+    nuevo = ("from statistics import NormalDist\n", "(NormalDist().inv_cdf(0.95) + NormalDist().inv_cdf(0.8))")
+    for a, b in zip(viejo, nuevo):
+        if texto.count(a) != 1:
+            raise ValueError(f"el cuerpo del lote 6 cambió: no encuentro {a!r}")
+        texto = texto.replace(a, b)
+    return texto
+
 CUERPO = r'''
 from math import sqrt
 from scipy import stats
