@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `930` campanas / `538,666,298` pruebas registradas
+- Contador global: `931` campanas / `538,666,327` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A1, HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, MDE-A1; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
 - Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 67
+- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 68
   - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
   - `F-IBS-INDICES-TRANSFIERE-REP` (2026-12-12): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5
   - `F-IBS-INDICES-TRANSFIERE-DESC` (2026-12-12): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con…

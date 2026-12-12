@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1022 scripts.
+1026 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -118,6 +118,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/banco_generadores_leer_log.py` | Lee el log de Kaggle (JSON de list_notebook_session_output guardado en archivo) y reconstruye las tablas BP.resumir por familia. |
 | `tools/banco_metamodelo_sin_friccion.py` | Reentreno del metamodelo de replicabilidad SIN fric_r (pedido de RONDA2.md, decisión 7) con la misma medición del banco (PR 210). |
 | `tools/banco_plantado.py` | Corre el banco de señales plantadas (handoff 2026-12-11, puntos 2 y 12). Ver docs/research/BANCO_PLANTADO_RESULTADOS_20261211.md. |
+| `tools/banco_tenencia.py` | Banco de señales plantadas de tenencia overnight y multi-día (2026-12-12): corre las réplicas y escribe los agregados. |
 | `tools/barreras_en_reglas_seguidas.py` | Barreras HFT frontales aplicadas a las reglas en seguimiento de `Estabilidad mensual en R2.html` (2026-11-05). |
 | `tools/barrido_horario_dukascopy_fetch.py` | Descarga de ticks de XAU/USD de Dukascopy (solo las horas UTC que cubren la franja 04:15 CT). Uso: python tools/barrido_horario_dukascopy_fetch.py AAAA-MM-DD AAAA-MM-DD etiqueta  (escribe en ./raw/). Límite de velocidad  |
 | `tools/barrido_horario_etapa_a.py` | Etapa A del barrido horario (PREREGISTRO_ETAPA_A.md). Solo datos previos al holdout. |
@@ -493,6 +494,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
 | `tools/kaggle_armar_desarrollo.py` | Arma en Kaggle los datos de desarrollo del forward (< 2026-10-01) sin la PC de Nico, y calibra. |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
+| `tools/kaggle_banco_tenencia_20261212.py` | Arma el script autocontenido que saca, en un notebook privado de Kaggle sobre `nicolasbuttaro/edgelab-nt8-m1-futuros`, los |
+| `tools/kaggle_banco_tenencia_corrida_20261212.py` | Arma el script autocontenido que corre en Kaggle la calibración del banco de tenencia (`tools/banco_tenencia.py`) sobre la salida |
 | `tools/kaggle_carry_futuros_20261212.py` | Arma el script de Kaggle de CARRY-FUTUROS (pre-registro docs/research/carry_futuros_20261212/PREREGISTRO.md). |
 | `tools/kaggle_cartera_gestion_kernel.py` | Kernel de Kaggle: gestión del tamaño de carteras en cuentas LucidFlex (pre-registro |
 | `tools/kaggle_catalogo_condiciones_20261212.py` | Arma el script autocontenido del «catálogo de condiciones baratas» (insumo de la ronda 2 del generador, 2026-12-12) para un |
@@ -506,6 +509,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_discovery_gpu.py` | Script para un kernel PRIVADO de Kaggle con GPU (T4). Sin internet; no lee datos de mercado, solo tensores ya construidos. |
 | `tools/kaggle_discovery_parity_kernel.py` | (sin docstring) |
 | `tools/kaggle_drive_bridge.py` | EdgeLab <-> Google Drive <-> Kaggle local bridge and chunked transfer tool (versión endurecida). |
+| `tools/kaggle_e0_canastas_t2_20261212.py` | Arma el script autocontenido que corre en un notebook privado de Kaggle E0 por clase de activo sobre las canastas multi-día de la |
 | `tools/kaggle_espejo_hf_20261211.py` | Arma el script autocontenido que suma M1 de los cruces del yen desde la copia pública de Dukascopy en Hugging Face, en un notebook de Kaggle. |
 | `tools/kaggle_forward_desarrollo.py` | Corre en un notebook de Kaggle las dos piezas del forward que usan SÓLO datos de desarrollo (2026-12-11). |
 | `tools/kaggle_forward_semanal.py` | FORWARD SEMANAL EN KAGGLE: ingesta diaria sellada + e-proceso, sin la PC de Nico (2026-12-11). |

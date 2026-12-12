@@ -475,10 +475,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (67)
+## PALANCA_DE_DISENO (68)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Para tenencias overnight y multi-día en futuros fuera de índices (tasas, FX, metales, energía), prespecificar una hipótesis por mecanismo (E0 contra placebo y neto) y no buscarla con la cadena** (`F-BANCO-TENENCIA-PRESPECIFICAR`, 2026-12-12, agente)
+  - Efecto: Banco plantado sobre 144 meses DESC: la cadena vigente no puede probar (la puerta de potencia corta las 5 congeladas en todas las réplicas, SUBIR_N); sin puertas detecta 0,05–0,23 con 0,20 desvíos. E0 confirma desde 0,12–0,24 desvíos (canasta de clase), con 0–4 % de falsos; corrido un parámetro pierde 0,02–0,25 de potencia. Fin de mes en un solo contrato no se confirma ni con 0,30.
+  - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
+  - Siguiente: Pre-FOMC, Connors, COT y fin de mes de Tesoros: una hipótesis prespecificada como canasta de clase, con placebo y neto; no gastar REP en búsqueda. En reversión, nunca el placebo solo.
+  - Evidencia: `docs/research/banco_tenencia_20261212/RESULTADO.md`, `docs/research/banco_tenencia_20261212/PLAN.md`
 - **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
   - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
   - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
@@ -1790,7 +1795,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (12)
+## SIN_FACTOR (13)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -1799,6 +1804,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: 14 futuros NT8 M1, sólo DESC de A5 hasta 2026-07-31
   - Siguiente: Usar las condiciones aptas en lotes pre-registrados (tandas T1/T2 de ideas baratas); no es evidencia de dirección
   - Evidencia: `docs/research/catalogo_condiciones_20261212/RESULTADO.md`, `docs/research/catalogo_condiciones_20261212/CATALOGO_CONDICIONES.json`
+- **E0 por clase sobre las canastas multi-día de la tanda 2 en metales y energía (lote A, 5 de 29): ninguna pasa** (`F-E0-CANASTAS-T2-METALES-ENERGIA`, 2026-12-12, agente)
+  - Efecto: 130 meses DESC: ninguna gana E0 ni pasa BH q 0,10 sobre 29 (menor p_e0 0,138). SHOCK_REV_K10 en metales +0,13 desvíos netos/op (p momento 0,038, p neto 0,138, IC 95 % −0,11/+0,37); ESTIRADO K10 y SHOCK K5 en metales NO_GANA con potencia (IC 90 % del Sharpe bajo 0,30). Nulo sin potencia para el resto: acota el tamaño en metales a menos de 0,1–0,2 desvíos netos/op.
+  - Dónde: GC, SI, HG, CL, NG M1 NT8, DESC A5 2008–2026, tenencias de 5 y 10 sesiones
+  - Siguiente: Lote B (yen y Europa, 24 canastas) cuando estén los datos del PR 214; SHOCK_REV_K10 en metales sólo como regla congelada en papel si el forward mensual la suma (FORWARD_REGLA, sin tamaño). No repetir ESTIRADO K10 ni SHOCK K5 en metales.
+  - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC
