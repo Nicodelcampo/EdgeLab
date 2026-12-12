@@ -35,7 +35,22 @@ def dias_evento() -> dict:
     return out
 
 
+def comprimir(dias: dict) -> dict:
+    """Fechas hasta 2025-12-31 (después no hay meses DESC) como días desde 2008-01-01 en base 36, 3 caracteres cada una: achica el
+    texto que se envía a Kaggle. `expandir` en el script las vuelve a fechas."""
+    import datetime as dt
+    o = dt.date(2008, 1, 1); b36 = "0123456789abcdefghijklmnopqrstuvwxyz"
+    def cod(f):
+        n = (dt.date(f // 10000, f // 100 % 100, f % 100) - o).days
+        return b36[n // 1296] + b36[n // 36 % 36] + b36[n % 36]
+    return {k: "".join(cod(f) for f in v if 20080101 <= f <= 20251231) for k, v in dias.items()}
+
+
 CUERPO = r'''
+def expandir(x):
+    o = dt.date(2008, 1, 1)
+    return [int((o + dt.timedelta(days=int(x[i:i + 3], 36))).strftime("%Y%m%d")) for i in range(0, len(x), 3)]
+DIAS = {k: expandir(v) for k, v in DIAS_COD.items()}
 CANASTA = ("ES", "RTY")
 BONOS = ("ZN", "ZB")
 FOMC = set(DIAS["FOMC"])
@@ -149,7 +164,7 @@ def main():
     sys.stdout.write("# EdgeLab ANUNCIOS-MACRO (pre-registro docs/research/anuncios_macro_20261212/PREREGISTRO.md). Solo meses DESC.\n"
                      "# Generado por tools/kaggle_anuncios_macro_20261212.py; no editar a mano.\n"
                      + head + f"COSTO_RT = {rt!r}   # edgelab/costos.py, fricción ida y vuelta en puntos (ZN y ZB estimados, K33)\n"
-                     + f"DIAS = {dias_evento()!r}   # edgelab/research/eventos_datos.py, fechas de Nueva York\n" + CUERPO)
+                     + f"DIAS_COD = {comprimir(dias_evento())!r}   # edgelab/research/eventos_datos.py, fechas de Nueva York codificadas\n" + CUERPO)
 
 
 if __name__ == "__main__":
