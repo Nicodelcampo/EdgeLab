@@ -136,7 +136,8 @@ def _pq_m1(sim):
     D = _pq.read_table(ps[0], filters=[("particion", "=", "DESC")]).to_pandas()
     assert set(D["particion"].astype(str).unique()) <= {"DESC"}
     suf = "" if "o" in D.columns else "_bid"
-    t = pd.DatetimeIndex(D["ts_utc"]).tz_convert("UTC").tz_localize(None)
+    t = pd.DatetimeIndex(D["ts_utc"])
+    t = t.tz_convert("UTC").tz_localize(None) if t.tz is not None else t    # ts_utc con o sin zona: siempre UTC
     return t, D["o" + suf], D["h" + suf], D["l" + suf], D["c" + suf]
 
 def cargar(s):
