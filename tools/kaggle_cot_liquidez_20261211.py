@@ -6,6 +6,7 @@
 Lee sólo meses DESC de A5 de los 14 futuros (filtro y lector del mapa de potencia, script_kaggle_enviado.py). El informe COT Legacy
 (futures only) se baja de cftc.gov dentro del notebook; sólo se usan informes cuya fecha «as of» es una sesión DESC.
 Imprime el resultado entre RES_INICIO y RES_FIN.
+K68: ajusta — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
 """
 import re, sys
 from pathlib import Path

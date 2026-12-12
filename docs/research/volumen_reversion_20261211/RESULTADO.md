@@ -39,6 +39,8 @@ Bruto por evento (en desvíos de la sesión) contra costo base por evento:
   Campbell, Grossman y Wang. Pero el costo por evento es entre 1,7 y 6 veces el bruto. Con el neto negativo, el p de dirección al azar
   (0,07) no mide acierto: lo dejo como descriptivo.
 
+Frecuencia: unos 6 eventos/mes por mercado (pre-registro); V1 −0,307 desvíos/mes, t mensual −2,10, 42 % de meses positivos, 128 meses; V2 −0,181 desvíos/mes, t mensual −1,28, 46 % de meses positivos, 141 meses. Unidad: desvíos del retorno del horizonte, no R.
+
 Lectura en dos preguntas: V1 = NO_GANA + EXPOSICION → DESCARTAR; V2 = NO_GANA + LADO, muere por fricción con bruto positivo chico → DESCARTAR.
 
 Salida de `edgelab.research.lectura_dos_preguntas.decidir` con el estado de la pregunta 1 puesto con su misma regla (BH y SHARPE_UTIL

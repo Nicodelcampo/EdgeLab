@@ -5,6 +5,8 @@ registro global. North Star sha256 `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1
 Corrida: Kaggle, notebook privado `nicolasbuttaro/edgelab-mapa-potencia-20261211` (versión 1, 816 s), dataset
 `nicolasbuttaro/edgelab-nt8-m1-futuros`, sin internet. Script enviado tal cual: `script_kaggle_enviado.py` (md5
 `87de1edd60cb41e2fd1cdf4f936f1e56`; es la versión compactada de `tools/kaggle_mapa_potencia_20261211.py`). Salida: `MAPA_POTENCIA.json`.
+Frecuencia: no hay operaciones reales (simulación de potencia con señal plantada); la frecuencia es la variable del mapa, de 0,4 a 20 eventos/mes.
+
 Lectura en dos preguntas: no aplica. Es una calibración del proceso, no evalúa ninguna estrategia ni gasta una prueba, así que no hay
 salida de `decidir`.
 

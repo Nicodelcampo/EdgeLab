@@ -8,7 +8,7 @@ con el signo de cada fecha sorteado. No evalúa ningún mecanismo ni produce des
 señales plantadas, PR 210). Plan escrito antes de correr: docs/research/generador_ronda2_20261211/PLAN_CALIBRACION.md.
 
 Datos: sólo sesiones DESC de A5 hasta 2026-09-30, filtradas en pyarrow por tramos antes de llegar a pandas y con `assert` por sesión.
-K68: descarta toda sesión que reabre como posible empalme (mismo criterio conservador que `transferir.sesiones_con_roll`, PR 205).
+K68: ajusta — descarta el retorno de toda sesión con empalme sospechoso que detecta `roll_nt8` (`sesiones_con_roll` del mapa de potencia, criterio de PR 205): ningún salto de roll entra en un retorno.
 
   python tools/kaggle_mapa_potencia_20261211.py > /tmp/mapa.py
 """
