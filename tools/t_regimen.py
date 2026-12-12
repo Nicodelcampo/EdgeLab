@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
+
 """T-REGIMEN: meseta de parámetros y PBO del T de FundedSync en NQ (pre-registro docs/research/t_regimen_20261118/PREREGISTRO.md).
+
+K68: intrasesión — R, Z y T (FundedSync) entran y salen dentro de la sesión de NY (09:30–16:00 ET), ninguna tenencia cruza la
+reapertura de las 18:00 ET; la unidad ATR20 es la media del rango máximo−mínimo de cada sesión CME (`m1_largo.atr20`), sin el cierre
+previo, así que el salto del empalme no entra ni al P&L ni a la escala. Revisado el 2026-12-12 para el lote 9 (PREREGISTRO_LOTE9.md).
 
 Reusa el kernel de `tools/m1_largo.py` (`cargar`, `_kernel_fs`), `fundedsyncstack.correr_modulo("T", ms, **cfg)`, la fricción canónica
 (`embudo_runners.friccion`), `g2.pbo_cscv` y `g2.parameter_sensitivity`.
