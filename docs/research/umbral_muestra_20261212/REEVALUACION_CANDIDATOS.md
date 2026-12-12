@@ -1,5 +1,9 @@
 # Re-evaluación de los candidatos vivos con las reglas nuevas (2026-12-12)
 
+> **Corrección (2026-12-12, `RECONCILIACION_POTENCIA_IBS.md`):** las potencias de IBS de esta tabla están mal. La REP de las
+> cuatro celdas ya la leyó el lote 7, así que sólo queda el forward, y la corrida en mundos con el efecto de la cartera da **23 %**
+> para la familia (no 0,76). Las demás potencias usan la misma aproximación con t mensual y sobreestiman: sirven para ordenar.
+
 Insumo para el lote 7 de la segunda ronda (PR 211). No mide nada nuevo: sólo DESC y lo ya leído, sin abrir REP.
 Datos en `reevaluacion_candidatos.json`; la cuenta está en `reevaluar_candidatos.py` (se corre con la ruta del JSON de salida).
 
@@ -52,8 +56,8 @@ Notas de la tabla:
 
 ## Lista priorizada para el lote 7
 
-1. **IBS en RTY y EMD:** REP única + forward 24 meses a q 0,08 (F24 0,51 y 0,46 por celda; la canasta, mayor).
-   ES e YM entran sólo por forward, con el linaje X1D declarado en el congelamiento.
+1. **IBS (familia):** la REP ya se leyó en el lote 7; la confirmación es sólo por forward de 24 meses (23 % con MDE-A1). Congelarla
+   una vez con horizonte 24 y seguirla en la cartera con su freno; no hay REP que gastar.
 2. **IBS en DAX, sólo DESC:** el único hermano de índice sin probar con dato en T1. Si pasa la puerta de costo,
    se suma a la confirmación del punto 1 en el mismo congelamiento.
 3. **Cruces del yen en DESC (EURJPY, GBPJPY, AUDJPY):** el gotobi tiene potencia (0,72) pero no pasa la puerta de
