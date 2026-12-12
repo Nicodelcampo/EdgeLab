@@ -1,17 +1,49 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-08
+**Fecha:** 2026-12-11
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-08
-**Último cambio de estado (2026-12-08):** U1-CRUZADO en su holdout extendido 1-oct a 3-dic: 79 ops, +16,4 pts/op, p 0,016, e-proceso SIN_DECIDIR (forward con tamaño mínimo). Combo cripto 1D+4H CONFIRMA en HOLDOUT A5 (Sharpe 1,47; 50 meses limpios p 2,5e-5). MOTOR_BUILDER FX NO_CONFIRMA (p Fisher 0,55). Fábrica de primas prop: calendario de flujos, estacionalidad de metales/energía y momentum bonos/metales como candidatas a tercera pata, sin HOLDOUT A5. Motor de régimen en 2 etapas: sobre grilla genérica no supera al nulo. R en el forward al percentil 0,5 % (3 ops, sin potencia: vigilar). Lectura terminal Carril 2 + INTRADIA8: −2,6 % en 38 sesiones, sin potencia.
+**Corte:** 2026-12-11
+**Último cambio de estado (2026-12-11):** plan de Nico en `docs/research/HANDOFF_PLAN_NICO_20261211.md`: búsqueda a ciegas congelada
+(punto 1, `docs/research/tasa_base_fuentes_20261211/RESULTADO.md`); grafo de integridad, pre-registro e índices por script; carteras
+v2, v3 y B fuera de lo vigente por refutadas.
+**Rama viva:** `foundation/f0b-compatibility-probe` (y `main`, avanzadas juntas el 2026-12-11 sin reescribir historia). Las ramas que
+este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son historia: ver más abajo.
+**Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
+· enmiendas firmadas en `docs/incidents/` (HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6) · resumen generado en `docs/ESTADO_VIVO.md`.
 
-Anterior (2026-12-06): NQ_LARGOS_APERTURA (HOLDOUT A5 NO_CONCLUYENTE; SOM_L es exposición, FRANKLIN_L conserva exceso +0,11), EOD_MOM_M1 (REFUTADA neto por fricción) y exports EURUSD 21/21 de MOTOR_BUILDER (lectura REP pendiente de USDJPY/XAUUSD y de la decisión sobre los nulos `b1..b5`).
+## Estado al 2026-12-11 (leer primero)
+
+- **0 edges promovidos.** Lo que está en papel o forward, con nivel y tamaño: `docs/cartera/EDGES_PROBABLES.md`.
+- **Enmiendas vigentes:** HOLDOUT-A4 (frontera única 2026-10-01), HOLDOUT-A5 (intercalado 7 DESC / 2 REP / 3 HOLDOUT), LECTURA-A1
+  (firmada el 8-dic: «¿gana?» y «¿de dónde?», líneas `Pregunta 1:` y `Pregunta 2:` obligatorias en el pre-registro) y HOLDOUT-A6
+  (firmada el 9-dic: relectura por integridad, lectura informativa sin potencia, apertura combinada).
+- **Errores con resultados afectados:** K66 (financiación de ETF, remedido en `docs/research/k66_remedicion_20261130`), K68 (roll de
+  NT8), K69 (caché de USDJPY), K70 (corrección sin propagar), K71 (lectura indirecta sin roll) y K72 (guarda estricta del roll). El
+  registro legible por código es `config/errores_afectados.json`; los RESULTADO afectados llevan su aviso
+  (`python tools/grafo_integridad.py avisos`).
+- **Grafo de integridad** (`tools/grafo_integridad.py`): qué código y qué datos usó cada resultado, sellos por hash en
+  `config/integridad/sellos.json` y qué alcanza una corrección. Candidatas que el registro todavía no decide: ver
+  `docs/research/integridad_grafo_20261211/PROPAGACION.md`.
+- **Índices y pre-registro por script:** una sola lista de generadores (`config/indices.json`, `python tools/indices.py --write`,
+  también la usa `tools/cierre.py`); `python tools/preregistro.py nuevo <spec.json>` arma el pre-registro y lo valida.
+- **Retiradas:** carteras v2 (forward −18,3 R), v3 (forward −25,1 R) y B (T sin señal en la historia larga), según
+  `docs/DECISIONES_20261208.md` y el veredicto maestro del 24-nov. `docs/cartera/CANASTAS_VIGENTES.md` ya no las lista como vigentes.
+- **Borrador de doctrina única:** `docs/DOCTRINA_UNICA_BORRADOR_20261211.md` (North Star + enmiendas en un texto); no reemplaza nada
+  hasta que Nico decida.
+
+## Historia de ramas (hasta el 2026-09-26)
+
 **Rama del PR #48 (head real, la que ve GitHub):** `feat/unified-nt8-viewer-20260920`.
 **Rama de trabajo local (se empuja como fast-forward sobre la de arriba):** `feat/unified-viewer-canonical-20260921`.
 Hallazgo de auditoría 2026-09-21: esta sección llamaba "rama viva" solo a la de trabajo local, sin nombrar cuál es
 el head real que ve el PR — confuso para cualquiera que solo tenga acceso al repo remoto. Corregido acá.  
-**Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.  
-**Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `ed4293b5587bb38b3070dba739b2b5f93a949402be0428c98e05ef385593a5f8`
+**Traspaso de la sesión en la nube del 26/09 (TBZX-R3, IVC, IVC-L; rama `claude/focused-fermat-qjt805`, PR #59):** `docs/research/HANDOFF_2026-09-26_SESION_NUBE.md`.
+El hash `ed4293b5…a5f8` que este encabezado citaba era el del North Star antes de las enmiendas de noviembre y diciembre.
+
+Anterior (2026-12-08): U1-CRUZADO en su holdout extendido 1-oct a 3-dic: 79 ops, +16,4 pts/op, p 0,016, e-proceso SIN_DECIDIR (forward
+con tamaño mínimo). Combo cripto 1D+4H CONFIRMA en HOLDOUT A5 (Sharpe 1,47; 50 meses limpios p 2,5e-5).
+
+Anterior (2026-12-06): NQ_LARGOS_APERTURA (HOLDOUT A5 NO_CONCLUYENTE; SOM_L es exposición, FRANKLIN_L conserva exceso +0,11), EOD_MOM_M1 (REFUTADA neto por fricción) y exports EURUSD 21/21 de MOTOR_BUILDER (lectura REP pendiente de USDJPY/XAUUSD y de la decisión sobre los nulos `b1..b5`).
 
 ## Estado al 2026-12-04 (leer primero)
 

@@ -65,3 +65,30 @@ def test_el_hash_del_cuerpo_no_es_el_hash_del_archivo_completo():
     assert hashlib.sha256(body).hexdigest() != hashlib.sha256(raw).hexdigest(), (
         "el cuerpo y el archivo completo coincidieron -- revisar si el "
         "marcador sigue estando despues de todo el contenido citable")
+
+
+# Documentos rectores: los que un agente lee primero. Cada uno cita el hash
+# vigente del cuerpo; si el North Star cambia, la suite marca cuáles quedaron
+# con la cita vieja (pasó con AGENTS.md y docs/CURRENT.md hasta el 2026-12-11).
+RECTORES = (
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "docs/CURRENT.md",
+    "docs/ESTADO_VIVO.md",
+    "docs/DOCTRINA_UNICA_BORRADOR_20261211.md",
+)
+
+
+def _hash_vigente() -> str:
+    raw = NORTH_STAR.read_bytes()
+    return hashlib.sha256(raw.split(MARKER, 1)[0].replace(b"\r\n", b"\n")).hexdigest()
+
+
+def test_los_documentos_rectores_citan_el_hash_vigente():
+    vigente = _hash_vigente()
+    sin_cita = [p for p in RECTORES
+                if (REPO / p).exists() and vigente not in (REPO / p).read_text(encoding="utf-8")]
+    assert not sin_cita, (
+        "estos documentos rectores no citan el hash vigente del North Star (%s): %s"
+        % (vigente, ", ".join(sin_cita)))

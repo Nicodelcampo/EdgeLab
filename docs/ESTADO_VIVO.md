@@ -1,15 +1,17 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-09
+Fecha: 2026-12-11
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `900` campanas / `538,665,910` pruebas registradas
+- Contador global: `907` campanas / `538,666,007` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
+- Enmiendas firmadas (`docs/incidents/`): G2-A1, HOLDOUT-A1, HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
+- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
 
 ## 2. Guardas y Leyes Empiricas Activas
 - Costos canonicos unicos: `edgelab/costos.py` (`config/costos/costos_canonicos.json`); prohibido tablas ad-hoc
@@ -21,14 +23,15 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 83 | Palancas (`PALANCA_DE_DISENO`): 64
+- Pistas vivas (`PISTA_VIVA`): 87 | Palancas (`PALANCA_DE_DISENO`): 64
+  - `F-USDJPY-RUPTURA-3H` (2026-12-11): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)
+  - `F-FF1-LETF-CIERRE-B` (2026-12-11): [FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el…
+  - `F-IBS-DIA-COMPLETO-B` (2026-12-10): [ATH_PLANTILLAS] IBS<0,10 con la sesión CME completa y las salidas del reel
   - `F-PRIMAS-PREMUESTRA-2006-2010` (2026-12-09): Canasta de 5 primas (reglas congeladas) en 2006-07 → 2010-12, meses DESC+REP que las fábric…
   - `F-PRIMAS-CANASTA-HOLDOUT-A6` (2026-12-09): Canasta de pesos iguales de 5 primas con mecanismo conocido (calendario, estacionalidad met…
   - `F-PRE-FOMC-HOLDOUT-A6` (2026-12-09): La deriva pre-FOMC (ES/NQ/YM, 14:00 del día previo → 5 min antes del comunicado) en su HOLD…
-  - `F-MVC1-HOLDOUT-A6-INFORMATIVA` (2026-12-09): La tendencia CTA no-equity (MVC1) en su HOLDOUT A5 sellado, leída como informativa (A6-2) y…
-  - `F-MOTOR-V3C-HOLDOUT-A6` (2026-12-09): Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exce…
-  - `F-CRIPTO-COMBO-AL-LIBRO` (2026-12-09): El combo cripto 1D + 4H (CM4 + XSMOM) tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot…
-- Canastas papel: Cartera v2 (2026-11-16) — 8 reglas, base de `SELECCION… | Cartera v3 (2026-11-16) — 8 reglas (forward en paralel… | Cartera B (2026-11-16) — T + Z + R de FundedSync en MN…
+- Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, PRIMAS_CANASTA, CARRIL2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP, MVC1
+- Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
 ## 4. Bloqueado / NO_REPETIR (110 vigentes en FACTORES.jsonl)
 - `F-MOTOR-MINI-BUILDER-K68-REFUTADO` (2026-12-09): El Mini-Builder (6.930 combinaciones en 1 h, Top-30 de DESC) re-medido en REP…
@@ -57,9 +60,6 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-FABRICA-PRIMAS-PROP-V3` (2026-12-06): Fábrica de primas para prop, tanda 3: steepener, momentum transversal de comm…
 - `F-CRIPTO-BUILDER-V3` (2026-12-06): Cripto v3: v2 más AroonOsc, -NATR20 y netting de señales (1D y 4H)
 - `F-PROCESO-GENERADOR-V3-SIN-VENTAJA` (2026-12-05): Generador viable multiclase v3 (reglas de sesión genéricas: reversión tras no…
-- `F-MOTOR-MINI-BUILDER-NO-TRANSFIERE` (2026-12-05): Mini-Builder: GC, 6E, CL y ZB en REP no superan a sus 39 corridas nulas (p_Fi…
-- `F-MOTOR-MINI-BUILDER-MEJORAS-DESC` (2026-12-05): Cambiar la selección del Mini-Builder (sin cruces entre meses, diversificada…
-- `F-MOTOR-MINI-BUILDER-INTRADIA-REFUTA` (2026-12-05): Builder intradía con los mecanismos con señal como bloques (SOM, Franklin, RQ…
 - Ver lista completa `NO_REPETIR` (110) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas

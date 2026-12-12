@@ -5,10 +5,25 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (83)
+## PISTA_VIVA (87)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
+  - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
+  - Dónde: NQ y ES, última media hora, DESC
+  - Siguiente: Sin edge neto como operación aislada; queda abierto (no medido) como regla de salida o timing de otras posiciones intradía de índices, o con costo menor que el canónico
+  - Evidencia: `docs/research/flujos_forzados_20261210/RESULTADO_FF1.md`
+- **Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas)** (`F-USDJPY-RUPTURA-3H`, 2026-12-11, sesion)
+  - Efecto: REP: +0,070 R neto (1,2 pip), IC90 por mes −0,022/+0,158, p 0,107, MDE 0,137: SIN_POTENCIA, mismo efecto que DESC. Meseta 8/9 celdas; permutación de signo DESC+REP p 0,025. Antes de 2018 no aparece (−0,04)
+  - Dónde: USDJPY M1, DESC y REP (22 meses)
+  - Siguiente: No abrir el HOLDOUT A5 (potencia 0,15); decide el forward con e-proceso o más historia previa a 2016 en otra fuente
+  - Evidencia: `docs/research/usdjpy_ruptura3h_20261211/RESULTADO.md`, `docs/research/usdjpy_ruptura3h_20261211/RESULTADO_ROBUSTEZ.md`
+- **[ATH_PLANTILLAS] IBS<0,10 con la sesión CME completa y las salidas del reel** (`F-IBS-DIA-COMPLETO-B`, 2026-12-10, sesion)
+  - Efecto: IBS<0,10 con sesión CME completa: índices nominados en DESC (NQ X90 +0,43, NQ/YM/ES X1D +0,13-0,18), REP positivas sin significancia (N 43-69); oro y euro sin efecto.
+  - Dónde: NQ, ES, YM, GC y 6E, sesión CME completa, DESC y REP
+  - Siguiente: Índices: REP positivas sin potencia (N 43–69), no muertas; oro y euro sin efecto también con día completo
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_IBS_DIA_COMPLETO.md`
 - **Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exceso 1,10 (t 2,26, IC90 0,30–2,08) en 51 meses no usados; el selector le gana al azar del mismo pozo (p 0,015)** (`F-MOTOR-V3C-HOLDOUT-A6`, 2026-12-09, agente)
   - Efecto: Lectura informativa (potencia 0,07, relectura 2): sube la posterior del motor a media 0,42, P(>0) 0,91; el tamaño sigue a la mitad por la regla pre-registrada de V3-C
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2026, meses HOLDOUT A5 < 2026-10-01
@@ -54,6 +69,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC futuro, M1 con canal H1
   - Siguiente: Forward secuencial; transferencia a SI/HG/CL y paridad con XAUUSD CFD, con pre-registro propio
   - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`
+- **[ATH_PLANTILLAS] IBS-NQ, Donchian-GC y TT-NQ: la celda de la plantilla en la mediana de su vecindad** (`F-ATH-MESETAS-20261209-B`, 2026-12-09, sesion)
+  - Efecto: IBS-NQ 20/20, Donchian-GC 23/25 y TT-NQ 6/6 celdas positivas en DESC: mesetas, la plantilla en la mediana. Permutación de signo mensual p 0,001/0,011/0,007. MC: MDD típico 8-12 R.
+  - Dónde: IBS-NQ, Donchian-GC y TT-NQ (DESC; permutación sobre DESC+REP)
+  - Siguiente: Usar el Monte Carlo para fijar tamaño y corte de riesgo del forward, no para decidir; no adoptar las salidas tardías de IBS (sería elegir en DESC)
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_ROBUSTEZ.md`
 - **Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso 0,45 → 0,22 en DESC+REP; el selector le gana a la selección al azar del mismo pozo (p 0,045)** (`F-MOTOR-V3C-SIN-ARTEFACTOS`, 2026-12-08, agente)
   - Efecto: La mitad de la ventaja medida del motor venía de piezas con artefactos de datos; lo que queda es asignación (elegir gana, el pozo solo da −0,23)
   - Dónde: 39 ETF D1 y canastas, orígenes 2010–2025, DESC+REP
@@ -750,10 +770,15 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: En cada pre-registro declarar la fricción en R esperada (fricción / stop mediano); una familia con más de ~0,08 R de fricción por operación se rediseña antes de correr. Todo filtro o variante se juzga también en bruto.
   - Evidencia: `docs/research/programa_r_20261103/REVISION_ATLAS_CONTEXTO_FRICCION_20261104.md`, `docs/research/programa_r_20261103/RESULTADO_PISO_RIESGO_20261104.md`, `docs/research/orb_nq_20261108/RESULTADO_VARIANTES.md`
 
-## PROPUESTO_META (12)
+## PROPUESTO_META (13)
 
 _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 
+- **Tasa de acierto por fuente de la idea (búsqueda a ciegas, hipótesis del agente, terceros, observación de Nico, redes, literatura)** (`F-TASA-BASE-FUENTES`, 2026-12-11, sesion)
+  - Efecto: Sobrevivió réplica: ciega 25 %, agente 24 %, terceros 24 %, observación de Nico 63 % (8 factores), redes 0 %. La búsqueda a ciegas aporta 171 M pruebas con ~0 aciertos por cada 1.000; fuente inferida por palabras clave, acierto no es edge
+  - Dónde: Registro de campañas y FACTORES.jsonl al 2026-12-11
+  - Siguiente: Etiquetar la fuente en cada factor nuevo; la búsqueda a ciegas queda congelada (config/congelamientos.json)
+  - Evidencia: `docs/research/tasa_base_fuentes_20261211/RESULTADO.md`
 - **Reencauce: edge como estrategia = primas con prior diversificadas medidas por mes; edge como motor = asignación entre piezas ya filtradas (motor V3-T, selector), no descubrimiento de reglas. Builders y catálogos pasan a ser bibliotecas de mecanismos con paridad, no buscadores** (`F-REENCAUCE-20261208`, 2026-12-08, Pedido de Nico 2026-12-08: «reencaucen los recursos, mecanismos, builders y motores hacia donde haya mayor probabilidad de edges como estrategias y como motor»)
   - Efecto: Lo que gana con muestra limpia es cripto, Carril 2, motor V2 y Macro RP; lo que gana en DR son las primas de la fábrica. 13 factores NO_REPETIR de builders y motores de reglas y 31 familias de rescate intradía en A5 sin ningún sobreviviente en un mes. Las 5 familias de la fábrica que pasaron su tamiz van al forward (su HOLDOUT A5 tiene potencia 0,32–0,55 con 48 meses: E8)
   - Dónde: docs/research/reencauce_20261208/REENCAUCE.md; tools/forward_mensual.py (FABRICA_PRIMAS)
@@ -1675,10 +1700,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (6)
+## SIN_FACTOR (7)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **[ATH_PLANTILLAS] IBS10 congelado transferido a oro (GC) y euro (6E)** (`F-IBS-ORO-EURO-B`, 2026-12-10, sesion)
+  - Efecto: IBS10 congelado: GC +0,098 R p 0,13 (sin potencia), 6E -0,045 p 0,76 (sin efecto). Ninguno nominado; IBS sólo replica en NQ.
+  - Dónde: GC y 6E, vela 09:30–15:55 NY, DESC
+  - Siguiente: Euro sin efecto; oro sin potencia, no muerto (su versión con día completo está en F-IBS-DIA-COMPLETO)
+  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_IBS_ORO_EURO.md`
 - **Seis arquetipos de los scores de AlgoCloud como rotación cripto 1D en el simulador K28** (`F-ALGOCLOUD-SCORES-CRIPTO`, 2026-12-06, sesion)
   - Efecto: Veredicto CONFIRMA del autor, pero son momentum disfrazado: correlación 0,71 a 0,84 con V2. Sólo AroonOsc25 suma (+0,03 de Sharpe en 75/25, dentro del ruido); MFI cae en REP, RSI2 negativo
   - Dónde: docs/research/algocloud_scores_cripto_20261206/RESULTADO.md
