@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-420 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+422 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -157,6 +157,8 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ESTRUCTURA_HHLL_YM` | 2026-11-03 | — | 216 | 1 | ESTRUCTURA-HHLL-YM-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `EUROPE-BREAK` |  | — | 45 | — | — | — | — |
 | `EURUSD_ESCALONADAS` |  | — | 655 | — | — | — | — |
+| `EVALUADOR_CANASTA` |  | — | 2 | — | — | — | — |
+| `EVALUADOR_NULLIUS` |  | — | 9 | — | — | — | — |
 | `EXECUTION_VARIANTS` |  | — | 3 | — | — | — | — |
 | `EXPANSION_ZONAS` | 2026-10-24 | LUXIMB_FADE_VISOR, LUXIMB_IMPULSOS, AREAS_EXP_1_CRUZADO | 1866377 | 4 | EXPZ-CFD-R: PISTAS_VIVAS; EXPZ-NQ-R: PISTAS_VIVAS | — | `expansion_zonas_20261023`, `relanzamiento_R_20261102` |
 | `EXTERNAS_A5` |  | — | 114 | — | — | F-EXTERNAS28-DUAL-THRUST (NO_REPETIR) | `externas_a5_20261118` |

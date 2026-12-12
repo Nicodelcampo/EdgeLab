@@ -50,3 +50,12 @@ nominada): +0,127, Sharpe 0,85.
   open, stop)`), así que R = 0,1 × ATR14 (el pre-registro decía «distancia de la entrada»; se aclara, no se cambia la decisión: sin
   potencia de todos modos). Donchian: el bloqueo de lado se aplica al entrar (texto de la descripción), no sólo mientras hay posición.
 - **No medidas:** JP225, canasta oficial con JP225, DE40 (2), USDJPY (2): sin datos.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: la de la tabla de REP: Donchian oro e IBS-NQ, Pregunta 1 NO_CONCLUYENTE y Pregunta 2 ACIERTO → `decidir` → `FORWARD_REGLA`; TT-NQ, LADO → `FORWARD_LO_MAS_SIMPLE`; IBS10-ES, IBS-ES y TT-YM, EXPOSICION → sin replicar.
+
+Frecuencia: Donchian oro 2.65 ops/mes, +0.386 R/mes (+0.146 R/op), t mensual 1.43, 57 % de meses positivos, 40 meses; IBS-NQ 1.52 ops/mes, +0.277 R/mes, t 1.36; TT-NQ 2.24 ops/mes, +0.258 R/mes, t 1.28; IBS-ES 2.88 ops/mes, +0.143 R/mes, t 0.55; IBS10-ES 1.55 ops/mes, +0.174 R/mes, t 0.71; TT-YM 1.38 ops/mes, +0.068 R/mes, t 0.34 (REP, 42 meses salvo Donchian).
