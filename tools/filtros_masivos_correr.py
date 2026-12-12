@@ -52,9 +52,53 @@ ATH = {
     "RB-DE40": ("OPS_RB-DE40", "DEUIDXEUR", "04:00", "RB_DE40"),            # órdenes a las 11:00 servidor = 04:00 NY
     "RB-USDJPY": ("OPS_RB-USDJPY", "USDJPY", "-01:00", "RUPTURA3H_USDJPY"),  # 06:00 servidor = 23:00 NY del día anterior
 }
-MERCADOS_M1 = ("NQ", "ES", "YM", "GC", "6E", "RTY")
+MERCADOS_M1 = ("NQ", "ES", "YM", "GC", "6E", "RTY", "EMD")
+LOTE = 1
 EXCLUIDAS: dict = {}
 NUEVOS = {"sobre_sma10": "cierre_previo", "mom10_pos": "cierre_previo", "vix_bajo_REQ": "cierre_previo", "vix_cae": "cierre_previo", "gex_negativo": "cierre_previo", "dix_alto": "cierre_previo"}
+
+
+# ------------------------------------------------------------------------------------------------- lote 2 (FundedSync + RQ5)
+# Mismas reglas y R neto que su acta (tools/filtros_contexto.py::operaciones), con la hora de entrada. Sólo DESC.
+LOTE2 = {"A20-NQ": ("NQ", "A20_NQ"), "T-NQ": ("NQ", "NQ_TR"), "R-NQ": ("NQ", "NQ_TR"), "ZB-NQ": ("NQ", "NQ_TR"),
+         "RQ5": ("multi", "RQ5")}
+NO_REPETIR_L2 = ("vix_alto", "vix_invertido", "vix_bajo_REQ", "vix_cae", "gex_negativo", "dix_alto")   # FILTROS_CONTEXTO 2026-11-20
+
+
+def _ny_epoch(t):
+    return pd.to_datetime(t, unit="s", utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None)
+
+
+def serie_l2(nombre: str) -> pd.DataFrame:
+    from edgelab.research.embudo_runners import friccion
+    fr = {i: float(friccion(i)[0]) for i in ("NQ", "ES", "YM", "RTY")}          # EMD sin costo medido (K33): fuera, como en el acta
+    if nombre in ("A20-NQ", "R-NQ", "ZB-NQ"):
+        RZ = pd.read_csv(ROOT / "docs/research/neto_pistas_20261119/RZ_OPS.csv.gz"); RZ = RZ[RZ.inst == "NQ"]
+        if nombre == "A20-NQ":
+            a = RZ[(RZ.modulo == "A20") & (RZ.variante == "A20_7_2_2.5_1.5") & (RZ.riesgo > 0)]
+            o = pd.DataFrame(dict(ts=pd.to_datetime(a.t), R=(a.pnl_pts - fr["NQ"]) / a.riesgo))
+        elif nombre == "R-NQ":
+            r = RZ[(RZ.modulo == "R") & (RZ.variante == "R_21_100_2.5_660")]; rg = 0.25 * r.atr20
+            br = np.where(r.mae_pts >= rg, -rg, r.pnl_pts); ok = (rg > 0).to_numpy()
+            o = pd.DataFrame(dict(ts=pd.to_datetime(r.t).to_numpy()[ok], R=((br - fr["NQ"]) / rg).to_numpy()[ok]))
+        else:
+            banda = [f"Z_{a_}_{b_}_{e}" for (a_, b_) in ((10, 30), (15, 20), (30, 10)) for e in (35, 45, 55)]
+            z = RZ[(RZ.modulo == "Z") & RZ.variante.isin(banda)].copy(); z["rg"] = 0.25 * z.atr20
+            z["br"] = np.where(z.mae_pts >= z.rg, -z.rg, z.pnl_pts); z["ts"] = pd.to_datetime(z.t)
+            z = z[z.rg > 0].groupby("ses").agg(br=("br", "mean"), rg=("rg", "mean"), ts=("ts", "min")).reset_index()
+            o = pd.DataFrame(dict(ts=z.ts, R=(z.br - fr["NQ"]) / z.rg))
+        o["mercado"] = "NQ"
+    elif nombre == "T-NQ":
+        t = pd.read_csv(ROOT / "docs/research/m1_largo_20261117/FS_OPS_T2008_NQ.csv.gz"); t = t[t.riesgo > 0]
+        o = pd.DataFrame(dict(ts=_ny_epoch(t.t), R=t.neto / t.riesgo, mercado="NQ"))
+    else:
+        O = pd.read_csv(ROOT / "docs/research/rq5_regimen_20261119/OPS_DESC_REP.csv.gz"); en = "P_obj_s0.45_tp2_stop_s0.45_tp2_fin"
+        O = O[O["L60_m1_c689"].astype(bool) & O.inst.isin(list(fr)) & O[f"r_{en}"].notna() & (O[f"k_{en}"] > 0)]
+        o = pd.DataFrame(dict(ts=_ny_epoch(O.t), R=O[f"r_{en}"] - O.inst.map(fr) / O[f"k_{en}"], mercado=O.inst))
+    o = o.reset_index(drop=True); ses = CC.fecha_operativa(pd.DatetimeIndex(o.ts))
+    o = pd.DataFrame(dict(mercado=o.mercado.to_numpy(), sesion=ses, ts_entrada=o.ts.to_numpy(), r_neto=o.R.astype(float).to_numpy()))
+    desc = np.array([a5_bloque(int(x)) == "DESC" for x in o["sesion"]])
+    return FM.validar_operaciones(o[desc & np.isfinite(o.r_neto.to_numpy())])
 
 
 def _int(d) -> int:
@@ -71,6 +115,7 @@ def sesiones_desc(desde=20050101, hasta=20260930) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------------------- series
 def serie(nombre: str) -> pd.DataFrame:
+    if LOTE == 2: return serie_l2(nombre)
     arch, mk, hora, _ = ATH[nombre]
     d = pd.read_csv(OPS_DIR / f"{arch}_DESC.csv.gz")
     if hora is None:
@@ -159,14 +204,14 @@ def preparar():
     cal = CC.condiciones_calendario(desc, marcas=CC.marcas_por_dia(EVENTOS, TIPOS_TIER1)).join(FM.condiciones_calendario_extra(desc))
     glob_ = condiciones_globales(desc)
     partes = []
-    mercados = sorted({v[1] for v in ATH.values()})
+    mercados = sorted({v[1] for v in ATH.values()}) if LOTE == 1 else ["NQ", "ES", "YM", "RTY"]
     for mk in mercados:
         base = cal.join(glob_)
         if mk in MERCADOS_M1:
             base = base.join(condiciones_mercado(mk, desc)); print(mk, "M1 ok", flush=True)
         partes.append(base.reset_index().assign(mercado=mk))
     C = pd.concat(partes, ignore_index=True)
-    C.to_parquet(CACHE / "condiciones_lote1.parquet")
+    C.to_parquet(CACHE / f"condiciones_lote{LOTE}.parquet")
     print("condiciones:", C.shape)
     return C
 
@@ -195,9 +240,10 @@ def estado_sin_r(ops, x) -> dict:
 
 def celdas(C, solo_estado=True):
     mom = momentos(); filas = []
-    for nombre in ATH:
+    for nombre in (ATH if LOTE == 1 else LOTE2):
         ops = serie(nombre)
         for f, m in mom.items():
+            if LOTE == 2 and f in NO_REPETIR_L2: continue
             if m != "entrada" and f not in C.columns: continue
             x = FM.condicion_por_operacion(ops, C if m != "entrada" else None, f, m)
             filas.append(dict(serie=nombre, filtro=f, momento=m, **FM.estado_celda(ops, x, m)))
@@ -205,29 +251,40 @@ def celdas(C, solo_estado=True):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("paso", choices=["preparar", "correr"]); p = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("paso", choices=["preparar", "correr"]); a.add_argument("--ruido", action="store_true"); a.add_argument("--falsos", action="store_true"); a.add_argument("--lote", type=int, default=1); p = a.parse_args()
+    global LOTE; LOTE = p.lote
     if p.paso == "preparar":
         C = preparar(); T = celdas(C)
-        T.to_csv(OUT / "CELDAS_LOTE1.csv", index=False)
+        T.to_csv(OUT / f"CELDAS_LOTE{LOTE}.csv", index=False)
         lados = int(T["medibles"].dropna().map(len).sum())
-        resumen = dict(excluidas_no_desc={k: v for k, v in EXCLUIDAS.items() if v}, series=len(ATH), celdas=len(T), por_estado=T["estado"].value_counts().to_dict(), lados_medibles=lados)
-        (OUT / "CELDAS_LOTE1.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False), encoding="utf-8")
+        resumen = dict(excluidas_no_desc={k: v for k, v in EXCLUIDAS.items() if v}, series=len(ATH) if LOTE == 1 else len(LOTE2), celdas=len(T), por_estado=T["estado"].value_counts().to_dict(), lados_medibles=lados)
+        (OUT / f"CELDAS_LOTE{LOTE}.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False), encoding="utf-8")
         print(json.dumps(resumen, ensure_ascii=False))
     else:
-        correr()
+        correr(ruido=p.ruido, falsos=p.falsos)
 
 
-def correr():
-    C = pd.read_parquet(CACHE / "condiciones_lote1.parquet"); mom = momentos()
-    T = pd.read_csv(OUT / "CELDAS_LOTE1.csv"); T = T[T["estado"] == "MEDIBLE"]
-    rot = FM.RotacionesMercado({mk: g["fecha"].to_numpy() for mk, g in C.groupby("mercado")}, semilla=SEMILLA)
+def correr(ruido: bool = False, falsos: bool = False):
+    C = pd.read_parquet(CACHE / f"condiciones_lote{LOTE}.parquet"); mom = momentos()
+    T = pd.read_csv(OUT / f"CELDAS_LOTE{LOTE}.csv"); T = T[T["estado"] == "MEDIBLE"]
+    if falsos:   # control: cada condición desplazada 380 sesiones DESC (~1,5 años) dentro de su mercado; conserva su persistencia
+        partes = []
+        for mk, g in C.groupby("mercado"):
+            g = g.sort_values("fecha").copy(); cols = [c for c in g.columns if c not in ("fecha", "mercado")]
+            g[cols] = np.roll(g[cols].to_numpy(), 380, axis=0); partes.append(g)
+        C = pd.concat(partes, ignore_index=True)
+        T = T[T["momento"] != "entrada"]
+    perm = FM.PermutacionesMercado({mk: g["fecha"].to_numpy() for mk, g in C.groupby("mercado")}, semilla=SEMILLA)
     filas = []
     for nombre, g in T.groupby("serie", sort=False):
-        ops = serie(nombre); r = ops["r_neto"].to_numpy(float)
+        ops = serie(nombre)
+        if ruido:                                    # control: R permutado dentro de la serie (rompe toda relación con los filtros)
+            ops["r_neto"] = np.random.default_rng(SEMILLA + len(nombre)).permutation(ops["r_neto"].to_numpy())
+        r = ops["r_neto"].to_numpy(float)
         for _, c in g.iterrows():
             f, m = c["filtro"], c["momento"]
             x = FM.condicion_por_operacion(ops, C if m != "entrada" else None, f, m)
-            res = FM.p_placebo_rapido(ops, x, C if m != "entrada" else None, f, m, rot, semilla=SEMILLA)
+            res = FM.p_permutacion(ops, x, C if m != "entrada" else None, f, m, perm, semilla=SEMILLA)
             dfn = np.isfinite(x); meses_d = np.unique(ops["mes"].to_numpy()[dfn]); nmd = len(meses_d)
             for lado in eval(c["medibles"]):
                 mk = dfn & (x == (1 if lado == "con" else 0))
@@ -235,12 +292,12 @@ def correr():
                 filas.append(dict(serie=nombre, filtro=f, momento=m, lado=lado, n=int(mk.sum()), media=float(r[mk].mean()),
                                   media_madre=float(r[dfn].mean()), r_mes=float(r[mk].sum() / nmd), r_mes_madre=float(r[dfn].sum() / nmd),
                                   t_mes=float(rm.mean() / (rm.std(ddof=1) / np.sqrt(len(rm)))) if rm.std(ddof=1) > 0 else np.nan,
-                                  dif=res[lado][0], p=res[lado][1]))
+                                  dif=res[lado][0], p=res[lado][1], n_placebos=res[lado][2]))
         print(nombre, flush=True)
     Rz = pd.DataFrame(filas)
     Rz["bh"] = FM.bh(Rz["p"].to_numpy(), 0.10)
     Rz["nominada"] = Rz["bh"] & (Rz["media"] > 0) & (Rz["t_mes"] > 0)
-    Rz.to_csv(OUT / "RESULTADO_LOTE1.csv", index=False)
+    Rz.to_csv(OUT / (f"RUIDO_LOTE{LOTE}.csv" if ruido else f"FALSOS_LOTE{LOTE}.csv" if falsos else f"RESULTADO_LOTE{LOTE}.csv"), index=False)
     print(json.dumps(dict(lados=len(Rz), bh=int(Rz["bh"].sum()), nominadas=int(Rz["nominada"].sum())), ensure_ascii=False))
 
 

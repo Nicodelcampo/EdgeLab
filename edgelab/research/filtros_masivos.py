@@ -391,3 +391,86 @@ def estado_celda(ops: pd.DataFrame, x: np.ndarray, momento: str) -> dict:
         if mk.sum() >= MIN_OPS and len(np.unique(mes[mk])) / nm >= MIN_FRAC_MESES: med.append(lado)
     res["medibles"] = med; res["estado"] = "MEDIBLE" if med else "POCAS_OPERACIONES"
     return res
+
+
+# ---------------------------------------------------------------- nulo por permutación de bloques de meses (v3, 2026-12-12)
+# Error encontrado al revisar la corrida 1 del lote 1: la rotación circular sólo tiene (meses − 1) placebos DISTINTOS (~150), así
+# que el p mínimo es ~1/150 y BH sobre 1.364 lados no puede rechazar nunca. La corrida se descarta (GUIA_GRILLA_MASIVA). Nulo nuevo:
+# se permutan bloques de BLOQUE_MESES meses consecutivos (conserva la persistencia dentro del bloque y la cobertura por mes);
+# p en dos etapas: N_ETAPA1 réplicas para todos y N_ETAPA2 para los que quedan con p <= P_REFINAR (refinamiento de Monte Carlo del
+# mismo p; no cambia la hipótesis). Calibración: corrida sobre ruido y corrida con filtros falsos (la condición real desplazada
+# 6 meses + k años, que conserva la persistencia y la autocorrelación reales).
+BLOQUE_MESES = 3
+N_ETAPA1 = 2000
+N_ETAPA2 = 50000
+P_REFINAR = 0.01
+
+
+def bloques_de_meses(fechas: np.ndarray, bloque: int = BLOQUE_MESES):
+    fechas = np.asarray(fechas); mes = fechas // 100; meses = np.unique(mes)
+    pos = [np.where(mes == m)[0] for m in meses]
+    return [pos[i:i + bloque] for i in range(0, len(pos), bloque)]
+
+
+def permutacion_indices(B: list, rng: np.random.Generator, n_ses: int) -> np.ndarray:
+    """Índice fuente por sesión cuando los bloques de meses se permutan al azar (cada mes toma el mes en la misma posición del
+    bloque destino; si el destino es más corto, el último mes; largos distintos se ajustan con resize)."""
+    out = np.empty(n_ses, np.int64); perm = rng.permutation(len(B))
+    for i, j in enumerate(perm):
+        src_b, dst_b = B[j], B[i]
+        for k, dst in enumerate(dst_b):
+            src = src_b[min(k, len(src_b) - 1)]
+            out[dst] = np.resize(src, len(dst))
+    return out
+
+
+class PermutacionesMercado:
+    def __init__(self, fechas_por_mercado: dict, n: int = N_ETAPA1, semilla: int = 0, bloque: int = BLOQUE_MESES):
+        self.n = n; self.semilla = semilla; self.fechas = {}; self.B = {}; self.rot = {}
+        for i, mk in enumerate(sorted(fechas_por_mercado)):
+            f = np.asarray(sorted(set(int(x) for x in fechas_por_mercado[mk])), np.int64)
+            self.fechas[mk] = f; self.B[mk] = bloques_de_meses(f, bloque)
+            rng = np.random.default_rng([semilla, i])
+            self.rot[mk] = np.stack([permutacion_indices(self.B[mk], rng, len(f)) for _ in range(n)]).astype(np.int32)
+
+    def matriz(self, mk: str, n: int, semilla: int) -> np.ndarray:
+        rng = np.random.default_rng([semilla, 7, len(mk)])
+        return np.stack([permutacion_indices(self.B[mk], rng, len(self.fechas[mk])) for _ in range(n)]).astype(np.int32)
+
+
+def _nulo_x(ops, x, cond, filtro, momento, perm, n, semilla, etapa2=False):
+    disp = disponible(momento, ops["sesion"].to_numpy(), ops["ts_entrada"]) if momento != "entrada" else np.ones(len(ops), bool)
+    if momento == "entrada":
+        rng = np.random.default_rng([semilla, 11 if etapa2 else 3]); mes = ops["mes"].to_numpy(); X = np.empty((n, len(ops)))
+        grupos = [np.where(mes == m)[0] for m in np.unique(mes)]
+        for i in range(n):
+            xi = x.copy()
+            for g in grupos: xi[g] = x[rng.permutation(g)]
+            X[i] = xi
+        return X
+    X = np.full((n, len(ops)), np.nan)
+    C = cond.reset_index() if "fecha" not in cond.columns else cond
+    for mk, g in C.groupby("mercado"):
+        sel = np.where(ops["mercado"].to_numpy() == mk)[0]
+        if not len(sel) or mk not in perm.fechas: continue
+        f = perm.fechas[mk]; s = g.set_index("fecha")[filtro].reindex(f).to_numpy(float)
+        ses = ops["sesion"].to_numpy()[sel]; j = np.searchsorted(f, ses); ok = j < len(f); ok[ok] = f[j[ok]] == ses[ok]
+        idx = perm.matriz(mk, n, semilla) if etapa2 else perm.rot[mk][:n]
+        X[:, sel[ok]] = s[idx[:, j[ok]]]
+    X[:, ~disp] = np.nan
+    return X
+
+
+def p_permutacion(ops, x, cond, filtro, momento, perm, semilla: int = 0) -> dict:
+    """p unilateral de los dos lados con el nulo de bloques de meses, en dos etapas (ver arriba)."""
+    r = ops["r_neto"].to_numpy(float); obs = float(_stats(r, x[None, :])[0])
+    if not np.isfinite(obs): return {"con": (obs, math.nan, 0), "sin": (obs, math.nan, 0)}
+    def p_de(nul):
+        nul = nul[np.isfinite(nul)]
+        return ((1 + (nul >= obs).sum()) / (1 + len(nul)), (1 + (nul <= obs).sum()) / (1 + len(nul)), len(nul))
+    pc, ps, nn = p_de(_stats(r, _nulo_x(ops, x, cond, filtro, momento, perm, perm.n, semilla)))
+    if min(pc, ps) <= P_REFINAR:
+        nul = np.concatenate([_stats(r, _nulo_x(ops, x, cond, filtro, momento, perm, 5000, semilla + 1000 * k, etapa2=True))
+                              for k in range(N_ETAPA2 // 5000)])
+        pc, ps, nn = p_de(nul)
+    return {"con": (obs, float(pc), nn), "sin": (-obs, float(ps), nn)}
