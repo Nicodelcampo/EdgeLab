@@ -1700,10 +1700,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (11)
+## SIN_FACTOR (12)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **E0 por clase sobre las canastas multi-día de la tanda 2 en metales y energía (lote A, 5 de 29): ninguna pasa** (`F-E0-CANASTAS-T2-METALES-ENERGIA`, 2026-12-12, agente)
+  - Efecto: 130 meses DESC: ninguna gana E0 ni pasa BH q 0,10 sobre 29 (menor p_e0 0,138). SHOCK_REV_K10 en metales +0,13 desvíos netos/op (p momento 0,038, p neto 0,138, IC 95 % −0,11/+0,37); ESTIRADO K10 y SHOCK K5 en metales NO_GANA con potencia (IC 90 % del Sharpe bajo 0,30). Nulo sin potencia para el resto: acota el tamaño en metales a menos de 0,1–0,2 desvíos netos/op.
+  - Dónde: GC, SI, HG, CL, NG M1 NT8, DESC A5 2008–2026, tenencias de 5 y 10 sesiones
+  - Siguiente: Lote B (yen y Europa, 24 canastas) cuando estén los datos del PR 214; SHOCK_REV_K10 en metales sólo como regla congelada en papel si el forward mensual la suma (FORWARD_REGLA, sin tamaño). No repetir ESTIRADO K10 ni SHOCK K5 en metales.
+  - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC

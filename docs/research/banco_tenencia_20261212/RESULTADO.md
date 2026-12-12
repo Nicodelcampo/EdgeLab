@@ -106,6 +106,10 @@ recomendación no queda refutada: para tenencias overnight y multi-día, prespec
   ZN + ZB baja a ≈ 0,23. Si la literatura da menos, sólo el forward o más años (la pre-muestra) lo deciden.
 - Para reversión (Connors), la decisión necesita placebo y neto juntos; el placebo solo da hasta 10 % de falsos.
 
+## Líneas obligatorias de un RESULTADO
+Frecuencia: no aplica — es una calibración con ventajas plantadas sobre ruido (el signo de cada sesión sorteado), no evalúa ninguna regla ni tiene operaciones propias que comparar por mes; la frecuencia de cada familia plantada está en el PLAN (pre-evento: 8 fechas por año, ≈ 0,67 por mes; fin de mes: 1 por mes).
+Lectura en dos preguntas: no aplica — ninguna regla real se lee acá (0 pruebas en el contador); lo que este banco aporta es la potencia y los falsos que usa la pregunta 1 de otras corridas (por ejemplo `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_A.md`).
+
 ## Advertencias
 - La pseudo-REP es 2/9 del panel; la REP real de A5 es 2/7 de la DESC, así que la potencia de la cadena está algo subestimada. No cambia
   la conclusión: la cadena sin puertas no pasa de 0,41 con 0,30 desvíos.
