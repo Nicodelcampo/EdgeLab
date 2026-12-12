@@ -112,15 +112,22 @@ main()
 '''
 
 
+def _literal(nombre: str, src: str) -> str:
+    """Fuente como cadena cruda de varias líneas: se lee y se copia al cuaderno sin escapes."""
+    comillas = "'" * 3
+    assert comillas not in src and chr(92) not in src, nombre
+    return f"{nombre} = r{comillas}\n{src}\n{comillas}"
+
+
 def armar() -> str:
-    costos = corredor.costos_pts()
+    costos = {m: round(v, 10) for m, v in corredor.costos_pts().items()}
     partes = ["# EdgeLab: calibracion del banco de tenencia (2026-12-12), solo sesiones DESC; 0 pruebas al contador.",
               "# Generado por tools/kaggle_banco_tenencia_corrida_20261212.py; no editar a mano.",
               f"TRAMOS = {lectura.tramos_desc()!r}",
               f"COSTOS = {costos!r}",
-              f"SRC_T = {fuente_t()!r}",
-              f"SRC_BANCO = {_limpio(inspect.getsource(B))!r}",
-              f"SRC_CORREDOR = {fuente_corredor()!r}",
+              _literal("SRC_T", fuente_t()),
+              _literal("SRC_BANCO", _limpio(inspect.getsource(B))),
+              _literal("SRC_CORREDOR", fuente_corredor()),
               CUERPO]
     txt = "\n".join(partes)
     assert not lectura.PALABRAS_VEDADAS.search(txt), lectura.PALABRAS_VEDADAS.search(txt)
