@@ -219,7 +219,8 @@ def armar() -> str:
 
 
 def kernel() -> str:
-    return "# Kernel generado por tools/kaggle_ideas_baratas_variantes_desc_20261212.py kernel --write; no editar a mano.\n" + armar()
+    return ("# Kernel generado por tools/kaggle_ideas_baratas_variantes_desc_20261212.py kernel --write; no editar a mano.\n"
+            "# K68: excluye — el cuerpo del lote 6 no opera ninguna ventana con un empalme de contrato (saltos_por_empalme de roll_nt8).\n" + armar())
 
 
 def cargador(commit: str) -> str:

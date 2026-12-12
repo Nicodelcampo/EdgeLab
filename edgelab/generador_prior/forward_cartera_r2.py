@@ -133,10 +133,12 @@ def _ibs_umbral(S: pd.DataFrame, T: pd.DataFrame, fric: dict, umbral: float) -> 
     return out, None
 
 
-def ops_familia(F, desde: int, hasta: int, simbolos=FAMILIA_IBS, fric: dict | None = None,
+def ops_familia(F, desde: int, hasta: int, simbolos=None, fric: dict | None = None,
                 umbral: float | None = None) -> tuple[list[dict], list[str]]:
-    """(operaciones de la familia en orden, contratos leídos). Cada operación lleva `sim`. `umbral` None es la madre congelada
-    (`FW.ops_ibs` sin cambios); otro valor usa `_ibs_umbral` (líneas de papel, `PAPEL_PROXIMA_CONGELACION.json`)."""
+    """(operaciones de la familia en orden, contratos leídos). Cada operación lleva `sim`. `simbolos` por defecto: FAMILIA_IBS.
+    `umbral` None es la madre congelada (`FW.ops_ibs` sin cambios); otro valor usa `_ibs_umbral` (líneas de papel,
+    `PAPEL_PROXIMA_CONGELACION.json`)."""
+    simbolos = FAMILIA_IBS if simbolos is None else simbolos
     if getattr(F, "m1_futuro", None) is None:
         raise LookupError("FALTA_FUENTE_FUTUROS: las Fuentes del forward no traen M1 de futuros (F.m1_futuro)")
     todas, leidos, cortes = [], [], []
@@ -195,9 +197,10 @@ FUERA = {"ROLO_INDICES__HG": "sin ticks en el registrador de NT8; peso 0,018 y P
          "ROLO_INDICES__CL": "sin ticks en el registrador de NT8; peso 0,003 y P(real) 0,28"}
 
 
-def filas_congelar(despues: dict, escala: float = ESCALA_TOPE) -> list[dict]:
+def filas_congelar(despues: dict, escala: float | None = None) -> list[dict]:
     """Filas para `congelar` desde `cartera_provisional_r2_desc_rep.json["despues"]`: pesos con el tope directo; las de `FUERA`
-    quedan con `opera=False`. El peso de IBS__INDICES es por contrato."""
+    quedan con `opera=False`. El peso de IBS__INDICES es por contrato. `escala` por defecto: ESCALA_TOPE, leída en la llamada."""
+    escala = ESCALA_TOPE if escala is None else escala
     out = []
     for f in despues["opera"]:
         fila = dict(id=f["id"], peso=round(float(f["peso"]) * escala, 4), piso=float(f["piso"]), techo=float(f["techo"]),
