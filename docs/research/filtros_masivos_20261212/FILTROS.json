@@ -778,7 +778,7 @@
     "mensual"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "serie VIX diaria (la del catálogo)"
+   "nota_estado": "LOCAL: data/m1nt8/cboe_volatility_daily.parquet (VIX, VXN, RVX, VXD, GVZ, VIX9D, VIX1D, 2006–2026)"
   },
   {
    "id": "vix_cae",
@@ -791,7 +791,7 @@
     "diario"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "serie VIX diaria"
+   "nota_estado": "LOCAL: cboe_volatility_daily.parquet"
   },
   {
    "id": "gap_arriba",
@@ -839,7 +839,7 @@
     "intradia"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "M1 (precio 10:30)"
+   "nota_estado": "LOCAL: M1 NT8 (precio de las 10:30), data/m1nt8/*_M1_nonadj_utc.parquet"
   },
   {
    "id": "gex_negativo",
@@ -852,7 +852,7 @@
     "diario"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "GEX SqueezeMetrics"
+   "nota_estado": "DESCARGA: SqueezeMetrics DIX.csv (público, 2011+; ya usado en tools/gex1_run.py)"
   },
   {
    "id": "dix_alto",
@@ -865,7 +865,7 @@
     "diario"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "DIX SqueezeMetrics"
+   "nota_estado": "DESCARGA: SqueezeMetrics DIX.csv"
   },
   {
    "id": "cripto_funding_alto",
@@ -877,7 +877,7 @@
     "cripto"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "funding Binance"
+   "nota_estado": "LOCAL: data/crypto_binance_pit_1d/*_1d_funding.parquet (estrategias cripto FUERA_V1)"
   },
   {
    "id": "cripto_btc_sobre_sma50",
@@ -889,7 +889,7 @@
     "cripto"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "BTC diario contiguo"
+   "nota_estado": "LOCAL: data/crypto_binance_pit_1d (estrategias cripto FUERA_V1)"
   },
   {
    "id": "pre_feriado",
@@ -993,8 +993,9 @@
     "diario",
     "mensual"
    ],
-   "estado": "NO_DEFINIBLE_A5",
-   "nota_estado": "ventana de 252 sesiones cruza meses HOLDOUT intercalados"
+   "estado": "FALTA_CONSTRUIR",
+   "nota_estado": "DESC 2007–2015 (HOLDOUT-A7)",
+   "subperiodo": "DESC 2007–2015 (HOLDOUT-A7)"
   },
   {
    "id": "carry_contango",
@@ -1007,7 +1008,7 @@
     "mensual"
    ],
    "estado": "REQUIERE_DATO",
-   "nota_estado": "curva de futuros (2 vencimientos)"
+   "nota_estado": "SUSTITUTO: signo del salto en el último roll (as-of) con roll_nt8.detectar_rolls; en índices el carry es tasa − dividendo y no informa"
   },
   {
    "id": "drawdown_mercado_10",
@@ -1020,8 +1021,9 @@
     "diario",
     "mensual"
    ],
-   "estado": "NO_DEFINIBLE_A5",
-   "nota_estado": "máximo de 252 sesiones cruza meses HOLDOUT"
+   "estado": "FALTA_CONSTRUIR",
+   "nota_estado": "DESC 2007–2015 (HOLDOUT-A7)",
+   "subperiodo": "DESC 2007–2015 (HOLDOUT-A7)"
   },
   {
    "id": "luna_nueva",

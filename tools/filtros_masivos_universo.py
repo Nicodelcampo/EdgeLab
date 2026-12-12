@@ -124,11 +124,18 @@ LITERATURA = [
 
 
 # Estado de construcción de cada filtro (revisión de sesgos 2026-12-12; ver PROPUESTA §6)
-REQUIERE = {"vix_bajo_REQ": "serie VIX diaria (la del catálogo)", "vix_cae": "serie VIX diaria", "gex_negativo": "GEX SqueezeMetrics",
-            "dix_alto": "DIX SqueezeMetrics", "rango_ib_chico": "M1 (precio 10:30)", "cripto_funding_alto": "funding Binance",
-            "cripto_btc_sobre_sma50": "BTC diario contiguo", "carry_contango": "curva de futuros (2 vencimientos)"}
-NO_DEFINIBLE_A5 = {"momentum_12m_pos": "ventana de 252 sesiones cruza meses HOLDOUT intercalados",
-                   "drawdown_mercado_10": "máximo de 252 sesiones cruza meses HOLDOUT"}
+REQUIERE = {   # fuente encontrada 2026-12-12 (LOCAL = ya está en la PC; DESCARGA = pública, falta el OK de Nico para bajarla)
+    "vix_bajo_REQ": "LOCAL: data/m1nt8/cboe_volatility_daily.parquet (VIX, VXN, RVX, VXD, GVZ, VIX9D, VIX1D, 2006–2026)",
+    "vix_cae": "LOCAL: cboe_volatility_daily.parquet",
+    "gex_negativo": "DESCARGA: SqueezeMetrics DIX.csv (público, 2011+; ya usado en tools/gex1_run.py)",
+    "dix_alto": "DESCARGA: SqueezeMetrics DIX.csv",
+    "rango_ib_chico": "LOCAL: M1 NT8 (precio de las 10:30), data/m1nt8/*_M1_nonadj_utc.parquet",
+    "cripto_funding_alto": "LOCAL: data/crypto_binance_pit_1d/*_1d_funding.parquet (estrategias cripto FUERA_V1)",
+    "cripto_btc_sobre_sma50": "LOCAL: data/crypto_binance_pit_1d (estrategias cripto FUERA_V1)",
+    "carry_contango": "SUSTITUTO: signo del salto en el último roll (as-of) con roll_nt8.detectar_rolls; en índices el carry es tasa − dividendo y no informa",
+}
+NO_DEFINIBLE_A5 = {}   # HOLDOUT-A7 (2026-12-12): momentum_12m_pos y drawdown_mercado_10 se miden en DESC 2007–2015 con calentamiento
+SUBPERIODO = {"momentum_12m_pos": "DESC 2007–2015 (HOLDOUT-A7)", "drawdown_mercado_10": "DESC 2007–2015 (HOLDOUT-A7)"}
 CONSTRUIDO = set()  # se llena en main con los que tienen constructor en edgelab/research/filtros_masivos.py o el catálogo
 
 
@@ -143,7 +150,8 @@ def main() -> int:
     for f in filtros:
         f["estado"] = ("NO_DEFINIBLE_A5" if f["id"] in NO_DEFINIBLE_A5 else "REQUIERE_DATO" if f["id"] in REQUIERE
                        else "CONSTRUIDO" if f["id"] in hechos else "FALTA_CONSTRUIR")
-        f["nota_estado"] = NO_DEFINIBLE_A5.get(f["id"]) or REQUIERE.get(f["id"]) or ""
+        f["nota_estado"] = NO_DEFINIBLE_A5.get(f["id"]) or REQUIERE.get(f["id"]) or SUBPERIODO.get(f["id"]) or ""
+        if f["id"] in SUBPERIODO: f["estado"] = "FALTA_CONSTRUIR"; f["subperiodo"] = SUBPERIODO[f["id"]]
         if f["id"] in FM.MOMENTO_EXTRA: f["momento"] = FM.MOMENTO_EXTRA[f["id"]]
     ids = [f["id"] for f in filtros]; assert len(ids) == len(set(ids)), "id de filtro repetido"
     filas, cnt = [], collections.Counter()
