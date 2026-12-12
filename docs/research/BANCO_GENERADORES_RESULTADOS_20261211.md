@@ -19,14 +19,10 @@ FDR de lo confirmado con π = 0,05 según `prior_zoo.csv`.
 |---|---|---|---|---|---|---|
 | cadena estándar (PR 210) | 0,16 | 0,21 | 0,010 | 0,02 | 0,55 | referencia |
 | nulo de la búsqueda p95 (PR 210) | 0,35 | 0,83 | 0,040 | 0,04 | 0,68 | sí |
-| Mini-Builder, motor (decide) | 0,09 | 0,17 | 0,052 | 1,55 | 0,92 | no |
+| Mini-Builder, motor (decide) | 0,09 | 0,17 | 0,060 | 1,80 | 0,93 | no |
 | SQX, contrato (decide) | 0,10 | 0,14 | 0,005 | 0,01 | 0,50 | no |
-| Mini-Builder, pantalla F1 (diagnóstico) | 0,67 | 0,73 | 0,862 | 13,82 | 0,96 | no |
+| Mini-Builder, pantalla F1 (diagnóstico) | 0,67 | 0,73 | 0,886 | 14,01 | 0,96 | no |
 | Mini-Builder, Top-30 (diagnóstico) | 0,42 | 0,60 | 1,000 | 30,00 | 0,98 | no |
-
-PENDIENTE (03:05 UTC): en `externas_estructurales_a5` faltan las filas del nulo neto_cero de F1, Top-30 y motor (el log de la corrida
-entera las cortó); sus promedios de falsos usan 3 familias hasta que termine `edgelab-gen-externas-estructurales-a5`. No cambia la
-decisión: los dos procesos que deciden ya fallan por potencia.
 
 Tablas completas: `banco_generadores_20261211/resumen_banco_generadores.csv` (por familia, junto con los protocolos del PR 210) y
 `resumen_promedio_generadores.csv`. Las filas salen del log de la corrida entera (`edgelab-banco-generadores-20261211`, commit
