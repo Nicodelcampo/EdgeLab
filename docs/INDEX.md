@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2036 |
+| `docs/research` | 2038 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -44,7 +44,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | ORDEN | 1 | `ORDEN_MERGE_20261211.md` | 2026-12-11 | PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil |
 | HANDOFF | 25 | `HANDOFF_PLAN_NICO_20261211.md` | 2026-12-11 | HANDOFF. Rama viva foundation/f0b-compatibility-probe (y main) avanzadas a 09900 |
 | DATOS | 1 | `DATOS_CRUDOS_NUEVOS_20261211.md` | 2026-12-11 | PROVISIONAL — notebooks lanzados en Kaggle; falta convertir sus salidas en datas |
-| BANCO | 3 | `BANCO_PLANTADO_RESULTADOS_20261211.md` | 2026-12-11 | PROVISIONAL — calibración del PROCESO (qué detecta cada generador cuando la seña |
+| BANCO | 5 | `BANCO_PLANTADO_RESULTADOS_20261211.md` | 2026-12-11 | PROVISIONAL — calibración del PROCESO (qué detecta cada generador cuando la seña |
 | REVISION | 11 | `REVISION_SESGO_20261208.md` | 2026-12-08 | VIGENTE — revisión pedida por Nico el 2026-12-08: «noto demasiada diferencia ent |
 | PENDIENTE | 2 | `PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md` | 2026-12-04 | PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res |
 | PLAN | 15 | `PLAN_SISTEMA_EDGELAB_BUILDER_CONFIANZA_20261202.md` | 2026-12-02 | VIGENTE (arquitectura operativa + roadmap Go/No-Go) |
