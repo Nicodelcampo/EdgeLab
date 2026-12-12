@@ -38,13 +38,10 @@ MOMENTOS = {"p_0930": (9, 30), "p_1400": (14, 0), "p_1600": (16, 0)}      # hora
 
 
 def fuente(mod, quitar=()) -> str:
-    arbol = ast.parse(inspect.getsource(mod))
-    for n in ast.walk(arbol):
-        if isinstance(n, (ast.Module, ast.FunctionDef)) and n.body and isinstance(n.body[0], ast.Expr) \
-                and isinstance(getattr(n.body[0], "value", None), ast.Constant) and isinstance(n.body[0].value.value, str):
-            n.body = n.body[1:] or [ast.Pass()]
-    arbol.body = [n for n in arbol.body if not (isinstance(n, ast.FunctionDef) and n.name in quitar)]
-    return ast.unparse(arbol)
+    """La de kaggle_mapa_potencia_20261211, idéntica (test_repo_sin_copias_nuevas): fuente sin docstrings ni las funciones `quitar`."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import kaggle_mapa_potencia_20261211 as KM
+    return KM.fuente(mod, quitar)
 
 
 CUERPO = r'''
