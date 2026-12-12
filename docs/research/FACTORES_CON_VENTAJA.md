@@ -1175,7 +1175,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (111)
+## NO_REPETIR (112)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1189,6 +1189,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Prior del generador
   - Siguiente: No sumar señales textuales al prior; si se reintenta, con un rótulo nuevo (ventaja real) y declarando qué cambia
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/resultado_factores.json`
+- **Carry de futuros (Koijen y otros 2018) medido con el salto del empalme de contratos en M1, signo temporal, 14 mercados y 5 clases** (`F-CARRY-FUTUROS-EMPALME`, 2026-12-12, sesion)
+  - Efecto: DESC: −0,19 desvíos/mes neto, t −0,92, p 0,82, Sharpe −0,27 (IC 90 −0,71 a 0,18), MDE80 0,51: NO_GANA. Bruto 0,052 por mercado y mes contra costo 0,041; signo al azar p 0,77; dosis carry alto +0,16.
+  - Dónde: Futuros ES NQ YM RTY EMD 6E 6B ZN ZB GC SI HG CL NG
+  - Siguiente: Ninguno con este dato. Sólo con la curva de dos contratos vivos a la vez, como familia nueva.
+  - Evidencia: `docs/research/carry_futuros_20261212/RESULTADO.md`, `docs/research/carry_futuros_20261212/RESULTADO.json`, `docs/research/carry_futuros_20261212/PREREGISTRO.md`
 - **La compra de fin de mes de los Tesoros llevada a renta variable, divisas, metales y energía (12 futuros, antepenúltimo → último día) no se transfiere: va en contra** (`F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES`, 2026-12-11, agente)
   - Efecto: Canasta neta −13,1 pb por fecha (t −2,02), Sharpe mensual −0,56 en 144 meses DESC, NO_GANA y EXPOSICION; ES, YM, EMD y SI ≈ −22 a −24 pb
   - Dónde: ES NQ YM RTY EMD 6E 6B GC SI HG CL NG, M1 NT8, DESC A5 2006–2026

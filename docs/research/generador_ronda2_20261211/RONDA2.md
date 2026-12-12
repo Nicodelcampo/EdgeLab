@@ -111,3 +111,7 @@ porque es más barata y no necesita el mapa. Con esta puerta, la canasta de tasa
 **Quinto lote, carry por saltos de roll (14 futuros, mensual).** Pre-registrado en `docs/research/carry_futuros_20261212/`; con el
 efecto publicado pasa la puerta (β 0,58, FDR 0,44, costo ≈ 0,02 por mes contra bruto ≈ 0,35); con el efecto encogido quedaría en
 VALOR_ESPERADO. Es de baja rotación, así que el costo no lo mata como a los dos lotes anteriores.
+Resultado (2026-12-12, `carry_futuros_20261212/RESULTADO.md`): **NO_GANA** (−0,19 desvíos/mes, Sharpe −0,27, IC 90 −0,71 a 0,18). El
+bruto medido fue 0,052 por mercado y mes contra 0,041 de costo, no los 0,35 esperados: el salto del empalme de M1 mide mal el carry.
+Lección para la puerta de costo: el bruto esperado que se declara tiene que salir de la señal construida con nuestro dato (un año de
+desarrollo alcanza), no del paper; con el bruto del paper la puerta dejó pasar una candidata que con el bruto propio no pasaba.
