@@ -41,10 +41,13 @@ def _inits(rels: list[str]) -> list[str]:
 
 
 def armar(embeber: list[str], comando: str, volcar: list[str], volcar_claves: list[str], raiz: Path = ROOT,
-          commit: str | None = None, repo_github: str = "Nicodelcampo/EdgeLab") -> str:
+          commit: str | None = None, repo_github: str = "Nicodelcampo/EdgeLab", correr_generado: str | None = None) -> str:
     """Con `commit`, el script no lleva los archivos: los baja de GitHub en ese commit (repo público; el notebook necesita
     internet) y verifica el sha256 de cada uno contra el del árbol local, que tiene que coincidir con el commit. Así el texto
-    que se envía a Kaggle pesa unos pocos KB y no hay que copiar base64."""
+    que se envía a Kaggle pesa unos pocos KB y no hay que copiar base64.
+
+    Con `correr_generado` (md5 esperado), el comando es un generador de scripts de Kaggle: lo que imprime se guarda, se verifica su md5
+    contra el del script generado en el árbol local y se corre en el mismo notebook (ENTRADA y SALIDA de Kaggle)."""
     rels = list(dict.fromkeys(embeber))
     rels += [i for i in _inits(rels) if i not in rels] if raiz == ROOT else []
     for t in [comando, *rels, *volcar, *volcar_claves]:
@@ -75,7 +78,7 @@ for rel, b in ARCHIVOS.items():
     else:
         datos = gzip.decompress(base64.b64decode(b))
     open(p, "wb").write(datos)
-PRIMERO = {json.dumps(primero)}
+PRIMERO = {primero!r}
 ENTRADA = ""
 if PRIMERO:
     nombre = PRIMERO.split("/", 1)[1]
@@ -88,7 +91,20 @@ for a in argv:
         print("entrada", os.path.basename(a), hashlib.sha256(open(a, "rb").read()).hexdigest(), flush=True)
 os.chdir(REPO); sys.path.insert(0, REPO)
 sys.argv = [os.path.join(REPO, argv[0])] + argv[1:]
-runpy.run_path(sys.argv[0], run_name="__main__")
+GENERADO_MD5 = {correr_generado!r}
+if GENERADO_MD5:
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        runpy.run_path(sys.argv[0], run_name="__main__")
+    script = buf.getvalue()
+    assert hashlib.md5(script.encode()).hexdigest() == GENERADO_MD5, "el script generado no es el del árbol local"
+    print("generado md5", GENERADO_MD5, len(script), "bytes", flush=True)
+    ruta = os.path.join(TRABAJO, "generado.py"); open(ruta, "w").write(script)
+    os.chdir(TRABAJO); sys.argv = [ruta]
+    runpy.run_path(ruta, run_name="__main__")
+else:
+    runpy.run_path(sys.argv[0], run_name="__main__")
 
 def volcar(nombre, texto):
     b = texto.encode("utf-8")
@@ -112,6 +128,7 @@ def main() -> None:
     a.add_argument("--volcar", nargs="*", default=[])
     a.add_argument("--volcar-claves", nargs="*", default=[])
     a.add_argument("--commit", help="bajar los archivos de GitHub en este commit en vez de embeberlos (necesita internet)")
+    a.add_argument("--correr-generado", metavar="MD5", help="el comando imprime un script de Kaggle: verificar su md5 y correrlo")
     x = a.parse_args()
     if x.commit:
         import subprocess
@@ -119,7 +136,7 @@ def main() -> None:
             remoto = subprocess.run(["git", "-C", str(ROOT), "show", f"{x.commit}:{r}"], capture_output=True, check=True).stdout
             if remoto != (ROOT / r).read_bytes():
                 raise SystemExit(f"{r} difiere del commit {x.commit}: commitear y pushear antes")
-    sys.stdout.write(armar(x.embeber, x.comando, x.volcar, x.volcar_claves, commit=x.commit))
+    sys.stdout.write(armar(x.embeber, x.comando, x.volcar, x.volcar_claves, commit=x.commit, correr_generado=x.correr_generado))
 
 
 if __name__ == "__main__":

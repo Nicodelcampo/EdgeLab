@@ -40,3 +40,20 @@ def test_modo_commit_lleva_hashes_y_no_contenido(tmp_path):
     (tmp_path / "tools" / "a.py").write_text("print('hola')\n")
     s = K.armar(["tools/a.py"], "tools/a.py", [], [], raiz=tmp_path, commit="abc123")
     assert "sha256:" in s and "hola" not in s and "raw.githubusercontent.com" in s and "'abc123'" in s
+
+
+def test_correr_generado_verifica_md5_y_corre(tmp_path):
+    import hashlib
+    (tmp_path / "tools").mkdir()
+    gen = "print('import os')\nprint(\"open(os.path.join(os.environ.get('SALIDA', '.'), 'hecho.txt'), 'w').write('ok')\")\n"
+    (tmp_path / "tools" / "gen.py").write_text(gen)
+    salida_gen = "import os\nopen(os.path.join(os.environ.get('SALIDA', '.'), 'hecho.txt'), 'w').write('ok')\n"
+    md5 = hashlib.md5(salida_gen.encode()).hexdigest()
+    s = K.armar(["tools/gen.py"], "tools/gen.py", [], [], raiz=tmp_path, correr_generado=md5)
+    (tmp_path / "s.py").write_text(s)
+    env = dict(os.environ, LECTOR_TRABAJO=str(tmp_path / "w"), LECTOR_ENTRADAS=str(tmp_path), SALIDA=str(tmp_path / "w"))
+    out = subprocess.run([sys.executable, str(tmp_path / "s.py")], env=env, capture_output=True, text=True, check=True).stdout
+    assert "generado md5" in out and (tmp_path / "w" / "hecho.txt").read_text() == "ok"
+    malo = K.armar(["tools/gen.py"], "tools/gen.py", [], [], raiz=tmp_path, correr_generado="0" * 32)
+    (tmp_path / "m.py").write_text(malo)
+    assert subprocess.run([sys.executable, str(tmp_path / "m.py")], env=env, capture_output=True).returncode != 0
