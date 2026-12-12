@@ -7,6 +7,8 @@ metadatos declarados. Salidas en docs/research/filtros_masivos_20261212/: UNIVER
 from __future__ import annotations
 import csv, json, collections
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/research/filtros_masivos_20261212"
@@ -54,6 +56,31 @@ ESTRATEGIAS = [
     E("CRIPTO_BUILDER_4H", "cripto", "Cripto", ["BINANCE_PERP"], "casi", "F-CRIPTO-BUILDER-4H"),
 ]
 
+# Paso 1 (2026-12-12): de dónde sale la serie por operación de cada estrategia. FUERA_V1 = cartera mensual o canasta sin
+# operaciones con hora de entrada: un filtro diario no se aplica sin cambiar la estrategia (sale a mitad de mes).
+SERIE = {
+    "CARRIL2": ("tools/carril2.py", "SCRIPT"), "PRE_FOMC": ("tools/pre_fomc_limpio_20261127.py", "SCRIPT"),
+    "C2VZ_GLOBEX": ("tools/c2vz_globex_20261130.py", "SCRIPT"), "NQ_TR_R_DIRECCION": ("edgelab/research/fundedsyncstack/modulos_r_z_e_q.py", "SCRIPT"),
+    "RQ5": ("edgelab/research/rq5_regimen.py", "SCRIPT"), "SOM_FRANKLIN": ("edgelab/research/quantlab_mt5/session_open_momentum.py", "SCRIPT"),
+    "TESOROS_FIN_MES": ("", "FUERA_V1"), "FXF3": ("tools/fx_macro_fix_20261127.py", "FUERA_V1"), "MACRO_RP": ("", "FUERA_V1"),
+    "MVC1": ("tools/mvc1_holdout_a6.py", "FUERA_V1"), "PRIMAS_CANASTA": ("tools/primas_holdout_a6.py", "FUERA_V1"),
+    "MOTOR_V3C": ("tools/motor_v3c_20261208.py", "FUERA_V1"), "CRIPTO_COMBO": ("edgelab/cripto_simulador.py", "FUERA_V1"),
+    "OFI": ("", "FUERA_V1"), "IBS_INDICES": ("edgelab/generador_prior/ideas_baratas_t1.py", "SCRIPT"),
+    "IBS_U20_YM": ("edgelab/generador_prior/forward_cartera_r2.py", "SCRIPT"), "IBS_NQ": ("edgelab/research/m1_intradia.py", "SCRIPT"),
+    "IBS_DAX": ("edgelab/generador_prior/ideas_baratas_t1.py", "SCRIPT"), "TEMPORADA_RESULTADOS_RTY": ("edgelab/generador_prior/ideas_baratas_t1.py", "SCRIPT"),
+    "RB_DE40": ("tools/ath_rb_usdjpy.py", "SCRIPT"), "RUPTURA3H_USDJPY": ("tools/ath_rb_usdjpy.py", "SCRIPT"),
+    "DONCHIAN_GC": ("edgelab/research/m1_intradia.py", "SCRIPT"), "GLOBAL_VOLCOMP": ("tools/frentes_ortogonales_20261127.py", "VERIFICAR"),
+    "NQ_LARGOS_APERTURA": ("tools/nq_largos_apertura_a5.py", "SCRIPT"), "NYO_RUPTURA": ("tools/nyo_ruptura_20261203.py", "SCRIPT"),
+    "IBS_DIA_COMPLETO": ("edgelab/research/m1_intradia.py", "SCRIPT"), "FF1_LETF_CIERRE": ("tools/ff1_cierre_letf.py", "SCRIPT"),
+    "GEX_DIA_TENDENCIA": ("tools/gex_tendencia.py", "SCRIPT"), "PRE_FOMC_OTRAS_CLASES": ("edgelab/generador_prior/transferir.py", "SCRIPT"),
+    "U1_CRUZADO": ("edgelab/research/u1_cruzado.py", "SCRIPT"), "ZGAP_M15_NQ": ("tools/profundizar_zgap_macro_a5.py", "SCRIPT"),
+    "MINI_BUILDER_INDICES": ("edgelab/discovery/banco_generadores.py", "VERIFICAR"), "TT_NQ": ("edgelab/research/m1_intradia.py", "SCRIPT"),
+    "FABRICA_FRECUENTE_V4": ("edgelab/fabrica_frecuente_prop_v4.py", "SCRIPT"), "CRIPTO_BUILDER_4H": ("edgelab/cripto_simulador.py", "FUERA_V1"),
+}
+for _e in ESTRATEGIAS:
+    _e["serie_script"], _e["serie_estado"] = SERIE[_e["id"]]
+    assert not _e["serie_script"] or (ROOT / _e["serie_script"]).exists(), _e["serie_script"]
+
 # Filtros extra al catálogo. momento: calendario | cierre_previo | apertura_ny | entrada (hora de la operación)
 F = lambda id, familia, momento, mecanismo, fuente, aplica: dict(id=id, familia=familia, momento=momento, mecanismo=mecanismo,
                                                                   fuente=fuente, aplica=aplica)
@@ -67,9 +94,9 @@ SESIONES = [F("ses_asia", "horario", "entrada", "18:00–02:59 NY", "F2", ["intr
 EXTRAIDOS = [
     F("ibs_bajo", "extraido", "cierre_previo", "IBS de d-1 < 0,2", "IBS (cartera débil)", ["intradia", "diario"]),
     F("ibs_alto", "extraido", "cierre_previo", "IBS de d-1 > 0,8", "IBS", ["intradia", "diario"]),
-    F("sobre_sma200", "extraido", "cierre_previo", "cierre d-1 > SMA200", "tendencia (MVC1/T)", ["intradia", "diario", "mensual"]),
-    F("sobre_sma50", "extraido", "cierre_previo", "cierre d-1 > SMA50", "tendencia", ["intradia", "diario", "mensual"]),
-    F("vix_bajo", "extraido", "cierre_previo", "VIX d-1 < percentil 20 previo", "C2_VZ", ["intradia", "diario", "mensual"]),
+    F("sobre_sma20", "extraido", "cierre_previo", "cierre d-1 > SMA20 de sesiones contiguas (SMA200 no definible bajo A5)", "tendencia (MVC1/T)", ["intradia", "diario"]),
+    F("mom20_pos", "extraido", "cierre_previo", "suma de retornos de 20 sesiones contiguas > 0", "tendencia", ["intradia", "diario"]),
+    F("vix_bajo_REQ", "extraido", "cierre_previo", "VIX d-1 < percentil 20 previo", "C2_VZ", ["intradia", "diario", "mensual"]),
     F("vix_cae", "extraido", "cierre_previo", "VIX d-1 < VIX d-2 (C2_VZ)", "C2VZ_GLOBEX", ["intradia", "diario"]),
     F("gap_arriba", "extraido", "apertura_ny", "apertura NY > cierre d-1 + 0,25 ATR", "ZGAP", ["intradia"]),
     F("gap_abajo", "extraido", "apertura_ny", "apertura NY < cierre d-1 − 0,25 ATR", "ZGAP", ["intradia"]),
@@ -96,17 +123,33 @@ LITERATURA = [
 ]
 
 
+# Estado de construcción de cada filtro (revisión de sesgos 2026-12-12; ver PROPUESTA §6)
+REQUIERE = {"vix_bajo_REQ": "serie VIX diaria (la del catálogo)", "vix_cae": "serie VIX diaria", "gex_negativo": "GEX SqueezeMetrics",
+            "dix_alto": "DIX SqueezeMetrics", "rango_ib_chico": "M1 (precio 10:30)", "cripto_funding_alto": "funding Binance",
+            "cripto_btc_sobre_sma50": "BTC diario contiguo", "carry_contango": "curva de futuros (2 vencimientos)"}
+NO_DEFINIBLE_A5 = {"momentum_12m_pos": "ventana de 252 sesiones cruza meses HOLDOUT intercalados",
+                   "drawdown_mercado_10": "máximo de 252 sesiones cruza meses HOLDOUT"}
+CONSTRUIDO = set()  # se llena en main con los que tienen constructor en edgelab/research/filtros_masivos.py o el catálogo
+
+
 def main() -> int:
     cat = json.loads(CAT.read_text(encoding="utf-8"))["condiciones"]
     catalogo = [F(k, "catalogo", v["momento"], v["mecanismo"], "catalogo_condiciones_v1_20261212",
                   ["intradia", "diario"] + (["mensual"] if v["momento"] == "calendario" else []))
                 for k, v in cat.items()]
+    from edgelab.research import filtros_masivos as FM
     filtros = catalogo + HORAS + SESIONES + EXTRAIDOS + LITERATURA
+    hechos = set(cat) | set(FM.MOMENTO_EXTRA) | set(FM.SESIONES_HORA) | {f["id"] for f in HORAS}
+    for f in filtros:
+        f["estado"] = ("NO_DEFINIBLE_A5" if f["id"] in NO_DEFINIBLE_A5 else "REQUIERE_DATO" if f["id"] in REQUIERE
+                       else "CONSTRUIDO" if f["id"] in hechos else "FALTA_CONSTRUIR")
+        f["nota_estado"] = NO_DEFINIBLE_A5.get(f["id"]) or REQUIERE.get(f["id"]) or ""
+        if f["id"] in FM.MOMENTO_EXTRA: f["momento"] = FM.MOMENTO_EXTRA[f["id"]]
     ids = [f["id"] for f in filtros]; assert len(ids) == len(set(ids)), "id de filtro repetido"
     filas, cnt = [], collections.Counter()
     for e in ESTRATEGIAS:
         for f in filtros:
-            ok = e["tipo"] in f["aplica"]
+            ok = e["tipo"] in f["aplica"] and f["estado"] != "NO_DEFINIBLE_A5" and e.get("serie_estado") != "FUERA_V1"
             if e["id"].startswith("PRE_FOMC") and f["momento"] == "calendario": ok = False   # ya es un evento de calendario
             if e["tipo"] == "mensual" and f["momento"] in ("apertura_ny", "entrada"): ok = False
             for lado in ("con", "sin"):
@@ -121,6 +164,8 @@ def main() -> int:
         w = csv.DictWriter(fh, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
     n = sum(r["aplica"] for r in filas)
     conteo = dict(estrategias=len(ESTRATEGIAS), filtros=len(filtros),
+                  estrategias_por_serie=dict(collections.Counter(e["serie_estado"] for e in ESTRATEGIAS)),
+                  filtros_por_estado=dict(collections.Counter(f["estado"] for f in filtros)),
                   filtros_por_familia=dict(collections.Counter(f["familia"] for f in filtros)),
                   celdas_aplicables=n, por_origen_y_familia={f"{a}|{b}": c for (a, b), c in sorted(cnt.items())},
                   nota="celda = estrategia × filtro × lado (con/sin). Antes de correr: asignador (κ, β, π) y mínimo de operaciones.")

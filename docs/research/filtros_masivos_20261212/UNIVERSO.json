@@ -13,7 +13,9 @@
    ],
    "origen": "libro",
    "factor": "F-COMPRESION-VOL-CRECE",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/carril2.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "PRE_FOMC",
@@ -26,7 +28,9 @@
    ],
    "origen": "libro",
    "factor": "F-PRE-FOMC-HOLDOUT-A6",
-   "nota": "8 eventos/año: sólo filtros no-calendario"
+   "nota": "8 eventos/año: sólo filtros no-calendario",
+   "serie_script": "tools/pre_fomc_limpio_20261127.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "C2VZ_GLOBEX",
@@ -40,7 +44,9 @@
    ],
    "origen": "libro",
    "factor": "F-C2VZ-GLOBEX-HOLDOUT-A6",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/c2vz_globex_20261130.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "NQ_TR_R_DIRECCION",
@@ -51,7 +57,9 @@
    ],
    "origen": "libro",
    "factor": "NQ_TR",
-   "nota": "pieza que viaja: dirección de R"
+   "nota": "pieza que viaja: dirección de R",
+   "serie_script": "edgelab/research/fundedsyncstack/modulos_r_z_e_q.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "RQ5",
@@ -65,7 +73,9 @@
    ],
    "origen": "libro",
    "factor": "RQ5",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/rq5_regimen.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "SOM_FRANKLIN",
@@ -77,7 +87,9 @@
    ],
    "origen": "libro",
    "factor": "SOM_FRANKLIN",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/quantlab_mt5/session_open_momentum.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "TESOROS_FIN_MES",
@@ -91,7 +103,9 @@
    ],
    "origen": "libro",
    "factor": "TESOROS_FIN_MES_LARGO",
-   "nota": ""
+   "nota": "",
+   "serie_script": "",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "FXF3",
@@ -103,7 +117,9 @@
    ],
    "origen": "libro",
    "factor": "FXF3",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/fx_macro_fix_20261127.py",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "MACRO_RP",
@@ -114,7 +130,9 @@
    ],
    "origen": "libro",
    "factor": "MACRO_RP",
-   "nota": ""
+   "nota": "",
+   "serie_script": "",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "MVC1",
@@ -125,7 +143,9 @@
    ],
    "origen": "libro",
    "factor": "F-MVC1-HOLDOUT-A6-INFORMATIVA",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/mvc1_holdout_a6.py",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "PRIMAS_CANASTA",
@@ -137,7 +157,9 @@
    ],
    "origen": "libro",
    "factor": "F-PRIMAS-CANASTA-HOLDOUT-A6",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/primas_holdout_a6.py",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "MOTOR_V3C",
@@ -148,7 +170,9 @@
    ],
    "origen": "libro",
    "factor": "F-MOTOR-V3C-HOLDOUT-A6",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/motor_v3c_20261208.py",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "CRIPTO_COMBO",
@@ -159,7 +183,9 @@
    ],
    "origen": "libro",
    "factor": "F-CRIPTO-COMBO-AL-LIBRO",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/cripto_simulador.py",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "OFI",
@@ -170,7 +196,9 @@
    ],
    "origen": "libro",
    "factor": "OFI",
-   "nota": ""
+   "nota": "",
+   "serie_script": "",
+   "serie_estado": "FUERA_V1"
   },
   {
    "id": "IBS_INDICES",
@@ -184,7 +212,9 @@
    ],
    "origen": "debil",
    "factor": "F-IBS-INDICES-TRANSFIERE-REP",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/generador_prior/ideas_baratas_t1.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "IBS_U20_YM",
@@ -195,7 +225,9 @@
    ],
    "origen": "debil",
    "factor": "F-IBS-U20-YM-DESC",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/generador_prior/forward_cartera_r2.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "IBS_NQ",
@@ -206,7 +238,9 @@
    ],
    "origen": "debil",
    "factor": "F-ATH-IBS-NQ-REPLICA-REV",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/m1_intradia.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "IBS_DAX",
@@ -217,7 +251,9 @@
    ],
    "origen": "debil",
    "factor": "F-IBS-DAX-DESC",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/generador_prior/ideas_baratas_t1.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "TEMPORADA_RESULTADOS_RTY",
@@ -228,7 +264,9 @@
    ],
    "origen": "debil",
    "factor": "cartera_debil v2",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/generador_prior/ideas_baratas_t1.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "RB_DE40",
@@ -239,7 +277,9 @@
    ],
    "origen": "casi",
    "factor": "ATH_RB_DE40_DRB_20261211",
-   "nota": "SIN_POTENCIA en REP"
+   "nota": "SIN_POTENCIA en REP",
+   "serie_script": "tools/ath_rb_usdjpy.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "RUPTURA3H_USDJPY",
@@ -250,7 +290,9 @@
    ],
    "origen": "casi",
    "factor": "F-USDJPY-RUPTURA-3H",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/ath_rb_usdjpy.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "DONCHIAN_GC",
@@ -261,7 +303,9 @@
    ],
    "origen": "casi",
    "factor": "F-ATH-DONCHIAN-ORO-ACIERTO-REV",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/m1_intradia.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "GLOBAL_VOLCOMP",
@@ -276,7 +320,9 @@
    ],
    "origen": "casi",
    "factor": "F-GLOBAL-VOLCOMP-M1DK",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/frentes_ortogonales_20261127.py",
+   "serie_estado": "VERIFICAR"
   },
   {
    "id": "NQ_LARGOS_APERTURA",
@@ -287,7 +333,9 @@
    ],
    "origen": "casi",
    "factor": "F-NQ-LARGOS-APERTURA-A5",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/nq_largos_apertura_a5.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "NYO_RUPTURA",
@@ -300,7 +348,9 @@
    ],
    "origen": "casi",
    "factor": "F-NYO-RUPTURA-INFORMA-NO-PAGA",
-   "nota": "informa, no paga: filtro puede destrabar"
+   "nota": "informa, no paga: filtro puede destrabar",
+   "serie_script": "tools/nyo_ruptura_20261203.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "IBS_DIA_COMPLETO",
@@ -315,7 +365,9 @@
    ],
    "origen": "casi",
    "factor": "F-IBS-DIA-COMPLETO-B",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/m1_intradia.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "FF1_LETF_CIERRE",
@@ -327,7 +379,9 @@
    ],
    "origen": "casi",
    "factor": "F-FF1-LETF-CIERRE-B",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/ff1_cierre_letf.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "GEX_DIA_TENDENCIA",
@@ -341,7 +395,9 @@
    ],
    "origen": "casi",
    "factor": "F-GEX-DIA-TENDENCIA-REV",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/gex_tendencia.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "PRE_FOMC_OTRAS_CLASES",
@@ -359,7 +415,9 @@
    ],
    "origen": "casi",
    "factor": "F-PRE-FOMC-TRANSFER-CLASES",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/generador_prior/transferir.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "U1_CRUZADO",
@@ -370,7 +428,9 @@
    ],
    "origen": "casi",
    "factor": "F-U1-CRUZADO-TRASLADO-20261208",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/u1_cruzado.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "ZGAP_M15_NQ",
@@ -381,7 +441,9 @@
    ],
    "origen": "casi",
    "factor": "F-ZGAP-MACRO-M15-NQ",
-   "nota": ""
+   "nota": "",
+   "serie_script": "tools/profundizar_zgap_macro_a5.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "MINI_BUILDER_INDICES",
@@ -394,7 +456,9 @@
    ],
    "origen": "casi",
    "factor": "F-MOTOR-MINI-BUILDER-INDICES-REP",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/discovery/banco_generadores.py",
+   "serie_estado": "VERIFICAR"
   },
   {
    "id": "TT_NQ",
@@ -405,7 +469,9 @@
    ],
    "origen": "casi",
    "factor": "F-ATH-MESETAS-20261209-B",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/research/m1_intradia.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "FABRICA_FRECUENTE_V4",
@@ -419,7 +485,9 @@
    ],
    "origen": "casi",
    "factor": "F-FABRICA-FRECUENTE-PROP-V4",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/fabrica_frecuente_prop_v4.py",
+   "serie_estado": "SCRIPT"
   },
   {
    "id": "CRIPTO_BUILDER_4H",
@@ -430,7 +498,9 @@
    ],
    "origen": "casi",
    "factor": "F-CRIPTO-BUILDER-4H",
-   "nota": ""
+   "nota": "",
+   "serie_script": "edgelab/cripto_simulador.py",
+   "serie_estado": "FUERA_V1"
   }
  ]
 }

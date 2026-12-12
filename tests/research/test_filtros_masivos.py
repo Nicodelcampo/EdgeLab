@@ -1,0 +1,112 @@
+import datetime as dt
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab.holdout import a5_bloque
+from edgelab.research import filtros_masivos as FM
+
+
+def _sesiones_desc(desde=20150101, hasta=20201231, n=None):
+    d, out = dt.date(desde // 10000, desde // 100 % 100, desde % 100), []
+    fin = dt.date(hasta // 10000, hasta // 100 % 100, hasta % 100)
+    while d <= fin:
+        f = d.year * 10000 + d.month * 100 + d.day
+        if d.weekday() < 5 and a5_bloque(f) == "DESC": out.append(f)
+        d += dt.timedelta(days=1)
+    return out[:n] if n else out
+
+
+def _ops(sesiones, hora=10, r=None, seed=0, mercado="ES"):
+    rng = np.random.default_rng(seed)
+    ts = [pd.Timestamp(str(s)) + pd.Timedelta(hours=hora, minutes=5) for s in sesiones]
+    r = rng.normal(0, 1, len(sesiones)) if r is None else r
+    return FM.validar_operaciones(pd.DataFrame(dict(mercado=mercado, sesion=sesiones, ts_entrada=ts, r_neto=r)))
+
+
+def test_rechaza_filas_fuera_de_desc():
+    dias = [dt.date(2015, 1, 5) + dt.timedelta(days=i) for i in range(360)]
+    no_desc = next(d.year * 10000 + d.month * 100 + d.day for d in dias
+                   if d.weekday() < 5 and a5_bloque(d.year * 10000 + d.month * 100 + d.day) != "DESC")
+    with pytest.raises(ValueError, match="fuera de DESC"):
+        _ops([no_desc])
+
+
+def test_apertura_ny_no_vale_antes_de_las_0931():
+    ses = _sesiones_desc(n=10)
+    temprano, tarde = _ops(ses, hora=3), _ops(ses, hora=10)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, gap_arriba=1.0))
+    assert np.isnan(FM.condicion_por_operacion(temprano, C, "gap_arriba", "apertura_ny")).all()
+    assert (FM.condicion_por_operacion(tarde, C, "gap_arriba", "apertura_ny") == 1).all()
+    assert (FM.condicion_por_operacion(temprano, C, "gap_arriba", "cierre_previo") == 1).all()
+
+
+def test_filtro_que_no_se_conoce_a_tiempo_se_marca_no_causal():
+    ses = _sesiones_desc(n=300); ops = _ops(ses, hora=3)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, f=np.tile([0.0, 1.0], 150)))
+    x = FM.condicion_por_operacion(ops, C, "f", "apertura_ny")
+    assert FM.evaluar_celda(ops, x)["estado"] == "NO_CAUSAL_O_SIN_DATO"
+
+
+def test_degenerado_y_pocas_operaciones():
+    ses = _sesiones_desc(n=400); ops = _ops(ses)
+    assert FM.evaluar_celda(ops, np.ones(len(ops)))["estado"] == "DEGENERADO"
+    x = np.zeros(len(ops)); x[:30] = 1
+    r = FM.evaluar_celda(ops, x)
+    assert r["estado"] == "MEDIBLE" and r["medibles"] == ["sin"]
+
+
+def test_horarios():
+    ts = pd.Series(pd.to_datetime(["2016-01-04 18:30", "2016-01-05 02:59", "2016-01-05 03:00", "2016-01-05 09:30", "2016-01-05 15:10"]))
+    assert list(FM.filtro_horario("ses_asia", ts)) == [1, 1, 0, 0, 0]
+    assert list(FM.filtro_horario("ses_europa", ts)) == [0, 0, 1, 0, 0]
+    assert list(FM.filtro_horario("hora_15", ts)) == [0, 0, 0, 0, 1]
+
+
+def test_calendario_extra_feriados_por_regla():
+    X = FM.condiciones_calendario_extra([20240328, 20240327, 20230616, 20210618, 20241105, 20160131])
+    assert X.loc[20240328, "pre_feriado"] == 1          # Viernes Santo 2024-03-29
+    assert X.loc[20240327, "pre_feriado"] == 0
+    assert X.loc[20230616, "pre_feriado"] == 1          # Juneteenth observado 2023-06-19 (lunes)
+    assert X.loc[20210618, "pre_feriado"] == 0          # Juneteenth no era feriado de NYSE en 2021
+    assert X.loc[20241105, "semana_eleccion_us"] == 1
+
+
+def test_sesion_extra_causal_por_prefijo():
+    rng = np.random.default_rng(1); n = 80
+    idx = pd.Index(_sesiones_desc(n=n), name="fecha")
+    c = 100 + np.cumsum(rng.normal(0, 1, n))
+    S = pd.DataFrame(dict(o=c, h=c + 1, l=c - 1, c=c, p930=c + 0.2, c16=c, contigua=True), index=idx)
+    a = FM.condiciones_sesion_extra(S)
+    S2 = S.copy(); S2.iloc[60:, :4] += 50; S2.iloc[60:, 4:6] += 50          # cambiar el futuro desde la sesión 60
+    b = FM.condiciones_sesion_extra(S2)
+    pd.testing.assert_frame_equal(a.iloc[:60], b.iloc[:60])
+
+
+def test_placebo_conserva_cobertura():
+    ses = _sesiones_desc(n=500)
+    s = pd.Series((np.arange(500) % 5 == 0).astype(float), index=ses)
+    p = FM.placebo_meses(s, np.random.default_rng(0))
+    assert abs(p.mean() - s.mean()) < 0.03 and not np.array_equal(p.to_numpy(), s.to_numpy())
+
+
+def test_detecta_filtro_plantado_y_no_el_falso():
+    ses = _sesiones_desc(); rng = np.random.default_rng(3)
+    f = (rng.random(len(ses)) < 0.3).astype(float)
+    r = rng.normal(0, 1, len(ses)) + 0.35 * f                   # el filtro sí importa
+    ops = _ops(ses, r=r)
+    C = pd.DataFrame(dict(mercado="ES", fecha=ses, real=f, falso=(rng.random(len(ses)) < 0.3).astype(float)))
+    _, p_real = FM.p_placebo(ops, C, "real", "cierre_previo", "con", n=200)
+    _, p_falso = FM.p_placebo(ops, C, "falso", "cierre_previo", "con", n=200)
+    assert p_real < 0.02 and p_falso > 0.02
+
+
+def test_falsos_bajo_el_nulo_cerca_de_alfa():
+    ses = _sesiones_desc(); rng = np.random.default_rng(7); ps = []
+    for k in range(40):
+        ops = _ops(ses, r=rng.normal(0, 1, len(ses)), seed=k)
+        C = pd.DataFrame(dict(mercado="ES", fecha=ses, f=(rng.random(len(ses)) < 0.3).astype(float)))
+        ps.append(FM.p_placebo(ops, C, "f", "cierre_previo", "con", n=99, semilla=k)[1])
+    assert np.mean(np.array(ps) < 0.10) <= 0.25                 # 40 réplicas: tolerancia amplia alrededor de 0,10
+    assert FM.bh(ps).sum() <= 1

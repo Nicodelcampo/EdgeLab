@@ -1,6 +1,6 @@
 # Filtros masivos sobre todas las estrategias vivas y casi-vivas (propuesta, 2026-12-12)
 
-Estado: PROPUESTA v2 (no es pre-registro: no cuenta pruebas ni se corre). Pedido de Nico 2026-12-12: «mayor cantidad de filtros
+Estado: PROPUESTA v3 (no es pre-registro: no cuenta pruebas ni se corre). Pedido de Nico 2026-12-12: «mayor cantidad de filtros
 posibles en la mayor cantidad de estrategias posibles», incluidas las que no entraron al podio. Es búsqueda amplia: va como
 campaña **fuera de la búsqueda ciega congelada** (`fuera_de_ciega: true`, motivo: pedido explícito de Nico) y con el control de
 multiplicidad más duro del embudo.
@@ -57,9 +57,12 @@ Cada par estrategia × filtro se trata como una «idea» del generador:
 Kaggle (CPU) o esta PC, nunca la máquina del autopilot. Un kernel por clase de mercado, datos de los datasets DESC existentes.
 
 ## 5. Pasos (estado)
-- [x] Universo (`UNIVERSO.json`, 35) y matriz (`FILTROS.json` 82, `MATRIZ.csv`).
-- [ ] Verificar que cada estrategia tenga serie DESC reproducible por script; la que no, queda «sin serie».
-- [ ] Construir los 54 filtros que no están en el catálogo (horarios, extraídos, literatura), con prueba de causalidad por prefijo.
+- [x] Universo (`UNIVERSO.json`, 35) y matriz (`FILTROS.json` 82, `MATRIZ.csv`; 3.238 celdas aplicables en v3).
+- [x] Paso 1, serie por estrategia: 24 con script de operaciones, 2 a verificar (Global_VolComp, mini-builder), 9 FUERA_V1
+      (carteras mensuales y cripto de cartera: sin operaciones con hora de entrada; filtrarlas cambia la estrategia).
+- [x] Motor `edgelab/research/filtros_masivos.py` + 10 tests (`tests/research/test_filtros_masivos.py`).
+- [x] Filtros: 72 construidos, 8 requieren dato externo, 2 no definibles bajo A5.
+- [ ] Adaptador por estrategia: su script devuelve la tabla estándar (mercado, sesión, hora de entrada, R neto) sólo DESC.
 - [ ] Criba del asignador y pre-registro; después, lote múltiple en Kaggle.
 
 ### Pasos v1
@@ -75,3 +78,17 @@ Muchas estrategias rinden poco porque operan en días o en horas donde su mecani
 ## Cómo podría refutarse
 Si los filtros nominados no superan a sus placebos de igual cobertura, o si los que pasan DESC no mejoran en REP, el
 filtrado no agrega nada y la mejora era selección.
+
+## 6. Revisión de sesgos de los filtros (v3, 2026-12-12)
+
+| Riesgo | Dónde aparecía | Control en el motor |
+|---|---|---|
+| Mirar el futuro por momento | condiciones de apertura NY (gap, abre fuera de rango, noche estrecha) aplicadas a entradas antes de las 09:31 (C2VZ a las 18:00, Asia, Europa) | `disponible()`: la operación queda sin definir; si son > 20 %, la celda es NO_CAUSAL |
+| Leer el HOLDOUT para calcular un filtro | SMA200, momentum 12 m, drawdown 252 d: las ventanas cruzan meses HOLDOUT intercalados de A5 | no se construyen (NO_DEFINIBLE_A5); tendencia con SMA20 y momentum de 20 sesiones contiguas |
+| Feriados inferidos de huecos | en A5 faltan meses enteros: un hueco no es un feriado | feriados de NYSE por regla (incl. Viernes Santo y Juneteenth desde 2022), test |
+| Filas fuera de DESC | cualquier tabla de operaciones | `validar_operaciones` aborta con una sola fila REP/HOLDOUT/EMBARGO/TERMINAL (entrada o salida) |
+| Filtro tautológico o vacío | hora fija de entrada (PRE_FOMC 14:00, IBS 15:55), calendario sobre Pre-FOMC, IBS sobre IBS | cobertura entre 5 % y 95 % de las operaciones, si no DEGENERADO; calendario excluido de PRE_FOMC |
+| Pocas operaciones | filtros raros (luna nueva, elecciones, FOMC) | cada lado medido ≥ 100 operaciones y ≥ 40 % de los meses |
+| Nulo mal calibrado | placebo que cambia la cobertura o rompe la autocorrelación | rotación circular de meses: misma cobertura y estructura; test de falsos bajo el nulo y de detección de un filtro plantado |
+| Condición del mercado equivocado | catálogo calculado sólo para mercados CME | las condiciones de mercado se calculan sobre el mercado de cada operación (`resumen_sesiones` sirve para cualquier M1); sin dato → sin definir |
+| Mejora por operación que baja el R mensual | filtros que recortan mucho | se publican media por operación y R por mes, contra la madre |
