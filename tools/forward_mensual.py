@@ -62,9 +62,10 @@ FABRICA_PRIMAS = [dict(id=i, regla=f"{mod}::{fn} con sus parámetros por defecto
                       ("FAM_BONOS_METALES_MOM_ACTIVO", "edgelab/fabrica_frecuente_prop_v4.py", "generar_bonos_metales_mom_activo",
                        "docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md"))]
 
-# 2026-12-12: reversión tras un shock de rango en metales (GC, SI, HG), tenencia de 10 sesiones, a papel SIN subir la confianza (pedido de
-# Nico vía el hilo del PR 218). En DESC no pasó E0: placebo de momento p 0,038, neto p 0,138 (+0,13 desvíos por operación, IC 95 %
-# −0,11 a +0,37), 0,9 operaciones por mes. Candidata débil de cartera; no cuenta como hallazgo y no da tamaño.
+# 2026-12-12: reversión tras un shock de rango en metales (GC, SI, HG), tenencia de 10 sesiones, a papel SIN subir la confianza
+# (decisión del coordinador del proyecto sobre el PR 218, no un pedido literal de Nico). En DESC no pasó E0: placebo de momento p 0,038,
+# neto p 0,138 (+0,13 desvíos por operación, IC 95 % −0,11 a +0,37), 0,9 operaciones por mes. Candidata débil de cartera; no cuenta
+# como hallazgo y no da tamaño.
 SHOCK_METALES = dict(id="E0_T2_SHOCK_REV_K10_METALES",
                      regla="edgelab/discovery/e0_canastas.py, canasta (SHOCK_REV, 10, METALES) con sus fronteras y costos canónicos",
                      nivel="PISTA (sin tamaño)",
