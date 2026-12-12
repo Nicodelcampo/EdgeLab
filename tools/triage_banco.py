@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "tools"))
 
 PREREG = "docs/research/triage_ideas_20261212/PREREGISTRO.md"
-FAMILIAS = ("reversion_extremos_mc", "orb_v2_multiclase", "externas_estructurales_a5", "orb_v3_mecanica")
+FAMILIAS = tuple("edgelab.research." + f for f in ("reversion_extremos_mc", "orb_v2_multiclase", "externas_estructurales_a5", "orb_v3_mecanica"))
 EFECTOS = (0.05, 0.07, 0.10, 0.15, 0.25)
 PROTOCOLOS = ("cadena_tablas", "cadena_tablas_sin_mde")
 SEMILLA = 20261212
