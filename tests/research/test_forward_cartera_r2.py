@@ -70,6 +70,12 @@ def _escribir(raiz: Path, sym: str, t: pd.DataFrame) -> None:
         g.to_parquet(raiz / sym / f"{sym}_{int(td)}_ticks.parquet", index=False)
 
 
+def _iguales(a: list, b: list) -> bool:
+    """Mismas operaciones salvo el redondeo de punto flotante (precio = ticks × 0,1 en RTY)."""
+    return len(a) == len(b) and all(x["dia"] == y["dia"] and x["lado"] == y["lado"] and
+                                    all(abs(x[k] - y[k]) < 1e-9 for k in ("bruto", "x", "xa", "fric")) for x, y in zip(a, b))
+
+
 @pytest.fixture(scope="module")
 def mercado(tmp_path_factory):
     raiz = tmp_path_factory.mktemp("ticks_nt8")
@@ -117,10 +123,10 @@ def test_mismas_operaciones_que_forward_ideas_baratas(mercado):
     hasta = int(FW.CC.fecha_operativa(M["ES"].index).max())
     a = FW.operaciones("IBS__ES", _sin_excluidas(M["ES"], "ES"), 20261001, hasta, FRIC)
     b = FW.operaciones("IBS__ES", F.m1_futuro("ES"), 20261001, hasta, FRIC)
-    assert a == b and len(a) > 3
+    assert _iguales(a, b) and len(a) > 3
     t1 = FW.operaciones("TEMPORADA_RESULTADOS__RTY", _sin_excluidas(M["RTY"], "RTY"), 20261001, hasta, FRIC)
     t2 = FW.operaciones("TEMPORADA_RESULTADOS__RTY", F.m1_futuro("RTY"), 20261001, hasta, FRIC)
-    assert t1 == t2
+    assert _iguales(t1, t2) and len(t1) > 0
 
 
 def test_familia_junta_los_contratos(mercado):

@@ -166,3 +166,13 @@ def filas_congelar(despues: dict, escala: float = ESCALA_TOPE) -> list[dict]:
     if faltan:
         raise ValueError(f"la cartera v2 no trae {sorted(faltan)}")
     return out
+
+
+def congelar_v2(creada: str, path=None) -> dict:
+    """Congela `CARTERA_DEBIL.json` del forward desde la cartera v2 (una sola vez: `congelar` no reescribe)."""
+    import json
+    from pathlib import Path
+    from edgelab.generador_prior.cartera_debil_uso import congelar
+    v2 = Path(__file__).resolve().parents[2] / "docs/research/cartera_debil_20261212/cartera_provisional_r2_desc_rep.json"
+    out = congelar(filas_congelar(json.loads(v2.read_text(encoding="utf-8"))["despues"]), CELDAS, path, creada=creada)
+    return out
