@@ -1,6 +1,6 @@
 # Cartera débil v2 en el forward: ticks de NT8 y congelado (2026-12-12)
 
-Estado: CONGELADA en `docs/research/forward_eproceso_20261211/CARTERA_DEBIL.json` (una sola vez, `forward_cartera_r2.congelar_v2`).
+Estado: CONGELADA el 2026-12-12 en `docs/research/forward_eproceso_20261211/CARTERA_DEBIL.json` (sha256 92c7869c…, una sola vez, `forward_cartera_r2.congelar_v2`). Tests: 31 de 31 en Kaggle (commit 387ed8496).
 
 ## Qué se congeló
 | Celda | Peso | P(real) | Cotas (piso, techo) | Lector |
