@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-433 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+434 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -174,6 +174,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `FABRICA_PRIMAS_PROP_V3` |  | FABRICA_PRIMAS_PROP_V2, FABRICA_PRIMAS_PROP, PRE_FOMC_LIMPIO_20Y | 2 | — | — | — | — |
 | `FABRICA_SQX` | 2026-11-30 | META_SIMULADOR_EDGELAB_V2 | 547 | — | — | — | `fabrica_sqx_20261130` |
 | `FILTROS_CONTEXTO` | 2026-11-20 | FUNDEDSYNC, RQ5_REGIMEN, GEX, DIA_TENDENCIA_A5 | 35 | — | — | F-A20-SOLO-CORTA-HOLDOUT-TERMINAL (PISTA_VIVA); F-FILTROS-CONTEXTO-SIN-FILTRO (NO_REPETIR); F-FILTROS-CONTEXTO-SIN-FILTRO-REV (SIN_FACTOR) | `filtros_contexto_20261120` |
+| `FILTROS_MASIVOS` |  | — | 1364 | — | — | — | — |
 | `FILTRO_PICOS_A5` | 2026-11-18 | LUXIMB_A5_ZONAS25, IB_MADONNA_A5, ESCALONADAS_M1_A5, LUXIMB_HVN | 80 | — | — | F-FILTRO-PICOS-NO-AGREGA (NO_REPETIR) | `filtro_picos_20261118` |
 | `FLUJOS_FORZADOS` |  | — | 4 | — | — | — | — |
 | `FLUJOS_INST_20Y` | 2026-11-28 | FX_MACRO_FIX_20Y, MACRO_RISK_PREMIA | 5 | — | — | F-FLUJOS-INST-20Y (NO_REPETIR) | `flujos_inst_20y_20261128` |
