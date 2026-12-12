@@ -1,0 +1,76 @@
+{
+ "creada": "2026-12-12",
+ "estado": "REGISTRO_DE_PAPEL",
+ "no_toca": "docs/research/forward_eproceso_20261211/CARTERA_DEBIL.json",
+ "north_star_sha256": "16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345",
+ "lineas_papel": [
+  {
+   "id": "IBS_U20__YM",
+   "peso": 0.0,
+   "tamano": "SIN_TAMANO",
+   "depende_de": "IBS__INDICES",
+   "en_la_proxima_congelacion": "reemplaza a YM dentro de IBS__INDICES; no se suma",
+   "cambio_sobre_la_madre": {
+    "umbral_entrada": 0.2,
+    "umbral_entrada_madre": 0.1
+   },
+   "simbolos": [
+    "YM"
+   ],
+   "preregistro": "docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md",
+   "familia": "IDEAS_BARATAS_VARIANTES_L9",
+   "pruebas_familia": 34,
+   "resultado": "docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md",
+   "commit_resultado": "fec590031",
+   "sha256_texto_leer": "b0c1147ca91ffaffef9026f1db1e59358b45680afbd975968fa61ad59ad69ee5",
+   "desc": {
+    "ops": 352,
+    "ops_mes": 2.44,
+    "neto_r_op": 0.122,
+    "r_mes": 0.298,
+    "t": 2.76,
+    "ic90_sharpe": [
+     0.41,
+     1.25
+    ],
+    "lectura": "GANA",
+    "bh_q010": true,
+    "contra_madre_r_mes": 0.168,
+    "contra_madre_ic95": [
+     0.043,
+     0.292
+    ]
+   },
+   "implementacion": {
+    "estado": "PENDIENTE",
+    "modulo": "edgelab.generador_prior.forward_cartera_r2",
+    "funcion": "ibs_u20_ym",
+    "nota": "ops_familia necesita el umbral de entrada como argumento; el modulo vive en el PR 221"
+   }
+  }
+ ],
+ "pendientes_de_fuente": [
+  {
+   "id": "IBS__DAX",
+   "estado": "PENDIENTE_FUENTE",
+   "depende_de": "familia IBS",
+   "resultado": "docs/research/ideas_baratas_20261212/RESULTADO_LOTE8_DESC_DAX.md",
+   "commit_resultado": "aa3e61b84",
+   "sha256_texto_leer": "a9595c88182c09bd763f0327a192d43f4bdd9c260e131c60c30c7f3a406a1109",
+   "desc": {
+    "ops": 114,
+    "ops_mes": 1.54,
+    "neto_r_op": 0.216,
+    "t": 2.6,
+    "ic90_sharpe": [
+     0.4,
+     1.69
+    ],
+    "lectura": "GANA",
+    "pi": 0.1071,
+    "p_real": 0.54
+   },
+   "falta": "fuente diaria versionada del DAX para el forward (la medicion uso Dukascopy)"
+  }
+ ]
+}
