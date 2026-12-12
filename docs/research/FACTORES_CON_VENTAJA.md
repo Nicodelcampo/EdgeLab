@@ -475,7 +475,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (68)
+## PALANCA_DE_DISENO (69)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -484,16 +484,21 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
   - Siguiente: Pre-FOMC, Connors, COT y fin de mes de Tesoros: una hipótesis prespecificada como canasta de clase, con placebo y neto; no gastar REP en búsqueda. En reversión, nunca el placebo solo.
   - Evidencia: `docs/research/banco_tenencia_20261212/RESULTADO.md`, `docs/research/banco_tenencia_20261212/PLAN.md`
+- **Si la réplica de la confirmación recibe más meses (forward de una mirada de 12 o 24 meses, o partición 1/2), bajar BH de q 0,10 a 0,08** (`F-MUESTRA-UMBRAL-008`, 2026-12-12, UMBRAL_MUESTRA_20261212)
+  - Efecto: Con falsos iguales o menores que hoy en los dos nulos (verificación en 12.000 mundos nuevos), detección a 0,10 R: F24 0,482 contra 0,340 (+0,142), P12 0,511 contra 0,389 (+0,121), F12 0,424 contra 0,340 (+0,084), IC sobre cero; FDR sin cambio
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: Propuesta en el PR 225: F24 o F12 con q 0,08 fijando el horizonte antes de congelar; P12 con q 0,08 sólo como enmienda a A5 si Nico la quiere
+  - Evidencia: `docs/research/umbral_muestra_20261212/RESULTADO.md`, `docs/research/umbral_muestra_20261212/RESULTADO.json`
 - **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
   - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
   - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
   - Siguiente: Usarla en la ronda 2 en vez de la potencia promedio de la familia; recalibrar con REP real cuando haya una confirmación
   - Evidencia: `docs/research/triage_ideas_20261212/RESULTADO.md`, `docs/research/triage_ideas_20261212/banco/evaluacion.json`
 - **Operar ideas sin potencia con una regla bayesiana de cartera (valor esperado neto con el prior del asignador, Kelly fraccional por incertidumbre, tope y filtro de correlación, freno en el forward) en vez de exigir confirmación estadística** (`F-CARTERA-DEBIL-SIN-CONFIRMAR`, 2026-12-12, humano)
-  - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio. Ronda 3: la ganancia escala con las ideas reales de la tanda (≈0,18 R/mes por idea real): 1 de 20 → 0,187; 1 de 40 → 0,090 R/mes, +0,104 sobre azar; el prior 0,10 sobreestimado no cuesta.
+  - Efecto: Banco plantado (20 ideas, 5.000 rondas, sólo DESC), ronda 2: en P10 rinde 0,364 R/mes neto, +0,386 sobre azar con la misma exposición y +0,009 sobre confirmar con toda la muestra; +0,150 sobre confirmar sólo en REP. Con P25 confirmar gana (−0,034). En el nulo neto cero opera la mitad del capital con valor esperado 0: el freno es obligatorio. Ronda 3: la ganancia escala con las ideas reales de la tanda (≈0,18 R/mes por idea real): 1 de 20 → 0,187; 1 de 40 → 0,090 R/mes, +0,104 sobre azar; el prior 0,10 sobreestimado no cuesta. Ronda 4: con 1 de 40 reales, ≈84 ideas por tanda igualan a 20 ideas con 1 de 10 (0,35 R/mes); la correlación del catálogo en el banco casi no cuesta hasta 80; con 80+ ideas confirmar con toda la muestra rinde igual o más que BAYES con prior 0,10. Ronda 5 (1 de 40 reales, con un factor de mercado común): la regla por tanda es BAYES con 20 ideas y confirmar con toda la muestra desde 40 (con 160: 0,627 contra 0,514 R/mes); combinar BAYES con confirmación empeora (−0,115 con 160) y el prior aprendido de la tanda no cambia la media (lo sobrestima 1,3 a 2,5 veces); el factor sube la |correlación| de 0,053 a 0,080, cuesta ≈0,02 R/mes y sube el drawdown p95 1 a 4 R. Regla final (ronda 6, 3 pruebas pasan): BAYES con π aprendido con menos de 40 ideas (cuesta 0,001 R/mes y baja la chance de pérdida de 13 % a 6 %), CONFIRMA desde 40, y un tope de riesgo total contra 8 R que con 160 ideas y factor baja P(caída > 8 R) de 11,2 % a 1,2 % a costa de un cuarto a un tercio del R/mes (R por R de caída igual o mejor). Ronda 7 (2 pruebas pasan): con el objetivo del tope en 1,44 × 8 R, en mundos nuevos con 160 ideas y factor la chance de pasar 8 R queda en 5,3 % y recupera +0,089 R/mes (0,491 contra 0,402); se adopta HOLGURA_TOPE = 1,44.
   - Dónde: Generador (decisión de qué operar y con qué tamaño) y forward (freno por celda)
-  - Siguiente: Medir en el forward real cuántas celdas corta el freno; medir si el costo de las ideas falsas sigue siendo ~0 con tandas de más de 20 ideas
-  - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`, `docs/research/cartera_debil_20261212/RESULTADO_R3.md`, `docs/research/cartera_debil_20261212/resultado_r3.json`
+  - Siguiente: Medir en el forward real cuántas celdas corta el freno y si la σ de la muestra predice la del forward; probar una holgura por tanda
+  - Evidencia: `docs/research/cartera_debil_20261212/RESULTADO.md`, `docs/research/cartera_debil_20261212/RESULTADO_R2.md`, `docs/research/cartera_debil_20261212/resultado_r2.json`, `docs/research/cartera_debil_20261212/RESULTADO_R3.md`, `docs/research/cartera_debil_20261212/resultado_r3.json`, `docs/research/cartera_debil_20261212/RESULTADO_R4.md`, `docs/research/cartera_debil_20261212/resultado_r4.json`, `docs/research/cartera_debil_20261212/RESULTADO_R5.md`, `docs/research/cartera_debil_20261212/resultado_r5.json`, `docs/research/cartera_debil_20261212/RESULTADO_R6.md`, `docs/research/cartera_debil_20261212/resultado_r6.json`, `docs/research/cartera_debil_20261212/RESULTADO_R7.md`, `docs/research/cartera_debil_20261212/resultado_r7.json`
 - **Al diseñar una hipótesis, la potencia la dan la frecuencia de eventos y el N efectivo de la canasta, no las ventanas sobre un mismo mercado** (`F-POTENCIA-FRECUENCIA-Y-N-EFECTIVO`, 2026-12-11, sesion)
   - Efecto: Mapa de potencia en DESC (14 futuros, 130 meses): efecto 0,10 desvíos con 1 evento/mes da potencia 0,25 en un mercado, 0,65 con 4/mes y 0,99 con 20/mes. N efectivo por clase: Equity_US 1,28, Rates 1,07, Metals 1,90, Energy 1,96; juntar clases diluye un mecanismo que vive en una sola.
   - Dónde: Todas las familias del generador sobre futuros M1 de NT8
@@ -1200,10 +1205,20 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (119)
+## NO_REPETIR (121)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
+  - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
+  - Siguiente: El e-proceso queda para vigilar en vivo; la confirmación usa una sola mirada
+  - Evidencia: `docs/research/muestra_confirmacion_20261212/RESULTADO.md`
+- **Darle más meses a la réplica de la confirmación (forward de una sola mirada F12, F24 o partición 1/2 P12) con el mismo corte** (`F-MUESTRA-REPLICA-MAS-MESES-NULOS`, 2026-12-12, MUESTRA_NULOS_20261212)
+  - Efecto: Con 4.000 mundos nulos nuevos por nulo, los tres suben P(algún falso): neto cero F12 +0,006 [−0,003, +0,015], F24 +0,007 [−0,002, +0,017], P12 +0,011 [+0,000, +0,021]; realista +0,001 a +0,003. Ninguno cumple la cota ≤ +0,01. El −0,004 de F12 con 800 mundos era ruido. Detectan más (+0,10 a +0,15 a 0,10 R) pero no gratis
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: No proponer más muestra sola con el mismo corte; si se busca más detección, medir el corte (q de BH, filtro de bloques) junto con la muestra, con pre-registro propio
+  - Evidencia: `docs/research/muestra_nulos_20261212/RESULTADO.md`, `docs/research/muestra_nulos_20261212/RESULTADO.json`
 - **Prima de los días de anuncios macro (Savor y Wilson 2013): largo ES y RTY sólo en días de CPI, PPI y empleo sin FOMC** (`F-ANUNCIOS-MACRO-DIAS`, 2026-12-12, sesion)
   - Efecto: DESC 144 meses: −0,090 desvíos/mes neto, t −0,56, Sharpe −0,16 (IC90 −0,56 a 0,26), MDE80 0,40, NO_GANA. Bruto por evento ES +0,0005 y RTY −0,071 contra 0,10 publicado; costo medido ES 0,053. No le gana a días al azar (p 0,47).
   - Dónde: ES y RTY (y bonos ZN ZB como contraste), meses DESC 2006–2026

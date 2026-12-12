@@ -118,3 +118,29 @@ def test_metrica_frecuencia_ops_mes_no_excluyente():
     assert all(r["ops_mes"] <= 1.0 and r["frec_tag"] == "BAJA" for r in arriba)
     txt = AT.informe_exploracion(res)
     assert "ops/mes" in txt and "(BAJA)" in txt
+
+
+def test_congelar_con_forward_una_mirada_q008(tmp_path):
+    """UMBRAL_MUESTRA_20261212 adoptada: el horizonte se fija al congelar, no se mira antes de completarlo y BH usa q 0,08."""
+    hip = [dict(defn="def_m3", ejec="M_sl0.5_tp1.0_N", filtro="todos")]
+    with pytest.raises(ValueError): AT.congelar(P, hip, "PLANTILLA", tmp_path, [], None, horizonte_forward_meses=6)
+    p = AT.congelar(P, hip, "PLANTILLA", tmp_path, [dict(fuente="NQ", desde=20230101, hasta=20231231)], None, horizonte_forward_meses=12)
+    C = AT.verificar_congeladas(p); fw = C["forward"]; mes0 = int(C["ts"][:7].replace("-", ""))
+    assert fw["horizonte_meses"] == 12 and fw["q_bh"] == AT.Q_BH_FORWARD == 0.08 and fw["mirada"] == "una"
+    assert fw["desde_mes"] == AT._sumar_meses(mes0, 1) and fw["hasta_mes"] == AT._sumar_meses(mes0, 12)
+    rep = _tabla(9, desde=20230101)
+    with pytest.raises(ValueError, match="mirada anticipada"): AT.confirmar(P, rep, p)           # sin los 12 meses no se mira
+    fwd = _tabla(10, dias=13 * 20, desde=0); u = {v: i for i, v in enumerate(sorted(fwd.ses.unique()))}
+    fwd["ses"] = fwd.ses.map(lambda v: AT._sumar_meses(fw["desde_mes"], u[v] // 20) * 100 + 1 + u[v] % 20)   # 20 sesiones por mes, 13 meses
+    T = pd.concat([rep, fwd], ignore_index=True)
+    T.loc[T.index[-1], "ses"] = AT._sumar_meses(fw["hasta_mes"], 3) * 100 + 1                    # una fila después del horizonte: se descarta
+    r = AT.confirmar(P, T, p)
+    assert r["q_bh"] == 0.08 and r["forward"]["horizonte_meses"] == 12
+    assert r["forward"]["filas_tabla"] < len(T) and "Forward de una sola mirada" in AT.informe_confirmacion(r)
+    assert AT.confirmar(P, T, p, con_forward=False)["q_bh"] == AT.Q_BH == 0.10                    # la apertura del holdout no usa forward
+    d = json.loads(p.read_text()); d["forward"]["horizonte_meses"] = 24; p.write_text(json.dumps(d))
+    with pytest.raises(ValueError): AT.verificar_congeladas(p)                                     # cambiar el horizonte rompe el hash
+
+
+def test_sumar_meses():
+    assert AT._sumar_meses(202612, 1) == 202701 and AT._sumar_meses(202612, 24) == 202812 and AT._sumar_meses(202601, 0) == 202601
