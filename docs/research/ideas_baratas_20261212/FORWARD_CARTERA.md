@@ -12,11 +12,13 @@ Estado: PROPUESTA — la cartera se congela una sola vez (`cartera_debil_uso.con
   sobre velas sintéticas con un cambio de contrato) y que una fila publicada no cambia cuando llegan más días.
 
 ## Qué falta y de quién es
-1. **Fuente de futuros en el forward.** `tools/forward_eproceso.py` arma `Fuentes` con ETF y FX de Yahoo; las tres celdas necesitan
-   velas M1 de ES y RTY con el contrato (`F.m1_futuro(simbolo)`). Los ticks de esos dos futuros ya entran al diario del forward
-   (`tools/nt8_sellado_diario.py`, instrumentos NQ, ES, YM, GC, RTY); falta pasarlos a M1 (`analizador.barras_de_ticks`) y
-   exponerlos en `Fuentes`. Es de la línea del forward (rama `claude/forward-eproceso-motor-20270101`). Sin esa fuente cada celda sale
-   como ERROR_DATOS con el motivo FALTA_FUENTE_FUTUROS y no frena al resto.
+1. **Fuente de futuros en el forward.** `tools/forward_eproceso.py` arma `Fuentes` con ETF y FX de Yahoo, y su diario no trae
+   futuros (desviación ya declarada ahí para las patas CME de la fábrica de primas). Las tres celdas necesitan velas M1 de ES y RTY con
+   el contrato (`F.m1_futuro(simbolo)`). Esos ticks existen en otro dataset: el de ticks del forward que arma el logger de NT8 en la PC
+   (`tools/nt8_sellado_diario.py`, instrumentos NQ, ES, YM, GC, RTY) y que leen los kernels de la cartera (`edgelab/cartera/motor_kaggle.py`).
+   Falta que las `Fuentes` del forward lean ese dataset y lo pasen a M1 (`analizador.barras_de_ticks`). Es de la línea del forward
+   (PR 221 y rama `claude/forward-eproceso-motor-20270101`). Reemplazar los futuros por ETF cambiaría la regla medida y pediría otro
+   pre-registro, así que no se hace. Sin esa fuente cada celda sale como ERROR_DATOS con el motivo FALTA_FUENTE_FUTUROS y no frena al resto.
 2. **Congelar `CARTERA_DEBIL.json`.** Se escribe una vez, antes de empezar a vigilar, con las celdas de todas las líneas que lleguen a
    tiempo; congelarla desde acá dejaría afuera a las demás. Llamada propuesta:
    `congelar(filas_que_operan, forward_ideas_baratas.celdas_congelar(), creada="2026-12-12")`.
