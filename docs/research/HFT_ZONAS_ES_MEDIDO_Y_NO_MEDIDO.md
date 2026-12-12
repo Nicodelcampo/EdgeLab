@@ -1978,3 +1978,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** lote 2 (en curso); REP de la rotación como filtro único de canasta; filtros de efecto < 0,2 R (sin potencia).
 - **MEDIDO (2026-12-12):** FILTROS_MASIVOS lote 2 (A20, T, R, ZB, RQ5; 329 lados): 1 nominado (T-NQ sin noche estrecha). Réplica REP: SIN_POTENCIA en el orden (+0,03 R, p 0,32) y refutada como regla (media −0,03 R; T-NQ pierde en REP). `RESULTADO_REP_T_NOCHE.md`.
 - **NO MEDIDO:** lote 2 sin nominados en A20/R/ZB/RQ5 por BH; RQ5 con 14/41 lados p<0,05 (dependientes) queda sin lectura propia.
+- **MEDIDO (2026-12-12):** FILTROS_MASIVOS_COMBINADOS (votación de todos los filtros aprendida fuera de muestra por año, 34 series): 0 BH; pistas en T-NQ (Sharpe 0,19→0,69, p 0,012), RQ5, ZB-NQ y TT-NQ (p 0,04–0,05). `RESULTADO_COMBINADOS.md`.
+- **NO MEDIDO:** REP de la combinación en RQ5, ZB-NQ y TT-NQ; combinación con regularización (menos filtros) en vez de votación.
