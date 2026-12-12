@@ -10,6 +10,8 @@ del PR 210): sólo metadatos de FACTORES y tablas de eventos DESC del repo; nada
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — §A5 (sólo DESC), K41, K51.
 Lectura en dos preguntas: no aplica — es una calibración del proceso de triage y no evalúa ninguna estrategia, así que no hay
 Pregunta 1 ni Pregunta 2 que leer; sus dos veredictos de proceso son NO_PREDICE (puntaje textual) y VINCULANTE (potencia con lápiz).
+Frecuencia: no aplica — no hay operaciones propias que comparar por mes: la prueba 1 rotula ideas de FACTORES y la prueba 2 mide
+detección en réplicas del banco plantado.
 
 ## Resumen
 1. **El puntaje de señales textuales NO PREDICE mejor que lo que ya usa el asignador.** AUC 0,636 (IC 90 % 0,564–0,702) contra
