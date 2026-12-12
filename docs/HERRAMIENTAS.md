@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1031 scripts.
+1032 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -620,6 +620,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/l2_public_pilot.py` | P0: exploratory BTC minute-flow proxies; no strategy or fill simulation. |
 | `tools/literatura.py` | Búsqueda de literatura para EdgeLab con APIs oficiales y gratuitas (no Google Scholar: sus términos prohíben el |
 | `tools/lote10_mecanismos_desc.py` | LOTE10: de qué pieza sale la ganancia bruta de T, R, Z, SOM y Franklin en NQ, y si V tiene curva estable en algún mercado. Sólo DESC |
+| `tools/lote10_regimen.py` | Lectura de régimen (desde 2020-01-01) de los lotes 9 y 10, sólo DESC, desde las operaciones que dejaron sus cuadernos de Kaggle. |
 | `tools/lote9_intradia_desc.py` | LOTE9_INTRADIA en DESC: las estrategias intradía sin IBS del pre-registro docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md |
 | `tools/lucid_canastas.py` | Las canastas vigentes (cartera v2, v3, B y v2+B) en LucidFlex 25K con sus 4 configuraciones oficiales y variantes de tamaño y de retiro. |
 | `tools/lucid_guia.py` | LucidFlex con el marco de la guía «Cómo exprimir a las casas de fondeo» (EV por examen comprado, cascada evaluación → primer retiro → |
