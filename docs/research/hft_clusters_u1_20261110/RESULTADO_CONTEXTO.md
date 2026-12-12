@@ -5,6 +5,8 @@ NQ y ES, clusters del E0-b, definición de rebote D0_BASE elegida por regla). Re
 Procedencia: el kernel se construyó antes de que `hft_clusters_info.py` sumara la columna `net_dir` (diff `7ac35e7f..74a26458`);
 contexto no lee esa columna, el cambio quedó aceptado con justificación escrita en el JSON (`cambios_aceptados`).
 
+> **Revisión 2026-12-11 (potencia): con MDE 0,11–0,16 esta prueba no veía efectos de 0,10 R: «no modula» no está refutado, se miró sin potencia (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, SIN_FACTOR).** Motivo y fuentes en `docs/research/conclusiones_revisadas_20261211/REVISION.md`.
+
 ## Qué salió
 - 3.197 toques reales (NQ y ES). **0 de 3 variables probadas nominadas** (BH q 0,10).
 - **Tres variables sin muestra en un estrato** (compuerta ≥ 150, fijada antes): `respaldo` (≥ 2 clusters detrás: 0 eventos; 1: 78),

@@ -1,0 +1,794 @@
+{
+ "corte": 20261001,
+ "origen": "reconstruido en Kaggle con los descargadores del repo",
+ "archivos": {
+  "data/metasimu_cache/catalogo_v2.parquet": {
+   "filas": 1171,
+   "recortadas": 0,
+   "sha256": "dc9f5c7c27d25e37d3b4b38a0e930e4c2d03b0b8e81dea371922541162c0e436"
+  },
+  "data/metasimu_cache/universo_v2.npz": {
+   "filas": 5218,
+   "primera": 20060103,
+   "ultima": 20260930,
+   "sha256": "2c314321bdd06faf8d65b279fc40f45f8d088708090bd1c3921820fde47bff5c"
+  },
+  "data/metasimu_cache/barras_v2/DBC.parquet": {
+   "filas": 5195,
+   "recortadas": 0,
+   "primera": 20060206,
+   "ultima": 20260930,
+   "sha256": "a9a61d3f76328d6097f20b0734ca288568e1f98495f20a99b39b77c0057803bc"
+  },
+  "data/metasimu_cache/barras_v2/ES.parquet": {
+   "filas": 5349,
+   "recortadas": 0,
+   "primera": 20060105,
+   "ultima": 20260930,
+   "sha256": "d851e40137a524ee5f3f811a2325d8bbefe31bed2d9d671e0858eaba42293ec5"
+  },
+  "data/metasimu_cache/barras_v2/EWA.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "dd8b0e855e9ab1f736208e499d9f87fbac167a7d61014de2fdd419fa53f70a5f"
+  },
+  "data/metasimu_cache/barras_v2/EWC.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "144380b0202b8f863c789ef43fde3d65af1a5b9f5f21add84118b9a75036c2a6"
+  },
+  "data/metasimu_cache/barras_v2/EWG.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "074ed0da8c37348df51c1339f87717cffb51b63510788f54c9f475943d1e834b"
+  },
+  "data/metasimu_cache/barras_v2/EWH.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "fd2b08cc642c5d88a7096cc090acb02d48684f218eccbb690f3c2ba45f28d0e0"
+  },
+  "data/metasimu_cache/barras_v2/EWJ.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "74156dd547ddc1e4eead342e7e4dcaeca5296e4300f939580c59022cc3975812"
+  },
+  "data/metasimu_cache/barras_v2/EWP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "818cbf72cc5f19e44dbfae45b0db4d80ddeab50b24822103b3a083c7958ba88a"
+  },
+  "data/metasimu_cache/barras_v2/EWS.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "50da15a58eb5e1c139d681e45615960619d2e68b0e8169bce9ec4f1acbaba0d5"
+  },
+  "data/metasimu_cache/barras_v2/EWT.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "ec14473ec1937ae7b2701937feb2ed1dfe04ce12f606f73cee4f96b854a8ab91"
+  },
+  "data/metasimu_cache/barras_v2/EWU.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "c5432bf58863220f387c907068b588290989a743f35ad4d31bbd6c50e27c015a"
+  },
+  "data/metasimu_cache/barras_v2/EWW.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "3a02ee3d347780a5569cd82f70365843e8c075a29039a6e09ff38df151cd0adf"
+  },
+  "data/metasimu_cache/barras_v2/EWY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "14be5cc01aefadf4cf871ae6668e95c43a21e9d57129cbcfc68266d2bd7411d7"
+  },
+  "data/metasimu_cache/barras_v2/EWZ.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "7a08850549abff823525a3e688152d569a872b1adc086b1a24cb04dec8ebb763"
+  },
+  "data/metasimu_cache/barras_v2/FXA.parquet": {
+   "filas": 5098,
+   "recortadas": 0,
+   "primera": 20060626,
+   "ultima": 20260930,
+   "sha256": "fdfa68f135a959973794b4f81aa8e6f02c7db6d2a68e03e423d7f2cee43aee91"
+  },
+  "data/metasimu_cache/barras_v2/FXB.parquet": {
+   "filas": 5098,
+   "recortadas": 0,
+   "primera": 20060626,
+   "ultima": 20260930,
+   "sha256": "c18755947af8965f1da4e2ce81a7a9e8edfe5c6a7e19b275cab23fd9a669252a"
+  },
+  "data/metasimu_cache/barras_v2/FXE.parquet": {
+   "filas": 5232,
+   "recortadas": 0,
+   "primera": 20051212,
+   "ultima": 20260930,
+   "sha256": "84deb37abaf2466a717b9afebbb6b58746b7833188d84894dd934747cb25cf39"
+  },
+  "data/metasimu_cache/barras_v2/FXY.parquet": {
+   "filas": 4939,
+   "recortadas": 0,
+   "primera": 20070213,
+   "ultima": 20260930,
+   "sha256": "aa271f9a67f375b8b96dc4f49c5eed01ef43be9b3921b258db8848aa1c1021cb"
+  },
+  "data/metasimu_cache/barras_v2/GC.parquet": {
+   "filas": 4768,
+   "recortadas": 0,
+   "primera": 20080114,
+   "ultima": 20260930,
+   "sha256": "46d2f8f3716f38988cb276dd15d3338fddf7a3ab08d499bb8034bd9abbb5c0e1"
+  },
+  "data/metasimu_cache/barras_v2/GLD.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "d9b5bfd79ad3958321ae7aa4e6dfb58476af7530aac1efd2f17e7c2f417b1760"
+  },
+  "data/metasimu_cache/barras_v2/HYG.parquet": {
+   "filas": 4900,
+   "recortadas": 0,
+   "primera": 20070411,
+   "ultima": 20260930,
+   "sha256": "9b56545f0657125f21189b0f1383dd551b2483ddeed1045a7887a6de27a39146"
+  },
+  "data/metasimu_cache/barras_v2/IEF.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "3adddf389ec7e75f81ee1c797abb4c8000810fcd848355a88a4e9f398adc4b34"
+  },
+  "data/metasimu_cache/barras_v2/IEI.parquet": {
+   "filas": 4961,
+   "recortadas": 0,
+   "primera": 20070111,
+   "ultima": 20260930,
+   "sha256": "9a73d43e91d57b85848981fb3aa02e87008d0c5870a66dc1d954b04348986a58"
+  },
+  "data/metasimu_cache/barras_v2/IYR.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "2e725ec352db125725ca47735388d11cc5deca54b71d4dd06e7b93fd6e62f93d"
+  },
+  "data/metasimu_cache/barras_v2/LQD.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "9751984fa37d8f50d2844c283cc63ecca1899242804ffba33941283bd1071f2f"
+  },
+  "data/metasimu_cache/barras_v2/SHY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "7c3ec5c8bcda302c3e955d24f8df8e863988ab9b91592ec8ae1c04b536c2c9db"
+  },
+  "data/metasimu_cache/barras_v2/SLV.parquet": {
+   "filas": 5138,
+   "recortadas": 0,
+   "primera": 20060428,
+   "ultima": 20260930,
+   "sha256": "0b513da5cc89dd2fd1c4e710285c1275aadba31b713b0a330f5201e7b2c7b834"
+  },
+  "data/metasimu_cache/barras_v2/SPY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "a62971614c4ff3fba320b7369c3325de40083389b991f45900aade216c4c3638"
+  },
+  "data/metasimu_cache/barras_v2/TIP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "9440a1546e1664a9003d50d8a69e15190b87e63b9e874cbad87c8b5182367646"
+  },
+  "data/metasimu_cache/barras_v2/TLT.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "84cc6ffd224397c12d096488e5d35c5ec13010fdbfd5292ba709bf10442cd751"
+  },
+  "data/metasimu_cache/barras_v2/USO.parquet": {
+   "filas": 5151,
+   "recortadas": 0,
+   "primera": 20060410,
+   "ultima": 20260930,
+   "sha256": "3a73d57ce3a77242947e419b78e0d8433e73e9571af82f049847f800b10aef91"
+  },
+  "data/metasimu_cache/barras_v2/UUP.parquet": {
+   "filas": 4928,
+   "recortadas": 0,
+   "primera": 20070301,
+   "ultima": 20260930,
+   "sha256": "17c2d3699253553ba02c553fc70931c4491081cc4e9d27d551ce9e03bb47116b"
+  },
+  "data/metasimu_cache/barras_v2/XLB.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "ce7d1da26c59770b08ad1fbe5c5c232694120db2ee5b455646d9ee7f1106014c"
+  },
+  "data/metasimu_cache/barras_v2/XLE.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "ce05c5da1e5ddba921e8adb5e56a42e906718ec55545cabe9229928a4a4f4a84"
+  },
+  "data/metasimu_cache/barras_v2/XLF.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "d973873893026068686ac3737035e3c4133df7ba95471bdc376d7e090aeb68f1"
+  },
+  "data/metasimu_cache/barras_v2/XLI.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "51116e150b65492fe63e7f1435236a332aa5d11f5dcb42aa69146030d49d4434"
+  },
+  "data/metasimu_cache/barras_v2/XLK.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "3db5f13e9e44c46d9e40fbc41055a45afe57cedb59aec8b2ae09d3d886fc58bb"
+  },
+  "data/metasimu_cache/barras_v2/XLP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "44f6e5b08903d2517e6cb8cabd80c0a83bd1a319b469be439c9bd5912f74d6e4"
+  },
+  "data/metasimu_cache/barras_v2/XLU.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "444f9da87e48acc8820b4ec6a8982a8e9c7cf3ca9c9a3a31d61756ad756a03b4"
+  },
+  "data/metasimu_cache/barras_v2/XLV.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "ad2244b2815da57e9cdab0fa5c0872ade8a2f42c317ea7dbad9cf1adf2bffe41"
+  },
+  "data/metasimu_cache/barras_v2/XLY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "775798c31a3f5a477ba8876eb8fb9388f8180496f22a60fd15fe24a9e57c2950"
+  },
+  "data/macro_risk_premia/DBC.parquet": {
+   "filas": 5195,
+   "recortadas": 0,
+   "primera": 20060206,
+   "ultima": 20260930,
+   "sha256": "008266138589031450352080e155c804e49d6cab9ab345faf5b1f9b5cd0fedae"
+  },
+  "data/macro_risk_premia/EWA.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "450dd01854e16836fee143d166b876ce0bcea144dc535d6f50e9c063b2a52b87"
+  },
+  "data/macro_risk_premia/EWC.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "ff381238457d3e0d9d0d28d0efefcac2cf7e9207a21500c6249c76531d695817"
+  },
+  "data/macro_risk_premia/EWG.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "0e335e723dd38259f7225bd3d22fdd60b3d75135f207b4eedd6989e72cdd72c7"
+  },
+  "data/macro_risk_premia/EWH.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "cac120cb39774ea2a53dd16c63a0f56368005a1cf3466a130ee68ce8fd8ff545"
+  },
+  "data/macro_risk_premia/EWJ.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "32c871d50faa7f57df8d94d8b0abf1564ebcaa88433bec08369c6ef014287cbb"
+  },
+  "data/macro_risk_premia/EWP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "63ed05481aa394d13c78be1875d48ce81d80ae45c57a66ba260fcf459c54167f"
+  },
+  "data/macro_risk_premia/EWS.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "869621935f836443cb62c083a5e0a52ca8e4b6bef001679d40c3c0145e83dc7d"
+  },
+  "data/macro_risk_premia/EWT.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "98ac64aada0e2a8fc37f2407dc8d778d5812173391ffbb4a437eb6bee2f0180e"
+  },
+  "data/macro_risk_premia/EWU.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "0e6c7d8322881993e20cc4d175489b842c1d3f1d975e6f336a2e68b7bb0291af"
+  },
+  "data/macro_risk_premia/EWW.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "5211b6b32c537b40d3058fe900904d429841455dfe1be66ae4d5258eae49beab"
+  },
+  "data/macro_risk_premia/EWY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "eb2f04e8a2566b2b762ccfdeee36e347243409cafe30a8dcb8022837192840e1"
+  },
+  "data/macro_risk_premia/EWZ.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "98c46fdd6a948d3cae8a012729652ab9118e904157b0836c8651a87a2d2c0c54"
+  },
+  "data/macro_risk_premia/FXA.parquet": {
+   "filas": 5098,
+   "recortadas": 0,
+   "primera": 20060626,
+   "ultima": 20260930,
+   "sha256": "6ddd5fe27d3dd490c18ade427bd7890bb4b8cf5b93c0033508d61e6f1f3692c7"
+  },
+  "data/macro_risk_premia/FXB.parquet": {
+   "filas": 5098,
+   "recortadas": 0,
+   "primera": 20060626,
+   "ultima": 20260930,
+   "sha256": "eae3fae7e6ef0d9792f5c6df03892452b06066a5aef6b7983c2d7cdb06af8241"
+  },
+  "data/macro_risk_premia/FXE.parquet": {
+   "filas": 5232,
+   "recortadas": 0,
+   "primera": 20051212,
+   "ultima": 20260930,
+   "sha256": "0de0ebe733a603c121e4373580f1d7f110df228667505276c7d671382a186662"
+  },
+  "data/macro_risk_premia/FXY.parquet": {
+   "filas": 4939,
+   "recortadas": 0,
+   "primera": 20070213,
+   "ultima": 20260930,
+   "sha256": "fbe60a0bf0d42c3579281f63338ab31fc0a0eb07a2a2c0056943b34bde481c87"
+  },
+  "data/macro_risk_premia/GLD.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "431ac85ccf90d7115944af495150c9cb9d88978342cc419705d47434e0ff3902"
+  },
+  "data/macro_risk_premia/HYG.parquet": {
+   "filas": 4900,
+   "recortadas": 0,
+   "primera": 20070411,
+   "ultima": 20260930,
+   "sha256": "33e4177389f8b153a6744d9ac65899eba9ce57f59f8c2d7c7014415abd482c6f"
+  },
+  "data/macro_risk_premia/IDX_IRX.parquet": {
+   "filas": 5465,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "fb2a781084929b66433dcd57af25344b69a9bfd5174a296900a2fc2b53b8e68c"
+  },
+  "data/macro_risk_premia/IDX_TNX.parquet": {
+   "filas": 5465,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "b0932d1ddfb28e3f38e81fe9506b6651506330fe66fcd83c583d8e60ab418aa3"
+  },
+  "data/macro_risk_premia/IEF.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "bcd01ab46bbf4f3b44b055cda0f58dfde4ea9b24363614588db8283517962005"
+  },
+  "data/macro_risk_premia/IEI.parquet": {
+   "filas": 4961,
+   "recortadas": 0,
+   "primera": 20070111,
+   "ultima": 20260930,
+   "sha256": "540c6f8439201e4919e123f81de5603e15f5882896fbf2bf9b17aebef52eef10"
+  },
+  "data/macro_risk_premia/IYR.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "0c97f16b2992fd2d702c373c4d77a19c01bb840f34866b630b9476e2b7a38647"
+  },
+  "data/macro_risk_premia/LQD.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "d1cef6c8f372fd5c5ea6e3513710e6eb8feff07bdbe027bcc792fcd9cd9138a8"
+  },
+  "data/macro_risk_premia/SHY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "62f69a2c819c3d994dc5915e3132dd8d46a4ef4da23e2b71d37490ef8040b005"
+  },
+  "data/macro_risk_premia/SLV.parquet": {
+   "filas": 5138,
+   "recortadas": 0,
+   "primera": 20060428,
+   "ultima": 20260930,
+   "sha256": "92c552e32d7ed2ae789bcc86c52648cbd26821dcbd4dbc0d3f6ac59834c13982"
+  },
+  "data/macro_risk_premia/SPY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "899c381f031635b2c405899c8e3af9af317367583532f5a8816e19570de7e4d5"
+  },
+  "data/macro_risk_premia/TIP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "39c0f453a6ec8458bfd88eca25faa37f5499aadc7a5357dc7565c961720aabe4"
+  },
+  "data/macro_risk_premia/TLT.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "b73a6cdb3f20732d34752b7ee1fcc3faeba32f564de41fe6a352b8baede14e81"
+  },
+  "data/macro_risk_premia/USO.parquet": {
+   "filas": 5151,
+   "recortadas": 0,
+   "primera": 20060410,
+   "ultima": 20260930,
+   "sha256": "50138561f3b6019161a798acfb84ba0eb98efb0d04e940e67858e8a388300c58"
+  },
+  "data/macro_risk_premia/UUP.parquet": {
+   "filas": 4928,
+   "recortadas": 0,
+   "primera": 20070301,
+   "ultima": 20260930,
+   "sha256": "d112ee6ce18425a50aed95160f72da3c43c393d893dad12aa5169d2b5a4911dd"
+  },
+  "data/macro_risk_premia/XLB.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "c40a1087f581d0437df4610d9a8813b80448ee27deba16fc597bdca8c138584e"
+  },
+  "data/macro_risk_premia/XLE.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "0073c98339e11d889af35e6103294dcb2d85e2428d9c2b5e77b912a422541758"
+  },
+  "data/macro_risk_premia/XLF.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "c7ccab6cb393fc4f1b9a96f263927bd44ae702b52c364676d9f77dcf8965dfc8"
+  },
+  "data/macro_risk_premia/XLI.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "bb62e42e8a635b76e3cb7ad9c7cfbabff26e7675f38a35a00f76d61a24c89cf4"
+  },
+  "data/macro_risk_premia/XLK.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "a4a1961723481d589b66c87c80d4742f347ec406147dcf89a31ddbc3a0b2c2c5"
+  },
+  "data/macro_risk_premia/XLP.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "0aea6b9fb0efee271c5d380dac885ca6ce54ccebc4a9108c610a2a794410cf14"
+  },
+  "data/macro_risk_premia/XLU.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "fc23d686d5d0f472c1fd073b717536618aa0f35c400d14505bf36d2fcd3560c4"
+  },
+  "data/macro_risk_premia/XLV.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "91af5263fb8db44ffc40a1195f2ee9c6c5e171f517ad7e7d5bebbafa6c094394"
+  },
+  "data/macro_risk_premia/XLY.parquet": {
+   "filas": 5470,
+   "recortadas": 0,
+   "primera": 20050103,
+   "ultima": 20260930,
+   "sha256": "1a92400eb859b0ac3c7e9150ce50253876e91bd88bff83e299aee3b0ed252adf"
+  },
+  "data/fabrica_primas_prop/AUDUSD.parquet": {
+   "filas": 4673,
+   "recortadas": 0,
+   "primera": 20060515,
+   "ultima": 20260930,
+   "sha256": "34658ee85c03e2152482173d65a2184983e041c824346c6469af1602bec3632d"
+  },
+  "data/fabrica_primas_prop/CADUSD.parquet": {
+   "filas": 4892,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "929926d5659f99230fd0ab38e3590248ef564fa019a20a926b455c3060900700"
+  },
+  "data/fabrica_primas_prop/CHFUSD.parquet": {
+   "filas": 4890,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "2b0386cfd676f1b64bfd5ad9e4b370156a23f117a24447f622b9c6d68c5a8f9a"
+  },
+  "data/fabrica_primas_prop/DBC.parquet": {
+   "filas": 5195,
+   "recortadas": 0,
+   "primera": 20060206,
+   "ultima": 20260930,
+   "sha256": "b1811f7f42d8fa42f081a21c9536f53c84efb1ad36c006e07cc49e1796575cf7"
+  },
+  "data/fabrica_primas_prop/EEM.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "f51689fbec346b5d32bc5c63e4adda9a6f7d58c67f1e9605c4737a383fb104ba"
+  },
+  "data/fabrica_primas_prop/EFA.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "8e56ecd406e8c406eafac7f7d5efd7963f663e9e7a89e38220161058e468f495"
+  },
+  "data/fabrica_primas_prop/EURUSD.parquet": {
+   "filas": 4881,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "1bc9340ed2a54ffc45930c22b82469ac2174eb9803106ff0fa6a5ef5f72393a1"
+  },
+  "data/fabrica_primas_prop/GBPUSD.parquet": {
+   "filas": 4889,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "82cae3d8367aa9303103f5ae375eb441fa0ea1be18e112553381e87556d05042"
+  },
+  "data/fabrica_primas_prop/GLD.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "8f3c2ad074f081396d3c3c44ab82a75cae37220f483138ab08fe7b59b754a676"
+  },
+  "data/fabrica_primas_prop/HYG.parquet": {
+   "filas": 4900,
+   "recortadas": 0,
+   "primera": 20070411,
+   "ultima": 20260930,
+   "sha256": "5075fc8669a0a557d48bef028f3e002afc839057b40322effb360e83b38189dd"
+  },
+  "data/fabrica_primas_prop/IEF.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "fe36b24dbca83e997d1bf67ae2443656bc45dac49c3338ee9c5661016af80a13"
+  },
+  "data/fabrica_primas_prop/IEI.parquet": {
+   "filas": 4961,
+   "recortadas": 0,
+   "primera": 20070111,
+   "ultima": 20260930,
+   "sha256": "eeaf3bd4731de3b2bcb07beb3b97ff5a6e9af5a186be13eb3858be25fef40995"
+  },
+  "data/fabrica_primas_prop/JPYUSD.parquet": {
+   "filas": 4881,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "e365913387dab28e902385004540476c36ced3fd568b5bd9d4aed532f27b99a5"
+  },
+  "data/fabrica_primas_prop/LQD.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "581e392afcf1c05018c659a2d16c1e286a29a94bc25622cb2d125f3f2857fa67"
+  },
+  "data/fabrica_primas_prop/NZDUSD.parquet": {
+   "filas": 4893,
+   "recortadas": 0,
+   "primera": 20050531,
+   "ultima": 20260930,
+   "sha256": "77b431821f29213d2af917f985f452a90558271bd8397f682c241649864229c9"
+  },
+  "data/fabrica_primas_prop/QQQ.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "aed343d168e6538a932fc53fbd549d65e48cfc8fdbebb7cae42ca1070a487f75"
+  },
+  "data/fabrica_primas_prop/SHY.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "46023408194081b0b530c34965f9997df36519d0bfb84c06f50bc17af9092bbc"
+  },
+  "data/fabrica_primas_prop/SPY.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "37a03113881760a146d16656e46c210a90d1d95c4b2f9752422a1f56dea46e5b"
+  },
+  "data/fabrica_primas_prop/TLT.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "4b9918447a477635d5fe31acf335388551a10a2bb93ebe1a75744e4d63e8945b"
+  },
+  "data/fabrica_primas_prop/XLB.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "6d322c09d983692dff80a69dd143d38214e98b79be7c72c5f5cf56a6ad6ad1a4"
+  },
+  "data/fabrica_primas_prop/XLE.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "47f3ae621b9300fffaff67ceeaa09b1488cf6c48511cdecad7797d0102abde19"
+  },
+  "data/fabrica_primas_prop/XLF.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "d688e6c9883ee2cf647e4cfa10c857fa91b91bbdcc1915e2150916ce9fe002bd"
+  },
+  "data/fabrica_primas_prop/XLI.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "5316d3db65a94a6424c9d794c4318dfa94a69b4a85b22b2c9d5695ab7b062b4c"
+  },
+  "data/fabrica_primas_prop/XLK.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "6160fe4f4fc8026a211dba21992811da9e434b83b3696f3d03e75aab2ee6c692"
+  },
+  "data/fabrica_primas_prop/XLP.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "fae43d4bb555fa0d81687354a164e3c51596ac0e7e54bafac7d9d4a0adc1fee7"
+  },
+  "data/fabrica_primas_prop/XLU.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "851ade251209e665f2f195494dd9b1f5c05c26de3d94d58447f58204b5a7e5ea"
+  },
+  "data/fabrica_primas_prop/XLV.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "f885305f3aab72f32875716fc5fb077ef533f39736178e95e12e83e289bd8b29"
+  },
+  "data/fabrica_primas_prop/XLY.parquet": {
+   "filas": 5367,
+   "recortadas": 0,
+   "primera": 20050601,
+   "ultima": 20260930,
+   "sha256": "80e355b8a6619073bc718be3b05d827e0bf727b917511a80502c680164628924"
+  },
+  "data/m1nt8/cboe_volatility_daily.parquet": {
+   "filas": 5218,
+   "recortadas": 0,
+   "primera": 20060103,
+   "ultima": 20260930,
+   "sha256": "5ac6830bf38582a633c88a903637bc52e01ea0baf0cfaf6d62c13842d24020a9"
+  }
+ }
+}

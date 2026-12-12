@@ -5,10 +5,19 @@ Toda campaña nueva debe registrarse también acá (discovery_scan usa este arch
 
     python tools/registro_global.py consolidar # consolida (sin argumentos sólo muestra la ayuda: K63, 2026-11-27)
     python tools/registro_global.py --total    # imprime el total de pruebas del proyecto
+    python tools/registro_global.py --total --proyecto   # + las pruebas que agregan las otras ramas abiertas (PR hacia foundation)
     python tools/registro_global.py preregistrado <campaña> <FAMILIA> <n_pruebas> <PREREGISTRO.md>
         # la ÚNICA forma de contar una campaña fuera de la maquinaria estándar (K32): valida el pre-registro antes de registrar
+
+Ramas abiertas (2026-12-11): ese día seis ramas trabajaron en paralelo y cada una sumaba sólo sus pruebas; la subasta del Tesoro
+quedó contada en dos familias de dos ramas. `vista_proyecto()` suma, sin escribir nada, las filas que las ramas abiertas agregan a
+este registro y que la rama propia todavía no tiene (una vez por campaña). `preregistrado` la imprime al contar. El archivo sigue
+siendo el de la rama: las filas ajenas entran cuando su rama se integra, así no se cuentan dos veces.
 """
 import json
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +36,69 @@ def preregistrado(campania, familia, n, prereg):
     from edgelab.research.preflight import validar_preregistro
     if (mal := validar_preregistro(prereg)): raise SystemExit(f"no se cuenta {campania}: " + "; ".join(mal))
     nuevo = TrialRegistry(GLOBAL).ensure(campania, familia, int(n), str(prereg)); print("registrada" if nuevo else "ya estaba", campania, n)
+    print(linea_proyecto(vista_proyecto()))
+
+
+RUTA_REL = "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl"
+
+
+def _filas(texto: str) -> list:
+    out = []
+    for l in texto.splitlines():
+        try: out.append(json.loads(l)) if l.strip() else None
+        except ValueError: pass
+    return out
+
+
+def _gh(ruta: str, crudo: bool = False):
+    if not shutil.which("gh"): raise RuntimeError("sin gh")
+    r = subprocess.run(["gh", "api", ruta] + (["-H", "Accept: application/vnd.github.raw"] if crudo else []),
+                       capture_output=True, text=True, timeout=30, encoding="utf-8")
+    if r.returncode: raise RuntimeError(r.stderr.strip()[:120])
+    return r.stdout if crudo else json.loads(r.stdout)
+
+
+def fuente_gh(base: str = "foundation/f0b-compatibility-probe") -> list:
+    """Registro global de cada PR abierto hacia `base`, leído en la punta de su rama: [{pr, rama, filas}]. Sólo lee."""
+    r = subprocess.run(["git", "remote", "get-url", "origin"], cwd=REPO, capture_output=True, text=True)
+    m = re.search(r"github\.com[:/]([^/]+/[^/.\s]+)", r.stdout); repo = m.group(1) if m else "Nicodelcampo/EdgeLab"
+    out = []
+    for pr in _gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100"):
+        try: texto = _gh(f"repos/{repo}/contents/{RUTA_REL}?ref={pr['head']['sha']}", crudo=True)
+        except RuntimeError: continue                      # la rama no tiene el archivo
+        out.append({"pr": pr["number"], "rama": pr["head"]["ref"], "filas": _filas(texto)})
+    return out
+
+
+def vista_proyecto(fuente=None, registro: Path | None = None) -> dict:
+    """Multiplicidad del proyecto: la rama propia más las campañas que sólo existen en otras ramas abiertas (cada campaña una vez,
+    la primera rama que la trae). No escribe. Sin red o sin gh devuelve la de la rama con `ramas_consultadas=False` y el motivo."""
+    locales = _filas((registro or GLOBAL).read_text(encoding="utf-8"))
+    vistas = {r["campaign_id"] for r in locales}
+    base = dict(campanias=len(vistas), pruebas=sum(int(r["n_trials"]) for r in locales))
+    try: prs = (fuente or fuente_gh)()
+    except Exception as e:
+        return dict(rama_propia=base, ramas=[], ramas_consultadas=False, motivo=str(e)[:120],
+                    pruebas_proyecto=base["pruebas"], campanias_proyecto=base["campanias"])
+    ramas = []
+    for pr in prs:
+        nuevas = []
+        for r in pr["filas"]:
+            if r.get("campaign_id") in vistas: continue
+            vistas.add(r["campaign_id"]); nuevas.append(r)
+        if nuevas:
+            ramas.append(dict(pr=pr["pr"], rama=pr["rama"], campanias=len(nuevas), pruebas=sum(int(r["n_trials"]) for r in nuevas),
+                              familias=sorted({r["family_id"] for r in nuevas}), notas=[r.get("note", "") for r in nuevas]))
+    extra = sum(r["pruebas"] for r in ramas)
+    return dict(rama_propia=base, ramas=ramas, ramas_consultadas=True,
+                pruebas_proyecto=base["pruebas"] + extra, campanias_proyecto=base["campanias"] + sum(r["campanias"] for r in ramas))
+
+
+def linea_proyecto(v: dict) -> str:
+    if not v["ramas_consultadas"]:
+        return f"proyecto: {v['pruebas_proyecto']} pruebas sólo de esta rama (otras ramas sin consultar: {v['motivo']})"
+    otras = ", ".join(f"PR {r['pr']} +{r['pruebas']} ({', '.join(r['familias'][:4])})" for r in v["ramas"]) or "ninguna suma"
+    return f"proyecto: {v['pruebas_proyecto']} pruebas en {v['campanias_proyecto']} campañas (esta rama {v['rama_propia']['pruebas']}; otras ramas abiertas: {otras})"
 
 
 def exigir_contada(prereg) -> None:
@@ -45,6 +117,8 @@ def main():
         print(__doc__)
         raise SystemExit(2)
     g = TrialRegistry(GLOBAL)
+    if "--proyecto" in sys.argv:
+        v = vista_proyecto(); print(json.dumps(v, ensure_ascii=False)); print(linea_proyecto(v)); return
     if "--total" not in sys.argv:
         for f in sorted((REPO / "docs" / "research").glob("*/trial_registry.jsonl")):
             for line in f.read_text().splitlines():
