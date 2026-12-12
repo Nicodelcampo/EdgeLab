@@ -90,6 +90,8 @@ def medidas_lote(celdas: list[dict], ev: dict, familia: bool = True, n_ev_min: i
 
 
 def calendario(dias: np.ndarray) -> np.ndarray:
+    """Sesiones hábiles de los meses en que la tanda tiene operaciones (DESC alterna bloques con REP, que no se leen: esos meses no
+    son sesiones de la muestra), más los días con operaciones."""
     f = lambda v: np.datetime64(f"{v // 10000:04d}-{v // 100 % 100:02d}-{v % 100:02d}", "D")
     try:
         hab = np.arange(f(int(dias.min())), f(int(dias.max())) + np.timedelta64(1, "D"), dtype="datetime64[D]")
@@ -97,6 +99,7 @@ def calendario(dias: np.ndarray) -> np.ndarray:
         hab = np.array([int(str(h).replace("-", "")) for h in hab], np.int64)
     except ValueError:
         hab = np.zeros(0, np.int64)
+    hab = hab[np.isin(hab // 100, np.unique(np.asarray(dias, np.int64) // 100))]
     return np.union1d(hab, dias)
 
 
@@ -130,20 +133,12 @@ def _caminos(D: np.ndarray, H: int, rng, idx=None) -> np.ndarray:
     return D[pos]
 
 
-def meses_activos(dias: np.ndarray) -> int:
-    """Meses calendario entre la primera y la última operación (la frecuencia de una celda se mide en su propio tramo)."""
-    d = np.asarray(dias, np.int64)
-    if not len(d):
-        return 1
-    a, b = int(d.min()) // 100, int(d.max()) // 100
-    return (b // 100 - a // 100) * 12 + (b % 100 - a % 100) + 1
-
-
-def riesgo(w: np.ndarray, S: np.ndarray, N: np.ndarray, dias: np.ndarray, media_post: np.ndarray, dd_max: float = 8.0,
+def riesgo(w: np.ndarray, S: np.ndarray, N: np.ndarray, dias: np.ndarray, media_post: np.ndarray, ops_mes: np.ndarray,
+           dd_max: float = 8.0,
            semilla: int = SEMILLA, meses_min: int = 36) -> dict:
     """R por mes esperado (posterior) y en muestra, chance de pérdida a 24 meses, caída a 742 sesiones: conjunta e independiente.
 
-    Cada celda rinde con su frecuencia en su propio tramo (operaciones / meses entre la primera y la última). El bootstrap usa la
+    Cada celda rinde con su frecuencia medida en el lote (`ops_mes`, operaciones por mes de muestra). El bootstrap usa la
     ventana en que operan TODAS las celdas con peso (así el factor común se mide con todas presentes); si esa ventana tiene menos de
     `meses_min` meses, usa toda la muestra."""
     from edgelab.generador_prior import cartera_debil as C
@@ -151,7 +146,7 @@ def riesgo(w: np.ndarray, S: np.ndarray, N: np.ndarray, dias: np.ndarray, media_
     if not len(sel):
         return dict(celdas=0, r_mes_post=0.0, r_mes_muestra=0.0)
     activos = [dias[N[i] > 0] for i in sel]
-    frec = np.array([N[i].sum() / meses_activos(d) for i, d in zip(sel, activos)])     # operaciones por mes en su tramo
+    frec = np.asarray(ops_mes, float)[sel]
     lo, hi = max(int(d.min()) for d in activos), min(int(d.max()) for d in activos)
     cal_todo = calendario(dias)
     cal = cal_todo[(cal_todo >= lo) & (cal_todo <= hi)] if hi > lo else cal_todo
@@ -187,13 +182,13 @@ def riesgo(w: np.ndarray, S: np.ndarray, N: np.ndarray, dias: np.ndarray, media_
     return out
 
 
-def chance_confirmar(m: float, se: float, n: int, meses_muestra: float, fric: float, pi: float, m_celdas: int) -> dict:
+def chance_confirmar(m: float, se: float, n: int, ops_mes: float, fric: float, pi: float, m_celdas: int) -> dict:
     """Chance aproximada de confirmar a los 24 meses de forward con BH q 0,08 (PR 225): prueba z unilateral sobre la media de R neto
     por operación, con el error de la muestra llevado a las operaciones de 24 meses, sobre la posterior de la mezcla."""
     from edgelab.generador_prior import cartera_debil as C
     post = C.posterior_mezcla(np.array([m]), np.array([se]), np.array([fric]), pi)
     p1, m1, v1 = float(post["p_real"][0]), float(post["media_real"][0]), float(post["var_real"][0])
-    n24 = n / meses_muestra * MESES_CONF
+    n24 = ops_mes * MESES_CONF
     se24 = se * sqrt(n / n24)
     res = {}
     for nombre, alfa in (("alfa_q", Q_CONF), ("alfa_q_sobre_m", Q_CONF / max(m_celdas, 1))):
@@ -213,6 +208,8 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
     dd = U.dd_max_config() if dd_max is None else dd_max
     med_sep, _ = medidas_lote(celdas, ev, familia=False)
     ids = [m.candidata.id for m in med_sep]
+    ops_mes = {c["id"]: float(c.get("eventos_mes") or 0.0) for c in celdas}       # frecuencia medida en el lote (meses de DESC)
+    om = np.array([ops_mes[i] for i in ids])
     S, N = U._matrices(med_sep)
     m_s, se_s, n_s = C.media_y_error(S, N)
     dias = np.unique(np.concatenate([m.dia for m in med_sep]))
@@ -240,12 +237,12 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
     salida = dict(
         creencia_ibs={i: dict(media_muestra=round(float(m_s[j]), 4), t=round(float(m_s[j] / se_s[j]), 2) if se_s[j] > 0 else 0.0,
                               media_post=round(float(creencia[j]), 4)) for j, i in enumerate(ids) if i in FAMILIA_IBS},
-        antes=dict(pesos=dict(ANTES), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, N, dias, creencia, dd),
-                   r_mes_que_prometia=riesgo(w_a, S, N, dias, np.array([ANTES_MEDIA_POST.get(i, 0.0) for i in ids]), dd)["r_mes_post"]),
+        antes=dict(pesos=dict(ANTES), suma=float(w_a.sum()), riesgo=riesgo(w_a, S, N, dias, creencia, om, dd),
+                   r_mes_que_prometia=riesgo(w_a, S, N, dias, np.array([ANTES_MEDIA_POST.get(i, 0.0) for i in ids]), om, dd)["r_mes_post"]),
         regla_final_sueltas=dict(k=len(med_sep), regla=rs["filas"][0]["regla"], pi=rs["filas"][0]["pi"], escala=rs["escala"],
                                  pesos={f["id"]: round(f["peso"], 4) for f in rs["filas"] if f["opera"]},
                                  p_real_ibs={f["id"]: round(f["p_real"], 3) for f in rs["filas"] if f["id"] in FAMILIA_IBS},
-                                 suma=float(rs["w"].sum()), riesgo=riesgo(rs["w"], S, N, dias, creencia, dd)),
+                                 suma=float(rs["w"].sum()), riesgo=riesgo(rs["w"], S, N, dias, creencia, om, dd)),
         despues=dict(
             k=len(med_f), regla=fam["regla"], pi=fam["pi"], escala=rf["escala"],
             escala_contratos=escala_contratos, suma_por_contrato=float(w_desp.sum()), suma_ideas=float(rf["w"].sum() * escala_contratos),
@@ -256,10 +253,10 @@ def evaluar(celdas: list[dict], ev: dict, dd_max: float | None = None) -> dict:
                         n=f["n"], piso=f["piso"], techo=f["techo"]) for f in rf["filas"] if f["opera"]],
             papel=[dict(id=f["id"], n=f["n"], media=round(f["media_muestra"], 4), p_real=round(f["p_real"], 3), piso=f["piso"],
                         techo=f["techo"]) for f in rf["filas"] if f.get("papel")],
-            riesgo=riesgo(w_desp, S, N, dias, creencia, dd),
-            confirmacion_ibs=chance_confirmar(float(m_f[i_f]), float(se_f[i_f]), fam["n"], meses_activos(med_f[i_f].dia),
+            riesgo=riesgo(w_desp, S, N, dias, creencia, om, dd),
+            confirmacion_ibs=chance_confirmar(float(m_f[i_f]), float(se_f[i_f]), fam["n"], float(sum(ops_mes[i] for i in FAMILIA_IBS if i in ops_mes)),
                                               med_f[i_f].fric, fam["pi"], max(sum(f["opera"] for f in rf["filas"]), 1)),
-            confirmacion_contratos={i: chance_confirmar(float(m_s[j]), float(se_s[j]), int(n_s[j]), meses_activos(med_sep[j].dia),
+            confirmacion_contratos={i: chance_confirmar(float(m_s[j]), float(se_s[j]), int(n_s[j]), float(ops_mes[i]),
                                                         med_sep[j].fric, fam["pi"], max(int((w_desp > 0).sum()), 1))
                                     for j, i in enumerate(ids) if i in FAMILIA_IBS}))
     return salida
