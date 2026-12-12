@@ -16,6 +16,7 @@ Los resultados salen por el registro del notebook entre marcadores (la salida no
 """
 from __future__ import annotations
 
+import ast
 import inspect
 import json
 import sys
@@ -93,6 +94,32 @@ principal()
 '''
 
 
+def podar(mod, quedan=None) -> str:
+    """Fuente del módulo con sólo las funciones y clases que el cuaderno usa (más las constantes que ellas nombran), sin docstrings ni
+    comentarios: el cuaderno queda legible y chico. `quedan=None` deja el módulo entero."""
+    arbol = ast.parse(inspect.getsource(mod))
+    if quedan is not None:
+        defs = [n for n in arbol.body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name in quedan]
+        otros = [n for n in arbol.body if isinstance(n, (ast.Assign, ast.AnnAssign))]
+        usados = {x.id for d in defs for x in ast.walk(d) if isinstance(x, ast.Name)}
+        quedan_a, cambio = [], True
+        while cambio:
+            cambio = False
+            for n in otros:
+                if n in quedan_a:
+                    continue
+                dest = {x.id for t in (n.targets if isinstance(n, ast.Assign) else [n.target]) for x in ast.walk(t) if isinstance(x, ast.Name)}
+                if dest & usados:
+                    quedan_a.append(n); usados |= {x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)}; cambio = True
+        arbol.body = [n for n in arbol.body if isinstance(n, (ast.Import, ast.ImportFrom)) or n in defs or n in quedan_a]
+    return corrida._limpio(ast.unparse(arbol))
+
+
+QUEDAN_CC = ("fecha_operativa", "_fecha", "resumen_sesiones", "_pctl_previo", "_bloques", "_ventana_contigua", "_previo", "_bool",
+             "condiciones_mercado")
+QUEDAN_BANCO = ("Panel", "_cortes_desc", "armar_panel", "Ops", "_acum", "rendimiento", "bh", "e0")
+
+
 def armar(clases=LOTE_A) -> str:
     mercados = [m for c in clases for m in E.CLASES[c]]
     costos = {m: round(v, 10) for m, v in corredor.costos_pts().items() if m in mercados}
@@ -105,11 +132,11 @@ def armar(clases=LOTE_A) -> str:
               f"COSTOS = {costos!r}",
               f"CLASES_LOTE = {tuple(clases)!r}",
               f"SEMILLA = {SEMILLA}",
-              f"SRC_ROLL = {json.dumps(lectura.fuente(roll_nt8))}",
-              f"SRC_T = {json.dumps(corrida.fuente_t())}",
-              f"SRC_CC = {json.dumps(corrida._limpio(inspect.getsource(CC)))}",
-              f"SRC_BANCO = {json.dumps(corrida._limpio(inspect.getsource(B)))}",
-              f"SRC_E0 = {json.dumps(corrida._limpio(inspect.getsource(E)))}",
+              corrida._literal("SRC_ROLL", lectura.fuente(roll_nt8)),
+              corrida._literal("SRC_T", corrida.fuente_t()),
+              corrida._literal("SRC_CC", podar(CC, QUEDAN_CC)),
+              corrida._literal("SRC_BANCO", podar(B, QUEDAN_BANCO)),
+              corrida._literal("SRC_E0", podar(E)),
               lector, CUERPO]
     txt = "\n".join(partes)
     assert not lectura.PALABRAS_VEDADAS.search(txt), lectura.PALABRAS_VEDADAS.search(txt)
