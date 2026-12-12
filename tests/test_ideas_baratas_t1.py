@@ -75,3 +75,22 @@ def test_lote8_estrategias_congelado():
     assert fuera == {"GOTOBI__CRUCES_YEN", "GOTOBI_REVERSO__USDJPY", "U1_CRUZADO__ES", "TT__DE40"} and not fuera & set(ids)
     assert all(e.entrada and e.salida and e.stop and e.horario and e.costo and e.datos for e in sel)
     assert not any("YEN" in i or "USDJPY" in i for i in ids)          # el gotobi no paga 2 × costo
+
+
+def test_lote9_intradia_congelado():
+    """Lote 9 (2026-12-12): siete estrategias intradía sin IBS, 6 pruebas nuevas; los descartes por NO_REPETIR quedan con su motivo."""
+    from edgelab.generador_prior import lote9_intradia as L
+    sel = L.seleccion()
+    ids = [e.id for e in sel]
+    assert len(sel) == 7 and L.pruebas_nuevas() == 6
+    assert ids[:3] == ["T__ES_YM", "FRANKLIN__EMD_COSTO_REAL", "R_ATRPHASE__ES_YM"]
+    assert not any("IBS" in i for i in ids)
+    fuera = {e.id: e.motivo_fuera for e in L.pozo() if e.motivo_fuera}
+    for i, f in (("MOMENTUM_ULTIMA_MEDIA_HORA", "F-EOD-MOM-M1-FRICCION"), ("Z__RTY_REP", "F-Z-RTY-REP-COLAPSA"),
+                 ("FRANKLIN__VOL_ALTA", "F-FRANKLIN-FILTRO-ATR-NO-SIRVE-POR-MES"), ("ORB30_TRAS_NR7", "F-MOTOR-PROP-RETIROS"),
+                 ("INTRADIA_EUROPA_ASIA", "F-TR-NO-TRANSFIERE-EUROPA"),
+                 ("LUXIMB_FADE__STOP_AMPLIO", "F-LUXIMB-EJECUCION-TIMING")):
+        assert f in fuera[i]
+    for e in sel:
+        assert all(getattr(e, c) for c in ("mercado", "senal", "entrada", "salida", "stop", "horario", "costo", "datos", "lectura"))
+    assert {e.id for e in sel if e.datos.startswith("forward")} == {"C2VZ_GLOBEX__STOP_ANCHO"}
