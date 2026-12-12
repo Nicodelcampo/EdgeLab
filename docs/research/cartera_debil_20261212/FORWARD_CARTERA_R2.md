@@ -28,8 +28,8 @@ Pesos de `cartera_provisional_r2_desc_rep.json` (regla BAYES_APRENDIDO, k 29, π
   que se suma tarde intercala sus operaciones por fecha (el freno se recalcula entero cada semana).
 - ROLO_INDICES en HG y CL quedan fuera: sin ticks en el registrador, peso conjunto 0,021 y P(real) 0,43 y 0,28.
 
-## Pendiente de Nico
-Sumar EMD (E-mini S&P MidCap 400) al registrador de NT8: que NT8 guarde sus ticks en `tick_live` (y, si se puede, la historia desde
-2026-10-01 en `tick_history`). El cambio de código (EMD en `INSTRUMENTOS` de `tools/nt8_sellado_diario.py` y su tick de 0,1) lo deja
-listo un agente cuando Nico diga que sí. Sin eso la familia corre con ES, YM y
-RTY: tres cuartos del riesgo previsto y la misma regla.
+## EMD (2026-12-12, Nico: «Sumar EMD»)
+El cambio en el registrador está en el PR 227 (`claude/nt8-sellado-emd-20261212`): EMD en `INSTRUMENTOS`, tick 0,1 y 60 min de
+tolerancia a la apertura (EMD es fino de noche). Falta que Nico lo aplique en la PC con NT8 y baje la historia de EMD desde el
+2026-10-01 con EdgeLab Tick History Sellado (pasos en `docs/infra/LOGGER_NT8_DIARIO.md` § «Sumar EMD»). Mientras tanto la familia
+corre con ES, YM y RTY; EMD se suma solo cuando aparecen sus archivos, intercalado por fecha.
