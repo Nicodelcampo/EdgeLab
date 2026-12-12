@@ -43,7 +43,7 @@ MAX_SIN_DEFINIR = 0.20
 MIN_OPS = 100
 MIN_FRAC_MESES = 0.40
 N_PLACEBO = 300
-MOMENTOS = ("calendario", "cierre_previo", "apertura_ny", "entrada")
+MOMENTOS = ("calendario", "cierre_previo", "apertura_ny", "rango_inicial", "entrada")   # rango_inicial: velas <= 10:30 NY (2026-12-12)
 
 
 # ----------------------------------------------------------------------------------------------------------- operaciones
@@ -70,7 +70,7 @@ def disponible(momento: str, sesion: np.ndarray, ts_entrada: pd.Series) -> np.nd
     n = len(sesion)
     if momento in ("calendario", "cierre_previo", "entrada"): return np.ones(n, bool)
     dia = pd.to_datetime(pd.Series(sesion).astype(str), format="%Y%m%d").to_numpy()
-    limite = pd.to_datetime(dia) + pd.Timedelta(hours=9, minutes=31)
+    limite = pd.to_datetime(dia) + (pd.Timedelta(hours=10, minutes=31) if momento == "rango_inicial" else pd.Timedelta(hours=9, minutes=31))
     return (pd.to_datetime(ts_entrada).to_numpy() >= limite.to_numpy())
 
 
