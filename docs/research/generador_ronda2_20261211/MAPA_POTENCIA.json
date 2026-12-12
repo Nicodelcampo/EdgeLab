@@ -1,0 +1,1504 @@
+{
+ "sesiones_desc": 3060,
+ "dias": 2655,
+ "meses": 130,
+ "desde": 20080204,
+ "hasta": 20260731,
+ "canastas": {
+  "clase:Energy": {
+   "mercados": [
+    "CL",
+    "NG"
+   ],
+   "n_efectivo": 1.9591421102774342,
+   "ganancia_varianza": 1.7479314833178647,
+   "rho_media": 0.144412569772771,
+   "dias_completos": 2243
+  },
+  "clase:Equity_US": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY",
+    "EMD"
+   ],
+   "n_efectivo": 1.280180380304027,
+   "ganancia_varianza": 1.1598145142054412,
+   "rho_media": 0.8492093732187718,
+   "dias_completos": 1211
+  },
+  "clase:FX": {
+   "mercados": [
+    "6E",
+    "6B"
+   ],
+   "n_efectivo": 1.4172953118556,
+   "ganancia_varianza": 1.218620791826054,
+   "rho_media": 0.64120083734251,
+   "dias_completos": 2440
+  },
+  "clase:Metals": {
+   "mercados": [
+    "GC",
+    "SI",
+    "HG"
+   ],
+   "n_efectivo": 1.9041453899721892,
+   "ganancia_varianza": 1.5105873661030327,
+   "rho_media": 0.4910245068350892,
+   "dias_completos": 1928
+  },
+  "clase:Rates": {
+   "mercados": [
+    "ZN",
+    "ZB"
+   ],
+   "n_efectivo": 1.06996896152069,
+   "ganancia_varianza": 1.0350307927993638,
+   "rho_media": 0.9323159874727732,
+   "dias_completos": 2160
+  },
+  "todas": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY",
+    "EMD",
+    "ZN",
+    "ZB",
+    "6E",
+    "6B",
+    "GC",
+    "SI",
+    "HG",
+    "CL",
+    "NG"
+   ],
+   "n_efectivo": 5.046290469045401,
+   "ganancia_varianza": 3.4310311275326444,
+   "rho_media": 0.20939690018054855,
+   "dias_completos": 865
+  },
+  "una_por_clase": {
+   "mercados": [
+    "CL",
+    "ES",
+    "6E",
+    "GC",
+    "ZN"
+   ],
+   "n_efectivo": 4.1571272243751896,
+   "ganancia_varianza": 3.4816307760199274,
+   "rho_media": 0.10324027189385761,
+   "dias_completos": 2153
+  }
+ },
+ "correlacion": {
+  "ES": {
+   "ES": 1.0,
+   "NQ": 0.92,
+   "YM": 0.933,
+   "RTY": 0.815,
+   "EMD": 0.891,
+   "ZN": -0.257,
+   "ZB": -0.21,
+   "6E": 0.153,
+   "6B": 0.271,
+   "GC": 0.006,
+   "SI": 0.136,
+   "HG": 0.316,
+   "CL": 0.285,
+   "NG": 0.029
+  },
+  "NQ": {
+   "ES": 0.92,
+   "NQ": 1.0,
+   "YM": 0.803,
+   "RTY": 0.715,
+   "EMD": 0.791,
+   "ZN": -0.218,
+   "ZB": -0.165,
+   "6E": 0.134,
+   "6B": 0.239,
+   "GC": -0.002,
+   "SI": 0.119,
+   "HG": 0.277,
+   "CL": 0.229,
+   "NG": 0.014
+  },
+  "YM": {
+   "ES": 0.933,
+   "NQ": 0.803,
+   "YM": 1.0,
+   "RTY": 0.801,
+   "EMD": 0.865,
+   "ZN": -0.272,
+   "ZB": -0.231,
+   "6E": 0.146,
+   "6B": 0.257,
+   "GC": -0.003,
+   "SI": 0.126,
+   "HG": 0.306,
+   "CL": 0.272,
+   "NG": 0.027
+  },
+  "RTY": {
+   "ES": 0.815,
+   "NQ": 0.715,
+   "YM": 0.801,
+   "RTY": 1.0,
+   "EMD": 0.957,
+   "ZN": -0.111,
+   "ZB": -0.09,
+   "6E": 0.146,
+   "6B": 0.254,
+   "GC": 0.075,
+   "SI": 0.171,
+   "HG": 0.336,
+   "CL": 0.182,
+   "NG": 0.044
+  },
+  "EMD": {
+   "ES": 0.891,
+   "NQ": 0.791,
+   "YM": 0.865,
+   "RTY": 0.957,
+   "EMD": 1.0,
+   "ZN": -0.254,
+   "ZB": -0.208,
+   "6E": 0.14,
+   "6B": 0.246,
+   "GC": 0.007,
+   "SI": 0.138,
+   "HG": 0.311,
+   "CL": 0.301,
+   "NG": 0.04
+  },
+  "ZN": {
+   "ES": -0.257,
+   "NQ": -0.218,
+   "YM": -0.272,
+   "RTY": -0.111,
+   "EMD": -0.254,
+   "ZN": 1.0,
+   "ZB": 0.932,
+   "6E": 0.133,
+   "6B": 0.059,
+   "GC": 0.33,
+   "SI": 0.162,
+   "HG": -0.063,
+   "CL": -0.221,
+   "NG": -0.027
+  },
+  "ZB": {
+   "ES": -0.21,
+   "NQ": -0.165,
+   "YM": -0.231,
+   "RTY": -0.09,
+   "EMD": -0.208,
+   "ZN": 0.932,
+   "ZB": 1.0,
+   "6E": 0.096,
+   "6B": 0.013,
+   "GC": 0.302,
+   "SI": 0.136,
+   "HG": -0.089,
+   "CL": -0.226,
+   "NG": -0.031
+  },
+  "6E": {
+   "ES": 0.153,
+   "NQ": 0.134,
+   "YM": 0.146,
+   "RTY": 0.146,
+   "EMD": 0.14,
+   "ZN": 0.133,
+   "ZB": 0.096,
+   "6E": 1.0,
+   "6B": 0.641,
+   "GC": 0.363,
+   "SI": 0.357,
+   "HG": 0.276,
+   "CL": 0.103,
+   "NG": 0.045
+  },
+  "6B": {
+   "ES": 0.271,
+   "NQ": 0.239,
+   "YM": 0.257,
+   "RTY": 0.254,
+   "EMD": 0.246,
+   "ZN": 0.059,
+   "ZB": 0.013,
+   "6E": 0.641,
+   "6B": 1.0,
+   "GC": 0.307,
+   "SI": 0.338,
+   "HG": 0.287,
+   "CL": 0.191,
+   "NG": 0.048
+  },
+  "GC": {
+   "ES": 0.006,
+   "NQ": -0.002,
+   "YM": -0.003,
+   "RTY": 0.075,
+   "EMD": 0.007,
+   "ZN": 0.33,
+   "ZB": 0.302,
+   "6E": 0.363,
+   "6B": 0.307,
+   "GC": 1.0,
+   "SI": 0.79,
+   "HG": 0.287,
+   "CL": 0.137,
+   "NG": 0.034
+  },
+  "SI": {
+   "ES": 0.136,
+   "NQ": 0.119,
+   "YM": 0.126,
+   "RTY": 0.171,
+   "EMD": 0.138,
+   "ZN": 0.162,
+   "ZB": 0.136,
+   "6E": 0.357,
+   "6B": 0.338,
+   "GC": 0.79,
+   "SI": 1.0,
+   "HG": 0.396,
+   "CL": 0.204,
+   "NG": 0.067
+  },
+  "HG": {
+   "ES": 0.316,
+   "NQ": 0.277,
+   "YM": 0.306,
+   "RTY": 0.336,
+   "EMD": 0.311,
+   "ZN": -0.063,
+   "ZB": -0.089,
+   "6E": 0.276,
+   "6B": 0.287,
+   "GC": 0.287,
+   "SI": 0.396,
+   "HG": 1.0,
+   "CL": 0.265,
+   "NG": 0.057
+  },
+  "CL": {
+   "ES": 0.285,
+   "NQ": 0.229,
+   "YM": 0.272,
+   "RTY": 0.182,
+   "EMD": 0.301,
+   "ZN": -0.221,
+   "ZB": -0.226,
+   "6E": 0.103,
+   "6B": 0.191,
+   "GC": 0.137,
+   "SI": 0.204,
+   "HG": 0.265,
+   "CL": 1.0,
+   "NG": 0.144
+  },
+  "NG": {
+   "ES": 0.029,
+   "NQ": 0.014,
+   "YM": 0.027,
+   "RTY": 0.044,
+   "EMD": 0.04,
+   "ZN": -0.027,
+   "ZB": -0.031,
+   "6E": 0.045,
+   "6B": 0.048,
+   "GC": 0.034,
+   "SI": 0.067,
+   "HG": 0.057,
+   "CL": 0.144,
+   "NG": 1.0
+  }
+ },
+ "potencia": [
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.1,
+   "sharpe_anual_mediano": 0.10087572682285864
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.08,
+   "sharpe_anual_mediano": 0.10310329498878024
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.09,
+   "sharpe_anual_mediano": 0.07357000512080555
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.099,
+   "sharpe_anual_mediano": 0.10391920423783876
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.088,
+   "sharpe_anual_mediano": 0.10668443562325239
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.126,
+   "sharpe_anual_mediano": 0.12780568549359073
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.1,
+   "sharpe_anual_mediano": 0.09738403311115401
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.102,
+   "sharpe_anual_mediano": 0.12108668334674616
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.12,
+   "sharpe_anual_mediano": 0.1251853459926116
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.088,
+   "sharpe_anual_mediano": 0.08950859849174417
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.14,
+   "sharpe_anual_mediano": 0.18970298834511456
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.076,
+   "sharpe_anual_mediano": 0.07392502028574087
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.061,
+   "sharpe_anual_mediano": 0.02252344748896038
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.05,
+   "potencia": 0.054,
+   "sharpe_anual_mediano": 0.0023025031723850403
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.175,
+   "sharpe_anual_mediano": 0.2012970682831312
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.191,
+   "sharpe_anual_mediano": 0.22162586915620724
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.139,
+   "sharpe_anual_mediano": 0.1809337430580699
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.156,
+   "sharpe_anual_mediano": 0.1910497537265966
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.147,
+   "sharpe_anual_mediano": 0.18419620661042843
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.205,
+   "sharpe_anual_mediano": 0.24068876354592578
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.174,
+   "sharpe_anual_mediano": 0.20716799460415508
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.181,
+   "sharpe_anual_mediano": 0.23452566706667619
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.192,
+   "sharpe_anual_mediano": 0.20693308391709508
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.162,
+   "sharpe_anual_mediano": 0.20207954301549522
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.358,
+   "sharpe_anual_mediano": 0.39456595563999736
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.137,
+   "sharpe_anual_mediano": 0.14099268393001685
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.077,
+   "sharpe_anual_mediano": 0.05348320679487348
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.1,
+   "potencia": 0.047,
+   "sharpe_anual_mediano": 0.009855599633645566
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.362,
+   "sharpe_anual_mediano": 0.3967975195395824
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.357,
+   "sharpe_anual_mediano": 0.4045047451942372
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.339,
+   "sharpe_anual_mediano": 0.3775184985920541
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.349,
+   "sharpe_anual_mediano": 0.3968366678458314
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.367,
+   "sharpe_anual_mediano": 0.4094466863076295
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.467,
+   "sharpe_anual_mediano": 0.4809977890756737
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.396,
+   "sharpe_anual_mediano": 0.4200857014298247
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.429,
+   "sharpe_anual_mediano": 0.4449086954747761
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.443,
+   "sharpe_anual_mediano": 0.45936413248718533
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.38,
+   "sharpe_anual_mediano": 0.41392297470332734
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.767,
+   "sharpe_anual_mediano": 0.7326025190791166
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.212,
+   "sharpe_anual_mediano": 0.23870181938442553
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.113,
+   "sharpe_anual_mediano": 0.13254504074065976
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 0.4,
+   "efecto_desvios": 0.2,
+   "potencia": 0.048,
+   "sharpe_anual_mediano": 0.012615637699621485
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.11,
+   "sharpe_anual_mediano": 0.14534291913737046
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.132,
+   "sharpe_anual_mediano": 0.16658518612770096
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.115,
+   "sharpe_anual_mediano": 0.15200472052796538
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.114,
+   "sharpe_anual_mediano": 0.15548334185552715
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.134,
+   "sharpe_anual_mediano": 0.15150193875167195
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.135,
+   "sharpe_anual_mediano": 0.19104715399852346
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.113,
+   "sharpe_anual_mediano": 0.1431710809706356
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.139,
+   "sharpe_anual_mediano": 0.1824190380912698
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.165,
+   "sharpe_anual_mediano": 0.19538234673937355
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.113,
+   "sharpe_anual_mediano": 0.15317401023254243
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.261,
+   "sharpe_anual_mediano": 0.3205015474722007
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.1,
+   "sharpe_anual_mediano": 0.09481481008307927
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.068,
+   "sharpe_anual_mediano": 0.051136739480452637
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.048,
+   "sharpe_anual_mediano": -0.004284522731006858
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.237,
+   "sharpe_anual_mediano": 0.2662093028836066
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.271,
+   "sharpe_anual_mediano": 0.30694235945121695
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.236,
+   "sharpe_anual_mediano": 0.28831918647328514
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.265,
+   "sharpe_anual_mediano": 0.3245512025758047
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.263,
+   "sharpe_anual_mediano": 0.31728170040183795
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.331,
+   "sharpe_anual_mediano": 0.3777330893941465
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.264,
+   "sharpe_anual_mediano": 0.30840810899540244
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.283,
+   "sharpe_anual_mediano": 0.3373145189977085
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.332,
+   "sharpe_anual_mediano": 0.38352457440260257
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.29,
+   "sharpe_anual_mediano": 0.33275798179453514
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.611,
+   "sharpe_anual_mediano": 0.5861413358075266
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.154,
+   "sharpe_anual_mediano": 0.20698440996215678
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.082,
+   "sharpe_anual_mediano": 0.10139513940531437
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.055,
+   "sharpe_anual_mediano": -0.005641891605657033
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.593,
+   "sharpe_anual_mediano": 0.5723303779524016
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.666,
+   "sharpe_anual_mediano": 0.6361705032128363
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.611,
+   "sharpe_anual_mediano": 0.5862268589312005
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.649,
+   "sharpe_anual_mediano": 0.6167284561130201
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.67,
+   "sharpe_anual_mediano": 0.6220246708682111
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.799,
+   "sharpe_anual_mediano": 0.7455340718820809
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.671,
+   "sharpe_anual_mediano": 0.6386216591187878
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.738,
+   "sharpe_anual_mediano": 0.6926350233907995
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.752,
+   "sharpe_anual_mediano": 0.7213065331492412
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.669,
+   "sharpe_anual_mediano": 0.6346469433478796
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.981,
+   "sharpe_anual_mediano": 1.1204054033810018
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.395,
+   "sharpe_anual_mediano": 0.41606572119549456
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.155,
+   "sharpe_anual_mediano": 0.1834876561402538
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 1.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.05,
+   "sharpe_anual_mediano": -0.022120533042788625
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.25,
+   "sharpe_anual_mediano": 0.2938011330036391
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.308,
+   "sharpe_anual_mediano": 0.3291125401707441
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.259,
+   "sharpe_anual_mediano": 0.2745254589366427
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.254,
+   "sharpe_anual_mediano": 0.3190116871733991
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.286,
+   "sharpe_anual_mediano": 0.321532139989119
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.363,
+   "sharpe_anual_mediano": 0.41327455383946965
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.265,
+   "sharpe_anual_mediano": 0.3101033902304154
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.3,
+   "sharpe_anual_mediano": 0.351051793461988
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.3,
+   "sharpe_anual_mediano": 0.3696636570529432
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.286,
+   "sharpe_anual_mediano": 0.3263201135446748
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.609,
+   "sharpe_anual_mediano": 0.5962048301454248
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.155,
+   "sharpe_anual_mediano": 0.22107993948630722
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.083,
+   "sharpe_anual_mediano": 0.08831816448350936
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.042,
+   "sharpe_anual_mediano": -0.012675651299270847
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.65,
+   "sharpe_anual_mediano": 0.6174897275973366
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.674,
+   "sharpe_anual_mediano": 0.6387405699628779
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.606,
+   "sharpe_anual_mediano": 0.5983591889977335
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.649,
+   "sharpe_anual_mediano": 0.6047635091528485
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.659,
+   "sharpe_anual_mediano": 0.6233269348120156
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.798,
+   "sharpe_anual_mediano": 0.7827655021873555
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.649,
+   "sharpe_anual_mediano": 0.6218266642294453
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.728,
+   "sharpe_anual_mediano": 0.6854922632051809
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.756,
+   "sharpe_anual_mediano": 0.7218921237432704
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.677,
+   "sharpe_anual_mediano": 0.642327620371324
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.988,
+   "sharpe_anual_mediano": 1.1849336928812901
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.368,
+   "sharpe_anual_mediano": 0.4201395770203535
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.146,
+   "sharpe_anual_mediano": 0.17619281137580695
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.05,
+   "sharpe_anual_mediano": -0.001235343256701792
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.99,
+   "sharpe_anual_mediano": 1.1620170920157395
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.993,
+   "sharpe_anual_mediano": 1.2439782774794086
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.983,
+   "sharpe_anual_mediano": 1.15860634063175
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.985,
+   "sharpe_anual_mediano": 1.1896465846497364
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.995,
+   "sharpe_anual_mediano": 1.2469958749998478
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.531957289475196
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.995,
+   "sharpe_anual_mediano": 1.2488107885383104
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.998,
+   "sharpe_anual_mediano": 1.3759289956454344
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.4053051613798213
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.995,
+   "sharpe_anual_mediano": 1.288833826547513
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.25053410678239
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.855,
+   "sharpe_anual_mediano": 0.8323465636079146
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.328,
+   "sharpe_anual_mediano": 0.36287009197844367
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 4.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.045,
+   "sharpe_anual_mediano": 0.00688034114686353
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.664,
+   "sharpe_anual_mediano": 0.627908677162311
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.71,
+   "sharpe_anual_mediano": 0.6502775780138164
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.674,
+   "sharpe_anual_mediano": 0.6297372795662138
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.666,
+   "sharpe_anual_mediano": 0.6402966870368798
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.742,
+   "sharpe_anual_mediano": 0.6832682535255719
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.856,
+   "sharpe_anual_mediano": 0.8599602934766342
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.69,
+   "sharpe_anual_mediano": 0.6609299034635878
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.77,
+   "sharpe_anual_mediano": 0.7354442563385437
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.8,
+   "sharpe_anual_mediano": 0.7605097537790382
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.718,
+   "sharpe_anual_mediano": 0.6909634448013544
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.2286646902943898
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.422,
+   "sharpe_anual_mediano": 0.44073083309160954
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.16,
+   "sharpe_anual_mediano": 0.21038454065558615
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.05,
+   "potencia": 0.05,
+   "sharpe_anual_mediano": -0.005434754850617376
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.99,
+   "sharpe_anual_mediano": 1.245307137698965
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.3645776519242303
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.99,
+   "sharpe_anual_mediano": 1.2754534827718138
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.998,
+   "sharpe_anual_mediano": 1.294711147078801
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.998,
+   "sharpe_anual_mediano": 1.342844426387599
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.6954876873317482
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.352359258817294
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.4912017939665287
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.5391014622303987
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.3864175044134905
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.5160432983179604
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.886,
+   "sharpe_anual_mediano": 0.8680775904602831
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.36,
+   "sharpe_anual_mediano": 0.3950438245431301
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.1,
+   "potencia": 0.062,
+   "sharpe_anual_mediano": 0.021630480687020132
+  },
+  {
+   "escenario": "un_mercado:NQ",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.517946287318718
+  },
+  {
+   "escenario": "un_mercado:6E",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.6773077913030003
+  },
+  {
+   "escenario": "un_mercado:CL",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.477802103223017
+  },
+  {
+   "escenario": "un_mercado:GC",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.5720325189115743
+  },
+  {
+   "escenario": "un_mercado:ZN",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.715204474975449
+  },
+  {
+   "escenario": "misma_clase:Energy",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 3.3441264538292517
+  },
+  {
+   "escenario": "misma_clase:Equity_US",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.685680915086993
+  },
+  {
+   "escenario": "misma_clase:FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.950557313518974
+  },
+  {
+   "escenario": "misma_clase:Metals",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 3.016998470178926
+  },
+  {
+   "escenario": "misma_clase:Rates",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 2.7975358873247407
+  },
+  {
+   "escenario": "todas_efecto_en_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 4.923140962460786
+  },
+  {
+   "escenario": "todas_efecto_solo_Equity",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 1.0,
+   "sharpe_anual_mediano": 1.756506106989437
+  },
+  {
+   "escenario": "todas_efecto_solo_FX",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.822,
+   "sharpe_anual_mediano": 0.7892995836459415
+  },
+  {
+   "escenario": "nulo_todas",
+   "eventos_por_mes": 20.0,
+   "efecto_desvios": 0.2,
+   "potencia": 0.034,
+   "sharpe_anual_mediano": -0.0015639974543438327
+  }
+ ],
+ "reps": 1000,
+ "segundos": 815.843923
+}

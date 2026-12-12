@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1001 scripts.
+1021 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -217,6 +217,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/carril2_multiclase_20261130.py` | CARRIL2_MULTICLASE: reglas congeladas de Carril 2 (IBS, D7, TT, TOM) en ETF de tasas, materias primas y FX, en exceso de caja. |
 | `tools/carril2_vol_local_20261127.py` | CARRIL2-VOL-LOCAL: Corrección K61 de volatilidad implícita local en C2_VBB, C2_VZ y C2_EVRP. |
 | `tools/cartera_cripto_binance.py` | NUEVO FRENTE CRIPTO (2026-11-26): Descarga historica limpia de Binance Futures USDT-M (2020-09 -> 2026-09, |
+| `tools/cartera_debil_banco.py` | ¿Una cartera de muchas ventajas débiles, elegidas por valor esperado con prior y sin confirmación, gana neto en el forward? |
 | `tools/cartera_diaria.py` | Ciclo diario de la cartera viva (docs/CARTERA_VIVA.md). Lo corre el Debian después del cierre de CME (timer |
 | `tools/cartera_gestion_analisis.py` | Lectura de RESULTADOS_GESTION.json (kernel Kaggle edgelab-cartera-gestion-20261125) con el criterio pre-registrado |
 | `tools/cartera_lucid.py` | Cartera Lucid inverso-volatilidad (plan `docs/research/cartera_lucid_20261125/PLAN.md`). |
@@ -227,6 +228,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cartera_tanda4.py` | Tanda 4 (pre-registro docs/research/cartera_20261116/PREREGISTRO_TANDA4.md). |
 | `tools/cartera_v2_forward.py` | Seguimiento forward de la cartera v2 con e-proceso (pre-registro docs/research/cartera_20261116/PREREGISTRO_FORWARD_V2.md). |
 | `tools/carteras_locales_correlacion.py` | CARTERAS-LOCALES-CORRELACION (2026-11-26): correlación y curvas de capital de las carteras de la sesión local (INTRADIA8, INTERDIA3, |
+| `tools/catalogo_calendario_20261212.py` | Parte de calendario del catálogo de condiciones (2026-12-12), sin datos de mercado. |
 | `tools/censo_es_nq.py` | CENSO DE INTEGRIDAD para `es_full_ticks` y `nq_ticks_clean`. |
 | `tools/censo_integridad.py` | CENSO DE INTEGRIDAD — todos los días de todos los parquets. |
 | `tools/censo_prop_swing_intradia.py` | Censo Unificado Swing + Intradia y Evaluador de Cuentas Prop (FTMO Swing + Lucid). |
@@ -486,12 +488,17 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ipc_robust.py` | IPC-ROB: prueba de robustez del positivo de la etapa A 25t. Manifiesto: docs/research/MANIFIESTO_IPC_ROBUSTEZ_20260928.md. |
 | `tools/ivc_largo.py` | IVC-L: información de horizonte largo con historia de años sobre proxies ETF (manifiesto |
 | `tools/k66_remedicion_etf_20261130.py` | K66: remedición en exceso de caja de las familias en ETF (Macro RP = RP4, MVC1), sin cambiar reglas. |
+| `tools/kaggle_anuncios_macro_20261212.py` | Arma el script de Kaggle de ANUNCIOS-MACRO (pre-registro docs/research/anuncios_macro_20261212/PREREGISTRO.md). |
 | `tools/kaggle_areas/areas_main.py` | (sin docstring) |
 | `tools/kaggle_areas/construir_kernel.py` | Kernel de AREAS-EXP-1 con el empaquetador genérico (tools/kaggle_grilla/construir_kernel.py). |
 | `tools/kaggle_armar_desarrollo.py` | Arma en Kaggle los datos de desarrollo del forward (< 2026-10-01) sin la PC de Nico, y calibra. |
 | `tools/kaggle_auth.py` | Autenticación de curl contra la API de Kaggle, para los dos formatos de credencial. |
+| `tools/kaggle_carry_futuros_20261212.py` | Arma el script de Kaggle de CARRY-FUTUROS (pre-registro docs/research/carry_futuros_20261212/PREREGISTRO.md). |
 | `tools/kaggle_cartera_gestion_kernel.py` | Kernel de Kaggle: gestión del tamaño de carteras en cuentas LucidFlex (pre-registro |
+| `tools/kaggle_catalogo_condiciones_20261212.py` | Arma el script autocontenido del «catálogo de condiciones baratas» (insumo de la ronda 2 del generador, 2026-12-12) para un |
 | `tools/kaggle_cobertura_preholdout.py` | Cobertura REAL de los datos en Kaggle hasta la apertura del holdout (pedido de Nico, 2026-10-22). Corre DENTRO de un kernel. |
+| `tools/kaggle_copia_desc_20261212.py` | Arma el script de Kaggle que copia SÓLO las sesiones DESC de A5 de ES, RTY, ZN y ZB como salida del cuaderno (cuenta principal). |
+| `tools/kaggle_cot_liquidez_20261211.py` | Arma el script de Kaggle de COT-LIQUIDEZ (pre-registro docs/research/cot_liquidez_20261211/PREREGISTRO.md). |
 | `tools/kaggle_data.py` | Baja un archivo de un dataset propio de Kaggle con la credencial que el entorno ya inyecta para www.kaggle.com (reintenta ante 429). |
 | `tools/kaggle_data_entrypoint.py` | Offline Kaggle dataset discovery; no secret handling or research approval. |
 | `tools/kaggle_dataset.py` | Sube una carpeta como NUEVA VERSIÓN de un dataset PRIVADO existente de Kaggle, con la credencial que el entorno ya inyecta para www.kaggle.com. |
@@ -558,8 +565,14 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_grilla/vwapb_holdout_main.py` | Kernel: holdout de la banda 3 del VWAP (reversión, objetivo VWAP, stop extremo; edgelab/research/m1_intradia.py::vwap_banda) sobre los |
 | `tools/kaggle_grilla/vwapb_ops_main.py` | Kernel: operaciones POR DÍA de la reversión/continuación desde la banda del VWAP (edgelab/research/m1_intradia.py::vwap_banda) en |
 | `tools/kaggle_hippocampus_ingest.py` | Verified aggregate evidence -> existing durable Hipocampo. Never a trial/edge. |
+| `tools/kaggle_ideas_baratas_dax_desc_20261212.py` | Lote 8 de la ronda 2 del generador (2026-12-12): lectura DESC de las 5 celdas DAX de la tanda T1 de «ideas baratas» (IBS en el |
+| `tools/kaggle_ideas_baratas_desc_20261212.py` | Lote 6 de la ronda 2 del generador (2026-12-12): lectura DESC de las celdas de las tandas T1 y T2 de «ideas baratas» que corren sobre |
+| `tools/kaggle_ideas_baratas_variantes_desc_20261212.py` | Lote 9 de la ronda 2 (2026-12-12): variantes operables de las dos reglas madre que replicaron en REP (IBS en índices y temporada de |
 | `tools/kaggle_kernel.py` | Lanza y consulta kernels PRIVADOS de Kaggle (con GPU opcional) por la API de www.kaggle.com, usando la credencial que el entorno inyecta |
 | `tools/kaggle_launch.py` | Lanza un kernel de Kaggle SOLO si todos los datos que necesita existen hoy en Kaggle. Antes de gastar tiempo de kernel: |
+| `tools/kaggle_leer_salida.py` | Arma un script de Kaggle que lee la salida de OTRO notebook (fuente de kernel) con código del repo embebido y vuelca al log |
+| `tools/kaggle_lote_multiple.py` | Lote múltiple: muchas ideas baratas de un mercado por idea, en UNA sesión de Kaggle (diseño: docs/research/generador_ronda2_20261211/LOTE_MULTIPLE.md). |
+| `tools/kaggle_mapa_potencia_20261211.py` | Arma el script autocontenido del «mapa de potencia y N efectivo por clase» (segunda ronda del generador, 2026-12-11) para un notebook |
 | `tools/kaggle_mini_builder/__init__.py` | Mini-Builder vectorizado para Kaggle (Fase 1 GPU matricial + Fase 2 CPU Numba + bloques modulares). |
 | `tools/kaggle_mini_builder/bloques_base.py` | Base modular para bloques del Mini-Builder Kaggle (registros tipo SQX + utilidades causales). |
 | `tools/kaggle_mini_builder/bloques_contexto.py` | Implementación modular de los 11 bloques de CONTEXTO de `catalogo_bloques.json`. |
@@ -579,11 +592,14 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_mini_builder/run_motor_mini_builder.py` | Validador del Mini-Builder como MOTOR (pre-registrable): Real vs >=39 corridas nulas por bloques de días. |
 | `tools/kaggle_orquestador.py` | Orquestador automático zero-token para las 3 cuentas de Kaggle (EdgeLab 2026-12-03). |
 | `tools/kaggle_publish_release.py` | Publica la release como dataset PRIVADO de Kaggle y verifica lo publicado. |
+| `tools/kaggle_recorte_desc_20261212.py` | Cuaderno de una sola corrida (cuenta principal de Kaggle) que escribe los 14 archivos M1 de futuros NT8 recortados a las sesiones DESC |
 | `tools/kaggle_space_index.py` | Genera KAGGLE_SPACE_INDEX.md/json: el mapa del espacio de Kaggle (datasets por estado y kernels por familia). |
 | `tools/kaggle_space_label.py` | Señaliza el espacio de datasets de Kaggle según config/kaggle_space_map_*.json. |
 | `tools/kaggle_spec_v2.py` | Technical aggregate jobs only, NOT certified research data. |
 | `tools/kaggle_subasta_tesoro_20261211.py` | Arma el script autocontenido de la medición pre-registrada SUBASTA_TESORO (ciclo de subastas del Tesoro en ZN y ZB) para un notebook |
+| `tools/kaggle_subastas_tesoro_20261211.py` | Arma el script de Kaggle de SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). |
 | `tools/kaggle_transferencia_20261211.py` | Arma el script autocontenido que corre la medición pre-registrada del generador por transferencia dentro de un notebook de Kaggle. |
+| `tools/kaggle_volumen_reversion_20261211.py` | Arma el script de Kaggle de VOLUMEN-REVERSION (pre-registro docs/research/volumen_reversion_20261211/PREREGISTRO.md). |
 | `tools/kernels_todos_los_activos.py` | ¿Corren los 6 kernels en TODOS los activos, o sólo en 6E? |
 | `tools/l2_absorption_geometry_check.py` | Chequeo de construcción de SUG-ABS-BARRIER antes de gastar la partición reservada (2026-09-24). |
 | `tools/l2_asof_features.py` | Causal, instrument-neutral MBP-10 observables; no forecast or price outcomes. |
@@ -883,6 +899,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/select_canonical_visual_sessions.py` | Target-free reproducible session selection script for HP007-CAMP-002. |
 | `tools/selectividad.py` | SELECTIVIDAD (pre-registro docs/research/selectividad_20261119/PREREGISTRO.md): pureza del día de tendencia → continuación al día siguiente, |
 | `tools/senales_nt8.py` | Señales de una regla congelada para NT8 Market Replay (`nt8/strategies/EdgeLabSignalReplay.cs`) y comparación de llenados. |
+| `tools/sim_concentracion_20261211.py` | ¿Conviene sumar la regla de concentración de Nullius («sin el 5 % mejor no gana → frágil») a la lectura de EdgeLab? |
 | `tools/simulador_challenges_propfirm.py` | Simulador y Optimizador Monte Carlo de Challenges de Cuentas Fondeadas (`tools/simulador_challenges_propfirm.py`, 2026-10-29). |
 | `tools/som_seguimiento.py` | SessionOpenMomentum (celda sin_finde) en datos no vistos: holdout (ACTA_HOLDOUT_SOM.md) y forward bajo demanda. |
 | `tools/som_transfer.py` | SOM en la apertura propia de otros mercados (docs/research/som_transfer_20261117/PREREGISTRO.md): RTY 09:30, GC 08:20, 6E 03:00 NY. |
@@ -934,6 +951,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/tablas.py` | Tablas de eventos de punta a punta con UNA herramienta (edgelab/research/tablas.py; AUTOMATIZACION_PROCESOS_20261111). |
 | `tools/tamano_k52.py` | TAMANO-K52: tamaño ∝ 1/ATR20 (W1) o intermedio (W2) contra riesgo constante (S0) en RQ5, RQ6, SOM y Franklin |
 | `tools/tasa_base_fuentes.py` | Tasa base de acierto por fuente de ideas (punto 1 del plan de Nico, 2026-12-11). Sin P&L nuevo: clasifica cada factor de |
+| `tools/tasa_base_v2.py` | Tasa base v2: acierto por origen estructurado y por tipo de hipótesis (FACTORES.jsonl). |
 | `tools/tbz_e2.py` | TBZ-E2: la expansión como área de patinaje. Diseño y enmiendas: docs/research/TBZ_E2_PARAMETRIZACION_HOLISTICA_20260924.md |
 | `tools/tbz_stage1.py` | Familia TBZ, etapa E1 target-free (protocolo: docs/research/FAMILIA_TBZ_FRANJAS_BAJA_PERMANENCIA_20260924.md). |
 | `tools/tbzx_espejo.py` | TBZX: impulsos de poco volumen por tick; qué hace el precio AFUERA de la franja y cómo REINGRESA. |
@@ -955,6 +973,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/transferencia_multiactivo.py` | TRANSFERENCIA-MULTIACTIVO (pre-registro docs/research/transferencia_multiactivo_20261108/PREREGISTRO.md): reglas congeladas |
 | `tools/trayectorias_v5.py` | Trayectorias en R por operación (etapa TRAYECTORIAS) de las 8 reglas de la canasta v5, en DESC y réplica (nunca el holdout). |
 | `tools/trend_micro.py` | TREND-MICRO: rupturas con filtro de microestructura. Manifiesto con iteración 1: |
+| `tools/triage_banco.py` | ¿La potencia previa calculada con lápiz (n, desvío, efecto, multiplicidad) predice si la cadena detecta una señal plantada? |
+| `tools/triage_ideas.py` | Mide las señales de triage de ideas contra el historial de FACTORES (pre-registro docs/research/triage_ideas_20261212/PREREGISTRO.md). |
 | `tools/triaje_dos_preguntas.py` | Triaje con la lectura en dos preguntas (enmienda propuesta LECTURA-A1) sobre resultados que ya existen. |
 | `tools/trz_extranjeros.py` | TRZ-EXTRANJEROS (pre-registro docs/research/trz_extranjeros_20261127/PREREGISTRO.md): T, R y Z de la cartera NT8, sin cambios, en |
 | `tools/turtles_oro_seguimiento.py` | TURTLES-ORO (base congelada) en datos no vistos: holdout (ACTA_HOLDOUT.md, una apertura) y forward bajo demanda. |
