@@ -52,7 +52,8 @@ def test_explorar_congelar_y_confirmar(tmp_path):
     assert reg.n and reg.n[0][2] == 1
     with pytest.raises(ValueError): AT.congelar(P, [dict(defn="def_m3", ejec="NO_EXISTE")], "PLANTILLA", tmp_path, [], reg)
     r = AT.confirmar(P, _tabla(9, desde=20230101), p)
-    assert r["hipotesis"][0]["veredicto"] in ("CONFIRMADA", "EN_CONTRA", "NO_CONCLUYENTE", "SIN_POTENCIA", "EN_CONTRA_SIN_POTENCIA")
+    assert r["hipotesis"][0]["veredicto"] in ("CONFIRMADA", "EN_CONTRA", "NO_GANA", "NO_CONCLUYENTE", "SIN_POTENCIA")
+    assert r["regla"] == "MDE-A1" and "mde80" in r["hipotesis"][0] and "regla MDE-A1" in AT.informe_confirmacion(r)
     d = json.loads(p.read_text()); d["hipotesis"][0]["filtro"] = "rapido"; p.write_text(json.dumps(d))
     with pytest.raises(ValueError): AT.verificar_congeladas(p)             # tocar las congeladas rompe el hash
 

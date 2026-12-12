@@ -7,8 +7,12 @@ Nada de lo que sale de acá confirma: ordena qué congelar.
 
 `congelar(...)` escribe las hipótesis elegidas (≤ K_MAX) con su hash ANTES de generar la tabla de confirmación; `confirmar(...)` las
 prueba UNA vez sobre esa tabla: R neto por sesión, p por inversión de signo, 5 sub-bloques, BH q 0,10 sobre las k, MDE y un
-veredicto por regla fija (CONFIRMADA / EN_CONTRA / NO_CONCLUYENTE / SIN_POTENCIA). El informe se genera del JSON, sin texto libre
-en el veredicto.
+veredicto por regla fija (CONFIRMADA / EN_CONTRA / NO_GANA / NO_CONCLUYENTE / SIN_POTENCIA). El informe se genera del JSON, sin texto
+libre en el veredicto.
+
+Enmienda MDE-A1 (2026-12-12, aprobada por Nico, `docs/incidents/AMENDMENT_MDE-A1_2026-12-12.md`): la potencia se exige ANTES de
+gastar la confirmación (`congelar` con `potencia_replica`), no como freno después de verla. `confirmar` publica el MDE80 pero ya no
+lo usa como veto; `regla="cadena_2026"` relee una campaña que declaró la puerta vieja (MDE80 ≤ 0,1 R).
 """
 from __future__ import annotations
 
@@ -34,6 +38,8 @@ Q_BH = 0.10
 # q 0,08 salió de calibrar en 8.000 mundos nulos (semilla 20261213) y verificar en 12.000 mundos nuevos (semilla 20261214).
 Q_BH_FORWARD = 0.08
 HORIZONTES_FORWARD = (12, 24)
+UTIL_R = 0.10          # efecto útil mínimo en R neto por operación (MDE-A1)
+POTENCIA_MIN = 0.5     # potencia planeada mínima de la confirmación (MDE-A1)
 
 
 def fisher(ps) -> float:
@@ -222,18 +228,45 @@ def informe_exploracion(res: dict) -> str:
 
 
 # ----------------------------------------------------------------------------------------------- congelar y confirmar
+def potencia_replica(efecto_desarrollo: float, sd_op: float, ops: float, k: int = 1, q: float | None = None) -> dict:
+    """Potencia planeada de la confirmación (MDE-A1): efecto supuesto = mitad del efecto de desarrollo, mínimo UTIL_R (descuenta la
+    maldición del ganador); α unilateral = q/k (el umbral más exigente de BH con k hipótesis). Sólo usa lo declarado: no mira datos."""
+    from scipy.stats import norm
+    q = Q_BH if q is None else q
+    d = max(UTIL_R, abs(float(efecto_desarrollo)) / 2.0); alfa = q / max(int(k), 1)
+    se = float(sd_op) / np.sqrt(max(float(ops), 1.0))
+    beta = float(norm.cdf(d / se - norm.ppf(1 - alfa)))
+    return dict(efecto_supuesto=d, alfa=alfa, ops=float(ops), sd_op=float(sd_op), potencia=beta,
+                plan="CONFIRMABLE" if beta >= POTENCIA_MIN else "SOLO_VALOR_ESPERADO")
+
+
 def congelar(mod, hipotesis: list, familia: str, carpeta: Path, ventana_confirmacion: dict, registro=None,
              horizonte_forward_meses=None) -> Path:
     """Escribe CONGELADAS_<ts>.json con las hipótesis (defn, ejec, filtro; signo siempre > 0 en R neto), su hash, la ventana de
     confirmación declarada y registra k pruebas en el contador global. Falla si k > K_MAX o una hipótesis no existe en el módulo.
+
+    MDE-A1: si la hipótesis declara `efecto_desarrollo`, `sd_op` y `ops_confirmacion` (operaciones esperadas en la ventana), se
+    calcula su potencia planeada y se CLASIFICA, nunca se frena: CONFIRMABLE si llega a POTENCIA_MIN, SOLO_VALOR_ESPERADO si no
+    (la réplica no podrá confirmarla y su ruta es la cartera de ventajas débiles; Nico, 2026-12-12: «La mayoría no tendrá
+    potencia y eso lo sabemos. Se puede ser rentable igual.»). Sin esos campos queda `plan_replica = SIN_DECLARAR`.
+
     Con `horizonte_forward_meses` (12 o 24) el horizonte queda dentro del hash: la confirmación junta la ventana declarada con esos
-    meses de forward, se hace una sola vez cuando están completos y usa BH q Q_BH_FORWARD. Sin él, todo sigue como antes (q Q_BH)."""
+    meses de forward, se hace una sola vez cuando están completos y usa BH q Q_BH_FORWARD (también en la potencia planeada). Sin él,
+    todo sigue como antes (q Q_BH)."""
     from edgelab.research.ejecucion import nombre
     mod = TB.cargar(mod); ejs = {nombre(s) for s in mod.EJECUCIONES}; defs = set(getattr(mod, "DEFINICIONES", []) or []) | {None}
     fil = {"todos"} | set(TB.filtros(mod))
     if not 0 < len(hipotesis) <= K_MAX: raise ValueError(f"entre 1 y {K_MAX} hipótesis")
     for h in hipotesis:
         if h.get("ejec") not in ejs or h.get("defn") not in defs or h.get("filtro", "todos") not in fil: raise ValueError(f"hipótesis inválida: {h}")
+    hipotesis = [dict(h) for h in hipotesis]
+    for h in hipotesis:
+        if all(h.get(c) is not None for c in ("efecto_desarrollo", "sd_op", "ops_confirmacion")):
+            pr = potencia_replica(h["efecto_desarrollo"], h["sd_op"], h["ops_confirmacion"], k=len(hipotesis),
+                                  q=Q_BH_FORWARD if horizonte_forward_meses is not None else None)
+            h["potencia_replica"] = pr; h["plan_replica"] = pr["plan"]
+        else:
+            h["plan_replica"] = "SIN_DECLARAR"
     cuerpo = dict(modulo=mod.__name__, familia=familia, hipotesis=hipotesis, ventana_confirmacion=ventana_confirmacion,
                   ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     if horizonte_forward_meses is not None:
@@ -272,12 +305,31 @@ def verificar_congeladas(p: Path) -> dict:
     return dict(d, sha256=h)
 
 
-def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10, con_forward=None) -> dict:
-    """Prueba UNA vez las hipótesis congeladas sobre la tabla de confirmación. Veredicto por regla:
-    CONFIRMADA = nominada por BH (q 0,10; q 0,08 si se congeló con forward) y ≥ 4/5 sub-bloques positivos; EN_CONTRA = R neto ≤ 0 con
-    potencia (MDE80 ≤ |efecto de desarrollo| si se declaró, si no ≤ 0,1 R); SIN_POTENCIA = n < 30 sesiones o MDE80 > 0,1 R;
-    NO_CONCLUYENTE = el resto. `con_forward` None: se usa el forward si las congeladas lo declaran (la apertura del holdout pasa False)."""
+VIGENCIA_MDE_A1 = "2026-12-12"
+
+
+def regla_de(C: dict) -> str:
+    """Regla con que se lee una confirmación: la vigente cuando se congeló (las campañas ya congeladas no se releen con otra)."""
+    return "MDE-A1" if str(C.get("ts", ""))[:10] >= VIGENCIA_MDE_A1 else "cadena_2026"
+
+
+def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10, regla: str | None = None, con_forward=None) -> dict:
+    """Prueba UNA vez las hipótesis congeladas sobre la tabla de confirmación. Veredicto por regla.
+
+    regla="MDE-A1" (vigente desde 2026-12-12): CONFIRMADA = nominada por BH (q 0,10; q 0,08 si se congeló con forward), ≥ 4/5
+    sub-bloques positivos y R neto > 0; SIN_POTENCIA = menos de 30 sesiones (no hay muestra para leer nada); si el extremo alto del
+    IC 90 % (R neto + 1,645·EE) queda bajo UTIL_R: EN_CONTRA si R neto ≤ 0, NO_GANA si es positivo pero inútil; NO_CONCLUYENTE = el
+    resto. El MDE80 se publica y no veta.
+
+    regla="cadena_2026" (la anterior, para campañas que la declararon): EN_CONTRA = R neto ≤ 0 con potencia (MDE80 ≤ |efecto de
+    desarrollo| si se declaró, si no ≤ 0,1 R); SIN_POTENCIA = n < 30 sesiones o MDE80 > 0,1 R; NO_CONCLUYENTE = el resto.
+
+    Sin `regla`, se usa la vigente cuando se congelaron las hipótesis (`regla_de`). `con_forward` None: se usa el forward si las
+    congeladas lo declaran (la apertura del holdout pasa False); con forward la tabla se recorta a la ventana declarada más el
+    horizonte (`tabla_forward`) y BH usa q Q_BH_FORWARD."""
+    if regla is not None and regla not in ("MDE-A1", "cadena_2026"): raise ValueError(f"regla desconocida: {regla}")
     mod = TB.cargar(mod); C = verificar_congeladas(congeladas); filas = []
+    regla = regla or regla_de(C)
     fw = C.get("forward") if (con_forward is None or con_forward) else None
     if con_forward and not fw: raise ValueError("las congeladas no declaran forward")
     q = Q_BH_FORWARD if fw else Q_BH
@@ -290,24 +342,30 @@ def confirmar(mod, T: pd.DataFrame, congeladas: Path, alfa_mde: float = 0.10, co
         e = BE.estabilidad(y[m], S.ses.to_numpy(), BE._sesiones(S.assign(inst=S.get("fuente", "?"), fecha=S.ses)), n_perm=4000)
         se = float(s.std(ddof=1) * np.sqrt(len(s)) / max(m.sum(), 1)) if len(s) > 1 else np.inf    # error de la media por sesión
         filas.append(dict(h, n=int(m.sum()), sesiones=int(len(s)), r_neto=float(y[m].mean()), p=float(e.get("p_media") or 1.0),
-                          bloques=e.get("bloques_pos"), mde80=float(2.49 * se)))
+                          bloques=e.get("bloques_pos"), mde80=float(2.49 * se), ee=se, ic90_alto=float(y[m].mean() + 1.645 * se)))
     nom = BE.bh([f["p"] for f in filas], q)
     for f, nb in zip(filas, nom):
         f["nominada_bh"] = bool(nb)
         if "veredicto" in f: continue
-        umbral = abs(f.get("efecto_desarrollo") or 0.1)
-        if f["sesiones"] < 30 or f["mde80"] > umbral: f["veredicto"] = "SIN_POTENCIA" if f["r_neto"] > 0 or not np.isfinite(f["mde80"]) else "EN_CONTRA_SIN_POTENCIA"
+        if regla == "cadena_2026":
+            umbral = abs(f.get("efecto_desarrollo") or 0.1)
+            if f["sesiones"] < 30 or f["mde80"] > umbral: f["veredicto"] = "SIN_POTENCIA" if f["r_neto"] > 0 or not np.isfinite(f["mde80"]) else "EN_CONTRA_SIN_POTENCIA"
+            elif nb and (f["bloques"] or 0) >= 4 and f["r_neto"] > 0: f["veredicto"] = "CONFIRMADA"
+            elif f["r_neto"] <= 0: f["veredicto"] = "EN_CONTRA"
+            else: f["veredicto"] = "NO_CONCLUYENTE"
+            continue
+        if f["sesiones"] < 30 or not np.isfinite(f["ee"]): f["veredicto"] = "SIN_POTENCIA"
         elif nb and (f["bloques"] or 0) >= 4 and f["r_neto"] > 0: f["veredicto"] = "CONFIRMADA"
-        elif f["r_neto"] <= 0: f["veredicto"] = "EN_CONTRA"
+        elif f["ic90_alto"] < UTIL_R: f["veredicto"] = "EN_CONTRA" if f["r_neto"] <= 0 else "NO_GANA"
         else: f["veredicto"] = "NO_CONCLUYENTE"
-    out = dict(congeladas=str(congeladas), sha256=C["sha256"], hipotesis=filas, q_bh=q)
+    out = dict(congeladas=str(congeladas), sha256=C["sha256"], hipotesis=filas, q_bh=q, regla=regla)
     if fw: out["forward"] = dict(fw, filas_tabla=int(len(T)))
     return out
 
 
 def informe_confirmacion(res: dict) -> str:
     md = [f"# Confirmación — {Path(res['congeladas']).name}", "", f"Hash de las congeladas: `{res['sha256']}`. BH q {res['q_bh']}. "
-          "Veredicto por regla fija (`analizar_tabla.confirmar`).", "",
+          f"Veredicto por regla fija (`analizar_tabla.confirmar`, regla {res.get('regla', 'cadena_2026')}).", "",
           *([f"Forward de una sola mirada: {res['forward']['horizonte_meses']} meses ({res['forward']['desde_mes']}–{res['forward']['hasta_mes']}), "
              "fijado al congelar (UMBRAL_MUESTRA_20261212).", ""] if res.get("forward") else []),
           "| definición | ejecución | filtro | n | sesiones | R neto | p | bloques + | MDE80 | BH | veredicto |", "|---|---|---|---|---|---|---|---|---|---|---|"]
