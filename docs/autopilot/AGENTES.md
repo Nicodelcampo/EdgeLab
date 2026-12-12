@@ -9,8 +9,8 @@ Estado: VIGENTE (GENERADO de `config/autopilot/AGENTES.json` con `python tools/a
 | capataz | `python_determinista` | Capataz determinista: sincroniza con foundation, avanza el embudo, reparte Kaggle, corre los SLIs de alineación | — | — |
 | arquitecto | `claude-fable-5-2` | Arquitecto cuantitativo y meta-analista: decide QUÉ vale la pena investigar | 640000 | proponente, abogado, meta_analista |
 | ingeniero | `claude-opus-5-5` | Ingeniero de módulos y doctor autorreparador (worktree aislada) | 80000 | programador |
-| juez | `claude-opus-5-5` | Revisor independiente del arquitecto: otro modelo que el que propone | 560000 | revisor |
-| auditor | `claude-sonnet-5-5` | Auditor adversario, guardián de alineación | 560000 | revisor2, auditor |
+| juez | `claude-opus-5-5` | Revisor independiente del arquitecto: otro modelo que el que propone | 640000 | revisor |
+| auditor | `claude-sonnet-5-5` | Auditor adversario, guardián de alineación | 640000 | revisor2, auditor |
 | escribas | `claude-haiku-5-5` | Lectura, fichas y crónica en volumen | 30000 | lector, bibliotecario, cronista |
 
 ## Roles

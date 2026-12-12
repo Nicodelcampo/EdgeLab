@@ -34,3 +34,14 @@ leídos). Costos canónicos (base; adverso aparte). Detalle: `RESULTADO_<regla>_
 
 Contra la plataforma (2016–2026 CFD, sin comisión ni swap): IBS US100 Sharpe 1,12 / PF 2,56; ATR-oro Sharpe 0,85 / PF 1,40. En futuros
 con costos y placebo: IBS se sostiene; oro no se distingue del placebo.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: IBS-NQ, Pregunta 1 NO_CONCLUYENTE (BH sobre la familia de 3), Pregunta 2 ACIERTO, `decidir` → `FORWARD_REGLA`; ATR-oro-GC sólo DESC, Pregunta 2 EXPOSICION, `decidir` → `TRIAJE` (es la lectura de arriba, con el texto que pide el test).
+
+Frecuencia: 1.52 ops/mes, +0.277 R/mes (+0.181 R/op), t mensual 1.36, 57 % de meses positivos, 42 meses (IBS-NQ, REP); en DESC 1.59 ops/mes, +0.289 R/mes, t 3.02, 142 meses. ATR-oro-GC en DESC: 10.61 ops/mes, +0.859 R/mes, t 0.97, 130 meses.
+
+Episodios: media +0.181 (n 226); sin los 3 peores meses +0.239; sin los 3 mejores +0.150; peores {'2007-12': -4.63, '2014-12': -3.35, '2022-06': -3.34}; mejores {'2009-03': 2.41, '2012-06': 2.49, '2025-04': 3.44} (IBS-NQ, DESC).
