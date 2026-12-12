@@ -16,3 +16,12 @@ BH q 0,10 sobre las 35 de la familia: **ninguna nominada** (sigue sólo C-V-ETHU
 taker se comen a la mitad; con el período completo (incluye los meses ya vistos) da +0,16 R (p 0,02, no decide). La versión literal
 muere por costos: 20 pb contra un stop de 0,5 % son 0,4 R por operación. Queda como pista débil: sólo valdría con ejecución maker, y las
 entradas por ruptura son taker por naturaleza.
+
+## Líneas obligatorias (agregadas el 2026-12-12)
+
+Calculadas después del resultado con `edgelab.research.diagnostico_grilla` y `edgelab.research.lectura_dos_preguntas` sobre los
+`OPS_*` y JSON ya guardados (sin datos nuevos ni bloques sellados); no cambian el desenlace de arriba.
+
+Lectura en dos preguntas: Pregunta 1 TRIAJE para las cuatro (meses de DESC, usados para nominar; ninguna nominada, no hay REP); Pregunta 2 ACIERTO en ETH V (placebos 0,01 / 0,01) y EXPOSICION en las otras tres; `decidir` → `TRIAJE` para todas.
+
+Frecuencia: M1-V-ETHUSDT 2.72 ops/mes, +0.237 R/mes (+0.087 R/op), t mensual 0.86, 37 % de meses positivos, 46 meses; M1-L-ETHUSDT 2.74 ops/mes, -0.735 R/mes, t -2.50; M1-V-BTCUSDT 2.67 ops/mes, -0.207 R/mes, t -1.01; M1-L-BTCUSDT 2.74 ops/mes, -0.931 R/mes, t -3.42 (todas en DESC).
