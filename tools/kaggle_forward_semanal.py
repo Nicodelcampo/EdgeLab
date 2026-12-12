@@ -13,7 +13,8 @@ Qué hace, en orden:
    con una vieja se reconstruirían días ya guardados). Si no existe, arranca de cero desde el ancla 2026-09-30.
 4. `forward_diario_sellado.diario`: agrega los días cerrados que faltan, sin reescribir ninguno.
 5. Verifica que cada fila que ya estaba siga idéntica y publica una versión nueva del dataset del diario.
-6. `forward_eproceso.correr(<último día>)` y deja `FORWARD_<AAAAMMDD>.json` en /kaggle/working/salida/ para commitear.
+6. Si hay cartera débil congelada, baja la última versión de los ticks de NT8 (`<usuario>/edgelab-holdout-sellado`) de sus contratos.
+7. `forward_eproceso.correr(<último día>)` y deja `FORWARD_<AAAAMMDD>.json` en /kaggle/working/salida/ para commitear.
 
 Notebook (Python, script, privado, con internet; adjunto sólo `edgelab-desarrollo-forward`; secretos KAGGLE_USERNAME y KAGGLE_KEY):
   !git clone -q --depth 50 -b claude/forward-eproceso-motor-20270101 https://github.com/Nicodelcampo/EdgeLab /kaggle/working/EdgeLab
@@ -78,6 +79,54 @@ def bajar_diario(usuario: str, espejo: Path) -> bool:
     return True
 
 
+TICKS = "edgelab-holdout-sellado"         # = nt8_sellado_diario.DATASET: ticks diarios del registrador de NT8 (TERMINAL)
+
+
+def bajar_ticks(usuario: str, espejo: Path, simbolos) -> dict[str, int]:
+    """Última versión de los ticks de NT8 de `simbolos` → <espejo>/ticks_nt8 (cartera débil del forward). Baja archivo por archivo
+    (`<SIM>_<yyyymmdd>_ticks.parquet`) y, si la lista falla, el dataset entero. Devuelve cuántos archivos hay por símbolo; no abre
+    ninguno."""
+    import csv
+    import io
+    import re
+    import forward_eproceso as FE
+    ds = f"{usuario}/{TICKS}"
+    dest = espejo / FE.CARPETA_TICKS
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    pat = re.compile(r"^(%s)_(\d{8})_ticks\.parquet$" % "|".join(map(re.escape, simbolos)))
+    nombres, token = [], None
+    while True:
+        r = _kaggle("datasets", "files", ds, "--csv", "--page-size", "1000", *(["--page-token", token] if token else []), check=False)
+        if r.returncode != 0:
+            nombres = None
+            break
+        txt = r.stdout
+        filas = [f for f in csv.reader(io.StringIO(txt[txt.find("name"):] if "name" in txt else txt))][1:]
+        nombres += [f[0] for f in filas if f and pat.match(Path(f[0]).name)]
+        m = re.search(r"Next Page Token = (\S+)", r.stdout + r.stderr)
+        if not m:
+            break
+        token = m.group(1)
+    if nombres:
+        for n in nombres:
+            _kaggle("datasets", "download", ds, "-f", n, "-p", str(dest), "--unzip")
+    else:
+        tmp = TRABAJO / "ticks_bajados"
+        shutil.rmtree(tmp, ignore_errors=True)
+        r = _kaggle("datasets", "download", ds, "-p", str(tmp), "--unzip", check=False)
+        if r.returncode != 0:
+            print(f"ticks de NT8: no se pudo bajar {ds} ({(r.stderr or r.stdout)[-200:]}); la cartera débil sale como ERROR_DATOS")
+            return {}
+        for f in tmp.rglob("*_ticks.parquet"):
+            if pat.match(f.name):
+                shutil.copy2(f, dest / f.name)
+        shutil.rmtree(tmp, ignore_errors=True)
+    n = {s: len(list(dest.rglob(f"{s}_*_ticks.parquet"))) for s in simbolos}
+    print("ticks de NT8 bajados (archivos por contrato):", n)
+    return n
+
+
 def foto(espejo: Path) -> dict[str, pd.DataFrame]:
     return {p.stem: pd.read_parquet(p) for p in sorted((espejo / FD.CARPETA).glob("*.parquet"))}
 
@@ -134,6 +183,9 @@ def main(argv=None):
     if not x.sin_publicar:
         publicar(usuario, espejo, existe, hasta)
     import forward_eproceso as FE
+    if FE.CARTERA_DEBIL.exists():
+        from edgelab.generador_prior.forward_cartera_r2 import SIMBOLOS_FORWARD
+        bajar_ticks(usuario, espejo, SIMBOLOS_FORWARD)
     FE.correr(hasta, espejo)                     # imprime estados y e-valores, nunca precios
     out = FE.DIR / f"FORWARD_{hasta}.json"
     if out.exists():
