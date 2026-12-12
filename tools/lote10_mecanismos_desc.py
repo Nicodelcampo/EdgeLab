@@ -40,6 +40,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 
+from edgelab.research.estrategias_scrapeadas import _sim_velas  # noqa: E402  (motor de barras existente, K28)
 from lote9_intradia_desc import (FRIC, STOP_K, Phi, bh, correr_fs, leer_desc, ops_rz, ops_t, sesion, sesiones_desc,  # noqa: E402
                                  sesiones_empalme, tramos)
 
@@ -78,11 +79,6 @@ class Velas:
         return int(np.searchsorted(self.ts, pd.Timestamp(t).value, side="left"))
 
 
-def _sim(V: Velas, i0, p, d, sl, u):
-    from edgelab.research.estrategias_scrapeadas import _sim_velas
-    return _sim_velas(V.o, V.h, V.l, V.c, i0, p, d, sl, 0.0, None, u)[0]
-
-
 def piezas(V: Velas, O: pd.DataFrame, emp: set[int], rng) -> pd.DataFrame:
     """Agrega CIERRE, SINSTOP, LARGO y OTRO_DIA (brutas en R) a cada operación de O (columnas t_in, p_in, side, riesgo, FAB). Descarta la
     que entra después de las 15:59 o en un día sin vela de las 15:59; OTRO_DIA queda NaN si la otra sesión no tiene ese minuto."""
@@ -95,7 +91,7 @@ def piezas(V: Velas, O: pd.DataFrame, emp: set[int], rng) -> pd.DataFrame:
         f = int(V.f[i0]); u = V.ult.get(f)
         if u is None or u < i0 or not (r.riesgo > 0): continue
         d, p, R = int(r.side), float(r.p_in), float(r.riesgo)
-        cierre = _sim(V, i0, p, d, R, u) / R
+        cierre = _sim_velas(V.o, V.h, V.l, V.c, i0, p, d, R, 0.0, None, u)[0] / R     # el motor de barras existente, sin objetivo
         sinstop = d * (V.c[u] - p) / R; largo = (V.c[u] - p) / R
         otro = np.nan; j = pos.get(f)
         if j is not None:
@@ -227,7 +223,7 @@ def som_sin_trail(V: Velas, P: pd.DataFrame) -> np.ndarray:
         t = pd.Timestamp(r.t_in); vie = (t + pd.Timedelta(days=(4 - t.dayofweek) % 7)).normalize()
         u = V.pos.get(int(vie.strftime("%Y%m%d")) * 10000 + 954)
         if u is None or int(u) < int(r.i0): continue
-        out[j] = _sim(V, int(r.i0), float(r.p_in), int(r.side), float(r.riesgo), int(u)) / float(r.riesgo)
+        out[j] = _sim_velas(V.o, V.h, V.l, V.c, int(r.i0), float(r.p_in), int(r.side), float(r.riesgo), 0.0, None, int(u))[0] / float(r.riesgo)
     return out
 
 
