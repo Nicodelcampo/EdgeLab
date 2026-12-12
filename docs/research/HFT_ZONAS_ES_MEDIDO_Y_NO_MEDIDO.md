@@ -1972,3 +1972,7 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 ## 2026-12-12 — LIDERAZGO_ES_EMD (amplitud de índices)
 - **MEDIDO (2026-12-12):** EMD no adelanta a ES en 1 ni 5 minutos (t −0,08 y 0,23; DESC 2018–2026); ES adelanta a EMD en 1 minuto (corr 0,09, sincrónica). `filtros_masivos_20261212/RESULTADO_LIDERAZGO.md`.
 - **NO MEDIDO:** liderazgo alrededor de datos macro de las 08:30/10:00; rezago EMD como regla operable en EMD (sin costo medido, K33); filtros de amplitud diarios y divergencia 10:30 (lote 3, pendiente).
+
+## 2026-12-12 — FILTROS_MASIVOS lotes 1 y 3
+- **MEDIDO (2026-12-12):** lote 1 (30 series ATH × 70 filtros, 1.364 lados): 0 BH, p<0,05 4,5 % = nulo. Lote 3 (amplitud ES/EMD/RTY, 111 lados): 0 BH; pista coherente de rotación (lado «EMD no le ganó a ES» mejor en 15/16 series, lados dependientes). `filtros_masivos_20261212/RESULTADO_LOTES.md`.
+- **NO MEDIDO:** lote 2 (en curso); REP de la rotación como filtro único de canasta; filtros de efecto < 0,2 R (sin potencia).
