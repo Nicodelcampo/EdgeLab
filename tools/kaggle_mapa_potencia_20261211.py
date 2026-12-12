@@ -34,17 +34,11 @@ CLASE = {**{s: "Equity_US" for s in ("ES", "NQ", "YM", "RTY", "EMD")}, **{s: "Ra
 
 
 def tramos_desc(desde=dt.date(2006, 1, 1), hasta=dt.date(2026, 9, 30)) -> list:
-    out, d, cur = [], desde, None
-    while d <= hasta:
-        f = int(d.strftime("%Y%m%d"))
-        if d.weekday() < 5:
-            if f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == "DESC":
-                cur = [f, f] if cur is None else [cur[0], f]
-            elif cur is not None:
-                out.append(cur); cur = None
-        d += dt.timedelta(days=1)
-    if cur is not None: out.append(cur)
-    return out
+    """Tramos DESC de A5: los de `tools/kaggle_transferencia_20261211.py` (importados, no copiados)."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("kaggle_transferencia_20261211", ROOT / "tools" / "kaggle_transferencia_20261211.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.tramos_desc(desde, hasta)
 
 
 def fuente(mod, quitar=()) -> str:

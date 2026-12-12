@@ -22,10 +22,30 @@ Estado: PROPUESTO (diseño; ninguna prueba se cuenta con este documento).
   llega a `CORRER` o `VALOR_ESPERADO` no entra a la tanda.
 - Correlación: el asignador rechaza dentro de una tanda dos ideas del mismo mercado y la misma ventana horaria; se prefiere una por
   clase de activo y por franja (sesión asiática, europea, apertura de NY, cierre, mensual).
-- Tamaño: la cifra objetivo de ideas por tanda la deja el hilo de la cartera de ventajas débiles; hasta entonces, 6–10 ideas.
+- Tamaño: el hilo de la cartera de ventajas débiles fijó ≈ 84 ideas por tanda (con 1 de cada 40 real, para ≈ 0,35 R/mes neto en el
+  banco). El hilo «Releer fuentes y materia prima» arma la lista de 80–100 candidatas baratas; la tanda se arma con lo que deje en el PR 211.
+
+## Herramienta (2026-12-12)
+
+`tools/kaggle_lote_multiple.py` (pruebas: `tests/research/test_lote_multiple.py`):
+
+- `validar IDEAS.json`: campos, mercado del dataset, condición del catálogo, causalidad (la entrada no puede ser anterior al reloj en que
+  se conoce la condición), duplicados y reglas que sólo cambian la dirección.
+- `criba IDEAS.json`: efecto publicado × 0,42 contra 2 × costo ida y vuelta en desvíos diarios. Mientras no haya tabla medida, usa
+  `VOL_REFERENCIA.json` (declarada y conservadora; con ES da 0,049 desvíos contra 0,053 medidos en el lote 4). Cada tanda imprime la
+  tabla medida (`mercados`: precio y desvío medianos) y la reemplaza.
+- `armar IDEAS.json > lote.py`: un script de Kaggle que lee una vez el M1 DESC de los mercados usados, arma una fila por sesión con el
+  precio a cada reloj NY pedido, calcula 24 condiciones causales (día de la semana, fin de mes, extremos y rachas de la sesión previa,
+  NR7, expansión, máximos y mínimos de 10, distancia a la media, apertura fuera del rango previo, hueco, noche estrecha, signo de la
+  noche) y lee cada idea: eventos, bruto, costo, R/mes neto, p por bootstrap, Sharpe con IC 90 %, MDE80, lectura LECTURA-A1, la misma
+  ventana todos los días y el valor de la condición contra etiquetas permutadas por año. Cierra con BH q 0,10 sobre las k ideas, N
+  efectivo de la tanda y la canasta a igual peso.
+- Unidad: desvío diario (retorno de la idea / desvío de las 20 sesiones previas), la R de estas reglas sin stop.
+- K68: un evento cuya tenencia cruza la reapertura de una sesión con roll se descarta.
+- Pruebas: señal plantada (lunes de ES, 0,3 desvíos) nominada sola por BH entre cinco ideas; causalidad por prefijo (cambiar los
+  precios posteriores a las 09:30 de una sesión no cambia ninguna condición de esa sesión; la prueba atrapa una fuga plantada).
 
 ## Qué falta
 
-- Escribir `tools/kaggle_lote_multiple.py` con la cabeza común del mapa de potencia (la misma que usan los lotes 4 y 5) y un registro de
-  lectores; probarlo con señales plantadas como el lote 5.
-- Armar la primera tanda con ideas del catálogo de mecanismos v5 y de `docs/research/literatura/` que no estén en NO_REPETIR.
+- Armar la primera tanda (≈ 84 ideas) con la lista del hilo de materia prima, pasarla por `criba`, pre-registrarla y contarla en el
+  registro global (una prueba por idea) antes de correr.
