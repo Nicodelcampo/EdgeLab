@@ -44,7 +44,10 @@ Phi = lambda z: 0.5 * (1.0 + erf(z / sqrt(2.0)))
 
 
 # ------------------------------------------------------------------ datos: sólo DESC
-def sesiones_desc(desde=DESDE, hasta=HASTA) -> set[int]:
+SESIONES = ROOT / "config/lote9_intradia_desc_sesiones.json"     # tramos DESC precalculados: Kaggle no recibe el módulo de la partición
+
+
+def sesiones_desc_a5(desde=DESDE, hasta=HASTA) -> set[int]:
     from edgelab.holdout import a5_bloque
     out, d = set(), dt.date(desde // 10000, desde // 100 % 100, desde % 100)
     fin = dt.date(hasta // 10000, hasta // 100 % 100, hasta % 100)
@@ -53,6 +56,17 @@ def sesiones_desc(desde=DESDE, hasta=HASTA) -> set[int]:
             f = int(d.strftime("%Y%m%d"))
             if a5_bloque(f) == "DESC": out.add(f)
         d += dt.timedelta(days=1)
+    return out
+
+
+def sesiones_desc() -> set[int]:
+    """Días hábiles DESC de A5 entre DESDE y HASTA, desde el JSON generado con `sesiones --write` (un test lo compara con a5_bloque)."""
+    out = set()
+    for a, b in json.loads(SESIONES.read_text(encoding="utf-8"))["tramos"]:
+        d, fin = dt.date(a // 10000, a // 100 % 100, a % 100), dt.date(b // 10000, b // 100 % 100, b % 100)
+        while d <= fin:
+            if d.weekday() < 5: out.add(int(d.strftime("%Y%m%d")))
+            d += dt.timedelta(days=1)
     return out
 
 
@@ -436,5 +450,10 @@ def correr(p_es, p_ym, p_nq, p_gc, p_cal, salida):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "correr":
+    if sys.argv[1] == "sesiones":
+        tx = json.dumps(dict(desde=DESDE, hasta=HASTA, origen="edgelab.holdout.a5_bloque == DESC, días hábiles",
+                             tramos=[list(t) for t in tramos(sesiones_desc_a5())]), indent=0)
+        if "--write" in sys.argv: SESIONES.write_text(tx + "\n", encoding="utf-8")
+        else: print(tx)
+    elif sys.argv[1] == "correr":
         correr(*sys.argv[2:8])

@@ -24,3 +24,10 @@ def test_friccion_micro_canonica():
 @pytest.mark.parametrize("nombre", ["EXCLUDE_UNSCHED", "PRESS_1230"])
 def test_calendario_fomc_igual(nombre):
     assert _const("tools/lote9_intradia_desc.py", nombre) == _const("tools/pre_fomc_limpio_20261127.py", nombre)
+
+
+def test_sesiones_desc_igual_a5():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import lote9_intradia_desc as L
+    assert L.sesiones_desc() == L.sesiones_desc_a5()
