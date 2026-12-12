@@ -332,6 +332,11 @@ def _f(v, nd=3):
     return "—" if v is None else f"{v:+.{nd}f}".replace(".", ",")
 
 
+CLASE = {"GC": "metales", "SI": "metales", "HG": "metales", "CL": "energía", "NG": "energía",
+         "ES": "índices", "NQ": "índices", "YM": "índices", "RTY": "índices", "EMD": "índices",
+         "6E": "monedas", "6B": "monedas", "ZN": "tasas", "ZB": "tasas"}
+
+
 def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = "RESULTADO_LOTE6_DESC") -> dict:
     """Lee la salida de Kaggle y escribe `<nombre>.md` y `<nombre>.json` (con las operaciones como `Medida` y la cartera débil
     provisional sólo con DESC: la definitiva usa DESC+REP)."""
@@ -362,6 +367,31 @@ def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = 
         lineas_diag.append(f"{regla} {s}: {len(por_k)} tenencias, número efectivo {dg['numero_efectivo']:.1f}")
         if 3 in por_k and 10 in por_k:
             k10_k3.append(por_k[10]["r_mes"] - por_k[3]["r_mes"])
+    # Lectura por clase de activo (PR 218, banco de tenencia: la regla fija probada en todos los contratos de la clase confirma desde
+    # 0,12-0,24 desvíos; en reversión se exigen las dos pruebas, neto y contra el azar del momento). Igual peso por contrato y mes.
+    clases_l = []
+    grupos = {}
+    for c in ok:
+        cl = CLASE.get(c["mercado"])
+        if cl:
+            grupos.setdefault((c["regla"], c["k"], cl), []).append(c)
+    for (regla, k, cl), cs in sorted(grupos.items()):
+        if len(cs) < 2:
+            continue
+        por_mes = {}
+        for c in cs:
+            m = pd.Series(ev[c["id"]]["x"], index=[d // 100 for d in ev[c["id"]]["dia"]]).groupby(level=0).sum()
+            for mes, v in m.items():
+                por_mes.setdefault(mes, []).append(v)
+        serie = np.array([np.mean(v) for v in por_mes.values()])
+        t_cl = float(serie.mean() / (serie.std(ddof=1) / np.sqrt(len(serie)))) if len(serie) > 2 and serie.std(ddof=1) > 0 else 0.0
+        pls = [c["x_op"] - c["placebo_momento"]["media"] for c in cs if c.get("placebo_momento")]
+        sobre = float(np.mean(pls)) if pls else None
+        rev = regla.endswith("_REV")
+        ambas = t_cl > 1.645 and (sobre is not None and sobre > 0) if rev else t_cl > 1.645
+        clases_l.append(f"- {regla} K{k} {cl} ({', '.join(sorted(c['mercado'] for c in cs))}): {len(serie)} meses, R/mes {_f(float(serie.mean()))}, "
+                        f"t {t_cl:.2f}, neto − placebo {_f(sobre)}; {'pasa' if ambas else 'no pasa'}"
+                        f"{' (reversión: exige neto y placebo)' if rev else ''}")
     pl = [c for c in ok if c.get("placebo_momento")]
     gana_placebo = float(np.mean([c["x_op"] - c["placebo_momento"]["media"] for c in pl])) if pl else None
     xs = np.array([c["x_op"] for c in ok]) if ok else np.zeros(0)
@@ -389,6 +419,8 @@ def leer(res_json: Path, eventos_json: Path, salida: Path = DOCS, nombre: str = 
     L += ["", "## Pregunta 2 y refutaciones del pre-registro (parte DESC)", "",
           f"- Celdas con placebo de momento: {len(pl)}; media de (neto − placebo) = {_f(gana_placebo)} R por operación.",
           f"- T2, tenencia 10 contra 3 en R por mes (pares con las dos): {len(k10_k3)} pares, media {_f(float(np.mean(k10_k3)) if k10_k3 else None)}.",
+          "", "## Lectura por clase de activo (descriptiva, DESC)", "",
+          *(clases_l or ["- ninguna regla con dos contratos de la misma clase"]),
           "", "Diagnóstico de grilla: " + ("; ".join(lineas_diag) or "no aplica — ningún par con dos tenencias medidas") + ".", "",
           "## Cartera débil provisional (sólo DESC)", "",
           f"`cartera_debil_uso.armar_cartera` con las {len(medidas)} medidas: {len(opera)} celdas operarían, suma de pesos "

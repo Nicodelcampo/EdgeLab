@@ -45,5 +45,10 @@ lee acá: queda para quien lea REP de toda la tanda, una vez por familia.
 - Decisión: las operaciones salen como `cartera_debil_uso.Medida` (celda, día, x, fric) para la cartera débil; decide el valor
   esperado con el freno del forward, no esta lectura sola.
 
+Agregado antes de correr (2026-12-12, guía del banco de tenencia del PR 218): además de cada celda, cada regla con tenencia fija se lee por
+clase de activo (metales GC/SI/HG, energía CL/NG, índices ES/YM/RTY/EMD) cuando tiene dos contratos o más de la clase: serie mensual con igual
+peso por contrato, t unilateral 1,645; en las reglas de reversión se exige además neto mayor que el placebo de momento. Es descriptivo en DESC y
+no agrega pruebas: la decisión sigue siendo de la cartera débil con DESC+REP.
+
 Frecuencia: entre 0,4 y 4 operaciones por mes por celda (lo declarado en `IDEAS_T1.json` e `IDEAS_T2.json`).
 Lectura en dos preguntas: se completa en el RESULTADO de esta corrida.
