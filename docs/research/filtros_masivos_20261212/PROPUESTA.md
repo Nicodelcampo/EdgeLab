@@ -1,6 +1,6 @@
 # Filtros masivos sobre todas las estrategias vivas y casi-vivas (propuesta, 2026-12-12)
 
-Estado: PROPUESTA (no es pre-registro: no cuenta pruebas ni se corre). Pedido de Nico 2026-12-12: «mayor cantidad de filtros
+Estado: PROPUESTA v2 (no es pre-registro: no cuenta pruebas ni se corre). Pedido de Nico 2026-12-12: «mayor cantidad de filtros
 posibles en la mayor cantidad de estrategias posibles», incluidas las que no entraron al podio. Es búsqueda amplia: va como
 campaña **fuera de la búsqueda ciega congelada** (`fuera_de_ciega: true`, motivo: pedido explícito de Nico) y con el control de
 multiplicidad más duro del embudo.
@@ -33,13 +33,36 @@ multiplicidad más duro del embudo.
 - Señal transversal: un filtro que ayuda en muchas estrategias distintas pesa más (contraste de signo sobre estrategias,
   agrupado por clase para no contar dos veces la misma exposición).
 - Confirmación: REP con LORD++; potencia (K27) antes de cualquier apertura posterior.
-- Número efectivo de pruebas ≈ estrategias × filtros × 2 lados (orden 50 × 120 × 2 ≈ 12.000), registrado en el contador global
-  antes de correr.
+- Número de celdas (v2, `tools/filtros_masivos_universo.py`): 35 estrategias × 82 filtros × 2 lados = 3.596 celdas aplicables
+  (`CONTEO.json`). El número efectivo es menor (filtros correlacionados, por ejemplo `cal_fin_mes` y `turn_of_month_4`) y se publica
+  con `diagnostico_grilla`; se registra en el contador global el número bruto, antes de correr.
+
+## 3b. En el motor del generador ronda 2 (PR 211, 219, 221)
+Cada par estrategia × filtro se trata como una «idea» del generador:
+- **Criba del asignador** (`edgelab/generador_prior/presupuesto.py`) antes de correr, sin mirar datos:
+  - κ (costo): el filtro no cambia el costo por operación; sí baja el bruto exigido por mes. COSTO_ALTO se hereda de la madre.
+  - β (potencia): con las operaciones que quedan tras el filtro (cobertura del catálogo, ya medida sin retornos) y el `MAPA_POTENCIA.json`.
+    Un par con β < 0,5 no se descarta: va a `VALOR_ESPERADO` (MDE-A1) y su ruta es la cartera débil, no la confirmación.
+  - π (prior): tasa base por fuente del filtro (`tasa_base_fuentes_20261211`): literatura y observación con mecanismo arriba,
+    horario puro abajo; deflactado como en el asignador.
+- **Lote múltiple** (`tools/kaggle_lote_multiple.py`): un kernel por clase de datos (índices US M1 NT8, Europa/FX Dukascopy, ETF/CME D1,
+  cripto), que carga DESC una vez y evalúa todas las celdas de esa clase. Salida `lote_eventos.json` por celda.
+- **Lectura**: LECTURA-A1 por celda (Pregunta 1 ¿gana?; Pregunta 2 ¿de dónde? con el placebo de igual cobertura y la concentración de
+  Nullius: neto en el 5 % mejor y en los 5 mejores días), estadístico elegido por la curtosis en DESC (media o recortada).
+- **Dos salidas**: las celdas que pasan BH + años + placebo van a REP como confirmación (LORD++); el resto con valor esperado positivo
+  entra a `cartera_debil_uso.armar_cartera` (regla bayesiana del banco plantado), que decide por valor esperado neto y π.
+- **Doctrina de régimen (PR 235)**: un filtro de condición es un régimen declarado antes de mirar, y cuenta como prueba.
 
 ## 4. Dónde corre
 Kaggle (CPU) o esta PC, nunca la máquina del autopilot. Un kernel por clase de mercado, datos de los datasets DESC existentes.
 
-## 5. Pasos
+## 5. Pasos (estado)
+- [x] Universo (`UNIVERSO.json`, 35) y matriz (`FILTROS.json` 82, `MATRIZ.csv`).
+- [ ] Verificar que cada estrategia tenga serie DESC reproducible por script; la que no, queda «sin serie».
+- [ ] Construir los 54 filtros que no están en el catálogo (horarios, extraídos, literatura), con prueba de causalidad por prefijo.
+- [ ] Criba del asignador y pre-registro; después, lote múltiple en Kaggle.
+
+### Pasos v1
 1. Script que arma el universo de estrategias con serie DESC (lista congelada + «sin serie»).
 2. Script que arma la matriz de filtros por sesión (reusa `catalogo_condiciones.py` + F2–F4).
 3. Pre-registro con las líneas obligatorias (Pregunta 1/2, Frecuencia, Diagnóstico, Lectura previa, K68) y registro global.

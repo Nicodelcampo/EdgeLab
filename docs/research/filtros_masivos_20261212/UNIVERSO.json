@@ -1,0 +1,436 @@
+{
+ "version": "filtros_masivos_universo_v1_20261212",
+ "estrategias": [
+  {
+   "id": "CARRIL2",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "origen": "libro",
+   "factor": "F-COMPRESION-VOL-CRECE",
+   "nota": ""
+  },
+  {
+   "id": "PRE_FOMC",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM"
+   ],
+   "origen": "libro",
+   "factor": "F-PRE-FOMC-HOLDOUT-A6",
+   "nota": "8 eventos/año: sólo filtros no-calendario"
+  },
+  {
+   "id": "C2VZ_GLOBEX",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "origen": "libro",
+   "factor": "F-C2VZ-GLOBEX-HOLDOUT-A6",
+   "nota": ""
+  },
+  {
+   "id": "NQ_TR_R_DIRECCION",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "libro",
+   "factor": "NQ_TR",
+   "nota": "pieza que viaja: dirección de R"
+  },
+  {
+   "id": "RQ5",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "origen": "libro",
+   "factor": "RQ5",
+   "nota": ""
+  },
+  {
+   "id": "SOM_FRANKLIN",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "NQ"
+   ],
+   "origen": "libro",
+   "factor": "SOM_FRANKLIN",
+   "nota": ""
+  },
+  {
+   "id": "TESOROS_FIN_MES",
+   "tipo": "mensual",
+   "clase": "Rates",
+   "mercados": [
+    "ZN",
+    "ZF",
+    "TLT",
+    "IEF"
+   ],
+   "origen": "libro",
+   "factor": "TESOROS_FIN_MES_LARGO",
+   "nota": ""
+  },
+  {
+   "id": "FXF3",
+   "tipo": "mensual",
+   "clase": "Rates",
+   "mercados": [
+    "TLT",
+    "IEF"
+   ],
+   "origen": "libro",
+   "factor": "FXF3",
+   "nota": ""
+  },
+  {
+   "id": "MACRO_RP",
+   "tipo": "mensual",
+   "clase": "Multi",
+   "mercados": [
+    "ETF"
+   ],
+   "origen": "libro",
+   "factor": "MACRO_RP",
+   "nota": ""
+  },
+  {
+   "id": "MVC1",
+   "tipo": "mensual",
+   "clase": "Multi",
+   "mercados": [
+    "ETF_NO_EQ"
+   ],
+   "origen": "libro",
+   "factor": "F-MVC1-HOLDOUT-A6-INFORMATIVA",
+   "nota": ""
+  },
+  {
+   "id": "PRIMAS_CANASTA",
+   "tipo": "mensual",
+   "clase": "Multi",
+   "mercados": [
+    "CME_D1",
+    "ETF"
+   ],
+   "origen": "libro",
+   "factor": "F-PRIMAS-CANASTA-HOLDOUT-A6",
+   "nota": ""
+  },
+  {
+   "id": "MOTOR_V3C",
+   "tipo": "mensual",
+   "clase": "Multi",
+   "mercados": [
+    "ETF"
+   ],
+   "origen": "libro",
+   "factor": "F-MOTOR-V3C-HOLDOUT-A6",
+   "nota": ""
+  },
+  {
+   "id": "CRIPTO_COMBO",
+   "tipo": "cripto",
+   "clase": "Cripto",
+   "mercados": [
+    "BINANCE_PERP"
+   ],
+   "origen": "libro",
+   "factor": "F-CRIPTO-COMBO-AL-LIBRO",
+   "nota": ""
+  },
+  {
+   "id": "OFI",
+   "tipo": "cripto",
+   "clase": "Cripto",
+   "mercados": [
+    "BINANCE_PERP"
+   ],
+   "origen": "libro",
+   "factor": "OFI",
+   "nota": ""
+  },
+  {
+   "id": "IBS_INDICES",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "YM",
+    "RTY",
+    "EMD"
+   ],
+   "origen": "debil",
+   "factor": "F-IBS-INDICES-TRANSFIERE-REP",
+   "nota": ""
+  },
+  {
+   "id": "IBS_U20_YM",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "YM"
+   ],
+   "origen": "debil",
+   "factor": "F-IBS-U20-YM-DESC",
+   "nota": ""
+  },
+  {
+   "id": "IBS_NQ",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "debil",
+   "factor": "F-ATH-IBS-NQ-REPLICA-REV",
+   "nota": ""
+  },
+  {
+   "id": "IBS_DAX",
+   "tipo": "diario",
+   "clase": "Equity_EU",
+   "mercados": [
+    "DEUIDXEUR"
+   ],
+   "origen": "debil",
+   "factor": "F-IBS-DAX-DESC",
+   "nota": ""
+  },
+  {
+   "id": "TEMPORADA_RESULTADOS_RTY",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "RTY"
+   ],
+   "origen": "debil",
+   "factor": "cartera_debil v2",
+   "nota": ""
+  },
+  {
+   "id": "RB_DE40",
+   "tipo": "intradia",
+   "clase": "Equity_EU",
+   "mercados": [
+    "DEUIDXEUR"
+   ],
+   "origen": "casi",
+   "factor": "ATH_RB_DE40_DRB_20261211",
+   "nota": "SIN_POTENCIA en REP"
+  },
+  {
+   "id": "RUPTURA3H_USDJPY",
+   "tipo": "intradia",
+   "clase": "FX",
+   "mercados": [
+    "USDJPY"
+   ],
+   "origen": "casi",
+   "factor": "F-USDJPY-RUPTURA-3H",
+   "nota": ""
+  },
+  {
+   "id": "DONCHIAN_GC",
+   "tipo": "intradia",
+   "clase": "Metales",
+   "mercados": [
+    "GC"
+   ],
+   "origen": "casi",
+   "factor": "F-ATH-DONCHIAN-ORO-ACIERTO-REV",
+   "nota": ""
+  },
+  {
+   "id": "GLOBAL_VOLCOMP",
+   "tipo": "diario",
+   "clase": "Equity_Global",
+   "mercados": [
+    "DAX",
+    "ESTX50",
+    "FTSE",
+    "NIKKEI",
+    "XAUUSD"
+   ],
+   "origen": "casi",
+   "factor": "F-GLOBAL-VOLCOMP-M1DK",
+   "nota": ""
+  },
+  {
+   "id": "NQ_LARGOS_APERTURA",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "F-NQ-LARGOS-APERTURA-A5",
+   "nota": ""
+  },
+  {
+   "id": "NYO_RUPTURA",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "ES",
+    "YM",
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "F-NYO-RUPTURA-INFORMA-NO-PAGA",
+   "nota": "informa, no paga: filtro puede destrabar"
+  },
+  {
+   "id": "IBS_DIA_COMPLETO",
+   "tipo": "diario",
+   "clase": "Multi",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "GC",
+    "6E"
+   ],
+   "origen": "casi",
+   "factor": "F-IBS-DIA-COMPLETO-B",
+   "nota": ""
+  },
+  {
+   "id": "FF1_LETF_CIERRE",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ",
+    "ES"
+   ],
+   "origen": "casi",
+   "factor": "F-FF1-LETF-CIERRE-B",
+   "nota": ""
+  },
+  {
+   "id": "GEX_DIA_TENDENCIA",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "origen": "casi",
+   "factor": "F-GEX-DIA-TENDENCIA-REV",
+   "nota": ""
+  },
+  {
+   "id": "PRE_FOMC_OTRAS_CLASES",
+   "tipo": "intradia",
+   "clase": "Multi",
+   "mercados": [
+    "ZN",
+    "ZB",
+    "6E",
+    "6B",
+    "SI",
+    "HG",
+    "CL",
+    "NG"
+   ],
+   "origen": "casi",
+   "factor": "F-PRE-FOMC-TRANSFER-CLASES",
+   "nota": ""
+  },
+  {
+   "id": "U1_CRUZADO",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "F-U1-CRUZADO-TRASLADO-20261208",
+   "nota": ""
+  },
+  {
+   "id": "ZGAP_M15_NQ",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "F-ZGAP-MACRO-M15-NQ",
+   "nota": ""
+  },
+  {
+   "id": "MINI_BUILDER_INDICES",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM"
+   ],
+   "origen": "casi",
+   "factor": "F-MOTOR-MINI-BUILDER-INDICES-REP",
+   "nota": ""
+  },
+  {
+   "id": "TT_NQ",
+   "tipo": "diario",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ"
+   ],
+   "origen": "casi",
+   "factor": "F-ATH-MESETAS-20261209-B",
+   "nota": ""
+  },
+  {
+   "id": "FABRICA_FRECUENTE_V4",
+   "tipo": "intradia",
+   "clase": "Equity_US",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "origen": "casi",
+   "factor": "F-FABRICA-FRECUENTE-PROP-V4",
+   "nota": ""
+  },
+  {
+   "id": "CRIPTO_BUILDER_4H",
+   "tipo": "cripto",
+   "clase": "Cripto",
+   "mercados": [
+    "BINANCE_PERP"
+   ],
+   "origen": "casi",
+   "factor": "F-CRIPTO-BUILDER-4H",
+   "nota": ""
+  }
+ ]
+}
