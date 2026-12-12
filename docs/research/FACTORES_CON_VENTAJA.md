@@ -480,7 +480,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (68)
+## PALANCA_DE_DISENO (69)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -489,6 +489,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
   - Siguiente: Pre-FOMC, Connors, COT y fin de mes de Tesoros: una hipótesis prespecificada como canasta de clase, con placebo y neto; no gastar REP en búsqueda. En reversión, nunca el placebo solo.
   - Evidencia: `docs/research/banco_tenencia_20261212/RESULTADO.md`, `docs/research/banco_tenencia_20261212/PLAN.md`
+- **Si la réplica de la confirmación recibe más meses (forward de una mirada de 12 o 24 meses, o partición 1/2), bajar BH de q 0,10 a 0,08** (`F-MUESTRA-UMBRAL-008`, 2026-12-12, UMBRAL_MUESTRA_20261212)
+  - Efecto: Con falsos iguales o menores que hoy en los dos nulos (verificación en 12.000 mundos nuevos), detección a 0,10 R: F24 0,482 contra 0,340 (+0,142), P12 0,511 contra 0,389 (+0,121), F12 0,424 contra 0,340 (+0,084), IC sobre cero; FDR sin cambio
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: Propuesta en el PR 225: F24 o F12 con q 0,08 fijando el horizonte antes de congelar; P12 con q 0,08 sólo como enmienda a A5 si Nico la quiere
+  - Evidencia: `docs/research/umbral_muestra_20261212/RESULTADO.md`, `docs/research/umbral_muestra_20261212/RESULTADO.json`
 - **Antes de gastar una prueba, la potencia de la cadena se calcula con lápiz por idea (n en DESC y REP, desvío por operación, variantes que compiten, puerta MDE) y predice qué señal se va a confirmar** (`F-TRIAGE-POTENCIA-LAPIZ`, 2026-12-12, humano)
   - Efecto: Banco plantado (4 familias × 5 efectos × 100 réplicas, sólo DESC): AUC 0,94 dentro de cada efecto y pendiente 0,98 en la cadena vigente; 0,85 y 0,94 sin la puerta MDE. Casi todo lo decide el n en REP.
   - Dónde: Asignador del generador (presupuesto.potencia_lapiz); toda idea antes de pre-registrarse
@@ -1209,6 +1214,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
+  - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
+  - Siguiente: El e-proceso queda para vigilar en vivo; la confirmación usa una sola mirada
+  - Evidencia: `docs/research/muestra_confirmacion_20261212/RESULTADO.md`
+- **Darle más meses a la réplica de la confirmación (forward de una sola mirada F12, F24 o partición 1/2 P12) con el mismo corte** (`F-MUESTRA-REPLICA-MAS-MESES-NULOS`, 2026-12-12, MUESTRA_NULOS_20261212)
+  - Efecto: Con 4.000 mundos nulos nuevos por nulo, los tres suben P(algún falso): neto cero F12 +0,006 [−0,003, +0,015], F24 +0,007 [−0,002, +0,017], P12 +0,011 [+0,000, +0,021]; realista +0,001 a +0,003. Ninguno cumple la cota ≤ +0,01. El −0,004 de F12 con 800 mundos era ruido. Detectan más (+0,10 a +0,15 a 0,10 R) pero no gratis
+  - Dónde: edgelab/discovery/muestra_confirmacion.py, banco plantado PR 210, 4 familias, sólo DESC
+  - Siguiente: No proponer más muestra sola con el mismo corte; si se busca más detección, medir el corte (q de BH, filtro de bloques) junto con la muestra, con pre-registro propio
+  - Evidencia: `docs/research/muestra_nulos_20261212/RESULTADO.md`, `docs/research/muestra_nulos_20261212/RESULTADO.json`
 - **Prima de los días de anuncios macro (Savor y Wilson 2013): largo ES y RTY sólo en días de CPI, PPI y empleo sin FOMC** (`F-ANUNCIOS-MACRO-DIAS`, 2026-12-12, sesion)
   - Efecto: DESC 144 meses: −0,090 desvíos/mes neto, t −0,56, Sharpe −0,16 (IC90 −0,56 a 0,26), MDE80 0,40, NO_GANA. Bruto por evento ES +0,0005 y RTY −0,071 contra 0,10 publicado; costo medido ES 0,053. No le gana a días al azar (p 0,47).
   - Dónde: ES y RTY (y bonos ZN ZB como contraste), meses DESC 2006–2026
@@ -1269,16 +1284,6 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
   - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
   - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
-- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
-  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
-  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
-  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
-  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
-- **Control al azar contra cero con sorteo por días enteros como regla de confirmación (Z_ctrl / Z_rec) en lugar del p por signo de sesión de E0** (`F-EVALUADOR-CONTROL-DIAS-CERO`, 2026-12-11, EVALUADOR_NULLIUS_DIAS_20261211)
-  - Efecto: Potencia +0,028 [0,000, +0,058] sobre E0 a 0,10 R; falsos +0,035 en los dos nulos (neto_cero 0,061 → 0,096). Corregir el control cuesta 0,093 de la potencia de N_ctrl: casi toda venía de comparar contra el promedio de la forma
-  - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
-  - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
-  - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
