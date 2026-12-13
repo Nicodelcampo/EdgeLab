@@ -1,4 +1,4 @@
-﻿package jforex;
+package jforex;
 
 import com.dukascopy.api.*;
 import java.io.*;
