@@ -596,6 +596,44 @@
      "cuando": "en papel"
     }
    ]
+  },
+  {
+   "id": "IBS_NQ",
+   "mecanismo": "reversión de un día por IBS bajo al cierre RTH en NQ (plantilla ATH Internal Bar Strength US100)",
+   "lugar": "prop intradía / swing personal (MNQ, sale al día siguiente)",
+   "prior": {
+    "mu0": 0.0,
+    "tau": 0.4,
+    "por_que": "IBS publicado (Pagonidis 2014, Connors): se evalúa como anomalía ya publicada, sin prima ex ante"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC A5 144 m (ath_plantillas_20261209; meses sin operación = 0), meseta 20/20 celdas",
+     "tipo": "seleccion",
+     "sharpe": 0.87,
+     "meses": 144
+    },
+    {
+     "fuente": "REP A5 42 m, regla congelada (ath_plantillas_20261209 RESULTADO.md; Stouffer DESC+REP × Bonferroni 18 = 0,026)",
+     "tipo": "replica",
+     "sharpe": 0.73,
+     "meses": 42,
+     "h": 0.0
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward",
+     "meses": 12,
+     "cuando": "desde ya (papel, cartera débil)"
+    },
+    {
+     "prueba": "pre-muestra: índices diarios antes de 2006",
+     "meses": 120,
+     "cuando": "requiere descarga"
+    }
+   ],
+   "alta": "2026-12-12, decisión de Nico en el chat"
   }
  ],
  "correlaciones": {

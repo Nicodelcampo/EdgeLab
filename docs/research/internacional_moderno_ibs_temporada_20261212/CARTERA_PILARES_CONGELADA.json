@@ -1,0 +1,107 @@
+{
+  "fecha": "2026-12-13",
+  "estado": "CONGELADA_EX_ANTE_SIN_TERMINAL",
+  "pilares": [
+    {
+      "id": "IBS_US",
+      "activos": [
+        "YM",
+        "RTY"
+      ],
+      "regla": "IBS_rth < 0.10 -> > 0.50 (tope 10d)",
+      "sd_mensual_desc_rep": 1.2807,
+      "peso": 0.25
+    },
+    {
+      "id": "TEMPORADA_US",
+      "activos": [
+        "ES",
+        "NQ",
+        "YM",
+        "RTY"
+      ],
+      "regla": "Lunes-Viernes en ventana 10..45d post-trimestre",
+      "sd_mensual_desc_rep": 1.9926,
+      "peso": 0.25
+    },
+    {
+      "id": "TEMPORADA_INTL4_M1",
+      "activos": [
+        "DEUIDXEUR",
+        "FRAIDXEUR",
+        "JPNIDXJPY",
+        "AUSIDXAUD"
+      ],
+      "regla": "Lunes-Viernes en ventana 10..45d post-trimestre",
+      "sd_mensual_desc_rep": 1.6067,
+      "peso": 0.25
+    },
+    {
+      "id": "CRIPTO_COMBO_1D_4H",
+      "activos": [
+        "CM4_1D",
+        "XSMOM_4H"
+      ],
+      "regla": "Combo 50/50 congelado en ACTA_TERMINAL",
+      "sd_mensual_desc_rep": 816.87,
+      "peso": 0.25
+    }
+  ],
+  "metricas_observadas": {
+    "desc_rep_51m_4_pilares": {
+      "sharpe": 1.85,
+      "mdd_z": 1.61,
+      "corr_matrix": {
+        "IBS_US4": {
+          "IBS_US4": 1.0,
+          "TEMPORADA_US4": 0.24,
+          "TEMPORADA_INTL4 (M1)": 0.215,
+          "Cripto Combo (1D+4H)": -0.328
+        },
+        "TEMPORADA_US4": {
+          "IBS_US4": 0.24,
+          "TEMPORADA_US4": 1.0,
+          "TEMPORADA_INTL4 (M1)": 0.845,
+          "Cripto Combo (1D+4H)": 0.067
+        },
+        "TEMPORADA_INTL4 (M1)": {
+          "IBS_US4": 0.215,
+          "TEMPORADA_US4": 0.845,
+          "TEMPORADA_INTL4 (M1)": 1.0,
+          "Cripto Combo (1D+4H)": 0.065
+        },
+        "Cripto Combo (1D+4H)": {
+          "IBS_US4": -0.328,
+          "TEMPORADA_US4": 0.067,
+          "TEMPORADA_INTL4 (M1)": 0.065,
+          "Cripto Combo (1D+4H)": 1.0
+        }
+      }
+    },
+    "holdout_18m_3_pilares": {
+      "sharpe": 2.75,
+      "mdd_z": 0.48,
+      "corr_matrix": {
+        "IBS (YM+RTY)": {
+          "IBS (YM+RTY)": 1.0,
+          "TEMPORADA_INTL4 (M1)": 0.051,
+          "Cripto Combo (1D+4H)": 0.273
+        },
+        "TEMPORADA_INTL4 (M1)": {
+          "IBS (YM+RTY)": 0.051,
+          "TEMPORADA_INTL4 (M1)": 1.0,
+          "Cripto Combo (1D+4H)": 0.303
+        },
+        "Cripto Combo (1D+4H)": {
+          "IBS (YM+RTY)": 0.273,
+          "TEMPORADA_INTL4 (M1)": 0.303,
+          "Cripto Combo (1D+4H)": 1.0
+        }
+      }
+    },
+    "holdout_33m_indices": {
+      "sharpe": 2.99,
+      "mdd_z": 0.5
+    }
+  }
+}
