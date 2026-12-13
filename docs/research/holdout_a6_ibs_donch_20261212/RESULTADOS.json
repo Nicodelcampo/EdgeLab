@@ -1,0 +1,203 @@
+{
+ "fecha": "2026-12-12",
+ "cid_ibs": "IDEAS_BARATAS_T1::holdout_a5_ym_rty_emd_20261212",
+ "cid_donch": "ATH_PLANTILLAS::holdout_a5_donch_gc_20261212",
+ "plan_ibs": {
+  "tipo": "fijo",
+  "efecto": 0.05,
+  "sd_op": 0.9,
+  "alfa": 0.05,
+  "fuente_efecto": "mitad DESC+REP IBS (YM, RTY, EMD) de LOTE6+LOTE7 (informativa A6-2)",
+  "problemas": [
+   "potencia 0.20 < 0.8 con N 219 (hacen falta 2004): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 2004,
+  "n": 219,
+  "potencia": 0.205
+ },
+ "plan_donch": {
+  "tipo": "fijo",
+  "efecto": 0.0535,
+  "sd_op": 1.0,
+  "alfa": 0.05,
+  "fuente_efecto": "mitad DESC+REP DONCH-GC de CONFIANZA_SIN_MAS_DATOS.md (informativa A6-2)",
+  "problemas": [
+   "potencia 0.17 < 0.8 con N 171 (hacen falta 2161): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 2161,
+  "n": 171,
+  "potencia": 0.172
+ },
+ "tiempo_s": 29.5,
+ "celdas": [
+  {
+   "celda": "IBS__YM",
+   "mercado": "YM",
+   "n": 92,
+   "meses": 63,
+   "ops_mes": 1.4603174603174602,
+   "R_bruto": 0.24256887437765187,
+   "R": 0.21857481309726812,
+   "R_adverso": 0.20907597648587317,
+   "R_mes": 0.31918861595156617,
+   "R_mes_adverso": 0.3053172989952434,
+   "t_mensual": 2.3817253853068383,
+   "p_boot_mes": 0.0038,
+   "sharpe_mensual": 1.0394701774063286,
+   "ic90_sharpe": [
+    0.2519762178838995,
+    2.2939482064186354
+   ],
+   "pct_meses_pos": 0.5714285714285714,
+   "R_2018_mas": 0.4627588814515897,
+   "n_2018_mas": 36,
+   "placebo_momento_media": 0.11799441957711702,
+   "p_placebo_momento": 0.08333333333333333,
+   "frecuencia_linea": "Frecuencia: 1.46 ops/mes, +0.319 R/mes (+0.219 R/op), t mensual 2.38, 57 % de meses positivos, 63 meses",
+   "episodios_linea": "Episodios: media +0.219 (n 92); sin los 3 peores meses +0.332; sin los 3 mejores +0.153; peores {'201109': -5.1, '201407': -2.23, '201602': -0.81}; mejores {'201901': 1.64, '201710': 2.43, '202204': 3.06}.",
+   "q_bh": 0.0152,
+   "pasa_bh_10": true,
+   "pregunta_1": "NO_CONCLUYENTE",
+   "pregunta_2": "ACIERTO",
+   "decision": "FORWARD"
+  },
+  {
+   "celda": "IBS__RTY",
+   "mercado": "RTY",
+   "n": 38,
+   "meses": 29,
+   "ops_mes": 1.3103448275862069,
+   "R_bruto": 0.2499279508831188,
+   "R": 0.23694125105555136,
+   "R_adverso": 0.23108611136773918,
+   "R_mes": 0.3104747427624467,
+   "R_mes_adverso": 0.3028024907577272,
+   "t_mensual": 2.142270846594265,
+   "p_boot_mes": 0.0166,
+   "sharpe_mensual": 1.378053256590772,
+   "ic90_sharpe": [
+    0.6124952167892646,
+    2.1987143185923723
+   ],
+   "pct_meses_pos": 0.4482758620689655,
+   "R_2018_mas": 0.2584743555892804,
+   "n_2018_mas": 37,
+   "placebo_momento_media": 0.09796864863193111,
+   "p_placebo_momento": 0.12666666666666668,
+   "frecuencia_linea": "Frecuencia: 1.31 ops/mes, +0.310 R/mes (+0.237 R/op), t mensual 2.14, 45 % de meses positivos, 29 meses",
+   "episodios_linea": "Episodios: media +0.237 (n 38); sin los 3 peores meses +0.347; sin los 3 mejores +0.104; peores {'202409': -0.95, '202107': -0.95, '201710': -0.56}; mejores {'202011': 1.66, '202512': 2.04, '202510': 2.09}.",
+   "q_bh": 0.0332,
+   "pasa_bh_10": true,
+   "pregunta_1": "GANA",
+   "pregunta_2": "EXPOSICION",
+   "decision": "ACEPTA"
+  },
+  {
+   "celda": "IBS__EMD",
+   "mercado": "EMD",
+   "n": 89,
+   "meses": 63,
+   "ops_mes": 1.4126984126984128,
+   "R_bruto": 0.12306943533048258,
+   "R": 0.10129286938267436,
+   "R_adverso": 0.09134468941565366,
+   "R_mes": 0.1430962757945717,
+   "R_mes_adverso": 0.12904249774592344,
+   "t_mensual": 0.9295239853770725,
+   "p_boot_mes": 0.1687,
+   "sharpe_mensual": 0.40567752602547236,
+   "ic90_sharpe": [
+    -0.2523072474966724,
+    1.384479293647073
+   ],
+   "pct_meses_pos": 0.5396825396825397,
+   "R_2018_mas": 0.2427808824151186,
+   "n_2018_mas": 38,
+   "placebo_momento_media": 0.11092210662373828,
+   "p_placebo_momento": 0.5566666666666666,
+   "frecuencia_linea": "Frecuencia: 1.41 ops/mes, +0.143 R/mes (+0.101 R/op), t mensual 0.93, 54 % de meses positivos, 63 meses",
+   "episodios_linea": "Episodios: media +0.101 (n 89); sin los 3 peores meses +0.232; sin los 3 mejores +0.013; peores {'201109': -5.75, '201503': -2.52, '201602': -1.75}; mejores {'201611': 1.77, '202204': 3.01, '202512': 3.15}.",
+   "q_bh": 0.22493333333333332,
+   "pasa_bh_10": false,
+   "pregunta_1": "NO_CONCLUYENTE",
+   "pregunta_2": "EXPOSICION",
+   "decision": "FIN"
+  },
+  {
+   "celda": "DONCH-GC",
+   "mercado": "GC",
+   "n": 171,
+   "meses": 90,
+   "ops_mes": 1.9,
+   "R_bruto": 0.03728485711718399,
+   "R": -0.04648934087881734,
+   "R_adverso": -0.07418329062956161,
+   "R_mes": -0.08832974766975293,
+   "t_mensual": -0.6595591505368185,
+   "p_boot_mes": 0.7586,
+   "sharpe_mensual": -0.2408369498386407,
+   "ic90_sharpe": [
+    -0.7512784518256743,
+    0.345545921979249
+   ],
+   "pct_meses_pos": 0.36666666666666664,
+   "R_2018_mas": -0.04664395631618648,
+   "n_2018_mas": 81,
+   "placebo_momento_media": -0.09145983390493893,
+   "p_placebo_momento": 0.3,
+   "placebo_direccion_media": -0.10088967132919903,
+   "p_placebo_direccion": 0.20666666666666667,
+   "salidas": {
+    "stop": 168,
+    "objetivo": 0,
+    "forzada": 3,
+    "hora": 0,
+    "fin": 0
+   },
+   "frecuencia_linea": "Frecuencia: 1.90 ops/mes, -0.088 R/mes (-0.046 R/op), t mensual -0.66, 37 % de meses positivos, 90 meses",
+   "episodios_linea": "Episodios: media -0.046 (n 171); sin los 3 peores meses +0.025; sin los 3 mejores -0.095; peores {'200806': -4.54, '201809': -4.4, '202604': -3.08}; mejores {'202004': 1.91, '201403': 2.22, '201109': 3.43}.",
+   "q_bh": 0.7586,
+   "pasa_bh_10": false,
+   "pregunta_1": "NO_CONCLUYENTE",
+   "pregunta_2": "EXPOSICION",
+   "decision": "FIN"
+  }
+ ],
+ "canasta_ibs_3": {
+  "meses": 63,
+  "R_mes": 0.20173394560908806,
+  "sharpe_mensual": 0.9042068707820581,
+  "ic90_sharpe": [
+   0.14734210888175134,
+   2.0292457580611014
+  ],
+  "p_boot_mes": 0.0127,
+  "pct_meses_pos": 0.7142857142857143
+ },
+ "frecuencia_lote": {
+  "meses": 90,
+  "ops_mes": 4.333333333333333,
+  "r_mes": 0.33531153810933195,
+  "t_mensual": 1.4680237316086482,
+  "pct_meses_pos": 0.5111111111111111,
+  "r_op": 0.07737958571753813,
+  "linea": "Frecuencia: 4.33 ops/mes, +0.335 R/mes (+0.077 R/op), t mensual 1.47, 51 % de meses positivos, 90 meses"
+ },
+ "episodios_lote": {
+  "media": 0.07737958571753813,
+  "n": 390,
+  "peores": {
+   "201109": -7.43,
+   "200806": -4.71,
+   "201407": -4.39
+  },
+  "mejores": {
+   "201804": 4.88,
+   "202510": 5.03,
+   "202512": 7.16
+  },
+  "media_sin_peores": 0.1279453417219311,
+  "media_sin_mejores": 0.03590706284963695,
+  "linea": "Episodios: media +0.077 (n 390); sin los 3 peores meses +0.128; sin los 3 mejores +0.036; peores {'201109': -7.43, '200806': -4.71, '201407': -4.39}; mejores {'201804': 4.88, '202510': 5.03, '202512': 7.16}."
+ }
+}
