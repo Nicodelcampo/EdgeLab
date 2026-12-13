@@ -1,16 +1,16 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-12
+Fecha: 2026-12-13
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `934` campanas / `538,666,278` pruebas registradas
+- Contador global: `945` campanas / `538,668,162` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
-- Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A1, HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, MDE-A1; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
+- Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
 - Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
 
 ## 2. Guardas y Leyes Empiricas Activas
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 69
+- Pistas vivas (`PISTA_VIVA`): 93 | Palancas (`PALANCA_DE_DISENO`): 70
   - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
   - `F-IBS-INDICES-TRANSFIERE-REP` (2026-12-12): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5
   - `F-IBS-INDICES-TRANSFIERE-DESC` (2026-12-12): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con…
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, PRIMAS_CANASTA, CARRIL2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP, MVC1
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (118 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (119 vigentes en FACTORES.jsonl)
+- `F-DONCH-GC-HOLDOUT-NO` (2026-12-13): DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lec…
 - `F-TRIAGE-SENALES-TEXTO-NO-SUMAN` (2026-12-12): Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda,…
 - `F-TEMPORADA-RESULTADOS-VARIANTES-NO` (2026-12-12): Temporada de resultados en ES y RTY con horario Globex, horario RTH, stop 20…
 - `F-MUESTRA-REPLICA-MAS-MESES-NULOS` (2026-12-12): Darle más meses a la réplica de la confirmación (forward de una sola mirada F…
@@ -58,12 +59,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-TIER2-3-RESCATE-A5` (2026-12-08): Rescate Tier 2/3: U1 NQ cruzado a ES/YM, doble retroceso NQ/ES, segundo inten…
 - `F-TIER1B-RESCATE-A5` (2026-12-08): Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CV…
 - `F-SEGUNDO-INTENTO-NQ-HOLDOUT-A5` (2026-12-08): SEGUNDO_INTENTO_NQ celda N2_r1_ah0_d0_CONF_Z1 rechazada
-- `F-METODO-HOBBIECODE-H1-FRICCION` (2026-12-08): Método público de un usuario de StrategyQuant con cuentas auditadas (entrada…
-- Ver lista completa `NO_REPETIR` (118) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (119) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 55 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 58 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`
