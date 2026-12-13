@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y:04d}/{m:02d}/{d:02d}/{lado}_candles_min_1.bi5"
-PUNTO = {"USDJPY": 1000.0, "XAUUSD": 1000.0, "USATECHIDXUSD": 1000.0, "DEUIDXEUR": 1000.0, "USA500IDXUSD": 1000.0, "USA30IDXUSD": 1000.0}
+PUNTO = {"USDJPY": 1000.0, "XAUUSD": 1000.0, "USATECHIDXUSD": 1000.0, "DEUIDXEUR": 1000.0, "USA500IDXUSD": 1000.0, "USA30IDXUSD": 1000.0, "FRAIDXEUR": 1000.0, "GBRIDXGBP": 1000.0, "JPNIDXJPY": 1000.0, "HKGIDXHKD": 1000.0, "AUSIDXAUD": 1000.0}
 FRONTERA = dt.date(2026, 10, 1)
 UA = "Mozilla/5.0 (X11; Linux x86_64)"
 REG = np.dtype([("s", ">u4"), ("o", ">u4"), ("c", ">u4"), ("l", ">u4"), ("h", ">u4"), ("v", ">f4")])
