@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-12
+Fecha: 2026-12-13
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 94 | Palancas (`PALANCA_DE_DISENO`): 69
+- Pistas vivas (`PISTA_VIVA`): 94 | Palancas (`PALANCA_DE_DISENO`): 70
   - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
   - `F-IBS-INDICES-TRANSFIERE-REP` (2026-12-12): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5
   - `F-IBS-INDICES-TRANSFIERE-DESC` (2026-12-12): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con…
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, PRIMAS_CANASTA, CARRIL2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP, MVC1
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (119 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (120 vigentes en FACTORES.jsonl)
+- `F-DONCH-GC-HOLDOUT-NO` (2026-12-13): DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lec…
 - `F-TRIAGE-SENALES-TEXTO-NO-SUMAN` (2026-12-12): Puntaje de señales textuales baratas (prima, literatura, amplitud, búsqueda,…
 - `F-TEMPORADA-RESULTADOS-VARIANTES-NO` (2026-12-12): Temporada de resultados en ES y RTY con horario Globex, horario RTH, stop 20…
 - `F-MUESTRA-REPLICA-MAS-MESES-NULOS` (2026-12-12): Darle más meses a la réplica de la confirmación (forward de una sola mirada F…
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ATH-LOTE2-REFUTADAS` (2026-12-09): Plantillas AlgoTradingHub Go Long US100, RSI+EMA H4 US100 y TJR Asian Session…
 - `F-TIER2-3-RESCATE-A5` (2026-12-08): Rescate Tier 2/3: U1 NQ cruzado a ES/YM, doble retroceso NQ/ES, segundo inten…
 - `F-TIER1B-RESCATE-A5` (2026-12-08): Rescate Tier 1B con grilla M1: CVGAP2 en YM, U1 CFD 6B y NQ escalado, CONF_CV…
-- `F-SEGUNDO-INTENTO-NQ-HOLDOUT-A5` (2026-12-08): SEGUNDO_INTENTO_NQ celda N2_r1_ah0_d0_CONF_Z1 rechazada
-- Ver lista completa `NO_REPETIR` (119) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (120) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
