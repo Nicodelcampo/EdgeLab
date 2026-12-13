@@ -475,10 +475,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (69)
+## PALANCA_DE_DISENO (70)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **En indices internacionales, IBS y TEMPORADA exigen M1 pre-subasta y spread real ask-bid (no cierres diarios cash ni friccion sintetica 8 bps); IBS ademas es microestructura moderna post-2006** (`F-IBS-CIERRE-M1-SPREAD-REAL`, 2026-12-13, Antigravity)
+  - Efecto: Yahoo diario (8 bps, cierre subasta) daba IBS Intl-6 negativo (-0.105 R/m) mientras M1 pre-cierre con spread real (0.9-2.5 bps) da positivo en DEU (+0.104 DESC+REP / +0.115 HO), AUS (+0.061), FRA (+0.035), JPN (+0.034) y revela TEMPORADA 4/4 BH en HOLDOUT; pre-2006 (1990-2005) IBS pierde en RUT (-0.450 R) y fuera de EE.UU. (0/6)
+  - Dónde: Indices internacionales M1 Dukascopy e historico diario pre-2006
+  - Siguiente: Evaluar estrategias de cierre/calendario en indices siempre con velas M1 locales pre-subasta y spread ask-bid medido
+  - Evidencia: `docs/research/pre2006_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/RESULTADO_DUKASCOPY_M1.md`
 - **Para tenencias overnight y multi-día en futuros fuera de índices (tasas, FX, metales, energía), prespecificar una hipótesis por mecanismo (E0 contra placebo y neto) y no buscarla con la cadena** (`F-BANCO-TENENCIA-PRESPECIFICAR`, 2026-12-12, agente)
   - Efecto: Banco plantado sobre 144 meses DESC: la cadena vigente no puede probar (la puerta de potencia corta las 5 congeladas en todas las réplicas, SUBIR_N); sin puertas detecta 0,05–0,23 con 0,20 desvíos. E0 confirma desde 0,12–0,24 desvíos (canasta de clase), con 0–4 % de falsos; corrido un parámetro pierde 0,02–0,25 de potencia. Fin de mes en un solo contrato no se confirma ni con 0,30.
   - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
@@ -895,10 +900,20 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (61)
+## EN_SEGUIMIENTO (63)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006** (`F-TEMPORADA-INTL4-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: HOLDOUT A5 (33m): 4/4 BH (JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R), canasta Sharpe 1.75 (p=0.0032, MDD 1.43 R); Pre-2006 (1990-2005): US-4 Stouffer p=0.0000 y Global-10 9/10 positivos (Stouffer p=0.0001)
+  - Dónde: Indices internacionales M1 Dukascopy (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) y futuros US (ES, NQ, YM, RTY)
+  - Siguiente: Operar en la cartera 4 pilares congelada (25% vol ex-ante) con seguimiento mensual en e-proceso; mantener TERMINAL sellado hasta lecturas programadas
+  - Evidencia: `docs/research/holdout_a6_intl_m1_20261213/RESULTADO.md`, `docs/research/pre2006_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/CARTERA_PILARES_CONGELADA.json`
+- **IBS intradia 15:55 NY (<0.10 -> >0.50, tope 10d) confirmado en HOLDOUT A5 en YM y RTY (y DEUIDXEUR positivo)** (`F-IBS-YM-RTY-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: HOLDOUT A5: RTY +0.237 R/op (Sharpe 1.38, q_BH=0.033, GANA), YM +0.219 R/op (Sharpe 1.04, q_BH=0.015), canasta YM+RTY+EMD Sharpe 0.90 (p=0.013, 71% meses +); en DEUIDXEUR M1 +0.115 R/op (Sharpe 0.66)
+  - Dónde: YM, RTY (y DEUIDXEUR M1 como complemento)
+  - Siguiente: Mantener YM+RTY como pilar IBS_US (25% de la cartera 4 pilares congelada) y seguir en forward e-proceso
+  - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`, `docs/research/holdout_a6_intl_m1_20261213/RESULTADO.md`
 - **Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando cuando el informe ya es público** (`F-COT-LIQUIDEZ-SEMANAL`, 2026-12-11, sesion)
   - Efecto: DESC: V1 materias primas (GC SI HG CL NG) +0,10 desvíos/mes neto, t 0,48, MDE80 0,50, NO_CONCLUYENTE, fuente EXPOSICION (dirección al azar p 0,13). V2 financieros +0,06, t 0,39, LADO (p 0,06) pero largo siempre rinde más.
   - Dónde: Futuros de materias primas (V1); financieros descartados (V2)
@@ -1205,10 +1220,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (118)
+## NO_REPETIR (119)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
+  - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
+  - Dónde: Futuro del oro GC
+  - Siguiente: Cerrado: no volver a proponer ni promover rupturas Donchian H1 en GC
+  - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`
 - **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
   - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
   - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
