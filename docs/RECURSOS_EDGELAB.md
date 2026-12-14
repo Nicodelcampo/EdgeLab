@@ -34,8 +34,8 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `intl_moderno_diario` | `False` | `-` | `2006–2026-09 (< 2026-10-01)` | `PERMITIDO_DEV_A5` | `pandas.read_parquet` |
 | `fabrica_primas_prop_28` | `False` | `-` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.fabrica_frecuente_prop_v4._cargar_yahoo_v4` |
 | `cripto_combo_series_a5` | `True` | `-` | `2018–2026-09 (DESC, REP, EMBARGO, HOLDOUT)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
-| `crypto_binance_15m_calib` | `True` | `0` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
-| `crypto_binance_pit_4h` | `True` | `0` | `< 2026-10-01 (recortar por índice datetime; 221 pares USDT)` | `PERMITIDO_DEV_A5` | `` |
+| `crypto_binance_15m_calib` | `False` | `-` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `crypto_binance_pit_4h` | `False` | `-` | `< 2026-10-01 (recortar por índice datetime; 221 pares USDT)` | `PERMITIDO_DEV_A5` | `` |
 | `carril2_serie_canonica` | `True` | `-` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
 | `dukascopy_holdout_sellado` | `False` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `datos_holdout_sellado` | `False` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
