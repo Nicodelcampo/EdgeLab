@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1058 scripts.
+1060 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -380,6 +380,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_combinacion_terminal_20261206.py` | Evaluacion unica en TERMINAL (2026-10-01 -> 2026-11-23) de 70% Carril2_Sell15 + 30% INTRADIA8. |
 | `tools/evaluar_cripto_mn_4h1d_20261214.py` | Campaña CRIPTO_MN_4H1D_20261214: evaluación causal DESC (+ REP condicional) de 3 factores cross-sectional dollar-neutral. |
+| `tools/evaluar_cripto_mn_baja_rotacion_20261214.py` | Campaña CRIPTO_MN_BAJA_ROTACION_20261214: 3 factores 4H/1D dollar-neutral con banda muerta de ranking (top-6 / hold<=12). |
 | `tools/evaluar_defensivo_no_equity_20261214.py` | §1.4 — Evaluación pre-registrada de `TOM_DURACION_4` y `PRE_FOMC_NO_EQUITY_6` (`DESC + REP` de A5). |
 | `tools/evaluar_flujos_primas_20261214.py` | Campaña FLUJOS_PRIMAS_20261214: flujos forzados y primas económicas multi-día (DESC primero, REP condicional). |
 | `tools/evaluar_holdout_a5_segundo_intento.py` | Evaluación única confirmatoria en HOLDOUT A5 de `T3_2A_SEGUNDO_INTENTO_NQ` (2018-01 .. 2026-09). |
@@ -388,6 +389,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/evaluar_holdout_a6_ibs_donch.py` | Lectura única HOLDOUT A5 bajo A6-2 para `IBS (YM, RTY, EMD)` y `DONCH-GC` (pre-registro 2026-12-12). |
 | `tools/evaluar_holdout_a6_intl_m1.py` | Lectura única HOLDOUT A5 bajo A6-2 para `INTL_MODERNO_IBS_TEMP` (5 celdas M1 reales Dukascopy). |
 | `tools/evaluar_holdout_a6_prefomc_no_equity_20261214.py` | Lectura única HOLDOUT A5 (A6-2) de `PRE_FOMC_NO_EQUITY_6` (`DEFENSIVO_NO_EQUITY_20261214`). |
+| `tools/evaluar_ibs_global_sectores_20261214.py` | Campaña IBS_GLOBAL_SECTORES_20261214: expansión global de IBS U20 a 6 índices M1 + 11 ETFs + XS Sector IBS MN. |
 | `tools/evaluar_motor_builder.py` | Evaluador oficial de MOTOR_BUILDER (EF4): lectura unica en REP (2012-01 -> 2026-09) para EURUSD y USDJPY. |
 | `tools/evaluar_tercer_frente_k27.py` | Evaluador de preparación K27 del 3er Frente Ortogonal (`Macro_MVC` vs `MetaSimu ETFs/Futuros D1`) + Sintesis Multi-Frente. |
 | `tools/evaluar_u1_cruzado_traslado.py` | Evaluación de U1-CRUZADO trasladado (US500 → ES, USA30 → YM) sobre el TERMINAL sellado, según su pre-registro. |

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (97)
+## PISTA_VIVA (99)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ZN, ZB M1 NT8 y IEF, TLT Yahoo K66
   - Siguiente: Mantener como pista defensiva de baja frecuencia / seguimiento en forward sin gastar REP por baja potencia
   - Evidencia: `docs/research/ejecucion_y_tasas_20261214/RESULTADO.md`
+- **Regla congelada IBS <= 0,20 -> primer cierre IBS > 0,50 (tope 5 sesiones) en 11 ETFs sectoriales/globales (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, EFA, EEM) con exceso K66 DTB3 y 2/5 bps** (`F-IBS-U20-SECTORES-11ETF-REP`, 2026-12-14, IBS_GLOBAL_SECTORES_20261214)
+  - Efecto: NOMINADA_Y_REPLICADA: DESC 4730 ops (32,18/m, 147m, 11/11 ETFs+), R neto +0,1024 (adv +0,0818), Sh +0,984 IC90[+0,49,+1,50], q_BH 0,0018, p_plac 0,0025; sin 3 mejores meses +0,078 R; corr -0,2447 vs CRIPTO_COMBO y +0,6709 vs IBS_ES_YM. REP (lectura unica): 1271 ops (29,56/m, 43m, 10/11+), R neto +0,1218 (adv +0,1037), Sh +0,903 IC90[+0,03,+2,28], p_boot 0,0330, p_plac 0,0025
+  - Dónde: 11 ETFs EE.UU./globales (< 2026-10-01), A5 DESC + REP (6.001 ops)
+  - Siguiente: Evaluar apertura unica HOLDOUT A5 (si Nico autoriza) o integrar en canasta IBS/Carril 2 en IBKR ETFs+T-Bills sin doble conteo de beta US (+0,67 vs IBS_ES_YM)
+  - Evidencia: `docs/research/ibs_global_sectores_20261214/RESULTADO.md`, `docs/research/ibs_global_sectores_20261214/RESUMEN.json`, `docs/research/ibs_global_sectores_20261214/PREREGISTRO.md`
+- **XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre top-30 PIT) con compresion de turnover en DESC A5** (`F-CRIPTO-TAKER-FLOW-7D-DB-PISTA`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: Rotacion baja de 1,234/dia a 0,161/dia (7,7x menos). En DESC (1151 dias, 40m): Sh 0bps +1,061 (q_BH=0,0809<=0,10, +46,4%/año), Sh 10bps +0,933 IC90[+0,224,+1,623] (+40,8%/año, p_boot=0,0450, q_BH=0,1350 > 0,10 por multiplicidad de 3), Sh 40bps +0,550 (+24,1%/año), p_plac=0,0025, corr mensual vs CRIPTO_COMBO +0,4466. No se abrio REP ni HOLDOUT por la regla estricta a 10 bps
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
+  - Siguiente: Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel junto a CRIPTO_COMBO
+  - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`, `docs/research/cripto_mn_baja_rotacion_20261214/PREREGISTRO.md`
 - **Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) y TT_M1__JPNIDXJPY (+0.205 R, q=0.090)** (`F-DIV-ORT-M1-VIX-GC-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: FTQ_VIX__GC Sh=0.55 (placebo p=0.02); VOLCOMP_M1 DESC Sh=0.55 y REP Sh=2.06 (p=0.0066, corr_cola20%=-0.09); TT_M1__JPN DESC +0.217 y REP +0.166 (p=0.032). La auditoria forense de pilares detecto ademas que TEMP_US y TEMP_INTL4 tienen corr_cola20%=+0.93 y TEMP_US 2006-2026 es mayormente beta (Sh_LS=0.03 vs 0.57 de TEMP_INTL4)
   - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
@@ -1245,7 +1255,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (126)
+## NO_REPETIR (128)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1274,6 +1284,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 11 futuros M1 NT8 (ES, YM, ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG), A5 DESC 2006-2026
   - Siguiente: No repetir rebalanceo trimestral aislado, TSMOM 252-21 mensual en 9 no-equity ni giro largo fin de trimestre no-equity
   - Evidencia: `docs/research/flujos_primas_20261214/RESULTADO.md`, `docs/research/flujos_primas_20261214/RESUMEN.json`, `docs/research/flujos_primas_20261214/PREREGISTRO.md`
+- **IBS <= 0,20 en 6 CFDs internacionales M1 Dukascopy con spread real (IBS_U20_INTL6_M1) y spread neutral cross-sectional XS_SECTOR_IBS_MN_9ETF en DESC A5** (`F-IBS-INTL6-M1-Y-XS-MN-NO`, 2026-12-14, IBS_GLOBAL_SECTORES_20261214)
+  - Efecto: DESCARTADA_EN_DESC (no se abrio REP ni HOLDOUT). IBS_U20_INTL6_M1 (1230 ops, 74m): R neto -0,0194 (adv -0,0359), Sh -0,169, p_boot 0,6778, p_plac 0,4564 (spread CFD en FRA/GBR borra el edge). XS_SECTOR_IBS_MN_9ETF (470 ops, 147m): R neto -0,0182, Sh -0,400, p_boot 0,9254
+  - Dónde: 6 indices Dukascopy M1 y 9 ETFs sectoriales, A5 DESC
+  - Siguiente: No repetir IBS U20 sobre CFDs europeos/asiaticos con spread M1 ni spread neutral 1d entre sectores US
+  - Evidencia: `docs/research/ibs_global_sectores_20261214/RESULTADO.md`, `docs/research/ibs_global_sectores_20261214/RESUMEN.json`
+- **XS_MOM_14D_SKIP24H_DB y XS_LOW_DOWNSIDE_VOL_20D_DB con banda muerta top-6 / hold<=12 en DESC A5** (`F-CRIPTO-MN-14D-LVOL-DESC`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: No pasan BH a 10 bps en DESC (no se abrio REP ni HOLDOUT). XS_MOM_14D_SKIP24H_DB: Sh 0bps +0,871 (q=0,081), 10bps +0,685 (q_BH=0,1518, corr +0,7127 vs CRIPTO_COMBO: redundante). XS_LOW_DOWNSIDE_VOL_20D_DB: turnover 0,065/dia, corr +0,0857, Sh 10bps +0,485 (p_boot=0,1840, q_BH=0,1840)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
+  - Siguiente: No repetir XS_MOM_14D solo (duplica CRIPTO_COMBO); si se estudia baja vol bajista, evaluarla como filtro/combo con XS_TAKER_FLOW_7D_DB
+  - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`
 - **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
   - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
   - Dónde: Futuro del oro GC

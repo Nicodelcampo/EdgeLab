@@ -1,0 +1,352 @@
+{
+  "campana": "ibs_global_sectores_20261214",
+  "familia": "IBS_GLOBAL_SECTORES_20261214",
+  "duracion_s": 59.4,
+  "desc": [
+    {
+      "nombre": "IBS_U20_INTL6_M1",
+      "n_ops": 1230,
+      "meses": 74,
+      "ops_mes": 16.62,
+      "r_bruto_op": -0.003,
+      "r_neto_op": -0.0194,
+      "r_adv_op": -0.0359,
+      "r_mes": -0.0538,
+      "sharpe": -0.169,
+      "ic90": [
+        -0.712,
+        0.518
+      ],
+      "sharpe_adv": -0.312,
+      "p_boot": 0.6778,
+      "p_plac": 0.4564,
+      "plac_med": -0.0233,
+      "mdd_R": 10.48,
+      "pct_pos": 54.1,
+      "activos_pos": 4,
+      "n_activos": 6,
+      "frecuencia": "Frecuencia: 16.62 ops/mes, -0.323 R/mes (-0.019 R/op), t mensual -0.42, 54 % de meses positivos, 74 meses",
+      "episodios": "Episodios: media -0.019 (n 1230); sin los 3 peores meses +0.033; sin los 3 mejores -0.047; peores {'202003': -26.66, '201810': -21.02, '202206': -15.0}; mejores {'202303': 10.19, '202105': 10.25, '201609': 10.41}.",
+      "por_activo": {
+        "DEUIDXEUR": {
+          "n": 197,
+          "r_neto": 0.0043,
+          "r_adv": -0.0022,
+          "sh": 0.02
+        },
+        "FRAIDXEUR": {
+          "n": 212,
+          "r_neto": -0.0971,
+          "r_adv": -0.1104,
+          "sh": -0.5
+        },
+        "GBRIDXGBP": {
+          "n": 201,
+          "r_neto": -0.0739,
+          "r_adv": -0.0875,
+          "sh": -0.43
+        },
+        "JPNIDXJPY": {
+          "n": 191,
+          "r_neto": 0.0366,
+          "r_adv": 0.0184,
+          "sh": 0.22
+        },
+        "AUSIDXAUD": {
+          "n": 230,
+          "r_neto": 0.0138,
+          "r_adv": -0.0078,
+          "sh": 0.07
+        },
+        "HKGIDXHKD": {
+          "n": 199,
+          "r_neto": 0.0026,
+          "r_adv": -0.0223,
+          "sh": 0.02
+        }
+      },
+      "bh_pass": false,
+      "bh_q": 0.9254,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": 0.17,
+        "CRIPTO_COMBO_DESC": -0.0134
+      },
+      "veredicto": "DESCARTADA_EN_DESC"
+    },
+    {
+      "nombre": "IBS_U20_SECTORES_11ETF",
+      "n_ops": 4730,
+      "meses": 147,
+      "ops_mes": 32.18,
+      "r_bruto_op": 0.1244,
+      "r_neto_op": 0.1024,
+      "r_adv_op": 0.0818,
+      "r_mes": 0.2996,
+      "sharpe": 0.984,
+      "ic90": [
+        0.49,
+        1.502
+      ],
+      "sharpe_adv": 0.787,
+      "p_boot": 0.0006,
+      "p_plac": 0.0025,
+      "plac_med": -0.0078,
+      "mdd_R": 6.39,
+      "pct_pos": 70.1,
+      "activos_pos": 11,
+      "n_activos": 11,
+      "frecuencia": "Frecuencia: 32.18 ops/mes, +3.295 R/mes (+0.102 R/op), t mensual 3.44, 70 % de meses positivos, 147 meses",
+      "episodios": "Episodios: media +0.102 (n 4730); sin los 3 peores meses +0.124; sin los 3 mejores +0.078; peores {'202206': -33.21, '202412': -28.51, '202309': -27.62}; mejores {'200706': 27.87, '202003': 47.74, '201108': 49.72}.",
+      "por_activo": {
+        "XLB": {
+          "n": 438,
+          "r_neto": 0.0503,
+          "r_adv": 0.0316,
+          "sh": 0.33
+        },
+        "XLE": {
+          "n": 429,
+          "r_neto": 0.0659,
+          "r_adv": 0.0514,
+          "sh": 0.44
+        },
+        "XLF": {
+          "n": 454,
+          "r_neto": 0.0928,
+          "r_adv": 0.074,
+          "sh": 0.58
+        },
+        "XLI": {
+          "n": 433,
+          "r_neto": 0.125,
+          "r_adv": 0.1038,
+          "sh": 0.79
+        },
+        "XLK": {
+          "n": 420,
+          "r_neto": 0.1597,
+          "r_adv": 0.1406,
+          "sh": 0.93
+        },
+        "XLP": {
+          "n": 431,
+          "r_neto": 0.1597,
+          "r_adv": 0.1317,
+          "sh": 0.95
+        },
+        "XLU": {
+          "n": 427,
+          "r_neto": 0.056,
+          "r_adv": 0.0359,
+          "sh": 0.32
+        },
+        "XLV": {
+          "n": 420,
+          "r_neto": 0.1137,
+          "r_adv": 0.0901,
+          "sh": 0.71
+        },
+        "XLY": {
+          "n": 431,
+          "r_neto": 0.0768,
+          "r_adv": 0.0559,
+          "sh": 0.53
+        },
+        "EFA": {
+          "n": 395,
+          "r_neto": 0.0904,
+          "r_adv": 0.0665,
+          "sh": 0.45
+        },
+        "EEM": {
+          "n": 452,
+          "r_neto": 0.136,
+          "r_adv": 0.1175,
+          "sh": 0.87
+        }
+      },
+      "bh_pass": true,
+      "bh_q": 0.0018,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": 0.6709,
+        "CRIPTO_COMBO_DESC": -0.2447
+      },
+      "veredicto": "NOMINADA_Y_REPLICADA"
+    },
+    {
+      "nombre": "XS_SECTOR_IBS_MN_9ETF",
+      "n_ops": 470,
+      "meses": 147,
+      "ops_mes": 3.2,
+      "r_bruto_op": -0.0033,
+      "r_neto_op": -0.0182,
+      "r_adv_op": -0.0406,
+      "r_mes": -0.0583,
+      "sharpe": -0.4,
+      "ic90": [
+        -0.949,
+        0.135
+      ],
+      "sharpe_adv": -0.875,
+      "p_boot": 0.9254,
+      "p_plac": 0.6135,
+      "plac_med": -0.015,
+      "mdd_R": 13.18,
+      "pct_pos": 42.2,
+      "activos_pos": 3,
+      "n_activos": 9,
+      "frecuencia": "Frecuencia: 3.20 ops/mes, -0.058 R/mes (-0.018 R/op), t mensual -1.40, 42 % de meses positivos, 147 meses",
+      "episodios": "Episodios: media -0.018 (n 470); sin los 3 peores meses -0.010; sin los 3 mejores -0.030; peores {'202602': -1.53, '202109': -1.5, '202108': -1.09}; mejores {'201807': 1.12, '200609': 1.42, '201705': 2.05}.",
+      "por_activo": {
+        "XLB": {
+          "n": 175,
+          "r_neto": 0.018,
+          "r_adv": -0.0026
+        },
+        "XLE": {
+          "n": 251,
+          "r_neto": -0.004,
+          "r_adv": -0.0192
+        },
+        "XLF": {
+          "n": 177,
+          "r_neto": 0.0402,
+          "r_adv": 0.0189
+        },
+        "XLI": {
+          "n": 148,
+          "r_neto": -0.0438,
+          "r_adv": -0.067
+        },
+        "XLK": {
+          "n": 214,
+          "r_neto": 0.0392,
+          "r_adv": 0.0172
+        },
+        "XLP": {
+          "n": 235,
+          "r_neto": -0.0291,
+          "r_adv": -0.0587
+        },
+        "XLU": {
+          "n": 268,
+          "r_neto": -0.1101,
+          "r_adv": -0.1319
+        },
+        "XLV": {
+          "n": 211,
+          "r_neto": -0.0083,
+          "r_adv": -0.0336
+        },
+        "XLY": {
+          "n": 201,
+          "r_neto": -0.0366,
+          "r_adv": -0.0592
+        }
+      },
+      "bh_pass": false,
+      "bh_q": 0.9254,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": -0.0876,
+        "CRIPTO_COMBO_DESC": -0.0245
+      },
+      "veredicto": "DESCARTADA_EN_DESC"
+    }
+  ],
+  "rep_condicional": [
+    {
+      "nombre": "IBS_U20_SECTORES_11ETF",
+      "n_ops": 1271,
+      "meses": 43,
+      "ops_mes": 29.56,
+      "r_bruto_op": 0.1418,
+      "r_neto_op": 0.1218,
+      "r_adv_op": 0.1037,
+      "r_mes": 0.3272,
+      "sharpe": 0.903,
+      "ic90": [
+        0.025,
+        2.283
+      ],
+      "sharpe_adv": 0.767,
+      "p_boot": 0.033,
+      "p_plac": 0.0025,
+      "plac_med": 0.036,
+      "mdd_R": 6.99,
+      "pct_pos": 81.4,
+      "activos_pos": 10,
+      "n_activos": 11,
+      "frecuencia": "Frecuencia: 29.56 ops/mes, +3.599 R/mes (+0.122 R/op), t mensual 1.71, 81 % de meses positivos, 43 meses",
+      "episodios": "Episodios: media +0.122 (n 1271); sin los 3 peores meses +0.221; sin los 3 mejores +0.076; peores {'202002': -50.95, '201508': -27.79, '201802': -25.41}; mejores {'202606': 17.42, '202210': 20.92, '201112': 29.73}.",
+      "por_activo": {
+        "XLB": {
+          "n": 124,
+          "r_neto": 0.1456,
+          "r_adv": 0.1291,
+          "sh": 0.82
+        },
+        "XLE": {
+          "n": 115,
+          "r_neto": -0.0372,
+          "r_adv": -0.0506,
+          "sh": -0.26
+        },
+        "XLF": {
+          "n": 120,
+          "r_neto": 0.1398,
+          "r_adv": 0.124,
+          "sh": 1.0
+        },
+        "XLI": {
+          "n": 121,
+          "r_neto": 0.1618,
+          "r_adv": 0.1435,
+          "sh": 0.93
+        },
+        "XLK": {
+          "n": 115,
+          "r_neto": 0.1512,
+          "r_adv": 0.1356,
+          "sh": 1.33
+        },
+        "XLP": {
+          "n": 107,
+          "r_neto": 0.17,
+          "r_adv": 0.1451,
+          "sh": 0.69
+        },
+        "XLU": {
+          "n": 123,
+          "r_neto": 0.0973,
+          "r_adv": 0.078,
+          "sh": 0.45
+        },
+        "XLV": {
+          "n": 94,
+          "r_neto": 0.1404,
+          "r_adv": 0.1206,
+          "sh": 0.67
+        },
+        "XLY": {
+          "n": 117,
+          "r_neto": 0.0289,
+          "r_adv": 0.0107,
+          "sh": 0.14
+        },
+        "EFA": {
+          "n": 109,
+          "r_neto": 0.1956,
+          "r_adv": 0.1741,
+          "sh": 1.01
+        },
+        "EEM": {
+          "n": 126,
+          "r_neto": 0.1522,
+          "r_adv": 0.1361,
+          "sh": 1.2
+        }
+      }
+    }
+  ],
+  "holdout_leido": false
+}
