@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (99)
+## PISTA_VIVA (100)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
   - Siguiente: Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel junto a CRIPTO_COMBO
   - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`, `docs/research/cripto_mn_baja_rotacion_20261214/PREREGISTRO.md`
+- **Lectura unica congelada en REP A5 de XS_TAKER_FLOW_7D_DB (flujo taker 7d dollar-neutral, banda muerta top-6/hold<=12)** (`F-CRIPTO-TAKER-FLOW-7D-DB-REP`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: CONFIRMADA_REP_SOLO_0BPS: 360 dias (12m), turnover 0,160/dia; 0 bps Lighter Sh +1,278 (+42,9%/año, p_boot 0,0921), 10 bps Sh +1,101 (+37,1%/año, p_boot 0,1266), 40 bps Sh +0,580 (+19,8%/año), p_plac 0,0200 (placebo -1,510). Corr mensual vs CRIPTO_COMBO +0,2769; mejora combo 50/50 con CRIPTO_COMBO en REP de 1,652 -> 1,723 (10bps) / 1,833 (0bps). HOLDOUT A5 intacto
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 REP
+  - Siguiente: Autorizar apertura unica HOLDOUT A5 para validar incorporacion como segunda pata cripto 100% dollar-neutral en Lighter Post-Only
+  - Evidencia: `docs/research/cripto_taker_flow_7d_rep_20261214/RESULTADO.md`, `docs/research/cripto_taker_flow_7d_rep_20261214/RESUMEN.json`, `docs/research/cripto_taker_flow_7d_rep_20261214/PREREGISTRO.md`
 - **Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) y TT_M1__JPNIDXJPY (+0.205 R, q=0.090)** (`F-DIV-ORT-M1-VIX-GC-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: FTQ_VIX__GC Sh=0.55 (placebo p=0.02); VOLCOMP_M1 DESC Sh=0.55 y REP Sh=2.06 (p=0.0066, corr_cola20%=-0.09); TT_M1__JPN DESC +0.217 y REP +0.166 (p=0.032). La auditoria forense de pilares detecto ademas que TEMP_US y TEMP_INTL4 tienen corr_cola20%=+0.93 y TEMP_US 2006-2026 es mayormente beta (Sh_LS=0.03 vs 0.57 de TEMP_INTL4)
   - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
@@ -930,7 +935,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (64)
+## EN_SEGUIMIENTO (65)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -939,6 +944,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
   - Siguiente: Seguir en forward / considerar apertura HOLDOUT A5 combinada con prior economico si requiere cobertura macro multi-clase
   - Evidencia: `docs/research/ejecucion_y_tasas_20261214/RESULTADO.md`, `docs/research/ejecucion_y_tasas_20261214/SOLAPAMIENTO_CARRIL2_Y_LIBRO.md`, `docs/research/ejecucion_y_tasas_20261214/AUDITORIA_EJECUCION_IBKR_LIGHTER.md`
+- **Apertura unica HOLDOUT A5 (A6-2) de IBS_U20_SECTORES_11ETF (11 ETFs sectoriales/globales, K66 DTB3 + 2/5 bps, sin tocar TERMINAL)** (`F-IBS-U20-SECTORES-11ETF-HOLDOUT`, 2026-12-14, IBS_GLOBAL_SECTORES_20261214)
+  - Efecto: CONFIRMADO_HOLDOUT_A5: 2.018 ops (30,58/mes, 66m), 11/11 ETFs positivos, bruto +0,1732 R, neto +0,1527 R, adverso +0,1339 R, Sh +1,436 IC90[+0,636,+2,775] (Sh adv +1,261), p_boot 0,0000, p_plac 0,0025; sin 3 mejores meses +0,118 R. Total DESC+REP+HOLDOUT = 8.019 ops. En 18m comunes de HOLDOUT A5 eleva Nucleo 3P (blend 50/50 dentro del pilar IBS) de Sh 2,767 -> 3,119 (delta +0,352) y como 4a pata Sh 3,327 (corr_cola20% vs IBS_US2 = 0,9746)
+  - Dónde: 11 ETFs EE.UU./globales (< 2026-10-01), HOLDOUT A5 (66 meses)
+  - Siguiente: Integrar en boleta IBKR ETFs+T-Bills dentro del pilar IBS (50/50 con IBS_US2 respetando cola conjunta 0,97) y monitorear en TERMINAL/forward
+  - Evidencia: `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESULTADO.md`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESUMEN.json`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/OPS_HOLDOUT_IBS_SECTORES_11ETF.csv.gz`
 - **TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006** (`F-TEMPORADA-INTL4-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: HOLDOUT A5 (33m): 4/4 BH (JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R), canasta Sharpe 1.75 (p=0.0032, MDD 1.43 R); Pre-2006 (1990-2005): US-4 Stouffer p=0.0000 y Global-10 9/10 positivos (Stouffer p=0.0001)
   - Dónde: Indices internacionales M1 Dukascopy (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) y futuros US (ES, NQ, YM, RTY)

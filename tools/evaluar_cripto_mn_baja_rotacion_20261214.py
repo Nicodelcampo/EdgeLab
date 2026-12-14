@@ -122,6 +122,7 @@ def evaluar_bloque_factor(
     banda: int = 12,
     b_plac: int = 400,
     seed: int = 20261214,
+    retornar_mensual: bool = False,
 ) -> dict[str, object]:
     """Evalúa un factor dollar-neutral con banda muerta de ranking en 'DESC' o 'REP' tras pase."""
     if bloque not in ("DESC", "REP"):
@@ -196,9 +197,12 @@ def evaluar_bloque_factor(
         }
     )
 
-    m_0 = df_d.groupby("mes")["R_0bps"].sum().to_numpy(dtype=np.float64)
-    m_10 = df_d.groupby("mes")["R"].sum().to_numpy(dtype=np.float64)
-    m_40 = df_d.groupby("mes")["R_40bps"].sum().to_numpy(dtype=np.float64)
+    s_0 = df_d.groupby("mes")["R_0bps"].sum()
+    s_10 = df_d.groupby("mes")["R"].sum()
+    s_40 = df_d.groupby("mes")["R_40bps"].sum()
+    m_0 = s_0.to_numpy(dtype=np.float64)
+    m_10 = s_10.to_numpy(dtype=np.float64)
+    m_40 = s_40.to_numpy(dtype=np.float64)
 
     sh_0, ic_0 = sharpe_ic90_bloques(m_0, seed=seed)
     sh_10, ic_10 = sharpe_ic90_bloques(m_10, seed=seed)
@@ -284,6 +288,7 @@ def evaluar_bloque_factor(
         "corr_mensual_combo": corr_mensual,
         "episodios": ep["linea"],
         "frecuencia": frec["linea"],
+        **({"series_mensuales": {"0bps": s_0, "10bps": s_10, "40bps": s_40}} if retornar_mensual else {}),
     }
 
 

@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `955` campanas / `538,668,203` pruebas registradas
+- Contador global: `957` campanas / `538,668,205` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
 - Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 99 | Palancas (`PALANCA_DE_DISENO`): 70
+- Pistas vivas (`PISTA_VIVA`): 100 | Palancas (`PALANCA_DE_DISENO`): 70
   - `F-TOM-DURACION-4-PISTA-20261214` (2026-12-14): Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura…
   - `F-IBS-U20-SECTORES-11ETF-REP` (2026-12-14): Regla congelada IBS <= 0,20 -> primer cierre IBS > 0,50 (tope 5 sesiones) en 11 ETFs sector…
+  - `F-CRIPTO-TAKER-FLOW-7D-DB-REP` (2026-12-14): Lectura unica congelada en REP A5 de XS_TAKER_FLOW_7D_DB (flujo taker 7d dollar-neutral, ba…
   - `F-CRIPTO-TAKER-FLOW-7D-DB-PISTA` (2026-12-14): XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre t…
   - `F-DIV-ORT-M1-VIX-GC-20261213` (2026-12-13): Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOL…
   - `F-DIV-ORT-HOLDOUT-20261213` (2026-12-13): Lectura unica HOLDOUT A5 (A6-2) de las 5 celdas BH de DIVERSIFICACION_ORT_20261213 + analis…
-  - `F-IBS-U20-YM-DESC` (2026-12-12): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo D…
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
@@ -63,7 +63,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 60 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 61 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

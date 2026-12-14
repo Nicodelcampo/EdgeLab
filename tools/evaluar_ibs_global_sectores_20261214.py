@@ -85,6 +85,7 @@ def _resumir_prueba(
     plac_med: float,
     por_activo: dict[str, dict[str, Any]],
     seed: int = 20261214,
+    retornar_ops: bool = False,
 ) -> dict[str, Any]:
     s_mes = s_mes.sort_index()
     s_adv = s_adv.reindex(s_mes.index).fillna(0.0)
@@ -123,6 +124,7 @@ def _resumir_prueba(
         "episodios": ep["linea"],
         "por_activo": por_activo,
         "serie": s_mes,
+        **({"df_ops": df_ops} if retornar_ops else {}),
     }
 
 
@@ -195,7 +197,7 @@ def _eval_ibs_u20_intl6(bloque: str, b_plac: int = 400, seed: int = 20261214) ->
     return _resumir_prueba("IBS_U20_INTL6_M1", df_ops, s_can, s_can_adv, p_plac, plac_med, por_act, seed=seed)
 
 
-def _eval_ibs_u20_sectores_11etf(vdf: pd.DataFrame, bloque: str, b_plac: int = 400, seed: int = 20261214) -> dict[str, Any]:
+def _eval_ibs_u20_sectores_11etf(vdf: pd.DataFrame, bloque: str, b_plac: int = 400, seed: int = 20261214, retornar_ops: bool = False) -> dict[str, Any]:
     """Prueba 2: IBS <= 0.20 -> salida IBS > 0.50 (tope 5 sesiones) en 11 ETFs sectoriales/globales con K66."""
     ops: list[dict[str, Any]] = []
     pool_no_ibs: list[float] = []
@@ -265,7 +267,7 @@ def _eval_ibs_u20_sectores_11etf(vdf: pd.DataFrame, bloque: str, b_plac: int = 4
         plac_med = float(sims.mean())
         p_plac = float((np.sum(sims >= obs) + 1) / (b_plac + 1))
 
-    return _resumir_prueba("IBS_U20_SECTORES_11ETF", df_ops, s_can, s_can_adv, p_plac, plac_med, por_act, seed=seed)
+    return _resumir_prueba("IBS_U20_SECTORES_11ETF", df_ops, s_can, s_can_adv, p_plac, plac_med, por_act, seed=seed, retornar_ops=retornar_ops)
 
 
 def _eval_xs_sector_ibs_mn(vdf: pd.DataFrame, bloque: str, b_plac: int = 400, seed: int = 20261214) -> dict[str, Any]:
