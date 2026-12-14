@@ -1245,10 +1245,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (121)
+## NO_REPETIR (122)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Indicadores AGT Lite M15 (#21 ToD RVOL, #26 LAT 5s, #33 Failed Auction VA) y filtro LOYO #25/#49 sobre IBS < 0.10 sin ventaja neta en DESC** (`F-AGT-LITE-M15-Y-PERFIL-SIN-VENTAJA`, 2026-12-14, Antigravity+Nico)
+  - Efecto: DESC 144m ES/NQ/YM/RTY: 0/4 BH (q_BH=1.0). IBS+Shape/VM LOYO delta Sh=-0.021 (p=0.536); LAT+RVOL M15 n=977 neto -0.0106 R (Sh=-0.142, p_plac=0.055); ToD RVOL M15 n=4177 neto -0.0351 R (Sh=-0.976, p_plac=0.965); Failed Auction VA M15 n=3738 neto -0.0417 R (Sh=-1.124, p_plac=0.9975). Matiz descriptivo: en IBS<0.10, dias vm_dir=-1/b rinden +0.253/+0.273 R vs P -0.020 R pero filtrar reduce N y diluye Sharpe OOS
+  - Dónde: ES, NQ, YM, RTY M1 NT8 (DESC < 2026-04-01; REP/HOLDOUT/TERMINAL intactos)
+  - Siguiente: No gastar REP ni HOLDOUT en #21, #26 o #33 en M15 ni traducir el resto de indicadores intradia del catalogo AGT; conservar indicadores_agt_lite.py solo como utilitario de contexto
+  - Evidencia: `docs/research/agt_tier1_20261214/RESULTADO.md`
 - **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
   - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
   - Dónde: Futuro del oro GC

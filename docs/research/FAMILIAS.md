@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-436 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+437 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -13,6 +13,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `ABSORCION_CLIMAX_ES` | 2026-11-03 | — | 216 | 1 | ABSORCION-CLIMAX-ES-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ABSORCION_CLIMAX_GC` | 2026-11-03 | — | 216 | 1 | ABSORCION-CLIMAX-GC-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `ABSORCION_CLIMAX_NQ` | 2026-11-03 | — | 216 | 1 | ABSORCION-CLIMAX-NQ-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `AGT_TIER1_LITE` |  | — | 4 | — | — | — | — |
 | `ALGOCLOUD_SCORES_CRIPTO` |  | CRIPTO_BUILDER_FLUJO_V2, CRIPTO_BINANCE | 6 | — | — | — | — |
 | `AMPLITUD_INDICES` |  | — | 112 | — | — | — | — |
 | `ANCLAJE_PROXY` |  | DIA_TENDENCIA_A5, FUNDEDSYNC, FRANKLIN, SOM | 2 | — | — | — | — |
