@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""§3.4 — Emisor diario de boleta operativa para el Núcleo 3P (`IBKR + SGOV + Lighter/Binance`).
+
+Uso:
+  python tools/boleta_diaria_nucleo3p.py --capital 25000 --modo etf --fecha 2026-09-30
+  python tools/boleta_diaria_nucleo3p.py --capital 100000 --modo futuros --fecha 2026-09-30
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from edgelab.live_swing.senales import estado_senales_fecha  # noqa: E402
+from edgelab.live_swing.sizing_boleta import construir_boleta_nucleo3p, formatear_boleta_md  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Emite boleta operativa diaria del Núcleo 3P.")
+    ap.add_argument("--capital", type=float, required=True, help="Capital total en USD")
+    ap.add_argument("--modo", choices=("etf", "futuros"), default="etf")
+    ap.add_argument("--fecha", required=True, help="YYYY-MM-DD (<= 2026-09-30 para prueba en seco)")
+    ap.add_argument("--out-md", default="", help="Ruta opcional para guardar la boleta en Markdown")
+    ap.add_argument("--out-json", default="", help="Ruta opcional para guardar la boleta en JSON")
+    args = ap.parse_args(argv)
+
+    sen = estado_senales_fecha(args.fecha)
+    bol = construir_boleta_nucleo3p(args.capital, args.modo, sen)
+    md = formatear_boleta_md(bol)
+    print(md)
+    if args.out_md:
+        Path(args.out_md).write_text(md, encoding="utf-8")
+    if args.out_json:
+        Path(args.out_json).write_text(json.dumps(bol, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

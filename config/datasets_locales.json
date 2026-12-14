@@ -1,0 +1,113 @@
+{
+  "schema": "edgelab_datasets_v1",
+  "actualizado": "2026-12-14",
+  "frontera_holdout": "2026-10-01",
+  "datasets": [
+    {
+      "id": "m1nt8_futuros_cme",
+      "ruta": "data/m1nt8",
+      "tipo": "parquet_por_simbolo",
+      "patron": "*_M1_nonadj_utc.parquet",
+      "activos": ["ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B"],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_nt8",
+      "notas": "Futuros CME M1 sin ajustar UTC; requiere exclusión de empalme roll_nt8 (K68)."
+    },
+    {
+      "id": "cboe_vix_dtb3",
+      "ruta": "data/m1nt8/cboe_volatility_daily.parquet",
+      "tipo": "parquet_diario",
+      "corte_temporal": "HISTORICO_CONTIENE_NOV2026_RECORTAR_<2026-10-01",
+      "acceso_agente": "PERMITIDO_RECORTADO_<2026-10-01",
+      "lector_recomendado": "edgelab.sdk.datos.cargar_vix_dtb3_causal",
+      "notas": "Contiene vix/vxn/rvx/gvz y tasas risk_free_dtb3_prev / risk_free_dff_prev; usar siempre lag estricto K61 (< fecha_sesion)."
+    },
+    {
+      "id": "calendario_eventos_us",
+      "ruta": "data/m1nt8/us_market_events_calendar_2006_2026.parquet",
+      "tipo": "parquet_diario",
+      "corte_temporal": "RECORTAR_<2026-10-01",
+      "acceso_agente": "PERMITIDO_RECORTADO_<2026-10-01",
+      "lector_recomendado": "edgelab.sdk.datos.cargar_calendario_eventos",
+      "notas": "FOMC (is_fomc_day, market_days_to_next_fomc), OPEX mensual y expiración VIX."
+    },
+    {
+      "id": "dukascopy_m1_indices_dev",
+      "ruta": "E:/dukascopy_parquet_dev",
+      "tipo": "parquet_por_simbolo",
+      "patron": "<INST>/<INST>_m1.parquet",
+      "activos": ["DEUIDXEUR", "FRAIDXEUR", "GBRIDXGBP", "JPNIDXJPY", "AUSIDXAUD", "HKGIDXHKD"],
+      "corte_temporal": "< 2026-10-01 (2016–2026-09)",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_dukascopy_m1",
+      "notas": "M1 bid/ask reales Dukascopy; filtrar fecha local < 2026-10-01 en zonas UTC+9/+10."
+    },
+    {
+      "id": "pre2006_diario_yahoo",
+      "ruta": "E:/DatosNT8/pre2006_diario",
+      "tipo": "parquet_por_simbolo",
+      "activos": ["S&P500", "Nasdaq100", "DowJones", "Russell2000", "DAX", "CAC40", "FTSE100", "Nikkei225", "ASX200", "HangSeng"],
+      "corte_temporal": "1990–2005",
+      "acceso_agente": "PERMITIDO_PREMUESTRA",
+      "lector_recomendado": "pandas.read_parquet"
+    },
+    {
+      "id": "intl_moderno_diario",
+      "ruta": "E:/DatosNT8/intl_moderno_diario",
+      "tipo": "parquet_por_simbolo",
+      "activos": ["US_SP500", "US_NDX", "US_DJI", "US_RUT", "DAX", "CAC40", "FTSE100", "Nikkei225", "ASX200", "HangSeng"],
+      "corte_temporal": "2006–2026-09 (< 2026-10-01)",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "pandas.read_parquet"
+    },
+    {
+      "id": "fabrica_primas_prop_28",
+      "ruta": "data/fabrica_primas_prop",
+      "tipo": "parquet_diario_28_activos",
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "edgelab.fabrica_frecuente_prop_v4._cargar_yahoo_v4",
+      "notas": "21 ETFs (incluyendo IEF, TLT, SHY, SPY, QQQ, GLD, DBC) + 7 pares FX G10; aplicar K66 exceso de caja."
+    },
+    {
+      "id": "cripto_combo_series_a5",
+      "ruta": "docs/research/cripto_combo_holdout_a5_20261205/SERIES_HOLDOUT_A5.csv.gz",
+      "tipo": "serie_diaria_comprimida",
+      "corte_temporal": "2018–2026-09 (DESC, REP, EMBARGO, HOLDOUT)",
+      "acceso_agente": "SOLO_LECTURA_SERIES_PUBLICADAS",
+      "notas": "Incluye columnas taker, binance_bnb_postonly, lighter_postonly y stress_40bps."
+    },
+    {
+      "id": "crypto_binance_15m_calib",
+      "ruta": "data/crypto_binance_15m_calib",
+      "tipo": "parquet_15m_por_simbolo",
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "notas": "Barras 15m para calibración de fills maker post-only y selección adversa."
+    },
+    {
+      "id": "carril2_serie_canonica",
+      "ruta": "docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz",
+      "tipo": "serie_diaria_comprimida",
+      "corte_temporal": "2006–2026-09 (< 2026-10-01)",
+      "acceso_agente": "SOLO_LECTURA_SERIES_PUBLICADAS"
+    },
+    {
+      "id": "dukascopy_holdout_sellado",
+      "ruta": "E:/dukascopy_HOLDOUT_SELLADO",
+      "tipo": "sellado_terminal",
+      "corte_temporal": ">= 2026-10-01",
+      "acceso_agente": "PROHIBIDO_SELLADO_TERMINAL",
+      "notas": "Sólo runner pre-registrado en Kaggle / forward automático."
+    },
+    {
+      "id": "datos_holdout_sellado",
+      "ruta": "E:/datos_HOLDOUT_SELLADO",
+      "tipo": "sellado_terminal",
+      "corte_temporal": ">= 2026-10-01",
+      "acceso_agente": "PROHIBIDO_SELLADO_TERMINAL",
+      "notas": "Ticks y diarios sellados post 2026-10-01; prohibida su lectura por agentes."
+    }
+  ]
+}

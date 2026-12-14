@@ -5,10 +5,25 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (93)
+## PISTA_VIVA (97)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura negativa en cola izquierda de acciones** (`F-TOM-DURACION-4-PISTA-20261214`, 2026-12-14, Antigravity+Nico)
+  - Efecto: DESC+REP (250 ops, 1.3 ops/m): +0.109 R neto (adv +0.042 R), Sh=0.16 (p=0.2600), supera placebo (pm=-0.068, p=0.01); 4/4 activos >0 en neto; corr cola20% vs IBS=-0.30, delta Sharpe=+0.095 y delta N_eff=+0.96 sobre Nucleo 3P
+  - Dónde: ZN, ZB M1 NT8 y IEF, TLT Yahoo K66
+  - Siguiente: Mantener como pista defensiva de baja frecuencia / seguimiento en forward sin gastar REP por baja potencia
+  - Evidencia: `docs/research/ejecucion_y_tasas_20261214/RESULTADO.md`
+- **Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) y TT_M1__JPNIDXJPY (+0.205 R, q=0.090)** (`F-DIV-ORT-M1-VIX-GC-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: FTQ_VIX__GC Sh=0.55 (placebo p=0.02); VOLCOMP_M1 DESC Sh=0.55 y REP Sh=2.06 (p=0.0066, corr_cola20%=-0.09); TT_M1__JPN DESC +0.217 y REP +0.166 (p=0.032). La auditoria forense de pilares detecto ademas que TEMP_US y TEMP_INTL4 tienen corr_cola20%=+0.93 y TEMP_US 2006-2026 es mayormente beta (Sh_LS=0.03 vs 0.57 de TEMP_INTL4)
+  - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
+  - Siguiente: Reemplazar TEMP_US redundante por pilares ortogonales reales (FTQ_VIX__GC + VOLCOMP_M1 + TT_M1__JPN) y seguir en forward o evaluar HOLDOUT A5 solo en familias con apertura virgen
+  - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`, `docs/research/auditoria_y_diversificacion_20261213/AUDITORIA_FORENSE_PILARES.md`
+- **Lectura unica HOLDOUT A5 (A6-2) de las 5 celdas BH de DIVERSIFICACION_ORT_20261213 + analisis de swap overnight y venues** (`F-DIV-ORT-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: Ninguna de las 5 celdas pasa BH (q<=0.10) en HOLDOUT A5: FTQ_VIX__GC falla (-0.181 R neto, n=17, Sh=-0.19, p=0.66), VOLCOMP_M1__DEU (-0.001 R) y FRA (+0.014 R) quedan planos; solo VOLCOMP_M1__JPNIDXJPY (+0.140 R neto, +0.121 adv, Sh=0.65, p=0.134) y TT_M1__JPNIDXJPY (+0.125 R neto, Sh=0.52, p=0.190) mantienen signo neto y adverso positivos sin superar placebo en HOLDOUT. Base 3P limpia (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO) alcanza Sharpe=3.07 (16m, p=0.0002, N_eff=2.71) y diluye al agregar los nuevos bloques (Sh 3.07->2.19). Swap CFD (6.65%/año) recorta 16-48% del R por pata (-3.18%/año en Macro @10% vol) frente a +2.65%/año (IBKR Futuros+TBills) o +0.85%/año (IBKR ETFs 1x Cash+TBills).
+  - Dónde: GC NT8 M1 y DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 Dukascopy; comparativa IBKR Futuros/ETFs vs CFD vs FTMO Swing vs LucidFlex
+  - Siguiente: Consolidar el Nucleo Operativo 3P confirmado (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO en IBKR Futuros/ETFs + T-Bills + Lighter Post-Only); dejar VOLCOMP_M1__JPNIDXJPY y TT_M1__JPNIDXJPY en seguimiento sin peso operativo; retirar FTQ_VIX__GC
+  - Evidencia: `docs/research/holdout_a6_div_ort_20261213/RESULTADO.md`, `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md`
 - **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
   - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
@@ -29,6 +44,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM (M1 NT8), DESC
   - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
+- **Combinacion de filtros debiles por votacion OOS (DESC -> REP) en 34 series: RQ5 filtrada mejora OOS en DESC (-0.06->0.28) y REP (0.09->0.59), T-NQ noche estrecha refutada** (`F-FILTROS-COMBINADOS-RQ5-20261212`, 2026-12-12, humano)
+  - Efecto: En 34 series, 0/34 pasan BH en combinados; en lectura unica de REP de 3 candidatas, RQ5 confirma (Sh 0.09->0.59, p=0.063, 52% ops), ZB-NQ queda sin peso (19 ops) y TT-NQ queda refutada (Sh 0.70->0.07); T-NQ sin noche estrecha pierde en REP (t=-0.71)
+  - Dónde: NQ/ES/GC estrategias ATH y lote 2/3
+  - Siguiente: RQ5 filtrada (26 filtros congelados) a seguimiento en forward / posible cierre de HOLDOUT si Nico autoriza; descartar combinacion ciega y TT-NQ
+  - Evidencia: `docs/research/filtros_masivos_20261212/RESULTADO_COMBINADOS.md`, `docs/research/filtros_masivos_20261212/RESULTADO_COMBINADOS_REP.md`, `docs/research/filtros_masivos_20261212/RESULTADO_REP_T_NOCHE.md`
 - **[FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día** (`F-FF1-LETF-CIERRE-B`, 2026-12-11, sesion)
   - Efecto: Última media hora continúa el día con dosis-respuesta (t 3,0-3,5 NQ/ES); bruto +3-4 pb en días grandes, neto negativo con 4,2 pb de costo. Mecanismo real, sin edge neto aislado.
   - Dónde: NQ y ES, última media hora, DESC
@@ -475,10 +495,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (69)
+## PALANCA_DE_DISENO (70)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **En indices internacionales, IBS y TEMPORADA exigen M1 pre-subasta y spread real ask-bid (no cierres diarios cash ni friccion sintetica 8 bps); IBS ademas es microestructura moderna post-2006** (`F-IBS-CIERRE-M1-SPREAD-REAL`, 2026-12-13, Antigravity)
+  - Efecto: Yahoo diario (8 bps, cierre subasta) daba IBS Intl-6 negativo (-0.105 R/m) mientras M1 pre-cierre con spread real (0.9-2.5 bps) da positivo en DEU (+0.104 DESC+REP / +0.115 HO), AUS (+0.061), FRA (+0.035), JPN (+0.034) y revela TEMPORADA 4/4 BH en HOLDOUT; pre-2006 (1990-2005) IBS pierde en RUT (-0.450 R) y fuera de EE.UU. (0/6)
+  - Dónde: Indices internacionales M1 Dukascopy e historico diario pre-2006
+  - Siguiente: Evaluar estrategias de cierre/calendario en indices siempre con velas M1 locales pre-subasta y spread ask-bid medido
+  - Evidencia: `docs/research/pre2006_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/RESULTADO_DUKASCOPY_M1.md`
 - **Para tenencias overnight y multi-día en futuros fuera de índices (tasas, FX, metales, energía), prespecificar una hipótesis por mecanismo (E0 contra placebo y neto) y no buscarla con la cadena** (`F-BANCO-TENENCIA-PRESPECIFICAR`, 2026-12-12, agente)
   - Efecto: Banco plantado sobre 144 meses DESC: la cadena vigente no puede probar (la puerta de potencia corta las 5 congeladas en todas las réplicas, SUBIR_N); sin puertas detecta 0,05–0,23 con 0,20 desvíos. E0 confirma desde 0,12–0,24 desvíos (canasta de clase), con 0–4 % de falsos; corrido un parámetro pierde 0,02–0,25 de potencia. Fin de mes en un solo contrato no se confirma ni con 0,30.
   - Dónde: ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG; familias pre-evento, reversión, señal semanal y fin de mes
@@ -895,10 +920,25 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (61)
+## EN_SEGUIMIENTO (64)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Deriva 24h pre-FOMC en canasta multi-clase sin equity ni tasas (6E, 6B, GC, SI, HG, CL) confirmada en DESC+REP** (`F-PRE-FOMC-NO-EQUITY-BH-20261214`, 2026-12-14, Antigravity+Nico)
+  - Efecto: DESC+REP (667 ops, 3.6 ops/m): bruto positivo, neto +0.086 R/op (adv +0.072 R), 6/6 instrumentos >0 en neto y adverso, Sharpe=0.64 (p_boot=0.0062, q_BH=0.012), supera placebo (pm=-0.035, p=0.00); corr cola20% vs IBS=-0.09, delta N_eff=+0.91 sobre Nucleo 3P
+  - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
+  - Siguiente: Seguir en forward / considerar apertura HOLDOUT A5 combinada con prior economico si requiere cobertura macro multi-clase
+  - Evidencia: `docs/research/ejecucion_y_tasas_20261214/RESULTADO.md`, `docs/research/ejecucion_y_tasas_20261214/SOLAPAMIENTO_CARRIL2_Y_LIBRO.md`, `docs/research/ejecucion_y_tasas_20261214/AUDITORIA_EJECUCION_IBKR_LIGHTER.md`
+- **TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006** (`F-TEMPORADA-INTL4-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: HOLDOUT A5 (33m): 4/4 BH (JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R), canasta Sharpe 1.75 (p=0.0032, MDD 1.43 R); Pre-2006 (1990-2005): US-4 Stouffer p=0.0000 y Global-10 9/10 positivos (Stouffer p=0.0001)
+  - Dónde: Indices internacionales M1 Dukascopy (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) y futuros US (ES, NQ, YM, RTY)
+  - Siguiente: Operar en la cartera 4 pilares congelada (25% vol ex-ante) con seguimiento mensual en e-proceso; mantener TERMINAL sellado hasta lecturas programadas
+  - Evidencia: `docs/research/holdout_a6_intl_m1_20261213/RESULTADO.md`, `docs/research/pre2006_ibs_temporada_20261212/RESULTADO.md`, `docs/research/internacional_moderno_ibs_temporada_20261212/CARTERA_PILARES_CONGELADA.json`
+- **IBS intradia 15:55 NY (<0.10 -> >0.50, tope 10d) confirmado en HOLDOUT A5 en YM y RTY (y DEUIDXEUR positivo)** (`F-IBS-YM-RTY-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: HOLDOUT A5: RTY +0.237 R/op (Sharpe 1.38, q_BH=0.033, GANA), YM +0.219 R/op (Sharpe 1.04, q_BH=0.015), canasta YM+RTY+EMD Sharpe 0.90 (p=0.013, 71% meses +); en DEUIDXEUR M1 +0.115 R/op (Sharpe 0.66)
+  - Dónde: YM, RTY (y DEUIDXEUR M1 como complemento)
+  - Siguiente: Mantener YM+RTY como pilar IBS_US (25% de la cartera 4 pilares congelada) y seguir en forward e-proceso
+  - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`, `docs/research/holdout_a6_intl_m1_20261213/RESULTADO.md`
 - **Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando cuando el informe ya es público** (`F-COT-LIQUIDEZ-SEMANAL`, 2026-12-11, sesion)
   - Efecto: DESC: V1 materias primas (GC SI HG CL NG) +0,10 desvíos/mes neto, t 0,48, MDE80 0,50, NO_CONCLUYENTE, fuente EXPOSICION (dirección al azar p 0,13). V2 financieros +0,06, t 0,39, LADO (p 0,06) pero largo siempre rinde más.
   - Dónde: Futuros de materias primas (V1); financieros descartados (V2)
@@ -1205,10 +1245,25 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (118)
+## NO_REPETIR (121)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
+  - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
+  - Dónde: Futuro del oro GC
+  - Siguiente: Cerrado: no volver a proponer ni promover rupturas Donchian H1 en GC
+  - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`
+- **FTQ_VIX en bonos ZN/ZB y Turnaround Tuesday M1 en Europa/Australia (DEU, FRA, AUS)** (`F-DIV-ORT-NO-REPETIR-20261213`, 2026-12-13, Antigravity)
+  - Efecto: FTQ_VIX__ZN (-0.160 R) y FTQ_VIX__ZB (-0.154 R) pierden en DESC y REP; TT_M1 en DEU (-0.090 R), FRA (-0.032 R) y AUS (+0.027 R, REP -0.410) fallan en REP
+  - Dónde: ZN, ZB (FTQ_VIX) y DEUIDXEUR, FRAIDXEUR, AUSIDXAUD (TT_M1)
+  - Siguiente: No repetir FTQ_VIX sobre futuros de bonos ni TT_M1 en Europa/Australia
+  - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`
+- **FTQ_VIX__GC (VIX >= 20 y > 1.20*SMA20 -> largo oro GC 5 sesiones) refutada en lectura unica HOLDOUT A5** (`F-FTQ-VIX-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
+  - Efecto: HOLDOUT A5 (n=17, 57m): bruto -0.153 R, neto -0.181 R/op, adverso -0.191 R, Sharpe -0.19 (p=0.6605, placebo pm=-0.025, p=0.68)
+  - Dónde: Futuro GC M1 NT8
+  - Siguiente: Cerrado: no repetir FTQ_VIX en GC ni reabrir su HOLDOUT
+  - Evidencia: `docs/research/holdout_a6_div_ort_20261213/RESULTADO.md`
 - **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
   - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
   - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py

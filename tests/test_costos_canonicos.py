@@ -28,3 +28,13 @@ def test_no_transporta_costos_entre_instrumentos():
     with pytest.raises(costos.CostoNoMedido):
         costos.friccion_rt_ticks("EURUSD")      # spot: no está en la tabla
     assert costos.desglose("6J")["friccion_rt_ticks"] is None
+
+
+def test_swap_overnight_y_carry_venue():
+    sw = costos.swap_overnight_r(precio_entrada=100.0, atr_entrada=1.0, dias_calendario=3.65, tasa_rf=0.0415, recargo_broker=0.0250)
+    assert sw == pytest.approx(0.0665, abs=1e-6)
+    assert costos.swap_overnight_r(precio_entrada=100.0, atr_entrada=0.0, dias_calendario=3.0) == 0.0
+    c_fut = costos.carry_anual_venue("ibkr_futuros", apalancamiento_medio=0.5, tasa_rf=0.04)
+    c_cfd = costos.carry_anual_venue("cfd_personal", apalancamiento_medio=0.5, tasa_rf=0.04, recargo_cfd=0.025)
+    assert c_fut > 0.0 and c_cfd < 0.0 and c_fut > c_cfd
+

@@ -1122,6 +1122,92 @@
         "tests/generador_prior/test_cartera_debil.py",
         "tests/generador_prior/test_cartera_debil_uso.py"
       ]
+    },
+    {
+      "id": "edgelab-sdk",
+      "name": "SDK unificado de research, costos/swap y gobernanza",
+      "layer": 6,
+      "status": "core",
+      "function": "Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros.",
+      "paths": [
+        "edgelab/sdk/__init__.py",
+        "edgelab/sdk/datos.py",
+        "edgelab/sdk/stats.py",
+        "edgelab/sdk/costos_swap.py",
+        "edgelab/sdk/cartera.py",
+        "edgelab/sdk/gobernanza.py",
+        "config/datasets_locales.json"
+      ],
+      "inputs": [
+        "data/m1nt8",
+        "config/costos/costos_canonicos.json",
+        "config/datasets_locales.json"
+      ],
+      "outputs": [
+        "sesiones limpias",
+        "métricas estadísticas BH/IC90",
+        "preregistros y trial_shard.json"
+      ],
+      "depends_on": [
+        "config-core",
+        "research"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/test_sdk_y_live_swing.py"
+      ]
+    },
+    {
+      "id": "edgelab-cli-workflow",
+      "name": "CLI transaccional unificado python -m edgelab",
+      "layer": 7,
+      "status": "core",
+      "function": "Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk.",
+      "paths": [
+        "edgelab/__main__.py",
+        "edgelab/cli_workflow.py"
+      ],
+      "inputs": [
+        "config/datasets_locales.json",
+        "docs/research/*/PREREGISTRO.md"
+      ],
+      "outputs": [
+        "diagnóstico de datasets y bloqueos pre-registrados"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/test_sdk_y_live_swing.py"
+      ]
+    },
+    {
+      "id": "edgelab-live-swing",
+      "name": "Puente operativo en vivo Núcleo 3P (IBKR + SGOV + Lighter)",
+      "layer": 7,
+      "status": "experimental",
+      "function": "Evalúa señales congeladas IBS_US2, TEMPORADA_INTL4 y CRIPTO_COMBO, aplica frenos DD y emite boleta operativa sin swap.",
+      "paths": [
+        "edgelab/live_swing/__init__.py",
+        "edgelab/live_swing/senales.py",
+        "edgelab/live_swing/sizing_boleta.py",
+        "tools/boleta_diaria_nucleo3p.py"
+      ],
+      "inputs": [
+        "data/m1nt8",
+        "E:/dukascopy_parquet_dev"
+      ],
+      "outputs": [
+        "boleta operativa JSON/MD"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md",
+      "tests": [
+        "tests/test_sdk_y_live_swing.py"
+      ]
     }
   ],
   "unowned_ok": [

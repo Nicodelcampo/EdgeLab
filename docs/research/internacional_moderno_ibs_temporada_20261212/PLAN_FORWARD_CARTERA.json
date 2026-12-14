@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-13",
+  "calibracion": "DESC+REP 51m (202101..202608), sin HOLDOUT ni TERMINAL",
+  "vol_objetivo_mensual_broker": 0.02,
+  "vol_objetivo_anual_broker": 0.0693,
+  "vol_objetivo_mensual_prop50k": 0.015,
+  "sd_pilares_desc_rep": {
+    "IBS_US": 1.12,
+    "TEMPORADA_US": 1.7563,
+    "TEMPORADA_INTL4": 1.6578,
+    "CRIPTO_COMBO": 816.8692
+  },
+  "sd_port_z": 0.6229,
+  "mu_port_z_desc_rep": 0.3282,
+  "e_proceso": {
+    "mu_ref_mes": 0.00527,
+    "sd_ref_mes": 0.02,
+    "lambda_half_kelly": 6.586,
+    "crecimiento_log_esperado_mes": 0.026,
+    "meses_esperados_E20": 115.1,
+    "umbral_confirma": 20.0,
+    "umbral_freno": 0.25
+  },
+  "riesgo_1R_por_activo_usd_10k_broker": {
+    "IBS_US_por_activo_YM_RTY": 35.83,
+    "TEMPORADA_US_por_activo_4idx": 11.43,
+    "TEMPORADA_INTL4_por_activo_4idx": 12.1,
+    "CRIPTO_COMBO_factor_sobre_cap10k": 0.098
+  },
+  "riesgo_1R_por_activo_usd_50k_prop": {
+    "IBS_US_por_activo_YM_RTY": 134.38,
+    "TEMPORADA_US_por_activo_4idx": 42.84,
+    "TEMPORADA_INTL4_por_activo_4idx": 45.39,
+    "CRIPTO_COMBO_factor_sobre_cap10k": 0.368
+  }
+}

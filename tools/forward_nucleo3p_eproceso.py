@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""§1.3 — Calibración (< 2026-10-01) y Runner de Monitoreo TERMINAL (>= 2026-10-01) con e-proceso para el Núcleo 3P.
+
+Patas vigiladas:
+  - `IBS_US2` (`DIA` / `IWM` o `YM` / `RTY`, exceso sobre caja K66 / futuros)
+  - `TEMPORADA_INTL4` (`DEUIDXEUR`, `FRAIDXEUR`, `JPNIDXJPY`, `AUSIDXAUD`)
+  - `CRIPTO_COMBO` (`50% 1D + 50% 4H` market-neutral)
+  - `IBS_DEUIDXEUR` (pata DAX para Kaggle con `edgelab-holdout-sellado/DEUIDXEUR`)
+
+Gobernanza:
+  - `calibrar` lee exclusivamente `DESC` y `REP` (< 2026-10-01).
+  - `correr --espejo <ruta>` corre únicamente en el notebook privado de Kaggle de Nico sobre el espejo sellado;
+    imprime y guarda sólo conteos, fechas, hashes y estados (`EDGE / SIN_DECIDIR / SUSPENDER_FUTILIDAD / SUSPENDER_DRAWDOWN`).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from edgelab import costos  # noqa: E402
+from edgelab.funnel.secuencial import EProceso  # noqa: E402
+from edgelab.sdk.datos import cargar_sesiones_dukascopy_m1, cargar_sesiones_nt8  # noqa: E402
+from edgelab.sdk.stats import bloques_contiguos  # noqa: E402
+
+CALIB_PATH = ROOT / "docs" / "forward" / "CALIBRACION_NUCLEO3P_20261214.json"
+FOTO_PATH = ROOT / "docs" / "forward" / "FOTO_NUCLEO3P_202612.json"
+SER_CRIPTO = ROOT / "docs" / "research" / "cripto_combo_holdout_a5_20261205" / "SERIES_HOLDOUT_A5.csv.gz"
+PRE_REG_COSTOS = ROOT / "docs" / "research" / "holdout_a6_div_ort_20261213" / "PREREGISTRO.md"
+
+
+def _calibrar_serie_diaria(serie: pd.Series, dias_anio: float = 252.0) -> dict[str, Any]:
+    vals = serie.dropna().to_numpy(float)
+    sd = float(np.std(vals, ddof=1))
+    x = vals / max(sd, 1e-12)
+    b = max(8.0, 1.5 * float(np.max(np.abs(x)))) if len(x) else 8.0
+    eq = np.cumsum(x)
+    pk = np.maximum.accumulate(np.r_[0.0, eq])[1:]
+    mdd_x = float(np.max(pk - eq)) if len(eq) else 5.0
+    return {
+        "n_dias_dev": int(len(x)),
+        "sd_diaria": sd,
+        "cota_b": round(b, 4),
+        "mu_util_x": round(0.30 / math.sqrt(dias_anio), 6),
+        "mdd_dev_x": round(mdd_x, 4),
+        "dd_corte_x": round(1.5 * max(mdd_x, 3.0), 4),
+        "e_edge_umbral": 20.0,
+        "e_futilidad_umbral": 10.0,
+    }
+
+
+def _diaria_ibs_dev(syms: tuple[str, ...]) -> pd.Series:
+    series = []
+    with costos.estimados_permitidos(PRE_REG_COSTOS):
+        frics = {s: costos.friccion_rt_puntos(s, "base") for s in syms}
+    for sym in syms:
+        s = cargar_sesiones_nt8(sym, bloques=("DESC", "REP"))
+        fe = s["fecha"].to_numpy(np.int64)
+        blq = s["blq"].to_numpy(str)
+        bid = bloques_contiguos(fe, blq)
+        emp = s["empalme"].to_numpy(bool)
+        c, h, l, atr = s["c"].to_numpy(float), s["h"].to_numpy(float), s["l"].to_numpy(float), s["atr"].to_numpy(float)
+        v = np.where((h - l) > 0, (c - l) / np.where((h - l) > 0, h - l, 1.0), np.nan)
+        r_d = np.zeros(len(fe), dtype=float)
+        d = 0
+        while d < len(fe) - 1:
+            if np.isfinite(v[d]) and v[d] < 0.10 and np.isfinite(atr[d]) and atr[d] > 0:
+                e = next((j for j in range(d + 1, min(d + 10, len(fe) - 1) + 1) if np.isfinite(v[j]) and v[j] > 0.50), min(d + 10, len(fe) - 1))
+                if bid[e] == bid[d] and blq[e] == blq[d] and (not emp[d : e + 1].any()):
+                    for k in range(d + 1, e + 1):
+                        r_d[k] += (c[k] - c[k - 1]) / atr[d]
+                    r_d[e] -= frics[sym] / atr[d]
+                    d = e + 1
+                    continue
+            d += 1
+        idx = pd.to_datetime([f"{int(f) // 10000:04d}-{int(f) // 100 % 100:02d}-{int(f) % 100:02d}" for f in fe])
+        series.append(pd.Series(r_d, index=idx))
+    return pd.concat(series, axis=1).mean(axis=1).fillna(0.0)
+
+
+def _diaria_temp_dev() -> tuple[pd.Series, pd.Series]:
+    specs = [
+        ("DEUIDXEUR", "Europe/Berlin", 9 * 60, 17 * 60 + 30, 17 * 60 + 25, 320),
+        ("FRAIDXEUR", "Europe/Paris", 9 * 60, 17 * 60 + 30, 17 * 60 + 25, 320),
+        ("JPNIDXJPY", "Asia/Tokyo", 9 * 60, 15 * 60, 14 * 60 + 55, 220),
+        ("AUSIDXAUD", "Australia/Sydney", 10 * 60, 16 * 60, 15 * 60 + 55, 220),
+    ]
+    tmp_list = []
+    ibs_deu = pd.Series(dtype=float)
+    for inst, tz, ap, ci, mibs, mv in specs:
+        s = cargar_sesiones_dukascopy_m1(inst, tz, ap, ci, mibs, min_velas=mv, bloques=("DESC", "REP"))
+        fe = s["fecha"].to_numpy(np.int64)
+        blq = s["blq"].to_numpy(str)
+        bid = bloques_contiguos(fe, blq)
+        o, c, atr, sp = s["o"].to_numpy(float), s["c"].to_numpy(float), s["atr"].to_numpy(float), s["spread"].to_numpy(float)
+        dts = [dt.date(int(f) // 10000, int(f) // 100 % 100, int(f) % 100) for f in fe]
+        idx = pd.to_datetime([d.isoformat() for d in dts])
+        grupos: dict[dt.date, list[int]] = {}
+        for i, d_i in enumerate(dts):
+            grupos.setdefault(d_i - dt.timedelta(days=d_i.weekday()), []).append(i)
+        r_d = np.zeros(len(fe), dtype=float)
+        for lunes, ii in sorted(grupos.items()):
+            a, b = ii[0], ii[-1]
+            if a >= b or bid[b] != bid[a] or blq[b] != blq[a] or not (np.isfinite(atr[a]) and atr[a] > 0):
+                continue
+            if dts[a].weekday() > 1 or dts[b].weekday() < 3:
+                continue
+            qm = (lunes.month - 1) // 3 * 3
+            fin = dt.date(lunes.year - 1, 12, 31) if qm == 0 else dt.date(lunes.year, qm + 1, 1) - dt.timedelta(days=1)
+            if 10 <= (lunes - fin).days <= 45:
+                r_d[a] += (c[a] - o[a] - sp[a]) / atr[a]
+                for k in range(a + 1, b + 1):
+                    r_d[k] += (c[k] - c[k - 1]) / atr[a]
+        tmp_list.append(pd.Series(r_d, index=idx))
+
+        if inst == "DEUIDXEUR":
+            p, rh, rl = s["p_ibs"].to_numpy(float), s["h"].to_numpy(float), s["l"].to_numpy(float)
+            v = np.where((rh - rl) > 0, (p - rl) / np.where((rh - rl) > 0, rh - rl, 1.0), np.nan)
+            r_ibs = np.zeros(len(fe), dtype=float)
+            d = 0
+            while d < len(fe) - 1:
+                if np.isfinite(v[d]) and v[d] < 0.10 and np.isfinite(atr[d]) and atr[d] > 0:
+                    e = next((j for j in range(d + 1, min(d + 10, len(fe) - 1) + 1) if np.isfinite(v[j]) and v[j] > 0.50), min(d + 10, len(fe) - 1))
+                    if bid[e] == bid[d] and blq[e] == blq[d]:
+                        r_ibs[d] -= sp[d] / atr[d]
+                        for k in range(d + 1, e + 1):
+                            r_ibs[k] += (p[k] - p[k - 1]) / atr[d]
+                        d = e + 1
+                        continue
+                d += 1
+            ibs_deu = pd.Series(r_ibs, index=idx)
+
+    return pd.concat(tmp_list, axis=1).mean(axis=1).fillna(0.0), ibs_deu
+
+
+def calibrar() -> dict[str, Any]:
+    """Calibra parámetros del e-proceso usando únicamente DESC+REP (< 2026-10-01)."""
+    s_ibs = _diaria_ibs_dev(("YM", "RTY"))
+    s_tmp, s_ibs_deu = _diaria_temp_dev()
+
+    cr = pd.read_csv(SER_CRIPTO)
+    cr = cr[cr["bloque"].isin(["DESC", "REP"])].copy()
+    cr["dt"] = pd.to_datetime(cr["dt"])
+    s_cr = pd.Series(cr["combo_50_50_lighter_postonly"].to_numpy(float) / 10000.0, index=cr["dt"])
+
+    cal = {
+        "schema": "edgelab_calibracion_nucleo3p_v1",
+        "generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "corte_desarrollo": "< 2026-10-01 (DESC+REP A5)",
+        "patas": {
+            "IBS_US2": _calibrar_serie_diaria(s_ibs, 252.0),
+            "TEMPORADA_INTL4": _calibrar_serie_diaria(s_tmp, 252.0),
+            "CRIPTO_COMBO_LIGHTER": _calibrar_serie_diaria(s_cr, 365.0),
+            "IBS_DEUIDXEUR_M1": _calibrar_serie_diaria(s_ibs_deu, 252.0),
+        },
+    }
+    CALIB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CALIB_PATH.write_text(json.dumps(cal, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    foto = {
+        "mes": "202612",
+        "nucleo": "NUCLEO_3P_CONFIRMADO",
+        "pesos_riesgo_vol": {"IBS_US2": 0.35, "TEMPORADA_INTL4": 0.35, "CRIPTO_COMBO": 0.30},
+        "calibracion_sha256": hashlib.sha256(CALIB_PATH.read_bytes()).hexdigest(),
+        "venuetipo": {
+            "capital_10k_75k": "IBKR_ETFS_1X_CASH_SGOV (75%) + LIGHTER_POSTONLY (25%)",
+            "capital_75k_plus": "IBKR_MICROS_TBILLS (75%) + LIGHTER_POSTONLY (25%)",
+        },
+    }
+    FOTO_PATH.write_text(json.dumps(foto, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"OK calibrado -> {CALIB_PATH} y {FOTO_PATH}")
+    return cal
+
+
+def evaluar_eproceso_desde_series(series_terminal: dict[str, pd.Series], hasta: str) -> dict[str, Any]:
+    """Corre EProceso sobre retornos diarios TERMINAL sin exponer ni un retorno o precio."""
+    cal = json.loads(CALIB_PATH.read_text(encoding="utf-8"))
+    resultados: dict[str, Any] = {}
+    for pata, p_cal in cal["patas"].items():
+        if pata not in series_terminal:
+            continue
+        s = series_terminal[pata].dropna()
+        s = s[s.index >= pd.Timestamp("2026-10-01")].sort_index()
+        x_arr = (s.to_numpy(float) / p_cal["sd_diaria"]).tolist()
+        ep_edge = EProceso(mu0=0.0, piso=-p_cal["cota_b"], techo=p_cal["cota_b"], lado="mayor")
+        ep_fut = EProceso(mu0=p_cal["mu_util_x"], piso=-p_cal["cota_b"], techo=p_cal["cota_b"], lado="menor")
+        estado = "SIN_DECIDIR"
+        eq = 0.0
+        pk = 0.0
+        mdd = 0.0
+        for x in x_arr:
+            if not (-p_cal["cota_b"] <= x <= p_cal["cota_b"]):
+                estado = "LIMITE_VIOLADO"
+                break
+            e_e = ep_edge.agregar(x)
+            e_f = ep_fut.agregar(x)
+            eq += x
+            pk = max(pk, eq)
+            mdd = max(mdd, pk - eq)
+            if mdd >= p_cal["dd_corte_x"]:
+                estado = "SUSPENDER_DRAWDOWN"
+                break
+            if e_e >= p_cal["e_edge_umbral"]:
+                estado = "EDGE"
+            elif e_f >= p_cal["e_futilidad_umbral"]:
+                estado = "SUSPENDER_FUTILIDAD"
+        resultados[pata] = {
+            "n_dias": len(x_arr),
+            "estado": estado,
+            "e_edge": round(ep_edge.e_valor if x_arr else 1.0, 3),
+            "e_futilidad": round(ep_fut.e_valor if x_arr else 1.0, 3),
+            "dd_x": round(mdd, 3),
+            "dd_corte_x": p_cal["dd_corte_x"],
+        }
+    return {"hasta": hasta, "fuente_calib": CALIB_PATH.name, "patas": resultados}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Calibración y monitoreo TERMINAL del Núcleo 3P.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("calibrar", help="Calibra sobre DESC+REP (< 2026-10-01)")
+    p_cor = sub.add_parser("correr", help="Corre monitoreo en entorno sellado de Kaggle (>= 2026-10-01)")
+    p_cor.add_argument("--hasta", required=True, help="AAAAMMDD límite")
+    p_cor.add_argument("--espejo", required=True, help="Ruta a datos sellados (solo en Kaggle privado de Nico)")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "calibrar":
+        calibrar()
+        return 0
+
+    espejo = Path(args.espejo)
+    if not espejo.exists():
+        raise SystemExit(f"Espejo sellado inexistente en esta máquina (ejecutar en Kaggle privado): {espejo}")
+    diario_p = espejo / "diario" / "nucleo3p_terminal.parquet"
+    if not diario_p.exists():
+        raise SystemExit(f"Falta {diario_p}; ver docs/forward/MONITOREO_NUCLEO3P_TERMINAL.md")
+    df = pd.read_parquet(diario_p)
+    df.index = pd.to_datetime(df.index)
+    df = df[df.index <= pd.to_datetime(args.hasta, format="%Y%m%d")]
+    out = evaluar_eproceso_desde_series({c: df[c] for c in df.columns}, args.hasta)
+    dest = ROOT / "docs" / "forward" / f"EPROCESO_NUCLEO3P_{args.hasta}.json"
+    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"OK -> {dest}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

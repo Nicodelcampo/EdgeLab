@@ -114,3 +114,46 @@ def desglose(instrumento: str) -> dict:
     except CostoNoMedido as e:
         d["spread_ticks"] = None; d["friccion_rt_ticks"] = None; d["falta"] = str(e)
     return d
+
+
+def swap_overnight_r(
+    precio_entrada: float,
+    atr_entrada: float,
+    dias_calendario: float,
+    tasa_rf: float = 0.0415,
+    recargo_broker: float = 0.0250,
+) -> float:
+    """Costo de financiamiento overnight en unidades de R para un largo financiado en CFD.
+
+    Usa el apalancamiento nocional por unidad de riesgo (precio_entrada / atr_entrada)
+    prorrateado por días calendario / 365. Retorna valor positivo (>= 0) a restar de R.
+    """
+    if atr_entrada <= 0 or precio_entrada <= 0 or dias_calendario <= 0:
+        return 0.0
+    tasa_total = max(float(tasa_rf) + float(recargo_broker), 0.0)
+    return float((precio_entrada / atr_entrada) * tasa_total * (dias_calendario / 365.0))
+
+
+def carry_anual_venue(
+    venue: str,
+    apalancamiento_medio: float,
+    tasa_rf: float = 0.0415,
+    recargo_cfd: float = 0.0250,
+    recargo_margen_ibkr: float = 0.0150,
+    fraccion_capital_ibkr: float = 0.75,
+    exceso_sobre_1x_ibkr: float = 0.0,
+) -> float:
+    """Efecto anual neto de carry/swap (fracción sobre capital total) según estructura de cuenta."""
+    v = str(venue).lower().strip()
+    if v in ("ibkr_futuros", "futuros", "futuros_tbills"):
+        return float(fraccion_capital_ibkr * 0.85 * tasa_rf)
+    if v in ("ibkr_etfs", "etfs", "etfs_1x_cash"):
+        lev_ibkr = apalancamiento_medio / max(fraccion_capital_ibkr, 1e-6)
+        ocioso = max(1.0 - lev_ibkr, 0.0)
+        return float(fraccion_capital_ibkr * (ocioso * tasa_rf - max(exceso_sobre_1x_ibkr, 0.0) * (tasa_rf + recargo_margen_ibkr)))
+    if v in ("cfd", "cfd_personal", "ftmo_swing"):
+        return float(-apalancamiento_medio * (tasa_rf + recargo_cfd))
+    if v in ("cripto_neutral", "lighter", "binance_usdt"):
+        return 0.0
+    raise ValueError(f"venue desconocido para carry_anual_venue: {venue!r}")
+

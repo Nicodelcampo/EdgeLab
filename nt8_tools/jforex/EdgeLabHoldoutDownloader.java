@@ -28,13 +28,13 @@ import java.util.*;
 public class EdgeLabHoldoutDownloader implements IStrategy {
 
     @Configurable("Simbolos separados por coma; opcional SIMBOLO:desde:hasta por simbolo (vacio = usa Desde/Hasta)")
-    public String symbolsCsv = "USDJPY:2017-12-31:2022-12-31,DEUIDXEUR:2016-01-01:";   // 2026-12-08: por defecto, TODO el CFD del Russell 2000 (~RTY) que falte
+    public String symbolsCsv = "FRAIDXEUR,GBRIDXGBP,JPNIDXJPY,HKGIDXHKD,AUSIDXAUD";
 
     @Configurable("Desde UTC inclusive (yyyy-MM-dd)")
-    public String fromDay = "2017-01-01";
+    public String fromDay = "2016-01-01";
 
     @Configurable("Hasta UTC inclusive (yyyy-MM-dd; vacio = ayer UTC)")
-    public String toDay = "";
+    public String toDay = "2026-09-30";
 
     @Configurable("Carpeta de DESARROLLO (dias < 2026-10-01)")
     public String outDir = "E:\\dukascopy_desarrollo";
@@ -42,10 +42,13 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
     @Configurable("Carpeta SELLADA del holdout (dias >= 2026-10-01; debe contener HOLDOUT_SELLADO)")
     public String holdoutDir = "E:\\dukascopy_HOLDOUT_SELLADO";
 
-    @Configurable("Escribir .bin de 32B (formato nativo EdgeLab)")
+    @Configurable("Solo barras M1 BID+ASK en CSV (rapido, para IBS; desmarcar para ticks .bin)")
+    public boolean onlyM1 = true;
+
+    @Configurable("Escribir .bin de 32B (formato nativo EdgeLab, si onlyM1=false)")
     public boolean writeBin = true;
 
-    @Configurable("Escribir .csv (time_utc_ns,bid,ask,bid_vol,ask_vol)")
+    @Configurable("Escribir .csv de ticks (time_utc_ns,bid,ask,bid_vol,ask_vol, si onlyM1=false)")
     public boolean writeCsv = false;
 
     private static final long HOLDOUT_MS = 1790812800000L;   // 2026-10-01T00:00Z: dias UTC >= esto van a la carpeta sellada
@@ -54,11 +57,22 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
     private IHistory history;
     private IConsole console;
 
+    private void logStatus(String msg) {
+        try {
+            File dir = new File(outDir);
+            dir.mkdirs();
+            try (FileWriter w = new FileWriter(new File(dir, "downloader_status.log"), true)) {
+                w.write(new Date().toInstant() + " [" + getClass().getSimpleName() + "] " + msg + System.lineSeparator());
+            }
+        } catch (Throwable ignore) {}
+    }
+
     @Override
     public void onStart(IContext ctx) throws JFException {
         this.context = ctx;
         this.history = ctx.getHistory();
         this.console = ctx.getConsole();
+        logStatus("onStart symbolsCsv=" + symbolsCsv + " onlyM1=" + onlyM1);
 
         Map<String, String[]> rangos = new HashMap<String, String[]>();
         StringBuilder limpio = new StringBuilder();
@@ -71,14 +85,29 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
         }
         List<Instrument> instruments = resolveInstruments(limpio.toString());
         if (instruments.isEmpty()) {
-            console.getErr().println("EdgeLabHoldoutDownloader: ningun instrumento valido en '" + symbolsCsv + "'");
+            StringBuilder idxList = new StringBuilder();
+            for (Instrument x : Instrument.values()) {
+                if (x.name().contains("IDX") || x.name().contains("FRA") || x.name().contains("GBR")) {
+                    if (idxList.length() > 0) idxList.append(",");
+                    idxList.append(x.name());
+                }
+            }
+            String err = "EdgeLabHoldoutDownloader: ningun instrumento valido en '" + symbolsCsv + "'. Disponibles IDX: " + idxList;
+            console.getErr().println(err);
+            logStatus("ERROR: " + err);
             ctx.stop();
             return;
         }
 
         Set<Instrument> subSet = new LinkedHashSet<Instrument>(instruments);
-        console.getOut().println("EdgeLabHoldoutDownloader: suscribiendo " + subSet.size() + " instrumentos...");
-        ctx.setSubscribedInstruments(subSet, true);
+        console.getOut().println("EdgeLabHoldoutDownloader: suscribiendo (no bloqueante) " + subSet.size() + " instrumentos: " + subSet);
+        logStatus("suscribiendo " + subSet);
+        try {
+            ctx.setSubscribedInstruments(subSet, false);
+        } catch (Throwable t) {
+            console.getErr().println("Aviso setSubscribedInstruments: " + t);
+            logStatus("WARN setSubscribedInstruments: " + t);
+        }
 
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd");
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -133,8 +162,12 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
                 String ds = f.format(new Date(day));
                 boolean esHoldout = day >= HOLDOUT_MS;
                 File base = esHoldout ? baseHo : baseDev;
-                if (writeBin) new File(base, "ticks").mkdirs();
-                if (writeCsv) new File(base, "csv").mkdirs();
+                if (onlyM1) {
+                    new File(base, "m1").mkdirs();
+                } else {
+                    if (writeBin) new File(base, "ticks").mkdirs();
+                    if (writeCsv) new File(base, "csv").mkdirs();
+                }
                 if (esHoldout && !selloEscrito) {
                     new File(holdoutDir).mkdirs();
                     try (FileWriter w = new FileWriter(new File(holdoutDir, "SELLADO.txt"), true)) {
@@ -142,19 +175,21 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
                     } catch (IOException ignore) {}
                     selloEscrito = true;
                 }
-                long nTicks = bajarDia(inst, instName, base, ds, day);
+                long nTicks = onlyM1 ? bajarDiaM1(inst, instName, base, ds, day) : bajarDia(inst, instName, base, ds, day);
                 if (nTicks >= 0) {
                     diasOk++;
                     totalTicksInst += nTicks;
                 }
             }
             long elapsedSec = (System.currentTimeMillis() - tInst) / 1000L;
-            console.getOut().println("== FIN " + instName + ": " + diasOk + " dias procesados, "
-                    + totalTicksInst + " ticks nuevos en " + elapsedSec + " s ==");
+            String finMsg = "== FIN " + instName + ": " + diasOk + " dias procesados, " + totalTicksInst + " velas/ticks nuevos en " + elapsedSec + " s ==";
+            console.getOut().println(finMsg);
+            logStatus(finMsg);
         }
 
         long totalSec = (System.currentTimeMillis() - tGlobal) / 1000L;
         console.getOut().println("EdgeLabHoldoutDownloader COMPLETADO en " + totalSec + " s. Carpeta: " + outDir);
+        logStatus("COMPLETADO en " + totalSec + " s");
         ctx.stop();
     }
 
@@ -171,26 +206,111 @@ public class EdgeLabHoldoutDownloader implements IStrategy {
             else if ("USA30".equals(s) || "YM".equals(s)) s = "USA30IDXUSD";
             else if ("XAU".equals(s) || "GOLD".equals(s)) s = "XAUUSD";
             else if ("RTY".equals(s) || "RUSSELL".equals(s) || "US2000".equals(s) || "USA2000".equals(s)) s = "USSC2000IDXUSD";
+            Instrument inst = null;
             try {
-                Instrument inst = Instrument.valueOf(s);
-                if (!list.contains(inst)) list.add(inst);
-            } catch (IllegalArgumentException e) {
-                Instrument inst = Instrument.fromString(tok.trim());
-                if (inst == null && s.endsWith("IDXEUR")) inst = Instrument.fromString(s.substring(0, s.length() - 6) + ".IDX/EUR");
-                if (inst == null && s.endsWith("IDXUSD") && !s.startsWith("USSC2000")) inst = Instrument.fromString(s.substring(0, s.length() - 6) + ".IDX/USD");
-                if (inst == null && s.startsWith("USSC2000")) {   // Russell: el nombre exacto varia segun version de la API
-                    for (String alt : new String[]{"USSC2000.IDX/USD", "US2000.IDX/USD", "USA2000.IDX/USD"}) {
-                        inst = Instrument.fromString(alt);
-                        if (inst != null) break;
-                    }
-                    if (inst == null) for (Instrument x : Instrument.values())
-                        if (x.name().contains("2000") && x.name().endsWith("USD")) { inst = x; break; }
+                inst = Instrument.valueOf(s);
+            } catch (IllegalArgumentException ignore) {}
+            if (inst == null) inst = Instrument.fromString(tok.trim());
+            int idxPos = s.indexOf("IDX");
+            if (inst == null && idxPos > 0 && idxPos + 3 < s.length() && !s.startsWith("USSC2000")) {
+                inst = Instrument.fromString(s.substring(0, idxPos) + ".IDX/" + s.substring(idxPos + 3));
+            }
+            if (inst == null && (s.startsWith("FRA") || s.startsWith("FRC") || s.contains("CAC"))) {
+                for (String alt : new String[]{"FRA.IDX/EUR", "FRC.IDX/EUR", "CAC.IDX/EUR", "FRAIDXEUR"}) {
+                    inst = Instrument.fromString(alt);
+                    if (inst != null) break;
                 }
-                if (inst != null && !list.contains(inst)) { list.add(inst); console.getOut().println("Instrumento: " + inst); }
-                else if (inst == null) console.getErr().println("Simbolo desconocido ignorado: " + tok);
+                if (inst == null) for (Instrument x : Instrument.values())
+                    if ((x.name().contains("FRA") || x.name().contains("FRC") || x.name().contains("CAC")) && x.name().endsWith("EUR")) { inst = x; break; }
+            }
+            if (inst == null && (s.startsWith("GBR") || s.startsWith("UK") || s.contains("FTSE"))) {
+                for (String alt : new String[]{"GBR.IDX/GBP", "UK100.IDX/GBP", "FTSE.IDX/GBP", "GBRIDXGBP"}) {
+                    inst = Instrument.fromString(alt);
+                    if (inst != null) break;
+                }
+                if (inst == null) for (Instrument x : Instrument.values())
+                    if ((x.name().contains("GBR") || x.name().contains("UK") || x.name().contains("FTSE")) && x.name().endsWith("GBP")) { inst = x; break; }
+            }
+            if (inst == null && s.startsWith("USSC2000")) {   // Russell: el nombre exacto varia segun version de la API
+                for (String alt : new String[]{"USSC2000.IDX/USD", "US2000.IDX/USD", "USA2000.IDX/USD"}) {
+                    inst = Instrument.fromString(alt);
+                    if (inst != null) break;
+                }
+                if (inst == null) for (Instrument x : Instrument.values())
+                    if (x.name().contains("2000") && x.name().endsWith("USD")) { inst = x; break; }
+            }
+            if (inst != null && !list.contains(inst)) {
+                list.add(inst);
+                console.getOut().println("Instrumento resuelto: " + tok + " -> " + inst);
+                logStatus("resuelto " + tok + " -> " + inst);
+            } else if (inst == null) {
+                console.getErr().println("Simbolo desconocido ignorado: " + tok);
+                logStatus("ERROR simbolo desconocido: " + tok);
             }
         }
         return list;
+    }
+
+    private long bajarDiaM1(Instrument inst, String instName, File base, String ds, long dayStartMs) {
+        File finM1 = new File(new File(base, "m1"), ds + ".csv");
+        if (finM1.exists() && finM1.length() > 0) {
+            return 0L;
+        }
+        File partM1 = new File(new File(base, "m1"), ds + ".csv.part");
+        long t0 = System.currentTimeMillis();
+        long count = 0L;
+        boolean ok = true;
+        long dayEndMs = dayStartMs + 86400_000L - 60_000L;
+
+        BufferedWriter out = null;
+        try {
+            List<IBar> bids = history.getBars(inst, Period.ONE_MIN, OfferSide.BID, Filter.NO_FILTER, dayStartMs, dayEndMs);
+            List<IBar> asks = history.getBars(inst, Period.ONE_MIN, OfferSide.ASK, Filter.NO_FILTER, dayStartMs, dayEndMs);
+            if (bids != null && asks != null && !bids.isEmpty() && !asks.isEmpty()) {
+                Map<Long, IBar> askMap = new HashMap<Long, IBar>(asks.size() * 2);
+                for (IBar a : asks) askMap.put(a.getTime(), a);
+                out = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(partM1), "UTF-8"), 1 << 16);
+                out.write("t,bo,bh,bl,bc,ao,ah,al,ac,v\n");
+                for (IBar b : bids) {
+                    if (b.getVolume() <= 0.0) continue;
+                    IBar a = askMap.get(b.getTime());
+                    if (a == null) continue;
+                    out.write(Long.toString(b.getTime() / 1000L));
+                    out.write(','); out.write(Double.toString(b.getOpen()));
+                    out.write(','); out.write(Double.toString(b.getHigh()));
+                    out.write(','); out.write(Double.toString(b.getLow()));
+                    out.write(','); out.write(Double.toString(b.getClose()));
+                    out.write(','); out.write(Double.toString(a.getOpen()));
+                    out.write(','); out.write(Double.toString(a.getHigh()));
+                    out.write(','); out.write(Double.toString(a.getLow()));
+                    out.write(','); out.write(Double.toString(a.getClose()));
+                    out.write(','); out.write(Double.toString(b.getVolume()));
+                    out.write('\n');
+                    count++;
+                }
+            }
+        } catch (Exception e) {
+            ok = false;
+            console.getErr().println("Error M1 en " + instName + " " + ds + ": " + e);
+        } finally {
+            try { if (out != null) out.close(); } catch (IOException ignore) {}
+        }
+
+        long elapsedMs = System.currentTimeMillis() - t0;
+        try (FileWriter w = new FileWriter(new File(base, "timings.csv"), true)) {
+            w.write(ds + ",m1," + count + "," + elapsedMs + "," + (ok ? "ok" : "error") + "\n");
+        } catch (IOException ignore) {}
+
+        if (ok && count > 0) {
+            if (finM1.exists()) finM1.delete();
+            if (!partM1.renameTo(finM1)) console.getErr().println("No se pudo renombrar " + partM1);
+            console.getOut().println("[OK M1] " + instName + " " + ds + " -> " + count + " velas (" + (elapsedMs / 1000.0) + " s)");
+            return count;
+        } else {
+            if (partM1.exists()) partM1.delete();
+            if (ok && count == 0) console.getOut().println("[VACIO M1] " + instName + " " + ds);
+            return ok ? 0L : -1L;
+        }
     }
 
     private long bajarDia(Instrument inst, String instName, File base, String ds, long dayStartMs) {

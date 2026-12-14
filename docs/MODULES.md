@@ -49,9 +49,12 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 6 | `component-registry` | Registro de componentes (linea main) | legacy | Catalogo previo de 17 componentes con chequeo de navegacion offline (PASS_NAVIGATION_ONLY). Lo supera config/modules.json como registro canonico; se conserva por sus pruebas de navegacion. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 6 | `edge-brain` | Memoria de investigacion (Edge Brain) | experimental | Hipocampo, ledger de resultados, invalidaciones, elegibilidad, cobertura y memoria de episodios: evita repetir lo muerto y conserva el linaje. | research | `docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md` | `tests` |
 | 6 | `edge-factory` | Fabrica de hipotesis | experimental | Orquestador y esquemas para generar y registrar hipotesis con justificacion economica y condicion de refutacion. | edge-brain, config-core | `docs/HIPOTESIS_PENDIENTES.md` | `tests` |
+| 6 | `edgelab-sdk` | SDK unificado de research, costos/swap y gobernanza | core | Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros. | config-core, research | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
 | 6 | `governance` | Gobernanza y documentacion | core | North Star, protocolo de documentacion, registro de edges, canal auditor, contratos de validacion y compuertas de holdout. Define las reglas; ningun modulo las sobrescribe. | - | `docs/DOCUMENTATION_PROTOCOL.md` | `tests/test_north_star_hash.py` |
 | 7 | `agent-bridge` | Puente multi-IA (Drive/Kaggle) | experimental | Permite que agentes sin red o sin datos (Gemini, Notion) pidan lecturas y kernels a la PC local por una carpeta de Drive, con politica de acciones permitidas y parches solo para revision. | kaggle-custody | `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` | `tests/bridge` |
 | 7 | `autopilot` | Agente autonomo (autopilot) | experimental | Ciclo autonomo: paquete de contexto y lentes para el proponente, roles LLM aislados, criterio de friccion, promocion automatica con pre-registro committeado, ejecucion en Kaggle, sala de Chaski y mejora recursiva acotada. No promueve edges: lanza y registra corridas. Biblioteca trazable del proyecto, doble revisión, auditor post-corrida y abogado del diablo. | kaggle-custody, research | `docs/autopilot/ARQUITECTURA_MULTIAGENTE.md` | `tests/test_autopilot.py`, `tests/test_autopilot_promocion.py`, `tests/test_autopilot_contexto_mejora.py`, `tests/test_autopilot_roles.py`, `tests/test_autopilot_sala.py`, `tests/test_autopilot_conocimiento.py`, `tests/test_autopilot_auditoria.py`, `tests/test_autopilot_pedidos.py`, `tests/test_autopilot_holdout_apertura.py`, `tests/test_autopilot_escalera.py` |
+| 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk. | edgelab-sdk | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
+| 7 | `edgelab-live-swing` | Puente operativo en vivo Núcleo 3P (IBKR + SGOV + Lighter) | experimental | Evalúa señales congeladas IBS_US2, TEMPORADA_INTL4 y CRIPTO_COMBO, aplica frenos DD y emite boleta operativa sin swap. | edgelab-sdk | `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md` | `tests/test_sdk_y_live_swing.py` |
 | 7 | `notion-workers` | Workers de Notion (linea main) | experimental | Integraciones de Notion (auditor y operaciones de investigacion). Traidos de main el 2026-10-14; el auditor de datos vive ademas en la rama feat/research-ops-supervisor-mvp. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 7 | `viewer` | Visor | experimental | Visualizacion de barras, zonas y L2 para inspeccion humana. | bridge-kernels | `docs/research/VIEWER_UNIFICATION_PROPOSAL_20260921.md` | **sin tests** |
 
@@ -108,9 +111,13 @@ graph LR
   edge_brain --> research
   edge_factory --> edge_brain
   edge_factory --> config_core
+  edgelab_sdk --> config_core
+  edgelab_sdk --> research
   agent_bridge --> kaggle_custody
   autopilot --> kaggle_custody
   autopilot --> research
+  edgelab_cli_workflow --> edgelab_sdk
+  edgelab_live_swing --> edgelab_sdk
   viewer --> bridge_kernels
 ```
 
@@ -150,8 +157,11 @@ graph LR
 - **component-registry** — entra: arbol del repo; sale: PASS_NAVIGATION_ONLY.
 - **edge-brain** — entra: actas, resultados; sale: linaje, invalidaciones, elegibilidad.
 - **edge-factory** — entra: ideas, especificaciones de instrumento; sale: hipotesis registradas.
+- **edgelab-sdk** — entra: data/m1nt8, config/costos/costos_canonicos.json, config/datasets_locales.json; sale: sesiones limpias, métricas estadísticas BH/IC90, preregistros y trial_shard.json.
 - **governance** — entra: decisiones de Nico; sale: reglas, estado vivo.
 - **agent-bridge** — entra: pedidos JSON; sale: respuestas JSON, snapshots de codigo.
 - **autopilot** — entra: candidatas, tablero y fichas de literatura, config/autopilot/*.json; sale: pre-registros, candidates.json, promociones.jsonl, llm_calls.sqlite.
+- **edgelab-cli-workflow** — entra: config/datasets_locales.json, docs/research/*/PREREGISTRO.md; sale: diagnóstico de datasets y bloqueos pre-registrados.
+- **edgelab-live-swing** — entra: data/m1nt8, E:/dukascopy_parquet_dev; sale: boleta operativa JSON/MD.
 - **notion-workers** — entra: paginas de Notion; sale: auditorias.
 - **viewer** — entra: bundles de barras y zonas; sale: vistas HTML.

@@ -1,0 +1,29 @@
+# EdgeLab SDK Quickstart — Guía de 1 Página para Agentes
+
+Estado: VIGENTE (`2026-12-14`).
+
+**Regla de oro:** antes de reescribir cualquier lector M1, bootstrap, cálculo de costos o pre-registro en un script ad hoc, importa `edgelab.sdk` o usa el CLI `python -m edgelab`. `tests/test_existente.py` falla si duplicas funciones de `>= 6` sentencias.
+
+## 1. Los 5 módulos de `edgelab.sdk`
+| Módulo | Qué provee | Funciones principales |
+|---|---|---|
+| `edgelab.sdk.datos` | Carga segura `< 2026-10-01` (`TERMINAL` sellado), husos locales y lag K61 / roll K68 | `inventario_datos()`, `cargar_vix_dtb3_causal()`, `vix_dtb3_previo_para_fechas()`, `cargar_calendario_eventos()`, `cargar_sesiones_nt8()`, `cargar_sesiones_dukascopy_m1()` |
+| `edgelab.sdk.costos_swap` | Costos canónicos K33 + financiamiento overnight CFD y carry T-Bills | `friccion_rt_puntos()`, `estimados_permitidos()`, `swap_overnight_r()`, `carry_anual_venue()` |
+| `edgelab.sdk.stats` | Estadística uniforme de research | `bh_fdr()`, `bootstrap_p_mensual()`, `sharpe_ic90_bloques()`, `mdd_acumulado()`, `neff_correlacion()`, `bloques_contiguos()` |
+| `edgelab.sdk.cartera` | Combinación causal ex-ante (`1/SD` en `DESC+REP`) y colas | `combinar_ex_ante_1sd()`, `correlacion_cola_izquierda()`, `estres_episodios_mensual()` |
+| `edgelab.sdk.gobernanza` | Pre-registros válidos, shards sin conflictos git y aperturas A6 | `plantilla_preregistro()`, `verificar_preregistro()`, `bloquear_campana()`, `registrar_apertura_segura()` |
+
+## 2. CLI Transaccional (`python -m edgelab`) y Herramientas Troncales
+- `python -m edgelab doctor-datos` — audita disponibilidad de los 12 datasets de [datasets_locales.json](file:///E:/EdgeLab-rev1206/config/datasets_locales.json) sin tocar rutas selladas.
+- `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."` — consulta antecedentes y genera `PREREGISTRO.md` validado.
+- `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` — commitea `PREREGISTRO.md` y registra pruebas (global o `trial_shard.json` en ramas paralelas).
+- `python -m edgelab auditar <archivo.csv.gz|json>` — reporta `Sharpe`, `IC90`, `MDD` y estrés de episodios.
+- `python tools/cierre.py` — regenera todos los índices, sincroniza `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/skills y corre la suite completa de gobernanza.
+- `python tools/boleta_diaria_nucleo3p.py --capital 25000 --modo etf --fecha 2026-09-30` — emite boleta diaria del **Núcleo 3P Confirmado** (`IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO`).
+
+## 3. Reglas de CI (Evitar los 5 Errores Clásicos)
+1. **Cero `matplotlib`, `scipy` o `requests` dentro de `edgelab/` o `tools/`**: todo gráfico va en `viz/` (`test_dependencias_lock.py`).
+2. **Cero constantes en mayúsculas como defaults** (`def fn(x=MI_CONSTANTE):` falla en `test_parametros_por_defecto.py`; usar literales o `None`).
+3. **Cero funciones llamadas `simular*` / `_sim*`** en `edgelab/` o `tools/` sin test de calibración K28 (`test_guardas_principiante_20261117.py`).
+4. **No leer jamás `TERMINAL >= 2026-10-01`**: siempre recortar `cboe_volatility_daily.parquet` y usar `edgelab.holdout`.
+5. **Todo `RESULTADO*.md` nuevo** debe incluir `Frecuencia:`, `Lectura en dos preguntas:` y registrarse en `docs/research/FACTORES.jsonl` + `config/modules.json` si se crean paquetes en `edgelab/`.

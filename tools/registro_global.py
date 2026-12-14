@@ -101,17 +101,30 @@ def linea_proyecto(v: dict) -> str:
     return f"proyecto: {v['pruebas_proyecto']} pruebas en {v['campanias_proyecto']} campañas (esta rama {v['rama_propia']['pruebas']}; otras ramas abiertas: {otras})"
 
 
+def shard(campania, familia, n, prereg):
+    from edgelab.sdk.gobernanza import escribir_trial_shard
+    s = escribir_trial_shard(campania, familia, int(n), prereg, REPO)
+    print("shard escrito", s.relative_to(REPO).as_posix(), campania, n)
+
+
 def exigir_contada(prereg) -> None:
     """K51 (2026-11-19): una corrida ad hoc arrancó aunque `preregistrado` se había negado a contarla (la cadena de comandos siguió).
-    Toda herramienta que mide desenlaces llama a esto antes de leer datos: se niega si el pre-registro no figura en el registro global."""
+    Toda herramienta que mide desenlaces llama a esto antes de leer datos: se niega si el pre-registro no figura en el registro global
+    ni en `trial_shard.json` dentro de la carpeta del pre-registro."""
     p = Path(prereg).resolve().relative_to(REPO).as_posix() if Path(prereg).is_absolute() else Path(prereg).as_posix()
     for l in GLOBAL.read_text(encoding="utf-8").splitlines():
         if l.strip() and json.loads(l).get("note") == p: return
-    raise SystemExit(f"K51: {p} no está contado en TRIAL_REGISTRY_GLOBAL.jsonl (python tools/registro_global.py preregistrado …); no se corre")
+    shard_p = (REPO / p).parent / "trial_shard.json"
+    if shard_p.exists():
+        d = json.loads(shard_p.read_text(encoding="utf-8"))
+        if d.get("note") == p and int(d.get("n_trials", 0)) > 0:
+            return
+    raise SystemExit(f"K51: {p} no está contado en TRIAL_REGISTRY_GLOBAL.jsonl ni trial_shard.json (python tools/registro_global.py preregistrado …); no se corre")
 
 
 def main():
     if sys.argv[1:2] == ["preregistrado"]: return preregistrado(*sys.argv[2:6])
+    if sys.argv[1:2] == ["shard"]: return shard(*sys.argv[2:6])
     if not ({"consolidar", "--total"} & set(sys.argv[1:])):
         # K63: correrlo sin argumentos (pensando en `preregistrado`) consolidaba y reescribía el registro global sin querer.
         print(__doc__)
@@ -125,6 +138,9 @@ def main():
                 if line.strip():
                     r = json.loads(line)
                     g.ensure(f"{f.parent.name}/{r['campaign_id']}", r["family_id"], int(r["n_trials"]), r.get("note", ""))
+        for f in sorted((REPO / "docs" / "research").glob("*/trial_shard.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            g.ensure(r["campaign_id"], r["family_id"], int(r["n_trials"]), r.get("note", ""))
     print(json.dumps(dict(campanias=g.n_campaigns(), pruebas_totales=g.total(), archivo=str(GLOBAL.relative_to(REPO)))))
 
 
