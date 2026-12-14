@@ -1,6 +1,6 @@
 {
  "version": 6,
- "fecha": "2026-12-09",
+ "fecha": "2026-12-14",
  "unidad": "Sharpe anual neto esperado en vivo, por pata a riesgo unitario",
  "notas": "tipo 'seleccion' = muestra usada para elegir la regla o sus pesos: se lista y no entra a la verosimilitud. h = heterogeneidad declarada entre la muestra y el objetivo en vivo (Sharpe anual). Prior: mu0 > 0 sólo si el mecanismo era conocido ex ante como prima.",
  "candidatas": [
@@ -503,11 +503,11 @@
      "meses": 141
     },
     {
-     "fuente": "HOLDOUT A5 48 m, apertura combinada informativa HOLDOUT-A6 (A6-3 + A6-2, potencia 0,30), IC90 0,11-2,03, Stouffer z 1,99 (primas_holdout_a6_20261209/RESULTADO.json)",
+     "fuente": "HOLDOUT A5 48 m (primas_holdout_a6_20261209), Sh=1.017; auditoria forense 2026-12-13 (Sh cae a 0.22 sin 2020/2025/2026 y corr cola20% +0.68 vs IBS_US -> h=0.35)",
      "tipo": "holdout",
      "sharpe": 1.017,
      "meses": 48,
-     "h": 0.0
+     "h": 0.35
     },
     {
      "fuente": "pre-muestra 2006-07..2010-12, 39 meses DESC+REP que las fábricas nunca midieron, reglas congeladas; NO_CONCLUYENTE (t 1,32, IC90 −0,15–2,07); contaminación parcial por MACRO_RISK_PREMIA (primas_premuestra_20261209/RESULTADO.md)",
@@ -634,6 +634,77 @@
     }
    ],
    "alta": "2026-12-12, decisión de Nico en el chat"
+  },
+  {
+   "id": "TEMPORADA_INTL4",
+   "mecanismo": "ventana semanal de balances trimestrales (10-45d post-trimestre, lun-vie) en 4 indices internacionales M1 reales Dukascopy (DAX, CAC, Nikkei, ASX) con spread ask-bid medido",
+   "lugar": "IBKR ETFs (EWG, EWQ, 1321.T/EWJ, IOZ.AX/EWA) o Micro Futuros + SGOV",
+   "prior": {
+    "mu0": 0.2,
+    "tau": 0.4,
+    "por_que": "prima de calendario institucional documentada en 1990-2005 y replicada M1 con spread real"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP M1 Dukascopy (2016-2026-09, 63m): Sh ~0.95",
+     "tipo": "seleccion",
+     "sharpe": 0.95,
+     "meses": 63
+    },
+    {
+     "fuente": "Pre-muestra 1990-2005 (16 anos nunca vistos, Global-10 9/10+, Stouffer p=0.0001; US-4 Sh=0.56)",
+     "tipo": "pre_muestra",
+     "sharpe": 0.56,
+     "meses": 192,
+     "h": 0.2
+    },
+    {
+     "fuente": "HOLDOUT A5 M1 real Dukascopy (holdout_a6_intl_m1_20261213, 33m, 4/4 BH: JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R)",
+     "tipo": "holdout",
+     "sharpe": 1.75,
+     "meses": 33,
+     "h": 0.25
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward e-proceso mensual TERMINAL",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
+  },
+  {
+   "id": "IBS_US2",
+   "mecanismo": "reversion corta de cierre 15:55 NY (IBS < 0.10 -> > 0.50, tope 10 sesiones) en futuros/ETFs YM (DIA) y RTY (IWM)",
+   "lugar": "IBKR ETFs (DIA, IWM) o Micros MYM/M2K + SGOV",
+   "prior": {
+    "mu0": 0.15,
+    "tau": 0.4,
+    "por_que": "microestructura moderna post-2006 confirmada en NQ/YM/RTY; solapa parcialmente con CARRIL2"
+   },
+   "evidencias": [
+    {
+     "fuente": "DESC+REP M1 NT8 (YM+RTY): seleccion previa",
+     "tipo": "seleccion",
+     "sharpe": 0.85,
+     "meses": 186
+    },
+    {
+     "fuente": "HOLDOUT A5 M1 NT8 (holdout_a6_ibs_donch_20261212, 63m: RTY Sh=1.38 q_BH=0.033 GANA, YM Sh=1.04 q_BH=0.015)",
+     "tipo": "holdout",
+     "sharpe": 1.1,
+     "meses": 63,
+     "h": 0.15
+    }
+   ],
+   "pendientes": [
+    {
+     "prueba": "forward e-proceso TERMINAL",
+     "meses": 12,
+     "cuando": "desde ya"
+    }
+   ]
   }
  ],
  "correlaciones": {
@@ -882,7 +953,9 @@
     "PRE_FOMC",
     "MOTOR_V2",
     "TESOROS_FIN_MES_LARGO",
-    "PRIMAS_CANASTA"
+    "PRIMAS_CANASTA",
+    "TEMPORADA_INTL4",
+    "IBS_US2"
    ]
   },
   {
@@ -894,7 +967,9 @@
     "MVC1",
     "FXF3",
     "PRE_FOMC",
-    "TESOROS_FIN_MES_LARGO"
+    "TESOROS_FIN_MES_LARGO",
+    "TEMPORADA_INTL4",
+    "IBS_US2"
    ]
   },
   {
@@ -936,7 +1011,9 @@
     "OFI",
     "TESOROS_FIN_MES_LARGO",
     "PRIMAS_CANASTA",
-    "CRIPTO_COMBO"
+    "CRIPTO_COMBO",
+    "TEMPORADA_INTL4",
+    "IBS_US2"
    ]
   },
   {
@@ -949,5 +1026,39 @@
  ],
  "corr_errores": 0.3,
  "vol_max": 0.1,
- "notas_cartera": "corr_errores: correlación declarada entre los errores de los posteriores (decaimiento post-publicación y riesgo de modelo comunes). vol_max: volatilidad anual de referencia de EdgeLab (series @10 % vol); el ½ Kelly sobre q20 se reporta pero se topa acá (colas gruesas, gaps y MTM no están en el modelo normal)."
+ "notas_cartera": "corr_errores: correlación declarada entre los errores de los posteriores (decaimiento post-publicación y riesgo de modelo comunes). vol_max: volatilidad anual de referencia de EdgeLab (series @10 % vol); el ½ Kelly sobre q20 se reporta pero se topa acá (colas gruesas, gaps y MTM no están en el modelo normal).",
+ "correlaciones_pares": {
+  "CARRIL2|TEMPORADA_INTL4": {
+   "r": 0.08,
+   "fuente": "MEDIDA 2026-12-14 (mensual 129m, cola20%=-0.10)"
+  },
+  "CARRIL2|IBS_US2": {
+   "r": 0.124,
+   "fuente": "MEDIDA 2026-12-14 (mensual 248m, diaria=+0.25, solapamiento=25.1%)"
+  },
+  "IBS_US2|TEMPORADA_INTL4": {
+   "r": -0.01,
+   "fuente": "MEDIDA 2026-12-14 (mensual 129m, cola20%=-0.10)"
+  },
+  "CRIPTO_COMBO|TEMPORADA_INTL4": {
+   "r": 0.081,
+   "fuente": "MEDIDA 2026-12-14 (DESC+REP 51m)"
+  },
+  "CRIPTO_COMBO|IBS_US2": {
+   "r": -0.128,
+   "fuente": "MEDIDA 2026-12-14 (DESC+REP 51m)"
+  },
+  "CARRIL2|CRIPTO_COMBO": {
+   "r": 0.002,
+   "fuente": "MEDIDA 2026-12-14 (DESC+REP 51m)"
+  },
+  "PRIMAS_CANASTA|IBS_US2": {
+   "r": 0.32,
+   "fuente": "MEDIDA 2026-12-14 (48m HO)"
+  },
+  "PRIMAS_CANASTA|TEMPORADA_INTL4": {
+   "r": 0.098,
+   "fuente": "MEDIDA 2026-12-14 (33m HO)"
+  }
+ }
 }

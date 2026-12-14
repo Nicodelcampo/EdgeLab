@@ -31,9 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from edgelab import costos, holdout  # noqa: E402
-from edgelab.metasimu import roll_nt8 as RN  # noqa: E402
-from edgelab.research import catalogo_condiciones as CC  # noqa: E402
-from edgelab.research.m1_intradia import leer_m1nt8  # noqa: E402
+from edgelab.sdk.datos import cargar_sesiones_dukascopy_m1, cargar_sesiones_nt8, cargar_vix_dtb3_causal, vix_dtb3_previo_para_fechas  # noqa: E402
+from edgelab.sdk.stats import bloques_contiguos  # noqa: E402
 
 DATOS_NT8 = ROOT / "data" / "m1nt8"
 PARQUET_DK = Path(r"E:\dukascopy_parquet_dev")
@@ -52,38 +51,16 @@ IBKR_MARGIN_EXTRA = 0.0150 # Recargo IBKR Pro sobre margen prestado > 1,0x cash
 
 
 def _cargar_dtb3_y_vix() -> pd.DataFrame:
-    V = pd.read_parquet(VIX_PATH)
-    V.index = pd.to_datetime(V.index)
-    V = V.sort_index()
-    V = V[V.index < pd.Timestamp("2026-10-01")].copy()
-    vc = V["vix_close"].astype(float)
-    m6 = vc.rolling(6, min_periods=6).mean()
-    s6 = vc.rolling(6, min_periods=6).std(ddof=1)
-    z6 = (vc - m6) / s6.replace(0.0, np.nan)
-    rf = pd.to_numeric(V["risk_free_dtb3_prev"], errors="coerce").ffill().fillna(0.02)
-    # Normalizar si viene en porcentaje (ej. 4.2 -> 0.042)
-    rf = np.where(rf > 0.5, rf / 100.0, rf)
-    fe = np.array([int(d.strftime("%Y%m%d")) for d in V.index], dtype=np.int64)
-    return pd.DataFrame({"fecha": fe, "rf": rf.astype(float), "z6": z6.to_numpy(float)}).reset_index(drop=True)
+    return cargar_vix_dtb3_causal(VIX_PATH)
 
 
 def _rf_previo(fe: np.ndarray, vdf: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-    vf = vdf["fecha"].to_numpy(np.int64)
-    pos = np.searchsorted(vf, fe, side="left") - 1
-    idx = np.maximum(pos, 0)
-    ok = pos >= 0
-    return (
-        np.where(ok, vdf["rf"].to_numpy(float)[idx], 0.02),
-        np.where(ok, vdf["z6"].to_numpy(float)[idx], np.nan),
-    )
+    _, _, z6, rf = vix_dtb3_previo_para_fechas(fe, vdf)
+    return rf, z6
 
 
 def _bloques(fe: np.ndarray, blq: np.ndarray) -> np.ndarray:
-    dts = [dt.date(int(f) // 10000, int(f) // 100 % 100, int(f) % 100) for f in fe]
-    bid = np.zeros(len(fe), dtype=np.int64)
-    for i in range(1, len(fe)):
-        bid[i] = bid[i - 1] + (1 if (blq[i] != blq[i - 1] or (dts[i] - dts[i - 1]).days > 5) else 0)
-    return bid
+    return bloques_contiguos(fe, blq)
 
 
 def _dias_cal(f1: int, f2: int) -> int:
@@ -93,62 +70,11 @@ def _dias_cal(f1: int, f2: int) -> int:
 
 
 def _cargar_nt8_sesiones(sym: str) -> pd.DataFrame:
-    D = leer_m1nt8(DATOS_NT8 / f"{sym}_M1_nonadj_utc.parquet")
-    fe_m1 = CC.fecha_operativa(D.index)
-    u_fe = np.unique(fe_m1)
-    bad = [int(f) for f in u_fe if holdout.es_holdout_trade_date(int(f))]
-    if bad:
-        raise ValueError(f"{sym}: TERMINAL {bad[:3]}")
-    bmap = {int(f): holdout.a5_bloque(int(f)) for f in u_fe}
-    blq_m1 = np.array([bmap[int(f)] for f in fe_m1], dtype=object)
-    M = D[np.isin(blq_m1, ["DESC", "REP", "HOLDOUT"])].sort_index()
-    saltos = CC.saltos_por_empalme(M, sym, RN)
-    S = CC.resumen_sesiones(M, saltos)
-    h, l, c = S["h"].to_numpy(float), S["l"].to_numpy(float), S["c"].to_numpy(float)
-    cp = CC._previo(c)
-    ok_c = S["contigua"].to_numpy(bool) & np.isfinite(cp)
-    tr = np.where(ok_c, np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    S["atr"] = CC._previo(pd.Series(tr).rolling(CC.VENTANA_ATR, min_periods=15).mean().to_numpy())
-    S["fecha"] = S.index.to_numpy(np.int64)
-    S["blq"] = [bmap[int(f)] for f in S["fecha"]]
-    return S.reset_index(drop=True)
+    return cargar_sesiones_nt8(sym, bloques=("DESC", "REP", "HOLDOUT"), datos_dir=DATOS_NT8)
 
 
 def _cargar_dk_sesiones(inst: str, tz: str, ap_m: int, ci_m: int, min_ibs: int, mv: int) -> pd.DataFrame:
-    D = pd.read_parquet(PARQUET_DK / inst / f"{inst}_m1.parquet")
-    if (D["time_utc_ns"] >= holdout.HOLDOUT_APERTURA_UTC_NS).any():
-        raise ValueError(f"{inst}: contiene TERMINAL")
-    t = pd.to_datetime(D["time_utc_ns"].to_numpy(np.int64), unit="ns", utc=True).tz_convert(tz).tz_localize(None)
-    M = pd.DataFrame({
-        "o": (0.5 * (D["bid_open"] + D["ask_open"])).to_numpy(float),
-        "h": (0.5 * (D["bid_high"] + D["ask_high"])).to_numpy(float),
-        "l": (0.5 * (D["bid_low"] + D["ask_low"])).to_numpy(float),
-        "c": (0.5 * (D["bid_close"] + D["ask_close"])).to_numpy(float),
-        "sp": (D["ask_close"] - D["bid_close"]).to_numpy(float),
-    }, index=t).sort_index()
-    f_all = (M.index.year * 10000 + M.index.month * 100 + M.index.day).to_numpy(np.int64)
-    m_all = (M.index.hour * 60 + M.index.minute).to_numpy(np.int64)
-    u_f = np.unique(f_all)
-    bmap = {int(f): holdout.a5_bloque(int(f)) for f in u_f if not holdout.es_holdout_trade_date(int(f))}
-    keep = np.isin(f_all, [k for k, v in bmap.items() if v in ("DESC", "REP", "HOLDOUT")]) & (m_all >= ap_m) & (m_all < ci_m)
-    M = M.loc[keep].copy(); M["f"] = f_all[keep]; M["m"] = m_all[keep]
-    vf = M.groupby("f")["c"].count(); vf = vf[vf >= mv].index; M = M[M["f"].isin(vf)]
-    g = M.groupby("f")
-    S = pd.DataFrame({
-        "fecha": vf.to_numpy(np.int64),
-        "o": g["o"].first().to_numpy(float), "h": g["h"].max().to_numpy(float),
-        "l": g["l"].min().to_numpy(float), "c": g["c"].last().to_numpy(float),
-    })
-    Mibs = M[M["m"] <= min_ibs].groupby("f")
-    S["p_ibs"] = Mibs["c"].last().reindex(vf).to_numpy(float)
-    S["spread"] = Mibs["sp"].last().reindex(vf).to_numpy(float)
-    S = S.dropna().sort_values("fecha").reset_index(drop=True)
-    h, l, c = S["h"].to_numpy(float), S["l"].to_numpy(float), S["c"].to_numpy(float)
-    cp = np.r_[np.nan, c[:-1]]
-    tr = np.where(np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    S["atr"] = pd.Series(tr).rolling(20, min_periods=15).mean().shift(1).to_numpy(float)
-    S["blq"] = [bmap[int(f)] for f in S["fecha"]]
-    return S
+    return cargar_sesiones_dukascopy_m1(inst, tz, ap_m, ci_m, min_ibs, min_velas=mv, bloques=("DESC", "REP", "HOLDOUT"), parquet_root=PARQUET_DK)
 
 
 def _ops_y_mtm_ibs(sym: str, S: pd.DataFrame, vdf: pd.DataFrame, fb: float) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
@@ -263,7 +189,7 @@ def _ops_volcomp_jpn(S: pd.DataFrame, vdf: pd.DataFrame) -> tuple[pd.DataFrame, 
     return pd.DataFrame(ops), pd.Series(mtm_r, index=idx_dts), pd.Series(noc_ab, index=idx_dts)
 
 
-def _sim_ftmo_swing(daily_r: np.ndarray, daily_swap_r: np.ndarray, r_base: float, reps: int = 8000, use_swap: bool = True) -> dict[str, float]:
+def _evaluar_ciclo_ftmo_swing(daily_r: np.ndarray, daily_swap_r: np.ndarray, r_base: float, reps: int = 8000, use_swap: bool = True) -> dict[str, float]:
     """Simulador calibrado FTMO Swing 100K (fee $580, P1 +10k, P2 +5k, 80% split x6 retiros, DLL -$5k, ML -$10k)."""
     rng = np.random.default_rng(SEED)
     net_d = (daily_r - (daily_swap_r if use_swap else 0.0)) * r_base
@@ -492,8 +418,8 @@ def main() -> None:
     s_m_arr = swap_diario_macro.to_numpy(float)
     ftmo_sims = []
     for rb in (400.0, 600.0, 800.0, 1000.0):
-        sin_sw = _sim_ftmo_swing(d_m_arr, s_m_arr, rb, reps=5000, use_swap=False)
-        con_sw = _sim_ftmo_swing(d_m_arr, s_m_arr, rb, reps=5000, use_swap=True)
+        sin_sw = _evaluar_ciclo_ftmo_swing(d_m_arr, s_m_arr, rb, reps=5000, use_swap=False)
+        con_sw = _evaluar_ciclo_ftmo_swing(d_m_arr, s_m_arr, rb, reps=5000, use_swap=True)
         ftmo_sims.append({"r_base": rb, "sin_swap": sin_sw, "con_swap": con_sw})
     best_ftmo = max(ftmo_sims, key=lambda x: x["con_swap"]["ev_mes"])
     venues_comp[3]["ret_total_pct"] = round(best_ftmo["con_swap"]["ev_mes"] * 12.0 / 580.0 * 100.0, 1)  # ROI anual sobre fee $580 (y en % sobre 100k notional es ~ev_mes*12/1000)

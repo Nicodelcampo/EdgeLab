@@ -1,0 +1,111 @@
+"""Dimensionador de riesgo, frenos de drawdown y boleta diaria para IBKR + Lighter."""
+from __future__ import annotations
+
+from typing import Any
+
+
+def aplicar_freno_drawdown(dd_pata_pct: float) -> float:
+    """Escala de riesgo por drawdown de pata: -10% -> 0,5x; -15% -> 0,0x (pausa)."""
+    dd = float(dd_pata_pct)
+    if dd <= -0.15:
+        return 0.0
+    if dd <= -0.10:
+        return 0.5
+    return 1.0
+
+
+def construir_boleta_nucleo3p(
+    capital_usd: float,
+    modo: str,
+    senales: dict[str, Any],
+    drawdown_patas: dict[str, float] | None = None,
+    tasa_rf: float = 0.0415,
+) -> dict[str, Any]:
+    """Construye la boleta de asignación sin swap excesivo + remanente en SGOV."""
+    cap = float(capital_usd)
+    if cap <= 0:
+        raise ValueError("capital_usd debe ser positivo")
+    m = str(modo).lower().strip()
+    if m not in ("etf", "futuros"):
+        raise ValueError(f"modo inválido {modo!r}: usar 'etf' o 'futuros'")
+    dd_map = drawdown_patas or {}
+
+    f_ibs = aplicar_freno_drawdown(dd_map.get("IBS_US2", 0.0))
+    f_tmp = aplicar_freno_drawdown(dd_map.get("TEMPORADA_INTL4", 0.0))
+    f_cr = aplicar_freno_drawdown(dd_map.get("CRIPTO_COMBO", 0.0))
+
+    cap_ibkr = 0.75 * cap
+    cap_cripto = 0.25 * cap * f_cr
+    riesgo_ibs_usd = 0.010 * cap * f_ibs
+    riesgo_tmp_usd = 0.010 * cap * f_tmp
+
+    ordenes: list[dict[str, Any]] = []
+    nocional_etf_usado = 0.0
+    advertencias: list[str] = []
+
+    if m == "futuros" and cap < 75000.0:
+        advertencias.append("Capital < $75k: granularidad de contratos futuros (M2K/FESX) excede 1R objetivo; considerar --modo etf.")
+
+    # Bloque 1: IBS_US2
+    for sym, info in senales.get("ibs_us2", {}).items():
+        atr = max(float(info.get("atr20", 0.0)), 1e-6)
+        px = float(info.get("precio_ref", 0.0))
+        activo = info.get("accion") in ("COMPRAR", "MANTENER")
+        if m == "etf":
+            peso_max_noc = (0.50 * cap_ibkr * 0.50) * f_ibs  # máx 50% de cuota IBKR en IBS (25% cada ETF) -> <= 1x cash
+            noc_teorico = (riesgo_ibs_usd * 0.5 / (atr / max(px, 1e-6))) if px > 0 else 0.0
+            noc_usd = min(noc_teorico, peso_max_noc) if activo else 0.0
+            nocional_etf_usado += noc_usd
+            ordenes.append({"pata": "IBS_US2", "instrumento": info["etf"], "accion": info["accion"], "nocional_usd": round(noc_usd, 2), "swap_esperado": "0% (1x cash)"})
+        else:
+            # Aproximación micro CME ($0.5/pt MYM, $5/pt M2K)
+            mult = 0.5 if sym == "YM" else 5.0
+            riesgo_1c = atr * mult
+            ctos = int(round((riesgo_ibs_usd * 0.5) / max(riesgo_1c, 1.0))) if activo else 0
+            ordenes.append({"pata": "IBS_US2", "instrumento": info["micro"], "accion": info["accion"], "contratos": ctos, "riesgo_1c_usd": round(riesgo_1c, 1), "swap_esperado": "0% (implícito en futuro)"})
+
+    # Bloque 2: TEMPORADA_INTL4
+    for inst, info in senales.get("temporada_intl4", {}).items():
+        atr = max(float(info.get("atr20", 0.0)), 1e-6)
+        px = float(info.get("precio_ref", 0.0))
+        activo = info.get("accion") in ("COMPRAR", "MANTENER_LARGO")
+        if m == "etf":
+            peso_max_noc = (0.50 * cap_ibkr * 0.25) * f_tmp  # 4 ETFs reparten hasta 50% de caja IBKR
+            noc_teorico = (riesgo_tmp_usd * 0.25 / (atr / max(px, 1e-6))) if px > 0 else 0.0
+            noc_usd = min(noc_teorico, peso_max_noc) if activo else 0.0
+            nocional_etf_usado += noc_usd
+            ordenes.append({"pata": "TEMPORADA_INTL4", "instrumento": info["etf"], "accion": info["accion"], "nocional_usd": round(noc_usd, 2), "swap_esperado": "0% (1x cash)"})
+        else:
+            ordenes.append({"pata": "TEMPORADA_INTL4", "instrumento": info["futuro"], "accion": info["accion"], "contratos": 1 if (activo and cap >= 75000.0) else 0, "swap_esperado": "0% (futuro)"})
+
+    sgov_usd = max(cap_ibkr - nocional_etf_usado, 0.0) if m == "etf" else 0.85 * cap_ibkr
+    ordenes.append({"pata": "CAJA_TBILLS", "instrumento": "SGOV / BIL (IBKR)", "accion": "MANTENER", "nocional_usd": round(sgov_usd, 2), "swap_esperado": f"+{tasa_rf*100:.2f}%/año"})
+    ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M", "accion": "MANTENER_NEUTRAL", "nocional_usd": round(cap_cripto, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
+
+    return {
+        "fecha": senales["fecha"],
+        "capital_usd": cap,
+        "modo": m,
+        "cap_ibkr_usd": round(cap_ibkr, 2),
+        "cap_cripto_usd": round(cap_cripto, 2),
+        "sgov_tbills_usd": round(sgov_usd, 2),
+        "frenos_dd": {"IBS_US2": f_ibs, "TEMPORADA_INTL4": f_tmp, "CRIPTO_COMBO": f_cr},
+        "advertencias": advertencias,
+        "ordenes": ordenes,
+    }
+
+
+def formatear_boleta_md(boleta: dict[str, Any]) -> str:
+    L = [
+        f"# Boleta Operativa Núcleo 3P — {boleta['fecha']} (`{boleta['modo'].upper()}`, `${boleta['capital_usd']:,.0f}`)",
+        "",
+        f"- **Asignación cuentas:** IBKR `${boleta['cap_ibkr_usd']:,.0f}` (en `SGOV`: **`${boleta['sgov_tbills_usd']:,.0f}`**) | Cripto Post-Only `${boleta['cap_cripto_usd']:,.0f}`.",
+        f"- **Frenos DD activos:** `{boleta['frenos_dd']}`.",
+    ]
+    for av in boleta["advertencias"]:
+        L.append(f"- **AVISO:** {av}")
+    L += ["", "| Pata | Instrumento | Acción | Tamaño (`USD` o Contratos) | Financiamiento |", "|---|---|---|---:|---|"]
+    for o in boleta["ordenes"]:
+        tam = f"${o['nocional_usd']:,.2f}" if "nocional_usd" in o else f"{o['contratos']} ctos (1c=${o.get('riesgo_1c_usd', '-')})"
+        L.append(f"| {o['pata']} | **{o['instrumento']}** | {o['accion']} | {tam} | {o['swap_esperado']} |")
+    return "\n".join(L) + "\n"

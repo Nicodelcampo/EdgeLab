@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.datos import cargar_vix_dtb3_causal  # noqa: E402
+from edgelab.sdk.stats import bh_fdr, bloques_contiguos, bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
 from edgelab.metasimu import roll_nt8 as RN  # noqa: E402
 from edgelab.research import (  # noqa: E402
     catalogo_condiciones as CC,
@@ -58,49 +60,19 @@ REPS_PLACEBO = 400
 
 
 def _bh(ps: list[float], q: float = 0.10) -> tuple[list[bool], list[float]]:
-    k = len(ps)
-    p = np.clip(np.asarray(ps, dtype=float), 0.0, 1.0)
-    ord_i = np.argsort(p, kind="mergesort")
-    p_ord = p[ord_i]
-    ranks = np.arange(1, k + 1, dtype=float)
-    q_ord = np.minimum.accumulate(np.clip((k * p_ord) / ranks, 0.0, 1.0)[::-1])[::-1]
-    qv = np.empty_like(q_ord)
-    qv[ord_i] = q_ord
-    return (qv <= q).tolist(), qv.tolist()
+    return bh_fdr(ps, q=q)
 
 
-def _boot_p(m: np.ndarray, reps: int = REPS_BOOT) -> float:
-    m = np.asarray(m, dtype=float)
-    if len(m) < 3 or np.std(m, ddof=1) == 0.0:
-        return 1.0
-    rng = np.random.default_rng(SEED)
-    b = rng.choice(m - m.mean(), size=(int(reps), len(m))).mean(1)
-    return float((b >= m.mean()).mean())
+def _boot_p(m: np.ndarray, reps: int = 10000) -> float:
+    return bootstrap_p_mensual(m, reps=reps, seed=SEED)
 
 
 def _sharpe_ic90(m: np.ndarray, reps: int = 2000, bloque: int = 3) -> tuple[float, list[float]]:
-    m = np.asarray(m, dtype=float)
-    n = len(m)
-    if n < 3 or m.std(ddof=1) == 0.0:
-        return 0.0, [0.0, 0.0]
-    rng = np.random.default_rng(SEED)
-    sh = []
-    for _ in range(reps):
-        idx = []
-        i = int(rng.integers(n))
-        while len(idx) < n:
-            idx.append(i)
-            i = int(rng.integers(n)) if rng.random() < 1.0 / bloque else (i + 1) % n
-        x = m[idx]
-        sd = x.std(ddof=1)
-        sh.append(0.0 if sd == 0.0 else float(x.mean() / sd * math.sqrt(12.0)))
-    return float(m.mean() / m.std(ddof=1) * math.sqrt(12.0)), [float(np.quantile(sh, 0.05)), float(np.quantile(sh, 0.95))]
+    return sharpe_ic90_bloques(m, reps=reps, bloque=bloque, seed=SEED)
 
 
 def _mdd_r(m: np.ndarray) -> float:
-    eq = np.cumsum(np.asarray(m, dtype=float))
-    peak = np.maximum.accumulate(np.r_[0.0, eq])[1:]
-    return float(np.max(peak - eq)) if len(eq) else 0.0
+    return mdd_acumulado(m)
 
 
 def _neff(corr: np.ndarray) -> float:
@@ -126,17 +98,7 @@ def _dias_cal(f1: int, f2: int) -> int:
 
 
 def _cargar_vix_causal() -> pd.DataFrame:
-    V = pd.read_parquet(VIX_PATH)
-    V.index = pd.to_datetime(V.index)
-    V = V.sort_index()
-    V = V[V.index < pd.Timestamp("2026-10-01")].copy()
-    vc = V["vix_close"].astype(float)
-    sma20 = vc.rolling(20, min_periods=15).mean()
-    m6 = vc.rolling(6, min_periods=6).mean()
-    s6 = vc.rolling(6, min_periods=6).std(ddof=1)
-    z6 = (vc - m6) / s6.replace(0.0, np.nan)
-    fe_vix = np.array([int(d.strftime("%Y%m%d")) for d in V.index], dtype=np.int64)
-    return pd.DataFrame({"fecha": fe_vix, "vc": vc.to_numpy(float), "sma20": sma20.to_numpy(float), "z6": z6.to_numpy(float)}).dropna(subset=["vc"]).reset_index(drop=True)
+    return cargar_vix_dtb3_causal(VIX_PATH)
 
 
 def _vix_previo(fe: np.ndarray, vdf: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

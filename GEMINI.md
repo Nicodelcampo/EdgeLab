@@ -1,30 +1,35 @@
-# EdgeLab — Reglas Permanentes de Antigravity
+# EdgeLab — Contexto Maestro Unificado de Sesión
 
-> **Documento rector (North Star):** `docs/NORTH_STAR.md` — `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
-> **Estado vivo compacto (arranque):** `docs/ESTADO_VIVO.md` · **Pistas y NO_REPETIR:** `docs/research/FACTORES_CON_VENTAJA.md` · **Protocolo completo:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` · **Módulos:** `docs/MODULES.md`.
+> **North Star (`docs/NORTH_STAR.md`)** · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+> **Snapshot vivo (<=150 líneas):** `docs/ESTADO_VIVO.md` · **SDK 1 página:** `docs/SDK_QUICKSTART.md`.
+> **Protocolo completo:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` · **Guardas K:** `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.
+> **Cartera operativa:** `docs/cartera/EDGES_PROBABLES.md` · **Datasets locales:** `config/datasets_locales.json`.
+> **Rama viva:** `foundation/f0b-compatibility-probe` (siempre `git fetch` + integrar cambios antes de `push`).
 
-## 1. Objetivo y Jerarquía de Decisión
-Encontrar **edges netos, robustos y ejecutables en vivo** para operar cuentas propias y prop firms:
-1. Expectativa económica **NETA** (después de comisiones, spread y slippage real).
-2. Validez fuera de muestra (**HOLDOUT A5** y **TERMINAL** sellados).
-3. Robustez estadística (BH, placebo causal, estrés `2x` de costos, consistencia mensual).
-4. Ejecutabilidad real (causalidad `shift(1)`, sin overnight si es intradía prop, reglas completas SL/TP).
-5. Control de riesgo (`Q_DLL`, peor racha mensual, diversificación efectiva `N_eff`).
+## 1. Objetivo y Enmiendas Vigentes
+Encontrar edges **netos**, **válidos fuera de muestra**, **robustos estadísticamente** y **ejecutables** en cuentas reales:
+1. **HOLDOUT-A4 (`edgelab/holdout.py`):** frontera sellada única `2026-10-01 (20261001)` (`TERMINAL` prohibido para agentes).
+2. **HOLDOUT-A5 / A6:** partición intercalada `7 DESC / 2 REP / 3 HOLDOUT`; una sola apertura por familia (`registrar_apertura_a6`).
+3. **LECTURA-A1 y MDE-A1:** todo resultado responde `Pregunta 1:` (BH neto) y `Pregunta 2:` (placebos); potencia declarada antes (`MDE80` no bloquea confirmación).
 
-## 2. Firewalls Duros (Fail-Closed)
-- **`HOLDOUT A5` (`7 DESC / 2 REP / 3 HOLDOUT`) y `TERMINAL >= 2026-10-01` (`20261001`)**: estrictamente **SELLADOS** (`NaN` / excluidos via `edgelab.holdout`). Jamás leerlos para explorar ni seleccionar variantes; abrir holdout requiere campaña propia pre-registrada, plan de potencia `K27` y/o autorización explícita de Nico.
-- **Costos canónicos únicos (`K33/K34`)**: usar `edgelab/costos.py` (`config/costos/costos_canonicos.json`). Spreads en estado `ESTIMADO` requieren `costos.estimados_permitidos("<pre-registro>")`. Nunca inventar tablas locales de costos ni transportar fricción de otro instrumento sin declararlo.
-- **Exceso de caja (`K66`)**: medir ETFs y posiciones financiadas en exceso sobre tasa libre de riesgo diaria (`risk_free_dtb3_prev / 25200`).
-- **Causalidad y ejecución (`K28/K36/K40`)**: señales decididas al cierre `t-1` (`shift(1)` / ventanas estrictamente `< s`). En barras intradía `M1` con SL/TP, prioridad conservadora **SL antes que TP** intrabarra (`_ejecutar_salida_k40`), y salida al `open` ante gap.
+## 2. Reutilización Obligatoria (`edgelab.sdk` y CLI `python -m edgelab`)
+- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`datos`, `stats`, `costos_swap`, `cartera`, `gobernanza`).
+- **Cadena estándar obligatoria** (`docs/research/CADENA_DE_CORRIDA.md`): `tools/tablas.py` (`edgelab/research/tablas.py`, `ejecucion.py`), `tools/antecedentes.py`, `tools/cierre.py`.
+- **Costos canónicos (`K33/K34/K66`):** `edgelab/costos.py` (`config/costos/costos_canonicos.json`), incluyendo `swap_overnight_r()` y `carry_anual_venue()`.
+- **CLI único del flujo:**
+  - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)
+  - `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."`
+  - `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` (usa `--shard` en ramas paralelas para evitar conflictos en `TRIAL_REGISTRY_GLOBAL.jsonl`)
+  - `python -m edgelab auditar <archivo>`
 
-## 3. Protocolo Obligatorio Antes de Proponer o Correr
-1. Leer `docs/ESTADO_VIVO.md` y revisar `PISTA_VIVA` / `NO_REPETIR` en `docs/research/FACTORES_CON_VENTAJA.md`.
-2. Correr `python tools/antecedentes.py "<idea>" --familia <FAMILIA>` para listar factores relacionados.
-3. Si existe un `NO_REPETIR` relacionado, el `PREREGISTRO.md` debe explicar explícitamente `Cambio respecto a falla previa:` antes de correr.
-4. **K51 (pre-registro antes de correr)**: commitear `docs/research/LINAJES.jsonl` + `PREREGISTRO.md` (validado con `edgelab.research.preflight.validar_preregistro(...) == []`), luego registrar pruebas con `python tools/registro_global.py preregistrado ...` **antes** de ejecutar el script.
+## 3. Reglas Duras de Código e Integridad (CI)
+- **Entorno:** `.venv` sobre `requirements/core-bridge-dev.lock`. Prohibido importar `matplotlib`, `scipy` o `requests` en `edgelab/` o `tools/` (todo gráfico va en `viz/`).
+- **Cero defaults ligados a constantes MAYÚSCULAS** (`test_parametros_por_defecto.py`) y cero funciones llamadas `simular*`/`_sim*` sin calibración K28.
+- **Cero copias duplicadas** (`tools/existente.py catalogo --write` y `tests/test_existente.py`).
+- **Todo `RESULTADO*.md` nuevo** exige `Frecuencia:`, `Lectura en dos preguntas:` y registro en `docs/research/FACTORES.jsonl` + `config/modules.json` si añade módulos en `edgelab/`.
 
-## 4. Higiene de Código, Push y Respuesta
-- **Cero `matplotlib` en `edgelab/` o `tools/`**: `tests/test_dependencias_lock.py` falla si se importan dependencias fuera del lock.
-- **Registrar archivos nuevos** en `config/modules.json` y verificar siempre con `pytest` + `python tools/check_modules.py` (`0 problemas`) + `python tools/existente.py catalogo --write` + `python tools/docs_index.py --write`.
-- **Nunca commitear** `data/` ni artefactos locales (`sqx/fabrica/motor_builder/*XAUUSD*`). Antes de `git push origin fabrica-sqx-local:claude/vibrant-clarke-s9z6e2`, hacer `git fetch origin` e integrar commits automáticos de CI (`FACTORES.jsonl`, refactors, índices).
-- Cerrar toda entrega de research con **`**Aporte al referente:** ...`**.
+## 4. Cartera Operativa Vigente y Ejecución (`Núcleo 3P Confirmado`)
+- **Núcleo 3P (`HOLDOUT A5 Sh = 3,07`, `N_eff = 2,71`):** `IBS_US2 (YM+RTY)` + `TEMPORADA_INTL4 (DAX/CAC/JPN/AUS)` + `CRIPTO_COMBO (1D+4H neutral)`.
+- **Venues recomendados:** `IBKR ETFs 1x Cash + SGOV + Lighter Post-Only` (`$10k–$75k`) o `IBKR Micro Futuros + SGOV + Lighter` (`>= $75k+`). Evitar CFDs largos (`-6,65%/año` swap) y props intradía (`sin overnight`).
+- **Boleta operativa diaria:** `python tools/boleta_diaria_nucleo3p.py --capital <USD> --modo <etf|futuros> --fecha <AAAAMMDD>` (`edgelab/live_swing/`).
+- **Cierre obligatorio:** `python tools/cierre.py` antes de todo commit.

@@ -279,9 +279,10 @@ def estadistico(ops: pd.DataFrame, x: np.ndarray, lado: str) -> float:
     return float(r[a].mean() - r[b].mean())
 
 
-def p_placebo(ops: pd.DataFrame, cond_ses: pd.DataFrame, filtro: str, momento: str, lado: str, n: int = N_PLACEBO,
+def p_placebo(ops: pd.DataFrame, cond_ses: pd.DataFrame, filtro: str, momento: str, lado: str, n: int | None = None,
               semilla: int = 0) -> tuple[float, float]:
     """p unilateral del estadístico contra placebos de igual cobertura (rotación de meses por mercado). Devuelve (obs, p)."""
+    n = N_PLACEBO if n is None else n
     x = condicion_por_operacion(ops, cond_ses, filtro, momento)
     obs = estadistico(ops, x, lado)
     rng = np.random.default_rng(semilla)
@@ -326,7 +327,8 @@ def rotacion_indices(fechas: np.ndarray, k: int) -> np.ndarray:
 
 
 class RotacionesMercado:
-    def __init__(self, fechas_por_mercado: dict, n: int = N_PLACEBO, semilla: int = 0):
+    def __init__(self, fechas_por_mercado: dict, n: int | None = None, semilla: int = 0):
+        n = N_PLACEBO if n is None else n
         rng = np.random.default_rng(semilla); self.n = n; self.fechas = {}; self.rot = {}
         for mk in sorted(fechas_por_mercado):
             f = np.asarray(sorted(set(int(x) for x in fechas_por_mercado[mk])), np.int64); nm = len(np.unique(f // 100))
@@ -408,7 +410,8 @@ N_ETAPA2 = 50000
 P_REFINAR = 0.01
 
 
-def bloques_de_meses(fechas: np.ndarray, bloque: int = BLOQUE_MESES):
+def bloques_de_meses(fechas: np.ndarray, bloque: int | None = None):
+    bloque = BLOQUE_MESES if bloque is None else bloque
     fechas = np.asarray(fechas); mes = fechas // 100; meses = np.unique(mes)
     pos = [np.where(mes == m)[0] for m in meses]
     return [pos[i:i + bloque] for i in range(0, len(pos), bloque)]
@@ -427,7 +430,9 @@ def permutacion_indices(B: list, rng: np.random.Generator, n_ses: int) -> np.nda
 
 
 class PermutacionesMercado:
-    def __init__(self, fechas_por_mercado: dict, n: int = N_ETAPA1, semilla: int = 0, bloque: int = BLOQUE_MESES):
+    def __init__(self, fechas_por_mercado: dict, n: int | None = None, semilla: int = 0, bloque: int | None = None):
+        n = N_ETAPA1 if n is None else n
+        bloque = BLOQUE_MESES if bloque is None else bloque
         self.n = n; self.semilla = semilla; self.fechas = {}; self.B = {}; self.rot = {}
         for i, mk in enumerate(sorted(fechas_por_mercado)):
             f = np.asarray(sorted(set(int(x) for x in fechas_por_mercado[mk])), np.int64)

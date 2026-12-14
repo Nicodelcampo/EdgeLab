@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import ath_lote2 as AL2  # noqa: E402
 import ath_plantillas as AP  # noqa: E402
 from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques  # noqa: E402
 from edgelab.metasimu import roll_nt8 as RN  # noqa: E402
 from edgelab.research import (  # noqa: E402
     catalogo_condiciones as CC,
@@ -50,44 +51,15 @@ FRIC_IBS: dict[str, dict[str, float]] = {}
 
 
 def _bh(ps: list[float], q: float = 0.10) -> tuple[list[bool], list[float]]:
-    k = len(ps)
-    p = np.clip(np.asarray(ps, dtype=float), 0.0, 1.0)
-    ord_i = np.argsort(p, kind="mergesort")
-    p_ord = p[ord_i]
-    ranks = np.arange(1, k + 1, dtype=float)
-    q_ord = np.minimum.accumulate(np.clip((k * p_ord) / ranks, 0.0, 1.0)[::-1])[::-1]
-    q_vals = np.empty_like(q_ord)
-    q_vals[ord_i] = q_ord
-    pasa = (q_vals <= q).tolist()
-    return pasa, q_vals.tolist()
+    return bh_fdr(ps, q=q)
 
 
 def _boot_p(m: np.ndarray, reps: int = 10000, seed: int = 20261212) -> float:
-    m = np.asarray(m, dtype=float)
-    if len(m) < 3 or np.std(m, ddof=1) == 0.0:
-        return 1.0
-    rng = np.random.default_rng(seed)
-    b = rng.choice(m - m.mean(), size=(int(reps), len(m))).mean(1)
-    return float((b >= m.mean()).mean())
+    return bootstrap_p_mensual(m, reps=reps, seed=seed)
 
 
 def _sharpe_ic90(m: np.ndarray, reps: int = 2000, bloque: int = 3, seed: int = 20261212) -> tuple[float, list[float]]:
-    m = np.asarray(m, dtype=float)
-    n = len(m)
-    if n < 3 or m.std(ddof=1) == 0.0:
-        return 0.0, [0.0, 0.0]
-    rng = np.random.default_rng(seed)
-    sh = []
-    for _ in range(reps):
-        idx = []
-        i = int(rng.integers(n))
-        while len(idx) < n:
-            idx.append(i)
-            i = int(rng.integers(n)) if rng.random() < 1.0 / bloque else (i + 1) % n
-        x = m[idx]
-        sd = x.std(ddof=1)
-        sh.append(0.0 if sd == 0.0 else float(x.mean() / sd * math.sqrt(12.0)))
-    return float(m.mean() / m.std(ddof=1) * math.sqrt(12.0)), [float(np.quantile(sh, 0.05)), float(np.quantile(sh, 0.95))]
+    return sharpe_ic90_bloques(m, reps=reps, bloque=bloque, seed=seed)
 
 
 def _preparar_ibs(sym: str) -> dict[str, Any]:

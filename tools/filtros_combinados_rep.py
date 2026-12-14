@@ -20,22 +20,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 import filtros_combinados as FC  # noqa: E402
 import filtros_masivos_correr as FMC  # noqa: E402
-from edgelab.holdout import a5_bloque  # noqa: E402
+from filtros_masivos_rep import sesiones as _sesiones  # noqa: E402
 from edgelab.research import filtros_masivos as FM  # noqa: E402
 
 SERIES = ("RQ5", "ZB-NQ", "TT-NQ")
 CACHE_REP = FMC.CACHE / "rep_desc_y_rep"
 N_NULO, SEMILLA = 2000, 20261214
-
-
-def _sesiones(bloques, desde=20050101, hasta=20260930):
-    import datetime as dt
-    d, fin, out = dt.date(desde // 10000, desde // 100 % 100, desde % 100), dt.date(hasta // 10000, hasta // 100 % 100, hasta % 100), []
-    while d <= fin:
-        i = d.year * 10000 + d.month * 100 + d.day
-        if d.weekday() < 5 and a5_bloque(i) in bloques: out.append(i)
-        d += dt.timedelta(days=1)
-    return np.asarray(out, np.int64)
 
 
 def preparar():

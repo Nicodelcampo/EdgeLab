@@ -16,3 +16,5 @@ Estado: RESULTADO de `PREREGISTRO_REP_T_NOCHE.md` (una lectura). Datos: `RESULTA
 - Lo que queda: el orden (T peor en noches estrechas) tiene el mismo signo en las dos muestras, chico. No justifica forward propio.
 - Una corrida anterior abortó en la validación (la guarda del motor sólo aceptaba DESC) antes de calcular nada; se arregló con un
   parámetro explícito `bloque="REP"` (nunca HOLDOUT, con test) y esta es la única lectura.
+
+Frecuencia: T-NQ en REP (~8–15 ops/mes totales, ~35–40% excluidas por noche estrecha; R/mes neto negativo sin el filtro).

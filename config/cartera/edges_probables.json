@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fecha": "2026-12-09",
+ "fecha": "2026-12-14",
  "pedido": "Nico, 2026-11-29: «Estas siendo demasiado estricto. Instala en edgelab los edges muy probables y los metodos o estrategias en los que fuiste demasiado fulminante (sin ser complaciente)»",
  "que_es": "Nivel OPERATIVO, no de validación: ordena qué se opera y con qué tamaño según la probabilidad posterior de ventaja (libro de evidencia), en vez de un umbral binario confirmado/no confirmado. No cambia gates, FDR, holdout ni el protocolo de apertura. No es «promovido»: los edges promovidos siguen en 0 hasta pasar los gates. Operar con dinero real lo decide Nico.",
  "criterios": {
@@ -32,7 +32,7 @@
   },
   "CRIPTO_COMBO": {
    "via": "B_CRIPTO_PERPETUOS",
-   "ejecucion": "Binance USDT-M: 50 % diario (CM4 eficiencia×conteo + XSMOM, escalonado 5/10 d) + 50 % 4H (CM4 + XSMOM 42 barras, control de short-squeeze), neutral, taker o post-only calibrado; reemplaza a CM4 y CRIPTO_V3 (los contiene)",
+   "ejecucion": "Lighter Post-Only (0 bps maker) o Binance USDT-M Post-Only -> fallback taker 15m: 50% 1D + 50% 4H dollar-neutral (funding neto ~0%)",
    "refuta": "12 m de forward <= 0 con costos reales de ejecución; Sharpe con 40 pb ya cae a 1,0: si el costo real supera 25 pb, reducir"
   },
   "MOTOR_V2": {
@@ -101,9 +101,19 @@
    "refuta": "12 m de forward con R neto por mes <= 0; la fricción se come ≈ 3/4 del bruto: con stop más ancho sería otra regla (pre-registro nuevo)"
   },
   "IBS_NQ": {
-   "via": "C_PROP_INTRADIA",
-   "ejecucion": "NT8/MT5: compra MNQ al cierre 15:55 NY con IBS < 0,1; sale a las 15:55 del primer día con IBS > 0,5 (riesgo por ATR20 diario)",
+   "via": "A_SWING_PERSONAL",
+   "ejecucion": "IBKR ETF (QQQ) o MNQ >= 150K al cierre 15:55 NY con overnight (NO apta para props intradía flat 16:40 ET); correlaciona con CARRIL2/IBS_US2",
    "refuta": "forward 12 m con R neto por mes <= 0"
+  },
+  "TEMPORADA_INTL4": {
+   "via": "A_SWING_PERSONAL",
+   "ejecucion": "IBKR ETFs (EWG/EWQ a 11:25 ET=17:25 CET; 1321.T/EWJ e IOZ.AX/EWA) o Micros con >=75K + SGOV (0% markup swap); semanas 10-45d post-trimestre",
+   "refuta": "forward e-proceso TERMINAL por debajo de la banda o futilidad"
+  },
+  "IBS_US2": {
+   "via": "A_SWING_PERSONAL",
+   "ejecucion": "IBKR ETFs (DIA, IWM) o Micros MYM/M2K + SGOV al cierre 15:55 NY (<0.10 -> >0.50); solapa parcialmente con CARRIL2 (ajustar riesgo conjunto)",
+   "refuta": "forward e-proceso TERMINAL <= 0 o futilidad"
   }
  },
  "coberturas": {
