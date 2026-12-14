@@ -227,6 +227,92 @@ def evaluar_eproceso_desde_series(series_terminal: dict[str, pd.Series], hasta: 
     return {"hasta": hasta, "fuente_calib": CALIB_PATH.name, "patas": resultados}
 
 
+def _r_diario_etf_ibs(dfs: dict[str, pd.DataFrame], costo_rt: float = 0.0002) -> pd.Series:
+    """Serie diaria R (`IBS < 0.10 -> > 0.50`, tope 10d) sobre ETFs sin leer precios fuera."""
+    series = []
+    for df in dfs.values():
+        d = df.sort_values("fecha").reset_index(drop=True)
+        o, h, l, c = d["o"].to_numpy(float), d["h"].to_numpy(float), d["l"].to_numpy(float), d["c"].to_numpy(float)
+        fe = d["fecha"].to_numpy(np.int64)
+        cp = np.r_[np.nan, c[:-1]]
+        tr = np.where(np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
+        atr = pd.Series(tr).rolling(20, min_periods=15).mean().shift(1).to_numpy(float)
+        ibs = np.where((h - l) > 0, (c - l) / np.where((h - l) > 0, h - l, 1.0), np.nan)
+        r_d = np.zeros(len(fe), dtype=float)
+        i = 0
+        while i < len(fe) - 1:
+            if np.isfinite(ibs[i]) and ibs[i] < 0.10 and np.isfinite(atr[i]) and atr[i] > 0:
+                e = next((j for j in range(i + 1, min(i + 10, len(fe) - 1) + 1) if np.isfinite(ibs[j]) and ibs[j] > 0.50), min(i + 10, len(fe) - 1))
+                for k in range(i + 1, e + 1):
+                    r_d[k] += (c[k] - c[k - 1]) / atr[i]
+                r_d[e] -= (c[i] * costo_rt) / atr[i]
+                i = e + 1
+                continue
+            i += 1
+        idx = pd.to_datetime([f"{int(f) // 10000:04d}-{int(f) // 100 % 100:02d}-{int(f) % 100:02d}" for f in fe])
+        series.append(pd.Series(r_d, index=idx))
+    return pd.concat(series, axis=1).mean(axis=1).fillna(0.0)
+
+
+def _r_diario_etf_temporada(dfs: dict[str, pd.DataFrame], costo_rt: float = 0.0002) -> pd.Series:
+    """Serie diaria R semanal (`10-45d` post-trimestre, lun open -> vie close) sobre ETFs."""
+    series = []
+    for df in dfs.values():
+        d = df.sort_values("fecha").reset_index(drop=True)
+        o, c = d["o"].to_numpy(float), d["c"].to_numpy(float)
+        fe = d["fecha"].to_numpy(np.int64)
+        h, l = d["h"].to_numpy(float), d["l"].to_numpy(float)
+        cp = np.r_[np.nan, c[:-1]]
+        tr = np.where(np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
+        atr = pd.Series(tr).rolling(20, min_periods=15).mean().shift(1).to_numpy(float)
+        dts = [dt.date(int(f) // 10000, int(f) // 100 % 100, int(f) % 100) for f in fe]
+        grupos: dict[dt.date, list[int]] = {}
+        for i, di in enumerate(dts):
+            grupos.setdefault(di - dt.timedelta(days=di.weekday()), []).append(i)
+        r_d = np.zeros(len(fe), dtype=float)
+        for lunes, ii in sorted(grupos.items()):
+            a, b = ii[0], ii[-1]
+            if a >= b or not (np.isfinite(atr[a]) and atr[a] > 0) or dts[a].weekday() > 1 or dts[b].weekday() < 3:
+                continue
+            qm = (lunes.month - 1) // 3 * 3
+            prev_q = dt.date(lunes.year - 1, 12, 31) if qm == 0 else dt.date(lunes.year, qm, 1) - dt.timedelta(days=1)
+            if 10 <= (lunes - prev_q).days <= 45:
+                r_d[a] += (c[a] - o[a]) / atr[a]
+                for k in range(a + 1, b + 1):
+                    r_d[k] += (c[k] - c[k - 1]) / atr[a]
+                r_d[b] -= (o[a] * costo_rt) / atr[a]
+        idx = pd.to_datetime([x.isoformat() for x in dts])
+        series.append(pd.Series(r_d, index=idx))
+    return pd.concat(series, axis=1).mean(axis=1).fillna(0.0)
+
+
+def correr_auto_kaggle(hasta: str | None = None) -> dict[str, Any]:
+    """Baja ETFs >= 2026-08-01 en Kaggle, corre e-proceso >= 2026-10-01 y reporta sólo estados."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    import forward_diario_sellado as FDS  # noqa: E402
+
+    hoy = int(hasta) if hasta else FDS.hoy_ba()
+    tickers = ("DIA", "IWM", "EWG", "EWQ", "EWJ", "EWA")
+    dfs: dict[str, pd.DataFrame] = {}
+    for tk in tickers:
+        j = FDS._bajar_yahoo(tk, 20260801)
+        df = FDS.parsear_chart(j, invertir=False, descarga=hoy)
+        dfs[tk] = df[df["fecha"] <= hoy].reset_index(drop=True)
+
+    series = {
+        "IBS_US2": _r_diario_etf_ibs({k: dfs[k] for k in ("DIA", "IWM")}),
+        "TEMPORADA_INTL4": _r_diario_etf_temporada({k: dfs[k] for k in ("EWG", "EWQ", "EWJ", "EWA")}),
+        "IBS_DEUIDXEUR_M1": _r_diario_etf_ibs({"EWG": dfs["EWG"]}),
+    }
+    out = evaluar_eproceso_desde_series(series, str(hoy))
+    kw = Path("/kaggle/working")
+    dest = (kw / f"EPROCESO_NUCLEO3P_{hoy}.json") if kw.exists() else (ROOT / "docs" / "forward" / f"EPROCESO_NUCLEO3P_{hoy}.json")
+    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Calibración y monitoreo TERMINAL del Núcleo 3P.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -234,10 +320,15 @@ def main(argv: list[str] | None = None) -> int:
     p_cor = sub.add_parser("correr", help="Corre monitoreo en entorno sellado de Kaggle (>= 2026-10-01)")
     p_cor.add_argument("--hasta", required=True, help="AAAAMMDD límite")
     p_cor.add_argument("--espejo", required=True, help="Ruta a datos sellados (solo en Kaggle privado de Nico)")
+    p_ak = sub.add_parser("auto-kaggle", help="Descarga ETFs en Kaggle privado, corre e-proceso y reporta estados.")
+    p_ak.add_argument("--hasta", default=None, help="AAAAMMDD límite (por defecto hoy BA)")
     args = ap.parse_args(argv)
 
     if args.cmd == "calibrar":
         calibrar()
+        return 0
+    if args.cmd == "auto-kaggle":
+        correr_auto_kaggle(hasta=args.hasta)
         return 0
 
     espejo = Path(args.espejo)

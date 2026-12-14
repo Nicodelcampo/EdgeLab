@@ -83,3 +83,20 @@ def test_sdk_indicadores_y_cli_recursos():
     assert r.returncode == 0
     data = json.loads(r.stdout)
     assert "indicadores" in data["sdk"] and data["condiciones_base"] >= 20
+
+
+def test_forward_nucleo3p_auto_kaggle_cli():
+    r = subprocess.run(
+        [sys.executable, "tools/forward_nucleo3p_eproceso.py", "auto-kaggle", "--help"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert r.returncode == 0 and "--hasta" in r.stdout
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    import forward_nucleo3p_eproceso as FN  # noqa: E402
+    idx = pd.bdate_range("2026-10-01", periods=10)
+    out = FN.evaluar_eproceso_desde_series({"IBS_US2": pd.Series(0.01, index=idx)}, "20261015")
+    assert out["patas"]["IBS_US2"]["n_dias"] == 10
+    assert out["patas"]["IBS_US2"]["estado"] in ("EDGE", "SIN_DECIDIR", "SUSPENDER_FUTILIDAD", "SUSPENDER_DRAWDOWN")
