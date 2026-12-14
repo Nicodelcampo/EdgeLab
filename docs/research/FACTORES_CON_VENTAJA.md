@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (94)
+## PISTA_VIVA (95)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
   - Siguiente: Reemplazar TEMP_US redundante por pilares ortogonales reales (FTQ_VIX__GC + VOLCOMP_M1 + TT_M1__JPN) y seguir en forward o evaluar HOLDOUT A5 solo en familias con apertura virgen
   - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`, `docs/research/auditoria_y_diversificacion_20261213/AUDITORIA_FORENSE_PILARES.md`
+- **Lectura unica HOLDOUT A5 (A6-2) de las 5 celdas BH de DIVERSIFICACION_ORT_20261213 + analisis de swap overnight y venues** (`F-DIV-ORT-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: Ninguna de las 5 celdas pasa BH (q<=0.10) en HOLDOUT A5: FTQ_VIX__GC falla (-0.181 R neto, n=17, Sh=-0.19, p=0.66), VOLCOMP_M1__DEU (-0.001 R) y FRA (+0.014 R) quedan planos; solo VOLCOMP_M1__JPNIDXJPY (+0.140 R neto, +0.121 adv, Sh=0.65, p=0.134) y TT_M1__JPNIDXJPY (+0.125 R neto, Sh=0.52, p=0.190) mantienen signo neto y adverso positivos sin superar placebo en HOLDOUT. Base 3P limpia (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO) alcanza Sharpe=3.07 (16m, p=0.0002, N_eff=2.71) y diluye al agregar los nuevos bloques (Sh 3.07->2.19). Swap CFD (6.65%/año) recorta 16-48% del R por pata (-3.18%/año en Macro @10% vol) frente a +2.65%/año (IBKR Futuros+TBills) o +0.85%/año (IBKR ETFs 1x Cash+TBills).
+  - Dónde: GC NT8 M1 y DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 Dukascopy; comparativa IBKR Futuros/ETFs vs CFD vs FTMO Swing vs LucidFlex
+  - Siguiente: Consolidar el Nucleo Operativo 3P confirmado (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO en IBKR Futuros/ETFs + T-Bills + Lighter Post-Only); dejar VOLCOMP_M1__JPNIDXJPY y TT_M1__JPNIDXJPY en seguimiento sin peso operativo; retirar FTQ_VIX__GC
+  - Evidencia: `docs/research/holdout_a6_div_ort_20261213/RESULTADO.md`, `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md`
 - **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
   - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
@@ -1225,7 +1230,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (120)
+## NO_REPETIR (121)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1239,6 +1244,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ZN, ZB (FTQ_VIX) y DEUIDXEUR, FRAIDXEUR, AUSIDXAUD (TT_M1)
   - Siguiente: No repetir FTQ_VIX sobre futuros de bonos ni TT_M1 en Europa/Australia
   - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`
+- **FTQ_VIX__GC (VIX >= 20 y > 1.20*SMA20 -> largo oro GC 5 sesiones) refutada en lectura unica HOLDOUT A5** (`F-FTQ-VIX-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
+  - Efecto: HOLDOUT A5 (n=17, 57m): bruto -0.153 R, neto -0.181 R/op, adverso -0.191 R, Sharpe -0.19 (p=0.6605, placebo pm=-0.025, p=0.68)
+  - Dónde: Futuro GC M1 NT8
+  - Siguiente: Cerrado: no repetir FTQ_VIX en GC ni reabrir su HOLDOUT
+  - Evidencia: `docs/research/holdout_a6_div_ort_20261213/RESULTADO.md`
 - **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
   - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
   - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
