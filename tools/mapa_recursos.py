@@ -12,17 +12,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from edgelab.research import catalogo_condiciones as CC  # noqa: E402
-from edgelab.sdk.datos import inventario_datos  # noqa: E402
-
 OUT_PATH = ROOT / "docs" / "RECURSOS_EDGELAB.md"
 
 
 def generar_markdown(root: Path | None = None) -> str:
     base = Path(root) if root is not None else ROOT
-    ds_rows = inventario_datos(base)
+    ds_cfg = json.loads((base / "config" / "datasets_locales.json").read_text(encoding="utf-8"))
+    ds_rows = ds_cfg.get("datasets", [])
     edges_cfg = json.loads((base / "config" / "cartera" / "edges_probables.json").read_text(encoding="utf-8"))
     edges = edges_cfg.get("edges", [])
-    probables = [e["id"] for e in edges if float(e.get("prior_p", 0.0)) >= 0.85 or e.get("categoria", "").upper() == "PROBABLE"]
 
     md = [
         "# Recursos Unificados de EdgeLab — Inventario Vivo",
@@ -51,13 +49,14 @@ def generar_markdown(root: Path | None = None) -> str:
         "| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |",
         "",
         "## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)",
-        "| Dataset ID | Existe | Elementos | Corte temporal | Acceso agente | Lector recomendado |",
-        "|---|---|---:|---|---|---|",
+        "_(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_",
+        "",
+        "| Dataset ID | Ruta | Corte temporal | Acceso agente | Lector recomendado |",
+        "|---|---|---|---|---|",
     ]
     for it in ds_rows:
-        cnt = "SELLADO" if str(it["acceso_agente"]).startswith("PROHIBIDO") else ("-" if it["conteo_elementos"] is None else str(it["conteo_elementos"]))
         md.append(
-            f"| `{it['id']}` | `{it['existe']}` | `{cnt}` | `{it['corte_temporal']}` | `{it['acceso_agente']}` | `{it['lector_recomendado']}` |"
+            f"| `{it['id']}` | `{it['ruta']}` | `{it['corte_temporal']}` | `{it['acceso_agente']}` | `{it.get('lector_recomendado', '')}` |"
         )
 
     md += [

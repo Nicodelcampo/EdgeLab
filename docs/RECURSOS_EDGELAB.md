@@ -24,21 +24,23 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
 
 ## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)
-| Dataset ID | Existe | Elementos | Corte temporal | Acceso agente | Lector recomendado |
-|---|---|---:|---|---|---|
-| `m1nt8_futuros_cme` | `True` | `17` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_nt8` |
-| `cboe_vix_dtb3` | `True` | `-` | `HISTORICO_CONTIENE_NOV2026_RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_vix_dtb3_causal` |
-| `calendario_eventos_us` | `True` | `-` | `RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_calendario_eventos` |
-| `dukascopy_m1_indices_dev` | `True` | `8` | `< 2026-10-01 (2016–2026-09)` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_dukascopy_m1` |
-| `pre2006_diario_yahoo` | `True` | `10` | `1990–2005` | `PERMITIDO_PREMUESTRA` | `pandas.read_parquet` |
-| `intl_moderno_diario` | `True` | `10` | `2006–2026-09 (< 2026-10-01)` | `PERMITIDO_DEV_A5` | `pandas.read_parquet` |
-| `fabrica_primas_prop_28` | `True` | `29` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.fabrica_frecuente_prop_v4._cargar_yahoo_v4` |
-| `cripto_combo_series_a5` | `True` | `-` | `2018–2026-09 (DESC, REP, EMBARGO, HOLDOUT)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
-| `crypto_binance_15m_calib` | `True` | `15` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
-| `crypto_binance_pit_4h` | `True` | `221` | `< 2026-10-01 (recortar por índice datetime; 221 pares USDT)` | `PERMITIDO_DEV_A5` | `` |
-| `carril2_serie_canonica` | `True` | `-` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
-| `dukascopy_holdout_sellado` | `True` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
-| `datos_holdout_sellado` | `True` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+_(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_
+
+| Dataset ID | Ruta | Corte temporal | Acceso agente | Lector recomendado |
+|---|---|---|---|---|
+| `m1nt8_futuros_cme` | `data/m1nt8` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_nt8` |
+| `cboe_vix_dtb3` | `data/m1nt8/cboe_volatility_daily.parquet` | `HISTORICO_CONTIENE_NOV2026_RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_vix_dtb3_causal` |
+| `calendario_eventos_us` | `data/m1nt8/us_market_events_calendar_2006_2026.parquet` | `RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_calendario_eventos` |
+| `dukascopy_m1_indices_dev` | `E:/dukascopy_parquet_dev` | `< 2026-10-01 (2016–2026-09)` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_dukascopy_m1` |
+| `pre2006_diario_yahoo` | `E:/DatosNT8/pre2006_diario` | `1990–2005` | `PERMITIDO_PREMUESTRA` | `pandas.read_parquet` |
+| `intl_moderno_diario` | `E:/DatosNT8/intl_moderno_diario` | `2006–2026-09 (< 2026-10-01)` | `PERMITIDO_DEV_A5` | `pandas.read_parquet` |
+| `fabrica_primas_prop_28` | `data/fabrica_primas_prop` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.fabrica_frecuente_prop_v4._cargar_yahoo_v4` |
+| `cripto_combo_series_a5` | `docs/research/cripto_combo_holdout_a5_20261205/SERIES_HOLDOUT_A5.csv.gz` | `2018–2026-09 (DESC, REP, EMBARGO, HOLDOUT)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
+| `crypto_binance_15m_calib` | `data/crypto_binance_15m_calib` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `crypto_binance_pit_4h` | `data/crypto_binance_pit_4h` | `< 2026-10-01 (recortar por índice datetime; 221 pares USDT)` | `PERMITIDO_DEV_A5` | `` |
+| `carril2_serie_canonica` | `docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
+| `dukascopy_holdout_sellado` | `E:/dukascopy_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+| `datos_holdout_sellado` | `E:/datos_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).
