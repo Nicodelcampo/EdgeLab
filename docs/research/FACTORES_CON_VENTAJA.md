@@ -1245,7 +1245,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (123)
+## NO_REPETIR (126)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1259,6 +1259,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/YM/RTY, 15 majors Cripto 4H (crypto_binance_pit_4h) y GC/CL/6E/6B/HG/SI NT8 M1 (HOLDOUT/TERMINAL intactos)
   - Siguiente: Cerrado para estas 3 reglas sin abrir HOLDOUT; conservar #21/#25/#49 en edgelab.sdk.indicadores y catalogo_condiciones.condiciones_perfil_y_rvol como rasgos causales disponibles para RQ5/motor
   - Evidencia: `docs/research/agt_profundizacion_20261214/RESULTADO.md`
+- **PRE_FOMC_NO_EQUITY_6 (6E, 6B, GC, SI, HG, CL compra 18:00->13:55 NY dia FOMC) refutada en apertura unica HOLDOUT A5** (`F-PRE-FOMC-NO-EQUITY-HOLDOUT-NO`, 2026-12-14, Antigravity+Nico)
+  - Efecto: HOLDOUT A5 (63m, n=240): bruto +0.0345 R, neto +0.0053 R, adverso -0.0084 R, Sh=0.041 (IC90 [-0.624, 0.677], p_boot=0.4528, 3/6 positivos, placebo pm=-0.0448 p=0.095). Agregada al Nucleo 3P diluye Sh 2.767->2.461 (-0.307) y cola20% IBS pasa a +0.34
+  - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
+  - Siguiente: Cerrado: no incorporar al Nucleo 3P ni reabrir HOLDOUT; notar que solo 6B (+0.109 R) y 6E (+0.107 R) mantuvieron signo en HOLDOUT
+  - Evidencia: `docs/research/holdout_a6_prefomc_no_equity_20261214/RESULTADO.md`
+- **3 factores cross-sectional 100 % dollar-neutral (top-6 vs bottom-6 sobre top-30 líquido causal, rebalanceo 24h 00:00 UTC, 221 pares USDT 4H PIT) en DESC A5** (`F-CRIPTO-MN-4H1D-DESC-NO`, 2026-12-14, CRIPTO_MN_4H1D_20261214)
+  - Efecto: 0/3 superan BH q<=0,10 bajo 10 bps fallback (no se abrió REP ni HOLDOUT). Mejor: XS_MOM_7D_SKIP24H (Sh 0bps +0,921 q=0,126 -> Sh 10bps +0,306 IC90[-0,42,+1,02] q=0,846 p_plac=0,0025; Sh 40bps -1,529; corr mensual vs CRIPTO_COMBO +0,7426). XS_TAKER_IMBALANCE_24H (Sh 0bps +0,674 -> 10bps -0,452 por turnover 1,23/día). XS_SHORT_REVERSAL_VOL_ADJ_24H (Sh 0bps -0,740 -> 10bps -2,450)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC (1151 días, 40 meses)
+  - Siguiente: No repetir rebalanceo 24h dollar-neutral con señales de corta vida sin compresión fuerte de turnover (>= 7d holding) y mecanismo ortogonal a momentum CRIPTO_COMBO
+  - Evidencia: `docs/research/cripto_mn_4h1d_20261214/RESULTADO.md`, `docs/research/cripto_mn_4h1d_20261214/RESUMEN.json`, `docs/research/cripto_mn_4h1d_20261214/PREREGISTRO.md`
+- **3 estrategias multi-día de flujos forzados y primas económicas en futuros NT8 (QUARTER_END_STOCK_BOND_REBAL, NON_EQUITY_TSMOM_9FUT, TURN_OF_QUARTER_NON_EQUITY), A5 DESC (< 2026-10-01, K68 estricto)** (`F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO`, 2026-12-14, FLUJOS_PRIMAS_20261214)
+  - Efecto: 0/3 superan BH q<=0,10 en DESC (no se abrió REP ni HOLDOUT). QUARTER_END_STOCK_BOND_REBAL (152 ops/144m): R neto +0,1232, R adv +0,0913, Sh +0,282 IC90[-0,17,+0,68], p_boot 0,1630, q_BH 0,4890, p_plac 0,0299 (frecuencia insuficiente y sin los 3 mejores meses cae a -0,003 R). NON_EQUITY_TSMOM_9FUT (1032 ops/131m): Sh +0,017, p_boot 0,4732, p_plac 0,4339. TURN_OF_QUARTER_NON_EQUITY (208 ops/144m): R neto -0,3492, Sh -0,438, p_plac 1,0000
+  - Dónde: 11 futuros M1 NT8 (ES, YM, ZN, ZB, 6E, 6B, GC, SI, HG, CL, NG), A5 DESC 2006-2026
+  - Siguiente: No repetir rebalanceo trimestral aislado, TSMOM 252-21 mensual en 9 no-equity ni giro largo fin de trimestre no-equity
+  - Evidencia: `docs/research/flujos_primas_20261214/RESULTADO.md`, `docs/research/flujos_primas_20261214/RESUMEN.json`, `docs/research/flujos_primas_20261214/PREREGISTRO.md`
 - **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
   - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
   - Dónde: Futuro del oro GC

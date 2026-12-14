@@ -1,0 +1,68 @@
+{
+  "n_ops": 240,
+  "meses": 63,
+  "ops_mes": 3.81,
+  "r_bruto": 0.0345,
+  "r_neto": 0.0053,
+  "r_adv": -0.0084,
+  "r_mes": 0.0034,
+  "sharpe": 0.041,
+  "ic90": [
+    -0.624,
+    0.677
+  ],
+  "p_boot": 0.4528,
+  "placebo_pm": -0.0448,
+  "p_placebo": 0.095,
+  "n_activos_pos": "3/6",
+  "por_activo": {
+    "6B": {
+      "n": 42,
+      "r_neto": 0.1085,
+      "r_adv": 0.091,
+      "sh": 0.682
+    },
+    "6E": {
+      "n": 45,
+      "r_neto": 0.1073,
+      "r_adv": 0.0953,
+      "sh": 0.603
+    },
+    "CL": {
+      "n": 36,
+      "r_neto": -0.0894,
+      "r_adv": -0.0991,
+      "sh": -0.482
+    },
+    "GC": {
+      "n": 41,
+      "r_neto": 0.0183,
+      "r_adv": 0.0092,
+      "sh": 0.093
+    },
+    "HG": {
+      "n": 35,
+      "r_neto": -0.1507,
+      "r_adv": -0.1652,
+      "sh": -0.585
+    },
+    "SI": {
+      "n": 41,
+      "r_neto": -0.0091,
+      "r_adv": -0.028,
+      "sh": -0.042
+    }
+  },
+  "marginal_3p": {
+    "meses_comunes": 18,
+    "sh_3p": 2.767,
+    "sh_4p": 2.461,
+    "delta_sh": -0.307,
+    "neff_3p": 2.7,
+    "neff_4p": 3.69,
+    "delta_neff": 0.99,
+    "corr_cola_ibs": 0.34
+  },
+  "episodios": "Episodios: media +0.005 (n 240); sin los 3 peores meses +0.055; sin los 3 mejores -0.061; peores {'201305': -5.47, '201905': -2.79, '202112': -2.66}; mejores {'202406': 4.25, '202011': 5.03, '201209': 5.57}.",
+  "veredicto": "REFUTADO_HOLDOUT_A5"
+}

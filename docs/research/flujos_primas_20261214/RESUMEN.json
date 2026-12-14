@@ -1,0 +1,99 @@
+{
+  "campana": "flujos_primas_20261214",
+  "familia": "FLUJOS_PRIMAS_20261214",
+  "duracion_s": 61.2,
+  "desc": [
+    {
+      "nombre": "QUARTER_END_STOCK_BOND_REBAL",
+      "n_ops": 152,
+      "meses": 144,
+      "ops_mes": 1.06,
+      "r_bruto_op": 0.1762,
+      "r_neto_op": 0.1232,
+      "r_adv_op": 0.0913,
+      "r_mes": 0.0325,
+      "sharpe": 0.282,
+      "ic90": [
+        -0.174,
+        0.68
+      ],
+      "sharpe_adv": 0.209,
+      "p_boot": 0.163,
+      "p_plac": 0.0299,
+      "plac_med": -0.0571,
+      "mdd_R": 2.41,
+      "pct_pos": 16.0,
+      "frecuencia": "Frecuencia: 1.06 ops/mes, +0.130 R/mes (+0.123 R/op), t mensual 0.98, 16 % de meses positivos, 144 meses",
+      "episodios": "Episodios: media +0.123 (n 152); sin los 3 peores meses +0.231; sin los 3 mejores -0.003; peores {'201412': -4.83, '201706': -4.48, '202503': -4.36}; mejores {'201506': 4.89, '202206': 5.06, '201106': 9.2}.",
+      "bh_pass": false,
+      "bh_q": 0.489,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": -0.0293,
+        "CRIPTO_COMBO_DESC": -0.0606
+      },
+      "veredicto": "DESCARTADA_EN_DESC"
+    },
+    {
+      "nombre": "NON_EQUITY_TSMOM_9FUT",
+      "n_ops": 1032,
+      "meses": 131,
+      "ops_mes": 7.88,
+      "r_bruto_op": 0.0493,
+      "r_neto_op": 0.0361,
+      "r_adv_op": 0.029,
+      "r_mes": 0.007,
+      "sharpe": 0.017,
+      "ic90": [
+        -0.499,
+        0.517
+      ],
+      "sharpe_adv": -0.0,
+      "p_boot": 0.4732,
+      "p_plac": 0.4339,
+      "plac_med": -0.0417,
+      "mdd_R": 15.3,
+      "pct_pos": 51.1,
+      "frecuencia": "Frecuencia: 7.88 ops/mes, +0.285 R/mes (+0.036 R/op), t mensual 0.29, 51 % de meses positivos, 131 meses",
+      "episodios": "Episodios: media +0.036 (n 1032); sin los 3 peores meses +0.122; sin los 3 mejores -0.040; peores {'202603': -31.7, '201205': -28.55, '202008': -25.41}; mejores {'201511': 21.45, '201008': 23.32, '202003': 32.94}.",
+      "bh_pass": false,
+      "bh_q": 0.7098,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": 0.0187,
+        "CRIPTO_COMBO_DESC": -0.0403
+      },
+      "veredicto": "DESCARTADA_EN_DESC"
+    },
+    {
+      "nombre": "TURN_OF_QUARTER_NON_EQUITY",
+      "n_ops": 208,
+      "meses": 144,
+      "ops_mes": 1.44,
+      "r_bruto_op": -0.3068,
+      "r_neto_op": -0.3492,
+      "r_adv_op": -0.3721,
+      "r_mes": -0.0463,
+      "sharpe": -0.438,
+      "ic90": [
+        -0.868,
+        0.057
+      ],
+      "sharpe_adv": -0.474,
+      "p_boot": 0.9344,
+      "p_plac": 1.0,
+      "plac_med": -0.0255,
+      "mdd_R": 9.84,
+      "pct_pos": 6.9,
+      "frecuencia": "Frecuencia: 1.44 ops/mes, -0.504 R/mes (-0.349 R/op), t mensual -2.05, 7 % de meses positivos, 144 meses",
+      "episodios": "Episodios: media -0.349 (n 208); sin los 3 peores meses -0.177; sin los 3 mejores -0.528; peores {'202310': -16.33, '201610': -12.81, '201707': -11.49}; mejores {'201307': 5.46, '201801': 6.3, '201207': 11.68}.",
+      "bh_pass": false,
+      "bh_q": 0.9344,
+      "corr_nucleo": {
+        "IBS_ES_YM_DESC": 0.0504,
+        "CRIPTO_COMBO_DESC": 0.0033
+      },
+      "veredicto": "DESCARTADA_EN_DESC"
+    }
+  ],
+  "rep_condicional": [],
+  "holdout_leido": false
+}
