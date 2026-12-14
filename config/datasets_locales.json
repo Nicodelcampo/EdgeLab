@@ -87,6 +87,15 @@
       "notas": "Barras 15m para calibración de fills maker post-only y selección adversa."
     },
     {
+      "id": "crypto_binance_pit_4h",
+      "ruta": "data/crypto_binance_pit_4h",
+      "tipo": "parquet_4h_por_simbolo",
+      "patron": "<SYM>_4h.parquet",
+      "corte_temporal": "< 2026-10-01 (recortar por índice datetime; 221 pares USDT)",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "notas": "Barras 4H con qvol y taker_qvol; filtrar < 2026-10-01 y asignar bloque A5."
+    },
+    {
       "id": "carril2_serie_canonica",
       "ruta": "docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz",
       "tipo": "serie_diaria_comprimida",
