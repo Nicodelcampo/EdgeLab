@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (93)
+## PISTA_VIVA (94)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) y TT_M1__JPNIDXJPY (+0.205 R, q=0.090)** (`F-DIV-ORT-M1-VIX-GC-20261213`, 2026-12-13, Antigravity+Nico)
+  - Efecto: FTQ_VIX__GC Sh=0.55 (placebo p=0.02); VOLCOMP_M1 DESC Sh=0.55 y REP Sh=2.06 (p=0.0066, corr_cola20%=-0.09); TT_M1__JPN DESC +0.217 y REP +0.166 (p=0.032). La auditoria forense de pilares detecto ademas que TEMP_US y TEMP_INTL4 tienen corr_cola20%=+0.93 y TEMP_US 2006-2026 es mayormente beta (Sh_LS=0.03 vs 0.57 de TEMP_INTL4)
+  - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
+  - Siguiente: Reemplazar TEMP_US redundante por pilares ortogonales reales (FTQ_VIX__GC + VOLCOMP_M1 + TT_M1__JPN) y seguir en forward o evaluar HOLDOUT A5 solo en familias con apertura virgen
+  - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`, `docs/research/auditoria_y_diversificacion_20261213/AUDITORIA_FORENSE_PILARES.md`
 - **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
   - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
@@ -1220,7 +1225,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (119)
+## NO_REPETIR (120)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1229,6 +1234,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuro del oro GC
   - Siguiente: Cerrado: no volver a proponer ni promover rupturas Donchian H1 en GC
   - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`
+- **FTQ_VIX en bonos ZN/ZB y Turnaround Tuesday M1 en Europa/Australia (DEU, FRA, AUS)** (`F-DIV-ORT-NO-REPETIR-20261213`, 2026-12-13, Antigravity)
+  - Efecto: FTQ_VIX__ZN (-0.160 R) y FTQ_VIX__ZB (-0.154 R) pierden en DESC y REP; TT_M1 en DEU (-0.090 R), FRA (-0.032 R) y AUS (+0.027 R, REP -0.410) fallan en REP
+  - Dónde: ZN, ZB (FTQ_VIX) y DEUIDXEUR, FRAIDXEUR, AUSIDXAUD (TT_M1)
+  - Siguiente: No repetir FTQ_VIX sobre futuros de bonos ni TT_M1 en Europa/Australia
+  - Evidencia: `docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md`
 - **Confirmar con el e-proceso del PR 207 mirando cada mes (e-BH, S6/S12/S24) en lugar de una sola mirada** (`F-MUESTRA-EPROCESO-CONFIRMAR`, 2026-12-12, MUESTRA_CONFIRMACION_20261212)
   - Efecto: Cero falsos en los dos nulos, pero potencia a 0,10 R 0,045 a 0,118 contra 0,338 sin forward y 0,505 con F24 de una sola mirada
   - Dónde: edgelab/discovery/muestra_confirmacion.py, edgelab/funnel/secuencial.py
