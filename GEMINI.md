@@ -1,7 +1,7 @@
 # EdgeLab — Contexto Maestro Unificado de Sesión
 
 > **North Star (`docs/NORTH_STAR.md`)** · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
-> **Snapshot vivo (<=150 líneas):** `docs/ESTADO_VIVO.md` · **SDK 1 página:** `docs/SDK_QUICKSTART.md`.
+> **Snapshot vivo (<=150 líneas):** `docs/ESTADO_VIVO.md` · **SDK 1 página:** `docs/SDK_QUICKSTART.md` · **Recursos:** `docs/RECURSOS_EDGELAB.md`.
 > **Protocolo completo:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` · **Guardas K:** `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.
 > **Cartera operativa:** `docs/cartera/EDGES_PROBABLES.md` · **Datasets locales:** `config/datasets_locales.json`.
 > **Rama viva:** `foundation/f0b-compatibility-probe` (siempre `git fetch` + integrar cambios antes de `push`).
@@ -13,11 +13,12 @@ Encontrar edges **netos**, **válidos fuera de muestra**, **robustos estadístic
 3. **LECTURA-A1 y MDE-A1:** todo resultado responde `Pregunta 1:` (BH neto) y `Pregunta 2:` (placebos); potencia declarada antes (`MDE80` no bloquea confirmación).
 
 ## 2. Reutilización Obligatoria (`edgelab.sdk` y CLI `python -m edgelab`)
-- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`datos`, `stats`, `costos_swap`, `cartera`, `gobernanza`).
+- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`datos`, `indicadores`, `stats`, `costos_swap`, `cartera`, `gobernanza`).
 - **Cadena estándar obligatoria** (`docs/research/CADENA_DE_CORRIDA.md`): `tools/tablas.py` (`edgelab/research/tablas.py`, `ejecucion.py`), `tools/antecedentes.py`, `tools/cierre.py`.
 - **Costos canónicos (`K33/K34/K66`):** `edgelab/costos.py` (`config/costos/costos_canonicos.json`), incluyendo `swap_overnight_r()` y `carry_anual_venue()`.
 - **CLI único del flujo:**
   - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)
+  - `python -m edgelab recursos` (mapa rápido + `docs/RECURSOS_EDGELAB.md`)
   - `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."`
   - `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` (usa `--shard` en ramas paralelas para evitar conflictos en `TRIAL_REGISTRY_GLOBAL.jsonl`)
   - `python -m edgelab auditar <archivo>`

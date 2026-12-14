@@ -8,7 +8,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - North Star SHA-256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 - Holdout A4/A5: frontera `2026-10-01 (20261001)` (`edgelab/holdout.py`); A5 `7 DESC / 2 REP / 3 HOLDOUT`
 - Indice obligatorio: `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` v8 (2026-12-08)
-- Contador global: `949` campanas / `538,668,187` pruebas registradas
+- Contador global: `950` campanas / `538,668,190` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A2, HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
 - Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (122 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (123 vigentes en FACTORES.jsonl)
+- `F-AGT-PROFUNDIZACION-20261214-NO` (2026-12-14): Profundizacion AGT sin sesgos (#25/#49 tilt continuo en IBS_US, #36 Breakout…
 - `F-AGT-LITE-M15-Y-PERFIL-SIN-VENTAJA` (2026-12-14): Indicadores AGT Lite M15 (#21 ToD RVOL, #26 LAT 5s, #33 Failed Auction VA) y…
 - `F-FTQ-VIX-GC-HOLDOUT-NO` (2026-12-13): FTQ_VIX__GC (VIX >= 20 y > 1.20*SMA20 -> largo oro GC 5 sesiones) refutada en…
 - `F-DONCH-GC-HOLDOUT-NO` (2026-12-13): DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lec…
@@ -57,9 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-MINI-BUILDER-V2-CONGELADO-PISTA` (2026-12-09): El conjunto congelado de firmas v2 del Mini-Builder (Top-30 por índice, tal c…
 - `F-DOS-MESES-TERCERO-SIN-GANANCIA` (2026-12-09): Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13…
 - `F-DONCH-SOLO-ORO` (2026-12-09): Donchian de AlgoTradingHub (175 H1, stop 0,5 %, objetivo 1 %, trailing) trans…
-- `F-CARRIL2-ETF-NO-TRANSFIERE-DESDE-2009` (2026-12-09): Reglas de Carril 2 congeladas en 9 ETF sectoriales (+IYR) y 12 de países, DES…
-- `F-ATH-LOTE2-REFUTADAS` (2026-12-09): Plantillas AlgoTradingHub Go Long US100, RSI+EMA H4 US100 y TJR Asian Session…
-- Ver lista completa `NO_REPETIR` (122) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (123) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

@@ -74,3 +74,12 @@ def test_live_swing_senales_y_boleta():
     assert bol["cap_ibkr_usd"] == 15000.0 and bol["cap_cripto_usd"] == 5000.0 and bol["sgov_tbills_usd"] > 0.0
     bol_f = construir_boleta_nucleo3p(20000.0, "futuros", fake_sen)
     assert any("Capital < $75k" in a for a in bol_f["advertencias"])
+
+
+def test_sdk_indicadores_y_cli_recursos():
+    from edgelab.sdk import indicadores as IND
+    assert "vm_dir_neg" in IND.CONDICIONES_PERFIL_RVOL
+    r = subprocess.run([sys.executable, "-m", "edgelab", "recursos", "--json"], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0
+    data = json.loads(r.stdout)
+    assert "indicadores" in data["sdk"] and data["condiciones_base"] >= 20

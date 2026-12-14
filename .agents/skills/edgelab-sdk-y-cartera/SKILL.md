@@ -10,7 +10,8 @@ description: >-
 
 ## 1. Reutilización Obligatoria (`edgelab.sdk` + `python -m edgelab`)
 - **Nunca reescribir** cargadores de NT8/Dukascopy/VIX, `bh_fdr`, `sharpe_ic90_bloques`, `bootstrap_p_mensual` ni plantillas de `PREREGISTRO.md`: importar siempre de `edgelab.sdk` (`docs/SDK_QUICKSTART.md`).
-- **Inventario local:** consultar `config/datasets_locales.json` vía `python -m edgelab doctor-datos`.
+- **Inventario local:** consultar `config/datasets_locales.json` vía `python -m edgelab doctor-datos` y el directorio completo en `docs/RECURSOS_EDGELAB.md` (`python -m edgelab recursos`).
+- **Indicadores causales integrados:** importar `edgelab.sdk.indicadores` (`calcular_tod_rvol`, `perfil_rth_diario`, `condiciones_perfil_y_rvol`).
 - **Ramas paralelas sin choques:** registrar ensayos con `--shard` (`python -m edgelab bloquear <id> ... --shard`) para crear `trial_shard.json`; luego `python tools/registro_global.py consolidar` los une a la cadena hash global.
 - **Gráficos:** siempre dentro de `viz/` (prohibido importar `matplotlib` en `edgelab/` o `tools/`).
 
