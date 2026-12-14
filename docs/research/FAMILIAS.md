@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-434 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+436 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -99,10 +99,12 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CVGAP2_USA30` | 2026-11-04 | CORREDOR_VOL_GAPS_ES | 933134 | 1 | CVGAP2-USA30: SIN_REGLA_OPERABLE | — | `cvgap2_20261104` |
 | `CVGAP2_XAU` | 2026-11-04 | CORREDOR_VOL_GAPS_NQ | 933140 | 1 | CVGAP2-XAU: PISTAS_VIVAS | — | `cvgap2_20261104` |
 | `CVGAP2_YM` | 2026-11-04 | CORREDOR_VOL_GAPS_ES | 933120 | 1 | CVGAP2-YM: INTEGRIDAD_FALLA | — | `cvgap2_20261104` |
+| `DEFENSIVO_NO_EQUITY_20261214` |  | — | 2 | — | — | — | — |
 | `DELTASWEEP_NQ` | 2026-11-14 | — | 111840 | — | — | F-DELTASWEEP-PATRONES (NO_REPETIR); F-DELTASWEEP-SEQ2-AM (EN_SEGUIMIENTO) | `deltasweep_20261114` |
 | `DIA_TENDENCIA_A5` |  | FUNDEDSYNC, GEX | 79 | — | — | — | — |
 | `DISCOVERY_GRID_SIGN_FLIP_MAXNULL` |  | — | 143579 | — | — | — | — |
 | `DIVERSIFICACION_MULTIACTIVO` |  | — | 13 | — | — | — | — |
+| `DIVERSIFICACION_ORT_20261213` |  | — | 19 | — | — | — | — |
 | `DOBLE_RETROCESO_ES` | 2026-11-04 | — | 1493000 | 1 | DRC-ES-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_EURUSD` | 2026-11-04 | — | 1492999 | 1 | DRC-EURUSD-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |
 | `DOBLE_RETROCESO_GBPUSD` | 2026-11-04 | — | 1492994 | 1 | DRC-GBPUSD-R: PISTAS_VIVAS | — | `doble_retroceso_20261104` |

@@ -1,11 +1,11 @@
 path,family,date,status,superseded,title
-AGENTS.md,raiz,,,0,EdgeLab — instrucciones permanentes de sesión
+AGENTS.md,raiz,,,0,EdgeLab — Contexto Maestro Unificado de Sesión
 AUDITOR_START_HERE.md,raiz,,SUPERADO parcialmente por docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACIO,1,AUDITOR START HERE — EdgeLab
-CLAUDE.md,raiz,,,0,EdgeLab — instrucciones permanentes de sesión
+CLAUDE.md,raiz,,,0,EdgeLab — Contexto Maestro Unificado de Sesión
 CONTRATO_LLM.md,raiz,,,0,CONTRATO para proponer estrategias (para LLMs y humanos)
 EDGES_DISCOVERED.md,raiz,,ninguno,0,EdgeLab — registro de edges promovidos
 ENVIRONMENT.md,raiz,,,0,ENVIRONMENT — EdgeLab (F0B: entorno reproducible)
-GEMINI.md,raiz,,,0,EdgeLab — Reglas Permanentes de Antigravity
+GEMINI.md,raiz,,,0,EdgeLab — Contexto Maestro Unificado de Sesión
 MANDATO.md,raiz,,,0,Mandato de EdgeLab: qué edges importan
 NOTION_ACCOUNT_HANDOFF_20260919.md,raiz,2026-09-19,HANDOFF_READY_WITH_OPEN_ITEMS,0,START HERE — traspaso de EdgeLab a otra cuenta de Notion
 PENDIENTE.md,raiz,,,0,PENDIENTE — decisiones abiertas
@@ -51,7 +51,7 @@ docs/ESTADO_2026-08-07_TRASPASO.md,docs,2026-08-07,,0,Estado al 2026-08-07 — t
 docs/ESTADO_2026-08-09_EMPEZAR_ACA.md,docs,2026-08-09,,0,EMPEZAR ACÁ — estado al 2026-08-09
 docs/ESTADO_2026-08-10_EMPEZAR_ACA.md,docs,2026-08-10,,0,EMPEZAR ACÁ — estado canónico al 2026-08-10
 docs/ESTADO_PRODUCCION.md,docs,,VIGENTE (GENERADO con python tools/estado_produccion.py --write desde config/cue,0,Estado de producción
-docs/ESTADO_VIVO.md,docs,2026-12-13,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
+docs/ESTADO_VIVO.md,docs,2026-12-14,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
 docs/ESTADO_Y_PENDIENTES.md,docs,,,0,Estado y pendientes de EdgeLab — repo y Kaggle
 docs/EXPORT_REQUISITOS.md,docs,,,0,Requisitos de export — qué tiene que cumplir un parquet para entrar
 docs/F0.2_CENSO_ZONAS_RESULTADO_2026-08-10.md,docs,2026-08-10,,0,F0.2 — censo completo de zonas · RESULTADO
@@ -116,6 +116,7 @@ docs/RESULTS_START_HERE.md,docs,,,0,Resultados: qué se puede reutilizar y qué 
 docs/REVISION_CLON_2026-08-05.md,docs,2026-08-05,,0,"Revisión del clon — qué estaba resuelto, qué no, y una afirmación falsa"
 docs/SCOPING_ruptura_de_rango.md,docs,,"SCOPING. No es un manifiesto, no autoriza correr nada. Sellar una",0,"SCOPING — familia ""ruptura de rango horario"""
 docs/SCRATCHPAD_PROVENANCE_AUDIT_2026-08-07.md,docs,2026-08-07,,0,Acta de procedencia — barrido del directorio temporal
+docs/SDK_QUICKSTART.md,docs,,VIGENTE (2026-12-14).,0,EdgeLab SDK Quickstart — Guía de 1 Página para Agentes
 docs/SESGO_DE_DISENO_2026-08-10_EL_TOQUE_COMO_UNICA_ENTRADA.md,docs,2026-08-10,,0,SESGO DE DISEÑO — el toque como única entrada concebida
 docs/SESION_2026-08-04_PARA_AUDITOR.md,docs,2026-08-04,,0,Sesión 2026-08-04 — consolidado para el auditor
 docs/START_HERE.md,docs,,,0,Cómo entrar y trabajar en EdgeLab
@@ -242,6 +243,7 @@ docs/execution_simulator_spec.md,docs,,,0,Spec del simulador de ejecución míni
 docs/external_model_contract.md,docs,2026-07-26,,0,Contrato de features de modelos EXTERNOS pre-entrenados
 docs/forward/FLUJO_SEMANAL.md,docs/forward,,VIGENTE — procedimiento operativo. Es el paso 1 de docs/research/revision_motor_,0,Flujo semanal y mensual del forward (2026-11-30)
 docs/forward/KAGGLE_FORWARD.md,docs/forward,,VIGENTE — procedimiento operativo. Nico pidió (2026-12-11) no tener que correr n,0,"Forward y motor en Kaggle, sin la PC (2026-12-11)"
+docs/forward/MONITOREO_NUCLEO3P_TERMINAL.md,docs/forward,,VIGENTE — runner calibrado en desarrollo (< 2026-10-01) listo para correr sobre ,0,Monitoreo `TERMINAL >= 2026-10-01` del Núcleo 3P (`IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO + DAX`)
 docs/forward/REGENERACION_MOTOR_20270101.md,docs/forward,2027-01-01,"VIGENTE — procedimiento operativo (item 6 del handoff, docs/research/HANDOFF_PLA",0,Regeneración del motor V3-C el 1 de enero de 2027 (2026-12-11)
 docs/foundation/F0B_COMPATIBILITY_REPORT.md,docs/foundation,,,0,F0B — Compatibility Probe + Entorno Reproducible (EdgeLab core + NT8 Bridge)
 docs/foundation/SCOPE.md,docs/foundation,,,0,EdgeLab — Project Scope Charter & Roadmap
@@ -1067,6 +1069,9 @@ docs/research/auditoria_sesion_20261030/PENDIENTES_PRIORIZADOS_20261031.md,docs/
 docs/research/auditoria_sesion_20261030/PROMPT_SV1_HOLDOUT_CANASTA.md,docs/research/auditoria_sesion_20261030,,,0,Pedido para el Claude Code de SV1: holdout único de la canasta de 12 reglas
 docs/research/auditoria_sesion_20261030/README.md,docs/research/auditoria_sesion_20261030,,,0,"Auditoría de la sesión 2026-10-29/30 (gonzasib-claude, Gonza-PC)"
 docs/research/auditoria_sesion_20261030/REVISION_V2_SV1_20261029.md,docs/research/auditoria_sesion_20261030,2026-10-29,"HISTÓRICO (revisión del 2026-10-29, integrada desde la rama audit/sesion-2026103",0,Revisión del agente de SV1 y preparación v2 (2026-10-30)
+docs/research/auditoria_y_diversificacion_20261213/AUDITORIA_FORENSE_PILARES.md,docs/research/auditoria_y_diversificacion_20261213,,"AUDITORÍA METODOLÓGICA (herramientas lectura_dos_preguntas, vida_ventaja, diagno",0,Auditoría Forense de EdgeLab sobre los Pilares Validados
+docs/research/auditoria_y_diversificacion_20261213/PREREGISTRO.md,docs/research/auditoria_y_diversificacion_20261213,2026-12-13,PRE-REGISTRO,0,"Pre-registro: diversificación ortogonal multi-activo y mayor frecuencia (`DESC + REP`, `14` pruebas)"
+docs/research/auditoria_y_diversificacion_20261213/RESULTADO.md,docs/research/auditoria_y_diversificacion_20261213,,RESULTADO EF2/EF3 (DESC y REP únicamente; HOLDOUT y TERMINAL >= 2026-10-01 sella,0,"Resultado Diversificación Ortogonal Multi-Activo y Frecuencia (`DESC + REP`, `14` pruebas)"
 docs/research/autopilot/REPORT.md,docs/research/autopilot,,,0,Candidatas generadas por el autopilot
 docs/research/autopilot/drafts/AVCL-2.md,docs/research/autopilot/drafts,,BORRADOR generado por el autopilot (regla R5_INFO_TO_DIRECTION). No vale como pr,0,AVCL-2 — Dirección tras la creación de un cluster de volumen (etapa 2 de AVCL-VOL-1)
 docs/research/autopilot/drafts/GEX-2.md,docs/research/autopilot/drafts,,BORRADOR generado por el autopilot (regla R4_EXTEND_POWER). No vale como pre-reg,0,GEX-2 — Amplitud intradía con gamma bajo en NQ y YM spot (réplica con instrumentos distintos)
@@ -1389,6 +1394,10 @@ docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_B.md,docs/research/e0_canas
 docs/research/edge_brain/HIPOCAMPO.md,docs/research/edge_brain,,,0,Ledger de experimentos — Hipocampo EdgeLab
 docs/research/edgereplica_usatech/PREREG.md,docs/research/edgereplica_usatech,,,0,EdgeReplica (60 reglas) sobre USATECH CFD Dukascopy — pre-registro 2026-10-18
 docs/research/edgereplica_usatech/RESULTADO.md,docs/research/edgereplica_usatech,,,0,EdgeReplica (60 reglas) sobre USATECH CFD — resultado 2026-10-18
+docs/research/ejecucion_y_tasas_20261214/AUDITORIA_EJECUCION_IBKR_LIGHTER.md,docs/research/ejecucion_y_tasas_20261214,,"AUDITORÍA MICROESTRUCTURAL (< 2026-10-01, TERMINAL sellado; 0 pruebas nuevas; 16",0,§1.2 — Auditoría de Ejecución Real: `IBKR` Horario Local vs NY y `Post-Only` Cripto (`2026-12-14`)
+docs/research/ejecucion_y_tasas_20261214/PREREGISTRO.md,docs/research/ejecucion_y_tasas_20261214,2026-12-14,PRE-REGISTRO,0,"Pre-registro: Frente Defensivo / No-Equity (`TOM_DURACION_4` + `PRE_FOMC_NO_EQUITY_6`, `DESC + REP`, `2` pruebas)"
+docs/research/ejecucion_y_tasas_20261214/RESULTADO.md,docs/research/ejecucion_y_tasas_20261214,,RESULTADO EF2/EF3 (DESC y REP únicamente; HOLDOUT y TERMINAL >= 2026-10-01 100% ,0,"§1.4 — Frente Defensivo / No-Equity (`TOM_DURACION_4` y `PRE_FOMC_NO_EQUITY_6`, `DESC + REP`)"
+docs/research/ejecucion_y_tasas_20261214/SOLAPAMIENTO_CARRIL2_Y_LIBRO.md,docs/research/ejecucion_y_tasas_20261214,,"ANÁLISIS DESCRIPTIVO (< 2026-10-01, TERMINAL 100% sellado; 0 pruebas nuevas; 15.",0,§1.1 — Solapamiento `Carril2_Sell16` vs Núcleo 3P y Actualización del Libro de Evidencia (`2026-12-14`)
 docs/research/ema_trend/FEEDBACK_USUARIO_20261013.md,docs/research/ema_trend,2026-10-13,,0,"Feedback del usuario sobre las líneas del indicador (capturas NQ 12-26, 13/10/2026)"
 docs/research/ema_trend/README.md,docs/research/ema_trend,,,0,"Zonas de tendencia estable respecto de una EMA (NQ 25T, EMA 200)"
 docs/research/ema_trend/RESULTADO_EMAZ1.md,docs/research/ema_trend,,,0,"EMAZ-1 — calibración descriptiva de zonas EMA-estables (NQ 25T, EMA 200)"
@@ -1672,6 +1681,9 @@ docs/research/holdout_a5_segundo_intento_20261208/PREREGISTRO.md,docs/research/h
 docs/research/holdout_a5_segundo_intento_20261208/RESULTADO_HOLDOUT_A5.md,docs/research/holdout_a5_segundo_intento_20261208,,,0,Resultado Apertura Única `HOLDOUT A5` — `SEGUNDO_INTENTO_NQ`
 docs/research/holdout_a5_zgap_m15_20261208/FUERA_DE_CADENA.md,docs/research/holdout_a5_zgap_m15_20261208,,VIGENTE — clasificación de la campaña HOLDOUT-A5-ZGAP-M15-20261208 (2 pruebas: F,0,ZONAS_GAPS_M15 — apertura del HOLDOUT A5 fuera de la cadena (2026-12-08)
 docs/research/holdout_a5_zgap_m15_20261208/RESULTADO_HOLDOUT_A5.md,docs/research/holdout_a5_zgap_m15_20261208,,,0,Resultado Apertura Única `HOLDOUT A5` — `ZONAS_GAPS_M15`
+docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md,docs/research/holdout_a6_div_ort_20261213,,ANÁLISIS OPERATIVO Y DE COSTOS FINANCIEROS (DESC+REP+HOLDOUT <= 2026-09-30; TERM,0,"Optimización de Implementación, Venues y Swap Overnight (`2026-12-13`)"
+docs/research/holdout_a6_div_ort_20261213/PREREGISTRO.md,docs/research/holdout_a6_div_ort_20261213,2026-12-13,PRE-REGISTRO,0,Pre-registro: lectura única `HOLDOUT A5` bajo A6-2 para `DIVERSIFICACION_ORT_20261213` (`5` celdas BH)
+docs/research/holdout_a6_div_ort_20261213/RESULTADO.md,docs/research/holdout_a6_div_ort_20261213,,RESULTADO HOLDOUT A5 (primera lectura informativa A6-2). Pre-registro: PREREGIST,0,Resultado Lectura Única A6-2 `HOLDOUT A5` — `DIVERSIFICACION_ORT_20261213` (`5` celdas BH)
 docs/research/holdout_a6_ibs_donch_20261212/PREREGISTRO.md,docs/research/holdout_a6_ibs_donch_20261212,2026-12-12,PRE-REGISTRO,0,"Pre-registro: lectura única `HOLDOUT A5` bajo protocolo A6-2 para `IBS (YM, RTY, EMD)` y `DONCH-GC`"
 docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md,docs/research/holdout_a6_ibs_donch_20261212,,RESULTADO HOLDOUT A5 (primera lectura informativa A6-2). Pre-registro: PREREGIST,0,"Resultado Lectura Única A6-2 `HOLDOUT A5` — `IBS (YM, RTY, EMD)` y `DONCH-GC`"
 docs/research/holdout_a6_intl_m1_20261213/PREREGISTRO.md,docs/research/holdout_a6_intl_m1_20261213,2026-12-13,PRE-REGISTRO,0,Pre-registro: lectura única `HOLDOUT A5` bajo A6-2 para `INTL_MODERNO_IBS_TEMP` (`DEUIDXEUR` IBS y `TEMPORADA_RESULTADOS` M1)

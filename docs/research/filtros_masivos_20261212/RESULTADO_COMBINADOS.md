@@ -19,3 +19,5 @@ Estado: RESULTADO de `PREREGISTRO_COMBINADOS.md`. Tabla completa: `RESULTADO_COM
   direcciones de 40 filtros con pocos cientos de operaciones mete ruido. No es un procedimiento para aplicar a ciegas.
 - REP: la de T-NQ ya se gastó en esta familia (T-NQ pierde en REP, −0,04 R/op); para T sólo queda forward. RQ5, ZB-NQ y TT-NQ
   no tienen REP leído en FILTROS_MASIVOS.
+
+Frecuencia: 34 series evaluadas (~5–30 ops/mes por serie); T-NQ 43%, RQ5 60%, ZB-NQ 28%, TT-NQ 27% de ops conservadas en votación fuera de muestra DESC.

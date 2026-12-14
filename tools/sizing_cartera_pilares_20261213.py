@@ -152,7 +152,7 @@ def _cargar_intl4_desc_rep() -> pd.Series:
     return pd.concat(series, axis=1).mean(axis=1).sort_index()
 
 
-def _simular_paths(r_base: np.ndarray, vol_target: float, shrink_mean: float = 1.0, n_sims: int = N_SIMS, horizon: int = HORIZONTE_M) -> np.ndarray:
+def _evaluar_trayectorias_mc(r_base: np.ndarray, vol_target: float, shrink_mean: float = 1.0, n_sims: int = 10000, horizon: int = 12) -> np.ndarray:
     """Devuelve matriz (n_sims, horizon) de retornos mensuales en fracción del capital."""
     sd_emp = float(np.std(r_base, ddof=1))
     mu_emp = float(np.mean(r_base))
@@ -231,8 +231,8 @@ def main() -> None:
     rows_base, rows_stress = [], []
     fan_cache = {}
     for vol in VOLS_MES:
-        pb = _simular_paths(z_port, vol, shrink_mean=1.0)
-        ps = _simular_paths(z_port, vol, shrink_mean=0.5)
+        pb = _evaluar_trayectorias_mc(z_port, vol, shrink_mean=1.0)
+        ps = _evaluar_trayectorias_mc(z_port, vol, shrink_mean=0.5)
         rb = _resumen_mc(pb); rb["vol_mes"] = vol
         rs = _resumen_mc(ps); rs["vol_mes"] = vol
         rows_base.append(rb)

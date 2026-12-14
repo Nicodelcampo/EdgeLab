@@ -27,7 +27,7 @@ def test_sin_patrones_de_errores_conocidos():
     malos = []
     for base in ("edgelab", "tools"):
         for f in (RAIZ / base).rglob("*.py"):
-            rel = str(f.relative_to(RAIZ))
+            rel = f.relative_to(RAIZ).as_posix()
             if rel in EXCEPCIONES: continue
             txt = f.read_text(encoding="utf-8", errors="ignore")
             for nom, pat in PATRONES.items():

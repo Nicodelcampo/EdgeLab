@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from edgelab import holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
 
 CACHE_DIR = Path(r"E:\DatosNT8\intl_moderno_diario")
 OPS_IBS_HO = ROOT / "docs" / "research" / "holdout_a6_ibs_donch_20261212" / "OPS_HOLDOUT_A5_IBS_YM_RTY_EMD.csv.gz"
@@ -37,37 +38,15 @@ IBS_TOPE = 10
 
 
 def _boot_p(m: np.ndarray, reps: int = 10000) -> float:
-    m = np.asarray(m, dtype=float)
-    if len(m) < 3 or np.std(m, ddof=1) == 0.0:
-        return 1.0
-    rng = np.random.default_rng(SEED)
-    b = rng.choice(m - m.mean(), size=(int(reps), len(m))).mean(1)
-    return float((b >= m.mean()).mean())
+    return bootstrap_p_mensual(m, reps=reps, seed=SEED)
 
 
 def _sharpe_ic90(m: np.ndarray, reps: int = 2000, bloque: int = 3) -> tuple[float, list[float]]:
-    m = np.asarray(m, dtype=float)
-    n = len(m)
-    if n < 3 or m.std(ddof=1) == 0.0:
-        return 0.0, [0.0, 0.0]
-    rng = np.random.default_rng(SEED)
-    sh = []
-    for _ in range(reps):
-        idx = []
-        i = int(rng.integers(n))
-        while len(idx) < n:
-            idx.append(i)
-            i = int(rng.integers(n)) if rng.random() < 1.0 / bloque else (i + 1) % n
-        x = m[idx]
-        sd = x.std(ddof=1)
-        sh.append(0.0 if sd == 0.0 else float(x.mean() / sd * math.sqrt(12.0)))
-    return float(m.mean() / m.std(ddof=1) * math.sqrt(12.0)), [float(np.quantile(sh, 0.05)), float(np.quantile(sh, 0.95))]
+    return sharpe_ic90_bloques(m, reps=reps, bloque=bloque, seed=SEED)
 
 
 def _mdd(m: np.ndarray) -> float:
-    eq = np.cumsum(np.asarray(m, dtype=float))
-    peak = np.maximum.accumulate(np.r_[0.0, eq])[1:]
-    return float(np.max(peak - eq)) if len(eq) else 0.0
+    return mdd_acumulado(m)
 
 
 def _cargar_us_desc_rep(ticker: str, nombre: str) -> pd.DataFrame:

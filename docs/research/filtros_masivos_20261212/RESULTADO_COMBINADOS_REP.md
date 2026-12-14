@@ -16,3 +16,5 @@ Estado: RESULTADO de `PREREGISTRO_COMBINADOS_REP.md` (una lectura, pesos congela
 - TT-NQ: la combinación le saca casi todo el Sharpe en REP: refutada.
 - Siguiente paso para RQ5 filtrada: es una regla congelada (26 filtros con voto, lista en el código con semilla y lote). Antes de
   cualquier dinero: forward en papel, y decidir si se gasta el HOLDOUT A5 de RQ5 (decisión pendiente de Nico desde F-RQ5-REGIMEN-ROBUSTO).
+
+Frecuencia: RQ5 1.892 ops en REP (52% tomadas), ZB-NQ 82 ops (19 tomadas), TT-NQ 94 ops (~1–4 ops/mes filtradas).

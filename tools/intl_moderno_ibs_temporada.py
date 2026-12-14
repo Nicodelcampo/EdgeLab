@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 
 from edgelab import holdout  # noqa: E402
 from edgelab.research import diagnostico_grilla as DG  # noqa: E402
+from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
 
 CACHE_DIR = Path(r"E:\DatosNT8\intl_moderno_diario")
 DEUIDX_PARQUET = Path(r"E:\dukascopy_parquet_dev\DEUIDXEUR\DEUIDXEUR_m1.parquet")
@@ -52,49 +53,19 @@ INDICES: list[tuple[str, str]] = [
 
 
 def _bh(ps: list[float], q: float = 0.10) -> tuple[list[bool], list[float]]:
-    k = len(ps)
-    p = np.clip(np.asarray(ps, dtype=float), 0.0, 1.0)
-    ord_i = np.argsort(p, kind="mergesort")
-    p_ord = p[ord_i]
-    ranks = np.arange(1, k + 1, dtype=float)
-    q_ord = np.minimum.accumulate(np.clip((k * p_ord) / ranks, 0.0, 1.0)[::-1])[::-1]
-    q_vals = np.empty_like(q_ord)
-    q_vals[ord_i] = q_ord
-    return (q_vals <= q).tolist(), q_vals.tolist()
+    return bh_fdr(ps, q=q)
 
 
-def _boot_p(m: np.ndarray, reps: int = REPS_BOOT, seed: int = SEED) -> float:
-    m = np.asarray(m, dtype=float)
-    if len(m) < 3 or np.std(m, ddof=1) == 0.0:
-        return 1.0
-    rng = np.random.default_rng(seed)
-    b = rng.choice(m - m.mean(), size=(int(reps), len(m))).mean(1)
-    return float((b >= m.mean()).mean())
+def _boot_p(m: np.ndarray, reps: int = 10000, seed: int = 20261212) -> float:
+    return bootstrap_p_mensual(m, reps=reps, seed=seed)
 
 
-def _sharpe_ic90(m: np.ndarray, reps: int = 2000, bloque: int = 3, seed: int = SEED) -> tuple[float, list[float]]:
-    m = np.asarray(m, dtype=float)
-    n = len(m)
-    if n < 3 or m.std(ddof=1) == 0.0:
-        return 0.0, [0.0, 0.0]
-    rng = np.random.default_rng(seed)
-    sh = []
-    for _ in range(reps):
-        idx = []
-        i = int(rng.integers(n))
-        while len(idx) < n:
-            idx.append(i)
-            i = int(rng.integers(n)) if rng.random() < 1.0 / bloque else (i + 1) % n
-        x = m[idx]
-        sd = x.std(ddof=1)
-        sh.append(0.0 if sd == 0.0 else float(x.mean() / sd * math.sqrt(12.0)))
-    return float(m.mean() / m.std(ddof=1) * math.sqrt(12.0)), [float(np.quantile(sh, 0.05)), float(np.quantile(sh, 0.95))]
+def _sharpe_ic90(m: np.ndarray, reps: int = 2000, bloque: int = 3, seed: int = 20261212) -> tuple[float, list[float]]:
+    return sharpe_ic90_bloques(m, reps=reps, bloque=bloque, seed=seed)
 
 
 def _mdd_r(m: np.ndarray) -> float:
-    eq = np.cumsum(np.asarray(m, dtype=float))
-    peak = np.maximum.accumulate(np.r_[0.0, eq])[1:]
-    return float(np.max(peak - eq)) if len(eq) else 0.0
+    return mdd_acumulado(m)
 
 
 def _stouffer(ps: list[float]) -> float:
@@ -197,7 +168,7 @@ def _stats_ops(ops: list[dict], meses: list[int], extra: dict[str, Any]) -> dict
     }
 
 
-def _eval_ibs(df: pd.DataFrame, nombre: str, bps_b: float = BPS_BASE, bps_a: float = BPS_ADV) -> dict[str, Any]:
+def _eval_ibs(df: pd.DataFrame, nombre: str, bps_b: float = 8e-4, bps_a: float = 16e-4) -> dict[str, Any]:
     fe = df["fecha"].to_numpy(np.int64)
     blq = df["blq"].to_numpy(str)
     bid = _bloques_contiguos(fe, blq)
@@ -245,7 +216,7 @@ def _eval_ibs(df: pd.DataFrame, nombre: str, bps_b: float = BPS_BASE, bps_a: flo
     return out
 
 
-def _eval_temporada(df: pd.DataFrame, nombre: str, bps_b: float = BPS_BASE, bps_a: float = BPS_ADV) -> dict[str, Any]:
+def _eval_temporada(df: pd.DataFrame, nombre: str, bps_b: float = 8e-4, bps_a: float = 16e-4) -> dict[str, Any]:
     fe = df["fecha"].to_numpy(np.int64)
     blq = df["blq"].to_numpy(str)
     bid = _bloques_contiguos(fe, blq)
