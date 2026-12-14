@@ -231,3 +231,19 @@ def test_calendario_sin_mercado_solo_dias_desc():
     opex = out["condiciones"]["cal_opex"]["frecuencia"]
     assert abs(opex["eventos_mes_media"] - 1.0) < 0.05
     assert out["condiciones"]["cal_lunes"]["apto"] == "apto"
+
+
+def test_condiciones_perfil_y_rvol_causalidad():
+    M = _m1(FECHAS[:20], semilla=5)
+    M["v"] = 100.0
+    base = cc.condiciones_perfil_y_rvol(M, tick_size=0.25, row_ticks=2)
+    assert set(base.columns) == set(cc.CONDICIONES_PERFIL_RVOL)
+    assert base.iloc[0].isna().all()
+    # Mutar la sesión 15 en adelante no cambia ninguna fila <= 14 (`cierre_previo` estricto)
+    M_fut = M.copy()
+    fe_m = cc.fecha_operativa(M_fut.index)
+    f15 = FECHAS[15]
+    M_fut.loc[fe_m >= f15, "v"] = 99999.0
+    M_fut.loc[fe_m >= f15, "c"] += 50.0
+    alt = cc.condiciones_perfil_y_rvol(M_fut, tick_size=0.25, row_ticks=2)
+    pd.testing.assert_frame_equal(base.iloc[:15], alt.iloc[:15])

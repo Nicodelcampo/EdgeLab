@@ -1245,7 +1245,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (122)
+## NO_REPETIR (123)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1254,6 +1254,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM, RTY M1 NT8 (DESC < 2026-04-01; REP/HOLDOUT/TERMINAL intactos)
   - Siguiente: No gastar REP ni HOLDOUT en #21, #26 o #33 en M15 ni traducir el resto de indicadores intradia del catalogo AGT; conservar indicadores_agt_lite.py solo como utilitario de contexto
   - Evidencia: `docs/research/agt_tier1_20261214/RESULTADO.md`
+- **Profundizacion AGT sin sesgos (#25/#49 tilt continuo en IBS_US, #36 Breakout Channels en Cripto 4H BTC-neutral y #26 LAT 5d Swing en 6 futuros no-equity): ninguna supera validacion completa DESC->REP** (`F-AGT-PROFUNDIZACION-20261214-NO`, 2026-12-14, Antigravity+Nico)
+  - Efecto: DESC: IBS tilt 0.5/1.0/1.25x Sh 0.894->0.941 Ret/MDD 5.13->6.00 (p_null=0.227, q_BH=0.341); Cripto 4H BTC-neutral n=749 0bps +0.0085 R, 10bps -0.0552 R (p_boot=0.937, p_plac=0.658); LAT 5d Swing 6 no-equity n=507 neto +0.1304 R adv +0.1216 R (Sh=0.672, q_BH=0.033, p_plac=0.043) paso a lectura unica REP: REP n=111 neto +0.1995 R (GC +0.762 R) pero placebo momento dio pm=+0.3100 R (p_plac=0.675) y sin 3 mejores meses cae a -0.039 R
+  - Dónde: ES/NQ/YM/RTY, 15 majors Cripto 4H (crypto_binance_pit_4h) y GC/CL/6E/6B/HG/SI NT8 M1 (HOLDOUT/TERMINAL intactos)
+  - Siguiente: Cerrado para estas 3 reglas sin abrir HOLDOUT; conservar #21/#25/#49 en edgelab.sdk.indicadores y catalogo_condiciones.condiciones_perfil_y_rvol como rasgos causales disponibles para RQ5/motor
+  - Evidencia: `docs/research/agt_profundizacion_20261214/RESULTADO.md`
 - **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
   - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
   - Dónde: Futuro del oro GC

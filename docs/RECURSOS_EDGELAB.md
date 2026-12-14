@@ -1,0 +1,52 @@
+# Recursos Unificados de EdgeLab — Inventario Vivo
+
+Estado: VIGENTE (GENERADO por `python tools/mapa_recursos.py --write`; no editar a mano).
+
+Este directorio concentra en una sola lectura los datasets autorizados (y fronteras selladas), módulos `edgelab.sdk`, subcomandos `python -m edgelab`, condiciones causales y herramientas operativas.
+
+## 1. CLI Unificado (`python -m edgelab`)
+| Comando | Función |
+|---|---|
+| `python -m edgelab doctor-datos` | Audita existencia y permisos de los datasets de `config/datasets_locales.json` sin tocar sellados |
+| `python -m edgelab recursos` | Muestra en terminal el mapa rápido de SDK, datasets, condiciones y ejecutores |
+| `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."` | Consulta memoria activa y genera `PREREGISTRO.md` válido |
+| `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` | Valida, commitea aislado y registra pruebas (global o `trial_shard.json`) |
+| `python -m edgelab auditar <csv_o_json>` | Diagnóstico instantáneo de episodios, Sharpe, IC90 y MDD |
+
+## 2. Módulos del SDK (`edgelab.sdk`)
+| Módulo | Uso principal |
+|---|---|
+| `edgelab.sdk.datos` | Lectura segura `< 2026-10-01`: `cargar_sesiones_nt8`, `cargar_sesiones_dukascopy_m1`, `cargar_vix_dtb3_causal`, `cargar_calendario_eventos`, `inventario_datos` |
+| `edgelab.sdk.indicadores` | Indicadores causales y perfil de volumen: `calcular_tod_rvol`, `perfil_rth_diario`, `calcular_lat_mapa_compuesto`, `condiciones_perfil_y_rvol` |
+| `edgelab.sdk.costos_swap` | Fricción canónica K33 + financiamiento overnight CFD y carry T-Bills (`swap_overnight_r`, `carry_anual_venue`) |
+| `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |
+| `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |
+| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
+
+## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)
+| Dataset ID | Existe | Elementos | Corte temporal | Acceso agente | Lector recomendado |
+|---|---|---:|---|---|---|
+| `m1nt8_futuros_cme` | `False` | `-` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_nt8` |
+| `cboe_vix_dtb3` | `False` | `-` | `HISTORICO_CONTIENE_NOV2026_RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_vix_dtb3_causal` |
+| `calendario_eventos_us` | `False` | `-` | `RECORTAR_<2026-10-01` | `PERMITIDO_RECORTADO_<2026-10-01` | `edgelab.sdk.datos.cargar_calendario_eventos` |
+| `dukascopy_m1_indices_dev` | `False` | `-` | `< 2026-10-01 (2016–2026-09)` | `PERMITIDO_DEV_A5` | `edgelab.sdk.datos.cargar_sesiones_dukascopy_m1` |
+| `pre2006_diario_yahoo` | `False` | `-` | `1990–2005` | `PERMITIDO_PREMUESTRA` | `pandas.read_parquet` |
+| `intl_moderno_diario` | `False` | `-` | `2006–2026-09 (< 2026-10-01)` | `PERMITIDO_DEV_A5` | `pandas.read_parquet` |
+| `fabrica_primas_prop_28` | `False` | `-` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.fabrica_frecuente_prop_v4._cargar_yahoo_v4` |
+| `cripto_combo_series_a5` | `True` | `-` | `2018–2026-09 (DESC, REP, EMBARGO, HOLDOUT)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
+| `crypto_binance_15m_calib` | `True` | `0` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `crypto_binance_pit_4h` | `True` | `0` | `< 2026-10-01 (recortar por índice datetime; 221 pares USDT)` | `PERMITIDO_DEV_A5` | `` |
+| `carril2_serie_canonica` | `True` | `-` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
+| `dukascopy_holdout_sellado` | `False` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+| `datos_holdout_sellado` | `False` | `SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+
+## 4. Condiciones Causales Registradas
+- **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).
+- **Extensión perfil y RVOL (`CONDICIONES_PERFIL_RVOL`):** `vm_dir_neg, vm_dir_pos, shape_b, shape_P, shape_I, tod_rvol_pico_prev`.
+
+## 5. Operación, Visualización y Cierre
+- **Edges operativos listados en `edges_probables.json`:** `0` entradas (ver tabla completa en `docs/cartera/EDGES_PROBABLES.md`).
+- **Boleta diaria Núcleo 3P:** `python tools/boleta_diaria_nucleo3p.py --capital <USD> --modo <etf|futuros> --fecha <AAAAMMDD>` (`edgelab/live_swing/`).
+- **Monitoreo secuencial e-proceso:** `python tools/forward_nucleo3p_eproceso.py` (`docs/forward/MONITOREO_NUCLEO3P_TERMINAL.md`).
+- **Gráficos aislados (`viz/`):** `python viz/curvas_edgelab.py` (fuera de `edgelab/` y `tools/` para cumplir `test_dependencias_lock.py`).
+- **Sincronización contexto IA y cierre:** `python tools/sincronizar_contexto_ia.py --check` / `python tools/cierre.py`.

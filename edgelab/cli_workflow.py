@@ -119,6 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     p_aud = sub.add_parser("auditar", help="Diagnóstico forense de episodios y Sharpe sobre CSV/JSON.")
     p_aud.add_argument("ruta")
 
+    p_rec = sub.add_parser("recursos", help="Mapa vivo de SDK, datasets, condiciones y ejecutores.")
+    p_rec.add_argument("--json", action="store_true")
+
     args = ap.parse_args(argv)
     if args.cmd == "doctor-datos":
         return cmd_doctor_datos(as_json=args.json)
@@ -128,4 +131,20 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_bloquear(args.camp_id, args.familia, args.n_pruebas, shard=args.shard)
     if args.cmd == "auditar":
         return cmd_auditar(args.ruta)
+    if args.cmd == "recursos":
+        from edgelab.research import catalogo_condiciones as CC
+        datos = {
+            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza"],
+            "datasets": inventario_datos(ROOT),
+            "condiciones_base": len(CC.CONDICIONES),
+            "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),
+            "directorio_md": "docs/RECURSOS_EDGELAB.md",
+        }
+        if args.json:
+            print(json.dumps(datos, indent=2, ensure_ascii=False))
+        else:
+            print("SDK: edgelab.sdk.{" + ",".join(datos["sdk"]) + "}")
+            print(f"Datasets declarados: {len(datos['datasets'])} | Condiciones: {datos['condiciones_base']} + {len(datos['condiciones_perfil_rvol'])} perfil/RVOL")
+            print("Directorio completo: docs/RECURSOS_EDGELAB.md | Quickstart: docs/SDK_QUICKSTART.md")
+        return 0
     return 2

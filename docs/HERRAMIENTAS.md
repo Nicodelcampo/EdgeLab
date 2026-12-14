@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1053 scripts.
+1055 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -375,6 +375,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/estado_produccion.py` | Estado de producción: cuentas prop/demo, bot de cada una, reglas y auditorías de ejecución. |
 | `tools/estudio_asignacion_riesgo.py` | Estudio Empírico de Asignación de Riesgo por Operación y Cartera Multi-Estrategia (2026-12-07). |
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
+| `tools/evaluar_agt_profundizacion_20261214.py` | Evaluación sin sesgos (DESC primero, REP congelado condicional) — `agt_profundizacion_20261214`. |
 | `tools/evaluar_agt_tier1_desc_20261214.py` | Evaluación pre-registrada en DESC (< 2026-04-01) de los indicadores AGT Lite (#21, #25, #26, #33, #49). |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
 | `tools/evaluar_combinacion_terminal_20261206.py` | Evaluacion unica en TERMINAL (2026-10-01 -> 2026-11-23) de 70% Carril2_Sell15 + 30% INTRADIA8. |
@@ -692,6 +693,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/manifiesto_oraculos.py` | Manifiesto de identidad de `oracles/` — hashes versionados, contenido afuera. |
 | `tools/mapa_info_costo_analisis.py` | IVC: mapa de información contra costo (manifiesto docs/research/MANIFIESTO_MAPA_INFO_COSTO_20260926.md §5-6). |
 | `tools/mapa_info_costo_kaggle.py` | IVC: grilla de 5 minutos con estados causales y retornos futuros del medio, por sesión (manifiesto |
+| `tools/mapa_recursos.py` | Generador de `docs/RECURSOS_EDGELAB.md` — directorio único y visible de todos los recursos de EdgeLab. |
 | `tools/marco_sin_forward.py` | Paso 3 (Post-Auditoria): Marco Estadistico Sin Forward Corregido + Kernel Kaggle CSCV/DSR/Bayes 20k. |
 | `tools/mcp_cliente.py` | Cliente MCP (HTTP «streamable», JSON-RPC) para StrategyQuant X y MetaTrader 5 desde EdgeLab (2026-11-14). |
 | `tools/mcpt_mgc_ema.py` | Full-pipeline intraday permutation test for the MGC EMA headline. |
