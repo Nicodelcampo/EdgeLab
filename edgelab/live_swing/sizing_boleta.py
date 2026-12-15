@@ -46,14 +46,16 @@ def construir_boleta_nucleo3p(
     if m == "futuros" and cap < 75000.0:
         advertencias.append("Capital < $75k: granularidad de contratos futuros (M2K/FESX) excede 1R objetivo; considerar --modo etf.")
 
-    # Bloque 1: IBS_US2
+    # Bloque 1: IBS_US2 (+ blend 50/50 opcional con IBS_U20_SECTORES_11ETF en modo ETF)
+    ibs11_map = senales.get("ibs_sectores_11etf") if m == "etf" else None
+    peso_pilar_us2 = 0.5 if ibs11_map else 1.0
     for sym, info in senales.get("ibs_us2", {}).items():
         atr = max(float(info.get("atr20", 0.0)), 1e-6)
         px = float(info.get("precio_ref", 0.0))
         activo = info.get("accion") in ("COMPRAR", "MANTENER")
         if m == "etf":
-            peso_max_noc = (0.50 * cap_ibkr * 0.50) * f_ibs  # máx 50% de cuota IBKR en IBS (25% cada ETF) -> <= 1x cash
-            noc_teorico = (riesgo_ibs_usd * 0.5 / (atr / max(px, 1e-6))) if px > 0 else 0.0
+            peso_max_noc = (0.50 * cap_ibkr * 0.50 * peso_pilar_us2) * f_ibs
+            noc_teorico = (riesgo_ibs_usd * 0.5 * peso_pilar_us2 / (atr / max(px, 1e-6))) if px > 0 else 0.0
             noc_usd = min(noc_teorico, peso_max_noc) if activo else 0.0
             nocional_etf_usado += noc_usd
             ordenes.append({"pata": "IBS_US2", "instrumento": info["etf"], "accion": info["accion"], "nocional_usd": round(noc_usd, 2), "swap_esperado": "0% (1x cash)"})
@@ -63,6 +65,18 @@ def construir_boleta_nucleo3p(
             riesgo_1c = atr * mult
             ctos = int(round((riesgo_ibs_usd * 0.5) / max(riesgo_1c, 1.0))) if activo else 0
             ordenes.append({"pata": "IBS_US2", "instrumento": info["micro"], "accion": info["accion"], "contratos": ctos, "riesgo_1c_usd": round(riesgo_1c, 1), "swap_esperado": "0% (implícito en futuro)"})
+
+    if ibs11_map:
+        n11 = max(len(ibs11_map), 1)
+        for sym, info in ibs11_map.items():
+            atr = max(float(info.get("atr20", 0.0)), 1e-6)
+            px = float(info.get("precio_ref", 0.0))
+            activo = info.get("accion") in ("COMPRAR", "MANTENER")
+            peso_max_noc = (0.50 * cap_ibkr * 0.50 / n11) * f_ibs
+            noc_teorico = (riesgo_ibs_usd * 0.50 / n11 / (atr / max(px, 1e-6))) if px > 0 else 0.0
+            noc_usd = min(noc_teorico, peso_max_noc) if activo else 0.0
+            nocional_etf_usado += noc_usd
+            ordenes.append({"pata": "IBS_11ETF", "instrumento": info["etf"], "accion": info["accion"], "nocional_usd": round(noc_usd, 2), "swap_esperado": "0% (1x cash)"})
 
     # Bloque 2: TEMPORADA_INTL4
     for inst, info in senales.get("temporada_intl4", {}).items():

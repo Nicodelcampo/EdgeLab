@@ -1,0 +1,136 @@
+{
+  "ibs_sectores_11etf": {
+    "holdout_bloques_unicos": [
+      "HOLDOUT"
+    ],
+    "holdout_solapes_mismo_dia": 0,
+    "por_bloque": {
+      "DESC": {
+        "n_ops": 4730,
+        "pct_neto_op": 0.2589,
+        "sharpe_dolar_cierre": 1.086,
+        "ic90_dolar": [
+          0.691,
+          1.478
+        ],
+        "p_boot_dolar": 0.0003,
+        "pct_neto_next_open": 0.1648,
+        "sharpe_next_open": 0.812
+      },
+      "REP": {
+        "n_ops": 1271,
+        "pct_neto_op": 0.322,
+        "sharpe_dolar_cierre": 1.501,
+        "ic90_dolar": [
+          0.656,
+          2.585
+        ],
+        "p_boot_dolar": 0.0015,
+        "pct_neto_next_open": 0.201,
+        "sharpe_next_open": 0.881
+      },
+      "HOLDOUT": {
+        "n_ops": 2018,
+        "pct_neto_op": 0.2834,
+        "sharpe_dolar_cierre": 1.217,
+        "ic90_dolar": [
+          0.489,
+          2.424
+        ],
+        "p_boot_dolar": 0.0015
+      }
+    }
+  },
+  "cripto_taker_flow_7d_db": {
+    "prefijo_invariante_bit_a_bit": true,
+    "dias_prefijo_verificados": 711,
+    "desc_causal": {
+      "factor": "XS_TAKER_FLOW_7D_DB",
+      "bloque": "DESC",
+      "n_dias": 1151,
+      "n_meses": 40,
+      "turnover_diario_med": 0.161,
+      "ret_anual_0bps_pct": 53.85,
+      "ret_anual_10bps_pct": 48.29,
+      "ret_anual_40bps_pct": 31.61,
+      "sharpe_0bps": 0.978,
+      "ic90_0bps": [
+        0.265,
+        1.668
+      ],
+      "p_boot_0bps": 0.0394,
+      "sharpe_10bps": 0.877,
+      "ic90_10bps": [
+        0.147,
+        1.57
+      ],
+      "p_boot_10bps": 0.0552,
+      "sharpe_40bps": 0.573,
+      "ic90_40bps": [
+        -0.237,
+        1.28
+      ],
+      "mdd_10bps_pct": 42.39,
+      "p_plac_10bps": 0.0025,
+      "plac_media_sh": -1.309,
+      "corr_diaria_combo": 0.3899,
+      "corr_mensual_combo": 0.4044,
+      "episodios": "Episodios: media +0.001 (n 1151); sin los 3 peores meses +0.002; sin los 3 mejores +0.000; peores {'2022-05': -0.31, '2021-01': -0.18, '2026-07': -0.12}; mejores {'2026-02': 0.27, '2026-03': 0.41, '2025-04': 0.61}.",
+      "frecuencia": "Frecuencia: 28.77 ops/mes, +0.040 R/mes (+0.001 R/op), t mensual 1.60, 55 % de meses positivos, 40 meses"
+    },
+    "rep_causal": {
+      "factor": "XS_TAKER_FLOW_7D_DB",
+      "bloque": "REP",
+      "n_dias": 360,
+      "n_meses": 12,
+      "turnover_diario_med": 0.1574,
+      "ret_anual_0bps_pct": 44.74,
+      "ret_anual_10bps_pct": 39.08,
+      "ret_anual_40bps_pct": 22.08,
+      "sharpe_0bps": 1.38,
+      "ic90_0bps": [
+        -0.095,
+        3.257
+      ],
+      "p_boot_0bps": 0.076,
+      "sharpe_10bps": 1.2,
+      "ic90_10bps": [
+        -0.305,
+        3.045
+      ],
+      "p_boot_10bps": 0.1074,
+      "sharpe_40bps": 0.67,
+      "ic90_40bps": [
+        -0.999,
+        2.432
+      ],
+      "mdd_10bps_pct": 22.13,
+      "p_plac_10bps": 0.0175,
+      "plac_media_sh": -1.374,
+      "corr_diaria_combo": 0.463,
+      "corr_mensual_combo": 0.2796,
+      "episodios": "Episodios: media +0.001 (n 360); sin los 3 peores meses +0.002; sin los 3 mejores -0.000; peores {'2026-06': -0.13, '2025-05': -0.05, '2023-11': -0.03}; mejores {'2024-03': 0.12, '2026-08': 0.14, '2021-04': 0.2}.",
+      "frecuencia": "Frecuencia: 30.00 ops/mes, +0.033 R/mes (+0.001 R/op), t mensual 1.20, 58 % de meses positivos, 12 meses"
+    },
+    "desc_delist_50pct": {
+      "sh_10bps": 1.221,
+      "sh_0bps": 1.344
+    },
+    "rep_delist_50pct": {
+      "sh_10bps": 1.695,
+      "sh_0bps": 1.878
+    },
+    "desc_delay_4h": {
+      "sh_10bps": 0.83,
+      "sh_0bps": 0.95,
+      "p_plac": 0.0099
+    },
+    "rep_delay_4h": {
+      "sh_10bps": 1.11,
+      "sh_0bps": 0.0934,
+      "sh_0bps_val": 1.281,
+      "p_plac": 0.0198
+    },
+    "gate_holdout_ok": true
+  }
+}

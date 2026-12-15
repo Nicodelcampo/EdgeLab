@@ -25,11 +25,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--capital", type=float, required=True, help="Capital total en USD")
     ap.add_argument("--modo", choices=("etf", "futuros"), default="etf")
     ap.add_argument("--fecha", required=True, help="YYYY-MM-DD (<= 2026-09-30 para prueba en seco)")
+    ap.add_argument("--incluir-ibs11", action="store_true", help="Incluye blend 50/50 con IBS_U20_SECTORES_11ETF en modo etf")
     ap.add_argument("--out-md", default="", help="Ruta opcional para guardar la boleta en Markdown")
     ap.add_argument("--out-json", default="", help="Ruta opcional para guardar la boleta en JSON")
     args = ap.parse_args(argv)
 
-    sen = estado_senales_fecha(args.fecha)
+    sen = estado_senales_fecha(args.fecha, incluir_ibs11=args.incluir_ibs11)
     bol = construir_boleta_nucleo3p(args.capital, args.modo, sen)
     md = formatear_boleta_md(bol)
     print(md)

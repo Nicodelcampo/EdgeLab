@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1062 scripts.
+1064 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -70,6 +70,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/auditar_corridas_nube_20261029.py` | Herramienta ejecutable de auditoría de las corridas cosechadas y preparadas desde la sesión en la nube (Olas 1-10). |
 | `tools/auditar_generador_pool_curado.py` | Auditoría de profundidad del generador de regímenes (G3) y de U1-CRUZADO en R. |
 | `tools/auditar_procedencia.py` | Barre un directorio temporal y busca evidencia que sostenga afirmaciones vivas. |
+| `tools/auditar_sesgos_ibs11_y_taker7d_20261214.py` | Auditoría forense anti-sesgos: IBS_U20_SECTORES_11ETF (R vs % dólar, cierre vs open+1) y XS_TAKER_FLOW_7D_DB (prefijo, sin look-ahead D+1, delay 4H, estrés delist). |
 | `tools/auditoria_bloques_builder.py` | Auditoría de bloques del Mini-Builder contra la regla fuente (2026-12-08): paridad de DISPAROS, sin retornos (target-free). |
 | `tools/auditoria_claude_20261127.py` | Auditoria forense de los 33 commits de Claude (8d7706d4 -> 80164f3d, PR #203). |
 | `tools/auditoria_ejecucion_ibkr_lighter_20261214.py` | §1.2 — Auditoría de ejecución real: IBKR horario NY vs local (`TEMPORADA_INTL4`) y Post-Only Cripto (< 2026-10-01). |
@@ -386,6 +387,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/evaluar_flujos_primas_20261214.py` | Campaña FLUJOS_PRIMAS_20261214: flujos forzados y primas económicas multi-día (DESC primero, REP condicional). |
 | `tools/evaluar_holdout_a5_segundo_intento.py` | Evaluación única confirmatoria en HOLDOUT A5 de `T3_2A_SEGUNDO_INTENTO_NQ` (2018-01 .. 2026-09). |
 | `tools/evaluar_holdout_a5_zgap_m15.py` | Evaluación única confirmatoria en HOLDOUT A5 de `ZONAS_GAPS_M15` (`NQ` M15, 2018-01 .. 2026-09). |
+| `tools/evaluar_holdout_a6_cripto_taker_flow_7d_20261214.py` | Lectura única HOLDOUT A5 (A6-2) de `XS_TAKER_FLOW_7D_DB` estrictamente causal (`CRIPTO_MN_BAJA_ROTACION_20261214`). |
 | `tools/evaluar_holdout_a6_div_ort.py` | Lectura única HOLDOUT A5 bajo A6-2 para `DIVERSIFICACION_ORT_20261213` (5 celdas BH). |
 | `tools/evaluar_holdout_a6_ibs_donch.py` | Lectura única HOLDOUT A5 bajo A6-2 para `IBS (YM, RTY, EMD)` y `DONCH-GC` (pre-registro 2026-12-12). |
 | `tools/evaluar_holdout_a6_ibs_sectores_11etf_20261214.py` | Lectura única HOLDOUT A5 (A6-2) de `IBS_U20_SECTORES_11ETF` (`IBS_GLOBAL_SECTORES_20261214`). |

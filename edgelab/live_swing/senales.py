@@ -12,13 +12,20 @@ from edgelab import holdout
 from edgelab.sdk.datos import cargar_sesiones_dukascopy_m1, cargar_sesiones_nt8
 
 
-def evaluar_ibs_dia(close: float, high: float, low: float, posicion_abierta: bool = False) -> tuple[str, float]:
-    """Evalúa regla IBS congelada (< 0,10 entra, > 0,50 sale)."""
+def evaluar_ibs_dia(
+    close: float,
+    high: float,
+    low: float,
+    posicion_abierta: bool = False,
+    umbral_entrada: float = 0.10,
+) -> tuple[str, float]:
+    """Evalúa regla IBS congelada (< 0,10 o <= 0,20 entra, > 0,50 sale)."""
     rng = float(high) - float(low)
     if rng <= 0.0:
         return ("MANTENER" if posicion_abierta else "PLANO"), float("nan")
     ibs = (float(close) - float(low)) / rng
-    if not posicion_abierta and ibs < 0.10:
+    entra = (ibs <= umbral_entrada) if umbral_entrada > 0.10 else (ibs < umbral_entrada)
+    if not posicion_abierta and entra:
         return "COMPRAR", float(ibs)
     if posicion_abierta and ibs > 0.50:
         return "CERRAR", float(ibs)
@@ -40,6 +47,8 @@ def estado_senales_fecha(
     posiciones_ibs: dict[str, bool] | None = None,
     datos_dir: Path | None = None,
     parquet_dk: Path | None = None,
+    incluir_ibs11: bool = False,
+    primas_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Calcula el estado de señales del Núcleo 3P para una fecha <= 2026-09-30 (simulación en seco)."""
     f_int = int(fecha_str.replace("-", ""))
@@ -90,7 +99,7 @@ def estado_senales_fecha(
             "accion": accion,
         }
 
-    return {
+    out: dict[str, Any] = {
         "fecha": fecha_str,
         "ventana_temporada": {"activa": bool(temp_act), "dias_desde_trimestre": dias_q},
         "ibs_us2": ibs_estados,
@@ -101,3 +110,31 @@ def estado_senales_fecha(
             "accion": "REBALANCEO_ACTIVO",
         },
     }
+    if incluir_ibs11:
+        p_dir = Path(primas_dir) if primas_dir is not None else (Path(__file__).resolve().parents[2] / "data" / "fabrica_primas_prop")
+        etfs11 = ("XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "EFA", "EEM")
+        ibs11_estados: dict[str, Any] = {}
+        for sym in etfs11:
+            fp = p_dir / f"{sym}.parquet"
+            if not fp.exists():
+                continue
+            df = pd.read_parquet(fp).sort_values("fecha").reset_index(drop=True)
+            df = df[df["fecha"] <= f_int].reset_index(drop=True)
+            if len(df) < 20:
+                continue
+            h_a, l_a, c_a = df["h"].to_numpy(float), df["l"].to_numpy(float), df["c"].to_numpy(float)
+            cp_a = np.r_[np.nan, c_a[:-1]]
+            tr_a = np.where(np.isfinite(cp_a), np.maximum(h_a, cp_a) - np.minimum(l_a, cp_a), h_a - l_a)
+            atr_s = pd.Series(tr_a).rolling(20, min_periods=15).mean().shift(1).to_numpy(float)
+            row_e = df.iloc[-1]
+            acc_e, v_ibs_e = evaluar_ibs_dia(float(row_e["c"]), float(row_e["h"]), float(row_e["l"]), bool(pos_map.get(sym, False)), umbral_entrada=0.20)
+            ibs11_estados[sym] = {
+                "etf": sym,
+                "fecha_sesion": int(row_e["fecha"]),
+                "precio_ref": float(row_e["c"]),
+                "atr20": float(atr_s[-1]) if np.isfinite(atr_s[-1]) else 0.0,
+                "ibs": None if not np.isfinite(v_ibs_e) else round(v_ibs_e, 4),
+                "accion": acc_e,
+            }
+        out["ibs_sectores_11etf"] = ibs11_estados
+    return out

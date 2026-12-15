@@ -72,6 +72,11 @@ def test_live_swing_senales_y_boleta():
     }
     bol = construir_boleta_nucleo3p(20000.0, "etf", fake_sen)
     assert bol["cap_ibkr_usd"] == 15000.0 and bol["cap_cripto_usd"] == 5000.0 and bol["sgov_tbills_usd"] > 0.0
+    acc_u20, _ = evaluar_ibs_dia(close=101.8, high=110.0, low=100.0, posicion_abierta=False, umbral_entrada=0.20)
+    assert acc_u20 == "COMPRAR"
+    fake_sen_11 = {**fake_sen, "ibs_sectores_11etf": {"XLK": {"etf": "XLK", "precio_ref": 220.0, "atr20": 4.0, "accion": "COMPRAR"}}}
+    bol_11 = construir_boleta_nucleo3p(20000.0, "etf", fake_sen_11)
+    assert any(o["pata"] == "IBS_11ETF" and o["nocional_usd"] > 0 for o in bol_11["ordenes"]) and bol_11["sgov_tbills_usd"] >= 0.0
     bol_f = construir_boleta_nucleo3p(20000.0, "futuros", fake_sen)
     assert any("Capital < $75k" in a for a in bol_f["advertencias"])
 

@@ -1,0 +1,62 @@
+{
+  "factor": "XS_TAKER_FLOW_7D_DB",
+  "bloque": "HOLDOUT",
+  "n_dias": 605,
+  "n_meses": 20,
+  "turnover_diario_med": 0.1598,
+  "ret_anual_0bps_pct": 43.62,
+  "ret_anual_10bps_pct": 37.82,
+  "ret_anual_40bps_pct": 20.42,
+  "sharpe_0bps": 1.013,
+  "ic90_0bps": [
+    0.104,
+    2.24
+  ],
+  "p_boot_0bps": 0.0928,
+  "sharpe_10bps": 0.878,
+  "ic90_10bps": [
+    -0.058,
+    2.067
+  ],
+  "p_boot_10bps": 0.1271,
+  "sharpe_40bps": 0.474,
+  "ic90_40bps": [
+    -0.581,
+    1.52
+  ],
+  "mdd_10bps_pct": 36.28,
+  "p_plac_10bps": 0.0025,
+  "plac_media_sh": -1.213,
+  "corr_diaria_combo": 0.2985,
+  "corr_mensual_combo": 0.2832,
+  "episodios": "Episodios: media +0.001 (n 605); sin los 3 peores meses +0.002; sin los 3 mejores -0.000; peores {'2025-10': -0.19, '2021-02': -0.16, '2026-01': -0.13}; mejores {'2020-11': 0.2, '2026-09': 0.21, '2025-09': 0.36}.",
+  "frecuencia": "Frecuencia: 30.25 ops/mes, +0.032 R/mes (+0.001 R/op), t mensual 1.13, 70 % de meses positivos, 20 meses",
+  "veredicto": "CONFIRMADO_HOLDOUT_SOLO_0BPS",
+  "combo_holdout": {
+    "meses_comunes": 18,
+    "corr_mensual_combo": 0.2832,
+    "sh_combo_solo": 1.607,
+    "ic90_combo_solo": [
+      0.703,
+      2.477
+    ],
+    "sh_mix_50_50_10bps": 1.363,
+    "ic90_mix_50_50_10bps": [
+      0.653,
+      2.122
+    ],
+    "delta_sh_10bps": -0.244,
+    "sh_mix_50_50_0bps": 1.447,
+    "ic90_mix_50_50_0bps": [
+      0.775,
+      2.243
+    ],
+    "delta_sh_0bps": -0.16,
+    "p_boot_mix_10bps": 0.0534,
+    "nucleo_3p_sh": 2.767,
+    "nucleo_3p_cripto_blend_sh": 3.118,
+    "nucleo_4p_sh": 2.925,
+    "neff_3p": 2.7,
+    "neff_4p": 3.3
+  }
+}

@@ -28,11 +28,15 @@ COMBO_PATH = REPO / "docs" / "research" / "cripto_combo_holdout_a5_20261205" / "
 FACTORES = ("XS_TAKER_FLOW_7D_DB", "XS_MOM_14D_SKIP24H_DB", "XS_LOW_DOWNSIDE_VOL_20D_DB")
 
 
-def construir_senales_y_universo(pan: dict[str, pd.DataFrame]) -> dict[str, object]:
-    """Construye retornos forward 24h y los 3 factores persistentes causales (<= D-1 20:00 UTC)."""
+def construir_senales_y_universo(pan: dict[str, pd.DataFrame], fallback_delist: float | None = None) -> dict[str, object]:
+    """Construye retornos realizados 24h (con fallback causal) y señales (<= D-1 20:00 UTC)."""
     op, cl, qv, tq = pan["open"], pan["close"], pan["qvol"], pan["taker_qvol"]
     ret_fwd = op.shift(-1) / op - 1.0
     ret_fwd = ret_fwd.where((op > 0.0) & (op.shift(-1) > 0.0) & (ret_fwd > -0.95) & (ret_fwd < 5.0))
+    ret_intra = (cl / op - 1.0).where((op > 0.0) & (cl > 0.0), -0.50)
+    ret_alt = ret_intra if fallback_delist is None else float(fallback_delist)
+    ret_realizado = ret_fwd.where(ret_fwd.notna(), ret_alt)
+    open_valido = (op > 0.0) & op.notna()
 
     ret_cl = cl / cl.shift(1) - 1.0
     vol20 = ret_cl.shift(1).rolling(20, min_periods=15).std()
@@ -57,7 +61,8 @@ def construir_senales_y_universo(pan: dict[str, pd.DataFrame]) -> dict[str, obje
     return {
         "fechas": op.index,
         "bloques": bloques,
-        "ret_fwd": ret_fwd,
+        "ret_fwd": ret_realizado,
+        "open_valido": open_valido,
         "qvol_30d": qvol_30d,
         "senales": {
             "XS_TAKER_FLOW_7D_DB": flow_7d,
@@ -123,15 +128,19 @@ def evaluar_bloque_factor(
     b_plac: int = 400,
     seed: int = 20261214,
     retornar_mensual: bool = False,
+    permitir_holdout: bool = False,
+    retornar_pesos: bool = False,
 ) -> dict[str, object]:
-    """Evalúa un factor dollar-neutral con banda muerta de ranking en 'DESC' o 'REP' tras pase."""
-    if bloque not in ("DESC", "REP"):
-        raise ValueError(f"Bloque no permitido sin apertura holdout: {bloque}")
+    """Evalúa un factor dollar-neutral con banda muerta de ranking sin look-ahead en selección."""
+    permitidos = ("DESC", "REP", "HOLDOUT") if permitir_holdout else ("DESC", "REP")
+    if bloque not in permitidos:
+        raise ValueError(f"Bloque no permitido sin autorización holdout: {bloque}")
 
     bloques = datos["bloques"]
     idx_blq = np.flatnonzero(bloques == bloque)
     fechas = datos["fechas"]
     ret_mat = datos["ret_fwd"].to_numpy(dtype=np.float64)
+    op_ok_mat = datos["open_valido"].to_numpy(dtype=bool)
     qv_mat = datos["qvol_30d"].to_numpy(dtype=np.float64)
     sig_mat = datos["senales"][nombre_factor].to_numpy(dtype=np.float64)
     n_syms = ret_mat.shape[1]
@@ -145,7 +154,7 @@ def evaluar_bloque_factor(
         r_row = ret_mat[i]
         q_row = qv_mat[i]
         s_row = sig_mat[i]
-        mask = np.isfinite(r_row) & np.isfinite(q_row) & (q_row > 0.0) & np.isfinite(s_row)
+        mask = op_ok_mat[i] & np.isfinite(q_row) & (q_row > 0.0) & np.isfinite(s_row)
         cand = np.flatnonzero(mask)
         if len(cand) < 2 * k_patas:
             continue
@@ -160,6 +169,7 @@ def evaluar_bloque_factor(
     n_dias = len(dias_usados)
     r_bruto = np.zeros(n_dias, dtype=np.float64)
     turnover = np.zeros(n_dias, dtype=np.float64)
+    w_hist = np.zeros((n_dias, n_syms), dtype=np.float64) if retornar_pesos else None
     w_prev = np.zeros(n_syms, dtype=np.float64)
     l_prev: list[int] = []
     s_prev: list[int] = []
@@ -175,6 +185,8 @@ def evaluar_bloque_factor(
         w_curr = np.zeros(n_syms, dtype=np.float64)
         w_curr[l_curr] = w_leg
         w_curr[s_curr] = -w_leg
+        if w_hist is not None:
+            w_hist[t] = w_curr
         turnover[t] = float(np.sum(np.abs(w_curr - w_prev)))
         rr = ret_rows[t]
         r_bruto[t] = float(np.sum(rr[l_curr]) * w_leg - np.sum(rr[s_curr]) * w_leg)
@@ -289,6 +301,7 @@ def evaluar_bloque_factor(
         "episodios": ep["linea"],
         "frecuencia": frec["linea"],
         **({"series_mensuales": {"0bps": s_0, "10bps": s_10, "40bps": s_40}} if retornar_mensual else {}),
+        **({"pesos": w_hist, "dias": dias_usados} if retornar_pesos else {}),
     }
 
 

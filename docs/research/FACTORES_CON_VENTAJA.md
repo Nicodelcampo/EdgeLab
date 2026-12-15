@@ -935,7 +935,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (65)
+## EN_SEGUIMIENTO (66)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -949,6 +949,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: 11 ETFs EE.UU./globales (< 2026-10-01), HOLDOUT A5 (66 meses)
   - Siguiente: Integrar en boleta IBKR ETFs+T-Bills dentro del pilar IBS (50/50 con IBS_US2 respetando cola conjunta 0,97) y monitorear en TERMINAL/forward
   - Evidencia: `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESULTADO.md`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESUMEN.json`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/OPS_HOLDOUT_IBS_SECTORES_11ETF.csv.gz`
+- **Apertura unica HOLDOUT A5 (A6-2) de XS_TAKER_FLOW_7D_DB con motor estrictamente causal (sin look-ahead ret_fwd, prefijo invariante bit a bit True en 711 dias)** (`F-CRIPTO-TAKER-FLOW-7D-DB-HOLDOUT`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: CONFIRMADO_HOLDOUT_SOLO_0BPS: 605 dias (20m, 70% meses+), turnover 0,160/dia; 0 bps Lighter Sh +1,013 (+43,62%/a, p_boot 0,0928), 10 bps Sh +0,878 (+37,82%/a, p_boot 0,1271), 40 bps Sh +0,474 (+20,42%/a), p_plac 0,0025. Corr mensual vs CRIPTO_COMBO 0,2832; en 18m HOLDOUT el mix 50/50 cripto pasa 1,607->1,447 (0bps) pero eleva Nucleo 3P de 2,767->3,118 (N_eff 2,7->3,3)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), HOLDOUT A5 (20 meses)
+  - Siguiente: Asignar peso satelite minoritario (<=25% del cupo cripto) en Lighter Post-Only junto a CRIPTO_COMBO, monitoreando en TERMINAL/forward
+  - Evidencia: `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESULTADO.md`, `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESUMEN.json`, `docs/research/auditoria_sesgos_20261214/AUDITORIA_SESGOS.md`
 - **TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006** (`F-TEMPORADA-INTL4-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: HOLDOUT A5 (33m): 4/4 BH (JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R), canasta Sharpe 1.75 (p=0.0032, MDD 1.43 R); Pre-2006 (1990-2005): US-4 Stouffer p=0.0000 y Global-10 9/10 positivos (Stouffer p=0.0001)
   - Dónde: Indices internacionales M1 Dukascopy (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) y futuros US (ES, NQ, YM, RTY)
