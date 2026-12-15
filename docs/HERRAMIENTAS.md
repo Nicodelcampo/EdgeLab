@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1067 scripts.
+1069 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -504,6 +504,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/holdout_vs_desarrollo.py` | ¿El holdout difiere del resto de los períodos con el código causal? Por regla (12 nominadas + U1-CRUZADO): media neta del holdout |
 | `tools/hreg1_walkforward.py` | Walk-forward H-REG-1 congelado en PREREGISTRO_HREG1_WALKFORWARD_20261107.md. |
 | `tools/hreg2_amplitud.py` | H-REG-2: el tercil del rango de la sesión previa, observable antes de operar. |
+| `tools/huecos_intradia_prop_20261215.py` | HUECOS_INTRADIA_PROP_20261215: IBS partido por sesión CME, fixing de fin de mes en 6E/6B y gap del domingo en 6E/6B/GC. |
+| `tools/huecos_intradia_prop_lucid_20261215.py` | Diagnóstico (no cuenta pruebas): ¿sumar IBS por sesión CME (H1) a los planes A y B ya publicados de LucidFlex mejora la cuenta? |
 | `tools/ib_vwap_pmh_pml_nq_20260929.py` | Fixed NQ IB/VWAP and PMH/PML development backtest. |
 | `tools/ib_vwap_pmh_pml_nq_raw_audit_20260929.py` | Independent trade execution check directly against raw Parquet ticks. |
 | `tools/ibs_ejecucion_real_20261215.py` | IBS_EJECUCION_REAL_20261215: ¿el IBS U20 sobrevive al control de exposición (11 ETF) y a una señal anticipada (4 futuros)? |

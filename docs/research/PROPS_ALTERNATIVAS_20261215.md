@@ -42,3 +42,7 @@ El peor día de DESC+REP fue −6,5 % a tamaño completo: a 12 % de volatilidad 
 1. Que los pares de CRIPTO_COMBO existan en Bybit/BloFin, que su exposición bruta quepa en 2 veces la cuenta y que las monedas chicas no pasen el 5 %.
 2. La canasta con el funding y las comisiones de Bybit, y la probabilidad de pasar con los días reales, el límite diario y el tope del 40 %.
 3. Swing en FTMO: IBS YM/RTY + TEMPORADA_INTL4 + PRE_FOMC con swap por noche, contra Carril 2 solo.
+
+## Agregado del 2026-12-15: IBS partido por sesión
+Comprar a las 18:05 y vender a las 16:00 evita el corte diario y no pierde ventaja, pero en LucidFlex 25K y 50K empeora la cuenta por su cola.
+Candidato para FTMO Swing sin swap, falta medir el spread. Ver `huecos_intradia_prop_20261215/RESULTADO.md`.

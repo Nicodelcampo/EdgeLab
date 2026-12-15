@@ -940,7 +940,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (67)
+## EN_SEGUIMIENTO (68)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -949,6 +949,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC+REP A5, sin HOLDOUT
   - Siguiente: Operar solo al cierre y con tope conjunto de riesgo con IBS_US2 (1 % del capital); es la misma apuesta
   - Evidencia: `docs/research/ibs_ejecucion_real_20261215/RESULTADO.md`
+- **IBS U20 en ES/NQ/YM/RTY partido por sesion CME (compra 18:05, vende 16:00, sin posicion en el corte diario)** (`F-IBS-SESION-CME`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
+  - Efecto: +0,152 R neto, Sharpe 1,04, exceso sobre exposicion +0,143 (p <0,001); REP sola Sharpe 0,86. No pierde nada contra dormir posicion. Correlacion 0,02-0,11 con T/R/Z/RQ5/Franklin. En LucidFlex 25K y 50K resta (cola sin stop contra piso chico); 150K +6-11 %
+  - Dónde: DESC+REP A5 ya leidos, sin HOLDOUT
+  - Siguiente: Medir en FTMO Swing (evita el swap de las 17:00) con spread de CFD; no usar en Lucid 25K/50K; misma apuesta que IBS_US2 (tope conjunto 1 %)
+  - Evidencia: `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Deriva 24h pre-FOMC en canasta multi-clase sin equity ni tasas (6E, 6B, GC, SI, HG, CL) confirmada en DESC+REP** (`F-PRE-FOMC-NO-EQUITY-BH-20261214`, 2026-12-14, Antigravity+Nico)
   - Efecto: DESC+REP (667 ops, 3.6 ops/m): bruto positivo, neto +0.086 R/op (adv +0.072 R), 6/6 instrumentos >0 en neto y adverso, Sharpe=0.64 (p_boot=0.0062, q_BH=0.012), supera placebo (pm=-0.035, p=0.00); corr cola20% vs IBS=-0.09, delta N_eff=+0.91 sobre Nucleo 3P
   - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
@@ -1935,10 +1940,20 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (14)
+## SIN_FACTOR (16)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Cobertura cambiaria de fin de mes: 6E y 6B hacia el fixing de Londres segun el retorno del mes de ES** (`F-FIX-FIN-DE-MES-FX`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
+  - Efecto: DESC +0,036 R por operacion (bruto +0,067 contra +0,008 otros dias), t 0,75, p 0,23, MDE 0,087 R/mes: sin potencia
+  - Dónde: DESC A5, REP sin leer
+  - Siguiente: No perseguir solo: un evento por mes no alcanza; reabrir solo con mas monedas con spread medido
+  - Evidencia: `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
+- **Contra el gap de reapertura del domingo (>= 0,15 ATR) en 6E, 6B y GC, salida lunes 16:00** (`F-GAP-DOMINGO-FX-ORO`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
+  - Efecto: DESC +0,036 R por operacion, t 0,91, p 0,18, MDE 0,061 R/mes: sin potencia
+  - Dónde: DESC A5, REP sin leer
+  - Siguiente: No perseguir ni elegir GC por este resultado; reabrir solo con spread medido en mas mercados
+  - Evidencia: `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Catálogo v1 de condiciones baratas (PR 216): frecuencia y redundancia entre mercados de cada condición, sin leer retornos** (`F-CATALOGO-CONDICIONES-FRECUENCIA`, 2026-12-12, sesion)
   - Efecto: Insumo de proceso, no prueba: dice qué condiciones tienen episodios independientes suficientes por mes (abre_fuera_rango, cierre_extremo, gap_grande, racha_3, nr7, noche_estrecha aptas en canasta de 14). Asentado al integrar el PR 216 en la ronda 2 (PR 211) porque el lector de las tandas T1/T2 lo reutiliza.
   - Dónde: 14 futuros NT8 M1, sólo DESC de A5 hasta 2026-07-31
