@@ -1,6 +1,6 @@
 {
   "schema": "edgelab_calibracion_nucleo3p_v1",
-  "generado": "2026-12-14T05:02:52+00:00",
+  "generado": "2026-12-15T00:59:44+00:00",
   "corte_desarrollo": "< 2026-10-01 (DESC+REP A5)",
   "patas": {
     "IBS_US2": {
@@ -40,6 +40,26 @@
       "mu_util_x": 0.018898,
       "mdd_dev_x": 28.306,
       "dd_corte_x": 42.459,
+      "e_edge_umbral": 20.0,
+      "e_futilidad_umbral": 10.0
+    },
+    "IBS_U20_SECTORES_11ETF": {
+      "n_dias_dev": 1796,
+      "sd_diaria": 0.32245995076343553,
+      "cota_b": 12.2073,
+      "mu_util_x": 0.018898,
+      "mdd_dev_x": 27.8201,
+      "dd_corte_x": 41.7302,
+      "e_edge_umbral": 20.0,
+      "e_futilidad_umbral": 10.0
+    },
+    "XS_TAKER_FLOW_7D_DB": {
+      "n_dias_dev": 1511,
+      "sd_diaria": 0.021182244164681233,
+      "cota_b": 30.4264,
+      "mu_util_x": 0.015703,
+      "mdd_dev_x": 21.3012,
+      "dd_corte_x": 31.9518,
       "e_edge_umbral": 20.0,
       "e_futilidad_umbral": 10.0
     }

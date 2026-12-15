@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-442 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+444 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -58,6 +58,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CARTERA_DEBIL` |  | — | 20 | — | — | — | — |
 | `CARTERA_FORWARD` |  | — | 8 | — | — | — | — |
 | `CATALOGO_MECANISMOS_V5` | 2026-12-08 | METASIMU_FUTUROS_D1_CONECTADO, CARRIL2_A5, MOTOR_MINI_BUILDER | 3 | — | — | F-CATALOGO-MECANISMOS-V5-D1-SIN-COMBINACION (NO_REPETIR); F-LECTURA-DOS-PREGUNTAS (PALANCA_DE_DISENO) | `catalogo_mecanismos_v5_20261208` |
+| `COBERTURA_COLA_IBS_20261214` |  | — | 2 | — | — | — | — |
 | `COMBINACION_HIBRIDA_TERMINAL` |  | CARRIL2_A5, CANASTA_AMPLIA, FUNDEDSYNC | 1 | — | — | — | — |
 | `COMEX_CIERRE_ORO_GC` | 2026-11-03 | — | 217 | 1 | COMEX-CIERRE-GC-R: PISTAS_VIVAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `COMEX_CIERRE_ORO_XAU` | 2026-11-03 | — | — | 1 | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
@@ -91,6 +92,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |
 | `CRIPTO_MN_4H1D_20261214` |  | — | 3 | — | — | — | — |
 | `CRIPTO_MN_BAJA_ROTACION_20261214` |  | — | 5 | — | — | — | — |
+| `CRIPTO_MN_ORTOGONAL_DB_20261214` |  | — | 2 | — | — | — | — |
 | `CRIPTO_OFI_PRE_2017_2020` | 2026-11-28 | CRIPTO_ORDERFLOW_PIT | 2 | — | — | F-CRIPTO-OFI-PRE-2017-2020 (EN_SEGUIMIENTO); F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN (PISTA_VIVA) | `cripto_ofi_pre_2017_2020_20261128` |
 | `CRIPTO_OI_POSICIONAMIENTO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 5 | — | — | F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR) | `cripto_oi_posicionamiento_20261205` |
 | `CRIPTO_ORDERFLOW_PIT` |  | — | 5 | — | — | — | — |

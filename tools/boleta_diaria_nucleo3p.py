@@ -26,11 +26,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--modo", choices=("etf", "futuros"), default="etf")
     ap.add_argument("--fecha", required=True, help="YYYY-MM-DD (<= 2026-09-30 para prueba en seco)")
     ap.add_argument("--incluir-ibs11", action="store_true", help="Incluye blend 50/50 con IBS_U20_SECTORES_11ETF en modo etf")
+    ap.add_argument("--incluir-cripto-taker", action="store_true", help="Incluye satélite 25% XS_TAKER_FLOW_7D_DB con patas top-6 L/S")
+    ap.add_argument("--nucleo-3p-plus", action="store_true", help="Activa boleta completa Núcleo 3P+ (IBS_11ETF + CRIPTO_TAKER_7D)")
     ap.add_argument("--out-md", default="", help="Ruta opcional para guardar la boleta en Markdown")
     ap.add_argument("--out-json", default="", help="Ruta opcional para guardar la boleta en JSON")
     args = ap.parse_args(argv)
 
-    sen = estado_senales_fecha(args.fecha, incluir_ibs11=args.incluir_ibs11)
+    sen = estado_senales_fecha(
+        args.fecha,
+        incluir_ibs11=args.incluir_ibs11 or args.nucleo_3p_plus,
+        incluir_cripto_taker=args.incluir_cripto_taker or args.nucleo_3p_plus,
+    )
     bol = construir_boleta_nucleo3p(args.capital, args.modo, sen)
     md = formatear_boleta_md(bol)
     print(md)

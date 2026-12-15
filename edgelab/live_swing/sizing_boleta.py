@@ -94,7 +94,20 @@ def construir_boleta_nucleo3p(
 
     sgov_usd = max(cap_ibkr - nocional_etf_usado, 0.0) if m == "etf" else 0.85 * cap_ibkr
     ordenes.append({"pata": "CAJA_TBILLS", "instrumento": "SGOV / BIL (IBKR)", "accion": "MANTENER", "nocional_usd": round(sgov_usd, 2), "swap_esperado": f"+{tasa_rf*100:.2f}%/año"})
-    ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M", "accion": "MANTENER_NEUTRAL", "nocional_usd": round(cap_cripto, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
+
+    taker_info = senales.get("cripto_taker_7d")
+    if taker_info:
+        cap_cr_combo = 0.75 * cap_cripto
+        cap_cr_taker = 0.25 * cap_cripto
+        ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M (75%)", "accion": "MANTENER_NEUTRAL", "nocional_usd": round(cap_cr_combo, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
+        n_l = max(len(taker_info.get("longs", [])), 1)
+        n_s = max(len(taker_info.get("shorts", [])), 1)
+        for item in taker_info.get("longs", []):
+            ordenes.append({"pata": "CRIPTO_TAKER_7D", "instrumento": item["sym"], "accion": f"LARGO (flow {item['flow_7d']:+.2f})", "nocional_usd": round(0.5 * cap_cr_taker / n_l, 2), "swap_esperado": "0 bps Lighter Post-Only"})
+        for item in taker_info.get("shorts", []):
+            ordenes.append({"pata": "CRIPTO_TAKER_7D", "instrumento": item["sym"], "accion": f"CORTO (flow {item['flow_7d']:+.2f})", "nocional_usd": round(0.5 * cap_cr_taker / n_s, 2), "swap_esperado": "0 bps Lighter Post-Only"})
+    else:
+        ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M", "accion": "MANTENER_NEUTRAL", "nocional_usd": round(cap_cripto, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
 
     return {
         "fecha": senales["fecha"],

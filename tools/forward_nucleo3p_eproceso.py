@@ -147,8 +147,29 @@ def _diaria_temp_dev() -> tuple[pd.Series, pd.Series]:
 
 def calibrar() -> dict[str, Any]:
     """Calibra parámetros del e-proceso usando únicamente DESC+REP (< 2026-10-01)."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    from edgelab.sdk.datos import cargar_vix_dtb3_causal  # noqa: E402
+    from tools.evaluar_cripto_mn_4h1d_20261214 import cargar_paneles_diarios  # noqa: E402
+    from tools.evaluar_cripto_mn_baja_rotacion_20261214 import construir_senales_y_universo, evaluar_bloque_factor  # noqa: E402
+    from tools.evaluar_ibs_global_sectores_20261214 import _eval_ibs_u20_sectores_11etf  # noqa: E402
+
     s_ibs = _diaria_ibs_dev(("YM", "RTY"))
     s_tmp, s_ibs_deu = _diaria_temp_dev()
+
+    vdf = cargar_vix_dtb3_causal()
+    d_ibs11 = _eval_ibs_u20_sectores_11etf(vdf, "DESC", b_plac=10, retornar_ops=True)["df_ops"]
+    r_ibs11 = _eval_ibs_u20_sectores_11etf(vdf, "REP", b_plac=10, retornar_ops=True)["df_ops"]
+    ops_11 = pd.concat([d_ibs11, r_ibs11], ignore_index=True)
+    ops_11["dt"] = pd.to_datetime(ops_11["entrada"].astype(str), format="%Y%m%d")
+    s_ibs11 = ops_11.groupby("dt")["R"].sum().sort_index() / 11.0
+
+    pan_cr = cargar_paneles_diarios()
+    dat_cr = construir_senales_y_universo(pan_cr)
+    df_cr_d = evaluar_bloque_factor(dat_cr, "XS_TAKER_FLOW_7D_DB", "DESC", b_plac=10, retornar_diario=True)["df_diario"]
+    df_cr_r = evaluar_bloque_factor(dat_cr, "XS_TAKER_FLOW_7D_DB", "REP", b_plac=10, retornar_diario=True)["df_diario"]
+    df_cr_dr = pd.concat([df_cr_d, df_cr_r], ignore_index=True).sort_values("dt")
+    s_taker = pd.Series(df_cr_dr["R_0bps"].to_numpy(float), index=pd.to_datetime(df_cr_dr["dt"]))
 
     cr = pd.read_csv(SER_CRIPTO)
     cr = cr[cr["bloque"].isin(["DESC", "REP"])].copy()
@@ -164,6 +185,8 @@ def calibrar() -> dict[str, Any]:
             "TEMPORADA_INTL4": _calibrar_serie_diaria(s_tmp, 252.0),
             "CRIPTO_COMBO_LIGHTER": _calibrar_serie_diaria(s_cr, 365.0),
             "IBS_DEUIDXEUR_M1": _calibrar_serie_diaria(s_ibs_deu, 252.0),
+            "IBS_U20_SECTORES_11ETF": _calibrar_serie_diaria(s_ibs11, 252.0),
+            "XS_TAKER_FLOW_7D_DB": _calibrar_serie_diaria(s_taker, 365.0),
         },
     }
     CALIB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -227,8 +250,8 @@ def evaluar_eproceso_desde_series(series_terminal: dict[str, pd.Series], hasta: 
     return {"hasta": hasta, "fuente_calib": CALIB_PATH.name, "patas": resultados}
 
 
-def _r_diario_etf_ibs(dfs: dict[str, pd.DataFrame], costo_rt: float = 0.0002) -> pd.Series:
-    """Serie diaria R (`IBS < 0.10 -> > 0.50`, tope 10d) sobre ETFs sin leer precios fuera."""
+def _r_diario_etf_ibs(dfs: dict[str, pd.DataFrame], costo_rt: float = 0.0002, umbral: float = 0.10, tope: int = 10) -> pd.Series:
+    """Serie diaria R (`IBS <= umbral -> > 0.50`, tope sesiones) sobre ETFs sin leer precios fuera."""
     series = []
     for df in dfs.values():
         d = df.sort_values("fecha").reset_index(drop=True)
@@ -241,8 +264,9 @@ def _r_diario_etf_ibs(dfs: dict[str, pd.DataFrame], costo_rt: float = 0.0002) ->
         r_d = np.zeros(len(fe), dtype=float)
         i = 0
         while i < len(fe) - 1:
-            if np.isfinite(ibs[i]) and ibs[i] < 0.10 and np.isfinite(atr[i]) and atr[i] > 0:
-                e = next((j for j in range(i + 1, min(i + 10, len(fe) - 1) + 1) if np.isfinite(ibs[j]) and ibs[j] > 0.50), min(i + 10, len(fe) - 1))
+            entra = (ibs[i] <= umbral) if umbral > 0.10 else (ibs[i] < umbral)
+            if np.isfinite(ibs[i]) and entra and np.isfinite(atr[i]) and atr[i] > 0:
+                e = next((j for j in range(i + 1, min(i + tope, len(fe) - 1) + 1) if np.isfinite(ibs[j]) and ibs[j] > 0.50), min(i + tope, len(fe) - 1))
                 for k in range(i + 1, e + 1):
                     r_d[k] += (c[k] - c[k - 1]) / atr[i]
                 r_d[e] -= (c[i] * costo_rt) / atr[i]
@@ -293,7 +317,8 @@ def correr_auto_kaggle(hasta: str | None = None) -> dict[str, Any]:
     import forward_diario_sellado as FDS  # noqa: E402
 
     hoy = int(hasta) if hasta else FDS.hoy_ba()
-    tickers = ("DIA", "IWM", "EWG", "EWQ", "EWJ", "EWA")
+    etfs11 = ("XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "EFA", "EEM")
+    tickers = ("DIA", "IWM", "EWG", "EWQ", "EWJ", "EWA") + etfs11
     dfs: dict[str, pd.DataFrame] = {}
     for tk in tickers:
         j = FDS._bajar_yahoo(tk, 20260801)
@@ -304,6 +329,7 @@ def correr_auto_kaggle(hasta: str | None = None) -> dict[str, Any]:
         "IBS_US2": _r_diario_etf_ibs({k: dfs[k] for k in ("DIA", "IWM")}),
         "TEMPORADA_INTL4": _r_diario_etf_temporada({k: dfs[k] for k in ("EWG", "EWQ", "EWJ", "EWA")}),
         "IBS_DEUIDXEUR_M1": _r_diario_etf_ibs({"EWG": dfs["EWG"]}),
+        "IBS_U20_SECTORES_11ETF": _r_diario_etf_ibs({k: dfs[k] for k in etfs11}, umbral=0.20, tope=5),
     }
     out = evaluar_eproceso_desde_series(series, str(hoy))
     kw = Path("/kaggle/working")

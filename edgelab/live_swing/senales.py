@@ -49,6 +49,8 @@ def estado_senales_fecha(
     parquet_dk: Path | None = None,
     incluir_ibs11: bool = False,
     primas_dir: Path | None = None,
+    incluir_cripto_taker: bool = False,
+    crypto_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Calcula el estado de señales del Núcleo 3P para una fecha <= 2026-09-30 (simulación en seco)."""
     f_int = int(fecha_str.replace("-", ""))
@@ -137,4 +139,35 @@ def estado_senales_fecha(
                 "accion": acc_e,
             }
         out["ibs_sectores_11etf"] = ibs11_estados
+    if incluir_cripto_taker:
+        c_dir = Path(crypto_dir) if crypto_dir is not None else (Path(__file__).resolve().parents[2] / "data" / "crypto_binance_pit_4h")
+        stables = {"USDCUSDT", "BUSDUSDT", "TUSDUSDT", "FDUSDUSDT", "USDPUSDT", "EURUSDT", "AEURUSDT"}
+        corte_ts = min(pd.Timestamp("2026-10-01"), pd.Timestamp(dt_obj.isoformat()) + pd.Timedelta(days=1))
+        ini_ts = corte_ts - pd.Timedelta(days=35)
+        scores_cr = []
+        for p_pq in sorted(c_dir.glob("*_4h.parquet")):
+            sym_cr = p_pq.stem.replace("_4h", "")
+            if sym_cr in stables or not sym_cr.endswith("USDT"):
+                continue
+            df_c = pd.read_parquet(p_pq, columns=["qvol", "taker_qvol"])
+            if df_c.index.tz is not None:
+                df_c.index = df_c.index.tz_convert("UTC").tz_localize(None)
+            df_c = df_c.loc[(df_c.index >= ini_ts) & (df_c.index < corte_ts)]
+            if len(df_c) < 150:
+                continue
+            qv30 = float(df_c.tail(180)["qvol"].sum())
+            d7 = df_c.tail(42)
+            qv7 = float(d7["qvol"].sum())
+            if qv30 > 0.0 and qv7 > 0.0:
+                fl7 = 2.0 * (float(d7["taker_qvol"].sum()) / qv7) - 1.0
+                scores_cr.append((sym_cr, qv30, fl7))
+        scores_cr.sort(key=lambda x: x[1], reverse=True)
+        top30 = scores_cr[:30]
+        top30.sort(key=lambda x: x[2], reverse=True)
+        out["cripto_taker_7d"] = {
+            "fecha_corte": fecha_str,
+            "n_universo_liquido": len(top30),
+            "longs": [{"sym": s, "flow_7d": round(fl, 4)} for s, _, fl in top30[:6]],
+            "shorts": [{"sym": s, "flow_7d": round(fl, 4)} for s, _, fl in top30[-6:]],
+        }
     return out

@@ -1270,7 +1270,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (128)
+## NO_REPETIR (130)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1309,6 +1309,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
   - Siguiente: No repetir XS_MOM_14D solo (duplica CRIPTO_COMBO); si se estudia baja vol bajista, evaluarla como filtro/combo con XS_TAKER_FLOW_7D_DB
   - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`
+- **Cobertura de cola izquierda para IBS via IBS_U20_BONOS_ORO_6ETF (IEF, TLT, LQD, HYG, GLD, DBC con K66 + 2/5 bps) y sizing dinamico VIX (IBS11_VIX_REGIMEN_SIZING: VIX > 1,15*SMA20 -> 0,5x) en DESC A5** (`F-COBERTURA-COLA-IBS-DESC-NO`, 2026-12-14, COBERTURA_COLA_IBS_20261214)
+  - Efecto: 0/2 superan BH q<=0,10 en DESC (no se abrio REP ni HOLDOUT). IBS_U20_BONOS_ORO_6ETF (2544 ops, 147m): R neto +0,0348, R adv -0,0083, Sh +0,331 (q_BH 0,2404), sigue correlacionando +0,3132 en cola20% vs IBS_11ETF. IBS11_VIX_REGIMEN_SIZING (12,66% ops escaladas): empeora Sh 0,984->0,838 (delta -0,1457) y Ret/MDD 6,89->5,67 (p_plac 1,0000) porque recorta los mejores rebotes de IBS durante picos de volatilidad
+  - Dónde: 6 ETFs no-equity y 11 ETFs sectoriales (< 2026-10-01), A5 DESC
+  - Siguiente: No repetir IBS en bonos/credito/materias primas ni recorte de tamaño por VIX alto sobre IBS (operar IBS_11ETF a 1,0x constante sujeto solo a frenos de DD)
+  - Evidencia: `docs/research/cobertura_cola_y_ibs_no_equity_20261214/RESULTADO.md`, `docs/research/cobertura_cola_y_ibs_no_equity_20261214/RESUMEN.json`
+- **XS_TICKET_SIZE_7D_DB y XS_NEG_SKEW_14D_DB 100% dollar-neutral con banda muerta top-6/hold<=12 en DESC A5 (motor causal auditado)** (`F-CRIPTO-MN-ORTOGONAL-DESC-NO`, 2026-12-14, CRIPTO_MN_ORTOGONAL_DB_20261214)
+  - Efecto: 0/2 pasan BH q<=0,10 en DESC (ni a 0 bps ni a 10 bps; no se abrio REP ni HOLDOUT). XS_TICKET_SIZE_7D_DB (turnover 0,165/d): Sh 0bps +0,769 (q=0,153), 10bps +0,579 (p_boot 0,1396, q_BH 0,2792, p_plac 0,0025), 40bps +0,016, corr 0,292 vs COMBO / 0,149 vs TAKER. XS_NEG_SKEW_14D_DB: Sh 0bps -0,994, 10bps -1,253 (-30,9%/año), p_plac 0,4863 (corto en cola positiva pierde en cripto)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC (1151 dias, 40m)
+  - Siguiente: No repetir XS_NEG_SKEW corto ni XS_TICKET_SIZE aislado; concentrar operativa en el Nucleo 3P+ confirmado
+  - Evidencia: `docs/research/cripto_mn_ortogonal_db_20261214/RESULTADO.md`, `docs/research/cripto_mn_ortogonal_db_20261214/RESUMEN.json`, `docs/research/cripto_mn_ortogonal_db_20261214/PREREGISTRO.md`
 - **DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lectura unica HOLDOUT A5** (`F-DONCH-GC-HOLDOUT-NO`, 2026-12-13, Antigravity)
   - Efecto: HOLDOUT A5 (n=171, 90m): bruto +0.037 R, neto -0.046 R/op, adverso -0.074 R, Sharpe -0.24 (p_boot=0.759); queda FIN
   - Dónde: Futuro del oro GC

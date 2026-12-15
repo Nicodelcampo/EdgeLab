@@ -130,6 +130,7 @@ def evaluar_bloque_factor(
     retornar_mensual: bool = False,
     permitir_holdout: bool = False,
     retornar_pesos: bool = False,
+    retornar_diario: bool = False,
 ) -> dict[str, object]:
     """Evalúa un factor dollar-neutral con banda muerta de ranking sin look-ahead en selección."""
     permitidos = ("DESC", "REP", "HOLDOUT") if permitir_holdout else ("DESC", "REP")
@@ -223,7 +224,8 @@ def evaluar_bloque_factor(
     p_boot_0 = bootstrap_p_mensual(m_0, seed=seed)
 
     # Placebo cross-sectional con la misma banda muerta de retención
-    rng = np.random.default_rng(seed + FACTORES.index(nombre_factor) * 137)
+    offset_f = FACTORES.index(nombre_factor) if nombre_factor in FACTORES else sum(ord(c) for c in nombre_factor)
+    rng = np.random.default_rng(seed + offset_f * 137)
     sh_perm = np.zeros(b_plac, dtype=np.float64)
     mes_arr = df_d["mes"].to_numpy()
     mes_unicos = sorted(set(mes_arr))
@@ -302,6 +304,7 @@ def evaluar_bloque_factor(
         "frecuencia": frec["linea"],
         **({"series_mensuales": {"0bps": s_0, "10bps": s_10, "40bps": s_40}} if retornar_mensual else {}),
         **({"pesos": w_hist, "dias": dias_usados} if retornar_pesos else {}),
+        **({"df_diario": df_d[["dt", "R_0bps", "R"]]} if retornar_diario else {}),
     }
 
 

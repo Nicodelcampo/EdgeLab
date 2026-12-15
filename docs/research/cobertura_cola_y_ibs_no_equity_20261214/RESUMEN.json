@@ -1,0 +1,108 @@
+{
+  "campana": "cobertura_cola_y_ibs_no_equity_20261214",
+  "familia": "COBERTURA_COLA_IBS_20261214",
+  "duracion_s": 23.14,
+  "desc": [
+    {
+      "nombre": "IBS_U20_BONOS_ORO_6ETF",
+      "n_ops": 2544,
+      "meses": 147,
+      "ops_mes": 17.31,
+      "r_bruto_op": 0.0806,
+      "r_neto_op": 0.0348,
+      "r_adv_op": -0.0083,
+      "r_mes": 0.1005,
+      "sharpe": 0.331,
+      "ic90": [
+        -0.129,
+        0.812
+      ],
+      "sharpe_adv": -0.078,
+      "p_boot": 0.1202,
+      "p_plac": 0.0025,
+      "plac_med": -0.0302,
+      "mdd_R": 8.49,
+      "pct_pos": 55.8,
+      "activos_pos": 5,
+      "n_activos": 6,
+      "frecuencia": "Frecuencia: 17.31 ops/mes, +0.603 R/mes (+0.035 R/op), t mensual 1.16, 56 % de meses positivos, 147 meses",
+      "episodios": "Episodios: media +0.035 (n 2544); sin los 3 peores meses +0.059; sin los 3 mejores +0.012; peores {'202309': -26.32, '201005': -19.67, '201203': -13.05}; mejores {'201108': 15.91, '201406': 16.41, '201606': 25.92}.",
+      "por_activo": {
+        "IEF": {
+          "n": 461,
+          "r_neto": 0.0181,
+          "r_adv": -0.0441,
+          "sh": 0.1
+        },
+        "TLT": {
+          "n": 467,
+          "r_neto": 0.0692,
+          "r_adv": 0.0411,
+          "sh": 0.4
+        },
+        "LQD": {
+          "n": 447,
+          "r_neto": 0.0358,
+          "r_adv": -0.0211,
+          "sh": 0.2
+        },
+        "HYG": {
+          "n": 384,
+          "r_neto": 0.0346,
+          "r_adv": -0.0291,
+          "sh": 0.15
+        },
+        "GLD": {
+          "n": 395,
+          "r_neto": 0.0643,
+          "r_adv": 0.0402,
+          "sh": 0.34
+        },
+        "DBC": {
+          "n": 390,
+          "r_neto": -0.0172,
+          "r_adv": -0.0388,
+          "sh": -0.09
+        }
+      },
+      "corr_m_ibs11": 0.3385,
+      "corr_cola20_ibs11": 0.3132,
+      "bh_pass": false,
+      "bh_q": 0.2404,
+      "veredicto": "DESCARTADA_EN_DESC"
+    },
+    {
+      "nombre": "IBS11_VIX_REGIMEN_SIZING",
+      "n_ops": 4730,
+      "meses": 147,
+      "ops_mes": 32.18,
+      "pct_ops_escaladas_05x": 12.66,
+      "escala_media": 0.9367,
+      "r_neto_op": 0.078,
+      "r_adv_op": 0.0586,
+      "r_exceso_timing_op": -0.0179,
+      "sharpe_base": 0.984,
+      "sharpe": 0.838,
+      "ic90": [
+        0.327,
+        1.396
+      ],
+      "sharpe_adv": 0.63,
+      "delta_sharpe": -0.1457,
+      "mdd_base_R": 6.39,
+      "mdd_R": 5.92,
+      "ret_mdd_base": 6.89,
+      "ret_mdd_scaled": 5.67,
+      "p_boot": 0.985,
+      "p_plac": 1.0,
+      "plac_delta_sh_med": -0.0025,
+      "frecuencia": "Frecuencia: 32.18 ops/mes, +2.511 R/mes (+0.078 R/op), t mensual 2.93, 67 % de meses positivos, 147 meses",
+      "episodios": "Episodios: media +0.078 (n 4730); sin los 3 peores meses +0.099; sin los 3 mejores +0.064; peores {'202206': -34.54, '202412': -29.62, '201205': -26.03}; mejores {'202003': 24.18, '200706': 25.31, '201108': 26.22}.",
+      "bh_pass": false,
+      "bh_q": 0.985,
+      "veredicto": "DESCARTADA_EN_DESC"
+    }
+  ],
+  "rep_condicional": [],
+  "holdout_leido": false
+}
