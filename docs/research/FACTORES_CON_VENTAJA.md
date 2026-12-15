@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (100)
+## PISTA_VIVA (101)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0** (`F-CRIPTO-TAKER-FLOW-PESO-0`, 2026-12-15, revision 2026-12-15)
+  - Efecto: DESC no paso BH (q 0,135), REP p 0,09-0,13, HOLDOUT p 0,093 a 0 pb y 0,127 a 10 pb; baja el Sharpe del pilar cripto 1,607->1,447. Ningun tramo rechaza a 0,05 y el HOLDOUT ya esta gastado
+  - Dónde: Boleta Nucleo 3P (edgelab/live_swing/sizing_boleta.py)
+  - Siguiente: Solo seguimiento en papel
+  - Evidencia: `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESULTADO.md`
 - **Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura negativa en cola izquierda de acciones** (`F-TOM-DURACION-4-PISTA-20261214`, 2026-12-14, Antigravity+Nico)
   - Efecto: DESC+REP (250 ops, 1.3 ops/m): +0.109 R neto (adv +0.042 R), Sh=0.16 (p=0.2600), supera placebo (pm=-0.068, p=0.01); 4/4 activos >0 en neto; corr cola20% vs IBS=-0.30, delta Sharpe=+0.095 y delta N_eff=+0.96 sobre Nucleo 3P
   - Dónde: ZN, ZB M1 NT8 y IEF, TLT Yahoo K66
@@ -935,10 +940,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (66)
+## EN_SEGUIMIENTO (67)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **IBS U20 en 11 ETF contra control de exposicion desde 2009 (entrada a la apertura) y senal 15:50 en ES/NQ/YM/RTY** (`F-IBS-EJECUCION-REAL`, 2026-12-15, IBS_EJECUCION_REAL_20261215)
+  - Efecto: ETF: exceso +0,052 R, Sharpe 0,50, p 0,031 (DESC solo p 0,15); al cierre +0,110 R, Sharpe 0,96. Futuros: senal 15:50 +0,144 R contra 0,138 ideal (conserva 105 %)
+  - Dónde: DESC+REP A5, sin HOLDOUT
+  - Siguiente: Operar solo al cierre y con tope conjunto de riesgo con IBS_US2 (1 % del capital); es la misma apuesta
+  - Evidencia: `docs/research/ibs_ejecucion_real_20261215/RESULTADO.md`
 - **Deriva 24h pre-FOMC en canasta multi-clase sin equity ni tasas (6E, 6B, GC, SI, HG, CL) confirmada en DESC+REP** (`F-PRE-FOMC-NO-EQUITY-BH-20261214`, 2026-12-14, Antigravity+Nico)
   - Efecto: DESC+REP (667 ops, 3.6 ops/m): bruto positivo, neto +0.086 R/op (adv +0.072 R), 6/6 instrumentos >0 en neto y adverso, Sharpe=0.64 (p_boot=0.0062, q_BH=0.012), supera placebo (pm=-0.035, p=0.00); corr cola20% vs IBS=-0.09, delta N_eff=+0.91 sobre Nucleo 3P
   - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
@@ -952,7 +962,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
 - **Apertura unica HOLDOUT A5 (A6-2) de XS_TAKER_FLOW_7D_DB con motor estrictamente causal (sin look-ahead ret_fwd, prefijo invariante bit a bit True en 711 dias)** (`F-CRIPTO-TAKER-FLOW-7D-DB-HOLDOUT`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
   - Efecto: CONFIRMADO_HOLDOUT_SOLO_0BPS: 605 dias (20m, 70% meses+), turnover 0,160/dia; 0 bps Lighter Sh +1,013 (+43,62%/a, p_boot 0,0928), 10 bps Sh +0,878 (+37,82%/a, p_boot 0,1271), 40 bps Sh +0,474 (+20,42%/a), p_plac 0,0025. Corr mensual vs CRIPTO_COMBO 0,2832; en 18m HOLDOUT el mix 50/50 cripto pasa 1,607->1,447 (0bps) pero eleva Nucleo 3P de 2,767->3,118 (N_eff 2,7->3,3)
   - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), HOLDOUT A5 (20 meses)
-  - Siguiente: Asignar peso satelite minoritario (<=25% del cupo cripto) en Lighter Post-Only junto a CRIPTO_COMBO, monitoreando en TERMINAL/forward
+  - Siguiente: PISTA con peso 0 desde 2026-12-15 (ver F-CRIPTO-TAKER-FLOW-PESO-0): no asignar capital; seguir solo en papel
   - Evidencia: `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESULTADO.md`, `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESUMEN.json`, `docs/research/auditoria_sesgos_20261214/AUDITORIA_SESGOS.md`
 - **TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006** (`F-TEMPORADA-INTL4-HOLDOUT-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: HOLDOUT A5 (33m): 4/4 BH (JPN +0.649 R, FRA +0.460 R, AUS +0.279 R, DEU +0.269 R), canasta Sharpe 1.75 (p=0.0032, MDD 1.43 R); Pre-2006 (1990-2005): US-4 Stouffer p=0.0000 y Global-10 9/10 positivos (Stouffer p=0.0001)

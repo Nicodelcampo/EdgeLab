@@ -13,6 +13,7 @@ Gobernanza:
   - Construye listas target-free y registra apertura A6-2 (`HOLDOUT_VENTANAS.jsonl`)
     ANTES de computar P&L en `HOLDOUT A5`.
 """
+# K68: ajusta — roll_nt8 vía resumen por sesión, y se descarta toda ventana con empalme.
 from __future__ import annotations
 
 import datetime as dt

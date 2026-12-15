@@ -12,7 +12,7 @@ import forward_mensual as F  # noqa: E402
 
 
 def test_foto_no_se_reescribe():
-    existentes = sorted(F.DIR.glob("FOTO_*.json"))
+    existentes = sorted(F.DIR.glob("FOTO_[0-9]*.json"))
     assert existentes, "debe existir al menos una foto commiteada"
     mes = existentes[-1].stem.split("_")[1]
     with pytest.raises(SystemExit, match="no se reescribe"):

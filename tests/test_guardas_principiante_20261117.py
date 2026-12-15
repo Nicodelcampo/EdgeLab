@@ -108,7 +108,7 @@ def test_K32_el_validador_pide_lo_de_claude_md(tmp_path):
                      "Diagnóstico de mecanismo: no aplica — una sola regla\n"
                      "Frecuencia: 20 ops/mes; no hay variante más frecuente\n"
                      "Pregunta 1: R neto mensual en REP, BH sobre la familia\nPregunta 2: placebos de dirección y momento\n"
-                     "## Justificación económica / cómo podría refutarse\n")
+                     "## Justificación económica / cómo podría refutarse\n", encoding="utf-8")
     assert validar_preregistro(bueno, tmp_path, exigir_commit=False) == []
 
 

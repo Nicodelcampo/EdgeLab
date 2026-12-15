@@ -24,3 +24,5 @@ Sólo DESC 2018-01 .. 2026-09 (1.269 sesiones), minutos RTH 09:31–16:00 NY.
 Diagnóstico de mecanismo: la correlación sincrónica y la total son casi iguales, así que lo de 1 minuto no es artefacto de minutos sin
 operación sino rezago real de EMD.
 Frecuencia: no aplica.
+
+Lectura en dos preguntas: ¿gana? no aplica, no se midió P&L; ¿de dónde? EMD no adelanta a ES (t −0,08): no hay señal que operar.

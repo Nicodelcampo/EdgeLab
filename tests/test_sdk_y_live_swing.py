@@ -81,7 +81,8 @@ def test_live_swing_senales_y_boleta():
     }
     bol_11 = construir_boleta_nucleo3p(20000.0, "etf", fake_sen_11)
     assert any(o["pata"] == "IBS_11ETF" and o["nocional_usd"] > 0 for o in bol_11["ordenes"]) and bol_11["sgov_tbills_usd"] >= 0.0
-    assert any(o["pata"] == "CRIPTO_TAKER_7D" and "LARGO" in o["accion"] and o["nocional_usd"] == 625.0 for o in bol_11["ordenes"])
+    assert any(o["pata"] == "CRIPTO_TAKER_7D" and "LARGO" in o["accion"] for o in bol_11["ordenes"])
+    assert all(o["nocional_usd"] == 0.0 for o in bol_11["ordenes"] if o["pata"] == "CRIPTO_TAKER_7D")   # pista: peso 0
     bol_f = construir_boleta_nucleo3p(20000.0, "futuros", fake_sen)
     assert any("Capital < $75k" in a for a in bol_f["advertencias"])
 
@@ -110,3 +111,14 @@ def test_forward_nucleo3p_auto_kaggle_cli():
     out = FN.evaluar_eproceso_desde_series({"IBS_US2": pd.Series(0.01, index=idx)}, "20261015")
     assert out["patas"]["IBS_US2"]["n_dias"] == 10
     assert out["patas"]["IBS_US2"]["estado"] in ("EDGE", "SIN_DECIDIR", "SUSPENDER_FUTILIDAD", "SUSPENDER_DRAWDOWN")
+
+
+def test_tope_conjunto_de_riesgo_ibs():
+    from edgelab.live_swing.sizing_boleta import limitar_riesgo_ibs
+    o = [{"pata": "IBS_US2", "contratos": 3, "riesgo_usd": 900.0}, {"pata": "IBS_11ETF", "nocional_usd": 50000.0, "riesgo_usd": 600.0},
+         {"pata": "TEMPORADA_INTL4", "nocional_usd": 1000.0, "riesgo_usd": 5000.0}]
+    f = limitar_riesgo_ibs(o, 100000.0)
+    assert f == 1000.0 / 1500.0
+    assert sum(x["riesgo_usd"] for x in o[:2]) <= 1000.0 and o[0]["contratos"] == 2 and o[2]["riesgo_usd"] == 5000.0
+    chico = [{"pata": "IBS_US2", "nocional_usd": 100.0, "riesgo_usd": 5.0}]
+    assert limitar_riesgo_ibs(chico, 100000.0) == 1.0 and chico[0]["nocional_usd"] == 100.0

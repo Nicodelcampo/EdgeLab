@@ -4,6 +4,7 @@ Pre-registro: `docs/research/agt_tier1_20261214/PREREGISTRO.md` (`AGT_TIER1_LITE
 Estrictamente bloque `DESC` de A5 sobre ES, NQ, YM y RTY (`leer_m1nt8`, K68 y costos canónicos).
 Cero lectura de `REP`, `HOLDOUT` ni `TERMINAL >= 2026-10-01`.
 """
+# K68: ajusta — `ajustar_m1_k68` (indicadores_agt_lite) corrige el empalme con roll_nt8.
 from __future__ import annotations
 
 import json

@@ -4,6 +4,7 @@ metadatos declarados. Salidas en docs/research/filtros_masivos_20261212/: UNIVER
 
   python tools/filtros_masivos_universo.py
 """
+# K68: excluye — no lee precios; sólo nombra la ruta en los metadatos.
 from __future__ import annotations
 import csv, json, collections
 from pathlib import Path

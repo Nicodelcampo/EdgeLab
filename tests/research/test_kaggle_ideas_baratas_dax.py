@@ -39,8 +39,10 @@ def _fixture(path: Path, desde="2016-01-04", hasta="2016-12-30", extra=("2026-10
 def test_lotes_6_y_7_no_cambian():
     L6 = _tool("kaggle_ideas_baratas_desc_20261212")
     h = lambda s: hashlib.sha256(s.encode()).hexdigest()
-    assert h(L6.armar("DESC")) == "c1e5ed98ae143fca427a38b756bbb0adba1d303d3fb10d256655ebe42f865456"
-    assert h(L6.armar("REP")) == "fb017caa8632514a86c0b0fea2bf07809232bdd593c9d0fdc1f46619c7c2a8bf"
+    # 2026-12-15: el catálogo embebido sumó condiciones_perfil_y_rvol (fff6e34e2), que estos lotes no llaman. Con el catálogo de
+    # f724d8285 el script da los hashes anteriores (c1e5ed98…, fb017caa…): las reglas y los resultados publicados no cambian.
+    assert h(L6.armar("DESC")) == "038b8a9cc655338c7ee91d5e13857d51e4cd645284792b65315bd72d085d914a"
+    assert h(L6.armar("REP")) == "86673756fd8967d26205d88fe11c53051564f595f8cf49125406060b56ffde7e"
 
 
 def test_celdas_y_friccion_declaradas():

@@ -12,6 +12,7 @@ Gobernanza:
   - K68 (`roll_nt8`) excluye ventanas con empalme en `ZN`/`ZB`/`GC`.
   - K33 declarado en `PREREGISTRO.md` (`costos.estimados_permitidos`).
 """
+# K68: ajusta — roll_nt8 vía resumen por sesión, y se descarta toda ventana con empalme.
 from __future__ import annotations
 
 import datetime as dt

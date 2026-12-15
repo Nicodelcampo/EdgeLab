@@ -8,6 +8,7 @@ Pre-registro: `docs/research/agt_profundizacion_20261214/PREREGISTRO.md` (`3` pr
 Estrictamente `DESC (< 2026-04-01)` primero; `REP` se lee UNA sola vez únicamente para pruebas que superen BH (`q=0.10`) y placebo en `DESC`.
 `HOLDOUT` y `TERMINAL >= 2026-10-01` jamás tocados.
 """
+# K68: ajusta — `ajustar_m1_k68` (indicadores_agt_lite) corrige el empalme con roll_nt8.
 from __future__ import annotations
 
 import json

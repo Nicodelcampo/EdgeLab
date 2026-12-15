@@ -1,9 +1,12 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-11
+**Fecha:** 2026-12-15
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-11
-**Último cambio de estado (2026-12-11):** plan de Nico en `docs/research/HANDOFF_PLAN_NICO_20261211.md`: búsqueda a ciegas congelada
+**Corte:** 2026-12-15
+**Último cambio de estado (2026-12-15):** CI reparado; XS_TAKER_FLOW_7D_DB pasa a pista con peso 0; todo IBS comparte un tope de riesgo
+del 1 %; el IBS en ETF le gana al control de exposición pero exige operar al cierre (`docs/research/ibs_ejecucion_real_20261215/RESULTADO.md`);
+mapa de canastas por prop en `docs/research/PROPS_ALTERNATIVAS_20261215.md`. Siguen 0 edges promovidos.
+**Anterior (2026-12-11):** plan de Nico en `docs/research/HANDOFF_PLAN_NICO_20261211.md`: búsqueda a ciegas congelada
 (punto 1, `docs/research/tasa_base_fuentes_20261211/RESULTADO.md`); grafo de integridad, pre-registro e índices por script; carteras
 v2, v3 y B fuera de lo vigente por refutadas.
 **Rama viva:** `foundation/f0b-compatibility-probe` (y `main`, avanzadas juntas el 2026-12-11 sin reescribir historia). Las ramas que

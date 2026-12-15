@@ -1,4 +1,5 @@
 """Lectores seguros de datos locales (< 2026-10-01) y registro de datasets."""
+# K68: ajusta — roll_nt8 vía CC.saltos_por_empalme; la columna `empalme` marca la sesión para que el consumidor la excluya.
 from __future__ import annotations
 
 import json

@@ -18,3 +18,5 @@ Estado: RESULTADO de `PREREGISTRO_COMBINADOS_REP.md` (una lectura, pesos congela
   cualquier dinero: forward en papel, y decidir si se gasta el HOLDOUT A5 de RQ5 (decisión pendiente de Nico desde F-RQ5-REGIMEN-ROBUSTO).
 
 Frecuencia: RQ5 1.892 ops en REP (52% tomadas), ZB-NQ 82 ops (19 tomadas), TT-NQ 94 ops (~1–4 ops/mes filtradas).
+
+Lectura en dos preguntas: ¿gana? RQ5 filtrada es positiva en REP (Sharpe 0,59) sin prueba propia contra cero; ¿de dónde? del filtro, contra placebo de igual cobertura (p 0,063, BH q 0,10 de 3); ZB-NQ sin peso y TT-NQ refutada.

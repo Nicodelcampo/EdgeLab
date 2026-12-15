@@ -18,3 +18,5 @@ Estado: RESULTADO de `PREREGISTRO_REP_T_NOCHE.md` (una lectura). Datos: `RESULTA
   parámetro explícito `bloque="REP"` (nunca HOLDOUT, con test) y esta es la única lectura.
 
 Frecuencia: T-NQ en REP (~8–15 ops/mes totales, ~35–40% excluidas por noche estrecha; R/mes neto negativo sin el filtro).
+
+Lectura en dos preguntas: ¿gana? NO: −0,033 R por operación en REP; ¿de dónde? el filtro tampoco separa (+0,034 R contra placebo, p 0,32).

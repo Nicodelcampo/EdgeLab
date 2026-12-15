@@ -1982,3 +1982,12 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP de la combinación en RQ5, ZB-NQ y TT-NQ; combinación con regularización (menos filtros) en vez de votación.
 - **MEDIDO (2026-12-12):** FILTROS_MASIVOS_COMBINADOS_REP: RQ5 con votación de filtros congelada CONFIRMA en REP (Sharpe 0,09→0,59, p 0,063, BH de 3); ZB-NQ CONFIRMA sin peso (19 ops tomadas); TT-NQ REFUTA. `RESULTADO_COMBINADOS_REP.md`.
 - **NO MEDIDO:** RQ5 filtrada en forward y en HOLDOUT A5; versión con menos filtros.
+
+## 2026-12-13 a 2026-12-15 — IBS, temporada, cripto y ejecución
+- **MEDIDO (12-13):** HOLDOUT A5 de IBS: YM +0,219 R (q 0,015, n 92), RTY +0,237 R (q 0,033, n 38), EMD +0,101 R (p 0,17, NO_CONFIRMA). DONCH-GC −0,046 R (REFUTADA). `holdout_a6_ibs_donch_20261212/`.
+- **MEDIDO:** IBS antes de 2006 negativo en el conjunto global. HOLDOUT de TEMPORADA_INTL4 M1: Sharpe 1,75, p 0,003 (una prueba efectiva: mismas semanas). En TEMPORADA_US4 el momento aporta sólo +0,016 R: casi todo es exposición.
+- **MEDIDO:** DIVERSIFICACION_ORT HOLDOUT 0/5; PRE_FOMC_NO_EQUITY_6 HOLDOUT +0,005 R (refutada); AGT tier 1 0/4; AGT NO_EQUITY_LAT_SWING_5D REP +0,20 R, p 0,11 (sin confirmar); FLUJOS_PRIMAS 0/3; canastas T2 0/29.
+- **MEDIDO (12-14):** cripto neutral 4h/1d, baja rotación y ortogonal: 0/8 en DESC. XS_TAKER_FLOW_7D_DB: DESC q 0,135, REP p 0,09–0,13, HOLDOUT Sharpe 1,01 (p 0,093) a 0 pb y 0,88 (p 0,127) a 10 pb. **PISTA con peso 0** desde el 12-15.
+- **MEDIDO (12-14):** IBS U20 en 11 ETF: Sharpe DESC 0,98, REP 0,90, HOLDOUT 1,44 (2.018 ops). Peor mes −56,6 R. Cobertura de cola con bonos/oro o VIX: 0/2.
+- **MEDIDO (12-15):** IBS_EJECUCION_REAL: el IBS en ETF le gana al control de exposición desde 2009 aun entrando a la apertura (+0,052 R, p 0,031; DESC solo p 0,15); en futuros, señal a las 15:50 conserva el 105 %. `ibs_ejecucion_real_20261215/RESULTADO.md`.
+- **NO MEDIDO:** IBS en ETF con señal intradía propia (faltan datos M1 de ETF); CRIPTO_COMBO con universo, costos y límites de una prop cripto; IBS + TEMPORADA + PRE_FOMC en FTMO Swing con swap por noche; Primas con swap de CFD.

@@ -28,6 +28,7 @@ def plantilla_maestra(root: Path | None = None) -> str:
         "",
         f"> **North Star (`docs/NORTH_STAR.md`)** · `SHA256-BODY-ABOVE`: `{ns}`.",
         "> **Snapshot vivo (<=150 líneas):** `docs/ESTADO_VIVO.md` · **SDK 1 página:** `docs/SDK_QUICKSTART.md` · **Recursos:** `docs/RECURSOS_EDGELAB.md`.",
+        "> **Estado y pendientes:** `docs/ESTADO_Y_PENDIENTES.md`.",
         "> **Protocolo completo:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` · **Guardas K:** `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.",
         "> **Cartera operativa:** `docs/cartera/EDGES_PROBABLES.md` · **Datasets locales:** `config/datasets_locales.json`.",
         "> **Rama viva:** `foundation/f0b-compatibility-probe` (siempre `git fetch` + integrar cambios antes de `push`).",

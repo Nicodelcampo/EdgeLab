@@ -7,6 +7,7 @@ Pre-registro: docs/research/filtros_masivos_20261212/PREREGISTRO_LOTE1.md. Motor
 Lee sólo sesiones DESC de A5 (precios M1 de NT8, VIX de CBOE, DIX/GEX de SqueezeMetrics): las filas de otros bloques se descartan
 por fecha antes de leer valores. Las operaciones son las `OPS_*_DESC.csv.gz` ya publicadas por ATH-PLANTILLAS (no se simula nada).
 """
+# K68: ajusta — roll_nt8 vía CC.saltos_por_empalme antes del resumen por sesión.
 from __future__ import annotations
 
 import argparse

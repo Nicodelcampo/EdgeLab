@@ -332,8 +332,52 @@ def apto(eventos_efectivos_mes) -> str:
     if eventos_efectivos_mes >= 1:
         return 'solo_canasta_amplia'
     return 'raro'
+CONDICIONES_PERFIL_RVOL = {'vm_dir_neg': _c('perfil_volumen', 'cierre_previo', 'sesión previa con 70% Value Area migrando abajo (vm_dir == -1)', '', ''), 'vm_dir_pos': _c('perfil_volumen', 'cierre_previo', 'sesión previa con 70% Value Area migrando arriba (vm_dir == +1)', '', ''), 'shape_b': _c('perfil_volumen', 'cierre_previo', 'perfil RTH previo en forma b (POC en 40% inferior, volumen concentrado abajo)', '', ''), 'shape_P': _c('perfil_volumen', 'cierre_previo', 'perfil RTH previo en forma P (POC en 40% superior, volumen concentrado arriba)', '', ''), 'shape_I': _c('perfil_volumen', 'cierre_previo', 'perfil RTH previo delgado tipo I (VA <= 35% del rango y rango >= media 10d)', '', ''), 'tod_rvol_pico_prev': _c('volumen_horario', 'cierre_previo', 'sesión previa presentó barra M15 con RVOL estacional >= 2,0x su hora reloj', '', '')}
+
+def condiciones_perfil_y_rvol(M: pd.DataFrame, tick_size: float=0.25, row_ticks: int=4, saltos_empalme: dict | None=None) -> pd.DataFrame:
+    from edgelab.research.indicadores_agt_lite import calcular_tod_rvol, perfil_rth_diario
+    cols = list(CONDICIONES_PERFIL_RVOL)
+    if M.empty:
+        return pd.DataFrame(columns=cols)
+    idx = pd.DatetimeIndex(M.index)
+    fe = fecha_operativa(idx)
+    adj = M.copy()
+    adj['fecha'] = fe
+    if saltos_empalme:
+        u_fe = np.unique(fe)
+        offs = np.zeros(len(u_fe), dtype=float)
+        for f_s, salto in saltos_empalme.items():
+            j = np.searchsorted(u_fe, int(f_s))
+            if j < len(u_fe) and u_fe[j] == int(f_s):
+                offs[:j] += float(salto)
+        fmap = dict(zip(u_fe.tolist(), offs.tolist()))
+        arr_o = np.array([fmap[int(f)] for f in fe], dtype=float)
+    else:
+        arr_o = np.zeros(len(adj), dtype=float)
+    for k in ('o', 'h', 'l', 'c'):
+        adj[f'{k}_adj'] = adj[k].to_numpy(float) + arr_o
+    prof = perfil_rth_diario(adj, tick_size=float(tick_size), row_ticks=int(row_ticks), corte_min=959, col_precios=('o_adj', 'h_adj', 'l_adj', 'c_adj'))
+    tod = calcular_tod_rvol(adj, tf_min=15, sesiones=10, min_muestras=5, high_x=2.0, col_precios=('o_adj', 'h_adj', 'l_adj', 'c_adj'))
+    u_all = np.unique(fe)
+    out = pd.DataFrame(np.nan, index=pd.Index(u_all, name='fecha'), columns=cols, dtype=float)
+    if not prof.empty:
+        p = prof.set_index('fecha').reindex(u_all)
+        vm = p['vm_dir'].shift(1)
+        sh = p['shape'].shift(1)
+        ok_vm = vm.notna()
+        ok_sh = sh.isin(['I', 'P', 'b', 'D', '?'])
+        out['vm_dir_neg'] = np.where(ok_vm, (vm == -1).astype(float), np.nan)
+        out['vm_dir_pos'] = np.where(ok_vm, (vm == 1).astype(float), np.nan)
+        out['shape_b'] = np.where(ok_sh, (sh == 'b').astype(float), np.nan)
+        out['shape_P'] = np.where(ok_sh, (sh == 'P').astype(float), np.nan)
+        out['shape_I'] = np.where(ok_sh, (sh == 'I').astype(float), np.nan)
+    if not tod.empty:
+        rth_tod = tod[(tod['slot'] >= 570) & (tod['slot'] <= 955)]
+        pico_d = rth_tod.groupby('fecha')['sig_high'].any().reindex(u_all).shift(1)
+        out['tod_rvol_pico_prev'] = np.where(pico_d.notna(), pico_d.astype(bool).astype(float), np.nan)
+    return out
 '''
-HUELLAS = ['795de1ad5b62f336', '8266d74c0cb20bce', 'e38d524beedbd59c']
+HUELLAS = ['795de1ad5b62f336', '8266d74c0cb20bce', '92e38779618c2321']
 
 import datetime as dt, glob, json, os, sys, time, types
 import numpy as np, pandas as pd, pyarrow as pa, pyarrow.dataset as pds, pyarrow.parquet as pq

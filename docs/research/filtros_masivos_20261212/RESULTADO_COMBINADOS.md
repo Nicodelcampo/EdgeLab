@@ -21,3 +21,5 @@ Estado: RESULTADO de `PREREGISTRO_COMBINADOS.md`. Tabla completa: `RESULTADO_COM
   no tienen REP leído en FILTROS_MASIVOS.
 
 Frecuencia: 34 series evaluadas (~5–30 ops/mes por serie); T-NQ 43%, RQ5 60%, ZB-NQ 28%, TT-NQ 27% de ops conservadas en votación fuera de muestra DESC.
+
+Lectura en dos preguntas: ¿gana? NO_CONFIRMA: 0 de 34 por BH; ¿de dónde? el placebo da 4 series con p < 0,05 contra 1,7 esperadas: pista, no evidencia.

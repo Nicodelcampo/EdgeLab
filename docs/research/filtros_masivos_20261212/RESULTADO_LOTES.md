@@ -19,3 +19,5 @@ vieja (p mínimo ~1/150) está descartada y guardada como `DESCARTADA_ROTACION_*
   leído una vez en REP. No se toca HOLDOUT.
 
 Frecuencia: la de cada serie madre (ver CELDAS_*). Diagnóstico de mecanismo: diferencia con − sin contra placebo de igual cobertura.
+
+Lectura en dos preguntas: ¿gana? NO_CONFIRMA: 0 filtros por BH en los lotes 1 y 3; ¿de dónde? no aplica, sin nominados (el lote 1 es igual al ruido y la rotación del lote 3 es una sola pista dependiente).

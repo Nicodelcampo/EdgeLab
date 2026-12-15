@@ -8,6 +8,7 @@ Gobernanza:
     ANTES de calcular P&L de `HOLDOUT A5`.
   - Pre-registro: `docs/research/holdout_a6_ibs_donch_20261212/PREREGISTRO.md`.
 """
+# K68: ajusta — roll_nt8 vía resumen por sesión (ventana con empalme descartada); DONCH usa ath_plantillas.cargar, que ajusta.
 from __future__ import annotations
 
 import datetime as dt
