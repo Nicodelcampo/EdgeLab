@@ -1315,7 +1315,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (137)
+## NO_REPETIR (139)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1444,6 +1444,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES (M1 NT8), DESC
   - Siguiente: La salida de fábrica queda. El momentum de la última media hora no sirve ni como entrada (F-EOD-MOM-M1-FRICCION) ni como salida.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_INTRADIA_DESC.json`, `docs/research/ideas_baratas_20261212/PREREGISTRO_LOTE9.md`
+- **Eventos diarios por moneda en perpetuos cripto del top 20 con tenencia de 3-5 días: rebote tras caída diaria > 2,5σ, continuación tras subida diaria > 2,5σ y ruptura tras compresión de 5 días** (`F-CRIPTO-INTERDIA-EVENTO-RUIDOSO`, 2026-12-12, CRIPTO_INTERDIA_20261212)
+  - Efecto: DESC 39 meses: bruto 119, 67 y 74 pb contra costo 14 pb (pasan la puerta) pero t mensual 0,61, 0,40 y 0,32; p_info 0,25-0,37. En la caída y la subida el placebo gana 122 y 149 pb por mes: el bruto es mayormente exposición larga. Compresión-ruptura: placebo 7 pb/mes, 75 % de meses positivos, pero sólo 3,8 operaciones por mes.
+  - Dónde: tools/kaggle_cripto_interdia.py D1, D2, D4
+  - Siguiente: No repetir con estos umbrales y tenencias. Lo que cambiaría esto: compresión-ruptura con un universo mucho mayor (top 100) o cubierta con BTC para quitar la exposición, con pre-registro propio
+  - Evidencia: `docs/research/cripto_interdia_20261212/RESULTADO.md`, `docs/research/cripto_interdia_20261212/RESULTADO.json`
+- **Reversión del fin de semana, racha de tres semanas, alts rezagadas tras día fuerte de BTC y volumen extremo con cierre en el extremo, en perpetuos cripto del top 20** (`F-CRIPTO-INTERDIA-SIN-BRUTO`, 2026-12-12, CRIPTO_INTERDIA_20261212)
+  - Efecto: DESC: fin de semana bruto 12 pb contra 14 de costo; racha semanal −126 pb; alts rezagadas −279 pb (siguen rezagadas, 17 % de meses positivos); volumen extremo −319 pb con 32 eventos. Ninguna pasa la puerta.
+  - Dónde: tools/kaggle_cripto_interdia.py D3, D5, D6, D7
+  - Siguiente: No repetir. Lo que cambiaría esto: continuación del residuo de alts frente a BTC (signo contrario de D5) como hipótesis nueva con pre-registro propio
+  - Evidencia: `docs/research/cripto_interdia_20261212/RESULTADO.md`, `docs/research/cripto_interdia_20261212/RESULTADO.json`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
@@ -2005,7 +2015,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (17)
+## SIN_FACTOR (18)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -2039,6 +2049,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: USDJPY, EURJPY, GBPJPY, AUDJPY, DAX, CAC (M1 Dukascopy), DESC A5 2006–2026, tenencias de 3 a 10 sesiones
   - Siguiente: Campaña cerrada. Antes de mandar al papel la forma simple de SHOCK_REV_K3 en el yen (comprar tras una sesión de rango expandido, con swap restado), correr el placebo de momento recortado a los años con datos de cada mercado como diagnóstico declarado. No repetir EXTREMO10 K5/K10 en Europa ni FUERA_RANGO K10 en el yen.
   - Evidencia: `docs/research/e0_canastas_t2_20261212/RESULTADO_LOTE_B.md`, `docs/research/e0_canastas_t2_20261212/ADENDA_LOTE_B.md`, `docs/research/e0_canastas_t2_20261212/PREREGISTRO.md`
+- **Tanda 3 de ideas baratas en cripto: reversión del hueco de fin de semana de CME (K3) en las mayores y corto a listados nuevos del top-25** (`F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR`, 2026-12-12, agente)
+  - Efecto: Hueco CME: 46 domingos DESC con hueco mayor a 1,5 %, neto −0,86 % por evento (t −0,84), va en contra de la regla; sin potencia para NO_GANA, descartada por no tener prior económico. Listados: 0 eventos porque el universo ordena por volumen de 30 días y un listado nuevo no entra al top-25 en su primer mes.
+  - Dónde: Cripto PIT de desarrollo (Kaggle), meses DESC
+  - Siguiente: No gastar REP en ninguna. Si se retoma el corto a listados, va como idea nueva con otra ventana de universo, su propio pre-registro y su propio conteo.
+  - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_T3_DESC.md`, `docs/research/ideas_baratas_20261212/PREREGISTRO_T3.md`
 - **El contexto de otros clusters grandes (obstáculo adelante, el más nuevo, huella) no modula el rebote D0; respaldo, confluencia y densidad no tienen población con clusters tan escasos** (`F-HFT-CONTEXTO-CLUSTERS-GRANDES-REV`, 2026-12-11, sesion)
   - Efecto: 0 de 3 probadas nominadas (diferencias −0,06…+0,04, MDE 0,11–0,16); respaldo ≥2 y confluencia: 0 eventos. | Revisión 2026-12-11: no estaba refutado: con MDE 0,11–0,16 la prueba no veía efectos de 0,10 R, y dos de las variables no tuvieron eventos. Se miró sin potencia; no es un descarte.
   - Dónde: NQ y ES, clusters del E0-b, DESC

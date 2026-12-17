@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-456 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+457 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -89,6 +89,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_COMBO_HOLDOUT_A5` |  | CRIPTO_BUILDER_V2_PRE2021, CRIPTO_BUILDER_4H_PRE2021 | 1 | — | — | F-CRIPTO-COMBO-AL-LIBRO (PISTA_VIVA); F-CRIPTO-COMBO-HOLDOUT-A5 (PISTA_VIVA); F-DONCH-CRIPTO-M1 (EN_SEGUIMIENTO) | `cripto_combo_holdout_a5_20261205` |
 | `CRIPTO_FUNDING_CARRY_PIT` | 2026-11-28 | CRIPTO_BINANCE | 4 | — | — | F-CRIPTO-FUNDING-CARRY-PIT (NO_REPETIR) | `cripto_funding_carry_20261127` |
 | `CRIPTO_HIBRIDO_V31D_V24H` |  | CRIPTO_BUILDER_V3, CRIPTO_BUILDER_FLUJO_4H, CRIPTO_BUILDER_FLUJO_V2 | 1 | — | — | — | — |
+| `CRIPTO_INTERDIA` |  | — | 7 | — | — | — | — |
 | `CRIPTO_INTRADIA` |  | — | 9 | — | — | — | — |
 | `CRIPTO_MICROESTRUCTURA_PIT` | 2026-11-28 | CRIPTO_BINANCE, CRIPTO_ORDERFLOW_PIT | 5 | — | — | F-CRIPTO-MICROESTRUCTURA-PIT (PISTA_VIVA) | `cripto_microestructura_20261128` |
 | `CRIPTO_MN_4H1D_20261214` |  | — | 3 | — | — | — | — |
@@ -225,7 +226,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `IDEAS_BARATAS_T2` |  | — | 101 | — | — | — | — |
 | `IDEAS_BARATAS_T3` |  | — | 3 | — | — | — | — |
 | `IDEAS_BARATAS_T4` |  | — | 87 | — | — | — | — |
-| `IDEAS_BARATAS_VARIANTES_L9` | 2026-12-12 | IDEAS_BARATAS_T1, CARRIL2_A5, ATH_PLANTILLAS | 34 | — | — | F-IBS-DAX-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-REP (PISTA_VIVA); F-IBS-U20-YM-DESC (PISTA_VIVA); F-PRE-FOMC-MANANA-NO (NO_REPETIR); F-SALIDA-CON-EL-DIA-NULA (NO_REPETIR); F-TEMPORADA-RESULTADOS-VARIANTES-NO (NO_REPETIR); F-TRZ-MICROS-ES-YM-COSTO-R (NO_REPETIR) | `ideas_baratas_20261212` |
+| `IDEAS_BARATAS_VARIANTES_L9` | 2026-12-12 | IDEAS_BARATAS_T1, CARRIL2_A5, ATH_PLANTILLAS | 34 | — | — | F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR (SIN_FACTOR); F-IBS-DAX-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-DESC (PISTA_VIVA); F-IBS-INDICES-TRANSFIERE-REP (PISTA_VIVA); F-IBS-U20-YM-DESC (PISTA_VIVA); F-PRE-FOMC-MANANA-NO (NO_REPETIR); F-SALIDA-CON-EL-DIA-NULA (NO_REPETIR); F-TEMPORADA-RESULTADOS-VARIANTES-NO (NO_REPETIR); F-TRZ-MICROS-ES-YM-COSTO-R (NO_REPETIR) | `ideas_baratas_20261212` |
 | `IF_HACIA_LUX_CFD_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_CFD_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA_CFD | 472416 | 1 | IFH-LUX-CFD-NQ-R: SIN_CANDIDATAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_LUX_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA | 472406 | 1 | IFH-LUX-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_RACIMOS_NQ` | 2026-11-03 | INTENTO_FALLIDO_RACIMOS_NQ, U1_RACIMOS_GRILLA_NQ, AREAS_EXP_1_CRUZADO | 472396 | 1 | IFH-RACIMOS-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
