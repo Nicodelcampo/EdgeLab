@@ -3699,6 +3699,23 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "SOM_SIN_TRAIL_REP": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "REP_20261212",
+     "p": 0.944152792360382,
+     "nivel": 0.010937333410740489,
+     "rechazo": false
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -6973,6 +6990,16 @@
    "t": 1,
    "familia": "PICOS_DEFENDIDOS_NQ",
    "run_id": "PICOS-DEFENDIDOS-NQ/oos"
+  },
+  "SOM_SIN_TRAIL_REP::REP_20261212": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.944152792360382,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 2,
+   "t": 1,
+   "familia": "SOM_SIN_TRAIL_REP",
+   "run_id": "REP_20261212"
   }
  },
  "reservas": {
