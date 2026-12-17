@@ -1325,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (145)
+## NO_REPETIR (146)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1344,6 +1344,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: cripto_s3_rep_20261217 (Kaggle, data.binance.vision 1 h)
   - Siguiente: No buscar variantes de umbral o tenencia sobre este rebote: la réplica lo da negativo en bruto. La canasta cripto sigue siendo el CRIPTO_COMBO congelado
   - Evidencia: `docs/research/cripto_s3_rep_20261217/RESULTADO.md`
+- **Compra de índices US (micros) 01:30–03:30 NY tras una sesión regular en el tercio más bajo (Boyarchenko, Larsen y Whelan 2023)** (`F-DERIVA-APERTURA-EUROPEA-APAGADA`, 2026-12-17, DERIVA_APERTURA_EUROPEA_20261217)
+  - Efecto: DESC 2007–2026: neto −0,0961 R (t −2,41); bruto 0,1304 contra costo 0,2265; mecanismo presente (p placebo 0,0025) pero bruto 2022–2026 −0,0217
+  - Dónde: deriva_apertura_europea_20261217 (NT8 M1 ES/NQ/YM/RTY)
+  - Siguiente: No probar otras ventanas ni umbrales: el bruto reciente es ≈ 0. Junto con F-EOD-MOM-M1-FRICCION, las dos candidatas intradía del DR1 quedan cerradas
+  - Evidencia: `docs/research/deriva_apertura_europea_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

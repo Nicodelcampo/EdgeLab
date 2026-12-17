@@ -1,0 +1,74 @@
+{
+ "titulo": "Deriva de índices US en la apertura europea tras una venta: el efecto existe pero se apagó y no paga el micro",
+ "fecha": "2026-12-17",
+ "campania": "DERIVA_APERTURA_EUROPEA_20261217",
+ "familia": "DERIVA_APERTURA_EUROPEA",
+ "veredicto": "{{veredicto}}: las dos reglas dan neto negativo en DESC (VENTA_DIA {{DESC/VENTA_DIA/neto}} R, t mensual {{DESC/VENTA_DIA/t_mes}}; VENTA_ULTIMA_HORA {{DESC/VENTA_ULTIMA_HORA/neto}} R, t {{DESC/VENTA_ULTIMA_HORA/t_mes}}). No se abre REP.",
+ "gana": "No. Bruto {{DESC/VENTA_DIA/bruto}} R contra costo de micros {{DESC/VENTA_DIA/costo}} R por operación, unas {{DESC/VENTA_DIA/ops_mes}} operaciones por mes.",
+ "de_donde": "La condición sí informa: los días sin venta el mismo tramo deja {{DESC/VENTA_DIA/placebo_neto}} R neto y la regla le gana con p de placebo {{DESC/VENTA_DIA/p_placebo}}. Pero el bruto cae por época: 2008–2014 {{epoca/VENTA_DIA/2008-2014/bruto}}, 2015–2021 {{epoca/VENTA_DIA/2015-2021/bruto}}, 2022–2026 {{epoca/VENTA_DIA/2022-2026/bruto}} R.",
+ "tablas": [
+  {
+   "titulo": "DESC A5, R por operación (1 R = desvío de 120 sesiones del tramo 01:30–03:30)",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "VENTA_DIA",
+     "{{DESC/VENTA_DIA/ops}}",
+     "{{DESC/VENTA_DIA/bruto}}",
+     "{{DESC/VENTA_DIA/costo}}",
+     "{{DESC/VENTA_DIA/neto}}",
+     "{{DESC/VENTA_DIA/neto_adverso}}",
+     "{{DESC/VENTA_DIA/t_mes}}",
+     "{{DESC/VENTA_DIA/p_placebo}}"
+    ],
+    [
+     "VENTA_ULTIMA_HORA",
+     "{{DESC/VENTA_ULTIMA_HORA/ops}}",
+     "{{DESC/VENTA_ULTIMA_HORA/bruto}}",
+     "{{DESC/VENTA_ULTIMA_HORA/costo}}",
+     "{{DESC/VENTA_ULTIMA_HORA/neto}}",
+     "{{DESC/VENTA_ULTIMA_HORA/neto_adverso}}",
+     "{{DESC/VENTA_ULTIMA_HORA/t_mes}}",
+     "{{DESC/VENTA_ULTIMA_HORA/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El mecanismo de Boyarchenko y otros aparece en nuestros datos: tras una venta, el tramo de la apertura europea rinde más que los otros días.",
+  "Se fue apagando: en 2022–2026 el bruto es ≈ 0, así que ni con el costo del mini alcanzaría hoy.",
+  "Con micros (lo que entra en una prop chica) el costo es ≈ 0,23 desvíos por operación: casi el doble del mejor bruto histórico promedio."
+ ],
+ "limites": [
+  "Spread nocturno de ES, NQ e YM no medido (se usó el canónico); el resultado es negativo también con el costo base.",
+  "Ventana 01:30–03:30 fija; no se buscaron otras horas para no convertir un nulo en grilla."
+ ],
+ "frecuencia": "{{DESC/VENTA_DIA/ops_mes}} operaciones por mes en cuatro mercados.",
+ "diagnostico": "dos reglas fijas, cero perillas.",
+ "k68": "excluye — sesiones con empalme de vencimiento afuera.",
+ "herramientas": [
+  "tools/deriva_apertura_europea_20261217.py"
+ ],
+ "factor": {
+  "id": "F-DERIVA-APERTURA-EUROPEA-APAGADA",
+  "estado": "NO_REPETIR",
+  "factor": "Compra de índices US (micros) 01:30–03:30 NY tras una sesión regular en el tercio más bajo (Boyarchenko, Larsen y Whelan 2023)",
+  "efecto": "DESC 2007–2026: neto {{DESC/VENTA_DIA/neto}} R (t {{DESC/VENTA_DIA/t_mes}}); bruto {{DESC/VENTA_DIA/bruto}} contra costo {{DESC/VENTA_DIA/costo}}; mecanismo presente (p placebo {{DESC/VENTA_DIA/p_placebo}}) pero bruto 2022–2026 {{epoca/VENTA_DIA/2022-2026/bruto}}",
+  "donde": "deriva_apertura_europea_20261217 (NT8 M1 ES/NQ/YM/RTY)",
+  "siguiente": "No probar otras ventanas ni umbrales: el bruto reciente es ≈ 0. Junto con F-EOD-MOM-M1-FRICCION, las dos candidatas intradía del DR1 quedan cerradas"
+ },
+ "episodios": "VENTA_DIA: {{episodios/VENTA_DIA}}",
+ "medido": "Deriva de la apertura europea tras una venta, ES/NQ/YM/RTY con costo de micros: neto {{DESC/VENTA_DIA/neto}} R (t {{DESC/VENTA_DIA/t_mes}}) en DESC; bruto 2022–2026 {{epoca/VENTA_DIA/2022-2026/bruto}} R. No pasa DESC.",
+ "no_medido": [
+  "Spread nocturno real de ES, NQ e YM a las 01:30–03:30 NY."
+ ]
+}

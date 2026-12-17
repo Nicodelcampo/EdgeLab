@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-466 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+467 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -112,6 +112,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CVGAP2_YM` | 2026-11-04 | CORREDOR_VOL_GAPS_ES | 933120 | 1 | CVGAP2-YM: INTEGRIDAD_FALLA | — | `cvgap2_20261104` |
 | `DEFENSIVO_NO_EQUITY_20261214` |  | — | 3 | — | — | — | — |
 | `DELTASWEEP_NQ` | 2026-11-14 | — | 111840 | — | — | F-DELTASWEEP-PATRONES (NO_REPETIR); F-DELTASWEEP-SEQ2-AM (EN_SEGUIMIENTO) | `deltasweep_20261114` |
+| `DERIVA_APERTURA_EUROPEA` |  | — | 2 | — | — | — | — |
 | `DIA_TENDENCIA_A5` |  | FUNDEDSYNC, GEX | 79 | — | — | — | — |
 | `DISCOVERY_GRID_SIGN_FLIP_MAXNULL` |  | — | 143579 | — | — | — | — |
 | `DIVERSIFICACION_MULTIACTIVO` |  | — | 13 | — | — | — | — |
