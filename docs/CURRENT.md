@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · NO_REPETIR · Revertir en la apertura de Londres una sesión asiática grande en euro y libra: se apagó y hoy pierde: NO_PASA_DESC: neto −0,0349 R por operación en DESC (t mensual −1,23). No se abre REP. (`docs/research/londres_revierte_asia_fx_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Régimen de gamma de los dealers como regla intradía propia (seguir con GEX bajo, revertir con GEX alto): no paga: NO_PASA_DESC: GEX_BAJO_SIGUE neto −0,1608 R (t mensual −1,31); GEX_ALTO_REVIERTE neto −0,1181 R (t −2,49). No se abre REP. (`docs/research/gex_regimen_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir en ZN/ZB el impulso del dato de las 08:30 hasta la tarde: no hay continuación: NO_PASA_DESC: neto −0,1732 R por operación en DESC (t mensual −4,47). No se abre REP. (`docs/research/impulso_0830_bonos_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Deriva posterior al FOMC en bonos y euro: seguir la reacción 10 sesiones no paga: NO_PASA_DESC: BONOS neto −0,1222 R (t mensual −1,23), EURO −0,111 R (t −0,81). No se abre REP. (`docs/research/post_fomc_deriva_20261217/RESULTADO.md`)
@@ -27,7 +28,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-17 · NO_REPETIR · S3 (rebote tras liquidación, cripto 1 h) en la réplica ampliada: NO_REPLICA: P1 da t −0,62 (p una cola 0,732) contra el umbral 1,2816, y el bruto no cubre el costo. P2 (aporte al combo) no se prueba por secuencia fija. (`docs/research/cripto_s3_rep_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Gas natural a favor del movimiento tras el informe de inventarios, con spread medido: NO_PASA_DESC: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer (`docs/research/ng_eia_continuacion_20261217/RESULTADO.md`)
-- 2026-12-17 · EN_SEGUIMIENTO · Gotobi en USDJPY: compra hacia el fixing de Tokio en días de pago, con bid/ask real: REPLICA según el criterio fijado, pero no se opera: la ganancia está en 2016–2021 y desde 2022 es casi cero. La versión que cierra dentro del día no pasa DESC (`docs/research/gotobi_usdjpy_20261217/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)

@@ -2023,3 +2023,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Sorpresa del dato contra el consenso (sólo se usó la reacción del precio). <!-- cierre:IMPULSO_0830_BONOS_20261217 -->
 - **MEDIDO (2026-12-17):** GEX_REGIMEN_INTRADIA_20261217: Régimen de GEX como dirección intradía en cuatro índices con micros: ambas reglas con neto negativo en DESC (−0,1608 y −0,1181 R). No pasa DESC. `gex_regimen_intradia_20261217/RESULTADO.md`. <!-- cierre:GEX_REGIMEN_INTRADIA_20261217 -->
 - **NO MEDIDO:** GEX como filtro de tamaño o de stop (magnitud del día) en una regla ya viva. <!-- cierre:GEX_REGIMEN_INTRADIA_20261217 -->
+- **MEDIDO (2026-12-17):** LONDRES_REVIERTE_ASIA_FX_20261217: Reversión de la extensión asiática en la apertura de Londres, 6E/6B: neto −0,0349 R (t −1,23) en DESC; bruto 2022–2026 −0,0746 R. No pasa DESC. `londres_revierte_asia_fx_20261217/RESULTADO.md`. <!-- cierre:LONDRES_REVIERTE_ASIA_FX_20261217 -->
+- **NO MEDIDO:** Asia con noticias frente a Asia sin noticias. <!-- cierre:LONDRES_REVIERTE_ASIA_FX_20261217 -->

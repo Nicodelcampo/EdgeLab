@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1095 scripts.
+1096 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -669,6 +669,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/l2_phase2_info.py` | L2 Fase 2 — informacion condicional del libro tras la latencia (GC 08-26, pre-holdout). |
 | `tools/l2_public_pilot.py` | P0: exploratory BTC minute-flow proxies; no strategy or fill simulation. |
 | `tools/literatura.py` | Búsqueda de literatura para EdgeLab con APIs oficiales y gratuitas (no Google Scholar: sus términos prohíben el |
+| `tools/londres_revierte_asia_fx_20261217.py` | LONDRES_REVIERTE_ASIA_FX_20261217: en 6E y 6B, opera en contra de una sesión asiática grande (18:00 → 03:00 NY) desde 03:05 hasta 09:30 |
 | `tools/lote10_mecanismos_desc.py` | LOTE10: de qué pieza sale la ganancia bruta de T, R, Z, SOM y Franklin en NQ, y si V tiene curva estable en algún mercado. Sólo DESC |
 | `tools/lote10_regimen.py` | Lectura de régimen (desde 2020-01-01) de los lotes 9 y 10, sólo DESC, desde las operaciones que dejaron sus cuadernos de Kaggle. |
 | `tools/lote10_som_rep.py` | SOM sin trailing en los meses REP de HOLDOUT-A5 (pre-registro docs/research/mecanismos_trz_20261212/PREREGISTRO_SOM_REP.md). |

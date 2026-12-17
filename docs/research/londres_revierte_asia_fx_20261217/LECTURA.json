@@ -1,0 +1,39 @@
+{
+ "titulo": "Revertir en la apertura de Londres una sesión asiática grande en euro y libra: se apagó y hoy pierde",
+ "fecha": "2026-12-17",
+ "campania": "LONDRES_REVIERTE_ASIA_FX_20261217",
+ "familia": "FX_LONDRES_REVERSION",
+ "veredicto": "{{veredicto}}: neto {{DESC/LONDRES_REVIERTE_ASIA/neto}} R por operación en DESC (t mensual {{DESC/LONDRES_REVIERTE_ASIA/t_mes}}). No se abre REP.",
+ "gana": "No. Bruto {{DESC/LONDRES_REVIERTE_ASIA/bruto}} R contra costo {{DESC/LONDRES_REVIERTE_ASIA/costo}} R, unas {{DESC/LONDRES_REVIERTE_ASIA/ops_mes}} operaciones por mes.",
+ "de_donde": "No es la extensión asiática: los días con Asia chica la misma operación deja {{DESC/LONDRES_REVIERTE_ASIA/placebo_neto}} R (p de placebo {{DESC/LONDRES_REVIERTE_ASIA/p_placebo}}). El bruto cae por época: {{epoca/LONDRES_REVIERTE_ASIA/2008-2014/bruto}}, {{epoca/LONDRES_REVIERTE_ASIA/2015-2021/bruto}} y {{epoca/LONDRES_REVIERTE_ASIA/2022-2026/bruto}} R.",
+ "tablas": [
+  {
+   "titulo": "DESC A5, R por operación (1 R = desvío de 120 sesiones del tramo 03:05–09:30)",
+   "encabezado": ["Regla", "Ops", "Bruto", "Costo", "Neto", "Neto adverso", "t mensual", "p placebo"],
+   "filas": [["LONDRES_REVIERTE_ASIA", "{{DESC/LONDRES_REVIERTE_ASIA/ops}}", "{{DESC/LONDRES_REVIERTE_ASIA/bruto}}", "{{DESC/LONDRES_REVIERTE_ASIA/costo}}", "{{DESC/LONDRES_REVIERTE_ASIA/neto}}", "{{DESC/LONDRES_REVIERTE_ASIA/neto_adverso}}", "{{DESC/LONDRES_REVIERTE_ASIA/t_mes}}", "{{DESC/LONDRES_REVIERTE_ASIA/p_placebo}}"]]
+  }
+ ],
+ "hallazgos": [
+  "Hubo algo en 2008–2014 (bruto {{epoca/LONDRES_REVIERTE_ASIA/2008-2014/bruto}} R) que desapareció; en 2022–2026 revertir Asia pierde.",
+  "El tamaño de Asia no agrega nada: la regla rinde igual que la misma operación los días tranquilos."
+ ],
+ "limites": [
+  "Sin stop (la ficha pedía 1,25 ATR20); umbral por tercio superior en lugar de 0,50 ATR20.",
+  "No se distinguió Asia con o sin noticias (la ficha lo supone sin medirlo)."
+ ],
+ "frecuencia": "{{DESC/LONDRES_REVIERTE_ASIA/ops_mes}} operaciones por mes en dos mercados.",
+ "diagnostico": "una regla fija, cero perillas.",
+ "k68": "excluye — sesiones con empalme de vencimiento afuera.",
+ "herramientas": ["tools/londres_revierte_asia_fx_20261217.py"],
+ "factor": {
+  "id": "F-LONDRES-REVIERTE-ASIA-FX-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Reversión en 6E/6B de 03:05 a 09:30 NY de una sesión asiática grande (18:00–03:00), idea ID32 de Gemini",
+  "efecto": "DESC 2007–2026: bruto {{DESC/LONDRES_REVIERTE_ASIA/bruto}} R contra costo {{DESC/LONDRES_REVIERTE_ASIA/costo}}; neto {{DESC/LONDRES_REVIERTE_ASIA/neto}} (t {{DESC/LONDRES_REVIERTE_ASIA/t_mes}}); bruto 2022–2026 {{epoca/LONDRES_REVIERTE_ASIA/2022-2026/bruto}}; igual a los días con Asia chica",
+  "donde": "londres_revierte_asia_fx_20261217 (NT8 M1 6E/6B)",
+  "siguiente": "No repetir reversión ni continuación de la sesión asiática en la apertura de Londres en futuros de euro y libra: el bruto reciente es negativo y no depende del tamaño de Asia"
+ },
+ "episodios": "LONDRES_REVIERTE_ASIA: {{episodios/LONDRES_REVIERTE_ASIA}}",
+ "medido": "Reversión de la extensión asiática en la apertura de Londres, 6E/6B: neto {{DESC/LONDRES_REVIERTE_ASIA/neto}} R (t {{DESC/LONDRES_REVIERTE_ASIA/t_mes}}) en DESC; bruto 2022–2026 {{epoca/LONDRES_REVIERTE_ASIA/2022-2026/bruto}} R. No pasa DESC.",
+ "no_medido": ["Asia con noticias frente a Asia sin noticias."]
+}

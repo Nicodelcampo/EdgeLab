@@ -1325,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (149)
+## NO_REPETIR (150)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1364,6 +1364,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: gex_regimen_intradia_20261217 (NT8 M1 ES/NQ/YM/RTY + SqueezeMetrics)
   - Siguiente: GEX informa la magnitud del día, no la dirección de la mañana: no repetir GEX con la primera hora como señal de dirección. F-GEX-DIA-TENDENCIA-REV sigue vivo como filtro de magnitud (stops, tamaño)
   - Evidencia: `docs/research/gex_regimen_intradia_20261217/RESULTADO.md`
+- **Reversión en 6E/6B de 03:05 a 09:30 NY de una sesión asiática grande (18:00–03:00), idea ID32 de Gemini** (`F-LONDRES-REVIERTE-ASIA-FX-NO`, 2026-12-17, LONDRES_REVIERTE_ASIA_FX_20261217)
+  - Efecto: DESC 2007–2026: bruto 0,0286 R contra costo 0,0635; neto −0,0349 (t −1,23); bruto 2022–2026 −0,0746; igual a los días con Asia chica
+  - Dónde: londres_revierte_asia_fx_20261217 (NT8 M1 6E/6B)
+  - Siguiente: No repetir reversión ni continuación de la sesión asiática en la apertura de Londres en futuros de euro y libra: el bruto reciente es negativo y no depende del tamaño de Asia
+  - Evidencia: `docs/research/londres_revierte_asia_fx_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer
