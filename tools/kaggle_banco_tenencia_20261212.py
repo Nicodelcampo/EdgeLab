@@ -88,7 +88,7 @@ def leer(path, desc):
     return M
 
 def ajustar_por_tramo(M, s):
-    # K68: el roll se detecta y se ajusta (aditivo, retornos en puntos exactos) dentro de cada tramo DESC contiguo, para que el salto
+    # K68: ajusta — el roll se detecta y se ajusta (aditivo, retornos en puntos exactos) dentro de cada tramo DESC contiguo, para que el salto
     # entre dos tramos (meses que no son DESC) nunca se confunda con un cambio de contrato
     f = fecha_operativa(M.index); partes, roll = [], set()
     for a, b in TRAMOS:
