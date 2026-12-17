@@ -2019,3 +2019,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Spread nocturno real de ES, NQ e YM a las 01:30–03:30 NY. <!-- cierre:DERIVA_APERTURA_EUROPEA_20261217 -->
 - **MEDIDO (2026-12-17):** POST_FOMC_DERIVA_20261217: Seguir 10 sesiones la reacción al FOMC: bonos −0,1222 R, euro −0,111 R en DESC; no pasa. `post_fomc_deriva_20261217/RESULTADO.md`. <!-- cierre:POST_FOMC_DERIVA_20261217 -->
 - **NO MEDIDO:** La versión con sorpresa de tasas medida en futuros de fed funds (dato no disponible localmente). <!-- cierre:POST_FOMC_DERIVA_20261217 -->
+- **MEDIDO (2026-12-17):** IMPULSO_0830_BONOS_20261217: Continuación del impulso de las 08:30 en ZN/ZB hasta las 15:00: bruto −0,0007 R, neto −0,1732 R (t −4,47) en DESC. No pasa DESC. `impulso_0830_bonos_20261217/RESULTADO.md`. <!-- cierre:IMPULSO_0830_BONOS_20261217 -->
+- **NO MEDIDO:** Sorpresa del dato contra el consenso (sólo se usó la reacción del precio). <!-- cierre:IMPULSO_0830_BONOS_20261217 -->

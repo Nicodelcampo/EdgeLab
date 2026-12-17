@@ -1,0 +1,40 @@
+{
+ "titulo": "Seguir en ZN/ZB el impulso del dato de las 08:30 hasta la tarde: no hay continuación",
+ "fecha": "2026-12-17",
+ "campania": "IMPULSO_0830_BONOS_20261217",
+ "familia": "IMPULSO_POST_MACRO",
+ "veredicto": "{{veredicto}}: neto {{DESC/IMPULSO_0830_BONOS/neto}} R por operación en DESC (t mensual {{DESC/IMPULSO_0830_BONOS/t_mes}}). No se abre REP.",
+ "gana": "No. Bruto {{DESC/IMPULSO_0830_BONOS/bruto}} R contra costo {{DESC/IMPULSO_0830_BONOS/costo}} R, unas {{DESC/IMPULSO_0830_BONOS/ops_mes}} operaciones por mes.",
+ "de_donde": "De ningún lado: el bruto es cero y los días sin impulso grande dan lo mismo ({{DESC/IMPULSO_0830_BONOS/placebo_neto}} R neto, p de placebo {{DESC/IMPULSO_0830_BONOS/p_placebo}}). Por época el bruto es {{epoca/IMPULSO_0830_BONOS/2008-2014/bruto}}, {{epoca/IMPULSO_0830_BONOS/2015-2021/bruto}} y {{epoca/IMPULSO_0830_BONOS/2022-2026/bruto}} R.",
+ "tablas": [
+  {
+   "titulo": "DESC A5, R por operación (1 R = desvío de 120 sesiones del tramo 08:45–15:00)",
+   "encabezado": ["Regla", "Ops", "Bruto", "Costo", "Neto", "Neto adverso", "t mensual", "p placebo"],
+   "filas": [["IMPULSO_0830_BONOS", "{{DESC/IMPULSO_0830_BONOS/ops}}", "{{DESC/IMPULSO_0830_BONOS/bruto}}", "{{DESC/IMPULSO_0830_BONOS/costo}}", "{{DESC/IMPULSO_0830_BONOS/neto}}", "{{DESC/IMPULSO_0830_BONOS/neto_adverso}}", "{{DESC/IMPULSO_0830_BONOS/t_mes}}", "{{DESC/IMPULSO_0830_BONOS/p_placebo}}"]]
+  }
+ ],
+ "hallazgos": [
+  "El impulso de los primeros 15 minutos tras el dato no sigue en la sesión: el precio de las 08:45 ya incorpora el dato en ZN y ZB.",
+  "Con esto la familia IMPULSO_POST_MACRO queda vacía también en bonos, el mercado donde el dato es la noticia principal.",
+  "La idea ID28 (alivio 13:05–15:55) no se corrió: la puerta de movimiento dio 0,65 desvíos necesarios en ZN."
+ ],
+ "limites": [
+  "Sin stop (la ficha pedía 1,25 ATR20); con bruto cero un stop no cambia el signo.",
+  "Umbral por cuartil en lugar de 0,40 ATR20; misma frecuencia esperada."
+ ],
+ "frecuencia": "{{DESC/IMPULSO_0830_BONOS/ops_mes}} operaciones por mes en dos mercados.",
+ "diagnostico": "una regla fija, cero perillas.",
+ "k68": "excluye — sesiones con empalme de vencimiento afuera.",
+ "herramientas": ["tools/impulso_0830_bonos_20261217.py"],
+ "factor": {
+  "id": "F-IMPULSO-0830-BONOS-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Continuación intradía en ZN/ZB (08:45–15:00 NY) del impulso 08:25–08:45 del dato macro de las 08:30 (idea ID04 de Gemini)",
+  "efecto": "DESC 2007–2026: bruto {{DESC/IMPULSO_0830_BONOS/bruto}} R contra costo {{DESC/IMPULSO_0830_BONOS/costo}}; neto {{DESC/IMPULSO_0830_BONOS/neto}} (t {{DESC/IMPULSO_0830_BONOS/t_mes}}); igual a los días sin impulso",
+  "donde": "impulso_0830_bonos_20261217 (NT8 M1 ZN/ZB)",
+  "siguiente": "No repetir continuación del dato de las 08:30 en bonos con otros umbrales u horas de salida: el bruto es cero en las tres épocas. Con 6E/ES/GC/NQ, la familia IMPULSO_POST_MACRO queda cerrada"
+ },
+ "episodios": "IMPULSO_0830_BONOS: {{episodios/IMPULSO_0830_BONOS}}",
+ "medido": "Continuación del impulso de las 08:30 en ZN/ZB hasta las 15:00: bruto {{DESC/IMPULSO_0830_BONOS/bruto}} R, neto {{DESC/IMPULSO_0830_BONOS/neto}} R (t {{DESC/IMPULSO_0830_BONOS/t_mes}}) en DESC. No pasa DESC.",
+ "no_medido": ["Sorpresa del dato contra el consenso (sólo se usó la reacción del precio)."]
+}

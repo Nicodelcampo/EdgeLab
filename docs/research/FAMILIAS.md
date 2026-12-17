@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-468 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+469 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -233,6 +233,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `IF_HACIA_LUX_NQ` | 2026-11-03 | INTENTO_FALLIDO_LUX_NQ, AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA | 472406 | 1 | IFH-LUX-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
 | `IF_HACIA_RACIMOS_NQ` | 2026-11-03 | INTENTO_FALLIDO_RACIMOS_NQ, U1_RACIMOS_GRILLA_NQ, AREAS_EXP_1_CRUZADO | 472396 | 1 | IFH-RACIMOS-NQ-R: PISTAS_VIVAS | — | `intento_fallido_20261103` |
 | `IMP-ESF-PICOS` |  | — | 85 | — | — | — | — |
+| `IMPULSO_POST_MACRO` |  | — | 1 | — | — | — | — |
 | `IMPULSO_POST_MACRO_6E` | 2026-11-03 | — | 216 | 1 | POST-MACRO-6E-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `IMPULSO_POST_MACRO_ES` | 2026-11-03 | — | 216 | 1 | POST-MACRO-ES-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `IMPULSO_POST_MACRO_GC` | 2026-11-03 | — | 216 | 1 | POST-MACRO-GC-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |

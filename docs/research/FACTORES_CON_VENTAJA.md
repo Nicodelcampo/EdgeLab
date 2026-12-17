@@ -1325,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (147)
+## NO_REPETIR (148)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1354,6 +1354,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: post_fomc_deriva_20261217 (NT8 M1 ZN, ZB, 6E)
   - Siguiente: No repetir con la reacción del precio. Sólo se retoma si hay sorpresa de tasas medida (fed funds futures) como variable
   - Evidencia: `docs/research/post_fomc_deriva_20261217/RESULTADO.md`
+- **Continuación intradía en ZN/ZB (08:45–15:00 NY) del impulso 08:25–08:45 del dato macro de las 08:30 (idea ID04 de Gemini)** (`F-IMPULSO-0830-BONOS-NO`, 2026-12-17, IMPULSO_0830_BONOS_20261217)
+  - Efecto: DESC 2007–2026: bruto −0,0007 R contra costo 0,1725; neto −0,1732 (t −4,47); igual a los días sin impulso
+  - Dónde: impulso_0830_bonos_20261217 (NT8 M1 ZN/ZB)
+  - Siguiente: No repetir continuación del dato de las 08:30 en bonos con otros umbrales u horas de salida: el bruto es cero en las tres épocas. Con 6E/ES/GC/NQ, la familia IMPULSO_POST_MACRO queda cerrada
+  - Evidencia: `docs/research/impulso_0830_bonos_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer
