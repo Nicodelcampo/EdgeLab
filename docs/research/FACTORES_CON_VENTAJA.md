@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (104)
+## PISTA_VIVA (103)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,11 +49,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC NT8 M1 y DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 Dukascopy; comparativa IBKR Futuros/ETFs vs CFD vs FTMO Swing vs LucidFlex
   - Siguiente: Consolidar el Nucleo Operativo 3P confirmado (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO en IBKR Futuros/ETFs + T-Bills + Lighter Post-Only); dejar VOLCOMP_M1__JPNIDXJPY y TT_M1__JPNIDXJPY en seguimiento sin peso operativo; retirar FTQ_VIX__GC
   - Evidencia: `docs/research/holdout_a6_div_ort_20261213/RESULTADO.md`, `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md`
-- **Rebote tras caída fuerte de 1h con volumen alto en perpetuos cripto del top 20 (S3_LIQUIDACION_REBOTE)** (`F-CRIPTO-LIQUIDACION-REBOTE-1H`, 2026-12-12, CRIPTO_INTRADIA_20261212)
-  - Efecto: DESC 39 meses: bruto 44 pb contra costo 14 pb, neto 30 pb por operación, 36 por mes, t 1,0, 61 % meses positivos. Pasa la puerta de costo pero no GANA_DESC.
-  - Dónde: tools/kaggle_cripto_intradia.py S3; universo PIT top 20
-  - Siguiente: Leer REP sólo para S3 (sin pruebas nuevas) o subir potencia con más símbolos o barras de 15m en un pre-registro propio
-  - Evidencia: `docs/research/cripto_intradia_20261212/RESULTADO.md`, `docs/research/cripto_intradia_20261212/RESULTADO.json`
 - **IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD** (`F-IBS-INDICES-TRANSFIERE-DESC`, 2026-12-12, sesion)
   - Efecto: DESC A5 2006-2026: por clase +0,24 R/mes, t 3,07 (129 meses); ES +0,31 R/mes, t 4,01, Sharpe 1,16 (IC 90 0,75 a 1,64) GANA y única nominada por BH; EMD, RTY e YM positivas sin llegar (IC 90 inferior 0,08 a 0,11). Mismo mecanismo que Carril 2: no es evidencia independiente.
   - Dónde: Futuros ES, YM, RTY, EMD (M1 NT8)
@@ -1330,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (144)
+## NO_REPETIR (145)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1344,6 +1339,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: M1 NT8 2007–2026, DESC A5
   - Siguiente: No probar más horas ni umbrales en estos pares. Todo par nuevo pasa primero por `python -m edgelab movimiento`
   - Evidencia: `docs/research/valor_relativo_intradia_20261217/RESULTADO.md`
+- **Rebote tras caída fuerte de 1 h con volumen alto en perpetuos cripto del top 20 (S3_LIQUIDACION_REBOTE): no replica** (`F-CRIPTO-LIQUIDACION-REBOTE-1H-NO-REPLICA`, 2026-12-17, CRIPTO_S3_REP_20261217)
+  - Efecto: Réplica ampliada 19 meses: bruto −0,06 pb, neto −17,06 pb, t −0,62; REP 2021–2026 t −1,33
+  - Dónde: cripto_s3_rep_20261217 (Kaggle, data.binance.vision 1 h)
+  - Siguiente: No buscar variantes de umbral o tenencia sobre este rebote: la réplica lo da negativo en bruto. La canasta cripto sigue siendo el CRIPTO_COMBO congelado
+  - Evidencia: `docs/research/cripto_s3_rep_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

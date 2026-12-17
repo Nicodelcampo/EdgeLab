@@ -2013,3 +2013,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Gas natural con la sorpresa del informe contra el consenso (falta la serie). <!-- cierre:NG_EIA_CONTINUACION_20261217 -->
 - **MEDIDO (2026-12-17):** VALOR_RELATIVO_INTRADIA_20261217: plata/oro y euro/libra contra el desvío de la mañana, salida 15:55 NY: netos −0,253, −0,3984, −0,294 y −0,1794 R; no pasa DESC. `valor_relativo_intradia_20261217/RESULTADO.md`. <!-- cierre:VALOR_RELATIVO_INTRADIA_20261217 -->
 - **NO MEDIDO:** Valor relativo a varios días entre materias primas ligadas (petróleo, gas, metales): no sirve para cuentas que exigen cerrar en el día. <!-- cierre:VALOR_RELATIVO_INTRADIA_20261217 -->
+- **MEDIDO (2026-12-17):** CRIPTO_S3_REP_20261217: S3 en réplica ampliada (REP 2021–2026 + 2020): neto −17,06 pb por evento, t −0,62; no replica. `cripto_s3_rep_20261217/RESULTADO.md`. <!-- cierre:CRIPTO_S3_REP_20261217 -->
+- **NO MEDIDO:** Aporte de S3 al CRIPTO_COMBO (P2): no se midió por secuencia fija. <!-- cierre:CRIPTO_S3_REP_20261217 -->

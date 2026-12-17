@@ -1,0 +1,65 @@
+{
+ "campania": "cripto_s3_rep_20261217",
+ "fuente": "salida_kaggle_v1.json (nicobuttaro/edgelab-cripto-s3-rep-20261217 v1)",
+ "P1": {
+  "t": -0.62,
+  "p_unilateral": 0.732,
+  "umbral_t": 1.2816,
+  "puerta_costo": false,
+  "pasa": false
+ },
+ "P2": {
+  "probada": false,
+  "motivo": "secuencia fija: P1 no pasa"
+ },
+ "veredicto": "NO_REPLICA",
+ "total": {
+  "n": 802,
+  "por_mes": 42.2,
+  "bruto_pb": -0.06,
+  "costo_pb": 17.0,
+  "funding_pb": -0.71,
+  "neto_pb": -17.06,
+  "placebo_momento_pb": 11.58,
+  "meses_pos": 0.53,
+  "top2_meses": 0.5,
+  "neto_por_mes_pb": -720.0,
+  "simbolos": 85
+ },
+ "tramos": {
+  "pre2021": {
+   "n": 367,
+   "meses": 7,
+   "bruto_pb": 50.57,
+   "costo_pb": 20.43,
+   "neto_pb": 30.14,
+   "meses_pos": 0.57,
+   "top2_meses": 0.79,
+   "t": 0.93
+  },
+  "rep2021": {
+   "n": 435,
+   "meses": 12,
+   "bruto_pb": -42.77,
+   "costo_pb": 14.1,
+   "neto_pb": -56.87,
+   "meses_pos": 0.5,
+   "top2_meses": 0.67,
+   "t": -1.33
+  }
+ },
+ "dias_con_evento": 156,
+ "desc_referencia": {
+  "n": 1417,
+  "bruto_pb": 44.2,
+  "costo_pb": 14.4,
+  "neto_pb": 29.9,
+  "t": 1.0,
+  "fuente": "docs/research/cripto_intradia_20261212/RESULTADO.md"
+ },
+ "potencia_declarada": {
+  "potencia": 0.28,
+  "potencia_mitad": 0.18,
+  "meses": 19
+ }
+}

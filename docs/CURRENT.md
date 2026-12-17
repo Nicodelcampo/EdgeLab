@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · NO_REPETIR · S3 (rebote tras liquidación, cripto 1 h) en la réplica ampliada: NO_REPLICA: P1 da t −0,62 (p una cola 0,732) contra el umbral 1,2816, y el bruto no cubre el costo. P2 (aporte al combo) no se prueba por secuencia fija. (`docs/research/cripto_s3_rep_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Gas natural a favor del movimiento tras el informe de inventarios, con spread medido: NO_PASA_DESC: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer (`docs/research/ng_eia_continuacion_20261217/RESULTADO.md`)
 - 2026-12-17 · EN_SEGUIMIENTO · Gotobi en USDJPY: compra hacia el fixing de Tokio en días de pago, con bid/ask real: REPLICA según el criterio fijado, pero no se opera: la ganancia está en 2016–2021 y desde 2022 es casi cero. La versión que cierra dentro del día no pasa DESC (`docs/research/gotobi_usdjpy_20261217/RESULTADO.md`)

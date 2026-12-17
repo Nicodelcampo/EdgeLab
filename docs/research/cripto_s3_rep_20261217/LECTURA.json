@@ -1,0 +1,44 @@
+{
+ "titulo": "S3 (rebote tras liquidación, cripto 1 h) en la réplica ampliada",
+ "fecha": "2026-12-17",
+ "campania": "CRIPTO_S3_REP_20261217",
+ "familia": "CRIPTO_S3_REP_20261217",
+ "veredicto": "{{veredicto}}: P1 da t {{P1/t}} (p una cola {{P1/p_unilateral}}) contra el umbral {{P1/umbral_t}}, y el bruto no cubre el costo. P2 (aporte al combo) no se prueba por secuencia fija.",
+ "gana": "No. En {{total/n}} eventos y 19 meses, bruto {{total/bruto_pb}} pb, costo {{total/costo_pb}} pb, neto {{total/neto_pb}} pb por evento. En DESC había dado bruto {{desc_referencia/bruto_pb}} y neto {{desc_referencia/neto_pb}} pb.",
+ "de_donde": "De nada atribuible a la señal: el bruto queda por debajo del placebo de momento ({{total/placebo_momento_pb}} pb, misma moneda y hora sin señal). Por tramo, 2020 repite el DESC (bruto {{tramos/pre2021/bruto_pb}} pb, t {{tramos/pre2021/t}}) y 2021–2026 lo invierte (bruto {{tramos/rep2021/bruto_pb}} pb, t {{tramos/rep2021/t}}).",
+ "tablas": [
+  {
+   "titulo": "Réplica ampliada, pb por evento",
+   "encabezado": ["Tramo", "Eventos", "Meses", "Bruto", "Costo", "Neto", "t diario", "Meses +"],
+   "filas": [
+    ["2020 (DESC+REP, no visto por S3)", "{{tramos/pre2021/n}}", "{{tramos/pre2021/meses}}", "{{tramos/pre2021/bruto_pb}}", "{{tramos/pre2021/costo_pb}}", "{{tramos/pre2021/neto_pb}}", "{{tramos/pre2021/t}}", "{{tramos/pre2021/meses_pos}}"],
+    ["REP 2021–2026", "{{tramos/rep2021/n}}", "{{tramos/rep2021/meses}}", "{{tramos/rep2021/bruto_pb}}", "{{tramos/rep2021/costo_pb}}", "{{tramos/rep2021/neto_pb}}", "{{tramos/rep2021/t}}", "{{tramos/rep2021/meses_pos}}"],
+    ["Total", "{{total/n}}", "19", "{{total/bruto_pb}}", "{{total/costo_pb}}", "{{total/neto_pb}}", "{{P1/t}}", "{{total/meses_pos}}"]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Lo que se cobraba en DESC no aparece en los meses de réplica 2021–2026: el rebote de 6 h tras la caída de 4 desvíos se vuelve pérdida.",
+  "2020 sí rebota, pero con 7 meses, 79 % de la ganancia en dos meses y una sola moneda en marzo: no alcanza para sostener la pista.",
+  "La potencia declarada era {{potencia_declarada/potencia}}; aun así el signo en la réplica 2021–2026 es contrario, no sólo débil."
+ ],
+ "limites": [
+  "Costo binance_taker modelado (no medido por evento); el resultado es negativo ya en bruto, así que no depende del costo.",
+  "P2 no se midió: la pregunta de canasta queda sin responder porque S3 no pasó primero."
+ ],
+ "frecuencia": "{{total/por_mes}} eventos por mes en la réplica ampliada.",
+ "diagnostico": "regla congelada del DESC, cero perillas.",
+ "k68": "no aplica — perpetuos cripto, sin empalme de vencimientos.",
+ "herramientas": ["tools/kaggle_cripto_s3_rep_20261217.py"],
+ "factor": {
+  "id": "F-CRIPTO-LIQUIDACION-REBOTE-1H-NO-REPLICA",
+  "reemplaza": "F-CRIPTO-LIQUIDACION-REBOTE-1H",
+  "estado": "NO_REPETIR",
+  "factor": "Rebote tras caída fuerte de 1 h con volumen alto en perpetuos cripto del top 20 (S3_LIQUIDACION_REBOTE): no replica",
+  "efecto": "Réplica ampliada 19 meses: bruto {{total/bruto_pb}} pb, neto {{total/neto_pb}} pb, t {{P1/t}}; REP 2021–2026 t {{tramos/rep2021/t}}",
+  "donde": "cripto_s3_rep_20261217 (Kaggle, data.binance.vision 1 h)",
+  "siguiente": "No buscar variantes de umbral o tenencia sobre este rebote: la réplica lo da negativo en bruto. La canasta cripto sigue siendo el CRIPTO_COMBO congelado"
+ },
+ "medido": "S3 en réplica ampliada (REP 2021–2026 + 2020): neto {{total/neto_pb}} pb por evento, t {{P1/t}}; no replica.",
+ "no_medido": ["Aporte de S3 al CRIPTO_COMBO (P2): no se midió por secuencia fija."]
+}
