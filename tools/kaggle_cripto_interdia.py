@@ -42,13 +42,11 @@ EXCLUIR = {
 
 
 def dias_desc(desde=dt.date(2021, 1, 1), hasta=dt.date(2026, 9, 30)) -> list[int]:
-    out, d = [], desde
-    while d <= hasta:
-        f = int(d.strftime("%Y%m%d"))
-        if f < HOLDOUT_PRIMERA_SESION_INT and a5_bloque(f) == "DESC":
-            out.append(f)
-        d += dt.timedelta(days=1)
-    return out
+    """Días DESC: la misma definición que `tools/kaggle_cripto_intradia.py` (importada, no copiada)."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("kaggle_cripto_intradia", ROOT / "tools" / "kaggle_cripto_intradia.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dias_desc(desde, hasta)
 
 
 def universo(dias: list[int]) -> dict[str, list[str]]:

@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (146 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (144 vigentes en FACTORES.jsonl)
 - `F-VALOR-RELATIVO-INTRADIA` (2026-12-17): Ir en contra del desvío intradía entre mercados ligados (plata/oro, euro/libr…
 - `F-NG-EIA-CONTINUACION` (2026-12-17): Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios…
 - `F-ORB30-RR1-Y-EUROPA-REFUTADOS` (2026-12-16): Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15,…
@@ -59,7 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-RUPTURA3H-EURUSD-NO` (2026-12-12): Ruptura del rango de 3 horas de USDJPY llevada sin tocar a EURUSD
 - `F-PRE-FOMC-MANANA-NO` (2026-12-12): Pre-FOMC intradía: compra 09:30 NY del día de comunicado programado, salida 1…
 - `F-MUESTRA-REPLICA-MAS-MESES-NULOS` (2026-12-12): Darle más meses a la réplica de la confirmación (forward de una sola mirada F…
-- Ver lista completa `NO_REPETIR` (146) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (144) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
