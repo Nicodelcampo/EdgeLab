@@ -13,6 +13,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
 | `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
 | `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
+| `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
 | `python -m edgelab bloquear --familia FAMILIA [--n-pruebas N_PRUEBAS] [--shard] camp_id` | Valida, commitea y registra pruebas (global o shard). |

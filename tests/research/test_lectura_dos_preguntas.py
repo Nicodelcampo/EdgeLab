@@ -59,3 +59,13 @@ def test_decidir_exige_estado_y_no_opera_lo_ya_usado():
         L.decidir(L.pregunta_gana(r, no_usados_para_elegir=False), {"fuente": "ACIERTO"}, prior_economico=True)
     g = dict(L.pregunta_gana(r, no_usados_para_elegir=False), estado="GANA")     # estado forzado a mano
     assert L.decidir(g, {"fuente": "ACIERTO"}, prior_economico=True) == "TRIAJE"
+
+
+def test_potencia_siguiente_y_calendario():
+    from edgelab.research import lectura_dos_preguntas as L
+    bl = L.meses_por_bloque("2021-01", "2026-09")
+    assert sum(bl.values()) == 69 and bl["DESC"] == 39 and "TERMINAL" not in bl      # CRIPTO_INTRADIA_20261212 midió 39 meses DESC
+    assert L.meses_por_bloque("2026-09", "2026-10").get("TERMINAL") == 1
+    r = L.potencia_siguiente(1.0, 39, 12)
+    assert 0.5 < r["t_esperado"] < 0.6 and r["potencia_encogida"] < r["potencia"] < 0.5
+    assert L.potencia_siguiente(4.0, 39, 39)["potencia"] > 0.95

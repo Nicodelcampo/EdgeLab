@@ -23,6 +23,7 @@ Encontrar edges **netos**, **válidos fuera de muestra**, **robustos estadístic
   - `python -m edgelab buscar "<idea>" [--familia <FAM>]` (antecedentes + código que ya lo hace; antes de proponer o programar)
   - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)
   - `python -m edgelab recursos` (mapa rápido + `docs/RECURSOS_EDGELAB.md`)
+  - `python -m edgelab potencia --t <t DESC> --meses <meses DESC> --desde AAAA-MM` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)
   - `python -m edgelab movimiento SI:GC --ventana 10:00-15:55` (antes de pre-registrar una idea intradía: movimiento contra costo de un mercado o un par; no mira ganancias ni gasta pruebas)
   - `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."`
   - `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` (usa `--shard` en ramas paralelas para evitar conflictos en `TRIAL_REGISTRY_GLOBAL.jsonl`)

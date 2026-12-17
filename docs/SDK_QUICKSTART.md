@@ -19,6 +19,7 @@ Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos 
 - `python -m edgelab inicio` — primer comando de la sesión: qué requiere atención, campañas contadas sin cerrar y pistas vivas.
 - `python -m edgelab buscar "<idea>"` — antecedentes (incluidas ramas abiertas) y código del repo que ya lo hace.
 - `python -m edgelab puerta <id>` — puerta previa a la corrida.
+- `python -m edgelab potencia --t 1.0 --meses 39 --desde 2021-01` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)
 - `python -m edgelab movimiento SI:GC --ventana 10:00-15:55` (antes de pre-registrar una idea intradía: movimiento contra costo, de un mercado o un par, sin mirar ganancias ni gastar pruebas)
 - `edgelab.sdk.regla_fija.correr(carpeta, operaciones)` — reglas fijas: el agente escribe `operaciones()` (una fila por operación) y EdgeLab mide, aplica BH, placebo, costo, REP, época y episodios. `cerrar` precarga tablas y frecuencia desde ahí.
 - `python -m edgelab cuenta <serie.csv.gz> --col <neto> --minimo <min_dia> --plan FTMO_DOS_PASOS` — cuentas prop por saldo. Firma nueva = una entrada en `config/propfirms/cuentas_saldo_fijo.json`, no otro simulador.

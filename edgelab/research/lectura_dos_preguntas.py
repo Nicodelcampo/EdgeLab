@@ -50,6 +50,26 @@ def mde_sharpe(meses: int, alfa: float, potencia: float | None = None) -> float:
     return float((_N.inv_cdf(1 - alfa) + _N.inv_cdf(potencia)) / np.sqrt(meses / 12.0))
 
 
+def meses_por_bloque(desde: str, hasta: str) -> dict:
+    """Meses de cada bloque A5 entre `desde` y `hasta` (AAAA-MM, inclusive). Sólo el calendario: no lee datos."""
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_meses
+    a, m = map(int, desde.split("-")); b, n = map(int, hasta.split("-")); out = {}
+    while (a, m) <= (b, n):
+        k = "TERMINAL" if a * 10000 + m * 100 + 1 >= HOLDOUT_PRIMERA_SESION_INT // 100 * 100 else a5_meses(a)[m]
+        out[k] = out.get(k, 0) + 1; a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+    return out
+
+
+def potencia_siguiente(t_desc: float, meses_desc: int, meses_siguiente: int, alfa: float = 0.10, encoger: float = 0.5) -> dict:
+    """Antes de gastar una lectura (REP u HOLDOUT): con el t medido en DESC, qué t se espera en `meses_siguiente` meses y con qué
+    probabilidad pasa a nivel unilateral `alfa`. Con el efecto entero y con el efecto achicado por `encoger` (lo medido en DESC
+    está inflado por la elección). Supone ruido mensual parecido entre bloques."""
+    s = t_desc / np.sqrt(meses_desc / 12.0); raiz = np.sqrt(meses_siguiente / 12.0); z = _N.inv_cdf(1 - alfa)
+    pot = lambda sh: round(1 - _N.cdf(z - sh * raiz), 3)
+    return dict(sharpe_desc=round(s, 3), t_esperado=round(s * raiz, 2), potencia=pot(s), potencia_encogida=pot(s * encoger),
+                mde=round(mde_sharpe(meses_siguiente, alfa), 3), meses=meses_siguiente)
+
+
 def pregunta_gana(r_mensual, *, no_usados_para_elegir: bool, alfa: float = 0.10) -> dict:
     """Estadísticos de la pregunta 1 para UNA serie mensual neta (en exceso de caja si es un ETF, K66). El estado final lo pone
     `leer_familia` con BH; acá queda el p unilateral contra cero, el IC 90 %, el MDE y si el IC excluye lo útil."""

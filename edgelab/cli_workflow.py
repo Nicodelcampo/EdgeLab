@@ -5,6 +5,7 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `buscar`         Antecedentes de una idea + código que ya lo hace.
   - `puerta`         Puerta previa a una corrida.
   - `movimiento`     Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
+  - `potencia`       Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
   - `cerrar`         Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
   - `cuenta`         Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
   - `doctor-datos`   Audita disponibilidad de datasets locales sin tocar rutas selladas.
@@ -141,6 +142,18 @@ def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
     print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
 
 
+def cmd_potencia(t: float, meses: int, desde: str, hasta: str, alfa: float) -> int:
+    from edgelab.research import lectura_dos_preguntas as L
+    bl = L.meses_por_bloque(desde, hasta); print(f"meses por bloque {desde}..{hasta}: {bl}")
+    for b in ("REP", "HOLDOUT", "REP+HOLDOUT"):
+        n = sum(bl.get(x, 0) for x in b.split("+"))
+        if not n: continue
+        r = L.potencia_siguiente(t, meses, n, alfa)
+        print(f"{b:12} {n:>3} meses: t esperado {r['t_esperado']:>5}  potencia {r['potencia']:.0%} (con la mitad del efecto {r['potencia_encogida']:.0%})  Sharpe mínimo detectable {r['mde']}")
+    print(f"Sharpe DESC implícito {L.potencia_siguiente(t, meses, 12)['sharpe_desc']}. Potencia baja (< 50 %): un nulo no dice nada; antes de abrir, sumar meses o eventos con un pre-registro propio.")
+    return 0
+
+
 def cmd_nueva_campana(camp_id: str, familia: str, idea: str, n_pruebas: int = 1) -> int:
     carpeta = ROOT / "docs" / "research" / camp_id
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -232,6 +245,13 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_pot = sub.add_parser("potencia", help="Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.")
+    p_pot.add_argument("--t", type=float, required=True, help="t medido en DESC")
+    p_pot.add_argument("--meses", type=int, required=True, help="meses DESC con los que se midió")
+    p_pot.add_argument("--desde", required=True, help="AAAA-MM del primer mes con datos")
+    p_pot.add_argument("--hasta", default="2026-09", help="AAAA-MM del último mes antes de TERMINAL")
+    p_pot.add_argument("--alfa", type=float, default=0.10)
+
     p_doc = sub.add_parser("doctor-datos", help="Audita datasets locales sin tocar sellados.")
     p_doc.add_argument("--json", action="store_true")
 
@@ -271,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
+    if args.cmd == "potencia":
+        return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":
         return cmd_doctor_datos(as_json=args.json)
     if args.cmd == "nueva-campana":
