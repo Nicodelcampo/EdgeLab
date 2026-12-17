@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-446 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+447 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -192,6 +192,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `FORWARD_EPROCESO` |  | — | 7 | — | — | — | — |
 | `FORWARD_REVERSION_INDICES` |  | — | 1 | — | — | — | — |
 | `FRANKLIN` | 2026-11-16 | EMA_VWAP, LONDRES_IMPULSO_NQ, FUNDEDSYNC | 91 | — | — | — | — |
+| `FTMO_SWING_SIN_SWAP` |  | — | 2 | — | — | — | — |
 | `FUNDEDSYNC` | 2026-11-16 | — | 948 | — | — | F-CANASTA-TZR (PISTA_VIVA); F-DIA-TENDENCIA-NO-ANTICIPABLE (NO_REPETIR); F-FUNDEDSYNC-SIN-VENTAJA (NO_REPETIR); F-FUNDEDSYNC-T-KNN (PISTA_VIVA); F-KNN-VOTO-NO-TRANSFIERE (NO_REPETIR); F-RUPTURA-VIVE-DEL-DIA-DE-TENDENCIA (PALANCA_DE_DISENO); F-SALIDA-TECNICA-REGALA-LA-GANANCIA (PALANCA_DE_DISENO); F-TZR-TAMANO-EN-CARTERA (PALANCA_DE_DISENO); F-VOL-RUGOSA-PRONOSTICO (PALANCA_DE_DISENO) | `fundedsyncstack_20261115` |
 | `FUNDEDSYNC_TRANSFER` | 2026-11-27 | FUNDEDSYNC | 3 | — | — | F-PALANCA-CALIBRAR-CIRCUITO-DE-DATOS (PALANCA_DE_DISENO); F-PALANCA-CONFIANZA-SIN-FORWARD (PALANCA_DE_DISENO); F-TR-NO-TRANSFIERE-EUROPA (NO_REPETIR); F-TR-NO-TRANSFIERE-EUROPA-B (NO_REPETIR) | `trz_extranjeros_20261127` |
 | `FX_MACRO_FIX_20Y` | 2026-11-28 | MACRO_RISK_PREMIA | 5 | — | — | F-FIN-DE-MES-TESOROS-TRES-SENALES (PISTA_VIVA); F-FX-MACRO-FIX-20Y (EN_SEGUIMIENTO) | `fx_macro_fix_20261127` |
