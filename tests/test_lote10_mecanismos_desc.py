@@ -53,7 +53,7 @@ def test_media_agrupada_y_curva():
 def test_friccion_v_canonica():
     costos = pytest.importorskip("edgelab.costos")
     import lote10_mecanismos_desc as L
-    with costos.estimados_permitidos(L.PREREGISTRO):
+    with costos.estimados_permitidos(L.PREREGISTRO), costos.costos_al("2026-12-12"):     # los costos que regían al pre-registrar
         for inst, (sim, fr, tick, medido) in L.V_MERCADOS.items():
             assert abs(costos.friccion_rt_puntos(sim) - fr) < 1e-6 * max(1.0, fr), inst
             assert abs(costos.tick_size(sim) - tick) < 1e-12, inst
