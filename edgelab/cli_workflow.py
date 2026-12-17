@@ -264,6 +264,12 @@ def construir_parser() -> argparse.ArgumentParser:
     p_ctx = sub.add_parser("contexto-ideas", help="Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research.")
     p_ctx.add_argument("--write", action="store_true", help="escribe docs/research/CONTEXTO_PARA_PROPONER.md")
 
+    p_m1 = sub.add_parser("m1-a-parquet", help="Descarga por contrato de NT8 (m1_history) -> data/m1nt8/<SYM>_M1_nonadj_utc.parquet (líder, sin sellado).")
+    p_m1.add_argument("simbolos", nargs="+"); p_m1.add_argument("--origen", default="E:/DatosNT8/m1_history")
+
+    p_tri = sub.add_parser("triage", help="Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas.")
+    p_tri.add_argument("propuesta"); p_tri.add_argument("--write", action="store_true", help="escribe TRIAGE_<propuesta>.md al lado")
+
     p_mov = sub.add_parser("movimiento", help="Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía.")
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
@@ -319,6 +325,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.write: print(f"escrito {CI.escribir().relative_to(ROOT).as_posix()}")
         else: print(CI.markdown())
         return 0
+    if args.cmd == "m1-a-parquet":
+        from edgelab.research import m1_history as M1
+        for s in args.simbolos: print(json.dumps(M1.a_parquet(s, Path(args.origen)), ensure_ascii=False))
+        return 0
+    if args.cmd == "triage":
+        from edgelab.research import triage_ideas as TR
+        f = Path(args.propuesta); md = TR.markdown(f, TR.triage(f))
+        if args.write: (f.parent / f"TRIAGE_{f.stem}.md").write_text(md, encoding="utf-8", newline="\n")
+        print(md); return 0
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "potencia":

@@ -59,9 +59,12 @@ def correr(carpeta: Path, operaciones: Callable[[], dict[str, pd.DataFrame]], cl
         if COLUMNAS - set(x.columns): raise ValueError(f"{k}: faltan columnas {sorted(COLUMNAS - set(x.columns))}")
         if not set(x.bloque) <= {"DESC", "REP"}: raise ValueError(f"{k}: sólo DESC y REP; trae {sorted(set(x.bloque))}")
     R: dict[str, Any] = dict(**(extra or {}), DESC={k: medir(x, clase, "DESC", semilla) for k, x in ops.items()}); pasa, q = bh_fdr([R["DESC"][k]["p"] for k in ops], 0.10); nom = []
+    from edgelab.research.encaje import verificar_medido                   # Nico 2026-12-17: lo declarado en «Encaje:» se verifica con lo medido
+    pre = (carpeta / "PREREGISTRO.md").read_text(encoding="utf-8")
     for k, a, b in zip(ops, pasa, q):
-        x = R["DESC"][k]; x["q_bh"] = round(float(b), 4)
-        x["nominada"] = bool(a and x["R_mes"] > 0 and x["bruto"] >= 2 * x["costo"] and x["neto_adverso"] > 0 and x["p_placebo"] <= 0.10); nom += [k] * x["nominada"]
+        x = R["DESC"][k]; x["q_bh"] = round(float(b), 4); mrep = ops[k].loc[ops[k].bloque == "REP", "fecha"].floordiv(100).nunique()
+        x["no_encaja"] = verificar_medido(pre, x["ops_mes"], x["ops_mes"] * mrep, ROOT)
+        x["nominada"] = bool(a and x["R_mes"] > 0 and x["bruto"] >= 2 * x["costo"] and x["neto_adverso"] > 0 and x["p_placebo"] <= 0.10 and not x["no_encaja"]); nom += [k] * x["nominada"]
     R["nominadas"] = nom; R["REP"] = {k: medir(ops[k], clase, "REP", semilla) for k in nom}; R["epoca"], R["episodios"], G = {}, {}, []
     for k, x in ops.items():
         v = x[(x.clase == clase) & ((x.bloque == "DESC") | (k in nom))]; G.append(v.assign(regla=k)); R["epoca"][k] = por_epoca(v)

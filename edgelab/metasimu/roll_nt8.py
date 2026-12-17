@@ -22,7 +22,7 @@ import pandas as pd
 # Meses de roll (mes en que NT8 pasa al contrato siguiente) y días del mes en que puede caer.
 TRIMESTRAL = (3, 6, 9, 12)
 CALENDARIO = {
-    **{s: (TRIMESTRAL, (4, 18)) for s in ("ES", "NQ", "YM", "RTY", "EMD", "6E", "6B", "6J", "6A")},
+    **{s: (TRIMESTRAL, (4, 18)) for s in ("ES", "NQ", "YM", "RTY", "EMD", "6E", "6B", "6J", "6A", "NKD")},
     **{s: ((2, 5, 8, 11), (18, 31)) for s in ("ZB", "ZN", "ZF", "ZT")},       # fin del mes anterior a la entrega
     "GC": ((1, 3, 5, 7, 9, 11), (18, 31)),
     **{s: ((2, 4, 6, 8, 11), (18, 31)) for s in ("SI", "HG")},

@@ -14,6 +14,8 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
 | `python -m edgelab encaje --cuenta CUENTA --ops-mes OPS_MES [--ops-rep OPS_REP] [--potencia-rep POTENCIA_REP] [--bruto-sd BRUTO_SD]` | Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json) |
 | `python -m edgelab contexto-ideas [--write]` | Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research. |
+| `python -m edgelab m1-a-parquet [--origen ORIGEN] simbolos [simbolos ...]` | Descarga por contrato de NT8 (m1_history) -> data/m1nt8/<SYM>_M1_nonadj_utc.parquet (líder, sin sellado). |
+| `python -m edgelab triage [--write] propuesta` | Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas. |
 | `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |

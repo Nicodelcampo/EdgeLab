@@ -9,7 +9,7 @@ Cuentas prop, porque el capital propio es chico; diversificar swing e intradía 
   Cuentas: intradia_prop (LucidFlex, Tradeify Select Flex); swing_prop (Darwinex Zero, FTMO Swing, The5ers); cripto_prop (HyroTrader); capital_propio (IBKR ETFs o micros + SGOV, Lighter post-only)
   Mínimos: ≥ 4 operaciones/mes; REP ≥ 100 operaciones o potencia ≥ 0.5; bruto necesario ≤ 0.6 desvíos (intradía). Antes de diseñar: `python -m edgelab encaje`.
 
-Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones esperadas en meses de réplica, y para intradía el bruto necesario de `python -m edgelab movimiento`. Si no llega a los mínimos, no se propone.
+Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones esperadas en meses de réplica, y para intradía el bruto necesario de `python -m edgelab movimiento`. Si no llega a los mínimos, no se propone. Lo declarado se verifica: `regla_fija` cuenta las operaciones reales en DESC y no abre REP si no llegan.
 
 ## 2. Por qué mueren las ideas acá (lecciones)
 
@@ -174,6 +174,7 @@ Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones es
 |---|---|---|---|
 | 6B | 6B | 1.35 | 2.88 |
 | 6E | 6E | 1.15 | 1.8 |
+| 6J | 6J | 0.01 | 3.08 |
 | CL | MCL | 86.80 | 6.16 |
 | CL | CL | 86.80 | 4.45 |
 | EMD | EMD | 3,763.60 | 1.66 |
@@ -184,6 +185,7 @@ Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones es
 | HG | MHG | 6.51 | 4.77 |
 | HG | HG | 6.51 | 3.33 |
 | NG | NG | 2.79 | 12.43 |
+| NKD | NKD | 63,000.00 | 3.5 |
 | NQ | MNQ | 28,287.00 | 0.7 |
 | NQ | NQ | 28,287.00 | 0.55 |
 | RTY | M2K | 2,928.40 | 1.97 |

@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 TRIMESTRAL = (3, 6, 9, 12)
-CALENDARIO = {**{s: (TRIMESTRAL, (4, 18)) for s in ('ES', 'NQ', 'YM', 'RTY', 'EMD', '6E', '6B', '6J', '6A')}, **{s: ((2, 5, 8, 11), (18, 31)) for s in ('ZB', 'ZN', 'ZF', 'ZT')}, 'GC': ((1, 3, 5, 7, 9, 11), (18, 31)), **{s: ((2, 4, 6, 8, 11), (18, 31)) for s in ('SI', 'HG')}, 'CL': (tuple(range(1, 13)), (5, 25)), 'NG': (tuple(range(1, 13)), (18, 31))}
+CALENDARIO = {**{s: (TRIMESTRAL, (4, 18)) for s in ('ES', 'NQ', 'YM', 'RTY', 'EMD', '6E', '6B', '6J', '6A', 'NKD')}, **{s: ((2, 5, 8, 11), (18, 31)) for s in ('ZB', 'ZN', 'ZF', 'ZT')}, 'GC': ((1, 3, 5, 7, 9, 11), (18, 31)), **{s: ((2, 4, 6, 8, 11), (18, 31)) for s in ('SI', 'HG')}, 'CL': (tuple(range(1, 13)), (5, 25)), 'NG': (tuple(range(1, 13)), (18, 31))}
 K_MEDIANA = 4.0
 
 def reaperturas(D: pd.DataFrame, pausa_min: int=30) -> pd.DataFrame:
@@ -377,7 +377,7 @@ def condiciones_perfil_y_rvol(M: pd.DataFrame, tick_size: float=0.25, row_ticks:
         out['tod_rvol_pico_prev'] = np.where(pico_d.notna(), pico_d.astype(bool).astype(float), np.nan)
     return out
 '''
-HUELLAS = ['795de1ad5b62f336', '8266d74c0cb20bce', '92e38779618c2321']
+HUELLAS = ['795de1ad5b62f336', '20ee0af5d73afa1e', '92e38779618c2321']
 
 import datetime as dt, glob, json, os, sys, time, types
 import numpy as np, pandas as pd, pyarrow as pa, pyarrow.dataset as pds, pyarrow.parquet as pq

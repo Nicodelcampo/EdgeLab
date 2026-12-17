@@ -66,3 +66,15 @@ def resumen(root: Path | None = None) -> str:
     cuentas = "; ".join(f"{k} ({', '.join(v['firmas'])})" for k, v in n["cuentas"].items())
     return (f"{n['prioridad']}\n  Cuentas: {cuentas}\n  Mínimos: ≥ {m['ops_mes']} operaciones/mes; REP ≥ {m['ops_rep']} operaciones o potencia ≥ "
             f"{m['potencia_rep']}; bruto necesario ≤ {m['bruto_necesario_sd_max']} desvíos (intradía). Antes de diseñar: `python -m edgelab encaje`.")
+
+
+def verificar_medido(texto_prereg: str, ops_mes: float, ops_rep_esperadas: float, root: Path | None = None) -> list[str]:
+    """Lo declarado no alcanza: con las operaciones que la regla hizo de verdad en DESC (por mes) y las que tendrá en REP (ops/mes de DESC
+    × meses de REP; no mira resultados de REP), ¿sigue encajando? Sin línea «Encaje:» (pre-registros viejos) no aplica."""
+    d = leer_linea(texto_prereg)
+    if not d or not ((root or ROOT) / "config/necesidades.json").exists(): return []
+    m = necesidades(root)["minimos"]; out = []
+    if ops_mes < m["ops_mes"]: out.append(f"medido en DESC: {ops_mes:.2f} operaciones/mes (mínimo {m['ops_mes']}; declaradas {d.get('ops_mes', '?')})")
+    if ops_rep_esperadas < m["ops_rep"]:
+        out.append(f"medido en DESC: ≈ {ops_rep_esperadas:.0f} operaciones esperadas en REP (mínimo {m['ops_rep']}; declaradas {d.get('ops_rep', '?')})")
+    return out

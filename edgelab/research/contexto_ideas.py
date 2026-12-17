@@ -50,7 +50,7 @@ def markdown(root: Path | None = None) -> str:
          "Pegarlo entero en un prompt de investigación externa, o leerlo antes de proponer. Toda idea nueva sale con su línea «Encaje:».", "",
          "## 1. Necesidades de Nico (config/necesidades.json)", "", encaje.resumen(r), "",
          "Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones esperadas en meses de réplica, y para intradía el "
-         "bruto necesario de `python -m edgelab movimiento`. Si no llega a los mínimos, no se propone.", "",
+         "bruto necesario de `python -m edgelab movimiento`. Si no llega a los mínimos, no se propone. Lo declarado se verifica: `regla_fija` cuenta las operaciones reales en DESC y no abre REP si no llegan.", "",
          "## 2. Por qué mueren las ideas acá (lecciones)", "",
          "- Intradía: el bruto de 1–4 pb que dejan los efectos publicados no paga el viaje; mirar el bruto 2022–2026 contra el costo de hoy (tabla 4).",
          "- Efectos publicados se apagan después de publicarse (apertura europea, pre-FOMC, última media hora): exigir bruto reciente, no histórico.",

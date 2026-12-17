@@ -27,3 +27,10 @@ def test_preregistro_desde_vigencia():
     assert any("no encaja" in x for x in E.errores_preregistro(malo))
     bueno = nuevo + "Encaje: cuenta=intradia_prop; ops_mes=22; ops_rep=869; bruto_sd=0.36\n"
     assert E.errores_preregistro(bueno) == []
+
+
+def test_lo_medido_manda_sobre_lo_declarado():
+    pre = "Fecha: 2026-12-18\nEncaje: cuenta=swing_prop; ops_mes=6; ops_rep=200\n"
+    assert any("operaciones/mes" in x for x in E.verificar_medido(pre, 1.2, 40))
+    assert E.verificar_medido(pre, 6.0, 300) == []
+    assert E.verificar_medido("Fecha: 2026-12-10\n", 1.0, 5) == []                # pre-registro viejo, sin «Encaje:»

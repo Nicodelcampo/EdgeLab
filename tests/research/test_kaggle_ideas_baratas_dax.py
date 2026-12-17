@@ -41,8 +41,9 @@ def test_lotes_6_y_7_no_cambian():
     h = lambda s: hashlib.sha256(s.encode()).hexdigest()
     # 2026-12-15: el catálogo embebido sumó condiciones_perfil_y_rvol (fff6e34e2), que estos lotes no llaman. Con el catálogo de
     # f724d8285 el script da los hashes anteriores (c1e5ed98…, fb017caa…): las reglas y los resultados publicados no cambian.
-    assert h(L6.armar("DESC")) == "038b8a9cc655338c7ee91d5e13857d51e4cd645284792b65315bd72d085d914a"
-    assert h(L6.armar("REP")) == "86673756fd8967d26205d88fe11c53051564f595f8cf49125406060b56ffde7e"
+    # 2026-12-17: el calendario de rolls embebido (metasimu/roll_nt8.py) sumó NKD, que estos lotes no usan; sin ese cambio da 038b8a9c…/86673756….
+    assert h(L6.armar("DESC")) == "2ff03452b1c176b7c1cd459ff2d24f688ce5173319b226c8690c9e4530824e19"
+    assert h(L6.armar("REP")) == "34a27bea2c4680a9f32923e7b3cb4436aafab81ffe80649a6fbb87d2aced4b9b"
 
 
 def test_celdas_y_friccion_declaradas():

@@ -1223,7 +1223,8 @@
       "paths": [
         "edgelab/research/encaje.py",
         "edgelab/research/contexto_ideas.py",
-        "config/necesidades.json"
+        "config/necesidades.json",
+        "edgelab/research/triage_ideas.py"
       ],
       "inputs": [
         "config/necesidades.json",
@@ -1238,8 +1239,32 @@
       ],
       "doc": "docs/research/CONTEXTO_PARA_PROPONER.md",
       "tests": [
-        "tests/test_encaje.py"
+        "tests/test_encaje.py",
+        "tests/test_triage_ideas.py"
       ]
+    },
+    {
+      "id": "edgelab-m1-history",
+      "name": "Descarga NT8 por contrato a parquet M1 canónico",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Convierte E:/DatosNT8/m1_history/<SYM>_MM-AA/*.m1.utc.csv (hora de cierre) en data/m1nt8/<SYM>_M1_nonadj_utc.parquet: contrato líder con roll 8 días antes del tercer viernes, índice a la apertura y sin la sesión sellada.",
+      "paths": [
+        "edgelab/research/m1_history.py"
+      ],
+      "inputs": [
+        "E:/DatosNT8/m1_history"
+      ],
+      "outputs": [
+        "data/m1nt8/<SYM>_M1_nonadj_utc.parquet"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/test_m1_history.py"
+      ],
+      "doc": "edgelab/research/m1_history.py"
     }
   ],
   "unowned_ok": [
