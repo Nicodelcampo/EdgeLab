@@ -106,6 +106,7 @@ def antecedente(texto: str, anteriores: list[tuple[str, str]], umbral: float | N
     UMBRAL_ANTECEDENTE, leído en la llamada."""
     umbral = UMBRAL_ANTECEDENTE if umbral is None else umbral
     from edgelab.autopilot.contexto import novedad
+    umbral = UMBRAL_ANTECEDENTE if umbral is None else umbral
     rot = [(t, e) for t, e in anteriores if e in ("EN_SEGUIMIENTO", "NO_REPETIR")]
     if not rot:
         return 0, None, 0.0
