@@ -119,7 +119,8 @@ def bloquear_campana(campania: str, familia: str, n_pruebas: int, prereg_rel: st
     if errs:
         raise SystemExit("PREREGISTRO inválido: " + "; ".join(errs))
     subprocess.run(["git", "add", prereg_rel], cwd=base, check=True)
-    subprocess.run(["git", "commit", "-m", f"research: preregistrar {campania} ({familia})"], cwd=base, check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet", "--", prereg_rel], cwd=base).returncode:   # ya commiteado: sólo falta contarlo
+        subprocess.run(["git", "commit", "-m", f"research: preregistrar {campania} ({familia})", "--", prereg_rel], cwd=base, check=True)
     if shard:
         s = escribir_trial_shard(campania, familia, n_pruebas, prereg_rel, base)
         return str(s.relative_to(base).as_posix())
