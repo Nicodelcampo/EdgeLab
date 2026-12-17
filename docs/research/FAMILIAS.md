@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-465 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+466 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -99,6 +99,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `CRIPTO_OI_POSICIONAMIENTO` |  | CRIPTO_ORDERFLOW_PIT, CRIPTO_MICROESTRUCTURA_PIT, CRIPTO_BINANCE | 5 | — | — | F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR) | `cripto_oi_posicionamiento_20261205` |
 | `CRIPTO_ORDERFLOW_PIT` |  | — | 5 | — | — | — | — |
 | `CRIPTO_PROP_HYRO` |  | — | 1 | — | — | — | — |
+| `CRIPTO_S3_REP_20261217` |  | — | 2 | — | — | — | — |
 | `CRIPTO_TAKER_AUDITORIA_20261216` |  | — | 2 | — | — | — | — |
 | `CRIPTO_XSMOM_SPOT_PRE` | 2026-11-28 | CRIPTO_BINANCE | 2 | — | — | F-CRIPTO-XSMOM-SPOT-2017-2019 (EN_SEGUIMIENTO) | `cripto_xsmom_spot_2017_2019_20261127` |
 | `CVGAP2_CFD_ES` | 2026-11-04 | CORREDOR_VOL_GAPS_CFD_ES | 933140 | 1 | CVGAP2-CFD-ES: PISTAS_VIVAS | — | `cvgap2_20261104` |

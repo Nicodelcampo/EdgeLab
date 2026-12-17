@@ -63,3 +63,8 @@ eventos, como en el DESC) y desglose por tramo 2020 / 2021–2026.
 Frecuencia: en DESC fueron 36,3 eventos por mes (+29,9 pb netos por evento, +1.113 pb por mes sobre el nocional). Se esperan ~30–36 por
 mes en 2021–2026 y menos en 2020 (menos monedas); unos 600 eventos en total.
 Episodios: se reporta el número de eventos por tramo y por mes; un mes sin eventos cuenta como cero.
+
+## Nota antes de correr (2026-12-17)
+Corregido en la herramienta, antes de lanzar y sin ningún resultado visto: el resumen final se recalculaba después del bucle del DESC y
+perdía el placebo de momento y el número de símbolos; ahora se conservan, y el desglose por tramo informa sus meses. No cambia la regla,
+los días, el universo ni el costo.

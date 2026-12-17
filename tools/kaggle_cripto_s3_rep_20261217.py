@@ -58,11 +58,13 @@ def cuerpo_s3() -> str:
     cola = r'''
 TRAMO = lambda idx: ["pre2021" if x < "2021" else "rep2021" for x in idx]
 df = pd.DataFrame(OPS["S3_LIQUIDACION_REBOTE"], columns=["t", "s", "lado", "b", "c", "f"]).set_index("t").sort_index()
+EXTRA = {k: RES["S3_LIQUIDACION_REBOTE"][k] for k in ("placebo_momento_pb", "simbolos")}   # del bucle de arriba, como en el DESC
 POR_TRAMO = {}
 for tr in ("pre2021", "rep2021"):
     sub = df[[x == tr for x in TRAMO(df.index.strftime("%Y"))]]
-    if len(sub): RES.pop("S3_LIQUIDACION_REBOTE", None); resumir("S3_LIQUIDACION_REBOTE", sub, True); POR_TRAMO[tr] = RES["S3_LIQUIDACION_REBOTE"]
-resumir("S3_LIQUIDACION_REBOTE", df, True)
+    if len(sub):
+        resumir("S3_LIQUIDACION_REBOTE", sub, True); POR_TRAMO[tr] = dict(RES["S3_LIQUIDACION_REBOTE"], meses=int(sub.index.strftime("%Y-%m").nunique()))
+resumir("S3_LIQUIDACION_REBOTE", df, True); RES["S3_LIQUIDACION_REBOTE"].update(EXTRA)
 DIA = {d: round(float(v) * 1e4, 3) for d, v in DIARIA["S3_LIQUIDACION_REBOTE"].items()}
 print("RESULTADO_JSON " + json.dumps(dict(version=VERSION, meses=len(MESES), dias=len(PERMS), simbolos=len(VS), total=RES["S3_LIQUIDACION_REBOTE"],
                                           por_tramo=POR_TRAMO, neto_diario_pb=DIA), ensure_ascii=True))
