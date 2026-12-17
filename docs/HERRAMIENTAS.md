@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1073 scripts.
+1074 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -287,6 +287,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/cripto_pre2021_universo_completo.py` | CRIPTO_PRE2021_UNIVERSO_COMPLETO (pre-registro: docs/research/cripto_pre2021_universo_completo_20261206/PREREGISTRO.md). |
 | `tools/cripto_prop_hyro_1h_20261215.py` | Diagnóstico de CRIPTO_PROP_HYRO (no cuenta pruebas ni cambia su veredicto): el mínimo del día medido con velas de 1 h en vez de acotado. |
 | `tools/cripto_prop_hyro_20261215.py` | CRIPTO_PROP_HYRO (2026-12-15): el CRIPTO_COMBO congelado, con sólo monedas operables en Bybit, costos de Bybit y las reglas de HyroTrader. |
+| `tools/cripto_taker_auditoria_20261216.py` | CRIPTO_TAKER_AUDITORIA (2026-12-16): XS_TAKER_FLOW_7D_DB congelada, con universo limpio, funding real, deriva y monedas de Bybit. |
 | `tools/cripto_terminal.py` | Cartera cripto congelada en TERMINAL (>= 2026-10-01) y su forward: arma el kernel, lo lanza en Kaggle y trae el resultado. |
 | `tools/cripto_terminal_descarga.py` | Baja a la carpeta SELLADA los zips públicos de Binance UM (klines 1d y 4h, fundingRate) de los meses TERMINAL (>= 2026-10). |
 | `tools/cripto_v3_2019.py` | CRIPTO-V3-2019 (pre-registro docs/research/cripto_v3_2019_20261127/PREREGISTRO.md): la canasta CRIPTO-PIT v3, sin cambios, en el |

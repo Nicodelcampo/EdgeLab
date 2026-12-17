@@ -2,6 +2,7 @@
 """CRIPTO_TAKER_AUDITORIA (2026-12-16): XS_TAKER_FLOW_7D_DB congelada, con universo limpio, funding real, deriva y monedas de Bybit.
 
   python tools/cripto_taker_auditoria_20261216.py     # -> docs/research/cripto_taker_auditoria_20261216/RESULTADO.json
+  python tools/cripto_taker_auditoria_20261216.py --mezcla     # posterior, no estaba en el pre-registro -> MEZCLA.json
 
 Sólo DESC+REP: los días HOLDOUT no se usan en ninguna cifra y >= 2026-10-01 no se carga. No usa datos de CME (K68 no aplica)."""
 from __future__ import annotations
@@ -77,6 +78,24 @@ def combo():
                 diferencia_total_pct=round(float(d.sum() * 100), 2))
 
 
+def mezcla():
+    """Diagnóstico posterior: ¿suma algo al lado de CRIPTO_COMBO (sin tokenizadas)? DESC+REP desde 2022."""
+    import cripto_pit_v2
+    from cripto_prop_hyro_20261215 import elegibles, series
+    from tools.evaluar_cripto_mn_4h1d_20261214 import cargar_paneles_diarios
+    from tools.evaluar_cripto_mn_baja_rotacion_20261214 import construir_senales_y_universo
+    cripto_pit_v2.TRADFI_EXCLUDE.update(TOKENIZADAS); C = series(False).taker; C.index = C.index.tz_localize(None)
+    pan = cargar_paneles_diarios(); D = construir_senales_y_universo(pan); ret = D["ret_fwd"]; L = pd.DataFrame(True, ret.index, ret.columns)
+    L[sorted(cripto_pit_v2.TRADFI_EXCLUDE & set(ret.columns))] = False; neto = ret - funding(ret.index, ret.columns).fillna(0.0); R = {}
+    for nom, ok in (("TAKER_LIMPIO", L), ("TAKER_LIMPIO_BYBIT", elegibles(L, pan["qvol"].shift(1), 1))):
+        _, s, _, _ = correr(D, neto, ok, desde="2022-01-01"); x = pd.concat([s.neto.rename("t"), C.rename("c")], axis=1, sort=True).dropna()
+        m = x.groupby(x.index.strftime("%Y-%m")).sum(); y = x[x.index.year < 2026]
+        R[nom] = dict(corr_dia=round(float(x.corr().iloc[0, 1]), 2), corr_mes=round(float(m.corr().iloc[0, 1]), 2),
+                      peso={f"{int(f * 100)}": medidas((1 - f) * x.c + f * x.t) for f in (0, .1, .2, .25, .5)},
+                      sin_2026=dict(taker=medidas(y.t), combo=medidas(y.c), mezcla25=medidas(.75 * y.c + .25 * y.t)))
+    (DIR / "MEZCLA.json").write_text(json.dumps(R, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n")
+
+
 def main():
     from cripto_pit_v2 import TRADFI_EXCLUDE
     from cripto_prop_hyro_20261215 import elegibles
@@ -119,4 +138,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    mezcla() if "--mezcla" in sys.argv else main()

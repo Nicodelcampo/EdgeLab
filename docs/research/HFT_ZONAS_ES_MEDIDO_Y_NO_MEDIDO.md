@@ -2000,3 +2000,9 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** CRIPTO_COMBO combinada con otra canasta en la misma cuenta cripto. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
 - **MEDIDO (2026-12-16):** CIERRE_TABLAS_20261202: lectura de cinco tablas DESC ya corridas (371 pruebas contadas): ORB 30 min 1:1 y ruptura europea refutadas; EMA/POC, impulso con esfuerzo y ORB v3 sin nada sobre el azar. `docs/research/cierre_tablas_20261202/RESULTADO.md`. <!-- cierre:CIERRE_TABLAS_20261202 -->
 - **NO MEDIDO:** EMA/POC con ventajas menores a 0,055 R por operación: la muestra no alcanza. <!-- cierre:CIERRE_TABLAS_20261202 -->
+- **MEDIDO (2026-12-16):** FTMO_SWING_SIN_SWAP_20261216: IBS por sesión con spread de CFD: Sharpe 1,28; combo con PRE_FOMC y TEMPORADA 1,14. NO_APTA en FTMO Swing (P de cobrar en 12 meses 0,009). `ftmo_swing_sin_swap_20261216/RESULTADO.md`. <!-- cierre:FTMO_SWING_SIN_SWAP_20261216 -->
+- **NO MEDIDO:** IBS por sesión con el spread propio de FTMO. <!-- cierre:FTMO_SWING_SIN_SWAP_20261216 -->
+- **NO MEDIDO:** IBS en ETF con señal 15:50 y ejecución al cierre (faltan datos intradía de XLK, XLF, EFA, EEM y el resto). <!-- cierre:FTMO_SWING_SIN_SWAP_20261216 -->
+- **MEDIDO (2026-12-16):** CRIPTO_TAKER_AUDITORIA_20261216: XS_TAKER_FLOW_7D_DB sin acciones tokenizadas, con funding y deriva: Sharpe 1,03, p 0,020; SATELITE_POSIBLE. CRIPTO_COMBO sin SNDK ni SKHYNIX: Sharpe 1,49 contra 1,4. `cripto_taker_auditoria_20261216/RESULTADO.md`. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->
+- **NO MEDIDO:** XS_TAKER_FLOW_7D_DB con listado, precios y funding de Lighter. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->
+- **NO MEDIDO:** Aviso automático de activos tokenizados nuevos en el universo cripto. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->

@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (101)
+## PISTA_VIVA (102)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma** (`F-CRIPTO-TAKER-FLOW-AUDITADA`, 2026-12-16, CRIPTO_TAKER_AUDITORIA_20261216)
+  - Efecto: Sharpe 1,03 (p 0,020), sólo Bybit 1,44 (p 0,006); con 25 % de peso CRIPTO_COMBO pasa de 1,49 a 1,53
+  - Dónde: DESC+REP A5, perpetuos Binance, ya vistos
+  - Siguiente: Boleta en peso 0 hasta que Nico decida; si se activa, satélite chico. Antes, revisar qué monedas lista Lighter y su funding
+  - Evidencia: `docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`
 - **Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0** (`F-CRIPTO-TAKER-FLOW-PESO-0`, 2026-12-15, revision 2026-12-15)
   - Efecto: DESC no paso BH (q 0,135), REP p 0,09-0,13, HOLDOUT p 0,093 a 0 pb y 0,127 a 10 pb; baja el Sharpe del pilar cripto 1,607->1,447. Ningun tramo rechaza a 0,05 y el HOLDOUT ya esta gastado
   - Dónde: Boleta Nucleo 3P (edgelab/live_swing/sizing_boleta.py)
@@ -515,7 +520,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (71)
+## PALANCA_DE_DISENO (72)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -524,6 +529,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC+REP A5 2022-01 a 2026-09, ya vistos; HOLDOUT sin usar
   - Siguiente: No pagar la evaluación con esta canasta sola; operarla con capital propio. Reabrir sólo combinada con otra fuente que acorte el primer cobro
   - Evidencia: `docs/research/cripto_prop_hyro_20261215/RESULTADO.md`
+- **IBS por sesión evita el swap y aguanta el spread de CFD, pero en FTMO Swing el primer cobro es demasiado lento; TEMPORADA no cubre su swap** (`F-FTMO-SWING-IBS-SESION-NO-APTA`, 2026-12-16, FTMO_SWING_SIN_SWAP_20261216)
+  - Efecto: IBS Sharpe 1,28, combo 1,14; P(cobrar en 12 meses) 0,009 el combo y 0,241 el IBS solo (hacía falta 0,5)
+  - Dónde: DESC+REP A5, ya vistos; FTMO dos pasos
+  - Siguiente: No pagar la evaluación con esta canasta. Reabrir sólo si se suma una fuente intradía independiente que acorte el primer cobro
+  - Evidencia: `docs/research/ftmo_swing_sin_swap_20261216/RESULTADO.md`, `docs/research/spread_cfd_indices_20261216/RESULTADO.json`
 - **En indices internacionales, IBS y TEMPORADA exigen M1 pre-subasta y spread real ask-bid (no cierres diarios cash ni friccion sintetica 8 bps); IBS ademas es microestructura moderna post-2006** (`F-IBS-CIERRE-M1-SPREAD-REAL`, 2026-12-13, Antigravity)
   - Efecto: Yahoo diario (8 bps, cierre subasta) daba IBS Intl-6 negativo (-0.105 R/m) mientras M1 pre-cierre con spread real (0.9-2.5 bps) da positivo en DEU (+0.104 DESC+REP / +0.115 HO), AUS (+0.061), FRA (+0.035), JPN (+0.034) y revela TEMPORADA 4/4 BH en HOLDOUT; pre-2006 (1990-2005) IBS pierde en RUT (-0.450 R) y fuera de EE.UU. (0/6)
   - Dónde: Indices internacionales M1 Dukascopy e historico diario pre-2006

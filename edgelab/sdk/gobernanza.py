@@ -125,4 +125,6 @@ def bloquear_campana(campania: str, familia: str, n_pruebas: int, prereg_rel: st
         s = escribir_trial_shard(campania, familia, n_pruebas, prereg_rel, base)
         return str(s.relative_to(base).as_posix())
     subprocess.run([sys.executable, "tools/registro_global.py", "preregistrado", campania, familia, str(n_pruebas), prereg_rel], cwd=base, check=True)
+    if (base / "tools/contexto_vivo.py").exists():   # contar una campaña cambia ESTADO_VIVO y la puerta se niega si quedó viejo
+        subprocess.run([sys.executable, "tools/contexto_vivo.py", "--write"], cwd=base, check=True)
     return "TRIAL_REGISTRY_GLOBAL.jsonl"

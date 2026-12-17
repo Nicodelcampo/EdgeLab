@@ -12,6 +12,15 @@ from edgelab import holdout
 from edgelab.sdk.datos import cargar_sesiones_dukascopy_m1, cargar_sesiones_nt8
 
 
+def _no_cripto() -> set[str]:
+    """Acciones, metales y divisas tokenizadas que no van en el universo cripto; lista única en tools/cripto_pit_v2.py."""
+    import sys
+    t = str(Path(__file__).resolve().parents[2] / "tools")
+    if t not in sys.path: sys.path.insert(0, t)
+    from cripto_pit_v2 import TRADFI_EXCLUDE
+    return set(TRADFI_EXCLUDE)
+
+
 def evaluar_ibs_dia(
     close: float,
     high: float,
@@ -141,7 +150,7 @@ def estado_senales_fecha(
         out["ibs_sectores_11etf"] = ibs11_estados
     if incluir_cripto_taker:
         c_dir = Path(crypto_dir) if crypto_dir is not None else (Path(__file__).resolve().parents[2] / "data" / "crypto_binance_pit_4h")
-        stables = {"USDCUSDT", "BUSDUSDT", "TUSDUSDT", "FDUSDUSDT", "USDPUSDT", "EURUSDT", "AEURUSDT"}
+        stables = {"USDCUSDT", "BUSDUSDT", "TUSDUSDT", "FDUSDUSDT", "USDPUSDT", "EURUSDT", "AEURUSDT"} | _no_cripto()
         corte_ts = min(pd.Timestamp("2026-10-01"), pd.Timestamp(dt_obj.isoformat()) + pd.Timedelta(days=1))
         ini_ts = corte_ts - pd.Timedelta(days=35)
         scores_cr = []

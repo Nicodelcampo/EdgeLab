@@ -1,0 +1,176 @@
+{
+ "titulo": "IBS por sesión, PRE_FOMC y TEMPORADA en FTMO Swing",
+ "fecha": "2026-12-16",
+ "campania": "FTMO_SWING_SIN_SWAP_20261216",
+ "familia": "FTMO_SWING_SIN_SWAP_20261216",
+ "herramientas": [
+  "tools/ftmo_swing_sin_swap_20261216.py",
+  "tools/spread_cfd_indices_20261216.py"
+ ],
+ "veredicto": "{{veredicto}} en FTMO. La señal aguanta los costos del CFD, pero la cuenta no: con la ventaja a la mitad casi nunca se cobra dentro del año y se pierde plata en evaluaciones",
+ "gana": "La señal sí: IBS por sesión Sharpe {{ibs_cfd/sharpe}} (p {{ibs_cfd/p :.4f}}) y combo {{combo/sharpe}} (p {{combo/p :.4f}}); pasan las dos con BH. No es evidencia nueva: esos días ya se habían visto.",
+ "de_donde": "Del IBS. En CFD rinde parecido o algo mejor que en futuros (Sharpe {{ibs_cfd/sharpe}} contra {{ibs_futuros/sharpe}}), porque el spread medido cuesta menos que el costo canónico de futuros. Desde 2016 PRE_FOMC (p {{patas_desde_2016/FOMC/p :.2f}}) y TEMPORADA (p {{patas_desde_2016/TEMP/p :.2f}}) solas no se distinguen de cero con estos costos.",
+ "tablas": [
+  {
+   "titulo": "Señal neta, DESC+REP (media mensual en ATR; el combo, en unidades de su escala)",
+   "encabezado": [
+    "Serie",
+    "Media",
+    "t",
+    "Sharpe",
+    "p",
+    "Meses +"
+   ],
+   "filas": [
+    [
+     "IBS, costo CFD",
+     "{{ibs_cfd/media_mes}}",
+     "{{ibs_cfd/t}}",
+     "{{ibs_cfd/sharpe}}",
+     "{{ibs_cfd/p :.4f}}",
+     "{{ibs_cfd/meses_pos :.0%}}"
+    ],
+    [
+     "IBS, costo futuros",
+     "{{ibs_futuros/media_mes}}",
+     "{{ibs_futuros/t}}",
+     "{{ibs_futuros/sharpe}}",
+     "{{ibs_futuros/p :.4f}}",
+     "{{ibs_futuros/meses_pos :.0%}}"
+    ],
+    [
+     "IBS, doble costo",
+     "{{ibs_doble_costo/media_mes}}",
+     "{{ibs_doble_costo/t}}",
+     "{{ibs_doble_costo/sharpe}}",
+     "{{ibs_doble_costo/p :.4f}}",
+     "{{ibs_doble_costo/meses_pos :.0%}}"
+    ],
+    [
+     "Combo",
+     "{{combo/media_mes}}",
+     "{{combo/t}}",
+     "{{combo/sharpe}}",
+     "{{combo/p :.4f}}",
+     "{{combo/meses_pos :.0%}}"
+    ],
+    [
+     "Combo, doble costo",
+     "{{combo_doble_costo/media_mes}}",
+     "{{combo_doble_costo/t}}",
+     "{{combo_doble_costo/sharpe}}",
+     "{{combo_doble_costo/p :.4f}}",
+     "{{combo_doble_costo/meses_pos :.0%}}"
+    ],
+    [
+     "PRE_FOMC desde 2016",
+     "{{patas_desde_2016/FOMC/media_mes}}",
+     "{{patas_desde_2016/FOMC/t}}",
+     "{{patas_desde_2016/FOMC/sharpe}}",
+     "{{patas_desde_2016/FOMC/p :.4f}}",
+     "{{patas_desde_2016/FOMC/meses_pos :.0%}}"
+    ],
+    [
+     "TEMPORADA desde 2016",
+     "{{patas_desde_2016/TEMP/media_mes}}",
+     "{{patas_desde_2016/TEMP/t}}",
+     "{{patas_desde_2016/TEMP/sharpe}}",
+     "{{patas_desde_2016/TEMP/p :.4f}}",
+     "{{patas_desde_2016/TEMP/meses_pos :.0%}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Cuenta FTMO de dos pasos",
+   "encabezado": [
+    "Serie y ventaja",
+    "Neto 12 m (USD)",
+    "Neto 24 m",
+    "P(cobrar en 12 m)",
+    "Evaluaciones en 24 m",
+    "Meses al primer cobro"
+   ],
+   "filas": [
+    [
+     "Combo 6 % vol, a la mitad (elegido)",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol6|contraida/neto12}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol6|contraida/neto24}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol6|contraida/p_retiro12}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol6|contraida/evals24}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol6|contraida/meses_primer_retiro}}"
+    ],
+    [
+     "Combo 10 % vol, a la mitad",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol10|contraida/neto12}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol10|contraida/neto24}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol10|contraida/p_retiro12}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol10|contraida/evals24}}",
+     "{{cuenta/combo/tabla/FTMO_DOS_PASOS|vol10|contraida/meses_primer_retiro}}"
+    ],
+    [
+     "IBS solo 15 % vol, a la mitad (elegido)",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|contraida/neto12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|contraida/neto24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|contraida/p_retiro12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|contraida/evals24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|contraida/meses_primer_retiro}}"
+    ],
+    [
+     "IBS solo 15 % vol, sin ventaja",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|cero/neto12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|cero/neto24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|cero/p_retiro12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|cero/evals24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|cero/meses_primer_retiro}}"
+    ],
+    [
+     "IBS solo 15 % vol, ventaja medida",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|medida/neto12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|medida/neto24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|medida/p_retiro12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|medida/evals24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol15|medida/meses_primer_retiro}}"
+    ],
+    [
+     "IBS solo 20 % vol, ventaja medida",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/neto12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/neto24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/p_retiro12}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/evals24}}",
+     "{{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/meses_primer_retiro}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Spread medido, ida y vuelta en pb: US30 {{spread_pb/US30}}, US500 {{spread_pb/US500}}, US100 {{spread_pb/US100}}, US2000 {{spread_pb/US2000}}.",
+  "TEMPORADA no sirve en CFD: costo {{temporada/costo_op :.3f}} R por operación contra {{temporada/R_op :.3f}} R que rinde, por el swap de toda la semana.",
+  "El combo es peor cuenta que el IBS solo: las otras dos patas agregan riesgo y casi nada de ganancia.",
+  "El límite diario ya mira los cuatro índices juntos, minuto a minuto: la coincidencia de las cuatro patas está adentro del resultado.",
+  "Sólo si la ventaja futura fuera entera la medida, el IBS solo al 20 % de volatilidad pasaría (P de cobrar en 12 meses {{cuenta/ibs_solo/tabla/FTMO_DOS_PASOS|vol20|medida/p_retiro12}}). No es el criterio fijado y no cambia el veredicto."
+ ],
+ "limites": [
+  "Spreads de Dukascopy, no de FTMO.",
+  "La ventaja a la mitad es un supuesto prudente, no una estimación.",
+  "El precio del plan de un paso no está verificado; sólo se informa."
+ ],
+ "frecuencia": "{{ibs_tramos/n}} tramos de IBS en {{ibs_cfd/meses}} meses; {{ibs_cfd/meses_pos :.0%}} de meses positivos. Combo: {{combo/meses}} meses, {{combo/meses_pos :.0%}} positivos.",
+ "diagnostico": "reglas congeladas, cero perillas; las volatilidades son simulación de cuenta.",
+ "k68": "excluye: se descarta toda ventana con empalme.",
+ "factor": {
+  "id": "F-FTMO-SWING-IBS-SESION-NO-APTA",
+  "estado": "PALANCA_DE_DISENO",
+  "factor": "IBS por sesión evita el swap y aguanta el spread de CFD, pero en FTMO Swing el primer cobro es demasiado lento; TEMPORADA no cubre su swap",
+  "efecto": "IBS Sharpe {{ibs_cfd/sharpe}}, combo {{combo/sharpe}}; P(cobrar en 12 meses) {{cuenta/combo/resumen_elegido/p_retiro12}} el combo y {{cuenta/ibs_solo/resumen_elegido/p_retiro12}} el IBS solo (hacía falta 0,5)",
+  "donde": "DESC+REP A5, ya vistos; FTMO dos pasos",
+  "siguiente": "No pagar la evaluación con esta canasta. Reabrir sólo si se suma una fuente intradía independiente que acorte el primer cobro",
+  "evidencia": [
+   "docs/research/spread_cfd_indices_20261216/RESULTADO.json"
+  ]
+ },
+ "medido": "IBS por sesión con spread de CFD: Sharpe {{ibs_cfd/sharpe}}; combo con PRE_FOMC y TEMPORADA {{combo/sharpe}}. {{veredicto}} en FTMO Swing (P de cobrar en 12 meses {{cuenta/combo/resumen_elegido/p_retiro12}}).",
+ "no_medido": [
+  "IBS por sesión con el spread propio de FTMO.",
+  "IBS en ETF con señal 15:50 y ejecución al cierre (faltan datos intradía de XLK, XLF, EFA, EEM y el resto)."
+ ]
+}

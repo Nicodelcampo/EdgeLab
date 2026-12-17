@@ -47,6 +47,7 @@ TRADFI_EXCLUDE = {
     "EURUSDT", "GBPUSDT", "JPYUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT",
     "AMZNUSDT", "GOOGLUSDT", "METAUSDT", "MSFTUSDT", "COINUSDT", "MSTRUSDT",
     "HOODUSDT", "PLTRUSDT", "SPXUSDT", "QQQUSDT", "SLVUSDT", "GLDUSDT", "USOUSDT",
+    "SNDKUSDT", "SKHYNIXUSDT",  # 2026-12-16: acciones tokenizadas que entraban al top del universo desde 2026-05 (cripto_taker_auditoria_20261216)
 }
 
 

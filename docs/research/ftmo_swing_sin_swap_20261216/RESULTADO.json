@@ -1,0 +1,862 @@
+{
+ "spread_pb": {
+  "US100": 1.75,
+  "US2000": 2.01,
+  "US30": 1.1,
+  "US500": 1.32
+ },
+ "ibs_cfd": {
+  "meses": 186,
+  "media_mes": 0.3323,
+  "t": 5.03,
+  "sharpe": 1.28,
+  "ic90_bajo": 0.88,
+  "ic90_alto": 1.74,
+  "p": 0.0,
+  "meses_pos": 0.66
+ },
+ "ibs_futuros": {
+  "meses": 186,
+  "media_mes": 0.2912,
+  "t": 4.39,
+  "sharpe": 1.11,
+  "ic90_bajo": 0.72,
+  "ic90_alto": 1.58,
+  "p": 0.0,
+  "meses_pos": 0.64
+ },
+ "ibs_doble_costo": {
+  "meses": 186,
+  "media_mes": 0.3013,
+  "t": 4.55,
+  "sharpe": 1.16,
+  "ic90_bajo": 0.76,
+  "ic90_alto": 1.63,
+  "p": 0.0,
+  "meses_pos": 0.64
+ },
+ "ibs_tramos": {
+  "n": 2285,
+  "bruto": 0.1183,
+  "costo_cfd": 0.0101,
+  "costo_futuros": 0.0235
+ },
+ "ibs_cfd_DESC": {
+  "meses": 144,
+  "media_mes": 0.3478,
+  "t": 4.82,
+  "sharpe": 1.39,
+  "ic90_bajo": 0.91,
+  "ic90_alto": 1.91,
+  "p": 0.0,
+  "meses_pos": 0.65
+ },
+ "ibs_cfd_REP": {
+  "meses": 42,
+  "media_mes": 0.2793,
+  "t": 1.78,
+  "sharpe": 0.95,
+  "ic90_bajo": 0.2,
+  "ic90_alto": 1.82,
+  "p": 0.0361,
+  "meses_pos": 0.69
+ },
+ "pesos": {
+  "IBS": 0.177,
+  "FOMC": 0.668,
+  "TEMP": 0.156
+ },
+ "combo": {
+  "meses": 96,
+  "media_mes": 0.1149,
+  "t": 3.23,
+  "sharpe": 1.14,
+  "ic90_bajo": 0.46,
+  "ic90_alto": 1.86,
+  "p": 0.0007,
+  "meses_pos": 0.67
+ },
+ "combo_doble_costo": {
+  "meses": 96,
+  "media_mes": 0.0768,
+  "t": 2.15,
+  "sharpe": 0.76,
+  "ic90_bajo": 0.09,
+  "ic90_alto": 1.45,
+  "p": 0.0147,
+  "meses_pos": 0.66
+ },
+ "combo_DESC": {
+  "meses": 74,
+  "media_mes": 0.1015,
+  "t": 2.52,
+  "sharpe": 1.02,
+  "ic90_bajo": 0.27,
+  "ic90_alto": 1.85,
+  "p": 0.0054,
+  "meses_pos": 0.66
+ },
+ "combo_REP": {
+  "meses": 22,
+  "media_mes": 0.1599,
+  "t": 2.08,
+  "sharpe": 1.54,
+  "ic90_bajo": 0.01,
+  "ic90_alto": 3.73,
+  "p": 0.0132,
+  "meses_pos": 0.68
+ },
+ "patas_desde_2016": {
+  "IBS": {
+   "meses": 96,
+   "media_mes": 0.4027,
+   "t": 3.9,
+   "sharpe": 1.38,
+   "ic90_bajo": 0.81,
+   "ic90_alto": 2.01,
+   "p": 0.0,
+   "meses_pos": 0.68
+  },
+  "FOMC": {
+   "meses": 96,
+   "media_mes": 0.0376,
+   "t": 1.33,
+   "sharpe": 0.47,
+   "ic90_bajo": -0.15,
+   "ic90_alto": 1.08,
+   "p": 0.0926,
+   "meses_pos": 0.33
+  },
+  "TEMP": {
+   "meses": 96,
+   "media_mes": 0.1196,
+   "t": 0.72,
+   "sharpe": 0.26,
+   "ic90_bajo": -0.31,
+   "ic90_alto": 0.85,
+   "p": 0.2293,
+   "meses_pos": 0.36
+  }
+ },
+ "correlacion_patas": {
+  "IBS_FOMC": 0.019,
+  "IBS_TEMP": 0.074,
+  "FOMC_TEMP": 0.029
+ },
+ "temporada": {
+  "n": 614,
+  "R_op": 0.0748,
+  "costo_op": 0.1085
+ },
+ "cuenta": {
+  "combo": {
+   "dias": 2021,
+   "vol_anual_1x": 1.3371,
+   "minimo_intradia": true,
+   "elegido": "FTMO_DOS_PASOS|vol6|contraida",
+   "apta": false,
+   "tabla": {
+    "FTMO_DOS_PASOS|vol6|contraida": {
+     "neto12": -796,
+     "neto24": -634,
+     "p_retiro12": 0.009,
+     "p_pos24": 0.106,
+     "evals24": 1.84,
+     "retiros24": 0.32,
+     "meses_primer_retiro": 19.4
+    },
+    "FTMO_DOS_PASOS|vol6|cero": {
+     "neto12": -839,
+     "neto24": -1054,
+     "p_retiro12": 0.003,
+     "p_pos24": 0.026,
+     "evals24": 1.97,
+     "retiros24": 0.06,
+     "meses_primer_retiro": 19.8
+    },
+    "FTMO_DOS_PASOS|vol6|medida": {
+     "neto12": -722,
+     "neto24": 512,
+     "p_retiro12": 0.031,
+     "p_pos24": 0.31,
+     "evals24": 1.8,
+     "retiros24": 1.18,
+     "meses_primer_retiro": 18.2
+    },
+    "FTMO_DOS_PASOS|vol8|contraida": {
+     "neto12": -968,
+     "neto24": -336,
+     "p_retiro12": 0.056,
+     "p_pos24": 0.238,
+     "evals24": 2.99,
+     "retiros24": 0.95,
+     "meses_primer_retiro": 16.8
+    },
+    "FTMO_DOS_PASOS|vol8|cero": {
+     "neto12": -1150,
+     "neto24": -1444,
+     "p_retiro12": 0.014,
+     "p_pos24": 0.077,
+     "evals24": 3.17,
+     "retiros24": 0.26,
+     "meses_primer_retiro": 17.7
+    },
+    "FTMO_DOS_PASOS|vol8|medida": {
+     "neto12": -589,
+     "neto24": 1907,
+     "p_retiro12": 0.139,
+     "p_pos24": 0.47,
+     "evals24": 2.91,
+     "retiros24": 2.49,
+     "meses_primer_retiro": 15.5
+    },
+    "FTMO_DOS_PASOS|vol10|contraida": {
+     "neto12": -938,
+     "neto24": 204,
+     "p_retiro12": 0.129,
+     "p_pos24": 0.334,
+     "evals24": 4.18,
+     "retiros24": 1.62,
+     "meses_primer_retiro": 14.8
+    },
+    "FTMO_DOS_PASOS|vol10|cero": {
+     "neto12": -1362,
+     "neto24": -1630,
+     "p_retiro12": 0.054,
+     "p_pos24": 0.143,
+     "evals24": 4.41,
+     "retiros24": 0.56,
+     "meses_primer_retiro": 15.7
+    },
+    "FTMO_DOS_PASOS|vol10|medida": {
+     "neto12": -38,
+     "neto24": 3550,
+     "p_retiro12": 0.261,
+     "p_pos24": 0.567,
+     "evals24": 3.82,
+     "retiros24": 3.57,
+     "meses_primer_retiro": 13.4
+    },
+    "FTMO_DOS_PASOS|vol12|contraida": {
+     "neto12": -1225,
+     "neto24": -529,
+     "p_retiro12": 0.189,
+     "p_pos24": 0.319,
+     "evals24": 6.65,
+     "retiros24": 1.84,
+     "meses_primer_retiro": 13.4
+    },
+    "FTMO_DOS_PASOS|vol12|cero": {
+     "neto12": -1874,
+     "neto24": -2620,
+     "p_retiro12": 0.09,
+     "p_pos24": 0.149,
+     "evals24": 6.9,
+     "retiros24": 0.76,
+     "meses_primer_retiro": 14.3
+    },
+    "FTMO_DOS_PASOS|vol12|medida": {
+     "neto12": -8,
+     "neto24": 3017,
+     "p_retiro12": 0.339,
+     "p_pos24": 0.536,
+     "evals24": 6.28,
+     "retiros24": 3.69,
+     "meses_primer_retiro": 12.0
+    },
+    "FTMO_DOS_PASOS|vol15|contraida": {
+     "neto12": -1756,
+     "neto24": -1765,
+     "p_retiro12": 0.274,
+     "p_pos24": 0.305,
+     "evals24": 10.79,
+     "retiros24": 2.12,
+     "meses_primer_retiro": 12.0
+    },
+    "FTMO_DOS_PASOS|vol15|cero": {
+     "neto12": -2688,
+     "neto24": -4199,
+     "p_retiro12": 0.153,
+     "p_pos24": 0.156,
+     "evals24": 11.03,
+     "retiros24": 1.03,
+     "meses_primer_retiro": 13.0
+    },
+    "FTMO_DOS_PASOS|vol15|medida": {
+     "neto12": -323,
+     "neto24": 1886,
+     "p_retiro12": 0.424,
+     "p_pos24": 0.487,
+     "evals24": 10.67,
+     "retiros24": 3.79,
+     "meses_primer_retiro": 10.7
+    },
+    "FTMO_DOS_PASOS|vol20|contraida": {
+     "neto12": -3064,
+     "neto24": -4674,
+     "p_retiro12": 0.357,
+     "p_pos24": 0.244,
+     "evals24": 18.34,
+     "retiros24": 2.29,
+     "meses_primer_retiro": 10.8
+    },
+    "FTMO_DOS_PASOS|vol20|cero": {
+     "neto12": -4466,
+     "neto24": -7898,
+     "p_retiro12": 0.229,
+     "p_pos24": 0.115,
+     "evals24": 19.1,
+     "retiros24": 1.24,
+     "meses_primer_retiro": 11.7
+    },
+    "FTMO_DOS_PASOS|vol20|medida": {
+     "neto12": -1296,
+     "neto24": -601,
+     "p_retiro12": 0.5,
+     "p_pos24": 0.406,
+     "evals24": 17.92,
+     "retiros24": 3.71,
+     "meses_primer_retiro": 9.5
+    },
+    "FTMO_UN_PASO|vol6|contraida": {
+     "neto12": -1231,
+     "neto24": -1172,
+     "p_retiro12": 0.063,
+     "p_pos24": 0.205,
+     "evals24": 3.89,
+     "retiros24": 0.51,
+     "meses_primer_retiro": 16.0
+    },
+    "FTMO_UN_PASO|vol6|cero": {
+     "neto12": -1388,
+     "neto24": -2001,
+     "p_retiro12": 0.019,
+     "p_pos24": 0.07,
+     "evals24": 4.01,
+     "retiros24": 0.15,
+     "meses_primer_retiro": 16.8
+    },
+    "FTMO_UN_PASO|vol6|medida": {
+     "neto12": -812,
+     "neto24": 633,
+     "p_retiro12": 0.153,
+     "p_pos24": 0.42,
+     "evals24": 3.6,
+     "retiros24": 1.34,
+     "meses_primer_retiro": 14.9
+    },
+    "FTMO_UN_PASO|vol8|contraida": {
+     "neto12": -2156,
+     "neto24": -3084,
+     "p_retiro12": 0.124,
+     "p_pos24": 0.169,
+     "evals24": 8.09,
+     "retiros24": 0.64,
+     "meses_primer_retiro": 14.0
+    },
+    "FTMO_UN_PASO|vol8|cero": {
+     "neto12": -2480,
+     "neto24": -4115,
+     "p_retiro12": 0.052,
+     "p_pos24": 0.071,
+     "evals24": 8.18,
+     "retiros24": 0.24,
+     "meses_primer_retiro": 14.9
+    },
+    "FTMO_UN_PASO|vol8|medida": {
+     "neto12": -1582,
+     "neto24": -1325,
+     "p_retiro12": 0.234,
+     "p_pos24": 0.323,
+     "evals24": 8.06,
+     "retiros24": 1.39,
+     "meses_primer_retiro": 13.0
+    },
+    "FTMO_UN_PASO|vol10|contraida": {
+     "neto12": -3705,
+     "neto24": -6335,
+     "p_retiro12": 0.149,
+     "p_pos24": 0.098,
+     "evals24": 14.05,
+     "retiros24": 0.62,
+     "meses_primer_retiro": 13.0
+    },
+    "FTMO_UN_PASO|vol10|cero": {
+     "neto12": -4255,
+     "neto24": -7695,
+     "p_retiro12": 0.068,
+     "p_pos24": 0.036,
+     "evals24": 14.57,
+     "retiros24": 0.26,
+     "meses_primer_retiro": 13.5
+    },
+    "FTMO_UN_PASO|vol10|medida": {
+     "neto12": -2870,
+     "neto24": -4244,
+     "p_retiro12": 0.28,
+     "p_pos24": 0.216,
+     "evals24": 13.79,
+     "retiros24": 1.33,
+     "meses_primer_retiro": 12.0
+    },
+    "FTMO_UN_PASO|vol12|contraida": {
+     "neto12": -4524,
+     "neto24": -8017,
+     "p_retiro12": 0.191,
+     "p_pos24": 0.091,
+     "evals24": 18.04,
+     "retiros24": 0.73,
+     "meses_primer_retiro": 12.3
+    },
+    "FTMO_UN_PASO|vol12|cero": {
+     "neto12": -5225,
+     "neto24": -9653,
+     "p_retiro12": 0.096,
+     "p_pos24": 0.032,
+     "evals24": 18.58,
+     "retiros24": 0.33,
+     "meses_primer_retiro": 12.6
+    },
+    "FTMO_UN_PASO|vol12|medida": {
+     "neto12": -3584,
+     "neto24": -5831,
+     "p_retiro12": 0.32,
+     "p_pos24": 0.185,
+     "evals24": 17.78,
+     "retiros24": 1.39,
+     "meses_primer_retiro": 11.3
+    },
+    "FTMO_UN_PASO|vol15|contraida": {
+     "neto12": -7967,
+     "neto24": -15089,
+     "p_retiro12": 0.207,
+     "p_pos24": 0.029,
+     "evals24": 30.57,
+     "retiros24": 0.67,
+     "meses_primer_retiro": 11.6
+    },
+    "FTMO_UN_PASO|vol15|cero": {
+     "neto12": -8584,
+     "neto24": -16471,
+     "p_retiro12": 0.12,
+     "p_pos24": 0.01,
+     "evals24": 30.86,
+     "retiros24": 0.36,
+     "meses_primer_retiro": 12.1
+    },
+    "FTMO_UN_PASO|vol15|medida": {
+     "neto12": -6951,
+     "neto24": -12858,
+     "p_retiro12": 0.325,
+     "p_pos24": 0.075,
+     "evals24": 30.07,
+     "retiros24": 1.22,
+     "meses_primer_retiro": 10.7
+    },
+    "FTMO_UN_PASO|vol20|contraida": {
+     "neto12": -12359,
+     "neto24": -23898,
+     "p_retiro12": 0.217,
+     "p_pos24": 0.01,
+     "evals24": 46.54,
+     "retiros24": 0.64,
+     "meses_primer_retiro": 11.2
+    },
+    "FTMO_UN_PASO|vol20|cero": {
+     "neto12": -13342,
+     "neto24": -25992,
+     "p_retiro12": 0.132,
+     "p_pos24": 0.002,
+     "evals24": 47.82,
+     "retiros24": 0.35,
+     "meses_primer_retiro": 11.9
+    },
+    "FTMO_UN_PASO|vol20|medida": {
+     "neto12": -10833,
+     "neto24": -20697,
+     "p_retiro12": 0.348,
+     "p_pos24": 0.033,
+     "evals24": 45.04,
+     "retiros24": 1.16,
+     "meses_primer_retiro": 10.2
+    }
+   },
+   "elegido_dos_pasos": "FTMO_DOS_PASOS|vol6|contraida",
+   "apta_dos_pasos": false,
+   "resumen_elegido": {
+    "neto12": -796,
+    "neto24": -634,
+    "p_retiro12": 0.009,
+    "p_pos24": 0.106,
+    "evals24": 1.84,
+    "retiros24": 0.32,
+    "meses_primer_retiro": 19.4
+   },
+   "nocional_sobre_cuenta": {
+    "p95": 1.88,
+    "maximo": 3.79,
+    "peor_dia": -0.0649
+   }
+  },
+  "ibs_solo": {
+   "dias": 2021,
+   "vol_anual_1x": 4.5304,
+   "minimo_intradia": true,
+   "elegido": "FTMO_DOS_PASOS|vol15|contraida",
+   "apta": false,
+   "tabla": {
+    "FTMO_DOS_PASOS|vol6|contraida": {
+     "neto12": -661,
+     "neto24": -476,
+     "p_retiro12": 0.003,
+     "p_pos24": 0.079,
+     "evals24": 1.3,
+     "retiros24": 0.2,
+     "meses_primer_retiro": 19.8
+    },
+    "FTMO_DOS_PASOS|vol6|cero": {
+     "neto12": -687,
+     "neto24": -792,
+     "p_retiro12": 0.0,
+     "p_pos24": 0.012,
+     "evals24": 1.42,
+     "retiros24": 0.02,
+     "meses_primer_retiro": 20.6
+    },
+    "FTMO_DOS_PASOS|vol6|medida": {
+     "neto12": -616,
+     "neto24": 656,
+     "p_retiro12": 0.018,
+     "p_pos24": 0.316,
+     "evals24": 1.27,
+     "retiros24": 1.02,
+     "meses_primer_retiro": 19.3
+    },
+    "FTMO_DOS_PASOS|vol8|contraida": {
+     "neto12": -702,
+     "neto24": 53,
+     "p_retiro12": 0.026,
+     "p_pos24": 0.212,
+     "evals24": 1.72,
+     "retiros24": 0.7,
+     "meses_primer_retiro": 18.1
+    },
+    "FTMO_DOS_PASOS|vol8|cero": {
+     "neto12": -824,
+     "neto24": -938,
+     "p_retiro12": 0.005,
+     "p_pos24": 0.048,
+     "evals24": 1.94,
+     "retiros24": 0.12,
+     "meses_primer_retiro": 18.3
+    },
+    "FTMO_DOS_PASOS|vol8|medida": {
+     "neto12": -406,
+     "neto24": 2663,
+     "p_retiro12": 0.098,
+     "p_pos24": 0.523,
+     "evals24": 1.63,
+     "retiros24": 2.47,
+     "meses_primer_retiro": 16.8
+    },
+    "FTMO_DOS_PASOS|vol10|contraida": {
+     "neto12": -663,
+     "neto24": 788,
+     "p_retiro12": 0.088,
+     "p_pos24": 0.344,
+     "evals24": 2.52,
+     "retiros24": 1.37,
+     "meses_primer_retiro": 16.2
+    },
+    "FTMO_DOS_PASOS|vol10|cero": {
+     "neto12": -1057,
+     "neto24": -1170,
+     "p_retiro12": 0.026,
+     "p_pos24": 0.107,
+     "evals24": 2.97,
+     "retiros24": 0.34,
+     "meses_primer_retiro": 16.8
+    },
+    "FTMO_DOS_PASOS|vol10|medida": {
+     "neto12": 43,
+     "neto24": 4478,
+     "p_retiro12": 0.225,
+     "p_pos24": 0.645,
+     "evals24": 2.44,
+     "retiros24": 3.68,
+     "meses_primer_retiro": 14.4
+    },
+    "FTMO_DOS_PASOS|vol12|contraida": {
+     "neto12": -539,
+     "neto24": 1356,
+     "p_retiro12": 0.156,
+     "p_pos24": 0.408,
+     "evals24": 3.51,
+     "retiros24": 1.9,
+     "meses_primer_retiro": 14.7
+    },
+    "FTMO_DOS_PASOS|vol12|cero": {
+     "neto12": -1121,
+     "neto24": -1066,
+     "p_retiro12": 0.06,
+     "p_pos24": 0.17,
+     "evals24": 3.76,
+     "retiros24": 0.62,
+     "meses_primer_retiro": 15.6
+    },
+    "FTMO_DOS_PASOS|vol12|medida": {
+     "neto12": 688,
+     "neto24": 5805,
+     "p_retiro12": 0.344,
+     "p_pos24": 0.691,
+     "evals24": 3.39,
+     "retiros24": 4.38,
+     "meses_primer_retiro": 12.7
+    },
+    "FTMO_DOS_PASOS|vol15|contraida": {
+     "neto12": -383,
+     "neto24": 1528,
+     "p_retiro12": 0.241,
+     "p_pos24": 0.447,
+     "evals24": 5.19,
+     "retiros24": 2.27,
+     "meses_primer_retiro": 13.2
+    },
+    "FTMO_DOS_PASOS|vol15|cero": {
+     "neto12": -1355,
+     "neto24": -1497,
+     "p_retiro12": 0.106,
+     "p_pos24": 0.198,
+     "evals24": 5.53,
+     "retiros24": 0.85,
+     "meses_primer_retiro": 14.2
+    },
+    "FTMO_DOS_PASOS|vol15|medida": {
+     "neto12": 1316,
+     "neto24": 6513,
+     "p_retiro12": 0.441,
+     "p_pos24": 0.693,
+     "evals24": 5.01,
+     "retiros24": 4.71,
+     "meses_primer_retiro": 11.1
+    },
+    "FTMO_DOS_PASOS|vol20|contraida": {
+     "neto12": -395,
+     "neto24": 1371,
+     "p_retiro12": 0.361,
+     "p_pos24": 0.448,
+     "evals24": 9.14,
+     "retiros24": 2.76,
+     "meses_primer_retiro": 11.2
+    },
+    "FTMO_DOS_PASOS|vol20|cero": {
+     "neto12": -1922,
+     "neto24": -2572,
+     "p_retiro12": 0.193,
+     "p_pos24": 0.225,
+     "evals24": 9.55,
+     "retiros24": 1.22,
+     "meses_primer_retiro": 12.6
+    },
+    "FTMO_DOS_PASOS|vol20|medida": {
+     "neto12": 2413,
+     "neto24": 8365,
+     "p_retiro12": 0.578,
+     "p_pos24": 0.714,
+     "evals24": 8.65,
+     "retiros24": 5.44,
+     "meses_primer_retiro": 9.2
+    },
+    "FTMO_UN_PASO|vol6|contraida": {
+     "neto12": -885,
+     "neto24": -520,
+     "p_retiro12": 0.027,
+     "p_pos24": 0.18,
+     "evals24": 2.34,
+     "retiros24": 0.3,
+     "meses_primer_retiro": 17.6
+    },
+    "FTMO_UN_PASO|vol6|cero": {
+     "neto12": -1035,
+     "neto24": -1398,
+     "p_retiro12": 0.005,
+     "p_pos24": 0.037,
+     "evals24": 2.67,
+     "retiros24": 0.05,
+     "meses_primer_retiro": 17.2
+    },
+    "FTMO_UN_PASO|vol6|medida": {
+     "neto12": -625,
+     "neto24": 1378,
+     "p_retiro12": 0.1,
+     "p_pos24": 0.467,
+     "evals24": 2.3,
+     "retiros24": 1.05,
+     "meses_primer_retiro": 16.6
+    },
+    "FTMO_UN_PASO|vol8|contraida": {
+     "neto12": -1045,
+     "neto24": -533,
+     "p_retiro12": 0.082,
+     "p_pos24": 0.261,
+     "evals24": 3.86,
+     "retiros24": 0.48,
+     "meses_primer_retiro": 15.8
+    },
+    "FTMO_UN_PASO|vol8|cero": {
+     "neto12": -1338,
+     "neto24": -1843,
+     "p_retiro12": 0.022,
+     "p_pos24": 0.083,
+     "evals24": 4.0,
+     "retiros24": 0.12,
+     "meses_primer_retiro": 16.2
+    },
+    "FTMO_UN_PASO|vol8|medida": {
+     "neto12": -374,
+     "neto24": 2153,
+     "p_retiro12": 0.217,
+     "p_pos24": 0.539,
+     "evals24": 3.81,
+     "retiros24": 1.36,
+     "meses_primer_retiro": 14.1
+    },
+    "FTMO_UN_PASO|vol10|contraida": {
+     "neto12": -1466,
+     "neto24": -1413,
+     "p_retiro12": 0.119,
+     "p_pos24": 0.262,
+     "evals24": 6.18,
+     "retiros24": 0.53,
+     "meses_primer_retiro": 14.5
+    },
+    "FTMO_UN_PASO|vol10|cero": {
+     "neto12": -1923,
+     "neto24": -3001,
+     "p_retiro12": 0.039,
+     "p_pos24": 0.091,
+     "evals24": 6.36,
+     "retiros24": 0.16,
+     "meses_primer_retiro": 15.2
+    },
+    "FTMO_UN_PASO|vol10|medida": {
+     "neto12": -500,
+     "neto24": 1549,
+     "p_retiro12": 0.279,
+     "p_pos24": 0.496,
+     "evals24": 6.11,
+     "retiros24": 1.37,
+     "meses_primer_retiro": 12.9
+    },
+    "FTMO_UN_PASO|vol12|contraida": {
+     "neto12": -1936,
+     "neto24": -2504,
+     "p_retiro12": 0.147,
+     "p_pos24": 0.241,
+     "evals24": 8.68,
+     "retiros24": 0.55,
+     "meses_primer_retiro": 13.4
+    },
+    "FTMO_UN_PASO|vol12|cero": {
+     "neto12": -2548,
+     "neto24": -4253,
+     "p_retiro12": 0.052,
+     "p_pos24": 0.092,
+     "evals24": 8.86,
+     "retiros24": 0.18,
+     "meses_primer_retiro": 14.3
+    },
+    "FTMO_UN_PASO|vol12|medida": {
+     "neto12": -497,
+     "neto24": 1374,
+     "p_retiro12": 0.342,
+     "p_pos24": 0.495,
+     "evals24": 8.37,
+     "retiros24": 1.46,
+     "meses_primer_retiro": 11.8
+    },
+    "FTMO_UN_PASO|vol15|contraida": {
+     "neto12": -2583,
+     "neto24": -3934,
+     "p_retiro12": 0.17,
+     "p_pos24": 0.21,
+     "evals24": 11.95,
+     "retiros24": 0.55,
+     "meses_primer_retiro": 12.8
+    },
+    "FTMO_UN_PASO|vol15|cero": {
+     "neto12": -3450,
+     "neto24": -6090,
+     "p_retiro12": 0.063,
+     "p_pos24": 0.076,
+     "evals24": 12.37,
+     "retiros24": 0.19,
+     "meses_primer_retiro": 13.7
+    },
+    "FTMO_UN_PASO|vol15|medida": {
+     "neto12": -1104,
+     "neto24": -403,
+     "p_retiro12": 0.342,
+     "p_pos24": 0.405,
+     "evals24": 11.64,
+     "retiros24": 1.27,
+     "meses_primer_retiro": 11.2
+    },
+    "FTMO_UN_PASO|vol20|contraida": {
+     "neto12": -5313,
+     "neto24": -9769,
+     "p_retiro12": 0.118,
+     "p_pos24": 0.073,
+     "evals24": 20.66,
+     "retiros24": 0.34,
+     "meses_primer_retiro": 12.8
+    },
+    "FTMO_UN_PASO|vol20|cero": {
+     "neto12": -5992,
+     "neto24": -11360,
+     "p_retiro12": 0.044,
+     "p_pos24": 0.024,
+     "evals24": 21.0,
+     "retiros24": 0.12,
+     "meses_primer_retiro": 13.2
+    },
+    "FTMO_UN_PASO|vol20|medida": {
+     "neto12": -3870,
+     "neto24": -6565,
+     "p_retiro12": 0.269,
+     "p_pos24": 0.188,
+     "evals24": 19.91,
+     "retiros24": 0.86,
+     "meses_primer_retiro": 11.5
+    }
+   },
+   "elegido_dos_pasos": "FTMO_DOS_PASOS|vol15|contraida",
+   "apta_dos_pasos": false,
+   "resumen_elegido": {
+    "neto12": -383,
+    "neto24": 1528,
+    "p_retiro12": 0.241,
+    "p_pos24": 0.447,
+    "evals24": 5.19,
+    "retiros24": 2.27,
+    "meses_primer_retiro": 13.2
+   },
+   "nocional_sobre_cuenta": {
+    "p95": 2.92,
+    "maximo": 5.0,
+    "peor_dia": -0.1278
+   }
+  }
+ },
+ "p": [
+  0.0,
+  0.0007
+ ],
+ "q_bh": [
+  0.0,
+  0.0007
+ ],
+ "apta_senal": true,
+ "apta_cuenta": false,
+ "veredicto": "NO_APTA"
+}

@@ -131,7 +131,7 @@ def cerrar(camp_id: str, root: Path | None = None) -> dict[str, Any]:
     previo.write_text(documento(L), encoding="utf-8", newline="\n"); asentar_medido(L, camp_id, base)
     libro = base / "docs/research/FACTORES.jsonl"; f = L["factor"]
     if f["id"] not in {json.loads(x)["id"] for x in libro.read_text(encoding="utf-8").splitlines() if x.strip()}:
-        FA.registrar(**{k: f[k] for k in ("id", "estado", "factor", "efecto", "donde", "siguiente")}, fecha=L["fecha"], evidencia=[f"{rel}/RESULTADO.md"],
+        FA.registrar(**{k: f[k] for k in ("id", "estado", "factor", "efecto", "donde", "siguiente")}, fecha=L["fecha"], evidencia=[f"{rel}/RESULTADO.md", *f.get("evidencia", [])],
                      origen=L["campania"], familia=L["familia"], reemplaza=f.get("reemplaza"), libro=libro, root=base); factor = "agregado"
     else: factor = "ya estaba (para corregirlo: id nuevo con `reemplaza`)"
     return dict(estado="CERRADA", resultado=f"{rel}/RESULTADO.md", factor=factor, numeros_a_mano=numeros_a_mano(cruda))

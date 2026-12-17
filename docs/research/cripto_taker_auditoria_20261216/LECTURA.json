@@ -1,0 +1,175 @@
+{
+ "titulo": "Auditoría de XS_TAKER_FLOW_7D_DB: universo, funding, deriva y episodios",
+ "fecha": "2026-12-16",
+ "campania": "CRIPTO_TAKER_AUDITORIA_20261216",
+ "familia": "CRIPTO_TAKER_AUDITORIA_20261216",
+ "herramientas": [
+  "tools/cripto_taker_auditoria_20261216.py"
+ ],
+ "veredicto": "{{veredicto}}: pasa todas las condiciones fijadas. El funding no juega en contra, suma. Eso habilita un satélite chico, no lo confirma: son días ya usados para elegir la señal y al lado de CRIPTO_COMBO agrega poco",
+ "gana": "Sí en DESC+REP, con funding, 10 pb y deriva: {{pruebas/TAKER_LIMPIO/pct_anual}} % anual, Sharpe {{pruebas/TAKER_LIMPIO/sharpe}}, p {{pruebas/TAKER_LIMPIO/p :.3f}}; sólo Bybit, Sharpe {{pruebas/TAKER_LIMPIO_BYBIT/sharpe}}, p {{pruebas/TAKER_LIMPIO_BYBIT/p :.3f}}.",
+ "de_donde": "Le gana al placebo con la misma rotación (p {{pruebas/TAKER_LIMPIO/p_placebo :.4f}}). Sale de la pata larga ({{pruebas/TAKER_LIMPIO/patas_pct_anual/larga}} % contra {{pruebas/TAKER_LIMPIO/patas_pct_anual/corta}} % la corta, con funding) y de días extremos: recortando cada moneda a ±20 % diario queda {{pruebas/TAKER_LIMPIO/recorte20/pct_anual}} %.",
+ "tablas": [
+  {
+   "titulo": "Escalera desde el original (DESC+REP)",
+   "encabezado": [
+    "Versión",
+    "% anual",
+    "Sharpe",
+    "p",
+    "Meses +"
+   ],
+   "filas": [
+    [
+     "Original, 10 pb",
+     "{{escalera/1_original_10pb/pct_anual}}",
+     "{{escalera/1_original_10pb/sharpe}}",
+     "{{escalera/1_original_10pb/p :.3f}}",
+     "{{escalera/1_original_10pb/meses_pos :.0%}}"
+    ],
+    [
+     "Sin SNDK ni SKHYNIX",
+     "{{escalera/2_sin_tokenizadas/pct_anual}}",
+     "{{escalera/2_sin_tokenizadas/sharpe}}",
+     "{{escalera/2_sin_tokenizadas/p :.3f}}",
+     "{{escalera/2_sin_tokenizadas/meses_pos :.0%}}"
+    ],
+    [
+     "Más funding real",
+     "{{escalera/3_mas_funding/pct_anual}}",
+     "{{escalera/3_mas_funding/sharpe}}",
+     "{{escalera/3_mas_funding/p :.3f}}",
+     "{{escalera/3_mas_funding/meses_pos :.0%}}"
+    ],
+    [
+     "Más deriva (prueba 1)",
+     "{{escalera/4_mas_deriva/pct_anual}}",
+     "{{escalera/4_mas_deriva/sharpe}}",
+     "{{escalera/4_mas_deriva/p :.3f}}",
+     "{{escalera/4_mas_deriva/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 1, DESC",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/DESC/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/DESC/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/DESC/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/DESC/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 1, REP",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/REP/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/REP/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/REP/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO/por_bloque/REP/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 1, 40 pb",
+     "{{pruebas/TAKER_LIMPIO/a_40pb/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO/a_40pb/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO/a_40pb/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO/a_40pb/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 1, un día de atraso",
+     "{{pruebas/TAKER_LIMPIO/atraso_1_dia/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO/atraso_1_dia/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO/atraso_1_dia/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO/atraso_1_dia/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 1, recorte ±20 %",
+     "{{pruebas/TAKER_LIMPIO/recorte20/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO/recorte20/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO/recorte20/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO/recorte20/meses_pos :.0%}}"
+    ],
+    [
+     "Sólo Bybit (prueba 2)",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 2, 40 pb",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/a_40pb/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/a_40pb/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/a_40pb/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/a_40pb/meses_pos :.0%}}"
+    ],
+    [
+     "Prueba 2, recorte ±20 %",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/recorte20/pct_anual}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/recorte20/sharpe}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/recorte20/p :.3f}}",
+     "{{pruebas/TAKER_LIMPIO_BYBIT/recorte20/meses_pos :.0%}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Al lado de CRIPTO_COMBO, desde 2022 (posterior, no pre-registrado): Sharpe",
+   "encabezado": [
+    "Peso del taker",
+    "Universo completo",
+    "Sólo Bybit"
+   ],
+   "filas": [
+    [
+     "0 %",
+     "{{MEZCLA.json#TAKER_LIMPIO/peso/0/sharpe}}",
+     "{{MEZCLA.json#TAKER_LIMPIO_BYBIT/peso/0/sharpe}}"
+    ],
+    [
+     "10 %",
+     "{{MEZCLA.json#TAKER_LIMPIO/peso/10/sharpe}}",
+     "{{MEZCLA.json#TAKER_LIMPIO_BYBIT/peso/10/sharpe}}"
+    ],
+    [
+     "20 %",
+     "{{MEZCLA.json#TAKER_LIMPIO/peso/20/sharpe}}",
+     "{{MEZCLA.json#TAKER_LIMPIO_BYBIT/peso/20/sharpe}}"
+    ],
+    [
+     "25 %",
+     "{{MEZCLA.json#TAKER_LIMPIO/peso/25/sharpe}}",
+     "{{MEZCLA.json#TAKER_LIMPIO_BYBIT/peso/25/sharpe}}"
+    ],
+    [
+     "50 %",
+     "{{MEZCLA.json#TAKER_LIMPIO/peso/50/sharpe}}",
+     "{{MEZCLA.json#TAKER_LIMPIO_BYBIT/peso/50/sharpe}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Funding: suma {{pruebas/TAKER_LIMPIO/funding_pct_anual/total}} % por año ({{pruebas/TAKER_LIMPIO_BYBIT/funding_pct_anual/total}} % sólo Bybit). La pata larga cobra porque compra monedas con funding muy negativo; una parte sale de pocas monedas (LAB, TRB).",
+  "Acciones tokenizadas: SNDK (SanDisk) y SKHYNIX estaban en el universo. Sacarlas baja el original de {{escalera/1_original_10pb/sharpe}} a {{escalera/2_sin_tokenizadas/sharpe}} de Sharpe.",
+  "También estaban en CRIPTO_COMBO, en {{combo/dias_distintos}} días desde 2026-05. Ahí restaban: Sharpe {{combo/con/sharpe}} con ellas y {{combo/sin/sharpe}} sin ellas. Se agregaron a la lista única de exclusión y a la señal diaria.",
+  "Episodios: sin los 3 mejores meses la prueba 1 queda en {{pruebas/TAKER_LIMPIO/sin3_pct_anual}} % anual; una serie normal con la misma media y desvío daría {{pruebas/TAKER_LIMPIO/sin3_al_azar_pct_anual/1}} %. Quitar sólo los mejores meses baja a cualquiera: no es señal de fragilidad por sí solo.",
+  "Concentración en el tiempo: en 2026 hizo {{pruebas/TAKER_LIMPIO/por_anio_pct/2026}} % y en 2022 {{pruebas/TAKER_LIMPIO/por_anio_pct/2022}} %. Antes de 2026 (desde 2022) el Sharpe es {{MEZCLA.json#TAKER_LIMPIO/sin_2026/taker/sharpe}}.",
+  "Correlación mensual con CRIPTO_COMBO {{MEZCLA.json#TAKER_LIMPIO/corr_mes}}: no es una fuente independiente."
+ ],
+ "limites": [
+  "DESC y REP ya se usaron para elegir la señal entre varias; el HOLDOUT, ya abierto, dio p 0,093 a 0 pb y 0,127 a 10 pb, sin funding.",
+  "Precios y funding de Binance. Las monedas que más aportan son chicas: no se midió si Lighter las lista ni su liquidez ahí.",
+  "No se probó el efecto de mercado propio ni la ejecución con órdenes límite.",
+  "La lista de exclusión es por nombre: un activo tokenizado nuevo entra hasta que alguien lo agregue."
+ ],
+ "frecuencia": "rebalanceo diario; rotación {{pruebas/TAKER_LIMPIO/rotacion_dia}} por día más {{pruebas/TAKER_LIMPIO/deriva_dia}} de deriva; {{pruebas/TAKER_LIMPIO/meses}} meses, {{pruebas/TAKER_LIMPIO/meses_pos :.0%}} positivos.",
+ "diagnostico": "regla congelada, cero perillas.",
+ "k68": "no aplica, sin futuros de CME.",
+ "factor": {
+  "id": "F-CRIPTO-TAKER-FLOW-AUDITADA",
+  "estado": "PISTA_VIVA",
+  "factor": "XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma",
+  "efecto": "Sharpe {{pruebas/TAKER_LIMPIO/sharpe}} (p {{pruebas/TAKER_LIMPIO/p :.3f}}), sólo Bybit {{pruebas/TAKER_LIMPIO_BYBIT/sharpe}} (p {{pruebas/TAKER_LIMPIO_BYBIT/p :.3f}}); con 25 % de peso CRIPTO_COMBO pasa de {{MEZCLA.json#TAKER_LIMPIO/peso/0/sharpe}} a {{MEZCLA.json#TAKER_LIMPIO/peso/25/sharpe}}",
+  "donde": "DESC+REP A5, perpetuos Binance, ya vistos",
+  "siguiente": "Boleta en peso 0 hasta que Nico decida; si se activa, satélite chico. Antes, revisar qué monedas lista Lighter y su funding"
+ },
+ "medido": "XS_TAKER_FLOW_7D_DB sin acciones tokenizadas, con funding y deriva: Sharpe {{pruebas/TAKER_LIMPIO/sharpe}}, p {{pruebas/TAKER_LIMPIO/p :.3f}}; {{veredicto}}. CRIPTO_COMBO sin SNDK ni SKHYNIX: Sharpe {{combo/sin/sharpe}} contra {{combo/con/sharpe}}.",
+ "no_medido": [
+  "XS_TAKER_FLOW_7D_DB con listado, precios y funding de Lighter.",
+  "Aviso automático de activos tokenizados nuevos en el universo cripto."
+ ]
+}
