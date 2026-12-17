@@ -2028,3 +2028,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** SENAL_NOCTURNA_CRUZADA_20261217: Cinco señales nocturnas cruzadas: yen (0,0873 R) y Nikkei−ES (0,0612 R) positivas con placebo fuerte pero sin BH; bonos, cobre y crudo negativas. `senal_nocturna_cruzada_20261217/RESULTADO.md`. <!-- cierre:SENAL_NOCTURNA_CRUZADA_20261217 -->
 - **NO MEDIDO:** 6J y NKD antes de 2015. <!-- cierre:SENAL_NOCTURNA_CRUZADA_20261217 -->
 - **NO MEDIDO:** REP de las dos de Japón (no se abre sin nominación). <!-- cierre:SENAL_NOCTURNA_CRUZADA_20261217 -->
+- **MEDIDO (2026-12-17):** COMMODITIES_INTRADIA_20261217: Relevo Londres–NY en CL/HG/SI: neto −0,0584 R (t −1,35). No pasa DESC. `commodities_intradia_20261217/RESULTADO.md`. <!-- cierre:COMMODITIES_INTRADIA_20261217 -->
+- **NO MEDIDO:** ID27, ID60 e ID61: fuera por frecuencia medida, sin resultado. <!-- cierre:COMMODITIES_INTRADIA_20261217 -->
