@@ -115,11 +115,11 @@ def test_K32_el_validador_pide_lo_de_claude_md(tmp_path):
 def test_K33_spread_estimado_no_es_medido():
     from edgelab import costos
     with pytest.raises(costos.CostoNoMedido, match="ESTIMADO"):
-        costos.friccion_rt_puntos("6J")
+        costos.friccion_rt_puntos("QG")
     with costos.estimados_permitidos("pre-registro de prueba"):
-        assert costos.friccion_rt_puntos("6J") > 0
+        assert costos.friccion_rt_puntos("QG") > 0
     with pytest.raises(costos.CostoNoMedido):
-        costos.friccion_rt_puntos("6J")                                          # fuera del bloque vuelve a frenar
+        costos.friccion_rt_puntos("QG")                                          # fuera del bloque vuelve a frenar
     assert costos.friccion_rt_puntos("GC") > 0                                   # lo medido no cambia
 
 

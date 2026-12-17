@@ -156,16 +156,22 @@
   "6J": {
    "tick_size": 5e-07,
    "tick_value_usd": 6.25,
-   "spread_ticks": 1.0,
+   "spread_ticks": 1.108,
    "comision_rt_usd": {
     "Topstep": 4.22,
     "Lucid": 4.8,
     "MFFU": 5.12
    },
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_fuente": "MEDIDO con ticks de NT8 (6J 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
-   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)"
+   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.0,
+     "estimado": true
+    }
+   ]
   },
   "MBT": {
    "tick_size": 5.0,
@@ -183,14 +189,28 @@
    "comision_rt_usd": {
     "Topstep": 2.76
    },
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 1.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (ZB 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (ZB 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)"
   },
   "CL": {
    "tick_size": 0.01,
    "tick_value_usd": 10.0,
    "spread_ticks": 1.46,
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 1.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (CL 09-26, 9 sesiones, 20260727–20260814, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (CL 09-26, 9 sesiones, 20260727–20260814, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 4.02,
     "Lucid": 4.0
@@ -201,21 +221,34 @@
   "MCL": {
    "tick_size": 0.01,
    "tick_value_usd": 1.0,
-   "spread_ticks": 1.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 1.631,
+   "spread_fuente": "MEDIDO con ticks de NT8 (MCL 09-26, 9 sesiones, 20260727–20260814, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_rt_usd": {
     "Topstep": 1.72,
     "Lucid": 1.0
    },
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
-   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)"
+   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.0,
+     "estimado": true
+    }
+   ]
   },
   "ZN": {
    "tick_size": 0.015625,
    "tick_value_usd": 15.625,
    "spread_ticks": 1.0,
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 1.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (ZN 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (ZN 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 2.62
    },
@@ -225,7 +258,14 @@
    "tick_size": 0.0005,
    "tick_value_usd": 12.5,
    "spread_ticks": 1.97,
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 2.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (HG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (HG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 4.32,
     "Lucid": 4.6
@@ -236,30 +276,49 @@
   "MHG": {
    "tick_size": 0.0005,
    "tick_value_usd": 1.25,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 2.674,
+   "spread_fuente": "MEDIDO con ticks de NT8 (MHG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_rt_usd": {
     "Topstep": 1.92
    },
-   "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)"
+   "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ]
   },
   "NKD": {
    "tick_size": 5.0,
    "tick_value_usd": 25.0,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 2.203,
+   "spread_fuente": "MEDIDO con ticks de NT8 (NKD 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_rt_usd": {
     "Topstep": 5.32
    },
-   "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)"
+   "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ]
   },
   "SI": {
    "tick_size": 0.005,
    "tick_value_usd": 25.0,
    "spread_ticks": 2.37,
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 2.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (SI 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (SI 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
    "comision_rt_usd": {
     "Topstep": 4.32,
@@ -270,43 +329,68 @@
   "SIL": {
    "tick_size": 0.005,
    "tick_value_usd": 5.0,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 1.692,
+   "spread_fuente": "MEDIDO con ticks de NT8 (SIL 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
    "comision_rt_usd": {
     "Topstep": 2.72,
     "Lucid": 3.2
    },
-   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)"
+   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ]
   },
   "EMD": {
    "tick_size": 0.1,
    "tick_value_usd": 10.0,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado 2026-11-18 (pedido de Nico: confirmar SOM y R en el MidCap): E-mini S&P MidCap 400, menos líquido que ES; 2 ticks conservador. NO medido: reemplazar por la medición cuando exista. Tick 0,10 = 10 USD (especificación CME).",
+   "spread_ticks": 3.888,
+   "spread_fuente": "MEDIDO con ticks de NT8 (EMD 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_fuente_topstep": "estimada: mismo cargo que los E-mini de índices de CME en Topstep (ES 3,78); no verificada para EMD",
    "comision_rt_usd": {
     "Topstep": 3.78
-   }
+   },
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ]
   },
   "M2K": {
    "tick_size": 0.1,
    "tick_value_usd": 0.5,
-   "spread_ticks": 1.5,
-   "spread_estimado": true,
-   "spread_fuente": "estimado 2026-11-25 (pedido de Nico: costos de activos sin medir por Internet): igual al spread MEDIDO de RTY en este archivo (1,5 ticks de 0,1, mismo tick que M2K), consistente con '1-2 ticks' en micros E-mini (optimusfutures.com/blog/micro-vs-mini-futures). NO medido.",
+   "spread_ticks": 1.761,
+   "spread_fuente": "MEDIDO con ticks de NT8 (M2K 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO_LOTE2.json",
    "comision_rt_usd": {
     "Lucid": 1.0
    },
-   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)"
+   "comision_fuente_lucid": "support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions (leído 2026-11-30)",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 1.5,
+     "estimado": true
+    }
+   ]
   },
   "NG": {
    "tick_size": 0.001,
    "tick_value_usd": 10.0,
    "spread_ticks": 1.07,
-   "spread_anterior": [{"hasta": "2026-12-17", "ticks": 2.0, "estimado": true}], "spread_fuente": "MEDIDO con ticks de NT8 (NG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
+   "spread_anterior": [
+    {
+     "hasta": "2026-12-17",
+     "ticks": 2.0,
+     "estimado": true
+    }
+   ],
+   "spread_fuente": "MEDIDO con ticks de NT8 (NG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Lucid": 4.0
    },
@@ -317,7 +401,7 @@
    "tick_value_usd": 12.5,
    "spread_ticks": 2.0,
    "spread_estimado": true,
-   "spread_fuente": "estimado 2026-11-30 (E-mini natural gas): 2 ticks, menos líquido que NG. NO medido.",
+   "spread_fuente": "estimado 2026-11-30 (E-mini natural gas): 2 ticks, menos líquido que NG. NO medido. Medición NT8 2026-12-17: 1.122 ticks pero sólo 3 sesiones válidas (2165 ticks): se conserva el estimado de 2 hasta tener más sesiones.",
    "comision_rt_usd": {
     "Lucid": 2.6
    },

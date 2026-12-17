@@ -31,7 +31,9 @@ def test_friccion_canonica_eurusd_y_usdjpy():
     fe = EMB.friccion_pips_por_op("EURUSD", np.array([1.05, 1.20]))
     assert np.allclose(fe, 2.0796, atol=1e-3)
 
-    fj = EMB.friccion_pips_por_op("USDJPY", np.array([110.0, 150.0]))
+    from edgelab import costos
+    with costos.costos_al("2026-12-12"):                       # valores fijados antes de medir 6J (2026-12-17)
+        fj = EMB.friccion_pips_por_op("USDJPY", np.array([110.0, 150.0]))
     assert abs(fj[0] - 2.3106) < 1e-2
     assert abs(fj[1] - 4.2966) < 1e-2
 

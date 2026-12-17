@@ -8,3 +8,9 @@ Cargado en `config/costos/costos_canonicos.json` en lugar de los estimados: la K
 Límites: dos a tres semanas de un solo verano; la media sube fuera del horario regular, sobre todo a las 17:00 CT y en SI y HG. El deslizamiento sigue siendo el supuesto de 1 tick por lado.
 
 Reproducir: `python tools/medir_spread_ticks_nt8.py E:/DatosNT8/spread_no_equity docs/research/spread_no_equity_20261217/RESULTADO.json`
+
+## Lote 2 (2026-12-17): 6J, MCL, MHG, NKD, SIL, EMD, M2K, QG
+Bajado por Nico con el AddOn (09-26, 2026-07-27 a 2026-08-18). `RESULTADO_LOTE2.json` remide también el lote 1 (mismos valores).
+Ticks medios 08:30–15:00 CT: 6J 1,11 · MCL 1,63 · MHG 2,67 · NKD 2,20 · SIL 1,69 · EMD 3,89 · M2K 1,76 · QG 1,12 (sólo 3 sesiones:
+se conserva el estimado de 2). Pasados a `config/costos/costos_canonicos.json` con `spread_anterior` (los pre-registros previos usan
+`costos_al`). MCL se corta el 2026-08-14 como CL. EMD cuesta casi el doble de lo estimado.

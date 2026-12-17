@@ -5,7 +5,7 @@
 
 Criterio de costos_canonicos: media de ask − bid en ticks, libro válido, 08:30–15:00 CT. Formato de línea:
 `yyyyMMdd HHmmss fffffff;último;bid;ask;volumen` en UTC. Saltea días de HOLDOUT y TERMINAL y los ticks de un día con manifiesto que no sea OK.
-CL se corta el 2026-08-14: después el vencimiento de septiembre (20-08) ya no es el contrato líquido."""
+CL y MCL se cortan el 2026-08-14: después el vencimiento de septiembre (20-08) ya no es el contrato líquido."""
 from __future__ import annotations
 
 import json
@@ -18,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from edgelab import costos, holdout  # noqa: E402
 
-CORTE = {"CL": 20260814}
+CORTE = {"CL": 20260814, "MCL": 20260814}   # MCL vence con CL
 
 
 def medir(carpeta: Path) -> dict:

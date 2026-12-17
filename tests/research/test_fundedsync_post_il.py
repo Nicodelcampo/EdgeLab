@@ -71,7 +71,9 @@ def test_k33_friccion_instrumentos_y_grillas_presupuesto() -> None:
     f_nq, f_mnq = mod.friccion_instrumento_puntos("NQ")
     assert f_nq == pytest.approx(1.5455, rel=1e-4)
     assert f_mnq == pytest.approx(1.9775, rel=1e-4)
-    f_emd, f_memd = mod.friccion_instrumento_puntos("EMD")
+    from edgelab import costos
+    with costos.costos_al("2026-12-12"):                       # EMD se midió el 2026-12-17; el pre-registro usó el estimado
+        f_emd, f_memd = mod.friccion_instrumento_puntos("EMD")
     assert f_emd == pytest.approx(0.4378, rel=1e-4)
     assert f_memd is None
 

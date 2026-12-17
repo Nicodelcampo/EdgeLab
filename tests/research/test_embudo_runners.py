@@ -17,7 +17,7 @@ def test_argumentos_cruzado_dukascopy_a_nq(tmp_path):
 
 
 def test_sin_costo_medido_no_se_lanza():
-    with pytest.raises(Exception): R.friccion("6J")
+    with pytest.raises(Exception): R.friccion("QG")
     assert R.friccion("ES")[0] == pytest.approx(C.friccion_rt_puntos("ES"))
     assert R.friccion("DK:USATECHIDXUSD")[0] == pytest.approx(C.friccion_rt_puntos("NQ"))    # spot: costo de su futuro
 
