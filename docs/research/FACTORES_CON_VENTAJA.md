@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (103)
+## PISTA_VIVA (104)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros** (`F-JAPON-NOCTURNO-A-INDICES-US`, 2026-12-17, SENAL_NOCTURNA_CRUZADA_20261217)
+  - Efecto: DESC 2015–2026: yen neto 0,0873 R (bruto 0,1237, p placebo 0,0025, p mensual 0,124); Nikkei−ES neto 0,0612 (p placebo 0,0025, p mensual 0,1581); bonos premarket, cobre y crudo negativos
+  - Dónde: senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)
+  - Siguiente: Confirmar con la misma regla congelada en DESC 2007–2014 (pide descargar 6J y NKD 2007–2014 de NT8); si sostiene, abrir REP. No tocar umbral ni horarios. Bonos premarket, cobre y crudo nocturnos: no repetir
+  - Evidencia: `docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`
 - **XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma** (`F-CRIPTO-TAKER-FLOW-AUDITADA`, 2026-12-16, CRIPTO_TAKER_AUDITORIA_20261216)
   - Efecto: Sharpe 1,03 (p 0,020), sólo Bybit 1,44 (p 0,006); con 25 % de peso CRIPTO_COMBO pasa de 1,49 a 1,53
   - Dónde: DESC+REP A5, perpetuos Binance, ya vistos

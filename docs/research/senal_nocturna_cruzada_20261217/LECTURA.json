@@ -1,0 +1,106 @@
+{
+ "titulo": "Señal nocturna de otro mercado sobre la sesión regular: Japón (yen y Nikkei) apunta bien pero sin potencia; bonos, cobre y crudo no",
+ "fecha": "2026-12-17",
+ "campania": "SENAL_NOCTURNA_CRUZADA_20261217",
+ "familia": "LEAD_LAG_NOCTURNO",
+ "veredicto": "{{veredicto}}: ninguna nominada. YEN_A_INDICES neto {{DESC/YEN_A_INDICES/neto}} R (t mensual {{DESC/YEN_A_INDICES/t_mes}}, p {{DESC/YEN_A_INDICES/p}}); NIKKEI_MENOS_ES_A_INDICES neto {{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}} R (t {{DESC/NIKKEI_MENOS_ES_A_INDICES/t_mes}}, p {{DESC/NIKKEI_MENOS_ES_A_INDICES/p}}); las otras tres con neto negativo. No se abre REP.",
+ "gana": "Todavía no. Las dos de Japón tienen bruto {{DESC/YEN_A_INDICES/bruto}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/bruto}} R contra costo de micros {{DESC/YEN_A_INDICES/costo}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/costo}} R, neto adverso positivo ({{DESC/YEN_A_INDICES/neto_adverso}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/neto_adverso}}) y unas {{DESC/YEN_A_INDICES/ops_mes}} operaciones por mes, pero no pasan BH (q {{DESC/YEN_A_INDICES/q_bh}}).",
+ "de_donde": "Es la señal: la misma operación con yen o Nikkei quietos deja {{DESC/YEN_A_INDICES/placebo_neto}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/placebo_neto}} R (p de placebo {{DESC/YEN_A_INDICES/p_placebo}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/p_placebo}}). Lo que falta es historia: 6J y NKD empiezan en 2015 y DESC tiene 75 meses. Por época el yen da t {{epoca/YEN_A_INDICES/2015-2021/t}} en 2015–2021 y {{epoca/YEN_A_INDICES/2022-2026/t}} en 2022–2026; Nikkei−ES {{epoca/NIKKEI_MENOS_ES_A_INDICES/2015-2021/t}} y {{epoca/NIKKEI_MENOS_ES_A_INDICES/2022-2026/t}}.",
+ "tablas": [
+  {
+   "titulo": "DESC A5, R por operación (1 R = desvío de 120 sesiones del tramo operado)",
+   "encabezado": [
+    "Regla",
+    "Ops/mes",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "YEN_A_INDICES",
+     "{{DESC/YEN_A_INDICES/ops_mes}}",
+     "{{DESC/YEN_A_INDICES/bruto}}",
+     "{{DESC/YEN_A_INDICES/costo}}",
+     "{{DESC/YEN_A_INDICES/neto}}",
+     "{{DESC/YEN_A_INDICES/neto_adverso}}",
+     "{{DESC/YEN_A_INDICES/t_mes}}",
+     "{{DESC/YEN_A_INDICES/p_placebo}}"
+    ],
+    [
+     "NIKKEI_MENOS_ES_A_INDICES",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/ops_mes}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/bruto}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/costo}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/neto_adverso}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/t_mes}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/p_placebo}}"
+    ],
+    [
+     "BONOS_PREAPERTURA_A_NQ_RTY",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/ops_mes}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/bruto}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/costo}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/neto}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/neto_adverso}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/t_mes}}",
+     "{{DESC/BONOS_PREAPERTURA_A_NQ_RTY/p_placebo}}"
+    ],
+    [
+     "COBRE_A_RTY_YM",
+     "{{DESC/COBRE_A_RTY_YM/ops_mes}}",
+     "{{DESC/COBRE_A_RTY_YM/bruto}}",
+     "{{DESC/COBRE_A_RTY_YM/costo}}",
+     "{{DESC/COBRE_A_RTY_YM/neto}}",
+     "{{DESC/COBRE_A_RTY_YM/neto_adverso}}",
+     "{{DESC/COBRE_A_RTY_YM/t_mes}}",
+     "{{DESC/COBRE_A_RTY_YM/p_placebo}}"
+    ],
+    [
+     "CRUDO_A_BONOS",
+     "{{DESC/CRUDO_A_BONOS/ops_mes}}",
+     "{{DESC/CRUDO_A_BONOS/bruto}}",
+     "{{DESC/CRUDO_A_BONOS/costo}}",
+     "{{DESC/CRUDO_A_BONOS/neto}}",
+     "{{DESC/CRUDO_A_BONOS/neto_adverso}}",
+     "{{DESC/CRUDO_A_BONOS/t_mes}}",
+     "{{DESC/CRUDO_A_BONOS/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Un yen que se fortalece de noche anticipa una sesión regular floja en los índices US, y al revés; el efecto no está los días con yen quieto.",
+  "Cuando el Nikkei se separa del ES durante Tokio, el ES tiende a acercarse en la sesión regular; más fuerte en 2022–2026.",
+  "Bonos antes de la apertura, cobre nocturno y crudo nocturno no anticipan nada que pague el costo; crudo → bonos pierde el costo entero de ZN/ZB."
+ ],
+ "limites": [
+  "Sin stop; umbral por tercio superior en lugar de los ATR de las fichas.",
+  "6J y NKD sólo desde 2015: 75 meses DESC; la falta de significancia mensual es de potencia, no de signo."
+ ],
+ "frecuencia": "{{DESC/YEN_A_INDICES/ops_mes}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/ops_mes}} operaciones por mes en cuatro índices.",
+ "diagnostico": "cinco reglas fijas, cero perillas; BH sobre 5.",
+ "k68": "excluye — sesiones con empalme en cualquiera de los mercados afuera.",
+ "herramientas": [
+  "tools/senal_nocturna_cruzada_20261217.py",
+  "edgelab/research/m1_history.py"
+ ],
+ "factor": {
+  "id": "F-JAPON-NOCTURNO-A-INDICES-US",
+  "estado": "PISTA_VIVA",
+  "factor": "Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros",
+  "efecto": "DESC 2015–2026: yen neto {{DESC/YEN_A_INDICES/neto}} R (bruto {{DESC/YEN_A_INDICES/bruto}}, p placebo {{DESC/YEN_A_INDICES/p_placebo}}, p mensual {{DESC/YEN_A_INDICES/p}}); Nikkei−ES neto {{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}} (p placebo {{DESC/NIKKEI_MENOS_ES_A_INDICES/p_placebo}}, p mensual {{DESC/NIKKEI_MENOS_ES_A_INDICES/p}}); bonos premarket, cobre y crudo negativos",
+  "donde": "senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)",
+  "siguiente": "Confirmar con la misma regla congelada en DESC 2007–2014 (pide descargar 6J y NKD 2007–2014 de NT8); si sostiene, abrir REP. No tocar umbral ni horarios. Bonos premarket, cobre y crudo nocturnos: no repetir"
+ },
+ "episodios": "YEN_A_INDICES: {{episodios/YEN_A_INDICES}}",
+ "medido": "Cinco señales nocturnas cruzadas: yen ({{DESC/YEN_A_INDICES/neto}} R) y Nikkei−ES ({{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}} R) positivas con placebo fuerte pero sin BH; bonos, cobre y crudo negativas.",
+ "no_medido": [
+  "6J y NKD antes de 2015.",
+  "REP de las dos de Japón (no se abre sin nominación)."
+ ]
+}

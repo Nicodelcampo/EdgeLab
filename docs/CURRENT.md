@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · PISTA_VIVA · Señal nocturna de otro mercado sobre la sesión regular: Japón (yen y Nikkei) apunta bien pero sin potencia; bonos, cobre y crudo no: NO_PASA_DESC: ninguna nominada. YEN_A_INDICES neto 0,0873 R (t mensual 1,19, p 0,124); NIKKEI_MENOS_ES_A_INDICES neto 0,0612 R (t 1,0, p 0,1581); las otras tres con neto negativo. No se abre REP. (`docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Revertir en la apertura de Londres una sesión asiática grande en euro y libra: se apagó y hoy pierde: NO_PASA_DESC: neto −0,0349 R por operación en DESC (t mensual −1,23). No se abre REP. (`docs/research/londres_revierte_asia_fx_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Régimen de gamma de los dealers como regla intradía propia (seguir con GEX bajo, revertir con GEX alto): no paga: NO_PASA_DESC: GEX_BAJO_SIGUE neto −0,1608 R (t mensual −1,31); GEX_ALTO_REVIERTE neto −0,1181 R (t −2,49). No se abre REP. (`docs/research/gex_regimen_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir en ZN/ZB el impulso del dato de las 08:30 hasta la tarde: no hay continuación: NO_PASA_DESC: neto −0,1732 R por operación en DESC (t mensual −4,47). No se abre REP. (`docs/research/impulso_0830_bonos_20261217/RESULTADO.md`)
@@ -27,7 +28,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-17 · NO_REPETIR · Deriva de índices US en la apertura europea tras una venta: el efecto existe pero se apagó y no paga el micro: NO_PASA_DESC: las dos reglas dan neto negativo en DESC (VENTA_DIA −0,0961 R, t mensual −2,41; VENTA_ULTIMA_HORA −0,0921 R, t −2,7). No se abre REP. (`docs/research/deriva_apertura_europea_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · S3 (rebote tras liquidación, cripto 1 h) en la réplica ampliada: NO_REPLICA: P1 da t −0,62 (p una cola 0,732) contra el umbral 1,2816, y el bruto no cubre el costo. P2 (aporte al combo) no se prueba por secuencia fija. (`docs/research/cripto_s3_rep_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)
-- 2026-12-17 · NO_REPETIR · Gas natural a favor del movimiento tras el informe de inventarios, con spread medido: NO_PASA_DESC: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer (`docs/research/ng_eia_continuacion_20261217/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)
