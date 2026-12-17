@@ -1330,7 +1330,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (143)
+## NO_REPETIR (146)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1489,6 +1489,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ M1 NT8, DESC A5
   - Siguiente: No gastar pruebas en transferir Franklin.
   - Evidencia: `docs/research/mecanismos_trz_20261212/RESULTADO.md`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_piezas.json`, `docs/research/mecanismos_trz_20261212/RESULTADO_LOTE10_REGIMEN.json`, `docs/research/mecanismos_trz_20261212/PREREGISTRO.md`, `docs/research/mecanismos_trz_20261212/PREREGISTRO_REGIMEN.md`
+- **Encoger el bruto esperado de una idea con un factor medido por familia o por clase de activo (bruto medido / bruto esperado en ideas ya corridas) para decidir si pasa la puerta de costo** (`F-TRIAGE-FACTOR-FAMILIA-NO-ORDENA`, 2026-12-12, humano)
+  - Efecto: 37 celdas DESC de los lotes 4 a 6, 12 familias: AUC 0,75 del triage de hoy contra 0,62 con factor por familia y 0,47 por clase (bootstrap por familia, P(mejora) 0,12 y 0,03). Factor global −0,40: el bruto medido cae a cero o abajo, no al 42 % del publicado.
+  - Dónde: Asignador del generador (presupuesto.bruto_puerta); toda idea publicada antes de pre-registrarse
+  - Siguiente: No usar factor por familia; medir el bruto de cada idea en meses de calibración (bruto_calibracion) y contar con 3 a 5 veces menos confirmaciones que la suma de β
+  - Evidencia: `docs/research/triage_encogimiento_20261212/RESULTADO.md`, `docs/research/triage_encogimiento_20261212/resultado.json`
 - **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
   - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
   - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
@@ -1524,6 +1529,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros de metales, energía, tasas y monedas, sesiones DESC 2006 a 2026
   - Siguiente: DESCARTAR las dos canastas. Palanca para V2: en tasas sólo podría pagar con ejecución mucho más barata o tenencia de varias sesiones; el bruto no se probó contra cero.
   - Evidencia: `docs/research/volumen_reversion_20261211/RESULTADO.md`, `docs/research/volumen_reversion_20261211/RESULTADO.json`, `docs/research/volumen_reversion_20261211/PREREGISTRO.md`
+- **Confirmar con el control de Nullius (10.000 corridas al azar con la misma forma de operación, concentración del 5 % mejor, slippage doble) en vez de la cadena estándar** (`F-EVALUADOR-CONTROL-NULLIUS`, 2026-12-11, claude)
+  - Efecto: Banco plantado, 4 familias: potencia a 0,10 R 0,432 contra 0,378 de E0 (+0,055 [0,018, 0,090]) pero P(algún falso) en el nulo realista 0,060 contra 0,016 (+0,044 [0,029, 0,060]). Las dos puertas restan 0,013 de potencia sin bajar falsos.
+  - Dónde: Evaluador (confirmación en pseudo-REP); tablas reales de reversion_extremos_mc, orb_v2_multiclase, externas_estructurales_a5, orb_v3_mecanica
+  - Siguiente: No volver a proponer el control contra entradas sueltas sin centrar en cero: compara contra el pool, no contra ganar neto, e ignora la dependencia dentro del día. Lo que cambiaría esto: control centrado en cero con sorteo por bloques de días, con su propio pre-registro.
+  - Evidencia: `docs/research/evaluador_nullius_banco_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_banco_20261211/RESULTADO.json`
+- **Control al azar contra cero con sorteo por días enteros como regla de confirmación (Z_ctrl / Z_rec) en lugar del p por signo de sesión de E0** (`F-EVALUADOR-CONTROL-DIAS-CERO`, 2026-12-11, EVALUADOR_NULLIUS_DIAS_20261211)
+  - Efecto: Potencia +0,028 [0,000, +0,058] sobre E0 a 0,10 R; falsos +0,035 en los dos nulos (neto_cero 0,061 → 0,096). Corregir el control cuesta 0,093 de la potencia de N_ctrl: casi toda venía de comparar contra el promedio de la forma
+  - Dónde: edgelab/discovery/control_nullius.py (protocolos Z*), banco plantado PR 210
+  - Siguiente: E0 sigue. Sólo queda abierto Z con el requisito de ≥ 4/5 bloques de E0, con techo de ganancia chico; requiere pre-registro propio
+  - Evidencia: `docs/research/evaluador_nullius_dias_20261211/RESULTADO.md`, `docs/research/evaluador_nullius_dias_20261211/RESULTADO.json`
 - **Elegir reglas por la curva de los últimos dos meses (5 niveles de rigor, ≈ 13.000 reglas H1 en 14 futuros, 35 orígenes as-of DESC) no da ganancia en el tercer mes: de +14 R/mes en la ventana a −0,5/−1,6 R/mes** (`F-DOS-MESES-TERCERO-SIN-GANANCIA`, 2026-12-09, agente)
   - Efecto: La selección conserva ranking relativo (IC neto 0,10, t 5,9; le gana al azar p 0,005 en N2), pero ese ranking es fricción relativa (IC de la fricción 0,13, t 6,7; IC bruto→bruto 0,03). Con dos meses, N3/N4 quedan vacíos
   - Dónde: Mini-Builder H1 (U1) y catálogo v5 D1 (U2), meses DESC 2006–2025
