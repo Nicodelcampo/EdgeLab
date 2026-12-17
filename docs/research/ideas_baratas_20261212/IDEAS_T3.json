@@ -1,0 +1,550 @@
+{
+ "version": "ideas_baratas_t3_20261212",
+ "fecha": "2026-12-12",
+ "n_declaradas": 64,
+ "n_elegibles": 3,
+ "resumen": {
+  "declaradas": 64,
+  "pasan_costo": 3,
+  "lote_a": 3,
+  "lote_b": 0,
+  "suma_pi": 0.261,
+  "confirmables": 0,
+  "por_canasta": {
+   "MAYORES": 1,
+   "ALTS10": 0,
+   "PAR_ETHBTC": 0,
+   "NUEVOS": 2
+  }
+ },
+ "ideas": [
+  {
+   "id": "CME_HUECO_K3__MAYORES",
+   "lote": "A3",
+   "mecanismo": "Cobertura de quienes operan el futuro de CME al reabrir el domingo: el precio vuelve hacia el cierre del viernes",
+   "fuente": "práctica de mesa (huecos de CME en BTC); sin fuente publicada verificada",
+   "publicado": false,
+   "mercado": "MAYORES",
+   "regla": "si a las 20:00 UTC del domingo el perpetuo está a más de 1,5 % del cierre de las 20:00 UTC del viernes, toma el lado que lo acerca, desde las 20:00 UTC del domingo por 3 día(s)",
+   "datos": "edgelab-cripto-pit-desarrollo: 1D con funding y 4H de BTCUSDT y ETHUSDT",
+   "tipo": "regla",
+   "origen": "plantilla_terceros",
+   "efecto_fuente": 0.15,
+   "horizonte_sd": 1.7320508075688772,
+   "eventos_mes": 1.5,
+   "familia_corr": "cripto/MAYORES/cme",
+   "antecedente": "",
+   "desc_ya_mirado": false,
+   "calc": {
+    "compradora": false,
+    "bruto": 0.111,
+    "costo": 0.0385,
+    "beta": 0.105,
+    "pi": 0.0613,
+    "decision": "SUBIR_N",
+    "fdr": 0.879,
+    "confirmable": false,
+    "triage": "medio",
+    "n_desc": 69,
+    "n_rep": 21,
+    "competidoras": 2,
+    "neto_mes": 0.109
+   }
+  },
+  {
+   "id": "LISTADO_CORTO_K10__NUEVOS",
+   "lote": "A3",
+   "mecanismo": "Tras el listado entran desbloqueos y ventas de quienes recibieron la moneda gratis o en preventa; la demanda del anuncio se agota",
+   "fuente": "Benedetti y Kostovetsky (2021), Digital tulips? Returns to investors in initial coin offerings",
+   "publicado": true,
+   "mercado": "NUEVOS",
+   "regla": "el primer mes en que un perpetuo entra al top-25 del universo punto en el tiempo (rango del volumen de los 30 días previos) habiéndose listado en los 31 días anteriores, lo vende a las 00:00 UTC del día 2 de ese mes y compra BTC por el mismo monto; sale a los 10 días",
+   "datos": "edgelab-cripto-pit-desarrollo: 1D con funding y UNIVERSO_PIT.csv (fecha de listado)",
+   "tipo": "economico",
+   "origen": "",
+   "efecto_fuente": 0.2,
+   "horizonte_sd": 3.1622776601683795,
+   "eventos_mes": 0.7,
+   "familia_corr": "cripto/NUEVOS/listado",
+   "antecedente": "",
+   "desc_ya_mirado": false,
+   "calc": {
+    "compradora": false,
+    "bruto": 0.084,
+    "costo": 0.0264,
+    "beta": 0.045,
+    "pi": 0.1,
+    "decision": "SUBIR_N",
+    "fdr": 0.909,
+    "confirmable": false,
+    "triage": "bajo",
+    "n_desc": 13,
+    "n_rep": 5,
+    "competidoras": 2,
+    "neto_mes": 0.04
+   }
+  },
+  {
+   "id": "LISTADO_CORTO_K20__NUEVOS",
+   "lote": "A3",
+   "mecanismo": "Tras el listado entran desbloqueos y ventas de quienes recibieron la moneda gratis o en preventa; la demanda del anuncio se agota",
+   "fuente": "Benedetti y Kostovetsky (2021), Digital tulips? Returns to investors in initial coin offerings",
+   "publicado": true,
+   "mercado": "NUEVOS",
+   "regla": "el primer mes en que un perpetuo entra al top-25 del universo punto en el tiempo (rango del volumen de los 30 días previos) habiéndose listado en los 31 días anteriores, lo vende a las 00:00 UTC del día 2 de ese mes y compra BTC por el mismo monto; sale a los 20 días",
+   "datos": "edgelab-cripto-pit-desarrollo: 1D con funding y UNIVERSO_PIT.csv (fecha de listado)",
+   "tipo": "economico",
+   "origen": "",
+   "efecto_fuente": 0.2,
+   "horizonte_sd": 4.47213595499958,
+   "eventos_mes": 0.7,
+   "familia_corr": "cripto/NUEVOS/listado",
+   "antecedente": "",
+   "desc_ya_mirado": false,
+   "calc": {
+    "compradora": false,
+    "bruto": 0.084,
+    "costo": 0.0186,
+    "beta": 0.045,
+    "pi": 0.1,
+    "decision": "SUBIR_N",
+    "fdr": 0.909,
+    "confirmable": false,
+    "triage": "bajo",
+    "n_desc": 13,
+    "n_rep": 5,
+    "competidoras": 2,
+    "neto_mes": 0.046
+   }
+  }
+ ],
+ "descartadas_por_costo": [
+  {
+   "id": "LUNES_LARGO__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.042,
+   "costo": 0.0767
+  },
+  {
+   "id": "FINDE_REV_K1__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.0504,
+   "costo": 0.0667
+  },
+  {
+   "id": "FINDE_REV_K3__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.0504,
+   "costo": 0.0385
+  },
+  {
+   "id": "CAMBIO_MES__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.063,
+   "costo": 0.0533
+  },
+  {
+   "id": "PRE_FOMC__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.126,
+   "costo": 0.0767
+  },
+  {
+   "id": "LUNES_LARGO__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.042,
+   "costo": 0.0733
+  },
+  {
+   "id": "FINDE_REV_K1__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.0504,
+   "costo": 0.0667
+  },
+  {
+   "id": "FINDE_REV_K3__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.0504,
+   "costo": 0.0385
+  },
+  {
+   "id": "CAMBIO_MES__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.063,
+   "costo": 0.0467
+  },
+  {
+   "id": "PRE_FOMC__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.126,
+   "costo": 0.0733
+  },
+  {
+   "id": "BTC_LIDERA_K1__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.074,
+   "costo": 0.0667
+  },
+  {
+   "id": "BTC_LIDERA_K3__ALTS10",
+   "lote": "A3",
+   "mercado": "ALTS10",
+   "bruto": 0.074,
+   "costo": 0.0385
+  },
+  {
+   "id": "CME_HUECO_K1__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.111,
+   "costo": 0.0667
+  },
+  {
+   "id": "VENC_OPC_REV__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.0504,
+   "costo": 0.0385
+  },
+  {
+   "id": "SESION_ASIA__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.0252,
+   "costo": 0.1212
+  },
+  {
+   "id": "FUNDING_PRE_LIQ__MAYORES",
+   "lote": "A3",
+   "mercado": "MAYORES",
+   "bruto": 0.037,
+   "costo": 0.1633
+  },
+  {
+   "id": "ESTIRADO_REV_K3__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0385
+  },
+  {
+   "id": "ESTIRADO_REV_K5__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0298
+  },
+  {
+   "id": "ESTIRADO_REV_K10__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0211
+  },
+  {
+   "id": "ESTIRADO_REV_K3__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0385
+  },
+  {
+   "id": "ESTIRADO_REV_K5__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0298
+  },
+  {
+   "id": "ESTIRADO_REV_K10__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0211
+  },
+  {
+   "id": "ESTIRADO_REV_K3__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.1283
+  },
+  {
+   "id": "ESTIRADO_REV_K5__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.0994
+  },
+  {
+   "id": "ESTIRADO_REV_K10__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.0703
+  },
+  {
+   "id": "RACHA_REV_K3__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0385
+  },
+  {
+   "id": "RACHA_REV_K5__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0298
+  },
+  {
+   "id": "RACHA_REV_K10__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0211
+  },
+  {
+   "id": "RACHA_REV_K3__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0385
+  },
+  {
+   "id": "RACHA_REV_K5__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0298
+  },
+  {
+   "id": "RACHA_REV_K10__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0211
+  },
+  {
+   "id": "RACHA_REV_K3__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.1283
+  },
+  {
+   "id": "RACHA_REV_K5__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.0994
+  },
+  {
+   "id": "RACHA_REV_K10__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.0703
+  },
+  {
+   "id": "EXTREMO10_TEND_K3__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0385
+  },
+  {
+   "id": "EXTREMO10_TEND_K5__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0298
+  },
+  {
+   "id": "EXTREMO10_TEND_K10__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0168,
+   "costo": 0.0211
+  },
+  {
+   "id": "EXTREMO10_TEND_K3__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0385
+  },
+  {
+   "id": "EXTREMO10_TEND_K5__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0298
+  },
+  {
+   "id": "EXTREMO10_TEND_K10__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0168,
+   "costo": 0.0211
+  },
+  {
+   "id": "EXTREMO10_TEND_K3__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.1283
+  },
+  {
+   "id": "EXTREMO10_TEND_K5__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.0994
+  },
+  {
+   "id": "EXTREMO10_TEND_K10__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0168,
+   "costo": 0.0703
+  },
+  {
+   "id": "SHOCK_REV_K3__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0252,
+   "costo": 0.0385
+  },
+  {
+   "id": "SHOCK_REV_K5__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0252,
+   "costo": 0.0298
+  },
+  {
+   "id": "SHOCK_REV_K10__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0252,
+   "costo": 0.0211
+  },
+  {
+   "id": "SHOCK_REV_K3__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0252,
+   "costo": 0.0385
+  },
+  {
+   "id": "SHOCK_REV_K5__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0252,
+   "costo": 0.0298
+  },
+  {
+   "id": "SHOCK_REV_K10__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0252,
+   "costo": 0.0211
+  },
+  {
+   "id": "SHOCK_REV_K3__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0252,
+   "costo": 0.1283
+  },
+  {
+   "id": "SHOCK_REV_K5__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0252,
+   "costo": 0.0994
+  },
+  {
+   "id": "SHOCK_REV_K10__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0252,
+   "costo": 0.0703
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K3__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0385
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K5__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0298
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K10__MAYORES",
+   "lote": "B3",
+   "mercado": "MAYORES",
+   "bruto": 0.0126,
+   "costo": 0.0211
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K3__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0385
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K5__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0298
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K10__ALTS10",
+   "lote": "B3",
+   "mercado": "ALTS10",
+   "bruto": 0.0126,
+   "costo": 0.0211
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K3__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.1283
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K5__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.0994
+  },
+  {
+   "id": "CIERRE_EXTREMO_CONT_K10__PAR_ETHBTC",
+   "lote": "B3",
+   "mercado": "PAR_ETHBTC",
+   "bruto": 0.0126,
+   "costo": 0.0703
+  }
+ ]
+}
