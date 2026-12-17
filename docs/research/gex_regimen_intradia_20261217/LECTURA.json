@@ -1,0 +1,43 @@
+{
+ "titulo": "Régimen de gamma de los dealers como regla intradía propia (seguir con GEX bajo, revertir con GEX alto): no paga",
+ "fecha": "2026-12-17",
+ "campania": "GEX_REGIMEN_INTRADIA_20261217",
+ "familia": "GEX_REGIMEN",
+ "veredicto": "{{veredicto}}: GEX_BAJO_SIGUE neto {{DESC/GEX_BAJO_SIGUE/neto}} R (t mensual {{DESC/GEX_BAJO_SIGUE/t_mes}}); GEX_ALTO_REVIERTE neto {{DESC/GEX_ALTO_REVIERTE/neto}} R (t {{DESC/GEX_ALTO_REVIERTE/t_mes}}). No se abre REP.",
+ "gana": "No. Bruto {{DESC/GEX_BAJO_SIGUE/bruto}} y {{DESC/GEX_ALTO_REVIERTE/bruto}} R contra costos de micros {{DESC/GEX_BAJO_SIGUE/costo}} y {{DESC/GEX_ALTO_REVIERTE/costo}} R.",
+ "de_donde": "El régimen empeora la operación en lugar de mejorarla: con otro GEX la misma operación deja {{DESC/GEX_BAJO_SIGUE/placebo_neto}} y {{DESC/GEX_ALTO_REVIERTE/placebo_neto}} R (p de placebo {{DESC/GEX_BAJO_SIGUE/p_placebo}} y {{DESC/GEX_ALTO_REVIERTE/p_placebo}}). Por época GEX_BAJO_SIGUE da {{epoca/GEX_BAJO_SIGUE/2008-2014/bruto}}, {{epoca/GEX_BAJO_SIGUE/2015-2021/bruto}} y {{epoca/GEX_BAJO_SIGUE/2022-2026/bruto}} R de bruto.",
+ "tablas": [
+  {
+   "titulo": "DESC A5 2011–2026, R por operación (1 R = desvío de 120 sesiones del tramo 10:30–15:55)",
+   "encabezado": ["Regla", "Ops", "Bruto", "Costo", "Neto", "Neto adverso", "t mensual", "p placebo"],
+   "filas": [
+    ["GEX_BAJO_SIGUE", "{{DESC/GEX_BAJO_SIGUE/ops}}", "{{DESC/GEX_BAJO_SIGUE/bruto}}", "{{DESC/GEX_BAJO_SIGUE/costo}}", "{{DESC/GEX_BAJO_SIGUE/neto}}", "{{DESC/GEX_BAJO_SIGUE/neto_adverso}}", "{{DESC/GEX_BAJO_SIGUE/t_mes}}", "{{DESC/GEX_BAJO_SIGUE/p_placebo}}"],
+    ["GEX_ALTO_REVIERTE", "{{DESC/GEX_ALTO_REVIERTE/ops}}", "{{DESC/GEX_ALTO_REVIERTE/bruto}}", "{{DESC/GEX_ALTO_REVIERTE/costo}}", "{{DESC/GEX_ALTO_REVIERTE/neto}}", "{{DESC/GEX_ALTO_REVIERTE/neto_adverso}}", "{{DESC/GEX_ALTO_REVIERTE/t_mes}}", "{{DESC/GEX_ALTO_REVIERTE/p_placebo}}"]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Con GEX bajo seguir una primera hora grande pierde en bruto: la gamma negativa agranda el día (F-GEX-DIA-TENDENCIA-REV) pero no le da la dirección de la mañana.",
+  "Con GEX alto revertir la primera hora tampoco paga: el amortiguamiento no alcanza para devolver el movimiento de la mañana.",
+  "Invertir GEX_BAJO_SIGUE sería una regla elegida mirando el resultado (t {{DESC/GEX_BAJO_SIGUE/t_mes}}, débil); no se hace."
+ ],
+ "limites": [
+  "Sin stop (la ficha pedía 1,5 ATR20); umbral de primera hora por tercio superior en lugar de 0,35 ATR20.",
+  "GEX diario de SqueezeMetrics desde 2011; los meses REP ya se habían usado con GEX en otra pregunta."
+ ],
+ "frecuencia": "{{DESC/GEX_BAJO_SIGUE/ops_mes}} y {{DESC/GEX_ALTO_REVIERTE/ops_mes}} operaciones por mes en cuatro índices.",
+ "diagnostico": "dos reglas fijas, cero perillas.",
+ "k68": "excluye — sesiones con empalme de vencimiento afuera.",
+ "herramientas": ["tools/gex_regimen_intradia_20261217.py"],
+ "factor": {
+  "id": "F-GEX-REGIMEN-DIRECCION-NO",
+  "estado": "NO_REPETIR",
+  "factor": "GEX del cierre previo como regla intradía propia: seguir la primera hora con gamma baja y revertirla con gamma alta, 10:30–15:55, índices con costo de micros (idea ID01 de Gemini)",
+  "efecto": "DESC 2011–2026: GEX_BAJO_SIGUE bruto {{DESC/GEX_BAJO_SIGUE/bruto}} R (t {{DESC/GEX_BAJO_SIGUE/t_mes}}), GEX_ALTO_REVIERTE bruto {{DESC/GEX_ALTO_REVIERTE/bruto}} R (t {{DESC/GEX_ALTO_REVIERTE/t_mes}}); peores que la misma operación con otro GEX",
+  "donde": "gex_regimen_intradia_20261217 (NT8 M1 ES/NQ/YM/RTY + SqueezeMetrics)",
+  "siguiente": "GEX informa la magnitud del día, no la dirección de la mañana: no repetir GEX con la primera hora como señal de dirección. F-GEX-DIA-TENDENCIA-REV sigue vivo como filtro de magnitud (stops, tamaño)"
+ },
+ "episodios": "GEX_BAJO_SIGUE: {{episodios/GEX_BAJO_SIGUE}}",
+ "medido": "Régimen de GEX como dirección intradía en cuatro índices con micros: ambas reglas con neto negativo en DESC ({{DESC/GEX_BAJO_SIGUE/neto}} y {{DESC/GEX_ALTO_REVIERTE/neto}} R). No pasa DESC.",
+ "no_medido": ["GEX como filtro de tamaño o de stop (magnitud del día) en una regla ya viva."]
+}

@@ -1325,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (148)
+## NO_REPETIR (149)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1359,6 +1359,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: impulso_0830_bonos_20261217 (NT8 M1 ZN/ZB)
   - Siguiente: No repetir continuación del dato de las 08:30 en bonos con otros umbrales u horas de salida: el bruto es cero en las tres épocas. Con 6E/ES/GC/NQ, la familia IMPULSO_POST_MACRO queda cerrada
   - Evidencia: `docs/research/impulso_0830_bonos_20261217/RESULTADO.md`
+- **GEX del cierre previo como regla intradía propia: seguir la primera hora con gamma baja y revertirla con gamma alta, 10:30–15:55, índices con costo de micros (idea ID01 de Gemini)** (`F-GEX-REGIMEN-DIRECCION-NO`, 2026-12-17, GEX_REGIMEN_INTRADIA_20261217)
+  - Efecto: DESC 2011–2026: GEX_BAJO_SIGUE bruto −0,1085 R (t −1,31), GEX_ALTO_REVIERTE bruto −0,0596 R (t −2,49); peores que la misma operación con otro GEX
+  - Dónde: gex_regimen_intradia_20261217 (NT8 M1 ES/NQ/YM/RTY + SqueezeMetrics)
+  - Siguiente: GEX informa la magnitud del día, no la dirección de la mañana: no repetir GEX con la primera hora como señal de dirección. F-GEX-DIA-TENDENCIA-REV sigue vivo como filtro de magnitud (stops, tamaño)
+  - Evidencia: `docs/research/gex_regimen_intradia_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

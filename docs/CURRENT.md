@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · NO_REPETIR · Régimen de gamma de los dealers como regla intradía propia (seguir con GEX bajo, revertir con GEX alto): no paga: NO_PASA_DESC: GEX_BAJO_SIGUE neto −0,1608 R (t mensual −1,31); GEX_ALTO_REVIERTE neto −0,1181 R (t −2,49). No se abre REP. (`docs/research/gex_regimen_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir en ZN/ZB el impulso del dato de las 08:30 hasta la tarde: no hay continuación: NO_PASA_DESC: neto −0,1732 R por operación en DESC (t mensual −4,47). No se abre REP. (`docs/research/impulso_0830_bonos_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Deriva posterior al FOMC en bonos y euro: seguir la reacción 10 sesiones no paga: NO_PASA_DESC: BONOS neto −0,1222 R (t mensual −1,23), EURO −0,111 R (t −0,81). No se abre REP. (`docs/research/post_fomc_deriva_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Deriva de índices US en la apertura europea tras una venta: el efecto existe pero se apagó y no paga el micro: NO_PASA_DESC: las dos reglas dan neto negativo en DESC (VENTA_DIA −0,0961 R, t mensual −2,41; VENTA_ULTIMA_HORA −0,0921 R, t −2,7). No se abre REP. (`docs/research/deriva_apertura_europea_20261217/RESULTADO.md`)
@@ -27,7 +28,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Gas natural a favor del movimiento tras el informe de inventarios, con spread medido: NO_PASA_DESC: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer (`docs/research/ng_eia_continuacion_20261217/RESULTADO.md`)
 - 2026-12-17 · EN_SEGUIMIENTO · Gotobi en USDJPY: compra hacia el fixing de Tokio en días de pago, con bid/ask real: REPLICA según el criterio fijado, pero no se opera: la ganancia está en 2016–2021 y desde 2022 es casi cero. La versión que cierra dentro del día no pasa DESC (`docs/research/gotobi_usdjpy_20261217/RESULTADO.md`)
-- 2026-12-16 · PISTA_VIVA · Auditoría de XS_TAKER_FLOW_7D_DB: universo, funding, deriva y episodios: SATELITE_POSIBLE: pasa todas las condiciones fijadas. El funding no juega en contra, suma. Eso habilita un satélite chico, no lo confirma: son días ya usados para elegir la señal y al lado de CRIPTO_COMBO agrega poco (`docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)
