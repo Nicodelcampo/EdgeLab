@@ -22,7 +22,8 @@ import registro_global as RG  # noqa: E402
 from edgelab import holdout  # noqa: E402
 from edgelab.propfirm import cuenta as CU  # noqa: E402
 from edgelab.research.diagnostico_grilla import episodios  # noqa: E402
-from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques  # noqa: E402
+from edgelab.sdk import regla_fija as RF  # noqa: E402
+from edgelab.sdk.stats import bh_fdr  # noqa: E402
 
 DIR = ROOT / "docs/research/gotobi_usdjpy_20261217"
 FUENTES = [Path("E:/dukascopy_parquet_dev") / d / "USDJPY_m1.parquet" for d in ("USDJPY", "USDJPY_kaggle")]
@@ -82,16 +83,9 @@ def operaciones(d: pd.DataFrame, s: pd.DataFrame, cal: pd.DataFrame, intradia: b
     return O
 
 
-def mensual(x: pd.DataFrame, meses: np.ndarray, col: str = "R") -> np.ndarray: return x.groupby(x.fecha // 100)[col].sum().reindex(meses).fillna(0.0).to_numpy(float)
-
-
 def medir(O: pd.DataFrame, clase: str, bloque: str) -> dict:
-    B = O[O.bloque == bloque]; x, z = B[B.clase == clase], B[B.clase == "NADA"]; meses = np.unique(B.fecha // 100); m = mensual(x, meses); sh, ic = sharpe_ic90_bloques(m, seed=SEMILLA)
-    rng = np.random.default_rng(SEMILLA); pl = np.array([z.R.to_numpy()[rng.choice(len(z), len(x), replace=len(x) > len(z))].mean() for _ in range(400)])
-    return dict(ops=len(x), meses=len(meses), ops_mes=round(len(x) / len(meses), 2), bruto=round(float(x.bruto.mean()), 4), costo=round(float(x.costo.mean()), 4), spread_pips=round(float((x.spread * x.D).median() * 100), 2),
-                neto=round(float(x.R.mean()), 4), neto_adverso=round(float(x.R_adv.mean()), 4), neto_pips=round(float((x.R * x.D).mean() * 100), 2), R_mes=round(float(m.mean()), 4), t_ops=round(float(x.R.mean() / x.R.std(ddof=1) * np.sqrt(len(x))), 2),
-                t_mes=round(float(m.mean() / m.std(ddof=1) * np.sqrt(len(m))), 2), p=round(bootstrap_p_mensual(m, seed=SEMILLA), 4), sharpe=round(sh, 2), ic90=[round(float(v), 2) for v in ic], aciertos=round(float((x.R > 0).mean()), 3), stops=round(float(x.stop.mean()), 3),
-                placebo_neto=round(float(z.R.mean()), 4), p_placebo=round(float((1 + (pl >= x.R.mean()).sum()) / 401), 4), por_anio={str(k): round(float(v), 3) for k, v in x.groupby(x.fecha // 10000).R.sum().items()})
+    x = O[(O.bloque == bloque) & (O.clase == clase)]
+    return dict(RF.medir(O, clase, bloque, SEMILLA), spread_pips=round(float((x.spread * x.D).median() * 100), 2), neto_pips=round(float((x.R * x.D).mean() * 100), 2))
 
 
 def revision():

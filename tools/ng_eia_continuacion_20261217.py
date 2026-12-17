@@ -17,12 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 for _p in (str(ROOT), str(ROOT / "tools")):
     if _p not in sys.path: sys.path.insert(0, _p)
 
-import registro_global as RG  # noqa: E402
 from edgelab import costos  # noqa: E402
-from edgelab.research.diagnostico_grilla import episodios  # noqa: E402
-from edgelab.sdk.stats import bh_fdr  # noqa: E402
-from gotobi_usdjpy_20261217 import medir  # noqa: E402
-from huecos_intradia_prop_20261215 import cargar  # noqa: E402
+from edgelab.sdk import regla_fija as RF  # noqa: E402
+from edgelab.sdk.datos import sesiones_y_velas_nt8 as cargar  # noqa: E402
 
 DIR = ROOT / "docs/research/ng_eia_continuacion_20261217"; UMBRAL = {"NG_CONT": 0.0, "NG_CONT_U15": 0.15}
 
@@ -40,18 +37,11 @@ def operaciones() -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def main():
-    RG.exigir_contada(DIR / "PREREGISTRO.md"); O = operaciones(); O["clase"] = np.where(O.dia == 3, "INFORME", "NADA"); F = {k: O[O.mov_atr > u] for k, u in UMBRAL.items()}
-    lim = lambda x: {k: v for k, v in x.items() if "pips" not in k}; R: dict = dict(DESC={k: lim(medir(x, "INFORME", "DESC")) for k, x in F.items()}); pasa, q = bh_fdr([R["DESC"][k]["p"] for k in F], 0.10); nom = []
-    for k, a, b in zip(F, pasa, q):
-        x = R["DESC"][k]; x["q_bh"] = round(float(b), 4); x["nominada"] = bool(a and x["R_mes"] > 0 and x["bruto"] >= 2 * x["costo"] and x["neto_adverso"] > 0 and x["p_placebo"] <= 0.10); nom += [k] * x["nominada"]
-    R["nominadas"] = nom; R["REP"] = {k: lim(medir(F[k], "INFORME", "REP")) for k in nom}; R["epoca"], R["episodios"] = {}, {}; G = []
-    for k, x in F.items():
-        v = x[(x.clase == "INFORME") & ((x.bloque == "DESC") | (k in nom))]; G.append(v.assign(regla=k)); R["episodios"][k] = episodios(v.assign(mes=v.fecha // 100))["linea"].removeprefix("Episodios: ")
-        R["epoca"][k] = {n: dict(ops=len(w), bruto=round(float(w.bruto.mean()), 4), neto=round(float(w.R.mean()), 4), t=round(float(w.R.mean() / w.R.std(ddof=1) * np.sqrt(len(w))), 2)) for n, w in (("2008-2014", v[v.fecha < 20150101]), ("2015-2021", v[v.fecha.between(20150101, 20211231)]), ("2022-2026", v[v.fecha >= 20220101]))}
-    for x in R["REP"].values(): x["lectura"] = "NO_REPLICA" if x["neto"] <= 0 else ("REPLICA" if x["p"] <= 0.10 else "SIN_POTENCIA")
-    lec = {x["lectura"] for x in R["REP"].values()}; R["veredicto"] = "NO_PASA_DESC" if not nom else next(v for v in ("REPLICA", "SIN_POTENCIA", "NO_REPLICA") if v in lec)
-    pd.concat(G).round(6).to_csv(DIR / "OPS.csv.gz", index=False); (DIR / "RESULTADO.json").write_text(json.dumps(R, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); print(json.dumps(R, indent=1, ensure_ascii=False))
+def reglas() -> dict[str, pd.DataFrame]:
+    O = operaciones(); O["clase"] = np.where(O.dia == 3, "INFORME", "NADA"); return {k: O[O.mov_atr > u] for k, u in UMBRAL.items()}
+
+
+def main(): print(json.dumps(RF.correr(DIR, reglas, "INFORME"), indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

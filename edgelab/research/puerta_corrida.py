@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def _esta_en_registro_global(prereg_path: Path, root: Path) -> bool:
+    shard = Path(prereg_path).parent / "trial_shard.json"       # `bloquear --shard` cuenta acá hasta que se consolida
+    if shard.exists() and int(json.loads(shard.read_text(encoding="utf-8")).get("n_trials", 0)) > 0:
+        return True
     reg = root / "docs" / "research" / "TRIAL_REGISTRY_GLOBAL.jsonl"
     if not reg.exists():
         return False

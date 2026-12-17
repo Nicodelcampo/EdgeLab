@@ -12,6 +12,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
 | `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
+| `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
 | `python -m edgelab bloquear --familia FAMILIA [--n-pruebas N_PRUEBAS] [--shard] camp_id` | Valida, commitea y registra pruebas (global o shard). |
@@ -21,12 +22,13 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 ## 2. Módulos del SDK (`edgelab.sdk`)
 | Módulo | Uso principal |
 |---|---|
-| `edgelab.sdk.datos` | Lectura segura `< 2026-10-01`: `cargar_sesiones_nt8`, `cargar_sesiones_dukascopy_m1`, `cargar_vix_dtb3_causal`, `cargar_calendario_eventos`, `inventario_datos` |
+| `edgelab.sdk.datos` | Lectura segura `< 2026-10-01`: `cargar_sesiones_nt8`, `sesiones_y_velas_nt8`, `cargar_sesiones_dukascopy_m1`, `cargar_vix_dtb3_causal`, `cargar_calendario_eventos`, `inventario_datos` |
 | `edgelab.sdk.indicadores` | Indicadores causales y perfil de volumen: `calcular_tod_rvol`, `perfil_rth_diario`, `calcular_lat_mapa_compuesto`, `condiciones_perfil_y_rvol` |
 | `edgelab.sdk.costos_swap` | Fricción canónica K33 + financiamiento overnight CFD y carry T-Bills (`swap_overnight_r`, `carry_anual_venue`) |
 | `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |
 | `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |
 | `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
+| `edgelab.sdk.regla_fija` | Campaña de reglas fijas: el agente escribe `operaciones()` y `correr` mide, decide (BH, placebo, costo, época, episodios) y guarda |
 | `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |
 | `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado |
 

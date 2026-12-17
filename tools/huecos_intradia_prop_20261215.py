@@ -22,27 +22,13 @@ from edgelab import costos, holdout  # noqa: E402
 from edgelab.metasimu import roll_nt8 as RN  # noqa: E402
 from edgelab.research import catalogo_condiciones as CC  # noqa: E402
 from edgelab.research.m1_intradia import leer_m1nt8  # noqa: E402
+from edgelab.sdk.datos import sesiones_y_velas_nt8 as cargar  # noqa: E402
 from edgelab.sdk.stats import bh_fdr, bloques_contiguos  # noqa: E402
 from ibs_ejecucion_real_20261215 import FUT, TOPE, canasta, pares, resumen  # noqa: E402
 
 DIR = ROOT / "docs" / "research" / "huecos_intradia_prop_20261215"
 SERIES = ROOT / "docs/research/auditoria_cartera_20261126/SERIES_AUDITORIA_DIARIAS.csv.gz"
 
-
-def cargar(sym, bloques=("DESC", "REP")):
-    """(S por sesión con atr previo, bloque e id de tramo contiguo, velas con fecha operativa y minuto NY)."""
-    M = leer_m1nt8(ROOT / "data" / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
-    f = CC.fecha_operativa(M.index); bl = {int(x): holdout.a5_bloque(int(x)) for x in np.unique(f)}
-    M = M[np.array([bl[int(x)] in bloques for x in f])].sort_index()
-    S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN))
-    cp = CC._previo(S.c.to_numpy(float)); h, l = S.h.to_numpy(float), S.l.to_numpy(float)
-    tr = np.where(S.contigua.to_numpy(bool) & np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    S["atr"] = CC._previo(pd.Series(tr).rolling(CC.VENTANA_ATR, min_periods=15).mean().to_numpy())
-    S["blq"] = [bl[int(x)] for x in S.index]; S["bid"] = bloques_contiguos(S.index.to_numpy(np.int64), S.blq.to_numpy(str))
-    ix = pd.DatetimeIndex(M.index)
-    D = pd.DataFrame(dict(t=ix, f=CC.fecha_operativa(ix), m=np.asarray(ix.hour * 60 + ix.minute), o=M.o.to_numpy(float),
-                          h=M.h.to_numpy(float), l=M.l.to_numpy(float), c=M.c.to_numpy(float)))
-    return S, D
 
 
 # ------------------------------------------------------------------------------------------------------- H1: IBS por sesión

@@ -4,6 +4,7 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `inicio`         Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
   - `buscar`         Antecedentes de una idea + código que ya lo hace.
   - `puerta`         Puerta previa a una corrida.
+  - `movimiento`     Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
   - `cerrar`         Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
   - `cuenta`         Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
   - `doctor-datos`   Audita disponibilidad de datasets locales sin tocar rutas selladas.
@@ -117,6 +118,15 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
     return 0
 
 
+def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
+    from edgelab.research import movimiento_costo as MC
+    print(f"{'mercado':10} {'ventana':13} {'sesiones':>8} {'desvío pb':>10} {'costo pb':>9} {'bruto necesario':>16}  lectura")
+    for m in mercados:
+        for v in ventanas:
+            r = MC.medir(m, v); print(f"{m:10} {v:13} {r['sesiones']:>8} {r['desvio_pb']:>10} {r['costo_pb']:>9} {r['bruto_necesario_sd']:>13} sd  {r['lectura']}")
+    print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
+
+
 def cmd_nueva_campana(camp_id: str, familia: str, idea: str, n_pruebas: int = 1) -> int:
     carpeta = ROOT / "docs" / "research" / camp_id
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -204,6 +214,10 @@ def construir_parser() -> argparse.ArgumentParser:
     p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
     p_cta.add_argument("--json", action="store_true")
 
+    p_mov = sub.add_parser("movimiento", help="Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía.")
+    p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
+    p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
+
     p_doc = sub.add_parser("doctor-datos", help="Audita datasets locales sin tocar sellados.")
     p_doc.add_argument("--json", action="store_true")
 
@@ -241,6 +255,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
         return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
+    if args.cmd == "movimiento":
+        return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "doctor-datos":
         return cmd_doctor_datos(as_json=args.json)
     if args.cmd == "nueva-campana":
@@ -252,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "recursos":
         from edgelab.research import catalogo_condiciones as CC
         datos = {
-            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza", "cierre_campana"],
+            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza", "regla_fija", "cierre_campana"],
             "datasets": inventario_datos(ROOT),
             "condiciones_base": len(CC.CONDICIONES),
             "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),

@@ -13,6 +13,7 @@ from edgelab import holdout
 from edgelab.metasimu import roll_nt8 as RN
 from edgelab.research import catalogo_condiciones as CC
 from edgelab.research.m1_intradia import leer_m1nt8
+from edgelab.sdk.stats import bloques_contiguos
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -132,6 +133,22 @@ def cargar_sesiones_nt8(
     s["fecha"] = s.index.to_numpy(np.int64)
     s["blq"] = [bmap[int(f)] for f in s["fecha"]]
     return s.reset_index(drop=True)
+
+
+def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(S por sesión con atr previo, bloque e id de tramo contiguo, velas con fecha operativa y minuto NY)."""
+    M = leer_m1nt8(ROOT / "data" / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
+    f = CC.fecha_operativa(M.index); bl = {int(x): holdout.a5_bloque(int(x)) for x in np.unique(f)}
+    M = M[np.array([bl[int(x)] in bloques for x in f])].sort_index()
+    S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN))
+    cp = CC._previo(S.c.to_numpy(float)); h, l = S.h.to_numpy(float), S.l.to_numpy(float)
+    tr = np.where(S.contigua.to_numpy(bool) & np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
+    S["atr"] = CC._previo(pd.Series(tr).rolling(CC.VENTANA_ATR, min_periods=15).mean().to_numpy())
+    S["blq"] = [bl[int(x)] for x in S.index]; S["bid"] = bloques_contiguos(S.index.to_numpy(np.int64), S.blq.to_numpy(str))
+    ix = pd.DatetimeIndex(M.index)
+    D = pd.DataFrame(dict(t=ix, f=CC.fecha_operativa(ix), m=np.asarray(ix.hour * 60 + ix.minute), o=M.o.to_numpy(float),
+                          h=M.h.to_numpy(float), l=M.l.to_numpy(float), c=M.c.to_numpy(float)))
+    return S, D
 
 
 def cargar_sesiones_dukascopy_m1(
