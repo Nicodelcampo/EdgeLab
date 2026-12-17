@@ -274,6 +274,8 @@ def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = Tr
     if rel_p not in _sin_frecuencia(repo) and not re.search(FRECUENCIA_RX, t, re.M):
         e.append("falta la línea «Frecuencia: …» (Nico 2026-11-19 y 2026-12-08, docs/research/FRECUENCIA_PROP_20261119.md): operaciones por "
                  "mes esperadas, por qué no más, y contra qué variante más frecuente se compara en R neto por mes y consistencia mensual")
+    from edgelab.research.encaje import errores_preregistro as _encaje   # Nico 2026-12-17: ideas que no sirven a sus cuentas no gastan pruebas
+    e.extend(_encaje(t, repo))
     if rel_p not in _sin_dos_preguntas(repo):
         for rx, linea, que in ((PREGUNTA1_RX, "Pregunta 1", "¿gana? serie neta, meses no usados para elegir y familia de BH"),
                                (PREGUNTA2_RX, "Pregunta 2", "¿de dónde? placebos de dirección y de momento con el mismo lado, y exposición equivalente")):

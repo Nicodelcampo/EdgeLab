@@ -1,0 +1,29 @@
+"""Encaje con las necesidades de Nico (config/necesidades.json): ideas que no sirven a sus cuentas no llegan a gastar pruebas."""
+from edgelab.research import encaje as E
+
+
+def test_post_fomc_no_encaja_y_deriva_europea_si():
+    assert E.evaluar("swing_prop", 1.5, 35, 0.25)["veredicto"] == "NO_ENCAJA"
+    r = E.evaluar("intradia_prop", 22, 869, bruto_sd=0.36)
+    assert r["veredicto"] == "ENCAJA" and r["linea"].startswith("Encaje: cuenta=intradia_prop")
+
+
+def test_intradia_exige_movimiento_y_cuenta_conocida():
+    assert any("movimiento" in m for m in E.evaluar("intradia_prop", 20, 500)["motivos"])
+    assert any("desconocida" in m for m in E.evaluar("apex", 20, 500, bruto_sd=0.2)["motivos"])
+    assert any("desvíos" in m for m in E.evaluar("intradia_prop", 20, 500, bruto_sd=0.9)["motivos"])
+
+
+def test_potencia_reemplaza_ops_rep():
+    assert E.evaluar("swing_prop", 6, 40, 0.7)["veredicto"] == "ENCAJA"
+
+
+def test_preregistro_desde_vigencia():
+    viejo = "Fecha: 2026-12-17\n"
+    assert E.errores_preregistro(viejo) == []
+    nuevo = "Fecha: 2026-12-18\n"
+    assert any("falta la línea «Encaje:" in x for x in E.errores_preregistro(nuevo))
+    malo = nuevo + "Encaje: cuenta=swing_prop; ops_mes=1.5; ops_rep=35\n"
+    assert any("no encaja" in x for x in E.errores_preregistro(malo))
+    bueno = nuevo + "Encaje: cuenta=intradia_prop; ops_mes=22; ops_rep=869; bruto_sd=0.36\n"
+    assert E.errores_preregistro(bueno) == []

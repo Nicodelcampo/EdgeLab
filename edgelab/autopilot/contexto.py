@@ -167,7 +167,9 @@ def armar_paquete(*, tablero: dict, vacios: list, fichas: list, retiradas: list,
     if con_nucleo_completo is None: con_nucleo_completo = max_chars is None           # un tope explícito (tests, diagnósticos) = paquete liviano
     max_chars = max_chars or AG.rol(rol)["contexto_max_chars"]
     nuc = nucleo(rol) if con_nucleo_completo else {}
-    p = dict(prioridades=PRIORIDADES, directivas_de_nico=nuc.pop("directivas_de_nico", None) or directivas(), nucleo_proyecto=nuc, lente=dict(nombre=lente, consigna=LENTES[lente]), tablero=tablero,
+    p = dict(prioridades=PRIORIDADES, directivas_de_nico=nuc.pop("directivas_de_nico", None) or directivas(),
+             necesidades_de_nico=__import__('edgelab.research.encaje', fromlist=['x']).necesidades(),   # 2026-12-17: filtro antes de proponer; nunca se recorta
+             nucleo_proyecto=nuc, lente=dict(nombre=lente, consigna=LENTES[lente]), tablero=tablero,
              cartas_gramatica=[dict(id=c["id"], coordenadas=c["coordenadas"], cercana_medida=c.get("cercana_medida"), paridad=c.get("paridad"))
                                for c in (cartas or [])],
              friccion=__import__('edgelab.autopilot.friccion', fromlist=['x']).tabla_para_contexto(),

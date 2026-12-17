@@ -1213,6 +1213,33 @@
       "tests": [
         "tests/test_sdk_y_live_swing.py"
       ]
+    },
+    {
+      "id": "edgelab-encaje-ideas",
+      "name": "Encaje con las necesidades de Nico y contexto para proponer ideas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Antes de diseñar: compara cuenta, operaciones por mes, operaciones en REP y bruto necesario contra config/necesidades.json; exige la línea «Encaje:» en los pre-registros y arma el contexto (necesidades, NO_REPETIR, vivo, costo de hoy) para el proponente o un deep research externo.",
+      "paths": [
+        "edgelab/research/encaje.py",
+        "edgelab/research/contexto_ideas.py",
+        "config/necesidades.json"
+      ],
+      "inputs": [
+        "config/necesidades.json",
+        "docs/research/FACTORES.jsonl",
+        "data/m1nt8"
+      ],
+      "outputs": [
+        "docs/research/CONTEXTO_PARA_PROPONER.md"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/research/CONTEXTO_PARA_PROPONER.md",
+      "tests": [
+        "tests/test_encaje.py"
+      ]
     }
   ],
   "unowned_ok": [

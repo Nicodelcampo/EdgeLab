@@ -1,0 +1,40 @@
+{
+ "_doc": "Necesidades de Nico que una idea tiene que cumplir ANTES de diseñarla (Nico 2026-12-17: «hay que encontrar la manera de que el agente que propone no deje pasar ideas que no coinciden con mis necesidades»). Lo lee edgelab/research/encaje.py: `python -m edgelab encaje` y la línea «Encaje:» obligatoria en los pre-registros desde `vigente_desde`. Se edita a mano cuando cambian las necesidades.",
+ "actualizado": "2026-12-17",
+ "vigente_desde": "2026-12-18",
+ "prioridad": "Cuentas prop, porque el capital propio es chico; diversificar swing e intradía contra el Núcleo 3P. Real money lo decide Nico.",
+ "cuentas": {
+  "intradia_prop": {
+   "firmas": ["LucidFlex", "Tradeify Select Flex"],
+   "condiciones": "Futuros CME en micros (MES, MNQ, MYM, M2K, MGC…); todo plano antes de las 16:40 NY; puede operar de noche dentro de la sesión CME (18:00 → 16:40); bots propios permitidos. Apex prohíbe bots y Topstep bloqueó Argentina (DR1).",
+   "exige_movimiento": true
+  },
+  "swing_prop": {
+   "firmas": ["Darwinex Zero", "FTMO Swing", "The5ers"],
+   "condiciones": "Tenencia de varios días y fin de semana; CFD o futuros; FTMO Swing con límite diario reducido en algunos países (verificar); swap de CFD largos caro.",
+   "exige_movimiento": false
+  },
+  "cripto_prop": {
+   "firmas": ["HyroTrader"],
+   "condiciones": "Perpetuos USDT en Bybit por API, drawdown estático, sin copiar entre cuentas.",
+   "exige_movimiento": false
+  },
+  "capital_propio": {
+   "firmas": ["IBKR ETFs o micros + SGOV", "Lighter post-only"],
+   "condiciones": "Núcleo 3P vigente; una pata nueva tiene que descorrelacionar.",
+   "exige_movimiento": false
+  }
+ },
+ "minimos": {
+  "ops_mes": 4,
+  "ops_rep": 100,
+  "potencia_rep": 0.5,
+  "bruto_necesario_sd_max": 0.6
+ },
+ "por_que": {
+  "ops_mes": "Nico 2026-12-17: con 8 eventos por año no vale la pena. Una cuenta prop necesita operar seguido para cobrar dentro del plazo (FRECUENCIA_PROP_20261119).",
+  "ops_rep": "Sin operaciones suficientes en meses no vistos no se puede confirmar: la idea gasta pruebas y termina NO_CONCLUYENTE (S3: 18–28 % de potencia; post-FOMC: 35 operaciones en REP).",
+  "potencia_rep": "Alternativa a ops_rep: potencia declarada de la lectura REP con el efecto esperado.",
+  "bruto_necesario_sd_max": "`python -m edgelab movimiento`: si hacen falta más de 0,6 desvíos de bruto para dejar el doble del costo (con el precio de hoy), no alcanza."
+ }
+}

@@ -81,8 +81,19 @@ def cmd_inicio(dias: int = 60) -> int:
     for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
         s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")
         for e in s[:5]: print(f"  {e['fecha']} {e['id']} -> {e['siguiente'][:150]}")
-    print("\nFLUJO: buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    from edgelab.research.encaje import resumen
+    print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
+    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
     return 0
+
+
+def cmd_encaje(cuenta: str, ops_mes: float, ops_rep: float | None, potencia_rep: float | None, bruto_sd: float | None) -> int:
+    from edgelab.research.encaje import evaluar, resumen
+    r = evaluar(cuenta, ops_mes, ops_rep, potencia_rep, bruto_sd)
+    print(resumen() + f"\n\n{r['veredicto']}")
+    for x in r["motivos"]: print(f"  - {x}")
+    print(("\nPegar en el pre-registro:\n" if not r["motivos"] else "\nNo diseñar esta idea así; cambiarla o descartarla. Línea: ") + r["linea"])
+    return 0 if not r["motivos"] else 1
 
 
 def cmd_buscar(idea: str, familia: str | None) -> int:
@@ -178,6 +189,8 @@ def cmd_nueva_campana(camp_id: str, familia: str, idea: str, n_pruebas: int = 1)
         frecuencia="declarar ops/mes esperadas y reporte de R/mes antes de correr.",
         root=ROOT,
     )
+    t_enc = "Encaje: por completar con `python -m edgelab encaje --cuenta … --ops-mes … --ops-rep …` (config/necesidades.json)"
+    txt = txt.replace("\nFrecuencia:", "\n" + t_enc + "\nFrecuencia:", 1) if "\nFrecuencia:" in txt else txt + "\n" + t_enc + "\n"
     prereg.write_text(txt, encoding="utf-8")
     errs = verificar_preregistro(prereg, exigir_commit=False, root=ROOT)
     print(f"creado {prereg.relative_to(ROOT).as_posix()} (errs={errs})")
@@ -241,6 +254,16 @@ def construir_parser() -> argparse.ArgumentParser:
     p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
     p_cta.add_argument("--json", action="store_true")
 
+    p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
+    p_enc.add_argument("--cuenta", required=True, help="intradia_prop, swing_prop, cripto_prop o capital_propio")
+    p_enc.add_argument("--ops-mes", type=float, required=True, help="operaciones por mes esperadas (regla o canasta)")
+    p_enc.add_argument("--ops-rep", type=float, help="operaciones esperadas en los meses REP")
+    p_enc.add_argument("--potencia-rep", type=float, help="potencia de la lectura REP con el efecto esperado")
+    p_enc.add_argument("--bruto-sd", type=float, help="bruto necesario de `movimiento` (desvíos)")
+
+    p_ctx = sub.add_parser("contexto-ideas", help="Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research.")
+    p_ctx.add_argument("--write", action="store_true", help="escribe docs/research/CONTEXTO_PARA_PROPONER.md")
+
     p_mov = sub.add_parser("movimiento", help="Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía.")
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
@@ -289,6 +312,13 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
         return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
+    if args.cmd == "encaje":
+        return cmd_encaje(args.cuenta, args.ops_mes, args.ops_rep, args.potencia_rep, args.bruto_sd)
+    if args.cmd == "contexto-ideas":
+        from edgelab.research import contexto_ideas as CI
+        if args.write: print(f"escrito {CI.escribir().relative_to(ROOT).as_posix()}")
+        else: print(CI.markdown())
+        return 0
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "potencia":
