@@ -61,6 +61,15 @@ def test_abiertas(tmp_path):
     assert d.exists()
 
 
+def test_abiertas_ve_la_tabla_corrida_fuera_de_la_carpeta(tmp_path):
+    """La cadena de tablas escribe en docs/research/tablas/<familia>/: cinco campañas del 2026-12-02 figuraban «correr o descartar» ya corridas."""
+    _repo(tmp_path); (tmp_path / "docs/research/demo_20261216/RESULTADO.json").unlink(); reg = tmp_path / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl"
+    reg.write_text(json.dumps({"campaign_id": "D", "family_id": "DEMO", "note": "docs/research/demo_20261216/PREREGISTRO.md"}) + "\n", encoding="utf-8")
+    assert CC.abiertas(tmp_path)[0]["falta"] == "correr o descartar"
+    t = tmp_path / "docs/research/tablas/DEMO/EXPLORACION.md"; t.parent.mkdir(parents=True); t.write_text("x", encoding="utf-8")
+    assert "ya corrió" in CC.abiertas(tmp_path)[0]["falta"]
+
+
 def test_ninguna_campania_nueva_queda_con_la_corrida_hecha_y_sin_cerrar():
     """Guarda del CI: si hay RESULTADO.json, la lectura, el factor y MEDIDO van en el mismo envío (2026-12-16: 5 campañas del 12-02 quedaron en el aire)."""
     mal = []; factores = (ROOT / "docs/research/FACTORES.jsonl").read_text(encoding="utf-8"); medido = (ROOT / CC.LIBRO_MEDIDO).read_text(encoding="utf-8")

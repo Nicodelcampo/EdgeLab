@@ -72,7 +72,7 @@ def test_K30_K32_preregistros_nuevos_cumplen_lo_que_pide_edgelab():
     from edgelab.research.preflight import validar_preregistro
     base = set(json.loads((ROOT / "config/preregistros_baseline.json").read_text(encoding="utf-8")))
     base |= {v["preregistro_invalido"] for v in _fuera_de_cadena().values()}
-    mal = {p.relative_to(ROOT).as_posix(): validar_preregistro(p, ROOT, exigir_commit=False) for p in ROOT.glob("docs/research/**/PREREGISTRO*.md")
+    mal = {p.relative_to(ROOT).as_posix(): validar_preregistro(p, ROOT, exigir_commit=False, retrospectivo=True) for p in ROOT.glob("docs/research/**/PREREGISTRO*.md")
            if p.relative_to(ROOT).as_posix() not in base}
     assert not {k: v for k, v in mal.items() if v}, mal
 
@@ -91,7 +91,7 @@ def test_K32_toda_prueba_nueva_del_contador_pasa_por_edgelab():
         if r["campaign_id"].startswith(PREFIJOS_MAQUINARIA) or "/confirmacion_" in r["campaign_id"]: continue
         if r["campaign_id"] in fuera: continue                        # exploración declarada fuera de la cadena (lista cerrada)
         nota = r.get("note", "")
-        e = validar_preregistro(nota, ROOT, exigir_commit=False) if nota.endswith(".md") else ["la nota no es un pre-registro (.md)"]
+        e = validar_preregistro(nota, ROOT, exigir_commit=False, retrospectivo=True) if nota.endswith(".md") else ["la nota no es un pre-registro (.md)"]
         if e: mal[r["campaign_id"]] = e
     assert not mal, f"pruebas contadas por fuera de EdgeLab (K32): {mal}"
 

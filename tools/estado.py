@@ -57,9 +57,18 @@ def git(*args, check=False):
 
 def rama_declarada():
     """La rama que `CLAUDE.md` declara. Es la fuente de verdad, no el checkout."""
-    txt = (REPO / "CLAUDE.md").read_text(encoding="utf-8", errors="replace")
-    m = re.search(r"Branch de trabajo:\s*\n?`([^`]+)`", txt)
+    return leer_rama((REPO / "CLAUDE.md").read_text(encoding="utf-8", errors="replace"))
+
+
+def leer_rama(txt):
+    """Acepta los dos formatos que tuvo `CLAUDE.md`: «Branch de trabajo:» y «Rama viva:»."""
+    m = re.search(r"(?:Branch de trabajo|Rama viva):\**\s*`([^`]+)`", txt)
     return m.group(1) if m else None
+
+
+def rama_remota(rama, upstream):
+    """Nombre remoto contra el que se compara: un `main` local que sigue a origin/<declarada> ES la declarada."""
+    return upstream.split("/", 1)[1] if upstream.startswith("origin/") else rama
 
 
 def main(argv=None):
@@ -81,15 +90,21 @@ def main(argv=None):
     print("rama        %s   tip %s" % (rama, tip))
     print("declarada   %s  (CLAUDE.md)" % decl)
 
-    if decl and rama != decl:
+    remota = rama_remota(rama, git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"))
+    if remota != rama:
+        print("sigue a     origin/%s" % remota)
+    if not decl:
+        problemas.append("CLAUDE.md no declara rama legible: no se puede saber si este es el árbol vivo")
+        print("%s CLAUDE.md sin rama declarada legible" % BAD)
+    elif remota != decl:
         problemas.append("estás en %r y CLAUDE.md declara %r. Todo lo que midas "
-                         "acá puede no ser el estado del proyecto." % (rama, decl))
+                         "acá puede no ser el estado del proyecto." % (remota, decl))
         print("%s rama distinta de la declarada" % BAD)
     else:
         print("%s rama = declarada" % OK)
 
     # --- sincronía con el remoto -------------------------------------------
-    up = "origin/" + rama
+    up = "origin/" + remota
     if git("rev-parse", "--verify", "--quiet", up):
         det = git("rev-list", "--left-right", "--count", "%s...HEAD" % up)
         atras, adelante = (int(x) for x in det.split())

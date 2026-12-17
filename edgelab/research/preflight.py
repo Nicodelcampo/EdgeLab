@@ -246,10 +246,12 @@ def errores_k68_preregistro(texto: str, repo: Path | None = None) -> list:
             f"«K68: intrasesión|excluye — motivo» y sacarlo de config/lectores_nonadj_sin_revisar.json" for m in malos]
 
 
-def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = True) -> list:
+def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = True, retrospectivo: bool = False) -> list:
     """K32 (Nico, 2026-11-17: «salteártela demuestra que hay que cambiarlo: tiene que usarse todo EdgeLab, y bien»): lo que CLAUDE.md
     pide de un pre-registro, verificado en código. Vacío = válido. Lo usan `tools/registro_global.py preregistrado` (antes de contar
-    pruebas) y el test del contador global (toda fila nueva fuera de la maquinaria estándar)."""
+    pruebas) y el test del contador global (toda fila nueva fuera de la maquinaria estándar).
+    `retrospectivo` (sólo las guardas del CI): un pre-registro ya bloqueado se juzga contra los NO_REPETIR asentados hasta su fecha; si no,
+    asentar un fracaso nuevo invalidaba pre-registros viejos (2026-12-16). Al registrar y en la puerta se mira todo."""
     import subprocess
     repo = ROOT if repo is None else Path(repo)
     p = Path(path); p = p if p.is_absolute() else repo / p
@@ -282,8 +284,8 @@ def validar_preregistro(path, repo: Path | None = None, exigir_commit: bool = Tr
     ex_ma_f = repo / "config/preregistros_sin_memoria_activa.json"
     ex_ma = set(json.loads(ex_ma_f.read_text(encoding="utf-8"))) if ex_ma_f.exists() else set()
     if rel_p not in base_pre and rel_p not in ex_ma:
-        from edgelab.research.memoria_activa import verificar_memoria_activa
-        e.extend(verificar_memoria_activa(t, familia=None, root=repo))
+        from edgelab.research.memoria_activa import fecha_preregistro, verificar_memoria_activa
+        e.extend(verificar_memoria_activa(t, familia=None, root=repo, hasta=fecha_preregistro(p) if retrospectivo else None))
     if exigir_commit:
         rel = str(p.relative_to(repo))
         if not subprocess.run(["git", "log", "-1", "--format=%H", "--", rel], cwd=repo, capture_output=True, text=True).stdout.strip():

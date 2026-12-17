@@ -146,5 +146,8 @@ def abiertas(root: Path | None = None) -> list[dict[str, str]]:
         r = json.loads(x); m = re.match(r"docs/research/([^/]+_(20\d{6}))/", str(r.get("note", ""))); d = base / "docs/research" / m[1] if m else None
         if d is None or not d.is_dir() or f"docs/research/{m[1]}/" in factores: continue      # con factor asentado ya está leída
         if any(re.match(r"(RESULTADO|DESCARTAD|ANULAD|EXPLORACION).*\.md$", q.name) for q in d.rglob("*.md")): continue
-        out[m[1]] = dict(campania=m[1], fecha=m[2], falta="cerrar (la corrida terminó)" if (d / "RESULTADO.json").exists() else "correr o descartar")
+        tabla = f"docs/research/tablas/{r.get('family_id')}/EXPLORACION.md"      # la cadena de tablas deja la corrida fuera de la carpeta
+        falta = "cerrar (la corrida terminó)" if (d / "RESULTADO.json").exists() else f"leer y cerrar: ya corrió, {tabla}" if (base / tabla).exists() else "correr o descartar"
+        if m[1].startswith("forward_") or str(r.get("campaign_id", "")).endswith("/forward"): falta = "seguimiento hacia adelante: no se corre, espera datos nuevos"
+        out[m[1]] = dict(campania=m[1], fecha=m[2], falta=falta)
     return sorted(out.values(), key=lambda z: z["fecha"], reverse=True)

@@ -5,6 +5,7 @@ corre los tests que los vigilan, para que ningún commit deje el CI rojo por un 
   python tools/cierre.py --rapido   # sólo regenera
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -21,21 +22,25 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/foundation/test_product_registry.py", "tests/research/test_canastas_vigentes.py",
          "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
          "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py",
-         "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
+         "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/test_estado_rama.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
+
+# Los hijos escriben en UTF-8 aunque la consola de Windows sea cp1252 (2026-12-16: un generador caía por una flecha y el cierre moría sin decir por qué).
+SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     mal = 0
     for c in REGENERAR:
-        r = subprocess.run([sys.executable, *c], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, *c], cwd=ROOT, **SALIDA)
         print(("ok   " if not r.returncode else "FALLA"), " ".join(c)); mal += bool(r.returncode)
         if r.returncode: print((r.stdout + r.stderr)[-600:])
     if "--rapido" not in sys.argv:
         r = subprocess.run([sys.executable, "-m", "pytest", *[t for t in TESTS if (ROOT / t.split("::")[0]).exists()], "-q", "-p", "no:cacheprovider"],
-                           cwd=ROOT, capture_output=True, text=True)
+                           cwd=ROOT, **SALIDA)
         print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-600:]); mal += bool(r.returncode)
         if r.returncode: print(r.stdout[-2500:])
-    st = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True).stdout
+    st = subprocess.run(["git", "status", "--short"], cwd=ROOT, **SALIDA).stdout
     print("archivos cambiados:\n" + (st or "  (ninguno)"))
     return 1 if mal else 0
 

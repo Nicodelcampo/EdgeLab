@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python python3; do command -v \"$p\" >/dev/null 2>&1 || continue; echo '[python -m edgelab inicio, corrido por el hook de sesion]'; \"$p\" -m edgelab inicio 2>/dev/null || echo 'inicio no pudo correr: ejecutalo a mano con python -m edgelab inicio'; exit 0; done; echo 'EdgeLab: no hay Python para correr inicio'; exit 0",
+            "timeout": 60,
+            "statusMessage": "EdgeLab: estado del proyecto"
+          }
+        ]
+      }
+    ]
+  }
+}

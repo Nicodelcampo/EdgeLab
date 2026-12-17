@@ -1290,10 +1290,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (130)
+## NO_REPETIR (131)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
+  - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
+  - Dónde: DESC A5, REP sin leer
+  - Siguiente: No volver a proponerlas sin una condición nueva que cambie el bruto, no el filtro
+  - Evidencia: `docs/research/cierre_tablas_20261202/RESULTADO.md`, `docs/research/tablas/ORB-30M-RR1/EXPLORACION.md`, `docs/research/orb_30m_rr1_20261202/PREREGISTRO.md`, `docs/research/tablas/EUROPE-BREAK/EXPLORACION.md`, `docs/research/europe_session_break_20261202/PREREGISTRO.md`
 - **Indicadores AGT Lite M15 (#21 ToD RVOL, #26 LAT 5s, #33 Failed Auction VA) y filtro LOYO #25/#49 sobre IBS < 0.10 sin ventaja neta en DESC** (`F-AGT-LITE-M15-Y-PERFIL-SIN-VENTAJA`, 2026-12-14, Antigravity+Nico)
   - Efecto: DESC 144m ES/NQ/YM/RTY: 0/4 BH (q_BH=1.0). IBS+Shape/VM LOYO delta Sh=-0.021 (p=0.536); LAT+RVOL M15 n=977 neto -0.0106 R (Sh=-0.142, p_plac=0.055); ToD RVOL M15 n=4177 neto -0.0351 R (Sh=-0.976, p_plac=0.965); Failed Auction VA M15 n=3738 neto -0.0417 R (Sh=-1.124, p_plac=0.9975). Matiz descriptivo: en IBS<0.10, dias vm_dir=-1/b rinden +0.253/+0.273 R vs P -0.020 R pero filtrar reduce N y diluye Sharpe OOS
   - Dónde: ES, NQ, YM, RTY M1 NT8 (DESC < 2026-04-01; REP/HOLDOUT/TERMINAL intactos)
@@ -1945,10 +1950,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (16)
+## SIN_FACTOR (17)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Campaña EMA/POC, impulso con esfuerzo y picos, y ORB v3 mecánica en 6E, CL, ES, GC y NQ** (`F-EMA-POC-IMPULSO-ORB3-SIN-FACTOR`, 2026-12-16, CIERRE_TABLAS_20261202)
+  - Efecto: Ninguna celda supera el azar de su búsqueda; las amplias dan entre −0,018 y +0,013 R y las llamativas tienen menos de 120 operaciones
+  - Dónde: DESC A5, REP sin leer
+  - Siguiente: No volver a correr ni perseguir las celdas chicas; de ORB v3 queda sólo la lección de diseño ya asentada
+  - Evidencia: `docs/research/cierre_tablas_20261202/RESULTADO.md`, `docs/research/tablas/CAMPANA-EMA-POC/EXPLORACION.md`, `docs/research/campana_ema_poc_20261202/PREREGISTRO.md`, `docs/research/tablas/IMP-ESF-PICOS/EXPLORACION.md`, `docs/research/impulso_esfuerzo_picos_20261202/PREREGISTRO.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/orb_v3_mecanica_20261202/PREREGISTRO.md`
 - **Cobertura cambiaria de fin de mes: 6E y 6B hacia el fixing de Londres segun el retorno del mes de ES** (`F-FIX-FIN-DE-MES-FX`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
   - Efecto: DESC +0,036 R por operacion (bruto +0,067 contra +0,008 otros dias), t 0,75, p 0,23, MDE 0,087 R/mes: sin potencia
   - Dónde: DESC A5, REP sin leer

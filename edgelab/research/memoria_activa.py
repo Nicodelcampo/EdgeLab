@@ -75,6 +75,15 @@ def _ancestros_familia(familia: str | None, root: Path) -> list[str]:
     return vistos
 
 
+def fecha_preregistro(ruta: Path | str) -> str | None:
+    """Fecha (AAAA-MM-DD) que lleva el nombre del archivo o de su carpeta; None si no la dice."""
+    for nombre in (Path(ruta).stem, Path(ruta).parent.name):
+        m = re.search(r"_(20\d{2})(\d{2})(\d{2})(?!\d)", nombre)
+        if m:
+            return "-".join(m.groups())
+    return None
+
+
 def cargar_no_repetir(root: Path | None = None) -> list[dict[str, Any]]:
     """Devuelve todas las entradas vigentes en estado `NO_REPETIR`."""
     base = ROOT if root is None else Path(root)
@@ -88,10 +97,11 @@ def detectar_colisiones(
     root: Path | None = None,
     dependencias: Iterable[DependencyEdge] | None = None,
     ids_invalidados: Iterable[str] | None = None,
+    hasta: str | None = None,
 ) -> dict[str, Any]:
-    """Detecta colisiones con entradas `NO_REPETIR` e invalidaciones en cadena."""
+    """Detecta colisiones con entradas `NO_REPETIR` e invalidaciones en cadena. `hasta` (AAAA-MM-DD): sólo lo asentado hasta esa fecha."""
     base = ROOT if root is None else Path(root)
-    no_rep = cargar_no_repetir(base)
+    no_rep = [e for e in cargar_no_repetir(base) if not hasta or str(e.get("fecha", "")) <= hasta]
     cuerpo = _texto_propuesta_sin_antecedentes(texto)
     cuerpo_tokens = _tokens_dominio(cuerpo)
     cuerpo_up = cuerpo.upper()
@@ -142,6 +152,7 @@ def verificar_memoria_activa(
     root: Path | None = None,
     dependencias: Iterable[DependencyEdge] | None = None,
     ids_invalidados: Iterable[str] | None = None,
+    hasta: str | None = None,
 ) -> list[str]:
     """Devuelve errores bloqueantes si hay colision NO_REPETIR/INVALIDATED sin justificacion estructural."""
     base = ROOT if root is None else Path(root)
@@ -151,6 +162,7 @@ def verificar_memoria_activa(
         root=base,
         dependencias=dependencias,
         ids_invalidados=ids_invalidados,
+        hasta=hasta,
     )
     errs: list[str] = []
     if res["colisiones_no_repetir"] and not res["tiene_justificacion_cambio"]:

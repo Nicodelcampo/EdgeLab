@@ -108,6 +108,12 @@ def test_memoria_activa_bloquea_no_repetir_y_exige_cambio_estructural(tmp_path):
     errs = validar_preregistro(prereg_malo, repo, exigir_commit=False)
     assert any("memoria activa" in e and "F-NR-0" in e for e in errs)
 
+    # Un NO_REPETIR asentado después no invalida hacia atrás un pre-registro ya bloqueado (2026-12-16); sin fecha se mira todo
+    cuerpo = prereg_malo.read_text(encoding="utf-8")
+    assert MA.verificar_memoria_activa(cuerpo, root=repo, hasta="2000-01-01") == []
+    assert MA.verificar_memoria_activa(cuerpo, root=repo, hasta="2099-01-01") == MA.verificar_memoria_activa(cuerpo, root=repo) != []
+    assert MA.fecha_preregistro("docs/research/demo_20261201/PREREGISTRO.md") == "2026-12-01" and MA.fecha_preregistro("a/PREREGISTRO.md") is None
+
     # Si solo aparece en la linea Antecedentes y el cuerpo trata otro tema, no bloquea
     solo_antecedente = (
         "# Otro experimento\n"

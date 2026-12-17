@@ -1998,3 +1998,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-16):** CRIPTO_PROP_HYRO_20261215: CRIPTO_COMBO con monedas y costos de Bybit: Sharpe 1,2, p 0,012; NO_APTA en HyroTrader (P de cobrar en 12 meses 0,193, hacía falta 0,5). `cripto_prop_hyro_20261215/RESULTADO.md`. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
 - **NO MEDIDO:** CRIPTO_COMBO con precios, volumen y funding propios de Bybit, y con órdenes límite. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
 - **NO MEDIDO:** CRIPTO_COMBO combinada con otra canasta en la misma cuenta cripto. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
+- **MEDIDO (2026-12-16):** CIERRE_TABLAS_20261202: lectura de cinco tablas DESC ya corridas (371 pruebas contadas): ORB 30 min 1:1 y ruptura europea refutadas; EMA/POC, impulso con esfuerzo y ORB v3 sin nada sobre el azar. `docs/research/cierre_tablas_20261202/RESULTADO.md`. <!-- cierre:CIERRE_TABLAS_20261202 -->
+- **NO MEDIDO:** EMA/POC con ventajas menores a 0,055 R por operación: la muestra no alcanza. <!-- cierre:CIERRE_TABLAS_20261202 -->

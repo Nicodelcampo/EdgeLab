@@ -23,9 +23,19 @@ concurrency:
 
 jobs:
   tests:
-    name: pytest (python 3.12)
+    name: pytest ${{ matrix.parte }} (python 3.12)
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # la suite completa tarda 24–30+ min (2026-11-11: dos corridas cortadas a los 30); no saltea tests
+    timeout-minutes: 45
+    # La suite entera tarda 34 min en un runner normal y pasó de 45 en uno lento (2026-12-16). Se parte en dos trabajos que
+    # juntos corren todo: `research` es tests/research y `resto` es todo lo demás. No saltea tests.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parte: research
+            args: tests/research
+          - parte: resto
+            args: tests --ignore=tests/research
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -57,4 +67,4 @@ jobs:
       # pyproject.toml ya fija testpaths=["tests"] y pythonpath=["."].
       # Los tests que necesitan data/ estan marcados skip por si mismos.
       - name: Run test suite
-        run: python -m pytest -q --durations=10
+        run: python -m pytest -q --durations=10 ${{ matrix.args }}
