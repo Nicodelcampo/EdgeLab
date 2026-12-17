@@ -33,8 +33,8 @@ Archivo estructurado para automatizacion/CLI: `PROPUESTA_25_IDEAS_GEMINI_2026121
 | 13 | `ID13_US_SHOCK_SPILLOVER_INTL6_SWING` | `swing_prop` | 6 activos | 10 | 300 | — | `Encaje: cuenta=swing_prop; ops_mes=10; ops_rep=300; potencia_rep=0.66` |
 | 14 | `ID14_FX_G10_XSMOM_WEEKLY_DOLLAR_NEUTRAL` | `swing_prop` | 7 activos | 17 | 500 | — | `Encaje: cuenta=swing_prop; ops_mes=17; ops_rep=500; potencia_rep=0.72` |
 | 15 | `ID15_COMMODITY_RELATIVE_SPREAD_SWING_5D` | `swing_prop` | 5 activos | 7 | 220 | — | `Encaje: cuenta=swing_prop; ops_mes=7; ops_rep=220; potencia_rep=0.62` |
-| 16 | `ID16_CRIPTO_OI_PRICE_DIVERGENCE_XS_7D` | `cripto_prop` | Top-30 liquido causal sobre 174 perpetuos USDT PIT (metrics_w1) | 16 | 160 | — | `Encaje: cuenta=cripto_prop; ops_mes=16; ops_rep=160; potencia_rep=0.6` |
-| 17 | `ID17_CRIPTO_TOP_TRADER_VS_RETAIL_GAP_XS_7D` | `cripto_prop` | Top-30 liquido causal sobre 174 perpetuos USDT PIT (metrics_w1) | 16 | 160 | — | `Encaje: cuenta=cripto_prop; ops_mes=16; ops_rep=160; potencia_rep=0.58` |
+| 16 | `ID16_CRIPTO_VOL_COMPRESSION_BREAKOUT_TOP100` | `cripto_prop` | Top-100 liquido causal sobre 221 perpetuos USDT PIT (Bybit-elegible) | 18 | 220 | — | `Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.65` |
+| 17 | `ID17_CRIPTO_LIQUIDITY_SURGE_DIRECTIONAL_XS_7D` | `cripto_prop` | Top-50 liquido causal sobre 221 perpetuos USDT PIT | 18 | 220 | — | `Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.62` |
 | 18 | `ID18_CRIPTO_FUNDING_VELOCITY_XS_7D_DB` | `cripto_prop` | Top-30 liquido causal sobre 221 perpetuos USDT PIT (2020-2026-09) | 18 | 220 | — | `Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.65` |
 | 19 | `ID19_CRIPTO_BTC_RESIDUAL_MOMENTUM_7D_DB` | `cripto_prop` | Top-30 liquido causal sobre 221 perpetuos USDT PIT | 18 | 220 | — | `Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.68` |
 | 20 | `ID20_CRIPTO_OFI_UNCONGESTED_FUNDING_XS_7D` | `cripto_prop` | Top-30 liquido causal sobre 226 perpetuos USDT PIT (ofi_1d + funding) | 18 | 220 | — | `Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.65` |
@@ -249,31 +249,31 @@ Archivo estructurado para automatizacion/CLI: `PROPUESTA_25_IDEAS_GEMINI_2026121
 - **Placebo y puerta DESC:** Placebo: emparejamiento aleatorio (pares falsos como GC-NG) y signo invertido. Puerta DESC: Sharpe > 0.60 en canasta 3 pares, positivo en >= 2/3 pares y correlacion ~0 con acciones.
 - **Riesgo principal / auditoria:** Tendencias estructurales de ratio (ej. plata o gas en squeeze); mitigado por filtro de tendencia 60d y stop en spread.
 
-### 16. `ID16_CRIPTO_OI_PRICE_DIVERGENCE_XS_7D` — Divergencia semanal Open Interest vs Precio (100% dollar-neutral, banda muerta)
+### 16. `ID16_CRIPTO_VOL_COMPRESSION_BREAKOUT_TOP100` — Compresion-ruptura D1 en universo amplio Top-100 PIT (ATR5/ATR30 < 0.50 + ruptura 20d)
 
-- **Encaje: cuenta=cripto_prop; ops_mes=16; ops_rep=160; potencia_rep=0.6** (`veredicto=ENCAJA`)
-- **Activos:** Top-30 liquido causal sobre 174 perpetuos USDT PIT (metrics_w1)
-- **Ventana / horizonte:** Rebalanceo semanal (tenencia media >= 14d por banda muerta)
-- **Mecanismo economico:** En perpetuos cripto, un alza con expansion de Open Interest (nuevo apalancamiento) tiene dinamica distinta a un alza con caida de OI (short covering). Evaluar flujo de posicionamiento real de derivados ortogonal a precio y volumen.
-- **Diferencia vs `NO_REPETIR`:** Nunca probado; explicitamente senalado en F-CRIPTO-FUNDING-CARRY-PIT como 'proximo paso ortogonal en cripto: evaluar Open Interest'. Respeta F-CRIPTO-MN-4H1D-DESC-NO usando tenencia semanal + banda muerta.
-- **Regla congelada:** Universo: top-30 liquido causal (sin acciones tokenizadas ni stablecoins, PIT) con dato en crypto_binance_pit_metrics_w1. Senal semanal K61: z_xs(delta_log_OI_1w) * signo(ret_1w) (probar tambien divergencia pura delta_OI - delta_precio, max 2 hipotesis con BH). 100% dollar-neutral, top-6 / hold <= 12 (banda muerta). Medir con costos 0, 10 y 40 bps + funding real.
-- **Datos locales verificados:** `E:\EdgeLab-rev1206\data\crypto_binance_pit_metrics_w1`; `E:\EdgeLab-rev1206\data\crypto_binance_pit_4h`; `E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet`
+- **Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.65** (`veredicto=ENCAJA`)
+- **Activos:** Top-100 liquido causal sobre 221 perpetuos USDT PIT (Bybit-elegible)
+- **Ventana / horizonte:** Swing 5-10 dias (HyroTrader Bybit API / Lighter post-only)
+- **Mecanismo economico:** En altcoins, largos periodos de contraccion de volatilidad (ATR5/ATR30 < 0.50) concentran stops y liquidez en bordes de rango; al romper el rango de 20 dias sobre un universo amplio (top-100) se captura la expansion tendencial con alta asimetria y frecuencia.
+- **Diferencia vs `NO_REPETIR`:** F-CRIPTO-INTERDIA-EVENTO-RUIDOSO descarto eventos en top-20 pero anoto explicitamente: 'Lo que cambiaria esto: compresion-ruptura con un universo mucho mayor (top 100)'. Tambien evita F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA (SIN_FACTOR en metrics_w1).
+- **Regla congelada:** Universo: top-100 liquido causal (sin acciones tokenizadas ni stablecoins, >= 180d listado en Bybit para HyroTrader). Senal D1 K61: ATR5/ATR30 < 0.50 en t-1 y cierre t rompe max/min de 20d. Entrar a favor de la ruptura, stop 2.0 ATR20, salida a 7d o trailing 2.0 ATR, maximo 10 posiciones simultaneas (cap nocional <= 2x para HyroTrader). Costos 10/40 bps + funding real.
+- **Datos locales verificados:** `E:\EdgeLab-rev1206\data\crypto_binance_pit_4h`; `E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet`
 - **Costo canonico:** 0 bps (Lighter post-only), 10 bps (Bybit/HyroTrader maker/VIP) y 40 bps (taker stress) + funding real 8h.
-- **Placebo y puerta DESC:** Placebo: permutacion transversal de senales por semana (500 veces) + auditoria prefijo causal (bit-a-bit). Puerta DESC: Sharpe > 0.80 a 10 bps con funding incluido y correlacion < 0.25 con CRIPTO_COMBO.
-- **Riesgo principal / auditoria:** Cobertura temporal de metrics_w1 (2024-2025 en algunos pares nuevos); verificar primero cuantas monedas tienen historia desde 2021-2022 antes de pre-registrar.
+- **Placebo y puerta DESC:** Placebo: rupturas de 20d SIN compresion previa (ATR5/ATR30 > 0.90) y permutacion de signos (500x). Puerta DESC: Sharpe > 0.85 a 10 bps con funding incluido, correlacion < 0.30 con CRIPTO_COMBO y prueba en `edgelab cuenta` (HyroTrader).
+- **Riesgo principal / auditoria:** Correlacion simultanea de rupturas en un mismo dia de BTC; controlar exposicion neta maxima (cap 60% del mismo lado).
 
-### 17. `ID17_CRIPTO_TOP_TRADER_VS_RETAIL_GAP_XS_7D` — Brecha Top Traders vs Retail (sum_toptrader_ls / count_ls, 100% dollar-neutral semanal)
+### 17. `ID17_CRIPTO_LIQUIDITY_SURGE_DIRECTIONAL_XS_7D` — Expansion semanal de liquidez en USD (log qvol_7d/qvol_30d * signo_ret_7d, 100% dollar-neutral)
 
-- **Encaje: cuenta=cripto_prop; ops_mes=16; ops_rep=160; potencia_rep=0.58** (`veredicto=ENCAJA`)
-- **Activos:** Top-30 liquido causal sobre 174 perpetuos USDT PIT (metrics_w1)
+- **Encaje: cuenta=cripto_prop; ops_mes=18; ops_rep=220; potencia_rep=0.62** (`veredicto=ENCAJA`)
+- **Activos:** Top-50 liquido causal sobre 221 perpetuos USDT PIT
 - **Ventana / horizonte:** Rebalanceo semanal con banda muerta top-6 / hold <= 12
-- **Mecanismo economico:** En Binance Futures el ratio de cuentas totales (count_long_short_ratio) esta dominado por minoristas apalancados, mientras sum_toptrader_long_short_ratio refleja posiciones ponderadas por capital de grandes operadores. Su divergencia mide asimetria informacional y flujo de liquidez.
-- **Diferencia vs `NO_REPETIR`:** Nunca probado en EdgeLab; usa columnas exclusivas de crypto_binance_pit_metrics_w1.
-- **Regla congelada:** Senal semanal K61: log(sum_toptrader_long_short_ratio / count_long_short_ratio) estandarizado cross-sectionalmente. Largo top-6, corto bottom-6 con banda muerta hold <= 12, 100% dollar-neutral, sin acciones tokenizadas. Costos 0/10/40 bps + funding real.
-- **Datos locales verificados:** `E:\EdgeLab-rev1206\data\crypto_binance_pit_metrics_w1`; `E:\EdgeLab-rev1206\data\crypto_binance_pit_4h`; `E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet`
+- **Mecanismo economico:** La aceleracion sostenida de volumen en dolares (7d vs 30d) acompanada de retorno positivo refleja migracion real de capital y atencion institucional hacia un ecosistema; con tenencia >= 7d y banda muerta evita el ruido de picos de 1 dia.
+- **Diferencia vs `NO_REPETIR`:** F-CRIPTO-INTERDIA-SIN-BRUTO probo picos de volumen de 1 dia en top-20; F-CRIPTO-MN-ORTOGONAL-DESC-NO probo ticket_size (tamano de orden), no aceleracion de volumen USD 7d/30d. Reemplaza OI/Top-Trader ya cerrado en F-CRIPTO-OI-POSICIONAMIENTO-SIN-VENTAJA.
+- **Regla congelada:** Sobre top-50 liquido causal PIT (sin acciones tokenizadas): senal semanal K61 = log(qvol_7d / qvol_30d) * signo(ret_7d). 100% dollar-neutral, largo top-6 / corto bottom-6 con banda muerta hold <= 12. Medir con 0, 10 y 40 bps + funding real 8h.
+- **Datos locales verificados:** `E:\EdgeLab-rev1206\data\crypto_binance_pit_4h`; `E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet`
 - **Costo canonico:** 0, 10 y 40 bps + funding real de funding_1d_panel_pre20261001.parquet.
-- **Placebo y puerta DESC:** Placebo: permutacion transversal semanal (500x). Puerta DESC: neto > 0 a 10 bps + funding, correlacion < 0.25 con CRIPTO_COMBO y XS_TAKER_FLOW_7D_DB.
-- **Riesgo principal / auditoria:** Misma restriccion de longitud historica de metrics_w1; auditar cobertura PIT de fechas antes de gastar REP.
+- **Placebo y puerta DESC:** Placebo: permutacion transversal semanal (500x) + auditoria prefijo causal bit-a-bit. Puerta DESC: Sharpe > 0.80 a 10 bps + funding y correlacion < 0.30 con CRIPTO_COMBO y XS_TAKER_FLOW_7D_DB.
+- **Riesgo principal / auditoria:** Picos transitorios de volumen en deslistados o pumps aislados; mitigado por universo top-50 liquido y promedio 7d.
 
 ### 18. `ID18_CRIPTO_FUNDING_VELOCITY_XS_7D_DB` — Velocidad/aceleracion de Funding Rate (7d vs 28d, 100% dollar-neutral con banda muerta)
 
