@@ -114,6 +114,8 @@ def bloquear_campana(campania: str, familia: str, n_pruebas: int, prereg_rel: st
     """Valida el pre-registro, hace commit aislado y lo registra en global o shard."""
     base = Path(root) if root is not None else ROOT
     errs = validar_preregistro(base / prereg_rel, base, exigir_commit=False)
+    texto = (base / prereg_rel).read_text(encoding="utf-8").lower()
+    errs += [f"quedó sin llenar: «{m}»" for m in ("por completar", "declarar ops/mes esperadas") if m in texto]   # texto de la plantilla de nueva-campana
     if errs:
         raise SystemExit("PREREGISTRO inválido: " + "; ".join(errs))
     subprocess.run(["git", "add", prereg_rel], cwd=base, check=True)

@@ -1,0 +1,72 @@
+{
+ "_doc": "Índices CFD de FTMO leídos de su JSON público. Swap en centésimas de punto por noche (digits 2): `swap_largo_puntos` ya está en puntos; negativo = se paga. Cambia todos los días: es una foto. Comisión 0. Horario en hora de Nueva York (invierno).",
+ "leido": "2026-12-16",
+ "fuente": "https://ftmo.com/wp-json/ftmo/symbols",
+ "swap_triple": "no figura en la fuente",
+ "indices": {
+  "AUS200": {
+   "proxy": "AUSIDXAUD",
+   "swap_largo_puntos": -2.0850999999999997,
+   "swap_corto_puntos": -0.2792,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "17:55-00:30 y 01:15-15:55"
+  },
+  "US30": {
+   "proxy": "YM",
+   "swap_largo_puntos": -6.4429,
+   "swap_corto_puntos": -5.4839,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "18:05-16:50"
+  },
+  "FRA40": {
+   "proxy": "FRAIDXEUR",
+   "swap_largo_puntos": -1.6112,
+   "swap_corto_puntos": -0.16260000000000002,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "02:05-15:55"
+  },
+  "GER40": {
+   "proxy": "DEUIDXEUR",
+   "swap_largo_puntos": -4.9696,
+   "swap_corto_puntos": -0.5015,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "18:05-16:50"
+  },
+  "JP225": {
+   "proxy": "JPNIDXJPY",
+   "swap_largo_puntos": -8.9493,
+   "swap_corto_puntos": -3.685,
+   "contrato": 10,
+   "apalancamiento_swing": 15,
+   "horario_ny": "18:05-16:50"
+  },
+  "US100": {
+   "proxy": "NQ",
+   "swap_largo_puntos": -6.6403,
+   "swap_corto_puntos": 0.2465,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "18:05-16:50"
+  },
+  "US500": {
+   "proxy": "ES",
+   "swap_largo_puntos": -1.2994999999999999,
+   "swap_corto_puntos": -0.41950000000000004,
+   "contrato": 1,
+   "apalancamiento_swing": 15,
+   "horario_ny": "18:05-16:50"
+  },
+  "US2000": {
+   "proxy": "RTY",
+   "swap_largo_puntos": -0.6042000000000001,
+   "swap_corto_puntos": -0.0406,
+   "contrato": 1,
+   "apalancamiento_swing": 9,
+   "horario_ny": "18:05-16:50"
+  }
+ }
+}
