@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """GOTOBI_USDJPY_20261217: compra de USDJPY hacia el fixing de Tokio (09:55 JST) en días de pago, con bid/ask real.
 
-  python tools/gotobi_usdjpy_20261217.py          # DESC, y REP sólo de las reglas nominadas
+  python tools/gotobi_usdjpy_20261217.py             # DESC, y REP sólo de las reglas nominadas
+  python tools/gotobi_usdjpy_20261217.py --revision  # posterior y descriptivo: concentración, Fed y épocas -> REVISION.json
 
 K68: no aplica (spot). Reglas, costos y decisión: docs/research/gotobi_usdjpy_20261217/PREREGISTRO.md."""
 from __future__ import annotations
@@ -20,6 +21,7 @@ for _p in (str(ROOT), str(ROOT / "tools")):
 import registro_global as RG  # noqa: E402
 from edgelab import holdout  # noqa: E402
 from edgelab.propfirm import cuenta as CU  # noqa: E402
+from edgelab.research.diagnostico_grilla import episodios  # noqa: E402
 from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques  # noqa: E402
 
 DIR = ROOT / "docs/research/gotobi_usdjpy_20261217"
@@ -92,6 +94,17 @@ def medir(O: pd.DataFrame, clase: str, bloque: str) -> dict:
                 placebo_neto=round(float(z.R.mean()), 4), p_placebo=round(float((1 + (pl >= x.R.mean()).sum()) / 401), 4), por_anio={str(k): round(float(v), 3) for k, v in x.groupby(x.fecha // 10000).R.sum().items()})
 
 
+def revision():
+    """Lectura posterior (no cuenta pruebas, no cambia el veredicto): cuánto depende G1 de una operación, de la Fed y de la época."""
+    O = pd.read_csv(DIR / "OPS.csv.gz"); O = O[O.regla == "G1_CONGELADA"]; E = pd.read_csv(ROOT / "docs/research/pre_fomc_limpio_20261127/EVENTOS_DESC_REP.csv.gz")
+    anuncio = {int(x.replace("-", "")) for x in E.d_exit}; vispera = entero(pd.DatetimeIndex(pd.to_datetime(O.fecha.astype(str))) - pd.Timedelta(days=1)); fed = np.isin(vispera, list(anuncio)); A = O.fecha // 10000
+    f = lambda x: dict(ops=len(x), neto=round(float(x.R.mean()), 4), bruto=round(float(x.bruto.mean()), 4), t=round(float(x.R.mean() / x.R.std(ddof=1) * np.sqrt(len(x))), 2))
+    r = O[O.bloque == "REP"]; top = r.loc[r.R.idxmax()]; V = dict(mejor_rep=dict(fecha=int(top.fecha), R=round(float(top.R), 2), dia_de_fed=bool(fed[O.index.get_loc(top.name)])), rep_sin_la_mejor=f(r.drop(top.name)),
+        con_fed=f(O[fed]), sin_fed=f(O[~fed]), sin_fed_REP=f(O[~fed & (O.bloque == "REP")]), epoca_2016_2021=f(O[A <= 2021]), epoca_2022_2026=f(O[A >= 2022]), epoca_2022_2026_DESC=f(O[(A >= 2022) & (O.bloque == "DESC")]), epoca_2022_2026_REP=f(O[(A >= 2022) & (O.bloque == "REP")]))
+    V["episodios"] = episodios(O.assign(mes=O.fecha // 100))["linea"].removeprefix("Episodios: ")
+    (DIR / "REVISION.json").write_text(json.dumps(V, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"); print(json.dumps(V, indent=1))
+
+
 def main():
     RG.exigir_contada(DIR / "PREREGISTRO.md"); d = leer(); s = rangos(d); cal = calendario(); L, I = operaciones(d, s, cal, False), operaciones(d, s, cal, True)
     fuente = dict(zip(REGLAS, ((L, "PAGO"), (I, "PAGO"), (L, "NUEVA")))); R: dict = dict(velas=len(d), DESC={k: medir(O, c, "DESC") for k, (O, c) in fuente.items()})
@@ -115,4 +128,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    revision() if "--revision" in sys.argv else main()

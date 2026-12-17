@@ -2006,3 +2006,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-16):** CRIPTO_TAKER_AUDITORIA_20261216: XS_TAKER_FLOW_7D_DB sin acciones tokenizadas, con funding y deriva: Sharpe 1,03, p 0,020; SATELITE_POSIBLE. CRIPTO_COMBO sin SNDK ni SKHYNIX: Sharpe 1,49 contra 1,4. `cripto_taker_auditoria_20261216/RESULTADO.md`. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->
 - **NO MEDIDO:** XS_TAKER_FLOW_7D_DB con listado, precios y funding de Lighter. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->
 - **NO MEDIDO:** Aviso automático de activos tokenizados nuevos en el universo cripto. <!-- cierre:CRIPTO_TAKER_AUDITORIA_20261216 -->
+- **MEDIDO (2026-12-17):** GOTOBI_USDJPY_20261217: Gotobi USDJPY con bid/ask real: DESC 0,0924 R (p 0,008) y REP 0,1893 R (p 0,075); desde 2022 0,003 R. La versión intradía y las fechas nuevas no pasan. `gotobi_usdjpy_20261217/RESULTADO.md`. <!-- cierre:GOTOBI_USDJPY_20261217 -->
+- **NO MEDIDO:** Gotobi 2003–2015 en REP (sólo bid, en Kaggle): poco útil mientras esté apagada desde 2022. <!-- cierre:GOTOBI_USDJPY_20261217 -->
+- **NO MEDIDO:** Gotobi en cruces del yen (EURJPY, GBPJPY, AUDJPY). <!-- cierre:GOTOBI_USDJPY_20261217 -->

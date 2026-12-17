@@ -520,10 +520,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (72)
+## PALANCA_DE_DISENO (73)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Spread medido de ZN, ZB, CL, NG, HG y SI reemplaza al estimado: el gas cuesta la mitad de lo supuesto; petróleo y plata, más** (`F-COSTO-SPREAD-NO-EQUITY-MEDIDO`, 2026-12-17, humano)
+  - Efecto: en ticks: ZN 1,00; ZB 1,00; CL 1,46 (antes 1); NG 1,07 (antes 2); HG 1,97; SI 2,37 (antes 2)
+  - Dónde: ticks NT8 09-26, 2026-07-27 a 2026-08-18, 08:30–15:00 CT
+  - Siguiente: Usar costos.friccion_rt_* sin estimados_permitidos en estos seis; faltan 6J, EMD, M2K y los micros de energía y metales
+  - Evidencia: `docs/research/spread_no_equity_20261217/RESULTADO.json`
 - **CRIPTO_COMBO restringido a Bybit conserva la ventaja, pero en una prop cripto de límites fijos (HyroTrader) el primer cobro es demasiado lento** (`F-CRIPTO-COMBO-HYRO-NO-APTA`, 2026-12-16, CRIPTO_PROP_HYRO_20261215)
   - Efecto: Sharpe 1,2 (original 1,4), p 0,012; cuenta UN_PASO|vol8|contraida|min_pesimista: P(cobrar en 12 meses) 0,193. Con mínimos de 1 hora, un paso al 12 %: 0,363 a 0,424
   - Dónde: DESC+REP A5 2022-01 a 2026-09, ya vistos; HOLDOUT sin usar
@@ -955,10 +960,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (68)
+## EN_SEGUIMIENTO (69)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde 2022; entrando después de la reapertura no paga el costo** (`F-GOTOBI-USDJPY-BID-ASK`, 2026-12-17, GOTOBI_USDJPY_20261217)
+  - Efecto: DESC 0,0924 R (p 0,008), REP 0,1893 R (p 0,075); 2022–2026 0,003 R en 122 operaciones
+  - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
+  - Siguiente: No operar. Volver a mirar sólo si los días de pago vuelven a rendir en los meses nuevos; no probar más horas ni fechas
+  - Evidencia: `docs/research/gotobi_usdjpy_20261217/RESULTADO.md`
 - **IBS U20 en 11 ETF contra control de exposicion desde 2009 (entrada a la apertura) y senal 15:50 en ES/NQ/YM/RTY** (`F-IBS-EJECUCION-REAL`, 2026-12-15, IBS_EJECUCION_REAL_20261215)
   - Efecto: ETF: exceso +0,052 R, Sharpe 0,50, p 0,031 (DESC solo p 0,15); al cierre +0,110 R, Sharpe 0,96. Futuros: senal 15:50 +0,144 R contra 0,138 ideal (conserva 105 %)
   - Dónde: DESC+REP A5, sin HOLDOUT

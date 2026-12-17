@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1074 scripts.
+1076 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -491,6 +491,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ghost_cov_scan.py` | (sin docstring) |
 | `tools/ghost_holdout_cesta.py` | Enmienda 5 (antes de HOLDOUT-A4; hoy jul-sep es desarrollo): cesta 1 MES + 1 RTY + 1 YM, holdout (sesiones >= 2026-07-01). Una sola apertura. |
 | `tools/ghost_holdout_cesta_es_nq.py` | Enmienda 6: cesta 1 ES + 1 NQ, sesiones completas del catálogo (2026-07-01 a 2026-09-25). Una sola apertura. |
+| `tools/gotobi_usdjpy_20261217.py` | GOTOBI_USDJPY_20261217: compra de USDJPY hacia el fixing de Tokio (09:55 JST) en días de pago, con bid/ask real. |
 | `tools/grafo_integridad.py` | Grafo de integridad resultado ← datos ← código (ver `edgelab/research/grafo_integridad.py`). |
 | `tools/grid_support_pilot/support_pilot_kernel.py` | Piloto de SOPORTE de etiquetas para EXP-REV-GRID (sin modelo, sin indicador, sin entrenar). |
 | `tools/grid_support_pilot/support_pilot_l2window.py` | Soporte de etiquetas (primer paso) sobre la ventana L2 de ES usando los trades del L1 local (E:/l2_parquet). |
@@ -717,6 +718,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/mcpt_mgc_ema.py` | Full-pipeline intraday permutation test for the MGC EMA headline. |
 | `tools/mecanismos_v5.py` | Catálogo v5 de mecanismos del Mini-Builder (2026-12-08): cada bloque ES la función fuente, importada, no una traducción. |
 | `tools/medir_spread_main.py` | Kernel de Kaggle: spread MEDIDO de un futuro del release con el criterio del atlas v4 (para instrumentos sin spread en costos). |
+| `tools/medir_spread_ticks_nt8.py` | Spread MEDIDO de futuros desde los ticks que exporta el AddOn EdgeLabSpreadNoEquity de NT8 (local, sin P&L). |
 | `tools/mejora_ronda2.py` | Mejora ronda 2 (docs/research/mejora_estrategias_20261116/CRITERIOS_Y_PLAN.md §15): tamaño por regla (fijo / R constante / raíz) en SOM, |
 | `tools/mejora_sf.py` | MEJORA-SF: filtros causales con mecanismo para SOM y Franklin, DESC → REP con K49 (pre-registro docs/research/mejora_sf_20261119/PREREGISTRO.md). |
 | `tools/mejora_som.py` | Mejora de SOM (docs/research/mejora_estrategias_20261116/CRITERIOS_Y_PLAN.md §5): 14 variantes de una perilla, elección en años pares por |

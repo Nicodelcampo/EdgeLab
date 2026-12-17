@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-16
+Fecha: 2026-12-17
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 102 | Palancas (`PALANCA_DE_DISENO`): 72
+- Pistas vivas (`PISTA_VIVA`): 102 | Palancas (`PALANCA_DE_DISENO`): 73
   - `F-CRIPTO-TAKER-FLOW-AUDITADA` (2026-12-16): XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue posi…
   - `F-CRIPTO-TAKER-FLOW-PESO-0` (2026-12-15): Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con p…
   - `F-TOM-DURACION-4-PISTA-20261214` (2026-12-14): Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura…
