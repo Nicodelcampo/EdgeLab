@@ -1,6 +1,11 @@
 """CLI transaccional unificado de EdgeLab (`python -m edgelab`).
 
-Subcomandos:
+Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `docs/RECURSOS_EDGELAB.md`):
+  - `inicio`         Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
+  - `buscar`         Antecedentes de una idea + código que ya lo hace.
+  - `puerta`         Puerta previa a una corrida.
+  - `cerrar`         Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
+  - `cuenta`         Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
   - `doctor-datos`   Audita disponibilidad de datasets locales sin tocar rutas selladas.
   - `nueva-campana`  Consulta antecedentes y crea `PREREGISTRO.md` validado.
   - `bloquear`       Valida, commitea aislado y registra pruebas (global o `--shard`).
@@ -9,7 +14,9 @@ Subcomandos:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -39,6 +46,77 @@ def cmd_doctor_datos(as_json: bool = False) -> int:
     return 0
 
 
+def _correr(*args: str, mostrar: bool = True) -> tuple[int, str]:
+    """Corre una herramienta existente de `tools/` desde la raíz del repo (el CLI no reimplementa ninguna)."""
+    r = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if mostrar: print((r.stdout + r.stderr).rstrip())
+    return r.returncode, r.stdout + r.stderr
+
+
+def cmd_inicio(dias: int = 60) -> int:
+    from edgelab.research import factores as FA
+    from edgelab.sdk.cierre_campana import abiertas
+    cod, txt = _correr("tools/estado.py", mostrar=False)
+    print("ÁRBOL: " + ("todo alineado" if not cod else "requiere atención\n" + txt.split("REQUIERE ATENCIÓN:")[-1].strip("\n")))
+    ab = abiertas(); desde = (dt.date.today() - dt.timedelta(days=dias)).strftime("%Y%m%d"); rec = [a for a in ab if a["fecha"] >= desde]
+    print(f"\nCAMPAÑAS SIN CERRAR: {len(rec)} de los últimos {dias} días ({len(ab) - len(rec)} más viejas)")
+    for a in rec: print(f"  {a['campania']}: {a['falta']}")
+    es = FA.cargar()
+    for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
+        s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")
+        for e in s[:5]: print(f"  {e['fecha']} {e['id']} -> {e['siguiente'][:150]}")
+    print("\nFLUJO: buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    return 0
+
+
+def cmd_buscar(idea: str, familia: str | None) -> int:
+    a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
+    print("\n== Código que ya lo hace ==")
+    b, _ = _correr("tools/existente.py", "buscar", idea, "-k", "8")
+    return a or b
+
+
+def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
+    from edgelab.sdk.cierre_campana import cerrar
+    git = lambda *a: subprocess.run(["git", "-c", "core.quotepath=off", *a], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    antes = set(git("status", "--porcelain", "-uall").splitlines())
+    r = cerrar(camp_id)
+    if r["estado"] == "FALTA_LECTURA":
+        print(f"Creada {r['lectura']}: completar la lectura y volver a correr. Se puede citar (primeras rutas):\n  " + "\n  ".join(r["citables"])); return 2
+    print(f"{r['resultado']} generado; factor: {r['factor']}")
+    if r["numeros_a_mano"]: print("AVISO, decimales escritos a mano (citarlos si salen de la corrida):", ", ".join(r["numeros_a_mano"][:25]))
+    cod, _ = _correr("tools/cierre.py")
+    if cod: print("\nNO SE COMMITEA: el cierre falló."); return 1
+    if not commit: return 0
+    lec = json.loads((ROOT / "docs/research" / camp_id / "LECTURA.json").read_text(encoding="utf-8"))
+    # sólo entra lo de la campaña y lo que generó este comando; un cambio ajeno que ya estaba en el árbol queda afuera y se avisa
+    propios = [f"docs/research/{camp_id}", *lec.get("herramientas", []), "docs/research/FACTORES.jsonl", "docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md"]
+    propios += [x[3:] for x in git("status", "--porcelain", "-uall").splitlines() if x not in antes and x[:2].strip() in ("M", "A")]
+    propios += [s for s in json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["salidas"] if (ROOT / s).exists()]
+    git("add", "--", *dict.fromkeys(propios)); git("commit", "-m", f"research({camp_id}): {lec['factor']['estado']} - cierre de campaña")
+    print(git("show", "--stat", "--format=%h %s", "HEAD")); resto = git("status", "--porcelain").strip()
+    if resto: print("QUEDÓ SIN COMMITEAR (no es de esta campaña):\n" + resto)
+    return 0
+
+
+def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool) -> int:
+    from edgelab.propfirm import cuenta as CU
+    cat = CU.planes(); nombres = planes or list(cat); malos = [n for n in nombres if n not in cat]
+    if malos: raise SystemExit(f"plan desconocido {malos}; hay: {', '.join(cat)}")
+    df = pd.read_csv(ruta if Path(ruta).is_absolute() else ROOT / ruta)
+    r = CU.evaluar(df[col], df[minimo] if minimo else None, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano)
+    if as_json: print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
+    if not minimo: print("AVISO: sin mínimo del día; los límites diarios se miden al cierre y salen optimistas.")
+    print(f"{r['dias']} días, vol anual 1x {r['vol_anual_1x']:.3f}. Por cuenta; media contraída a la mitad y, entre paréntesis, sin ventaja")
+    print(f"{'plan':26} {'neto 12 m':>18} {'P(cobro 12 m)':>15} {'neto 24 m':>18} {'meses 1er cobro':>16}")
+    for k, e in r["tabla"].items():
+        if not k.endswith("|contraida"): continue
+        z = r["tabla"][k.replace("contraida", "cero")]
+        print(f"{k[:-10]:26} {e['neto12']:>9} ({z['neto12']:>6}) {e['p_retiro12']:>6} ({z['p_retiro12']:>5}) {e['neto24']:>9} ({z['neto24']:>6}) {str(e['meses_primer_retiro']):>16}")
+    print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
+    return 0
+
+
 def cmd_nueva_campana(camp_id: str, familia: str, idea: str, n_pruebas: int = 1) -> int:
     carpeta = ROOT / "docs" / "research" / camp_id
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -52,7 +130,7 @@ def cmd_nueva_campana(camp_id: str, familia: str, idea: str, n_pruebas: int = 1)
 
     txt = plantilla_preregistro(
         titulo=f"{camp_id} (`{familia}`, `{n_pruebas}` pruebas)",
-        fecha="2026-12-14",
+        fecha=dt.date.today().isoformat(),
         etapa="EF2/EF3 (`DESC` y `REP` de A5; `HOLDOUT` y `TERMINAL >= 2026-10-01` sellados).",
         antecedentes=f"`memoria_activa`: NO_REPETIR=[{no_rep}]; nodos_invalidados=[{inv}].",
         potencia_previa="por completar con estimación `potencia_lapiz` antes de bloquear (`DESC+REP`, ≥ 60 ops).",
@@ -97,9 +175,34 @@ def cmd_auditar(ruta: str) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def construir_parser() -> argparse.ArgumentParser:
+    """Única definición de los comandos; `tools/mapa_recursos.py` la lee para que un comando nuevo aparezca solo en la documentación."""
     ap = argparse.ArgumentParser(prog="python -m edgelab", description="CLI transaccional unificado de EdgeLab.")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_ini = sub.add_parser("inicio", help="Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas.")
+    p_ini.add_argument("--dias", type=int, default=60)
+
+    p_bus = sub.add_parser("buscar", help="Antecedentes de una idea y código del repo que ya lo hace.")
+    p_bus.add_argument("idea")
+    p_bus.add_argument("--familia")
+
+    p_pue = sub.add_parser("puerta", help="Puerta previa a una corrida: estado, memoria, pre-registro y conteo.")
+    p_pue.add_argument("camp_id")
+    p_pue.add_argument("--modulo")
+
+    p_cer = sub.add_parser("cerrar", help="Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit.")
+    p_cer.add_argument("camp_id")
+    p_cer.add_argument("--commit", action="store_true")
+
+    p_cta = sub.add_parser("cuenta", help="Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json.")
+    p_cta.add_argument("serie")
+    p_cta.add_argument("--col", required=True, help="resultado neto diario, fracción del saldo a 1x")
+    p_cta.add_argument("--minimo", help="mínimo del día con posiciones abiertas, misma unidad")
+    p_cta.add_argument("--plan", action="append", help="repetible; sin esto, todos")
+    p_cta.add_argument("--dias-anio", type=int, default=252)
+    p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
+    p_cta.add_argument("--json", action="store_true")
 
     p_doc = sub.add_parser("doctor-datos", help="Audita datasets locales sin tocar sellados.")
     p_doc.add_argument("--json", action="store_true")
@@ -122,7 +225,22 @@ def main(argv: list[str] | None = None) -> int:
     p_rec = sub.add_parser("recursos", help="Mapa vivo de SDK, datasets, condiciones y ejecutores.")
     p_rec.add_argument("--json", action="store_true")
 
-    args = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = construir_parser().parse_args(argv)
+    if args.cmd == "inicio":
+        return cmd_inicio(args.dias)
+    if args.cmd == "buscar":
+        return cmd_buscar(args.idea, args.familia)
+    if args.cmd == "puerta":
+        return _correr("tools/puerta_corrida.py", "--prereg", f"docs/research/{args.camp_id}/PREREGISTRO.md", "--exigir-contada",
+                       *(["--modulo", args.modulo] if args.modulo else []))[0]
+    if args.cmd == "cerrar":
+        return cmd_cerrar(args.camp_id, commit=args.commit)
+    if args.cmd == "cuenta":
+        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
     if args.cmd == "doctor-datos":
         return cmd_doctor_datos(as_json=args.json)
     if args.cmd == "nueva-campana":
@@ -134,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "recursos":
         from edgelab.research import catalogo_condiciones as CC
         datos = {
-            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza"],
+            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza", "cierre_campana"],
             "datasets": inventario_datos(ROOT),
             "condiciones_base": len(CC.CONDICIONES),
             "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),

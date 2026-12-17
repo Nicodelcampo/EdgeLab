@@ -35,7 +35,7 @@ def cargar(libro: Path = LIBRO) -> list:
 
 
 def registrar(*, id: str, fecha: str, estado: str, factor: str, efecto: str, donde: str, evidencia: list, siguiente: str,
-              origen: str = "humano", reemplaza: str | None = None, libro: Path = LIBRO, root: Path = ROOT) -> dict:
+              origen: str = "humano", reemplaza: str | None = None, familia: str | None = None, libro: Path = LIBRO, root: Path = ROOT) -> dict:
     if estado not in ESTADOS: raise ValueError(f"estado desconocido: {estado}")
     faltan = [p for p in evidencia if not (root / p).exists()]
     if not evidencia or faltan: raise ValueError(f"evidencia inexistente o vacía: {faltan}")
@@ -43,6 +43,7 @@ def registrar(*, id: str, fecha: str, estado: str, factor: str, efecto: str, don
     if any(e["id"] == id for e in todas): raise ValueError(f"id repetido: {id}")
     if reemplaza and not any(e["id"] == reemplaza for e in todas): raise ValueError(f"reemplaza un id que no existe: {reemplaza}")
     e = dict(id=id, fecha=fecha, estado=estado, factor=factor, efecto=efecto, donde=donde, evidencia=list(evidencia), siguiente=siguiente, origen=origen)
+    if familia: e["familia"] = familia
     if reemplaza: e["reemplaza"] = reemplaza
     with libro.open("a", encoding="utf-8") as f: f.write(json.dumps(e, ensure_ascii=False) + "\n")
     return e

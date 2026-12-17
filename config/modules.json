@@ -1136,6 +1136,7 @@
         "edgelab/sdk/costos_swap.py",
         "edgelab/sdk/cartera.py",
         "edgelab/sdk/gobernanza.py",
+        "edgelab/sdk/cierre_campana.py",
         "edgelab/sdk/indicadores.py",
         "config/datasets_locales.json"
       ],
@@ -1155,7 +1156,8 @@
       ],
       "doc": "docs/SDK_QUICKSTART.md",
       "tests": [
-        "tests/test_sdk_y_live_swing.py"
+        "tests/test_sdk_y_live_swing.py",
+        "tests/test_cierre_campana.py"
       ]
     },
     {

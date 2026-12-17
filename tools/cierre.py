@@ -21,7 +21,7 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/foundation/test_product_registry.py", "tests/research/test_canastas_vigentes.py",
          "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
          "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py",
-         "tests/test_indices.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
+         "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
 
 
 def main() -> int:

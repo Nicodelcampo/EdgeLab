@@ -8,6 +8,10 @@ description: >-
 
 # EdgeLab — Protocolo de Corrida EF2/EF3
 
+> **Camino corto (2026-12-16), reemplaza los pasos manuales equivalentes de abajo:** `python -m edgelab inicio` → `buscar "<idea>"` → `nueva-campana` →
+> `bloquear` → `puerta <id>` → correr (deja `RESULTADO.json`) → `cerrar <id>` (crea `LECTURA.json`) → completar la lectura → `cerrar <id> --commit`.
+> Para cuentas prop por saldo: `python -m edgelab cuenta`. El detalle de abajo explica qué exige cada compuerta.
+
 ## 1. Pre-flight (obligatorio antes de escribir código)
 1. Leer `docs/ESTADO_VIVO.md` (`<= 150` líneas) y consultar `docs/research/FACTORES_CON_VENTAJA.md`.
 2. Ejecutar búsqueda de antecedentes:

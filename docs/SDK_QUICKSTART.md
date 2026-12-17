@@ -15,8 +15,14 @@ Estado: VIGENTE (`2026-12-14`).
 | `edgelab.sdk.gobernanza` | Pre-registros válidos, shards sin conflictos git y aperturas A6 | `plantilla_preregistro()`, `verificar_preregistro()`, `bloquear_campana()`, `registrar_apertura_segura()` |
 
 ## 2. CLI Transaccional (`python -m edgelab`) y Herramientas Troncales
-- `python -m edgelab doctor-datos` — audita disponibilidad de los 13 datasets de [datasets_locales.json](file:///E:/EdgeLab-rev1206/config/datasets_locales.json) sin tocar rutas selladas.
-- `python -m edgelab recursos` — lista en una pantalla SDK, datasets, condiciones y rutas (directorio vivo en [RECURSOS_EDGELAB.md](file:///E:/EdgeLab-rev1206/docs/RECURSOS_EDGELAB.md)).
+Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos e índices; **el agente** pone la hipótesis, el criterio y la lectura.
+- `python -m edgelab inicio` — primer comando de la sesión: qué requiere atención, campañas contadas sin cerrar y pistas vivas.
+- `python -m edgelab buscar "<idea>"` — antecedentes (incluidas ramas abiertas) y código del repo que ya lo hace.
+- `python -m edgelab puerta <id>` — puerta previa a la corrida.
+- `python -m edgelab cuenta <serie.csv.gz> --col <neto> --minimo <min_dia> --plan FTMO_DOS_PASOS` — cuentas prop por saldo. Firma nueva = una entrada en `config/propfirms/cuentas_saldo_fijo.json`, no otro simulador.
+- `python -m edgelab cerrar <id> --commit` — la primera vez crea `LECTURA.json`; completada, arma `RESULTADO.md` con los números citados (`{{prueba/sharpe}}`), el factor, MEDIDO/NO MEDIDO, índices, tests y commit.
+- `python -m edgelab doctor-datos` — audita disponibilidad de los 13 datasets de [datasets_locales.json](../config/datasets_locales.json) sin tocar rutas selladas.
+- `python -m edgelab recursos` — lista en una pantalla SDK, datasets, condiciones y rutas (directorio vivo en [RECURSOS_EDGELAB.md](RECURSOS_EDGELAB.md)).
 - `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."` — consulta antecedentes y genera `PREREGISTRO.md` validado.
 - `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` — commitea `PREREGISTRO.md` y registra pruebas (global o `trial_shard.json` en ramas paralelas).
 - `python -m edgelab auditar <archivo.csv.gz|json>` — reporta `Sharpe`, `IC90`, `MDD` y estrés de episodios.

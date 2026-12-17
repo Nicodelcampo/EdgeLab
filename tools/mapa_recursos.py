@@ -11,8 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from edgelab.cli_workflow import construir_parser  # noqa: E402
 from edgelab.research import catalogo_condiciones as CC  # noqa: E402
 OUT_PATH = ROOT / "docs" / "RECURSOS_EDGELAB.md"
+
+
+def comandos_cli() -> list[str]:
+    """Filas de la tabla de comandos, leídas del parser del CLI (un comando nuevo aparece solo)."""
+    sub = next(a for a in construir_parser()._actions if isinstance(a, argparse._SubParsersAction))
+    ayuda = {c.dest: c.help for c in sub._choices_actions}
+    filas = []
+    for n, p in sub.choices.items():
+        uso = " ".join(p.format_usage().replace("\n", " ").split()[1:]).replace("[-h] ", "").replace("[-h]", "").strip()
+        filas.append(f"| `{uso.replace('|', '/')}` | {ayuda[n]} |")
+    return filas
 
 
 def generar_markdown(root: Path | None = None) -> str:
@@ -20,7 +32,7 @@ def generar_markdown(root: Path | None = None) -> str:
     ds_cfg = json.loads((base / "config" / "datasets_locales.json").read_text(encoding="utf-8"))
     ds_rows = ds_cfg.get("datasets", [])
     edges_cfg = json.loads((base / "config" / "cartera" / "edges_probables.json").read_text(encoding="utf-8"))
-    edges = edges_cfg.get("edges", [])
+    edges = edges_cfg["operativa"]
 
     md = [
         "# Recursos Unificados de EdgeLab — Inventario Vivo",
@@ -32,11 +44,7 @@ def generar_markdown(root: Path | None = None) -> str:
         "## 1. CLI Unificado (`python -m edgelab`)",
         "| Comando | Función |",
         "|---|---|",
-        "| `python -m edgelab doctor-datos` | Audita existencia y permisos de los datasets de `config/datasets_locales.json` sin tocar sellados |",
-        "| `python -m edgelab recursos` | Muestra en terminal el mapa rápido de SDK, datasets, condiciones y ejecutores |",
-        "| `python -m edgelab nueva-campana <id> --familia <FAM> --idea \"...\"` | Consulta memoria activa y genera `PREREGISTRO.md` válido |",
-        "| `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` | Valida, commitea aislado y registra pruebas (global o `trial_shard.json`) |",
-        "| `python -m edgelab auditar <csv_o_json>` | Diagnóstico instantáneo de episodios, Sharpe, IC90 y MDD |",
+        *comandos_cli(),
         "",
         "## 2. Módulos del SDK (`edgelab.sdk`)",
         "| Módulo | Uso principal |",
@@ -47,6 +55,8 @@ def generar_markdown(root: Path | None = None) -> str:
         "| `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |",
         "| `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |",
         "| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |",
+        "| `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |",
+        "| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado |",
         "",
         "## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)",
         "_(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_",
