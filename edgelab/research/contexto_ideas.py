@@ -14,16 +14,23 @@ MICROS = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "SI"
 
 
 def _ultimo_precio(sym: str, root: Path) -> float | None:
-    """Cierre de la última vela del parquet M1 NT8, leyendo sólo el último grupo de filas y la columna `close` (no carga el archivo)."""
+    """Cierre de la última vela de un mes DESC del parquet M1 NT8 (nunca HOLDOUT, EMBARGO ni TERMINAL), leyendo grupos de filas desde el
+    final y sólo `datetime` y `close` (no carga el archivo)."""
     import pyarrow.parquet as pq
+    from edgelab import holdout
     f = root / "data/m1nt8" / f"{sym}_M1_nonadj_utc.parquet"
     if not f.exists(): return None
-    p = pq.ParquetFile(f); c = p.read_row_group(p.num_row_groups - 1, columns=["close"]).column(0)
-    return float(c[len(c) - 1].as_py()) if len(c) else None
+    p = pq.ParquetFile(f)
+    for g in range(p.num_row_groups - 1, -1, -1):
+        x = p.read_row_group(g, columns=["datetime", "close"]).to_pandas().reset_index()
+        ok = [holdout.a5_bloque(int(d)) == "DESC" for d in x["datetime"].dt.strftime("%Y%m%d")]
+        x = x[ok]
+        if len(x): return float(x["close"].iloc[-1])
+    return None
 
 
 def costos_hoy(root: Path | None = None) -> list[tuple[str, str, float, float]]:
-    """(mercado, contrato operado, precio, ida y vuelta en pb al precio de la última vela local) para los M1 NT8 disponibles."""
+    """(mercado, contrato operado, precio, ida y vuelta en pb al precio de la última vela DESC local) para los M1 NT8 disponibles."""
     from edgelab import costos
     r = root or ROOT; out = []
     for f in sorted((r / "data/m1nt8").glob("*_M1_nonadj_utc.parquet")):
@@ -53,7 +60,7 @@ def markdown(root: Path | None = None) -> str:
     corto = lambda s, n: (s[:n] + "…") if len(s) > n else s
     for e in sorted((e for e in es if e["estado"] == "NO_REPETIR"), key=lambda e: e["fecha"], reverse=True):
         L.append(f"- `{e['id']}`: {corto(e['factor'], 170)} — {corto(e['siguiente'], 120)}")
-    L += ["", f"## 4. Costo de hoy por mercado (ida y vuelta, pb, al precio de la última vela local)", "", "| Mercado | Contrato | Precio | Costo pb |", "|---|---|---|---|"]
+    L += ["", f"## 4. Costo de hoy por mercado (ida y vuelta, pb, al precio de la última vela DESC local)", "", "| Mercado | Contrato | Precio | Costo pb |", "|---|---|---|---|"]
     L += [f"| {s} | {c} | {px:,.2f} | {pb} |" for s, c, px, pb in costos_hoy(r)]
     vivas = sorted((e for e in es if e["estado"] in ("PISTA_VIVA", "EN_SEGUIMIENTO")), key=lambda e: e["fecha"], reverse=True)[:40]
     L += ["", f"## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO, las 40 más recientes)", ""]

@@ -168,32 +168,32 @@ Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones es
 - `F-FRECUENCIA-POR-SELECCION`: Ganar frecuencia eligiendo las reglas frecuentes más estables de las grillas existentes, o transfiriendo reglas a otros activos — La frecuencia tiene que salir de una regla con motivo económico diseñada para operar seguido, no de filtrar o transferir…
 - `F-ATLAS-CONTEXTO-ES-FRICCION`: Stop ancho S3, objetivo lejano T3, ATR o volumen relativo bajo, horario NY 09:30–12:00 y el «imán estructural» como filtros de CONTEXTO — No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL s…
 
-## 4. Costo de hoy por mercado (ida y vuelta, pb, al precio de la última vela local)
+## 4. Costo de hoy por mercado (ida y vuelta, pb, al precio de la última vela DESC local)
 
 | Mercado | Contrato | Precio | Costo pb |
 |---|---|---|---|
-| 6B | 6B | 1.33 | 2.92 |
-| 6E | 6E | 1.14 | 1.83 |
-| CL | MCL | 90.34 | 5.92 |
-| CL | CL | 90.34 | 4.27 |
-| EMD | EMD | 3,605.10 | 1.74 |
-| ES | MES | 7,364.00 | 1.57 |
-| ES | ES | 7,364.00 | 1.21 |
-| GC | MGC | 3,859.90 | 1.79 |
-| GC | GC | 3,859.90 | 1.57 |
-| HG | MHG | 6.64 | 4.68 |
-| HG | HG | 6.64 | 3.27 |
-| NG | NG | 3.01 | 11.52 |
-| NQ | MNQ | 27,070.50 | 0.73 |
-| NQ | NQ | 27,070.50 | 0.57 |
-| RTY | M2K | 2,721.50 | 2.12 |
-| RTY | RTY | 2,721.50 | 1.63 |
-| SI | SIL | 60.76 | 3.57 |
-| SI | SI | 60.76 | 3.75 |
-| YM | MYM | 50,934.00 | 1.47 |
-| YM | YM | 50,934.00 | 0.99 |
-| ZB | ZB | 102.75 | 9.39 |
-| ZN | ZN | 104.23 | 4.75 |
+| 6B | 6B | 1.35 | 2.88 |
+| 6E | 6E | 1.15 | 1.8 |
+| CL | MCL | 86.80 | 6.16 |
+| CL | CL | 86.80 | 4.45 |
+| EMD | EMD | 3,763.60 | 1.66 |
+| ES | MES | 7,503.50 | 1.54 |
+| ES | ES | 7,503.50 | 1.18 |
+| GC | MGC | 4,098.60 | 1.69 |
+| GC | GC | 4,098.60 | 1.48 |
+| HG | MHG | 6.51 | 4.77 |
+| HG | HG | 6.51 | 3.33 |
+| NG | NG | 2.79 | 12.43 |
+| NQ | MNQ | 28,287.00 | 0.7 |
+| NQ | NQ | 28,287.00 | 0.55 |
+| RTY | M2K | 2,928.40 | 1.97 |
+| RTY | RTY | 2,928.40 | 1.51 |
+| SI | SIL | 57.77 | 3.75 |
+| SI | SI | 57.77 | 3.94 |
+| YM | MYM | 52,524.00 | 1.43 |
+| YM | YM | 52,524.00 | 0.96 |
+| ZB | ZB | 108.34 | 8.91 |
+| ZN | ZN | 108.06 | 4.58 |
 
 ## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO, las 40 más recientes)
 
