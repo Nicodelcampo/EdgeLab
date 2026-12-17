@@ -77,11 +77,25 @@ def unir_plano(base: str, ours: str, theirs: str) -> str:
     return "\n".join(salida) + "\n"
 
 
+def _cadena_integra(filas: list[str], TrialRegistry) -> bool:
+    prev = "0" * 64
+    for l in filas:
+        r = json.loads(l); h = r.pop("hash", None)
+        if r.get("prev") != prev or TrialRegistry._digest(r) != h: return False
+        prev = h
+    return bool(filas)
+
+
 def unir_encadenado(base: str, ours: str, theirs: str) -> str:
     TrialRegistry = trial_registry()
     b, o, t = _filas(base), _filas(ours), _filas(theirs)
-    _nuevas(b, o, "propia")
-    tn = _nuevas(b, t, "entrante")
+    try:
+        _nuevas(b, o, "propia"); tn = _nuevas(b, t, "entrante")
+    except NoSeUne:
+        # Historias cruzadas (2026-12-17): la misma campaña ya entró por otra rama con la cadena rehecha y la base virtual de git no es
+        # prefijo de ningún lado. Si las dos cadenas están íntegras nadie editó filas viejas: se une por campaña.
+        if not (_cadena_integra(o, TrialRegistry) and _cadena_integra(t, TrialRegistry)): raise
+        tn = t
     filas = [json.loads(l) for l in o]
     vistas = {(r["campaign_id"], r["family_id"]): r["n_trials"] for r in filas}
     salida = list(o)
