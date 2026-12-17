@@ -54,6 +54,17 @@ def _correr(*args: str, mostrar: bool = True) -> tuple[int, str]:
     return r.returncode, r.stdout + r.stderr
 
 
+def _pr_sin_integrar(dias: int = 3, ventana: int = 90) -> list[str] | None:
+    """PR abiertos hacia la rama viva, quietos hace más de `dias` y tocados en la `ventana`. None si no hay red o `gh`."""
+    try:
+        r = subprocess.run(["gh", "pr", "list", "--state", "open", "--base", "foundation/f0b-compatibility-probe", "--limit", "100", "--json", "number,title,updatedAt"],
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=10)
+        if r.returncode: return None
+        hoy = dt.date.today(); edad = lambda p: (hoy - dt.date.fromisoformat(p["updatedAt"][:10])).days
+        return [f"PR {p['number']} ({p['updatedAt'][:10]}): {p['title'][:100]}" for p in json.loads(r.stdout) if dias < edad(p) <= ventana]
+    except (OSError, ValueError, subprocess.TimeoutExpired): return None
+
+
 def cmd_inicio(dias: int = 60) -> int:
     from edgelab.research import factores as FA
     from edgelab.sdk.cierre_campana import abiertas
@@ -62,6 +73,9 @@ def cmd_inicio(dias: int = 60) -> int:
     ab = abiertas(); desde = (dt.date.today() - dt.timedelta(days=dias)).strftime("%Y%m%d"); rec = [a for a in ab if a["fecha"] >= desde]
     print(f"\nCAMPAÑAS SIN CERRAR: {len(rec)} de los últimos {dias} días ({len(ab) - len(rec)} más viejas)")
     for a in rec: print(f"  {a['campania']}: {a['falta']}")
+    viejos = _pr_sin_integrar()
+    if viejos is None: print("\nPR SIN INTEGRAR: no se pudo consultar GitHub")
+    elif viejos: print(f"\nPR SIN INTEGRAR hace más de 3 días: {len(viejos)} (lo medido ahí no está en esta rama; se unen con `git merge` + `tools/unir_registros.py resolver`)\n  " + "\n  ".join(viejos))
     es = FA.cargar()
     for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
         s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")

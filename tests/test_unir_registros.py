@@ -41,6 +41,15 @@ def test_encadenado_vuelve_a_encadenar_lo_entrante(tmp_path):
         U.unir_encadenado(base, ours, _cadena(tmp_path / "x.jsonl", [("c0", "F", 3), ("c1", "F", 4)]))
 
 
+def test_encadenado_con_historias_cruzadas(tmp_path):
+    ours = _cadena(tmp_path / "o.jsonl", [("c0", "F", 3), ("c9", "H", 1), ("c1", "F", 2)])          # c1 entró por otra rama, reencadenada
+    theirs = _cadena(tmp_path / "t.jsonl", [("c0", "F", 3), ("c1", "F", 2), ("c2", "G", 5)])
+    raro = "<<<<<<< base virtual\n"                                                                  # no es prefijo de ninguna
+    (tmp_path / "u.jsonl").write_text(U.unir_encadenado(raro, ours, theirs), encoding="utf-8"); u = TrialRegistry(tmp_path / "u.jsonl")
+    assert u.verify()["valid"] and u.total() == 11
+    with pytest.raises(U.NoSeUne): U.unir_encadenado(raro, ours, theirs.replace('"n_trials": 5', '"n_trials": 4'))      # cadena rota
+
+
 def test_el_registro_global_real_esta_encadenado():
     assert TrialRegistry(ROOT / "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl").verify()["valid"]
 

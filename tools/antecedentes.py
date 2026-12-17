@@ -81,8 +81,9 @@ def _repo() -> str:
     return m.group(1) if m else "Nicodelcampo/EdgeLab"
 
 
-def fuente_gh(dias: int = 2, base: str = "foundation/f0b-compatibility-probe") -> list:
-    """PR abiertos hacia `base` tocados en los últimos `dias`, con sus pre-registros (cabecera) y los factores que agregan.
+def fuente_gh(dias: int = 90, base: str = "foundation/f0b-compatibility-probe") -> list:
+    """PR abiertos hacia `base` tocados en los últimos `dias`, con sus pre-registros y resultados (cabecera) y los factores que agregan.
+    Eran 2 días: once PR de resultados quedaron invisibles para `buscar` una semana (2026-12-17).
     Devuelve [{pr, rama, titulo, prereg: [{ruta, texto}], factores: [dict]}]. Lee solo lo que cada PR agrega bajo docs/research."""
     repo, desde = _repo(), datetime.now(timezone.utc) - timedelta(days=dias)
     actual = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -94,7 +95,7 @@ def fuente_gh(dias: int = 2, base: str = "foundation/f0b-compatibility-probe") -
         for f in _gh(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100"):
             ruta = f["filename"]
             if f.get("status") == "removed" or not ruta.startswith("docs/research/"): continue
-            if re.search(r"/PRE_?REGISTRO[^/]*\.md$", ruta):
+            if re.search(r"/(PRE_?REGISTRO|RESULTADO)[^/]*\.md$", ruta):
                 try: texto = _gh(f"repos/{repo}/contents/{ruta}?ref={pr['head']['sha']}", crudo=True)[:2000]
                 except RuntimeError: texto = ""
                 prereg.append({"ruta": ruta, "texto": texto})
