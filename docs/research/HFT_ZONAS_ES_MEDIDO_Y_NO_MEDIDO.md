@@ -2009,3 +2009,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** GOTOBI_USDJPY_20261217: Gotobi USDJPY con bid/ask real: DESC 0,0924 R (p 0,008) y REP 0,1893 R (p 0,075); desde 2022 0,003 R. La versión intradía y las fechas nuevas no pasan. `gotobi_usdjpy_20261217/RESULTADO.md`. <!-- cierre:GOTOBI_USDJPY_20261217 -->
 - **NO MEDIDO:** Gotobi 2003–2015 en REP (sólo bid, en Kaggle): poco útil mientras esté apagada desde 2022. <!-- cierre:GOTOBI_USDJPY_20261217 -->
 - **NO MEDIDO:** Gotobi en cruces del yen (EURJPY, GBPJPY, AUDJPY). <!-- cierre:GOTOBI_USDJPY_20261217 -->
+- **MEDIDO (2026-12-17):** NG_EIA_CONTINUACION_20261217: continuación del gas tras el informe EIA con spread medido: −0,0252 R y, con movimiento grande, 0,0344 R; no pasa DESC. `ng_eia_continuacion_20261217/RESULTADO.md`. <!-- cierre:NG_EIA_CONTINUACION_20261217 -->
+- **NO MEDIDO:** Gas natural con la sorpresa del informe contra el consenso (falta la serie). <!-- cierre:NG_EIA_CONTINUACION_20261217 -->

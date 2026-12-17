@@ -1,0 +1,107 @@
+{
+ "titulo": "Gas natural a favor del movimiento tras el informe de inventarios, con spread medido",
+ "fecha": "2026-12-17",
+ "campania": "NG_EIA_CONTINUACION_20261217",
+ "familia": "NG_EIA_CONTINUACION_20261217",
+ "herramientas": [
+  "tools/ng_eia_continuacion_20261217.py"
+ ],
+ "veredicto": "{{veredicto}}: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer",
+ "gana": "No. Cualquier movimiento: {{DESC/NG_CONT/neto}} R por operación (p {{DESC/NG_CONT/p :.2f}}). Sólo movimientos grandes: {{DESC/NG_CONT_U15/neto}} R (p {{DESC/NG_CONT_U15/p :.2f}}).",
+ "de_donde": "Con movimiento grande el informe sí rinde más que los demás días a la misma hora (p de placebo {{DESC/NG_CONT_U15/p_placebo :.4f}}), pero el bruto ({{DESC/NG_CONT_U15/bruto}} R) no llega al doble del costo ({{DESC/NG_CONT_U15/costo}} R).",
+ "tablas": [
+  {
+   "titulo": "DESC, en R por operación (1 R = 0,5·ATR20)",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Sharpe",
+    "p",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "Cualquier movimiento",
+     "{{DESC/NG_CONT/ops}}",
+     "{{DESC/NG_CONT/bruto}}",
+     "{{DESC/NG_CONT/costo}}",
+     "{{DESC/NG_CONT/neto}}",
+     "{{DESC/NG_CONT/sharpe}}",
+     "{{DESC/NG_CONT/p :.3f}}",
+     "{{DESC/NG_CONT/p_placebo :.3f}}"
+    ],
+    [
+     "Movimiento > 0,15·ATR",
+     "{{DESC/NG_CONT_U15/ops}}",
+     "{{DESC/NG_CONT_U15/bruto}}",
+     "{{DESC/NG_CONT_U15/costo}}",
+     "{{DESC/NG_CONT_U15/neto}}",
+     "{{DESC/NG_CONT_U15/sharpe}}",
+     "{{DESC/NG_CONT_U15/p :.3f}}",
+     "{{DESC/NG_CONT_U15/p_placebo :.3f}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Movimiento > 0,15·ATR por época",
+   "encabezado": [
+    "Época",
+    "Ops",
+    "Bruto",
+    "Neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "2008–2014",
+     "{{epoca/NG_CONT_U15/2008-2014/ops}}",
+     "{{epoca/NG_CONT_U15/2008-2014/bruto}}",
+     "{{epoca/NG_CONT_U15/2008-2014/neto}}",
+     "{{epoca/NG_CONT_U15/2008-2014/t}}"
+    ],
+    [
+     "2015–2021",
+     "{{epoca/NG_CONT_U15/2015-2021/ops}}",
+     "{{epoca/NG_CONT_U15/2015-2021/bruto}}",
+     "{{epoca/NG_CONT_U15/2015-2021/neto}}",
+     "{{epoca/NG_CONT_U15/2015-2021/t}}"
+    ],
+    [
+     "2022–2026",
+     "{{epoca/NG_CONT_U15/2022-2026/ops}}",
+     "{{epoca/NG_CONT_U15/2022-2026/bruto}}",
+     "{{epoca/NG_CONT_U15/2022-2026/neto}}",
+     "{{epoca/NG_CONT_U15/2022-2026/t}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Hay algo de continuación después de una sorpresa grande y es parejo en las tres épocas, pero es del tamaño del costo.",
+  "Bajar el spread estimado de 2 ticks al medido no alcanzó: la comisión y el deslizamiento pesan más que el spread."
+ ],
+ "limites": [
+  "Las semanas con feriado no se siguen.",
+  "No se usó la sorpresa contra el consenso (no hay serie): el movimiento de 15 minutos hace de aproximación.",
+  "El umbral de 0,15 se tomó de F14, no se buscó otro."
+ ],
+ "frecuencia": "{{DESC/NG_CONT/ops_mes}} operaciones por mes; {{DESC/NG_CONT_U15/ops_mes}} con movimiento grande.",
+ "diagnostico": "una regla fija y su versión con umbral ya usado; cero perillas elegidas.",
+ "episodios": "{{episodios/NG_CONT_U15}}",
+ "k68": "excluye sesiones con empalme.",
+ "factor": {
+  "id": "F-NG-EIA-CONTINUACION",
+  "estado": "NO_REPETIR",
+  "factor": "Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido",
+  "efecto": "DESC {{DESC/NG_CONT/neto}} R (p {{DESC/NG_CONT/p :.2f}}); con movimiento grande {{DESC/NG_CONT_U15/neto}} R (p {{DESC/NG_CONT_U15/p :.2f}})",
+  "donde": "NG M1 NT8 2008–2026, DESC A5",
+  "siguiente": "No probar más umbrales ni horarios. Sólo reabrir con la sorpresa medida contra el consenso"
+ },
+ "medido": "continuación del gas tras el informe EIA con spread medido: {{DESC/NG_CONT/neto}} R y, con movimiento grande, {{DESC/NG_CONT_U15/neto}} R; no pasa DESC.",
+ "no_medido": [
+  "Gas natural con la sorpresa del informe contra el consenso (falta la serie)."
+ ]
+}

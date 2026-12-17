@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-449 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+450 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -306,6 +306,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `MUESTRA_CONFIRMACION` |  | — | 43 | — | — | — | — |
 | `MULTIACTIVO_MECANISMOS` | 2026-11-27 | DIVERSIFICACION_MULTIACTIVO, TRANSFERENCIA_MULTIACTIVO | 120 | — | — | F-CRIPTO-TENDENCIA-DECORRELACIONADA (PISTA_VIVA); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES (PALANCA_DE_DISENO); F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B (PALANCA_DE_DISENO); F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR (NO_REPETIR); F-MULTIACTIVO-MECANISMOS-PERSISTENCIA-SIN-POTENCIA (NO_REPETIR); F-REGLA-CARTERA-DECORRELACIONADA (PISTA_VIVA); F-REGLA-CARTERA-DECORRELACIONADA-B (PISTA_VIVA) | `auditoria_cartera_20261126` |
 | `MVC1_HOLDOUT_A6` |  | MACRO_CTA_VRP_20Y | 1 | — | — | F-MVC1-HOLDOUT-A6-INFORMATIVA (PISTA_VIVA) | `mvc1_holdout_a6_20261209` |
+| `NG_EIA_CONTINUACION_20261217` |  | — | 2 | — | — | — | — |
 | `NQ_LARGOS_APERTURA` |  | SOM, FRANKLIN, MOTOR_MINI_BUILDER_INTRADIA | 1 | — | — | F-NQ-LARGOS-APERTURA-A5 (PISTA_VIVA) | `nq_largos_apertura_a5_20261205` |
 | `NYO_RUPTURA` |  | MINI_BUILDER | 2 | — | — | F-NYO-RUPTURA-INFORMA-NO-PAGA (PISTA_VIVA) | `nyo_ruptura_20261203` |
 | `OPTION_ALPHA_A5` |  | ORB_A5 | 13 | — | — | F-OPTION-ALPHA-FUTUROS (NO_REPETIR) | `option_alpha_20261118` |
