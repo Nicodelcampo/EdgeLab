@@ -515,10 +515,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (70)
+## PALANCA_DE_DISENO (71)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **CRIPTO_COMBO restringido a Bybit conserva la ventaja, pero en una prop cripto de límites fijos (HyroTrader) el primer cobro es demasiado lento** (`F-CRIPTO-COMBO-HYRO-NO-APTA`, 2026-12-16, CRIPTO_PROP_HYRO_20261215)
+  - Efecto: Sharpe 1,2 (original 1,4), p 0,012; cuenta UN_PASO|vol8|contraida|min_pesimista: P(cobrar en 12 meses) 0,193. Con mínimos de 1 hora, un paso al 12 %: 0,363 a 0,424
+  - Dónde: DESC+REP A5 2022-01 a 2026-09, ya vistos; HOLDOUT sin usar
+  - Siguiente: No pagar la evaluación con esta canasta sola; operarla con capital propio. Reabrir sólo combinada con otra fuente que acorte el primer cobro
+  - Evidencia: `docs/research/cripto_prop_hyro_20261215/RESULTADO.md`
 - **En indices internacionales, IBS y TEMPORADA exigen M1 pre-subasta y spread real ask-bid (no cierres diarios cash ni friccion sintetica 8 bps); IBS ademas es microestructura moderna post-2006** (`F-IBS-CIERRE-M1-SPREAD-REAL`, 2026-12-13, Antigravity)
   - Efecto: Yahoo diario (8 bps, cierre subasta) daba IBS Intl-6 negativo (-0.105 R/m) mientras M1 pre-cierre con spread real (0.9-2.5 bps) da positivo en DEU (+0.104 DESC+REP / +0.115 HO), AUS (+0.061), FRA (+0.035), JPN (+0.034) y revela TEMPORADA 4/4 BH en HOLDOUT; pre-2006 (1990-2005) IBS pierde en RUT (-0.450 R) y fuera de EE.UU. (0/6)
   - Dónde: Indices internacionales M1 Dukascopy e historico diario pre-2006

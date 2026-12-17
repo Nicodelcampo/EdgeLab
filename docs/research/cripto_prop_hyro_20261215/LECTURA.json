@@ -1,0 +1,158 @@
+{
+ "titulo": "CRIPTO_COMBO en una cuenta HyroTrader",
+ "fecha": "2026-12-16",
+ "campania": "CRIPTO_PROP_HYRO_20261215",
+ "familia": "CRIPTO_PROP_HYRO",
+ "herramientas": [
+  "tools/cripto_prop_hyro_20261215.py",
+  "tools/cripto_prop_hyro_1h_20261215.py"
+ ],
+ "veredicto": "{{veredicto}}. La señal aguanta con las monedas y los costos de Bybit, pero la cuenta no cumple el criterio fijado: el primer cobro tarda demasiado para el riesgo que permiten los límites",
+ "gana": "Sí en DESC+REP: {{prueba/usd_mes :.0f}} USD por mes por cada 10.000 a tamaño 1x, p {{prueba/p_una_cola :.3f}}. No es evidencia nueva: esos días ya se habían visto.",
+ "de_donde": "Conserva casi todo el combo original en los mismos días (Sharpe {{prueba/sharpe}} contra {{original_mismos_dias/sharpe}}): la ventaja no dependía de monedas que la firma no deja operar.",
+ "tablas": [
+  {
+   "titulo": "Señal, neta (USD por mes por 10.000)",
+   "encabezado": [
+    "Serie",
+    "USD/mes",
+    "Sharpe",
+    "t",
+    "p",
+    "Meses +"
+   ],
+   "filas": [
+    [
+     "Restringida a Bybit",
+     "{{prueba/usd_mes}}",
+     "{{prueba/sharpe}}",
+     "{{prueba/t_mes}}",
+     "{{prueba/p_una_cola :.3f}}",
+     "{{prueba/pct_meses_pos :.0%}}"
+    ],
+    [
+     "DESC",
+     "{{por_bloque/DESC/usd_mes}}",
+     "{{por_bloque/DESC/sharpe}}",
+     "{{por_bloque/DESC/t_mes}}",
+     "{{por_bloque/DESC/p_una_cola :.3f}}",
+     "{{por_bloque/DESC/pct_meses_pos :.0%}}"
+    ],
+    [
+     "REP",
+     "{{por_bloque/REP/usd_mes}}",
+     "{{por_bloque/REP/sharpe}}",
+     "{{por_bloque/REP/t_mes}}",
+     "{{por_bloque/REP/p_una_cola :.3f}}",
+     "{{por_bloque/REP/pct_meses_pos :.0%}}"
+    ],
+    [
+     "Con 40 pb de costo",
+     "{{estres_40bps/usd_mes}}",
+     "{{estres_40bps/sharpe}}",
+     "{{estres_40bps/t_mes}}",
+     "{{estres_40bps/p_una_cola :.3f}}",
+     "{{estres_40bps/pct_meses_pos :.0%}}"
+    ],
+    [
+     "Combo original, mismos días",
+     "{{original_mismos_dias/usd_mes}}",
+     "{{original_mismos_dias/sharpe}}",
+     "{{original_mismos_dias/t_mes}}",
+     "{{original_mismos_dias/p_una_cola :.3f}}",
+     "{{original_mismos_dias/pct_meses_pos :.0%}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Cuenta de USD 100.000, ventaja a la mitad, mínimo del día a 1 hora (diagnóstico posterior)",
+   "encabezado": [
+    "Plan y volatilidad",
+    "Neto 12 m",
+    "P(cobrar en 12 m)",
+    "Neto 12 m, peor caso",
+    "P(cobrar), peor caso",
+    "Neto 12 m sin ventaja"
+   ],
+   "filas": [
+    [
+     "Un paso, 10 %",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol10|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol10|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol10|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol10|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol10|cero|min_1h/neto12}}"
+    ],
+    [
+     "Un paso, 12 %",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol12|cero|min_1h/neto12}}"
+    ],
+    [
+     "Un paso, 15 %",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol15|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol15|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol15|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol15|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol15|cero|min_1h/neto12}}"
+    ],
+    [
+     "Un paso, 20 %",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol20|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol20|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol20|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol20|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/UN_PASO|vol20|cero|min_1h/neto12}}"
+    ],
+    [
+     "Dos pasos, 15 %",
+     "{{RESULTADO_1H.json#cuentas/DOS_PASOS|vol15|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/DOS_PASOS|vol15|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/DOS_PASOS|vol15|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/DOS_PASOS|vol15|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/DOS_PASOS|vol15|cero|min_1h/neto12}}"
+    ],
+    [
+     "Core, 10 %",
+     "{{RESULTADO_1H.json#cuentas/CORE|vol10|contraida|min_1h/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/CORE|vol10|contraida|min_1h/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/CORE|vol10|contraida|min_1h_extremos/neto12}}",
+     "{{RESULTADO_1H.json#cuentas/CORE|vol10|contraida|min_1h_extremos/p_retiro12}}",
+     "{{RESULTADO_1H.json#cuentas/CORE|vol10|cero|min_1h/neto12}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Criterio fijado antes: elegido {{elegido}}, neto a 12 meses {{cuentas/UN_PASO|vol8|contraida|min_pesimista/neto12}} USD y P(cobrar en 12 meses) {{cuentas/UN_PASO|vol8|contraida|min_pesimista/p_retiro12}}; hacía falta 0,5.",
+  "El mínimo pesimista del pre-registro supone que todas las monedas tocan su peor precio a la vez y exagera el peor día ({{peor_dia_1x/pesimista :.1%}} a 1x). Con velas de 1 hora queda entre {{RESULTADO_1H.json#peor_dia_1x/min_1h :.1%}} y {{RESULTADO_1H.json#peor_dia_1x/min_1h_extremos :.1%}}.",
+  "Con esa medida mejor la cuenta da neto positivo entre 10 y 15 % de volatilidad, pero en el peor caso P(cobrar en 12 meses) nunca llega a 0,5 con neto positivo. El problema es la lentitud, no la ruina. Esto es un diagnóstico: no cambia el veredicto.",
+  "Casi no se mueve con lo demás: correlación diaria con T {{correlacion/T_NQ}}, R {{correlacion/R_NQ}}, Z {{correlacion/Z_NQ}}, RQ5 {{correlacion/RQ5_NQ}} e IBS {{correlacion/IBS}} ({{correlacion/dias}} días).",
+  "Capital propio sigue siendo mejor lugar para esta canasta: sin límites ni pago de evaluación."
+ ],
+ "limites": [
+  "Precios y volumen de Binance, no de Bybit; sin capitalización histórica, se usa volumen y antigüedad de listado.",
+  "La firma paga cuentas simuladas: hay riesgo de que no pague, que acá no se mide.",
+  "La ventaja a la mitad es un supuesto prudente, no una estimación.",
+  "2026 aporta una parte grande del total ({{por_anio/2026}} % a 1x contra {{por_anio/2025}} % en 2025)."
+ ],
+ "frecuencia": "rebalanceo diario y cada 4 horas; rotación {{rotacion_mes}} veces por mes; {{prueba/meses}} meses, {{prueba/pct_meses_pos :.0%}} positivos.",
+ "diagnostico": "regla congelada, cero perillas; los planes y volatilidades son simulación de cuenta, no pruebas de mercado.",
+ "k68": "no aplica, sin futuros de CME.",
+ "factor": {
+  "id": "F-CRIPTO-COMBO-HYRO-NO-APTA",
+  "estado": "PALANCA_DE_DISENO",
+  "factor": "CRIPTO_COMBO restringido a Bybit conserva la ventaja, pero en una prop cripto de límites fijos (HyroTrader) el primer cobro es demasiado lento",
+  "efecto": "Sharpe {{prueba/sharpe}} (original {{original_mismos_dias/sharpe}}), p {{prueba/p_una_cola :.3f}}; cuenta {{elegido}}: P(cobrar en 12 meses) {{cuentas/UN_PASO|vol8|contraida|min_pesimista/p_retiro12}}. Con mínimos de 1 hora, un paso al 12 %: {{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h_extremos/p_retiro12}} a {{RESULTADO_1H.json#cuentas/UN_PASO|vol12|contraida|min_1h/p_retiro12}}",
+  "donde": "DESC+REP A5 2022-01 a 2026-09, ya vistos; HOLDOUT sin usar",
+  "siguiente": "No pagar la evaluación con esta canasta sola; operarla con capital propio. Reabrir sólo combinada con otra fuente que acorte el primer cobro"
+ },
+ "medido": "CRIPTO_COMBO con monedas y costos de Bybit: Sharpe {{prueba/sharpe}}, p {{prueba/p_una_cola :.3f}}; {{veredicto}} en HyroTrader (P de cobrar en 12 meses {{cuentas/UN_PASO|vol8|contraida|min_pesimista/p_retiro12}}, hacía falta 0,5).",
+ "no_medido": [
+  "CRIPTO_COMBO con precios, volumen y funding propios de Bybit, y con órdenes límite.",
+  "CRIPTO_COMBO combinada con otra canasta en la misma cuenta cripto."
+ ]
+}

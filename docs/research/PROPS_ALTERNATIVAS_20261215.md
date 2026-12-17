@@ -46,3 +46,7 @@ El peor día de DESC+REP fue −6,5 % a tamaño completo: a 12 % de volatilidad 
 ## Agregado del 2026-12-15: IBS partido por sesión
 Comprar a las 18:05 y vender a las 16:00 evita el corte diario y no pierde ventaja, pero en LucidFlex 25K y 50K empeora la cuenta por su cola.
 Candidato para FTMO Swing sin swap, falta medir el spread. Ver `huecos_intradia_prop_20261215/RESULTADO.md`.
+
+## Agregado del 2026-12-16: CRIPTO_COMBO en HyroTrader, medido
+NO APTA por el criterio fijado: la señal aguanta con las monedas de Bybit, pero el primer cobro es demasiado lento.
+Números y detalle: `cripto_prop_hyro_20261215/RESULTADO.md`. El encaje «natural» de la tabla de arriba era una hipótesis; queda mejor en capital propio.

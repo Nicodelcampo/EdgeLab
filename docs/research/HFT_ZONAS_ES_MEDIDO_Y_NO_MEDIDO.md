@@ -1993,3 +1993,8 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** IBS en ETF con señal intradía propia (faltan datos M1 de ETF); CRIPTO_COMBO con universo, costos y límites de una prop cripto; IBS + TEMPORADA + PRE_FOMC en FTMO Swing con swap por noche; Primas con swap de CFD.
 - **MEDIDO (12-15):** HUECOS_INTRADIA_PROP: IBS partido por sesión CME conserva todo (+0,152 R, Sharpe 1,04, exceso p <0,001; correlación ≤ 0,11 con T/R/Z), pero resta en LucidFlex 25K y 50K. Fixing de fin de mes en 6E/6B (p 0,23) y gap del domingo en 6E/6B/GC (p 0,18): sin potencia en DESC. `huecos_intradia_prop_20261215/RESULTADO.md`.
 - **NO MEDIDO:** IBS por sesión en FTMO Swing con spread de CFD a las 18:05; REP del fixing y del gap del domingo.
+
+## Cierres de campaña (`python -m edgelab cerrar`)
+- **MEDIDO (2026-12-16):** CRIPTO_PROP_HYRO_20261215: CRIPTO_COMBO con monedas y costos de Bybit: Sharpe 1,2, p 0,012; NO_APTA en HyroTrader (P de cobrar en 12 meses 0,193, hacía falta 0,5). `cripto_prop_hyro_20261215/RESULTADO.md`. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
+- **NO MEDIDO:** CRIPTO_COMBO con precios, volumen y funding propios de Bybit, y con órdenes límite. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->
+- **NO MEDIDO:** CRIPTO_COMBO combinada con otra canasta en la misma cuenta cripto. <!-- cierre:CRIPTO_PROP_HYRO_20261215 -->

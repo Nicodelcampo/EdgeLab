@@ -7,11 +7,16 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 ## 1. CLI Unificado (`python -m edgelab`)
 | Comando | Función |
 |---|---|
-| `python -m edgelab doctor-datos` | Audita existencia y permisos de los datasets de `config/datasets_locales.json` sin tocar sellados |
-| `python -m edgelab recursos` | Muestra en terminal el mapa rápido de SDK, datasets, condiciones y ejecutores |
-| `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."` | Consulta memoria activa y genera `PREREGISTRO.md` válido |
-| `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` | Valida, commitea aislado y registra pruebas (global o `trial_shard.json`) |
-| `python -m edgelab auditar <csv_o_json>` | Diagnóstico instantáneo de episodios, Sharpe, IC90 y MDD |
+| `python -m edgelab inicio [--dias DIAS]` | Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas. |
+| `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
+| `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
+| `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
+| `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
+| `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
+| `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
+| `python -m edgelab bloquear --familia FAMILIA [--n-pruebas N_PRUEBAS] [--shard] camp_id` | Valida, commitea y registra pruebas (global o shard). |
+| `python -m edgelab auditar ruta` | Diagnóstico forense de episodios y Sharpe sobre CSV/JSON. |
+| `python -m edgelab recursos [--json]` | Mapa vivo de SDK, datasets, condiciones y ejecutores. |
 
 ## 2. Módulos del SDK (`edgelab.sdk`)
 | Módulo | Uso principal |
@@ -22,6 +27,8 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |
 | `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |
 | `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
+| `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |
+| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado |
 
 ## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)
 _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_
@@ -47,7 +54,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 - **Extensión perfil y RVOL (`CONDICIONES_PERFIL_RVOL`):** `vm_dir_neg, vm_dir_pos, shape_b, shape_P, shape_I, tod_rvol_pico_prev`.
 
 ## 5. Operación, Visualización y Cierre
-- **Edges operativos listados en `edges_probables.json`:** `0` entradas (ver tabla completa en `docs/cartera/EDGES_PROBABLES.md`).
+- **Edges operativos listados en `edges_probables.json`:** `20` entradas (ver tabla completa en `docs/cartera/EDGES_PROBABLES.md`).
 - **Boleta diaria Núcleo 3P:** `python tools/boleta_diaria_nucleo3p.py --capital <USD> --modo <etf|futuros> --fecha <AAAAMMDD>` (`edgelab/live_swing/`).
 - **Monitoreo secuencial e-proceso:** `python tools/forward_nucleo3p_eproceso.py` (`docs/forward/MONITOREO_NUCLEO3P_TERMINAL.md`).
 - **Gráficos aislados (`viz/`):** `python viz/curvas_edgelab.py` (fuera de `edgelab/` y `tools/` para cumplir `test_dependencias_lock.py`).
