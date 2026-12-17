@@ -1310,7 +1310,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (132)
+## NO_REPETIR (133)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1319,6 +1319,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NG M1 NT8 2008–2026, DESC A5
   - Siguiente: No probar más umbrales ni horarios. Sólo reabrir con la sorpresa medida contra el consenso
   - Evidencia: `docs/research/ng_eia_continuacion_20261217/RESULTADO.md`
+- **Ir en contra del desvío intradía entre mercados ligados (plata/oro, euro/libra; ZN/ZB descartado por costo) no paga: la diferencia no vuelve en el día y se pagan dos patas** (`F-VALOR-RELATIVO-INTRADIA`, 2026-12-17, VALOR_RELATIVO_INTRADIA_20261217)
+  - Efecto: DESC bruto −0,1012 a 0,0508 R contra costo 0,1996 a 0,3038 R
+  - Dónde: M1 NT8 2007–2026, DESC A5
+  - Siguiente: No probar más horas ni umbrales en estos pares. Todo par nuevo pasa primero por `python -m edgelab movimiento`
+  - Evidencia: `docs/research/valor_relativo_intradia_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

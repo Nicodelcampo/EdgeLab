@@ -93,3 +93,9 @@ def test_ninguna_entrada_se_reemplaza_dos_veces():
     assert not dobles, f"entradas reemplazadas más de una vez: {dobles}"
     ids = [e["id"] for e in es]
     assert len(ids) == len(set(ids)), f"ids repetidos en el libro: {[k for k, n in Counter(ids).items() if n > 1]}"
+
+
+def test_compacto_vuelve_al_original():
+    from edgelab.research import factores as F
+    md = F.SALIDA.read_text(encoding="utf-8"); c = F.compacto(md)
+    assert F.expandir(c) == md and len(c) < 0.95 * len(md) and F.compacto("raro ¦E") == "raro ¦E"

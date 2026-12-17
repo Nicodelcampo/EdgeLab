@@ -116,13 +116,15 @@ def redactar(texto: str) -> str:
 def nucleo(rol: str = "proponente", root=None) -> dict:
     """Núcleo de contexto del rol: documentos completos, en orden fijo. Un rol sin `nucleo` en AGENTES.json recibe {}."""
     from edgelab.autopilot import agentes as AG
+    from edgelab.research.factores import compacto
     if not AG.rol(rol).get("nucleo"): return {}
     r = Path(root or Path(__file__).resolve().parents[2]); out = {}
     for clave, ruta, quien in NUCLEO_FUENTES:
         if quien == "diseño" and rol not in ROLES_DISENO: continue
         if quien == "codigo" and rol != "programador": continue
         f = r / ruta
-        if f.exists(): out[clave] = redactar(f.read_text(encoding="utf-8"))
+        if f.exists():
+            t = redactar(f.read_text(encoding="utf-8")); out[clave] = compacto(t) if clave == "factores_con_ventaja" else t
     return out
 
 

@@ -68,6 +68,7 @@ def _recorrer(x: Any, fn) -> Any:
 
 def validar(L: dict[str, Any], root: Path) -> list[str]:
     mal = [f"falta `{k}`" for k in OBLIGATORIOS if not L.get(k) or L[k] == [""]]
+    base = plantilla(""); mal += [f"`{k}` quedó con el texto de la plantilla" for k in ("veredicto", "gana", "de_donde") if L.get(k) == base[k]]
     f = L.get("factor") or {}
     mal += [f"falta `factor.{k}`" for k in ("id", "estado", "factor", "efecto", "donde", "siguiente") if not f.get(k)]
     if f.get("estado") and f["estado"] not in FA.ESTADOS: mal.append(f"`factor.estado` desconocido: {f['estado']}")
@@ -132,12 +133,27 @@ def asentar_current(L: dict[str, Any], carpeta: str, root: Path) -> bool:
     cambio = t != p.read_text(encoding="utf-8"); p.write_text(t, encoding="utf-8", newline="\n"); return cambio
 
 
+def precargar(L: dict[str, Any], d: Path) -> dict[str, Any]:
+    """Completa lo mecánico (tablas, frecuencia, episodios, K68, familia) cuando la corrida usó `edgelab.sdk.regla_fija`. La lectura queda para el agente."""
+    R = json.loads((d / "RESULTADO.json").read_text(encoding="utf-8")); pre = (d / "PREREGISTRO.md").read_text(encoding="utf-8"); D = R.get("DESC")
+    k68 = re.search(r"^K68: (.+)$", pre, re.M); tool = f"tools/{d.name}.py"; L = dict(L, campania=d.name.upper(), familia=d.name.upper())
+    if k68: L["k68"] = k68[1]
+    if (d.parents[2] / tool).exists(): L["herramientas"] = [tool]
+    if not (isinstance(D, dict) and isinstance(R.get("epoca"), dict) and all(isinstance(x, dict) and "p_placebo" in x for x in D.values())): return L
+    cols = (("Ops", "ops", ""), ("Bruto", "bruto", ""), ("Costo", "costo", ""), ("Neto", "neto", ""), ("Sharpe", "sharpe", ""), ("p", "p", " :.3f"), ("p placebo", "p_placebo", " :.3f"))
+    tab = lambda b: dict(titulo=f"{b}, en R por operación", encabezado=["Regla", *(c[0] for c in cols)], filas=[[k, *(f"{{{{{b}/{k}/{c}{f}}}}}" for _, c, f in cols)] for k in R[b]])
+    L["tablas"] = [tab(b) for b in ("DESC", "REP") if R.get(b)]
+    L["tablas"].append(dict(titulo="Por época", encabezado=["Regla", "Años", "Ops", "Bruto", "Neto", "t"], filas=[[k, e, *(f"{{{{epoca/{k}/{e}/{c}}}}}" for c in ("ops", "bruto", "neto", "t"))] for k, x in R["epoca"].items() for e in x]))
+    L["frecuencia"] = "; ".join(f"{k} {{{{DESC/{k}/ops_mes}}}} operaciones por mes" for k in D) + "."
+    L["episodios"] = " ".join(f"{k}: {{{{episodios/{k}}}}}" for k in R["episodios"]); L["diagnostico"] = f"{len(D)} reglas fijas, sin grilla: cero perillas elegidas."; return L
+
+
 def cerrar(camp_id: str, root: Path | None = None) -> dict[str, Any]:
     base = Path(root) if root else ROOT; rel = f"docs/research/{camp_id}"; d = base / rel; lec = d / "LECTURA.json"
     if not (d / "PREREGISTRO.md").exists(): raise SystemExit(f"{rel}: no hay PREREGISTRO.md; una campaña sin pre-registro no se cierra por acá")
     if not (d / "RESULTADO.json").exists(): raise SystemExit(f"{rel}: falta RESULTADO.json (la corrida no terminó)")
     if not lec.exists():
-        lec.write_text(json.dumps(plantilla(camp_id.upper()), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        lec.write_text(json.dumps(precargar(plantilla(camp_id.upper()), d), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         return dict(estado="FALTA_LECTURA", lectura=f"{rel}/LECTURA.json", citables=rutas_citables(json.loads((d / "RESULTADO.json").read_text(encoding="utf-8"))))
     cruda = json.loads(lec.read_text(encoding="utf-8")); mal = validar(cruda, base)
     if mal: raise SystemExit("LECTURA.json incompleta:\n  - " + "\n  - ".join(mal))

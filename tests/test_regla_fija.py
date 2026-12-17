@@ -41,3 +41,11 @@ def test_residuo_es_causal_y_el_par_paga_dos_costos():
     x = MC.residuo(A, B, 1, 2); assert abs(x.beta.median() - 2) < 0.05 and x.e.std() < 15 and len(x) == n - MC.VENTANA_BETA
     A.loc[n - 1, 2] = 500.0; assert MC.residuo(A, B, 1, 2).beta.iloc[-1] == x.beta.iloc[-1]
     assert MC.costo_pb("SI", 30.0, "GC", 2000.0, 1.5) == pytest.approx(MC.costo_pb("SI", 30.0) + 1.5 * MC.costo_pb("GC", 2000.0))
+
+
+def test_el_cierre_precarga_lo_mecanico(tmp_path, monkeypatch):
+    from edgelab.sdk import cierre_campana as CC
+    d = _campania(tmp_path, monkeypatch); (d / "PREREGISTRO.md").write_text("x\nK68: excluye.\n", encoding="utf-8"); RF.correr(d, lambda: {"BUENA": _ops(0.5)}); CC.cerrar(d.name, tmp_path)
+    L = json.loads((d / "LECTURA.json").read_text(encoding="utf-8")); c = CC._recorrer({k: L[k] for k in ("tablas", "k68", "episodios", "frecuencia")}, lambda s: CC.citar(s, d))
+    assert [t["titulo"][:4] for t in L["tablas"]] == ["DESC", "REP,", "Por "] and c["k68"] == "excluye." and "BUENA" in c["episodios"] and "{{" not in json.dumps(c["tablas"])
+    assert any("veredicto" in m for m in CC.validar(L, tmp_path))          # lo que es criterio sigue faltando

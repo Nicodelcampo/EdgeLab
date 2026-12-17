@@ -66,5 +66,24 @@ def markdown(libro: Path = LIBRO) -> str:
     return "\n".join(L)
 
 
+ABREVIATURAS = (("\n  - Efecto: ", " ¦E "), ("\n  - Dónde: ", " ¦D "), ("\n  - Siguiente: ", " ¦S "), ("\n  - Evidencia: ", " ¦V "),
+                ("`docs/research/", "`§/"), ("/RESULTADO.md`", "/¶`"))
+LEYENDA = "Abreviado sin pérdida: ¦E efecto, ¦D dónde, ¦S siguiente, ¦V evidencia, §/ = docs/research/, ¶ = RESULTADO.md.\n"
+
+
+def compacto(md: str) -> str:
+    """El mismo documento con etiquetas y rutas abreviadas, para el contexto de los agentes: lo aprendido no se recorta, se escribe más corto."""
+    if any(c in md for c in "¦§¶"): return md                     # el texto ya usa esos signos: no se podría volver atrás, va entero
+    for a, b in ABREVIATURAS: md = md.replace(a, b)
+    return LEYENDA + md
+
+
+def expandir(txt: str) -> str:
+    if not txt.startswith(LEYENDA): return txt
+    txt = txt[len(LEYENDA):]
+    for a, b in reversed(ABREVIATURAS): txt = txt.replace(b, a)
+    return txt
+
+
 def escribir() -> None:
     SALIDA.write_text(markdown(), encoding="utf-8")

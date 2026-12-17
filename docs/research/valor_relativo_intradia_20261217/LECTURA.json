@@ -1,0 +1,204 @@
+{
+ "titulo": "Valor relativo intradía: plata contra oro y euro contra libra",
+ "fecha": "2026-12-17",
+ "campania": "VALOR_RELATIVO_INTRADIA_20261217",
+ "familia": "VALOR_RELATIVO_INTRADIA_20261217",
+ "veredicto": "{{veredicto}}: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer",
+ "gana": "No. Neto por operación: plata/oro {{DESC/PLATA_ORO_NOCHE/neto}} y {{DESC/PLATA_ORO_MANANA/neto}} R; euro/libra {{DESC/EURO_LIBRA_NOCHE/neto}} y {{DESC/EURO_LIBRA_MANANA/neto}} R.",
+ "de_donde": "De nada que se pueda cobrar: el bruto es casi cero ({{DESC/PLATA_ORO_NOCHE/bruto}}, {{DESC/PLATA_ORO_MANANA/bruto}}, {{DESC/EURO_LIBRA_NOCHE/bruto}} y {{DESC/EURO_LIBRA_MANANA/bruto}} R) y las dos patas cuestan entre {{DESC/EURO_LIBRA_NOCHE/costo}} y {{DESC/PLATA_ORO_NOCHE/costo}} R. Ir en contra de un desvío grande no rinde de forma distinguible más que hacerlo un día cualquiera.",
+ "tablas": [
+  {
+   "titulo": "DESC, en R por operación",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Sharpe",
+    "p",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "PLATA_ORO_NOCHE",
+     "{{DESC/PLATA_ORO_NOCHE/ops}}",
+     "{{DESC/PLATA_ORO_NOCHE/bruto}}",
+     "{{DESC/PLATA_ORO_NOCHE/costo}}",
+     "{{DESC/PLATA_ORO_NOCHE/neto}}",
+     "{{DESC/PLATA_ORO_NOCHE/sharpe}}",
+     "{{DESC/PLATA_ORO_NOCHE/p :.3f}}",
+     "{{DESC/PLATA_ORO_NOCHE/p_placebo :.3f}}"
+    ],
+    [
+     "PLATA_ORO_MANANA",
+     "{{DESC/PLATA_ORO_MANANA/ops}}",
+     "{{DESC/PLATA_ORO_MANANA/bruto}}",
+     "{{DESC/PLATA_ORO_MANANA/costo}}",
+     "{{DESC/PLATA_ORO_MANANA/neto}}",
+     "{{DESC/PLATA_ORO_MANANA/sharpe}}",
+     "{{DESC/PLATA_ORO_MANANA/p :.3f}}",
+     "{{DESC/PLATA_ORO_MANANA/p_placebo :.3f}}"
+    ],
+    [
+     "EURO_LIBRA_NOCHE",
+     "{{DESC/EURO_LIBRA_NOCHE/ops}}",
+     "{{DESC/EURO_LIBRA_NOCHE/bruto}}",
+     "{{DESC/EURO_LIBRA_NOCHE/costo}}",
+     "{{DESC/EURO_LIBRA_NOCHE/neto}}",
+     "{{DESC/EURO_LIBRA_NOCHE/sharpe}}",
+     "{{DESC/EURO_LIBRA_NOCHE/p :.3f}}",
+     "{{DESC/EURO_LIBRA_NOCHE/p_placebo :.3f}}"
+    ],
+    [
+     "EURO_LIBRA_MANANA",
+     "{{DESC/EURO_LIBRA_MANANA/ops}}",
+     "{{DESC/EURO_LIBRA_MANANA/bruto}}",
+     "{{DESC/EURO_LIBRA_MANANA/costo}}",
+     "{{DESC/EURO_LIBRA_MANANA/neto}}",
+     "{{DESC/EURO_LIBRA_MANANA/sharpe}}",
+     "{{DESC/EURO_LIBRA_MANANA/p :.3f}}",
+     "{{DESC/EURO_LIBRA_MANANA/p_placebo :.3f}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por época",
+   "encabezado": [
+    "Regla",
+    "Años",
+    "Ops",
+    "Bruto",
+    "Neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "PLATA_ORO_NOCHE",
+     "2008-2014",
+     "{{epoca/PLATA_ORO_NOCHE/2008-2014/ops}}",
+     "{{epoca/PLATA_ORO_NOCHE/2008-2014/bruto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2008-2014/neto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2008-2014/t}}"
+    ],
+    [
+     "PLATA_ORO_NOCHE",
+     "2015-2021",
+     "{{epoca/PLATA_ORO_NOCHE/2015-2021/ops}}",
+     "{{epoca/PLATA_ORO_NOCHE/2015-2021/bruto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2015-2021/neto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2015-2021/t}}"
+    ],
+    [
+     "PLATA_ORO_NOCHE",
+     "2022-2026",
+     "{{epoca/PLATA_ORO_NOCHE/2022-2026/ops}}",
+     "{{epoca/PLATA_ORO_NOCHE/2022-2026/bruto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2022-2026/neto}}",
+     "{{epoca/PLATA_ORO_NOCHE/2022-2026/t}}"
+    ],
+    [
+     "PLATA_ORO_MANANA",
+     "2008-2014",
+     "{{epoca/PLATA_ORO_MANANA/2008-2014/ops}}",
+     "{{epoca/PLATA_ORO_MANANA/2008-2014/bruto}}",
+     "{{epoca/PLATA_ORO_MANANA/2008-2014/neto}}",
+     "{{epoca/PLATA_ORO_MANANA/2008-2014/t}}"
+    ],
+    [
+     "PLATA_ORO_MANANA",
+     "2015-2021",
+     "{{epoca/PLATA_ORO_MANANA/2015-2021/ops}}",
+     "{{epoca/PLATA_ORO_MANANA/2015-2021/bruto}}",
+     "{{epoca/PLATA_ORO_MANANA/2015-2021/neto}}",
+     "{{epoca/PLATA_ORO_MANANA/2015-2021/t}}"
+    ],
+    [
+     "PLATA_ORO_MANANA",
+     "2022-2026",
+     "{{epoca/PLATA_ORO_MANANA/2022-2026/ops}}",
+     "{{epoca/PLATA_ORO_MANANA/2022-2026/bruto}}",
+     "{{epoca/PLATA_ORO_MANANA/2022-2026/neto}}",
+     "{{epoca/PLATA_ORO_MANANA/2022-2026/t}}"
+    ],
+    [
+     "EURO_LIBRA_NOCHE",
+     "2008-2014",
+     "{{epoca/EURO_LIBRA_NOCHE/2008-2014/ops}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2008-2014/bruto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2008-2014/neto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2008-2014/t}}"
+    ],
+    [
+     "EURO_LIBRA_NOCHE",
+     "2015-2021",
+     "{{epoca/EURO_LIBRA_NOCHE/2015-2021/ops}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2015-2021/bruto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2015-2021/neto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2015-2021/t}}"
+    ],
+    [
+     "EURO_LIBRA_NOCHE",
+     "2022-2026",
+     "{{epoca/EURO_LIBRA_NOCHE/2022-2026/ops}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2022-2026/bruto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2022-2026/neto}}",
+     "{{epoca/EURO_LIBRA_NOCHE/2022-2026/t}}"
+    ],
+    [
+     "EURO_LIBRA_MANANA",
+     "2008-2014",
+     "{{epoca/EURO_LIBRA_MANANA/2008-2014/ops}}",
+     "{{epoca/EURO_LIBRA_MANANA/2008-2014/bruto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2008-2014/neto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2008-2014/t}}"
+    ],
+    [
+     "EURO_LIBRA_MANANA",
+     "2015-2021",
+     "{{epoca/EURO_LIBRA_MANANA/2015-2021/ops}}",
+     "{{epoca/EURO_LIBRA_MANANA/2015-2021/bruto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2015-2021/neto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2015-2021/t}}"
+    ],
+    [
+     "EURO_LIBRA_MANANA",
+     "2022-2026",
+     "{{epoca/EURO_LIBRA_MANANA/2022-2026/ops}}",
+     "{{epoca/EURO_LIBRA_MANANA/2022-2026/bruto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2022-2026/neto}}",
+     "{{epoca/EURO_LIBRA_MANANA/2022-2026/t}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Un desvío grande entre mercados ligados es información que queda en el precio, no presión pasajera que se deshace en seis horas.",
+  "Al revés tampoco sirve: el bruto más negativo es {{DESC/PLATA_ORO_MANANA/bruto}} R y no cubre el costo.",
+  "ZN contra ZB se descartó antes de pre-registrar: con las dos patas, el costo se lleva casi todo el movimiento de la diferencia (`python -m edgelab movimiento ZB:ZN --ventana 10:00-15:55`)."
+ ],
+ "limites": [
+  "Una sola hora de señal y una sola salida; no se buscaron otras.",
+  "Beta de 120 sesiones; no se probó cointegración.",
+  "El redondeo a contratos enteros no se cobró: empeoraría el resultado."
+ ],
+ "frecuencia": "PLATA_ORO_NOCHE {{DESC/PLATA_ORO_NOCHE/ops_mes}} operaciones por mes; PLATA_ORO_MANANA {{DESC/PLATA_ORO_MANANA/ops_mes}} operaciones por mes; EURO_LIBRA_NOCHE {{DESC/EURO_LIBRA_NOCHE/ops_mes}} operaciones por mes; EURO_LIBRA_MANANA {{DESC/EURO_LIBRA_MANANA/ops_mes}} operaciones por mes.",
+ "diagnostico": "4 reglas fijas, sin grilla: cero perillas elegidas.",
+ "k68": "excluye — sesiones con empalme en cualquiera de las dos patas afuera.",
+ "herramientas": [
+  "tools/valor_relativo_intradia_20261217.py"
+ ],
+ "factor": {
+  "id": "F-VALOR-RELATIVO-INTRADIA",
+  "estado": "NO_REPETIR",
+  "factor": "Ir en contra del desvío intradía entre mercados ligados (plata/oro, euro/libra; ZN/ZB descartado por costo) no paga: la diferencia no vuelve en el día y se pagan dos patas",
+  "efecto": "DESC bruto {{DESC/PLATA_ORO_MANANA/bruto}} a {{DESC/PLATA_ORO_NOCHE/bruto}} R contra costo {{DESC/EURO_LIBRA_NOCHE/costo}} a {{DESC/PLATA_ORO_NOCHE/costo}} R",
+  "donde": "M1 NT8 2007–2026, DESC A5",
+  "siguiente": "No probar más horas ni umbrales en estos pares. Todo par nuevo pasa primero por `python -m edgelab movimiento`"
+ },
+ "medido": "plata/oro y euro/libra contra el desvío de la mañana, salida 15:55 NY: netos {{DESC/PLATA_ORO_NOCHE/neto}}, {{DESC/PLATA_ORO_MANANA/neto}}, {{DESC/EURO_LIBRA_NOCHE/neto}} y {{DESC/EURO_LIBRA_MANANA/neto}} R; no pasa DESC.",
+ "no_medido": [
+  "Valor relativo a varios días entre materias primas ligadas (petróleo, gas, metales): no sirve para cuentas que exigen cerrar en el día."
+ ],
+ "episodios": "PLATA_ORO_NOCHE: {{episodios/PLATA_ORO_NOCHE}} PLATA_ORO_MANANA: {{episodios/PLATA_ORO_MANANA}} EURO_LIBRA_NOCHE: {{episodios/EURO_LIBRA_NOCHE}} EURO_LIBRA_MANANA: {{episodios/EURO_LIBRA_MANANA}}"
+}

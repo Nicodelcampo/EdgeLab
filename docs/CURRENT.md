@@ -3,7 +3,10 @@
 **Fecha:** 2026-12-17
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
 **Corte:** 2026-12-17
-**Último cambio de estado (2026-12-15):** CI reparado; XS_TAKER_FLOW_7D_DB pasa a pista con peso 0; todo IBS comparte un tope de riesgo
+**Último cambio de estado (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
+intradía independiente del IBS sin nada operable (yen en días de pago, gas tras inventarios, valor relativo). Spread medido de ZN, ZB, CL, NG, HG y
+SI. EdgeLab suma `movimiento` (costo contra movimiento antes de gastar pruebas) y `edgelab.sdk.regla_fija` (mide, decide y guarda).
+**Anterior (2026-12-15):** CI reparado; XS_TAKER_FLOW_7D_DB pasa a pista con peso 0; todo IBS comparte un tope de riesgo
 del 1 %; el IBS en ETF le gana al control de exposición pero exige operar al cierre (`docs/research/ibs_ejecucion_real_20261215/RESULTADO.md`);
 mapa de canastas por prop en `docs/research/PROPS_ALTERNATIVAS_20261215.md`. Siguen 0 edges promovidos.
 **Anterior (2026-12-11):** plan de Nico en `docs/research/HANDOFF_PLAN_NICO_20261211.md`: búsqueda a ciegas congelada
@@ -17,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Gas natural a favor del movimiento tras el informe de inventarios, con spread medido: NO_PASA_DESC: ninguna de las dos reglas paga el costo con claridad. REP queda sin leer (`docs/research/ng_eia_continuacion_20261217/RESULTADO.md`)
 - 2026-12-17 · EN_SEGUIMIENTO · Gotobi en USDJPY: compra hacia el fixing de Tokio en días de pago, con bid/ask real: REPLICA según el criterio fijado, pero no se opera: la ganancia está en 2016–2021 y desde 2022 es casi cero. La versión que cierra dentro del día no pasa DESC (`docs/research/gotobi_usdjpy_20261217/RESULTADO.md`)
 - 2026-12-16 · PISTA_VIVA · Auditoría de XS_TAKER_FLOW_7D_DB: universo, funding, deriva y episodios: SATELITE_POSIBLE: pasa todas las condiciones fijadas. El funding no juega en contra, suma. Eso habilita un satélite chico, no lo confirma: son días ya usados para elegir la señal y al lado de CRIPTO_COMBO agrega poco (`docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`)

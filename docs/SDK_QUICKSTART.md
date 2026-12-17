@@ -19,6 +19,8 @@ Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos 
 - `python -m edgelab inicio` — primer comando de la sesión: qué requiere atención, campañas contadas sin cerrar y pistas vivas.
 - `python -m edgelab buscar "<idea>"` — antecedentes (incluidas ramas abiertas) y código del repo que ya lo hace.
 - `python -m edgelab puerta <id>` — puerta previa a la corrida.
+- `python -m edgelab movimiento SI:GC --ventana 10:00-15:55` (antes de pre-registrar una idea intradía: movimiento contra costo, de un mercado o un par, sin mirar ganancias ni gastar pruebas)
+- `edgelab.sdk.regla_fija.correr(carpeta, operaciones)` — reglas fijas: el agente escribe `operaciones()` (una fila por operación) y EdgeLab mide, aplica BH, placebo, costo, REP, época y episodios. `cerrar` precarga tablas y frecuencia desde ahí.
 - `python -m edgelab cuenta <serie.csv.gz> --col <neto> --minimo <min_dia> --plan FTMO_DOS_PASOS` — cuentas prop por saldo. Firma nueva = una entrada en `config/propfirms/cuentas_saldo_fijo.json`, no otro simulador.
 - `python -m edgelab cerrar <id> --commit` — la primera vez crea `LECTURA.json`; completada, arma `RESULTADO.md` con los números citados (`{{prueba/sharpe}}`), el factor, MEDIDO/NO MEDIDO, índices, tests y commit.
 - `python -m edgelab doctor-datos` — audita disponibilidad de los 13 datasets de [datasets_locales.json](../config/datasets_locales.json) sin tocar rutas selladas.

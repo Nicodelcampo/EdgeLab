@@ -2011,3 +2011,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Gotobi en cruces del yen (EURJPY, GBPJPY, AUDJPY). <!-- cierre:GOTOBI_USDJPY_20261217 -->
 - **MEDIDO (2026-12-17):** NG_EIA_CONTINUACION_20261217: continuación del gas tras el informe EIA con spread medido: −0,0252 R y, con movimiento grande, 0,0344 R; no pasa DESC. `ng_eia_continuacion_20261217/RESULTADO.md`. <!-- cierre:NG_EIA_CONTINUACION_20261217 -->
 - **NO MEDIDO:** Gas natural con la sorpresa del informe contra el consenso (falta la serie). <!-- cierre:NG_EIA_CONTINUACION_20261217 -->
+- **MEDIDO (2026-12-17):** VALOR_RELATIVO_INTRADIA_20261217: plata/oro y euro/libra contra el desvío de la mañana, salida 15:55 NY: netos −0,253, −0,3984, −0,294 y −0,1794 R; no pasa DESC. `valor_relativo_intradia_20261217/RESULTADO.md`. <!-- cierre:VALOR_RELATIVO_INTRADIA_20261217 -->
+- **NO MEDIDO:** Valor relativo a varios días entre materias primas ligadas (petróleo, gas, metales): no sirve para cuentas que exigen cerrar en el día. <!-- cierre:VALOR_RELATIVO_INTRADIA_20261217 -->

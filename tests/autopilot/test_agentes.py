@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from edgelab.autopilot import agentes as A, contexto as C
+from edgelab.research.factores import expandir
 from edgelab.autopilot.roles import ROLES, sanitize
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,7 +46,7 @@ def test_nucleo_completo_entra_y_pasa_el_saneado():
         for clave, ruta, quien in C.NUCLEO_FUENTES:
             f = ROOT / ruta
             if f.exists() and (quien == "todos" or (quien == "diseño" and r in C.ROLES_DISENO) or (quien == "codigo" and r == "programador")):
-                assert n[clave] == C.redactar(f.read_text(encoding="utf-8")), f"{clave} recortado para {r}"
+                assert expandir(n[clave]) == C.redactar(f.read_text(encoding="utf-8")), f"{clave} recortado para {r}"
         assert len(json.dumps(n, ensure_ascii=False)) < 0.75 * A.rol(r)["contexto_max_chars"], f"el núcleo de {r} deja < 25 % para la tarea"
 
 

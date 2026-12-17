@@ -22,7 +22,8 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/foundation/test_product_registry.py", "tests/research/test_canastas_vigentes.py",
          "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
          "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py",
-         "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/test_estado_rama.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py"]   # frecuencia y diagnóstico (2026-12-08)
+         "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/test_estado_rama.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py",
+         "tests/test_current_md.py", "tests/test_regla_fija.py", "tests/autopilot/test_agentes.py"]   # frecuencia y diagnóstico (2026-12-08)
 
 # Los hijos escriben en UTF-8 aunque la consola de Windows sea cp1252 (2026-12-16: un generador caía por una flecha y el cierre moría sin decir por qué).
 SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
