@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · NO_REPETIR · Deriva posterior al FOMC en bonos y euro: seguir la reacción 10 sesiones no paga: NO_PASA_DESC: BONOS neto −0,1222 R (t mensual −1,23), EURO −0,111 R (t −0,81). No se abre REP. (`docs/research/post_fomc_deriva_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Deriva de índices US en la apertura europea tras una venta: el efecto existe pero se apagó y no paga el micro: NO_PASA_DESC: las dos reglas dan neto negativo en DESC (VENTA_DIA −0,0961 R, t mensual −2,41; VENTA_ULTIMA_HORA −0,0921 R, t −2,7). No se abre REP. (`docs/research/deriva_apertura_europea_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · S3 (rebote tras liquidación, cripto 1 h) en la réplica ampliada: NO_REPLICA: P1 da t −0,62 (p una cola 0,732) contra el umbral 1,2816, y el bruto no cubre el costo. P2 (aporte al combo) no se prueba por secuencia fija. (`docs/research/cripto_s3_rep_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Valor relativo intradía: plata contra oro y euro contra libra: NO_PASA_DESC: las cuatro reglas pierden. La diferencia de la mañana no vuelve en el día. REP queda sin leer (`docs/research/valor_relativo_intradia_20261217/RESULTADO.md`)

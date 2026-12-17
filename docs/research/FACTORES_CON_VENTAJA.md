@@ -1325,7 +1325,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (146)
+## NO_REPETIR (147)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1349,6 +1349,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: deriva_apertura_europea_20261217 (NT8 M1 ES/NQ/YM/RTY)
   - Siguiente: No probar otras ventanas ni umbrales: el bruto reciente es ≈ 0. Junto con F-EOD-MOM-M1-FRICCION, las dos candidatas intradía del DR1 quedan cerradas
   - Evidencia: `docs/research/deriva_apertura_europea_20261217/RESULTADO.md`
+- **Continuación de 10 sesiones de la reacción 13:55–15:15 NY al comunicado del FOMC en ZN/ZB y 6E (Brooks, Katz y Lustig)** (`F-POST-FOMC-CONTINUACION-NO`, 2026-12-17, POST_FOMC_DERIVA_20261217)
+  - Efecto: DESC 2007–2026: bonos −0,1222 R (t −1,23), euro −0,111 R; peor que el placebo de miércoles
+  - Dónde: post_fomc_deriva_20261217 (NT8 M1 ZN, ZB, 6E)
+  - Siguiente: No repetir con la reacción del precio. Sólo se retoma si hay sorpresa de tasas medida (fed funds futures) como variable
+  - Evidencia: `docs/research/post_fomc_deriva_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

@@ -1,0 +1,43 @@
+{
+ "titulo": "Deriva posterior al FOMC en bonos y euro: seguir la reacción 10 sesiones no paga",
+ "fecha": "2026-12-17",
+ "campania": "POST_FOMC_DERIVA_20261217",
+ "familia": "POST_FOMC_DERIVA",
+ "veredicto": "{{veredicto}}: BONOS neto {{DESC/BONOS/neto}} R (t mensual {{DESC/BONOS/t_mes}}), EURO {{DESC/EURO/neto}} R (t {{DESC/EURO/t_mes}}). No se abre REP.",
+ "gana": "No. Bruto negativo en los dos grupos ({{DESC/BONOS/bruto}} y {{DESC/EURO/bruto}} R) con costo de apenas {{DESC/BONOS/costo}} y {{DESC/EURO/costo}} R.",
+ "de_donde": "De ninguna continuación: seguir la reacción del FOMC rinde menos que seguir la misma ventana un miércoles cualquiera (placebo {{DESC/BONOS/placebo_neto}} y {{DESC/EURO/placebo_neto}} R; p {{DESC/BONOS/p_placebo}} y {{DESC/EURO/p_placebo}}). Por época, bonos 2015–2021 {{epoca/BONOS/2015-2021/neto}} R y 2022–2026 {{epoca/BONOS/2022-2026/neto}} R.",
+ "tablas": [
+  {
+   "titulo": "DESC A5, R por operación (1 R = desvío de 10 sesiones)",
+   "encabezado": ["Grupo", "Ops", "Bruto", "Costo", "Neto", "t mensual", "Placebo neto", "p placebo"],
+   "filas": [
+    ["BONOS (ZN, ZB)", "{{DESC/BONOS/ops}}", "{{DESC/BONOS/bruto}}", "{{DESC/BONOS/costo}}", "{{DESC/BONOS/neto}}", "{{DESC/BONOS/t_mes}}", "{{DESC/BONOS/placebo_neto}}", "{{DESC/BONOS/p_placebo}}"],
+    ["EURO (6E)", "{{DESC/EURO/ops}}", "{{DESC/EURO/bruto}}", "{{DESC/EURO/costo}}", "{{DESC/EURO/neto}}", "{{DESC/EURO/t_mes}}", "{{DESC/EURO/placebo_neto}}", "{{DESC/EURO/p_placebo}}"]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La continuación publicada (Brooks, Katz y Lustig) no aparece en futuros con la reacción de 13:55–15:15: en 2015–2021 la reacción incluso se revierte.",
+  "Bonos 2022–2026 da positivo con 34 operaciones; es una época elegida al mirar y no se lleva a candidata.",
+  "El costo no es el problema (≈ 0,01–0,03 R): falta bruto."
+ ],
+ "limites": [
+  "Reacción medida con el precio del propio futuro, no con la sorpresa de tasas (fed funds futures), que es la variable del paper.",
+  "REP no leída: la potencia era ≈ 25 %."
+ ],
+ "episodios": "BONOS: {{episodios/BONOS}}",
+ "frecuencia": "{{DESC/BONOS/ops_mes}} operaciones por mes en bonos.",
+ "diagnostico": "dos reglas fijas, cero perillas.",
+ "k68": "excluye — eventos con empalme entre la entrada y la salida.",
+ "herramientas": ["tools/post_fomc_deriva_20261217.py"],
+ "medido": "Seguir 10 sesiones la reacción al FOMC: bonos {{DESC/BONOS/neto}} R, euro {{DESC/EURO/neto}} R en DESC; no pasa.",
+ "no_medido": ["La versión con sorpresa de tasas medida en futuros de fed funds (dato no disponible localmente)."],
+ "factor": {
+  "id": "F-POST-FOMC-CONTINUACION-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Continuación de 10 sesiones de la reacción 13:55–15:15 NY al comunicado del FOMC en ZN/ZB y 6E (Brooks, Katz y Lustig)",
+  "efecto": "DESC 2007–2026: bonos {{DESC/BONOS/neto}} R (t {{DESC/BONOS/t_mes}}), euro {{DESC/EURO/neto}} R; peor que el placebo de miércoles",
+  "donde": "post_fomc_deriva_20261217 (NT8 M1 ZN, ZB, 6E)",
+  "siguiente": "No repetir con la reacción del precio. Sólo se retoma si hay sorpresa de tasas medida (fed funds futures) como variable"
+ }
+}

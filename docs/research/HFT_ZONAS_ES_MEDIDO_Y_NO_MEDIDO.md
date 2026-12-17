@@ -2017,3 +2017,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Aporte de S3 al CRIPTO_COMBO (P2): no se midió por secuencia fija. <!-- cierre:CRIPTO_S3_REP_20261217 -->
 - **MEDIDO (2026-12-17):** DERIVA_APERTURA_EUROPEA_20261217: Deriva de la apertura europea tras una venta, ES/NQ/YM/RTY con costo de micros: neto −0,0961 R (t −2,41) en DESC; bruto 2022–2026 −0,0217 R. No pasa DESC. `deriva_apertura_europea_20261217/RESULTADO.md`. <!-- cierre:DERIVA_APERTURA_EUROPEA_20261217 -->
 - **NO MEDIDO:** Spread nocturno real de ES, NQ e YM a las 01:30–03:30 NY. <!-- cierre:DERIVA_APERTURA_EUROPEA_20261217 -->
+- **MEDIDO (2026-12-17):** POST_FOMC_DERIVA_20261217: Seguir 10 sesiones la reacción al FOMC: bonos −0,1222 R, euro −0,111 R en DESC; no pasa. `post_fomc_deriva_20261217/RESULTADO.md`. <!-- cierre:POST_FOMC_DERIVA_20261217 -->
+- **NO MEDIDO:** La versión con sorpresa de tasas medida en futuros de fed funds (dato no disponible localmente). <!-- cierre:POST_FOMC_DERIVA_20261217 -->

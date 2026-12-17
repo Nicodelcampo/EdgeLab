@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-467 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+468 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -354,6 +354,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `PICOS_DEFENDIDOS_ES` | 2026-11-19 | DOBLE_RETROCESO_ES | 414740 | 1 | PICOS-DEFENDIDOS-ES: SIN_CANDIDATAS | F-PICOS-DEFENDIDOS-ES-REFUTADA (NO_REPETIR) | `agente`, `picos_defendidos_20261119` |
 | `PICOS_DEFENDIDOS_NQ` | 2026-11-19 | DOBLE_RETROCESO_NQ | 414728 | 1 | — | F-PICOS-DEFENDIDOS-ES-REFUTADA (NO_REPETIR) | `agente`, `picos_defendidos_20261119` |
 | `PISO_RIESGO_FRICCION` | 2026-11-04 | — | 3 | — | — | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `POST_FOMC_DERIVA` |  | — | 2 | — | — | — | — |
 | `PRE2006_IBS_TEMPORADA` |  | — | 20 | — | — | — | — |
 | `PRERANGE_BASE_CFD_ES` | 2026-11-01 | PRERANGE_ZONAS_ES, PRERANGE_HFT_ES | 577 | 2 | PRERANGE-BASE-ES-R: PISTAS_VIVAS; PRERANGE-BASE-ES: SIN_CANDIDATAS | — | `prerange_base_20261101`, `relanzamiento_R_20261102` |
 | `PRERANGE_BASE_CFD_NQ` | 2026-11-01 | PRERANGE_ZONAS_NQ, PRERANGE_HFT_NQ | 579 | 2 | PRERANGE-BASE-NQ-R: PISTAS_VIVAS; PRERANGE-BASE-NQ: PISTAS_VIVAS | — | `prerange_base_20261101`, `relanzamiento_R_20261102` |
