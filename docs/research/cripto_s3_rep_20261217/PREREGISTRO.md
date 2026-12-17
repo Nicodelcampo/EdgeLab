@@ -68,3 +68,7 @@ Episodios: se reporta el número de eventos por tramo y por mes; un mes sin even
 Corregido en la herramienta, antes de lanzar y sin ningún resultado visto: el resumen final se recalculaba después del bucle del DESC y
 perdía el placebo de momento y el número de símbolos; ahora se conservan, y el desglose por tramo informa sus meses. No cambia la regla,
 los días, el universo ni el costo.
+
+## Corrida (2026-12-17)
+Autorizada por Nico en chat («Si, lanzala en Kaggle»). Cuaderno `nicobuttaro/edgelab-cripto-s3-rep-20261217` v1 (kernel 152906530),
+con internet, texto generado por `python tools/kaggle_cripto_s3_rep_20261217.py` en el commit 12437b227. Se lee una sola vez.
