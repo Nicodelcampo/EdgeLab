@@ -93,3 +93,14 @@ def test_todo_comando_del_cli_esta_en_el_mapa():
 
 def test_salidas_de_los_indices_existen():
     assert all((ROOT / s).is_file() for s in json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["salidas"])
+
+
+def test_cierre_pone_current_al_dia(tmp_path):
+    _repo(tmp_path); c = tmp_path / "docs/CURRENT.md"; c.write_text("# C\n\n**Fecha:** 2026-01-01\n**Corte:** 2026-01-01\n\n## Viejo\nx\n", encoding="utf-8")
+    CC.cerrar("demo_20261216", tmp_path); a = c.read_text(encoding="utf-8"); CC.cerrar("demo_20261216", tmp_path)
+    assert a.count("demo_20261216/RESULTADO.md") == 1 and "2026-01-01" not in a and "## Viejo" in a and c.read_text(encoding="utf-8") == a
+
+
+def test_regla_apagada_exige_episodios(tmp_path):
+    _repo(tmp_path, veredicto="se apagó en 2022")
+    with pytest.raises(SystemExit, match="episodios"): CC.cerrar("demo_20261216", tmp_path)

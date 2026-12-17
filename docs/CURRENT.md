@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-15
+**Fecha:** 2026-12-17
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-15
+**Corte:** 2026-12-17
 **Último cambio de estado (2026-12-15):** CI reparado; XS_TAKER_FLOW_7D_DB pasa a pista con peso 0; todo IBS comparte un tope de riesgo
 del 1 %; el IBS en ETF le gana al control de exposición pero exige operar al cierre (`docs/research/ibs_ejecucion_real_20261215/RESULTADO.md`);
 mapa de canastas por prop en `docs/research/PROPS_ALTERNATIVAS_20261215.md`. Siguen 0 edges promovidos.
@@ -13,6 +13,14 @@ v2, v3 y B fuera de lo vigente por refutadas.
 este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son historia: ver más abajo.
 **Referente:** `docs/NORTH_STAR.md` · sha256 del cuerpo `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
 · enmiendas firmadas en `docs/incidents/` (HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6) · resumen generado en `docs/ESTADO_VIVO.md`.
+
+## Últimos cierres (los escribe `python -m edgelab cerrar`)
+
+<!-- cierres:inicio -->
+- 2026-12-17 · EN_SEGUIMIENTO · Gotobi en USDJPY: compra hacia el fixing de Tokio en días de pago, con bid/ask real: REPLICA según el criterio fijado, pero no se opera: la ganancia está en 2016–2021 y desde 2022 es casi cero. La versión que cierra dentro del día no pasa DESC (`docs/research/gotobi_usdjpy_20261217/RESULTADO.md`)
+- 2026-12-16 · PISTA_VIVA · Auditoría de XS_TAKER_FLOW_7D_DB: universo, funding, deriva y episodios: SATELITE_POSIBLE: pasa todas las condiciones fijadas. El funding no juega en contra, suma. Eso habilita un satélite chico, no lo confirma: son días ya usados para elegir la señal y al lado de CRIPTO_COMBO agrega poco (`docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`)
+- 2026-12-16 · PALANCA_DE_DISENO · IBS por sesión, PRE_FOMC y TEMPORADA en FTMO Swing: NO_APTA en FTMO. La señal aguanta los costos del CFD, pero la cuenta no: con la ventaja a la mitad casi nunca se cobra dentro del año y se pierde plata en evaluaciones (`docs/research/ftmo_swing_sin_swap_20261216/RESULTADO.md`)
+<!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)
 

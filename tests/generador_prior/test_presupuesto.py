@@ -55,10 +55,10 @@ def test_costo_evento_desvios():
     import pytest
     from edgelab import costos
     with pytest.raises(costos.CostoNoMedido):   # K33: un spread estimado no se usa sin pre-registro que lo declare
-        costo_evento_desvios("ZN", 110.0, 0.004)
+        costo_evento_desvios("6J", 0.0067, 0.004)
     with costos.estimados_permitidos("docs/research/volumen_reversion_20261211/PREREGISTRO.md"):
-        c = costo_evento_desvios("ZN", 110.0, 0.004)
-        assert abs(c - costos.friccion_rt_puntos("ZN", "base") / 110.0 / 0.004) < 1e-12 and c > 0
+        c = costo_evento_desvios("6J", 0.0067, 0.004)
+        assert abs(c - costos.friccion_rt_puntos("6J", "base") / 0.0067 / 0.004) < 1e-12 and c > 0
 
 
 def test_calibracion_solo_endurece_la_puerta():

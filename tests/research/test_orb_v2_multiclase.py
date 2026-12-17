@@ -173,12 +173,13 @@ def test_custodia_a5_holdout(monkeypatch):
 
 
 def test_friccion_k33_y_usdjpy_escala():
+    from edgelab import costos
     T = pd.DataFrame({
         "fuente": ["M1DK:LIGHTCMDUSD", "M1DK:USDJPY_M1_dukas", "M1DK:EURUSD_M1_dukas"],
         "ref": [75.0, 145.0, 1.08],
     })
     fr = AT.friccion_filas(ORB2, T)
-    assert np.isclose(fr[0], 0.03402, rtol=1e-3)
+    assert np.isclose(fr[0], costos.friccion_rt_puntos("CL"), rtol=0.02)                    # CL con spread medido (2026-12-17)
     # 6J (~1.91e-6 USD/JPY) * 145^2 ≈ 0.04015 JPY (no ~1.9e-6)
     assert 0.02 < fr[1] < 0.08
     assert np.isclose(fr[2], 0.00020796, rtol=1e-3)

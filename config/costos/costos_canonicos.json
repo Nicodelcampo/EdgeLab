@@ -7,7 +7,8 @@
   "spread": "docs/research/REFERENCIA_COSTOS_PROPS_BROKERS_20261014.md §3 (atlas-microestructura-14activos-v4, horario regular 08:30-15:00 CT, media)",
   "slippage": "asuncion declarada de Nico: 1 tick por lado (LEDGER_COSTOS_CAP3_2026-08-18.md); escenarios del contrato G3 (docs/edge_validation_contract.md)",
   "friccion_base": "REFERENCIA_COSTOS §4: spread medido + comision maxima de la tabla + 2 ticks RT",
-  "spread_estimado": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista."
+  "spread_estimado": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+  "spread_no_equity": "ZN, ZB, CL, NG, HG y SI medidos el 2026-12-17 con tools/medir_spread_ticks_nt8.py (docs/research/spread_no_equity_20261217/RESULTADO.json)"
  },
  "reglas": [
   "Un instrumento sin un componente medido NO recibe el de otro: la funcion falla (regla: no transportar costos entre instrumentos).",
@@ -182,16 +183,14 @@
    "comision_rt_usd": {
     "Topstep": 2.76
    },
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_fuente": "MEDIDO con ticks de NT8 (ZB 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)"
   },
   "CL": {
    "tick_size": 0.01,
    "tick_value_usd": 10.0,
-   "spread_ticks": 1.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 1.46,
+   "spread_fuente": "MEDIDO con ticks de NT8 (CL 09-26, 9 sesiones, 20260727–20260814, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 4.02,
     "Lucid": 4.0
@@ -216,8 +215,7 @@
    "tick_size": 0.015625,
    "tick_value_usd": 15.625,
    "spread_ticks": 1.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_fuente": "MEDIDO con ticks de NT8 (ZN 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 2.62
    },
@@ -226,9 +224,8 @@
   "HG": {
    "tick_size": 0.0005,
    "tick_value_usd": 12.5,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 1.97,
+   "spread_fuente": "MEDIDO con ticks de NT8 (HG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Topstep": 4.32,
     "Lucid": 4.6
@@ -261,9 +258,8 @@
   "SI": {
    "tick_size": 0.005,
    "tick_value_usd": 25.0,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado por Internet 2026-11-17 (pedido de Nico): 1 tick en futuros líquidos (convención de la literatura, p. ej. Da et al., 'one-tick bid-ask spreads'); 2 en los menos líquidos. NO medido: reemplazar por la medición cuando exista.",
+   "spread_ticks": 2.37,
+   "spread_fuente": "MEDIDO con ticks de NT8 (SI 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_fuente_topstep": "help.topstep.com/en/articles/8284213 (TopstepX, 2026-09-30)",
    "comision_rt_usd": {
     "Topstep": 4.32,
@@ -309,9 +305,8 @@
   "NG": {
    "tick_size": 0.001,
    "tick_value_usd": 10.0,
-   "spread_ticks": 2.0,
-   "spread_estimado": true,
-   "spread_fuente": "estimado 2026-11-30 (pedido de Nico: costos por Internet): convención del archivo, 2 ticks en los menos líquidos (NG front month suele cotizar a 1 tick en horario activo y se abre fuera de él). NO medido.",
+   "spread_ticks": 1.07,
+   "spread_fuente": "MEDIDO con ticks de NT8 (NG 09-26, 11 sesiones, 20260727–20260818, 08:30–15:00 CT, media): docs/research/spread_no_equity_20261217/RESULTADO.json",
    "comision_rt_usd": {
     "Lucid": 4.0
    },
@@ -337,8 +332,8 @@
  },
  "pendiente_de_Nico": [
   "Cuenta real y su tarifa efectiva (hasta entonces: techo = maxima de las firmas que admiten algoritmos).",
-  "Spread medido de 6B, 6J y ZB (sin medicion: la friccion falla cerrada).",
+  "Spread medido de 6J.",
   "Slippage real medido (hoy es la asuncion declarada de 1 tick por lado).",
-  "Spreads ESTIMADOS (no medidos) de 6J, ZB, CL, MCL, ZN, HG, MHG, NKD (2026-11-17): medirlos y reemplazar."
+  "Spreads ESTIMADOS (no medidos): 6J, MCL, MHG, NKD, SIL, EMD, M2K, QG. Medirlos y reemplazar."
  ]
 }

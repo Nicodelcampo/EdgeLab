@@ -24,7 +24,7 @@ def test_escenarios_y_unidades():
 
 def test_no_transporta_costos_entre_instrumentos():
     with pytest.raises(costos.CostoNoMedido):
-        costos.friccion_rt_ticks("ZB")          # spread sin medir
+        costos.friccion_rt_ticks("6J")          # spread sin medir
     with pytest.raises(costos.CostoNoMedido):
         costos.friccion_rt_ticks("EURUSD")      # spot: no está en la tabla
     assert costos.desglose("6J")["friccion_rt_ticks"] is None

@@ -72,6 +72,8 @@ def validar(L: dict[str, Any], root: Path) -> list[str]:
     mal += [f"falta `factor.{k}`" for k in ("id", "estado", "factor", "efecto", "donde", "siguiente") if not f.get(k)]
     if f.get("estado") and f["estado"] not in FA.ESTADOS: mal.append(f"`factor.estado` desconocido: {f['estado']}")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(L.get("fecha", ""))): mal.append("`fecha` no es AAAA-MM-DD")
+    if re.search(r"apagad|se apag|muri[oó]", json.dumps(L, ensure_ascii=False), re.I) and not L.get("episodios"):
+        mal.append("dice que una regla se apagó: falta `episodios` (edgelab.research.diagnostico_grilla.episodios)")
     return mal + [f"no existe {h}" for h in L.get("herramientas", []) if not (root / h).exists()]
 
 
@@ -115,6 +117,21 @@ def asentar_medido(L: dict[str, Any], carpeta: str, root: Path) -> bool:
     return s != t
 
 
+def asentar_current(L: dict[str, Any], carpeta: str, root: Path) -> bool:
+    """Deja CURRENT.md al día: fecha del cierre y una línea por campaña (las últimas 8, la más nueva arriba). Sin CURRENT.md no hace nada."""
+    p = root / "docs/CURRENT.md"
+    if not p.exists(): return False
+    t = p.read_text(encoding="utf-8"); ini, fin = "<!-- cierres:inicio -->", "<!-- cierres:fin -->"; m = f"`docs/research/{carpeta}/RESULTADO.md`"
+    if ini not in t:
+        i = t.index("## ") if "## " in t else len(t); t = t[:i] + f"## Últimos cierres (los escribe `python -m edgelab cerrar`)\n\n{ini}\n{fin}\n\n" + t[i:]
+    a, b = t.index(ini) + len(ini), t.index(fin); lin = [x for x in t[a:b].strip().splitlines() if m not in x]
+    lin = sorted([f"- {L['fecha']} · {L['factor']['estado']} · {L['titulo']}: {L['veredicto']} ({m})", *lin], key=lambda x: x[2:12], reverse=True)[:8]
+    t = t[:a] + "\n" + "\n".join(lin) + "\n" + t[b:]
+    fecha = max(L["fecha"], *(re.findall(r"\*\*Fecha:\*\* (\d{4}-\d{2}-\d{2})", t)[:1] or [""]))
+    for k in ("Fecha", "Corte"): t = re.sub(rf"\*\*{k}:\*\* \d{{4}}-\d{{2}}-\d{{2}}", f"**{k}:** {fecha}", t, count=1)
+    cambio = t != p.read_text(encoding="utf-8"); p.write_text(t, encoding="utf-8", newline="\n"); return cambio
+
+
 def cerrar(camp_id: str, root: Path | None = None) -> dict[str, Any]:
     base = Path(root) if root else ROOT; rel = f"docs/research/{camp_id}"; d = base / rel; lec = d / "LECTURA.json"
     if not (d / "PREREGISTRO.md").exists(): raise SystemExit(f"{rel}: no hay PREREGISTRO.md; una campaña sin pre-registro no se cierra por acá")
@@ -128,7 +145,7 @@ def cerrar(camp_id: str, root: Path | None = None) -> dict[str, Any]:
     if previo.exists() and "Generado por `python -m edgelab cerrar`" not in previo.read_text(encoding="utf-8"): raise SystemExit(f"{rel}/RESULTADO.md fue escrito a mano: no se pisa")
     try: L = _recorrer(cruda, lambda s: citar(s, d))
     except KeyError as e: raise SystemExit(str(e.args[0])) from None
-    previo.write_text(documento(L), encoding="utf-8", newline="\n"); asentar_medido(L, camp_id, base)
+    previo.write_text(documento(L), encoding="utf-8", newline="\n"); asentar_medido(L, camp_id, base); asentar_current(L, camp_id, base)
     libro = base / "docs/research/FACTORES.jsonl"; f = L["factor"]
     if f["id"] not in {json.loads(x)["id"] for x in libro.read_text(encoding="utf-8").splitlines() if x.strip()}:
         FA.registrar(**{k: f[k] for k in ("id", "estado", "factor", "efecto", "donde", "siguiente")}, fecha=L["fecha"], evidencia=[f"{rel}/RESULTADO.md", *f.get("evidencia", [])],
