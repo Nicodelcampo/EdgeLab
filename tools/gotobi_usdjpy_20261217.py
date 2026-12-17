@@ -87,7 +87,7 @@ def mensual(x: pd.DataFrame, meses: np.ndarray, col: str = "R") -> np.ndarray: r
 
 def medir(O: pd.DataFrame, clase: str, bloque: str) -> dict:
     B = O[O.bloque == bloque]; x, z = B[B.clase == clase], B[B.clase == "NADA"]; meses = np.unique(B.fecha // 100); m = mensual(x, meses); sh, ic = sharpe_ic90_bloques(m, seed=SEMILLA)
-    rng = np.random.default_rng(SEMILLA); pl = np.array([z.R.to_numpy()[rng.choice(len(z), len(x), replace=False)].mean() for _ in range(400)])
+    rng = np.random.default_rng(SEMILLA); pl = np.array([z.R.to_numpy()[rng.choice(len(z), len(x), replace=len(x) > len(z))].mean() for _ in range(400)])
     return dict(ops=len(x), meses=len(meses), ops_mes=round(len(x) / len(meses), 2), bruto=round(float(x.bruto.mean()), 4), costo=round(float(x.costo.mean()), 4), spread_pips=round(float((x.spread * x.D).median() * 100), 2),
                 neto=round(float(x.R.mean()), 4), neto_adverso=round(float(x.R_adv.mean()), 4), neto_pips=round(float((x.R * x.D).mean() * 100), 2), R_mes=round(float(m.mean()), 4), t_ops=round(float(x.R.mean() / x.R.std(ddof=1) * np.sqrt(len(x))), 2),
                 t_mes=round(float(m.mean() / m.std(ddof=1) * np.sqrt(len(m))), 2), p=round(bootstrap_p_mensual(m, seed=SEMILLA), 4), sharpe=round(sh, 2), ic90=[round(float(v), 2) for v in ic], aciertos=round(float((x.R > 0).mean()), 3), stops=round(float(x.stop.mean()), 3),

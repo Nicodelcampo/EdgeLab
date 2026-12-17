@@ -21,7 +21,7 @@ Semanas con feriado: el informe sale otro día y no se sigue (declarado).
 
 ## Decisión
 - DESC: nominada si el neto mensual es positivo, pasa BH q 0,10 sobre 2, bruto ≥ 2 × costo, neto adverso > 0 y p de placebo ≤ 0,10.
-- Placebo: la misma regla a la misma hora los demás días de la semana (400 sorteos de igual cantidad).
+- Placebo: la misma regla a la misma hora los demás días de la semana (400 sorteos de igual cantidad; con reposición si hay menos días sin informe que con informe, ajuste técnico hecho antes de ver resultados).
 - REP: una sola lectura y sólo de las nominadas. `REPLICA` si neto > 0 y p ≤ 0,10; `SIN_POTENCIA` si neto > 0; si no, `NO_REPLICA`.
 - Se informa 2022–2026 aparte: si el neto ahí es ≤ 0, no se opera aunque replique (aprendido en `gotobi_usdjpy_20261217`).
 
