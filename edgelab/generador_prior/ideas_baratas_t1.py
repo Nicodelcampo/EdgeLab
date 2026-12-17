@@ -58,8 +58,7 @@ class Idea:
     calc: dict = field(default_factory=dict)
 
 
-# Spread en ticks con que se pre-registraron T1 y T2; medidos después (2026-12-17). La tanda congelada no cambia de celdas.
-SPREAD_AL_REGISTRAR = {"CL": 1.0, "NG": 2.0, "HG": 2.0, "SI": 2.0, "ZN": 1.0, "ZB": 1.0}
+REGISTRO = "2026-12-12"                      # T1 y T2 se miden con los costos que regían al pre-registrarlas
 
 
 def _costo_desvios(mercado: str, horizonte_sd: float) -> float:
@@ -67,9 +66,7 @@ def _costo_desvios(mercado: str, horizonte_sd: float) -> float:
     if mercado in SPOT_FRIC:
         return SPOT_FRIC[mercado] / (SPOT_SD[mercado] * horizonte_sd)
     precio, sd = MERCADO[mercado]
-    if mercado in SPREAD_AL_REGISTRAR:
-        return (costos.friccion_rt_ticks(mercado, incluye_spread=False) + SPREAD_AL_REGISTRAR[mercado]) * costos.tick_size(mercado) / precio / (sd * horizonte_sd)
-    with costos.estimados_permitidos(MOTIVO_K33):
+    with costos.estimados_permitidos(MOTIVO_K33), costos.costos_al(REGISTRO):
         return P.costo_evento_desvios(mercado, precio, sd * horizonte_sd)
 
 

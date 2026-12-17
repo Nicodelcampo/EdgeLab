@@ -70,7 +70,7 @@ def celdas() -> list[dict]:
 def friccion(mercados) -> dict:
     from edgelab import costos
     from edgelab.generador_prior import ideas_baratas_t1
-    with costos.estimados_permitidos(ideas_baratas_t1.MOTIVO_K33):
+    with costos.estimados_permitidos(ideas_baratas_t1.MOTIVO_K33), costos.costos_al(ideas_baratas_t1.REGISTRO):
         return {s: {"base": round(costos.friccion_rt_puntos(s), 8), "adverso": round(costos.friccion_rt_puntos(s, "adverso"), 8)}
                 for s in sorted(set(mercados))}
 

@@ -38,3 +38,11 @@ def test_swap_overnight_y_carry_venue():
     c_cfd = costos.carry_anual_venue("cfd_personal", apalancamiento_medio=0.5, tasa_rf=0.04, recargo_cfd=0.025)
     assert c_fut > 0.0 and c_cfd < 0.0 and c_fut > c_cfd
 
+
+
+def test_costos_al_conserva_el_spread_de_lo_ya_registrado():
+    hoy = costos.friccion_rt_ticks("NG")
+    with costos.costos_al("2026-12-12"), costos.estimados_permitidos("prueba"): assert abs(costos.friccion_rt_ticks("NG") - hoy - 0.93) < 1e-9
+    with costos.costos_al("2026-12-12"), pytest.raises(costos.CostoNoMedido): costos.friccion_rt_ticks("NG")      # entonces era un estimado
+    with costos.costos_al("2026-12-17"): assert costos.friccion_rt_ticks("NG") == hoy
+    assert costos.friccion_rt_ticks("NG") == hoy

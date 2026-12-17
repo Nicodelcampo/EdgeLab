@@ -70,8 +70,23 @@ def estimados_permitidos(motivo: str):
     finally: _ESTIMADOS.pop()
 
 
+_AL: list = []                 # fechas AAAA-MM-DD de `costos_al`
+
+
+@contextmanager
+def costos_al(fecha: str):
+    """El spread que regía en `fecha` (AAAA-MM-DD). Para lo ya pre-registrado o publicado: volver a medir un spread no cambia su costo.
+    Al cambiar un spread en la tabla, el viejo pasa a `spread_anterior` con su `hasta` (primer día en que ya no rige)."""
+    _AL.append(fecha)
+    try: yield
+    finally: _AL.pop()
+
+
 def spread_ticks(instrumento: str) -> float:
-    d = _inst(instrumento); s = d["spread_ticks"]
+    d = _inst(instrumento)
+    for v in sorted(d.get("spread_anterior", []), key=lambda x: x["hasta"]) if _AL else []:
+        if _AL[-1] < v["hasta"]: d = dict(d, spread_ticks=v["ticks"], spread_estimado=v.get("estimado", False)); break
+    s = d["spread_ticks"]
     if s is None:
         raise CostoNoMedido(f"{instrumento}: spread sin medir; medirlo antes (no se presta de otro instrumento)")
     if d.get("spread_estimado") and not _ESTIMADOS:

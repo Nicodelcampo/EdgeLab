@@ -59,9 +59,9 @@ def test_carpeta_completa_sin_subir(tmp_path):
 def test_la_subida_rechaza_parquets_con_holdout(tmp_path):
     sp = importlib.util.spec_from_file_location("kd", Path(__file__).resolve().parents[1] / "tools/kaggle_dataset.py")
     K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K)
-    _escribir(tmp_path / "con.parquet", [F - MIN, F])
-    _escribir(tmp_path / "sin.parquet", [F - 2 * MIN, F - MIN])
+    _escribir(tmp_path / "con_holdout.parquet", [F - MIN, F])
+    _escribir(tmp_path / "sin_holdout.parquet", [F - 2 * MIN, F - MIN])
     (tmp_path / "x.json").write_text("{}")
-    assert K.holdout_en(sorted(tmp_path.iterdir())) == ["con.parquet:time_utc_ns"]
-    R.recortar_parquet(tmp_path / "con.parquet", tmp_path / "rec.parquet")
+    assert K.holdout_en(sorted(tmp_path.iterdir())) == ["con_holdout.parquet:time_utc_ns"]
+    R.recortar_parquet(tmp_path / "con_holdout.parquet", tmp_path / "rec.parquet")
     assert K.holdout_en([tmp_path / "rec.parquet"]) == []
