@@ -11,7 +11,10 @@ from edgelab.sdk.stats import bloques_contiguos
 from edgelab import holdout
 
 HUELLAS = {"ES":"5b000bc44191bafd3d220bc71ce75efeeb3fc72981bcf93f92e95b17809bd50e",
-           "NQ":"997bd50872962d51db5dc1107680a1acec90ae10c4e69b2b50229966cb60a48b"}
+           "NQ":"997bd50872962d51db5dc1107680a1acec90ae10c4e69b2b50229966cb60a48b",
+           "YM":"4f77b42571bbbc3b264d82e02de96155e4ab26ce754b5f4f82325073bed9cc0a",
+           "RTY":"d9bf155c492ad1a04d24eb5a9c632b80066e963d5098cf3c3a8a785e365d065e",
+           "EMD":"c7d7cb9d7fc83c950c2dd4e7b33176b9c4859b22f6b025fc7cbf49606aae554f"}
 MIN = B.MIN
 
 
