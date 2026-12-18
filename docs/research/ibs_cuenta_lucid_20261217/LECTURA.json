@@ -1,0 +1,129 @@
+{
+ "titulo": "La pata IBS en la cuenta LucidFlex 150K: pasa la regla por poco; sube lo que se cobra, casi no cambia la probabilidad de cobrar",
+ "fecha": "2026-12-17",
+ "campania": "IBS_CUENTA_LUCID_20261217",
+ "familia": "IBS_CUENTA_LUCID",
+ "veredicto": "SUMA PARA FORWARD (por la regla declarada, al límite). Con media contraída la probabilidad de cobrar más que la evaluación sube en 3 de 5 planes ({{mejora/UNOx2|B0/p_ganar_contraida}}, {{mejora/UNOx3|B0/p_ganar_contraida}}, {{mejora/INV_VOL|B400/p_ganar_contraida}}) y baja en 2 sin pasar 0,02 ({{mejora/UNOx1|B0/p_ganar_contraida}}, {{mejora/INV_VOL|B200/p_ganar_contraida}}). Lo cobrado esperado sube en los 5 ({{mejora/UNOx1|B0/ev_contraida}} a {{mejora/INV_VOL|B400/ev_contraida}} USD).",
+ "gana": "Poco. La pata agrega dinero (ES {{usd_op_ibs/IBS_ES}} y NQ {{usd_op_ibs/IBS_NQ}} USD por operación con 1 micro) pero no cambia la chance de cobrar: el límite de la cuenta lo pone la cartera base.",
+ "de_donde": "La correlación diaria con la cartera es baja en general ({{corr_diaria_base_ibs}}) pero alta en los días en que la pata opera ({{corr_dias_con_ibs}}): esos días la cartera también va para el mismo lado, así que diversifica menos de lo esperado.",
+ "tablas": [
+  {
+   "titulo": "LucidFlex 150K, media contraída a la mitad (DESC y REP)",
+   "encabezado": [
+    "Plan",
+    "p cobrar sin IBS",
+    "p cobrar con IBS",
+    "Cobrado esperado sin",
+    "con",
+    "Peor caída sin",
+    "con"
+   ],
+   "filas": [
+    [
+     "UNOx1|B0",
+     "{{SIN_IBS/UNOx1|B0/contraida/p_ganar}}",
+     "{{CON_IBS/UNOx1|B0/contraida/p_ganar}}",
+     "{{SIN_IBS/UNOx1|B0/contraida/ev}}",
+     "{{CON_IBS/UNOx1|B0/contraida/ev}}",
+     "{{SIN_IBS/UNOx1|B0/maxDD_usd}}",
+     "{{CON_IBS/UNOx1|B0/maxDD_usd}}"
+    ],
+    [
+     "UNOx2|B0",
+     "{{SIN_IBS/UNOx2|B0/contraida/p_ganar}}",
+     "{{CON_IBS/UNOx2|B0/contraida/p_ganar}}",
+     "{{SIN_IBS/UNOx2|B0/contraida/ev}}",
+     "{{CON_IBS/UNOx2|B0/contraida/ev}}",
+     "{{SIN_IBS/UNOx2|B0/maxDD_usd}}",
+     "{{CON_IBS/UNOx2|B0/maxDD_usd}}"
+    ],
+    [
+     "UNOx3|B0",
+     "{{SIN_IBS/UNOx3|B0/contraida/p_ganar}}",
+     "{{CON_IBS/UNOx3|B0/contraida/p_ganar}}",
+     "{{SIN_IBS/UNOx3|B0/contraida/ev}}",
+     "{{CON_IBS/UNOx3|B0/contraida/ev}}",
+     "{{SIN_IBS/UNOx3|B0/maxDD_usd}}",
+     "{{CON_IBS/UNOx3|B0/maxDD_usd}}"
+    ],
+    [
+     "INV_VOL|B200",
+     "{{SIN_IBS/INV_VOL|B200/contraida/p_ganar}}",
+     "{{CON_IBS/INV_VOL|B200/contraida/p_ganar}}",
+     "{{SIN_IBS/INV_VOL|B200/contraida/ev}}",
+     "{{CON_IBS/INV_VOL|B200/contraida/ev}}",
+     "{{SIN_IBS/INV_VOL|B200/maxDD_usd}}",
+     "{{CON_IBS/INV_VOL|B200/maxDD_usd}}"
+    ],
+    [
+     "INV_VOL|B400",
+     "{{SIN_IBS/INV_VOL|B400/contraida/p_ganar}}",
+     "{{CON_IBS/INV_VOL|B400/contraida/p_ganar}}",
+     "{{SIN_IBS/INV_VOL|B400/contraida/ev}}",
+     "{{CON_IBS/INV_VOL|B400/contraida/ev}}",
+     "{{SIN_IBS/INV_VOL|B400/maxDD_usd}}",
+     "{{CON_IBS/INV_VOL|B400/maxDD_usd}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Placebo: media cero con IBS",
+   "encabezado": [
+    "Plan",
+    "p cobrar con media cero"
+   ],
+   "filas": [
+    [
+     "UNOx1|B0",
+     "{{CON_IBS/UNOx1|B0/cero/p_ganar}}"
+    ],
+    [
+     "UNOx2|B0",
+     "{{CON_IBS/UNOx2|B0/cero/p_ganar}}"
+    ],
+    [
+     "UNOx3|B0",
+     "{{CON_IBS/UNOx3|B0/cero/p_ganar}}"
+    ],
+    [
+     "INV_VOL|B200",
+     "{{CON_IBS/INV_VOL|B200/cero/p_ganar}}"
+    ],
+    [
+     "INV_VOL|B400",
+     "{{CON_IBS/INV_VOL|B400/cero/p_ganar}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La pata IBS no mueve la probabilidad de cobrar de la cuenta (±0,03 según el plan); sí suma lo cobrado esperado.",
+  "El plan de riesgo INV_VOL B400 es donde más ayuda: baja la peor caída y sube la chance de cobrar.",
+  "Los días con IBS bajo la cartera base va en la misma dirección (correlación alta esos días)."
+ ],
+ "limites": [
+  "Sólo DESC y REP (sin meses HOLDOUT): las cifras no son comparables con PLANES.json de cartera_lucid_20261125.",
+  "Pesos INV_VOL con los meses fuera de DESC/REP como cero.",
+  "Pata sólo en ES y NQ."
+ ],
+ "frecuencia": "{{ops_ibs/IBS_ES}} + {{ops_ibs/IBS_NQ}} operaciones IBS en 2019–2026 (DESC y REP).",
+ "diagnostico": "planes fijos declarados; sin elección de parámetros.",
+ "k68": "excluye — sesiones con empalme fuera de la tabla de IBS.",
+ "herramientas": [
+  "tools/ibs_cuenta_lucid_20261217.py",
+  "tools/cartera_lucid.py"
+ ],
+ "factor": {
+  "id": "F-IBS-CUENTA-LUCID-MARGINAL",
+  "estado": "PISTA_VIVA",
+  "factor": "La pata IBS de la sesión siguiente (1 MES y 1 MNQ) sumada a la cartera Lucid de 8 estrategias en LucidFlex 150K",
+  "efecto": "p de cobrar con media contraída entre {{mejora/INV_VOL|B200/p_ganar_contraida}} y {{mejora/INV_VOL|B400/p_ganar_contraida}} según el plan; cobrado esperado +{{mejora/UNOx1|B0/ev_contraida}} a +{{mejora/INV_VOL|B400/ev_contraida}} USD",
+  "donde": "ibs_cuenta_lucid_20261217",
+  "siguiente": "Forward de la pata junto con la cartera, sin cambiar el plan; no esperar que mejore la chance de pasar la evaluación"
+ },
+ "medido": "Pata IBS en LucidFlex 150K: suma dinero esperado, no cambia la chance de cobrar.",
+ "no_medido": [
+  "Pata IBS en YM y RTY dentro de la cuenta.",
+  "Cuentas de 50K con la pata IBS."
+ ]
+}

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (105)
+## PISTA_VIVA (106)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ibs_dia_siguiente_rth_20261217 (NT8 M1 ES/NQ/YM/RTY)
   - Siguiente: Forward en papel con e-proceso dentro de la canasta prop (correlación con T/R/Z/V/RQ5/Franklin antes de sumarla); sumar a la simulación de cuenta LucidFlex 150K. Más potencia sólo con muestra no usada (TERMINAL o forward); no tocar el umbral 0,10 ni el horario
   - Evidencia: `docs/research/ibs_dia_siguiente_rth_20261217/RESULTADO.md`
+- **La pata IBS de la sesión siguiente (1 MES y 1 MNQ) sumada a la cartera Lucid de 8 estrategias en LucidFlex 150K** (`F-IBS-CUENTA-LUCID-MARGINAL`, 2026-12-17, IBS_CUENTA_LUCID_20261217)
+  - Efecto: p de cobrar con media contraída entre −0,015 y 0,027 según el plan; cobrado esperado +32,0 a +139,0 USD
+  - Dónde: ibs_cuenta_lucid_20261217
+  - Siguiente: Forward de la pata junto con la cartera, sin cambiar el plan; no esperar que mejore la chance de pasar la evaluación
+  - Evidencia: `docs/research/ibs_cuenta_lucid_20261217/RESULTADO.md`
 - **XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma** (`F-CRIPTO-TAKER-FLOW-AUDITADA`, 2026-12-16, CRIPTO_TAKER_AUDITORIA_20261216)
   - Efecto: Sharpe 1,03 (p 0,020), sólo Bybit 1,44 (p 0,006); con 25 % de peso CRIPTO_COMBO pasa de 1,49 a 1,53
   - Dónde: DESC+REP A5, perpetuos Binance, ya vistos

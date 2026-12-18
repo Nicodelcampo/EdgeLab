@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-478 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+479 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -225,6 +225,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `HOLDOUT_A6_IBS_DONCH` |  | — | 4 | — | — | — | — |
 | `HOLDOUT_A6_INTL_M1` |  | — | 5 | — | — | — | — |
 | `HUECOS_INTRADIA_PROP` |  | — | 4 | — | — | — | — |
+| `IBS_CUENTA_LUCID` |  | — | 1 | — | — | — | — |
 | `IBS_GLOBAL_SECTORES_20261214` |  | — | 6 | — | — | — | — |
 | `IBS_MULTIPLICADOR_PROP` |  | — | 2 | — | — | — | — |
 | `IBS_SESION_SIGUIENTE` |  | — | 1 | — | — | — | — |

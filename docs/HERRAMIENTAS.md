@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1103 scripts.
+1104 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -516,6 +516,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/huecos_intradia_prop_lucid_20261215.py` | Diagnóstico (no cuenta pruebas): ¿sumar IBS por sesión CME (H1) a los planes A y B ya publicados de LucidFlex mejora la cuenta? |
 | `tools/ib_vwap_pmh_pml_nq_20260929.py` | Fixed NQ IB/VWAP and PMH/PML development backtest. |
 | `tools/ib_vwap_pmh_pml_nq_raw_audit_20260929.py` | Independent trade execution check directly against raw Parquet ticks. |
+| `tools/ibs_cuenta_lucid_20261217.py` | IBS_CUENTA_LUCID_20261217: la cartera Lucid de 8 estrategias (tools/cartera_lucid.py) con y sin la pata IBS de la sesión siguiente |
 | `tools/ibs_dia_siguiente_rth_20261217.py` | IBS_DIA_SIGUIENTE_RTH_20261217: ¿cuánto del IBS de índices vive dentro de la sesión regular siguiente? Señal IBS < 0,10 del rango |
 | `tools/ibs_ejecucion_real_20261215.py` | IBS_EJECUCION_REAL_20261215: ¿el IBS U20 sobrevive al control de exposición (11 ETF) y a una señal anticipada (4 futuros)? |
 | `tools/ibs_lente_direccional_20261217.py` | IBS_LENTE_DIRECCIONAL_20261217: el IBS < 0,10 dice «compra la sesión siguiente» (F-IBS-SESION-SIGUIENTE-PROP); el catálogo técnico de |
