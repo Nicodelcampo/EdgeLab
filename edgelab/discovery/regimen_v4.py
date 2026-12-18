@@ -28,7 +28,8 @@ def rangos_seg(x, a, b):
     return np.nanmax(x[:, :, a:b, 1], axis=2) - np.nanmin(x[:, :, a:b, 2], axis=2)
 
 
-def previos_seg(f, x, a, b, ventana=VENTANA):
+def previos_seg(f, x, a, b, ventana=None):
+    ventana = VENTANA if ventana is None else ventana
     bl = F.bloques_contiguos(f, ["DESC"] * len(f))
     r = rangos_seg(x, a, b)
     p = np.full_like(r, np.nan)
