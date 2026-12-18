@@ -16,6 +16,7 @@ HUELLAS = {"ES":"5b000bc44191bafd3d220bc71ce75efeeb3fc72981bcf93f92e95b17809bd50
            "RTY":"d9bf155c492ad1a04d24eb5a9c632b80066e963d5098cf3c3a8a785e365d065e",
            "EMD":"c7d7cb9d7fc83c950c2dd4e7b33176b9c4859b22f6b025fc7cbf49606aae554f"}
 MIN = B.MIN
+PASOS = {"RTY": .1, "EMD": .1}           # tick de precio; el resto cotiza en cuartos (YM en enteros, múltiplo de .25)
 
 
 def leer(root,s,desde=2016,hasta=2024):
@@ -45,7 +46,8 @@ def leer(root,s,desde=2016,hasta=2024):
     if not np.isin(f,dias.strftime("%Y%m%d").astype(int)).all():
         raise ValueError("fecha no habilitada")
     vals = m.to_numpy()
-    if not np.isfinite(vals).all() or (np.round(vals*4)!=vals*4).any():
+    paso = PASOS.get(s, .25)
+    if not np.isfinite(vals).all() or (np.abs(np.round(vals/paso)-vals/paso)>1e-6).any():
         raise ValueError("precio no válido")
     return m,f
 
