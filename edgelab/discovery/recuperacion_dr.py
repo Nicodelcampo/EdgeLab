@@ -16,31 +16,34 @@ AMPLIO = dict(cola=(.3, 2.), rho=(0., .95), sigma=(0., .3), p_salto=(0., .08), s
 CALMO = dict(cola=(.1, .6), rho=(0., .95), sigma=(0., .05), p_salto=(0., 0.), salto=(0., 0.))
 
 
-def plantar(z, intensidad, rng, corte=885):
-    """Presión de inventario sobre ES (índice 0), como banco_m1.mercado: el movimiento hasta `corte`
-    (08:45 NY) define un choque latente; desde un inicio aleatorio posterior se descarga una presión
-    contraria con decaimiento exponencial. Magnitud: intensidad × desvío típico del resto del día."""
+def plantar(z, intensidad, rng, corte=885, desde=0, retraso=(30, 110), duracion=(130, 280), signo=-1,
+            activos=(0,), largo=None):
+    """Presión plantada, como banco_m1.mercado: el movimiento entre `desde` y `corte` (índices de minuto; 0 = 18:01 NY,
+    885 = 08:45) define un choque latente; desde un inicio aleatorio posterior se descarga una presión en el sentido
+    `signo` (−1 revierte, +1 continúa) con decaimiento exponencial. Magnitud: intensidad × desvío por minuto ×
+    sqrt(largo) (por defecto, los minutos que quedan del día). Cada activo usa su propio choque."""
     if intensidad == 0:
         return z
-    x = z[0]
-    n = x.shape[0]
-    dc = np.diff(x[:, :, 3], axis=1, prepend=x[:, :1, 0])
-    sd = np.nanstd(dc[:, :corte], axis=1) + 1e-9
-    shock = np.nansum(dc[:, :corte], axis=1) / (sd * np.sqrt(corte))
-    inicio = corte + rng.integers(30, 110, n)
-    dur = rng.uniform(130, 280, n)
-    edad = np.arange(F.MIN)[None, :] - inicio[:, None]
-    k = np.exp(-np.maximum(edad, 0) / dur[:, None]) * (edad >= 0)
-    k /= k.sum(1, keepdims=True)
-    mag = -intensidad * np.tanh(shock) * sd * np.sqrt(F.MIN - corte)
-    desp = np.cumsum(k * mag[:, None], axis=1)
-    desp = np.rint(desp * 4) / 4
-    previo = np.concatenate([np.zeros((n, 1)), desp[:, :-1]], axis=1)
     out = z.copy()
-    out[0, :, :, 0] += previo
-    out[0, :, :, 3] += desp
-    out[0, :, :, 1] = np.maximum(out[0, :, :, 1] + np.maximum(previo, desp), np.maximum(out[0, :, :, 0], out[0, :, :, 3]))
-    out[0, :, :, 2] = np.minimum(out[0, :, :, 2] + np.minimum(previo, desp), np.minimum(out[0, :, :, 0], out[0, :, :, 3]))
+    largo = F.MIN - corte if largo is None else largo
+    for a in activos:
+        x = z[a]
+        n = x.shape[0]
+        dc = np.diff(x[:, :, 3], axis=1, prepend=x[:, :1, 0])
+        sd = np.nanstd(dc[:, desde:corte], axis=1) + 1e-9
+        shock = np.nansum(dc[:, desde:corte], axis=1) / (sd * np.sqrt(corte - desde))
+        inicio = corte + rng.integers(*retraso, n)
+        dur = rng.uniform(*duracion, n)
+        edad = np.arange(F.MIN)[None, :] - inicio[:, None]
+        k = np.exp(-np.maximum(edad, 0) / dur[:, None]) * (edad >= 0)
+        k /= k.sum(1, keepdims=True)
+        mag = signo * intensidad * np.tanh(shock) * sd * np.sqrt(largo)
+        desp = np.rint(np.cumsum(k * mag[:, None], axis=1) * 4) / 4
+        previo = np.concatenate([np.zeros((n, 1)), desp[:, :-1]], axis=1)
+        o, c = x[:, :, 0] + previo, x[:, :, 3] + desp
+        out[a, :, :, 0], out[a, :, :, 3] = o, c
+        out[a, :, :, 1] = np.maximum(x[:, :, 1] + np.maximum(previo, desp), np.maximum(o, c))
+        out[a, :, :, 2] = np.minimum(x[:, :, 2] + np.minimum(previo, desp), np.minimum(o, c))
     return out
 
 

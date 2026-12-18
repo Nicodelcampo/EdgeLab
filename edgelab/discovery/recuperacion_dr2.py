@@ -1,0 +1,107 @@
+"""Segunda comparación de buscadores en el banco DR: tres mecanismos plantados en ES y NQ, nulo ampliado
+y agrupación entre instrumentos. Plan: docs/research/M1_V5_DETECTORES2_PLAN.md. Sólo mundos sintéticos."""
+import sys, json
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from edgelab.discovery import banco_dr as D, banco_m1 as B, forma_m1 as F, recuperacion_dr as R
+
+MECANISMOS = dict(
+    inventario=dict(desde=0, corte=885, retraso=(30, 110), duracion=(130, 280), signo=-1, largo=None,
+                    objetivo="noche_vs_dia_reversion"),
+    asia=dict(desde=0, corte=479, retraso=(0, 30), duracion=(60, 140), signo=1, largo=240, objetivo="asia_a_europa"),
+    londres=dict(desde=539, corte=839, retraso=(90, 110), duracion=(30, 80), signo=1, largo=120,
+                 objetivo="londres_a_nueva_york"),
+)
+INTENSIDADES = dict(medio=.30, fuerte=.55)
+DETECTORES = ("base_es", "completo_es", "completo_ambos", "agrupado")
+_CACHE = {}
+
+
+def escenarios(nulos, plantados):
+    out = [("nulo", None, 0., i) for i in range(nulos)]
+    out += [(f"{m}_{k}", m, v, i) for m in MECANISMOS for k, v in INTENSIDADES.items() for i in range(plantados)]
+    return out
+
+
+def _paneles(g, z, reglas):
+    mitad = len(g) // 2
+    out = {}
+    for a, s in enumerate(("ES", "NQ")):
+        fr = B.G._friccion(s)
+        out[s] = [B.panel(R.contexto(gg, z[a, sl]), reglas[s], fr)
+                  for gg, sl in ((g[:mitad], slice(None, mitad)), (g[mitad:], slice(mitad, None)))]
+    return out
+
+
+def _unir(p, q, sumar):
+    if sumar:
+        return (p[0] + q[0], p[1] + q[1], p[2])
+    return (np.concatenate([p[0], q[0]], 1), np.concatenate([p[1], q[1]], 1), p[2])
+
+
+def detectar(P, reglas, seed):
+    mec_es = [r["mecanismo"] for r in reglas["ES"]]
+    mec = dict(base_es=mec_es, completo_es=mec_es, agrupado=mec_es,
+               completo_ambos=mec_es + [r["mecanismo"] for r in reglas["NQ"]])
+    out = {}
+    for det in DETECTORES:
+        if det == "base_es":
+            d, r = P["ES"]
+            j = B.elegir(d, False, [*seed, 4])
+            ok = j is not None and B.elegir(r, False, [*seed, 5], j) == j
+        else:
+            if det == "completo_es":
+                d, r = P["ES"]
+            else:
+                d, r = (_unir(P["ES"][k], P["NQ"][k], det == "agrupado") for k in range(2))
+            j, ok = R._completo(d, r, seed)
+        out[det] = dict(confirma=bool(ok), mecanismo=None if j is None else mec[det][j])
+    return out
+
+
+def _mundo(args):
+    root, semilla, (esc, m, inten, i) = args
+    if "datos" not in _CACHE:
+        _CACHE["datos"] = preparar(root)
+        _CACHE["reglas"] = {s: F.reglas(s) for s in ("ES", "NQ")}
+    fl, xl, g, e = _CACHE["datos"]
+    reglas = _CACHE["reglas"]
+    k = [semilla, list(MECANISMOS).index(m) + 1 if m else 0, int(inten * 100), i]
+    rng = np.random.default_rng(k)
+    tipo = "calmo" if i % 3 == 0 else "amplio"
+    prm = D.sortear(rng, R.CALMO if tipo == "calmo" else R.AMPLIO)
+    z = D.mundo(fl, xl, e, prm, rng)
+    if m:
+        cfg = {c: v for c, v in MECANISMOS[m].items() if c != "objetivo"}
+        z = R.plantar(z, inten, rng, activos=(0, 1), **cfg)
+    res = detectar(_paneles(g, z, reglas), reglas, k)
+    obj = MECANISMOS[m]["objetivo"] if m else None
+    for v in res.values():
+        v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
+    return dict(escenario=esc, mecanismo=m, i=i, tipo=tipo, prm=prm, **res)
+
+
+def preparar(root, desde=2019, hasta=2025):
+    datos = F.fuente(root, 2016, hasta)
+    fl, xl, _ = F.muestra(datos, 2016, hasta)
+    g, y, _ = F.muestra(datos, desde, hasta)
+    e = R.V4.escalas(g, y)
+    for k, (a, b) in enumerate(((0, R.V4.NOCHE), (R.V4.NOCHE, F.MIN))):
+        e[k][:, ~np.isfinite(e[k][0])] = np.nanmedian(R.V4.rangos_seg(xl, a, b), axis=1)[:, None]
+    return fl, xl, g, e
+
+
+def correr(root, salida, nulos, plantados, semilla, procesos=2):
+    tareas = [(root, semilla, t) for t in escenarios(nulos, plantados)]
+    with ProcessPoolExecutor(max_workers=procesos) as pool:
+        filas = list(pool.map(_mundo, tareas, chunksize=10))
+    with open(salida, "x", encoding="utf8") as fh:
+        json.dump(dict(semilla=semilla, nulos=nulos, plantados=plantados, filas=filas), fh, allow_nan=False)
+    for esc in dict.fromkeys(f["escenario"] for f in filas):
+        fs = [f for f in filas if f["escenario"] == esc]
+        clave = "confirma" if esc == "nulo" else "recupera"
+        print(esc, len(fs), {d: sum(f[d][clave] for f in fs) for d in DETECTORES}, flush=True)
+
+
+if __name__ == "__main__":
+    correr(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
