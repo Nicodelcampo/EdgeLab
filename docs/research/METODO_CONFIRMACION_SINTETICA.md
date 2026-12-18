@@ -1,6 +1,6 @@
 # Método: confirmar una ventaja con n real acotado, usando el desempeño del motor en sintético
 
-Estado: PROPUESTO (2026-12-18). Pedido de Nico. Herramienta: `edgelab/discovery/confirmacion_sintetica.py` (tests en `tests/research/test_confirmacion_sintetica.py`). No cambia ninguna regla vigente del embudo hasta que Nico lo apruebe y pasen las validaciones V1–V3.
+Estado: VIVO (2026-12-18). Pedido de Nico; objetivo derivado de la investigación de canastas (decisión delegada por Nico). Herramienta: `edgelab/discovery/confirmacion_sintetica.py` (tests en `tests/research/test_confirmacion_sintetica.py`). No cambia ninguna regla vigente del embudo hasta que Nico lo apruebe y pasen las validaciones V1–V3.
 Frecuencia: no aplica (método); cada uso declara la del resultado real que juzga.
 Lectura en dos preguntas: Pregunta 1, ¿cuánto vale hoy una confirmación del motor? Con los números de la tercera comparación, poco: entre 10 % y 39 % de probabilidad de ventaja real, según el prior. Pregunta 2, ¿qué hace falta? Bajar los falsos del motor a 0,05 %–0,3 % sin perder potencia, y medirlo con 1.000 a 6.000 mundos nulos.
 
@@ -30,7 +30,16 @@ Se usa siempre la versión conservadora: potencia por su cota baja y falsos por 
 3. **Prior congelado.** Es la proporción histórica de candidatos de esa etapa del embudo que resultaron reales.
    - En el registro global hay 449 familias y unas 3 confirmadas en HOLDOUT (Núcleo 3P), del orden del 1 % por familia.
    - Para candidatos que ya pasaron DESC es mayor; hay que medirlo con el registro antes de usar el método.
-4. **Objetivo declarado.** Por ejemplo, 90 % para operar con dinero real; eso lo decide Nico.
+4. **Objetivo de la canasta** (`objetivo_canasta`).
+   - La investigación de canastas (`cartera_debil`) no decide por un umbral de p sino por **valor esperado neto**: una pata nula rinde −fricción, una real rinde `MU_REAL` (0,074 R, el efecto útil de 0,10 R achicado 26 % fuera de muestra). Con P(real) = p, el valor esperado es p·0,074 − (1 − p)·fricción.
+   - **INCLUIR_FRACCIONAL**: desde P(real) = fricción / (0,074 + fricción). La pata entra chica y fraccional, con el freno de futilidad del forward.
+   - **CONFIRMA** (peso pleno): desde que el valor esperado llega al 75 % del de una ventaja real.
+
+   | Fricción (R) | Incluir desde | Confirmar desde |
+   |---|---|---|
+   | 0,030 | 29 % | 82 % |
+   | 0,045 | 38 % | 84 % |
+   | 0,080 | 52 % | 88 % |
 5. **Una sola lectura.** Umbrales, semillas y mundos se fijan y commitean antes de correr el motor sobre el dato real.
 
 ## Cuándo el sintético NO puede reemplazar potencia (`veredicto` → NO_APLICA)
@@ -57,7 +66,24 @@ Se usa siempre la versión conservadora: potencia por su cota baja y falsos por 
 
 Lectura: hoy una confirmación del motor no alcanza para dar por real una ventaja con n acotado. Para llegar hay que **hacer el motor mucho más estricto** (umbral de p más bajo, consistencia entre mitades más exigente) **sin perder demasiada potencia**, y demostrarlo con miles de mundos nulos. Ese compromiso entre falsos y potencia se elige en sintético; es lo que el método convierte en requisito.
 
-## Herramientas que faltan (en orden)
+## Herramientas construidas (2026-12-18, en el orden propuesto)
+
+1. **Detalle por mundo.**
+   - `banco_m1.elegir(detalle=True)` y `recuperacion_dr.detalle_completo` guardan la columna de máximo z, z, p familiar, n, y la suma y t de cada mitad.
+   - `confirmacion_sintetica.confirma_con`, `curva_umbral` y `mejor_umbral` recorren umbrales sin volver a simular.
+2. **Mundos pareados con efecto medido.**
+   - Diseño `potencia[:sesiones][:desalineado]` de `recuperacion_dr2`: largo del caso real, intensidad sorteada.
+   - Efecto verdadero = R neto por operación plantado menos sin plantar, en el mismo mundo (`efecto_plantado`).
+3. **V1, placebo real** (`falsos_reales`): centra cada columna real en cero y la remuestrea por bloques de 20 sesiones, conservando colas, rachas y correlación.
+   - **Primer resultado, familia IBS (5 índices, 2.000 repeticiones):** con el umbral actual (p ≤ 0,05, suma > 0 en cada mitad), el motor confirma 5,9 % (cota 6,8 %), más que el 2 % del nulo sintético. El nulo sintético es benévolo frente a este dato real, y por eso el veredicto usa el peor de los dos.
+   - Con p ≤ 0,01 baja a 1,15 %, con p ≤ 0,005 y t > 1 a 0,45 %, y con p ≤ 0,002 y t > 1 a 0 de 2.000 (cota 0,15 %).
+4. **Miles de nulos:** se corren en esta PC con 2 procesos, sin Kaggle, porque empaquetar el código para un kernel era más riesgoso que útil. Plan: [M1_V5_CALIBRACION_MOTOR_PLAN.md](M1_V5_CALIBRACION_MOTOR_PLAN.md).
+5. **V3, calibración retrospectiva** (`calibracion`, `rep_esperado`): por tramo de P(real), compara las confirmaciones de réplica observadas con las esperadas (P(real)·potencia + (1 − P(real))·falsos) con la cola exacta.
+   - **Falta el dato:** las campañas pasadas guardaron agregados (suma, cuadrados, n), no la matriz sesión × columna que necesita el motor.
+   - Para alimentar V3, el embudo tiene que guardar M y N por sesión de DESC y de REP. Es un cambio a coordinar con el flujo de `cerrar`.
+6. **Comando:** `python -m edgelab confirmar-sintetico requisito --prior P --fric F [--potencia X]` y `python -m edgelab confirmar-sintetico veredicto --prior P --fric F --sim A.json B.json … --real caso.npz --alfa A --t-mitad T [--compatible]`.
+
+## Herramientas que faltaban (lista original)
 
 1. Guardar en cada mundo el p y el z de la columna elegida, y el n de operaciones, para recorrer umbrales sin volver a simular. Hoy sólo se guarda confirma/no confirma.
 2. Fijar en el banco el largo del caso real y medir la potencia con la ventaja mínima útil.
