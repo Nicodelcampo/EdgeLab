@@ -18,6 +18,33 @@ PLANTA = dict(ambos=(0, 1), es=(0,), nq=(1,))
 _CACHE = {}
 
 
+def _memo(f):
+    """Memoriza por contenido del arreglo de entrada: el calendario (horas y sesiones) es el mismo en todos los
+    mundos y sólo cambian los precios, así que relojes y bloques A5 se calculan una vez por proceso."""
+    import hashlib
+    guardado = {}
+
+    def g(x, *a, **k):
+        arr = np.ascontiguousarray(x)
+        clave = (arr.shape, str(arr.dtype), hashlib.blake2b(arr.tobytes(), digest_size=16).digest(), a, tuple(k.items()))
+        if clave not in guardado:
+            if len(guardado) > 64:
+                guardado.clear()
+            guardado[clave] = f(x, *a, **k)
+        return guardado[clave]
+    g.__wrapped__ = f
+    return g
+
+
+def _acelerar():
+    """Sólo cachea funciones puras del calendario; no cambia resultados (verificado contra la versión sin caché)."""
+    from edgelab.research import generador_viable as G
+    for nombre in ("relojes", "_bloques_motor"):
+        f = getattr(G, nombre)
+        if not hasattr(f, "__wrapped__"):
+            setattr(G, nombre, _memo(f))
+
+
 def escenarios(nulos, plantados):
     out = [("nulo", None, 0., i) for i in range(nulos)]
     out += [(f"{m}_{k}", m, v, i) for m in MECANISMOS for k, v in INTENSIDADES.items() for i in range(plantados)]
@@ -74,6 +101,7 @@ def _mundo(args):
     esc, m, inten, i = tarea[:4]
     planta = tarea[4] if len(tarea) > 4 else "ambos"
     if "datos" not in _CACHE:
+        _acelerar()
         _CACHE["datos"] = preparar(root)
         _CACHE["reglas"] = {s: F.reglas(s) for s in ("ES", "NQ")}
     fl, xl, g, e = _CACHE["datos"]
@@ -104,8 +132,12 @@ def _mundo(args):
             cfg = desalinear(cfg, rng)
         z0 = z
         z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
-        efecto = efecto_plantado(g, z0, z, reglas, MECANISMOS[m]["objetivo"])
-    res = detectar(_paneles(g, z, reglas), reglas, k, op["sorteos"], op["solo"])
+    P = _paneles(g, z, reglas)
+    if m:
+        obj_ = MECANISMOS[m]["objetivo"]
+        sel = {s: [r for r in reglas[s] if r["mecanismo"] == obj_] for s in reglas}
+        efecto = _efecto(_sumas(g, z0, sel), _sumas_de(P, reglas, obj_)) if any(sel.values()) else None
+    res = detectar(P, reglas, k, op["sorteos"], op["solo"])
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
@@ -126,20 +158,24 @@ def _mundo_replicas(fl, xl, g, e, reglas, rng, prm, op, m, inten, k, base, activ
             cfg = desalinear(cfg, rng)
     if op["sesiones"]:
         g = g[-op["sesiones"]:]
-    paneles, pares = [], []
+    paneles, tot = [], [None, None]
+    obj = MECANISMOS[m]["objetivo"] if m else None
+    sel = {s: [r for r in reglas[s] if r["mecanismo"] == obj] for s in reglas} if m else None
     for _ in range(op["replicas"]):
         z = D.mundo(fl, xl, e, prm, rng)
         if op["sesiones"]:
             z = z[:, -op["sesiones"]:]
         if m:
             z0, z = z, R.plantar(z, inten, rng, activos=activos, **cfg)
-            pares.append((g, z0, z))
-        paneles.append(_paneles(g, z, reglas))
+        P1 = _paneles(g, z, reglas)
+        paneles.append(P1)
+        if m and any(sel.values()):
+            for q, par in enumerate((_sumas(g, z0, sel), _sumas_de(P1, reglas, obj))):
+                tot[q] = par if tot[q] is None else (tot[q][0] + par[0], tot[q][1] + par[1])
     P = {s: [tuple(np.concatenate([p[s][h][j] for p in paneles], 0) for j in range(3)) for h in range(2)]
          for s in ("ES", "NQ")}
-    efecto = efecto_replicas(pares, reglas, MECANISMOS[m]["objetivo"]) if m else None
+    efecto = _efecto(*tot) if tot[0] is not None else None
     res = detectar(P, reglas, k, op["sorteos"], op["solo"])
-    obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
     return dict(base, intensidad=inten, sesiones=int(len(g)) * op["replicas"], replicas=op["replicas"],
@@ -175,6 +211,23 @@ def _sumas(g, zz, sel):
     M = np.array([sum(P[s][h][0][:, c].sum() for h in range(2)) for s in sel for c in range(len(sel[s]))])
     n = np.array([sum(P[s][h][1][:, c].sum() for h in range(2)) for s in sel for c in range(len(sel[s]))])
     return M, n
+
+
+def _sumas_de(P, reglas, objetivo):
+    """Sumas de R y de operaciones de las plantillas del mecanismo, tomadas de paneles ya calculados con todas las reglas."""
+    M, n = [], []
+    for s in reglas:
+        for c, r in enumerate(reglas[s]):
+            if r["mecanismo"] == objetivo:
+                M.append(sum(P[s][h][0][:, c].sum() for h in range(2)))
+                n.append(sum(P[s][h][1][:, c].sum() for h in range(2)))
+    return np.array(M), np.array(n)
+
+
+def _efecto(tot0, tot1):
+    with np.errstate(invalid="ignore", divide="ignore"):
+        dif = tot1[0] / tot1[1] - tot0[0] / tot0[1]
+    return float(np.nanmax(dif)) if len(dif) and np.isfinite(dif).any() else None
 
 
 def efecto_replicas(pares, reglas, objetivo):
