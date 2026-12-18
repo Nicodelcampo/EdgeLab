@@ -313,3 +313,47 @@ def prior_desde_replica(k_confirmadas, n_lecturas, potencia_rep, falsos_rep, niv
     alta = cota(k_confirmadas, n_lecturas, nivel, "alta")
     puntual = min(1., max(0., (tasa - falsos_rep) / (potencia_rep - falsos_rep)))
     return dict(tasa=tasa, tasa_alta=alta, prior=puntual, prior_alto=min(1., alta / potencia_rep))
+
+
+def matriz_desde_ops(ops, bloque):
+    """Matriz sesión × regla (suma de R neto y cantidad) desde el OPS.csv.gz que guarda `edgelab.sdk.regla_fija.correr`."""
+    import numpy as np
+    x = ops[ops["bloque"] == bloque]
+    reglas = sorted(x["regla"].unique())
+    dias = np.sort(x["fecha"].unique())
+    M = np.zeros((len(dias), len(reglas)))
+    N = np.zeros_like(M)
+    fi = np.searchsorted(dias, x["fecha"].to_numpy())
+    ci = np.searchsorted(reglas, x["regla"].to_numpy())
+    np.add.at(M, (fi, ci), x["R"].to_numpy(float))
+    np.add.at(N, (fi, ci), 1.)
+    return dias, M, N, reglas
+
+
+def casos_regla_fija(raiz, umbrales, semilla=20261223):
+    """V3 con lo que ya existe: para cada campaña de regla fija con OPS.csv.gz, el motor sobre su DESC (familia =
+    sus reglas) y, si la regla elegida tiene REP guardado, lo que pasó en REP. No lee datos nuevos: DESC y REP ya
+    leídos por la campaña."""
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+    from edgelab.discovery import recuperacion_dr as R
+    out = []
+    for ruta in sorted(Path(raiz).rglob("OPS.csv.gz")):
+        ops = pd.read_csv(ruta)
+        if not {"fecha", "bloque", "regla", "R"} <= set(ops.columns) or "DESC" not in set(ops["bloque"]):
+            continue
+        dias, M, N, reglas = matriz_desde_ops(ops, "DESC")
+        mitad = len(M) // 2
+        W = np.ones(len(M))
+        e = R.detalle_completo((M[:mitad], N[:mitad], W[:mitad]), (M[mitad:], N[mitad:], W[mitad:]), [semilla])
+        regla = None if e["columna"] is None else reglas[e["columna"]]
+        caso = dict(campana=ruta.parent.name, reglas=len(reglas), regla=regla, z=e["z"], p=e["p"], n=e["n"],
+                    m1_t=e["m1_t"], m2_t=e["m2_t"],
+                    confirma={f"{a}_{t}": confirma_con(e, a, t) for a, t in umbrales})
+        rep = ops[(ops["bloque"] == "REP") & (ops["regla"] == regla)] if regla else ops.iloc[:0]
+        if len(rep):
+            x = rep["R"].to_numpy(float)
+            caso["rep"] = dict(n=len(x), media=float(x.mean()), t=float(x.mean() / x.std(ddof=1) * len(x) ** .5))
+        out.append(caso)
+    return out
