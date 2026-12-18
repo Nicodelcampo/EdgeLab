@@ -40,13 +40,13 @@ def _unir(p, q, sumar):
     return (np.concatenate([p[0], q[0]], 1), np.concatenate([p[1], q[1]], 1), p[2])
 
 
-def detectar(P, reglas, seed, sorteos=399):
+def detectar(P, reglas, seed, sorteos=399, detectores=None):
     mec_es = [r["mecanismo"] for r in reglas["ES"]]
     mec_nq = [r["mecanismo"] for r in reglas["NQ"]]
     mec = dict(base_es=mec_es, completo_es=mec_es, agrupado=mec_es,
                completo_ambos=mec_es + mec_nq, mixto=mec_es + mec_es + mec_nq)
     out = {}
-    for det in DETECTORES:
+    for det in detectores or DETECTORES:
         if det == "base_es":
             d, r = P["ES"]
             j = B.elegir(d, False, [*seed, 4])
@@ -84,9 +84,14 @@ def _mundo(args):
         k.append(list(PLANTA).index(planta))
     if op["sesiones"]:
         k.append(1000 + op["sesiones"])
+    if op["replicas"] > 1:
+        k.append(2000 + op["replicas"])
     rng = np.random.default_rng(k)
     tipo = "calmo" if i % 3 == 0 else "amplio"
     prm = D.sortear(rng, R.CALMO if tipo == "calmo" else R.AMPLIO)
+    if op["replicas"] > 1:
+        return _mundo_replicas(fl, xl, g, e, reglas, rng, prm, op, m, inten, k, dict(escenario=esc, mecanismo=m,
+                               planta=planta, i=i, tipo=tipo, prm=prm), PLANTA[planta])
     z = D.mundo(fl, xl, e, prm, rng)
     if op["sesiones"]:
         g, z = g[-op["sesiones"]:], z[:, -op["sesiones"]:]
@@ -100,7 +105,7 @@ def _mundo(args):
         z0 = z
         z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
         efecto = efecto_plantado(g, z0, z, reglas, MECANISMOS[m]["objetivo"])
-    res = detectar(_paneles(g, z, reglas), reglas, k, op["sorteos"])
+    res = detectar(_paneles(g, z, reglas), reglas, k, op["sorteos"], op["solo"])
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
@@ -108,14 +113,83 @@ def _mundo(args):
     return dict(escenario=esc, mecanismo=m, planta=planta, i=i, tipo=tipo, prm=prm, **extra, **res)
 
 
+def _mundo_replicas(fl, xl, g, e, reglas, rng, prm, op, m, inten, k, base, activos):
+    """Mismo mundo (generador, parámetros, dependencia ES–NQ y, si hay, la misma ventaja con la misma intensidad
+    y horario) repetido `replicas` veces con ruido nuevo, y unido: multiplica las operaciones por regla sin
+    cambiar nada más. Cada mitad del detector junta las mitades de todas las réplicas."""
+    if m and op["intensidad_log"]:
+        inten = float(np.exp(rng.uniform(*np.log(op["intensidad_log"]))))
+    cfg = None
+    if m:
+        cfg = {c: v for c, v in MECANISMOS[m].items() if c != "objetivo"}
+        if op["desalineado"]:
+            cfg = desalinear(cfg, rng)
+    if op["sesiones"]:
+        g = g[-op["sesiones"]:]
+    paneles, pares = [], []
+    for _ in range(op["replicas"]):
+        z = D.mundo(fl, xl, e, prm, rng)
+        if op["sesiones"]:
+            z = z[:, -op["sesiones"]:]
+        if m:
+            z0, z = z, R.plantar(z, inten, rng, activos=activos, **cfg)
+            pares.append((g, z0, z))
+        paneles.append(_paneles(g, z, reglas))
+    P = {s: [tuple(np.concatenate([p[s][h][j] for p in paneles], 0) for j in range(3)) for h in range(2)]
+         for s in ("ES", "NQ")}
+    efecto = efecto_replicas(pares, reglas, MECANISMOS[m]["objetivo"]) if m else None
+    res = detectar(P, reglas, k, op["sorteos"], op["solo"])
+    obj = MECANISMOS[m]["objetivo"] if m else None
+    for v in res.values():
+        v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
+    return dict(base, intensidad=inten, sesiones=int(len(g)) * op["replicas"], replicas=op["replicas"],
+                efecto=efecto, **res)
+
+
+def escenarios_operaciones(nulos, plantados, replicas, intensidad_log, desalineado=True):
+    """Palanca 1 (pedido de Astra): mismos mundos con 1, 2, 4 y 8 réplicas (≈ 70, 150, 300 y 600 operaciones en
+    la columna elegida), intensidad en una banda angosta alrededor de la ventaja mínima útil; sólo completo_ambos."""
+    formas = list(PLANTA)
+    out = []
+    for r in replicas:
+        op_n = dict(replicas=r, solo=("completo_ambos",))
+        op_p = dict(op_n, intensidad_log=intensidad_log, desalineado=desalineado)
+        out += [(f"nulo_r{r}", None, 0., i, "ambos", op_n) for i in range(nulos)]
+        out += [(f"potencia_{m}_r{r}", m, -1., i, formas[(i // 3) % 3], op_p) for m in MECANISMOS
+                for i in range(plantados)]
+    return out
+
+
 def _opciones(tarea):
     """tarea[5]: «desalineado» (compatibilidad) o dict con desalineado, sesiones (largo del caso real, se toman las
     últimas) e intensidad_log (intervalo para sortear la intensidad log-uniforme y medir potencia según efecto)."""
-    op = dict(desalineado=False, sesiones=None, intensidad_log=None, sorteos=399)
+    op = dict(desalineado=False, sesiones=None, intensidad_log=None, sorteos=399, replicas=1, solo=None)
     if len(tarea) > 5:
         x = tarea[5]
         op.update(dict(desalineado=True) if x == "desalineado" else x)
     return op
+
+
+def _sumas(g, zz, sel):
+    P = _paneles(g, zz, sel)
+    M = np.array([sum(P[s][h][0][:, c].sum() for h in range(2)) for s in sel for c in range(len(sel[s]))])
+    n = np.array([sum(P[s][h][1][:, c].sum() for h in range(2)) for s in sel for c in range(len(sel[s]))])
+    return M, n
+
+
+def efecto_replicas(pares, reglas, objetivo):
+    """Como efecto_plantado, sumando operaciones de varias réplicas [(g, z0, z), ...] del mismo mundo."""
+    sel = {s: [r for r in reglas[s] if r["mecanismo"] == objetivo] for s in reglas}
+    if not any(sel.values()):
+        return None
+    tot = [None, None]
+    for g, z0, z in pares:
+        for k, zz in enumerate((z0, z)):
+            M, n = _sumas(g, zz, sel)
+            tot[k] = (M, n) if tot[k] is None else (tot[k][0] + M, tot[k][1] + n)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        dif = tot[1][0] / tot[1][1] - tot[0][0] / tot[0][1]
+    return float(np.nanmax(dif)) if np.isfinite(dif).any() else None
 
 
 def efecto_plantado(g, z0, z, reglas, objetivo):
@@ -197,6 +271,12 @@ def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanism
         ses = int(partes[1]) if len(partes) > 1 and partes[1] else None
         srt = next((int(x[1:]) for x in partes[2:] if x.startswith("s") and x[1:].isdigit()), 399)
         lista = escenarios_potencia(nulos, plantados, ses, desalineado="desalineado" in partes, sorteos=srt)
+    elif diseno.startswith("operaciones"):
+        # operaciones:1,2,4,8:0.09,0.19
+        partes = diseno.split(":")
+        reps = tuple(int(x) for x in partes[1].split(","))
+        a, b = (float(x) for x in partes[2].split(","))
+        lista = escenarios_operaciones(nulos, plantados, reps, (a, b))
     else:
         lista = (escenarios if diseno == "mecanismos" else escenarios_un_indice)(nulos, plantados)
     tareas = [(root, semilla, t) for t in lista]
@@ -206,8 +286,8 @@ def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanism
         json.dump(dict(semilla=semilla, diseno=diseno, nulos=nulos, plantados=plantados, filas=filas), fh, allow_nan=False)
     for esc in dict.fromkeys(f["escenario"] for f in filas):
         fs = [f for f in filas if f["escenario"] == esc]
-        clave = "confirma" if esc == "nulo" else "recupera"
-        print(esc, len(fs), {d: sum(f[d][clave] for f in fs) for d in DETECTORES}, flush=True)
+        clave = "confirma" if esc.startswith("nulo") else "recupera"
+        print(esc, len(fs), {d: sum(f[d][clave] for f in fs) for d in DETECTORES if d in fs[0]}, flush=True)
 
 
 if __name__ == "__main__":
