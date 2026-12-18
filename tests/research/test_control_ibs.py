@@ -20,3 +20,11 @@ def test_detectores_confirma_columna_fuerte_y_no_inventa():
     fuerte = C.detectores(M, N, [1])
     assert fuerte["completo_ambos"]["confirma"] and fuerte["completo_ambos"]["columna"] == 2
     assert not nulo["completo_ambos"]["confirma"] or nulo["completo_ambos"]["columna"] is not None
+
+
+def test_banco_sigue_siendo_es_nq_aunque_haya_mas_huellas():
+    import inspect
+    from edgelab.discovery import forma_m1 as F
+    assert F.PANEL == ("ES", "NQ") and set(F.PANEL) < set(F.HUELLAS)
+    for fn in (F.fuente, F.muestra):
+        assert inspect.signature(fn).parameters["simbolos"].default == ("ES", "NQ")

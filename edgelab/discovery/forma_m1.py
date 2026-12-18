@@ -16,6 +16,7 @@ HUELLAS = {"ES":"5b000bc44191bafd3d220bc71ce75efeeb3fc72981bcf93f92e95b17809bd50
            "RTY":"d9bf155c492ad1a04d24eb5a9c632b80066e963d5098cf3c3a8a785e365d065e",
            "EMD":"c7d7cb9d7fc83c950c2dd4e7b33176b9c4859b22f6b025fc7cbf49606aae554f"}
 MIN = B.MIN
+PANEL = ("ES", "NQ")                       # activos del banco sintético; HUELLAS puede tener más
 PASOS = {"RTY": .1, "EMD": .1}           # tick de precio; el resto cotiza en cuartos (YM en enteros, múltiplo de .25)
 
 
@@ -52,14 +53,17 @@ def leer(root,s,desde=2016,hasta=2024):
     return m,f
 
 
-def fuente(root,desde=2016,hasta=2024):
-    datos = [leer(root,s,desde,hasta) for s in HUELLAS]
+def fuente(root,desde=2016,hasta=2024,simbolos=("ES","NQ")):
+    # el banco es ES+NQ; HUELLAS tiene más índices (control IBS) y no define el panel
+    datos = [leer(root,s,desde,hasta) for s in simbolos]
     return datos
 
 
-def muestra(datos,desde,hasta):
+def muestra(datos,desde,hasta,simbolos=("ES","NQ")):
+    if len(datos)!=len(simbolos):
+        raise ValueError("datos y simbolos no coinciden")
     partes,rolls = [],set()
-    for (m,f),s in zip(datos,HUELLAS):
+    for (m,f),s in zip(datos,simbolos):
         d = m[(f//10000>=desde)&(f//10000<=hasta)]
         rolls.update(CC.saltos_por_empalme(d,s,roll_nt8))
         partes.append(d)
@@ -169,8 +173,8 @@ def informe(root,v2=False):
         c = B.mercado([73466,j],j%4)
         previo.append(np.stack([c[k] for k in "ohlc"],axis=1).reshape(-1,MIN,4))
     v = np.concatenate(previo)[:len(g)]
-    return dict(sha=HUELLAS,calibracion=ia,contraste=ib,entrenamiento=forma(f,x,HUELLAS),
-                real=forma(g,y,HUELLAS),nuevo=forma(g,z,HUELLAS),anterior=forma(g,v[None],["ES"]))
+    return dict(sha={s: HUELLAS[s] for s in PANEL},calibracion=ia,contraste=ib,entrenamiento=forma(f,x,PANEL),
+                real=forma(g,y,PANEL),nuevo=forma(g,z,PANEL),anterior=forma(g,v[None],["ES"]))
 
 
 if __name__=="__main__":

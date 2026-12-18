@@ -53,7 +53,7 @@ def resumen(g, v, u):
     c = (v[..., 3] - v[..., 0])[:, u]
     w = (v[..., 1] - v[..., 2])[:, u]
     out = {}
-    for i, s in enumerate(F.HUELLAS):
+    for i, s in enumerate(F.PANEL):
         out[f"q50_{s}"], out[f"q95_{s}"], out[f"q99_{s}"] = np.nanpercentile(q[i], [50, 95, 99]).tolist()
         out[f"pers_{s}"] = float(np.corrcoef(lr[i][:-1][ad], lr[i][1:][ad])[0, 1])
         out[f"cero_{s}"] = float(np.nanmean(c[i] == 0))
@@ -65,7 +65,7 @@ def sondas(g, v, friccion_mult=1.):
     """Forma operativa de las reglas sonda por activo: disparos por 100 sesiones, desvío del neto por
     operación y erosión media por costo (fricción / riesgo), en R. Sin la media del neto."""
     out = {}
-    for s, x in zip(F.HUELLAS, v):
+    for s, x in zip(F.PANEL, v):
         ctx = F.contexto(g, x)
         o, h, l, c = (ctx[k] for k in "ohlc")
         sube = c >= o
