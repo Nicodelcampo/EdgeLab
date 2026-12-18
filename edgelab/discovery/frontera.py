@@ -123,7 +123,10 @@ def mundo(root, semilla, i, tipo_mundo, sorteos):
     if "datos" not in X._CACHE:
         X._acelerar()
         X._CACHE["datos"] = X.preparar(root)
-        X._CACHE["reglas"] = {s: X.F.reglas(s) for s in ("ES", "NQ")}
+    if "reglas" not in X._CACHE:          # en Kaggle llegan congeladas (EDGELAB_REGLAS = reglas.json del paquete)
+        ruta = os.environ.get("EDGELAB_REGLAS")
+        X._CACHE["reglas"] = (json.load(open(ruta, encoding="utf8")) if ruta else
+                              {s: X.F.reglas(s) for s in ("ES", "NQ")})
     fl, xl, g, e = X._CACHE["datos"]
     reglas = X._CACHE["reglas"]
     m = None if tipo_mundo == "nulo" else tipo_mundo
