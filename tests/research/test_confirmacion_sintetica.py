@@ -71,3 +71,30 @@ def test_centrar_y_falsos_reales_sin_ventaja():
     assert np.allclose(Mc.sum(0), 0) and np.all(Mc[N == 0] == 0)
     r = C.falsos_reales(M, N, .05, 0., 40, 3, sorteos=99)
     assert r["reps"] == 40 and r["confirmaciones"] <= 8          # sin la ventaja casi no confirma
+
+
+def test_calibracion_detecta_metodo_optimista():
+    ok = [dict(p_real=.9, potencia_rep=.8, falsos_rep=.05, confirma_rep=i < 15) for i in range(20)]
+    mal = [dict(p_real=.9, potencia_rep=.8, falsos_rep=.05, confirma_rep=i < 3) for i in range(20)]
+    assert C.rep_esperado(.9, .8, .05) == pytest.approx(.725)
+    assert C.calibracion(ok)[0]["p_cola_baja"] > .2
+    assert C.calibracion(mal)[0]["p_cola_baja"] < 1e-4
+
+
+def test_veredicto_desde_archivos(tmp_path):
+    import json
+    import numpy as np
+    filas = [_fila(None, .5, 1, 1) for _ in range(300)]
+    filas += [_fila("m", .001, 2, 2, efecto=.074) for _ in range(60)] + [_fila("m", .3, 1, 1, efecto=.074) for _ in range(40)]
+    for f in filas:
+        f["completo_ambos"]["detalle"].update(m1_suma=1., m2_suma=1., n=50)
+    (tmp_path / "s.json").write_text(json.dumps(dict(filas=filas)))
+    rng = np.random.default_rng(4)
+    N = (rng.random((800, 4)) < .3).astype(float)
+    M = (rng.normal(0, 1, (800, 4)) + np.array([0, 0, .5, 0])) * N
+    np.savez(tmp_path / "r.npz", M=M, N=N)
+    v = C.veredicto_desde_archivos([str(tmp_path / "s.json")], str(tmp_path / "r.npz"), .01, .5, .1, .045, True,
+                                   {"m": "X"}, reps_placebo=60, mu_real=.074)
+    assert v["confirma_real"] and v["real"]["columna"] == 2
+    assert v["decision"] in ("CONFIRMA", "INCLUIR_FRACCIONAL", "INSUFICIENTE")
+    assert v["nulo_usado"] in ("sintetico", "placebo_real") and v["sintetico"]["plantados"] == 100

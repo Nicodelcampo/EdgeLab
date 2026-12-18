@@ -224,3 +224,82 @@ def falsos_reales(M, N, alfa, t_mitad, reps, semilla, bloque=20, sorteos=399):
         k += confirma_con(e, alfa, t_mitad)
     return dict(confirmaciones=int(k), reps=reps, falsos=k / reps, falsos_alta=cota(k, reps, .95, "alta"),
                 detalles=detalles)
+
+
+def rep_esperado(p_real, potencia_rep, falsos_rep):
+    """Probabilidad de que la réplica (REP u HOLDOUT) confirme, si el método acertó con P(real) = p_real."""
+    return p_real * potencia_rep + (1 - p_real) * falsos_rep
+
+
+def calibracion(casos, cortes=(0., .3, .6, .85, 1.0001)):
+    """V3, validación retrospectiva. `casos`: dicts con p_real (lo que dio el método sobre DESC), potencia_rep y
+    falsos_rep (de la lectura de réplica de ese caso) y confirma_rep (lo que pasó). Por tramo de p_real compara las
+    confirmaciones observadas con las esperadas y da la probabilidad de ver tan pocas (cola baja exacta, suma de
+    Bernoulli por convolución): si es chica, el método prometía más de lo que el mercado devolvió."""
+    out = []
+    for a, b in zip(cortes[:-1], cortes[1:]):
+        cs = [c for c in casos if a <= c["p_real"] < b]
+        if not cs:
+            continue
+        ps = [rep_esperado(c["p_real"], c["potencia_rep"], c["falsos_rep"]) for c in cs]
+        obs = sum(bool(c["confirma_rep"]) for c in cs)
+        dist = [1.]
+        for p in ps:                                   # distribución exacta de la suma de Bernoulli
+            nueva = [0.] * (len(dist) + 1)
+            for k, q in enumerate(dist):
+                nueva[k] += q * (1 - p)
+                nueva[k + 1] += q * p
+            dist = nueva
+        out.append(dict(desde=a, hasta=min(b, 1.), casos=len(cs), esperadas=sum(ps), observadas=obs,
+                        p_cola_baja=sum(dist[:obs + 1]), p_cola_alta=sum(dist[obs:])))
+    return out
+
+
+def requisito(prior, fric, potencia, mu_real=None, nivel=.95):
+    """Qué desempeño necesita el motor en sintético para confirmar (peso pleno) o incluir con este prior y fricción."""
+    obj = objetivo_canasta(fric, mu_real)
+    out = dict(objetivos=obj, prior=prior, potencia=potencia)
+    for nombre in ("pleno", "incluir"):
+        lr = razon_necesaria(prior, obj[nombre])
+        fmax = potencia / lr
+        out[nombre] = dict(p_real=obj[nombre], razon_necesaria=lr, falsos_max=fmax,
+                           nulos_sin_falsos=nulos_necesarios(fmax, nivel) if fmax > 0 else None)
+    return out
+
+
+def _filas(rutas):
+    import json
+    filas = []
+    for r in rutas:
+        with open(r, encoding="utf-8") as fh:
+            filas += json.load(fh)["filas"]
+    return filas
+
+
+def veredicto_desde_archivos(rutas_sim, matriz_real, alfa, t_mitad, prior, fric, compatible, objetivos,
+                             reps_placebo=2000, semilla=20261223, mu_real=None):
+    """Todo el método de una vez:
+    1) falsos y potencia del motor al umbral (alfa, t_mitad), desde los mundos sintéticos guardados;
+    2) V1: falsos del motor sobre el dato real centrado (placebo); se usa el peor de los dos;
+    3) el motor sobre el dato real (npz con M y N, sesiones × columnas);
+    4) P(real | resultado) y decisión con los objetivos de la canasta."""
+    import numpy as np
+    from edgelab.discovery import recuperacion_dr as R
+    filas = marcar_objetivo(_filas(rutas_sim), objetivos)
+    mu = objetivo_canasta(fric, mu_real)["mu_real"]
+    c = curva_umbral(filas, mu, [(alfa, t_mitad)])[0]
+    z = np.load(matriz_real)
+    M, N = z["M"], z["N"]
+    v1 = falsos_reales(M, N, alfa, t_mitad, reps_placebo, semilla)
+    mitad = len(M) // 2
+    W = np.ones(len(M))
+    real = R.detalle_completo((M[:mitad], N[:mitad], W[:mitad]), (M[mitad:], N[mitad:], W[mitad:]), [semilla, 10 ** 6])
+    confirma = confirma_con(real, alfa, t_mitad)
+    k_nulo, n_nulo, usado = c["k_falsos"], c["nulos"], "sintetico"
+    if v1["falsos_alta"] > c.get("falsos_alta", 1.):              # el real es peor: manda el placebo real
+        k_nulo, n_nulo, usado = v1["confirmaciones"], v1["reps"], "placebo_real"
+    v = veredicto_canasta(prior, fric, c["k_recupera"], c["plantados"], k_nulo, n_nulo, confirma, compatible,
+                          True, mu_real=mu_real)
+    v1.pop("detalles")
+    return dict(v, umbral=dict(alfa=alfa, t_mitad=t_mitad), sintetico=c, placebo_real=v1, real=real,
+                confirma_real=confirma, nulo_usado=usado)
