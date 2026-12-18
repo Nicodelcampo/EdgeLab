@@ -12,7 +12,7 @@ def kk(cuenta, *args):
 
 
 def main(registro, salida):
-    salida = Path(salida); salida.mkdir(parents=True, exist_ok=True)
+    salida = Path(salida).resolve(); salida.mkdir(parents=True, exist_ok=True)
     while True:
         lanz = [json.loads(l) for l in open(registro, encoding="utf8")]
         pend = [x for x in lanz if not (salida / f"{x['slug'].split('/')[1]}.jsonl").exists()]
