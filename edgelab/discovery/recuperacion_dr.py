@@ -22,7 +22,7 @@ def plantar(z, intensidad, rng, corte=885, desde=0, retraso=(30, 110), duracion=
     885 = 08:45) define un choque latente; desde un inicio aleatorio posterior se descarga una presión en el sentido
     `signo` (−1 revierte, +1 continúa) con decaimiento exponencial. Magnitud: intensidad × desvío por minuto ×
     sqrt(largo) (por defecto, los minutos que quedan del día). Cada activo usa su propio choque."""
-    if intensidad == 0:
+    if np.all(np.asarray(intensidad) == 0):   # escalar, o un valor por sesión (escenarios_realistas)
         return z
     out = z.copy()
     largo = F.MIN - corte if largo is None else largo
@@ -37,7 +37,7 @@ def plantar(z, intensidad, rng, corte=885, desde=0, retraso=(30, 110), duracion=
         edad = np.arange(F.MIN)[None, :] - inicio[:, None]
         k = np.exp(-np.maximum(edad, 0) / dur[:, None]) * (edad >= 0)
         k /= k.sum(1, keepdims=True)
-        mag = signo * intensidad * np.tanh(shock) * sd * np.sqrt(largo)
+        mag = signo * np.asarray(intensidad, float) * np.tanh(shock) * sd * np.sqrt(largo)
         desp = np.rint(np.cumsum(k * mag[:, None], axis=1) * 4) / 4
         previo = np.concatenate([np.zeros((n, 1)), desp[:, :-1]], axis=1)
         o, c = x[:, :, 0] + previo, x[:, :, 3] + desp
