@@ -49,6 +49,9 @@ Los JSON de salida están en `runs/kreg4local/`, ignorado por git; se regeneran 
    - `banco_dr.validos` descarta los primeros 20 días de cada bloque, que usan una escala de relleno.
 6. **Causalidad de `regimen_v4.escalas` y `perfiles_moviles`**: tienen tests, pero conviene una mirada independiente.
 7. **Cambio en `forma_m1.leer`**: el tick ahora es por instrumento (`PASOS`); confirmar que YM cotiza en enteros y es múltiplo de 0,25.
+   - Agregar YM, RTY y EMD a `HUELLAS` rompió por un rato el banco, que recorría `HUELLAS` como lista de activos.
+   - Se corrigió con `PANEL = ("ES", "NQ")` en ff61d9975.
+   - Las comparaciones 1 a 3 se corrieron antes del cambio. Revisar que no quede otro lugar que use `HUELLAS` como panel.
 8. **Cambio de recomendación entre las comparaciones 2 y 3**:
    - el plan de la 3 se commiteó antes de correr (f10bc29fd);
    - verificar que la regla de desempate no se acomodó al resultado.
