@@ -8,6 +8,7 @@ confirmaciones y recuperaciones del mecanismo correcto. No usa REP ni HOLDOUT ni
 """
 import sys, json
 import numpy as np
+from edgelab.discovery.scan import cell_z, normal_p, benjamini_hochberg
 from edgelab.discovery import banco_dr as D, banco_m1 as B, regimen_v3 as V3, regimen_v4 as V4, forma_m1 as F
 
 ESCENARIOS = dict(nulo=0., debil=.16, medio=.30, fuerte=.55)
@@ -52,16 +53,66 @@ def contexto(g, x):
     return ctx
 
 
+def _completo(d, r, seed):
+    """Todo el período: máximo z con nulo familiar sobre ambas mitades juntas; confirma si la regla
+    elegida tiene suma neta positiva en cada mitad (consistencia, no otra prueba)."""
+    full = tuple(np.concatenate(v) for v in zip(d, r))
+    j = B.elegir(full, False, [*seed, 6])
+    ok = j is not None and d[0][:, j].sum() > 0 and r[0][:, j].sum() > 0
+    return j, ok
+
+
+def _bh(d, r, seed, q=.20):
+    """Dos etapas: en búsqueda, candidatos por BH (q) con p normal unilateral; en réplica, cada candidato con
+    su propio nulo de signos a 0,05 / candidatos. Confirma el de mayor z que pase."""
+    M, N, _ = d
+    z, _, cols, _ = cell_z(M, N, 30)
+    pos = z > 0
+    if not pos.any():
+        return None, False
+    p1 = normal_p(z) / 2
+    p1[~pos] = 1.
+    cand = cols[benjamini_hochberg(p1) <= q]
+    if not len(cand):
+        return None, False
+    pasan = [int(j) for j in cand if B.elegir(r, False, [*seed, 7, int(j)], int(j)) is not None
+             and _p_cand(r, int(j), [*seed, 8, int(j)]) <= .05 / len(cand)]
+    if not pasan:
+        return int(cand[np.argmax(z[np.isin(cols, cand)])]), False
+    zz = {int(c): v for c, v in zip(cols, z)}
+    return max(pasan, key=lambda j: zz[j]), True
+
+
+def _p_cand(datos, j, seed):
+    M, N, _ = datos
+    z, _, cols, pz = cell_z(M, N, 30)
+    keep = cols == j
+    if not keep.any() or z[keep][0] <= 0:
+        return 1.
+    nulo = B.max_null(pz[:, keep], 399, seed, one_sided=True)
+    return B.p_value(z[keep][0], nulo)
+
+
+DETECTORES = ("base", "pond", "completo", "bh")
+
+
 def ensayo(g, z, rs, seed):
     mitad = len(g) // 2
     d = B.panel(contexto(g[:mitad], z[0, :mitad]), rs, B.costo())
     r = B.panel(contexto(g[mitad:], z[0, mitad:]), rs, B.costo())
-    j = B.elegir(d, False, [seed, 4])
-    rep = j is not None and B.elegir(r, False, [seed, 5], j) == j
-    return dict(nomina=j is not None, confirma=rep, id=None if j is None else rs[j]["id"],
-                recupera=bool(rep and rs[j]["mecanismo"] == B.INVENTARIO),
-                ops_inventario=[int(sum(v[1][:, k].sum() for k, x in enumerate(rs) if x["mecanismo"] == B.INVENTARIO))
-                                for v in (d, r)])
+    out = dict(ops_inventario=[int(sum(v[1][:, k].sum() for k, x in enumerate(rs) if x["mecanismo"] == B.INVENTARIO))
+                               for v in (d, r)])
+    for nombre in DETECTORES:
+        if nombre in ("base", "pond"):
+            j = B.elegir(d, nombre == "pond", [*seed, 4])
+            ok = j is not None and B.elegir(r, nombre == "pond", [*seed, 5], j) == j
+        elif nombre == "completo":
+            j, ok = _completo(d, r, seed)
+        else:
+            j, ok = _bh(d, r, seed)
+        out[nombre] = dict(nomina=j is not None, confirma=bool(ok), id=None if j is None else rs[j]["id"],
+                           recupera=bool(ok and rs[j]["mecanismo"] == B.INVENTARIO))
+    return out
 
 
 def preparar(root, desde=2019, hasta=2025):
@@ -86,11 +137,12 @@ def correr(root, salida, mundos, semilla):
             tipo = "calmo" if i % 3 == 0 else "amplio"
             prm = D.sortear(rng, CALMO if tipo == "calmo" else AMPLIO)
             z = plantar(D.mundo(fl, xl, e, prm, rng), inten, rng)
-            filas.append(dict(tipo=tipo, prm=prm, **ensayo(g, z, rs, [semilla, i])))
+            filas.append(dict(tipo=tipo, prm=prm, **ensayo(g, z, rs, [semilla, list(ESCENARIOS).index(esc), i])))
         out[esc] = filas
         n = len(filas)
-        print(esc, "nomina", sum(f["nomina"] for f in filas), "confirma", sum(f["confirma"] for f in filas),
-              "recupera", sum(f["recupera"] for f in filas), "/", n, flush=True)
+        for det in DETECTORES:
+            print(esc, det, "nomina", sum(f[det]["nomina"] for f in filas), "confirma", sum(f[det]["confirma"] for f in filas),
+                  "recupera", sum(f[det]["recupera"] for f in filas), "/", n, flush=True)
     with open(salida, "x", encoding="utf8") as fh:
         json.dump(dict(semilla=semilla, sesiones=len(g), reglas=[r["id"] for r in rs], mundos=out), fh, allow_nan=False)
 
