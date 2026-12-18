@@ -129,7 +129,8 @@ def elegir(datos, ponderar, seed, candidata=None, detalle=False, alfa=.05, sorte
     nulo = max_null(panel_z,sorteos,seed,one_sided=True)
     p = p_value(z[k],nulo)
     if detalle:
-        return dict(columna=int(cols[k]),z=float(z[k]),p=float(p),n=int(N[:,cols[k]].sum()),pasa=bool(p<=alfa))
+        return dict(columna=int(cols[k]),z=float(z[k]),p=float(p),n=int(N[:,cols[k]].sum()),pasa=bool(p<=alfa),
+                    sorteos=int(sorteos))
     return int(cols[k]) if p<=alfa else None
 
 

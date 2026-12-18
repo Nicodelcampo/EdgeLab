@@ -76,7 +76,10 @@ Lectura: hoy una confirmación del motor no alcanza para dar por real una ventaj
    - Efecto verdadero = R neto por operación plantado menos sin plantar, en el mismo mundo (`efecto_plantado`).
 3. **V1, placebo real** (`falsos_reales`): centra cada columna real en cero y la remuestrea por bloques de 20 sesiones, conservando colas, rachas y correlación.
    - **Primer resultado, familia IBS (5 índices, 2.000 repeticiones):** con el umbral actual (p ≤ 0,05, suma > 0 en cada mitad), el motor confirma 5,9 % (cota 6,8 %), más que el 2 % del nulo sintético. El nulo sintético es benévolo frente a este dato real, y por eso el veredicto usa el peor de los dos.
-   - Con p ≤ 0,01 baja a 1,15 %, con p ≤ 0,005 y t > 1 a 0,45 %, y con p ≤ 0,002 y t > 1 a 0 de 2.000 (cota 0,15 %).
+   - Con p ≤ 0,01 baja a 1,15 %, y con p ≤ 0,005 y t > 1 a 0,45 %.
+   - **Corrección:** el «0 de 2.000 con p ≤ 0,002» que se informó antes es un artefacto. Con 399 sorteos el p mínimo es 1/400 = 0,0025, así que ese umbral no se cumple nunca. Desde ahora el detalle guarda `sorteos` y `curva_umbral` marca los umbrales inalcanzables.
+   - **Consecuencia:** el método necesita falsos del 0,05 %–0,1 %, y para eso el nulo de signos necesita del orden de 10/α sorteos (unos 10.000). La calibración en curso usa 399 y sólo explora α ≥ 0,005; hace falta una segunda con más sorteos.
+   - **V1 en las 14 campañas de regla fija** (1.000 repeticiones cada una, `runs/kreg4local/v1_regla_fija.json`). Con p ≤ 0,05 y suma > 0, el motor confirma entre 1,9 % y 6,5 % sin ventaja, y 9,4 % en post_fomc, que tiene sólo 86 sesiones. Con p ≤ 0,01, entre 0,2 % y 1,2 % (3,7 % en post_fomc). Las familias con pocas sesiones y colas pesadas hacen al nulo de signos optimista: V1 es obligatorio caso por caso.
 4. **Miles de nulos:** se corren en esta PC con 2 procesos, sin Kaggle, porque empaquetar el código para un kernel era más riesgoso que útil. Plan: [M1_V5_CALIBRACION_MOTOR_PLAN.md](M1_V5_CALIBRACION_MOTOR_PLAN.md).
 5. **V3, calibración retrospectiva** (`calibracion`, `rep_esperado`): por tramo de P(real), compara las confirmaciones de réplica observadas con las esperadas (P(real)·potencia + (1 − P(real))·falsos) con la cola exacta.
    - **Falta el dato:** las campañas pasadas guardaron agregados (suma, cuadrados, n), no la matriz sesión × columna que necesita el motor.

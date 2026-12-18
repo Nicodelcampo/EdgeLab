@@ -105,3 +105,12 @@ def test_prior_desde_replica():
     assert r["prior"] == pytest.approx(.5) and r["prior_alto"] > .5
     r = C.prior_desde_replica(1, 2024, .25, .004)
     assert r["prior"] == 0. and 0 < r["prior_alto"] < .02
+
+
+def test_umbral_inalcanzable_con_pocos_sorteos():
+    assert C.alfa_minimo(399) == pytest.approx(.0025)
+    assert C.alcanzable(.005, 399) and not C.alcanzable(.002, 399) and C.alcanzable(.002, 3999)
+    filas = [_fila(None, .0025, 2, 2) for _ in range(10)] + [_fila("m", .0025, 2, 2, efecto=.074) for _ in range(10)]
+    C.marcar_objetivo(filas, {"m": "X"})
+    c = C.curva_umbral(filas, .074, [(.002, 0.), (.005, 0.)])
+    assert c[0].get("inalcanzable") and not c[1].get("inalcanzable")

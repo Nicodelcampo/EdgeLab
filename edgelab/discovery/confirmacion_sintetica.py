@@ -145,6 +145,15 @@ def veredicto(prior, objetivo, k_alt, n_alt, k_nulo, n_nulo, confirma_real, comp
     return dict(out, posterior=p, decision="CONFIRMA" if p >= objetivo else "INSUFICIENTE")
 
 
+def alfa_minimo(sorteos):
+    """El p familiar más chico que puede dar el nulo de signos con `sorteos` sorteos: 1 / (sorteos + 1)."""
+    return 1. / (sorteos + 1)
+
+
+def alcanzable(alfa, sorteos):
+    return alfa >= alfa_minimo(sorteos) * (1 - 1e-9)
+
+
 def confirma_con(detalle, alfa, t_mitad):
     """Confirmación del motor con umbrales más exigentes, desde el detalle guardado de cada mundo
     (`recuperacion_dr.detalle_completo`): p familiar <= alfa y t > t_mitad en cada mitad."""
@@ -160,7 +169,11 @@ def curva_umbral(filas, efecto_min, umbrales, detector="completo_ambos", ancho=(
     alt = [(f[detector]["detalle"], f["mecanismo"]) for f in filas if f["mecanismo"] and f.get("efecto") is not None
            and ancho[0] * efecto_min <= f["efecto"] <= ancho[1] * efecto_min]
     out = []
+    sorteos = min([d.get("sorteos", 399) for d in nulos + [x for x, _ in alt] if d] or [399])
     for alfa, t in umbrales:
+        if not alcanzable(alfa, sorteos):
+            out.append(dict(alfa=alfa, t_mitad=t, inalcanzable=True, sorteos=sorteos))
+            continue
         kn = sum(confirma_con(d, alfa, t) for d in nulos)
         ka = sum(confirma_con(d, alfa, t) and d.get("mecanismo_obj_ok", False) for d, _ in alt)
         fila = dict(alfa=alfa, t_mitad=t, nulos=len(nulos), k_falsos=kn, plantados=len(alt), k_recupera=ka)
@@ -222,8 +235,10 @@ def falsos_reales(M, N, alfa, t_mitad, reps, semilla, bloque=20, sorteos=399):
                                [semilla, b], sorteos=sorteos)
         detalles.append(e)
         k += confirma_con(e, alfa, t_mitad)
+    if not alcanzable(alfa, sorteos):
+        raise ValueError(f"alfa {alfa} inalcanzable con {sorteos} sorteos (mínimo {alfa_minimo(sorteos):.4f})")
     return dict(confirmaciones=int(k), reps=reps, falsos=k / reps, falsos_alta=cota(k, reps, .95, "alta"),
-                detalles=detalles)
+                sorteos=sorteos, detalles=detalles)
 
 
 def rep_esperado(p_real, potencia_rep, falsos_rep):
