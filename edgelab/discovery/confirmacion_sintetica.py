@@ -143,3 +143,50 @@ def veredicto(prior, objetivo, k_alt, n_alt, k_nulo, n_nulo, confirma_real, comp
         return dict(out, posterior=None, decision="NO_CONFIRMA")
     p = posterior(prior, r["razon_conservadora"])
     return dict(out, posterior=p, decision="CONFIRMA" if p >= objetivo else "INSUFICIENTE")
+
+
+def confirma_con(detalle, alfa, t_mitad):
+    """Confirmación del motor con umbrales más exigentes, desde el detalle guardado de cada mundo
+    (`recuperacion_dr.detalle_completo`): p familiar <= alfa y t > t_mitad en cada mitad."""
+    if detalle is None or detalle.get("columna") is None:
+        return False
+    return bool(detalle["p"] <= alfa and detalle["m1_t"] > t_mitad and detalle["m2_t"] > t_mitad)
+
+
+def curva_umbral(filas, efecto_min, umbrales, detector="completo_ambos", ancho=(.8, 1.25), nivel=.95):
+    """Para cada (alfa, t_mitad): falsos en los nulos, potencia en los plantados cuyo efecto verdadero cae en
+    [ancho[0]·efecto_min, ancho[1]·efecto_min] (recupera = confirma el mecanismo plantado) y razón conservadora."""
+    nulos = [f[detector]["detalle"] for f in filas if not f["mecanismo"]]
+    alt = [(f[detector]["detalle"], f["mecanismo"]) for f in filas if f["mecanismo"] and f.get("efecto") is not None
+           and ancho[0] * efecto_min <= f["efecto"] <= ancho[1] * efecto_min]
+    out = []
+    for alfa, t in umbrales:
+        kn = sum(confirma_con(d, alfa, t) for d in nulos)
+        ka = sum(confirma_con(d, alfa, t) and d.get("mecanismo_obj_ok", False) for d, _ in alt)
+        fila = dict(alfa=alfa, t_mitad=t, nulos=len(nulos), k_falsos=kn, plantados=len(alt), k_recupera=ka)
+        if nulos and alt:
+            fila.update(razon(ka, len(alt), kn, len(nulos), nivel))
+        out.append(fila)
+    return out
+
+
+def marcar_objetivo(filas, objetivos, detector="completo_ambos"):
+    """Anota en el detalle si la columna de máximo z es del mecanismo plantado (`objetivos`: mecanismo → nombre)."""
+    for f in filas:
+        d = f[detector].get("detalle")
+        if d is not None:
+            d["mecanismo_obj_ok"] = bool(f["mecanismo"] and d.get("mecanismo_max") == objetivos[f["mecanismo"]])
+    return filas
+
+
+def mejor_umbral(curva, prior, fric, mu_real=None):
+    """El umbral que da mayor P(real | confirma) conservadora; desempata por potencia. Con los objetivos de la canasta."""
+    obj = objetivo_canasta(fric, mu_real)
+    ok = [dict(c, posterior=posterior(prior, c["razon_conservadora"])) for c in curva if "razon_conservadora" in c]
+    if not ok:
+        return None
+    m = max(ok, key=lambda c: (round(c["posterior"], 3), c["potencia_baja"]))
+    m["decision_si_confirma"] = ("CONFIRMA" if m["posterior"] >= obj["pleno"] else
+                                 "INCLUIR_FRACCIONAL" if m["posterior"] >= obj["incluir"] else "INSUFICIENTE")
+    m["objetivos"] = obj
+    return m

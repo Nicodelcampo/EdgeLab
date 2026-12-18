@@ -78,23 +78,75 @@ def _mundo(args):
         _CACHE["reglas"] = {s: F.reglas(s) for s in ("ES", "NQ")}
     fl, xl, g, e = _CACHE["datos"]
     reglas = _CACHE["reglas"]
-    k = [semilla, list(MECANISMOS).index(m) + 1 if m else 0, int(inten * 100), i]
+    op = _opciones(tarea)
+    k = [semilla, list(MECANISMOS).index(m) + 1 if m else 0, int(inten * 100) if inten >= 0 else 999, i]
     if planta != "ambos":
         k.append(list(PLANTA).index(planta))
+    if op["sesiones"]:
+        k.append(1000 + op["sesiones"])
     rng = np.random.default_rng(k)
     tipo = "calmo" if i % 3 == 0 else "amplio"
     prm = D.sortear(rng, R.CALMO if tipo == "calmo" else R.AMPLIO)
     z = D.mundo(fl, xl, e, prm, rng)
+    if op["sesiones"]:
+        g, z = g[-op["sesiones"]:], z[:, -op["sesiones"]:]
+    efecto = None
     if m:
+        if op["intensidad_log"]:
+            inten = float(np.exp(rng.uniform(*np.log(op["intensidad_log"]))))
         cfg = {c: v for c, v in MECANISMOS[m].items() if c != "objetivo"}
-        if len(tarea) > 5 and tarea[5] == "desalineado":
+        if op["desalineado"]:
             cfg = desalinear(cfg, rng)
+        z0 = z
         z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
+        efecto = efecto_plantado(g, z0, z, reglas, MECANISMOS[m]["objetivo"])
     res = detectar(_paneles(g, z, reglas), reglas, k)
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
-    return dict(escenario=esc, mecanismo=m, planta=planta, i=i, tipo=tipo, prm=prm, **res)
+    extra = dict(intensidad=inten, sesiones=int(len(g)), efecto=efecto)
+    return dict(escenario=esc, mecanismo=m, planta=planta, i=i, tipo=tipo, prm=prm, **extra, **res)
+
+
+def _opciones(tarea):
+    """tarea[5]: «desalineado» (compatibilidad) o dict con desalineado, sesiones (largo del caso real, se toman las
+    últimas) e intensidad_log (intervalo para sortear la intensidad log-uniforme y medir potencia según efecto)."""
+    op = dict(desalineado=False, sesiones=None, intensidad_log=None)
+    if len(tarea) > 5:
+        x = tarea[5]
+        op.update(dict(desalineado=True) if x == "desalineado" else x)
+    return op
+
+
+def efecto_plantado(g, z0, z, reglas, objetivo):
+    """Efecto verdadero de la ventaja plantada: por índice, R neto por operación de las plantillas del mecanismo
+    en el mundo plantado menos en el mismo mundo sin plantar (mismas sesiones y mismo ruido). Devuelve el máximo."""
+    sel = {s: [r for r in reglas[s] if r["mecanismo"] == objetivo] for s in reglas}
+    if not any(sel.values()):
+        return None
+    medias = []
+    for zz in (z0, z):
+        P = _paneles(g, zz, sel)
+        fila = []
+        for s in sel:
+            for c in range(len(sel[s])):
+                M = sum(P[s][h][0][:, c].sum() for h in range(2))
+                n = sum(P[s][h][1][:, c].sum() for h in range(2))
+                fila.append(M / n if n else np.nan)
+        medias.append(np.array(fila))
+    dif = medias[1] - medias[0]
+    return float(np.nanmax(dif)) if np.isfinite(dif).any() else None
+
+
+def escenarios_potencia(nulos, plantados, sesiones=None, intensidad_log=(.05, .8), desalineado=False):
+    """Nulos y plantados para el método de confirmación: intensidad sorteada para tener la curva potencia-efecto,
+    largo pareado con el caso real. La forma de plantado rota entre ambos, sólo ES y sólo NQ."""
+    formas = list(PLANTA)
+    op_n = dict(sesiones=sesiones)
+    op_p = dict(sesiones=sesiones, intensidad_log=intensidad_log, desalineado=desalineado)
+    out = [("nulo", None, 0., i, "ambos", op_n) for i in range(nulos)]
+    out += [(f"potencia_{m}", m, -1., i, formas[(i // 3) % 3], op_p) for m in MECANISMOS for i in range(plantados)]
+    return out
 
 
 def desalinear(cfg, rng, corrimiento=60, escala=(.5, 2.)):
@@ -139,6 +191,11 @@ def preparar(root, desde=2019, hasta=2025):
 def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanismos"):
     if diseno == "desalineado":
         lista = escenarios_desalineados(plantados)
+    elif diseno.startswith("potencia"):
+        # potencia[:sesiones][:desalineado]
+        partes = diseno.split(":")
+        ses = int(partes[1]) if len(partes) > 1 and partes[1] else None
+        lista = escenarios_potencia(nulos, plantados, ses, desalineado="desalineado" in partes)
     else:
         lista = (escenarios if diseno == "mecanismos" else escenarios_un_indice)(nulos, plantados)
     tareas = [(root, semilla, t) for t in lista]

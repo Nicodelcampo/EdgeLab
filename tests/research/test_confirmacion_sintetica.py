@@ -42,3 +42,21 @@ def test_objetivo_canasta_valor_esperado_cero_y_pleno():
 def test_veredicto_canasta_incluye_fraccional():
     v = C.veredicto_canasta(.10, .04, 222, 900, 6, 300, True, True, True, mu_real=.074)
     assert v["decision"] == "INCLUIR_FRACCIONAL" and v["valor_esperado"] > 0
+
+
+def _fila(mec, p, t1, t2, efecto=None, ok=True):
+    d = dict(columna=0, p=p, m1_t=t1, m2_t=t2, mecanismo_max="X" if ok else "Y")
+    return dict(mecanismo=mec, efecto=efecto, completo_ambos=dict(detalle=d))
+
+
+def test_curva_umbral_mas_estricto_baja_falsos():
+    filas = [_fila(None, .01, 1.5, .2) for _ in range(20)] + [_fila(None, .5, 1, 1) for _ in range(80)]
+    filas += [_fila("m", .001, 2, 2, efecto=.074) for _ in range(30)] + [_fila("m", .2, 1, 1, efecto=.074) for _ in range(20)]
+    filas += [_fila("m", .001, 2, 2, efecto=.5) for _ in range(50)]          # fuera del rango de efecto: no cuenta
+    C.marcar_objetivo(filas, {"m": "X"})
+    flojo, duro = C.curva_umbral(filas, .074, [(.05, 0.), (.005, 1.)])
+    assert flojo["k_falsos"] == 20 and duro["k_falsos"] == 0
+    assert flojo["plantados"] == 50 and duro["k_recupera"] == 30
+    assert duro["razon_conservadora"] > flojo["razon_conservadora"]
+    m = C.mejor_umbral([flojo, duro], .1, .04, mu_real=.074)
+    assert m["alfa"] == .005
