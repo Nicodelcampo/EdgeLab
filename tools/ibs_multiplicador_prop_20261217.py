@@ -36,12 +36,13 @@ def operaciones() -> pd.DataFrame:
         blq = o.ses.map(lambda f: a5_bloque(pd.Timestamp(str(int(f))))); o = o.assign(blq=blq)[blq.isin(BLOQUES)]; inst = CL.ESTR[k][1]
         z = o.R / o.R.std()                                                          # R en desvíos de la propia estrategia
         out.append(pd.DataFrame(dict(estrategia=k, ses=o.ses.astype(int), bloque=o.blq, largo=o.side > 0,
-                                     R=z, ibs=ibs[inst].reindex(o.ses.astype(int)).to_numpy())))
+                                     R=z, ibs=ibs[inst].reindex(o.ses.astype(int)).to_numpy(), dia=o.ses.astype(np.int64) * 10 + (inst == "ES"))))
     x = pd.concat(out, ignore_index=True).dropna(subset=["ibs"]); x["bajo"] = x.ibs < UMBRAL; return x
 
 
 def diferencia(x: pd.DataFrame, rng: np.random.Generator) -> dict:
-    ses = np.sort(x.ses.unique()); flag = x.groupby("ses").bajo.first().reindex(ses).to_numpy(); pos = np.searchsorted(ses, x.ses.to_numpy()); r = x.R.to_numpy()
+    # unidad = sesión de cada índice (NQ y ES tienen su propio IBS el mismo día); corregido 2026-12-17 tras la primera corrida (ver LECTURA)
+    ses = np.sort(x.dia.unique()); flag = x.groupby("dia").bajo.first().reindex(ses).to_numpy(); pos = np.searchsorted(ses, x.dia.to_numpy()); r = x.R.to_numpy()
     def est(f): b = f[pos]; return r[b].mean() - r[~b].mean() if b.any() and (~b).any() else np.nan
     obs = est(flag); nulos = np.array([est(rng.permutation(flag)) for _ in range(PERMUTACIONES)])
     return dict(ops=int(len(x)), ops_bajo=int(x.bajo.sum()), sesiones=int(len(ses)), R_bajo=round(float(r[x.bajo].mean()), 4), R_resto=round(float(r[~x.bajo].mean()), 4),

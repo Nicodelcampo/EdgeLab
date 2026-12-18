@@ -1,0 +1,136 @@
+{
+ "titulo": "El IBS bajo como multiplicador de las estrategias prop: no confirma (DESC ≈ 0, REP positivo sin significancia)",
+ "fecha": "2026-12-17",
+ "campania": "IBS_MULTIPLICADOR_PROP_20261217",
+ "familia": "IBS_MULTIPLICADOR_PROP",
+ "veredicto": "NO CONFIRMA. REP: largos {{REP/LARGOS/dif}} desvíos más en sesiones con IBS bajo (p {{REP/LARGOS/p}}), todas {{REP/TODAS/dif}} (p {{REP/TODAS/p}}); ninguna pasa BH sobre 2. DESC, con 4 veces más operaciones: {{DESC/TODAS/dif}} y {{DESC/LARGOS/dif}}.",
+ "gana": "No como filtro general de la cartera: en DESC la diferencia es ≈ 0 con {{DESC/TODAS/ops_bajo}} operaciones en días con IBS bajo.",
+ "de_donde": "El multiplicador del informe de Gemini no se reproduce con R medio en desvíos de cada estrategia (Gemini sumó resultados y usó el IBS del NQ para todas). Franklin es la única con diferencia grande en REP ({{REP/por_estrategia/Franklin_NQ/dif}}, p {{REP/por_estrategia/Franklin_NQ/p}}) con {{REP/por_estrategia/Franklin_NQ/ops_bajo}} operaciones; en DESC {{DESC/por_estrategia/Franklin_NQ/dif}}.",
+ "tablas": [
+  {
+   "titulo": "R medio (desvíos de cada estrategia): días con IBS previo < 0,20 menos el resto",
+   "encabezado": [
+    "Prueba",
+    "DESC dif",
+    "DESC p",
+    "REP ops bajo",
+    "REP dif",
+    "REP p"
+   ],
+   "filas": [
+    [
+     "TODAS",
+     "{{DESC/TODAS/dif}}",
+     "{{DESC/TODAS/p}}",
+     "{{REP/TODAS/ops_bajo}}",
+     "{{REP/TODAS/dif}}",
+     "{{REP/TODAS/p}}"
+    ],
+    [
+     "LARGOS",
+     "{{DESC/LARGOS/dif}}",
+     "{{DESC/LARGOS/p}}",
+     "{{REP/LARGOS/ops_bajo}}",
+     "{{REP/LARGOS/dif}}",
+     "{{REP/LARGOS/p}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por estrategia (descriptivo)",
+   "encabezado": [
+    "Estrategia",
+    "DESC dif",
+    "REP ops bajo",
+    "REP dif",
+    "REP p"
+   ],
+   "filas": [
+    [
+     "Franklin_NQ",
+     "{{DESC/por_estrategia/Franklin_NQ/dif}}",
+     "{{REP/por_estrategia/Franklin_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/Franklin_NQ/dif}}",
+     "{{REP/por_estrategia/Franklin_NQ/p}}"
+    ],
+    [
+     "T_NQ",
+     "{{DESC/por_estrategia/T_NQ/dif}}",
+     "{{REP/por_estrategia/T_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/T_NQ/dif}}",
+     "{{REP/por_estrategia/T_NQ/p}}"
+    ],
+    [
+     "R_NQ",
+     "{{DESC/por_estrategia/R_NQ/dif}}",
+     "{{REP/por_estrategia/R_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/R_NQ/dif}}",
+     "{{REP/por_estrategia/R_NQ/p}}"
+    ],
+    [
+     "RQ5_NQ",
+     "{{DESC/por_estrategia/RQ5_NQ/dif}}",
+     "{{REP/por_estrategia/RQ5_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/RQ5_NQ/dif}}",
+     "{{REP/por_estrategia/RQ5_NQ/p}}"
+    ],
+    [
+     "RQ5_ES",
+     "{{DESC/por_estrategia/RQ5_ES/dif}}",
+     "{{REP/por_estrategia/RQ5_ES/ops_bajo}}",
+     "{{REP/por_estrategia/RQ5_ES/dif}}",
+     "{{REP/por_estrategia/RQ5_ES/p}}"
+    ],
+    [
+     "ES5N_ES",
+     "{{DESC/por_estrategia/ES5N_ES/dif}}",
+     "{{REP/por_estrategia/ES5N_ES/ops_bajo}}",
+     "{{REP/por_estrategia/ES5N_ES/dif}}",
+     "{{REP/por_estrategia/ES5N_ES/p}}"
+    ],
+    [
+     "V_NQ",
+     "{{DESC/por_estrategia/V_NQ/dif}}",
+     "{{REP/por_estrategia/V_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/V_NQ/dif}}",
+     "{{REP/por_estrategia/V_NQ/p}}"
+    ],
+    [
+     "Z_NQ",
+     "{{DESC/por_estrategia/Z_NQ/dif}}",
+     "{{REP/por_estrategia/Z_NQ/ops_bajo}}",
+     "{{REP/por_estrategia/Z_NQ/dif}}",
+     "{{REP/por_estrategia/Z_NQ/p}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El IBS no multiplica a la cartera prop en DESC: los días con IBS bajo rinden igual que el resto.",
+  "En REP los largos rinden más esos días, sin significancia; Franklin es la que más se mueve, con pocas operaciones.",
+  "Z (tendencial) rinde menos esos días en ambos bloques, en línea con F-LENTE-TENDENCIA-ROMPE-REVERSION, sin potencia."
+ ],
+ "limites": [
+  "Corrida con un error corregido: la primera versión usaba una etiqueta por día para NQ y ES juntos; la unidad declarada es la sesión de cada índice. Se corrigió y se volvió a correr; las conclusiones no cambian (REP largos p 0,23 → 0,125, sin BH).",
+  "16 meses REP; potencia baja para diferencias < 0,25 desvíos."
+ ],
+ "frecuencia": "{{REP/TODAS/ops_bajo}} operaciones en sesiones con IBS bajo en 16 meses REP (8 estrategias).",
+ "diagnostico": "dos definiciones fijadas antes; permutación por sesión de cada índice.",
+ "k68": "excluye — sesiones con empalme fuera de la tabla de IBS.",
+ "herramientas": [
+  "tools/ibs_multiplicador_prop_20261217.py",
+  "tools/cartera_lucid.py"
+ ],
+ "factor": {
+  "id": "F-IBS-MULTIPLICADOR-PROP-NO",
+  "estado": "NO_REPETIR",
+  "factor": "IBS < 0,20 de la víspera como multiplicador o filtro de las estrategias prop intradía (T, R, Z, V, RQ5, ES5N, Franklin)",
+  "efecto": "DESC dif {{DESC/TODAS/dif}} (todas) y {{DESC/LARGOS/dif}} (largos) desvíos; REP {{REP/TODAS/dif}} y {{REP/LARGOS/dif}} sin BH",
+  "donde": "ibs_multiplicador_prop_20261217",
+  "siguiente": "No usar el IBS como filtro de la cartera prop; el IBS sigue como pata propia (F-IBS-SESION-SIGUIENTE-PROP). Franklin con IBS bajo sólo en forward, sin tamaño"
+ },
+ "medido": "IBS bajo como multiplicador de 8 estrategias prop: DESC ≈ 0, REP positivo sin significancia: no confirma.",
+ "no_medido": [
+  "Franklin con IBS bajo con más muestra (forward)."
+ ]
+}

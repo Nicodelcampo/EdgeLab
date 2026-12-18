@@ -1340,7 +1340,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (153)
+## NO_REPETIR (154)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1399,6 +1399,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: japon_nocturno_confirma_20261217
   - Siguiente: Cerrada; no seguir yen ni Nikkei nocturnos sobre índices US
   - Evidencia: `docs/research/japon_nocturno_confirma_20261217/RESULTADO.md`
+- **IBS < 0,20 de la víspera como multiplicador o filtro de las estrategias prop intradía (T, R, Z, V, RQ5, ES5N, Franklin)** (`F-IBS-MULTIPLICADOR-PROP-NO`, 2026-12-17, IBS_MULTIPLICADOR_PROP_20261217)
+  - Efecto: DESC dif −0,0182 (todas) y 0,0093 (largos) desvíos; REP 0,0653 y 0,1737 sin BH
+  - Dónde: ibs_multiplicador_prop_20261217
+  - Siguiente: No usar el IBS como filtro de la cartera prop; el IBS sigue como pata propia (F-IBS-SESION-SIGUIENTE-PROP). Franklin con IBS bajo sólo en forward, sin tamaño
+  - Evidencia: `docs/research/ibs_multiplicador_prop_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

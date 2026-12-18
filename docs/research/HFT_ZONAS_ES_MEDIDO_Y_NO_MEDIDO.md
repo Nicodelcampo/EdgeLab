@@ -2040,3 +2040,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** IBS_LENTE_DIRECCIONAL_20261217: 21 entradas técnicas sobre el IBS: ninguna mejora a la base en REP; las de tendencia la empeoran en DESC. `ibs_lente_direccional_20261217/RESULTADO.md`. <!-- cierre:IBS_LENTE_DIRECCIONAL_20261217 -->
 - **NO MEDIDO:** Lente sobre señales de impulso. <!-- cierre:IBS_LENTE_DIRECCIONAL_20261217 -->
 - **NO MEDIDO:** Retroceso con penetración estricta de 1 tick y costo de orden límite. <!-- cierre:IBS_LENTE_DIRECCIONAL_20261217 -->
+- **MEDIDO (2026-12-17):** IBS_MULTIPLICADOR_PROP_20261217: IBS bajo como multiplicador de 8 estrategias prop: DESC ≈ 0, REP positivo sin significancia: no confirma. `ibs_multiplicador_prop_20261217/RESULTADO.md`. <!-- cierre:IBS_MULTIPLICADOR_PROP_20261217 -->
+- **NO MEDIDO:** Franklin con IBS bajo con más muestra (forward). <!-- cierre:IBS_MULTIPLICADOR_PROP_20261217 -->
