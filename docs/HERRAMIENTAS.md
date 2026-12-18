@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1100 scripts.
+1101 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -536,6 +536,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ipc_nivel_run.py` | IPC-NIVEL-MES — descubrimiento (OK de Nico 28/09). Manifiesto: docs/research/MANIFIESTO_IPC_NIVEL_MES_20260928.md |
 | `tools/ipc_robust.py` | IPC-ROB: prueba de robustez del positivo de la etapa A 25t. Manifiesto: docs/research/MANIFIESTO_IPC_ROBUSTEZ_20260928.md. |
 | `tools/ivc_largo.py` | IVC-L: información de horizonte largo con historia de años sobre proxies ETF (manifiesto |
+| `tools/japon_nocturno_confirma_20261217.py` | JAPON_NOCTURNO_CONFIRMA_20261217: las reglas YEN_A_INDICES y NIKKEI_MENOS_ES_A_INDICES de senal_nocturna_cruzada_20261217, sin |
 | `tools/k66_remedicion_etf_20261130.py` | K66: remedición en exceso de caja de las familias en ETF (Macro RP = RP4, MVC1), sin cambiar reglas. |
 | `tools/kaggle_anuncios_macro_20261212.py` | Arma el script de Kaggle de ANUNCIOS-MACRO (pre-registro docs/research/anuncios_macro_20261212/PREREGISTRO.md). |
 | `tools/kaggle_areas/areas_main.py` | (sin docstring) |

@@ -1,0 +1,96 @@
+{
+ "DESC": {
+  "YEN_A_INDICES": {
+   "ops": 950,
+   "meses": 51,
+   "ops_mes": 18.63,
+   "bruto": 0.0378,
+   "costo": 0.0967,
+   "neto": -0.0589,
+   "neto_adverso": -0.0903,
+   "R_mes": -1.0969,
+   "t_ops": -1.42,
+   "t_mes": -0.81,
+   "p": 0.7904,
+   "sharpe": -0.39,
+   "ic90": [
+    -1.14,
+    0.37
+   ],
+   "aciertos": 0.475,
+   "stops": 0.0,
+   "placebo_neto": -0.0848,
+   "p_placebo": 0.1172,
+   "por_anio": {
+    "2007": -12.832,
+    "2008": 4.233,
+    "2009": -3.069,
+    "2010": 2.424,
+    "2011": -15.666,
+    "2012": -31.065,
+    "2013": -33.713,
+    "2014": 33.746
+   },
+   "q_bh": 0.7904,
+   "no_encaja": [],
+   "nominada": false
+  },
+  "NIKKEI_MENOS_ES_A_INDICES": {
+   "ops": 255,
+   "meses": 20,
+   "ops_mes": 12.75,
+   "bruto": 0.0977,
+   "costo": 0.1062,
+   "neto": -0.0084,
+   "neto_adverso": -0.0432,
+   "R_mes": -0.1074,
+   "t_ops": -0.13,
+   "t_mes": -0.1,
+   "p": 0.5369,
+   "sharpe": -0.08,
+   "ic90": [
+    -1.46,
+    1.13
+   ],
+   "aciertos": 0.455,
+   "stops": 0.0,
+   "placebo_neto": -0.0394,
+   "p_placebo": 0.2519,
+   "por_anio": {
+    "2012": -7.582,
+    "2013": -8.99,
+    "2014": 14.425
+   },
+   "q_bh": 0.7904,
+   "no_encaja": [
+    "medido en DESC: ≈ 64 operaciones esperadas en REP (mínimo 100; declaradas 84)"
+   ],
+   "nominada": false
+  }
+ },
+ "nominadas": [],
+ "REP": {},
+ "epoca": {
+  "YEN_A_INDICES": {
+   "2008-2014": {
+    "ops": 950,
+    "bruto": 0.0378,
+    "neto": -0.0589,
+    "t": -1.42
+   }
+  },
+  "NIKKEI_MENOS_ES_A_INDICES": {
+   "2008-2014": {
+    "ops": 255,
+    "bruto": 0.0977,
+    "neto": -0.0084,
+    "t": -0.13
+   }
+  }
+ },
+ "episodios": {
+  "YEN_A_INDICES": "media -0.059 (n 950); sin los 3 peores meses +0.013; sin los 3 mejores -0.124; peores {'201103': -31.48, '201306': -18.62, '201211': -17.19}; mejores {'200811': 17.2, '201401': 17.48, '200803': 20.23}.",
+  "NIKKEI_MENOS_ES_A_INDICES": "media -0.008 (n 255); sin los 3 peores meses +0.098; sin los 3 mejores -0.113; peores {'201310': -10.26, '201211': -7.88, '201307': -3.94}; mejores {'201410': 3.7, '201312': 8.96, '201401': 9.52}."
+ },
+ "veredicto": "NO_PASA_DESC"
+}

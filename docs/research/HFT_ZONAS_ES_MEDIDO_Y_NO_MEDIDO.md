@@ -2035,3 +2035,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** IBS_DIA_SIGUIENTE_RTH_20261217: IBS de índices partido: la sesión regular siguiente lleva la ventaja (neto 0,1246 R en DESC, 0,1308 en REP); la noche ≈ 0. `ibs_dia_siguiente_rth_20261217/RESULTADO.md`. <!-- cierre:IBS_DIA_SIGUIENTE_RTH_20261217 -->
 - **NO MEDIDO:** Correlación con la canasta prop actual y su efecto en la probabilidad de pasar la evaluación. <!-- cierre:IBS_DIA_SIGUIENTE_RTH_20261217 -->
 - **NO MEDIDO:** Días 2 en adelante de la regla de Carril 2 partidos en noche y día. <!-- cierre:IBS_DIA_SIGUIENTE_RTH_20261217 -->
+- **MEDIDO (2026-12-17):** JAPON_NOCTURNO_CONFIRMA_20261217: Confirmación de yen y Nikkei−ES en 2007–2014: no confirma (yen bruto 0,0378, placebo p 0,1172). `japon_nocturno_confirma_20261217/RESULTADO.md`. <!-- cierre:JAPON_NOCTURNO_CONFIRMA_20261217 -->
+- **NO MEDIDO:** Nikkei−ES con potencia antes de 2012 (faltan velas de NKD). <!-- cierre:JAPON_NOCTURNO_CONFIRMA_20261217 -->

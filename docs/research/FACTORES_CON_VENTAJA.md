@@ -1335,7 +1335,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (152)
+## NO_REPETIR (153)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1389,6 +1389,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: indices_tarde_opex_20261217 (NT8 M1 ES/NQ/YM/RTY)
   - Siguiente: No repetir rupturas del rango del mediodía en índices
   - Evidencia: `docs/research/indices_tarde_opex_20261217/RESULTADO.md`
+- **Yen nocturno y Nikkei−ES como señal de la sesión regular de índices US (F-JAPON-NOCTURNO-A-INDICES-US) en 2007–2014** (`F-JAPON-NOCTURNO-NO-CONFIRMA`, 2026-12-17, JAPON_NOCTURNO_CONFIRMA_20261217)
+  - Efecto: Yen bruto 0,0378 R, placebo p 0,1172 (criterio declarado no cumplido); Nikkei−ES sin potencia
+  - Dónde: japon_nocturno_confirma_20261217
+  - Siguiente: Cerrada; no seguir yen ni Nikkei nocturnos sobre índices US
+  - Evidencia: `docs/research/japon_nocturno_confirma_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

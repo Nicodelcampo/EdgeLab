@@ -1,0 +1,70 @@
+{
+ "titulo": "Yen y Nikkei nocturnos sobre índices US: no confirman en 2007–2014",
+ "fecha": "2026-12-17",
+ "campania": "JAPON_NOCTURNO_CONFIRMA_20261217",
+ "familia": "LEAD_LAG_NOCTURNO_CONFIRMA",
+ "veredicto": "{{veredicto}}: el yen da bruto {{DESC/YEN_A_INDICES/bruto}} R y p de placebo {{DESC/YEN_A_INDICES/p_placebo}} en sesiones previas a 2015; el criterio declarado (bruto > 0 y placebo ≤ 0,10) no se cumple: la pista se cierra.",
+ "gana": "No. Yen neto {{DESC/YEN_A_INDICES/neto}} R (costo {{DESC/YEN_A_INDICES/costo}}); Nikkei−ES neto {{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}} R con {{DESC/NIKKEI_MENOS_ES_A_INDICES/ops}} operaciones.",
+ "de_donde": "El bruto del yen cae a un tercio del de 2015–2026 y deja de separarse de los días sin señal (placebo {{DESC/YEN_A_INDICES/placebo_neto}} R, p {{DESC/YEN_A_INDICES/p_placebo}}). Nikkei−ES conserva bruto {{DESC/NIKKEI_MENOS_ES_A_INDICES/bruto}} pero sin potencia (p de placebo {{DESC/NIKKEI_MENOS_ES_A_INDICES/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "DESC A5 < 2015, R por operación",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "t mensual",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "YEN_A_INDICES",
+     "{{DESC/YEN_A_INDICES/ops}}",
+     "{{DESC/YEN_A_INDICES/bruto}}",
+     "{{DESC/YEN_A_INDICES/costo}}",
+     "{{DESC/YEN_A_INDICES/neto}}",
+     "{{DESC/YEN_A_INDICES/t_mes}}",
+     "{{DESC/YEN_A_INDICES/p_placebo}}"
+    ],
+    [
+     "NIKKEI_MENOS_ES_A_INDICES",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/ops}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/bruto}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/costo}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/neto}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/t_mes}}",
+     "{{DESC/NIKKEI_MENOS_ES_A_INDICES/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El efecto del yen de 2015–2026 no aparece antes: régimen o casualidad, no un mecanismo estable.",
+  "Nikkei−ES positivo en bruto en ambos tramos pero NKD antes de 2012 casi no tiene velas: no decide."
+ ],
+ "limites": [
+  "Costo de micros aplicado a años sin micros (canónico, igual que el original)."
+ ],
+ "frecuencia": "{{DESC/YEN_A_INDICES/ops_mes}} y {{DESC/NIKKEI_MENOS_ES_A_INDICES/ops_mes}} operaciones por mes.",
+ "diagnostico": "reglas copiadas, cero perillas.",
+ "k68": "excluye — sesiones con empalme afuera.",
+ "herramientas": [
+  "tools/japon_nocturno_confirma_20261217.py",
+  "tools/senal_nocturna_cruzada_20261217.py"
+ ],
+ "factor": {
+  "id": "F-JAPON-NOCTURNO-NO-CONFIRMA",
+  "estado": "NO_REPETIR",
+  "factor": "Yen nocturno y Nikkei−ES como señal de la sesión regular de índices US (F-JAPON-NOCTURNO-A-INDICES-US) en 2007–2014",
+  "efecto": "Yen bruto {{DESC/YEN_A_INDICES/bruto}} R, placebo p {{DESC/YEN_A_INDICES/p_placebo}} (criterio declarado no cumplido); Nikkei−ES sin potencia",
+  "donde": "japon_nocturno_confirma_20261217",
+  "siguiente": "Cerrada; no seguir yen ni Nikkei nocturnos sobre índices US"
+ },
+ "episodios": "YEN_A_INDICES: {{episodios/YEN_A_INDICES}}",
+ "medido": "Confirmación de yen y Nikkei−ES en 2007–2014: no confirma (yen bruto {{DESC/YEN_A_INDICES/bruto}}, placebo p {{DESC/YEN_A_INDICES/p_placebo}}).",
+ "no_medido": [
+  "Nikkei−ES con potencia antes de 2012 (faltan velas de NKD)."
+ ]
+}
