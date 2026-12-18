@@ -13,7 +13,8 @@ MECANISMOS = dict(
                  objetivo="londres_a_nueva_york"),
 )
 INTENSIDADES = dict(medio=.30, fuerte=.55)
-DETECTORES = ("base_es", "completo_es", "completo_ambos", "agrupado")
+DETECTORES = ("base_es", "completo_es", "completo_ambos", "agrupado", "mixto")
+PLANTA = dict(ambos=(0, 1), es=(0,), nq=(1,))
 _CACHE = {}
 
 
@@ -41,8 +42,9 @@ def _unir(p, q, sumar):
 
 def detectar(P, reglas, seed):
     mec_es = [r["mecanismo"] for r in reglas["ES"]]
+    mec_nq = [r["mecanismo"] for r in reglas["NQ"]]
     mec = dict(base_es=mec_es, completo_es=mec_es, agrupado=mec_es,
-               completo_ambos=mec_es + [r["mecanismo"] for r in reglas["NQ"]])
+               completo_ambos=mec_es + mec_nq, mixto=mec_es + mec_es + mec_nq)
     out = {}
     for det in DETECTORES:
         if det == "base_es":
@@ -52,6 +54,10 @@ def detectar(P, reglas, seed):
         else:
             if det == "completo_es":
                 d, r = P["ES"]
+            elif det == "mixto":
+                # familia de 30: 10 agrupadas + 20 por instrumento (no pierde la ventaja de un solo índice)
+                d, r = (_unir(_unir(P["ES"][k], P["NQ"][k], True), _unir(P["ES"][k], P["NQ"][k], False), False)
+                        for k in range(2))
             else:
                 d, r = (_unir(P["ES"][k], P["NQ"][k], det == "agrupado") for k in range(2))
             j, ok = R._completo(d, r, seed)
@@ -60,25 +66,36 @@ def detectar(P, reglas, seed):
 
 
 def _mundo(args):
-    root, semilla, (esc, m, inten, i) = args
+    root, semilla, tarea = args
+    esc, m, inten, i = tarea[:4]
+    planta = tarea[4] if len(tarea) > 4 else "ambos"
     if "datos" not in _CACHE:
         _CACHE["datos"] = preparar(root)
         _CACHE["reglas"] = {s: F.reglas(s) for s in ("ES", "NQ")}
     fl, xl, g, e = _CACHE["datos"]
     reglas = _CACHE["reglas"]
     k = [semilla, list(MECANISMOS).index(m) + 1 if m else 0, int(inten * 100), i]
+    if planta != "ambos":
+        k.append(list(PLANTA).index(planta))
     rng = np.random.default_rng(k)
     tipo = "calmo" if i % 3 == 0 else "amplio"
     prm = D.sortear(rng, R.CALMO if tipo == "calmo" else R.AMPLIO)
     z = D.mundo(fl, xl, e, prm, rng)
     if m:
         cfg = {c: v for c, v in MECANISMOS[m].items() if c != "objetivo"}
-        z = R.plantar(z, inten, rng, activos=(0, 1), **cfg)
+        z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
     res = detectar(_paneles(g, z, reglas), reglas, k)
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
-    return dict(escenario=esc, mecanismo=m, i=i, tipo=tipo, prm=prm, **res)
+    return dict(escenario=esc, mecanismo=m, planta=planta, i=i, tipo=tipo, prm=prm, **res)
+
+
+def escenarios_un_indice(nulos, plantados, intensidad=.55):
+    """Tercera comparación: ventaja en los dos índices, sólo en ES o sólo en NQ (intensidad fuerte)."""
+    out = [("nulo", None, 0., i) for i in range(nulos)]
+    out += [(f"{m}_{p}", m, intensidad, i, p) for m in MECANISMOS for p in PLANTA for i in range(plantados)]
+    return out
 
 
 def preparar(root, desde=2019, hasta=2025):
@@ -91,12 +108,13 @@ def preparar(root, desde=2019, hasta=2025):
     return fl, xl, g, e
 
 
-def correr(root, salida, nulos, plantados, semilla, procesos=2):
-    tareas = [(root, semilla, t) for t in escenarios(nulos, plantados)]
+def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanismos"):
+    gen = escenarios if diseno == "mecanismos" else escenarios_un_indice
+    tareas = [(root, semilla, t) for t in gen(nulos, plantados)]
     with ProcessPoolExecutor(max_workers=procesos) as pool:
         filas = list(pool.map(_mundo, tareas, chunksize=10))
     with open(salida, "x", encoding="utf8") as fh:
-        json.dump(dict(semilla=semilla, nulos=nulos, plantados=plantados, filas=filas), fh, allow_nan=False)
+        json.dump(dict(semilla=semilla, diseno=diseno, nulos=nulos, plantados=plantados, filas=filas), fh, allow_nan=False)
     for esc in dict.fromkeys(f["escenario"] for f in filas):
         fs = [f for f in filas if f["escenario"] == esc]
         clave = "confirma" if esc == "nulo" else "recupera"
@@ -104,4 +122,5 @@ def correr(root, salida, nulos, plantados, semilla, procesos=2):
 
 
 if __name__ == "__main__":
-    correr(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
+    correr(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]),
+           diseno=sys.argv[6] if len(sys.argv) > 6 else "mecanismos")
