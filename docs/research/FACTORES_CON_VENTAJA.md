@@ -1330,7 +1330,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (151)
+## NO_REPETIR (152)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1379,6 +1379,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: commodities_intradia_20261217 (NT8 M1 CL/HG/SI)
   - Siguiente: No repetir continuación de Londres en materias primas; ID27, ID60 e ID61 sólo si se rediseñan para ≥ 4 operaciones por mes
   - Evidencia: `docs/research/commodities_intradia_20261217/RESULTADO.md`
+- **Ruptura entre 12:30 y 14:00 del rango 10:30–12:30 comprimido con GEX bajo, ES/NQ/YM/RTY micros (ID58 de Gemini)** (`F-RUPTURA-TARDE-MEDIODIA-NO`, 2026-12-17, INDICES_TARDE_OPEX_20261217)
+  - Efecto: DESC 2012–2026: bruto −0,0002 R contra costo 0,0649; neto −0,0651 (t −2,69); igual sin compresión
+  - Dónde: indices_tarde_opex_20261217 (NT8 M1 ES/NQ/YM/RTY)
+  - Siguiente: No repetir rupturas del rango del mediodía en índices
+  - Evidencia: `docs/research/indices_tarde_opex_20261217/RESULTADO.md`
 - **Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ** (`F-ORB30-RR1-Y-EUROPA-REFUTADOS`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: −0,065 a −0,072 R netos en 16.474 operaciones (t −8) y −0,034 R en 16.842 (t −6); el bruto es casi cero
   - Dónde: DESC A5, REP sin leer

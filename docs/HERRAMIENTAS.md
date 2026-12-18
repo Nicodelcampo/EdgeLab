@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1098 scripts.
+1099 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -522,6 +522,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/impulso_0830_bonos_20261217.py` | IMPULSO_0830_BONOS_20261217: sigue en ZN y ZB el impulso del dato macro (08:25 → 08:45 NY) hasta las 15:00 NY. |
 | `tools/indagar_n0_segundo_intento.py` | Indagación forense de `N0_r2_ah2_d0_CONF_2R` (`SEGUNDO_INTENTO_NQ`) + transferencia limpia a `ES` y `YM`. |
 | `tools/indices.py` | Regenera (o verifica) todos los índices y documentos derivados de `config/indices.json`, en orden. |
+| `tools/indices_tarde_opex_20261217.py` | INDICES_TARDE_OPEX_20261217: dos reglas fijas en ES/NQ/YM/RTY con micros (ideas ID58 e ID62 de Gemini). |
 | `tools/ingest_cycle001_lessons.py` | Build the CYCLE-001 genesis ledger for the durable Experimental Hippocampus. |
 | `tools/intl_moderno_ibs_temporada.py` | Transferencia internacional moderna (`2006–2026-09`, sólo `DESC + REP` de A5) de `IBS` y `TEMPORADA_RESULTADOS`. |
 | `tools/intradia_min_cartera.py` | Camino intradía (minuto a minuto) del P&L de cada estrategia de la cartera NT8, por sesión, en USD con 1 micro |

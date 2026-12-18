@@ -2,7 +2,7 @@
 
 Estado: VIGENTE (GENERADO con `python tools/familias.py --write`; no editar a mano).
 
-473 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
+474 familias. Para saber qué vale la pena de cada una: `docs/research/FACTORES_CON_VENTAJA.md`. Una familia sin desenlace
 no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 
 | Familia | Registrada | Padres | Pruebas contadas | Campañas | Último desenlace del embudo | Factores | Carpetas |
@@ -241,6 +241,7 @@ no pasó por el embudo automático (fue una medición puntual: ver su carpeta).
 | `IMPULSO_POST_MACRO_ES` | 2026-11-03 | — | 216 | 1 | POST-MACRO-ES-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `IMPULSO_POST_MACRO_GC` | 2026-11-03 | — | 216 | 1 | POST-MACRO-GC-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
 | `IMPULSO_POST_MACRO_NQ` | 2026-11-03 | — | 216 | 1 | POST-MACRO-NQ-R: SIN_CANDIDATAS | F-ATLAS-CONTEXTO-ES-FRICCION (NO_REPETIR); F-HUIDA-CONTINUACION (PISTA_VIVA); F-STOP-GRANDE-FRENTE-A-FRICCION (PALANCA_DE_DISENO) | `programa_r_20261103` |
+| `INDICES_TARDE_Y_OPEX` |  | — | 1 | — | — | — | — |
 | `INTENTO_FALLIDO_AVCL_NQ` | 2026-11-03 | U1_ZONAS_AVCL_NQ, AREAS_EXP_1_CRUZADO | 9396 | 2 | IF-AVCL-NQ-R2: SIN_CANDIDATAS | — | `intento_fallido_20261103` |
 | `INTENTO_FALLIDO_LUX_CFD_NQ` | 2026-11-03 | AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA_CFD | 9402 | 2 | IF-LUX-CFD-NQ-R2: PISTAS_VIVAS | — | `intento_fallido_20261103` |
 | `INTENTO_FALLIDO_LUX_NQ` | 2026-11-03 | AREAS_EXP_1_CRUZADO, LUXIMB_GRILLA | 9399 | 2 | IF-LUX-NQ-R2: PISTAS_VIVAS | — | `intento_fallido_20261103` |
