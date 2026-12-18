@@ -40,7 +40,7 @@ def _unir(p, q, sumar):
     return (np.concatenate([p[0], q[0]], 1), np.concatenate([p[1], q[1]], 1), p[2])
 
 
-def detectar(P, reglas, seed):
+def detectar(P, reglas, seed, sorteos=399):
     mec_es = [r["mecanismo"] for r in reglas["ES"]]
     mec_nq = [r["mecanismo"] for r in reglas["NQ"]]
     mec = dict(base_es=mec_es, completo_es=mec_es, agrupado=mec_es,
@@ -63,7 +63,7 @@ def detectar(P, reglas, seed):
             j, ok = R._completo(d, r, seed)
         out[det] = dict(confirma=bool(ok), mecanismo=None if j is None else mec[det][j])
         if det == "completo_ambos":
-            e = R.detalle_completo(d, r, seed)
+            e = R.detalle_completo(d, r, seed, sorteos=sorteos)
             e["mecanismo_max"] = None if e["columna"] is None else mec[det][e["columna"]]
             out[det]["detalle"] = e
     return out
@@ -100,7 +100,7 @@ def _mundo(args):
         z0 = z
         z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
         efecto = efecto_plantado(g, z0, z, reglas, MECANISMOS[m]["objetivo"])
-    res = detectar(_paneles(g, z, reglas), reglas, k)
+    res = detectar(_paneles(g, z, reglas), reglas, k, op["sorteos"])
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
@@ -111,7 +111,7 @@ def _mundo(args):
 def _opciones(tarea):
     """tarea[5]: «desalineado» (compatibilidad) o dict con desalineado, sesiones (largo del caso real, se toman las
     últimas) e intensidad_log (intervalo para sortear la intensidad log-uniforme y medir potencia según efecto)."""
-    op = dict(desalineado=False, sesiones=None, intensidad_log=None)
+    op = dict(desalineado=False, sesiones=None, intensidad_log=None, sorteos=399)
     if len(tarea) > 5:
         x = tarea[5]
         op.update(dict(desalineado=True) if x == "desalineado" else x)
@@ -138,12 +138,12 @@ def efecto_plantado(g, z0, z, reglas, objetivo):
     return float(np.nanmax(dif)) if np.isfinite(dif).any() else None
 
 
-def escenarios_potencia(nulos, plantados, sesiones=None, intensidad_log=(.05, .8), desalineado=False):
+def escenarios_potencia(nulos, plantados, sesiones=None, intensidad_log=(.05, .8), desalineado=False, sorteos=399):
     """Nulos y plantados para el método de confirmación: intensidad sorteada para tener la curva potencia-efecto,
     largo pareado con el caso real. La forma de plantado rota entre ambos, sólo ES y sólo NQ."""
     formas = list(PLANTA)
-    op_n = dict(sesiones=sesiones)
-    op_p = dict(sesiones=sesiones, intensidad_log=intensidad_log, desalineado=desalineado)
+    op_n = dict(sesiones=sesiones, sorteos=sorteos)
+    op_p = dict(sesiones=sesiones, intensidad_log=intensidad_log, desalineado=desalineado, sorteos=sorteos)
     out = [("nulo", None, 0., i, "ambos", op_n) for i in range(nulos)]
     out += [(f"potencia_{m}", m, -1., i, formas[(i // 3) % 3], op_p) for m in MECANISMOS for i in range(plantados)]
     return out
@@ -192,10 +192,11 @@ def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanism
     if diseno == "desalineado":
         lista = escenarios_desalineados(plantados)
     elif diseno.startswith("potencia"):
-        # potencia[:sesiones][:desalineado]
+        # potencia[:sesiones][:desalineado][:sNNNN] (sNNNN = sorteos del nulo de signos; p mínimo 1/(N+1))
         partes = diseno.split(":")
         ses = int(partes[1]) if len(partes) > 1 and partes[1] else None
-        lista = escenarios_potencia(nulos, plantados, ses, desalineado="desalineado" in partes)
+        srt = next((int(x[1:]) for x in partes[2:] if x.startswith("s") and x[1:].isdigit()), 399)
+        lista = escenarios_potencia(nulos, plantados, ses, desalineado="desalineado" in partes, sorteos=srt)
     else:
         lista = (escenarios if diseno == "mecanismos" else escenarios_un_indice)(nulos, plantados)
     tareas = [(root, semilla, t) for t in lista]
