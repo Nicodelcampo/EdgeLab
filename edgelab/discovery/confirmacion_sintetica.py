@@ -372,3 +372,22 @@ def casos_regla_fija(raiz, umbrales, semilla=20261223):
             caso["rep"] = dict(n=len(x), media=float(x.mean()), t=float(x.mean() / x.std(ddof=1) * len(x) ** .5))
         out.append(caso)
     return out
+
+
+def elegir_y_reportar(filas_eleccion, filas_reporte, umbrales, efecto_min, prior, fric, priors_reporte, mu_real=None):
+    """Plan M1_V5_CALIBRACION_MOTOR_PLAN: elige el umbral con unos mundos y reporta sus cifras con otros, para que
+    la elección no infle la razón. Devuelve el elegido, su curva de elección y su lectura en los mundos de reporte."""
+    ce = curva_umbral(filas_eleccion, efecto_min, umbrales)
+    m = mejor_umbral(ce, prior, fric, mu_real)
+    if m is None:
+        return dict(elegido=None, curva_eleccion=ce)
+    cr = curva_umbral(filas_reporte, efecto_min, [(m["alfa"], m["t_mitad"])])[0]
+    obj = objetivo_canasta(fric, mu_real)
+    lectura = {}
+    for pr in priors_reporte:
+        p = posterior(pr, cr["razon_conservadora"]) if "razon_conservadora" in cr else None
+        lectura[str(pr)] = dict(p_real=p, decision=None if p is None else
+                                ("CONFIRMA" if p >= obj["pleno"] else "INCLUIR_FRACCIONAL" if p >= obj["incluir"] else "INSUFICIENTE"),
+                                requisito=requisito(pr, fric, cr.get("potencia_baja", 0.) or 1e-9, mu_real)["pleno"])
+    return dict(elegido=dict(alfa=m["alfa"], t_mitad=m["t_mitad"]), curva_eleccion=ce, reporte=cr, lectura=lectura,
+                objetivos=obj)
