@@ -30,3 +30,19 @@ def test_desalinear_corre_corte_y_respeta_apertura():
             assert abs(d["corte"] - c["corte"]) <= 60
             assert d["desde"] == 0 if c["desde"] == 0 else d["desde"] - c["desde"] == d["corte"] - c["corte"]
             assert 0 <= d["retraso"][0] < d["retraso"][1] and d["duracion"][0] > 0
+
+
+def test_detalle_completo_coincide_con_completo():
+    import numpy as np
+    from edgelab.discovery import recuperacion_dr as R
+    rng = np.random.default_rng(5)
+    def mitad(n):
+        M = rng.normal(0, 1, (n, 6)) * (rng.random((n, 6)) < .4)
+        M[:, 3] += .5 * (M[:, 3] != 0)
+        return M, (M != 0).astype(float), np.ones(n)
+    d, r = mitad(400), mitad(400)
+    j, ok = R._completo(d, r, [1])
+    e = R.detalle_completo(d, r, [1])
+    assert e["columna"] == 3 and j == 3
+    assert ok == (e["pasa"] and e["m1_suma"] > 0 and e["m2_suma"] > 0)
+    assert e["n"] == e["m1_n"] + e["m2_n"] and e["m1_t"] > 0

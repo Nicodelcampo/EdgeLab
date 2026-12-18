@@ -62,6 +62,10 @@ def detectar(P, reglas, seed):
                 d, r = (_unir(P["ES"][k], P["NQ"][k], det == "agrupado") for k in range(2))
             j, ok = R._completo(d, r, seed)
         out[det] = dict(confirma=bool(ok), mecanismo=None if j is None else mec[det][j])
+        if det == "completo_ambos":
+            e = R.detalle_completo(d, r, seed)
+            e["mecanismo_max"] = None if e["columna"] is None else mec[det][e["columna"]]
+            out[det]["detalle"] = e
     return out
 
 

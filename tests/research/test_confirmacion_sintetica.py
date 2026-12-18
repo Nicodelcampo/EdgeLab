@@ -30,3 +30,15 @@ def test_veredicto_no_aplica_sin_transferencia():
     assert v["decision"] == "CONFIRMA" and v["posterior"] >= .9
     v = C.veredicto(.05, .9, 222, 900, 6, 300, True, compatible=True, placebo_real_ok=True)
     assert v["decision"] == "INSUFICIENTE"
+
+
+def test_objetivo_canasta_valor_esperado_cero_y_pleno():
+    o = C.objetivo_canasta(.04, mu_real=.074)
+    assert C.valor_esperado(o["incluir"], .04, .074) == pytest.approx(0, abs=1e-12)
+    assert C.valor_esperado(o["pleno"], .04, .074) == pytest.approx(.75 * .074)
+    assert 0 < o["incluir"] < o["pleno"] < 1
+
+
+def test_veredicto_canasta_incluye_fraccional():
+    v = C.veredicto_canasta(.10, .04, 222, 900, 6, 300, True, True, True, mu_real=.074)
+    assert v["decision"] == "INCLUIR_FRACCIONAL" and v["valor_esperado"] > 0

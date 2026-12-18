@@ -11,6 +11,28 @@ from __future__ import annotations
 import math
 
 
+def _mu_real(mu_real):
+    if mu_real is not None:
+        return mu_real
+    from edgelab.generador_prior.cartera_debil import MU_REAL
+    return MU_REAL
+
+
+def valor_esperado(p_real, fric, mu_real=None):
+    """R neto esperado por operación de una pata con P(real) = p_real (mezcla de `cartera_debil`: real rinde
+    MU_REAL, nula rinde −fricción)."""
+    mu = _mu_real(mu_real)
+    return p_real * mu - (1 - p_real) * fric
+
+
+def objetivo_canasta(fric, mu_real=None, fraccion=.75):
+    """Objetivos derivados de la investigación de canastas (`cartera_debil`, decide por valor esperado neto):
+    - incluir: P(real) desde la que la pata tiene valor esperado neto positivo y entra chica y fraccional;
+    - pleno: P(real) desde la que el valor esperado llega a `fraccion` del de una ventaja real (peso casi pleno)."""
+    mu = _mu_real(mu_real)
+    return dict(incluir=fric / (mu + fric), pleno=(fraccion * mu + fric) / (mu + fric), mu_real=mu, fric=fric)
+
+
 def _cdf_binomial(k, n, p):
     """P(X <= k) para X ~ Bin(n, p), exacto en log."""
     if p <= 0:
@@ -94,6 +116,20 @@ def desempeno_necesario(prior, objetivo, potencia):
 def pareado(n_real, n_sint, tolerancia=.25):
     """El mundo sintético sólo informa sobre el real si el n de operaciones es comparable."""
     return abs(n_sint - n_real) <= tolerancia * n_real
+
+
+def veredicto_canasta(prior, fric, k_alt, n_alt, k_nulo, n_nulo, confirma_real, compatible, placebo_real_ok,
+                      nivel=.95, mu_real=None):
+    """Como `veredicto`, con los dos objetivos de la canasta: CONFIRMA (peso pleno), INCLUIR_FRACCIONAL (valor
+    esperado neto positivo, entra chica con el freno de futilidad del forward) o INSUFICIENTE."""
+    obj = objetivo_canasta(fric, mu_real)
+    v = veredicto(prior, obj["pleno"], k_alt, n_alt, k_nulo, n_nulo, confirma_real, compatible, placebo_real_ok, nivel)
+    v["objetivos"] = obj
+    if v["decision"] == "INSUFICIENTE" and v["posterior"] >= obj["incluir"]:
+        v["decision"] = "INCLUIR_FRACCIONAL"
+    if v.get("posterior") is not None:
+        v["valor_esperado"] = valor_esperado(v["posterior"], fric, obj["mu_real"])
+    return v
 
 
 def veredicto(prior, objetivo, k_alt, n_alt, k_nulo, n_nulo, confirma_real, compatible, placebo_real_ok, nivel=.95):

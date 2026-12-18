@@ -56,6 +56,23 @@ def contexto(g, x):
     return ctx
 
 
+def detalle_completo(d, r, seed, sorteos=399):
+    """Lo que hace falta para recorrer umbrales sin volver a simular: columna de máximo z sobre todo el período,
+    su z y p familiares, su n, y suma, n y t de cada mitad."""
+    full = tuple(np.concatenate(v) for v in zip(d, r))
+    e = B.elegir(full, False, [*seed, 6], detalle=True, sorteos=sorteos)
+    j = e["columna"]
+    for nombre, (M, N, _) in (("m1", d), ("m2", r)):
+        if j is None:
+            e.update({f"{nombre}_suma": 0., f"{nombre}_n": 0, f"{nombre}_t": 0.})
+            continue
+        x = M[:, j]
+        v = float((x ** 2).sum())
+        e.update({f"{nombre}_suma": float(x.sum()), f"{nombre}_n": int(N[:, j].sum()),
+                  f"{nombre}_t": float(x.sum() / np.sqrt(v)) if v > 0 else 0.})
+    return e
+
+
 def _completo(d, r, seed):
     """Todo el período: máximo z con nulo familiar sobre ambas mitades juntas; confirma si la regla
     elegida tiene suma neta positiva en cada mitad (consistencia, no otra prueba)."""
