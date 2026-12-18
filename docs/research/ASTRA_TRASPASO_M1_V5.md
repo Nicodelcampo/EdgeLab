@@ -20,7 +20,10 @@ Nada de esto tocó REP, HOLDOUT ni TERMINAL. Lo único real es DESC ya leído: e
 | Comparación 2 (3 mecanismos, ES+NQ, 300 nulos) | `M1_V5_DETECTORES2_*` | 35d56f756 → 7cf5ce52d | `agrupado` 119/600, `completo_es` 95, `base_es` 21. |
 | Comparación 3 (ventaja en uno o en los dos índices) | `M1_V5_DETECTORES3_*` | f10bc29fd → 3886f11c6 | **Corrige la 2**: agrupar diluye las ventajas de un solo índice. Se elige `completo_ambos`: 222/900 contra 31, con 6/300 falsos. |
 | Control real con IBS | `M1_V5_CONTROL_IBS_*` | af16e5438 → b274942d6 | `completo_ambos` confirma IBS en NQ; `base` lo elige y no replica. |
-| Comparación 4 (horario desalineado) | `M1_V5_DESALINEADO_PLAN.md` | bba8d4cc9 | Ver su resultado si ya está; si no, se corre con el comando de abajo. |
+| Comparación 4 (horario desalineado) | `M1_V5_DESALINEADO_*` | bba8d4cc9 → 89d081f12 | Robusta: 168/900 contra 222 alineado; base 23. Cae londres, de ventana corta. |
+| **Método de confirmación sintética** | `METODO_CONFIRMACION_SINTETICA.md` | 918175d5e → e327e4b22 | Pedido de Nico. Con potencia y falsos del motor en sintético, más el prior, sale P(real) de un resultado real con n acotado; los objetivos salen de la canasta. |
+| V3, primer registro | `METODO_V3_PRIMER_REGISTRO.md` | e898bfc27 | 14 campañas de regla fija. El motor confirma 2, ambas positivas en REP pero sin significancia. |
+| Calibración del motor (corriendo) | `M1_V5_CALIBRACION_MOTOR_PLAN.md` | a8868a71e | 3.000 nulos y 1.200 plantados; se elige y se informa en tramos separados. |
 
 Código:
 - nuevo: `edgelab/discovery/regimen_v4.py`, `banco_dr.py`, `recuperacion_dr.py`, `recuperacion_dr2.py` y `control_ibs.py`;
@@ -62,6 +65,21 @@ Archivos modificados sin commitear en este worktree que **no son de Claude** (tr
 - `test_motor_fuentes.py` y `cartera_lucid.py`;
 - `density_field_golden.json`.
 
+## Método de confirmación: qué auditar
+
+9. **Aritmética del método** (`confirmacion_sintetica.py`):
+   - Clopper-Pearson por bisección;
+   - P(real) = prior·razón / (prior·razón + 1 − prior);
+   - objetivos de la canasta: incluir con valor esperado > 0; peso pleno cuando el valor esperado llega al 75 % del de una ventaja real (MU_REAL = 0,074 R).
+   - ¿El 75 % es razonable?
+10. **Prior** (`prior_desde_replica`): 1 de 2.024 pistas confirmadas en REP, con potencia de réplica supuesta 0,25, da un prior alto de 0,9 %. ¿La potencia supuesta es justa? ¿Hay que separar por etapa (pistas, candidatas, familias)?
+11. **V1, placebo real** (`falsos_reales`): centra cada columna y remuestrea por bloques de 20 sesiones.
+    - ¿El remuestreo con reemplazo duplica bloques e infla los falsos?
+    - En IBS dio 5,9 % con p ≤ 0,05, y en campañas chicas hasta 9,4 %.
+12. **Error ya corregido** (e327e4b22): con 399 sorteos el p mínimo es 0,0025. Hace falta una calibración con unos 10.000 sorteos (diseño `potencia::desalineado:s9999`) para explorar α del orden de 0,001.
+13. **Pareo de familia:** el banco tiene 20 columnas y las campañas reales de 1 a 21. Hay que calibrar con el tamaño de familia del caso.
+14. **Los cambios en `cli_workflow.py` de Astra siguen sin commitear.** El comando `confirmar-sintetico` entró solo, por un parche al índice.
+
 ## Reproducir
 
 ```
@@ -76,6 +94,7 @@ La salida no se sobreescribe (abre con `"x"`). Corre con 2 procesos: la PC tiene
 
 ## Siguiente
 
+0. Terminar la calibración (tramos A–D en `runs/kreg4local/calib_*.json`), elegir el umbral como dice su plan y luego correr la segunda calibración con 9.999 sorteos.
 1. **Decisión de Nico, no del agente:** llevar `completo_ambos` al buscador real del embudo. Esto cambia cómo se nominan los candidatos; la réplica sigue en REP.
 2. Si la comparación 4 sale optimista, ampliar la grilla de horarios de las plantillas y repetir. Si sale robusta, buscar mecanismos que ninguna plantilla describe (la lista de 8 puntos de `PENDIENTES_ASTRA_20261218.md`).
 3. Londres a intensidad media casi no se recupera con ningún buscador: ver si es un problema de potencia (pocas operaciones) o de forma.
