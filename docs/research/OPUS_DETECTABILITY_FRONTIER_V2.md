@@ -69,6 +69,24 @@ Lo que no se va a afirmar: que una potencia baja de C con N4 pruebe que el detec
 - Verificado que con la instantánea los mundos de referencia son idénticos a los de la corrida de Astra. Con el `generador_viable.py` de HEAD el banco no corre (falta `compilar_fuentes`).
 - Fricción: ES 0,8877 y NQ 1,5455 (los valores de `edgelab/costos.py`, fijados en el paquete de Kaggle, como hizo Astra).
 
+## Benchmark (2026-12-18, antes de la corrida completa)
+
+Los mismos 4 mundos del plan (índices 398 a 401: 2 nulos y 2 de inventario), en esta PC y en un kernel de Kaggle (cuenta nicobuttaro).
+
+| | Esta PC (2 procesos) | Kaggle (1 kernel, 4 CPU, 4 procesos) |
+|---|---|---|
+| Segundos por mundo, por proceso | 32–46 | 86–110 |
+| Mundos por hora | ≈ 180 | ≈ 126 por kernel |
+| Arranque (descomprimir fuentes y datos) | — | 4 s |
+| Memoria máxima | — | 2,0 GB por proceso hijo; 0,17 GB el padre |
+| Identidad | referencia | idéntica salvo 3 p del detector D que difieren en el último bit (1e-16, erfc de libm) |
+
+- Un núcleo de Kaggle es unas 2,4 veces más lento que uno de esta PC, así que un kernel rinde 0,7 veces lo que esta PC.
+- La ganancia viene del paralelismo: las dos cuentas secundarias aceptaron 10 kernels a la vez, 5 por cuenta, todos `running` y sin cola. Eso da unos 1.260 mundos por hora, 7 veces esta PC.
+- Lotes de 50 mundos (20 lotes): unos 22 minutos por lote, en dos tandas.
+- La verificación de identidad usa los archivos `runs/frontera/local_bench.jsonl` y `runs/frontera/kaggle_bench_out/`.
+- Herramientas, en `runs/frontera/kaggle/` (ignorado por git): `empaquetar.py` (copia independiente del método de Astra), `probar_paquete.py`, `lanzar.py` y `esperar.sh`. Las credenciales nunca pasan por el código: se usa `tools/kaggle_kernel.py` con la cabecera de cada cuenta.
+
 ## Resultados
 
 (pendiente)
