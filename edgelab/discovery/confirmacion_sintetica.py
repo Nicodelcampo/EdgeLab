@@ -190,3 +190,37 @@ def mejor_umbral(curva, prior, fric, mu_real=None):
                                  "INCLUIR_FRACCIONAL" if m["posterior"] >= obj["incluir"] else "INSUFICIENTE")
     m["objetivos"] = obj
     return m
+
+
+def centrar(M, N):
+    """Le quita la ventaja a cada columna: resta su media por operación a cada operación (sesiones sin operaciones
+    quedan en cero). Conserva colas, rachas, autocorrelación y correlación entre columnas del dato real."""
+    import numpy as np
+    n = N.sum(0)
+    media = np.where(n > 0, M.sum(0) / np.where(n > 0, n, 1), 0.)
+    return M - N * media[None, :]
+
+
+def falsos_reales(M, N, alfa, t_mitad, reps, semilla, bloque=20, sorteos=399):
+    """V1: el motor sobre el dato real sin ventaja (centrado) y remuestreado por bloques de sesiones contiguas.
+    Devuelve confirmaciones, repeticiones y la cota alta de falsos. Si supera a la de los nulos sintéticos, el
+    sintético es demasiado benévolo; el método usa la mayor de las dos."""
+    import numpy as np
+    from edgelab.discovery import recuperacion_dr as R
+    Mc = centrar(M, N)
+    D = len(M)
+    rng = np.random.default_rng(semilla)
+    k = 0
+    detalles = []
+    for b in range(reps):
+        arr = rng.integers(0, D, int(np.ceil(D / bloque)))
+        idx = np.concatenate([np.arange(a, a + bloque) % D for a in arr])[:D]
+        Mb, Nb = Mc[idx], N[idx]
+        mitad = D // 2
+        W = np.ones(D)
+        e = R.detalle_completo((Mb[:mitad], Nb[:mitad], W[:mitad]), (Mb[mitad:], Nb[mitad:], W[mitad:]),
+                               [semilla, b], sorteos=sorteos)
+        detalles.append(e)
+        k += confirma_con(e, alfa, t_mitad)
+    return dict(confirmaciones=int(k), reps=reps, falsos=k / reps, falsos_alta=cota(k, reps, .95, "alta"),
+                detalles=detalles)

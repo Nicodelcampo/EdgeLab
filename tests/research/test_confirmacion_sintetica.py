@@ -60,3 +60,14 @@ def test_curva_umbral_mas_estricto_baja_falsos():
     assert duro["razon_conservadora"] > flojo["razon_conservadora"]
     m = C.mejor_umbral([flojo, duro], .1, .04, mu_real=.074)
     assert m["alfa"] == .005
+
+
+def test_centrar_y_falsos_reales_sin_ventaja():
+    import numpy as np
+    rng = np.random.default_rng(2)
+    N = (rng.random((500, 4)) < .3).astype(float)
+    M = (rng.normal(0, 1, (500, 4)) + .8) * N                     # ventaja fuerte en todas
+    Mc = C.centrar(M, N)
+    assert np.allclose(Mc.sum(0), 0) and np.all(Mc[N == 0] == 0)
+    r = C.falsos_reales(M, N, .05, 0., 40, 3, sorteos=99)
+    assert r["reps"] == 40 and r["confirmaciones"] <= 8          # sin la ventaja casi no confirma
