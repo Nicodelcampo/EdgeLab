@@ -42,6 +42,25 @@ El dataset tiene sesiones hasta el 26 de octubre y el logger graba desde que lo 
    Para YM y GC hacen falta también las sesiones desde el 1 de octubre, que el dataset todavía no tiene.
 2. `convertir` las toma con la segunda `--fuente`. Las sesiones que ya están en el espejo no se tocan.
 
+## Sumar EMD (2026-12-12, Nico: «Sumar EMD»)
+EMD (E-mini S&P MidCap 400) entra para la familia IBS de índices del forward de la cartera débil
+(`docs/research/cartera_debil_20261212/FORWARD_CARTERA_R2.md`, PR 221). El conversor lo acepta desde este cambio, con su tick de CME
+(0,1, `fuentes_ticks.TICK_M1NT8_EXTRA`) y 60 min de tolerancia a la apertura: EMD es fino de noche y en las M1 de NT8 de 2024-01 a
+2026-09 su primer trade llegó más de 15 min tarde en 89 de 710 sesiones (ES 18). El cierre sigue en 15 min.
+Pasos en la PC con NT8:
+1. **Conversor nuevo**, en la carpeta del repo desde donde corre la tarea diaria:
+   `git fetch origin claude/nt8-sellado-emd-20261212` y después `git checkout FETCH_HEAD -- tools/nt8_sellado_diario.py`.
+2. **Historia desde el 1 de octubre.** NT8 → Herramientas → EdgeLab Tick History Sellado:
+   - Contratos: `EMD 12-26;EMD 03-27` (el roll de índices fue el 10 de diciembre; el conversor elige por sesión el de más volumen).
+   - Desde `2026-10-01`, Hasta: ayer.
+   - Carpeta: la misma que ya usás para el sellado, por ejemplo `E:\DatosNT8\HOLDOUT_SELLADO` (tiene que contener `HOLDOUT_SELLADO`
+     y no estar en C:).
+   - Descargar. Un día sin datos queda como `NO_DATA` en el `manifest.jsonl`; el feed puede no tener ticks tan viejos.
+3. **En vivo** (si usás el registrador en vivo): un gráfico de `EMD 03-27` con el indicador "EdgeLab Live Tick Logger", la misma
+   `Root` que los otros, y guardar el workspace.
+4. **Correr la tarea diaria como siempre** (`diario --espejo C:\EdgeLab\sellado --fuente ...`). Sube a Kaggle los
+   `EMD_<yyyymmdd>_ticks.parquet`; el forward semanal los baja solo.
+
 ## Reglas
 - **No se mira nada.** Este circuito mueve ticks y no calcula ningún resultado. El dataset sellado lo leen sólo kernels con acta: el
   pre-registro de cada ficha de la cartera, o el protocolo de apertura.
