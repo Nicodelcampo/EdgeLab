@@ -83,12 +83,36 @@ def _mundo(args):
     z = D.mundo(fl, xl, e, prm, rng)
     if m:
         cfg = {c: v for c, v in MECANISMOS[m].items() if c != "objetivo"}
+        if len(tarea) > 5 and tarea[5] == "desalineado":
+            cfg = desalinear(cfg, rng)
         z = R.plantar(z, inten, rng, activos=PLANTA[planta], **cfg)
     res = detectar(_paneles(g, z, reglas), reglas, k)
     obj = MECANISMOS[m]["objetivo"] if m else None
     for v in res.values():
         v["recupera"] = bool(v["confirma"] and obj and v["mecanismo"] == obj)
     return dict(escenario=esc, mecanismo=m, planta=planta, i=i, tipo=tipo, prm=prm, **res)
+
+
+def desalinear(cfg, rng, corrimiento=60, escala=(.5, 2.)):
+    """Cuarta comparación: el horario plantado deja de coincidir con el de las plantillas. Corre el corte (y el
+    inicio de la ventana del choque, si no es la apertura) un número entero de minutos en ±`corrimiento`, y
+    multiplica retraso y duración por factores log-uniformes en `escala`."""
+    out = dict(cfg)
+    d = int(rng.integers(-corrimiento, corrimiento + 1))
+    out["corte"] = cfg["corte"] + d
+    if cfg["desde"]:
+        out["desde"] = cfg["desde"] + d
+    f = np.exp(rng.uniform(*np.log(escala), 2))
+    out["retraso"] = (max(0, int(cfg["retraso"][0] * f[0])), max(1, int(cfg["retraso"][1] * f[0])) + 1)
+    out["duracion"] = (cfg["duracion"][0] * f[1], cfg["duracion"][1] * f[1])
+    return out
+
+
+def escenarios_desalineados(plantados, intensidad=.55):
+    """Mecanismo × mundo; la forma de plantado rota entre ambos, sólo ES y sólo NQ (sin chocar con el tipo de mundo)."""
+    formas = list(PLANTA)
+    return [(f"{m}_desalineado", m, intensidad, i, formas[(i // 3) % 3], "desalineado")
+            for m in MECANISMOS for i in range(plantados)]
 
 
 def escenarios_un_indice(nulos, plantados, intensidad=.55):
@@ -109,8 +133,11 @@ def preparar(root, desde=2019, hasta=2025):
 
 
 def correr(root, salida, nulos, plantados, semilla, procesos=2, diseno="mecanismos"):
-    gen = escenarios if diseno == "mecanismos" else escenarios_un_indice
-    tareas = [(root, semilla, t) for t in gen(nulos, plantados)]
+    if diseno == "desalineado":
+        lista = escenarios_desalineados(plantados)
+    else:
+        lista = (escenarios if diseno == "mecanismos" else escenarios_un_indice)(nulos, plantados)
+    tareas = [(root, semilla, t) for t in lista]
     with ProcessPoolExecutor(max_workers=procesos) as pool:
         filas = list(pool.map(_mundo, tareas, chunksize=10))
     with open(salida, "x", encoding="utf8") as fh:
