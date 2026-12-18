@@ -1265,6 +1265,30 @@
         "tests/test_m1_history.py"
       ],
       "doc": "edgelab/research/m1_history.py"
+    },
+    {
+      "id": "edgelab-lente-direccional",
+      "name": "Lente direccional",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Mide un catálogo fijo de entradas técnicas en la dirección de una señal con ventaja contra la entrada base, por diferencia pareada",
+      "paths": [
+        "edgelab/research/lente_direccional.py"
+      ],
+      "inputs": [
+        "velas M1 NT8",
+        "tabla de señal (d, clase, unidad_pb, bloque)"
+      ],
+      "outputs": [
+        "filas por sesión y entrada con R y R_base"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/research/test_lente_direccional.py"
+      ],
+      "doc": "docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md"
     }
   ],
   "unowned_ok": [

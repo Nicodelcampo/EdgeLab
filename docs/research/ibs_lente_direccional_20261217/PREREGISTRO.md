@@ -36,3 +36,6 @@ Diagnóstico de mecanismo: grilla declarada de 21 entradas, sin perillas elegida
 Pregunta 1: por entrada, diferencia pareada mensual contra la base en DESC con BH (q = 0,10) sobre 21 y lectura única de REP.
 Pregunta 2: la misma entrada en días sin señal (`NADA`, 400 sorteos de igual cantidad): ¿mejora por la señal o por sí misma?
 Frecuencia: entre 2,3 y 5,7 operaciones por mes según la entrada (cuatro índices).
+
+## Adenda antes de correr (2026-12-17)
+Mientras se fijaba este catálogo, Gemini exploró por su cuenta lentes parecidas sobre el mismo IBS en DESC (informe recibido por Nico, `profundizacion_ibs_rth_y_lentes_tecnicas_20261217.md`, sin tocar REP): espera 09:45 y retroceso límite −0,30 ATR mejoran la base; ruptura de 30 min y cruce EMA 9/21 la empeoran. El catálogo y la regla de decisión de arriba ya estaban escritos y no cambian. Consecuencia: DESC deja de ser muestra limpia para elegir lentes (hubo más búsquedas que las 21 contadas acá); la decisión que cuenta es la lectura pareada única de REP. Las búsquedas de Gemini no tienen registro propio: quedan anotadas acá.
