@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-17 · PISTA_VIVA · El IBS de índices se cobra en la sesión regular siguiente, no de noche: versión plana para props, sin potencia en REP: SIN_POTENCIA: nominada en DESC (neto 0,1246 R, p 0,0354, placebo p 0,0025); REP con el mismo tamaño (neto 0,1308 R) pero t 0,99, p 0,152. (`docs/research/ibs_dia_siguiente_rth_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Ruptura de la tarde tras un mediodía quieto en índices: bruto cero: NO_PASA_DESC: neto −0,0651 R por operación en DESC (t mensual −2,69). No se abre REP. (`docs/research/indices_tarde_opex_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir a Londres tras una Asia quieta en crudo, cobre y plata: no paga: NO_PASA_DESC: neto −0,0584 R por operación en DESC (t mensual −1,35). No se abre REP. (`docs/research/commodities_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · PISTA_VIVA · Señal nocturna de otro mercado sobre la sesión regular: Japón (yen y Nikkei) apunta bien pero sin potencia; bonos, cobre y crudo no: NO_PASA_DESC: ninguna nominada. YEN_A_INDICES neto 0,0873 R (t mensual 1,19, p 0,124); NIKKEI_MENOS_ES_A_INDICES neto 0,0612 R (t 1,0, p 0,1581); las otras tres con neto negativo. No se abre REP. (`docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`)
@@ -27,7 +28,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-17 · NO_REPETIR · Régimen de gamma de los dealers como regla intradía propia (seguir con GEX bajo, revertir con GEX alto): no paga: NO_PASA_DESC: GEX_BAJO_SIGUE neto −0,1608 R (t mensual −1,31); GEX_ALTO_REVIERTE neto −0,1181 R (t −2,49). No se abre REP. (`docs/research/gex_regimen_intradia_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir en ZN/ZB el impulso del dato de las 08:30 hasta la tarde: no hay continuación: NO_PASA_DESC: neto −0,1732 R por operación en DESC (t mensual −4,47). No se abre REP. (`docs/research/impulso_0830_bonos_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Deriva posterior al FOMC en bonos y euro: seguir la reacción 10 sesiones no paga: NO_PASA_DESC: BONOS neto −0,1222 R (t mensual −1,23), EURO −0,111 R (t −0,81). No se abre REP. (`docs/research/post_fomc_deriva_20261217/RESULTADO.md`)
-- 2026-12-17 · NO_REPETIR · Deriva de índices US en la apertura europea tras una venta: el efecto existe pero se apagó y no paga el micro: NO_PASA_DESC: las dos reglas dan neto negativo en DESC (VENTA_DIA −0,0961 R, t mensual −2,41; VENTA_ULTIMA_HORA −0,0921 R, t −2,7). No se abre REP. (`docs/research/deriva_apertura_europea_20261217/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)

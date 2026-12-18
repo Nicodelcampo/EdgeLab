@@ -1,0 +1,79 @@
+{
+ "titulo": "El IBS de índices se cobra en la sesión regular siguiente, no de noche: versión plana para props, sin potencia en REP",
+ "fecha": "2026-12-17",
+ "campania": "IBS_DIA_SIGUIENTE_RTH_20261217",
+ "familia": "IBS_SESION_SIGUIENTE",
+ "veredicto": "{{veredicto}}: nominada en DESC (neto {{DESC/IBS_SESION_SIGUIENTE/neto}} R, p {{DESC/IBS_SESION_SIGUIENTE/p}}, placebo p {{DESC/IBS_SESION_SIGUIENTE/p_placebo}}); REP con el mismo tamaño (neto {{REP/IBS_SESION_SIGUIENTE/neto}} R) pero t {{REP/IBS_SESION_SIGUIENTE/t_mes}}, p {{REP/IBS_SESION_SIGUIENTE/p}}.",
+ "gana": "Sí en DESC: bruto {{DESC/IBS_SESION_SIGUIENTE/bruto}} R contra costo {{DESC/IBS_SESION_SIGUIENTE/costo}} R de micros, neto adverso {{DESC/IBS_SESION_SIGUIENTE/neto_adverso}}, {{DESC/IBS_SESION_SIGUIENTE/ops_mes}} operaciones por mes, plano de noche. REP repite el tamaño sin alcanzar significancia.",
+ "de_donde": "Es la señal: la sesión regular de los días sin IBS bajo deja {{DESC/IBS_SESION_SIGUIENTE/placebo_neto}} R (p de placebo {{DESC/IBS_SESION_SIGUIENTE/p_placebo}}). La noche previa a esa sesión (15:55 → 09:30) aporta casi nada en la misma unidad (DESC +0,01 R, REP −0,03 R): el IBS de índices, a diferencia de C2VZ, cobra de día. Por época el bruto es {{epoca/IBS_SESION_SIGUIENTE/2008-2014/bruto}}, {{epoca/IBS_SESION_SIGUIENTE/2015-2021/bruto}} y {{epoca/IBS_SESION_SIGUIENTE/2022-2026/bruto}} R.",
+ "tablas": [
+  {
+   "titulo": "R por operación (1 R = desvío de 120 sesiones del tramo 09:30–15:55)",
+   "encabezado": [
+    "Bloque",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{DESC/IBS_SESION_SIGUIENTE/ops}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/bruto}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/costo}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/neto}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/neto_adverso}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/t_mes}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/p}}",
+     "{{DESC/IBS_SESION_SIGUIENTE/p_placebo}}"
+    ],
+    [
+     "REP",
+     "{{REP/IBS_SESION_SIGUIENTE/ops}}",
+     "—",
+     "—",
+     "{{REP/IBS_SESION_SIGUIENTE/neto}}",
+     "—",
+     "{{REP/IBS_SESION_SIGUIENTE/t_mes}}",
+     "{{REP/IBS_SESION_SIGUIENTE/p}}",
+     "—"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Comprar la sesión regular siguiente a un cierre con IBS < 0,10 gana en ES, NQ e YM en DESC y en REP; RTY queda cerca de cero.",
+  "La noche entre la señal y la sesión es ≈ 0: la parte apta para props (plana de noche) es la que lleva la ventaja de ese primer día.",
+  "Corrige la lectura de F-LUCID-SIN-OVERNIGHT para IBS: hay una versión intradía de la familia."
+ ],
+ "limites": [
+  "Sólo el primer día después de la señal; la regla de Carril 2 sigue hasta IBS > 0,5.",
+  "REP sin potencia (t esperado ≈ 1 con el efecto de DESC): no confirma ni refuta.",
+  "El HOLDOUT A5 de la canasta de Carril 2 ya se leyó y contiene estos días: no es una muestra limpia para esta regla."
+ ],
+ "frecuencia": "{{DESC/IBS_SESION_SIGUIENTE/ops_mes}} operaciones por mes en cuatro índices, una sesión cada una, plana de noche.",
+ "diagnostico": "una regla fija, cero perillas.",
+ "k68": "excluye — sesión con empalme o par de sesiones no contiguas afuera.",
+ "herramientas": [
+  "tools/ibs_dia_siguiente_rth_20261217.py"
+ ],
+ "factor": {
+  "id": "F-IBS-SESION-SIGUIENTE-PROP",
+  "estado": "PISTA_VIVA",
+  "factor": "Compra de ES/NQ/YM/RTY (micros) de 09:30 a 15:55 en la sesión siguiente a un cierre con IBS < 0,10; plana de noche",
+  "efecto": "DESC 2006–2019: neto {{DESC/IBS_SESION_SIGUIENTE/neto}} R (bruto {{DESC/IBS_SESION_SIGUIENTE/bruto}}, costo {{DESC/IBS_SESION_SIGUIENTE/costo}}, p {{DESC/IBS_SESION_SIGUIENTE/p}}, placebo p {{DESC/IBS_SESION_SIGUIENTE/p_placebo}}); REP neto {{REP/IBS_SESION_SIGUIENTE/neto}} (p {{REP/IBS_SESION_SIGUIENTE/p}}, sin potencia); la noche previa ≈ 0",
+  "donde": "ibs_dia_siguiente_rth_20261217 (NT8 M1 ES/NQ/YM/RTY)",
+  "siguiente": "Forward en papel con e-proceso dentro de la canasta prop (correlación con T/R/Z/V/RQ5/Franklin antes de sumarla); sumar a la simulación de cuenta LucidFlex 150K. Más potencia sólo con muestra no usada (TERMINAL o forward); no tocar el umbral 0,10 ni el horario"
+ },
+ "episodios": "IBS_SESION_SIGUIENTE: {{episodios/IBS_SESION_SIGUIENTE}}",
+ "medido": "IBS de índices partido: la sesión regular siguiente lleva la ventaja (neto {{DESC/IBS_SESION_SIGUIENTE/neto}} R en DESC, {{REP/IBS_SESION_SIGUIENTE/neto}} en REP); la noche ≈ 0.",
+ "no_medido": [
+  "Correlación con la canasta prop actual y su efecto en la probabilidad de pasar la evaluación.",
+  "Días 2 en adelante de la regla de Carril 2 partidos en noche y día."
+ ]
+}
