@@ -7,6 +7,22 @@ from edgelab.research import fill_pasivo as FP
 S = 1_000_000_000
 
 
+@pytest.mark.parametrize("lado",[-1,1])
+def test_orden_ventana_estricta_y_un_tick(lado):
+    t = np.array([0,1,1,2,3,4,5])
+    p = 100 + lado*np.array([2,-1,-1,2,0,-1,-1])
+    args = dict(disponible_ns=0, latencia_ns=1, limite_ticks=100, lado=lado)
+    r = FP.auditar_orden(t,p,vence_ns=4,**args)
+    assert r["estado"] == "SOLO_TOQUE" and r["diferencia_ticks"] is None
+    r = FP.auditar_orden(t,p,vence_ns=5,**args)
+    assert r["j_toca"] == 4 and r["j_penetra"] == 5 and r["espera_ns"] == 3
+    assert r["diferencia_ticks"] == -2
+    assert FP.auditar_orden(t,p,vence_ns=6,**args)["estado"] == "SIN_COBERTURA"
+    assert FP.auditar_orden(t,p,vence_ns=2,**args)["estado"] == "SIN_IMPRESIONES"
+    with pytest.raises(ValueError):
+        FP.auditar_orden(t[::-1],p,vence_ns=4,**args)
+
+
 def _serie(p):
     p = np.asarray(p, float); return 1_700_000_000 * S + np.arange(len(p)) * S, p
 

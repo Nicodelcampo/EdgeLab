@@ -16,7 +16,7 @@ Lo que hoy está en papel o forward, con su nivel y su tamaño, está en `docs/c
 |---|---|---|---|
 | Cartera v2 | holdout +14,2 R (p 0,13) y después forward −18,3 R con la regla congelada | docs/DECISIONES_20261208.md; VEREDICTO_M1_20261117 | `docs/research/cartera_20261116/CARTERA_V2_OPERATIVA.json` |
 | Cartera v3 | forward −25,1 R con la regla congelada | docs/DECISIONES_20261208.md; VEREDICTO_M1_20261117 | `docs/research/cartera_20261116/CARTERA_V3_OPERATIVA.json` |
-| Cartera B (T + Z + R de FundedSync) | T, la pieza que la sostenía, no tiene señal en la historia larga | docs/research/validacion_maestra_20261124/VEREDICTO_MAESTRO_CARTERAS_20261124.md | `docs/research/fundedsyncstack_20261115/CARTERA_B_OPERATIVA.json` |
+| Cartera B (T + Z + R de FundedSync) | Retirada por decisión de cartera. La revisión de T distingue señal bruta débil de ventaja neta antes de 2020, sin rehabilitar B. | docs/research/HANDOFF_PLAN_NICO_20261211.md §7 y docs/research/m1_largo_20261117/RESULTADO_T_2020.md §1 | `docs/research/fundedsyncstack_20261115/CARTERA_B_OPERATIVA.json` |
 
 Las tablas por regla y la simulación en LucidFlex de estas canastas están en la versión de este archivo anterior al 2026-12-11 (historial de git) y en `docs/research/propfirm_lucidflex_20261117/CANASTAS_LUCID.json`.
 

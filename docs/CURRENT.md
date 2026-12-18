@@ -45,8 +45,9 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
   `docs/research/integridad_grafo_20261211/PROPAGACION.md`.
 - **Índices y pre-registro por script:** una sola lista de generadores (`config/indices.json`, `python tools/indices.py --write`,
   también la usa `tools/cierre.py`); `python tools/preregistro.py nuevo <spec.json>` arma el pre-registro y lo valida.
-- **Retiradas:** carteras v2 (forward −18,3 R), v3 (forward −25,1 R) y B (T sin señal en la historia larga), según
-  `docs/DECISIONES_20261208.md` y el veredicto maestro del 24-nov. `docs/cartera/CANASTAS_VIGENTES.md` ya no las lista como vigentes.
+- **Retiradas:** carteras v2 (forward −18,3 R), v3 (forward −25,1 R) y B (decisión del 11-dic, punto 7).
+  La revisión de T corrigió la afirmación de ausencia de señal bruta previa a 2020, sin demostrar ventaja neta.
+  Ver `docs/cartera/IDENTIDAD_TRZ.md`. No equiparar B, la canasta con Z-banda e INTRA8.
 - **Borrador de doctrina única:** `docs/DOCTRINA_UNICA_BORRADOR_20261211.md` (North Star + enmiendas en un texto); no reemplaza nada
   hasta que Nico decida.
 

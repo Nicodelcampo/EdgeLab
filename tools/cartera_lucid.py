@@ -47,8 +47,26 @@ def cargar(estr: dict | None = None) -> dict:
     return out
 
 
-def contratos(ops: dict, inicio: pd.Timestamp, B: float, esquema: str, tope: int = TOPE) -> dict:
+class TopeInviable(ValueError):
+    """El mínimo por pata o el plan fijo es incompatible con la cuenta."""
+
+
+def caida_usd(x):
+    c = x.cumsum()
+    return float((c - c.cummax().clip(lower=0)).min())
+
+
+def contratos(ops: dict, inicio: pd.Timestamp, B: float, esquema: str, tope: int = 20) -> dict:
     """Contratos fijos de cada estrategia para el trimestre que empieza en `inicio`, sólo con datos anteriores."""
+    if tope < len(ops):
+        raise TopeInviable("No alcanza para un micro por pata")
+    if esquema == "UNO" or esquema.startswith("UNOx"):
+        cantidad = 1 if esquema == "UNO" else int(esquema[4:])
+        if cantidad < 1 or cantidad * len(ops) > tope:
+            raise TopeInviable(f"{esquema}: {cantidad * len(ops)} micros, tope {tope}")
+        return dict.fromkeys(ops, cantidad)
+    if esquema not in ("INV_VOL", "RIESGO_IGUAL"):
+        raise ValueError(esquema)
     w, stop = {}, {}
     for k, o in ops.items():
         h = o[(o.dt < inicio) & (o.dt >= inicio - pd.DateOffset(months=12))]
@@ -58,41 +76,73 @@ def contratos(ops: dict, inicio: pd.Timestamp, B: float, esquema: str, tope: int
         w[k] = 1.0 / m.std(ddof=1) if len(m) >= 6 and m.std(ddof=1) > 0 else np.nan
         s3 = o[(o.dt < inicio) & (o.dt >= inicio - pd.DateOffset(months=3))].stop_usd
         stop[k] = float(s3.median()) if len(s3) else float(o[o.dt < inicio].stop_usd.tail(20).median()) if (o.dt < inicio).any() else np.nan
-    if esquema.startswith("UNO"):
-        k_ = int(esquema[4:]) if esquema.startswith("UNOx") else 1
-        return {k: k_ for k in ops}
     wv = pd.Series(w)
     wv = (wv / wv.mean()).clip(0.25, 2.0).fillna(1.0) if esquema == "INV_VOL" else pd.Series(1.0, index=wv.index)
     n = {k: max(1, int(round(wv[k] * B / stop[k]))) if np.isfinite(stop[k]) else 1 for k in ops}
     tot = sum(n.values())
     if tot > tope:
-        f = tope / tot; n = {k: max(1, int(np.floor(v * f))) for k, v in n.items()}
+        # Conservar el reparto original si cabe. El piso de uno puede rebasar el tope.
+        cuota = {k: v * tope / tot for k, v in n.items()}
+        n = {k: max(1, int(v)) for k, v in cuota.items()}
+        while sum(n.values()) > tope:
+            k = max((k for k in n if n[k] > 1), key=lambda k: (n[k] - cuota[k], k))
+            n[k] -= 1
     return n
 
 
-def serie(ops: dict, B: float, esquema: str, desde="2020-01-01", hasta="2026-09-29", tope: int = TOPE):
-    trims = pd.date_range(desde, hasta, freq="QS")
-    tabla = {t: contratos(ops, t, B, esquema, tope) for t in trims}
+class TablaTrimestral(dict):
+    """Conserva las claves trimestrales y la ventana efectiva para medir exposición."""
+
+
+def serie(ops: dict, B: float, esquema: str, desde="2020-01-02", hasta="2026-09-29", tope: int = 20):
+    trims = pd.period_range(desde, hasta, freq="Q").start_time
+    tabla = TablaTrimestral({t: contratos(ops, t, B, esquema, tope) for t in trims})
     ses = pd.bdate_range(desde, hasta)
+    tabla.sesiones = ses
     d = pd.Series(0.0, index=ses)
     for k, o in ops.items():
         o = o[(o.dt >= desde) & (o.dt <= hasta)]
+        if o.empty:
+            continue
         q = o.dt.dt.to_period("Q").dt.start_time
         nn = q.map(lambda t: tabla[t][k])
         d = d.add((nn * o.usd1).groupby(o.dt).sum(), fill_value=0.0)
     return d.reindex(ses).fillna(0.0), tabla
 
 
-def simultaneos(ops: dict, tabla: dict) -> int:
+def simultaneos(ops: dict, tabla: dict, *, sesiones=None, netear=None) -> int:
+    """Máximo bruto o suma de netos absolutos por instrumento. Empates por lote.
+
+    Salidas antes de entradas. Un viaje instantáneo se registra durante el lote,
+    no como una salida antes de su propia entrada. No reconstruye fills intrabar.
+    """
+    ventana = getattr(tabla, "sesiones", None)
     ev = []
     for k, o in ops.items():
-        o = o[o.dt >= "2020-01-01"]
+        if ventana is not None:
+            o = o[o.dt.isin(ventana)]
+        if sesiones is not None:
+            o = o[o.dt.isin(sesiones)]
+        if o.empty:
+            continue
         q = o.dt.dt.to_period("Q").dt.start_time
-        nn = q.map(lambda t: tabla.get(t, {}).get(k, 0)).to_numpy()
-        ev += list(zip(pd.to_datetime(o.en_ny), nn)) + list(zip(pd.to_datetime(o.ex_ny), -nn))
-    ev.sort(key=lambda x: (x[0], x[1])); c = m = 0
-    for _, s in ev: c += s; m = max(m, c)
-    return int(m)
+        nn = q.map(lambda t: tabla[t][k]).to_numpy()
+        inst = "bruto" if netear is None else netear[k]
+        if netear is not None:
+            if not o.side.isin([-1,1]).all():
+                raise ValueError("lado inválido")
+            nn = nn * o.side.to_numpy()
+        for entrada, salida, n in zip(pd.to_datetime(o.en_ny), pd.to_datetime(o.ex_ny), nn):
+            if pd.isna(entrada) or pd.isna(salida) or salida < entrada:
+                raise ValueError(f"reloj inválido en {k}")
+            ev.extend([(entrada, 1, inst, n), (salida, 2 if entrada == salida else 0, inst, -n)])
+    from itertools import groupby
+    posiciones, pico = {}, 0
+    for _, lote in groupby(sorted(ev), key=lambda e: e[:2]):
+        for _, _, inst, delta in lote:
+            posiciones[inst] = posiciones.get(inst, 0) + delta
+        pico = max(pico, sum(map(abs, posiciones.values())))
+    return int(pico)
 
 
 CUENTAS = {  # precio, objetivo, pérdida máx EOD, piso fijo al superar, DLL, retiro máx, día mín, tope micros (PLAN.md, enmienda 1)
@@ -158,19 +208,26 @@ def simular(universo: str = "INTRA8", salida: Path | None = None, intradia: bool
         from registro_global import exigir_contada
         exigir_contada(PD / "ADENDA_DLL_INTRADIA.md")
         cam = IM.caminos(UNIVERSOS[universo], precio=precio)
-    ops = cargar(UNIVERSOS[universo]); res = {"plan": "docs/research/cartera_lucid_20261125/PLAN.md (enmienda 1)", "universo": universo, "cuentas": {}}
+    ops = cargar(UNIVERSOS[universo]); res = {"plan": "docs/research/cartera_lucid_20261125/PLAN.md (enmienda 1)", "universo": universo,
+        "schema": "lucid_v2", "dll": "minimo_intradia" if intradia else "solo_cierre", "cuentas": {}}
     for cta, spec in CUENTAS.items():
         if cuentas and cta not in cuentas:
             continue
         tope = spec[7]; R = res["cuentas"][cta] = {"planes": {}}
         planes = [(f"UNOx{k}", 0) for k in (1, 2, 3, 4)] + [(e, B) for e in ("RIESGO_IGUAL", "INV_VOL") for B in (100, 200, 300, 400, 600, 800)]
         for e, B in planes:
-            x, tabla = serie(ops, B, e, tope=tope)
+            try:
+                x, tabla = serie(ops, B, e, tope=tope)
+            except TopeInviable as exc:
+                R.setdefault("inviables", {})[f"{e}|B{B}"] = str(exc)
+                continue
             xm = IM.minimo_plan(cam, tabla, x.index).to_numpy() if intradia else None
-            c = x.cumsum(); dd = float((c - c.cummax()).min()); xr = x[x.index >= "2024-01-01"]
+            dd = caida_usd(x); xr = x[x.index >= "2024-01-01"]
             xmr = xm[(x.index >= "2024-01-01")] if intradia else None
             out = dict(usd_dia=round(float(x.mean()), 1), sd_dia=round(float(x.std()), 1), peor_dia=round(float(x.min()), 0), maxDD_usd=round(dd, 0),
-                       max_micros_simultaneos=simultaneos(ops, tabla), contratos_ultimo_trimestre=tabla[max(tabla)],
+                       max_micros_simultaneos=simultaneos(ops, tabla),
+                       max_micros_netos=simultaneos(ops, tabla, netear={k: i for k, (_, i) in UNIVERSOS[universo].items()}),
+                       contratos_ultimo_trimestre=tabla[max(tabla)],
                        usd_mes_por_anio={str(a): round(float(v), 0) for a, v in (x.groupby(x.index.year).mean() * 21).items()})
             for mu_nom, f in (("dev", 1.0), ("contraida", 0.5), ("cero", 0.0)):
                 out[mu_nom] = _sim_cuenta(x.to_numpy(), float(x.mean() * f), 10000, 7, cta, xmin=xm)
@@ -185,7 +242,7 @@ def simular(universo: str = "INTRA8", salida: Path | None = None, intradia: bool
         R["elegido"] = max(cand, key=lambda k: R["planes"][k]["contraida"]["ev"])
         print(cta, "elegido:", R["elegido"], R["planes"][R["elegido"]]["contratos_ultimo_trimestre"], flush=True)
     res["criterio"] = "por cuenta: max p_ganar con media contraída 0,5 (consistencia 40 %, DLL, retiro máximo); empate a 0,02 -> mayor ev"
-    salida = salida or OUT / "PLANES.json"; salida.parent.mkdir(parents=True, exist_ok=True)
+    salida = salida or OUT / "PLANES_v2.json"; salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     return 0
 

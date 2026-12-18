@@ -70,8 +70,8 @@ RETIRADAS = [   # handoff de Nico del 2026-12-11, punto 7: v2, v3 y B salen de l
     ("Cartera v3", "cartera_20261116/CARTERA_V3_OPERATIVA.json",
      "forward −25,1 R con la regla congelada", "docs/DECISIONES_20261208.md; VEREDICTO_M1_20261117"),
     ("Cartera B (T + Z + R de FundedSync)", "fundedsyncstack_20261115/CARTERA_B_OPERATIVA.json",
-     "T, la pieza que la sostenía, no tiene señal en la historia larga",
-     "docs/research/validacion_maestra_20261124/VEREDICTO_MAESTRO_CARTERAS_20261124.md"),
+     "Retirada por decisión de cartera. La revisión de T distingue señal bruta débil de ventaja neta antes de 2020, sin rehabilitar B.",
+     "docs/research/HANDOFF_PLAN_NICO_20261211.md §7 y docs/research/m1_largo_20261117/RESULTADO_T_2020.md §1"),
 ]
 
 
