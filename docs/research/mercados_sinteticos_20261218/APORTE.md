@@ -84,3 +84,42 @@ El banco de Astra ya mostró lo esencial: con eventos raros no hay test que alca
 6. Biblioteca de mecanismos a ciegas para la evaluación final (§2.4).
 
 El prompt de investigación profunda está en [PROMPT_INVESTIGACION.md](PROMPT_INVESTIGACION.md).
+
+## 4. Adenda: lectura del último avance de Astra (`M1_PARES_PLAN.md` y `M1_PARES_RESULTADO.md`, `forma_m1.py`, `pares_m1.py`)
+
+### 4.1 Por qué el simulador nuevo achica los rangos y la persistencia
+
+El plan dice: «reflejar cada minuto aleatoriamente con signo común». Cambiar el signo **minuto a minuto** rompe la continuidad intradía: los días de tendencia se vuelven caminatas al azar. Por eso el rango diario cae (53,75 contra 82 real; percentil 95: 108,6 contra 208,6). No es falta de calibración: es la elección de la unidad que se refleja.
+
+- **Propuesta.** Reflejar por tramos más largos (15 min, 60 min o la sesión entera) en vez de por minuto. Medir el rango y la persistencia en función del largo del tramo, sólo con estructura de DESC (sin ganancias), y fijar el largo antes de plantar nada.
+- **Costo de la elección.** Reflejar la sesión entera conserva los efectos simétricos dentro del día (por ejemplo, que la primera hora prediga el resto), porque se invierten las dos mitades juntas. Entonces el mundo "nulo" todavía contiene esos efectos reales. Hay que declararlo y elegir el tramo que mejor equilibre realismo y nulidad.
+
+### 4.2 Persistencia de la volatilidad (0,30 contra 0,73)
+
+Bloques de hasta 5 días cortan la persistencia más allá de una semana.
+- Usar bloques de 20–60 días, o un remuestreo **emparejado por régimen**: el bloque siguiente se elige entre los que empiezan con un nivel de volatilidad parecido al final del anterior.
+- Así aparecen las calmas y las crisis largas que pide el punto 1 de Astra, sin modelar la volatilidad a mano.
+
+### 4.3 Contra qué se compara
+
+El plan fijaba el contraste de forma en 2022–24; el resultado lo compara contra 2025. 2025 fue un año de volatilidad alta (abril). Un solo año de régimen distinto infla la diferencia de rango y colas.
+- Informar las dos comparaciones y verificar que sólo entren meses DESC (`forma_m1.leer` ya filtra DESC).
+
+### 4.4 Detector conjunto
+
+- **ES y NQ casi no aportan información nueva entre sí** (correlación 0,95). Por eso el conjunto gana poco. El punto 3 de Astra (instrumentos menos correlacionados con el mismo mecanismo) es donde está la ganancia real.
+- **Con 3/100 contra 6/100 no se puede decidir nada.** El banco es barato, así que conviene planear la potencia *del propio banco*: cuántos mundos hacen falta para ver una mejora de 3 puntos con límites simultáneos (del orden de 1.000–2.000 mundos débiles, no 100).
+- **Más confirmaciones tras la desaparición** (2 → 4 de 50) es la otra cara de más sensibilidad a cualquier ventaja pasada. Informarlo como tasa condicional a la nominación, que es lo que controla la réplica.
+
+### 4.5 Detector de deterioro (punto 2 de Astra)
+
+Coincido en que es el más valioso. Sugerencias:
+- **Medir la tendencia del efecto dentro del desarrollo**: pendiente del R por época, con la misma corrección por múltiples pruebas.
+- **Exigir que la réplica no sea peor que la mitad del efecto de desarrollo.** Un "no cero" no alcanza.
+- **En forward, usar el e-proceso** que ya existe (`forward_eproceso_20261211`), que permite cortar apenas se apaga.
+- En el banco, la métrica es la tasa de confirmación en mundos que desaparecen. Una mejora de sensibilidad sólo se acepta si esa tasa no sube.
+
+### 4.6 Lo que sigue faltando
+
+- **Los controles positivos reales del §2.1.** ¿El motor, sin pistas, redescubre en la DESC real a IBS sesión siguiente, temporada, Franklin y noche contra día? Hay que armar la tabla de recuperación predicha por el banco contra la observada. Sin eso, no sabemos si el banco mide al motor en el mundo real.
+- Que los mecanismos de la evaluación final los escriba otro agente.
