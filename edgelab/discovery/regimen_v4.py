@@ -49,8 +49,10 @@ def redondeo_estocastico(v, rng):
     return (base + (rng.random(t.shape) < (t - base))) * TICK
 
 
-def remuestrear(f, x, esc, rng, largo=5, vecinos=30, signo_por="minuto"):
-    """esc: (2, activos, n) escala previa por segmento de los días objetivo."""
+def remuestrear(f, x, esc, rng, largo=5, vecinos=30, signo_por="minuto", cola=1., extra=None):
+    """esc: (2, activos, n) escala previa por segmento de los días objetivo.
+    cola: exponente sobre la sorpresa del donante q = rango/mediana previa (q**cola; <1 achica colas, >1 las agranda).
+    extra: log-multiplicador diario (n,) común a activos y segmentos (choques de varios días)."""
     pd_ = escalas(f, x)
     bl = F.bloques_contiguos(f, ["DESC"] * len(f))
     ok = np.isfinite(pd_).all(axis=(0, 1))
@@ -65,7 +67,15 @@ def remuestrear(f, x, esc, rng, largo=5, vecinos=30, signo_por="minuto"):
     if not np.isfinite(pd_[:, :, ids]).all():
         raise ValueError("historia insuficiente en donantes")
     rel, mask = F.innovaciones(f, x, n, rng, largo, indices=ids, signo_por=signo_por)
-    factor = np.clip(esc / pd_[:, :, ids], .3, 4.)                    # (2, m, n)
+    factor = esc / pd_[:, :, ids]                                      # (2, m, n)
+    if cola != 1. or extra is not None:
+        # sorpresa del donante por tramo, contra la misma escala previa que ya exige el donante (siempre finita)
+        q = np.stack([rangos_seg(x, 0, NOCHE), rangos_seg(x, NOCHE, F.MIN)])[:, :, ids] / pd_[:, :, ids]
+        ajuste = np.where(np.isfinite(q) & (q > 0), q, 1.) ** (cola - 1.)
+        if extra is not None:
+            ajuste = ajuste * np.exp(extra)[None, None, :]
+        factor = factor * ajuste
+    factor = np.clip(factor, .3, 6.)
     fmin = np.where(np.arange(F.MIN) < NOCHE, 0, 1)
     fac = factor[fmin].transpose(1, 2, 0)                              # (m, n, MIN)
     r = redondeo_estocastico(rel * fac[..., None], rng)
