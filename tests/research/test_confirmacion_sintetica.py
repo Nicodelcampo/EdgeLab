@@ -98,3 +98,10 @@ def test_veredicto_desde_archivos(tmp_path):
     assert v["confirma_real"] and v["real"]["columna"] == 2
     assert v["decision"] in ("CONFIRMA", "INCLUIR_FRACCIONAL", "INSUFICIENTE")
     assert v["nulo_usado"] in ("sintetico", "placebo_real") and v["sintetico"]["plantados"] == 100
+
+
+def test_prior_desde_replica():
+    r = C.prior_desde_replica(25, 100, .5, 0.)
+    assert r["prior"] == pytest.approx(.5) and r["prior_alto"] > .5
+    r = C.prior_desde_replica(1, 2024, .25, .004)
+    assert r["prior"] == 0. and 0 < r["prior_alto"] < .02

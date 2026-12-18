@@ -303,3 +303,13 @@ def veredicto_desde_archivos(rutas_sim, matriz_real, alfa, t_mitad, prior, fric,
     v1.pop("detalles")
     return dict(v, umbral=dict(alfa=alfa, t_mitad=t_mitad), sintetico=c, placebo_real=v1, real=real,
                 confirma_real=confirma, nulo_usado=usado)
+
+
+def prior_desde_replica(k_confirmadas, n_lecturas, potencia_rep, falsos_rep, nivel=.95):
+    """Prior de la etapa despejado del historial de réplicas: tasa observada = π·potencia + (1 − π)·falsos.
+    Devuelve el puntual (recortado a [0, 1]) y la cota alta (con la cota alta de la tasa y falsos en cero),
+    que es la que conviene usar: un prior alto infla la probabilidad posterior."""
+    tasa = k_confirmadas / n_lecturas
+    alta = cota(k_confirmadas, n_lecturas, nivel, "alta")
+    puntual = min(1., max(0., (tasa - falsos_rep) / (potencia_rep - falsos_rep)))
+    return dict(tasa=tasa, tasa_alta=alta, prior=puntual, prior_alto=min(1., alta / potencia_rep))
