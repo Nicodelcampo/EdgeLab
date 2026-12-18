@@ -43,3 +43,20 @@ En 2022 el discriminador separa por ancho de vela p99 y peso de la noche, no por
 1. Mantener los umbrales, pero medir cobertura: que el valor real caiga dentro de la banda 10–90 % de las semillas, por año, en vez de exigir la mediana sintética a 20 %.
 2. Ofrecer el banco por régimen: mundos calmos, normales y de choque, con la cola de q de cada tipo; el descubridor se prueba en los tres.
 3. A4 queda como motor de referencia; B necesita otro diseño de colas (choques de régimen de varios días), no más ajuste fino.
+
+## Relectura de la investigación y los repos (2026-12-18)
+
+Tres puntos que antes no se habían aplicado:
+
+1. El signo por minuto de `forma_m1.innovaciones` borra la tendencia dentro del día; la investigación lo advierte. Se agregó `signo_por` (`minuto` sigue por defecto; también `sesion` y `ninguno`) y se probó con A4 usando 6 semillas y bloques de 5 o 20 días (`runs/kreg4local/variantes_a.json`). **No cambia las colas**: el P95 de ES en 2025 queda entre 184 y 218, contra 362 real, y el AUC se mueve menos de 0,1. Hipótesis descartada: la cola que falta es del año, no del signo.
+2. Criterio de la investigación: aleatorizar parámetros entre mundos (volatilidad, persistencia, colas, perfil diurno, costos) y exigir que el mercado real caiga dentro de lo que produce el simulador, en vez de igualar año por año. Coincide con la propuesta 1 de arriba.
+3. Vara de validez: la compatibilidad del buscador vale más que la fidelidad (Hashimoto et al. 2026). Una batería fija de reglas sonda debe disparar igual, tener el mismo error HAC y la misma erosión por costos en el mundo real y en el sintético. El AUC del discriminador puede castigar diferencias irrelevantes para operar.
+
+Repos: no aparece nada nuevo. arch y tsbootstrap (largo óptimo de bloque, bloques por régimen) no están instalados; los bloques de 20 días ya cubren la recomendación de 10 a 20 sesiones. Hawkes (tick) y Sig-MMD quedan para después.
+
+## Siguiente paso propuesto
+
+El banco no necesita ser idéntico al mercado para entrenar al buscador: el mercado real tiene que ser una realización más dentro del banco. Por eso:
+
+- motor A4 con aleatorización de dominio: un multiplicador de cola por mundo, sorteado para cubrir P95 de q entre 1,5 y 3,2, más persistencia, amplitud diurna y costos de 0,5× a 2,5×;
+- compuerta de compatibilidad con la batería sonda, como reemplazo del umbral por año.

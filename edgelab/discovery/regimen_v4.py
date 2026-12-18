@@ -49,7 +49,7 @@ def redondeo_estocastico(v, rng):
     return (base + (rng.random(t.shape) < (t - base))) * TICK
 
 
-def remuestrear(f, x, esc, rng, largo=5, vecinos=30):
+def remuestrear(f, x, esc, rng, largo=5, vecinos=30, signo_por="minuto"):
     """esc: (2, activos, n) escala previa por segmento de los días objetivo."""
     pd_ = escalas(f, x)
     bl = F.bloques_contiguos(f, ["DESC"] * len(f))
@@ -64,7 +64,7 @@ def remuestrear(f, x, esc, rng, largo=5, vecinos=30):
     ids = np.array(ids[:n])
     if not np.isfinite(pd_[:, :, ids]).all():
         raise ValueError("historia insuficiente en donantes")
-    rel, mask = F.innovaciones(f, x, n, rng, largo, indices=ids)
+    rel, mask = F.innovaciones(f, x, n, rng, largo, indices=ids, signo_por=signo_por)
     factor = np.clip(esc / pd_[:, :, ids], .3, 4.)                    # (2, m, n)
     fmin = np.where(np.arange(F.MIN) < NOCHE, 0, 1)
     fac = factor[fmin].transpose(1, 2, 0)                              # (m, n, MIN)
