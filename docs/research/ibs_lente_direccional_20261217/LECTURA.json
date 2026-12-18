@@ -1,0 +1,191 @@
+{
+ "titulo": "Lo técnico como lente del IBS: ninguna entrada le gana a la de las 09:30 en REP; las de tendencia destruyen la señal",
+ "fecha": "2026-12-17",
+ "campania": "IBS_LENTE_DIRECCIONAL_20261217",
+ "familia": "LENTE_DIRECCIONAL_IBS",
+ "veredicto": "LENTE NO CONFIRMA. Cuatro entradas mejoran a la base en DESC por diferencia pareada con BH sobre 21; en la lectura única de REP tres quedan por debajo de la base y la del retroceso de 0,25 U queda arriba sin significancia ({{pareada_REP/RETROCESO_025U/dif_media}} R, p {{pareada_REP/RETROCESO_025U/p}}). Aparte (informativo, no elige): el retroceso de 0,25 U solo replica en absoluto (REP neto {{REP/RETROCESO_025U/neto}} R, p {{REP/RETROCESO_025U/p}}).",
+ "gana": "No como lente. La entrada de las 09:30 sigue siendo la referencia; el retroceso de 0,25 U es equivalente o algo mejor (DESC {{pareada_DESC/RETROCESO_025U/dif_media}}, REP {{pareada_REP/RETROCESO_025U/dif_media}} R por día con señal) y opera {{DESC/RETROCESO_025U/ops_mes}} veces por mes.",
+ "de_donde": "La señal es el IBS: todas las entradas, en días sin señal, rinden menos (p de placebo ≤ 0,02 en las 21). Lo que no viaja es la elección del momento: esperar a las 09:45 mejoraba {{pareada_DESC/ESPERA_0945/dif_media}} R en DESC y empeora {{pareada_REP/ESPERA_0945/dif_media}} R en REP.",
+ "tablas": [
+  {
+   "titulo": "Diferencia pareada contra la base (R por día con señal; 0 si la entrada no dispara)",
+   "encabezado": [
+    "Entrada",
+    "Días que entra",
+    "DESC dif",
+    "DESC p",
+    "DESC q",
+    "REP dif",
+    "REP p"
+   ],
+   "filas": [
+    [
+     "RETROCESO_025U",
+     "{{pareada_DESC/RETROCESO_025U/dias_entra}}",
+     "{{pareada_DESC/RETROCESO_025U/dif_media}}",
+     "{{pareada_DESC/RETROCESO_025U/p}}",
+     "{{pareada_DESC/RETROCESO_025U/q_bh}}",
+     "{{pareada_REP/RETROCESO_025U/dif_media}}",
+     "{{pareada_REP/RETROCESO_025U/p}}"
+    ],
+    [
+     "VELA_A_FAVOR_TRAS_CONTRA",
+     "{{pareada_DESC/VELA_A_FAVOR_TRAS_CONTRA/dias_entra}}",
+     "{{pareada_DESC/VELA_A_FAVOR_TRAS_CONTRA/dif_media}}",
+     "{{pareada_DESC/VELA_A_FAVOR_TRAS_CONTRA/p}}",
+     "{{pareada_DESC/VELA_A_FAVOR_TRAS_CONTRA/q_bh}}",
+     "{{pareada_REP/VELA_A_FAVOR_TRAS_CONTRA/dif_media}}",
+     "{{pareada_REP/VELA_A_FAVOR_TRAS_CONTRA/p}}"
+    ],
+    [
+     "PRECIO_MEDIO",
+     "{{pareada_DESC/PRECIO_MEDIO/dias_entra}}",
+     "{{pareada_DESC/PRECIO_MEDIO/dif_media}}",
+     "{{pareada_DESC/PRECIO_MEDIO/p}}",
+     "{{pareada_DESC/PRECIO_MEDIO/q_bh}}",
+     "{{pareada_REP/PRECIO_MEDIO/dif_media}}",
+     "{{pareada_REP/PRECIO_MEDIO/p}}"
+    ],
+    [
+     "ESPERA_0945",
+     "{{pareada_DESC/ESPERA_0945/dias_entra}}",
+     "{{pareada_DESC/ESPERA_0945/dif_media}}",
+     "{{pareada_DESC/ESPERA_0945/p}}",
+     "{{pareada_DESC/ESPERA_0945/q_bh}}",
+     "{{pareada_REP/ESPERA_0945/dif_media}}",
+     "{{pareada_REP/ESPERA_0945/p}}"
+    ],
+    [
+     "RUPTURA_APERTURA_15",
+     "{{pareada_DESC/RUPTURA_APERTURA_15/dias_entra}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_15/dif_media}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_15/p}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_15/q_bh}}",
+     "—",
+     "—"
+    ],
+    [
+     "RUPTURA_APERTURA_30",
+     "{{pareada_DESC/RUPTURA_APERTURA_30/dias_entra}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_30/dif_media}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_30/p}}",
+     "{{pareada_DESC/RUPTURA_APERTURA_30/q_bh}}",
+     "—",
+     "—"
+    ],
+    [
+     "DONCHIAN_60",
+     "{{pareada_DESC/DONCHIAN_60/dias_entra}}",
+     "{{pareada_DESC/DONCHIAN_60/dif_media}}",
+     "{{pareada_DESC/DONCHIAN_60/p}}",
+     "{{pareada_DESC/DONCHIAN_60/q_bh}}",
+     "—",
+     "—"
+    ],
+    [
+     "CRUCE_EMA9_21_M5",
+     "{{pareada_DESC/CRUCE_EMA9_21_M5/dias_entra}}",
+     "{{pareada_DESC/CRUCE_EMA9_21_M5/dif_media}}",
+     "{{pareada_DESC/CRUCE_EMA9_21_M5/p}}",
+     "{{pareada_DESC/CRUCE_EMA9_21_M5/q_bh}}",
+     "—",
+     "—"
+    ],
+    [
+     "RECUPERA_MINIMO_PREVIO",
+     "{{pareada_DESC/RECUPERA_MINIMO_PREVIO/dias_entra}}",
+     "{{pareada_DESC/RECUPERA_MINIMO_PREVIO/dif_media}}",
+     "{{pareada_DESC/RECUPERA_MINIMO_PREVIO/p}}",
+     "{{pareada_DESC/RECUPERA_MINIMO_PREVIO/q_bh}}",
+     "—",
+     "—"
+    ],
+    [
+     "GAP_A_FAVOR",
+     "{{pareada_DESC/GAP_A_FAVOR/dias_entra}}",
+     "{{pareada_DESC/GAP_A_FAVOR/dif_media}}",
+     "{{pareada_DESC/GAP_A_FAVOR/p}}",
+     "{{pareada_DESC/GAP_A_FAVOR/q_bh}}",
+     "—",
+     "—"
+    ]
+   ]
+  },
+  {
+   "titulo": "Absoluto (informativo): neto por operación",
+   "encabezado": [
+    "Entrada",
+    "Ops/mes",
+    "DESC neto",
+    "DESC p",
+    "REP neto",
+    "REP p"
+   ],
+   "filas": [
+    [
+     "RETROCESO_025U",
+     "{{DESC/RETROCESO_025U/ops_mes}}",
+     "{{DESC/RETROCESO_025U/neto}}",
+     "{{DESC/RETROCESO_025U/p}}",
+     "{{REP/RETROCESO_025U/neto}}",
+     "{{REP/RETROCESO_025U/p}}"
+    ],
+    [
+     "VELA_A_FAVOR_TRAS_CONTRA",
+     "{{DESC/VELA_A_FAVOR_TRAS_CONTRA/ops_mes}}",
+     "{{DESC/VELA_A_FAVOR_TRAS_CONTRA/neto}}",
+     "{{DESC/VELA_A_FAVOR_TRAS_CONTRA/p}}",
+     "{{REP/VELA_A_FAVOR_TRAS_CONTRA/neto}}",
+     "{{REP/VELA_A_FAVOR_TRAS_CONTRA/p}}"
+    ],
+    [
+     "PRECIO_MEDIO",
+     "{{DESC/PRECIO_MEDIO/ops_mes}}",
+     "{{DESC/PRECIO_MEDIO/neto}}",
+     "{{DESC/PRECIO_MEDIO/p}}",
+     "{{REP/PRECIO_MEDIO/neto}}",
+     "{{REP/PRECIO_MEDIO/p}}"
+    ],
+    [
+     "ESPERA_0945",
+     "{{DESC/ESPERA_0945/ops_mes}}",
+     "{{DESC/ESPERA_0945/neto}}",
+     "{{DESC/ESPERA_0945/p}}",
+     "{{REP/ESPERA_0945/neto}}",
+     "{{REP/ESPERA_0945/p}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Con una señal de reversión, las entradas de tendencia la destruyen: ruptura del rango de apertura, Donchian, cruce de medias, recuperar el mínimo previo y gap a favor quedan entre {{pareada_DESC/RECUPERA_MINIMO_PREVIO/dif_media}} y {{pareada_DESC/GAP_A_FAVOR/dif_media}} R por día debajo de la base en DESC (t entre −2,4 y −5,4): compran después del rebote.",
+  "Las entradas que esperan un retroceso o una pausa (retroceso, precio medio, vela a favor tras una en contra, esperar 15 min) mejoran en DESC pero no repiten en REP, salvo el retroceso de 0,25 U que queda arriba sin significancia.",
+  "Coincide con el informe de Gemini sobre DESC (dip límite y espera mejoran; ORB y EMA 9/21 empeoran); REP no confirma la parte de mejora."
+ ],
+ "limites": [
+  "DESC explorado en paralelo por Gemini (adenda del pre-registro): la decisión es la de REP.",
+  "El límite se cobra como orden a mercado; sin auditoría de penetración de 1 tick.",
+  "Sin stop."
+ ],
+ "frecuencia": "Base 5,7 operaciones por mes; retroceso de 0,25 U {{DESC/RETROCESO_025U/ops_mes}}.",
+ "diagnostico": "catálogo fijo de 21 entradas declarado antes de correr; BH sobre 21; REP pareado una vez.",
+ "k68": "excluye — sesiones con empalme o no contiguas afuera.",
+ "herramientas": [
+  "edgelab/research/lente_direccional.py",
+  "tools/ibs_lente_direccional_20261217.py"
+ ],
+ "factor": {
+  "id": "F-LENTE-TENDENCIA-ROMPE-REVERSION",
+  "estado": "PALANCA_DE_DISENO",
+  "factor": "Sobre una señal direccional de reversión (IBS < 0,10 → compra la sesión siguiente), las entradas técnicas de tendencia (rupturas, Donchian, cruces de medias) la destruyen y las de retroceso o espera no mejoran a la entrada fija fuera de muestra",
+  "efecto": "DESC: tendencia {{pareada_DESC/DONCHIAN_60/dif_media}} a {{pareada_DESC/GAP_A_FAVOR/dif_media}} R por día contra la base; mejoras de DESC no repiten en REP (retroceso 0,25 U {{pareada_REP/RETROCESO_025U/dif_media}}, p {{pareada_REP/RETROCESO_025U/p}})",
+  "donde": "ibs_lente_direccional_20261217",
+  "siguiente": "Con señales de reversión, entrar fijo o con retroceso límite, nunca con ruptura; probar la lente en señales de impulso (pre-FOMC, SOM) con el mismo módulo; el retroceso de 0,25 U entra al forward junto con la base, no en su lugar"
+ },
+ "episodios": "RETROCESO_025U: {{episodios/RETROCESO_025U}}",
+ "medido": "21 entradas técnicas sobre el IBS: ninguna mejora a la base en REP; las de tendencia la empeoran en DESC.",
+ "no_medido": [
+  "Lente sobre señales de impulso.",
+  "Retroceso con penetración estricta de 1 tick y costo de orden límite."
+ ]
+}

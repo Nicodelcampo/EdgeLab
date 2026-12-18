@@ -26,11 +26,7 @@ RTH, SALIDA = 570, 955          # 09:30 y 15:55 NY
 def _m(hhmm: str) -> int: return MC.minuto(hhmm) - RTH          # índice de vela dentro de la sesión
 
 
-def _ema(v: np.ndarray, n: int) -> np.ndarray:
-    a = 2 / (n + 1); out = np.empty_like(v)
-    out[0] = v[0]
-    for i in range(1, len(v)): out[i] = a * v[i] + (1 - a) * out[i - 1]
-    return out
+def _ema(v: np.ndarray, n: int) -> np.ndarray: return pd.Series(v).ewm(span=n, adjust=False).mean().to_numpy()
 
 
 def _rsi(c: np.ndarray, n: int) -> np.ndarray:

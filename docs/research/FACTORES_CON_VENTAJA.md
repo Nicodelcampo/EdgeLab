@@ -535,7 +535,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (75)
+## PALANCA_DE_DISENO (76)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -544,6 +544,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ticks NT8 09-26, 2026-07-27 a 2026-08-18, 08:30–15:00 CT
   - Siguiente: Usar costos.friccion_rt_* sin estimados_permitidos en estos seis; faltan 6J, EMD, M2K y los micros de energía y metales
   - Evidencia: `docs/research/spread_no_equity_20261217/RESULTADO.json`
+- **Sobre una señal direccional de reversión (IBS < 0,10 → compra la sesión siguiente), las entradas técnicas de tendencia (rupturas, Donchian, cruces de medias) la destruyen y las de retroceso o espera no mejoran a la entrada fija fuera de muestra** (`F-LENTE-TENDENCIA-ROMPE-REVERSION`, 2026-12-17, IBS_LENTE_DIRECCIONAL_20261217)
+  - Efecto: DESC: tendencia −0,1097 a −0,0926 R por día contra la base; mejoras de DESC no repiten en REP (retroceso 0,25 U 0,026, p 0,1913)
+  - Dónde: ibs_lente_direccional_20261217
+  - Siguiente: Con señales de reversión, entrar fijo o con retroceso límite, nunca con ruptura; probar la lente en señales de impulso (pre-FOMC, SOM) con el mismo módulo; el retroceso de 0,25 U entra al forward junto con la base, no en su lugar
+  - Evidencia: `docs/research/ibs_lente_direccional_20261217/RESULTADO.md`
 - **CRIPTO_COMBO restringido a Bybit conserva la ventaja, pero en una prop cripto de límites fijos (HyroTrader) el primer cobro es demasiado lento** (`F-CRIPTO-COMBO-HYRO-NO-APTA`, 2026-12-16, CRIPTO_PROP_HYRO_20261215)
   - Efecto: Sharpe 1,2 (original 1,4), p 0,012; cuenta UN_PASO|vol8|contraida|min_pesimista: P(cobrar en 12 meses) 0,193. Con mínimos de 1 hora, un paso al 12 %: 0,363 a 0,424
   - Dónde: DESC+REP A5 2022-01 a 2026-09, ya vistos; HOLDOUT sin usar
