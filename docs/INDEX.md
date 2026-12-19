@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2288 |
+| `docs/research` | 2289 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -42,6 +42,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
 | INVENTARIO | 2 | `INVENTARIO_APERTURAS.md` | 2026-12-19 | RESULTADO (diagnóstico del repo, sin datos de mercado nuevos; no gasta pruebas) |
+| ESPIRAL | 1 | `ESPIRAL_1_TASA_BASE_Y_RELECTURA.md` | 2026-12-19 | RESULTADO (sensibilidad del libro de evidencia; no modifica LIBRO_EVIDENCIA.json |
 | PENDIENTES | 2 | `PENDIENTES_ASTRA_20261218.md` | 2026-12-18 | PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp |
 | PROPS | 1 | `PROPS_ALTERNATIVAS_20261215.md` | 2026-12-15 | PROPUESTA — mapa para decidir. Reglas leídas en las páginas de cada firma el 202 |
 | ORDEN | 1 | `ORDEN_MERGE_20261211.md` | 2026-12-11 | PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil |
@@ -100,7 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | EXTERNAL | 1 | `EXTERNAL_FINDING_MNQ_PHENOMENA_V4_20261013.md` | 2026-10-13 | - |
 | GEX1 | 5 | `GEX1_ERRATA_I2D_20261012.md` | 2026-10-12 | - |
 | AVZVOL | 21 | `AVZVOL_VENCIMIENTOS_Y_FUENTE_20261011.md` | 2026-10-11 | - |
-| LITCHECK | 1 | `LITCHECK_SSRN_20261009.md` | 2026-10-09 | PRE_REGISTERED_EXPLORATORY (hipótesis, métricas y reglas fijadas en |
 
 ## Superados (9)
 
