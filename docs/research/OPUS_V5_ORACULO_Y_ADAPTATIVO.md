@@ -257,10 +257,55 @@ Cada celda es «acepta · retención». En negrita, las retenciones por debajo d
 - La **elección con entrenamiento** queda en 0,74–0,91. Falla el 0,8 solo en compartida débil.
 - **Recomendación:** para nominar a REP+HOLDOUT, la política es contraída (cumple el criterio del paso 6 en retención y falsos). Para explorar, la elección con entrenamiento (más potencia en ventajas concentradas). Las nominaciones que salgan por la elección y no por la contraída se descuentan a 0,75 antes de calcular la potencia.
 
+## Paso 8 hecho: banco V5 a escala real
+
+Diseño: un bloque es un mes.
+- **Descubrimiento:** 115 bloques (análogo de DESC).
+- **Confirmación:** 85 bloques independientes (análogo de REP+HOLDOUT), una sola prueba con t > 1,645.
+- **Ventaja:** una celda (o varias, según el escenario) con Sharpe anual verdadero S sobre la base; incremento = S·√2/√12 en el fondo V5.
+- **Scripts** en `runs/v5_oraculo/`: `v5_escala_real.py`, `v5_escala_oraculo.py`, `v5_escala_real2.py` y `v5_doble.py`. Cada uno se probó antes con registros ficticios o mundos sin ruido.
+
+**1. El fondo V5 con ρ 0,4 no se parece a lo real a escala mensual.** Autocorrelación mensual real de las 21 series IBS en DESC: media −0,05, mediana −0,06, error ±0,13. Con ρ 0,4, «Sharpe 1,0» vale en la práctica Sharpe 0,65, y ni el oráculo pasa del 11 % de nominar y confirmar. Se recalibró con ρ 0 y nulo de estrés ρ 0,2.
+
+**2. Techo del oráculo** (conoce la celda; ρ 0; S 1,0):
+
+| Cómo nomina | Nomina | Confirma (85 meses) | Ambas |
+|---|---|---|---|
+| Solo con los últimos 45 meses de DESC | 55 % | 81 % | 44 % |
+| Con todo DESC | 92 % | 81 % | 74 % |
+
+Con S 0,5: 5 % y 12 %. Una ventaja de Sharpe 0,5 no es confirmable ni para el oráculo: el piso de Sharpe ~1,0 del paso 6 queda confirmado.
+
+**3. Nominar con todo DESC y un corte calibrado para la búsqueda** (percentil 95 del estadístico de la política en los nulos ρ 0 y 0,2; cortes: individual 2,36, contraída 2,05, iguales 1,66) le gana a nominar con una porción limpia de validación. En una celda, «ambas» pasa de 0,39 a 0,58. La elección con entrenamiento, dentro de la muestra, coincide siempre con la individual: no aporta.
+
+**4. Política doble:** nomina la contraída o la individual según cuál supere su corte con más margen; el corte de margen (0,151) se calibró en los nulos por haber dos intentos.
+
+S 1,0, ρ 0 («nomina · ambas · retención»):
+
+| Escenario | Individual | Contraída | Iguales | **Doble** | Oráculo «ambas» |
+|---|---|---|---|---|---|
+| Una celda | 0,72 · 0,58 · 0,87 | 0,61 · 0,30 · 0,75 | 0,11 · 0,01 · 0,24 | **0,73 · 0,57 · 0,85** | 0,74 |
+| Un mercado | 0,94 · 0,77 · 0,79 | 0,96 · 0,84 · 0,87 | 0,75 · 0,48 · 0,85 | **0,96 · 0,83 · 0,85** | — |
+| Compartida | 0,99 · 0,79 · 0,73 | 1,00 · 0,97 · 0,94 | 1,00 · 0,99 · 1,00 | **1,00 · 0,97 · 0,92** | — |
+| Mixta | 0,72 · 0,59 · 0,88 | 0,70 · 0,42 · 0,81 | 0,03 · 0,00 · 0,02 | **0,74 · 0,56 · 0,86** | — |
+
+- Falsos (nominar y confirmar sin ventaja verdadera): 0,05–0,13 % en los nulos ρ 0 y 0,2, para todas las políticas. Con dos etapas independientes, el 5 % de cada una se multiplica.
+- Con S 0,5, la doble confirma 4–34 %: no alcanza.
+
+**Lectura:**
+- La política doble es la única que retiene ≥ 0,8 (0,85–0,92) en los cuatro escenarios y llega al 77 % del techo del oráculo en la ventaja concentrada (0,57 contra 0,74). En la compartida confirma el 97 %.
+- El criterio del paso 6 («potencia ≥ 80 % de nominar y confirmar») era imposible para una ventaja concentrada de Sharpe 1,0: el oráculo tiene 74 %. **Criterio corregido:** ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %. La política doble lo cumple a S 1,0 en los cuatro escenarios.
+- **Implicación práctica:** si el motor, con política doble, nomina algo en DESC, la apertura única de REP+HOLDOUT de esa familia lo confirma con 56–97 % de probabilidad cuando la ventaja verdadera es de Sharpe 1,0, y casi nunca confirma ruido.
+
+**Límites:** fondo gaussiano V5 con ρ 0, sin colas gruesas ni cambio de régimen (el nulo «colas» de V4 no se corrió a esta escala); menú de 2 mercados × 8 variantes, más chico que una búsqueda real; Sharpe definido por celda.
+
 ## Siguiente paso
 
 1. Proponer a Astra:
-   - la corrección AR(1) del error estándar, la contraída para nominar y la elección con entrenamiento para explorar;
-   - un escenario de «pesos ruidosos» calibrado con IBS INTL6;
-   - y el criterio del paso 6 como meta del banco.
-2. Repetir la retención con 116 «meses» y Sharpe verdadero 1,0, calibrando la escala del banco a la real, para verificar directamente el criterio del paso 6.
+   - fondo con ρ mensual ≈ 0 (medido) y estrés 0,2;
+   - nominar con todo DESC y corte calibrado para la búsqueda;
+   - política doble (contraída o individual);
+   - criterio corregido: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %;
+   - EE AR(1);
+   - escenario de pesos ruidosos (IBS INTL6).
+2. Repetir a escala real con colas gruesas y un cambio de régimen a mitad de DESC, y con un menú más grande (por ejemplo 4 mercados × 32 variantes), para ver cuánto cae el 77 % del techo.
