@@ -23,18 +23,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from edgelab.discovery.confirmacion_sintetica import cota  # noqa: E402
+from tools.detectores.piloto_adaptativo import _umbral  # noqa: E402
 
 ALFA = .05
 PARES = (("V2", "R"), ("V1", "R"), ("V2g", "R"), ("V2", "V1"))
-
-
-def _umbral(ps, tasa):
-    ps = np.sort(np.asarray(ps))
-    mejor = -1.
-    for u in np.unique(ps):
-        if np.mean(ps <= u) <= tasa:
-            mejor = float(u)
-    return mejor
 
 
 def escenario(r):

@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1110 scripts.
+1112 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -382,7 +382,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/estado_produccion.py` | Estado de producción: cuentas prop/demo, bot de cada una, reglas y auditorías de ejecución. |
 | `tools/estudio_asignacion_riesgo.py` | Estudio Empírico de Asignación de Riesgo por Operación y Cartera Multi-Estrategia (2026-12-07). |
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
+| `tools/evaluador/kaggle.py` | Empaqueta y lanza el evaluador de fuentes v3 congelado en Kaggle (kernel privado, sin internet ni GPU, cuentas |
 | `tools/evaluador/lanzamiento.py` | Lanzamiento congelado del evaluador de fuentes v3 (plan: docs/research/OPUS_EVALUADOR_FUENTES_V1_PLAN.md). |
+| `tools/evaluador/leer.py` | Lectura del evaluador de fuentes v3, fijada antes de ver resultados (plan: OPUS_EVALUADOR_FUENTES_V1_PLAN.md). |
 | `tools/evaluar_agt_profundizacion_20261214.py` | Evaluación sin sesgos (DESC primero, REP congelado condicional) — `agt_profundizacion_20261214`. |
 | `tools/evaluar_agt_tier1_desc_20261214.py` | Evaluación pre-registrada en DESC (< 2026-04-01) de los indicadores AGT Lite (#21, #25, #26, #33, #49). |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
