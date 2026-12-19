@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1118 scripts.
+1119 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -941,6 +941,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/review_avzvol_exposed_o5.py` | AVZVOL exposed-export descriptive review, not a market/certification runner. |
 | `tools/review_avzvol_indicator_screen.py` | Reproduce a descriptive screen of already-exposed export labels. |
 | `tools/review_avzvol_o5_robustness.py` | Descriptive robustness of exposed O5, not new endpoints or certified research. |
+| `tools/rezago_nocturno_chicos_20261219.py` | REZAGO_NOCTURNO_CHICOS_20261219: en la sesión nocturna de CME, cuando ES da un impulso de 5 minutos y el índice chico (RTY o EMD) no |
 | `tools/robustez_rupturas.py` | Confianza sin forward para RB-DE40 y USDJPY-RUPTURA-3H (pre-registro docs/research/usdjpy_ruptura3h_20261211/PREREGISTRO_ROBUSTEZ.md): |
 | `tools/roll_nt8.py` | Cambio de contrato del M1 continuo de NT8 (`MergeNonBackAdjusted`): fechas detectadas y cuánto aporta el salto a operaciones ya medidas. |
 | `tools/rq5_regimen.py` | RQ5-REGIMEN: lectura pre-registrada (docs/research/rq5_regimen_20261119/PREREGISTRO.md) sobre OPS_DESC_REP.csv.gz de `a5_campana correr`. |

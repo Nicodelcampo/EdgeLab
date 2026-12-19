@@ -2064,3 +2064,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** REDESCUBRIR_DESC_20261219: Si el generador V8 redescubre señales conocidas desde velas M1: no. `redescubrir_desc_20261219/RESULTADO.md`. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
 - **NO MEDIDO:** Versión ciega con un autor que no conozca las señales. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
 - **NO MEDIDO:** Más historia común (RTY desde 2017 limita el soporte). <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **MEDIDO (2026-12-19):** REZAGO_NOCTURNO_CHICOS_20261219: Rezago nocturno de EMD y RTY frente a ES: existe en EMD pero no paga el costo; RTY casi no se rezaga. `rezago_nocturno_chicos_20261219/RESULTADO.md`. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **NO MEDIDO:** Entrada pasiva (límite) en el chico. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **NO MEDIDO:** Rezago entre Europa y EE. UU. en la madrugada. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->

@@ -1360,7 +1360,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (157)
+## NO_REPETIR (158)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1379,6 +1379,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/YM/RTY M1, entradas 09:31–13:01 → 15:55 NY, DESC A5
   - Siguiente: No invertir en V9 del generador sintético; usarlo para proponer hipótesis y refutar, con el auditor separado.
   - Evidencia: `docs/research/redescubrir_desc_20261219/RESULTADO.md`
+- **Continuación del rezago del índice chico tras un impulso de ES de 5 minutos (≥ 3σ) que el chico no acompaña** (`F-REZAGO-NOCTURNO-CHICOS-NO`, 2026-12-19, REZAGO_NOCTURNO_CHICOS_20261219)
+  - Efecto: EMD neto −0,5759 R (bruto 0,1097), RTY −0,5479 R; NO_PASA_DESC.
+  - Dónde: EMD y RTY contra ES, sesión nocturna 18:30–08:30 NY, 15 minutos
+  - Siguiente: No repetir con contratos completos a 15 minutos. Lo único que cambiaría esto: ejecución pasiva en el chico o un rezago de mayor duración.
+  - Evidencia: `docs/research/rezago_nocturno_chicos_20261219/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5
