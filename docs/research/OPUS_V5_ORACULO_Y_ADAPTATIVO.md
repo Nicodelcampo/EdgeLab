@@ -93,8 +93,36 @@ Con este corte, todo lo detectable se corre a efectos de 0,6–1,0: el control r
 - Los scripts dependen de código de Astra sin commitear (`nulos_v4.py` 9b3c09ab…, `temporal_v4.py` 3a17168e…, `familias_v5.py` c5223dd2…, `banco_v5.py` 0b83cd04…). Mis scripts están en `runs/v5_oraculo/` (oraculo.py, v5_potente.py, v5_adaptativo.py, v5_nulos.py, v5_operativo.py) y se pasan al repo cuando Astra integre su rama.
 - Antes de correr, cada lectura se probó con registros armados a mano.
 
+## Paso 1 hecho: error estándar robusto a la persistencia
+
+Se probaron tres reemplazos del error por 10 grupos de 5, fijados antes de mirar: grupos de 10 (5 grupos), Newey-West con rezago 4 sobre los 50 bloques, y t con corrección AR(1) (ρ estimado con corrección de sesgo de Kendall, factor √((1+ρ)/(1−ρ))). Cada uno con su propio corte operativo (peor percentil 95 de los nueve nulos en la fase 0) y evaluado en la fase 1. El `se_de` se probó antes en series iid de error conocido.
+
+| Error estándar | Corte de los fijos | Corte del adaptativo | Peor falso del adaptativo (fase 1) |
+|---|---|---|---|
+| 10 grupos de 5 (original) | 3,66–3,85 | 4,51 | 4,5 % |
+| 5 grupos de 10 | 3,45–3,59 | 4,53 | 4,7 % |
+| Newey-West, rezago 4 | 3,93–3,98 | 4,74 | 4,4 % |
+| **Corrección AR(1)** | **2,58–2,64** | **3,20** | 4,9 % |
+
+Con la corrección AR(1), los fijos quedan en la fase 1 en su peor nulo (herencia o nivel) entre 4,9 y 5,5 %, con cota de hasta 6,1 %. En los otros siete nulos quedan por debajo de 2,4 %.
+
+Edge neto recuperado con el corte operativo de cada error estándar:
+
+| Escenario | Original: ind / igu / con / adapt | AR(1): ind / igu / con / adapt |
+|---|---|---|
+| Compartida 0,60 | 0,055 / 0,214 / 0,191 / 0,115 | 0,162 / **0,349** / 0,324 / 0,246 |
+| Compartida 1,00 | 0,472 / 0,927 / 0,901 / 0,810 | 0,755 / **0,978** / 0,964 / 0,934 |
+| Un mercado 1,00 | 0,468 / 0,098 / 0,471 / 0,378 | **0,758** / 0,199 / 0,650 / 0,627 |
+| Una celda 1,00 | 0,338 / 0,000 / 0,100 / 0,189 | **0,596** / 0,001 / 0,179 / 0,380 |
+| Mixta 1,00 | 0,337 / 0,000 / 0,123 / 0,194 | **0,609** / 0,000 / 0,214 / 0,388 |
+
+**Lectura:**
+- Corregir el error estándar sube el edge recuperado entre 6 y 194 % en todos los mecanismos, con los falsos controlados por el corte operativo. Es la mejora más grande de toda la serie V1–V5, y no cambia ningún selector.
+- El criterio fijado (corte ≤ 2,5) casi se cumple (2,58–2,64): no se cumple.
+- El adaptativo sigue sin convenir bajo corte operativo: su corte (3,20) queda 0,6 por encima del de los fijos.
+
 ## Siguiente paso
 
-1. Reemplazar el error estándar de 10 grupos por uno robusto a ρ 0,8 (por ejemplo, studentizar con bootstrap por bloques circular dentro de los 50 bloques, o HAC con ventana fijada antes) y recalcular el corte operativo. Éxito: corte operativo ≤ 2,5 con falsos ≤ 5 % en los nueve nulos.
-2. Recién entonces repetir la comparación con el adaptativo.
+1. Adoptar la corrección AR(1) en el estadístico de los selectores de componentes (es un cambio en el código de Astra: proponérselo, no tocarlo).
+2. Reducir la penalidad del máximo: en lugar de calibrar el adaptativo sobre el peor nulo, calibrar cada mecanismo por separado y elegir con Holm entre los tres. O bien elegir el mecanismo con los 40 bloques de entrenamiento (antes de la separación) y aplicar en evaluación solo el corte de ese mecanismo: así la elección no consume evidencia de evaluación.
 3. Calcular la potencia del oráculo de RQ5 con su n real antes de diseñar el laboratorio.
