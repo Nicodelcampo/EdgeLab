@@ -395,7 +395,13 @@ El código de la política quedó en `edgelab/discovery/politica_motor.py` (con 
 
 ## Siguiente paso: oferta de hipótesis con amplitud
 
-Candidatas, en orden:
+**Corrección (2026-12-19, misma sesión):** las candidatas 1 y 2 ya estaban medidas y no lo verifiqué antes de proponerlas.
+- **Funding:** carry y reversión por shock son NO_REPETIR (`F-CRIPTO-FUNDING-CARRY-PIT`), y el funding por hora intradía también (`F-CRIPTO-INTRADIA-SIN-BRUTO`).
+- **Tendencia cripto:** la familia CRIPTO_BINANCE ya tiene una apertura de HOLDOUT registrada.
+
+La descarga de funding que Nico autorizó se detuvo a medias: el repo ya obtiene esos datos con `tools/cripto_pit_v2.py`. Queda en `E:/EdgeLab-rev1206/data/crypto_binance_funding` (fuera del repo, sin registrar). La lista original queda abajo solo como registro.
+
+Candidatas (desactualizadas), en orden:
 1. **Cripto con universo punto en el tiempo** (221 perpetuos USDT en `data/crypto_binance_pit_4h`, cuenta `cripto_prop`). La pista `F-CRIPTO-TENDENCIA-DECORRELACIONADA` pide un pre-registro con universo PIT de 20–30 perpetuos, costos ×2 y plan de potencia. La amplitud es la mayor del repo, y el menú se resuelve con `politica_motor`. Antes de abrir nada hay que medir la correlación con CRIPTO_COMBO, para no contar dos veces la misma apuesta.
 2. **Efecto de la hora de funding en perpetuos** (00/08/16 UTC): mecanismo compartido entre todas las monedas, pero las tasas de funding no están en los datos locales. Requiere una descarga: decisión de Nico.
 3. **Carril 2 en 8 índices extranjeros 1990–2026** (`F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO`): ya medido, con tamaño en baja. Solo como pata de canasta, no como laboratorio.
