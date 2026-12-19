@@ -363,8 +363,24 @@ Cada celda dice «nomina · confirma · retención».
 7. Menú chico y motivado: con 128 celdas, la ventaja concentrada pasa de 0,55 a 0,34 de confirmación.
 8. Solo se busca lo que puede tener Sharpe verdadero ≥ 1,0. Criterio del banco: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %.
 
+## Paso 11 hecho: primera aplicación real del motor
+
+**Elección de la familia.** El inventario (`python -m edgelab buscar`) mostró que lo intradía de índices de EE. UU. está explorado:
+- momentum de la última media hora, impulso del dato de las 08:30, inventarios de gas y builder intradía: NO_REPETIR;
+- banda de ruido (RQ5), SOM y Franklin: con REP gastado.
+
+La única señal intradía apta para props con DESC y REP del mismo signo es el IBS cobrado en la sesión regular siguiente, sin potencia por falta de amplitud. Se eligió llevarla a 6 índices internacionales (CFD de Dukascopy, sesión local), con REP limpio, y que la política doble resolviera el menú (6 mercados × 2 umbrales).
+
+**Resultado** (`docs/research/ibs_rth_intl_motor_20261219/RESULTADO.md`): NO_NOMINA.
+- La mejor celda (Australia, IBS < 0,20) da t 1,72 contra un corte calibrado en 200 placebos de 2,07.
+- 9 de 12 celdas tienen neto negativo, y la contraída queda sin pesos positivos.
+- No se armó ni se leyó REP: la apertura de la familia queda intacta.
+
+El código de la política quedó en `edgelab/discovery/politica_motor.py` (con tests) para las próximas familias.
+
+**Lectura:** el motor hizo lo que debía: decidir en DESC sin gastar la única lectura de REP. La amplitud solo da potencia cuando el mecanismo es compartido, y acá no lo es. El IBS de sesión siguiente es propio de EE. UU.
+
 ## Siguiente paso
 
-1. Proponerle a Astra la política recomendada para que la audite y la incorpore a su código de componentes.
-2. Probar dos canales con vigencia t > 1.
-3. Que Nico decida a qué familia intradía nueva se le aplica primero el motor, con esta política, para gastar su primera apertura de REP+HOLDOUT.
+1. Proponerle a Astra la política recomendada y el módulo `politica_motor` para que los audite.
+2. Próxima familia para el motor: con el catálogo intradía de EE. UU. agotado, el siguiente candidato tiene que traer un mecanismo nuevo y compartido entre mercados aptos para props. Lo elijo después de una ronda de antecedentes, no por descarte.
