@@ -380,7 +380,22 @@ El código de la política quedó en `edgelab/discovery/politica_motor.py` (con 
 
 **Lectura:** el motor hizo lo que debía: decidir en DESC sin gastar la única lectura de REP. La amplitud solo da potencia cuando el mecanismo es compartido, y acá no lo es. El IBS de sesión siguiente es propio de EE. UU.
 
-## Siguiente paso
+## Paso 12: ¿seguir con el banco sintético y el motor? No.
 
-1. Proponerle a Astra la política recomendada y el módulo `politica_motor` para que los audite.
-2. Próxima familia para el motor: con el catálogo intradía de EE. UU. agotado, el siguiente candidato tiene que traer un mecanismo nuevo y compartido entre mercados aptos para props. Lo elijo después de una ronda de antecedentes, no por descarte.
+**Qué rinde mejorar el motor.** Con una ventaja verdadera de Sharpe 1,0, la política doble ya llega a 0,57 de nominar y confirmar en la ventaja concentrada (techo del oráculo 0,74) y a 0,97 en la compartida. El máximo que puede sumar un motor perfecto es +0,17 en el caso concentrado y ≈ 0 en el compartido, y solo cuando la ventaja existe. Con una tasa base de ventajas verdaderas baja, la ganancia esperada por familia es de un par de puntos.
+
+**Qué rinde mejorar el banco.** Los estreses que podían cambiar la política (persistencia, colas, régimen, tamaño de menú) ya se corrieron. Las colas no cambian nada. La persistencia se resolvió midiendo la real. El régimen y el tamaño de menú cambiaron reglas concretas (vigencia, corte por tamaño), que ya están en `politica_motor`. No queda un estrés pendiente con capacidad de dar vuelta la recomendación.
+
+**Qué limita de verdad: la oferta de hipótesis.**
+- `F-CONTRACCION-EMPIRICA-EMBUDO` (1.704 pistas de 135 campañas): lo elegido en una criba no conserva nada en su réplica (pendiente −0,26). No contradice al banco: el banco también da retención 0 cuando no hay ventaja. Lo que dice es que la tasa base de ventajas verdaderas entre lo que se prueba es muy baja.
+- Lecturas únicas de REP en formato `regla_fija`: 2 REPLICA, 4 NO_REPLICA, 5 SIN_POTENCIA. Las confirmaciones reales del repo (IBS en 11 ETFs, TEMPORADA, CRIPTO_COMBO, canasta de primas) son todas de mecanismos compartidos entre muchos activos, a escala diaria o swing.
+- Lo intradía de índices de EE. UU. está agotado (paso 11), y su traslado a índices internacionales no nominó.
+
+**Conclusión:** el banco y el motor quedan como herramienta terminada, salvo la auditoría de Astra y el mantenimiento. El esfuerzo pasa a conseguir hipótesis con **mecanismo compartido entre muchos activos** y datos sin abrir.
+
+## Siguiente paso: oferta de hipótesis con amplitud
+
+Candidatas, en orden:
+1. **Cripto con universo punto en el tiempo** (221 perpetuos USDT en `data/crypto_binance_pit_4h`, cuenta `cripto_prop`). La pista `F-CRIPTO-TENDENCIA-DECORRELACIONADA` pide un pre-registro con universo PIT de 20–30 perpetuos, costos ×2 y plan de potencia. La amplitud es la mayor del repo, y el menú se resuelve con `politica_motor`. Antes de abrir nada hay que medir la correlación con CRIPTO_COMBO, para no contar dos veces la misma apuesta.
+2. **Efecto de la hora de funding en perpetuos** (00/08/16 UTC): mecanismo compartido entre todas las monedas, pero las tasas de funding no están en los datos locales. Requiere una descarga: decisión de Nico.
+3. **Carril 2 en 8 índices extranjeros 1990–2026** (`F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO`): ya medido, con tamaño en baja. Solo como pata de canasta, no como laboratorio.
