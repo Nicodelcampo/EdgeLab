@@ -12,14 +12,14 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 123 |
+| `docs` | 124 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 3 |
+| `docs/cartera` | 4 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
 | `docs/forward` | 4 |
@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2260 |
+| `docs/research` | 2282 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -41,6 +41,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| PENDIENTES | 2 | `PENDIENTES_ASTRA_20261218.md` | 2026-12-18 | PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp |
 | PROPS | 1 | `PROPS_ALTERNATIVAS_20261215.md` | 2026-12-15 | PROPUESTA — mapa para decidir. Reglas leídas en las páginas de cada firma el 202 |
 | ORDEN | 1 | `ORDEN_MERGE_20261211.md` | 2026-12-11 | PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil |
 | HANDOFF | 25 | `HANDOFF_PLAN_NICO_20261211.md` | 2026-12-11 | HANDOFF. Rama viva foundation/f0b-compatibility-probe (y main) avanzadas a 09900 |
@@ -100,7 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | GEX1 | 5 | `GEX1_ERRATA_I2D_20261012.md` | 2026-10-12 | - |
 | AVZVOL | 21 | `AVZVOL_VENCIMIENTOS_Y_FUENTE_20261011.md` | 2026-10-11 | - |
 | LITCHECK | 1 | `LITCHECK_SSRN_20261009.md` | 2026-10-09 | PRE_REGISTERED_EXPLORATORY (hipótesis, métricas y reglas fijadas en |
-| KAGGLE | 4 | `KAGGLE_RUN_HARNESS_GAPS_20261009.md` | 2026-10-09 | GAPS_IDENTIFIED → se actualiza al final (sección 4) con lo que se implementó. |
 
 ## Superados (9)
 

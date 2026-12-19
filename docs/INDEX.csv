@@ -24,6 +24,7 @@ docs/COMPONENT_DATA.md,docs,,,0,Datos: responsabilidades y acceso
 docs/COMPONENT_FUNNEL.md,docs,,,0,Funnel: contrato de integración CPU por etapas
 docs/COMPONENT_KAGGLE.md,docs,,,0,"Kaggle: infraestructura, QA y acceso de research"
 docs/COMPONENT_MEMORY.md,docs,,,0,Memoria y controles: responsabilidades y acceso
+docs/CONTEXTO_SESION_CODEX.md,docs,,VIGENTE (2026-12-17). Leer entero antes de tocar nada.,0,Contexto para una sesión local de Codex en EdgeLab
 docs/CONTRATO_ANALIZADOR_PRED-004.md,docs,,,0,"Contrato del analizador de PRED-004 — **v5**, re-congelado 2026-08-05"
 docs/CORRECCION_ALTURA_ZONA_2026-08-10.md,docs,2026-08-10,,0,CORRECCIÓN — dos defectos en la geometría de las zonas nulas de F1.1
 docs/CURRENT.md,docs,2026-12-17,"VIGENTE (L0, se actualiza en cada cambio de estado)",0,CURRENT — estado vivo
@@ -225,6 +226,7 @@ docs/campaigns/TICKBAR-001_paridad_en_barras_de_tick.md,docs/campaigns,,"ABIERTA
 docs/cartera/CANASTAS_VIGENTES.md,docs/cartera,,VIGENTE (GENERADO por python tools/canastas_vigentes.py --write; no editar a man,0,"Canastas vigentes — qué se opera, con qué evidencia y cómo auditarlo"
 docs/cartera/EDGES_PROBABLES.md,docs/cartera,,VIGENTE (GENERADO por python tools/edges_probables.py --write de config/cartera/,0,"Edges probables — qué se opera y con cuánto, por probabilidad posterior"
 docs/cartera/ESTRATEGIAS_CANDIDATAS.md,docs/cartera,,VIGENTE — índice para cualquier agente o persona que lea EdgeLab.,0,"Estrategias candidatas: dónde está cada una, con qué evidencia y cómo se ejecuta (2026-11-20)"
+docs/cartera/IDENTIDAD_TRZ.md,docs/cartera,,"conciliación documental y de código, 2026-12-17. Sin nueva medición ni cambio de",0,"Identidad de T, R y Z antes de comparar estrategias"
 docs/data_catalog/AUDITORIA_CONSOLIDADOS_20261014.md,docs/data_catalog,2026-10-14,NO verificados. Los datasets no aparecen en la cuenta nicolasbuttaro (40 dataset,0,Auditoría de los 7 datasets «consolidated» anunciados el 2026-10-13 (otro agente)
 docs/data_catalog/CURATED.md,docs/data_catalog,,,0,Datos aprobados para análisis (generado)
 docs/data_catalog/DATASETS.md,docs/data_catalog,,,0,Datasets de Kaggle (generado)
@@ -344,6 +346,7 @@ docs/research/ANALIZADOR_ESTRATEGIAS.md,ANALIZADOR,2026-10-26,VIGENTE,0,Analizad
 docs/research/APERTURA_HOLDOUT_CONJUNTA_20261102.md,APERTURA,2026-11-02,VIGENTE. Pedido de Nico: «cuando termine todo abrimos el holdout con las nominad,0,"Apertura conjunta del holdout: todas las nominadas, con código causal (2026-11-02)"
 docs/research/APRENDIZAJES_ESPIRAL.md,APRENDIZAJES,,,0,Aprendizajes de la Espiral Cuantitativa (`APRENDIZAJES_ESPIRAL.md`)
 docs/research/ARQUITECTURA_EJECUCION_NT8_Y_CANASTAS_REGIMEN_20261029.md,ARQUITECTURA,2026-10-29,"PROPUESTA (sesión en la nube, 2026-10-29; ver docs/research/REVISION_SV1_2026103",0,Arquitectura de Traducción y Paridad con NinjaTrader 8 Strategy Analyzer y Ejecución de Canastas de Regímenes (`2026-10-29`)
+docs/research/ASTRA_TRASPASO_M1_V5.md,ASTRA,,VIVO. Lo escribió Claude mientras Astra no tenía créditos. Rama codex/trz-motor ,0,Traspaso a Astra: mercados sintéticos V4–V5 y buscador (2026-12-18)
 docs/research/ATLAS_CAPA_DESCRIPTIVA_20260924.md,ATLAS,2026-09-24,,0,"Atlas: capa descriptiva de observaciones (inicio del embudo), 2026-09-24"
 docs/research/AUDITORIA_ANTIGRAVITY_20261119.md,AUDITORIA,2026-11-19,VIGENTE — respuesta formal de auditoría a [REPORTE_PARA_ANTIGRAVITY_20261119.md],0,Auditoría de Antigravity al reporte de Claude (2026-11-19)
 docs/research/AUDITORIA_ANTIGRAVITY_SESION_20261201.md,AUDITORIA,2026-12-01,VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE,0,Auditoría forense de la sesión Claude 2026-11-30 → 2026-12-01 (Antigravity)
@@ -729,6 +732,22 @@ docs/research/LITCHECK_SSRN_20261009.md,LITCHECK,2026-10-09,"PRE_REGISTERED_EXPL
 docs/research/LUX_IMBALANCE_DETECTOR_SOURCE_VERIFICATION.md,LUX,2026-08-11,fuente pública identificada; código Pine exacto y artefacto NT8 todavía no captu,0,LUX-IMB — verificación de fuente antes del port Pine→NT8
 docs/research/LUX_IMB_VALIDACION_PARCIAL_6E_20260921.md,LUX,2026-09-21,,0,LUX-IMB (OG + VI) — reconstrucción en Python y validación parcial contra 6E
 docs/research/LUX_NT8_AUDIT_2026-08-11.md,LUX,2026-08-11,"referencia útil, no oráculo de paridad todavía.",0,LUX-IMB — auditoría estática del NT8 recibido
+docs/research/M1_V4_DIAGNOSTICO.md,M1,,CERRADO_SIN_PROMOVER (2026-12-18). Sólo forma de mercado; DESC ES/NQ K68; no se ,0,M1 V4: diagnóstico y corrección de los dos motores
+docs/research/M1_V5_BANCO_DR.md,M1,,VIVO (2026-12-18). Sólo forma; DESC ES/NQ K68; no se abrió REP ni HOLDOUT; no se,0,M1 V5: banco con aleatorización de dominio y compuerta por reglas sonda
+docs/research/M1_V5_CALIBRACION_MOTOR_PLAN.md,M1,,"PLAN (2026-12-18), guardado antes de correr. Sólo mundos sintéticos. Método: [ME",0,M1 V5: calibración del motor para el método de confirmación (plan previo a medir)
+docs/research/M1_V5_CALIBRACION_MOTOR_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan: [M1_V5_CALIBRACION_MOTOR_PLAN.md](M1_V5_CALIBRACION_,0,M1 v5: calibración del motor (resultado)
+docs/research/M1_V5_CONTROL_IBS_PLAN.md,M1,,"PLAN (2026-12-18), guardado antes de correr. Elegido por Nico: IBS como efecto r",0,M1 V5: control real del buscador con IBS (plan previo a medir)
+docs/research/M1_V5_CONTROL_IBS_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan previo: [M1_V5_CONTROL_IBS_PLAN.md](M1_V5_CONTROL_IBS,0,M1 V5: control real del buscador con IBS · resultado
+docs/research/M1_V5_DESALINEADO_PLAN.md,M1,,"PLAN (2026-12-18), guardado antes de correr. Sólo mundos sintéticos del banco DR",0,"M1 V5: cuarta comparación, ventaja con horario distinto al de las plantillas (plan previo a medir)"
+docs/research/M1_V5_DESALINEADO_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan previo: [M1_V5_DESALINEADO_PLAN.md](M1_V5_DESALINEADO,0,M1 V5: cuarta comparación (horario desalineado) · resultado
+docs/research/M1_V5_DETECTORES2_PLAN.md,M1,,"PLAN (2026-12-18), guardado antes de correr. Sólo mundos sintéticos del banco DR",0,M1 V5: segunda comparación de buscadores (plan previo a medir)
+docs/research/M1_V5_DETECTORES2_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan previo: [M1_V5_DETECTORES2_PLAN.md](M1_V5_DETECTORES2,0,M1 V5: segunda comparación de buscadores · resultado
+docs/research/M1_V5_DETECTORES3_PLAN.md,M1,,"PLAN (2026-12-18), guardado antes de correr. Sólo mundos sintéticos del banco DR",0,"M1 V5: tercera comparación, ventaja en uno o en los dos índices (plan previo a medir)"
+docs/research/M1_V5_DETECTORES3_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan previo: [M1_V5_DETECTORES3_PLAN.md](M1_V5_DETECTORES3,0,M1 V5: tercera comparación (ventaja en uno o en los dos índices) · resultado
+docs/research/M1_V5_DETECTORES_PLAN.md,M1,,"PLAN (2026-12-18), escrito y guardado antes de correr. Sólo mundos sintéticos: s",0,M1 V5: comparación de buscadores en el banco DR (plan previo a medir)
+docs/research/M1_V5_DETECTORES_RESULTADO.md,M1,,CERRADO (2026-12-18). Plan previo: [M1_V5_DETECTORES_PLAN.md](M1_V5_DETECTORES_P,0,M1 V5: comparación de buscadores en el banco DR · resultado
+docs/research/M1_V5_OPERACIONES_PLAN.md,M1,,"PREREGISTRADO (2026-12-18), antes de correr. Pedido de Astra, retransmitido por ",0,M1 v5: potencia del motor según la cantidad de operaciones (plan)
+docs/research/M1_V5_RECUPERACION_BASE.md,M1,,VIVO (2026-12-18). Mundos sintéticos solamente: A4 con aleatorización de dominio,0,M1 V5: línea base de recuperación del buscador en el banco DR
 docs/research/MANIFIESTO_AGOTAMIENTO_EN_EXTREMO_20260925.md,MANIFIESTO,2026-09-25,"APROBADO por Nico el 25/09: ""OK manifiesto AGOT-EXT, levanto F9, adelante con to",0,"Manifiesto: agotamiento en extremo (familia AGOT-EXT), ES · NQ, 2026-09-25"
 docs/research/MANIFIESTO_AXF_NQ_20260926.md,MANIFIESTO,2026-09-26,,0,"Manifiesto AXF (agotamiento por flujo → barrido → reversión confirmada) — NQ, exploración, 2026-09-26"
 docs/research/MANIFIESTO_CAMPANA_HFTIMPULSE_SIGNALS_2026-09-03.md,MANIFIESTO,2026-09-03,PROPUESTA. No ejecutada. Requiere aprobación explícita de Nico (STOP,0,Manifiesto de campaña — señales de racha de HFTImpulseZones_P
@@ -769,12 +788,16 @@ docs/research/MAS_QUE_TECNICO_COMPARACION_ACTIVOS_2026-08-19.md,MAS,2026-08-19,"
 docs/research/MEDIR_EN_R_20261102.md,MEDIR,2026-11-02,VIGENTE. Pedido de Nico: «encargate de resolver cualquier aspecto en el que esto,0,"Medir en R en vez de puntos: hallazgo, impacto y decisión (2026-11-02)"
 docs/research/MEMO_DECISION_HISTORICO_VS_REALTIME_2026-09-15.md,MEMO,2026-09-15,PROPUESTA TÉCNICA - NO APLICADA EN CÓDIGO A LA ESPERA DE DECISIÓN FORMAL,0,Memo de Decisión Técnica: Semántica de Consumo Histórico vs Realtime
 docs/research/MENSAJES_AL_AGENTE_DEBIAN.md,MENSAJES,,VIGENTE. Canal escrito desde la sesión en la nube de Nico (el agente del Debian ,0,Mensajes al agente del Debian
+docs/research/METODO_CONFIRMACION_SINTETICA.md,METODO,,VIVO (2026-12-18). Pedido de Nico; objetivo derivado de la investigación de cana,0,"Método: confirmar una ventaja con n real acotado, usando el desempeño del motor en sintético"
 docs/research/METODO_DE_INVESTIGACION.md,METODO,,"VIGENTE (2026-11-10, aprobado por Nico). Va completo en el núcleo de contexto de",0,Método de investigación de EdgeLab — de una idea a una decisión
+docs/research/METODO_V3_PRIMER_REGISTRO.md,METODO,,VIVO (2026-12-18). Se agregan casos a medida que las campañas de regla_fija guar,0,"Método de confirmación sintética: V3, primer registro con campañas reales"
 docs/research/MEZCLA_DIRECCIONAL_Y_NULO_BT2_ABSORPTION_2026-08-23.md,MEZCLA,2026-08-23,,0,Mezcla direccional del headline y recalibración del umbral de Puerta 1
 docs/research/MIRADA_HUMANA_20261119.md,MIRADA,2026-11-19,VIGENTE — revisión descriptiva sobre operaciones ya medidas (no cuenta pruebas).,0,Dónde la mirada global humana encontró (o puede encontrar) lo que el análisis mecánico de la noche pasó por alto (2026-11-19)
 docs/research/NQ_CONTRACT_REGIME_C3D575F_AUDIT_2026-09-01.md,NQ,2026-09-01,,0,Auditoría de `c3d575f` y contrato de corrección v2
 docs/research/NRAND_CAPACIDAD_ESTRATOS_2026-08-23.md,NRAND,2026-08-23,,0,Capacidad de estratos de `N_RAND` — **`N_RAND_CAPACITY_OK`**
 docs/research/NT8_PLANTILLA_SESION_CIERRE_FERIADO_2026-08-23.md,NT8,2026-08-23,,0,La plantilla de sesión de NT8 corta 90 minutos antes en feriados — **la cinta tiene razón**
+docs/research/OPUS_DETECTABILITY_FRONTIER_V2.md,OPUS,,RESULTADO (2026-12-18). Diseño y lectura preregistrados (commits 5a49c6e72 y 72f,0,Frontera de detectabilidad V2: banco experimental (Opus)
+docs/research/OPUS_EVALUADOR_FUENTES_V1_PLAN.md,OPUS,,PREREGISTRADO (2026-12-18). El evaluador está listo para que Astra lo audite. No,0,Evaluador independiente de propuestas de fuentes V1 — plan previo
 docs/research/ORACULO_ESPUREV2_ES_2026-08-19.md,ORACULO,2026-08-19,,0,Oráculo controlado de HFTZonesESPureV2 sobre ES
 docs/research/ORACULO_ES_AUDITORIA_2026-08-19.md,ORACULO,2026-08-19,NO_ES_ORACULO_TODAVIA,0,Auditoría del log SQLite antes de llamarlo oráculo — ES
 docs/research/ORB_CFD_5_15_30_AVANCE_20261108.md,ORB,2026-11-08,EXPLORATORIO COMPLETO — NO AUDITADO,0,ORB CFD 5/15/30 — estado de corrida
@@ -802,6 +825,7 @@ docs/research/PASO1_RECUENTO_kT_RESULTADO_2026-08-09.md,PASO1,2026-08-09,,0,"Pas
 docs/research/PASO2_INSUMOS_2026-08-09.md,PASO2,2026-08-09,,0,"Paso 2 — inventario de insumos, y un bloqueante que no depende del recuento"
 docs/research/PASO3_2026-08-09_congelamiento_de_T_y_direccion.md,PASO3,2026-08-09,,0,"Paso 3 — `T` congelado, dirección verificada, y un bloqueante para sellar"
 docs/research/PAUTAS_PARA_GEMINI_CONTINUACION_EXP_REV_GRID_20261015.md,PAUTAS,2026-10-15,VIGENTE (instrucciones de trabajo; Claude tiene pocos créditos y delega la conti,0,Pautas para Gemini: continuación de EXP-REV-GRID tras la guía de técnicas avanzadas
+docs/research/PENDIENTES_ASTRA_20261218.md,PENDIENTES,2026-12-18,"PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp",0,Pendientes de la sesión de Astra (Codex) al quedarse sin créditos
 docs/research/PENDIENTES_L2_APLICACIONES_20260929.md,PENDIENTES,2026-09-29,PENDIENTE DE INVESTIGACIÓN. Autorización de Nico en chat: registrar las opciones,0,Investigación pendiente: usos adicionales de L2 — 2026-09-29
 docs/research/PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md,PENDIENTE,2026-12-04,"PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res",0,Pendiente — `AlgoCloud Building Blocks` (`233` Custom Blocks + `43` Random Groups) y `MNQ_RTH_Gap_ATR_Template` (2026-12-04)
 docs/research/PENDIENTE_AVCL_SIM_NQ5T_20261006.md,PENDIENTE,2026-10-06,"OBSERVACIÓN VISUAL, no evidencia. Registrada para no perderla; requiere prueba f",0,"Pendiente — aVolClusterPOISim en NQ 12-26, 5 tick: expectativa visual positiva sin fricción (Nico, 2026-10-06)"

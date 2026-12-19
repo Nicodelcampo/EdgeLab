@@ -16,6 +16,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab contexto-ideas [--write]` | Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research. |
 | `python -m edgelab m1-a-parquet [--origen ORIGEN] simbolos [simbolos ...]` | Descarga por contrato de NT8 (m1_history) -> data/m1nt8/<SYM>_M1_nonadj_utc.parquet (líder, sin sellado). |
 | `python -m edgelab triage [--write] propuesta` | Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas. |
+| `python -m edgelab confirmar-sintetico --prior PRIOR --fric FRIC [--potencia POTENCIA] [--sim [SIM ...]] [--real REAL] [--alfa ALFA] [--t-mitad T_MITAD] [--reps REPS] [--compatible] {requisito,veredicto}` | Confirmar con n real acotado usando potencia y falsos del motor en sintético. |
 | `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |

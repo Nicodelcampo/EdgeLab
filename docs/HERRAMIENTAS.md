@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1107 scripts.
+1108 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -446,6 +446,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/frontera/empaquetar.py` | Empaquetado del banco de frontera V2 para Kaggle (copia independiente del método de Astra: fuentes embebidas |
 | `tools/frontera/lanzar.py` | Lanza la corrida completa en las cuentas secundarias, con a lo sumo `tope` kernels activos por cuenta. |
 | `tools/frontera/probar_paquete.py` | Corre el paquete aislado (sólo las fuentes embebidas) sobre los datos locales: mundos dados, salida JSONL. |
+| `tools/frontera/recolectar.py` | Espera los lotes lanzados (registro <nombre>_lanzamientos.jsonl) y baja mundos.jsonl y manifiesto.json de cada uno |
 | `tools/fs_nfco_a5.py` | FS-NFCO-A5 (2026-11-26): N, F, C y O de FundedSync (traducción corregida) en R por bloque A5: DESC (BH q 0,10) → REP. |
 | `tools/ftmo_swap_20261130.py` | Swaps de CFD en FTMO Swing 100K con Carril 2: arrastre de Sharpe por financiación nocturna y su efecto en la cuenta. |
 | `tools/ftmo_swing_sin_swap_20261216.py` | FTMO_SWING_SIN_SWAP_20261216: IBS por sesión + PRE_FOMC + TEMPORADA_INTL4 con costos de CFD, en cuenta FTMO Swing. |

@@ -133,3 +133,65 @@ if __name__ == "__main__":
             e, m = r["igual_falsos_0.05"], r["nominal_0.05"]
             print(r["nivel"], r["detector"], r["banda"], r["alternativos"], "nominal", m["recupera"], m["falsos"], "/", m["nulos"],
                   "| igual falsos 5%", e["recupera"], e["falsos_reporte"], "/", e["nulos_reporte"])
+
+
+def desglose(filas, niveles=("1", "2", "4", "8"), tasa=.05, alfa=.05):
+    """Ítems de la lectura preregistrada que `tabla` no cubre (agregado después de ver la tabla principal; no cambia
+    ningún umbral): para C y D, recuperación exacta / mecanismo bien e instrumento mal / mecanismo equivocado /
+    abstención; potencia de A, B, C y D por mecanismo y por tercio de intensidad relativa; operaciones de la
+    hipótesis verdadera (n de A); tiempo. Umbral a igual tasa de falsos: el mismo de `tabla` (nulos pares)."""
+    import math
+    nulos = [f for f in filas if f["tipo_mundo"] == "nulo"]
+    alts = [f for f in filas if f["tipo_mundo"] != "nulo"]
+    centro = dict(asia=.40, inventario=.22, londres=.85)
+    for f in alts:
+        v = f["verdad"]
+        f["_h"] = _clave_hip(v["objetivo"], v["activos"])
+        x = math.log2(v["intensidad"] / centro[v["mecanismo"]])
+        f["_ter"] = "baja" if x < -1 / 3 else ("media" if x < 1 / 3 else "alta")
+    out = dict(niveles={}, segundos_mundo=float(np.mean([f["segundos"] for f in filas])),
+               segundos_total=float(sum(f["segundos"] for f in filas)))
+    for n in niveles:
+        umb = {}
+        for det in "ABCD":
+            cal = {}
+            for f in nulos:
+                if f["i"] % 2:
+                    continue
+                d = f["niveles"][n]["detectores"]
+                if det in "AB":
+                    for h in d["A"]:
+                        cal.setdefault(h, []).append(estadistico(det, d, hip=h)[0])
+                else:
+                    cal.setdefault("*", []).append(estadistico(det, d)[0])
+            umb[det] = {h: umbral_empirico(v, tasa) for h, v in cal.items()}
+        res = dict(sesiones=alts[0]["niveles"][n]["sesiones"],
+                   ops_verdad_mediana=float(np.median([f["niveles"][n]["detectores"]["A"][f["_h"]]["n"] for f in alts])))
+        for det in "CD":
+            for reg in ("nominal", "igual_falsos"):
+                c = dict(exacta=0, instrumento_mal=0, mecanismo_mal=0, abstiene=0)
+                for f in alts:
+                    d = f["niveles"][n]["detectores"]
+                    p, ok = estadistico(det, d, f["verdad"], f["_h"])
+                    lim = alfa if reg == "nominal" else umb[det]["*"]
+                    if p > lim:
+                        c["abstiene"] += 1
+                    elif ok:
+                        c["exacta"] += 1
+                    elif d[det]["mecanismo"] == f["verdad"]["objetivo"]:
+                        c["instrumento_mal"] += 1
+                    else:
+                        c["mecanismo_mal"] += 1
+                res[f"{det}_{reg}"] = c
+        for clave in ("mecanismo", "_ter"):
+            grupos = {}
+            for f in alts:
+                k = f["verdad"]["mecanismo"] if clave == "mecanismo" else f["_ter"]
+                grupos.setdefault(k, []).append(f)
+            res["por_" + clave.strip("_")] = {
+                k: dict(n=len(fs), **{det: sum(
+                    (lambda p_ok: p_ok[0] <= umb[det].get(f["_h"] if det in "AB" else "*", -1) and p_ok[1])(
+                        estadistico(det, f["niveles"][n]["detectores"], f["verdad"], f["_h"])) for f in fs)
+                    for det in "ABCD"}) for k, fs in sorted(grupos.items())}
+        out["niveles"][n] = res
+    return out
