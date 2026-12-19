@@ -236,10 +236,31 @@ Sharpe anual mínimo detectable al 80 %: 1,26 en REP, 1,03 en HOLDOUT, 0,80 en l
 3. **Criterio de éxito en sintético**, a fijar antes de correr: en mundos con una ventaja verdadera de Sharpe 1,0 y 116 meses de DESC, el motor la encuentra con potencia ≥ 80 %, los falsos en los nueve nulos quedan ≤ 5 %, y el Sharpe verdadero medio de lo que el motor nomina es ≥ 0,8 del estimado. Si el motor cumple eso, una nominación suya merece gastar la apertura de REP+HOLDOUT de una familia nueva. Si no, no.
 4. La familia confirmatoria tiene que ser intradía para props con ≥ 4 operaciones por mes, y nueva: un relabel de algo ya mirado no tiene REP limpio. La amenaza no es la falta de datos sino la contaminación por estudios anteriores al A5 que miraron 2020–2026 completo. Por eso la familia tiene que salir del motor y no del catálogo de pistas viejas.
 
+## Paso 7 hecho: retención en el banco V5
+
+Retención = incremento verdadero ÷ incremento estimado en evaluación, promediado sobre lo que la política acepta. Corte operativo y EE AR(1); 4.000 mundos por escenario. `runs/v5_oraculo/v5_retencion.py` se probó antes con mundos sin ruido (retención 1).
+
+| Escenario | Individual | Iguales | Contraída | Elección con entrenamiento |
+|---|---|---|---|---|
+| Compartida 0,6 | 28 % · **0,63** | 59 % · 0,86 | 55 % · 0,83 | 39 % · **0,74** |
+| Compartida 1,0 | 75 % · 0,85 | 98 % · 1,00 | 97 % · 0,98 | 83 % · 0,91 |
+| Un mercado 1,0 | 75 % · 0,84 | 41 % · **0,77** | 76 % · 0,90 | 73 % · 0,85 |
+| Una celda 1,0 | 60 % · 0,88 | 1 % · **0,23** | 23 % · 0,81 | 52 % · 0,87 |
+| Mixta 1,0 | 61 % · 0,88 | 0,5 % · **0,15** | 26 % · 0,83 | 54 % · 0,88 |
+
+Cada celda es «acepta · retención». En negrita, las retenciones por debajo de 0,8.
+
+**Lectura:**
+- La **contraída** es la única política con retención ≥ 0,8 en los cinco escenarios: lo que nomina vale lo que dice valer. Su costo es que acepta poco cuando la ventaja está concentrada (23–26 %).
+- **Iguales** acepta casi nada cuando la ventaja está concentrada, y lo poco que acepta es ilusión (retención 0,15–0,23).
+- La **variante individual** sobreestima cuando la ventaja es compartida y débil (0,63): elige la variante con más ruido a favor.
+- La **elección con entrenamiento** queda en 0,74–0,91. Falla el 0,8 solo en compartida débil.
+- **Recomendación:** para nominar a REP+HOLDOUT, la política es contraída (cumple el criterio del paso 6 en retención y falsos). Para explorar, la elección con entrenamiento (más potencia en ventajas concentradas). Las nominaciones que salgan por la elección y no por la contraída se descuentan a 0,75 antes de calcular la potencia.
+
 ## Siguiente paso
 
 1. Proponer a Astra:
-   - la corrección AR(1) del error estándar y la elección con entrenamiento para sus selectores;
-   - un escenario de «pesos ruidosos» calibrado con la relación señal-ruido real de IBS INTL6;
-   - y el criterio de éxito del punto 3 como meta del banco: Sharpe verdadero 1,0, 116 meses, potencia ≥ 80 %, falsos ≤ 5 %, retención ≥ 0,8.
-2. Medir en el banco V5 la retención (Sharpe verdadero de lo nominado sobre el estimado) de cada política, con el corte operativo AR(1). Es barato: los mundos ya tienen la verdad.
+   - la corrección AR(1) del error estándar, la contraída para nominar y la elección con entrenamiento para explorar;
+   - un escenario de «pesos ruidosos» calibrado con IBS INTL6;
+   - y el criterio del paso 6 como meta del banco.
+2. Repetir la retención con 116 «meses» y Sharpe verdadero 1,0, calibrando la escala del banco a la real, para verificar directamente el criterio del paso 6.
