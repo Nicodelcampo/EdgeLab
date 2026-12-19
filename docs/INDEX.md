@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2297 |
+| `docs/research` | 2298 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -41,6 +41,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
 | INVENTARIO | 2 | `INVENTARIO_APERTURAS.md` | 2026-12-19 | RESULTADO (diagnóstico del repo, sin datos de mercado nuevos; no gasta pruebas) |
 | ESPIRAL | 1 | `ESPIRAL_1_TASA_BASE_Y_RELECTURA.md` | 2026-12-19 | RESULTADO (sensibilidad del libro de evidencia; no modifica LIBRO_EVIDENCIA.json |
 | PENDIENTES | 2 | `PENDIENTES_ASTRA_20261218.md` | 2026-12-18 | PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp |
@@ -100,7 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | PROPFIRM | 3 | `PROPFIRM_LUCID_REFERENCIAS_20261013.md` | 2026-10-13 | - |
 | EXTERNAL | 1 | `EXTERNAL_FINDING_MNQ_PHENOMENA_V4_20261013.md` | 2026-10-13 | - |
 | GEX1 | 5 | `GEX1_ERRATA_I2D_20261012.md` | 2026-10-12 | - |
-| AVZVOL | 21 | `AVZVOL_VENCIMIENTOS_Y_FUENTE_20261011.md` | 2026-10-11 | - |
 
 ## Superados (9)
 
