@@ -176,6 +176,11 @@ El oráculo usa el t esperado = t DESC · √(meses / 141) · √(N efectivo de 
 - Si el efecto real es la mitad, no alcanza ni con 4 mercados en 42 meses. El laboratorio tiene que mirar los dos casos.
 - Esto une el banco sintético con el dato real: en IBS la ventaja es, por hipótesis, compartida entre mercados. En el banco V5, ese es el caso en que combinar (iguales o contraída) gana, con el doble del edge recuperado frente a la variante individual (0,35 contra 0,16 con efecto 0,6).
 
+**Contraste con datos reales ya publicados** (`docs/research/ibs_global_sectores_20261214/RESULTADO.md`; no se abrió nada nuevo). La misma regla IBS congelada, combinada con pesos iguales:
+- **11 ETFs sectoriales y globales:** DESC t mensual 3,44 en 147 meses, Sharpe 0,98, 11 de 11 activos positivos. REP: Sharpe 0,90, p 0,033. Confirmó. Es el caso «compartida» del banco: el efecto está en todos los activos y combinar lo hace detectable.
+- **6 índices internacionales en M1:** DESC Sharpe −0,17, 4 de 6 activos positivos. Francia y Reino Unido dan −0,10 y −0,07 R por operación, y diluyen a los positivos. Es el caso «concentrado o mixto» del banco: combinar con pesos iguales mata la señal (en el banco, iguales recupera 0,00 en «mixta»).
+- **Conclusión:** el banco predijo bien el patrón real. Combinar no es una política universal: sirve cuando la ventaja es compartida y destruye cuando no. Por eso la elección con entrenamiento (o la contraída, que da peso cero a los activos sin señal) es la política segura cuando no se sabe de antemano.
+
 **Pendiente antes del laboratorio IBS:** el N efectivo real entre mercados de IBS (YM, RTY, NQ, ES y los 11 sectores) se mide sobre DESC con la correlación de los retornos mensuales de la regla. No abre REP ni HOLDOUT. Si da N efectivo ≥ 2, el laboratorio se pre-registra con política «contraída» fijada por prior.
 
 ## Siguiente paso
