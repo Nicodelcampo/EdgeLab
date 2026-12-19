@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (107)
+## PISTA_VIVA (108)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: micros de ES/NQ/YM/RTY en cuenta prop intradía, plana de noche
   - Siguiente: Forward con e-proceso como pata intradía principal de la cuenta prop; medir su efecto en la cuenta (python -m edgelab cuenta) con la media contraída.
   - Evidencia: `docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md`
+- **Pata IBS retroceso 0,25 U con fill atraviesa sumada a la cartera de 8 estrategias de LucidFlex 150K** (`F-IBS-RETROCESO-EN-LUCID`, 2026-12-19, IBS_RETROCESO_CUENTA_LUCID_20261219)
+  - Efecto: Media del libro: probabilidad de cobrar +0,019 a +0,061 en los 5 planes; supera a la pata base en todos; correlación diaria 0,037.
+  - Dónde: LucidFlex 150K con micros de ES/NQ/YM/RTY, plana de noche
+  - Siguiente: Reemplazar la pata IBS base por la RET en el forward de la cuenta (e-proceso); plan INV_VOL B400 es donde más suma. Dinero real: decide Nico.
+  - Evidencia: `docs/research/ibs_retroceso_cuenta_lucid_20261219/RESULTADO.md`
 - **Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros** (`F-JAPON-NOCTURNO-A-INDICES-US`, 2026-12-17, SENAL_NOCTURNA_CRUZADA_20261217)
   - Efecto: DESC 2015–2026: yen neto 0,0873 R (bruto 0,1237, p placebo 0,0025, p mensual 0,124); Nikkei−ES neto 0,0612 (p placebo 0,0025, p mensual 0,1581); bonos premarket, cobre y crudo negativos
   - Dónde: senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)

@@ -2051,3 +2051,7 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** IBS_RETROCESO_EJECUCION_20261219: Fill realista de RETROCESO_025U: neto 0,2193 R en DESC y 0,215 R en REP; casi no pierde operaciones. `ibs_retroceso_ejecucion_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
 - **NO MEDIDO:** Fill con ticks reales (cola dentro del tick). <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
 - **NO MEDIDO:** Efecto en la probabilidad de pasar una evaluación prop con límite diario. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_CUENTA_LUCID_20261219: Pata IBS retroceso con fill realista en LucidFlex 150K: sube la probabilidad de cobrar en 5 de 5 planes con la media del libro. `ibs_retroceso_cuenta_lucid_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Cuentas de 50K. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Forward real de la pata RET. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Peso del plan INV_VOL ajustado a la pata. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
