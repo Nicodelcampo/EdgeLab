@@ -38,7 +38,11 @@ def main():
     for cuenta in CUENTAS:
         costo, tope = CL.CUENTAS[cuenta][0], CL.CUENTAS[cuenta][7]
         for e, B in ICL.PLANES:
-            s, _ = CL.serie(ops, B, e, tope=tope); s = s[ICL.dias_validos(s.index)]
+            try:
+                s, _ = CL.serie(ops, B, e, tope=tope)
+            except CL.TopeInviable as err:   # la cuenta no admite tantos micros: se registra, no se simula
+                res[f"{cuenta}|{e}|B{B}"] = dict(inviable=str(err)); continue
+            s = s[ICL.dias_validos(s.index)]
             r = {}
             for nom, f in MEDIAS:
                 q = CL._sim_cuenta(s.to_numpy(), float(s.mean() * f), ICL.SIMS, ICL.SEMILLA, cuenta)
