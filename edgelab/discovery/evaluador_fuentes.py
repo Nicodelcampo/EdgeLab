@@ -57,6 +57,17 @@ def cargar(carpeta, sha_esperado):
     return d
 
 
+def firmas_locales(manifiesto, raiz):
+    """Compara las firmas de dependencias del manifiesto con los archivos de `raiz` (rutas relativas). Devuelve
+    {ruta: True/False/None}; None si el archivo no existe. La medición importa `edgelab/research/generador_viable.py`:
+    una corrida sólo es válida si esa firma da True (la herramienta de lote debe exigirlo)."""
+    out = {}
+    for ruta, h in manifiesto["firmas"].items():
+        f = Path(raiz) / ruta
+        out[ruta] = None if not f.exists() else hashlib.sha256(f.read_bytes()).hexdigest() == h
+    return out
+
+
 def _exposicion(r):
     c = r["cond"]
     return (c["t0"], c["t1"], c["u"], r["entrada"], r["salida"], r["stop_atr"])
@@ -204,10 +215,11 @@ def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
     El régimen depende de sesiones anteriores, que el propio plantado modifica. Por eso el peso se calcula por punto
     fijo sobre la trayectoria ya plantada: se planta con los pesos del mundo original, se recalculan sobre el mundo
     plantado y se vuelve a plantar desde el original con la misma corriente de azar, hasta que los pesos no cambien o
-    se agoten `iteraciones` (por defecto 10). La etiqueta registra si convergió y cuántas sesiones quedaron distintas."""
+    se agoten `iteraciones` (por defecto 30). La etiqueta guarda los pesos con que se plantó el mundo devuelto
+    (`pesos`), si coinciden con los recalculados sobre ese mundo (`convergio`) y en cuántas sesiones difieren."""
     if fuente["clase"] == "nulo" or intensidad == 0:
         return z, dict(fuente=fuente["id"], intensidad=0., pesos=None)
-    iteraciones = 10 if iteraciones is None else iteraciones
+    iteraciones = 30 if iteraciones is None else iteraciones
     a = INSTRUMENTOS.index(fuente["inst"])
     t0, t1, e, s = fuente["ventana"]
     desde = 0 if t0 == "apertura" else minuto(t0) + 1
@@ -218,16 +230,16 @@ def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
     signo = -1 if fuente["lado"] == "rev" else 1
     w = pesos(fuente["regimen"], z, a, fechas, rng)
     for k in range(iteraciones):
-        out = R.plantar(z, intensidad * w * signos, np.random.default_rng(semilla), corte=corte, desde=desde,
+        usado = w
+        out = R.plantar(z, intensidad * usado * signos, np.random.default_rng(semilla), corte=corte, desde=desde,
                         retraso=(ke - corte + 1, ke - corte + 6), duracion=(largo / 4, largo / 2), signo=signo,
                         activos=(a,), largo=largo)
-        w2 = pesos(fuente["regimen"], out, a, fechas, rng)
-        if np.array_equal(w2, w):
+        w = pesos(fuente["regimen"], out, a, fechas, rng)
+        if np.array_equal(w, usado):
             break
-        w = w2
-    distintas = int((pesos(fuente["regimen"], out, a, fechas, rng) != w).sum())
-    return out, dict(fuente=fuente["id"], intensidad=float(intensidad), sesiones_activas=float(np.mean(w != 0)),
-                     iteraciones=k + 1, convergio=distintas == 0, sesiones_distintas=distintas, pesos=w)
+    distintas = int((w != usado).sum())
+    return out, dict(fuente=fuente["id"], intensidad=float(intensidad), sesiones_activas=float(np.mean(usado != 0)),
+                     iteraciones=k + 1, convergio=distintas == 0, sesiones_distintas=distintas, pesos=usado)
 
 
 def confusion_regimen(w, Nbase, Ncomp):
@@ -268,18 +280,22 @@ def estado_columnas(M, N, minimo):
 
 
 def exclusiones(mundos):
-    """Exclusiones de medición por instrumento: sesiones totales, sesiones en bloques DESC (las únicas que
-    `eventos_de` calcula) y, de ésas, con ATR20 previo finito (el resto no puede disparar ninguna regla)."""
+    """Exclusiones de medición por instrumento, sumadas sobre las réplicas dadas: sesiones totales, sesiones en
+    bloques DESC (las únicas que `eventos_de` calcula) y, de ésas, con ATR20 previo finito (el resto no puede
+    disparar ninguna regla). Se calcula con el mismo corte en dos mitades que usa `medir` (`recuperacion_dr2._paneles`
+    reinicia la historia de ATR en el corte), así que las sesiones perdidas por el corte cuentan como no medibles."""
     G = X.B.G
     out = {s: dict(sesiones=0, desc=0, medibles=0) for s in INSTRUMENTOS}
     for g, z in mundos:
+        mitad = len(g) // 2
         for a, s in enumerate(INSTRUMENTOS):
-            ctx = R.contexto(g, z[a])
-            ses = np.asarray(ctx["ses"], np.int64)
-            fil = list(G._historia_por_bloque(ses, *(np.asarray(ctx[k], float) for k in "hlc"), ("DESC",)))
-            out[s]["sesiones"] += len(np.unique(ses))
-            out[s]["desc"] += len(fil)
-            out[s]["medibles"] += sum(bool(np.isfinite(x[3]) and x[3] > 0) for x in fil)
+            for gg, sl in ((g[:mitad], slice(None, mitad)), (g[mitad:], slice(mitad, None))):
+                ctx = R.contexto(gg, z[a, sl])
+                ses = np.asarray(ctx["ses"], np.int64)
+                fil = list(G._historia_por_bloque(ses, *(np.asarray(ctx[k], float) for k in "hlc"), ("DESC",)))
+                out[s]["sesiones"] += len(np.unique(ses))
+                out[s]["desc"] += len(fil)
+                out[s]["medibles"] += sum(bool(np.isfinite(x[3]) and x[3] > 0) for x in fil)
     return out
 
 
@@ -346,14 +362,16 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
       indeterminado (compresión elegida sin contraste significativo: NO se adjudica la base).
     - regimen_vs_verdad (sólo verdad base o compresión): consistente / recuperado / indeterminado / no_recuperado /
       error.
-    resultado: abstencion, falso, empate, exacta, parcial (mecanismo y dirección bien, otra columna), incorrecta o
-    aproximacion (fuente no propuesta y se eligió la columna de mejor aproximación; nunca acierto)."""
+    resultado: abstencion, falso, empate, exacta, parcial (sólo fuentes propuestas: mecanismo y dirección bien, otra
+    columna), incorrecta o aproximacion (fuente no propuesta y se eligió la columna de mejor aproximación; nunca
+    acierto). En fuentes no propuestas, otra columna de la misma ventana es «incorrecta» (sus flags siguen abajo)."""
     elegidas = [int(pi[a]) for a in salida["cols"]]
     out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"],
                representable=fuente["clase"] in ("propuesta", "no_propuesta"), propuesta=fuente["clase"] == "propuesta",
                verdad=verdad["verdad"], aproximacion=verdad["aproximacion"], elegidas=[filas[c]["id"] for c in elegidas],
                p=salida["p"], z=salida["z"], elegibles=salida["elegibles"], empate=len(elegidas) > 1,
                confirma=bool(elegidas) and salida["p"] <= alfa,
+               p_regimen=None if regimen is None else regimen["p"],
                p_regimen_diagnostico=None if regimen_diagnostico is None else regimen_diagnostico["p"])
     if not out["confirma"]:
         out["resultado"] = "abstencion"
@@ -363,7 +381,8 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
         return out
     if out["empate"]:
         out["resultado"] = "empate"
-        out["empate_con_verdad"] = verdad["verdad"] in elegidas or verdad["aproximacion"] in elegidas
+        out["empate_con_verdad"] = verdad["verdad"] is not None and verdad["verdad"] in elegidas
+        out["empate_con_aproximacion"] = verdad["aproximacion"] is not None and verdad["aproximacion"] in elegidas
         return out
     c = filas[elegidas[0]]
     ventana = (c["exposicion"][0], c["exposicion"][1], c["exposicion"][3], c["exposicion"][4])
@@ -377,7 +396,6 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
     else:
         ev = "compresion_confirmada" if (regimen is not None and regimen["p"] <= alfa_regimen) else "indeterminado"
     out["evidencia_regimen"] = ev
-    out["p_regimen"] = None if regimen is None else regimen["p"]
     vr = fuente.get("regimen")
     if vr == "base":
         out["regimen_vs_verdad"] = dict(base_elegida="consistente", compresion_confirmada="error",
@@ -386,12 +404,15 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
         out["regimen_vs_verdad"] = dict(base_elegida="no_recuperado", compresion_confirmada="recuperado",
                                         indeterminado="indeterminado")[ev]
     else:
-        out["regimen_vs_verdad"] = None
+        # Régimen que la gramática V1 no expresa (expansión, lunes, sesión previa, sin dirección): afirmar compresión
+        # es un error de régimen; la base es la aproximación declarada.
+        out["regimen_vs_verdad"] = dict(base_elegida="fuera_de_gramatica", compresion_confirmada="error",
+                                        indeterminado="indeterminado")[ev]
     if out["columna_exacta"]:
         out["resultado"] = "exacta"
     elif fuente["clase"] != "propuesta" and elegidas[0] == verdad["aproximacion"]:
         out["resultado"] = "aproximacion"
-    elif out["recupera_mecanismo"] and out["recupera_direccion"]:
+    elif fuente["clase"] == "propuesta" and out["recupera_mecanismo"] and out["recupera_direccion"]:
         out["resultado"] = "parcial"
     else:
         out["resultado"] = "incorrecta"
@@ -461,7 +482,7 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
     out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"], semilla=[int(x) for x in np.atleast_1d(semilla)],
                intensidad=float(intensidad), prm={k: float(v) for k, v in prm.items()}, confusion=conf,
                plantado=[{k: v for k, v in et.items() if k != "pesos"} for _, et in sel + reg],
-               exclusiones=exclusiones([(g, z) for z, _ in sel[:1]]), niveles={})
+               exclusiones={str(n): exclusiones([(g, z) for z, _ in sel[:n]]) for n in niveles}, niveles={})
     for n in niveles:
         Mn, Nn = M[:n * S], N[:n * S]
         Mp, Np, pi = anonimizar(Mn, Nn, np.random.default_rng([*np.atleast_1d(semilla), 7, n]))

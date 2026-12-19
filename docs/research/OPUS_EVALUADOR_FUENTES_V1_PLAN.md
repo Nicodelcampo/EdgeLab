@@ -17,12 +17,22 @@ Astra corrió la suite (13 aprobados: el test de integración se salta sin los d
 | 1 | Separar columna exacta, mecanismo, dirección y régimen | `adjudicar` registra `columna_exacta`, `recupera_mecanismo`, `recupera_direccion`, `evidencia_regimen` y `regimen_vs_verdad` por separado. Resultado: exacta / parcial / incorrecta / aproximación / empate / falso / abstención. Otra columna nunca es «exacta». | `test_regresion_caso_de_astra_otra_columna_nunca_es_exacta` (su caso: verdad base/cont, elegida compresión/cont, p 0,002, régimen 0,60 → parcial, no exacta) |
 | 2 | Compresión sin contraste significativo = indeterminado | `evidencia_regimen = indeterminado`; nunca se adjudica la base por defecto | `test_regimen_separado_de_columna_y_direccion` |
 | 3 | Contraste de régimen independiente de la selección | El coordinador genera 8 réplicas aparte (misma fuente, innovaciones nuevas) que el detector no ve; el contraste para adjudicar usa sólo ésas. El de la misma muestra queda como `p_regimen_diagnostico` | mismo test (sin contraste independiente queda indeterminado aunque el diagnóstico dé p bajo) |
-| 4 | Régimen plantado vs. observado tras modificar la trayectoria | `plantar` calcula los pesos por punto fijo sobre el mundo ya plantado (hasta 10 iteraciones; registra `convergio` y `sesiones_distintas`). `confusion_regimen` da la matriz plantado × filtro observado por fuente, sólo en sesiones con eventos de la base | `test_plantar_regimen_por_punto_fijo...`, `test_matriz_de_confusion_de_regimen` |
+| 4 | Régimen plantado vs. observado tras modificar la trayectoria | `plantar` calcula los pesos por punto fijo sobre el mundo ya plantado (hasta 30 iteraciones; registra los pesos usados, `convergio` y `sesiones_distintas`). `confusion_regimen` da la matriz plantado × filtro observado por fuente, sólo en sesiones con eventos de la base | `test_plantar_regimen_por_punto_fijo...`, `test_matriz_de_confusion_de_regimen` |
 | 5 | D0830 lunes no es expresable en V1 | Pasa a `fuera` (`F_D0830_ES_cont_lunes`): `admitir` de `proponer.py` sólo acepta `mov` sin filtro, reloj NY y cont/rev; la composición agrega únicamente el filtro de compresión 0,75 | `test_lunes_queda_fuera_de_la_gramatica_v1` |
 | 6 | Registrar por separado ausencia, insuficiencia, falta de variabilidad y exclusiones | `estado_columnas`: sin_eventos / insuficiente / sin_variabilidad / elegible por columna y nivel; `exclusiones`: sesiones totales, en bloques DESC y con ATR20 previo finito, por instrumento | `test_estado_de_columnas_por_separado`, integración |
 | 7 | No dar HRV por inactiva | Se mantiene y se mide su frecuencia en cada mundo (`ops_compresion`, `estado_verdad`). El diagnóstico de abajo le da 8 operaciones por instrumento con 2 réplicas, así que con 8 podría ser elegible: la afirmación de la v1 era apresurada | — |
 | 8–9 | Frontera V2 | Ver la enmienda en `OPUS_DETECTABILITY_FRONTIER_V2.md` (lectura por neto externo; C y D eligen el mismo ranking) | — |
 | 10 | Congelar y no lanzar | Congelado en este commit; no se lanzó nada ni se tocó la calibración de Astra | 21 tests |
+
+**Revisión adversarial de la v2 (agente independiente, 2026-12-18) y arreglos, antes de cualquier corrida:**
+
+| Hallazgo | Arreglo | Test |
+|---|---|---|
+| El punto fijo marcaba `convergio=True` aunque agotara las iteraciones, y la etiqueta `pesos` no eran los pesos usados para plantar | La etiqueta guarda los pesos usados. `convergio` compara esos pesos con los recalculados sobre el mundo devuelto. El tope pasa de 10 a 30 iteraciones (con intensidad 4 hacen falta hasta 14; con 8, hasta 64). Los mundos no convergidos se reportan aparte. | `test_punto_fijo_registra_no_convergencia_y_pesos_usados` |
+| `exclusiones` ignoraba el corte en dos mitades de `medir`, que reinicia el ATR: contaba 15 sesiones por instrumento y réplica que no se pueden disparar (3,2 %). Además usaba sólo la primera réplica. | Se calcula con el mismo corte y por nivel (suma de las réplicas del prefijo). | integración |
+| En fuentes no propuestas, la compresión de la misma ventana quedaba «parcial» (mejor que la aproximación) y el error de régimen no se registraba | Sólo las propuestas pueden ser «parcial». En las demás: «incorrecta» con `regimen_vs_verdad` = error (compresión confirmada) o fuera_de_gramatica (base). `empate_con_aproximacion` va aparte de `empate_con_verdad`. | `test_fuentes_no_propuestas_y_registro_de_regimen` |
+| El p del contraste independiente se perdía en abstención, falso y empate | `p_regimen` se registra siempre que se calcula | mismo test |
+| El `generador_viable.py` firmado por el manifiesto es la copia de Astra sin commitear de este worktree; el de HEAD tiene otro hash | `firmas_locales(manifiesto, raiz)` compara cada dependencia. La herramienta de lote debe exigir True en `generador_viable.py` y empaquetar ese archivo. | `test_firmas_de_dependencias_locales` |
 
 **Detectores intercambiables (para la propuesta de Astra).** `mundo_evaluacion(..., detectores={nombre: f(M, N, familias)})` corre varios detectores sobre las mismas matrices anonimizadas y adjudica cada uno por separado; por defecto sólo el actual («C»). `familias_anonimas` da a cada columna una etiqueta de familia (misma exposición, sentido y régimen, distinto instrumento) numerada por orden de aparición en el orden permutado: no revela nombres, ventanas ni la verdad. En el manifiesto V1 todas las familias son de 2 columnas (ES y NQ).
 
@@ -152,12 +162,13 @@ Operaciones esperadas por columna con 8 réplicas, del piloto sin señal:
 2. El banco sintético produce poca compresión: D0830/LNY en compresión sólo son elegibles desde 4–8 réplicas y HRV queda en el borde. Es una limitación de representación del banco, no del manifiesto.
 3. `eventos_de` sólo opera en bloques DESC de A5 (7 de cada 12 sesiones) y reinicia el ATR en cada bloque. Las primeras 20 sesiones de cada bloque no generan eventos.
 4. El contraste de régimen sobre la misma muestra está sesgado. En la v2 se adjudica con réplicas independientes y el sesgo se mide.
-5. El régimen depende de sesiones anteriores, que el plantado modifica. La v2 usa punto fijo; si alguna réplica no converge en 10 iteraciones, queda registrada y se reporta aparte.
+5. El régimen depende de sesiones anteriores, que el plantado modifica. La v2 usa punto fijo; si alguna réplica no converge en 30 iteraciones, queda registrada y se reporta aparte.
+6. `medir` corta cada réplica en dos mitades y reinicia el ATR: unas 15 sesiones por instrumento y réplica no pueden disparar (3,2 %). Queda registrado en `exclusiones`.
 
 ## Código y reproducción
 
 - `edgelab/discovery/evaluador_fuentes.py`: cargar, mapa, fuentes, plantar, medir, detectar, contraste y adjudicar.
-- `tests/research/test_evaluador_fuentes.py`, 21 tests (los 14 de la v1 adaptados, más regresiones v2, estados, matriz de confusión, punto fijo, lunes fuera de la gramática, familias anónimas y detectores enchufables):
+- `tests/research/test_evaluador_fuentes.py`, 24 tests (los 14 de la v1 adaptados, más regresiones v2, estados, matriz de confusión, punto fijo, lunes fuera de la gramática, familias anónimas y detectores enchufables):
   - hash y alteración del manifiesto, y mapa intercalado;
   - filtro sin equivalencia;
   - recuperación con respuesta conocida;

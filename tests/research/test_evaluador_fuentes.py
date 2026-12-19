@@ -158,7 +158,8 @@ def test_clasificaciones_con_respuesta_conocida():
     assert _adj(f, col["g_ES_base_rev"], fuera)["resultado"] == "incorrecta"
     sin_dir = dict(base, clase="fuera", lado=None, regimen="sin_direccion")
     r = _adj(f, col["g_ES_base_cont"], sin_dir)
-    assert r["resultado"] == "incorrecta" and r["recupera_direccion"] is None and r["regimen_vs_verdad"] is None
+    assert r["resultado"] == "incorrecta" and r["recupera_direccion"] is None
+    assert r["regimen_vs_verdad"] == "fuera_de_gramatica"
     r = _adj(f, 0, base, cols=[col["g_ES_base_cont"], col["g_NQ_base_cont"]])
     assert r["resultado"] == "empate" and r["empate_con_verdad"]
 
@@ -332,7 +333,9 @@ def test_integracion_mundo_evaluacion_registro_completo():
     assert set(r["niveles"]["2"]["detectores"]) == {"C"} and r["niveles"]["2"]["detectores"]["C"]["version"] == E.VERSION
     assert all(p["convergio"] for p in r["plantado"]) and len(r["plantado"]) == 3
     assert r["confusion"]["sesiones_base"] == r["niveles"]["2"]["ops_base"]
-    assert r["exclusiones"]["ES"]["medibles"] <= r["exclusiones"]["ES"]["desc"] <= r["exclusiones"]["ES"]["sesiones"]
+    ex = r["exclusiones"]
+    assert set(ex) == {"1", "2"} and ex["2"]["ES"]["sesiones"] == 2 * ex["1"]["ES"]["sesiones"]
+    assert ex["2"]["ES"]["medibles"] <= ex["2"]["ES"]["desc"] <= ex["2"]["ES"]["sesiones"]
     n2 = r["niveles"]["2"]
     assert sum(n2["estados"].values()) == 24 and n2["estado_verdad"] in ("sin_eventos", "insuficiente", "sin_variabilidad", "elegible")
     assert r["ops_regimen"]["compresion"] <= r["ops_regimen"]["base"]
@@ -353,3 +356,42 @@ def test_familias_anonimas_y_detectores_enchufables():
     M = np.random.default_rng(0).normal(size=(80, len(f))); N = np.ones_like(M)
     d = E.detector_actual(99, 5, 30)
     assert d(M, N, fam) == E.detectar(M, N, 99, 5, 30)
+
+
+def test_punto_fijo_registra_no_convergencia_y_pesos_usados():
+    fu = dict(id="x", clase="propuesta", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
+              regimen="compresion")
+    vistos = 0
+    for sd in range(30):
+        z = _mundo_paseo(S=200, seed=sd)
+        out, et = E.plantar(z, None, fu, 8., np.random.default_rng(1), iteraciones=1)
+        assert np.array_equal(et["pesos"], E.pesos("compresion", z, 0, None, None))  # con 1 iteración: pesos del original
+        real = E.pesos("compresion", out, 0, None, None)
+        assert et["convergio"] == np.array_equal(real, et["pesos"])
+        assert et["sesiones_distintas"] == int((real != et["pesos"]).sum())
+        vistos += not et["convergio"]
+    assert vistos > 0
+
+
+def test_fuentes_no_propuestas_y_registro_de_regimen():
+    f = _filas_sinteticas()
+    col = {x["id"]: x["col"] for x in f}
+    fuera = dict(id="F", clase="fuera", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
+                 regimen="expansion")
+    r = _adj(f, col["g_ES_compresion_cont"], fuera, regimen=dict(p=.001))
+    assert r["resultado"] == "incorrecta" and r["regimen_vs_verdad"] == "error" and r["recupera_mecanismo"]
+    r = _adj(f, col["g_ES_base_cont"], fuera)
+    assert r["resultado"] == "aproximacion" and r["regimen_vs_verdad"] == "fuera_de_gramatica"
+    r = _adj(f, 0, fuera, cols=[col["g_ES_base_cont"], col["g_NQ_base_cont"]])
+    assert r["resultado"] == "empate" and not r["empate_con_verdad"] and r["empate_con_aproximacion"]
+    base = dict(fuera, clase="propuesta", regimen="base")
+    r = _adj(f, col["g_ES_base_cont"], base, p=.5, regimen=dict(p=.3), diag=dict(p=.001))
+    assert r["resultado"] == "abstencion" and r["p_regimen"] == .3 and r["p_regimen_diagnostico"] == .001
+
+
+@hay_manifiesto
+def test_firmas_de_dependencias_locales():
+    m = E.cargar(CARPETA, SHA)
+    raiz = Path(__file__).resolve().parents[2]
+    fir = E.firmas_locales(m, raiz)
+    assert set(fir) == set(m["firmas"]) and fir["edgelab/research/generador_viable.py"] in (True, False)

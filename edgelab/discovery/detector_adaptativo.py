@@ -14,7 +14,9 @@ asimetría o dependencia temporal deja de ser exacto, igual que el actual.
 
 Equivalencias:
 - `detectar_combinado(..., lambdas=(0.,))` es el máximo individual (mismo ranking que `evaluador_fuentes.detectar`).
-- `lambdas=(.5,)` es el apoyo parcial V1 de Astra (reimplementado aquí: su código no está en el repositorio).
+- `lambdas=(.5,)` es el apoyo parcial V1 de Astra (reimplementado aquí: su código no está en el repositorio). La
+  equivalencia vale sin columnas idénticas: Astra colapsa copias exactas dentro de la familia y rechaza copias entre
+  familias; aquí no se colapsan.
 - `lambdas=(0., .5, 1.)` es el adaptativo V2.
 """
 import numpy as np
@@ -27,7 +29,8 @@ def panel_apoyo(Z, familias, lam):
     Sin hermanas, o λ = 0, queda Z_j. Las familias sólo se usan por igualdad de etiqueta."""
     if lam == 0:
         return Z.copy()
-    fam = np.asarray(familias)
+    ids = {}
+    fam = np.array([ids.setdefault(x, len(ids)) for x in familias])  # igualdad de Python, sin convertir tipos
     out = Z.copy()
     for j in range(Z.shape[1]):
         h = np.flatnonzero((fam == fam[j]) & (np.arange(len(fam)) != j))
@@ -45,6 +48,10 @@ def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitade
     1e-9); `lam`: los λ empatados. `mitades`: además exige que cada elegida tenga suma propia positiva en cada mitad
     de las sesiones (como el piloto de Astra); si falla, `confirmable` es False.
 
+    Empate estructural: con familias de m columnas y λ = m − 1 los paneles de las hermanas son idénticos por
+    construcción. Dentro del conjunto empatado se conserva sólo la columna (o columnas) de mayor z propio (λ = 0);
+    el p no cambia (es el del máximo conjunto). Si el z propio también empata, queda el empate.
+
     Devuelve dict(cols, z, p, elegibles, lam, confirmable)."""
     z, _, cols, Z = cell_z(np.asarray(M, float), np.asarray(N, float), minimo)
     if not len(cols):
@@ -58,6 +65,8 @@ def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitade
     pico = float(est.max())
     js = np.flatnonzero(np.abs(est - pico) <= 1e-9 * max(1., abs(pico)))
     propias = sorted({int(j % K) for j in js})
+    zp = Z[:, propias].sum(0)
+    propias = [c for c, x in zip(propias, zp) if abs(x - zp.max()) <= 1e-9 * max(1., abs(zp.max()))]
     elegidas = sorted(int(cols[j]) for j in propias)
     p = 1.
     if pico > 0:
@@ -65,7 +74,8 @@ def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitade
         p = float(p_value(pico - 1e-6 * max(1., pico), max_null(P, sorteos, semilla, one_sided=True)))
     k = Z.shape[0] // 2
     ok = all(Z[:k, j].sum() > 0 and Z[k:, j].sum() > 0 for j in propias) if mitades else True
-    return dict(cols=elegidas, z=pico, p=p, elegibles=int(K), lam=sorted({float(lambdas[j // K]) for j in js}),
+    return dict(cols=elegidas, z=pico, p=p, elegibles=int(K),
+                lam=sorted({float(lambdas[j // K]) for j in js if int(j % K) in propias}),
                 confirmable=bool(ok))
 
 

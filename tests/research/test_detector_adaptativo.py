@@ -96,3 +96,25 @@ def test_reproduce_los_mundos_del_piloto_de_astra():
             M, N, w, f = A.panel_artificial(caso, rng)
             np.testing.assert_array_equal(M, m)
             assert w == v and np.array_equal(N, n)
+
+
+def test_familias_de_dos_eligen_una_columna_aunque_gane_lambda_uno():
+    rng = np.random.default_rng(11)
+    M = rng.normal(size=(500, 10))
+    M[:, 4] += .35
+    M[:, 5] += .30
+    N = np.ones_like(M)
+    fam = [str(i // 2) for i in range(10)]
+    Z = M / np.linalg.norm(M, axis=0)
+    P = A.panel_apoyo(Z, fam, 1.)
+    np.testing.assert_allclose(P[:, 4], P[:, 5])  # empate estructural del panel
+    r = A.detectar_combinado(M, N, fam, (0., .5, 1.), 199, 3, 30)
+    assert len(r["cols"]) == 1 and r["cols"][0] == int(np.argmax(Z[:, [4, 5]].sum(0))) + 4
+
+
+def test_etiquetas_de_tipos_distintos_no_se_confunden():
+    Z = np.random.default_rng(2).normal(size=(50, 3))
+    Z /= np.linalg.norm(Z, axis=0)
+    np.testing.assert_array_equal(A.panel_apoyo(Z, [1, "1", 2], .5), Z)
+    P = A.panel_apoyo(Z, [("a", 1), ("a", 1), ("b", 2)], .5)
+    assert not np.allclose(P[:, 0], Z[:, 0]) and np.array_equal(P[:, 2], Z[:, 2])
