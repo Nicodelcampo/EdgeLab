@@ -573,7 +573,7 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
     aparte. Devuelve un registro JSON-serializable.
 
     `detectores`: nombre -> función (M, N, familias) -> dict(cols, p, z, elegibles), todas sobre las mismas matrices
-    anonimizadas, para compararlas pareadas. Por defecto R, V1 y V2 (`detectores_estandar`, con p por bloques de
+    anonimizadas, para compararlas pareadas. Por defecto R, V1, V2 y V2g (`detectores_estandar`, con p por bloques de
     `bloque` sesiones si se da). `familias` son etiquetas anónimas (`familias_anonimas`); la verdad, los nombres y
     las intensidades nunca llegan al detector. `intensidad`: número, o dict instrumento -> intensidad para fuentes con
     componentes.
@@ -581,7 +581,7 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
     Si alguna réplica no convergió en el régimen plantado, cada detector conserva su clasificación en
     `resultado_bruto` y `resultado` pasa a «no_convergio»: nunca se cuenta como recuperación válida."""
     if detectores is None:
-        detectores = detectores_estandar(sorteos, semilla_detector, minimo, bloque)
+        detectores = detectores_estandar(sorteos, semilla_detector, minimo, bloque, alfa)
     from collections import Counter
     from edgelab.discovery import banco_dr as D
     fl, xl, g, e = datos

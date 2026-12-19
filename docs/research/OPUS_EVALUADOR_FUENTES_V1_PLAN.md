@@ -195,11 +195,12 @@ Estado: listo para lanzar; no se corrió ningún mundo de calibración ni de eva
 | 4. Bloques vs sesión | Cada detector devuelve los dos p: signos por sesión (`p`) y signos por bloques de 5 sesiones (`p_bloque`). Ambos se reportan siempre, declarados ahora. La lectura principal es la de bloques si la tasa de falsos por sesión en nulos dependientes supera 5 % + 2 EE; esta regla se fija antes de ver resultados. | — |
 | 4. Calibración separada | 300 nulos de calibración de umbral (`[S,1,…]`) y 300 de evaluación (`[S,2,…]`), distintos. El umbral a igual tasa de falsos se fija sólo con los primeros. | — |
 | 4. Incertidumbre pareada | Las comparaciones entre detectores se hacen sobre los mismos mundos: se reportan las discordancias (b = sólo A acierta, c = sólo B) con un intervalo exacto para la diferencia pareada. «56 contra 53 de 1.500» no se lee como ausencia de aumento sin ese intervalo. | — |
+| Canal protegido (Astra, parentesco V1) | `V2g` = `protegido(R, V2, α)`: confirma sólo si R y V2 eligen la misma columna única y ambos p ≤ α. Por construcción es un subconjunto de R: es el canal de confirmación. V2 libre queda como canal de exploración. Se conservan las dos salidas. | `test_protegido_es_subconjunto_de_la_referencia` |
 | 5. No convergencia | Si alguna réplica no converge, cada detector conserva `resultado_bruto` y su `resultado` pasa a «no_convergio»: nunca cuenta como recuperación. | `test_no_convergencia_nunca_cuenta_como_recuperacion` |
 | 5. Congelado único | `tools/evaluador/lanzamiento.py congelar` fija de una vez el hash de cada módulo de edgelab importado y del lanzador, los parámetros, las semillas y la lista de mundos. `correr` se niega a correr si algo difiere o si la firma de `generador_viable.py` no coincide. Cada línea de salida lleva el hash de fuentes. | — |
 
 **Manifiesto congelado** (`runs/evaluador_v3/manifiesto.json`, local; el lote se empaqueta con el `generador_viable.py` firmado):
-- hash de fuentes `2a2cf99ccc7d600ec858d76cb7f944739c7c761668208e16c2e521b7bbcc2ef2`;
+- hash de fuentes `487fe1466b08fe6bf0db14420ee39dde93a682403859af5b2b2f22e74f732655`;
 - hash de mundos `8a8898e80936b9efed7882062526113dcfd9f57d458e77434b2e2b356d9c5bdc`.
 
 | Rol | Mundos |

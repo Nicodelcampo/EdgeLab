@@ -330,7 +330,7 @@ def test_integracion_mundo_evaluacion_registro_completo():
     fu = {x["id"]: x for x in E.fuentes_de_prueba(f)}
     r = E.mundo_evaluacion(datos, f, fu["P_D0830_ES_compresion_cont"], 2., [20261218, 1], (1, 2), 1, 99, 5, 30, .05, .05)
     assert r["version"] == E.VERSION and set(r["niveles"]) == {"1", "2"}
-    assert set(r["niveles"]["2"]["detectores"]) == {"R", "V1", "V2"}
+    assert set(r["niveles"]["2"]["detectores"]) == {"R", "V1", "V2", "V2g"}
     assert all(d["version"] == E.VERSION and "lam" in d and "p_maximo" in d for d in r["niveles"]["2"]["detectores"].values())
     assert all(p["convergio"] for p in r["plantado"]) and len(r["plantado"]) == 3
     assert r["confusion"]["sesiones_base"] == r["niveles"]["2"]["ops_base"]
@@ -479,3 +479,17 @@ def test_no_convergencia_nunca_cuenta_como_recuperacion(monkeypatch):
     r = E.mundo_evaluacion(datos, f, fu["P_LNY_ES_base_cont"], 3., [20261218, 5], (1,), 1, 99, 5, 30, .05, .05)
     assert r["convergio"] is False
     assert all(d["resultado"] == "no_convergio" and "resultado_bruto" in d for d in r["niveles"]["1"]["detectores"].values())
+
+
+def test_protegido_es_subconjunto_de_la_referencia():
+    from edgelab.discovery.detector_adaptativo import protegido
+    d = E.detectores_estandar(99, 5, 30, alfa=.05)
+    rng = np.random.default_rng(4)
+    for k in range(40):
+        M = rng.normal(size=(300, 6)); M[:, k % 6] += rng.choice([0, .25]); N = np.ones_like(M)
+        fam = [0, 0, 1, 1, 2, 2]
+        r, v, g = d["R"](M, N, fam), d["V2"](M, N, fam), d["V2g"](M, N, fam)
+        if g["p"] <= .05:
+            assert g["cols"] == r["cols"] == v["cols"] and r["p"] <= .05 and v["p"] <= .05
+    f = protegido(lambda *a: dict(cols=[1], p=.01, z=3., elegibles=6), lambda *a: dict(cols=[2], p=.01, z=3., elegibles=6), .05)
+    assert f(None, None, None)["p"] == 1. and f(None, None, None)["cols"] == []

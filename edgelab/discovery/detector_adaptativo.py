@@ -112,11 +112,32 @@ def para_evaluador(lambdas, sorteos, semilla, minimo, mitades=True, bloque=None)
     return f
 
 
-def detectores_estandar(sorteos, semilla, minimo, bloque=None):
-    """Los tres detectores de la comparación con idéntico código, sorteos, semilla, mínimo, condición de mitades y
-    empates: R (λ = 0), V1 (único peso λ = 0.5) y V2 (λ = 0, 0.5 y 1)."""
-    return {nombre: para_evaluador(lams, sorteos, semilla, minimo, True, bloque)
-            for nombre, lams in (("R", (0.,)), ("V1", (0.5,)), ("V2", (0., 0.5, 1.)))}
+def protegido(ref, nueva, alfa):
+    """Canal de confirmación de Astra (parentesco V1): confirma sólo si `ref` y `nueva` eligen la misma única columna
+    y ambos p efectivos son <= alfa. Sobre los mismos datos, sus confirmaciones son un subconjunto de las de `ref`:
+    no agrega falsos respecto de la referencia ni recupera señales que la referencia pierde. Conserva las dos salidas
+    como diagnóstico; el p reportado es el mayor de los dos (1 si no coinciden)."""
+    def f(M, N, familias):
+        a, b = ref(M, N, familias), nueva(M, N, familias)
+        ok = len(a["cols"]) == 1 and a["cols"] == b["cols"] and a["p"] <= alfa and b["p"] <= alfa
+        out = dict(cols=list(a["cols"]) if ok else [], z=b["z"], p=max(a["p"], b["p"]) if ok else 1.,
+                   elegibles=b["elegibles"], lam=b.get("lam", []), confirmable=bool(ok), p_maximo=b.get("p_maximo"),
+                   referencia=dict(cols=a["cols"], p=a["p"]), libre=dict(cols=b["cols"], p=b["p"], lam=b.get("lam")))
+        if "p_bloque" in a and "p_bloque" in b:
+            out["p_bloque"] = max(a["p_bloque"], b["p_bloque"]) if ok else 1.
+        return out
+    return f
+
+
+def detectores_estandar(sorteos, semilla, minimo, bloque=None, alfa=None):
+    """Los detectores de la comparación con idéntico código, sorteos, semilla, mínimo, condición de mitades y
+    empates: R (λ = 0), V1 (único peso λ = 0.5) y V2 (λ = 0, 0.5 y 1); con `alfa`, también V2g (`protegido`: R y V2
+    coinciden)."""
+    out = {nombre: para_evaluador(lams, sorteos, semilla, minimo, True, bloque)
+           for nombre, lams in (("R", (0.,)), ("V1", (0.5,)), ("V2", (0., 0.5, 1.)))}
+    if alfa is not None:
+        out["V2g"] = protegido(out["R"], out["V2"], alfa)
+    return out
 
 
 def panel_artificial(caso, rng, sesiones=958, efecto=.18):
