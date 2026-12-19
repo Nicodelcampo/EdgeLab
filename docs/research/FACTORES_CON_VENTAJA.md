@@ -550,10 +550,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (76)
+## PALANCA_DE_DISENO (77)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
+  - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
+  - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
+  - Siguiente: Verificar el simulador contra las reglas vigentes de Lucid (consistencia, retiros) y elegir entre 25K y 50K INV_VOL B400 como opción robusta. Dinero real: decide Nico.
+  - Evidencia: `docs/research/ibs_retroceso_cuentas_20261219/RESULTADO.md`
 - **Spread medido de ZN, ZB, CL, NG, HG y SI reemplaza al estimado: el gas cuesta la mitad de lo supuesto; petróleo y plata, más** (`F-COSTO-SPREAD-NO-EQUITY-MEDIDO`, 2026-12-17, humano)
   - Efecto: en ticks: ZN 1,00; ZB 1,00; CL 1,46 (antes 1); NG 1,07 (antes 2); HG 1,97; SI 2,37 (antes 2)
   - Dónde: ticks NT8 09-26, 2026-07-27 a 2026-08-18, 08:30–15:00 CT

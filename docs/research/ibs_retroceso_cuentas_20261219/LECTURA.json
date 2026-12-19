@@ -1,0 +1,135 @@
+{
+ "titulo": "Con la pata IBS retroceso, las cuentas LucidFlex de 50K y 25K rinden más por dólar de evaluación que la de 150K",
+ "fecha": "2026-12-19",
+ "campania": "IBS_RETROCESO_CUENTAS_20261219",
+ "familia": "IBS_RETROCESO_CUENTAS",
+ "veredicto": "{{veredicto}}: por la regla declarada, 50K con 3 micros por pata da {{c/50K_UNOx3_B0/ev_por_dolar}} USD de cobro esperado por dólar de evaluación con la media del libro ({{c/50K_UNOx3_B0/ev}} USD por cuenta), y sigue positiva con la media escéptica. Descontando lo que la cuenta paga sin ventaja, el valor de la ventaja es {{c/50K_UNOx3_B0/valor_ventaja}} USD ({{c/50K_UNOx3_B0/valor_ventaja_por_dolar}} por dólar), contra {{c/150K_INV_VOL_B400/valor_ventaja_por_dolar}} en la mejor de 150K.",
+ "gana": "Sí por dólar: las cuentas chicas ganan más por dólar de evaluación. 25K INV_VOL B400 vale {{c/25K_INV_VOL_B400/valor_ventaja_por_dolar}} por dólar de ventaja neta; 150K, entre {{c/150K_UNOx2_B0/valor_ventaja_por_dolar}} y {{c/150K_INV_VOL_B400/valor_ventaja_por_dolar}}. La de 150K tiene más probabilidad de cobrar por intento ({{c/150K_UNOx1_B0/p_ganar}} contra {{c/50K_UNOx3_B0/p_ganar}}), pero cuesta más del doble.",
+ "de_donde": "De dos cosas: de la ventaja contraída y de la forma de la cuenta. Con media cero el simulador también da cobro positivo ({{c/50K_UNOx3_B0/ev_cero}} USD en 50K UNOx3): la pérdida está acotada a la evaluación y la ganancia no, así que la volatilidad sola vale algo. Lo que aporta la ventaja es la diferencia (valor_ventaja). El plan 50K UNOx3 es el que más depende de esa convexidad: si el simulador omite alguna regla de Lucid (consistencia, topes de retiro), es el primero que se cae.",
+ "tablas": [
+  {
+   "titulo": "Por cuenta y plan, media del libro (0,51); valor de la ventaja = cobro esperado − cobro con media cero",
+   "encabezado": [
+    "Cuenta",
+    "Plan",
+    "Costo",
+    "P(cobrar)",
+    "Cobro esperado",
+    "Con media cero",
+    "Valor de la ventaja",
+    "Por dólar",
+    "Valor escéptico"
+   ],
+   "filas": [
+    [
+     "50K",
+     "UNOx3 B0",
+     "{{c/50K_UNOx3_B0/costo}}",
+     "{{c/50K_UNOx3_B0/p_ganar}}",
+     "{{c/50K_UNOx3_B0/ev}}",
+     "{{c/50K_UNOx3_B0/ev_cero}}",
+     "{{c/50K_UNOx3_B0/valor_ventaja}}",
+     "{{c/50K_UNOx3_B0/valor_ventaja_por_dolar}}",
+     "{{c/50K_UNOx3_B0/valor_esceptico}}"
+    ],
+    [
+     "25K",
+     "INV_VOL B400",
+     "{{c/25K_INV_VOL_B400/costo}}",
+     "{{c/25K_INV_VOL_B400/p_ganar}}",
+     "{{c/25K_INV_VOL_B400/ev}}",
+     "{{c/25K_INV_VOL_B400/ev_cero}}",
+     "{{c/25K_INV_VOL_B400/valor_ventaja}}",
+     "{{c/25K_INV_VOL_B400/valor_ventaja_por_dolar}}",
+     "{{c/25K_INV_VOL_B400/valor_esceptico}}"
+    ],
+    [
+     "25K",
+     "INV_VOL B200",
+     "{{c/25K_INV_VOL_B200/costo}}",
+     "{{c/25K_INV_VOL_B200/p_ganar}}",
+     "{{c/25K_INV_VOL_B200/ev}}",
+     "{{c/25K_INV_VOL_B200/ev_cero}}",
+     "{{c/25K_INV_VOL_B200/valor_ventaja}}",
+     "{{c/25K_INV_VOL_B200/valor_ventaja_por_dolar}}",
+     "{{c/25K_INV_VOL_B200/valor_esceptico}}"
+    ],
+    [
+     "50K",
+     "UNOx2 B0",
+     "{{c/50K_UNOx2_B0/costo}}",
+     "{{c/50K_UNOx2_B0/p_ganar}}",
+     "{{c/50K_UNOx2_B0/ev}}",
+     "{{c/50K_UNOx2_B0/ev_cero}}",
+     "{{c/50K_UNOx2_B0/valor_ventaja}}",
+     "{{c/50K_UNOx2_B0/valor_ventaja_por_dolar}}",
+     "{{c/50K_UNOx2_B0/valor_esceptico}}"
+    ],
+    [
+     "50K",
+     "INV_VOL B400",
+     "{{c/50K_INV_VOL_B400/costo}}",
+     "{{c/50K_INV_VOL_B400/p_ganar}}",
+     "{{c/50K_INV_VOL_B400/ev}}",
+     "{{c/50K_INV_VOL_B400/ev_cero}}",
+     "{{c/50K_INV_VOL_B400/valor_ventaja}}",
+     "{{c/50K_INV_VOL_B400/valor_ventaja_por_dolar}}",
+     "{{c/50K_INV_VOL_B400/valor_esceptico}}"
+    ],
+    [
+     "150K",
+     "INV_VOL B400",
+     "{{c/150K_INV_VOL_B400/costo}}",
+     "{{c/150K_INV_VOL_B400/p_ganar}}",
+     "{{c/150K_INV_VOL_B400/ev}}",
+     "{{c/150K_INV_VOL_B400/ev_cero}}",
+     "{{c/150K_INV_VOL_B400/valor_ventaja}}",
+     "{{c/150K_INV_VOL_B400/valor_ventaja_por_dolar}}",
+     "{{c/150K_INV_VOL_B400/valor_esceptico}}"
+    ],
+    [
+     "150K",
+     "UNOx1 B0",
+     "{{c/150K_UNOx1_B0/costo}}",
+     "{{c/150K_UNOx1_B0/p_ganar}}",
+     "{{c/150K_UNOx1_B0/ev}}",
+     "{{c/150K_UNOx1_B0/ev_cero}}",
+     "{{c/150K_UNOx1_B0/valor_ventaja}}",
+     "{{c/150K_UNOx1_B0/valor_ventaja_por_dolar}}",
+     "{{c/150K_UNOx1_B0/valor_esceptico}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Para sumar dinero conviene más de una cuenta chica que una de 150K: el valor de la ventaja por dólar es 4–6 en 25K y 50K contra 2,4–3,2 en 150K.",
+  "La elección robusta (menos dependiente de la convexidad) es INV_VOL B400 en 25K o 50K: valor por dólar 5,0 y 4,0, y con media cero cobra la mitad que 50K UNOx3.",
+  "En 25K los planes de 2 y 3 micros por pata no entran (tope de 20 micros)."
+ ],
+ "limites": [
+  "El simulador da cobro positivo con media cero: hay que verificar que reproduce todas las reglas de Lucid (consistencia, retiros, reinicios) antes de confiar en los planes más volátiles.",
+  "Días DESC y REP desde 2020, sin HOLDOUT.",
+  "Media contraída con el libro de la pata RET para toda la cartera."
+ ],
+ "frecuencia": "La de la cartera de 8 estrategias más ≈ 4,4 operaciones RET por mes.",
+ "diagnostico": "simulación de cuenta con planes fijos; una regla de recomendación declarada antes.",
+ "k68": "excluye — como las campañas de la pata.",
+ "herramientas": [
+  "tools/ibs_retroceso_cuentas_20261219.py",
+  "tools/cartera_lucid.py"
+ ],
+ "factor": {
+  "id": "F-LUCID-CUENTAS-CHICAS-POR-DOLAR",
+  "estado": "PALANCA_DE_DISENO",
+  "donde": "LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso",
+  "factor": "Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)",
+  "efecto": "50K UNOx3 {{c/50K_UNOx3_B0/valor_ventaja_por_dolar}} por dólar, 25K INV_VOL B400 {{c/25K_INV_VOL_B400/valor_ventaja_por_dolar}}, mejor de 150K {{c/150K_INV_VOL_B400/valor_ventaja_por_dolar}}; con media cero el simulador cobra hasta {{c/50K_UNOx3_B0/ev_cero}} USD.",
+  "siguiente": "Verificar el simulador contra las reglas vigentes de Lucid (consistencia, retiros) y elegir entre 25K y 50K INV_VOL B400 como opción robusta. Dinero real: decide Nico."
+ },
+ "episodios": "No aplica: simulación de cuenta.",
+ "medido": "Tamaño de cuenta LucidFlex con la pata IBS retroceso: 25K y 50K rinden más por dólar que 150K.",
+ "no_medido": [
+  "Fidelidad del simulador a las reglas vigentes de Lucid.",
+  "Varias cuentas en paralelo (correlación entre ellas)."
+ ]
+}

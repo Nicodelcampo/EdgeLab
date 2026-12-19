@@ -2058,3 +2058,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** IBS_RETROCESO_TRASLADO_20261219: Traslado del retroceso IBS a EMD: no paga el costo (NO_PASA_DESC); NKD sin datos. `ibs_retroceso_traslado_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
 - **NO MEDIDO:** NKD con otra fuente de datos. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
 - **NO MEDIDO:** Micros MME y MNK (sin costo canónico). <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_CUENTAS_20261219: Tamaño de cuenta LucidFlex con la pata IBS retroceso: 25K y 50K rinden más por dólar que 150K. `ibs_retroceso_cuentas_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **NO MEDIDO:** Fidelidad del simulador a las reglas vigentes de Lucid. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **NO MEDIDO:** Varias cuentas en paralelo (correlación entre ellas). <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
