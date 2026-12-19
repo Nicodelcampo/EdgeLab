@@ -102,6 +102,15 @@ Lo que ya se probó y no hay que repetir:
 - **La idea:** las órdenes límite de IBS retroceso que quedan abiertas a las 10:00 en días de ISM o confianza del consumidor quedan expuestas a ese ruido.
 - **Primer paso:** medir el reparto de llenados en días con dato a las 10:00 contra días sin dato. Es descriptivo.
 
+## Actualización 2026-12-19 (tarde): C1 no se corre como operación aislada
+- El 4,2 pb de FF1 está bien calculado: 1,55 puntos (NQ) o 0,89 (ES) de fricción canónica divididos por el precio de cada día; con índices
+  bajos en 2010–2019 pesaba más en pb. En 2020+ el viaje cuesta ≈ 0,7–1,5 pb.
+- Potencia (`python -m edgelab potencia`): con t DESC 1,6 en 46 meses DESC 2020+ → REP 34 %; con t 1,5 en 116 meses DESC 2010+ → REP 32 %.
+  El bruto de días grandes (3–4 pb) es chico frente al desvío de la última media hora (≈ 31–35 pb): un nulo no diría nada y gastaría la
+  apertura. **No se pre-registra.**
+- Lo que queda: usarlo sin costo agregado como regla de salida de posiciones intradía de índices que ya existen (p. ej. la pata IBS
+  retroceso, que sale 15:55): sostener hasta 16:00 en días grandes a favor y salir 15:30 en días grandes en contra. Pre-registro propio.
+
 ## 3. Orden recomendado
 1. **C1**: lo más barato y lo más cerca de plata en props. Mecanismo ya medido, regla ya congelada y frecuencia suficiente.
 2. **C2**: mecanismo nuevo con soporte teórico donde Astra no miró. Antes de gastar pruebas, contar frecuencia y costo.
