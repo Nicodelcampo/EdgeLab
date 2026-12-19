@@ -218,7 +218,28 @@ Regla: IBS ≤ 0,20. Índices de EE. UU. del cierre de hoy al de mañana; ETFs h
 
 **Consecuencia:** la elección de política tiene que salir del banco sintético más un prior por familia. Los datos reales disponibles no alcanzan para elegirla. El laboratorio confirmatorio del motor tiene que ser otra familia, intradía para props, con REP y HOLDOUT sin abrir y potencia del oráculo ≥ 50 % calculada antes.
 
+## Paso 6 hecho: qué tiene que lograr el motor para que lo hallado sea confirmable con los n reales
+
+Bajo A5/A6, cada familia nueva pre-registrada tiene su propia apertura única de REP y de HOLDOUT. Lo que limita no son los datos disponibles sino la potencia. Con la partición A5 desde 2010 (116 meses DESC, 34 REP, 51 HOLDOUT), `python -m edgelab potencia`:
+
+| t verdadero en DESC (116 meses) | Sharpe anual implícito | Potencia REP | Potencia HOLDOUT | Potencia REP+HOLDOUT |
+|---|---|---|---|---|
+| 2,0 | ≈ 0,64 | 42 % | 52 % | 67 % |
+| 3,0 | ≈ 0,96 | 63 % | 76 % | 90 % |
+| 4,0 | ≈ 1,29 | 81 % | 92 % | 98 % |
+
+Sharpe anual mínimo detectable al 80 %: 1,26 en REP, 1,03 en HOLDOUT, 0,80 en los dos.
+
+**Especificación del motor derivada de esto:**
+1. Lo que el motor encuentre solo sirve si su **Sharpe verdadero** (no el estimado en DESC) es ≥ ≈ 1,0 anual. Por debajo, ni REP ni HOLDOUT lo confirman con potencia útil.
+2. El ganador de una búsqueda llega a REP con el Sharpe inflado por la selección. El banco sintético tiene que medir, para la política de selección del motor, la relación entre el Sharpe verdadero y el estimado en sus ganadores, además de los falsos. En las lecturas únicas de reglas pre-registradas, la caída fue chica: IBS 11 ETFs DESC 0,98 → REP 0,90 → HOLDOUT 1,44; IBS retroceso t 3,06 → REP 1,46 contra 1,67 esperado. En una búsqueda del motor sobre cientos de variantes, esa caída va a ser mayor, y es justo lo que el banco puede medir y lo real no.
+3. **Criterio de éxito en sintético**, a fijar antes de correr: en mundos con una ventaja verdadera de Sharpe 1,0 y 116 meses de DESC, el motor la encuentra con potencia ≥ 80 %, los falsos en los nueve nulos quedan ≤ 5 %, y el Sharpe verdadero medio de lo que el motor nomina es ≥ 0,8 del estimado. Si el motor cumple eso, una nominación suya merece gastar la apertura de REP+HOLDOUT de una familia nueva. Si no, no.
+4. La familia confirmatoria tiene que ser intradía para props con ≥ 4 operaciones por mes, y nueva: un relabel de algo ya mirado no tiene REP limpio. La amenaza no es la falta de datos sino la contaminación por estudios anteriores al A5 que miraron 2020–2026 completo. Por eso la familia tiene que salir del motor y no del catálogo de pistas viejas.
+
 ## Siguiente paso
 
-1. Proponer a Astra la corrección AR(1) del error estándar y la elección con entrenamiento para sus selectores. Agregar al banco V5 un escenario de «pesos ruidosos» calibrado con la relación señal-ruido real de IBS INTL6.
-2. Inventariar las familias intradía con REP y HOLDOUT sin abrir, y calcular para cada una la potencia del oráculo con sus n reales (DESC). Elegir la de mayor potencia como laboratorio confirmatorio del motor.
+1. Proponer a Astra:
+   - la corrección AR(1) del error estándar y la elección con entrenamiento para sus selectores;
+   - un escenario de «pesos ruidosos» calibrado con la relación señal-ruido real de IBS INTL6;
+   - y el criterio de éxito del punto 3 como meta del banco: Sharpe verdadero 1,0, 116 meses, potencia ≥ 80 %, falsos ≤ 5 %, retención ≥ 0,8.
+2. Medir en el banco V5 la retención (Sharpe verdadero de lo nominado sobre el estimado) de cada política, con el corte operativo AR(1). Es barato: los mundos ya tienen la verdad.
