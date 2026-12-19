@@ -55,3 +55,18 @@ def test_redondeo_estocastico_insesgado():
     r = R.redondeo_estocastico(v, np.random.default_rng(0))
     assert set(np.unique(r)) <= {0., .25}
     assert abs(r.mean() - .1) < .005
+
+
+def test_K28_calibracion_generador_parametrico():
+    """K28: el generador reproduce, fuera de la grilla de ajuste (semilla nueva), los blancos con que se calibró:
+    nivel del log-rango relativo a la escala previa, su dispersión entre días y la correlación ES/NQ de cuerpos."""
+    f, v = _velas(110, 5)
+    b = R.Parametrico(f, v, np.random.default_rng(2), df=4.)
+    p = R.V3.previos(f, v)[:, 60:]
+    ok = np.isfinite(p[0])
+    z = b.simular(f[60:], v[:, 60:], p, np.random.default_rng(11))
+    uz = np.log(R.V3.rangos(z)[:, ok] / p[:, ok]).mean(axis=0)
+    assert abs(uz.mean() - b.u.mean()) < .1
+    assert abs(uz.std() - b.sd_obj) / b.sd_obj < .3
+    c = (z[..., 3] - z[..., 0]).reshape(2, -1)
+    assert abs(np.corrcoef(c)[0, 1] - b.correl) < .05

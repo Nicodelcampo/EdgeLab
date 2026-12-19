@@ -218,9 +218,10 @@ La evaluación comprende:
 - 2 nulos dependientes × 100 (200).
 
 **Presupuesto de cómputo.** Cada mundo de evaluación mide 8 réplicas de selección y 8 de régimen y corre 3 detectores con 999 sorteos por nivel y por p (sesión y bloques).
-- NO MEDIDO: el costo por mundo de la v3 no se midió. Estimación gruesa, del orden de Frontera V2: entre 30 y 60 horas-CPU.
+- MEDIDO en esta PC, con un hilo y el lanzador congelado (humo en `runs/evaluador_v3/humo`, mismo hash): unos 19 s por mundo de calibración y unos 57 s por mundo de evaluación, a la vez que otro proceso. Total: 120 × 19 s + 1.796 × 57 s ≈ 29 horas-CPU.
+- El humo corrió 6 mundos de calibración (z del oráculo con intensidad 1: entre 6,4 y 12,7, de modo que la intensidad 1× queda entre 0,24 y 0,47) y 2 de evaluación: C_D0830_solo_ES, exacta en R, V2 y V2g desde 4 réplicas, y ND_D0830, sin falsos. Las 8 líneas llevan el mismo hash de fuentes.
 - En Kaggle son 4 lotes de 4 núcleos por cuenta secundaria, unas 4 a 8 horas de reloj por etapa.
-- Antes de lanzar se mide un humo de 5 mundos en Kaggle y se ajusta el número de lotes. No se cambian mundos ni parámetros: eso cambiaría el hash.
+- En Kaggle, cuya CPU es más lenta, conviene medir un lote chico antes de repartir. No se cambian mundos ni parámetros: eso cambiaría el hash.
 
 **Orden de lanzamiento:**
 1. `congelar` (una vez).
