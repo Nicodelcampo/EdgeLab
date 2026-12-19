@@ -25,6 +25,7 @@ from edgelab.sdk import regla_fija as RF  # noqa: E402
 
 DIR = ROOT / "docs/research/ibs_retroceso_traslado_20261219"
 MERCADOS = {"EMD": ("EMD", 0.10), "NKD": ("NKD", 5.0)}   # datos → (símbolo de costo, tick)
+MINIMO_DESC = 30
 
 
 def reglas() -> dict[str, pd.DataFrame]:
@@ -33,6 +34,7 @@ def reglas() -> dict[str, pd.DataFrame]:
         t = IBS.tabla(datos)
         s = pd.DataFrame(dict(d=1.0, clase=np.where(t.ibs_prev < IBS.IBS_TOPE, "EVENTO", "NADA"), unidad_pb=t.U, bloque=t.blq), index=t.index)
         x = LD.medir(s, datos, costo_sym, IBS.BLOQUES, entradas={"R": RE.retroceso_atraviesa(RE.K_RETROCESO, tick, RE.HASTA)})
+        if ((x.bloque == "DESC") & (x.clase == "EVENTO")).sum() < MINIMO_DESC: continue   # suficiencia de datos (enmienda del pre-registro)
         out[f"RETROCESO_{datos}"] = x.assign(stop=False).drop(columns=["entrada", "vela", "R_base"]).sort_values("fecha", ignore_index=True)
     return out
 

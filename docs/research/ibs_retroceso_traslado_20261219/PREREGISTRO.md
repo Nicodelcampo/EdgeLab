@@ -18,6 +18,10 @@ Nota de encaje: la frecuencia es de la pata completa (ES, NQ, YM, RTY + EMD, NKD
 1. Señal, entrada `RETROCESO_025U_ATRAVIESA`, salida, unidad y fill: los de `tools/ibs_retroceso_ejecucion_20261219.py`, sin cambios. Mercados: EMD (tick 0,10) y NKD (tick 5), sesión 09:30–15:55 NY. Costos: `costos.friccion_rt_puntos` de EMD y NKD (contrato completo: no hay micro con costo canónico).
 2. Placebo `NADA`: la misma entrada los días sin señal.
 
+## Enmienda antes de ver resultados (2026-12-19)
+
+Al correr, `regla_fija` falló en el resumen de episodios antes de escribir nada. El conteo (sin retornos) muestra que NKD tiene 11 sesiones utilizables en todo el período: sus velas M1 casi no tienen operaciones a las 09:30 y 15:55 NY, donde la regla toma sus precios. Criterio de suficiencia agregado: **un mercado con menos de 30 operaciones con señal en DESC queda fuera** (NKD: 2). La familia sigue contada como 2 pruebas (conservador). EMD: 85 en DESC, 26 en REP.
+
 ## Decisión (`edgelab.sdk.regla_fija`)
 
 - DESC con BH q 0,10 sobre 2; REP sólo de los nominados.
