@@ -27,8 +27,8 @@ DATASET = "nicolasbuttaro/edgelab-nt8-m1-futuros"
 
 def archivos():
     doc = json.loads(MANIFIESTO.read_text(encoding="utf8"))
-    rutas = list(doc["codigo"]) + ["config/costos/costos_canonicos.json", "edgelab/research/generador_viable.py",
-                                   "runs/puerta_fuentes_copia/candidatos_v1.json",
+    rutas = list(doc["codigo"]) + ["config/costos/costos_canonicos.json", "tools/datos.py", "edgelab/research/generador_viable.py",
+                                   "runs/puerta_fuentes_copia/candidatos_v1.json", "runs/puerta_fuentes_copia/CONTRATO_V1.md",
                                    "runs/puerta_fuentes_copia/candidatos_v1.sha256",
                                    "runs/evaluador_v3/manifiesto.json", "runs/evaluador_v3/intensidades.jsonl"]
     out = {r: base64.b64encode((RAIZ / r).read_bytes()).decode() for r in sorted(set(rutas))}
@@ -54,6 +54,7 @@ for p,x in json.loads(raw).items():
     f=tmp/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(base64.b64decode(x))
 datos={datos} or str(next(Path("/kaggle/input").rglob("ES_M1_nonadj_utc.parquet")).parent)
 sal=Path("/kaggle/working") if Path("/kaggle/working").exists() else tmp/"salida"
+sal.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ,PYTHONPATH=str(tmp),PYTHONUTF8="1",EDGELAB_M1NT8=datos,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1")
 ps=[subprocess.Popen([sys.executable,str(tmp/"tools/evaluador/lanzamiento.py"),"correr",str(tmp/"runs/evaluador_v3/manifiesto.json"),
     "--etapa","evaluacion","--lote",str(k),"--lotes","{lotes_total}","--salida",str(sal),"--intensidades",
@@ -67,11 +68,11 @@ print("SALIDA",sal)
 
 
 def probar(dest, lote, lotes):
-    dest = Path(dest)
+    dest = Path(dest).resolve()
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "main.py").write_text(codigo([int(lote)], int(lotes), os.environ.get("EDGELAB_M1NT8", "E:/EdgeLab-fabrica/data/m1nt8")),
                                   encoding="utf8")
-    r = subprocess.run([sys.executable, "-I", str(dest / "main.py")], cwd=tempfile.gettempdir(), capture_output=True, text=True)
+    r = subprocess.run([os.environ.get("EDGELAB_PY", sys.executable), "-I", str(dest / "main.py")], cwd=tempfile.gettempdir(), capture_output=True, text=True)
     print(r.stdout[-2000:], r.stderr[-3000:])
 
 
