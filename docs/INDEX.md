@@ -32,7 +32,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2298 |
+| `docs/research` | 2301 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -42,6 +42,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
 | VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
+| SSRN | 2 | `SSRN_COMBINACIONES_20261219.md` | 2026-12-19 | PROPUESTA — lectura de literatura y del libro de EdgeLab; no mide ganancias ni g |
 | INVENTARIO | 2 | `INVENTARIO_APERTURAS.md` | 2026-12-19 | RESULTADO (diagnóstico del repo, sin datos de mercado nuevos; no gasta pruebas) |
 | ESPIRAL | 1 | `ESPIRAL_1_TASA_BASE_Y_RELECTURA.md` | 2026-12-19 | RESULTADO (sensibilidad del libro de evidencia; no modifica LIBRO_EVIDENCIA.json |
 | PENDIENTES | 2 | `PENDIENTES_ASTRA_20261218.md` | 2026-12-18 | PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp |
@@ -100,7 +101,6 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | AVZP2 | 10 | `AVZP2_RACIMO_REPLICA_ES_NQ_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL. Todo lo de esta acta se calculó sobre la release liquid_tick_v1 v3, |
 | PROPFIRM | 3 | `PROPFIRM_LUCID_REFERENCIAS_20261013.md` | 2026-10-13 | - |
 | EXTERNAL | 1 | `EXTERNAL_FINDING_MNQ_PHENOMENA_V4_20261013.md` | 2026-10-13 | - |
-| GEX1 | 5 | `GEX1_ERRATA_I2D_20261012.md` | 2026-10-12 | - |
 
 ## Superados (9)
 

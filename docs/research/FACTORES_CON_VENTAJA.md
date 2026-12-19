@@ -1360,7 +1360,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (156)
+## NO_REPETIR (157)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1374,6 +1374,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EMD (contrato completo) y NKD, sesión 09:30–15:55 NY
   - Siguiente: No repetir en EMD. NKD sólo con datos que tengan precios en el horario de NY.
   - Evidencia: `docs/research/ibs_retroceso_traslado_20261219/RESULTADO.md`
+- **Redescubrimiento retrospectivo con el generador V8 (89 máscaras × 6 ternas × 4 relojes × 2 lados)** (`F-MOTOR-V8-NO-REDESCUBRE`, 2026-12-19, REDESCUBRIR_DESC_20261219)
+  - Efecto: 0 de 5 elegidas pasan en 2022–25; IBS en el puesto 116; inicio de mes no representable.
+  - Dónde: ES/NQ/YM/RTY M1, entradas 09:31–13:01 → 15:55 NY, DESC A5
+  - Siguiente: No invertir en V9 del generador sintético; usarlo para proponer hipótesis y refutar, con el auditor separado.
+  - Evidencia: `docs/research/redescubrir_desc_20261219/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5

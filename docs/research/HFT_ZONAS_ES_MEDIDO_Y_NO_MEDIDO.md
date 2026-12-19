@@ -2061,3 +2061,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** IBS_RETROCESO_CUENTAS_20261219: Tamaño de cuenta LucidFlex con la pata IBS retroceso: 25K y 50K rinden más por dólar que 150K. `ibs_retroceso_cuentas_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
 - **NO MEDIDO:** Fidelidad del simulador a las reglas vigentes de Lucid. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
 - **NO MEDIDO:** Varias cuentas en paralelo (correlación entre ellas). <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **MEDIDO (2026-12-19):** REDESCUBRIR_DESC_20261219: Si el generador V8 redescubre señales conocidas desde velas M1: no. `redescubrir_desc_20261219/RESULTADO.md`. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **NO MEDIDO:** Versión ciega con un autor que no conozca las señales. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **NO MEDIDO:** Más historia común (RTY desde 2017 limita el soporte). <!-- cierre:REDESCUBRIR_DESC_20261219 -->
