@@ -180,3 +180,51 @@ Operaciones esperadas por columna con 8 réplicas, del piloto sin señal:
   - contraste contra el complemento;
   - integración de la cadena completa en mundos del banco (se salta si faltan los datos locales).
 - Pendiente tras la auditoría: la herramienta de lote (reusa el empaquetado de Frontera V2 en `tools/frontera/`) y la corrida.
+
+## Enmienda v3 (segunda auditoría de Astra, 2026-12-18). Congelada antes de correr.
+
+Estado: listo para lanzar; no se corrió ningún mundo de calibración ni de evaluación.
+
+| Pedido | Qué se hizo | Test |
+|---|---|---|
+| 1. Detectores unificados | `detectores_estandar`: R (λ = 0), V1 (único peso 0,5) y V2 (0; 0,5; 1) usan `para_evaluador`, con los mismos sorteos, semilla, mínimo, condición de mitades y desempate. `detector_actual` es ahora R. La primitiva `detectar` no exige mitades: con el mismo ranking daba p 0,001 donde R da 1. | `test_regresion_detector_actual_exige_mitades_como_los_demas`, `test_detectores_estandar_comparten_todo_salvo_lambda` |
+| 2. Fuentes compartidas | `fuentes_compartidas`: por cada exposición base (D0830, LNY, HRV), sólo ES, sólo NQ, ES+NQ igual, desigual (NQ a 0,5×) y opuesta (ES cont, NQ rev). Son 15 fuentes y cada una se reporta aparte, sin promediar. | `test_fuentes_compartidas_y_nulos_dependientes`, `test_plantar_componentes_y_nulo_dependiente` |
+| 2. Intensidades sin mirar resultados | Etapa de calibración propia (semillas `[S,0,…]`, 20 mundos por exposición × instrumento): intensidad 1× = ref × 3 / mediana del z del oráculo en la columna verdadera. La evaluación exige ese archivo y guarda su hash. Las propuestas se evalúan a 0,5×, 1× y 2×. | — |
+| 3. Familia ≠ instrumento | `adjudicar` registra `recupera_familia`, `recupera_instrumento`, `recupera_direccion`, `recupera_regimen`, `lam_ganador`, `p_maximo`, `p_bloque` y `confirma_sin_senal_en_familia` (confirma la hermana sin señal en una familia parcialmente verdadera, por ejemplo NQ en «sólo ES»). Esa confirmación cuenta como incorrecta, no como acierto. | mismo test |
+| 4. Nulos dependientes | `nulos_dependientes`: ES y NQ reciben la misma presión AR(1) (ρ = 0,9, media 0, desvío 1) en D0830 y LNY; 100 mundos cada uno. | — |
+| 4. Bloques vs sesión | Cada detector devuelve los dos p: signos por sesión (`p`) y signos por bloques de 5 sesiones (`p_bloque`). Ambos se reportan siempre, declarados ahora. La lectura principal es la de bloques si la tasa de falsos por sesión en nulos dependientes supera 5 % + 2 EE; esta regla se fija antes de ver resultados. | — |
+| 4. Calibración separada | 300 nulos de calibración de umbral (`[S,1,…]`) y 300 de evaluación (`[S,2,…]`), distintos. El umbral a igual tasa de falsos se fija sólo con los primeros. | — |
+| 4. Incertidumbre pareada | Las comparaciones entre detectores se hacen sobre los mismos mundos: se reportan las discordancias (b = sólo A acierta, c = sólo B) con un intervalo exacto para la diferencia pareada. «56 contra 53 de 1.500» no se lee como ausencia de aumento sin ese intervalo. | — |
+| 5. No convergencia | Si alguna réplica no converge, cada detector conserva `resultado_bruto` y su `resultado` pasa a «no_convergio»: nunca cuenta como recuperación. | `test_no_convergencia_nunca_cuenta_como_recuperacion` |
+| 5. Congelado único | `tools/evaluador/lanzamiento.py congelar` fija de una vez el hash de cada módulo de edgelab importado y del lanzador, los parámetros, las semillas y la lista de mundos. `correr` se niega a correr si algo difiere o si la firma de `generador_viable.py` no coincide. Cada línea de salida lleva el hash de fuentes. | — |
+
+**Manifiesto congelado** (`runs/evaluador_v3/manifiesto.json`, local; el lote se empaqueta con el `generador_viable.py` firmado):
+- hash de fuentes `2a2cf99ccc7d600ec858d76cb7f944739c7c761668208e16c2e521b7bbcc2ef2`;
+- hash de mundos `8a8898e80936b9efed7882062526113dcfd9f57d458e77434b2e2b356d9c5bdc`.
+
+| Rol | Mundos |
+|---|---|
+| calibración de intensidad | 120 |
+| calibración de umbral | 300 |
+| evaluación | 1.496 |
+| **total** | **1.916** |
+
+La evaluación comprende:
+- 300 nulos;
+- 24 propuestas × 3 intensidades × 8 mundos (576);
+- 6 no propuestas y fuera × 20 (120);
+- 15 compartidas × 20 (300);
+- 2 nulos dependientes × 100 (200).
+
+**Presupuesto de cómputo.** Cada mundo de evaluación mide 8 réplicas de selección y 8 de régimen y corre 3 detectores con 999 sorteos por nivel y por p (sesión y bloques).
+- NO MEDIDO: el costo por mundo de la v3 no se midió. Estimación gruesa, del orden de Frontera V2: entre 30 y 60 horas-CPU.
+- En Kaggle son 4 lotes de 4 núcleos por cuenta secundaria, unas 4 a 8 horas de reloj por etapa.
+- Antes de lanzar se mide un humo de 5 mundos en Kaggle y se ajusta el número de lotes. No se cambian mundos ni parámetros: eso cambiaría el hash.
+
+**Orden de lanzamiento:**
+1. `congelar` (una vez).
+2. Etapa de calibración en 4 lotes.
+3. Se unen los 4 archivos de calibración y se guarda su hash.
+4. Etapa de evaluación en N lotes con `--intensidades`.
+5. Se verifica que todas las líneas tengan el mismo `hash_fuentes`.
+6. Lectura.

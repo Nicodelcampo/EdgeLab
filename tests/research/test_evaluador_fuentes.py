@@ -330,7 +330,8 @@ def test_integracion_mundo_evaluacion_registro_completo():
     fu = {x["id"]: x for x in E.fuentes_de_prueba(f)}
     r = E.mundo_evaluacion(datos, f, fu["P_D0830_ES_compresion_cont"], 2., [20261218, 1], (1, 2), 1, 99, 5, 30, .05, .05)
     assert r["version"] == E.VERSION and set(r["niveles"]) == {"1", "2"}
-    assert set(r["niveles"]["2"]["detectores"]) == {"C"} and r["niveles"]["2"]["detectores"]["C"]["version"] == E.VERSION
+    assert set(r["niveles"]["2"]["detectores"]) == {"R", "V1", "V2"}
+    assert all(d["version"] == E.VERSION and "lam" in d and "p_maximo" in d for d in r["niveles"]["2"]["detectores"].values())
     assert all(p["convergio"] for p in r["plantado"]) and len(r["plantado"]) == 3
     assert r["confusion"]["sesiones_base"] == r["niveles"]["2"]["ops_base"]
     ex = r["exclusiones"]
@@ -355,7 +356,7 @@ def test_familias_anonimas_y_detectores_enchufables():
     assert all(sum(x == k for x in fam) == 2 for k in set(fam))  # ES y NQ: familias de dos
     M = np.random.default_rng(0).normal(size=(80, len(f))); N = np.ones_like(M)
     d = E.detector_actual(99, 5, 30)
-    assert d(M, N, fam) == E.detectar(M, N, 99, 5, 30)
+    assert d(M, N, fam) == E.detectores_estandar(99, 5, 30)["R"](M, N, fam)
 
 
 def test_punto_fijo_registra_no_convergencia_y_pesos_usados():
@@ -395,3 +396,86 @@ def test_firmas_de_dependencias_locales():
     raiz = Path(__file__).resolve().parents[2]
     fir = E.firmas_locales(m, raiz)
     assert set(fir) == set(m["firmas"]) and fir["edgelab/research/generador_viable.py"] in (True, False)
+
+
+def test_regresion_detector_actual_exige_mitades_como_los_demas():
+    """Auditoría de Astra: con el mismo ranking, la v2 daba p 0,001 (sin mitades) y R p 1. Ahora son iguales."""
+    rng = np.random.default_rng(0)
+    M = rng.normal(size=(400, 6)) * .1
+    M[:200, 0] = -.01
+    M[200:, 0] = 2.
+    N = np.ones_like(M)
+    fam = [0, 0, 1, 1, 2, 2]
+    cruda = E.detectar(M, N, 999, 5, 30)
+    a = E.detector_actual(999, 5, 30)(M, N, fam)
+    r = E.detectores_estandar(999, 5, 30)["R"](M, N, fam)
+    assert cruda["cols"] == a["cols"] == [0] and cruda["p"] <= .002
+    assert a == r and a["p"] == 1. and a["p_maximo"] <= .002 and not a["confirmable"]
+
+
+def test_detectores_estandar_comparten_todo_salvo_lambda():
+    d = E.detectores_estandar(99, 5, 30, bloque=5)
+    M = np.random.default_rng(1).normal(size=(300, 6)); N = np.ones_like(M)
+    out = {k: f(M, N, [0, 0, 1, 1, 2, 2]) for k, f in d.items()}
+    assert out["R"]["lambdas"] == [0.] and out["V1"]["lambdas"] == [0.5] and out["V2"]["lambdas"] == [0., 0.5, 1.]
+    assert all(0 < x["p_bloque"] <= 1 and "p_bloque_maximo" in x for x in out.values())
+
+
+@hay_manifiesto
+def test_fuentes_compartidas_y_nulos_dependientes():
+    f = E.mapa(E.cargar(CARPETA, SHA))
+    cs = {x["id"]: x for x in E.fuentes_compartidas(f)}
+    assert len(cs) == 15 and {x["clase"] for x in cs.values()} == {"compartida"}
+    fam = lambda c: (E._ventana_de(f[c]), f[c]["lado"], f[c]["regimen"])  # noqa: E731
+    v = E.mapa_verdad(cs["C_D0830_igual"], f)["verdades"]
+    assert len(v) == 2 and {f[c]["inst"] for c in v} == {"ES", "NQ"} and fam(v[0]) == fam(v[1])
+    v = E.mapa_verdad(cs["C_D0830_opuesta"], f)["verdades"]
+    assert {f[c]["lado"] for c in v} == {"cont", "rev"} and fam(v[0]) != fam(v[1])
+    assert cs["C_LNY_desigual"]["componentes"][1]["factor"] == .5
+    nd = E.nulos_dependientes(f)
+    assert len(nd) == 2 and all(E.es_nulo(x) and E.mapa_verdad(x, f)["verdades"] == [] for x in nd)
+    # Atribución: verdad sólo ES; se confirma la hermana NQ (misma familia, sin señal).
+    so = cs["C_D0830_solo_ES"]
+    ver = E.mapa_verdad(so, f)
+    nq = [c["col"] for c in f if c["inst"] == "NQ" and fam(c["col"]) == fam(ver["verdades"][0])][0]
+    pi = np.arange(len(f))
+    r = E.adjudicar(dict(cols=[nq], z=3., p=.01, elegibles=24, lam=[1.], p_maximo=.01), pi, f, so, ver, None, .05, .05)
+    assert r["recupera_familia"] and r["columna_exacta"] is False and r["confirma_sin_senal_en_familia"]
+    assert r["resultado"] == "incorrecta" and r["lam_ganador"] == [1.] and r["p_maximo"] == .01
+    ig = cs["C_D0830_igual"]
+    r = E.adjudicar(dict(cols=[nq], z=3., p=.01, elegibles=24), pi, f, ig, E.mapa_verdad(ig, f), None, .05, .05)
+    assert r["resultado"] == "exacta" and r["recupera_instrumento"] and r["recupera_regimen"]
+    op = cs["C_D0830_opuesta"]
+    r = E.adjudicar(dict(cols=[nq], z=3., p=.01, elegibles=24), pi, f, op, E.mapa_verdad(op, f), None, .05, .05)
+    assert r["recupera_direccion"] is False and r["columna_exacta"] is False
+
+
+def test_plantar_componentes_y_nulo_dependiente():
+    z = _mundo_paseo(S=60, seed=2)
+    v = ("08:30", "08:35", "08:35", "09:25")
+    comps = [dict(inst=i, ventana=v, lado="cont", regimen="base", factor=1., plantilla="X") for i in ("ES", "NQ")]
+    nd = dict(id="ND", clase="nulo_dependiente", componentes=comps, rho=.9)
+    out, et = E.plantar(z, None, nd, dict(ES=2., NQ=2.), np.random.default_rng(3))
+    assert et["convergio"] and len(et["componentes"]) == 2
+    assert not np.array_equal(out[0], z[0]) and not np.array_equal(out[1], z[1])
+    w = et["pesos"]
+    assert abs(w.mean()) < 1e-9 and abs(w.std() - 1) < 1e-9 and np.corrcoef(w[1:], w[:-1])[0, 1] > .5
+
+
+@hay_manifiesto
+@pytest.mark.skipif(not DATOS.exists(), reason="sin datos m1nt8 locales")
+def test_no_convergencia_nunca_cuenta_como_recuperacion(monkeypatch):
+    from edgelab.discovery import recuperacion_dr2 as X
+    f = E.mapa(E.cargar(CARPETA, SHA))
+    X._acelerar()
+    datos = X.preparar(str(DATOS))
+    fu = {x["id"]: x for x in E.fuentes_de_prueba(f)}
+    original = E.plantar
+
+    def falso(*a, **k):
+        out, et = original(*a, **k)
+        return out, dict(et, convergio=False)
+    monkeypatch.setattr(E, "plantar", falso)
+    r = E.mundo_evaluacion(datos, f, fu["P_LNY_ES_base_cont"], 3., [20261218, 5], (1,), 1, 99, 5, 30, .05, .05)
+    assert r["convergio"] is False
+    assert all(d["resultado"] == "no_convergio" and "resultado_bruto" in d for d in r["niveles"]["1"]["detectores"].values())

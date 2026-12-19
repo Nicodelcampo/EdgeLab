@@ -17,7 +17,12 @@ Versión 2 (enmienda tras la auditoría de Astra, 2026-12-18): recuperación de 
 evidencia de régimen por separado; compresión sin contraste significativo = régimen indeterminado; contraste de régimen
 sobre réplicas que el detector no vio (el de la misma muestra queda como diagnóstico del sesgo); régimen plantado por
 punto fijo sobre la trayectoria ya modificada y matriz de confusión contra el filtro observado; D0830 de los lunes
-fuera de la gramática V1; estados de columna y exclusiones de medición por separado."""
+fuera de la gramática V1; estados de columna y exclusiones de medición por separado.
+
+Versión 3 (segunda auditoría de Astra, 2026-12-18): detectores R/V1/V2 con el mismo código (`detectores_estandar`);
+fuentes compartidas ES/NQ y nulos con dependencia temporal y familiar, aparte de los escenarios previstos; atribución
+por familia, instrumento, sentido y régimen con λ ganador y p persistidos; p con signos por bloques como lectura
+declarada aparte; mundos con régimen no convergido marcados `no_convergio`."""
 from __future__ import annotations
 
 import hashlib
@@ -27,10 +32,11 @@ from pathlib import Path
 import numpy as np
 
 from edgelab.discovery import frontera as FR, recuperacion_dr as R, recuperacion_dr2 as X
+from edgelab.discovery.detector_adaptativo import detectores_estandar, para_evaluador
 from edgelab.discovery.scan import cell_z, max_null, p_value
 
 INSTRUMENTOS = ("ES", "NQ")
-VERSION = "evaluador_fuentes_v2"
+VERSION = "evaluador_fuentes_v3"
 
 
 class Incompatible(ValueError):
@@ -189,12 +195,70 @@ def fuentes_de_prueba(filas):
     return out
 
 
+def fuentes_compartidas(filas):
+    """Escenarios agregados por la segunda auditoría, aparte de `fuentes_de_prueba`: por cada exposición del
+    manifiesto (régimen base), ventaja sólo ES, sólo NQ, compartida ES/NQ de igual intensidad, compartida desigual (NQ
+    a la mitad) y de sentido opuesto (ES continuación, NQ reversión). `factor` multiplica la intensidad calibrada de
+    cada instrumento; se fija antes de medir."""
+    out = []
+    expo = {}
+    for f in filas:
+        if f["regimen"] == "base":
+            t0, t1, _, e, s, _ = f["exposicion"]
+            expo.setdefault(f["plantilla"], (t0, t1, e, s))
+    for pl, v in sorted(expo.items()):
+        def comp(inst, lado, factor):
+            return dict(inst=inst, ventana=v, lado=lado, regimen="base", factor=factor, plantilla=pl)
+        for nombre, comps in (("solo_ES", [comp("ES", "cont", 1.)]), ("solo_NQ", [comp("NQ", "cont", 1.)]),
+                              ("igual", [comp("ES", "cont", 1.), comp("NQ", "cont", 1.)]),
+                              ("desigual", [comp("ES", "cont", 1.), comp("NQ", "cont", .5)]),
+                              ("opuesta", [comp("ES", "cont", 1.), comp("NQ", "rev", 1.)])):
+            out.append(dict(id=f"C_{pl}_{nombre}", clase="compartida", componentes=comps, plantilla=pl))
+    return out
+
+
+def nulos_dependientes(filas, rho=.9):
+    """Nulos con dependencia temporal y familiar: en una exposición, ES y NQ reciben la misma presión de continuación
+    con peso por sesión AR(1) (ρ = `rho`), de media cero y desvío 1. No hay ventaja esperada, pero sí rachas
+    persistentes y compartidas que el nulo de signos por sesión no reproduce."""
+    out = []
+    for pl in ("D0830", "LNY"):
+        for f in filas:
+            if f["plantilla"] == pl and f["regimen"] == "base" and f["lado"] == "cont" and f["inst"] == "ES":
+                t0, t1, _, e, s, _ = f["exposicion"]
+                v = (t0, t1, e, s)
+        comps = [dict(inst=i, ventana=v, lado="cont", regimen="base", factor=1., plantilla=pl) for i in INSTRUMENTOS]
+        out.append(dict(id=f"ND_{pl}_ar{rho}", clase="nulo_dependiente", componentes=comps, plantilla=pl, rho=rho))
+    return out
+
+
+def _componentes(fuente):
+    return fuente.get("componentes") or [fuente]
+
+
+def _ventana_de(f):
+    return (f["exposicion"][0], f["exposicion"][1], f["exposicion"][3], f["exposicion"][4])
+
+
+def es_nulo(fuente):
+    return fuente["clase"] in ("nulo", "nulo_dependiente")
+
+
 def mapa_verdad(fuente, filas):
     """Equivalencia declarada ex ante, sin mirar resultados: columna verdadera (sólo para `propuesta`, y debe ser
     única) y columna de mejor aproximación (misma ventana, instrumento y sentido, régimen base). Una aproximación nunca
     cuenta como acierto. Una fuente sin dirección no tiene sentido verdadero ni aproximación."""
-    if fuente["clase"] == "nulo":
-        return dict(verdad=None, aproximacion=None)
+    if es_nulo(fuente):
+        return dict(verdad=None, aproximacion=None, verdades=[])
+    if fuente["clase"] == "compartida":
+        vs = []
+        for k in _componentes(fuente):
+            v = [f["col"] for f in filas if f["inst"] == k["inst"] and _ventana_de(f) == k["ventana"]
+                 and f["lado"] == k["lado"] and f["regimen"] == k["regimen"]]
+            if len(v) != 1:
+                raise Incompatible(f"{fuente['id']}: equivalencia no única ({v})")
+            vs.append(v[0])
+        return dict(verdad=vs[0], aproximacion=None, verdades=vs)
     t0, t1, e, s = fuente["ventana"]
     misma = [f for f in filas if f["inst"] == fuente["inst"] and (f["exposicion"][0], f["exposicion"][1],
                                                                   f["exposicion"][3], f["exposicion"][4]) == (t0, t1, e, s)]
@@ -202,9 +266,9 @@ def mapa_verdad(fuente, filas):
         v = [f["col"] for f in misma if f["lado"] == fuente["lado"] and f["regimen"] == fuente["regimen"]]
         if len(v) != 1:
             raise Incompatible(f"{fuente['id']}: equivalencia no única ({v})")
-        return dict(verdad=v[0], aproximacion=None)
+        return dict(verdad=v[0], aproximacion=None, verdades=[v[0]])
     ap = [f["col"] for f in misma if f["lado"] == fuente["lado"] and f["regimen"] == "base"]
-    return dict(verdad=None, aproximacion=ap[0] if len(ap) == 1 else None)
+    return dict(verdad=None, aproximacion=ap[0] if len(ap) == 1 else None, verdades=[])
 
 
 def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
@@ -217,7 +281,31 @@ def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
     plantado y se vuelve a plantar desde el original con la misma corriente de azar, hasta que los pesos no cambien o
     se agoten `iteraciones` (por defecto 30). La etiqueta guarda los pesos con que se plantó el mundo devuelto
     (`pesos`), si coinciden con los recalculados sobre ese mundo (`convergio`) y en cuántas sesiones difieren."""
-    if fuente["clase"] == "nulo" or intensidad == 0:
+    if fuente["clase"] == "nulo":
+        return z, dict(fuente=fuente["id"], intensidad=0., pesos=None)
+    if "componentes" in fuente:
+        # Componentes plantados en secuencia con la misma corriente de azar externa. `intensidad`: dict instrumento ->
+        # intensidad calibrada (1×); cada componente usa factor × esa intensidad. Nulo dependiente: peso AR(1)
+        # compartido por los componentes.
+        w_fijo = None
+        if fuente["clase"] == "nulo_dependiente":
+            e = rng.normal(size=z.shape[1])
+            w_fijo = np.zeros(z.shape[1])
+            for t in range(z.shape[1]):
+                w_fijo[t] = (fuente["rho"] * w_fijo[t - 1] if t else 0.) + np.sqrt(1 - fuente["rho"] ** 2) * e[t]
+            w_fijo = (w_fijo - w_fijo.mean()) / w_fijo.std()
+        out, ets = z, []
+        for k in _componentes(fuente):
+            kf = dict(k, id=f"{fuente['id']}:{k['inst']}", clase="componente")
+            if w_fijo is not None:
+                kf["w_fijo"] = w_fijo
+            out, et = plantar(out, fechas, kf, k["factor"] * float(intensidad[k["inst"]]), rng, iteraciones)
+            ets.append(et)
+        return out, dict(fuente=fuente["id"], intensidad={k["inst"]: float(intensidad[k["inst"]]) for k in _componentes(fuente)},
+                         componentes=[{x: v for x, v in et.items() if x != "pesos"} for et in ets],
+                         convergio=all(et.get("convergio", True) for et in ets),
+                         iteraciones=max(et.get("iteraciones", 0) for et in ets), pesos=ets[0].get("pesos"))
+    if intensidad == 0:
         return z, dict(fuente=fuente["id"], intensidad=0., pesos=None)
     iteraciones = 30 if iteraciones is None else iteraciones
     a = INSTRUMENTOS.index(fuente["inst"])
@@ -228,6 +316,13 @@ def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
     signos = rng.choice([-1., 1.], size=z.shape[1]) if fuente["regimen"] == "sin_direccion" else 1.
     semilla = int(rng.integers(2 ** 62))
     signo = -1 if fuente["lado"] == "rev" else 1
+    if "w_fijo" in fuente:
+        w = np.asarray(fuente["w_fijo"], float)
+        out = R.plantar(z, intensidad * w, np.random.default_rng(semilla), corte=corte, desde=desde,
+                        retraso=(ke - corte + 1, ke - corte + 6), duracion=(largo / 4, largo / 2), signo=signo,
+                        activos=(a,), largo=largo)
+        return out, dict(fuente=fuente["id"], intensidad=float(intensidad), sesiones_activas=1., iteraciones=1,
+                         convergio=True, sesiones_distintas=0, pesos=w)
     w = pesos(fuente["regimen"], z, a, fechas, rng)
     for k in range(iteraciones):
         usado = w
@@ -366,37 +461,55 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
     columna), incorrecta o aproximacion (fuente no propuesta y se eligió la columna de mejor aproximación; nunca
     acierto). En fuentes no propuestas, otra columna de la misma ventana es «incorrecta» (sus flags siguen abajo)."""
     elegidas = [int(pi[a]) for a in salida["cols"]]
+    nulo = es_nulo(fuente)
+    vs = verdad.get("verdades") or ([] if verdad["verdad"] is None else [verdad["verdad"]])
     out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"],
-               representable=fuente["clase"] in ("propuesta", "no_propuesta"), propuesta=fuente["clase"] == "propuesta",
-               verdad=verdad["verdad"], aproximacion=verdad["aproximacion"], elegidas=[filas[c]["id"] for c in elegidas],
-               p=salida["p"], z=salida["z"], elegibles=salida["elegibles"], empate=len(elegidas) > 1,
+               representable=fuente["clase"] in ("propuesta", "no_propuesta", "compartida"),
+               propuesta=fuente["clase"] in ("propuesta", "compartida"),
+               verdad=verdad["verdad"], verdades=list(vs), aproximacion=verdad["aproximacion"],
+               elegidas=[filas[c]["id"] for c in elegidas], p=salida["p"], z=salida["z"], elegibles=salida["elegibles"],
+               p_maximo=salida.get("p_maximo"), p_bloque=salida.get("p_bloque"), lam=salida.get("lam"),
+               confirmable=salida.get("confirmable"), empate=len(elegidas) > 1,
                confirma=bool(elegidas) and salida["p"] <= alfa,
+               confirma_bloque=None if salida.get("p_bloque") is None else bool(elegidas) and salida["p_bloque"] <= alfa,
                p_regimen=None if regimen is None else regimen["p"],
                p_regimen_diagnostico=None if regimen_diagnostico is None else regimen_diagnostico["p"])
     if not out["confirma"]:
         out["resultado"] = "abstencion"
         return out
-    if fuente["clase"] == "nulo":
+    if nulo:
         out["resultado"] = "falso"
         return out
     if out["empate"]:
         out["resultado"] = "empate"
-        out["empate_con_verdad"] = verdad["verdad"] is not None and verdad["verdad"] in elegidas
+        out["empate_con_verdad"] = any(v in elegidas for v in vs)
         out["empate_con_aproximacion"] = verdad["aproximacion"] is not None and verdad["aproximacion"] in elegidas
         return out
     c = filas[elegidas[0]]
-    ventana = (c["exposicion"][0], c["exposicion"][1], c["exposicion"][3], c["exposicion"][4])
-    out["columna_exacta"] = (elegidas[0] == verdad["verdad"]) if fuente["clase"] == "propuesta" else None
-    out["error_instrumento"] = c["inst"] != fuente["inst"]
-    out["error_exposicion"] = ventana != fuente["ventana"]
-    out["recupera_mecanismo"] = not (out["error_instrumento"] or out["error_exposicion"])
-    out["recupera_direccion"] = None if fuente["lado"] is None else c["lado"] == fuente["lado"]
+    ventana = _ventana_de(c)
+    comps = _componentes(fuente)
+    # Componente de referencia: el del mismo instrumento y ventana; si no, el de la misma ventana; si no, el primero.
+    k = next((x for x in comps if x["inst"] == c["inst"] and x["ventana"] == ventana), None) \
+        or next((x for x in comps if x["ventana"] == ventana), None) or comps[0]
+    out["columna_exacta"] = (elegidas[0] in vs) if out["propuesta"] else None
+    out["error_instrumento"] = c["inst"] not in {x["inst"] for x in comps}
+    out["error_exposicion"] = ventana not in {x["ventana"] for x in comps}
+    out["recupera_mecanismo"] = any(x["inst"] == c["inst"] and x["ventana"] == ventana for x in comps)
+    out["recupera_direccion"] = None if k["lado"] is None else c["lado"] == k["lado"]
+    # Familia = misma exposición, sentido y régimen en cualquier instrumento. Recuperar la familia no prueba que el
+    # instrumento elegido tenga ventaja propia: eso es `columna_exacta`.
+    fam_v = {(_ventana_de(filas[v]), filas[v]["lado"], filas[v]["regimen"]) for v in vs}
+    out["recupera_familia"] = (ventana, c["lado"], c["regimen"]) in fam_v if out["propuesta"] else None
+    out["recupera_instrumento"] = any(filas[v]["inst"] == c["inst"] for v in vs) if out["propuesta"] else None
+    out["confirma_sin_senal_en_familia"] = bool(out["recupera_familia"] and not out["columna_exacta"]) \
+        if out["propuesta"] else None
+    out["lam_ganador"] = salida.get("lam")
     if c["regimen"] == "base":
         ev = "base_elegida"
     else:
         ev = "compresion_confirmada" if (regimen is not None and regimen["p"] <= alfa_regimen) else "indeterminado"
     out["evidencia_regimen"] = ev
-    vr = fuente.get("regimen")
+    vr = k.get("regimen")
     if vr == "base":
         out["regimen_vs_verdad"] = dict(base_elegida="consistente", compresion_confirmada="error",
                                         indeterminado="indeterminado")[ev]
@@ -408,11 +521,12 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, re
         # es un error de régimen; la base es la aproximación declarada.
         out["regimen_vs_verdad"] = dict(base_elegida="fuera_de_gramatica", compresion_confirmada="error",
                                         indeterminado="indeterminado")[ev]
+    out["recupera_regimen"] = out["regimen_vs_verdad"] in ("consistente", "recuperado")
     if out["columna_exacta"]:
         out["resultado"] = "exacta"
-    elif fuente["clase"] != "propuesta" and elegidas[0] == verdad["aproximacion"]:
+    elif not out["propuesta"] and elegidas[0] == verdad["aproximacion"]:
         out["resultado"] = "aproximacion"
-    elif fuente["clase"] == "propuesta" and out["recupera_mecanismo"] and out["recupera_direccion"]:
+    elif out["propuesta"] and out["recupera_mecanismo"] and out["recupera_direccion"]:
         out["resultado"] = "parcial"
     else:
         out["resultado"] = "incorrecta"
@@ -426,6 +540,7 @@ def _columnas_de(fuente, filas):
     dirección); (None, None) si la ventana no está en el manifiesto."""
     if fuente["clase"] == "nulo":
         return None, None
+    fuente = _componentes(fuente)[0]
     lado = fuente["lado"] or "cont"
     cand = {f["regimen"]: f["col"] for f in filas if f["inst"] == fuente["inst"] and f["lado"] == lado
             and (f["exposicion"][0], f["exposicion"][1], f["exposicion"][3], f["exposicion"][4]) == fuente["ventana"]}
@@ -444,21 +559,29 @@ def familias_anonimas(filas, pi):
 
 
 def detector_actual(sorteos, semilla, minimo):
-    """El detector de referencia con la interfaz común (M, N, familias) -> salida; ignora las familias."""
-    return lambda M, N, familias: detectar(M, N, sorteos, semilla, minimo)
+    """El detector de referencia con la interfaz común: es R de `detectores_estandar` (λ = 0, con la condición de
+    mitades y el tratamiento de empates de los demás). `detectar` queda como primitiva sin mitades; la v2 usaba
+    ésa, que con el mismo ranking podía dar p 0,001 donde R da 1 (auditoría de Astra)."""
+    return para_evaluador((0.,), sorteos, semilla, minimo)
 
 
 def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replicas_regimen, sorteos, semilla_detector,
-                     minimo, alfa, alfa_regimen, detectores=None):
+                     minimo, alfa, alfa_regimen, detectores=None, bloque=None, iteraciones=None):
     """Un mundo de evaluación completo. El coordinador genera max(niveles) réplicas de selección y
     `replicas_regimen` réplicas aparte (misma fuente y parámetros, innovaciones nuevas) que el detector nunca ve; la
     medición corre las reglas; el detector recibe sólo prefijos anonimizados; el contraste de régimen usa las réplicas
     aparte. Devuelve un registro JSON-serializable.
 
     `detectores`: nombre -> función (M, N, familias) -> dict(cols, p, z, elegibles), todas sobre las mismas matrices
-    anonimizadas, para compararlas pareadas. Por defecto sólo el actual ("C"). `familias` son etiquetas anónimas
-    (`familias_anonimas`); la verdad, los nombres y las intensidades nunca llegan al detector."""
-    detectores = {"C": detector_actual(sorteos, semilla_detector, minimo)} if detectores is None else detectores
+    anonimizadas, para compararlas pareadas. Por defecto R, V1 y V2 (`detectores_estandar`, con p por bloques de
+    `bloque` sesiones si se da). `familias` son etiquetas anónimas (`familias_anonimas`); la verdad, los nombres y
+    las intensidades nunca llegan al detector. `intensidad`: número, o dict instrumento -> intensidad para fuentes con
+    componentes.
+
+    Si alguna réplica no convergió en el régimen plantado, cada detector conserva su clasificación en
+    `resultado_bruto` y `resultado` pasa a «no_convergio»: nunca se cuenta como recuperación válida."""
+    if detectores is None:
+        detectores = detectores_estandar(sorteos, semilla_detector, minimo, bloque)
     from collections import Counter
     from edgelab.discovery import banco_dr as D
     fl, xl, g, e = datos
@@ -466,7 +589,7 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
     prm = D.sortear(rng, R.AMPLIO)
 
     def replica():
-        return plantar(D.mundo(fl, xl, e, prm, rng), g, fuente, intensidad, rng)
+        return plantar(D.mundo(fl, xl, e, prm, rng), g, fuente, intensidad, rng, iteraciones)
 
     sel = [replica() for _ in range(max(niveles))]
     reg = [replica() for _ in range(replicas_regimen)]
@@ -479,8 +602,10 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
         w = np.concatenate([et["pesos"] for _, et in sel])
         conf = confusion_regimen(w, N[:, b], N[:, c])
     S = len(g)
+    convergio = all(et.get("convergio", True) for _, et in sel + reg)
     out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"], semilla=[int(x) for x in np.atleast_1d(semilla)],
-               intensidad=float(intensidad), prm={k: float(v) for k, v in prm.items()}, confusion=conf,
+               intensidad={k: float(v) for k, v in intensidad.items()} if isinstance(intensidad, dict) else float(intensidad),
+               prm={k: float(v) for k, v in prm.items()}, confusion=conf, convergio=convergio,
                plantado=[{k: v for k, v in et.items() if k != "pesos"} for _, et in sel + reg],
                exclusiones={str(n): exclusiones([(g, z) for z, _ in sel[:n]]) for n in niveles}, niveles={})
     for n in niveles:
@@ -496,11 +621,42 @@ def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replica
                 regimen = contraste_regimen(Mr, Nr, filas, col, sorteos, semilla_detector)
                 diag = contraste_regimen(Mn, Nn, filas, col, sorteos, semilla_detector)
             dets[nombre] = adjudicar(s, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, diag)
+            if not convergio:
+                dets[nombre]["resultado_bruto"] = dets[nombre]["resultado"]
+                dets[nombre]["resultado"] = "no_convergio"
         est = estado_columnas(Mn, Nn, minimo)
         r = dict(detectores=dets, sesiones=int(n * S), estados=dict(Counter(est)),
                  estado_verdad=None if verdad["verdad"] is None else est[verdad["verdad"]],
+                 estados_verdad=[est[v] for v in verdad.get("verdades", [])],
+                 ops_verdades=[int(Nn[:, v].sum()) for v in verdad.get("verdades", [])],
                  ops_verdad=None if verdad["verdad"] is None else int(Nn[:, verdad["verdad"]].sum()),
                  ops_base=None if b is None else int(Nn[:, b].sum()), ops_compresion=None if c is None else int(Nn[:, c].sum()))
         out["niveles"][str(n)] = r
     out["ops_regimen"] = None if c is None else dict(base=int(Nr[:, b].sum()), compresion=int(Nr[:, c].sum()))
     return out
+
+
+def mundo_calibracion(datos, filas, fuente, intensidad, semilla, replicas):
+    """Calibración de intensidad (antes de la evaluación, semillas propias): z del oráculo en la columna verdadera de
+    una fuente propuesta de régimen base, con `replicas` réplicas apiladas. La intensidad 1× de la exposición e
+    instrumento es intensidad_ref × 3 / mediana(z), asumiendo z proporcional a la intensidad (se registra el z para
+    verificarlo)."""
+    from edgelab.discovery import banco_dr as D
+    fl, xl, g, e = datos
+    rng = np.random.default_rng(semilla)
+    prm = D.sortear(rng, R.AMPLIO)
+    sel = [plantar(D.mundo(fl, xl, e, prm, rng), g, fuente, intensidad, rng) for _ in range(replicas)]
+    M, N = medir([(g, z) for z, _ in sel], filas)
+    v = mapa_verdad(fuente, filas)["verdad"]
+    z, _, cols, _ = cell_z(M, N, 1)
+    zv = float(z[list(cols).index(v)]) if v in cols else None
+    return dict(version=VERSION, fuente=fuente["id"], intensidad=float(intensidad), replicas=int(replicas),
+                semilla=[int(x) for x in np.atleast_1d(semilla)], z_oraculo=zv, ops=int(N[:, v].sum()))
+
+
+def intensidad_calibrada(registros, intensidad_ref, z_objetivo=3.):
+    """Intensidad 1× por fuente: intensidad_ref × z_objetivo / mediana del z del oráculo (registros sin z se ignoran)."""
+    zs = [r["z_oraculo"] for r in registros if r["z_oraculo"] is not None]
+    if not zs or np.median(zs) <= 0:
+        raise ValueError("calibración sin z positivo")
+    return float(intensidad_ref * z_objetivo / np.median(zs))

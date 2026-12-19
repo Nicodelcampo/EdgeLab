@@ -41,7 +41,7 @@ def panel_apoyo(Z, familias, lam):
     return out
 
 
-def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitades=True):
+def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitades=True, bloque=None):
     """Máximo de una cola sobre la unión de paneles `panel_apoyo(Z, fam, λ)` para λ en `lambdas`, con p de familia
     por el máximo conjunto bajo signos de sesión sorteados. `familias`: etiqueta por columna de M (todas las
     columnas, elegibles o no). Elegidas: columnas propias de los paneles empatados en el máximo (tolerancia relativa
@@ -52,10 +52,15 @@ def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitade
     construcción. Dentro del conjunto empatado se conserva sólo la columna (o columnas) de mayor z propio (λ = 0);
     el p no cambia (es el del máximo conjunto). Si el z propio también empata, queda el empate.
 
-    Devuelve dict(cols, z, p, elegibles, lam, confirmable)."""
+    `bloque`: si es un entero > 1, además devuelve `p_bloque`, con el mismo estadístico y signos sorteados por bloques
+    de `bloque` sesiones consecutivas (conserva la dependencia dentro del bloque). Es una lectura declarada aparte; no
+    reemplaza al p por sesión ni se elige después de ver cuál da mejor.
+
+    Devuelve dict(cols, z, p, elegibles, lam, confirmable[, p_bloque])."""
     z, _, cols, Z = cell_z(np.asarray(M, float), np.asarray(N, float), minimo)
     if not len(cols):
-        return dict(cols=[], z=None, p=1., elegibles=0, lam=[], confirmable=False)
+        return dict(cols=[], z=None, p=1., elegibles=0, lam=[], confirmable=False,
+                    **({} if not bloque or bloque <= 1 else dict(p_bloque=1.)))
     fam = [familias[int(c)] for c in cols]
     orden = sorted(range(len(cols)), key=lambda j: (Z[:, j].tobytes(), repr(fam[j])))
     Z, cols, fam = Z[:, orden], cols[orden], [fam[j] for j in orden]
@@ -72,23 +77,46 @@ def detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitade
     if pico > 0:
         # El nulo usa float32: un sorteo igual al observado cuenta como extremo.
         p = float(p_value(pico - 1e-6 * max(1., pico), max_null(P, sorteos, semilla, one_sided=True)))
+    pb = None
+    if bloque and bloque > 1:
+        pb = 1.
+        if pico > 0:
+            idx = np.arange(P.shape[0]) // int(bloque)
+            Pb = np.zeros((idx[-1] + 1, P.shape[1]))
+            np.add.at(Pb, idx, P)
+            pb = float(p_value(pico - 1e-6 * max(1., pico), max_null(Pb, sorteos, semilla, one_sided=True)))
     k = Z.shape[0] // 2
     ok = all(Z[:k, j].sum() > 0 and Z[k:, j].sum() > 0 for j in propias) if mitades else True
     return dict(cols=elegidas, z=pico, p=p, elegibles=int(K),
                 lam=sorted({float(lambdas[j // K]) for j in js if int(j % K) in propias}),
-                confirmable=bool(ok))
+                confirmable=bool(ok), **({} if pb is None else dict(p_bloque=pb)))
 
 
-def para_evaluador(lambdas, sorteos, semilla, minimo, mitades=True):
+def para_evaluador(lambdas, sorteos, semilla, minimo, mitades=True, bloque=None):
     """Envoltura con la interfaz de `evaluador_fuentes.mundo_evaluacion(detectores=...)`: si la condición de mitades
-    falla, devuelve p = 1 (no confirma) y conserva el p del máximo en `p_maximo`."""
+    falla, devuelve p = 1 (no confirma) y conserva el p del máximo en `p_maximo` (lo mismo con `p_bloque`, cuyo valor
+    sin la condición queda en `p_bloque_maximo`)."""
+    lambdas = tuple(float(x) for x in lambdas)
+
     def f(M, N, familias):
-        s = detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitades)
+        s = detectar_combinado(M, N, familias, lambdas, sorteos, semilla, minimo, mitades, bloque)
         s["p_maximo"] = s["p"]
+        s["lambdas"] = list(lambdas)
+        if "p_bloque" in s:
+            s["p_bloque_maximo"] = s["p_bloque"]
         if not s["confirmable"]:
             s["p"] = 1.
+            if "p_bloque" in s:
+                s["p_bloque"] = 1.
         return s
     return f
+
+
+def detectores_estandar(sorteos, semilla, minimo, bloque=None):
+    """Los tres detectores de la comparación con idéntico código, sorteos, semilla, mínimo, condición de mitades y
+    empates: R (λ = 0), V1 (único peso λ = 0.5) y V2 (λ = 0, 0.5 y 1)."""
+    return {nombre: para_evaluador(lams, sorteos, semilla, minimo, True, bloque)
+            for nombre, lams in (("R", (0.,)), ("V1", (0.5,)), ("V2", (0., 0.5, 1.)))}
 
 
 def panel_artificial(caso, rng, sesiones=958, efecto=.18):
