@@ -2048,3 +2048,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** IBS_RTH_INTL_MOTOR_20261219: IBS en la sesión local siguiente de 6 índices internacionales con la política doble del motor: NO_NOMINA (mejor t 1,72 < corte 2,07). `ibs_rth_intl_motor_20261219/RESULTADO.md`. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
 - **NO MEDIDO:** IBS de cierre a cierre (con noche) del DAX en REP: sigue como PISTA_VIVA separada (F-IBS-DAX-DESC). <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
 - **NO MEDIDO:** Australia con un mecanismo propio declarado antes. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_EJECUCION_20261219: Fill realista de RETROCESO_025U: neto 0,2193 R en DESC y 0,215 R en REP; casi no pierde operaciones. `ibs_retroceso_ejecucion_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **NO MEDIDO:** Fill con ticks reales (cola dentro del tick). <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **NO MEDIDO:** Efecto en la probabilidad de pasar una evaluación prop con límite diario. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->

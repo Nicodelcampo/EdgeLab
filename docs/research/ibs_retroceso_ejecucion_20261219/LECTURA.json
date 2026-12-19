@@ -1,0 +1,107 @@
+{
+ "titulo": "El retroceso de 0,25 U del IBS de sesión siguiente sobrevive al fill límite realista: casi no pierde operaciones",
+ "fecha": "2026-12-19",
+ "campania": "IBS_RETROCESO_EJECUCION_20261219",
+ "familia": "IBS_RETROCESO_EJECUCION",
+ "veredicto": "{{veredicto}}: con fill «atraviesa» (límite al tick, un tick más allá) el neto queda en {{DESC/RETROCESO_025U_ATRAVIESA/neto}} R en DESC (contra {{DESC/RETROCESO_025U_TOCA/neto}} con «toca») y {{REP/RETROCESO_025U_ATRAVIESA/neto}} R en REP (t {{REP/RETROCESO_025U_ATRAVIESA/t_mes}}, p {{REP/RETROCESO_025U_ATRAVIESA/p}}).",
+ "gana": "Sí, igual que con el fill optimista: bruto {{DESC/RETROCESO_025U_ATRAVIESA/bruto}} R contra costo {{DESC/RETROCESO_025U_ATRAVIESA/costo}} de micros, neto adverso {{DESC/RETROCESO_025U_ATRAVIESA/neto_adverso}}, {{DESC/RETROCESO_025U_ATRAVIESA/ops_mes}} operaciones por mes, plana de noche. En REP, neto {{REP/RETROCESO_025U_ATRAVIESA/neto}} R con {{REP/RETROCESO_025U_ATRAVIESA/ops}} operaciones.",
+ "de_donde": "De la señal IBS, no del fill: la misma compra en días sin señal deja {{DESC/RETROCESO_025U_ATRAVIESA/placebo_neto}} R (p de placebo {{DESC/RETROCESO_025U_ATRAVIESA/p_placebo}}). El fill realista sólo saca {{perdidas/DESC/perdidas}} de {{perdidas/DESC/toca}} operaciones en DESC (a {{perdidas/DESC/R_perdidas}} R cada una: hay selección adversa, pero chica) y {{perdidas/REP/perdidas}} de {{perdidas/REP/toca}} en REP: un retroceso de 0,25 U es profundo y, cuando llega, casi siempre atraviesa el límite por más de un tick.",
+ "tablas": [
+  {
+   "titulo": "R por operación (1 R = desvío de 120 sesiones 09:30–15:55)",
+   "encabezado": [
+    "Fill",
+    "Bloque",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "atraviesa",
+     "DESC",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/ops}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/bruto}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/costo}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/neto}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/neto_adverso}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/t_mes}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/p}}",
+     "{{DESC/RETROCESO_025U_ATRAVIESA/p_placebo}}"
+    ],
+    [
+     "toca (lente)",
+     "DESC",
+     "{{DESC/RETROCESO_025U_TOCA/ops}}",
+     "{{DESC/RETROCESO_025U_TOCA/bruto}}",
+     "{{DESC/RETROCESO_025U_TOCA/costo}}",
+     "{{DESC/RETROCESO_025U_TOCA/neto}}",
+     "{{DESC/RETROCESO_025U_TOCA/neto_adverso}}",
+     "{{DESC/RETROCESO_025U_TOCA/t_mes}}",
+     "{{DESC/RETROCESO_025U_TOCA/p}}",
+     "{{DESC/RETROCESO_025U_TOCA/p_placebo}}"
+    ],
+    [
+     "atraviesa",
+     "REP",
+     "{{REP/RETROCESO_025U_ATRAVIESA/ops}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/bruto}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/costo}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/neto}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/neto_adverso}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/t_mes}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/p}}",
+     "{{REP/RETROCESO_025U_ATRAVIESA/p_placebo}}"
+    ],
+    [
+     "toca (lente)",
+     "REP",
+     "{{REP/RETROCESO_025U_TOCA/ops}}",
+     "{{REP/RETROCESO_025U_TOCA/bruto}}",
+     "{{REP/RETROCESO_025U_TOCA/costo}}",
+     "{{REP/RETROCESO_025U_TOCA/neto}}",
+     "{{REP/RETROCESO_025U_TOCA/neto_adverso}}",
+     "{{REP/RETROCESO_025U_TOCA/t_mes}}",
+     "{{REP/RETROCESO_025U_TOCA/p}}",
+     "{{REP/RETROCESO_025U_TOCA/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La entrada RETROCESO_025U de la lente IBS no vivía del fill optimista: con «atraviesa» pierde 1,4 % de las operaciones en DESC y ninguna en REP.",
+  "La selección adversa existe (las operaciones perdidas son de las mejores) pero cuesta ≈ 0,008 R por operación.",
+  "Queda como la pata intradía apta para props con mejor evidencia del repo: plana de noche, ≈ 4,5 operaciones por mes, REP con el tamaño de DESC."
+ ],
+ "limites": [
+  "Fill con velas M1: el «atraviesa» usa el mínimo de la vela, no ticks; la cola dentro del tick no se modela.",
+  "REP ya se había leído con «toca» (lente): esta es una re-medición de ejecución de la misma regla, sin elección.",
+  "El HOLDOUT A5 de Carril 2 contiene estos días: no es una muestra limpia; la confirmación es forward.",
+  "Sin stop: el riesgo intradía de cola en una cuenta prop se mide aparte (límite diario)."
+ ],
+ "frecuencia": "{{DESC/RETROCESO_025U_ATRAVIESA/ops_mes}} operaciones por mes en cuatro índices (micros), una sesión cada una, plana de noche.",
+ "diagnostico": "una regla congelada en dos ejecuciones, sin grilla.",
+ "k68": "excluye — sesión con empalme o par de sesiones no contiguas afuera (como la lente).",
+ "herramientas": [
+  "tools/ibs_retroceso_ejecucion_20261219.py"
+ ],
+ "factor": {
+  "id": "F-IBS-RETROCESO-FILL-REAL",
+  "estado": "PISTA_VIVA",
+  "donde": "micros de ES/NQ/YM/RTY en cuenta prop intradía, plana de noche",
+  "factor": "IBS < 0,10 → compra límite 0,25 U debajo de la apertura de 09:30 (hasta 12:00) en la sesión siguiente, salida 15:55, con fill «atraviesa»",
+  "efecto": "DESC neto {{DESC/RETROCESO_025U_ATRAVIESA/neto}} R (t {{DESC/RETROCESO_025U_ATRAVIESA/t_mes}}), REP {{REP/RETROCESO_025U_ATRAVIESA/neto}} R (t {{REP/RETROCESO_025U_ATRAVIESA/t_mes}}, p {{REP/RETROCESO_025U_ATRAVIESA/p}}); el fill realista pierde {{perdidas/DESC/perdidas}} de {{perdidas/DESC/toca}} operaciones.",
+  "siguiente": "Forward con e-proceso como pata intradía principal de la cuenta prop; medir su efecto en la cuenta (python -m edgelab cuenta) con la media contraída."
+ },
+ "episodios": "RETROCESO_025U_ATRAVIESA: {{episodios/RETROCESO_025U_ATRAVIESA}}",
+ "medido": "Fill realista de RETROCESO_025U: neto {{DESC/RETROCESO_025U_ATRAVIESA/neto}} R en DESC y {{REP/RETROCESO_025U_ATRAVIESA/neto}} R en REP; casi no pierde operaciones.",
+ "no_medido": [
+  "Fill con ticks reales (cola dentro del tick).",
+  "Efecto en la probabilidad de pasar una evaluación prop con límite diario."
+ ]
+}

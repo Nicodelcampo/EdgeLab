@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (106)
+## PISTA_VIVA (107)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **IBS < 0,10 → compra límite 0,25 U debajo de la apertura de 09:30 (hasta 12:00) en la sesión siguiente, salida 15:55, con fill «atraviesa»** (`F-IBS-RETROCESO-FILL-REAL`, 2026-12-19, IBS_RETROCESO_EJECUCION_20261219)
+  - Efecto: DESC neto 0,2193 R (t 2,9), REP 0,215 R (t 1,49, p 0,0523); el fill realista pierde 9 de 631 operaciones.
+  - Dónde: micros de ES/NQ/YM/RTY en cuenta prop intradía, plana de noche
+  - Siguiente: Forward con e-proceso como pata intradía principal de la cuenta prop; medir su efecto en la cuenta (python -m edgelab cuenta) con la media contraída.
+  - Evidencia: `docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md`
 - **Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros** (`F-JAPON-NOCTURNO-A-INDICES-US`, 2026-12-17, SENAL_NOCTURNA_CRUZADA_20261217)
   - Efecto: DESC 2015–2026: yen neto 0,0873 R (bruto 0,1237, p placebo 0,0025, p mensual 0,124); Nikkei−ES neto 0,0612 (p placebo 0,0025, p mensual 0,1581); bonos premarket, cobre y crudo negativos
   - Dónde: senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)
