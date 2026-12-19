@@ -2067,3 +2067,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** REZAGO_NOCTURNO_CHICOS_20261219: Rezago nocturno de EMD y RTY frente a ES: existe en EMD pero no paga el costo; RTY casi no se rezaga. `rezago_nocturno_chicos_20261219/RESULTADO.md`. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
 - **NO MEDIDO:** Entrada pasiva (límite) en el chico. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
 - **NO MEDIDO:** Rezago entre Europa y EE. UU. en la madrugada. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_INTL_AUTOCORR_20261219: IBS internacional con interruptor de autocorrelación negativa: no paga. `ibs_intl_autocorr_20261219/RESULTADO.md`. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
+- **NO MEDIDO:** Entrada de retroceso en los CFD internacionales. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
+- **NO MEDIDO:** Interruptor sobre IBS de EE. UU. (ya confirmado sin él). <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->

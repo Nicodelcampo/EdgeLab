@@ -1360,7 +1360,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (158)
+## NO_REPETIR (159)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1384,6 +1384,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EMD y RTY contra ES, sesión nocturna 18:30–08:30 NY, 15 minutos
   - Siguiente: No repetir con contratos completos a 15 minutos. Lo único que cambiaría esto: ejecución pasiva en el chico o un rezago de mayor duración.
   - Evidencia: `docs/research/rezago_nocturno_chicos_20261219/RESULTADO.md`
+- **IBS < 0,10 filtrado por autocorrelación diaria de 252 días negativa** (`F-IBS-INTL-AUTOCORR-NO`, 2026-12-19, IBS_INTL_AUTOCORR_20261219)
+  - Efecto: neto −0,0051 R en DESC; ganaba 2015–2021 y pierde 2022–2026; NO_PASA_DESC.
+  - Dónde: DAX, CAC, FTSE, Nikkei, ASX, Hang Seng (CFD), sesión local siguiente
+  - Siguiente: No repetir filtros de régimen de autocorrelación sobre IBS internacional; si vuelve, con otra entrada (retroceso) y su propio pre-registro.
+  - Evidencia: `docs/research/ibs_intl_autocorr_20261219/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5

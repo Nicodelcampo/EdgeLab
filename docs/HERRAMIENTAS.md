@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1119 scripts.
+1121 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -496,6 +496,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/gex1_run.py` | GEX-1 (manifiesto docs/research/GEX1_REGISTRO_Y_MANIFIESTO_20261006.md, OK de Nico 2026-10-06). Sólo información. |
 | `tools/gex1_run_kaggle.py` | GEX-1 (manifiesto docs/research/GEX1_REGISTRO_Y_MANIFIESTO_20261006.md, OK de Nico 2026-10-06). Sólo información. |
 | `tools/gex1b_run.py` | GEX-1b (docs/research/GEX1B_PREREGISTRO_20261005.md): extensión por potencia de GEX-1. Sólo información. |
+| `tools/gex_muros_nq_20261219.py` | GEX_MUROS_NQ_20261219: los muros de gamma de las opciones de QQQ (foto de cierre de D−1) como freno intradía en NQ el día D. |
 | `tools/gex_regimen_intradia_20261217.py` | GEX_REGIMEN_INTRADIA_20261217: con la gamma de los dealers del cierre previo, sigue (GEX bajo) o revierte (GEX alto) la primera hora |
 | `tools/gex_tendencia.py` | GEX a fondo (pre-registro docs/research/gex_tendencia_20261118/PREREGISTRO.md): variantes de gamma, desenlaces continuos y momentum |
 | `tools/gex_u1.py` | GEX-U1 (pre-registro docs/research/gex_u1_20261108/PREREGISTRO.md): R de la canasta U1 de CANASTA-GLOBAL por tercil del GEX del día |
@@ -527,6 +528,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ibs_cuenta_lucid_20261217.py` | IBS_CUENTA_LUCID_20261217: la cartera Lucid de 8 estrategias (tools/cartera_lucid.py) con y sin la pata IBS de la sesión siguiente |
 | `tools/ibs_dia_siguiente_rth_20261217.py` | IBS_DIA_SIGUIENTE_RTH_20261217: ¿cuánto del IBS de índices vive dentro de la sesión regular siguiente? Señal IBS < 0,10 del rango |
 | `tools/ibs_ejecucion_real_20261215.py` | IBS_EJECUCION_REAL_20261215: ¿el IBS U20 sobrevive al control de exposición (11 ETF) y a una señal anticipada (4 futuros)? |
+| `tools/ibs_intl_autocorr_20261219.py` | IBS_INTL_AUTOCORR_20261219: IBS bajo (< 0,10) en el cierre local → comprar la sesión local siguiente, en la canasta de 6 índices |
 | `tools/ibs_lente_direccional_20261217.py` | IBS_LENTE_DIRECCIONAL_20261217: el IBS < 0,10 dice «compra la sesión siguiente» (F-IBS-SESION-SIGUIENTE-PROP); el catálogo técnico de |
 | `tools/ibs_multiplicador_prop_20261217.py` | IBS_MULTIPLICADOR_PROP_20261217: ¿las estrategias prop intradía (corridas NT8 de la cartera Lucid) rinden más en la sesión que sigue a |
 | `tools/ibs_retroceso_cuenta_lucid_20261219.py` | IBS_RETROCESO_CUENTA_LUCID_20261219: la pata IBS con entrada en retroceso de 0,25 U y fill «atraviesa» (ES, NQ, YM, RTY) dentro de la |
