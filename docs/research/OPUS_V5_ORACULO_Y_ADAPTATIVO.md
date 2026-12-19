@@ -183,8 +183,42 @@ El oráculo usa el t esperado = t DESC · √(meses / 141) · √(N efectivo de 
 
 **Pendiente antes del laboratorio IBS:** el N efectivo real entre mercados de IBS (YM, RTY, NQ, ES y los 11 sectores) se mide sobre DESC con la correlación de los retornos mensuales de la regla. No abre REP ni HOLDOUT. Si da N efectivo ≥ 2, el laboratorio se pre-registra con política «contraída» fijada por prior.
 
+## Paso 5 hecho: N efectivo real de IBS en DESC y políticas del motor sobre IBS real
+
+Scripts en `E:/EdgeLab-rev1206/runs/ibs_neff/` (fuera del repo; esa copia tiene los datos).
+- `neff.py`: reutiliza las funciones de `tools/evaluar_ibs_global_sectores_20261214.py`; solo bloques DESC, sin la serie sellada de cripto.
+- `politicas.py`: probado antes con series armadas a mano.
+
+Regla: IBS ≤ 0,20. Índices de EE. UU. del cierre de hoy al de mañana; ETFs hasta IBS > 0,50; series mensuales en R neto.
+
+| Universo | Activos | Meses DESC | Correlación media | N efectivo (varianza) | t canasta | t individuales |
+|---|---|---|---|---|---|---|
+| Índices EE. UU. | 4 | 139 | 0,37 | 1,89 | 2,90 | ES 2,46 · YM 2,25 · NQ 2,61 · RTY 0,93 |
+| 11 ETFs | 11 | 146 | 0,34 | 2,47 | 3,44 | 1,1–3,3 |
+| Los 15 juntos | 15 | 144 | 0,33 | 2,70 | 3,59 | — |
+
+- ES con YM correlacionan 0,69 y ES con NQ 0,60; RTY queda casi independiente (0,11–0,28) pero tiene poca señal propia.
+- El N efectivo real de la familia (1,9–2,7) coincide con el supuesto del paso 4. La potencia con 42 meses sería del 76–84 %.
+
+**Pero la familia IBS ya no tiene datos sin abrir.** Los 11 ETFs se leyeron en REP (Sharpe 0,90, p 0,033) y en HOLDOUT A5 (apertura A6-2: Sharpe 1,44, 11 de 11 activos positivos). Solo queda el forward. IBS no puede ser el laboratorio confirmatorio del motor: es un caso real con respuesta conocida.
+
+**Políticas del motor sobre IBS real, solo DESC** (entrenamiento en el primer 60 % de los meses DESC, evaluación en el último 40 %, t con corrección AR(1)):
+
+| Universo | Meses entrenamiento / evaluación | Individual | Iguales | Contraída | Elección con entrenamiento |
+|---|---|---|---|---|---|
+| Índices EE. UU. | 37 / 26 | **1,56** (NQ) | 0,92 | 0,90 | iguales → 0,92 |
+| 11 ETFs | 86 / 58 | 0,39 (EEM) | **0,47** | 0,43 | iguales → 0,47 |
+| 6 internacionales | 43 / 30 | **−0,49** (Japón) | −1,19 | −1,40 | contraída → −1,40 |
+| Los 21 juntos (desde 2017-07) | 37 / 26 | **0,51** (XLK) | −0,12 | 0,08 | contraída → 0,08 |
+
+**Lectura:**
+- Con tramos de evaluación de 26–58 meses, el error del t es ±1, y las diferencias entre políticas (≤ 1,3) quedan dentro del ruido. Este caso real **no distingue** entre políticas: el oráculo de la comparación de políticas sobre IBS real también está bajo el 50 %.
+- La porción reciente de DESC de los 11 ETFs rinde mucho menos que su total (t 0,47 en 58 meses, contra 2,2 esperado). Es ruido o régimen: el HOLDOUT, intercalado y que también incluye años recientes, dio Sharpe 1,44.
+- En los 6 internacionales, la contraída no protegió: con 43 meses de entrenamiento los pesos son demasiado ruidosos para dar peso cero a los mercados sin señal. Es una advertencia para el banco: en V5 la contraída se estima con 40 bloques, pero de ruido mucho más limpio que el real.
+
+**Consecuencia:** la elección de política tiene que salir del banco sintético más un prior por familia. Los datos reales disponibles no alcanzan para elegirla. El laboratorio confirmatorio del motor tiene que ser otra familia, intradía para props, con REP y HOLDOUT sin abrir y potencia del oráculo ≥ 50 % calculada antes.
+
 ## Siguiente paso
 
-1. Proponer a Astra la corrección AR(1) del error estándar y la elección con entrenamiento, para incorporarlas a sus selectores.
-2. Medir el N efectivo de la familia IBS sobre DESC (correlación de retornos mensuales de la regla entre mercados).
-3. Si N efectivo ≥ 2, pre-registrar el laboratorio IBS con política «contraída».
+1. Proponer a Astra la corrección AR(1) del error estándar y la elección con entrenamiento para sus selectores. Agregar al banco V5 un escenario de «pesos ruidosos» calibrado con la relación señal-ruido real de IBS INTL6.
+2. Inventariar las familias intradía con REP y HOLDOUT sin abrir, y calcular para cada una la potencia del oráculo con sus n reales (DESC). Elegir la de mayor potencia como laboratorio confirmatorio del motor.
