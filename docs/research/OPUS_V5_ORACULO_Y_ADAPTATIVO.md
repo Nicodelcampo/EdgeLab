@@ -156,8 +156,30 @@ Fuente: `docs/research/filtros_masivos_20261212/RESULTADO_COMBINADOS_REP.csv`. R
 - la misma hipótesis en varios mercados multiplica el n;
 - y es el caso en que combinar gana (ventaja compartida).
 
+## Paso 4 hecho: potencia del oráculo en la familia IBS (sin abrir nada nuevo)
+
+Fuente: `docs/research/ibs_lente_direccional_20261217/RESULTADO.json`, entrada RETROCESO_025U.
+- DESC: t mensual 3,06 en 141 meses (4,5 operaciones por mes, 0,23 R neto por operación).
+- REP: t 1,46 en 42 meses.
+
+El oráculo usa el t esperado = t DESC · √(meses / 141) · √(N efectivo de mercados), con prueba unilateral al 5 %. «Mitad» es la potencia si el efecto real es la mitad del medido en DESC.
+
+| Meses | 1 mercado | N efectivo 2 | N efectivo 2,5 | N efectivo 4 |
+|---|---|---|---|---|
+| 42 (REP) | 51 % (mitad 21 %) | 76 % (32 %) | 84 % (37 %) | 95 % (51 %) |
+| 51 | 58 % (23 %) | 83 % (37 %) | 90 % (42 %) | 98 % (58 %) |
+| 85 | 77 % (32 %) | 96 % (51 %) | 98 % (59 %) | 100 % (77 %) |
+
+**Lectura:**
+- Un solo mercado está en el borde: 51 % de potencia en REP. El t observado en REP (1,46) queda cerca del esperado (1,67), así que el REP de ES no contradice a DESC; solo no alcanza.
+- La misma hipótesis en varios mercados poco correlacionados es lo que hace confirmable la familia. Con N efectivo de 2,5 (el núcleo 3P midió 2,71 entre familias distintas), la potencia pasa a 84–90 %.
+- Si el efecto real es la mitad, no alcanza ni con 4 mercados en 42 meses. El laboratorio tiene que mirar los dos casos.
+- Esto une el banco sintético con el dato real: en IBS la ventaja es, por hipótesis, compartida entre mercados. En el banco V5, ese es el caso en que combinar (iguales o contraída) gana, con el doble del edge recuperado frente a la variante individual (0,35 contra 0,16 con efecto 0,6).
+
+**Pendiente antes del laboratorio IBS:** el N efectivo real entre mercados de IBS (YM, RTY, NQ, ES y los 11 sectores) se mide sobre DESC con la correlación de los retornos mensuales de la regla. No abre REP ni HOLDOUT. Si da N efectivo ≥ 2, el laboratorio se pre-registra con política «contraída» fijada por prior.
+
 ## Siguiente paso
 
 1. Proponer a Astra la corrección AR(1) del error estándar y la elección con entrenamiento, para incorporarlas a sus selectores.
-2. Calcular el oráculo de la familia IBS (IBS_US2, sectores, sesión siguiente) con sus n reales publicados, antes de diseñar el laboratorio. Es el mismo cálculo de esta sección.
-3. Si da potencia ≥ 50 % con los bloques disponibles, pre-registrar el laboratorio IBS con política «contraída», fijada por prior antes de mirar.
+2. Medir el N efectivo de la familia IBS sobre DESC (correlación de retornos mensuales de la regla entre mercados).
+3. Si N efectivo ≥ 2, pre-registrar el laboratorio IBS con política «contraída».
