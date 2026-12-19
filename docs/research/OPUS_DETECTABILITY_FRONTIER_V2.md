@@ -197,6 +197,35 @@ Plantados recuperados, a igual tasa de falsos del 5 %, con 958 / 7.664 sesiones.
 - Mediana de operaciones de la hipótesis verdadera, es decir, la serie del oráculo, que suma las plantillas del mecanismo en los instrumentos plantados: 130, 263, 531 y 1.067 en los cuatro niveles.
 - El encabezado preveía unas 70 a 600 operaciones por regla. Esa cifra es por plantilla; la serie del oráculo junta varias.
 
+## Enmienda tras la auditoría de Astra (2026-12-18)
+
+Astra reprodujo la tabla completa desde los 1.000 archivos y verificó los 20 hashes. El resultado preregistrado no cambia. Lo que cambia es cómo se lee.
+
+1. **C y D no son detectores independientes.** Eligieron la misma columna en las 4.000 comparaciones (1.000 mundos × 4 niveles; verificado). Ordenan con el mismo estadístico y sólo difieren en cómo calculan la significancia. Por eso este experimento compara dos procedimientos de confirmación sobre el mismo ranking. **No muestra que la arquitectura de descubrimiento sea óptima**, sólo que cambiar el nulo de confirmación no aporta. Queda retirada la recomendación 1 («no invertir en la arquitectura del detector»): detectores que ordenan distinto (combinar evidencia entre reglas emparentadas, por ejemplo) quedan sin evaluar.
+2. **La tasa de falsos «igual al 5 %» es un objetivo.** Sobre los 200 nulos de reporte (impares), los falsos observados de C con el umbral calibrado fueron 11, 9, 6 y 7 (5,5 %, 4,5 %, 3,0 % y 3,5 % por nivel). La comparación sigue valiendo, porque C y D comparten umbral y elección, pero no prueba tasas exactamente iguales. Tampoco alcanza para bajar el umbral operativo: eso pide calibrar con nulos propios y cruzar con el placebo real (recomendación 2, que se mantiene como hipótesis).
+3. **El efecto incremental no es la expectativa neta.** De los 259 mundos en la banda de efecto 0,05–0,10 R, 44 tienen neto externo ≤ 0 y sólo 77 tienen el neto dentro de esa misma banda. Abajo va una lectura descriptiva por neto externo, separada de la preregistrada.
+
+### Lectura descriptiva por expectativa neta externa (no preregistrada)
+
+Potencia a igual tasa de falsos del 5 % (umbral calibrado en nulos pares), por banda del **neto** externo medido en réplicas independientes. Entre paréntesis, el IC 95 %. Archivo: `runs/frontera/lectura_neto_fv2.json` (`frontera_lectura.tabla(filas, clave="neto", bandas=...)`).
+
+| Neto externo (R) | Mundos | Sesiones | A | B | D | C |
+|---|---|---|---|---|---|---|
+| ≤ 0 | 83 | 958 | 19 (12–28) | 11 (6–18) | 2 (0–7) | 1 (0–6) |
+| | | 7.664 | 59 (49–68) | 57 (47–66) | 33 (24–42) | 31 (23–41) |
+| 0–0,05 | 141 | 958 | 30 (24–37) | 23 (18–30) | 12 (8–18) | 11 (7–17) |
+| | | 7.664 | 74 (67–80) | 68 (61–75) | 51 (44–58) | 52 (45–59) |
+| **0,05–0,10** | **144** | **958** | **41 (34–48)** | **30 (24–37)** | **17 (12–23)** | **19 (14–25)** |
+| | | **7.664** | **84 (78–89)** | **78 (71–83)** | **61 (54–68)** | **61 (54–68)** |
+| 0,10–0,20 | 176 | 958 | 51 (45–58) | 42 (36–49) | 24 (19–30) | 24 (19–30) |
+| | | 7.664 | 85 (80–89) | 82 (77–87) | 73 (67–78) | 73 (67–79) |
+| ≥ 0,20 | 56 | 958 | 61 (49–72) | 52 (40–63) | 39 (28–51) | 39 (28–51) |
+| | | 7.664 | 84 (74–91) | 84 (74–91) | 77 (66–86) | 77 (66–86) |
+
+- Con 958 sesiones, el motor detecta 19 % (14–25) de las fuentes cuyo neto cae en 0,05–0,10 R. Por efecto incremental eran 10 %. La diferencia viene de que las fuentes con neto en esa banda tienen efecto incremental mayor (pagan la fricción).
+- El 31 % que el motor «detecta» con neto ≤ 0 y 7.664 sesiones es un recordatorio: detectar la regla no es detectar una regla que gana. Confirmar exige leer el neto, como ya hace la cadena real.
+- **No medido:** la potencia para un neto exacto de 0,074 R. La banda 0,05–0,10 lo contiene, pero la potencia depende de cómo se reparte el neto dentro de ella.
+
 ## Discrepancias
 
 1. **Dos versiones de `recuperacion_dr.py` en la misma corrida.**
@@ -216,7 +245,7 @@ Plantados recuperados, a igual tasa de falsos del 5 %, con 958 / 7.664 sesiones.
 
 ## Recomendaciones para Astra
 
-1. **No invertir en la arquitectura del detector.** El máximo z con nulo de signos y mitades no le gana a un Bonferroni simple a igual tasa de falsos, pero tampoco pierde.
+1. ~~No invertir en la arquitectura del detector.~~ **Retirada (ver enmienda):** C y D eligen la misma columna en todos los mundos, así que sólo se compararon dos maneras de confirmar el mismo ranking. Cambiar el nulo de confirmación no aporta; cambiar cómo se ordena y combina la evidencia queda sin evaluar.
 2. **Calibrar el umbral de confirmación con nulos sintéticos con fricción, en lugar del α nominal.**
    - En la banda realista con 958 sesiones, el motor pasa del 3 % al 10 % de potencia sin aumentar los falsos por encima del 5 %.
    - Antes de usarlo en real, cruzarlo con el placebo V1: las tasas reales de falsos fueron 1,9–6,5 %.

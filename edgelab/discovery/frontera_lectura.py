@@ -56,7 +56,10 @@ def umbral_empirico(ps, tasa):
     return float(max(cand)) if cand else -1.
 
 
-def tabla(filas, niveles=("1", "2", "4", "8"), alfas=(.05, .01), tasas=(.05, .01)):
+def tabla(filas, niveles=("1", "2", "4", "8"), alfas=(.05, .01), tasas=(.05, .01), clave="efecto", bandas=None):
+    """`clave`/`bandas`: por defecto la lectura preregistrada (efecto incremental externo). Con clave="neto" es la
+    lectura descriptiva por expectativa neta externa pedida en la auditoría de Astra; no reemplaza a la otra."""
+    bandas = BANDAS if bandas is None else bandas
     nulos = [f for f in filas if f["tipo_mundo"] == "nulo"]
     alts = [f for f in filas if f["tipo_mundo"] != "nulo"]
     out = []
@@ -79,8 +82,8 @@ def tabla(filas, niveles=("1", "2", "4", "8"), alfas=(.05, .01), tasas=(.05, .01
             for f in alts:
                 v = f["verdad"]
                 f.setdefault("_h", _clave_hip(v["objetivo"], v["activos"]))
-            for banda in BANDAS + (None,):
-                sel = [f for f in alts if banda is None or banda[0] <= f["verdad"]["externo"]["efecto"] < banda[1]]
+            for banda in tuple(bandas) + (None,):
+                sel = [f for f in alts if banda is None or banda[0] <= f["verdad"]["externo"][clave] < banda[1]]
                 if not sel:
                     continue
                 fila = dict(nivel=int(n), detector=det, banda=None if banda is None else list(banda), alternativos=len(sel),

@@ -1,12 +1,43 @@
 # Evaluador independiente de propuestas de fuentes V1 — plan previo
 
-Estado: PREREGISTRADO (2026-12-18). El evaluador está listo para que Astra lo audite. No se corrió la evaluación principal: hasta ahora sólo hubo pruebas de ingeniería (tests y un piloto de 3 mundos para medir costo y número de eventos). No se usó ningún resultado neto para fijar nada de este plan.
+Estado: PREREGISTRADO, enmienda v2 (2026-12-18) para la segunda auditoría de Astra. La v1 no se corrió; la v2 la reemplaza entera (`VERSION = "evaluador_fuentes_v2"`). El evaluador está listo para que Astra lo audite. No se corrió la evaluación principal: hasta ahora sólo hubo pruebas de ingeniería (tests y un piloto de 3 mundos para medir costo y número de eventos). No se usó ningún resultado neto para fijar nada de este plan.
 
 Frecuencia: no aplica. Es una evaluación de método sobre mundos sintéticos; no se miden operaciones reales.
 
 Lectura en dos preguntas: no aplica. No hay resultado económico. Las dos preguntas de este plan son de método:
 1. ¿El detector recupera la fuente correcta (instrumento, exposición, sentido y régimen) sin recibir la respuesta?
 2. ¿Con qué frecuencia confirma algo cuando no hay fuente, o cuando la fuente no está en el espacio propuesto?
+
+## Enmienda v2 (tras la primera auditoría de Astra)
+
+Astra corrió la suite (13 aprobados: el test de integración se salta sin los datos m1nt8 locales; aquí corren los 14) y encontró cuatro problemas. Los diez puntos de su pedido y cómo quedan:
+
+| # | Pedido | Cambio | Test de regresión |
+|---|---|---|---|
+| 1 | Separar columna exacta, mecanismo, dirección y régimen | `adjudicar` registra `columna_exacta`, `recupera_mecanismo`, `recupera_direccion`, `evidencia_regimen` y `regimen_vs_verdad` por separado. Resultado: exacta / parcial / incorrecta / aproximación / empate / falso / abstención. Otra columna nunca es «exacta». | `test_regresion_caso_de_astra_otra_columna_nunca_es_exacta` (su caso: verdad base/cont, elegida compresión/cont, p 0,002, régimen 0,60 → parcial, no exacta) |
+| 2 | Compresión sin contraste significativo = indeterminado | `evidencia_regimen = indeterminado`; nunca se adjudica la base por defecto | `test_regimen_separado_de_columna_y_direccion` |
+| 3 | Contraste de régimen independiente de la selección | El coordinador genera 8 réplicas aparte (misma fuente, innovaciones nuevas) que el detector no ve; el contraste para adjudicar usa sólo ésas. El de la misma muestra queda como `p_regimen_diagnostico` | mismo test (sin contraste independiente queda indeterminado aunque el diagnóstico dé p bajo) |
+| 4 | Régimen plantado vs. observado tras modificar la trayectoria | `plantar` calcula los pesos por punto fijo sobre el mundo ya plantado (hasta 10 iteraciones; registra `convergio` y `sesiones_distintas`). `confusion_regimen` da la matriz plantado × filtro observado por fuente, sólo en sesiones con eventos de la base | `test_plantar_regimen_por_punto_fijo...`, `test_matriz_de_confusion_de_regimen` |
+| 5 | D0830 lunes no es expresable en V1 | Pasa a `fuera` (`F_D0830_ES_cont_lunes`): `admitir` de `proponer.py` sólo acepta `mov` sin filtro, reloj NY y cont/rev; la composición agrega únicamente el filtro de compresión 0,75 | `test_lunes_queda_fuera_de_la_gramatica_v1` |
+| 6 | Registrar por separado ausencia, insuficiencia, falta de variabilidad y exclusiones | `estado_columnas`: sin_eventos / insuficiente / sin_variabilidad / elegible por columna y nivel; `exclusiones`: sesiones totales, en bloques DESC y con ATR20 previo finito, por instrumento | `test_estado_de_columnas_por_separado`, integración |
+| 7 | No dar HRV por inactiva | Se mantiene y se mide su frecuencia en cada mundo (`ops_compresion`, `estado_verdad`). El diagnóstico de abajo le da 8 operaciones por instrumento con 2 réplicas, así que con 8 podría ser elegible: la afirmación de la v1 era apresurada | — |
+| 8–9 | Frontera V2 | Ver la enmienda en `OPUS_DETECTABILITY_FRONTIER_V2.md` (lectura por neto externo; C y D eligen el mismo ranking) | — |
+| 10 | Congelar y no lanzar | Congelado en este commit; no se lanzó nada ni se tocó la calibración de Astra | 21 tests |
+
+**Detectores intercambiables (para la propuesta de Astra).** `mundo_evaluacion(..., detectores={nombre: f(M, N, familias)})` corre varios detectores sobre las mismas matrices anonimizadas y adjudica cada uno por separado; por defecto sólo el actual («C»). `familias_anonimas` da a cada columna una etiqueta de familia (misma exposición, sentido y régimen, distinto instrumento) numerada por orden de aparición en el orden permutado: no revela nombres, ventanas ni la verdad. En el manifiesto V1 todas las familias son de 2 columnas (ES y NQ).
+
+**Diagnóstico de la v2 (2 réplicas, intensidad 2, un mundo por fuente de compresión cont; no es resultado):**
+
+| Fuente | Sesiones con evento base | Plantado y observado | Plantado, no observado | Observado, no plantado | Iteraciones |
+|---|---|---|---|---|---|
+| D0830 ES compresión | 79 | 3 | 0 | 0 | 5 |
+| D0830 NQ compresión | 69 | 4 | 0 | 0 | 5 |
+| HRV ES compresión | 52 | 8 | 0 | 0 | 6 |
+| HRV NQ compresión | 45 | 8 | 0 | 0 | 5 |
+| LNY ES compresión | 180 | 19 | 0 | 0 | 4 |
+| LNY NQ compresión | 132 | 16 | 0 | 0 | 4 |
+
+Tras el punto fijo, el régimen plantado y el filtro que ve la regla coinciden en todas las sesiones con evento. Sin el punto fijo (v1) se plantaba con el régimen del mundo original. El costo sube a unos 10–12 s por mundo con 2+1 réplicas en esta PC.
 
 ## Insumos y su identidad
 
@@ -47,24 +78,23 @@ Cada fila guarda columna, id, grupo, instrumento, exposición (t0, t1, u, entrad
 |---|---|---|---|
 | nulo | sin fuente | — | — |
 | propuesta | 24, una por columna: misma ventana, instrumento, sentido y régimen | exactamente una; si no es única, `Incompatible` | — |
-| no_propuesta (en la gramática V1, fuera del manifiesto) | AEU ES rev y AEU NQ cont (descartadas por presupuesto en el registro); D0830 ES cont sólo los lunes | ninguna | base con la misma ventana, instrumento y sentido |
-| fuera (no expresable en V1) | HRV ES cont en expansión (ATR5 > 1,25 ATR20); D0830 NQ cont si la sesión anterior subió; D0830 ES volatilidad sin dirección | ninguna | igual que arriba; la fuente sin dirección no tiene aproximación |
+| no_propuesta (la genera la gramática V1, fuera del manifiesto) | AEU ES rev y AEU NQ cont (admitidas y descartadas por presupuesto en el registro) | ninguna | base con la misma ventana, instrumento y sentido |
+| fuera (la gramática V1 no la genera) | D0830 ES cont sólo los lunes; HRV ES cont en expansión (ATR5 > 1,25 ATR20); D0830 NQ cont si la sesión anterior subió; D0830 ES volatilidad sin dirección | ninguna | igual que arriba; la fuente sin dirección no tiene aproximación |
 
 - **La aproximación nunca cuenta como acierto.** Se informa aparte, como «aproximación».
 - **No se imputa dirección** a la fuente que no la define: su error de sentido queda «no aplica».
 - **Operaciones de compresión = operaciones de la base.** Cada operación de compresión debe ser la misma operación de su base, y se verifica en cada contraste. En el piloto se cumplió en las 12 columnas de compresión.
 - **Las dos definiciones de régimen coinciden en el 99,8 %.** El generador calcula el ATR por bloque DESC y el coordinador de forma continua. Coincidieron en 1.678 de 1.682 sesiones con eventos base del piloto; el test exige al menos 95 %.
-- **Casos sin eventos.** Una columna con menos de 30 operaciones no es elegible. Si es la verdadera, el mundo cuenta como «propuesta, no activa» y queda en el denominador; nunca se trata como un cero económico.
+- **Casos sin eventos.** Una columna con menos de 30 operaciones no es elegible. Si es la verdadera, el mundo cuenta como «propuesta, no activa» y queda en el denominador; nunca se trata como un cero económico. El motivo se registra aparte: sin eventos, insuficiente o sin variabilidad.
 - **Reglas equivalentes.** Si dos columnas dan exactamente el mismo z, es un empate. Un empate que incluye la verdad se informa como «empate», no como acierto.
 
 ## Qué se registra por mundo
 
-- **Pasos:** fuente, clase, representable (propuesta o no_propuesta), propuesta, activa (la columna verdadera tiene al menos 30 operaciones), elegida (conjunto empatado con ids originales) y confirmada (p ≤ α).
-- **Resultado:** correcta / correcta_sin_regimen / incorrecta / aproximación / empate / falso / abstención.
-- **Errores por separado:** de instrumento, de exposición, de sentido (None si la fuente no tiene dirección) y de régimen.
-- **Contraste de régimen:** z, p, régimen afirmado y p del contraste.
-- **Recuperar el sentido y recuperar el régimen son preguntas distintas.** Se afirma compresión sólo si se elige una columna de compresión y su contraste con el complemento da p ≤ 0,05. En cualquier otro caso se afirma la base.
-- **Diagnóstico, fuera del detector:** el z de las 24 columnas en orden del mapa, para comparar cada regla condicionada con su base sobre los mismos mundos (pareado).
+- **Pasos:** fuente, clase, representable (propuesta o no_propuesta), propuesta, activa (`estado_verdad` = elegible), elegida (conjunto empatado con ids originales) y confirmada (p ≤ α). Por nivel y por detector.
+- **Resultado:** exacta / parcial / incorrecta / aproximación / empate / falso / abstención.
+- **Por separado:** columna exacta, error de instrumento, error de exposición, recupera mecanismo, recupera dirección (None sin dirección), evidencia de régimen (base_elegida / compresion_confirmada / indeterminado) y régimen contra la verdad (consistente / recuperado / no_recuperado / indeterminado / error).
+- **Contraste de régimen:** p sobre réplicas independientes (adjudica) y p sobre la misma muestra (diagnóstico del sesgo).
+- **Estados y exclusiones:** estados de las 24 columnas, estado y operaciones de la verdad, de la base y de la compresión; exclusiones por instrumento; matriz de confusión del régimen; convergencia del punto fijo por réplica.
 
 **No medido** (el manifiesto no permite distinguirlo):
 - Si el generador consideró y descartó las fuentes «fuera»: el registro sólo lista plantillas que vio.
@@ -72,7 +102,7 @@ Cada fila guarda columna, id, grupo, instrumento, exposición (t0, t1, u, entrad
 
 ## Diseño
 
-- **Mundos:** los del banco DR (`banco_dr.mundo`, régimen amplio). Cada mundo de evaluación apila 8 réplicas nuevas de 958 sesiones. Los niveles 2, 4 y 8 réplicas son prefijos del mismo mundo, igual que en Frontera V2.
+- **Mundos:** los del banco DR (`banco_dr.mundo`, régimen amplio). Cada mundo de evaluación apila 8 réplicas nuevas de 958 sesiones para la selección y 8 aparte para el contraste de régimen. Los niveles 2, 4 y 8 réplicas son prefijos del mismo mundo, igual que en Frontera V2.
 - **Calibración (semillas propias, antes de la corrida principal):** por exposición e instrumento (6 casos × 20 mundos), la intensidad que da una mediana de z = 3 en la columna verdadera base con 8 réplicas, medida por un oráculo que conoce la columna. Se miden intensidades, no rentabilidades de la búsqueda.
 - **Intensidades:** 0,5×, 1× y 2× la calibrada.
 
@@ -80,16 +110,16 @@ Cada fila guarda columna, id, grupo, instrumento, exposición (t0, t1, u, entrad
 |---|---|---|---|---|
 | nulo | 1 | 300 | — | 300 |
 | propuesta | 24 | 8 | 3 | 576 |
-| no_propuesta | 3 | 20 | 1× | 60 |
-| fuera | 3 | 20 | 1× | 60 |
+| no_propuesta | 2 | 20 | 1× | 40 |
+| fuera | 4 | 20 | 1× | 80 |
 | **Total** | | | | **996** (+120 de calibración) |
 
 ## Multiplicidad
 
 - **Por mundo:**
   - Una prueba de familia sobre la búsqueda completa: el máximo entre hasta 24 columnas elegibles, en los dos sentidos. El nulo de signos controla el error de familia. α = 0,05 principal y 0,01 secundario; 999 sorteos, p mínimo 0,001.
-  - Además, como mucho un contraste de régimen condicional (α = 0,05).
-- **Sesgo de selección en el contraste.** Se contrasta sobre los mismos datos en que se eligió la columna, lo que sesga hacia confirmar compresión. Su tasa real se mide con los mundos cuya verdad es base: es la tasa de error de régimen.
+  - Además, como mucho un contraste de régimen condicional (α = 0,05), sobre réplicas que la selección no vio: no hereda el sesgo de selección.
+- **Sesgo de selección del contraste en la misma muestra:** se mide (p diagnóstico contra p independiente en los mismos mundos), no se usa para adjudicar.
 - **Entre mundos:** no hay multiplicidad. Son réplicas de evaluación. Intervalos de Clopper-Pearson al 95 %.
 
 ## Potencia (antes de calibrar)
@@ -102,7 +132,7 @@ Operaciones esperadas por columna con 8 réplicas, del piloto sin señal:
 | HRV | ≈ 300 | ≈ 220 | ≈ 18 | ≈ 12 |
 | LNY | ≈ 520 | ≈ 600 | ≈ 70 | ≈ 45 |
 
-- **HRV en compresión no llega a 30 operaciones ni con 8 réplicas.** Esas 2 columnas, ES y NQ en los dos sentidos (4 fuentes propuestas), quedarán como «propuesta, no activa» en todos los niveles. Se informa así, no como fallo del detector.
+- **HRV en compresión puede quedar justo en el borde de elegibilidad.** El piloto sin señal dio unas 12–18 operaciones con 8 réplicas; el diagnóstico v2 con señal plantada, 8 con 2 réplicas. Se mide en cada mundo; si no es elegible, cuenta como «propuesta, no activa», no como fallo del detector.
 - **La compresión es rara en el banco.** Cae en el 7,5 % de los eventos base (126 de 1.682), así que con 1 réplica ninguna columna de compresión es elegible.
 - **Umbral del máximo.** Con unas 16 a 20 columnas elegibles, correlacionadas por pares cont/rev, el z que exige el máximo al 5 % es de 2,7 a 2,9.
 - **Potencia esperada.** Con la mediana del oráculo en 3, la potencia de elegir y confirmar la columna exacta debería rondar el 50–60 % a 1×, ser casi nula a 0,5× y casi total a 2×.
@@ -112,21 +142,22 @@ Operaciones esperadas por columna con 8 réplicas, del piloto sin señal:
 ## Costo
 
 - Piloto: 4 réplicas y 24 reglas tardaron 8–10 s por mundo en esta PC, así que 8 réplicas tardan unos 18 s.
-- Corrida: 996 mundos × 18 s ≈ 5 h en un proceso, 2,5 h con 2 procesos locales, o unos 20 minutos en Kaggle (2 cuentas secundarias, 10 kernels).
+- Corrida: con las 8 réplicas de régimen el costo casi se duplica, unos 35 s por mundo. 996 mundos ≈ 10 h en un proceso, o unos 40 minutos en Kaggle (2 cuentas secundarias, 10 kernels). Cada detector extra suma poco (la medición domina).
 - La calibración agrega unos 3 minutos en Kaggle.
 - Memoria: menos de 2 GB por proceso.
 
 ## Discrepancias e incompatibilidades a informar a Astra
 
 1. Ninguna incompatibilidad en el manifiesto: los hashes coinciden, el mapa queda completo y la equivalencia de régimen es del 99,8 %.
-2. El banco sintético casi no produce compresión. HRV en compresión queda inactiva y D0830/LNY en compresión sólo son elegibles desde 4–8 réplicas. Es una limitación de representación del banco, no del manifiesto.
+2. El banco sintético produce poca compresión: D0830/LNY en compresión sólo son elegibles desde 4–8 réplicas y HRV queda en el borde. Es una limitación de representación del banco, no del manifiesto.
 3. `eventos_de` sólo opera en bloques DESC de A5 (7 de cada 12 sesiones) y reinicia el ATR en cada bloque. Las primeras 20 sesiones de cada bloque no generan eventos.
-4. El contraste de régimen sobre la misma muestra está sesgado. El plan lo mide en lugar de suponerlo.
+4. El contraste de régimen sobre la misma muestra está sesgado. En la v2 se adjudica con réplicas independientes y el sesgo se mide.
+5. El régimen depende de sesiones anteriores, que el plantado modifica. La v2 usa punto fijo; si alguna réplica no converge en 10 iteraciones, queda registrada y se reporta aparte.
 
 ## Código y reproducción
 
 - `edgelab/discovery/evaluador_fuentes.py`: cargar, mapa, fuentes, plantar, medir, detectar, contraste y adjudicar.
-- `tests/research/test_evaluador_fuentes.py`, 14 tests:
+- `tests/research/test_evaluador_fuentes.py`, 21 tests (los 14 de la v1 adaptados, más regresiones v2, estados, matriz de confusión, punto fijo, lunes fuera de la gramática, familias anónimas y detectores enchufables):
   - hash y alteración del manifiesto, y mapa intercalado;
   - filtro sin equivalencia;
   - recuperación con respuesta conocida;

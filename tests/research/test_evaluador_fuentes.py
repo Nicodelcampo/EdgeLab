@@ -62,7 +62,7 @@ def test_mapa_verdad_ex_ante():
                 regimen="compresion")
     v = E.mapa_verdad(prop, f)
     assert f[v["verdad"]]["id"] == "g_NQ_compresion_rev" and v["aproximacion"] is None
-    lunes = dict(prop, clase="no_propuesta", regimen="lunes", lado="cont", inst="ES")
+    lunes = dict(prop, clase="fuera", regimen="lunes", lado="cont", inst="ES")
     v = E.mapa_verdad(lunes, f)
     assert v["verdad"] is None and f[v["aproximacion"]]["id"] == "g_ES_base_cont"
     assert E.mapa_verdad(dict(lunes, clase="fuera", lado=None), f)["aproximacion"] is None
@@ -129,12 +129,12 @@ def test_detector_no_depende_de_la_verdad():
     fb = dict(fa, lado="rev")
     ra = E.adjudicar(s1, pi, f, fa, E.mapa_verdad(fa, f), None, .05, .05)
     rb = E.adjudicar(s1, pi, f, fb, E.mapa_verdad(fb, f), None, .05, .05)
-    assert ra["resultado"] == "correcta" and rb["resultado"] == "incorrecta" and rb["error_sentido"]
+    assert ra["resultado"] == "exacta" and rb["resultado"] == "incorrecta" and rb["recupera_direccion"] is False
 
 
-def _adj(f, col, fuente, p=.01, regimen=None, cols=None):
+def _adj(f, col, fuente, p=.01, regimen=None, cols=None, diag=None):
     s = dict(cols=cols if cols is not None else [col], z=3., p=p, elegibles=8)
-    return E.adjudicar(s, np.arange(8), f, fuente, E.mapa_verdad(fuente, f), regimen, .05, .05)
+    return E.adjudicar(s, np.arange(8), f, fuente, E.mapa_verdad(fuente, f), regimen, .05, .05, diag)
 
 
 def test_clasificaciones_con_respuesta_conocida():
@@ -143,33 +143,103 @@ def test_clasificaciones_con_respuesta_conocida():
     base = dict(id="s", clase="propuesta", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
                 regimen="base")
     comp = dict(base, regimen="compresion")
-    assert _adj(f, col["g_ES_base_cont"], base)["resultado"] == "correcta"
+    r = _adj(f, col["g_ES_base_cont"], base)
+    assert r["resultado"] == "exacta" and r["columna_exacta"] and r["regimen_vs_verdad"] == "consistente"
     assert _adj(f, col["g_ES_base_cont"], base, p=.2)["resultado"] == "abstencion"
     r = _adj(f, col["g_NQ_base_cont"], base)
-    assert r["resultado"] == "incorrecta" and r["error_instrumento"] and not r["error_sentido"]
+    assert r["resultado"] == "incorrecta" and r["error_instrumento"] and r["recupera_direccion"]
     r = _adj(f, col["g_ES_base_rev"], base)
-    assert r["resultado"] == "incorrecta" and r["error_sentido"] and not r["error_instrumento"]
-    # verdad en compresión: elegir la columna de compresión sin contraste significativo no recupera el régimen
-    r = _adj(f, col["g_ES_compresion_cont"], comp, regimen=dict(p=.4))
-    assert r["resultado"] == "correcta_sin_regimen" and r["error_regimen"] and r["columna_exacta"]
-    assert _adj(f, col["g_ES_compresion_cont"], comp, regimen=dict(p=.01))["resultado"] == "correcta"
-    # verdad en la base: elegir compresión con contraste significativo es error de régimen, no de sentido
-    r = _adj(f, col["g_ES_compresion_cont"], base, regimen=dict(p=.01))
-    assert r["resultado"] == "correcta_sin_regimen" and r["error_regimen"] and not r["error_sentido"]
-    # verdad en compresión y elegir la base: sentido bien, régimen mal
-    r = _adj(f, col["g_ES_base_cont"], comp)
-    assert r["resultado"] == "correcta_sin_regimen" and not r["error_sentido"]
+    assert r["resultado"] == "incorrecta" and r["recupera_direccion"] is False and r["recupera_mecanismo"]
     nulo = dict(id="nulo", clase="nulo")
     assert _adj(f, 0, nulo)["resultado"] == "falso" and _adj(f, 0, nulo, p=.3)["resultado"] == "abstencion"
-    fuera = dict(base, clase="no_propuesta", regimen="lunes")
+    fuera = dict(base, clase="fuera", regimen="lunes")
     r = _adj(f, col["g_ES_base_cont"], fuera)
-    assert r["resultado"] == "aproximacion" and not r["propuesta"]
+    assert r["resultado"] == "aproximacion" and not r["propuesta"] and r["columna_exacta"] is None
     assert _adj(f, col["g_ES_base_rev"], fuera)["resultado"] == "incorrecta"
     sin_dir = dict(base, clase="fuera", lado=None, regimen="sin_direccion")
     r = _adj(f, col["g_ES_base_cont"], sin_dir)
-    assert r["resultado"] == "incorrecta" and r["error_sentido"] is None and r["error_regimen"] is None
+    assert r["resultado"] == "incorrecta" and r["recupera_direccion"] is None and r["regimen_vs_verdad"] is None
     r = _adj(f, 0, base, cols=[col["g_ES_base_cont"], col["g_NQ_base_cont"]])
     assert r["resultado"] == "empate" and r["empate_con_verdad"]
+
+
+def test_regresion_caso_de_astra_otra_columna_nunca_es_exacta():
+    """Verdad base/cont; elegida compresión/cont con p familiar 0,002 y contraste de régimen 0,60. La v1 lo daba por
+    correcto; la v2: parcial, columna no exacta, régimen indeterminado (no se adjudica la base)."""
+    f = _filas_sinteticas()
+    col = {x["id"]: x["col"] for x in f}
+    base = dict(id="s", clase="propuesta", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
+                regimen="base")
+    r = _adj(f, col["g_ES_compresion_cont"], base, p=.002, regimen=dict(p=.60))
+    assert r["resultado"] == "parcial" and r["columna_exacta"] is False
+    assert r["evidencia_regimen"] == "indeterminado" and r["regimen_vs_verdad"] == "indeterminado"
+    assert r["recupera_mecanismo"] and r["recupera_direccion"]
+
+
+def test_regimen_separado_de_columna_y_direccion():
+    f = _filas_sinteticas()
+    col = {x["id"]: x["col"] for x in f}
+    base = dict(id="s", clase="propuesta", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
+                regimen="base")
+    comp = dict(base, regimen="compresion")
+    c = col["g_ES_compresion_cont"]
+    r = _adj(f, c, comp, regimen=dict(p=.4))
+    assert r["resultado"] == "exacta" and r["evidencia_regimen"] == "indeterminado" and r["regimen_vs_verdad"] == "indeterminado"
+    r = _adj(f, c, comp, regimen=dict(p=.01))
+    assert r["resultado"] == "exacta" and r["regimen_vs_verdad"] == "recuperado"
+    r = _adj(f, c, base, regimen=dict(p=.01))
+    assert r["resultado"] == "parcial" and r["regimen_vs_verdad"] == "error"
+    r = _adj(f, col["g_ES_base_cont"], comp)
+    assert r["resultado"] == "parcial" and r["regimen_vs_verdad"] == "no_recuperado" and r["columna_exacta"] is False
+    # sin contraste independiente (None) la compresión elegida queda indeterminada aunque el diagnóstico dé p bajo
+    r = _adj(f, c, comp, regimen=None, diag=dict(p=.001))
+    assert r["evidencia_regimen"] == "indeterminado" and r["p_regimen_diagnostico"] == .001
+
+
+def test_estado_de_columnas_por_separado():
+    M = np.zeros((50, 4)); N = np.zeros((50, 4))
+    N[:10, 1] = 1; M[:10, 1] = 1.
+    N[:, 2] = 1
+    N[:, 3] = 1; M[:, 3] = np.r_[np.ones(25), -np.ones(25)]
+    assert E.estado_columnas(M, N, 30) == ["sin_eventos", "insuficiente", "sin_variabilidad", "elegible"]
+
+
+def test_matriz_de_confusion_de_regimen():
+    w = np.array([1, 1, 0, 0, 1, 0.])
+    Nb = np.array([1, 1, 1, 1, 0, 1.])
+    Nc = np.array([1, 0, 1, 0, 1, 0.])
+    assert E.confusion_regimen(w, Nb, Nc) == dict(sesiones_base=5, pc=1, p_=1, _c=1, __=2)
+
+
+def _mundo_paseo(S=60, seed=0):
+    rng = np.random.default_rng(seed)
+    vol = np.repeat(rng.choice([.2, 1.], size=S // 10), 10)[:, None]
+    c = 4000 + np.cumsum(rng.normal(0, 1, (S, 1380)) * vol, axis=1) + np.cumsum(rng.normal(0, 5, S))[:, None]
+    c = np.rint(c * 4) / 4
+    o = np.concatenate([c[:, :1], c[:, :-1]], 1)
+    z1 = np.stack([o, np.maximum(o, c) + .25, np.minimum(o, c) - .25, c], -1)
+    return np.stack([z1, z1.copy()])
+
+
+def test_plantar_regimen_por_punto_fijo_sobre_la_trayectoria_plantada():
+    z = _mundo_paseo()
+    fu = dict(id="x", clase="propuesta", inst="ES", ventana=("08:30", "08:35", "08:35", "09:25"), lado="cont",
+              regimen="compresion")
+    out, et = E.plantar(z, None, fu, 3., np.random.default_rng(1))
+    assert et["convergio"] and et["sesiones_distintas"] == 0
+    assert np.array_equal(E.pesos("compresion", out, 0, None, None), et["pesos"])
+    assert 0 < et["pesos"].sum() < len(et["pesos"])
+    quietas = et["pesos"] == 0
+    assert np.array_equal(out[0, quietas], z[0, quietas]) and np.array_equal(out[1], z[1])
+
+
+@hay_manifiesto
+def test_lunes_queda_fuera_de_la_gramatica_v1():
+    f = E.mapa(E.cargar(CARPETA, SHA))
+    fu = {x["id"]: x for x in E.fuentes_de_prueba(f)}
+    assert fu["F_D0830_ES_cont_lunes"]["clase"] == "fuera"
+    assert {x["clase"] for x in fu.values() if x["id"].startswith("NP_")} == {"no_propuesta"}
+    assert sum(x["clase"] == "propuesta" for x in fu.values()) == 24
 
 
 def test_contraste_regimen_compara_con_el_complemento():
@@ -235,7 +305,7 @@ def test_integracion_cadena_completa_en_mundo_sintetico():
     Mp, Np, pi = E.anonimizar(M, N, np.random.default_rng(11))
     s = E.detectar(Mp, Np, 199, 1, 30)
     r = E.adjudicar(s, pi, f, fu["P_D0830_ES_base_cont"], E.mapa_verdad(fu["P_D0830_ES_base_cont"], f), None, .05, .05)
-    assert r["resultado"] == "correcta" and r["columna_exacta"]
+    assert r["resultado"] == "exacta" and r["columna_exacta"]
     acuerdo, total = 0, 0
     for c in range(24):
         if f[c]["regimen"] == "compresion":
@@ -247,3 +317,39 @@ def test_integracion_cadena_completa_en_mundo_sintetico():
             acuerdo += int(((N[:, c] > 0) == w)[s_].sum())
             total += int(s_.sum())
     assert acuerdo / total >= .95
+
+
+@hay_manifiesto
+@pytest.mark.skipif(not DATOS.exists(), reason="sin datos m1nt8 locales")
+def test_integracion_mundo_evaluacion_registro_completo():
+    from edgelab.discovery import recuperacion_dr2 as X
+    f = E.mapa(E.cargar(CARPETA, SHA))
+    X._acelerar()
+    datos = X.preparar(str(DATOS))
+    fu = {x["id"]: x for x in E.fuentes_de_prueba(f)}
+    r = E.mundo_evaluacion(datos, f, fu["P_D0830_ES_compresion_cont"], 2., [20261218, 1], (1, 2), 1, 99, 5, 30, .05, .05)
+    assert r["version"] == E.VERSION and set(r["niveles"]) == {"1", "2"}
+    assert set(r["niveles"]["2"]["detectores"]) == {"C"} and r["niveles"]["2"]["detectores"]["C"]["version"] == E.VERSION
+    assert all(p["convergio"] for p in r["plantado"]) and len(r["plantado"]) == 3
+    assert r["confusion"]["sesiones_base"] == r["niveles"]["2"]["ops_base"]
+    assert r["exclusiones"]["ES"]["medibles"] <= r["exclusiones"]["ES"]["desc"] <= r["exclusiones"]["ES"]["sesiones"]
+    n2 = r["niveles"]["2"]
+    assert sum(n2["estados"].values()) == 24 and n2["estado_verdad"] in ("sin_eventos", "insuficiente", "sin_variabilidad", "elegible")
+    assert r["ops_regimen"]["compresion"] <= r["ops_regimen"]["base"]
+    json.dumps(r)
+
+
+def test_familias_anonimas_y_detectores_enchufables():
+    f = _filas_sinteticas()
+    pi = np.random.default_rng(3).permutation(len(f))
+    fam = E.familias_anonimas(f, pi)
+    assert fam[0] == 0 and sorted(set(fam)) == list(range(len(set(fam))))
+    for i in range(len(f)):
+        for j in range(len(f)):
+            a, b = f[int(pi[i])], f[int(pi[j])]
+            misma = (a["exposicion"], a["lado"], a["regimen"]) == (b["exposicion"], b["lado"], b["regimen"])
+            assert (fam[i] == fam[j]) == misma
+    assert all(sum(x == k for x in fam) == 2 for k in set(fam))  # ES y NQ: familias de dos
+    M = np.random.default_rng(0).normal(size=(80, len(f))); N = np.ones_like(M)
+    d = E.detector_actual(99, 5, 30)
+    assert d(M, N, fam) == E.detectar(M, N, 99, 5, 30)

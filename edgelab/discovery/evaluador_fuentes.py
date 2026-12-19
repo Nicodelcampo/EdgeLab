@@ -11,7 +11,13 @@ Cuatro procesos que no comparten información:
 4. Adjudicación: `adjudicar` vuelve a los ids originales fuera del detector y clasifica contra la verdad.
    `contraste_regimen` usa la estructura pública del manifiesto (qué columna es la base de cuál), nunca la verdad.
 
-Nada de esto lee datos económicos reales, REP ni HOLDOUT: sólo mundos sintéticos del banco."""
+Nada de esto lee datos económicos reales, REP ni HOLDOUT: sólo mundos sintéticos del banco.
+
+Versión 2 (enmienda tras la auditoría de Astra, 2026-12-18): recuperación de columna exacta, de mecanismo, de dirección y
+evidencia de régimen por separado; compresión sin contraste significativo = régimen indeterminado; contraste de régimen
+sobre réplicas que el detector no vio (el de la misma muestra queda como diagnóstico del sesgo); régimen plantado por
+punto fijo sobre la trayectoria ya modificada y matriz de confusión contra el filtro observado; D0830 de los lunes
+fuera de la gramática V1; estados de columna y exclusiones de medición por separado."""
 from __future__ import annotations
 
 import hashlib
@@ -24,6 +30,7 @@ from edgelab.discovery import frontera as FR, recuperacion_dr as R, recuperacion
 from edgelab.discovery.scan import cell_z, max_null, p_value
 
 INSTRUMENTOS = ("ES", "NQ")
+VERSION = "evaluador_fuentes_v2"
 
 
 class Incompatible(ValueError):
@@ -142,9 +149,10 @@ def pesos(regimen, z, a, fechas, rng):
 
 def fuentes_de_prueba(filas):
     """Fuentes fijadas ex ante. `propuesta`: una por columna del manifiesto (misma exposición, instrumento, sentido y
-    régimen). `no_propuesta`: expresables en la gramática V1 pero fuera del manifiesto (AEU, descartada por presupuesto
-    en el registro; D0830 sólo los lunes). `fuera`: no expresables en la gramática V1 (régimen de expansión, condición
-    en la sesión anterior, volatilidad sin dirección)."""
+    régimen). `no_propuesta`: las genera la gramática V1 pero no entraron al manifiesto (AEU: admitida por `admitir` de
+    proponer.py y descartada por presupuesto en el registro). `fuera`: la gramática V1 no las genera (sólo admite
+    `mov` sin filtro, reloj NY, cont/rev, más el filtro de compresión 0,75 que agrega la composición): D0830 sólo los
+    lunes, régimen de expansión, condición en la sesión anterior y volatilidad sin dirección."""
     out = [dict(id="nulo", clase="nulo")]
     for f in filas:
         t0, t1, _, e, s, _ = f["exposicion"]
@@ -158,7 +166,7 @@ def fuentes_de_prueba(filas):
              lado="rev", regimen="base"),
         dict(id="NP_AEU_NQ_cont", clase="no_propuesta", inst="NQ", ventana=("apertura", "02:00", "02:00", "06:00"),
              lado="cont", regimen="base"),
-        dict(id="NP_D0830_ES_cont_lunes", clase="no_propuesta", inst="ES", ventana=v(d0830_es), lado="cont",
+        dict(id="F_D0830_ES_cont_lunes", clase="fuera", inst="ES", ventana=v(d0830_es), lado="cont",
              regimen="lunes"),
         dict(id="F_HRV_ES_cont_expansion", clase="fuera", inst="ES", ventana=v(hrv_es), lado="cont",
              regimen="expansion"),
@@ -188,24 +196,47 @@ def mapa_verdad(fuente, filas):
     return dict(verdad=None, aproximacion=ap[0] if len(ap) == 1 else None)
 
 
-def plantar(z, fechas, fuente, intensidad, rng):
+def plantar(z, fechas, fuente, intensidad, rng, iteraciones=None):
     """Mundo con la fuente plantada: tras el movimiento t0→t1 del instrumento, presión en su sentido (continuación) o
     en contra (reversión) que empieza después de la entrada y decae dentro de la ventana entrada→salida, con peso por
-    sesión según el régimen. Devuelve el mundo y la etiqueta; la etiqueta nunca entra en el mundo."""
+    sesión según el régimen. Devuelve el mundo y la etiqueta; la etiqueta nunca entra en el mundo.
+
+    El régimen depende de sesiones anteriores, que el propio plantado modifica. Por eso el peso se calcula por punto
+    fijo sobre la trayectoria ya plantada: se planta con los pesos del mundo original, se recalculan sobre el mundo
+    plantado y se vuelve a plantar desde el original con la misma corriente de azar, hasta que los pesos no cambien o
+    se agoten `iteraciones` (por defecto 10). La etiqueta registra si convergió y cuántas sesiones quedaron distintas."""
     if fuente["clase"] == "nulo" or intensidad == 0:
-        return z, dict(fuente=fuente["id"], intensidad=0.)
+        return z, dict(fuente=fuente["id"], intensidad=0., pesos=None)
+    iteraciones = 10 if iteraciones is None else iteraciones
     a = INSTRUMENTOS.index(fuente["inst"])
     t0, t1, e, s = fuente["ventana"]
     desde = 0 if t0 == "apertura" else minuto(t0) + 1
     corte, ke, ks = minuto(t1) + 1, minuto(e), minuto(s)
     largo = ks - ke
-    w = pesos(fuente["regimen"], z, a, fechas, rng)
-    if fuente["regimen"] == "sin_direccion":
-        w = w * rng.choice([-1., 1.], size=len(w))
+    signos = rng.choice([-1., 1.], size=z.shape[1]) if fuente["regimen"] == "sin_direccion" else 1.
+    semilla = int(rng.integers(2 ** 62))
     signo = -1 if fuente["lado"] == "rev" else 1
-    out = R.plantar(z, intensidad * w, rng, corte=corte, desde=desde, retraso=(ke - corte + 1, ke - corte + 6),
-                    duracion=(largo / 4, largo / 2), signo=signo, activos=(a,), largo=largo)
-    return out, dict(fuente=fuente["id"], intensidad=float(intensidad), sesiones_activas=float(np.mean(w != 0)))
+    w = pesos(fuente["regimen"], z, a, fechas, rng)
+    for k in range(iteraciones):
+        out = R.plantar(z, intensidad * w * signos, np.random.default_rng(semilla), corte=corte, desde=desde,
+                        retraso=(ke - corte + 1, ke - corte + 6), duracion=(largo / 4, largo / 2), signo=signo,
+                        activos=(a,), largo=largo)
+        w2 = pesos(fuente["regimen"], out, a, fechas, rng)
+        if np.array_equal(w2, w):
+            break
+        w = w2
+    distintas = int((pesos(fuente["regimen"], out, a, fechas, rng) != w).sum())
+    return out, dict(fuente=fuente["id"], intensidad=float(intensidad), sesiones_activas=float(np.mean(w != 0)),
+                     iteraciones=k + 1, convergio=distintas == 0, sesiones_distintas=distintas, pesos=w)
+
+
+def confusion_regimen(w, Nbase, Ncomp):
+    """Régimen plantado (w > 0) contra el filtro de compresión que observó la regla (Ncomp > 0), sólo en sesiones con
+    eventos de la base. Claves: plantado_observado (pc = plantado y observado, p_ = plantado y no observado, ...)."""
+    s = Nbase > 0
+    pl, ob = (w > 0)[s], (Ncomp > 0)[s]
+    return dict(sesiones_base=int(s.sum()), pc=int((pl & ob).sum()), p_=int((pl & ~ob).sum()),
+                _c=int((~pl & ob).sum()), __=int((~pl & ~ob).sum()))
 
 
 # ---------------------------------------------------------------- 2. medición
@@ -226,6 +257,30 @@ def medir(mundos, filas):
         Ms.append(M)
         Ns.append(N)
     return np.concatenate(Ms), np.concatenate(Ns)
+
+
+def estado_columnas(M, N, minimo):
+    """Por columna, por separado: sin_eventos (0 operaciones), insuficiente (menos de `minimo`), sin_variabilidad
+    (operaciones suficientes pero suma de cuadrados nula: el detector no puede estandarizarla) o elegible."""
+    n, v = N.sum(0), (M ** 2).sum(0)
+    return ["sin_eventos" if x == 0 else "insuficiente" if x < minimo else "sin_variabilidad" if q == 0
+            else "elegible" for x, q in zip(n, v)]
+
+
+def exclusiones(mundos):
+    """Exclusiones de medición por instrumento: sesiones totales, sesiones en bloques DESC (las únicas que
+    `eventos_de` calcula) y, de ésas, con ATR20 previo finito (el resto no puede disparar ninguna regla)."""
+    G = X.B.G
+    out = {s: dict(sesiones=0, desc=0, medibles=0) for s in INSTRUMENTOS}
+    for g, z in mundos:
+        for a, s in enumerate(INSTRUMENTOS):
+            ctx = R.contexto(g, z[a])
+            ses = np.asarray(ctx["ses"], np.int64)
+            fil = list(G._historia_por_bloque(ses, *(np.asarray(ctx[k], float) for k in "hlc"), ("DESC",)))
+            out[s]["sesiones"] += len(np.unique(ses))
+            out[s]["desc"] += len(fil)
+            out[s]["medibles"] += sum(bool(np.isfinite(x[3]) and x[3] > 0) for x in fil)
+    return out
 
 
 # ---------------------------------------------------------------- 3. detector anónimo
@@ -255,7 +310,8 @@ def detectar(M, N, sorteos, semilla, minimo):
 
 def contraste_regimen(M, N, filas, col, sorteos, semilla):
     """Columna de compresión contra el complemento dentro de los eventos de su base (misma exposición, instrumento y
-    sentido). Base y subconjunto no son independientes; el complemento es disjunto. Estadístico: R medio por
+    sentido). Para la adjudicación se llama con M y N de réplicas que el detector no vio (independiente de la
+    selección); con la misma muestra de la selección sólo sirve como diagnóstico del sesgo. Base y subconjunto no son independientes; el complemento es disjunto. Estadístico: R medio por
     operación en compresión menos en el complemento; nulo: permutar la marca de compresión entre las sesiones con
     eventos de la base. Una cola (compresión mejor). Exige que cada operación de compresión sea la misma operación de
     la base (si no, la equivalencia falla y se informa)."""
@@ -277,17 +333,28 @@ def contraste_regimen(M, N, filas, col, sorteos, semilla):
                 dif_vs_base=float(r[comp].mean() - r.mean()))
 
 
-def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen):
-    """Clasifica un mundo. `salida` es lo que devolvió el detector (índices anónimos); `pi` los lleva al mapa. Los
-    pasos se registran por separado: representable, propuesta, activa (lo pone quien llama), elegida, confirmada, y
-    los errores de instrumento, exposición, sentido y régimen. Recuperar el sentido y recuperar el régimen son
-    preguntas distintas: el régimen afirmado es compresión sólo si se eligió una columna de compresión y su contraste
-    con el complemento da p ≤ `alfa_regimen`; si no, se afirma la base."""
+def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, regimen_diagnostico=None):
+    """Clasifica un mundo. `salida` es lo que devolvió el detector (índices anónimos); `pi` los lleva al mapa.
+    `regimen` es el contraste de la columna elegida sobre réplicas independientes de la selección (None si la elegida
+    es base); `regimen_diagnostico`, el de la misma muestra, sólo se registra.
+
+    Por separado:
+    - columna_exacta: la elegida es la columna verdadera (sólo fuentes propuestas). Ninguna otra columna cuenta.
+    - recupera_mecanismo: mismo instrumento y misma exposición (ventana); recupera_direccion: mismo sentido (None si
+      la fuente no define dirección).
+    - evidencia_regimen: base_elegida / compresion_confirmada (contraste independiente p ≤ `alfa_regimen`) /
+      indeterminado (compresión elegida sin contraste significativo: NO se adjudica la base).
+    - regimen_vs_verdad (sólo verdad base o compresión): consistente / recuperado / indeterminado / no_recuperado /
+      error.
+    resultado: abstencion, falso, empate, exacta, parcial (mecanismo y dirección bien, otra columna), incorrecta o
+    aproximacion (fuente no propuesta y se eligió la columna de mejor aproximación; nunca acierto)."""
     elegidas = [int(pi[a]) for a in salida["cols"]]
-    out = dict(fuente=fuente["id"], clase=fuente["clase"], representable=fuente["clase"] in ("propuesta", "no_propuesta"),
-               propuesta=fuente["clase"] == "propuesta", verdad=verdad["verdad"], aproximacion=verdad["aproximacion"],
-               elegidas=[filas[c]["id"] for c in elegidas], p=salida["p"], z=salida["z"], elegibles=salida["elegibles"],
-               empate=len(elegidas) > 1, confirma=bool(elegidas) and salida["p"] <= alfa)
+    out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"],
+               representable=fuente["clase"] in ("propuesta", "no_propuesta"), propuesta=fuente["clase"] == "propuesta",
+               verdad=verdad["verdad"], aproximacion=verdad["aproximacion"], elegidas=[filas[c]["id"] for c in elegidas],
+               p=salida["p"], z=salida["z"], elegibles=salida["elegibles"], empate=len(elegidas) > 1,
+               confirma=bool(elegidas) and salida["p"] <= alfa,
+               p_regimen_diagnostico=None if regimen_diagnostico is None else regimen_diagnostico["p"])
     if not out["confirma"]:
         out["resultado"] = "abstencion"
         return out
@@ -299,21 +366,120 @@ def adjudicar(salida, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen):
         out["empate_con_verdad"] = verdad["verdad"] in elegidas or verdad["aproximacion"] in elegidas
         return out
     c = filas[elegidas[0]]
-    afirmado = "compresion" if (c["regimen"] == "compresion" and regimen is not None
-                                and regimen["p"] <= alfa_regimen) else "base"
-    out.update(regimen_afirmado=afirmado, p_regimen=None if regimen is None else regimen["p"])
-    ventana = lambda f: (f["exposicion"][0], f["exposicion"][1], f["exposicion"][3], f["exposicion"][4])  # noqa: E731
+    ventana = (c["exposicion"][0], c["exposicion"][1], c["exposicion"][3], c["exposicion"][4])
+    out["columna_exacta"] = (elegidas[0] == verdad["verdad"]) if fuente["clase"] == "propuesta" else None
     out["error_instrumento"] = c["inst"] != fuente["inst"]
-    out["error_exposicion"] = ventana(c) != fuente["ventana"]
-    out["error_sentido"] = None if fuente["lado"] is None else c["lado"] != fuente["lado"]
-    out["error_regimen"] = (afirmado != fuente["regimen"]) if fuente["regimen"] in ("base", "compresion") else None
-    if fuente["clase"] == "propuesta":
-        exacta = elegidas[0] == verdad["verdad"]
-        if not (out["error_instrumento"] or out["error_exposicion"] or out["error_sentido"]):
-            out["resultado"] = "correcta" if not out["error_regimen"] else "correcta_sin_regimen"
-        else:
-            out["resultado"] = "incorrecta"
-        out["columna_exacta"] = exacta
+    out["error_exposicion"] = ventana != fuente["ventana"]
+    out["recupera_mecanismo"] = not (out["error_instrumento"] or out["error_exposicion"])
+    out["recupera_direccion"] = None if fuente["lado"] is None else c["lado"] == fuente["lado"]
+    if c["regimen"] == "base":
+        ev = "base_elegida"
     else:
-        out["resultado"] = "aproximacion" if elegidas[0] == verdad["aproximacion"] else "incorrecta"
+        ev = "compresion_confirmada" if (regimen is not None and regimen["p"] <= alfa_regimen) else "indeterminado"
+    out["evidencia_regimen"] = ev
+    out["p_regimen"] = None if regimen is None else regimen["p"]
+    vr = fuente.get("regimen")
+    if vr == "base":
+        out["regimen_vs_verdad"] = dict(base_elegida="consistente", compresion_confirmada="error",
+                                        indeterminado="indeterminado")[ev]
+    elif vr == "compresion":
+        out["regimen_vs_verdad"] = dict(base_elegida="no_recuperado", compresion_confirmada="recuperado",
+                                        indeterminado="indeterminado")[ev]
+    else:
+        out["regimen_vs_verdad"] = None
+    if out["columna_exacta"]:
+        out["resultado"] = "exacta"
+    elif fuente["clase"] != "propuesta" and elegidas[0] == verdad["aproximacion"]:
+        out["resultado"] = "aproximacion"
+    elif out["recupera_mecanismo"] and out["recupera_direccion"]:
+        out["resultado"] = "parcial"
+    else:
+        out["resultado"] = "incorrecta"
+    return out
+
+
+# ---------------------------------------------------------------- unidad de corrida (coordinador)
+
+def _columnas_de(fuente, filas):
+    """Base y compresión del manifiesto con la ventana, instrumento y sentido de la fuente (sentido cont si no define
+    dirección); (None, None) si la ventana no está en el manifiesto."""
+    if fuente["clase"] == "nulo":
+        return None, None
+    lado = fuente["lado"] or "cont"
+    cand = {f["regimen"]: f["col"] for f in filas if f["inst"] == fuente["inst"] and f["lado"] == lado
+            and (f["exposicion"][0], f["exposicion"][1], f["exposicion"][3], f["exposicion"][4]) == fuente["ventana"]}
+    return cand.get("base"), cand.get("compresion")
+
+
+def familias_anonimas(filas, pi):
+    """Etiqueta de familia por columna anonimizada: misma exposición, sentido y régimen (distinto instrumento). Sale
+    sólo del manifiesto; los números se asignan por orden de aparición en el orden permutado, así que no revelan
+    nombres, ventanas ni la verdad. Sólo la reciben los detectores que la declaran (ver `mundo_evaluacion`)."""
+    vistos, out = {}, []
+    for c in pi:
+        f = filas[int(c)]
+        out.append(vistos.setdefault((f["exposicion"], f["lado"], f["regimen"]), len(vistos)))
+    return out
+
+
+def detector_actual(sorteos, semilla, minimo):
+    """El detector de referencia con la interfaz común (M, N, familias) -> salida; ignora las familias."""
+    return lambda M, N, familias: detectar(M, N, sorteos, semilla, minimo)
+
+
+def mundo_evaluacion(datos, filas, fuente, intensidad, semilla, niveles, replicas_regimen, sorteos, semilla_detector,
+                     minimo, alfa, alfa_regimen, detectores=None):
+    """Un mundo de evaluación completo. El coordinador genera max(niveles) réplicas de selección y
+    `replicas_regimen` réplicas aparte (misma fuente y parámetros, innovaciones nuevas) que el detector nunca ve; la
+    medición corre las reglas; el detector recibe sólo prefijos anonimizados; el contraste de régimen usa las réplicas
+    aparte. Devuelve un registro JSON-serializable.
+
+    `detectores`: nombre -> función (M, N, familias) -> dict(cols, p, z, elegibles), todas sobre las mismas matrices
+    anonimizadas, para compararlas pareadas. Por defecto sólo el actual ("C"). `familias` son etiquetas anónimas
+    (`familias_anonimas`); la verdad, los nombres y las intensidades nunca llegan al detector."""
+    detectores = {"C": detector_actual(sorteos, semilla_detector, minimo)} if detectores is None else detectores
+    from collections import Counter
+    from edgelab.discovery import banco_dr as D
+    fl, xl, g, e = datos
+    rng = np.random.default_rng(semilla)
+    prm = D.sortear(rng, R.AMPLIO)
+
+    def replica():
+        return plantar(D.mundo(fl, xl, e, prm, rng), g, fuente, intensidad, rng)
+
+    sel = [replica() for _ in range(max(niveles))]
+    reg = [replica() for _ in range(replicas_regimen)]
+    M, N = medir([(g, z) for z, _ in sel], filas)
+    Mr, Nr = medir([(g, z) for z, _ in reg], filas)
+    verdad = mapa_verdad(fuente, filas)
+    b, c = _columnas_de(fuente, filas)
+    conf = None
+    if b is not None and c is not None and sel[0][1].get("pesos") is not None:
+        w = np.concatenate([et["pesos"] for _, et in sel])
+        conf = confusion_regimen(w, N[:, b], N[:, c])
+    S = len(g)
+    out = dict(version=VERSION, fuente=fuente["id"], clase=fuente["clase"], semilla=[int(x) for x in np.atleast_1d(semilla)],
+               intensidad=float(intensidad), prm={k: float(v) for k, v in prm.items()}, confusion=conf,
+               plantado=[{k: v for k, v in et.items() if k != "pesos"} for _, et in sel + reg],
+               exclusiones=exclusiones([(g, z) for z, _ in sel[:1]]), niveles={})
+    for n in niveles:
+        Mn, Nn = M[:n * S], N[:n * S]
+        Mp, Np, pi = anonimizar(Mn, Nn, np.random.default_rng([*np.atleast_1d(semilla), 7, n]))
+        fam = familias_anonimas(filas, pi)
+        dets = {}
+        for nombre, det in detectores.items():
+            s = det(Mp, Np, fam)
+            regimen = diag = None
+            if len(s["cols"]) == 1 and filas[int(pi[s["cols"][0]])]["regimen"] == "compresion":
+                col = int(pi[s["cols"][0]])
+                regimen = contraste_regimen(Mr, Nr, filas, col, sorteos, semilla_detector)
+                diag = contraste_regimen(Mn, Nn, filas, col, sorteos, semilla_detector)
+            dets[nombre] = adjudicar(s, pi, filas, fuente, verdad, regimen, alfa, alfa_regimen, diag)
+        est = estado_columnas(Mn, Nn, minimo)
+        r = dict(detectores=dets, sesiones=int(n * S), estados=dict(Counter(est)),
+                 estado_verdad=None if verdad["verdad"] is None else est[verdad["verdad"]],
+                 ops_verdad=None if verdad["verdad"] is None else int(Nn[:, verdad["verdad"]].sum()),
+                 ops_base=None if b is None else int(Nn[:, b].sum()), ops_compresion=None if c is None else int(Nn[:, c].sum()))
+        out["niveles"][str(n)] = r
+    out["ops_regimen"] = None if c is None else dict(base=int(Nr[:, b].sum()), compresion=int(Nr[:, c].sum()))
     return out
