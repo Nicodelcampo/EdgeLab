@@ -299,13 +299,44 @@ S 1,0, ρ 0 («nomina · ambas · retención»):
 
 **Límites:** fondo gaussiano V5 con ρ 0, sin colas gruesas ni cambio de régimen (el nulo «colas» de V4 no se corrió a esta escala); menú de 2 mercados × 8 variantes, más chico que una búsqueda real; Sharpe definido por celda.
 
+## Paso 9 hecho: estrés de la política doble a escala real
+
+Scripts: `runs/v5_oraculo/v5_estres.py` y `v5_vigencia.py`, probados antes con registros ficticios. 2.000 mundos por celda; S 1,0; el corte de margen se recalibra en el nulo de cada condición (fase aparte).
+- **Colas:** escala mensual común con t de 5 grados de libertad.
+- **Régimen:** la ventaja nace o muere en el mes 58 de los 115 de DESC.
+- **Búsqueda grande (F 8):** 8 familias de 2×8 (128 celdas) por mundo, con la ventaja solo en una; el motor toma el máximo margen entre familias.
+
+Cada celda dice «nomina · confirma · retención».
+
+| Condición | Una celda | Compartida | Una celda que nace | Una celda que muere | Compartida que muere |
+|---|---|---|---|---|---|
+| Gaussiano, F 1 | 0,75 · 0,56 · 0,86 | 1,00 · 0,97 · 0,91 | 0,19 · 0,12 · 0,82 | 0,18 · 0,006 · — | 0,65 · 0,018 · — |
+| Colas, F 1 | 0,74 · 0,57 · 0,86 | 1,00 · 0,97 · 0,92 | 0,17 · 0,09 · 0,81 | 0,17 · 0,003 · — | 0,65 · 0,018 · — |
+| Gaussiano, F 8 | 0,45 · 0,34 · **0,75** | 0,98 · 0,95 · 0,91 | 0,08 · 0,02 · 0,39 | 0,08 · 0,002 · — | 0,31 · 0,006 · — |
+| Colas, F 8 | 0,48 · 0,35 · **0,77** | 0,98 · 0,93 · 0,91 | 0,07 · 0,03 · 0,50 | 0,08 · 0,004 · — | 0,33 · 0,009 · — |
+
+- Falsos (nominar y confirmar sin ventaja vigente): ≤ 0,1 % en los nulos y ≤ 1,8 % en las ventajas que mueren.
+- Con F 8 y el corte calibrado para una sola familia, el 32 % de los nulos se nominaría (contra 5 %). Recalibrado, el corte pasa de 0,15 a 0,80–0,84.
+
+**Lectura:**
+1. **Las colas gruesas no cambian nada** a escala mensual: el corte calibrado y el t con EE AR(1) las absorben.
+2. **El corte tiene que calibrarse para el tamaño real de la búsqueda.** Es obligatorio: sin eso, los nominados son un tercio ruido. La confirmación igual los frena (falsos 0,9 %), pero se gastan aperturas.
+3. **Una búsqueda grande cuesta potencia en la ventaja concentrada:** con 128 celdas confirma 0,34–0,35 (61 % del caso de una familia) y la retención cae a 0,75–0,77, debajo del 0,8 del criterio. La compartida casi no lo sufre (0,93–0,95). Cuanto más chico y mejor motivado el menú, más se encuentra.
+4. **Régimen:**
+   - Una ventaja que nace a mitad de DESC rara vez se encuentra (9–12 % con F 1).
+   - Una ventaja que muere se nomina seguido (compartida 65 %), pero casi nunca se confirma (≤ 1,8 %). La plata queda protegida; lo que se pierde es la apertura única de la familia.
+5. **Filtro de vigencia** (nominar solo si los últimos 40 meses de DESC dan t > 0): baja la nominación de la compartida muerta de 63 % a 52 % sin costo en las ventajas vivas (una celda 0,569 → 0,562). Ayuda poco: bajo un efecto muerto, t > 0 ocurre la mitad de las veces por azar.
+
 ## Siguiente paso
 
-1. Proponer a Astra:
-   - fondo con ρ mensual ≈ 0 (medido) y estrés 0,2;
-   - nominar con todo DESC y corte calibrado para la búsqueda;
-   - política doble (contraída o individual);
-   - criterio corregido: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %;
+1. Probar un filtro de vigencia más estricto (t reciente > 1) y medir su costo en ventajas vivas. Con S 1,0 y 40 meses, el t esperado es 1,83, así que se perdería ~20 % de potencia a cambio de frenar más ventajas muertas.
+2. Para ventajas que nacen, probar un canal reciente declarado (pesar más los últimos meses de DESC), coherente con la regla «canal reciente declarado» de EdgeLab.
+3. Proponer a Astra el paquete completo:
+   - ρ ≈ 0 con estrés 0,2;
    - EE AR(1);
-   - escenario de pesos ruidosos (IBS INTL6).
-2. Repetir a escala real con colas gruesas y un cambio de régimen a mitad de DESC, y con un menú más grande (por ejemplo 4 mercados × 32 variantes), para ver cuánto cae el 77 % del techo.
+   - nominar con todo DESC;
+   - corte calibrado para el tamaño de la búsqueda;
+   - política doble;
+   - criterio: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %;
+   - menú chico y motivado;
+   - filtro de vigencia.
