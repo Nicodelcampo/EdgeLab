@@ -2045,3 +2045,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** IBS_CUENTA_LUCID_20261217: Pata IBS en LucidFlex 150K: suma dinero esperado, no cambia la chance de cobrar. `ibs_cuenta_lucid_20261217/RESULTADO.md`. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
 - **NO MEDIDO:** Pata IBS en YM y RTY dentro de la cuenta. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
 - **NO MEDIDO:** Cuentas de 50K con la pata IBS. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
+- **MEDIDO (2026-12-19):** IBS_RTH_INTL_MOTOR_20261219: IBS en la sesión local siguiente de 6 índices internacionales con la política doble del motor: NO_NOMINA (mejor t 1,72 < corte 2,07). `ibs_rth_intl_motor_20261219/RESULTADO.md`. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **NO MEDIDO:** IBS de cierre a cierre (con noche) del DAX en REP: sigue como PISTA_VIVA separada (F-IBS-DAX-DESC). <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **NO MEDIDO:** Australia con un mecanismo propio declarado antes. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->

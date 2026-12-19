@@ -78,6 +78,12 @@ def etapa_desc() -> dict:
                potencia_rep_holdout=pot, sigue_a_rep=bool(d["nomina"] and pot["potencia"] >= 0.5),
                por_celda={c: dict(t=round(t, 2), neto_mes=round(float(X[:, i].mean()), 4)) for i, (c, t) in enumerate(zip(celdas(), d["t_celdas"]))})
     (DIR / "DESC_MOTOR.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+    if not out["sigue_a_rep"]:   # decisión final en DESC: no se arma REP (pre-registro); RESULTADO.json para `edgelab cerrar`
+        corto = {f"{c[:3]}_{c[-4:].replace('.', '')}": v for c, v in out["por_celda"].items()}
+        R = dict(veredicto="NO_NOMINA" if not d["nomina"] else "NOMINA_SIN_POTENCIA", desc_motor=out, celdas=corto,
+                 ops_mes_desc=round(sum(n for k, n in n_ops.items() if k.endswith("0.20")) / len(meses), 1),
+                 t_mejor=round(d["t_ind"], 2), corte_ind=round(cortes["c_ind"], 2), corte_con=round(cortes["c_con"], 2))
+        (DIR / "RESULTADO.json").write_text(json.dumps(R, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n")
     return out
 
 

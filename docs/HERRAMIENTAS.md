@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1112 scripts.
+1113 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -529,6 +529,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ibs_ejecucion_real_20261215.py` | IBS_EJECUCION_REAL_20261215: ¿el IBS U20 sobrevive al control de exposición (11 ETF) y a una señal anticipada (4 futuros)? |
 | `tools/ibs_lente_direccional_20261217.py` | IBS_LENTE_DIRECCIONAL_20261217: el IBS < 0,10 dice «compra la sesión siguiente» (F-IBS-SESION-SIGUIENTE-PROP); el catálogo técnico de |
 | `tools/ibs_multiplicador_prop_20261217.py` | IBS_MULTIPLICADOR_PROP_20261217: ¿las estrategias prop intradía (corridas NT8 de la cartera Lucid) rinden más en la sesión que sigue a |
+| `tools/ibs_rth_intl_motor_20261219.py` | IBS_RTH_INTL_MOTOR_20261219: IBS bajo en el cierre local → comprar la sesión local siguiente (apertura → 5 min antes del cierre) |
 | `tools/ideas.py` | Banco de ideas multi-fuente (edgelab/research/ideas.py). |
 | `tools/implementacion_venues_swap_20261213.py` | Análisis cuantitativo de implementación por venue, carry/T-bills y swap overnight (2026-12-13). |
 | `tools/impulso_0830_bonos_20261217.py` | IMPULSO_0830_BONOS_20261217: sigue en ZN y ZB el impulso del dato macro (08:25 → 08:45 NY) hasta las 15:00 NY. |

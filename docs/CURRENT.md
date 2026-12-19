@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-17
+**Fecha:** 2026-12-19
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-17
+**Corte:** 2026-12-19
 **Último cambio de estado (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
 intradía independiente del IBS sin nada operable (yen en días de pago, gas tras inventarios, valor relativo). Spread medido de ZN, ZB, CL, NG, HG y
 SI. EdgeLab suma `movimiento` (costo contra movimiento antes de gastar pruebas) y `edgelab.sdk.regla_fija` (mide, decide y guarda).
@@ -20,6 +20,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-19 · NO_REPETIR · El IBS no se cobra en la sesión local siguiente de los índices internacionales: el motor no nomina y no se gasta REP: NO_NOMINA: la mejor celda (Australia, IBS < 0,20) da t 1,72 contra un corte calibrado de 2,07; la contraída queda sin pesos positivos. No se armó ni se leyó REP. (`docs/research/ibs_rth_intl_motor_20261219/RESULTADO.md`)
 - 2026-12-17 · PISTA_VIVA · La pata IBS en la cuenta LucidFlex 150K: pasa la regla por poco; sube lo que se cobra, casi no cambia la probabilidad de cobrar: SUMA PARA FORWARD (por la regla declarada, al límite). Con media contraída la probabilidad de cobrar más que la evaluación sube en 3 de 5 planes (0,001, 0,007, 0,027) y baja en 2 sin pasar 0,02 (−0,012, −0,015). Lo cobrado esperado sube en los 5 (32,0 a 139,0 USD). (`docs/research/ibs_cuenta_lucid_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · El IBS bajo como multiplicador de las estrategias prop: no confirma (DESC ≈ 0, REP positivo sin significancia): NO CONFIRMA. REP: largos 0,1737 desvíos más en sesiones con IBS bajo (p 0,125), todas 0,0653 (p 0,2434); ninguna pasa BH sobre 2. DESC, con 4 veces más operaciones: −0,0182 y 0,0093. (`docs/research/ibs_multiplicador_prop_20261217/RESULTADO.md`)
 - 2026-12-17 · PALANCA_DE_DISENO · Lo técnico como lente del IBS: ninguna entrada le gana a la de las 09:30 en REP; las de tendencia destruyen la señal: LENTE NO CONFIRMA. Cuatro entradas mejoran a la base en DESC por diferencia pareada con BH sobre 21; en la lectura única de REP tres quedan por debajo de la base y la del retroceso de 0,25 U queda arriba sin significancia (0,026 R, p 0,1913). Aparte (informativo, no elige): el retroceso de 0,25 U solo replica en absoluto (REP neto 0,2109 R, p 0,0552). (`docs/research/ibs_lente_direccional_20261217/RESULTADO.md`)
@@ -27,7 +28,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-17 · PISTA_VIVA · El IBS de índices se cobra en la sesión regular siguiente, no de noche: versión plana para props, sin potencia en REP: SIN_POTENCIA: nominada en DESC (neto 0,1246 R, p 0,0354, placebo p 0,0025); REP con el mismo tamaño (neto 0,1308 R) pero t 0,99, p 0,152. (`docs/research/ibs_dia_siguiente_rth_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Ruptura de la tarde tras un mediodía quieto en índices: bruto cero: NO_PASA_DESC: neto −0,0651 R por operación en DESC (t mensual −2,69). No se abre REP. (`docs/research/indices_tarde_opex_20261217/RESULTADO.md`)
 - 2026-12-17 · NO_REPETIR · Seguir a Londres tras una Asia quieta en crudo, cobre y plata: no paga: NO_PASA_DESC: neto −0,0584 R por operación en DESC (t mensual −1,35). No se abre REP. (`docs/research/commodities_intradia_20261217/RESULTADO.md`)
-- 2026-12-17 · PISTA_VIVA · Señal nocturna de otro mercado sobre la sesión regular: Japón (yen y Nikkei) apunta bien pero sin potencia; bonos, cobre y crudo no: NO_PASA_DESC: ninguna nominada. YEN_A_INDICES neto 0,0873 R (t mensual 1,19, p 0,124); NIKKEI_MENOS_ES_A_INDICES neto 0,0612 R (t 1,0, p 0,1581); las otras tres con neto negativo. No se abre REP. (`docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)

@@ -1345,10 +1345,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (154)
+## NO_REPETIR (155)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **IBS < 0,10 / 0,20 al cierre local → compra de la sesión local siguiente (apertura → 5 min antes del cierre) en DAX, CAC, FTSE, Nikkei, ASX y Hang Seng (CFD Dukascopy, spread medido), elegido por la política doble del motor** (`F-IBS-RTH-INTL-NO`, 2026-12-19, IBS_RTH_INTL_MOTOR_20261219)
+  - Efecto: DESC 2016–2026: mejor celda ASX t 1,72 contra corte 2,0680158077313986; 9 de 12 celdas negativas; contraída sin pesos. NO_NOMINA, REP sin abrir.
+  - Dónde: CFD de índices internacionales (Dukascopy M1), sesión local, plana de noche
+  - Siguiente: No repetir IBS de sesión siguiente en índices internacionales. Australia sola sólo con mecanismo propio y pre-registro nuevo; su REP sigue limpio.
+  - Evidencia: `docs/research/ibs_rth_intl_motor_20261219/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5
