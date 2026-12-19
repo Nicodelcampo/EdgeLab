@@ -2055,3 +2055,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Cuentas de 50K. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
 - **NO MEDIDO:** Forward real de la pata RET. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
 - **NO MEDIDO:** Peso del plan INV_VOL ajustado a la pata. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_TRASLADO_20261219: Traslado del retroceso IBS a EMD: no paga el costo (NO_PASA_DESC); NKD sin datos. `ibs_retroceso_traslado_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **NO MEDIDO:** NKD con otra fuente de datos. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **NO MEDIDO:** Micros MME y MNK (sin costo canónico). <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
