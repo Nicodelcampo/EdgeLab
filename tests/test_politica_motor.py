@@ -45,3 +45,13 @@ def test_vigencia_frena_ventaja_muerta():
     X[:40] += 0.8
     X[40:] -= 0.3
     assert not PM.decidir(X, cortes)["nomina"]
+
+
+def test_rotacion_conjunta_mismo_desplazamiento_en_todos_los_mercados():
+    from edgelab.discovery.politica_motor import rotar_senal_conjunta
+    s = np.arange(60).reshape(30, 2) * np.array([1, 100])
+    r = rotar_senal_conjunta(s, np.random.default_rng(3), paso=5)
+    k = int(np.flatnonzero(s[:, 0] == r[0, 0])[0])
+    assert k % 5 == 0 and k != 0
+    assert np.array_equal(r, np.roll(s, -k, axis=0))
+    assert sorted(r[:, 1]) == sorted(s[:, 1])

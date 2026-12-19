@@ -46,8 +46,23 @@ def estadisticos(X: np.ndarray) -> dict:
     return dict(t_ind=float(t[k]), celda_ind=k, t_con=t_con, pesos_con=w, t_celdas=t)
 
 
+def rotar_senal_conjunta(senal: np.ndarray, rng: np.random.Generator, paso: int = 1) -> np.ndarray:
+    """Placebo de la señal: la misma rotación circular en el tiempo (eje 0) para todos los mercados.
+
+    Conserva las rachas de la señal y su dependencia entre mercados, que barajar por mercado destruye.
+    Auditoría de Astra (PLACEBO_SERIES_MEDIDO, 2026-12-19): con mercados persistentes y correlacionados,
+    barajar por mercado dio 6,6 % de nominaciones nulas contra 2,9 % con rotación conjunta (objetivo 5 %).
+    `paso` fija el desplazamiento mínimo (p. ej. 20 ruedas para no rotar dentro del mismo mes)."""
+    senal = np.asarray(senal)
+    T = senal.shape[0]
+    k = int(rng.integers(1, max(T // paso, 2))) * paso
+    return np.roll(senal, k % T, axis=0)
+
+
 def calibrar(placebos: Iterable[np.ndarray], cuantil: float = 0.95) -> dict:
-    """Cortes de cada política y del margen doble, del mismo menú bajo placebos."""
+    """Cortes de cada política y del margen doble, del mismo menú bajo placebos.
+
+    Fabricar los placebos con `rotar_senal_conjunta`, no barajando la señal por mercado."""
     E = [estadisticos(P) for P in placebos]
     ti = np.array([e["t_ind"] for e in E])
     tc = np.array([e["t_con"] for e in E])
