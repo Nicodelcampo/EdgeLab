@@ -117,3 +117,12 @@ Lo que ya se probó y no hay que repetir:
 3. **C3**: un proceso que vuelve a medir el libro con ejecución pasiva; multiplica lo que ya existe.
 4. **C5** y **C4**: amplían el alcance de lo confirmado (IBS) y de cripto.
 5. **C6**: higiene de ejecución.
+
+## Actualización 2026-12-19 (noche): lo que se corrió de esta lista
+- **C2 rezago nocturno** (`rezago_nocturno_chicos_20261219`): NO_PASA_DESC. EMD se rezaga (6,6/mes) pero se pone al día apenas
+  (bruto 0,11 R contra costo 0,69 R); RTY casi no se rezaga. F-REZAGO-NOCTURNO-CHICOS-NO.
+- **C5 IBS internacional con autocorrelación negativa** (`ibs_intl_autocorr_20261219`): NO_PASA_DESC, neto ≈ 0; ganaba 2015–2021 y pierde
+  desde 2022. F-IBS-INTL-AUTOCORR-NO.
+- **Muros de GEX (QQQ → NQ)**, herramienta `tools/gex_muros_nq_20261219.py`, sólo conteo sin ganancias: el primer toque intradía de un muro
+  (desde afuera, 09:35–14:55) ocurre 0,2 veces por mes en DESC 2011–2025 (33 toques en 144 meses con vencimientos de 1–7 días; 30 con
+  1–45). Sin potencia: **no se pre-registra**. Los muros por GEX máximo quedan a 2–5 % del precio y el día rara vez llega.
