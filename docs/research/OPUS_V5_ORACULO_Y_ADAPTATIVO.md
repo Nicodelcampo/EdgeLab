@@ -327,16 +327,44 @@ Cada celda dice «nomina · confirma · retención».
    - Una ventaja que muere se nomina seguido (compartida 65 %), pero casi nunca se confirma (≤ 1,8 %). La plata queda protegida; lo que se pierde es la apertura única de la familia.
 5. **Filtro de vigencia** (nominar solo si los últimos 40 meses de DESC dan t > 0): baja la nominación de la compartida muerta de 63 % a 52 % sin costo en las ventajas vivas (una celda 0,569 → 0,562). Ayuda poco: bajo un efecto muerto, t > 0 ocurre la mitad de las veces por azar.
 
+## Paso 10 hecho: vigencia estricta y canal reciente
+
+Script: `runs/v5_oraculo/v5_reciente.py`, probado antes con registros ficticios. F 1, gaussiano, S 1,0, 2.000 mundos; cortes calibrados en un nulo de fase aparte.
+- **Completo:** la política doble del paso 8.
+- **Vigencia t > 1:** además del corte, t > 1 en los últimos 40 meses de DESC; el corte se recalibra con el filtro.
+- **Solo reciente:** la política doble con pesos y estadístico en DESC[60:115]. Su corte quedó mal calibrado (nulo 7,7 %): es solo referencia.
+- **Dos canales:** el máximo margen entre el canal completo y el reciente, con el corte conjunto recalibrado.
+
+Cada celda dice «nomina · confirma · retención».
+
+| Escenario | Completo | Vigencia t > 1 | Dos canales |
+|---|---|---|---|
+| Nulo | 0,047 · 0,002 | 0,048 · 0,002 | 0,058 · 0,003 |
+| Una celda estable | 0,72 · **0,55** · 0,85 | 0,66 · 0,51 · 0,85 | 0,65 · 0,49 · 0,77 |
+| Compartida estable | 1,00 · **0,97** · 0,92 | 0,97 · 0,94 · 0,91 | 1,00 · 0,96 · 0,89 |
+| Una celda que nace | 0,15 · 0,09 | 0,18 · 0,11 | 0,34 · **0,23** |
+| Compartida que nace | 0,61 · 0,56 | 0,66 · 0,60 | 0,92 · **0,88** |
+| Una celda que muere | 0,15 · 0,006 | 0,10 · 0,003 | 0,11 · 0,004 |
+| Compartida que muere | 0,63 · 0,017 | **0,25** · 0,007 | 0,49 · 0,012 |
+
+**Lectura:**
+- **Vigencia t > 1** cuesta poco en ventajas estables (−5 a −8 % relativo de confirmación) y baja a menos de la mitad las nominaciones de ventajas muertas (63 → 25 % en la compartida). Protege la apertura única de la familia: **es la opción por defecto recomendada.**
+- **Dos canales** multiplica la confirmación de ventajas que nacen (una celda 0,09 → 0,23; compartida 0,56 → 0,88). A cambio, pierde 11 % en la concentrada estable, con retención 0,77, y sigue nominando ventajas muertas. Conviene solo cuando la familia declara de antemano un motivo de cambio reciente (la regla «canal reciente declarado»), no como política general.
+- No se probó combinar dos canales con vigencia t > 1: queda para la próxima tanda.
+
+## Política recomendada para el motor (resumen de los pasos 1–10)
+
+1. Fondo sintético con ρ mensual ≈ 0 (medido en IBS real) y estrés ρ 0,2; las colas no importan a escala mensual.
+2. Error estándar con corrección AR(1).
+3. Nominar con todo DESC; el corte se calibra en los nulos para el tamaño real de la búsqueda.
+4. Política doble: la contraída o la mejor individual, según el margen sobre su corte.
+5. Filtro de vigencia: t > 1 en los últimos 40 meses de DESC.
+6. Canal reciente solo si la familia lo declara antes.
+7. Menú chico y motivado: con 128 celdas, la ventaja concentrada pasa de 0,55 a 0,34 de confirmación.
+8. Solo se busca lo que puede tener Sharpe verdadero ≥ 1,0. Criterio del banco: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %.
+
 ## Siguiente paso
 
-1. Probar un filtro de vigencia más estricto (t reciente > 1) y medir su costo en ventajas vivas. Con S 1,0 y 40 meses, el t esperado es 1,83, así que se perdería ~20 % de potencia a cambio de frenar más ventajas muertas.
-2. Para ventajas que nacen, probar un canal reciente declarado (pesar más los últimos meses de DESC), coherente con la regla «canal reciente declarado» de EdgeLab.
-3. Proponer a Astra el paquete completo:
-   - ρ ≈ 0 con estrés 0,2;
-   - EE AR(1);
-   - nominar con todo DESC;
-   - corte calibrado para el tamaño de la búsqueda;
-   - política doble;
-   - criterio: ≥ 75 % del techo del oráculo, retención ≥ 0,8, falsos ≤ 5 %;
-   - menú chico y motivado;
-   - filtro de vigencia.
+1. Proponerle a Astra la política recomendada para que la audite y la incorpore a su código de componentes.
+2. Probar dos canales con vigencia t > 1.
+3. Que Nico decida a qué familia intradía nueva se le aplica primero el motor, con esta política, para gastar su primera apertura de REP+HOLDOUT.
