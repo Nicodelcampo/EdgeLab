@@ -121,8 +121,43 @@ Edge neto recuperado con el corte operativo de cada error estándar:
 - El criterio fijado (corte ≤ 2,5) casi se cumple (2,58–2,64): no se cumple.
 - El adaptativo sigue sin convenir bajo corte operativo: su corte (3,20) queda 0,6 por encima del de los fijos.
 
+## Paso 2 hecho: elegir el mecanismo con los bloques de entrenamiento
+
+Pesos en los bloques 0–19, validación interna en los 25–39, refit en los 0–39, y en los 50–99 se evalúa solo el mecanismo elegido. El error es AR(1) y el corte operativo es el peor de los nueve nulos en la fase 0. Como la elección no toca los bloques de evaluación, el corte vuelve al de un solo mecanismo: 2,65, contra 3,20 del máximo conjunto. Los falsos en la fase 1 quedan en 5,1 % como peor caso (cota 5,7 %) y por debajo de 2,1 % fuera de herencia y nivel.
+
+- **Criterio por valor** (media − ½ EE, el de Astra para elegir eje): fijado antes de mirar.
+- **Criterio por t** (el mismo estadístico de la prueba final): variante decidida después de ver que el criterio por valor elegía la variante individual la mitad de las veces en la ventaja compartida. Corte 2,70, peor falso 4,1 %.
+
+| Política (corte operativo, EE AR(1)) | Compartida 0,6 | Compartida 1,0 | Un mercado 1,0 | Una celda 1,0 | Mixta 1,0 | Media | Arrepentimiento máximo |
+|---|---|---|---|---|---|---|---|
+| Individual | 0,162 | 0,755 | **0,758** | **0,596** | **0,609** | **0,576** | 0,222 |
+| Iguales | **0,349** | **0,978** | 0,199 | 0,001 | 0,000 | 0,305 | 0,609 |
+| Contraída | 0,324 | 0,964 | 0,650 | 0,179 | 0,214 | 0,466 | 0,417 |
+| Máximo conjunto | 0,246 | 0,934 | 0,627 | 0,380 | 0,388 | 0,515 | 0,222 |
+| Elección por valor | 0,230 | 0,816 | 0,707 | 0,535 | 0,538 | 0,565 | 0,162 |
+| Elección por t (post hoc) | 0,261 | 0,896 | 0,619 | 0,476 | 0,492 | 0,549 | **0,139** |
+
+El arrepentimiento es lo que pierde cada política contra la mejor en cada escenario.
+
+**Lectura:**
+- Sin información previa sobre cómo se reparte la ventaja, elegir con entrenamiento es la política más segura: arrepentimiento máximo de 0,14 a 0,16, contra 0,22 o más del resto.
+- Si se cree que la ventaja suele estar concentrada, la variante individual sola rinde más en promedio.
+- Si se cree que está repartida, conviene combinar (contraída).
+- La decisión es de prior por familia, y se fija antes de mirar resultados: una familia de mercados con la misma hipótesis (IBS en ES/NQ/YM/RTY y sectores) es candidata a combinar; un menú de filtros (RQ5, 26 filtros) es candidato a individual o a elegir con entrenamiento.
+
+## Paso 3 hecho: potencia del oráculo en RQ5 (sin abrir nada nuevo)
+
+Fuente: `docs/research/filtros_masivos_20261212/RESULTADO_COMBINADOS_REP.csv`. REP tiene 1.892 operaciones en 40 meses y el filtro toma el 52 %. Las tomadas dan +0,053 R/op; las descartadas, por diferencia, −0,047 R/op. El desvío por operación, deducido del Sharpe por operación, es de 1,4 a 1,6 R.
+
+- **Oráculo** (sabe qué operaciones toma el filtro; contraste entre tomadas y descartadas): diferencia 0,10 R, error ≈ 1,5·√(1/984 + 1/908) = 0,069, t ≈ 1,46, p ≈ 0,07. Reproduce el p publicado (0,063), así que el filtro de RQ5 ya está en el borde de lo detectable con todo el REP.
+- **Hacia adelante**, con unas 47 operaciones por mes y el mismo efecto: t esperado 1,645 (potencia 50 %) a los 51 meses y 2,49 (potencia 80 %) a los 116 meses, unos 10 años. `python -m edgelab potencia --t 1.46 --meses 40 --desde 2010-01` da lo mismo: «potencia baja». Según Astra, el HOLDOUT de RQ5 ya tuvo una apertura y no cuenta.
+
+**Consecuencia para el laboratorio:** RQ5 no puede dar evidencia confirmatoria en un plazo útil. Sirve para ingeniería (ver si el motor recupera lo que ya se vio), no para confirmar. El primer laboratorio con valor confirmatorio es la familia IBS:
+- la misma hipótesis en varios mercados multiplica el n;
+- y es el caso en que combinar gana (ventaja compartida).
+
 ## Siguiente paso
 
-1. Adoptar la corrección AR(1) en el estadístico de los selectores de componentes (es un cambio en el código de Astra: proponérselo, no tocarlo).
-2. Reducir la penalidad del máximo: en lugar de calibrar el adaptativo sobre el peor nulo, calibrar cada mecanismo por separado y elegir con Holm entre los tres. O bien elegir el mecanismo con los 40 bloques de entrenamiento (antes de la separación) y aplicar en evaluación solo el corte de ese mecanismo: así la elección no consume evidencia de evaluación.
-3. Calcular la potencia del oráculo de RQ5 con su n real antes de diseñar el laboratorio.
+1. Proponer a Astra la corrección AR(1) del error estándar y la elección con entrenamiento, para incorporarlas a sus selectores.
+2. Calcular el oráculo de la familia IBS (IBS_US2, sectores, sesión siguiente) con sus n reales publicados, antes de diseñar el laboratorio. Es el mismo cálculo de esta sección.
+3. Si da potencia ≥ 50 % con los bloques disponibles, pre-registrar el laboratorio IBS con política «contraída», fijada por prior antes de mirar.
