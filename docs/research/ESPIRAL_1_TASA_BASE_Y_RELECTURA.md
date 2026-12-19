@@ -68,8 +68,56 @@ Una combinación sería una familia nueva sin REP ni HOLDOUT limpios; solo se pu
 
 **Conclusión de la espiral 1:** aplicar lo nuevo a lo viejo no generó candidatas nuevas, pero cambia el tamaño recomendable de varias patas. Es una propuesta de revisión del libro, que decide Nico: el libro vigente no se toca.
 
+
+## Corrección (2026-12-19, a pedido de Nico): la caída era en buena parte un error del cálculo
+
+Nico sospechó que una sola pasada no podía bajar tanto la confianza. Tenía razón. Había tres sesgos en el cálculo de arriba:
+1. **Métricas distintas:** el libro vigente se comparó por P(> 0) y la variante por P(> 0,3). Parte de la «caída» era cambiar de vara.
+2. **Doble castigo:** la tasa de ≈ 10 % es sobre todas las campañas, incluidas las que murieron en DESC. Las candidatas del libro ya pasaron DESC, y esa evidencia de selección no entra en la verosimilitud. Con la tasa incondicional se las castiga dos veces. La tasa correcta es la condicional: entre las campañas que leyeron REP u HOLDOUT, cuántas confirmaron. Por mecanismo: reversión 0,38, tendencia 0,30, microestructura 0,29, carry 0,26, calendario 0,25, volatilidad 0,22, ruptura 0,22, general 0,24 (n entre 31 y 103).
+3. Las lecturas SIN_POTENCIA cuentan como no confirmadas aunque no decidieron. Eso hace que la tasa condicional siga siendo conservadora.
+
+Misma vara para las tres versiones, P(Sharpe > 0,3):
+
+| Candidata | Libro vigente | Tasa incondicional (error) | **Tasa condicional** |
+|---|---|---|---|
+| CRIPTO_COMBO | 0.97 | 0.93 | **0.97** |
+| TEMPORADA_INTL4 | 0.89 | 0.78 | **0.86** |
+| IBS_US2 | 0.80 | 0.64 | **0.84** |
+| CM4 | 0.73 | 0.44 | **0.70** |
+| CARRIL2 | 0.77 | 0.42 | **0.68** |
+| MOTOR_V2 | 0.65 | 0.41 | **0.66** |
+| OFI | 0.70 | 0.39 | **0.65** |
+| PRIMAS_CANASTA | 0.78 | 0.50 | **0.64** |
+| IBS_NQ | 0.45 | 0.28 | **0.54** |
+| SOM_FRANKLIN | 0.45 | 0.15 | **0.35** |
+| PRE_FOMC | 0.50 | 0.22 | **0.34** |
+| CRIPTO_V3 | 0.35 | 0.13 | **0.29** |
+| TESOROS_FIN_MES_LARGO | 0.43 | 0.14 | **0.23** |
+| NQ_TR | 0.55 | 0.07 | **0.20** |
+| MACRO_RP | 0.50 | 0.11 | **0.19** |
+| MVC1 | 0.39 | 0.07 | **0.18** |
+| RQ5 | 0.30 | 0.06 | **0.17** |
+| C2VZ_GLOBEX | 0.31 | 0.08 | **0.17** |
+| FXF3 | 0.14 | 0.08 | **0.14** |
+| BONOS_GD30_AL30 | 0.15 | 0.04 | **0.11** |
+
+**Lectura corregida:**
+- Las 8 primeras (CRIPTO_COMBO, TEMPORADA_INTL4, IBS_US2, CM4, CARRIL2, MOTOR_V2, OFI, PRIMAS_CANASTA) quedan como en el libro vigente (±0,14); IBS_US2 e IBS_NQ suben.
+- Las caídas reales son pocas y tienen causa: NQ_TR 0,55 → 0,20 (sin muestra limpia, prior con 55 % de ser real), MACRO_RP 0,50 → 0,19, MVC1 0,39 → 0,18, TESOROS_FIN_MES 0,43 → 0,23, PRE_FOMC 0,50 → 0,34.
+- La sección de lectura de arriba queda reemplazada por esta.
+- Propuesta para Nico: si el libro pasa a priors de mezcla, que sea con la **tasa condicional**.
+
+## Re-auditoría de pistas vivas elegidas entre muchas variantes (punto 6)
+
+Se cruzaron las PISTA_VIVA de `FACTORES.jsonl` con el número de pruebas de su campaña (`TRIAL_REGISTRY_GLOBAL.jsonl`) y el t o p que reportan, contra el corte de la mejor entre k: independiente, y con k efectivo √k. Script: `runs/tasa_base/` (local).
+- 16 pistas con k ≥ 5 y un t legible. 5 sobreviven, 4 son dudosas y 7 no superan.
+- La lectura completa de las señaladas muestra que **ya declaran su multiplicidad y ya están derivadas a forward**: F-CONNORS-INDICES-SQX y F-TURTLES-ORO-VIERNES («no sobrevive BH sobre 136»), F-FRANKLIN-NY-LONDRES-VWAP («no nominada por BH sobre 18»), F-NOCHE-MOVIDA-Z-Y-PREAPERTURA-ES («no pasa BH sobre 4»), F-T-REVISADO-EN-R (grilla completa 81/81 y PBO).
+- La extracción automática toma la cifra equivocada en varios casos (por ejemplo, el t de −1,88 de F-T-REVISADO no es el de la regla). **No se reclasifica nada.**
+
+**Lo que falta es estructura, no corrección:** los factores no guardan el tamaño del menú, el t de la elegida ni el corte con que se la eligió. Hay que leerlos del texto. Propuesta: que `python -m edgelab cerrar` pida en `LECTURA.json` un bloque `busqueda` (k del menú, t de la elegida, corte calibrado con `politica_motor.calibrar` o BH), para que la próxima re-auditoría sea mecánica.
+
 ## Siguiente paso
 
-1. Nico decide si el libro oficial pasa a priors de mezcla por tasa base (cambia tamaños en `EDGES_PROBABLES.md`).
-2. Punto 6 de la espiral: re-auditar las PISTA_VIVA que eligieron entre muchas variantes sin corte calibrado.
+1. Nico decide si el libro oficial pasa a priors de mezcla con la tasa **condicional** (cambia poco el Núcleo 3P y baja NQ_TR, MACRO_RP, MVC1, TESOROS_FIN_MES y PRE_FOMC).
+2. Agregar el bloque `busqueda` a `LECTURA.json` en `edgelab cerrar`.
 3. La búsqueda de familias nuevas sigue en mecanismos compartidos con tasa alta (reversión, carry, calendario) y en clases de activo amplias (cripto, ETFs/CFD), según el inventario.
