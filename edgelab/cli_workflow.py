@@ -18,6 +18,8 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `bloquear`              Valida, commitea aislado y registra pruebas (global o `--shard`).
   - `auditar`               Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
   - `recursos`              Mapa vivo de SDK, datasets, condiciones y ejecutores.
+
+K68: excluye — el CLI no calcula retornos ni PnL sobre M1_nonadj_utc; sólo documenta la salida del subcomando m1-a-parquet.
 """
 from __future__ import annotations
 

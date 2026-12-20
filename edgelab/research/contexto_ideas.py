@@ -2,7 +2,9 @@
 murió y por qué, lo vivo, el costo de hoy por mercado y los datos locales. `python -m edgelab contexto-ideas --write`.
 
 Motivo (2026-12-17): el deep research de Gemini propuso 10 ideas y 7 ya estaban medidas y cerradas en el repo; dos más no encajaban
-con las cuentas de Nico. Lo que el proponente no ve, lo vuelve a proponer."""
+con las cuentas de Nico. Lo que el proponente no ve, lo vuelve a proponer.
+
+K68: excluye — sólo lee el último cierre DESC como precio de referencia para expresar costos en pb; nunca calcula retornos ni cruza empalmes de roll."""
 from __future__ import annotations
 
 import datetime as dt
