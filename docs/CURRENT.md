@@ -1,9 +1,10 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-17
+**Fecha:** 2026-12-20
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-17
-**Último cambio de estado (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
+**Corte:** 2026-12-20
+**Último cambio de estado (2026-12-20):** siguen 0 edges promovidos. Higiene y gobernanza Fase 1: hook `PreToolUse` (`tools/hook_guard_agente.py`), índice FTS5 local (`edgelab/research/research_index.py`), SDK/CLI sincronizados (`edgelab/sdk/__init__.py`, `edgelab/cli_workflow.py`), paridad de esquemas `schemas/edge_brain/`, CI deduplicado (`.github/workflows/cpu-runtime.yml`) y declaraciones `K68: excluye` en referencias sin PnL.
+**Anterior (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
 intradía independiente del IBS sin nada operable (yen en días de pago, gas tras inventarios, valor relativo). Spread medido de ZN, ZB, CL, NG, HG y
 SI. EdgeLab suma `movimiento` (costo contra movimiento antes de gastar pruebas) y `edgelab.sdk.regla_fija` (mide, decide y guarda).
 **Anterior (2026-12-15):** CI reparado; XS_TAKER_FLOW_7D_DB pasa a pista con peso 0; todo IBS comparte un tope de riesgo
