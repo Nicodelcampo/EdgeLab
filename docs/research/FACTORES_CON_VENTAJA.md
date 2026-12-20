@@ -1345,10 +1345,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (154)
+## NO_REPETIR (155)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
+  - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
+  - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
+  - Siguiente: Cerrada: no desplegar capital ni reintentar variantes de aceleración de liquidez relativa qvol_7d/qvol_30d en cripto
+  - Evidencia: `docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5

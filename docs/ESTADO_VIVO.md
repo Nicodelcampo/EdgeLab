@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-17
+Fecha: 2026-12-20
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (154 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (155 vigentes en FACTORES.jsonl)
+- `F-CRIPTO-ID17-VOL-RATIO-NO` (2026-12-20): Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintile…
 - `F-VALOR-RELATIVO-INTRADIA` (2026-12-17): Ir en contra del desvío intradía entre mercados ligados (plata/oro, euro/libr…
 - `F-RUPTURA-TARDE-MEDIODIA-NO` (2026-12-17): Ruptura entre 12:30 y 14:00 del rango 10:30–12:30 comprimido con GEX bajo, ES…
 - `F-RELEVO-LONDRES-COMMODITIES-NO` (2026-12-17): Seguir el tramo de Londres (03:00–08:00) tras una Asia comprimida en CL/HG/SI…
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-AGT-LITE-M15-Y-PERFIL-SIN-VENTAJA` (2026-12-14): Indicadores AGT Lite M15 (#21 ToD RVOL, #26 LAT 5s, #33 Failed Auction VA) y…
 - `F-FTQ-VIX-GC-HOLDOUT-NO` (2026-12-13): FTQ_VIX__GC (VIX >= 20 y > 1.20*SMA20 -> largo oro GC 5 sesiones) refutada en…
 - `F-DONCH-GC-HOLDOUT-NO` (2026-12-13): DONCH-GC (ATH_PLANTILLAS, canal 175h H1 en futuro del oro GC) refutado en lec…
-- `F-DIV-ORT-NO-REPETIR-20261213` (2026-12-13): FTQ_VIX en bonos ZN/ZB y Turnaround Tuesday M1 en Europa/Australia (DEU, FRA,…
-- Ver lista completa `NO_REPETIR` (154) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (155) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

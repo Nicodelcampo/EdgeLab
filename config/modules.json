@@ -1163,6 +1163,32 @@
       ]
     },
     {
+      "id": "edgelab-cripto-id17",
+      "name": "Campaña confirmatoria ID17 (cripto vol ratio XS)",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalúa la regla congelada ID17 = log(qvol_7d/qvol_30d)*sign(ret_7d) dollar-neutral >= $50M/d en DESC y una lectura única en REP reservada en LibroLord.",
+      "paths": [
+        "edgelab/research/cripto_id17_vol_ratio.py"
+      ],
+      "inputs": [
+        "data/crypto_binance_pit_4h",
+        "funding_1d_panel_pre20261001.parquet"
+      ],
+      "outputs": [
+        "docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz"
+      ],
+      "depends_on": [
+        "research",
+        "edgelab-sdk"
+      ],
+      "doc": "docs/research/cripto_id17_vol_ratio_20261220/PREREGISTRO.md",
+      "tests": [
+        "tests/research/test_cripto_id17_vol_ratio.py"
+      ]
+    },
+    {
       "id": "edgelab-macro-a-intradia",
       "name": "Frente Macro → Intradía Prop",
       "layer": 6,
