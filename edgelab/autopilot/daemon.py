@@ -18,7 +18,20 @@ from .spec import RunSpec
 class Autopilot:
     def __init__(self, root: Path, executor, cfg: dict, repo: Path = guard.REPO, registry=None, brain=None):
         self.root, self.ex, self.cfg, self.repo, self.registry, self.brain = Path(root), executor, cfg, repo, registry, brain
-        self.ledger = RunLedger(self.root / "runs.sqlite"); self.fdr = AlphaInvesting(self.root / "alpha.json", **cfg.get("alpha", {}))
+        self.ledger = RunLedger(self.root / "runs.sqlite")
+        alpha_cfg = dict(cfg.get("alpha", {}))
+        if cfg.get("alpha_mode", "alpha_investing") == "lord":
+            from .fdr_lord import LordFDRAdapter
+
+            lord_path = cfg.get("libro_lord_path")
+            self.fdr = LordFDRAdapter(
+                Path(lord_path) if lord_path else (self.root / "libro_lord.json"),
+                alfa=float(alpha_cfg.get("alfa", alpha_cfg.get("w0", 0.05))),
+                permitir_otra_ruta=bool(cfg.get("permitir_otro_libro_lord", False)),
+                familia_default=str(cfg.get("familia_default", "AUTOPILOT")),
+            )
+        else:
+            self.fdr = AlphaInvesting(self.root / "alpha.json", **alpha_cfg)
         self.log = self.root / "autopilot.log.jsonl"
         self.escalera = cfg.get("decision") == "escalera_v1"                     # regla de decisión nueva (confirmacion.py); sin la clave, Holm + alpha-investing
         if self.escalera:

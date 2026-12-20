@@ -1163,6 +1163,32 @@
       ]
     },
     {
+      "id": "edgelab-macro-a-intradia",
+      "name": "Frente Macro → Intradía Prop",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Descompone ventajas macro/swing en sub-ventanas intradía (< 16:40 ET) midiendo bruto/costo, placebo pareado, MAE intradía en USD y viabilidad en cuentas LucidFlex EOD.",
+      "paths": [
+        "edgelab/research/macro_a_intradia.py"
+      ],
+      "inputs": [
+        "velas M1 NT8 (< 2026-10-01)",
+        "señales macro causales lag-1",
+        "costos canónicos K33"
+      ],
+      "outputs": [
+        "métricas DESC por sub-ventana y viabilidad prop EOD con MAE intradía"
+      ],
+      "depends_on": [
+        "research",
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/research/test_macro_a_intradia.py"
+      ]
+    },
+    {
       "id": "edgelab-research-index",
       "name": "Índice FTS5 anti-amnesia y guarda PreToolUse",
       "layer": 6,
