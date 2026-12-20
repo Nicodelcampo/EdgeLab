@@ -14,13 +14,18 @@ Encontrar edges **netos**, **válidos fuera de muestra**, **robustos estadístic
 3. **LECTURA-A1 y MDE-A1:** todo resultado responde `Pregunta 1:` (BH neto) y `Pregunta 2:` (placebos); potencia declarada antes (`MDE80` no bloquea confirmación).
 
 ## 2. Reutilización Obligatoria (`edgelab.sdk` y CLI `python -m edgelab`)
-- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`datos`, `indicadores`, `stats`, `costos_swap`, `cartera`, `gobernanza`).
+- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`cartera`, `cierre_campana`, `costos_swap`, `datos`, `gobernanza`, `indicadores`, `regla_fija`, `stats`).
 - **Cadena estándar obligatoria** (`docs/research/CADENA_DE_CORRIDA.md`): `tools/tablas.py` (`edgelab/research/tablas.py`, `ejecucion.py`), `tools/antecedentes.py`, `tools/cierre.py`.
 - **Costos canónicos (`K33/K34/K66`):** `edgelab/costos.py` (`config/costos/costos_canonicos.json`), incluyendo `swap_overnight_r()` y `carry_anual_venue()`.
 - **EdgeLab hace el trabajo mecánico; el agente aporta hipótesis, criterio y lectura.** Si un paso se repite a mano, se extiende el CLI en vez de escribir otro script suelto.
 - **CLI único del flujo (lista viva: `python -m edgelab --help`):**
   - `python -m edgelab inicio` (**primer comando de cada sesión**: qué requiere atención, campañas sin cerrar, pistas vivas)
-  - `python -m edgelab buscar "<idea>" [--familia <FAM>]` (antecedentes + código que ya lo hace; antes de proponer o programar)
+  - `python -m edgelab buscar "<idea>" [--familia <FAM>]` (antecedentes + índice FTS5 + código que ya lo hace; antes de proponer o programar)
+  - `python -m edgelab indexar-investigacion [--build] [--audit] [--query "<texto>"]` (índice FTS5/BM25 local `docs/research/research_index.sqlite`, sin sellados)
+  - `python -m edgelab encaje --cuenta <c> --ops-mes <n> [--ops-rep <m>]` (filtro previo contra `config/necesidades.json`)
+  - `python -m edgelab contexto-ideas --write` (regenera `docs/research/CONTEXTO_PARA_PROPONER.md` con `NO_REPETIR` y pistas vivas)
+  - `python -m edgelab triage <propuesta.json> [--write]` (encaje + choques `NO_REPETIR` de una tanda externa antes de gastar pruebas)
+  - `python -m edgelab m1-a-parquet <SYM...>` (convierte descarga M1 por contrato de NT8 a parquet canónico líder sin sellado)
   - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)
   - `python -m edgelab recursos` (mapa rápido + `docs/RECURSOS_EDGELAB.md`)
   - `python -m edgelab potencia --t <t DESC> --meses <meses DESC> --desde AAAA-MM` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)

@@ -4,15 +4,16 @@
 
 ## Entrada vigente
 
-`docs/research/HANDOFF_PLAN_NICO_20261211.md` (2026-12-11)
+`CLAUDE.md` (espejado en `AGENTS.md` / `GEMINI.md`) + `docs/ESTADO_VIVO.md` + `python -m edgelab inicio`.
+Ultimo `HANDOFF_*` (referencia secundaria): `docs/research/HANDOFF_PLAN_NICO_20261211.md` (2026-12-11).
 
-Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) → `PENDIENTE.md` (decisiones abiertas).
+Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (modulos) → `docs/research/CONTEXTO_PARA_PROPONER.md`.
 
 ## Por area
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 123 |
+| `docs` | 124 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
@@ -32,7 +33,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2260 |
+| `docs/research` | 2263 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |

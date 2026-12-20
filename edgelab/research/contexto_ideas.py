@@ -62,9 +62,23 @@ def markdown(root: Path | None = None) -> str:
         L.append(f"- `{e['id']}`: {corto(e['factor'], 170)} — {corto(e['siguiente'], 120)}")
     L += ["", f"## 4. Costo de hoy por mercado (ida y vuelta, pb, al precio de la última vela DESC local)", "", "| Mercado | Contrato | Precio | Costo pb |", "|---|---|---|---|"]
     L += [f"| {s} | {c} | {px:,.2f} | {pb} |" for s, c, px, pb in costos_hoy(r)]
-    vivas = sorted((e for e in es if e["estado"] in ("PISTA_VIVA", "EN_SEGUIMIENTO")), key=lambda e: e["fecha"], reverse=True)[:40]
-    L += ["", f"## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO, las 40 más recientes)", ""]
-    L += [f"- `{e['id']}` ({e['estado']}): {corto(e['factor'], 150)} — {corto(e['siguiente'], 110)}" for e in vivas]
+    vivas_todas = sorted((e for e in es if e["estado"] in ("PISTA_VIVA", "EN_SEGUIMIENTO")), key=lambda e: (e["fecha"], e["id"]), reverse=True)
+    vivas_det = vivas_todas[:40]
+    vivas_resto = vivas_todas[40:]
+    L += ["", f"## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO — {len(vivas_todas)} activas en total; top {len(vivas_det)} en detalle)", ""]
+    L += [f"- `{e['id']}` ({e['estado']}): {corto(e['factor'], 150)} — {corto(e['siguiente'], 110)}" for e in vivas_det]
+    if vivas_resto:
+        L += [
+            "",
+            f"### Resto de pistas activas ({len(vivas_resto)} entradas compactas — ninguna truncada)",
+            "",
+            "| ID | Estado | Fecha | Dónde | Resumen |",
+            "|---|---|---|---|---|",
+        ]
+        for e in vivas_resto:
+            resumen_c = corto(e.get("factor", "").replace("|", "/").replace("\n", " "), 80)
+            donde_c = corto(str(e.get("donde", "")).replace("|", "/").replace("\n", " "), 24)
+            L.append(f"| `{e['id']}` | {e['estado']} | {e.get('fecha', '')} | {donde_c} | {resumen_c} |")
     L += ["", "## 6. Datos locales", "", "M1 NT8 en `data/m1nt8/` (los de la tabla 4), Dukascopy y cripto según `config/datasets_locales.json`; "
           "no hay segundos ni terceros vencimientos ni fed funds. Nico descarga NT8/JForex a pedido.", ""]
     return "\n".join(L)

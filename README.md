@@ -5,16 +5,15 @@ Sistema para encontrar, validar y desplegar edges de trading en futuros CME: **e
 Estado: **0 edges promovidos** (`EDGES_DISCOVERED.md`). Objetivo rector: `docs/NORTH_STAR.md`.
 
 ## Empezar (en este orden)
-1. **`docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md`** — entrada vigente: datos, L2, integración y prioridades.
-2. **`docs/PRODUCT.md`** — qué es EdgeLab, capas, roadmap R0–R6 y quién decide qué.
-3. **`docs/MODULES.md`** — cada módulo: función, entradas, salidas, dependencias, documento y tests (generado desde `config/modules.json`).
-4. **`docs/DOCUMENTATION_PROTOCOL.md`** — dónde va cada documento, encabezado obligatorio y cómo evitar pérdida de información.
-5. **`docs/INDEX.md`** / `docs/INDEX.csv` — catálogo de toda la documentación, por familia y estado.
-6. **`docs/PENDIENTES_DE_NICO_20261014.md`** — lo único que falta y que sólo puede cerrar Nico (captura NT8, exports, copia externa de L2, OK de R3).
-7. `docs/ESTADO_Y_PENDIENTES.md` — estado y pendientes de repo y Kaggle (corte 2026-10-10, línea `main`, ya integrada).
-8. `PENDIENTE.md` (decisiones abiertas) · `docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md` (qué está medido).
+1. **`CLAUDE.md`** (espejado en `AGENTS.md` y `GEMINI.md`) — contexto maestro unificado de sesión y reglas duras.
+2. **`docs/ESTADO_VIVO.md`** — snapshot vivo y compacto del proyecto (autogenerado).
+3. **`python -m edgelab inicio`** — primer comando de cada sesión (estado del árbol, campañas sin cerrar y pistas vivas).
+4. **`docs/RECURSOS_EDGELAB.md`** y **`docs/SDK_QUICKSTART.md`** — directorio vivo de CLI, SDK, datasets y condiciones.
+5. **`docs/MODULES.md`** / **`docs/INDEX.md`** / **`docs/INDEX.csv`** — módulos (desde `config/modules.json`) y catálogo de documentación.
+6. **`docs/research/CONTEXTO_PARA_PROPONER.md`** — contexto anti-repetición para proponer ideas nuevas.
+7. _Referencia histórica (oct-2026):_ `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md`, `docs/PRODUCT.md`, `docs/PENDIENTES_DE_NICO_20261014.md`, `docs/ESTADO_Y_PENDIENTES.md`, `PENDIENTE.md`.
 
-Primer comando de cada sesión: `python tools/estado.py`. Verificaciones del producto: `python tools/check_modules.py` y `python tools/docs_index.py --check`.
+Verificaciones del producto: `python tools/indices.py --check`, `python tools/check_modules.py` y `python tools/docs_index.py --check`.
 
 ## Reglas que no se negocian
 - Sin P&L, retornos ni holdout sin OK explícito de Nico, con manifiesto y número efectivo de hipótesis.

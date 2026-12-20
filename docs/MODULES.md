@@ -52,11 +52,12 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 6 | `edgelab-encaje-ideas` | Encaje con las necesidades de Nico y contexto para proponer ideas | experimental | Antes de diseñar: compara cuenta, operaciones por mes, operaciones en REP y bruto necesario contra config/necesidades.json; exige la línea «Encaje:» en los pre-registros y arma el contexto (necesidades, NO_REPETIR, vivo, costo de hoy) para el proponente o un deep research externo. | edgelab-sdk | `docs/research/CONTEXTO_PARA_PROPONER.md` | `tests/test_encaje.py`, `tests/test_triage_ideas.py` |
 | 6 | `edgelab-lente-direccional` | Lente direccional | experimental | Mide un catálogo fijo de entradas técnicas en la dirección de una señal con ventaja contra la entrada base, por diferencia pareada | edgelab-sdk | `docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md` | `tests/research/test_lente_direccional.py` |
 | 6 | `edgelab-m1-history` | Descarga NT8 por contrato a parquet M1 canónico | experimental | Convierte E:/DatosNT8/m1_history/<SYM>_MM-AA/*.m1.utc.csv (hora de cierre) en data/m1nt8/<SYM>_M1_nonadj_utc.parquet: contrato líder con roll 8 días antes del tercer viernes, índice a la apertura y sin la sesión sellada. | edgelab-sdk | `edgelab/research/m1_history.py` | `tests/test_m1_history.py` |
+| 6 | `edgelab-research-index` | Índice FTS5 anti-amnesia y guarda PreToolUse | core | Construye, audita y consulta docs/research/research_index.sqlite (FTS5/BM25 sobre md, json, factores, trials y ramas, excluyendo rutas selladas) y aplica bloqueo fail-closed PreToolUse. | research | `docs/SDK_QUICKSTART.md` | `tests/research/test_research_index.py`, `tests/test_hygiene_guards.py` |
 | 6 | `edgelab-sdk` | SDK unificado de research, costos/swap y gobernanza | core | Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros. | config-core, research | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py`, `tests/test_cierre_campana.py`, `tests/test_regla_fija.py` |
 | 6 | `governance` | Gobernanza y documentacion | core | North Star, protocolo de documentacion, registro de edges, canal auditor, contratos de validacion y compuertas de holdout. Define las reglas; ningun modulo las sobrescribe. | - | `docs/DOCUMENTATION_PROTOCOL.md` | `tests/test_north_star_hash.py` |
 | 7 | `agent-bridge` | Puente multi-IA (Drive/Kaggle) | experimental | Permite que agentes sin red o sin datos (Gemini, Notion) pidan lecturas y kernels a la PC local por una carpeta de Drive, con politica de acciones permitidas y parches solo para revision. | kaggle-custody | `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` | `tests/bridge` |
 | 7 | `autopilot` | Agente autonomo (autopilot) | experimental | Ciclo autonomo: paquete de contexto y lentes para el proponente, roles LLM aislados, criterio de friccion, promocion automatica con pre-registro committeado, ejecucion en Kaggle, sala de Chaski y mejora recursiva acotada. No promueve edges: lanza y registra corridas. Biblioteca trazable del proyecto, doble revisión, auditor post-corrida y abogado del diablo. | kaggle-custody, research | `docs/autopilot/ARQUITECTURA_MULTIAGENTE.md` | `tests/test_autopilot.py`, `tests/test_autopilot_promocion.py`, `tests/test_autopilot_contexto_mejora.py`, `tests/test_autopilot_roles.py`, `tests/test_autopilot_sala.py`, `tests/test_autopilot_conocimiento.py`, `tests/test_autopilot_auditoria.py`, `tests/test_autopilot_pedidos.py`, `tests/test_autopilot_holdout_apertura.py`, `tests/test_autopilot_escalera.py` |
-| 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk. | edgelab-sdk | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
+| 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos inicio, buscar, indexar-investigacion, encaje, contexto-ideas, triage, m1-a-parquet, puerta, movimiento, potencia, cerrar, cuenta, doctor-datos, nueva-campana, bloquear, auditar y recursos sobre edgelab.sdk. | edgelab-sdk, edgelab-research-index | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
 | 7 | `edgelab-live-swing` | Puente operativo en vivo Núcleo 3P (IBKR + SGOV + Lighter) | experimental | Evalúa señales congeladas IBS_US2, TEMPORADA_INTL4 y CRIPTO_COMBO, aplica frenos DD y emite boleta operativa sin swap. | edgelab-sdk | `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md` | `tests/test_sdk_y_live_swing.py` |
 | 7 | `notion-workers` | Workers de Notion (linea main) | experimental | Integraciones de Notion (auditor y operaciones de investigacion). Traidos de main el 2026-10-14; el auditor de datos vive ademas en la rama feat/research-ops-supervisor-mvp. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 7 | `viewer` | Visor | experimental | Visualizacion de barras, zonas y L2 para inspeccion humana. | bridge-kernels | `docs/research/VIEWER_UNIFICATION_PROPOSAL_20260921.md` | **sin tests** |
@@ -117,12 +118,14 @@ graph LR
   edgelab_encaje_ideas --> edgelab_sdk
   edgelab_lente_direccional --> edgelab_sdk
   edgelab_m1_history --> edgelab_sdk
+  edgelab_research_index --> research
   edgelab_sdk --> config_core
   edgelab_sdk --> research
   agent_bridge --> kaggle_custody
   autopilot --> kaggle_custody
   autopilot --> research
   edgelab_cli_workflow --> edgelab_sdk
+  edgelab_cli_workflow --> edgelab_research_index
   edgelab_live_swing --> edgelab_sdk
   viewer --> bridge_kernels
 ```
@@ -166,6 +169,7 @@ graph LR
 - **edgelab-encaje-ideas** — entra: config/necesidades.json, docs/research/FACTORES.jsonl, data/m1nt8; sale: docs/research/CONTEXTO_PARA_PROPONER.md.
 - **edgelab-lente-direccional** — entra: velas M1 NT8, tabla de señal (d, clase, unidad_pb, bloque); sale: filas por sesión y entrada con R y R_base.
 - **edgelab-m1-history** — entra: E:/DatosNT8/m1_history; sale: data/m1nt8/<SYM>_M1_nonadj_utc.parquet.
+- **edgelab-research-index** — entra: docs/research/**, docs/research/FACTORES.jsonl, docs/research/TRIAL_REGISTRY_GLOBAL.jsonl, config/indices.json; sale: docs/research/research_index.sqlite, auditoría de carpetas huérfanas y preregistros abiertos.
 - **edgelab-sdk** — entra: data/m1nt8, config/costos/costos_canonicos.json, config/datasets_locales.json; sale: sesiones limpias, métricas estadísticas BH/IC90, preregistros y trial_shard.json.
 - **governance** — entra: decisiones de Nico; sale: reglas, estado vivo.
 - **agent-bridge** — entra: pedidos JSON; sale: respuestas JSON, snapshots de codigo.

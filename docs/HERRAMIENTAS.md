@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1104 scripts.
+1106 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -510,6 +510,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/holdout_exploratorio.py` | Mirada EXPLORATORIA al holdout de una campaña del embudo (decisión de Nico, 2026-10-26: «mirar igual, sabiendo el costo»). |
 | `tools/holdout_individual.py` | Evaluación de las aperturas INDIVIDUALES del holdout (canasta_7_20261030/ACTA_APERTURAS_INDIVIDUALES_20261102.md): cada nominada |
 | `tools/holdout_vs_desarrollo.py` | ¿El holdout difiere del resto de los períodos con el código causal? Por regla (12 nominadas + U1-CRUZADO): media neta del holdout |
+| `tools/hook_guard_agente.py` | Hook PreToolUse fail-closed para agentes (Claude Code) en EdgeLab. |
 | `tools/hreg1_walkforward.py` | Walk-forward H-REG-1 congelado en PREREGISTRO_HREG1_WALKFORWARD_20261107.md. |
 | `tools/hreg2_amplitud.py` | H-REG-2: el tercil del rango de la sesión previa, observable antes de operar. |
 | `tools/huecos_intradia_prop_20261215.py` | HUECOS_INTRADIA_PROP_20261215: IBS partido por sesión CME, fixing de fin de mes en 6E/6B y gap del domingo en 6E/6B/GC. |
@@ -897,6 +898,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/rescate_tier2_3_a5.py` | Rescate sistemático del Tier 2 (Cruzados) y Tier 3 (Indicadores Propios en R) bajo HOLDOUT-A5 (2018-01 .. 2026-09). |
 | `tools/research_ema_reversion_nq.py` | tools/research_ema_reversion_nq.py |
 | `tools/research_hft_absorption_probe.py` | tools/research_hft_absorption_probe.py |
+| `tools/research_index.py` | Wrapper CLI para el índice FTS5/BM25 de investigación (`edgelab.research.research_index`). |
 | `tools/research_ops/__init__.py` | Bounded operational prototype; not a research authority or ccbus replacement. |
 | `tools/research_ops/admission.py` | Conservative metadata-only memory admission. Not a lease or job launcher. |
 | `tools/research_ops/audits/audit_liquid_release.py` | Bounded independent liquid-release audit. Real inputs execute only in Kaggle. |

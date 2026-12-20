@@ -23,6 +23,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab bloquear --familia FAMILIA [--n-pruebas N_PRUEBAS] [--shard] camp_id` | Valida, commitea y registra pruebas (global o shard). |
 | `python -m edgelab auditar ruta` | Diagnóstico forense de episodios y Sharpe sobre CSV/JSON. |
 | `python -m edgelab recursos [--json]` | Mapa vivo de SDK, datasets, condiciones y ejecutores. |
+| `python -m edgelab indexar-investigacion [--build] [--audit] [--query QUERY] [--limit LIMIT] [--kind KIND] [--json]` | Construye, audita o consulta el índice FTS5 local docs/research/research_index.sqlite (sin sellados). |
 
 ## 2. Módulos del SDK (`edgelab.sdk`)
 | Módulo | Uso principal |

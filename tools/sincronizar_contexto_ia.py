@@ -40,13 +40,18 @@ def plantilla_maestra(root: Path | None = None) -> str:
         "3. **LECTURA-A1 y MDE-A1:** todo resultado responde `Pregunta 1:` (BH neto) y `Pregunta 2:` (placebos); potencia declarada antes (`MDE80` no bloquea confirmación).",
         "",
         "## 2. Reutilización Obligatoria (`edgelab.sdk` y CLI `python -m edgelab`)",
-        "- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`datos`, `indicadores`, `stats`, `costos_swap`, `cartera`, `gobernanza`).",
+        "- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`cartera`, `cierre_campana`, `costos_swap`, `datos`, `gobernanza`, `indicadores`, `regla_fija`, `stats`).",
         "- **Cadena estándar obligatoria** (`docs/research/CADENA_DE_CORRIDA.md`): `tools/tablas.py` (`edgelab/research/tablas.py`, `ejecucion.py`), `tools/antecedentes.py`, `tools/cierre.py`.",
         "- **Costos canónicos (`K33/K34/K66`):** `edgelab/costos.py` (`config/costos/costos_canonicos.json`), incluyendo `swap_overnight_r()` y `carry_anual_venue()`.",
         "- **EdgeLab hace el trabajo mecánico; el agente aporta hipótesis, criterio y lectura.** Si un paso se repite a mano, se extiende el CLI en vez de escribir otro script suelto.",
         "- **CLI único del flujo (lista viva: `python -m edgelab --help`):**",
         "  - `python -m edgelab inicio` (**primer comando de cada sesión**: qué requiere atención, campañas sin cerrar, pistas vivas)",
-        "  - `python -m edgelab buscar \"<idea>\" [--familia <FAM>]` (antecedentes + código que ya lo hace; antes de proponer o programar)",
+        "  - `python -m edgelab buscar \"<idea>\" [--familia <FAM>]` (antecedentes + índice FTS5 + código que ya lo hace; antes de proponer o programar)",
+        "  - `python -m edgelab indexar-investigacion [--build] [--audit] [--query \"<texto>\"]` (índice FTS5/BM25 local `docs/research/research_index.sqlite`, sin sellados)",
+        "  - `python -m edgelab encaje --cuenta <c> --ops-mes <n> [--ops-rep <m>]` (filtro previo contra `config/necesidades.json`)",
+        "  - `python -m edgelab contexto-ideas --write` (regenera `docs/research/CONTEXTO_PARA_PROPONER.md` con `NO_REPETIR` y pistas vivas)",
+        "  - `python -m edgelab triage <propuesta.json> [--write]` (encaje + choques `NO_REPETIR` de una tanda externa antes de gastar pruebas)",
+        "  - `python -m edgelab m1-a-parquet <SYM...>` (convierte descarga M1 por contrato de NT8 a parquet canónico líder sin sellado)",
         "  - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)",
         "  - `python -m edgelab recursos` (mapa rápido + `docs/RECURSOS_EDGELAB.md`)",
         "  - `python -m edgelab potencia --t <t DESC> --meses <meses DESC> --desde AAAA-MM` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)",
@@ -75,7 +80,11 @@ def plantilla_maestra(root: Path | None = None) -> str:
 
 
 def espejar_skills(root: Path | None = None, dry_run: bool = False) -> list[str]:
-    """Sincroniza archivos SKILL.md entre .agents/skills y .claude/skills."""
+    """Sincroniza archivos SKILL.md entre .agents/skills y .claude/skills normalizando a LF.
+
+    Cuando difieren sólo por fin de línea (CRLF/LF), usa `.claude/skills` como canónico
+    y normaliza ambos lados a `\\n` para evitar deriva entre Windows y Linux.
+    """
     base = Path(root) if root is not None else ROOT
     dir_a = base / ".agents" / "skills"
     dir_c = base / ".claude" / "skills"
@@ -91,21 +100,36 @@ def espejar_skills(root: Path | None = None, dry_run: bool = False) -> list[str]
             cambios.append(f".claude/skills/{nom}/SKILL.md")
             if not dry_run:
                 fc.parent.mkdir(parents=True, exist_ok=True)
-                fc.write_text(fa.read_text(encoding="utf-8"), encoding="utf-8")
+                txt = fa.read_bytes().decode("utf-8").replace("\r\n", "\n")
+                fc.write_text(txt, encoding="utf-8", newline="\n")
+                fa.write_text(txt, encoding="utf-8", newline="\n")
         elif fc.exists() and not fa.exists():
             cambios.append(f".agents/skills/{nom}/SKILL.md")
             if not dry_run:
                 fa.parent.mkdir(parents=True, exist_ok=True)
-                fa.write_text(fc.read_text(encoding="utf-8"), encoding="utf-8")
+                txt = fc.read_bytes().decode("utf-8").replace("\r\n", "\n")
+                fa.write_text(txt, encoding="utf-8", newline="\n")
+                fc.write_text(txt, encoding="utf-8", newline="\n")
         elif fa.exists() and fc.exists():
-            ta = fa.read_text(encoding="utf-8")
-            tc = fc.read_text(encoding="utf-8")
-            if ta != tc:
-                src_txt = ta if fa.stat().st_mtime >= fc.stat().st_mtime else tc
-                tgt = fc if fa.stat().st_mtime >= fc.stat().st_mtime else fa
-                cambios.append(tgt.relative_to(base).as_posix())
+            raw_a = fa.read_bytes().decode("utf-8")
+            raw_c = fc.read_bytes().decode("utf-8")
+            na = raw_a.replace("\r\n", "\n")
+            nc = raw_c.replace("\r\n", "\n")
+            if na != nc:
+                # Si hay diferencia de contenido, se toma `.claude/skills` como fuente canónica determinista.
+                cambios.append(fa.relative_to(base).as_posix())
                 if not dry_run:
-                    tgt.write_text(src_txt, encoding="utf-8")
+                    fa.write_text(nc, encoding="utf-8", newline="\n")
+                    fc.write_text(nc, encoding="utf-8", newline="\n")
+            elif "\r\n" in raw_a or "\r\n" in raw_c:
+                if "\r\n" in raw_a:
+                    cambios.append(fa.relative_to(base).as_posix())
+                    if not dry_run:
+                        fa.write_text(na, encoding="utf-8", newline="\n")
+                if "\r\n" in raw_c:
+                    cambios.append(fc.relative_to(base).as_posix())
+                    if not dry_run:
+                        fc.write_text(nc, encoding="utf-8", newline="\n")
     return cambios
 
 
@@ -119,12 +143,17 @@ def main(argv: list[str] | None = None) -> int:
     texto = plantilla_maestra(ROOT)
     if args.write:
         for rel in DESTINOS:
-            (ROOT / rel).write_text(texto, encoding="utf-8")
+            (ROOT / rel).write_text(texto, encoding="utf-8", newline="\n")
         espejar_skills(ROOT, dry_run=False)
-        print(f"escrito AGENTS.md, CLAUDE.md, GEMINI.md y skills espejadas")
+        print("escrito AGENTS.md, CLAUDE.md, GEMINI.md y skills espejadas")
         return 0
 
-    diffs = [rel for rel in DESTINOS if not (ROOT / rel).exists() or (ROOT / rel).read_text(encoding="utf-8") != texto]
+    diffs = [
+        rel
+        for rel in DESTINOS
+        if not (ROOT / rel).exists()
+        or (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n") != texto
+    ]
     diffs += espejar_skills(ROOT, dry_run=True)
     if diffs:
         print("DESINCRONIZADO:", diffs)

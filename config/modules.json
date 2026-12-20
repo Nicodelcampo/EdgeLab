@@ -1163,11 +1163,41 @@
       ]
     },
     {
+      "id": "edgelab-research-index",
+      "name": "Índice FTS5 anti-amnesia y guarda PreToolUse",
+      "layer": 6,
+      "status": "core",
+      "function": "Construye, audita y consulta docs/research/research_index.sqlite (FTS5/BM25 sobre md, json, factores, trials y ramas, excluyendo rutas selladas) y aplica bloqueo fail-closed PreToolUse.",
+      "paths": [
+        "edgelab/research/research_index.py",
+        "tools/research_index.py",
+        "tools/hook_guard_agente.py"
+      ],
+      "inputs": [
+        "docs/research/**",
+        "docs/research/FACTORES.jsonl",
+        "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl",
+        "config/indices.json"
+      ],
+      "outputs": [
+        "docs/research/research_index.sqlite",
+        "auditoría de carpetas huérfanas y preregistros abiertos"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/research/test_research_index.py",
+        "tests/test_hygiene_guards.py"
+      ]
+    },
+    {
       "id": "edgelab-cli-workflow",
       "name": "CLI transaccional unificado python -m edgelab",
       "layer": 7,
       "status": "core",
-      "function": "Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk.",
+      "function": "Subcomandos inicio, buscar, indexar-investigacion, encaje, contexto-ideas, triage, m1-a-parquet, puerta, movimiento, potencia, cerrar, cuenta, doctor-datos, nueva-campana, bloquear, auditar y recursos sobre edgelab.sdk.",
       "paths": [
         "edgelab/__main__.py",
         "edgelab/cli_workflow.py"
@@ -1180,7 +1210,8 @@
         "diagnóstico de datasets y bloqueos pre-registrados"
       ],
       "depends_on": [
-        "edgelab-sdk"
+        "edgelab-sdk",
+        "edgelab-research-index"
       ],
       "doc": "docs/SDK_QUICKSTART.md",
       "tests": [

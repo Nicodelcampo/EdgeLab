@@ -1,17 +1,23 @@
 """CLI transaccional unificado de EdgeLab (`python -m edgelab`).
 
 Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `docs/RECURSOS_EDGELAB.md`):
-  - `inicio`         Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
-  - `buscar`         Antecedentes de una idea + código que ya lo hace.
-  - `puerta`         Puerta previa a una corrida.
-  - `movimiento`     Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
-  - `potencia`       Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
-  - `cerrar`         Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
-  - `cuenta`         Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
-  - `doctor-datos`   Audita disponibilidad de datasets locales sin tocar rutas selladas.
-  - `nueva-campana`  Consulta antecedentes y crea `PREREGISTRO.md` validado.
-  - `bloquear`       Valida, commitea aislado y registra pruebas (global o `--shard`).
-  - `auditar`        Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `inicio`                Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
+  - `buscar`                Antecedentes de una idea + código que ya lo hace (+ índice FTS5).
+  - `indexar-investigacion` Construye, audita y consulta `docs/research/research_index.sqlite` (FTS5/BM25 sin sellados).
+  - `encaje`                Compara cuenta, operaciones/mes y bruto contra `config/necesidades.json`.
+  - `contexto-ideas`        Genera `docs/research/CONTEXTO_PARA_PROPONER.md` para proponer ideas sin repetir.
+  - `triage`                Evalúa una propuesta externa de ideas (encaje + choques `NO_REPETIR`).
+  - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
+  - `puerta`                Puerta previa a una corrida.
+  - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
+  - `potencia`              Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
+  - `cerrar`                Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
+  - `cuenta`                Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
+  - `doctor-datos`          Audita disponibilidad de datasets locales sin tocar rutas selladas.
+  - `nueva-campana`         Consulta antecedentes y crea `PREREGISTRO.md` validado.
+  - `bloquear`              Valida, commitea aislado y registra pruebas (global o `--shard`).
+  - `auditar`               Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `recursos`              Mapa vivo de SDK, datasets, condiciones y ejecutores.
 """
 from __future__ import annotations
 
@@ -302,6 +308,17 @@ def construir_parser() -> argparse.ArgumentParser:
     p_rec = sub.add_parser("recursos", help="Mapa vivo de SDK, datasets, condiciones y ejecutores.")
     p_rec.add_argument("--json", action="store_true")
 
+    p_idx = sub.add_parser(
+        "indexar-investigacion",
+        help="Construye, audita o consulta el índice FTS5 local docs/research/research_index.sqlite (sin sellados).",
+    )
+    p_idx.add_argument("--build", action="store_true", help="Reconstruye el índice FTS5 local.")
+    p_idx.add_argument("--audit", action="store_true", help="Muestra auditoría de carpetas huérfanas, preregistros abiertos y factores.")
+    p_idx.add_argument("--query", help="Consulta BM25 en el índice FTS5.")
+    p_idx.add_argument("--limit", type=int, default=10, help="Máximo de resultados para --query.")
+    p_idx.add_argument("--kind", help="Filtra --query por tipo (md, json, factor, trial, rama).")
+    p_idx.add_argument("--json", action="store_true", help="Imprime salida en JSON.")
+
     return ap
 
 
@@ -346,10 +363,50 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_bloquear(args.camp_id, args.familia, args.n_pruebas, shard=args.shard)
     if args.cmd == "auditar":
         return cmd_auditar(args.ruta)
+    if args.cmd == "indexar-investigacion":
+        from edgelab.research import research_index as RI
+
+        out_idx: dict[str, Any] = {}
+        if args.build or (not args.audit and not args.query):
+            out_idx["build"] = RI.construir_indice(ROOT)
+        if args.audit:
+            out_idx["audit"] = RI.auditar_memoria(ROOT)
+        if args.query:
+            out_idx["query"] = args.query
+            out_idx["results"] = RI.buscar_indice(
+                args.query,
+                root=ROOT,
+                limit=args.limit,
+                kind=args.kind,
+                auto_build=True,
+            )
+        if args.json:
+            print(json.dumps(out_idx, indent=2, ensure_ascii=False))
+        else:
+            if "build" in out_idx:
+                b = out_idx["build"]
+                print(
+                    f"Índice FTS5 construido: {b['doc_count']} docs ({b['by_kind']}) -> {b['db_path']} | "
+                    f"huérfanas={b['orphan_dirs_count']}, preregistros_abiertos={b['open_preregs_count']}"
+                )
+            if "audit" in out_idx:
+                au = out_idx["audit"]
+                print(
+                    f"Auditoría memoria: subdirs={au['total_subdirs']}, "
+                    f"preregistros_abiertos={au['open_preregs_count']}, "
+                    f"carpetas_huerfanas={au['orphan_dirs_count']}, "
+                    f"factores_activos={au['factores_por_estado']}"
+                )
+            if "results" in out_idx:
+                print(f"Resultados para «{args.query}» ({len(out_idx['results'])}):")
+                for r in out_idx["results"]:
+                    print(f"  [{r['kind']}] {r['path']} ({r['family']} | {r['status'] or '-'}) — {r['title'][:90]}")
+        return 0
     if args.cmd == "recursos":
+        import edgelab.sdk as sdk_pkg
         from edgelab.research import catalogo_condiciones as CC
         datos = {
-            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza", "regla_fija", "cierre_campana"],
+            "sdk": list(sdk_pkg.__all__),
             "datasets": inventario_datos(ROOT),
             "condiciones_base": len(CC.CONDICIONES),
             "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),

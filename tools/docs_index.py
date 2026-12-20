@@ -107,8 +107,10 @@ def render_md(rows: list[dict]) -> str:
          "> Generado por `python tools/docs_index.py --write`. **No editar a mano.** Reglas: `docs/DOCUMENTATION_PROTOCOL.md`. Listado completo: `docs/INDEX.csv`.", ""]
     L.append("## Entrada vigente")
     L.append("")
-    L.append(f"`{cur['path']}` ({cur['date']})" if cur else "(sin handoff)")
-    L += ["", "Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) → `PENDIENTE.md` (decisiones abiertas).", ""]
+    L.append("`CLAUDE.md` (espejado en `AGENTS.md` / `GEMINI.md`) + `docs/ESTADO_VIVO.md` + `python -m edgelab inicio`.")
+    if cur:
+        L.append(f"Ultimo `HANDOFF_*` (referencia secundaria): `{cur['path']}` ({cur['date']}).")
+    L += ["", "Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (modulos) → `docs/research/CONTEXTO_PARA_PROPONER.md`.", ""]
     by_area: dict[str, int] = defaultdict(int)
     for r in rows:
         parts = Path(r["path"]).parts
