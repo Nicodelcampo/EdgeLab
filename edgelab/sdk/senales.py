@@ -8,8 +8,11 @@ sesión en que ya se conoce y `hasta(salida)` filtra sesiones según la salida. 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import datetime as dt
 import gc
+import os
 from functools import lru_cache
+from pathlib import Path
 from typing import Any, Callable
 
 import numpy as np
@@ -290,6 +293,103 @@ def gap_domingo(M: Mercado, umbral: float = 0.15):
     return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
 
 
+def siempre(M: Mercado, lado: int = 1, dias: "list[int] | None" = None):
+    """Activa en todas las sesiones (o en los días de semana indicados, 0=lun..4=vie); útil para ventanas horarias puras como Oro Overnight."""
+    n = len(M.ses); val = np.ones(n, bool)
+    if dias is None: return _r(val, val, lado)
+    dow = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy()
+    return _r(np.isin(dow, list(dias)), val, lado)
+
+
+def goldman_roll(M: Mercado, desde_dia: int = 5, hasta_dia: int = 9, lado: int = 1):
+    """Ventana de roll de índices de materias primas (GSCI/BCOM): días hábiles `desde_dia` a `hasta_dia` del mes. Placebo: resto del mes."""
+    ini, _ = _posicion_en_el_mes(M); return _r((ini >= desde_dia) & (ini <= hasta_dia), np.ones(len(ini), bool), lado)
+
+
+def calendario_flujo(M: Mercado, tipo: str = "vix_expiry", lado: int = 1):
+    """Eventos institucionales de calendario aún no medidos intradía: `vix_expiry`, `fomc_minutes`, `fed_testimony`, `russell_recon`, `rebal_trim`."""
+    n = len(M.ses); t = pd.to_datetime(M.ses.astype(str), format="%Y%m%d")
+    if tipo == "vix_expiry":
+        cal = pd.read_parquet(raiz_datos() / "m1nt8" / "us_market_events_calendar_2006_2026.parquet")
+        cal.index = pd.to_datetime(cal.index).tz_localize(None)
+        cal = cal[cal.index < pd.Timestamp("2026-10-01")]
+        fechas = set((cal.index[cal["is_vix_expiry"].astype(bool)].year * 10000 + cal.index[cal["is_vix_expiry"].astype(bool)].month * 100 + cal.index[cal["is_vix_expiry"].astype(bool)].day).to_numpy())
+        return _r(np.isin(M.ses, list(fechas)), np.ones(n, bool), lado)
+    if tipo in ("fomc_minutes", "fed_testimony"):
+        ev = "FOMC_MINUTES" if tipo == "fomc_minutes" else "FED_CHAIR_TESTIMONY"
+        c = noticias.cargar(); c = c[c.evento == ev].ts_utc.dt.tz_convert("America/New_York")
+        fechas = (c.dt.year * 10000 + c.dt.month * 100 + c.dt.day).to_numpy()
+        return _r(np.isin(M.ses, fechas), np.ones(n, bool), lado)
+    if tipo == "russell_recon":
+        _, fin = _posicion_en_el_mes(M)
+        return _r((t.month.to_numpy() == 6) & (fin <= 10), np.ones(n, bool), lado)
+    if tipo == "rebal_trim":
+        m = t.month.to_numpy(); d = t.day.to_numpy()
+        return _r(np.isin(m, [3, 6, 9, 12]) & (d >= 13) & (d <= 21), np.ones(n, bool), lado)
+    raise ValueError(f"calendario_flujo: tipo desconocido {tipo!r}")
+
+
+def temporada_nkd(M: Mercado, desplazamiento_dias: int = 0):
+    """Idea 81: ventana congelada de TEMPORADA_INTL4 (lunes cae 10..45 días tras fin de trimestre) aplicada al futuro CME NKD (sin swap)."""
+    act = np.zeros(len(M.ses), bool)
+    for i, f in enumerate(M.ses):
+        d0 = dt.date(int(f) // 10000, int(f) // 100 % 100, int(f) % 100) + dt.timedelta(days=desplazamiento_dias)
+        lunes = d0 - dt.timedelta(days=d0.weekday())
+        qm = (lunes.month - 1) // 3 * 3
+        fin_q = dt.date(lunes.year - 1, 12, 31) if qm == 0 else dt.date(lunes.year, qm + 1, 1) - dt.timedelta(days=1)
+        dias = (lunes - fin_q).days
+        act[i] = (10 <= dias <= 45) and (d0.weekday() < 5)
+    return _r(act, np.ones(len(M.ses), bool), 1)
+
+
+def _vol_surface() -> pd.DataFrame:
+    cands = [p for p in (os.environ.get("EDGELAB_VOL_SURFACE"), raiz_datos() / "cboe_vol_surface" / "vol_surface_daily_pre20261001.parquet",
+                         Path("E:/DatosNuevos_EdgeLab/cboe_vol_surface/vol_surface_daily_pre20261001.parquet")) if p]
+    for p in cands:
+        pp = Path(p)
+        if pp.exists():
+            d = pd.read_parquet(pp); d.index = pd.to_datetime(d.index).tz_localize(None)
+            return d[d.index < pd.Timestamp("2026-10-01")].sort_index()
+    raise FileNotFoundError("No se encontró vol_surface_daily_pre20261001.parquet")
+
+
+def _credito_hyg_lqd() -> pd.Series:
+    fp = raiz_datos() / "fabrica_primas_prop"
+    h = pd.read_parquet(fp / "HYG.parquet"); l = pd.read_parquet(fp / "LQD.parquet")
+    sh = pd.Series(h["c"].to_numpy(float), index=pd.to_datetime(h["fecha"].astype(int).astype(str), format="%Y%m%d"))
+    sl = pd.Series(l["c"].to_numpy(float), index=pd.to_datetime(l["fecha"].astype(int).astype(str), format="%Y%m%d"))
+    r = (sh / sl).dropna(); return r[r.index < pd.Timestamp("2026-10-01")].sort_index()
+
+
+def vol_surface(M: Mercado, modo: str = "id10_estres", lado: int = 1):
+    """Superficie de volatilidad CBOE (VVIX, VIX3M, VIX6M, VIX1D) y crédito HYG/LQD (causal D-1)."""
+    if modo == "id10_estres":
+        vs = _vol_surface()
+        vv = _de_la_vispera(M, vs["VVIX"]); sl = _de_la_vispera(M, vs["slope_3m_6m"])
+        val = np.isfinite(vv) & np.isfinite(sl)
+        return _r((vv > 115.0) & (sl < 0.0), val, lado)
+    if modo == "vol_target_corto":
+        vs = _vol_surface(); cr = _credito_hyg_lqd(); cr5 = np.log(cr / cr.shift(5))
+        rv3 = _de_la_vispera(M, vs["ratio_vix_3m"]); dcr = _de_la_vispera(M, cr5)
+        c = M.S.c16.to_numpy(float); ret_prev = M.previo(c / M.previo(c) - 1); ret_prev[M.empalme] = np.nan
+        val = np.isfinite(rv3) & np.isfinite(dcr) & np.isfinite(ret_prev)
+        return _r((rv3 > 1.0) & (dcr < 0.0) & (ret_prev < 0.0), val, lado)
+    if modo == "credito_estres":
+        cr = _credito_hyg_lqd(); cr5 = np.log(cr / cr.shift(5))
+        x = _de_la_vispera(M, cr5); q = _rango_previo(x, 252)
+        val = np.isfinite(x) & np.isfinite(q)
+        return _r(q <= 0.20, val, lado)
+    if modo == "vix1d_alto":
+        c = _cboe(); r = (c["vix1d_close"] / c["vix9d_close"]).dropna()
+        x = _de_la_vispera(M, r); val = np.isfinite(x)
+        return _r(x > 1.05, val, lado)
+    if modo == "vxn_vix_spread":
+        c = _cboe(); r = (c["vxn_close"] / c["vix_close"]).dropna()
+        x = _de_la_vispera(M, r); q = _rango_previo(x, 252); val = np.isfinite(x) & np.isfinite(q)
+        return _r(q >= 0.80, val, lado)
+    raise ValueError(f"vol_surface: modo desconocido {modo!r}")
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
@@ -318,4 +418,9 @@ SENALES = {
     "JAPON_COMPUESTO": Senal(japon_compuesto, INDICES, 575, "idea 14: compuesto nocturno 6J y (NKD-ES)"),
     "RUPTURA_24H_NY": Senal(ruptura_24h_ny, INDICES, 600, "idea 12: ruptura 24h en apertura NY"),
     "GAP_DOMINGO": Senal(gap_domingo, FUTUROS_16, -345, "idea 15: reversion de gap dominical en futuros CME"),
+    "SIEMPRE": Senal(siempre, FUTUROS_16, M0, "ventana horaria pura (p. ej. Oro Overnight Asia/Londres)"),
+    "GOLDMAN_ROLL": Senal(goldman_roll, ("CL", "NG", "GC", "SI", "HG"), M0, "ventana de roll GSCI/BCOM días hábiles 5-9"),
+    "CALENDARIO_FLUJO": Senal(calendario_flujo, INDICES, M0, "eventos institucionales de calendario (VIX expiry, FOMC minutes, Fed testimony, Russell/trimestral)"),
+    "TEMPORADA_NKD": Senal(temporada_nkd, ("NKD",), M0, "idea 81: TEMPORADA_INTL4 en futuro CME NKD sin swap"),
+    "VOL_SURFACE": Senal(vol_surface, (*INDICES, "ZN", "ZB", "6J", "GC"), M0, "superficie de volatilidad CBOE (VVIX/VIX3M/VIX6M/VIX1D) y crédito HYG/LQD"),
 }

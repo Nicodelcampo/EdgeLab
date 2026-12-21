@@ -1,0 +1,496 @@
+{
+ "estudio": "costo_1805_multiactivo_20261221",
+ "criterio": "ask - bid en ticks y USD, libro valido, America/New_York (ET), solo < 2026-10-01 en DESC/REP/EMBARGO",
+ "instrumentos": {
+  "MGC": {
+   "instrumento": "MGC",
+   "tick_size": 0.1,
+   "tick_value_usd": 1.0,
+   "spread_canonico_ticks": 2.72,
+   "dias_validos": 178,
+   "rango_dias": [
+    20250826,
+    20260831
+   ],
+   "ticks_leidos": 90076982,
+   "ticks_invalidos": 0,
+   "ratio_1805_vs_rth": 2.26,
+   "ratio_1830_vs_rth": 1.31,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 203170,
+     "media_ticks": 11.659,
+     "mediana_ticks": 9,
+     "p75_ticks": 14,
+     "p90_ticks": 22,
+     "frac_le1": 0.025,
+     "media_usd": 11.66
+    },
+    "18:05-18:15": {
+     "n": 281008,
+     "media_ticks": 6.824,
+     "mediana_ticks": 5,
+     "p75_ticks": 9,
+     "p90_ticks": 12,
+     "frac_le1": 0.043,
+     "media_usd": 6.82
+    },
+    "18:15-18:30": {
+     "n": 353158,
+     "media_ticks": 4.637,
+     "mediana_ticks": 4,
+     "p75_ticks": 6,
+     "p90_ticks": 8,
+     "frac_le1": 0.066,
+     "media_usd": 4.64
+    },
+    "18:30-20:00": {
+     "n": 2323009,
+     "media_ticks": 3.969,
+     "mediana_ticks": 3,
+     "p75_ticks": 5,
+     "p90_ticks": 7,
+     "frac_le1": 0.093,
+     "media_usd": 3.97
+    },
+    "03:00-08:20": {
+     "n": 8615413,
+     "media_ticks": 3.172,
+     "mediana_ticks": 3,
+     "p75_ticks": 4,
+     "p90_ticks": 6,
+     "frac_le1": 0.158,
+     "media_usd": 3.17
+    },
+    "09:30-15:55": {
+     "n": 16457241,
+     "media_ticks": 3.019,
+     "mediana_ticks": 3,
+     "p75_ticks": 4,
+     "p90_ticks": 5,
+     "frac_le1": 0.16,
+     "media_usd": 3.02
+    },
+    "16:00-16:35": {
+     "n": 476555,
+     "media_ticks": 3.278,
+     "mediana_ticks": 3,
+     "p75_ticks": 4,
+     "p90_ticks": 6,
+     "frac_le1": 0.126,
+     "media_usd": 3.28
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 221325,
+    "media_ticks": 6.551,
+    "mediana_ticks": 5,
+    "p75_ticks": 8,
+    "p90_ticks": 12,
+    "frac_le1": 0.04,
+    "media_usd": 6.55
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 412841,
+    "media_ticks": 5.1,
+    "mediana_ticks": 4,
+    "p75_ticks": 6,
+    "p90_ticks": 9,
+    "frac_le1": 0.064,
+    "media_usd": 5.1
+   }
+  },
+  "ZB": {
+   "instrumento": "ZB",
+   "tick_size": 0.03125,
+   "tick_value_usd": 31.25,
+   "spread_canonico_ticks": 1.0,
+   "dias_validos": 194,
+   "rango_dias": [
+    20250817,
+    20260831
+   ],
+   "ticks_leidos": 34655706,
+   "ticks_invalidos": 0,
+   "ratio_1805_vs_rth": 1.02,
+   "ratio_1830_vs_rth": 1.0,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 36667,
+     "media_ticks": 1.044,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.954,
+     "media_usd": 32.61
+    },
+    "18:05-18:15": {
+     "n": 30908,
+     "media_ticks": 1.021,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.982,
+     "media_usd": 31.92
+    },
+    "18:15-18:30": {
+     "n": 32007,
+     "media_ticks": 1.01,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.99,
+     "media_usd": 31.56
+    },
+    "18:30-20:00": {
+     "n": 224224,
+     "media_ticks": 1.008,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.993,
+     "media_usd": 31.5
+    },
+    "03:00-08:20": {
+     "n": 3625328,
+     "media_ticks": 1.003,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.997,
+     "media_usd": 31.35
+    },
+    "09:30-15:55": {
+     "n": 10022503,
+     "media_ticks": 1.005,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.996,
+     "media_usd": 31.41
+    },
+    "16:00-16:35": {
+     "n": 545165,
+     "media_ticks": 1.005,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.995,
+     "media_usd": 31.41
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 30670,
+    "media_ticks": 1.026,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 1,
+    "frac_le1": 0.977,
+    "media_usd": 32.05
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 32245,
+    "media_ticks": 1.006,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 1,
+    "frac_le1": 0.994,
+    "media_usd": 31.44
+   }
+  },
+  "6E": {
+   "instrumento": "6E",
+   "tick_size": 5e-05,
+   "tick_value_usd": 6.25,
+   "spread_canonico_ticks": 1.34,
+   "dias_validos": 207,
+   "rango_dias": [
+    20250801,
+    20260831
+   ],
+   "ticks_leidos": 22255446,
+   "ticks_invalidos": 0,
+   "ratio_1805_vs_rth": 1.26,
+   "ratio_1830_vs_rth": 1.03,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 38998,
+     "media_ticks": 1.631,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 3,
+     "frac_le1": 0.627,
+     "media_usd": 10.19
+    },
+    "18:05-18:15": {
+     "n": 39905,
+     "media_ticks": 1.405,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 2,
+     "frac_le1": 0.68,
+     "media_usd": 8.78
+    },
+    "18:15-18:30": {
+     "n": 36434,
+     "media_ticks": 1.304,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.761,
+     "media_usd": 8.15
+    },
+    "18:30-20:00": {
+     "n": 225392,
+     "media_ticks": 1.15,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.87,
+     "media_usd": 7.19
+    },
+    "03:00-08:20": {
+     "n": 3285733,
+     "media_ticks": 1.124,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.899,
+     "media_usd": 7.03
+    },
+    "09:30-15:55": {
+     "n": 5974810,
+     "media_ticks": 1.113,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.912,
+     "media_usd": 6.95
+    },
+    "16:00-16:35": {
+     "n": 132942,
+     "media_ticks": 1.187,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.853,
+     "media_usd": 7.42
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 33285,
+    "media_ticks": 1.449,
+    "mediana_ticks": 1,
+    "p75_ticks": 2,
+    "p90_ticks": 2,
+    "frac_le1": 0.675,
+    "media_usd": 9.05
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 43054,
+    "media_ticks": 1.285,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 2,
+    "frac_le1": 0.752,
+    "media_usd": 8.03
+   }
+  },
+  "6B": {
+   "instrumento": "6B",
+   "tick_size": 0.0001,
+   "tick_value_usd": 6.25,
+   "spread_canonico_ticks": 1.06,
+   "dias_validos": 207,
+   "rango_dias": [
+    20250801,
+    20260831
+   ],
+   "ticks_leidos": 9586761,
+   "ticks_invalidos": 0,
+   "ratio_1805_vs_rth": 1.26,
+   "ratio_1830_vs_rth": 1.06,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 20144,
+     "media_ticks": 1.506,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 2,
+     "frac_le1": 0.659,
+     "media_usd": 9.41
+    },
+    "18:05-18:15": {
+     "n": 17587,
+     "media_ticks": 1.339,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 2,
+     "frac_le1": 0.713,
+     "media_usd": 8.37
+    },
+    "18:15-18:30": {
+     "n": 16229,
+     "media_ticks": 1.281,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.768,
+     "media_usd": 8.01
+    },
+    "18:30-20:00": {
+     "n": 81313,
+     "media_ticks": 1.131,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.884,
+     "media_usd": 7.07
+    },
+    "03:00-08:20": {
+     "n": 1466845,
+     "media_ticks": 1.104,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.918,
+     "media_usd": 6.9
+    },
+    "09:30-15:55": {
+     "n": 2514471,
+     "media_ticks": 1.065,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.945,
+     "media_usd": 6.65
+    },
+    "16:00-16:35": {
+     "n": 54701,
+     "media_ticks": 1.163,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.898,
+     "media_usd": 7.27
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 14524,
+    "media_ticks": 1.385,
+    "mediana_ticks": 1,
+    "p75_ticks": 2,
+    "p90_ticks": 2,
+    "frac_le1": 0.686,
+    "media_usd": 8.66
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 19292,
+    "media_ticks": 1.255,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 2,
+    "frac_le1": 0.779,
+    "media_usd": 7.85
+   }
+  },
+  "6J": {
+   "instrumento": "6J",
+   "tick_size": 5e-07,
+   "tick_value_usd": 6.25,
+   "spread_canonico_ticks": 1.108,
+   "dias_validos": 207,
+   "rango_dias": [
+    20250801,
+    20260831
+   ],
+   "ticks_leidos": 19342768,
+   "ticks_invalidos": 0,
+   "ratio_1805_vs_rth": 1.1,
+   "ratio_1830_vs_rth": 0.99,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 32444,
+     "media_ticks": 1.814,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 3,
+     "frac_le1": 0.62,
+     "media_usd": 11.34
+    },
+    "18:05-18:15": {
+     "n": 33436,
+     "media_ticks": 1.199,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.836,
+     "media_usd": 7.5
+    },
+    "18:15-18:30": {
+     "n": 41856,
+     "media_ticks": 1.131,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.89,
+     "media_usd": 7.07
+    },
+    "18:30-20:00": {
+     "n": 432547,
+     "media_ticks": 1.085,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.926,
+     "media_usd": 6.78
+    },
+    "03:00-08:20": {
+     "n": 1993390,
+     "media_ticks": 1.073,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.939,
+     "media_usd": 6.7
+    },
+    "09:30-15:55": {
+     "n": 3973076,
+     "media_ticks": 1.093,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.932,
+     "media_usd": 6.83
+    },
+    "16:00-16:35": {
+     "n": 115008,
+     "media_ticks": 1.179,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.88,
+     "media_usd": 7.37
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 31471,
+    "media_ticks": 1.183,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 2,
+    "frac_le1": 0.848,
+    "media_usd": 7.39
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 43821,
+    "media_ticks": 1.146,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 2,
+    "frac_le1": 0.878,
+    "media_usd": 7.16
+   }
+  }
+ }
+}

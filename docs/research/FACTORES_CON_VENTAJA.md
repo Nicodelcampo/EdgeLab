@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (113)
+## PISTA_VIVA (115)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Sólo DESC 2011-2025; REP y HOLDOUT sin leer para esta regla
   - Siguiente: Seguir en papel con VXN; no gastar REP sola (potencia 45 %): confirmar junta la familia de sesión entera si Nico lo decide
   - Evidencia: `docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md`, `docs/research/iv_nasdaq_sesion_20261221/EXPLORACION.md`, `docs/research/prima_iv_sesion_20261221/EXPLORACION.md`
+- **Opciones SPY (SPY_options.parquet 2008-2025, foto causal D-1 16:00): Skew 25D (put25-call25 >= p80 252d) y Put/Call volumen DTE<=30 (>= p80 252d) -> comprar ES/NQ/YM/RTY 18:30-16:35 ET, stop 1,5 ATR (o stop 1,0 + REENT_0m)** (`F-SPY-SKEW25-PCR30-SESION`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2025: SKEW25 +0,066 R (+0,061 con spread real 18:30), 2,91 d/m, Sh 0,79 (18:30 0,74; sin top-3 0,59), p 0,010, placebo 0,007, meseta p75 Sh 0,84, sin dias IBS +0,045 R (218 dias nuevos, corr 0,17), 2022+ +0,049 R. PCR30 +0,056 R (+0,050 con 18:30), 3,44 d/m, Sh 0,66 (no3 0,46), p 0,019, 4/4 mercados, meseta p75/p80/p85 (0,63-0,66), sin dias IBS +0,047 R (p 0,047, 277 dias nuevos). RTH puro cae a Sh 0,12-0,19
+  - Dónde: Solo DESC 2008-2025 (SPY_options.parquet); REP y HOLDOUT 100% virgenes
+  - Siguiente: Candidata a lectura unica congelada en REP dentro de canasta nueva con FOMC_MINUTES y FED_TESTIMONY (decide Nico); antes de operar en vivo requiere fuente diaria post-2025 de skew/PCR SPY
+  - Evidencia: `docs/research/spy_gex_local_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
+- **Calendario Fed no-anuncio (calendario_usd_tier1.csv): comprar ES/NQ/YM/RTY antes de FOMC_MINUTES (09:30-13:55 ET, stop 1,0 ATR) y en sesion FED_CHAIR_TESTIMONY (18:30-16:35 ET, stop 1,5 ATR)** (`F-FED-MINUTES-TESTIMONY-INTRADIA`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2026: FOMC_MINUTES +0,096 R (bruto +0,136, 4/4 mercados, p_placebo 0,015, 2022+ +0,120 R); FED_TESTIMONY +0,098 R (Sh 0,57, p 0,028, 2022+ +0,110 R). Solapamiento 0,0% con PRE_FOMC. Juntas: FED_NUEVAS_SOLO 0,90 d/m, Sh 0,58 (p 0,030, 2022+ Sh 0,71). Con PRE_FOMC: FED_UNIFICADA 1,49 d/m, Sh 0,71 (no3 0,53, p 0,009, 2022+ Sh 1,04, corr -0,08 a +0,13 vs IBS10)
+  - Dónde: Solo DESC 2008-2026; REP y HOLDOUT 100% virgenes
+  - Siguiente: Confirmar en una sola lectura congelada en REP junto con SPY_SKEW25 y SPY_PCR30 (decide Nico)
+  - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -575,7 +585,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (81)
+## PALANCA_DE_DISENO (83)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -599,6 +609,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
   - Siguiente: Usar spread horario en simulaciones de reapertura (18:05 y domingo), especialmente en NQ/MNQ donde el canonico RTH subestima ~5,4 ticks
   - Evidencia: `docs/research/costo_1805_indices_20261221/MEDICION.md`
+- **Gamma local +-2% de dealers (SPY_options.parquet D-1) condiciona el regimen de IBS10 intradia** (`F-IBS10-GEX-LOCAL-NEGATIVO`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2025: IBS10 con GEX local negativo da +0,172 R sesion (Sh 0,83, p 0,003) y +0,106 R RTH (Sh 0,61, p_placebo 0,005, 2022+ +0,052), mientras con GEX local positivo da +0,033 R sesion (Sh 0,14) y -0,020 R RTH (Sh -0,12). Ponerse corto bajo GEX negativo pierde (-0,027 a -0,061 R en 6 variantes)
+  - Dónde: DESC 2008-2025 (SPY_options + ES/NQ/YM/RTY)
+  - Siguiente: Usar GEX local negativo como comprension del mecanismo de IBS10; no usarlo como pata corta direccional
+  - Evidencia: `docs/research/spy_gex_local_20261221/EXPLORACION.md`
+- **Spread real bid-ask 18:05-18:15 vs 18:30-20:00 vs RTH en MGC, ZB, 6E, 6B y 6J (NT8 ticks, 178-207 dias/activo, 0 alpha)** (`F-SPREAD-1805-MULTIACTIVO-MEDIDO`, 2026-12-21, COSTO_1805_MULTIACTIVO)
+  - Efecto: MGC salta a 6,82 ticks a las 18:05 (2,26x vs 3,02 RTH, p90 12t) y baja a 3,97t a las 18:30. En cambio ZB (1,02t), 6J (1,20t), 6E (1,41t) y 6B (1,34t) se mantienen baratos y a las 18:30 igualan al RTH (1,01-1,15t)
+  - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
+  - Siguiente: Entrar desde 18:30 ET en estrategias nocturnas CME en vez de 18:05 ET para ahorrar 30-50% de spread en MGC/MYM/NQ
+  - Evidencia: `docs/research/costo_1805_multiactivo_20261221/MEDICION.md`
 - **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
   - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
   - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
@@ -1405,7 +1425,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (169)
+## NO_REPETIR (171)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1449,6 +1469,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC, 25 variantes
   - Siguiente: No repetir ID33/ID12/ID15 ni el compuesto ID14; rebajar confianza en F-PRIMA-NASDAQ-SESION
   - Evidencia: `docs/research/bajistas_y_prima_cboe_20261221/EXPLORACION.md`
+- **En sesion CME diaria (DESC): Oro Overnight GC/SI (18:05/18:30-08:20), Goldman Roll dias 5-9 (CL/NG/GC/SI/HG), Idea 81 TEMPORADA_NKD diaria, y superficie CBOE (ID10 VVIX+VIX3M/VIX6M, VolTarget corto, HYG/LQD credito corto)** (`F-ORO-GOLDMAN-NKD-VOLSURFACE-SESION-NO`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: Ninguna cubre la friccion de reapertura diaria: GC overnight -0,053 a -0,062 R (Sh -1,16 a -1,51, bruto +0,001); Goldman Roll -0,015 a -0,063 R (0/5 mercados); NKD TEMPORADA diaria -0,070 a -0,102 R (Sh -0,70 a -0,82); ID10 bonos -0,251 R, VolTarget/credito corto -0,048 a -0,153 R (0/4 mercados)
+  - Dónde: DESC, 41 variantes
+  - Siguiente: No repetir en reapertura diaria CME; TEMPORADA_INTL4 e ID10 solo tienen sentido en tenencia semanal/swing de un solo costo
+  - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`
+- **Hipotesis #4 de Astra (Subasta interrumpida por costo: desplazamiento >=2 sigma + ensanchamiento y normalizacion de spread L1 en 10-60s) sobre ticks L1 reales de MGC, MYM, 6E, 6B y 6J** (`F-SUBASTA-INTERRUMPIDA-L1-NO`, 2026-12-21, ASTRA_MICROESTRUCTURA_20261221)
+  - Efecto: 10.993 eventos DESC (92-120 dias/activo): continuacion pierde tras cruzar bid/ask en 5/5 activos (-1,05 a -4,11 ticks; t=-5,2 a -13,5 en FX; Ev-Ctrl negativo en MGC/MYM a 30m: -17,1 y -23,5 ticks); el fade tampoco cubre spread+comision+1 tick
+  - Dónde: Solo A5 DESC < 2026-10-01 (tick_history + tick_history_MGC_20261002)
+  - Siguiente: No repetir sobre L1 en barras de 10s; cerrar Hipotesis #4 de Astra
+  - Evidencia: `docs/research/subasta_interrumpida_20261221/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)

@@ -177,3 +177,10 @@ def test_senales_nuevas_son_causales(monkeypatch):
     monkeypatch.setattr(Q, "_cboe", lambda: c)
     G = _mercado(200, sym="GC"); G.S = pd.DataFrame(dict(c16=1800 + r.normal(0, 5, len(t)).cumsum()), index=G.ses)
     assert Q.prima_iv(G)["valida"].any() and Q.prima_iv(M, indice_iv="vxn_close")["valida"].any()
+    # SIEMPRE, GOLDMAN_ROLL, TEMPORADA_NKD, VOL_SURFACE
+    assert Q.siempre(M)["activa"].all() and Q.goldman_roll(M)["activa"].any() and Q.temporada_nkd(M)["activa"].any()
+    vs = pd.DataFrame(dict(VVIX=np.linspace(90, 130, len(t)), slope_3m_6m=np.linspace(2.0, -2.0, len(t)), ratio_vix_3m=np.linspace(0.85, 1.15, len(t))), index=t)
+    cr = pd.Series(np.linspace(1.05, 0.90, len(t)), index=t)
+    monkeypatch.setattr(Q, "_vol_surface", lambda: vs); monkeypatch.setattr(Q, "_credito_hyg_lqd", lambda: cr)
+    v1 = Q.vol_surface(M, "id10_estres"); v2 = Q.vol_surface(M, "vol_target_corto", lado=-1)
+    assert v1["activa"].any() and v2["valida"].any() and (v2["lado"] == -1.0).all()

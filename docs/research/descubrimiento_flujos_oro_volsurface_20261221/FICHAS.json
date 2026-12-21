@@ -1,0 +1,50 @@
+{
+ "pregunta": "Descubrimiento intradia sobre frentes virgenes (solo DESC): A) Oro Overnight Asia/Londres (GC/SI); B) Goldman Roll, VIX expiry, FOMC Minutes, Fed Testimony, Russell/trimestral e Idea 81 NKD; C) Superficie CBOE (VVIX/VIX3M/VIX6M/VIX1D) + credito HYG/LQD en patas cortas/defensivas",
+ "fichas": [
+  {"id": "A_GC_OVERNIGHT_1805_0820_SIN", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["18:05", "08:20"]},
+  {"id": "A_GC_OVERNIGHT_1830_0820_SIN", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["18:30", "08:20"]},
+  {"id": "A_GC_OVERNIGHT_1830_0820_S10", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["18:30", "08:20"], "stop_atr": 1.0},
+  {"id": "A_GC_ASIA_1830_0300_SIN", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["18:30", "03:00"]},
+  {"id": "A_GC_LONDRES_0300_0820_SIN", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["03:00", "08:20"]},
+  {"id": "A_GC_RTH_CTRL_0825_1555_SIN", "senal": "SIEMPRE", "mercados": ["GC"], "ventana": ["08:25", "15:55"]},
+  {"id": "A_SI_OVERNIGHT_1830_0820_SIN", "senal": "SIEMPRE", "mercados": ["SI"], "ventana": ["18:30", "08:20"]},
+  {"id": "A_SI_OVERNIGHT_1830_0820_S10", "senal": "SIEMPRE", "mercados": ["SI"], "ventana": ["18:30", "08:20"], "stop_atr": 1.0},
+  {"id": "A_GC_SI_OVERNIGHT_1830_0820_S10", "senal": "SIEMPRE", "mercados": ["GC", "SI"], "ventana": ["18:30", "08:20"], "stop_atr": 1.0},
+
+  {"id": "B1_GOLDMAN_ROLL_LARGO_SES_S15", "senal": "GOLDMAN_ROLL", "parametros": {"lado": 1}, "mercados": ["CL", "NG", "GC", "SI", "HG"], "ventana": ["18:30", "15:55"], "stop_atr": 1.5},
+  {"id": "B1_GOLDMAN_ROLL_CORTO_SES_S15", "senal": "GOLDMAN_ROLL", "parametros": {"lado": -1}, "mercados": ["CL", "NG", "GC", "SI", "HG"], "ventana": ["18:30", "15:55"], "stop_atr": 1.5},
+  {"id": "B1_GOLDMAN_ROLL_LARGO_RTH_S10", "senal": "GOLDMAN_ROLL", "parametros": {"lado": 1}, "mercados": ["CL", "NG", "GC", "SI", "HG"], "ventana": ["09:00", "14:30"], "stop_atr": 1.0},
+  {"id": "B1_GOLDMAN_ROLL_CORTO_RTH_S10", "senal": "GOLDMAN_ROLL", "parametros": {"lado": -1}, "mercados": ["CL", "NG", "GC", "SI", "HG"], "ventana": ["09:00", "14:30"], "stop_atr": 1.0},
+  {"id": "B1_GOLDMAN_ROLL_ENERGIA_CORTO", "senal": "GOLDMAN_ROLL", "parametros": {"lado": -1}, "mercados": ["CL", "NG"], "ventana": ["18:30", "15:55"], "stop_atr": 1.5},
+
+  {"id": "B2_VIX_EXP_NOCHE_LARGO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "vix_expiry", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "10:30"], "stop_atr": 1.0},
+  {"id": "B2_VIX_EXP_SES_LARGO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "vix_expiry", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "B2_VIX_EXP_RTH_CORTO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "vix_expiry", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "B2_FOMC_MIN_PRE_1830_1355", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "fomc_minutes", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "13:55"], "stop_atr": 1.0},
+  {"id": "B2_FOMC_MIN_PRE_0930_1355", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "fomc_minutes", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "13:55"], "stop_atr": 1.0},
+  {"id": "B2_FOMC_MIN_POST_1405_1555", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "fomc_minutes", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["14:05", "15:55"], "stop_atr": 0.75},
+  {"id": "B2_FED_TEST_SES_LARGO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "fed_testimony", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "B2_RUSSELL_RECON_RTY_LARGO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "russell_recon", "lado": 1}, "mercados": ["RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "B2_REBAL_TRIM_LARGO", "senal": "CALENDARIO_FLUJO", "parametros": {"tipo": "rebal_trim", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+
+  {"id": "B3_ID81_NKD_TEMP_1905_1635_S15", "senal": "TEMPORADA_NKD", "mercados": ["NKD"], "ventana": ["19:05", "16:35"], "stop_atr": 1.5},
+  {"id": "B3_ID81_NKD_TEMP_1905_1635_SIN", "senal": "TEMPORADA_NKD", "mercados": ["NKD"], "ventana": ["19:05", "16:35"]},
+  {"id": "B3_ID81_NKD_TEMP_1805_1635_S15", "senal": "TEMPORADA_NKD", "mercados": ["NKD"], "ventana": ["18:05", "16:35"], "stop_atr": 1.5},
+  {"id": "B3_ID81_NKD_TEMP_PLAC_3SEM", "senal": "TEMPORADA_NKD", "parametros": {"desplazamiento_dias": 21}, "mercados": ["NKD"], "ventana": ["19:05", "16:35"], "stop_atr": 1.5},
+
+  {"id": "C1_ID10_BONOS_LARGO_SES_S15", "senal": "VOL_SURFACE", "parametros": {"modo": "id10_estres", "lado": 1}, "mercados": ["ZN", "ZB"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C1_ID10_REFUGIO_6J_GC_LARGO", "senal": "VOL_SURFACE", "parametros": {"modo": "id10_estres", "lado": 1}, "mercados": ["6J", "GC"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C1_ID10_INDICES_CORTO_SES", "senal": "VOL_SURFACE", "parametros": {"modo": "id10_estres", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C1_ID10_INDICES_CORTO_RTH", "senal": "VOL_SURFACE", "parametros": {"modo": "id10_estres", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C2_VOLTARGET_CORTO_RTH_S10", "senal": "VOL_SURFACE", "parametros": {"modo": "vol_target_corto", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C2_VOLTARGET_CORTO_SES_S15", "senal": "VOL_SURFACE", "parametros": {"modo": "vol_target_corto", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C2_VOLTARGET_CORTO_REENT_RTH", "senal": "VOL_SURFACE", "parametros": {"modo": "vol_target_corto", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 0.75, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 15}},
+  {"id": "C2_VOLTARGET_REFUGIO_LARGO", "senal": "VOL_SURFACE", "parametros": {"modo": "vol_target_corto", "lado": 1}, "mercados": ["ZN", "ZB", "6J"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C3_CREDITO_CORTO_RTH_S10", "senal": "VOL_SURFACE", "parametros": {"modo": "credito_estres", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C3_CREDITO_LARGO_RTH_CTRL", "senal": "VOL_SURFACE", "parametros": {"modo": "credito_estres", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C3_CREDITO_REFUGIO_LARGO", "senal": "VOL_SURFACE", "parametros": {"modo": "credito_estres", "lado": 1}, "mercados": ["ZN", "ZB", "6J"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5},
+  {"id": "C4_VIX1D_ALTO_LARGO_RTH", "senal": "VOL_SURFACE", "parametros": {"modo": "vix1d_alto", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C4_VIX1D_ALTO_CORTO_RTH", "senal": "VOL_SURFACE", "parametros": {"modo": "vix1d_alto", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "C5_VXN_VIX_ALTO_NQ_LARGO", "senal": "VOL_SURFACE", "parametros": {"modo": "vxn_vix_spread", "lado": 1}, "mercados": ["NQ", "ES"], "ventana": ["18:30", "16:35"], "stop_atr": 1.5}
+ ]
+}

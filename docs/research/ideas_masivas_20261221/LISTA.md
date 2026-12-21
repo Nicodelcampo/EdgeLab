@@ -15,7 +15,8 @@ Ocho agentes: 5 de búsqueda, 2 de combinación y 1 crítico. 88 ideas, 20 aprob
 | 73 | No agrega sobre IBS10 solo (+0,003 R/op, Sh 0,05; 2018+ −0,27) | `carril2_neteada_20261221` |
 | 60, 57, 50 | Selección adversa en límites: 60 y 57 empeoran; 50 rescata stop 1,0 pero no supera `09:30` sin stop | `limite_con_respaldo_20261221` |
 | 33, 14, 12, 15 | 33 plana (baja confianza en prima NQ), 14 compuesto y cortos negativos (`z2` solo `2022+` +0,110 R), 12 no cubre costo, 15 Sharpe −1,48 | `bajistas_y_prima_cboe_20261221` |
-| 72, 86, 6, 66, 81 | **Pendientes**, en ese orden | — |
+| 81 | No cubre fricción diaria CME (`−0,070` a `−0,102 R`, Sh `−0,82`) | `descubrimiento_flujos_oro_volsurface_20261221` |
+| 72, 86, 6, 66 | **Pendientes**, en ese orden | — |
 
 ## Aprobadas, en orden
 
