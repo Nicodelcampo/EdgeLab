@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (115)
+## PISTA_VIVA (116)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -39,6 +39,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo DESC 2008-2026; REP y HOLDOUT 100% virgenes
   - Siguiente: Confirmar en una sola lectura congelada en REP junto con SPY_SKEW25 y SPY_PCR30 (decide Nico)
   - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
+- **Auditoria 1 a 1 de las 19 plantillas oficiales de AlgoTradingHub + medicion DESC estricta de las 3 faltantes (TT DE40 SMA40, IBS JP225 <0.30 y Canasta IBS 4 indices CME)** (`F-ATH-19-AUDITORIA-Y-FALTANTES-DESC`, 2026-12-21, ATH_PLANTILLAS_EXACTAS_20261221)
+  - Efecto: 14/17 ya medidas eran EXACT/MINOR_DIFF (ningun veredicto negativo intradia fue por error de traduccion; solo TJR tuvo bug de reseteo 03:00 + 1/SL). Faltantes en DESC: TT DE40 SMA40 43 ops +0,070 R (Sh 0,20, swap 0,15, sin potencia); IBS JP225 (<0,30, 15:25 JST) +0,117 R en JPNIDXJPY (146 ops Sh 0,62; ATR min 10: 213 ops Sh 0,80, p 0,022; 2022+ +0,165 R) y +0,122 R en NKD CME (302 ops, 2022+ +0,130 R); Canasta 4 indices CME 970 ops +0,301 R/m, Sh 1,05 (adv 0,89, p 0,0002, 4/4+)
+  - Dónde: Solo A5 DESC estricto por dia (sin rellenar indicadores con REP/HOLDOUT); REP y HOLDOUT virgenes para TT DE40 e IBS JP225
+  - Siguiente: IBS JP225 (<0,30) suma diversificacion swing en 2022+ a la familia IBS (no apta Lucid por 2,4 d de tenencia); probar su conversion a intradia prop en la rama s2i-kaggle
+  - Evidencia: `docs/research/ath_exactas_20261221/EXPLORACION.md`, `docs/research/ath_exactas_20261221/MEDIDAS.json`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
