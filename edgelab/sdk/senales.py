@@ -15,6 +15,7 @@ import pandas as pd
 
 from edgelab.calendario_fomc import anuncios, sesiones_pre_fomc
 from edgelab.research import catalogo_condiciones as CC
+from edgelab.sdk import cot as COT
 from edgelab.sdk.datos import raiz_datos, sesiones_y_velas_nt8
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
@@ -134,6 +135,11 @@ def fin_de_mes(M: Mercado, ultimos: int = 2):
     _, b = _posicion_en_el_mes(M); return _r(b <= ultimos, np.ones(len(b), bool))
 
 
+def cot(M: Mercado, clase: str = "especulador", umbral: float = 0.0):
+    """Contra el cambio semanal de la posición neta de una clase de operador; el informe se usa de lunes a viernes de la semana siguiente."""
+    z = _de_la_vispera(M, COT.cambio_z(M.sym, clase), 5); return dict(activa=np.abs(z) > umbral, valida=np.isfinite(z) & (z != 0), lado=np.where(z > 0, -1.0, 1.0))
+
+
 def combinada(M: Mercado, de: "list[str]", minimo: int = 1, sin: "list[str] | None" = None):
     """Activa si al menos `minimo` de las señales `de` lo están y ninguna de `sin`. Una señal sin dato ese día cuenta como inactiva."""
     Q = {k: SENALES[k].funcion(M, **(SENALES[k].parametros or {})) for k in [*de, *(sin or [])]}
@@ -157,5 +163,6 @@ SENALES = {
     "CAMBIO_DE_MES": Senal(cambio_de_mes, INDICES, M0, "ToM de CARRIL2 / atlas F3"),
     "ESTRES_VIX": Senal(estres_vix, INDICES, M0, "atlas F6"),
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
+    "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "COMBINADA": Senal(combinada, INDICES, M0, "varias señales sobre la misma sesión"),
 }

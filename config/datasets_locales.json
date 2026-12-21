@@ -8,7 +8,22 @@
       "ruta": "data/m1nt8",
       "tipo": "parquet_por_simbolo",
       "patron": "*_M1_nonadj_utc.parquet",
-      "activos": ["ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B"],
+      "activos": [
+        "ES",
+        "NQ",
+        "YM",
+        "RTY",
+        "EMD",
+        "GC",
+        "SI",
+        "HG",
+        "CL",
+        "NG",
+        "ZN",
+        "ZB",
+        "6E",
+        "6B"
+      ],
       "corte_temporal": "< 2026-10-01",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_nt8",
@@ -37,7 +52,14 @@
       "ruta": "E:/dukascopy_parquet_dev",
       "tipo": "parquet_por_simbolo",
       "patron": "<INST>/<INST>_m1.parquet",
-      "activos": ["DEUIDXEUR", "FRAIDXEUR", "GBRIDXGBP", "JPNIDXJPY", "AUSIDXAUD", "HKGIDXHKD"],
+      "activos": [
+        "DEUIDXEUR",
+        "FRAIDXEUR",
+        "GBRIDXGBP",
+        "JPNIDXJPY",
+        "AUSIDXAUD",
+        "HKGIDXHKD"
+      ],
       "corte_temporal": "< 2026-10-01 (2016–2026-09)",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_dukascopy_m1",
@@ -47,7 +69,18 @@
       "id": "pre2006_diario_yahoo",
       "ruta": "E:/DatosNT8/pre2006_diario",
       "tipo": "parquet_por_simbolo",
-      "activos": ["S&P500", "Nasdaq100", "DowJones", "Russell2000", "DAX", "CAC40", "FTSE100", "Nikkei225", "ASX200", "HangSeng"],
+      "activos": [
+        "S&P500",
+        "Nasdaq100",
+        "DowJones",
+        "Russell2000",
+        "DAX",
+        "CAC40",
+        "FTSE100",
+        "Nikkei225",
+        "ASX200",
+        "HangSeng"
+      ],
       "corte_temporal": "1990–2005",
       "acceso_agente": "PERMITIDO_PREMUESTRA",
       "lector_recomendado": "pandas.read_parquet"
@@ -56,7 +89,18 @@
       "id": "intl_moderno_diario",
       "ruta": "E:/DatosNT8/intl_moderno_diario",
       "tipo": "parquet_por_simbolo",
-      "activos": ["US_SP500", "US_NDX", "US_DJI", "US_RUT", "DAX", "CAC40", "FTSE100", "Nikkei225", "ASX200", "HangSeng"],
+      "activos": [
+        "US_SP500",
+        "US_NDX",
+        "US_DJI",
+        "US_RUT",
+        "DAX",
+        "CAC40",
+        "FTSE100",
+        "Nikkei225",
+        "ASX200",
+        "HangSeng"
+      ],
       "corte_temporal": "2006–2026-09 (< 2026-10-01)",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "pandas.read_parquet"
@@ -117,6 +161,31 @@
       "corte_temporal": ">= 2026-10-01",
       "acceso_agente": "PROHIBIDO_SELLADO_TERMINAL",
       "notas": "Ticks y diarios sellados post 2026-10-01; prohibida su lectura por agentes."
+    },
+    {
+      "id": "cot_cftc_publico",
+      "ruta": "E:/CFTC_COT_publico",
+      "tipo": "zip_anual_mas_csv",
+      "activos": [
+        "ES",
+        "NQ",
+        "YM",
+        "RTY",
+        "EMD",
+        "6E",
+        "6B",
+        "6J",
+        "ZN",
+        "ZB",
+        "GC",
+        "SI",
+        "HG",
+        "CL",
+        "NG"
+      ],
+      "corte_temporal": "2010 -> informe del 2026-09-22",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.cot.cambio_z"
     }
   ]
 }

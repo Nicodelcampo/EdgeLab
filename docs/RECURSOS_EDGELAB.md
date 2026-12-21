@@ -59,6 +59,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `carril2_serie_canonica` | `docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
 | `dukascopy_holdout_sellado` | `E:/dukascopy_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `datos_holdout_sellado` | `E:/datos_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+| `cot_cftc_publico` | `E:/CFTC_COT_publico` | `2010 -> informe del 2026-09-22` | `PERMITIDO` | `edgelab.sdk.cot.cambio_z` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

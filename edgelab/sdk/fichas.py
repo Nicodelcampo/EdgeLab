@@ -15,6 +15,7 @@ import gc
 import hashlib
 import json
 import re
+from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
 from typing import Any, Iterable
@@ -98,28 +99,33 @@ def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None) -> p
                              R=bruto - c1, R_adv=bruto - c2, stop=toca, mae=np.maximum(0.0, (pe - peor) / riesgo)))[val].reset_index(drop=True)
 
 
-def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC",)) -> dict[str, pd.DataFrame]:
-    """Todas las fichas, cargando cada mercado una sola vez."""
+def _un_mercado(sym: str, F: list[dict[str, Any]], bloques: tuple[str, ...]) -> list[tuple[str, pd.DataFrame]]:
+    M = cargar(sym, bloques); r = [(f["id"], operar(M, f)) for f in F if sym in f["mercados"]]; del M; gc.collect(); return r
+
+
+def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC",), procesos: int = 1) -> dict[str, pd.DataFrame]:
+    """Todas las fichas, cargando cada mercado una sola vez (hasta 1 GB por proceso: no más de 2)."""
     F = [completar(f) for f in fichas]; ids = [f["id"] for f in F]; out: dict[str, list[pd.DataFrame]] = {i: [] for i in ids}
     if len(set(ids)) < len(ids): raise ValueError("hay id repetidos")
-    for sym in dict.fromkeys(m for f in F for m in f["mercados"]):
-        M = cargar(sym, bloques)
-        for f in F:
-            if sym in f["mercados"]: out[f["id"]].append(operar(M, f))
-        del M; gc.collect()
+    S = list(dict.fromkeys(m for f in F for m in f["mercados"]))
+    if procesos > 1 and len(S) > 1:
+        with ProcessPoolExecutor(min(procesos, 2)) as ex: partes = list(ex.map(_un_mercado, S, [F] * len(S), [bloques] * len(S)))
+    else: partes = [_un_mercado(s, F, bloques) for s in S]
+    for k, d in (x for p in partes for x in p): out[k].append(d)
     return {k: pd.concat(v, ignore_index=True).sort_values(["fecha", "mercado"], ignore_index=True) for k, v in out.items()}
 
 
 def medir_canasta(O: pd.DataFrame, semilla: int = 20261221, reps: int = 400) -> dict[str, Any]:
-    """1 R por día repartido entre los mercados. Placebo: corre el calendario de la señal (mismo agrupamiento de días y mercados, otras fechas)."""
+    """1 R por día repartido entre los mercados. Placebo: corre el calendario de la señal, con su lado (mismo agrupamiento de días y mercados,
+    otras fechas). Con señales de dos lados y stop o límite, el lado cambiado usa el resultado espejo: es aproximado."""
     R = O.pivot(index="fecha", columns="mercado", values="R"); E = (O.assign(e=O.clase == "EVENTO").pivot(index="fecha", columns="mercado", values="e") == True).to_numpy()  # noqa: E712
-    x, z = O[O.clase == "EVENTO"], O[O.clase == "NADA"]; V, hay = R.fillna(0.0).to_numpy(), R.notna().to_numpy(); n = R.shape[1]; me = R.index.to_numpy() // 100; meses = np.unique(me)
+    x, z = O[O.clase == "EVENTO"], O[O.clase == "NADA"]; V, hay = R.fillna(0.0).to_numpy(), R.notna().to_numpy(); C, D, G = (O.assign(g=O.lado * O.bruto).pivot(index="fecha", columns="mercado", values=k).fillna(0.0).to_numpy() for k in ("costo", "lado", "g")); n = R.shape[1]; me = R.index.to_numpy() // 100; meses = np.unique(me)
     if len(x) < 20: return dict(ops=len(x), dias=int(E.any(1).sum()), lectura="POCAS")
     m = pd.Series((V * E).sum(1) / n).groupby(me).sum().reindex(meses).to_numpy(float); sh, ic = sharpe_ic90_bloques(m, seed=semilla); rng = np.random.default_rng(semilla); obs = float(x.R.mean()); pl = []
-    for k in rng.integers(10, len(E) - 10, reps): w = np.roll(E, int(k), 0) & hay; pl.append((V * w).sum() / max(int(w.sum()), 1))
+    for k in rng.integers(10, len(E) - 10, reps): w = np.roll(E, int(k), 0) & hay; pl.append(((G * np.roll(D, int(k), 0) - C) * w).sum() / max(int(w.sum()), 1))
     r = lambda v, d=4: round(float(v), d); por = x.groupby("mercado").R.mean(); ep = RF.por_epoca(x); anio = pd.Series((V * E).sum(1) / n).groupby(R.index.to_numpy() // 10000).sum()
     return dict(ops=len(x), dias=int(E.any(1).sum()), dias_mes=r(E.any(1).sum() / len(meses), 2), bruto=r(x.bruto.mean()), costo=r(x.costo.mean()), neto=r(obs), neto_adverso=r(x.R_adv.mean()),
-                sin_senal=r(z.R.mean()), exceso=r(obs - z.R.mean()), R_mes=r(m.mean()), sharpe=r(sh, 2), ic90=[r(v, 2) for v in ic], p=r(bootstrap_p_mensual(m, seed=semilla)),
+                sin_senal=r(z.R.mean()) if len(z) else None, compras=r((x.lado > 0).mean(), 2), R_mes=r(m.mean()), sharpe=r(sh, 2), ic90=[r(v, 2) for v in ic], p=r(bootstrap_p_mensual(m, seed=semilla)),
                 p_placebo=r((1 + (np.array(pl) >= obs).sum()) / (reps + 1)), stops=r(x.stop.mean(), 3), mercados_pos=f"{int((por > 0).sum())}/{n}", por_mercado={k: r(v) for k, v in por.items()},
                 anios_pos=f"{int((anio > 0).sum())}/{len(anio)}", por_epoca={k: v["neto"] for k, v in ep.items()})
 
@@ -142,13 +148,13 @@ def _tabla(filas: Iterable[tuple[str, dict[str, Any]]]) -> str:
     L = ["| Ficha | Días/mes | Bruto | Costo | Neto | Sin señal | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for k, x in filas:
         if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | |"); continue
-        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['neto']:+.3f} | {x['sin_senal']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
+        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
     return "\n".join(L)
 
 
-def explorar(carpeta: Path, fecha: str, indice: Path | None = None) -> dict[str, Any]:
+def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1) -> dict[str, Any]:
     """Mide en DESC todo el lote de `carpeta`/FICHAS.json; escribe MEDIDAS.json, TABLA.md y las huellas. No lee REP ni decide nada."""
-    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); ya = medidas(indice); O = operaciones(F, ("DESC",)); X = {k: medir_canasta(v) for k, v in O.items()}
+    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos); X = {k: medir_canasta(v) for k, v in O.items()}
     con = [k for k in X if "p" in X[k]]
     q = bh_fdr([X[k]["p"] for k in con], 0.10)[1] if con else []
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)

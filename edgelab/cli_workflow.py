@@ -203,7 +203,7 @@ def cmd_explorar(lote: str) -> int:
     from edgelab.sdk import fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
-    r = F.explorar(d, dt.date.today().isoformat()); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    r = F.explorar(d, dt.date.today().isoformat(), procesos=2); print((d / "TABLA.md").read_text(encoding="utf-8"))
     if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
     if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
     return 0

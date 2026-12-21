@@ -59,9 +59,9 @@ def test_empalme_y_no_contigua_afuera():
 def test_placebo_de_calendario_distingue():
     r = np.random.default_rng(3); n = 1500; f = [int(d.strftime("%Y%m%d")) for d in pd.bdate_range("2012-01-02", periods=n)]; e = r.random(n) < .2; L = []
     for s in ("ES", "NQ"):
-        x = r.normal(0, 1, n) + .5 * e; L.append(pd.DataFrame(dict(fecha=f, bloque="DESC", mercado=s, clase=np.where(e, "EVENTO", "NADA"), bruto=x, costo=0., R=x, R_adv=x, stop=False)))
+        x = r.normal(0, 1, n) + .5 * e; L.append(pd.DataFrame(dict(fecha=f, bloque="DESC", mercado=s, lado=1.0, clase=np.where(e, "EVENTO", "NADA"), bruto=x, costo=0., R=x, R_adv=x, stop=False)))
     O = pd.concat(L); a = F.medir_canasta(O); assert a["p"] < .01 and a["p_placebo"] < .01 and a["mercados_pos"] == "2/2" and a["dias"] == e.sum()
-    O.loc[:, "R"] = r.normal(0, 1, len(O)) + 1.0; assert F.medir_canasta(O)["p_placebo"] > .02      # gana siempre: la señal no agrega nada
+    O["R"] = O["bruto"] = r.normal(0, 1, len(O)) + 1.0; assert F.medir_canasta(O)["p_placebo"] > .02      # gana siempre: la señal no agrega nada
 
 
 def test_lote_huella_e_indice(tmp_path, monkeypatch):
@@ -72,3 +72,10 @@ def test_lote_huella_e_indice(tmp_path, monkeypatch):
     for k in ("a", "b"): (tmp_path / k).mkdir(); (tmp_path / k / "FICHAS.json").write_text(json.dumps(dict(fichas=[FICHA])), encoding="utf-8")
     assert F.explorar(tmp_path / "a", "2026-01-01", idx)["ya_medidas"] == {} and F.explorar(tmp_path / "b", "2026-01-01", idx)["ya_medidas"] == {"x": "a"}
     assert set(pedidos) == {("DESC",)} and len(F.medidas(idx)) == 1 and "x (a)" in F.ya_medidas("retroceso IBS10", idx)[0] and (tmp_path / "a" / "TABLA.md").exists()
+
+
+def test_cot_se_usa_desde_el_lunes(monkeypatch):
+    M = _mercado(); t = pd.date_range("2013-01-01", "2015-03-31", freq="W-TUE"); r = np.random.default_rng(5); s = pd.Series(r.normal(0, 1, len(t)).cumsum(), index=t)
+    monkeypatch.setattr(Q.COT, "neto", lambda m, c: s); a = Q.cot(M); s2 = s.copy(); s2[s2.index >= "2015-02-10"] += 50; monkeypatch.setattr(Q.COT, "neto", lambda m, c: s2)
+    d = M.ses[a["lado"] != Q.cot(M)["lado"]]; assert len(d) == 0 or d.min() >= 20150216      # el informe del martes 10 rige desde el lunes 16
+    z = Q.COT.cambio_z("ES", "especulador"); assert set(z.index.dayofweek) == {6} and a["valida"].sum() > 50
