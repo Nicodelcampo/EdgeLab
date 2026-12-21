@@ -23,6 +23,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgelab.calendario_fomc import sesiones_pre_fomc
 from edgelab import costos, holdout
 from edgelab.funnel.libro_lord import LibroLord
 from edgelab.research import s2i_protocolo as S2I
@@ -129,12 +130,7 @@ def _cargar_calendario_y_senales(m1_dir: Path) -> tuple[dict[str, set[int]], set
                     ses_set.add(int(dt_next.strftime("%Y%m%d")))
         c2vz[sym] = ses_set
 
-    ev = pd.read_parquet(m1_dir / "us_market_events_calendar_2006_2026.parquet", columns=["is_fomc_day"])
-    de = pd.DatetimeIndex(pd.to_datetime(ev.index))
-    if de.tz is not None:
-        de = de.tz_convert("UTC").tz_localize(None)
-    se = (de.year * 10000 + de.month * 100 + de.day).to_numpy(dtype=np.int64)
-    fomc_set = set(int(x) for x in se[ev["is_fomc_day"].fillna(False).astype(bool).to_numpy() & (se < 20261001)])
+    fomc_set = sesiones_pre_fomc(13 * 60 + 55)      # K73: anuncios programados y posteriores a la salida
     return c2vz, fomc_set
 
 

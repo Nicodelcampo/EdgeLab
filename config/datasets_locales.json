@@ -30,7 +30,7 @@
       "corte_temporal": "RECORTAR_<2026-10-01",
       "acceso_agente": "PERMITIDO_RECORTADO_<2026-10-01",
       "lector_recomendado": "edgelab.sdk.datos.cargar_calendario_eventos",
-      "notas": "FOMC (is_fomc_day, market_days_to_next_fomc), OPEX mensual y expiración VIX."
+      "notas": "FOMC (is_fomc_day, market_days_to_next_fomc), OPEX mensual y expiración VIX. Las columnas FOMC del parquet están mal (K73): usar el lector recomendado o edgelab.calendario_fomc, nunca el archivo crudo."
     },
     {
       "id": "dukascopy_m1_indices_dev",

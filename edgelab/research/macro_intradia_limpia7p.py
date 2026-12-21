@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgelab.calendario_fomc import sesiones_pre_fomc
 from edgelab import costos, holdout
 from edgelab.funnel.libro_lord import LibroLord
 from edgelab.research import macro_a_intradia as MI
@@ -123,13 +124,8 @@ def _cargar_vix_diario(m1_dir: Path) -> pd.Series:
 
 
 def _cargar_fomc_fechas(m1_dir: Path) -> set[int]:
-    df = pd.read_parquet(m1_dir / "us_market_events_calendar_2006_2026.parquet", columns=["is_fomc_day"])
-    d = pd.DatetimeIndex(pd.to_datetime(df.index))
-    if d.tz is not None:
-        d = d.tz_convert("UTC").tz_localize(None)
-    s_int = (d.year * 10000 + d.month * 100 + d.day).to_numpy(dtype=np.int64)
-    mask = df["is_fomc_day"].fillna(False).astype(bool).to_numpy() & (s_int < 20261001)
-    return set(int(x) for x in s_int[mask])
+    """Anuncios programados con salida 13:55 anterior al anuncio (K73); `m1_dir` queda por compatibilidad."""
+    return sesiones_pre_fomc(13 * 60 + 55)
 
 
 def evaluar_bloques_desde_patas(
@@ -309,7 +305,7 @@ def ejecutar_campana(
         df.index = pd.to_datetime(df.index)
         if df.index.tz is None:
             df.index = df.index.tz_localize("UTC")
-        df = df[df.index < pd.Timestamp("2026-10-01", tz="UTC")].sort_index()
+        df = df[df.index < pd.Timestamp(holdout.HOLDOUT_APERTURA_UTC_NS, tz="UTC")].sort_index()      # apertura 17:00 CT, no medianoche UTC
         idx_ny = df.index.tz_convert("America/New_York")
         mins = (idx_ny.hour * 60 + idx_ny.minute).to_numpy(dtype=np.int32)
         ses_min = np.where(mins >= 18 * 60, mins - 24 * 60, mins)

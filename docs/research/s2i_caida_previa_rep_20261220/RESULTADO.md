@@ -6,6 +6,8 @@ North Star `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`. E
 Frecuencia: `~4,89` ops/mes en P1 (`704` ops `DESC`, `181` ops `REP`) + `~4,99` ops/mes en P2 (`257` Asia roja y `310` Asia verde en `REP`, `42` meses A5).
 Veredicto: **PISTA_VIVA_REP_SIN_POTENCIA** (`LibroLord` `p_simes = 0,098`, `rechazo = false`: **P2 refutada** en `REP`, **P1 positiva y robusta a `2×` costos** con `p_mes = 0,049` y `p_placebo = 0,005`, aunque no supera a la entrada fija en `REP`).
 
+> **AFECTADO por K73 (2026-12-21)**: las columnas FOMC de us_market_events_calendar_2006_2026.parquet traen reuniones no programadas (5 en is_fomc_day, 18 en is_fomc_statement_day), falta 2012-08-01 en is_fomc_day y 8 anuncios de 2011–2012 salieron a las 12:30, antes de la salida de 13:55; se conocía desde el 2026-11-28 y sólo se había corregido en tools/pre_fomc_limpio_20261127.py. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. Resuelto: 2026-12-21: fuente única edgelab/calendario_fomc.py; sdk.datos.cargar_calendario_eventos corrige las columnas; tests/test_calendario_fomc.py impide leer la columna cruda. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ## Decisión `LibroLord` (`m = 2` pruebas primarias, sin grilla)
 
 | Campo | Valor |

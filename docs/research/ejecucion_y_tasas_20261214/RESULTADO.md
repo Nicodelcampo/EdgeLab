@@ -2,6 +2,8 @@
 
 Estado: RESULTADO EF2/EF3 (`DESC` y `REP` únicamente; `HOLDOUT` y `TERMINAL >= 2026-10-01` 100% sellados). Pre-registro: `PREREGISTRO.md`. Tiempo: `50.9s`.
 
+> **AFECTADO por K73 (2026-12-21)**: las columnas FOMC de us_market_events_calendar_2006_2026.parquet traen reuniones no programadas (5 en is_fomc_day, 18 en is_fomc_statement_day), falta 2012-08-01 en is_fomc_day y 8 anuncios de 2011–2012 salieron a las 12:30, antes de la salida de 13:55; se conocía desde el 2026-11-28 y sólo se había corregido en tools/pre_fomc_limpio_20261127.py. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. Resuelto: 2026-12-21: fuente única edgelab/calendario_fomc.py; sdk.datos.cargar_calendario_eventos corrige las columnas; tests/test_calendario_fomc.py impide leer la columna cruda. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 Base Núcleo 3P en `51m DESC+REP` comunes: `Sharpe = 2.15`, `N_eff = 2.71`.
 
 ## 1. Resultados por Canasta (`2` pruebas BH `q = 0,10`)

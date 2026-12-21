@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgelab.calendario_fomc import corregir_columnas
 from edgelab import holdout
 from edgelab.metasimu import roll_nt8 as RN
 from edgelab.research import catalogo_condiciones as CC
@@ -92,7 +93,7 @@ def cargar_calendario_eventos(path: Path | None = None) -> pd.DataFrame:
     df = pd.read_parquet(cp)
     df.index = pd.to_datetime(df.index)
     df = df.sort_index()
-    df = df[df.index < pd.Timestamp("2026-10-01")].copy()
+    df = corregir_columnas(df[df.index < pd.Timestamp("2026-10-01")])      # K73: sólo anuncios programados del FOMC
     df["fecha"] = np.array([int(d.strftime("%Y%m%d")) for d in df.index], dtype=np.int64)
     return df.reset_index(drop=True)
 
