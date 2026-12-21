@@ -8,6 +8,7 @@ sesión en que ya se conoce y `hasta(salida)` filtra sesiones según la salida. 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import gc
 from functools import lru_cache
 from typing import Any, Callable
 
@@ -23,8 +24,9 @@ from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, sesiones_y_velas_
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
 MICRO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC"}
-IV = {"ES": "vix_close", "NQ": "vxn_close", "YM": "vxd_close", "RTY": "rvx_close"}
+IV = {"ES": "vix_close", "NQ": "vxn_close", "YM": "vxd_close", "RTY": "rvx_close", "GC": "gvz_close"}
 INDICES = ("ES", "NQ", "YM", "RTY")
+FUTUROS_16 = ("ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD")
 
 
 def minuto(hhmm: str) -> int:
@@ -151,10 +153,10 @@ def iv_nasdaq(M: Mercado, medida: str = "pendiente", percentil: float = 0.8):
     x = _de_la_vispera(M, x); return _r(x > u, np.isfinite(x))
 
 
-def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "prima", ventana: int = 252):
-    """Prima de volatilidad del propio índice (VIX, VXN, VXD o RVX al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
-    `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`."""
-    iv = _de_la_vispera(M, _cboe()[IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
+def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "prima", ventana: int = 252, indice_iv: str | None = None):
+    """Prima de volatilidad del propio índice (VIX, VXN, VXD, RVX o GVZ al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
+    `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`; `indice_iv` permite forzar una columna de CBOE (p. ej. `vxn_close` en ES)."""
+    iv = _de_la_vispera(M, _cboe()[indice_iv or IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
     rv = M.previo((pd.Series(r) ** 2).rolling(20, min_periods=15).mean().to_numpy() * 252); x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
     q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
 
@@ -234,6 +236,60 @@ def combinada(M: Mercado, de: "list[str | dict]", minimo: int = 1, sin: "list[st
     return _r((n >= minimo) & (no == 0), np.logical_or.reduce([q["valida"] for q in A]))
 
 
+@lru_cache(maxsize=4)
+def _japon_nocturno(bloques: tuple[str, ...]) -> pd.DataFrame:
+    """Idea 14: z1 = ret 6J 18:00-09:30 NY; z2 = ret (NKD - ES) 19:00-02:00 NY; compuesto = z2 - z1 (causal, desvio previo 120 sesiones)."""
+    def _ret(sym: str, a: int, b: int, ta: int, tb: int) -> pd.Series:
+        X = cargar(sym, bloques); r = np.log(X.primera(X.O, b, tb) / X.primera(X.O, a, ta)); r[X.empalme | ~X.contigua] = np.nan
+        s = pd.Series(r, index=X.ses); del X; gc.collect(); return s
+    r6j = _ret("6J", -360, 570, 15, 5); rnkd = _ret("NKD", -300, 120, 15, 10); res = _ret("ES", -300, 120, 15, 10)
+    idx = r6j.index.intersection(rnkd.index).intersection(res.index); r6j = r6j.reindex(idx); dne = rnkd.reindex(idx) - res.reindex(idx)
+    z1 = r6j / r6j.rolling(120, min_periods=60).std().shift(1); z2 = dne / dne.rolling(120, min_periods=60).std().shift(1)
+    return pd.DataFrame(dict(z1=z1, z2=z2, compuesto=z2 - z1), index=idx)
+
+
+def japon_compuesto(M: Mercado, modo: str = "compuesto", percentil: float = 0.6667, ventana: int = 120, solo: int = 0):
+    """Idea 14: S = z2 - z1 (o `z1`/`z2` solos). Si |S| >= `percentil` de las `ventana` sesiones previas, opera `signo(S)`. `solo`: +1 largos, -1 cortos."""
+    s = _japon_nocturno(tuple(sorted(set(M.bloque))))[modo].reindex(M.ses).to_numpy(float); q = _rango_previo(np.abs(s), ventana)
+    lado = np.where(s > 0, 1.0, -1.0); val = np.isfinite(s) & np.isfinite(q) & (s != 0) & ((solo == 0) | (lado == solo))
+    return dict(activa=(q >= percentil) & val, valida=val, lado=lado)
+
+
+def ruptura_24h_ny(M: Mercado, hora: str = "10:00", lado: int = 1, modo: str = "ruptura"):
+    """Idea 12: en 10:00 (vela H1 09:00-09:59) o 11:00 (10:00-10:59, sólo si no rompió a las 10:00), cierre más allá del extremo de las 24h previas.
+    `modo` = `control_positivo`: misma hora y retorno 24h del mismo signo sin exigir ruptura."""
+    def _cierre_h(a: int, b: int) -> np.ndarray:
+        W = M.C[:, M.col(a):M.col(b)]; ok = np.isfinite(W); u = W.shape[1] - 1 - ok[:, ::-1].argmax(1)
+        return np.where(ok.any(1), W[np.arange(len(W)), u], np.nan)
+    def _ext_previo(h_ini: int, sgn: int) -> np.ndarray:
+        X = M.H if sgn > 0 else M.L; fn = np.nanmax if sgn > 0 else np.nanmin; inf = -np.inf if sgn > 0 else np.inf
+        curr = X[:, M.col(-360):M.col(h_ini)]; prev = np.full((len(M.ses), M.col(1020) - M.col(h_ini)), np.nan)
+        prev[1:] = X[:-1, M.col(h_ini):M.col(1020)]; prev[~M.contigua] = np.nan
+        B = np.concatenate([prev, curr], axis=1); hay = np.isfinite(B).any(1)
+        return np.where(hay, fn(np.where(np.isfinite(B), B, inf), axis=1), np.nan)
+    c10, e10 = _cierre_h(540, 600), _ext_previo(540, lado); rom10 = (lado * (c10 - e10) > 0) & np.isfinite(c10) & np.isfinite(e10)
+    limpia = M.contigua & ~M.empalme
+    if hora == "10:00":
+        c, ex, prev_o = c10, e10, M.previo(M.primera(M.O, 540, 10)); ok_base = limpia & np.isfinite(c) & np.isfinite(ex)
+        act = (rom10 if modo == "ruptura" else (np.isfinite(prev_o) & (lado * (c - prev_o) > 0))) & ok_base
+        val = ok_base if modo == "ruptura" else (limpia & np.isfinite(c) & np.isfinite(prev_o))
+    else:
+        c11, e11 = _cierre_h(600, 660), _ext_previo(600, lado); rom11 = (lado * (c11 - e11) > 0) & np.isfinite(c11) & np.isfinite(e11)
+        prev_o = M.previo(M.primera(M.O, 600, 10)); ok_base = limpia & np.isfinite(c11) & np.isfinite(e11)
+        act = ((rom11 & ~rom10) if modo == "ruptura" else (np.isfinite(prev_o) & (lado * (c11 - prev_o) > 0))) & ok_base
+        val = ok_base if modo == "ruptura" else (limpia & np.isfinite(c11) & np.isfinite(prev_o))
+    return _r(act, val, lado)
+
+
+def gap_domingo(M: Mercado, umbral: float = 0.15):
+    """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo."""
+    es_lunes = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy() == 0
+    gap = M.primera(M.O, -360, 15) - M.previo(M.S.c16.to_numpy(float)); gap[M.empalme | ~M.contigua] = np.nan
+    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    val = es_lunes & np.isfinite(gap) & np.isfinite(u) & (u > 0) & (gap != 0)
+    return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
@@ -251,7 +307,7 @@ SENALES = {
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),
-    "PRIMA_IV": Senal(prima_iv, INDICES, M0, "C2_EVRP (CARRIL2) por percentil y dentro de la sesión"),
+    "PRIMA_IV": Senal(prima_iv, (*INDICES, "GC"), M0, "C2_EVRP (CARRIL2) por percentil y dentro de la sesión; GC con GVZ (idea 33)"),
     "REBALANCEO_60_40": Senal(rebalanceo_60_40, (*INDICES, "ZN", "ZB"), M0, "idea 32: flujo de fondos 60/40 por bandas (NBER 33554)"),
     "SORPRESA_DE_MIEDO": Senal(sorpresa_de_miedo, INDICES, M0, "idea 34: residuo de la volatilidad implícita"),
     "DIA_EXTREMO": Senal(dia_extremo, INDICES, 931, "idea 10: flujo de ETF apalancados y gamma antes del cierre"),
@@ -259,4 +315,7 @@ SENALES = {
     "TERCER_VIERNES": Senal(tercer_viernes, INDICES, M0, "idea 18: liquidación AM del vencimiento mensual"),
     "PREDATO": Senal(predato, INDICES, M0, "idea 35: prima de incertidumbre antes del dato"),
     "COMBINADA": Senal(combinada, INDICES, M0, "varias señales sobre la misma sesión"),
+    "JAPON_COMPUESTO": Senal(japon_compuesto, INDICES, 575, "idea 14: compuesto nocturno 6J y (NKD-ES)"),
+    "RUPTURA_24H_NY": Senal(ruptura_24h_ny, INDICES, 600, "idea 12: ruptura 24h en apertura NY"),
+    "GAP_DOMINGO": Senal(gap_domingo, FUTUROS_16, -345, "idea 15: reversion de gap dominical en futuros CME"),
 }

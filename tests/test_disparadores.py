@@ -51,3 +51,14 @@ def test_ficha_con_disparador():
     B = F.operar(N, f); k = M.ses[40]; pd.testing.assert_frame_equal(O[O.fecha <= k], B[B.fecha <= k])
     with pytest.raises(ValueError): F.completar({**FICHA, "stop_atr": "estructura"})
     with pytest.raises(ValueError): F.completar({**FICHA, "entrada": {"disparador": "no_existe"}})
+
+
+def test_inmediata_con_enfriamiento():
+    O, H, L, C = _plano(60)
+    D, S = DI.DISPARADORES["inmediata"](DI.Sesion(O, H, L, C, np.ones_like(O), 0, np.array([5.0])))
+    L[0, 5] = 90; O[0, 5] = 92                                           # primer stop en vela 5
+    x0 = _correr(O, H, L, D, tope=3, enfriamiento=0)
+    x10 = _correr(O, H, L, D, tope=3, enfriamiento=10)
+    assert len(x0) == 2 and x0[0, 1] == 1 and x0[0, 2] == 5 and x0[1, 1] == 6
+    assert len(x10) == 2 and x10[0, 2] == 5 and x10[1, 1] == 16          # espera 10 velas antes de reentrar
+    with pytest.raises(ValueError): F.completar({**FICHA, "entrada": {"disparador": "inmediata", "enfriamiento": -1}})
