@@ -74,7 +74,10 @@ VALOR_PUNTO = {
 
 # ------------------------------------------------------------------------------------------------- relojes y sesiones
 def _min(T: str) -> int:
-    h, m = T.split(":"); return int(h) * 60 + int(m)
+    h, m = map(int,T.split(":"))
+    if not (0 <= h < 24 and 0 <= m < 60):
+        raise ValueError(f"hora inválida: {T}")
+    return h * 60 + m
 
 
 APERTURA_SESION = {"NY": 18 * 60, "LD": 22 * 60, "TK": 7 * 60}            # desde esa hora local, el minuto pertenece a la sesión CME siguiente
@@ -170,6 +173,7 @@ def _cond(cd, R, s_, i, a, b, A, atr5, c, o, h, l):
     if tipo == "mov":
         k0 = a if cd["t0"] == "apertura" else _en(mins, a, b, _min_r(cd["t0"], rj)); k1 = _en(mins, a, b, _min_r(cd["t1"], rj))
         if k0 < 0 or k1 <= k0: return False, 0
+        R["conocida"] = k1
         ref = o[a] if cd["t0"] == "apertura" else c[k0]; mv = c[k1] - ref
         return bool(abs(mv) > cd["u"] * A and mv != 0), int(np.sign(mv))
     if tipo in ("quiebre", "falso_quiebre"):
@@ -198,41 +202,64 @@ def _cond(cd, R, s_, i, a, b, A, atr5, c, o, h, l):
     raise ValueError(f"condición desconocida: {tipo}")
 
 
+def _bloques_motor(u):
+    from edgelab.holdout import a5_bloque
+    if len(u) and (u.min() < 19000101 or np.any(u != u.astype(int))):
+        raise ValueError("se requieren sesiones YYYYMMDD")
+    return np.array([a5_bloque(int(f)) for f in u], dtype=str)
+
+
+def _historia_por_bloque(ses, h, l, c, permitidos):
+    """Calcular estado sólo en tramos autorizados y devolver índices del contexto original."""
+    from edgelab.sdk.stats import bloques_contiguos
+    u, ini = np.unique(ses, return_index=True)
+    bloques = _bloques_motor(u)
+    if not len(u):
+        return
+    bid = bloques_contiguos(u, bloques)
+    for j in np.flatnonzero(np.r_[True, np.diff(bid) != 0]):
+        if bloques[j] not in permitidos:
+            continue
+        fin = np.searchsorted(bid, bid[j], side="right")
+        a, b = ini[j], ini[fin] if fin < len(u) else len(ses)
+        f, i, k, atr, atr5 = _sesiones(ses[a:b],h[a:b],l[a:b],c[a:b])
+        yield from zip(f, a+i, a+k, atr, atr5)
+
+
 def eventos_de(reglas: list, ctx: dict, solo_bloques=("DESC", "REP"), calibracion: bool = False) -> pd.DataFrame:
     """Contrato de `tablas`/`ejecucion`: una fila por (regla, sesión) que dispara; columnas k, lado, ref, ext, rg, obj, stop, fin y una
     booleana por regla. Sólo sesiones DESC/REP de A5 (el HOLDOUT, el EMBARGO y TERMINAL nunca se calculan en análisis).
 
-    En modo calibración contra ticks (`calibracion=True`, o un `ctx` estrictamente contenido en `(FIN_ANALISIS, FIN_CALIBRACION]`),
-    las sesiones de la ventana de calibración ya mirada se etiquetan `"DESC"` sin abrir nunca `TERMINAL` (`>= HOLDOUT_PRIMERA_SESION_INT`).
+    La calibración no autoriza reclasificar una fecha A5. No inferir autorización del rango del contexto.
     """
-    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_bloque
+    if not set(solo_bloques) <= {"DESC","REP"}:
+        raise ValueError("bloques no permitidos")
+    if len({r["id"] for r in reglas}) != len(reglas):
+        raise ValueError("id de regla repetido")
     t = np.asarray(ctx["t"], np.int64); o, h, l, c = (np.asarray(ctx[x], float) for x in "ohlc")
     ses = np.asarray(ctx["ses"], np.int64)
+    if any(x.shape != t.shape for x in (ses,o,h,l,c)) or (np.diff(t)<=0).any() or (np.diff(ses)<0).any():
+        raise ValueError("series M1 desalineadas o no ordenadas")
     rl = relojes(t)
-    u, ini, fin, atr, atr5 = _sesiones(ses, h, l, c)
-    blo = np.array([a5_bloque(int(x)) for x in u]) if len(u) and u.min() > 19000101 else np.array(["DESC"] * len(u))
-    es_calibracion = bool(calibracion) or (len(u) > 0 and int(u.min()) > FIN_ANALISIS and int(u.max()) <= FIN_CALIBRACION)
-    if es_calibracion:
-        blo = np.where((u > FIN_ANALISIS) & (u <= FIN_CALIBRACION), "DESC", blo)
-    # Fail-closed absoluto contra TERMINAL en cualquier modo
-    blo = np.where(u >= HOLDOUT_PRIMERA_SESION_INT, "TERMINAL", blo)
-    wd = np.array([rl["dow"][a + (b - a) // 2] for a, b in zip(ini, fin)])
     filas = []
-    for i, (s_, a, b) in enumerate(zip(u, ini, fin)):
-        A = atr[i]
-        if blo[i] not in solo_bloques or not (np.isfinite(A) and A > 0): continue
+    for s_, a, b, A, a5 in _historia_por_bloque(ses,h,l,c,solo_bloques):
+        if not (np.isfinite(A) and A > 0): continue
+        wd = [pd.Timestamp(str(s_)).dayofweek]
         for rg in reglas:
             rj = rg.get("reloj", "NY"); mins = rl[rj]
             R = dict(mins=mins, wd=wd, reloj=rj)
-            ok, sg = _cond(rg["cond"], R, s_, i, a, b, A, atr5[i], c, o, h, l)
+            ok, sg = _cond(rg["cond"], R, s_, 0, a, b, A, a5, c, o, h, l)
             if not ok: continue
+            F = dict(mins=mins, wd=wd, reloj=rj)
             if rg.get("filtro"):
-                ok2, _ = _cond(rg["filtro"], dict(mins=mins, wd=wd, reloj=rj), s_, i, a, b, A, atr5[i], c, o, h, l)
+                ok2, _ = _cond(rg["filtro"], F, s_, 0, a, b, A, a5, c, o, h, l)
                 if not ok2: continue
             if rg["entrada"] == "apertura": k = a if rl["NY"][a] < -300 else -1           # primera M1 de la sesión, abierta 18:00–18:59 NY
             elif rg["entrada"] == "cond": k = R.get("k_cond", -1)
             else: k = _en(mins, a, b, _min_r(rg["entrada"], rj))
             if k < 0: continue
+            if any(max(z.get("conocida",-1), z.get("k_cond",-1)) > k for z in (R,F)):
+                raise ValueError(f"{rg['id']}: condición o filtro posterior a la decisión")
             lado = sg if rg["lado"] == "cont" else (-sg if rg["lado"] == "rev" else int(rg["lado"]))
             dmin = _min_r(rg["salida"], rj) - int(mins[k]) - 1             # minutos entre el cierre de k y el cierre de la última vela
             if dmin <= 0 or lado == 0: continue
@@ -407,7 +434,7 @@ def agrupar(V: pd.DataFrame, rets: dict) -> pd.DataFrame:
         sd = float(np.sqrt(np.average(G.sd_R ** 2, weights=G.n_desc.clip(lower=1))))
         mar = float(np.average(G.media_abs_R, weights=G.n_desc.clip(lower=1)))
         mde = z * sd / np.sqrt(neff) if neff > 0 else float("inf")
-        ok_ind = bool(G.G1.all() and G.G2.all() and (G.n_desc >= UMBRALES["n_min"]).all() and G.G6.all())
+        ok_ind = bool(G.G1.all() and G.G2.all() and G.G3.all() and G.G6.all())
         filas.append(dict(grupo=g, mecanismo=G.mecanismo.iloc[0], instrumentos=",".join(insts), n_lectura=round(nl), m_por_dia=round(m, 2),
                           rho=round(rb, 2), n_efectivo=round(neff), mde_R=round(mde, 4), ventaja_creible_R=round(UMBRALES["edge_max_creible"] * mar, 4),
                           edge_requerido_max=round(float(G.edge_requerido.max()), 4), G1_G2_G3_todos=ok_ind,

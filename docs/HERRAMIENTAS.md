@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1106 scripts.
+1125 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -261,6 +261,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/confluencia.py` | CONFLUENCIA (pre-registro docs/research/confluencia_20261119/PREREGISTRO.md): señales intradía con bruto real (SOM, Franklin, FM1, FM2, |
 | `tools/contexto_vivo.py` | Genera o verifica `docs/ESTADO_VIVO.md`, el snapshot compacto de contexto (<= 150 lineas). |
 | `tools/contraccion_empirica.py` | Paso 2 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: contracción empírica por selección (edgelab/research/contraccion.py) |
+| `tools/contraste_iv_05.py` | Una sola lectura DESC. No accede a REP. Ver PREREGISTRO. |
 | `tools/convert_l2_to_parquet.py` | Batch conversion script for CME Level 2 depth CSV files to compressed Parquets. |
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
 | `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
@@ -310,6 +311,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/desarrollo_en_r.py` | Desarrollo en R (Nico 2026-11-02): las 16 reglas del holdout (12 nominadas + U1-CRUZADO + 3 forzadas) re-corridas sobre DESC y réplica |
 | `tools/descargar_primas_diarias.py` | Capa 1 de FABRICA_PRIMAS_PROP: descarga series diarias limpias FX G10 y ETFs macro (< 2026-10-01). |
 | `tools/descargar_primas_forward.py` | Descarga con procedencia de las series diarias de la fábrica de primas (REENCAUCE 2026-12-08, acción 1). |
+| `tools/detectores/piloto_adaptativo.py` | Piloto de detectores sobre paneles artificiales (plan: docs/research/OPUS_DETECTOR_ADAPTATIVO_V2.md). |
 | `tools/dia_tendencia.py` | Día de tendencia: predictores causales NUEVOS, E0 sin retornos de estrategia (pre-registro docs/research/dia_tendencia_20261118/PREREGISTRO.md). |
 | `tools/diag_caida_2026.py` | DIAG-CAIDA-2026 (pre-registro `docs/research/caida_2026_20261125/PREREGISTRO_DIAG_CAIDA_2026.md`, contado: 10 pruebas). |
 | `tools/diagnose_es_context_intervals_20260929.py` | (sin docstring) |
@@ -381,6 +383,9 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/estado_produccion.py` | Estado de producción: cuentas prop/demo, bot de cada una, reglas y auditorías de ejecución. |
 | `tools/estudio_asignacion_riesgo.py` | Estudio Empírico de Asignación de Riesgo por Operación y Cartera Multi-Estrategia (2026-12-07). |
 | `tools/eurusd_escalonadas_grid.py` | EURUSD-ESCALONADAS-ESCALAS — docs/research/eurusd_escalonadas_20261021/MANIFIESTO_EURUSD_ESCALONADAS_ESCALAS_20261021.md |
+| `tools/evaluador/kaggle.py` | Empaqueta y lanza el evaluador de fuentes v3 congelado en Kaggle (kernel privado, sin internet ni GPU, cuentas |
+| `tools/evaluador/lanzamiento.py` | Lanzamiento congelado del evaluador de fuentes v3 (plan: docs/research/OPUS_EVALUADOR_FUENTES_V1_PLAN.md). |
+| `tools/evaluador/leer.py` | Lectura del evaluador de fuentes v3, fijada antes de ver resultados (plan: OPUS_EVALUADOR_FUENTES_V1_PLAN.md). |
 | `tools/evaluar_agt_profundizacion_20261214.py` | Evaluación sin sesgos (DESC primero, REP congelado condicional) — `agt_profundizacion_20261214`. |
 | `tools/evaluar_agt_tier1_desc_20261214.py` | Evaluación pre-registrada en DESC (< 2026-04-01) de los indicadores AGT Lite (#21, #25, #26, #33, #49). |
 | `tools/evaluar_bots_descargas_hftcode.py` | Forensic Code Audit & Full EdgeLab Validation Chain for the 3 Downloaded HFTCode Bots: |
@@ -443,6 +448,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/franklin_seguimiento.py` | FRANKLIN en datos no vistos: apertura del holdout y forward (docs/research/reels_20261116/ACTA_HOLDOUT_FRANKLIN.md, cartera PREREGISTRO_TANDA5). |
 | `tools/frentes_ortogonales_20261127.py` | FRENTES-ORTOGONALES-20261127 (Pre-registrado): |
 | `tools/friccion_rq.py` | FRICCION-RQ: curva bruto–stop y palancas de fricción de RQ2, RQ5 y RQ6 en DESC (pre-registro docs/research/friccion_rq_20261119/PREREGISTRO.md). |
+| `tools/frontera/empaquetar.py` | Empaquetado del banco de frontera V2 para Kaggle (copia independiente del método de Astra: fuentes embebidas |
+| `tools/frontera/lanzar.py` | Lanza la corrida completa en las cuentas secundarias, con a lo sumo `tope` kernels activos por cuenta. |
+| `tools/frontera/probar_paquete.py` | Corre el paquete aislado (sólo las fuentes embebidas) sobre los datos locales: mundos dados, salida JSONL. |
+| `tools/frontera/recolectar.py` | Espera los lotes lanzados (registro <nombre>_lanzamientos.jsonl) y baja mundos.jsonl y manifiesto.json de cada uno |
 | `tools/fs_nfco_a5.py` | FS-NFCO-A5 (2026-11-26): N, F, C y O de FundedSync (traducción corregida) en R por bloque A5: DESC (BH q 0,10) → REP. |
 | `tools/ftmo_swap_20261130.py` | Swaps de CFD en FTMO Swing 100K con Carril 2: arrastre de Sharpe por financiación nocturna y su efecto en la cuenta. |
 | `tools/ftmo_swing_sin_swap_20261216.py` | FTMO_SWING_SIN_SWAP_20261216: IBS por sesión + PRE_FOMC + TEMPORADA_INTL4 con costos de CFD, en cuenta FTMO Swing. |
@@ -488,6 +497,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/gex1_run.py` | GEX-1 (manifiesto docs/research/GEX1_REGISTRO_Y_MANIFIESTO_20261006.md, OK de Nico 2026-10-06). Sólo información. |
 | `tools/gex1_run_kaggle.py` | GEX-1 (manifiesto docs/research/GEX1_REGISTRO_Y_MANIFIESTO_20261006.md, OK de Nico 2026-10-06). Sólo información. |
 | `tools/gex1b_run.py` | GEX-1b (docs/research/GEX1B_PREREGISTRO_20261005.md): extensión por potencia de GEX-1. Sólo información. |
+| `tools/gex_muros_nq_20261219.py` | GEX_MUROS_NQ_20261219: los muros de gamma de las opciones de QQQ (foto de cierre de D−1) como freno intradía en NQ el día D. |
 | `tools/gex_regimen_intradia_20261217.py` | GEX_REGIMEN_INTRADIA_20261217: con la gamma de los dealers del cierre previo, sigue (GEX bajo) o revierte (GEX alto) la primera hora |
 | `tools/gex_tendencia.py` | GEX a fondo (pre-registro docs/research/gex_tendencia_20261118/PREREGISTRO.md): variantes de gamma, desenlaces continuos y momentum |
 | `tools/gex_u1.py` | GEX-U1 (pre-registro docs/research/gex_u1_20261108/PREREGISTRO.md): R de la canasta U1 de CANASTA-GLOBAL por tercil del GEX del día |
@@ -520,8 +530,14 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ibs_cuenta_lucid_20261217.py` | IBS_CUENTA_LUCID_20261217: la cartera Lucid de 8 estrategias (tools/cartera_lucid.py) con y sin la pata IBS de la sesión siguiente |
 | `tools/ibs_dia_siguiente_rth_20261217.py` | IBS_DIA_SIGUIENTE_RTH_20261217: ¿cuánto del IBS de índices vive dentro de la sesión regular siguiente? Señal IBS < 0,10 del rango |
 | `tools/ibs_ejecucion_real_20261215.py` | IBS_EJECUCION_REAL_20261215: ¿el IBS U20 sobrevive al control de exposición (11 ETF) y a una señal anticipada (4 futuros)? |
+| `tools/ibs_intl_autocorr_20261219.py` | IBS_INTL_AUTOCORR_20261219: IBS bajo (< 0,10) en el cierre local → comprar la sesión local siguiente, en la canasta de 6 índices |
 | `tools/ibs_lente_direccional_20261217.py` | IBS_LENTE_DIRECCIONAL_20261217: el IBS < 0,10 dice «compra la sesión siguiente» (F-IBS-SESION-SIGUIENTE-PROP); el catálogo técnico de |
 | `tools/ibs_multiplicador_prop_20261217.py` | IBS_MULTIPLICADOR_PROP_20261217: ¿las estrategias prop intradía (corridas NT8 de la cartera Lucid) rinden más en la sesión que sigue a |
+| `tools/ibs_retroceso_cuenta_lucid_20261219.py` | IBS_RETROCESO_CUENTA_LUCID_20261219: la pata IBS con entrada en retroceso de 0,25 U y fill «atraviesa» (ES, NQ, YM, RTY) dentro de la |
+| `tools/ibs_retroceso_cuentas_20261219.py` | IBS_RETROCESO_CUENTAS_20261219: la cartera LucidFlex con la pata IBS retroceso en las cuentas 25K, 50K y 150K; cobrado esperado por |
+| `tools/ibs_retroceso_ejecucion_20261219.py` | IBS_RETROCESO_EJECUCION_20261219: la entrada RETROCESO_025U de la lente IBS con fill «atraviesa» (límite al tick, un tick más allá) |
+| `tools/ibs_retroceso_traslado_20261219.py` | IBS_RETROCESO_TRASLADO_20261219: la regla congelada RETROCESO_025U con fill «atraviesa» (tools/ibs_retroceso_ejecucion_20261219.py) |
+| `tools/ibs_rth_intl_motor_20261219.py` | IBS_RTH_INTL_MOTOR_20261219: IBS bajo en el cierre local → comprar la sesión local siguiente (apertura → 5 min antes del cierre) |
 | `tools/ideas.py` | Banco de ideas multi-fuente (edgelab/research/ideas.py). |
 | `tools/implementacion_venues_swap_20261213.py` | Análisis cuantitativo de implementación por venue, carry/T-bills y swap overnight (2026-12-13). |
 | `tools/impulso_0830_bonos_20261217.py` | IMPULSO_0830_BONOS_20261217: sigue en ZN y ZB el impulso del dato macro (08:25 → 08:45 NY) hasta las 15:00 NY. |
@@ -531,6 +547,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ingest_cycle001_lessons.py` | Build the CYCLE-001 genesis ledger for the durable Experimental Hippocampus. |
 | `tools/intl_moderno_ibs_temporada.py` | Transferencia internacional moderna (`2006–2026-09`, sólo `DESC + REP` de A5) de `IBS` y `TEMPORADA_RESULTADOS`. |
 | `tools/intradia_min_cartera.py` | Camino intradía (minuto a minuto) del P&L de cada estrategia de la cartera NT8, por sesión, en USD con 1 micro |
+| `tools/inventario_aperturas.py` | Inventario de aperturas: por clase de activo × mecanismo, cuántas campañas hubo, cuántas leyeron REP, cuántas abrieron HOLDOUT, |
 | `tools/ipc.py` | IPC: ¿las acumulaciones de picos consecutivos son imanes? Etapa A (información), ES y NQ, exploración. |
 | `tools/ipc_macro.py` | IPC macro: la misma lógica sobre ES en velas de 500 ticks. Etapa A. |
 | `tools/ipc_mnq_hybrid.py` | MNQ IPC hybrid v0.1: geometry only, append-only causal events. |
@@ -838,6 +855,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/peaks_rule.py` | Detector de «picos consecutivos» v2 — regla de Nico: **cada pico no supera al anterior**. |
 | `tools/perdidas_concentradas.py` | Dónde se concentran las pérdidas: stop corto relativo (pre-registro docs/research/cartera_20261116/PREREGISTRO_PERDIDAS_CONCENTRADAS.md). |
 | `tools/picos_robustos_visor.py` | Capa del visor «Picos robustos» (diseño de Nico 2026-11-19): pares de picos y grupos con puntaje, por variante. M1. |
+| `tools/pinning_qqq_nq_20261219.py` | PINNING_QQQ_NQ_20261219: en días de vencimiento de opciones de QQQ, NQ se acerca por la tarde al strike de mayor interés abierto |
 | `tools/pivotes_barrido.py` | PIVOTES-BARRIDO-MES — OK de Nico 28/09. Manifiesto: docs/research/MANIFIESTO_PIVOTES_BARRIDO_MES_20260928.md |
 | `tools/post_fomc_deriva_20261217.py` | POST_FOMC_DERIVA_20261217: sigue 10 sesiones la reacción 13:55 → 15:15 NY de ZN/ZB y 6E al comunicado del FOMC. |
 | `tools/potencia_previa.py` | Potencia y frecuencia ANTES de invertir en una estrategia (mejora, holdout o forward): K27–K29 de |
@@ -929,6 +947,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/review_avzvol_exposed_o5.py` | AVZVOL exposed-export descriptive review, not a market/certification runner. |
 | `tools/review_avzvol_indicator_screen.py` | Reproduce a descriptive screen of already-exposed export labels. |
 | `tools/review_avzvol_o5_robustness.py` | Descriptive robustness of exposed O5, not new endpoints or certified research. |
+| `tools/rezago_nocturno_chicos_20261219.py` | REZAGO_NOCTURNO_CHICOS_20261219: en la sesión nocturna de CME, cuando ES da un impulso de 5 minutos y el índice chico (RTY o EMD) no |
 | `tools/robustez_rupturas.py` | Confianza sin forward para RB-DE40 y USDJPY-RUPTURA-3H (pre-registro docs/research/usdjpy_ruptura3h_20261211/PREREGISTRO_ROBUSTEZ.md): |
 | `tools/roll_nt8.py` | Cambio de contrato del M1 continuo de NT8 (`MergeNonBackAdjusted`): fechas detectadas y cuánto aporta el salto a operaciones ya medidas. |
 | `tools/rq5_regimen.py` | RQ5-REGIMEN: lectura pre-registrada (docs/research/rq5_regimen_20261119/PREREGISTRO.md) sobre OPS_DESC_REP.csv.gz de `a5_campana correr`. |

@@ -10,6 +10,7 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
   - `puerta`                Puerta previa a una corrida.
   - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
+  - `confirmar-sintetico`  Qué desempeño en sintético necesita el motor (requisito) o veredicto de un resultado real con n acotado.
   - `potencia`              Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
   - `cerrar`                Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
   - `cuenta`                Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
@@ -152,6 +153,22 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
     return 0
 
 
+def cmd_confirmar_sintetico(args) -> int:
+    """Método de docs/research/METODO_CONFIRMACION_SINTETICA.md (edgelab.discovery.confirmacion_sintetica)."""
+    from edgelab.discovery import confirmacion_sintetica as CS
+    if args.modo == "requisito":
+        out = CS.requisito(args.prior, args.fric, args.potencia)
+    else:
+        if not (args.sim and args.real):
+            raise SystemExit("veredicto necesita --sim (JSON de mundos) y --real (npz con M y N)")
+        from edgelab.discovery.recuperacion_dr2 import MECANISMOS
+        objetivos = {m: v["objetivo"] for m, v in MECANISMOS.items()}
+        out = CS.veredicto_desde_archivos(args.sim, args.real, args.alfa, args.t_mitad, args.prior, args.fric,
+                                          args.compatible, objetivos, reps_placebo=args.reps)
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=float))
+    return 0
+
+
 def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
     from edgelab.research import movimiento_costo as MC
     print(f"{'mercado':10} {'ventana':13} {'sesiones':>8} {'desvío pb':>10} {'costo pb':>9} {'bruto necesario':>16}  lectura")
@@ -278,6 +295,17 @@ def construir_parser() -> argparse.ArgumentParser:
     p_tri = sub.add_parser("triage", help="Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas.")
     p_tri.add_argument("propuesta"); p_tri.add_argument("--write", action="store_true", help="escribe TRIAGE_<propuesta>.md al lado")
 
+    p_cs = sub.add_parser("confirmar-sintetico", help="Confirmar con n real acotado usando potencia y falsos del motor en sintético.")
+    p_cs.add_argument("modo", choices=["requisito", "veredicto"])
+    p_cs.add_argument("--prior", type=float, required=True, help="tasa base de ventajas reales en esta etapa")
+    p_cs.add_argument("--fric", type=float, required=True, help="fricción en R por operación")
+    p_cs.add_argument("--potencia", type=float, default=.25, help="requisito: potencia supuesta del motor")
+    p_cs.add_argument("--sim", nargs="*", default=[], help="veredicto: JSON de recuperacion_dr2 (nulos y plantados)")
+    p_cs.add_argument("--real", help="veredicto: npz con M y N (sesiones × columnas) del caso real")
+    p_cs.add_argument("--alfa", type=float, default=.05)
+    p_cs.add_argument("--t-mitad", type=float, default=0.)
+    p_cs.add_argument("--reps", type=int, default=2000, help="repeticiones del placebo real")
+    p_cs.add_argument("--compatible", action="store_true", help="el tramo real cae en la banda del banco DR")
     p_mov = sub.add_parser("movimiento", help="Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía.")
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
@@ -353,6 +381,8 @@ def main(argv: list[str] | None = None) -> int:
         f = Path(args.propuesta); md = TR.markdown(f, TR.triage(f))
         if args.write: (f.parent / f"TRIAGE_{f.stem}.md").write_text(md, encoding="utf-8", newline="\n")
         print(md); return 0
+    if args.cmd == "confirmar-sintetico":
+        return cmd_confirmar_sintetico(args)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "potencia":

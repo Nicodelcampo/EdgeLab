@@ -1,0 +1,136 @@
+{
+ "meses_desc": 70,
+ "desde": 201606,
+ "hasta": 202607,
+ "celdas": [
+  "DEUIDXEUR<0.10",
+  "DEUIDXEUR<0.20",
+  "FRAIDXEUR<0.10",
+  "FRAIDXEUR<0.20",
+  "GBRIDXGBP<0.10",
+  "GBRIDXGBP<0.20",
+  "JPNIDXJPY<0.10",
+  "JPNIDXJPY<0.20",
+  "AUSIDXAUD<0.10",
+  "AUSIDXAUD<0.20",
+  "HKGIDXHKD<0.10",
+  "HKGIDXHKD<0.20"
+ ],
+ "ops_desc": {
+  "DEUIDXEUR<0.10": 127,
+  "DEUIDXEUR<0.20": 259,
+  "FRAIDXEUR<0.10": 142,
+  "FRAIDXEUR<0.20": 292,
+  "GBRIDXGBP<0.10": 149,
+  "GBRIDXGBP<0.20": 290,
+  "JPNIDXJPY<0.10": 112,
+  "JPNIDXJPY<0.20": 257,
+  "AUSIDXAUD<0.10": 124,
+  "AUSIDXAUD<0.20": 284,
+  "HKGIDXHKD<0.10": 116,
+  "HKGIDXHKD<0.20": 275
+ },
+ "cortes": {
+  "c_ind": 2.0680158077313986,
+  "c_con": 2.6301083318056495,
+  "c_margen": 1.8604909279851256e-16,
+  "n_placebos": 200
+ },
+ "decision": {
+  "politica": "individual",
+  "pesos": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "margen": -0.3474667633044255,
+  "t_elegida": 1.7205490444269735,
+  "t_vigencia": 2.0649426119973326,
+  "nomina": false,
+  "t_ind": 1.720549044426973,
+  "celda_ind": 9,
+  "t_con": -Infinity,
+  "t_celdas": [
+   -1.0684200146149283,
+   -0.7507017985392979,
+   -0.6459828219967896,
+   -0.6244847595158748,
+   0.4277917483907485,
+   -1.0936516208589226,
+   -0.6777052396326407,
+   -0.14399015431139123,
+   1.373605084925918,
+   1.720549044426973,
+   -1.2245305825498038,
+   -1.0200146396064675
+  ]
+ },
+ "potencia_rep_holdout": {
+  "sharpe_desc": 0.712,
+  "t_esperado": 1.53,
+  "potencia": 0.596,
+  "potencia_encogida": 0.302,
+  "mde": 0.992,
+  "meses": 55
+ },
+ "sigue_a_rep": false,
+ "por_celda": {
+  "DEUIDXEUR<0.10": {
+   "t": -1.07,
+   "neto_mes": -0.1655
+  },
+  "DEUIDXEUR<0.20": {
+   "t": -0.75,
+   "neto_mes": -0.1639
+  },
+  "FRAIDXEUR<0.10": {
+   "t": -0.65,
+   "neto_mes": -0.1604
+  },
+  "FRAIDXEUR<0.20": {
+   "t": -0.62,
+   "neto_mes": -0.1874
+  },
+  "GBRIDXGBP<0.10": {
+   "t": 0.43,
+   "neto_mes": 0.0733
+  },
+  "GBRIDXGBP<0.20": {
+   "t": -1.09,
+   "neto_mes": -0.4139
+  },
+  "JPNIDXJPY<0.10": {
+   "t": -0.68,
+   "neto_mes": -0.1093
+  },
+  "JPNIDXJPY<0.20": {
+   "t": -0.14,
+   "neto_mes": -0.0327
+  },
+  "AUSIDXAUD<0.10": {
+   "t": 1.37,
+   "neto_mes": 0.2355
+  },
+  "AUSIDXAUD<0.20": {
+   "t": 1.72,
+   "neto_mes": 0.4391
+  },
+  "HKGIDXHKD<0.10": {
+   "t": -1.22,
+   "neto_mes": -0.1442
+  },
+  "HKGIDXHKD<0.20": {
+   "t": -1.02,
+   "neto_mes": -0.2206
+  }
+ }
+}

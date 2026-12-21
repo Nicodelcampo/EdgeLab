@@ -19,16 +19,49 @@ NS = 1_000_000_000
 MODELOS = ("toca", "atraviesa")
 
 
+def _primer_cruce(px, j_activa, j_vence, limite, lado, tick, modelo):
+    if modelo not in MODELOS:
+        raise ValueError(f"modelo {modelo}: usar {MODELOS}")
+    umbral = limite - lado * (tick if modelo == "atraviesa" else 0.0)
+    hit = np.flatnonzero(lado * (px[j_activa:j_vence] - umbral) <= 1e-12)
+    return j_activa + int(hit[0]) if hit.size else None
+
+
+def auditar_orden(ts_ns, precio_ticks, *, disponible_ns, vence_ns, limite_ticks, lado, latencia_ns=0):
+    """Sólo ejecución. Ticks enteros ordenados. Excluye empates con alta o vencimiento.
+
+    El primer trade posterior a la activación es una referencia, no una cotización ejecutable.
+    No supone la cola ni asigna un costo cero a una orden sin fill. Exige cobertura por ambos extremos.
+    """
+    t, p = np.asarray(ts_ns), np.asarray(precio_ticks)
+    if t.ndim != 1 or t.shape != p.shape or t.dtype.kind != "i" or p.dtype.kind != "i":
+        raise ValueError("se requieren vectores de enteros con signo")
+    if lado not in (-1, 1) or not all(isinstance(v, (int, np.integer)) for v in
+            (disponible_ns, vence_ns, latencia_ns, limite_ticks)):
+        raise ValueError("lado, precio o reloj inválido")
+    alta = int(disponible_ns) + int(latencia_ns)
+    if latencia_ns < 0 or alta >= vence_ns or np.any(t[1:] < t[:-1]):
+        raise ValueError("ventana o cronología inválida")
+    if not t.size or t[0] > alta or t[-1] < vence_ns:
+        return {"estado": "SIN_COBERTURA"}
+    a = int(np.searchsorted(t, alta, side="right"))
+    b = int(np.searchsorted(t, vence_ns, side="left"))
+    if a == b:
+        return {"estado": "SIN_IMPRESIONES"}
+    touch, fill = (_primer_cruce(p, a, b, limite_ticks, lado, 1, m) for m in MODELOS)
+    return dict(estado="PENETRA" if fill is not None else "SOLO_TOQUE" if touch is not None else "VENCE",
+                j_toca=touch, j_penetra=fill, referencia_ticks=int(p[a]),
+                espera_ns=None if fill is None else int(t[fill]) - alta,
+                diferencia_ticks=None if fill is None else lado * (int(limite_ticks) - int(p[a])))
+
+
 def operar(ts, px, j_activa: int, j_vence: int, limite: float, lado: int, stop: float, objetivo: float, t_max_s: float,
            tick: float, modelo: str = "atraviesa") -> dict:
     """`lado` = +1 compra límite (el precio baja al límite y se espera rebote hacia arriba), −1 venta límite.
     La orden está en el libro desde `j_activa` (incluido) hasta `j_vence` (excluido). Índices absolutos en `ts`/`px`."""
-    if modelo not in MODELOS: raise ValueError(f"modelo {modelo}: usar {MODELOS}")
-    umbral = limite - lado * (tick if modelo == "atraviesa" else 0.0)       # compra: px ≤ límite (toca) o ≤ límite − tick (atraviesa)
-    seg = px[j_activa:j_vence]
-    hit = np.flatnonzero(lado * (seg - umbral) <= 1e-12)
-    if not hit.size: return dict(llena=False, r_bruto=0.0, salida="vencida", t_fill_s=np.nan, t_dur_s=np.nan)
-    jf = j_activa + int(hit[0]); entrada = limite                            # el fill es al precio límite (sin mejora)
+    jf = _primer_cruce(px, j_activa, j_vence, limite, lado, tick, modelo)
+    if jf is None: return dict(llena=False, r_bruto=0.0, salida="vencida", t_fill_s=np.nan, t_dur_s=np.nan)
+    entrada = limite
     j_fin = int(np.searchsorted(ts, ts[jf] + int(t_max_s * NS), side="right"))
     post = px[jf + 1:j_fin]                                                  # el tick del fill no cuenta para stop/objetivo
     m = lado * (post - entrada)

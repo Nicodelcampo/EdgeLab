@@ -49,10 +49,15 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 6 | `component-registry` | Registro de componentes (linea main) | legacy | Catalogo previo de 17 componentes con chequeo de navegacion offline (PASS_NAVIGATION_ONLY). Lo supera config/modules.json como registro canonico; se conserva por sus pruebas de navegacion. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 6 | `edge-brain` | Memoria de investigacion (Edge Brain) | experimental | Hipocampo, ledger de resultados, invalidaciones, elegibilidad, cobertura y memoria de episodios: evita repetir lo muerto y conserva el linaje. | research | `docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md` | `tests` |
 | 6 | `edge-factory` | Fabrica de hipotesis | experimental | Orquestador y esquemas para generar y registrar hipotesis con justificacion economica y condicion de refutacion. | edge-brain, config-core | `docs/HIPOTESIS_PENDIENTES.md` | `tests` |
+| 6 | `edgelab-cripto-id17` | Campaña confirmatoria ID17 (cripto vol ratio XS) | experimental | Evalúa la regla congelada ID17 = log(qvol_7d/qvol_30d)*sign(ret_7d) dollar-neutral >= $50M/d en DESC y una lectura única en REP reservada en LibroLord. | research, edgelab-sdk | `docs/research/cripto_id17_vol_ratio_20261220/PREREGISTRO.md` | `tests/research/test_cripto_id17_vol_ratio.py` |
 | 6 | `edgelab-encaje-ideas` | Encaje con las necesidades de Nico y contexto para proponer ideas | experimental | Antes de diseñar: compara cuenta, operaciones por mes, operaciones en REP y bruto necesario contra config/necesidades.json; exige la línea «Encaje:» en los pre-registros y arma el contexto (necesidades, NO_REPETIR, vivo, costo de hoy) para el proponente o un deep research externo. | edgelab-sdk | `docs/research/CONTEXTO_PARA_PROPONER.md` | `tests/test_encaje.py`, `tests/test_triage_ideas.py` |
 | 6 | `edgelab-lente-direccional` | Lente direccional | experimental | Mide un catálogo fijo de entradas técnicas en la dirección de una señal con ventaja contra la entrada base, por diferencia pareada | edgelab-sdk | `docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md` | `tests/research/test_lente_direccional.py` |
 | 6 | `edgelab-m1-history` | Descarga NT8 por contrato a parquet M1 canónico | experimental | Convierte E:/DatosNT8/m1_history/<SYM>_MM-AA/*.m1.utc.csv (hora de cierre) en data/m1nt8/<SYM>_M1_nonadj_utc.parquet: contrato líder con roll 8 días antes del tercer viernes, índice a la apertura y sin la sesión sellada. | edgelab-sdk | `edgelab/research/m1_history.py` | `tests/test_m1_history.py` |
+| 6 | `edgelab-macro-a-intradia` | Frente Macro → Intradía Prop | experimental | Descompone ventajas macro/swing en sub-ventanas intradía (< 16:40 ET) midiendo bruto/costo, placebo pareado, MAE intradía en USD y viabilidad en cuentas LucidFlex EOD. | research, edgelab-sdk | `docs/SDK_QUICKSTART.md` | `tests/research/test_macro_a_intradia.py` |
+| 6 | `edgelab-macro-intradia-limpia7p` | Macro a Intradia limpia 7 patas | experimental | Evalua en edge puro (DESC y lectura unica confirmatoria REP con LibroLord) la cartera congelada de 7 patas intradia disjuntas (< 16:40 ET) con stop barra-a-barra M1 de $150/micro y placebo de fechas permutadas. | edgelab-sdk | `docs/research/macro_intradia_limpia7p_20261220/PREREGISTRO.md` | `tests/research/test_macro_intradia_limpia7p.py` |
 | 6 | `edgelab-research-index` | Índice FTS5 anti-amnesia y guarda PreToolUse | core | Construye, audita y consulta docs/research/research_index.sqlite (FTS5/BM25 sobre md, json, factores, trials y ramas, excluyendo rutas selladas) y aplica bloqueo fail-closed PreToolUse. | research | `docs/SDK_QUICKSTART.md` | `tests/research/test_research_index.py`, `tests/test_hygiene_guards.py` |
+| 6 | `edgelab-s2i-caida-previa` | Campana REP S2I caida previa | experimental | Evalua en lectura unica confirmatoria REP (m=2 en LibroLord) la hipotesis causal de caida/retroceso previo en IBS_US (CME_FULL lim025) y C2_VZ (LONDON Asia roja vs verde), mas diagnosticos secundarios PRE_FOMC y canasta 2P. | edgelab-s2i-protocolo | `docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md` | `tests/research/test_s2i_caida_previa_rep.py` |
+| 6 | `edgelab-s2i-protocolo` | Protocolo estandar Swing a Intradia (S2I) | experimental | Aplica de forma uniforme y fail-closed las compuertas G1..G4 (costos 0 alpha, anatomia horaria bruta, stop homogeneo en ATR20 con roll ajustado K68, placebo de fechas y estabilidad anual) para convertir edges swing en reglas intradia prop. | edgelab-sdk | `edgelab/research/s2i_protocolo.py` | `tests/research/test_s2i_protocolo.py` |
 | 6 | `edgelab-sdk` | SDK unificado de research, costos/swap y gobernanza | core | Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros. | config-core, research | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py`, `tests/test_cierre_campana.py`, `tests/test_regla_fija.py` |
 | 6 | `governance` | Gobernanza y documentacion | core | North Star, protocolo de documentacion, registro de edges, canal auditor, contratos de validacion y compuertas de holdout. Define las reglas; ningun modulo las sobrescribe. | - | `docs/DOCUMENTATION_PROTOCOL.md` | `tests/test_north_star_hash.py` |
 | 7 | `agent-bridge` | Puente multi-IA (Drive/Kaggle) | experimental | Permite que agentes sin red o sin datos (Gemini, Notion) pidan lecturas y kernels a la PC local por una carpeta de Drive, con politica de acciones permitidas y parches solo para revision. | kaggle-custody | `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` | `tests/bridge` |
@@ -115,10 +120,17 @@ graph LR
   edge_brain --> research
   edge_factory --> edge_brain
   edge_factory --> config_core
+  edgelab_cripto_id17 --> research
+  edgelab_cripto_id17 --> edgelab_sdk
   edgelab_encaje_ideas --> edgelab_sdk
   edgelab_lente_direccional --> edgelab_sdk
   edgelab_m1_history --> edgelab_sdk
+  edgelab_macro_a_intradia --> research
+  edgelab_macro_a_intradia --> edgelab_sdk
+  edgelab_macro_intradia_limpia7p --> edgelab_sdk
   edgelab_research_index --> research
+  edgelab_s2i_caida_previa --> edgelab_s2i_protocolo
+  edgelab_s2i_protocolo --> edgelab_sdk
   edgelab_sdk --> config_core
   edgelab_sdk --> research
   agent_bridge --> kaggle_custody
@@ -166,10 +178,15 @@ graph LR
 - **component-registry** — entra: arbol del repo; sale: PASS_NAVIGATION_ONLY.
 - **edge-brain** — entra: actas, resultados; sale: linaje, invalidaciones, elegibilidad.
 - **edge-factory** — entra: ideas, especificaciones de instrumento; sale: hipotesis registradas.
+- **edgelab-cripto-id17** — entra: data/crypto_binance_pit_4h, funding_1d_panel_pre20261001.parquet; sale: docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.json, SERIES_DESC_REP.csv.gz.
 - **edgelab-encaje-ideas** — entra: config/necesidades.json, docs/research/FACTORES.jsonl, data/m1nt8; sale: docs/research/CONTEXTO_PARA_PROPONER.md.
 - **edgelab-lente-direccional** — entra: velas M1 NT8, tabla de señal (d, clase, unidad_pb, bloque); sale: filas por sesión y entrada con R y R_base.
 - **edgelab-m1-history** — entra: E:/DatosNT8/m1_history; sale: data/m1nt8/<SYM>_M1_nonadj_utc.parquet.
+- **edgelab-macro-a-intradia** — entra: velas M1 NT8 (< 2026-10-01), señales macro causales lag-1, costos canónicos K33; sale: métricas DESC por sub-ventana y viabilidad prop EOD con MAE intradía.
+- **edgelab-macro-intradia-limpia7p** — entra: data/m1nt8/{RTY,NQ,YM,ES}_M1_nonadj_utc.parquet, data/m1nt8/cboe_volatility_daily.parquet, data/m1nt8/us_market_events_calendar_2006_2026.parquet; sale: RESULTADO.json, SERIES_DESC_REP.csv.gz, LIBRO_LORD.json.
 - **edgelab-research-index** — entra: docs/research/**, docs/research/FACTORES.jsonl, docs/research/TRIAL_REGISTRY_GLOBAL.jsonl, config/indices.json; sale: docs/research/research_index.sqlite, auditoría de carpetas huérfanas y preregistros abiertos.
+- **edgelab-s2i-caida-previa** — entra: data/m1nt8/{ES,NQ,YM,RTY}_M1_nonadj_utc.parquet, data/m1nt8/cboe_volatility_daily.parquet, data/m1nt8/us_market_events_calendar_2006_2026.parquet; sale: RESULTADO.json, SERIES_DESC_REP.csv.gz, LIBRO_LORD.json.
+- **edgelab-s2i-protocolo** — entra: data/m1nt8/*_M1_nonadj_utc.parquet, senales diarias causales por activo; sale: metricas G1..G4 en R homogeneo, series diarias 1x/2x.
 - **edgelab-sdk** — entra: data/m1nt8, config/costos/costos_canonicos.json, config/datasets_locales.json; sale: sesiones limpias, métricas estadísticas BH/IC90, preregistros y trial_shard.json.
 - **governance** — entra: decisiones de Nico; sale: reglas, estado vivo.
 - **agent-bridge** — entra: pedidos JSON; sale: respuestas JSON, snapshots de codigo.

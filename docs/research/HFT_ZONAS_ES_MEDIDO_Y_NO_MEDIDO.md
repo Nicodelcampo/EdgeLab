@@ -2045,3 +2045,28 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-17):** IBS_CUENTA_LUCID_20261217: Pata IBS en LucidFlex 150K: suma dinero esperado, no cambia la chance de cobrar. `ibs_cuenta_lucid_20261217/RESULTADO.md`. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
 - **NO MEDIDO:** Pata IBS en YM y RTY dentro de la cuenta. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
 - **NO MEDIDO:** Cuentas de 50K con la pata IBS. <!-- cierre:IBS_CUENTA_LUCID_20261217 -->
+- **MEDIDO (2026-12-19):** IBS_RTH_INTL_MOTOR_20261219: IBS en la sesión local siguiente de 6 índices internacionales con la política doble del motor: NO_NOMINA (mejor t 1,72 < corte 2,07). `ibs_rth_intl_motor_20261219/RESULTADO.md`. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **NO MEDIDO:** IBS de cierre a cierre (con noche) del DAX en REP: sigue como PISTA_VIVA separada (F-IBS-DAX-DESC). <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **NO MEDIDO:** Australia con un mecanismo propio declarado antes. <!-- cierre:IBS_RTH_INTL_MOTOR_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_EJECUCION_20261219: Fill realista de RETROCESO_025U: neto 0,2193 R en DESC y 0,215 R en REP; casi no pierde operaciones. `ibs_retroceso_ejecucion_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **NO MEDIDO:** Fill con ticks reales (cola dentro del tick). <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **NO MEDIDO:** Efecto en la probabilidad de pasar una evaluación prop con límite diario. <!-- cierre:IBS_RETROCESO_EJECUCION_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_CUENTA_LUCID_20261219: Pata IBS retroceso con fill realista en LucidFlex 150K: sube la probabilidad de cobrar en 5 de 5 planes con la media del libro. `ibs_retroceso_cuenta_lucid_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Cuentas de 50K. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Forward real de la pata RET. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **NO MEDIDO:** Peso del plan INV_VOL ajustado a la pata. <!-- cierre:IBS_RETROCESO_CUENTA_LUCID_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_TRASLADO_20261219: Traslado del retroceso IBS a EMD: no paga el costo (NO_PASA_DESC); NKD sin datos. `ibs_retroceso_traslado_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **NO MEDIDO:** NKD con otra fuente de datos. <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **NO MEDIDO:** Micros MME y MNK (sin costo canónico). <!-- cierre:IBS_RETROCESO_TRASLADO_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_RETROCESO_CUENTAS_20261219: Tamaño de cuenta LucidFlex con la pata IBS retroceso: 25K y 50K rinden más por dólar que 150K. `ibs_retroceso_cuentas_20261219/RESULTADO.md`. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **NO MEDIDO:** Fidelidad del simulador a las reglas vigentes de Lucid. <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **NO MEDIDO:** Varias cuentas en paralelo (correlación entre ellas). <!-- cierre:IBS_RETROCESO_CUENTAS_20261219 -->
+- **MEDIDO (2026-12-19):** REDESCUBRIR_DESC_20261219: Si el generador V8 redescubre señales conocidas desde velas M1: no. `redescubrir_desc_20261219/RESULTADO.md`. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **NO MEDIDO:** Versión ciega con un autor que no conozca las señales. <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **NO MEDIDO:** Más historia común (RTY desde 2017 limita el soporte). <!-- cierre:REDESCUBRIR_DESC_20261219 -->
+- **MEDIDO (2026-12-19):** REZAGO_NOCTURNO_CHICOS_20261219: Rezago nocturno de EMD y RTY frente a ES: existe en EMD pero no paga el costo; RTY casi no se rezaga. `rezago_nocturno_chicos_20261219/RESULTADO.md`. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **NO MEDIDO:** Entrada pasiva (límite) en el chico. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **NO MEDIDO:** Rezago entre Europa y EE. UU. en la madrugada. <!-- cierre:REZAGO_NOCTURNO_CHICOS_20261219 -->
+- **MEDIDO (2026-12-19):** IBS_INTL_AUTOCORR_20261219: IBS internacional con interruptor de autocorrelación negativa: no paga. `ibs_intl_autocorr_20261219/RESULTADO.md`. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
+- **NO MEDIDO:** Entrada de retroceso en los CFD internacionales. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
+- **NO MEDIDO:** Interruptor sobre IBS de EE. UU. (ya confirmado sin él). <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->

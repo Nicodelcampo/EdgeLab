@@ -1,0 +1,79 @@
+{
+ "DESC": {
+  "RETROCESO_EMD": {
+   "ops": 85,
+   "meses": 117,
+   "ops_mes": 0.73,
+   "bruto": 0.0356,
+   "costo": 0.0602,
+   "neto": -0.0246,
+   "neto_adverso": -0.0438,
+   "R_mes": -0.0179,
+   "t_ops": -0.16,
+   "t_mes": -0.18,
+   "p": 0.5753,
+   "sharpe": -0.06,
+   "ic90": [
+    -0.63,
+    0.49
+   ],
+   "aciertos": 0.494,
+   "stops": 0.0,
+   "placebo_neto": -0.279,
+   "p_placebo": 0.0249,
+   "por_anio": {
+    "2006": -1.503,
+    "2007": 3.866,
+    "2008": 7.768,
+    "2009": 0.04,
+    "2010": 1.325,
+    "2011": -1.606,
+    "2012": -0.76,
+    "2013": -0.31,
+    "2014": -2.358,
+    "2015": -0.439,
+    "2016": 1.112,
+    "2017": -2.546,
+    "2018": -6.391,
+    "2019": -0.221,
+    "2020": 1.236,
+    "2022": 0.932,
+    "2023": -2.236
+   },
+   "q_bh": 0.5753,
+   "no_encaja": [
+    "medido en DESC: 0.73 operaciones/mes (mínimo 4; declaradas 5.9)",
+    "medido en DESC: ≈ 26 operaciones esperadas en REP (mínimo 100; declaradas 237)"
+   ],
+   "nominada": false
+  }
+ },
+ "nominadas": [],
+ "REP": {},
+ "epoca": {
+  "RETROCESO_EMD": {
+   "2008-2014": {
+    "ops": 51,
+    "bruto": 0.1983,
+    "neto": 0.1267,
+    "t": 0.62
+   },
+   "2015-2021": {
+    "ops": 24,
+    "bruto": -0.2521,
+    "neto": -0.3021,
+    "t": -1.2
+   },
+   "2022-2026": {
+    "ops": 10,
+    "bruto": -0.1037,
+    "neto": -0.1304,
+    "t": -0.22
+   }
+  }
+ },
+ "episodios": {
+  "RETROCESO_EMD": "media -0.025 (n 85); sin los 3 peores meses +0.105; sin los 3 mejores -0.178; peores {'201810': -4.76, '201410': -3.24, '201803': -2.35}; mejores {'200809': 2.71, '200708': 3.32, '200810': 4.7}."
+ },
+ "veredicto": "NO_PASA_DESC"
+}
