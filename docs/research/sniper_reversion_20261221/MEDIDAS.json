@@ -1,0 +1,1763 @@
+{
+ "lote": "sniper_reversion_20261221",
+ "pregunta": "En IBS bajo (reversión), ¿el giro, la barrida o el precio bajo el VWAP superan a la entrada fija con cualquier stop, también en la sesión regular?",
+ "bloque": "DESC",
+ "variantes": 34,
+ "ya_medidas": {
+  "IBS__SESION__FIJA_SIN": "mapa_tramos_swing_20261221",
+  "IBS__SESION__FIJA_ST05": "sniper_piloto_20261221",
+  "IBS__SESION__GIRO_ST05": "sniper_piloto_20261221",
+  "IBS__SESION__BARRIDA_ST05": "sniper_piloto_20261221",
+  "IBS__SESION__VWAP_BARATO_ST05": "sniper_piloto_20261221"
+ },
+ "fichas": {
+  "IBS__SESION__FIJA_SIN": {
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__FIJA_SIN",
+   "huella": "c957cd751eb3"
+  },
+  "IBS__SESION__FIJA_ST10": {
+   "stop_atr": 1.0,
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__FIJA_ST10",
+   "huella": "2c60fd5b86ad"
+  },
+  "IBS__SESION__FIJA_ST05": {
+   "stop_atr": 0.5,
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__FIJA_ST05",
+   "huella": "2a566e8dd6eb"
+  },
+  "IBS__SESION__GIRO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_ST05",
+   "huella": "2cb7f9338693"
+  },
+  "IBS__SESION__GIRO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_ST10",
+   "huella": "81722966bb76"
+  },
+  "IBS__SESION__GIRO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_ESTR",
+   "huella": "2a0d112c02d0"
+  },
+  "IBS__SESION__GIRO_HONDO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_HONDO_ST05",
+   "huella": "f8718a9e61fc"
+  },
+  "IBS__SESION__GIRO_HONDO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_HONDO_ST10",
+   "huella": "baf79b71e03f"
+  },
+  "IBS__SESION__GIRO_HONDO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__GIRO_HONDO_ESTR",
+   "huella": "9eababcaeeef"
+  },
+  "IBS__SESION__BARRIDA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_ST05",
+   "huella": "f1ed8ffc118e"
+  },
+  "IBS__SESION__BARRIDA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_ST10",
+   "huella": "a667af397389"
+  },
+  "IBS__SESION__BARRIDA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_ESTR",
+   "huella": "968908e56454"
+  },
+  "IBS__SESION__BARRIDA_LARGA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_LARGA_ST05",
+   "huella": "732399a0fabf"
+  },
+  "IBS__SESION__BARRIDA_LARGA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_LARGA_ST10",
+   "huella": "0e6699837b72"
+  },
+  "IBS__SESION__BARRIDA_LARGA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__BARRIDA_LARGA_ESTR",
+   "huella": "519dd196c5fd"
+  },
+  "IBS__SESION__VWAP_BARATO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__VWAP_BARATO_ST05",
+   "huella": "a2e6a5545215"
+  },
+  "IBS__SESION__VWAP_BARATO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS__SESION__VWAP_BARATO_ST10",
+   "huella": "4b5771e5dec6"
+  },
+  "IBS__DIA__FIJA_SIN": {
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__FIJA_SIN",
+   "huella": "f91efb494006"
+  },
+  "IBS__DIA__FIJA_ST10": {
+   "stop_atr": 1.0,
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__FIJA_ST10",
+   "huella": "c24e7237a419"
+  },
+  "IBS__DIA__FIJA_ST05": {
+   "stop_atr": 0.5,
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__FIJA_ST05",
+   "huella": "6294bc0474cb"
+  },
+  "IBS__DIA__GIRO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_ST05",
+   "huella": "77c2e23d08a4"
+  },
+  "IBS__DIA__GIRO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_ST10",
+   "huella": "f7886d1f132b"
+  },
+  "IBS__DIA__GIRO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_ESTR",
+   "huella": "97ad3145f612"
+  },
+  "IBS__DIA__GIRO_HONDO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_HONDO_ST05",
+   "huella": "ec992864687c"
+  },
+  "IBS__DIA__GIRO_HONDO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_HONDO_ST10",
+   "huella": "a5b8e2e38e73"
+  },
+  "IBS__DIA__GIRO_HONDO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__GIRO_HONDO_ESTR",
+   "huella": "ff8c34d10911"
+  },
+  "IBS__DIA__BARRIDA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_ST05",
+   "huella": "a88de79dcf24"
+  },
+  "IBS__DIA__BARRIDA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_ST10",
+   "huella": "6801a915d8e0"
+  },
+  "IBS__DIA__BARRIDA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_ESTR",
+   "huella": "258360e9bc0b"
+  },
+  "IBS__DIA__BARRIDA_LARGA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_LARGA_ST05",
+   "huella": "1c15119993aa"
+  },
+  "IBS__DIA__BARRIDA_LARGA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_LARGA_ST10",
+   "huella": "817d7c4428ce"
+  },
+  "IBS__DIA__BARRIDA_LARGA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__BARRIDA_LARGA_ESTR",
+   "huella": "20ff093a0573"
+  },
+  "IBS__DIA__VWAP_BARATO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__VWAP_BARATO_ST05",
+   "huella": "6463d67ae9ab"
+  },
+  "IBS__DIA__VWAP_BARATO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   },
+   "senal": "IBS10",
+   "ventana": [
+    "09:30",
+    "16:35"
+   ],
+   "id": "IBS__DIA__VWAP_BARATO_ST10",
+   "huella": "f4a499479350"
+  }
+ },
+ "medidas": {
+  "IBS__SESION__FIJA_SIN": {
+   "ops": 729,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.1753,
+   "costo": 0.037,
+   "neto": 0.1384,
+   "neto_adverso": 0.126,
+   "sin_senal": -0.0053,
+   "compras": 1.0,
+   "R_mes": 0.1751,
+   "sharpe": 0.82,
+   "ic90": [
+    0.37,
+    1.31
+   ],
+   "p": 0.0016,
+   "p_placebo": 0.005,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1777,
+    "NQ": 0.1755,
+    "RTY": 0.0398,
+    "YM": 0.1124
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.2347,
+    "2015-2021": 0.1698,
+    "2022-2026": 0.0247
+   },
+   "q": 0.0181
+  },
+  "IBS__SESION__FIJA_ST10": {
+   "ops": 729,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.0843,
+   "costo": 0.037,
+   "neto": 0.0474,
+   "neto_adverso": 0.035,
+   "sin_senal": 0.0005,
+   "compras": 1.0,
+   "R_mes": 0.0599,
+   "sharpe": 0.28,
+   "ic90": [
+    -0.21,
+    0.84
+   ],
+   "p": 0.171,
+   "p_placebo": 0.1845,
+   "stops": 0.272,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0773,
+    "NQ": 0.0779,
+    "RTY": -0.0356,
+    "YM": 0.03
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": 0.1467,
+    "2015-2021": 0.0147,
+    "2022-2026": -0.0053
+   },
+   "q": 0.2422
+  },
+  "IBS__SESION__FIJA_ST05": {
+   "ops": 729,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.0762,
+   "costo": 0.0739,
+   "neto": 0.0023,
+   "neto_adverso": -0.0224,
+   "sin_senal": 0.0124,
+   "compras": 1.0,
+   "R_mes": 0.0029,
+   "sharpe": 0.01,
+   "ic90": [
+    -0.45,
+    0.51
+   ],
+   "p": 0.4907,
+   "p_placebo": 0.5511,
+   "stops": 0.564,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": 0.0459,
+    "NQ": 0.0318,
+    "RTY": -0.0813,
+    "YM": -0.0292
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": 0.1449,
+    "2015-2021": -0.0417,
+    "2022-2026": -0.0761
+   },
+   "q": 0.6179
+  },
+  "IBS__SESION__GIRO_ST05": {
+   "ops": 726,
+   "disparos": 1.76,
+   "riesgo_atr": 0.5,
+   "dias": 319,
+   "dias_mes": 2.22,
+   "bruto": 0.2787,
+   "costo": 0.1297,
+   "neto": 0.149,
+   "neto_adverso": 0.1057,
+   "sin_senal": -0.0981,
+   "compras": 1.0,
+   "R_mes": 0.1878,
+   "sharpe": 0.47,
+   "ic90": [
+    0.03,
+    0.97
+   ],
+   "p": 0.0473,
+   "p_placebo": 0.005,
+   "stops": 0.343,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.201,
+    "NQ": 0.2618,
+    "RTY": 0.0098,
+    "YM": 0.0475
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2705,
+    "2015-2021": 0.1881,
+    "2022-2026": 0.0071
+   },
+   "q": 0.0946
+  },
+  "IBS__SESION__GIRO_ST10": {
+   "ops": 726,
+   "disparos": 1.26,
+   "riesgo_atr": 1.0,
+   "dias": 319,
+   "dias_mes": 2.22,
+   "bruto": 0.1549,
+   "costo": 0.0464,
+   "neto": 0.1085,
+   "neto_adverso": 0.093,
+   "sin_senal": -0.0378,
+   "compras": 1.0,
+   "R_mes": 0.1368,
+   "sharpe": 0.71,
+   "ic90": [
+    0.28,
+    1.16
+   ],
+   "p": 0.0061,
+   "p_placebo": 0.005,
+   "stops": 0.129,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1571,
+    "NQ": 0.1532,
+    "RTY": 0.0106,
+    "YM": 0.0627
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.1713,
+    "2015-2021": 0.1381,
+    "2022-2026": 0.0258
+   },
+   "q": 0.0241
+  },
+  "IBS__SESION__GIRO_ESTR": {
+   "ops": 726,
+   "disparos": 2.51,
+   "riesgo_atr": 0.16,
+   "dias": 319,
+   "dias_mes": 2.22,
+   "bruto": 0.4045,
+   "costo": 0.8321,
+   "neto": -0.4276,
+   "neto_adverso": -0.703,
+   "sin_senal": -0.7779,
+   "compras": 1.0,
+   "R_mes": -0.5389,
+   "sharpe": -0.44,
+   "ic90": [
+    -1.02,
+    0.08
+   ],
+   "p": 0.9425,
+   "p_placebo": 0.1222,
+   "stops": 0.716,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.3001,
+    "NQ": 0.0178,
+    "RTY": -0.9022,
+    "YM": -0.7854
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": -0.1938,
+    "2015-2021": -0.2907,
+    "2022-2026": -0.7613
+   },
+   "q": 0.9989
+  },
+  "IBS__SESION__GIRO_HONDO_ST05": {
+   "ops": 639,
+   "disparos": 1.61,
+   "riesgo_atr": 0.5,
+   "dias": 281,
+   "dias_mes": 1.95,
+   "bruto": 0.3724,
+   "costo": 0.1205,
+   "neto": 0.252,
+   "neto_adverso": 0.2116,
+   "sin_senal": -0.1353,
+   "compras": 1.0,
+   "R_mes": 0.2795,
+   "sharpe": 0.79,
+   "ic90": [
+    0.39,
+    1.18
+   ],
+   "p": 0.0029,
+   "p_placebo": 0.0025,
+   "stops": 0.283,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.263,
+    "NQ": 0.3963,
+    "RTY": 0.0553,
+    "YM": 0.2052
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2822,
+    "2015-2021": 0.3131,
+    "2022-2026": 0.1678
+   },
+   "q": 0.0218
+  },
+  "IBS__SESION__GIRO_HONDO_ST10": {
+   "ops": 639,
+   "disparos": 1.21,
+   "riesgo_atr": 1.0,
+   "dias": 281,
+   "dias_mes": 1.95,
+   "bruto": 0.1947,
+   "costo": 0.0446,
+   "neto": 0.15,
+   "neto_adverso": 0.1351,
+   "sin_senal": -0.0569,
+   "compras": 1.0,
+   "R_mes": 0.1665,
+   "sharpe": 0.97,
+   "ic90": [
+    0.58,
+    1.36
+   ],
+   "p": 0.0006,
+   "p_placebo": 0.0025,
+   "stops": 0.1,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1737,
+    "NQ": 0.2202,
+    "RTY": 0.0383,
+    "YM": 0.1166
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.1803,
+    "2015-2021": 0.1884,
+    "2022-2026": 0.088
+   },
+   "q": 0.0181
+  },
+  "IBS__SESION__GIRO_HONDO_ESTR": {
+   "ops": 639,
+   "disparos": 2.26,
+   "riesgo_atr": 0.22,
+   "dias": 281,
+   "dias_mes": 1.95,
+   "bruto": 0.5364,
+   "costo": 0.5407,
+   "neto": -0.0042,
+   "neto_adverso": -0.1829,
+   "sin_senal": -0.5065,
+   "compras": 1.0,
+   "R_mes": -0.0047,
+   "sharpe": -0.01,
+   "ic90": [
+    -0.45,
+    0.45
+   ],
+   "p": 0.5089,
+   "p_placebo": 0.0249,
+   "stops": 0.608,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": 0.0414,
+    "NQ": 0.4125,
+    "RTY": -0.3111,
+    "YM": -0.3226
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.1279,
+    "2015-2021": 0.1112,
+    "2022-2026": -0.0157
+   },
+   "q": 0.618
+  },
+  "IBS__SESION__BARRIDA_ST05": {
+   "ops": 729,
+   "disparos": 1.8,
+   "riesgo_atr": 0.5,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.2705,
+   "costo": 0.13,
+   "neto": 0.1405,
+   "neto_adverso": 0.097,
+   "sin_senal": -0.0597,
+   "compras": 1.0,
+   "R_mes": 0.1778,
+   "sharpe": 0.38,
+   "ic90": [
+    -0.1,
+    0.91
+   ],
+   "p": 0.0892,
+   "p_placebo": 0.0349,
+   "stops": 0.351,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1495,
+    "NQ": 0.254,
+    "RTY": -0.0483,
+    "YM": 0.1193
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.299,
+    "2015-2021": 0.1766,
+    "2022-2026": -0.0309
+   },
+   "q": 0.1444
+  },
+  "IBS__SESION__BARRIDA_ST10": {
+   "ops": 729,
+   "disparos": 1.29,
+   "riesgo_atr": 1.0,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.157,
+   "costo": 0.0471,
+   "neto": 0.1099,
+   "neto_adverso": 0.0941,
+   "sin_senal": -0.0215,
+   "compras": 1.0,
+   "R_mes": 0.139,
+   "sharpe": 0.63,
+   "ic90": [
+    0.14,
+    1.15
+   ],
+   "p": 0.0125,
+   "p_placebo": 0.005,
+   "stops": 0.141,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1396,
+    "NQ": 0.1586,
+    "RTY": 0.0127,
+    "YM": 0.081
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.2053,
+    "2015-2021": 0.1309,
+    "2022-2026": 0.0073
+   },
+   "q": 0.0327
+  },
+  "IBS__SESION__BARRIDA_ESTR": {
+   "ops": 729,
+   "disparos": 2.78,
+   "riesgo_atr": 0.08,
+   "dias": 320,
+   "dias_mes": 2.22,
+   "bruto": 0.4952,
+   "costo": 1.5811,
+   "neto": -1.086,
+   "neto_adverso": -1.6125,
+   "sin_senal": -1.3605,
+   "compras": 1.0,
+   "R_mes": -1.3744,
+   "sharpe": -0.76,
+   "ic90": [
+    -1.27,
+    -0.28
+   ],
+   "p": 0.9972,
+   "p_placebo": 0.2419,
+   "stops": 0.859,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -1.2916,
+    "NQ": -0.9792,
+    "RTY": -0.4228,
+    "YM": -1.3814
+   },
+   "anios_pos": "5/21",
+   "por_epoca": {
+    "2008-2014": -1.5694,
+    "2015-2021": -0.6438,
+    "2022-2026": -1.1112
+   },
+   "q": 0.9989
+  },
+  "IBS__SESION__BARRIDA_LARGA_ST05": {
+   "ops": 722,
+   "disparos": 1.78,
+   "riesgo_atr": 0.5,
+   "dias": 315,
+   "dias_mes": 2.19,
+   "bruto": 0.2763,
+   "costo": 0.128,
+   "neto": 0.1483,
+   "neto_adverso": 0.1055,
+   "sin_senal": -0.0612,
+   "compras": 1.0,
+   "R_mes": 0.1859,
+   "sharpe": 0.4,
+   "ic90": [
+    -0.08,
+    0.92
+   ],
+   "p": 0.077,
+   "p_placebo": 0.0224,
+   "stops": 0.35,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1805,
+    "NQ": 0.2233,
+    "RTY": -0.0602,
+    "YM": 0.1567
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.3227,
+    "2015-2021": 0.1548,
+    "2022-2026": -0.0058
+   },
+   "q": 0.1309
+  },
+  "IBS__SESION__BARRIDA_LARGA_ST10": {
+   "ops": 722,
+   "disparos": 1.27,
+   "riesgo_atr": 1.0,
+   "dias": 315,
+   "dias_mes": 2.19,
+   "bruto": 0.1607,
+   "costo": 0.0465,
+   "neto": 0.1142,
+   "neto_adverso": 0.0986,
+   "sin_senal": -0.0227,
+   "compras": 1.0,
+   "R_mes": 0.1432,
+   "sharpe": 0.65,
+   "ic90": [
+    0.16,
+    1.18
+   ],
+   "p": 0.0105,
+   "p_placebo": 0.0175,
+   "stops": 0.136,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1323,
+    "NQ": 0.1541,
+    "RTY": 0.0087,
+    "YM": 0.114
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.2181,
+    "2015-2021": 0.1228,
+    "2022-2026": 0.0178
+   },
+   "q": 0.0298
+  },
+  "IBS__SESION__BARRIDA_LARGA_ESTR": {
+   "ops": 722,
+   "disparos": 2.73,
+   "riesgo_atr": 0.1,
+   "dias": 315,
+   "dias_mes": 2.19,
+   "bruto": 0.3038,
+   "costo": 1.3935,
+   "neto": -1.0897,
+   "neto_adverso": -1.5523,
+   "sin_senal": -1.2525,
+   "compras": 1.0,
+   "R_mes": -1.366,
+   "sharpe": -0.84,
+   "ic90": [
+    -1.36,
+    -0.34
+   ],
+   "p": 0.9983,
+   "p_placebo": 0.3367,
+   "stops": 0.831,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -1.2112,
+    "NQ": -0.9826,
+    "RTY": -0.3863,
+    "YM": -1.5053
+   },
+   "anios_pos": "7/21",
+   "por_epoca": {
+    "2008-2014": -1.1841,
+    "2015-2021": -1.1161,
+    "2022-2026": -0.9841
+   },
+   "q": 0.9989
+  },
+  "IBS__SESION__VWAP_BARATO_ST05": {
+   "ops": 616,
+   "disparos": 1.48,
+   "riesgo_atr": 0.5,
+   "dias": 277,
+   "dias_mes": 1.92,
+   "bruto": 0.2412,
+   "costo": 0.1098,
+   "neto": 0.1314,
+   "neto_adverso": 0.0945,
+   "sin_senal": -0.0851,
+   "compras": 1.0,
+   "R_mes": 0.1405,
+   "sharpe": 0.44,
+   "ic90": [
+    0.03,
+    0.87
+   ],
+   "p": 0.0648,
+   "p_placebo": 0.0274,
+   "stops": 0.376,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1244,
+    "NQ": 0.2562,
+    "RTY": 0.0339,
+    "YM": 0.0593
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": 0.2171,
+    "2015-2021": 0.0863,
+    "2022-2026": 0.1032
+   },
+   "q": 0.116
+  },
+  "IBS__SESION__VWAP_BARATO_ST10": {
+   "ops": 616,
+   "disparos": 1.13,
+   "riesgo_atr": 1.0,
+   "dias": 277,
+   "dias_mes": 1.92,
+   "bruto": 0.1444,
+   "costo": 0.0421,
+   "neto": 0.1023,
+   "neto_adverso": 0.0883,
+   "sin_senal": -0.042,
+   "compras": 1.0,
+   "R_mes": 0.1094,
+   "sharpe": 0.61,
+   "ic90": [
+    0.22,
+    1.03
+   ],
+   "p": 0.0152,
+   "p_placebo": 0.0075,
+   "stops": 0.148,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1259,
+    "NQ": 0.1317,
+    "RTY": 0.0749,
+    "YM": 0.0592
+   },
+   "anios_pos": "17/21",
+   "por_epoca": {
+    "2008-2014": 0.1838,
+    "2015-2021": 0.097,
+    "2022-2026": 0.039
+   },
+   "q": 0.0369
+  },
+  "IBS__DIA__FIJA_SIN": {
+   "ops": 760,
+   "dias": 331,
+   "dias_mes": 2.3,
+   "bruto": 0.1363,
+   "costo": 0.038,
+   "neto": 0.0982,
+   "neto_adverso": 0.0856,
+   "sin_senal": -0.0394,
+   "compras": 1.0,
+   "R_mes": 0.1296,
+   "sharpe": 0.71,
+   "ic90": [
+    0.3,
+    1.14
+   ],
+   "p": 0.0069,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1287,
+    "NQ": 0.1208,
+    "RTY": 0.0128,
+    "YM": 0.0912
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.1381,
+    "2015-2021": 0.1246,
+    "2022-2026": 0.0337
+   },
+   "q": 0.0241
+  },
+  "IBS__DIA__FIJA_ST10": {
+   "ops": 760,
+   "dias": 331,
+   "dias_mes": 2.3,
+   "bruto": 0.0808,
+   "costo": 0.038,
+   "neto": 0.0428,
+   "neto_adverso": 0.0301,
+   "sin_senal": -0.036,
+   "compras": 1.0,
+   "R_mes": 0.0565,
+   "sharpe": 0.31,
+   "ic90": [
+    -0.09,
+    0.73
+   ],
+   "p": 0.1463,
+   "p_placebo": 0.0224,
+   "stops": 0.207,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0761,
+    "NQ": 0.0406,
+    "RTY": 0.0027,
+    "YM": 0.0325
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": 0.0236,
+    "2015-2021": 0.0793,
+    "2022-2026": 0.0244
+   },
+   "q": 0.2163
+  },
+  "IBS__DIA__FIJA_ST05": {
+   "ops": 760,
+   "dias": 331,
+   "dias_mes": 2.3,
+   "bruto": 0.0389,
+   "costo": 0.0761,
+   "neto": -0.0372,
+   "neto_adverso": -0.0625,
+   "sin_senal": -0.0552,
+   "compras": 1.0,
+   "R_mes": -0.049,
+   "sharpe": -0.15,
+   "ic90": [
+    -0.59,
+    0.28
+   ],
+   "p": 0.6958,
+   "p_placebo": 0.419,
+   "stops": 0.528,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": 0.0107,
+    "NQ": 0.0281,
+    "RTY": -0.074,
+    "YM": -0.134
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": -0.0793,
+    "2015-2021": -0.0491,
+    "2022-2026": 0.015
+   },
+   "q": 0.8158
+  },
+  "IBS__DIA__GIRO_ST05": {
+   "ops": 751,
+   "disparos": 1.65,
+   "riesgo_atr": 0.5,
+   "dias": 327,
+   "dias_mes": 2.27,
+   "bruto": 0.2313,
+   "costo": 0.1262,
+   "neto": 0.1051,
+   "neto_adverso": 0.0634,
+   "sin_senal": -0.1403,
+   "compras": 1.0,
+   "R_mes": 0.1371,
+   "sharpe": 0.37,
+   "ic90": [
+    -0.05,
+    0.81
+   ],
+   "p": 0.0965,
+   "p_placebo": 0.0025,
+   "stops": 0.303,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.167,
+    "NQ": 0.1671,
+    "RTY": -0.0562,
+    "YM": 0.0682
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.1103,
+    "2015-2021": 0.1543,
+    "2022-2026": 0.0519
+   },
+   "q": 0.1491
+  },
+  "IBS__DIA__GIRO_ST10": {
+   "ops": 751,
+   "disparos": 1.19,
+   "riesgo_atr": 1.0,
+   "dias": 327,
+   "dias_mes": 2.27,
+   "bruto": 0.1414,
+   "costo": 0.0453,
+   "neto": 0.096,
+   "neto_adverso": 0.081,
+   "sin_senal": -0.0533,
+   "compras": 1.0,
+   "R_mes": 0.1252,
+   "sharpe": 0.7,
+   "ic90": [
+    0.25,
+    1.14
+   ],
+   "p": 0.0071,
+   "p_placebo": 0.0025,
+   "stops": 0.098,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1289,
+    "NQ": 0.1275,
+    "RTY": -0.0027,
+    "YM": 0.0855
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.1146,
+    "2015-2021": 0.1257,
+    "2022-2026": 0.0492
+   },
+   "q": 0.0241
+  },
+  "IBS__DIA__GIRO_ESTR": {
+   "ops": 751,
+   "disparos": 2.16,
+   "riesgo_atr": 0.25,
+   "dias": 327,
+   "dias_mes": 2.27,
+   "bruto": 0.4713,
+   "costo": 0.4437,
+   "neto": 0.0276,
+   "neto_adverso": -0.1187,
+   "sin_senal": -0.5221,
+   "compras": 1.0,
+   "R_mes": 0.036,
+   "sharpe": 0.05,
+   "ic90": [
+    -0.44,
+    0.49
+   ],
+   "p": 0.4363,
+   "p_placebo": 0.0025,
+   "stops": 0.538,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": 0.1557,
+    "NQ": 0.2909,
+    "RTY": -0.3528,
+    "YM": -0.1629
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": -0.1382,
+    "2015-2021": 0.2799,
+    "2022-2026": -0.0635
+   },
+   "q": 0.5705
+  },
+  "IBS__DIA__GIRO_HONDO_ST05": {
+   "ops": 640,
+   "disparos": 1.56,
+   "riesgo_atr": 0.5,
+   "dias": 284,
+   "dias_mes": 1.97,
+   "bruto": 0.2896,
+   "costo": 0.1195,
+   "neto": 0.1701,
+   "neto_adverso": 0.1305,
+   "sin_senal": -0.1716,
+   "compras": 1.0,
+   "R_mes": 0.189,
+   "sharpe": 0.56,
+   "ic90": [
+    0.11,
+    1.01
+   ],
+   "p": 0.0239,
+   "p_placebo": 0.0025,
+   "stops": 0.263,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1799,
+    "NQ": 0.2236,
+    "RTY": -0.012,
+    "YM": 0.2099
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": 0.1528,
+    "2015-2021": 0.267,
+    "2022-2026": 0.0896
+   },
+   "q": 0.0542
+  },
+  "IBS__DIA__GIRO_HONDO_ST10": {
+   "ops": 640,
+   "disparos": 1.17,
+   "riesgo_atr": 1.0,
+   "dias": 284,
+   "dias_mes": 1.97,
+   "bruto": 0.1552,
+   "costo": 0.0445,
+   "neto": 0.1107,
+   "neto_adverso": 0.096,
+   "sin_senal": -0.0708,
+   "compras": 1.0,
+   "R_mes": 0.123,
+   "sharpe": 0.75,
+   "ic90": [
+    0.32,
+    1.19
+   ],
+   "p": 0.0051,
+   "p_placebo": 0.0025,
+   "stops": 0.089,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1208,
+    "NQ": 0.1499,
+    "RTY": 0.0049,
+    "YM": 0.1215
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": 0.1161,
+    "2015-2021": 0.1553,
+    "2022-2026": 0.0617
+   },
+   "q": 0.0241
+  },
+  "IBS__DIA__GIRO_HONDO_ESTR": {
+   "ops": 639,
+   "disparos": 2.04,
+   "riesgo_atr": 0.28,
+   "dias": 284,
+   "dias_mes": 1.97,
+   "bruto": 0.5409,
+   "costo": 0.4225,
+   "neto": 0.1184,
+   "neto_adverso": -0.0199,
+   "sin_senal": -0.5097,
+   "compras": 1.0,
+   "R_mes": 0.1314,
+   "sharpe": 0.2,
+   "ic90": [
+    -0.26,
+    0.67
+   ],
+   "p": 0.2505,
+   "p_placebo": 0.0025,
+   "stops": 0.511,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0563,
+    "NQ": 0.3754,
+    "RTY": -0.3672,
+    "YM": 0.2023
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": 0.0044,
+    "2015-2021": 0.4781,
+    "2022-2026": -0.136
+   },
+   "q": 0.3407
+  },
+  "IBS__DIA__BARRIDA_ST05": {
+   "ops": 716,
+   "disparos": 1.56,
+   "riesgo_atr": 0.5,
+   "dias": 322,
+   "dias_mes": 2.24,
+   "bruto": 0.2469,
+   "costo": 0.118,
+   "neto": 0.1288,
+   "neto_adverso": 0.0897,
+   "sin_senal": -0.1494,
+   "compras": 1.0,
+   "R_mes": 0.1602,
+   "sharpe": 0.53,
+   "ic90": [
+    0.09,
+    1.0
+   ],
+   "p": 0.0335,
+   "p_placebo": 0.0025,
+   "stops": 0.248,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.167,
+    "NQ": 0.1301,
+    "RTY": -0.0672,
+    "YM": 0.1963
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2523,
+    "2015-2021": 0.1277,
+    "2022-2026": 0.0101
+   },
+   "q": 0.0712
+  },
+  "IBS__DIA__BARRIDA_ST10": {
+   "ops": 716,
+   "disparos": 1.16,
+   "riesgo_atr": 1.0,
+   "dias": 322,
+   "dias_mes": 2.24,
+   "bruto": 0.1221,
+   "costo": 0.0434,
+   "neto": 0.0786,
+   "neto_adverso": 0.0642,
+   "sin_senal": -0.0589,
+   "compras": 1.0,
+   "R_mes": 0.0978,
+   "sharpe": 0.67,
+   "ic90": [
+    0.22,
+    1.13
+   ],
+   "p": 0.0101,
+   "p_placebo": 0.0025,
+   "stops": 0.079,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1081,
+    "NQ": 0.0782,
+    "RTY": -0.0266,
+    "YM": 0.1064
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.155,
+    "2015-2021": 0.0847,
+    "2022-2026": -0.0017
+   },
+   "q": 0.0298
+  },
+  "IBS__DIA__BARRIDA_ESTR": {
+   "ops": 716,
+   "disparos": 2.43,
+   "riesgo_atr": 0.14,
+   "dias": 322,
+   "dias_mes": 2.24,
+   "bruto": 0.1876,
+   "costo": 0.9836,
+   "neto": -0.7959,
+   "neto_adverso": -1.121,
+   "sin_senal": -1.1418,
+   "compras": 1.0,
+   "R_mes": -0.9894,
+   "sharpe": -0.91,
+   "ic90": [
+    -1.39,
+    -0.47
+   ],
+   "p": 0.9989,
+   "p_placebo": 0.0798,
+   "stops": 0.676,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.8896,
+    "NQ": -0.6044,
+    "RTY": -0.7712,
+    "YM": -0.9034
+   },
+   "anios_pos": "5/21",
+   "por_epoca": {
+    "2008-2014": -1.2945,
+    "2015-2021": -0.5155,
+    "2022-2026": -0.5959
+   },
+   "q": 0.9989
+  },
+  "IBS__DIA__BARRIDA_LARGA_ST05": {
+   "ops": 570,
+   "disparos": 1.5,
+   "riesgo_atr": 0.5,
+   "dias": 272,
+   "dias_mes": 1.89,
+   "bruto": 0.2896,
+   "costo": 0.113,
+   "neto": 0.1766,
+   "neto_adverso": 0.1394,
+   "sin_senal": -0.148,
+   "compras": 1.0,
+   "R_mes": 0.1747,
+   "sharpe": 0.73,
+   "ic90": [
+    0.31,
+    1.2
+   ],
+   "p": 0.0067,
+   "p_placebo": 0.0025,
+   "stops": 0.239,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1984,
+    "NQ": 0.1433,
+    "RTY": -0.0061,
+    "YM": 0.2914
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.2215,
+    "2015-2021": 0.2057,
+    "2022-2026": 0.1059
+   },
+   "q": 0.0241
+  },
+  "IBS__DIA__BARRIDA_LARGA_ST10": {
+   "ops": 570,
+   "disparos": 1.13,
+   "riesgo_atr": 1.0,
+   "dias": 272,
+   "dias_mes": 1.89,
+   "bruto": 0.1507,
+   "costo": 0.0426,
+   "neto": 0.1081,
+   "neto_adverso": 0.0941,
+   "sin_senal": -0.0608,
+   "compras": 1.0,
+   "R_mes": 0.107,
+   "sharpe": 0.89,
+   "ic90": [
+    0.47,
+    1.34
+   ],
+   "p": 0.0014,
+   "p_placebo": 0.0025,
+   "stops": 0.071,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1262,
+    "NQ": 0.0922,
+    "RTY": -0.0146,
+    "YM": 0.1756
+   },
+   "anios_pos": "17/21",
+   "por_epoca": {
+    "2008-2014": 0.162,
+    "2015-2021": 0.1314,
+    "2022-2026": 0.035
+   },
+   "q": 0.0181
+  },
+  "IBS__DIA__BARRIDA_LARGA_ESTR": {
+   "ops": 570,
+   "disparos": 2.31,
+   "riesgo_atr": 0.17,
+   "dias": 272,
+   "dias_mes": 1.89,
+   "bruto": 0.3789,
+   "costo": 0.8254,
+   "neto": -0.4466,
+   "neto_adverso": -0.7148,
+   "sin_senal": -0.9844,
+   "compras": 1.0,
+   "R_mes": -0.4419,
+   "sharpe": -0.53,
+   "ic90": [
+    -0.96,
+    -0.09
+   ],
+   "p": 0.9656,
+   "p_placebo": 0.0249,
+   "stops": 0.621,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.3541,
+    "NQ": -0.4699,
+    "RTY": -0.6648,
+    "YM": -0.3907
+   },
+   "anios_pos": "6/21",
+   "por_epoca": {
+    "2008-2014": -0.8094,
+    "2015-2021": -0.4332,
+    "2022-2026": -0.123
+   },
+   "q": 0.9989
+  },
+  "IBS__DIA__VWAP_BARATO_ST05": {
+   "ops": 568,
+   "disparos": 1.33,
+   "riesgo_atr": 0.5,
+   "dias": 258,
+   "dias_mes": 1.79,
+   "bruto": 0.2281,
+   "costo": 0.1026,
+   "neto": 0.1255,
+   "neto_adverso": 0.0916,
+   "sin_senal": -0.1271,
+   "compras": 1.0,
+   "R_mes": 0.1237,
+   "sharpe": 0.46,
+   "ic90": [
+    0.03,
+    0.92
+   ],
+   "p": 0.0525,
+   "p_placebo": 0.005,
+   "stops": 0.328,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.1567,
+    "NQ": 0.1649,
+    "RTY": -0.0375,
+    "YM": 0.1469
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": 0.1425,
+    "2015-2021": 0.0807,
+    "2022-2026": 0.1542
+   },
+   "q": 0.0992
+  },
+  "IBS__DIA__VWAP_BARATO_ST10": {
+   "ops": 568,
+   "disparos": 1.06,
+   "riesgo_atr": 1.0,
+   "dias": 258,
+   "dias_mes": 1.79,
+   "bruto": 0.151,
+   "costo": 0.0402,
+   "neto": 0.1108,
+   "neto_adverso": 0.0976,
+   "sin_senal": -0.0604,
+   "compras": 1.0,
+   "R_mes": 0.1093,
+   "sharpe": 0.78,
+   "ic90": [
+    0.37,
+    1.23
+   ],
+   "p": 0.0032,
+   "p_placebo": 0.0025,
+   "stops": 0.118,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1565,
+    "NQ": 0.0991,
+    "RTY": 0.0184,
+    "YM": 0.1286
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.1455,
+    "2015-2021": 0.1147,
+    "2022-2026": 0.0742
+   },
+   "q": 0.0218
+  }
+ }
+}

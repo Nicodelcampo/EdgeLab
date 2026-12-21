@@ -1,0 +1,168 @@
+{
+ "pregunta": "En IBS bajo (reversión), ¿el giro, la barrida o el precio bajo el VWAP superan a la entrada fija con cualquier stop, también en la sesión regular?",
+ "senales": [
+  {
+   "id": "IBS",
+   "senal": "IBS10"
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ],
+  "DIA": [
+   "09:30",
+   "16:35"
+  ]
+ },
+ "variantes": {
+  "FIJA_SIN": {},
+  "FIJA_ST10": {
+   "stop_atr": 1.0
+  },
+  "FIJA_ST05": {
+   "stop_atr": 0.5
+  },
+  "GIRO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO_HONDO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO_HONDO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO_HONDO_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   }
+  },
+  "BARRIDA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "BARRIDA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "BARRIDA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "BARRIDA_LARGA_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   }
+  },
+  "BARRIDA_LARGA_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   }
+  },
+  "BARRIDA_LARGA_ESTR": {
+   "stop_atr": "estructura",
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {
+     "memoria": 360,
+     "espera": 30
+    },
+    "disparos": 3
+   }
+  },
+  "VWAP_BARATO_ST05": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "VWAP_BARATO_ST10": {
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  }
+ }
+}
