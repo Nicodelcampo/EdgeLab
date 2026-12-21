@@ -2080,3 +2080,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Pinning con volumen de opciones del día en vez de interés abierto de la víspera. <!-- cierre:PINNING_QQQ_NQ_20261219 -->
 - **MEDIDO (2026-12-21):** FRANKLIN_QQQ_20261219: Franklin separado por la estructura de plazo de la volatilidad de QQQ: diferencia no distinguible de cero. `franklin_qqq_20261219/RESULTADO.md`. <!-- cierre:FRANKLIN_QQQ_20261219 -->
 - **NO MEDIDO:** El mismo contraste en datos posteriores al forward de Franklin. <!-- cierre:FRANKLIN_QQQ_20261219 -->
+- **MEDIDO (2026-12-21):** CAIDA_FUERTE_REP_20261221: Compra de la sesión CME tras caída fuerte del ES: no replica en REP. `caida_fuerte_rep_20261221/RESULTADO.md`. <!-- cierre:CAIDA_FUERTE_REP_20261221 -->
+- **NO MEDIDO:** Venta o cobertura en caídas largas. <!-- cierre:CAIDA_FUERTE_REP_20261221 -->
+- **NO MEDIDO:** HOLDOUT (sellado, no se abre para una regla que no replicó). <!-- cierre:CAIDA_FUERTE_REP_20261221 -->

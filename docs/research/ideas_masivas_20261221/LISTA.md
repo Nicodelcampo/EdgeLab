@@ -1,8 +1,18 @@
 # Ideas nuevas, rescates y combinaciones (2026-12-21)
 
-Estado: EXPLORACION (lista de trabajo; ninguna idea medida al escribirse).
+Estado: EXPLORACION (lista de trabajo; ver «Avance»).
 
 Ocho agentes: 5 de búsqueda, 2 de combinación y 1 crítico. 88 ideas, 20 aprobadas, 68 descartadas; 20 entradas intradía. Detalle completo en `IDEAS.json`.
+
+## Avance
+
+| Ideas | Resultado | Dónde |
+|---|---|---|
+| 32 | No paga. Su control (caída fuerte del ES) parecía bueno en DESC y no replicó en REP | `rebalanceo_60_40_20261221`, `caida_fuerte_rep_20261221` |
+| 18, 34, 35 | No pagan en DESC | `calendario_miedo_20261221` |
+| 10, 11 | 10 no cubre el costo en DESC; 11 dependía de la 10 y no se corrió | `cierre_forzado_20261221` |
+| 41 | No se corre: dependía de que la 34 diera señal | — |
+| 73, 72, 33, 60, 57, 86, 6, 14, 12, 15, 50, 66, 81 | **Pendientes**, en ese orden | — |
 
 ## Aprobadas, en orden
 

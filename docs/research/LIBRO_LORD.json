@@ -3770,6 +3770,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "CAIDA_FUERTE_SESION": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "caida_fuerte_rep_20261221",
+     "p": 0.6979,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7087,6 +7105,17 @@
    "familia": "S2I_CAIDA_PREVIA_REP",
    "run_id": "s2i_caida_previa_rep_20261220",
    "reservada": true
+  },
+  "CAIDA_FUERTE_SESION::caida_fuerte_rep_20261221": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.6979,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CAIDA_FUERTE_SESION",
+   "run_id": "caida_fuerte_rep_20261221",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7628,6 +7657,24 @@
     "t": 1,
     "familia": "S2I_CAIDA_PREVIA_REP",
     "run_id": "s2i_caida_previa_rep_20261220",
+    "reservada": true
+   }
+  },
+  "CAIDA_FUERTE_SESION::caida_fuerte_rep_20261221": {
+   "familia": "CAIDA_FUERTE_SESION",
+   "reserva_id": "caida_fuerte_rep_20261221",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.6979,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CAIDA_FUERTE_SESION",
+    "run_id": "caida_fuerte_rep_20261221",
     "reservada": true
    }
   }

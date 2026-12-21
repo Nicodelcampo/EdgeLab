@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (114)
+## PISTA_VIVA (113)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,11 +29,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Sólo DESC 2011-2025; REP y HOLDOUT sin leer para esta regla
   - Siguiente: Seguir en papel con VXN; no gastar REP sola (potencia 45 %): confirmar junta la familia de sesión entera si Nico lo decide
   - Evidencia: `docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md`, `docs/research/iv_nasdaq_sesion_20261221/EXPLORACION.md`, `docs/research/prima_iv_sesion_20261221/EXPLORACION.md`
-- **Caída del ES de 16:00 a 16:00 mayor que el 67 % de los movimientos de 250 sesiones: comprar ES, NQ, YM y RTY 18:05 y salir 16:35** (`F-CAIDA-FUERTE-SESION`, 2026-12-21, IDEAS_MASIVAS_20261221)
-  - Efecto: +0,161 R neto por día de señal, 2,8 días/mes, Sharpe 1,15 (0,91 con stop 1,5 ATR), placebo 0,003, 4/4 índices, 18/21 años; +0,142 R desde 2022. Pariente de IBS (correlación mensual 0,43); elegida entre 97 variantes
-  - Dónde: Sólo DESC 2008-2026; REP y HOLDOUT sin leer para esta regla
-  - Siguiente: Candidata a pre-registrar para REP (potencia 82 %, 43 % con la mitad del efecto); la lectura la decide Nico
-  - Evidencia: `docs/research/caida_fuerte_20261221/EXPLORACION.md`, `docs/research/huida_al_refugio_20261221/EXPLORACION.md`, `docs/research/rebalanceo_compras_20261221/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -1400,7 +1395,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (165)
+## NO_REPETIR (166)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1424,6 +1419,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC, 57 variantes
   - Siguiente: No repetir; lo que quedó vivo es F-CAIDA-FUERTE-SESION
   - Evidencia: `docs/research/rebalanceo_60_40_20261221/EXPLORACION.md`, `docs/research/calendario_miedo_20261221/EXPLORACION.md`, `docs/research/cierre_forzado_20261221/EXPLORACION.md`
+- **Caída del ES de 16:00 a 16:00 mayor que el 67 % de los movimientos de 250 sesiones: comprar ES, NQ, YM y RTY 18:05 y salir 16:35** (`F-CAIDA-FUERTE-SESION-NO-REPLICA`, 2026-12-21, CAIDA_FUERTE_REP_20261221)
+  - Efecto: DESC 0,1729 R, Sharpe 1,12; REP −0,0568 R, Sharpe −0,26, p 0,6979. Con stop y sin los días de IBS también pierde en REP
+  - Dónde: caida_fuerte_rep_20261221; HOLDOUT sin abrir
+  - Siguiente: No repetir ni ajustar umbral, filtro o stop mirando REP; tampoco sumarla a la canasta de sesión entera
+  - Evidencia: `docs/research/caida_fuerte_rep_20261221/RESULTADO.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)

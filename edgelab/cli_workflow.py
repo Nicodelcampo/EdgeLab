@@ -95,7 +95,7 @@ def cmd_inicio(dias: int = 60) -> int:
         for e in s[:5]: print(f"  {e['fecha']} {e['id']} -> {e['siguiente'][:150]}")
     from edgelab.research.encaje import resumen
     print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
-    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> explorar | confirmar -> cerrar --commit. Plan y traspaso: docs/FRENTES_20261221.md. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
     return 0
 
 

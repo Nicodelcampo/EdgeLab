@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION (sólo DESC; nada confirmado). Medido con `python -m edgelab explorar caida_fuerte_20261221`; tabla en `TABLA.md`.
 
+> **Leída en REP el 2026-12-21: NO REPLICA** (−0,057 R, p 0,70; `caida_fuerte_rep_20261221`). Lo de abajo es lo que se vio en DESC antes de leer; las canastas que la incluyen tampoco valen.
+
 **Regla:** si el ES cayó de 16:00 a 16:00 y esa caída supera el 67 % de los movimientos (subas y bajas) de las 250 sesiones previas, comprar ES, NQ, YM y RTY a las 18:05 y salir a las 16:35.
 
 - **Cómo apareció:** era el control de la idea del rebalanceo 60/40 (`rebalanceo_60_40_20261221`) y le ganó. El bono casi no agrega (`huida_al_refugio_20261221`).
@@ -21,4 +23,4 @@ Estado: EXPLORACION (sólo DESC; nada confirmado). Medido con `python -m edgelab
 - La reversión de un día es conocida; la novedad es la forma de medirla y la sesión entera.
 - Costo a las 18:05: el spread de M2K a esa hora es 3,6 ticks contra 1,8 de día (`spread_no_equity_20261217`). Suma cerca de un tick por operación; no cambia la conclusión.
 
-**Qué sigue:** es candidata a confirmar. REP tiene 42 meses y potencia de 82 % si el efecto es el medido y 43 % si es la mitad. Gastar esa lectura lo decide Nico.
+**Qué sigue:** nada. Cerrada por la lectura de REP.
