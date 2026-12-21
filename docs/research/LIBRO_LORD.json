@@ -3734,6 +3734,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "MACRO_INTRADIA_LIMPIA7P": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "REP confirmatorio macro_intradia_limpia7p_20261220",
+     "p": 0.248,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7029,6 +7047,17 @@
    "familia": "CRIPTO_ID17_VOL_RATIO",
    "run_id": "cripto_id17_vol_ratio_20261220",
    "reservada": true
+  },
+  "MACRO_INTRADIA_LIMPIA7P::macro_intradia_limpia7p_20261220": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.248,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "MACRO_INTRADIA_LIMPIA7P",
+   "run_id": "macro_intradia_limpia7p_20261220",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7534,6 +7563,24 @@
     "t": 1,
     "familia": "CRIPTO_ID17_VOL_RATIO",
     "run_id": "cripto_id17_vol_ratio_20261220",
+    "reservada": true
+   }
+  },
+  "MACRO_INTRADIA_LIMPIA7P::macro_intradia_limpia7p_20261220": {
+   "familia": "MACRO_INTRADIA_LIMPIA7P",
+   "reserva_id": "macro_intradia_limpia7p_20261220",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.248,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "MACRO_INTRADIA_LIMPIA7P",
+    "run_id": "macro_intradia_limpia7p_20261220",
     "reservada": true
    }
   }

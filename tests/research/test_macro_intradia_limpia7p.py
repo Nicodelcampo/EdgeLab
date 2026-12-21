@@ -31,6 +31,13 @@ def test_stop_conservador_barra_m1():
     assert p1.loc[20250203] == -150.0
     assert p2.loc[20250203] == -150.0
 
+    # Caso sin stop: valida aritmética exacta 1× y 2× costo
+    df_ok = df.copy()
+    df_ok["low"] = [999.0] * 6
+    p1_ok, p2_ok = L7.simular_todas_sesiones_pata(df_ok, "RTH_OPEN", costo_base_pts=1.0, valor_punto_usd=5.0, stop_usd=150.0)
+    assert p1_ok.loc[20250203] == (1012.0 - 1000.0) * 5.0 - 5.0
+    assert p2_ok.loc[20250203] == (1012.0 - 1000.0) * 5.0 - 10.0
+
 
 def test_evaluar_bloques_aisla_desc_rep_sin_embargo_holdout():
     fechas = pd.bdate_range("2022-01-03", "2026-09-30")
