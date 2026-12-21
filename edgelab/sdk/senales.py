@@ -33,7 +33,7 @@ def minuto(hhmm: str) -> int:
 @dataclass
 class Mercado:
     sym: str; ses: np.ndarray; bloque: np.ndarray; contigua: np.ndarray; empalme: np.ndarray
-    O: np.ndarray; H: np.ndarray; L: np.ndarray; C: np.ndarray; S: pd.DataFrame
+    O: np.ndarray; H: np.ndarray; L: np.ndarray; C: np.ndarray; S: pd.DataFrame; V: np.ndarray | None = None
 
     def col(self, m: int) -> int: return m - M0
 
@@ -55,8 +55,8 @@ class Mercado:
 def cargar(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado:
     S, D = sesiones_y_velas_nt8(sym, bloques); m = D.m.to_numpy(); m = np.where(m >= 1080, m - 1440, m); f = D.f.to_numpy()
     ok = m - M0 < COLUMNAS_MIN; i, j = np.searchsorted(S.index.to_numpy(), f[ok]), (m - M0)[ok]; X = {}
-    for k in "ohlc": X[k] = np.full((len(S), COLUMNAS_MIN), np.nan); X[k][i, j] = D[k].to_numpy(float)[ok]
-    return Mercado(sym, S.index.to_numpy(np.int64), S.blq.to_numpy(str), S.contigua.to_numpy(bool), S.empalme.to_numpy(bool), X["o"], X["h"], X["l"], X["c"], S)
+    for k in ("o", "h", "l", "c", *(("v",) if "v" in D else ())): X[k] = np.full((len(S), COLUMNAS_MIN), np.nan); X[k][i, j] = D[k].to_numpy(float)[ok]
+    return Mercado(sym, S.index.to_numpy(np.int64), S.blq.to_numpy(str), S.contigua.to_numpy(bool), S.empalme.to_numpy(bool), X["o"], X["h"], X["l"], X["c"], S, X.get("v"))
 
 
 def _cboe() -> pd.DataFrame:

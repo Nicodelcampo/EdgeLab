@@ -1,9 +1,12 @@
 """Motor de fichas: una campaña intradía es una ficha (señal, mercados, ventana, entrada, stop), no un script.
 
-Ficha: {"id", "senal", "parametros"?, "mercados"?, "ventana": ["18:05", "03:00"], "entrada"?: {"limite_atr": 0.25}, "stop_atr"?: 1.5,
+Ficha: {"id", "senal", "parametros"?, "mercados"?, "ventana": ["18:05", "03:00"], "entrada"?: {"limite_atr": 0.25} | {"disparador": "barrida", "parametros"?,
+"disparos"?: 1, "hasta"?: "15:00"}, "stop_atr"?: 1.5 | "estructura", "objetivo_r"?: 2,
 "condicion"?: {"ventana": ["18:05", "03:00"], "signo": -1}, "unidad"?: "atr20" | "iv" | "sd120", "salida"?: "apertura" | "cierre", "tolerancia"?: 15,
 "relleno"?: "conservador" | "historico", "empalme"?: "excluye" | "incluye"}. Entra en la apertura de la primera vela de la ventana y sale en la
 apertura de la vela del final. `conservador`: el stop con hueco sale en la apertura y el límite exige que el precio lo atraviese.
+Con disparador (`edgelab.sdk.disparadores`) entra en la vela siguiente a la condición, hasta `disparos` veces por sesión y de a una; las del mismo
+día se suman en una fila y el día sin disparo no opera (comparar por R al mes, no por operación). 1 R es la distancia al stop; sin stop, la unidad.
 
 EXPLORAR (`explorar`): sólo DESC, muchas fichas por corrida, sin pre-registro. CONFIRMAR (`confirmar`): las mismas fichas por `regla_fija.correr`.
 Cada ficha medida deja su huella en docs/research/FICHAS_MEDIDAS.jsonl: así se sabe qué se miró y no se vuelve a medir."""
@@ -24,13 +27,14 @@ import numpy as np
 import pandas as pd
 
 from edgelab import costos
+from edgelab.sdk import disparadores as DI
 from edgelab.sdk import regla_fija as RF
 from edgelab.sdk.senales import MICRO, SENALES, Mercado, cargar, minuto, movimiento_implicito
 from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
-CAMPOS = {"id", "senal", "parametros", "mercados", "ventana", "entrada", "stop_atr", "condicion", "unidad", "salida", "tolerancia", "relleno", "empalme"}
-DEFECTO = dict(parametros={}, entrada=None, stop_atr=None, condicion=None, unidad="atr20", salida="apertura", tolerancia=15, relleno="conservador", empalme="excluye")
+CAMPOS = {"id", "senal", "parametros", "mercados", "ventana", "entrada", "stop_atr", "objetivo_r", "condicion", "unidad", "salida", "tolerancia", "relleno", "empalme"}
+DEFECTO = dict(parametros={}, entrada=None, stop_atr=None, objetivo_r=None, condicion=None, unidad="atr20", salida="apertura", tolerancia=15, relleno="conservador", empalme="excluye")
 
 
 def completar(f: dict[str, Any]) -> dict[str, Any]:
@@ -39,12 +43,16 @@ def completar(f: dict[str, Any]) -> dict[str, Any]:
     if not a < b: raise ValueError(f"{x['id']}: ventana vacía")
     if a < s.desde: raise ValueError(f"{x['id']}: la señal {f['senal']} recién se conoce en el minuto {s.desde}")
     if x["condicion"] and minuto(x["condicion"]["ventana"][1]) > a: raise ValueError(f"{x['id']}: la condición termina después de la entrada")
+    en = x["entrada"] or {}
+    if set(en) not in (set(), {"limite_atr"}) and not ({"disparador"} <= set(en) <= {"disparador", "parametros", "disparos", "hasta"} and en["disparador"] in DI.DISPARADORES): raise ValueError(f"{x['id']}: entrada desconocida {en}")
+    if "disparador" not in en and (x["stop_atr"] == "estructura" or x["objetivo_r"]): raise ValueError(f"{x['id']}: stop de estructura y objetivo sólo van con disparador")
+    if "disparador" in en and (x["unidad"] == "sd120" or x["relleno"] != "conservador" or x["salida"] != "apertura"): raise ValueError(f"{x['id']}: el disparador va con salida en apertura, relleno conservador y unidad en puntos")
     return x
 
 
 def huella(f: dict[str, Any]) -> str:
     """Identidad de lo que se mide, sin el nombre: dos fichas iguales dan la misma huella."""
-    return hashlib.sha256(json.dumps({k: v for k, v in completar(f).items() if k != "id"}, sort_keys=True).encode()).hexdigest()[:12]
+    return hashlib.sha256(json.dumps({k: v for k, v in completar(f).items() if k != "id" and not (k == "objetivo_r" and v is None)}, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def expandir(lote: dict[str, Any]) -> list[dict[str, Any]]:
@@ -88,6 +96,7 @@ def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None) -> p
     val &= hay & np.isfinite(u) & (u > 0); j = np.arange(ancho)[None, :]; dentro = (j >= e[:, None]) & (j < fin[:, None]); cons = f["relleno"] == "conservador"
     if f["condicion"]:
         ca, cb = (minuto(h) for h in f["condicion"]["ventana"]); r0 = _retorno(M, ca, cb, tol); val &= np.isfinite(r0) & (np.sign(r0) == f["condicion"]["signo"])
+    if f["entrada"] and "disparador" in f["entrada"]: return _con_disparador(M, f, lado, act, val, u, i0, i0 + fin, px, c1, c2)
     if f["entrada"]:
         lim = pe - f["entrada"]["limite_atr"] * u; T = dentro & ((lo < lim[:, None]) if cons else (lo <= lim[:, None])); val &= T.any(1); e = T.argmax(1); pe = lim; dentro &= j >= e[:, None]
     riesgo = u * (f["stop_atr"] or 1.0); toca = np.zeros(n, bool); peor = np.where(dentro & np.isfinite(lo), lo, np.inf).min(1) if f["unidad"] != "sd120" else np.zeros(n)
@@ -97,6 +106,16 @@ def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None) -> p
     bruto, c1, c2 = (salida - pe) / riesgo, c1 * k1 / riesgo, c2 * k2 / riesgo
     return pd.DataFrame(dict(fecha=M.ses, bloque=M.bloque, mercado=M.sym, clase=np.where(act, "EVENTO", "NADA"), lado=lado, unidad=u, bruto=bruto, costo=c1,
                              R=bruto - c1, R_adv=bruto - c2, stop=toca, mae=np.maximum(0.0, (pe - peor) / riesgo)))[val].reset_index(drop=True)
+
+
+def _con_disparador(M: Mercado, f: dict[str, Any], lado, act, val, u, i0: int, fin, px, c1: float, c2: float) -> pd.DataFrame:
+    en = f["entrada"]; g = lado[:, None]; w = int(fin.max()) + 1; O, C = g * M.O[:, :w], g * M.C[:, :w]; H, L = np.where(g > 0, M.H[:, :w], -M.L[:, :w]), np.where(g > 0, M.L[:, :w], -M.H[:, :w])
+    V = M.V[:, :w] if M.V is not None else np.full(O.shape, np.nan); D, S = DI.DISPARADORES[en["disparador"]](DI.Sesion(O, H, L, C, V, i0, u), **en.get("parametros", {}))
+    hasta = M.col(minuto(en["hasta"])) if en.get("hasta") else w; est = f["stop_atr"] == "estructura"
+    x = DI.ejecutar(np.ascontiguousarray(D), np.ascontiguousarray(S), O, L, H, u, i0, hasta, fin.astype(np.int64), lado * px, val, 0.0 if est else float(f["stop_atr"] or 0), est, float(f["objetivo_r"] or 0), int(en.get("disparos", 1)), 0.05, 1.5)
+    i = x[:, 0].astype(int); r = x[:, 5]; T = pd.DataFrame(dict(i=i, bruto=(x[:, 4] - x[:, 3]) / r, costo=c1 / r, adv=c2 / r, stop=x[:, 6], mae=(x[:, 3] - x[:, 7]) / r, riesgo=r)); T = T.groupby("i").agg(bruto=("bruto", "sum"), costo=("costo", "sum"), adv=("adv", "sum"), stop=("stop", "mean"), mae=("mae", "max"), riesgo=("riesgo", "mean"), disparos=("bruto", "size")); i = T.index.to_numpy()
+    return pd.DataFrame(dict(fecha=M.ses[i], bloque=M.bloque[i], mercado=M.sym, clase=np.where(act[i], "EVENTO", "NADA"), lado=lado[i], unidad=u[i], bruto=T.bruto.to_numpy(), costo=T.costo.to_numpy(), R=(T.bruto - T.costo).to_numpy(),
+                             R_adv=(T.bruto - T.adv).to_numpy(), stop=T.stop.to_numpy(), mae=T.mae.to_numpy(), disparos=T.disparos.to_numpy(), riesgo_atr=(T.riesgo.to_numpy() / u[i])))
 
 
 def _un_mercado(sym: str, F: list[dict[str, Any]], bloques: tuple[str, ...]) -> list[tuple[str, pd.DataFrame]]:
@@ -124,7 +143,8 @@ def medir_canasta(O: pd.DataFrame, semilla: int = 20261221, reps: int = 400) -> 
     m = pd.Series((V * E).sum(1) / n).groupby(me).sum().reindex(meses).to_numpy(float); sh, ic = sharpe_ic90_bloques(m, seed=semilla); rng = np.random.default_rng(semilla); obs = float(x.R.mean()); pl = []
     for k in rng.integers(10, len(E) - 10, reps): w = np.roll(E, int(k), 0) & hay; pl.append(((G * np.roll(D, int(k), 0) - C) * w).sum() / max(int(w.sum()), 1))
     r = lambda v, d=4: round(float(v), d); por = x.groupby("mercado").R.mean(); ep = RF.por_epoca(x); anio = pd.Series((V * E).sum(1) / n).groupby(R.index.to_numpy() // 10000).sum()
-    return dict(ops=len(x), dias=int(E.any(1).sum()), dias_mes=r(E.any(1).sum() / len(meses), 2), bruto=r(x.bruto.mean()), costo=r(x.costo.mean()), neto=r(obs), neto_adverso=r(x.R_adv.mean()),
+    mas = dict(disparos=r(x.disparos.mean(), 2), riesgo_atr=r(x.riesgo_atr.mean(), 2)) if "disparos" in x else {}
+    return dict(ops=len(x), **mas, dias=int(E.any(1).sum()), dias_mes=r(E.any(1).sum() / len(meses), 2), bruto=r(x.bruto.mean()), costo=r(x.costo.mean()), neto=r(obs), neto_adverso=r(x.R_adv.mean()),
                 sin_senal=r(z.R.mean()) if len(z) else None, compras=r((x.lado > 0).mean(), 2), R_mes=r(m.mean()), sharpe=r(sh, 2), ic90=[r(v, 2) for v in ic], p=r(bootstrap_p_mensual(m, seed=semilla)),
                 p_placebo=r((1 + (np.array(pl) >= obs).sum()) / (reps + 1)), stops=r(x.stop.mean(), 3), mercados_pos=f"{int((por > 0).sum())}/{n}", por_mercado={k: r(v) for k, v in por.items()},
                 anios_pos=f"{int((anio > 0).sum())}/{len(anio)}", por_epoca={k: v["neto"] for k, v in ep.items()})
@@ -145,10 +165,10 @@ def ya_medidas(idea: str, ruta: Path | None = None, tope: int = 12) -> list[str]
 
 
 def _tabla(filas: Iterable[tuple[str, dict[str, Any]]]) -> str:
-    L = ["| Ficha | Días/mes | Bruto | Costo | Neto | Sin señal | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    L = ["| Ficha | Días/mes | Bruto | Costo | Neto | Sin señal | R/mes | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for k, x in filas:
-        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | |"); continue
-        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
+        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | | |"); continue
+        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['R_mes']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
     return "\n".join(L)
 
 

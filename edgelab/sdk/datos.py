@@ -155,6 +155,7 @@ def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -
     ix = pd.DatetimeIndex(M.index)
     D = pd.DataFrame(dict(t=ix, f=CC.fecha_operativa(ix), m=np.asarray(ix.hour * 60 + ix.minute), o=M.o.to_numpy(float),
                           h=M.h.to_numpy(float), l=M.l.to_numpy(float), c=M.c.to_numpy(float)))
+    if "v" in M: D["v"] = M.v.to_numpy(float)
     return S, D
 
 
