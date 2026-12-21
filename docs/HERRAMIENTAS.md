@@ -999,7 +999,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/senales_nt8.py` | Señales de una regla congelada para NT8 Market Replay (`nt8/strategies/EdgeLabSignalReplay.cs`) y comparación de llenados. |
 | `tools/sim_concentracion_20261211.py` | ¿Conviene sumar la regla de concentración de Nullius («sin el 5 % mejor no gana → frágil») a la lectura de EdgeLab? |
 | `tools/simulador_challenges_propfirm.py` | Simulador y Optimizador Monte Carlo de Challenges de Cuentas Fondeadas (`tools/simulador_challenges_propfirm.py`, 2026-10-29). |
-| `tools/sincronizar_contexto_ia.py` | §2.1 — Sincroniza AGENTS.md, CLAUDE.md, GEMINI.md y espeja .agents/skills <-> .claude/skills. |
+| `tools/sincronizar_contexto_ia.py` | §2.1 — Sincroniza AGENTS.md, CLAUDE.md, GEMINI.md y espeja .agents/skills <-> .claude/skills. El texto está en `config/instrucciones_agentes.md`. |
 | `tools/sizing_cartera_pilares_20261213.py` | Dimensionamiento Monte Carlo (block bootstrap), supervivencia prop-firm y plan e-proceso |
 | `tools/som_seguimiento.py` | SessionOpenMomentum (celda sin_finde) en datos no vistos: holdout (ACTA_HOLDOUT_SOM.md) y forward bajo demanda. |
 | `tools/som_transfer.py` | SOM en la apertura propia de otros mercados (docs/research/som_transfer_20261117/PREREGISTRO.md): RTY 09:30, GC 08:20, 6E 03:00 NY. |

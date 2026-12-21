@@ -1,51 +1,55 @@
-# EdgeLab — Contexto Maestro Unificado de Sesión
+# EdgeLab — Instrucciones de trabajo (Claude, Codex y Gemini)
 
-> **North Star (`docs/NORTH_STAR.md`)** · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
-> **Snapshot vivo (<=150 líneas):** `docs/ESTADO_VIVO.md` · **SDK 1 página:** `docs/SDK_QUICKSTART.md` · **Recursos:** `docs/RECURSOS_EDGELAB.md`.
-> **Estado y pendientes:** `docs/ESTADO_Y_PENDIENTES.md`.
-> **Protocolo completo:** `docs/research/LEER_ANTES_DE_CADA_CORRIDA.md` · **Guardas K:** `docs/research/ERRORES_Y_GUARDAS_AGENTE_DEBIAN_20261026.md`.
-> **Cartera operativa:** `docs/cartera/EDGES_PROBABLES.md` · **Datasets locales:** `config/datasets_locales.json`.
-> **Rama viva:** `foundation/f0b-compatibility-probe` (siempre `git fetch` + integrar cambios antes de `push`).
+> **North Star** `docs/NORTH_STAR.md` · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
+> **Rama viva:** `foundation/f0b-compatibility-probe` (`git fetch` e integrar antes de `push`).
+> **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
+> Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 
-## 1. Objetivo y Enmiendas Vigentes
-Encontrar edges **netos**, **válidos fuera de muestra**, **robustos estadísticamente** y **ejecutables** en cuentas reales:
-1. **HOLDOUT-A4 (`edgelab/holdout.py`):** frontera sellada única `2026-10-01 (20261001)` (`TERMINAL` prohibido para agentes).
-2. **HOLDOUT-A5 / A6:** partición intercalada `7 DESC / 2 REP / 3 HOLDOUT`; una sola apertura por familia (`registrar_apertura_a6`).
-3. **LECTURA-A1 y MDE-A1:** todo resultado responde `Pregunta 1:` (BH neto) y `Pregunta 2:` (placebos); potencia declarada antes (`MDE80` no bloquea confirmación).
+## 1. Objetivo y prioridad
+Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
+**Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.
 
-## 2. Reutilización Obligatoria (`edgelab.sdk` y CLI `python -m edgelab`)
-- **NO reescribir** cargadores NT8/Dukascopy/VIX, bootstrap, BH ni plantillas: importar siempre `edgelab.sdk` (`cartera`, `cierre_campana`, `costos_swap`, `datos`, `gobernanza`, `indicadores`, `regla_fija`, `stats`).
-- **Cadena estándar obligatoria** (`docs/research/CADENA_DE_CORRIDA.md`): `tools/tablas.py` (`edgelab/research/tablas.py`, `ejecucion.py`), `tools/antecedentes.py`, `tools/cierre.py`.
-- **Costos canónicos (`K33/K34/K66`):** `edgelab/costos.py` (`config/costos/costos_canonicos.json`), incluyendo `swap_overnight_r()` y `carry_anual_venue()`.
-- **EdgeLab hace el trabajo mecánico; el agente aporta hipótesis, criterio y lectura.** Si un paso se repite a mano, se extiende el CLI en vez de escribir otro script suelto.
-- **CLI único del flujo (lista viva: `python -m edgelab --help`):**
-  - `python -m edgelab inicio` (**primer comando de cada sesión**: qué requiere atención, campañas sin cerrar, pistas vivas)
-  - `python -m edgelab buscar "<idea>" [--familia <FAM>]` (antecedentes + índice FTS5 + código que ya lo hace; antes de proponer o programar)
-  - `python -m edgelab indexar-investigacion [--build] [--audit] [--query "<texto>"]` (índice FTS5/BM25 local `docs/research/research_index.sqlite`, sin sellados)
-  - `python -m edgelab encaje --cuenta <c> --ops-mes <n> [--ops-rep <m>]` (filtro previo contra `config/necesidades.json`)
-  - `python -m edgelab contexto-ideas --write` (regenera `docs/research/CONTEXTO_PARA_PROPONER.md` con `NO_REPETIR` y pistas vivas)
-  - `python -m edgelab triage <propuesta.json> [--write]` (encaje + choques `NO_REPETIR` de una tanda externa antes de gastar pruebas)
-  - `python -m edgelab m1-a-parquet <SYM...>` (convierte descarga M1 por contrato de NT8 a parquet canónico líder sin sellado)
-  - `python -m edgelab doctor-datos` (audita `config/datasets_locales.json` sin abrir sellados)
-  - `python -m edgelab recursos` (mapa rápido + `docs/RECURSOS_EDGELAB.md`)
-  - `python -m edgelab potencia --t <t DESC> --meses <meses DESC> --desde AAAA-MM` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)
-  - `python -m edgelab movimiento SI:GC --ventana 10:00-15:55` (antes de pre-registrar una idea intradía: movimiento contra costo de un mercado o un par; no mira ganancias ni gasta pruebas)
-  - `python -m edgelab nueva-campana <id> --familia <FAM> --idea "..."`
-  - `python -m edgelab bloquear <id> --familia <FAM> --n-pruebas <k> [--shard]` (usa `--shard` en ramas paralelas para evitar conflictos en `TRIAL_REGISTRY_GLOBAL.jsonl`)
-  - `python -m edgelab puerta <id> [--modulo <mod>]` (puerta previa a la corrida)
-  - Reglas fijas: la herramienta de la campaña sólo arma las operaciones; `edgelab.sdk.regla_fija.correr` mide, decide y guarda (ejemplo: `tools/valor_relativo_intradia_20261217.py`)
-  - `python -m edgelab cuenta <serie.csv> --col <neto> --minimo <min_dia> --plan <PLAN>` (cuentas prop por saldo: HyroTrader, FTMO; no escribir otro simulador)
-  - `python -m edgelab cerrar <id> --commit` (el agente completa `LECTURA.json` citando `{{ruta/del/json}}`; EdgeLab arma `RESULTADO.md`, factor, MEDIDO/NO MEDIDO, índices, tests y commit)
-  - `python -m edgelab auditar <archivo>`
+## 2. Dos carriles
+| | **EXPLORAR** (por defecto) | **CONFIRMAR** (sólo lo nominado) |
+|---|---|---|
+| Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
+| Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
+| Antes | `buscar "<idea>"` y una frase con el mecanismo | pre-registro, `potencia`, `bloquear`, `puerta` |
+| Medir | muchas variantes por corrida, con `edgelab.sdk.regla_fija.medir` o `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
+| Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
+| Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
 
-## 3. Reglas Duras de Código e Integridad (CI)
-- **Entorno:** `.venv` sobre `requirements/core-bridge-dev.lock`. Prohibido importar `matplotlib`, `scipy` o `requests` en `edgelab/` o `tools/` (todo gráfico va en `viz/`).
-- **Cero defaults ligados a constantes MAYÚSCULAS** (`test_parametros_por_defecto.py`) y cero funciones llamadas `simular*`/`_sim*` sin calibración K28.
-- **Cero copias duplicadas** (`tools/existente.py catalogo --write` y `tests/test_existente.py`).
-- **Todo `RESULTADO*.md` nuevo** exige `Frecuencia:`, `Lectura en dos preguntas:` y registro en `docs/research/FACTORES.jsonl` + `config/modules.json` si añade módulos en `edgelab/`.
+- **Explorar no lleva** pre-registro, actas, tabla de guardas ni cierre completo. Tampoco permite decir «confirmado»: lo que sale es una pista.
+- **Pasa a confirmar** lo que en DESC gana neto, le gana a su placebo, se sostiene en más de un período o mercado y tiene potencia razonable. Si no tiene potencia, se junta con su familia o va a papel; no se gasta la lectura.
+- **Una idea floja no se remata con más controles:** se anota en una línea y se pasa a la siguiente. Una variante buena se indaga antes de descartarla.
+- Los protocolos largos (`docs/research/LEER_ANTES_DE_CADA_CORRIDA.md`, `CADENA_DE_CORRIDA.md`, guardas K) valen para CONFIRMAR. Si chocan con esta sección, manda esta sección.
 
-## 4. Cartera Operativa Vigente y Ejecución (`Núcleo 3P Confirmado`)
-- **Núcleo 3P (`HOLDOUT A5 Sh = 3,07`, `N_eff = 2,71`):** `IBS_US2 (YM+RTY)` + `TEMPORADA_INTL4 (DAX/CAC/JPN/AUS)` + `CRIPTO_COMBO (1D+4H neutral)`.
-- **Venues recomendados:** `IBKR ETFs 1x Cash + SGOV + Lighter Post-Only` (`$10k–$75k`) o `IBKR Micro Futuros + SGOV + Lighter` (`>= $75k+`). Evitar CFDs largos (`-6,65%/año` swap) y props intradía (`sin overnight`).
-- **Boleta operativa diaria:** `python tools/boleta_diaria_nucleo3p.py --capital <USD> --modo <etf|futuros> --fecha <AAAAMMDD>` (`edgelab/live_swing/`).
-- **Cierre obligatorio:** `python tools/cierre.py` antes de todo commit.
+## 3. Lo que nunca se saltea, en ningún carril
+Son pocas y evitan casi todos los falsos positivos:
+1. **Nada de futuro:** cada decisión usa sólo velas ya cerradas y datos ya publicados a esa hora.
+2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar.
+3. **Costos reales:** bruto y neto juntos, sólo con `edgelab/costos.py`.
+4. **Contra qué se compara:** siempre un placebo o control con la misma exposición.
+5. **Contar lo que se miró:** el mejor de 200 no se presenta como si fuera el único.
+6. **Confirmar en datos que no eligieron la regla**, con `Pregunta 1` (¿gana neto?) y `Pregunta 2` (¿de dónde sale?).
+
+## 4. Cuándo sí revisar a fondo
+Sólo si: (a) el resultado es demasiado bueno; (b) contradice algo ya medido; (c) está por gastar REP u HOLDOUT, ir a cartera o a dinero real; (d) se toca código compartido (`edgelab/`, costos, datos, holdout).
+Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión se anota y no frena. Uno que sí la cambia se corrige en la fuente y se propaga (`config/errores_afectados.json`).
+
+## 5. El repo hace el trabajo mecánico
+El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
+- `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
+- `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
+- `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
+- `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.
+- Datos, indicadores, estadística y evaluación salen de `edgelab.sdk`. Grillas y eventos, de `tools/tablas.py`. Lista completa: `python -m edgelab --help`.
+
+## 6. Reglas de código (las vigila el CI)
+- `.venv` con `requirements/core-bridge-dev.lock`. Sin `matplotlib`, `scipy` ni `requests` en `edgelab/` y `tools/` (los gráficos van en `viz/`).
+- Sin parámetros por defecto atados a constantes en MAYÚSCULAS, sin funciones duplicadas y sin `simular*`/`_sim*` sin calibrar.
+- Módulo nuevo en `edgelab/`: registrarlo en `config/modules.json`. `RESULTADO*.md` nuevo: `Frecuencia:`, `Lectura en dos preguntas:` y su factor.
+- `tools/cierre.py` completo antes de `push` o de confirmar; en commits de exploración alcanza `--rapido`.
+
+## 7. Cartera vigente
+Núcleo 3P confirmado, swing y con capital propio: `IBS_US2` + `TEMPORADA_INTL4` + `CRIPTO_COMBO` (detalle en `docs/cartera/EDGES_PROBABLES.md`; boleta con `tools/boleta_diaria_nucleo3p.py`). Las cuentas prop intradía necesitan otras patas, planas antes del cierre. El dinero real lo decide Nico.
