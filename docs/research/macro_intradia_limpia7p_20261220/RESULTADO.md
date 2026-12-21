@@ -18,7 +18,7 @@ Veredicto: **NO_CONFIRMA_REP** (mantiene signo positivo `1×` y `2×` costo y ro
 | `p_simes` (`p_mes` unilateral `REP`) | `0.248` |
 | Rechazo | `false` |
 
-## Lectura en dos preguntas
+## Lectura en dos preguntas:
 
 Pregunta 1: en la lectura única confirmatoria de `REP` (`395` sesiones, `19` meses calendario A5 con actividad, `168` ops), la cartera congelada de 7 patas (`1` micro/pata, stop `$150`) rindió **`+$637,76`** (**`+$96,77`** a `2×` costo), `+$3,80/op` (`+0,0253 R/op`), `MDD -$624,69`, `Sh_d_1x = +0,447` (`2× = +0,069`), `Sh_m = +0,496` (`IC90 [-0,68; 1,25]`, `t_mes = 0,62`, **`p_mes = 0,248`**). Frente a `DESC` (`+$8.007,30`, `Sh_d_1x = 1,200`, `p_mes = 0,011`), el efecto se contrae a menos de un tercio y **no confirma** bajo `LibroLord`.
 

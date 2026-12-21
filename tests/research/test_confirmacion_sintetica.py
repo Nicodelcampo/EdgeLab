@@ -63,6 +63,7 @@ def test_curva_umbral_mas_estricto_baja_falsos():
 
 
 def test_centrar_y_falsos_reales_sin_ventaja():
+    pytest.importorskip("edgelab.discovery.regimen_v3", reason="código local de Astra sin publicar")
     import numpy as np
     rng = np.random.default_rng(2)
     N = (rng.random((500, 4)) < .3).astype(float)
@@ -82,6 +83,7 @@ def test_calibracion_detecta_metodo_optimista():
 
 
 def test_veredicto_desde_archivos(tmp_path):
+    pytest.importorskip("edgelab.discovery.regimen_v3", reason="código local de Astra sin publicar")
     import json
     import numpy as np
     filas = [_fila(None, .5, 1, 1) for _ in range(300)]
