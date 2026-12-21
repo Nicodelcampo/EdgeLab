@@ -9,7 +9,8 @@ sellado. La cartera del Debian lo lee en Kaggle al día siguiente (`edgelab/cart
 
 Reglas:
 - Sólo sesiones desde la frontera del holdout (2026-10-01) y ya cerradas (16:10 de Chicago del día de la sesión).
-- Una sesión INCOMPLETA no se sube: primer tick más de 15 min después de la apertura de las 17:00 CT, o último más de 15 min antes
+- Una sesión INCOMPLETA no se sube: primer tick más de 15 min después de la apertura de las 17:00 CT (60 min en EMD, que es fino de
+  noche), o último más de 15 min antes
   del cierre de las 16:00 CT. Esto deja afuera, por ejemplo, un NT8 caído a media sesión. `--forzar` la acepta, por ejemplo en un
   feriado con cierre temprano, y queda anotado en el manifiesto.
 - Un día ya escrito no se reescribe (inmutable), salvo `--reemplazar`.
@@ -36,11 +37,15 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT  # noqa: E402
-from edgelab.research.fuentes_ticks import TICK_FUTURO, _td  # noqa: E402
+from edgelab.research.fuentes_ticks import TICK_FUTURO, TICK_M1NT8_EXTRA, _td  # noqa: E402
 
 DATASET = "nicolasbuttaro/edgelab-holdout-sellado"
-INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "RTY")
+INSTRUMENTOS = ("NQ", "ES", "YM", "GC", "RTY", "EMD")   # 2026-12-12: EMD, para la familia IBS de índices del forward (Nico: «Sumar EMD»)
+TICK = {**TICK_M1NT8_EXTRA, **TICK_FUTURO}                # EMD no está en el release (TICK_FUTURO = RESOLVER.json): su tick de CME, 0,1
 TOL_MIN = 15
+TOL_APERTURA_MIN = {"EMD": 60}   # 2026-12-12: EMD es fino de noche; en M1 de NT8 2024-01..2026-09 su primer trade llega >15 min tarde en 89
+                                 # de 710 sesiones (ES 18, YM 18, RTY 23) y >60 min en 60 (ES 44, el calendario). Con 15 min se tiraban
+                                 # sesiones sanas; una caída de NT8 a la apertura la siguen marcando los otros contratos de la misma PC.
 COLUMNAS = ["ts_utc_ns", "price_ticks", "volume", "trade_date", "contract", "bid_ticks", "ask_ticks"]
 
 
@@ -93,15 +98,15 @@ def armar(inst: str, td: int, por_contrato: dict) -> tuple:
     """(DataFrame canónico de la sesión, chequeo de cobertura). Si hay varios contratos, entra el de más volumen."""
     contrato = max(por_contrato, key=lambda c: int(por_contrato[c].volume.sum()))
     g = por_contrato[contrato].drop_duplicates().sort_values("ts_utc_ns", kind="stable")       # dos fuentes con el mismo tick: una vez
-    tk = TICK_FUTURO[inst]
+    tk = TICK[inst]
     q = lambda x: np.where(x > 0, np.round(x / tk), 0).astype(np.int64)
     df = pd.DataFrame(dict(ts_utc_ns=g.ts_utc_ns.to_numpy(np.int64), price_ticks=np.round(g["last"].to_numpy() / tk).astype(np.int64),
                            volume=g.volume.to_numpy(np.int64), trade_date=np.full(len(g), td, np.int64), contract=contrato,
                            bid_ticks=q(g.bid.to_numpy()), ask_ticks=q(g.ask.to_numpy())))
-    tol = TOL_MIN * 60 * 10**9
+    tol = TOL_MIN * 60 * 10**9; tol_ap = TOL_APERTURA_MIN.get(inst, TOL_MIN) * 60 * 10**9
     cob = dict(primero_utc_ns=int(df.ts_utc_ns.min()), ultimo_utc_ns=int(df.ts_utc_ns.max()),
                tarde_min=round((df.ts_utc_ns.min() - apertura_ns(td)) / 6e10, 1), temprano_min=round((cierre_ns(td) - df.ts_utc_ns.max()) / 6e10, 1))
-    cob["completa"] = bool(df.ts_utc_ns.min() <= apertura_ns(td) + tol and df.ts_utc_ns.max() >= cierre_ns(td) - tol)
+    cob["completa"] = bool(df.ts_utc_ns.min() <= apertura_ns(td) + tol_ap and df.ts_utc_ns.max() >= cierre_ns(td) - tol)
     cob["contratos"] = {c: int(v.volume.sum()) for c, v in por_contrato.items()}
     return df, cob
 

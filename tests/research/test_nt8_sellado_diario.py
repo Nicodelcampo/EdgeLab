@@ -50,3 +50,24 @@ def test_sesion_abierta_no_se_sube_y_lo_lee_el_kernel(tmp_path, espejo):
     (tmp_path / "acta.json").write_text("{}")
     b = list(F.bloques_nq_sellado(20261102, 20261102, sorted(str(p) for p in espejo.glob("NQ_*_ticks.parquet")), str(tmp_path / "acta.json")))
     assert len(b) == 1 and len(b[0]) == 23 * 60 and b[0].px.iloc[0] == 21000.0
+
+
+def test_emd_entra_con_su_tick_y_lo_lee_el_forward(tmp_path, espejo):
+    """2026-12-12: EMD (familia IBS de índices del forward) no está en el release: se escala con su tick de CME (0,1), tolera 60 min de
+    apertura sin trades (ES sigue en 15) y el lector del forward (`forward_cartera_r2.m1_de_ticks`, si está en esta rama) reconstruye el mismo precio."""
+    live = tmp_path / "live"
+    _txt(live / "EMD_03-27", "2026-12-10 17:40", "2026-12-11 15:59", px=3200.3)       # primer trade 40 min tarde: EMD tolera 60
+    _txt(live / "ES_03-27", "2026-12-10 17:40", "2026-12-11 15:59", px=6800.0)        # el mismo hueco en ES: incompleta
+    _txt(live / "CL_01-27", "2026-12-10 17:00", "2026-12-11 15:59", px=70.0)           # fuera de INSTRUMENTOS: no se sube
+    h = S.convertir(espejo, [live], ahora_ns=pd.Timestamp("2026-12-11 16:30", tz="America/Chicago").value)
+    assert sorted((f["instrumento"], f["sesion"], f["estado"]) for f in h) == [("EMD", 20261211, "OK"), ("ES", 20261211, "INCOMPLETA_NO_SUBIDA")]
+    t = pd.read_parquet(espejo / "EMD_20261211_ticks.parquet")
+    assert t.price_ticks.iloc[0] == 32003 and t.contract.iloc[0] == "EMD 03-27"
+    assert not list(espejo.glob("CL_*"))
+    assert S.TICK["EMD"] == 0.1 and all(S.TICK[i] == S.TICK_FUTURO[i] for i in S.INSTRUMENTOS if i != "EMD")
+    try:
+        from edgelab.generador_prior import forward_cartera_r2 as R
+    except ImportError:
+        return
+    m = R.m1_de_ticks(espejo, "EMD")
+    assert m is not None and len(m) and abs(float(m.o.iloc[0]) - 3200.3) < 1e-9
