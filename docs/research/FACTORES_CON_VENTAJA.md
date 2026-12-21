@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (107)
+## PISTA_VIVA (108)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
   - Siguiente: No seleccionar patas sobre este REP ni repetir RTY con stop $150; evaluar únicamente en forward/datos no vistos F4_FOMC_NQ__GLOBEX (+0,470/+0,297 R), F4_FOMC_YM__RTH_OPEN y F1_IBS10_YM__RTH_CLOSE
   - Evidencia: `docs/research/macro_intradia_limpia7p_20261220/RESULTADO.md`
+- **Conversión S2I a prop intradía (flat < 16:40 ET, stop 1,5 ATR20, roll K68, universo completo): IBS_US CME_FULL (18:05–15:55, fijo y límite −0,25 ATR, ES/NQ/YM/RTY) + PRE_FOMC_CME (18:05–13:55, ES/NQ/YM)** (`F-S2I-IBS-PREFOMC-CME-ST15-REP`, 2026-12-20, S2I_CAIDA_PREVIA_REP_20261220)
+  - Efecto: LibroLord m=2: p_simes=0,098 (PISTA_VIVA_REP_SIN_POTENCIA). En REP (42 m): P1 IBS_LIM025 +0,1061 R/op (2x: +0,0812), Sh_d 0,838 (2x: 0,646), p_mes 0,049, p_placebo 0,005; IBS_FIJO +0,1110 R/op (2x: +0,0884), Sh_d 0,911 (2x: 0,728), 4/4 activos (contraste lim025−fijo −2,13 R, p=0,77). Canasta 2P (IBS+PRE_FOMC, corr 0,004–0,014): LIM025 Sh_d 0,937 (2x: 0,641, p_mes 0,039, MDD −2,59 R) y FIJO Sh_d 1,000 (2x: 0,731, p_mes 0,056, MDD −4,67 R). PRE_FOMC víspera roja +0,1975 R vs verde −0,0811 R (n=29/34)
+  - Dónde: s2i_caida_previa_rep_20261220 (NT8 M1 ES/NQ/YM/RTY, < 2026-10-01)
+  - Siguiente: Congelar en forward en papel la canasta 2P intradía (FIJO y LIM025 en paralelo, stop 1,5 ATR, flat < 16:40 ET) y seguir en forward el contraste PRE_FOMC víspera roja; no re-abrir REP/HOLDOUT sobre fechas ya vistas de IBS/PRE_FOMC
+  - Evidencia: `docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md`
 - **Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros** (`F-JAPON-NOCTURNO-A-INDICES-US`, 2026-12-17, SENAL_NOCTURNA_CRUZADA_20261217)
   - Efecto: DESC 2015–2026: yen neto 0,0873 R (bruto 0,1237, p placebo 0,0025, p mensual 0,124); Nikkei−ES neto 0,0612 (p placebo 0,0025, p mensual 0,1581); bonos premarket, cobre y crudo negativos
   - Dónde: senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)
@@ -1350,7 +1355,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (155)
+## NO_REPETIR (156)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1359,6 +1364,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
   - Siguiente: Cerrada: no desplegar capital ni reintentar variantes de aceleración de liquidez relativa qvol_7d/qvol_30d en cripto
   - Evidencia: `docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.md`
+- **C2_VZ (ES/NQ/YM/RTY) en LONDON (03:00–08:20 ET, stop 1,0 ATR) condicionado a Asia roja (18:05–03:00 < 0)** (`F-S2I-C2VZ-LONDON-ASIA-ROJA-NO`, 2026-12-20, S2I_CAIDA_PREVIA_REP_20261220)
+  - Efecto: DESC (144 m): Sh +0,51 (4/4) vs Asia verde −0,47 (0/4); REP única lectura LibroLord (42 m, 110 vs 120 fechas): Asia roja −0,0117 R/op (Sh −0,226, 1/4) vs Asia verde −0,0114 R/op (Sh −0,253, 1/4), delta +0,0050 R, p_permutacion = 0,4286 — refutada
+  - Dónde: s2i_caida_previa_rep_20261220 (NT8 M1 roll ajustado K68, < 2026-10-01)
+  - Siguiente: Cerrada: no usar estado de Asia como filtro de C2_VZ en Londres ni reintentar entradas límite de retroceso en C2_VZ (también fallaron en DESC)
+  - Evidencia: `docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md`
 - **Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido** (`F-NG-EIA-CONTINUACION`, 2026-12-17, NG_EIA_CONTINUACION_20261217)
   - Efecto: DESC −0,0252 R (p 0,77); con movimiento grande 0,0344 R (p 0,22)
   - Dónde: NG M1 NT8 2008–2026, DESC A5
