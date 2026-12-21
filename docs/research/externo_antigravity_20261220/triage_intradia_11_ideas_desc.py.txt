@@ -1,0 +1,743 @@
+#!/usr/bin/env python3
+"""Triage vectorizado SOLO DESC (< 2026-10-01) sobre las 11 ideas intradia prop aun sin medir
+de Lote 2 (ID26-ID31) y Lote 3 (ID53, ID54, ID59, ID60, ID61).
+
+Reglas estrictas:
+- Carga exclusivamente `bloques=("DESC",)` via `edgelab.sdk.datos.sesiones_y_velas_nt8`.
+  Nunca carga REP, HOLDOUT ni TERMINAL (>= 2026-10-01).
+- K68: excluye todas las sesiones con empalme (`~S.empalme`) tanto en activo operado como en senal.
+- K61: indicadores diarios/previos estrictamente desplazados dentro de tramos contiguos (`S.bid`).
+- Costos canonicos medidos (`edgelab.costos.friccion_rt_puntos` en micros/estandar base y adverso).
+- Cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra.
+"""
+from __future__ import annotations
+
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+if str(EDGELAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(EDGELAB_ROOT))
+
+from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.datos import cargar_calendario_eventos, sesiones_y_velas_nt8  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+
+OUT_JSON = Path(__file__).resolve().with_name("triage_intradia_11_ideas_desc.json")
+OUT_SERIES = Path(__file__).resolve().with_name("series_triage_intradia_11_desc.parquet")
+VOL_PATH = Path(r"E:\DatosNuevos_EdgeLab\cboe_vol_surface\vol_surface_daily_pre20261001.parquet")
+
+COST_SYM = {
+    "ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K",
+    "CL": "MCL", "GC": "MGC", "SI": "SI", "HG": "HG",
+    "ZN": "ZN", "ZB": "ZB", "6E": "6E", "6B": "6B",
+}
+
+
+def sim_trade_barras(bars: pd.DataFrame, entry_min: int, exit_min: int, direc: int, stop_pts: float,
+                     stop_price: float | None = None) -> tuple[float, float, bool] | None:
+    """Ejecuta 1 operacion intradia sin lookahead: entra en open del primer minuto >= entry_min,
+    controla stop en [entry_bar, exit_min) y sale en open del primer minuto >= exit_min."""
+    sub = bars[(bars["m"] >= entry_min) & (bars["m"] <= exit_min + 5)]
+    if sub.empty:
+        return None
+    ent = sub[sub["m"] >= entry_min]
+    if ent.empty:
+        return None
+    m_ent = int(ent["m"].iloc[0])
+    if m_ent >= exit_min:
+        return None
+    p_ent = float(ent["o"].iloc[0])
+    stp = stop_price if stop_price is not None else (p_ent - direc * stop_pts)
+    tray = sub[(sub["m"] >= m_ent) & (sub["m"] < exit_min)]
+    if direc > 0:
+        hit = tray["l"].to_numpy(float) <= stp
+    else:
+        hit = tray["h"].to_numpy(float) >= stp
+    if hit.any():
+        return p_ent, float(stp), True
+    fin = sub[sub["m"] >= exit_min]
+    if fin.empty:
+        return None
+    return p_ent, float(fin["o"].iloc[0]), False
+
+
+def construir_trade(fecha: int, sym: str, direc: int, p_ent: float, p_sal: float, stop_dist: float,
+                    atr: float, hit_stop: bool) -> dict | None:
+    if not (np.isfinite(p_ent) and np.isfinite(p_sal) and np.isfinite(stop_dist) and stop_dist > 0):
+        return None
+    csym = COST_SYM[sym]
+    cb = float(costos.friccion_rt_puntos(csym, "base"))
+    ca = float(costos.friccion_rt_puntos(csym, "adverso"))
+    pnl_pts = float(direc * (p_sal - p_ent))
+    return dict(
+        fecha=int(fecha),
+        sym=sym,
+        direc=int(direc),
+        bruto_R=pnl_pts / stop_dist,
+        costo_R=cb / stop_dist,
+        neto_R=(pnl_pts - cb) / stop_dist,
+        neto_adv_R=(pnl_pts - ca) / stop_dist,
+        pnl_atr=pnl_pts / atr if atr > 0 else np.nan,
+        hit_stop=bool(hit_stop),
+    )
+
+
+def extraer_puntos_sesion(D: pd.DataFrame, S: pd.DataFrame) -> dict[int, pd.DataFrame]:
+    """Agrupa velas por sesion valida (sin empalme K68, con atr finito)."""
+    ok_f = set(S.index[(~S["empalme"].astype(bool)) & S["atr"].notna() & (S["atr"] > 0)])
+    D_ok = D[D["f"].isin(ok_f)]
+    return {int(f): g for f, g in D_ok.groupby("f", sort=False)}
+
+
+def barra_o(g: pd.DataFrame, m0: int, tol: int = 5) -> float | None:
+    s = g[(g["m"] >= m0) & (g["m"] <= m0 + tol)]
+    return float(s["o"].iloc[0]) if not s.empty else None
+
+
+def barra_c(g: pd.DataFrame, m0: int, tol: int = 5) -> float | None:
+    s = g[(g["m"] <= m0) & (g["m"] >= m0 - tol)]
+    return float(s["c"].iloc[-1]) if not s.empty else None
+
+
+def cargar_referencias_desc() -> pd.DataFrame:
+    """Carga series diarias de T, R, Z, RQ5, FR e IBS solo en fechas DESC para correlacion."""
+    Z = pd.read_csv(EDGELAB_ROOT / "docs/research/auditoria_cartera_20261126/SERIES_AUDITORIA_DIARIAS.csv.gz")
+    Z["fecha"] = pd.to_datetime(Z["dia"]).dt.strftime("%Y%m%d").astype(int)
+    Z = Z.set_index("fecha")[["T_NQ", "R_NQ", "Z_NQ", "RQ5_NQ", "FR_NQ"]]
+    T = pd.read_csv(EDGELAB_ROOT / "docs/research/huecos_intradia_prop_20261215/TRAMOS_H1.csv.gz")
+    ibs = T.groupby("fecha")["R"].mean().rename("IBS_SES")
+    ibs.index = ibs.index.astype(int)
+    ref = Z.join(ibs, how="outer")
+    ok = [holdout.a5_bloque(int(f)) == "DESC" and int(f) < 20261001 for f in ref.index]
+    return ref.loc[ok]
+
+
+def resumir_trades(trades: list[dict], ref_desc: pd.DataFrame) -> dict:
+    if not trades:
+        return dict(ops=0, nota="sin operaciones")
+    df = pd.DataFrame(trades).sort_values(["fecha", "sym"]).reset_index(drop=True)
+    df["ym"] = (df["fecha"] // 100).astype(int)
+    df["yr"] = (df["fecha"] // 10000).astype(int)
+
+    # Agregacion mensual (suma de R por mes dividido por sqrt(n_syms)? No: media diaria por sesion operada, o suma mensual igual a EdgeLab)
+    # Convencion EdgeLab regla_fija: media por sesion activa y suma por mes (o media por op en el mes)
+    n_syms = max(1, int(df["sym"].nunique()))
+    # Serie diaria de cartera equiponderada (suma de R de activos / n_syms)
+    daily_R = df.groupby("fecha")["neto_R"].sum() / n_syms
+    ym_min, ym_max = int(df["ym"].min()), int(df["ym"].max())
+    # Grilla completa de meses calendario DESC entre ym_min y ym_max (meses sin senal = 0.0)
+    meses_desc_all = []
+    y_cur, m_cur = ym_min // 100, ym_min % 100
+    while y_cur * 100 + m_cur <= ym_max:
+        ym_c = y_cur * 100 + m_cur
+        if holdout.a5_bloque(ym_c * 100 + 15) == "DESC" and ym_c < 202610:
+            meses_desc_all.append(ym_c)
+        m_cur += 1
+        if m_cur > 12:
+            m_cur = 1
+            y_cur += 1
+    m_sum = (df.groupby("ym")["neto_R"].sum() / n_syms).reindex(meses_desc_all).fillna(0.0)
+    meses_tot = len(meses_desc_all)
+    m_arr = m_sum.to_numpy(float)
+    t_m = float(m_arr.mean() / (m_arr.std(ddof=1) / np.sqrt(len(m_arr)))) if len(m_arr) >= 6 and m_arr.std(ddof=1) > 0 else 0.0
+    sh_m, ic_m = sharpe_ic90_bloques(m_arr, seed=20261220) if len(m_arr) >= 12 else (0.0, (np.nan, np.nan))
+    p_m = bootstrap_p_mensual(m_arr, seed=20261220) if len(m_arr) >= 12 else 1.0
+
+    # Epocas
+    epocas = {}
+    for tag, y0, y1 in (("2007_2014", 2007, 2014), ("2015_2021", 2015, 2021), ("2022_2026", 2022, 2026)):
+        sub = df[(df["yr"] >= y0) & (df["yr"] <= y1)]
+        if len(sub):
+            epocas[tag] = dict(
+                ops=int(len(sub)),
+                bruto_R=round(float(sub["bruto_R"].mean()), 4),
+                costo_R=round(float(sub["costo_R"].mean()), 4),
+                neto_R=round(float(sub["neto_R"].mean()), 4),
+                neto_adv_R=round(float(sub["neto_adv_R"].mean()), 4),
+                ratio_bruto_costo=round(float(sub["bruto_R"].mean() / sub["costo_R"].mean()), 2) if sub["costo_R"].mean() > 0 else None,
+            )
+        else:
+            epocas[tag] = dict(ops=0)
+
+    # Largo vs Corto
+    por_lado = {}
+    for side, lbl in ((1, "largo"), (-1, "corto")):
+        sub = df[df["direc"] == side]
+        if len(sub):
+            por_lado[lbl] = dict(
+                ops=int(len(sub)),
+                bruto_R=round(float(sub["bruto_R"].mean()), 4),
+                neto_R=round(float(sub["neto_R"].mean()), 4),
+            )
+
+    # Por activo
+    por_sym = {}
+    for sym, sub in df.groupby("sym"):
+        por_sym[str(sym)] = dict(
+            ops=int(len(sub)),
+            bruto_R=round(float(sub["bruto_R"].mean()), 4),
+            neto_R=round(float(sub["neto_R"].mean()), 4),
+        )
+
+    # Correlacion contra T/R/Z/RQ5/FR/IBS en dias DESC solapados (rellenando 0 en dias sin senal dentro del periodo)
+    al = ref_desc.join(daily_R.rename("strat"), how="inner")
+    corrs = {}
+    if len(al) >= 30:
+        for c in ref_desc.columns:
+            sub_c = al[["strat", c]].dropna()
+            if len(sub_c) >= 30 and sub_c["strat"].std() > 0 and sub_c[c].std() > 0:
+                corrs[c] = round(float(sub_c["strat"].corr(sub_c[c])), 3)
+
+    # Ops/mes exacto sobre meses calendario DESC del periodo cubierto
+    meses_desc_est = max(1, meses_tot)
+    ep22 = epocas.get("2022_2026", {})
+    b22 = ep22.get("bruto_R", -9.0)
+    c22 = ep22.get("costo_R", 9.0)
+    pasa_puerta = bool(
+        df["neto_R"].mean() > 0
+        and t_m >= 1.5
+        and p_m <= 0.05
+        and ep22.get("ops", 0) >= 20
+        and b22 >= 2.0 * c22
+    )
+
+    return dict(
+        ops=int(len(df)),
+        ops_mes_aprox=round(float(len(df) / meses_desc_est), 1),
+        bruto_R=round(float(df["bruto_R"].mean()), 4),
+        costo_R=round(float(df["costo_R"].mean()), 4),
+        neto_R=round(float(df["neto_R"].mean()), 4),
+        neto_adv_R=round(float(df["neto_adv_R"].mean()), 4),
+        win_rate=round(float((df["neto_R"] > 0).mean()), 3),
+        hit_stop_pct=round(float(df["hit_stop"].mean()), 3),
+        t_mensual=round(t_m, 2),
+        p_mensual=round(float(p_m), 4),
+        sharpe_mensual=round(float(sh_m), 3),
+        ic90_sharpe=[round(float(x), 2) if np.isfinite(x) else None for x in ic_m],
+        mdd_R=round(float(mdd_acumulado(m_arr)), 2) if len(m_arr) >= 2 else 0.0,
+        pasa_puerta_desc=pasa_puerta,
+        epocas=epocas,
+        por_lado=por_lado,
+        por_sym=por_sym,
+        correlaciones_desc=corrs,
+    ), daily_R
+
+
+def correr_grupo_indices(cal_fomc: set[int], vol_dates: np.ndarray, vol_vals: np.ndarray) -> dict[str, list[dict]]:
+    print("[1/4] Cargando indices DESC: ES, NQ, YM, RTY...")
+    syms = ("ES", "NQ", "YM", "RTY")
+    S_map, G_map = {}, {}
+    for sym in syms:
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        S_map[sym] = S
+        G_map[sym] = extraer_puntos_sesion(D, S)
+        del D
+    gc.collect()
+
+    res: dict[str, list[dict]] = {
+        "ID53_IB_FAILED_DEFENSE": [],
+        "ID53_CTRL_DIRECT_BO": [],
+        "ID54_PURE_TREND_FADE": [],
+        "ID54_SIN_IBS": [],
+        "ID54_CTRL_LOW_PUREZA": [],
+        "ID26_DISPERSION_SINGLE_LEG": [],
+        "ID26_DIAG_FADE_LIDER": [],
+        "ID30_GLOBEX_SQUEEZE_BO": [],
+        "ID30_CTRL_WIDE_GLOBEX": [],
+        "ID31_MONDAY_HEDGE_UNWIND": [],
+        "ID31_SIN_IBS": [],
+        "ID31_CTRL_TUE_FRI": [],
+    }
+
+    # --- ID53, ID54, ID30, ID31 por indice ---
+    for sym in syms:
+        S = S_map[sym]
+        G = G_map[sym]
+        fechas = sorted(G.keys())
+
+        # Precalcular metricas RTH por sesion para ID54 e ID31 (causal via shift dentro de mismo bid)
+        rth_rows = []
+        for f in fechas:
+            g = G[f]
+            rth = g[(g["m"] >= 570) & (g["m"] < 960)]
+            if len(rth) < 60:
+                continue
+            o_r = float(rth["o"].iloc[0])
+            c_r = float(rth["c"].iloc[-1])
+            h_arr = rth["h"].to_numpy(float)
+            l_arr = rth["l"].to_numpy(float)
+            h_r, l_r = float(h_arr.max()), float(l_arr.min())
+            rng = h_r - l_r
+            if rng <= 0:
+                continue
+            if c_r >= o_r:
+                max_ret = float(np.max(np.maximum.accumulate(h_arr) - l_arr))
+                sgn = 1
+            else:
+                max_ret = float(np.max(h_arr - np.minimum.accumulate(l_arr)))
+                sgn = -1
+            pureza = 1.0 - max_ret / rng
+            ibs = (c_r - l_r) / rng
+            rth_rows.append(dict(f=f, o_r=o_r, c_r=c_r, rng=rng, pureza=pureza, sgn=sgn, ibs=ibs))
+        df_rth = pd.DataFrame(rth_rows).set_index("f")
+        df_rth["atr"] = S["atr"].reindex(df_rth.index)
+        df_rth["bid"] = S["bid"].reindex(df_rth.index)
+        df_rth["contigua"] = S["contigua"].reindex(df_rth.index).astype(bool)
+        df_rth["p85"] = df_rth["pureza"].rolling(250, min_periods=100).quantile(0.85).shift(1)
+        df_rth["p50"] = df_rth["pureza"].rolling(250, min_periods=100).quantile(0.50).shift(1)
+        df_rth["pur_prev"] = df_rth["pureza"].shift(1)
+        df_rth["rng_prev"] = df_rth["rng"].shift(1)
+        df_rth["atr_prev"] = df_rth["atr"].shift(1)
+        df_rth["sgn_prev"] = df_rth["sgn"].shift(1)
+        df_rth["ibs_prev"] = df_rth["ibs"].shift(1)
+        df_rth["ret_rth_prev"] = (df_rth["c_r"] - df_rth["o_r"]).shift(1)
+        df_rth["c_rth_prev"] = df_rth["c_r"].shift(1)
+        df_rth["same_bid"] = df_rth["bid"] == df_rth["bid"].shift(1)
+
+        for f in fechas:
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            if not (np.isfinite(atr) and atr > 0):
+                continue
+
+            # === ID53: IB failed defense breakout (10:30-12:30 -> 15:55) ===
+            ib = g[(g["m"] >= 570) & (g["m"] < 630)]
+            if len(ib) >= 30:
+                h1 = float(ib["h"].max())
+                l1 = float(ib["l"].min())
+                mid = 0.5 * (h1 + l1)
+                win = g[(g["m"] >= 630) & (g["m"] < 750)]
+                if not win.empty:
+                    # Detectar defensa fallida en borde superior e inferior
+                    st_hi, st_lo = 0, 0  # 0=nada, 1=toco, 2=retrocedio >=0.25 ATR
+                    trig_fd = None
+                    trig_dir = None
+                    m_arr = win["m"].to_numpy(int)
+                    h_arr = win["h"].to_numpy(float)
+                    l_arr = win["l"].to_numpy(float)
+                    c_arr = win["c"].to_numpy(float)
+                    for k in range(len(m_arr)):
+                        mk, hk, lk, ck = m_arr[k], h_arr[k], l_arr[k], c_arr[k]
+                        # Direct breakout (placebo) primer cierre M5 afuera
+                        if trig_dir is None and (mk % 5 == 4):
+                            if ck > h1:
+                                trig_dir = (mk, 1)
+                            elif ck < l1:
+                                trig_dir = (mk, -1)
+                        # Failed defense estado
+                        if st_hi == 0 and hk >= h1:
+                            st_hi = 1
+                        elif st_hi == 1 and lk <= h1 - 0.25 * atr:
+                            st_hi = 2
+                        if st_lo == 0 and lk <= l1:
+                            st_lo = 1
+                        elif st_lo == 1 and hk >= l1 + 0.25 * atr:
+                            st_lo = 2
+                        if trig_fd is None and (mk % 5 == 4):
+                            if st_hi == 2 and ck > h1:
+                                trig_fd = (mk, 1)
+                                break
+                            if st_lo == 2 and ck < l1:
+                                trig_fd = (mk, -1)
+                                break
+                    if trig_fd is not None:
+                        mk, direc = trig_fd
+                        p_o_next = barra_o(g, mk + 1, tol=5)
+                        if p_o_next is not None:
+                            stp = max(mid, p_o_next - 1.25 * atr) if direc > 0 else min(mid, p_o_next + 1.25 * atr)
+                            sdist = abs(p_o_next - stp)
+                            if sdist > 0.05 * atr:
+                                out_t = sim_trade_barras(g, mk + 1, 955, direc, sdist, stop_price=stp)
+                                if out_t:
+                                    tr = construir_trade(f, sym, direc, out_t[0], out_t[1], sdist, atr, out_t[2])
+                                    if tr:
+                                        res["ID53_IB_FAILED_DEFENSE"].append(tr)
+                    if trig_dir is not None and (trig_fd is None or trig_dir[0] < trig_fd[0]):
+                        mk, direc = trig_dir
+                        p_o_next = barra_o(g, mk + 1, tol=5)
+                        if p_o_next is not None:
+                            stp = max(mid, p_o_next - 1.25 * atr) if direc > 0 else min(mid, p_o_next + 1.25 * atr)
+                            sdist = abs(p_o_next - stp)
+                            if sdist > 0.05 * atr:
+                                out_t = sim_trade_barras(g, mk + 1, 955, direc, sdist, stop_price=stp)
+                                if out_t:
+                                    tr = construir_trade(f, sym, direc, out_t[0], out_t[1], sdist, atr, out_t[2])
+                                    if tr:
+                                        res["ID53_CTRL_DIRECT_BO"].append(tr)
+
+            # === ID30: Globex squeeze conditional RTH breakout (ES, NQ, RTY) ===
+            if sym in ("ES", "NQ", "RTY") and f not in cal_fomc:
+                gx = g[(g["m"] >= 1080) | (g["m"] < 565)]
+                orb = g[(g["m"] >= 570) & (g["m"] < 600)]
+                if len(gx) >= 60 and len(orb) >= 15:
+                    gx_rng = float(gx["h"].max() - gx["l"].min()) / atr
+                    if gx_rng < 0.30 or gx_rng > 0.60:
+                        h30, l30 = float(orb["h"].max()), float(orb["l"].min())
+                        win30 = g[(g["m"] >= 600) & (g["m"] < 690) & (g["m"] % 5 == 4)]
+                        af = win30[(win30["c"] > h30) | (win30["c"] < l30)]
+                        if not af.empty:
+                            mk = int(af["m"].iloc[0])
+                            direc = 1 if float(af["c"].iloc[0]) > h30 else -1
+                            p_o_next = barra_o(g, mk + 1, tol=5)
+                            if p_o_next is not None:
+                                stp = max(l30, p_o_next - 1.25 * atr) if direc > 0 else min(h30, p_o_next + 1.25 * atr)
+                                sdist = abs(p_o_next - stp)
+                                if sdist > 0.05 * atr:
+                                    out_t = sim_trade_barras(g, mk + 1, 955, direc, sdist, stop_price=stp)
+                                    if out_t:
+                                        tr = construir_trade(f, sym, direc, out_t[0], out_t[1], sdist, atr, out_t[2])
+                                        if tr:
+                                            key = "ID30_GLOBEX_SQUEEZE_BO" if gx_rng < 0.30 else "ID30_CTRL_WIDE_GLOBEX"
+                                            res[key].append(tr)
+
+            # === ID54 & ID31 (dependen de sesion RTH previa contigua) ===
+            if f in df_rth.index:
+                row = df_rth.loc[f]
+                if bool(row["contigua"]) and bool(row["same_bid"]) and np.isfinite(row["atr_prev"]) and row["atr_prev"] > 0:
+                    # ID54: pure trend day exhaustion fade
+                    if np.isfinite(row["p85"]) and row["rng_prev"] >= 0.80 * row["atr_prev"]:
+                        direc = -int(row["sgn_prev"])
+                        if row["pur_prev"] >= row["p85"]:
+                            out_t = sim_trade_barras(g, 575, 955, direc, 1.5 * atr)
+                            if out_t:
+                                tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                                if tr:
+                                    res["ID54_PURE_TREND_FADE"].append(tr)
+                                    if float(row["ibs_prev"]) > 0.20:
+                                        res["ID54_SIN_IBS"].append(tr)
+                        elif np.isfinite(row["p50"]) and row["pur_prev"] < row["p50"]:
+                            out_t = sim_trade_barras(g, 575, 955, direc, 1.5 * atr)
+                            if out_t:
+                                tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                                if tr:
+                                    res["ID54_CTRL_LOW_PUREZA"].append(tr)
+
+                    # ID31: Monday weekend hedge unwind (K61 strict searchsorted < f)
+                    o_0935 = barra_o(g, 575, tol=5)
+                    pos_v = int(np.searchsorted(vol_dates, f, side="left")) - 1
+                    vr = float(vol_vals[pos_v]) if pos_v >= 0 else np.nan
+                    if o_0935 is not None and np.isfinite(vr) and vr < 1.05:
+                        if row["ret_rth_prev"] <= -0.40 * row["atr_prev"] and (o_0935 - row["c_rth_prev"]) > -0.40 * atr:
+                            wd = pd.Timestamp(str(f)).weekday()
+                            out_t = sim_trade_barras(g, 575, 955, 1, 1.5 * atr)
+                            if out_t:
+                                tr = construir_trade(f, sym, 1, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                                if tr:
+                                    if wd == 0:
+                                        res["ID31_MONDAY_HEDGE_UNWIND"].append(tr)
+                                        if float(row["ibs_prev"]) > 0.20:
+                                            res["ID31_SIN_IBS"].append(tr)
+                                    else:
+                                        res["ID31_CTRL_TUE_FRI"].append(tr)
+
+    # --- ID26: Cross-index dispersion single-leg (NQ vs RTY 09:30-10:30 -> 10:35-15:55) ---
+    com_26 = sorted(set(G_map["NQ"].keys()) & set(G_map["RTY"].keys()))
+    for f in com_26:
+        g_nq, g_rt = G_map["NQ"][f], G_map["RTY"][f]
+        a_nq, a_rt = float(S_map["NQ"].loc[f, "atr"]), float(S_map["RTY"].loc[f, "atr"])
+        o_nq, c_nq = barra_o(g_nq, 570), barra_c(g_nq, 630)
+        o_rt, c_rt = barra_o(g_rt, 570), barra_c(g_rt, 630)
+        if None in (o_nq, c_nq, o_rt, c_rt) or not (a_nq > 0 and a_rt > 0):
+            continue
+        z_nq = (c_nq - o_nq) / a_nq
+        z_rt = (c_rt - o_rt) / a_rt
+        if abs(z_nq - z_rt) >= 0.80:
+            # Operar la pata rezagada (menor |z|) a favor del lider (mayor |z|)
+            if abs(z_nq) >= abs(z_rt):
+                sym_lag, g_lag, a_lag = "RTY", g_rt, a_rt
+                sym_lid, g_lid, a_lid = "NQ", g_nq, a_nq
+                direc_lid = 1 if z_nq > 0 else -1
+            else:
+                sym_lag, g_lag, a_lag = "NQ", g_nq, a_nq
+                sym_lid, g_lid, a_lid = "RTY", g_rt, a_rt
+                direc_lid = 1 if z_rt > 0 else -1
+            out_lag = sim_trade_barras(g_lag, 635, 955, direc_lid, 1.5 * a_lag)
+            if out_lag:
+                tr = construir_trade(f, sym_lag, direc_lid, out_lag[0], out_lag[1], 1.5 * a_lag, a_lag, out_lag[2])
+                if tr:
+                    res["ID26_DISPERSION_SINGLE_LEG"].append(tr)
+            # Diagnostico: fade del lider en vez de seguir con el rezagado
+            out_lid = sim_trade_barras(g_lid, 635, 955, -direc_lid, 1.5 * a_lid)
+            if out_lid:
+                tr2 = construir_trade(f, sym_lid, -direc_lid, out_lid[0], out_lid[1], 1.5 * a_lid, a_lid, out_lid[2])
+                if tr2:
+                    res["ID26_DIAG_FADE_LIDER"].append(tr2)
+
+    del S_map, G_map
+    gc.collect()
+    return res
+
+
+def correr_grupo_crudo() -> dict[str, list[dict]]:
+    print("[2/4] Cargando CL DESC (ID27, ID60)...")
+    S, D = sesiones_y_velas_nt8("CL", ("DESC",))
+    G = extraer_puntos_sesion(D, S)
+    del D
+    gc.collect()
+
+    # Retorno 5d causal (ajustado por roll en S["c"], dentro del mismo bid)
+    ret5 = S["c"].shift(1) - S["c"].shift(6)
+    same_bid5 = S["bid"].shift(1) == S["bid"].shift(6)
+    ret5 = ret5.where(same_bid5)
+
+    res: dict[str, list[dict]] = {
+        "ID27_CL_PIT_REASSERTION": [],
+        "ID27_SIN_MIE": [],
+        "ID60_CL_MORNING_IMBAL": [],
+        "ID60_CTRL_NEUTRO": [],
+    }
+    for f in sorted(G.keys()):
+        g = G[f]
+        atr = float(S.loc[f, "atr"])
+        wd = pd.Timestamp(str(f)).weekday()
+
+        # ID27: tendencia 5d >= 1.0 ATR + retroceso Globex >= 0.35 ATR -> 09:05-14:30
+        r5 = float(ret5.loc[f]) if f in ret5.index and np.isfinite(ret5.loc[f]) else np.nan
+        if np.isfinite(r5) and abs(r5) >= 1.0 * atr:
+            s5 = 1 if r5 > 0 else -1
+            gx = g[(g["m"] >= 1080) | (g["m"] < 540)]
+            if len(gx) >= 30:
+                o_gx = float(gx["o"].iloc[0])
+                c_gx = float(gx["c"].iloc[-1])
+                if s5 * (c_gx - o_gx) <= -0.35 * atr:
+                    out_t = sim_trade_barras(g, 545, 870, s5, 1.5 * atr)
+                    if out_t:
+                        tr = construir_trade(f, "CL", s5, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                        if tr:
+                            res["ID27_CL_PIT_REASSERTION"].append(tr)
+                            if wd != 2:
+                                res["ID27_SIN_MIE"].append(tr)
+
+        # ID60: CL morning imbalance 09:00-11:00 -> 11:05-14:30 (excl. miercoles EIA)
+        if wd != 2:
+            am = g[(g["m"] >= 540) & (g["m"] < 660)]
+            if len(am) >= 30:
+                h_am, l_am = float(am["h"].max()), float(am["l"].min())
+                rng_am = h_am - l_am
+                if rng_am >= 0.50 * atr:
+                    c_am = float(am["c"].iloc[-1])
+                    o_am = float(am["o"].iloc[0])
+                    ibs_am = (c_am - l_am) / rng_am
+                    if ibs_am >= 0.85 or ibs_am <= 0.15:
+                        direc = 1 if ibs_am >= 0.85 else -1
+                        out_t = sim_trade_barras(g, 665, 870, direc, 1.25 * atr)
+                        if out_t:
+                            tr = construir_trade(f, "CL", direc, out_t[0], out_t[1], 1.25 * atr, atr, out_t[2])
+                            if tr:
+                                res["ID60_CL_MORNING_IMBAL"].append(tr)
+                    elif 0.35 <= ibs_am <= 0.65 and c_am != o_am:
+                        direc = 1 if c_am > o_am else -1
+                        out_t = sim_trade_barras(g, 665, 870, direc, 1.25 * atr)
+                        if out_t:
+                            tr = construir_trade(f, "CL", direc, out_t[0], out_t[1], 1.25 * atr, atr, out_t[2])
+                            if tr:
+                                res["ID60_CTRL_NEUTRO"].append(tr)
+
+    del S, G
+    gc.collect()
+    return res
+
+
+def correr_grupo_bonos() -> dict[str, list[dict]]:
+    print("[3/4] Cargando bonos DESC: ZN, ZB (ID28)...")
+    res: dict[str, list[dict]] = {
+        "ID28_TREASURY_POST1300": [],
+        "ID28_CTRL_SUBA_AM_SHORT": [],
+        "ID28_CTRL_SUBA_AM_LONG": [],
+    }
+    for sym in ("ZN", "ZB"):
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        G = extraer_puntos_sesion(D, S)
+        del D
+        for f in sorted(G.keys()):
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            o_0830 = barra_o(g, 510)
+            c_1300 = barra_c(g, 780)
+            o_0825 = barra_o(g, 505)
+            c_0845 = barra_c(g, 525)
+            if None in (o_0830, c_1300, o_0825, c_0845):
+                continue
+            r_0830 = abs(c_0845 - o_0825) / atr
+            if r_0830 >= 0.35:
+                continue
+            r_am = (c_1300 - o_0830) / atr
+            if r_am <= -0.50:
+                out_t = sim_trade_barras(g, 785, 955, 1, 1.0 * atr)
+                if out_t:
+                    tr = construir_trade(f, sym, 1, out_t[0], out_t[1], 1.0 * atr, atr, out_t[2])
+                    if tr:
+                        res["ID28_TREASURY_POST1300"].append(tr)
+            elif r_am >= 0.50:
+                out_s = sim_trade_barras(g, 785, 955, -1, 1.0 * atr)
+                if out_s:
+                    tr = construir_trade(f, sym, -1, out_s[0], out_s[1], 1.0 * atr, atr, out_s[2])
+                    if tr:
+                        res["ID28_CTRL_SUBA_AM_SHORT"].append(tr)
+                out_l = sim_trade_barras(g, 785, 955, 1, 1.0 * atr)
+                if out_l:
+                    tr2 = construir_trade(f, sym, 1, out_l[0], out_l[1], 1.0 * atr, atr, out_l[2])
+                    if tr2:
+                        res["ID28_CTRL_SUBA_AM_LONG"].append(tr2)
+        del S, G
+        gc.collect()
+    return res
+
+
+def correr_grupo_fx_metales() -> dict[str, list[dict]]:
+    print("[4/4] Cargando FX y metales DESC: 6E, 6B, GC, SI, HG, CL (ID59, ID29, ID61)...")
+    res: dict[str, list[dict]] = {
+        "ID59_FX_0830_CONT": [],
+        "ID59_CTRL_1100": [],
+        "ID29_EUR_TO_COMMOD": [],
+        "ID29_SOLO_REZAGADOS": [],
+        "ID61_GC_TO_SI_HG": [],
+        "ID61_CTRL_YA_MOVIDO": [],
+    }
+
+    # 1) 6E y 6B -> ID59 + extraer senal 6E 03:00-08:30 para ID29
+    sig_6e: dict[int, float] = {}
+    for sym in ("6E", "6B"):
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        G = extraer_puntos_sesion(D, S)
+        del D
+        for f in sorted(G.keys()):
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            # ID59: 08:25-08:45 -> 08:45-15:55
+            o_825, c_845 = barra_o(g, 505), barra_c(g, 525)
+            if o_825 is not None and c_845 is not None:
+                r830 = (c_845 - o_825) / atr
+                if abs(r830) >= 0.40:
+                    direc = 1 if r830 > 0 else -1
+                    out_t = sim_trade_barras(g, 526, 955, direc, 1.25 * atr)
+                    if out_t:
+                        tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.25 * atr, atr, out_t[2])
+                        if tr:
+                            res["ID59_FX_0830_CONT"].append(tr)
+            # Placebo 11:00-11:20 -> 11:21-15:55
+            o_1100, c_1120 = barra_o(g, 660), barra_c(g, 680)
+            if o_1100 is not None and c_1120 is not None:
+                r11 = (c_1120 - o_1100) / atr
+                if abs(r11) >= 0.40:
+                    direc = 1 if r11 > 0 else -1
+                    out_t = sim_trade_barras(g, 681, 955, direc, 1.25 * atr)
+                    if out_t:
+                        tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.25 * atr, atr, out_t[2])
+                        if tr:
+                            res["ID59_CTRL_1100"].append(tr)
+            if sym == "6E":
+                o_03, c_0830 = barra_o(g, 180), barra_c(g, 510)
+                if o_03 is not None and c_0830 is not None:
+                    sig_6e[f] = (c_0830 - o_03) / atr
+        del S, G
+        gc.collect()
+
+    # 2) GC -> extraer senal 03:00-09:00 para ID61 + operar ID29 en GC
+    sig_gc: dict[int, float] = {}
+    for sym in ("GC", "SI", "HG", "CL"):
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        G = extraer_puntos_sesion(D, S)
+        del D
+        for f in sorted(G.keys()):
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            if sym == "GC":
+                o_03, c_09 = barra_o(g, 180), barra_c(g, 540)
+                if o_03 is not None and c_09 is not None:
+                    sig_gc[f] = (c_09 - o_03) / atr
+
+            # ID29: 6E (03:00-08:30) -> GC, SI, HG, CL (08:35-14:30)
+            r6 = sig_6e.get(f, np.nan)
+            if np.isfinite(r6) and abs(r6) >= 0.65:
+                direc = 1 if r6 > 0 else -1
+                out_t = sim_trade_barras(g, 515, 870, direc, 1.5 * atr)
+                if out_t:
+                    tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                    if tr:
+                        res["ID29_EUR_TO_COMMOD"].append(tr)
+                        o_03, c_0830 = barra_o(g, 180), barra_c(g, 510)
+                        if o_03 is not None and c_0830 is not None and abs(c_0830 - o_03) / atr < 0.80:
+                            res["ID29_SOLO_REZAGADOS"].append(tr)
+
+            # ID61: GC (03:00-09:00) -> SI, HG rezagados (09:05-14:30)
+            if sym in ("SI", "HG"):
+                rgc = sig_gc.get(f, np.nan)
+                if np.isfinite(rgc) and abs(rgc) >= 0.65:
+                    o_03, c_09 = barra_o(g, 180), barra_c(g, 540)
+                    if o_03 is not None and c_09 is not None:
+                        rm = (c_09 - o_03) / atr
+                        direc = 1 if rgc > 0 else -1
+                        out_t = sim_trade_barras(g, 545, 870, direc, 1.5 * atr)
+                        if out_t:
+                            tr = construir_trade(f, sym, direc, out_t[0], out_t[1], 1.5 * atr, atr, out_t[2])
+                            if tr:
+                                if direc * rm < 0.25:
+                                    res["ID61_GC_TO_SI_HG"].append(tr)
+                                else:
+                                    res["ID61_CTRL_YA_MOVIDO"].append(tr)
+        del S, G
+        gc.collect()
+    return res
+
+
+def main() -> None:
+    cal = cargar_calendario_eventos()
+    cal_fomc = set(cal.loc[cal["is_fomc_day"].astype(bool), "fecha"].astype(int))
+    vol = pd.read_parquet(VOL_PATH, columns=["ratio_9d_vix"]).dropna().sort_index()
+    vol = vol[vol.index < pd.Timestamp("2026-10-01")]
+    vol_dates = vol.index.strftime("%Y%m%d").astype(int).to_numpy(np.int64)
+    vol_vals = vol["ratio_9d_vix"].to_numpy(float)
+    ref_desc = cargar_referencias_desc()
+
+    todos: dict[str, list[dict]] = {}
+    todos.update(correr_grupo_indices(cal_fomc, vol_dates, vol_vals))
+    todos.update(correr_grupo_crudo())
+    todos.update(correr_grupo_bonos())
+    todos.update(correr_grupo_fx_metales())
+
+    resumen = {}
+    series_d = {}
+    print("\n=== RESUMEN TRIAGE INTRADIA SOLO DESC (11 IDEAS + CONTROLES) ===")
+    for nom, trs in todos.items():
+        st_out = resumir_trades(trs, ref_desc)
+        if isinstance(st_out, tuple):
+            st, sd = st_out
+            resumen[nom] = st
+            series_d[nom] = sd
+            ep22 = st["epocas"].get("2022_2026", {})
+            print(
+                f"  {nom:28s} | ops={st['ops']:4d} ({st['ops_mes_aprox']:4.1f}/m) | "
+                f"br={st['bruto_R']:+.4f} c={st['costo_R']:.4f} net={st['neto_R']:+.4f} | "
+                f"t={st['t_mensual']:+5.2f} p={st['p_mensual']:.4f} Sh={st['sharpe_mensual']:+5.2f} | "
+                f"22-26: n={ep22.get('ops',0):3d} br={ep22.get('bruto_R',0):+.4f} ({ep22.get('ratio_bruto_costo',0)}x) | "
+                f"PASA={st['pasa_puerta_desc']}"
+            )
+        else:
+            resumen[nom] = st_out
+            print(f"  {nom:28s} | ops=0")
+
+    if series_d:
+        pd.DataFrame(series_d).sort_index().to_parquet(OUT_SERIES)
+    OUT_JSON.write_text(
+        json.dumps(
+            dict(
+                protocolo="Triage intradia prop SOLO DESC (< 2026-10-01), K68 empalmes excluidos, costos reales medidos (micros/estandar), cero REP/HOLDOUT",
+                resultados=resumen,
+            ),
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    print("\nGuardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

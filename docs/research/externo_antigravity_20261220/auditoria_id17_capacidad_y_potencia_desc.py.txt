@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Auditoría de capacidad, sensibilidad a costos, deterioro y potencia REP para ID17 (SOLO DESC).
+
+Señal: ID17 = log(qvol_7d / qvol_30d) * sign(ret_7d), XS dollar-neutral en Binance limpio PIT.
+Cero lecturas REP, HOLDOUT ni TERMINAL.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import cripto_pit_v2  # noqa: E402
+from cripto_prop_hyro_20261215 import series as combo_series  # noqa: E402
+from edgelab import holdout  # noqa: E402
+from edgelab.research.lectura_dos_preguntas import potencia_siguiente  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+
+CRYPTO_4H_DIR = EDGELAB_ROOT / "data" / "crypto_binance_pit_4h"
+FUNDING_1D = Path(r"E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet")
+OUT_JSON = Path(__file__).resolve().with_name("auditoria_id17_capacidad_y_potencia_desc.json")
+
+TOKENIZADAS = {"SNDKUSDT", "SKHYNIXUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT", "AMZNUSDT", "COINUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT", "MSTRUSDT", "DRAMUSDT"}
+EXCLUDE_ALL = set(cripto_pit_v2.TRADFI_EXCLUDE) | TOKENIZADAS | {
+    "USDCUSDT", "BUSDUSDT", "TUSDUSDT", "USDPUSDT", "FDUSDUSDT", "PAXGUSDT", "XAUUSDT", "XAGUSDT", "BTCDOMUSDT", "DEFIUSDT"
+}
+
+
+def cargar_paneles() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    c_d, qv_d = {}, {}
+    for fp in sorted(CRYPTO_4H_DIR.glob("*_4h.parquet")):
+        sym = fp.name.replace("_4h.parquet", "")
+        if sym in EXCLUDE_ALL:
+            continue
+        df = pd.read_parquet(fp, columns=["close", "qvol"])
+        if not isinstance(df.index, pd.DatetimeIndex):
+            df.index = pd.to_datetime(df.index)
+        if df.index.tz is not None:
+            df.index = df.index.tz_convert("UTC").tz_localize(None)
+        df = df[df.index < pd.Timestamp("2026-10-01")].sort_index()
+        if len(df) < 180:
+            continue
+        day = df.index.floor("D")
+        g = df.groupby(day)
+        c_d[sym] = g["close"].last()
+        qv_d[sym] = g["qvol"].sum()
+    C = pd.DataFrame(c_d).sort_index()
+    QV = pd.DataFrame(qv_d).sort_index()
+    fund = pd.read_parquet(FUNDING_1D).copy()
+    if not isinstance(fund.index, pd.DatetimeIndex):
+        fund.index = pd.to_datetime(fund.index)
+    if fund.index.tz is not None:
+        fund.index = fund.index.tz_convert("UTC").tz_localize(None)
+    fund = fund[fund.index < pd.Timestamp("2026-10-01")].reindex(index=C.index, columns=C.columns).fillna(0.0)
+    return C, QV, fund
+
+
+def backtest_id17(
+    C: pd.DataFrame,
+    QV: pd.DataFrame,
+    fund: pd.DataFrame,
+    *,
+    top_n: int | None = None,
+    min_qvol_usd: float = 0.0,
+    costo_rt_bps: float = 10.0,
+) -> dict:
+    # Señal estrictamente causal al cierre t -> posición t+1
+    q7 = QV.rolling(7, min_periods=5).mean()
+    q30 = QV.rolling(30, min_periods=20).mean()
+    r7 = C.pct_change(7, fill_method=None)
+    ratio = np.log((q7 / q30.replace(0.0, np.nan)).clip(lower=1e-6))
+    sig = (ratio * np.sign(r7)).replace([np.inf, -np.inf], np.nan)
+
+    elig = q30 >= min_qvol_usd
+    if top_n is not None:
+        ranks = q30.where(elig).rank(axis=1, ascending=False, method="first")
+        elig = elig & (ranks <= top_n)
+    sig_e = sig.where(elig)
+
+    # Pesos dollar-neutral: quintil largo vs quintil corto (mín 6 activos elegibles)
+    rk = sig_e.rank(axis=1, pct=True)
+    n_el = sig_e.notna().sum(axis=1)
+    w_long = (rk >= 0.80).astype(float)
+    w_short = (rk <= 0.20).astype(float)
+    w_long = w_long.div(w_long.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
+    w_short = w_short.div(w_short.sum(axis=1).replace(0.0, np.nan), axis=0).fillna(0.0) * 0.5
+    w = (w_long - w_short).where(n_el >= 6, 0.0)
+
+    # Rebalanceo semanal (lunes o cada 7 días) para controlar rotación, ejecutado t+1
+    rebal = pd.Series(np.arange(len(w)) % 7 == 0, index=w.index)
+    w_hold = w.where(rebal).ffill().fillna(0.0)
+    w_exec = w_hold.shift(1).fillna(0.0)
+
+    ret_d = C.pct_change(fill_method=None).clip(-0.8, 3.0).fillna(0.0)
+    turn_d = w_exec.diff().abs().sum(axis=1).fillna(0.0) * 0.5  # notional ida y vuelta fraccionario
+    pnl_gross = (w_exec * ret_d).sum(axis=1)
+    pnl_fund = -(w_exec * fund).sum(axis=1)
+    pnl_cost = turn_d * (costo_rt_bps / 1e4)
+    net_d = pnl_gross + pnl_fund - pnl_cost
+
+    # Filtro ESTRICTO DESC (< 2026-10-01 y a5_bloque == "DESC")
+    desc_mask = pd.Series([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" for d in net_d.index], index=net_d.index)
+    act_mask = (w_exec.abs().sum(axis=1) > 0.0) & desc_mask
+    s = net_d[act_mask]
+    if len(s) < 60:
+        return {"error": "muestra insuficiente", "dias": int(len(s))}
+
+    m = s.resample("ME").sum()
+    sh_d = float(s.mean() / s.std(ddof=1) * math.sqrt(365.0)) if s.std(ddof=1) > 0 else 0.0
+    sh_m, ic = sharpe_ic90_bloques(m.to_numpy(dtype=float), reps=500, bloque=3, seed=20261220)
+    p_m = float(bootstrap_p_mensual(m.to_numpy(dtype=float), reps=1000, seed=20261220))
+    mdd = float(mdd_acumulado((1.0 + s).cumprod().to_numpy(dtype=float)))
+    t_m = float(m.mean() / m.std(ddof=1) * math.sqrt(len(m))) if m.std(ddof=1) > 0 else 0.0
+
+    sub_ep = {}
+    for nom, (a, b) in {"2020-2021": ("2020-01-01", "2021-12-31"), "2022-2023": ("2022-01-01", "2023-12-31"), "2024-2026": ("2024-01-01", "2026-09-30")}.items():
+        sw = s[(s.index >= a) & (s.index <= b)]
+        if len(sw) >= 30 and sw.std(ddof=1) > 0:
+            sub_ep[nom] = {"dias": int(len(sw)), "sharpe_d": round(float(sw.mean() / sw.std(ddof=1) * math.sqrt(365.0)), 3), "ret_tot_pct": round(float(sw.sum() * 100), 2)}
+
+    pot = potencia_siguiente(t_m, len(m), 18, 0.10)  # aprox meses REP A5 disponibles en cripto 2020-2026
+    return {
+        "dias": int(len(s)),
+        "meses": int(len(m)),
+        "n_pares_med": round(float(n_el[act_mask].median()), 1),
+        "turn_diario_pct": round(float(turn_d[act_mask].mean() * 100), 2),
+        "sharpe_d": round(sh_d, 3),
+        "sharpe_m": round(float(sh_m), 3),
+        "ic90_m": [round(float(ic[0]), 2), round(float(ic[1]), 2)],
+        "t_mes": round(t_m, 2),
+        "p_mes": round(p_m, 4),
+        "mdd_pct": round(mdd * 100, 2),
+        "funding_anual_pct": round(float(pnl_fund[act_mask].mean() * 365 * 100), 2),
+        "sub_epocas": sub_ep,
+        "potencia_rep_18m": pot,
+        "_serie": s,
+    }
+
+
+def main() -> int:
+    print("Cargando paneles Binance PIT 4H + funding real...", flush=True)
+    C, QV, fund = cargar_paneles()
+    print(f"Panel: {C.shape[0]} días x {C.shape[1]} pares (< 2026-10-01)", flush=True)
+
+    # Cargar CRIPTO_COMBO DESC para correlación y delta Sharpe marginal
+    cripto_pit_v2.TRADFI_EXCLUDE.update(TOKENIZADAS)
+    combo_d = combo_series(False).taker.copy()
+    combo_d.index = pd.to_datetime(combo_d.index)
+    if combo_d.index.tz is not None:
+        combo_d.index = combo_d.index.tz_localize(None)
+    combo_d = combo_d[combo_d.index < pd.Timestamp("2026-10-01")]
+    combo_desc = combo_d[[holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" for d in combo_d.index]]
+
+    out: dict = {"capacidad": {}, "costos_todos": {}, "marginal_vs_combo": {}}
+
+    cortes = [
+        ("todos_0M", None, 0.0),
+        ("vol_5M", None, 5e6),
+        ("vol_20M", None, 20e6),
+        ("vol_50M", None, 50e6),
+        ("top_100", 100, 0.0),
+        ("top_50", 50, 0.0),
+        ("top_30", 30, 0.0),
+    ]
+    base_serie = None
+    for nom, tn, mv in cortes:
+        r = backtest_id17(C, QV, fund, top_n=tn, min_qvol_usd=mv, costo_rt_bps=10.0)
+        s = r.pop("_serie", None)
+        out["capacidad"][nom] = r
+        if nom == "todos_0M":
+            base_serie = s
+        if s is not None and len(combo_desc) > 60:
+            al = pd.concat([s.rename("id17"), combo_desc.rename("combo")], axis=1).dropna()
+            if len(al) >= 60:
+                corr = float(al["id17"].corr(al["combo"]))
+                q10 = al["combo"] <= al["combo"].quantile(0.10)
+                corr_tail = float(al.loc[q10, "id17"].corr(al.loc[q10, "combo"]))
+                sh_c = float(al["combo"].mean() / al["combo"].std(ddof=1) * math.sqrt(365.0))
+                mix50 = 0.5 * al["combo"] + 0.5 * al["id17"]
+                mix30 = 0.7 * al["combo"] + 0.3 * al["id17"]
+                sh_50 = float(mix50.mean() / mix50.std(ddof=1) * math.sqrt(365.0))
+                sh_30 = float(mix30.mean() / mix30.std(ddof=1) * math.sqrt(365.0))
+                out["marginal_vs_combo"][nom] = {
+                    "dias_comunes": int(len(al)),
+                    "corr_diaria": round(corr, 3),
+                    "corr_cola_10": round(corr_tail, 3) if np.isfinite(corr_tail) else None,
+                    "sharpe_combo": round(sh_c, 3),
+                    "sharpe_70_30": round(sh_30, 3),
+                    "sharpe_50_50": round(sh_50, 3),
+                    "delta_sh_70_30": round(sh_30 - sh_c, 3),
+                    "delta_sh_50_50": round(sh_50 - sh_c, 3),
+                }
+
+    for bps in (0.0, 10.0, 20.0, 30.0):
+        r = backtest_id17(C, QV, fund, top_n=None, min_qvol_usd=0.0, costo_rt_bps=bps)
+        r.pop("_serie", None)
+        out["costos_todos"][f"{int(bps)}bps"] = r
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"OK -> {OUT_JSON}")
+    for nom, r in out["capacidad"].items():
+        if "error" not in r:
+            mc = out["marginal_vs_combo"].get(nom, {})
+            print(f"  {nom:10} n={r['n_pares_med']:>5.1f} Sh={r['sharpe_d']:>5.2f} p={r['p_mes']:.4f} MDD={r['mdd_pct']:>5.1f}% corr={mc.get('corr_diaria')} dSh50={mc.get('delta_sh_50_50')} pot18={r['potencia_rep_18m']['potencia']:.0%}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

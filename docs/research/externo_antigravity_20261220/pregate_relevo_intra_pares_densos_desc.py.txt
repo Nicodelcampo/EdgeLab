@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Pre-gate físico 0 alpha para relevo_intra.py en pares densos (SOLO DESC, sin PnL).
+
+Mide frecuencia (ev/ses) y amplitud del movimiento del seguidor a +2m/+5m/+10m
+versus 2 x costo_base medido (costos_canonicos.json actualizado 2026-12-17).
+No optimiza umbrales ni reporta curva de PnL. También inventaria E:\\DatosNT8\\tick_history.
+"""
+from __future__ import annotations
+
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+WT_ROOT = Path(r"E:\EdgeLab-wt-spiral-phase2-20261220")
+DATA_ROOT = Path(r"E:\EdgeLab-rev1206\data\m1nt8")
+TICK_DIR = Path(r"E:\DatosNT8\tick_history")
+SPREAD_DIR = Path(r"E:\DatosNT8\spread_no_equity")
+OUT_JSON = Path(__file__).resolve().with_name("pregate_relevo_intra_pares_densos_desc.json")
+
+if str(WT_ROOT) not in sys.path:
+    sys.path.insert(0, str(WT_ROOT))
+
+from edgelab import costos, holdout  # noqa: E402
+
+PARES = [
+    ("NQ", "YM", "MYM"),
+    ("NQ", "RTY", "M2K"),
+    ("ZN", "ZB", "ZB"),
+    ("GC", "SI", "SIL"),
+    ("ES", "NQ", "MNQ"),  # control de baja densidad
+]
+
+
+def cargar_m1_desc_rth(sym: str) -> pd.DataFrame:
+    fp = DATA_ROOT / f"{sym}_M1_nonadj_utc.parquet"
+    df = pd.read_parquet(fp, columns=["close"])
+    df.index = pd.to_datetime(df.index)
+    if df.index.tz is None:
+        df.index = df.index.tz_localize("UTC")
+    df = df[df.index < pd.Timestamp("2026-10-01", tz="UTC")].sort_index()
+    ny = df.index.tz_convert("America/New_York")
+    ses = (ny.year * 10000 + ny.month * 100 + ny.day).to_numpy(dtype=np.int64)
+    mins = (ny.hour * 60 + ny.minute).to_numpy()
+    # Horario líquido RTH 09:30..15:55 ET
+    rth_mask = (mins >= 9 * 60 + 30) & (mins <= 15 * 60 + 55)
+    # Solo DESC (excluye REP/EMBARGO/HOLDOUT)
+    u_ses = np.unique(ses[rth_mask])
+    desc_set = {int(s) for s in u_ses if holdout.a5_bloque(int(s)) == "DESC"}
+    ok = rth_mask & np.isin(ses, list(desc_set))
+    out = pd.DataFrame({"close": df["close"].to_numpy(dtype=np.float64)[ok], "sesion": ses[ok]}, index=df.index[ok])
+    del df
+    gc.collect()
+    return out
+
+
+def inventariar_ticks(base: Path) -> dict[str, dict]:
+    if not base.exists():
+        return {}
+    inv: dict[str, dict] = {}
+    for d in sorted(base.iterdir()):
+        if not d.is_dir() or "HOLDOUT" in d.name.upper() or "SELLADO" in d.name.upper():
+            continue
+        sym = d.name.split("_")[0]
+        archivos = [f for f in d.iterdir() if f.is_file() and f.suffix.lower() in (".csv", ".parquet", ".txt", ".gz", ".bin")]
+        info = inv.setdefault(sym, {"contratos": [], "archivos_total": 0})
+        info["contratos"].append(d.name)
+        info["archivos_total"] += len(archivos)
+    return inv
+
+
+def main() -> int:
+    cache_m1: dict[str, pd.DataFrame] = {}
+    out: dict = {
+        "pares": {},
+        "inventario_tick_history": inventariar_ticks(TICK_DIR),
+        "inventario_spread_no_equity": inventariar_ticks(SPREAD_DIR),
+    }
+
+    for lead, foll, contrato_op in PARES:
+        print(f"Pre-gate 0-alpha {lead} -> {foll} (op={contrato_op})...", flush=True)
+        for s in (lead, foll):
+            if s not in cache_m1:
+                cache_m1[s] = cargar_m1_desc_rth(s)
+
+        dl = cache_m1[lead]
+        df = cache_m1[foll]
+        j = pd.concat([dl["close"].rename("l"), df["close"].rename("f"), dl["sesion"].rename("ses")], axis=1).dropna()
+        j = j[j["ses"].diff().fillna(1) == 0].copy()  # no mezclar fronteras de día
+        dl_ret = j["l"].diff()
+        df_ret = j["f"].diff()
+        misma_ses = j["ses"].diff() == 0
+        dl_ret = dl_ret.where(misma_ses)
+        df_ret = df_ret.where(misma_ses)
+
+        # Escala ex-ante causal: rolling std de 20 sesiones (~7.700 barras RTH) desplazado 1 minuto
+        win = 7700
+        sd_l = dl_ret.rolling(win, min_periods=1000).std().shift(1)
+        sd_f = df_ret.rolling(win, min_periods=1000).std().shift(1)
+        imp_l = (dl_ret / sd_l).replace([np.inf, -np.inf], np.nan)
+        imp_f = (df_ret / sd_f).replace([np.inf, -np.inf], np.nan)
+
+        # Ventana exacta de relevo_intra.py (impulso >= 2 SD, retención >= 50%, seguidor < 1 SD)
+        imp_l_prev = imp_l.shift(1)
+        imp_f_prev = imp_f.shift(1)
+        ses_prev = j["ses"].shift(1) == j["ses"]
+        lado = np.sign(imp_l_prev)
+        ventana = (
+            ses_prev
+            & (imp_l_prev.abs() >= 2.0)
+            & (lado * (imp_l_prev + imp_l) >= 0.5 * imp_l_prev.abs())
+            & (imp_f_prev.abs() + imp_f.abs() < 1.0)
+        )
+
+        idx_ev = np.flatnonzero(ventana.fillna(False).to_numpy())
+        n_ses = int(j["ses"].nunique())
+        c_base_pts = float(costos.friccion_rt_puntos(contrato_op, "base"))
+        dos_costos = 2.0 * c_base_pts
+
+        # Amplitud ABSOLUTA del seguidor a +2m, +5m, +10m (target-free: |f[t+h] - f[t]|, SIN signo ni PnL)
+        f_arr = j["f"].to_numpy()
+        ses_arr = j["ses"].to_numpy()
+        amplitudes = {}
+        for h in (2, 5, 10):
+            valid_h = idx_ev + h < len(f_arr)
+            ie = idx_ev[valid_h]
+            ie = ie[ses_arr[ie] == ses_arr[ie + h]]
+            abs_mov = np.abs(f_arr[ie + h] - f_arr[ie])
+            if len(abs_mov) == 0:
+                continue
+            amplitudes[f"{h}m"] = {
+                "n_ev": int(len(abs_mov)),
+                "abs_med_pts": round(float(np.median(abs_mov)), 5),
+                "abs_p75_pts": round(float(np.percentile(abs_mov, 75)), 5),
+                "abs_p90_pts": round(float(np.percentile(abs_mov, 90)), 5),
+                "frac_supera_2costos": round(float(np.mean(abs_mov >= dos_costos)), 4),
+                "ratio_med_sobre_2costos": round(float(np.median(abs_mov) / dos_costos), 3) if dos_costos > 0 else 0.0,
+            }
+
+        out["pares"][f"{lead}->{foll}"] = {
+            "contrato_operado": contrato_op,
+            "sesiones_desc": n_ses,
+            "eventos_ventana": int(len(idx_ev)),
+            "ev_por_sesion": round(len(idx_ev) / max(n_ses, 1), 3),
+            "costo_base_pts": round(c_base_pts, 6),
+            "dos_costos_pts": round(dos_costos, 6),
+            "amplitud_absoluta_seguidor": amplitudes,
+        }
+        del j
+        gc.collect()
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"OK -> {OUT_JSON}")
+    for k, v in out["pares"].items():
+        a5 = v["amplitud_absoluta_seguidor"].get("5m", {})
+        print(f"  {k:10} ev/ses={v['ev_por_sesion']:>5.2f} 2c={v['dos_costos_pts']:<8} |mov5m|_med={a5.get('abs_med_pts')} ratio={a5.get('ratio_med_sobre_2costos')} >2c={a5.get('frac_supera_2costos')}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

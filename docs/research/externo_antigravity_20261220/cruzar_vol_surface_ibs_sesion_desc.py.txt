@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Cruce exploratorio (SOLO DESC, < 2026-10-01):
+Superficie de volatilidad CBOE (rezago estricto K61) x H1 IBS por sesion CME (ES, NQ, YM, RTY).
+
+Aislamiento:
+- Lee E:\\EdgeLab-rev1206 en modo lectura solamente.
+- Nunca carga REP, HOLDOUT ni datos >= 2026-10-01.
+- Mide impacto en Sharpe mensual, R por tramo/op, Ret/MDD diario y MAE intradia (p5 / worst).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, sharpe_ic90_bloques  # noqa: E402
+from huecos_intradia_prop_20261215 import FUT, TOPE, cargar, pares  # noqa: E402
+
+VOL_PARQUET = Path(r"E:\DatosNuevos_EdgeLab\cboe_vol_surface\vol_surface_daily_pre20261001.parquet")
+OUT_JSON = Path(__file__).resolve().with_name("cruce_vol_surface_ibs_sesion_desc.json")
+
+
+def cargar_cboe() -> pd.DataFrame:
+    df = pd.read_parquet(VOL_PARQUET).copy()
+    if not isinstance(df.index, pd.DatetimeIndex):
+        df.index = pd.to_datetime(df.index)
+    df = df.sort_index()
+    fechas_int = df.index.strftime("%Y%m%d").astype(int)
+    assert (fechas_int < 20261001).all(), "Fuga temporal en parquet CBOE >= 2026-10-01"
+    df["fecha_int"] = fechas_int.to_numpy(np.int64)
+    return df
+
+
+def extraer_tramos_h1_desc() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, list[int]]]:
+    """Replica exacta de h1() restringida estrictamente a blq == 'DESC'."""
+    tramos = []
+    ops = []
+    meses: dict[str, list[int]] = {}
+    for sym in FUT:
+        S, D = cargar(sym, bloques=("DESC",))
+        assert set(S.blq.unique()) == {"DESC"}, f"{sym} contiene bloques no DESC: {set(S.blq.unique())}"
+        assert (S.index < 20261001).all(), f"{sym} contiene fechas >= 2026-10-01"
+
+        g = D[(D.m > 570) & (D.m <= 960)].groupby("f")
+        hh, ll, p16, ult = (x.reindex(S.index).to_numpy(float) for x in (g.h.max(), g.l.min(), g.c.last(), g.m.max()))
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ibs = np.where(hh > ll, (p16 - ll) / (hh - ll), np.nan)
+        p18 = D[(D.m >= 1080) & (D.m <= 1085)].groupby("f").c.last().reindex(S.index).to_numpy(float)
+        lo = D[(D.m > 1085) | (D.m <= 960)].groupby("f").l.min().reindex(S.index).to_numpy(float)
+        atr = S.atr.to_numpy(float)
+        emp = S.empalme.to_numpy(bool)
+        bid = S.bid.to_numpy()
+        fe = S.index.to_numpy(np.int64)
+        bien = np.isfinite(p18) & np.isfinite(p16) & (ult >= 955)
+        fr = costos.friccion_rt_puntos(sym, "base")
+
+        def ok(d: int, e: int) -> bool:
+            return bool(
+                e < len(fe)
+                and bid[e] == bid[d]
+                and not emp[d : e + 1].any()
+                and ult[d] >= 955
+                and bien[d + 1 : e + 1].all()
+                and np.isfinite(atr[d])
+                and atr[d] > 0
+            )
+
+        for d, e in pares(ibs, ok):
+            r_op = float((p16[d + 1 : e + 1] - p18[d + 1 : e + 1] - fr).sum() / atr[d])
+            ops.append(dict(act=sym, fecha_entry=int(fe[d]), mes=int(fe[d] // 100), tramos=e - d, R=r_op))
+            for k in range(d + 1, e + 1):
+                r_k = float((p16[k] - p18[k] - fr) / atr[d])
+                mae_k = float(min(0.0, (lo[k] - p18[k]) / atr[d]))
+                tramos.append(
+                    dict(
+                        act=sym,
+                        fecha_entry=int(fe[d]),
+                        fecha=int(fe[k]),
+                        mes=int(fe[k] // 100),
+                        R=r_k,
+                        mae=mae_k,
+                    )
+                )
+        meses[sym] = sorted({int(x // 100) for x in fe})
+        for m in meses[sym]:
+            assert holdout.a5_bloque(m * 100 + 15) == "DESC", f"Mes no DESC detectado: {m}"
+    return pd.DataFrame(tramos), pd.DataFrame(ops), meses
+
+
+def adjuntar_cboe_k61(tramos: pd.DataFrame, cboe: pd.DataFrame) -> pd.DataFrame:
+    """Rezago estricto K61: para sesion de fecha F (entra 18:05 del dia previo), usa ultimo cierre CBOE < F."""
+    c_dates = cboe["fecha_int"].to_numpy(np.int64)
+    f_vals = tramos["fecha"].to_numpy(np.int64)
+    idx = np.searchsorted(c_dates, f_vals, side="left") - 1
+    out = tramos.copy()
+    valid = idx >= 0
+    cols = ["VIX", "VIX9D", "VIX3M", "VIX6M", "VVIX", "SKEW", "ratio_9d_vix", "ratio_vix_3m", "slope_3m_6m"]
+    out["cboe_fecha"] = np.where(valid, c_dates[np.maximum(idx, 0)], -1)
+    assert (out.loc[valid, "cboe_fecha"] < out.loc[valid, "fecha"]).all(), "Violacion K61: cboe_fecha >= fecha"
+    for c in cols:
+        arr = cboe[c].to_numpy(float)
+        out[c] = np.where(valid, arr[np.maximum(idx, 0)], np.nan)
+    return out
+
+
+def metricas_tramos(df: pd.DataFrame, meses: dict[str, list[int]], scale: np.ndarray) -> dict:
+    """Calcula metricas de canasta equiponderada (misma logica que huecos_intradia_prop_20261215) con escala por tramo."""
+    tmp = df.copy()
+    tmp["scale"] = scale
+    tmp["R_eff"] = tmp["R"] * tmp["scale"]
+    tmp["mae_eff"] = tmp["mae"] * tmp["scale"]
+    activos = tmp[tmp["scale"] > 0]
+
+    # Canasta mensual (media de los 4 futuros, 0 en meses DESC sin op)
+    s_mes = [tmp[tmp.act == a].groupby("mes")["R_eff"].sum().reindex(ms).fillna(0.0) for a, ms in meses.items()]
+    m_can = pd.concat(s_mes, axis=1).mean(axis=1).sort_index().to_numpy(float)
+    sh, ic = sharpe_ic90_bloques(m_can, seed=20261215)
+    p_m = bootstrap_p_mensual(m_can, seed=20261215)
+
+    # Curva diaria equiponderada entre activos (suma del dia / 4, para Ret/MDD realista prop)
+    eq_dia = tmp.groupby("fecha")["R_eff"].sum() / len(FUT)
+    cum = eq_dia.cumsum()
+    dd = cum - cum.cummax()
+    mdd = float(-dd.min()) if len(dd) else 0.0
+    ret_tot = float(cum.iloc[-1]) if len(cum) else 0.0
+    ret_mdd = round(ret_tot / mdd, 2) if mdd > 0 else None
+
+    # Peor dia conjunto de cartera (suma R_eff / 4, y suma mae_eff / 4 como peor MAE simultaneo)
+    peor_dia_r = round(float(eq_dia.min()), 3) if len(eq_dia) else 0.0
+    mae_dia_port = tmp.groupby("fecha")["mae_eff"].sum() / len(FUT)
+    peor_dia_mae = round(float(mae_dia_port.min()), 3) if len(mae_dia_port) else 0.0
+
+    por_ind = {}
+    for a in FUT:
+        sub = activos[activos.act == a]
+        por_ind[a] = dict(
+            n=int(len(sub)),
+            R_eff=round(float(sub["R_eff"].mean()), 4) if len(sub) else None,
+            mae_peor=round(float(sub["mae_eff"].min()), 2) if len(sub) else None,
+        )
+
+    return dict(
+        n_tramos=int(len(activos)),
+        pct_activos=round(100.0 * len(activos) / len(df), 1),
+        r_tramo_eff=round(float(activos["R_eff"].mean()), 4) if len(activos) else 0.0,
+        r_mes=round(float(m_can.mean()), 4),
+        sharpe=round(float(sh), 3),
+        ic90=[round(float(x), 2) for x in ic],
+        p_mensual=round(float(p_m), 4),
+        ret_tot_canasta=round(ret_tot, 2),
+        mdd_canasta=round(mdd, 2),
+        ret_mdd=ret_mdd,
+        peor_dia_r=peor_dia_r,
+        peor_dia_mae_canasta=peor_dia_mae,
+        mae_tramo_p5=round(float(activos["mae_eff"].quantile(0.05)), 2) if len(activos) else None,
+        mae_tramo_peor=round(float(activos["mae_eff"].min()), 2) if len(activos) else None,
+        por_indice=por_ind,
+    )
+
+
+def main() -> None:
+    cboe = cargar_cboe()
+    tramos, ops, meses = extraer_tramos_h1_desc()
+    T = adjuntar_cboe_k61(tramos, cboe)
+
+    conds = {
+        "ratio_vix_3m > 1.00": T["ratio_vix_3m"] > 1.00,
+        "ratio_9d_vix > 1.05": T["ratio_9d_vix"] > 1.05,
+        "VVIX > 110": T["VVIX"] > 110.0,
+        "SKEW > 140": T["SKEW"] > 140.0,
+        "ratio_vix_3m > 1.00 OR VVIX > 110": (T["ratio_vix_3m"] > 1.00) | (T["VVIX"] > 110.0),
+    }
+
+    # Diagnóstico: ¿cómo rinde H1 DENTRO vs FUERA de cada régimen?
+    diag = {}
+    for nombre, mask in conds.items():
+        m = mask.fillna(False)
+        col_req = (
+            ["ratio_vix_3m", "VVIX"]
+            if "OR" in nombre
+            else ["ratio_vix_3m"]
+            if "vix_3m" in nombre
+            else ["ratio_9d_vix"]
+            if "9d_vix" in nombre
+            else ["VVIX"]
+            if "VVIX" in nombre
+            else ["SKEW"]
+        )
+        cov = T[col_req].notna().all(axis=1)
+        in_df = T[m]
+        out_df = T[cov & (~m)]
+        diag[nombre] = dict(
+            cobertura_tramos=f"{int(cov.sum())}/{len(T)}",
+            en_estres=dict(
+                n=int(len(in_df)),
+                R=round(float(in_df.R.mean()), 4) if len(in_df) else None,
+                mae_p5=round(float(in_df.mae.quantile(0.05)), 2) if len(in_df) else None,
+                mae_peor=round(float(in_df.mae.min()), 2) if len(in_df) else None,
+            ),
+            fuera_estres=dict(
+                n=int(len(out_df)),
+                R=round(float(out_df.R.mean()), 4) if len(out_df) else None,
+                mae_p5=round(float(out_df.mae.quantile(0.05)), 2) if len(out_df) else None,
+                mae_peor=round(float(out_df.mae.min()), 2) if len(out_df) else None,
+            ),
+        )
+
+    resultados = {
+        "muestra": dict(
+            bloque="DESC",
+            fecha_min=int(T.fecha.min()),
+            fecha_max=int(T.fecha.max()),
+            meses_desc=len(sorted({m for ms in meses.values() for m in ms})),
+            n_tramos=int(len(T)),
+            n_ops=int(len(ops)),
+        ),
+        "diagnostico_en_vs_fuera_estres": diag,
+        "estrategias_todo_desc": {},
+        "estrategias_submuestra_comun_2011_plus": {},
+    }
+
+    base_all = metricas_tramos(T, meses, np.ones(len(T), dtype=float))
+    resultados["estrategias_todo_desc"]["BASELINE"] = base_all
+    for nombre, mask in conds.items():
+        m = mask.fillna(False).to_numpy(bool)
+        resultados["estrategias_todo_desc"][f"VETO_0x ({nombre})"] = metricas_tramos(T, meses, np.where(m, 0.0, 1.0))
+        resultados["estrategias_todo_desc"][f"HALF_0.5x ({nombre})"] = metricas_tramos(T, meses, np.where(m, 0.5, 1.0))
+
+    # Submuestra donde las 4 metricas CBOE existen (2011+, evita sesgo de NaN en VIX9D/VVIX antes de 2011)
+    cov4 = T[["ratio_vix_3m", "ratio_9d_vix", "VVIX", "SKEW"]].notna().all(axis=1)
+    T_sub = T[cov4].reset_index(drop=True)
+    meses_sub = {a: sorted(set(T_sub[T_sub.act == a].mes.tolist())) for a in FUT}
+    resultados["submuestra_comun_info"] = dict(
+        fecha_min=int(T_sub.fecha.min()),
+        fecha_max=int(T_sub.fecha.max()),
+        n_tramos=int(len(T_sub)),
+    )
+    resultados["estrategias_submuestra_comun_2011_plus"]["BASELINE"] = metricas_tramos(
+        T_sub, meses_sub, np.ones(len(T_sub), dtype=float)
+    )
+    for nombre, mask in conds.items():
+        m_sub = mask[cov4].to_numpy(bool)
+        resultados["estrategias_submuestra_comun_2011_plus"][f"VETO_0x ({nombre})"] = metricas_tramos(
+            T_sub, meses_sub, np.where(m_sub, 0.0, 1.0)
+        )
+        resultados["estrategias_submuestra_comun_2011_plus"][f"HALF_0.5x ({nombre})"] = metricas_tramos(
+            T_sub, meses_sub, np.where(m_sub, 0.5, 1.0)
+        )
+
+    OUT_JSON.write_text(json.dumps(resultados, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(resultados, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

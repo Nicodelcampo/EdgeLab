@@ -1,17 +1,27 @@
 """CLI transaccional unificado de EdgeLab (`python -m edgelab`).
 
 Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `docs/RECURSOS_EDGELAB.md`):
-  - `inicio`         Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
-  - `buscar`         Antecedentes de una idea + código que ya lo hace.
-  - `puerta`         Puerta previa a una corrida.
-  - `movimiento`     Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
-  - `potencia`       Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
-  - `cerrar`         Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
-  - `cuenta`         Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
-  - `doctor-datos`   Audita disponibilidad de datasets locales sin tocar rutas selladas.
-  - `nueva-campana`  Consulta antecedentes y crea `PREREGISTRO.md` validado.
-  - `bloquear`       Valida, commitea aislado y registra pruebas (global o `--shard`).
-  - `auditar`        Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `inicio`                Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
+  - `sueltos`               Trabajo medido que no está en esta rama: otros worktrees e informes de agentes fuera del repo; `--absorber` los trae.
+  - `buscar`                Antecedentes de una idea + código que ya lo hace (+ índice FTS5).
+  - `indexar-investigacion` Construye, audita y consulta `docs/research/research_index.sqlite` (FTS5/BM25 sin sellados).
+  - `encaje`                Compara cuenta, operaciones/mes y bruto contra `config/necesidades.json`.
+  - `contexto-ideas`        Genera `docs/research/CONTEXTO_PARA_PROPONER.md` para proponer ideas sin repetir.
+  - `triage`                Evalúa una propuesta externa de ideas (encaje + choques `NO_REPETIR`).
+  - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
+  - `puerta`                Puerta previa a una corrida.
+  - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
+  - `confirmar-sintetico`  Qué desempeño en sintético necesita el motor (requisito) o veredicto de un resultado real con n acotado.
+  - `potencia`              Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
+  - `cerrar`                Arma RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit desde `LECTURA.json`.
+  - `cuenta`                Evalúa una serie diaria en cuentas prop por saldo (reglas en config).
+  - `doctor-datos`          Audita disponibilidad de datasets locales sin tocar rutas selladas.
+  - `nueva-campana`         Consulta antecedentes y crea `PREREGISTRO.md` validado.
+  - `bloquear`              Valida, commitea aislado y registra pruebas (global o `--shard`).
+  - `auditar`               Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `recursos`              Mapa vivo de SDK, datasets, condiciones y ejecutores.
+
+K68: excluye — el CLI no calcula retornos ni PnL sobre M1_nonadj_utc; sólo documenta la salida del subcomando m1-a-parquet.
 """
 from __future__ import annotations
 
@@ -77,6 +87,8 @@ def cmd_inicio(dias: int = 60) -> int:
     viejos = _pr_sin_integrar()
     if viejos is None: print("\nPR SIN INTEGRAR: no se pudo consultar GitHub")
     elif viejos: print(f"\nPR SIN INTEGRAR hace más de 3 días: {len(viejos)} (lo medido ahí no está en esta rama; se unen con `git merge` + `tools/unir_registros.py resolver`)\n  " + "\n  ".join(viejos))
+    from edgelab.research import sueltos as SU
+    if s := SU.resumen(): print("\nTRABAJO SUELTO (medido y fuera de esta rama; registrarlo antes de proponer algo parecido):\n" + s)
     es = FA.cargar()
     for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
         s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")
@@ -84,6 +96,22 @@ def cmd_inicio(dias: int = 60) -> int:
     from edgelab.research.encaje import resumen
     print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
     print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    return 0
+
+
+def cmd_sueltos(absorber: list[str] | None, fuente: str, fecha: str | None, gancho: bool) -> int:
+    from edgelab.research import sueltos as SU
+    if gancho:      # fin de turno: sólo avisa si acá quedó una corrida terminada sin cerrar
+        from edgelab.sdk.cierre_campana import abiertas
+        ab = [a["campania"] for a in abiertas() if a["falta"].startswith("cerrar")]
+        if ab: print(json.dumps({"systemMessage": "EdgeLab: corrida terminada sin cerrar: " + ", ".join(ab) + ". Cerrar con `python -m edgelab cerrar <id> --commit`."}, ensure_ascii=False))
+        return 0
+    if absorber:
+        r = SU.absorber(absorber, fuente, fecha or dt.date.today().isoformat()); print(json.dumps(r, indent=1, ensure_ascii=False))
+        print("Falta el juicio: resumir en EXPLORACION.md y registrar lo que valga con tools/factores.py."); return 0
+    w, e = SU.en_worktrees(), SU.informes_externos()
+    print(f"CAMPAÑAS EN OTROS WORKTREES: {len(w)}"); [print(f"  {x['campania']}: {x['falta']}\n    " + "\n    ".join(x["donde"])) for x in w]
+    print(f"INFORMES FUERA DEL REPO: {len(e)}"); [print(f"  {x['fecha']} {x['fuente']}: {x['archivo']}") for x in e]
     return 0
 
 
@@ -141,6 +169,22 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
         z = r["tabla"][k.replace("contraida", "cero")]
         print(f"{k[:-10]:26} {e['neto12']:>9} ({z['neto12']:>6}) {e['p_retiro12']:>6} ({z['p_retiro12']:>5}) {e['neto24']:>9} ({z['neto24']:>6}) {str(e['meses_primer_retiro']):>16}")
     print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
+    return 0
+
+
+def cmd_confirmar_sintetico(args) -> int:
+    """Método de docs/research/METODO_CONFIRMACION_SINTETICA.md (edgelab.discovery.confirmacion_sintetica)."""
+    from edgelab.discovery import confirmacion_sintetica as CS
+    if args.modo == "requisito":
+        out = CS.requisito(args.prior, args.fric, args.potencia)
+    else:
+        if not (args.sim and args.real):
+            raise SystemExit("veredicto necesita --sim (JSON de mundos) y --real (npz con M y N)")
+        from edgelab.discovery.recuperacion_dr2 import MECANISMOS
+        objetivos = {m: v["objetivo"] for m, v in MECANISMOS.items()}
+        out = CS.veredicto_desde_archivos(args.sim, args.real, args.alfa, args.t_mitad, args.prior, args.fric,
+                                          args.compatible, objetivos, reps_placebo=args.reps)
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     return 0
 
 
@@ -270,6 +314,17 @@ def construir_parser() -> argparse.ArgumentParser:
     p_tri = sub.add_parser("triage", help="Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas.")
     p_tri.add_argument("propuesta"); p_tri.add_argument("--write", action="store_true", help="escribe TRIAGE_<propuesta>.md al lado")
 
+    p_cs = sub.add_parser("confirmar-sintetico", help="Confirmar con n real acotado usando potencia y falsos del motor en sintético.")
+    p_cs.add_argument("modo", choices=["requisito", "veredicto"])
+    p_cs.add_argument("--prior", type=float, required=True, help="tasa base de ventajas reales en esta etapa")
+    p_cs.add_argument("--fric", type=float, required=True, help="fricción en R por operación")
+    p_cs.add_argument("--potencia", type=float, default=.25, help="requisito: potencia supuesta del motor")
+    p_cs.add_argument("--sim", nargs="*", default=[], help="veredicto: JSON de recuperacion_dr2 (nulos y plantados)")
+    p_cs.add_argument("--real", help="veredicto: npz con M y N (sesiones × columnas) del caso real")
+    p_cs.add_argument("--alfa", type=float, default=.05)
+    p_cs.add_argument("--t-mitad", type=float, default=0.)
+    p_cs.add_argument("--reps", type=int, default=2000, help="repeticiones del placebo real")
+    p_cs.add_argument("--compatible", action="store_true", help="el tramo real cae en la banda del banco DR")
     p_mov = sub.add_parser("movimiento", help="Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía.")
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
@@ -299,8 +354,23 @@ def construir_parser() -> argparse.ArgumentParser:
     p_aud = sub.add_parser("auditar", help="Diagnóstico forense de episodios y Sharpe sobre CSV/JSON.")
     p_aud.add_argument("ruta")
 
+    p_su = sub.add_parser("sueltos", help="Trabajo medido que no está en esta rama (otros worktrees, informes de agentes fuera del repo) y cómo traerlo.")
+    p_su.add_argument("--absorber", nargs="+", metavar="ARCHIVO", help="Copia estos informes y lo que citan a docs/research/externo_<fuente>_<fecha>/ con su sha256.")
+    p_su.add_argument("--fuente", default="antigravity"); p_su.add_argument("--fecha", help="AAAA-MM-DD (hoy por defecto)")
+    p_su.add_argument("--gancho", action="store_true", help="Modo fin de turno (hook Stop).")
     p_rec = sub.add_parser("recursos", help="Mapa vivo de SDK, datasets, condiciones y ejecutores.")
     p_rec.add_argument("--json", action="store_true")
+
+    p_idx = sub.add_parser(
+        "indexar-investigacion",
+        help="Construye, audita o consulta el índice FTS5 local docs/research/research_index.sqlite (sin sellados).",
+    )
+    p_idx.add_argument("--build", action="store_true", help="Reconstruye el índice FTS5 local.")
+    p_idx.add_argument("--audit", action="store_true", help="Muestra auditoría de carpetas huérfanas, preregistros abiertos y factores.")
+    p_idx.add_argument("--query", help="Consulta BM25 en el índice FTS5.")
+    p_idx.add_argument("--limit", type=int, default=10, help="Máximo de resultados para --query.")
+    p_idx.add_argument("--kind", help="Filtra --query por tipo (md, json, factor, trial, rama).")
+    p_idx.add_argument("--json", action="store_true", help="Imprime salida en JSON.")
 
     return ap
 
@@ -318,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
         return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
+    if args.cmd == "sueltos":
+        return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
         return cmd_encaje(args.cuenta, args.ops_mes, args.ops_rep, args.potencia_rep, args.bruto_sd)
     if args.cmd == "contexto-ideas":
@@ -334,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
         f = Path(args.propuesta); md = TR.markdown(f, TR.triage(f))
         if args.write: (f.parent / f"TRIAGE_{f.stem}.md").write_text(md, encoding="utf-8", newline="\n")
         print(md); return 0
+    if args.cmd == "confirmar-sintetico":
+        return cmd_confirmar_sintetico(args)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "potencia":
@@ -346,10 +420,50 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_bloquear(args.camp_id, args.familia, args.n_pruebas, shard=args.shard)
     if args.cmd == "auditar":
         return cmd_auditar(args.ruta)
+    if args.cmd == "indexar-investigacion":
+        from edgelab.research import research_index as RI
+
+        out_idx: dict[str, Any] = {}
+        if args.build or (not args.audit and not args.query):
+            out_idx["build"] = RI.construir_indice(ROOT)
+        if args.audit:
+            out_idx["audit"] = RI.auditar_memoria(ROOT)
+        if args.query:
+            out_idx["query"] = args.query
+            out_idx["results"] = RI.buscar_indice(
+                args.query,
+                root=ROOT,
+                limit=args.limit,
+                kind=args.kind,
+                auto_build=True,
+            )
+        if args.json:
+            print(json.dumps(out_idx, indent=2, ensure_ascii=False))
+        else:
+            if "build" in out_idx:
+                b = out_idx["build"]
+                print(
+                    f"Índice FTS5 construido: {b['doc_count']} docs ({b['by_kind']}) -> {b['db_path']} | "
+                    f"huérfanas={b['orphan_dirs_count']}, preregistros_abiertos={b['open_preregs_count']}"
+                )
+            if "audit" in out_idx:
+                au = out_idx["audit"]
+                print(
+                    f"Auditoría memoria: subdirs={au['total_subdirs']}, "
+                    f"preregistros_abiertos={au['open_preregs_count']}, "
+                    f"carpetas_huerfanas={au['orphan_dirs_count']}, "
+                    f"factores_activos={au['factores_por_estado']}"
+                )
+            if "results" in out_idx:
+                print(f"Resultados para «{args.query}» ({len(out_idx['results'])}):")
+                for r in out_idx["results"]:
+                    print(f"  [{r['kind']}] {r['path']} ({r['family']} | {r['status'] or '-'}) — {r['title'][:90]}")
+        return 0
     if args.cmd == "recursos":
+        import edgelab.sdk as sdk_pkg
         from edgelab.research import catalogo_condiciones as CC
         datos = {
-            "sdk": ["datos", "indicadores", "costos_swap", "stats", "cartera", "gobernanza", "regla_fija", "cierre_campana"],
+            "sdk": list(sdk_pkg.__all__),
             "datasets": inventario_datos(ROOT),
             "condiciones_base": len(CC.CONDICIONES),
             "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),

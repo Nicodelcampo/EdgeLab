@@ -4,22 +4,23 @@
 
 ## Entrada vigente
 
-`docs/research/HANDOFF_PLAN_NICO_20261211.md` (2026-12-11)
+`CLAUDE.md` (espejado en `AGENTS.md` / `GEMINI.md`) + `docs/ESTADO_VIVO.md` + `python -m edgelab inicio`.
+Ultimo `HANDOFF_*` (referencia secundaria): `docs/research/HANDOFF_PLAN_NICO_20261211.md` (2026-12-11).
 
-Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) → `PENDIENTE.md` (decisiones abiertas).
+Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (modulos) → `docs/research/CONTEXTO_PARA_PROPONER.md`.
 
 ## Por area
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 123 |
+| `docs` | 125 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 3 |
+| `docs/cartera` | 4 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
 | `docs/forward` | 4 |
@@ -32,7 +33,7 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2260 |
+| `docs/research` | 2338 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -41,10 +42,16 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
+| SSRN | 2 | `SSRN_COMBINACIONES_20261219.md` | 2026-12-19 | PROPUESTA — lectura de literatura y del libro de EdgeLab; no mide ganancias ni g |
+| REQSEARCHER | 1 | `REQSEARCHER_EVALUACION_20261219.md` | 2026-12-19 | EVALUACIÓN — lectura del documento de Nico (reQsearcher_Completo_Todos_los_Reels |
+| INVENTARIO | 2 | `INVENTARIO_APERTURAS.md` | 2026-12-19 | RESULTADO (diagnóstico del repo, sin datos de mercado nuevos; no gasta pruebas) |
+| ESPIRAL | 1 | `ESPIRAL_1_TASA_BASE_Y_RELECTURA.md` | 2026-12-19 | RESULTADO (sensibilidad del libro de evidencia; no modifica LIBRO_EVIDENCIA.json |
+| DATOS | 2 | `DATOS_NUEVOS_CRUCES_20261219.md` | 2026-12-19 | PROPUESTA — mapa de aplicaciones; no mide ganancias ni gasta pruebas. Los conteo |
+| PENDIENTES | 2 | `PENDIENTES_ASTRA_20261218.md` | 2026-12-18 | PENDIENTE (2026-12-18). Rama codex/trz-motor, sin integrar a foundation/f0b-comp |
 | PROPS | 1 | `PROPS_ALTERNATIVAS_20261215.md` | 2026-12-15 | PROPUESTA — mapa para decidir. Reglas leídas en las páginas de cada firma el 202 |
 | ORDEN | 1 | `ORDEN_MERGE_20261211.md` | 2026-12-11 | PROPUESTA (no se mergeó nada). Fecha: 2026-12-11. Base foundation/f0b-compatibil |
 | HANDOFF | 25 | `HANDOFF_PLAN_NICO_20261211.md` | 2026-12-11 | HANDOFF. Rama viva foundation/f0b-compatibility-probe (y main) avanzadas a 09900 |
-| DATOS | 1 | `DATOS_CRUDOS_NUEVOS_20261211.md` | 2026-12-11 | PROVISIONAL — notebooks lanzados en Kaggle; falta convertir sus salidas en datas |
 | BANCO | 5 | `BANCO_PLANTADO_RESULTADOS_20261211.md` | 2026-12-11 | PROVISIONAL — calibración del PROCESO (qué detecta cada generador cuando la seña |
 | REVISION | 11 | `REVISION_SESGO_20261208.md` | 2026-12-08 | VIGENTE — revisión pedida por Nico el 2026-12-08: «noto demasiada diferencia ent |
 | PENDIENTE | 2 | `PENDIENTE_ALGOCLOUD_233_BLOQUES_Y_PLANTILLAS_20261204.md` | 2026-12-04 | PENDIENTE — insumo instalado localmente en SQX (C:\StrategyQuantX145\user\), res |
@@ -92,15 +99,9 @@ Despues: `docs/PRODUCT.md` (producto y roadmap) → `docs/MODULES.md` (modulos) 
 | REFERENCIA | 1 | `REFERENCIA_COSTOS_PROPS_BROKERS_20261014.md` | 2026-10-14 | referencia, no medición. Sin P&L, sin retornos. Insumo para el ledger de costos  |
 | R3 | 3 | `R3_DIRECCION_15_60M_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL (partición de descubrimiento; la replicación no se abrió) |
 | R2 | 2 | `R2_RECORRIDO_VS_FRICCION_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL (descriptivo, target-free; release v4 aprobada, purpose=provisional_ |
-| INVENTARIO | 1 | `INVENTARIO_LINEA_MAIN_20261014.md` | 2026-10-14 | VIGENTE (unificación ejecutada el 2026-10-14; ver docs/DECISIONES_20261014.md) |
 | GC | 1 | `GC_PRESSURE_PROGRESS_V2_MANIFIESTO_20261014.md` | 2026-10-14 | fase RTH (08:30–15:00 CT) / OTHER, y dirección del flujo previo (±1). Celdas fas |
 | AVZP2 | 10 | `AVZP2_RACIMO_REPLICA_ES_NQ_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL. Todo lo de esta acta se calculó sobre la release liquid_tick_v1 v3, |
 | PROPFIRM | 3 | `PROPFIRM_LUCID_REFERENCIAS_20261013.md` | 2026-10-13 | - |
-| EXTERNAL | 1 | `EXTERNAL_FINDING_MNQ_PHENOMENA_V4_20261013.md` | 2026-10-13 | - |
-| GEX1 | 5 | `GEX1_ERRATA_I2D_20261012.md` | 2026-10-12 | - |
-| AVZVOL | 21 | `AVZVOL_VENCIMIENTOS_Y_FUENTE_20261011.md` | 2026-10-11 | - |
-| LITCHECK | 1 | `LITCHECK_SSRN_20261009.md` | 2026-10-09 | PRE_REGISTERED_EXPLORATORY (hipótesis, métricas y reglas fijadas en |
-| KAGGLE | 4 | `KAGGLE_RUN_HARNESS_GAPS_20261009.md` | 2026-10-09 | GAPS_IDENTIFIED → se actualiza al final (sección 4) con lo que se implementó. |
 
 ## Superados (9)
 

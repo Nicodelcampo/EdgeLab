@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Evaluacion estrictamente en DESC (2022-01-01 <= d < 2026-10-01) de mezclas Bybit PIT
+(CRIPTO_COMBO restringido a Bybit + ID17_COMPLETA + ID43_PATH_EFF_7D_4H) en HyroTrader
+usando el evaluador oficial `edgelab.propfirm.cuenta.evaluar`.
+
+Incluye trayectoria intradia real a 4H (simultanea) y cota pesimista, mas verificacion de
+correlaciones contra CRIPTO_COMBO restringido a Bybit (restringir=True).
+
+Aislamiento: cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra; cero REP, HOLDOUT ni TERMINAL.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import cripto_pit_v2  # noqa: E402
+from cripto_prop_hyro_20261215 import CAPITAL, COSTO_PLANO, elegibles  # noqa: E402
+from edgelab import holdout  # noqa: E402
+from edgelab.cripto_builder_4h import aplicar_control_squeeze_4h, cargar_paneles_4h_pit, generar_pesos_4h  # noqa: E402
+from edgelab.cripto_builder_v2 import cargar_paneles_ohlc_flujo, generar_pesos_v2  # noqa: E402
+from edgelab.cripto_simulador import simular_cartera_cripto  # noqa: E402
+from edgelab.propfirm import cuenta  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+
+CRYPTO_4H_DIR = EDGELAB_ROOT / "data" / "crypto_binance_pit_4h"
+FUNDING_1D = Path(r"E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet")
+OUT_JSON = Path(__file__).resolve().with_name("evaluar_hyro_mezclas_cripto_desc.json")
+
+TOKENIZADAS = {
+    "SNDKUSDT", "SKHYNIXUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT", "AMZNUSDT",
+    "COINUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT", "MSTRUSDT", "DRAMUSDT",
+}
+EXCLUDE_ALL = set(cripto_pit_v2.TRADFI_EXCLUDE) | TOKENIZADAS | {
+    "USDCUSDT", "BUSDUSDT", "TUSDUSDT", "USDPUSDT", "FDUSDUSDT",
+    "PAXGUSDT", "XAUUSDT", "XAGUSDT", "BTCDOMUSDT", "DEFIUSDT",
+}
+
+
+def cargar_combo_bybit_4h() -> tuple[pd.DataFrame, pd.Series]:
+    """Reconstruye CRIPTO_COMBO restringido a Bybit (restringir=True) + su camino intradia 4H."""
+    cripto_pit_v2.TRADFI_EXCLUDE.update(TOKENIZADAS)
+    R = EDGELAB_ROOT / "docs/research"
+    w = {
+        k: json.loads((R / k / "RESULTADO.json").read_text(encoding="utf-8"))["ens_pesos_desc"]
+        for k in ("cripto_builder_v2_20261205", "cripto_builder_4h_20261205")
+    }
+    p1 = cargar_paneles_ohlc_flujo()
+    p4 = cargar_paneles_4h_pit()
+    E1 = elegibles(p1["E_hyst"], p1["QV"], 1)
+    E4 = elegibles(p4["E_hyst"], p4["QV"], 6)
+
+    g1 = generar_pesos_v2(p1["C"], p1["QV"], p1["CNT"], p1["TQV"], E1, p1["inv_vol"])
+    W1 = sum(float(v) * g1[k] for k, v in w["cripto_builder_v2_20261205"].items())
+    g4 = generar_pesos_4h(p4["C"], p4["QV"], p4["CNT"], p4["TQV"], E4, p4["inv_vol"])
+    W4 = sum(float(v) * g4[k] for k, v in w["cripto_builder_4h_20261205"].items())
+    W4 = aplicar_control_squeeze_4h(W4, p4["r_safe"], max_w_short=0.125, target_vol_ann=0.35)
+
+    s1 = simular_cartera_cripto(*(p1[k] for k in "O H L C QV F".split()), W1, perfil="binance_taker",
+                                capital_usd=CAPITAL, r_override=p1["r_safe"], overrides={"taker_bps": 5.5})
+    s4 = simular_cartera_cripto(*(p4[k] for k in "O H L C QV F".split()), W4, perfil="binance_taker",
+                                capital_usd=CAPITAL, r_override=p4["r_safe"], overrides={"taker_bps": 5.5})
+
+    dia4 = p4["C"].index.normalize()
+    idx = p1["C"].index
+    c0 = p1["C"].shift(1).reindex(dia4)
+    c0.index = p4["C"].index
+    h1 = W1.shift(1).reindex(dia4).fillna(0.0)
+    h1.index = p4["C"].index
+    cam1 = (h1 * (p4["C"].reindex(columns=h1.columns) / c0 - 1.0).clip(-0.95, 2.5).fillna(0.0)).sum(axis=1)
+    cam1 += ((s1["pnl_funding"] + s1["pnl_costos"]) / CAPITAL).reindex(dia4).fillna(0.0).to_numpy()
+    cam4 = (s4["pnl_neto"] / CAPITAL).groupby(dia4).cumsum()
+    cam_combo_4h = 0.5 * cam1 + 0.5 * cam4
+    cam_combo_4h.index = cam_combo_4h.index.tz_localize(None) if cam_combo_4h.index.tz is not None else cam_combo_4h.index
+
+    S = pd.DataFrame(index=idx)
+    S["taker"] = 0.5 * s1["pnl_neto"] / CAPITAL + 0.5 * (s4["pnl_neto"] / CAPITAL).resample("D").sum().reindex(idx).fillna(0.0)
+    S["min_4h"] = np.minimum((0.5 * cam1 + 0.5 * cam4).groupby(dia4).min().reindex(idx), np.minimum(S.taker, 0.0))
+    peor = 0.5 * s1["peor_dia_intradia"] / CAPITAL + 0.5 * (s4["peor_dia_intradia"] / CAPITAL).resample("D").min().reindex(idx).fillna(0.0)
+    S["min_pesimista"] = np.minimum(S.min_4h, peor)
+    S["bruto"] = 0.5 * W1.abs().sum(axis=1).shift(1) + 0.5 * W4.abs().sum(axis=1).resample("D").mean().reindex(idx)
+    S.index = S.index.tz_localize(None) if S.index.tz is not None else S.index
+    return S, cam_combo_4h
+
+
+def construir_paneles_4h_limpios() -> dict:
+    files = sorted(CRYPTO_4H_DIR.glob("*_4h.parquet"))
+    c4_d, h4_d, l4_d = {}, {}, {}
+    c_d, qv_d, abs4h_d = {}, {}, {}
+    for fp in files:
+        sym = fp.name.replace("_4h.parquet", "")
+        if sym in EXCLUDE_ALL:
+            continue
+        df = pd.read_parquet(fp, columns=["high", "low", "close", "qvol"])
+        if not isinstance(df.index, pd.DatetimeIndex):
+            df.index = pd.to_datetime(df.index)
+        if df.index.tz is not None:
+            df.index = df.index.tz_convert("UTC").tz_localize(None)
+        df = df.sort_index()
+        df = df[df.index < pd.Timestamp("2026-10-01")]
+        if len(df) < 180:
+            continue
+        day = df.index.floor("D")
+        r4h_abs = df["close"].pct_change(fill_method=None).abs().fillna(0.0)
+        g = df.groupby(day)
+        c_d[sym] = g["close"].last()
+        qv_d[sym] = g["qvol"].sum()
+        abs4h_d[sym] = r4h_abs.groupby(day).sum()
+        c4_d[sym] = df["close"]
+        h4_d[sym] = df["high"]
+        l4_d[sym] = df["low"]
+
+    C = pd.DataFrame(c_d).sort_index()
+    QV = pd.DataFrame(qv_d).sort_index()
+    A4 = pd.DataFrame(abs4h_d).sort_index()
+    C4 = pd.DataFrame(c4_d).sort_index()
+    H4 = pd.DataFrame(h4_d).sort_index()
+    L4 = pd.DataFrame(l4_d).sort_index()
+
+    fund = pd.read_parquet(FUNDING_1D).copy()
+    if not isinstance(fund.index, pd.DatetimeIndex):
+        fund.index = pd.to_datetime(fund.index)
+    if fund.index.tz is not None:
+        fund.index = fund.index.tz_convert("UTC").tz_localize(None)
+    fund = fund[fund.index < pd.Timestamp("2026-10-01")].reindex(index=C.index, columns=C.columns).fillna(0.0)
+    return dict(C=C, QV=QV, A4=A4, C4=C4, H4=H4, L4=L4, FUND=fund)
+
+
+def simular_factor_con_4h(score: pd.DataFrame, pan: dict, ok_bybit: pd.DataFrame, mask_desc: np.ndarray,
+                          bps: float = 10.0, top_n: int = 6, hold_max: int = 12, top_univ: int = 50) -> tuple[pd.DataFrame, pd.Series]:
+    C, QV, FUND = pan["C"], pan["QV"], pan["FUND"]
+    C4, H4, L4 = pan["C4"], pan["H4"], pan["L4"]
+    idx = C.index
+    ret_d = C.pct_change(fill_method=None)
+    blq_arr = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) for d in idx])
+    cross = np.r_[False, blq_arr[1:] != blq_arr[:-1]]
+    ret_d.loc[cross] = np.nan
+
+    is_reb = (idx.dayofweek == 0)
+    qv30 = QV.rolling(30, min_periods=15).mean().shift(1)
+    w_df = pd.DataFrame(0.0, index=idx, columns=C.columns)
+    longs_cur: list[str] = []
+    shorts_cur: list[str] = []
+    for i in range(len(idx)):
+        if is_reb[i] and mask_desc[i]:
+            ok_row = ok_bybit.iloc[i]
+            q_row = qv30.iloc[i][ok_row].dropna()
+            s_row = score.iloc[i][ok_row].dropna()
+            elig = q_row.sort_values(ascending=False).head(top_univ).index.intersection(s_row.index)
+            if len(elig) >= max(2 * hold_max, 14):
+                ranked = list(s_row.loc[elig].sort_values(ascending=False).index)
+                keep_l = [c for c in longs_cur if c in ranked[:hold_max]]
+                for c in ranked:
+                    if len(keep_l) >= top_n:
+                        break
+                    if c not in keep_l:
+                        keep_l.append(c)
+                rev_rank = list(reversed(ranked))
+                keep_s = [c for c in shorts_cur if c in rev_rank[:hold_max]]
+                for c in rev_rank:
+                    if len(keep_s) >= top_n:
+                        break
+                    if c not in keep_s and c not in keep_l:
+                        keep_s.append(c)
+                longs_cur, shorts_cur = keep_l, keep_s
+        if mask_desc[i] and longs_cur and shorts_cur:
+            w_df.iloc[i, w_df.columns.get_indexer(longs_cur)] = 0.5 / len(longs_cur)
+            w_df.iloc[i, w_df.columns.get_indexer(shorts_cur)] = -0.5 / len(shorts_cur)
+
+    w_lag = w_df.shift(1).fillna(0.0)
+    W = w_lag.to_numpy(float)
+    R = ret_d.fillna(0.0).to_numpy(float)
+    F = FUND.fillna(0.0).to_numpy(float)
+    rot = np.abs(W - np.vstack([np.zeros((1, W.shape[1])), W[:-1]])).sum(axis=1)
+    P = (W * R).sum(axis=1, keepdims=True)
+    sigue = np.vstack([(W[1:] != 0) & (np.sign(W[1:]) == np.sign(W[:-1])), np.zeros((1, W.shape[1]), bool)])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        deriva = np.where(np.abs(1.0 + P) > 1e-6, np.abs(W * (1.0 + R) / (1.0 + P) - W), 0.0)
+    deriva = (deriva * sigue).sum(axis=1)
+
+    r_bruto = (W * R).sum(axis=1)
+    r_fund = -(W * F).sum(axis=1)
+    r_cost = -(bps / 10_000.0) * (rot + deriva)
+    neto = r_bruto + r_fund + r_cost
+
+    # Camino intradia a cierres de 4H (misma convencion que cripto_prop_hyro_20261215.py)
+    dia4 = C4.index.floor("D")
+    c0 = C.shift(1).reindex(dia4)
+    c0.index = C4.index
+    h_w = w_lag.reindex(dia4).fillna(0.0)
+    h_w.index = C4.index
+    rel_c = (C4.reindex(columns=h_w.columns) / c0 - 1.0).clip(-0.95, 2.5).fillna(0.0)
+    cam_4h = (h_w * rel_c).sum(axis=1)
+    cf_d = pd.Series(r_fund + r_cost, index=idx)
+    cam_4h = cam_4h + cf_d.reindex(dia4).fillna(0.0).to_numpy()
+
+    # Cota pesimista intradia por barra (long al low, short al high, simultaneo)
+    rel_l = (L4.reindex(columns=h_w.columns) / c0 - 1.0).clip(-0.95, 2.5).fillna(0.0)
+    rel_h = (H4.reindex(columns=h_w.columns) / c0 - 1.0).clip(-0.95, 2.5).fillna(0.0)
+    worst_bar = (h_w.clip(lower=0.0) * rel_l + h_w.clip(upper=0.0) * rel_h).sum(axis=1) + cf_d.reindex(dia4).fillna(0.0).to_numpy()
+
+    df_d = pd.DataFrame(index=idx)
+    df_d["neto"] = neto
+    df_d["min_4h"] = np.minimum(cam_4h.groupby(dia4).min().reindex(idx).fillna(0.0), np.minimum(neto, 0.0))
+    df_d["min_pesimista"] = np.minimum(worst_bar.groupby(dia4).min().reindex(idx).fillna(0.0), df_d["min_4h"])
+    df_d["bruto"] = w_lag.abs().sum(axis=1)
+    return df_d[mask_desc], cam_4h
+
+
+def stats_mensuales(s: pd.Series) -> dict:
+    m = s.groupby(s.index.strftime("%Y-%m")).sum().to_numpy(float)
+    sh, ic = sharpe_ic90_bloques(m, seed=20261220)
+    p_m = bootstrap_p_mensual(m, seed=20261220)
+    return dict(
+        dias=int(len(s)),
+        meses=int(len(m)),
+        pct_anual=round(float(m.mean() * 1200), 2),
+        vol_anual=round(float(m.std(ddof=1) * np.sqrt(12) * 100), 2),
+        sharpe=round(float(sh), 3),
+        ic90=[round(float(x), 2) for x in ic],
+        p_mensual=round(float(p_m), 4),
+        mdd_mensual_pct=round(float(mdd_acumulado(m) * 100), 2),
+    )
+
+
+def evaluar_cartera(nombre: str, s_neto: pd.Series, s_min_4h: pd.Series, s_min_pes: pd.Series, bruto_medio: float) -> dict:
+    planes = ["HYRO_DOS_PASOS", "HYRO_UN_PASO", "HYRO_CORE"]
+    ev_4h = cuenta.evaluar(
+        s_neto.to_numpy(float),
+        s_min_4h.to_numpy(float),
+        planes,
+        dias_anio=365,
+        costo_plano_1x=COSTO_PLANO * bruto_medio,
+        caminos=6000,
+        root=EDGELAB_ROOT,
+    )
+    ev_pes = cuenta.evaluar(
+        s_neto.to_numpy(float),
+        s_min_pes.to_numpy(float),
+        planes,
+        dias_anio=365,
+        costo_plano_1x=COSTO_PLANO * bruto_medio,
+        caminos=6000,
+        root=EDGELAB_ROOT,
+    )
+    el4 = ev_4h["elegido"]
+    elp = ev_pes["elegido"]
+    # Mejor variante medida (sin recorte 50%) en min_4h para referencia
+    best_med_4h_k = max((k for k in ev_4h["tabla"] if k.endswith("|medida")), key=lambda k: ev_4h["tabla"][k]["neto12"])
+    return dict(
+        nombre=nombre,
+        bruto_medio=round(float(bruto_medio), 3),
+        peor_dia_1x=dict(
+            cierre=round(float(s_neto.min()), 4),
+            min_4h=round(float(s_min_4h.min()), 4),
+            min_pesimista=round(float(s_min_pes.min()), 4),
+        ),
+        stats_desc=stats_mensuales(s_neto),
+        hyro_min_4h=dict(
+            apta=ev_4h["apta"],
+            elegido=el4,
+            contraida=ev_4h["tabla"][el4],
+            cero=ev_4h["tabla"][el4.replace("contraida", "cero")],
+            medida_misma_vol=ev_4h["tabla"][el4.replace("contraida", "medida")],
+            mejor_medida=dict(clave=best_med_4h_k, **ev_4h["tabla"][best_med_4h_k]),
+        ),
+        hyro_min_pesimista=dict(
+            apta=ev_pes["apta"],
+            elegido=elp,
+            contraida=ev_pes["tabla"][elp],
+            cero=ev_pes["tabla"][elp.replace("contraida", "cero")],
+            medida_misma_vol=ev_pes["tabla"][elp.replace("contraida", "medida")],
+        ),
+    )
+
+
+def main() -> None:
+    print("1/3 Cargando CRIPTO_COMBO Bybit (restringir=True) y camino 4H...")
+    S_cb, cam_cb_4h = cargar_combo_bybit_4h()
+    print("2/3 Cargando paneles 4H limpios y simulando ID17 + ID43 en Bybit DESC...")
+    pan = construir_paneles_4h_limpios()
+    C, QV, A4 = pan["C"], pan["QV"], pan["A4"]
+    mask_desc_2022 = np.array([
+        holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC"
+        and d >= pd.Timestamp("2022-01-01")
+        and d < pd.Timestamp("2026-10-01")
+        for d in C.index
+    ])
+    ok_limpio = pd.DataFrame(True, index=C.index, columns=C.columns)
+    ok_bybit = elegibles(ok_limpio, QV.shift(1), 1)
+
+    r7 = C.pct_change(7, fill_method=None)
+    q7 = QV.rolling(7, min_periods=5).mean()
+    q30 = QV.rolling(30, min_periods=15).mean()
+    s_id17 = (np.log((q7 / q30).replace(0, np.nan)) * np.sign(r7)).shift(1)
+    s_id43 = (r7 / A4.rolling(7, min_periods=5).sum().replace(0, np.nan)).shift(1)
+
+    df_id17, cam_id17_4h = simular_factor_con_4h(s_id17, pan, ok_bybit, mask_desc_2022, bps=10.0)
+    df_id43, cam_id43_4h = simular_factor_con_4h(s_id43, pan, ok_bybit, mask_desc_2022, bps=10.0)
+
+    # Alinear estrictamente en dias DESC 2022-2026 comunes
+    idx_desc = S_cb.index[
+        [
+            holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC"
+            and d >= pd.Timestamp("2022-01-01")
+            and d < pd.Timestamp("2026-10-01")
+            for d in S_cb.index
+        ]
+    ]
+    com = idx_desc.intersection(df_id17.index).intersection(df_id43.index)
+    cb = S_cb.loc[com]
+    f17 = df_id17.loc[com]
+    f43 = df_id43.loc[com]
+
+    # Alinear caminos 4H para min_4h simultaneo exacto
+    com_4h = cam_cb_4h.index.intersection(cam_id17_4h.index).intersection(cam_id43_4h.index)
+    com_4h = com_4h[com_4h.floor("D").isin(com)]
+    c4_cb = cam_cb_4h.reindex(com_4h).fillna(0.0)
+    c4_17 = cam_id17_4h.reindex(com_4h).fillna(0.0)
+    c4_43 = cam_id43_4h.reindex(com_4h).fillna(0.0)
+    d4 = com_4h.floor("D")
+
+    # Correlaciones exactas contra CRIPTO_COMBO RESTRINGIDO A BYBIT
+    df_corr = pd.DataFrame(dict(combo_bybit=cb["taker"], id17_bybit=f17["neto"], id43_bybit=f43["neto"]))
+    df_corr_m = df_corr.groupby(df_corr.index.strftime("%Y-%m")).sum()
+
+    carteras_def = [
+        ("BASE_COMBO_BYBIT_100", 1.00, 0.00, 0.00),
+        ("ID43_BYBIT_100", 0.00, 0.00, 1.00),
+        ("MEZCLA_75_COMBO_25_ID17", 0.75, 0.25, 0.00),
+        ("MEZCLA_65_COMBO_35_ID17", 0.65, 0.35, 0.00),
+        ("MEZCLA_60_COMBO_20_ID17_20_ID43", 0.60, 0.20, 0.20),
+        ("MEZCLA_50_COMBO_25_ID17_25_ID43", 0.50, 0.25, 0.25),
+        ("MEZCLA_70_COMBO_30_ID43", 0.70, 0.00, 0.30),
+    ]
+
+    print("3/3 Evaluando 7 carteras en HyroTrader via edgelab.propfirm.cuenta.evaluar (DESC 2022-2026)...")
+    resultados = []
+    for nom, wc, w17, w43 in carteras_def:
+        s_neto = wc * cb["taker"] + w17 * f17["neto"] + w43 * f43["neto"]
+        cam_blend = wc * c4_cb + w17 * c4_17 + w43 * c4_43
+        s_min_4h = np.minimum(cam_blend.groupby(d4).min().reindex(com).fillna(0.0), np.minimum(s_neto, 0.0))
+        # Pesimista: suma ponderada de min_pesimista (peor caso simultaneo absoluto)
+        s_min_pes = np.minimum(wc * cb["min_pesimista"] + w17 * f17["min_pesimista"] + w43 * f43["min_pesimista"], s_min_4h)
+        bruto_m = float((wc * cb["bruto"] + w17 * f17["bruto"] + w43 * f43["bruto"]).mean())
+        res = evaluar_cartera(nom, s_neto, s_min_4h, s_min_pes, bruto_m)
+        resultados.append(res)
+        print(
+            f"  {nom:32s} | Sh={res['stats_desc']['sharpe']:5.3f} | MDD={res['stats_desc']['mdd_mensual_pct']:4.1f}% | "
+            f"Hyro4H apta={str(res['hyro_min_4h']['apta']):5s} P12={res['hyro_min_4h']['contraida']['p_retiro12']:.3f} "
+            f"Neto12=${res['hyro_min_4h']['contraida']['neto12']:5d} ({res['hyro_min_4h']['elegido']}) | "
+            f"Pes P12={res['hyro_min_pesimista']['contraida']['p_retiro12']:.3f}"
+        )
+
+    out = dict(
+        protocolo="Evaluacion HyroTrader SOLO DESC (2022-01-01 <= d < 2026-10-01), CRIPTO_COMBO Bybit (restringir=True) + ID17 + ID43 (10bps+deriva)",
+        dias_desc_comunes=int(len(com)),
+        correlacion_diaria_bybit_desc=df_corr.corr().round(3).to_dict(),
+        correlacion_mensual_bybit_desc=df_corr_m.corr().round(3).to_dict(),
+        carteras=resultados,
+    )
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("Guardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

@@ -152,6 +152,15 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
         s = _puntaje(p.name + " " + cab, ws)
         if s >= 2: docs.append((s, p))
     md += ["", "## Documentos", ""] + [f"- `{p.relative_to(ROOT)}`" for s, p in sorted(docs, key=lambda x: -x[0])[:10]]
+    try:
+        from edgelab.research.research_index import buscar_indice
+        ya_listados = {p.relative_to(ROOT).as_posix() for _, p in sorted(docs, key=lambda x: -x[0])[:10]}
+        fts_hits = [h for h in buscar_indice(q, root=ROOT, limit=8) if h["path"] not in ya_listados]
+        if fts_hits:
+            md += ["", "## Índice FTS5 completo (research_index.sqlite)", ""]
+            md += [f"- [{h['kind']}] `{h['path']}` ({h['family']} | {h['status'] or '—'}) — {h['title'][:100]}" for h in fts_hits[:8]]
+    except Exception:
+        pass
     md += ["", "## Código reutilizable (tools/existente.py)", ""] + [f"- `{r['ref']}` — {r['doc'][:120]}" for r in buscar(q, k=8)]
     md += ["", "## Ventanas del holdout ya consumidas (todas las familias)", ""]
     md += [f"- {r['familia']}: {r['desde']} → {r['hasta']} (relacionadas: {', '.join(r.get('relacionadas', []))})" for r in _jsonl(R / "HOLDOUT_VENTANAS.jsonl")

@@ -4,7 +4,9 @@ zona, sin ajuste de roll). `python -m edgelab m1-a-parquet 6J NKD`.
 
 El CSV trae la hora de CIERRE de la vela (verificado contra ES 2024-07-15: misma OHLCV un minuto después); se resta 60 s. Roll del
 líder: 8 días corridos antes del tercer viernes del mes de vencimiento, hora de Chicago (igual que tools/regimen_escala_m1.py). Nada de la sesión
-2026-10-01 en adelante (abre 17:00 CT del 30-sep) entra al parquet: lo sellado no se escribe."""
+2026-10-01 en adelante (abre 17:00 CT del 30-sep) entra al parquet: lo sellado no se escribe.
+
+K68: excluye — constructor del parquet M1 del contrato líder sin ajuste de roll; no calcula retornos ni PnL."""
 from __future__ import annotations
 
 import datetime as dt

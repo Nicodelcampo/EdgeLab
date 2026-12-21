@@ -10,11 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_todo_python_trackeado_parsea():
     malos = []
-    for p in subprocess.run(["git", "ls-files", "edgelab", "tools", "tests"], cwd=ROOT, capture_output=True, text=True).stdout.split():
+    for p in subprocess.run(["git", "ls-files", "edgelab", "tools", "tests", "notebooks"], cwd=ROOT, capture_output=True, text=True).stdout.split():
         if not p.endswith(".py"): continue
         try: ast.parse((ROOT / p).read_text(encoding="utf-8-sig"))          # como el intérprete: tolera BOM
+        except UnicodeDecodeError as e: malos.append(f"{p}: UTF-8 inválido ({e})")
         except SyntaxError as e: malos.append(f"{p}:{e.lineno} {e.msg}")
-        except (UnicodeDecodeError, FileNotFoundError): pass
+        except FileNotFoundError: pass
     assert not malos, malos
 
 

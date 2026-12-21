@@ -813,6 +813,28 @@
       ]
     },
     {
+      "id": "calendario-fomc",
+      "name": "Calendario FOMC unico",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Fuente unica de los anuncios programados del FOMC con su hora de Nueva York; corrige las columnas FOMC del calendario de eventos (K73).",
+      "paths": [
+        "edgelab/calendario_fomc.py",
+        "config/calendarios/fomc.json"
+      ],
+      "inputs": [
+        "config/calendarios/fomc.json"
+      ],
+      "outputs": [
+        "anuncios, sesiones previas y columnas corregidas"
+      ],
+      "depends_on": [],
+      "doc": "config/errores_afectados.json",
+      "tests": [
+        "tests/test_calendario_fomc.py"
+      ]
+    },
+    {
       "id": "cartera",
       "name": "Cartera viva (centro de EdgeLab)",
       "layer": 5,
@@ -1163,11 +1185,93 @@
       ]
     },
     {
+      "id": "edgelab-cripto-id17",
+      "name": "Campaña confirmatoria ID17 (cripto vol ratio XS)",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalúa la regla congelada ID17 = log(qvol_7d/qvol_30d)*sign(ret_7d) dollar-neutral >= $50M/d en DESC y una lectura única en REP reservada en LibroLord.",
+      "paths": [
+        "edgelab/research/cripto_id17_vol_ratio.py"
+      ],
+      "inputs": [
+        "data/crypto_binance_pit_4h",
+        "funding_1d_panel_pre20261001.parquet"
+      ],
+      "outputs": [
+        "docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz"
+      ],
+      "depends_on": [
+        "research",
+        "edgelab-sdk"
+      ],
+      "doc": "docs/research/cripto_id17_vol_ratio_20261220/PREREGISTRO.md",
+      "tests": [
+        "tests/research/test_cripto_id17_vol_ratio.py"
+      ]
+    },
+    {
+      "id": "edgelab-macro-a-intradia",
+      "name": "Frente Macro → Intradía Prop",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Descompone ventajas macro/swing en sub-ventanas intradía (< 16:40 ET) midiendo bruto/costo, placebo pareado, MAE intradía en USD y viabilidad en cuentas LucidFlex EOD.",
+      "paths": [
+        "edgelab/research/macro_a_intradia.py"
+      ],
+      "inputs": [
+        "velas M1 NT8 (< 2026-10-01)",
+        "señales macro causales lag-1",
+        "costos canónicos K33"
+      ],
+      "outputs": [
+        "métricas DESC por sub-ventana y viabilidad prop EOD con MAE intradía"
+      ],
+      "depends_on": [
+        "research",
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/research/test_macro_a_intradia.py"
+      ]
+    },
+    {
+      "id": "edgelab-research-index",
+      "name": "Índice FTS5 anti-amnesia y guarda PreToolUse",
+      "layer": 6,
+      "status": "core",
+      "function": "Construye, audita y consulta docs/research/research_index.sqlite (FTS5/BM25 sobre md, json, factores, trials y ramas, excluyendo rutas selladas) y aplica bloqueo fail-closed PreToolUse.",
+      "paths": [
+        "edgelab/research/research_index.py",
+        "tools/research_index.py",
+        "tools/hook_guard_agente.py"
+      ],
+      "inputs": [
+        "docs/research/**",
+        "docs/research/FACTORES.jsonl",
+        "docs/research/TRIAL_REGISTRY_GLOBAL.jsonl",
+        "config/indices.json"
+      ],
+      "outputs": [
+        "docs/research/research_index.sqlite",
+        "auditoría de carpetas huérfanas y preregistros abiertos"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "doc": "docs/SDK_QUICKSTART.md",
+      "tests": [
+        "tests/research/test_research_index.py",
+        "tests/test_hygiene_guards.py"
+      ]
+    },
+    {
       "id": "edgelab-cli-workflow",
       "name": "CLI transaccional unificado python -m edgelab",
       "layer": 7,
       "status": "core",
-      "function": "Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk.",
+      "function": "Subcomandos inicio, buscar, indexar-investigacion, encaje, contexto-ideas, triage, m1-a-parquet, puerta, movimiento, potencia, cerrar, cuenta, doctor-datos, nueva-campana, bloquear, auditar y recursos sobre edgelab.sdk.",
       "paths": [
         "edgelab/__main__.py",
         "edgelab/cli_workflow.py"
@@ -1180,7 +1284,8 @@
         "diagnóstico de datasets y bloqueos pre-registrados"
       ],
       "depends_on": [
-        "edgelab-sdk"
+        "edgelab-sdk",
+        "edgelab-research-index"
       ],
       "doc": "docs/SDK_QUICKSTART.md",
       "tests": [
@@ -1289,6 +1394,85 @@
         "tests/research/test_lente_direccional.py"
       ],
       "doc": "docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md"
+    },
+    {
+      "id": "edgelab-macro-intradia-limpia7p",
+      "name": "Macro a Intradia limpia 7 patas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalua en edge puro (DESC y lectura unica confirmatoria REP con LibroLord) la cartera congelada de 7 patas intradia disjuntas (< 16:40 ET) con stop barra-a-barra M1 de $150/micro y placebo de fechas permutadas.",
+      "paths": [
+        "edgelab/research/macro_intradia_limpia7p.py"
+      ],
+      "inputs": [
+        "data/m1nt8/{RTY,NQ,YM,ES}_M1_nonadj_utc.parquet",
+        "data/m1nt8/cboe_volatility_daily.parquet",
+        "data/m1nt8/us_market_events_calendar_2006_2026.parquet"
+      ],
+      "outputs": [
+        "RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz",
+        "LIBRO_LORD.json"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/research/test_macro_intradia_limpia7p.py"
+      ],
+      "doc": "docs/research/macro_intradia_limpia7p_20261220/PREREGISTRO.md"
+    },
+    {
+      "id": "edgelab-s2i-protocolo",
+      "name": "Protocolo estandar Swing a Intradia (S2I)",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Aplica de forma uniforme y fail-closed las compuertas G1..G4 (costos 0 alpha, anatomia horaria bruta, stop homogeneo en ATR20 con roll ajustado K68, placebo de fechas y estabilidad anual) para convertir edges swing en reglas intradia prop.",
+      "paths": [
+        "edgelab/research/s2i_protocolo.py"
+      ],
+      "inputs": [
+        "data/m1nt8/*_M1_nonadj_utc.parquet",
+        "senales diarias causales por activo"
+      ],
+      "outputs": [
+        "metricas G1..G4 en R homogeneo",
+        "series diarias 1x/2x"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/research/test_s2i_protocolo.py"
+      ],
+      "doc": "edgelab/research/s2i_protocolo.py"
+    },
+    {
+      "id": "edgelab-s2i-caida-previa",
+      "name": "Campana REP S2I caida previa",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalua en lectura unica confirmatoria REP (m=2 en LibroLord) la hipotesis causal de caida/retroceso previo en IBS_US (CME_FULL lim025) y C2_VZ (LONDON Asia roja vs verde), mas diagnosticos secundarios PRE_FOMC y canasta 2P.",
+      "paths": [
+        "edgelab/research/s2i_caida_previa_rep.py"
+      ],
+      "inputs": [
+        "data/m1nt8/{ES,NQ,YM,RTY}_M1_nonadj_utc.parquet",
+        "data/m1nt8/cboe_volatility_daily.parquet",
+        "data/m1nt8/us_market_events_calendar_2006_2026.parquet"
+      ],
+      "outputs": [
+        "RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz",
+        "LIBRO_LORD.json"
+      ],
+      "depends_on": [
+        "edgelab-s2i-protocolo"
+      ],
+      "tests": [
+        "tests/research/test_s2i_caida_previa_rep.py"
+      ],
+      "doc": "docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md"
     }
   ],
   "unowned_ok": [

@@ -11,6 +11,8 @@ Estado: RESULTADO — EF2. Pre-registro `PREREGISTRO.md` (enmiendas 1 y 2 antes 
   - `PAISAJE_CELDAS.json`: las 2.386 celdas;
   - operaciones en `data/corridas/catalogo_mecanismos_v5/` (local).
 
+> **AFECTADO por K73 (2026-12-21)**: las columnas FOMC de us_market_events_calendar_2006_2026.parquet traen reuniones no programadas (5 en is_fomc_day, 18 en is_fomc_statement_day), falta 2012-08-01 en is_fomc_day y 8 anuncios de 2011–2012 salieron a las 12:30, antes de la salida de 13:55; se conocía desde el 2026-11-28 y sólo se había corregido en tools/pre_fomc_limpio_20261127.py. Las cifras de abajo no sostienen evidencia ni ejecución mientras la carpeta figure en `config/errores_afectados.json`. Resuelto: 2026-12-21: fuente única edgelab/calendario_fomc.py; sdk.datos.cargar_calendario_eventos corrige las columnas; tests/test_calendario_fomc.py impide leer la columna cruda. (Aviso generado por `python tools/grafo_integridad.py avisos --write`.)
+
 ## Veredicto: NO_LANZAR. Elegir as-of entre 2.386 celdas no supera a sus placebos ni a la canasta fija
 
 | Prueba (estadístico: Sharpe anual de la serie mensual fuera de muestra, 105 meses DESC 2011–2025) | Real | Placebos (media / p95) | p | BH q 0,10 |

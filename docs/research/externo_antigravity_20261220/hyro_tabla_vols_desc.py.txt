@@ -1,0 +1,73 @@
+import json
+import sys
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, r"C:\Users\Usuario\.gemini\antigravity\brain\6d51dfbd-ecbb-4249-894c-b2e8b3258c4b\scratch")
+import evaluar_hyro_mezclas_cripto_desc as m
+from edgelab import holdout
+from edgelab.propfirm import cuenta
+from cripto_prop_hyro_20261215 import COSTO_PLANO, elegibles
+
+S_cb, cam_cb = m.cargar_combo_bybit_4h()
+pan = m.construir_paneles_4h_limpios()
+C, QV, A4 = pan["C"], pan["QV"], pan["A4"]
+mask = np.array([
+    holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC"
+    and pd.Timestamp("2022-01-01") <= d < pd.Timestamp("2026-10-01")
+    for d in C.index
+])
+ok_b = elegibles(pd.DataFrame(True, index=C.index, columns=C.columns), QV.shift(1), 1)
+r7 = C.pct_change(7, fill_method=None)
+s17 = (np.log((QV.rolling(7, min_periods=5).mean() / QV.rolling(30, min_periods=15).mean()).replace(0, np.nan)) * np.sign(r7)).shift(1)
+s43 = (r7 / A4.rolling(7, min_periods=5).sum().replace(0, np.nan)).shift(1)
+f17, c17 = m.simular_factor_con_4h(s17, pan, ok_b, mask, bps=10.0)
+f43, c43 = m.simular_factor_con_4h(s43, pan, ok_b, mask, bps=10.0)
+idx_d = S_cb.index[[
+    holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC"
+    and pd.Timestamp("2022-01-01") <= d < pd.Timestamp("2026-10-01")
+    for d in S_cb.index
+]]
+com = idx_d.intersection(f17.index).intersection(f43.index)
+cb, f17, f43 = S_cb.loc[com], f17.loc[com], f43.loc[com]
+com4 = cam_cb.index.intersection(c17.index).intersection(c43.index)
+com4 = com4[com4.floor("D").isin(com)]
+d4 = com4.floor("D")
+
+out = {}
+for nom, wc, w17, w43 in [
+    ("BASE_COMBO", 1.0, 0.0, 0.0),
+    ("MEZCLA_65_35_ID17", 0.65, 0.35, 0.0),
+    ("MEZCLA_50_25_25", 0.50, 0.25, 0.25),
+]:
+    sn = wc * cb["taker"] + w17 * f17["neto"] + w43 * f43["neto"]
+    cm = wc * cam_cb.reindex(com4).fillna(0.0) + w17 * c17.reindex(com4).fillna(0.0) + w43 * c43.reindex(com4).fillna(0.0)
+    mn = np.minimum(cm.groupby(d4).min().reindex(com).fillna(0.0), np.minimum(sn, 0.0))
+    bm = float((wc * cb["bruto"] + w17 * f17["bruto"] + w43 * f43["bruto"]).mean())
+    ev = cuenta.evaluar(
+        sn.to_numpy(float),
+        mn.to_numpy(float),
+        ["HYRO_UN_PASO", "HYRO_DOS_PASOS"],
+        vols=(0.10, 0.12, 0.15, 0.20),
+        dias_anio=365,
+        costo_plano_1x=COSTO_PLANO * bm,
+        caminos=6000,
+        root=m.EDGELAB_ROOT,
+    )
+    out[nom] = {k: v for k, v in ev["tabla"].items() if ("|contraida" in k or "|cero" in k or "|medida" in k)}
+
+p = r"C:\Users\Usuario\.gemini\antigravity\brain\6d51dfbd-ecbb-4249-894c-b2e8b3258c4b\scratch\hyro_tabla_vols_desc.json"
+with open(p, "w", encoding="utf-8") as fh:
+    json.dump(out, fh, indent=2)
+
+for nom in out:
+    print("===", nom, "===")
+    for pl in ("HYRO_UN_PASO", "HYRO_DOS_PASOS"):
+        for v in (10, 12, 15, 20):
+            c = out[nom][f"{pl}|vol{v}|contraida"]
+            z = out[nom][f"{pl}|vol{v}|cero"]
+            md = out[nom][f"{pl}|vol{v}|medida"]
+            print(
+                f"  {pl:14s} vol{v:2d} | P12={c['p_retiro12']:.3f} (0={z['p_retiro12']:.3f}, med={md['p_retiro12']:.3f}) | "
+                f"N12={c['neto12']:5d} (0={z['neto12']:5d}, +alfa={c['neto12']-z['neto12']:5d}) | mes1={c['meses_primer_retiro']}"
+            )

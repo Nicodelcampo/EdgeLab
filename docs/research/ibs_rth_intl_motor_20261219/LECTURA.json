@@ -1,0 +1,89 @@
+{
+ "titulo": "El IBS no se cobra en la sesión local siguiente de los índices internacionales: el motor no nomina y no se gasta REP",
+ "fecha": "2026-12-19",
+ "campania": "IBS_RTH_INTL_MOTOR_20261219",
+ "familia": "IBS_RTH_INTL_MOTOR",
+ "veredicto": "{{veredicto}}: la mejor celda (Australia, IBS < 0,20) da t {{t_mejor}} contra un corte calibrado de {{corte_ind}}; la contraída queda sin pesos positivos. No se armó ni se leyó REP.",
+ "gana": "No. En DESC ({{desc_motor/meses_desc}} meses, {{ops_mes_desc}} operaciones por mes con IBS < 0,20), 9 de las 12 celdas tienen neto mensual negativo: DAX {{celdas/DEU_020/neto_mes}} R/mes, CAC {{celdas/FRA_020/neto_mes}}, FTSE {{celdas/GBR_020/neto_mes}}, Nikkei {{celdas/JPN_020/neto_mes}}, Hang Seng {{celdas/HKG_020/neto_mes}}. Sólo Australia es positiva (t {{celdas/AUS_020/t}}) y no supera el corte de la búsqueda.",
+ "de_donde": "De ningún lado que la búsqueda pueda distinguir del azar: el corte para la mejor de 12 celdas bajo 200 placebos de IBS barajado es t {{corte_ind}}; el de la contraída, {{corte_con}}. Lo que en EE. UU. se cobra de día (ibs_dia_siguiente_rth_20261217) no viaja a la sesión local de Europa ni de Asia.",
+ "tablas": [
+  {
+   "titulo": "t mensual y neto mensual (R) por celda en DESC",
+   "encabezado": [
+    "Mercado",
+    "t IBS < 0,10",
+    "t IBS < 0,20",
+    "Neto/mes IBS < 0,20"
+   ],
+   "filas": [
+    [
+     "DAX",
+     "{{celdas/DEU_010/t}}",
+     "{{celdas/DEU_020/t}}",
+     "{{celdas/DEU_020/neto_mes}}"
+    ],
+    [
+     "CAC",
+     "{{celdas/FRA_010/t}}",
+     "{{celdas/FRA_020/t}}",
+     "{{celdas/FRA_020/neto_mes}}"
+    ],
+    [
+     "FTSE",
+     "{{celdas/GBR_010/t}}",
+     "{{celdas/GBR_020/t}}",
+     "{{celdas/GBR_020/neto_mes}}"
+    ],
+    [
+     "Nikkei",
+     "{{celdas/JPN_010/t}}",
+     "{{celdas/JPN_020/t}}",
+     "{{celdas/JPN_020/neto_mes}}"
+    ],
+    [
+     "ASX",
+     "{{celdas/AUS_010/t}}",
+     "{{celdas/AUS_020/t}}",
+     "{{celdas/AUS_020/neto_mes}}"
+    ],
+    [
+     "Hang Seng",
+     "{{celdas/HKG_010/t}}",
+     "{{celdas/HKG_020/t}}",
+     "{{celdas/HKG_020/neto_mes}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Primera aplicación real de la política doble del motor (edgelab.discovery.politica_motor): decidió en DESC sin gastar la apertura de REP de la familia.",
+  "El IBS de cierre en la sesión local siguiente no funciona en 5 de 6 índices internacionales, incluido el DAX (cuyo IBS de cierre a cierre era PISTA_VIVA): la ventaja de IBS fuera de EE. UU., si existe, no es de la sesión siguiente.",
+  "Australia es la excepción (t {{celdas/AUS_020/t}} con IBS < 0,20) pero, dentro de una búsqueda de 12 celdas, no se distingue del azar."
+ ],
+ "limites": [
+  "DESC de Dukascopy empieza en 2016: {{desc_motor/meses_desc}} meses.",
+  "El costo es el spread medido al cierre; el de la apertura (más ancho) no se mide: el neto real sería peor, lo que refuerza el resultado.",
+  "CFD con precio medio bid-ask; sin swap porque la operación es plana de noche."
+ ],
+ "frecuencia": "{{ops_mes_desc}} operaciones por mes en los 6 índices con IBS < 0,20, una sesión cada una, plana de noche.",
+ "diagnostico": "menú de 12 celdas (6 mercados × 2 umbrales) resuelto por la política doble con cortes de 200 placebos de IBS barajado.",
+ "k68": "excluye — pares de sesiones no contiguas (otro bloque A5 o hueco > 4 días).",
+ "herramientas": [
+  "tools/ibs_rth_intl_motor_20261219.py",
+  "edgelab/discovery/politica_motor.py"
+ ],
+ "factor": {
+  "id": "F-IBS-RTH-INTL-NO",
+  "estado": "NO_REPETIR",
+  "factor": "IBS < 0,10 / 0,20 al cierre local → compra de la sesión local siguiente (apertura → 5 min antes del cierre) en DAX, CAC, FTSE, Nikkei, ASX y Hang Seng (CFD Dukascopy, spread medido), elegido por la política doble del motor",
+  "efecto": "DESC 2016–2026: mejor celda ASX t {{celdas/AUS_020/t}} contra corte {{corte_ind}}; 9 de 12 celdas negativas; contraída sin pesos. NO_NOMINA, REP sin abrir.",
+  "siguiente": "No repetir IBS de sesión siguiente en índices internacionales. Australia sola sólo con mecanismo propio y pre-registro nuevo; su REP sigue limpio.",
+  "donde": "CFD de índices internacionales (Dukascopy M1), sesión local, plana de noche"
+ },
+ "episodios": "No aplica: no hay estrategia nominada.",
+ "medido": "IBS en la sesión local siguiente de 6 índices internacionales con la política doble del motor: NO_NOMINA (mejor t {{t_mejor}} < corte {{corte_ind}}).",
+ "no_medido": [
+  "IBS de cierre a cierre (con noche) del DAX en REP: sigue como PISTA_VIVA separada (F-IBS-DAX-DESC).",
+  "Australia con un mecanismo propio declarado antes."
+ ]
+}

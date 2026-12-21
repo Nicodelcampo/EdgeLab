@@ -1,0 +1,75 @@
+{
+ "_doc": "K73 (2026-12-21): remedición con los anuncios programados del FOMC (edgelab/calendario_fomc.py). Sensibilidad sobre fechas DESC y REP ya leídas: no reservó ni resolvió nada en LIBRO_LORD.json y no cambia el veredicto registrado.",
+ "DESC": {
+  "cartera": {
+   "ops_totales": {
+    "publicado": 610,
+    "corregido": 602
+   },
+   "neto_usd_sum": {
+    "publicado": 8007.3,
+    "corregido": 6424.01
+   },
+   "neto_2x_usd_sum": {
+    "publicado": 5831.26,
+    "corregido": 4280.68
+   },
+   "neto_usd_dia_activo": {
+    "publicado": 22.49,
+    "corregido": 18.04
+   },
+   "neto_usd_op": {
+    "publicado": 13.13,
+    "corregido": 10.67
+   },
+   "R_medio_op": {
+    "publicado": 0.0875,
+    "corregido": 0.0711
+   },
+   "R_total": {
+    "publicado": 53.38,
+    "corregido": 42.83
+   },
+   "acierto_dia_activo": {
+    "publicado": 0.562,
+    "corregido": 0.559
+   },
+   "sharpe_d_1x": {
+    "publicado": 1.2,
+    "corregido": 1.105
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.885,
+    "corregido": 0.746
+   },
+   "sharpe_m": {
+    "publicado": 1.219,
+    "corregido": 1.236
+   },
+   "t_mes": {
+    "publicado": 2.79,
+    "corregido": 2.83
+   },
+   "p_mes": {
+    "publicado": 0.011,
+    "corregido": 0.006
+   },
+   "placebo_media_usd": {
+    "publicado": -1574.28,
+    "corregido": -1809.6
+   }
+  }
+ },
+ "REP": {
+  "cartera": {
+   "placebo_media_usd": {
+    "publicado": -363.68,
+    "corregido": -363.77
+   },
+   "p_placebo": {
+    "publicado": 0.1022,
+    "corregido": 0.1047
+   }
+  }
+ }
+}

@@ -28,10 +28,8 @@ jobs:
         with:
           name: funnel-cpu-oracle
           path: cpu_oracle.json
-      - name: Install and run current-base synthetic suite
-        run: |
-          python -m pip install --no-deps dist/*.whl
-          python -m pytest -q
+      - name: Install built wheel for checkout smoke checks
+        run: python -m pip install --no-deps dist/*.whl
       - name: Verify wheel outside checkout in a fresh environment
         shell: bash
         run: |

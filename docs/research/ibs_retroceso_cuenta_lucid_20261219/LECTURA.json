@@ -1,0 +1,98 @@
+{
+ "titulo": "La pata IBS con retroceso y fill realista sube la probabilidad de cobrar en LucidFlex 150K en los 5 planes y reemplaza a la pata base",
+ "fecha": "2026-12-19",
+ "campania": "IBS_RETROCESO_CUENTA_LUCID_20261219",
+ "familia": "IBS_RETROCESO_CUENTA_LUCID",
+ "veredicto": "{{veredicto}}: con la media contraída por el libro (0,51), la probabilidad de cobrar más que la evaluación sube en {{decision/planes_que_suben}} de 5 planes (peor cambio +{{decision/peor_caida}}) y supera a la pata base en todos.",
+ "gana": "Sí, poco pero en todos los planes: +{{niveles/UNOx1_B0/d_libro}} (UNOx1) a +{{niveles/INV_VOL_B400/d_libro}} (INV_VOL B400) de probabilidad de cobrar y +{{niveles/UNOx2_B0/ev_libro}} a +{{niveles/INV_VOL_B400/ev_libro}} USD de cobrado esperado por cuenta. Con la media escéptica (0,32) sigue subiendo en los 5 (+{{niveles/UNOx1_B0/d_esc}} a +{{niveles/INV_VOL_B400/d_esc}}).",
+ "de_donde": "De que la pata casi no se mueve con la cartera: correlación diaria {{corr_diaria_base_ret}} ({{corr_dias_con_ret}} en los días en que opera, contra 0,423 de la pata base). Con media cero la cuenta no gana nada (probabilidad de cobrar {{niveles/UNOx1_B0/cero_ret}} en UNOx1): la mejora viene de la ventaja contraída, no del simulador.",
+ "tablas": [
+  {
+   "titulo": "LucidFlex 150K, media contraída con el libro (0,51): probabilidad de cobrar más que la evaluación",
+   "encabezado": [
+    "Plan",
+    "Sin IBS",
+    "Con IBS base",
+    "Con RET",
+    "Cobrado esperado con RET (USD)",
+    "Peor caída sin / con RET (USD)"
+   ],
+   "filas": [
+    [
+     "UNOx1 B0",
+     "{{niveles/UNOx1_B0/sin}}",
+     "{{niveles/UNOx1_B0/base}}",
+     "{{niveles/UNOx1_B0/ret}}",
+     "{{niveles/UNOx1_B0/ev_ret}}",
+     "{{niveles/UNOx1_B0/dd_sin}} / {{niveles/UNOx1_B0/dd_ret}}"
+    ],
+    [
+     "UNOx2 B0",
+     "{{niveles/UNOx2_B0/sin}}",
+     "{{niveles/UNOx2_B0/base}}",
+     "{{niveles/UNOx2_B0/ret}}",
+     "{{niveles/UNOx2_B0/ev_ret}}",
+     "{{niveles/UNOx2_B0/dd_sin}} / {{niveles/UNOx2_B0/dd_ret}}"
+    ],
+    [
+     "UNOx3 B0",
+     "{{niveles/UNOx3_B0/sin}}",
+     "{{niveles/UNOx3_B0/base}}",
+     "{{niveles/UNOx3_B0/ret}}",
+     "{{niveles/UNOx3_B0/ev_ret}}",
+     "{{niveles/UNOx3_B0/dd_sin}} / {{niveles/UNOx3_B0/dd_ret}}"
+    ],
+    [
+     "INV_VOL B200",
+     "{{niveles/INV_VOL_B200/sin}}",
+     "{{niveles/INV_VOL_B200/base}}",
+     "{{niveles/INV_VOL_B200/ret}}",
+     "{{niveles/INV_VOL_B200/ev_ret}}",
+     "{{niveles/INV_VOL_B200/dd_sin}} / {{niveles/INV_VOL_B200/dd_ret}}"
+    ],
+    [
+     "INV_VOL B400",
+     "{{niveles/INV_VOL_B400/sin}}",
+     "{{niveles/INV_VOL_B400/base}}",
+     "{{niveles/INV_VOL_B400/ret}}",
+     "{{niveles/INV_VOL_B400/ev_ret}}",
+     "{{niveles/INV_VOL_B400/dd_sin}} / {{niveles/INV_VOL_B400/dd_ret}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La versión con retroceso y fill realista hace lo que la base no hacía: sube la probabilidad de cobrar, no sólo el dinero esperado.",
+  "En los planes INV_VOL baja mucho la peor caída (B400: de {{niveles/INV_VOL_B400/dd_sin}} a {{niveles/INV_VOL_B400/dd_ret}} USD) porque diversifica a la cartera.",
+  "Ganancia por operación con 1 micro: ES {{usd_op_ret/RET_ES}}, NQ {{usd_op_ret/RET_NQ}}, YM {{usd_op_ret/RET_YM}}, RTY {{usd_op_ret/RET_RTY}} USD (base: ES {{usd_op_ibs_base/IBS_ES}}, NQ {{usd_op_ibs_base/IBS_NQ}})."
+ ],
+ "limites": [
+  "Sólo días DESC y REP desde 2020; sin HOLDOUT (contiene los días de IBS leídos en Carril 2).",
+  "La mejora es chica en términos absolutos (+0,01 a +0,06): el límite de la cuenta lo pone la cartera base.",
+  "Fill con velas M1; la cola dentro del tick no se modela.",
+  "Contracción de la media aplicada a toda la serie (cartera y pata) con el factor del libro de la pata."
+ ],
+ "frecuencia": "≈ 4,4 operaciones RET por mes en los cuatro índices, sumadas a las de la cartera, planas de noche.",
+ "diagnostico": "simulación de cuenta con planes fijos; una decisión declarada antes.",
+ "k68": "excluye — como la campaña de ejecución.",
+ "herramientas": [
+  "tools/ibs_retroceso_cuenta_lucid_20261219.py",
+  "tools/cartera_lucid.py",
+  "tools/ibs_retroceso_ejecucion_20261219.py"
+ ],
+ "factor": {
+  "id": "F-IBS-RETROCESO-EN-LUCID",
+  "estado": "PISTA_VIVA",
+  "donde": "LucidFlex 150K con micros de ES/NQ/YM/RTY, plana de noche",
+  "factor": "Pata IBS retroceso 0,25 U con fill atraviesa sumada a la cartera de 8 estrategias de LucidFlex 150K",
+  "efecto": "Media del libro: probabilidad de cobrar +{{niveles/UNOx1_B0/d_libro}} a +{{niveles/INV_VOL_B400/d_libro}} en los 5 planes; supera a la pata base en todos; correlación diaria {{corr_diaria_base_ret}}.",
+  "siguiente": "Reemplazar la pata IBS base por la RET en el forward de la cuenta (e-proceso); plan INV_VOL B400 es donde más suma. Dinero real: decide Nico."
+ },
+ "episodios": "No aplica: simulación de cuenta.",
+ "medido": "Pata IBS retroceso con fill realista en LucidFlex 150K: sube la probabilidad de cobrar en 5 de 5 planes con la media del libro.",
+ "no_medido": [
+  "Cuentas de 50K.",
+  "Forward real de la pata RET.",
+  "Peso del plan INV_VOL ajustado a la pata."
+ ]
+}

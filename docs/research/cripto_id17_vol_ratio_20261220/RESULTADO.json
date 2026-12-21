@@ -1,0 +1,117 @@
+{
+  "campaign_id": "cripto_id17_vol_ratio_20261220",
+  "familia": "CRIPTO_ID17_VOL_RATIO",
+  "pares_universo": 219,
+  "filtro_liquidez_usd_d": 50000000.0,
+  "veredicto": "NO_CONFIRMA_REP",
+  "libro_lord_reserva": {
+    "familia": "CRIPTO_ID17_VOL_RATIO",
+    "reserva_id": "cripto_id17_vol_ratio_20261220",
+    "t": 1,
+    "nivel": 0.010937333410740489,
+    "resuelta": true,
+    "decision": {
+      "nivel": 0.010937333410740489,
+      "p_simes": 0.592,
+      "rechazo": false,
+      "confirmadas": [],
+      "m": 1,
+      "t": 1,
+      "familia": "CRIPTO_ID17_VOL_RATIO",
+      "run_id": "cripto_id17_vol_ratio_20261220",
+      "reservada": true
+    }
+  },
+  "libro_lord_decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.592,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CRIPTO_ID17_VOL_RATIO",
+    "run_id": "cripto_id17_vol_ratio_20261220",
+    "reservada": true
+  },
+  "DESC": {
+    "dias": 1154,
+    "meses": 70,
+    "n_ops_semanales_aprox": 164.9,
+    "turn_diario_pct": 10.7,
+    "ret_anual_pct": 60.99,
+    "ret_acum_pct": 441.68,
+    "mdd_pct": -26.95,
+    "sharpe_d": 1.563,
+    "sharpe_d_stress_30bps": 1.32,
+    "sharpe_m": 1.381,
+    "ic90_m": [
+      0.99,
+      1.77
+    ],
+    "t_mes": 3.34,
+    "p_mes": 0.001,
+    "placebo_perm_media_pb_d": -0.08,
+    "p_placebo": 0.0025,
+    "funding_anual_pct": 1.1,
+    "por_anio_pct": {
+      "2020": -2.4,
+      "2021": 59.04,
+      "2022": 24.78,
+      "2023": 30.8,
+      "2024": 24.5,
+      "2025": 30.73,
+      "2026": 25.37
+    }
+  },
+  "REP": {
+    "dias": 360,
+    "meses": 65,
+    "n_ops_semanales_aprox": 51.4,
+    "turn_diario_pct": 10.88,
+    "ret_anual_pct": -9.84,
+    "ret_acum_pct": -18.41,
+    "mdd_pct": -55.74,
+    "sharpe_d": -0.211,
+    "sharpe_d_stress_30bps": -0.419,
+    "sharpe_m": -0.077,
+    "ic90_m": [
+      -0.68,
+      0.55
+    ],
+    "t_mes": -0.18,
+    "p_mes": 0.592,
+    "placebo_perm_media_pb_d": -0.06,
+    "p_placebo": 0.6933,
+    "funding_anual_pct": -0.16,
+    "por_anio_pct": {
+      "2021": -0.05,
+      "2022": 1.0,
+      "2023": -9.43,
+      "2024": -0.3,
+      "2025": 3.26,
+      "2026": -4.18
+    }
+  },
+  "marginal_vs_cripto_combo": {
+    "DESC": {
+      "dias_comunes": 942,
+      "corr_diaria": 0.168,
+      "corr_cola_10": 0.088,
+      "sharpe_combo": 1.465,
+      "sharpe_70_30": 1.888,
+      "sharpe_50_50": 1.893,
+      "delta_sh_70_30": 0.423,
+      "delta_sh_50_50": 0.429
+    },
+    "REP": {
+      "dias_comunes": 299,
+      "corr_diaria": 0.048,
+      "corr_cola_10": -0.496,
+      "sharpe_combo": 1.755,
+      "sharpe_70_30": 1.165,
+      "sharpe_50_50": 0.573,
+      "delta_sh_70_30": -0.59,
+      "delta_sh_50_50": -1.182
+    }
+  }
+}
