@@ -1,0 +1,73 @@
+{
+  "protocolo": "100% target-free, blq == DESC, < 2026-10-01, K68 excluye empalmes, escala causal 20 sesiones previas",
+  "ES_a_NQ": {
+    "direccion": "ES -> NQ",
+    "meses_desc": 144,
+    "sesiones_sincronizadas": 3010,
+    "eventos_base_sesion": 3744,
+    "eventos_base_rth": 1906,
+    "ev_base_por_mes_sesion": 26.0,
+    "ev_base_por_mes_rth": 13.2,
+    "ev_base_por_sesion_rth": 0.63,
+    "proyeccion_rep_42m_rth": 556,
+    "nota_filtro_libro": "Cobertura target-free del disparador `base` (sin flujo/profundidad). Si el filtro de libro `demora`/`rechazo` retiene 10%-20% de los eventos `base`, la frecuencia esperada se multiplica por 0.10-0.20.",
+    "por_epoca": {
+      "2006-2014": {
+        "sesiones": 1309,
+        "eventos_sesion": 2436,
+        "eventos_rth": 1206,
+        "ev_por_sesion_total": 1.86,
+        "ev_por_sesion_rth": 0.92
+      },
+      "2015-2021": {
+        "sesiones": 1029,
+        "eventos_sesion": 1084,
+        "eventos_rth": 553,
+        "ev_por_sesion_total": 1.05,
+        "ev_por_sesion_rth": 0.54
+      },
+      "2022-2026": {
+        "sesiones": 672,
+        "eventos_sesion": 224,
+        "eventos_rth": 147,
+        "ev_por_sesion_total": 0.33,
+        "ev_por_sesion_rth": 0.22
+      }
+    }
+  },
+  "NQ_a_ES": {
+    "direccion": "NQ -> ES",
+    "meses_desc": 144,
+    "sesiones_sincronizadas": 3010,
+    "eventos_base_sesion": 4895,
+    "eventos_base_rth": 3293,
+    "ev_base_por_mes_sesion": 34.0,
+    "ev_base_por_mes_rth": 22.9,
+    "ev_base_por_sesion_rth": 1.09,
+    "proyeccion_rep_42m_rth": 960,
+    "nota_filtro_libro": "Cobertura target-free del disparador `base` (sin flujo/profundidad). Si el filtro de libro `demora`/`rechazo` retiene 10%-20% de los eventos `base`, la frecuencia esperada se multiplica por 0.10-0.20.",
+    "por_epoca": {
+      "2006-2014": {
+        "sesiones": 1309,
+        "eventos_sesion": 2659,
+        "eventos_rth": 1749,
+        "ev_por_sesion_total": 2.03,
+        "ev_por_sesion_rth": 1.34
+      },
+      "2015-2021": {
+        "sesiones": 1029,
+        "eventos_sesion": 1811,
+        "eventos_rth": 1183,
+        "ev_por_sesion_total": 1.76,
+        "ev_por_sesion_rth": 1.15
+      },
+      "2022-2026": {
+        "sesiones": 672,
+        "eventos_sesion": 425,
+        "eventos_rth": 361,
+        "ev_por_sesion_total": 0.63,
+        "ev_por_sesion_rth": 0.54
+      }
+    }
+  }
+}

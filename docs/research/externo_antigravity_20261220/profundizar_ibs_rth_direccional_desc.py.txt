@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""Profundizacion estrictamente en DESC (< 2026-10-01) sobre el hallazgo IBS-RTH (09:30-15:55 NY):
+1. Anatomia horaria del retorno y MAE dentro de RTH (ES, NQ, YM, RTY) para IBS < 0.10, < 0.20 y > 0.90.
+2. Comparacion de 6 logicas de canalizacion/entrada intradia (M0..M5) sobre el sesgo direccional IBS_prev,
+   midiendo explícitamente seleccion adversa frente a entrada fija 09:30.
+3. Efecto de stops estructurales (1.0, 1.5, 2.0 ATR vs sin stop) sobre Sharpe, Ret/MDD y peor dia USD (1 micro).
+4. Sinergia y correlacion en DESC con la canasta prop existente (T_NQ, R_NQ, Z_NQ, RQ5_NQ, FR_NQ).
+
+Aislamiento: solo lectura de E:\\EdgeLab-rev1206; nunca carga REP, HOLDOUT ni TERMINAL >= 2026-10-01.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, sharpe_ic90_bloques  # noqa: E402
+from huecos_intradia_prop_20261215 import cargar  # noqa: E402
+
+OUT_JSON = Path(__file__).resolve().with_name("profundizar_ibs_rth_direccional_desc.json")
+SERIES_AUD = EDGELAB_ROOT / "docs/research/auditoria_cartera_20261126/SERIES_AUDITORIA_DIARIAS.csv.gz"
+
+INDICES = ("ES", "NQ", "YM", "RTY")
+CORE3 = ("ES", "NQ", "YM")
+MICRO_MAP = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K"}
+
+
+def evaluar_rth_dias(sym: str) -> tuple[pd.DataFrame, list[int]]:
+    """Extrae features intradia RTH por sesion DESC (cero REP/HOLDOUT/TERMINAL)."""
+    S, D = cargar(sym, bloques=("DESC",))
+    assert set(S.blq.unique()) == {"DESC"}, f"{sym} contiene bloques no DESC"
+    assert (S.index < 20261001).all(), f"{sym} contiene fechas >= 2026-10-01"
+
+    # Rango RTH 09:30-16:00 (m in (570, 960]) para IBS previo
+    rth = D[(D.m > 570) & (D.m <= 960)]
+    g = rth.groupby("f")
+    hh = g.h.max().reindex(S.index).to_numpy(float)
+    ll = g.l.min().reindex(S.index).to_numpy(float)
+    c16 = g.c.last().reindex(S.index).to_numpy(float)
+    ult = g.m.max().reindex(S.index).to_numpy(float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ibs = np.where(hh > ll, (c16 - ll) / (hh - ll), np.nan)
+
+    # Globex previo 18:00-09:25
+    gbx = D[(D.m >= 1080) | (D.m <= 565)].groupby("f")
+    o_gbx = gbx.o.first().reindex(S.index).to_numpy(float)
+    c_gbx = gbx.c.last().reindex(S.index).to_numpy(float)
+
+    atr = S.atr.to_numpy(float)
+    emp = S.empalme.to_numpy(bool)
+    bid = S.bid.to_numpy()
+    fe = S.index.to_numpy(np.int64)
+
+    # Costo en puntos (micro correspondiente si existe, o mini)
+    fr_mini = costos.friccion_rt_puntos(sym, "base")
+    micro = MICRO_MAP[sym]
+    try:
+        fr_micro = costos.friccion_rt_puntos(micro, "base")
+        pt_val_micro = costos.tick_value_usd(micro) / costos.tick_size(micro)
+    except Exception:
+        fr_micro = fr_mini
+        pt_val_micro = (costos.tick_value_usd(sym) / costos.tick_size(sym)) / 10.0
+
+    # Agrupar velas RTH 09:30-15:55 (m in [571, 955]) por fecha para simular entradas/stops exactos M1
+    rth_op = D[(D.m >= 571) & (D.m <= 955)]
+    grupos = {int(f): grp for f, grp in rth_op.groupby("f")}
+
+    rows = []
+    for k in range(1, len(fe)):
+        # k es la sesion operativa; k-1 es el dia de la senal IBS
+        if bid[k] != bid[k - 1] or emp[k] or emp[k - 1]:
+            continue
+        if ult[k - 1] < 955 or ult[k] < 955:
+            continue
+        a = atr[k - 1]
+        if not (np.isfinite(a) and a > 0 and np.isfinite(ibs[k - 1])):
+            continue
+        fk = int(fe[k])
+        grp = grupos.get(fk)
+        if grp is None or len(grp) < 30:
+            continue
+
+        m = grp.m.to_numpy(int)
+        o = grp.o.to_numpy(float)
+        h = grp.h.to_numpy(float)
+        l = grp.l.to_numpy(float)
+        c = grp.c.to_numpy(float)
+
+        p0930 = o[0]
+        p1555 = c[-1]
+        lo_day = float(l.min())
+        hi_day = float(h.max())
+        mae_day = min(0.0, (lo_day - p0930) / a)
+        mfe_day = max(0.0, (hi_day - p0930) / a)
+        r_bruto = (p1555 - p0930) / a
+        r_neto = (p1555 - p0930 - fr_micro) / a
+        usd_micro_net = (p1555 - p0930 - fr_micro) * pt_val_micro
+        mae_usd_micro = (lo_day - p0930) * pt_val_micro
+
+        # Franjas horarias (en R bruto)
+        def px_at(target_m: int) -> float:
+            idx = np.searchsorted(m, target_m, side="right") - 1
+            return float(c[idx]) if idx >= 0 else np.nan
+
+        p1000 = px_at(600)
+        p1100 = px_at(660)
+        p1300 = px_at(780)
+        p1500 = px_at(900)
+
+        # Stops estructurales sobre M0 (entrada 09:30)
+        def sim_m0_stop(stop_atr: float | None) -> float:
+            if stop_atr is None:
+                return r_neto
+            lvl = p0930 - stop_atr * a
+            hit = np.flatnonzero(l <= lvl)
+            if len(hit) > 0:
+                return (-stop_atr * a - fr_micro) / a
+            return r_neto
+
+        # M1: Espera apertura (entrar 09:45 o 10:00 -> 15:55)
+        def sim_hora(start_m: int) -> float:
+            idx = np.flatnonzero(m >= start_m)
+            if len(idx) == 0:
+                return np.nan
+            p_in = o[idx[0]]
+            return (p1555 - p_in - fr_micro) / a
+
+        # M2: Confirmacion alcista ORB-30 (entrar largo si cierre M1 > max(09:30-10:00) antes de 13:00, stop en min(09:30-10:00) tope 1.5 ATR)
+        mask_or = m <= 600
+        r_m2_orb = np.nan
+        r_m2_orb_nostop = np.nan
+        if mask_or.any():
+            h_or = float(h[mask_or].max())
+            l_or = float(l[mask_or].min())
+            after = np.flatnonzero((m > 600) & (m <= 780) & (c > h_or))
+            if len(after) > 0:
+                i_in = after[0]
+                p_in = c[i_in]
+                r_m2_orb_nostop = (p1555 - p_in - fr_micro) / a
+                st_lvl = max(l_or, p_in - 1.5 * a)
+                hit = np.flatnonzero(l[i_in + 1 :] <= st_lvl)
+                r_m2_orb = ((st_lvl - p_in - fr_micro) / a) if len(hit) > 0 else r_m2_orb_nostop
+
+        # M3: Pullback limite (-0.30 ATR desde 09:30 antes de 13:00 -> medir seleccion adversa!)
+        lvl_dip = p0930 - 0.30 * a
+        hit_dip = np.flatnonzero((m <= 780) & (l <= lvl_dip))
+        r_m3_dip = ((p1555 - lvl_dip - fr_micro) / a) if len(hit_dip) > 0 else np.nan
+
+        # M4: Sweep + Reclaim (primero cae <= p0930 - 0.25*ATR, luego cierre M1 recupera >= p0930 antes de 13:30)
+        r_m4_reclaim = np.nan
+        hit_sw = np.flatnonzero((m <= 780) & (l <= p0930 - 0.25 * a))
+        if len(hit_sw) > 0:
+            i_sw = hit_sw[0]
+            rec = np.flatnonzero((m[i_sw + 1 :] <= 810) & (c[i_sw + 1 :] >= p0930))
+            if len(rec) > 0:
+                i_in = i_sw + 1 + rec[0]
+                p_in = c[i_in]
+                r_m4_reclaim = (p1555 - p_in - fr_micro) / a
+
+        # Lentes tecnicas M5 (resampling rapido sobre arrays M1 de la sesion RTH)
+        # Agrupar cada 5 minutos: bucket = (m - 571) // 5
+        b5 = (m - 571) // 5
+        _, first_idx = np.unique(b5, return_index=True)
+        last_idx = np.r_[first_idx[1:] - 1, len(m) - 1]
+        m5 = m[last_idx]
+        c5 = c[last_idx]
+        h5 = np.maximum.reduceat(h, first_idx)
+        l5 = np.minimum.reduceat(l, first_idx)
+        tp5 = (h5 + l5 + c5) / 3.0
+        # Proxy VWAP equiponderado de la sesion (TWAP tipico acumulado, causal en cada barra M5)
+        twap5 = np.cumsum(tp5) / np.arange(1, len(tp5) + 1)
+
+        # M6: Lente TWAP/VWAP tendencial (primer cierre M5 > twap5 entre 09:45 y 13:00, habiendo estado debajo o desde 09:45)
+        r_m6_vwap = np.nan
+        cond_vwap = np.flatnonzero((m5 >= 585) & (m5 <= 780) & (c5 > twap5))
+        if len(cond_vwap) > 0:
+            p_in = c5[cond_vwap[0]]
+            r_m6_vwap = (p1555 - p_in - fr_micro) / a
+
+        # M7: Lente EMA9 > EMA21 en M5 (primer cruce/alineacion alcista entre 09:45 y 13:00)
+        r_m7_ema = np.nan
+        if len(c5) >= 22:
+            s5 = pd.Series(c5)
+            ema9 = s5.ewm(span=9, adjust=False).mean().to_numpy()
+            ema21 = s5.ewm(span=21, adjust=False).mean().to_numpy()
+            cond_ema = np.flatnonzero((m5 >= 585) & (m5 <= 780) & (ema9 > ema21))
+            if len(cond_ema) > 0:
+                p_in = c5[cond_ema[0]]
+                r_m7_ema = (p1555 - p_in - fr_micro) / a
+
+        # M8: Lente RSI(14) M5 giro desde sobreventa (toca RSI < 35 y luego cruza >= 40 entre 09:45 y 13:30)
+        r_m8_rsi = np.nan
+        if len(c5) >= 16:
+            dc = np.diff(c5, prepend=c5[0])
+            up = pd.Series(np.maximum(dc, 0.0)).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+            dn = pd.Series(np.maximum(-dc, 0.0)).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+            with np.errstate(divide="ignore", invalid="ignore"):
+                rsi = np.where(dn > 0, 100.0 - 100.0 / (1.0 + up / dn), 100.0)
+            os_hits = np.flatnonzero((m5 >= 585) & (m5 <= 780) & (rsi < 35.0))
+            if len(os_hits) > 0:
+                i0 = os_hits[0]
+                turn = np.flatnonzero((m5[i0 + 1 :] <= 810) & (rsi[i0 + 1 :] >= 40.0))
+                if len(turn) > 0:
+                    p_in = c5[i0 + 1 + turn[0]]
+                    r_m8_rsi = (p1555 - p_in - fr_micro) / a
+
+        # Globex previo en ATR
+        r_gbx = (c_gbx[k] - o_gbx[k]) / a if (np.isfinite(c_gbx[k]) and np.isfinite(o_gbx[k])) else np.nan
+
+        rows.append(
+            dict(
+                act=sym,
+                fecha=fk,
+                mes=fk // 100,
+                ibs_prev=float(ibs[k - 1]),
+                r_gbx=float(r_gbx) if np.isfinite(r_gbx) else np.nan,
+                r_bruto=float(r_bruto),
+                r_neto=float(r_neto),
+                costo_r=float(fr_micro / a),
+                mae=float(mae_day),
+                mfe=float(mfe_day),
+                usd_micro_net=float(usd_micro_net),
+                mae_usd_micro=float(mae_usd_micro),
+                seg_0930_1000=float((p1000 - p0930) / a),
+                seg_1000_1100=float((p1100 - p1000) / a),
+                seg_1100_1300=float((p1300 - p1100) / a),
+                seg_1300_1500=float((p1500 - p1300) / a),
+                seg_1500_1555=float((p1555 - p1500) / a),
+                m0_st10=float(sim_m0_stop(1.0)),
+                m0_st15=float(sim_m0_stop(1.5)),
+                m0_st20=float(sim_m0_stop(2.0)),
+                m1_0945=float(sim_hora(586)),
+                m1_1000=float(sim_hora(601)),
+                m2_orb_nostop=float(r_m2_orb_nostop) if np.isfinite(r_m2_orb_nostop) else np.nan,
+                m2_orb_st=float(r_m2_orb) if np.isfinite(r_m2_orb) else np.nan,
+                m3_dip030=float(r_m3_dip) if np.isfinite(r_m3_dip) else np.nan,
+                m4_reclaim=float(r_m4_reclaim) if np.isfinite(r_m4_reclaim) else np.nan,
+                m6_vwap=float(r_m6_vwap) if np.isfinite(r_m6_vwap) else np.nan,
+                m7_ema9_21=float(r_m7_ema) if np.isfinite(r_m7_ema) else np.nan,
+                m8_rsi_turn=float(r_m8_rsi) if np.isfinite(r_m8_rsi) else np.nan,
+            )
+        )
+    meses = sorted({int(x // 100) for x in fe})
+    return pd.DataFrame(rows), meses
+
+
+def resumen_canasta(df_sub: pd.DataFrame, col: str, meses_por_act: dict[str, list[int]], acts: tuple[str, ...]) -> dict:
+    valid = df_sub[df_sub[col].notna() & df_sub.act.isin(acts)]
+    if len(valid) == 0:
+        return dict(n=0)
+    s_mes = [valid[valid.act == a].groupby("mes")[col].sum().reindex(meses_por_act[a]).fillna(0.0) for a in acts]
+    m_can = pd.concat(s_mes, axis=1).mean(axis=1).sort_index().to_numpy(float)
+    sh, ic = sharpe_ic90_bloques(m_can, seed=20261217)
+    p_m = bootstrap_p_mensual(m_can, seed=20261217)
+    eq_dia = valid.groupby("fecha")[col].sum() / len(acts)
+    cum = eq_dia.cumsum()
+    mdd = float(-(cum - cum.cummax()).min()) if len(cum) else 0.0
+    ret_tot = float(cum.iloc[-1]) if len(cum) else 0.0
+    return dict(
+        n=int(len(valid)),
+        ops_mes=round(float(len(valid) / len(m_can)), 2),
+        r_op=round(float(valid[col].mean()), 4),
+        sharpe=round(float(sh), 3),
+        ic90=[round(float(x), 2) for x in ic],
+        p_mensual=round(float(p_m), 4),
+        ret_mdd=round(ret_tot / mdd, 2) if mdd > 0 else None,
+        peor_dia_r=round(float(eq_dia.min()), 3),
+        mae_p5_atr=round(float(valid["mae"].quantile(0.05)), 2),
+        mae_peor_atr=round(float(valid["mae"].min()), 2),
+        mae_peor_usd_1micro=round(float(valid["mae_usd_micro"].min()), 0),
+    )
+
+
+def main() -> None:
+    dfs, meses_map = [], {}
+    for sym in INDICES:
+        d, ms = evaluar_rth_dias(sym)
+        dfs.append(d)
+        meses_map[sym] = ms
+    ALL = pd.concat(dfs, ignore_index=True)
+
+    out: dict = {
+        "muestra": dict(
+            bloque="DESC",
+            fecha_min=int(ALL.fecha.min()),
+            fecha_max=int(ALL.fecha.max()),
+            meses_desc=len(meses_map["ES"]),
+            sesiones_totales=int(len(ALL)),
+        )
+    }
+
+    # 1. Anatomia por bucket de IBS previo (sobre ES+NQ+YM)
+    core = ALL[ALL.act.isin(CORE3)]
+    buckets = {
+        "IBS < 0.10": core.ibs_prev < 0.10,
+        "IBS < 0.20": core.ibs_prev < 0.20,
+        "0.10 <= IBS < 0.20": (core.ibs_prev >= 0.10) & (core.ibs_prev < 0.20),
+        "0.20 <= IBS <= 0.80 (neutro)": (core.ibs_prev >= 0.20) & (core.ibs_prev <= 0.80),
+        "IBS > 0.80": core.ibs_prev > 0.80,
+        "IBS > 0.90": core.ibs_prev > 0.90,
+    }
+    anat = {}
+    for nom, mask in buckets.items():
+        sub = core[mask]
+        anat[nom] = dict(
+            n=int(len(sub)),
+            r_bruto=round(float(sub.r_bruto.mean()), 4),
+            r_neto=round(float(sub.r_neto.mean()), 4),
+            mae_p50=round(float(sub.mae.median()), 2),
+            mae_p5=round(float(sub.mae.quantile(0.05)), 2),
+            mfe_p50=round(float(sub.mfe.median()), 2),
+            seg_0930_1000=round(float(sub.seg_0930_1000.mean()), 4),
+            seg_1000_1100=round(float(sub.seg_1000_1100.mean()), 4),
+            seg_1100_1300=round(float(sub.seg_1100_1300.mean()), 4),
+            seg_1300_1500=round(float(sub.seg_1300_1500.mean()), 4),
+            seg_1500_1555=round(float(sub.seg_1500_1555.mean()), 4),
+        )
+    out["anatomia_horaria_core3"] = anat
+
+    # 2. Comparacion de canales/logicas de entrada sobre IBS < 0.10 y IBS < 0.20 (Core 3: ES, NQ, YM)
+    for label, thr in (("IBS_LT_010", 0.10), ("IBS_LT_020", 0.20)):
+        sub = ALL[ALL.ibs_prev < thr]
+        res = {}
+        for nom, col in (
+            ("M0_0930_sin_stop", "r_neto"),
+            ("M0_0930_stop_2.0ATR", "m0_st20"),
+            ("M0_0930_stop_1.5ATR", "m0_st15"),
+            ("M0_0930_stop_1.0ATR", "m0_st10"),
+            ("M1_espera_0945", "m1_0945"),
+            ("M1_espera_1000", "m1_1000"),
+            ("M2_ORB30_long_sin_stop", "m2_orb_nostop"),
+            ("M2_ORB30_long_con_stop", "m2_orb_st"),
+            ("M3_dip_limite_-0.30ATR", "m3_dip030"),
+            ("M4_sweep_reclaim_0930", "m4_reclaim"),
+            ("M6_lente_TWAP_alcista_M5", "m6_vwap"),
+            ("M7_lente_EMA9gt21_M5", "m7_ema9_21"),
+            ("M8_lente_RSI14_giro_M5", "m8_rsi_turn"),
+        ):
+            res[nom] = resumen_canasta(sub, col, meses_map, CORE3)
+        # M5: condicionamiento por Globex previo (solo en M0)
+        res["M5_Globex_negativo_o_plano (r_gbx <= 0)"] = resumen_canasta(sub[sub.r_gbx <= 0], "r_neto", meses_map, CORE3)
+        res["M5_Globex_positivo (r_gbx > 0)"] = resumen_canasta(sub[sub.r_gbx > 0], "r_neto", meses_map, CORE3)
+        # Desglose por activo (incluyendo RTY)
+        res["por_activo_M0"] = {
+            a: dict(
+                n=int((sub.act == a).sum()),
+                r_neto=round(float(sub[sub.act == a].r_neto.mean()), 4),
+                r_st15=round(float(sub[sub.act == a].m0_st15.mean()), 4),
+                mae_peor_usd_1micro=round(float(sub[sub.act == a].mae_usd_micro.min()), 0),
+            )
+            for a in INDICES
+        }
+        out[f"canalizacion_{label}"] = res
+
+    # 3. Sinergia y efecto multiplicador sobre la cartera prop existente (solo dias DESC!)
+    if SERIES_AUD.exists():
+        Z = pd.read_csv(SERIES_AUD)
+        Z["fecha"] = Z["dia"].str.replace("-", "").astype(int)
+        Z["blq"] = [holdout.a5_bloque(int(f)) for f in Z["fecha"]]
+        ZD = Z[(Z["blq"] == "DESC") & (Z["fecha"] < 20261001)].set_index("fecha")
+
+        # IBS_prev de NQ por fecha
+        nq_ibs = ALL[ALL.act == "NQ"].set_index("fecha")["ibs_prev"]
+        core_r010 = ALL[ALL.act.isin(CORE3) & (ALL.ibs_prev < 0.10)].groupby("fecha")["r_neto"].mean()
+        core_r020 = ALL[ALL.act.isin(CORE3) & (ALL.ibs_prev < 0.20)].groupby("fecha")["r_neto"].mean()
+
+        strats = [c for c in ("T_NQ", "R_NQ", "Z_NQ", "RQ5_NQ", "FR_NQ") if c in ZD.columns]
+        A = ZD[strats].copy()
+        A["IBS_RTH_010"] = core_r010.reindex(A.index).fillna(0.0)
+        A["IBS_RTH_020"] = core_r020.reindex(A.index).fillna(0.0)
+        ibs_aligned = nq_ibs.reindex(A.index)
+
+        sinergia = {
+            "dias_comunes_desc": int(len(A)),
+            "correlacion_diaria_IBS_RTH_010": A.corr()["IBS_RTH_010"].drop(["IBS_RTH_010", "IBS_RTH_020"]).round(3).to_dict(),
+            "correlacion_diaria_IBS_RTH_020": A.corr()["IBS_RTH_020"].drop(["IBS_RTH_010", "IBS_RTH_020"]).round(3).to_dict(),
+            "rendimiento_estrategias_en_dias_IBS_NQ_lt_020_vs_resto": {},
+        }
+        m_low = ibs_aligned < 0.20
+        m_rest = ibs_aligned >= 0.20
+        for s in strats:
+            # Solo dias donde la estrategia opero (!= 0)
+            op_low = A.loc[m_low & (A[s] != 0), s]
+            op_rest = A.loc[m_rest & (A[s] != 0), s]
+            sinergia["rendimiento_estrategias_en_dias_IBS_NQ_lt_020_vs_resto"][s] = dict(
+                n_en_ibs_lt_020=int(len(op_low)),
+                R_en_ibs_lt_020=round(float(op_low.mean()), 4) if len(op_low) else None,
+                n_resto=int(len(op_rest)),
+                R_resto=round(float(op_rest.mean()), 4) if len(op_rest) else None,
+            )
+        out["sinergia_canasta_prop_desc"] = sinergia
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

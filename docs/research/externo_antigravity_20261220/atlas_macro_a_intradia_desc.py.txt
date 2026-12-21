@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Atlas empírico DESC del nuevo frente Macro -> Intradía Prop (0 REP, 0 HOLDOUT).
+
+Procesa símbolo por símbolo para cuidar la RAM (16 GB). Evalúa 7 familias macro/swing
+partidas en sub-ventanas intradía < 16:40 ET con costos canónicos reales (K33/K34/K66)
+y evalúa la canasta resultante en LucidFlex 50K y 150K verificando MAE intradía real.
+"""
+from __future__ import annotations
+
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+WT_ROOT = Path(r"E:\EdgeLab-wt-spiral-phase2-20261220")
+DATA_ROOT = Path(r"E:\EdgeLab-rev1206\data\m1nt8")
+DUKA_ROOT = Path(r"E:\dukascopy_parquet_dev")
+OUT_JSON = Path(__file__).resolve().with_name("atlas_macro_a_intradia_desc.json")
+
+if str(WT_ROOT) not in sys.path:
+    sys.path.insert(0, str(WT_ROOT))
+
+from edgelab import costos, holdout  # noqa: E402
+from edgelab.research import macro_a_intradia as MI  # noqa: E402
+
+# Contratos operados en props / micros y su mapeo al parquet M1 subyacente
+SIMBOLO_A_CONTRATO = {
+    "ES": ("MES", 5.0),
+    "NQ": ("MNQ", 2.0),
+    "YM": ("MYM", 0.5),
+    "RTY": ("M2K", 5.0),
+    "ZN": ("ZN", 1000.0),
+    "ZB": ("ZB", 1000.0),
+    "GC": ("MGC", 10.0),
+    "NKD": ("NKD", 5.0),
+}
+
+VENTANAS_EQUITY = {
+    "GLOBEX_NIGHT": ("18:05", "03:00"),
+    "LONDON": ("03:00", "08:20"),
+    "PRE_US": ("08:20", "09:30"),
+    "RTH_OPEN": ("09:30", "12:00"),
+    "RTH_MID": ("12:00", "14:00"),
+    "RTH_CLOSE": ("14:00", "15:55"),
+    "RTH_FULL": ("09:30", "15:55"),
+}
+
+VENTANAS_BOND = {
+    "GLOBEX_NIGHT": ("18:05", "03:00"),
+    "LONDON": ("03:00", "08:20"),
+    "BOND_NY": ("08:20", "15:00"),
+    "RTH_OPEN": ("09:30", "12:00"),
+    "RTH_CLOSE": ("14:00", "15:55"),
+}
+
+VENTANAS_FOMC = {
+    "GLOBEX_NIGHT": ("18:05", "03:00"),
+    "LONDON": ("03:00", "08:20"),
+    "PRE_FOMC_NY": ("08:30", "13:55"),
+    "RTH_OPEN": ("09:30", "12:00"),
+}
+
+VENTANAS_GOLD = {
+    "GLOBEX_NIGHT": ("18:05", "03:00"),
+    "LONDON": ("03:00", "08:20"),
+    "PRE_US": ("08:20", "09:30"),
+    "RTH_OPEN": ("09:30", "12:00"),
+    "RTH_FULL": ("09:30", "15:55"),
+}
+
+VENTANAS_DUKA_LOCAL = {
+    "DEUIDXEUR": ("Europe/Berlin", {"LOCAL_OPEN": ("09:00", "12:00"), "LOCAL_RTH": ("09:00", "17:20")}),
+    "FRAIDXEUR": ("Europe/Paris", {"LOCAL_OPEN": ("09:00", "12:00"), "LOCAL_RTH": ("09:00", "17:20")}),
+    "JPNIDXJPY": ("Asia/Tokyo", {"LOCAL_OPEN": ("09:00", "11:30"), "LOCAL_RTH": ("09:00", "15:00")}),
+    "AUSIDXAUD": ("Australia/Sydney", {"LOCAL_OPEN": ("10:00", "12:30"), "LOCAL_RTH": ("10:00", "15:55")}),
+}
+
+
+def cargar_resumen_nt8(sym: str, ventanas: dict[str, tuple[str, str]]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    fp = DATA_ROOT / f"{sym}_M1_nonadj_utc.parquet"
+    df = pd.read_parquet(fp, columns=["open", "high", "low", "close"])
+    df.index = pd.to_datetime(df.index)
+    if df.index.tz is None:
+        df.index = df.index.tz_localize("UTC")
+    df = df[df.index < pd.Timestamp("2026-10-01", tz="UTC")].sort_index()
+    rv = MI.recortar_sesion_ventana(df, ventanas=ventanas)
+    # Resumen diario RTH_FULL o BOND_NY para construir indicadores diarios estrictamente lag-1
+    v_ref = "RTH_FULL" if "RTH_FULL" in ventanas else list(ventanas.keys())[0]
+    if sym in ("ZN", "ZB") and "BOND_NY" in ventanas:
+        v_ref = "BOND_NY"
+    diario = rv[rv["ventana"] == v_ref].set_index("sesion")[["open_px", "high_px", "low_px", "close_px"]].sort_index()
+    del df
+    gc.collect()
+    return rv, diario
+
+
+def _dias_habiles_mes(sesiones: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Devuelve `(pos_desde_inicio, pos_desde_fin)` 1-indexados dentro de cada mes."""
+    s = pd.Series(sesiones, dtype=np.int64)
+    mes = s // 100
+    pos_ini = s.groupby(mes).cumcount().to_numpy() + 1
+    tot_mes = s.groupby(mes).transform("count").to_numpy()
+    pos_fin = tot_mes - pos_ini + 1
+    return pos_ini, pos_fin
+
+
+def _dias_desde_fin_trimestre(sesiones: np.ndarray) -> np.ndarray:
+    """Días hábiles desde el último cierre de trimestre calendario (Q1/Q2/Q3/Q4)."""
+    fechas = pd.to_datetime(sesiones.astype(str), format="%Y%m%d")
+    q = fechas.year * 10 + fechas.quarter
+    s = pd.Series(np.arange(len(fechas)), index=fechas)
+    return s.groupby(q).cumcount().to_numpy() + 1
+
+
+def _cargar_vix_diario() -> pd.Series:
+    df = pd.read_parquet(DATA_ROOT / "cboe_volatility_daily.parquet", columns=["vix_prev_close"])
+    d = pd.to_datetime(df["date"] if "date" in df.columns else df.index)
+    if getattr(d, "tz", None) is not None:
+        d = d.tz_convert("UTC").tz_localize(None)
+    elif hasattr(d, "dt") and d.dt.tz is not None:
+        d = d.dt.tz_convert("UTC").dt.tz_localize(None)
+    d = pd.DatetimeIndex(d)
+    s_int = (d.year * 10000 + d.month * 100 + d.day).to_numpy(dtype=np.int64)
+    ser = pd.Series(df["vix_prev_close"].to_numpy(dtype=np.float64), index=s_int).sort_index()
+    ser = ser[ser.index < 20261001]
+    return ser[~ser.index.duplicated(keep="last")]
+
+
+def _cargar_fomc_fechas() -> set[int]:
+    df = pd.read_parquet(DATA_ROOT / "us_market_events_calendar_2006_2026.parquet", columns=["is_fomc_day"])
+    d = pd.to_datetime(df["date"] if "date" in df.columns else df.index)
+    if getattr(d, "tz", None) is not None:
+        d = d.tz_convert("UTC").tz_localize(None)
+    elif hasattr(d, "dt") and d.dt.tz is not None:
+        d = d.dt.tz_convert("UTC").dt.tz_localize(None)
+    d = pd.DatetimeIndex(d)
+    s_int = (d.year * 10000 + d.month * 100 + d.day).to_numpy(dtype=np.int64)
+    mask = (df["is_fomc_day"].fillna(False).astype(bool).to_numpy()) & (s_int < 20261001)
+    return set(int(x) for x in s_int[mask])
+
+
+def _evaluar_dukascopy_temporada(inst: str, tz_local: str, ventanas_loc: dict[str, tuple[str, str]]) -> dict:
+    fp = DUKA_ROOT / inst / f"{inst}_m1.parquet"
+    if not fp.exists():
+        return {"error": f"missing {fp}"}
+    df = pd.read_parquet(fp, columns=["time_utc_ns", "bid_open", "bid_high", "bid_low", "bid_close", "ask_open", "ask_close"])
+    idx = pd.DatetimeIndex(pd.to_datetime(df["time_utc_ns"], unit="ns", utc=True)).tz_convert(tz_local)
+    df = df.set_index(idx)
+    # Recortar fecha local < 2026-10-01
+    df = df[df.index.strftime("%Y%m%d").astype(int) < 20261001]
+    df["mid_open"] = 0.5 * (df["bid_open"] + df["ask_open"])
+    df["mid_close"] = 0.5 * (df["bid_close"] + df["ask_close"])
+    df["spread"] = np.maximum(0.0, df["ask_open"] - df["bid_open"])
+    mins = (df.index.hour * 60 + df.index.minute).to_numpy()
+    ses_arr = (df.index.year * 10000 + df.index.month * 100 + df.index.day).to_numpy(dtype=np.int64)
+    df["sesion"] = ses_arr
+    df["min_loc"] = mins
+
+    partes = []
+    for vn, (hi_s, hf_s) in ventanas_loc.items():
+        mi = int(hi_s.split(":")[0]) * 60 + int(hi_s.split(":")[1])
+        mf = int(hf_s.split(":")[0]) * 60 + int(hf_s.split(":")[1])
+        sub = df[(df["min_loc"] >= mi) & (df["min_loc"] <= mf)]
+        if sub.empty:
+            continue
+        g = sub.groupby("sesion", sort=True).agg(
+            open_px=("mid_open", "first"),
+            close_px=("mid_close", "last"),
+            high_px=("bid_high", "max"),
+            low_px=("bid_low", "min"),
+            n_bars=("mid_open", "count"),
+            spread_med=("spread", "median"),
+        ).reset_index()
+        g.insert(1, "ventana", vn)
+        partes.append(g)
+    if not partes:
+        return {"error": "empty"}
+    rv = pd.concat(partes, ignore_index=True)
+    ses_u = np.sort(rv["sesion"].unique())
+    d_q = _dias_desde_fin_trimestre(ses_u)
+    # Días hábiles ~7..32 del trimestre (equivalente ~10..45 días calendario post-trimestre)
+    sen = pd.Series(np.where((d_q >= 7) & (d_q <= 32), 1.0, 0.0), index=ses_u)
+    # Costo spread real mediano (entrada ask + salida bid ≈ spread) en puntos; estrés = 2× spread
+    sp_med = float(rv["spread_med"].median())
+    res = MI.evaluar_descomposicion(rv, sen, costo_base_pts=sp_med, costo_adv_pts=2.0 * sp_med, valor_punto_usd=1.0)
+    del df
+    gc.collect()
+    return res
+
+
+def _extraer_serie_pata(rv: pd.DataFrame, ventana: str, senales: pd.Series, costo_base_pts: float, valor_punto_usd: float) -> tuple[pd.Series, pd.Series]:
+    sub = rv[(rv["ventana"] == ventana) & (rv["n_bars"] >= 5)].copy()
+    sub["sesion"] = sub["sesion"].astype(np.int64)
+    sub = sub[sub["sesion"].map(lambda s: holdout.a5_bloque(int(s)) == "DESC")]
+    sen_i = senales.copy()
+    sen_i.index = sen_i.index.astype(np.int64)
+    sub["lado"] = sub["sesion"].map(sen_i).fillna(0.0).astype(float)
+    sub = sub[sub["lado"] != 0.0]
+    if sub.empty:
+        return pd.Series(dtype=float), pd.Series(dtype=float)
+    pnl = (sub["lado"] * (sub["close_px"] - sub["open_px"]) - costo_base_pts) * valor_punto_usd
+    mae = (np.where(sub["lado"] > 0.0, np.maximum(0.0, sub["open_px"] - sub["low_px"]), np.maximum(0.0, sub["high_px"] - sub["open_px"])) + costo_base_pts) * valor_punto_usd
+    return pd.Series(pnl.to_numpy(), index=sub["sesion"].to_numpy()), pd.Series(mae, index=sub["sesion"].to_numpy())
+
+
+def main() -> int:
+    print("Cargando CBOE VIX y calendario FOMC...", flush=True)
+    vix_prev = _cargar_vix_diario()
+    vix_ma20_prev = vix_prev.rolling(20, min_periods=15).mean()
+    fomc_days = _cargar_fomc_fechas()
+
+    resultados: dict = {"familias": {}, "dukascopy_temporada": {}, "ganadoras_desc": [], "canasta_prop": {}}
+    patas_pnl: dict[str, pd.Series] = {}
+    patas_mae: dict[str, pd.Series] = {}
+
+    # 1. Índices equity US: F1 IBS (0.10 y 0.20), F3 TOM, F4 PRE_FOMC, F5 TEMPORADA_Q, F6 VIX_STRESS
+    for sym in ("ES", "NQ", "YM", "RTY"):
+        contrato, mult = SIMBOLO_A_CONTRATO[sym]
+        c_base = float(costos.friccion_rt_puntos(contrato, "base"))
+        c_adv = float(costos.friccion_rt_puntos(contrato, "adverso"))
+        print(f"Procesando {sym} (contrato={contrato}, c_base={c_base:.4f}, c_adv={c_adv:.4f})...", flush=True)
+        rv, diario = cargar_resumen_nt8(sym, VENTANAS_EQUITY)
+        ses = diario.index.to_numpy(dtype=np.int64)
+        # IBS lag-1 estricto (cerró ayer cerca del mínimo)
+        rng_d = (diario["high_px"] - diario["low_px"]).replace(0.0, np.nan)
+        ibs_prev = ((diario["close_px"] - diario["low_px"]) / rng_d).shift(1)
+        pos_ini, pos_fin = _dias_habiles_mes(ses)
+        d_q = _dias_desde_fin_trimestre(ses)
+        v_p = vix_prev.reindex(ses).to_numpy()
+        v_m = vix_ma20_prev.reindex(ses).to_numpy()
+
+        sen_map = {
+            f"F1_IBS10_{sym}": pd.Series(np.where(ibs_prev < 0.10, 1.0, 0.0), index=ses),
+            f"F1_IBS20_{sym}": pd.Series(np.where(ibs_prev < 0.20, 1.0, 0.0), index=ses),
+            f"F3_TOM_{sym}": pd.Series(np.where((pos_fin <= 2) | (pos_ini <= 3), 1.0, 0.0), index=ses),
+            f"F4_PRE_FOMC_{sym}": pd.Series(np.where([int(s) in fomc_days for s in ses], 1.0, 0.0), index=ses),
+            f"F5_TEMPQ_{sym}": pd.Series(np.where((d_q >= 7) & (d_q <= 32), 1.0, 0.0), index=ses),
+            f"F6_VIX_STRESS_{sym}": pd.Series(np.where(np.isfinite(v_p) & np.isfinite(v_m) & (v_p > 1.15 * v_m), 1.0, 0.0), index=ses),
+        }
+        for fam_id, sen in sen_map.items():
+            rv_use = rv if "PRE_FOMC" not in fam_id else rv[rv["ventana"].isin(VENTANAS_FOMC)]
+            res = MI.evaluar_descomposicion(rv_use, sen, c_base, c_adv, mult)
+            resultados["familias"][fam_id] = {"contrato": contrato, "costo_base_pts": c_base, "costo_adv_pts": c_adv, **res}
+            for vn, met in res["ventanas"].items():
+                if met["pasa_tamiz_desc"] and met["ops_mes"] >= 1.0:
+                    resultados["ganadoras_desc"].append({"familia": fam_id, "ventana": vn, "contrato": contrato, **met})
+                    # Agregar a canasta candidata (una ventana principal por familia/activo: la mejor)
+            # Guardar sólo la mejor ventana si pasa tamiz para evitar doble conteo dentro de la misma familia-activo
+            best_v = res["mejor_ventana"]
+            if best_v and res["ventanas"].get(best_v, {}).get("pasa_tamiz_desc") and res["ventanas"][best_v]["ops_mes"] >= 1.0:
+                p_ser, m_ser = _extraer_serie_pata(rv_use, best_v, sen, c_base, mult)
+                if not p_ser.empty:
+                    patas_pnl[f"{fam_id}__{best_v}"] = p_ser
+                    patas_mae[f"{fam_id}__{best_v}"] = m_ser
+        del rv, diario
+        gc.collect()
+
+    # 2. Bonos US (ZN, ZB): F2 TESOROS_FIN_MES, F4 PRE_FOMC
+    for sym in ("ZN", "ZB"):
+        contrato, mult = SIMBOLO_A_CONTRATO[sym]
+        c_base = float(costos.friccion_rt_puntos(contrato, "base"))
+        c_adv = float(costos.friccion_rt_puntos(contrato, "adverso"))
+        print(f"Procesando {sym} (contrato={contrato}, c_base={c_base:.6f})...", flush=True)
+        rv, diario = cargar_resumen_nt8(sym, VENTANAS_BOND)
+        ses = diario.index.to_numpy(dtype=np.int64)
+        _, pos_fin = _dias_habiles_mes(ses)
+        sen_map = {
+            f"F2_TESOROS_FM_{sym}": pd.Series(np.where(pos_fin <= 3, 1.0, 0.0), index=ses),
+            f"F4_PRE_FOMC_{sym}": pd.Series(np.where([int(s) in fomc_days for s in ses], 1.0, 0.0), index=ses),
+        }
+        for fam_id, sen in sen_map.items():
+            res = MI.evaluar_descomposicion(rv, sen, c_base, c_adv, mult)
+            resultados["familias"][fam_id] = {"contrato": contrato, "costo_base_pts": c_base, "costo_adv_pts": c_adv, **res}
+            for vn, met in res["ventanas"].items():
+                if met["pasa_tamiz_desc"] and met["ops_mes"] >= 1.0:
+                    resultados["ganadoras_desc"].append({"familia": fam_id, "ventana": vn, "contrato": contrato, **met})
+            best_v = res["mejor_ventana"]
+            if best_v and res["ventanas"].get(best_v, {}).get("pasa_tamiz_desc") and res["ventanas"][best_v]["ops_mes"] >= 1.0:
+                p_ser, m_ser = _extraer_serie_pata(rv, best_v, sen, c_base, mult)
+                if not p_ser.empty:
+                    patas_pnl[f"{fam_id}__{best_v}"] = p_ser
+                    patas_mae[f"{fam_id}__{best_v}"] = m_ser
+        del rv, diario
+        gc.collect()
+
+    # 3. Oro (GC/MGC): F4 PRE_FOMC, F7 DONCHIAN 20d macro
+    sym = "GC"
+    contrato, mult = SIMBOLO_A_CONTRATO[sym]
+    c_base = float(costos.friccion_rt_puntos(contrato, "base"))
+    c_adv = float(costos.friccion_rt_puntos(contrato, "adverso"))
+    print(f"Procesando {sym} (contrato={contrato}, c_base={c_base:.4f})...", flush=True)
+    rv, diario = cargar_resumen_nt8(sym, VENTANAS_GOLD)
+    ses = diario.index.to_numpy(dtype=np.int64)
+    c_prev = diario["close_px"].shift(1)
+    hh20 = diario["high_px"].shift(2).rolling(20, min_periods=20).max()
+    ll20 = diario["low_px"].shift(2).rolling(20, min_periods=20).min()
+    donch = np.where(c_prev > hh20, 1.0, np.where(c_prev < ll20, -1.0, 0.0))
+    for fam_id, sen in {
+        "F4_PRE_FOMC_GC": pd.Series(np.where([int(s) in fomc_days for s in ses], 1.0, 0.0), index=ses),
+        "F7_DONCH20_GC": pd.Series(donch, index=ses),
+    }.items():
+        res = MI.evaluar_descomposicion(rv, sen, c_base, c_adv, mult)
+        resultados["familias"][fam_id] = {"contrato": contrato, "costo_base_pts": c_base, "costo_adv_pts": c_adv, **res}
+        for vn, met in res["ventanas"].items():
+            if met["pasa_tamiz_desc"] and met["ops_mes"] >= 1.0:
+                resultados["ganadoras_desc"].append({"familia": fam_id, "ventana": vn, "contrato": contrato, **met})
+        best_v = res["mejor_ventana"]
+        if best_v and res["ventanas"].get(best_v, {}).get("pasa_tamiz_desc") and res["ventanas"][best_v]["ops_mes"] >= 1.0:
+            p_ser, m_ser = _extraer_serie_pata(rv, best_v, sen, c_base, mult)
+            if not p_ser.empty:
+                patas_pnl[f"{fam_id}__{best_v}"] = p_ser
+                patas_mae[f"{fam_id}__{best_v}"] = m_ser
+    del rv, diario
+    gc.collect()
+
+    # 4. NKD (F5 TEMPORADA_Q)
+    sym = "NKD"
+    contrato, mult = SIMBOLO_A_CONTRATO[sym]
+    c_base = float(costos.friccion_rt_puntos(contrato, "base"))
+    c_adv = float(costos.friccion_rt_puntos(contrato, "adverso"))
+    print(f"Procesando {sym} (contrato={contrato}, c_base={c_base:.4f})...", flush=True)
+    rv, diario = cargar_resumen_nt8(sym, VENTANAS_EQUITY)
+    ses = diario.index.to_numpy(dtype=np.int64)
+    d_q = _dias_desde_fin_trimestre(ses)
+    sen_nkd = pd.Series(np.where((d_q >= 7) & (d_q <= 32), 1.0, 0.0), index=ses)
+    res_nkd = MI.evaluar_descomposicion(rv, sen_nkd, c_base, c_adv, mult)
+    resultados["familias"]["F5_TEMPQ_NKD"] = {"contrato": contrato, "costo_base_pts": c_base, "costo_adv_pts": c_adv, **res_nkd}
+    for vn, met in res_nkd["ventanas"].items():
+        if met["pasa_tamiz_desc"] and met["ops_mes"] >= 1.0:
+            resultados["ganadoras_desc"].append({"familia": "F5_TEMPQ_NKD", "ventana": vn, "contrato": contrato, **met})
+    del rv, diario
+    gc.collect()
+
+    # 5. Dukascopy F5 TEMPORADA_Q (spread real bid/ask)
+    for inst, (tz_loc, v_loc) in VENTANAS_DUKA_LOCAL.items():
+        print(f"Procesando Dukascopy {inst} ({tz_loc})...", flush=True)
+        resultados["dukascopy_temporada"][inst] = _evaluar_dukascopy_temporada(inst, tz_loc, v_loc)
+
+    # 6. Canasta Macro-Intradía Prop (DESC) en LucidFlex 50K y 150K
+    # Deduplicar IBS20 si ya entró IBS10 del mismo activo
+    filtradas: dict[str, pd.Series] = {}
+    mae_filtradas: dict[str, pd.Series] = {}
+    for k in sorted(patas_pnl):
+        if k.startswith("F1_IBS20_"):
+            sym_i = k.split("_")[2]
+            if any(x.startswith(f"F1_IBS10_{sym_i}__") for x in patas_pnl):
+                continue
+        filtradas[k] = patas_pnl[k]
+        mae_filtradas[k] = patas_mae[k]
+
+    if filtradas:
+        all_ses = sorted(set().union(*(s.index for s in filtradas.values())))
+        df_pnl = pd.DataFrame({k: s.reindex(all_ses).fillna(0.0) for k, s in filtradas.items()}, index=all_ses)
+        df_mae = pd.DataFrame({k: s.reindex(all_ses).fillna(0.0) for k, s in mae_filtradas.items()}, index=all_ses)
+        # MAE diario combinado conservador (suma de MAEs simultáneos del día)
+        mae_sum = df_mae.sum(axis=1)
+        corr = df_pnl.corr().round(3).to_dict()
+        ev_prop = MI.evaluar_canasta_prop_intradia(df_pnl, mae_sum, reps=2000, bloque=10, max_dias=252, semilla=20261220)
+        resultados["canasta_prop"] = {"correlacion": corr, **ev_prop}
+
+    resultados["ganadoras_desc"].sort(key=lambda x: -x["sharpe_mensual"])
+    OUT_JSON.write_text(json.dumps(resultados, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"OK -> {OUT_JSON} | ganadoras_desc={len(resultados['ganadoras_desc'])} | patas_canasta={len(filtradas)}")
+    for g in resultados["ganadoras_desc"][:15]:
+        print(f"  {g['familia']:22} {g['ventana']:12} ops={g['ops']:>4} ({g['ops_mes']:>4.1f}/m) bruto={g['bruto_pb']:>6.2f}pb neto={g['neto_pb']:>6.2f}pb Sh={g['sharpe_mensual']:>5.2f} p_pl={g['p_placebo']:.3f} MAE95=${g['mae_p95_usd']:.0f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

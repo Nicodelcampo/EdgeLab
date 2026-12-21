@@ -5,20 +5,30 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (110)
+## PISTA_VIVA (112)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Intradía CME plano antes de 16:40, stop 1,5 ATR: IBS < 0,10 de 18:05 a 15:55 (ES/NQ/YM/RTY) + víspera de FOMC de 18:05 a 13:55 (ES/NQ/YM), con el calendario FOMC corregido** (`F-S2I-IBS-PREFOMC-CME-ST15-K73`, 2026-12-21, K73)
+  - Efecto: REP: canasta fija Sharpe 1,02 (p 0,053) y con límite 0,96 (p 0,037). DESC con calendario corregido: canasta 0,65 y 0,81; la pata FOMC baja de Sharpe 0,59 (p 0,019) a 0,37 (p 0,104). El veredicto registrado no cambia (Simes 0,098). Rinde ≈ 0,13–0,19 R por mes
+  - Dónde: s2i_caida_previa_rep_20261220 + K73_SENSIBILIDAD.json
+  - Siguiente: La pata IBS es la misma apuesta que F-IBS-SESION-CME (2026-12-15), cuya REP ya se había leído: no cuenta como confirmación nueva. Forward en papel de la canasta; buscar patas de otra fuente, no más variantes de IBS
+  - Evidencia: `docs/research/s2i_caida_previa_rep_20261220/K73_SENSIBILIDAD.json`, `docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md`, `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
+- **Cambiar cada semana entre CRIPTO_COMBO y BTC/ETH con tendencia según la dispersión de funding del top 30** (`F-CRIPTO-ID44-DISPERSION-FUNDING`, 2026-12-21, CATALOGO_62_IDEAS_20261220)
+  - Efecto: DESC 2022–2026: Sharpe 0,946 (0,597 sin 2024), p 0,059; con la dispersión invertida 0,357. HyroTrader con extremos de 1 h: cobra en 49–58 % de los caminos, pero no supera al azar de su control. Una de 62 ideas miradas
+  - Dónde: externo_antigravity_20261220 (Bybit PIT, 942 días DESC)
+  - Siguiente: Correr potencia antes de gastar REP; si alcanza, una lectura congelada con criterio sin 2024
+  - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
+- **Estado de la superficie de volatilidad: VIX9D/VIX baja de 1,10 a menos de 1,00 → largo índices 4 días (ID08); VVIX > 115 con VIX3M/VIX6M invertido → largo ZN/ZB 5 días (ID10)** (`F-ESTRES-CBOE-ID08-ID10`, 2026-12-21, CATALOGO_62_IDEAS_20261220)
+  - Efecto: DESC: ID08 +0,267 R (n 100, p 0,013, 4/4 índices, 0,69 ops/mes); ID10 +0,345 R (n 58, p 0,130, 2/2 bonos, 0,40 ops/mes); correlación 0,00. ID08 no pasa ajuste por 62 ideas
+  - Dónde: externo_antigravity_20261220 (NT8 M1 + CBOE diario, DESC)
+  - Siguiente: Solas no dan frecuencia: medir ID08 desagregada por tramo horario como lado de una entrada intradía, y su solapamiento con IBS
+  - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
   - Siguiente: No seleccionar patas sobre este REP ni repetir RTY con stop $150; evaluar únicamente en forward/datos no vistos F4_FOMC_NQ__GLOBEX (+0,470/+0,297 R), F4_FOMC_YM__RTH_OPEN y F1_IBS10_YM__RTH_CLOSE
   - Evidencia: `docs/research/macro_intradia_limpia7p_20261220/RESULTADO.md`
-- **Conversión S2I a prop intradía (flat < 16:40 ET, stop 1,5 ATR20, roll K68, universo completo): IBS_US CME_FULL (18:05–15:55, fijo y límite −0,25 ATR, ES/NQ/YM/RTY) + PRE_FOMC_CME (18:05–13:55, ES/NQ/YM)** (`F-S2I-IBS-PREFOMC-CME-ST15-REP`, 2026-12-20, S2I_CAIDA_PREVIA_REP_20261220)
-  - Efecto: LibroLord m=2: p_simes=0,098 (PISTA_VIVA_REP_SIN_POTENCIA). En REP (42 m): P1 IBS_LIM025 +0,1061 R/op (2x: +0,0812), Sh_d 0,838 (2x: 0,646), p_mes 0,049, p_placebo 0,005; IBS_FIJO +0,1110 R/op (2x: +0,0884), Sh_d 0,911 (2x: 0,728), 4/4 activos (contraste lim025−fijo −2,13 R, p=0,77). Canasta 2P (IBS+PRE_FOMC, corr 0,004–0,014): LIM025 Sh_d 0,937 (2x: 0,641, p_mes 0,039, MDD −2,59 R) y FIJO Sh_d 1,000 (2x: 0,731, p_mes 0,056, MDD −4,67 R). PRE_FOMC víspera roja +0,1975 R vs verde −0,0811 R (n=29/34)
-  - Dónde: s2i_caida_previa_rep_20261220 (NT8 M1 ES/NQ/YM/RTY, < 2026-10-01)
-  - Siguiente: Congelar en forward en papel la canasta 2P intradía (FIJO y LIM025 en paralelo, stop 1,5 ATR, flat < 16:40 ET) y seguir en forward el contraste PRE_FOMC víspera roja; no re-abrir REP/HOLDOUT sobre fechas ya vistas de IBS/PRE_FOMC
-  - Evidencia: `docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md`
 - **IBS < 0,10 → compra límite 0,25 U debajo de la apertura de 09:30 (hasta 12:00) en la sesión siguiente, salida 15:55, con fill «atraviesa»** (`F-IBS-RETROCESO-FILL-REAL`, 2026-12-19, IBS_RETROCESO_EJECUCION_20261219)
   - Efecto: DESC neto 0,2193 R (t 2,9), REP 0,215 R (t 1,49, p 0,0523); el fill realista pierde 9 de 631 operaciones.
   - Dónde: micros de ES/NQ/YM/RTY en cuenta prop intradía, plana de noche
@@ -1370,10 +1380,20 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (161)
+## NO_REPETIR (163)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
+  - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
+  - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)
+  - Siguiente: No repetir con interés abierto de fin de día; sólo volver con volumen de opciones intradía.
+  - Evidencia: `docs/research/pinning_qqq_nq_20261219/RESULTADO.md`
+- **26 reglas intradía con velas M1 del catálogo de ideas del 2026-12-17 (ID01–07, ID26–32, ID51–62)** (`F-CATALOGO-62-M1-NO`, 2026-12-21, CATALOGO_62_IDEAS_20261220)
+  - Efecto: 0 de 26 pasan DESC con costo medido; la lista y el motivo de cada una están en IDEAS_62.json y los informes
+  - Dónde: externo_antigravity_20261220 y campañas propias del 2026-12-17
+  - Siguiente: No repetir estas reglas; una idea intradía nueva necesita información que no esté en las velas M1 del mismo mercado
+  - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
@@ -2180,10 +2200,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (19)
+## SIN_FACTOR (20)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera** (`F-FRANKLIN-QQQ-PLAZO-IV`, 2026-12-21, FRANKLIN_QQQ_20261219)
+  - Efecto: DESC: invertida menos normal 0,219 R (IC95 −0,17 a 0,64), p 0,285, p placebo 0,239
+  - Dónde: franklin_qqq_20261219 (DESC 2022–2025)
+  - Siguiente: No usar como filtro; anotar el estado en el forward de Franklin y volver a mirar sólo con datos nuevos.
+  - Evidencia: `docs/research/franklin_qqq_20261219/RESULTADO.md`
 - **Campaña EMA/POC, impulso con esfuerzo y picos, y ORB v3 mecánica en 6E, CL, ES, GC y NQ** (`F-EMA-POC-IMPULSO-ORB3-SIN-FACTOR`, 2026-12-16, CIERRE_TABLAS_20261202)
   - Efecto: Ninguna celda supera el azar de su búsqueda; las amplias dan entre −0,018 y +0,013 R y las llamativas tienen menos de 120 operaciones
   - Dónde: DESC A5, REP sin leer

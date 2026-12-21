@@ -1,0 +1,698 @@
+{
+  "protocolo": "Evaluacion HyroTrader SOLO DESC (2022-01-01 <= d < 2026-10-01), CRIPTO_COMBO Bybit (restringir=True) + ID17 + ID43 (10bps+deriva)",
+  "dias_desc_comunes": 942,
+  "correlacion_diaria_bybit_desc": {
+    "combo_bybit": {
+      "combo_bybit": 1.0,
+      "id17_bybit": -0.118,
+      "id43_bybit": 0.5
+    },
+    "id17_bybit": {
+      "combo_bybit": -0.118,
+      "id17_bybit": 1.0,
+      "id43_bybit": -0.222
+    },
+    "id43_bybit": {
+      "combo_bybit": 0.5,
+      "id17_bybit": -0.222,
+      "id43_bybit": 1.0
+    }
+  },
+  "correlacion_mensual_bybit_desc": {
+    "combo_bybit": {
+      "combo_bybit": 1.0,
+      "id17_bybit": -0.185,
+      "id43_bybit": 0.604
+    },
+    "id17_bybit": {
+      "combo_bybit": -0.185,
+      "id17_bybit": 1.0,
+      "id43_bybit": -0.14
+    },
+    "id43_bybit": {
+      "combo_bybit": 0.604,
+      "id17_bybit": -0.14,
+      "id43_bybit": 1.0
+    }
+  },
+  "carteras": [
+    {
+      "nombre": "BASE_COMBO_BYBIT_100",
+      "bruto_medio": 0.885,
+      "peor_dia_1x": {
+        "cierre": -0.064,
+        "min_4h": -0.065,
+        "min_pesimista": -0.1365
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 33.9,
+        "vol_anual": 32.02,
+        "sharpe": 1.059,
+        "ic90": [
+          0.14,
+          1.82
+        ],
+        "p_mensual": 0.0431,
+        "mdd_mensual_pct": 16.88
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 5206,
+          "neto24": 12942,
+          "p_retiro12": 0.679,
+          "p_pos24": 0.842,
+          "evals24": 6.41,
+          "retiros24": 4.12,
+          "meses_primer_retiro": 7.3
+        },
+        "cero": {
+          "neto12": 1106,
+          "neto24": 3859,
+          "p_retiro12": 0.482,
+          "p_pos24": 0.584,
+          "evals24": 7.94,
+          "retiros24": 2.23,
+          "meses_primer_retiro": 9.1
+        },
+        "medida_misma_vol": {
+          "neto12": 10783,
+          "neto24": 25330,
+          "p_retiro12": 0.849,
+          "p_pos24": 0.967,
+          "evals24": 5.3,
+          "retiros24": 6.93,
+          "meses_primer_retiro": 5.4
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 10783,
+          "neto24": 25330,
+          "p_retiro12": 0.849,
+          "p_pos24": 0.967,
+          "evals24": 5.3,
+          "retiros24": 6.93,
+          "meses_primer_retiro": 5.4
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_UN_PASO|vol8|contraida",
+        "contraida": {
+          "neto12": -33,
+          "neto24": 2402,
+          "p_retiro12": 0.186,
+          "p_pos24": 0.475,
+          "evals24": 2.44,
+          "retiros24": 0.97,
+          "meses_primer_retiro": 13.9
+        },
+        "cero": {
+          "neto12": -987,
+          "neto24": -622,
+          "p_retiro12": 0.084,
+          "p_pos24": 0.229,
+          "evals24": 3.05,
+          "retiros24": 0.37,
+          "meses_primer_retiro": 14.6
+        },
+        "medida_misma_vol": {
+          "neto12": 1554,
+          "neto24": 7380,
+          "p_retiro12": 0.362,
+          "p_pos24": 0.752,
+          "evals24": 2.08,
+          "retiros24": 2.08,
+          "meses_primer_retiro": 12.3
+        }
+      }
+    },
+    {
+      "nombre": "ID43_BYBIT_100",
+      "bruto_medio": 0.879,
+      "peor_dia_1x": {
+        "cierre": -0.0937,
+        "min_4h": -0.0937,
+        "min_pesimista": -0.142
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 30.74,
+        "vol_anual": 29.03,
+        "sharpe": 1.059,
+        "ic90": [
+          0.28,
+          1.9
+        ],
+        "p_mensual": 0.0371,
+        "mdd_mensual_pct": 16.11
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 5048,
+          "neto24": 13099,
+          "p_retiro12": 0.664,
+          "p_pos24": 0.862,
+          "evals24": 5.25,
+          "retiros24": 3.97,
+          "meses_primer_retiro": 7.5
+        },
+        "cero": {
+          "neto12": 1470,
+          "neto24": 4945,
+          "p_retiro12": 0.465,
+          "p_pos24": 0.636,
+          "evals24": 6.26,
+          "retiros24": 2.2,
+          "meses_primer_retiro": 9.4
+        },
+        "medida_misma_vol": {
+          "neto12": 9793,
+          "neto24": 23922,
+          "p_retiro12": 0.822,
+          "p_pos24": 0.972,
+          "evals24": 4.46,
+          "retiros24": 6.46,
+          "meses_primer_retiro": 5.9
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 9793,
+          "neto24": 23922,
+          "p_retiro12": 0.822,
+          "p_pos24": 0.972,
+          "evals24": 4.46,
+          "retiros24": 6.46,
+          "meses_primer_retiro": 5.9
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_CORE|vol6|contraida",
+        "contraida": {
+          "neto12": -503,
+          "neto24": -65,
+          "p_retiro12": 0.023,
+          "p_pos24": 0.149,
+          "evals24": 2.42,
+          "retiros24": 0.19,
+          "meses_primer_retiro": 17.6
+        },
+        "cero": {
+          "neto12": -676,
+          "neto24": -830,
+          "p_retiro12": 0.006,
+          "p_pos24": 0.045,
+          "evals24": 2.97,
+          "retiros24": 0.05,
+          "meses_primer_retiro": 17.5
+        },
+        "medida_misma_vol": {
+          "neto12": -232,
+          "neto24": 1586,
+          "p_retiro12": 0.07,
+          "p_pos24": 0.368,
+          "evals24": 2.11,
+          "retiros24": 0.58,
+          "meses_primer_retiro": 16.9
+        }
+      }
+    },
+    {
+      "nombre": "MEZCLA_75_COMBO_25_ID17",
+      "bruto_medio": 0.884,
+      "peor_dia_1x": {
+        "cierre": -0.0494,
+        "min_4h": -0.0494,
+        "min_pesimista": -0.1363
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 28.36,
+        "vol_anual": 23.71,
+        "sharpe": 1.196,
+        "ic90": [
+          0.28,
+          2.01
+        ],
+        "p_mensual": 0.0274,
+        "mdd_mensual_pct": 13.26
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 5792,
+          "neto24": 14136,
+          "p_retiro12": 0.722,
+          "p_pos24": 0.86,
+          "evals24": 7.3,
+          "retiros24": 4.55,
+          "meses_primer_retiro": 6.7
+        },
+        "cero": {
+          "neto12": 1395,
+          "neto24": 4480,
+          "p_retiro12": 0.532,
+          "p_pos24": 0.608,
+          "evals24": 8.96,
+          "retiros24": 2.55,
+          "meses_primer_retiro": 8.5
+        },
+        "medida_misma_vol": {
+          "neto12": 11817,
+          "neto24": 27260,
+          "p_retiro12": 0.875,
+          "p_pos24": 0.969,
+          "evals24": 6.1,
+          "retiros24": 7.51,
+          "meses_primer_retiro": 4.9
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 11817,
+          "neto24": 27260,
+          "p_retiro12": 0.875,
+          "p_pos24": 0.969,
+          "evals24": 6.1,
+          "retiros24": 7.51,
+          "meses_primer_retiro": 4.9
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_DOS_PASOS|vol8|contraida",
+        "contraida": {
+          "neto12": -530,
+          "neto24": 916,
+          "p_retiro12": 0.064,
+          "p_pos24": 0.266,
+          "evals24": 2.16,
+          "retiros24": 0.5,
+          "meses_primer_retiro": 16.2
+        },
+        "cero": {
+          "neto12": -953,
+          "neto24": -1041,
+          "p_retiro12": 0.015,
+          "p_pos24": 0.078,
+          "evals24": 2.67,
+          "retiros24": 0.11,
+          "meses_primer_retiro": 17.1
+        },
+        "medida_misma_vol": {
+          "neto12": 350,
+          "neto24": 5175,
+          "p_retiro12": 0.18,
+          "p_pos24": 0.595,
+          "evals24": 1.91,
+          "retiros24": 1.48,
+          "meses_primer_retiro": 15.0
+        }
+      }
+    },
+    {
+      "nombre": "MEZCLA_65_COMBO_35_ID17",
+      "bruto_medio": 0.883,
+      "peor_dia_1x": {
+        "cierre": -0.0436,
+        "min_4h": -0.0436,
+        "min_pesimista": -0.1362
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 26.15,
+        "vol_anual": 21.21,
+        "sharpe": 1.233,
+        "ic90": [
+          0.28,
+          2.1
+        ],
+        "p_mensual": 0.0246,
+        "mdd_mensual_pct": 13.4
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 7398,
+          "neto24": 17540,
+          "p_retiro12": 0.763,
+          "p_pos24": 0.907,
+          "evals24": 6.31,
+          "retiros24": 5.21,
+          "meses_primer_retiro": 6.3
+        },
+        "cero": {
+          "neto12": 2575,
+          "neto24": 6927,
+          "p_retiro12": 0.573,
+          "p_pos24": 0.694,
+          "evals24": 7.93,
+          "retiros24": 2.95,
+          "meses_primer_retiro": 8.3
+        },
+        "medida_misma_vol": {
+          "neto12": 13805,
+          "neto24": 31631,
+          "p_retiro12": 0.897,
+          "p_pos24": 0.984,
+          "evals24": 5.05,
+          "retiros24": 8.42,
+          "meses_primer_retiro": 4.7
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 13805,
+          "neto24": 31631,
+          "p_retiro12": 0.897,
+          "p_pos24": 0.984,
+          "evals24": 5.05,
+          "retiros24": 8.42,
+          "meses_primer_retiro": 4.7
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_DOS_PASOS|vol6|contraida",
+        "contraida": {
+          "neto12": -559,
+          "neto24": 281,
+          "p_retiro12": 0.01,
+          "p_pos24": 0.148,
+          "evals24": 1.14,
+          "retiros24": 0.21,
+          "meses_primer_retiro": 19.0
+        },
+        "cero": {
+          "neto12": -681,
+          "neto24": -716,
+          "p_retiro12": 0.002,
+          "p_pos24": 0.024,
+          "evals24": 1.46,
+          "retiros24": 0.03,
+          "meses_primer_retiro": 18.9
+        },
+        "medida_misma_vol": {
+          "neto12": -298,
+          "neto24": 3269,
+          "p_retiro12": 0.056,
+          "p_pos24": 0.489,
+          "evals24": 1.02,
+          "retiros24": 0.89,
+          "meses_primer_retiro": 17.8
+        }
+      }
+    },
+    {
+      "nombre": "MEZCLA_60_COMBO_20_ID17_20_ID43",
+      "bruto_medio": 0.883,
+      "peor_dia_1x": {
+        "cierre": -0.0423,
+        "min_4h": -0.0423,
+        "min_pesimista": -0.1374
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 28.84,
+        "vol_anual": 22.79,
+        "sharpe": 1.265,
+        "ic90": [
+          0.37,
+          2.15
+        ],
+        "p_mensual": 0.0192,
+        "mdd_mensual_pct": 13.28
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 5848,
+          "neto24": 14383,
+          "p_retiro12": 0.721,
+          "p_pos24": 0.87,
+          "evals24": 6.74,
+          "retiros24": 4.51,
+          "meses_primer_retiro": 6.8
+        },
+        "cero": {
+          "neto12": 1124,
+          "neto24": 3891,
+          "p_retiro12": 0.493,
+          "p_pos24": 0.594,
+          "evals24": 8.41,
+          "retiros24": 2.32,
+          "meses_primer_retiro": 9.0
+        },
+        "medida_misma_vol": {
+          "neto12": 12598,
+          "neto24": 29195,
+          "p_retiro12": 0.891,
+          "p_pos24": 0.981,
+          "evals24": 5.55,
+          "retiros24": 7.89,
+          "meses_primer_retiro": 4.9
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 12598,
+          "neto24": 29195,
+          "p_retiro12": 0.891,
+          "p_pos24": 0.981,
+          "evals24": 5.55,
+          "retiros24": 7.89,
+          "meses_primer_retiro": 4.9
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_DOS_PASOS|vol6|contraida",
+        "contraida": {
+          "neto12": -545,
+          "neto24": 389,
+          "p_retiro12": 0.012,
+          "p_pos24": 0.161,
+          "evals24": 1.12,
+          "retiros24": 0.24,
+          "meses_primer_retiro": 19.1
+        },
+        "cero": {
+          "neto12": -680,
+          "neto24": -701,
+          "p_retiro12": 0.002,
+          "p_pos24": 0.026,
+          "evals24": 1.46,
+          "retiros24": 0.03,
+          "meses_primer_retiro": 19.0
+        },
+        "medida_misma_vol": {
+          "neto12": -236,
+          "neto24": 3798,
+          "p_retiro12": 0.067,
+          "p_pos24": 0.531,
+          "evals24": 1.02,
+          "retiros24": 1.02,
+          "meses_primer_retiro": 17.6
+        }
+      }
+    },
+    {
+      "nombre": "MEZCLA_50_COMBO_25_ID17_25_ID43",
+      "bruto_medio": 0.882,
+      "peor_dia_1x": {
+        "cierre": -0.0369,
+        "min_4h": -0.0369,
+        "min_pesimista": -0.1377
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 27.57,
+        "vol_anual": 21.01,
+        "sharpe": 1.312,
+        "ic90": [
+          0.41,
+          2.23
+        ],
+        "p_mensual": 0.0162,
+        "mdd_mensual_pct": 12.93
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 7170,
+          "neto24": 17254,
+          "p_retiro12": 0.746,
+          "p_pos24": 0.903,
+          "evals24": 6.11,
+          "retiros24": 5.11,
+          "meses_primer_retiro": 6.5
+        },
+        "cero": {
+          "neto12": 1981,
+          "neto24": 5755,
+          "p_retiro12": 0.529,
+          "p_pos24": 0.655,
+          "evals24": 7.78,
+          "retiros24": 2.65,
+          "meses_primer_retiro": 8.7
+        },
+        "medida_misma_vol": {
+          "neto12": 14419,
+          "neto24": 33142,
+          "p_retiro12": 0.908,
+          "p_pos24": 0.986,
+          "evals24": 4.89,
+          "retiros24": 8.77,
+          "meses_primer_retiro": 4.6
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 14419,
+          "neto24": 33142,
+          "p_retiro12": 0.908,
+          "p_pos24": 0.986,
+          "evals24": 4.89,
+          "retiros24": 8.77,
+          "meses_primer_retiro": 4.6
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_DOS_PASOS|vol6|contraida",
+        "contraida": {
+          "neto12": -552,
+          "neto24": 375,
+          "p_retiro12": 0.011,
+          "p_pos24": 0.16,
+          "evals24": 1.12,
+          "retiros24": 0.23,
+          "meses_primer_retiro": 19.3
+        },
+        "cero": {
+          "neto12": -685,
+          "neto24": -718,
+          "p_retiro12": 0.001,
+          "p_pos24": 0.025,
+          "evals24": 1.47,
+          "retiros24": 0.03,
+          "meses_primer_retiro": 19.7
+        },
+        "medida_misma_vol": {
+          "neto12": -256,
+          "neto24": 3922,
+          "p_retiro12": 0.063,
+          "p_pos24": 0.548,
+          "evals24": 1.02,
+          "retiros24": 1.05,
+          "meses_primer_retiro": 17.6
+        }
+      }
+    },
+    {
+      "nombre": "MEZCLA_70_COMBO_30_ID43",
+      "bruto_medio": 0.883,
+      "peor_dia_1x": {
+        "cierre": -0.049,
+        "min_4h": -0.0572,
+        "min_pesimista": -0.1382
+      },
+      "stats_desc": {
+        "dias": 942,
+        "meses": 32,
+        "pct_anual": 32.95,
+        "vol_anual": 28.53,
+        "sharpe": 1.155,
+        "ic90": [
+          0.28,
+          1.97
+        ],
+        "p_mensual": 0.0266,
+        "mdd_mensual_pct": 15.63
+      },
+      "hyro_min_4h": {
+        "apta": true,
+        "elegido": "HYRO_UN_PASO|vol20|contraida",
+        "contraida": {
+          "neto12": 4427,
+          "neto24": 11398,
+          "p_retiro12": 0.651,
+          "p_pos24": 0.823,
+          "evals24": 6.36,
+          "retiros24": 3.74,
+          "meses_primer_retiro": 7.5
+        },
+        "cero": {
+          "neto12": 249,
+          "neto24": 2097,
+          "p_retiro12": 0.413,
+          "p_pos24": 0.522,
+          "evals24": 7.82,
+          "retiros24": 1.8,
+          "meses_primer_retiro": 9.9
+        },
+        "medida_misma_vol": {
+          "neto12": 10420,
+          "neto24": 24792,
+          "p_retiro12": 0.849,
+          "p_pos24": 0.964,
+          "evals24": 5.38,
+          "retiros24": 6.8,
+          "meses_primer_retiro": 5.4
+        },
+        "mejor_medida": {
+          "clave": "HYRO_UN_PASO|vol20|medida",
+          "neto12": 10420,
+          "neto24": 24792,
+          "p_retiro12": 0.849,
+          "p_pos24": 0.964,
+          "evals24": 5.38,
+          "retiros24": 6.8,
+          "meses_primer_retiro": 5.4
+        }
+      },
+      "hyro_min_pesimista": {
+        "apta": false,
+        "elegido": "HYRO_UN_PASO|vol6|contraida",
+        "contraida": {
+          "neto12": -442,
+          "neto24": 1472,
+          "p_retiro12": 0.069,
+          "p_pos24": 0.335,
+          "evals24": 1.24,
+          "retiros24": 0.54,
+          "meses_primer_retiro": 16.7
+        },
+        "cero": {
+          "neto12": -868,
+          "neto24": -629,
+          "p_retiro12": 0.021,
+          "p_pos24": 0.102,
+          "evals24": 1.67,
+          "retiros24": 0.14,
+          "meses_primer_retiro": 17.3
+        },
+        "medida_misma_vol": {
+          "neto12": 434,
+          "neto24": 5822,
+          "p_retiro12": 0.205,
+          "p_pos24": 0.71,
+          "evals24": 1.07,
+          "retiros24": 1.52,
+          "meses_primer_retiro": 15.2
+        }
+      }
+    }
+  ]
+}

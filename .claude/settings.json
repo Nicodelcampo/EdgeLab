@@ -28,6 +28,19 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; exec \"$p\" -m edgelab sueltos --gancho; done; exit 0",
+            "timeout": 20,
+            "statusMessage": "EdgeLab: corridas sin cerrar"
+          }
+        ]
+      }
     ]
   }
 }

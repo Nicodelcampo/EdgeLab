@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Triage SOLO DESC (< 2026-10-01) de las ultimas 4 ideas Swing / Multi-Activo del catalogo
+para completar el 62/62 (100%):
+  - ID13: Spillover de shock ES (|r_ES| >= 1.5 ATR) -> 6 indices internacionales Dukascopy
+          entrando 15 min DESPUES de apertura local por 2 sesiones (spread real ask-bid + swap).
+  - ID15: Reversion swing 5d en spreads vol-neutral de commodities (GC-SI, GC-HG, CL-NG) + placebo GC-NG.
+  - ID24: Spread defensivo (XLP+XLU+IEF) vs ciclico (XLY+XLI+HYG) por SKEW + VIX/VIX3M.
+  - ID25: Tendencia semanal 20d de pendiente de curva vol-neutral (TLT vs IEI) con banda muerta.
+
+Aislamiento: cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra; cero REP, HOLDOUT ni TERMINAL.
+"""
+from __future__ import annotations
+
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+if str(EDGELAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(EDGELAB_ROOT))
+SCRATCH = Path(__file__).resolve().parent
+if str(SCRATCH) not in sys.path:
+    sys.path.insert(0, str(SCRATCH))
+
+from edgelab import costos, holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+from triage_swing_lote2_10_ideas_desc import (  # noqa: E402
+    DUKA_CFG,
+    VOL_PATH,
+    cargar_fp_desc,
+    cargar_fut_diario_desc,
+    resumir_ops_swing,
+    resumir_serie_diaria,
+)
+
+OUT_JSON = SCRATCH / "triage_swing_finales_id13_15_24_25_desc.json"
+DUKA_ROOT = Path(r"E:\dukascopy_parquet_dev")
+
+
+def cargar_duka_open15_close_desc(inst: str, tz: str, ap_m: int, ci_m: int) -> pd.DataFrame:
+    """Extrae por sesion local DESC: bid/ask 15 min DESPUES de apertura local y al cierre local."""
+    d = pd.read_parquet(DUKA_ROOT / inst / f"{inst}_m1.parquet")
+    if (d["time_utc_ns"] >= holdout.HOLDOUT_APERTURA_UTC_NS).any():
+        raise ValueError(f"{inst}: contiene TERMINAL")
+    t = pd.to_datetime(d["time_utc_ns"].to_numpy(np.int64), unit="ns", utc=True).tz_convert(tz).tz_localize(None)
+    f_all = (t.year * 10000 + t.month * 100 + t.day).to_numpy(np.int64)
+    m_all = (t.hour * 60 + t.minute).to_numpy(np.int64)
+    u_f = np.unique(f_all)
+    ok_f = {int(f) for f in u_f if not holdout.es_holdout_trade_date(int(f)) and holdout.a5_bloque(int(f)) == "DESC"}
+    keep = np.isin(f_all, list(ok_f)) & (m_all >= ap_m) & (m_all < ci_m)
+    m = pd.DataFrame(
+        dict(
+            f=f_all[keep],
+            m=m_all[keep],
+            bo=d["bid_open"].to_numpy(float)[keep],
+            ao=d["ask_open"].to_numpy(float)[keep],
+            bc=d["bid_close"].to_numpy(float)[keep],
+            ac=d["ask_close"].to_numpy(float)[keep],
+        )
+    )
+    cnt = m.groupby("f")["m"].size()
+    good_f = cnt[cnt >= 180].index
+    m = m[m["f"].isin(good_f)]
+    # Entrada: primera barra >= ap_m + 15
+    ent = m[m["m"] >= ap_m + 15].groupby("f").first()
+    # Salida: ultima barra <= ci_m - 5
+    sal = m[m["m"] <= ci_m - 5].groupby("f").last()
+    com = ent.index.intersection(sal.index)
+    out = pd.DataFrame(
+        dict(
+            ent_bid=ent.loc[com, "bo"],
+            ent_ask=ent.loc[com, "ao"],
+            sal_bid=sal.loc[com, "bc"],
+            sal_ask=sal.loc[com, "ac"],
+            mid_c=0.5 * (sal.loc[com, "bc"] + sal.loc[com, "ac"]),
+        ),
+        index=com.astype(np.int64),
+    ).sort_index()
+    dates = pd.to_datetime(out.index.astype(str))
+    gaps = np.r_[False, np.diff(dates.to_numpy("datetime64[D]").astype(int)) > 10]
+    out["bid"] = np.cumsum(gaps)
+    ret = out["mid_c"].pct_change()
+    ret.loc[gaps] = np.nan
+    out["vol20"] = ret.rolling(20, min_periods=12).std().shift(1)
+    return out
+
+
+def main() -> None:
+    out: dict = {
+        "protocolo": "Triage final 4 ideas Swing/Multi-Activo SOLO DESC (< 2026-10-01): ID13, ID15, ID24, ID25",
+        "resultados": {},
+    }
+
+    # --- 1) ID13: Spillover shock ES (|r_ES| >= 1.5 ATR) -> 6 indices internacionales Dukascopy ---
+    print("[1/4] ID13: Spillover ES -> 6 indices Dukascopy M1 (spread real ask-bid + swap)...")
+    D_es = cargar_fut_diario_desc("ES")
+    z_es = (D_es["dret"] / D_es["atr20"]).where(D_es["bid"] == D_es["bid"].shift(1))
+    es_f = D_es.index.to_numpy(np.int64)
+    es_z = z_es.to_numpy(float)
+
+    ops13, ops13_inv, ops13_ctrl = [], [], []
+    per_inst_13 = {}
+    SWAP_NOCHE_L = 0.00018  # 1.8 pb/noche en largos (medido en FTMO CFD)
+    for inst, (tz, ap, ci, _) in DUKA_CFG.items():
+        dk = cargar_duka_open15_close_desc(inst, tz, ap, ci)
+        idx = dk.index.to_numpy(np.int64)
+        bid = dk["bid"].to_numpy(int)
+        vol20 = dk["vol20"].to_numpy(float)
+        # K61: ultimo cierre ES estrictamente < fecha local de entrada
+        pos = np.searchsorted(es_f, idx, side="left") - 1
+        z_prev = np.where(pos >= 0, es_z[np.maximum(pos, 0)], np.nan)
+        inst_ops = []
+        for mode_tag, bucket in (("sig", ops13), ("inv", ops13_inv), ("ctrl", ops13_ctrl)):
+            i = 0
+            while i < len(idx) - 2:
+                if bid[i] != bid[i + 2] or not (np.isfinite(z_prev[i]) and np.isfinite(vol20[i]) and vol20[i] > 0):
+                    i += 1
+                    continue
+                if mode_tag in ("sig", "inv"):
+                    if abs(z_prev[i]) < 1.5:
+                        i += 1
+                        continue
+                    d = (1 if z_prev[i] > 0 else -1) * (1 if mode_tag == "sig" else -1)
+                else:
+                    if abs(z_prev[i]) >= 0.5 or z_prev[i] == 0:
+                        i += 1
+                        continue
+                    d = 1 if z_prev[i] > 0 else -1
+
+                eb, ea = float(dk["ent_bid"].iloc[i]), float(dk["ent_ask"].iloc[i])
+                sb, sa = float(dk["sal_bid"].iloc[i + 2]), float(dk["sal_ask"].iloc[i + 2])
+                mid_e = 0.5 * (eb + ea)
+                mid_s = 0.5 * (sb + sa)
+                # Bruto en mid; neto con ejecucion real ask/bid + 1 bp slippage + 2 noches swap si largo
+                r_br = d * (mid_s / mid_e - 1.0)
+                if d > 0:
+                    r_net = (sb / ea - 1.0) - 0.0001 - 2.0 * SWAP_NOCHE_L
+                else:
+                    r_net = (eb / sa - 1.0) - 0.0001
+                u = vol20[i] * np.sqrt(2.0)  # 1 R = 1 desv. de 2 sesiones
+                rec = dict(fecha=int(idx[i]), bruto_R=r_br / u, costo_R=(r_br - r_net) / u, neto_R=r_net / u, direc=d)
+                bucket.append(rec)
+                if mode_tag == "sig":
+                    inst_ops.append(rec)
+                i += 2
+        per_inst_13[inst] = dict(ops=len(inst_ops), neto_R=round(float(np.mean([x["neto_R"] for x in inst_ops])), 4) if inst_ops else None)
+    del D_es
+    gc.collect()
+    out["resultados"]["ID13_ES_SPILLOVER_INTL6"] = dict(**resumir_ops_swing(ops13, 201601, 202609, 6), por_indice=per_inst_13)
+    out["resultados"]["ID13_CTRL_INVERTIDO"] = resumir_ops_swing(ops13_inv, 201601, 202609, 6)
+    out["resultados"]["ID13_CTRL_ES_CHICO"] = resumir_ops_swing(ops13_ctrl, 201601, 202609, 6)
+
+    # --- 2) ID15: Reversion swing 5d en spreads de commodities (GC-SI, GC-HG, CL-NG) + placebo GC-NG ---
+    print("[2/4] ID15: Spreads commodities swing 5d (GC-SI, GC-HG, CL-NG + placebo GC-NG)...")
+    cm = {s: cargar_fut_diario_desc(s) for s in ("GC", "SI", "HG", "CL", "NG")}
+    pares = [("GC", "SI"), ("GC", "HG"), ("CL", "NG")]
+    ops15_all, ops15_placebo = [], []
+    per_par_15 = {}
+    for a, b in pares + [("GC", "NG")]:
+        Da, Db = cm[a], cm[b]
+        com = Da.index.intersection(Db.index)
+        Da, Db = Da.loc[com], Db.loc[com]
+        same_b = (Da["bid"] == Da["bid"].shift(1)) & (Db["bid"] == Db["bid"].shift(1))
+        ra = Da["ret_pct"].where(same_b)
+        rb = Db["ret_pct"].where(same_b)
+        va = ra.rolling(20, min_periods=15).std().clip(lower=1e-4).shift(1)
+        vb = rb.rolling(20, min_periods=15).std().clip(lower=1e-4).shift(1)
+        wa = (1.0 / va) / (1.0 / va + 1.0 / vb)
+        wb = 1.0 - wa
+        sp_r = wa * ra - wb * rb
+        s10 = sp_r.rolling(10, min_periods=8).sum()
+        s60 = sp_r.rolling(60, min_periods=45).sum()
+        m60 = s10.rolling(60, min_periods=45).mean()
+        sd60 = s10.rolling(60, min_periods=45).std().clip(lower=1e-6)
+        z_sp = ((s10 - m60) / sd60).shift(1)
+        sd_s60 = sp_r.rolling(60, min_periods=45).std().clip(lower=1e-6) * np.sqrt(60.0)
+        ok_tr = (s60.abs() < 2.5 * sd_s60).shift(1).fillna(False)
+        v_sp = sp_r.rolling(20, min_periods=15).std().clip(lower=1e-4).shift(1)
+
+        idx = com.to_numpy(np.int64)
+        ba, bb = Da["bid"].to_numpy(int), Db["bid"].to_numpy(int)
+        z_arr, tr_arr, v_arr = z_sp.to_numpy(float), ok_tr.to_numpy(bool), v_sp.to_numpy(float)
+        sp_arr = sp_r.to_numpy(float)
+        wa_arr, wb_arr = wa.to_numpy(float), wb.to_numpy(float)
+        ca_arr = (Da["fr"] / Da["c"].abs().clip(lower=1e-6)).to_numpy(float)
+        cb_arr = (Db["fr"] / Db["c"].abs().clip(lower=1e-6)).to_numpy(float)
+
+        par_ops = []
+        i = 70
+        while i < len(idx) - 5:
+            if ba[i] != ba[i + 5] or bb[i] != bb[i + 5] or not (np.isfinite(z_arr[i]) and tr_arr[i] and np.isfinite(v_arr[i])):
+                i += 1
+                continue
+            if abs(z_arr[i]) >= 2.0:
+                d = -1 if z_arr[i] > 0 else 1
+                sdist = 2.0 * v_arr[i] * np.sqrt(5.0)
+                cum = 0.0
+                for j in range(1, 6):
+                    if np.isfinite(sp_arr[i + j]):
+                        cum += d * sp_arr[i + j]
+                        if cum <= -sdist:
+                            cum = -sdist
+                            break
+                c_rt = wa_arr[i] * ca_arr[i] + wb_arr[i] * cb_arr[i]
+                rec = dict(fecha=int(idx[i]), bruto_R=cum / sdist, costo_R=c_rt / sdist, neto_R=(cum - c_rt) / sdist, direc=d)
+                par_ops.append(rec)
+                i += 5
+            else:
+                i += 1
+        if (a, b) == ("GC", "NG"):
+            ops15_placebo = par_ops
+        else:
+            ops15_all.extend(par_ops)
+            per_par_15[f"{a}_{b}"] = dict(ops=len(par_ops), neto_R=round(float(np.mean([x["neto_R"] for x in par_ops])), 4) if par_ops else None)
+    del cm
+    gc.collect()
+    out["resultados"]["ID15_COMMOD_SPREAD_5D"] = dict(**resumir_ops_swing(ops15_all, 200701, 202609, 3), por_par=per_par_15)
+    out["resultados"]["ID15_PLACEBO_GC_NG"] = resumir_ops_swing(ops15_placebo, 200701, 202609, 1)
+
+    # --- 3) ID24: Spread Defensivo (XLP+XLU+IEF) vs Ciclico (XLY+XLI+HYG) por SKEW + VIX/VIX3M ---
+    print("[3/4] ID24: Spread Defensivo vs Ciclico por SKEW + ratio_vix_3m...")
+    syms24 = ("XLP", "XLU", "IEF", "XLY", "XLI", "HYG")
+    R24 = pd.DataFrame({s: cargar_fp_desc(s)["ret"] for s in syms24}).dropna()
+    B24 = cargar_fp_desc("XLP")["bid"].reindex(R24.index)
+    def_r = R24[["XLP", "XLU", "IEF"]].mean(axis=1)
+    cyc_r = R24[["XLY", "XLI", "HYG"]].mean(axis=1)
+    spr24 = 0.5 * def_r - 0.5 * cyc_r  # 100% bruto dollar-neutral (50% L / 50% S)
+
+    vol_s = pd.read_parquet(VOL_PATH, columns=["SKEW", "ratio_vix_3m"]).sort_index()
+    vol_s = vol_s[vol_s.index < pd.Timestamp("2026-10-01")].dropna()
+    vf = vol_s.index.strftime("%Y%m%d").astype(int).to_numpy(np.int64)
+    sk_arr = vol_s["SKEW"].to_numpy(float)
+    r3_arr = vol_s["ratio_vix_3m"].to_numpy(float)
+
+    fe24 = R24.index.to_numpy(np.int64)
+    pos24 = np.searchsorted(vf, fe24, side="left") - 1  # K61 estricto < fecha
+    sk_al = np.where(pos24 >= 0, sk_arr[np.maximum(pos24, 0)], np.nan)
+    r3_al = np.where(pos24 >= 0, r3_arr[np.maximum(pos24, 0)], np.nan)
+    v20_24 = spr24.rolling(20, min_periods=15).std().clip(lower=1e-4).shift(1).to_numpy(float)
+    b_arr = B24.to_numpy(int)
+    sp24_arr = spr24.to_numpy(float)
+
+    ops24_def, ops24_cyc, ops24_comb = [], [], []
+    for mode, bucket in (("def", ops24_def), ("cyc", ops24_cyc), ("comb", ops24_comb)):
+        i = 25
+        while i < len(fe24) - 5:
+            if b_arr[i] != b_arr[i + 5] or not (np.isfinite(sk_al[i]) and np.isfinite(r3_al[i]) and np.isfinite(v20_24[i])):
+                i += 1
+                continue
+            d = 0
+            if mode in ("def", "comb") and sk_al[i] > 140.0 and r3_al[i] > 0.98:
+                d = 1
+            elif mode in ("cyc", "comb") and sk_al[i] < 120.0 and r3_al[i] < 0.88:
+                d = -1
+            if d != 0:
+                pnl = float(d * np.nansum(sp24_arr[i + 1: i + 6]))
+                cost_5d = 0.0005 + (0.0050 / 252.0) * 5.0 * 0.5  # 5 bps RT + 5d borrow sobre 50% short
+                u = v20_24[i] * np.sqrt(5.0)
+                bucket.append(dict(fecha=int(fe24[i]), bruto_R=pnl / u, costo_R=cost_5d / u, neto_R=(pnl - cost_5d) / u, direc=d))
+                i += 5
+            else:
+                i += 1
+    out["resultados"]["ID24_DEF_VS_CYC_ESTRESS"] = resumir_ops_swing(ops24_def, 200801, 202609, 1)
+    out["resultados"]["ID24_CYC_VS_DEF_CALMA"] = resumir_ops_swing(ops24_cyc, 200801, 202609, 1)
+    out["resultados"]["ID24_COMBINADA_2RAMAS"] = resumir_ops_swing(ops24_comb, 200801, 202609, 1)
+    out["resultados"]["ID24_CTRL_ESTATICO_DEF_CYC"] = resumir_serie_diaria(spr24 - 0.0050 / 252.0 * 0.5, "estatico")
+
+    # --- 4) ID25: Tendencia semanal pendiente de curva TLT vs IEI vol-neutral ---
+    print("[4/4] ID25: Tendencia semanal pendiente curva TLT vs IEI (banda muerta 0.50)...")
+    R25 = pd.DataFrame({s: cargar_fp_desc(s)["ret"] for s in ("TLT", "IEI")}).dropna()
+    v_tlt = R25["TLT"].rolling(20, min_periods=12).std().clip(lower=1e-4).shift(1)
+    v_iei = R25["IEI"].rolling(20, min_periods=12).std().clip(lower=1e-4).shift(1)
+    wt = (1.0 / v_tlt) / (1.0 / v_tlt + 1.0 / v_iei)
+    wi = 1.0 - wt
+    s25 = wt * R25["TLT"] - wi * R25["IEI"]
+    z20_25 = (s25.rolling(20, min_periods=15).mean() / s25.rolling(20, min_periods=15).std().clip(lower=1e-6) * np.sqrt(20.0)).shift(1)
+    wd25 = pd.to_datetime(R25.index.astype(str)).weekday
+    pos25 = np.zeros(len(R25), dtype=float)
+    cur25 = 0.0
+    z25_arr = z20_25.to_numpy(float)
+    for i in range(len(R25)):
+        if wd25[i] == 4 and np.isfinite(z25_arr[i]):
+            if z25_arr[i] >= 0.50:
+                cur25 = 1.0
+            elif z25_arr[i] <= -0.50:
+                cur25 = -1.0
+            elif (cur25 > 0 and z25_arr[i] <= 0) or (cur25 < 0 and z25_arr[i] >= 0):
+                cur25 = 0.0
+        pos25[i] = cur25
+    p25_l = pd.Series(pos25, index=R25.index).shift(1).fillna(0.0)
+    turn25 = (p25_l - p25_l.shift(1).fillna(0.0)).abs()
+    r25 = p25_l * s25 - 0.0005 * turn25 - 0.0050 / 252.0 * 0.5 * p25_l.abs()
+    r25_stat = s25 - 0.0050 / 252.0 * 0.5
+    ok25 = z20_25.notna()
+    out["resultados"]["ID25_YIELD_CURVE_TREND_20D"] = resumir_serie_diaria(r25[ok25], "5bps+borrow")
+    out["resultados"]["ID25_CTRL_STEEPENER_ESTATICO"] = resumir_serie_diaria(r25_stat[ok25], "borrow")
+
+    print("\n=== RESUMEN FINAL 4 IDEAS SWING / MULTI-ACTIVO (SOLO DESC) ===")
+    for k, v in out["resultados"].items():
+        if "ops" in v:
+            print(f"  {k:30s} | ops={v['ops']:4d} ({v.get('ops_mes',0):4.1f}/m) | br={v.get('bruto_R',0):+.4f} net={v.get('neto_R',0):+.4f} | Sh={v.get('sharpe_mensual',0):+5.3f} p={v.get('p_mensual',1):.4f}")
+        else:
+            print(f"  {k:30s} | m={v.get('meses_desc',0):3d} | ret={v.get('pct_anual',0):+6.2f}%/a vol={v.get('vol_anual',0):5.2f}% | Sh={v.get('sharpe',0):+5.3f} p={v.get('p_mensual',1):.4f} MDD={v.get('mdd_pct',0):4.1f}%")
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("\nGuardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

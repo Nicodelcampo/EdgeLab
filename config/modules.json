@@ -813,6 +813,28 @@
       ]
     },
     {
+      "id": "calendario-fomc",
+      "name": "Calendario FOMC unico",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Fuente unica de los anuncios programados del FOMC con su hora de Nueva York; corrige las columnas FOMC del calendario de eventos (K73).",
+      "paths": [
+        "edgelab/calendario_fomc.py",
+        "config/calendarios/fomc.json"
+      ],
+      "inputs": [
+        "config/calendarios/fomc.json"
+      ],
+      "outputs": [
+        "anuncios, sesiones previas y columnas corregidas"
+      ],
+      "depends_on": [],
+      "doc": "config/errores_afectados.json",
+      "tests": [
+        "tests/test_calendario_fomc.py"
+      ]
+    },
+    {
       "id": "cartera",
       "name": "Cartera viva (centro de EdgeLab)",
       "layer": 5,

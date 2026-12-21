@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Auditoria forense SOLO DESC (< 2026-10-01) de las 3 ideas cripto ortogonales restantes del Lote 2:
+- ID41_REV_28D_SKIP7_XS_DB: reversion 28d-skip-7d / vol28d
+- ID42_LOW_DOWNSIDE_BETA_BTC_45D: -beta_down(r_i, r_BTC | r_BTC < 0, ventana 45d)
+- ID45_LOTTERY_MAX3_4H_14D: -mean(top-3 retornos 4H positivos en 14d) / vol_4h_14d
+
+Ademas evalua ID17, ID43 y cualquier sobreviviente ortogonal con ponderacion 1/vol30 + control de squeeze
+y mide correlacion diaria/mensual contra CRIPTO_COMBO restringido a Bybit (restringir=True).
+Verifica invariancia causal bit-a-bit por prefijo (corte 2024-06-30).
+
+Aislamiento: cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra; cero REP, HOLDOUT ni TERMINAL.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import cripto_pit_v2  # noqa: E402
+from cripto_prop_hyro_20261215 import elegibles, series as combo_series  # noqa: E402
+from edgelab import holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+
+CRYPTO_4H_DIR = EDGELAB_ROOT / "data" / "crypto_binance_pit_4h"
+FUNDING_1D = Path(r"E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet")
+OUT_JSON = Path(__file__).resolve().with_name("auditoria_cripto_lote2_ortogonal_desc.json")
+
+TOKENIZADAS = {
+    "SNDKUSDT", "SKHYNIXUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT", "AMZNUSDT",
+    "COINUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT", "MSTRUSDT", "DRAMUSDT",
+}
+EXCLUDE_ALL = set(cripto_pit_v2.TRADFI_EXCLUDE) | TOKENIZADAS | {
+    "USDCUSDT", "BUSDUSDT", "TUSDUSDT", "USDPUSDT", "FDUSDUSDT",
+    "PAXGUSDT", "XAUUSDT", "XAGUSDT", "BTCDOMUSDT", "DEFIUSDT",
+}
+
+
+def cargar_paneles() -> dict:
+    files = sorted(CRYPTO_4H_DIR.glob("*_4h.parquet"))
+    c_d, qv_d, abs4h_d, max3_14d = {}, {}, {}, {}
+    for fp in files:
+        sym = fp.name.replace("_4h.parquet", "")
+        if sym in EXCLUDE_ALL:
+            continue
+        df = pd.read_parquet(fp, columns=["close", "qvol"])
+        if not isinstance(df.index, pd.DatetimeIndex):
+            df.index = pd.to_datetime(df.index)
+        if df.index.tz is not None:
+            df.index = df.index.tz_convert("UTC").tz_localize(None)
+        df = df.sort_index()
+        df = df[df.index < pd.Timestamp("2026-10-01")]
+        if len(df) < 180:
+            continue
+        day = df.index.floor("D")
+        r4 = df["close"].pct_change(fill_method=None).clip(-0.95, 2.5)
+        g = df.groupby(day)
+        c_d[sym] = g["close"].last()
+        qv_d[sym] = g["qvol"].sum()
+        abs4h_d[sym] = r4.abs().fillna(0.0).groupby(day).sum()
+
+        # MAX3 en 14 dias (84 velas 4H): computo estrictamente causal sobre la serie 4H de esta moneda
+        r4_arr = r4.to_numpy(float)
+        # Guardar por dia las 6 barras 4H positivas (max 3 diarias -> suficiente? No, top-3 de las 84 velas!)
+        # Calculo exacto en la barra final de cada dia usando ventana rodante de 84 velas
+        n = len(r4_arr)
+        m3_vals = np.full(n, np.nan, dtype=float)
+        vol14_4h = r4.rolling(84, min_periods=48).std().to_numpy(float)
+        # Solo evaluamos en el ultimo indice de cada dia UTC para velocidad 6x
+        day_arr = day.to_numpy()
+        end_pos = np.where(np.r_[day_arr[1:] != day_arr[:-1], True])[0]
+        for p in end_pos:
+            if p >= 48 and np.isfinite(vol14_4h[p]) and vol14_4h[p] > 1e-6:
+                win = r4_arr[max(0, p - 83): p + 1]
+                win = win[np.isfinite(win)]
+                if len(win) >= 48:
+                    pos = np.maximum(win, 0.0)
+                    top3 = np.partition(pos, -3)[-3:]
+                    m3_vals[p] = float(top3.mean() / vol14_4h[p])
+        max3_14d[sym] = pd.Series(m3_vals[end_pos], index=pd.DatetimeIndex(day_arr[end_pos]))
+
+    C = pd.DataFrame(c_d).sort_index()
+    QV = pd.DataFrame(qv_d).sort_index()
+    A4 = pd.DataFrame(abs4h_d).sort_index()
+    MAX3 = pd.DataFrame(max3_14d).reindex(C.index)
+
+    fund = pd.read_parquet(FUNDING_1D).copy()
+    if not isinstance(fund.index, pd.DatetimeIndex):
+        fund.index = pd.to_datetime(fund.index)
+    if fund.index.tz is not None:
+        fund.index = fund.index.tz_convert("UTC").tz_localize(None)
+    fund = fund[fund.index < pd.Timestamp("2026-10-01")].reindex(index=C.index, columns=C.columns).fillna(0.0)
+    return dict(C=C, QV=QV, A4=A4, MAX3=MAX3, FUND=fund)
+
+
+def calcular_senales(pan: dict) -> dict[str, pd.DataFrame]:
+    C, QV, A4, MAX3 = pan["C"], pan["QV"], pan["A4"], pan["MAX3"]
+    ret_d = C.pct_change(fill_method=None).clip(-0.95, 2.5)
+    vol28 = ret_d.rolling(28, min_periods=18).std().replace(0, np.nan)
+
+    # ID41: Reversion 28d-skip-7d ajustada por vol28 (K61 shift(1))
+    r28_s7 = (C.shift(7) / C.shift(28) - 1.0)
+    s_id41 = (-r28_s7 / vol28).shift(1)
+
+    # ID42: Low Downside Beta frente a BTC en ventana rodante causal 45d (solo dias r_BTC < 0)
+    rb = ret_d["BTCUSDT"].to_numpy(float)
+    R_arr = ret_d.to_numpy(float)
+    T, N = R_arr.shape
+    bd = np.full((T, N), np.nan, dtype=float)
+    for t in range(44, T):
+        w_b = rb[t - 44: t + 1]
+        neg = np.isfinite(w_b) & (w_b < 0.0)
+        if neg.sum() < 12:
+            continue
+        xb = w_b[neg]
+        vb = np.var(xb, ddof=1)
+        if vb <= 1e-10:
+            continue
+        xb_c = xb - xb.mean()
+        W_r = R_arr[t - 44: t + 1][neg]
+        ok_col = np.isfinite(W_r).sum(axis=0) >= 12
+        if not ok_col.any():
+            continue
+        sub = W_r[:, ok_col]
+        # Covarianza manejando posibles NaN individuales
+        m_sub = np.nanmean(sub, axis=0)
+        dif = np.where(np.isfinite(sub), sub - m_sub, 0.0)
+        cnt = np.isfinite(sub).sum(axis=0)
+        cov = (xb_c[:, None] * dif).sum(axis=0) / np.maximum(cnt - 1, 1)
+        bd[t, ok_col] = cov / vb
+    s_id42 = (-pd.DataFrame(bd, index=C.index, columns=C.columns)).shift(1)
+
+    # ID45: Efecto loteria MAX3 4H 14d (corto en pumps loteria -> score negativo de MAX3)
+    s_id45 = (-MAX3).shift(1)
+
+    # Referencia ID17 e ID43
+    r7 = C.pct_change(7, fill_method=None)
+    q7 = QV.rolling(7, min_periods=5).mean()
+    q30 = QV.rolling(30, min_periods=15).mean()
+    s_id17 = (np.log((q7 / q30).replace(0, np.nan)) * np.sign(r7)).shift(1)
+    s_id43 = (r7 / A4.rolling(7, min_periods=5).sum().replace(0, np.nan)).shift(1)
+
+    return {
+        "ID41_REV_28D_SKIP7": s_id41,
+        "ID42_LOW_DOWN_BETA_45D": s_id42,
+        "ID45_LOTTERY_MAX3_4H_14D": s_id45,
+        "ID17_COMPLETA": s_id17,
+        "ID43_PATH_EFF_7D_4H": s_id43,
+    }
+
+
+def simular_xs(score: pd.DataFrame, C: pd.DataFrame, QV: pd.DataFrame, FUND: pd.DataFrame,
+               ok_mask: pd.DataFrame, mask_desc: np.ndarray, top_n: int = 6, hold_max: int = 12,
+               top_univ: int = 50, inv_vol: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
+    idx = C.index
+    ret_d = C.pct_change(fill_method=None).clip(-0.95, 2.5)
+    blq_arr = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) for d in idx])
+    cross = np.r_[False, blq_arr[1:] != blq_arr[:-1]]
+    ret_d.loc[cross] = np.nan
+
+    vol30 = (ret_d.rolling(30, min_periods=15).std() * np.sqrt(365.0)).clip(lower=0.20).shift(1)
+    is_reb = (idx.dayofweek == 0)
+    qv30 = QV.rolling(30, min_periods=15).mean().shift(1)
+    w_df = pd.DataFrame(0.0, index=idx, columns=C.columns)
+    longs_cur: list[str] = []
+    shorts_cur: list[str] = []
+
+    for i in range(len(idx)):
+        if is_reb[i] and mask_desc[i]:
+            ok_row = ok_mask.iloc[i]
+            q_row = qv30.iloc[i][ok_row].dropna()
+            s_row = score.iloc[i][ok_row].dropna()
+            elig = q_row.sort_values(ascending=False).head(top_univ).index.intersection(s_row.index)
+            if len(elig) >= max(2 * hold_max, 14):
+                ranked = list(s_row.loc[elig].sort_values(ascending=False).index)
+                keep_l = [c for c in longs_cur if c in ranked[:hold_max]]
+                for c in ranked:
+                    if len(keep_l) >= top_n:
+                        break
+                    if c not in keep_l:
+                        keep_l.append(c)
+                rev_rank = list(reversed(ranked))
+                keep_s = [c for c in shorts_cur if c in rev_rank[:hold_max]]
+                for c in rev_rank:
+                    if len(keep_s) >= top_n:
+                        break
+                    if c not in keep_s and c not in keep_l:
+                        keep_s.append(c)
+                longs_cur, shorts_cur = keep_l, keep_s
+        if mask_desc[i] and longs_cur and shorts_cur:
+            if inv_vol:
+                vl = vol30.iloc[i][longs_cur].fillna(1.0).to_numpy(float)
+                vs = vol30.iloc[i][shorts_cur].fillna(1.0).to_numpy(float)
+                wl = (1.0 / vl) / (1.0 / vl).sum() * 0.5
+                ws = (1.0 / vs) / (1.0 / vs).sum() * 0.5
+                # Tope individual 0.125 por moneda en pata corta (control de squeeze)
+                ws = np.minimum(ws, 0.125)
+                if ws.sum() > 0:
+                    ws = ws / ws.sum() * 0.5
+                w_df.iloc[i, w_df.columns.get_indexer(longs_cur)] = wl
+                w_df.iloc[i, w_df.columns.get_indexer(shorts_cur)] = -ws
+            else:
+                w_df.iloc[i, w_df.columns.get_indexer(longs_cur)] = 0.5 / len(longs_cur)
+                w_df.iloc[i, w_df.columns.get_indexer(shorts_cur)] = -0.5 / len(shorts_cur)
+
+    w_lag = w_df.shift(1).fillna(0.0)
+    W = w_lag.to_numpy(float)
+    R = ret_d.fillna(0.0).to_numpy(float)
+    F = FUND.fillna(0.0).to_numpy(float)
+    rot = np.abs(W - np.vstack([np.zeros((1, W.shape[1])), W[:-1]])).sum(axis=1)
+    P = (W * R).sum(axis=1, keepdims=True)
+    sigue = np.vstack([(W[1:] != 0) & (np.sign(W[1:]) == np.sign(W[:-1])), np.zeros((1, W.shape[1]), bool)])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        deriva = np.where(np.abs(1.0 + P) > 1e-6, np.abs(W * (1.0 + R) / (1.0 + P) - W), 0.0)
+    deriva = (deriva * sigue).sum(axis=1)
+
+    r_bruto = (W * R).sum(axis=1)
+    r_fund = -(W * F).sum(axis=1)
+    cost_tot = rot + deriva
+    df_d = pd.DataFrame(
+        dict(
+            bruto=r_bruto,
+            funding=r_fund,
+            rot=rot,
+            deriva=deriva,
+            neto0=r_bruto + r_fund,
+            neto10=r_bruto + r_fund - 0.0010 * cost_tot,
+            neto40=r_bruto + r_fund - 0.0040 * cost_tot,
+        ),
+        index=idx,
+    )
+    return df_d[mask_desc], w_lag[mask_desc]
+
+
+def resumir(df_d: pd.DataFrame, cb_bybit_desc: pd.Series, btc_desc: pd.Series) -> dict:
+    meses = sorted(set(df_d.index.strftime("%Y-%m")))
+    out: dict = dict(
+        meses_desc=len(meses),
+        funding_anual_pct=round(float(df_d["funding"].mean() * 36500), 2),
+        rot_mas_deriva_anual_x=round(float((df_d["rot"] + df_d["deriva"]).mean() * 365), 2),
+        costos={},
+    )
+    for tag, col in (("0bps", "neto0"), ("10bps_con_deriva", "neto10"), ("40bps_con_deriva", "neto40")):
+        m = df_d[col].groupby(df_d.index.strftime("%Y-%m")).sum().reindex(meses).fillna(0.0).to_numpy(float)
+        sh, ic = sharpe_ic90_bloques(m, seed=20261220)
+        p_m = bootstrap_p_mensual(m, seed=20261220)
+        m_ord = np.sort(m)[::-1]
+        out["costos"][tag] = dict(
+            pct_anual=round(float(m.mean() * 1200), 2),
+            vol_anual=round(float(m.std(ddof=1) * np.sqrt(12) * 100), 2),
+            sharpe=round(float(sh), 3),
+            ic90=[round(float(x), 2) for x in ic],
+            p_mensual=round(float(p_m), 4),
+            mdd_pct=round(float(mdd_acumulado(m) * 100), 2),
+            sin_top3_pct_anual=round(float(m_ord[3:].mean() * 1200), 2) if len(m_ord) > 3 else None,
+        )
+
+    por_ano = {}
+    for yr, grp in df_d.groupby(df_d.index.year):
+        m_y = grp["neto10"].groupby(grp.index.strftime("%Y-%m")).sum().to_numpy(float)
+        sh_y = float(m_y.mean() / m_y.std(ddof=1) * np.sqrt(12)) if len(m_y) >= 3 and m_y.std(ddof=1) > 0 else None
+        por_ano[int(yr)] = dict(
+            meses=len(m_y),
+            ret_acum_pct=round(float(m_y.sum() * 100), 1),
+            sharpe=round(sh_y, 2) if sh_y is not None else None,
+        )
+    out["por_ano_10bps"] = por_ano
+
+    al = pd.concat([df_d["neto10"].rename("f"), cb_bybit_desc.rename("combo_bybit"), btc_desc.rename("btc")], axis=1).dropna()
+    if len(al) > 30:
+        alm = al.groupby(al.index.strftime("%Y-%m")).sum()
+        out["correlacion_desc_2022_plus"] = dict(
+            dias=int(len(al)),
+            corr_dia_vs_combo_bybit=round(float(al["f"].corr(al["combo_bybit"])), 3),
+            corr_mes_vs_combo_bybit=round(float(alm["f"].corr(alm["combo_bybit"])), 3),
+            corr_dia_vs_btc=round(float(al["f"].corr(al["btc"])), 3),
+        )
+    return out
+
+
+def verificar_invariancia(pan: dict, mask_desc: np.ndarray, ok_all: pd.DataFrame) -> dict[str, bool]:
+    corte = pd.Timestamp("2024-06-30")
+    s_full = calcular_senales(pan)
+    pan_cut = {k: (v[v.index <= corte].copy() if isinstance(v, pd.DataFrame) else v) for k, v in pan.items()}
+    ok_cut = ok_all[ok_all.index <= corte].copy()
+    m_cut = mask_desc[pan["C"].index <= corte]
+    s_cut = calcular_senales(pan_cut)
+    out = {}
+    for nom in ("ID41_REV_28D_SKIP7", "ID42_LOW_DOWN_BETA_45D", "ID45_LOTTERY_MAX3_4H_14D"):
+        _, wf = simular_xs(s_full[nom], pan["C"], pan["QV"], pan["FUND"], ok_all, mask_desc)
+        _, wc = simular_xs(s_cut[nom], pan_cut["C"], pan_cut["QV"], pan_cut["FUND"], ok_cut, m_cut)
+        out[nom] = bool(float((wf.reindex(wc.index) - wc).abs().max().max()) == 0.0)
+    return out
+
+
+def main() -> None:
+    print("1/3 Cargando paneles 4H limpios y calculando MAX3_14D causal...")
+    pan = cargar_paneles()
+    C, QV, FUND = pan["C"], pan["QV"], pan["FUND"]
+    mask_desc = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and d >= pd.Timestamp("2021-01-01") for d in C.index])
+    mask_desc_22 = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and d >= pd.Timestamp("2022-01-01") for d in C.index])
+    ok_limpio = pd.DataFrame(True, index=C.index, columns=C.columns)
+    ok_bybit = elegibles(ok_limpio, QV.shift(1), 1)
+
+    cripto_pit_v2.TRADFI_EXCLUDE.update(TOKENIZADAS)
+    cb_raw = combo_series(True).taker
+    cb_raw.index = cb_raw.index.tz_localize(None) if cb_raw.index.tz is not None else cb_raw.index
+    cb_bybit_desc = cb_raw[[holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and pd.Timestamp("2022-01-01") <= d < pd.Timestamp("2026-10-01") for d in cb_raw.index]]
+    btc_desc = C["BTCUSDT"].pct_change(fill_method=None)[mask_desc]
+
+    print("2/3 Verificando invariancia causal bit-a-bit (corte 2024-06-30)...")
+    inv = verificar_invariancia(pan, mask_desc, ok_limpio)
+    print("Invariancia prefijo:", inv)
+    assert all(inv.values()), f"FALLO INVARIANCIA: {inv}"
+
+    print("3/3 Evaluando ID41, ID42, ID45 (+ ID17/ID43 inv_vol) en Binance limpio y Bybit PIT...")
+    senales = calcular_senales(pan)
+    out = {
+        "protocolo": "Auditoria forense cripto ortogonal Lote 2 SOLO DESC (< 2026-10-01), invariancia bit-a-bit verificada, funding real + deriva diaria",
+        "universo_limpio_pares": int(C.shape[1]),
+        "invariancia_prefijo_bit_a_bit": inv,
+        "binance_limpio_desc": {},
+        "bybit_pit_desc_2022_plus": {},
+        "bybit_inv_vol_desc_2022_plus": {},
+    }
+
+    series_bybit = {"COMBO_BYBIT": cb_bybit_desc}
+    for nom in ("ID41_REV_28D_SKIP7", "ID42_LOW_DOWN_BETA_45D", "ID45_LOTTERY_MAX3_4H_14D"):
+        df_bin, _ = simular_xs(senales[nom], C, QV, FUND, ok_limpio, mask_desc, inv_vol=False)
+        out["binance_limpio_desc"][nom] = resumir(df_bin, cb_bybit_desc, btc_desc)
+        df_byb, _ = simular_xs(senales[nom], C, QV, FUND, ok_bybit, mask_desc_22, inv_vol=False)
+        out["bybit_pit_desc_2022_plus"][nom] = resumir(df_byb, cb_bybit_desc, btc_desc)
+        series_bybit[nom] = df_byb["neto10"]
+
+        st_b = out["binance_limpio_desc"][nom]["costos"]["10bps_con_deriva"]
+        st_y = out["bybit_pit_desc_2022_plus"][nom]["costos"]["10bps_con_deriva"]
+        cy = out["bybit_pit_desc_2022_plus"][nom].get("correlacion_desc_2022_plus", {})
+        print(
+            f"  {nom:26s} | BIN10: Sh={st_b['sharpe']:+5.3f} ({st_b['pct_anual']:+5.1f}%/a p={st_b['p_mensual']:.4f} MDD={st_b['mdd_pct']:4.1f}%) | "
+            f"BYB10: Sh={st_y['sharpe']:+5.3f} ({st_y['pct_anual']:+5.1f}%/a p={st_y['p_mensual']:.4f} MDD={st_y['mdd_pct']:4.1f}%) | "
+            f"corr_cb={cy.get('corr_dia_vs_combo_bybit')}"
+        )
+
+    # Versiones inv_vol + cap short 0.125 en Bybit PIT para ID17, ID43 y los nuevos
+    for nom in ("ID17_COMPLETA", "ID43_PATH_EFF_7D_4H", "ID41_REV_28D_SKIP7", "ID42_LOW_DOWN_BETA_45D", "ID45_LOTTERY_MAX3_4H_14D"):
+        df_iv, _ = simular_xs(senales[nom], C, QV, FUND, ok_bybit, mask_desc_22, inv_vol=True)
+        out["bybit_inv_vol_desc_2022_plus"][nom] = resumir(df_iv, cb_bybit_desc, btc_desc)
+        series_bybit[f"{nom}_IV"] = df_iv["neto10"]
+        st_iv = out["bybit_inv_vol_desc_2022_plus"][nom]["costos"]["10bps_con_deriva"]
+        cy = out["bybit_inv_vol_desc_2022_plus"][nom].get("correlacion_desc_2022_plus", {})
+        print(
+            f"  {nom:22s}[IV] | BYB10: Sh={st_iv['sharpe']:+5.3f} ({st_iv['pct_anual']:+5.1f}%/a p={st_iv['p_mensual']:.4f} "
+            f"MDD={st_iv['mdd_pct']:4.1f}% sinTop3={st_iv['sin_top3_pct_anual']:+5.1f}%) | corr_cb={cy.get('corr_dia_vs_combo_bybit')}"
+        )
+
+    out["matriz_corr_diaria_bybit_desc"] = pd.DataFrame(series_bybit).dropna().corr().round(3).to_dict()
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("Guardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

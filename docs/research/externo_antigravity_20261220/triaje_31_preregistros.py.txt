@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Triaje de solo lectura de los 31 preregistros abiertos detectados por research_index."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+WT = Path(r"E:\EdgeLab-wt-spiral-phase2-20261220")
+RDIR = WT / "docs" / "research"
+OUT = Path(__file__).resolve().with_name("triaje_31_preregistros.json")
+
+if str(WT) not in sys.path:
+    sys.path.insert(0, str(WT))
+
+from edgelab.research import research_index as RI  # noqa: E402
+
+
+def main() -> int:
+    au = RI.auditar_memoria(WT)
+    abiertos = au["preregistros_abiertos"]
+    factores_txt = (RDIR / "FACTORES.jsonl").read_text(encoding="utf-8", errors="replace")
+    tablas_dir = RDIR / "tablas"
+    tablas_files = [p.name.lower() for p in tablas_dir.iterdir()] if tablas_dir.exists() else []
+
+    filas = []
+    for nom in abiertos:
+        d = RDIR / nom
+        archivos = sorted(p.name for p in d.iterdir() if p.is_file())
+        tiene_json = any(a.endswith(".json") for a in archivos)
+        tiene_csv = any(".csv" in a for a in archivos)
+        en_factores = nom in factores_txt
+        stem = nom.rsplit("_202", 1)[0].lower()
+        en_tablas = [tf for tf in tablas_files if stem and stem in tf]
+
+        if "forward" in nom or nom.startswith("regimen_forward") or nom.startswith("versiones_"):
+            cat = "FORWARD_VIVO"
+        elif en_factores or en_tablas or tiene_json:
+            cat = "YA_MEDIDO_FALTA_RESULTADO_MD"
+        elif "fabrica_sqx" in nom or "mini_builder" in nom or "gen_indices" in nom:
+            cat = "INFRA_O_MOTOR"
+        else:
+            cat = "PENDIENTE_CERRAR_O_DESCARTAR"
+
+        filas.append(
+            {
+                "carpeta": nom,
+                "categoria": cat,
+                "en_factores": en_factores,
+                "en_tablas": en_tablas[:3],
+                "tiene_json": tiene_json,
+                "tiene_csv": tiene_csv,
+                "n_archivos": len(archivos),
+            }
+        )
+
+    resumen: dict[str, int] = {}
+    for f in filas:
+        resumen[f["categoria"]] = resumen.get(f["categoria"], 0) + 1
+    out = {"total": len(filas), "por_categoria": resumen, "items": filas}
+    OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("RESUMEN:", resumen)
+    for f in filas:
+        print(f"  [{f['categoria']:28}] {f['carpeta']} (fac={f['en_factores']} json={f['tiene_json']} tab={len(f['en_tablas'])})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

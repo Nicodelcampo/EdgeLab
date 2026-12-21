@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Auditoria forense estrictamente en DESC (< 2026-10-01) sobre ID17_LIQUIDEZ_USD_7D_XS_DB
++ ablaciones (SOLO_MOM_7D, SOLO_SIGN_7D, SOLO_QVOL_RATIO)
++ 3 ideas cripto limpias (ID19 BTC residual 7d, ID43 eficiencia 4H 7d, ID46 OFI Frog-in-the-Pan 14d).
+
+Usa el universo canonico limpio de EdgeLab (`cripto_pit_v2.TRADFI_EXCLUDE` + tokenizadas),
+filtro PIT Bybit (`cripto_prop_hyro_20261215.elegibles`), costo de deriva diaria, funding real,
+invariancia causal bit-a-bit por prefijo y correlacion contra CRIPTO_COMBO (SOLO DESC).
+
+Aislamiento: cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra; cero REP, HOLDOUT ni TERMINAL.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import cripto_pit_v2  # noqa: E402
+from cripto_prop_hyro_20261215 import elegibles, series as combo_series  # noqa: E402
+from edgelab import holdout  # noqa: E402
+from edgelab.sdk.stats import bootstrap_p_mensual, mdd_acumulado, sharpe_ic90_bloques  # noqa: E402
+
+CRYPTO_4H_DIR = EDGELAB_ROOT / "data" / "crypto_binance_pit_4h"
+OFI_1D_DIR = EDGELAB_ROOT / "data" / "crypto_binance_pit_ofi_1d"
+FUNDING_1D = Path(r"E:\DatosNuevos_EdgeLab\crypto_funding_8h\funding_1d_panel_pre20261001.parquet")
+OUT_JSON = Path(__file__).resolve().with_name("auditoria_forense_cripto_id17_y_lote_desc.json")
+
+TOKENIZADAS = {"SNDKUSDT", "SKHYNIXUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT", "AMZNUSDT", "COINUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT", "MSTRUSDT", "DRAMUSDT"}
+EXCLUDE_ALL = set(cripto_pit_v2.TRADFI_EXCLUDE) | TOKENIZADAS | {
+    "USDCUSDT", "BUSDUSDT", "TUSDUSDT", "USDPUSDT", "FDUSDUSDT", "PAXGUSDT", "XAUUSDT", "XAGUSDT", "BTCDOMUSDT", "DEFIUSDT"
+}
+
+
+def construir_paneles() -> dict[str, pd.DataFrame]:
+    files = sorted(CRYPTO_4H_DIR.glob("*_4h.parquet"))
+    c_d, qv_d, abs4h_d = {}, {}, {}
+    excluidos_encontrados = []
+    for fp in files:
+        sym = fp.name.replace("_4h.parquet", "")
+        if sym in EXCLUDE_ALL:
+            excluidos_encontrados.append(sym)
+            continue
+        df = pd.read_parquet(fp, columns=["close", "qvol"])
+        if not isinstance(df.index, pd.DatetimeIndex):
+            df.index = pd.to_datetime(df.index)
+        if df.index.tz is not None:
+            df.index = df.index.tz_convert("UTC").tz_localize(None)
+        df = df.sort_index()
+        df = df[df.index < pd.Timestamp("2026-10-01")]
+        if len(df) < 180:
+            continue
+        day = df.index.floor("D")
+        r4h_abs = df["close"].pct_change(fill_method=None).abs().fillna(0.0)
+        g = df.groupby(day)
+        c_d[sym] = g["close"].last()
+        qv_d[sym] = g["qvol"].sum()
+        abs4h_d[sym] = r4h_abs.groupby(day).sum()
+
+    C = pd.DataFrame(c_d).sort_index()
+    QV = pd.DataFrame(qv_d).sort_index()
+    A4 = pd.DataFrame(abs4h_d).sort_index()
+
+    # OFI 1d (para ID46)
+    ofi_d = {}
+    for fp in sorted(OFI_1D_DIR.glob("*_ofi_1d.parquet")):
+        sym = fp.name.replace("_ofi_1d.parquet", "")
+        if sym not in C.columns:
+            continue
+        df = pd.read_parquet(fp)
+        if not isinstance(df.index, pd.DatetimeIndex):
+            df.index = pd.to_datetime(df.index)
+        if df.index.tz is not None:
+            df.index = df.index.tz_convert("UTC").tz_localize(None)
+        df = df[df.index < pd.Timestamp("2026-10-01")].sort_index()
+        col_ofi = next((k for k in ("ofi", "ofi_norm", "imbalance", "taker_imbalance") if k in df.columns), df.columns[0])
+        ofi_d[sym] = df[col_ofi]
+    OFI = pd.DataFrame(ofi_d).reindex(C.index)
+
+    fund = pd.read_parquet(FUNDING_1D).copy()
+    if not isinstance(fund.index, pd.DatetimeIndex):
+        fund.index = pd.to_datetime(fund.index)
+    if fund.index.tz is not None:
+        fund.index = fund.index.tz_convert("UTC").tz_localize(None)
+    fund = fund[fund.index < pd.Timestamp("2026-10-01")].reindex(index=C.index, columns=C.columns).fillna(0.0)
+
+    return dict(C=C, QV=QV, A4=A4, OFI=OFI, FUND=fund, excluidos=sorted(excluidos_encontrados))
+
+
+def calcular_senales(pan: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    C, QV, A4, OFI = pan["C"], pan["QV"], pan["A4"], pan["OFI"]
+    ret_d = C.pct_change(fill_method=None)
+    r7 = C.pct_change(7, fill_method=None)
+    q7 = QV.rolling(7, min_periods=5).mean()
+    q30 = QV.rolling(30, min_periods=15).mean()
+    q_ratio = np.log((q7 / q30).replace(0, np.nan))
+
+    # ID17 + ablaciones (todas estrictamente shift(1) para K61)
+    s_id17 = (q_ratio * np.sign(r7)).shift(1)
+    s_mom7 = r7.shift(1)
+    s_sign7 = np.sign(r7).shift(1)
+    s_qvol = q_ratio.shift(1)
+
+    # ID19: Residuo BTC 7d (beta causal 30d)
+    if "BTCUSDT" in ret_d.columns:
+        rb = ret_d["BTCUSDT"]
+        var_b = rb.rolling(30, min_periods=20).var().replace(0, np.nan)
+        cov_ib = ret_d.rolling(30, min_periods=20).cov(rb)
+        beta = cov_ib.div(var_b, axis=0).shift(1)  # beta conocido ayer
+        resid = ret_d.sub(beta.mul(rb, axis=0))
+        res7 = resid.rolling(7, min_periods=5).sum()
+        vol14 = resid.rolling(14, min_periods=10).std().replace(0, np.nan)
+        s_id19 = (res7 / vol14).shift(1)
+    else:
+        s_id19 = pd.DataFrame(np.nan, index=C.index, columns=C.columns)
+
+    # ID43: Eficiencia de trayectoria 7d sobre barras 4H
+    path7 = A4.rolling(7, min_periods=5).sum().replace(0, np.nan)
+    s_id43 = (r7 / path7).shift(1)
+
+    # ID46: OFI Frog-in-the-Pan 14d (fraccion de dias con OFI > 0 menos OFI < 0 + desempate por mediana)
+    ofi_sign = np.sign(OFI)
+    fip14 = ofi_sign.rolling(14, min_periods=10).mean()
+    ofi_med = OFI.rolling(14, min_periods=10).median().fillna(0.0)
+    # Desempate diminuto (1e-4) para no alterar el orden principal
+    s_id46 = (fip14 + 1e-4 * np.tanh(ofi_med)).shift(1)
+
+    return {
+        "ID17_COMPLETA": s_id17,
+        "ABL_SOLO_MOM_7D": s_mom7,
+        "ABL_SOLO_SIGN_7D": s_sign7,
+        "ABL_SOLO_QVOL_RATIO": s_qvol,
+        "ID19_BTC_RESIDUAL_7D": s_id19,
+        "ID43_PATH_EFF_7D_4H": s_id43,
+        "ID46_OFI_FIP_14D": s_id46,
+    }
+
+
+def simular_xs(score: pd.DataFrame, C: pd.DataFrame, QV: pd.DataFrame, FUND: pd.DataFrame,
+               ok_mask: pd.DataFrame, mask_desc: np.ndarray, top_n: int = 6, hold_max: int = 12,
+               top_univ: int = 50) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Devuelve (df_diario SOLO DESC con bruto/funding/rot/deriva/neto10/neto40, pesos W)."""
+    idx = C.index
+    ret_d = C.pct_change(fill_method=None)
+    blq_arr = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) for d in idx])
+    cross = np.r_[False, blq_arr[1:] != blq_arr[:-1]]
+    ret_d.loc[cross] = np.nan
+
+    is_reb = (idx.dayofweek == 0)
+    qv30 = QV.rolling(30, min_periods=15).mean().shift(1)
+    w_df = pd.DataFrame(0.0, index=idx, columns=C.columns)
+    longs_cur: list[str] = []
+    shorts_cur: list[str] = []
+
+    for i in range(len(idx)):
+        if is_reb[i] and mask_desc[i]:
+            ok_row = ok_mask.iloc[i]
+            q_row = qv30.iloc[i][ok_row].dropna()
+            s_row = score.iloc[i][ok_row].dropna()
+            elig = q_row.sort_values(ascending=False).head(top_univ).index.intersection(s_row.index)
+            if len(elig) >= max(2 * hold_max, 14):
+                ranked = list(s_row.loc[elig].sort_values(ascending=False).index)
+                keep_l = [c for c in longs_cur if c in ranked[:hold_max]]
+                for c in ranked:
+                    if len(keep_l) >= top_n:
+                        break
+                    if c not in keep_l:
+                        keep_l.append(c)
+                rev_rank = list(reversed(ranked))
+                keep_s = [c for c in shorts_cur if c in rev_rank[:hold_max]]
+                for c in rev_rank:
+                    if len(keep_s) >= top_n:
+                        break
+                    if c not in keep_s and c not in keep_l:
+                        keep_s.append(c)
+                longs_cur, shorts_cur = keep_l, keep_s
+        if mask_desc[i] and longs_cur and shorts_cur:
+            w_df.iloc[i, w_df.columns.get_indexer(longs_cur)] = 0.5 / len(longs_cur)
+            w_df.iloc[i, w_df.columns.get_indexer(shorts_cur)] = -0.5 / len(shorts_cur)
+
+    w_lag = w_df.shift(1).fillna(0.0)
+    W = w_lag.to_numpy(float)
+    R = ret_d.fillna(0.0).to_numpy(float)
+    F = FUND.fillna(0.0).to_numpy(float)
+    # Costo de rotacion + deriva de pesos diaria (misma formula que cripto_taker_auditoria_20261216.py)
+    rot = np.abs(W - np.vstack([np.zeros((1, W.shape[1])), W[:-1]])).sum(axis=1)
+    P = (W * R).sum(axis=1, keepdims=True)
+    sigue = np.vstack([(W[1:] != 0) & (np.sign(W[1:]) == np.sign(W[:-1])), np.zeros((1, W.shape[1]), bool)])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        deriva = np.where(np.abs(1.0 + P) > 1e-6, np.abs(W * (1.0 + R) / (1.0 + P) - W), 0.0)
+    deriva = (deriva * sigue).sum(axis=1)
+
+    r_bruto = (W * R).sum(axis=1)
+    r_fund = -(W * F).sum(axis=1)
+    cost_tot = rot + deriva
+
+    df_d = pd.DataFrame(
+        dict(
+            bruto=r_bruto,
+            funding=r_fund,
+            rot=rot,
+            deriva=deriva,
+            neto0=r_bruto + r_fund,
+            neto10=r_bruto + r_fund - 0.0010 * cost_tot,
+            neto40=r_bruto + r_fund - 0.0040 * cost_tot,
+        ),
+        index=idx,
+    )
+    return df_d[mask_desc], w_lag[mask_desc]
+
+
+def resumir(df_d: pd.DataFrame, combo_desc: pd.Series, btc_desc: pd.Series) -> dict:
+    meses = sorted(set(df_d.index.strftime("%Y-%m")))
+    out: dict = dict(
+        meses_desc=len(meses),
+        funding_anual_pct=round(float(df_d["funding"].mean() * 36500), 2),
+        rot_mas_deriva_anual_x=round(float((df_d["rot"] + df_d["deriva"]).mean() * 365), 2),
+        costos={},
+    )
+    for tag, col in (("0bps", "neto0"), ("10bps_con_deriva", "neto10"), ("40bps_con_deriva", "neto40")):
+        m = df_d[col].groupby(df_d.index.strftime("%Y-%m")).sum().reindex(meses).fillna(0.0).to_numpy(float)
+        sh, ic = sharpe_ic90_bloques(m, seed=20261220)
+        p_m = bootstrap_p_mensual(m, seed=20261220)
+        m_ord = np.sort(m)[::-1]
+        out["costos"][tag] = dict(
+            pct_anual=round(float(m.mean() * 1200), 2),
+            vol_anual=round(float(m.std(ddof=1) * np.sqrt(12) * 100), 2),
+            sharpe=round(float(sh), 3),
+            ic90=[round(float(x), 2) for x in ic],
+            p_mensual=round(float(p_m), 4),
+            mdd_pct=round(float(mdd_acumulado(m) * 100), 2),
+            sin_top3_pct_anual=round(float(m_ord[3:].mean() * 1200), 2) if len(m_ord) > 3 else None,
+        )
+
+    # Desglose anual en 10bps_con_deriva
+    por_ano = {}
+    for yr, grp in df_d.groupby(df_d.index.year):
+        m_y = grp["neto10"].groupby(grp.index.strftime("%Y-%m")).sum().to_numpy(float)
+        sh_y = float(m_y.mean() / m_y.std(ddof=1) * np.sqrt(12)) if len(m_y) >= 3 and m_y.std(ddof=1) > 0 else None
+        por_ano[int(yr)] = dict(
+            meses=len(m_y),
+            ret_acum_pct=round(float(m_y.sum() * 100), 1),
+            sharpe=round(sh_y, 2) if sh_y is not None else None,
+        )
+    out["por_ano_10bps"] = por_ano
+
+    # Correlacion contra CRIPTO_COMBO (DESC 2022+) y contra BTC
+    al = pd.concat([df_d["neto10"].rename("f"), combo_desc.rename("combo"), btc_desc.rename("btc")], axis=1).dropna()
+    if len(al) > 30:
+        alm = al.groupby(al.index.strftime("%Y-%m")).sum()
+        out["correlacion_desc_2022_plus"] = dict(
+            dias=int(len(al)),
+            corr_dia_vs_combo=round(float(al["f"].corr(al["combo"])), 3),
+            corr_mes_vs_combo=round(float(alm["f"].corr(alm["combo"])), 3),
+            corr_dia_vs_btc=round(float(al["f"].corr(al["btc"])), 3),
+        )
+    return out
+
+
+def verificar_invariancia_prefijo(pan: dict[str, pd.DataFrame], mask_desc: np.ndarray, ok_all: pd.DataFrame) -> bool:
+    """Invariancia causal bit-a-bit: truncar todo en 2024-06-30 y verificar pesos identicos en ID17."""
+    corte = pd.Timestamp("2024-06-30")
+    s_full = calcular_senales(pan)["ID17_COMPLETA"]
+    _, w_full = simular_xs(s_full, pan["C"], pan["QV"], pan["FUND"], ok_all, mask_desc)
+
+    pan_cut = {k: (v[v.index <= corte].copy() if isinstance(v, pd.DataFrame) else v) for k, v in pan.items()}
+    ok_cut = ok_all[ok_all.index <= corte].copy()
+    m_cut = mask_desc[pan["C"].index <= corte]
+    s_cut = calcular_senales(pan_cut)["ID17_COMPLETA"]
+    _, w_cut = simular_xs(s_cut, pan_cut["C"], pan_cut["QV"], pan_cut["FUND"], ok_cut, m_cut)
+
+    w_full_cut = w_full.reindex(w_cut.index)
+    max_diff = float((w_full_cut - w_cut).abs().max().max())
+    return max_diff == 0.0
+
+
+def main() -> None:
+    print("Cargando paneles cripto limpios (sin TRADFI_EXCLUDE ni tokenizadas)...")
+    pan = construir_paneles()
+    C, QV, FUND = pan["C"], pan["QV"], pan["FUND"]
+    mask_desc = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and d >= pd.Timestamp("2021-01-01") for d in C.index])
+    ok_limpio = pd.DataFrame(True, index=C.index, columns=C.columns)
+
+    # Elegibles Bybit (HyroTrader, sin sesgo de supervivencia)
+    ok_bybit = elegibles(ok_limpio, QV.shift(1), 1)
+
+    # CRIPTO_COMBO solo DESC (2022+)
+    cripto_pit_v2.TRADFI_EXCLUDE.update(TOKENIZADAS)
+    cb_raw = combo_series(False).taker
+    cb_raw.index = cb_raw.index.tz_localize(None) if cb_raw.index.tz is not None else cb_raw.index
+    cb_desc = cb_raw[[holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and d >= pd.Timestamp("2022-01-01") and d < pd.Timestamp("2026-10-01") for d in cb_raw.index]]
+    btc_desc = C["BTCUSDT"].pct_change(fill_method=None)[mask_desc]
+
+    print("Verificando invariancia causal bit-a-bit por prefijo (corte 2024-06-30)...")
+    inv_ok = verificar_invariancia_prefijo(pan, mask_desc, ok_limpio)
+    assert inv_ok, "FALLO INVARIANCIA CAUSAL POR PREFIJO"
+    print("Invariancia causal prefijo bit-a-bit:", inv_ok)
+
+    senales = calcular_senales(pan)
+    out = {
+        "protocolo": "Auditoria forense SOLO DESC (< 2026-10-01), sin acciones tokenizadas, funding real + deriva diaria, invariancia bit-a-bit verificada",
+        "universo_limpio_pares": int(C.shape[1]),
+        "excluidos_encontrados": pan["excluidos"],
+        "invariancia_prefijo_bit_a_bit": inv_ok,
+        "universo_binance_limpio_desc": {},
+        "universo_bybit_hyro_desc_2022_plus": {},
+    }
+
+    series_10bps = {}
+    for nom, sc in senales.items():
+        df_d, w_d = simular_xs(sc, C, QV, FUND, ok_limpio, mask_desc)
+        out["universo_binance_limpio_desc"][nom] = resumir(df_d, cb_desc, btc_desc)
+        series_10bps[nom] = df_d["neto10"]
+
+    # Matriz de correlacion diaria entre ID17 y sus ablaciones / hermanos (DESC)
+    out["correlacion_entre_factores_10bps"] = pd.DataFrame(series_10bps).corr().round(3).to_dict()
+
+    # Prueba en universo Bybit PIT (HyroTrader, 2022+) para ID17, MOM_7D, ID19, ID43, ID46
+    mask_desc_2022 = np.array([holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and d >= pd.Timestamp("2022-01-01") for d in C.index])
+    for nom in ("ID17_COMPLETA", "ABL_SOLO_MOM_7D", "ABL_SOLO_SIGN_7D", "ID19_BTC_RESIDUAL_7D", "ID43_PATH_EFF_7D_4H", "ID46_OFI_FIP_14D"):
+        df_b, _ = simular_xs(senales[nom], C, QV, FUND, ok_bybit, mask_desc_2022)
+        out["universo_bybit_hyro_desc_2022_plus"][nom] = resumir(df_b, cb_desc, btc_desc)
+
+    # Mezcla 75/25 y 50/50 de CRIPTO_COMBO + ID17 en Bybit DESC 2022+
+    df_id17_b, _ = simular_xs(senales["ID17_COMPLETA"], C, QV, FUND, ok_bybit, mask_desc_2022)
+    al = pd.concat([cb_desc.rename("combo"), df_id17_b["neto10"].rename("id17")], axis=1).dropna()
+    mez = {}
+    for w_id17 in (0.0, 0.25, 0.50, 1.0):
+        s_m = (1.0 - w_id17) * al["combo"] + w_id17 * al["id17"]
+        m_v = s_m.groupby(s_m.index.strftime("%Y-%m")).sum().to_numpy(float)
+        sh, ic = sharpe_ic90_bloques(m_v, seed=20261220)
+        mez[f"peso_id17_{int(w_id17*100)}pct"] = dict(
+            pct_anual=round(float(m_v.mean() * 1200), 1),
+            sharpe=round(float(sh), 3),
+            ic90=[round(float(x), 2) for x in ic],
+            mdd_pct=round(float(mdd_acumulado(m_v) * 100), 1),
+        )
+    out["mezcla_combo_mas_id17_bybit_desc_2022_plus"] = mez
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

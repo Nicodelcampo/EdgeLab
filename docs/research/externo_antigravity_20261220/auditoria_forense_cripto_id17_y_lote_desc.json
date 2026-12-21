@@ -1,0 +1,1139 @@
+{
+  "protocolo": "Auditoria forense SOLO DESC (< 2026-10-01), sin acciones tokenizadas, funding real + deriva diaria, invariancia bit-a-bit verificada",
+  "universo_limpio_pares": 219,
+  "excluidos_encontrados": [
+    "SKHYNIXUSDT",
+    "SNDKUSDT"
+  ],
+  "invariancia_prefijo_bit_a_bit": true,
+  "universo_binance_limpio_desc": {
+    "ID17_COMPLETA": {
+      "meses_desc": 39,
+      "funding_anual_pct": 7.35,
+      "rot_mas_deriva_anual_x": 84.98,
+      "costos": {
+        "0bps": {
+          "pct_anual": 65.3,
+          "vol_anual": 44.83,
+          "sharpe": 1.457,
+          "ic90": [
+            0.79,
+            2.2
+          ],
+          "p_mensual": 0.0071,
+          "mdd_pct": 20.6,
+          "sin_top3_pct_anual": 34.09
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 57.08,
+          "vol_anual": 44.73,
+          "sharpe": 1.276,
+          "ic90": [
+            0.57,
+            1.99
+          ],
+          "p_mensual": 0.0141,
+          "mdd_pct": 23.77,
+          "sin_top3_pct_anual": 25.92
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 32.43,
+          "vol_anual": 44.43,
+          "sharpe": 0.73,
+          "ic90": [
+            -0.12,
+            1.44
+          ],
+          "p_mensual": 0.0956,
+          "mdd_pct": 41.35,
+          "sin_top3_pct_anual": 1.42
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": 57.3,
+          "sharpe": 2.58
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 48.4,
+          "sharpe": 2.21
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -16.3,
+          "sharpe": -1.08
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 43.0,
+          "sharpe": 2.08
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 60.4,
+          "sharpe": 1.37
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": -7.3,
+          "sharpe": -0.61
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.035,
+        "corr_mes_vs_combo": 0.024,
+        "corr_dia_vs_btc": 0.002
+      }
+    },
+    "ABL_SOLO_MOM_7D": {
+      "meses_desc": 39,
+      "funding_anual_pct": 10.2,
+      "rot_mas_deriva_anual_x": 87.52,
+      "costos": {
+        "0bps": {
+          "pct_anual": 92.91,
+          "vol_anual": 56.42,
+          "sharpe": 1.647,
+          "ic90": [
+            1.01,
+            2.48
+          ],
+          "p_mensual": 0.0022,
+          "mdd_pct": 19.95,
+          "sin_top3_pct_anual": 57.58
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 84.45,
+          "vol_anual": 56.48,
+          "sharpe": 1.495,
+          "ic90": [
+            0.82,
+            2.32
+          ],
+          "p_mensual": 0.0048,
+          "mdd_pct": 23.78,
+          "sin_top3_pct_anual": 49.18
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 59.06,
+          "vol_anual": 56.66,
+          "sharpe": 1.042,
+          "ic90": [
+            0.27,
+            1.85
+          ],
+          "p_mensual": 0.0352,
+          "mdd_pct": 43.21,
+          "sin_top3_pct_anual": 23.96
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": 41.4,
+          "sharpe": 1.61
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 28.9,
+          "sharpe": 1.22
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -12.6,
+          "sharpe": -0.46
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 48.4,
+          "sharpe": 1.48
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 100.8,
+          "sharpe": 1.92
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 67.5,
+          "sharpe": 7.09
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.414,
+        "corr_mes_vs_combo": 0.52,
+        "corr_dia_vs_btc": -0.005
+      }
+    },
+    "ABL_SOLO_SIGN_7D": {
+      "meses_desc": 39,
+      "funding_anual_pct": 3.29,
+      "rot_mas_deriva_anual_x": 73.77,
+      "costos": {
+        "0bps": {
+          "pct_anual": 10.19,
+          "vol_anual": 39.31,
+          "sharpe": 0.259,
+          "ic90": [
+            -0.56,
+            1.28
+          ],
+          "p_mensual": 0.313,
+          "mdd_pct": 64.19,
+          "sin_top3_pct_anual": -11.21
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 3.06,
+          "vol_anual": 39.24,
+          "sharpe": 0.078,
+          "ic90": [
+            -0.73,
+            1.06
+          ],
+          "p_mensual": 0.4418,
+          "mdd_pct": 73.34,
+          "sin_top3_pct_anual": -18.27
+        },
+        "40bps_con_deriva": {
+          "pct_anual": -18.34,
+          "vol_anual": 39.05,
+          "sharpe": -0.47,
+          "ic90": [
+            -1.29,
+            0.44
+          ],
+          "p_mensual": 0.8052,
+          "mdd_pct": 115.3,
+          "sin_top3_pct_anual": -39.45
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": -41.1,
+          "sharpe": -1.24
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": -16.0,
+          "sharpe": -0.64
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -14.3,
+          "sharpe": -0.74
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 24.4,
+          "sharpe": 2.01
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 51.1,
+          "sharpe": 3.06
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 5.8,
+          "sharpe": 0.44
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.262,
+        "corr_mes_vs_combo": -0.022,
+        "corr_dia_vs_btc": -0.109
+      }
+    },
+    "ABL_SOLO_QVOL_RATIO": {
+      "meses_desc": 39,
+      "funding_anual_pct": 10.56,
+      "rot_mas_deriva_anual_x": 68.8,
+      "costos": {
+        "0bps": {
+          "pct_anual": 45.08,
+          "vol_anual": 64.15,
+          "sharpe": 0.703,
+          "ic90": [
+            -0.04,
+            1.4
+          ],
+          "p_mensual": 0.1013,
+          "mdd_pct": 53.94,
+          "sin_top3_pct_anual": 6.06
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 38.43,
+          "vol_anual": 64.15,
+          "sharpe": 0.599,
+          "ic90": [
+            -0.18,
+            1.28
+          ],
+          "p_mensual": 0.1347,
+          "mdd_pct": 60.82,
+          "sin_top3_pct_anual": -0.57
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 18.48,
+          "vol_anual": 64.17,
+          "sharpe": 0.288,
+          "ic90": [
+            -0.61,
+            0.99
+          ],
+          "p_mensual": 0.2829,
+          "mdd_pct": 91.61,
+          "sin_top3_pct_anual": -20.45
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": -26.5,
+          "sharpe": -0.74
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": -10.8,
+          "sharpe": -0.34
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": 4.7,
+          "sharpe": 0.37
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 20.3,
+          "sharpe": 0.8
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 84.6,
+          "sharpe": 1.24
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 52.6,
+          "sharpe": 5.79
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.207,
+        "corr_mes_vs_combo": 0.337,
+        "corr_dia_vs_btc": 0.067
+      }
+    },
+    "ID19_BTC_RESIDUAL_7D": {
+      "meses_desc": 39,
+      "funding_anual_pct": 2.88,
+      "rot_mas_deriva_anual_x": 83.44,
+      "costos": {
+        "0bps": {
+          "pct_anual": 54.23,
+          "vol_anual": 35.62,
+          "sharpe": 1.522,
+          "ic90": [
+            0.8,
+            2.47
+          ],
+          "p_mensual": 0.0032,
+          "mdd_pct": 18.7,
+          "sin_top3_pct_anual": 32.78
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 46.16,
+          "vol_anual": 35.7,
+          "sharpe": 1.293,
+          "ic90": [
+            0.55,
+            2.23
+          ],
+          "p_mensual": 0.0082,
+          "mdd_pct": 22.95,
+          "sin_top3_pct_anual": 24.73
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 21.96,
+          "vol_anual": 35.96,
+          "sharpe": 0.611,
+          "ic90": [
+            -0.2,
+            1.54
+          ],
+          "p_mensual": 0.1249,
+          "mdd_pct": 49.44,
+          "sin_top3_pct_anual": 0.57
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": 23.1,
+          "sharpe": 0.89
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 13.0,
+          "sharpe": 0.51
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -3.3,
+          "sharpe": -0.3
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 33.4,
+          "sharpe": 1.57
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 27.8,
+          "sharpe": 2.1
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 56.1,
+          "sharpe": 4.02
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.578,
+        "corr_mes_vs_combo": 0.614,
+        "corr_dia_vs_btc": 0.007
+      }
+    },
+    "ID43_PATH_EFF_7D_4H": {
+      "meses_desc": 39,
+      "funding_anual_pct": 10.01,
+      "rot_mas_deriva_anual_x": 86.73,
+      "costos": {
+        "0bps": {
+          "pct_anual": 90.17,
+          "vol_anual": 57.88,
+          "sharpe": 1.558,
+          "ic90": [
+            1.0,
+            2.27
+          ],
+          "p_mensual": 0.0043,
+          "mdd_pct": 16.84,
+          "sin_top3_pct_anual": 49.6
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 81.79,
+          "vol_anual": 57.88,
+          "sharpe": 1.413,
+          "ic90": [
+            0.82,
+            2.13
+          ],
+          "p_mensual": 0.0088,
+          "mdd_pct": 18.49,
+          "sin_top3_pct_anual": 41.24
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 56.63,
+          "vol_anual": 57.91,
+          "sharpe": 0.978,
+          "ic90": [
+            0.26,
+            1.7
+          ],
+          "p_mensual": 0.0457,
+          "mdd_pct": 32.89,
+          "sin_top3_pct_anual": 16.17
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": 27.7,
+          "sharpe": 1.27
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 26.3,
+          "sharpe": 1.05
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -6.3,
+          "sharpe": -0.29
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 49.7,
+          "sharpe": 1.6
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 85.7,
+          "sharpe": 1.53
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 82.8,
+          "sharpe": 4.61
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.467,
+        "corr_mes_vs_combo": 0.521,
+        "corr_dia_vs_btc": 0.002
+      }
+    },
+    "ID46_OFI_FIP_14D": {
+      "meses_desc": 39,
+      "funding_anual_pct": -2.42,
+      "rot_mas_deriva_anual_x": 51.27,
+      "costos": {
+        "0bps": {
+          "pct_anual": -0.49,
+          "vol_anual": 25.35,
+          "sharpe": -0.019,
+          "ic90": [
+            -0.81,
+            0.82
+          ],
+          "p_mensual": 0.5223,
+          "mdd_pct": 47.4,
+          "sin_top3_pct_anual": -12.79
+        },
+        "10bps_con_deriva": {
+          "pct_anual": -5.45,
+          "vol_anual": 25.3,
+          "sharpe": -0.215,
+          "ic90": [
+            -0.99,
+            0.6
+          ],
+          "p_mensual": 0.6654,
+          "mdd_pct": 50.55,
+          "sin_top3_pct_anual": -17.73
+        },
+        "40bps_con_deriva": {
+          "pct_anual": -20.32,
+          "vol_anual": 25.18,
+          "sharpe": -0.807,
+          "ic90": [
+            -1.56,
+            -0.06
+          ],
+          "p_mensual": 0.9289,
+          "mdd_pct": 73.62,
+          "sin_top3_pct_anual": -32.56
+        }
+      },
+      "por_ano_10bps": {
+        "2021": {
+          "meses": 7,
+          "ret_acum_pct": -50.4,
+          "sharpe": -2.87
+        },
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 9.3,
+          "sharpe": 0.76
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": 7.2,
+          "sharpe": 0.46
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": -2.5,
+          "sharpe": -0.25
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 18.7,
+          "sharpe": 1.32
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": -0.0,
+          "sharpe": -0.0
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.038,
+        "corr_mes_vs_combo": 0.235,
+        "corr_dia_vs_btc": -0.148
+      }
+    }
+  },
+  "universo_bybit_hyro_desc_2022_plus": {
+    "ID17_COMPLETA": {
+      "meses_desc": 32,
+      "funding_anual_pct": -0.87,
+      "rot_mas_deriva_anual_x": 64.8,
+      "costos": {
+        "0bps": {
+          "pct_anual": 18.02,
+          "vol_anual": 27.34,
+          "sharpe": 0.659,
+          "ic90": [
+            -0.34,
+            1.88
+          ],
+          "p_mensual": 0.1359,
+          "mdd_pct": 28.08,
+          "sin_top3_pct_anual": 1.74
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 11.74,
+          "vol_anual": 27.1,
+          "sharpe": 0.433,
+          "ic90": [
+            -0.6,
+            1.63
+          ],
+          "p_mensual": 0.234,
+          "mdd_pct": 32.77,
+          "sin_top3_pct_anual": -4.35
+        },
+        "40bps_con_deriva": {
+          "pct_anual": -7.07,
+          "vol_anual": 26.53,
+          "sharpe": -0.266,
+          "ic90": [
+            -1.35,
+            0.85
+          ],
+          "p_mensual": 0.678,
+          "mdd_pct": 47.86,
+          "sin_top3_pct_anual": -22.76
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 2.1,
+          "sharpe": 0.52
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -8.9,
+          "sharpe": -0.58
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 59.5,
+          "sharpe": 4.69
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": -21.6,
+          "sharpe": -3.14
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 0.2,
+          "sharpe": 0.01
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": -0.147,
+        "corr_mes_vs_combo": -0.214,
+        "corr_dia_vs_btc": -0.041
+      }
+    },
+    "ABL_SOLO_MOM_7D": {
+      "meses_desc": 32,
+      "funding_anual_pct": 6.18,
+      "rot_mas_deriva_anual_x": 63.83,
+      "costos": {
+        "0bps": {
+          "pct_anual": 46.07,
+          "vol_anual": 38.77,
+          "sharpe": 1.188,
+          "ic90": [
+            0.42,
+            1.94
+          ],
+          "p_mensual": 0.0251,
+          "mdd_pct": 17.97,
+          "sin_top3_pct_anual": 18.06
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 39.89,
+          "vol_anual": 38.85,
+          "sharpe": 1.027,
+          "ic90": [
+            0.25,
+            1.77
+          ],
+          "p_mensual": 0.0466,
+          "mdd_pct": 19.46,
+          "sin_top3_pct_anual": 11.8
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 21.36,
+          "vol_anual": 39.2,
+          "sharpe": 0.545,
+          "ic90": [
+            -0.29,
+            1.26
+          ],
+          "p_mensual": 0.1848,
+          "mdd_pct": 25.38,
+          "sin_top3_pct_anual": -6.99
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 10.8,
+          "sharpe": 0.92
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": 0.4,
+          "sharpe": 0.02
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 44.2,
+          "sharpe": 1.64
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 18.9,
+          "sharpe": 1.07
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 32.1,
+          "sharpe": 1.45
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.426,
+        "corr_mes_vs_combo": 0.54,
+        "corr_dia_vs_btc": -0.007
+      }
+    },
+    "ABL_SOLO_SIGN_7D": {
+      "meses_desc": 32,
+      "funding_anual_pct": 1.6,
+      "rot_mas_deriva_anual_x": 53.41,
+      "costos": {
+        "0bps": {
+          "pct_anual": 24.77,
+          "vol_anual": 28.33,
+          "sharpe": 0.874,
+          "ic90": [
+            0.15,
+            1.59
+          ],
+          "p_mensual": 0.0763,
+          "mdd_pct": 20.21,
+          "sin_top3_pct_anual": 2.92
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 19.6,
+          "vol_anual": 28.43,
+          "sharpe": 0.689,
+          "ic90": [
+            -0.08,
+            1.36
+          ],
+          "p_mensual": 0.125,
+          "mdd_pct": 21.18,
+          "sin_top3_pct_anual": -2.36
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 4.09,
+          "vol_anual": 28.82,
+          "sharpe": 0.142,
+          "ic90": [
+            -0.8,
+            0.82
+          ],
+          "p_mensual": 0.3887,
+          "mdd_pct": 29.11,
+          "sin_top3_pct_anual": -18.18
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 1.9,
+          "sharpe": 0.4
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -7.6,
+          "sharpe": -0.39
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 19.9,
+          "sharpe": 1.72
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 3.8,
+          "sharpe": 0.41
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 34.4,
+          "sharpe": 1.72
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.377,
+        "corr_mes_vs_combo": 0.49,
+        "corr_dia_vs_btc": -0.117
+      }
+    },
+    "ID19_BTC_RESIDUAL_7D": {
+      "meses_desc": 32,
+      "funding_anual_pct": 3.31,
+      "rot_mas_deriva_anual_x": 58.74,
+      "costos": {
+        "0bps": {
+          "pct_anual": 19.57,
+          "vol_anual": 22.39,
+          "sharpe": 0.874,
+          "ic90": [
+            -0.13,
+            1.94
+          ],
+          "p_mensual": 0.0777,
+          "mdd_pct": 22.68,
+          "sin_top3_pct_anual": 5.64
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 13.89,
+          "vol_anual": 22.17,
+          "sharpe": 0.626,
+          "ic90": [
+            -0.38,
+            1.64
+          ],
+          "p_mensual": 0.1527,
+          "mdd_pct": 23.57,
+          "sin_top3_pct_anual": 0.1
+        },
+        "40bps_con_deriva": {
+          "pct_anual": -3.17,
+          "vol_anual": 21.7,
+          "sharpe": -0.146,
+          "ic90": [
+            -1.14,
+            0.78
+          ],
+          "p_mensual": 0.6035,
+          "mdd_pct": 26.25,
+          "sin_top3_pct_anual": -16.52
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 6.7,
+          "sharpe": 0.56
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": 6.4,
+          "sharpe": 0.9
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 24.0,
+          "sharpe": 1.39
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 19.6,
+          "sharpe": 1.68
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": -19.7,
+          "sharpe": -2.44
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.28,
+        "corr_mes_vs_combo": 0.096,
+        "corr_dia_vs_btc": 0.119
+      }
+    },
+    "ID43_PATH_EFF_7D_4H": {
+      "meses_desc": 32,
+      "funding_anual_pct": 6.32,
+      "rot_mas_deriva_anual_x": 64.56,
+      "costos": {
+        "0bps": {
+          "pct_anual": 36.99,
+          "vol_anual": 28.97,
+          "sharpe": 1.277,
+          "ic90": [
+            0.5,
+            2.14
+          ],
+          "p_mensual": 0.0159,
+          "mdd_pct": 15.37,
+          "sin_top3_pct_anual": 17.74
+        },
+        "10bps_con_deriva": {
+          "pct_anual": 30.74,
+          "vol_anual": 29.03,
+          "sharpe": 1.059,
+          "ic90": [
+            0.28,
+            1.9
+          ],
+          "p_mensual": 0.0371,
+          "mdd_pct": 16.11,
+          "sin_top3_pct_anual": 11.45
+        },
+        "40bps_con_deriva": {
+          "pct_anual": 11.99,
+          "vol_anual": 29.36,
+          "sharpe": 0.409,
+          "ic90": [
+            -0.39,
+            1.22
+          ],
+          "p_mensual": 0.2513,
+          "mdd_pct": 20.14,
+          "sin_top3_pct_anual": -7.43
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 4.8,
+          "sharpe": 0.64
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": 17.7,
+          "sharpe": 0.96
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": 32.6,
+          "sharpe": 1.51
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": 5.1,
+          "sharpe": 0.32
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": 21.8,
+          "sharpe": 1.58
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.469,
+        "corr_mes_vs_combo": 0.592,
+        "corr_dia_vs_btc": 0.004
+      }
+    },
+    "ID46_OFI_FIP_14D": {
+      "meses_desc": 32,
+      "funding_anual_pct": -2.35,
+      "rot_mas_deriva_anual_x": 36.43,
+      "costos": {
+        "0bps": {
+          "pct_anual": -9.31,
+          "vol_anual": 27.06,
+          "sharpe": -0.344,
+          "ic90": [
+            -1.59,
+            0.49
+          ],
+          "p_mensual": 0.7042,
+          "mdd_pct": 55.91,
+          "sin_top3_pct_anual": -28.13
+        },
+        "10bps_con_deriva": {
+          "pct_anual": -12.84,
+          "vol_anual": 27.08,
+          "sharpe": -0.474,
+          "ic90": [
+            -1.77,
+            0.39
+          ],
+          "p_mensual": 0.7801,
+          "mdd_pct": 64.81,
+          "sin_top3_pct_anual": -31.52
+        },
+        "40bps_con_deriva": {
+          "pct_anual": -23.42,
+          "vol_anual": 27.17,
+          "sharpe": -0.862,
+          "ic90": [
+            -2.32,
+            0.08
+          ],
+          "p_mensual": 0.9313,
+          "mdd_pct": 91.49,
+          "sin_top3_pct_anual": -41.71
+        }
+      },
+      "por_ano_10bps": {
+        "2022": {
+          "meses": 7,
+          "ret_acum_pct": 14.8,
+          "sharpe": 0.58
+        },
+        "2023": {
+          "meses": 7,
+          "ret_acum_pct": -8.9,
+          "sharpe": -0.55
+        },
+        "2024": {
+          "meses": 7,
+          "ret_acum_pct": -31.2,
+          "sharpe": -3.16
+        },
+        "2025": {
+          "meses": 7,
+          "ret_acum_pct": -3.8,
+          "sharpe": -0.32
+        },
+        "2026": {
+          "meses": 4,
+          "ret_acum_pct": -5.1,
+          "sharpe": -1.39
+        }
+      },
+      "correlacion_desc_2022_plus": {
+        "dias": 942,
+        "corr_dia_vs_combo": 0.007,
+        "corr_mes_vs_combo": 0.055,
+        "corr_dia_vs_btc": -0.25
+      }
+    }
+  },
+  "correlacion_entre_factores_10bps": {
+    "ID17_COMPLETA": {
+      "ID17_COMPLETA": 1.0,
+      "ABL_SOLO_MOM_7D": 0.374,
+      "ABL_SOLO_SIGN_7D": -0.212,
+      "ABL_SOLO_QVOL_RATIO": 0.195,
+      "ID19_BTC_RESIDUAL_7D": 0.034,
+      "ID43_PATH_EFF_7D_4H": 0.391,
+      "ID46_OFI_FIP_14D": -0.304
+    },
+    "ABL_SOLO_MOM_7D": {
+      "ID17_COMPLETA": 0.374,
+      "ABL_SOLO_MOM_7D": 1.0,
+      "ABL_SOLO_SIGN_7D": 0.298,
+      "ABL_SOLO_QVOL_RATIO": 0.532,
+      "ID19_BTC_RESIDUAL_7D": 0.564,
+      "ID43_PATH_EFF_7D_4H": 0.892,
+      "ID46_OFI_FIP_14D": -0.05
+    },
+    "ABL_SOLO_SIGN_7D": {
+      "ID17_COMPLETA": -0.212,
+      "ABL_SOLO_MOM_7D": 0.298,
+      "ABL_SOLO_SIGN_7D": 1.0,
+      "ABL_SOLO_QVOL_RATIO": 0.268,
+      "ID19_BTC_RESIDUAL_7D": 0.354,
+      "ID43_PATH_EFF_7D_4H": 0.284,
+      "ID46_OFI_FIP_14D": 0.412
+    },
+    "ABL_SOLO_QVOL_RATIO": {
+      "ID17_COMPLETA": 0.195,
+      "ABL_SOLO_MOM_7D": 0.532,
+      "ABL_SOLO_SIGN_7D": 0.268,
+      "ABL_SOLO_QVOL_RATIO": 1.0,
+      "ID19_BTC_RESIDUAL_7D": 0.252,
+      "ID43_PATH_EFF_7D_4H": 0.534,
+      "ID46_OFI_FIP_14D": 0.102
+    },
+    "ID19_BTC_RESIDUAL_7D": {
+      "ID17_COMPLETA": 0.034,
+      "ABL_SOLO_MOM_7D": 0.564,
+      "ABL_SOLO_SIGN_7D": 0.354,
+      "ABL_SOLO_QVOL_RATIO": 0.252,
+      "ID19_BTC_RESIDUAL_7D": 1.0,
+      "ID43_PATH_EFF_7D_4H": 0.548,
+      "ID46_OFI_FIP_14D": 0.033
+    },
+    "ID43_PATH_EFF_7D_4H": {
+      "ID17_COMPLETA": 0.391,
+      "ABL_SOLO_MOM_7D": 0.892,
+      "ABL_SOLO_SIGN_7D": 0.284,
+      "ABL_SOLO_QVOL_RATIO": 0.534,
+      "ID19_BTC_RESIDUAL_7D": 0.548,
+      "ID43_PATH_EFF_7D_4H": 1.0,
+      "ID46_OFI_FIP_14D": -0.038
+    },
+    "ID46_OFI_FIP_14D": {
+      "ID17_COMPLETA": -0.304,
+      "ABL_SOLO_MOM_7D": -0.05,
+      "ABL_SOLO_SIGN_7D": 0.412,
+      "ABL_SOLO_QVOL_RATIO": 0.102,
+      "ID19_BTC_RESIDUAL_7D": 0.033,
+      "ID43_PATH_EFF_7D_4H": -0.038,
+      "ID46_OFI_FIP_14D": 1.0
+    }
+  },
+  "mezcla_combo_mas_id17_bybit_desc_2022_plus": {
+    "peso_id17_0pct": {
+      "pct_anual": 43.2,
+      "sharpe": 1.483,
+      "ic90": [
+        0.69,
+        2.33
+      ],
+      "mdd_pct": 18.1
+    },
+    "peso_id17_25pct": {
+      "pct_anual": 35.3,
+      "sharpe": 1.648,
+      "ic90": [
+        0.84,
+        2.57
+      ],
+      "mdd_pct": 11.3
+    },
+    "peso_id17_50pct": {
+      "pct_anual": 27.5,
+      "sharpe": 1.557,
+      "ic90": [
+        0.68,
+        2.44
+      ],
+      "mdd_pct": 8.5
+    },
+    "peso_id17_100pct": {
+      "pct_anual": 11.7,
+      "sharpe": 0.433,
+      "ic90": [
+        -0.6,
+        1.63
+      ],
+      "mdd_pct": 32.8
+    }
+  }
+}

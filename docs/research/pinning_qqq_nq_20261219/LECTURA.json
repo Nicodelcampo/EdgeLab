@@ -1,0 +1,101 @@
+{
+ "titulo": "Strike de mayor interés abierto que vence hoy en QQQ: no atrae a NQ entre las 14:00 y las 15:55",
+ "fecha": "2026-12-21",
+ "campania": "PINNING_QQQ_NQ_20261219",
+ "familia": "PINNING_OPCIONES",
+ "veredicto": "NO_PASA_DESC: el movimiento hacia el strike no paga el costo (bruto {{DESC/PINNING_NQ/bruto}} R contra {{DESC/PINNING_NQ/costo}} R) y no se distingue del mismo movimiento hacia un strike que no vence ese día.",
+ "gana": "No. Neto {{DESC/PINNING_NQ/neto}} R por operación, p {{DESC/PINNING_NQ/p :.3f}}. REP sin abrir.",
+ "de_donde": "De ningún lado: el placebo con contratos que no vencen da {{DESC/PINNING_NQ/placebo_neto}} R y la diferencia tiene p {{DESC/PINNING_NQ/p_placebo :.3f}}.",
+ "tablas": [
+  {
+   "titulo": "DESC, en R por operación",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Sharpe",
+    "p",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "PINNING_NQ",
+     "{{DESC/PINNING_NQ/ops}}",
+     "{{DESC/PINNING_NQ/bruto}}",
+     "{{DESC/PINNING_NQ/costo}}",
+     "{{DESC/PINNING_NQ/neto}}",
+     "{{DESC/PINNING_NQ/sharpe}}",
+     "{{DESC/PINNING_NQ/p :.3f}}",
+     "{{DESC/PINNING_NQ/p_placebo :.3f}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por época",
+   "encabezado": [
+    "Regla",
+    "Años",
+    "Ops",
+    "Bruto",
+    "Neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "PINNING_NQ",
+     "2008-2014",
+     "{{epoca/PINNING_NQ/2008-2014/ops}}",
+     "{{epoca/PINNING_NQ/2008-2014/bruto}}",
+     "{{epoca/PINNING_NQ/2008-2014/neto}}",
+     "{{epoca/PINNING_NQ/2008-2014/t}}"
+    ],
+    [
+     "PINNING_NQ",
+     "2015-2021",
+     "{{epoca/PINNING_NQ/2015-2021/ops}}",
+     "{{epoca/PINNING_NQ/2015-2021/bruto}}",
+     "{{epoca/PINNING_NQ/2015-2021/neto}}",
+     "{{epoca/PINNING_NQ/2015-2021/t}}"
+    ],
+    [
+     "PINNING_NQ",
+     "2022-2026",
+     "{{epoca/PINNING_NQ/2022-2026/ops}}",
+     "{{epoca/PINNING_NQ/2022-2026/bruto}}",
+     "{{epoca/PINNING_NQ/2022-2026/neto}}",
+     "{{epoca/PINNING_NQ/2022-2026/t}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Con vencimientos diarios (2022–2026) el neto queda en {{epoca/PINNING_NQ/2022-2026/neto}} R sobre {{epoca/PINNING_NQ/2022-2026/ops}} operaciones, t {{epoca/PINNING_NQ/2022-2026/t}}: tampoco aparece donde el mecanismo debería ser más fuerte.",
+  "El placebo tiene el mismo signo que el evento, así que lo medido es ir hacia un strike cercano, no el vencimiento."
+ ],
+ "limites": [
+  "El interés abierto es la foto del día hábil anterior: no ve las posiciones abiertas en el día.",
+  "La fecha exacta de publicación del interés abierto en la fuente no está documentada.",
+  "Las opciones terminan el 2025-12-15."
+ ],
+ "frecuencia": "PINNING_NQ {{DESC/PINNING_NQ/ops_mes}} operaciones por mes.",
+ "diagnostico": "1 reglas fijas, sin grilla: cero perillas elegidas.",
+ "k68": "excluye — sesiones de NQ con empalme roll_nt8 afuera.",
+ "herramientas": [
+  "tools/pinning_qqq_nq_20261219.py"
+ ],
+ "factor": {
+  "id": "F-PINNING-QQQ-NQ-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55",
+  "efecto": "DESC: neto {{DESC/PINNING_NQ/neto}} R (n {{DESC/PINNING_NQ/ops}}, p {{DESC/PINNING_NQ/p :.3f}}), p contra placebo {{DESC/PINNING_NQ/p_placebo :.3f}}; REP sin abrir",
+  "donde": "pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)",
+  "siguiente": "No repetir con interés abierto de fin de día; sólo volver con volumen de opciones intradía."
+ },
+ "medido": "atracción de NQ por el strike de mayor interés abierto que vence ese día: no paga el costo ni supera al placebo.",
+ "no_medido": [
+  "Pinning con volumen de opciones del día en vez de interés abierto de la víspera."
+ ],
+ "episodios": "PINNING_NQ: {{episodios/PINNING_NQ}}"
+}

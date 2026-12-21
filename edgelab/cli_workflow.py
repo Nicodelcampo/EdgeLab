@@ -2,6 +2,7 @@
 
 Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `docs/RECURSOS_EDGELAB.md`):
   - `inicio`                Qué requiere atención, campañas a medio cerrar y pistas vivas. Primer comando de cada sesión.
+  - `sueltos`               Trabajo medido que no está en esta rama: otros worktrees e informes de agentes fuera del repo; `--absorber` los trae.
   - `buscar`                Antecedentes de una idea + código que ya lo hace (+ índice FTS5).
   - `indexar-investigacion` Construye, audita y consulta `docs/research/research_index.sqlite` (FTS5/BM25 sin sellados).
   - `encaje`                Compara cuenta, operaciones/mes y bruto contra `config/necesidades.json`.
@@ -86,6 +87,8 @@ def cmd_inicio(dias: int = 60) -> int:
     viejos = _pr_sin_integrar()
     if viejos is None: print("\nPR SIN INTEGRAR: no se pudo consultar GitHub")
     elif viejos: print(f"\nPR SIN INTEGRAR hace más de 3 días: {len(viejos)} (lo medido ahí no está en esta rama; se unen con `git merge` + `tools/unir_registros.py resolver`)\n  " + "\n  ".join(viejos))
+    from edgelab.research import sueltos as SU
+    if s := SU.resumen(): print("\nTRABAJO SUELTO (medido y fuera de esta rama; registrarlo antes de proponer algo parecido):\n" + s)
     es = FA.cargar()
     for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
         s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")
@@ -93,6 +96,22 @@ def cmd_inicio(dias: int = 60) -> int:
     from edgelab.research.encaje import resumen
     print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
     print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    return 0
+
+
+def cmd_sueltos(absorber: list[str] | None, fuente: str, fecha: str | None, gancho: bool) -> int:
+    from edgelab.research import sueltos as SU
+    if gancho:      # fin de turno: sólo avisa si acá quedó una corrida terminada sin cerrar
+        from edgelab.sdk.cierre_campana import abiertas
+        ab = [a["campania"] for a in abiertas() if a["falta"].startswith("cerrar")]
+        if ab: print(json.dumps({"systemMessage": "EdgeLab: corrida terminada sin cerrar: " + ", ".join(ab) + ". Cerrar con `python -m edgelab cerrar <id> --commit`."}, ensure_ascii=False))
+        return 0
+    if absorber:
+        r = SU.absorber(absorber, fuente, fecha or dt.date.today().isoformat()); print(json.dumps(r, indent=1, ensure_ascii=False))
+        print("Falta el juicio: resumir en EXPLORACION.md y registrar lo que valga con tools/factores.py."); return 0
+    w, e = SU.en_worktrees(), SU.informes_externos()
+    print(f"CAMPAÑAS EN OTROS WORKTREES: {len(w)}"); [print(f"  {x['campania']}: {x['falta']}\n    " + "\n    ".join(x["donde"])) for x in w]
+    print(f"INFORMES FUERA DEL REPO: {len(e)}"); [print(f"  {x['fecha']} {x['fuente']}: {x['archivo']}") for x in e]
     return 0
 
 
@@ -335,6 +354,10 @@ def construir_parser() -> argparse.ArgumentParser:
     p_aud = sub.add_parser("auditar", help="Diagnóstico forense de episodios y Sharpe sobre CSV/JSON.")
     p_aud.add_argument("ruta")
 
+    p_su = sub.add_parser("sueltos", help="Trabajo medido que no está en esta rama (otros worktrees, informes de agentes fuera del repo) y cómo traerlo.")
+    p_su.add_argument("--absorber", nargs="+", metavar="ARCHIVO", help="Copia estos informes y lo que citan a docs/research/externo_<fuente>_<fecha>/ con su sha256.")
+    p_su.add_argument("--fuente", default="antigravity"); p_su.add_argument("--fecha", help="AAAA-MM-DD (hoy por defecto)")
+    p_su.add_argument("--gancho", action="store_true", help="Modo fin de turno (hook Stop).")
     p_rec = sub.add_parser("recursos", help="Mapa vivo de SDK, datasets, condiciones y ejecutores.")
     p_rec.add_argument("--json", action="store_true")
 
@@ -365,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
         return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
+    if args.cmd == "sueltos":
+        return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
         return cmd_encaje(args.cuenta, args.ops_mes, args.ops_rep, args.potencia_rep, args.bruto_sd)
     if args.cmd == "contexto-ideas":

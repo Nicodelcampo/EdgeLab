@@ -1,0 +1,998 @@
+{
+  "muestra": {
+    "bloque": "DESC",
+    "fecha_min": 20060208,
+    "fecha_max": 20260730,
+    "meses_desc": 144,
+    "n_tramos": 1787,
+    "n_ops": 1119
+  },
+  "diagnostico_en_vs_fuera_estres": {
+    "ratio_vix_3m > 1.00": {
+      "cobertura_tramos": "1561/1787",
+      "en_estres": {
+        "n": 224,
+        "R": 0.2275,
+        "mae_p5": -1.88,
+        "mae_peor": -3.13
+      },
+      "fuera_estres": {
+        "n": 1337,
+        "R": 0.0664,
+        "mae_p5": -1.47,
+        "mae_peor": -3.36
+      }
+    },
+    "ratio_9d_vix > 1.05": {
+      "cobertura_tramos": "1425/1787",
+      "en_estres": {
+        "n": 326,
+        "R": 0.2167,
+        "mae_p5": -1.95,
+        "mae_peor": -3.13
+      },
+      "fuera_estres": {
+        "n": 1099,
+        "R": 0.0546,
+        "mae_p5": -1.47,
+        "mae_peor": -3.36
+      }
+    },
+    "VVIX > 110": {
+      "cobertura_tramos": "1775/1787",
+      "en_estres": {
+        "n": 528,
+        "R": 0.15,
+        "mae_p5": -1.65,
+        "mae_peor": -3.14
+      },
+      "fuera_estres": {
+        "n": 1247,
+        "R": 0.0733,
+        "mae_p5": -1.45,
+        "mae_peor": -3.36
+      }
+    },
+    "SKEW > 140": {
+      "cobertura_tramos": "1787/1787",
+      "en_estres": {
+        "n": 405,
+        "R": 0.0538,
+        "mae_p5": -1.66,
+        "mae_peor": -3.36
+      },
+      "fuera_estres": {
+        "n": 1382,
+        "R": 0.1119,
+        "mae_p5": -1.48,
+        "mae_peor": -3.13
+      }
+    },
+    "ratio_vix_3m > 1.00 OR VVIX > 110": {
+      "cobertura_tramos": "1561/1787",
+      "en_estres": {
+        "n": 579,
+        "R": 0.1241,
+        "mae_p5": -1.67,
+        "mae_peor": -3.14
+      },
+      "fuera_estres": {
+        "n": 1020,
+        "R": 0.0725,
+        "mae_p5": -1.4,
+        "mae_peor": -3.36
+      }
+    }
+  },
+  "estrategias_todo_desc": {
+    "BASELINE": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0987,
+      "r_mes": 0.3623,
+      "sharpe": 1.198,
+      "ic90": [
+        0.73,
+        1.7
+      ],
+      "p_mensual": 0.0,
+      "ret_tot_canasta": 44.1,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 8.13,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.51,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.121,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.1097,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.0882,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0513,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (ratio_vix_3m > 1.00)": {
+      "n_tramos": 1563,
+      "pct_activos": 87.5,
+      "r_tramo_eff": 0.0803,
+      "r_mes": 0.2582,
+      "sharpe": 0.928,
+      "ic90": [
+        0.43,
+        1.44
+      ],
+      "p_mensual": 0.0004,
+      "ret_tot_canasta": 31.36,
+      "mdd_canasta": 5.13,
+      "ret_mdd": 6.12,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.46,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 443,
+          "R_eff": 0.1072,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 453,
+          "R_eff": 0.0913,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 436,
+          "R_eff": 0.0637,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 231,
+          "R_eff": 0.038,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_vix_3m > 1.00)": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0845,
+      "r_mes": 0.3102,
+      "sharpe": 1.115,
+      "ic90": [
+        0.62,
+        1.65
+      ],
+      "p_mensual": 0.0,
+      "ret_tot_canasta": 37.73,
+      "mdd_canasta": 4.82,
+      "ret_mdd": 7.82,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.41,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.1067,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.0945,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.072,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0431,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (ratio_9d_vix > 1.05)": {
+      "n_tramos": 1461,
+      "pct_activos": 81.8,
+      "r_tramo_eff": 0.0724,
+      "r_mes": 0.2156,
+      "sharpe": 0.841,
+      "ic90": [
+        0.33,
+        1.38
+      ],
+      "p_mensual": 0.0017,
+      "ret_tot_canasta": 26.44,
+      "mdd_canasta": 6.17,
+      "ret_mdd": 4.29,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.43,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 417,
+          "R_eff": 0.1061,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 420,
+          "R_eff": 0.0718,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 412,
+          "R_eff": 0.053,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 212,
+          "R_eff": 0.0448,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_9d_vix > 1.05)": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.079,
+      "r_mes": 0.2889,
+      "sharpe": 1.101,
+      "ic90": [
+        0.59,
+        1.64
+      ],
+      "p_mensual": 0.0,
+      "ret_tot_canasta": 35.27,
+      "mdd_canasta": 5.14,
+      "ret_mdd": 6.86,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.38,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.1036,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.0837,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.066,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0445,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (VVIX > 110)": {
+      "n_tramos": 1259,
+      "pct_activos": 70.5,
+      "r_tramo_eff": 0.0772,
+      "r_mes": 0.2026,
+      "sharpe": 0.753,
+      "ic90": [
+        0.27,
+        1.29
+      ],
+      "p_mensual": 0.0042,
+      "ret_tot_canasta": 24.3,
+      "mdd_canasta": 7.08,
+      "ret_mdd": 3.43,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.45,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 365,
+          "R_eff": 0.1132,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 383,
+          "R_eff": 0.0851,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 353,
+          "R_eff": 0.0599,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 158,
+          "R_eff": 0.0136,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (VVIX > 110)": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0766,
+      "r_mes": 0.2824,
+      "sharpe": 1.064,
+      "ic90": [
+        0.59,
+        1.58
+      ],
+      "p_mensual": 0.0001,
+      "ret_tot_canasta": 34.2,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 6.31,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.33,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.1007,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.0861,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.0653,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0299,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (SKEW > 140)": {
+      "n_tramos": 1382,
+      "pct_activos": 77.3,
+      "r_tramo_eff": 0.1119,
+      "r_mes": 0.3217,
+      "sharpe": 1.126,
+      "ic90": [
+        0.63,
+        1.65
+      ],
+      "p_mensual": 0.0,
+      "ret_tot_canasta": 38.66,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 7.13,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.48,
+      "mae_tramo_peor": -3.13,
+      "por_indice": {
+        "ES": {
+          "n": 417,
+          "R_eff": 0.1282,
+          "mae_peor": -2.91
+        },
+        "NQ": {
+          "n": 420,
+          "R_eff": 0.1341,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 393,
+          "R_eff": 0.0914,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 152,
+          "R_eff": 0.0585,
+          "mae_peor": -2.56
+        }
+      }
+    },
+    "HALF_0.5x (SKEW > 140)": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0926,
+      "r_mes": 0.342,
+      "sharpe": 1.19,
+      "ic90": [
+        0.7,
+        1.7
+      ],
+      "p_mensual": 0.0,
+      "ret_tot_canasta": 41.38,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 7.63,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.39,
+      "mae_tramo_peor": -3.13,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.1125,
+          "mae_peor": -2.91
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.1088,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.0801,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0433,
+          "mae_peor": -2.56
+        }
+      }
+    },
+    "VETO_0x (ratio_vix_3m > 1.00 OR VVIX > 110)": {
+      "n_tramos": 1208,
+      "pct_activos": 67.6,
+      "r_tramo_eff": 0.0866,
+      "r_mes": 0.2183,
+      "sharpe": 0.866,
+      "ic90": [
+        0.35,
+        1.41
+      ],
+      "p_mensual": 0.0016,
+      "ret_tot_canasta": 26.15,
+      "mdd_canasta": 5.4,
+      "ret_mdd": 4.84,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.4,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 348,
+          "R_eff": 0.1294,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 364,
+          "R_eff": 0.1015,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 340,
+          "R_eff": 0.0617,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 156,
+          "R_eff": 0.0103,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_vix_3m > 1.00 OR VVIX > 110)": {
+      "n_tramos": 1787,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0786,
+      "r_mes": 0.2903,
+      "sharpe": 1.127,
+      "ic90": [
+        0.63,
+        1.66
+      ],
+      "p_mensual": 0.0001,
+      "ret_tot_canasta": 35.12,
+      "mdd_canasta": 4.82,
+      "ret_mdd": 7.28,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.28,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 514,
+          "R_eff": 0.1043,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 522,
+          "R_eff": 0.0902,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 499,
+          "R_eff": 0.0651,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0288,
+          "mae_peor": -3.36
+        }
+      }
+    }
+  },
+  "estrategias_submuestra_comun_2011_plus": {
+    "BASELINE": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0917,
+      "r_mes": 0.3557,
+      "sharpe": 1.097,
+      "ic90": [
+        0.52,
+        1.68
+      ],
+      "p_mensual": 0.0005,
+      "ret_tot_canasta": 32.66,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 6.02,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.57,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.1037,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.1152,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0827,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0513,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (ratio_vix_3m > 1.00)": {
+      "n_tramos": 1222,
+      "pct_activos": 85.8,
+      "r_tramo_eff": 0.0722,
+      "r_mes": 0.246,
+      "sharpe": 0.857,
+      "ic90": [
+        0.26,
+        1.48
+      ],
+      "p_mensual": 0.0043,
+      "ret_tot_canasta": 22.07,
+      "mdd_canasta": 5.13,
+      "ret_mdd": 4.3,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.48,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 316,
+          "R_eff": 0.0898,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 328,
+          "R_eff": 0.0925,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 347,
+          "R_eff": 0.0598,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 231,
+          "R_eff": 0.038,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_vix_3m > 1.00)": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0768,
+      "r_mes": 0.3009,
+      "sharpe": 1.033,
+      "ic90": [
+        0.43,
+        1.66
+      ],
+      "p_mensual": 0.0011,
+      "ret_tot_canasta": 27.36,
+      "mdd_canasta": 4.82,
+      "ret_mdd": 5.67,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.44,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.0892,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.0965,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0671,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0431,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (ratio_9d_vix > 1.05)": {
+      "n_tramos": 1099,
+      "pct_activos": 77.1,
+      "r_tramo_eff": 0.0546,
+      "r_mes": 0.1619,
+      "sharpe": 0.62,
+      "ic90": [
+        0.03,
+        1.25
+      ],
+      "p_mensual": 0.0276,
+      "ret_tot_canasta": 14.99,
+      "mdd_canasta": 6.17,
+      "ret_mdd": 2.43,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.47,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 283,
+          "R_eff": 0.0758,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 288,
+          "R_eff": 0.062,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 316,
+          "R_eff": 0.0353,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 212,
+          "R_eff": 0.0448,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_9d_vix > 1.05)": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0669,
+      "r_mes": 0.2588,
+      "sharpe": 0.954,
+      "ic90": [
+        0.34,
+        1.61
+      ],
+      "p_mensual": 0.0017,
+      "ret_tot_canasta": 23.83,
+      "mdd_canasta": 5.14,
+      "ret_mdd": 4.63,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.39,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.0801,
+          "mae_peor": -3.02
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.0805,
+          "mae_peor": -3.14
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0552,
+          "mae_peor": -2.79
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0445,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (VVIX > 110)": {
+      "n_tramos": 953,
+      "pct_activos": 66.9,
+      "r_tramo_eff": 0.0618,
+      "r_mes": 0.1644,
+      "sharpe": 0.603,
+      "ic90": [
+        -0.0,
+        1.27
+      ],
+      "p_mensual": 0.0357,
+      "ret_tot_canasta": 14.73,
+      "mdd_canasta": 7.08,
+      "ret_mdd": 2.08,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.48,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 251,
+          "R_eff": 0.0842,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 271,
+          "R_eff": 0.0779,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 273,
+          "R_eff": 0.0532,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 158,
+          "R_eff": 0.0136,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (VVIX > 110)": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0665,
+      "r_mes": 0.2601,
+      "sharpe": 0.948,
+      "ic90": [
+        0.36,
+        1.61
+      ],
+      "p_mensual": 0.0023,
+      "ret_tot_canasta": 23.69,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 4.37,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.37,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.0797,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.0847,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0594,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0299,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "VETO_0x (SKEW > 140)": {
+      "n_tramos": 1020,
+      "pct_activos": 71.6,
+      "r_tramo_eff": 0.1067,
+      "r_mes": 0.2987,
+      "sharpe": 0.985,
+      "ic90": [
+        0.4,
+        1.59
+      ],
+      "p_mensual": 0.0017,
+      "ret_tot_canasta": 27.21,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 5.02,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.53,
+      "mae_tramo_peor": -3.13,
+      "por_indice": {
+        "ES": {
+          "n": 283,
+          "R_eff": 0.1084,
+          "mae_peor": -2.91
+        },
+        "NQ": {
+          "n": 288,
+          "R_eff": 0.1529,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 297,
+          "R_eff": 0.085,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 152,
+          "R_eff": 0.0585,
+          "mae_peor": -2.56
+        }
+      }
+    },
+    "HALF_0.5x (SKEW > 140)": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.084,
+      "r_mes": 0.3272,
+      "sharpe": 1.071,
+      "ic90": [
+        0.49,
+        1.67
+      ],
+      "p_mensual": 0.0006,
+      "ret_tot_canasta": 29.93,
+      "mdd_canasta": 5.42,
+      "ret_mdd": 5.52,
+      "peor_dia_r": -2.472,
+      "peor_dia_mae_canasta": -2.718,
+      "mae_tramo_p5": -1.4,
+      "mae_tramo_peor": -3.13,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.0922,
+          "mae_peor": -2.91
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.1141,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0727,
+          "mae_peor": -3.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0433,
+          "mae_peor": -2.56
+        }
+      }
+    },
+    "VETO_0x (ratio_vix_3m > 1.00 OR VVIX > 110)": {
+      "n_tramos": 908,
+      "pct_activos": 63.7,
+      "r_tramo_eff": 0.078,
+      "r_mes": 0.2029,
+      "sharpe": 0.826,
+      "ic90": [
+        0.2,
+        1.5
+      ],
+      "p_mensual": 0.0055,
+      "ret_tot_canasta": 17.7,
+      "mdd_canasta": 5.4,
+      "ret_mdd": 3.28,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.43,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 236,
+          "R_eff": 0.1121,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 254,
+          "R_eff": 0.1049,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 262,
+          "R_eff": 0.0614,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 156,
+          "R_eff": 0.0103,
+          "mae_peor": -3.36
+        }
+      }
+    },
+    "HALF_0.5x (ratio_vix_3m > 1.00 OR VVIX > 110)": {
+      "n_tramos": 1425,
+      "pct_activos": 100.0,
+      "r_tramo_eff": 0.0707,
+      "r_mes": 0.2793,
+      "sharpe": 1.068,
+      "ic90": [
+        0.45,
+        1.74
+      ],
+      "p_mensual": 0.0005,
+      "ret_tot_canasta": 25.18,
+      "mdd_canasta": 4.82,
+      "ret_mdd": 5.22,
+      "peor_dia_r": -1.725,
+      "peor_dia_mae_canasta": -2.272,
+      "mae_tramo_p5": -1.29,
+      "mae_tramo_peor": -3.36,
+      "por_indice": {
+        "ES": {
+          "n": 380,
+          "R_eff": 0.0867,
+          "mae_peor": -2.58
+        },
+        "NQ": {
+          "n": 390,
+          "R_eff": 0.0918,
+          "mae_peor": -2.53
+        },
+        "YM": {
+          "n": 403,
+          "R_eff": 0.0613,
+          "mae_peor": -2.13
+        },
+        "RTY": {
+          "n": 252,
+          "R_eff": 0.0288,
+          "mae_peor": -3.36
+        }
+      }
+    }
+  },
+  "submuestra_comun_info": {
+    "fecha_min": 20110124,
+    "fecha_max": 20260730,
+    "n_tramos": 1425
+  }
+}

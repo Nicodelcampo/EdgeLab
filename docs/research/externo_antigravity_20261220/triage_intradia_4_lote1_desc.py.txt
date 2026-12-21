@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Triage vectorizado SOLO DESC (< 2026-10-01) sobre las 4 ideas intradia prop restantes
+de Lote 1 aun sin medir: ID02 (Globex inventory unwind RTH), ID03 (CL post-EIA drift),
+ID06 (Globex contango calm carry 18:05-09:25, pista F-C2VZ-GLOBEX-HOLDOUT-A6),
+ID07 (FX 6E/6B post-WMR 16:00 London fixing reversion con tz Europe/London exacta).
+
+Aislamiento: bloques=("DESC",), K68 excluye empalmes, K61 causal estricto, costos canonicos micros/estandar,
+cero REP/HOLDOUT, cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra.
+"""
+from __future__ import annotations
+
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+if str(EDGELAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(EDGELAB_ROOT))
+SCRATCH = Path(__file__).resolve().parent
+if str(SCRATCH) not in sys.path:
+    sys.path.insert(0, str(SCRATCH))
+
+from edgelab.sdk.datos import sesiones_y_velas_nt8  # noqa: E402
+from triage_intradia_11_ideas_desc import (  # noqa: E402
+    barra_c,
+    barra_o,
+    cargar_referencias_desc,
+    construir_trade,
+    extraer_puntos_sesion,
+    resumir_trades,
+    sim_trade_barras,
+)
+
+OUT_JSON = SCRATCH / "triage_intradia_4_lote1_desc.json"
+OUT_SERIES = SCRATCH / "series_triage_intradia_4_lote1_desc.parquet"
+VOL_PATH = Path(r"E:\DatosNuevos_EdgeLab\cboe_vol_surface\vol_surface_daily_pre20261001.parquet")
+
+
+def sim_trade_sesion_ms(bars: pd.DataFrame, entry_ms: int, exit_ms: int, direc: int, stop_pts: float) -> tuple[float, float, bool] | None:
+    """Simulador monotono en minutos desde 18:00 NY (ms = (m - 1080) % 1440) para tramos que cruzan medianoche."""
+    ms = (bars["m"].to_numpy(int) - 1080) % 1440
+    mask = (ms >= entry_ms) & (ms <= exit_ms + 10)
+    if not mask.any():
+        return None
+    sub_ms = ms[mask]
+    sub_o = bars["o"].to_numpy(float)[mask]
+    sub_h = bars["h"].to_numpy(float)[mask]
+    sub_l = bars["l"].to_numpy(float)[mask]
+
+    idx_ent = np.where(sub_ms >= entry_ms)[0]
+    if len(idx_ent) == 0:
+        return None
+    i0 = int(idx_ent[0])
+    if sub_ms[i0] >= exit_ms:
+        return None
+    p_ent = float(sub_o[i0])
+    stp = p_ent - direc * stop_pts
+
+    tray_mask = (sub_ms >= sub_ms[i0]) & (sub_ms < exit_ms)
+    if direc > 0:
+        hit = sub_l[tray_mask] <= stp
+    else:
+        hit = sub_h[tray_mask] >= stp
+    if hit.any():
+        return p_ent, float(stp), True
+    idx_fin = np.where(sub_ms >= exit_ms)[0]
+    if len(idx_fin) == 0:
+        return None
+    return p_ent, float(sub_o[int(idx_fin[0])]), False
+
+
+def main() -> None:
+    vol = pd.read_parquet(VOL_PATH, columns=["ratio_9d_vix", "ratio_vix_3m", "VVIX"]).sort_index()
+    vol = vol[vol.index < pd.Timestamp("2026-10-01")]
+    v_dates = vol.index.strftime("%Y%m%d").astype(int).to_numpy(np.int64)
+    v_r9 = vol["ratio_9d_vix"].to_numpy(float)
+    v_r3 = vol["ratio_vix_3m"].to_numpy(float)
+    v_vv = vol["VVIX"].to_numpy(float)
+
+    ref_desc = cargar_referencias_desc()
+    todos: dict[str, list[dict]] = {
+        "ID02_GLOBEX_INVENTORY_UNWIND": [],
+        "ID02_CTRL_CONTINUACION": [],
+        "ID06_GLOBEX_CONTANGO_CARRY": [],
+        "ID06_CTRL_ALL_NIGHTS": [],
+        "ID06_CTRL_OUTSIDE": [],
+        "ID03_CL_POST_EIA_DRIFT": [],
+        "ID03_CTRL_MAR_JUE": [],
+        "ID07_FX_POST_WMR_FIXING": [],
+        "ID07_CTRL_CONTINUACION": [],
+    }
+
+    # --- 1) Indices (ID02 + ID06) ---
+    print("[1/3] Indices DESC (ID02, ID06)...")
+    for sym in ("ES", "NQ", "YM", "RTY"):
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        G = extraer_puntos_sesion(D, S)
+        del D
+        # SMA200 causal sobre S["c"] (ajustada por roll) shift(1)
+        sma200 = S["c"].rolling(200, min_periods=120).mean().shift(1)
+        c_prev = S["c"].shift(1)
+        for f in sorted(G.keys()):
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            pos_v = int(np.searchsorted(v_dates, f, side="left")) - 1
+            r9 = float(v_r9[pos_v]) if pos_v >= 0 else np.nan
+            r3 = float(v_r3[pos_v]) if pos_v >= 0 else np.nan
+            vv = float(v_vv[pos_v]) if pos_v >= 0 else np.nan
+
+            # ID02: Globex 18:00-09:25 |r_gx| >= 0.75 ATR & ratio_9d_vix < 1.10 -> fade 09:35-15:55
+            gx = g[(g["m"] >= 1080) | (g["m"] < 565)]
+            if len(gx) >= 60 and np.isfinite(r9) and r9 < 1.10:
+                r_gx = (float(gx["c"].iloc[-1]) - float(gx["o"].iloc[0])) / atr
+                if abs(r_gx) >= 0.75:
+                    direc_fade = -1 if r_gx > 0 else 1
+                    out_f = sim_trade_barras(g, 575, 955, direc_fade, 1.5 * atr)
+                    if out_f:
+                        tr = construir_trade(f, sym, direc_fade, out_f[0], out_f[1], 1.5 * atr, atr, out_f[2])
+                        if tr:
+                            todos["ID02_GLOBEX_INVENTORY_UNWIND"].append(tr)
+                    out_c = sim_trade_barras(g, 575, 955, -direc_fade, 1.5 * atr)
+                    if out_c:
+                        trc = construir_trade(f, sym, -direc_fade, out_c[0], out_c[1], 1.5 * atr, atr, out_c[2])
+                        if trc:
+                            todos["ID02_CTRL_CONTINUACION"].append(trc)
+
+            # ID06: Globex contango calm carry (18:05-09:25 NY, ms 5 -> 925, stop 2.0 ATR)
+            s200 = float(sma200.loc[f]) if f in sma200.index and np.isfinite(sma200.loc[f]) else np.nan
+            cp = float(c_prev.loc[f]) if f in c_prev.index and np.isfinite(c_prev.loc[f]) else np.nan
+            if np.isfinite(r3) and np.isfinite(vv) and np.isfinite(s200) and np.isfinite(cp):
+                out_g = sim_trade_sesion_ms(g, 5, 925, 1, 2.0 * atr)
+                if out_g:
+                    tr = construir_trade(f, sym, 1, out_g[0], out_g[1], 2.0 * atr, atr, out_g[2])
+                    if tr:
+                        todos["ID06_CTRL_ALL_NIGHTS"].append(tr)
+                        if r3 < 0.90 and vv < 95.0 and cp > s200:
+                            todos["ID06_GLOBEX_CONTANGO_CARRY"].append(tr)
+                        else:
+                            todos["ID06_CTRL_OUTSIDE"].append(tr)
+        del S, G
+        gc.collect()
+
+    # --- 2) CL (ID03: miercoles post-EIA 10:25-10:45 -> 10:46-15:55) ---
+    print("[2/3] CL DESC (ID03)...")
+    S, D = sesiones_y_velas_nt8("CL", ("DESC",))
+    G = extraer_puntos_sesion(D, S)
+    del D
+    for f in sorted(G.keys()):
+        g = G[f]
+        atr = float(S.loc[f, "atr"])
+        wd = pd.Timestamp(str(f)).weekday()
+        if wd not in (1, 2, 3):
+            continue
+        o_1025, c_1045 = barra_o(g, 625), barra_c(g, 645)
+        if o_1025 is None or c_1045 is None:
+            continue
+        r_eia = (c_1045 - o_1025) / atr
+        if abs(r_eia) >= 0.30:
+            direc = 1 if r_eia > 0 else -1
+            out_t = sim_trade_barras(g, 646, 955, direc, 1.25 * atr)
+            if out_t:
+                tr = construir_trade(f, "CL", direc, out_t[0], out_t[1], 1.25 * atr, atr, out_t[2])
+                if tr:
+                    if wd == 2:
+                        todos["ID03_CL_POST_EIA_DRIFT"].append(tr)
+                    else:
+                        todos["ID03_CTRL_MAR_JUE"].append(tr)
+    del S, G
+    gc.collect()
+
+    # --- 3) FX 6E/6B (ID07: post-WMR 16:00 London fixing reversion con tz Europe/London exacta) ---
+    print("[3/3] FX 6E/6B DESC (ID07 con Europe/London exacta)...")
+    for sym in ("6E", "6B"):
+        S, D = sesiones_y_velas_nt8(sym, ("DESC",))
+        # Calcular minuto exacto de Londres por barra (D["t"] es hora NY sin zona)
+        t_lon = pd.DatetimeIndex(D["t"]).tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("Europe/London")
+        m_lon = np.where(t_lon.notna(), t_lon.hour * 60 + t_lon.minute, -1)
+        D["m_lon"] = m_lon.astype(int)
+        G = extraer_puntos_sesion(D, S)
+        del D
+        for f in sorted(G.keys()):
+            g = G[f]
+            atr = float(S.loc[f, "atr"])
+            # Excluir shock macro 08:30 NY
+            o_825, c_845 = barra_o(g, 505), barra_c(g, 525)
+            if o_825 is not None and c_845 is not None and abs(c_845 - o_825) / atr >= 0.35:
+                continue
+            # Ventana pre-fixing: 13:00-16:00 Londres (= 08:00-11:00 NY en semanas normales)
+            pre = g[(g["m_lon"] >= 780) & (g["m_lon"] <= 960)]
+            if len(pre) < 60:
+                continue
+            r_pre = (float(pre["c"].iloc[-1]) - float(pre["o"].iloc[0])) / atr
+            if abs(r_pre) >= 0.60:
+                m_fix_ny = int(pre["m"].iloc[-1])
+                direc_fade = -1 if r_pre > 0 else 1
+                out_f = sim_trade_barras(g, m_fix_ny + 5, 955, direc_fade, 1.25 * atr)
+                if out_f:
+                    tr = construir_trade(f, sym, direc_fade, out_f[0], out_f[1], 1.25 * atr, atr, out_f[2])
+                    if tr:
+                        todos["ID07_FX_POST_WMR_FIXING"].append(tr)
+                out_c = sim_trade_barras(g, m_fix_ny + 5, 955, -direc_fade, 1.25 * atr)
+                if out_c:
+                    trc = construir_trade(f, sym, -direc_fade, out_c[0], out_c[1], 1.25 * atr, atr, out_c[2])
+                    if trc:
+                        todos["ID07_CTRL_CONTINUACION"].append(trc)
+        del S, G
+        gc.collect()
+
+    resumen = {}
+    series_d = {}
+    print("\n=== RESUMEN TRIAGE INTRADIA LOTE 1 RESTANTES (SOLO DESC) ===")
+    for nom, trs in todos.items():
+        st_out = resumir_trades(trs, ref_desc)
+        if isinstance(st_out, tuple):
+            st, sd = st_out
+            resumen[nom] = st
+            series_d[nom] = sd
+            ep22 = st["epocas"].get("2022_2026", {})
+            print(
+                f"  {nom:28s} | ops={st['ops']:4d} ({st['ops_mes_aprox']:4.1f}/m) | "
+                f"br={st['bruto_R']:+.4f} c={st['costo_R']:.4f} net={st['neto_R']:+.4f} | "
+                f"t={st['t_mensual']:+5.2f} p={st['p_mensual']:.4f} Sh={st['sharpe_mensual']:+5.2f} | "
+                f"22-26: n={ep22.get('ops',0):3d} br={ep22.get('bruto_R',0):+.4f} ({ep22.get('ratio_bruto_costo',0)}x) | "
+                f"PASA={st['pasa_puerta_desc']}"
+            )
+        else:
+            resumen[nom] = st_out
+
+    if series_d:
+        pd.DataFrame(series_d).sort_index().to_parquet(OUT_SERIES)
+    OUT_JSON.write_text(
+        json.dumps(
+            dict(
+                protocolo="Triage intradia prop Lote 1 restantes SOLO DESC (< 2026-10-01), K68, K61, costos medidos, cero REP/HOLDOUT",
+                resultados=resumen,
+            ),
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    print("\nGuardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

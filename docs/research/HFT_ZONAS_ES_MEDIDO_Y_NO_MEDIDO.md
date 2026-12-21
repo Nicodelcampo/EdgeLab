@@ -2070,3 +2070,13 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-19):** IBS_INTL_AUTOCORR_20261219: IBS internacional con interruptor de autocorrelación negativa: no paga. `ibs_intl_autocorr_20261219/RESULTADO.md`. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
 - **NO MEDIDO:** Entrada de retroceso en los CFD internacionales. <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
 - **NO MEDIDO:** Interruptor sobre IBS de EE. UU. (ya confirmado sin él). <!-- cierre:IBS_INTL_AUTOCORR_20261219 -->
+- **MEDIDO (2026-12-20):** CRIPTO_ID17_VOL_RATIO_20261220: aceleración de volumen cripto con signo del retorno (sección cruzada semanal): fuerte en DESC, negativa en REP; NO_REPETIR. `cripto_id17_vol_ratio_20261220/RESULTADO.md`. <!-- cierre:CRIPTO_ID17_VOL_RATIO_20261220 -->
+- **NO MEDIDO:** Nada pendiente en esta familia. <!-- cierre:CRIPTO_ID17_VOL_RATIO_20261220 -->
+- **MEDIDO (2026-12-20):** MACRO_INTRADIA_LIMPIA7P_20261220: cartera intradía de 7 patas FOMC/VIX/IBS con stop fijo de 150 USD: no confirma en REP (p 0,248); dos de sus fechas FOMC no eran anuncios programados (K73). `macro_intradia_limpia7p_20261220/RESULTADO.md`. <!-- cierre:MACRO_INTRADIA_LIMPIA7P_20261220 -->
+- **NO MEDIDO:** Las cuatro patas NQ/YM/ES en datos nuevos. <!-- cierre:MACRO_INTRADIA_LIMPIA7P_20261220 -->
+- **MEDIDO (2026-12-20):** S2I_CAIDA_PREVIA_REP_20261220: IBS 18:05–15:55 y pre-FOMC intradía con stop 1,5 ATR: pista, no confirma (Simes 0,098); pre-FOMC en DESC baja a p 0,104 con el calendario corregido (K73). `s2i_caida_previa_rep_20261220/RESULTADO.md`. <!-- cierre:S2I_CAIDA_PREVIA_REP_20261220 -->
+- **NO MEDIDO:** Canasta IBS + pre-FOMC en datos nuevos. <!-- cierre:S2I_CAIDA_PREVIA_REP_20261220 -->
+- **MEDIDO (2026-12-21):** PINNING_QQQ_NQ_20261219: atracción de NQ por el strike de mayor interés abierto que vence ese día: no paga el costo ni supera al placebo. `pinning_qqq_nq_20261219/RESULTADO.md`. <!-- cierre:PINNING_QQQ_NQ_20261219 -->
+- **NO MEDIDO:** Pinning con volumen de opciones del día en vez de interés abierto de la víspera. <!-- cierre:PINNING_QQQ_NQ_20261219 -->
+- **MEDIDO (2026-12-21):** FRANKLIN_QQQ_20261219: Franklin separado por la estructura de plazo de la volatilidad de QQQ: diferencia no distinguible de cero. `franklin_qqq_20261219/RESULTADO.md`. <!-- cierre:FRANKLIN_QQQ_20261219 -->
+- **NO MEDIDO:** El mismo contraste en datos posteriores al forward de Franklin. <!-- cierre:FRANKLIN_QQQ_20261219 -->

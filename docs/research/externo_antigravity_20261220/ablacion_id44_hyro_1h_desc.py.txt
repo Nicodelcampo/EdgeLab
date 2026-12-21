@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Ablacion forense SOLO DESC (2022-2026) sobre ID44_FUND_DISP_SWITCH en HyroTrader 1H:
+Separa cuanto aporta la dispersion de funding (disp_f) frente al filtro BTC_20d > 0 y frente a disp_f invertida,
+mas stress sin-2024 y fraccion de dias en cada regimen (Combo / BTC+ETH / Cash).
+
+Aislamiento: cero escrituras en E:\\EdgeLab-rev1206 ni worktrees de Astra; cero REP/HOLDOUT.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+EDGELAB_ROOT = Path(r"E:\EdgeLab-rev1206")
+for _p in (str(EDGELAB_ROOT), str(EDGELAB_ROOT / "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+SCRATCH = Path(__file__).resolve().parent
+if str(SCRATCH) not in sys.path:
+    sys.path.insert(0, str(SCRATCH))
+
+from edgelab import holdout  # noqa: E402
+from edgelab.sdk.stats import sharpe_ic90_bloques  # noqa: E402
+from auditoria_cripto_finales_id20_21_44_46_desc import (  # noqa: E402
+    cargar_combo_y_pesos,
+    cargar_panel_1h_readonly,
+    cargar_paneles_ofi,
+    eval_hyro_1h,
+)
+
+OUT_JSON = SCRATCH / "ablacion_id44_hyro_1h_desc.json"
+
+
+def main() -> None:
+    pan = cargar_paneles_ofi()
+    C, QV, FUND = pan["C"], pan["QV"], pan["FUND"]
+    cb_pack = cargar_combo_y_pesos()
+    cb_d = cb_pack["S"]
+    dias = cb_d.index[
+        [holdout.a5_bloque(int(d.strftime("%Y%m%d"))) == "DESC" and pd.Timestamp("2022-01-01") <= d < pd.Timestamp("2026-10-01") for d in cb_d.index]
+    ].intersection(C.index)
+    cb_r = cb_d.loc[dias, "taker"]
+    cb_br = cb_d.loc[dias, "bruto"]
+
+    syms_cb = set(cb_pack["W1"].columns[(cb_pack["W1"].reindex(dias).abs().max() > 0)]) | set(
+        cb_pack["W4"].columns[(cb_pack["W4"][cb_pack["W4"].index.floor("D").isin(dias)].abs().max() > 0)]
+    ) | {"BTCUSDT", "ETHUSDT"}
+    K1, _ = cargar_panel_1h_readonly(dias, syms_cb)
+    t1 = K1["close"].index
+    d1 = t1.floor("D")
+    d4 = t1.floor("4h")
+    cols_1h = K1["close"].columns
+
+    w1_cb = cb_pack["W1"].reindex(index=d1, columns=cols_1h).fillna(0.0).to_numpy()
+    c1_cb = cb_pack["C1"].reindex(index=d1, columns=cols_1h).to_numpy()
+    w4_cb = cb_pack["W4"].reindex(index=d4, columns=cols_1h).fillna(0.0).to_numpy()
+    c4_cb = cb_pack["C4"].reindex(index=d4, columns=cols_1h).to_numpy()
+    prev4 = (cb_pack["q4"].groupby(cb_pack["q4"].index.floor("D")).cumsum() - cb_pack["q4"]).reindex(d4).fillna(0.0).to_numpy()
+    cost_cb = 0.5 * cb_pack["cf1"].reindex(d1).fillna(0.0).to_numpy() + 0.5 * cb_pack["cf4"].reindex(d4).fillna(0.0).to_numpy()
+    cl1, lo1, hi1 = K1["close"].to_numpy(), K1["low"].to_numpy(), K1["high"].to_numpy()
+
+    def _cam_cb(px_l, px_s):
+        r1 = np.where(w1_cb > 0, px_l / c1_cb - 1.0, px_s / c1_cb - 1.0)
+        r4 = np.where(w4_cb > 0, px_l / c4_cb - 1.0, px_s / c4_cb - 1.0)
+        return 0.5 * np.nansum(w1_cb * np.clip(r1, -0.95, 2.5), axis=1) + 0.5 * (np.nansum(w4_cb * np.clip(r4, -0.95, 2.5), axis=1) + prev4) + cost_cb
+
+    cb_1h_c = _cam_cb(cl1, cl1)
+    cb_1h_e = _cam_cb(lo1, hi1)
+
+    idx_btc, idx_eth = cols_1h.get_loc("BTCUSDT"), cols_1h.get_loc("ETHUSDT")
+    c_pb = C["BTCUSDT"].shift(1).reindex(d1).to_numpy()
+    c_pe = C["ETHUSDT"].shift(1).reindex(d1).to_numpy()
+    f_be_d = (0.5 * FUND["BTCUSDT"] + 0.5 * FUND["ETHUSDT"])
+    r_be = (0.5 * C["BTCUSDT"].pct_change(fill_method=None) + 0.5 * C["ETHUSDT"].pct_change(fill_method=None) - f_be_d).reindex(dias).fillna(0.0)
+    be_1h_c = 0.5 * (cl1[:, idx_btc] / c_pb - 1.0) + 0.5 * (cl1[:, idx_eth] / c_pe - 1.0) - f_be_d.reindex(d1).fillna(0.0).to_numpy()
+    be_1h_e = 0.5 * (lo1[:, idx_btc] / c_pb - 1.0) + 0.5 * (lo1[:, idx_eth] / c_pe - 1.0) - f_be_d.reindex(d1).fillna(0.0).to_numpy()
+
+    # Calcular disp_f30 y btc20 estrictamente K61 shift(1)
+    qv30_lag = QV.rolling(30, min_periods=15).mean().shift(1)
+    f7_lag = FUND.rolling(7, min_periods=5).mean().shift(1)
+    disp_f30 = pd.Series(np.nan, index=C.index)
+    for i in range(len(C)):
+        top30 = qv30_lag.iloc[i].dropna().sort_values(ascending=False).head(30).index
+        if len(top30) >= 15:
+            disp_f30.iloc[i] = float(f7_lag.iloc[i][top30].std(ddof=1))
+    p40 = disp_f30.rolling(180, min_periods=90).quantile(0.40)
+    p60 = disp_f30.rolling(180, min_periods=90).quantile(0.60)
+    btc20 = C["BTCUSDT"].pct_change(20, fill_method=None).shift(1)
+
+    def build_weights(mode: str) -> tuple[pd.Series, pd.Series]:
+        wc = pd.Series(0.0, index=C.index)
+        wb = pd.Series(0.0, index=C.index)
+        cc, cb_ = 1.0, 0.0
+        for i in range(len(C)):
+            if C.index[i].dayofweek == 0 and np.isfinite(btc20.iloc[i]):
+                up = btc20.iloc[i] > 0.0
+                if mode == "ID44_COMPLETA" and np.isfinite(disp_f30.iloc[i]) and np.isfinite(p60.iloc[i]):
+                    if disp_f30.iloc[i] >= p60.iloc[i]:
+                        cc, cb_ = 1.0, 0.0
+                    elif disp_f30.iloc[i] < p40.iloc[i]:
+                        cc, cb_ = 0.0, (1.0 if up else 0.0)
+                elif mode == "ABL_DISP_INVERTIDA" and np.isfinite(disp_f30.iloc[i]) and np.isfinite(p60.iloc[i]):
+                    if disp_f30.iloc[i] <= p40.iloc[i]:
+                        cc, cb_ = 1.0, 0.0
+                    elif disp_f30.iloc[i] > p60.iloc[i]:
+                        cc, cb_ = 0.0, (1.0 if up else 0.0)
+                elif mode == "ABL_50_COMBO_50_BTCTREND":
+                    cc, cb_ = 0.5, (0.5 if up else 0.0)
+                elif mode == "ABL_70_COMBO_30_BTCTREND":
+                    cc, cb_ = 0.7, (0.3 if up else 0.0)
+                elif mode == "ABL_SOLO_BTC_TREND_100":
+                    cc, cb_ = 0.0, (1.0 if up else 0.0)
+            wc.iloc[i], wb.iloc[i] = cc, cb_
+        return wc.reindex(dias).fillna(0.0), wb.reindex(dias).fillna(0.0)
+
+    out = []
+    for mode in ("ID44_COMPLETA", "ABL_DISP_INVERTIDA", "ABL_50_COMBO_50_BTCTREND", "ABL_70_COMBO_30_BTCTREND", "ABL_SOLO_BTC_TREND_100"):
+        wc, wb = build_weights(mode)
+        sw = 0.0010 * ((wc - wc.shift(1).fillna(0.0)).abs() + (wb - wb.shift(1).fillna(0.0)).abs())
+        sn = wc * cb_r + wb * r_be - sw
+        c1h = wc.reindex(d1).to_numpy() * cb_1h_c + wb.reindex(d1).to_numpy() * be_1h_c - sw.reindex(d1).to_numpy()
+        e1h = wc.reindex(d1).to_numpy() * cb_1h_e + wb.reindex(d1).to_numpy() * be_1h_e - sw.reindex(d1).to_numpy()
+        mn_c = np.minimum(pd.Series(c1h, index=d1).groupby(level=0).min().reindex(dias).fillna(0.0), np.minimum(sn, 0.0))
+        mn_e = np.minimum(pd.Series(e1h, index=d1).groupby(level=0).min().reindex(dias).fillna(0.0), mn_c)
+        bm = float((wc * cb_br + wb).mean())
+        rec = eval_hyro_1h(mode, sn, mn_c, mn_e, bm)
+        # Stress sin 2024 y distribucion de regimenes
+        sn_no24 = sn[sn.index.year != 2024]
+        m_no24 = sn_no24.groupby(sn_no24.index.strftime("%Y-%m")).sum().to_numpy(float)
+        sh_no24, _ = sharpe_ic90_bloques(m_no24, seed=20261220)
+        rec["sharpe_sin_2024"] = round(float(sh_no24), 3)
+        rec["pct_dias_combo"] = round(float((wc > 0.5).mean()), 3)
+        rec["pct_dias_btc"] = round(float((wb > 0).mean()), 3)
+        rec["pct_dias_cash"] = round(float(((wc == 0) & (wb == 0)).mean()), 3)
+        print(f"    -> {mode:26s} | sin24 Sh={sh_no24:.3f} | dias combo={rec['pct_dias_combo']:.2f} btc={rec['pct_dias_btc']:.2f} cash={rec['pct_dias_cash']:.2f}")
+        out.append(rec)
+
+    OUT_JSON.write_text(json.dumps(dict(protocolo="Ablacion forense ID44 HyroTrader 1H SOLO DESC 2022-2026", resultados=out), indent=2), encoding="utf-8")
+    print("Guardado:", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()

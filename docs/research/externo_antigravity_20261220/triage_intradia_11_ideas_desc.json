@@ -1,0 +1,1951 @@
+{
+  "protocolo": "Triage intradia prop SOLO DESC (< 2026-10-01), K68 empalmes excluidos, costos reales medidos (micros/estandar), cero REP/HOLDOUT",
+  "resultados": {
+    "ID53_IB_FAILED_DEFENSE": {
+      "ops": 355,
+      "ops_mes_aprox": 2.5,
+      "bruto_R": 0.0517,
+      "costo_R": 0.121,
+      "neto_R": -0.0693,
+      "neto_adv_R": -0.1089,
+      "win_rate": 0.414,
+      "hit_stop_pct": 0.42,
+      "t_mensual": -0.81,
+      "p_mensual": 0.794,
+      "sharpe_mensual": -0.235,
+      "ic90_sharpe": [
+        -0.67,
+        0.21
+      ],
+      "mdd_R": 10.39,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 102,
+          "bruto_R": 0.0812,
+          "costo_R": 0.1692,
+          "neto_R": -0.088,
+          "neto_adv_R": -0.1398,
+          "ratio_bruto_costo": 0.48
+        },
+        "2015_2021": {
+          "ops": 128,
+          "bruto_R": 0.1177,
+          "costo_R": 0.0988,
+          "neto_R": 0.0189,
+          "neto_adv_R": -0.0144,
+          "ratio_bruto_costo": 1.19
+        },
+        "2022_2026": {
+          "ops": 99,
+          "bruto_R": -0.1092,
+          "costo_R": 0.0462,
+          "neto_R": -0.1554,
+          "neto_adv_R": -0.1715,
+          "ratio_bruto_costo": -2.36
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 156,
+          "bruto_R": 0.116,
+          "neto_R": -0.0015
+        },
+        "corto": {
+          "ops": 199,
+          "bruto_R": 0.0014,
+          "neto_R": -0.1224
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 105,
+          "bruto_R": 0.1193,
+          "neto_R": -0.0246
+        },
+        "NQ": {
+          "ops": 94,
+          "bruto_R": -0.0024,
+          "neto_R": -0.1285
+        },
+        "RTY": {
+          "ops": 50,
+          "bruto_R": 0.2163,
+          "neto_R": 0.1532
+        },
+        "YM": {
+          "ops": 106,
+          "bruto_R": -0.0448,
+          "neto_R": -0.1659
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.092,
+        "R_NQ": 0.026,
+        "Z_NQ": -0.045,
+        "RQ5_NQ": 0.132,
+        "FR_NQ": -0.095,
+        "IBS_SES": 0.005
+      }
+    },
+    "ID53_CTRL_DIRECT_BO": {
+      "ops": 7318,
+      "ops_mes_aprox": 50.8,
+      "bruto_R": 0.0057,
+      "costo_R": 0.1539,
+      "neto_R": -0.1482,
+      "neto_adv_R": -0.1995,
+      "win_rate": 0.379,
+      "hit_stop_pct": 0.491,
+      "t_mensual": -5.92,
+      "p_mensual": 1.0,
+      "sharpe_mensual": -1.708,
+      "ic90_sharpe": [
+        -2.46,
+        -1.11
+      ],
+      "mdd_R": 275.64,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 2479,
+          "bruto_R": 0.0037,
+          "costo_R": 0.2302,
+          "neto_R": -0.2265,
+          "neto_adv_R": -0.3018,
+          "ratio_bruto_costo": 0.02
+        },
+        "2015_2021": {
+          "ops": 2669,
+          "bruto_R": -0.014,
+          "costo_R": 0.1379,
+          "neto_R": -0.1519,
+          "neto_adv_R": -0.1989,
+          "ratio_bruto_costo": -0.1
+        },
+        "2022_2026": {
+          "ops": 1943,
+          "bruto_R": 0.0459,
+          "costo_R": 0.0581,
+          "neto_R": -0.0122,
+          "neto_adv_R": -0.0323,
+          "ratio_bruto_costo": 0.79
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 3854,
+          "bruto_R": 0.0373,
+          "neto_R": -0.1207
+        },
+        "corto": {
+          "ops": 3464,
+          "bruto_R": -0.0296,
+          "neto_R": -0.1788
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 2199,
+          "bruto_R": -0.0042,
+          "neto_R": -0.2068
+        },
+        "NQ": {
+          "ops": 2109,
+          "bruto_R": 0.0467,
+          "neto_R": -0.0894
+        },
+        "RTY": {
+          "ops": 896,
+          "bruto_R": 0.0239,
+          "neto_R": -0.0444
+        },
+        "YM": {
+          "ops": 2114,
+          "bruto_R": -0.0327,
+          "neto_R": -0.1899
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.268,
+        "R_NQ": 0.219,
+        "Z_NQ": -0.012,
+        "RQ5_NQ": 0.357,
+        "FR_NQ": 0.226,
+        "IBS_SES": 0.044
+      }
+    },
+    "ID54_PURE_TREND_FADE": {
+      "ops": 1043,
+      "ops_mes_aprox": 7.6,
+      "bruto_R": 0.04,
+      "costo_R": 0.0228,
+      "neto_R": 0.0172,
+      "neto_adv_R": 0.0098,
+      "win_rate": 0.499,
+      "hit_stop_pct": 0.012,
+      "t_mensual": 1.01,
+      "p_mensual": 0.1514,
+      "sharpe_mensual": 0.298,
+      "ic90_sharpe": [
+        -0.19,
+        0.72
+      ],
+      "mdd_R": 3.45,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 377,
+          "bruto_R": 0.0425,
+          "costo_R": 0.0346,
+          "neto_R": 0.0079,
+          "neto_adv_R": -0.0032,
+          "ratio_bruto_costo": 1.23
+        },
+        "2015_2021": {
+          "ops": 356,
+          "bruto_R": 0.0599,
+          "costo_R": 0.0217,
+          "neto_R": 0.0382,
+          "neto_adv_R": 0.0309,
+          "ratio_bruto_costo": 2.76
+        },
+        "2022_2026": {
+          "ops": 304,
+          "bruto_R": 0.0146,
+          "costo_R": 0.0088,
+          "neto_R": 0.0059,
+          "neto_adv_R": 0.0029,
+          "ratio_bruto_costo": 1.67
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 485,
+          "bruto_R": 0.0781,
+          "neto_R": 0.0566
+        },
+        "corto": {
+          "ops": 558,
+          "bruto_R": 0.0069,
+          "neto_R": -0.017
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 290,
+          "bruto_R": 0.0616,
+          "neto_R": 0.0315
+        },
+        "NQ": {
+          "ops": 312,
+          "bruto_R": 0.0427,
+          "neto_R": 0.0214
+        },
+        "RTY": {
+          "ops": 143,
+          "bruto_R": -0.0002,
+          "neto_R": -0.0111
+        },
+        "YM": {
+          "ops": 298,
+          "bruto_R": 0.0354,
+          "neto_R": 0.0126
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.224,
+        "R_NQ": 0.122,
+        "Z_NQ": 0.052,
+        "RQ5_NQ": 0.194,
+        "FR_NQ": 0.552,
+        "IBS_SES": 0.675
+      }
+    },
+    "ID54_SIN_IBS": {
+      "ops": 660,
+      "ops_mes_aprox": 4.8,
+      "bruto_R": 0.0203,
+      "costo_R": 0.0239,
+      "neto_R": -0.0035,
+      "neto_adv_R": -0.0114,
+      "win_rate": 0.447,
+      "hit_stop_pct": 0.008,
+      "t_mensual": -0.19,
+      "p_mensual": 0.5627,
+      "sharpe_mensual": -0.055,
+      "ic90_sharpe": [
+        -0.55,
+        0.38
+      ],
+      "mdd_R": 2.91,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 232,
+          "bruto_R": 0.0355,
+          "costo_R": 0.0366,
+          "neto_R": -0.0012,
+          "neto_adv_R": -0.013,
+          "ratio_bruto_costo": 0.97
+        },
+        "2015_2021": {
+          "ops": 247,
+          "bruto_R": 0.04,
+          "costo_R": 0.0222,
+          "neto_R": 0.0177,
+          "neto_adv_R": 0.0102,
+          "ratio_bruto_costo": 1.8
+        },
+        "2022_2026": {
+          "ops": 176,
+          "bruto_R": -0.0257,
+          "costo_R": 0.0086,
+          "neto_R": -0.0342,
+          "neto_adv_R": -0.0371,
+          "ratio_bruto_costo": -2.99
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 102,
+          "bruto_R": 0.0941,
+          "neto_R": 0.0702
+        },
+        "corto": {
+          "ops": 558,
+          "bruto_R": 0.0069,
+          "neto_R": -0.017
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 178,
+          "bruto_R": 0.0491,
+          "neto_R": 0.0171
+        },
+        "NQ": {
+          "ops": 200,
+          "bruto_R": 0.0173,
+          "neto_R": -0.0047
+        },
+        "RTY": {
+          "ops": 92,
+          "bruto_R": -0.0341,
+          "neto_R": -0.0451
+        },
+        "YM": {
+          "ops": 190,
+          "bruto_R": 0.023,
+          "neto_R": -0.0015
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.296,
+        "R_NQ": 0.25,
+        "Z_NQ": -0.097,
+        "RQ5_NQ": 0.209,
+        "FR_NQ": 0.457,
+        "IBS_SES": 0.759
+      }
+    },
+    "ID54_CTRL_LOW_PUREZA": {
+      "ops": 1251,
+      "ops_mes_aprox": 9.1,
+      "bruto_R": -0.0015,
+      "costo_R": 0.0233,
+      "neto_R": -0.0248,
+      "neto_adv_R": -0.0325,
+      "win_rate": 0.467,
+      "hit_stop_pct": 0.029,
+      "t_mensual": -1.49,
+      "p_mensual": 0.9309,
+      "sharpe_mensual": -0.44,
+      "ic90_sharpe": [
+        -0.88,
+        0.01
+      ],
+      "mdd_R": 11.31,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 432,
+          "bruto_R": 0.0031,
+          "costo_R": 0.0368,
+          "neto_R": -0.0337,
+          "neto_adv_R": -0.0457,
+          "ratio_bruto_costo": 0.08
+        },
+        "2015_2021": {
+          "ops": 458,
+          "bruto_R": -0.0122,
+          "costo_R": 0.0219,
+          "neto_R": -0.0341,
+          "neto_adv_R": -0.0414,
+          "ratio_bruto_costo": -0.56
+        },
+        "2022_2026": {
+          "ops": 361,
+          "bruto_R": 0.0066,
+          "costo_R": 0.009,
+          "neto_R": -0.0024,
+          "neto_adv_R": -0.0055,
+          "ratio_bruto_costo": 0.73
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 630,
+          "bruto_R": -0.0067,
+          "neto_R": -0.0298
+        },
+        "corto": {
+          "ops": 621,
+          "bruto_R": 0.0038,
+          "neto_R": -0.0198
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 366,
+          "bruto_R": 0.0059,
+          "neto_R": -0.0242
+        },
+        "NQ": {
+          "ops": 377,
+          "bruto_R": -0.0048,
+          "neto_R": -0.0268
+        },
+        "RTY": {
+          "ops": 155,
+          "bruto_R": 0.0342,
+          "neto_R": 0.023
+        },
+        "YM": {
+          "ops": 353,
+          "bruto_R": -0.0214,
+          "neto_R": -0.0444
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.143,
+        "R_NQ": -0.048,
+        "Z_NQ": 0.062,
+        "RQ5_NQ": 0.005,
+        "FR_NQ": -0.248,
+        "IBS_SES": 0.483
+      }
+    },
+    "ID26_DISPERSION_SINGLE_LEG": {
+      "ops": 28,
+      "ops_mes_aprox": 0.5,
+      "bruto_R": 0.0468,
+      "costo_R": 0.0102,
+      "neto_R": 0.0365,
+      "neto_adv_R": 0.0332,
+      "win_rate": 0.5,
+      "hit_stop_pct": 0.0,
+      "t_mensual": 0.59,
+      "p_mensual": 0.2683,
+      "sharpe_mensual": 0.269,
+      "ic90_sharpe": [
+        -0.64,
+        1.01
+      ],
+      "mdd_R": 0.74,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 0
+        },
+        "2015_2021": {
+          "ops": 11,
+          "bruto_R": -0.1105,
+          "costo_R": 0.0127,
+          "neto_R": -0.1233,
+          "neto_adv_R": -0.1274,
+          "ratio_bruto_costo": -8.67
+        },
+        "2022_2026": {
+          "ops": 17,
+          "bruto_R": 0.1485,
+          "costo_R": 0.0086,
+          "neto_R": 0.1399,
+          "neto_adv_R": 0.1372,
+          "ratio_bruto_costo": 17.32
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 13,
+          "bruto_R": -0.0203,
+          "neto_R": -0.0301
+        },
+        "corto": {
+          "ops": 15,
+          "bruto_R": 0.1049,
+          "neto_R": 0.0943
+        }
+      },
+      "por_sym": {
+        "NQ": {
+          "ops": 9,
+          "bruto_R": 0.0013,
+          "neto_R": -0.0059
+        },
+        "RTY": {
+          "ops": 19,
+          "bruto_R": 0.0683,
+          "neto_R": 0.0566
+        }
+      },
+      "correlaciones_desc": {}
+    },
+    "ID26_DIAG_FADE_LIDER": {
+      "ops": 28,
+      "ops_mes_aprox": 0.5,
+      "bruto_R": -0.0514,
+      "costo_R": 0.0087,
+      "neto_R": -0.0601,
+      "neto_adv_R": -0.0627,
+      "win_rate": 0.321,
+      "hit_stop_pct": 0.0,
+      "t_mensual": -0.78,
+      "p_mensual": 0.7968,
+      "sharpe_mensual": -0.356,
+      "ic90_sharpe": [
+        -0.9,
+        0.36
+      ],
+      "mdd_R": 1.59,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 0
+        },
+        "2015_2021": {
+          "ops": 11,
+          "bruto_R": 0.0169,
+          "costo_R": 0.0109,
+          "neto_R": 0.006,
+          "neto_adv_R": 0.0029,
+          "ratio_bruto_costo": 1.55
+        },
+        "2022_2026": {
+          "ops": 17,
+          "bruto_R": -0.0956,
+          "costo_R": 0.0073,
+          "neto_R": -0.1029,
+          "neto_adv_R": -0.1051,
+          "ratio_bruto_costo": -13.13
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 15,
+          "bruto_R": -0.1138,
+          "neto_R": -0.1213
+        },
+        "corto": {
+          "ops": 13,
+          "bruto_R": 0.0206,
+          "neto_R": 0.0105
+        }
+      },
+      "por_sym": {
+        "NQ": {
+          "ops": 19,
+          "bruto_R": -0.0817,
+          "neto_R": -0.0889
+        },
+        "RTY": {
+          "ops": 9,
+          "bruto_R": 0.0125,
+          "neto_R": 0.0005
+        }
+      },
+      "correlaciones_desc": {}
+    },
+    "ID30_GLOBEX_SQUEEZE_BO": {
+      "ops": 733,
+      "ops_mes_aprox": 5.2,
+      "bruto_R": -0.0666,
+      "costo_R": 0.1416,
+      "neto_R": -0.2083,
+      "neto_adv_R": -0.2582,
+      "win_rate": 0.39,
+      "hit_stop_pct": 0.374,
+      "t_mensual": -4.23,
+      "p_mensual": 1.0,
+      "sharpe_mensual": -1.228,
+      "ic90_sharpe": [
+        -1.81,
+        -0.72
+      ],
+      "mdd_R": 52.35,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 220,
+          "bruto_R": -0.0183,
+          "costo_R": 0.2157,
+          "neto_R": -0.2339,
+          "neto_adv_R": -0.3076,
+          "ratio_bruto_costo": -0.08
+        },
+        "2015_2021": {
+          "ops": 274,
+          "bruto_R": -0.1561,
+          "costo_R": 0.1153,
+          "neto_R": -0.2714,
+          "neto_adv_R": -0.3131,
+          "ratio_bruto_costo": -1.35
+        },
+        "2022_2026": {
+          "ops": 179,
+          "bruto_R": 0.0286,
+          "costo_R": 0.05,
+          "neto_R": -0.0214,
+          "neto_adv_R": -0.0407,
+          "ratio_bruto_costo": 0.57
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 399,
+          "bruto_R": -0.0389,
+          "neto_R": -0.1818
+        },
+        "corto": {
+          "ops": 334,
+          "bruto_R": -0.0997,
+          "neto_R": -0.2399
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 277,
+          "bruto_R": -0.0679,
+          "neto_R": -0.2605
+        },
+        "NQ": {
+          "ops": 323,
+          "bruto_R": -0.041,
+          "neto_R": -0.1735
+        },
+        "RTY": {
+          "ops": 133,
+          "bruto_R": -0.1263,
+          "neto_R": -0.1839
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.332,
+        "R_NQ": 0.182,
+        "Z_NQ": 0.03,
+        "RQ5_NQ": 0.495,
+        "FR_NQ": 0.422,
+        "IBS_SES": 0.028
+      }
+    },
+    "ID30_CTRL_WIDE_GLOBEX": {
+      "ops": 2110,
+      "ops_mes_aprox": 14.7,
+      "bruto_R": 0.0113,
+      "costo_R": 0.0869,
+      "neto_R": -0.0756,
+      "neto_adv_R": -0.1081,
+      "win_rate": 0.435,
+      "hit_stop_pct": 0.378,
+      "t_mensual": -2.75,
+      "p_mensual": 0.9977,
+      "sharpe_mensual": -0.793,
+      "ic90_sharpe": [
+        -1.2,
+        -0.36
+      ],
+      "mdd_R": 57.0,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 672,
+          "bruto_R": 0.0373,
+          "costo_R": 0.1468,
+          "neto_R": -0.1095,
+          "neto_adv_R": -0.164,
+          "ratio_bruto_costo": 0.25
+        },
+        "2015_2021": {
+          "ops": 803,
+          "bruto_R": 0.0162,
+          "costo_R": 0.0753,
+          "neto_R": -0.0591,
+          "neto_adv_R": -0.0877,
+          "ratio_bruto_costo": 0.22
+        },
+        "2022_2026": {
+          "ops": 609,
+          "bruto_R": -0.0084,
+          "costo_R": 0.0295,
+          "neto_R": -0.0379,
+          "neto_adv_R": -0.049,
+          "ratio_bruto_costo": -0.28
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 1067,
+          "bruto_R": 0.0508,
+          "neto_R": -0.0387
+        },
+        "corto": {
+          "ops": 1043,
+          "bruto_R": -0.0291,
+          "neto_R": -0.1134
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 990,
+          "bruto_R": -0.0015,
+          "neto_R": -0.1193
+        },
+        "NQ": {
+          "ops": 778,
+          "bruto_R": 0.0218,
+          "neto_R": -0.0473
+        },
+        "RTY": {
+          "ops": 342,
+          "bruto_R": 0.0245,
+          "neto_R": -0.0136
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.205,
+        "R_NQ": 0.309,
+        "Z_NQ": -0.016,
+        "RQ5_NQ": 0.375,
+        "FR_NQ": 0.233,
+        "IBS_SES": 0.039
+      }
+    },
+    "ID31_MONDAY_HEDGE_UNWIND": {
+      "ops": 193,
+      "ops_mes_aprox": 1.8,
+      "bruto_R": 0.0218,
+      "costo_R": 0.02,
+      "neto_R": 0.0017,
+      "neto_adv_R": -0.005,
+      "win_rate": 0.482,
+      "hit_stop_pct": 0.01,
+      "t_mensual": 0.05,
+      "p_mensual": 0.482,
+      "sharpe_mensual": 0.015,
+      "ic90_sharpe": [
+        -0.62,
+        0.59
+      ],
+      "mdd_R": 2.25,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 40,
+          "bruto_R": -0.1327,
+          "costo_R": 0.0381,
+          "neto_R": -0.1707,
+          "neto_adv_R": -0.1831,
+          "ratio_bruto_costo": -3.48
+        },
+        "2015_2021": {
+          "ops": 76,
+          "bruto_R": 0.0992,
+          "costo_R": 0.0214,
+          "neto_R": 0.0778,
+          "neto_adv_R": 0.0705,
+          "ratio_bruto_costo": 4.63
+        },
+        "2022_2026": {
+          "ops": 77,
+          "bruto_R": 0.0255,
+          "costo_R": 0.0093,
+          "neto_R": 0.0162,
+          "neto_adv_R": 0.0131,
+          "ratio_bruto_costo": 2.75
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 193,
+          "bruto_R": 0.0218,
+          "neto_R": 0.0017
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 52,
+          "bruto_R": 0.0506,
+          "neto_R": 0.0225
+        },
+        "NQ": {
+          "ops": 55,
+          "bruto_R": 0.0144,
+          "neto_R": -0.002
+        },
+        "RTY": {
+          "ops": 34,
+          "bruto_R": -0.0293,
+          "neto_R": -0.0414
+        },
+        "YM": {
+          "ops": 52,
+          "bruto_R": 0.0342,
+          "neto_R": 0.0131
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.094,
+        "R_NQ": -0.077,
+        "Z_NQ": -0.105,
+        "RQ5_NQ": -0.162,
+        "FR_NQ": -0.244,
+        "IBS_SES": 0.734
+      }
+    },
+    "ID31_SIN_IBS": {
+      "ops": 82,
+      "ops_mes_aprox": 0.8,
+      "bruto_R": 0.0246,
+      "costo_R": 0.021,
+      "neto_R": 0.0037,
+      "neto_adv_R": -0.0033,
+      "win_rate": 0.524,
+      "hit_stop_pct": 0.012,
+      "t_mensual": 0.07,
+      "p_mensual": 0.4785,
+      "sharpe_mensual": 0.023,
+      "ic90_sharpe": [
+        -0.53,
+        0.68
+      ],
+      "mdd_R": 1.63,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 18,
+          "bruto_R": -0.1614,
+          "costo_R": 0.0388,
+          "neto_R": -0.2002,
+          "neto_adv_R": -0.2128,
+          "ratio_bruto_costo": -4.17
+        },
+        "2015_2021": {
+          "ops": 31,
+          "bruto_R": 0.0356,
+          "costo_R": 0.023,
+          "neto_R": 0.0125,
+          "neto_adv_R": 0.0047,
+          "ratio_bruto_costo": 1.55
+        },
+        "2022_2026": {
+          "ops": 33,
+          "bruto_R": 0.1159,
+          "costo_R": 0.0093,
+          "neto_R": 0.1065,
+          "neto_adv_R": 0.1034,
+          "ratio_bruto_costo": 12.4
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 82,
+          "bruto_R": 0.0246,
+          "neto_R": 0.0037
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 22,
+          "bruto_R": 0.0128,
+          "neto_R": -0.0169
+        },
+        "NQ": {
+          "ops": 25,
+          "bruto_R": 0.0243,
+          "neto_R": 0.0082
+        },
+        "RTY": {
+          "ops": 15,
+          "bruto_R": 0.0967,
+          "neto_R": 0.0849
+        },
+        "YM": {
+          "ops": 20,
+          "bruto_R": -0.0159,
+          "neto_R": -0.0402
+        }
+      },
+      "correlaciones_desc": {}
+    },
+    "ID31_CTRL_TUE_FRI": {
+      "ops": 749,
+      "ops_mes_aprox": 6.9,
+      "bruto_R": 0.0033,
+      "costo_R": 0.0197,
+      "neto_R": -0.0164,
+      "neto_adv_R": -0.023,
+      "win_rate": 0.521,
+      "hit_stop_pct": 0.021,
+      "t_mensual": -0.7,
+      "p_mensual": 0.7612,
+      "sharpe_mensual": -0.233,
+      "ic90_sharpe": [
+        -0.74,
+        0.31
+      ],
+      "mdd_R": 5.46,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 138,
+          "bruto_R": 0.0695,
+          "costo_R": 0.039,
+          "neto_R": 0.0305,
+          "neto_adv_R": 0.0178,
+          "ratio_bruto_costo": 1.78
+        },
+        "2015_2021": {
+          "ops": 333,
+          "bruto_R": 0.0084,
+          "costo_R": 0.0204,
+          "neto_R": -0.012,
+          "neto_adv_R": -0.0189,
+          "ratio_bruto_costo": 0.41
+        },
+        "2022_2026": {
+          "ops": 278,
+          "bruto_R": -0.0357,
+          "costo_R": 0.0094,
+          "neto_R": -0.045,
+          "neto_adv_R": -0.0482,
+          "ratio_bruto_costo": -3.81
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 749,
+          "bruto_R": 0.0033,
+          "neto_R": -0.0164
+        }
+      },
+      "por_sym": {
+        "ES": {
+          "ops": 188,
+          "bruto_R": 0.0239,
+          "neto_R": -0.0037
+        },
+        "NQ": {
+          "ops": 192,
+          "bruto_R": 0.0336,
+          "neto_R": 0.017
+        },
+        "RTY": {
+          "ops": 160,
+          "bruto_R": -0.0213,
+          "neto_R": -0.0335
+        },
+        "YM": {
+          "ops": 209,
+          "bruto_R": -0.0242,
+          "neto_R": -0.0456
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.02,
+        "R_NQ": -0.04,
+        "Z_NQ": 0.117,
+        "RQ5_NQ": -0.142,
+        "FR_NQ": -0.075,
+        "IBS_SES": 0.736
+      }
+    },
+    "ID27_CL_PIT_REASSERTION": {
+      "ops": 151,
+      "ops_mes_aprox": 1.2,
+      "bruto_R": 0.0034,
+      "costo_R": 0.018,
+      "neto_R": -0.0146,
+      "neto_adv_R": -0.0213,
+      "win_rate": 0.49,
+      "hit_stop_pct": 0.026,
+      "t_mensual": -0.51,
+      "p_mensual": 0.7046,
+      "sharpe_mensual": -0.159,
+      "ic90_sharpe": [
+        -0.62,
+        0.33
+      ],
+      "mdd_R": 5.18,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 52,
+          "bruto_R": 0.0036,
+          "costo_R": 0.0152,
+          "neto_R": -0.0116,
+          "neto_adv_R": -0.0173,
+          "ratio_bruto_costo": 0.24
+        },
+        "2015_2021": {
+          "ops": 58,
+          "bruto_R": -0.0281,
+          "costo_R": 0.0234,
+          "neto_R": -0.0515,
+          "neto_adv_R": -0.0602,
+          "ratio_bruto_costo": -1.2
+        },
+        "2022_2026": {
+          "ops": 41,
+          "bruto_R": 0.0477,
+          "costo_R": 0.0139,
+          "neto_R": 0.0338,
+          "neto_adv_R": 0.0286,
+          "ratio_bruto_costo": 3.43
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 73,
+          "bruto_R": -0.04,
+          "neto_R": -0.0587
+        },
+        "corto": {
+          "ops": 78,
+          "bruto_R": 0.044,
+          "neto_R": 0.0267
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 151,
+          "bruto_R": 0.0034,
+          "neto_R": -0.0146
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.022,
+        "R_NQ": -0.178,
+        "Z_NQ": 0.038,
+        "RQ5_NQ": -0.096,
+        "FR_NQ": -0.152,
+        "IBS_SES": -0.076
+      }
+    },
+    "ID27_SIN_MIE": {
+      "ops": 125,
+      "ops_mes_aprox": 1.0,
+      "bruto_R": 0.0093,
+      "costo_R": 0.0179,
+      "neto_R": -0.0086,
+      "neto_adv_R": -0.0153,
+      "win_rate": 0.48,
+      "hit_stop_pct": 0.024,
+      "t_mensual": -0.3,
+      "p_mensual": 0.6249,
+      "sharpe_mensual": -0.093,
+      "ic90_sharpe": [
+        -0.55,
+        0.4
+      ],
+      "mdd_R": 3.76,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 44,
+          "bruto_R": -0.0042,
+          "costo_R": 0.015,
+          "neto_R": -0.0191,
+          "neto_adv_R": -0.0247,
+          "ratio_bruto_costo": -0.28
+        },
+        "2015_2021": {
+          "ops": 49,
+          "bruto_R": -0.0117,
+          "costo_R": 0.0235,
+          "neto_R": -0.0352,
+          "neto_adv_R": -0.044,
+          "ratio_bruto_costo": -0.5
+        },
+        "2022_2026": {
+          "ops": 32,
+          "bruto_R": 0.0601,
+          "costo_R": 0.0135,
+          "neto_R": 0.0465,
+          "neto_adv_R": 0.0415,
+          "ratio_bruto_costo": 4.44
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 65,
+          "bruto_R": -0.0316,
+          "neto_R": -0.0502
+        },
+        "corto": {
+          "ops": 60,
+          "bruto_R": 0.0536,
+          "neto_R": 0.0364
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 125,
+          "bruto_R": 0.0093,
+          "neto_R": -0.0086
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.138,
+        "R_NQ": -0.202,
+        "Z_NQ": 0.034,
+        "RQ5_NQ": -0.152,
+        "FR_NQ": -0.159,
+        "IBS_SES": 0.013
+      }
+    },
+    "ID60_CL_MORNING_IMBAL": {
+      "ops": 313,
+      "ops_mes_aprox": 2.5,
+      "bruto_R": 0.0329,
+      "costo_R": 0.0228,
+      "neto_R": 0.0101,
+      "neto_adv_R": 0.0016,
+      "win_rate": 0.508,
+      "hit_stop_pct": 0.006,
+      "t_mensual": 0.57,
+      "p_mensual": 0.2692,
+      "sharpe_mensual": 0.178,
+      "ic90_sharpe": [
+        -0.38,
+        0.68
+      ],
+      "mdd_R": 5.1,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 95,
+          "bruto_R": 0.079,
+          "costo_R": 0.0204,
+          "neto_R": 0.0587,
+          "neto_adv_R": 0.051,
+          "ratio_bruto_costo": 3.88
+        },
+        "2015_2021": {
+          "ops": 140,
+          "bruto_R": 0.0019,
+          "costo_R": 0.0266,
+          "neto_R": -0.0247,
+          "neto_adv_R": -0.0347,
+          "ratio_bruto_costo": 0.07
+        },
+        "2022_2026": {
+          "ops": 78,
+          "bruto_R": 0.0325,
+          "costo_R": 0.019,
+          "neto_R": 0.0135,
+          "neto_adv_R": 0.0064,
+          "ratio_bruto_costo": 1.71
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 157,
+          "bruto_R": 0.0379,
+          "neto_R": 0.0152
+        },
+        "corto": {
+          "ops": 156,
+          "bruto_R": 0.0279,
+          "neto_R": 0.0049
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 313,
+          "bruto_R": 0.0329,
+          "neto_R": 0.0101
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.097,
+        "R_NQ": -0.104,
+        "Z_NQ": 0.009,
+        "RQ5_NQ": 0.036,
+        "FR_NQ": -0.007,
+        "IBS_SES": -0.343
+      }
+    },
+    "ID60_CTRL_NEUTRO": {
+      "ops": 165,
+      "ops_mes_aprox": 1.3,
+      "bruto_R": 0.0094,
+      "costo_R": 0.022,
+      "neto_R": -0.0126,
+      "neto_adv_R": -0.0209,
+      "win_rate": 0.509,
+      "hit_stop_pct": 0.018,
+      "t_mensual": -0.47,
+      "p_mensual": 0.6798,
+      "sharpe_mensual": -0.146,
+      "ic90_sharpe": [
+        -0.66,
+        0.39
+      ],
+      "mdd_R": 5.48,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 68,
+          "bruto_R": -0.0129,
+          "costo_R": 0.0197,
+          "neto_R": -0.0326,
+          "neto_adv_R": -0.04,
+          "ratio_bruto_costo": -0.66
+        },
+        "2015_2021": {
+          "ops": 55,
+          "bruto_R": 0.0757,
+          "costo_R": 0.0278,
+          "neto_R": 0.0479,
+          "neto_adv_R": 0.0376,
+          "ratio_bruto_costo": 2.73
+        },
+        "2022_2026": {
+          "ops": 42,
+          "bruto_R": -0.0412,
+          "costo_R": 0.0183,
+          "neto_R": -0.0595,
+          "neto_adv_R": -0.0664,
+          "ratio_bruto_costo": -2.24
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 88,
+          "bruto_R": -0.0334,
+          "neto_R": -0.0548
+        },
+        "corto": {
+          "ops": 77,
+          "bruto_R": 0.0584,
+          "neto_R": 0.0356
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 165,
+          "bruto_R": 0.0094,
+          "neto_R": -0.0126
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.169,
+        "R_NQ": 0.143,
+        "Z_NQ": 0.014,
+        "RQ5_NQ": 0.265,
+        "FR_NQ": 0.015,
+        "IBS_SES": -0.189
+      }
+    },
+    "ID28_TREASURY_POST1300": {
+      "ops": 481,
+      "ops_mes_aprox": 3.4,
+      "bruto_R": -0.0283,
+      "costo_R": 0.0848,
+      "neto_R": -0.1131,
+      "neto_adv_R": -0.1673,
+      "win_rate": 0.285,
+      "hit_stop_pct": 0.015,
+      "t_mensual": -6.14,
+      "p_mensual": 1.0,
+      "sharpe_mensual": -1.778,
+      "ic90_sharpe": [
+        -2.19,
+        -1.42
+      ],
+      "mdd_R": 27.24,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 147,
+          "bruto_R": -0.0927,
+          "costo_R": 0.0779,
+          "neto_R": -0.1706,
+          "neto_adv_R": -0.2202,
+          "ratio_bruto_costo": -1.19
+        },
+        "2015_2021": {
+          "ops": 194,
+          "bruto_R": 0.015,
+          "costo_R": 0.0899,
+          "neto_R": -0.0748,
+          "neto_adv_R": -0.1322,
+          "ratio_bruto_costo": 0.17
+        },
+        "2022_2026": {
+          "ops": 122,
+          "bruto_R": -0.0417,
+          "costo_R": 0.0794,
+          "neto_R": -0.1211,
+          "neto_adv_R": -0.172,
+          "ratio_bruto_costo": -0.53
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 481,
+          "bruto_R": -0.0283,
+          "neto_R": -0.1131
+        }
+      },
+      "por_sym": {
+        "ZB": {
+          "ops": 222,
+          "bruto_R": -0.0209,
+          "neto_R": -0.1001
+        },
+        "ZN": {
+          "ops": 259,
+          "bruto_R": -0.0346,
+          "neto_R": -0.1243
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.028,
+        "R_NQ": 0.095,
+        "Z_NQ": 0.079,
+        "RQ5_NQ": -0.002,
+        "FR_NQ": 0.091,
+        "IBS_SES": -0.153
+      }
+    },
+    "ID28_CTRL_SUBA_AM_SHORT": {
+      "ops": 459,
+      "ops_mes_aprox": 3.2,
+      "bruto_R": -0.0151,
+      "costo_R": 0.0833,
+      "neto_R": -0.0985,
+      "neto_adv_R": -0.1517,
+      "win_rate": 0.283,
+      "hit_stop_pct": 0.015,
+      "t_mensual": -5.94,
+      "p_mensual": 1.0,
+      "sharpe_mensual": -1.726,
+      "ic90_sharpe": [
+        -2.21,
+        -1.3
+      ],
+      "mdd_R": 22.7,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 161,
+          "bruto_R": -0.0211,
+          "costo_R": 0.0785,
+          "neto_R": -0.0996,
+          "neto_adv_R": -0.1496,
+          "ratio_bruto_costo": -0.27
+        },
+        "2015_2021": {
+          "ops": 158,
+          "bruto_R": -0.0085,
+          "costo_R": 0.091,
+          "neto_R": -0.0996,
+          "neto_adv_R": -0.1577,
+          "ratio_bruto_costo": -0.09
+        },
+        "2022_2026": {
+          "ops": 130,
+          "bruto_R": -0.0166,
+          "costo_R": 0.0769,
+          "neto_R": -0.0936,
+          "neto_adv_R": -0.1428,
+          "ratio_bruto_costo": -0.22
+        }
+      },
+      "por_lado": {
+        "corto": {
+          "ops": 459,
+          "bruto_R": -0.0151,
+          "neto_R": -0.0985
+        }
+      },
+      "por_sym": {
+        "ZB": {
+          "ops": 207,
+          "bruto_R": -0.0181,
+          "neto_R": -0.0971
+        },
+        "ZN": {
+          "ops": 252,
+          "bruto_R": -0.0127,
+          "neto_R": -0.0997
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.102,
+        "R_NQ": 0.053,
+        "Z_NQ": -0.006,
+        "RQ5_NQ": -0.02,
+        "FR_NQ": -0.061,
+        "IBS_SES": 0.091
+      }
+    },
+    "ID28_CTRL_SUBA_AM_LONG": {
+      "ops": 459,
+      "ops_mes_aprox": 3.2,
+      "bruto_R": 0.0067,
+      "costo_R": 0.0833,
+      "neto_R": -0.0766,
+      "neto_adv_R": -0.1298,
+      "win_rate": 0.325,
+      "hit_stop_pct": 0.004,
+      "t_mensual": -5.32,
+      "p_mensual": 1.0,
+      "sharpe_mensual": -1.547,
+      "ic90_sharpe": [
+        -2.1,
+        -1.11
+      ],
+      "mdd_R": 17.6,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 161,
+          "bruto_R": 0.0155,
+          "costo_R": 0.0785,
+          "neto_R": -0.063,
+          "neto_adv_R": -0.113,
+          "ratio_bruto_costo": 0.2
+        },
+        "2015_2021": {
+          "ops": 158,
+          "bruto_R": -0.0068,
+          "costo_R": 0.091,
+          "neto_R": -0.0979,
+          "neto_adv_R": -0.156,
+          "ratio_bruto_costo": -0.07
+        },
+        "2022_2026": {
+          "ops": 130,
+          "bruto_R": 0.0126,
+          "costo_R": 0.0769,
+          "neto_R": -0.0643,
+          "neto_adv_R": -0.1136,
+          "ratio_bruto_costo": 0.16
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 459,
+          "bruto_R": 0.0067,
+          "neto_R": -0.0766
+        }
+      },
+      "por_sym": {
+        "ZB": {
+          "ops": 207,
+          "bruto_R": 0.011,
+          "neto_R": -0.068
+        },
+        "ZN": {
+          "ops": 252,
+          "bruto_R": 0.0033,
+          "neto_R": -0.0837
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.089,
+        "R_NQ": -0.097,
+        "Z_NQ": 0.015,
+        "RQ5_NQ": 0.039,
+        "FR_NQ": 0.072,
+        "IBS_SES": -0.078
+      }
+    },
+    "ID59_FX_0830_CONT": {
+      "ops": 181,
+      "ops_mes_aprox": 1.3,
+      "bruto_R": -0.0349,
+      "costo_R": 0.0249,
+      "neto_R": -0.0598,
+      "neto_adv_R": -0.0721,
+      "win_rate": 0.475,
+      "hit_stop_pct": 0.072,
+      "t_mensual": -1.37,
+      "p_mensual": 0.9123,
+      "sharpe_mensual": -0.397,
+      "ic90_sharpe": [
+        -0.85,
+        0.03
+      ],
+      "mdd_R": 6.55,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 52,
+          "bruto_R": 0.0311,
+          "costo_R": 0.0212,
+          "neto_R": 0.0099,
+          "neto_adv_R": -0.0006,
+          "ratio_bruto_costo": 1.47
+        },
+        "2015_2021": {
+          "ops": 62,
+          "bruto_R": -0.0919,
+          "costo_R": 0.0244,
+          "neto_R": -0.1163,
+          "neto_adv_R": -0.1284,
+          "ratio_bruto_costo": -3.76
+        },
+        "2022_2026": {
+          "ops": 56,
+          "bruto_R": -0.0431,
+          "costo_R": 0.0299,
+          "neto_R": -0.0731,
+          "neto_adv_R": -0.088,
+          "ratio_bruto_costo": -1.44
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 98,
+          "bruto_R": -0.0024,
+          "neto_R": -0.0276
+        },
+        "corto": {
+          "ops": 83,
+          "bruto_R": -0.0732,
+          "neto_R": -0.0977
+        }
+      },
+      "por_sym": {
+        "6B": {
+          "ops": 63,
+          "bruto_R": -0.0328,
+          "neto_R": -0.0645
+        },
+        "6E": {
+          "ops": 118,
+          "bruto_R": -0.036,
+          "neto_R": -0.0572
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": -0.121,
+        "R_NQ": 0.053,
+        "Z_NQ": -0.344,
+        "RQ5_NQ": 0.029,
+        "FR_NQ": 0.061,
+        "IBS_SES": -0.002
+      }
+    },
+    "ID59_CTRL_1100": {
+      "ops": 19,
+      "ops_mes_aprox": 0.1,
+      "bruto_R": -0.0274,
+      "costo_R": 0.0234,
+      "neto_R": -0.0508,
+      "neto_adv_R": -0.0624,
+      "win_rate": 0.263,
+      "hit_stop_pct": 0.0,
+      "t_mensual": -0.57,
+      "p_mensual": 0.7092,
+      "sharpe_mensual": -0.173,
+      "ic90_sharpe": [
+        -0.89,
+        0.24
+      ],
+      "mdd_R": 0.92,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 8,
+          "bruto_R": -0.0787,
+          "costo_R": 0.0156,
+          "neto_R": -0.0942,
+          "neto_adv_R": -0.1019,
+          "ratio_bruto_costo": -5.05
+        },
+        "2015_2021": {
+          "ops": 5,
+          "bruto_R": -0.1468,
+          "costo_R": 0.0321,
+          "neto_R": -0.179,
+          "neto_adv_R": -0.195,
+          "ratio_bruto_costo": -4.57
+        },
+        "2022_2026": {
+          "ops": 6,
+          "bruto_R": 0.1405,
+          "costo_R": 0.0264,
+          "neto_R": 0.1141,
+          "neto_adv_R": 0.101,
+          "ratio_bruto_costo": 5.32
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 9,
+          "bruto_R": -0.0232,
+          "neto_R": -0.0461
+        },
+        "corto": {
+          "ops": 10,
+          "bruto_R": -0.0312,
+          "neto_R": -0.0549
+        }
+      },
+      "por_sym": {
+        "6B": {
+          "ops": 7,
+          "bruto_R": -0.0477,
+          "neto_R": -0.077
+        },
+        "6E": {
+          "ops": 12,
+          "bruto_R": -0.0156,
+          "neto_R": -0.0354
+        }
+      },
+      "correlaciones_desc": {}
+    },
+    "ID29_EUR_TO_COMMOD": {
+      "ops": 733,
+      "ops_mes_aprox": 5.7,
+      "bruto_R": 0.0184,
+      "costo_R": 0.0245,
+      "neto_R": -0.0061,
+      "neto_adv_R": -0.0158,
+      "win_rate": 0.49,
+      "hit_stop_pct": 0.022,
+      "t_mensual": -0.28,
+      "p_mensual": 0.6139,
+      "sharpe_mensual": -0.085,
+      "ic90_sharpe": [
+        -0.54,
+        0.36
+      ],
+      "mdd_R": 4.9,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 226,
+          "bruto_R": -0.0381,
+          "costo_R": 0.0233,
+          "neto_R": -0.0614,
+          "neto_adv_R": -0.0703,
+          "ratio_bruto_costo": -1.64
+        },
+        "2015_2021": {
+          "ops": 303,
+          "bruto_R": 0.0528,
+          "costo_R": 0.0312,
+          "neto_R": 0.0216,
+          "neto_adv_R": 0.0092,
+          "ratio_bruto_costo": 1.69
+        },
+        "2022_2026": {
+          "ops": 204,
+          "bruto_R": 0.03,
+          "costo_R": 0.0161,
+          "neto_R": 0.0139,
+          "neto_adv_R": 0.0075,
+          "ratio_bruto_costo": 1.87
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 300,
+          "bruto_R": -0.0451,
+          "neto_R": -0.0693
+        },
+        "corto": {
+          "ops": 433,
+          "bruto_R": 0.0624,
+          "neto_R": 0.0376
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 181,
+          "bruto_R": 0.0493,
+          "neto_R": 0.0306
+        },
+        "GC": {
+          "ops": 193,
+          "bruto_R": 0.0017,
+          "neto_R": -0.0221
+        },
+        "HG": {
+          "ops": 160,
+          "bruto_R": 0.0181,
+          "neto_R": -0.0058
+        },
+        "SI": {
+          "ops": 199,
+          "bruto_R": 0.0068,
+          "neto_R": -0.0244
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.132,
+        "R_NQ": -0.034,
+        "Z_NQ": 0.006,
+        "RQ5_NQ": 0.062,
+        "FR_NQ": 0.405,
+        "IBS_SES": -0.033
+      }
+    },
+    "ID29_SOLO_REZAGADOS": {
+      "ops": 668,
+      "ops_mes_aprox": 5.2,
+      "bruto_R": 0.0149,
+      "costo_R": 0.0248,
+      "neto_R": -0.0098,
+      "neto_adv_R": -0.0196,
+      "win_rate": 0.491,
+      "hit_stop_pct": 0.019,
+      "t_mensual": -0.43,
+      "p_mensual": 0.6695,
+      "sharpe_mensual": -0.13,
+      "ic90_sharpe": [
+        -0.6,
+        0.36
+      ],
+      "mdd_R": 5.24,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 210,
+          "bruto_R": -0.0402,
+          "costo_R": 0.0233,
+          "neto_R": -0.0635,
+          "neto_adv_R": -0.0725,
+          "ratio_bruto_costo": -1.72
+        },
+        "2015_2021": {
+          "ops": 275,
+          "bruto_R": 0.0484,
+          "costo_R": 0.0316,
+          "neto_R": 0.0167,
+          "neto_adv_R": 0.0041,
+          "ratio_bruto_costo": 1.53
+        },
+        "2022_2026": {
+          "ops": 183,
+          "bruto_R": 0.0279,
+          "costo_R": 0.0161,
+          "neto_R": 0.0119,
+          "neto_adv_R": 0.0055,
+          "ratio_bruto_costo": 1.74
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 272,
+          "bruto_R": -0.0398,
+          "neto_R": -0.0642
+        },
+        "corto": {
+          "ops": 396,
+          "bruto_R": 0.0525,
+          "neto_R": 0.0275
+        }
+      },
+      "por_sym": {
+        "CL": {
+          "ops": 173,
+          "bruto_R": 0.0547,
+          "neto_R": 0.0358
+        },
+        "GC": {
+          "ops": 166,
+          "bruto_R": -0.0244,
+          "neto_R": -0.0482
+        },
+        "HG": {
+          "ops": 145,
+          "bruto_R": 0.0256,
+          "neto_R": 0.0014
+        },
+        "SI": {
+          "ops": 184,
+          "bruto_R": 0.0046,
+          "neto_R": -0.0269
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.104,
+        "R_NQ": -0.034,
+        "Z_NQ": 0.011,
+        "RQ5_NQ": 0.067,
+        "FR_NQ": 0.296,
+        "IBS_SES": 0.014
+      }
+    },
+    "ID61_GC_TO_SI_HG": {
+      "ops": 98,
+      "ops_mes_aprox": 0.8,
+      "bruto_R": -0.0202,
+      "costo_R": 0.025,
+      "neto_R": -0.0452,
+      "neto_adv_R": -0.0567,
+      "win_rate": 0.469,
+      "hit_stop_pct": 0.01,
+      "t_mensual": -1.4,
+      "p_mensual": 0.9188,
+      "sharpe_mensual": -0.44,
+      "ic90_sharpe": [
+        -0.99,
+        0.1
+      ],
+      "mdd_R": 2.67,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 23,
+          "bruto_R": -0.0589,
+          "costo_R": 0.0272,
+          "neto_R": -0.0861,
+          "neto_adv_R": -0.0984,
+          "ratio_bruto_costo": -2.16
+        },
+        "2015_2021": {
+          "ops": 51,
+          "bruto_R": -0.0024,
+          "costo_R": 0.0276,
+          "neto_R": -0.0299,
+          "neto_adv_R": -0.0426,
+          "ratio_bruto_costo": -0.09
+        },
+        "2022_2026": {
+          "ops": 24,
+          "bruto_R": -0.0209,
+          "costo_R": 0.0176,
+          "neto_R": -0.0385,
+          "neto_adv_R": -0.0465,
+          "ratio_bruto_costo": -1.19
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 39,
+          "bruto_R": -0.089,
+          "neto_R": -0.1141
+        },
+        "corto": {
+          "ops": 59,
+          "bruto_R": 0.0254,
+          "neto_R": 0.0003
+        }
+      },
+      "por_sym": {
+        "HG": {
+          "ops": 82,
+          "bruto_R": -0.021,
+          "neto_R": -0.0456
+        },
+        "SI": {
+          "ops": 16,
+          "bruto_R": -0.0157,
+          "neto_R": -0.0432
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.061,
+        "R_NQ": 0.307,
+        "Z_NQ": -0.111,
+        "RQ5_NQ": -0.028,
+        "FR_NQ": -0.015
+      }
+    },
+    "ID61_CTRL_YA_MOVIDO": {
+      "ops": 238,
+      "ops_mes_aprox": 1.9,
+      "bruto_R": 0.0337,
+      "costo_R": 0.0285,
+      "neto_R": 0.0053,
+      "neto_adv_R": -0.0074,
+      "win_rate": 0.5,
+      "hit_stop_pct": 0.017,
+      "t_mensual": 0.2,
+      "p_mensual": 0.4234,
+      "sharpe_mensual": 0.061,
+      "ic90_sharpe": [
+        -0.42,
+        0.59
+      ],
+      "mdd_R": 2.76,
+      "pasa_puerta_desc": false,
+      "epocas": {
+        "2007_2014": {
+          "ops": 73,
+          "bruto_R": 0.042,
+          "costo_R": 0.025,
+          "neto_R": 0.017,
+          "neto_adv_R": 0.0059,
+          "ratio_bruto_costo": 1.68
+        },
+        "2015_2021": {
+          "ops": 106,
+          "bruto_R": 0.0687,
+          "costo_R": 0.0369,
+          "neto_R": 0.0317,
+          "neto_adv_R": 0.0153,
+          "ratio_bruto_costo": 1.86
+        },
+        "2022_2026": {
+          "ops": 59,
+          "bruto_R": -0.0391,
+          "costo_R": 0.0177,
+          "neto_R": -0.0568,
+          "neto_adv_R": -0.0647,
+          "ratio_bruto_costo": -2.22
+        }
+      },
+      "por_lado": {
+        "largo": {
+          "ops": 101,
+          "bruto_R": 0.0359,
+          "neto_R": 0.0054
+        },
+        "corto": {
+          "ops": 137,
+          "bruto_R": 0.0321,
+          "neto_R": 0.0051
+        }
+      },
+      "por_sym": {
+        "HG": {
+          "ops": 69,
+          "bruto_R": 0.0031,
+          "neto_R": -0.019
+        },
+        "SI": {
+          "ops": 169,
+          "bruto_R": 0.0463,
+          "neto_R": 0.0151
+        }
+      },
+      "correlaciones_desc": {
+        "T_NQ": 0.039,
+        "R_NQ": 0.115,
+        "Z_NQ": -0.284,
+        "RQ5_NQ": -0.098,
+        "FR_NQ": 0.092,
+        "IBS_SES": 0.02
+      }
+    }
+  }
+}
