@@ -95,3 +95,19 @@ def test_iv_nasdaq_usa_la_vispera(monkeypatch):
 def test_prima_iv_no_mira_el_dia(monkeypatch):
     M = _mercado(300); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(9); c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t); M.S = pd.DataFrame(dict(c16=100 + r.normal(0, 1, len(t)).cumsum()), index=M.ses); monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.prima_iv(M)["activa"]
     k = 260; M.S.iloc[k:, M.S.columns.get_loc("c16")] *= 1.2; b = Q.prima_iv(M)["activa"]; assert a[:k].any() and (b[:k + 1] == a[:k + 1]).all() and (b != a).any()
+
+
+def test_desvio_60_40_y_caida_fuerte_usan_la_vispera(monkeypatch):
+    M = _mercado(400); r = np.random.default_rng(4); n = len(M.ses)
+    T = {k: pd.DataFrame(dict(fecha=M.ses, c16=100 * np.exp(r.normal(0, s, n).cumsum()), contigua=np.r_[False, np.ones(n - 1, bool)], empalme=False)) for k, s in (("ES", 0.01), ("ZN", 0.003))}
+    M.S = T["ES"].set_index("fecha"); monkeypatch.setattr(Q, "cargar_sesiones_nt8", lambda k, b: T[k].copy()); k = 350
+    def medir():
+        Q._desvio_60_40.cache_clear(); return [f(M, **p) for f, p in ((Q.rebalanceo_60_40, {}), (Q.caida_fuerte, {}), (Q.caida_fuerte, dict(propia=True)))]
+    a = medir(); T["ES"].loc[k:, "c16"] *= 1.1; b = medir(); Q._desvio_60_40.cache_clear()
+    for x, y in zip(a, b): assert x["activa"][:k].any() and all((x[c][:k + 1] == y[c][:k + 1]).all() for c in ("activa", "valida", "lado"))
+    c = T["ES"].c16.to_numpy(); i = np.flatnonzero(b[1]["activa"]); assert (c[i - 1] < c[i - 2]).all()
+
+
+def test_sorpresa_de_miedo_no_mira_el_dia(monkeypatch):
+    M = _mercado(400); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(5); c = pd.DataFrame({v: 15 * np.exp(r.normal(0, 0.05, len(t)).cumsum() / 5) for v in Q.IV.values()}, index=t)
+    monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.sorpresa_de_miedo(M)["activa"]; k = 350; c.iloc[k:] *= 1.5; b = Q.sorpresa_de_miedo(M)["activa"]; assert a[:k].any() and (a[:k + 1] == b[:k + 1]).all()

@@ -1,0 +1,251 @@
+{
+ "pregunta": "Comprar tras una caída fuerte de ES contra ZN: ¿cuánto pone la caída, cuánto el bono, cuánto queda fuera de IBS y cuánto suma a las otras tres señales?",
+ "senales": [
+  {
+   "id": "SOLO_ACCIONES",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "acciones"
+   }
+  },
+  {
+   "id": "SOLO_BONOS",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "bonos"
+   }
+  },
+  {
+   "id": "REFUGIO_P50",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.5
+   }
+  },
+  {
+   "id": "REFUGIO_P80",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.8
+   }
+  },
+  {
+   "id": "REFUGIO_SIN_IBS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   }
+  },
+  {
+   "id": "IBS_SIN_REFUGIO",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10"
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "IBS_Y_REFUGIO",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   }
+  },
+  {
+   "id": "ACCIONES_SIN_REFUGIO",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "REFUGIO_SIN_ACCIONES",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "REFUGIO_SIN_LAS_TRES",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "CUATRO",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "CUATRO_AL_MENOS_2",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   }
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ]
+ },
+ "variantes": {
+  "SIN": {},
+  "ST15": {
+   "stop_atr": 1.5
+  }
+ }
+}

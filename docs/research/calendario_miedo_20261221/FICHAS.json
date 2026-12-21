@@ -1,0 +1,165 @@
+{
+ "pregunta": "¿Pagan la sorpresa de miedo, la noche previa a un dato con el VIX subiendo y el tercer viernes?",
+ "fichas": [
+  {
+   "id": "VIERNES3_NOCHE",
+   "senal": "TERCER_VIERNES",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "09:25"
+   ]
+  },
+  {
+   "id": "VIERNES3_VENTA_MANANA",
+   "senal": "TERCER_VIERNES",
+   "parametros": {
+    "lado": -1
+   },
+   "ventana": [
+    "09:31",
+    "12:00"
+   ]
+  },
+  {
+   "id": "PREDATO_EMPLEO_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "NFP_EMPLOYMENT_SITUATION"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ]
+  },
+  {
+   "id": "PREDATO_EMPLEO_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "NFP_EMPLOYMENT_SITUATION"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ]
+  },
+  {
+   "id": "PREDATO_ISM_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "ISM_MANUFACTURING_PMI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "09:55"
+   ]
+  },
+  {
+   "id": "PREDATO_ISM_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "ISM_MANUFACTURING_PMI"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "09:55"
+   ]
+  },
+  {
+   "id": "PREDATO_CPI_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ]
+  },
+  {
+   "id": "PREDATO_CPI_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ]
+  }
+ ],
+ "senales": [
+  {
+   "id": "MIEDO",
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {}
+  },
+  {
+   "id": "MIEDO_BAJO",
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.0,
+    "hasta": 0.2
+   }
+  },
+  {
+   "id": "MIEDO_MEDIO",
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.4,
+    "hasta": 0.6
+   }
+  },
+  {
+   "id": "CTRL_CAIDA",
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "medida": "caida"
+   }
+  },
+  {
+   "id": "MIEDO_SIN_IBS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "SORPRESA_DE_MIEDO"
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   }
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ],
+  "NOCHE": [
+   "18:05",
+   "09:25"
+  ],
+  "DIA": [
+   "09:30",
+   "15:55"
+  ]
+ }
+}

@@ -5,7 +5,7 @@ import pytest
 
 from edgelab.sdk import disparadores as DI
 from edgelab.sdk import fichas as F
-from tests.test_fichas import FICHA, _mercado
+from test_fichas import FICHA, _mercado
 
 
 def _sesion(n=40, c=600, semilla=1):

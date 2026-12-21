@@ -1,0 +1,35 @@
+{
+ "pregunta": "En los días de movimiento extremo, ¿la última media hora sigue a favor lo suficiente para pagar el costo de hoy?",
+ "senales": [
+  {
+   "id": "FAVOR_P80",
+   "senal": "DIA_EXTREMO"
+  },
+  {
+   "id": "FAVOR_P95",
+   "senal": "DIA_EXTREMO",
+   "parametros": {
+    "percentil": 0.95
+   }
+  },
+  {
+   "id": "CONTRA_P80",
+   "senal": "DIA_EXTREMO",
+   "parametros": {
+    "lado": -1
+   }
+  }
+ ],
+ "ventanas": {
+  "C": [
+   "15:31",
+   "15:59"
+  ]
+ },
+ "variantes": {
+  "SIN": {},
+  "ST035": {
+   "stop_atr": 0.35
+  }
+ }
+}

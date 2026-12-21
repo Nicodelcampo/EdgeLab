@@ -8,6 +8,7 @@ sesión en que ya se conoce y `hasta(salida)` filtra sesiones según la salida. 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Callable
 
 import numpy as np
@@ -17,7 +18,8 @@ from edgelab.calendario_fomc import anuncios, sesiones_pre_fomc
 from edgelab.research import catalogo_condiciones as CC
 from edgelab.sdk import cot as COT
 from edgelab.sdk import opciones_qqq as OQ
-from edgelab.sdk.datos import raiz_datos, sesiones_y_velas_nt8
+from edgelab import noticias
+from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, sesiones_y_velas_nt8
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
 MICRO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC"}
@@ -157,12 +159,79 @@ def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "
     q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
 
 
-def combinada(M: Mercado, de: "list[str]", minimo: int = 1, sin: "list[str] | None" = None):
-    """Activa si al menos `minimo` de las señales `de` lo están y ninguna de `sin`. Una señal sin dato ese día cuenta como inactiva."""
-    Q = {k: SENALES[k].funcion(M, **(SENALES[k].parametros or {})) for k in [*de, *(sin or [])]}
-    if any(SENALES[k].hasta or SENALES[k].desde > M0 for k in Q): raise ValueError("combinada: sólo señales conocidas al abrir la sesión y sin tope de salida")
-    n = sum(Q[k]["activa"].astype(int) for k in de); no = sum((Q[k]["activa"].astype(int) for k in sin or []), np.zeros(len(M.ses), int))
-    return _r((n >= minimo) & (no == 0), np.logical_or.reduce([Q[k]["valida"] for k in de]))
+def _rango_previo(x: np.ndarray, ventana: int = 250) -> np.ndarray:
+    """Percentil de cada valor contra los `ventana` valores válidos anteriores (sin contarse)."""
+    y, v = np.full(len(x), np.nan), np.flatnonzero(np.isfinite(x)); z = x[v]
+    for i in range(ventana // 2, len(v)): y[v[i]] = (z[max(0, i - ventana):i] < z[i]).mean()
+    return y
+
+
+@lru_cache(maxsize=4)
+def _desvio_60_40(bloques: tuple[str, ...]) -> pd.DataFrame:
+    """Cartera 60 % ES / 40 % ZN a los precios de las 16:00: `s` es el desvío medio del peso de ES sobre 26 bandas de rebalanceo (0 a 2,5 %), tomado
+    antes de rebalancear (Harvey, Mazzoleni y Melone, NBER 33554); `r1` y `r5`, ventaja de ES sobre ZN en 1 y 5 sesiones, son el control de reversión simple;
+    `acciones` y `bonos`, sus dos partes en 1 sesión."""
+    A, B = (cargar_sesiones_nt8(k, bloques).set_index("fecha") for k in ("ES", "ZN")); f = A.index.intersection(B.index); A, B = A.loc[f], B.loc[f]
+    sigue = (A.contigua & B.contigua).to_numpy(bool); R = []
+    for X in (A, B): c = X.c16.to_numpy(float); r = np.r_[np.nan, c[1:] / c[:-1] - 1]; r[X.empalme.to_numpy(bool)] = 0.0; R.append(np.where(np.isfinite(r), r, 0.0))
+    banda = np.arange(26) / 1000; w = np.full(26, 0.6); s = np.full(len(f), np.nan); d = R[0] - R[1]; r5 = np.full(len(f), np.nan); desde = 0
+    for i in range(len(f)):
+        if not sigue[i]: w[:] = 0.6; desde = i; continue
+        w = w * (1 + R[0][i]) / (w * (1 + R[0][i]) + (1 - w) * (1 + R[1][i])); s[i] = (w - 0.6).mean(); w = np.where(np.abs(w - 0.6) > banda, 0.6, w)
+        if i - desde >= 5: r5[i] = d[i - 4:i + 1].sum()
+    return pd.DataFrame(dict(s=s, r1=np.where(sigue, d, np.nan), r5=r5, acciones=np.where(sigue, R[0], np.nan), bonos=np.where(sigue, -R[1], np.nan)), index=f)
+
+
+def rebalanceo_60_40(M: Mercado, medida: str = "s", percentil: float = 0.67, solo: int = 0):
+    """Contra el desvío: si las acciones quedaron pesadas, vende índices y compra bonos. `solo`: +1 sólo las compras, −1 sólo las ventas."""
+    x = _desvio_60_40(tuple(sorted(set(M.bloque))))[medida]; z = M.previo(x.reindex(M.ses).to_numpy()); q = M.previo(pd.Series(_rango_previo(x.abs().to_numpy()), index=x.index).reindex(M.ses).to_numpy())
+    lado = np.where(z > 0, -1.0, 1.0) * (1 if M.sym in INDICES else -1); val = np.isfinite(z) & np.isfinite(q) & (z != 0) & ((solo == 0) | (lado == solo)); return dict(activa=(q >= percentil) & val, valida=val, lado=lado)
+
+
+def sorpresa_de_miedo(M: Mercado, desde: float = 0.8, hasta: float = 1.01, medida: str = "residuo", ventana: int = 250):
+    """Cuánto subió la volatilidad implícita por encima de lo que explica el retorno del día (16:14 a 16:14, a la hora del cierre del índice), por percentil.
+    `medida` = `caida`: el control, la caída del día por sí sola."""
+    iv = np.log(_cboe()[IV[M.sym]].dropna()); t = pd.to_datetime(M.ses.astype(str), format="%Y%m%d"); v = iv.reindex(t).to_numpy(); c = M.primera(M.O, 974, 5)
+    r, dv = np.log(c / M.previo(c)), v - M.previo(v); r[M.empalme] = np.nan; ok = np.flatnonzero(np.isfinite(r) & np.isfinite(dv)); X = np.c_[np.ones(len(r)), r, np.minimum(r, 0)]; e = np.full(len(r), np.nan)
+    for j in range(ventana // 2, len(ok)): k = ok[max(0, j - ventana):j]; i = ok[j]; e[i] = dv[i] - X[i] @ np.linalg.lstsq(X[k], dv[k], rcond=None)[0]
+    q = M.previo(_rango_previo(e if medida == "residuo" else np.where(np.isfinite(e), -r, np.nan), ventana)); return _r((q >= desde) & (q < hasta), np.isfinite(q))
+
+
+def tercer_viernes(M: Mercado, lado: int = 1):
+    """Vencimiento mensual con liquidación a la apertura. El placebo son los otros viernes."""
+    t = pd.to_datetime(M.ses.astype(str), format="%Y%m%d"); v = (t.dayofweek == 4); return _r(v & (t.day >= 15) & (t.day <= 21), np.asarray(v), lado)
+
+
+def predato(M: Mercado, eventos: "list[str]" = ("NFP_EMPLOYMENT_SITUATION", "ISM_MANUFACTURING_PMI"), vix_sube: int = 1, sesiones: int = 5):
+    """Noche previa a un dato macro con el VIX más alto que hace `sesiones` cierres (`vix_sube` 1; −1 más bajo; 0 cualquiera). El placebo son las noches sin dato
+    con la misma condición. Quedan afuera las vísperas de FOMC."""
+    c = noticias.cargar(); c = c[c.evento.isin(eventos)].ts_utc.dt.tz_convert("America/New_York"); dia = np.isin(M.ses, (c.dt.year * 10000 + c.dt.month * 100 + c.dt.day).to_numpy())
+    v = _cboe()["vix_close"].dropna(); d = _de_la_vispera(M, v - v.shift(sesiones)); val = np.isfinite(d) & ~np.isin(M.ses, list(anuncios())) & ((vix_sube == 0) | (np.sign(d) == vix_sube)); return _r(dia, val)
+
+
+def dia_extremo(M: Mercado, percentil: float = 0.8, lado: int = 1, hora: str = "15:30"):
+    """A favor (`lado` 1) o en contra (−1) del movimiento desde el cierre de la víspera, medido a `hora`, si es grande contra las 250 sesiones previas."""
+    r = M.primera(M.O, minuto(hora), 5) / M.previo(M.S.c16.to_numpy(float)) - 1; r[M.empalme] = np.nan; q = _rango_previo(np.abs(r))
+    val = np.isfinite(r) & np.isfinite(q) & (r != 0); return dict(activa=(q >= percentil) & val, valida=val, lado=np.where(r > 0, 1.0, -1.0) * lado)
+
+
+def caida_fuerte(M: Mercado, percentil: float = 0.8, ventana: int = 250, propia: bool = False):
+    """Compra la sesión siguiente a una caída de 16:00 a 16:00 que, por tamaño, supera `percentil` de los movimientos (subas y bajas) de las `ventana` sesiones
+    previas. La caída es la del ES para todos los índices, o la `propia`."""
+    if propia: c = M.S.c16.to_numpy(float); x = pd.Series(c / M.previo(c) - 1, index=M.ses); x[M.empalme] = np.nan
+    else: x = _desvio_60_40(tuple(sorted(set(M.bloque))))["acciones"]
+    z = M.previo(x.reindex(M.ses).to_numpy()); q = M.previo(pd.Series(_rango_previo(x.abs().to_numpy(), ventana), index=x.index).reindex(M.ses).to_numpy()); return _r((z < 0) & (q >= percentil), np.isfinite(z) & np.isfinite(q))
+
+
+def combinada(M: Mercado, de: "list[str | dict]", minimo: int = 1, sin: "list[str | dict] | None" = None):
+    """Activa si al menos `minimo` de las señales `de` lo están y ninguna de `sin`; cada una es su nombre o {"senal", "parametros"}. Sólo compra: una señal
+    de lado vendedor no cuenta. Una señal sin dato ese día cuenta como inactiva."""
+    def una(k: "str | dict") -> dict[str, np.ndarray]:
+        k = {"senal": k} if isinstance(k, str) else k; s = SENALES[k["senal"]]
+        if s.hasta or s.desde > M0: raise ValueError("combinada: sólo señales conocidas al abrir la sesión y sin tope de salida")
+        q = s.funcion(M, **{**(s.parametros or {}), **k.get("parametros", {})}); return dict(q, activa=q["activa"] & (q["lado"] > 0))
+    A, B = [una(k) for k in de], [una(k) for k in sin or []]; n, no = (sum((q["activa"].astype(int) for q in X), np.zeros(len(M.ses), int)) for X in (A, B))
+    return _r((n >= minimo) & (no == 0), np.logical_or.reduce([q["valida"] for q in A]))
 
 
 @dataclass
@@ -183,5 +252,11 @@ SENALES = {
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),
     "PRIMA_IV": Senal(prima_iv, INDICES, M0, "C2_EVRP (CARRIL2) por percentil y dentro de la sesión"),
+    "REBALANCEO_60_40": Senal(rebalanceo_60_40, (*INDICES, "ZN", "ZB"), M0, "idea 32: flujo de fondos 60/40 por bandas (NBER 33554)"),
+    "SORPRESA_DE_MIEDO": Senal(sorpresa_de_miedo, INDICES, M0, "idea 34: residuo de la volatilidad implícita"),
+    "DIA_EXTREMO": Senal(dia_extremo, INDICES, 931, "idea 10: flujo de ETF apalancados y gamma antes del cierre"),
+    "CAIDA_FUERTE": Senal(caida_fuerte, INDICES, M0, "control de la idea 32: reversión de la caída del día anterior"),
+    "TERCER_VIERNES": Senal(tercer_viernes, INDICES, M0, "idea 18: liquidación AM del vencimiento mensual"),
+    "PREDATO": Senal(predato, INDICES, M0, "idea 35: prima de incertidumbre antes del dato"),
     "COMBINADA": Senal(combinada, INDICES, M0, "varias señales sobre la misma sesión"),
 }
