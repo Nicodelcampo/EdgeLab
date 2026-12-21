@@ -16,7 +16,7 @@ Veredicto: **NO_CONFIRMA_REP** (`NO_REPETIR` — refutada fuera de muestra en `R
 | `p_simes` (`p_mes` unilateral `REP`) | `0.592` |
 | Rechazo | `false` |
 
-## Lectura en dos preguntas
+## Lectura en dos preguntas:
 
 Pregunta 1: en la lectura única confirmatoria de `REP` (`360` días, `65` meses calendario con actividad A5), `ID17` (`log(qvol_7d / qvol_30d) * sign(ret_7d)`, quintiles dollar-neutral, `qvol_30d >= $50M/día`, rebalanceo semanal `t+1`, `10 bps` RT + deriva + funding real) rindió **−9,84 % anual** (**−18,41 % acumulado**, `MDD −55,74 %`), con `Sh_d = −0,211` (`Sh_d` a `30 bps` = `−0,419`), `Sh_m = −0,077` (`IC90 [−0,68, 0,55]`, `t_mes = −0,18`, **`p_mes = 0,592`**). No confirma el `DESC` (`Sh_d = 1,563`, `p_mes = 0,001`).
 

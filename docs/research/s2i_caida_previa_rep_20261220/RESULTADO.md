@@ -20,7 +20,7 @@ Veredicto: **PISTA_VIVA_REP_SIN_POTENCIA** (`LibroLord` `p_simes = 0,098`, `rech
 | `p_simes` (`m = 2`) | `0.098` |
 | Rechazo | `false` (`confirmadas = []`) |
 
-## Lectura en dos preguntas
+## Lectura en dos preguntas:
 
 Pregunta 1: en la lectura única de `REP` (`42` meses A5, `ES/NQ/YM/RTY` completos, roll ajustado `K68`, stop `1,5 ATR`), **P1 (`IBS_US CME_FULL` con límite `−0,25 ATR`)** rindió **`+0,1061 R/op`** (`2×: +0,0812 R`), **`Sharpe_d_1x = 0,838`** (**`2× = 0,646`**), **`p_mes = 0,049`**, **`p_placebo = 0,005`** (`3/4` activos positivos: `ES +0,172 R`, `NQ +0,145 R`, `YM +0,120 R`; `RTY −0,086 R`). Bajo `LibroLord` (`m = 2`, nivel `0,01094`) no alcanza rechazo formal (`p_simes = 0,098`). Además, en el contraste pareado `lim025 − fijo`, la entrada fija (`18:05–15:55`, `1,5 ATR`, `250` ops) rindió aún más en `REP` (`Sh_d_1x = 0,911`, `2× = 0,728`, `4/4` activos, `delta_R_total = −2,13 R`, `p = 0,77`), aunque `lim025` redujo casi a la mitad el drawdown en canasta (`MDD −2,59 R` vs `−4,67 R`).
 
