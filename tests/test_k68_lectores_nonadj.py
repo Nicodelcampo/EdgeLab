@@ -18,6 +18,12 @@ PATRON = re.compile(r"M1_nonadj_utc|from m1_largo import cargar|m1_largo\.cargar
 DECLARACION = re.compile(r"K68:\s*(ajusta|intrasesi[oó]n|excluye|delega)\b", re.I)
 AJUSTE = re.compile(r"roll_nt8|ajuste_roll|barras_futuro|detectar_rolls|ajustar\(")
 DELEGAN = {"edgelab/metasimu/datos_v2.py", "edgelab/research/m1_intradia.py"}
+# Archivos sellados o empaquetados por huella (agregarles la línea cambiaría el sello): revisados acá, con el texto que lo prueba.
+DECLARADOS_AFUERA = {
+    "edgelab/discovery/forma_m1.py": "isin(rolls)",                 # excluye: quita las sesiones de saltos_por_empalme
+    "tools/evaluador/kaggle.py": "lanzamiento.py",                  # sólo ubica la carpeta de datos para el evaluador congelado
+    "tools/frontera/empaquetar.py": "edgelab/discovery/forma_m1.py",  # sólo ubica la carpeta; los datos los lee forma_m1
+}
 TOPE_LISTA = 74   # 65 + 9 lectores indirectos de K72; no crece
 
 
@@ -39,6 +45,9 @@ def test_lectores_declaran_k68_estricto():
     viejos, mal = _viejos(), []
     for f, t in sorted(_lectores().items()):
         if f in viejos:
+            continue
+        if f in DECLARADOS_AFUERA:
+            if DECLARADOS_AFUERA[f] not in t: mal.append(f"{f}: cambió lo que justificaba su K68; revisarlo de nuevo")
             continue
         m = DECLARACION.search(t)
         if not m:
