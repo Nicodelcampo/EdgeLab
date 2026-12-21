@@ -187,6 +187,16 @@ def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: in
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R
 
 
-def confirmar(carpeta: Path) -> dict[str, Any]:
-    """Las fichas de una campaña ya pre-registrada y contada, por el embudo de siempre (DESC de todas, REP sólo de las nominadas)."""
-    F = expandir(json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8"))); return RF.correr(carpeta, lambda: operaciones(F, ("DESC", "REP")))
+def confirmar(carpeta: Path, libro: Any = None, procesos: int = 1) -> dict[str, Any]:
+    """Las fichas de una campaña ya pre-registrada y contada, por el embudo de siempre: DESC de todas, REP sólo de las nominadas y una sola vez.
+    FICHAS.json trae `familia` y `primarias` (las que deciden). El nivel de LORD++ se reserva antes de leer y se resuelve con la p de REP de las primarias;
+    una primaria sin nominar cuenta como p = 1. `canasta_REP` (1 R por día entre mercados, placebo de calendario) es descriptiva."""
+    from edgelab.funnel.libro_lord import LibroLord
+    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); pri = lote["primarias"]; fam = lote["familia"]
+    if set(pri) - {f["id"] for f in F} or not pri: raise ValueError(f"primarias desconocidas: {pri}")
+    if (carpeta / "RESULTADO.json").exists(): raise SystemExit(f"{carpeta.name} ya se leyó: la lectura de REP es una sola")
+    if not RF._esta_en_registro_global(carpeta / "PREREGISTRO.md", ROOT): raise SystemExit(f"K51: {carpeta.name} no está contada (python -m edgelab bloquear …); no se corre")
+    L = libro or LibroLord(); L.reservar(fam, carpeta.name); ops = operaciones(F, ("DESC", "REP"), procesos)
+    R = RF.correr(carpeta, lambda: ops, extra=dict(primarias=pri)); R["lord"] = L.resolver(fam, carpeta.name, [(k, R["REP"][k]["p"] if k in R["REP"] else 1.0) for k in pri])
+    R["canasta_REP"] = {k: medir_canasta(ops[k][ops[k].bloque == "REP"]) for k in R["REP"]}
+    (carpeta / "RESULTADO.json").write_text(json.dumps(R, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); return R

@@ -1,0 +1,53 @@
+{
+ "pregunta": "¿La compra de la sesión CME siguiente a una caída fuerte del ES replica en REP?",
+ "familia": "CAIDA_FUERTE_SESION",
+ "primarias": [
+  "CAIDA_ES67"
+ ],
+ "fichas": [
+  {
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.67
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CAIDA_ES67"
+  },
+  {
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.67
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CAIDA_ES67_ST15",
+   "stop_atr": 1.5
+  },
+  {
+   "id": "CAIDA_ES67_SIN_IBS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "CAIDA_FUERTE",
+      "parametros": {
+       "percentil": 0.67
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  }
+ ]
+}

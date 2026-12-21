@@ -111,3 +111,15 @@ def test_desvio_60_40_y_caida_fuerte_usan_la_vispera(monkeypatch):
 def test_sorpresa_de_miedo_no_mira_el_dia(monkeypatch):
     M = _mercado(400); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(5); c = pd.DataFrame({v: 15 * np.exp(r.normal(0, 0.05, len(t)).cumsum() / 5) for v in Q.IV.values()}, index=t)
     monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.sorpresa_de_miedo(M)["activa"]; k = 350; c.iloc[k:] *= 1.5; b = Q.sorpresa_de_miedo(M)["activa"]; assert a[:k].any() and (a[:k + 1] == b[:k + 1]).all()
+
+
+def test_confirmar_lee_una_vez_y_resuelve_lord(tmp_path, monkeypatch):
+    from edgelab.funnel.libro_lord import LibroLord
+    d = tmp_path / "c"; d.mkdir(); (d / "PREREGISTRO.md").write_text("x", encoding="utf-8"); (d / "FICHAS.json").write_text(json.dumps(dict(familia="FAM", primarias=["x"], fichas=[FICHA])), encoding="utf-8")
+    L = LibroLord(tmp_path / "l.json", permitir_otra_ruta=True); leidos = []
+    def cargar(s, b): leidos.append(b); assert "FAM::c" in L.estado["reservas"]; M = _mercado(400, sym=s); M.bloque[300:] = "REP"; return M
+    monkeypatch.setattr(F, "cargar", cargar); contada = [False]; monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: contada[0])
+    with pytest.raises(SystemExit, match="K51"): F.confirmar(d, L)
+    assert not leidos and not L.estado["reservas"]; contada[0] = True; r = F.confirmar(d, L)
+    assert leidos and L.estado["reservas"]["FAM::c"]["resuelta"] and (r["nominadas"] or r["lord"]["p_simes"] == 1.0)
+    with pytest.raises(SystemExit, match="una sola"): F.confirmar(d, L)

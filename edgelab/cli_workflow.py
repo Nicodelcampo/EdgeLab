@@ -209,6 +209,14 @@ def cmd_explorar(lote: str) -> int:
     return 0
 
 
+def cmd_confirmar(camp_id: str) -> int:
+    from edgelab.sdk import fichas as F
+    r = F.confirmar(ROOT / "docs" / "research" / camp_id, procesos=2); print("veredicto", r["veredicto"], "| nominadas", r["nominadas"], "| LORD", r["lord"])
+    for b in ("DESC", "REP"):
+        for k, x in r[b].items(): print(b, k, {c: x.get(c) for c in ("ops", "neto", "neto_adverso", "sharpe", "ic90", "p", "p_placebo", "lectura")})
+    return 0
+
+
 def cmd_potencia(t: float, meses: int, desde: str, hasta: str, alfa: float) -> int:
     from edgelab.research import lectura_dos_preguntas as L
     bl = L.meses_por_bloque(desde, hasta); print(f"meses por bloque {desde}..{hasta}: {bl}")
@@ -341,6 +349,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_conf = sub.add_parser("confirmar", help="Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide.")
+    p_conf.add_argument("camp_id")
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
     p_exp.add_argument("lote")
 
@@ -425,6 +435,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_confirmar_sintetico(args)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
+    if args.cmd == "confirmar":
+        return cmd_confirmar(args.camp_id)
     if args.cmd == "explorar":
         return cmd_explorar(args.lote)
     if args.cmd == "potencia":
