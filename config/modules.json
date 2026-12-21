@@ -1372,6 +1372,33 @@
         "tests/research/test_lente_direccional.py"
       ],
       "doc": "docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md"
+    },
+    {
+      "id": "edgelab-macro-intradia-limpia7p",
+      "name": "Macro a Intradia limpia 7 patas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalua en edge puro (DESC y lectura unica confirmatoria REP con LibroLord) la cartera congelada de 7 patas intradia disjuntas (< 16:40 ET) con stop barra-a-barra M1 de $150/micro y placebo de fechas permutadas.",
+      "paths": [
+        "edgelab/research/macro_intradia_limpia7p.py"
+      ],
+      "inputs": [
+        "data/m1nt8/{RTY,NQ,YM,ES}_M1_nonadj_utc.parquet",
+        "data/m1nt8/cboe_volatility_daily.parquet",
+        "data/m1nt8/us_market_events_calendar_2006_2026.parquet"
+      ],
+      "outputs": [
+        "RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz",
+        "LIBRO_LORD.json"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/research/test_macro_intradia_limpia7p.py"
+      ],
+      "doc": "docs/research/macro_intradia_limpia7p_20261220/PREREGISTRO.md"
     }
   ],
   "unowned_ok": [
