@@ -1399,6 +1399,31 @@
         "tests/research/test_macro_intradia_limpia7p.py"
       ],
       "doc": "docs/research/macro_intradia_limpia7p_20261220/PREREGISTRO.md"
+    },
+    {
+      "id": "edgelab-s2i-protocolo",
+      "name": "Protocolo estandar Swing a Intradia (S2I)",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Aplica de forma uniforme y fail-closed las compuertas G1..G4 (costos 0 alpha, anatomia horaria bruta, stop homogeneo en ATR20 con roll ajustado K68, placebo de fechas y estabilidad anual) para convertir edges swing en reglas intradia prop.",
+      "paths": [
+        "edgelab/research/s2i_protocolo.py"
+      ],
+      "inputs": [
+        "data/m1nt8/*_M1_nonadj_utc.parquet",
+        "senales diarias causales por activo"
+      ],
+      "outputs": [
+        "metricas G1..G4 en R homogeneo",
+        "series diarias 1x/2x"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "tests": [
+        "tests/research/test_s2i_protocolo.py"
+      ],
+      "doc": "edgelab/research/s2i_protocolo.py"
     }
   ],
   "unowned_ok": [
