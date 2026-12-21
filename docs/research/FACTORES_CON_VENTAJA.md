@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (112)
+## PISTA_VIVA (113)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: externo_antigravity_20261220 (NT8 M1 + CBOE diario, DESC)
   - Siguiente: Solas no dan frecuencia: medir ID08 desagregada por tramo horario como lado de una entrada intradía, y su solapamiento con IBS
   - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
+- **Prima de volatilidad del Nasdaq (opciones de QQQ: IV30² menos varianza de 20 días) en el quintil alto de un año: comprar ES, NQ, YM y RTY 18:05 y salir 16:35** (`F-PRIMA-NASDAQ-SESION`, 2026-12-21, CRUCE_A3_DATOS_NUEVOS)
+  - Efecto: +0,099 R neto por día de señal, 4,4 días/mes, Sharpe 0,73 (con stop 1,5 ATR 0,72), placebo 0,003, 4/4 mercados; correlación mensual 0,06 con C2_VZ y 0,35 con IBS. Elegida entre unas 60 variantes; se cae con varianza de 10 o 40 días y con el cociente
+  - Dónde: Sólo DESC 2011-2025; REP y HOLDOUT sin leer para esta regla
+  - Siguiente: Seguir en papel con VXN; no gastar REP sola (potencia 45 %): confirmar junta la familia de sesión entera si Nico lo decide
+  - Evidencia: `docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md`, `docs/research/iv_nasdaq_sesion_20261221/EXPLORACION.md`, `docs/research/prima_iv_sesion_20261221/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -570,10 +575,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (77)
+## PALANCA_DE_DISENO (78)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
+  - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)
+  - Dónde: DESC, 57 + 36 variantes
+  - Siguiente: Pasar swing a intradía con la sesión entera, no con tramos; sumar señales distintas sobre la misma sesión
+  - Evidencia: `docs/research/mapa_tramos_swing_20261221/EXPLORACION.md`, `docs/research/potenciar_sesion_20261221/EXPLORACION.md`
 - **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
   - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
   - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
@@ -1380,7 +1390,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (163)
+## NO_REPETIR (164)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1394,6 +1404,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: externo_antigravity_20261220 y campañas propias del 2026-12-17
   - Siguiente: No repetir estas reglas; una idea intradía nueva necesita información que no esté en las velas M1 del mismo mercado
   - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
+- **Ir contra el cambio semanal de posición por clase de operador (COT desagregado y TFF) con entradas diarias planas al cierre, 15 futuros** (`F-COT-CLASES-SESION-NO`, 2026-12-21, CRUCE_B1_DATOS_NUEVOS)
+  - Efecto: Bruto de +0,012 a +0,042 R por día en especuladores contra 0,03 a 0,09 R de costo; mejor neto +0,009 R (p 0,35); comerciales y gestores, nada
+  - Dónde: DESC 2010-2026, 18 variantes
+  - Siguiente: No repetir intradía; como swing semanal de un solo costo sigue F-COT-LIQUIDEZ-SEMANAL
+  - Evidencia: `docs/research/cot_clases_sesion_20261221/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)

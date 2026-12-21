@@ -60,6 +60,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `dukascopy_holdout_sellado` | `E:/dukascopy_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `datos_holdout_sellado` | `E:/datos_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `cot_cftc_publico` | `E:/CFTC_COT_publico` | `2010 -> informe del 2026-09-22` | `PERMITIDO` | `edgelab.sdk.cot.cambio_z` |
+| `opciones_qqq_publico` | `E:/QQQ_espejo_publico/qqq` | `2011-03 -> 2025-12-15, foto diaria 16:00` | `PERMITIDO` | `edgelab.sdk.opciones_qqq.serie` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

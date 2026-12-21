@@ -16,6 +16,7 @@ import pandas as pd
 from edgelab.calendario_fomc import anuncios, sesiones_pre_fomc
 from edgelab.research import catalogo_condiciones as CC
 from edgelab.sdk import cot as COT
+from edgelab.sdk import opciones_qqq as OQ
 from edgelab.sdk.datos import raiz_datos, sesiones_y_velas_nt8
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
@@ -140,6 +141,22 @@ def cot(M: Mercado, clase: str = "especulador", umbral: float = 0.0):
     z = _de_la_vispera(M, COT.cambio_z(M.sym, clase), 5); return dict(activa=np.abs(z) > umbral, valida=np.isfinite(z) & (z != 0), lado=np.where(z > 0, -1.0, 1.0))
 
 
+def iv_nasdaq(M: Mercado, medida: str = "pendiente", percentil: float = 0.8):
+    """Estado alto de la volatilidad implícita propia del Nasdaq. `pendiente_abs`: iv7 > iv30; `pendiente_cboe`: VIX9D > VIX, el control del S&P."""
+    if medida == "pendiente_abs": x, u = OQ.serie()["pendiente"], 1.0
+    elif medida == "pendiente_cboe": c = _cboe(); x, u = (c["vix9d_close"] / c["vix_close"]), 1.0
+    else: x, u = OQ.percentil(medida), percentil
+    x = _de_la_vispera(M, x); return _r(x > u, np.isfinite(x))
+
+
+def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "prima", ventana: int = 252):
+    """Prima de volatilidad del propio índice (VIX, VXN, VXD o RVX al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
+    `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`."""
+    iv = _de_la_vispera(M, _cboe()[IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
+    rv = M.previo((pd.Series(r) ** 2).rolling(20, min_periods=15).mean().to_numpy() * 252); x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
+    q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
+
+
 def combinada(M: Mercado, de: "list[str]", minimo: int = 1, sin: "list[str] | None" = None):
     """Activa si al menos `minimo` de las señales `de` lo están y ninguna de `sin`. Una señal sin dato ese día cuenta como inactiva."""
     Q = {k: SENALES[k].funcion(M, **(SENALES[k].parametros or {})) for k in [*de, *(sin or [])]}
@@ -164,5 +181,7 @@ SENALES = {
     "ESTRES_VIX": Senal(estres_vix, INDICES, M0, "atlas F6"),
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
+    "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),
+    "PRIMA_IV": Senal(prima_iv, INDICES, M0, "C2_EVRP (CARRIL2) por percentil y dentro de la sesión"),
     "COMBINADA": Senal(combinada, INDICES, M0, "varias señales sobre la misma sesión"),
 }

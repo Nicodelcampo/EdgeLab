@@ -79,3 +79,19 @@ def test_cot_se_usa_desde_el_lunes(monkeypatch):
     monkeypatch.setattr(Q.COT, "neto", lambda m, c: s); a = Q.cot(M); s2 = s.copy(); s2[s2.index >= "2015-02-10"] += 50; monkeypatch.setattr(Q.COT, "neto", lambda m, c: s2)
     d = M.ses[a["lado"] != Q.cot(M)["lado"]]; assert len(d) == 0 or d.min() >= 20150216      # el informe del martes 10 rige desde el lunes 16
     z = Q.COT.cambio_z("ES", "especulador"); assert set(z.index.dayofweek) == {6} and a["valida"].sum() > 50
+
+
+def test_iv_a_plazo_interpola_varianza_total():
+    g = pd.DataFrame(dict(dias=[20, 40], atm=[0.20, 0.30])); v = Q.OQ._a_plazo(g, 30); assert np.isclose(v ** 2 * 30, (0.04 * 20 + 0.09 * 40) / 2)
+    assert np.isnan(Q.OQ._a_plazo(g, 7))
+
+
+def test_iv_nasdaq_usa_la_vispera(monkeypatch):
+    M = _mercado(); t = pd.to_datetime(M.ses.astype(str)); x = pd.Series(np.linspace(0, 1, len(t)), index=t); monkeypatch.setattr(Q.OQ, "percentil", lambda c: x); a = Q.iv_nasdaq(M, "prima", 0.5)["activa"].copy()
+    k = len(t) // 2 - 5; y = x.copy(); y.iloc[k:] = 1.0; monkeypatch.setattr(Q.OQ, "percentil", lambda c: y); b = Q.iv_nasdaq(M, "prima", 0.5)["activa"]
+    assert not a[k] and (a[:k + 1] == b[:k + 1]).all() and b[k + 1]
+
+
+def test_prima_iv_no_mira_el_dia(monkeypatch):
+    M = _mercado(300); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(9); c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t); M.S = pd.DataFrame(dict(c16=100 + r.normal(0, 1, len(t)).cumsum()), index=M.ses); monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.prima_iv(M)["activa"]
+    k = 260; M.S.iloc[k:, M.S.columns.get_loc("c16")] *= 1.2; b = Q.prima_iv(M)["activa"]; assert a[:k].any() and (b[:k + 1] == a[:k + 1]).all() and (b != a).any()
