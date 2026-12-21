@@ -39,5 +39,5 @@ K68: excluye — la sesión con empalme y la siguiente quedan afuera, y el retor
 Diagnóstico de mecanismo: no aplica — tres reglas fijas, sin grilla en esta campaña.
 Pregunta 1: neto mensual de la primaria en REP contra cero, con BH (q = 0,10) en DESC sobre las 3 y LORD++ en REP.
 Pregunta 2: exceso sobre las sesiones sin señal (400 sorteos), con placebo de calendario en `canasta_REP`.
-Encaje: cuenta=intradia_prop; ops_mes=9.1; ops_rep=380; potencia_rep=0.81
+Encaje: cuenta=intradia_prop; ops_mes=9.1; ops_rep=380; potencia_rep=0.81; bruto_sd=0.05
 Frecuencia: ~9 operaciones por mes entre los 4 índices, en ~2,8 días; ~380 operaciones en REP.
