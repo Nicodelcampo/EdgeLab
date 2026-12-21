@@ -1,0 +1,33 @@
+{
+ "pregunta": "Ideas 33 (prima CBOE propia, 2008-2010 y GC/GVZ), 14 (Japon nocturno compuesto), 12 (ruptura 24h NY) y 15 (gap domingo 16 futuros) — solo DESC",
+ "fichas": [
+  {"id": "ID33_4IDX_PROPIA_S15", "senal": "PRIMA_IV", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.5},
+  {"id": "ID33_4IDX_PROPIA_SIN", "senal": "PRIMA_IV", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"]},
+  {"id": "ID33_VXN_NQ_ES_S15", "senal": "PRIMA_IV", "parametros": {"indice_iv": "vxn_close"}, "mercados": ["NQ", "ES"], "ventana": ["18:05", "16:35"], "stop_atr": 1.5},
+  {"id": "ID33_VXN_NQ_ES_SIN", "senal": "PRIMA_IV", "parametros": {"indice_iv": "vxn_close"}, "mercados": ["NQ", "ES"], "ventana": ["18:05", "16:35"]},
+  {"id": "ID33_GC_GVZ_S15", "senal": "PRIMA_IV", "mercados": ["GC"], "ventana": ["18:05", "16:35"], "stop_atr": 1.5},
+  {"id": "ID33_GC_GVZ_SIN", "senal": "PRIMA_IV", "mercados": ["GC"], "ventana": ["18:05", "16:35"]},
+
+  {"id": "ID14_COMPUESTO_S075", "senal": "JAPON_COMPUESTO", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"], "stop_atr": 0.75},
+  {"id": "ID14_COMPUESTO_SIN", "senal": "JAPON_COMPUESTO", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"]},
+  {"id": "ID14_Z2_SOLO_S075", "senal": "JAPON_COMPUESTO", "parametros": {"modo": "z2"}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"], "stop_atr": 0.75},
+  {"id": "ID14_Z1_SOLO_S075", "senal": "JAPON_COMPUESTO", "parametros": {"modo": "z1"}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"], "stop_atr": 0.75},
+  {"id": "ID14_SOLO_LARGO_S075", "senal": "JAPON_COMPUESTO", "parametros": {"solo": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"], "stop_atr": 0.75},
+  {"id": "ID14_SOLO_CORTO_S075", "senal": "JAPON_COMPUESTO", "parametros": {"solo": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:35", "15:55"], "stop_atr": 0.75},
+
+  {"id": "ID12_LARGO_10_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "10:00", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["10:00", "15:55"], "stop_atr": 0.6},
+  {"id": "ID12_LARGO_11_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "11:00", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["11:00", "15:55"], "stop_atr": 0.6},
+  {"id": "ID12_LARGO_10_SIN", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "10:00", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["10:00", "15:55"]},
+  {"id": "ID12_LARGO_11_SIN", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "11:00", "lado": 1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["11:00", "15:55"]},
+  {"id": "ID12_CORTO_10_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "10:00", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["10:00", "15:55"], "stop_atr": 0.6},
+  {"id": "ID12_CORTO_11_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "11:00", "lado": -1}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["11:00", "15:55"], "stop_atr": 0.6},
+  {"id": "ID12_CTRL_POS_10_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "10:00", "lado": 1, "modo": "control_positivo"}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["10:00", "15:55"], "stop_atr": 0.6},
+  {"id": "ID12_CTRL_NEG_10_S06", "senal": "RUPTURA_24H_NY", "parametros": {"hora": "10:00", "lado": -1, "modo": "control_positivo"}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["10:00", "15:55"], "stop_atr": 0.6},
+
+  {"id": "ID15_16FUT_1815_S075", "senal": "GAP_DOMINGO", "mercados": ["ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD"], "ventana": ["18:15", "15:55"], "stop_atr": 0.75},
+  {"id": "ID15_16FUT_1830_S075", "senal": "GAP_DOMINGO", "mercados": ["ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD"], "ventana": ["18:30", "15:55"], "stop_atr": 0.75},
+  {"id": "ID15_16FUT_1815_SIN", "senal": "GAP_DOMINGO", "mercados": ["ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD"], "ventana": ["18:15", "15:55"]},
+  {"id": "ID15_13NUEVOS_1815_S075", "senal": "GAP_DOMINGO", "mercados": ["ES", "NQ", "YM", "RTY", "EMD", "SI", "HG", "CL", "NG", "ZN", "ZB", "6J", "NKD"], "ventana": ["18:15", "15:55"], "stop_atr": 0.75},
+  {"id": "ID15_13NUEVOS_1830_S075", "senal": "GAP_DOMINGO", "mercados": ["ES", "NQ", "YM", "RTY", "EMD", "SI", "HG", "CL", "NG", "ZN", "ZB", "6J", "NKD"], "ventana": ["18:30", "15:55"], "stop_atr": 0.75}
+ ]
+}

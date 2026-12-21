@@ -575,7 +575,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (79)
+## PALANCA_DE_DISENO (81)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -589,6 +589,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC, 61 variantes y 10 de contraste
   - Siguiente: Usarla sólo para IBS con stop obligatorio; comparar con reentradas sin disparador
   - Evidencia: `docs/research/sniper_piloto_20261221/EXPLORACION.md`, `docs/research/sniper_reversion_20261221/EXPLORACION.md`
+- **Control sin disparador para IBS10 (18:05-16:35): reentrar a ciegas 0/15/30/60/120 min tras el stop (hasta 3 disparos) vs disparador giro** (`F-IBS-REENTRADA-CIEGA-EXPLICA-RESCATE`, 2026-12-21, FRENTE_2_20261221)
+  - Efecto: Con stop 1,0 ATR: REENT_0m_10 suma +0,105 ATR/mes sobre FIJA_10 (t=+3,00, p=0,003) e iguala a GIRO_3_10 (+0,165 vs +0,167 ATR/mes, dif +0,001, p=0,485); giro solo recorta peor mes (-1,75 vs -2,87) y mejora 2022+. Con stop 0,5: REENT_30m_05 suma +0,095 sobre FIJA_05 (p=0,011) y GIRO_3_05 no lo supera significativo (+0,053, p=0,142). Ninguna supera operar sin stop (+0,175 ATR/mes)
+  - Dónde: DESC, 15 variantes
+  - Siguiente: No atribuir el rescate al patron giro: el efecto principal es reentrar; evaluar giro solo por cola (peor mes)
+  - Evidencia: `docs/research/ibs_reentradas_control_20261221/EXPLORACION.md`
+- **Spread real bid-ask a las 18:05-18:15 ET vs horario regular (09:30-15:55 ET) en ES, NQ y MYM (NT8 tick_history, 0 alpha)** (`F-SPREAD-1805-INDICES-MEDIDO`, 2026-12-21, COSTO_1805_INDICES)
+  - Efecto: ES (57 d): 1,33 vs 1,09 ticks (1,23x, +$3,06). NQ (56 d): 8,45 vs 3,56 ticks (2,37x, +$24,45; 18:00-18:05 10,65 ticks; dom 18:05-18:30 9,65 ticks). MYM (123 d): 6,40 vs 1,73 ticks (3,71x, +$2,34; dom 18:05-18:30 7,08 ticks)
+  - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
+  - Siguiente: Usar spread horario en simulaciones de reapertura (18:05 y domingo), especialmente en NQ/MNQ donde el canonico RTH subestima ~5,4 ticks
+  - Evidencia: `docs/research/costo_1805_indices_20261221/MEDICION.md`
 - **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
   - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
   - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
@@ -1395,7 +1405,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (166)
+## NO_REPETIR (169)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1424,6 +1434,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: caida_fuerte_rep_20261221; HOLDOUT sin abrir
   - Siguiente: No repetir ni ajustar umbral, filtro o stop mirando REP; tampoco sumarla a la canasta de sesión entera
   - Evidencia: `docs/research/caida_fuerte_rep_20261221/RESULTADO.md`
+- **Idea 73: netear las 16 series congeladas de Carril2_Sell16 por sesiones CME (18:05-16:35, tope 1 R/dia) con friccion canonica en cada reapertura** (`F-CARRIL2-NETEADA-SESION-NO`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: Binaria 5 mercados: +0,003 R/op, +0,023 R/mes, Sharpe 0,05 (2018+: -0,27; 2022+: -0,56) vs IBS10 solo +0,138 R/op, Sharpe 0,82; 95,6% de los dias de IBS10 ya estaban dentro de Carril 2 y los 2.129 dias sin IBS10 dan -0,012 R/op (-0,076 R/mes)
+  - Dónde: DESC, 12 variantes y solapamiento; REP y HOLDOUT sin tocar para la version neteada
+  - Siguiente: No repetir; en prop intradia usar IBS10 solo en vez de netear Carril 2
+  - Evidencia: `docs/research/carril2_neteada_20261221/EXPLORACION.md`
+- **Ideas 60, 57 (+ IV_NASDAQ) y 50: sustituir entrada a mercado en apertura por orden limite (0,15-0,25 ATR) con respaldo a mercado (12:00/13:00/02:55)** (`F-LIMITE-RESPALDO-SELECCION-ADVERSA`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: Seleccion adversa en las 4 senales: los dias no llenados (15-31%) ganan +0,65 a +1,05 R a mercado. ID60 ZN/ZB cae de +0,024 a -0,093 R puro / -0,122 R respaldo (solo comision); C2_VZ cae de +0,046 a +0,026 R (com.) / +0,018 R (base); IV_NASDAQ (pendiente) negativo (-0,011 a -0,034 R); ID50 IBS10 rescata stop 1,0 (+0,022 a +0,050 com. / +0,035 base) sin superar 09:30 sin stop (+0,075 R, Sh 0,55)
+  - Dónde: DESC, 31 variantes
+  - Siguiente: No reemplazar entradas fijas de C2_VZ o ZN/ZB por limites; evaluar si conviene ID50 solo como rescate de stop obligatorio
+  - Evidencia: `docs/research/limite_con_respaldo_20261221/EXPLORACION.md`
+- **Ideas 33 (prima de volatilidad CBOE propia VIX/VXN/VXD/RVX/GVZ), 14 (compuesto nocturno 6J + NKD-ES), 12 (ruptura 24h NY) y 15 (gap dominical en 16 futuros)** (`F-IDEAS-BAJISTAS-Y-PRIMA-CBOE-NO`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: ID33 plana: 4 indices +0,012 R (Sh 0,14), VXN en NQ/ES 2008-2010 +0,004 R (Sh 0,08, sin top 3 -0,130 R/m), GC/GVZ +0,005 R; ID14 compuesto -0,017 R (Sh -0,19, 6J solo -0,071, cortos -0,037; z2 solo plano +0,003 en todo DESC pero +0,110 en 2022+); ID12 combinada -0,041 R (Sh -0,45, cortos -0,061/-0,085); ID15 16 futuros -0,095 R (Sh -1,48, 13 nuevos t=-5,37)
+  - Dónde: DESC, 25 variantes
+  - Siguiente: No repetir ID33/ID12/ID15 ni el compuesto ID14; rebajar confianza en F-PRIMA-NASDAQ-SESION
+  - Evidencia: `docs/research/bajistas_y_prima_cboe_20261221/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)

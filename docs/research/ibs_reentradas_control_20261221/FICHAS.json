@@ -1,0 +1,21 @@
+{
+ "pregunta": "IBS10 (18:05-16:35): reentradas sin disparador (enfriamiento 0/15/30/60/120 min) vs reentradas con giro (3 disparos) — solo DESC",
+ "fichas": [
+  {"id": "FIJA_SIN_STOP", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"]},
+  {"id": "FIJA_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5},
+  {"id": "GIRO_3_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "giro", "parametros": {"atr": 0.5, "memoria": 120}, "disparos": 3}},
+  {"id": "REENT_0m_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 0}},
+  {"id": "REENT_15m_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 15}},
+  {"id": "REENT_30m_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 30}},
+  {"id": "REENT_60m_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 60}},
+  {"id": "REENT_120m_05", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 0.5, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 120}},
+
+  {"id": "FIJA_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0},
+  {"id": "GIRO_3_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "giro", "parametros": {"atr": 0.5, "memoria": 120}, "disparos": 3}},
+  {"id": "REENT_0m_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 0}},
+  {"id": "REENT_15m_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 15}},
+  {"id": "REENT_30m_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 30}},
+  {"id": "REENT_60m_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 60}},
+  {"id": "REENT_120m_10", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"disparador": "inmediata", "disparos": 3, "enfriamiento": 120}}
+ ]
+}

@@ -12,7 +12,10 @@ Ocho agentes: 5 de búsqueda, 2 de combinación y 1 crítico. 88 ideas, 20 aprob
 | 18, 34, 35 | No pagan en DESC | `calendario_miedo_20261221` |
 | 10, 11 | 10 no cubre el costo en DESC; 11 dependía de la 10 y no se corrió | `cierre_forzado_20261221` |
 | 41 | No se corre: dependía de que la 34 diera señal | — |
-| 73, 72, 33, 60, 57, 86, 6, 14, 12, 15, 50, 66, 81 | **Pendientes**, en ese orden | — |
+| 73 | No agrega sobre IBS10 solo (+0,003 R/op, Sh 0,05; 2018+ −0,27) | `carril2_neteada_20261221` |
+| 60, 57, 50 | Selección adversa en límites: 60 y 57 empeoran; 50 rescata stop 1,0 pero no supera `09:30` sin stop | `limite_con_respaldo_20261221` |
+| 33, 14, 12, 15 | 33 plana (baja confianza en prima NQ), 14 compuesto y cortos negativos (`z2` solo `2022+` +0,110 R), 12 no cubre costo, 15 Sharpe −1,48 | `bajistas_y_prima_cboe_20261221` |
+| 72, 86, 6, 66, 81 | **Pendientes**, en ese orden | — |
 
 ## Aprobadas, en orden
 
