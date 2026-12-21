@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+pytest.importorskip("edgelab.discovery.regimen_v3", reason="regimen_v3 es código local de Astra, sin publicar")
 from edgelab.discovery import detector_adaptativo as A
 from edgelab.discovery import evaluador_fuentes as E
 

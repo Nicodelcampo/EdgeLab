@@ -1,4 +1,7 @@
 import numpy as np
+import pytest
+
+pytest.importorskip("edgelab.discovery.regimen_v3", reason="regimen_v3 es código local de Astra, sin publicar")
 from edgelab.discovery import regimen_v4 as R
 
 

@@ -1,4 +1,7 @@
 import pandas as pd
+import pytest
+
+pytest.importorskip("tools.solapamiento_04", reason="solapamiento_04 es código local de Astra, sin publicar")
 from tools.contraste_iv_05 import analizar
 
 
