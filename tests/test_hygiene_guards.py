@@ -14,7 +14,8 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
 # Baseline congelado al 2026-12-20: no agregar nuevos scripts fechados sueltos en la raíz de tools/
-MAX_TOOLS_RAIZ_FECHADOS = 132
+# 132 → 141 el 2026-12-21: 9 herramientas del 19/12 venían en otra rama, anteriores al tope, y sus pre-registros citan la ruta.
+MAX_TOOLS_RAIZ_FECHADOS = 141
 
 
 @pytest.mark.guard
