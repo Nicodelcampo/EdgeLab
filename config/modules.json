@@ -1424,6 +1424,33 @@
         "tests/research/test_s2i_protocolo.py"
       ],
       "doc": "edgelab/research/s2i_protocolo.py"
+    },
+    {
+      "id": "edgelab-s2i-caida-previa",
+      "name": "Campana REP S2I caida previa",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Evalua en lectura unica confirmatoria REP (m=2 en LibroLord) la hipotesis causal de caida/retroceso previo en IBS_US (CME_FULL lim025) y C2_VZ (LONDON Asia roja vs verde), mas diagnosticos secundarios PRE_FOMC y canasta 2P.",
+      "paths": [
+        "edgelab/research/s2i_caida_previa_rep.py"
+      ],
+      "inputs": [
+        "data/m1nt8/{ES,NQ,YM,RTY}_M1_nonadj_utc.parquet",
+        "data/m1nt8/cboe_volatility_daily.parquet",
+        "data/m1nt8/us_market_events_calendar_2006_2026.parquet"
+      ],
+      "outputs": [
+        "RESULTADO.json",
+        "SERIES_DESC_REP.csv.gz",
+        "LIBRO_LORD.json"
+      ],
+      "depends_on": [
+        "edgelab-s2i-protocolo"
+      ],
+      "tests": [
+        "tests/research/test_s2i_caida_previa_rep.py"
+      ],
+      "doc": "docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md"
     }
   ],
   "unowned_ok": [
