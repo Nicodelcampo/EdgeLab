@@ -126,6 +126,8 @@ def cmd_encaje(cuenta: str, ops_mes: float, ops_rep: float | None, potencia_rep:
 
 def cmd_buscar(idea: str, familia: str | None) -> int:
     a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
+    from edgelab.sdk.fichas import ya_medidas
+    if fichas := ya_medidas(idea): print("\n== Fichas ya medidas (sólo DESC) ==\n" + "\n".join(fichas))
     print("\n== Código que ya lo hace ==")
     b, _ = _correr("tools/existente.py", "buscar", idea, "-k", "8")
     return a or b
@@ -195,6 +197,16 @@ def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
         for v in ventanas:
             r = MC.medir(m, v); print(f"{m:10} {v:13} {r['sesiones']:>8} {r['desvio_pb']:>10} {r['costo_pb']:>9} {r['bruto_necesario_sd']:>13} sd  {r['lectura']}")
     print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
+
+
+def cmd_explorar(lote: str) -> int:
+    from edgelab.sdk import fichas as F
+    d = ROOT / "docs" / "research" / lote
+    if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
+    r = F.explorar(d, dt.date.today().isoformat()); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
+    if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
+    return 0
 
 
 def cmd_potencia(t: float, meses: int, desde: str, hasta: str, alfa: float) -> int:
@@ -329,6 +341,9 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
+    p_exp.add_argument("lote")
+
     p_pot = sub.add_parser("potencia", help="Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.")
     p_pot.add_argument("--t", type=float, required=True, help="t medido en DESC")
     p_pot.add_argument("--meses", type=int, required=True, help="meses DESC con los que se midió")
@@ -410,6 +425,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_confirmar_sintetico(args)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
+    if args.cmd == "explorar":
+        return cmd_explorar(args.lote)
     if args.cmd == "potencia":
         return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":

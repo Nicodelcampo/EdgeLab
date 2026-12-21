@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,11 @@ from edgelab.research.m1_intradia import leer_m1nt8
 from edgelab.sdk.stats import bloques_contiguos
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def raiz_datos() -> Path:
+    """Carpeta `data/`: la de `EDGELAB_DATOS` si está definida (un worktree sin copia de los datos usa la de otro), si no la del repo."""
+    return Path(os.environ.get("EDGELAB_DATOS") or ROOT / "data")
 
 
 def inventario_datos(root: Path | None = None) -> list[dict[str, Any]]:
@@ -47,7 +53,7 @@ def inventario_datos(root: Path | None = None) -> list[dict[str, Any]]:
 
 def cargar_vix_dtb3_causal(path: Path | None = None) -> pd.DataFrame:
     """Carga VIX + tasa DTB3 recortado estrictamente < 2026-10-01 para uso causal K61."""
-    vp = Path(path) if path is not None else (ROOT / "data" / "m1nt8" / "cboe_volatility_daily.parquet")
+    vp = Path(path) if path is not None else (raiz_datos() / "m1nt8" / "cboe_volatility_daily.parquet")
     v = pd.read_parquet(vp)
     v.index = pd.to_datetime(v.index)
     v = v.sort_index()
@@ -89,7 +95,7 @@ def vix_dtb3_previo_para_fechas(fe: np.ndarray, vdf: pd.DataFrame) -> tuple[np.n
 
 def cargar_calendario_eventos(path: Path | None = None) -> pd.DataFrame:
     """Carga calendario de eventos US (FOMC, OPEX, VIX exp) recortado estrictamente < 2026-10-01."""
-    cp = Path(path) if path is not None else (ROOT / "data" / "m1nt8" / "us_market_events_calendar_2006_2026.parquet")
+    cp = Path(path) if path is not None else (raiz_datos() / "m1nt8" / "us_market_events_calendar_2006_2026.parquet")
     df = pd.read_parquet(cp)
     df.index = pd.to_datetime(df.index)
     df = df.sort_index()
@@ -104,7 +110,7 @@ def cargar_sesiones_nt8(
     datos_dir: Path | None = None,
 ) -> pd.DataFrame:
     """Carga M1 NT8 (< 2026-10-01), verifica sellado, marca empalme K68 y calcula sesiones + ATR20 previo."""
-    d_root = Path(datos_dir) if datos_dir is not None else (ROOT / "data" / "m1nt8")
+    d_root = Path(datos_dir) if datos_dir is not None else (raiz_datos() / "m1nt8")
     d = leer_m1nt8(d_root / f"{sym}_M1_nonadj_utc.parquet")
     fe_m1 = CC.fecha_operativa(d.index)
     u_fe = np.unique(fe_m1)
@@ -138,7 +144,7 @@ def cargar_sesiones_nt8(
 
 def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(S por sesión con atr previo, bloque e id de tramo contiguo, velas con fecha operativa y minuto NY)."""
-    M = leer_m1nt8(ROOT / "data" / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
+    M = leer_m1nt8(raiz_datos() / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
     f = CC.fecha_operativa(M.index); bl = {int(x): holdout.a5_bloque(int(x)) for x in np.unique(f)}
     M = M[np.array([bl[int(x)] in bloques for x in f])].sort_index()
     S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN))

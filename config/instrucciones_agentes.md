@@ -15,7 +15,7 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 | Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
 | Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
 | Antes | `buscar "<idea>"` y una frase con el mecanismo | pre-registro, `potencia`, `bloquear`, `puerta` |
-| Medir | muchas variantes por corrida, con `edgelab.sdk.regla_fija.medir` o `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
+| Medir | muchas variantes por corrida, con `python -m edgelab explorar <lote>` (fichas, sin código nuevo) o, si no entra en una ficha, `regla_fija.medir` / `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
 | Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
 | Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
 

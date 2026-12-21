@@ -1,0 +1,74 @@
+"""Motor de fichas con un mercado inventado: rellenos, causalidad, condición, placebo, expansión del lote y huellas."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab import costos
+from edgelab.sdk import fichas as F, senales as Q
+
+FICHA = dict(id="x", senal="IBS10", ventana=["09:30", "15:55"])
+
+
+def _mercado(n=60, semilla=0, sym="ES"):
+    """Sesiones de n días con velas de 1 min desde las 18:00; una de cada tres cierra en el mínimo (IBS bajo)."""
+    r = np.random.default_rng(semilla); c = 5000 + r.normal(0, 0.5, (n, Q.COLUMNAS_MIN)).cumsum(1); c[::3, 955 - Q.M0 - 5:955 - Q.M0 + 1] = c[::3, :955 - Q.M0].min(1)[:, None] - 1
+    o = np.c_[c[:, :1], c[:, :-1]]; ses = np.array([int(d.strftime("%Y%m%d")) for d in pd.bdate_range("2015-01-05", periods=n)]); f = np.zeros(n, bool); k = ~f; k[0] = False
+    return Q.Mercado(sym, ses, np.full(n, "DESC"), k, f, o, np.maximum(o, c) + .25, np.minimum(o, c) - .25, c, pd.DataFrame(index=ses))
+
+
+def test_apertura_a_apertura_y_costo():
+    M = _mercado(); O = F.operar(M, FICHA, np.full(60, 10.0)); i = np.searchsorted(M.ses, O.fecha)
+    assert np.allclose(O.bruto, (M.O[i, M.col(955)] - M.O[i, M.col(570)]) / 10) and np.allclose(O.bruto - O.R, costos.friccion_rt_puntos("MES") / 10)
+    ayer = M.primera(M.O, 955, 5); h, l = M.rango(570, 955); esperado = ((ayer - l) / (h - l) < .1)[i - 1]
+    assert (O.clase.eq("EVENTO").to_numpy() == esperado).all() and 10 < esperado.sum() < 30
+
+
+def test_stop_con_hueco_y_limite_estricto():
+    M = _mercado(); u = np.full(60, 10.0); a = M.col(570); M.O[5, a:], M.H[5, a:], M.L[5, a:], M.C[5, a:] = 5000, 5000, 5000, 5000
+    M.O[5, a + 30] = M.L[5, a + 30] = 4980                      # abre 20 puntos abajo: el stop de 10 sale ahí, no en 4990
+    f = {**FICHA, "stop_atr": 1.0}; b = lambda g: F.operar(M, g, u).set_index("fecha").bruto
+    assert b(f)[M.ses[5]] == -2.0 and b({**f, "relleno": "historico"})[M.ses[5]] == -1.0
+    M.O[5, a + 30] = 5000; M.L[5, a + 30] = 4995; g = {**FICHA, "entrada": {"limite_atr": 0.5}}      # toca 4995 justo
+    assert M.ses[5] not in b(g).index and b({**g, "relleno": "historico"})[M.ses[5]] == 0.5
+
+
+def test_no_mira_el_futuro():
+    M = _mercado(); f = {**FICHA, "stop_atr": 1.5, "entrada": {"limite_atr": 0.1}}; A = F.operar(M, f); N = _mercado()
+    for X in (N.O, N.H, N.L, N.C): X[40, M.col(955) + 1:] += 500; X[41:] += 500      # todo lo posterior a la salida de la sesión 40
+    B = F.operar(N, f); k = A.fecha <= M.ses[40]; pd.testing.assert_frame_equal(A[k], B[B.fecha <= M.ses[40]])
+
+
+def test_errores_de_ficha():
+    for mal in ({"ventana": ["15:55", "09:30"]}, {"senal": "IBS10_HOY"}, {"condicion": {"ventana": ["09:30", "10:00"], "signo": -1}}, {"stpo_atr": 1}):
+        with pytest.raises(ValueError): F.completar({**FICHA, **mal})
+    with pytest.raises(ValueError): Q.combinada(_mercado(), ["PRE_FOMC"])
+
+
+def test_condicion_previa():
+    M = _mercado(); O = F.operar(M, {**FICHA, "condicion": {"ventana": ["18:05", "09:30"], "signo": -1}}, np.full(60, 10.0)); i = np.searchsorted(M.ses, O.fecha)
+    assert 0 < len(O) < 59 and (M.O[i, M.col(570)] < M.O[i, M.col(-355)]).all()
+
+
+def test_empalme_y_no_contigua_afuera():
+    M = _mercado(); M.empalme[10] = True; M.contigua[20] = False
+    assert not {int(M.ses[k]) for k in (0, 10, 11, 20)} & set(F.operar(M, FICHA, np.full(60, 10.0)).fecha)
+
+
+def test_placebo_de_calendario_distingue():
+    r = np.random.default_rng(3); n = 1500; f = [int(d.strftime("%Y%m%d")) for d in pd.bdate_range("2012-01-02", periods=n)]; e = r.random(n) < .2; L = []
+    for s in ("ES", "NQ"):
+        x = r.normal(0, 1, n) + .5 * e; L.append(pd.DataFrame(dict(fecha=f, bloque="DESC", mercado=s, clase=np.where(e, "EVENTO", "NADA"), bruto=x, costo=0., R=x, R_adv=x, stop=False)))
+    O = pd.concat(L); a = F.medir_canasta(O); assert a["p"] < .01 and a["p_placebo"] < .01 and a["mercados_pos"] == "2/2" and a["dias"] == e.sum()
+    O.loc[:, "R"] = r.normal(0, 1, len(O)) + 1.0; assert F.medir_canasta(O)["p_placebo"] > .02      # gana siempre: la señal no agrega nada
+
+
+def test_lote_huella_e_indice(tmp_path, monkeypatch):
+    assert F.huella(FICHA) == F.huella({**FICHA, "id": "otro"}) != F.huella({**FICHA, "stop_atr": 1})
+    lote = dict(senales=["IBS10", "IBS10_HOY", {"id": "DOS", "senal": "COMBINADA", "parametros": {"de": ["IBS10"]}}], ventanas={"DIA": ["09:30", "15:55"], "COLA": ["15:56", "16:35"]})
+    assert [x["id"] for x in F.expandir(lote)] == ["IBS10__DIA", "IBS10__COLA", "IBS10_HOY__COLA", "DOS__DIA", "DOS__COLA"]
+    pedidos = []; monkeypatch.setattr(F, "cargar", lambda s, b: pedidos.append(b) or _mercado(400, sym=s)); idx = tmp_path / "i.jsonl"
+    for k in ("a", "b"): (tmp_path / k).mkdir(); (tmp_path / k / "FICHAS.json").write_text(json.dumps(dict(fichas=[FICHA])), encoding="utf-8")
+    assert F.explorar(tmp_path / "a", "2026-01-01", idx)["ya_medidas"] == {} and F.explorar(tmp_path / "b", "2026-01-01", idx)["ya_medidas"] == {"x": "a"}
+    assert set(pedidos) == {("DESC",)} and len(F.medidas(idx)) == 1 and "x (a)" in F.ya_medidas("retroceso IBS10", idx)[0] and (tmp_path / "a" / "TABLA.md").exists()

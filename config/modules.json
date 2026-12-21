@@ -1473,6 +1473,33 @@
         "tests/research/test_s2i_caida_previa_rep.py"
       ],
       "doc": "docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md"
+    },
+    {
+      "id": "fichas",
+      "name": "Motor de fichas",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Una campana intradia es una ficha (senal, mercados, ventana, entrada, stop): el motor arma las operaciones, las mide en DESC con placebo y registra la huella; las senales diarias se definen una sola vez.",
+      "paths": [
+        "edgelab/sdk/fichas.py",
+        "edgelab/sdk/senales.py"
+      ],
+      "inputs": [
+        "docs/research/<lote>/FICHAS.json",
+        "data/m1nt8"
+      ],
+      "outputs": [
+        "MEDIDAS.json",
+        "TABLA.md",
+        "docs/research/FICHAS_MEDIDAS.jsonl"
+      ],
+      "depends_on": [
+        "calendario-fomc"
+      ],
+      "doc": "edgelab/sdk/fichas.py",
+      "tests": [
+        "tests/test_fichas.py"
+      ]
     }
   ],
   "unowned_ok": [
