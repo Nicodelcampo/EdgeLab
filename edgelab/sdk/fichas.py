@@ -228,16 +228,35 @@ def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: in
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R
 
 
+def unir_patas(O: dict[str, pd.DataFrame], corridas: int = 25, semilla: int = 20261222) -> pd.DataFrame:
+    """Varias fichas como una sola regla: una fila por día, 1 R repartido entre los mercados de cada pata y entre las patas activas ese día.
+    El placebo (`NADA`) es la misma canasta con todos los calendarios corridos juntos `corridas` veces, dentro de cada bloque."""
+    rng = np.random.default_rng(semilla); out = []
+    for b in sorted(set().union(*(set(o.bloque) for o in O.values()))):
+        dias = np.unique(np.concatenate([o.fecha[o.bloque == b].to_numpy() for o in O.values()])); X = []
+        for o in O.values():
+            x = o[o.bloque == b].assign(e=lambda d: (d.clase == "EVENTO") * 1.0, g=lambda d: d.lado * d.bruto, a=lambda d: d.bruto - d.R_adv, hay=1.0)
+            X.append((o.mercado.nunique(), {k: x.pivot(index="fecha", columns="mercado", values=k).reindex(dias).fillna(0.0).to_numpy(float) for k in ("e", "g", "lado", "costo", "a", "stop", "mae", "hay")}))
+        for c, k in enumerate([0, *rng.integers(10, len(dias) - 10, corridas)]):
+            W = [np.roll(q["e"], int(k), 0) * q["hay"] / n for n, q in X]; con = np.array([w.any(1) for w in W]); peso = 1 / np.maximum(con.sum(0), 1)
+            bru, cos, adv, mae = (sum((f(q, np.roll(q["lado"], int(k), 0)) * w).sum(1) for w, (_, q) in zip(W, X)) * peso for f in (lambda q, d: q["g"] * d, lambda q, d: q["costo"], lambda q, d: q["a"], lambda q, d: q["mae"]))
+            toca = np.array([(q["stop"] * w > 0).any(1) for w, (_, q) in zip(W, X)]).any(0)
+            out.append(pd.DataFrame(dict(fecha=dias, bloque=b, mercado="CANASTA", clase="NADA" if c else "EVENTO", bruto=bru, costo=cos, R=bru - cos, R_adv=bru - adv, stop=toca, mae=mae, patas=con.sum(0)))[con.any(0)])
+    return pd.concat(out, ignore_index=True)
+
+
 def confirmar(carpeta: Path, libro: Any = None, procesos: int = 1) -> dict[str, Any]:
     """Las fichas de una campaña ya pre-registrada y contada, por el embudo de siempre: DESC de todas, REP sólo de las nominadas y una sola vez.
     FICHAS.json trae `familia` y `primarias` (las que deciden). El nivel de LORD++ se reserva antes de leer y se resuelve con la p de REP de las primarias;
-    una primaria sin nominar cuenta como p = 1. `canasta_REP` (1 R por día entre mercados, placebo de calendario) es descriptiva."""
+    una primaria sin nominar cuenta como p = 1. `canasta` {"id", "patas"} agrega la regla única que une esas fichas (`unir_patas`). `canasta_REP` (1 R por día entre mercados, placebo de calendario) es descriptiva."""
     from edgelab.funnel.libro_lord import LibroLord
-    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); pri = lote["primarias"]; fam = lote["familia"]
-    if set(pri) - {f["id"] for f in F} or not pri: raise ValueError(f"primarias desconocidas: {pri}")
+    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); pri = lote["primarias"]; fam = lote["familia"]; une = lote.get("canasta"); ids = {f["id"] for f in F}
+    if une and (une["id"] in ids or set(une["patas"]) - ids): raise ValueError(f"canasta mal armada: {une}")
+    if set(pri) - ids - ({une["id"]} if une else set()) or not pri: raise ValueError(f"primarias desconocidas: {pri}")
     if (carpeta / "RESULTADO.json").exists(): raise SystemExit(f"{carpeta.name} ya se leyó: la lectura de REP es una sola")
     if not RF._esta_en_registro_global(carpeta / "PREREGISTRO.md", ROOT): raise SystemExit(f"K51: {carpeta.name} no está contada (python -m edgelab bloquear …); no se corre")
     L = libro or LibroLord(); L.reservar(fam, carpeta.name); ops = operaciones(F, ("DESC", "REP"), procesos)
+    if une: ops = {une["id"]: unir_patas({k: ops[k] for k in une["patas"]}), **ops}
     R = RF.correr(carpeta, lambda: ops, extra=dict(primarias=pri)); R["lord"] = L.resolver(fam, carpeta.name, [(k, R["REP"][k]["p"] if k in R["REP"] else 1.0) for k in pri])
-    R["canasta_REP"] = {k: medir_canasta(ops[k][ops[k].bloque == "REP"]) for k in R["REP"]}
+    R["canasta_REP"] = {k: medir_canasta(ops[k][ops[k].bloque == "REP"]) for k in (ops if une and une["id"] in R["REP"] else R["REP"]) if not une or k != une["id"]}
     (carpeta / "RESULTADO.json").write_text(json.dumps(R, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8", newline="\n"); return R

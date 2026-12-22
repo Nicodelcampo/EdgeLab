@@ -68,7 +68,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Efecto: Neto 0,052 ATR, Sharpe 0,76, 4,5 días por mes, 2022-2026 0,055; correlación 0,06 con IBS. Límite: p 0,05 al descontar la elección entre 144 celdas y 0,037 con costo adverso
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
-  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_nuevo_apertura_cierre_20261222/EXPLORACION.md`
+  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_nuevo_apertura_cierre_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_3_20261222/EXPLORACION.md`
 - **Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinfla un pico de volatilidad (VIX9D/VIX, VIX/VIX3M, VIX o VVIX), stop 1 ATR** (`F-YEN-DESINFLE-VOL`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
   - Efecto: Neto 0,217 R en el motor, Sharpe 0,98, 2,3 días por mes, positiva en las 3 épocas; no se traslada a 6E, 6B, plata ni cobre
   - Dónde: DESC A5; REP y HOLDOUT sin abrir

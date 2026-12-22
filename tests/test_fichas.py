@@ -184,3 +184,32 @@ def test_senales_nuevas_son_causales(monkeypatch):
     monkeypatch.setattr(Q, "_vol_surface", lambda: vs); monkeypatch.setattr(Q, "_credito_hyg_lqd", lambda: cr)
     v1 = Q.vol_surface(M, "id10_estres"); v2 = Q.vol_surface(M, "vol_target_corto", lado=-1)
     assert v1["activa"].any() and v2["valida"].any() and (v2["lado"] == -1.0).all()
+
+
+def test_las_cuatro_patas_nuevas_no_miran_la_sesion(monkeypatch):
+    k, n = 380, 420; r = np.random.default_rng(8); M = _mercado(n); ruido = r.normal(0, 6, M.O.shape).cumsum(1) / 8
+    for c in "OHLC": setattr(M, c, getattr(M, c) + ruido)
+    t = pd.to_datetime(M.ses.astype(str), format="%Y%m%d"); vol = pd.DataFrame({c: 18 * np.exp(r.normal(0, 0.06, n).cumsum() / 4) for c in ("VIX", "VIX9D", "VIX3M", "VVIX")}, index=t)
+    spy = pd.DataFrame(dict(fecha=M.ses, c=100 * np.exp(r.standard_t(3, n).cumsum() / 100))); Z = _mercado(n, sym="ZN"); Z.O = Z.O + r.normal(0, 4, (n, 1)).cumsum(0)
+    monkeypatch.setattr(Q, "_vol_surface", lambda: vol); monkeypatch.setattr(Q.pd, "read_parquet", lambda *a, **q: spy); monkeypatch.setattr(Q, "cargar", lambda s, b: M if s == "ES" else Z)
+    def medir(): Q._rezago_del_mes.cache_clear(); return [f(M) for f in (Q.poscierre, Q.desinfle_vol, Q.choque_spy, Q.rezago_fin_mes)]
+    a = medir()
+    for x in (M.O, M.H, M.L, M.C, Z.O): x[k:] *= 1 + r.normal(0, 0.02, x[k:].shape)
+    vol.iloc[k:] *= r.uniform(0.5, 2, vol.iloc[k:].shape); spy.loc[k:, "c"] *= r.uniform(0.8, 1.2, n - k); b = medir(); Q._rezago_del_mes.cache_clear()
+    for i, (x, y) in enumerate(zip(a, b)): assert x["activa"][:k].any(), i; assert all((x[c][:k + 1] == y[c][:k + 1]).all() for c in ("activa", "valida", "lado")), i
+    assert any((x["activa"] != y["activa"]).any() for x, y in zip(a, b))
+
+
+def test_unir_patas_reparte_un_r_por_dia():
+    d = np.arange(20200101, 20200131); base = dict(bloque="DESC", unidad=1.0, costo=0.1, stop=False, mae=0.2)
+    def pata(syms, ev, bruto, lado=1.0): x = pd.concat([pd.DataFrame(dict(fecha=d, mercado=s, clase=np.where(np.isin(d, ev), "EVENTO", "NADA"), lado=lado, bruto=bruto, **base)) for s in syms], ignore_index=True); return x.assign(R=x.bruto - 0.1, R_adv=x.bruto - 0.2)
+    U = F.unir_patas(dict(a=pata(["ES", "NQ"], d[:2], 1.0), b=pata(["6J"], d[1:3], 3.0, -1.0)), corridas=4); e = U[U.clase == "EVENTO"].set_index("fecha")
+    assert list(e.index) == list(d[:3]) and np.allclose(e.R, [0.9, 1.9, 2.9]) and np.allclose(e.R_adv, [0.8, 1.8, 2.8]) and list(e.patas) == [1, 2, 1] and (U.clase == "NADA").sum() == 12
+
+
+def test_confirmar_decide_por_la_canasta(tmp_path, monkeypatch):
+    from edgelab.funnel.libro_lord import LibroLord
+    d = tmp_path / "c"; d.mkdir(); (d / "PREREGISTRO.md").write_text("x", encoding="utf-8"); (d / "FICHAS.json").write_text(json.dumps(dict(familia="FAM", primarias=["TODAS"], canasta=dict(id="TODAS", patas=["x", "y"]), fichas=[FICHA, {**FICHA, "id": "y"}])), encoding="utf-8")
+    def cargar(s, b): M = _mercado(400, sym=s); M.bloque[300:] = "REP"; return M
+    monkeypatch.setattr(F, "cargar", cargar); monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: True); r = F.confirmar(d, LibroLord(tmp_path / "l.json", permitir_otra_ruta=True))
+    assert r["primarias"] == ["TODAS"] and set(r["DESC"]) == {"TODAS", "x", "y"} and "TODAS" not in r["canasta_REP"] and ("TODAS" in r["REP"] or r["lord"]["p_simes"] == 1.0)
