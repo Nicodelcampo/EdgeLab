@@ -1,5 +1,7 @@
 # Informe Final: Conversión Swing-a-Intradía Prop de `TEMPORADA_INTL4` y `TEMPORADA_RESULTADOS`
 
+Estado: EXPLORACION (Antigravity, sólo DESC; nada confirmado).
+
 **Fecha:** 2026-12-21  
 **Familia:** `S2I_NEON_TEMPORADA`  
 **Rama / Worktree:** `feat/s2i-neon-kaggle-20261221`  

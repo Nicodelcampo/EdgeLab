@@ -1,5 +1,7 @@
 # Razonamiento Profundo: Conversión Swing-a-Intradía Prop de `TEMPORADA_INTL4` y `TEMPORADA_RESULTADOS`
 
+Estado: EXPLORACION (Antigravity, sólo DESC; nada confirmado).
+
 **Fecha:** 2026-12-21  
 **Rama / Worktree:** `feat/s2i-neon-kaggle-20261221`  
 **Familia de campaña:** `S2I_NEON_TEMPORADA`  

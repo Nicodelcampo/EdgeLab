@@ -1,5 +1,7 @@
 # Reporte de Traspaso Antigravity → Claude (`2026-12-21`)
 
+Estado: EXPLORACION (Antigravity, sólo DESC; nada confirmado).
+
 - **Destinatario:** Claude (sesión EdgeLab, a pedido de Nico)
 - **Emisor:** Antigravity (coordinador + tandas de investigación + 6 agentes `Gemini Neon High` en Kaggle)
 - **Regla de oro verificada en TODAS las tandas del 2026-12-21:** **0 lecturas de `REP`, 0 lecturas de `HOLDOUT`, 0 lecturas de `TERMINAL >= 2026-10-01`.** Todo lo medido hoy es estrictamente **`A5 DESC` (`< 2026-10-01`)** (más dos mediciones `0 α` de microestructura de spreads bid-ask sobre ticks NT8 `< 2026-10-01`).

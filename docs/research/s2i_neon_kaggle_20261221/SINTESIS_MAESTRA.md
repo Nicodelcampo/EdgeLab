@@ -1,5 +1,7 @@
 # Síntesis Maestra — Campaña `S2I_NEON_KAGGLE_20261221` (Conversión Swing → Intradía Prop con 6 Agentes Neon en Kaggle)
 
+Estado: EXPLORACION (Antigravity, sólo DESC; nada confirmado).
+
 - **Fecha:** 2026-12-21
 - **Rama de trabajo:** `feat/s2i-neon-kaggle-20261221`
 - **Partición estricta:** **SOLO `A5 DESC` (`< 2026-10-01`)**. Cero lecturas de `REP`, `EMBARGO`, `HOLDOUT` ni `TERMINAL >= 2026-10-01`. Cero referencias a `nicolasbuttaro/edgelab-holdout-sellado`.
