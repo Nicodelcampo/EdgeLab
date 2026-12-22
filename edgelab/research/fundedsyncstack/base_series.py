@@ -9,7 +9,7 @@ Constructs causally all ten strategy data series (``bip1`` .. ``bip10``) defined
 - ``bip3``: 5m ETH
 - ``bip4``: 20m ETH
 - ``bip5``: 1m US STOCK (``09:30-16:15 ET`` per bundled ``US STOCK.xml``, configurable to ``160000``)
-- ``bip6``: 5m RTH (``CME US Index Futures RTH``, ``08:30-15:15 CT`` / ``09:30-16:15 ET``)
+- ``bip6``: 5m RTH (``CME US Index Futures RTH``, ``08:30-16:00 CT`` / ``09:30-17:00 ET``)
 - ``bip7``: 1d RTH (daily RTH session bars)
 - ``bip8``: 1d ETH (daily CME ETH session bars aligned by ``trade_date``)
 - ``bip9``: 10m ETH
@@ -622,12 +622,12 @@ def build_multi_series(
         session_mode="us_stock",
     )
 
-    # CME US Index Futures RTH (bip6 = 5m, bip7 = 1d): 08:30-15:15 CT Mon-Fri
+    # CME US Index Futures RTH (bip6 = 5m, bip7 = 1d): 08:30-16:00 CT Mon-Fri (plantilla de NT8)
     eth_open_hhmmss_ct, eth_open_cal_ct, eth_open_dow_ct, _ = _wallclock_fields(eth_open_ns, _TZ_CT)
     rth_mask = (
         (eth_open_dow_ct <= 4)
         & (eth_open_hhmmss_ct >= 83000)
-        & (eth_open_hhmmss_ct < 151500)
+        & (eth_open_hhmmss_ct < 160000)
     )
     rth_sess_min = (eth_open_min_ct[rth_mask] - (8 * 60 + 30)).astype(np.int32)
     rth_dates = eth_open_cal_ct[rth_mask]
