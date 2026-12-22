@@ -116,13 +116,18 @@ def climax(s: Sesion, veces: float = 4.0, memoria: int = 60, atr: float = 0.1):
     d = (s.V > veces * _atras(media, 1)) & (_atras(C, 5) - minimo(s.L, 5) >= atr * s.u[:, None]) & (s.C >= (s.H + s.L) / 2); return _nuevo(d), minimo(s.L, 5)
 
 
+def inmediata(s: Sesion):
+    """Entra al inicio de la ventana y reentra tras `enfriamiento` minutos de un stop (control sin disparador). Stop: 1 unidad."""
+    d = np.zeros(s.C.shape, bool); d[:, s.i0:] = True; return d, s.C - s.u[:, None]
+
+
 DISPARADORES: dict[str, Callable[..., tuple[np.ndarray, np.ndarray]]] = dict(retroceso=retroceso, giro=giro, barrida=barrida, falla_de_rango=falla_de_rango, ruptura=ruptura,
-                                                                         vwap_reclamo=vwap_reclamo, vwap_toque=vwap_toque, climax=climax)
+                                                                         vwap_reclamo=vwap_reclamo, vwap_toque=vwap_toque, climax=climax, inmediata=inmediata)
 
 
 @njit(cache=True)
 def ejecutar(D: np.ndarray, S: np.ndarray, O: np.ndarray, L: np.ndarray, H: np.ndarray, u: np.ndarray, i0: int, hasta: int, fin: np.ndarray, px: np.ndarray, valida: np.ndarray,
-             stop_atr: float, estructural: bool, objetivo: float, tope: int, riesgo_min: float, riesgo_max: float) -> np.ndarray:
+             stop_atr: float, estructural: bool, objetivo: float, tope: int, riesgo_min: float, riesgo_max: float, enfriamiento: int = 0) -> np.ndarray:
     """Disparos sucesivos por sesión, uno a la vez, hasta `tope`: filas (sesión, entrada, salida, precio de entrada, de salida, riesgo, toca, mínimo).
     El stop con hueco sale en la apertura; si una vela toca stop y objetivo, cuenta el stop; el objetivo exige atravesarlo."""
     out = []
@@ -144,5 +149,5 @@ def ejecutar(D: np.ndarray, S: np.ndarray, O: np.ndarray, L: np.ndarray, H: np.n
                 peor = min(peor, L[i, m])
                 if hay_stop and L[i, m] <= sp: sale = min(sp, O[i, m]) if m > e else sp; x = m; toca = 1.0; break
                 if objetivo > 0 and H[i, m] > tp: sale = tp; x = m; break
-            out.append((float(i), float(e), float(x), pe, sale, riesgo, toca, peor)); k += 1; j = max(x, j + 1)
+            out.append((float(i), float(e), float(x), pe, sale, riesgo, toca, peor)); k += 1; j = max(x + enfriamiento, j + 1)
     return np.array(out) if out else np.empty((0, 8))

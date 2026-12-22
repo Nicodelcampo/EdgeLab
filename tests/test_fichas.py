@@ -123,3 +123,57 @@ def test_confirmar_lee_una_vez_y_resuelve_lord(tmp_path, monkeypatch):
     assert not leidos and not L.estado["reservas"]; contada[0] = True; r = F.confirmar(d, L)
     assert leidos and L.estado["reservas"]["FAM::c"]["resuelta"] and (r["nominadas"] or r["lord"]["p_simes"] == 1.0)
     with pytest.raises(SystemExit, match="una sola"): F.confirmar(d, L)
+
+
+def test_limite_con_respaldo_y_comision():
+    M = _mercado(); u = np.full(60, 10.0); a = M.col(570); r_col = M.col(720)
+    for k in (5, 6, 7):
+        M.O[k, a:] = M.H[k, a:] = M.L[k, a:] = M.C[k, a:] = 5000.0
+    # Sesion 5: cruza estrictamente el limite 4995 en a+30 -> llena limite y paga solo comision
+    M.L[5, a + 30] = 4994.0; M.O[5, M.col(955)] = 5005.0
+    # Sesion 6: toca 4995 exacto sin atravesar -> NO llena limite, entra a mercado en respaldo 12:00 (peso 0.5)
+    M.L[6, a + 30] = 4995.0; M.O[6, r_col] = 5002.0; M.O[6, M.col(955)] = 5012.0
+    # Sesion 7: igual pero con peso_inicial 0.5 a apertura y 0.5 respaldo
+    M.L[7, a + 30] = 4995.0; M.O[7, r_col] = 5002.0; M.O[7, M.col(955)] = 5012.0
+    f1 = {**FICHA, "stop_atr": 1.0, "entrada": {"limite_atr": 0.5, "respaldo": "12:00", "peso_respaldo": 0.5, "costo_limite": "comision"}}
+    O1 = F.operar(M, f1, u).set_index("fecha")
+    com = (costos.comision_rt_usd("MES", "max") / costos.tick_value_usd("MES")) * costos.tick_size("MES")
+    mkt = costos.friccion_rt_puntos("MES", "base")
+    assert np.isclose(O1.loc[M.ses[5], "bruto"], 1.0) and np.isclose(O1.loc[M.ses[5], "costo"], com / 10.0)
+    assert np.isclose(O1.loc[M.ses[6], "bruto"], 0.5 * 1.0) and np.isclose(O1.loc[M.ses[6], "costo"], 0.5 * mkt / 10.0)
+    f2 = {**FICHA, "stop_atr": 1.0, "entrada": {"limite_atr": 0.5, "desde": "10:00", "respaldo": "12:00", "peso_inicial": 0.5, "peso_respaldo": 1.0, "costo_limite": "comision"}}
+    O2 = F.operar(M, f2, u).set_index("fecha")
+    assert np.isclose(O2.loc[M.ses[7], "bruto"], 0.5 * 1.2 + 0.5 * 1.0) and np.isclose(O2.loc[M.ses[7], "costo"], mkt / 10.0)
+    # Causalidad
+    M0 = _mercado(); N = _mercado()
+    for X in (N.O, N.H, N.L, N.C): X[40, M0.col(955) + 1:] += 500; X[41:] += 500
+    A = F.operar(M0, f2); B = F.operar(N, f2)
+    pd.testing.assert_frame_equal(A[A.fecha <= M0.ses[40]], B[B.fecha <= M0.ses[40]])
+    for mal in ({"limite_atr": -0.1}, {"limite_atr": 0.2, "desde": "12:00", "respaldo": "11:00"}, {"limite_atr": 0.2, "peso_inicial": 1.0}, {"limite_atr": 0.2, "costo_limite": "nada"}):
+        with pytest.raises(ValueError): F.completar({**FICHA, "entrada": mal})
+
+
+def test_senales_nuevas_son_causales(monkeypatch):
+    M = _mercado(200)
+    M.S = pd.DataFrame(dict(c16=M.primera(M.O, 955, 5)), index=M.ses)
+    # RUPTURA_24H_NY
+    a10 = Q.ruptura_24h_ny(M, "10:00", 1); a11 = Q.ruptura_24h_ny(M, "11:00", 1)
+    N = _mercado(200); N.S = M.S.copy()
+    for X in (N.O, N.H, N.L, N.C): X[150:] += 500
+    b10 = Q.ruptura_24h_ny(N, "10:00", 1); b11 = Q.ruptura_24h_ny(N, "11:00", 1)
+    for x, y in ((a10, b10), (a11, b11)):
+        assert (x["activa"][:150] == y["activa"][:150]).all() and (x["valida"][:150] == y["valida"][:150]).all()
+    # GAP_DOMINGO
+    g1 = Q.gap_domingo(M); g2 = Q.gap_domingo(N)
+    assert g1["valida"].any() and (g1["activa"][:150] == g2["activa"][:150]).all() and (g1["lado"][:150] == g2["lado"][:150]).all()
+    # JAPON_COMPUESTO
+    monkeypatch.setattr(Q, "cargar", lambda sym, blq: _mercado(200, semilla={"6J": 1, "NKD": 2, "ES": 3}[sym], sym=sym))
+    Q._japon_nocturno.cache_clear()
+    j1 = Q.japon_compuesto(M)
+    assert j1["activa"].any() and set(np.unique(j1["lado"][j1["valida"]])).issubset({-1.0, 1.0})
+    # PRIMA_IV con GC / GVZ
+    t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(11)
+    c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t)
+    monkeypatch.setattr(Q, "_cboe", lambda: c)
+    G = _mercado(200, sym="GC"); G.S = pd.DataFrame(dict(c16=1800 + r.normal(0, 5, len(t)).cumsum()), index=G.ses)
+    assert Q.prima_iv(G)["valida"].any() and Q.prima_iv(M, indice_iv="vxn_close")["valida"].any()

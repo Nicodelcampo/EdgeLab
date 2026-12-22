@@ -44,7 +44,18 @@ def completar(f: dict[str, Any]) -> dict[str, Any]:
     if a < s.desde: raise ValueError(f"{x['id']}: la señal {f['senal']} recién se conoce en el minuto {s.desde}")
     if x["condicion"] and minuto(x["condicion"]["ventana"][1]) > a: raise ValueError(f"{x['id']}: la condición termina después de la entrada")
     en = x["entrada"] or {}
-    if set(en) not in (set(), {"limite_atr"}) and not ({"disparador"} <= set(en) <= {"disparador", "parametros", "disparos", "hasta"} and en["disparador"] in DI.DISPARADORES): raise ValueError(f"{x['id']}: entrada desconocida {en}")
+    lim_ok = "limite_atr" in en and set(en) <= {"limite_atr", "desde", "respaldo", "peso_inicial", "peso_respaldo", "costo_limite"}
+    disp_ok = "disparador" in en and set(en) <= {"disparador", "parametros", "disparos", "hasta", "enfriamiento"} and en["disparador"] in DI.DISPARADORES
+    if en and not (lim_ok or disp_ok): raise ValueError(f"{x['id']}: entrada desconocida {en}")
+    if lim_ok:
+        if float(en["limite_atr"]) <= 0: raise ValueError(f"{x['id']}: limite_atr debe ser > 0")
+        if "desde" in en and not (a <= minuto(en["desde"]) < b): raise ValueError(f"{x['id']}: `desde` fuera de la ventana")
+        if "respaldo" in en and not (a < minuto(en["respaldo"]) < b): raise ValueError(f"{x['id']}: `respaldo` fuera de la ventana")
+        if "desde" in en and "respaldo" in en and not (minuto(en["desde"]) < minuto(en["respaldo"])): raise ValueError(f"{x['id']}: `desde` debe ser anterior a `respaldo`")
+        if not (0.0 <= float(en.get("peso_inicial", 0.0)) < 1.0): raise ValueError(f"{x['id']}: peso_inicial debe estar en [0, 1)")
+        if not (0.0 <= float(en.get("peso_respaldo", 1.0)) <= 1.0): raise ValueError(f"{x['id']}: peso_respaldo debe estar en [0, 1]")
+        if en.get("costo_limite", "base") not in ("base", "comision"): raise ValueError(f"{x['id']}: costo_limite desconocido")
+    if disp_ok and int(en.get("enfriamiento", 0)) < 0: raise ValueError(f"{x['id']}: enfriamiento debe ser >= 0")
     if "disparador" not in en and (x["stop_atr"] == "estructura" or x["objetivo_r"]): raise ValueError(f"{x['id']}: stop de estructura y objetivo sólo van con disparador")
     if "disparador" in en and (x["unidad"] == "sd120" or x["relleno"] != "conservador" or x["salida"] != "apertura"): raise ValueError(f"{x['id']}: el disparador va con salida en apertura, relleno conservador y unidad en puntos")
     return x
@@ -97,22 +108,52 @@ def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None) -> p
     if f["condicion"]:
         ca, cb = (minuto(h) for h in f["condicion"]["ventana"]); r0 = _retorno(M, ca, cb, tol); val &= np.isfinite(r0) & (np.sign(r0) == f["condicion"]["signo"])
     if f["entrada"] and "disparador" in f["entrada"]: return _con_disparador(M, f, lado, act, val, u, i0, i0 + fin, px, c1, c2)
+    riesgo = u * (f["stop_atr"] or 1.0)
+    def _pata(el: np.ndarray, pe_l: np.ndarray, c1_l: float, c2_l: float, act_l: np.ndarray):
+        dl = (j >= el[:, None]) & (j < fin[:, None]) & act_l[:, None]
+        pl = np.where(dl & np.isfinite(lo), lo, np.inf).min(1) if f["unidad"] != "sd120" else np.zeros(n)
+        pl = np.where(act_l & np.isfinite(pl), pl, pe_l)
+        sl_ = salida.copy(); tl = np.zeros(n, bool)
+        if f["stop_atr"]:
+            sp = pe_l - riesgo; Ts = dl & (lo <= sp[:, None]); tl = Ts.any(1); t = Ts.argmax(1)
+            hueco = np.where(t > el, ab[fila, t], np.inf) if cons else np.inf
+            sl_ = np.where(tl, np.minimum(sp, hueco), sl_)
+        return (np.where(act_l, (sl_ - pe_l) / riesgo, 0.0), np.where(act_l, c1_l * k1 / riesgo, 0.0),
+                np.where(act_l, c2_l * k2 / riesgo, 0.0), tl, np.where(act_l, np.maximum(0.0, (pe_l - pl) / riesgo), 0.0))
     if f["entrada"]:
-        lim = pe - f["entrada"]["limite_atr"] * u; T = dentro & ((lo < lim[:, None]) if cons else (lo <= lim[:, None])); val &= T.any(1); e = T.argmax(1); pe = lim; dentro &= j >= e[:, None]
-    riesgo = u * (f["stop_atr"] or 1.0); toca = np.zeros(n, bool); peor = np.where(dentro & np.isfinite(lo), lo, np.inf).min(1) if f["unidad"] != "sd120" else np.zeros(n)
-    if f["stop_atr"]:
-        sp = pe - riesgo; T = dentro & (lo <= sp[:, None]); toca = T.any(1); t = T.argmax(1); hueco = np.where(t > e, ab[fila, t], np.inf) if cons else np.inf
-        salida = np.where(toca, np.minimum(sp, hueco), salida)
-    bruto, c1, c2 = (salida - pe) / riesgo, c1 * k1 / riesgo, c2 * k2 / riesgo
-    return pd.DataFrame(dict(fecha=M.ses, bloque=M.bloque, mercado=M.sym, clase=np.where(act, "EVENTO", "NADA"), lado=lado, unidad=u, bruto=bruto, costo=c1,
-                             R=bruto - c1, R_adv=bruto - c2, stop=toca, mae=np.maximum(0.0, (pe - peor) / riesgo)))[val].reset_index(drop=True)
+        en = f["entrada"]; inst = MICRO.get(M.sym, M.sym); w0 = float(en.get("peso_inicial", 0.0)); w_rem = 1.0 - w0
+        com_l = (costos.comision_rt_usd(inst, "max") / costos.tick_value_usd(inst)) * costos.tick_size(inst)
+        c1_lim, c2_lim = (com_l, com_l + 0.5 * costos.spread_ticks(inst) * costos.tick_size(inst) + costos.tick_size(inst)) if en.get("costo_limite", "base") == "comision" else (c1, c2)
+        d_off = M.col(minuto(en["desde"])) - i0 if "desde" in en else 0
+        r_off = M.col(minuto(en["respaldo"])) - i0 if "respaldo" in en else ancho
+        lim = pe - float(en["limite_atr"]) * u
+        j_lim = dentro & (j >= np.maximum(e[:, None], d_off)) & (j < np.minimum(fin[:, None], r_off))
+        T = j_lim & ((lo < lim[:, None]) if cons else (lo <= lim[:, None])); lleno = T.any(1); el_lim = T.argmax(1)
+        b0, co1_0, co2_0, t0, m0 = _pata(e, pe, c1, c2, np.full(n, w0 > 0, bool))
+        b1, co1_1, co2_1, t1, m1 = _pata(el_lim, lim, c1_lim, c2_lim, lleno)
+        hay_r = np.zeros(n, bool); w_fb = 0.0; b2 = co1_2 = co2_2 = m2 = np.zeros(n); t2 = np.zeros(n, bool)
+        if "respaldo" in en and float(en.get("peso_respaldo", 1.0)) > 0 and r_off < ancho:
+            w_fb = w_rem * float(en.get("peso_respaldo", 1.0)); rs = slice(r_off, min(r_off + tol + 1, ancho))
+            Wr = np.isfinite(M.O[:, i0 + rs.start:i0 + rs.stop]) & (np.arange(rs.start, rs.stop)[None, :] < fin[:, None])
+            hay_r = (~lleno) & Wr.any(1); er = np.where(hay_r, rs.start + Wr.argmax(1), 0)
+            pe_r = np.where(hay_r, lado * M.O[fila, np.minimum(i0 + er, M.O.shape[1] - 1)], pe)
+            b2, co1_2, co2_2, t2, m2 = _pata(er, pe_r, c1, c2, hay_r)
+        if w0 == 0.0: val &= lleno | hay_r
+        w_lim_v = np.where(lleno, w_rem, 0.0); w_fb_v = np.where(hay_r, w_fb, 0.0)
+        bruto = w0 * b0 + w_lim_v * b1 + w_fb_v * b2; c_b = w0 * co1_0 + w_lim_v * co1_1 + w_fb_v * co1_2
+        c_a = w0 * co2_0 + w_lim_v * co2_1 + w_fb_v * co2_2; mae = w0 * m0 + w_lim_v * m1 + w_fb_v * m2
+        toca = (t0 & (w0 > 0)) | (t1 & (w_lim_v > 0)) | (t2 & (w_fb_v > 0))
+    else:
+        bruto, c_b, c_a, toca, mae = _pata(e, pe, c1, c2, np.ones(n, bool))
+    return pd.DataFrame(dict(fecha=M.ses, bloque=M.bloque, mercado=M.sym, clase=np.where(act, "EVENTO", "NADA"), lado=lado, unidad=u, bruto=bruto, costo=c_b,
+                             R=bruto - c_b, R_adv=bruto - c_a, stop=toca, mae=mae))[val].reset_index(drop=True)
 
 
 def _con_disparador(M: Mercado, f: dict[str, Any], lado, act, val, u, i0: int, fin, px, c1: float, c2: float) -> pd.DataFrame:
     en = f["entrada"]; g = lado[:, None]; w = int(fin.max()) + 1; O, C = g * M.O[:, :w], g * M.C[:, :w]; H, L = np.where(g > 0, M.H[:, :w], -M.L[:, :w]), np.where(g > 0, M.L[:, :w], -M.H[:, :w])
     V = M.V[:, :w] if M.V is not None else np.full(O.shape, np.nan); D, S = DI.DISPARADORES[en["disparador"]](DI.Sesion(O, H, L, C, V, i0, u), **en.get("parametros", {}))
     hasta = M.col(minuto(en["hasta"])) if en.get("hasta") else w; est = f["stop_atr"] == "estructura"
-    x = DI.ejecutar(np.ascontiguousarray(D), np.ascontiguousarray(S), O, L, H, u, i0, hasta, fin.astype(np.int64), lado * px, val, 0.0 if est else float(f["stop_atr"] or 0), est, float(f["objetivo_r"] or 0), int(en.get("disparos", 1)), 0.05, 1.5)
+    x = DI.ejecutar(np.ascontiguousarray(D), np.ascontiguousarray(S), O, L, H, u, i0, hasta, fin.astype(np.int64), lado * px, val, 0.0 if est else float(f["stop_atr"] or 0), est, float(f["objetivo_r"] or 0), int(en.get("disparos", 1)), 0.05, 1.5, int(en.get("enfriamiento", 0)))
     i = x[:, 0].astype(int); r = x[:, 5]; T = pd.DataFrame(dict(i=i, bruto=(x[:, 4] - x[:, 3]) / r, costo=c1 / r, adv=c2 / r, stop=x[:, 6], mae=(x[:, 3] - x[:, 7]) / r, riesgo=r)); T = T.groupby("i").agg(bruto=("bruto", "sum"), costo=("costo", "sum"), adv=("adv", "sum"), stop=("stop", "mean"), mae=("mae", "max"), riesgo=("riesgo", "mean"), disparos=("bruto", "size")); i = T.index.to_numpy()
     return pd.DataFrame(dict(fecha=M.ses[i], bloque=M.bloque[i], mercado=M.sym, clase=np.where(act[i], "EVENTO", "NADA"), lado=lado[i], unidad=u[i], bruto=T.bruto.to_numpy(), costo=T.costo.to_numpy(), R=(T.bruto - T.costo).to_numpy(),
                              R_adv=(T.bruto - T.adv).to_numpy(), stop=T.stop.to_numpy(), mae=T.mae.to_numpy(), disparos=T.disparos.to_numpy(), riesgo_atr=(T.riesgo.to_numpy() / u[i])))
