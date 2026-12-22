@@ -1466,8 +1466,8 @@ def run_v(
 # - En dia no-viernes (`allow_friday_entries=False`),
 # - Con `dailyClose > SMA20` (19 cierres diarios previos + `dailyClose`),
 # - Con `SMA20_actual > SMA20_hace_5_dias`,
-# - Con rango RTH actual <= `1.5 * ATR20(H-L)`,
-# - Y si `use_down_rth_day_filter=True`, ademas `dailyClose < RTH_Open_hoy`.
+# - Con rango de la vela diaria `[0]` (la ultima cerrada) <= `1.5 * ATR20(H-L)` de `[1..20]`,
+# - Y si `use_down_rth_day_filter=True`, ademas `dailyClose < Opens[7][0]`.
 # - Si `use_post_maintenance_entry=True` (default): evalua senal a las `15:00 CT` (`barEnd`) y
 #   ejecuta entrada Long al mercado a partir de las `17:01 CT` (tras el mantenimiento CME 15:44-17:01),
 #   saliendo al `OPEN` de las `08:30 CT` del dia siguiente (`barEnd.Date > entryDate`).
@@ -1483,14 +1483,13 @@ def _overnight_current_daily_average(
     """Traduccion exacta de `FUNDEDSYNCSTACK.OvernightCurrentDailyAverage`."""
     total = current_close
     for k in range(1, length):
-        total += float(daily_closes_hist[d_prev - (k - 1)])
+        total += float(daily_closes_hist[d_prev - k])
     return total / float(length)
 
 
 def _try_overnight_signal(
     cfg: OvernightConfig,
     daily_close: float,
-    rth_open_today: float,
     d_opens: np.ndarray,
     d_closes: np.ndarray,
     d_prev: int,
@@ -1509,8 +1508,8 @@ def _try_overnight_signal(
     sum_r = 0.0
     sum_sq = 0.0
     for k in range(lb):
-        open_k = rth_open_today if k == 0 else float(d_opens[d_prev - (k - 1)])
-        prev_close_k = float(d_closes[d_prev - k])
+        open_k = float(d_opens[d_prev - k])
+        prev_close_k = float(d_closes[d_prev - k - 1])
         ret = (open_k - prev_close_k) / prev_close_k
         sum_r += ret
         sum_sq += ret * ret
@@ -1545,9 +1544,7 @@ def _passes_overnight_regime(
     cfg: OvernightConfig,
     daily_close: float,
     bar_end_dow_ct: int,
-    rth_open_today: float,
-    rth_high_today: float,
-    rth_low_today: float,
+    d_opens: np.ndarray,
     d_highs: np.ndarray,
     d_lows: np.ndarray,
     d_closes: np.ndarray,
@@ -1557,7 +1554,7 @@ def _passes_overnight_regime(
     if not cfg.allow_friday_entries and bar_end_dow_ct == 4:  # Viernes
         return False
 
-    if cfg.use_down_rth_day_filter and daily_close >= rth_open_today:
+    if cfg.use_down_rth_day_filter and daily_close >= float(d_opens[d_prev]):
         return False
 
     if cfg.use_rising_ma_slope_filter:
@@ -1569,17 +1566,17 @@ def _passes_overnight_regime(
         ma_len = cfg.moving_average_length
         # En IL: V_3 = slope_lb .. slope_lb + ma_len - 1 -> Closes[7][V_3]
         for k in range(slope_lb, slope_lb + ma_len):
-            prev_sum += float(d_closes[d_prev - (k - 1)])
+            prev_sum += float(d_closes[d_prev - k])
         prev_ma = prev_sum / float(ma_len)
         if cur_ma <= prev_ma:
             return False
 
     if cfg.use_rth_range_filter:
-        today_range = rth_high_today - rth_low_today
+        today_range = float(d_highs[d_prev] - d_lows[d_prev])
         atr_len = cfg.range_atr_length
         sum_range = 0.0
         for k in range(1, atr_len + 1):
-            idx = d_prev - (k - 1)
+            idx = d_prev - k
             sum_range += float(d_highs[idx] - d_lows[idx])
         atr = sum_range / float(atr_len)
         if atr > 0.0 and today_range > cfg.maximum_rth_range_to_atr * atr:
@@ -1594,6 +1591,10 @@ def run_o(
     cfg: Optional[OvernightConfig] = None,
 ) -> pd.DataFrame:
     """Ejecuta `Overnight` (`O`) sobre `ms.bip1` (1m ETH) y `ms.bip7` (1d RTH).
+
+    Indices diarios como los ve NT8 en historico: a las 15:00 CT la vela diaria de hoy
+    todavia no cerro, asi que `[0]` es la ultima completada (ayer) y `[k]` es `d_prev - k`.
+    "Rango de hoy" es el de esa `[0]`; las medias usan el cierre actual de 1m mas `[1..]`.
 
     Si `qty is None`, usa el sizing dinamico completo de `TryOvernightSignal * base_qty`
     (incluyendo el limite de margen que produce 0 contratos cuando `NQ > 25,000` bajo defaults).
@@ -1637,12 +1638,6 @@ def run_o(
     post_break_entry_pending = False
     post_break_signal_date = -1
     post_break_contracts = 0
-
-    # Estado causal RTH del dia actual sobre bip1 (08:30 < hhmmss_ct <= 15:15)
-    rth_date = -1
-    rth_open = 0.0
-    rth_high = 0.0
-    rth_low = 0.0
 
     # Puntero al ultimo bar diario RTH completado estrictamente antes de cal_date_ct[i]
     d_prev = -1
@@ -1708,19 +1703,6 @@ def run_o(
         while (d_prev + 1) < n7 and int(d_dates[d_prev + 1]) < cal_i:
             d_prev += 1
 
-        # 3) Acumular OHLC RTH causal de `cal_i` en curso (08:30 < t_ct <= 15:15)
-        if 83000 < t_ct <= 151500:
-            if rth_date != cal_i:
-                rth_date = cal_i
-                rth_open = o_i
-                rth_high = h_i
-                rth_low = l_i
-            else:
-                if h_i > rth_high:
-                    rth_high = h_i
-                if l_i < rth_low:
-                    rth_low = l_i
-
         # 4) EnforceDailyFuturesClose (en OnBarUpdate antes de RunOvernight)
         maint_blocked = False
         if cfg.enforce_daily_futures_close:
@@ -1737,8 +1719,8 @@ def run_o(
                     overnight_exit_pending = False
 
         # Warmup equivalente a `CurrentBars[7] < min_daily_bars`
-        # Necesitamos al menos `min_daily_bars` barras previas completadas (`d_prev + 1 >= min_daily_bars`).
-        if (d_prev + 1) < min_daily_bars:
+        # `CurrentBars[7]` es `d_prev`; el filtro de pendiente llega hasta `Closes[7][d_prev]`.
+        if d_prev < min_daily_bars:
             continue
 
         bar_end_time = int(end_hhmmss_ct[i])
@@ -1791,21 +1773,8 @@ def run_o(
 
         post_break_entry_pending = False
 
-        # Barra RTH en curso del dia [0]: causal desde bip1 (fallback a bip7 si ya cerro)
-        if rth_date == cal_i:
-            cur_rth_open = rth_open
-            cur_rth_high = rth_high
-            cur_rth_low = rth_low
-        elif (d_prev + 1) < n7 and int(d_dates[d_prev + 1]) == cal_i and int(s7.ts_ns[d_prev + 1]) <= t_ns:
-            idx_today = d_prev + 1
-            cur_rth_open = float(d_opens[idx_today])
-            cur_rth_high = float(d_highs[idx_today])
-            cur_rth_low = float(d_lows[idx_today])
-        else:
-            continue
-
         ok_sig, native_contracts, _, trend_on = _try_overnight_signal(
-            cfg, c_i, cur_rth_open, d_opens, d_closes, d_prev
+            cfg, c_i, d_opens, d_closes, d_prev
         )
         if qty is None and not ok_sig:
             continue
@@ -1815,9 +1784,7 @@ def run_o(
             cfg,
             c_i,
             bar_end_dow,
-            cur_rth_open,
-            cur_rth_high,
-            cur_rth_low,
+            d_opens,
             d_highs,
             d_lows,
             d_closes,
