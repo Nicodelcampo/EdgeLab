@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (113)
+## PISTA_VIVA (114)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Sólo DESC 2011-2025; REP y HOLDOUT sin leer para esta regla
   - Siguiente: Seguir en papel con VXN; no gastar REP sola (potencia 45 %): confirmar junta la familia de sesión entera si Nico lo decide
   - Evidencia: `docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md`, `docs/research/iv_nasdaq_sesion_20261221/EXPLORACION.md`, `docs/research/prima_iv_sesion_20261221/EXPLORACION.md`
+- **IBS de AlgoTradingHub en Japón: compra 15:25 Tokio si IBS < 0,30 y sale a las 15:25 del primer día con IBS > 0,5** (`F-ATH-IBS-JAPON-DESC`, 2026-12-21, ath_faltantes_20261221)
+  - Efecto: DESC 2018-2026: +0,114 R neto (161 ops), Sharpe 0,70 [0,11; 1,36], p 0,045; placebo +0,019 (p 0,11). Correlación mensual con las patas de EE. UU. -0,04 a 0,21; la canasta pasa de Sharpe 1,00 a 1,15
+  - Dónde: JPNIDXJPY Dukascopy M1, sólo DESC; pasa la noche
+  - Siguiente: Calcular potencia antes de pedir REP; candidata a pata del pilar IBS en cuenta swing, no en props intradía
+  - Evidencia: `docs/research/ath_faltantes_20261221/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -1045,10 +1050,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (69)
+## EN_SEGUIMIENTO (70)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Turnaround Tuesday DAX de AlgoTradingHub: lunes desde 02:05 NY bajo la media de 40 días, sale martes 15:55 NY** (`F-ATH-TT-DAX-SIN-POTENCIA`, 2026-12-21, ath_faltantes_20261221)
+  - Efecto: DESC: -0,004 R neto (48 ops), Sharpe -0,01, mínimo detectable 0,32 R; el mismo filtro en martes da +0,016 R
+  - Dónde: DEUIDXEUR Dukascopy M1, sólo DESC 2016-2026
+  - Siguiente: No insistir con estos datos: hace falta historia del DAX anterior a 2016 para decidir
+  - Evidencia: `docs/research/ath_faltantes_20261221/EXPLORACION.md`
 - **Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde 2022; entrando después de la reapertura no paga el costo** (`F-GOTOBI-USDJPY-BID-ASK`, 2026-12-17, GOTOBI_USDJPY_20261217)
   - Efecto: DESC 0,0924 R (p 0,008), REP 0,1893 R (p 0,075); 2022–2026 0,003 R en 122 operaciones
   - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
