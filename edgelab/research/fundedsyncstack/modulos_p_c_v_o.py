@@ -251,6 +251,7 @@ def _check_protective_exit_on_bar(
     bar_ts_ns: int,
     point_value: float,
     update_bars: bool = True,
+    limit_through: bool = False,
 ) -> Optional[TradeRecord]:
     """Evalua ordenes protectoras STOP y TARGET sobre una barra OHLC (conservador: STOP primero)."""
     if update_bars:
@@ -262,24 +263,24 @@ def _check_protective_exit_on_bar(
     has_target = not math.isnan(pos.target_price)
 
     if pos.side > 0:
-        if has_stop and bar_low <= pos.stop_price:
+        if has_stop and bar_low <= pos.stop_price and not (limit_through and has_target and bar_high > pos.target_price and bar_high - bar_open < bar_open - bar_low):
             exit_px = min(bar_open, pos.stop_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and bar_high >= pos.target_price:
-            exit_px = max(bar_open, pos.target_price)
+        if has_target and (bar_high > pos.target_price if limit_through else bar_high >= pos.target_price):
+            exit_px = pos.target_price if limit_through else max(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
             )
     else:
-        if has_stop and bar_high >= pos.stop_price:
+        if has_stop and bar_high >= pos.stop_price and not (limit_through and has_target and bar_low < pos.target_price and bar_open - bar_low < bar_high - bar_open):
             exit_px = max(bar_open, pos.stop_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and bar_low <= pos.target_price:
-            exit_px = min(bar_open, pos.target_price)
+        if has_target and (bar_low < pos.target_price if limit_through else bar_low <= pos.target_price):
+            exit_px = pos.target_price if limit_through else min(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
             )
@@ -532,14 +533,14 @@ def run_p(
                 bars=1,
             )
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, update_bars=False
+                pos, o_i, h_i, l_i, t_ns, pv, update_bars=False, limit_through=True
             )
             if closed is not None:
                 trades.append(closed)
                 pos = None
         elif pos is not None:
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, update_bars=True
+                pos, o_i, h_i, l_i, t_ns, pv, update_bars=True, limit_through=True
             )
             if closed is not None:
                 trades.append(closed)

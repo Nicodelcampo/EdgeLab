@@ -579,13 +579,14 @@ class _ModuleExecutionTracker:
                 return
             if has_tp and o >= self.target_price:
                 self.mfe_pts = max(self.mfe_pts, o - self.entry_price)
-                self._record_close(m, o, "TARGET")
+                self._record_close(m, self.target_price, "TARGET")  # la limite llena a su precio aunque abra mejor
                 return
-            if has_sl and l <= self.stop_price:
+            # NT8: si la apertura esta mas cerca del maximo recorre O-H-L-C (objetivo antes que stop); si no, O-L-H-C
+            if has_sl and l <= self.stop_price and not (has_tp and h > self.target_price and h - o < o - l):
                 self.mae_pts = max(self.mae_pts, self.entry_price - self.stop_price)
                 self._record_close(m, self.stop_price, "STOP")
                 return
-            if has_tp and h >= self.target_price:
+            if has_tp and h > self.target_price:  # NT8: la limite necesita que el precio la atraviese
                 self.mfe_pts = max(self.mfe_pts, h - self.entry_price)
                 self.mae_pts = max(self.mae_pts, self.entry_price - l)
                 self._record_close(m, self.target_price, "TARGET")
@@ -599,13 +600,13 @@ class _ModuleExecutionTracker:
                 return
             if has_tp and o <= self.target_price:
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - o)
-                self._record_close(m, o, "TARGET")
+                self._record_close(m, self.target_price, "TARGET")  # la limite llena a su precio aunque abra mejor
                 return
-            if has_sl and h >= self.stop_price:
+            if has_sl and h >= self.stop_price and not (has_tp and l < self.target_price and o - l < h - o):
                 self.mae_pts = max(self.mae_pts, self.stop_price - self.entry_price)
                 self._record_close(m, self.stop_price, "STOP")
                 return
-            if has_tp and l <= self.target_price:
+            if has_tp and l < self.target_price:
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - l)
                 self.mae_pts = max(self.mae_pts, h - self.entry_price)
                 self._record_close(m, self.target_price, "TARGET")
