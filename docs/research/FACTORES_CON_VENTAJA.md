@@ -615,7 +615,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (84)
+## PALANCA_DE_DISENO (85)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -624,6 +624,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
   - Siguiente: Rehacer las series de los módulos con las reglas corregidas y medir cada uno en DESC; completar el M1 de NQ (2025-06-30, 2025-07-01, 2026-01-26 y domingos de cambio de contrato)
   - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`
+- **IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME (18:05-15:55, stop 1,5 ATR), partido por período** (`F-IBS-SESION-SE-APAGA-2022`, 2026-12-22, SWING_A_INTRADIA_20261222)
+  - Efecto: Sharpe 0,91 hasta 2017, 0,75 en 2018-21 y -0,24 en 2022-26; IBS < 0,20 -0,22 en 2022-26
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No darle tamaño en cuentas prop sin partir por período la REP ya leída; seguir en papel
+  - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
 - **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
   - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)
   - Dónde: DESC, 57 + 36 variantes
@@ -1485,7 +1490,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (184)
+## NO_REPETIR (185)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1509,6 +1514,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
   - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
   - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_tesoros_20261222/EXPLORACION.md`
+- **Usar señales swing (IBS, C2_VZ, VIX, ID08, FOMC, cambio de mes, caída, prima, tendencia 20/60) como dirección de reglas intradía (banda NQ, RQ5, SOM, Franklin, T, R)** (`F-SENAL-SWING-COMO-DIRECCION-NO`, 2026-12-22, SWING_A_INTRADIA_20261222)
+  - Efecto: 174 celdas: 10 con p < 0,05 contra 8,7 esperadas. Única con muestra: Franklin vendiendo tras caída fuerte -0,339 R (n 91)
+  - Dónde: DESC A5 2018-26
+  - Siguiente: No repetir en general; sólo vigilar Franklin en contra de una caída fuerte
+  - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)
