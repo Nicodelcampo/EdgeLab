@@ -395,6 +395,18 @@ def _comparar_ops(v: pd.DataFrame, e: pd.DataFrame, huso: str) -> tuple[dict, pd
     return r, pd.concat([solo_nt8, solo_el]).sort_values("tu")
 
 
+def _salidas_cartera(f: Path, e: pd.DataFrame, mod: str, huso: str) -> dict:
+    """En modo cartera el emparejado de NT8 no vale, pero cada orden lleva el nombre de su módulo: compara las órdenes de salida."""
+    d = _leer_trades(f)
+    n = pd.concat([d[[f"{a} name", f"{a} time", f"{a} price"]].set_axis(["nombre", "t", "px"], axis=1) for a in ("Entry", "Exit")])
+    n = n[n.nombre.str.startswith(mod + "_", na=False) & ~n.nombre.str.contains(r"_E_[LS]_\d+$", na=True)].drop_duplicates("nombre")
+    v = pd.DataFrame({"tu": _a_utc(_horas(n.t), huso), "px": pd.to_numeric(n.px.str.replace(",", "."), errors="coerce")}).dropna().sort_values("tu")
+    a = pd.merge_asof(e[["tx_e", "pxs_e"]].rename(columns={"tx_e": "tu"}).sort_values("tu"), v, on="tu", direction="nearest",
+                      tolerance=pd.Timedelta("1min"))
+    ok = a.px.notna()
+    return dict(misma_salida=round(float(ok.mean()), 3), mismo_precio_salida=round(float((a.px - a.pxs_e)[ok].abs().lt(0.01).mean()), 3) if ok.any() else None)
+
+
 def originales(carpeta: str, salida: str = "") -> dict:
     fs = sorted([*Path(carpeta).glob("*.csv"), *Path(carpeta).glob("*.csv.gz")])
     if not fs:
@@ -410,12 +422,13 @@ def originales(carpeta: str, salida: str = "") -> dict:
     res: dict = {}
     for nombre, g in G.items():
         una = g.modulo.nunique() == 1
-        print(f"{nombre} ({'un módulo' if una else 'modo cartera: las salidas no son comparables'})")
+        print(f"{nombre} ({'un módulo' if una else 'modo cartera: salidas por nombre de orden'})")
         res[nombre] = {}
         for mod in [m for m in E if (g.modulo == m).any()]:
             r, dif = max((_comparar_ops(g[g.modulo == mod], E[mod], h) for h in HUSOS), key=lambda x: x[0]["nt8_en_edgelab"] or 0)
             if not una:
-                r["misma_salida"] = r["mismo_precio_salida"] = None
+                huso = next(h for h in HUSOS if h.endswith(r["huso"]))
+                r.update(_salidas_cartera(Path(carpeta) / nombre, E[mod], mod, huso))
             r["primeras_diferencias"] = [f"{t:%Y-%m-%d %H:%M} UTC {'largo' if l > 0 else 'corto'} falta en {q}"
                                          for t, l, q in zip(dif.tu.head(5), dif.lado, dif.falta_en)]
             res[nombre][mod] = r

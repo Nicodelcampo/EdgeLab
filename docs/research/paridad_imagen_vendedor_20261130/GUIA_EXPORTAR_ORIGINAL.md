@@ -9,7 +9,9 @@ Estado: VIGENTE — paso previo a completar la réplica (2026-12-22). Es verific
 ## Antes
 1. Hora central de EE. UU. en **los dos** lugares: Windows y NinjaTrader (Tools → Options → General → Time zone). Reiniciar NinjaTrader.
    Cambiar sólo Windows no alcanza: el 2026-12-22 la exportación salió con el gráfico en hora de Buenos Aires y hubo que descartarla.
-2. Strategy Analyzer, sólo backtest. No activar la estrategia en ninguna cuenta.
+2. Los datos M1 guardados también tienen que estar en hora central. Si se bajaron con otro huso, con NT8 cerrado mover
+   `db/minute/NQ *` y `db/cache/*Central Standard Time` a otra carpeta, y dejar que NT8 los baje de nuevo.
+3. Strategy Analyzer, sólo backtest. No activar la estrategia en ninguna cuenta.
 
 ## Configuración
 El panel **no** deja elegir módulo, `Custom` ni prender T, Q o N (el vendedor los oculta): sale una sola corrida en modo cartera.

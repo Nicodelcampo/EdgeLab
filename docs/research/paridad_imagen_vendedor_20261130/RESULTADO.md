@@ -203,3 +203,30 @@ Episodios (§6):
 Aporte al referente:
 - R, E, C y S de EdgeLab reproducen al producto operación por operación, con precio igual al tick.
 - Se encontró que Z, O y F del producto operan a otra hora en una PC con hora de Argentina: es un riesgo operativo directo sobre Z.
+
+## 8. Con la hora correcta la réplica coincide en 12 módulos (agregado el 2026-12-22; reemplaza la lectura por módulo de §6)
+- **Corrida:** el mismo producto (1.0.0.5, build 2026-10-29.1), 2024-01-01 → 2026-09-30, NQ DEC26 sin ajustar, modo cartera, perfil
+  Lucid50K, bloqueo de noticias apagado. Windows, NinjaTrader **y los datos guardados** en hora de Chicago.
+- **Qué fallaba en noviembre:** la hora, no la traducción. Además de Windows y NT8, el historial M1 de NQ estaba grabado en hora de Buenos
+  Aires y NT8 lo leía como hora local; hubo que volver a bajarlo. ES y MNQ muestran las mismas horas en sus archivos.
+- **Uso:** paridad. No se midió rentabilidad ni se eligió ninguna regla.
+
+| Módulo | Entradas NT8 / EdgeLab | Misma entrada (±1 min) | Mismo precio | Misma salida (±1 min) | Mismo precio de salida |
+|---|---|---|---|---|---|
+| **R** | 92 / 90 | 0,967 | 1,000 | 1,000 | 1,000 |
+| **Z** | 73 / 73 | 1,000 | 1,000 | 0,986 | 0,986 |
+| **A20** | 634 / 630 | 0,989 | 0,997 | 0,960 | 0,995 |
+| **V** | 403 / 404 | 0,938 | 1,000 | 0,965 | 0,990 |
+| **S** | 1183 / 1189 | 0,986 | 1,000 | 0,988 | 0,889 |
+| **E** | 634 / 624 | 0,975 | 1,000 | 0,982 | 0,997 |
+| **C** | 179 / 176 | 0,966 | 0,827 | 0,955 | 0,899 |
+| **O** | 182 / 188 | 0,923 | 1,000 | 0,884 | 1,000 |
+| **W** | 3360 / 3340 | 0,992 | 0,999 | 0,998 | 0,998 |
+| **P** | 365 / 363 | 0,992 | 1,000 | 0,972 | 0,994 |
+| **F** | 223 / 223 | 0,996 | 1,000 | 0,991 | 1,000 |
+| **A1** | 2547 / 2543 | 0,993 | 1,000 | 0,994 | 0,998 |
+
+- **Diferencias que quedan:** O (parte de los días), V (una vela de 5 min de diferencia), C (minutos y precio) y precio de salida de S.
+  En E, varias caen en lunes de cambio de contrato.
+- **Sin comparar:** T, Q y N vienen apagados y el panel no permite prenderlos.
+- Salida completa: `RESULTADO_ORIGINAL_CT.json`. Comando: `python tools/paridad_imagen_vendedor_20261130.py originales <carpeta>`.

@@ -619,6 +619,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Con Windows, NT8 y los datos guardados en hora de Chicago, la traducción EdgeLab de FundedSync reproduce al producto operación por operación en 12 módulos; lo que fallaba era la hora** (`F-FUNDEDSYNC-PARIDAD-ORIGINAL-CT`, 2026-12-22, sesion)
+  - Efecto: 2024-01 → 2026-09, misma entrada ±1 min: Z 1,00; F, A1, W, P 0,99; A20 y S 0,99; E 0,98; R y C 0,97; V 0,94; O 0,92. Salidas ±1 min 0,96–1,00 salvo O 0,88. T, Q y N sin comparar: el producto los trae apagados
+  - Dónde: Paridad de edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5 en NT8; no es evidencia de rentabilidad
+  - Siguiente: Afinar O, V, C y el precio de salida de S; T sólo se puede verificar si el vendedor permite prenderlo. Revisar la hora de los datos M1 de ES y MNQ en NT8
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_ORIGINAL_CT.json`
 - **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
   - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)
   - Dónde: DESC, 57 + 36 variantes
@@ -789,11 +794,6 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Paridad de la traducción Python/NT8 de FundedSync contra el producto (NQ, 2021-09 → 2026-04)
   - Siguiente: Exportar operaciones del FundedSync original en el Strategy Analyzer (2021-09-01 → 2026-09-01) y comparar operación por operación O, S y W primero; no ajustar parámetros a la imagen
   - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.json`
-- **En el FUNDEDSYNCSTACK original, Z, O y F siguen el reloj de la PC: con hora de Argentina operan a la hora de reloj de Chicago en el huso equivocado (Z a las 06:32 ET en invierno, no en la apertura regular); R, E, C y S de EdgeLab reproducen al producto operación por operación** (`F-FUNDEDSYNC-HORA-LOCAL-Z-O-F`, 2026-11-30, sesion)
-  - Efecto: Grilla NT8 18317f22 (2024-01 → 2026-09, modo cartera, NQ DEC26 ajustado): misma entrada ±1 min E 0,98, R 0,96, C 0,96, S 0,76 (precio igual al tick); V 0,55 y A20 0,32 con 0,95 y 0,85 en mismo día y sentido; Z 0,41 y O 0,86 sólo leyendo la hora local como Chicago, con precio distinto; W 0,19, P 0,04, F 0,03
-  - Dónde: Operación del producto FundedSync en NT8 (PC de Nico) y paridad de la traducción EdgeLab
-  - Siguiente: Poner NT8 (o la PC) en hora de Chicago, volver a exportar la grilla con T y Z y verificar que T entra a la apertura regular de Nueva York antes de operarlo; cargar un año de historia antes del inicio en el Strategy Analyzer
-  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_GRILLAS_NT8.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
