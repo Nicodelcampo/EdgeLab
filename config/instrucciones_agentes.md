@@ -9,6 +9,8 @@
 Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
 **Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.
 
+**Prioridad 1 del sistema (Nico, 2026-12-22): la matriz de conocimiento** (`docs/MATRIZ_CONOCIMIENTO.md`): qué hizo cada estrategia en cada estado del mercado, medido igual para todas, con los fracasos incluidos. Crearla y mejorarla va antes que cualquier otra herramienta nueva. No frena la búsqueda de ventajas: cada corrida guarda sus operaciones para alimentarla, y lo que la matriz sugiere es una pista, no una prueba.
+
 ## 2. Dos carriles
 | | **EXPLORAR** (por defecto) | **CONFIRMAR** (sólo lo nominado) |
 |---|---|---|
