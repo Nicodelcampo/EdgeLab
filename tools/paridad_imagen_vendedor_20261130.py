@@ -13,6 +13,9 @@ Qué hace (descriptivo, sin P&L nuevo de research: compara curvas ya conocidas c
               (grillas de Nico del 2026-11-20, 2024-01-01 → 2026-09-30, modo cartera, NQ DEC26 ajustado hacia atrás):
               EdgeLab corre desde 2024-01-01 sin historia (como NT8) sobre la serie ajustada con los escalones medidos; se
               comparan las ÓRDENES de entrada de cada módulo (en modo cartera NT8 empareja entradas de un módulo con salidas de otro).
+  originales  <carpeta> [salida.json]: lo mismo para exportaciones nuevas del producto (*.csv o *.csv.gz de la solapa Trades), idealmente
+              una por módulo y con la PC en hora de Chicago. Compara entradas Y salidas, en los dos sentidos, y lista las primeras
+              diferencias. Rechaza archivos con operaciones desde el 2026-10-01 (frontera sellada).
   comparar    eje temporal (barrido de desfase), una escala por módulo (el gráfico no tiene escala común: se mide), nulo cruzado
               (imagen del módulo m contra la curva de EdgeLab de otro módulo) y techo de medición (la curva de EdgeLab
               rasterizada a 1 px y muestreada en las mismas columnas que la imagen).
@@ -22,10 +25,12 @@ Uso:
   python tools/paridad_imagen_vendedor_20261130.py correr          # ~2 min
   python tools/paridad_imagen_vendedor_20261130.py comparar
   python tools/paridad_imagen_vendedor_20261130.py grillas         # ~2 min
+  python tools/paridad_imagen_vendedor_20261130.py originales E:/DatosNT8/fundedsync_original
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -300,10 +305,11 @@ def _leer_grilla(f: Path) -> pd.DataFrame:
     return n.groupby("nombre").agg(t=("t", "min"), px=("px", "first"), modulo=("modulo", "first"), lado=("lado", "first")).reset_index()
 
 
-def _ops_edgelab_ajustado() -> dict[str, pd.DataFrame]:
+def _ops_edgelab_ajustado(modulos: list[str]) -> dict[str, pd.DataFrame]:
     sys.path.insert(0, str(ROOT))
     from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data
-    m = pd.read_parquet(ROOT / "data/m1nt8/NQ_M1_nonadj_utc.parquet")
+    m = pd.read_parquet(Path(os.environ.get("EDGELAB_DATOS", ROOT / "data")) / "m1nt8/NQ_M1_nonadj_utc.parquet",
+                        filters=[("datetime", ">=", pd.Timestamp("2024-01-01")), ("datetime", "<", pd.Timestamp("2026-10-01"))])
     m = m[(m.index >= "2024-01-01") & (m.index < "2026-10-01")].copy()
     off = pd.Series(2731.5, index=m.index)
     for dia, nuevo in ESCALONES:
@@ -314,15 +320,94 @@ def _ops_edgelab_ajustado() -> dict[str, pd.DataFrame]:
                         "close": m.close.values, "volume": m.volume.values})
     ms = build_multi_series(load_m1_data(raw, tz_input="UTC", allow_sellado=False), tz_input="UTC", allow_sellado=False)
     out = {}
-    for mod in ["A1", "A20", "R", "Z", "V", "S", "W", "P", "F", "E", "C", "O"]:
+    for mod in modulos:
         d = correr_modulo(mod, ms, perfil="il_fabrica")
         out[mod] = pd.DataFrame({"tu": pd.to_datetime(d.entry_time_utc, unit="ns").astype("datetime64[ns]"), "lado": d.side.values,
-                                 "px_e": d.entry_price.values})
+                                 "px_e": d.entry_price.values,
+                                 "tx_e": pd.to_datetime(d.exit_time_utc, unit="ns").astype("datetime64[ns]"), "pxs_e": d.exit_price.values})
     return out
 
 
+FRONTERA = pd.Timestamp("2026-10-01")       # HOLDOUT-A4
+TODOS = ["T", "R", "Z", "A20", "V", "S", "E", "C", "O", "W", "P", "F", "A1", "Q", "N"]
+
+
+def _a_utc(t: pd.Series, huso: str) -> pd.Series:
+    return t.dt.tz_localize(huso, ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC").dt.tz_localize(None).astype("datetime64[ns]")
+
+
+def _leer_original(f: Path) -> pd.DataFrame:
+    """Operaciones de una exportación del producto: una fila por orden de entrada (junta los cierres parciales)."""
+    d = pd.read_csv(f, sep=";", dtype=str)
+    d.columns = [c.strip() for c in d.columns]
+    x = d["Entry name"].str.extract(r"^([A-Z0-9]+)_E_([LS])_(\d+)$")
+    mods = set(d["Entry name"].str.extract(r"^([A-Z0-9]+)_", expand=False).dropna())
+    t_max = pd.to_datetime(pd.concat([d["Entry time"], d["Exit time"]]), format="%d/%m/%Y %H:%M:%S").max()
+    if t_max >= FRONTERA:
+        raise SystemExit(f"{f.name}: tiene operaciones desde el 2026-10-01 (sellado). Exportar de nuevo con fin 2026-09-30.")
+    if len(mods) > 1:      # modo cartera: NT8 cruza módulos y una entrada puede figurar en la columna de salida
+        g = _leer_grilla(f)
+        return g.assign(ts=g.t, pxs=np.nan)
+    ajenas = sorted(set(d.loc[x[0].isna(), "Entry name"].dropna().str.replace(r"\d+$", "#", regex=True)))
+    if ajenas:
+        print(f"  aviso {f.name}: nombres de entrada no reconocidos {ajenas[:6]}")
+    d = d.assign(modulo=x[0], lado=np.where(x[1] == "L", 1, -1))[x[0].notna()]
+    for a, b in (("Entry time", "t"), ("Exit time", "ts")):
+        d[b] = pd.to_datetime(d[a], format="%d/%m/%Y %H:%M:%S")
+    for a, b in (("Entry price", "px"), ("Exit price", "pxs")):
+        d[b] = pd.to_numeric(d[a].str.replace(",", "."), errors="coerce")
+    d = d.sort_values(["t", "ts"], kind="stable")
+    return d.groupby(["modulo", "Entry name"], sort=False).agg(t=("t", "min"), px=("px", "first"), lado=("lado", "first"), ts=("ts", "max"),
+                                                               pxs=("pxs", "last")).reset_index()
+
+
+def _comparar_ops(v: pd.DataFrame, e: pd.DataFrame, huso: str) -> tuple[dict, pd.DataFrame]:
+    """Coincidencia uno a uno de entradas (±1 min y mismo lado) y, sobre las emparejadas, de salidas."""
+    v = v.assign(tu=_a_utc(v.t, huso), tsu=_a_utc(v.ts, huso)).dropna(subset=["tu"]).sort_values("tu").reset_index(drop=True)
+    if len(v):
+        e = e[(e.tu >= v.tu.min().normalize()) & (e.tu <= v.tu.max().normalize() + pd.Timedelta("1D"))]
+    e = e.sort_values("tu").reset_index(drop=True).assign(k=lambda x: x.index, te=lambda x: x.tu)
+    a = pd.merge_asof(v, e, on="tu", by="lado", direction="nearest", tolerance=pd.Timedelta("1min"))
+    a.loc[a.k.duplicated() & a.k.notna(), ["k", "te", "px_e", "tx_e", "pxs_e"]] = None
+    emp = a[a.k.notna()]
+    dv, de = set(zip(v.tu.dt.date, v.lado)), set(zip(e.tu.dt.date, e.lado))
+    sal = (emp.tsu - pd.to_datetime(emp.tx_e)).abs() <= pd.Timedelta("1min")
+    pct = lambda x, n: round(float(x) / n, 3) if n else None
+    r = dict(huso=huso.split("/")[-1], entradas_nt8=len(v), entradas_edgelab=len(e), nt8_en_edgelab=pct(len(emp), len(v)),
+             edgelab_en_nt8=pct(len(emp), len(e)), mismo_precio=pct((emp.px - emp.px_e.astype(float)).abs().lt(0.01).sum(), len(emp)),
+             misma_salida=pct(sal.sum(), len(emp)), mismo_precio_salida=pct((emp.pxs - emp.pxs_e.astype(float)).abs().lt(0.01).sum(), len(emp)),
+             mismo_dia_y_lado=pct(len(dv & de), len(dv)))
+    solo_nt8 = a[a.k.isna()][["tu", "lado", "px"]].assign(falta_en="edgelab")
+    solo_el = e[~e.k.isin(emp.k)][["tu", "lado", "px_e"]].rename(columns={"px_e": "px"}).assign(falta_en="nt8")
+    return r, pd.concat([solo_nt8, solo_el]).sort_values("tu")
+
+
+def originales(carpeta: str, salida: str = "") -> dict:
+    fs = sorted([*Path(carpeta).glob("*.csv"), *Path(carpeta).glob("*.csv.gz")])
+    if not fs:
+        raise SystemExit(f"No hay exportaciones .csv en {carpeta}")
+    G = {f.name: _leer_original(f) for f in fs}
+    E = _ops_edgelab_ajustado([m for m in TODOS if any((g.modulo == m).any() for g in G.values())])
+    res: dict = {}
+    for nombre, g in G.items():
+        una = g.modulo.nunique() == 1
+        print(f"{nombre} ({'un módulo' if una else 'modo cartera: las salidas no son comparables'})")
+        res[nombre] = {}
+        for mod in [m for m in E if (g.modulo == m).any()]:
+            r, dif = max((_comparar_ops(g[g.modulo == mod], E[mod], h) for h in HUSOS), key=lambda x: x[0]["nt8_en_edgelab"] or 0)
+            if not una:
+                r["misma_salida"] = r["mismo_precio_salida"] = None
+            r["primeras_diferencias"] = [f"{t:%Y-%m-%d %H:%M} UTC {'largo' if l > 0 else 'corto'} falta en {q}"
+                                         for t, l, q in zip(dif.tu.head(5), dif.lado, dif.falta_en)]
+            res[nombre][mod] = r
+            print(f"  {mod:4s} " + " ".join(f"{k}={x}" for k, x in r.items() if k != "primeras_diferencias"))
+    if salida:
+        Path(salida).write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    return res
+
+
 def grillas() -> dict:
-    E = _ops_edgelab_ajustado()
+    E = _ops_edgelab_ajustado(["A1", "A20", "R", "Z", "V", "S", "W", "P", "F", "E", "C", "O"])
     res = {}
     for f in sorted(GRILLAS.glob("*.csv.gz")):
         g = _leer_grilla(f)
@@ -353,4 +438,5 @@ def grillas() -> dict:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"vectorizar": vectorizar, "correr": correr, "correr_sep": lambda: correr("2021-09-01", USD_SEP), "comparar": comparar, "grillas": grillas}.get(cmd, lambda: print(__doc__))()
+    {"vectorizar": vectorizar, "correr": correr, "correr_sep": lambda: correr("2021-09-01", USD_SEP), "comparar": comparar, "grillas": grillas,
+     "originales": lambda: originales(*sys.argv[2:4])}.get(cmd, lambda: print(__doc__))()
