@@ -147,7 +147,7 @@ def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
     if not commit: return 0
     lec = json.loads((ROOT / "docs/research" / camp_id / "LECTURA.json").read_text(encoding="utf-8"))
     # sólo entra lo de la campaña y lo que generó este comando; un cambio ajeno que ya estaba en el árbol queda afuera y se avisa
-    propios = [f"docs/research/{camp_id}", *lec.get("herramientas", []), "docs/research/FACTORES.jsonl", "docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md"]
+    propios = [f"docs/research/{camp_id}", *lec.get("herramientas", []), "docs/research/FACTORES.jsonl", "docs/research/LIBRO_LORD.json", "docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md"]
     propios += [x[3:] for x in git("status", "--porcelain", "-uall").splitlines() if x not in antes and x[:2].strip() in ("M", "A")]
     propios += [s for s in json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["salidas"] if (ROOT / s).exists()]
     git("add", "--", *dict.fromkeys(propios)); git("commit", "-m", f"research({camp_id}): {lec['factor']['estado']} - cierre de campaña")
