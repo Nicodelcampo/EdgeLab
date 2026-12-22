@@ -291,21 +291,35 @@ ESCALONES = [("2024-03-08", 2484.0), ("2024-06-14", 2223.25), ("2024-09-13", 198
 HUSOS = ["America/Argentina/Buenos_Aires", "America/Chicago"]   # la grilla está en hora de la PC; Z, O y F siguen la hora CT
 
 
-def _leer_grilla(f: Path) -> pd.DataFrame:
-    d = pd.read_csv(f, sep=";", dtype=str).iloc[:, :23]
+def _horas(t: pd.Series) -> pd.Series:
+    """Hora de NT8: «1/1/2024 22:02:00» o «01/01/2024 10:02:00 p. m.» (según el formato regional de Windows)."""
+    x = t.str.replace("\u00a0", " ").str.replace("\u202f", " ")
+    x = x.str.replace(r"\s*([ap])\.?\s*m\.?$", r" \1m", regex=True, case=False)
+    ampm = x.str.contains(r" [ap]m$", case=False, na=False).any()
+    return pd.to_datetime(x, format="%d/%m/%Y %I:%M:%S %p" if ampm else "%d/%m/%Y %H:%M:%S")
+
+
+def _leer_trades(f: Path) -> pd.DataFrame:
+    """CSV de la solapa Trades, con separador «;» (decimal coma) o «,» (decimal punto)."""
+    d = pd.read_csv(f, sep=None, engine="python", dtype=str, index_col=False, encoding_errors="replace")
     d.columns = [c.strip() for c in d.columns]
+    return d.loc[:, [c for c in d.columns if c and not c.startswith("Unnamed")]]
+
+
+def _leer_grilla(f: Path) -> pd.DataFrame:
+    d = _leer_trades(f)
     n = pd.concat([d[["Entry name", "Entry time", "Entry price"]].set_axis(["nombre", "t", "px"], axis=1),
                    d[["Exit name", "Exit time", "Exit price"]].set_axis(["nombre", "t", "px"], axis=1)], ignore_index=True)
     x = n.nombre.str.extract(r"^([A-Z0-9]+)_E_([LS])_(\d+)$")
     ok = x[0].notna()
     n, x = n[ok].copy(), x[ok]
     n["modulo"], n["lado"] = x[0].values, np.where(x[1].values == "L", 1, -1)
-    n["t"] = pd.to_datetime(n.t, format="%d/%m/%Y %H:%M:%S")
+    n["t"] = _horas(n.t)
     n["px"] = pd.to_numeric(n.px.str.replace(",", "."), errors="coerce")
     return n.groupby("nombre").agg(t=("t", "min"), px=("px", "first"), modulo=("modulo", "first"), lado=("lado", "first")).reset_index()
 
 
-def _ops_edgelab_ajustado(modulos: list[str]) -> dict[str, pd.DataFrame]:
+def _ops_edgelab_ajustado(modulos: list[str], ajustar: bool = True) -> dict[str, pd.DataFrame]:
     sys.path.insert(0, str(ROOT))
     from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data
     m = pd.read_parquet(Path(os.environ.get("EDGELAB_DATOS", ROOT / "data")) / "m1nt8/NQ_M1_nonadj_utc.parquet",
@@ -315,7 +329,7 @@ def _ops_edgelab_ajustado(modulos: list[str]) -> dict[str, pd.DataFrame]:
     for dia, nuevo in ESCALONES:
         off[m.index >= pd.Timestamp(dia) + pd.Timedelta(hours=21, minutes=30)] = nuevo
     for c in ("open", "high", "low", "close"):
-        m[c] = m[c] + off.values
+        m[c] = m[c] + (off.values if ajustar else 0.0)
     raw = pd.DataFrame({"ts_ns": m.index.asi8, "open": m.open.values, "high": m.high.values, "low": m.low.values,
                         "close": m.close.values, "volume": m.volume.values})
     ms = build_multi_series(load_m1_data(raw, tz_input="UTC", allow_sellado=False), tz_input="UTC", allow_sellado=False)
@@ -338,11 +352,10 @@ def _a_utc(t: pd.Series, huso: str) -> pd.Series:
 
 def _leer_original(f: Path) -> pd.DataFrame:
     """Operaciones de una exportación del producto: una fila por orden de entrada (junta los cierres parciales)."""
-    d = pd.read_csv(f, sep=";", dtype=str)
-    d.columns = [c.strip() for c in d.columns]
+    d = _leer_trades(f)
     x = d["Entry name"].str.extract(r"^([A-Z0-9]+)_E_([LS])_(\d+)$")
     mods = set(d["Entry name"].str.extract(r"^([A-Z0-9]+)_", expand=False).dropna())
-    t_max = pd.to_datetime(pd.concat([d["Entry time"], d["Exit time"]]), format="%d/%m/%Y %H:%M:%S").max()
+    t_max = _horas(pd.concat([d["Entry time"], d["Exit time"]])).max()
     if t_max >= FRONTERA:
         raise SystemExit(f"{f.name}: tiene operaciones desde el 2026-10-01 (sellado). Exportar de nuevo con fin 2026-09-30.")
     if len(mods) > 1:      # modo cartera: NT8 cruza módulos y una entrada puede figurar en la columna de salida
@@ -353,7 +366,7 @@ def _leer_original(f: Path) -> pd.DataFrame:
         print(f"  aviso {f.name}: nombres de entrada no reconocidos {ajenas[:6]}")
     d = d.assign(modulo=x[0], lado=np.where(x[1] == "L", 1, -1))[x[0].notna()]
     for a, b in (("Entry time", "t"), ("Exit time", "ts")):
-        d[b] = pd.to_datetime(d[a], format="%d/%m/%Y %H:%M:%S")
+        d[b] = _horas(d[a])
     for a, b in (("Entry price", "px"), ("Exit price", "pxs")):
         d[b] = pd.to_numeric(d[a].str.replace(",", "."), errors="coerce")
     d = d.sort_values(["t", "ts"], kind="stable")
@@ -387,7 +400,13 @@ def originales(carpeta: str, salida: str = "") -> dict:
     if not fs:
         raise SystemExit(f"No hay exportaciones .csv en {carpeta}")
     G = {f.name: _leer_original(f) for f in fs}
-    E = _ops_edgelab_ajustado([m for m in TODOS if any((g.modulo == m).any() for g in G.values())])
+    # NQ cotizaba cerca de 17.000 en enero-febrero de 2024; la serie ajustada le suma 2.731,5.
+    niveles = {n: float(g.px[g.t < "2024-03-01"].median()) > 19000 for n, g in G.items()}
+    if len(set(niveles.values())) > 1:
+        raise SystemExit(f"Hay exportaciones ajustadas y sin ajustar mezcladas: {niveles}")
+    ajustar = next(iter(niveles.values()))
+    print("precios " + ("ajustados hacia atrás" if ajustar else "sin ajustar"))
+    E = _ops_edgelab_ajustado([m for m in TODOS if any((g.modulo == m).any() for g in G.values())], ajustar)
     res: dict = {}
     for nombre, g in G.items():
         una = g.modulo.nunique() == 1

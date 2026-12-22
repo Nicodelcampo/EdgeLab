@@ -1,4 +1,4 @@
-# Guía: exportar el FUNDEDSYNCSTACK original, un módulo por archivo
+# Guía: exportar el FUNDEDSYNCSTACK original
 
 Estado: VIGENTE — paso previo a completar la réplica (2026-12-22). Es verificación de paridad: no mide rentabilidad ni elige reglas.
 
@@ -7,28 +7,23 @@ Estado: VIGENTE — paso previo a completar la réplica (2026-12-22). Es verific
   vienen apagados de fábrica (`EnableFtm`, `EnableRampart`, `EnableNDay` = False) y las salidas no se podían comparar.
 
 ## Antes
-1. Windows **y** NinjaTrader en `(UTC-06:00) Central Time (US & Canada)`; reiniciar NinjaTrader. Al terminar, volver a Buenos Aires.
+1. Hora central de EE. UU. en **los dos** lugares: Windows y NinjaTrader (Tools → Options → General → Time zone). Reiniciar NinjaTrader.
+   Cambiar sólo Windows no alcanza: el 2026-12-22 la exportación salió con el gráfico en hora de Buenos Aires y hubo que descartarla.
 2. Strategy Analyzer, sólo backtest. No activar la estrategia en ninguna cuenta.
 
-## Configuración común
+## Configuración
+El panel **no** deja elegir módulo, `Custom` ni prender T, Q o N (el vendedor los oculta): sale una sola corrida en modo cartera.
+
 | Campo | Valor |
 |---|---|
-| Instrumento | NQ 12-26, 1 minuto, Merge back adjusted, horario ETH (CME US Index Futures ETH) |
+| Instrumento | NQ 12-26, Last, 1 minuto, horario del instrumento |
 | Fechas | 2024-01-01 → **2026-09-30** (nunca después: datos sellados) |
-| Execution contract | NQ |
-| Sizing profile | Custom |
-| N-Day MNQ base qty | 1 (de fábrica es 0) |
-| Enable FTM ORB / Rampart / N-Day | True |
-| Block restricted-news windows | False |
-| Comisión y slippage | 0 |
-| Strategy test selection | un módulo por corrida |
+| Execution contract / Sizing profile / Account stage | NQ / Lucid50K / Evaluation |
+| Block restricted-news windows | destildado |
+| Slippage y plantilla de comisión | 0 / vacía |
 
-## Corridas, en orden de valor
-1. T (`FtmOrb`), Z (`ZetaTrendDay`), R (`AtrPhase`), A20 (`Absorb20Minute`), V (`VaultBreak`).
-2. W (`VwapCross`), P (`NqPullback`), F (`FabioOrb`), O (`Overnight`), S (`Swas`).
-3. Q (`Rampart5Minute`), N (`NDayLong`), A1 (`Absorb1Minute`), E (`EmaDivergence`), C (`CapstoneGap`).
-
-Exportar la solapa **Trades** como CSV a `E:/DatosNT8/fundedsync_original/<modulo>.csv`.
+Exportar la solapa **Trades** como CSV a `E:/DatosNT8/fundedsync_original/`. Control rápido: la primera operación (A1) debe figurar el
+2024-01-01 a las 19:02, no a las 22:02.
 
 ## Comparar
 `python tools/paridad_imagen_vendedor_20261130.py originales E:/DatosNT8/fundedsync_original`
