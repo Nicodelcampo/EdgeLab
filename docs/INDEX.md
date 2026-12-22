@@ -33,7 +33,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2379 |
+| `docs/research` | 2401 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -42,6 +42,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| REPORTE | 7 | `REPORTE_ANTIGRAVITY_20261221.md` | 2026-12-21 | - |
 | VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
 | SSRN | 2 | `SSRN_COMBINACIONES_20261219.md` | 2026-12-19 | PROPUESTA — lectura de literatura y del libro de EdgeLab; no mide ganancias ni g |
 | REQSEARCHER | 1 | `REQSEARCHER_EVALUACION_20261219.md` | 2026-12-19 | EVALUACIÓN — lectura del documento de Nico (reQsearcher_Completo_Todos_los_Reels |
@@ -60,7 +61,6 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | AUDITORIA | 19 | `AUDITORIA_ANTIGRAVITY_SESION_20261201.md` | 2026-12-01 | VIGENTE — auditoría cruzada solicitada por Nico sobre docs/research/AUDITORIA_SE |
 | DECISIONES | 2 | `DECISIONES_COMO_SEGUIR_20261128.md` | 2026-11-28 | VIGENTE — síntesis para decidir. |
 | ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
-| REPORTE | 6 | `REPORTE_PARA_ANTIGRAVITY_20261119.md` | 2026-11-19 | VIGENTE — pedido de auditoría; se supera cuando Antigravity deje su respuesta (a |
 | RE | 1 | `RE_INDAGACION_PISTAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas en DESC (no abre REP |
 | MIRADA | 1 | `MIRADA_HUMANA_20261119.md` | 2026-11-19 | VIGENTE — revisión descriptiva sobre operaciones ya medidas (no cuenta pruebas). |
 | FRENTES | 1 | `FRENTES_ABIERTOS_20261119.md` | 2026-11-19 | VIGENTE — tablero de frentes de la sesión de Claude; pedido de Nico: «no olvides |
@@ -115,6 +115,9 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 - `docs/research/PARIDAD_AVOLCLUSTERPOI_ESTADO_2026-09-02.md` — SUPERADO
 - `docs/research/cartera_lucid_20261125/RESULTADO.md` — RESULTADO (descriptivo de cuenta, plan PLAN.md con enmienda 1; no suma pruebas).
 
-## Documentos nuevos sin `Estado:` (0)
+## Documentos nuevos sin `Estado:` (4)
 
-Ninguno.
+- docs/research/REPORTE_ANTIGRAVITY_20261221.md: falta `Estado:` en el encabezado
+- docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md: falta `Estado:` en el encabezado
+- docs/research/s2i_neon_temporada/INFORME_S2I.md: falta `Estado:` en el encabezado
+- docs/research/s2i_neon_temporada/RAZONAMIENTO.md: falta `Estado:` en el encabezado
