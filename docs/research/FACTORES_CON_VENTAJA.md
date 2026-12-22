@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (116)
+## PISTA_VIVA (121)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,6 +44,31 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC estricto por dia (sin rellenar indicadores con REP/HOLDOUT); REP y HOLDOUT virgenes para TT DE40 e IBS JP225
   - Siguiente: IBS JP225 (<0,30) suma diversificacion swing en 2022+ a la familia IBS (no apta Lucid por 2,4 d de tenencia); probar su conversion a intradia prop en la rama s2i-kaggle
   - Evidencia: `docs/research/ath_exactas_20261221/EXPLORACION.md`, `docs/research/ath_exactas_20261221/MEDIDAS.json`
+- **Barrido Kaggle S2I Neon sobre IBS (704 ensayos + auditoria v2 + 180 NKD, solo DESC): disparadores causales con caida previa minima (GIRO_A50, VWAP_M20_A15, FALLA_0930) + stop 1,0 ATR desplazan 60-100% de entradas a RTH** (`F-S2I-NEON-IBS-DISPARADORES-PROP`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 59 combinaciones pasan BH FDR global (q_BH <= 0,022 sobre 704 ensayos). P1 GIRO_A50_S100_T3_IBS10 (4EW, spread horario real): 1,83 d/m, +0,189 R/m, Sh_h +1,15 (adv+H +1,06, no3 +1,03), 2022+ Sh +1,02, q_BH 0,000, p_plac 0,003, MDD 2,28 R (vs 8,31-10,93 R de REENT/FIJA). B1 BLEND_3WAY (40/30/30): Sh_h +1,14, 2022+ Sh +1,17, MDD 1,95 R, wD -1,13 R. NKD intradia 0/180 pasan BH (dejar en swing)
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-ibs-20261221); disparadores virgenes en REP/HOLDOUT (comparten senal diaria IBS10)
+  - Siguiente: Elegir 1 sola opcion congelada (P1 GIRO_A50 o B1 BLEND_3WAY) para lectura unica REP con autorizacion de Nico; mantener NKD solo en swing
+  - Evidencia: `docs/research/s2i_neon_ibs/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon Cripto (430 ensayos + auditoria forense 1H + HyroTrader 6.000 caminos, solo DESC): Rank-Hysteresis Deadband 4H/8H (K=4/Hold<=10, 7,3x/mes) sobre COMBO_TRIPLE_42 y COMBO_FCARRY_42 en Bybit PIT** (`F-S2I-NEON-CRIPTO-HYRO-4H8H`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: Resuelve en DESC F-CRIPTO-COMBO-HYRO-NO-APTA: B_BYB_COMBO_TRIPLE_42_K4H10_8H Sh 10/20/40 bps = 1,37/1,17/0,77 (ex-2024 1,46, ex-top3m 0,80, 5/5 anos +, Inv -1,77, p_plac 0,020); B_BYB_COMBO_FCARRY_42_K4H10_8H Sh 1,56/1,37/0,98 (p_plac 0,010). En HyroTrader (f=0,50, delist -30%, 1H real): APTA_EXT = True hasta 20 bps taker (10 bps 1H@20% P12=0,77, Net12 +$6.679 vs +$2.340; 20 bps EXT@15% P12=0,50-0,51). Cripto flat diario (Sh_20 <= -1,12), 1m cortes 8H, ID44 switching rapido y BTC/ETH puro quedan descartados
+  - Dónde: Solo A5 DESC < 2026-10-01 (Bybit PIT 2022-2026, 942d; Kaggle s2i-neon-cripto-20261221); REP y HOLDOUT intocados (q_neff=0,0016; q_430=0,272 m)
+  - Siguiente: Pre-registrar 2 candidatos congelados (TRIPLE_42_K4H10_8H y FCARRY_42_K4H10_8H) para una lectura unica en REP antes de comprar evaluacion HyroTrader (decide Nico)
+  - Evidencia: `docs/research/s2i_neon_cripto/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon Fed y Opciones SPY (505 ensayos + simulacion LucidFlex 50K/150K, solo DESC): auditoria de proxies CBOE, horarios 3I (ES/NQ/YM) 15:55 S1.5 y canastas virgenes REP** (`F-S2I-NEON-FED-OPCIONES-CBOE-AUDIT`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: Hallazgo critico de feed: CBOE SKEW publico tiene corr=-0,106 con SPY_SKEW25 y 11/11 proxies publicos CBOE fallan o colapsan en 2022+ (VIRGIN_PUBLIC_ONLY 22+ -0,40 -> descartada). Con cadena real SPY: VIRGIN_CLEAN_SKEW80_FED (3I 15:55 S1.5) 2,73 d/m, Sh +0,81, no3 +0,65, 22+ +0,48, p=0,0035, MAE max 1,11 R; sumada a IBS+PRE_FOMC (4,99 d/m) da Lucid 50K EV(0,5x)=+$210 (alpha +$207) y 150K +$389. 100% publica: FED_VIRGIN_3I_S15 (FOMC_MIN + FED_TEST) 0,90 d/m, Sh +0,60, 22+ +0,80. Cross-asset ZN+ZB/GC refutado 10/10
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-fed-opciones-20261221); REP y HOLDOUT 100% virgenes
+  - Siguiente: FED_VIRGIN_3I_S15 lista para lectura REP sin dependencias; VIRGIN_CLEAN_SKEW80_FED condicionada a confirmar feed diario 16:00 ET de cadena SPY
+  - Evidencia: `docs/research/s2i_neon_fed_opciones/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon CARRIL2 resto (846 ensayos no-benchmark, spread horario real, control NO_IBS10, solo DESC): solo ID08_D1_3 sobrevive de forma limpia; D7, VBB, TT aislada y ROT ES/GC cerrados intradia** (`F-S2I-NEON-CARRIL2-ID08-Y-CIERRES`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/846 pasan BH FDR global (min q_pl 0,253), pero ID08_D1_3 muestra meseta 33/33 (100%): 18:30-15:55 ST10 4IDX da 0,85 d/m, +0,121 R/op, Sh_h +0,54, NI_Sh +0,60 (NI_no3 +0,45, NI_22 +0,42), corr IBS -0,038, DeltaSh +0,23, MDD 2,75 R, 4/4 mkts (RTH puro 09:30-15:55 ST10 Sh_h +0,46, 22+ +0,93). Entrar 18:30 vs 18:05 eleva Sh medio +30% en 24 senales. Double7 (62/62 colapsan 2022+, espejismo IBS10), VBB (ni_sh -0,16), TT aislada y ROT ES/GC (0/9) quedan cerrados NO_REPETIR intradia
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-carril2-20261221); REP y HOLDOUT intocados
+  - Siguiente: Incluir ID08_D1_3 (18:30-15:55 ST10) como pata ortogonal publica en paquete REP conjunto con IBS y FED; no reabrir D7/VBB/TT/ROT intradia
+  - Evidencia: `docs/research/s2i_neon_carril2/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon TEMPORADA_INTL4 (414 Kaggle + 289 local INTL4/NKD, solo DESC): solo indices europeos en horas US (15:30-21:55 CET, flat diario, S15) en TueFri/MonTueFri muestran meseta 9/9; NKD, AUS y US5 incondicional cerrados** (`F-S2I-NEON-TEMPORADA-EU2-US-HOURS`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/397 pasan BH FDR global (q_BH 0,496-0,635), pero meseta 9/9 ventanas en DEU/FRA: DEU MonTueFri Sh +1,20 (no3 +0,95, 22+ +1,52, p_pl42d 0,008, MDD 1,87 R, 10/11 anos +), BASKET_EU2 TueFri Sh +0,87 (no3 +0,55, MDD 1,98 R), XREG DEU+RTY MonTue Sh +1,02 (22+ +1,66, MDD 2,22 R). Exceso calendario concentrado en martes (DEU z=+2,68, RTY z=+2,26). NKD (0/20), AUS, US5 incondicional, filtros estado y disparadores M1 quedan NO_VIABLE_INTRADIA
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-temporada-20261221 + local INTL4); REP y HOLDOUT intocados
+  - Siguiente: Opcional para FTMO sin swap: pre-registrar maximo 2 celdas congeladas (BASKET_EU2_US_S15_TueFri y XREG_DEU_RTY_MonTue) para lectura unica REP (decide Nico)
+  - Evidencia: `docs/research/s2i_neon_temporada/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -1430,7 +1455,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (171)
+## NO_REPETIR (172)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1484,6 +1509,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Solo A5 DESC < 2026-10-01 (tick_history + tick_history_MGC_20261002)
   - Siguiente: No repetir sobre L1 en barras de 10s; cerrar Hipotesis #4 de Astra
   - Evidencia: `docs/research/subasta_interrumpida_20261221/EXPLORACION.md`
+- **Barrido Kaggle S2I Neon Primas y Bonos/Metales (919 ensayos v3, flat <=15:55 ET, costos horarios reales, solo DESC): friccion diaria destruye 5/6 familias lentas no-equity** (`F-S2I-NEON-NO-EQUITY-INTRADIA-NO`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/919 pasan BH FDR (2/919 nominal). FAM_BONOS_METALES_MOM_ACTIVO (0/286 net>0), ESTAC_COMMOD (bruto real p_plac 0,027 pero 2/152 net>0), ID11 HG/GC (81,9% bruto>0 pero 0/116 net>0), MACRO_TASAS_VOL DTB3/VIX/GVZ (0/104) y COMBO_SINERGIA (0/164) quedan cerradas intradia por barrera aritmetica de friccion diaria (0,017-0,053 R/d vs deriva +0,015-0,021 R/d). Unica excepcion micro-satelite: EOM_T2 ZN+ZB VOL_HIGH 18:30-15:55 S15 (0,42 d/m, Sh +0,63, 22+ +1,40, corr_ES -0,101, q_BH=1,0; solo forward en papel)
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-no-equity-20261221 v3)
+  - Siguiente: Mantener primas lentas no-equity (MOM, ESTAC, ID11) exclusivamente en swing multi-dia; no reintentar conversion diaria plana CME en estas 5 familias
+  - Evidencia: `docs/research/s2i_neon_no_equity/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
