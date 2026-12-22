@@ -47,3 +47,9 @@ El problema es chico y ruidoso: cientos de estrategias, un par de miles de días
 **Vara:** ningún modelo entra si no le gana, en años que no vio, a no predecir nada y a los mismos estados con el calendario corrido.
 
 Fuentes: doi 10.1111/jofi.13249 · 10.1017/S0022109022000874 · 10.3386/w33421 · 10.1080/0015198X.2025.2474385 · arXiv 1710.00499 · 10.1038/s41586-024-08328-6 · 10.5281/zenodo.23506853. Leídos en resumen y extractos, no completos.
+
+## Primer examen (2026-12-22)
+Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md`.
+- **Aprobada para ordenar y descartar:** estimar cada estrategia contraída por familia (menos error que la media cruda en 3 de 3 pruebas).
+- **Aprobada sólo para sugerir:** estados del mercado, con vecinos parecidos o random forest (correlación 0,02–0,03; mejor que el calendario corrido en 3 de 3). Los vecinos parecidos suben al segundo lugar; ridge quedó más flojo de lo esperado.
+- **Sin examinar:** precio × estados, relaciones y cobertura.
