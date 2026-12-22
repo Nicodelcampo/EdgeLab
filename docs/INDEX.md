@@ -33,7 +33,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2401 |
+| `docs/research` | 2404 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
@@ -42,7 +42,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
-| REPORTE | 7 | `REPORTE_ANTIGRAVITY_20261221.md` | 2026-12-21 | - |
+| REPORTE | 7 | `REPORTE_ANTIGRAVITY_20261221.md` | 2026-12-21 | EXPLORACION (Antigravity, sólo DESC; nada confirmado). |
 | VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
 | SSRN | 2 | `SSRN_COMBINACIONES_20261219.md` | 2026-12-19 | PROPUESTA — lectura de literatura y del libro de EdgeLab; no mide ganancias ni g |
 | REQSEARCHER | 1 | `REQSEARCHER_EVALUACION_20261219.md` | 2026-12-19 | EVALUACIÓN — lectura del documento de Nico (reQsearcher_Completo_Todos_los_Reels |
@@ -115,9 +115,6 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 - `docs/research/PARIDAD_AVOLCLUSTERPOI_ESTADO_2026-09-02.md` — SUPERADO
 - `docs/research/cartera_lucid_20261125/RESULTADO.md` — RESULTADO (descriptivo de cuenta, plan PLAN.md con enmienda 1; no suma pruebas).
 
-## Documentos nuevos sin `Estado:` (4)
+## Documentos nuevos sin `Estado:` (0)
 
-- docs/research/REPORTE_ANTIGRAVITY_20261221.md: falta `Estado:` en el encabezado
-- docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md: falta `Estado:` en el encabezado
-- docs/research/s2i_neon_temporada/INFORME_S2I.md: falta `Estado:` en el encabezado
-- docs/research/s2i_neon_temporada/RAZONAMIENTO.md: falta `Estado:` en el encabezado
+Ninguno.

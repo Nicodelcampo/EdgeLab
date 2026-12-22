@@ -2083,3 +2083,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-21):** CAIDA_FUERTE_REP_20261221: Compra de la sesión CME tras caída fuerte del ES: no replica en REP. `caida_fuerte_rep_20261221/RESULTADO.md`. <!-- cierre:CAIDA_FUERTE_REP_20261221 -->
 - **NO MEDIDO:** Venta o cobertura en caídas largas. <!-- cierre:CAIDA_FUERTE_REP_20261221 -->
 - **NO MEDIDO:** HOLDOUT (sellado, no se abre para una regla que no replicó). <!-- cierre:CAIDA_FUERTE_REP_20261221 -->
+- **MEDIDO (2026-12-21):** IBS_GIRO_REP_20261222: IBS por sesión con entrada en giro: en REP queda en cero y no baja el riesgo. `ibs_giro_rep_20261222/RESULTADO.md`. <!-- cierre:IBS_GIRO_REP_20261222 -->
+- **NO MEDIDO:** Los otros disparadores de Antigravity (VWAP, falla de rango, mezcla de tres). <!-- cierre:IBS_GIRO_REP_20261222 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:IBS_GIRO_REP_20261222 -->
