@@ -26,5 +26,5 @@ El motor usa historia continua para los percentiles, como en vivo: las dos del y
 - DAX en horario de EE. UU.: elegir los días de la semana era sobreajuste (p 0,14 al descontarlo).
 - Minutas de la Fed: el Libro Beige, con la misma regla, pierde. Baja la confianza en esa pata.
 
-**Sigue:** una sola lectura de REP de la canasta de las 4 nuevas como regla única. Potencia con el efecto de DESC 0,83; con la mitad, 0,44. Decide Nico.
+**Resultado (2026-12-22):** la única lectura de REP dio neto -0,005 R por día y Sharpe -0,07: **no replica** (`docs/research/canasta_4p_rep_20261222/RESULTADO.md`). Los números de arriba quedan como registro de lo que se vio en DESC.
 Aporte al referente: patas distintas suman donde afinar IBS no sumó.

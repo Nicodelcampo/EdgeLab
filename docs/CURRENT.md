@@ -1,8 +1,8 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-21
+**Fecha:** 2026-12-22
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-21
+**Corte:** 2026-12-22
 **Último cambio de estado (2026-12-20):** siguen 0 edges promovidos. Higiene y gobernanza Fase 1: hook `PreToolUse` (`tools/hook_guard_agente.py`), índice FTS5 local (`edgelab/research/research_index.py`), SDK/CLI sincronizados (`edgelab/sdk/__init__.py`, `edgelab/cli_workflow.py`), paridad de esquemas `schemas/edge_brain/`, CI deduplicado (`.github/workflows/cpu-runtime.yml`) y declaraciones `K68: excluye` en referencias sin PnL.
 **Anterior (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
 intradía independiente del IBS sin nada operable (yen en días de pago, gas tras inventarios, valor relativo). Spread medido de ZN, ZB, CL, NG, HG y
@@ -21,6 +21,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-22 · NO_REPETIR · Canasta de cuatro patas intradía: en REP no gana: NO_REPLICA. La canasta pasa de 0,0851 R por día (Sharpe 1,2) en DESC a −0,0053 R (Sharpe −0,07, p 0,5363) en REP. LORD++ no rechaza (nivel 0,010937333410740489). (`docs/research/canasta_4p_rep_20261222/RESULTADO.md`)
 - 2026-12-21 · NO_REPETIR · IBS con entrada en giro: en REP no conserva ni el retorno ni la ventaja de riesgo: SIN_POTENCIA. La primaria pasa de 0,1532 R (Sharpe 0,95) en DESC a 0,0368 R (Sharpe 0,13, p 0,4253) en REP; LORD++ no rechaza (nivel 0,003607974489558189). La mejora de riesgo tampoco se sostiene: su caída máxima en REP no es menor que la de una sola entrada. (`docs/research/ibs_giro_rep_20261222/RESULTADO.md`)
 - 2026-12-21 · NO_REPETIR · Comprar los índices tras una caída fuerte del ES: no replica en REP: NO_REPLICA. La primaria pasa de 0,1729 R por operación en DESC a −0,0568 R en REP (p 0,6979); LORD++ no rechaza (nivel 0,010937333410740489). Las dos secundarias también pierden en REP. (`docs/research/caida_fuerte_rep_20261221/RESULTADO.md`)
 - 2026-12-21 · NO_REPETIR · Strike de mayor interés abierto que vence hoy en QQQ: no atrae a NQ entre las 14:00 y las 15:55: NO_PASA_DESC: el movimiento hacia el strike no paga el costo (bruto 0,0061 R contra 0,0284 R) y no se distingue del mismo movimiento hacia un strike que no vence ese día. (`docs/research/pinning_qqq_nq_20261219/RESULTADO.md`)
@@ -28,7 +29,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-19 · PALANCA_DE_DISENO · Con la pata IBS retroceso, las cuentas LucidFlex de 50K y 25K rinden más por dólar de evaluación que la de 150K: RECOMIENDA_50K_UNOx3_B0: por la regla declarada, 50K con 3 micros por pata da 11,637 USD de cobro esperado por dólar de evaluación con la media del libro (1.108 USD por cuenta), y sigue positiva con la media escéptica. Descontando lo que la cuenta paga sin ventaja, el valor de la ventaja es 581,0 USD (6,11 por dólar), contra 3,23 en la mejor de 150K. (`docs/research/ibs_retroceso_cuentas_20261219/RESULTADO.md`)
 - 2026-12-19 · NO_REPETIR · El retroceso IBS de sesión siguiente no se traslada a EMD, y NKD no tiene datos en el horario de la regla: la pata queda en ES, NQ, YM y RTY: NO_PASA_DESC: EMD deja −0,0246 R neto en DESC (bruto 0,0356 contra costo 0,0602; t −0,18). NKD queda fuera por datos: 2 operaciones con señal en DESC. (`docs/research/ibs_retroceso_traslado_20261219/RESULTADO.md`)
 - 2026-12-19 · PISTA_VIVA · La pata IBS con retroceso y fill realista sube la probabilidad de cobrar en LucidFlex 150K en los 5 planes y reemplaza a la pata base: REEMPLAZA_A_BASE: con la media contraída por el libro (0,51), la probabilidad de cobrar más que la evaluación sube en 5 de 5 planes (peor cambio +0,011) y supera a la pata base en todos. (`docs/research/ibs_retroceso_cuenta_lucid_20261219/RESULTADO.md`)
-- 2026-12-19 · PISTA_VIVA · El retroceso de 0,25 U del IBS de sesión siguiente sobrevive al fill límite realista: casi no pierde operaciones: REPLICA: con fill «atraviesa» (límite al tick, un tick más allá) el neto queda en 0,2193 R en DESC (contra 0,2273 con «toca») y 0,215 R en REP (t 1,49, p 0,0523). (`docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)
