@@ -482,6 +482,29 @@ def _aggregate_buckets(
     )
 
 
+def _with_daily_table(m1_daily: BarSeries, table: pd.DataFrame, eth_close_ns: np.ndarray) -> BarSeries:
+    """Daily series on the calendar of ``table`` plus the M1 one, with ``table`` prices where present."""
+    own = m1_daily.cal_date_ct
+    if not len(own):
+        return m1_daily
+    dates = np.union1d(own, table.index[(table.index >= own[0]) & (table.index <= own[-1])]).astype(np.int64)
+    base = pd.DataFrame(
+        {k: getattr(m1_daily, k) for k in ("open", "high", "low", "close", "volume", "delta")}, index=own
+    ).reindex(dates)
+    base.update(table)
+    # A date without RTH minutes (short session, gap in the M1) is stamped at the RTH close.
+    stamp = pd.to_datetime(dates.astype(str), format="%Y%m%d") + pd.Timedelta("15:15:00")
+    ts = stamp.tz_localize(_TZ_CT).tz_convert("UTC").as_unit("ns").asi8.copy()
+    ts[np.isin(dates, own)] = m1_daily.ts_ns
+    return _make_bar_series(
+        bip=7, name=m1_daily.name, timeframe_min=0, ts_ns=ts,
+        open_=base["open"].to_numpy(float), high=base["high"].to_numpy(float),
+        low=base["low"].to_numpy(float), close=base["close"].to_numpy(float),
+        volume=base["volume"].fillna(0.0).to_numpy(float), delta=base["delta"].fillna(0.0).to_numpy(float),
+        m1_end_idx=np.searchsorted(eth_close_ns, ts, side="right") - 1, session_mode="rth",
+    )
+
+
 def build_multi_series(
     data: str | Path | pd.DataFrame | Mapping[str, Any],
     tick_size: float = TICK_SIZE_NQ,
@@ -491,6 +514,7 @@ def build_multi_series(
     allow_sellado: bool = False,
     input_timestamp_is_close: bool = False,
     us_stock_end_et: int = 161500,
+    daily_rth_bars: pd.DataFrame | None = None,
 ) -> MultiSeriesContext:
     """Build causal ``MultiSeriesContext`` (``bip1`` .. ``bip10``) matching NT8 ``State.Configure``.
 
@@ -510,6 +534,12 @@ def build_multi_series(
         End time in ``HHMMSS`` ET for ``bip5`` (``US STOCK``). Defaults to ``161500`` matching
         the ``US STOCK.xml`` template shipped with ``FUNDEDSYNCSTACK-1.0.0.5`` (``09:30-16:15 ET``),
         which ``RunCapstone`` requires for ``exitTime_C = 16:15:00 ET``; pass ``160000`` for cash close.
+    daily_rth_bars:
+        Optional daily OHLC indexed by trade date (``YYYYMMDD`` int), e.g. the vendor daily bars
+        NT8 loads for ``1d`` series (columns ``open``, ``high``, ``low``, ``close``; close =
+        settlement). Its dates join the calendar of ``bip7`` (NT8 has a daily bar on sessions
+        without RTH minutes) and its prices replace the M1 ones. ``None`` = ``bip7`` from M1.
+        Closest rebuild from M1 alone: ``bip8`` open/high/low with the 15:00 CT close.
     """
     df = load_m1_data(
         data,
@@ -646,6 +676,8 @@ def build_multi_series(
         eth_v[rth_mask], eth_d[rth_mask],
         bip1_indices[rth_mask], rth_dates, rth_sess_min, session_mode="rth",
     )
+    if daily_rth_bars is not None:
+        bip7 = _with_daily_table(bip7, daily_rth_bars, eth_close_ns)
 
     return MultiSeriesContext(
         bip1=bip1,
