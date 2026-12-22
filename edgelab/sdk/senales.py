@@ -390,6 +390,41 @@ def vol_surface(M: Mercado, modo: str = "id10_estres", lado: int = 1):
     raise ValueError(f"vol_surface: modo desconocido {modo!r}")
 
 
+def poscierre(M: Mercado, caida: float = 0.12, desde: str = "15:55", hasta: str = "16:45"):
+    """Compra la noche siguiente a una caída de más de `caida` ATR20 entre `desde` y `hasta`, después del cierre del contado: quien absorbió la venta del cierre la devuelve de noche."""
+    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    x = M.previo(np.where(~M.empalme, (M.primera(M.O, minuto(hasta), 9) - M.primera(M.O, minuto(desde), 9)) / u, np.nan)); return _r(x < -caida, np.isfinite(x))
+
+
+def desinfle_vol(M: Mercado, pico: float = 0.8, baja: float = 0.05, ventana: int = 250, memoria: int = 6):
+    """Primer cierre en que se desinfla un pico de volatilidad en al menos una curva: VIX9D/VIX o VIX/VIX3M (baja mayor que `baja` desde el máximo de `memoria`
+    cierres) o VIX o VVIX (el doble). Hubo pico si algún cierre de esos superó el percentil `pico` de los `ventana` valores previos (mínimo 120)."""
+    c = _vol_surface(); v = c["VIX"]; hay = np.zeros(len(c), bool)
+    for x, b in ((c["VIX9D"] / v, baja), (v / c["VIX3M"], baja), (v, 2 * baja), (c["VVIX"], 2 * baja)):
+        x = x.dropna(); z = x.to_numpy(float); q = np.array([(z[max(0, i - ventana):i] < z[i]).mean() if i >= 120 else np.nan for i in range(len(z))])
+        cae = np.log(x / x.rolling(memoria).max()) < -b; d = (pd.Series(q, index=x.index).rolling(memoria, min_periods=1).max() > pico) & cae & ~cae.shift(1, fill_value=False); hay |= d.reindex(c.index, fill_value=False).to_numpy()
+    x = _de_la_vispera(M, pd.Series(np.where(v.notna(), hay.astype(float), np.nan), index=c.index)); return _r(x > 0, np.isfinite(x))
+
+
+def choque_spy(M: Mercado, desvios: float = 2.0, lado: int = 1):
+    """El día después de un movimiento de SPY de `desvios` o más (sobre los 60 retornos previos): compra si SPY subió y vende si cayó (`lado` 1)."""
+    d = pd.read_parquet(raiz_datos() / "fabrica_primas_prop" / "SPY.parquet"); f = pd.to_datetime(d.fecha.astype(int).astype(str), format="%Y%m%d"); x = pd.Series(d.c.to_numpy(float), index=pd.DatetimeIndex(f)); x = x[x.index < pd.Timestamp("2026-10-01")]
+    r = np.log(x).diff(); z = _de_la_vispera(M, r / r.rolling(60, min_periods=30).std().shift(1)); val = np.isfinite(z) & (z != 0); return dict(activa=(np.abs(z) >= desvios) & val, valida=val, lado=np.where(z > 0, 1.0, -1.0) * lado)
+
+
+@lru_cache(maxsize=4)
+def _rezago_del_mes(bloques: tuple[str, ...]) -> pd.Series:
+    """Ventaja acumulada en el mes de ES sobre ZN (15:55 a 15:55), en desvíos de sus 250 sesiones previas y por raíz de los días transcurridos."""
+    X = {}
+    for s in ("ES", "ZN"): m = cargar(s, bloques); p = m.primera(m.O, 955, 5); r = p / m.previo(p) - 1; r[m.empalme] = np.nan; X[s] = pd.Series(r, index=m.ses); del m; gc.collect()
+    d = pd.DataFrame(X).dropna(how="all"); mes = d.index // 100; k = (d.ES.groupby(mes).cumcount() + 1) ** 0.5; g = (d.ES.fillna(0) - d.ZN.fillna(0)).groupby(mes).cumsum(); return g / ((g / k).rolling(250, min_periods=60).std().shift(1) * k)
+
+
+def rezago_fin_mes(M: Mercado, desvios: float = 1.0, ultimos: int = 7):
+    """Compra índices en las `ultimos` sesiones del mes si, hasta la víspera, el ES quedó más de `desvios` por debajo del ZN en ese mes (rebalanceo de carteras)."""
+    z = M.previo(_rezago_del_mes(tuple(sorted(set(M.bloque)))).reindex(M.ses).to_numpy()); a, b = _posicion_en_el_mes(M); mismo = M.ses // 100 == np.r_[0, M.ses[:-1]] // 100; return _r((z < -desvios) & (b <= ultimos) & (a > 2), np.isfinite(z) & mismo)
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
@@ -423,4 +458,8 @@ SENALES = {
     "CALENDARIO_FLUJO": Senal(calendario_flujo, INDICES, M0, "eventos institucionales de calendario (VIX expiry, FOMC minutes, Fed testimony, Russell/trimestral)"),
     "TEMPORADA_NKD": Senal(temporada_nkd, ("NKD",), M0, "idea 81: TEMPORADA_INTL4 en futuro CME NKD sin swap"),
     "VOL_SURFACE": Senal(vol_surface, (*INDICES, "ZN", "ZB", "6J", "GC"), M0, "superficie de volatilidad CBOE (VVIX/VIX3M/VIX6M/VIX1D) y crédito HYG/LQD"),
+    "POSCIERRE": Senal(poscierre, INDICES, M0, "opus_nuevo_apertura_cierre_20261222"),
+    "DESINFLE_VOL": Senal(desinfle_vol, ("6J",), M0, "opus_carril2_vol_20261222"),
+    "CHOQUE_SPY": Senal(choque_spy, ("6J",), M0, "opus_rotacion_motor_20261222"),
+    "REZAGO_FIN_MES": Senal(rezago_fin_mes, INDICES, M0, "opus_tesoros_20261222; Harvey, Mazzoleni y Melone, NBER 33554"),
 }

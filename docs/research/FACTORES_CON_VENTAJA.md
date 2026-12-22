@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (120)
+## PISTA_VIVA (125)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -64,6 +64,31 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-temporada-20261221 + local INTL4); REP y HOLDOUT intocados
   - Siguiente: Opcional para FTMO sin swap: pre-registrar maximo 2 celdas congeladas (BASKET_EU2_US_S15_TueFri y XREG_DEU_RTY_MonTue) para lectura unica REP (decide Nico)
   - Evidencia: `docs/research/s2i_neon_temporada/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Índice que cae más de 0,12 ATR20 entre 15:55 y 16:45: comprar 18:30, salir 09:25** (`F-POSCIERRE-NOCHE-INDICES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,052 ATR, Sharpe 0,76, 4,5 días por mes, 2022-2026 0,055; correlación 0,06 con IBS. Límite: p 0,05 al descontar la elección entre 144 celdas y 0,037 con costo adverso
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
+  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_nuevo_apertura_cierre_20261222/EXPLORACION.md`
+- **Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinfla un pico de volatilidad (VIX9D/VIX, VIX/VIX3M, VIX o VVIX), stop 1 ATR** (`F-YEN-DESINFLE-VOL`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,217 R en el motor, Sharpe 0,98, 2,3 días por mes, positiva en las 3 épocas; no se traslada a 6E, 6B, plata ni cobre
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
+  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`
+- **6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del movimiento de SPY, 18:30 a 15:55, stop 1,5 ATR** (`F-YEN-CHOQUE-SPY`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,192 R en el motor, Sharpe 0,64, 1,4 días por mes; con choques de 1 a 2 desvíos no hay nada. Correlación 0,42 con F-YEN-DESINFLE-VOL
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
+  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_rotacion_motor_20261222/EXPLORACION.md`
+- **Comprar índices en las últimas 7 sesiones del mes si el ES quedó más de 1 desvío por debajo del ZN en ese mes, 18:30 a 15:55** (`F-REZAGO-FIN-MES-INDICES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,238 ATR, Sharpe 0,99, 0,7 días por mes, sólo unos 30 meses activos; sin el rezago o en el resto del mes no paga
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
+  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_tesoros_20261222/EXPLORACION.md`
+- **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Comparar en papel contra CRIPTO_COMBO; un pariente con funding (CFC3) falló en REP, no gastar lectura sin decisión de Nico
+  - Evidencia: `docs/research/opus_cripto_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_1_20261222/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -610,7 +635,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (83)
+## PALANCA_DE_DISENO (84)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -644,6 +669,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
   - Siguiente: Entrar desde 18:30 ET en estrategias nocturnas CME en vez de 18:05 ET para ahorrar 30-50% de spread en MGC/MYM/NQ
   - Evidencia: `docs/research/costo_1805_multiactivo_20261221/MEDICION.md`
+- **vix9d_open y vix1d_open del panel CBOE** (`F-VIX9D-APERTURA-VICIADA`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Son iguales al cierre del mismo día en 2011-2013 (VIX9D), 2022 y un cuarto de 2023 (VIX1D): fabricaron un Sharpe 0,93 falso
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No usar esas aperturas antes de 2014 y mediados de 2023; ninguna señal del repo las usa
+  - Evidencia: `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`
 - **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
   - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
   - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
@@ -1100,7 +1130,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (70)
+## EN_SEGUIMIENTO (74)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1109,6 +1139,26 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DEUIDXEUR Dukascopy M1, sólo DESC 2016-2026
   - Siguiente: No insistir con estos datos: hace falta historia del DAX anterior a 2016 para decidir
   - Evidencia: `docs/research/ath_faltantes_20261221/EXPLORACION.md`
+- **Bonos, oro y materias primas en tendencia, comprados tras una caída de 5 ruedas (swing)** (`F-RETROCESO-EN-TENDENCIA-SIN-ACCIONES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: ETF Sharpe 0,98 contra 0,71 de estar siempre en tendencia; futuros 0,71 con vecinos en 0,39; desde 2022 0,48 y 0,33
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Complemento de capital propio; esperar cerca de 0,4 en futuros
+  - Evidencia: `docs/research/opus_primas_canasta_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_2_20261222/EXPLORACION.md`
+- **Seguir la reacción del día de la Fed en metales y divisas, 18:30 a 08:20** (`F-NOCHE-TRAS-FOMC-METALES-FX`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,173 R, Sharpe 0,76, 0,6 noches por mes; sin las 10 mejores noches queda en cero. El Libro Beige pierde y las minutas dan cero
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Seguir en papel; no gastar REP sola
+  - Evidencia: `docs/research/opus_fed_macro_20261222/EXPLORACION.md`
+- **Oro: seguir un movimiento grande de la sesión asiática en Londres y Nueva York** (`F-ORO-SIGUE-MADRUGADA`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,071 R, Sharpe 0,58, casi todo ventas y desde 2022; q 1,0. No depende del horario de Shanghái
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel; no gastar REP
+  - Evidencia: `docs/research/opus_nuevo_flujos_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_2_20261222/EXPLORACION.md`
+- **Comprar BTC y ETH al romper la zona de ruido desde las 09:30 NY y salir 17:00** (`F-RUPTURA-NY-BTC-ETH`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 36 pb netos, Sharpe 1,28, 6,6 operaciones por mes; q 0,15 y sin los 3 mejores meses 0,58; BTC solo 0,11 desde 2024
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel como segunda pata de cripto
+  - Evidencia: `docs/research/opus_nuevo_cripto_20261222/EXPLORACION.md`
 - **Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde 2022; entrando después de la reapertura no paga el costo** (`F-GOTOBI-USDJPY-BID-ASK`, 2026-12-17, GOTOBI_USDJPY_20261217)
   - Efecto: DESC 0,0924 R (p 0,008), REP 0,1893 R (p 0,075); 2022–2026 0,003 R en 122 operaciones
   - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
@@ -1455,7 +1505,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (174)
+## NO_REPETIR (180)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1524,6 +1574,36 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 de 6E, 6B y 6J, M1; REP y HOLDOUT sin abrir
   - Siguiente: No repetir ni ajustar distancia, ancla o RSI. El estiramiento con RSI extremo deja unos 4 ticks brutos en 6E, igual al costo: sólo se retoma con ejecución límite medida
   - Evidencia: `docs/research/vwap_ancla_6e_20261221/EXPLORACION.md`, `docs/research/vwap_ancla_6e_20261221/INDAGACION.json`
+- **K4H10 8H de Antigravity (TRIPLE y FCARRY de 7 días, una fase)** (`F-CRIPTO-8H-NEON-COSTO-Y-RELOJ`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Informado 1,37 y 1,56 con 5 pb por lado; con 10 por lado y deriva real 1,04 y 1,18; con el reloj 00/08/16 UTC 0,73 y 0,18
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No gastar REP en esa regla; repartir en tramos y cobrar 10 pb o más por lado
+  - Evidencia: `docs/research/opus_cripto_20261222/EXPLORACION.md`
+- **Subir la frecuencia de IBS con otras sobreventas diarias, sobreventa del mismo día o lado corto** (`F-IBS-MAS-FRECUENCIA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 350 reglas: nada fuera de los días de IBS (mejor q 0,94); la sobreventa del mismo día pierde; el corto con IBS alto no paga
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No agregar variantes de IBS; la frecuencia sale de otras patas
+  - Evidencia: `docs/research/opus_ibs_20261222/EXPLORACION.md`
+- **Flujos con hora fija: liquidación de CL, NG, GC, SI, HG, ZN y ZB, ETF apalancados, fixing de Londres, cierre LME, cierre de Europa, EIA y API** (`F-FLUJOS-HORA-FIJA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 1.179 mediciones; el empuje a la liquidación se ve en plata pero es la mitad del costo
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir con órdenes a mercado
+  - Evidencia: `docs/research/opus_nuevo_flujos_20261222/EXPLORACION.md`
+- **Adelanto y rezago intradía entre 16 futuros y 3 índices europeos y japonés** (`F-RELATIVO-INTRADIA-CLASES-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 15.224 variantes: correlación entre años pares e impares 0,04; la mejor (ZB contra CL) da 0,25 desde 2019
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir el mapa
+  - Evidencia: `docs/research/opus_nuevo_relativo_20261222/EXPLORACION.md`
+- **Ciclo de subastas del Tesoro dentro del día y fin de mes intradía en ZN y ZB** (`F-SUBASTAS-TESORO-INTRADIA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 2.682 miradas: ninguna regla de subasta paga el costo; fin de mes 0,075 neto y -0,005 con costo adverso
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir intradía
+  - Evidencia: `docs/research/opus_tesoros_20261222/EXPLORACION.md`
+- **DAX y CAC en horario de EE. UU. en temporada de balances, eligiendo lunes, martes y viernes** (`F-TEMPORADA-DAX-DIAS-SOBREAJUSTE`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: p de 0,013 a 0,14 al descontar las 31 combinaciones de días; sin elegir días Sharpe 0,71 en DAX y 0,50 juntos
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No usar el filtro de días
+  - Evidencia: `docs/research/opus_temporada_20261222/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
