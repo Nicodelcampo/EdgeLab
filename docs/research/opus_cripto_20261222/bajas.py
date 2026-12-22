@@ -1,0 +1,5 @@
+"""Bajas de moneda dentro de bloque DESC con posición abierta (castigo de 30 %), peor caída y peor día del candidato."""
+import numpy as np, pandas as pd, motor as M
+d = M.cargar(); G = d["G"]; E, IV = M.elegibles(d); R = M.rasgos(d, E, 84); s = M.triple(R) + .5 * R["FNEG"]; r = d["r"].to_numpy(); C = d["C"]; WA = sum(M.pesos(s, E, IV, 6, 12, 6, ph, 0., False, False)[0] for ph in range(6)) / 6
+h = np.vstack([np.zeros((1, WA.shape[1])), WA[:-1]]); dentro = d["desc"] & np.r_[False, d["desc"][:-1]]; m = (h != 0) & ~np.isfinite(r) & dentro[:, None]; i, j = np.nonzero(m); print("huecos con posición:", len(i), [(str(G[a]), d["cols"][b], round(h[a, b], 3)) for a, b in zip(i, j)][:20], "castigo total %", -30 * np.abs(h[m]).sum())
+p = pd.read_csv(M.DIR / "SERIE_FC84_DESC.csv", index_col=0, parse_dates=True).iloc[:, 0]; e = p.cumsum(); print("caída máx %", (e - e.cummax()).min() * 100, "peor día %", p.min() * 100, "días", len(p), "largos/cortos distintos por barra", (np.abs(WA) > 0).sum(1)[np.abs(WA).sum(1) > 0].mean())
