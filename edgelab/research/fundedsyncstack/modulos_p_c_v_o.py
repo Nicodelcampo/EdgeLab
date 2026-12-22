@@ -251,11 +251,11 @@ def _check_protective_exit_on_bar(
     bar_ts_ns: int,
     point_value: float,
     update_bars: bool = True,
-    tocar_llena: bool = True,
+    limit_through: bool = False,
 ) -> Optional[TradeRecord]:
     """Evalua ordenes protectoras STOP y TARGET sobre una barra OHLC (conservador: STOP primero).
 
-    Con `tocar_llena=False` el objetivo, que es una limitada, exige atravesar el precio (NT8, `IsFillLimitOnTouch = false`).
+    Con `limit_through=True` el objetivo, que es una limitada, exige atravesar el precio (NT8, `IsFillLimitOnTouch = false`).
     """
     if update_bars:
         pos.bars += 1
@@ -266,24 +266,24 @@ def _check_protective_exit_on_bar(
     has_target = not math.isnan(pos.target_price)
 
     if pos.side > 0:
-        if has_stop and bar_low <= pos.stop_price:
+        if has_stop and bar_low <= pos.stop_price and not (limit_through and has_target and bar_high > pos.target_price and bar_high - bar_open < bar_open - bar_low):
             exit_px = min(bar_open, pos.stop_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and (bar_high > pos.target_price or (tocar_llena and bar_high == pos.target_price)):
-            exit_px = max(bar_open, pos.target_price)
+        if has_target and (bar_high > pos.target_price if limit_through else bar_high >= pos.target_price):
+            exit_px = pos.target_price if limit_through else max(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
             )
     else:
-        if has_stop and bar_high >= pos.stop_price:
+        if has_stop and bar_high >= pos.stop_price and not (limit_through and has_target and bar_low < pos.target_price and bar_open - bar_low < bar_high - bar_open):
             exit_px = max(bar_open, pos.stop_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and (bar_low < pos.target_price or (tocar_llena and bar_low == pos.target_price)):
-            exit_px = min(bar_open, pos.target_price)
+        if has_target and (bar_low < pos.target_price if limit_through else bar_low <= pos.target_price):
+            exit_px = pos.target_price if limit_through else min(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
             )
@@ -521,13 +521,16 @@ def run_p(
             pending_entry = None
             seq += 1
             e_name = f"P_E_L_{seq}" if e_side > 0 else f"P_E_S_{seq}"
+            # NT8 rechaza un stop que nace del lado equivocado del precio de entrada: la posicion queda sin stop
+            if (o_i - round_tick(e_sl, tick)) * e_side < 0.0:
+                e_sl = math.nan
             pos = _OpenPosition(
                 module="P",
                 side=e_side,
                 qty=e_qty,
                 entry_time_utc=t_ns,
                 entry_price=o_i,
-                stop_price=round_tick(e_sl, tick),
+                stop_price=e_sl if math.isnan(e_sl) else round_tick(e_sl, tick),
                 target_price=round_tick(e_tp, tick),
                 entry_name=e_name,
                 seq=seq,
@@ -536,14 +539,14 @@ def run_p(
                 bars=1,
             )
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, update_bars=False
+                pos, o_i, h_i, l_i, t_ns, pv, update_bars=False, limit_through=True
             )
             if closed is not None:
                 trades.append(closed)
                 pos = None
         elif pos is not None:
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, update_bars=True
+                pos, o_i, h_i, l_i, t_ns, pv, update_bars=True, limit_through=True
             )
             if closed is not None:
                 trades.append(closed)
@@ -849,7 +852,7 @@ def _fill_capstone_fuera_de_sesion(
                 continue
             pos = _abrir_capstone(order, fill_px, t_m, seq, tick)
             continue
-        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, tocar_llena=False)
+        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, limit_through=True)
         if closed is not None:
             return None, closed
     return pos, None
@@ -886,7 +889,7 @@ def _run_capstone_m1_bridge(
             tr = _make_trade_record(pos, t_m, o_m, f"C_X_{pending_exit.reason}_{seq}", point_value)
             return None, None, tr, m1_cursor + 1, seq
 
-        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, tocar_llena=False)
+        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, limit_through=True)
         if closed is not None:
             return None, None, closed, m1_cursor + 1, seq
 
@@ -1031,7 +1034,7 @@ def run_c(
                     working = None
         elif pos is not None:
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, tocar_llena=False
+                pos, o_i, h_i, l_i, t_ns, pv, limit_through=True
             )
             if closed is not None:
                 trades.append(closed)

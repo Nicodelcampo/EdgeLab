@@ -505,6 +505,19 @@ def _with_daily_table(m1_daily: BarSeries, table: pd.DataFrame, eth_close_ns: np
     )
 
 
+def _daily_table_from_m1(bip1: BarSeries, bip8: BarSeries) -> pd.DataFrame:
+    """Vela diaria que mas se parece a la propia de NT8: OHL del dia ETH y cierre de las 15:00 CT (settlement)."""
+    dia = pd.DataFrame(
+        {"open": bip8.open, "high": bip8.high, "low": bip8.low, "close": bip8.close}, index=bip8.cal_date_ct
+    )
+    dia = dia[~dia.index.duplicated(keep="last")]
+    hasta_15 = bip1.hhmmss_ct <= 150000
+    cierre = pd.Series(bip1.close[hasta_15], index=bip1.cal_date_ct[hasta_15])
+    cierre = cierre[~cierre.index.duplicated(keep="last")]
+    dia["close"] = cierre.reindex(dia.index).fillna(dia["close"])
+    return dia[pd.to_datetime(dia.index.astype(str)).dayofweek < 5]
+
+
 def build_multi_series(
     data: str | Path | pd.DataFrame | Mapping[str, Any],
     tick_size: float = TICK_SIZE_NQ,
@@ -676,8 +689,9 @@ def build_multi_series(
         eth_v[rth_mask], eth_d[rth_mask],
         bip1_indices[rth_mask], rth_dates, rth_sess_min, session_mode="rth",
     )
-    if daily_rth_bars is not None:
-        bip7 = _with_daily_table(bip7, daily_rth_bars, eth_close_ns)
+    if daily_rth_bars is None:
+        daily_rth_bars = _daily_table_from_m1(bip1, bip8)
+    bip7 = _with_daily_table(bip7, daily_rth_bars, eth_close_ns)
 
     return MultiSeriesContext(
         bip1=bip1,

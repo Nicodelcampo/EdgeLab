@@ -619,11 +619,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
-- **Con Windows, NT8 y los datos guardados en hora de Chicago, la traducción EdgeLab de FundedSync reproduce al producto operación por operación en 12 módulos; lo que fallaba era la hora** (`F-FUNDEDSYNC-PARIDAD-ORIGINAL-CT`, 2026-12-22, sesion)
-  - Efecto: 2024-01 → 2026-09, misma entrada ±1 min: Z 1,00; F, A1, W, P 0,99; A20 y S 0,99; E 0,98; R y C 0,97; V 0,94; O 0,92. Salidas ±1 min 0,96–1,00 salvo O 0,88. T, Q y N sin comparar: el producto los trae apagados
-  - Dónde: Paridad de edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5 en NT8; no es evidencia de rentabilidad
-  - Siguiente: Afinar O, V, C y el precio de salida de S; T sólo se puede verificar si el vendedor permite prenderlo. Revisar la hora de los datos M1 de ES y MNQ en NT8
-  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_ORIGINAL_CT.json`
+- **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
+  - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
+  - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
+  - Siguiente: Rehacer las series de los módulos con las reglas corregidas y medir cada uno en DESC; completar el M1 de NQ (2025-06-30, 2025-07-01, 2026-01-26 y domingos de cambio de contrato)
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`
 - **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
   - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)
   - Dónde: DESC, 57 + 36 variantes

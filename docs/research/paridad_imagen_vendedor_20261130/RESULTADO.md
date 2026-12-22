@@ -230,3 +230,37 @@ Aporte al referente:
   En E, varias caen en lunes de cambio de contrato.
 - **Sin comparar:** T, Q y N vienen apagados y el panel no permite prenderlos.
 - Salida completa: `RESULTADO_ORIGINAL_CT.json`. Comando: `python tools/paridad_imagen_vendedor_20261130.py originales <carpeta>`.
+
+## 9. Diferencias resueltas (2026-12-22)
+
+Paridad con `cartera_CT2.csv` (2024-01-01 a 2026-09-30, Chicago). Mide si copiamos el producto, no si gana.
+
+| Módulo | Producto en réplica | Réplica en producto | Mismo precio | Misma salida | Mismo precio de salida |
+|---|---|---|---|---|---|
+| Z | 1,000 | 1,000 | 1,000 | 1,000 | 0,986 |
+| F | 0,996 | 0,996 | 1,000 | 1,000 | 1,000 |
+| O | 0,995 | 0,995 | 1,000 | 0,995 | 1,000 |
+| C | 0,994 | 1,000 | 1,000 | 0,983 | 1,000 |
+| A1 | 0,993 | 0,994 | 1,000 | 0,994 | 0,998 |
+| W | 0,992 | 0,998 | 0,999 | 0,998 | 0,998 |
+| P | 0,992 | 0,997 | 1,000 | 1,000 | 0,997 |
+| A20 | 0,991 | 0,997 | 0,997 | 0,997 | 0,995 |
+| V | 0,988 | 0,990 | 1,000 | 0,993 | 1,000 |
+| S | 0,986 | 0,981 | 1,000 | 0,988 | 1,000 |
+| E | 0,975 | 0,990 | 1,000 | 0,990 | 0,998 |
+| R | 0,967 | 0,989 | 1,000 | 1,000 | 1,000 |
+
+Causas corregidas:
+- la sesión RTH de NT8 cierra 16:00 CT, no 15:15 (V);
+- a las 15:00 la última vela diaria cerrada es la de ayer; la vela diaria se arma con el día ETH y cierre de las 15:00 (O);
+- las limitadas exigen atravesar el precio y llenan al límite; el medio tick sube en C;
+- el cierre diario se evalúa en cada vela de un minuto (A1, A20, S);
+- en C, stop y objetivo actúan desde la vela siguiente a la entrada: deducido de las operaciones, no documentado;
+- en P, un stop nacido del lado equivocado no se coloca: evidencia de una sola operación.
+
+Lo que queda viene, probablemente, de nuestro M1: falta 2025-06-30, 2025-07-01 y 2026-01-26 están incompletos, y en los cambios de
+contrato faltan las velas del domingo de 17:00 a unas 22:00 CT. Unas 10 diferencias siguen sin explicación.
+**Las series anteriores de estos módulos se calcularon con las reglas viejas: hay que rehacerlas antes de usarlas (sobre todo O).**
+
+**T, Q y N siguen sin verificar.** Una plantilla con sus interruptores prendidos corrió con los valores de fábrica. No se forzó el producto.
+Q cambió además porque comparte ejecutor con R, Z y E.
