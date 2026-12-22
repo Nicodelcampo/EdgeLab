@@ -251,8 +251,12 @@ def _check_protective_exit_on_bar(
     bar_ts_ns: int,
     point_value: float,
     update_bars: bool = True,
+    tocar_llena: bool = True,
 ) -> Optional[TradeRecord]:
-    """Evalua ordenes protectoras STOP y TARGET sobre una barra OHLC (conservador: STOP primero)."""
+    """Evalua ordenes protectoras STOP y TARGET sobre una barra OHLC (conservador: STOP primero).
+
+    Con `tocar_llena=False` el objetivo, que es una limitada, exige atravesar el precio (NT8, `IsFillLimitOnTouch = false`).
+    """
     if update_bars:
         pos.bars += 1
     pos.max_high = max(pos.max_high, bar_high)
@@ -267,7 +271,7 @@ def _check_protective_exit_on_bar(
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and bar_high >= pos.target_price:
+        if has_target and (bar_high > pos.target_price or (tocar_llena and bar_high == pos.target_price)):
             exit_px = max(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
@@ -278,7 +282,7 @@ def _check_protective_exit_on_bar(
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_STOP_{pos.seq}", point_value
             )
-        if has_target and bar_low <= pos.target_price:
+        if has_target and (bar_low < pos.target_price or (tocar_llena and bar_low == pos.target_price)):
             exit_px = min(bar_open, pos.target_price)
             return _make_trade_record(
                 pos, bar_ts_ns, exit_px, f"{pos.module}_TARGET_{pos.seq}", point_value
@@ -760,13 +764,22 @@ class _WorkingCapstoneOrder:
     target_dist: float
 
 
+def _tick_mitad_arriba(price: float, tick_size: float) -> float:
+    """Redondeo al tick como `RoundToTickSize` de NT8: el medio tick sube (`round` de Python lo lleva al par)."""
+    return math.floor(price / tick_size + 0.5 + 1e-9) * tick_size
+
+
 def _check_capstone_working_fill(
     order: _WorkingCapstoneOrder,
     bar_open: float,
     bar_high: float,
     bar_low: float,
 ) -> Optional[float]:
-    """Determina si una orden pendiente (Market/StopMarket/Limit) se ejecuta en la barra."""
+    """Determina si una orden pendiente (Market/StopMarket/Limit) se ejecuta en la barra.
+
+    La limitada sigue el motor historico de NT8 con `IsFillLimitOnTouch = false` (default): el precio tiene que
+    atravesarla (tocarla no alcanza) y se llena al limite, acotado al rango de la barra; la apertura no la mejora.
+    """
     if order.order_type == "MARKET":
         return bar_open
     if order.side > 0:
@@ -776,10 +789,8 @@ def _check_capstone_working_fill(
             if bar_high >= order.stop_price:
                 return order.stop_price
         elif order.order_type == "LIMIT":
-            if bar_open <= order.limit_price:
-                return bar_open
-            if bar_low <= order.limit_price:
-                return order.limit_price
+            if bar_low < order.limit_price:
+                return min(order.limit_price, bar_high)
     else:
         if order.order_type == "STOP":
             if bar_open <= order.stop_price:
@@ -787,11 +798,61 @@ def _check_capstone_working_fill(
             if bar_low <= order.stop_price:
                 return order.stop_price
         elif order.order_type == "LIMIT":
-            if bar_open >= order.limit_price:
-                return bar_open
-            if bar_high >= order.limit_price:
-                return order.limit_price
+            if bar_high > order.limit_price:
+                return max(order.limit_price, bar_low)
     return None
+
+
+def _abrir_capstone(
+    order: _WorkingCapstoneOrder, fill_px: float, t_ns: int, seq: int, tick: float
+) -> _OpenPosition:
+    """Posicion nueva de `C` con su stop y objetivo a partir del precio de llenado."""
+    lado = order.side
+    return _OpenPosition(
+        module="C",
+        side=lado,
+        qty=order.qty,
+        entry_time_utc=t_ns,
+        entry_price=fill_px,
+        stop_price=_tick_mitad_arriba(fill_px - lado * order.stop_dist, tick),
+        target_price=_tick_mitad_arriba(fill_px + lado * order.target_dist, tick),
+        entry_name=f"C_E_{'L' if lado > 0 else 'S'}_{seq}",
+        seq=seq,
+        max_high=fill_px,
+        min_low=fill_px,
+        bars=1,
+    )
+
+
+def _fill_capstone_fuera_de_sesion(
+    order: _WorkingCapstoneOrder,
+    bip1: BarSeries,
+    start_ts_ns: int,
+    end_ts_ns: int,
+    seq: int,
+    tick: float,
+    point_value: float,
+) -> Tuple[Optional[_OpenPosition], Optional[TradeRecord]]:
+    """Orden que quedo viva porque `bip5` termino antes que su ventana de entrada (feriados, cierre 12:00 CT).
+
+    Sin una barra propia que la venza, NT8 la sigue ejecutando contra la serie ETH de 1 minuto hasta la primera
+    barra de la sesion siguiente. Devuelve la posicion que sigue abierta y, si el stop u objetivo salto antes, el trade.
+    """
+    desde, hasta = np.searchsorted(bip1.ts_ns, [start_ts_ns + 1, end_ts_ns])
+    pos: Optional[_OpenPosition] = None
+    for m in range(int(desde), int(hasta)):
+        o_m, h_m, l_m = float(bip1.open[m]), float(bip1.high[m]), float(bip1.low[m])
+        t_m = int(bip1.ts_ns[m])
+        if pos is None:
+            fill_px = _check_capstone_working_fill(order, o_m, h_m, l_m)
+            if fill_px is None:
+                continue
+            pos = _abrir_capstone(order, fill_px, t_m, seq, tick)
+            continue
+        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, tocar_llena=False)
+        if closed is not None:
+            return None, closed
+    return pos, None
 
 
 def _run_capstone_m1_bridge(
@@ -825,7 +886,7 @@ def _run_capstone_m1_bridge(
             tr = _make_trade_record(pos, t_m, o_m, f"C_X_{pending_exit.reason}_{seq}", point_value)
             return None, None, tr, m1_cursor + 1, seq
 
-        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, update_bars=True)
+        closed = _check_protective_exit_on_bar(pos, o_m, h_m, l_m, t_m, point_value, tocar_llena=False)
         if closed is not None:
             return None, None, closed, m1_cursor + 1, seq
 
@@ -938,6 +999,16 @@ def run_c(
             if closed_bridge is not None:
                 trades.append(closed_bridge)
 
+        if is_new_sess[i] and working is not None and pos is None and has_m1:
+            pos, closed = _fill_capstone_fuera_de_sesion(
+                working, bip1, int(ts_ns[i - 1]), t_ns, seq + 1, tick, pv
+            )
+            if pos is not None or closed is not None:
+                seq += 1
+                working = None
+            if closed is not None:
+                trades.append(closed)
+
         # 1) Ejecutar ordenes pendientes / working al llegar barra i
         if pending_exit is not None and pos is not None:
             seq += 1
@@ -954,39 +1025,13 @@ def run_c(
                 if fill_px is not None:
                     seq += 1
                     entries_today += 1
-                    e_side = working.side
-                    if e_side > 0:
-                        sl_px = round_tick(fill_px - working.stop_dist, tick)
-                        tp_px = round_tick(fill_px + working.target_dist, tick)
-                        e_name = f"C_E_L_{seq}"
-                    else:
-                        sl_px = round_tick(fill_px + working.stop_dist, tick)
-                        tp_px = round_tick(fill_px - working.target_dist, tick)
-                        e_name = f"C_E_S_{seq}"
-                    pos = _OpenPosition(
-                        module="C",
-                        side=e_side,
-                        qty=working.qty,
-                        entry_time_utc=t_ns,
-                        entry_price=fill_px,
-                        stop_price=sl_px,
-                        target_price=tp_px,
-                        entry_name=e_name,
-                        seq=seq,
-                        max_high=fill_px,
-                        min_low=fill_px,
-                        bars=1,
-                    )
+                    pos = _abrir_capstone(working, fill_px, t_ns, seq, tick)
+                    # Sin salida en la barra del llenado: stop y objetivo actuan desde la siguiente.
+                    pos.max_high, pos.min_low = max(fill_px, h_i), min(fill_px, l_i)
                     working = None
-                    closed = _check_protective_exit_on_bar(
-                        pos, o_i, h_i, l_i, t_ns, pv, update_bars=False
-                    )
-                    if closed is not None:
-                        trades.append(closed)
-                        pos = None
         elif pos is not None:
             closed = _check_protective_exit_on_bar(
-                pos, o_i, h_i, l_i, t_ns, pv, update_bars=True
+                pos, o_i, h_i, l_i, t_ns, pv, tocar_llena=False
             )
             if closed is not None:
                 trades.append(closed)
@@ -1062,7 +1107,7 @@ def run_c(
         ):
             trigger = today_open + half_gap
             if c_i < trigger:
-                stop_px = round_tick(trigger, tick)
+                stop_px = _tick_mitad_arriba(trigger, tick)
                 # SubmitModuleEntryOrder convierte StopMarket ya marketable a Market
                 if stop_px <= c_i:
                     desired = _WorkingCapstoneOrder(
@@ -1073,7 +1118,7 @@ def run_c(
                         +1, "STOP", 0.0, stop_px, use_qty, stop_dist, target_dist
                     )
             elif c_i > trigger:
-                lim_px = round_tick(float(np.min(lows[i - lookback : i])), tick)
+                lim_px = _tick_mitad_arriba(float(np.min(lows[i - lookback : i])), tick)
                 desired = _WorkingCapstoneOrder(
                     +1, "LIMIT", lim_px, 0.0, use_qty, stop_dist, target_dist
                 )
@@ -1084,7 +1129,7 @@ def run_c(
         ):
             trigger = today_open - half_gap
             if c_i > trigger:
-                stop_px = round_tick(trigger, tick)
+                stop_px = _tick_mitad_arriba(trigger, tick)
                 if stop_px >= c_i:
                     desired = _WorkingCapstoneOrder(
                         -1, "MARKET", 0.0, 0.0, use_qty, stop_dist, target_dist
@@ -1094,7 +1139,7 @@ def run_c(
                         -1, "STOP", 0.0, stop_px, use_qty, stop_dist, target_dist
                     )
             elif c_i < trigger:
-                lim_px = round_tick(float(np.max(highs[i - lookback : i])), tick)
+                lim_px = _tick_mitad_arriba(float(np.max(highs[i - lookback : i])), tick)
                 desired = _WorkingCapstoneOrder(
                     -1, "LIMIT", lim_px, 0.0, use_qty, stop_dist, target_dist
                 )
