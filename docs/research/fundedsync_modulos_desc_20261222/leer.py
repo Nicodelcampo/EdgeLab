@@ -1,7 +1,8 @@
 import pandas as pd,numpy as np
 D='E:/EdgeLab-turnos/modulos/'; F=[];Y={};S={}
-from edgelab.holdout import mascara_a5_limpia
-cal=pd.bdate_range('2018-01-01','2026-09-30').strftime('%Y%m%d').astype(int).values; cal=cal[np.asarray(mascara_a5_limpia(cal,cal))]
+from edgelab.holdout import a5_bloque
+def solo_desc(*F): return np.array([all(a5_bloque(int(x))=="DESC" for x in t) for t in zip(*F)],bool)  # mascara_a5_limpia deja pasar REP
+cal=pd.bdate_range('2018-01-01','2026-09-30').strftime('%Y%m%d').astype(int).values; cal=cal[np.asarray(solo_desc(cal,cal))]
 def sh(x): return x.mean()/x.std()*252**.5 if x.std()>0 else np.nan
 for k in 'R Z T Q N O C V F P E A20 S W A1'.split():
     d=pd.read_pickle(D+k+'.pkl')

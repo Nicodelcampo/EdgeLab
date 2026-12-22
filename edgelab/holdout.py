@@ -94,13 +94,20 @@ def a5_bloque(trade_date) -> str:
 
 
 def mascara_a5_limpia(fechas_entrada, fechas_salida=None):
-    """Devuelve lista/array bool True sólo cuando entrada (y salida si se pasa) caen estrictamente en DESC o REP de A5."""
+    """Devuelve lista/array bool True sólo cuando entrada (y salida si se pasa) caen estrictamente en DESC o REP de A5 (para explorar usar `mascara_a5_desc`)."""
     import numpy as np
     blq_in = [a5_bloque(f) in ("DESC", "REP") for f in fechas_entrada]
     if fechas_salida is None:
         return np.asarray(blq_in, dtype=bool)
     blq_out = [a5_bloque(f) in ("DESC", "REP") for f in fechas_salida]
     return np.asarray(blq_in, dtype=bool) & np.asarray(blq_out, dtype=bool)
+
+
+def mascara_a5_desc(fechas_entrada, fechas_salida=None):
+    """Bool True sólo cuando entrada (y salida) caen en DESC. Es la máscara para EXPLORAR: `mascara_a5_limpia` deja pasar también REP."""
+    import numpy as np
+    m = np.asarray([a5_bloque(int(f)) == "DESC" for f in fechas_entrada], dtype=bool)
+    return m if fechas_salida is None else m & mascara_a5_desc(fechas_salida)
 
 
 def exigir_sin_holdout_no_abierto(fechas, familia: str, ventanas_path=None) -> None:
