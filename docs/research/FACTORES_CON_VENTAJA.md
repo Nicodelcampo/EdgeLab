@@ -1455,7 +1455,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (173)
+## NO_REPETIR (174)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1519,6 +1519,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ibs_giro_rep_20261222; HOLDOUT sin abrir
   - Siguiente: No ajustar el giro ni probar sus vecinos (VWAP, falla de rango, mezcla) en REP: comparten días y mecanismo. Para props, IBS con una sola entrada como pata y buscar patas de otra fuente
   - Evidencia: `docs/research/ibs_giro_rep_20261222/RESULTADO.md`
+- **Reversión al VWAP anclado (02:00 a 04:00 CT) en 6E, bandas de 0,5 a 1,5 desvíos, objetivo VWAP o banda opuesta, con filtro de distancia y RSI(7); regla de @hengyanquant y vecinos** (`F-VWAP-ANCLADO-6E-PICO`, 2026-12-21, VWAP_ANCLA_6E_20261221)
+  - Efecto: Regla corta del autor (ancla 03:00 CT, k 0,75, distancia 19-23, RSI <= 25): PF neto 1,61 en 2020-2026 (n 87, período de su elección) y 0,81 en 2006-2019 (n 134). Distancias vecinas 0,80 y 0,66. Correlación del bruto entre épocas 0,006 en 4.476 variantes. Libra y yen no la repiten
+  - Dónde: DESC A5 de 6E, 6B y 6J, M1; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir ni ajustar distancia, ancla o RSI. El estiramiento con RSI extremo deja unos 4 ticks brutos en 6E, igual al costo: sólo se retoma con ejecución límite medida
+  - Evidencia: `docs/research/vwap_ancla_6e_20261221/EXPLORACION.md`, `docs/research/vwap_ancla_6e_20261221/INDAGACION.json`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
