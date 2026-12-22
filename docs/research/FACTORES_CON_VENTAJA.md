@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (125)
+## PISTA_VIVA (121)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -64,26 +64,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-temporada-20261221 + local INTL4); REP y HOLDOUT intocados
   - Siguiente: Opcional para FTMO sin swap: pre-registrar maximo 2 celdas congeladas (BASKET_EU2_US_S15_TueFri y XREG_DEU_RTY_MonTue) para lectura unica REP (decide Nico)
   - Evidencia: `docs/research/s2i_neon_temporada/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
-- **Índice que cae más de 0,12 ATR20 entre 15:55 y 16:45: comprar 18:30, salir 09:25** (`F-POSCIERRE-NOCHE-INDICES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: Neto 0,052 ATR, Sharpe 0,76, 4,5 días por mes, 2022-2026 0,055; correlación 0,06 con IBS. Límite: p 0,05 al descontar la elección entre 144 celdas y 0,037 con costo adverso
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
-  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_nuevo_apertura_cierre_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_3_20261222/EXPLORACION.md`
-- **Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinfla un pico de volatilidad (VIX9D/VIX, VIX/VIX3M, VIX o VVIX), stop 1 ATR** (`F-YEN-DESINFLE-VOL`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: Neto 0,217 R en el motor, Sharpe 0,98, 2,3 días por mes, positiva en las 3 épocas; no se traslada a 6E, 6B, plata ni cobre
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
-  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`
-- **6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del movimiento de SPY, 18:30 a 15:55, stop 1,5 ATR** (`F-YEN-CHOQUE-SPY`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: Neto 0,192 R en el motor, Sharpe 0,64, 1,4 días por mes; con choques de 1 a 2 desvíos no hay nada. Correlación 0,42 con F-YEN-DESINFLE-VOL
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
-  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_rotacion_motor_20261222/EXPLORACION.md`
-- **Comprar índices en las últimas 7 sesiones del mes si el ES quedó más de 1 desvío por debajo del ZN en ese mes, 18:30 a 15:55** (`F-REZAGO-FIN-MES-INDICES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: Neto 0,238 ATR, Sharpe 0,99, 0,7 días por mes, sólo unos 30 meses activos; sin el rezago o en el resto del mes no paga
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Lectura única de REP dentro de la canasta de 4 patas (decide Nico); no ajustar la regla
-  - Evidencia: `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_tesoros_20261222/EXPLORACION.md`
 - **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
   - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
@@ -1505,10 +1485,30 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (180)
+## NO_REPETIR (184)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
+  - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No rearmar la canasta con las patas que salieron mejor ni abrir HOLDOUT. Antes de otra lectura de REP, exigir que la regla sobreviva a descontar toda su búsqueda dentro de DESC, no sólo a sus vecinas
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`
+- **Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinfla un pico de volatilidad (VIX9D/VIX, VIX/VIX3M, VIX o VVIX), stop 1 ATR** (`F-YEN-DESINFLE-VOL-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,203 R; REP 0,053 R en 95 operaciones, p 0,305, p placebo 0,459. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_3_20261222/EXPLORACION.md`
+- **6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del movimiento de SPY, 18:30 a 15:55, stop 1,5 ATR** (`F-YEN-CHOQUE-SPY-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,176 R; REP 0,015 R en 54 operaciones, p 0,448, p placebo 0,304. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_rotacion_motor_20261222/EXPLORACION.md`
+- **Comprar índices en las últimas 7 sesiones del mes si el ES quedó más de 1 desvío por debajo del ZN en ese mes, 18:30 a 15:55** (`F-REZAGO-FIN-MES-INDICES-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,200 R; REP -0,066 R en 86 operaciones, p 0,666, p placebo 0,678. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_tesoros_20261222/EXPLORACION.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)

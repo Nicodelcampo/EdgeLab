@@ -2086,3 +2086,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-21):** IBS_GIRO_REP_20261222: IBS por sesión con entrada en giro: en REP queda en cero y no baja el riesgo. `ibs_giro_rep_20261222/RESULTADO.md`. <!-- cierre:IBS_GIRO_REP_20261222 -->
 - **NO MEDIDO:** Los otros disparadores de Antigravity (VWAP, falla de rango, mezcla de tres). <!-- cierre:IBS_GIRO_REP_20261222 -->
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:IBS_GIRO_REP_20261222 -->
+- **MEDIDO (2026-12-22):** CANASTA_4P_REP_20261222: Canasta intradía de cuatro patas nuevas: en REP queda en cero después de costos. `canasta_4p_rep_20261222/RESULTADO.md`. <!-- cierre:CANASTA_4P_REP_20261222 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:CANASTA_4P_REP_20261222 -->
+- **NO MEDIDO:** FC84 en cripto, que no formaba parte de esta canasta. <!-- cierre:CANASTA_4P_REP_20261222 -->

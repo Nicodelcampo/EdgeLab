@@ -1,0 +1,39 @@
+{
+ "titulo": "Canasta de cuatro patas intradía: en REP no gana",
+ "fecha": "2026-12-22",
+ "campania": "CANASTA_4P_REP_20261222",
+ "familia": "CANASTA_INTRADIA_4P",
+ "veredicto": "NO_REPLICA. La canasta pasa de {{DESC/CANASTA/neto}} R por día (Sharpe {{DESC/CANASTA/sharpe}}) en DESC a {{REP/CANASTA/neto}} R (Sharpe {{REP/CANASTA/sharpe}}, p {{REP/CANASTA/p}}) en REP. LORD++ no rechaza (nivel {{lord/nivel}}).",
+ "gana": "No. En {{REP/CANASTA/ops}} días de REP el bruto es {{REP/CANASTA/bruto}} R y el costo {{REP/CANASTA/costo}} R: queda en {{REP/CANASTA/neto}} R netos, y {{REP/CANASTA/neto_adverso}} con costo adverso.",
+ "de_donde": "De nada propio de las señales: la misma canasta en otras fechas rinde {{REP/CANASTA/placebo_neto}} R (p placebo {{REP/CANASTA/p_placebo}}). En la pata del yen tras el desinfle, los días con señal dan {{canasta_REP/YEN_VOL/neto}} R y los días sin señal {{canasta_REP/YEN_VOL/sin_senal}} R.",
+ "tablas": [
+  {"titulo": "DESC y REP (sólo la canasta decide; las patas son descriptivas)", "encabezado": ["Regla", "DESC neto R", "DESC Sharpe", "REP ops", "REP neto R", "REP Sharpe", "REP p", "REP p placebo"],
+   "filas": [
+    ["Canasta (primaria)", "{{DESC/CANASTA/neto}}", "{{DESC/CANASTA/sharpe}}", "{{REP/CANASTA/ops}}", "{{REP/CANASTA/neto}}", "{{REP/CANASTA/sharpe}}", "{{REP/CANASTA/p}}", "{{REP/CANASTA/p_placebo}}"],
+    ["Noche tras caída después del cierre", "{{DESC/POSCIERRE/neto}}", "{{DESC/POSCIERRE/sharpe}}", "{{canasta_REP/POSCIERRE/ops}}", "{{canasta_REP/POSCIERRE/neto}}", "{{canasta_REP/POSCIERRE/sharpe}}", "{{canasta_REP/POSCIERRE/p}}", "{{canasta_REP/POSCIERRE/p_placebo}}"],
+    ["Yen tras desinfle de volatilidad", "{{DESC/YEN_VOL/neto}}", "{{DESC/YEN_VOL/sharpe}}", "{{canasta_REP/YEN_VOL/ops}}", "{{canasta_REP/YEN_VOL/neto}}", "{{canasta_REP/YEN_VOL/sharpe}}", "{{canasta_REP/YEN_VOL/p}}", "{{canasta_REP/YEN_VOL/p_placebo}}"],
+    ["Yen tras choque de SPY", "{{DESC/YEN_CHOQUE/neto}}", "{{DESC/YEN_CHOQUE/sharpe}}", "{{canasta_REP/YEN_CHOQUE/ops}}", "{{canasta_REP/YEN_CHOQUE/neto}}", "{{canasta_REP/YEN_CHOQUE/sharpe}}", "{{canasta_REP/YEN_CHOQUE/p}}", "{{canasta_REP/YEN_CHOQUE/p_placebo}}"],
+    ["Índices rezagados a fin de mes", "{{DESC/REZAGO/neto}}", "{{DESC/REZAGO/sharpe}}", "{{canasta_REP/REZAGO/ops}}", "{{canasta_REP/REZAGO/neto}}", "{{canasta_REP/REZAGO/sharpe}}", "{{canasta_REP/REZAGO/p}}", "{{canasta_REP/REZAGO/p_placebo}}"]
+   ]}
+ ],
+ "hallazgos": [
+  "Juntar cuatro patas elegidas en DESC no protege de la selección: ninguna quedó en REP cerca de su resultado de DESC.",
+  "Pasar verificadores con código propio y placebo dentro de DESC tampoco alcanzó: esas pruebas usan los mismos días que eligieron la regla.",
+  "Es la tercera lectura de REP seguida que no se sostiene, después de caída fuerte e IBS con giro."
+ ],
+ "limites": [
+  "42 meses de REP. El intervalo del Sharpe va de -1,19 a 0,67: descarta el efecto de DESC, pero no uno de la mitad.",
+  "Las patas por separado tienen pocas operaciones: fin de mes, 26 días."
+ ],
+ "frecuencia": "{{DESC/CANASTA/ops_mes}} días de operación por mes en DESC y {{REP/CANASTA/ops_mes}} en REP.",
+ "diagnostico": "cuatro reglas fijas y su canasta; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con empalme y la siguiente quedan afuera.",
+ "herramientas": ["edgelab/sdk/fichas.py", "edgelab/sdk/senales.py"],
+ "factor": {"id": "F-CANASTA-4P-INTRADIA-REP-NO", "reemplaza": "F-POSCIERRE-NOCHE-INDICES", "estado": "NO_REPETIR",
+  "factor": "Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día",
+  "efecto": "DESC {{DESC/CANASTA/neto}} R por día, Sharpe {{DESC/CANASTA/sharpe}}; REP {{REP/CANASTA/neto}} R, Sharpe {{REP/CANASTA/sharpe}}, p {{REP/CANASTA/p}}, p placebo {{REP/CANASTA/p_placebo}}",
+  "donde": "canasta_4p_rep_20261222; HOLDOUT sin abrir",
+  "siguiente": "No rearmar la canasta con las patas que salieron mejor ni abrir HOLDOUT. Antes de otra lectura de REP, exigir que la regla sobreviva a descontar toda su búsqueda dentro de DESC, no sólo a sus vecinas"},
+ "medido": "Canasta intradía de cuatro patas nuevas: en REP queda en cero después de costos.",
+ "no_medido": ["HOLDOUT (sellado).", "FC84 en cripto, que no formaba parte de esta canasta."]
+}
