@@ -264,3 +264,39 @@ contrato faltan las velas del domingo de 17:00 a unas 22:00 CT. Unas 10 diferenc
 
 **T, Q y N siguen sin verificar.** Una plantilla con sus interruptores prendidos corrió con los valores de fábrica. No se forzó el producto.
 Q cambió además porque comparte ejecutor con R, Z y E.
+
+## 10. La curva publicada parece una cuenta común, no cada módulo por separado (2026-12-22)
+**Qué se comparó:** los mismos puntos vectorizados de §1 contra la réplica corregida, de septiembre de 2021 a abril de 2026, en dólares brutos (sin costos)
+y con una escala libre por módulo. La imagen que pasó Nico el 2026-12-22 es el mismo archivo (mismo sha256).
+
+**Idea:** NT8 empareja entradas y salidas por orden de llegada (FIFO). Con todos los módulos en una estrategia, la salida de uno cierra la entrada de otro.
+En `cartera_CT2.csv`, el 60 % de las filas del producto tiene la salida de otro módulo; en la réplica mezclada, el 63 %.
+
+| Módulo | r mensual por separado | r mensual cuenta común | Otro módulo (p95) | r nivel cuenta común | USD propio | USD cuenta común |
+|---|---|---|---|---|---|---|
+| R | 0,73 | 0,87 | 0,50 | 0,99 | 171.235 | 91.445 |
+| W | 0,17 | 0,85 | 0,32 | 0,99 | 202.325 | 583.305 |
+| A20 | 0,73 | 0,85 | 0,33 | 0,98 | 457.300 | 319.560 |
+| F | 0,42 | 0,84 | 0,18 | 0,29 | 77.205 | 7.485 |
+| A1 | 0,34 | 0,83 | 0,51 | 0,96 | 148.705 | 304.840 |
+| Q | 0,16 | 0,83 | 0,47 | 0,99 | 332.010 | 768.380 |
+| V | 0,66 | 0,80 | 0,31 | 0,99 | 266.640 | 282.925 |
+| T | 0,56 | 0,77 | 0,42 | 0,97 | 1.094.190 | 570.665 |
+| O | 0,63 | 0,57 | 0,23 | 0,99 | 174.700 | 189.885 |
+| E | 0,31 | 0,56 | 0,33 | 0,83 | 39.710 | 58.275 |
+| P | 0,38 | 0,56 | 0,16 | 0,99 | 407.250 | 485.545 |
+| S | 0,25 | 0,28 | 0,13 | 0,86 | 273.950 | 122.640 |
+| Z | 0,14 | −0,04 | 0,15 | 0,84 | 129.950 | 13.655 |
+| **Media** | **0,42** | **0,66** | | | | |
+
+C no se mide (21 puntos). Suma de los 14: 3,82 millones por separado y 3,83 en cuenta común: cambia el reparto, no el total.
+
+- **Controles:** separar en dos cuentas por bundle (A y B) da 0,58; 20 particiones al azar dan 0,48 a 0,60. No hay señal de que se haya corrido por bundle.
+  Se miraron cinco armados: separado, cuenta común, por bundle, por bundle a 1 contrato y sin T ni Q.
+- **Es una inferencia.** El vendedor no dice cómo armó el gráfico. La mezcla del export sí está medida; la de la imagen se deduce del ajuste.
+- **T y Q:** sus curvas superan a las de otros módulos. Es el primer apoyo externo a esas dos réplicas, pero no es paridad por operación. N no está en la imagen.
+- **Sin resolver:** Z y S no ajustan; F acierta los meses pero no el nivel (cae donde la imagen sube). El reparto depende del orden exacto de cada llenado
+  y del tamaño, que en la réplica no coincide del todo (§9).
+- **Lectura:** las curvas publicadas no sirven para juzgar un módulo suelto. Para eso, `docs/research/fundedsync_modulos_desc_20261222/EXPLORACION.md`.
+
+Gráfico: `COMPARACION_CUENTA_COMUN.png`. Guiones: `cuenta_comun_1_operaciones.py`, `cuenta_comun_2_reparto.py`, `cuenta_comun_3_controles.py`.
