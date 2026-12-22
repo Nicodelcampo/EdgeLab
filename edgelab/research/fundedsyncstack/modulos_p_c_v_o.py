@@ -518,13 +518,16 @@ def run_p(
             pending_entry = None
             seq += 1
             e_name = f"P_E_L_{seq}" if e_side > 0 else f"P_E_S_{seq}"
+            # NT8 rechaza un stop que nace del lado equivocado del precio de entrada: la posicion queda sin stop
+            if (o_i - round_tick(e_sl, tick)) * e_side < 0.0:
+                e_sl = math.nan
             pos = _OpenPosition(
                 module="P",
                 side=e_side,
                 qty=e_qty,
                 entry_time_utc=t_ns,
                 entry_price=o_i,
-                stop_price=round_tick(e_sl, tick),
+                stop_price=e_sl if math.isnan(e_sl) else round_tick(e_sl, tick),
                 target_price=round_tick(e_tp, tick),
                 entry_name=e_name,
                 seq=seq,
