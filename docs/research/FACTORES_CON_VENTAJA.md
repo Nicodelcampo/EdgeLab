@@ -1510,7 +1510,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (190)
+## NO_REPETIR (193)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1519,6 +1519,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 32 mercados M1, DESC A5
   - Siguiente: No ampliar la grilla; partir de reglas con causa y bruto propio
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **Ideas con causa por minuto en energia, metales, agro, indices europeos, bonos y divisas (apertura, rezago, fijaciones, puntas, spread, sesiones)** (`F-DATOS-NUEVOS-INTRADIA-41-MERCADOS`, 2026-12-23, opus_20261223)
+  - Efecto: Cartera elegida hacia adelante: Sharpe bruto +1,28 contra maximo placebo +1,04; con costo real -0,20 a -1,89 y con medio costo tambien negativa. La entrada con limite no la rescata
+  - Dónde: 41 mercados Dukascopy, 2016-2026, DESC
+  - Siguiente: Solo reabrir con costo muy inferior o con mayor recorrido por operacion
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Reversion o seguimiento de la brecha intradia entre 28 pares con beta de 60 ruedas** (`F-DOS-PATAS-INTRADIA-DUKASCOPY`, 2026-12-23, opus_20261223)
+  - Efecto: 16 de 336 variantes con t bruto mayor a 2; mejor t neto +0,4. Brent-WTI revierte pero cuesta 6 a 12 veces lo que rinde
+  - Dónde: Indices, energia, metales, bonos y divisas, DESC
+  - Siguiente: Brent-WTI solo con spread de futuros listado, si hay datos
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Regresion lineal regularizada con retornos y puntas de todos los mercados para predecir 60 y 120 minutos** (`F-MODELO-CONJUNTO-35-MERCADOS-60-120M`, 2026-12-23, opus_20261223)
+  - Efecto: Correlacion fuera de muestra 0,003, igual que tres placebos
+  - Dónde: 18 mercados objetivo, 2019-2026, DESC
+  - Siguiente: Ninguno
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir

@@ -63,6 +63,9 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `datos_holdout_sellado` | `E:/datos_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `cot_cftc_publico` | `E:/CFTC_COT_publico` | `2010 -> informe del 2026-09-22` | `PERMITIDO` | `edgelab.sdk.cot.cambio_z` |
 | `opciones_qqq_publico` | `E:/QQQ_espejo_publico/qqq` | `2011-03 -> 2025-12-15, foto diaria 16:00` | `PERMITIDO` | `edgelab.sdk.opciones_qqq.serie` |
+| `dukascopy_m1_jforex` | `E:/dukascopy_parquet_dev` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `nt8_m1_v2_20261222` | `E:/EdgeLab-turnos/subida_kaggle_20261223/nt8_m1_v2` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `externos_20261223` | `E:/EdgeLab-turnos/subida_kaggle_20261223/externos` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

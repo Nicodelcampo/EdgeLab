@@ -67,6 +67,8 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Contexto conjunto, ridge | Señal muy chica (correlación 0,05; bruto +0,012 contra +0,002 del placebo), no paga el costo | probar sobre reglas con bruto propio |
 | Fábrica evento × señal × ventana (14,1 M celdas) | **No pasa:** igual que el placebo en años no vistos | no ampliar la grilla |
 | Cartera de 35 reglas vivas, peso contraído hacia adelante | **No mejora** a T+R+Z en DESC (2,96 contra 3,36); T+R+Z con un cuarto en reglas propias, 3,55 | seguir en papel la versión con un cuarto |
+| Ideas con causa en 41 mercados nuevos (40 ideas, 2.612 combinaciones) | Señal bruta por encima del placebo (Sharpe 1,28 contra máximo 1,04), **no paga** ni medio costo | no repetir sobre los mismos minutos; ver `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md` |
+| Modelo conjunto de precio y puntas, 60 y 120 min | **No pasa:** correlación 0,003, igual que el placebo | no usar |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.
