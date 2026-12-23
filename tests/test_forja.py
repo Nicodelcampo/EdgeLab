@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgelab.forja import carrera, datos, mando, panel
+from edgelab.forja import carrera, conjunto, datos, mando, panel
 
 
 @pytest.fixture(scope="module")
@@ -79,3 +79,29 @@ def test_un_deposito_incompleto_corta_enseguida_y_no_se_elige_lo_que_falta(tmp_p
     ped = tmp_path / "pedido.json"; ped.write_text(json.dumps(dict(inicio=0, minutos=1, tareas=[dict(m="6J", v="LON")])))
     with pytest.raises(FileNotFoundError, match="6J"): kernel.main(ped, 0, tmp_path, tmp_path / "sal")
     t = mando.elegir(mando.config(), 3, ("NQ",))["tareas"]; assert t and {x["m"] for x in t} == {"NQ"}
+
+
+def _mesa(bases):
+    z = conjunto.Mesa.__new__(conjunto.Mesa); z.B = bases; z.hay = tuple(bases); z.Z = {m: carrera.Pista(panel.Panel(b, panel.VENTANAS[conjunto.HOGAR[datos.CLASE[m]]], bases), 0.) for m, b in bases.items()}
+    ms = lambda p: np.unique(np.concatenate([b.ses[b.parte == p] // 100 for b in bases.values()])); z.taller = ms(1); z.Y = np.union1d(z.taller, ms(2)); z.et = np.isin(z.Y, z.taller); return z
+
+
+def test_el_puntaje_conjunto_no_usa_el_examen_para_elegir(bases):
+    """Romper los precios de los meses de examen cambia la nota del examen, nunca la regla elegida ni su puntaje."""
+    z = _mesa(bases); jugar = conjunto.jugar; g = np.random.default_rng(4); Q = [panel.sortear(f, g) for f in ("orb", "vwap", "canal")]; a = [z.puntuar(q, minimo=1.) for q in Q]
+    def raro(P, q, usa, S, f=None): d, k, s, x, p = jugar(P, q, usa, S, f); return d, k, s, np.where(P.B.parte[d] == 2, 5. - x, x), p
+    conjunto.jugar = raro
+    try: b = [z.puntuar(q, minimo=1.) for q in Q]
+    finally: conjunto.jugar = jugar
+    assert [(x["j"], x["s"], x["t"]) for x in a] == [(x["j"], x["s"], x["t"]) for x in b]; assert [x["examen"] for x in a] != [x["examen"] for x in b]
+
+
+def test_el_voto_de_una_vela_se_conoce_antes_de_que_empiece(bases):
+    import copy
+    k = 30; d = int(np.flatnonzero(bases["NQ"].parte > 0)[-5]); g = np.random.default_rng(2); R = [dict(q=panel.sortear(f, g), j=0, s=1, giro=0) for f in panel.FAMILIAS for _ in range(2)]; b2 = copy.copy(bases["NQ"]); b2.A, b2.P = b2.A.copy(), b2.P.copy(); b2.A[d, 186 + k + 1:] *= 1.05; b2.P[d, 186 + k + 1:] *= 1.05
+    f = lambda b: conjunto.abiertas(carrera.Pista(panel.Panel(b, 186, {**bases, "NQ": b}), 0.), R)[d, :k + 2]; a = f(bases["NQ"]); assert np.abs(a).sum() > 0; np.testing.assert_array_equal(a, f(b2))
+
+
+def test_dos_reglas_que_operan_igual_votan_una_vez():
+    w = dict(giro=0, huella=7, j=3, t=3.2, examen=1., q={}); r = conjunto.distintas([w, {**w, "t": 3.1}, {**w, "j": 4}, {**w, "giro": 47}, {**w, "huella": 8, "t": 2.9}], 3.); assert (len(r["real"]), len(r["falso"])) == (2, 1)
+    assert conjunto.resumen([w])["3.0"]["real"] == dict(n=1, examen=1., positivas=1.)

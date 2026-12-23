@@ -22,16 +22,18 @@ from pathlib import Path
 
 import numpy as np
 
+from .conjunto import resumen
 from .datos import CLASE, MERCADOS, presentes
 from .panel import FAMILIAS
 
 RAIZ = Path(__file__).resolve().parents[2]
 PARES = 1 + 104 + 104 * 103 // 2          # combinaciones de cero, una o dos condiciones que se miran por base
 MICRO = {"NQ": "MNQ", "ES": "MES", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "CL": "MCL"}
-FIJOS = dict(cuentas=[], por_cuenta=1, dataset="nicolasbuttaro/edgelab-nt8-m1-futuros", minutos=40, tareas=10, tope=120, pausa=300, datos_locales="E:/EdgeLab-fabrica/data/m1nt8", herramienta="E:/EdgeLab-rev1206/tools/kaggle_kernel.py")
+FIJOS = dict(cuentas=[], por_cuenta=1, dataset="nicolasbuttaro/edgelab-nt8-m1-futuros", extras=("{cuenta}/edgelab-nt8-m1-6j-nkd",), modo="conjunto", minutos=40, tareas=10, tope=120, pausa=300, datos_locales="E:/EdgeLab-fabrica/data/m1nt8", herramienta="E:/EdgeLab-rev1206/tools/kaggle_kernel.py")
 
 
 def casa() -> Path: p = Path(os.environ.get("EDGELAB_FORJA", "E:/EdgeLab-turnos/forja")); p.mkdir(parents=True, exist_ok=True); return p
+def depositos(cfg: dict, cuenta: str) -> list[str]: return [cfg["dataset"], *(x.format(cuenta=cuenta) for x in cfg["extras"])]
 def config() -> dict: f = casa() / "config.json"; return {**FIJOS, **(json.loads(f.read_text(encoding="utf8")) if f.exists() else {})}
 def _lineas(f: Path) -> list: return [json.loads(x) for x in (gzip.open(f, "rt", encoding="utf8") if f.suffix == ".gz" else f.open(encoding="utf8"))] if f.exists() else []
 
@@ -67,6 +69,11 @@ def anotar(lineas: list) -> None:
     with (casa() / "sin_corte.jsonl").open("a", encoding="utf8") as fh: fh.writelines(json.dumps(x) + "\n" for x in libres)
 
 
+def sumar(lineas: list) -> None:
+    """Reglas del modo conjunto, reales y falsas."""
+    with gzip.open(casa() / "conjunto.jsonl.gz", "at", encoding="utf8") as fh: fh.writelines(json.dumps(x) + "\n" for x in lineas)
+
+
 def evidencia(b: dict) -> tuple[float, float]:
     """Ventaja de lo real sobre lo falso en meses que no eligieron, con un previo escéptico (cero, equivalente a 24 bases)."""
     m, v = [], []
@@ -89,7 +96,7 @@ def elegir(cfg: dict, semilla: int, hay=None) -> dict:
 # ---------------------------------------------------------------- correr
 def paquete(pedido: dict, datos: str | None = None, cache: str | None = None, procesos: int | None = None, salida: str | None = None) -> str:
     """Programa autosuficiente: código exacto con su huella, sin claves, sin internet."""
-    fs = {"edgelab/__init__.py": "", "edgelab/holdout.py": (RAIZ / "edgelab/holdout.py").read_text(encoding="utf8")} | {f"edgelab/forja/{n}.py": (RAIZ / f"edgelab/forja/{n}.py").read_text(encoding="utf8") for n in ("__init__", "datos", "panel", "carrera", "kernel")}
+    fs = {"edgelab/__init__.py": "", "edgelab/holdout.py": (RAIZ / "edgelab/holdout.py").read_text(encoding="utf8")} | {f"edgelab/forja/{n}.py": (RAIZ / f"edgelab/forja/{n}.py").read_text(encoding="utf8") for n in ("__init__", "datos", "panel", "carrera", "conjunto", "kernel")}
     raw = json.dumps(fs, sort_keys=True).encode(); sha = hashlib.sha256(raw).hexdigest(); b = base64.b64encode(zlib.compress(raw, 9)).decode()
     return f'''import base64,gzip,hashlib,json,os,subprocess,sys,tempfile,time,zlib
 from pathlib import Path
@@ -99,7 +106,13 @@ tmp=Path(tempfile.mkdtemp())
 for p,x in json.loads(raw).items():
     f=tmp/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(x,encoding="utf8")
 ped=json.loads({json.dumps(json.dumps(pedido))});ped["inicio"]=T0;ped["cache"]={cache!r} or str(tmp/"velas");(tmp/"pedido.json").write_text(json.dumps(ped))
-datos={datos!r} or str(next(Path("/kaggle/input").rglob("ES_M1_nonadj_utc.parquet")).parent);sal=Path({salida!r} or "/kaggle/working");tr=tmp/"trabajo";tr.mkdir()
+datos={datos!r}
+if not datos:                                        # los mercados pueden venir repartidos en varios depósitos
+    datos=tmp/"datos";datos.mkdir()
+    for f in Path("/kaggle/input").rglob("*.parquet"):
+        if not (datos/f.name).exists():(datos/f.name).symlink_to(f)
+    datos=str(datos)
+sal=Path({salida!r} or "/kaggle/working");tr=tmp/"trabajo";tr.mkdir()
 env=dict(os.environ,PYTHONPATH=str(tmp),PYTHONUTF8="1",OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",PYTHONWARNINGS="ignore");N={procesos!r} or os.cpu_count()
 ps=[subprocess.Popen([sys.executable,"-m","edgelab.forja.kernel",str(tmp/"pedido.json"),str(i),datos,str(tr)],env=env,cwd=str(tmp)) for i in range(N)];rc=[None]*N
 while None in rc:                                    # si uno cae, se apaga todo: esperar a los demás sólo gasta el cupo
@@ -123,8 +136,10 @@ def _kaggle(cfg: dict, cuenta: str, *a) -> str:
 def _hay(cfg: dict, cuenta: str) -> tuple[str, ...]:
     """Mercados del depósito que esa cuenta puede leer. Se pregunta antes de gastar un lugar."""
     env = dict(os.environ, EDGELAB_KAGGLE_OWNER=cuenta); h = Path(cfg["herramienta"]); c = "import sys,json;sys.path.insert(0,'.');from kaggle_kernel import curl,api_de;print(curl([api_de(sys.argv[1])+'/datasets/list/'+sys.argv[2]+'?pageSize=200']))"
-    try: f = {x["name"] for x in json.loads(subprocess.run([sys.executable, "-c", c, cuenta, cfg["dataset"]], cwd=h.parent, env=env, capture_output=True, text=True).stdout).get("datasetFiles", [])}
-    except (ValueError, KeyError): return ()
+    f = set()
+    for x in depositos(cfg, cuenta):
+        try: f |= {y["name"] for y in json.loads(subprocess.run([sys.executable, "-c", c, cuenta, x], cwd=h.parent, env=env, capture_output=True, text=True).stdout).get("datasetFiles", [])}
+        except (ValueError, KeyError): continue
     return tuple(m for m in MERCADOS if f"{m}_M1_nonadj_utc.parquet" in f)
 
 
@@ -152,7 +167,7 @@ def _vuelta() -> dict:
         if "complete" in e:
             d = casa() / "salidas" / l["slug"].split("/")[1]; d.mkdir(parents=True, exist_ok=True)
             for n in ("kernel.json", "forja.jsonl.gz"): _kaggle(cfg, l["cuenta"], "output", "--slug", l["slug"], "--file", n, "--out", str(d / n))
-            try: anotar(_lineas(d / "forja.jsonl.gz")); l["estado"] = "recogido"; l["segundos"] = json.loads((d / "kernel.json").read_text(encoding="utf8"))["segundos"]; h["recogidos"] += 1
+            try: (anotar if l.get("modo") != "conjunto" else sumar)(_lineas(d / "forja.jsonl.gz")); l["estado"] = "recogido"; l["segundos"] = json.loads((d / "kernel.json").read_text(encoding="utf8"))["segundos"]; h["recogidos"] += 1
             except (OSError, ValueError, EOFError) as x: l["intentos"] = l.get("intentos", 0) + 1; l["error"] = repr(x)[:120]; l["estado"] = "corriendo" if l["intentos"] < 3 else "sin_salida"
         elif "error" in e or "cancel" in e or viejo: l["estado"] = "fallado"; h["fallados"] += 1
         guardar()
@@ -164,11 +179,11 @@ def _vuelta() -> dict:
         hay = _hay(cfg, c)
         if not hay: h.setdefault("sin_acceso", []).append(c); continue
         for _ in range(cfg["por_cuenta"] - sum(l["cuenta"] == c and l["estado"] == "corriendo" for l in L)):
-            n = len(L); ped = elegir(cfg, 1000 * (n + 1), hay)
-            if not ped["tareas"]: h["freno"] = "ningún brazo promete"; break
+            n = len(L); ped = dict(modo="conjunto", semilla=1000 * (n + 1), minutos=cfg["minutos"], tareas=[]) if cfg["modo"] == "conjunto" else elegir(cfg, 1000 * (n + 1), hay)
+            if not ped["tareas"] and "modo" not in ped: h["freno"] = "ningún brazo promete"; break
             d = casa() / "pedidos" / f"{n:04d}"; d.mkdir(parents=True, exist_ok=True); (d / "main.py").write_text(paquete(ped), encoding="utf8"); slug = f"{c}/edgelab-forja-{n:04d}"
-            r = _kaggle(cfg, c, "push", "--slug", slug, "--title", slug.split("/")[1].replace("-", " "), "--script", str(d / "main.py"), "--dataset", cfg["dataset"]); ok = '"hasError":false' in r.replace(" ", "")
-            L.append(dict(n=n, cuenta=c, slug=slug, hora=time.time(), estado="corriendo" if ok else "fallado", tareas=[f"{t['m']}/{t['v']}" for t in ped["tareas"]]) | ({} if ok else dict(error=r[-200:]))); h["lanzados"] += ok; guardar()
+            r = _kaggle(cfg, c, "push", "--slug", slug, "--title", slug.split("/")[1].replace("-", " "), "--script", str(d / "main.py"), *(y for x in depositos(cfg, c) for y in ("--dataset", x))); ok = '"hasError":false' in r.replace(" ", "")
+            L.append(dict(n=n, cuenta=c, slug=slug, hora=time.time(), estado="corriendo" if ok else "fallado", modo=ped.get("modo", "brazos"), mercados=len(hay), tareas=[f"{t['m']}/{t['v']}" for t in ped["tareas"]]) | ({} if ok else dict(error=r[-200:]))); h["lanzados"] += ok; guardar()
             if not ok: break
     h["corriendo"] = sum(l["estado"] == "corriendo" for l in L); return h
 
@@ -182,10 +197,11 @@ def correr() -> None:
 
 def local(minutos: float = 3, procesos: int = 2, tareas: int = 3) -> dict:
     """Lo mismo que Kaggle pero acá, con el mismo programa empaquetado y aislado."""
-    cfg = config() | dict(minutos=minutos, tareas=tareas); n = int(time.time()); d = casa() / "salidas" / f"local-{n}"; d.mkdir(parents=True); (d / "main.py").write_text(paquete(elegir(cfg, n % 10**6, presentes(cfg["datos_locales"])), cfg["datos_locales"], str(casa() / "velas"), procesos, str(d)), encoding="utf8")
-    r = subprocess.run([sys.executable, "-I", str(d / "main.py")], cwd=d, capture_output=True, text=True)
+    cfg = config() | dict(minutos=minutos, tareas=tareas); n = int(time.time()); d = casa() / "salidas" / f"local-{n}"; d.mkdir(parents=True); junto = cfg["modo"] == "conjunto"
+    ped = dict(modo="conjunto", semilla=n, minutos=minutos, tareas=[]) if junto else elegir(cfg, n % 10**6, presentes(cfg["datos_locales"]))
+    (d / "main.py").write_text(paquete(ped, cfg["datos_locales"], str(casa() / "velas"), procesos, str(d)), encoding="utf8"); r = subprocess.run([sys.executable, "-I", str(d / "main.py")], cwd=d, capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[-1500:])
-    anotar(_lineas(d / "forja.jsonl.gz")); return json.loads((d / "kernel.json").read_text(encoding="utf8"))
+    (sumar if junto else anotar)(_lineas(d / "forja.jsonl.gz")); return json.loads((d / "kernel.json").read_text(encoding="utf8"))
 
 
 # ---------------------------------------------------------------- canasta
@@ -210,7 +226,7 @@ def corte() -> dict | None:
 
 def estado() -> dict:
     f = casa() / "brazos.json"; B = json.loads(f.read_text(encoding="utf8")) if f.exists() else {}; X = _lineas(casa() / "terminadas.jsonl.gz"); f = casa() / "lanzamientos.json"; L = json.loads(f.read_text(encoding="utf8")) if f.exists() else []; r, v = ([x for x in X if bool(x["falso"]) == k] for k in (False, True)); n = sum(b["r"][0] for b in B.values()); q = sorted(((k, *(round(u, 3) for u in evidencia(b))) for k, b in B.items()), key=lambda t: -t[1] / t[2])
-    return dict(bases_reales=n, bases_falsas=sum(b["f"][0] for b in B.values()), variantes_miradas=n * PARES, terminadas_reales=len(r), terminadas_falsas=len(v), brazos_vistos=len(B), mejores_brazos=q[:8], corte=corte(), kernels={e: sum(l["estado"] == e for l in L) for e in {l["estado"] for l in L}}, canasta_real=canasta(r), canasta_falsa=canasta(v))
+    return dict(bases_reales=n, bases_falsas=sum(b["f"][0] for b in B.values()), variantes_miradas=n * PARES, terminadas_reales=len(r), terminadas_falsas=len(v), brazos_vistos=len(B), mejores_brazos=q[:8], corte=corte(), kernels={e: sum(l["estado"] == e for l in L) for e in {l["estado"] for l in L}}, canasta_real=canasta(r), canasta_falsa=canasta(v), conjunto=resumen(_lineas(casa() / "conjunto.jsonl.gz")))
 
 
 def cli(a: list[str]) -> int:
