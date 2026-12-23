@@ -42,6 +42,7 @@ Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión 
 ## 5. El repo hace el trabajo mecánico
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
 - `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
+- `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.

@@ -1,5 +1,5 @@
 """Examen corregido: fuera las series casi constantes; por campaña; compara métodos. Todo DESC."""
-import numpy as np,pandas as pd,json
+import numpy as np,pandas as pd,json,sys
 from sklearn.ensemble import RandomForestRegressor
 A=pd.read_pickle('ops_repo.pkl'); E=pd.read_pickle('estados.pkl')
 D=A.groupby(['camp','est','fecha']).x.sum().reset_index(); D=D[D.fecha.isin(E.index)]
@@ -10,6 +10,7 @@ def z(Y,m): return ((Y-0)/Y[m].std()).clip(-5,5)
 yr=E.index.to_numpy()//10000; X=(E.fillna(.5)-.5).to_numpy(); X=X/X.std(0); rng=np.random.default_rng(7); OUT={}
 def corr(a,b,w): w=w/w.sum(); a=a-(w*a).sum(); b=b-(w*b).sum(); return (w*a*b).sum()/np.sqrt((w*a*a).sum()*(w*b*b).sum())
 for nom,(a,b) in {'pares->impares':(yr%2==0,yr%2==1),'impares->pares':(yr%2==1,yr%2==0),'viejo->nuevo':(yr<=2018,yr>=2019)}.items():
+    if len(sys.argv)>1 and sys.argv[1]!=nom: continue
     Z=z(Y,a); na,nb=Z[a].notna().sum(),Z[b].notna().sum(); q=(na>=60)&(nb>=60)&np.isfinite(Z[a].mean())&(Z[a].std()>0); Z=Z.loc[:,q]; c=camp[Z.columns]; w=(1/c.map(c.value_counts())).to_numpy()
     ma,mb=Z[a].mean().to_numpy(),Z[b].mean().to_numpy(); va=(Z[a].var()/Z[a].notna().sum()).to_numpy(); cs=c.to_numpy(); u=np.unique(cs)
     rk=lambda v:pd.Series(v).rank().to_numpy(); bs=[]
@@ -49,4 +50,4 @@ for nom,(a,b) in {'pares->impares':(yr%2==0,yr%2==1),'impares->pares':(yr%2==1,y
         h=H[ia,k]; P[:,k]=RandomForestRegressor(60,max_depth=3,min_samples_leaf=max(20,int(h.sum()*.05)),max_features=.3,n_jobs=1,random_state=0).fit(X[ia][h],R[ia][h,k]/s[k]).predict(X[ib])
     o=punt(P); pl=np.array([punt(np.roll(P,int(t),0))[:2] for t in rng.integers(30,len(ib)-30,100)]); met['random forest']=[round(o[0],4),round(o[1],4),round(o[2],2),round((1+(pl[:,0]>=o[0]).sum())/101,3),round((1+(pl[:,1]>=o[1]).sum())/101,3)]
     r['cuando']=met; OUT[nom]=r; print(nom,{k:v for k,v in r.items() if k!='cuando'}); print(pd.DataFrame(met,index=['corr','fav-desfav (sd)','camp >0','p corr','p dif']).T.to_string(),flush=True)
-json.dump(OUT,open('examen2.json','w'),ensure_ascii=False,indent=1)
+json.dump(OUT,open('examen2_'+(sys.argv[1].replace('->','_') if len(sys.argv)>1 else 'todo')+'.json','w'),ensure_ascii=False,indent=1)

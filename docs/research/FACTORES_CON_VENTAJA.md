@@ -2445,7 +2445,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (21)
+## SIN_FACTOR (23)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -2454,6 +2454,16 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: ES NQ YM RTY EMD NKD GC SI HG CL NG 6E 6B 6J ZN ZB, M1, DESC A5
   - Siguiente: No repetir modelos amplios de sólo precio; buscar causas con hora fija y condiciones puntuales descorrelacionadas de T
   - Evidencia: `docs/research/cobro_rapido_20261222/EXPLORACION.md`
+- **Reglas intradía de sólo precio en 15 minutos (comprar una ventana, seguir el movimiento previo, romper un rango) cruzadas con hasta 2 estados del día previo o conocidos al entrar, por mercado, por canasta de clase y entre mercados** (`F-PRECIO-POR-ESTADOS-38-MERCADOS-NO-PAGA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC 2008-2026, unos 5 millones de casillas superpuestas por corte: lo mejor de unos años da en los otros entre -0,08 y +0,003 ATR neto, parecido al calendario corrido. Las rupturas dejan bruto +0,008 ATR de media contra 0,035 de costo
+  - Dónde: 16 futuros y 22 series de Dukascopy, DESC A5, plano en el día
+  - Siguiente: No repetir barridos de sólo precio en 15 minutos; buscar más recorrido por operación, entrada pasiva que baje el costo o causas fuera del precio. Consultar python -m edgelab matriz antes de proponer
+  - Evidencia: `docs/research/matriz_precio_20261222/EXPLORACION.md`
+- **Estrategias de la fábrica SQX (fabrica_sqx_20261130) contra sus propias corridas de control** (`F-SQX-FABRICA-IGUAL-A-SU-CONTROL`, 2026-12-22, opus_20261222)
+  - Efecto: DESC, 153 reales y 925 controles con 60 o más operaciones en años pares y en impares: t mayor que 1 en las dos mitades, 1,3 % contra 1,7 %; t media -0,52 contra -0,58
+  - Dónde: 12 instrumentos, 29 familias, DESC A5
+  - Siguiente: No reciclar esa fábrica; al reunir operaciones guardadas, excluir siempre las corridas con nulo verdadero
+  - Evidencia: `docs/research/matriz_precio_20261222/EXPLORACION.md`
 - **Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera** (`F-FRANKLIN-QQQ-PLAZO-IV`, 2026-12-21, FRANKLIN_QQQ_20261219)
   - Efecto: DESC: invertida menos normal 0,219 R (IC95 −0,17 a 0,64), p 0,285, p placebo 0,239
   - Dónde: franklin_qqq_20261219 (DESC 2022–2025)

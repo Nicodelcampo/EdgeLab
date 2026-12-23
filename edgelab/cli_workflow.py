@@ -10,6 +10,7 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `triage`                Evalúa una propuesta externa de ideas (encaje + choques `NO_REPETIR`).
   - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
   - `puerta`                Puerta previa a una corrida.
+  - `matriz`                Bruto esperado contra costo por mercado, mecanismo y hora (docs/MATRIZ_CONOCIMIENTO.md).
   - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
   - `confirmar-sintetico`  Qué desempeño en sintético necesita el motor (requisito) o veredicto de un resultado real con n acotado.
   - `potencia`              Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
@@ -199,6 +200,22 @@ def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
     print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
 
 
+def cmd_matriz(mercado: str | None, mecanismo: str | None, entrada: str | None, tope: int, con_examen: bool) -> int:
+    from edgelab.research import matriz as MZ
+
+    d = MZ.leer(ROOT)
+    if con_examen:
+        print("Error al predecir los años no vistos (menos es mejor): " + ", ".join(f"{k} {v:.1f}" for k, v in MZ.examen(d).items())); return 0
+    filas, n = MZ.consultar(d, mercado, mecanismo, entrada, tope)
+    if not filas:
+        print("Sin casillas para ese pedido. Mercados: " + ", ".join(sorted(set(d["mercado"])))); return 1
+    print("mercado  mecanismo     entra  sale   stop | ops/mes | bruto medido  esperado (±)   costo | neto esperado, ATR20")
+    for f in filas:
+        print(f"{f['mercado']:8s} {f['mecanismo']:12s} {f['entrada']}  {f['salida']}  {f['stop']:4s} | {f['ops_mes']:7.1f} | {f['medido']:+12.3f}  {f['esperado']:+.3f} ({f['sd']:.3f})  {f['costo']:.3f} | {f['neto']:+.3f}")
+    pagan = sum(f["neto"] > 0 for f in filas)
+    print(f"{n} casillas comparadas; {pagan} de las {len(filas)} mostradas pagan el costo. Bruto negativo = se opera al revés. Es una pista de DESC, no una confirmación."); return 0
+
+
 def cmd_explorar(lote: str) -> int:
     from edgelab.sdk import fichas as F
     d = ROOT / "docs" / "research" / lote
@@ -349,6 +366,9 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_mat = sub.add_parser("matriz", help="Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio.")
+    p_mat.add_argument("--mercado"); p_mat.add_argument("--mecanismo", help="RUPT, SIGUE o LARGO (se acepta el comienzo)"); p_mat.add_argument("--hora", help="entrada, HH:MM de Nueva York")
+    p_mat.add_argument("--tope", type=int, default=12); p_mat.add_argument("--examen", action="store_true", help="comprueba si lo aprendido predice los años no vistos")
     p_conf = sub.add_parser("confirmar", help="Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide.")
     p_conf.add_argument("camp_id")
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
@@ -433,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
         print(md); return 0
     if args.cmd == "confirmar-sintetico":
         return cmd_confirmar_sintetico(args)
+    if args.cmd == "matriz":
+        return cmd_matriz(args.mercado, args.mecanismo, args.hora, args.tope, args.examen)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "confirmar":
