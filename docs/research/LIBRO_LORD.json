@@ -3814,6 +3814,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "BANDA_RUIDO_INTRADIA": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "banda_nq_rep_20261222",
+     "p": 0.4885,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7164,6 +7182,17 @@
    "familia": "CANASTA_INTRADIA_4P",
    "run_id": "canasta_4p_rep_20261222",
    "reservada": true
+  },
+  "BANDA_RUIDO_INTRADIA::banda_nq_rep_20261222": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.4885,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "BANDA_RUIDO_INTRADIA",
+   "run_id": "banda_nq_rep_20261222",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7759,6 +7788,24 @@
     "t": 1,
     "familia": "CANASTA_INTRADIA_4P",
     "run_id": "canasta_4p_rep_20261222",
+    "reservada": true
+   }
+  },
+  "BANDA_RUIDO_INTRADIA::banda_nq_rep_20261222": {
+   "familia": "BANDA_RUIDO_INTRADIA",
+   "reserva_id": "banda_nq_rep_20261222",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.4885,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "BANDA_RUIDO_INTRADIA",
+    "run_id": "banda_nq_rep_20261222",
     "reservada": true
    }
   }

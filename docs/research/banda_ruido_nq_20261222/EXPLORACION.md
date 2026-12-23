@@ -42,3 +42,6 @@ Los scripts leen datos y series intermedias fuera del repo.
 - 46 operaciones de NT8. Arrancando nuestro cálculo el mismo día, 43 coinciden en minuto, lado y stop; la mayor diferencia de resultado es 0,25 puntos (un tick). Precios de entrada iguales.
 - Quedan 3 de NT8 y 1 nuestra sin pareja: 07-01 (a nuestros datos les falta casi todo el día), 07-02 y 07-14 (probable arrastre de ese hueco en la banda de 14 días; no comprobado).
 - La paridad prueba que la estrategia hace lo que medimos, no que gane: es un tramo que ya se usó para explorar. Falta probar el tope tras la primera pérdida y los llenados en vivo.
+
+## Lectura de REP (2026-12-22)
+No replicó: +0,005 R por operación, p 0,49. Ver `../banda_nq_rep_20261222/RESULTADO.md`. La pista queda cerrada.

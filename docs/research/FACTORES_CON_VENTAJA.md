@@ -1500,7 +1500,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (187)
+## NO_REPETIR (188)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1539,6 +1539,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 2018-26, NQ ES YM RTY GC CL
   - Siguiente: No repetir con velas
   - Evidencia: `docs/research/value_area_absorcion_20261222/EXPLORACION.md`
+- **Ruptura de la banda de ruido en NQ (M5, 9:40-14:55) con filtro de tendencia, stop 2 ATR, arrastre 3,5 ATR y freno tras la primera pérdida** (`F-BANDA-NQ-ARRASTRE-REP-CERO`, 2026-12-22, BANDA_NQ_REP_20261222)
+  - Efecto: DESC 0,1991 R, Sharpe 1,63; REP 0,0047 R, Sharpe 0,04, p 0,4885
+  - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
+  - Siguiente: No ajustar stop, arrastre, media, freno ni índice sobre estos datos. Papel en Sim101 sin costo, sólo para juntar operaciones nuevas y ver llenados
+  - Evidencia: `docs/research/banda_nq_rep_20261222/RESULTADO.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)

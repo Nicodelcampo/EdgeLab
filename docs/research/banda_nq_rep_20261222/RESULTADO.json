@@ -1,0 +1,113 @@
+{
+ "primarias": [
+  "BANDA_NQ"
+ ],
+ "DESC": {
+  "BANDA_NQ": {
+   "ops": 871,
+   "meses": 60,
+   "ops_mes": 14.52,
+   "bruto": 0.2581,
+   "costo": 0.059,
+   "neto": 0.1991,
+   "neto_adverso": 0.1842,
+   "R_mes": 2.8904,
+   "t_ops": 3.57,
+   "t_mes": 3.65,
+   "p": 0.0001,
+   "sharpe": 1.63,
+   "ic90": [
+    1.11,
+    2.33
+   ],
+   "aciertos": 0.4,
+   "stops": 0.784,
+   "placebo_neto": -0.0315,
+   "p_placebo": 0.0025,
+   "por_anio": {
+    "2018": 33.871,
+    "2019": 18.185,
+    "2020": 33.468,
+    "2021": 15.771,
+    "2022": 24.471,
+    "2023": 8.395,
+    "2024": 30.891,
+    "2025": 14.128,
+    "2026": -5.756
+   },
+   "q_bh": 0.0001,
+   "no_encaja": [],
+   "nominada": true
+  }
+ },
+ "nominadas": [
+  "BANDA_NQ"
+ ],
+ "REP": {
+  "BANDA_NQ": {
+   "ops": 241,
+   "meses": 18,
+   "ops_mes": 13.39,
+   "bruto": 0.0591,
+   "costo": 0.0544,
+   "neto": 0.0047,
+   "neto_adverso": -0.009,
+   "R_mes": 0.0634,
+   "t_ops": 0.05,
+   "t_mes": 0.04,
+   "p": 0.4885,
+   "sharpe": 0.04,
+   "ic90": [
+    -1.21,
+    1.47
+   ],
+   "aciertos": 0.353,
+   "stops": 0.772,
+   "placebo_neto": -0.0631,
+   "p_placebo": 0.1845,
+   "por_anio": {
+    "2018": -15.23,
+    "2019": 11.861,
+    "2020": 2.313,
+    "2021": 9.867,
+    "2022": 5.813,
+    "2023": -9.552,
+    "2024": 1.83,
+    "2025": -5.108,
+    "2026": -0.655
+   },
+   "lectura": "SIN_POTENCIA"
+  }
+ },
+ "epoca": {
+  "BANDA_NQ": {
+   "2015-2021": {
+    "ops": 506,
+    "bruto": 0.3029,
+    "neto": 0.2176,
+    "t": 2.92
+   },
+   "2022-2026": {
+    "ops": 606,
+    "bruto": 0.1416,
+    "neto": 0.1064,
+    "t": 1.68
+   }
+  }
+ },
+ "episodios": {
+  "BANDA_NQ": "media +0.157 (n 1112); sin los 3 peores meses +0.191; sin los 3 mejores +0.122; peores {'202311': -10.68, '202307': -8.82, '202606': -8.8}; mejores {'201810': 14.0, '202407': 14.35, '201801': 16.68}."
+ },
+ "veredicto": "SIN_POTENCIA",
+ "lord": {
+  "nivel": 0.010937333410740489,
+  "p_simes": 0.4885,
+  "rechazo": false,
+  "confirmadas": [],
+  "m": 1,
+  "t": 1,
+  "familia": "BANDA_RUIDO_INTRADIA",
+  "run_id": "banda_nq_rep_20261222",
+  "reservada": true
+ }
+}

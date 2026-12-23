@@ -1,0 +1,79 @@
+{
+ "titulo": "Banda de ruido del Nasdaq con arrastre: en REP queda en cero",
+ "fecha": "2026-12-22",
+ "campania": "BANDA_NQ_REP_20261222",
+ "familia": "BANDA_RUIDO_INTRADIA",
+ "veredicto": "SIN_POTENCIA. Pasa de {{DESC/BANDA_NQ/neto}} R (Sharpe {{DESC/BANDA_NQ/sharpe}}) en DESC a {{REP/BANDA_NQ/neto}} R (Sharpe {{REP/BANDA_NQ/sharpe}}, p {{REP/BANDA_NQ/p}}) en REP; LORD++ no rechaza (nivel {{lord/nivel}}). El efecto entero de DESC queda a unos 2 errores estándar: es poco compatible con REP; uno chico no se descarta.",
+ "gana": "No se puede afirmar. El bruto cae a {{REP/BANDA_NQ/bruto}} R, casi igual al costo ({{REP/BANDA_NQ/costo}} R).",
+ "de_donde": "En REP el placebo de hora y lado al azar da {{REP/BANDA_NQ/placebo_neto}} R (p placebo {{REP/BANDA_NQ/p_placebo}}): si queda algo de dirección, alcanza sólo para pagar el costo.",
+ "tablas": [
+  {
+   "titulo": "DESC y REP",
+   "encabezado": [
+    "Bloque",
+    "Ops",
+    "Bruto R",
+    "Neto R",
+    "R por mes",
+    "Sharpe",
+    "p",
+    "p placebo",
+    "Aciertos"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{DESC/BANDA_NQ/ops}}",
+     "{{DESC/BANDA_NQ/bruto}}",
+     "{{DESC/BANDA_NQ/neto}}",
+     "{{DESC/BANDA_NQ/R_mes}}",
+     "{{DESC/BANDA_NQ/sharpe}}",
+     "{{DESC/BANDA_NQ/p}}",
+     "{{DESC/BANDA_NQ/p_placebo}}",
+     "{{DESC/BANDA_NQ/aciertos}}"
+    ],
+    [
+     "REP",
+     "{{REP/BANDA_NQ/ops}}",
+     "{{REP/BANDA_NQ/bruto}}",
+     "{{REP/BANDA_NQ/neto}}",
+     "{{REP/BANDA_NQ/R_mes}}",
+     "{{REP/BANDA_NQ/sharpe}}",
+     "{{REP/BANDA_NQ/p}}",
+     "{{REP/BANDA_NQ/p_placebo}}",
+     "{{REP/BANDA_NQ/aciertos}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Cuarta lectura de REP que no confirma en estas tandas. El patrón se repite: p muy baja en DESC, elegida entre muchas ideas, y casi nada afuera.",
+  "Que el resultado de DESC sea robusto a datos corregidos y a NinjaTrader prueba el cálculo, no la ventaja.",
+  "La misma idea en RQ5 ya daba poco en HOLDOUT: la señal de la banda parece débil, y el filtro de tendencia con arrastre no la mejora."
+ ],
+ "limites": [
+  "18 meses de REP; potencia 0,77 con el efecto de DESC y 0,37 con la mitad.",
+  "El veredicto automático dice SIN_POTENCIA porque el neto es apenas positivo; con costo adverso es negativo.",
+  "No es independiente de RQ5, ya leída en REP y HOLDOUT."
+ ],
+ "frecuencia": "{{DESC/BANDA_NQ/ops_mes}} operaciones por mes en DESC y {{REP/BANDA_NQ/ops_mes}} en REP.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye nada — cada operación abre y cierra en la misma sesión.",
+ "herramientas": [
+  "docs/research/banda_nq_rep_20261222/regla.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-BANDA-NQ-ARRASTRE-REP-CERO",
+  "estado": "NO_REPETIR",
+  "factor": "Ruptura de la banda de ruido en NQ (M5, 9:40-14:55) con filtro de tendencia, stop 2 ATR, arrastre 3,5 ATR y freno tras la primera pérdida",
+  "efecto": "DESC {{DESC/BANDA_NQ/neto}} R, Sharpe {{DESC/BANDA_NQ/sharpe}}; REP {{REP/BANDA_NQ/neto}} R, Sharpe {{REP/BANDA_NQ/sharpe}}, p {{REP/BANDA_NQ/p}}",
+  "donde": "NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir",
+  "siguiente": "No ajustar stop, arrastre, media, freno ni índice sobre estos datos. Papel en Sim101 sin costo, sólo para juntar operaciones nuevas y ver llenados"
+ },
+ "medido": "Banda de ruido NQ con arrastre y freno diario: en REP queda en cero.",
+ "no_medido": [
+  "HOLDOUT (sellado).",
+  "Operación en vivo o en papel."
+ ]
+}
