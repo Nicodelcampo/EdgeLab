@@ -69,6 +69,8 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Cartera de 35 reglas vivas, peso contraído hacia adelante | **No mejora** a T+R+Z en DESC (2,96 contra 3,36); T+R+Z con un cuarto en reglas propias, 3,55 | seguir en papel la versión con un cuarto |
 | Ideas con causa en 41 mercados nuevos (40 ideas, 2.612 combinaciones) | Señal bruta por encima del placebo (Sharpe 1,28 contra máximo 1,04), **no paga** ni medio costo | no repetir sobre los mismos minutos; ver `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md` |
 | Modelo conjunto de precio y puntas, 60 y 120 min | **No pasa:** correlación 0,003, igual que el placebo | no usar |
+| Libro de razones económicas (parejas) en índices de EE. UU. | **Pasa:** elegidas hacia adelante, Sharpe neto 0,46–0,77 contra 0,05–0,40 del mejor placebo; el mecanismo es caída con miedo caro | regla PÁNICO en seguimiento; ver `docs/research/libro_de_razones_20261223/EXPLORACION.md` |
+| Libro de razones en las otras clases | **No pasa** | no repetir con las mismas razones |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (123)
+## PISTA_VIVA (124)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
   - Siguiente: Pesos congelados; seguir en papel; planear con Sharpe 1 a 1,5
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **Comprar ES/NQ/YM/RTY de 18:05 a 15:55 cuando al cierre previo coinciden 3+ razones de caida y 2+ de miedo caro** (`F-PANICO-CAIDA-MAS-MIEDO-SESION`, 2026-12-23, opus_20261223)
+  - Efecto: Neto +0,165 ATR por operacion, t 3,1 por dia, 6 ops/mes, Sharpe 0,93; caida sin miedo y miedo sin caida dan cero o pierden; correlacion 0,01 con T+R+Z. Escrita despues de ver las parejas en DESC
+  - Dónde: Indices de EE. UU., DESC 2008-2026; no se traslada a Europa ni Japon; 2022-2023 pierde
+  - Siguiente: Seguimiento sin dinero; REP solo con permiso (potencia 65 %, 33 % con la mitad del efecto)
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -625,7 +630,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (86)
+## PALANCA_DE_DISENO (87)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -634,6 +639,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
   - Siguiente: Agregar minimo intradia real y contratos enteros
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **La ventaja del IBS bajo en la sesion siguiente aparece solo cuando ademas hay miedo caro** (`F-IBS-VIVE-DEL-PANICO`, 2026-12-23, opus_20261223)
+  - Efecto: IBS<0,10 con panico +0,66 ATR por dia (148 dias, suma de mercados, t 2,6); sin panico t -0,8
+  - Dónde: ES, NQ, YM, RTY, EMD, NKD y DAX, DESC
+  - Siguiente: Condicionar las patas IBS vivas antes de seguir sumandolas
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
   - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
@@ -1510,7 +1520,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (193)
+## NO_REPETIR (194)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1534,6 +1544,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 18 mercados objetivo, 2019-2026, DESC
   - Siguiente: Ninguno
   - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Razones diarias con signo previo, solas, votadas o en parejas, en metales, energia, bonos, divisas, Europa y Japon** (`F-RAZONES-ECONOMICAS-SOLAS-Y-PAREJAS-FUERA-DE-INDICES`, 2026-12-23, opus_20261223)
+  - Efecto: Solas: 63 celdas con z>2 contra 68 esperables. Parejas elegidas hacia adelante sin ganancia neta clara; votos netos cero o negativos
+  - Dónde: 22 mercados fuera de los cuatro indices, 13 formas de operar, DESC
+  - Siguiente: No repetir con estas razones diarias; reabrir solo con informacion nueva
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
