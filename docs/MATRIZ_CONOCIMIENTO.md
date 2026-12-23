@@ -65,6 +65,8 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Ideas con causa (121) | Elegir las mejores de unos años pierde en los otros | saber qué ya se probó y descartar |
 | Rachas de cada estrategia | **No pasa:** igual que el placebo | no encender por racha |
 | Contexto conjunto, ridge | Señal muy chica (correlación 0,05; bruto +0,012 contra +0,002 del placebo), no paga el costo | probar sobre reglas con bruto propio |
+| Fábrica evento × señal × ventana (14,1 M celdas) | **No pasa:** igual que el placebo en años no vistos | no ampliar la grilla |
+| Cartera de 35 reglas vivas, peso contraído hacia adelante | Sharpe 3,73 en DESC (placebo 0,04), inflado por la elección de las reglas; sólo propias 1,18 | congelar y seguir en papel |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.
