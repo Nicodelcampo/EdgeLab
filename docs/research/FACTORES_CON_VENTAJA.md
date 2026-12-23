@@ -2445,10 +2445,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (20)
+## SIN_FACTOR (21)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Modelo conjunto (lineal y árboles) sobre 16 futuros que decide a las 03:00, 10:00 y 13:00 NY con la forma del precio propia y de otros 5 mercados** (`F-FORMA-DEL-PRECIO-16-FUTUROS-NO-PREDICE-EL-DIA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC 2013-2026, 18 miradas: bruto -0,012 a +0,008 ATR contra costo 0,015 a 0,040, igual al control con días mezclados; todas pierden netas. Sensibilidad baja: una ventaja plantada de 0,06 ATR sólo dejó 0,008 a 0,012 de bruto
+  - Dónde: ES NQ YM RTY EMD NKD GC SI HG CL NG 6E 6B 6J ZN ZB, M1, DESC A5
+  - Siguiente: No repetir modelos amplios de sólo precio; buscar causas con hora fija y condiciones puntuales descorrelacionadas de T
+  - Evidencia: `docs/research/cobro_rapido_20261222/EXPLORACION.md`
 - **Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera** (`F-FRANKLIN-QQQ-PLAZO-IV`, 2026-12-21, FRANKLIN_QQQ_20261219)
   - Efecto: DESC: invertida menos normal 0,219 R (IC95 −0,17 a 0,64), p 0,285, p placebo 0,239
   - Dónde: franklin_qqq_20261219 (DESC 2022–2025)
