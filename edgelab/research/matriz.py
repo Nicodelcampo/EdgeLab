@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 TABLA = Path("docs/research/matriz_precio_20261222/PRECIO.csv")
+IDEAS = Path("docs/research/cien_ideas_20261222/IDEAS.csv")
 NUMEROS = ("n", "ops_mes", "bruto", "desvio", "costo", "bruto_pares", "bruto_impares", "bruto_2021")
 
 
@@ -72,3 +73,15 @@ def consultar(d: dict[str, np.ndarray], mercado: str | None = None, mecanismo: s
     i = np.flatnonzero(ok); i = i[np.argsort(-(np.abs(bruto) - d["costo"])[i], kind="stable")][:tope]   # el signo dice el lado: se puede operar al revés
     return [{**{c: str(d[c][j]) for c in ("mercado", "mecanismo", "entrada", "salida", "stop")}, "ops_mes": float(d["ops_mes"][j]), "medido": float(d["bruto"][j]),
              "esperado": float(bruto[j]), "sd": float(sd[j]), "costo": float(d["costo"][j]), "neto": float(abs(bruto[j]) - d["costo"][j])} for j in i], int(ok.sum())
+
+
+def buscar_ideas(raiz: Path, texto: str = "", mercado: str | None = None) -> list[dict[str, str]]:
+    """Capa de ideas: la mejor variante de cada idea ya medida que nombra todas las palabras pedidas, de mayor a menor t neto."""
+    with open(Path(raiz) / IDEAS, encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    palabras = texto.lower().split(); mejor: dict[str, dict[str, str]] = {}
+    for x in filas:
+        if any(w not in f"{x['nombre']} {x['familia']}".lower() for w in palabras): continue
+        if mercado and mercado.upper() not in x["mercados"].split(): continue
+        if x["idea"] not in mejor or float(x["t"]) > float(mejor[x["idea"]]["t"]): mejor[x["idea"]] = x
+    return sorted(mejor.values(), key=lambda x: -float(x["t"]))

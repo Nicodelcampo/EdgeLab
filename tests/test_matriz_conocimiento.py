@@ -33,3 +33,10 @@ def test_consultar_ordena_por_neto_y_cuenta_lo_mirado():
 def test_la_tabla_del_repo_pasa_su_examen():
     e = MZ.examen(MZ.leer(Path(__file__).resolve().parents[1]))
     assert e["parientes"] < min(e["cero"], e["media"], e["crudo"])
+
+
+def test_buscar_ideas_da_una_fila_por_idea_y_respeta_el_mercado():
+    raiz = Path(__file__).resolve().parents[1]; q = MZ.buscar_ideas(raiz)
+    assert len(q) == len({x["idea"] for x in q}) > 100
+    f = MZ.buscar_ideas(raiz, "fin de mes", "6E")
+    assert f and all("6E" in x["mercados"].split() and "fin" in x["nombre"].lower() for x in f)

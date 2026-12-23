@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (121)
+## PISTA_VIVA (122)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
+  - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
+  - Siguiente: Seguir en papel cada fin de mes; complemento de un dia por mes, no motor. No gastar REP sin calcular potencia
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`, `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Intradía CME plano antes de 16:40, stop 1,5 ATR: IBS < 0,10 de 18:05 a 15:55 (ES/NQ/YM/RTY) + víspera de FOMC de 18:05 a 13:55 (ES/NQ/YM), con el calendario FOMC corregido** (`F-S2I-IBS-PREFOMC-CME-ST15-K73`, 2026-12-21, K73)
   - Efecto: REP: canasta fija Sharpe 1,02 (p 0,053) y con límite 0,96 (p 0,037). DESC con calendario corregido: canasta 0,65 y 0,81; la pata FOMC baja de Sharpe 0,59 (p 0,019) a 0,37 (p 0,104). El veredicto registrado no cambia (Simes 0,098). Rinde ≈ 0,13–0,19 R por mes
   - Dónde: s2i_caida_previa_rep_20261220 + K73_SENSIBILIDAD.json
@@ -2445,7 +2450,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (23)
+## SIN_FACTOR (24)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -2464,6 +2469,16 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: 12 instrumentos, 29 familias, DESC A5
   - Siguiente: No reciclar esa fábrica; al reunir operaciones guardadas, excluir siempre las corridas con nulo verdadero
   - Evidencia: `docs/research/matriz_precio_20261222/EXPLORACION.md`
+- **121 ideas intradia con causa declarada (datos macro, fixings, opciones, posiciones, entre mercados, limite, recorrido, volumen), 346 variantes** (`F-CIEN-IDEAS-INTRADIA-BRUTO-NO-PAGA`, 2026-12-22, opus_20261222)
+  - Efecto: 33 variantes superan al placebo por 2 desvios contra 8 esperables, pero solo 2 llegan a t neto 2; elegir 10 en unos anios da Sharpe -0,3 a -0,6 en los otros
+  - Dónde: 29 mercados en 1 minuto, DESC A5, plano en el dia
+  - Siguiente: Mirar python -m edgelab matriz --ideas antes de proponer; buscar flujos obligados con hora fija
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`
+- **Encender y apagar muchas estrategias segun su desempeno reciente, el de su familia y mercado, duracion y contexto** (`F-ENCENDER-POR-RACHA-NO-PREDICE`, 2026-12-22, opus_20261222)
+  - Efecto: La racha propia rinde igual que en el placebo. Un ridge con todo sube el bruto a +0,012 ATR contra +0,002 del placebo (correlacion 0,05) pero no paga el costo; compensar ordenes ahorra 5 a 8 % entre las elegidas
+  - Dónde: 896 mil operaciones de 346 variantes, 2012-2026, y 1.446 estrategias del repo; DESC A5
+  - Siguiente: Repetir el modelo lineal solo sobre reglas con bruto propio; no elegir por racha
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`
 - **Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera** (`F-FRANKLIN-QQQ-PLAZO-IV`, 2026-12-21, FRANKLIN_QQQ_20261219)
   - Efecto: DESC: invertida menos normal 0,219 R (IC95 −0,17 a 0,64), p 0,285, p placebo 0,239
   - Dónde: franklin_qqq_20261219 (DESC 2022–2025)
@@ -2474,11 +2489,6 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: DESC A5, REP sin leer
   - Siguiente: No volver a correr ni perseguir las celdas chicas; de ORB v3 queda sólo la lección de diseño ya asentada
   - Evidencia: `docs/research/cierre_tablas_20261202/RESULTADO.md`, `docs/research/tablas/CAMPANA-EMA-POC/EXPLORACION.md`, `docs/research/campana_ema_poc_20261202/PREREGISTRO.md`, `docs/research/tablas/IMP-ESF-PICOS/EXPLORACION.md`, `docs/research/impulso_esfuerzo_picos_20261202/PREREGISTRO.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/orb_v3_mecanica_20261202/PREREGISTRO.md`
-- **Cobertura cambiaria de fin de mes: 6E y 6B hacia el fixing de Londres segun el retorno del mes de ES** (`F-FIX-FIN-DE-MES-FX`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
-  - Efecto: DESC +0,036 R por operacion (bruto +0,067 contra +0,008 otros dias), t 0,75, p 0,23, MDE 0,087 R/mes: sin potencia
-  - Dónde: DESC A5, REP sin leer
-  - Siguiente: No perseguir solo: un evento por mes no alcanza; reabrir solo con mas monedas con spread medido
-  - Evidencia: `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Contra el gap de reapertura del domingo (>= 0,15 ATR) en 6E, 6B y GC, salida lunes 16:00** (`F-GAP-DOMINGO-FX-ORO`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
   - Efecto: DESC +0,036 R por operacion, t 0,91, p 0,18, MDE 0,061 R/mes: sin potencia
   - Dónde: DESC A5, REP sin leer

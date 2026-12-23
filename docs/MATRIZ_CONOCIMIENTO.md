@@ -30,6 +30,7 @@ Hay más combinaciones de las que se pueden probar. La matriz guarda, medido igu
 6. Medir si las pruebas que propone rinden más que las elegidas sin ella. PENDIENTE
 
 ## Cómo usarla
+`python -m edgelab matriz --ideas "fin de mes"` busca entre las 121 ideas ya medidas con causa declarada (se combina con `--mercado`).
 `python -m edgelab matriz --mercado CL --hora 09:30` muestra el bruto esperado, su error y el costo. `--examen` comprueba si lo aprendido predice los años no vistos. Antes de proponer una idea de sólo precio, mirar si la casilla paga el costo: hoy 40 de 9.147 lo hacen, todas en el DAX, y ninguna con dos errores de margen.
 
 ## Qué aprendizaje automático usar (investigado el 2026-12-22)
@@ -61,6 +62,9 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Precio por mercado y hora, contraído hacia sus parientes | Aprobada por poco: error 174,6 contra 178,6 de la media general y 263,2 del dato crudo | saber si hay recorrido contra el costo |
 | Precio × estados | **No pasa:** lo mejor de unos años pierde en los otros, casi igual que el calendario corrido | no recomienda nada |
 | Relaciones | Orientativa: carteras elegidas 1,0–1,3 contra 0,0–0,7 de sus hermanas al azar, con reglas ya elegidas mirando DESC | armar combinaciones a probar |
+| Ideas con causa (121) | Elegir las mejores de unos años pierde en los otros | saber qué ya se probó y descartar |
+| Rachas de cada estrategia | **No pasa:** igual que el placebo | no encender por racha |
+| Contexto conjunto, ridge | Señal muy chica (correlación 0,05; bruto +0,012 contra +0,002 del placebo), no paga el costo | probar sobre reglas con bruto propio |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.
