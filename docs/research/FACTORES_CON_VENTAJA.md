@@ -624,10 +624,10 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
   - Siguiente: Rehacer las series de los módulos con las reglas corregidas y medir cada uno en DESC; completar el M1 de NQ (2025-06-30, 2025-07-01, 2026-01-26 y domingos de cambio de contrato)
   - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`
-- **IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME (18:05-15:55, stop 1,5 ATR), partido por período** (`F-IBS-SESION-SE-APAGA-2022`, 2026-12-22, SWING_A_INTRADIA_20261222)
-  - Efecto: Sharpe 0,91 hasta 2017, 0,75 en 2018-21 y -0,24 en 2022-26; IBS < 0,20 -0,22 en 2022-26
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: No darle tamaño en cuentas prop sin partir por período la REP ya leída; seguir en papel
+- **IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME (stop 1,5 ATR), partido por período con DESC y la REP ya abierta** (`F-IBS-SESION-MAS-DEBIL-2018`, 2026-12-22, SWING_A_INTRADIA_20261222)
+  - Efecto: R por día con señal, juntos: +0,125 hasta 2017, +0,007 en 2018-21, +0,037 en 2022-26 (IC 90 % -0,04 a 0,12). En 2022-26 DESC -0,026 y REP +0,238 (33 días)
+  - Dónde: DESC A5 y REP ya leída en ibs_giro_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: Seguir en papel; si entra en una cuenta, con el tamaño que sale de +0,04 R y no del promedio histórico
   - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
 - **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
   - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)

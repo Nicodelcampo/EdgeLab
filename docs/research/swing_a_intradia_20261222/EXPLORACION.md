@@ -1,6 +1,6 @@
 # De swing a intradía: señal como dirección, señal como pata, y tope diario de la banda NQ
 
-Estado: EXPLORACION_DESC. Sólo DESC A5; REP y HOLDOUT sin abrir. Nada confirmado.
+Estado: EXPLORACION_DESC, salvo la última sección, que relee una REP ya abierta. HOLDOUT sin abrir. Nada confirmado.
 
 ## 1. Señal swing como dirección de reglas intradía que ya operan: no
 11 señales × 9 reglas; 174 celdas con datos (a favor y en contra), placebo de calendario corrido.
@@ -28,3 +28,15 @@ Con tamaño ideal sin redondear, R+Z+banda pasa más (63 % contra 53 %) pero val
 
 ## Límites
 Series, topes y cuentas usan los mismos datos con los que se eligió la regla: optimista. R y Z vienen elegidos por su vendedor. ATR y tendencia se calculan sólo con sesiones DESC, que tienen huecos.
+
+## Actualización: la REP de IBS partida por período
+Con permiso de Nico se partió la REP que `ibs_giro_rep_20261222` ya había abierto (`FIJA_ST15`); no se leyó nada nuevo. R medio por día con señal, neto, y Sharpe diario:
+
+| Período | DESC | REP | Juntos | IC 90 % juntos |
+|---|---|---|---|---|
+| hasta 2017 | +0,133 (1,03; 147 días) | +0,096 (0,79; 38) | +0,125 (0,98) | 0,06 a 0,19 |
+| 2018-21 | +0,049 (0,49; 73) | −0,102 (−1,13; 28) | +0,007 (0,07) | −0,09 a 0,10 |
+| 2022-26 | −0,026 (−0,28; 105) | +0,238 (2,74; 33) | +0,037 (0,40) | −0,04 a 0,12 |
+
+**Corrige la sección 2: «se apaga desde 2022» no se sostiene.** Lo que se ve es una ventaja menor desde 2018, sin poder distinguirla de cero ni descartar que siga.
+La REP reciente es de 33 días y la diferencia con DESC (p 0,019) no tiene explicación: no se usa para elegir. Es un corte posterior al dato, no una confirmación.
