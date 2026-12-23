@@ -25,11 +25,12 @@ Hay más combinaciones de las que se pueden probar. La matriz guarda, medido igu
 1. Reunir en un formato común las operaciones ya guardadas. HECHO (62 campañas; los controles se excluyen)
 2. Panel de estados causales por día y mercado. HECHO
 3. Examen: ¿lo aprendido se repite en otros años? HECHO en estrategias, precio y precio × estados. Falta cobertura
-4. Comando del CLI. HECHO para la capa de precio: `python -m edgelab matriz`. Falta la de estrategias y que proponga pruebas ordenadas por valor esperado
+4. Comando del CLI. HECHO para la capa de precio: `python -m edgelab matriz`. `--sugerir` propone qué factor probar en qué regla (2026-12-23). Falta ordenar por valor de la información
 5. Que `explorar` y `regla_fija` guarden las operaciones de cada corrida y la alimenten solos. PENDIENTE
-6. Medir si las pruebas que propone rinden más que las elegidas sin ella. PENDIENTE
+6. Medir si las pruebas que propone rinden más que las elegidas sin ella. PRIMERA MEDIDA: más que al azar, algo menos que los mejores factores propios de cada regla
 
 ## Cómo usarla
+`python -m edgelab matriz --sugerir "orb" --mercado NQ` dice qué factor probar en qué regla.
 `python -m edgelab matriz --ideas "fin de mes"` busca entre las 121 ideas ya medidas con causa declarada (se combina con `--mercado`).
 `python -m edgelab matriz --mercado CL --hora 09:30` muestra el bruto esperado, su error y el costo. `--examen` comprueba si lo aprendido predice los años no vistos. Antes de proponer una idea de sólo precio, mirar si la casilla paga el costo: hoy 40 de 9.147 lo hacen, todas en el DAX, y ninguna con dos errores de margen.
 
@@ -71,6 +72,7 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Modelo conjunto de precio y puntas, 60 y 120 min | **No pasa:** correlación 0,003, igual que el placebo | no usar |
 | Libro de razones económicas (parejas) en índices de EE. UU. | **Pasa:** elegidas hacia adelante, Sharpe neto 0,46–0,77 contra 0,05–0,40 del mejor placebo; el mecanismo es caída con miedo caro | regla PÁNICO en seguimiento; ver `docs/research/libro_de_razones_20261223/EXPLORACION.md` |
 | Libro de razones en las otras clases | **No pasa** | no repetir con las mismas razones |
+| Sugeridor de factores por firma de la regla (985 filas × 33 factores) | **Pasa por poco** para ordenar pruebas: +0,005 de bruto contra −0,003 del placebo, en los dos sentidos. Como estrategia **no pasa** | `matriz --sugerir`; ver `docs/research/factores_transferibles_20261223/EXPLORACION.md` |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.

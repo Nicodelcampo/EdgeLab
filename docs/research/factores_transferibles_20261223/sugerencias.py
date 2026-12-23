@@ -1,0 +1,7 @@
+"""Tabla final: que factor probar en que regla. Aprende con todo DESC (modelo mezcla_firma); el t es por mes comun a todas las reglas."""
+from sug4 import *
+D=pd.read_pickle(AQ+'/stats.pkl'); X=D['real']; ex=np.isin(D['mes'],list(EXA)); a,b_=np.flatnonzero(~ex),np.flatnonzero(ex); al=np.arange(len(ex)); P=modelos(X,al,False,np.random.default_rng(0))['mezcla_firma']; B,T,cl=comun(X,al); T1=comun(X,a)[1]; T2=comun(X,b_)[1]; m1,_=mejora(X,a,P); m2,_=mejora(X,b_,P); o=[]
+for i,q in enumerate(X['filas']):
+    N=X['N'][i].sum(); br=X['g'][i].sum()/N; co=X['c'][i].sum()/N; p=q.split('|'); r='|'.join(p[:-1]).replace('|rep',''); ok=np.isfinite(m1[i])&np.isfinite(m2[i])
+    for j in [j for j in np.argsort(-np.abs(P[i])) if ok[j]][:4]: o.append(dict(regla=r,mercado=p[-1],ops_mes=round(N/144,2),bruto=round(br,4),costo=round(co,4),factor=FN[j],lado='alto' if P[i,j]>0 else 'bajo',mejora_esperada=round(abs(P[i,j])*.25*X['sd'][i],4),t_mes=round(T[cl[i],j]*np.sign(P[i,j]),1),coincide=int(np.sign(T1[cl[i],j])==np.sign(T2[cl[i],j])==np.sign(P[i,j])),medida_1=round(m1[i,j],4),medida_2=round(m2[i,j],4)))
+s=pd.DataFrame(o); s['neto_esperado']=(s.bruto+s.mejora_esperada-s.costo).round(4); s=s.sort_values('neto_esperado',ascending=False); s.to_csv('E:/EdgeLab-sistema/docs/research/factores_transferibles_20261223/SUGERENCIAS.csv',index=False,lineterminator='\n'); print(len(s),(s.neto_esperado>0).sum()); print(s[s.ops_mes>=4].head(15).to_string())

@@ -18,7 +18,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab triage [--write] propuesta` | Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas. |
 | `python -m edgelab confirmar-sintetico --prior PRIOR --fric FRIC [--potencia POTENCIA] [--sim [SIM ...]] [--real REAL] [--alfa ALFA] [--t-mitad T_MITAD] [--reps REPS] [--compatible] {requisito,veredicto}` | Confirmar con n real acotado usando potencia y falsos del motor en sintético. |
 | `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
-| `python -m edgelab matriz [--mercado MERCADO] [--mecanismo MECANISMO] [--hora HORA] [--tope TOPE] [--examen] [--ideas IDEAS]` | Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio. |
+| `python -m edgelab matriz [--mercado MERCADO] [--mecanismo MECANISMO] [--hora HORA] [--tope TOPE] [--examen] [--ideas IDEAS] [--sugerir SUGERIR]` | Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio. |
 | `python -m edgelab confirmar camp_id` | Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide. |
 | `python -m edgelab explorar lote` | Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |

@@ -40,3 +40,9 @@ def test_buscar_ideas_da_una_fila_por_idea_y_respeta_el_mercado():
     assert len(q) == len({x["idea"] for x in q}) > 100
     f = MZ.buscar_ideas(raiz, "fin de mes", "6E")
     assert f and all("6E" in x["mercados"].split() and "fin" in x["nombre"].lower() for x in f)
+
+
+def test_sugerir_pone_primero_lo_que_coincide_en_las_dos_mitades():
+    q = MZ.sugerir(Path(__file__).resolve().parents[1], "orb", "NQ")
+    assert q and {x["mercado"] for x in q} == {"NQ"}
+    assert [x["coincide"] for x in q] == sorted((x["coincide"] for x in q), reverse=True)

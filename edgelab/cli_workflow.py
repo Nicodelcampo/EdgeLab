@@ -200,8 +200,14 @@ def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
     print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
 
 
-def cmd_matriz(mercado: str | None, mecanismo: str | None, entrada: str | None, tope: int, con_examen: bool, ideas: str | None = None) -> int:
+def cmd_matriz(mercado: str | None, mecanismo: str | None, entrada: str | None, tope: int, con_examen: bool, ideas: str | None = None, sugerir: str | None = None) -> int:
     from edgelab.research import matriz as MZ
+
+    if sugerir is not None:
+        q = MZ.sugerir(ROOT, sugerir, mercado)
+        for f in q[:tope]:
+            print(f"{f['regla'][:28]:28s} {f['mercado']:4s} {float(f['ops_mes']):6.1f} ops/mes | probar {f['factor']} {f['lado']} | bruto {float(f['bruto']):+.3f} +{float(f['mejora_esperada']):.3f} costo {float(f['costo']):.3f} | t por mes {float(f['t_mes']):+.1f}, {'coinciden' if f['coincide'] == '1' else 'no coinciden'} las dos mitades")
+        print(f"{len(q)} sugerencias (DESC, ATR20). Ordenan qué probar; la mejora real fue una cuarta parte de la medida al elegirlas."); return 0
 
     if ideas is not None:
         q = MZ.buscar_ideas(ROOT, ideas, mercado)
@@ -375,6 +381,7 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mat.add_argument("--mercado"); p_mat.add_argument("--mecanismo", help="RUPT, SIGUE o LARGO (se acepta el comienzo)"); p_mat.add_argument("--hora", help="entrada, HH:MM de Nueva York")
     p_mat.add_argument("--tope", type=int, default=12); p_mat.add_argument("--examen", action="store_true", help="comprueba si lo aprendido predice los años no vistos")
     p_mat.add_argument("--ideas", help="busca entre las ideas ya medidas por palabras (\"\" las lista todas); se combina con --mercado")
+    p_mat.add_argument("--sugerir", help="qué factor probar en qué regla (texto de la regla o del factor; \"\" las lista todas); se combina con --mercado")
     p_conf = sub.add_parser("confirmar", help="Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide.")
     p_conf.add_argument("camp_id")
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
@@ -460,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "confirmar-sintetico":
         return cmd_confirmar_sintetico(args)
     if args.cmd == "matriz":
-        return cmd_matriz(args.mercado, args.mecanismo, args.hora, args.tope, args.examen, args.ideas)
+        return cmd_matriz(args.mercado, args.mecanismo, args.hora, args.tope, args.examen, args.ideas, args.sugerir)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "confirmar":

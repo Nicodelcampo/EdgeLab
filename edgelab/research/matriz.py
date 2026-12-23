@@ -14,6 +14,7 @@ import numpy as np
 
 TABLA = Path("docs/research/matriz_precio_20261222/PRECIO.csv")
 IDEAS = Path("docs/research/cien_ideas_20261222/IDEAS.csv")
+SUGERENCIAS = Path("docs/research/factores_transferibles_20261223/SUGERENCIAS.csv")
 NUMEROS = ("n", "ops_mes", "bruto", "desvio", "costo", "bruto_pares", "bruto_impares", "bruto_2021")
 
 
@@ -85,3 +86,10 @@ def buscar_ideas(raiz: Path, texto: str = "", mercado: str | None = None) -> lis
         if mercado and mercado.upper() not in x["mercados"].split(): continue
         if x["idea"] not in mejor or float(x["t"]) > float(mejor[x["idea"]]["t"]): mejor[x["idea"]] = x
     return sorted(mejor.values(), key=lambda x: -float(x["t"]))
+
+
+def sugerir(raiz: Path, texto: str = "", mercado: str | None = None) -> list[dict[str, str]]:
+    """Capa de sugerencias: qué factor probar en qué regla. Primero los que apuntan al mismo lado en las dos mitades de meses, después por neto esperado."""
+    with open(Path(raiz) / SUGERENCIAS, encoding="utf-8", newline="") as f:
+        filas = [x for x in csv.DictReader(f) if texto.lower() in f"{x['regla']} {x['factor']}".lower() and (not mercado or x["mercado"].upper() == mercado.upper())]
+    return sorted(filas, key=lambda x: (-int(x["coincide"]), -float(x["neto_esperado"])))

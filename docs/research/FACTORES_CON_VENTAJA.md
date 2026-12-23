@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (124)
+## PISTA_VIVA (127)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Indices de EE. UU., DESC 2008-2026; no se traslada a Europa ni Japon; 2022-2023 pierde
   - Siguiente: Seguimiento sin dinero; REP solo con permiso (potencia 65 %, 33 % con la mitad del efecto)
   - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento (modulos V y A20) sigue; espejo de Z** (`F-TOQUES-AYER-CONTINUACION-V-A20`, 2026-12-23, opus_20261223)
+  - Efecto: V: neto +0,035 ATR con el factor alto contra -0,009 con el bajo, t 3,7, 3,7 ops/mes; A20 +0,042 contra -0,027, t 2,2
+  - Dónde: NQ, DESC, positivo en taller y examen pero elegido viendo ambos
+  - Siguiente: Papel; no sirve como filtro general: como efecto comun a todas las reglas baja de t 3,9 a 1,1
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **ORB 15 y 60 min en NQ solo con 2 de 3: ayer ida y vuelta, VIX sin salto, noche a favor** (`F-ORB-NQ-CON-CONTEXTO`, 2026-12-23, opus_20261223)
+  - Efecto: Bruto 0,036 y 0,041 ATR en las dos mitades, neto +0,007 y +0,011, t 0,5 y 0,6, 10 ops/mes; sin contexto neto -0,031 y -0,010
+  - Dónde: NQ con micros, DESC
+  - Siguiente: Bajar costo (mini) o juntar con otra pata antes de pensar en REP
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Entradas a favor en CL, GC, HG y SI con volumen relativo alto, empuje de 30 min, fuera de la banda de ruido y rango chico ayer** (`F-MATERIAS-4-CONDICIONES-BRUTO`, 2026-12-23, opus_20261223)
+  - Efecto: Bruto 0,043 ATR en las dos mitades contra 0,007 o menos con 0 a 2 condiciones; costo 0,038
+  - Dónde: Seis disparos, DESC
+  - Siguiente: Buscar menor costo (contrato grande, limite) antes de otra senal
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -630,7 +645,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (87)
+## PALANCA_DE_DISENO (89)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -644,6 +659,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ES, NQ, YM, RTY, EMD, NKD y DAX, DESC
   - Siguiente: Condicionar las patas IBS vivas antes de seguir sumandolas
   - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Que muchas reglas coincidan en un factor no es mucha evidencia: ganan los mismos dias; contar por mes comun** (`F-MUCHAS-REGLAS-MISMOS-DIAS`, 2026-12-23, opus_20261223)
+  - Efecto: Factores con t 5 sumando reglas quedan en 2 por mes; los dos mejores (3,8 y 3,9) bajan a 0,4 y 1,1 en meses nuevos
+  - Dónde: 985 filas regla-mercado x 33 factores, DESC
+  - Siguiente: Usar t por mes comun en toda prueba de transferencia
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **La firma de una regla (como estan sus entradas) predice que factor la mejora, aun en familias nunca vistas** (`F-SUGERIDOR-FACTOR-POR-FIRMA`, 2026-12-23, opus_20261223)
+  - Efecto: El 5 % mas fuerte suma +0,011 ATR brutos contra +0,0025 del placebo; de la mejora elegida se conserva 23 %
+  - Dónde: 137 canastas, DESC, taller y examen
+  - Siguiente: python -m edgelab matriz --sugerir; medir si lo que propone rinde mas que elegir sin ella
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
   - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
@@ -1520,7 +1545,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (194)
+## NO_REPETIR (195)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1549,6 +1574,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 22 mercados fuera de los cuatro indices, 13 formas de operar, DESC
   - Siguiente: No repetir con estas razones diarias; reabrir solo con informacion nueva
   - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Varios disparos de tendencia en cuatro indices filtrados por contexto de ayer y noche, y su inversa sin contexto** (`F-DIA-CON-AIRE-COMBINADA`, 2026-12-23, opus_20261223)
+  - Efecto: A favor: neto +0,018 a -0,012; en contra: +0,026 a -0,053
+  - Dónde: ES, NQ, YM, RTY, DESC taller contra examen
+  - Siguiente: No repetir en canasta de indices; ORB solo en NQ queda aparte
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
