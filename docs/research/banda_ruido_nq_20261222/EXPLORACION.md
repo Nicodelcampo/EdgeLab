@@ -37,3 +37,8 @@ Los scripts leen datos y series intermedias fuera del repo.
 - `nt8/strategies/EdgeLabBandaNQ.cs`: el motor de señales, extraído del mismo archivo y corrido sobre los mismos M1, reproduce 1.105 de 1.106 operaciones sin tope; ningún lado distinto.
   En 26 el resultado difiere porque Python cobra el stop más lejano cuando los dos caen en la misma vela (R bruto 0,230 contra 0,233). Las 17 que sobran caen en feriados y medios días, salvo una, del 2020-03-12, donde faltaba un minuto.
 - La estrategia completa compila contra las librerías de NT8 instaladas. Falta la paridad dentro de NT8 (sus velas y sus llenados). Se bloquea sola fuera de cuentas de simulación.
+
+## Paridad dentro de NinjaTrader (Strategy Analyzer, NQ DEC26, M1, 2025-06-02 a 2025-08-28, sin tope diario, bruto)
+- 46 operaciones de NT8. Arrancando nuestro cálculo el mismo día, 43 coinciden en minuto, lado y stop; la mayor diferencia de resultado es 0,25 puntos (un tick). Precios de entrada iguales.
+- Quedan 3 de NT8 y 1 nuestra sin pareja: 07-01 (a nuestros datos les falta casi todo el día), 07-02 y 07-14 (probable arrastre de ese hueco en la banda de 14 días; no comprobado).
+- La paridad prueba que la estrategia hace lo que medimos, no que gane: es un tramo que ya se usó para explorar. Falta probar el tope tras la primera pérdida y los llenados en vivo.
