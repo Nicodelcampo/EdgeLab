@@ -20,7 +20,11 @@ Estado: VIVO. Módulo `edgelab/forja`. Explora sólo meses DESC desde 2008; no c
 | `python -m edgelab forja estado` | qué se probó, qué quedó, canasta real contra falsa, costo de cortar |
 | `python -m edgelab forja local 3 2 5` | 3 minutos, 2 procesos, 5 mercados en esta máquina |
 
-Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `E:/EdgeLab-turnos/forja`, fuera del repo. Se puede cortar y retomar cuando sea. Con tres fallas seguidas deja de lanzar.
+Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `E:/EdgeLab-turnos/forja`, fuera del repo. Se puede cortar y retomar cuando sea. Con tres fallas seguidas deja de lanzar; corregida la causa, poner `"visto": true` en esas líneas de `lanzamientos.json`.
+
+- Antes de lanzar pregunta qué mercados puede leer cada cuenta y sólo pide ésos (hoy 14: al depósito le faltan 6J y NKD).
+- Si un proceso cae, se apagan todos y se libera el lugar.
+- Dos ventanas a la vez no se pisan: la segunda no hace nada.
 
 ## Cómo leerlo
 - **Terminadas reales contra falsas** es lo primero: si son parecidas, no hay nada, por buenas que se vean.
@@ -32,3 +36,4 @@ Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `
 - Velas de 5 minutos; si freno y ganancia caen en la misma vela, cuenta primero el freno.
 - Los niveles de ayer quedan corridos los días de cambio de contrato.
 - Un modelo barato puede leer `forja estado` y proponer familias nuevas. El programa no lo necesita.
+- Buscar mercado por mercado no encontró nada con 43.486 bases reales. Puntuar cada regla en todos los mercados a la vez sí: ver `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`. Es el próximo modo.

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (129)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,6 +44,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, DESC; no viaja a ES, YM, Europa ni materias
   - Siguiente: Seguimiento en papel con compuerta de 250 sesiones
   - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **Voto neto de 465 reglas débiles elegidas por evidencia conjunta en 16 mercados, usado como filtro de entrada de los módulos de NQ en Nueva York** (`F-VOTO-REGLAS-DEBILES-LENTE`, 2026-12-23, FORJA_20261223)
+  - Efecto: DESC, meses que no eligieron las reglas: a favor +0,087 desvíos (n 1.907, t 2,5), en contra −0,097 (n 580, t −3,9), diferencia t 3,3; con voto falso −0,9. Queda en t 2,05 con signo del día, VWAP, noche y otros en la misma regresión
+  - Dónde: voto_reglas_debiles_20261223 (NQ M5, 13 módulos, 2018–2026)
+  - Siguiente: Sumar reglas en modo conjunto, repetir en V, ORB, PÁNICO, T, R y Z, y congelar antes de pedir REP
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -655,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (93)
+## PALANCA_DE_DISENO (95)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -699,6 +704,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/forja, 16 futuros, velas de 5 min, DESC 2008-2026
   - Siguiente: Deduplicar por operaciones y no contar hijas como evidencia en todo generador; para ventajas chicas juntar mercados o subir la frecuencia, no el computo
   - Evidencia: `docs/research/forja_20261223/EXPLORACION.md`
+- **Reloj de las cadenas de opciones diarias de QQQ y SPY (espejo LambdaClass)** (`F-OPCIONES-EOD-RELOJ`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: La foto es de ~16:05 NY (el ruido contra el futuro es mínimo ahí: 2,2 y 1,7 pb contra 5,7 y 4,6 a las 15:59) y el interés abierto es el del arranque del mismo día (su cambio cabe en el volumen de ese día en 98 % de los contratos)
+  - Dónde: paredes_opciones_20261223 (DESC 2018–2025)
+  - Siguiente: Convertir de ETF a futuro con el precio de las 16:05; usar desde la sesión siguiente; la IV del viernes reparte tres días calendario
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Puntuar cada regla en todos los mercados a la vez en lugar de mercado por mercado** (`F-EVIDENCIA-CONJUNTA-ENTRE-MERCADOS`, 2026-12-23, FORJA_20261223)
+  - Efecto: Conjunta: 874 reglas con t ≥ 2,5 en taller dan t media +1,40 en examen (83 % positivas) contra −0,13 las falsas. Mercado por mercado: 43.486 bases reales y 44.303 falsas terminan 40 contra 34, canasta real t −1,8
+  - Dónde: voto_reglas_debiles_20261223 y forja_20261223
+  - Siguiente: Modo conjunto en la forja
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
   - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
@@ -1575,7 +1590,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (196)
+## NO_REPETIR (199)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1614,6 +1629,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EURUSD y 9 pares spot, Dukascopy M1
   - Siguiente: No repetir cajas horarias en divisas con otra definicion de aceptacion; reabrir solo con una causa externa (dato, tasas, flujo) conocida al entrar
   - Evidencia: `docs/research/caja_rollover_eurusd_20261223/EXPLORACION.md`
+- **Fundir la pared de volatilidad implícita (cierre anterior ± k movimientos esperados) en la sesión siguiente** (`F-IV-PARED-REVERSION`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: DESC 2010–2026, 12 variantes en ES, NQ, GC, YM y RTY: todas negativas. Con IV corta a 1 movimiento: 42 % de rebote, bruto −0,14 R, neto −0,25 R; contra volatilidad histórica +0,01 R (t 0,2)
+  - Dónde: paredes_opciones_20261223 (NT8 M1 + índices de volatilidad CBOE + QQQ)
+  - Siguiente: No repetir la pared como techo o piso. La IV sirve como escala de tamaño, freno u objetivo
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Seguir la ruptura de la banda de volatilidad implícita del día hasta las 15:55** (`F-IV-BANDA-RUPTURA-NO`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: DESC 2010–2026: NQ neto +0,023 ATR (t 1,25), pero ES, YM, RTY y GC juntos −0,019 (t −1,7) y −0,002 desde 2018; bandas de 0,5 y 0,75 peores
+  - Dónde: paredes_opciones_20261223 (cinco mercados, 5 a 10 operaciones por mes)
+  - Siguiente: No abrir como estrategia propia; no se transporta fuera de NQ
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Operar solo el voto de reglas débiles conjuntas en velas de 5 minutos** (`F-VOTO-REGLAS-DEBILES-SOLO-NO`, 2026-12-23, FORJA_20261223)
+  - Efecto: DESC, examen: bruto +0,015 ATR por operación (t 2,3 a 3,2; falso −0,005) contra costo 0,041: neto −0,026. Subir el umbral no concentra la ventaja
+  - Dónde: voto_reglas_debiles_20261223 (16 futuros, 26 a 255 operaciones por mes)
+  - Siguiente: No operarlo solo: usarlo donde el costo ya está pago
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir

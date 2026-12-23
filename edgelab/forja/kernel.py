@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from .carrera import tanda
-from .datos import MERCADOS, velas
+from .datos import presentes, velas
 
 
 def tomar(f: Path) -> bool:
@@ -18,9 +18,11 @@ def tomar(f: Path) -> bool:
 
 def main(pedido, n, datos, salida):
     ped = json.loads(Path(pedido).read_text(encoding="utf8")); sal = Path(salida); cache = Path(ped.get("cache") or sal / "velas"); turnos = sal / "turnos"; turnos.mkdir(parents=True, exist_ok=True); fin = ped["inicio"] + 60 * ped["minutos"]
-    for m in MERCADOS:
+    hay = presentes(datos); falta = {t["m"] for t in ped["tareas"]} - set(hay)
+    if falta: raise FileNotFoundError(f"sin velas de {sorted(falta)} en {datos}")
+    for m in hay:
         if tomar(turnos / f"velas_{m}"): velas(m, datos, cache); (turnos / f"listo_{m}").touch()
-    while not all((turnos / f"listo_{m}").exists() for m in MERCADOS):
+    while not all((turnos / f"listo_{m}").exists() for m in hay):
         if time.time() > fin: return
         time.sleep(1)
     bases = {}

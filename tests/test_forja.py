@@ -66,3 +66,16 @@ def test_una_estrategia_repetida_no_cuenta_dos_veces(bases, tmp_path, monkeypatc
     P = carrera.Pista(panel.Panel(bases["NQ"], 186, bases), .1); q = panel.sortear("orb", np.random.default_rng(1)); otra = {**q, "maxn": 99}; P.correr({**q, "maxn": 98}, unica=True); assert P.correr(otra, unica=True).get("repetida"); assert "repetida" not in P.correr(q, 47, unica=True)
     monkeypatch.setenv("EDGELAB_FORJA", str(tmp_path)); x = dict(m="NQ", v="NY", fam="orb", falso=0, libre=False, paso=True, etapa=3, ops=9, t1=2., tB=1.5, seg=.1, q={}, final=dict(t=3.2, ops_mes=5), examen=dict(neto=9., bruto=9., t=9.), serie=[[20180102], [1.]])
     mando.anotar([x, x]); mando.anotar([x, {**x, "t1": 2.5, "hija": True}]); b = json.loads((tmp_path / "brazos.json").read_text())["NQ|NY|orb"]; assert b["r"][0] == 1; assert len(mando._lineas(tmp_path / "terminadas.jsonl.gz")) == 2
+
+
+def test_dos_ventanas_no_hacen_la_vuelta_a_la_vez(tmp_path, monkeypatch):
+    monkeypatch.setenv("EDGELAB_FORJA", str(tmp_path)); dentro = []; monkeypatch.setattr(mando, "_vuelta", lambda: dentro.append(mando.vuelta()) or dict(ok=1))
+    assert mando.vuelta() == dict(ok=1); assert "ocupado" in dentro[0]; assert not (tmp_path / "vuelta.candado").exists()
+
+
+def test_un_deposito_incompleto_corta_enseguida_y_no_se_elige_lo_que_falta(tmp_path, monkeypatch):
+    from edgelab.forja import kernel
+    monkeypatch.setenv("EDGELAB_FORJA", str(tmp_path)); (tmp_path / "NQ_M1_nonadj_utc.parquet").touch(); assert datos.presentes(tmp_path) == ("NQ",)
+    ped = tmp_path / "pedido.json"; ped.write_text(json.dumps(dict(inicio=0, minutos=1, tareas=[dict(m="6J", v="LON")])))
+    with pytest.raises(FileNotFoundError, match="6J"): kernel.main(ped, 0, tmp_path, tmp_path / "sal")
+    t = mando.elegir(mando.config(), 3, ("NQ",))["tareas"]; assert t and {x["m"] for x in t} == {"NQ"}

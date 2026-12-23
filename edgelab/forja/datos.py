@@ -38,6 +38,11 @@ def _armar(ruta: Path) -> tuple[np.ndarray, np.ndarray]:
     ses = pd.DatetimeIndex((S[llena] * 86400).astype("datetime64[s]")).strftime("%Y%m%d").astype(int).to_numpy(); return ses, A.reshape(-1, NB, 5)
 
 
+def presentes(origen) -> tuple[str, ...]:
+    """Mercados que tienen velas en esa carpeta: no todos los depósitos traen los mismos."""
+    return tuple(m for m in MERCADOS if (Path(origen) / f"{m}_M1_nonadj_utc.parquet").exists())
+
+
 def velas(m: str, origen: Path, cache: Path) -> tuple[np.ndarray, np.ndarray]:
     f = Path(cache) / f"{m}.npz"
     if not f.exists():

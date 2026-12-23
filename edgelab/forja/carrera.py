@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .datos import MERCADOS, velas, vix
+from .datos import MERCADOS, presentes, vix
 from .panel import FACTORES, FAMILIAS, VENTANAS, Base, Panel, jugar, senales, sortear
 
 # etapa: (fracción de los meses de taller, t mínimo del mejor par neto para seguir)
@@ -107,7 +107,7 @@ def veredicto(real: list, falso: list, minimo: int) -> tuple[bool, float, float]
 def tanda(origen, cache, salida: Path, mercado: str, ventana: str, familias, costo: float, semilla: int, hasta: float, tam: int = 12, minimo: int = 36, tope: int = 120, p_sin_corte: float = .08, bases=None, semillas: dict | None = None) -> dict:
     """Corre los brazos de un mercado y ventana hasta que todos cierren, lleguen al tope o se acabe el tiempo. Escribe una línea por base."""
     bases = bases if bases is not None else {}
-    for m in MERCADOS:
+    for m in presentes(origen):
         if m not in bases: bases[m] = Base(m, origen, cache)
     pista = Pista(Panel(bases[mercado], VENTANAS[ventana], bases, vix(origen)), costo, semilla); se = semillas or {}; arm = {f: dict(r=[], f=[], pr=list(se.get(f, {}).get("r", [])), pf=list(se.get(f, {}).get("f", [])), abierto=True) for f in familias}; ro = (47, 109, 151, 211, 307, 401, 503); n = 0; t0 = time.time()
     with Path(salida).open("a", encoding="utf8") as fh:
