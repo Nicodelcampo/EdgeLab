@@ -1115,7 +1115,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (75)
+## EN_SEGUIMIENTO (76)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1124,6 +1124,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC A5
   - Siguiente: Anotar la etiqueta en papel junto a la banda NQ; no usar como filtro
   - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
+- **13 disparadores de absorción con ticks, solos y en el extremo del value area; BigTrap2Absorption 97,5/100 y 90/200** (`F-ABSORCION-TICKS-DISPARADORES`, 2026-12-22, VALUE_AREA_ABSORCION_20261222)
+  - Efecto: Solos no pagan (neto mediano -0,08 ATR). En el extremo RTH BigTrap2Absorption da +0,19 y +0,18 neto, t 1,0 y 1,3; ninguno sobrevive la corrección
+  - Dónde: DESC A5, 130 días 2025-07 a 2026-07
+  - Siguiente: Volver a mirar sólo BigTrap2Absorption en el extremo RTH cuando haya más historia de ticks; no ampliar variantes sobre los mismos 130 días
+  - Evidencia: `docs/research/value_area_absorcion_20261222/EXPLORACION.md`
 - **Turnaround Tuesday DAX de AlgoTradingHub: lunes desde 02:05 NY bajo la media de 40 días, sale martes 15:55 NY** (`F-ATH-TT-DAX-SIN-POTENCIA`, 2026-12-21, ath_faltantes_20261221)
   - Efecto: DESC: -0,004 R neto (48 ops), Sharpe -0,01, mínimo detectable 0,32 R; el mismo filtro en martes da +0,016 R
   - Dónde: DEUIDXEUR Dukascopy M1, sólo DESC 2016-2026
@@ -1495,7 +1500,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (186)
+## NO_REPETIR (187)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1529,6 +1534,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5, 7 mercados 2006-26 (Lux) y NQ/ES 2025-26 (HFT)
   - Siguiente: Sólo reabrir si Nico trae eventos exportados de HFTClusterZonesNQ que difieran de esta definición
   - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
+- **Ruptura del value area a favor de la tendencia, retesteo del extremo y rechazo (M1/M5)** (`F-VALUE-AREA-RETESTEO-RECHAZO-NO`, 2026-12-22, VALUE_AREA_ABSORCION_20261222)
+  - Efecto: A 60 min bruto +0,03 ATR de 5 min y neto -0,18; 0 de 156 entradas positivas en 2018-21 y 2022-26; el extremo real no se distingue de un nivel falso
+  - Dónde: DESC A5 2018-26, NQ ES YM RTY GC CL
+  - Siguiente: No repetir con velas
+  - Evidencia: `docs/research/value_area_absorcion_20261222/EXPLORACION.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)
