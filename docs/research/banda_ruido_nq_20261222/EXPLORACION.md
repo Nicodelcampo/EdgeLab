@@ -30,3 +30,10 @@ Un MNQ desde 2022: ≈ 198 USD por mes, peor día −1.461, peor racha 2.991 USD
 - Falta: paridad NT8, llenado real de la salida, tope diario para cuentas prop y un pre-registro.
 
 Los scripts leen datos y series intermedias fuera del repo.
+
+## Actualización: datos corregidos y estrategia de NinjaTrader
+- Con los M1 corregidos (se agregan 13.791 minutos que faltaban, no cambia ninguno): 1.106 operaciones, neto +0,184 R; 2022-26 +0,162.
+- Versión elegida para seguir: A2 con tope diario tras la primera pérdida (ver `../swing_a_intradia_20261222/EXPLORACION.md`).
+- `nt8/strategies/EdgeLabBandaNQ.cs`: el motor de señales, extraído del mismo archivo y corrido sobre los mismos M1, reproduce 1.105 de 1.106 operaciones sin tope; ningún lado distinto.
+  En 26 el resultado difiere porque Python cobra el stop más lejano cuando los dos caen en la misma vela (R bruto 0,230 contra 0,233). Las 17 que sobran caen en feriados y medios días, salvo una, del 2020-03-12, donde faltaba un minuto.
+- La estrategia completa compila contra las librerías de NT8 instaladas. Falta la paridad dentro de NT8 (sus velas y sus llenados). Se bloquea sola fuera de cuentas de simulación.
