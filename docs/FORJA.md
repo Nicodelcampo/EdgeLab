@@ -17,7 +17,7 @@ Mercado por mercado, la mejor de miles de variantes es casi siempre suerte. Por 
 1. Sortea una regla y la mide **en los 16 mercados a la vez**, cada uno en su horario principal, sola o con una condición (105 variantes, los dos lados). Cada clase de activo pesa igual.
 2. Al lado corre la misma regla con señales de otra sesión: el doble falso.
 3. Guarda la ficha si la t conjunta del taller llega a 2,5. El examen se anota, nunca elige.
-4. `edgelab.forja.conjunto.voto` suma las reglas guardadas en una posición por mercado y vela, conocida antes de que empiece la vela. Sirve como **filtro** de estrategias que ya operan, no como estrategia: sola no paga el costo.
+4. `edgelab.forja.conjunto.voto` suma las reglas guardadas en una posición por mercado y vela, conocida antes de que empiece la vela. **Probado y cerrado:** no paga el costo sola y como filtro no agrega sobre el contexto de noche y ayer.
 
 El modo de arriba, mercado por mercado, sigue disponible con `"modo": "brazos"` en `config.json`.
 

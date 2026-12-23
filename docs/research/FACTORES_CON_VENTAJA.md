@@ -39,15 +39,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES NQ YM RTY, DESC
   - Siguiente: Calcular potencia y nominar para REP con permiso
   - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
-- **Voto neto de 465 reglas débiles elegidas por evidencia conjunta en 16 mercados, usado como filtro de entrada de los módulos de NQ en Nueva York** (`F-VOTO-REGLAS-DEBILES-LENTE`, 2026-12-23, FORJA_20261223)
-  - Efecto: DESC, meses que no eligieron las reglas: a favor +0,087 desvíos (n 1.907, t 2,5), en contra −0,097 (n 580, t −3,9), diferencia t 3,3; con voto falso −0,9. Queda en t 2,05 con signo del día, VWAP, noche y otros en la misma regresión
-  - Dónde: voto_reglas_debiles_20261223 (NQ M5, 13 módulos, 2018–2026)
-  - Siguiente: Sumar reglas en modo conjunto, repetir en V, ORB, PÁNICO, T, R y Z, y congelar antes de pedir REP
-  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
 - **ORB 15 y 60 con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), salida tras dos cierres del otro lado del VWAP, costo de mini** (`F-ORB-CONTEXTO-SUPERA-FECHAS-CORRIDAS`, 2026-12-23, CONTEXTO_ORB_PLACEBO_20261223)
   - Efecto: NQ 2018+: Sharpe 2,04 contra 0,22 con el contexto de otras fechas (p 0,005, 196 corridas). El bruto mejora también donde no se eligió: NQ 2008–2017 p 0,012; ES p 0,008 en las dos épocas; YM p 0,03 y 0,02; RTY 2018+ p 0,065. Neto positivo sólo desde 2018
   - Dónde: NQ, ES, YM y RTY, DESC
   - Siguiente: Primer candidato a REP: potencia 89 %, 49 % si el efecto es la mitad. Decide Nico
+  - Evidencia: `docs/research/contexto_orb_placebo_20261223/EXPLORACION.md`
+- **Operar módulos de NQ sólo con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor)** (`F-CONTEXTO-NOCHE-AYER-EN-MODULOS`, 2026-12-23, CONTEXTO_ORB_PLACEBO_20261223)
+  - Efecto: DESC, 14 módulos, 15.037 operaciones: +0,046 contra −0,005 desvíos, p 0,021 contra contexto de otras fechas; sin W +0,074 contra −0,013, p 0,003. Mejora 12 de 14. Sharpe de la canasta 0,79 a 1,22 con la mitad de las operaciones. El VIX solo no aporta
+  - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
+  - Siguiente: Buscar disparos nuevos dentro de estos días; no cambiar los cortes antes de confirmar
   - Evidencia: `docs/research/contexto_orb_placebo_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
@@ -1590,7 +1590,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (200)
+## NO_REPETIR (201)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1649,6 +1649,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: gamma_al_frente_20261223 (operaciones de 14 módulos NQ + paredes de walls_02)
   - Siguiente: No repetir como filtro de proximidad en NQ. Todo filtro por nivel se compara contra el mismo nivel de otra fecha: un nivel cualquiera ya parece mejorar el Sharpe
   - Evidencia: `docs/research/gamma_al_frente_20261223/EXPLORACION.md`
+- **Voto de 1.500 reglas conjuntas nuevas como filtro de entrada en NQ** (`F-VOTO-REGLAS-DEBILES-LENTE-2`, 2026-12-23, VOTO_REGLAS_DEBILES_20261223)
+  - Efecto: Examen t 2,51 y taller 1,24; 15 controles p 0,06; en regresión con día, VWAP y noche t 0,2 en taller y 1,9 en examen. No mejora V, ORB, T ni R
+  - Dónde: NQ, DESC, 22.624 reglas nuevas
+  - Siguiente: No seguir con el voto; usar el contexto de noche y ayer
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir

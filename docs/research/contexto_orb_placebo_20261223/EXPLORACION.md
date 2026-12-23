@@ -43,3 +43,19 @@ RTY 2008–2017 tiene 10 operaciones: no dice nada.
 ## Sigue
 1. ORB NQ con contexto pasa a ser el primer candidato para REP, por delante de PÁNICO (66 %). La decisión es de Nico.
 2. Si se pide: regla exacta, costo de mini y el contraste contra contexto corrido como segunda pregunta.
+
+## El mismo contexto en 14 módulos que no lo eligieron
+Sin tocar nada: 2 de 3, los mismos cortes. 15.037 operaciones DESC de NQ en 1.257 fechas, neto en desvíos de cada módulo, contra el contexto de otras fechas (dos colas). Script `ctx_mod.py`.
+
+| | Con contexto | Sin contexto | t | p |
+|---|---:|---:|---:|---:|
+| Todos | +0,046 | −0,005 | 2,1 | 0,021 |
+| Sin W | +0,074 | −0,013 | 2,9 | 0,003 |
+| Sólo noche a favor | +0,056 | −0,006 | 2,4 | 0,016 |
+| Sólo ayer | +0,042 | 0,000 | 1,9 | 0,077 |
+| Sólo VIX | +0,012 | +0,031 | −0,9 | 0,34 |
+
+- Mejora 12 de los 14 módulos. No mejora P ni W.
+- La canasta con contexto hace la mitad de las operaciones (7.481) y gana más en total: 348 contra 306 desvíos. Sharpe 0,79 a 1,22.
+- La noche hace casi todo. El VIX no aporta: candidato a salir, sin cambiarlo antes de una confirmación.
+- **Cuidado:** son otras operaciones, pero los mismos días de NQ en los que se eligió el contexto. Los años de los módulos se pisan con su armado.

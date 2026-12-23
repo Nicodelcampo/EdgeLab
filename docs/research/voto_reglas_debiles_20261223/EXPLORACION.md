@@ -43,3 +43,19 @@ Estado: EXPLORACION (sólo DESC; nada nominado). Continúa `docs/research/forja_
 1. Pasar la forja a modo conjunto: puntuar cada regla en todos los mercados a la vez y sumar las buenas al voto.
 2. Con más reglas, repetir el filtro en V, ORB, PÁNICO, T, R y Z.
 3. Si se sostiene, congelar voto y umbral antes de pedir REP.
+
+## Segunda vuelta con reglas nuevas: el voto se cierra
+Corte 3, tope de 1.500 reglas y umbral 0,5 fijados antes de recoger; sin ninguna regla del prototipo. 22.624 reglas nuevas en tres kernels.
+
+| t conjunta de taller | Reales | Examen, t media | Positivas | Falsas | Examen | Positivas |
+|---|---:|---:|---:|---:|---:|---:|
+| ≥ 3 | 5.569 | +1,57 | 86 % | 1.884 | −0,07 | 49 % |
+| ≥ 4 | 915 | +2,49 | 97 % | 58 | +0,26 | 57 % |
+
+- **La estructura común se repite**, con doce veces más reglas.
+- **Como filtro de los 13 módulos:** t 2,51 en el examen y 1,24 en el taller. Quince controles (mismas reglas, señales de otros días) dan 0,05 ± 1,23, máximo 2,18: p 0,06, el mínimo posible con quince.
+- **No agrega sobre explicaciones simples:** en regresión con día, VWAP, noche y ayer queda en t 0,2 en el taller y 1,9 en el examen.
+- **No sirve en las estrategias que importan.** En V y ORB con contexto, ir a favor del voto no mejora. En T y R tampoco. PÁNICO entra 18:05, fuera del horario del voto.
+- **Ninguna regla paga su costo sola con ventaja clara.** Las 400 mejores, con costo de mini desde 2018: NQ +0,002 neto en el examen; las 110 elegidas también por su neto de taller, +0,008 (t 0,5). ES, RTY, CL, GC y 6J, negativas.
+
+Se cierra el voto como filtro. Lo que sí filtra es el contexto: `docs/research/contexto_orb_placebo_20261223/EXPLORACION.md`.
