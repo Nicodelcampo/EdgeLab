@@ -39,7 +39,7 @@ Con sólo razones nuevas, las parejas en índices dan −0,02: la ventaja viene 
 - No se traslada: DAX, CAC y FTSE +0,03 (t 0,4); Nikkei −0,02.
 
 ## Reparos
-- La regla se escribió después de ver las parejas en los mismos datos: el tamaño está inflado. Ocho de las 15 razones ya se habían visto en DESC.
+- La regla se escribió después de ver las parejas en los mismos datos: el tamaño está inflado. Nueve de las 15 razones ya se habían visto en DESC.
 - 2022 y 2023 pierden: sólo desde 2022, t 1,3. Gana en caídas que rebotan, no en bajas largas.
 - Los cuatro índices son casi una sola apuesta. Gana el 56 % de los días.
 - La posición pasa la noche dentro de la sesión de futuros; no todas las cuentas prop lo permiten.
