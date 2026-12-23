@@ -1590,7 +1590,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (199)
+## NO_REPETIR (200)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1644,6 +1644,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: voto_reglas_debiles_20261223 (16 futuros, 26 a 255 operaciones por mes)
   - Siguiente: No operarlo solo: usarlo donde el costo ya está pago
   - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Pared gamma de QQQ al frente a 0,4 ATR o menos como filtro de entrada en NQ** (`F-GAMMA-PARED-AL-FRENTE-FILTRO`, 2026-12-23, GAMMA_AL_FRENTE_20261223)
+  - Efecto: DESC 2018–2025, 14 módulos, 3.517 de 10.378 operaciones en 573 fechas: diferencia −0,015 desvíos por operación (IC 95 % −0,062 a +0,039), p 0,77 contra paredes de otras fechas; sin W p 0,63. Omitirlas sube el Sharpe de 1,04 a 1,22, pero con paredes de otras fechas sube a 1,27
+  - Dónde: gamma_al_frente_20261223 (operaciones de 14 módulos NQ + paredes de walls_02)
+  - Siguiente: No repetir como filtro de proximidad en NQ. Todo filtro por nivel se compara contra el mismo nivel de otra fecha: un nivel cualquiera ya parece mejorar el Sharpe
+  - Evidencia: `docs/research/gamma_al_frente_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir

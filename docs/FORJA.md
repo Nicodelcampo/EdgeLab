@@ -12,17 +12,26 @@ Estado: VIVO. Módulo `edgelab/forja`. Explora sólo meses DESC desde 2008; no c
    Dos fichas que hacen las mismas operaciones cuentan una sola vez, y las hijas no suman evidencia al brazo.
 7. **Junta** las que terminan en una canasta sin parecidas y la mide en el examen contra una canasta de falsas.
 
+## Modo conjunto (el que corre por defecto)
+Mercado por mercado, la mejor de miles de variantes es casi siempre suerte. Por eso ahora:
+1. Sortea una regla y la mide **en los 16 mercados a la vez**, cada uno en su horario principal, sola o con una condición (105 variantes, los dos lados). Cada clase de activo pesa igual.
+2. Al lado corre la misma regla con señales de otra sesión: el doble falso.
+3. Guarda la ficha si la t conjunta del taller llega a 2,5. El examen se anota, nunca elige.
+4. `edgelab.forja.conjunto.voto` suma las reglas guardadas en una posición por mercado y vela, conocida antes de que empiece la vela. Sirve como **filtro** de estrategias que ya operan, no como estrategia: sola no paga el costo.
+
+El modo de arriba, mercado por mercado, sigue disponible con `"modo": "brazos"` en `config.json`.
+
 ## Cómo se usa
 | Orden | Qué hace |
 |---|---|
 | `python -m edgelab forja vuelta` | recoge lo terminado y llena los lugares libres |
 | `python -m edgelab forja correr` | lo mismo cada cinco minutos, sin parar |
 | `python -m edgelab forja estado` | qué se probó, qué quedó, canasta real contra falsa, costo de cortar |
-| `python -m edgelab forja local 3 2 5` | 3 minutos, 2 procesos, 5 mercados en esta máquina |
+| `python -m edgelab forja local 3 2` | 3 minutos, 2 procesos en esta máquina |
 
 Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `E:/EdgeLab-turnos/forja`, fuera del repo. Se puede cortar y retomar cuando sea. Con tres fallas seguidas deja de lanzar; corregida la causa, poner `"visto": true` en esas líneas de `lanzamientos.json`.
 
-- Antes de lanzar pregunta qué mercados puede leer cada cuenta y sólo pide ésos (hoy 14: al depósito le faltan 6J y NKD).
+- Antes de lanzar pregunta qué mercados puede leer cada cuenta y sólo pide ésos (hoy los 16: 14 en el depósito principal; 6J y NKD en otro privado, uno por cuenta).
 - Si un proceso cae, se apagan todos y se libera el lugar.
 - Dos ventanas a la vez no se pisan: la segunda no hace nada.
 
@@ -36,4 +45,4 @@ Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `
 - Velas de 5 minutos; si freno y ganancia caen en la misma vela, cuenta primero el freno.
 - Los niveles de ayer quedan corridos los días de cambio de contrato.
 - Un modelo barato puede leer `forja estado` y proponer familias nuevas. El programa no lo necesita.
-- Buscar mercado por mercado no encontró nada con 43.486 bases reales. Puntuar cada regla en todos los mercados a la vez sí: ver `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`. Es el próximo modo.
+- Buscar mercado por mercado no encontró nada con 43.486 bases reales. Puntuar cada regla en todos los mercados a la vez sí: ver `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`.
