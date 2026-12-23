@@ -10,6 +10,7 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `triage`                Evalúa una propuesta externa de ideas (encaje + choques `NO_REPETIR`).
   - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
   - `puerta`                Puerta previa a una corrida.
+  - `forja`                 Crea, mide, corta y junta estrategias sola, en Kaggle o acá (docs/FORJA.md).
   - `matriz`                Bruto esperado contra costo por mercado, mecanismo y hora (docs/MATRIZ_CONOCIMIENTO.md).
   - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
   - `confirmar-sintetico`  Qué desempeño en sintético necesita el motor (requisito) o veredicto de un resultado real con n acotado.
@@ -377,6 +378,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_forja = sub.add_parser("forja", help="Fábrica automática de estrategias intradía contra su doble falso: vuelta, correr, estado o local (docs/FORJA.md).")
+    p_forja.add_argument("orden", nargs="*", default=["estado"])
     p_mat = sub.add_parser("matriz", help="Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio.")
     p_mat.add_argument("--mercado"); p_mat.add_argument("--mecanismo", help="RUPT, SIGUE o LARGO (se acepta el comienzo)"); p_mat.add_argument("--hora", help="entrada, HH:MM de Nueva York")
     p_mat.add_argument("--tope", type=int, default=12); p_mat.add_argument("--examen", action="store_true", help="comprueba si lo aprendido predice los años no vistos")
@@ -466,6 +469,9 @@ def main(argv: list[str] | None = None) -> int:
         print(md); return 0
     if args.cmd == "confirmar-sintetico":
         return cmd_confirmar_sintetico(args)
+    if args.cmd == "forja":
+        from edgelab.forja import mando
+        return mando.cli(args.orden)
     if args.cmd == "matriz":
         return cmd_matriz(args.mercado, args.mecanismo, args.hora, args.tope, args.examen, args.ideas, args.sugerir)
     if args.cmd == "movimiento":

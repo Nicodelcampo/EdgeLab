@@ -13,7 +13,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 127 |
+| `docs` | 128 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
@@ -33,7 +33,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2447 |
+| `docs/research` | 2450 |
 | `docs/spike_in` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |

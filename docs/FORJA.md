@@ -1,0 +1,34 @@
+# Forja: la fábrica que corre sola
+
+Estado: VIVO. Módulo `edgelab/forja`. Explora sólo meses DESC desde 2008; no confirma nada ni toca REP, HOLDOUT ni cartera.
+
+## Qué hace
+1. **Crea** una estrategia base: mercado, ventana horaria, una de 15 familias de disparo (ORB, retesteo, ruptura fallida, extensión, banda de ruido, VWAP, canal, nivel, hora fija, retroceso, vela grande, líder, atraso, compresión, ayer), a favor o en contra, freno, salida y horario. Parámetros al azar; si un brazo ya dio algo, un tercio son hijas de lo que funcionó.
+2. **La mide con todas las combinaciones de cero, una o dos condiciones** sobre 26 factores: 5.461 variantes por base en unos 0,05 segundos.
+3. **Corta por etapas.** Un cuarto de los meses; si la mejor variante no llega a t 1,8, afuera. La mitad; t 2,2. Después, todos.
+4. **La compara con su doble falso:** la misma fábrica con señales y factores de otra sesión. Lo que «descubre» el falso es suerte.
+5. **Cierra el brazo** (mercado, ventana, familia) apenas lo real no le gana a lo falso en meses que no eligieron. Sin brazos abiertos, el kernel termina y libera el lugar.
+6. **Aprende:** la vuelta siguiente reparte por sorteo de Thompson según esa ventaja. El examen nunca decide qué se genera.
+   Dos fichas que hacen las mismas operaciones cuentan una sola vez, y las hijas no suman evidencia al brazo.
+7. **Junta** las que terminan en una canasta sin parecidas y la mide en el examen contra una canasta de falsas.
+
+## Cómo se usa
+| Orden | Qué hace |
+|---|---|
+| `python -m edgelab forja vuelta` | recoge lo terminado y llena los lugares libres |
+| `python -m edgelab forja correr` | lo mismo cada cinco minutos, sin parar |
+| `python -m edgelab forja estado` | qué se probó, qué quedó, canasta real contra falsa, costo de cortar |
+| `python -m edgelab forja local 3 2 5` | 3 minutos, 2 procesos, 5 mercados en esta máquina |
+
+Los resultados y `config.json` (cuentas, kernels por cuenta, minutos) viven en `E:/EdgeLab-turnos/forja`, fuera del repo. Se puede cortar y retomar cuando sea. Con tres fallas seguidas deja de lanzar.
+
+## Cómo leerlo
+- **Terminadas reales contra falsas** es lo primero: si son parecidas, no hay nada, por buenas que se vean.
+- **La canasta real tiene que ganarle a la falsa en el examen.** El examen se mira muchas veces: es una guía, no una prueba. Lo que se nomine va a REP con permiso.
+- Costos de micro (o del contrato único), los mismos de `edgelab/costos.py`.
+
+## Límites
+- Encuentra ventajas de 0,05 ATR por operación (1 de cada 3 bases); de 0,03 casi ninguna. Calibración en `docs/research/forja_20261223/EXPLORACION.md`.
+- Velas de 5 minutos; si freno y ganancia caen en la misma vela, cuenta primero el freno.
+- Los niveles de ayer quedan corridos los días de cambio de contrato.
+- Un modelo barato puede leer `forja estado` y proponer familias nuevas. El programa no lo necesita.

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (127)
+## PISTA_VIVA (129)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Seis disparos, DESC
   - Siguiente: Buscar menor costo (contrato grande, limite) antes de otra senal
   - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10** (`F-PANICO-INTENSIDAD-VIX`, 2026-12-23, opus_20261223)
+  - Efecto: +0,226 ATR neto (t 2,5); +0,385 sobre 1,25; +0,513 sobre 1,3. En SPY, DIA y QQQ 1993-2005 no vistos, +0,75 (t 3,9, 19 dias)
+  - Dónde: ES NQ YM RTY, DESC
+  - Siguiente: Calcular potencia y nominar para REP con permiso
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **ORB 15 y 60 NQ con 2 de 3 contextos, salida tras dos cierres del otro lado del VWAP, costo de mini** (`F-ORB-NQ-CONTEXTO-SALIDA-VWAP`, 2026-12-23, opus_20261223)
+  - Efecto: Neto +0,014, 14 ops/mes; Sharpe 2,0 desde 2018 y positivo cada anio; 2008-2017 pierde (-0,017)
+  - Dónde: NQ, DESC; no viaja a ES, YM, Europa ni materias
+  - Siguiente: Seguimiento en papel con compuerta de 250 sesiones
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -645,7 +655,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (89)
+## PALANCA_DE_DISENO (93)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -669,6 +679,26 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 137 canastas, DESC, taller y examen
   - Siguiente: python -m edgelab matriz --sugerir; medir si lo que propone rinde mas que elegir sin ella
   - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **PANICO entrando a las 9:30 en lugar de 18:05** (`F-PANICO-SE-GANA-DE-NOCHE`, 2026-12-23, opus_20261223)
+  - Efecto: +0,022 ATR y t 0,5 contra +0,165 y t 3,1; gana de 18 a 20 y de 0 a 3
+  - Dónde: ES NQ YM RTY, DESC
+  - Siguiente: No convertirlo a solo dia
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **V con una entrada y 2 de 3 contextos** (`F-V-CONTEXTO-SE-GASTA`, 2026-12-23, opus_20261223)
+  - Efecto: Neto +0,032, Sharpe 1,7 desde 2018, pero -0,2 en 2025 y 0,1 en 2026; 2008-2017 en cero
+  - Dónde: NQ, DESC; no viaja a otros mercados ni a cortos
+  - Siguiente: Usarla dentro del ORB, no sola
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **Una confirmacion entre mercados contada por noche o por sesion usa senales que todavia no ocurrieron** (`F-ACUERDO-ENTRE-PARES-MIRA-FUTURO`, 2026-12-23, opus_20261223)
+  - Efecto: Acuerdo del dolar entre 7 pares: t 5,4 contado por noche, entre -1,4 y 1,8 contado con lo ya sabido al entrar; la version con futuro reproduce 4,9-6,1
+  - Dónde: caja_rollover_eurusd_20261223, etapa 4
+  - Siguiente: En toda confirmacion entre mercados comparar la hora de cada senal con la de entrada
+  - Evidencia: `docs/research/caja_rollover_eurusd_20261223/EXPLORACION.md`
+- **En una fabrica con mutaciones, dos fichas distintas pueden hacer las mismas operaciones y contarse como descubrimientos nuevos** (`F-FABRICA-REPETIDAS-INFLAN-LO-REAL`, 2026-12-23, opus_20261223)
+  - Efecto: Forja: 29 terminadas reales contra 7 falsas pasan a 12 contra 4 al comparar operaciones. Cortes por etapas: 44% del trabajo y pierde 7% de las ventajas plantadas de 0,05 ATR; las de 0,03 ATR casi no se ven (3 de 100)
+  - Dónde: edgelab/forja, 16 futuros, velas de 5 min, DESC 2008-2026
+  - Siguiente: Deduplicar por operaciones y no contar hijas como evidencia en todo generador; para ventajas chicas juntar mercados o subir la frecuencia, no el computo
+  - Evidencia: `docs/research/forja_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
   - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
@@ -1545,7 +1575,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (195)
+## NO_REPETIR (196)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1579,6 +1609,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM, RTY, DESC taller contra examen
   - Siguiente: No repetir en canasta de indices; ORB solo en NQ queda aparte
   - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Continuacion del lado aceptado (distancia, tiempo o volumen sostenidos) de la caja 17-18 NY / 19-20 UTC-3 en EURUSD, con entrada directa, retesteo, reentrada o Londres** (`F-CAJA-ROLLOVER-EURUSD-NO`, 2026-12-23, Nico + opus_20261223)
+  - Efecto: 1.532 noches DESC 2016-2026: bruto +0,004 y neto -0,011 ATR; las 50 mejores del taller dan -0,007 en el examen; igual que cajas en otras 13 horas y negativa en 10 pares y cajas de 30 a 180 min (~180.000 variantes)
+  - Dónde: EURUSD y 9 pares spot, Dukascopy M1
+  - Siguiente: No repetir cajas horarias en divisas con otra definicion de aceptacion; reabrir solo con una causa externa (dato, tasas, flujo) conocida al entrar
+  - Evidencia: `docs/research/caja_rollover_eurusd_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir

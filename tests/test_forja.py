@@ -1,0 +1,68 @@
+"""Forja: lo que no puede romperse. Datos inventados, sin archivos externos."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab.forja import carrera, datos, mando, panel
+
+
+@pytest.fixture(scope="module")
+def bases():
+    dias = pd.bdate_range("2010-01-04", "2020-12-31").strftime("%Y%m%d").astype(int).to_numpy(); g = np.random.default_rng(0); out = {}
+    for m in ("NQ", "ES", "ZN", "6E"):
+        p = 1000 + np.cumsum(g.normal(0, 1, (len(dias), datos.NB)), 1); o = np.c_[p[:, :1], p[:, :-1]]; A = np.stack([o, np.maximum(o, p) + .3, np.minimum(o, p) - .3, p, g.integers(50, 500, p.shape)], 2).astype("float32")
+        b = panel.Base.__new__(panel.Base); b.m, b.ses, b.A, b.n = m, dias, A, len(dias); b.P, b.ap = p, o[:, 0]; b.hi, b.lo = A[:, :, 1].max(1).astype(float), A[:, :, 2].min(1).astype(float)
+        b.atr = pd.Series(b.hi - b.lo).rolling(20).mean().shift(1).to_numpy(); b.parte = np.where(np.isfinite(b.atr), datos.particion(dias), 0); b.r = (p[:, -1] - b.ap) / b.atr; out[m] = b
+    return out
+
+
+def test_solo_se_mide_en_meses_desc_y_nunca_despues_de_la_frontera():
+    from edgelab.holdout import a5_bloque
+    s = pd.bdate_range("2008-01-01", "2026-12-20").strftime("%Y%m%d").astype(int).to_numpy(); p = datos.particion(s); assert set(np.unique(p)) == {0, 1, 2}
+    assert all(a5_bloque(d) == "DESC" for d in s[p > 0]); assert not p[s >= 20261001].any(); assert not set(s[p == 1] // 100) & set(s[p == 2] // 100)
+
+
+def test_ningun_disparo_ni_factor_mira_el_futuro(bases):
+    """Cambiar todo lo que pasa después de la vela k no cambia señales ni factores hasta k."""
+    import copy
+    z = panel.Panel(bases["NQ"], 186, bases); k = 30; B2 = {m: copy.copy(b) for m, b in bases.items()}; d = 1700
+    for b in B2.values():
+        b.A, b.P = b.A.copy(), b.P.copy(); b.A[d, 186 + k + 1:] *= 1.05; b.P[d, 186 + k + 1:] *= 1.05; b.A[d + 1:] *= 1.02; b.P[d + 1:] *= 1.02; b.r = b.r.copy(); b.r[d:] += 1; b.hi, b.lo = b.hi.copy(), b.lo.copy(); b.hi[d:] *= 1.05
+    y = panel.Panel(B2["NQ"], 186, B2); np.testing.assert_array_equal(z.Q[:, d, :k + 1], y.Q[:, d, :k + 1]); g = np.random.default_rng(1)
+    for fam in panel.FAMILIAS:
+        for _ in range(6): q = panel.sortear(fam, g); np.testing.assert_array_equal(panel.senales(z, q)[d, :k + 1], panel.senales(y, q)[d, :k + 1], err_msg=str(q))
+
+
+def test_operar_entra_en_la_vela_siguiente_y_respeta_el_freno():
+    A = np.full((1, 12, 5), 100., "float32"); A[0, 5, :4] = 100, 101, 100, 101; A[0, 6, :4] = 101, 101, 97, 98; S = np.zeros((1, 12), "int8"); S[0, 3] = 1; X = np.zeros_like(S); usa = np.ones(1, bool); atr = np.full(1, 10.)
+    d, k, s, g = panel.operar(A, S, X, usa, atr, 0, 12, .2, 99, 0., 1); assert (list(d), list(k), list(s)) == ([0], [3], [1]); assert g[0] == pytest.approx(-.2)
+    assert panel.operar(A, S, X, usa, atr, 0, 12, .4, 99, 0., 1)[3][0] == pytest.approx(0.)
+
+
+def test_encuentra_una_ventaja_plantada_y_no_inventa_sin_ella(bases):
+    j = 1 + list(panel.FACTORES).index("toques_ayer"); r = {}
+    for val in (0., .25):
+        P = carrera.Pista(panel.Panel(bases["NQ"], 186, bases), .1, 3, planta=(j, val) if val else None); g = np.random.default_rng(5); r[val] = sum("final" in P.correr(panel.sortear(panel.FAMILIAS[i % 15], g)) for i in range(45))
+    assert r[0.] <= 3 and r[.25] >= 15
+
+
+def test_el_doble_falso_solo_usa_sesiones_que_se_pueden_mirar(bases):
+    P = carrera.Pista(panel.Panel(bases["NQ"], 186, bases), .1); f = P.fuente(47); assert P.fuente(0) is None; assert (P.P.B.parte[f[P.desc]] > 0).all() and (f[P.desc] != P.desc).all()
+
+
+def test_el_examen_no_entra_en_la_memoria_de_los_brazos(tmp_path, monkeypatch):
+    monkeypatch.setenv("EDGELAB_FORJA", str(tmp_path)); x = dict(m="NQ", v="NY", fam="orb", falso=0, libre=False, paso=True, etapa=3, tB=1.5, seg=.1, q={}, final=dict(t=3.2, ops_mes=5), examen=dict(neto=9., bruto=9., t=9.), serie=[[20180102], [1.]])
+    mando.anotar([x, {**x, "falso": 47, "examen": dict(neto=-9., bruto=-9., t=-9.)}]); b = json.loads((tmp_path / "brazos.json").read_text())["NQ|NY|orb"]; assert b["r"] == b["f"] == [1, 1.5, 2.25]
+    assert mando.evidencia(b)[0] == 0.
+
+
+def test_un_brazo_sin_ventaja_se_cierra_y_uno_con_ventaja_sigue():
+    assert not carrera.veredicto([0.] * 40, [0.] * 40, 36)[0]; assert carrera.veredicto([1., 2.] * 20, [0.] * 40, 36)[0]; assert carrera.veredicto([0.] * 10, [0.] * 10, 36)[0]
+
+
+def test_una_estrategia_repetida_no_cuenta_dos_veces(bases, tmp_path, monkeypatch):
+    P = carrera.Pista(panel.Panel(bases["NQ"], 186, bases), .1); q = panel.sortear("orb", np.random.default_rng(1)); otra = {**q, "maxn": 99}; P.correr({**q, "maxn": 98}, unica=True); assert P.correr(otra, unica=True).get("repetida"); assert "repetida" not in P.correr(q, 47, unica=True)
+    monkeypatch.setenv("EDGELAB_FORJA", str(tmp_path)); x = dict(m="NQ", v="NY", fam="orb", falso=0, libre=False, paso=True, etapa=3, ops=9, t1=2., tB=1.5, seg=.1, q={}, final=dict(t=3.2, ops_mes=5), examen=dict(neto=9., bruto=9., t=9.), serie=[[20180102], [1.]])
+    mando.anotar([x, x]); mando.anotar([x, {**x, "t1": 2.5, "hija": True}]); b = json.loads((tmp_path / "brazos.json").read_text())["NQ|NY|orb"]; assert b["r"][0] == 1; assert len(mando._lineas(tmp_path / "terminadas.jsonl.gz")) == 2

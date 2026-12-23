@@ -1504,6 +1504,29 @@
         "tests/test_fichas.py",
         "tests/test_disparadores.py"
       ]
+    },
+    {
+      "id": "forja",
+      "name": "Forja: fabrica automatica de estrategias",
+      "layer": 7,
+      "status": "experimental",
+      "function": "Genera estrategias intradia al azar y por mutacion, las mide por etapas contra un doble falso, cierra brazos sin ventaja, lanza y recoge kernels privados y arma la canasta. Sin modelo de lenguaje.",
+      "paths": [
+        "edgelab/forja"
+      ],
+      "inputs": [
+        "M1 sin ajustar de 16 futuros"
+      ],
+      "outputs": [
+        "EDGELAB_FORJA (fuera del repo)"
+      ],
+      "depends_on": [
+        "config-core"
+      ],
+      "doc": "docs/FORJA.md",
+      "tests": [
+        "tests/test_forja.py"
+      ]
     }
   ],
   "unowned_ok": [
