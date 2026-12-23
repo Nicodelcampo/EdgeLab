@@ -1115,10 +1115,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (74)
+## EN_SEGUIMIENTO (75)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Rupturas intradía sólo cuando no hay una zona Lux contraria sin tocar (72 h) a 0,5 R o más por delante** (`F-CAMINO-LIBRE-ZONA-CONTRARIA`, 2026-12-22, LUX_HFT_25_20261222)
+  - Efecto: NQ 2018-26, banda A2: +0,328 R bruto libre contra -0,004 con zona, post hoc. Con el marco principal de 5 min no se sostiene en 5 muestras ajenas; con 60 min las 5 son positivas, p 0,05 a 0,39
+  - Dónde: DESC A5
+  - Siguiente: Anotar la etiqueta en papel junto a la banda NQ; no usar como filtro
+  - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
 - **Turnaround Tuesday DAX de AlgoTradingHub: lunes desde 02:05 NY bajo la media de 40 días, sale martes 15:55 NY** (`F-ATH-TT-DAX-SIN-POTENCIA`, 2026-12-21, ath_faltantes_20261221)
   - Efecto: DESC: -0,004 R neto (48 ops), Sharpe -0,01, mínimo detectable 0,32 R; el mismo filtro en martes da +0,016 R
   - Dónde: DEUIDXEUR Dukascopy M1, sólo DESC 2016-2026
@@ -1490,7 +1495,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (185)
+## NO_REPETIR (186)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1519,6 +1524,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 2018-26
   - Siguiente: No repetir en general; sólo vigilar Franklin en contra de una caída fuerte
   - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
+- **El 25 % inicial de zonas Lux (OG/VI/FVG) o racimos HFT como freno, como objetivo o como salida de reglas con entrada propia** (`F-ZONA-25-OBJETIVO-Y-SALIDA-NO`, 2026-12-22, LUX_HFT_25_20261222)
+  - Efecto: Como objetivo +1,5 puntos de acierto contra igual distancia al otro lado (+0,6 en 2022-26), 0,001-0,002 ATR contra 0,022 de costo; como salida 0 de 96 celdas ganan a la vez contra la propia y contra un objetivo falso
+  - Dónde: DESC A5, 7 mercados 2006-26 (Lux) y NQ/ES 2025-26 (HFT)
+  - Siguiente: Sólo reabrir si Nico trae eventos exportados de HFTClusterZonesNQ que difieran de esta definición
+  - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)
