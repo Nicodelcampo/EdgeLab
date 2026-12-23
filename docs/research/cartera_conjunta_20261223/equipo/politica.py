@@ -36,6 +36,6 @@ def busca(p):
     return fijo[1],w
 def info(p,w): o=vida(p,w,20000,252,5,99); return f"cobros {o[:,0].mean():.2f} pruebas {o[:,1].mean():.1f} neto {o[:,0].mean()-C*o[:,1].mean():.2f} | cobra en 3m {(o[:,2]<=63).mean():.0%} 6m {(o[:,2]<=126).mean():.0%} 12m {(o[:,2]<=252).mean():.0%}"
 if __name__=='__main__':
-    x=pd.read_pickle('cartera.pkl')['contraida con correlaciones'].to_numpy(); x=x/x.std()
+    x=pd.read_pickle('cartera.pkl')['TRZ+solo propias, contraida 0.25'].to_numpy(); x=x/x.std()
     for s in map(float,sys.argv[1].split(',')):
         p=x-x.mean()+s/252**.5; r,w=busca(p); print(f'Sharpe {s}: fijo {r}: {info(p,np.full((2,4),r))}\n   por estado: {info(p,w)}\n   prueba {w[0]} fondeada {w[1]}',flush=True)

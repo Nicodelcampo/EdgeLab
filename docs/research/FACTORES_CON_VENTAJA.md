@@ -9,10 +9,10 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Todas las reglas intradia vivas en una cartera, con peso anual por ventaja contraida segun cantidad de operaciones y correlacion** (`F-CARTERA-CONTRAIDA-REGLAS-VIVAS`, 2026-12-23, opus_20261223)
-  - Efecto: 2020-2026 hacia adelante: Sharpe 3,73 contra 3,36 de T+R+Z y 2,22 a riesgo parejo; placebo 0,04. Solo reglas propias 1,18, correlacion 0,02 con T+R+Z. Inflado: las reglas se eligieron o disenaron con esta historia
-  - Dónde: 24 mercados M1, 35 reglas, DESC A5
-  - Siguiente: Congelar pesos y seguir en papel; planear con Sharpe 1 a 1,5
+- **T+R+Z con un cuarto del riesgo en reglas propias pesadas por ventaja contraida** (`F-CARTERA-TRZ-MAS-REGLAS-PROPIAS`, 2026-12-23, opus_20261223)
+  - Efecto: Corrige un promedio diario que miraba el futuro: la cartera de las 35 reglas da Sharpe 2,96, no 3,73, y no mejora a T+R+Z (3,36). T+R+Z con 25 % de propias 3,55, con 50 % 3,19; propias solas 1,18, correlacion 0,02. Inflado: las reglas se eligieron o disenaron con esta historia
+  - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
+  - Siguiente: Pesos congelados; seguir en papel; planear con Sharpe 1 a 1,5
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
@@ -629,9 +629,9 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
-- **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA`, 2026-12-23, opus_20261223)
-  - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 23 a 30 % contra el mejor tamanio fijo; sin ventaja no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
-  - Dónde: Molde general de prop, trayectorias de la cartera conjunta DESC
+- **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
+  - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
+  - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
   - Siguiente: Agregar minimo intradia real y contratos enteros
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)

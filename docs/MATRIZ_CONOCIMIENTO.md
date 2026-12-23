@@ -66,7 +66,7 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Rachas de cada estrategia | **No pasa:** igual que el placebo | no encender por racha |
 | Contexto conjunto, ridge | Señal muy chica (correlación 0,05; bruto +0,012 contra +0,002 del placebo), no paga el costo | probar sobre reglas con bruto propio |
 | Fábrica evento × señal × ventana (14,1 M celdas) | **No pasa:** igual que el placebo en años no vistos | no ampliar la grilla |
-| Cartera de 35 reglas vivas, peso contraído hacia adelante | Sharpe 3,73 en DESC (placebo 0,04), inflado por la elección de las reglas; sólo propias 1,18 | congelar y seguir en papel |
+| Cartera de 35 reglas vivas, peso contraído hacia adelante | **No mejora** a T+R+Z en DESC (2,96 contra 3,36); T+R+Z con un cuarto en reglas propias, 3,55 | seguir en papel la versión con un cuarto |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.
