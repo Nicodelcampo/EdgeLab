@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 129 | Palancas (`PALANCA_DE_DISENO`): 95
+- Pistas vivas (`PISTA_VIVA`): 129 | Palancas (`PALANCA_DE_DISENO`): 96
   - `F-TOQUES-AYER-CONTINUACION-V-A20` (2026-12-23): Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento…
   - `F-PANICO-INTENSIDAD-VIX` (2026-12-23): Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10
   - `F-PANICO-CAIDA-MAS-MIEDO-SESION` (2026-12-23): Comprar ES/NQ/YM/RTY de 18:05 a 15:55 cuando al cierre previo coinciden 3+ razones de caida…

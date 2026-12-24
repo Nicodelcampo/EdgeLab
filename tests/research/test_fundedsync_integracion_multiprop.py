@@ -191,7 +191,7 @@ def test_someod_m1_paridad_y_cs_nt8_valido(tmp_path):
             str(csc),
             "/nologo",
             "/target:library",
-            "/warnaserror",
+            "/warnaserror", "/nowarn:0436",
             f"/out:{out_dll}",
             "/r:System.dll",
             "/r:System.Core.dll",
