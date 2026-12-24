@@ -6,6 +6,8 @@
   python -m edgelab forja local      una tanda corta en esta máquina
 
 Todo lo que produce vive fuera del repositorio, en EDGELAB_FORJA (por defecto E:/EdgeLab-turnos/forja). `config.json` de esa carpeta trae las cuentas y límites.
+
+K68: excluye — no lee precios: sólo mira qué archivos M1 hay en cada depósito. Los lee `datos.py`.
 """
 from __future__ import annotations
 

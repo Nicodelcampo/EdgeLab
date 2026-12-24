@@ -1,7 +1,8 @@
 """Velas de 5 minutos por sesión CME [sesión, 276, OHLCV] desde los parquet M1. Nada desde 2026-09-30 22:00 UTC.
 
-K68: los precios son sin ajustar. Los resultados se miden dentro de una sesión, así que el salto de contrato nunca entra en una ganancia; los niveles y
-factores de ayer sí pueden quedar corridos los días de cambio de contrato (unos cuatro por año).
+K68: intrasesión — precios sin ajustar; ninguna operación cruza la reapertura de las 18:00 de Nueva York. Dos límites: la ventana ASIA (19:00 a 01:30)
+puede contener el empalme de NT8 (22:00–23:00) y meter ese salto en una ganancia las noches de cambio de contrato; y los niveles y factores de ayer
+pueden quedar corridos en esas fechas.
 """
 from __future__ import annotations
 
