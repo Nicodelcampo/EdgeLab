@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
+  - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
+  - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
+  - Siguiente: Congelar con la señal promediada de varias ventanas y medir qué agrega sobre PANICO e IBS antes de papel
+  - Evidencia: `docs/research/intradia_nuevas_indices_20261224/EXPLORACION.md`
+- **Gas natural: el movimiento de 14:30 a 16:55 mayor que 0,8 desvíos sigue de 18:30 a 14:25** (`F-GAS-SIGUE-TRAS-LIQUIDACION`, 2026-12-24, AGENTES_INTRADIA_20261224)
+  - Efecto: Neto +0,075 ATR, t 3,0, 5 ops/mes; rehecho desde el minuto crudo +0,052, t 2,2; p corregido por las 17 ideas cerca de 0,25. No aparece en cobre, bonos, euro ni libra
+  - Dónde: DESC A5, unas 290 variantes y una malla de 2.430 celdas; REP y HOLDOUT sin abrir
+  - Siguiente: Medir el spread de las 18:30 y el costo de un contrato chico; no gastar REP
+  - Evidencia: `docs/research/intradia_nuevas_otras_clases_20261224/EXPLORACION.md`
 - **T+R+Z con un cuarto del riesgo en reglas propias pesadas por ventaja contraida** (`F-CARTERA-TRZ-MAS-REGLAS-PROPIAS`, 2026-12-23, opus_20261223)
   - Efecto: Corrige un promedio diario que miraba el futuro: la cartera de las 35 reglas da Sharpe 2,96, no 3,73, y no mejora a T+R+Z (3,36). T+R+Z con 25 % de propias 3,55, con 50 % 3,19; propias solas 1,18, correlacion 0,02. Inflado: las reglas se eligieron o disenaron con esta historia
   - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
@@ -1630,7 +1640,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (215)
+## NO_REPETIR (217)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1674,6 +1684,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 2016-2026; REP y HOLDOUT sin abrir
   - Siguiente: No insistir con la seleccion por pais; sigue aparte la regla del dolar segun el S&P
   - Evidencia: `docs/research/fx_fin_de_mes_paises_20261224/EXPLORACION.md`
+- **Filtros nuevos de ruptura y de día sobre el ORB de NQ con contexto: volumen, rango, otros índices, datos macro, niveles previos, puntaje continuo** (`F-ORB-CONTEXTO-SENAL-NO-MEJORA`, 2026-12-24, AGENTES_INTRADIA_20261224)
+  - Efecto: Unas 440 variantes: 2 de 167 filtros suben el Sharpe (p corregido 0,57). Tamaño por ayer + noche + empuje: 2,62 a 2,94, p 0,12, pista débil. 2008-2017 pierde sobre todo por costo; planear con unos 0,06 R
+  - Dónde: DESC A5; REP ya gastada, HOLDOUT sin abrir
+  - Siguiente: Papel con la regla congelada; anotar el puntaje sin cambiar tamaño
+  - Evidencia: `docs/research/orb_senal_20261224/EXPLORACION.md`
+- **Sumar ES, YM, RTY o EMD al ORB de NQ con contexto, elegir índice por fuerza u orden de ruptura, u ORB con reloj propio en crudo, oro y bonos** (`F-ORB-CONTEXTO-CANASTA-NO-DIVERSIFICA`, 2026-12-24, AGENTES_INTRADIA_20261224)
+  - Efecto: Unas 110 variantes: NQ solo 2,67 de Sharpe, NQ+ES 1,93, cuatro índices 1,33; 71-87 % de los días van al mismo lado. Con BTC/ETH 2,39 contra 2,32 (p 0,35). Crudo, oro y bonos no pagan el costo
+  - Dónde: DESC A5
+  - Siguiente: NQ solo en papel; DAX 09:00 sólo si se mide su costo real
+  - Evidencia: `docs/research/orb_canasta_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5
