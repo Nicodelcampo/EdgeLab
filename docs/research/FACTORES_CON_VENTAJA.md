@@ -1225,7 +1225,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (82)
+## EN_SEGUIMIENTO (83)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1244,6 +1244,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: Papel junto al combo; la lectura de REP la decide Nico
   - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
+- **La devolución de 15:30 a 15:50 en índices, medida contra PANICO e IBS_US2** (`F-DEVUELVE-CIERRE-AGREGA-POCO-SOBRE-PANICO`, 2026-12-24, DEVUELVE_VS_PANICO_20261224)
+  - Efecto: Conserva 67 % de la ganancia descontadas las dos (t 1,9); sin sus días queda +0,042 ATR neto, t 1,4; cartera pareja 0,77 a 0,95 de Sharpe, p 0,06. En días de PANICO la señal separa +0,202 de +0,028 al operar sólo de día
+  - Dónde: NQ, ES, YM y RTY, DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel con la señal promediada, marcando los días de PANICO; no gastar REP ni sumar riesgo como apuesta separada
+  - Evidencia: `docs/research/devuelve_vs_panico_20261224/EXPLORACION.md`
 - **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
   - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
   - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
