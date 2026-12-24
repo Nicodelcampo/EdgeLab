@@ -1215,7 +1215,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (81)
+## EN_SEGUIMIENTO (82)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1229,6 +1229,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Binance USDT-M, monedas operables en Bybit, DESC 2022–2026
   - Siguiente: Usar tope por moneda en papel para limitar el daño; no esperar que mejore la ventaja
   - Evidencia: `docs/research/cripto_tope_moneda_20261224/EXPLORACION.md`
+- **CRIPTO_COMBO con la ruptura de Nueva York en BTC y ETH, riesgo 2 a 1** (`F-COMBO-MAS-RUPTURA-NY`, 2026-12-24, CRIPTO_CANASTAS_20261224)
+  - Efecto: Sharpe 1,46 a 1,90 (sin 2026: 0,72 a 1,36), correlacion -0,04, p de no mejorar 0,056; la ruptura se eligio en los mismos datos
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel junto al combo; la lectura de REP la decide Nico
+  - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
 - **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
   - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
   - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
@@ -1625,7 +1630,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (212)
+## NO_REPETIR (214)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1654,6 +1659,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES y NQ, DESC, 483 a 539 noches
   - Siguiente: No repetir con el signo por minuto; sólo con volumen real por lado. La caída de precio, en hora vecina, ya es pista en F-POSCIERRE-NOCHE-INDICES
   - Evidencia: `docs/research/desequilibrio_cierre_20261224/EXPLORACION.md`
+- **PANICO de indices llevado a BTC y ETH, solo o contra una venta de altcoins** (`F-PANICO-EN-CRIPTO-NO`, 2026-12-24, CRIPTO_CANASTAS_20261224)
+  - Efecto: BTC/ETH +44 pb netos, t 0,8, 65 dias, 4 pb sin los 3 mejores; el miedo no agrega sobre la caida sola; contra altcoins -25 pb
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No insistir con esta forma
+  - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
+- **14 reglas de gestion sobre CRIPTO_COMBO: volatilidad pareja, freno por perdida, regimen de BTC, corte o cobro por moneda, beta cero, una sola pata con cobertura** (`F-CRIPTO-GESTION-CANASTA-NO-MEJORA`, 2026-12-24, CRIPTO_CANASTAS_20261224)
+  - Efecto: Base 1,29; la mejor 1,52 (cortar moneda a -15 %), p placebo 0,25; ninguna supera a la suerte. Cobrar a +30 % la hunde a 0,17
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No agregar reglas de gestion; sumar otra fuente de ganancia
+  - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5
