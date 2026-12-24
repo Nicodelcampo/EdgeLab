@@ -5,6 +5,8 @@ Fuente:
   1) Si existe `data/m1nt8/cboe_volatility_daily.parquet`, lo lee directamente.
   2) Si no, descarga los CSV oficiales historicos de CBOE (`VIX_History.csv`, `VXN_History.csv`, `VIX9D_History.csv`).
 
+  Con `--bajar` va directo a CBOE aunque exista el parquet: es lo que usa a diario `EdgeLabOrbContexto` en papel.
+
 Salida:
   `C:\\Users\\Usuario\\Documents\\NinjaTrader 8\\EdgeLab\\datos\\cboe_vol_diario.csv`
   con columnas: `fecha,vix_close,vxn_close,vix9d_close` (YYYY-MM-DD).
@@ -44,8 +46,8 @@ def _fetch_cboe_series(name: str, url: str) -> pd.Series:
     return s[~s.index.duplicated(keep="last")].sort_index()
 
 
-def build_cboe_df() -> pd.DataFrame:
-    if PARQUET_LOCAL.exists():
+def build_cboe_df(bajar: bool = False) -> pd.DataFrame:
+    if PARQUET_LOCAL.exists() and not bajar:
         df = pd.read_parquet(PARQUET_LOCAL)[["vix_close", "vxn_close", "vix9d_close"]].copy()
         df.index = pd.to_datetime(df.index).normalize()
         df = df.sort_index()
@@ -57,12 +59,16 @@ def build_cboe_df() -> pd.DataFrame:
     return df
 
 
-def main() -> int:
-    df = build_cboe_df()
+def main(argv: list[str] | None = None) -> int:
+    bajar = "--bajar" in (sys.argv[1:] if argv is None else argv)
+    df = build_cboe_df(bajar)
     NT8_OUT.parent.mkdir(parents=True, exist_ok=True)
     out = df.copy()
     out.insert(0, "fecha", out.index.strftime("%Y-%m-%d"))
     out.to_csv(NT8_OUT, index=False, float_format="%.4f")
+    if bajar:                                             # datos de hoy para operar en papel: ni al repo ni a la pantalla
+        print(f"VIX al día en {NT8_OUT}: {len(out)} filas, última {out['fecha'].iloc[-1]}")
+        return 0
 
     meta = {
         "path": str(NT8_OUT),

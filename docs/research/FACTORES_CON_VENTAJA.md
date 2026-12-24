@@ -655,7 +655,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (95)
+## PALANCA_DE_DISENO (96)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: voto_reglas_debiles_20261223 y forja_20261223
   - Siguiente: Modo conjunto en la forja
   - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Costo sobre ATR por mercado como primer filtro de una idea intradía** (`F-COSTO-PARED-INTRADIA-FUERA-DE-NQ`, 2026-12-23, MERCADOS_Y_HORAS_COSTO_20261223)
+  - Efecto: Costo NQ 0,006 ATR contra 0,011 a 0,092 en los otros 15. Lo que aparece en bruto (ORB con contexto, repetición por hora t 4,0, reversión de 5 días en tramos de 3 h) vale 0,0005 a 0,02 ATR y fuera de NQ casi nunca paga
+  - Dónde: 16 futuros, DESC A5 2008-2026
+  - Siguiente: Intradía sólo NQ salvo que el bruto esperado supere dos veces el costo; en otros mercados, operaciones de varios días
+  - Evidencia: `docs/research/mercados_y_horas_costo_20261223/EXPLORACION.md`
 - **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
   - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
   - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
