@@ -3716,6 +3716,60 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "CRIPTO_ID17_VOL_RATIO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "REP confirmatorio cripto_id17_vol_ratio_20261220",
+     "p": 0.592,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "MACRO_INTRADIA_LIMPIA7P": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "REP confirmatorio macro_intradia_limpia7p_20261220",
+     "p": 0.248,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "S2I_CAIDA_PREVIA_REP": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "REP confirmatorio s2i_caida_previa_rep_20261220 (m=2)",
+     "p": 0.098,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7000,6 +7054,39 @@
    "t": 1,
    "familia": "SOM_SIN_TRAIL_REP",
    "run_id": "REP_20261212"
+  },
+  "CRIPTO_ID17_VOL_RATIO::cripto_id17_vol_ratio_20261220": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.592,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CRIPTO_ID17_VOL_RATIO",
+   "run_id": "cripto_id17_vol_ratio_20261220",
+   "reservada": true
+  },
+  "MACRO_INTRADIA_LIMPIA7P::macro_intradia_limpia7p_20261220": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.248,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "MACRO_INTRADIA_LIMPIA7P",
+   "run_id": "macro_intradia_limpia7p_20261220",
+   "reservada": true
+  },
+  "S2I_CAIDA_PREVIA_REP::s2i_caida_previa_rep_20261220": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.098,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 2,
+   "t": 1,
+   "familia": "S2I_CAIDA_PREVIA_REP",
+   "run_id": "s2i_caida_previa_rep_20261220",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7489,6 +7576,60 @@
    "t": 2,
    "nivel": 0.003607974489558189,
    "resuelta": false
+  },
+  "CRIPTO_ID17_VOL_RATIO::cripto_id17_vol_ratio_20261220": {
+   "familia": "CRIPTO_ID17_VOL_RATIO",
+   "reserva_id": "cripto_id17_vol_ratio_20261220",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.592,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CRIPTO_ID17_VOL_RATIO",
+    "run_id": "cripto_id17_vol_ratio_20261220",
+    "reservada": true
+   }
+  },
+  "MACRO_INTRADIA_LIMPIA7P::macro_intradia_limpia7p_20261220": {
+   "familia": "MACRO_INTRADIA_LIMPIA7P",
+   "reserva_id": "macro_intradia_limpia7p_20261220",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.248,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "MACRO_INTRADIA_LIMPIA7P",
+    "run_id": "macro_intradia_limpia7p_20261220",
+    "reservada": true
+   }
+  },
+  "S2I_CAIDA_PREVIA_REP::s2i_caida_previa_rep_20261220": {
+   "familia": "S2I_CAIDA_PREVIA_REP",
+   "reserva_id": "s2i_caida_previa_rep_20261220",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.098,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 2,
+    "t": 1,
+    "familia": "S2I_CAIDA_PREVIA_REP",
+    "run_id": "s2i_caida_previa_rep_20261220",
+    "reservada": true
+   }
   }
  }
 }

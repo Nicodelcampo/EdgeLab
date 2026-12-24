@@ -28,6 +28,7 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 3 | `bridge-kernels` | Barras, footprint e indicadores (paridad con NT8) | core | Construye barras y footprint canonicos, kernels de indicadores en Python y verifica paridad contra los oraculos de NT8. | data-custody, sessions | `docs/nt8_indicator_parity_contract.md` | `tests/bridge` |
 | 4 | `banco-eventos` | Banco de eventos | experimental | Estructura central para probar muchos experimentos sobre una tabla de eventos: especificación JSON, partición honesta A/B por semanas, exploración libre en A (celdas de 1 y 2 rasgos y modelo aditivo), k hipótesis congeladas y probadas en B con BH, calibración contra permutaciones, libro de usos de B y recomendaciones. | research, funnel, holdout | `docs/research/BANCO_DE_EVENTOS.md` | `tests/research/test_banco_eventos.py` |
 | 4 | `cadena-de-corrida` | Cadena estándar de una corrida (tablas de eventos) | experimental | Motor único de ejecuciones tick a tick calibrado, contrato de familia como tabla de eventos, kernel genérico, preflight completo, lanzador/traída, análisis exploratorio con nulo de la búsqueda, congelado con hash, confirmación única, holdout exploratorio, curva de capital, antecedentes y presupuesto de datos, cierre. | research, funnel, holdout | `docs/research/CADENA_DE_CORRIDA.md` | `tests/research/test_ejecucion.py`, `tests/research/test_tablas.py`, `tests/test_dependencias_lock.py`, `tests/test_parametros_por_defecto.py` |
+| 4 | `calendario-fomc` | Calendario FOMC unico | experimental | Fuente unica de los anuncios programados del FOMC con su hora de Nueva York; corrige las columnas FOMC del calendario de eventos (K73). | - | `config/errores_afectados.json` | `tests/test_calendario_fomc.py` |
 | 4 | `context` | Contexto causal | experimental | Constructores de contexto target-free (HMM, compuerta L2) para condicionar mediciones. | bridge-kernels, data-custody | `docs/research/PROTOCOLO_CONTEXTOS_L2_NQ_20260928.md` | `tests/research` |
 | 4 | `costos` | Costos de ejecucion canonicos y ventanas de noticias | experimental | Fuente unica de spread, comision y slippage por instrumento y escenario G3; falla cerrado si falta un componente medido (no transporta costos entre instrumentos). Calendario USD de alto impacto (minuto exacto en UTC, una fuente por fila) y filtro de operaciones que cruzan una ventana de noticia (regla de props y friccion; por defecto +-1 min, LucidDaily). | - | `docs/research/auditoria_embudo_20261022/AUDITORIA_EMBUDO_A_FONDO_20261022.md` | `tests/test_costos_canonicos.py`, `tests/test_noticias.py` |
 | 4 | `discovery` | Descubrimiento por familias (escaneo con nulo de máximo) | experimental | Barrido de familias de features con nulo de máximo por sesión (CPU/GPU), réplica cronológica D0/D1 y D2 sellado. | stats, funnel | `edgelab/discovery/README.md` | `tests/test_discovery.py` |
@@ -49,14 +50,20 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 6 | `component-registry` | Registro de componentes (linea main) | legacy | Catalogo previo de 17 componentes con chequeo de navegacion offline (PASS_NAVIGATION_ONLY). Lo supera config/modules.json como registro canonico; se conserva por sus pruebas de navegacion. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 6 | `edge-brain` | Memoria de investigacion (Edge Brain) | experimental | Hipocampo, ledger de resultados, invalidaciones, elegibilidad, cobertura y memoria de episodios: evita repetir lo muerto y conserva el linaje. | research | `docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md` | `tests` |
 | 6 | `edge-factory` | Fabrica de hipotesis | experimental | Orquestador y esquemas para generar y registrar hipotesis con justificacion economica y condicion de refutacion. | edge-brain, config-core | `docs/HIPOTESIS_PENDIENTES.md` | `tests` |
+| 6 | `edgelab-cripto-id17` | Campaña confirmatoria ID17 (cripto vol ratio XS) | experimental | Evalúa la regla congelada ID17 = log(qvol_7d/qvol_30d)*sign(ret_7d) dollar-neutral >= $50M/d en DESC y una lectura única en REP reservada en LibroLord. | research, edgelab-sdk | `docs/research/cripto_id17_vol_ratio_20261220/PREREGISTRO.md` | `tests/research/test_cripto_id17_vol_ratio.py` |
 | 6 | `edgelab-encaje-ideas` | Encaje con las necesidades de Nico y contexto para proponer ideas | experimental | Antes de diseñar: compara cuenta, operaciones por mes, operaciones en REP y bruto necesario contra config/necesidades.json; exige la línea «Encaje:» en los pre-registros y arma el contexto (necesidades, NO_REPETIR, vivo, costo de hoy) para el proponente o un deep research externo. | edgelab-sdk | `docs/research/CONTEXTO_PARA_PROPONER.md` | `tests/test_encaje.py`, `tests/test_triage_ideas.py` |
 | 6 | `edgelab-lente-direccional` | Lente direccional | experimental | Mide un catálogo fijo de entradas técnicas en la dirección de una señal con ventaja contra la entrada base, por diferencia pareada | edgelab-sdk | `docs/research/ibs_lente_direccional_20261217/PREREGISTRO.md` | `tests/research/test_lente_direccional.py` |
 | 6 | `edgelab-m1-history` | Descarga NT8 por contrato a parquet M1 canónico | experimental | Convierte E:/DatosNT8/m1_history/<SYM>_MM-AA/*.m1.utc.csv (hora de cierre) en data/m1nt8/<SYM>_M1_nonadj_utc.parquet: contrato líder con roll 8 días antes del tercer viernes, índice a la apertura y sin la sesión sellada. | edgelab-sdk | `edgelab/research/m1_history.py` | `tests/test_m1_history.py` |
+| 6 | `edgelab-macro-a-intradia` | Frente Macro → Intradía Prop | experimental | Descompone ventajas macro/swing en sub-ventanas intradía (< 16:40 ET) midiendo bruto/costo, placebo pareado, MAE intradía en USD y viabilidad en cuentas LucidFlex EOD. | research, edgelab-sdk | `docs/SDK_QUICKSTART.md` | `tests/research/test_macro_a_intradia.py` |
+| 6 | `edgelab-macro-intradia-limpia7p` | Macro a Intradia limpia 7 patas | experimental | Evalua en edge puro (DESC y lectura unica confirmatoria REP con LibroLord) la cartera congelada de 7 patas intradia disjuntas (< 16:40 ET) con stop barra-a-barra M1 de $150/micro y placebo de fechas permutadas. | edgelab-sdk | `docs/research/macro_intradia_limpia7p_20261220/PREREGISTRO.md` | `tests/research/test_macro_intradia_limpia7p.py` |
+| 6 | `edgelab-research-index` | Índice FTS5 anti-amnesia y guarda PreToolUse | core | Construye, audita y consulta docs/research/research_index.sqlite (FTS5/BM25 sobre md, json, factores, trials y ramas, excluyendo rutas selladas) y aplica bloqueo fail-closed PreToolUse. | research | `docs/SDK_QUICKSTART.md` | `tests/research/test_research_index.py`, `tests/test_hygiene_guards.py` |
+| 6 | `edgelab-s2i-caida-previa` | Campana REP S2I caida previa | experimental | Evalua en lectura unica confirmatoria REP (m=2 en LibroLord) la hipotesis causal de caida/retroceso previo en IBS_US (CME_FULL lim025) y C2_VZ (LONDON Asia roja vs verde), mas diagnosticos secundarios PRE_FOMC y canasta 2P. | edgelab-s2i-protocolo | `docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md` | `tests/research/test_s2i_caida_previa_rep.py` |
+| 6 | `edgelab-s2i-protocolo` | Protocolo estandar Swing a Intradia (S2I) | experimental | Aplica de forma uniforme y fail-closed las compuertas G1..G4 (costos 0 alpha, anatomia horaria bruta, stop homogeneo en ATR20 con roll ajustado K68, placebo de fechas y estabilidad anual) para convertir edges swing en reglas intradia prop. | edgelab-sdk | `edgelab/research/s2i_protocolo.py` | `tests/research/test_s2i_protocolo.py` |
 | 6 | `edgelab-sdk` | SDK unificado de research, costos/swap y gobernanza | core | Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros. | config-core, research | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py`, `tests/test_cierre_campana.py`, `tests/test_regla_fija.py` |
 | 6 | `governance` | Gobernanza y documentacion | core | North Star, protocolo de documentacion, registro de edges, canal auditor, contratos de validacion y compuertas de holdout. Define las reglas; ningun modulo las sobrescribe. | - | `docs/DOCUMENTATION_PROTOCOL.md` | `tests/test_north_star_hash.py` |
 | 7 | `agent-bridge` | Puente multi-IA (Drive/Kaggle) | experimental | Permite que agentes sin red o sin datos (Gemini, Notion) pidan lecturas y kernels a la PC local por una carpeta de Drive, con politica de acciones permitidas y parches solo para revision. | kaggle-custody | `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` | `tests/bridge` |
 | 7 | `autopilot` | Agente autonomo (autopilot) | experimental | Ciclo autonomo: paquete de contexto y lentes para el proponente, roles LLM aislados, criterio de friccion, promocion automatica con pre-registro committeado, ejecucion en Kaggle, sala de Chaski y mejora recursiva acotada. No promueve edges: lanza y registra corridas. Biblioteca trazable del proyecto, doble revisión, auditor post-corrida y abogado del diablo. | kaggle-custody, research | `docs/autopilot/ARQUITECTURA_MULTIAGENTE.md` | `tests/test_autopilot.py`, `tests/test_autopilot_promocion.py`, `tests/test_autopilot_contexto_mejora.py`, `tests/test_autopilot_roles.py`, `tests/test_autopilot_sala.py`, `tests/test_autopilot_conocimiento.py`, `tests/test_autopilot_auditoria.py`, `tests/test_autopilot_pedidos.py`, `tests/test_autopilot_holdout_apertura.py`, `tests/test_autopilot_escalera.py` |
-| 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos doctor-datos, nueva-campana, bloquear y auditar sobre edgelab.sdk. | edgelab-sdk | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
+| 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos inicio, buscar, indexar-investigacion, encaje, contexto-ideas, triage, m1-a-parquet, puerta, movimiento, potencia, cerrar, cuenta, doctor-datos, nueva-campana, bloquear, auditar y recursos sobre edgelab.sdk. | edgelab-sdk, edgelab-research-index | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
 | 7 | `edgelab-live-swing` | Puente operativo en vivo Núcleo 3P (IBKR + SGOV + Lighter) | experimental | Evalúa señales congeladas IBS_US2, TEMPORADA_INTL4 y CRIPTO_COMBO, aplica frenos DD y emite boleta operativa sin swap. | edgelab-sdk | `docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md` | `tests/test_sdk_y_live_swing.py` |
 | 7 | `notion-workers` | Workers de Notion (linea main) | experimental | Integraciones de Notion (auditor y operaciones de investigacion). Traidos de main el 2026-10-14; el auditor de datos vive ademas en la rama feat/research-ops-supervisor-mvp. | - | `docs/research/INVENTARIO_LINEA_MAIN_20261014.md` | **sin tests** |
 | 7 | `viewer` | Visor | experimental | Visualizacion de barras, zonas y L2 para inspeccion humana. | bridge-kernels | `docs/research/VIEWER_UNIFICATION_PROPOSAL_20260921.md` | **sin tests** |
@@ -114,15 +121,24 @@ graph LR
   edge_brain --> research
   edge_factory --> edge_brain
   edge_factory --> config_core
+  edgelab_cripto_id17 --> research
+  edgelab_cripto_id17 --> edgelab_sdk
   edgelab_encaje_ideas --> edgelab_sdk
   edgelab_lente_direccional --> edgelab_sdk
   edgelab_m1_history --> edgelab_sdk
+  edgelab_macro_a_intradia --> research
+  edgelab_macro_a_intradia --> edgelab_sdk
+  edgelab_macro_intradia_limpia7p --> edgelab_sdk
+  edgelab_research_index --> research
+  edgelab_s2i_caida_previa --> edgelab_s2i_protocolo
+  edgelab_s2i_protocolo --> edgelab_sdk
   edgelab_sdk --> config_core
   edgelab_sdk --> research
   agent_bridge --> kaggle_custody
   autopilot --> kaggle_custody
   autopilot --> research
   edgelab_cli_workflow --> edgelab_sdk
+  edgelab_cli_workflow --> edgelab_research_index
   edgelab_live_swing --> edgelab_sdk
   viewer --> bridge_kernels
 ```
@@ -142,6 +158,7 @@ graph LR
 - **bridge-kernels** — entra: ticks, oraculos NT8; sale: barras, zonas, reportes de paridad.
 - **banco-eventos** — entra: tablas de eventos de los generadores (GENERADORES), docs/research/banco_eventos/specs/*.json; sale: HIPOTESIS_CONGELADAS.json, RESULTADO.json, RECOMENDACIONES.md, USOS.jsonl, entradas en TRIAL_REGISTRY_GLOBAL.jsonl.
 - **cadena-de-corrida** — entra: módulo de familia con el contrato de edgelab/research/tablas.py, ticks del release y de Dukascopy (fuentes_ticks); sale: TABLA_<NOMBRE>_<fuente>_<desde>_<hasta>.csv.gz/json, EXPLORACION.md/json, CONGELADAS_*.json, RESULTADO_CONFIRMACION_*.md/json, CURVA_*.svg, docs/research/tablas/LANZADAS.jsonl.
+- **calendario-fomc** — entra: config/calendarios/fomc.json; sale: anuncios, sesiones previas y columnas corregidas.
 - **context** — entra: barras, L2; sale: etiquetas de contexto.
 - **costos** — entra: REFERENCIA_COSTOS_PROPS_BROKERS_20261014.md, config/noticias/crudo (BLS, BEA, Census, Fed, ISM, ForexFactory); sale: friccion por viaje en ticks/puntos/USD, ventanas de noticia bloqueadas y mascara por operacion o por minuto.
 - **discovery** — entra: arrays por sesión; sale: resultados de escaneo.
@@ -163,9 +180,15 @@ graph LR
 - **component-registry** — entra: arbol del repo; sale: PASS_NAVIGATION_ONLY.
 - **edge-brain** — entra: actas, resultados; sale: linaje, invalidaciones, elegibilidad.
 - **edge-factory** — entra: ideas, especificaciones de instrumento; sale: hipotesis registradas.
+- **edgelab-cripto-id17** — entra: data/crypto_binance_pit_4h, funding_1d_panel_pre20261001.parquet; sale: docs/research/cripto_id17_vol_ratio_20261220/RESULTADO.json, SERIES_DESC_REP.csv.gz.
 - **edgelab-encaje-ideas** — entra: config/necesidades.json, docs/research/FACTORES.jsonl, data/m1nt8; sale: docs/research/CONTEXTO_PARA_PROPONER.md.
 - **edgelab-lente-direccional** — entra: velas M1 NT8, tabla de señal (d, clase, unidad_pb, bloque); sale: filas por sesión y entrada con R y R_base.
 - **edgelab-m1-history** — entra: E:/DatosNT8/m1_history; sale: data/m1nt8/<SYM>_M1_nonadj_utc.parquet.
+- **edgelab-macro-a-intradia** — entra: velas M1 NT8 (< 2026-10-01), señales macro causales lag-1, costos canónicos K33; sale: métricas DESC por sub-ventana y viabilidad prop EOD con MAE intradía.
+- **edgelab-macro-intradia-limpia7p** — entra: data/m1nt8/{RTY,NQ,YM,ES}_M1_nonadj_utc.parquet, data/m1nt8/cboe_volatility_daily.parquet, data/m1nt8/us_market_events_calendar_2006_2026.parquet; sale: RESULTADO.json, SERIES_DESC_REP.csv.gz, LIBRO_LORD.json.
+- **edgelab-research-index** — entra: docs/research/**, docs/research/FACTORES.jsonl, docs/research/TRIAL_REGISTRY_GLOBAL.jsonl, config/indices.json; sale: docs/research/research_index.sqlite, auditoría de carpetas huérfanas y preregistros abiertos.
+- **edgelab-s2i-caida-previa** — entra: data/m1nt8/{ES,NQ,YM,RTY}_M1_nonadj_utc.parquet, data/m1nt8/cboe_volatility_daily.parquet, data/m1nt8/us_market_events_calendar_2006_2026.parquet; sale: RESULTADO.json, SERIES_DESC_REP.csv.gz, LIBRO_LORD.json.
+- **edgelab-s2i-protocolo** — entra: data/m1nt8/*_M1_nonadj_utc.parquet, senales diarias causales por activo; sale: metricas G1..G4 en R homogeneo, series diarias 1x/2x.
 - **edgelab-sdk** — entra: data/m1nt8, config/costos/costos_canonicos.json, config/datasets_locales.json; sale: sesiones limpias, métricas estadísticas BH/IC90, preregistros y trial_shard.json.
 - **governance** — entra: decisiones de Nico; sale: reglas, estado vivo.
 - **agent-bridge** — entra: pedidos JSON; sale: respuestas JSON, snapshots de codigo.

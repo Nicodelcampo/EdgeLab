@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Medicion independiente de spreads Level-1 desde E:\\DatosNT8\\spread_no_equity.
+Aislamiento: solo lectura de E:\\DatosNT8 y E:\\EdgeLab-rev1206\\config\\costos\\costos_canonicos.json.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT_NT8 = Path(r"E:\DatosNT8\spread_no_equity")
+COSTOS_JSON = Path(r"E:\EdgeLab-rev1206\config\costos\costos_canonicos.json")
+OUT_JSON = Path(__file__).resolve().with_name("spreads_no_equity_20261217.json")
+
+MAPA = {
+    "ZN": "ZN_09-26",
+    "ZB": "ZB_09-26",
+    "SI": "SI_09-26",
+    "HG": "HG_09-26",
+    "CL": "CL_09-26",
+    "NG": "NG_09-26",
+}
+
+
+def stats_arr(arr: np.ndarray, mid: np.ndarray, tick_sz: float) -> dict:
+    if len(arr) == 0:
+        return dict(n=0)
+    sp_ticks = arr / tick_sz
+    bps = (arr / mid) * 1e4
+    return dict(
+        n=int(len(arr)),
+        spread_pts_media=round(float(arr.mean()), 6),
+        spread_pts_med=round(float(np.median(arr)), 6),
+        spread_ticks_media=round(float(sp_ticks.mean()), 3),
+        spread_ticks_med=round(float(np.median(sp_ticks)), 3),
+        spread_ticks_p75=round(float(np.percentile(sp_ticks, 75)), 3),
+        spread_ticks_p90=round(float(np.percentile(sp_ticks, 90)), 3),
+        spread_bps_media=round(float(bps.mean()), 3),
+        spread_bps_med=round(float(np.median(bps)), 3),
+    )
+
+
+def main() -> None:
+    cfg = json.loads(COSTOS_JSON.read_text(encoding="utf-8"))
+    inst_cfg = cfg["instrumentos"]
+    out = {}
+
+    for sym, folder in MAPA.items():
+        cdir = ROOT_NT8 / folder
+        files = sorted(cdir.glob("*.Last.utc.txt"))
+        assert len(files) > 0, f"Sin archivos en {cdir}"
+        fechas = [int(f.name.split(".")[0]) for f in files]
+        assert all(f < 20261001 for f in fechas), f"Fuga temporal >= 2026-10-01 en {sym}"
+
+        tick_sz = float(inst_cfg[sym]["tick_size"])
+        tick_val = float(inst_cfg[sym]["tick_value_usd"])
+
+        all_sp, all_mid, rth_mask_list = [], [], []
+        n_total = 0
+        n_crossed_or_zero = 0
+        n_outlier = 0
+        sesiones_ok = 0
+
+        for fp in files:
+            df = pd.read_csv(
+                fp,
+                sep=";",
+                header=None,
+                names=["ts", "last", "bid", "ask", "vol"],
+                usecols=[0, 2, 3],
+                dtype={"ts": str, "bid": float, "ask": float},
+            )
+            n_total += len(df)
+            if len(df) == 0:
+                continue
+            sesiones_ok += 1
+            bid = df["bid"].to_numpy(float)
+            ask = df["ask"].to_numpy(float)
+            valid = (bid > 0) & (ask > bid) & np.isfinite(bid) & np.isfinite(ask)
+            n_crossed_or_zero += int((~valid).sum())
+            sp = ask[valid] - bid[valid]
+            mid = 0.5 * (ask[valid] + bid[valid])
+
+            # Filtro de outliers absurdos (> 200 ticks) para no contaminar la media, pero lo reportamos aparte
+            clean = sp <= (200.0 * tick_sz)
+            n_outlier += int((~clean).sum())
+            sp = sp[clean]
+            mid = mid[clean]
+
+            # Parseo rapido HHMM UTC (verano EDT: 08:30-15:00 CT = 13:30-20:00 UTC)
+            hhmm = df["ts"].to_numpy()[valid][clean]
+            # formato: yyyyMMdd HHmmss fffffff -> chars 9..13 son HHmm
+            hh = np.fromiter((int(s[9:11]) for s in hhmm), dtype=np.int32, count=len(hhmm))
+            mm = np.fromiter((int(s[11:13]) for s in hhmm), dtype=np.int32, count=len(hhmm))
+            min_utc = hh * 60 + mm
+            is_rth = (min_utc >= 13 * 60 + 30) & (min_utc <= 20 * 60)
+
+            all_sp.append(sp)
+            all_mid.append(mid)
+            rth_mask_list.append(is_rth)
+
+        sp_cat = np.concatenate(all_sp)
+        mid_cat = np.concatenate(all_mid)
+        rth_cat = np.concatenate(rth_mask_list)
+
+        global_st = stats_arr(sp_cat, mid_cat, tick_sz)
+        rth_st = stats_arr(sp_cat[rth_cat], mid_cat[rth_cat], tick_sz)
+        eth_st = stats_arr(sp_cat[~rth_cat], mid_cat[~rth_cat], tick_sz)
+
+        spread_cfg = float(inst_cfg[sym]["spread_ticks"])
+        est_flag = bool(inst_cfg[sym].get("spread_estimado", False))
+        rth_mean_ticks = rth_st["spread_ticks_media"]
+        com_max = max(
+            v for k, v in inst_cfg[sym]["comision_rt_usd"].items() if k in cfg["firmas_que_admiten_algoritmos"]
+        )
+        com_ticks = com_max / tick_val
+        fric_base_ticks = rth_mean_ticks + com_ticks + 2.0
+
+        out[sym] = dict(
+            contrato=folder.replace("_", " "),
+            archivos=len(files),
+            sesiones_con_datos=sesiones_ok,
+            fecha_min=min(fechas),
+            fecha_max=max(fechas),
+            ticks_totales=n_total,
+            ticks_invalidos_o_zero=n_crossed_or_zero,
+            ticks_outlier_gt_200t=n_outlier,
+            tick_size=tick_sz,
+            tick_value_usd=tick_val,
+            costos_canonicos_actual=dict(spread_ticks=spread_cfg, spread_estimado=est_flag),
+            global_24h=global_st,
+            rth_0830_1500_ct=rth_st,
+            eth_fuera_rth=eth_st,
+            friccion_rt_base_rth=dict(
+                spread_ticks=round(rth_mean_ticks, 3),
+                comision_max_ticks=round(com_ticks, 3),
+                slippage_base_ticks=2.0,
+                total_rt_ticks=round(fric_base_ticks, 3),
+                total_rt_puntos=round(fric_base_ticks * tick_sz, 6),
+                total_rt_usd=round(fric_base_ticks * tick_val, 2),
+                total_rt_bps=round((fric_base_ticks * tick_sz / float(np.median(mid_cat))) * 1e4, 2),
+            ),
+        )
+
+    OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

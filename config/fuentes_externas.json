@@ -1,0 +1,9 @@
+{
+ "_doc": "Dónde escriben los agentes fuera del repo. `python -m edgelab sueltos` avisa qué informe quedó ahí sin registrar y `--absorber` lo trae. Los worktrees de git se revisan solos.",
+ "desde": "2026-12-15",
+ "fuentes": {
+  "antigravity": {"informes": "~/.gemini/antigravity/brain/*/*.md", "contiene": "edgelab|\\bDESC\\b.*\\bSharpe\\b", "ignorar": ["task.md", "implementation_plan.md", "walkthrough.md"]}
+ },
+ "max_bytes_adjunto": 300000,
+ "no_absorber": {}
+}

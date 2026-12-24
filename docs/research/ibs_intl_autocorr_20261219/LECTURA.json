@@ -1,0 +1,64 @@
+{
+ "titulo": "El interruptor de autocorrelación negativa no rescata IBS en índices internacionales: neto ≈ 0 en DESC, ganaba hasta 2021 y pierde desde 2022",
+ "fecha": "2026-12-19",
+ "campania": "IBS_INTL_AUTOCORR_20261219",
+ "familia": "IBS_INTL_AUTOCORR",
+ "veredicto": "{{veredicto}}: la canasta de 6 CFD con autocorrelación negativa deja {{DESC/IBS_INTL6_AC_NEG/neto}} R por operación en DESC (bruto {{DESC/IBS_INTL6_AC_NEG/bruto}}, costo {{DESC/IBS_INTL6_AC_NEG/costo}}; t mensual {{DESC/IBS_INTL6_AC_NEG/t_mes}}). REP queda sin leer.",
+ "gana": "No. Neto prácticamente cero y negativo con costo adverso.",
+ "de_donde": "El interruptor no separa: la misma operación con autocorrelación ≥ 0 rinde parecido (p placebo {{DESC/IBS_INTL6_AC_NEG/p_placebo}}). Por época, 2015–2021 ganaba (+0,15 R, t 1,36) y 2022–2026 pierde (−0,08 R): el nulo internacional parece de régimen reciente, no de mezclar regímenes de autocorrelación.",
+ "tablas": [
+  {
+   "titulo": "DESC (R por operación; 1 R = desvío de 120 sesiones del tramo)",
+   "encabezado": [
+    "Ops",
+    "Ops/mes",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "{{DESC/IBS_INTL6_AC_NEG/ops}}",
+     "{{DESC/IBS_INTL6_AC_NEG/ops_mes}}",
+     "{{DESC/IBS_INTL6_AC_NEG/bruto}}",
+     "{{DESC/IBS_INTL6_AC_NEG/costo}}",
+     "{{DESC/IBS_INTL6_AC_NEG/neto}}",
+     "{{DESC/IBS_INTL6_AC_NEG/neto_adverso}}",
+     "{{DESC/IBS_INTL6_AC_NEG/t_mes}}",
+     "{{DESC/IBS_INTL6_AC_NEG/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La autocorrelación diaria de 252 días no ordena dónde paga IBS fuera de EE. UU.",
+  "IBS en índices internacionales dejó de pagar desde 2022 en DESC."
+ ],
+ "limites": [
+  "DESC no virgen: ya se conocía el resultado sin interruptor (ibs_rth_intl_motor_20261219).",
+  "Spread de Dukascopy como costo; entrada a la apertura, no retroceso."
+ ],
+ "frecuencia": "{{DESC/IBS_INTL6_AC_NEG/ops_mes}} operaciones por mes en la canasta.",
+ "diagnostico": "interruptor y umbral fijados en el pre-registro; una sola prueba.",
+ "k68": "excluye — pares no contiguos fuera.",
+ "herramientas": [
+  "tools/ibs_intl_autocorr_20261219.py"
+ ],
+ "factor": {
+  "id": "F-IBS-INTL-AUTOCORR-NO",
+  "estado": "NO_REPETIR",
+  "donde": "DAX, CAC, FTSE, Nikkei, ASX, Hang Seng (CFD), sesión local siguiente",
+  "factor": "IBS < 0,10 filtrado por autocorrelación diaria de 252 días negativa",
+  "efecto": "neto {{DESC/IBS_INTL6_AC_NEG/neto}} R en DESC; ganaba 2015–2021 y pierde 2022–2026; NO_PASA_DESC.",
+  "siguiente": "No repetir filtros de régimen de autocorrelación sobre IBS internacional; si vuelve, con otra entrada (retroceso) y su propio pre-registro."
+ },
+ "episodios": "No aplica: no nominada.",
+ "medido": "IBS internacional con interruptor de autocorrelación negativa: no paga.",
+ "no_medido": [
+  "Entrada de retroceso en los CFD internacionales.",
+  "Interruptor sobre IBS de EE. UU. (ya confirmado sin él)."
+ ]
+}

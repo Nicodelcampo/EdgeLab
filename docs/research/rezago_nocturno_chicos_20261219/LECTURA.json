@@ -1,0 +1,78 @@
+{
+ "titulo": "El rezago nocturno de los índices chicos no paga: EMD se pone al día apenas (bruto 0,11 R) y el costo es seis veces mayor; RTY casi no se rezaga",
+ "fecha": "2026-12-19",
+ "campania": "REZAGO_NOCTURNO_CHICOS_20261219",
+ "familia": "REZAGO_NOCTURNO",
+ "veredicto": "{{veredicto}}: EMD deja {{DESC/EMD_REZAGO/neto}} R neto por operación (bruto {{DESC/EMD_REZAGO/bruto}}, costo {{DESC/EMD_REZAGO/costo}}; t mensual {{DESC/EMD_REZAGO/t_mes}}) y RTY {{DESC/RTY_REZAGO/neto}} R. REP queda sin leer.",
+ "gana": "No. Las dos pierden en DESC; ninguna nominada.",
+ "de_donde": "El rezago existe en EMD (6,6 eventos por mes) y en 2008–2021 el chico se ponía al día algo (bruto 0,21–0,25 R), pero menos que el costo del contrato completo en 15 minutos; desde 2022 ni el bruto es positivo. No le gana a los impulsos donde el chico sí acompañó (p placebo {{DESC/EMD_REZAGO/p_placebo}}). RTY acompaña a ES casi siempre: 2,4 eventos por mes y bruto nulo.",
+ "tablas": [
+  {
+   "titulo": "DESC (R por operación; 1 R = desvío de 5 min de ES llevado a 15 min)",
+   "encabezado": [
+    "Regla",
+    "Ops",
+    "Ops/mes",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso",
+    "t mensual",
+    "p placebo"
+   ],
+   "filas": [
+    [
+     "EMD_REZAGO",
+     "{{DESC/EMD_REZAGO/ops}}",
+     "{{DESC/EMD_REZAGO/ops_mes}}",
+     "{{DESC/EMD_REZAGO/bruto}}",
+     "{{DESC/EMD_REZAGO/costo}}",
+     "{{DESC/EMD_REZAGO/neto}}",
+     "{{DESC/EMD_REZAGO/neto_adverso}}",
+     "{{DESC/EMD_REZAGO/t_mes}}",
+     "{{DESC/EMD_REZAGO/p_placebo}}"
+    ],
+    [
+     "RTY_REZAGO",
+     "{{DESC/RTY_REZAGO/ops}}",
+     "{{DESC/RTY_REZAGO/ops_mes}}",
+     "{{DESC/RTY_REZAGO/bruto}}",
+     "{{DESC/RTY_REZAGO/costo}}",
+     "{{DESC/RTY_REZAGO/neto}}",
+     "{{DESC/RTY_REZAGO/neto_adverso}}",
+     "{{DESC/RTY_REZAGO/t_mes}}",
+     "{{DESC/RTY_REZAGO/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El lead-lag por negociación fina existe en EMD de noche, pero el bruto de ponerse al día no cubre el costo de un contrato completo a 15 minutos.",
+  "RTY moderno no se rezaga de noche: acompaña a ES en la gran mayoría de los impulsos."
+ ],
+ "limites": [
+  "Costo del contrato completo (no hay micro MidCap con costo canónico).",
+  "Entrada y salida a la apertura de la primera vela real: en un mercado fino eso ya incluye parte del ajuste.",
+  "Umbrales fijos (3σ, mitad de beta, 15 min) sin grilla."
+ ],
+ "frecuencia": "EMD {{DESC/EMD_REZAGO/ops_mes}} operaciones por mes; RTY {{DESC/RTY_REZAGO/ops_mes}}.",
+ "diagnostico": "reglas congeladas sin grilla; conteo previo sin ganancias para fijar el encaje.",
+ "k68": "excluye — sesiones con empalme en cualquiera de los dos mercados afuera.",
+ "herramientas": [
+  "tools/rezago_nocturno_chicos_20261219.py"
+ ],
+ "factor": {
+  "id": "F-REZAGO-NOCTURNO-CHICOS-NO",
+  "estado": "NO_REPETIR",
+  "donde": "EMD y RTY contra ES, sesión nocturna 18:30–08:30 NY, 15 minutos",
+  "factor": "Continuación del rezago del índice chico tras un impulso de ES de 5 minutos (≥ 3σ) que el chico no acompaña",
+  "efecto": "EMD neto {{DESC/EMD_REZAGO/neto}} R (bruto {{DESC/EMD_REZAGO/bruto}}), RTY {{DESC/RTY_REZAGO/neto}} R; NO_PASA_DESC.",
+  "siguiente": "No repetir con contratos completos a 15 minutos. Lo único que cambiaría esto: ejecución pasiva en el chico o un rezago de mayor duración."
+ },
+ "episodios": "No aplica: no nominada.",
+ "medido": "Rezago nocturno de EMD y RTY frente a ES: existe en EMD pero no paga el costo; RTY casi no se rezaga.",
+ "no_medido": [
+  "Entrada pasiva (límite) en el chico.",
+  "Rezago entre Europa y EE. UU. en la madrugada."
+ ]
+}

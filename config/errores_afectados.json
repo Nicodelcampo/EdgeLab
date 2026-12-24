@@ -118,5 +118,36 @@
    "2026-12-09: Carril 2 re-medido con el roll ajustado en DESC+REP (verificación de K68): ver docs/research/carril2_20261119/K68_SENSIBILIDAD_20261209.md"
   ],
   "resuelto": "2026-12-09: declaración estricta en tests/test_k68_lectores_nonadj.py y preflight.errores_k68_preregistro"
+ },
+ "K73": {
+  "fecha": "2026-12-21",
+  "que": "las columnas FOMC de us_market_events_calendar_2006_2026.parquet traen reuniones no programadas (5 en is_fomc_day, 18 en is_fomc_statement_day), falta 2012-08-01 en is_fomc_day y 8 anuncios de 2011–2012 salieron a las 12:30, antes de la salida de 13:55; se conocía desde el 2026-11-28 y sólo se había corregido en tools/pre_fomc_limpio_20261127.py",
+  "afecta": [
+   "docs/research/s2i_caida_previa_rep_20261220",
+   "docs/research/macro_intradia_limpia7p_20261220",
+   "docs/research/m1_relval_eventos_20261127",
+   "docs/research/post_fomc_deriva_20261217",
+   "docs/research/catalogo_mecanismos_v5_20261208",
+   "docs/research/fabrica_primas_prop_v3_20261206",
+   "docs/research/ejecucion_y_tasas_20261214",
+   "docs/research/holdout_a6_prefomc_no_equity_20261214"
+  ],
+  "familias": [
+   "S2I_CAIDA_PREVIA_REP",
+   "MACRO_INTRADIA_LIMPIA7P"
+  ],
+  "resuelto": "2026-12-21: fuente única edgelab/calendario_fomc.py; sdk.datos.cargar_calendario_eventos corrige las columnas; tests/test_calendario_fomc.py impide leer la columna cruda",
+  "codigo": [
+   "edgelab/research/s2i_caida_previa_rep.py",
+   "edgelab/research/macro_intradia_limpia7p.py"
+  ],
+  "revisado_no_afecta": {
+   "dos_meses_tercero_20261208": "mide el método de elegir con dos meses y operar el tercero sobre 2.405 celdas; PRE_FOMC_D1 es un mecanismo más del pozo U2, que el propio pre-registro declara no apto por frecuencia"
+  },
+  "notas": [
+   "S2I y 7P remedidas: K73_SENSIBILIDAD.json en cada carpeta. PRE_FOMC intradía en DESC baja de Sharpe 0,59 (p 0,019) a 0,37 (p 0,104); en REP casi no cambia. La canasta 2P sigue como pista; el veredicto no cambia",
+   "las otras seis no se remidieron: sus cifras de FOMC no se citan sin remedirlas",
+   "flujos_macro_20261119, option_alpha_20261118, roboquant_20261118 y filtros_masivos_20261212 usan is_fomc_day sólo como filtro de exclusión o etiqueta de día macro (5 días de más y 1 de menos): efecto esperable chico, no medido"
+  ]
  }
 }

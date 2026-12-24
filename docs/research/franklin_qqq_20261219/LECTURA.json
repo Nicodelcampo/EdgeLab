@@ -1,0 +1,68 @@
+{
+ "titulo": "Franklin según la estructura de plazo de la volatilidad de QQQ: diferencia grande pero no distinguible de cero",
+ "fecha": "2026-12-21",
+ "campania": "FRANKLIN_QQQ_20261219",
+ "familia": "FRANKLIN",
+ "veredicto": "NO_PASA_DESC: con la estructura invertida Franklin rinde {{delta :.3f}} R más por operación, pero p {{p :.3f}} y p contra el placebo de fechas {{p_reloj :.3f}}; el criterio pedía ≤ 0,05 en los dos.",
+ "gana": "Sólo en apariencia: neto {{invertida/net :.3f}} R con estructura invertida (n {{invertida/n}}) y {{normal/net :.3f}} R con la normal (n {{normal/n}}).",
+ "de_donde": "No se puede atribuir a la estructura de plazo: rotar los regímenes dentro del año da diferencias iguales o mayores con p {{p_reloj :.3f}}.",
+ "tablas": [
+  {
+   "titulo": "DESC 2022–2025, en R por operación",
+   "encabezado": [
+    "Estructura",
+    "Ops",
+    "Días",
+    "Bruto",
+    "Costo",
+    "Neto",
+    "Neto adverso"
+   ],
+   "filas": [
+    [
+     "normal",
+     "{{normal/n}}",
+     "{{normal/dias}}",
+     "{{normal/g :.3f}}",
+     "{{normal/c :.3f}}",
+     "{{normal/net :.3f}}",
+     "{{normal/adv :.3f}}"
+    ],
+    [
+     "invertida",
+     "{{invertida/n}}",
+     "{{invertida/dias}}",
+     "{{invertida/g :.3f}}",
+     "{{invertida/c :.3f}}",
+     "{{invertida/net :.3f}}",
+     "{{invertida/adv :.3f}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El intervalo de 95 % de la diferencia va de {{ic/0 :.2f}} a {{ic/1 :.2f}} R: la muestra no alcanza para ver un efecto de este tamaño (el pre-registro estimaba un mínimo detectable de unas 0,37 desviaciones).",
+  "Con la estructura normal el neto es levemente negativo: no hay motivo para operar más esos días, tampoco prueba suficiente para vetarlos."
+ ],
+ "limites": [
+  "Familia ya expuesta: es exploración, no confirmación.",
+  "La cuarta entrada depende del precio de decisión de las 09:59, no de un llenado certificado.",
+  "El código de la corrida quedó sin commitear en el worktree astra-incremental; su sha256 está en `diagnostico_desc.json`."
+ ],
+ "frecuencia": "15,14 señales por mes entre los dos estados (soporte del pre-registro).",
+ "diagnostico": "una comparación fija, sin grilla: cero perillas elegidas.",
+ "k68": "excluye — sesión de empalme y siguiente afuera.",
+ "herramientas": [],
+ "factor": {
+  "id": "F-FRANKLIN-QQQ-PLAZO-IV",
+  "estado": "SIN_FACTOR",
+  "factor": "Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera",
+  "efecto": "DESC: invertida menos normal {{delta :.3f}} R (IC95 {{ic/0 :.2f}} a {{ic/1 :.2f}}), p {{p :.3f}}, p placebo {{p_reloj :.3f}}",
+  "donde": "franklin_qqq_20261219 (DESC 2022–2025)",
+  "siguiente": "No usar como filtro; anotar el estado en el forward de Franklin y volver a mirar sólo con datos nuevos."
+ },
+ "medido": "Franklin separado por la estructura de plazo de la volatilidad de QQQ: diferencia no distinguible de cero.",
+ "no_medido": [
+  "El mismo contraste en datos posteriores al forward de Franklin."
+ ]
+}

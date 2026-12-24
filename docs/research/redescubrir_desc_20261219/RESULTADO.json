@@ -1,0 +1,113 @@
+{
+ "veredicto": "NO_REDESCUBRE",
+ "DISENO": {
+  "dias": 499,
+  "hipotesis": 4272,
+  "unicas": 2790,
+  "controles": {
+   "IBS_COLA": {
+    "rango": 116,
+    "fechas": 74,
+    "jaccard": 0.73
+   },
+   "INICIO_MES": {
+    "rango": "no_representable",
+    "fechas": 34,
+    "jaccard": 0.43
+   },
+   "RUPTURA_LARGA": {
+    "rango": 123,
+    "fechas": 231,
+    "jaccard": 0.0
+   },
+   "RUPTURA_CORTA": {
+    "rango": 611,
+    "fechas": 191,
+    "jaccard": 0.0
+   }
+  }
+ },
+ "LECTURA": {
+  "dias": 494,
+  "pasan": 0,
+  "top1": {
+   "clave": "[570, 4, 1, 45]",
+   "meses": 28,
+   "fechas": 104,
+   "ops": 278,
+   "neto": -3.62,
+   "adverso": -5.46,
+   "exceso": -4.51,
+   "lado": 3.55,
+   "p": 0.534,
+   "p_max": 0.554,
+   "bh": 0.598,
+   "holm": 1.0,
+   "pasa": false
+  },
+  "top2": {
+   "clave": "[570, 5, 1, 7]",
+   "meses": 28,
+   "fechas": 195,
+   "ops": 521,
+   "neto": 3.52,
+   "adverso": 0.14,
+   "exceso": 1.38,
+   "lado": 26.97,
+   "p": 0.461,
+   "p_max": 0.478,
+   "bh": 0.598,
+   "holm": 1.0,
+   "pasa": false
+  },
+  "top3": {
+   "clave": "[570, 0, 1, 48]",
+   "meses": 28,
+   "fechas": 208,
+   "ops": 545,
+   "neto": 30.48,
+   "adverso": 26.94,
+   "exceso": 28.23,
+   "lado": 81.83,
+   "p": 0.305,
+   "p_max": 0.305,
+   "bh": 0.598,
+   "holm": 1.0,
+   "pasa": false
+  },
+  "top4": {
+   "clave": "[570, 4, 1, 41]",
+   "meses": 28,
+   "fechas": 106,
+   "ops": 288,
+   "neto": -6.49,
+   "adverso": -8.4,
+   "exceso": -7.41,
+   "lado": -1.81,
+   "p": 0.575,
+   "p_max": 0.596,
+   "bh": 0.598,
+   "holm": 1.0,
+   "pasa": false
+  },
+  "top5": {
+   "clave": "[570, 4, 1, 20]",
+   "meses": 28,
+   "fechas": 114,
+   "ops": 327,
+   "neto": -9.13,
+   "adverso": -11.31,
+   "exceso": -10.41,
+   "lado": -5.54,
+   "p": 0.598,
+   "p_max": 0.628,
+   "bh": 0.598,
+   "holm": 1.0,
+   "pasa": false
+  }
+ },
+ "fuente": {
+  "diseno_sha": "9591182f200cda0fc6515ee719fab8cc9567edde625c99da2d5181d907c4e347",
+  "corrida": "astra-componentes/runs/redescubrir_desc01 (diseno 15:27 por Astra, antes del registro global; lectura por Opus tras puerta OK)"
+ }
+}

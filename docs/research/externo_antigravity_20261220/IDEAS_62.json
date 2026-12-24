@@ -1,0 +1,436 @@
+[
+ {
+  "id": "ID01_GEX_REGIME_INTRADAY_ASYMMETRY",
+  "titulo": "Asimetria intradia por regimen de Gamma de Dealers (GEX Q1 ruptura vs GEX Q5 fade)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID02_GLOBEX_INVENTORY_UNWIND_RTH",
+  "titulo": "Desarme RTH del inventario nocturno Globex (18:00-09:25) condicionado a ratio_9d_vix < 1.10",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID03_CL_EIA_POST_INVENTORY_DRIFT",
+  "titulo": "Deriva post-EIA en Petroleo Crudo (CL, miercoles 10:45-15:55 NY) con spread real medido",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID04_TREASURY_0830_MACRO_SESSION_DRIFT_ZN_ZB",
+  "titulo": "Continuacion RTH en Bonos del Tesoro (ZN, ZB) tras shock macro 08:30 ET (08:45-15:00 NY)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID05_LONDON_NY_HANDOFF_COMMODITIES_CL_HG_SI",
+  "titulo": "Relevo Londres -> NY (08:00-14:30 NY) en commodities industriales (CL, HG, SI) tras compresion asiatica",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID06_GLOBEX_CONTANGO_CALM_CARRY_ES_NQ_YM_RTY",
+  "titulo": "Deriva nocturna CME (18:05-09:25 NY) condicionada a contango profundo + baja VVIX (stop amplio)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID07_FX_POST_WMR_FIXING_REVERSION_6E_6B",
+  "titulo": "Reversion post-fixing WM/Reuters (11:05-15:55 NY) en 6E y 6B tras empuje 08:00-11:00 NY",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID08_VOL_SURFACE_DECOMPRESSION_SWING_INDICES",
+  "titulo": "Descompresion de panico de corto plazo en curva VIX (ratio_9d_vix cruza bajo 1.00 tras > 1.10)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "PISTA sin frecuencia: 0,69 ops/mes, p 0,013"
+ },
+ {
+  "id": "ID09_DIX_DARK_POOL_ACCUMULATION_SWING",
+  "titulo": "Acumulacion institucional en Dark Pools (DIX > p85 causal + retroceso 5d) -> swing 5 sesiones",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID10_VVIX_TERM_STRESS_DURATION_HEDGE_ZN_ZB",
+  "titulo": "Demanda de duracion en Tesoros (ZN, ZB) por estres de VVIX + inversion larga VIX3M/VIX6M",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "PISTA sin frecuencia: 0,40 ops/mes, p 0,130"
+ },
+ {
+  "id": "ID11_COPPER_GOLD_MACRO_ROTATION_BONDS_FX",
+  "titulo": "Barometro macro Cobre/Oro (HG/GC z-20d) para swing 5d en Bonos (ZN, ZB) y FX (6E, 6B)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "débil: 4/4 activos positivos, p 0,143"
+ },
+ {
+  "id": "ID12_VOL_SQUEEZE_BREAKOUT_6_NO_EQUITY",
+  "titulo": "Ruptura swing tras compresion extrema de volatilidad (ATR5/ATR50 < 0.55) en 6 no-equity",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID13_US_SHOCK_SPILLOVER_INTL6_SWING",
+  "titulo": "Transmision retardada US -> 6 indices internacionales (Asia/Europa) tras shock extremo en ES",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID14_FX_G10_XSMOM_WEEKLY_DOLLAR_NEUTRAL",
+  "titulo": "Momentum transversal semanal (20d, skip 1d) en 7 divisas G10 (100% dollar-neutral)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID15_COMMODITY_RELATIVE_SPREAD_SWING_5D",
+  "titulo": "Reversion swing 5d en spreads fisicos de commodities (GC/SI, GC/HG, CL/NG) por z-score 10d",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID16_CRIPTO_VOL_COMPRESSION_BREAKOUT_TOP100",
+  "titulo": "Compresion-ruptura D1 en universo amplio Top-100 PIT (ATR5/ATR30 < 0.50 + ruptura 20d)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID17_CRIPTO_LIQUIDITY_SURGE_DIRECTIONAL_XS_7D",
+  "titulo": "Expansion semanal de liquidez en USD (log qvol_7d/qvol_30d * signo_ret_7d, 100% dollar-neutral)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "NO_REPETIR: campaña propia, REP negativa"
+ },
+ {
+  "id": "ID18_CRIPTO_FUNDING_VELOCITY_XS_7D_DB",
+  "titulo": "Velocidad/aceleracion de Funding Rate (7d vs 28d, 100% dollar-neutral con banda muerta)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID19_CRIPTO_BTC_RESIDUAL_MOMENTUM_7D_DB",
+  "titulo": "Continuacion del residuo de alts frente a BTC (beta-neutral 30d, 7d con banda muerta)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID20_CRIPTO_OFI_UNCONGESTED_FUNDING_XS_7D",
+  "titulo": "OFI 7d acumulado filtrado por funding no congestionado (< p80, 100% dollar-neutral)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID21_CRIPTO_AGGREGATE_FUNDING_BREADTH_HYRO",
+  "titulo": "Timing direccional BTC/ETH por Breadth + Funding agregado del top-20 (velocidad de cobro HyroTrader)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID22_CREDIT_LEAD_LAG_HYG_IEF_TO_EQUITY",
+  "titulo": "Lead-lag Credito High-Yield (HYG/IEF 10d) -> swing 5d en SPY/QQQ (cobertura ortogonal a IBS)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID23_SECTOR_XSMOM_20D_VOLADJ_WEEKLY_11ETF",
+  "titulo": "Rotacion sectorial semanal Momentum 20d/vol (skip 2d, L3/S3 dollar-neutral) en 11 ETFs",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID24_SKEW_VIX_DEFENSIVE_VS_CYCLICAL_SPREAD",
+  "titulo": "Spread defensivo vs ciclico (XLP+XLU+IEF vs XLY+XLI+HYG) activado por SKEW > 140 y VIX/VIX3M > 0.98",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID25_YIELD_CURVE_SLOPE_TREND_SHY_TLT_WEEKLY",
+  "titulo": "Tendencia semanal de pendiente de curva de rendimientos (TLT vs SHY/IEI vol-neutral)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID26_CROSS_INDEX_DISPERSION_SINGLE_LEG_RTH",
+  "titulo": "Dispersion intradia NQ vs RTY a las 10:30 NY operando solo la pata rezagada (10:30-15:55 NY)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID27_CL_NYMEX_PIT_OPEN_TREND_REASSERTION",
+  "titulo": "Reafirmacion de tendencia semanal en apertura NYMEX de Petroleo (CL, 09:05-14:30 NY)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID28_TREASURY_POST_1300_CONCESSION_UNWIND_ZN_ZB",
+  "titulo": "Alivio vespertino en Bonos (ZN, ZB, 13:05-15:55 NY) tras venta matutina de concesion (08:30-13:00)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID29_EUR_EUROPE_SHOCK_TO_COMMODITIES_US_INTRADAY",
+  "titulo": "Transmision intradia del dolar europeo (6E 03:00-08:30) hacia metales y crudo (GC, SI, HG, CL 08:35-14:30)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID30_GLOBEX_SQUEEZE_CONDITIONAL_RTH_BREAKOUT",
+  "titulo": "Ruptura RTH (10:00-15:55 NY) en ES, NQ, RTY solo tras compresion nocturna Globex (< 0.30 ATR20)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID31_MONDAY_WEEKEND_HEDGE_UNWIND_RTH_INDICES",
+  "titulo": "Desarme de coberturas de fin de semana los lunes RTH (09:35-15:55) tras viernes debil sin panico",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID32_FX_LONDON_OPEN_ASIA_FADE_6E_6B",
+  "titulo": "Reversion en apertura de Londres (03:05-09:30 NY) tras extension asiatica en 6E y 6B",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID33_VIX_3DAY_SPIKE_EXHAUSTION_SWING",
+  "titulo": "Agotamiento tras 3 dias consecutivos de expansion de VIX (> +20% en 3d) -> largo 4 indices 5d",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID34_BOND_SHOCK_LEAD_LAG_PRECIOUS_METALS",
+  "titulo": "Lead-lag de tasas largas (ZN impulso 5d) hacia Oro (GC) y Plata (SI) en swing 5 sesiones",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID35_FX_G10_VOL_EXPANSION_CHANNEL_SWING",
+  "titulo": "Ruptura de canal 15d filtrada por expansion de volatilidad (vol5 > 1.2*vol20) en 7 FX G10",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID36_INTL6_INDICES_XSMOM_WEEKLY_BETA_NEUTRAL",
+  "titulo": "Momentum transversal semanal (20d/vol, L2/S2 beta-neutral) en 6 indices internacionales Dukascopy",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID37_COMMODITIES_SHORT_HORIZON_TSMOM_15D_5FUT",
+  "titulo": "Momentum tactico de corto plazo (15d, skip 1d, banda muerta) en 5 futuros fisicos (CL, NG, GC, SI, HG)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID38_SKEW_COLLAPSE_VANNA_REBOUND_SWING",
+  "titulo": "Desarme de cobertura de cola (caida de SKEW > 10 pts en 5d desde > 135) -> largo indices 5d",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID39_STOCK_BOND_CORR_REGIME_ADAPTIVE_ZN_ZB",
+  "titulo": "Swing adaptativo en Bonos (ZN, ZB) segun signo causal de la correlacion ES-ZN (60d)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID40_DIX_GEX_JOINT_STATE_SWING_5D",
+  "titulo": "Estado conjunto DIX + GEX (acumulacion + gamma positiva vs distribucion + gamma negativa) en 4 indices",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID41_CRIPTO_MEDIUM_TERM_REVERSAL_28D_SKIP7_XS_DB",
+  "titulo": "Reversion transversal 28d-skip-7d ajustada por vol (100% dollar-neutral, banda muerta top-6/hold<=12)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID42_CRIPTO_LOW_DOWNSIDE_BETA_BTC_XS_7D_DB",
+  "titulo": "Factor Low Downside Beta frente a BTC (solo dias BTC < 0, 100% dollar-neutral semanal)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID43_CRIPTO_WEEKLY_PATH_EFFICIENCY_4H_XS_DB",
+  "titulo": "Eficiencia de trayectoria 7d sobre barras 4H (|ret_7d|/sum|ret_4h| * signo, 100% dollar-neutral)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID44_CRIPTO_FUNDING_DISPERSION_HYRO_SWITCH",
+  "titulo": "Selector de regimen por dispersion transversal de funding (XS vs direccional BTC/ETH en HyroTrader)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "PISTA: DESC p 0,059; REP sin abrir"
+ },
+ {
+  "id": "ID45_CRIPTO_LOTTERY_MAX_4H_EFFECT_XS_14D_DB",
+  "titulo": "Efecto loteria MAX en velas 4H (corto en pumps extremos 14d, largo en estables, 100% dollar-neutral)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID46_CRIPTO_OFI_FROG_IN_THE_PAN_14D_XS_DB",
+  "titulo": "Consistencia diaria de OFI 14d (Frog-in-the-Pan sobre flujo de ordenes, 100% dollar-neutral)",
+  "carril": "cripto",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID47_GLOBAL_EQUITY_REGIONAL_ROTATION_EEM_EFA_SPY",
+  "titulo": "Rotacion regional semanal EEM / EFA / SPY (momentum relativo 20d/vol, neutral en beta)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID48_FAST_3REGIME_MACRO_ROTATION_40D_ETF",
+  "titulo": "Rotacion macro rapida (40d) entre 3 regimenes: Crecimiento (SPY), Inflacion (DBC/GLD) y Deflacion (TLT/IEF)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID49_CREDIT_QUALITY_SPREAD_TREND_HYG_LQD",
+  "titulo": "Tendencia semanal del spread de calidad crediticia (HYG vs LQD vol-neutral, 20d con banda muerta)",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID50_LONG_VOL_SLOPE_RISK_PARITY_TILT_4ETF",
+  "titulo": "Inclinacion tactica de paridad de riesgo (SPY, IEF, GLD, DBC) guiada por slope_3m_6m y VVIX",
+  "carril": "swing",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID51_YEN_CARRY_SHOCK_6J_TO_US_EQUITIES_RTH",
+  "titulo": "Shock nocturno del Yen (6J 18:00-08:30 NY) hacia futuros de indices US en RTH (09:35-15:55 NY)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID52_NIKKEI_TOKYO_DIVERGENCE_TO_US_RTH",
+  "titulo": "Divergencia Tokio (NKD 19:00-02:00 NY) frente a ES nocturno operando indices US en RTH (09:35-15:55)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID53_IB_FAILED_DEFENSE_BREAKOUT_INDICES",
+  "titulo": "Continuacion en ruptura tras defensa fallida del rango de primera hora (10:35-15:55 NY) en 4 indices",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID54_PURE_TREND_DAY_NEXT_RTH_EXHAUSTION_FADE",
+  "titulo": "Reversion RTH (09:35-15:55 NY) al dia siguiente de una sesion direccional ultra-limpia (pureza > p85)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID55_PREMARKET_RATE_SHOCK_ZN_TO_NQ_RTY_RTH",
+  "titulo": "Shock matutino de tasas (ZN 08:25-09:25 NY) transmitido a duracion equity (NQ y RTY, 09:35-15:55 NY)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID56_COPPER_OVERNIGHT_SIGNAL_TO_US_CYCLICALS_RTH",
+  "titulo": "Impulso nocturno de Cobre (HG 18:00-09:00 NY) hacia indices ciclicos US (RTY y YM, 09:35-15:55 NY)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID57_CRUDE_OVERNIGHT_INFLATION_SHOCK_TO_BONDS_RTH",
+  "titulo": "Shock nocturno de Petroleo (CL 18:00-08:30 NY) como señal inflacionaria inversa en Bonos (ZN, ZB 08:35-15:00)",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID58_MIDDAY_LULL_AFTERNOON_BREAKOUT_INDICES",
+  "titulo": "Ruptura vespertina (12:30-15:55 NY) tras compresion de almuerzo (10:30-12:30 < 0.25 ATR) sin GEX alto",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID59_FX_0830_MACRO_IMPULSE_CONTINUATION_6E_6B",
+  "titulo": "Continuacion RTH en divisas (6E, 6B, 08:45-15:55 NY) tras shock macro 08:30 ET",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID60_CL_MORNING_IMBALANCE_TO_SETTLEMENT_1100_1430",
+  "titulo": "Continuacion hacia el settlement NYMEX en Petroleo (CL, 11:05-14:30 NY) tras desequilibrio matutino extremo",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID61_GOLD_LONDON_LEAD_TO_COMEX_SILVER_COPPER_SINGLE_LEG",
+  "titulo": "Liderazgo matutino del Oro (GC 03:00-09:00 NY) hacia Plata y Cobre rezagados (SI, HG, 09:05-14:30 NY)",
+  "carril": "intradía",
+  "midio": "triaje DESC de Antigravity",
+  "veredicto": "no pasa DESC"
+ },
+ {
+  "id": "ID62_OPEX_WEEK_LOW_VIX_PIN_REVERSION_RTH",
+  "titulo": "Reversion intradia de pin de opciones en semana OpEx mensual (10:35-15:55 NY) con VIX < 22",
+  "carril": "intradía",
+  "midio": "campañas propias del 2026-12-17",
+  "veredicto": "no pasa DESC"
+ }
+]

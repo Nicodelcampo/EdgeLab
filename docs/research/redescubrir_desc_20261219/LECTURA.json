@@ -1,0 +1,141 @@
+{
+ "titulo": "El generador V8 no redescubre IBS ni Franklin desde velas M1: la cola de IBS queda en el puesto 116 y ninguna de las 5 elegidas gana en 2022–2025",
+ "fecha": "2026-12-19",
+ "campania": "REDESCUBRIR_DESC_20261219",
+ "familia": "REDESCUBRIR_M1",
+ "veredicto": "{{veredicto}}: {{LECTURA/pasan}} de 5 elegidas pasan en la lectura DESC 2022–25; el control IBS queda en el puesto {{DISENO/controles/IBS_COLA/rango}} de {{DISENO/unicas}} condiciones distintas en el diseño.",
+ "gana": "No. Ninguna de las 5 condiciones elegidas en DESC 2016–21 gana en DESC 2022–25 con BH 10 % y Holm 5 %; la mejor (parecida a IBS, Jaccard {{DISENO/controles/IBS_COLA/jaccard}} con el control) deja {{LECTURA/top3/neto}} pb por mes con p máximo {{LECTURA/top3/p_max}}.",
+ "de_donde": "El generador reconoce aproximadamente la cola baja de IBS (una de sus 5 elegidas coincide en 73 % de los días con el control), pero no la elige como tal; la ruptura de rango y VWAP no aparece y el inicio de mes no es representable en su menú. Con 499 días de soporte común la búsqueda no separa señal de ruido.",
+ "tablas": [
+  {
+   "titulo": "Controles de redescubrimiento en el diseño (DESC 2016–21)",
+   "encabezado": [
+    "Control",
+    "Puesto",
+    "Fechas",
+    "Jaccard con el top 5"
+   ],
+   "filas": [
+    [
+     "IBS_COLA",
+     "{{DISENO/controles/IBS_COLA/rango}}",
+     "{{DISENO/controles/IBS_COLA/fechas}}",
+     "{{DISENO/controles/IBS_COLA/jaccard}}"
+    ],
+    [
+     "INICIO_MES",
+     "{{DISENO/controles/INICIO_MES/rango}}",
+     "{{DISENO/controles/INICIO_MES/fechas}}",
+     "{{DISENO/controles/INICIO_MES/jaccard}}"
+    ],
+    [
+     "RUPTURA_LARGA",
+     "{{DISENO/controles/RUPTURA_LARGA/rango}}",
+     "{{DISENO/controles/RUPTURA_LARGA/fechas}}",
+     "{{DISENO/controles/RUPTURA_LARGA/jaccard}}"
+    ],
+    [
+     "RUPTURA_CORTA",
+     "{{DISENO/controles/RUPTURA_CORTA/rango}}",
+     "{{DISENO/controles/RUPTURA_CORTA/fechas}}",
+     "{{DISENO/controles/RUPTURA_CORTA/jaccard}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Lectura única DESC 2022–25 de las 5 elegidas (pb de capital nocional por mes)",
+   "encabezado": [
+    "Elegida",
+    "Clave (reloj, terna, lado, máscara)",
+    "Fechas",
+    "Neto",
+    "Adverso",
+    "Exceso sobre exposición",
+    "p máximo",
+    "Pasa"
+   ],
+   "filas": [
+    [
+     "top1",
+     "{{LECTURA/top1/clave}}",
+     "{{LECTURA/top1/fechas}}",
+     "{{LECTURA/top1/neto}}",
+     "{{LECTURA/top1/adverso}}",
+     "{{LECTURA/top1/exceso}}",
+     "{{LECTURA/top1/p_max}}",
+     "{{LECTURA/top1/pasa}}"
+    ],
+    [
+     "top2",
+     "{{LECTURA/top2/clave}}",
+     "{{LECTURA/top2/fechas}}",
+     "{{LECTURA/top2/neto}}",
+     "{{LECTURA/top2/adverso}}",
+     "{{LECTURA/top2/exceso}}",
+     "{{LECTURA/top2/p_max}}",
+     "{{LECTURA/top2/pasa}}"
+    ],
+    [
+     "top3",
+     "{{LECTURA/top3/clave}}",
+     "{{LECTURA/top3/fechas}}",
+     "{{LECTURA/top3/neto}}",
+     "{{LECTURA/top3/adverso}}",
+     "{{LECTURA/top3/exceso}}",
+     "{{LECTURA/top3/p_max}}",
+     "{{LECTURA/top3/pasa}}"
+    ],
+    [
+     "top4",
+     "{{LECTURA/top4/clave}}",
+     "{{LECTURA/top4/fechas}}",
+     "{{LECTURA/top4/neto}}",
+     "{{LECTURA/top4/adverso}}",
+     "{{LECTURA/top4/exceso}}",
+     "{{LECTURA/top4/p_max}}",
+     "{{LECTURA/top4/pasa}}"
+    ],
+    [
+     "top5",
+     "{{LECTURA/top5/clave}}",
+     "{{LECTURA/top5/fechas}}",
+     "{{LECTURA/top5/neto}}",
+     "{{LECTURA/top5/adverso}}",
+     "{{LECTURA/top5/exceso}}",
+     "{{LECTURA/top5/p_max}}",
+     "{{LECTURA/top5/pasa}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Mejorar el motor en bancos sintéticos (V5–V8) no se traduce en reconocer ventajas reales conocidas: la prueba decisiva sale negativa.",
+  "El generador sigue sirviendo para proponer y refutar, no para confirmar; la inversión en V9 queda frenada."
+ ],
+ "limites": [
+  "No es ciega: el autor conocía IBS, Franklin y calendario.",
+  "Soporte común de los 4 índices: 499 días en diseño y 494 en lectura (RTY corto).",
+  "La fase de diseño la corrió Astra a las 15:27, antes del registro global (determinista, semilla fija); la lectura se hizo después de la puerta.",
+  "Código de Astra (astra-componentes/edgelab/discovery/redescubrir.py, sha256 en el pre-registro) corrido sin copiar a esta rama."
+ ],
+ "frecuencia": "Entre {{LECTURA/top1/fechas}} y {{LECTURA/top3/fechas}} fechas activas en 28 meses de lectura; entre 278 y 545 operaciones (4 índices).",
+ "diagnostico": "búsqueda declarada de 4272 hipótesis (2790 distintas), top 5 por min(t neto, t exceso), una sola lectura.",
+ "k68": "excluye — empalmes roll_nt8 y la sesión siguiente afuera.",
+ "herramientas": [
+  "docs/research/redescubrir_desc_20261219/PREREGISTRO.md"
+ ],
+ "factor": {
+  "id": "F-MOTOR-V8-NO-REDESCUBRE",
+  "estado": "NO_REPETIR",
+  "donde": "ES/NQ/YM/RTY M1, entradas 09:31–13:01 → 15:55 NY, DESC A5",
+  "factor": "Redescubrimiento retrospectivo con el generador V8 (89 máscaras × 6 ternas × 4 relojes × 2 lados)",
+  "efecto": "0 de 5 elegidas pasan en 2022–25; IBS en el puesto {{DISENO/controles/IBS_COLA/rango}}; inicio de mes no representable.",
+  "siguiente": "No invertir en V9 del generador sintético; usarlo para proponer hipótesis y refutar, con el auditor separado."
+ },
+ "episodios": "No aplica: no nominada.",
+ "medido": "Si el generador V8 redescubre señales conocidas desde velas M1: no.",
+ "no_medido": [
+  "Versión ciega con un autor que no conozca las señales.",
+  "Más historia común (RTY desde 2017 limita el soporte)."
+ ]
+}

@@ -1,6 +1,6 @@
 # Contexto para proponer ideas en EdgeLab
 
-Estado: VIGENTE — generado por `python -m edgelab contexto-ideas --write` (2026-12-17); no editar a mano.
+Estado: VIGENTE — generado por `python -m edgelab contexto-ideas --write` (2026-12-20); no editar a mano.
 Pegarlo entero en un prompt de investigación externa, o leerlo antes de proponer. Toda idea nueva sale con su línea «Encaje:».
 
 ## 1. Necesidades de Nico (config/necesidades.json)
@@ -18,13 +18,20 @@ Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones es
 - Pocos eventos (8 por año) no se pueden confirmar en los meses de réplica: descartados de entrada.
 - Variantes de una regla muerta (otro umbral, otra hora) no son ideas nuevas: cambian el estimador, no el mecanismo.
 
-## 3. Ya medido y cerrado (NO_REPETIR, 147)
+## 3. Ya medido y cerrado (NO_REPETIR, 154)
 
 - `F-NG-EIA-CONTINUACION`: Gas natural: seguir el movimiento 10:30–10:45 tras el informe de inventarios y salir 14:25 no paga el costo, aun con el spread medido — No probar más umbrales ni horarios. Sólo reabrir con la sorpresa medida contra el consenso
 - `F-VALOR-RELATIVO-INTRADIA`: Ir en contra del desvío intradía entre mercados ligados (plata/oro, euro/libra; ZN/ZB descartado por costo) no paga: la diferencia no vuelve en el día y se pagan dos pata… — No probar más horas ni umbrales en estos pares. Todo par nuevo pasa primero por `python -m edgelab movimiento`
 - `F-CRIPTO-LIQUIDACION-REBOTE-1H-NO-REPLICA`: Rebote tras caída fuerte de 1 h con volumen alto en perpetuos cripto del top 20 (S3_LIQUIDACION_REBOTE): no replica — No buscar variantes de umbral o tenencia sobre este rebote: la réplica lo da negativo en bruto. La canasta cripto sigue …
 - `F-DERIVA-APERTURA-EUROPEA-APAGADA`: Compra de índices US (micros) 01:30–03:30 NY tras una sesión regular en el tercio más bajo (Boyarchenko, Larsen y Whelan 2023) — No probar otras ventanas ni umbrales: el bruto reciente es ≈ 0. Junto con F-EOD-MOM-M1-FRICCION, las dos candidatas intr…
 - `F-POST-FOMC-CONTINUACION-NO`: Continuación de 10 sesiones de la reacción 13:55–15:15 NY al comunicado del FOMC en ZN/ZB y 6E (Brooks, Katz y Lustig) — No repetir con la reacción del precio. Sólo se retoma si hay sorpresa de tasas medida (fed funds futures) como variable
+- `F-IMPULSO-0830-BONOS-NO`: Continuación intradía en ZN/ZB (08:45–15:00 NY) del impulso 08:25–08:45 del dato macro de las 08:30 (idea ID04 de Gemini) — No repetir continuación del dato de las 08:30 en bonos con otros umbrales u horas de salida: el bruto es cero en las tre…
+- `F-GEX-REGIMEN-DIRECCION-NO`: GEX del cierre previo como regla intradía propia: seguir la primera hora con gamma baja y revertirla con gamma alta, 10:30–15:55, índices con costo de micros (idea ID01 d… — GEX informa la magnitud del día, no la dirección de la mañana: no repetir GEX con la primera hora como señal de direcció…
+- `F-LONDRES-REVIERTE-ASIA-FX-NO`: Reversión en 6E/6B de 03:05 a 09:30 NY de una sesión asiática grande (18:00–03:00), idea ID32 de Gemini — No repetir reversión ni continuación de la sesión asiática en la apertura de Londres en futuros de euro y libra: el brut…
+- `F-RELEVO-LONDRES-COMMODITIES-NO`: Seguir el tramo de Londres (03:00–08:00) tras una Asia comprimida en CL/HG/SI, 08:05–14:30 NY (ID05 de Gemini) — No repetir continuación de Londres en materias primas; ID27, ID60 e ID61 sólo si se rediseñan para ≥ 4 operaciones por m…
+- `F-RUPTURA-TARDE-MEDIODIA-NO`: Ruptura entre 12:30 y 14:00 del rango 10:30–12:30 comprimido con GEX bajo, ES/NQ/YM/RTY micros (ID58 de Gemini) — No repetir rupturas del rango del mediodía en índices
+- `F-JAPON-NOCTURNO-NO-CONFIRMA`: Yen nocturno y Nikkei−ES como señal de la sesión regular de índices US (F-JAPON-NOCTURNO-A-INDICES-US) en 2007–2014 — Cerrada; no seguir yen ni Nikkei nocturnos sobre índices US
+- `F-IBS-MULTIPLICADOR-PROP-NO`: IBS < 0,20 de la víspera como multiplicador o filtro de las estrategias prop intradía (T, R, Z, V, RQ5, ES5N, Franklin) — No usar el IBS como filtro de la cartera prop; el IBS sigue como pata propia (F-IBS-SESION-SIGUIENTE-PROP). Franklin con…
 - `F-ORB30-RR1-Y-EUROPA-REFUTADOS`: Ruptura del rango de 30 minutos a 1:1 y ruptura de la sesión europea en M15, en 6E, CL, ES, GC y NQ — No volver a proponerlas sin una condición nueva que cambie el bruto, no el filtro
 - `F-AGT-LITE-M15-Y-PERFIL-SIN-VENTAJA`: Indicadores AGT Lite M15 (#21 ToD RVOL, #26 LAT 5s, #33 Failed Auction VA) y filtro LOYO #25/#49 sobre IBS < 0.10 sin ventaja neta en DESC — No gastar REP ni HOLDOUT en #21, #26 o #33 en M15 ni traducir el resto de indicadores intradia del catalogo AGT; conserv…
 - `F-AGT-PROFUNDIZACION-20261214-NO`: Profundizacion AGT sin sesgos (#25/#49 tilt continuo en IBS_US, #36 Breakout Channels en Cripto 4H BTC-neutral y #26 LAT 5d Swing en 6 futuros no-equity): ninguna supera … — Cerrado para estas 3 reglas sin abrir HOLDOUT; conservar #21/#25/#49 en edgelab.sdk.indicadores y catalogo_condiciones.c…
@@ -172,73 +179,189 @@ Cada idea propuesta tiene que traer: cuenta, operaciones por mes, operaciones es
 
 | Mercado | Contrato | Precio | Costo pb |
 |---|---|---|---|
-| 6B | 6B | 1.35 | 2.88 |
-| 6E | 6E | 1.15 | 1.8 |
-| 6J | 6J | 0.01 | 3.08 |
-| CL | MCL | 86.80 | 6.16 |
-| CL | CL | 86.80 | 4.45 |
-| EMD | EMD | 3,763.60 | 1.66 |
-| ES | MES | 7,503.50 | 1.54 |
-| ES | ES | 7,503.50 | 1.18 |
-| GC | MGC | 4,098.60 | 1.69 |
-| GC | GC | 4,098.60 | 1.48 |
-| HG | MHG | 6.51 | 4.77 |
-| HG | HG | 6.51 | 3.33 |
-| NG | NG | 2.79 | 12.43 |
-| NKD | NKD | 63,000.00 | 3.5 |
-| NQ | MNQ | 28,287.00 | 0.7 |
-| NQ | NQ | 28,287.00 | 0.55 |
-| RTY | M2K | 2,928.40 | 1.97 |
-| RTY | RTY | 2,928.40 | 1.51 |
-| SI | SIL | 57.77 | 3.75 |
-| SI | SI | 57.77 | 3.94 |
-| YM | MYM | 52,524.00 | 1.43 |
-| YM | YM | 52,524.00 | 0.96 |
-| ZB | ZB | 108.34 | 8.91 |
-| ZN | ZN | 108.06 | 4.58 |
 
-## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO, las 40 más recientes)
+## 5. Vivo (PISTA_VIVA y EN_SEGUIMIENTO — 175 activas en total; top 40 en detalle)
 
+- `F-JAPON-NOCTURNO-A-INDICES-US` (PISTA_VIVA): Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros — Confirmar con la misma regla congelada en DESC 2007–2014 (pide descargar 6J y NKD 2007–2014 de NT8); si sostie…
+- `F-IBS-SESION-SIGUIENTE-PROP` (PISTA_VIVA): Compra de ES/NQ/YM/RTY (micros) de 09:30 a 15:55 en la sesión siguiente a un cierre con IBS < 0,10; plana de noche — Forward en papel con e-proceso dentro de la canasta prop (correlación con T/R/Z/V/RQ5/Franklin antes de sumarl…
+- `F-IBS-CUENTA-LUCID-MARGINAL` (PISTA_VIVA): La pata IBS de la sesión siguiente (1 MES y 1 MNQ) sumada a la cartera Lucid de 8 estrategias en LucidFlex 150K — Forward de la pata junto con la cartera, sin cambiar el plan; no esperar que mejore la chance de pasar la eval…
 - `F-GOTOBI-USDJPY-BID-ASK` (EN_SEGUIMIENTO): Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde… — No operar. Volver a mirar sólo si los días de pago vuelven a rendir en los meses nuevos; no probar más horas n…
 - `F-CRIPTO-TAKER-FLOW-AUDITADA` (PISTA_VIVA): XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma — Boleta en peso 0 hasta que Nico decida; si se activa, satélite chico. Antes, revisar qué monedas lista Lighter…
-- `F-CRIPTO-TAKER-FLOW-PESO-0` (PISTA_VIVA): Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0 — Solo seguimiento en papel
-- `F-IBS-EJECUCION-REAL` (EN_SEGUIMIENTO): IBS U20 en 11 ETF contra control de exposicion desde 2009 (entrada a la apertura) y senal 15:50 en ES/NQ/YM/RTY — Operar solo al cierre y con tope conjunto de riesgo con IBS_US2 (1 % del capital); es la misma apuesta
 - `F-IBS-SESION-CME` (EN_SEGUIMIENTO): IBS U20 en ES/NQ/YM/RTY partido por sesion CME (compra 18:05, vende 16:00, sin posicion en el corte diario) — Medir en FTMO Swing (evita el swap de las 17:00) con spread de CFD; no usar en Lucid 25K/50K; misma apuesta qu…
-- `F-PRE-FOMC-NO-EQUITY-BH-20261214` (EN_SEGUIMIENTO): Deriva 24h pre-FOMC en canasta multi-clase sin equity ni tasas (6E, 6B, GC, SI, HG, CL) confirmada en DESC+REP — Seguir en forward / considerar apertura HOLDOUT A5 combinada con prior economico si requiere cobertura macro m…
+- `F-IBS-EJECUCION-REAL` (EN_SEGUIMIENTO): IBS U20 en 11 ETF contra control de exposicion desde 2009 (entrada a la apertura) y senal 15:50 en ES/NQ/YM/RTY — Operar solo al cierre y con tope conjunto de riesgo con IBS_US2 (1 % del capital); es la misma apuesta
+- `F-CRIPTO-TAKER-FLOW-PESO-0` (PISTA_VIVA): Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0 — Solo seguimiento en papel
 - `F-TOM-DURACION-4-PISTA-20261214` (PISTA_VIVA): Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura negativa en cola izquierda de acciones — Mantener como pista defensiva de baja frecuencia / seguimiento en forward sin gastar REP por baja potencia
+- `F-PRE-FOMC-NO-EQUITY-BH-20261214` (EN_SEGUIMIENTO): Deriva 24h pre-FOMC en canasta multi-clase sin equity ni tasas (6E, 6B, GC, SI, HG, CL) confirmada en DESC+REP — Seguir en forward / considerar apertura HOLDOUT A5 combinada con prior economico si requiere cobertura macro m…
 - `F-IBS-U20-SECTORES-11ETF-REP` (PISTA_VIVA): Regla congelada IBS <= 0,20 -> primer cierre IBS > 0,50 (tope 5 sesiones) en 11 ETFs sectoriales/globales (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY… — Evaluar apertura unica HOLDOUT A5 (si Nico autoriza) o integrar en canasta IBS/Carril 2 en IBKR ETFs+T-Bills s…
-- `F-CRIPTO-TAKER-FLOW-7D-DB-PISTA` (PISTA_VIVA): XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre top-30 PIT) con compresion de turnover en DESC A5 — Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel j…
 - `F-IBS-U20-SECTORES-11ETF-HOLDOUT` (EN_SEGUIMIENTO): Apertura unica HOLDOUT A5 (A6-2) de IBS_U20_SECTORES_11ETF (11 ETFs sectoriales/globales, K66 DTB3 + 2/5 bps, sin tocar TERMINAL) — Integrar en boleta IBKR ETFs+T-Bills dentro del pilar IBS (50/50 con IBS_US2 respetando cola conjunta 0,97) y …
 - `F-CRIPTO-TAKER-FLOW-7D-DB-REP` (PISTA_VIVA): Lectura unica congelada en REP A5 de XS_TAKER_FLOW_7D_DB (flujo taker 7d dollar-neutral, banda muerta top-6/hold<=12) — Autorizar apertura unica HOLDOUT A5 para validar incorporacion como segunda pata cripto 100% dollar-neutral en…
+- `F-CRIPTO-TAKER-FLOW-7D-DB-PISTA` (PISTA_VIVA): XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre top-30 PIT) con compresion de turnover en DESC A5 — Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel j…
 - `F-CRIPTO-TAKER-FLOW-7D-DB-HOLDOUT` (EN_SEGUIMIENTO): Apertura unica HOLDOUT A5 (A6-2) de XS_TAKER_FLOW_7D_DB con motor estrictamente causal (sin look-ahead ret_fwd, prefijo invariante bit a bit True en 7… — PISTA con peso 0 desde 2026-12-15 (ver F-CRIPTO-TAKER-FLOW-PESO-0): no asignar capital; seguir solo en papel
 - `F-TEMPORADA-INTL4-HOLDOUT-20261213` (EN_SEGUIMIENTO): TEMPORADA_RESULTADOS semanal en M1 internacional (DEUIDXEUR, FRAIDXEUR, JPNIDXJPY, AUSIDXAUD) con spread real ask-bid y 16 años pre-2006 — Operar en la cartera 4 pilares congelada (25% vol ex-ante) con seguimiento mensual en e-proceso; mantener TERM…
 - `F-IBS-YM-RTY-HOLDOUT-20261213` (EN_SEGUIMIENTO): IBS intradia 15:55 NY (<0.10 -> >0.50, tope 10d) confirmado en HOLDOUT A5 en YM y RTY (y DEUIDXEUR positivo) — Mantener YM+RTY como pilar IBS_US (25% de la cartera 4 pilares congelada) y seguir en forward e-proceso
 - `F-DIV-ORT-M1-VIX-GC-20261213` (PISTA_VIVA): Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) … — Reemplazar TEMP_US redundante por pilares ortogonales reales (FTQ_VIX__GC + VOLCOMP_M1 + TT_M1__JPN) y seguir …
 - `F-DIV-ORT-HOLDOUT-20261213` (PISTA_VIVA): Lectura unica HOLDOUT A5 (A6-2) de las 5 celdas BH de DIVERSIFICACION_ORT_20261213 + analisis de swap overnight y venues — Consolidar el Nucleo Operativo 3P confirmado (IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO en IBKR Futuros/ETFs + …
-- `F-IBS-INDICES-TRANSFIERE-DESC` (PISTA_VIVA): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD — REP de las cuatro celdas a N fijo dentro de la cartera débil; sumarla a Carril 2 sólo como pata de la misma fa…
-- `F-IBS-INDICES-TRANSFIERE-REP` (PISTA_VIVA): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5 — Escribir el lector de operaciones del forward para las 3 celdas y congelar la cartera en CARTERA_DEBIL.json; e…
-- `F-IBS-DAX-DESC` (PISTA_VIVA): IBS intradía (compra al cierre con IBS bajo, salida al primer cierre con IBS > 0,5) llevado sin tocar al DAX con M1 de Dukascopy, sólo DESC — Leer su REP una vez a N fijo dentro de la cartera débil y resolver una fuente versionada para el forward del D…
-- `F-IBS-U20-YM-DESC` (PISTA_VIVA): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo DESC — Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP…
-- `F-ATH-DONCHIAN-ORO-XAUUSD` (PISTA_VIVA): Donchian de AlgoTradingHub en el oro: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %,… — Forward secuencial en el venue más barato (GC o MGC, no CFD de oro con fricción ≥ 0,03 %). No transferir a otr…
 - `F-USDJPY-RUPTURA-3H-REGIMEN` (PISTA_VIVA): Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas) como ventaja de régimen — Lo que decide es el costo real de USDJPY en el venue: medirlo antes de cualquier otra prueba. El forward con e…
-- `F-FILTROS-COMBINADOS-RQ5-20261212` (PISTA_VIVA): Combinacion de filtros debiles por votacion OOS (DESC -> REP) en 34 series: RQ5 filtrada mejora OOS en DESC (-0.06->0.28) y REP (0.09->0.59), T-NQ noc… — RQ5 filtrada (26 filtros congelados) a seguimiento en forward / posible cierre de HOLDOUT si Nico autoriza; de…
 - `F-LADO-R-CARGA-LA-GANANCIA` (PISTA_VIVA): La ganancia de R (AtrPhase, NQ) sale del lado: acierta ese día (placebo de fecha desplazada) y supera a estar comprado en la misma ventana; el stop no… — No transferir: el lado de R ya se midió fuera del NQ y no viaja (EMD y RTY bruto ≈ 0 con potencia 0,93 en F-SE…
-- `F-FF1-LETF-CIERRE-B` (PISTA_VIVA): [FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día — Sin edge neto como operación aislada; queda abierto (no medido) como regla de salida o timing de otras posicio…
+- `F-IBS-U20-YM-DESC` (PISTA_VIVA): IBS con umbral de entrada 0,20 en vez de 0,10 (más operaciones, misma salida) en YM, sólo DESC — Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP…
+- `F-IBS-INDICES-TRANSFIERE-REP` (PISTA_VIVA): IBS intradía de NQ transferido sin tocar a ES, YM, RTY y EMD, leído una vez en REP de A5 — Escribir el lector de operaciones del forward para las 3 celdas y congelar la cartera en CARTERA_DEBIL.json; e…
+- `F-IBS-INDICES-TRANSFIERE-DESC` (PISTA_VIVA): IBS intradía de NQ (compra al cierre si IBS 09:30-15:55 < 0,10, salida al primer cierre con IBS > 0,5) transferido sin tocar a ES, YM, RTY y EMD — REP de las cuatro celdas a N fijo dentro de la cartera débil; sumarla a Carril 2 sólo como pata de la misma fa…
+- `F-IBS-DAX-DESC` (PISTA_VIVA): IBS intradía (compra al cierre con IBS bajo, salida al primer cierre con IBS > 0,5) llevado sin tocar al DAX con M1 de Dukascopy, sólo DESC — Leer su REP una vez a N fijo dentro de la cartera débil y resolver una fuente versionada para el forward del D…
+- `F-FILTROS-COMBINADOS-RQ5-20261212` (PISTA_VIVA): Combinacion de filtros debiles por votacion OOS (DESC -> REP) en 34 series: RQ5 filtrada mejora OOS en DESC (-0.06->0.28) y REP (0.09->0.59), T-NQ noc… — RQ5 filtrada (26 filtros congelados) a seguimiento en forward / posible cierre de HOLDOUT si Nico autoriza; de…
+- `F-ATH-DONCHIAN-ORO-XAUUSD` (PISTA_VIVA): Donchian de AlgoTradingHub en el oro: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %,… — Forward secuencial en el venue más barato (GC o MGC, no CFD de oro con fricción ≥ 0,03 %). No transferir a otr…
 - `F-PRE-FOMC-TRANSFER-CLASES` (PISTA_VIVA): La deriva pre-FOMC transferida fuera de los índices (bonos, divisas, metales y energía, 24 h hasta el comunicado) acierta el momento: exceso sobre pla… — Forward de la regla congelada junto al pre-FOMC de índices; con 0,4–0,67 eventos por mes la confirmación es po…
 - `F-GEX-DIA-TENDENCIA-REV` (PISTA_VIVA): Gamma de los dealers (GEX del cierre previo): baja → días de más magnitud y reglas de tendencia que ganan; alta → reglas de tendencia que pierden — No re-probarlo sobre la canasta T+Franklin+SOM ni con datos ya usados (REP y HOLDOUT A5 gastados). Lo más bara…
-- `F-ATH-IBS-NQ-REPLICA-REV` (PISTA_VIVA): IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ — Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma) y como pata de la canasta de Carril 2, c…
+- `F-FF1-LETF-CIERRE-B` (PISTA_VIVA): [FLUJOS_FORZADOS] Rebalanceo de ETF apalancados al cierre: la última media hora continúa el día — Sin edge neto como operación aislada; queda abierto (no medido) como regla de salida o timing de otras posicio…
 - `F-COT-LIQUIDEZ-SEMANAL` (EN_SEGUIMIENTO): Provisión de liquidez de especuladores (Kang, Rouwenhorst y Tang 2020): ir contra el cambio semanal de la posición neta no comercial del COT, entrando… — V1: FORWARD_LO_MAS_SIMPLE con la regla congelada y e-process desde 2027-01, prioridad baja. V2: DESCARTAR.
+- `F-ATH-IBS-NQ-REPLICA-REV` (PISTA_VIVA): IBS de AlgoTradingHub (compra a las 15:55 NY si IBS < 0,10 del rango 09:30–15:55; sale a las 15:55 del primer día con IBS > 0,5) en futuro NQ — Forward/TERMINAL (HOLDOUT A5 gastado por la corrida en la plataforma) y como pata de la canasta de Carril 2, c…
 - `F-IBS-DIA-COMPLETO-B` (PISTA_VIVA): [ATH_PLANTILLAS] IBS<0,10 con la sesión CME completa y las salidas del reel — Índices: REP positivas sin potencia (N 43–69), no muertas; oro y euro sin efecto también con día completo
-- `F-MOTOR-V3C-HOLDOUT-A6` (PISTA_VIVA): Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exceso 1,10 (t 2,26, IC90 0,30–2,08) en 51 meses no usados; el … — Forward de la cartera V3-C del origen 2026 a medio tamaño 12 meses; la ventana ya tiene 2 lecturas: A6-1 deja …
-- `F-PRIMAS-CANASTA-HOLDOUT-A6` (PISTA_VIVA): Canasta de pesos iguales de 5 primas con mecanismo conocido (calendario, estacionalidad metales/energía, crédito, dual momentum, bonos/metales), roll … — Forward de la canasta entera (nunca elegir familias por el holdout); mirar si el resultado depende de 2020/202…
 - `F-PRIMAS-PREMUESTRA-2006-2010` (PISTA_VIVA): Canasta de 5 primas (reglas congeladas) en 2006-07 → 2010-12, meses DESC+REP que las fábricas nunca midieron: Sharpe 0,73 (t 1,32, p 0,094, 39 meses),… — Operar la canasta entera, nunca la familia ganadora del tramo; forward
-- `F-CRIPTO-COMBO-AL-LIBRO` (PISTA_VIVA): El combo cripto 1D + 4H (CM4 + XSMOM) tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot (2,28) pero no estaba en el libro de evidencia: ahora es l… — Forward con costos reales de ejecución (con 40 pb el Sharpe cae a 1,0); revisar que cada resultado con holdout…
-- `F-MVC1-HOLDOUT-A6-INFORMATIVA` (PISTA_VIVA): La tendencia CTA no-equity (MVC1) en su HOLDOUT A5 sellado, leída como informativa (A6-2) y en exceso de caja: Sharpe 0,55 (t 1,26, p 0,10), más alto … — Forward en exceso de caja como cobertura de crisis; no suma frecuencia; la apertura de MACRO_CTA_VRP_20Y está …
-- `F-C2VZ-GLOBEX-HOLDOUT-A6` (PISTA_VIVA): C2_VZ dentro de la sesión CME (compra 18:00, sale 09:30 ET, stop 0,5 ATR) en su HOLDOUT A5 (informativa, roll ajustado): +0,018 R/op neto en 767 opera… — Papel; un stop más ancho (fricción en R menor) sería una regla nueva con pre-registro y sólo en datos no usado…
+- `F-PRIMAS-CANASTA-HOLDOUT-A6` (PISTA_VIVA): Canasta de pesos iguales de 5 primas con mecanismo conocido (calendario, estacionalidad metales/energía, crédito, dual momentum, bonos/metales), roll … — Forward de la canasta entera (nunca elegir familias por el holdout); mirar si el resultado depende de 2020/202…
 - `F-PRE-FOMC-HOLDOUT-A6` (PISTA_VIVA): La deriva pre-FOMC (ES/NQ/YM, 14:00 del día previo → 5 min antes del comunicado) en su HOLDOUT A5 sellado, informativa con roll ajustado: Sharpe 0,79 … — Operar a tamaño de la posterior en vías A/D; FAM_EVENTOS_FOMC_DRIFT (ES+ZB+GLD) tiene su HOLDOUT sin abrir: re…
-- `F-ATH-ATR-ORO-SIN-EVIDENCIA` (EN_SEGUIMIENTO): Vela H1 > 2,5 ATR(200) que cierra en su 25 % extremo, entrada a favor con stop 0,5 % y objetivo 3,5 % (plantilla AlgoTradingHub) en futuro GC — No repetir tal cual; una variante necesita prior propio (p. ej. stop por ATR en vez de % fijo) y pre-registro
+- `F-MVC1-HOLDOUT-A6-INFORMATIVA` (PISTA_VIVA): La tendencia CTA no-equity (MVC1) en su HOLDOUT A5 sellado, leída como informativa (A6-2) y en exceso de caja: Sharpe 0,55 (t 1,26, p 0,10), más alto … — Forward en exceso de caja como cobertura de crisis; no suma frecuencia; la apertura de MACRO_CTA_VRP_20Y está …
+- `F-MOTOR-V3C-HOLDOUT-A6` (PISTA_VIVA): Motor V3-C (sin artefactos K68/K70) releído en el HOLDOUT A5 por HOLDOUT-A6: Sharpe en exceso 1,10 (t 2,26, IC90 0,30–2,08) en 51 meses no usados; el … — Forward de la cartera V3-C del origen 2026 a medio tamaño 12 meses; la ventana ya tiene 2 lecturas: A6-1 deja …
 - `F-DONCH-CRIPTO-M1` (EN_SEGUIMIENTO): Donchian de AlgoTradingHub en BTC/ETH perpetuos con M1 2020–2026 (literal y escalado por ATR) — No es pata de la cartera cripto con taker; prioridad: TERMINAL y paper post-only del combo cripto
-- `F-ATH-MESETAS-20261209-B` (PISTA_VIVA): [ATH_PLANTILLAS] IBS-NQ, Donchian-GC y TT-NQ: la celda de la plantilla en la mediana de su vecindad — Usar el Monte Carlo para fijar tamaño y corte de riesgo del forward, no para decidir; no adoptar las salidas t…
+- `F-CRIPTO-COMBO-AL-LIBRO` (PISTA_VIVA): El combo cripto 1D + 4H (CM4 + XSMOM) tenía HOLDOUT A5 confirmado (1,47) y pre-muestra spot (2,28) pero no estaba en el libro de evidencia: ahora es l… — Forward con costos reales de ejecución (con 40 pb el Sharpe cae a 1,0); revisar que cada resultado con holdout…
+
+### Resto de pistas activas (135 entradas compactas — ninguna truncada)
+
+| ID | Estado | Fecha | Dónde | Resumen |
+|---|---|---|---|---|
+| `F-C2VZ-GLOBEX-HOLDOUT-A6` | PISTA_VIVA | 2026-12-09 | NQ/ES/YM/RTY M1 NT8, noc… | C2_VZ dentro de la sesión CME (compra 18:00, sale 09:30 ET, stop 0,5 ATR) en su … |
+| `F-ATH-MESETAS-20261209-B` | PISTA_VIVA | 2026-12-09 | IBS-NQ, Donchian-GC y TT… | [ATH_PLANTILLAS] IBS-NQ, Donchian-GC y TT-NQ: la celda de la plantilla en la med… |
+| `F-ATH-ATR-ORO-SIN-EVIDENCIA` | EN_SEGUIMIENTO | 2026-12-09 | GC futuro, H1 UTC | Vela H1 > 2,5 ATR(200) que cierra en su 25 % extremo, entrada a favor con stop 0… |
+| `F-ZGAP-MACRO-M15-NQ` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/zgap_macro… | ZONAS_GAPS en NQ M15 con entrada límite (M1_c0_o0_m1_e11 FAV_LIM): profundizació… |
+| `F-ZGAP-M15-HOLDOUT-A5-ABIERTO` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/holdout_a5… | Apertura única del HOLDOUT A5 de ZONAS_GAPS_M15 en NQ (FAV_LIM primaria y CON_LI… |
+| `F-U1-CRUZADO-TRASLADO-20261208` | EN_SEGUIMIENTO | 2026-12-08 | TERMINAL sellado 2026-10… | Regla congelada de U1-CRUZADO trasladada a US500 → ES y USA30 → YM con la banda … |
+| `F-RESCATE-MACRO-M5-M15` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/rescate_ma… | Re-corrida macro en M5/M15 de TORI, ZGAP, CVGAP2, doble retroceso, CONF_CVR, esp… |
+| `F-N0-SEGUNDO-INTENTO-FORENSE` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/indagacion… | Celda N0_r2_ah2_d0_CONF_2R de SEGUNDO_INTENTO: REP NQ negativo entre DESC y hold… |
+| `F-MOTOR-V3C-SIN-ARTEFACTOS` | PISTA_VIVA | 2026-12-08 | 39 ETF D1 y canastas, or… | Motor V3-T sin las series CME con roll sin ajustar (K68) ni H1: Sharpe en exceso… |
+| `F-MOTOR-REGIMEN-UNIFICADO` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/motor_regi… | Motor de régimen unificado: 2 etapas con max_corr 0,45 sobre los pares de meseta |
+| `F-MESETAS-PARES-FRANKLIN-SUB` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/mesetas_y_… | Pares decorrelacionados de módulos FundedSync en NQ (FS_O+FS_S, FS_N+FS_O; el in… |
+| `F-CALIBRACION-GENERADOR-G3` | EN_SEGUIMIENTO | 2026-12-08 | docs/research/calibracio… | Arquitectura de una etapa con meseta y pares decorrelacionados (G3) frente al mo… |
+| `F-U1-CRUZADO-HOLDOUT-20261206` | PISTA_VIVA | 2026-12-07 | docs/research/areas_expa… | U1-CRUZADO congelado (señal en USATECH, ejecución en NQ) sobre el holdout sellad… |
+| `F-TRZSF-EXPECTATIVAS-Y-DATA-HL` | EN_SEGUIMIENTO | 2026-12-07 | docs/research/exploracio… | Expectativas de T, R, Z, SOM y Franklin contra holdout y forward hasta el 2026-1… |
+| `F-EXPLORACION-MARKETPLACE-SQX` | EN_SEGUIMIENTO | 2026-12-07 | docs/research/exploracio… | Exploración sólo en DESC de frentes del marketplace SQX: plantillas de gap ATR e… |
+| `F-FABRICA-PRIMAS-PROP-V2` | PISTA_VIVA | 2026-12-06 | docs/research/fabrica_pr… | Fábrica de primas para prop, tanda 2: FX G10 reversión, sectores BAB, rotación d… |
+| `F-FABRICA-PRIMAS-PROP-V1` | PISTA_VIVA | 2026-12-06 | docs/research/fabrica_pr… | Fábrica de primas para prop, tanda 1: 5 familias contra Carril2_Sell16 (criterio… |
+| `F-FABRICA-FRECUENTE-PROP-V4` | PISTA_VIVA | 2026-12-06 | docs/research/fabrica_fr… | Fábrica de primas para prop, tanda 4 de alta frecuencia: fade overnight-intradía… |
+| `F-CRIPTO-PRE2021-UNIVERSO-COMPLETO` | EN_SEGUIMIENTO | 2026-12-06 | docs/research/cripto_pre… | Confirmación spot 2018-2020 de V2 re-medida con todos los pares USDT de Binance … |
+| `F-CRIPTO-HIBRIDO-V31D-V24H` | EN_SEGUIMIENTO | 2026-12-06 | docs/research/cripto_hib… | Híbrido cripto 50/50: v3 diario + v2 a 4H limpio, con bruto 1,00x y neutralidad … |
+| `F-COMBINACION-TERMINAL-C2-INTRADIA8` | EN_SEGUIMIENTO | 2026-12-06 | docs/research/combinacio… | Cartera congelada 70 % Carril2_Sell15 + 30 % INTRADIA8, lectura única en TERMINA… |
+| `F-NQ-LARGOS-APERTURA-A5` | PISTA_VIVA | 2026-12-05 | docs/research/nq_largos_… | SOM_L + FRANKLIN_L en NQ (CIERRE_RTH_s1, sin filtro), lectura única del HOLDOUT … |
+| `F-MOTOR-V4-PRIMAS-NO-CONCLUYENTE` | EN_SEGUIMIENTO | 2026-12-05 | docs/research/motor_v4_p… | Motor V3-T con primas fechadas nuevas (víspera de feriado, pre-FOMC, ciclo FOMC,… |
+| `F-MOTOR-MINI-BUILDER-INDICES-REP` | PISTA_VIVA | 2026-12-05 | Futuros M1NT8 NQ, ES, YM… | El motor Mini-Builder (Top-30 en DESC) elige mejor que 39 corridas nulas en lect… |
+| `F-MINI-BUILDER-TOM-VENTANA-SIN-POTENCIA` | EN_SEGUIMIENTO | 2026-12-05 | docs/research/mini_build… | Fin de mes en su ventana (penúltimo día hábil → 4 sesiones) como bloque del Mini… |
+| `F-METASIMU-FUTUROS-SIN-MATERIA-PRIMA` | EN_SEGUIMIENTO | 2026-12-05 | familia METASIMU_FUTUROS | Proceso de selección anual con topes (V3-T) sobre 14 futuros CME de cinco clases… |
+| `F-CRIPTO-COMBO-HOLDOUT-A5` | PISTA_VIVA | 2026-12-05 | docs/research/cripto_com… | Combo cripto 50 % 1D + 50 % 4H (CM4/XSMOM) con lectura única del HOLDOUT A5 (pot… |
+| `F-CRIPTO-BUILDER-V2-PRE2021-SPOT` | PISTA_VIVA | 2026-12-05 | docs/research/cripto_bui… | Ensamble congelado del builder cripto v2 (CM4 eficiencia × conteo + XSMOM, pesos… |
+| `F-CRIPTO-BUILDER-V2-FAMILIAS` | PISTA_VIVA | 2026-12-05 | docs/research/cripto_bui… | Builder cripto v2 por familias (OFI taker, CM4 eficiencia × conteo, XSMOM) con s… |
+| `F-CRIPTO-BUILDER-FLUJO` | EN_SEGUIMIENTO | 2026-12-05 | docs/research/cripto_bui… | Builder de flujo PIT en perpetuos Binance (18 candidatos OFI, volumen firmado, e… |
+| `F-CRIPTO-BUILDER-4H-PRE2021` | PISTA_VIVA | 2026-12-05 | docs/research/cripto_bui… | Builder cripto 4H congelado, validado en Spot 2018–2020 sin re-optimizar, más un… |
+| `F-CRIPTO-BUILDER-4H` | PISTA_VIVA | 2026-12-05 | docs/research/cripto_bui… | Builder cripto en barras 4H PIT (CM4 y XSMOM a 4 horas, walk-forward y ensamble … |
+| `F-BUILDER-V2-EURUSD-FUERA-DE-MUESTRA` | PISTA_VIVA | 2026-12-04 | EURUSD H1 Dukascopy, día… | Los 14 mecanismos del Builder SQX V2 (rupturas con orden stop en EURUSD H1, eleg… |
+| `F-NYO-RUPTURA-INFORMA-NO-PAGA` | PISTA_VIVA | 2026-12-03 | ES, YM, NQ; barras H1; s… | Ruptura del rango de 24 h (H1) comprada a la apertura de Nueva York (9–11 ET), c… |
+| `F-BUILDER-PILOTO-EURUSD-H1` | EN_SEGUIMIENTO | 2026-12-02 | SQX Builder, EURUSD H1, … | El Builder de SQX en EURUSD H1 (2003–2011) contra 3 placebos emparejados: ¿separ… |
+| `F-METASIMU-CONFIANZA-V3` | EN_SEGUIMIENTO | 2026-12-01 | Carteras multi-estrategi… | En el Meta-Simulador de Confianza V3, Solo_C1 y el escalado por N_eff objetivo =… |
+| `F-GEN-SESION2-REVERSION-SESION-NO` | EN_SEGUIMIENTO | 2026-12-01 | NQ, ES, YM, RTY M1 de NT… | Generador viable v2 (exploratorio): 9 mecanismos de sesión entera aptos para pro… |
+| `F-FABRICA-F02-F19-PARIDAD-FUTUROS` | EN_SEGUIMIENTO | 2026-12-01 | NQ, ES, YM, RTY (fábrica… | F02 (noche Globex tras día bajista) y F19 (día siguiente a rango ancho): paridad… |
+| `F-EXTERNAS-ESCALA-GAUSSIAN-H4` | PISTA_VIVA | 2026-12-01 | NQ, ES, YM, GC (H4) | EXTERNAS-ESCALA (198 reglas externas en A5): sólo Gaussian Trend H4 (V136/V137) … |
+| `F-TESOROS-FIN-DE-MES-PREMUESTRA` | PISTA_VIVA | 2026-11-30 | Tesoros EE. UU. (TLT, IE… | La compra de fin de mes en Tesoros reaparece en datos limpios 2002–2004, pero la… |
+| `F-MOTOR-V3-TOPES-Y-TIMING-PERSISTENTE` | PISTA_VIVA | 2026-11-30 | Motor de 56 series | Con topes de concentración (≤ 2 por activo, ≤ 4 por arquetipo) el motor mejora e… |
+| `F-K66-MEDIDO-ETF` | EN_SEGUIMIENTO | 2026-11-30 | Familias en ETF (MACRO_R… | Medidas en exceso de caja, Macro RP (RP4, casi neutral) pierde poco y MVC1 (tend… |
+| `F-FIN-DE-MES-TESOROS-TRES-SENALES` | PISTA_VIVA | 2026-11-30 | Tesoros EE. UU. (SHY, IE… | El rebalanceo de fin de mes en Tesoros aparece por tres caminos independientes d… |
+| `F-C2VZ-GLOBEX-SESION-CME` | PISTA_VIVA | 2026-11-30 | NQ, ES, YM, RTY (micros)… | La señal C2_VZ llevada dentro de la sesión CME (compra 18:00 ET, salida 09:30 ET… |
+| `F-METASIMU-V2-ORTOGONAL-PERO-CARRIL2-ADENTRO` | EN_SEGUIMIENTO | 2026-11-29 | Motor V2 de 56 series; v… | El motor V2 (fechado + P1 Top-10) es casi ortogonal mes a mes a Carril 2 y a las… |
+| `F-METASIMU-V2-MOTOR-TIMING` | PISTA_VIVA | 2026-11-29 | Motor de estrategias mul… | Un generador sin conocimiento futuro (reglas fechadas, simétrico) con selección … |
+| `F-METASIMU-V2-HOLDOUT-CONFIRMA-EN-EXCESO` | PISTA_VIVA | 2026-11-29 | Motor de 56 series D1/H1… | El motor V2 configurado (fechado + P1 Top-10, regenerar cada 12 m) confirma en s… |
+| `F-CRIPTO-SPOT-LONG-ONLY-Y-MARGEN` | PISTA_VIVA | 2026-11-29 | Binance spot USDT 2018-0… | En spot 2018–2020, CM4 sobrevive a medir sólo la pata compradora y sólo el perío… |
+| `F-T-MECANISMO-ETF-APALANCADOS` | EN_SEGUIMIENTO | 2026-11-28 | ETFs 3x Yahoo + futuros … | Explicación de la ventaja de T (apertura NT8) por el flujo de rebalanceo de ETFs… |
+| `F-PRE-FOMC-LIMPIO-20Y` | EN_SEGUIMIENTO | 2026-11-28 | ES, NQ, YM, EMD, RTY, GC… | Deriva Pre-FOMC sobre calendario ex ante puro (165 reuniones programadas, exclui… |
+| `F-CRIPTO-OFI-PRE-2017-2020` | EN_SEGUIMIENTO | 2026-11-28 | 89 pares Binance Spot (2… | Flujo agresor taker en Binance Spot virgen 2018-05..2020-12 (32m, 89 pares) + HO… |
+| `F-CRIPTO-MICROESTRUCTURA-PIT` | PISTA_VIVA | 2026-11-28 | 226 perpetuos PIT USDT-M… | 4 mecanismos no-OHLC en 226 perpetuos PIT Binance (2021..2026-09, DESC+REP 51m, … |
+| `F-CRIPTO-CM4-PRE-2017-2020` | EN_SEGUIMIENTO | 2026-11-28 | 89 pares Binance Spot ca… | Pre-confirmación en Binance Spot virgen 2018-05..2020-12 (32m) de CM4_Flow_Effic… |
+| `F-CARTERA-OPERATIVA-TAMANOS-EN-VIVO` | EN_SEGUIMIENTO | 2026-11-28 | Cuentas FTMO Swing 100K,… | Asignación por cuenta con creencias en vivo (no Sharpes de backtest): Carril 2 e… |
+| `F-TENDENCIA-NO-EQUITY-MENSUAL` | EN_SEGUIMIENTO | 2026-11-27 | ETFs Yahoo ajustados 200… | Momentum de serie de tiempo mensual (signo 12 meses, riesgo inverso a vol 63 d) … |
+| `F-SUPERCARTERA-V2-MULTIFRENTE` | PISTA_VIVA | 2026-11-27 | CME + M1 NT8 + M1DK Glob… | Super-Canasta v2 multi-frente ortogonal a volatilidad identica 10% (W-FRI/M) y C… |
+| `F-REGLA-CARTERA-DECORRELACIONADA-B` | PISTA_VIVA | 2026-11-27 | MNQ/MES USD 1 micro, 201… | Regla fija de cartera: elegibles t ≥ 1,5 y ≥ 60 % años +, orden por t, corr ≤ 0,… |
+| `F-RATIOS-BONOS-AR-PRIMA-LEY` | EN_SEGUIMIENTO | 2026-11-27 | AL30, GD30, AL35, GD35, … | Ratio ley NY / ley local de bonos soberanos argentinos con el mismo flujo (GD/AL… |
+| `F-MACRO-RISK-PREMIA-HOLDOUT-A5-B` | PISTA_VIVA | 2026-11-27 | ETFs Yahoo adjclose + ^T… | MACRO_RISK_PREMIA (41 ETFs adjclose 2006-2026, cero =F): evaluacion unica en HOL… |
+| `F-MACRO-CTA-VRP-20Y` | PISTA_VIVA | 2026-11-27 | 16 ETFs macro no-equity … | CTA multi-horizonte sin equity (16 ETFs macro, 21/63/126/252d) + Vol-Managed Mor… |
+| `F-M1-RELVAL-EVENTOS-20Y` | PISTA_VIVA | 2026-11-27 | Futuros CME M1 (ES, NQ, … | Efectos de calendario/eventos y relative-value en futuros CME M1 (ES, NQ, YM, GC… |
+| `F-HOLDOUT-A5-NOCME-CONJUNTO-B` | EN_SEGUIMIENTO | 2026-11-27 | Futuros M1 NT8 + ETFs ad… | Apertura unica conjunta HOLDOUT A5 No-CME (Carril 2 + Macro RP + Cripto v3 + Cri… |
+| `F-GLOBAL-VOLCOMP-M1DK-B` | EN_SEGUIMIENTO | 2026-11-27 | DAX, EuroStoxx, FTSE, Ni… | C2_VZ y C2_EVRP (señal del VIX/GVZ de EE. UU.) aplicados a DAX, EuroStoxx, FTSE,… |
+| `F-GLOBAL-VOLCOMP-M1DK` | PISTA_VIVA | 2026-11-27 | DAX, EuroStoxx, FTSE, Ni… | Transferencia global F-COMPRESION-VOL-CRECE (C2_VZ y C2_EVRP + CBOE VIX/VXN/VIX9… |
+| `F-FX-MACRO-FIX-20Y` | EN_SEGUIMIENTO | 2026-11-27 | EURUSD/USDJPY/XAUUSD M1 … | Reloj horario FX K58 (EURUSD/USDJPY Dukascopy), oro Asia/Londres vs COMEX NY, re… |
+| `F-CRIPTO-XSMOM-STAG5D-EX-TRADFI` | PISTA_VIVA | 2026-11-27 | Binance USDT-M PIT 226 m… | Momentum transversal cripto 21d escalonado en 5 tranches (top-4/bot-4 patas acti… |
+| `F-CRIPTO-XSMOM-SPOT-2017-2019` | EN_SEGUIMIENTO | 2026-11-27 | Binance Vision Spot USDT… | Reglas congeladas CR3_XSMOM_21d_Stag5d y CR3_XSMOM_BetaNeut_Stag5d en Binance Sp… |
+| `F-CRIPTO-V3-2019-FUERA-DE-MUESTRA-B` | EN_SEGUIMIENTO | 2026-11-27 | Perpetuos USDT-M de Bina… | Canasta CRIPTO-PIT v3 (XSMOM + BetaNeut + BAB, pesos congelados) en el tramo ant… |
+| `F-CRIPTO-TENDENCIA-DECORRELACIONADA-C` | EN_SEGUIMIENTO | 2026-11-27 | Binance USDT-M 2021-01 →… | Tendencia (Donchian 1D, EMA 4H) y momentum transversal neutral en perpetuos USDT… |
+| `F-CRIPTO-PIT-V3-HOLDOUT-A5-B` | EN_SEGUIMIENTO | 2026-11-27 | Binance USDT-M PIT 226 m… | CRIPTO-PIT v3 (226 perpetuos PIT ex-TradFi, 20 bps + funding): evaluacion unica … |
+| `F-CRIPTO-OFI-HOLDOUT-A5-B` | EN_SEGUIMIENTO | 2026-11-27 | Binance USDT-M PIT 226 m… | CRIPTO-OFI-PIT no-OHLC (taker buy/sell 226 perpetuos PIT, cero iteracion REP): e… |
+| `F-CARRIL2-VOL-LOCAL-K61` | PISTA_VIVA | 2026-11-27 | ASX200/^AXVI, Dow/^VXD, … | Corrección K61 de volatilidad implícita local (^AXVI, ^VXD, ^RVX, ^GVZ) vs ^VIX … |
+| `F-CARRIL2-TRANSFIERE-Y-SUPERA-PLACEBO-B` | PISTA_VIVA | 2026-11-27 | DAX, FTSE, CAC, EuroStox… | Carril 2 (IBS-VIX, Double 7, Turnaround Tuesday, cambio de mes, VBB) es un mecan… |
+| `F-CARRIL2-EMD-VIRGEN` | EN_SEGUIMIENTO | 2026-11-27 | EMD M1 NT8 (2006-01 → 20… | Transferencia congelada de Carril 2 (9 reglas de tools/carril2.py) a E-mini S&P … |
+| `F-CANASTA-CARRIL2-HOLDOUT-A5` | EN_SEGUIMIENTO | 2026-11-27 | ES, NQ, YM, RTY, GC (M1 … | Canasta Carril 2 Sellada 16 (swing en futuros ES/NQ/YM/RTY/GC, sin VZ/EVRP) conf… |
+| `F-FS-O-N-A5` | PISTA_VIVA | 2026-11-26 | NQ, meses DESC/REP de A5… | O y N de FundedSync (traducción corregida) en R/ATR20 por DESC → REP de A5 (2018… |
+| `F-CARTERAS-LOCALES-INTRADIA-REDUNDANTES` | PISTA_VIVA | 2026-11-26 | NQ/ES, 2019-07 → 2026-09… | Correlación de las carteras locales (INTRADIA8, INTERDIA3, C2VZ_2, P_OPT_SF_v2) … |
+| `F-CARRIL2-EXTENSION-2026` | PISTA_VIVA | 2026-11-26 | ES/NQ/YM/RTY/GC M1 de NT… | Carril 2 (24 definiciones) extendido a 2025-08 → 2026-09, sólo DESC/REP |
+| `F-CAIDA-2026-ESTRATEGIAS-DE-LA-MANANA` | PISTA_VIVA | 2026-11-26 | MNQ/MES 1 micro, 2019-07… | Caída de may–sep 2026 de la cartera Intradía (INTRADIA8) y mitigaciones/candidat… |
+| `F-RESCATE-25K-T-SOLA` | EN_SEGUIMIENTO | 2026-11-25 | Kaggle edgelab-cartera-g… | Rescate de la LucidFlex 25K (saldo 24.270, colchón ≤ 270) con subconjuntos de la… |
+| `F-ESTABILIZADORES-MANANA-SIN-POTENCIA` | EN_SEGUIMIENTO | 2026-11-25 | Meses A5 2020–2025 | Estabilizadoras de la canasta de la mañana: C2_VZ, SOM sin_finde, OVERNIGHT-INV … |
+| `F-CAIDA-2026-PRECIO-NO-SIZING` | EN_SEGUIMIENTO | 2026-11-25 | NQ y ES M1 NT8 2018-2026… | Caída 2026Q2-Q3 de las estrategias de la mañana (RQ5, ES5N, Franklin, T_ES): ¿si… |
+| `F-FS-IL-REMEDICION-V-CANDIDATA` | PISTA_VIVA | 2026-11-21 | NQ M1 de NT8, 2010 → 202… | Re-medición de los 15 módulos de FundedSync con la traducción IL corregida (comm… |
+| `F-RQ5-REGIMEN-ROBUSTO` | PISTA_VIVA | 2026-11-20 | NQ/ES/YM/RTY/EMD M1 A5 | RQ5 banda de ruido (Zarattini), fábrica, régimen 2018–2025 |
+| `F-RQ5-HOLDOUT-NO-CONCLUYENTE` | PISTA_VIVA | 2026-11-20 | NQ/ES/YM/RTY/EMD M1, mes… | RQ5 fábrica, holdout A5 2018-01 → 2026-09 (cinco índices) |
+| `F-CANASTA-T-R-Z-RQ5-DIVERSIFICA` | PISTA_VIVA | 2026-11-20 | NQ (y RQ5 en ES/YM/RTY),… | Correlación y canasta de las fábricas A20, T, R, Z-banda y RQ5 (1 R por operació… |
+| `F-A20-SOLO-CORTA-HOLDOUT-TERMINAL` | PISTA_VIVA | 2026-11-20 | NQ M1 de NT8, holdout te… | A20 NQ fábrica (sólo cortos) en el holdout terminal 2026-10-01 → 2026-11-16 y su… |
+| `F-Z-TRANSFER-RTY` | PISTA_VIVA | 2026-11-19 | RTY (EMD sin datos sufic… | Z (ZetaTrend de FundedSync, fábrica, stop 0,25 × ATR20) en Russell (RTY) y MidCa… |
+| `F-Z-SEVERIDAD-DOSIS-RESPUESTA` | PISTA_VIVA | 2026-11-19 | NQ, RTY (ES débil) | Z (ZetaTrend): severidad del filtro de día de tendencia (ninguna cubeta toca la … |
+| `F-RQ5-REGIMEN-ACTUAL` | PISTA_VIVA | 2026-11-19 | NQ/ES/YM M1 A5 | RQ5 (Noise-Band Momentum, Zarattini) en NQ+ES+YM, régimen 2018–2025 |
+| `F-ROBOQUANT-BRUTO-SIN-NETO` | EN_SEGUIMIENTO | 2026-11-19 | ES, NQ, YM futuros M1 (N… | Reglas del Marketplace de Roboquant en futuros: RQ5 banda de ruido de Zarattini,… |
+| `F-REVERSION-CORTA-APAGADA-2018` | PISTA_VIVA | 2026-11-19 | ES, NQ, YM, RTY | Reversión de corto plazo en índices de varios días (IBS+VIX, Double Seven, Turna… |
+| `F-R-ATRPHASE-EN-R` | PISTA_VIVA | 2026-11-19 | NQ (principal), ES | R (AtrPhase, FundedSync) llevado a R con stop de catástrofe 0,25 × ATR20 de la s… |
+| `F-LUCID-PLAN` | PISTA_VIVA | 2026-11-19 | NQ/MNQ, LucidFlex | Plan de LucidFlex con piso y DLL intradía: tamaño, contratos, evaluaciones a la … |
+| `F-LUCID-PERIODO-MINIS` | PISTA_VIVA | 2026-11-19 | NQ/MNQ, LucidFlex 25K–15… | Canasta T+R+ZB: tramo 2025-08 → 2026-09 y tamaño en minis en LucidFlex |
+| `F-LUCID-GUIA-TAMANOS` | PISTA_VIVA | 2026-11-19 | NQ/MNQ, LucidFlex 25K–15… | LucidFlex por tamaño con el marco de la guía (EV por examen, tiempos, cartera co… |
+| `F-FRANKLIN-DIAS-VOLATILES` | PISTA_VIVA | 2026-11-19 | NQ, ES | Franklin (10:00 NY, NQ+ES) operado sólo en días volátiles: tercio superior del A… |
+| `F-FLUJOS-MACRO-C1` | EN_SEGUIMIENTO | 2026-11-19 | ES, NQ, YM, GC | Carril 1 del catálogo de Antigravity (FM1 canal VIX9D/VIX a las 10:00, FM2 banda… |
+| `F-COMPRESION-VOL-CRECE` | PISTA_VIVA | 2026-11-19 | ES, NQ | Compresión de volatilidad implícita (z-score de 6 barras de VIX/VXN y VIX9D < −1… |
+| `F-CARRIL2-LOTE2-VOL` | EN_SEGUIMIENTO | 2026-11-19 | ES, NQ, YM, GC | Swing en índices por régimen de volatilidad implícita (pico BB 2σ, P80, eVRP, z-… |
+| `F-CARRIL2-LOTE1-SIN-EVIDENCIA` | EN_SEGUIMIENTO | 2026-11-19 | ES, NQ, YM, RTY (+GC en … | Swing/calendario en índices sobre el motor de barras calibrado: IBS+VIX, Double … |
+| `F-CANASTA-T-R-ZBANDA-PROP` | PISTA_VIVA | 2026-11-19 | NQ, LucidFlex 25K | Canasta T+R+Z-banda en LucidFlex (frecuencia y rendimiento en la cuenta) |
+| `F-A20-FUERA-DEL-FORWARD` | PISTA_VIVA | 2026-11-19 | NQ M1 | A20 (FundedSync, NQ): veredicto «sólo forward» sin estar en la vigilancia forwar… |
+| `F-A20-DESDE-2017` | EN_SEGUIMIENTO | 2026-11-19 | NQ | A20 (Absorb 20 min, cortos, FundedSync): negativo en la ventana completa y meset… |
+| `F-T-REVISADO-EN-R` | PISTA_VIVA | 2026-11-18 | NQ (principal), ES, YM; … | T (FundedSync) revisado en su unidad natural (R): bruto positivo en NQ en 13 de … |
+| `F-SENALES-ESTABLES-SOM-FRANKLIN` | PISTA_VIVA | 2026-11-18 | NQ, ES, EMD, RTY futuros… | Dos señales brutas estables confirmadas en datos no usados: Franklin (años limpi… |
+| `F-OTR930-SIN-REGIMEN` | EN_SEGUIMIENTO | 2026-11-18 | NQ y Dow M1 | OTR930-NQ (papel): sin régimen detectable y negativa fuera del Nasdaq |
+| `F-LUXIMB-A5-REVERSION-BRUTA-B` | PISTA_VIVA | 2026-11-18 | NQ futuros M1 (NT8) cali… | Fade hacia A después de un impulso fuerte (D3_20, amplitud ≥ p60 causal) en NQ: … |
+| `F-FRANKLIN-OTROS-INDICES` | PISTA_VIVA | 2026-11-18 | YM, EMD, RTY, GC futuros… | Franklin (sesgo a las 10:00 NY: arriba del máximo de Londres y del VWAP → compra… |
+| `F-TURTLES-ORO-VIERNES` | PISTA_VIVA | 2026-11-17 | GC (XAUUSD M1, costos de… | Turtles 55/20 y 20/10 (con filtros de la ficha SQX) en oro, cerrando el viernes |
+| `F-TURTLES-ORO-MESETA-C` | PISTA_VIVA | 2026-11-17 | GC/MGC (XAUUSD M1, costo… | Turtles 55/20 en oro con cierre del viernes (base de fábrica): réplica 2004–2010… |
+| `F-FRICCION-RELATIVA-REGIMEN` | PISTA_VIVA | 2026-11-17 | NQ, ES, YM futuros (M1 N… | El «antes no, ahora sí» de las estrategias externas es fricción relativa: fija e… |
+| `F-COSECHA-POZO-V4-HOLDOUT` | EN_SEGUIMIENTO | 2026-11-17 | GC, NQ, YM | Holdout sellado de la canasta v4 (cosecha del pozo, 10 reglas) del 1-oct al 13-n… |
+| `F-COSECHA-POZO-V4` | EN_SEGUIMIENTO | 2026-11-17 | GC (5 reglas), NQ (4), Y… | Cosecha del pozo de pistas vivas sin acta con la regla de la cartera: 330 pistas… |
+| `F-CONNORS-INDICES-SQX` | PISTA_VIVA | 2026-11-17 | ES, NQ, YM (M1 Dukascopy… | Reversión corta en índices del catálogo SQX (Buy dips RSI5 con límite, Double 7 … |
+| `F-CANASTAS-EN-LUCID` | PISTA_VIVA | 2026-11-17 | LucidFlex 25K; series de… | Canastas vigentes (v2, v3, B, v2+B) en LucidFlex 25K: la ventaja contraída se mo… |
+| `F-SQX-INTRADIA-PLANTILLA` | EN_SEGUIMIENTO | 2026-11-16 | SQX lote 2 | Plantillas del Builder de SQX (TrendFollowing) en M30 con cierre al final del dí… |
+| `F-SOM-QUANTLAB-NQ` | PISTA_VIVA | 2026-11-16 | NQ (señal M1 USATECH, co… | SessionOpenMomentum (EA QuantLab MT5, de fábrica): a las 09:35 NY compra/vende s… |
+| `F-NOCHE-MOVIDA-Z-Y-PREAPERTURA-ES` | PISTA_VIVA | 2026-11-16 | FundedSync Z (NQ), PREAP… | Noche movida (tercil alto del rango 18:00→09:30 relativo, causal) como contexto |
+| `F-FUNDEDSYNC-T-KNN` | PISTA_VIVA | 2026-11-16 | NQ (USATECH M1 con costo… | FUNDEDSYNC T (FtmEngine: ORB 15 min + KNN sobre operaciones sombra), valores de … |
+| `F-FRANKLIN-NY-LONDRES-VWAP` | PISTA_VIVA | 2026-11-16 | NQ, ES (señal M1 de CFD,… | Sesgo de Franklin a las 10:00 NY: cierre arriba del máximo de Londres (03:00–09:… |
+| `F-CARTERA-8-NOV` | PISTA_VIVA | 2026-11-16 | Futuros NQ/ES/GC (3 con … | Cartera de 8 reglas elegida con regla fija (R>0 DESC y REP, fricción ≤0,08 R, es… |
+| `F-CANASTA-TZR` | PISTA_VIVA | 2026-11-16 | NQ | Canasta FundedSync T + Z + R (correlación diaria −0,12 / 0,29 / −0,04) |
+| `F-DELTASWEEP-SEQ2-AM` | EN_SEGUIMIENTO | 2026-11-14 | NQ ago-2025 → sep-2026, … | DeltaSweep NQ: dos disparos V4 ancho seguidos en la misma dirección (≤ 600 s) en… |
+| `F-PIVOTE-CERCA-DE-ZONAS-HFT` | EN_SEGUIMIENTO | 2026-11-11 | Niveles de pivote de 1 m… | Un pivote de 1 min con zonas HFT recientes cerca se atraviesa más que uno lejos:… |
+| `F-OP2-YM-B` | EN_SEGUIMIENTO | 2026-11-11 | YM, cluster K4_A025_V180… | OP-2 en YM: la continuación en el primer regreso a un cluster grande paga en bru… |
+| `F-LUXIMB-ZONAS-VS-CONTROL-B` | PISTA_VIVA | 2026-11-11 | NQ y USATECH, D3_20 ampl… | Expansión con ≥ 3 zonas OG/VI en su 25 % inicial revierte mejor que la misma exp… |
+| `F-LUXIMB-AMARILLA-B` | EN_SEGUIMIENTO | 2026-11-11 | NQ y USATECH 2025-08 → 2… | Impulso → caja amarilla → ruptura a favor → regreso → entrada en contra (origina… |
+| `F-HFT-CLUSTER-GRANDE-NO-DEFIENDE-D` | PISTA_VIVA | 2026-11-11 | NQ y YM (RTY sin ticks s… | En el primer regreso a un cluster HFT grande el precio lo atraviesa más que a un… |
+| `F-BANDAS-EURUSD-APROX` | EN_SEGUIMIENTO | 2026-11-11 | EURUSD Dukascopy | Ir hacia una banda de concentración OG+VI desde x pips (1:1 / 1:1,5, objetivo bo… |
+| `F-AMARILLA-DESPUES-VWAP-LEJOS` | PISTA_VIVA | 2026-11-11 | NQ y USATECH 2025-08 → 2… | Caja amarilla: entrar en contra recién cuando el precio cierra de vuelta del otr… |
+| `F-HFT-ZONAS-NO-SON-SOPORTE` | PISTA_VIVA | 2026-11-10 | NQ, GC, YM (ES débil); c… | Donde hubo actividad HFT (clusters grandes o de 4 zonas) el nivel rebota MENOS q… |
+| `F-HFT-CLUSTERS-GRANDES-RUPTURA-NQ` | PISTA_VIVA | 2026-11-10 | NQ (y ES con signo opues… | Clusters HFT grandes de NQ (8 zonas, ancho ≥ X/2): al tocarlos el precio los atr… |
+| `F-U1-BAJA-FRECUENCIA` | EN_SEGUIMIENTO | 2026-11-08 | CANASTA-GLOBAL: 10 regla… | Familia U1 de baja frecuencia (zonas y grillas U1 en NQ, ES, GC y CFD): única ca… |
+| `F-HUIDA-CONTINUACION` | PISTA_VIVA | 2026-11-04 | Familias de continuación… | No entrar en continuación justo después de una huida fuerte en contra (`veto_hui… |
 
 ## 6. Datos locales
 

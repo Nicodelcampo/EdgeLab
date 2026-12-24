@@ -1,12 +1,14 @@
-# EdgeLab — índice canónico del proyecto
+# EdgeLab — índice histórico de referencia (corte 2026-09-02)
 
-Corte del índice: 2026-09-02 (la entrada vigente es el handoff del 2026-10-14, arriba). Rama de integración: `foundation/f0b-compatibility-probe`. Resolver el HEAD remoto al entrar.
+> **Nota (2026-12-20):** Este archivo conserva el índice histórico del 2026-09-02. **Entrada vigente:** `CLAUDE.md` (o `AGENTS.md`/`GEMINI.md`), `docs/ESTADO_VIVO.md` y `python -m edgelab inicio`. Directorio vivo: `docs/RECURSOS_EDGELAB.md`.
+
+Rama de integración: `foundation/f0b-compatibility-probe`. Resolver el HEAD remoto al entrar.
 
 Este índice ordena el repositorio sin mover, mergear ni borrar historia. Autoridad: spec/manifest congelado del objeto > `PENDIENTE.md` > `docs/CURRENT.md` > estos índices > resúmenes históricos.
 
-## Lectura corta
+## Lectura corta (vigente + archivo 2026-09-02)
 
-0. `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` — **entrada vigente (2026-10-14)**: datos, L2, integración y prioridades. Lo de abajo es el corte del 2026-09-02.
+0. **`CLAUDE.md` / `docs/ESTADO_VIVO.md` / `python -m edgelab inicio`** — entrada vigente del repositorio. (Handoff histórico oct-2026: `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md`.)
 1. `docs/CURRENT.md` — estado vivo y bloqueo actual.
 2. `docs/OPEN_IDEAS_INDEX_2026-09-02.md` — ideas, investigaciones y condiciones de reentrada.
 3. `docs/PROJECT_CHRONOLOGY_2026-09-02.md` — cronología desde la baseline hasta P-68.

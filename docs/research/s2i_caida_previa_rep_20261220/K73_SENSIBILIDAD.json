@@ -1,0 +1,445 @@
+{
+ "_doc": "K73 (2026-12-21): remedición con los anuncios programados del FOMC (edgelab/calendario_fomc.py). Sensibilidad sobre fechas DESC y REP ya leídas: no reservó ni resolvió nada en LIBRO_LORD.json y no cambia el veredicto registrado.",
+ "DESC": {
+  "SEC_PRE_FOMC_CME": {
+   "veredicto": {
+    "publicado": "PASA_G1_G4_BAJA_FREC",
+    "corregido": "NO_PASA_G1_G4"
+   },
+   "dias_activos": {
+    "publicado": 95,
+    "corregido": 86
+   },
+   "ops_totales": {
+    "publicado": 285,
+    "corregido": 258
+   },
+   "ops_mes": {
+    "publicado": 1.98,
+    "corregido": 1.79
+   },
+   "bruto_R_op": {
+    "publicado": 0.1188,
+    "corregido": 0.0831
+   },
+   "neto_1x_R_op": {
+    "publicado": 0.0849,
+    "corregido": 0.0501
+   },
+   "neto_2x_R_op": {
+    "publicado": 0.0509,
+    "corregido": 0.017
+   },
+   "fric_med_R": {
+    "publicado": 0.032,
+    "corregido": 0.0295
+   },
+   "mae_p95_R": {
+    "publicado": 0.886,
+    "corregido": 0.89
+   },
+   "R_total_1x": {
+    "publicado": 8.06,
+    "corregido": 4.31
+   },
+   "R_total_2x": {
+    "publicado": 4.83,
+    "corregido": 1.46
+   },
+   "R_mes_1x": {
+    "publicado": 0.056,
+    "corregido": 0.03
+   },
+   "mdd_R": {
+    "publicado": -1.66,
+    "corregido": -2.29
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.59,
+    "corregido": 0.368
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.357,
+    "corregido": 0.126
+   },
+   "sharpe_m": {
+    "publicado": 0.605,
+    "corregido": 0.368
+   },
+   "t_mes": {
+    "publicado": 2.1,
+    "corregido": 1.27
+   },
+   "p_mes": {
+    "publicado": 0.019,
+    "corregido": 0.104
+   },
+   "p_placebo": {
+    "publicado": 0.0025,
+    "corregido": 0.0299
+   },
+   "max_anio_share": {
+    "publicado": 0.255,
+    "corregido": 0.424
+   },
+   "anios_pos": {
+    "publicado": "14/21",
+    "corregido": "13/21"
+   }
+  },
+  "SEC_PRE_FOMC_ROJA": {
+   "dias_activos": {
+    "publicado": 50,
+    "corregido": 48
+   },
+   "ops_totales": {
+    "publicado": 107,
+    "corregido": 102
+   },
+   "ops_mes": {
+    "publicado": 0.74,
+    "corregido": 0.71
+   },
+   "bruto_R_op": {
+    "publicado": 0.1435,
+    "corregido": 0.1302
+   },
+   "neto_1x_R_op": {
+    "publicado": 0.1139,
+    "corregido": 0.1011
+   },
+   "neto_2x_R_op": {
+    "publicado": 0.0843,
+    "corregido": 0.072
+   },
+   "fric_med_R": {
+    "publicado": 0.0234,
+    "corregido": 0.0222
+   },
+   "mae_p95_R": {
+    "publicado": 0.972,
+    "corregido": 0.978
+   },
+   "R_total_1x": {
+    "publicado": 4.06,
+    "corregido": 3.44
+   },
+   "R_total_2x": {
+    "publicado": 3.0,
+    "corregido": 2.45
+   },
+   "R_mes_1x": {
+    "publicado": 0.028,
+    "corregido": 0.024
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.535,
+    "corregido": 0.476
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.405,
+    "corregido": 0.345
+   },
+   "sharpe_m": {
+    "publicado": 0.542,
+    "corregido": 0.477
+   },
+   "t_mes": {
+    "publicado": 1.88,
+    "corregido": 1.65
+   },
+   "p_mes": {
+    "publicado": 0.019,
+    "corregido": 0.039
+   },
+   "p_placebo": {
+    "publicado": 0.0075,
+    "corregido": 0.015
+   },
+   "max_anio_share": {
+    "publicado": 0.221,
+    "corregido": 0.261
+   }
+  },
+  "SEC_PRE_FOMC_VERDE": {
+   "dias_activos": {
+    "publicado": 71,
+    "corregido": 64
+   },
+   "ops_totales": {
+    "publicado": 175,
+    "corregido": 156
+   },
+   "ops_mes": {
+    "publicado": 1.22,
+    "corregido": 1.08
+   },
+   "bruto_R_op": {
+    "publicado": 0.0748,
+    "corregido": 0.0524
+   },
+   "neto_1x_R_op": {
+    "publicado": 0.0379,
+    "corregido": 0.0167
+   },
+   "neto_2x_R_op": {
+    "publicado": 0.0009,
+    "corregido": -0.019
+   },
+   "fric_med_R": {
+    "publicado": 0.0366,
+    "corregido": 0.0356
+   },
+   "mae_p95_R": {
+    "publicado": 0.771,
+    "corregido": 0.744
+   },
+   "R_total_1x": {
+    "publicado": 2.21,
+    "corregido": 0.87
+   },
+   "R_total_2x": {
+    "publicado": 0.05,
+    "corregido": -0.99
+   },
+   "R_mes_1x": {
+    "publicado": 0.015,
+    "corregido": 0.006
+   },
+   "mdd_R": {
+    "publicado": -1.61,
+    "corregido": -2.37
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.262,
+    "corregido": 0.108
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.006,
+    "corregido": -0.121
+   },
+   "sharpe_m": {
+    "publicado": 0.264,
+    "corregido": 0.107
+   },
+   "t_mes": {
+    "publicado": 0.92,
+    "corregido": 0.37
+   },
+   "p_mes": {
+    "publicado": 0.201,
+    "corregido": 0.377
+   },
+   "p_placebo": {
+    "publicado": 0.1047,
+    "corregido": 0.2219
+   },
+   "max_anio_share": {
+    "publicado": 0.503,
+    "corregido": 1.279
+   },
+   "anios_pos": {
+    "publicado": "11/21",
+    "corregido": "10/21"
+   }
+  },
+  "SEC_CANASTA_2P_LIM025": {
+   "R_total_1x": {
+    "publicado": 23.12,
+    "corregido": 19.36
+   },
+   "R_total_2x": {
+    "publicado": 15.29,
+    "corregido": 11.91
+   },
+   "R_mes_1x": {
+    "publicado": 0.161,
+    "corregido": 0.134
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.924,
+    "corregido": 0.807
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.616,
+    "corregido": 0.5
+   },
+   "sharpe_m": {
+    "publicado": 0.915,
+    "corregido": 0.836
+   },
+   "p_mes": {
+    "publicado": 0.0,
+    "corregido": 0.002
+   },
+   "corr_diaria": {
+    "publicado": 0.002,
+    "corregido": 0.004
+   },
+   "anios_pos": {
+    "publicado": "16/21",
+    "corregido": "15/21"
+   }
+  },
+  "SEC_CANASTA_2P_FIJO": {
+   "R_total_1x": {
+    "publicado": 22.15,
+    "corregido": 18.4
+   },
+   "R_total_2x": {
+    "publicado": 12.79,
+    "corregido": 9.42
+   },
+   "R_mes_1x": {
+    "publicado": 0.154,
+    "corregido": 0.128
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.755,
+    "corregido": 0.646
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.439,
+    "corregido": 0.333
+   },
+   "sharpe_m": {
+    "publicado": 0.805,
+    "corregido": 0.724
+   },
+   "p_mes": {
+    "publicado": 0.002,
+    "corregido": 0.006
+   },
+   "corr_diaria": {
+    "publicado": 0.017,
+    "corregido": 0.02
+   }
+  }
+ },
+ "REP": {
+  "SEC_PRE_FOMC_CME": {
+   "bruto_R_op": {
+    "publicado": 0.0766,
+    "corregido": 0.0829
+   },
+   "neto_1x_R_op": {
+    "publicado": 0.045,
+    "corregido": 0.0508
+   },
+   "neto_2x_R_op": {
+    "publicado": 0.0134,
+    "corregido": 0.0187
+   },
+   "fric_med_R": {
+    "publicado": 0.029,
+    "corregido": 0.0296
+   },
+   "R_total_1x": {
+    "publicado": 1.08,
+    "corregido": 1.22
+   },
+   "R_total_2x": {
+    "publicado": 0.32,
+    "corregido": 0.45
+   },
+   "R_mes_1x": {
+    "publicado": 0.026,
+    "corregido": 0.029
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.434,
+    "corregido": 0.488
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.129,
+    "corregido": 0.18
+   },
+   "sharpe_m": {
+    "publicado": 0.43,
+    "corregido": 0.485
+   },
+   "t_mes": {
+    "publicado": 0.8,
+    "corregido": 0.91
+   },
+   "p_mes": {
+    "publicado": 0.205,
+    "corregido": 0.184
+   },
+   "p_placebo": {
+    "publicado": 0.197,
+    "corregido": 0.1696
+   },
+   "max_anio_share": {
+    "publicado": 0.604,
+    "corregido": 0.536
+   },
+   "anios_pos": {
+    "publicado": "11/21",
+    "corregido": "12/21"
+   }
+  },
+  "SEC_PRE_FOMC_ROJA": {},
+  "SEC_PRE_FOMC_VERDE": {},
+  "SEC_CANASTA_2P_LIM025": {
+   "R_total_1x": {
+    "publicado": 5.88,
+    "corregido": 6.02
+   },
+   "R_total_2x": {
+    "publicado": 4.0,
+    "corregido": 4.12
+   },
+   "R_mes_1x": {
+    "publicado": 0.14,
+    "corregido": 0.143
+   },
+   "sharpe_d_1x": {
+    "publicado": 0.937,
+    "corregido": 0.958
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.641,
+    "corregido": 0.661
+   },
+   "sharpe_m": {
+    "publicado": 0.908,
+    "corregido": 0.93
+   },
+   "p_mes": {
+    "publicado": 0.039,
+    "corregido": 0.037
+   }
+  },
+  "SEC_CANASTA_2P_FIJO": {
+   "R_total_1x": {
+    "publicado": 8.02,
+    "corregido": 8.16
+   },
+   "R_total_2x": {
+    "publicado": 5.85,
+    "corregido": 5.97
+   },
+   "R_mes_1x": {
+    "publicado": 0.191,
+    "corregido": 0.194
+   },
+   "sharpe_d_1x": {
+    "publicado": 1.0,
+    "corregido": 1.017
+   },
+   "sharpe_d_2x": {
+    "publicado": 0.731,
+    "corregido": 0.747
+   },
+   "sharpe_m": {
+    "publicado": 0.81,
+    "corregido": 0.825
+   },
+   "p_mes": {
+    "publicado": 0.056,
+    "corregido": 0.053
+   }
+  }
+ }
+}
