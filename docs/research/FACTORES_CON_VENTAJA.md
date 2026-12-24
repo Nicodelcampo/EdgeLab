@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (129)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -39,11 +39,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES NQ YM RTY, DESC
   - Siguiente: Calcular potencia y nominar para REP con permiso
   - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
-- **ORB 15 y 60 con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), salida tras dos cierres del otro lado del VWAP, costo de mini** (`F-ORB-CONTEXTO-SUPERA-FECHAS-CORRIDAS`, 2026-12-23, CONTEXTO_ORB_PLACEBO_20261223)
-  - Efecto: NQ 2018+: Sharpe 2,04 contra 0,22 con el contexto de otras fechas (p 0,005, 196 corridas). El bruto mejora también donde no se eligió: NQ 2008–2017 p 0,012; ES p 0,008 en las dos épocas; YM p 0,03 y 0,02; RTY 2018+ p 0,065. Neto positivo sólo desde 2018
-  - Dónde: NQ, ES, YM y RTY, DESC
-  - Siguiente: Primer candidato a REP: potencia 89 %, 49 % si el efecto es la mitad. Decide Nico
-  - Evidencia: `docs/research/contexto_orb_placebo_20261223/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor)** (`F-CONTEXTO-NOCHE-AYER-EN-MODULOS`, 2026-12-23, CONTEXTO_ORB_PLACEBO_20261223)
   - Efecto: DESC, 14 módulos, 15.037 operaciones: +0,046 contra −0,005 desvíos, p 0,021 contra contexto de otras fechas; sin W +0,074 contra −0,013, p 0,003. Mejora 12 de 14. Sharpe de la canasta 0,79 a 1,22 con la mitad de las operaciones. El VIX solo no aporta
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1210,10 +1205,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (75)
+## EN_SEGUIMIENTO (76)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
+  - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
+  - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
+  - Siguiente: Papel con la regla congelada. No cambiar rango, contexto, stop, salida ni índice sobre estos datos, ni volver a leer REP
+  - Evidencia: `docs/research/orb_contexto_nq_rep_20261223/RESULTADO.md`
 - **Rupturas intradía sólo cuando no hay una zona Lux contraria sin tocar (72 h) a 0,5 R o más por delante** (`F-CAMINO-LIBRE-ZONA-CONTRARIA`, 2026-12-22, LUX_HFT_25_20261222)
   - Efecto: NQ 2018-26, banda A2: +0,328 R bruto libre contra -0,004 con zona, post hoc. Con el marco principal de 5 min no se sostiene en 5 muestras ajenas; con 60 min las 5 son positivas, p 0,05 a 0,39
   - Dónde: DESC A5

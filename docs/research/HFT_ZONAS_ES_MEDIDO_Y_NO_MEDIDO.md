@@ -2092,3 +2092,7 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-22):** BANDA_NQ_REP_20261222: Banda de ruido NQ con arrastre y freno diario: en REP queda en cero. `banda_nq_rep_20261222/RESULTADO.md`. <!-- cierre:BANDA_NQ_REP_20261222 -->
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:BANDA_NQ_REP_20261222 -->
 - **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:BANDA_NQ_REP_20261222 -->
+- **MEDIDO (2026-12-23):** ORB_CONTEXTO_NQ_REP_20261223: ORB de NQ con contexto: en REP conserva cerca de la mitad del efecto y no llega al corte fijado. `orb_contexto_nq_rep_20261223/RESULTADO.md`. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
+- **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
+- **NO MEDIDO:** ES e YM con esta regla en REP. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->

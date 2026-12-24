@@ -1,0 +1,118 @@
+{
+ "titulo": "ORB de NQ con contexto: en REP queda positivo pero no llega al corte",
+ "fecha": "2026-12-23",
+ "campania": "ORB_CONTEXTO_NQ_REP_20261223",
+ "familia": "ORB_CONTEXTO",
+ "veredicto": "SIN_POTENCIA. Neto {{REP/ORB_CTX/neto}} R en REP (Sharpe {{REP/ORB_CTX/sharpe}}, p {{REP/ORB_CTX/p}}) contra {{DESC/ORB_CTX/neto}} R en DESC. El corte fijado era p de una décima: no lo cumple, así que no está confirmada. LORD++ no rechaza (nivel {{lord/nivel :.3f}}).",
+ "gana": "No se puede afirmar. El neto es positivo, también con costo adverso ({{REP/ORB_CTX/neto_adverso}} R), pero el intervalo del Sharpe va de {{REP/ORB_CTX/ic90/0}} a {{REP/ORB_CTX/ic90/1}}.",
+ "de_donde": "La misma ruptura sin contexto pierde en REP ({{REP/ORB_CTX/placebo_neto}} R): el orden se repite. El p placebo declarado da {{REP/ORB_CTX/p_placebo}}, pero sólo sortea entre las operaciones sin contexto. Con el ruido de los dos grupos la diferencia es {{CONTRASTE.json#REP/diferencia}} R, intervalo de {{CONTRASTE.json#REP/ic95/0}} a {{CONTRASTE.json#REP/ic95/1}}, p {{CONTRASTE.json#REP/p_una_cola}} de una cola: sugiere, no prueba.",
+ "tablas": [
+  {
+   "titulo": "DESC y REP",
+   "encabezado": [
+    "Bloque",
+    "Ops",
+    "Bruto R",
+    "Neto R",
+    "Neto adverso",
+    "R por mes",
+    "Sharpe",
+    "p",
+    "Aciertos"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{DESC/ORB_CTX/ops}}",
+     "{{DESC/ORB_CTX/bruto}}",
+     "{{DESC/ORB_CTX/neto}}",
+     "{{DESC/ORB_CTX/neto_adverso}}",
+     "{{DESC/ORB_CTX/R_mes}}",
+     "{{DESC/ORB_CTX/sharpe}}",
+     "{{DESC/ORB_CTX/p}}",
+     "{{DESC/ORB_CTX/aciertos}}"
+    ],
+    [
+     "REP",
+     "{{REP/ORB_CTX/ops}}",
+     "{{REP/ORB_CTX/bruto}}",
+     "{{REP/ORB_CTX/neto}}",
+     "{{REP/ORB_CTX/neto_adverso}}",
+     "{{REP/ORB_CTX/R_mes}}",
+     "{{REP/ORB_CTX/sharpe}}",
+     "{{REP/ORB_CTX/p}}",
+     "{{REP/ORB_CTX/aciertos}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Con y sin contexto, neto en R",
+   "encabezado": [
+    "Bloque",
+    "Con contexto",
+    "Sin contexto",
+    "Diferencia",
+    "Desde",
+    "Hasta",
+    "p de una cola"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{CONTRASTE.json#DESC/con}}",
+     "{{CONTRASTE.json#DESC/sin}}",
+     "{{CONTRASTE.json#DESC/diferencia}}",
+     "{{CONTRASTE.json#DESC/ic95/0}}",
+     "{{CONTRASTE.json#DESC/ic95/1}}",
+     "{{CONTRASTE.json#DESC/p_una_cola}}"
+    ],
+    [
+     "REP",
+     "{{CONTRASTE.json#REP/con}}",
+     "{{CONTRASTE.json#REP/sin}}",
+     "{{CONTRASTE.json#REP/diferencia}}",
+     "{{CONTRASTE.json#REP/ic95/0}}",
+     "{{CONTRASTE.json#REP/ic95/1}}",
+     "{{CONTRASTE.json#REP/p_una_cola}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Es la primera de las cinco lecturas recientes de REP que conserva una parte clara del efecto: cerca de la mitad, en la regla y en el contexto.",
+  "La caída a la mitad es lo que se espera de una regla elegida entre unas 130 variantes.",
+  "En REP los meses de 2025 y 2026 suman {{REP/ORB_CTX/por_anio/2025}} y {{REP/ORB_CTX/por_anio/2026}} R; en DESC esos años dieron {{DESC/ORB_CTX/por_anio/2025}} y {{DESC/ORB_CTX/por_anio/2026}} R. Son pocos meses: no alcanza para decir que se apagó.",
+  "Regla escrita desde cero a partir de los minutos: 817 operaciones de DESC iguales a las exploratorias, con diferencia nula."
+ ],
+ "limites": [
+  "18 meses de REP: con la mitad del efecto la potencia declarada era 0,62.",
+  "El contraste con ruido de los dos grupos se agregó después de leer; no cambia la decisión.",
+  "Sin ningún efecto, la prueba pasaría 0,09 de las veces: el p de REP quedó justo en ese borde.",
+  "Módulos de FundedSync con rupturas de NQ ya se habían visto en estos meses.",
+  "Costo de NQ mini; con stop de 0,4 ATR un mini es grande para una cuenta chica y habría que usar MNQ."
+ ],
+ "frecuencia": "{{DESC/ORB_CTX/ops_mes}} operaciones por mes en DESC y {{REP/ORB_CTX/ops_mes}} en REP.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye nada — cada operación abre y cierra en la misma sesión.",
+ "herramientas": [
+  "docs/research/orb_contexto_nq_rep_20261223/regla.py",
+  "docs/research/orb_contexto_nq_rep_20261223/contraste.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-ORB-CONTEXTO-NQ-REP-AL-BORDE",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP",
+  "efecto": "DESC {{DESC/ORB_CTX/neto}} R, Sharpe {{DESC/ORB_CTX/sharpe}}; REP {{REP/ORB_CTX/neto}} R, Sharpe {{REP/ORB_CTX/sharpe}}, p {{REP/ORB_CTX/p}}. Sin contexto, REP {{REP/ORB_CTX/placebo_neto}} R",
+  "donde": "NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir",
+  "siguiente": "Papel con la regla congelada. No cambiar rango, contexto, stop, salida ni índice sobre estos datos, ni volver a leer REP",
+  "reemplaza": "F-ORB-CONTEXTO-SUPERA-FECHAS-CORRIDAS"
+ },
+ "medido": "ORB de NQ con contexto: en REP conserva cerca de la mitad del efecto y no llega al corte fijado.",
+ "no_medido": [
+  "HOLDOUT (sellado).",
+  "Operación en vivo o en papel.",
+  "ES e YM con esta regla en REP."
+ ],
+ "episodios": "{{episodios/ORB_CTX}}"
+}
