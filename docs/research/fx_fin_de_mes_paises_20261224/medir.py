@@ -32,7 +32,16 @@ def leer(n: str) -> pd.DataFrame:
     d = pd.read_parquet(raiz_datos() / "dukascopy_m1" / f"{n}.parquet", columns=["time_utc_ns", "bid_close", "ask_close"])
     t = (pd.to_datetime(d.time_utc_ns.to_numpy(np.int64), utc=True) + pd.Timedelta(minutes=1)).tz_convert("America/New_York").tz_localize(None)
     s = (t + pd.Timedelta(hours=6)).normalize(); u = s.unique(); ok = {x for x in u if a5_bloque(int(x.strftime("%Y%m%d"))) == "DESC"}; k = s.isin(ok)
-    return pd.DataFrame(dict(b=d.bid_close.to_numpy()[k], a=d.ask_close.to_numpy()[k]), index=t[k]).sort_index()
+    x = pd.DataFrame(dict(b=d.bid_close.to_numpy()[k], a=d.ask_close.to_numpy()[k]), index=t[k]).sort_index()
+    return pd.concat([yen_viejo(x), x]) if n == "USDJPY_m1" else x
+
+
+def yen_viejo(x: pd.DataFrame) -> pd.DataFrame:
+    """2016-2022 desde el CSV de Dukascopy: reloj NY + 7 h, hora de apertura, precio bid. En 758.136 minutos comunes de 2023+ coincide exacto. No trae ask: se usa el spread mediano de esa hora en 2023+."""
+    c = pd.read_csv(raiz_datos() / "m1dk/USDJPY_M1_dukas-M1-.csv", usecols=["Date", "Time", "Close"], dtype={"Date": str}); c = c[(c.Date >= "20160101") & (c.Date < "20230104")]
+    t = pd.DatetimeIndex(pd.to_datetime(c.Date + " " + c.Time, format="%Y%m%d %H:%M:%S")) - pd.Timedelta(hours=7) + pd.Timedelta(minutes=1); b = c.Close.to_numpy()
+    s = (t + pd.Timedelta(hours=6)).normalize(); ok = {y for y in s.unique() if a5_bloque(int(y.strftime("%Y%m%d"))) == "DESC"}; k = s.isin(ok) & (t < x.index[0]); t, b = t[k], b[k]
+    sp = (x.a - x.b).groupby(x.index.hour).median().reindex(range(24)).ffill().bfill().to_numpy(); return pd.DataFrame(dict(b=b, a=b + sp[t.hour]), index=t)
 
 
 def en(D: pd.DataFrame, t: pd.DatetimeIndex, tol: str) -> pd.DataFrame:

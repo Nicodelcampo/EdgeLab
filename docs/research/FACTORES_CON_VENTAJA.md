@@ -1630,7 +1630,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (214)
+## NO_REPETIR (215)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1669,6 +1669,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: No agregar reglas de gestion; sumar otra fuente de ganancia
   - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
+- **El ultimo dia habil, vender la divisa del pais cuya bolsa subio mas en el mes y comprar la que menos (EUR, GBP, JPY, CHF, AUD)** (`F-FX-FIN-DE-MES-POR-BOLSA-NO`, 2026-12-24, FX_FIN_DE_MES_PAISES_20261224)
+  - Efecto: 9 variantes, 49 meses: bruto 0,2 a 4,1 pb contra costo 1,4 a 1,8; la mejor neta 2,7 pb, t 1,5; sin los 5 mejores meses ninguna gana
+  - Dónde: DESC A5 2016-2026; REP y HOLDOUT sin abrir
+  - Siguiente: No insistir con la seleccion por pais; sigue aparte la regla del dolar segun el S&P
+  - Evidencia: `docs/research/fx_fin_de_mes_paises_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5
