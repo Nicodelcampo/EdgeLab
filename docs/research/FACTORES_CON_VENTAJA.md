@@ -1625,7 +1625,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (211)
+## NO_REPETIR (212)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1649,6 +1649,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: RTY y ES, DESC 2017–2026
   - Siguiente: No repetir la versión por sesión con RTY contra ES; con acciones castigadas de verdad sería otra idea
   - Evidencia: `docs/research/flujos_web_20261224/EXPLORACION.md`
+- **Volumen firmado por minuto 15:15–16:15 en el 20 % más vendedor como interruptor para comprar la noche de ES y NQ** (`F-VENTA-APURADA-CIERRE-INTERRUPTOR-NOCHE-NO`, 2026-12-24, FLUJOS_WEB_20261224)
+  - Efecto: La noche rinde más que las otras en las 6 combinaciones, pero ES 18:05–03:00 deja 0,007 ATR neto (t 0,66) y −0,005 desde 2018; NQ 18:05–09:25 deja 0,029 (t 1,73, la mejor de 12). Una caída de precio igual de rara, sin el volumen, rinde más en 4 de 6
+  - Dónde: ES y NQ, DESC, 483 a 539 noches
+  - Siguiente: No repetir con el signo por minuto; sólo con volumen real por lado. La caída de precio, en hora vecina, ya es pista en F-POSCIERRE-NOCHE-INDICES
+  - Evidencia: `docs/research/desequilibrio_cierre_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5
