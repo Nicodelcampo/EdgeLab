@@ -133,6 +133,13 @@ def construir_boleta_nucleo3p(
         for item in taker_info.get(clave, []):
             ordenes.append({"pata": "CRIPTO_TAKER_7D", "instrumento": item["sym"], "accion": f"{lado} en papel (flow {item['flow_7d']:+.2f})", "nocional_usd": 0.0, "swap_esperado": "pista, peso 0"})
 
+    # RUPTURA_NY: pista en papel, sin dinero. El nocional es el que llevaría la mitad del riesgo del combo, repartido entre BTC y ETH.
+    rup = senales.get("ruptura_ny")
+    if rup:
+        from .ruptura_ny import PESO_VS_COMBO
+        for sym, u in rup["umbrales"].items():
+            ordenes.append({"pata": "RUPTURA_NY", "instrumento": sym, "accion": "en papel: ver umbrales" if u else "SIN_DATO", "nocional_usd": 0.0, "swap_esperado": f"pista, peso 0 (en papel ${cap_cripto * PESO_VS_COMBO / 2:,.0f})"})
+
     return {
         "fecha": senales["fecha"],
         "capital_usd": cap,
@@ -143,6 +150,7 @@ def construir_boleta_nucleo3p(
         "frenos_dd": {"IBS_US2": f_ibs, "TEMPORADA_INTL4": f_tmp, "CRIPTO_COMBO": f_cr},
         "advertencias": advertencias,
         "ordenes": ordenes,
+        "ruptura_ny": rup,
     }
 
 
@@ -159,4 +167,12 @@ def formatear_boleta_md(boleta: dict[str, Any]) -> str:
     for o in boleta["ordenes"]:
         tam = f"${o['nocional_usd']:,.2f}" if "nocional_usd" in o else f"{o['contratos']} ctos (1c=${o.get('riesgo_1c_usd', '-')})"
         L.append(f"| {o['pata']} | **{o['instrumento']}** | {o['accion']} | {tam} | {o['swap_esperado']} |")
+    rup = boleta.get("ruptura_ny")
+    if rup and any(rup["umbrales"].values()):
+        U = {s: u for s, u in rup["umbrales"].items() if u}
+        L += ["", "## Ruptura de Nueva York (sólo papel)", "",
+              "Mirar sólo a estas horas en punto: comprar en la primera en que la suba desde las 09:30 NY supere el umbral, una vez por día. Salir a las 17:00 NY, o antes si una vela de 15 minutos cierra por debajo del precio de las 09:30.", "",
+              "| Hora NY | " + " | ".join(f"{s} ({u['sesion']})" for s, u in U.items()) + " |", "|---|" + "---:|" * len(U)]
+        L += [f"| {h} | " + " | ".join(f"+{u['suba_pct'][h]:.2f} %" for u in U.values()) + " |" for h in next(iter(U.values()))["suba_pct"]]
+        L += [""] + [f"- {r['dia']} {r['simbolo']}: " + ("sin entrada" if r["estado"] == "SIN_ENTRADA" else f"entró {r['entrada']} a {r['precio_entrada']:,.2f}, salió {r['salida']} a {r['precio_salida']:,.2f} ({r['motivo']})") for r in rup["cerrados"]]
     return "\n".join(L) + "\n"

@@ -182,6 +182,21 @@ def cripto(fecha: dt.date, cache: Path | None = None) -> dict[str, Any]:
     return dict(cierre=ult.isoformat(), dias_de_atraso=(fecha - ult).days, monedas=len(w), bruto=round(float(w.abs().sum()), 4), neto=round(float(w.sum()), 4), mayor=round(float(w.abs().max()), 4), excluidas=fuera, pesos={k: round(float(v), 5) for k, v in w.items()})
 
 
+def ruptura(fecha: dt.date, desde: str | None = None, cache: Path | None = None) -> dict[str, Any]:
+    """Ruptura de Nueva York, sólo en papel: umbrales de la próxima sesión y entradas y salidas de los días cerrados después de `desde`.
+    Baja los últimos 20 días de velas de 15 minutos; los umbrales los usan adentro y sólo se devuelven días que la puerta admite."""
+    from . import ruptura_ny as R
+    exigir_vivo(fecha); cache = cache or ROOT / "data" / "vivo_cripto"; piso = max(desde or "", (fecha - dt.timedelta(days=DIAS_ATRAS + 1)).isoformat()); umb: dict[str, Any] = {}; cerrados: list[dict[str, Any]] = []
+    dias = [(fecha - dt.timedelta(days=k)).isoformat() for k in range(20 + DIAS_ATRAS, -1, -1)]
+    with concurrent.futures.ThreadPoolExecutor(16) as ex:
+        for s in R.SIMBOLOS:
+            v = [x for x in ex.map(lambda d, s=s: _velas(s, "15m", d, cache), dias) if x is not None]; v = pd.concat(v).sort_index() if v else None; u = R.umbrales(v) if v is not None else None
+            if u is None: umb[s] = None; continue
+            exigir_vivo(dt.date.fromisoformat(u["sesion"]) - dt.timedelta(days=1)); umb[s] = u; o = R.operaciones(v)
+            cerrados += [dict(simbolo=s, **{k: w for k, w in r.items() if w == w}) for r in o[o.dia > piso].to_dict("records")]
+    return dict(umbrales=umb, cerrados=sorted(cerrados, key=lambda r: (r["dia"], r["simbolo"])))
+
+
 # --- Boleta -----------------------------------------------------------------------------------------------------------------------------
 MAX_SESIONES_IBS = 10      # la salida por tiempo de la regla congelada
 TEMPORADA = {"DEUIDXEUR": ("EWG", "FESX"), "FRAIDXEUR": ("EWQ", "FESX"), "JPNIDXJPY": ("EWJ", "MNK"), "AUSIDXAUD": ("EWA", "SPI")}
@@ -214,12 +229,16 @@ def estado_vivo(fecha: dt.date, papel: list[dict[str, Any]], con_cripto: bool = 
     for i, (e, f) in TEMPORADA.items():
         q = P.get(e, dict(fecha=None, c=0.0, atr=0.0)); a = "PLANO" if not act else ("CERRAR_VIERNES" if fecha.weekday() == 4 else "MANTENER_LARGO")
         tmp[i] = dict(etf=e, futuro=f, fecha_sesion=q["fecha"], precio_ref=q["c"], atr20=q["atr"], accion=a)
-    c: dict[str, Any] = dict(accion="NO_CALCULADO")
+    c: dict[str, Any] = dict(accion="NO_CALCULADO"); rup: dict[str, Any] | None = None
     if con_cripto:
+        ya = [x["dia"] for r in previos for x in r.get("ruptura_ny", [])]; rup = ruptura(fecha, max(ya) if ya else None)
+        for s, u in rup["umbrales"].items():
+            if u is None: avisos.append(f"RUPTURA_NY: faltan velas de {s}; sin umbral.")
+            elif u["sesion"] < fecha.isoformat(): avisos.append(f"RUPTURA_NY: el umbral de {s} es para la sesión del {u['sesion']}; Binance todavía no publicó lo siguiente.")
         c = dict(accion="REBALANCEAR", **cripto(fecha))
         if c["excluidas"]: avisos.append(f"CRIPTO: fuera por ser activos tokenizados que no son cripto: {', '.join(c['excluidas'])}.")
         if c["dias_de_atraso"]: avisos.append(f"CRIPTO: último cierre publicado {c['cierre']} ({c['dias_de_atraso']} día(s) atrás).")
-    return dict(fecha=fecha.isoformat(), ventana_temporada=dict(activa=bool(act), dias_desde_trimestre=dias), ibs_us2=ibs, temporada_intl4=tmp, cripto_combo=c, avisos=avisos, ibs_abiertas_antes=abiertas)
+    return dict(fecha=fecha.isoformat(), ventana_temporada=dict(activa=bool(act), dias_desde_trimestre=dias), ibs_us2=ibs, temporada_intl4=tmp, cripto_combo=c, ruptura_ny=rup, avisos=avisos, ibs_abiertas_antes=abiertas)
 
 
 def fila_papel(sen: dict[str, Any]) -> dict[str, Any]:
@@ -229,7 +248,7 @@ def fila_papel(sen: dict[str, Any]) -> dict[str, Any]:
         if q["accion"] == "COMPRAR": ab[s] = sen["fecha"]
         elif q["accion"] == "CERRAR": ab.pop(s, None)
     return dict(fecha=sen["fecha"], ibs={s: dict(accion=q["accion"], ibs=q["ibs"], precio=q["precio_ref"]) for s, q in sen["ibs_us2"].items()}, ibs_abiertas=ab,
-                temporada=sen["ventana_temporada"]["activa"], cripto_cierre=sen["cripto_combo"].get("cierre"), cripto_pesos=sen["cripto_combo"].get("pesos", {}), avisos=sen["avisos"])
+                temporada=sen["ventana_temporada"]["activa"], cripto_cierre=sen["cripto_combo"].get("cierre"), cripto_pesos=sen["cripto_combo"].get("pesos", {}), ruptura_ny=(sen.get("ruptura_ny") or {}).get("cerrados", []), avisos=sen["avisos"])
 
 
 def registrar(ruta: Path, fila: dict[str, Any]) -> bool:

@@ -11,7 +11,7 @@ import edgelab.cripto_builder_4h as B4
 import edgelab.cripto_builder_v2 as B1
 from edgelab.live_swing import vivo
 from edgelab.live_swing.senales import estado_senales_fecha
-from edgelab.live_swing.sizing_boleta import construir_boleta_nucleo3p
+from edgelab.live_swing.sizing_boleta import construir_boleta_nucleo3p, formatear_boleta_md
 
 HOY = dt.date(2026, 12, 23)
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,3 +67,31 @@ def test_registro_en_papel_y_boleta(tmp_path):
     b = vivo.fila_papel(_sen("2026-12-23", "CERRAR", a["ibs_abiertas"])); assert vivo.registrar(r, b) and vivo.leer_papel(r)[-1]["ibs_abiertas"] == {}
     B = construir_boleta_nucleo3p(100_000, "etf", _sen("2026-12-23", "SIN_DATO", {})); o = {x["instrumento"]: x for x in B["ordenes"]}
     assert o["DIA"]["nocional_usd"] == 0 and o["AUSDT"]["nocional_usd"] == 2500 and o["BUSDT"]["accion"] == "CORTO" and "ojo" in B["advertencias"]
+
+
+def _velas15(dias=17, salto=None, vuelve=False):
+    """Días de 15 minutos con un movimiento chico y parejo; `salto` sube 5 % desde las 11:00 NY del último día."""
+    t = pd.date_range("2026-07-01 00:00", periods=96 * dias, freq="15min"); ny = t.tz_localize("UTC").tz_convert("America/New_York"); m = ny.hour * 60 + ny.minute; p = np.where((m >= 600) & (m < 1020), 100.5, 100.0)
+    ult = (ny.day == ny[-60].day) & (ny.month == ny[-60].month)
+    if salto: p = np.where(ult & (m >= 660) & (m < 1020), 105.0, p)
+    if vuelve: p = np.where(ult & (m >= 780) & (m < 1020), 99.0, p)
+    return pd.DataFrame(dict(open=p, close=p), index=t)
+
+
+def test_ruptura_ny_regla():
+    from edgelab.live_swing import ruptura_ny as R
+    o = R.operaciones(_velas15()); assert len(o) == 3 and set(o.estado) == {"SIN_ENTRADA"}                                      # 14 días de base antes del primero
+    u = R.umbrales(_velas15()); assert u["sesion"] == "2026-07-18" and u["suba_pct"]["10:30"] == 1.0 and list(u["suba_pct"])[-1] == "16:00"
+    r = R.operaciones(_velas15(salto=True)).iloc[-1]; assert (r.entrada, r.precio_entrada, r.salida, r.precio_salida, r.motivo) == ("11:30", 105.0, "17:00", 100.0, "17:00")
+    r = R.operaciones(_velas15(salto=True, vuelve=True)).iloc[-1]; assert (r.salida, r.precio_salida, r.motivo) == ("13:15", 99.0, "VOLVIO_AL_ANCLA")
+    a, b = _velas15(salto=True), _velas15(); assert R.operaciones(a).iloc[:-1][["dia", "estado"]].equals(R.operaciones(b).iloc[:-1])             # el último día no cambia lo anterior
+    assert R.umbrales(_velas15(dias=10)) is None
+
+
+def test_ruptura_ny_en_la_boleta_sin_dinero(monkeypatch, tmp_path):
+    V = _velas15(dias=20, salto=True); hoy = dt.date(2026, 7, 21); monkeypatch.setattr(vivo, "exigir_vivo", lambda f, h=None: None)
+    monkeypatch.setattr(vivo, "_velas", lambda s, iv, d, c: V[V.index.strftime("%Y-%m-%d") == d] if (V.index.strftime("%Y-%m-%d") == d).any() else None)
+    x = vivo.ruptura(hoy, None, tmp_path); assert min(r["dia"] for r in x["cerrados"]) >= "2026-07-17" and "bruto" not in str(x) and "neto" not in str(x)
+    assert not vivo.ruptura(hoy, max(r["dia"] for r in x["cerrados"]), tmp_path)["cerrados"]                                       # lo anotado no se repite
+    s = dict(_sen("2026-12-23", "PLANO", {}), ruptura_ny=x); B = construir_boleta_nucleo3p(100_000, "etf", s); assert [q["nocional_usd"] for q in B["ordenes"] if q["pata"] == "RUPTURA_NY"] == [0.0, 0.0]
+    assert "## Ruptura de Nueva York (sólo papel)" in formatear_boleta_md(B) and vivo.fila_papel(s)["ruptura_ny"] == x["cerrados"]

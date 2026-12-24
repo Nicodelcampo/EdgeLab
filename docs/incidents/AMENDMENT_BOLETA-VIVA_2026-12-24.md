@@ -14,3 +14,11 @@ Estado: VIGENTE. Autorizada por Nico el 2026-12-24 («Permitir para la boleta»)
 - los cargadores de investigación siguen rechazando el tramo sellado.
 
 El registro `docs/forward/PAPEL_NUCLEO3P.jsonl` guarda señales, precio de referencia y posiciones. No guarda resultados: medirlos es otra decisión de Nico.
+
+## Ampliación del 2026-12-24: ruptura de Nueva York en papel
+
+Autorizada por Nico el mismo día («Si», a la pregunta «¿Sumo la ruptura de Nueva York a la boleta en papel?»). Suma BTC y ETH con la regla congelada de `edgelab/live_swing/ruptura_ny.py`, **sin dinero** (peso 0).
+
+- La boleta muestra los umbrales de la próxima sesión.
+- El registro anota, de los días ya cerrados que la puerta admite, la hora y el precio de entrada y salida. No calcula el resultado.
+- Rigen los mismos límites: hoy o los 4 días previos, ninguna medición ni ajuste.
