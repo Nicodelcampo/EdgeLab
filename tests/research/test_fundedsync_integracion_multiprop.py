@@ -191,7 +191,7 @@ def test_someod_m1_paridad_y_cs_nt8_valido(tmp_path):
             str(csc),
             "/nologo",
             "/target:library",
-            "/warnaserror", "/nowarn:0436",
+            "/warnaserror", "/nowarn:0436,0649",      # tipos ya instalados en NT8; ChartUnits lo asigna EdgeLabCandidataFS.cs
             f"/out:{out_dll}",
             "/r:System.dll",
             "/r:System.Core.dll",
