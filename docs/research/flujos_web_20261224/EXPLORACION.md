@@ -21,5 +21,5 @@ Herramientas: `bajar.py` (Tesoro y Fed, públicos), `medir.py`. Resultados en AT
 
 ## Qué sigue
 - Cerradas las dos en esta forma. No se prueban umbrales ni horas vecinas.
-- Divisas de fin de mes por país necesita los índices de Dukascopy, que están en la PC (`E:/dukascopy_parquet_dev`).
-- Desequilibrio de cierre como interruptor nocturno: sin medir.
+- Divisas de fin de mes por país usa los índices de Dukascopy; hay copia privada en Kaggle (`nicolasbuttaro/edgelab-dukascopy-m1-20261222`), no hace falta la PC.
+- Desequilibrio de cierre como interruptor nocturno: medido el mismo día, no agrega (`docs/research/desequilibrio_cierre_20261224/EXPLORACION.md`).
