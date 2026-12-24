@@ -2,6 +2,8 @@
 
 Estado: VIVO. Módulo `edgelab/forja`. Explora sólo meses DESC desde 2008; no confirma nada ni toca REP, HOLDOUT ni cartera.
 
+> **2026-12-24:** hasta esta fecha las velas quedaban un minuto adelantadas. Está corregido (`docs/research/filtros_web_20261224/EXPLORACION.md`); lo que haya salido antes se recalcula antes de usarlo.
+
 ## Qué hace
 1. **Crea** una estrategia base: mercado, ventana horaria, una de 15 familias de disparo (ORB, retesteo, ruptura fallida, extensión, banda de ruido, VWAP, canal, nivel, hora fija, retroceso, vela grande, líder, atraso, compresión, ayer), a favor o en contra, freno, salida y horario. Parámetros al azar; si un brazo ya dio algo, un tercio son hijas de lo que funcionó.
 2. **La mide con todas las combinaciones de cero, una o dos condiciones** sobre 26 factores: 5.461 variantes por base en unos 0,05 segundos.

@@ -45,6 +45,8 @@ RTY 2008–2017 tiene 10 operaciones: no dice nada.
 2. Si se pide: regla exacta, costo de mini y el contraste contra contexto corrido como segunda pregunta.
 
 ## El mismo contexto en 14 módulos que no lo eligieron
+> **Corregida el 2026-12-24** por `docs/research/filtros_web_20261224/EXPLORACION.md`: el panel veía un minuto del futuro. Con la hora correcta el p de los 14 módulos es 0,24 (sin W, 0,039) y el Sharpe pasa de 0,75 a 0,90. Las secciones del ORB y de V se sostienen.
+
 Sin tocar nada: 2 de 3, los mismos cortes. 15.037 operaciones DESC de NQ en 1.257 fechas, neto en desvíos de cada módulo, contra el contexto de otras fechas (dos colas). Script `ctx_mod.py`.
 
 | | Con contexto | Sin contexto | t | p |

@@ -105,3 +105,11 @@ def test_el_voto_de_una_vela_se_conoce_antes_de_que_empiece(bases):
 def test_dos_reglas_que_operan_igual_votan_una_vez():
     w = dict(giro=0, huella=7, j=3, t=3.2, examen=1., q={}); r = conjunto.distintas([w, {**w, "t": 3.1}, {**w, "j": 4}, {**w, "giro": 47}, {**w, "huella": 8, "t": 2.9}], 3.); assert (len(r["real"]), len(r["falso"])) == (2, 1)
     assert conjunto.resumen([w])["3.0"]["real"] == dict(n=1, examen=1., positivas=1.)
+
+
+def test_velas_respetan_la_hora_de_inicio_del_parquet(tmp_path):
+    """m1nt8 rotula por INICIO: la vela de 09:30 a 09:35 empieza con el minuto 09:30. Restar un minuto mete futuro (2026-12-24)."""
+    t = pd.date_range("2020-01-06 23:00", periods=1380, freq="min"); x = np.arange(1380.0)     # 18:00 a 16:59 de Nueva York
+    pd.DataFrame(dict(open=x, high=x, low=x, close=x, volume=np.ones(1380)), index=t.rename("datetime")).to_parquet(tmp_path / "NQ_M1_nonadj_utc.parquet")
+    ses, A = datos.velas("NQ", tmp_path, tmp_path / "cache"); assert ses.tolist() == [20200107]
+    assert A[0, 0, 0] == 0 and A[0, 186, 0] == 930 and A[0, 186, 3] == 934 and A[0, 275, 3] == 1379 and (A[0, :, 4] == 5).all()

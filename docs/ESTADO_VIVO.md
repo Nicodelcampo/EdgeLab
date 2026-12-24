@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 131 | Palancas (`PALANCA_DE_DISENO`): 96
+- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 96
   - `F-V-CONTEXTO-INDICES-18-ANOS` (2026-12-23): Módulo V (compra al romper la banda de ruido sobre el VWAP) sólo con 2 de 3 contextos (ayer…
   - `F-TOQUES-AYER-CONTINUACION-V-A20` (2026-12-23): Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento…
   - `F-PANICO-INTENSIDAD-VIX` (2026-12-23): Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10
@@ -33,8 +33,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (208 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (209 vigentes en FACTORES.jsonl)
 - `F-ORB-CONTEXTO-GESTION-NO-MEJORA` (2026-12-24): Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte…
+- `F-FILTROS-WEB-70-SIN-VENTAJA` (2026-12-24): 70 filtros de la web y Substack conocidos antes de las 09:30 (medias, saltos,…
 - `F-VOTO-REGLAS-DEBILES-SOLO-NO` (2026-12-23): Operar solo el voto de reglas débiles conjuntas en velas de 5 minutos
 - `F-VOTO-REGLAS-DEBILES-LENTE-2` (2026-12-23): Voto de 1.500 reglas conjuntas nuevas como filtro de entrada en NQ
 - `F-RAZONES-ECONOMICAS-SOLAS-Y-PAREJAS-FUERA-DE-INDICES` (2026-12-23): Razones diarias con signo previo, solas, votadas o en parejas, en metales, en…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-YEN-DESINFLE-VOL-REP-NO` (2026-12-22): Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinf…
 - `F-YEN-CHOQUE-SPY-REP-NO` (2026-12-22): 6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del mo…
 - `F-VALUE-AREA-RETESTEO-RECHAZO-NO` (2026-12-22): Ruptura del value area a favor de la tendencia, retesteo del extremo y rechaz…
-- `F-SENAL-SWING-COMO-DIRECCION-NO` (2026-12-22): Usar señales swing (IBS, C2_VZ, VIX, ID08, FOMC, cambio de mes, caída, prima,…
-- Ver lista completa `NO_REPETIR` (208) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (209) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

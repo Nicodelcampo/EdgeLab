@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -39,11 +39,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES NQ YM RTY, DESC
   - Siguiente: Calcular potencia y nominar para REP con permiso
   - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
-- **Operar módulos de NQ sólo con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor)** (`F-CONTEXTO-NOCHE-AYER-EN-MODULOS`, 2026-12-23, CONTEXTO_ORB_PLACEBO_20261223)
-  - Efecto: DESC, 14 módulos, 15.037 operaciones: +0,046 contra −0,005 desvíos, p 0,021 contra contexto de otras fechas; sin W +0,074 contra −0,013, p 0,003. Mejora 12 de 14. Sharpe de la canasta 0,79 a 1,22 con la mitad de las operaciones. El VIX solo no aporta
-  - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
-  - Siguiente: Buscar disparos nuevos dentro de estos días; no cambiar los cortes antes de confirmar
-  - Evidencia: `docs/research/contexto_orb_placebo_20261223/EXPLORACION.md`
 - **Comprar índices de EE. UU. a las 18:05 cuando la noche subió más de 0,3 ATR y el día cayó más de 0,3; salir al primer cierre con IBS mayor a 0,7 (tope 5 sesiones)** (`F-NOCHE-ARRIBA-DIA-ABAJO`, 2026-12-23, SWING_Y_CANASTAS_20261223)
   - Efecto: +0,275 ATR neto, Sharpe 1,16 (2018+ 1,19), 1,9 días por mes; la misma caída sin noche arriba +0,016; filtro corrido p < 0,01. En ETF 1993-2005 +0,109 (t 1,4). Correlación con IBS con miedo 0,09
   - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
@@ -1220,10 +1215,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (79)
+## EN_SEGUIMIENTO (80)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
+  - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
+  - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
+  - Siguiente: Usar el contexto sólo en ORB y V
+  - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
 - **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
   - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
   - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
@@ -1620,7 +1620,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (208)
+## NO_REPETIR (209)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1629,6 +1629,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ M1 2018-2026, sólo DESC
   - Siguiente: Papel con la regla congelada para medir ejecución; no buscar más gestión sobre estos datos
   - Evidencia: `docs/research/orb_rentable_20261224/EXPLORACION.md`
+- **70 filtros de la web y Substack conocidos antes de las 09:30 (medias, saltos, compresión, ADX, calendario, FOMC, fuerza relativa, movimiento previo a la apertura) sobre 14 módulos de NQ** (`F-FILTROS-WEB-70-SIN-VENTAJA`, 2026-12-24, FILTROS_WEB_20261224)
+  - Efecto: El mejor p corregido por cantidad es 0,59 en la tanda de 57 y 0,23 en la de 13
+  - Dónde: NQ, DESC 2018–2026
+  - Siguiente: No agregar más filtros a los mismos módulos; buscar mecanismos distintos
+  - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5

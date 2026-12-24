@@ -27,7 +27,7 @@ def _armar(ruta: Path) -> tuple[np.ndarray, np.ndarray]:
     for lote in pq.ParquetFile(ruta).iter_batches(1_000_000):
         d = lote.to_pandas().reset_index(); d.columns = [str(c).lower() for c in d.columns]
         s = d[next(c for c in d if str(d[c].dtype).startswith("datetime"))]; s = s.dt.tz_convert("UTC").dt.tz_localize(None) if s.dt.tz is not None else s
-        m = s.to_numpy().astype("datetime64[m]").astype("int64") - 1; k = (m >= ini) & (m < fin - 1)     # etiqueta de cierre: el minuto empieza uno antes
+        m = s.to_numpy().astype("datetime64[m]").astype("int64"); k = (m >= ini) & (m < fin)     # el parquet m1nt8 rotula cada vela por su INICIO (la de 09:30 trae el volumen de la apertura)
         if k.any(): T.append(m[k]); V.append(d.loc[k, ["open", "high", "low", "close", "volume"]].to_numpy("float32"))
     m, v = np.concatenate(T), np.concatenate(V); h, inv = np.unique(m // 60, return_inverse=True); u = pd.DatetimeIndex((h * 3600).astype("datetime64[s]"))
     ny = (u.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None) - u).total_seconds().to_numpy() // 60
@@ -45,7 +45,7 @@ def presentes(origen) -> tuple[str, ...]:
 
 
 def velas(m: str, origen: Path, cache: Path) -> tuple[np.ndarray, np.ndarray]:
-    f = Path(cache) / f"{m}.npz"
+    f = Path(cache) / f"{m}_inicio.npz"     # otro nombre: los cachés viejos quedaron un minuto adelantados
     if not f.exists():
         ses, A = _armar(Path(origen) / f"{m}_M1_nonadj_utc.parquet"); f.parent.mkdir(parents=True, exist_ok=True); np.savez(f, ses=ses, A=A)
     z = np.load(f); return z["ses"], z["A"]
