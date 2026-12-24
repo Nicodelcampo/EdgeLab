@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def cmd_doctor_datos(as_json: bool = False) -> int:
-    items = inventario_datos(ROOT)
+    items = inventario_datos()
     if as_json:
         print(json.dumps(items, indent=2, ensure_ascii=False))
         return 0
@@ -56,7 +56,7 @@ def cmd_doctor_datos(as_json: bool = False) -> int:
     print("-" * 110)
     for it in items:
         c = "-" if it["conteo_elementos"] is None else str(it["conteo_elementos"])
-        print(f"{it['id'][:30]:30} | {str(it['existe']):6} | {c:6} | {it['acceso_agente'][:28]:28} | {it['ruta']}")
+        print(f"{it['id'][:30]:30} | {('vacía' if it['conteo_elementos'] == 0 else 'sí' if it['existe'] else 'no'):6} | {c:6} | {it['acceso_agente'][:28]:28} | {it['ruta']}")
     return 0
 
 
@@ -158,12 +158,12 @@ def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
     return 0
 
 
-def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool) -> int:
+def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool, bruto: str | None = None) -> int:
     from edgelab.propfirm import cuenta as CU
     cat = CU.planes(); nombres = planes or list(cat); malos = [n for n in nombres if n not in cat]
     if malos: raise SystemExit(f"plan desconocido {malos}; hay: {', '.join(cat)}")
     df = pd.read_csv(ruta if Path(ruta).is_absolute() else ROOT / ruta)
-    r = CU.evaluar(df[col], df[minimo] if minimo else None, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano)
+    r = CU.evaluar(df[col], df[minimo] if minimo else None, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano, bruto=df[bruto] if bruto else None)
     if as_json: print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
     if not minimo: print("AVISO: sin mínimo del día; los límites diarios se miden al cierre y salen optimistas.")
     print(f"{r['dias']} días, vol anual 1x {r['vol_anual_1x']:.3f}. Por cuenta; media contraída a la mitad y, entre paréntesis, sin ventaja")
@@ -172,6 +172,8 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
         if not k.endswith("|contraida"): continue
         z = r["tabla"][k.replace("contraida", "cero")]
         print(f"{k[:-10]:26} {e['neto12']:>9} ({z['neto12']:>6}) {e['p_retiro12']:>6} ({z['p_retiro12']:>5}) {e['neto24']:>9} ({z['neto24']:>6}) {str(e['meses_primer_retiro']):>16}")
+        n = r["tabla"].get(k.replace("contraida", "bruto_cero"))
+        print(f"{'':26} con una sola evaluación: {e['p_una12']} ({z['p_una12']})" + (f"; si la señal no vale nada: {n['p_retiro12']}, con una sola {n['p_una12']}, neto {n['neto12']}" if n else ""))
     print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
     return 0
 
@@ -233,6 +235,7 @@ def cmd_explorar(lote: str) -> int:
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
     r = F.explorar(d, dt.date.today().isoformat(), procesos=2); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
     if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
     if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
     return 0
@@ -345,6 +348,7 @@ def construir_parser() -> argparse.ArgumentParser:
     p_cta.add_argument("--plan", action="append", help="repetible; sin esto, todos")
     p_cta.add_argument("--dias-anio", type=int, default=252)
     p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
+    p_cta.add_argument("--bruto", help="columna antes de costos: agrega el caso de una señal que no vale nada")
     p_cta.add_argument("--json", action="store_true")
 
     p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
@@ -448,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "cerrar":
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
-        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json)
+        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json, args.bruto)
     if args.cmd == "sueltos":
         return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
@@ -534,7 +538,7 @@ def main(argv: list[str] | None = None) -> int:
         from edgelab.research import catalogo_condiciones as CC
         datos = {
             "sdk": list(sdk_pkg.__all__),
-            "datasets": inventario_datos(ROOT),
+            "datasets": inventario_datos(),
             "condiciones_base": len(CC.CONDICIONES),
             "condiciones_perfil_rvol": list(CC.CONDICIONES_PERFIL_RVOL),
             "directorio_md": "docs/RECURSOS_EDGELAB.md",

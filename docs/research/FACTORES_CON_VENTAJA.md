@@ -1215,7 +1215,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (80)
+## EN_SEGUIMIENTO (81)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1224,6 +1224,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
   - Siguiente: Usar el contexto sólo en ORB y V
   - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
+- **Aporte por moneda del CRIPTO_COMBO y tope por moneda en los dos lados (10, 7,5, 5 y 3 % por pata)** (`F-CRIPTO-COMBO-CONCENTRADO-EN-POCAS-MONEDAS`, 2026-12-24, CRIPTO_TOPE_MONEDA_20261224)
+  - Efecto: PIPPIN aporta 26,0 y SIREN 20,1 puntos antes de comisiones, sobre 90,4 netos; Sharpe 1,46, 1,12 sin la mejor moneda y 0,72 sin 2026. El tope conserva el Sharpe (1,39–1,44) pero achica la ganancia y los cinco mejores días siguen en 46–48 %
+  - Dónde: Binance USDT-M, monedas operables en Bybit, DESC 2022–2026
+  - Siguiente: Usar tope por moneda en papel para limitar el daño; no esperar que mejore la ventaja
+  - Evidencia: `docs/research/cripto_tope_moneda_20261224/EXPLORACION.md`
 - **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
   - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
   - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
@@ -1620,7 +1625,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (209)
+## NO_REPETIR (211)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1634,6 +1639,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, DESC 2018–2026
   - Siguiente: No agregar más filtros a los mismos módulos; buscar mecanismos distintos
   - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
+- **Corto en ES, NQ y RTY los días en que el Tesoro liquida más de 25.000 millones netos, y largo los días de devolución neta** (`F-LIQUIDACION-NETA-TESORO-CORTO-INDICES-NO`, 2026-12-24, FLUJOS_WEB_20261224)
+  - Efecto: Corto en sesión: ES neto −0,031 ATR (259 días, t −0,75), NQ +0,001 (261, t 0,03), RTY +0,005 (153, t 0,09). Con reservas escasas, 26 días y signo contrario al esperado
+  - Dónde: ES, NQ y RTY, DESC; 09:30–15:55 y 18:05–15:55
+  - Siguiente: No repetir en DESC; el tramo desde octubre de 2025, donde se reportó, casi no está en DESC y no se juzgó
+  - Evidencia: `docs/research/flujos_web_20261224/EXPLORACION.md`
+- **Corto RTY y largo ES por sesión en la semana previa al fin de mes, corrida por T+1 (T−8 a T−3)** (`F-RTY-CONTRA-ES-ANTES-DE-FIN-DE-MES-NO`, 2026-12-24, FLUJOS_WEB_20261224)
+  - Efecto: Neto −0,032 ATR por día (368 días, t −1,30); bruto 0,020 contra 0,053 de costo; cuarta de 15 ventanas desplazadas, desde 2022 bruto negativo
+  - Dónde: RTY y ES, DESC 2017–2026
+  - Siguiente: No repetir la versión por sesión con RTY contra ES; con acciones castigadas de verdad sería otra idea
+  - Evidencia: `docs/research/flujos_web_20261224/EXPLORACION.md`
 - **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
   - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
   - Dónde: 32 mercados M1, DESC A5

@@ -11,7 +11,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
-| `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
+| `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--bruto BRUTO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
 | `python -m edgelab encaje --cuenta CUENTA --ops-mes OPS_MES [--ops-rep OPS_REP] [--potencia-rep POTENCIA_REP] [--bruto-sd BRUTO_SD]` | Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json) |
 | `python -m edgelab contexto-ideas [--write]` | Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research. |
 | `python -m edgelab m1-a-parquet [--origen ORIGEN] simbolos [simbolos ...]` | Descarga por contrato de NT8 (m1_history) -> data/m1nt8/<SYM>_M1_nonadj_utc.parquet (líder, sin sellado). |

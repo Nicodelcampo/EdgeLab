@@ -72,6 +72,12 @@ def test_lote_huella_e_indice(tmp_path, monkeypatch):
     for k in ("a", "b"): (tmp_path / k).mkdir(); (tmp_path / k / "FICHAS.json").write_text(json.dumps(dict(fichas=[FICHA])), encoding="utf-8")
     assert F.explorar(tmp_path / "a", "2026-01-01", idx)["ya_medidas"] == {} and F.explorar(tmp_path / "b", "2026-01-01", idx)["ya_medidas"] == {"x": "a"}
     assert set(pedidos) == {("DESC",)} and len(F.medidas(idx)) == 1 and "x (a)" in F.ya_medidas("retroceso IBS10", idx)[0] and (tmp_path / "a" / "TABLA.md").exists()
+    g = pd.read_csv(tmp_path / "a" / "OPS_DESC.csv.gz"); assert set(g.bloque) == {"DESC"} and set(g.ficha) == {"x"} and len(g) == json.loads((tmp_path / "a" / "MEDIDAS.json").read_text(encoding="utf-8"))["medidas"]["x"]["ops"]
+
+
+def test_guardar_operaciones_no_escribe_lotes_enormes(tmp_path):
+    O = {"x": pd.DataFrame(dict(fecha=[1, 2], bloque="DESC", mercado="ES", clase=["EVENTO", "NADA"], lado=1, bruto=0.1, costo=0.0, R=0.1, R_adv=0.0, stop=False))}; d = tmp_path / "o.csv.gz"
+    assert F.guardar_operaciones(O, d) == 1 and d.exists() and F.guardar_operaciones(O, d, tope=0) == 0 and not d.exists()
 
 
 def test_cot_se_usa_desde_el_lunes(monkeypatch):

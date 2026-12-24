@@ -34,6 +34,8 @@ def inventario_datos(root: Path | None = None) -> list[dict[str, Any]]:
     for ds in cfg.get("datasets", []):
         raw = Path(ds["ruta"])
         ruta = raw if raw.is_absolute() else (base / raw)
+        if root is None and raw.parts[:1] == ("data",):
+            ruta = raiz_datos().joinpath(*raw.parts[1:])
         sellado = str(ds.get("acceso_agente", "")).startswith("PROHIBIDO")
         existe = ruta.exists()
         conteo = None

@@ -213,14 +213,22 @@ def _tabla(filas: Iterable[tuple[str, dict[str, Any]]]) -> str:
     return "\n".join(L)
 
 
+def guardar_operaciones(O: dict[str, pd.DataFrame], destino: Path, tope: int = 200_000) -> int:
+    """Las operaciones de cada ficha, también las que pierden, para la matriz, la cuenta y las canastas. Un lote más grande que `tope` no se guarda
+    (pesaría en el repo): devuelve cuántas filas quedaron escritas."""
+    X = pd.concat([v.loc[v.clase == "EVENTO", ["fecha", "bloque", "mercado", "lado", "bruto", "costo", "R", "R_adv", "stop", *(["mae"] if "mae" in v else [])]].assign(ficha=k) for k, v in O.items()], ignore_index=True)
+    if len(X) > tope: destino.unlink(missing_ok=True); return 0
+    X.round(4).to_csv(destino, index=False, compression={"method": "gzip", "mtime": 0}); return len(X)
+
+
 def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1) -> dict[str, Any]:
-    """Mide en DESC todo el lote de `carpeta`/FICHAS.json; escribe MEDIDAS.json, TABLA.md y las huellas. No lee REP ni decide nada."""
+    """Mide en DESC todo el lote de `carpeta`/FICHAS.json; escribe MEDIDAS.json, TABLA.md, OPS_DESC.csv.gz y las huellas. No lee REP ni decide nada."""
     lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos); X = {k: medir_canasta(v) for k, v in O.items()}
     con = [k for k in X if "p" in X[k]]
     q = bh_fdr([X[k]["p"] for k in con], 0.10)[1] if con else []
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)
     H = {f["id"]: huella(f) for f in F}; antes = {k: ya[h]["lote"] for k, h in H.items() if h in ya and ya[h]["lote"] != carpeta.name}
-    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), ya_medidas=antes, fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
+    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
