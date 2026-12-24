@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-23
+Fecha: 2026-12-24
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (207 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (208 vigentes en FACTORES.jsonl)
+- `F-ORB-CONTEXTO-GESTION-NO-MEJORA` (2026-12-24): Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte…
 - `F-VOTO-REGLAS-DEBILES-SOLO-NO` (2026-12-23): Operar solo el voto de reglas débiles conjuntas en velas de 5 minutos
 - `F-VOTO-REGLAS-DEBILES-LENTE-2` (2026-12-23): Voto de 1.500 reglas conjuntas nuevas como filtro de entrada en NQ
 - `F-RAZONES-ECONOMICAS-SOLAS-Y-PAREJAS-FUERA-DE-INDICES` (2026-12-23): Razones diarias con signo previo, solas, votadas o en parejas, en metales, en…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-YEN-CHOQUE-SPY-REP-NO` (2026-12-22): 6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del mo…
 - `F-VALUE-AREA-RETESTEO-RECHAZO-NO` (2026-12-22): Ruptura del value area a favor de la tendencia, retesteo del extremo y rechaz…
 - `F-SENAL-SWING-COMO-DIRECCION-NO` (2026-12-22): Usar señales swing (IBS, C2_VZ, VIX, ID08, FOMC, cambio de mes, caída, prima,…
-- `F-REZAGO-FIN-MES-INDICES-REP-NO` (2026-12-22): Comprar índices en las últimas 7 sesiones del mes si el ES quedó más de 1 des…
-- Ver lista completa `NO_REPETIR` (207) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (208) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
