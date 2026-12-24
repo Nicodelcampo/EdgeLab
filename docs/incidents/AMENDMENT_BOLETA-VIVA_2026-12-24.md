@@ -22,3 +22,12 @@ Autorizada por Nico el mismo día («Si», a la pregunta «¿Sumo la ruptura de 
 - La boleta muestra los umbrales de la próxima sesión.
 - El registro anota, de los días ya cerrados que la puerta admite, la hora y el precio de entrada y salida. No calcula el resultado.
 - Rigen los mismos límites: hoy o los 4 días previos, ninguna medición ni ajuste.
+
+## Ampliación del 2026-12-24: devolución del cierre en papel
+
+Autorizada por Nico el mismo día («Si», a la pregunta «¿Sumo la pista de índices a la boleta de papel, sin dinero y marcando los días de PÁNICO?»). Suma NQ, ES, YM y RTY con la regla congelada de `edgelab/live_swing/devuelve_cierre.py`, **sin dinero** (peso 0).
+
+- La boleta muestra la señal para la próxima sesión y si el día cumple PÁNICO (versión con 4 motivos de miedo en vez de 5).
+- El registro anota la señal y, de los días ya cerrados que la puerta admite, el precio de entrada y salida. No calcula el resultado.
+- Adentro usa 7 días de velas de 1 minuto y un año de velas de 1 hora, sólo para el ATR y la marca; no se muestran.
+- Rigen los mismos límites: hoy o los 4 días previos, ninguna medición ni ajuste.

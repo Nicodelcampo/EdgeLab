@@ -140,6 +140,13 @@ def construir_boleta_nucleo3p(
         for sym, u in rup["umbrales"].items():
             ordenes.append({"pata": "RUPTURA_NY", "instrumento": sym, "accion": "en papel: ver umbrales" if u else "SIN_DATO", "nocional_usd": 0.0, "swap_esperado": f"pista, peso 0 (en papel ${cap_cripto * PESO_VS_COMBO / 2:,.0f})"})
 
+    # DEVUELVE_CIERRE: pista en papel, sin dinero. Comparte días y riesgo con PÁNICO: no es una apuesta separada.
+    dev = senales.get("devuelve_cierre")
+    if dev:
+        from .devuelve_cierre import INDICES
+        for s, q in dev["senal"].items():
+            ordenes.append({"pata": "DEVUELVE_CIERRE", "instrumento": INDICES[s], "accion": q["accion"] if q["accion"] in ("NADA", "SIN_DATO") else f"{q['accion']} en papel", "nocional_usd": 0.0, "swap_esperado": "pista, peso 0"})
+
     return {
         "fecha": senales["fecha"],
         "capital_usd": cap,
@@ -151,6 +158,7 @@ def construir_boleta_nucleo3p(
         "advertencias": advertencias,
         "ordenes": ordenes,
         "ruptura_ny": rup,
+        "devuelve_cierre": dev,
     }
 
 
@@ -175,4 +183,13 @@ def formatear_boleta_md(boleta: dict[str, Any]) -> str:
               "| Hora NY | " + " | ".join(f"{s} ({u['sesion']})" for s, u in U.items()) + " |", "|---|" + "---:|" * len(U)]
         L += [f"| {h} | " + " | ".join(f"+{u['suba_pct'][h]:.2f} %" for u in U.values()) + " |" for h in next(iter(U.values()))["suba_pct"]]
         L += [""] + [f"- {r['dia']} {r['simbolo']}: " + ("sin entrada" if r["estado"] == "SIN_ENTRADA" else f"entró {r['entrada']} a {r['precio_entrada']:,.2f}, salió {r['salida']} a {r['precio_salida']:,.2f} ({r['motivo']})") for r in rup["cerrados"]]
+    dev = boleta.get("devuelve_cierre")
+    if dev:
+        marca = {True: "sí", False: "no", None: "sin dato"}
+        L += ["", "## Devolución del cierre (sólo papel)", "",
+              f"Señal del {dev['sesion']} para la próxima sesión: entrar a las 09:31 NY y salir a las 15:55 NY. No operar si ese día cierra temprano.", "",
+              "| Índice | Movimiento del cierre (ATR) | Acción | Día de PÁNICO |", "|---|---:|---|---|"]
+        L += [f"| {s} | {'-' if q['movimiento_atr'] is None else format(q['movimiento_atr'], '+.2f')} | {q['accion']} | {marca[q['panico']]} |" for s, q in dev["senal"].items()]
+        texto = {"SIN_ENTRADA": "sin entrada", "SIN_DATO": "había señal, pero faltó el precio o el día cerró temprano"}
+        L += [""] + [f"- {r['dia']} {r['indice']}: " + (texto[r["estado"]] if r["estado"] in texto else f"{r['lado'].lower()}, entró a {r['precio_entrada']:,.2f}, salió a {r['precio_salida']:,.2f}, pánico: {marca[r['panico']]}") for r in dev["cerrados"]]
     return "\n".join(L) + "\n"

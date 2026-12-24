@@ -95,3 +95,31 @@ def test_ruptura_ny_en_la_boleta_sin_dinero(monkeypatch, tmp_path):
     assert not vivo.ruptura(hoy, max(r["dia"] for r in x["cerrados"]), tmp_path)["cerrados"]                                       # lo anotado no se repite
     s = dict(_sen("2026-12-23", "PLANO", {}), ruptura_ny=x); B = construir_boleta_nucleo3p(100_000, "etf", s); assert [q["nocional_usd"] for q in B["ordenes"] if q["pata"] == "RUPTURA_NY"] == [0.0, 0.0]
     assert "## Ruptura de Nueva York (sólo papel)" in formatear_boleta_md(B) and vivo.fila_papel(s)["ruptura_ny"] == x["cerrados"]
+
+
+def _minutos(dias, sube=()):
+    """1 minuto de 09:30 a 15:59 a precio 100; los días en `sube` cierran 1 punto arriba desde las 15:40."""
+    t = pd.DatetimeIndex([x for d in dias for x in pd.date_range(f"{d} 09:30", f"{d} 15:59", freq="1min")]); m = t.hour * 60 + t.minute
+    p = 100.0 + (np.isin(t.strftime("%Y-%m-%d"), list(sube)) & (m >= 940)); return pd.DataFrame(dict(o=p, h=p, l=p, c=p), index=t)
+
+
+def test_devuelve_cierre_regla():
+    from edgelab.live_swing import devuelve_cierre as R
+    D = ["2026-07-06", "2026-07-07", "2026-07-08"]; M = _minutos(D, D[:1]); d = R.dias_de_velas(M); assert d.movimiento.tolist() == [1.0, 0.0, 0.0]
+    S = pd.DataFrame(dict(atr=5.0), index=d.index); pan = pd.Series([True, False, False], d.index, dtype=object); o = R.operaciones(d, S, pan)
+    assert o == [dict(dia=D[1], estado="OPERO", lado="CORTO", precio_entrada=100.0, precio_salida=100.0, panico=True), dict(dia=D[2], estado="SIN_ENTRADA", panico=False)]
+    assert R.operaciones(d, S * 2, pan)[0]["estado"] == "SIN_ENTRADA" and [R.lado(x) for x in (.15, -.15, .14, np.nan)] == [-1, 1, 0, 0]
+    corto = M[(M.index.strftime("%Y-%m-%d") != D[1]) | (M.index.hour < 13)]; d = R.dias_de_velas(corto); assert np.isnan(d.movimiento.iloc[1])                    # cierre anticipado: ni se opera ni da señal
+    assert [x["estado"] for x in R.operaciones(d, S, pan)] == ["SIN_DATO", "SIN_ENTRADA"]
+    futuro = M.copy(); futuro.loc[futuro.index >= "2026-07-07 09:31"] += 7; assert R.dias_de_velas(futuro).movimiento.iloc[0] == 1.0                              # lo posterior no cambia la señal
+
+
+def test_devuelve_cierre_en_la_boleta_sin_dinero(monkeypatch):
+    D = [x.strftime("%Y-%m-%d") for x in pd.bdate_range("2026-06-01", "2026-07-21")]; M = _minutos(D, ["2026-07-17", "2026-07-21"]); H = M.resample("1h").agg(dict(o="first", h="max", l="min", c="last")).dropna(); H["h"] += 1
+    monkeypatch.setattr(vivo, "exigir_vivo", lambda f, h=None: None); dia = pd.DataFrame(dict(o=20.0, h=22.0, l=18.0, c=20.0), index=pd.bdate_range("2025-01-01", "2026-07-21"))
+    monkeypatch.setattr(vivo, "_yahoo", lambda s, iv, r: dict(zip(("1m", "60m", "1d"), (M, H, dia)))[iv]); hoy = dt.date(2026, 7, 21); x = vivo.devuelve(hoy)
+    assert {q["accion"] for q in x["senal"].values()} == {"VENDER"} and {q["panico"] for q in x["senal"].values()} == {False}
+    assert {(r["dia"], r["estado"]) for r in x["cerrados"]} == {("2026-07-17", "SIN_ENTRADA"), ("2026-07-20", "OPERO")}                                        # el 21 sigue abierto: todavía no pasó de las 16:00
+    assert not vivo.devuelve(hoy, "2026-07-20")["cerrados"] and "neto" not in str(x) and "bruto" not in str(x)
+    s = dict(_sen("2026-12-23", "PLANO", {}), devuelve_cierre=x); B = construir_boleta_nucleo3p(100_000, "etf", s); assert [q["nocional_usd"] for q in B["ordenes"] if q["pata"] == "DEVUELVE_CIERRE"] == [0.0] * 4
+    f = vivo.fila_papel(s); assert "## Devolución del cierre (sólo papel)" in formatear_boleta_md(B) and f["devuelve_cierre"] == x["cerrados"] and f["devuelve_senal"] == x["senal"]

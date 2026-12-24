@@ -5,7 +5,7 @@ Autorizada por Nico el 2026-12-24 (docs/incidents/AMENDMENT_BOLETA-VIVA_2026-12-
 - devuelve la señal, el último precio y el ATR; nunca retornos, series ni resultados;
 - las reglas son las congeladas y se llaman sin modificarlas.
 
-Fuentes públicas: Yahoo (velas de 1 hora de YM y RTY, diario de ETF) y data.binance.vision (perpetuos USDT-M, archivo del día anterior)."""
+Fuentes públicas: Yahoo (futuros de índices en velas de 1 hora y 1 minuto, diario de ETF y de volatilidad) y data.binance.vision (perpetuos USDT-M, archivo del día anterior)."""
 from __future__ import annotations
 
 import concurrent.futures
@@ -30,6 +30,7 @@ VIS = "https://data.binance.vision"
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 COLS = ["open", "high", "low", "close", "qvol", "count", "taker_qvol"]
 YAHOO = {"YM": "YM=F", "RTY": "RTY=F"}
+YAHOO_DEVUELVE = {"NQ": "NQ=F", "ES": "ES=F", **YAHOO}
 
 
 def exigir_vivo(fecha: dt.date, hoy: dt.date | None = None) -> None:
@@ -197,6 +198,25 @@ def ruptura(fecha: dt.date, desde: str | None = None, cache: Path | None = None)
     return dict(umbrales=umb, cerrados=sorted(cerrados, key=lambda r: (r["dia"], r["simbolo"])))
 
 
+def devuelve(fecha: dt.date, desde: str | None = None) -> dict[str, Any]:
+    """Devolución del cierre, sólo en papel: señal de `fecha` para la próxima sesión y entradas y salidas de los días cerrados después de `desde`.
+    Usa adentro 7 días de velas de 1 minuto y un año de 1 hora (ATR y marca de PÁNICO); sólo devuelve días que la puerta admite."""
+    from . import devuelve_cierre as R
+    exigir_vivo(fecha); f = int(fecha.strftime("%Y%m%d")); piso = max(desde or "", (fecha - dt.timedelta(days=DIAS_ATRAS + 1)).isoformat()); senal: dict[str, Any] = {}; cerrados: list[dict[str, Any]] = []
+    dia = lambda s: _yahoo(s, "1d", "2y").pipe(lambda x: x.set_axis(x.index.normalize())).loc[lambda x: ~x.index.duplicated(keep="last")]
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        vol = [ex.submit(dia, s) for s in ("^VIX", "^VIX3M", "^VVIX")]; hora = {s: ex.submit(_yahoo, y, "60m", "1y") for s, y in YAHOO_DEVUELVE.items()}; minuto = {s: ex.submit(_yahoo, y, "1m", "7d") for s, y in YAHOO_DEVUELVE.items()}
+    vix, v3, vv = (x.result() for x in vol); vix = vix[vix.index.isin(v3.index) & vix.index.isin(vv.index)]; miedo = R.motivos_miedo(vix, v3.c, vv.c)
+    for s in R.INDICES:
+        H, M = hora[s].result(), minuto[s].result(); T = sesiones_de_velas(H); T = T[T.fecha <= f]; dias = R.dias_de_velas(M)
+        K = sesiones_de_velas(H[(H.index.hour < 16) | (H.index.hour >= 18)]).reindex(T.index); K["atr"] = T.atr; m = miedo.reindex(T.index); pan = (R.motivos_caida(K) >= 3) & (m >= 2)
+        marca = pd.Series([None if np.isnan(x) else bool(p) for x, p in zip(m, pan)], T.fecha.to_numpy(), dtype=object); ses = T.set_index("fecha")
+        cerradas = ses[[pd.Timestamp(str(x)) + pd.Timedelta(hours=16) <= M.index[-1] for x in ses.index]]; cerrados += [dict(indice=s, **r) for r in R.operaciones(dias, cerradas, marca) if r["dia"] > piso]
+        z = dias.movimiento.get(f, np.nan) / ses.atr.get(f, np.nan); a = "SIN_DATO" if not np.isfinite(z) else {1: "COMPRAR", -1: "VENDER", 0: "NADA"}[R.lado(z)]
+        senal[s] = dict(accion=a, movimiento_atr=round(float(z), 3) if np.isfinite(z) else None, panico=marca.get(f))
+    return dict(sesion=fecha.isoformat(), senal=senal, cerrados=sorted(cerrados, key=lambda r: (r["dia"], r["indice"])))
+
+
 # --- Boleta -----------------------------------------------------------------------------------------------------------------------------
 MAX_SESIONES_IBS = 10      # la salida por tiempo de la regla congelada
 TEMPORADA = {"DEUIDXEUR": ("EWG", "FESX"), "FRAIDXEUR": ("EWQ", "FESX"), "JPNIDXJPY": ("EWJ", "MNK"), "AUSIDXAUD": ("EWA", "SPI")}
@@ -238,7 +258,11 @@ def estado_vivo(fecha: dt.date, papel: list[dict[str, Any]], con_cripto: bool = 
         c = dict(accion="REBALANCEAR", **cripto(fecha))
         if c["excluidas"]: avisos.append(f"CRIPTO: fuera por ser activos tokenizados que no son cripto: {', '.join(c['excluidas'])}.")
         if c["dias_de_atraso"]: avisos.append(f"CRIPTO: último cierre publicado {c['cierre']} ({c['dias_de_atraso']} día(s) atrás).")
-    return dict(fecha=fecha.isoformat(), ventana_temporada=dict(activa=bool(act), dias_desde_trimestre=dias), ibs_us2=ibs, temporada_intl4=tmp, cripto_combo=c, ruptura_ny=rup, avisos=avisos, ibs_abiertas_antes=abiertas)
+    ya = [x["dia"] for r in previos for x in r.get("devuelve_cierre", [])]; dev: dict[str, Any] | None = None
+    try: dev = devuelve(fecha, max(ya) if ya else None)
+    except Exception as e: avisos.append(f"DEVUELVE_CIERRE: no se pudo calcular ({type(e).__name__}: {e}); es una pista en papel y no afecta al resto.")
+    if dev and (sin := [s for s, q in dev["senal"].items() if q["accion"] == "SIN_DATO"]): avisos.append(f"DEVUELVE_CIERRE: sin señal en {', '.join(sin)}; falta el tramo de 15:25 a 15:55 NY (sesión en curso, corta o sin velas).")
+    return dict(fecha=fecha.isoformat(), ventana_temporada=dict(activa=bool(act), dias_desde_trimestre=dias), ibs_us2=ibs, temporada_intl4=tmp, cripto_combo=c, ruptura_ny=rup, devuelve_cierre=dev, avisos=avisos, ibs_abiertas_antes=abiertas)
 
 
 def fila_papel(sen: dict[str, Any]) -> dict[str, Any]:
@@ -248,7 +272,8 @@ def fila_papel(sen: dict[str, Any]) -> dict[str, Any]:
         if q["accion"] == "COMPRAR": ab[s] = sen["fecha"]
         elif q["accion"] == "CERRAR": ab.pop(s, None)
     return dict(fecha=sen["fecha"], ibs={s: dict(accion=q["accion"], ibs=q["ibs"], precio=q["precio_ref"]) for s, q in sen["ibs_us2"].items()}, ibs_abiertas=ab,
-                temporada=sen["ventana_temporada"]["activa"], cripto_cierre=sen["cripto_combo"].get("cierre"), cripto_pesos=sen["cripto_combo"].get("pesos", {}), ruptura_ny=(sen.get("ruptura_ny") or {}).get("cerrados", []), avisos=sen["avisos"])
+                temporada=sen["ventana_temporada"]["activa"], cripto_cierre=sen["cripto_combo"].get("cierre"), cripto_pesos=sen["cripto_combo"].get("pesos", {}), ruptura_ny=(sen.get("ruptura_ny") or {}).get("cerrados", []),
+                devuelve_cierre=(sen.get("devuelve_cierre") or {}).get("cerrados", []), devuelve_senal=(sen.get("devuelve_cierre") or {}).get("senal", {}), avisos=sen["avisos"])
 
 
 def registrar(ruta: Path, fila: dict[str, Any]) -> bool:

@@ -18,3 +18,5 @@
 **IBS_US2** se mide sobre los futuros YM y RTY, no sobre los ETF.
 
 **Sigue:** papel con la señal promediada, anotando si el día es de PÁNICO. No gastar REP. No sumar su riesgo al de PÁNICO como si fueran apuestas separadas.
+
+**Hecho (2026-12-24):** Nico aprobó papel sin dinero. Regla congelada en `edgelab/live_swing/devuelve_cierre.py`: señal promediada y un solo umbral de 0,14 ATR para los cuatro índices (los de cada uno daban 0,136 a 0,139). Reproduce las operaciones de acá con diferencia cero: neto NQ +0,103, ES +0,053, YM +0,061, RTY +0,080.
