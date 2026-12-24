@@ -1590,7 +1590,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (201)
+## NO_REPETIR (202)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1654,6 +1654,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, DESC, 22.624 reglas nuevas
   - Siguiente: No seguir con el voto; usar el contexto de noche y ayer
   - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Buscar al azar otros disparos dentro de los días de NQ con 2 de 3 contextos** (`F-DISPAROS-NUEVOS-EN-DIAS-CON-CONTEXTO`, 2026-12-23, DISPAROS_EN_DIAS_CON_CONTEXTO_20261223)
+  - Efecto: Elegidas en taller: examen t 2,05 contra −0,75 del control, pero correlación 0,73 con el ORB y t −1,24 una vez descontado; en ES, YM y RTY juntos con NQ, t −0,43
+  - Dónde: NQ, ES, YM y RTY, M1 2018-2026, DESC A5
+  - Siguiente: No repetir la búsqueda por disparo; para una pata distinta cambiar mercado, horario o mecanismo
+  - Evidencia: `docs/research/disparos_en_dias_con_contexto_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
