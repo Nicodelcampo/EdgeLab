@@ -1,0 +1,1100 @@
+{
+ "lote": "calendario_miedo_20261221",
+ "pregunta": "¿Pagan la sorpresa de miedo, la noche previa a un dato con el VIX subiendo y el tercer viernes?",
+ "bloque": "DESC",
+ "variantes": 23,
+ "ya_medidas": {},
+ "fichas": {
+  "VIERNES3_NOCHE": {
+   "id": "VIERNES3_NOCHE",
+   "senal": "TERCER_VIERNES",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "huella": "727ce7baddf5"
+  },
+  "VIERNES3_VENTA_MANANA": {
+   "id": "VIERNES3_VENTA_MANANA",
+   "senal": "TERCER_VIERNES",
+   "parametros": {
+    "lado": -1
+   },
+   "ventana": [
+    "09:31",
+    "12:00"
+   ],
+   "huella": "7bff15ccce36"
+  },
+  "PREDATO_EMPLEO_VIX_SUBE": {
+   "id": "PREDATO_EMPLEO_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "NFP_EMPLOYMENT_SITUATION"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "huella": "d50c7a8f5549"
+  },
+  "PREDATO_EMPLEO_VIX_BAJA": {
+   "id": "PREDATO_EMPLEO_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "NFP_EMPLOYMENT_SITUATION"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "huella": "fbd2e3cb518f"
+  },
+  "PREDATO_ISM_VIX_SUBE": {
+   "id": "PREDATO_ISM_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "ISM_MANUFACTURING_PMI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "09:55"
+   ],
+   "huella": "4047d2eac3e1"
+  },
+  "PREDATO_ISM_VIX_BAJA": {
+   "id": "PREDATO_ISM_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "ISM_MANUFACTURING_PMI"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "09:55"
+   ],
+   "huella": "53fffbfeafbd"
+  },
+  "PREDATO_CPI_VIX_SUBE": {
+   "id": "PREDATO_CPI_VIX_SUBE",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "huella": "02a835d6cf63"
+  },
+  "PREDATO_CPI_VIX_BAJA": {
+   "id": "PREDATO_CPI_VIX_BAJA",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI"
+    ],
+    "vix_sube": -1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "huella": "f00d8f865241"
+  },
+  "MIEDO__SESION": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "MIEDO__SESION",
+   "huella": "7ce3340505c9"
+  },
+  "MIEDO__NOCHE": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "id": "MIEDO__NOCHE",
+   "huella": "a89aa2443c56"
+  },
+  "MIEDO__DIA": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {},
+   "ventana": [
+    "09:30",
+    "15:55"
+   ],
+   "id": "MIEDO__DIA",
+   "huella": "9ff87b6f5e54"
+  },
+  "MIEDO_BAJO__SESION": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.0,
+    "hasta": 0.2
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "MIEDO_BAJO__SESION",
+   "huella": "27df0e5dae0b"
+  },
+  "MIEDO_BAJO__NOCHE": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.0,
+    "hasta": 0.2
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "id": "MIEDO_BAJO__NOCHE",
+   "huella": "f168db4f489c"
+  },
+  "MIEDO_BAJO__DIA": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.0,
+    "hasta": 0.2
+   },
+   "ventana": [
+    "09:30",
+    "15:55"
+   ],
+   "id": "MIEDO_BAJO__DIA",
+   "huella": "6d3c771410bc"
+  },
+  "MIEDO_MEDIO__SESION": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.4,
+    "hasta": 0.6
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "MIEDO_MEDIO__SESION",
+   "huella": "dae8d866c972"
+  },
+  "MIEDO_MEDIO__NOCHE": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.4,
+    "hasta": 0.6
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "id": "MIEDO_MEDIO__NOCHE",
+   "huella": "2f9bf764ed3d"
+  },
+  "MIEDO_MEDIO__DIA": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "desde": 0.4,
+    "hasta": 0.6
+   },
+   "ventana": [
+    "09:30",
+    "15:55"
+   ],
+   "id": "MIEDO_MEDIO__DIA",
+   "huella": "da891921a121"
+  },
+  "CTRL_CAIDA__SESION": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "medida": "caida"
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CTRL_CAIDA__SESION",
+   "huella": "6e6cf1da6859"
+  },
+  "CTRL_CAIDA__NOCHE": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "medida": "caida"
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "id": "CTRL_CAIDA__NOCHE",
+   "huella": "d8b32b4faff7"
+  },
+  "CTRL_CAIDA__DIA": {
+   "senal": "SORPRESA_DE_MIEDO",
+   "parametros": {
+    "medida": "caida"
+   },
+   "ventana": [
+    "09:30",
+    "15:55"
+   ],
+   "id": "CTRL_CAIDA__DIA",
+   "huella": "0bbe4cccfc29"
+  },
+  "MIEDO_SIN_IBS__SESION": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "SORPRESA_DE_MIEDO"
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "MIEDO_SIN_IBS__SESION",
+   "huella": "afe1ed59f621"
+  },
+  "MIEDO_SIN_IBS__NOCHE": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "SORPRESA_DE_MIEDO"
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "id": "MIEDO_SIN_IBS__NOCHE",
+   "huella": "507a7c7efff5"
+  },
+  "MIEDO_SIN_IBS__DIA": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "SORPRESA_DE_MIEDO"
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "09:30",
+    "15:55"
+   ],
+   "id": "MIEDO_SIN_IBS__DIA",
+   "huella": "ba404b21990f"
+  }
+ },
+ "medidas": {
+  "VIERNES3_NOCHE": {
+   "ops": 462,
+   "dias": 138,
+   "dias_mes": 0.96,
+   "bruto": 0.027,
+   "costo": 0.0439,
+   "neto": -0.0169,
+   "neto_adverso": -0.0315,
+   "sin_senal": -0.0378,
+   "compras": 1.0,
+   "R_mes": -0.0135,
+   "sharpe": -0.12,
+   "ic90": [
+    -0.62,
+    0.42
+   ],
+   "p": 0.6601,
+   "p_placebo": 0.3117,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.0125,
+    "NQ": 0.0176,
+    "RTY": -0.046,
+    "YM": -0.0456
+   },
+   "anios_pos": "10/21",
+   "por_epoca": {
+    "2008-2014": 0.0818,
+    "2015-2021": -0.0543,
+    "2022-2026": -0.096
+   },
+   "q": 0.9939
+  },
+  "VIERNES3_VENTA_MANANA": {
+   "ops": 474,
+   "dias": 138,
+   "dias_mes": 0.96,
+   "bruto": 0.0621,
+   "costo": 0.0445,
+   "neto": 0.0176,
+   "neto_adverso": 0.0028,
+   "sin_senal": -0.0586,
+   "compras": 0.0,
+   "R_mes": 0.0145,
+   "sharpe": 0.12,
+   "ic90": [
+    -0.27,
+    0.55
+   ],
+   "p": 0.3308,
+   "p_placebo": 0.0499,
+   "stops": 0.0,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": -0.002,
+    "NQ": 0.0741,
+    "RTY": 0.02,
+    "YM": -0.0204
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": 0.0752,
+    "2015-2021": -0.0554,
+    "2022-2026": 0.037
+   },
+   "q": 0.8454
+  },
+  "PREDATO_EMPLEO_VIX_SUBE": {
+   "ops": 213,
+   "dias": 62,
+   "dias_mes": 0.43,
+   "bruto": -0.0686,
+   "costo": 0.0412,
+   "neto": -0.1098,
+   "neto_adverso": -0.1235,
+   "sin_senal": -0.0113,
+   "compras": 1.0,
+   "R_mes": -0.0406,
+   "sharpe": -0.47,
+   "ic90": [
+    -0.79,
+    -0.08
+   ],
+   "p": 0.9438,
+   "p_placebo": 0.9426,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.1139,
+    "NQ": -0.0895,
+    "RTY": -0.1649,
+    "YM": -0.1003
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.0348,
+    "2015-2021": -0.1313,
+    "2022-2026": -0.1601
+   },
+   "q": 0.9939
+  },
+  "PREDATO_EMPLEO_VIX_BAJA": {
+   "ops": 203,
+   "dias": 58,
+   "dias_mes": 0.41,
+   "bruto": 0.1078,
+   "costo": 0.0408,
+   "neto": 0.0671,
+   "neto_adverso": 0.0535,
+   "sin_senal": -0.0184,
+   "compras": 1.0,
+   "R_mes": 0.0238,
+   "sharpe": 0.53,
+   "ic90": [
+    0.14,
+    1.01
+   ],
+   "p": 0.0314,
+   "p_placebo": 0.0324,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0568,
+    "NQ": 0.0642,
+    "RTY": 0.087,
+    "YM": 0.0703
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": 0.1061,
+    "2015-2021": 0.0502,
+    "2022-2026": 0.0547
+   },
+   "q": 0.3611
+  },
+  "PREDATO_ISM_VIX_SUBE": {
+   "ops": 142,
+   "dias": 43,
+   "dias_mes": 0.3,
+   "bruto": 0.0188,
+   "costo": 0.0474,
+   "neto": -0.0285,
+   "neto_adverso": -0.0442,
+   "sin_senal": -0.0108,
+   "compras": 1.0,
+   "R_mes": -0.007,
+   "sharpe": -0.07,
+   "ic90": [
+    -0.52,
+    0.42
+   ],
+   "p": 0.6193,
+   "p_placebo": 0.6135,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.0097,
+    "NQ": -0.0192,
+    "RTY": -0.2299,
+    "YM": 0.0042
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": 0.0937,
+    "2015-2021": 0.0618,
+    "2022-2026": -0.3478
+   },
+   "q": 0.9939
+  },
+  "PREDATO_ISM_VIX_BAJA": {
+   "ops": 106,
+   "dias": 31,
+   "dias_mes": 0.22,
+   "bruto": 0.1414,
+   "costo": 0.0426,
+   "neto": 0.0988,
+   "neto_adverso": 0.0846,
+   "sin_senal": -0.0296,
+   "compras": 1.0,
+   "R_mes": 0.0183,
+   "sharpe": 0.31,
+   "ic90": [
+    -0.07,
+    0.89
+   ],
+   "p": 0.1348,
+   "p_placebo": 0.0599,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0815,
+    "NQ": 0.1527,
+    "RTY": 0.0552,
+    "YM": 0.0844
+   },
+   "anios_pos": "10/21",
+   "por_epoca": {
+    "2008-2014": 0.1606,
+    "2015-2021": 0.0661,
+    "2022-2026": 0.0799
+   },
+   "q": 0.5685
+  },
+  "PREDATO_CPI_VIX_SUBE": {
+   "ops": 196,
+   "dias": 57,
+   "dias_mes": 0.4,
+   "bruto": 0.0118,
+   "costo": 0.0406,
+   "neto": -0.0288,
+   "neto_adverso": -0.0423,
+   "sin_senal": -0.0157,
+   "compras": 1.0,
+   "R_mes": -0.0098,
+   "sharpe": -0.15,
+   "ic90": [
+    -0.55,
+    0.27
+   ],
+   "p": 0.7039,
+   "p_placebo": 0.606,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.0384,
+    "NQ": -0.0235,
+    "RTY": -0.0294,
+    "YM": -0.024
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": 0.0021,
+    "2015-2021": -0.0613,
+    "2022-2026": -0.0167
+   },
+   "q": 0.9939
+  },
+  "PREDATO_CPI_VIX_BAJA": {
+   "ops": 203,
+   "dias": 59,
+   "dias_mes": 0.41,
+   "bruto": -0.0443,
+   "costo": 0.0427,
+   "neto": -0.087,
+   "neto_adverso": -0.1011,
+   "sin_senal": -0.0113,
+   "compras": 1.0,
+   "R_mes": -0.0309,
+   "sharpe": -0.64,
+   "ic90": [
+    -1.04,
+    -0.16
+   ],
+   "p": 0.9854,
+   "p_placebo": 0.9352,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.1252,
+    "NQ": -0.0699,
+    "RTY": -0.0136,
+    "YM": -0.1025
+   },
+   "anios_pos": "6/21",
+   "por_epoca": {
+    "2008-2014": -0.1697,
+    "2015-2021": -0.1143,
+    "2022-2026": 0.067
+   },
+   "q": 0.9939
+  },
+  "MIEDO__SESION": {
+   "ops": 1462,
+   "dias": 739,
+   "dias_mes": 5.68,
+   "bruto": -0.0141,
+   "costo": 0.0421,
+   "neto": -0.0562,
+   "neto_adverso": -0.0703,
+   "sin_senal": 0.0328,
+   "compras": 1.0,
+   "R_mes": -0.1581,
+   "sharpe": -0.46,
+   "ic90": [
+    -0.94,
+    0.0
+   ],
+   "p": 0.9378,
+   "p_placebo": 0.99,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.0883,
+    "NQ": -0.0332,
+    "RTY": 0.0077,
+    "YM": -0.0732
+   },
+   "anios_pos": "9/19",
+   "por_epoca": {
+    "2008-2014": -0.0319,
+    "2015-2021": -0.1003,
+    "2022-2026": -0.018
+   },
+   "q": 0.9939
+  },
+  "MIEDO__NOCHE": {
+   "ops": 1557,
+   "dias": 786,
+   "dias_mes": 6.05,
+   "bruto": 0.0114,
+   "costo": 0.043,
+   "neto": -0.0316,
+   "neto_adverso": -0.0458,
+   "sin_senal": 0.0002,
+   "compras": 1.0,
+   "R_mes": -0.0945,
+   "sharpe": -0.47,
+   "ic90": [
+    -0.87,
+    -0.0
+   ],
+   "p": 0.9394,
+   "p_placebo": 0.9127,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.0398,
+    "NQ": -0.0258,
+    "RTY": -0.0315,
+    "YM": -0.0291
+   },
+   "anios_pos": "8/19",
+   "por_epoca": {
+    "2008-2014": 0.0011,
+    "2015-2021": -0.0708,
+    "2022-2026": -0.014
+   },
+   "q": 0.9939
+  },
+  "MIEDO__DIA": {
+   "ops": 1543,
+   "dias": 776,
+   "dias_mes": 5.97,
+   "bruto": -0.0076,
+   "costo": 0.0432,
+   "neto": -0.0508,
+   "neto_adverso": -0.0651,
+   "sin_senal": -0.0206,
+   "compras": 1.0,
+   "R_mes": -0.1507,
+   "sharpe": -0.51,
+   "ic90": [
+    -0.98,
+    -0.09
+   ],
+   "p": 0.9497,
+   "p_placebo": 0.8354,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.09,
+    "NQ": -0.0309,
+    "RTY": 0.0424,
+    "YM": -0.0673
+   },
+   "anios_pos": "6/19",
+   "por_epoca": {
+    "2008-2014": -0.077,
+    "2015-2021": -0.0582,
+    "2022-2026": -0.0087
+   },
+   "q": 0.9939
+  },
+  "MIEDO_BAJO__SESION": {
+   "ops": 1401,
+   "dias": 726,
+   "dias_mes": 5.58,
+   "bruto": 0.0628,
+   "costo": 0.0384,
+   "neto": 0.0244,
+   "neto_adverso": 0.0117,
+   "sin_senal": 0.0121,
+   "compras": 1.0,
+   "R_mes": 0.0658,
+   "sharpe": 0.22,
+   "ic90": [
+    -0.28,
+    0.73
+   ],
+   "p": 0.2339,
+   "p_placebo": 0.3865,
+   "stops": 0.0,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": 0.0235,
+    "NQ": 0.086,
+    "RTY": -0.0157,
+    "YM": -0.0203
+   },
+   "anios_pos": "12/19",
+   "por_epoca": {
+    "2008-2014": -0.0378,
+    "2015-2021": 0.0908,
+    "2022-2026": -0.0034
+   },
+   "q": 0.7685
+  },
+  "MIEDO_BAJO__NOCHE": {
+   "ops": 1525,
+   "dias": 784,
+   "dias_mes": 6.03,
+   "bruto": 0.0249,
+   "costo": 0.0393,
+   "neto": -0.0144,
+   "neto_adverso": -0.0274,
+   "sin_senal": -0.0042,
+   "compras": 1.0,
+   "R_mes": -0.0421,
+   "sharpe": -0.27,
+   "ic90": [
+    -0.84,
+    0.25
+   ],
+   "p": 0.8137,
+   "p_placebo": 0.6983,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.0255,
+    "NQ": -0.0057,
+    "RTY": 0.007,
+    "YM": -0.0198
+   },
+   "anios_pos": "8/19",
+   "por_epoca": {
+    "2008-2014": -0.0632,
+    "2015-2021": 0.02,
+    "2022-2026": -0.005
+   },
+   "q": 0.9939
+  },
+  "MIEDO_BAJO__DIA": {
+   "ops": 1470,
+   "dias": 757,
+   "dias_mes": 5.82,
+   "bruto": 0.0293,
+   "costo": 0.0393,
+   "neto": -0.01,
+   "neto_adverso": -0.023,
+   "sin_senal": -0.0309,
+   "compras": 1.0,
+   "R_mes": -0.0282,
+   "sharpe": -0.12,
+   "ic90": [
+    -0.53,
+    0.3
+   ],
+   "p": 0.6442,
+   "p_placebo": 0.2394,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.005,
+    "NQ": 0.0402,
+    "RTY": -0.0632,
+    "YM": -0.0453
+   },
+   "anios_pos": "6/19",
+   "por_epoca": {
+    "2008-2014": -0.0277,
+    "2015-2021": 0.0217,
+    "2022-2026": -0.0326
+   },
+   "q": 0.9939
+  },
+  "MIEDO_MEDIO__SESION": {
+   "ops": 1443,
+   "dias": 968,
+   "dias_mes": 7.45,
+   "bruto": 0.0827,
+   "costo": 0.0411,
+   "neto": 0.0416,
+   "neto_adverso": 0.0279,
+   "sin_senal": 0.0077,
+   "compras": 1.0,
+   "R_mes": 0.1155,
+   "sharpe": 0.39,
+   "ic90": [
+    -0.09,
+    0.88
+   ],
+   "p": 0.0979,
+   "p_placebo": 0.1247,
+   "stops": 0.0,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0022,
+    "NQ": 0.0665,
+    "RTY": -0.0378,
+    "YM": 0.0877
+   },
+   "anios_pos": "7/19",
+   "por_epoca": {
+    "2008-2014": 0.0714,
+    "2015-2021": 0.026,
+    "2022-2026": 0.0333
+   },
+   "q": 0.5629
+  },
+  "MIEDO_MEDIO__NOCHE": {
+   "ops": 1559,
+   "dias": 1038,
+   "dias_mes": 7.98,
+   "bruto": 0.0495,
+   "costo": 0.0425,
+   "neto": 0.0069,
+   "neto_adverso": -0.0072,
+   "sin_senal": -0.0096,
+   "compras": 1.0,
+   "R_mes": 0.0208,
+   "sharpe": 0.14,
+   "ic90": [
+    -0.45,
+    0.76
+   ],
+   "p": 0.3175,
+   "p_placebo": 0.1646,
+   "stops": 0.0,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0045,
+    "NQ": -0.0006,
+    "RTY": 0.0224,
+    "YM": 0.0114
+   },
+   "anios_pos": "8/19",
+   "por_epoca": {
+    "2008-2014": -0.0243,
+    "2015-2021": 0.0136,
+    "2022-2026": 0.0321
+   },
+   "q": 0.8454
+  },
+  "MIEDO_MEDIO__DIA": {
+   "ops": 1522,
+   "dias": 1015,
+   "dias_mes": 7.81,
+   "bruto": 0.0264,
+   "costo": 0.0426,
+   "neto": -0.0162,
+   "neto_adverso": -0.0304,
+   "sin_senal": -0.0295,
+   "compras": 1.0,
+   "R_mes": -0.0475,
+   "sharpe": -0.2,
+   "ic90": [
+    -0.67,
+    0.29
+   ],
+   "p": 0.7478,
+   "p_placebo": 0.2993,
+   "stops": 0.0,
+   "mercados_pos": "2/4",
+   "por_mercado": {
+    "ES": -0.0574,
+    "NQ": 0.015,
+    "RTY": -0.0955,
+    "YM": 0.0233
+   },
+   "anios_pos": "7/19",
+   "por_epoca": {
+    "2008-2014": 0.0182,
+    "2015-2021": -0.0388,
+    "2022-2026": -0.0261
+   },
+   "q": 0.9939
+  },
+  "CTRL_CAIDA__SESION": {
+   "ops": 1456,
+   "dias": 605,
+   "dias_mes": 4.65,
+   "bruto": 0.1165,
+   "costo": 0.0349,
+   "neto": 0.0816,
+   "neto_adverso": 0.0699,
+   "sin_senal": -0.0026,
+   "compras": 1.0,
+   "R_mes": 0.2284,
+   "sharpe": 0.72,
+   "ic90": [
+    0.24,
+    1.21
+   ],
+   "p": 0.0101,
+   "p_placebo": 0.0349,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0967,
+    "NQ": 0.0533,
+    "RTY": 0.1187,
+    "YM": 0.0795
+   },
+   "anios_pos": "14/19",
+   "por_epoca": {
+    "2008-2014": 0.0528,
+    "2015-2021": 0.1076,
+    "2022-2026": 0.0747
+   },
+   "q": 0.2323
+  },
+  "CTRL_CAIDA__NOCHE": {
+   "ops": 1552,
+   "dias": 648,
+   "dias_mes": 4.98,
+   "bruto": 0.0576,
+   "costo": 0.0356,
+   "neto": 0.022,
+   "neto_adverso": 0.0102,
+   "sin_senal": -0.0133,
+   "compras": 1.0,
+   "R_mes": 0.0657,
+   "sharpe": 0.4,
+   "ic90": [
+    -0.04,
+    0.9
+   ],
+   "p": 0.0943,
+   "p_placebo": 0.0324,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0366,
+    "NQ": 0.0182,
+    "RTY": 0.0272,
+    "YM": 0.0092
+   },
+   "anios_pos": "12/19",
+   "por_epoca": {
+    "2008-2014": 0.0063,
+    "2015-2021": 0.0477,
+    "2022-2026": 0.0061
+   },
+   "q": 0.5629
+  },
+  "CTRL_CAIDA__DIA": {
+   "ops": 1536,
+   "dias": 641,
+   "dias_mes": 4.93,
+   "bruto": 0.0702,
+   "costo": 0.0357,
+   "neto": 0.0344,
+   "neto_adverso": 0.0226,
+   "sin_senal": -0.0426,
+   "compras": 1.0,
+   "R_mes": 0.1017,
+   "sharpe": 0.32,
+   "ic90": [
+    -0.22,
+    0.8
+   ],
+   "p": 0.1483,
+   "p_placebo": 0.005,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0169,
+    "NQ": 0.0187,
+    "RTY": 0.0809,
+    "YM": 0.05
+   },
+   "anios_pos": "12/19",
+   "por_epoca": {
+    "2008-2014": 0.0068,
+    "2015-2021": 0.0422,
+    "2022-2026": 0.053
+   },
+   "q": 0.5685
+  },
+  "MIEDO_SIN_IBS__SESION": {
+   "ops": 1300,
+   "dias": 676,
+   "dias_mes": 5.2,
+   "bruto": -0.0429,
+   "costo": 0.0425,
+   "neto": -0.0854,
+   "neto_adverso": -0.0995,
+   "sin_senal": 0.0368,
+   "compras": 1.0,
+   "R_mes": -0.2134,
+   "sharpe": -0.66,
+   "ic90": [
+    -1.1,
+    -0.21
+   ],
+   "p": 0.9842,
+   "p_placebo": 1.0,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.1337,
+    "NQ": -0.056,
+    "RTY": -0.0113,
+    "YM": -0.0964
+   },
+   "anios_pos": "6/19",
+   "por_epoca": {
+    "2008-2014": -0.0831,
+    "2015-2021": -0.1437,
+    "2022-2026": -0.005
+   },
+   "q": 0.9939
+  },
+  "MIEDO_SIN_IBS__NOCHE": {
+   "ops": 1386,
+   "dias": 721,
+   "dias_mes": 5.55,
+   "bruto": 0.0146,
+   "costo": 0.0433,
+   "neto": -0.0287,
+   "neto_adverso": -0.043,
+   "sin_senal": -0.0013,
+   "compras": 1.0,
+   "R_mes": -0.0764,
+   "sharpe": -0.39,
+   "ic90": [
+    -0.81,
+    0.09
+   ],
+   "p": 0.9013,
+   "p_placebo": 0.8678,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.0378,
+    "NQ": -0.0282,
+    "RTY": -0.044,
+    "YM": -0.0139
+   },
+   "anios_pos": "8/19",
+   "por_epoca": {
+    "2008-2014": -0.0066,
+    "2015-2021": -0.0688,
+    "2022-2026": 0.001
+   },
+   "q": 0.9939
+  },
+  "MIEDO_SIN_IBS__DIA": {
+   "ops": 1372,
+   "dias": 711,
+   "dias_mes": 5.47,
+   "bruto": -0.035,
+   "costo": 0.0436,
+   "neto": -0.0786,
+   "neto_adverso": -0.0931,
+   "sin_senal": -0.0153,
+   "compras": 1.0,
+   "R_mes": -0.2074,
+   "sharpe": -0.78,
+   "ic90": [
+    -1.24,
+    -0.31
+   ],
+   "p": 0.9939,
+   "p_placebo": 0.9875,
+   "stops": 0.0,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.1333,
+    "NQ": -0.0489,
+    "RTY": 0.0409,
+    "YM": -0.0999
+   },
+   "anios_pos": "4/19",
+   "por_epoca": {
+    "2008-2014": -0.1056,
+    "2015-2021": -0.1027,
+    "2022-2026": -0.0107
+   },
+   "q": 0.9939
+  }
+ }
+}

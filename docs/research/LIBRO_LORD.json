@@ -3756,13 +3756,93 @@
   "S2I_CAIDA_PREVIA_REP": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
+   "t": 2,
    "rechazos": [],
    "historia": [
     {
      "t": 1,
      "etiqueta": "REP confirmatorio s2i_caida_previa_rep_20261220 (m=2)",
      "p": 0.098,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "ibs_giro_rep_20261222",
+     "p": 0.4253,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CAIDA_FUERTE_SESION": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "caida_fuerte_rep_20261221",
+     "p": 0.6979,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CANASTA_INTRADIA_4P": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "canasta_4p_rep_20261222",
+     "p": 0.5363,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "BANDA_RUIDO_INTRADIA": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "banda_nq_rep_20261222",
+     "p": 0.4885,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "ORB_CONTEXTO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "orb_contexto_nq_rep_20261223",
+     "p": 0.1083,
      "nivel": 0.010937333410740489,
      "rechazo": false,
      "reservada": true
@@ -7087,6 +7167,61 @@
    "familia": "S2I_CAIDA_PREVIA_REP",
    "run_id": "s2i_caida_previa_rep_20261220",
    "reservada": true
+  },
+  "CAIDA_FUERTE_SESION::caida_fuerte_rep_20261221": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.6979,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CAIDA_FUERTE_SESION",
+   "run_id": "caida_fuerte_rep_20261221",
+   "reservada": true
+  },
+  "S2I_CAIDA_PREVIA_REP::ibs_giro_rep_20261222": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.4253,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "S2I_CAIDA_PREVIA_REP",
+   "run_id": "ibs_giro_rep_20261222",
+   "reservada": true
+  },
+  "CANASTA_INTRADIA_4P::canasta_4p_rep_20261222": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.5363,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CANASTA_INTRADIA_4P",
+   "run_id": "canasta_4p_rep_20261222",
+   "reservada": true
+  },
+  "BANDA_RUIDO_INTRADIA::banda_nq_rep_20261222": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.4885,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "BANDA_RUIDO_INTRADIA",
+   "run_id": "banda_nq_rep_20261222",
+   "reservada": true
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_rep_20261223": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.1083,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "ORB_CONTEXTO",
+   "run_id": "orb_contexto_nq_rep_20261223",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7628,6 +7763,96 @@
     "t": 1,
     "familia": "S2I_CAIDA_PREVIA_REP",
     "run_id": "s2i_caida_previa_rep_20261220",
+    "reservada": true
+   }
+  },
+  "CAIDA_FUERTE_SESION::caida_fuerte_rep_20261221": {
+   "familia": "CAIDA_FUERTE_SESION",
+   "reserva_id": "caida_fuerte_rep_20261221",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.6979,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CAIDA_FUERTE_SESION",
+    "run_id": "caida_fuerte_rep_20261221",
+    "reservada": true
+   }
+  },
+  "S2I_CAIDA_PREVIA_REP::ibs_giro_rep_20261222": {
+   "familia": "S2I_CAIDA_PREVIA_REP",
+   "reserva_id": "ibs_giro_rep_20261222",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.4253,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "S2I_CAIDA_PREVIA_REP",
+    "run_id": "ibs_giro_rep_20261222",
+    "reservada": true
+   }
+  },
+  "CANASTA_INTRADIA_4P::canasta_4p_rep_20261222": {
+   "familia": "CANASTA_INTRADIA_4P",
+   "reserva_id": "canasta_4p_rep_20261222",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.5363,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CANASTA_INTRADIA_4P",
+    "run_id": "canasta_4p_rep_20261222",
+    "reservada": true
+   }
+  },
+  "BANDA_RUIDO_INTRADIA::banda_nq_rep_20261222": {
+   "familia": "BANDA_RUIDO_INTRADIA",
+   "reserva_id": "banda_nq_rep_20261222",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.4885,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "BANDA_RUIDO_INTRADIA",
+    "run_id": "banda_nq_rep_20261222",
+    "reservada": true
+   }
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_rep_20261223": {
+   "familia": "ORB_CONTEXTO",
+   "reserva_id": "orb_contexto_nq_rep_20261223",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.1083,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "ORB_CONTEXTO",
+    "run_id": "orb_contexto_nq_rep_20261223",
     "reservada": true
    }
   }

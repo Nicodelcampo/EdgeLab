@@ -1,0 +1,225 @@
+{
+ "pregunta": "Comprar tras una caída fuerte del ES: ¿aguanta otros umbrales, ventanas y la caída propia? ¿En qué tramo paga y con qué stop?",
+ "fichas": [
+  {
+   "id": "ES_P50",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.5,
+    "propia": false
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P67",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.67,
+    "propia": false
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P80",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.8,
+    "propia": false
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P90",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.9,
+    "propia": false
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "PROPIA_P50",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.5,
+    "propia": true
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "PROPIA_P67",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.67,
+    "propia": true
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "PROPIA_P80",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.8,
+    "propia": true
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "PROPIA_P90",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "percentil": 0.9,
+    "propia": true
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P80_V120",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "ventana": 120
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P80_V500",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {
+    "ventana": 500
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ]
+  },
+  {
+   "id": "ES_P80_IV",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "unidad": "iv"
+  },
+  {
+   "id": "P80_NOCHE",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "09:25"
+   ]
+  },
+  {
+   "id": "P80_DIA",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "09:30",
+    "16:35"
+   ]
+  },
+  {
+   "id": "P80_MANANA",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "09:30",
+    "12:00"
+   ]
+  },
+  {
+   "id": "P80_TARDE",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "12:00",
+    "16:35"
+   ]
+  },
+  {
+   "id": "P80_FIJA_ST05",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "stop_atr": 0.5
+  },
+  {
+   "id": "P80_FIJA_ST10",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "stop_atr": 1.0
+  },
+  {
+   "id": "P80_GIRO_ST05",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   }
+  },
+  {
+   "id": "P80_GIRO_ST10",
+   "senal": "CAIDA_FUERTE",
+   "parametros": {},
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 120
+    },
+    "disparos": 3
+   }
+  }
+ ]
+}

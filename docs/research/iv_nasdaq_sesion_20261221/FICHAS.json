@@ -1,0 +1,11 @@
+{
+ "pregunta": "¿Un estado alto de la volatilidad implícita propia del Nasdaq (curva invertida, asimetría cara o prima alta) paga comprar NQ dentro de la sesión siguiente, más que el mismo estado medido con el S&P?",
+ "senales": [
+  {"id": "CURVA_INVERTIDA", "senal": "IV_NASDAQ", "parametros": {"medida": "pendiente_abs"}, "mercados": ["NQ"]},
+  {"id": "CURVA_INVERTIDA_CONTROL_SP", "senal": "IV_NASDAQ", "parametros": {"medida": "pendiente_cboe"}, "mercados": ["NQ"]},
+  {"id": "CURVA_P80", "senal": "IV_NASDAQ", "parametros": {"medida": "pendiente", "percentil": 0.8}, "mercados": ["NQ"]},
+  {"id": "ASIMETRIA_P80", "senal": "IV_NASDAQ", "parametros": {"medida": "asimetria", "percentil": 0.8}, "mercados": ["NQ"]},
+  {"id": "PRIMA_P80", "senal": "IV_NASDAQ", "parametros": {"medida": "prima", "percentil": 0.8}, "mercados": ["NQ"]}
+ ],
+ "ventanas": {"SESION": ["18:05", "16:35"], "DIA": ["09:30", "16:35"], "MANANA": ["09:30", "12:00"], "TARDE": ["12:00", "15:55"]}
+}

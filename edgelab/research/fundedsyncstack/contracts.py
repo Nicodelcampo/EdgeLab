@@ -69,7 +69,7 @@ class MultiSeriesContext:
     bip3: BarSeries   # 5m ETH
     bip4: BarSeries   # 20m ETH
     bip5: BarSeries   # 1m US STOCK (09:30-16:00 ET)
-    bip6: BarSeries   # 5m RTH (08:30-15:15 CT / 09:30-16:15 ET)
+    bip6: BarSeries   # 5m RTH (08:30-16:00 CT / 09:30-17:00 ET)
     bip7: BarSeries   # 1d RTH
     bip8: BarSeries   # 1d ETH
     bip9: BarSeries   # 10m ETH

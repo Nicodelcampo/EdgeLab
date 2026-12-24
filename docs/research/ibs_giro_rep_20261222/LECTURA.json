@@ -1,0 +1,120 @@
+{
+ "titulo": "IBS con entrada en giro: en REP no conserva ni el retorno ni la ventaja de riesgo",
+ "fecha": "2026-12-21",
+ "campania": "IBS_GIRO_REP_20261222",
+ "familia": "S2I_CAIDA_PREVIA_REP",
+ "veredicto": "SIN_POTENCIA. La primaria pasa de {{DESC/GIRO/neto}} R (Sharpe {{DESC/GIRO/sharpe}}) en DESC a {{REP/GIRO/neto}} R (Sharpe {{REP/GIRO/sharpe}}, p {{REP/GIRO/p}}) en REP; LORD++ no rechaza (nivel {{lord/nivel}}). La mejora de riesgo tampoco se sostiene: su caída máxima en REP no es menor que la de una sola entrada.",
+ "gana": "No se puede afirmar. En REP queda en {{REP/GIRO/neto}} R netos por operación, indistinguible de cero. Entrar a ciegas rinde más en esos mismos meses ({{REP/REENTRADA_CIEGA/neto}} R, Sharpe {{REP/REENTRADA_CIEGA/sharpe}}).",
+ "de_donde": "Los días de IBS siguen siendo mejores que los demás (p placebo {{REP/GIRO/p_placebo}} con giro, {{REP/REENTRADA_CIEGA/p_placebo}} a ciegas): lo poco que queda viene de la señal IBS, no del giro. Esperar el giro deja afuera los días que suben sin caer antes y no evitó agosto de 2015.",
+ "tablas": [
+  {
+   "titulo": "DESC y REP",
+   "encabezado": [
+    "Regla",
+    "DESC neto R",
+    "DESC Sharpe",
+    "REP ops",
+    "REP neto R",
+    "REP Sharpe",
+    "REP p",
+    "REP p placebo"
+   ],
+   "filas": [
+    [
+     "Giro (primaria)",
+     "{{DESC/GIRO/neto}}",
+     "{{DESC/GIRO/sharpe}}",
+     "{{REP/GIRO/ops}}",
+     "{{REP/GIRO/neto}}",
+     "{{REP/GIRO/sharpe}}",
+     "{{REP/GIRO/p}}",
+     "{{REP/GIRO/p_placebo}}"
+    ],
+    [
+     "Reentrada ciega",
+     "{{DESC/REENTRADA_CIEGA/neto}}",
+     "{{DESC/REENTRADA_CIEGA/sharpe}}",
+     "{{REP/REENTRADA_CIEGA/ops}}",
+     "{{REP/REENTRADA_CIEGA/neto}}",
+     "{{REP/REENTRADA_CIEGA/sharpe}}",
+     "{{REP/REENTRADA_CIEGA/p}}",
+     "{{REP/REENTRADA_CIEGA/p_placebo}}"
+    ],
+    [
+     "Una entrada, stop 1,5 ATR",
+     "{{DESC/FIJA_ST15/neto}}",
+     "{{DESC/FIJA_ST15/sharpe}}",
+     "{{REP/FIJA_ST15/ops}}",
+     "{{REP/FIJA_ST15/neto}}",
+     "{{REP/FIJA_ST15/sharpe}}",
+     "{{REP/FIJA_ST15/p}}",
+     "{{REP/FIJA_ST15/p_placebo}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Riesgo, 1 R por día entre los 4 índices (RIESGO.json)",
+   "encabezado": [
+    "Regla",
+    "DESC caída máx",
+    "REP caída máx",
+    "REP peor mes",
+    "REP total R"
+   ],
+   "filas": [
+    [
+     "Giro (primaria)",
+     "2.53",
+     "5.12",
+     "-3.73",
+     "1.31"
+    ],
+    [
+     "Reentrada ciega",
+     "8.9",
+     "5.85",
+     "-4.86",
+     "7.73"
+    ],
+    [
+     "Una entrada, stop 1,5 ATR",
+     "7.26",
+     "3.91",
+     "-2.04",
+     "4.6"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Los 704 ensayos con q casi cero de DESC no protegieron: la meseta de vecinos comparte los mismos días y no es evidencia independiente.",
+  "El peor mes es agosto de 2015 en las dos reglas con reentradas: tres stops por día en los cuatro índices a la vez.",
+  "La señal IBS por sesión sigue a favor en REP con entrada simple, como en las lecturas anteriores; no es evidencia nueva."
+ ],
+ "limites": [
+  "42 meses de REP; la potencia era 0,73 con el efecto de DESC y 0,37 con la mitad: no descarta un efecto chico.",
+  "Los cuatro índices son casi una sola apuesta.",
+  "REP ya estaba leído para la señal base."
+ ],
+ "frecuencia": "{{DESC/GIRO/ops_mes}} operaciones por mes en DESC y {{REP/GIRO/ops_mes}} en REP, sumando los 4 índices.",
+ "diagnostico": "tres reglas fijas declaradas; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con empalme y la siguiente quedan afuera.",
+ "herramientas": [
+  "edgelab/sdk/fichas.py",
+  "edgelab/sdk/disparadores.py"
+ ],
+ "factor": {
+  "id": "F-IBS-GIRO-REP-NO-MEJORA",
+  "reemplaza": "F-S2I-NEON-IBS-DISPARADORES-PROP",
+  "estado": "NO_REPETIR",
+  "factor": "IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME, entrada en giro tras caer 0,5 ATR (memoria 60 min), stop 1 ATR, hasta 3 disparos, 18:30 a 16:35",
+  "efecto": "DESC {{DESC/GIRO/neto}} R, Sharpe {{DESC/GIRO/sharpe}}; REP {{REP/GIRO/neto}} R, Sharpe {{REP/GIRO/sharpe}}, p {{REP/GIRO/p}}. Caída máxima en REP 5.12 R contra 3.91 R de una sola entrada con stop 1,5 ATR",
+  "donde": "ibs_giro_rep_20261222; HOLDOUT sin abrir",
+  "siguiente": "No ajustar el giro ni probar sus vecinos (VWAP, falla de rango, mezcla) en REP: comparten días y mecanismo. Para props, IBS con una sola entrada como pata y buscar patas de otra fuente"
+ },
+ "medido": "IBS por sesión con entrada en giro: en REP queda en cero y no baja el riesgo.",
+ "no_medido": [
+  "Los otros disparadores de Antigravity (VWAP, falla de rango, mezcla de tres).",
+  "HOLDOUT (sellado)."
+ ]
+}

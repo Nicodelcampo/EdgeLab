@@ -10,6 +10,8 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `triage`                Evalúa una propuesta externa de ideas (encaje + choques `NO_REPETIR`).
   - `m1-a-parquet`          Convierte descargas M1 por contrato de NT8 a parquet canónico líder (sin sellado).
   - `puerta`                Puerta previa a una corrida.
+  - `forja`                 Crea, mide, corta y junta estrategias sola, en Kaggle o acá (docs/FORJA.md).
+  - `matriz`                Bruto esperado contra costo por mercado, mecanismo y hora (docs/MATRIZ_CONOCIMIENTO.md).
   - `movimiento`            Movimiento contra costo de un mercado o un par, sin mirar ganancias. Antes de pre-registrar.
   - `confirmar-sintetico`  Qué desempeño en sintético necesita el motor (requisito) o veredicto de un resultado real con n acotado.
   - `potencia`              Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.
@@ -95,7 +97,7 @@ def cmd_inicio(dias: int = 60) -> int:
         for e in s[:5]: print(f"  {e['fecha']} {e['id']} -> {e['siguiente'][:150]}")
     from edgelab.research.encaje import resumen
     print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
-    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> (correr) -> cerrar --commit. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> explorar | confirmar -> cerrar --commit. Plan y traspaso: docs/FRENTES_20261221.md. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
     return 0
 
 
@@ -126,6 +128,8 @@ def cmd_encaje(cuenta: str, ops_mes: float, ops_rep: float | None, potencia_rep:
 
 def cmd_buscar(idea: str, familia: str | None) -> int:
     a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
+    from edgelab.sdk.fichas import ya_medidas
+    if fichas := ya_medidas(idea): print("\n== Fichas ya medidas (sólo DESC) ==\n" + "\n".join(fichas))
     print("\n== Código que ya lo hace ==")
     b, _ = _correr("tools/existente.py", "buscar", idea, "-k", "8")
     return a or b
@@ -145,7 +149,7 @@ def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
     if not commit: return 0
     lec = json.loads((ROOT / "docs/research" / camp_id / "LECTURA.json").read_text(encoding="utf-8"))
     # sólo entra lo de la campaña y lo que generó este comando; un cambio ajeno que ya estaba en el árbol queda afuera y se avisa
-    propios = [f"docs/research/{camp_id}", *lec.get("herramientas", []), "docs/research/FACTORES.jsonl", "docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md"]
+    propios = [f"docs/research/{camp_id}", *lec.get("herramientas", []), "docs/research/FACTORES.jsonl", "docs/research/LIBRO_LORD.json", "docs/research/HFT_ZONAS_ES_MEDIDO_Y_NO_MEDIDO.md"]
     propios += [x[3:] for x in git("status", "--porcelain", "-uall").splitlines() if x not in antes and x[:2].strip() in ("M", "A")]
     propios += [s for s in json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["salidas"] if (ROOT / s).exists()]
     git("add", "--", *dict.fromkeys(propios)); git("commit", "-m", f"research({camp_id}): {lec['factor']['estado']} - cierre de campaña")
@@ -195,6 +199,51 @@ def cmd_movimiento(mercados: list[str], ventanas: list[str]) -> int:
         for v in ventanas:
             r = MC.medir(m, v); print(f"{m:10} {v:13} {r['sesiones']:>8} {r['desvio_pb']:>10} {r['costo_pb']:>9} {r['bruto_necesario_sd']:>13} sd  {r['lectura']}")
     print("Bruto necesario = 2 costos, en desvíos del movimiento. No mira ganancias: no gasta pruebas. Más de 0,6 sd: buscar otra cosa."); return 0
+
+
+def cmd_matriz(mercado: str | None, mecanismo: str | None, entrada: str | None, tope: int, con_examen: bool, ideas: str | None = None, sugerir: str | None = None) -> int:
+    from edgelab.research import matriz as MZ
+
+    if sugerir is not None:
+        q = MZ.sugerir(ROOT, sugerir, mercado)
+        for f in q[:tope]:
+            print(f"{f['regla'][:28]:28s} {f['mercado']:4s} {float(f['ops_mes']):6.1f} ops/mes | probar {f['factor']} {f['lado']} | bruto {float(f['bruto']):+.3f} +{float(f['mejora_esperada']):.3f} costo {float(f['costo']):.3f} | t por mes {float(f['t_mes']):+.1f}, {'coinciden' if f['coincide'] == '1' else 'no coinciden'} las dos mitades")
+        print(f"{len(q)} sugerencias (DESC, ATR20). Ordenan qué probar; la mejora real fue una cuarta parte de la medida al elegirlas."); return 0
+
+    if ideas is not None:
+        q = MZ.buscar_ideas(ROOT, ideas, mercado)
+        for f in q[:tope]:
+            print(f"#{f['idea']:>3} {f['nombre'][:78]:78s} | {float(f['ops_mes']):6.1f} ops/mes | bruto {float(f['bruto']):+.3f} costo {float(f['costo']):.3f} neto {float(f['neto']):+.3f} t {float(f['t']):+.2f} | {f['veredicto']}")
+        print(f"{len(q)} ideas ya medidas (mejor variante de cada una, DESC, ATR20)."); return 0
+    d = MZ.leer(ROOT)
+    if con_examen:
+        print("Error al predecir los años no vistos (menos es mejor): " + ", ".join(f"{k} {v:.1f}" for k, v in MZ.examen(d).items())); return 0
+    filas, n = MZ.consultar(d, mercado, mecanismo, entrada, tope)
+    if not filas:
+        print("Sin casillas para ese pedido. Mercados: " + ", ".join(sorted(set(d["mercado"])))); return 1
+    print("mercado  mecanismo     entra  sale   stop | ops/mes | bruto medido  esperado (±)   costo | neto esperado, ATR20")
+    for f in filas:
+        print(f"{f['mercado']:8s} {f['mecanismo']:12s} {f['entrada']}  {f['salida']}  {f['stop']:4s} | {f['ops_mes']:7.1f} | {f['medido']:+12.3f}  {f['esperado']:+.3f} ({f['sd']:.3f})  {f['costo']:.3f} | {f['neto']:+.3f}")
+    pagan = sum(f["neto"] > 0 for f in filas)
+    print(f"{n} casillas comparadas; {pagan} de las {len(filas)} mostradas pagan el costo. Bruto negativo = se opera al revés. Es una pista de DESC, no una confirmación."); return 0
+
+
+def cmd_explorar(lote: str) -> int:
+    from edgelab.sdk import fichas as F
+    d = ROOT / "docs" / "research" / lote
+    if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
+    r = F.explorar(d, dt.date.today().isoformat(), procesos=2); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
+    if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
+    return 0
+
+
+def cmd_confirmar(camp_id: str) -> int:
+    from edgelab.sdk import fichas as F
+    r = F.confirmar(ROOT / "docs" / "research" / camp_id, procesos=2); print("veredicto", r["veredicto"], "| nominadas", r["nominadas"], "| LORD", r["lord"])
+    for b in ("DESC", "REP"):
+        for k, x in r[b].items(): print(b, k, {c: x.get(c) for c in ("ops", "neto", "neto_adverso", "sharpe", "ic90", "p", "p_placebo", "lectura")})
+    return 0
 
 
 def cmd_potencia(t: float, meses: int, desde: str, hasta: str, alfa: float) -> int:
@@ -329,6 +378,18 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mov.add_argument("mercados", nargs="+", help="GC, o SI:GC para la diferencia entre dos")
     p_mov.add_argument("--ventana", action="append", required=True, help="repetible, hora NY: 10:00-15:55")
 
+    p_forja = sub.add_parser("forja", help="Fábrica automática de estrategias intradía contra su doble falso: vuelta, correr, estado o local (docs/FORJA.md).")
+    p_forja.add_argument("orden", nargs="*", default=["estado"])
+    p_mat = sub.add_parser("matriz", help="Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio.")
+    p_mat.add_argument("--mercado"); p_mat.add_argument("--mecanismo", help="RUPT, SIGUE o LARGO (se acepta el comienzo)"); p_mat.add_argument("--hora", help="entrada, HH:MM de Nueva York")
+    p_mat.add_argument("--tope", type=int, default=12); p_mat.add_argument("--examen", action="store_true", help="comprueba si lo aprendido predice los años no vistos")
+    p_mat.add_argument("--ideas", help="busca entre las ideas ya medidas por palabras (\"\" las lista todas); se combina con --mercado")
+    p_mat.add_argument("--sugerir", help="qué factor probar en qué regla (texto de la regla o del factor; \"\" las lista todas); se combina con --mercado")
+    p_conf = sub.add_parser("confirmar", help="Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide.")
+    p_conf.add_argument("camp_id")
+    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
+    p_exp.add_argument("lote")
+
     p_pot = sub.add_parser("potencia", help="Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.")
     p_pot.add_argument("--t", type=float, required=True, help="t medido en DESC")
     p_pot.add_argument("--meses", type=int, required=True, help="meses DESC con los que se midió")
@@ -408,8 +469,17 @@ def main(argv: list[str] | None = None) -> int:
         print(md); return 0
     if args.cmd == "confirmar-sintetico":
         return cmd_confirmar_sintetico(args)
+    if args.cmd == "forja":
+        from edgelab.forja import mando
+        return mando.cli(args.orden)
+    if args.cmd == "matriz":
+        return cmd_matriz(args.mercado, args.mecanismo, args.hora, args.tope, args.examen, args.ideas, args.sugerir)
     if args.cmd == "movimiento":
         return cmd_movimiento(args.mercados, args.ventana)
+    if args.cmd == "confirmar":
+        return cmd_confirmar(args.camp_id)
+    if args.cmd == "explorar":
+        return cmd_explorar(args.lote)
     if args.cmd == "potencia":
         return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":

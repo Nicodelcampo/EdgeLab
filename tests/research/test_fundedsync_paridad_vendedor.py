@@ -158,3 +158,16 @@ def test_fundedsync_cadena_construir_embebe_paridad_y_pasa_puerta_kernel() -> No
     ast.parse(txt)
     assert "edgelab.research.fundedsyncstack.paridad_vendedor" in txt
     assert validar_script_kernel(txt, require_canonical=True) == []
+
+
+def test_tabla_diaria_opcional_suma_fechas_y_reemplaza_precios():
+    # Lunes a miercoles RTH; el martes no tiene minutos (como una sesion corta o un hueco).
+    ts = [t for d in ("2024-03-04", "2024-03-06") for t in pd.date_range(f"{d} 09:00", periods=3, freq="1min", tz="America/Chicago")]
+    raw = pd.DataFrame({"ts_ns": pd.DatetimeIndex(ts).tz_convert("UTC").as_unit("ns").asi8,
+                        "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1.0})
+    tabla = pd.DataFrame({"open": [1.0, 2.0], "high": [3.0, 4.0], "low": [0.5, 1.5], "close": [2.0, 3.0]},
+                         index=[20240305, 20240306])
+    ms = fs.build_multi_series(raw, daily_rth_bars=tabla)
+    assert ms.bip7.cal_date_ct.tolist() == [20240304, 20240305, 20240306]
+    assert ms.bip7.close.tolist() == [100.0, 2.0, 3.0]
+    assert fs.build_multi_series(raw).bip7.close.tolist() == [100.0, 100.0]

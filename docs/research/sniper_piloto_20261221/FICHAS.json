@@ -1,0 +1,102 @@
+{
+ "pregunta": "Con el lado fijado por una señal diaria con respaldo, ¿una entrada intradía (hasta 3 disparos, stop 0,5 ATR) gana más R por mes que entrar 18:05 con el mismo stop?",
+ "senales": [
+  {
+   "id": "IBS",
+   "senal": "IBS10"
+  },
+  {
+   "id": "C2VZ",
+   "senal": "C2_VZ"
+  },
+  {
+   "id": "PRIMA",
+   "senal": "IV_NASDAQ",
+   "parametros": {
+    "medida": "prima",
+    "percentil": 0.8
+   }
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ]
+ },
+ "variantes": {
+  "FIJA": {
+   "stop_atr": 0.5
+  },
+  "RETROCESO": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "retroceso",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "GIRO": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "BARRIDA": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "barrida",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "FALLA_RANGO": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "falla_de_rango",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "RUPTURA": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "ruptura",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "VWAP_RECLAMO": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "vwap_reclamo",
+    "parametros": {},
+    "disparos": 3
+   }
+  },
+  "VWAP_BARATO": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "vwap_toque",
+    "parametros": {
+     "atr": 0.25
+    },
+    "disparos": 3
+   }
+  },
+  "CLIMAX": {
+   "stop_atr": 0.5,
+   "entrada": {
+    "disparador": "climax",
+    "parametros": {},
+    "disparos": 3
+   }
+  }
+ }
+}

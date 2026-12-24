@@ -403,14 +403,15 @@ class _ModuleExecTracker:
         has_target = not math.isnan(self.active_target)
 
         if self.side > 0:
-            if has_stop and bar_low <= self.active_stop:
+            # NT8: si la apertura esta mas cerca del maximo recorre O-H-L-C (objetivo antes que stop); si no, O-L-H-C
+            if has_stop and bar_low <= self.active_stop and not (has_target and bar_high > self.active_target and bar_high - bar_open < bar_open - bar_low):
                 fill = min(bar_open, self.active_stop)
                 self.mae_pts = max(self.mae_pts, self.entry_price - fill)
                 self.mfe_pts = max(self.mfe_pts, bar_open - self.entry_price)
                 self._close_trade(m1_idx, ts_ns, fill, "STOP")
                 return
-            if has_target and bar_high >= self.active_target:
-                fill = max(bar_open, self.active_target)
+            if has_target and bar_high > self.active_target:  # NT8: la limite necesita que el precio la atraviese
+                fill = self.active_target  # la limite llena a su precio aunque abra mejor
                 self.mae_pts = max(self.mae_pts, self.entry_price - bar_open)
                 self.mfe_pts = max(self.mfe_pts, fill - self.entry_price)
                 self._close_trade(m1_idx, ts_ns, fill, "TARGET")
@@ -418,14 +419,14 @@ class _ModuleExecTracker:
             self.mae_pts = max(self.mae_pts, self.entry_price - bar_low)
             self.mfe_pts = max(self.mfe_pts, bar_high - self.entry_price)
         else:
-            if has_stop and bar_high >= self.active_stop:
+            if has_stop and bar_high >= self.active_stop and not (has_target and bar_low < self.active_target and bar_open - bar_low < bar_high - bar_open):
                 fill = max(bar_open, self.active_stop)
                 self.mae_pts = max(self.mae_pts, fill - self.entry_price)
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - bar_open)
                 self._close_trade(m1_idx, ts_ns, fill, "STOP")
                 return
-            if has_target and bar_low <= self.active_target:
-                fill = min(bar_open, self.active_target)
+            if has_target and bar_low < self.active_target:
+                fill = self.active_target
                 self.mae_pts = max(self.mae_pts, bar_open - self.entry_price)
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - fill)
                 self._close_trade(m1_idx, ts_ns, fill, "TARGET")

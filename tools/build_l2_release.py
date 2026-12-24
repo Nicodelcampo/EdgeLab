@@ -26,7 +26,7 @@ from pathlib import Path
 
 NORTH_STAR_BODY_SHA256 = "05df5c7c3ec4cf3a1f14f62bb8e2ade4b61dd29203b610a308964ac46995f421"
 SCHEMA = "edgelab_l2_release_v1"
-DEV_END = "20261031"      # ventana de desarrollo L2 firmada 2026-09-24; nov-dic = holdout L2 sellado (no existe aun)
+DEV_END = "20260930"      # ultima sesion de desarrollo: HOLDOUT-A4 sella desde la sesion CME del 2026-10-01
 
 
 def sha256_file(p: Path) -> str:
@@ -35,6 +35,16 @@ def sha256_file(p: Path) -> str:
         for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sesiones_permitidas(fechas: list[str]) -> list[str]:
+    """Sesiones hasta DEV_END inclusive. Antes el corte sólo se escribía en el manifiesto y los archivos de octubre pasaban igual."""
+    return [d for d in fechas if d <= DEV_END]
+
+
+def sellados_en(carpeta: Path) -> list[str]:
+    """Archivos de sesiones selladas que quedaron en la carpeta de salida por una corrida anterior."""
+    return [p.as_posix() for p in sorted(carpeta.rglob("*")) if p.is_file() and (m := re.match(r"(20\d{6})\.", p.name)) and m.group(1) > DEV_END]
 
 
 def main():
@@ -50,6 +60,8 @@ def main():
     inst = a.instrument.upper()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if viejos := sellados_en(out):
+        raise SystemExit(f"{len(viejos)} archivos sellados en {out} (p. ej. {viejos[0]}): usá una carpeta de salida nueva")
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
     slug = a.slug or f"nicolasbuttaro/edgelab-l2-{inst.lower()}-{today}"
 
@@ -59,6 +71,7 @@ def main():
             continue
         contract = os.path.basename(cdir)
         dates = sorted(re.search(r"(20\d{6})", os.path.basename(f)).group(1) for f in glob.glob(f"{cdir}/l2_depth/*.parquet"))
+        dates = sesiones_permitidas(dates)
         if a.limit:
             dates = dates[: a.limit]
         for d in dates:
@@ -101,7 +114,7 @@ def main():
         "partition_policy": {
             "l2_development_window": f"2026-07-01..{DEV_END[:4]}-{DEV_END[4:6]}-{DEV_END[6:]} (desarrollo hasta la apertura del holdout, HOLDOUT-A4)",
             "l2_holdout": "desde la sesion del 2026-10-01 (HOLDOUT-A4), sellado; NO incluido",
-            "ticks_holdout_note": "el holdout de ticks sigue desde 2026-10-01: un resultado de ticks en jul-oct no puede combinarse con un modelo L2 entrenado ahi",
+            "ticks_holdout_note": "el holdout de ticks sigue desde 2026-10-01: un resultado de ticks en jul-sep no puede combinarse con un modelo L2 entrenado ahi",
         },
         "schema_l2": "NT8_MBP10_REPLAY_V1 (ts_us reloj ART leido como UTC; price_tick enteros; side 0=ASK 1=BID; operation 0 alta/1 cambio/2 baja)",
         "limitations": [

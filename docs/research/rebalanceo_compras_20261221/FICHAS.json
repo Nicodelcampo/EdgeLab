@@ -1,0 +1,249 @@
+{
+ "pregunta": "Las compras por rebalanceo, ¿son algo distinto de comprar tras una caída (IBS, retorno de 1 y 5 días)? ¿Suman a la unión IBS + C2_VZ + prima?",
+ "senales": [
+  {
+   "id": "COMPRAS_P0",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "percentil": 0.0
+   }
+  },
+  {
+   "id": "COMPRAS_P50",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "percentil": 0.5
+   }
+  },
+  {
+   "id": "COMPRAS_P80",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "percentil": 0.8
+   }
+  },
+  {
+   "id": "R1_COMPRAS",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1"
+   }
+  },
+  {
+   "id": "R5_COMPRAS",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r5"
+   }
+  },
+  {
+   "id": "COMPRAS_SIN_IBS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   }
+  },
+  {
+   "id": "COMPRAS_SIN_R1",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "R1_SIN_COMPRAS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "COMPRAS_SIN_LAS_TRES",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1
+      }
+     }
+    ],
+    "sin": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "TRES",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "TRES_Y_COMPRAS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "CAIDA_SIN_IBS",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "SORPRESA_DE_MIEDO",
+      "parametros": {
+       "medida": "caida"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   }
+  },
+  {
+   "id": "CAIDA_SIN_MIEDO",
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "SORPRESA_DE_MIEDO",
+      "parametros": {
+       "medida": "caida"
+      }
+     }
+    ],
+    "sin": [
+     "SORPRESA_DE_MIEDO"
+    ]
+   }
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ]
+ },
+ "variantes": {
+  "SIN": {},
+  "ST15": {
+   "stop_atr": 1.5
+  }
+ }
+}

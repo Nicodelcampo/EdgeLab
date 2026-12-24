@@ -1,0 +1,1427 @@
+{
+ "lote": "huida_al_refugio_20261221",
+ "pregunta": "Comprar tras una caída fuerte de ES contra ZN: ¿cuánto pone la caída, cuánto el bono, cuánto queda fuera de IBS y cuánto suma a las otras tres señales?",
+ "bloque": "DESC",
+ "variantes": 24,
+ "ya_medidas": {},
+ "fichas": {
+  "SOLO_ACCIONES__SESION__SIN": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "acciones"
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "SOLO_ACCIONES__SESION__SIN",
+   "huella": "49d47289e2b0"
+  },
+  "SOLO_ACCIONES__SESION__ST15": {
+   "stop_atr": 1.5,
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "acciones"
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "SOLO_ACCIONES__SESION__ST15",
+   "huella": "11c2344e4a0b"
+  },
+  "SOLO_BONOS__SESION__SIN": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "bonos"
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "SOLO_BONOS__SESION__SIN",
+   "huella": "7d1e1c7e3391"
+  },
+  "SOLO_BONOS__SESION__ST15": {
+   "stop_atr": 1.5,
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "bonos"
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "SOLO_BONOS__SESION__ST15",
+   "huella": "107597f93907"
+  },
+  "REFUGIO_P50__SESION__SIN": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.5
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_P50__SESION__SIN",
+   "huella": "317c4b6eef5c"
+  },
+  "REFUGIO_P50__SESION__ST15": {
+   "stop_atr": 1.5,
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.5
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_P50__SESION__ST15",
+   "huella": "446693ccde98"
+  },
+  "REFUGIO_P80__SESION__SIN": {
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.8
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_P80__SESION__SIN",
+   "huella": "2a00ae91b179"
+  },
+  "REFUGIO_P80__SESION__ST15": {
+   "stop_atr": 1.5,
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1,
+    "medida": "r1",
+    "percentil": 0.8
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_P80__SESION__ST15",
+   "huella": "ead0032b43a4"
+  },
+  "REFUGIO_SIN_IBS__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_IBS__SESION__SIN",
+   "huella": "0c0a20a72976"
+  },
+  "REFUGIO_SIN_IBS__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10"
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_IBS__SESION__ST15",
+   "huella": "e52bd05e5498"
+  },
+  "IBS_SIN_REFUGIO__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10"
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS_SIN_REFUGIO__SESION__SIN",
+   "huella": "99ae6ff1f19c"
+  },
+  "IBS_SIN_REFUGIO__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10"
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS_SIN_REFUGIO__SESION__ST15",
+   "huella": "6b0a50c09b60"
+  },
+  "IBS_Y_REFUGIO__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS_Y_REFUGIO__SESION__SIN",
+   "huella": "e169a94921f6"
+  },
+  "IBS_Y_REFUGIO__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "IBS_Y_REFUGIO__SESION__ST15",
+   "huella": "10d83bf1ec40"
+  },
+  "ACCIONES_SIN_REFUGIO__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "ACCIONES_SIN_REFUGIO__SESION__SIN",
+   "huella": "7b3595a4f167"
+  },
+  "ACCIONES_SIN_REFUGIO__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "ACCIONES_SIN_REFUGIO__SESION__ST15",
+   "huella": "9a7747a0db40"
+  },
+  "REFUGIO_SIN_ACCIONES__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_ACCIONES__SESION__SIN",
+   "huella": "9f1b98cf1128"
+  },
+  "REFUGIO_SIN_ACCIONES__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "acciones"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_ACCIONES__SESION__ST15",
+   "huella": "9cf869b60203"
+  },
+  "REFUGIO_SIN_LAS_TRES__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_LAS_TRES__SESION__SIN",
+   "huella": "aaab66eeff4d"
+  },
+  "REFUGIO_SIN_LAS_TRES__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "sin": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "REFUGIO_SIN_LAS_TRES__SESION__ST15",
+   "huella": "22b15dedb38e"
+  },
+  "CUATRO__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CUATRO__SESION__SIN",
+   "huella": "10c85c65fae3"
+  },
+  "CUATRO__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ]
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CUATRO__SESION__ST15",
+   "huella": "cb9b57031ffd"
+  },
+  "CUATRO_AL_MENOS_2__SESION__SIN": {
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CUATRO_AL_MENOS_2__SESION__SIN",
+   "huella": "ab6c15b5167b"
+  },
+  "CUATRO_AL_MENOS_2__SESION__ST15": {
+   "stop_atr": 1.5,
+   "senal": "COMBINADA",
+   "parametros": {
+    "de": [
+     "IBS10",
+     "C2_VZ",
+     {
+      "senal": "IV_NASDAQ",
+      "parametros": {
+       "medida": "prima",
+       "percentil": 0.8
+      }
+     },
+     {
+      "senal": "REBALANCEO_60_40",
+      "parametros": {
+       "solo": 1,
+       "medida": "r1"
+      }
+     }
+    ],
+    "minimo": 2
+   },
+   "ventana": [
+    "18:05",
+    "16:35"
+   ],
+   "id": "CUATRO_AL_MENOS_2__SESION__ST15",
+   "huella": "17eb117833e1"
+  }
+ },
+ "medidas": {
+  "SOLO_ACCIONES__SESION__SIN": {
+   "ops": 1309,
+   "dias": 382,
+   "dias_mes": 2.77,
+   "bruto": 0.196,
+   "costo": 0.0354,
+   "neto": 0.1606,
+   "neto_adverso": 0.1489,
+   "sin_senal": -0.058,
+   "compras": 1.0,
+   "R_mes": 0.3809,
+   "sharpe": 1.15,
+   "ic90": [
+    0.7,
+    1.65
+   ],
+   "p": 0.0001,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1614,
+    "NQ": 0.1823,
+    "RTY": 0.1454,
+    "YM": 0.1452
+   },
+   "anios_pos": "18/21",
+   "por_epoca": {
+    "2008-2014": 0.1166,
+    "2015-2021": 0.2129,
+    "2022-2026": 0.1422
+   },
+   "q": 0.0012
+  },
+  "SOLO_ACCIONES__SESION__ST15": {
+   "ops": 1309,
+   "dias": 382,
+   "dias_mes": 2.77,
+   "bruto": 0.1144,
+   "costo": 0.0236,
+   "neto": 0.0908,
+   "neto_adverso": 0.0829,
+   "sin_senal": -0.0375,
+   "compras": 1.0,
+   "R_mes": 0.2153,
+   "sharpe": 0.91,
+   "ic90": [
+    0.47,
+    1.39
+   ],
+   "p": 0.0016,
+   "p_placebo": 0.0025,
+   "stops": 0.103,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0906,
+    "NQ": 0.1062,
+    "RTY": 0.0923,
+    "YM": 0.0742
+   },
+   "anios_pos": "17/21",
+   "por_epoca": {
+    "2008-2014": 0.0598,
+    "2015-2021": 0.1272,
+    "2022-2026": 0.0783
+   },
+   "q": 0.0064
+  },
+  "SOLO_BONOS__SESION__SIN": {
+   "ops": 1351,
+   "dias": 398,
+   "dias_mes": 2.88,
+   "bruto": 0.0865,
+   "costo": 0.039,
+   "neto": 0.0475,
+   "neto_adverso": 0.0345,
+   "sin_senal": 0.0298,
+   "compras": 1.0,
+   "R_mes": 0.1163,
+   "sharpe": 0.38,
+   "ic90": [
+    -0.08,
+    0.82
+   ],
+   "p": 0.1007,
+   "p_placebo": 0.4115,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0477,
+    "NQ": 0.0648,
+    "RTY": 0.0215,
+    "YM": 0.0423
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": -0.0502,
+    "2015-2021": 0.1291,
+    "2022-2026": 0.0431
+   },
+   "q": 0.151
+  },
+  "SOLO_BONOS__SESION__ST15": {
+   "ops": 1351,
+   "dias": 398,
+   "dias_mes": 2.88,
+   "bruto": 0.0527,
+   "costo": 0.026,
+   "neto": 0.0267,
+   "neto_adverso": 0.018,
+   "sin_senal": 0.0234,
+   "compras": 1.0,
+   "R_mes": 0.0653,
+   "sharpe": 0.34,
+   "ic90": [
+    -0.11,
+    0.76
+   ],
+   "p": 0.1252,
+   "p_placebo": 0.4713,
+   "stops": 0.098,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0337,
+    "NQ": 0.032,
+    "RTY": 0.0215,
+    "YM": 0.0164
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": -0.0354,
+    "2015-2021": 0.0732,
+    "2022-2026": 0.0314
+   },
+   "q": 0.1581
+  },
+  "REFUGIO_P50__SESION__SIN": {
+   "ops": 1853,
+   "dias": 542,
+   "dias_mes": 3.93,
+   "bruto": 0.1101,
+   "costo": 0.0379,
+   "neto": 0.0721,
+   "neto_adverso": 0.0595,
+   "sin_senal": -0.0257,
+   "compras": 1.0,
+   "R_mes": 0.2421,
+   "sharpe": 0.59,
+   "ic90": [
+    0.11,
+    1.14
+   ],
+   "p": 0.0212,
+   "p_placebo": 0.0623,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0642,
+    "NQ": 0.095,
+    "RTY": 0.0561,
+    "YM": 0.0647
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": 0.0395,
+    "2015-2021": 0.1172,
+    "2022-2026": 0.046
+   },
+   "q": 0.0424
+  },
+  "REFUGIO_P50__SESION__ST15": {
+   "ops": 1853,
+   "dias": 542,
+   "dias_mes": 3.93,
+   "bruto": 0.0626,
+   "costo": 0.0253,
+   "neto": 0.0373,
+   "neto_adverso": 0.0289,
+   "sin_senal": -0.0113,
+   "compras": 1.0,
+   "R_mes": 0.1253,
+   "sharpe": 0.47,
+   "ic90": [
+    0.01,
+    0.97
+   ],
+   "p": 0.054,
+   "p_placebo": 0.1072,
+   "stops": 0.119,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0347,
+    "NQ": 0.0478,
+    "RTY": 0.0423,
+    "YM": 0.0265
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.0196,
+    "2015-2021": 0.0577,
+    "2022-2026": 0.0286
+   },
+   "q": 0.0926
+  },
+  "REFUGIO_P80__SESION__SIN": {
+   "ops": 863,
+   "dias": 251,
+   "dias_mes": 1.82,
+   "bruto": 0.2533,
+   "costo": 0.0331,
+   "neto": 0.2202,
+   "neto_adverso": 0.2092,
+   "sin_senal": -0.0366,
+   "compras": 1.0,
+   "R_mes": 0.3443,
+   "sharpe": 1.27,
+   "ic90": [
+    0.91,
+    1.64
+   ],
+   "p": 0.0,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.2148,
+    "NQ": 0.2394,
+    "RTY": 0.2042,
+    "YM": 0.2147
+   },
+   "anios_pos": "20/21",
+   "por_epoca": {
+    "2008-2014": 0.1761,
+    "2015-2021": 0.2676,
+    "2022-2026": 0.2068
+   },
+   "q": 0.0
+  },
+  "REFUGIO_P80__SESION__ST15": {
+   "ops": 863,
+   "dias": 251,
+   "dias_mes": 1.82,
+   "bruto": 0.1535,
+   "costo": 0.0221,
+   "neto": 0.1314,
+   "neto_adverso": 0.1241,
+   "sin_senal": -0.023,
+   "compras": 1.0,
+   "R_mes": 0.2055,
+   "sharpe": 1.06,
+   "ic90": [
+    0.68,
+    1.42
+   ],
+   "p": 0.0007,
+   "p_placebo": 0.0025,
+   "stops": 0.092,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1313,
+    "NQ": 0.1444,
+    "RTY": 0.1299,
+    "YM": 0.1187
+   },
+   "anios_pos": "18/21",
+   "por_epoca": {
+    "2008-2014": 0.1007,
+    "2015-2021": 0.1688,
+    "2022-2026": 0.1173
+   },
+   "q": 0.0038
+  },
+  "REFUGIO_SIN_IBS__SESION__SIN": {
+   "ops": 850,
+   "dias": 284,
+   "dias_mes": 2.06,
+   "bruto": 0.1727,
+   "costo": 0.0367,
+   "neto": 0.136,
+   "neto_adverso": 0.1239,
+   "sin_senal": -0.0102,
+   "compras": 1.0,
+   "R_mes": 0.2094,
+   "sharpe": 0.8,
+   "ic90": [
+    0.37,
+    1.24
+   ],
+   "p": 0.004,
+   "p_placebo": 0.005,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1296,
+    "NQ": 0.1283,
+    "RTY": 0.1731,
+    "YM": 0.1317
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.0088,
+    "2015-2021": 0.2056,
+    "2022-2026": 0.1823
+   },
+   "q": 0.0096
+  },
+  "REFUGIO_SIN_IBS__SESION__ST15": {
+   "ops": 850,
+   "dias": 284,
+   "dias_mes": 2.06,
+   "bruto": 0.1,
+   "costo": 0.0245,
+   "neto": 0.0755,
+   "neto_adverso": 0.0674,
+   "sin_senal": -0.0056,
+   "compras": 1.0,
+   "R_mes": 0.1163,
+   "sharpe": 0.65,
+   "ic90": [
+    0.19,
+    1.07
+   ],
+   "p": 0.0153,
+   "p_placebo": 0.0125,
+   "stops": 0.106,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.071,
+    "NQ": 0.0816,
+    "RTY": 0.1114,
+    "YM": 0.0563
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": -0.0153,
+    "2015-2021": 0.1299,
+    "2022-2026": 0.1025
+   },
+   "q": 0.0334
+  },
+  "IBS_SIN_REFUGIO__SESION__SIN": {
+   "ops": 336,
+   "dias": 169,
+   "dias_mes": 1.17,
+   "bruto": 0.1286,
+   "costo": 0.0406,
+   "neto": 0.088,
+   "neto_adverso": 0.0744,
+   "sin_senal": 0.0041,
+   "compras": 1.0,
+   "R_mes": 0.0513,
+   "sharpe": 0.41,
+   "ic90": [
+    -0.06,
+    0.96
+   ],
+   "p": 0.0744,
+   "p_placebo": 0.1471,
+   "stops": 0.0,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.176,
+    "NQ": 0.102,
+    "RTY": -0.013,
+    "YM": 0.0497
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2865,
+    "2015-2021": 0.0604,
+    "2022-2026": -0.0577
+   },
+   "q": 0.119
+  },
+  "IBS_SIN_REFUGIO__SESION__ST15": {
+   "ops": 336,
+   "dias": 169,
+   "dias_mes": 1.17,
+   "bruto": 0.0641,
+   "costo": 0.0271,
+   "neto": 0.037,
+   "neto_adverso": 0.028,
+   "sin_senal": 0.0038,
+   "compras": 1.0,
+   "R_mes": 0.0216,
+   "sharpe": 0.25,
+   "ic90": [
+    -0.22,
+    0.79
+   ],
+   "p": 0.1888,
+   "p_placebo": 0.2394,
+   "stops": 0.113,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.081,
+    "NQ": 0.0562,
+    "RTY": 0.0078,
+    "YM": -0.0092
+   },
+   "anios_pos": "14/21",
+   "por_epoca": {
+    "2008-2014": 0.1656,
+    "2015-2021": 0.003,
+    "2022-2026": -0.0391
+   },
+   "q": 0.2266
+  },
+  "IBS_Y_REFUGIO__SESION__SIN": {
+   "ops": 393,
+   "dias": 151,
+   "dias_mes": 1.05,
+   "bruto": 0.2153,
+   "costo": 0.0338,
+   "neto": 0.1814,
+   "neto_adverso": 0.1701,
+   "sin_senal": -0.0003,
+   "compras": 1.0,
+   "R_mes": 0.1238,
+   "sharpe": 0.77,
+   "ic90": [
+    0.33,
+    1.24
+   ],
+   "p": 0.0039,
+   "p_placebo": 0.01,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.179,
+    "NQ": 0.2323,
+    "RTY": 0.0985,
+    "YM": 0.1693
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.192,
+    "2015-2021": 0.2776,
+    "2022-2026": 0.0878
+   },
+   "q": 0.0096
+  },
+  "IBS_Y_REFUGIO__SESION__ST15": {
+   "ops": 393,
+   "dias": 151,
+   "dias_mes": 1.05,
+   "bruto": 0.1127,
+   "costo": 0.0226,
+   "neto": 0.0902,
+   "neto_adverso": 0.0826,
+   "sin_senal": 0.0009,
+   "compras": 1.0,
+   "R_mes": 0.0615,
+   "sharpe": 0.51,
+   "ic90": [
+    0.05,
+    1.05
+   ],
+   "p": 0.0339,
+   "p_placebo": 0.0274,
+   "stops": 0.099,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0874,
+    "NQ": 0.099,
+    "RTY": 0.0609,
+    "YM": 0.0993
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.0945,
+    "2015-2021": 0.1593,
+    "2022-2026": 0.0256
+   },
+   "q": 0.0626
+  },
+  "ACCIONES_SIN_REFUGIO__SESION__SIN": {
+   "ops": 220,
+   "dias": 62,
+   "dias_mes": 0.45,
+   "bruto": 0.1528,
+   "costo": 0.0331,
+   "neto": 0.1197,
+   "neto_adverso": 0.1087,
+   "sin_senal": 0.0145,
+   "compras": 1.0,
+   "R_mes": 0.0477,
+   "sharpe": 0.35,
+   "ic90": [
+    -0.07,
+    0.87
+   ],
+   "p": 0.1204,
+   "p_placebo": 0.207,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1502,
+    "NQ": 0.2013,
+    "RTY": 0.0272,
+    "YM": 0.0624
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2516,
+    "2015-2021": 0.003,
+    "2022-2026": 0.1414
+   },
+   "q": 0.1581
+  },
+  "ACCIONES_SIN_REFUGIO__SESION__ST15": {
+   "ops": 220,
+   "dias": 62,
+   "dias_mes": 0.45,
+   "bruto": 0.1032,
+   "costo": 0.022,
+   "neto": 0.0811,
+   "neto_adverso": 0.0737,
+   "sin_senal": 0.0041,
+   "compras": 1.0,
+   "R_mes": 0.0323,
+   "sharpe": 0.34,
+   "ic90": [
+    -0.06,
+    0.92
+   ],
+   "p": 0.1207,
+   "p_placebo": 0.1446,
+   "stops": 0.105,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.096,
+    "NQ": 0.136,
+    "RTY": 0.0093,
+    "YM": 0.0542
+   },
+   "anios_pos": "15/21",
+   "por_epoca": {
+    "2008-2014": 0.2046,
+    "2015-2021": -0.0205,
+    "2022-2026": 0.0942
+   },
+   "q": 0.1581
+  },
+  "REFUGIO_SIN_ACCIONES__SESION__SIN": {
+   "ops": 154,
+   "dias": 45,
+   "dias_mes": 0.33,
+   "bruto": 0.0545,
+   "costo": 0.035,
+   "neto": 0.0194,
+   "neto_adverso": 0.0077,
+   "sin_senal": 0.0237,
+   "compras": 1.0,
+   "R_mes": 0.0054,
+   "sharpe": 0.05,
+   "ic90": [
+    -0.54,
+    0.59
+   ],
+   "p": 0.4348,
+   "p_placebo": 0.5112,
+   "stops": 0.0,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.02,
+    "NQ": 0.0469,
+    "RTY": -0.0113,
+    "YM": 0.0072
+   },
+   "anios_pos": "8/21",
+   "por_epoca": {
+    "2008-2014": -0.1748,
+    "2015-2021": -0.0351,
+    "2022-2026": 0.1767
+   },
+   "q": 0.4537
+  },
+  "REFUGIO_SIN_ACCIONES__SESION__ST15": {
+   "ops": 154,
+   "dias": 45,
+   "dias_mes": 0.33,
+   "bruto": 0.0143,
+   "costo": 0.0234,
+   "neto": -0.009,
+   "neto_adverso": -0.0168,
+   "sin_senal": 0.0141,
+   "compras": 1.0,
+   "R_mes": -0.0025,
+   "sharpe": -0.03,
+   "ic90": [
+    -0.6,
+    0.51
+   ],
+   "p": 0.5431,
+   "p_placebo": 0.591,
+   "stops": 0.11,
+   "mercados_pos": "1/4",
+   "por_mercado": {
+    "ES": -0.0181,
+    "NQ": -0.0069,
+    "RTY": -0.0159,
+    "YM": 0.0016
+   },
+   "anios_pos": "8/21",
+   "por_epoca": {
+    "2008-2014": -0.1266,
+    "2015-2021": -0.0286,
+    "2022-2026": 0.0776
+   },
+   "q": 0.5431
+  },
+  "REFUGIO_SIN_LAS_TRES__SESION__SIN": {
+   "ops": 570,
+   "dias": 195,
+   "dias_mes": 1.41,
+   "bruto": 0.068,
+   "costo": 0.0373,
+   "neto": 0.0307,
+   "neto_adverso": 0.0183,
+   "sin_senal": 0.0222,
+   "compras": 1.0,
+   "R_mes": 0.0317,
+   "sharpe": 0.16,
+   "ic90": [
+    -0.28,
+    0.63
+   ],
+   "p": 0.2875,
+   "p_placebo": 0.4913,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0376,
+    "NQ": 0.0212,
+    "RTY": 0.0219,
+    "YM": 0.0372
+   },
+   "anios_pos": "12/21",
+   "por_epoca": {
+    "2008-2014": -0.0108,
+    "2015-2021": 0.0607,
+    "2022-2026": 0.0528
+   },
+   "q": 0.3286
+  },
+  "REFUGIO_SIN_LAS_TRES__SESION__ST15": {
+   "ops": 570,
+   "dias": 195,
+   "dias_mes": 1.41,
+   "bruto": 0.0361,
+   "costo": 0.0249,
+   "neto": 0.0112,
+   "neto_adverso": 0.0029,
+   "sin_senal": 0.0135,
+   "compras": 1.0,
+   "R_mes": 0.0115,
+   "sharpe": 0.09,
+   "ic90": [
+    -0.34,
+    0.58
+   ],
+   "p": 0.377,
+   "p_placebo": 0.5387,
+   "stops": 0.119,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0171,
+    "NQ": 0.0158,
+    "RTY": 0.0266,
+    "YM": -0.0064
+   },
+   "anios_pos": "13/21",
+   "por_epoca": {
+    "2008-2014": -0.0241,
+    "2015-2021": 0.0367,
+    "2022-2026": 0.0301
+   },
+   "q": 0.4113
+  },
+  "CUATRO__SESION__SIN": {
+   "ops": 3948,
+   "dias": 1269,
+   "dias_mes": 8.81,
+   "bruto": 0.1103,
+   "costo": 0.0375,
+   "neto": 0.0728,
+   "neto_adverso": 0.0602,
+   "sin_senal": -0.0545,
+   "compras": 1.0,
+   "R_mes": 0.499,
+   "sharpe": 0.89,
+   "ic90": [
+    0.46,
+    1.37
+   ],
+   "p": 0.0008,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0791,
+    "NQ": 0.1005,
+    "RTY": 0.0366,
+    "YM": 0.0587
+   },
+   "anios_pos": "18/21",
+   "por_epoca": {
+    "2008-2014": 0.0874,
+    "2015-2021": 0.0828,
+    "2022-2026": 0.0486
+   },
+   "q": 0.0038
+  },
+  "CUATRO__SESION__ST15": {
+   "ops": 3948,
+   "dias": 1269,
+   "dias_mes": 8.81,
+   "bruto": 0.0672,
+   "costo": 0.025,
+   "neto": 0.0422,
+   "neto_adverso": 0.0338,
+   "sin_senal": -0.0317,
+   "compras": 1.0,
+   "R_mes": 0.289,
+   "sharpe": 0.81,
+   "ic90": [
+    0.39,
+    1.27
+   ],
+   "p": 0.0027,
+   "p_placebo": 0.0025,
+   "stops": 0.093,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0466,
+    "NQ": 0.0625,
+    "RTY": 0.0229,
+    "YM": 0.0276
+   },
+   "anios_pos": "17/21",
+   "por_epoca": {
+    "2008-2014": 0.0458,
+    "2015-2021": 0.0517,
+    "2022-2026": 0.0266
+   },
+   "q": 0.0093
+  },
+  "CUATRO_AL_MENOS_2__SESION__SIN": {
+   "ops": 886,
+   "dias": 313,
+   "dias_mes": 2.17,
+   "bruto": 0.2134,
+   "costo": 0.0348,
+   "neto": 0.1786,
+   "neto_adverso": 0.167,
+   "sin_senal": -0.0148,
+   "compras": 1.0,
+   "R_mes": 0.2748,
+   "sharpe": 1.05,
+   "ic90": [
+    0.6,
+    1.54
+   ],
+   "p": 0.0003,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1762,
+    "NQ": 0.2184,
+    "RTY": 0.1501,
+    "YM": 0.1563
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.1669,
+    "2015-2021": 0.2201,
+    "2022-2026": 0.1335
+   },
+   "q": 0.0024
+  },
+  "CUATRO_AL_MENOS_2__SESION__ST15": {
+   "ops": 886,
+   "dias": 313,
+   "dias_mes": 2.17,
+   "bruto": 0.1183,
+   "costo": 0.0232,
+   "neto": 0.0951,
+   "neto_adverso": 0.0874,
+   "sin_senal": -0.0077,
+   "compras": 1.0,
+   "R_mes": 0.1464,
+   "sharpe": 0.78,
+   "ic90": [
+    0.34,
+    1.28
+   ],
+   "p": 0.0033,
+   "p_placebo": 0.005,
+   "stops": 0.103,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.0894,
+    "NQ": 0.121,
+    "RTY": 0.0926,
+    "YM": 0.0756
+   },
+   "anios_pos": "16/21",
+   "por_epoca": {
+    "2008-2014": 0.0702,
+    "2015-2021": 0.1395,
+    "2022-2026": 0.0546
+   },
+   "q": 0.0096
+  }
+ }
+}

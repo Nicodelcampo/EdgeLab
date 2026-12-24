@@ -1,0 +1,91 @@
+{
+ "titulo": "Comprar los índices tras una caída fuerte del ES: no replica en REP",
+ "fecha": "2026-12-21",
+ "campania": "CAIDA_FUERTE_REP_20261221",
+ "familia": "CAIDA_FUERTE_SESION",
+ "veredicto": "NO_REPLICA. La primaria pasa de {{DESC/CAIDA_ES67/neto}} R por operación en DESC a {{REP/CAIDA_ES67/neto}} R en REP (p {{REP/CAIDA_ES67/p}}); LORD++ no rechaza (nivel {{lord/nivel}}). Las dos secundarias también pierden en REP.",
+ "gana": "No fuera de la muestra que la eligió. En REP el neto es {{REP/CAIDA_ES67/neto}} R, Sharpe {{REP/CAIDA_ES67/sharpe}}, y ya el bruto es negativo ({{REP/CAIDA_ES67/bruto}} R): no es un problema de costo.",
+ "de_donde": "En REP los días de señal rinden menos que los días sin señal ({{REP/CAIDA_ES67/placebo_neto}} R; p placebo {{REP/CAIDA_ES67/p_placebo}}). La señal no aporta nada ahí; lo de DESC es compatible con haber elegido la mejor de muchas variantes.",
+ "tablas": [
+  {
+   "titulo": "DESC y REP",
+   "encabezado": [
+    "Regla",
+    "DESC neto R",
+    "DESC Sharpe",
+    "DESC p",
+    "REP ops",
+    "REP neto R",
+    "REP Sharpe",
+    "REP p",
+    "REP p placebo"
+   ],
+   "filas": [
+    [
+     "Primaria, sin stop",
+     "{{DESC/CAIDA_ES67/neto}}",
+     "{{DESC/CAIDA_ES67/sharpe}}",
+     "{{DESC/CAIDA_ES67/p}}",
+     "{{REP/CAIDA_ES67/ops}}",
+     "{{REP/CAIDA_ES67/neto}}",
+     "{{REP/CAIDA_ES67/sharpe}}",
+     "{{REP/CAIDA_ES67/p}}",
+     "{{REP/CAIDA_ES67/p_placebo}}"
+    ],
+    [
+     "Con stop de 1,5 ATR",
+     "{{DESC/CAIDA_ES67_ST15/neto}}",
+     "{{DESC/CAIDA_ES67_ST15/sharpe}}",
+     "{{DESC/CAIDA_ES67_ST15/p}}",
+     "{{REP/CAIDA_ES67_ST15/ops}}",
+     "{{REP/CAIDA_ES67_ST15/neto}}",
+     "{{REP/CAIDA_ES67_ST15/sharpe}}",
+     "{{REP/CAIDA_ES67_ST15/p}}",
+     "{{REP/CAIDA_ES67_ST15/p_placebo}}"
+    ],
+    [
+     "Sin los días de IBS",
+     "{{DESC/CAIDA_ES67_SIN_IBS/neto}}",
+     "{{DESC/CAIDA_ES67_SIN_IBS/sharpe}}",
+     "{{DESC/CAIDA_ES67_SIN_IBS/p}}",
+     "{{REP/CAIDA_ES67_SIN_IBS/ops}}",
+     "{{REP/CAIDA_ES67_SIN_IBS/neto}}",
+     "{{REP/CAIDA_ES67_SIN_IBS/sharpe}}",
+     "{{REP/CAIDA_ES67_SIN_IBS/p}}",
+     "{{REP/CAIDA_ES67_SIN_IBS/p_placebo}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La potencia declarada era 0,81 a p <= 0,10 con el efecto de DESC: el nulo informa contra un efecto de ese tamaño, no contra uno de la mitad (0,42).",
+  "Quitar los días de IBS no cambia la conclusión.",
+  "Selección: 97 variantes de la línea en DESC; la p de DESC no era evidencia, como avisaba el pre-registro."
+ ],
+ "limites": [
+  "42 meses de REP; las pérdidas se concentran en pocos meses de caída larga (2015-08, 2018, 2020-02).",
+  "Los cuatro índices se mueven juntos: es casi una sola apuesta.",
+  "No dice nada sobre IBS, que se leyó aparte y salió a favor."
+ ],
+ "frecuencia": "{{DESC/CAIDA_ES67/ops_mes}} operaciones por mes en DESC y {{REP/CAIDA_ES67/ops_mes}} en REP, sumando los 4 índices.",
+ "diagnostico": "tres reglas fijas declaradas; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con empalme y la siguiente quedan afuera.",
+ "herramientas": [
+  "edgelab/sdk/fichas.py",
+  "edgelab/sdk/senales.py"
+ ],
+ "factor": {
+  "id": "F-CAIDA-FUERTE-SESION-NO-REPLICA",
+  "reemplaza": "F-CAIDA-FUERTE-SESION",
+  "estado": "NO_REPETIR",
+  "factor": "Caída del ES de 16:00 a 16:00 mayor que el 67 % de los movimientos de 250 sesiones: comprar ES, NQ, YM y RTY 18:05 y salir 16:35",
+  "efecto": "DESC {{DESC/CAIDA_ES67/neto}} R, Sharpe {{DESC/CAIDA_ES67/sharpe}}; REP {{REP/CAIDA_ES67/neto}} R, Sharpe {{REP/CAIDA_ES67/sharpe}}, p {{REP/CAIDA_ES67/p}}. Con stop y sin los días de IBS también pierde en REP",
+  "donde": "caida_fuerte_rep_20261221; HOLDOUT sin abrir",
+  "siguiente": "No repetir ni ajustar umbral, filtro o stop mirando REP; tampoco sumarla a la canasta de sesión entera"
+ },
+ "medido": "Compra de la sesión CME tras caída fuerte del ES: no replica en REP.",
+ "no_medido": [
+  "Venta o cobertura en caídas largas.",
+  "HOLDOUT (sellado, no se abre para una regla que no replicó)."
+ ]
+}

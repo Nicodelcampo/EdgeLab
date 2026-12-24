@@ -1,0 +1,13 @@
+{
+ "pregunta": "Si la ventaja está en la sesión entera y no en un tramo, ¿sumar señales de largo sobre la misma sesión mejora la frecuencia o el resultado por operación?",
+ "senales": [
+  {"id": "IBS_SOLO", "senal": "COMBINADA", "parametros": {"de": ["IBS10"], "sin": ["ESTRES_VIX"]}},
+  {"id": "IBS_Y_ESTRES", "senal": "COMBINADA", "parametros": {"de": ["IBS10", "ESTRES_VIX"], "minimo": 2}},
+  {"id": "IBS_O_ESTRES", "senal": "COMBINADA", "parametros": {"de": ["IBS10", "ESTRES_VIX"]}},
+  {"id": "IBS_O_C2VZ", "senal": "COMBINADA", "parametros": {"de": ["IBS10", "C2_VZ"]}},
+  {"id": "UNA_DE_4", "senal": "COMBINADA", "parametros": {"de": ["IBS10", "ESTRES_VIX", "C2_VZ", "DESCOMPRESION_VIX9D"]}},
+  {"id": "DOS_DE_4", "senal": "COMBINADA", "parametros": {"de": ["IBS10", "ESTRES_VIX", "C2_VZ", "DESCOMPRESION_VIX9D"], "minimo": 2}}
+ ],
+ "ventanas": {"SESION": ["18:05", "16:35"], "NOCHE": ["18:05", "09:30"], "DIA": ["09:30", "16:35"]},
+ "variantes": {"SIN_STOP": {}, "STOP15": {"stop_atr": 1.5}}
+}
