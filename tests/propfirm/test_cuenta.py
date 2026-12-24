@@ -60,3 +60,10 @@ def test_ruina_simetrica():
 def test_evaluar_exige_serie_completa():
     with pytest.raises(ValueError): C.evaluar(np.r_[np.nan, np.zeros(300)], None, ["FTMO_DOS_PASOS"])
     with pytest.raises(ValueError): C.evaluar(np.zeros(50), None, ["FTMO_DOS_PASOS"])
+
+
+def test_ftmo_swing_paises_corta_al_3_por_ciento():
+    p = C.planes(); lo = np.full(50, -0.031)
+    rotas = lambda n: C.correr(np.full(50, 0.01), lo, p[n], caminos=5, dias=100)[:, 2]
+    assert (rotas("FTMO_SWING_PAISES") == 101).all() and (rotas("FTMO_DOS_PASOS") == 1).all()
+    assert p["FTMO_SWING_PAISES"]["objetivos"] == [0.1, 0.06]

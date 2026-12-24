@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,6 +49,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
   - Siguiente: Congelar y calcular potencia con el efecto reducido antes de pedir REP; débil fuera de EE. UU.
   - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Con la canasta de índices de EE. UU. en noche arriba y día abajo (0,3 ATR), comprar DAX, CAC y FTSE a las 18:05 por dos sesiones** (`F-NOCHE-DIA-US-COMPRA-EUROPA`, 2026-12-23, FTMO_DOS_FASES_Y_NOCHE_DIA_20261223)
+  - Efecto: +0,30 ATR neto contra -0,06 sin la noche arriba; mitades t 2,0 y 1,6; Sharpe 0,78; medio día por mes y mismos días que EE. UU.: diversifica la ejecución, no suma fechas
+  - Dónde: DESC A5 2008-2026
+  - Siguiente: Papel junto con la pata de EE. UU.; sin REP por potencia baja
+  - Evidencia: `docs/research/ftmo_dos_fases_y_noche_dia_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -1215,7 +1220,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (78)
+## EN_SEGUIMIENTO (79)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1234,6 +1239,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC A5 2012-2026
   - Siguiente: Usarla para cuenta swing o capital propio, no para cobrar antes en prop; medirla en papel
   - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **En FTMO de dos fases (10+5, 5 % diario, 10 % fijo) conviene la canasta intradía T+R+Z y no las patas swing de índices** (`F-FTMO-DOS-FASES-TRZ-INTRADIA`, 2026-12-23, FTMO_DOS_FASES_Y_NOCHE_DIA_20261223)
+  - Efecto: Con la mitad de la ventaja: cobra dentro de 12 meses 0,64 (0,38 sin ventaja), 7,8 meses al primer cobro; sólo swing 0,30; todo a igual riesgo 0,55. Con 3 % diario y 10+6 baja a 0,51. Las patas swing a peso 0,15-0,3 no cambian el resultado
+  - Dónde: DESC A5 2018-2026, spread CFD y swap de diciembre de 2026; REP ya visto para T, R y Z
+  - Siguiente: Papel de T+R+Z en US100 con spread de FTMO; Nico verifica si en su país Swing es 5 % o 3 % diario
+  - Evidencia: `docs/research/ftmo_dos_fases_y_noche_dia_20261223/EXPLORACION.md`
 - **Rupturas intradía sólo cuando no hay una zona Lux contraria sin tocar (72 h) a 0,5 R o más por delante** (`F-CAMINO-LIBRE-ZONA-CONTRARIA`, 2026-12-22, LUX_HFT_25_20261222)
   - Efecto: NQ 2018-26, banda A2: +0,328 R bruto libre contra -0,004 con zona, post hoc. Con el marco principal de 5 min no se sostiene en 5 muestras ajenas; con 60 min las 5 son positivas, p 0,05 a 0,39
   - Dónde: DESC A5
@@ -1610,7 +1620,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (203)
+## NO_REPETIR (204)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1684,6 +1694,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 27 mercados, DESC A5 2008-2026
   - Siguiente: No repetir; el efecto es de índices de EE. UU. en el período moderno
   - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Llevar «noche arriba, día abajo» a otras horas, otros mercados con señal propia, ETF de sectores y umbrales más flojos para sumar operaciones** (`F-NOCHE-DIA-SOLO-CIERRE-US`, 2026-12-23, FTMO_DOS_FASES_Y_NOCHE_DIA_20261223)
+  - Efecto: 16.560 celdas por hora y mercado: ninguna con Sharpe neto mayor a 0,8 y promedio igual al placebo de fecha; los días que agregan los umbrales flojos rinden entre -0,04 y +0,04 ATR
+  - Dónde: 32 mercados y 17 ETF, DESC A5 2005-2026
+  - Siguiente: No repetir; la ventaja es del cierre de EE. UU. con 2 o 3 sesiones de tenencia
+  - Evidencia: `docs/research/ftmo_dos_fases_y_noche_dia_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
