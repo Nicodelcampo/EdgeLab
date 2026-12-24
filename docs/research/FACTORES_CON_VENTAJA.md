@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,6 +49,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
   - Siguiente: Congelar y calcular potencia con el efecto reducido antes de pedir REP; débil fuera de EE. UU.
   - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Módulo V (compra al romper la banda de ruido sobre el VWAP) sólo con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor)** (`F-V-CONTEXTO-INDICES-18-ANOS`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: Neto +0,039 R, t 3,2, Sharpe 0,98 en 2008-2026; 2008-2017 +0,041 (t 2,1, sobre el máximo de 200 placebos) y 2017-2026 +0,038 (t 2,4); sin contexto -0,012. Correlación 0,12 con T+R+Z. Sólo compra: contra la misma hora otros días t 1,7 y 1,5
+  - Dónde: NQ, ES, YM y RTY, DESC; 16 a 25 ops/mes; NQ y ES cargan la ventaja
+  - Siguiente: Papel en NQ y ES junto con T+R+Z; no cambiar cortes; REP sólo con permiso
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
 - **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
   - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
   - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
@@ -1615,7 +1620,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (205)
+## NO_REPETIR (207)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1699,6 +1704,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 2008-2026, 14 combinaciones de hora y tenencia
   - Siguiente: No repetir; operar EE. UU.
   - Evidencia: `docs/research/ftmo_us100_trz_20261223/EXPLORACION.md`
+- **Filtro 2 de 3 contextos sobre los módulos en materias primas, monedas, bonos e índices de otras aperturas** (`F-CONTEXTO-SOLO-INDICES-US`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: Examen fijado antes en 9 mercados que no son índices: bruto +0,002 con contexto contra 0,000 sin, p 0,36; neto -0,067 R. Fuera de EE. UU. con apertura local, diferencia 0,000. Sólo separa en índices de EE. UU.
+  - Dónde: DESC 2017-2026, entradas 09:30-16:00
+  - Siguiente: No usar fuera de los índices de EE. UU.; aplicar sólo a entradas desde las 09:30, antes ve el futuro
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
+- **Módulos de fábrica de NQ (T, R, Z, V, N, C, P, E, A20, S) corridos a la apertura local de 10 índices de Europa, Asia y Australia** (`F-MODULOS-NQ-OTRAS-APERTURAS-NO`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: 9 de 10 módulos pierden netos en el conjunto (t entre -9,3 y -1,0) y Z da +0,003 R; el bruto queda entre -0,015 y +0,051 R
+  - Dónde: Dukascopy M1 con spread real, DESC 2017-2026
+  - Siguiente: No repetir; la ventaja intradía de estos módulos es de NQ
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
 - **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
   - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
   - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
