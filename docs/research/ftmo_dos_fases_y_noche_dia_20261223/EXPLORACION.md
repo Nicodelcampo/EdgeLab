@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION (sólo DESC; REP y HOLDOUT sin abrir; unas 16.900 celdas miradas, casi todas del barrido por hora; nada confirmado)
 
+> **Corregida en parte** por `docs/research/ftmo_us100_trz_20261223/EXPLORACION.md`: con stop y riesgo fijo el 3 % diario no frena a T+R+Z, y comprar Europa no agrega nada a comprar EE. UU.
+
 ## 1. Reglas de FTMO dos fases (sitio oficial, leído el 2026-12-23)
 
 | Regla | Valor |
