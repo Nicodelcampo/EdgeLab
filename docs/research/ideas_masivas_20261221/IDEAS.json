@@ -1,0 +1,2449 @@
+{
+ "ideas": [
+  {
+   "id": 0,
+   "nombre": "Rebalanceo 60/40 por umbral (señal diaria ES contra ZN)",
+   "tipo": "REINTENTO",
+   "regla": "Cierre 16:00, sin salto de roll: peso w=0,6 deriva con retornos ES y ZN; vuelve a 0,6 si |w-0,6|>d. S=promedio de (w-0,6) para d=0..2,5 % paso 0,1. Si |S|>mediana de 250 días: sesión siguiente 18:05-15:55, -signo(S) en ES y +signo(S) en ZN, igual riesgo ATR. Stop 1 ATR por pata. Variante declarada: sólo ES.",
+   "mecanismo": "Fondos 60/40 con bandas venden el activo sobreponderado y compran el otro. Son billones, obligados por mandato, y su calendario y tamaño se anticipan.",
+   "datos": "M1 de ES y ZN 2008-2026 ya en la PC; no necesita nada externo. Control obligatorio: reversión simple del retorno ES-ZN del día anterior.",
+   "ops_mes": 10,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO"
+   ],
+   "diferencia": "INST1 sólo probó el signo del mes en los últimos 4 días, con 5 pb de ETF (Sharpe 0,06). La señal diaria por umbral, activa todo el mes, nunca se midió. El paper informa Sharpe >1 (1997-2023).",
+   "fuente": "E:/EdgeLab-sistema/docs/research/flujos_inst_20y_20261128/PREREGISTRO.md y RESULTADO.md; https://www.nber.org/system/files/working_papers/w33554/w33554.pdf (leídas 22 de 76 páginas; el apéndice B de construcción no se leyó)",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 1,
+   "nombre": "FF1 cierre de ETF apalancados con costo a precios actuales",
+   "tipo": "REINTENTO",
+   "regla": "A las 15:30 NY r=cierre 15:29/apertura 09:30-1. Sólo si |r| está en el tercio superior de los 250 días previos: entrada a mercado a favor, salida 15:59, stop 0,25 ATR20. NQ, ES, YM, RTY (micros). Decidir sobre 2022-2026 con fricción en puntos dividida por el precio de cada fecha.",
+   "mecanismo": "ETF apalancados y vendedores de gamma deben operar a favor del día antes del cierre, por mandato, sin mirar el precio.",
+   "datos": "M1 NQ ES YM RTY ya en la PC; herramienta tools/ff1_cierre_letf.py y eventos ya armados (DESC). Medir además el bruto sólo del tramo actual.",
+   "ops_mes": 28,
+   "stop_atr": 0.25,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-T-MECANISMO-ETF-APALANCADOS"
+   ],
+   "diferencia": "El costo fijo en puntos de hoy se dividió por precios desde 2006, promediando 4,2 pb. Con NQ cerca de 20.000 es unos 0,5 pb (cálculo propio). Días grandes: bruto 3,3-4,0 pb, dosis-respuesta t 3,0-3,5.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md, PREREGISTRO_FF1.md; tools/ff1_cierre_letf.py; config/costos/costos_canonicos.json",
+   "prob_exito": 0.33
+  },
+  {
+   "id": 2,
+   "nombre": "Rebalanceo de fin de mes proporcional con rebote del día 1",
+   "tipo": "REINTENTO",
+   "regla": "w parte en 0,6 el último cierre del mes anterior y deriva con ES y ZN. Sesiones T-4 a T: si |w-0,6|>0,5 puntos, -signo en ES y contrario en ZN, sesión 18:05-15:55. Primer día hábil del mes siguiente: posición opuesta con el signo de T-1. Stop 1 ATR por pata.",
+   "mecanismo": "Pensiones y fondos de fecha objetivo rebalancean por calendario; la presión se concentra al final del mes y se revierte después.",
+   "datos": "M1 ES y ZN ya en la PC; calendario de días hábiles.",
+   "ops_mes": 5,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO",
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+    "F-TOM-DURACION-4-PISTA-20261214"
+   ],
+   "diferencia": "INST1 usó el signo en 4 días con costo de ETF y sin rebote. Aquí pesa la magnitud del desvío, con futuros baratos. La versión de fin de trimestre dio +0,12 R neto (p 0,16). Comparte mecanismo con la idea por umbral.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/flujos_inst_20y_20261128/PREREGISTRO.md; FACTORES_B.txt (F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO); https://www.nber.org/system/files/working_papers/w33554/w33554.pdf",
+   "prob_exito": 0.22
+  },
+  {
+   "id": 3,
+   "nombre": "Momentum de la última media hora en 14 futuros (cobertura gamma)",
+   "tipo": "REINTENTO",
+   "regla": "T=cierre de referencia: índices 16:00, bonos y FX 15:00, CL/NG 14:30, GC 13:30, SI 13:25, HG 13:00. r=precio T-30/precio T del día anterior-1 (mismo contrato). Si |r| en tercio superior de 250 días: a favor en T-30, salida T-1 min, stop 0,25 ATR20. Canasta única.",
+   "mecanismo": "Vendedores de gamma y productos apalancados deben comprar lo que sube y vender lo que baja antes del cierre; pagan ese costo para quedar cubiertos.",
+   "datos": "M1 CME 2008-2026: ES NQ YM RTY 6E 6B 6J ZN ZB GC SI HG CL NG.",
+   "ops_mes": 90,
+   "stop_atr": 0.25,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-LIT-MACRO-CFD",
+    "F-EXTERNAS-ESTRUCTURALES-REFUTADA",
+    "F-FF1-LETF-CIERRE-B",
+    "F-T-MECANISMO-ETF-APALANCADOS"
+   ],
+   "diferencia": "IMOM se midió en velas H1 de CFD (bruto -0,001): no aísla la media hora y el spread lo hunde. FF1 sólo NQ/ES y desde las 09:30. Falta la señal desde el cierre previo en materias primas, bonos y FX.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/macro_literatura_20261114/RESULTADO.md; https://ideas.repec.org/a/eee/jfinec/v142y2021i1p377-403.html (resumen de Baltussen et al. 2021); horarios de cierre: SUPUESTO a confirmar",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 4,
+   "nombre": "DeltaSweep NQ dos disparos en la mañana, congelado hacia adelante",
+   "tipo": "REINTENTO",
+   "regla": "NQ 09:30-12:00 NY: dos disparos V4 ancho seguidos en la misma dirección con separación de hasta 600 s. Entrada a favor en la vela M1 siguiente al segundo, stop 160 ticks, objetivo 320 ticks. Sin filtro de VWAP. Sólo sesiones nuevas, sin cambiar nada.",
+   "mecanismo": "Barridas repetidas de liquidez por un comprador o vendedor urgente que sigue ejecutando; paga impacto a quien se suma.",
+   "datos": "Ticks NQ recientes y forward; no hay 15 años. Potencia baja: varios meses de acumulación.",
+   "ops_mes": 8,
+   "stop_atr": 0.1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-DELTASWEEP-SEQ2-AM",
+    "F-DELTASWEEP-PATRONES"
+   ],
+   "diferencia": "Dio DESC +0,26 R (n 82) y REP +0,28 R (n 65) contra +0,04 del disparo suelto. No superó el nulo de la búsqueda y la réplica no era limpia. Su forward figura como NO MEDIDO.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/deltasweep_20261114/MEDIDO_Y_NO_MEDIDO.md; frecuencia mensual y stop en ATR: SUPUESTO",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 5,
+   "nombre": "Reversión desde la banda 3 del VWAP en futuros CME",
+   "tipo": "REINTENTO",
+   "regla": "NQ, ES, YM, RTY. VWAP desde 09:30 con volumen real y su desvío s. Primer cierre M1 fuera de VWAP±3s: entrada en contra en la vela siguiente, bandas congeladas; objetivo VWAP, stop banda 4 (mínimo 0,5s), salida 15:55. Control: misma regla en banda 2. Decidir en 2022-2026.",
+   "mecanismo": "Quien necesita ejecutar ya empuja el precio lejos del promedio ponderado y paga la prima al que le da liquidez.",
+   "datos": "M1 de futuros con volumen ya en la PC.",
+   "ops_mes": 40,
+   "stop_atr": 0.2,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-VWAP-BANDA3-REVERSION",
+    "F-VIDA-VENTAJA-INTRADIA-FRICCION"
+   ],
+   "diferencia": "Se midió en CFD con volumen de ticks y spread de 0,1-0,4 R; el informe pide medirla en futuros. Bruto +0,16 R (DESC) y +0,16 a +0,24 (2025-26), pero negativo 2020-23: régimen.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/m1_intradia_20261114/RESULTADO.md y PREREGISTRO.md; operaciones por mes y stop en ATR: SUPUESTO",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 6,
+   "nombre": "Cash-and-carry de funding en cripto (spot largo, perpetuo corto)",
+   "tipo": "REINTENTO",
+   "regla": "BTC, ETH y hasta 3 perpetuos líquidos. Si el funding medio de 7 días anualizado supera T-bill+5 puntos: comprar spot y vender igual nocional del perpetuo (margen 3x máximo). Salir cuando la media de 3 días cae bajo T-bill. Costos de cuatro patas, 30 pb ida y vuelta.",
+   "mecanismo": "Compradores apalancados pagan funding por estar largos; quien pone capital y cubre el precio cobra esa renta, con riesgo de plataforma.",
+   "datos": "Funding de Binance ya en la PC; spot gratis de data.binance.vision. Incluir margen, liquidación y quiebra de plataforma como escenario.",
+   "ops_mes": 1,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-CRIPTO-FUNDING-CARRY-PIT",
+    "F-CARRY-FUTUROS-EMPALME"
+   ],
+   "diferencia": "CFC1 ordenó perpetuos entre sí (corto funding alto, largo bajo), con riesgo de precio y 20 pb rotando 3,7 veces al mes (Sharpe -0,2). El arbitraje cubierto con spot no se probó.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/cripto_funding_carry_20261127/RESULTADO.md y PREREGISTRO.md; https://www.bis.org/publications/working-paper-1087-crypto-carry.pdf (sólo extracto); nivel actual del funding: SUPUESTO",
+   "prob_exito": 0.45
+  },
+  {
+   "id": 7,
+   "nombre": "Dual Thrust de 4 sesiones con costo actual",
+   "tipo": "REINTENTO",
+   "regla": "NQ, ES, YM, GC. rng4=max(HH4-LC4, HC4-LL4) de las 4 sesiones previas. 09:35-14:30, primer cierre M1 fuera de apertura 09:30±0,5·rng4: a favor, stop 0,5·rng4 desde la entrada, objetivo 1,5 R, salida 15:59. Una por día. Decidir en 2022-2026.",
+   "mecanismo": "Ruptura tras salir del rango de varios días: coberturas y stops obligados siguen el movimiento.",
+   "datos": "M1 CME ya en la PC; fricción por fecha con precio de la época.",
+   "ops_mes": 30,
+   "stop_atr": 0.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-EXTERNAS28-DUAL-THRUST",
+    "F-EXTERNAS-ESTRUCTURALES-REFUTADA",
+    "F-FRICCION-RELATIVA-REGIMEN"
+   ],
+   "diferencia": "Bruto DESC +0,033 a +0,054 R (p hasta 0,0005) y neto -0,01 a +0,006 con fricción media 2006-2025 (0,045 R), hoy varias veces menor. En contra: el bruto era mayor en 2006-2011. Se parece a RQ5.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/externas_a5_20261118/RESULTADO.md; definición exacta del stop de X038 no verificada (la de la regla es SUPUESTO)",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 8,
+   "nombre": "IB aceptado: continuación, con costo actual",
+   "tipo": "REINTENTO",
+   "regla": "NQ, ES, YM. IB 09:30-10:30. Entre 10:30 y 12:00, dos cierres de 5 min seguidos fuera del IB por al menos 0,1·IB: entrar a favor, stop en la mitad del IB, objetivo borde+1·IB, salida al cierre de sesión. Una por día. Decidir en 2022-2026.",
+   "mecanismo": "Aceptación fuera del rango inicial: los que apostaron al rango deben cubrirse y alimentan el día de tendencia.",
+   "datos": "M1 CME; operaciones DESC ya guardadas en OPS_DESC_REP.csv.gz. REP de esta variante no se usó para decidir.",
+   "ops_mes": 30,
+   "stop_atr": 0.4,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-IB-MADONNA-NO-DEFIENDE",
+    "F-RUPTURA-VIVE-DEL-DIA-DE-TENDENCIA"
+   ],
+   "diferencia": "V3 dio +0,044 R bruto (n 4.265, p 0,0073 contra umbral 0,0063) y neto operable -0,002, con costos promediados sobre 20 años. Idea floja: una regla parecida del catálogo de 62 (ID53) no pasó.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/ib_madonna_20261118/RESULTADO.md y DISENO.md; stop en ATR: SUPUESTO",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 9,
+   "nombre": "TESOROS_FIN_DE_MES_SESION_PROP",
+   "tipo": "REINTENTO",
+   "regla": "ZN y ZB, sólo compra. En cada uno de los 2 últimos días hábiles del mes: entrar 18:05 NY de la víspera, salir 16:35. Stop 1,0 ATR20 diario, sin objetivo, sin pata vendida. Dos operaciones separadas por mercado, sin cruzar el corte diario. Placebo: misma sesión en días 5 a 15.",
+   "mecanismo": "Fondos indexados y aseguradoras alargan duración al rebalancear el índice a fin de mes; pagan inmediatez y el calendario les impide esperar. Repite cada mes.",
+   "datos": "M1 ZN y ZB (hay), roll ajustado, calendario hábil",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+    "F-SUBASTA-TESORO-24H",
+    "F-TOM-DURACION-4-PISTA-20261214"
+   ],
+   "diferencia": "Leído: FXF3 \"lo diluye\" (compra 3 días y vende 3); últimos 2 días IEF +15,2 pb/día contra +1,5 del resto (ETF 2002-2004). Falta medirlo como sesión prop en futuros. HOLDOUT contaminado: confirma sólo forward.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/tesoros_fin_de_mes_20261130/RESULTADO.md y E:/EdgeLab-sistema/docs/research/literatura_subasta_tesoro_20261211/RESULTADO.md",
+   "prob_exito": 0.45
+  },
+  {
+   "id": 10,
+   "nombre": "CIERRE_LETF_SOLO_DIAS_EXTREMOS",
+   "tipo": "REINTENTO",
+   "regla": "NQ, ES, YM, RTY (micros). 15:30 NY: r = precio / cierre 16:00 previo - 1. Operar si |r| está en el quintil alto de las 250 sesiones previas. Entrar a favor de r, stop 0,35 ATR20, salir 15:59. Secundaria: sólo 2022-2026 en DESC. Placebo: lado al azar mismos días.",
+   "mecanismo": "ETF apalancados y coberturas con gamma corta deben comprar lo que sube y vender lo que baja antes del cierre; el flujo crece con |r| y con el patrimonio apalancado.",
+   "datos": "M1 de índices (hay); costo real de micros 15:30-16:00 a medir con L2",
+   "ops_mes": 16,
+   "stop_atr": 0.35,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE",
+    "F-EOD-MOM-M1-FRICCION",
+    "F-T-MECANISMO-ETF-APALANCADOS"
+   ],
+   "diferencia": "Leído: pendiente dosis-respuesta t 3,0-3,5; \"el viaje cuesta 4,2 pb y el bruto de días grandes es 3-4 pb\" (tercil, 2008-2025). Cambia: cola más extrema y época actual. Que micros cuesten hoy cerca de 1 pb es SUPUESTO.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md",
+   "prob_exito": 0.22
+  },
+  {
+   "id": 11,
+   "nombre": "CIERRE_CON_GAMMA_CORTA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Víspera: GEX neto de QQQ (strikes estándar, múltiplos de 0,5) negativo. 15:00 NY: si |precio / cierre previo - 1| >= 0,5 ATR20, entrar a favor en NQ, ES, YM, RTY; stop 0,35 ATR20; salida 15:59. Comparar con los mismos disparos con GEX positivo.",
+   "mecanismo": "Dealers con gamma corta cubren a favor del movimiento y concentran la cobertura al final de la sesión; pagan por obligación de riesgo (Baltussen y otros 2021, SUPUESTO: no releído).",
+   "datos": "M1 índices; opciones QQQ 2011-2025 (hay); 2026 y vivo requieren cadena diaria pública",
+   "ops_mes": 10,
+   "stop_atr": 0.35,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-GEX-DIA-TENDENCIA-REV",
+    "F-GEX-REGIMEN-DIRECCION-NO",
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION"
+   ],
+   "diferencia": "La gamma se probó como filtro de reglas matutinas o de primera hora, sin potencia o con pérdida; el momentum final se probó sin condicionar por gamma. Aquí se mide donde actúa el mecanismo.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/anclaje_proxy_20261118/RESULTADO.md y E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md",
+   "prob_exito": 0.2
+  },
+  {
+   "id": 12,
+   "nombre": "RUPTURA_24H_APERTURA_NY_PLANA_R_DIARIO",
+   "tipo": "REINTENTO",
+   "regla": "ES, NQ, YM, RTY. Entre 09:00 y 11:00 NY, primera vela H1 que cierra sobre el máximo de las 24 H1 previas: comprar la apertura siguiente. Stop 0,6 ATR20 diario, sin objetivo, salida 15:55. Máximo una por día y mercado. Control: compra a la misma hora sin ruptura.",
+   "mecanismo": "Flujo institucional que no termina de ejecutar en Globex sigue comprando en la sesión líquida; pagan quienes venden el máximo de 24 horas esperando reversión.",
+   "datos": "M1 de índices (hay)",
+   "ops_mes": 16,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-NYO-RUPTURA-INFORMA-NO-PAGA",
+    "F-ORB30-RR1-Y-EUROPA-REFUTADOS"
+   ],
+   "diferencia": "Leído: contraste +0,10 a +0,17 R, pasa BH, pero fricción 0,10-0,15 R \"con este stop\" y tenencia de 24 barras (no plana). Con R diaria y salida 15:55 el costo en R cae; ATR del stop en H1 es deducción mía.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/nyo_ruptura_20261203/RESULTADO.md",
+   "prob_exito": 0.18
+  },
+  {
+   "id": 13,
+   "nombre": "VIX9D_NORMALIZACION_POR_SESIONES",
+   "tipo": "REINTENTO",
+   "regla": "Señal al cierre: VIX9D/VIX < 1,00, ayer >= 1,00 y algún cierre de los 5 previos > 1,10. En las 4 sesiones siguientes comprar ES, NQ, YM, RTY a las 18:05 y vender 16:35, stop 1,5 ATR20. Sin solapar episodios. Placebo: mismas sesiones desplazadas.",
+   "mecanismo": "Tras el pánico se deshacen coberturas cortas en plazo y los dealers recompran futuros; la prima la pagan quienes compraron protección cara.",
+   "datos": "VIX y VIX9D diarios Cboe, M1 índices (hay)",
+   "ops_mes": 11,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-ESTRES-CBOE-ID08-ID10",
+    "F-C2VZ-GLOBEX-SESION-CME"
+   ],
+   "diferencia": "ID08 cayó por frecuencia (+0,267 R, n 100, p 0,013, 4/4, 0,69 ops/mes) como tenencia de 4 días. Por sesiones alcanza frecuencia. Elegida entre 62 ideas, no pasa ese ajuste. Ventana de 5 cierres: elección mía.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/externo_antigravity_20261220/EXPLORACION.md",
+   "prob_exito": 0.25
+  },
+  {
+   "id": 14,
+   "nombre": "JAPON_NOCTURNO_COMPUESTO_REGIMEN_ACTUAL",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "z1 = retorno 6J 18:00-09:30 NY; z2 = retorno NKD menos ES 19:00-02:00; ambos sobre desvío de 120 sesiones. S = z2 - z1. Si |S| está en el tercio alto de 120 sesiones: ES, NQ, YM, RTY según signo(S), 09:35-15:55, stop 0,75 ATR20.",
+   "mecanismo": "Desarme o armado de carry en yen y rotación asiática mueven el apetito de riesgo antes de que EE. UU. abra; los flujos sistemáticos rebalancean durante la sesión regular.",
+   "datos": "M1 6J, NKD, índices (6J y NKD desde 2015 según el informe)",
+   "ops_mes": 24,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-JAPON-NOCTURNO-A-INDICES-US",
+    "F-JAPON-NOCTURNO-NO-CONFIRMA"
+   ],
+   "diferencia": "Leído: bruto 0,124 y 0,096 R contra costo 0,035, placebo p 0,0025, faltó potencia (75 meses); la réplica negativa fue 2007-2014, otro régimen. En contra: sin los 3 mejores meses el yen queda en -0,005.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 15,
+   "nombre": "GAP_DOMINGO_TODOS_LOS_FUTUROS",
+   "tipo": "REINTENTO",
+   "regla": "Los 16 futuros. Gap = precio de reapertura dominical menos último precio del viernes, roll ajustado. Si |gap| >= 0,15 ATR20: entrar 18:15 NY contra el gap, stop 0,75 ATR20, salida lunes 15:55. Una sola regla agregada, sin elegir mercados. Placebo: mismos lados lunes sin gap.",
+   "mecanismo": "En la reapertura hay poca liquidez y órdenes acumuladas del fin de semana mueven de más; cobra quien provee liquidez y soporta el riesgo de noticia.",
+   "datos": "M1 de los 16 futuros (hay); spread dominical a medir",
+   "ops_mes": 8,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-GAP-DOMINGO-FX-ORO",
+    "F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR"
+   ],
+   "diferencia": "Leído: sólo 6E, 6B y GC; +0,036 R, t 0,91; \"sólo se detectaba >= 0,061 R por mes. No se eligen mercados mirando esto\". Se amplía a todos para ganar potencia; la entrada 18:15 evita el peor spread.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/huecos_intradia_prop_20261215/RESULTADO.md",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 16,
+   "nombre": "FIX_FIN_DE_MES_TRES_DIVISAS",
+   "tipo": "REINTENTO",
+   "regla": "6E, 6B, 6J. Último día hábil del mes: si ES subió en el mes hasta la víspera, comprar la divisa; si bajó, vender. Entrar 08:00 NY, salir 11:00 (16:00 Londres; corregir semanas con horario de verano desfasado), stop 0,5 ATR20. Placebo: misma regla días 10 a 20.",
+   "mecanismo": "Tenedores extranjeros de acciones de EE. UU. ajustan cobertura cambiaria al fixing de fin de mes con mandato de ejecutar ahí; venden dólares tras subidas.",
+   "datos": "M1 6E 6B 6J (hay)",
+   "ops_mes": 3,
+   "stop_atr": 0.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FIX-FIN-DE-MES-FX"
+   ],
+   "diferencia": "Leído: bruto +0,067 ATR contra +0,008 en otros días, pero 129 operaciones sólo detectaban >= 0,087 R/mes y no incluyó 6J. Sigue bajo 4 operaciones por mes: sirve como pata de canasta.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/huecos_intradia_prop_20261215/RESULTADO.md",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 17,
+   "nombre": "GAUSSIAN_H4_STOP_DIARIO_NO_INDICES",
+   "tipo": "REINTENTO",
+   "regla": "Señal Gaussian Trend H4 V137 sin tocar en los 8 mercados no accionarios. Cambia sólo la salida: stop 1,0 ATR20 diario, objetivo 3 ATR20, tope 10 sesiones, roll ajustado. Costo con spread medido por mercado. Control: exposición equivalente. Una variante, canasta única.",
+   "mecanismo": "Coberturistas comerciales y ajustes lentos de fondos generan tendencia; pagan quienes deben cubrir sin mirar precio. Parte puede ser sólo prima de exposición.",
+   "datos": "M1 de 8 futuros no accionarios (hay)",
+   "ops_mes": 10,
+   "stop_atr": 1,
+   "vehiculo": "PROP_SWING",
+   "antecedentes": [
+    "F-GAUSSIAN-H4-NO-PAGA-FUERA-DE-INDICES",
+    "F-EXTERNAS-ESCALA-GAUSSIAN-H4",
+    "F-COSTO-SPREAD-NO-EQUITY-MEDIDO"
+   ],
+   "diferencia": "Texto del factor: bruto se transfiere (+0,085 R, 7/8, supera exposición t 3,15) y lo mata fricción 0,09 R con R chica. Ampliar R baja el costo relativo; decae desde 2015.",
+   "fuente": "SUPUESTO: sólo texto del factor en FACTORES_B.txt; no abrí docs/research/gaussian_h4_sin_forward_20261201",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 18,
+   "nombre": "Tercer viernes: salto hacia la liquidación AM y devolución",
+   "tipo": "NUEVA",
+   "regla": "Tercer viernes del mes (jueves si hay feriado), ES/NQ/YM/RTY/EMD: compra 18:05 NY de la víspera, sale 09:25. Venta en corto 09:31, sale 12:00. Stop 0,75 ATR20 por pata. Placebo: resto de viernes. Trimestrales y no trimestrales aparte.",
+   "mecanismo": "Cobertura de opciones con liquidación AM empuja futuros en un mercado nocturno fino. Quienes liquidan contra la apertura especial pagan. El paper reporta +18 pb de noche y -16 pb de día en S&P (2003-2021).",
+   "datos": "Futuros M1 en casa; fechas de vencimiento del calendario de eventos. Cuidar la semana de roll trimestral (usar el contrato que liquida o el siguiente, sin cruzar empalme).",
+   "ops_mes": 8,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-PINNING-QQQ-NQ-NO",
+    "F-DIA-TENDENCIA-CLASES-NUEVAS-NULAS"
+   ],
+   "diferencia": "Se probó el ciclo OpEx de varios días y el pinning a la tarde; no la ventana jueves cierre - apertura - mediodía ligada a la liquidación AM. Muestra del paper termina en 2021: falta ver 2022-2026.",
+   "fuente": "https://www.aeaweb.org/conference/2025/program/paper/N7rsBN2N (PDF leído: Baltussen, Terstegge y Whelan)",
+   "prob_exito": 0.25
+  },
+  {
+   "id": 19,
+   "nombre": "Adelantarse al rebalanceo por umbral de fondos 60/40",
+   "tipo": "NUEVA",
+   "regla": "Al cierre diario, para δ de 0% a 2,5% (paso 0,1%): peso 60/40 ES/ZN derivado con retornos, reiniciado cuando se aparta más de δ. Señal = desvío medio. Si |señal| supera percentil 67 de 252 días: ES contra la señal y ZN a favor, 18:05-16:35. Stop 1,5 ATR.",
+   "mecanismo": "Pensiones y fondos con objetivo fijo venden el activo que subió y compran el rezagado. Pagan por operar con regla publicada. Paper 1997-2023: Sharpe 1,11 combinado; dicen que el efecto se fortaleció.",
+   "datos": "ES y ZN M1 en casa (ZN ajustado por roll). Placebo: reversión simple de 1 día de ES menos ZN, para ver si agrega algo.",
+   "ops_mes": 12,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO",
+    "F-IBS-SESION-CME"
+   ],
+   "diferencia": "INST1 y el rebalanceo de trimestre probaron sólo calendario (últimos días). La señal por umbral es diaria y depende de la trayectoria; nunca se midió. Riesgo: se parece a reversión corta.",
+   "fuente": "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf (texto leído: Harvey, Mazzoleni y Melone)",
+   "prob_exito": 0.22
+  },
+  {
+   "id": 20,
+   "nombre": "Reversión nocturna de la última media hora",
+   "tipo": "NUEVA",
+   "regla": "Si |precio T - precio T-30| > 0,25 ATR20: entrar en contra 18:05 NY, salir 09:30 (variante 16:35). T: índices 16:00; ZN/ZB 15:00; CL 14:30; GC 13:30. Stop 0,75 ATR. Placebo: mismo tamaño de movimiento a media sesión.",
+   "mecanismo": "El que cubre gamma corta y ETF apalancados mueve el cierre sin información; la presión se devuelve. El paper ve reversión de 1 a 3 días en acciones, bonos y materias primas (débil en monedas).",
+   "datos": "Futuros M1 en casa.",
+   "ops_mes": 8,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION",
+    "F-DERIVA-APERTURA-EUROPEA-APAGADA"
+   ],
+   "diferencia": "Se probó la continuación dentro de la última media hora, no su devolución la noche siguiente. Emparentada con la deriva nocturna por desbalance de cierre, que se apagó desde 2021.",
+   "fuente": "https://academicweb.nd.edu/~zda/intramom.pdf (leído: Baltussen, Da, Lammers y Martens)",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 21,
+   "nombre": "Fin de mes dosificado por presión de caja y ciclo de liquidación",
+   "tipo": "REINTENTO",
+   "regla": "S = días de liquidación (3 hasta 2017, 2 hasta mayo 2024, 1 después); T = último hábil. Si ES/NQ/YM/RTY cae más de 0,5 ATR entre T-(S+5) y T-(S+1): comprar cada sesión 18:05-16:35 desde T-S hasta T+3. Stop 1,5 ATR.",
+   "mecanismo": "Instituciones venden antes de fin de mes para tener caja en fecha de pagos; el precio se recupera después. Paga quien vende forzado. El acortamiento a T+1 debería correr la ventana.",
+   "datos": "Futuros M1 en casa; calendario hábil.",
+   "ops_mes": 6,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-MINI-BUILDER-TOM-VENTANA-SIN-POTENCIA",
+    "F-CARRIL2-LOTE1-SIN-EVIDENCIA",
+    "F-IBS-SESION-CME"
+   ],
+   "diferencia": "El cambio de mes se probó con ventana fija y sin dosis. Acá la ventana sigue al ciclo de liquidación y exige que haya habido venta. Posible solapamiento con IBS.",
+   "fuente": "https://ideas.repec.org/a/oup/rfinst/v33y2020i1p75-111..html (resumen leído: Etula y otros; la regla de dosis es SUPUESTO)",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 22,
+   "nombre": "Momentum cruzado acciones-bonos mensual",
+   "tipo": "NUEVA",
+   "regla": "Último hábil del mes, retornos de 12 meses en exceso: índice largo si acción>0 y bono>0; corto si ambos<0; si no, fuera. ZN/ZB largo si bono>0 y acción<0; corto si bono<0 y acción>0. Volatilidad objetivo 10%.",
+   "mecanismo": "Capital lento reasigna entre bonos y acciones: el bono anticipa a la acción con el mismo signo y la acción al bono con signo contrario. 20 países, Sharpe 45% mayor que momentum simple (según resumen).",
+   "datos": "ES/NQ/RTY, ZN/ZB M1 agregados a diario; índices internacionales Dukascopy. Bono local de otros países: ETF públicos o usar el de EE. UU.",
+   "ops_mes": 6,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-TENDENCIA-NO-EQUITY-MENSUAL",
+    "F-MACRO-CTA-VRP-20Y"
+   ],
+   "diferencia": "Lo probado usa la señal propia de cada activo. Acá la señal del otro activo filtra. Control obligatorio: momentum simple y comprar y mantener.",
+   "fuente": "https://tinbergen.nl/publication/168343/cross-asset-signals-and-time-series-momentum (resumen leído)",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 23,
+   "nombre": "Deriva pre-FOMC del Tesoro desde Tokio del día -2",
+   "tipo": "REINTENTO",
+   "regla": "FOMC programado en día D: comprar ZN y ZB a las 20:00 NY del inicio de la sesión D-2 y salir 11:00 NY de D-1 (cierre de Londres). En prop intradía: partir en 20:00-16:35 y 18:05-11:00. Stop 1,5 ATR.",
+   "mecanismo": "Prima por plazo ante incertidumbre antes de la reunión: el rendimiento de 10 años cae 0,79 pb el día previo, t -2,4, y no el corto. Paga quien se cubre antes del anuncio.",
+   "datos": "ZN/ZB M1 en casa; calendario FOMC corregido (edgelab/calendario_fomc.py).",
+   "ops_mes": 1.3,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_SWING",
+   "antecedentes": [
+    "F-PRE-FOMC-TRANSFER-CLASES",
+    "F-PRE-FOMC-HOLDOUT-A6",
+    "F-PRE-FOMC-LIMPIO-20Y"
+   ],
+   "diferencia": "La transferencia midió las 24 h hasta el comunicado; esta ventana termina antes de que aquélla empiece. Frecuencia baja: sólo sirve como pata de una canasta de calendario.",
+   "fuente": "https://en.saif.sjtu.edu.cn/junpan/FOMC_new.pdf (resumen leído: Pan y Peng)",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 24,
+   "nombre": "Asimetría de retornos transversal en futuros",
+   "tipo": "NUEVA",
+   "regla": "Fin de mes: asimetría de retornos diarios de 252 días (sin días de roll) en 16 futuros. Largo los 4 más negativos, corto los 4 más positivos, mismo riesgo en ATR20, mantener un mes. Informar además sólo materias primas.",
+   "mecanismo": "Inversores pagan de más por perfil de lotería (asimetría positiva) y coberturas selectivas; el que toma el lado poco atractivo cobra. Paper en materias primas, con exceso tras factores conocidos.",
+   "datos": "M1 en casa agregado a diario, retornos sin salto de empalme.",
+   "ops_mes": 8,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-CRIPTO-MN-ORTOGONAL-DESC-NO",
+    "F-CARRY-FUTUROS-EMPALME"
+   ],
+   "diferencia": "Sólo se probó asimetría en cripto. El universo original son 27 materias primas; acá hay 5 más índices, tasas y divisas, o sea otra población.",
+   "fuente": "https://econpapers.repec.org/RePEc:eee:jbfina:v:86:y:2018:i:c:p:143-158 (resumen leído; ventana de 252 días es SUPUESTO)",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 25,
+   "nombre": "Prima de volatilidad propia por mercado con presión de cobertura",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "VRP = IV² - varianza 21d (CL con OVX, GC con GVZ, RTY con RVX, YM con VXD). Si VRP en quintil alto de 252 días: comprar 18:05-16:35. En CL y GC exigir además presión de cobertura comercial sobre su mediana de 3 años. Stop 1,5 ATR.",
+   "mecanismo": "Quien se cubre paga por opciones y por transferir riesgo en el futuro. El modelo dice que la prima de varianza predice el futuro y más con cobertura alta (crudo, oro, cobre).",
+   "datos": "GVZ, RVX, VXD en casa; OVX gratis de FRED (OVXCLS); COT desagregado en casa, usado desde el lunes.",
+   "ops_mes": 10,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-M1-RELVAL-EVENTOS-20Y",
+    "F-COT-CLASES-SESION-NO",
+    "F-ORO-INTRADIA-NO-PAGA-COSTO"
+   ],
+   "diferencia": "Extiende la prima del Nasdaq a mercados con su propia IV; suma crudo. MRV4 midió prima de varianza en oro sin exceso sobre exposición. El paper predice a 21-63 días, no por sesión.",
+   "fuente": "https://business.ucdenver.edu/jpmorgancenter/content/session-2-presentation-4 (diapositivas leídas: Dossani, Kang y Pan)",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 26,
+   "nombre": "Deriva posterior a la conferencia del BCE",
+   "tipo": "NUEVA",
+   "regla": "Día de decisión del BCE, DAX/CAC/EuroStoxx: choque = (precio 16:00 - precio 14:00, hora central europea)/ATR20. Si |choque|>0,2: entrar a favor 16:00, salir al cierre 5 sesiones después. Stop 1,5 ATR. Placebo: jueves sin BCE.",
+   "mecanismo": "Desacuerdo y asimilación lenta de información sobre la economía; el precio sigue la reacción de la conferencia hasta 20 días. Paga quien no ajusta a tiempo.",
+   "datos": "Dukascopy M1; fechas del BCE públicas en ecb.europa.eu; incluir spread real y financiación nocturna del CFD.",
+   "ops_mes": 2.5,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_SWING",
+   "antecedentes": [
+    "F-POST-FOMC-CONTINUACION-NO"
+   ],
+   "diferencia": "Lo refutado fue post-FOMC en bonos y euro a 10 sesiones. Acá es BCE sobre índices europeos, con conferencia separada del dato. Frecuencia baja y mercados muy correlacionados.",
+   "fuente": "https://www.aeaweb.org/conference/2023/program/paper/52E2ERbB (extracto del póster leído)",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 27,
+   "nombre": "Estacionalidad del mismo mes, transversal",
+   "tipo": "NUEVA",
+   "regla": "Fin de mes: puntaje = retorno medio del mes calendario entrante en los 10 años previos (mínimo 5), dividido por volatilidad. Largo los 4 mayores de 16 futuros, corto los 4 menores, mismo riesgo ATR20, un mes.",
+   "mecanismo": "Demandas estacionales repetidas (cobertura, flujos, fiscal) no arbitradas del todo. El paper la documenta en acciones, materias primas e índices de países.",
+   "datos": "M1 en casa (2008+, primera señal 2013); historia más larga sólo con fuente sin salto de empalme.",
+   "ops_mes": 8,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-FABRICA-PRIMAS-PROP-V2",
+    "F-PRIMAS-CANASTA-HOLDOUT-A6"
+   ],
+   "diferencia": "La canasta usa estacionalidad de metales y energía por activo; esto ordena todos los activos entre sí y es neutral. Muestra corta: potencia baja.",
+   "fuente": "https://econpapers.repec.org/RePEc:nbr:nberwo:20815 (resumen leído: Keloharju, Linnainmaa y Nyberg)",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 28,
+   "nombre": "Reversión transversal noche a día en futuros",
+   "tipo": "NUEVA",
+   "regla": "09:30 NY: z = (precio 09:30 - cierre 16:00 previo)/ATR20 en 16 futuros. Largo los 4 z más bajos y corto los 4 más altos, sólo si |z|>0,25; salida 15:55. Mismo riesgo, stop 0,75 ATR. Excluir días de roll.",
+   "mecanismo": "Quien da liquidez en la apertura carga inventario de la noche y cobra la devolución. El paper la halla en acciones y también en futuros, pero más débil.",
+   "datos": "Futuros M1 en casa.",
+   "ops_mes": 60,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-MULTIACTIVO-MECANISMOS-AL-NIVEL-DEL-AZAR",
+    "F-M1-RELVAL-EVENTOS-20Y",
+    "F-VALOR-RELATIVO-INTRADIA"
+   ],
+   "diferencia": "Lo probado fue por mercado o pares ligados (dos patas sin reversión). Acá es orden transversal de 5 clases. Los autores advierten poca iliquidez en futuros y cifras brutas.",
+   "fuente": "https://www.mcgill.ca/desautels/files/desautels/dkw_2016.pdf (resumen leído: Della Corte, Kosowski y Wang)",
+   "prob_exito": 0.08
+  },
+  {
+   "id": 29,
+   "nombre": "Momentum resto del día a última media hora fuera de acciones",
+   "tipo": "REINTENTO",
+   "regla": "rROD = (precio T-30 - cierre T previo)/ATR20. Si |rROD|>1: entrar a favor en T-30, salir en T. T: CL/NG 14:30, GC 13:30, ZN/ZB/6E/6J 15:00. En ES/NQ sólo si GEX de ayer < 0 (T=16:00). Stop 0,35 ATR.",
+   "mecanismo": "Cubridores con gamma negativa y apalancados deben comprar lo que sube antes del cierre. El paper: Sharpe 0,87-1,73 sin costos, en 60 futuros.",
+   "datos": "M1 en casa; GEX de opciones QQQ (excluir strikes ajustados) para índices.",
+   "ops_mes": 15,
+   "stop_atr": 0.35,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-EOD-MOM-M1-FRICCION",
+    "F-FF1-LETF-CIERRE-B",
+    "F-GEX-REGIMEN-DIRECCION-NO"
+   ],
+   "diferencia": "La prueba vieja usó índices y señal de la primera o penúltima media hora. El paper predice mejor con todo el día, en 4 clases y con gamma negativa. El costo sigue siendo el problema.",
+   "fuente": "https://academicweb.nd.edu/~zda/intramom.pdf (leído)",
+   "prob_exito": 0.07
+  },
+  {
+   "id": 30,
+   "nombre": "Seguir la deriva previa a datos de las 10:00",
+   "tipo": "NUEVA",
+   "regla": "ISM manufacturas y servicios, confianza Conference Board, ventas de viviendas existentes y pendientes, producción industrial: si |precio T-5 - precio T-30| > 0,03 ATR en ES (y ZN aparte), entrar en ese sentido T-5, salir T+15. Stop 0,3 ATR, deslizamiento extra.",
+   "mecanismo": "Operadores con información anticipada mueven el precio 30 minutos antes; cerca de la mitad del ajuste ocurre antes de publicar (2008-2014). Seguirlos captura el salto restante.",
+   "datos": "ES/ZN M1; fechas y horas de publicación gratis (FRED/ALFRED, sitios de ISM, NAR, Conference Board).",
+   "ops_mes": 10,
+   "stop_atr": 0.3,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-IMPULSO-0830-BONOS-NO"
+   ],
+   "diferencia": "Lo refutado entra después del dato. Esto entra antes, usando el movimiento previo como señal. Es probable que la filtración haya bajado desde 2015.",
+   "fuente": "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp1901.en.pdf (leído: Kurov y otros)",
+   "prob_exito": 0.07
+  },
+  {
+   "id": 31,
+   "nombre": "Subasta del Tesoro: V invertida dentro del día con MOVE alto",
+   "tipo": "REINTENTO",
+   "regla": "Días de subasta con cupón y MOVE de ayer sobre su mediana de 252 días: vender 10:00, cerrar 12:58; comprar 13:10, salir 15:55. Plazos 2-10 años en ZN, 20-30 en ZB. Stop 0,4 ATR. Placebo: días sin subasta.",
+   "mecanismo": "Los dealers exigen concesión para absorber oferta con poco balance; el Tesoro y quien vende antes pagan. 33 años: rendimiento sube y baja 0,7-1,2 pb; la volatilidad implícita lo amplifica.",
+   "datos": "ZN/ZB M1; calendario y hora de cierre de subastas (API fiscaldata del Tesoro, gratis); MOVE de Yahoo (^MOVE).",
+   "ops_mes": 12,
+   "stop_atr": 0.4,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-SUBASTA-TESORO-24H",
+    "F-SUBASTAS-TESORO-CICLO"
+   ],
+   "diferencia": "Se midieron ventanas de 24 h y de varios días, no las 3 h antes y después ni el filtro MOVE. Magnitud post-2014 de 0,3-0,9 pb: casi seguro no paga.",
+   "fuente": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf (texto leído)",
+   "prob_exito": 0.04
+  },
+  {
+   "id": 32,
+   "nombre": "REBAL_UMBRAL_60_40",
+   "tipo": "REINTENTO",
+   "regla": "Cartera simulada 60% ES/40% ZN, retornos al 15:59 sin salto de roll. Para cada δ=0,0.1%,...,2.5%: desvío w−0,60; se reinicia al superar δ. S=promedio de desvíos. Si |S|≥percentil 67 de 250 días: ES/NQ/YM/RTY en −signo(S), ZN/ZB en +signo(S), 18:05→16:35; stop.",
+   "mecanismo": "Fondos de pensión y balanceados venden lo que subió y compran lo que bajó por mandato, en montos de billones; pagan impacto predecible al día siguiente.",
+   "datos": "M1 ES, ZN (señal); operar 6 futuros. Unos 7 días/mes. Placebo obligatorio: misma señal sólo con ES (separa de reversión/IBS). El paper termina en 2023-03.",
+   "ops_mes": 30,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO",
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES"
+   ],
+   "diferencia": "Lo probado fue sólo la ventana de fin de mes o trimestre. Nunca la señal diaria por umbral de desvío, que actúa cualquier día y es la medida en el paper.",
+   "fuente": "https://www.nber.org/papers/w33554 (leído texto: https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, apéndice B); el filtro por percentil es mío",
+   "prob_exito": 0.28
+  },
+  {
+   "id": 33,
+   "nombre": "PRIMA_PROPIA_CBOE_POR_MERCADO",
+   "tipo": "REINTENTO",
+   "regla": "P=(IV/100)²/252 − varianza diaria media de 20 sesiones. IV propia: VIX→ES, VXN→NQ, VXD→YM, RVX→RTY, GVZ→GC. Si P del cierre ≥ percentil 80 de las 250 sesiones previas: comprar ese micro 18:05→16:35; stop 1,5 ATR20.",
+   "mecanismo": "Quien necesita seguro paga más que la varianza que luego ocurre; el que sostiene el activo con esa prima alta cobra el riesgo que otros transfieren.",
+   "datos": "Diarios Cboe y M1 ES NQ YM RTY GC. Unos 4,4 días/mes por mercado. VXN desde 2001 da 2008-2010, no visto por la versión con opciones QQQ (desde 2011).",
+   "ops_mes": 22,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-FLUJOS-INST-20Y",
+    "F-CARRIL2-LOTE2-VOL"
+   ],
+   "diferencia": "La pista usa sólo IV de QQQ; INST4 fue un spread neutral entre índices. Aquí es direccional, con índice de volatilidad de cada mercado, datos independientes, oro y años previos.",
+   "fuente": "CONTEXTO.md y FACTORES_MINI.txt (F-PRIMA-NASDAQ-SESION); extensión SUPUESTO",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 34,
+   "nombre": "SORPRESA_DE_MIEDO (residuo de volatilidad implícita)",
+   "tipo": "NUEVA",
+   "regla": "Regresión en 250 sesiones previas: Δln IV = a + b·r + c·min(r,0); e = residuo de hoy. IV: VIX/ES, VXN/NQ, VXD/YM, RVX/RTY, GVZ/GC. Si e ≥ percentil 80 de 250 sesiones: comprar 18:05→16:35; stop 1,5 ATR20. Lado opuesto sólo se informa.",
+   "mecanismo": "La parte de la suba de volatilidad que el precio no explica es demanda urgente de cobertura; el comprador de seguro paga prima extra y quien compra el índice la cobra al disiparse.",
+   "datos": "Diarios Cboe y M1 de ES NQ YM RTY GC. Unos 4 días/mes por mercado. Transferible sin cambios a DAX, Nikkei (CFD Dukascopy) usando VIX.",
+   "ops_mes": 20,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-COMPRESION-VOL-CRECE",
+    "F-CARRIL2-LOTE2-VOL",
+    "F-PRIMA-NASDAQ-SESION",
+    "F-ESTRES-CBOE-ID08-ID10"
+   ],
+   "diferencia": "Lo probado usa nivel, pico o compresión del VIX, muy ligados al precio. El residuo quita el movimiento del índice: es ortogonal a IBS por construcción.",
+   "fuente": "Hu, Pan, Wang y Zhu (saltos de VIX seguidos de retornos altos): https://www.mit.edu/~zhuh/HuPanWangZhu_preannouncement.pdf; el residuo es SUPUESTO mío",
+   "prob_exito": 0.25
+  },
+  {
+   "id": 35,
+   "nombre": "PRIMA_DE_INCERTIDUMBRE_PREDATO",
+   "tipo": "NUEVA",
+   "regla": "Día D con empleo, ISM manufacturero o PIB (CPI aparte como variante): si cierre VIX D−1 > cierre VIX D−6, comprar MES/MNQ/MYM/M2K 18:05 de D−1; salir 08:25 (empleo, PIB) o 09:55 (ISM). Stop 1,0 ATR20. Placebo: mismas noches sin dato.",
+   "mecanismo": "Antes de un dato grande hay incertidumbre sobre cuánto moverá el mercado; quien reduce riesgo paga prima, que se cobra al resolverse antes de publicarse.",
+   "datos": "Calendario EE. UU. (ISM: primer día hábil; fechas PIB de BEA), VIX, M1 índices. Unos 3 eventos/mes, cerca de 2 pasan el filtro. Paper: 7,5-10 pb brutos, muestra hasta 2018.",
+   "ops_mes": 8,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-ANUNCIOS-MACRO-DIAS",
+    "F-PRE-FOMC-HOLDOUT-A6",
+    "F-PRE-FOMC-MANANA-NO"
+   ],
+   "diferencia": "ANUNCIOS compró el día entero, incluido lo posterior al dato, sin condicionar. Aquí sólo la noche previa, fuera antes de publicar, y con subida de VIX en seis días.",
+   "fuente": "https://www.mit.edu/~zhuh/HuPanWangZhu_preannouncement.pdf (JFE 2021, leído)",
+   "prob_exito": 0.22
+  },
+  {
+   "id": 36,
+   "nombre": "MIEDO_RELATIVO_POR_INDICE",
+   "tipo": "NUEVA",
+   "regla": "x=ln(IV_i/VIX) − ln(vol20_i/vol20_ES) para NQ (VXN), RTY (RVX), YM (VXD). Si z de x contra 250 sesiones previas ≥ +1: comprar ese micro 18:05→16:35; stop 1,5 ATR20. Placebo: comprar MES esos mismos días.",
+   "mecanismo": "Cuando el seguro de un segmento se encarece respecto del S&P más que su volatilidad realizada, hay demanda forzada de cobertura específica y prima para quien la absorbe.",
+   "datos": "Diarios VIX VXN VXD RVX y M1 de ES NQ YM RTY, 2008-2026. Unos 4 días/mes por mercado.",
+   "ops_mes": 12,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-CARRIL2-VOL-LOCAL-K61",
+    "F-PRIMA-NASDAQ-SESION"
+   ],
+   "diferencia": "Hasta ahora cada índice de volatilidad se usó como nivel propio o sustituto del VIX. No se midió el precio relativo del seguro entre índices.",
+   "fuente": "SUPUESTO",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 37,
+   "nombre": "VIX1D_EVENTO_PRECIADO",
+   "tipo": "NUEVA",
+   "regla": "q=VIX1D/VIX al cierre, dividido por la mediana de q del mismo día de semana (120 sesiones). Si q normalizado ≥ percentil 80 de 120 sesiones: comprar MES/MNQ/MYM/M2K 18:05→16:35; stop 1,5 ATR20. Separar con y sin evento de calendario.",
+   "mecanismo": "El mercado de opciones pone precio de evento al día siguiente; quien se cubre a un día paga prima de incertidumbre que suele devolverse cuando pasa sin sorpresa extrema.",
+   "datos": "VIX1D diario Cboe (historia desde 2022), M1 índices. Unos 4 días/mes. Muestra corta: poca potencia.",
+   "ops_mes": 16,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRE-FOMC-HOLDOUT-A6",
+    "F-COMPRESION-VOL-CRECE"
+   ],
+   "diferencia": "VIX1D no se usó nunca. Mide el evento que el mercado espera, incluidos los que el calendario fijo no marca.",
+   "fuente": "SUPUESTO (serie VIX1D de Cboe; no verifiqué estudios)",
+   "prob_exito": 0.14
+  },
+  {
+   "id": 38,
+   "nombre": "MOMENTUM_FINAL_CON_GAMMA_NEGATIVA",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "A las 15:00: si GEX de QQQ de D−1 (strikes estándar) es negativo y |precio − cierre previo| ≥ 0,75 ATR20, entrar MNQ y MES a favor del día; salir 15:59. Stop 0,4 ATR20. Placebo: mismos días grandes con GEX positivo.",
+   "mecanismo": "Dealers cortos de gamma y ETF apalancados deben operar a favor del movimiento antes del cierre; pagan inmediatez porque su cobertura es obligatoria.",
+   "datos": "Cadena QQQ 2011-2025, M1 NQ ES. Unos 3-4 días/mes. En vivo exige cadena diaria. Riesgo: bruto esperado apenas sobre el costo.",
+   "ops_mes": 7,
+   "stop_atr": 0.4,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION",
+    "F-GEX-DIA-TENDENCIA-REV",
+    "F-GEX-REGIMEN-DIRECCION-NO"
+   ],
+   "diferencia": "Momentum final se probó sin condición; FF1 sólo con tamaño del día; GEX como primera hora. Falta la interacción gamma negativa por día grande, que es la del paper.",
+   "fuente": "Baltussen, Da, Lammers y Martens, JFE 2021: https://www3.nd.edu/~zda/intramom.pdf (leí resumen de búsqueda)",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 39,
+   "nombre": "VENTA_FORZADA_DE_REFUGIOS (dash for cash)",
+   "tipo": "NUEVA",
+   "regla": "Sesión con ES ≤ −0,5 ATR20, GC ≤ −0,5 ATR20 y ZN ≤ −0,25 ATR20 a la vez (cierre 15:59): comprar GC, SI, ZN, ZB 18:05→16:35 en las tres sesiones siguientes, sin apilar señales; stop 1,0 ATR20.",
+   "mecanismo": "Con llamadas de margen y rescates se vende lo líquido, incluso refugios; ese vendedor forzado cede precio que se recupera cuando pasa la necesidad de caja.",
+   "datos": "M1 ES GC SI ZN ZB 2008-2026 con roll tratado. Estimo 1 episodio/mes o menos (contar antes). Potencia baja.",
+   "ops_mes": 6,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-DIV-ORT-M1-VIX-GC-20261213",
+    "F-FTQ-VIX-GC-HOLDOUT-NO",
+    "F-VOLUMEN-REVERSION-DIARIA"
+   ],
+   "diferencia": "FTQ compraba oro por VIX alto. Aquí el disparador es la caída simultánea de acciones, oro y bonos, firma de liquidación y no de huida a refugio.",
+   "fuente": "SUPUESTO",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 40,
+   "nombre": "LIQUIDACION_DE_POSICION_ATESTADA (COT + golpe)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "GC SI HG CL NG 6E 6B 6J ZN ZB: neto de managed money/leveraged (COT vigente desde el lunes) en percentil ≥80 de 156 semanas y sesión ≤ −1 ATR20: vender la sesión siguiente 18:05→16:35. Espejo con ≤20 y ≥ +1. Stop 1 ATR.",
+   "mecanismo": "El especulador atestado que sufre un golpe en contra recorta por límites de riesgo y margen en los días siguientes; paga a quien se adelanta a su salida.",
+   "datos": "COT desagregado y TFF 2010-2026, M1 de 10 futuros. Estimo 3-5 eventos/mes en total (contar antes). Costo FX y bonos 0,085 ATR.",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-COT-CLASES-SESION-NO",
+    "F-COT-LIQUIDEZ-SEMANAL",
+    "F-FILTROS-CONTEXTO-SIN-FILTRO"
+   ],
+   "diferencia": "Se probó ir contra el cambio semanal todos los días. Aquí COT sólo define quién está atrapado y el precio dispara; se opera a favor del golpe.",
+   "fuente": "SUPUESTO (idea de espirales de liquidez, Brunnermeier y Pedersen, no releído)",
+   "prob_exito": 0.11
+  },
+  {
+   "id": 41,
+   "nombre": "SKEW_QQQ_CARO_SIN_CAIDA",
+   "tipo": "NUEVA",
+   "regla": "Vencimiento de 20-40 días, foto 16:00: s=IV put delta −0,25 − IV call delta 0,25. Residuo de Δs contra retorno del día (regresión 250 días). Si residuo ≥ percentil 80: comprar MNQ/MES 18:05→16:35; stop 1,5 ATR20.",
+   "mecanismo": "Encarecimiento de puts no explicado por el precio es cobertura institucional pagada de más; el vendedor de ese riesgo, o quien compra el índice, cobra la prima.",
+   "datos": "Cadena QQQ 2011-2025 (excluir strikes ajustados), M1 NQ ES. Unos 4 días/mes. Medir correlación con la sorpresa de VIX: puede ser lo mismo.",
+   "ops_mes": 8,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-GEX-DIA-TENDENCIA-REV",
+    "F-FRANKLIN-QQQ-PLAZO-IV"
+   ],
+   "diferencia": "Se usaron GEX, nivel de IV30 y plazo corto contra largo. La asimetría put-call por delta del Nasdaq no se midió.",
+   "fuente": "SUPUESTO",
+   "prob_exito": 0.14
+  },
+  {
+   "id": 42,
+   "nombre": "PANICO_DE_PUTS_CORTOS",
+   "tipo": "NUEVA",
+   "regla": "Foto 16:00: k=ln(volumen puts 0-7 días / volumen calls 0-7 días) en QQQ. Residuo contra retorno del día (250 días). Si ≥ percentil 85: comprar MNQ/MES 18:05→16:35; stop 1,5 ATR20. Sólo 2016-2025; separar antes y desde 2022.",
+   "mecanismo": "Compradores minoristas de puts muy cortos pagan caro protección inmediata; al vencer sin caída, los dealers deshacen su venta de futuros y empujan arriba.",
+   "datos": "Cadena QQQ, M1 NQ ES. Unos 3 días/mes. El volumen no tiene lado comprador o vendedor: limitación real.",
+   "ops_mes": 6,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-GEX-DIA-TENDENCIA-REV",
+    "F-PINNING-QQQ-NQ-NO"
+   ],
+   "diferencia": "Usa flujo (volumen) de opciones cortas, no interés abierto ni gamma agregada; nada del repo probó el volumen por vencimiento.",
+   "fuente": "SUPUESTO (Pan y Poteshman usan volumen firmado, que aquí no hay)",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 43,
+   "nombre": "CHARM_SEMANA_DE_VENCIMIENTO",
+   "tipo": "REINTENTO",
+   "regla": "Miércoles a viernes del vencimiento mensual: con foto D−1, H=Σ OI·|delta| de puts − Σ OI·delta de calls que vencen ese viernes, strikes estándar. Si H en tercil alto histórico: comprar MNQ/MES 10:00→15:55; tercil bajo: vender. Stop 0,75 ATR20.",
+   "mecanismo": "Dealers que vendieron esas opciones ajustan la cobertura en futuros al decaer el delta aunque el precio no se mueva; es flujo obligatorio hacia el vencimiento.",
+   "datos": "Cadena QQQ 2011-2025, M1 NQ ES. Unos 2 días/mes filtrados. Supone dealers cortos de puts y calls al público.",
+   "ops_mes": 4,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-PINNING-QQQ-NQ-NO",
+    "F-CATALOGO-62-M1-NO"
+   ],
+   "diferencia": "INST2 e ID62 usaron sólo calendario o reversión al pin. Aquí la dirección sale de la composición puts contra calls que vencen.",
+   "fuente": "SUPUESTO (la búsqueda no halló un estudio revisado que lo pruebe en índices)",
+   "prob_exito": 0.08
+  },
+  {
+   "id": 44,
+   "nombre": "FLUJO_DE_FONDOS_DE_VOLATILIDAD_OBJETIVO",
+   "tipo": "NUEVA",
+   "regla": "σ=EWMA(0,94) de ES anualizada; w=min(2; 10%/σ); F=w_hoy−w hace 3 sesiones. Si F ≥ percentil 80 de 250: comprar MES/MNQ/MYM/M2K 18:05→16:35; si F ≤ percentil 10: vender. Stop 1,5 ATR20. Placebo: señal sólo de retorno de 3 días.",
+   "mecanismo": "Fondos de control de volatilidad y paridad de riesgo ajustan exposición con rezago y regla conocida; pagan impacto porque ejecutan sin mirar precio.",
+   "datos": "M1 de índices. Unos 6 días/mes. Información derivada del precio, lo que históricamente rinde peor aquí.",
+   "ops_mes": 20,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-MACRO-CTA-VRP-20Y",
+    "F-FF1-LETF-CIERRE-B",
+    "F-DIA-TENDENCIA-NO-ANTICIPABLE"
+   ],
+   "diferencia": "La volatilidad se usó para tamaño o filtro, no para estimar el volumen que otros fondos están obligados a comprar o vender.",
+   "fuente": "SUPUESTO",
+   "prob_exito": 0.09
+  },
+  {
+   "id": 45,
+   "nombre": "PREVIA_DE_RESULTADOS_MEGACAP",
+   "tipo": "NUEVA",
+   "regla": "Día D en que AAPL, MSFT, NVDA, AMZN, GOOGL, META o TSLA publican tras el cierre (fecha anunciada antes): comprar MNQ 18:05 de D−1, salir 15:55 de D; stop 1,0 ATR20. Placebo: mismos días de semana sin resultados.",
+   "mecanismo": "Con pocas empresas pesando mucho en el Nasdaq, la espera de sus resultados lleva a reducir riesgo; quien lo sostiene cobra prima de anuncio.",
+   "datos": "Calendario de resultados (SEC EDGAR, 8-K item 2.02, público), M1 NQ. Unos 3 días/mes, agrupados en temporada.",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TEMPORADA-INTL4-HOLDOUT-20261213",
+    "F-TEMPORADA-RESULTADOS-VARIANTES-NO",
+    "F-ANUNCIOS-MACRO-DIAS"
+   ],
+   "diferencia": "TEMPORADA compra semanas enteras en índices amplios. Aquí es el día exacto de las megacap que dominan NQ.",
+   "fuente": "SUPUESTO (prima de anuncio de resultados, Savor y Wilson 2016, no releído)",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 46,
+   "nombre": "NOCHE_CON_POCO_VOLUMEN_SE_DEVUELVE",
+   "tipo": "NUEVA",
+   "regla": "15 futuros, 09:30: N=(precio 09:30 − cierre 16:00)/ATR20 sin salto de roll; V=volumen 18:00-09:30 / mediana de 60 sesiones. Si |N|≥0,5 y V en tercil bajo: ir en contra 09:35→15:55; V en tercil alto: a favor. Stop 0,75 ATR20.",
+   "mecanismo": "Un movimiento sin volumen es presión de liquidez que los operadores de la sesión regular cobran al revertirlo; con volumen alto refleja información y sigue.",
+   "datos": "M1 con volumen de los 15 futuros. Decenas de eventos/mes; evaluar la regla agregada y cada rama por separado.",
+   "ops_mes": 40,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-VOLUMEN-REVERSION-DIARIA",
+    "F-DIA-TENDENCIA-NO-ANTICIPABLE",
+    "F-GAP-Y-RUPTURA-PREVIO-M1"
+   ],
+   "diferencia": "Gap se probó sin volumen y el volumen sólo en cierres diarios. Falta el volumen nocturno como clasificador del movimiento en 15 mercados.",
+   "fuente": "SUPUESTO (Llorente, Michaely, Saar y Wang 2002, mecanismo diario)",
+   "prob_exito": 0.08
+  },
+  {
+   "id": 47,
+   "nombre": "EMPUJON_DE_CIERRE_SE_REVIERTE_DE_NOCHE",
+   "tipo": "NUEVA",
+   "regla": "ES NQ YM RTY: m=(precio 16:00 − 15:50)/ATR20. Si |m|≥0,15 y volumen 15:50-16:00 sobre volumen del día ≥ percentil 90 de 120 sesiones: ir contra m 18:05→09:25; stop 0,75 ATR20. Placebo: mismo |m| con volumen normal.",
+   "mecanismo": "Indexadores y ETF deben ejecutar al cierre sin mirar precio; quien les da liquidez cobra la reversión nocturna de la presión.",
+   "datos": "M1 con volumen 2008-2026. Unos 4 días/mes. Riesgo alto: en futuros la dislocación es chica frente al costo 0,03-0,04 ATR.",
+   "ops_mes": 14,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION"
+   ],
+   "diferencia": "Lo probado fue continuación antes del cierre. Esto es la devolución posterior, condicionada a volumen anormal de subasta.",
+   "fuente": "Bogousslavsky y Muravyev 2023 (acciones, no futuros): https://ideas.repec.org/a/eee/finmar/v66y2023ics1386418123000502.html",
+   "prob_exito": 0.07
+  },
+  {
+   "id": 48,
+   "nombre": "BITCOIN_DE_FIN_DE_SEMANA_A_INDICES",
+   "tipo": "NUEVA",
+   "regla": "b=retorno BTC viernes 17:00→domingo 17:45 NY / desvío de los 52 fines de semana previos. Si b≤−1: vender MNQ/MES/M2K domingo 18:05 hasta lunes 15:55; b≥+1 se mide aparte. Stop 1,0 ATR20.",
+   "mecanismo": "Cripto cotiza con CME cerrado; el apetito de riesgo que aparece allí llega al índice con rezago porque muchos gestores actúan recién el lunes.",
+   "datos": "BTC 15m Binance (2019-2026), M1 índices. 1 a 1,5 fines de semana/mes. El hueco del domingo puede absorber todo.",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR",
+    "F-CRIPTO-INTERDIA-SIN-BRUTO"
+   ],
+   "diferencia": "Cripto sólo se usó para operar cripto. Aquí es información externa para índices en la reapertura.",
+   "fuente": "Mourey, Shahrour y Șoiman (2025; asimetría en negativos, leído resumen de búsqueda): https://ideas.repec.org/p/hal/journl/hal-05415054.html",
+   "prob_exito": 0.07
+  },
+  {
+   "id": 49,
+   "nombre": "IBS_ESCALERA_CME_TRES_TRAMOS",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: IBS (09:30-15:55) < 0,10 en ES, NQ, YM o RTY. Sesión siguiente, tres tramos de un tercio del tamaño: T1 a mercado 18:05 (precio P); T2 límite P-0,25 ATR20; T3 límite P-0,50 ATR20, llenado sólo si atraviesa un tick. Lo no llenado se compra a mercado a las 12:00. Stop común P-1,5 ATR20; si salta, se cancela todo. Salida 15:55. Pérdida máxima del día: 1,25 ATR del tamaño completo.",
+   "mecanismo": "Paga quien liquida tarde y sin precio: el cierre en mínimos refleja venta forzada que se devuelve. Los tramos bajos cobran por dar liquidez a los últimos vendedores de la noche.",
+   "datos": "M1 de ES/NQ/YM/RTY con roll. Partir el tamaño no multiplica el costo (proporcional al contrato): cerca de 0,035 ATR, 0,03 R con riesgo 1,25. Comparar por día con señal: (a) todo a 18:05; (b) misma escalera en días sin señal; además escalera sin respaldo de las 12:00 para medir lo perdido.",
+   "ops_mes": 5.7,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-S2I-IBS-PREFOMC-CME-ST15-REP",
+    "F-IBS-SESION-CME",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION"
+   ],
+   "diferencia": "Se midieron por separado la entrada fija (más ganancia en REP) y el límite -0,25 ATR (caída máxima casi a la mitad). No se midió repartir entre ambas con respaldo a mediodía. Aviso: IBS rinde poco desde 2022 (+0,025 R).",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md y mapa_tramos_swing_20261221/EXPLORACION.md",
+   "prob_exito": 0.42
+  },
+  {
+   "id": 50,
+   "nombre": "IBS_LIMITE_025U_CON_RESPALDO_MEDIODIA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: IBS < 0,10 en ES, NQ, YM, RTY. U = desvío de (cierre 15:55 - apertura 09:30) en 120 sesiones previas. Sesión siguiente: límite de compra en apertura 09:30 - 0,25 U, vigente hasta 12:00, llenado si atraviesa un tick. Si no llenó, comprar a mercado a las 12:00 con medio tamaño. Stop 1,0 ATR20 desde la entrada, salida 15:55. Un solo disparo por mercado y día.",
+   "mecanismo": "El vendedor apurado de la mañana entrega precio; el rebote restante lo pagan quienes recompran cobertura a la tarde. El 62 % de la ganancia del día aparece entre 12:00 y 15:55.",
+   "datos": "M1 de los cuatro índices. Costo cerca de 0,035 R con stop 1 ATR. Comparar contra: (a) 09:31 fija; (b) misma orden en días sin señal; (c) límite sin respaldo. Leer aparte los 175 de 806 días que hoy quedan afuera.",
+   "ops_mes": 5.7,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-IBS-RETROCESO-FILL-REAL",
+    "F-IBS-SESION-SIGUIENTE-PROP",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION",
+    "F-IBS-RETROCESO-NO-EMD"
+   ],
+   "diferencia": "El límite de 0,25 U deja afuera 22 % de los días con señal. Agrega un respaldo tardío donde vive la mayor parte de la ganancia y un stop, que la versión medida no tiene. No incluye EMD, donde falló.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md e ibs_lente_direccional_20261217/RESULTADO.md; el 62 % sale de CONTEXTO.md",
+   "prob_exito": 0.42
+  },
+  {
+   "id": 51,
+   "nombre": "BANDA3_VWAP_COMO_SEGUNDO_DISPARO",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Día habilitado: IBS<0,10, prima VXN en quintil alto, o normalización de VIX9D/VIX. ES, NQ, YM, RTY. VWAP desde 09:30 con volumen real, s = su desvío ponderado. De 10:00 a 14:30, primer cierre M1 < VWAP-3s: comprar la apertura siguiente. Segundo disparo sólo si antes hubo cierre > VWAP-1s y vuelve a cerrar < VWAP-3s. Medio R por disparo, máximo dos. Stop 0,5 ATR20; salida 15:55, sin objetivo en VWAP.",
+   "mecanismo": "Paga quien vende a cualquier precio en una liquidación intradía. En días con prima o reversión a favor hay comprador de fondo, por eso se espera más rebote que en un día cualquiera.",
+   "datos": "M1 con volumen, VXN, VIX, VIX9D. Costo 0,035/0,5 = 0,07 R por disparo. Comparar: (a) comprar a la misma hora mediana de disparo con la misma señal; (b) banda 3 en días sin señal. Los días sin disparo cuentan cero.",
+   "ops_mes": 5,
+   "stop_atr": 0.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-VWAP-BANDA3-REVERSION",
+    "F-PRIMA-NASDAQ-SESION",
+    "F-ESTRES-CBOE-ID08-ID10"
+   ],
+   "diferencia": "La prueba NO_REPETIR usó CFD con spread caro, ambos lados y sin señal externa. Aquí: futuros reales, sólo compra, sólo días habilitados y salida al cierre. Suma disparos, no reemplaza la entrada principal.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/m1_intradia_20261114/RESULTADO.md. La frecuencia (0,15 disparos por día y mercado) es estimada",
+   "prob_exito": 0.18
+  },
+  {
+   "id": 52,
+   "nombre": "IBS_COMPRA_DE_IMPULSOS_BAJISTAS_TRES_DISPAROS",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: IBS<0,10 (ES, NQ, YM, RTY). Sesión siguiente, 09:45-14:30. D = máximo de las 20 M1 previas - cierre M1. Impulso si D >= percentil 80 de los D de esa misma hora en 60 sesiones. Disparo: primera M1 posterior (hasta 10) que cierra sobre el máximo de la anterior; comprar la apertura siguiente. Máximo tres disparos, separados 45 minutos, un tercio de R cada uno. Stop 0,6 ATR20, salida 15:55. Si un stop salta, no hay más compras.",
+   "mecanismo": "Un vendedor intradía empuja más allá de lo que absorbe el libro y paga por inmediatez. Es la reversión bruta más larga del inventario; la señal diaria aporta el lado que paga el costo.",
+   "datos": "M1 de los cuatro índices. Costo por disparo cerca de 0,06 R; al mantener hasta el cierre se paga una sola vez por tramo. Comparar: (a) tres compras a 10:00, 11:30 y 13:00 con la misma señal; (b) mismos disparos sin señal.",
+   "ops_mes": 11,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-LUXIMB-A5-REVERSION-BRUTA-B",
+    "F-LUXIMB-EJECUCION-TIMING",
+    "F-FILTRO-PICOS-NO-AGREGA"
+   ],
+   "diferencia": "El fade se midió con objetivo corto y stop pequeño, donde la fricción come +0,02 a +0,11 R. Aquí el objetivo es el cierre, el stop es ancho y el lado viene del IBS. No rediseña su stop y objetivo aislados.",
+   "fuente": "Fichas de FACTORES y CONTEXTO.md leídas; la definición del impulso es propia (SUPUESTO frente a D3_20 del repositorio)",
+   "prob_exito": 0.2
+  },
+  {
+   "id": 53,
+   "nombre": "STOP_MEDIO_CON_UNA_REENTRADA_POR_FALLO",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: IBS<0,10 o prima VXN en quintil alto (252 sesiones). ES, NQ, YM, RTY. Comprar 18:05 con stop E-0,6 ATR20. Si salta antes de 12:00, reentrar una sola vez cuando una vela M5 cierre por encima del precio del stop + 0,10 ATR20, hasta las 13:00; stop nuevo 0,6 ATR20 desde la reentrada. Salida 16:35. Pérdida máxima diaria: 1,2 ATR20 más costos. Si salta y no reclama, el día termina.",
+   "mecanismo": "Los stops agrupados bajo la noche entregan liquidez y el precio vuelve. La prima la sigue pagando quien cubre riesgo de cola; la reentrada recupera días buenos barridos.",
+   "datos": "M1, VXN, retornos de NQ. Costo 0,06 R la primera y otro 0,06 la segunda. Comparar: (a) 18:05 con stop 1,5 ATR y a igual riesgo monetario; (b) días sin señal; (c) stop 0,6 sin reentrada. Informar también peor día y cobro en cuenta prop.",
+   "ops_mes": 25,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-STOP-NO-AGREGA-T-R-Z-SOM-FRANKLIN",
+    "F-PRIMA-NASDAQ-SESION",
+    "F-S2I-IBS-PREFOMC-CME-ST15-K73",
+    "F-SIM-PROP-SOLO-CIERRE-SESGADA"
+   ],
+   "diferencia": "El inventario mide stops de 0,5 o 1,5 ATR sin segunda oportunidad. Se prueba si reclamar el nivel conserva la ventaja con menor pérdida diaria. No espera que el stop genere ganancia; ya se midió que no la agrega.",
+   "fuente": "Leído: prima_nasdaq_canasta_20261221/EXPLORACION.md, mecanismos_trz_20261212/RESULTADO.md y s2i_caida_previa_rep_20261220/RESULTADO.md, bajo E:/EdgeLab-sistema/docs/research",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 54,
+   "nombre": "INDICE_MAS_REZAGADO_CON_SENAL_COMUN",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Día habilitado: al menos dos de ES, NQ, YM, RTY con IBS<0,10 la víspera, o prima VXN en quintil alto. A las 10:30 calcular z = (precio - cierre 15:55 previo)/ATR20 en los cuatro. Si la diferencia entre mayor y menor z >= 0,25, comprar sólo el de menor z a las 10:31; si no, comprar los cuatro con un cuarto de R. Stop 0,8 ATR20 desde la entrada, salida 15:55. Un disparo diario, 1 R total.",
+   "mecanismo": "Quien vende una canasta cargada a un índice paga presión relativa; los arbitrajistas la cierran durante el día. La señal común aporta la dirección, la dispersión elige dónde está el descuento.",
+   "datos": "M1 de los cuatro, VXN. Costo 0,045 R con stop 0,8. Comparar: (a) comprar los cuatro a 10:31 con la misma señal; (b) comprar el rezagado en días sin señal; (c) comprar el más fuerte, que debería rendir menos.",
+   "ops_mes": 7,
+   "stop_atr": 0.8,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-REZAGO-NOCTURNO-CHICOS-NO",
+    "F-VALOR-RELATIVO-INTRADIA",
+    "F-CATALOGO-62-M1-NO",
+    "F-PRIMA-NASDAQ-SESION"
+   ],
+   "diferencia": "ID26 operaba el rezagado NQ/RTY sin señal diaria y no pasó. Aquí la micro decisión elige mercado, no horario, y el lado viene de afuera. Riesgo: el rezagado puede seguir débil (RTY se revirtió en REP).",
+   "fuente": "Leído: CATALOGO_62_RESULTADO.md, FACTORES_MINI.txt y macro_intradia_limpia7p_20261220/RESULTADO.md",
+   "prob_exito": 0.18
+  },
+  {
+   "id": 55,
+   "nombre": "PRIMA_VXN_CON_REFUERZO_EN_GAP_BAJISTA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "P = (VXN/100)² - 252 x varianza diaria media de 20 sesiones de NQ, al cierre. Señal: P >= percentil 80 de 252 sesiones previas. ES, NQ, YM, RTY: comprar medio tamaño 18:05. A las 09:31, si precio <= cierre 16:00 previo - 0,25 ATR20, agregar el otro medio tamaño a mercado; si no, no agregar. Stop de cada mitad 1,25 ATR20 desde su entrada; salida 16:35. Pérdida máxima: 1,25 ATR del tamaño completo.",
+   "mecanismo": "Los compradores de cobertura pagan volatilidad cara y quien toma riesgo de índice cobra la prima. Un gap bajista sin cambio de señal ofrece la misma prima a mejor precio.",
+   "datos": "VXN diario Cboe, M1 de futuros. Costo 0,03 R por mitad en su propio riesgo. Comparar: (a) tamaño completo 18:05 y refuerzo incondicional 09:31; (b) compra de gap bajista en días sin señal. Medir la exposición perdida cuando no hay gap.",
+   "ops_mes": 21,
+   "stop_atr": 1.25,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-GAP-Y-RUPTURA-PREVIO-M1",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION"
+   ],
+   "diferencia": "El relleno de gap falló sin lado externo; comprar gap a favor empeoró IBS. El gap contrario condicionado a prima alta no está medido. Usa VXN, disponible hasta hoy, en lugar de opciones que terminan en 2025.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md (VXN aguantó como robustez)",
+   "prob_exito": 0.35
+  },
+  {
+   "id": 56,
+   "nombre": "VIX9D_NORMALIZA_BARRIDA_ASIA_LONDRES",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal al cierre: VIX9D/VIX < 1,00, ayer >= 1,00 y algún cierre de los 5 previos > 1,10; habilita 4 sesiones, sin solapar. ES, NQ, YM, RTY. L = mínimo 18:05-02:00. Desde 02:00 a 11:30: tras una M1 con mínimo < L, primera M5 que cierra > L; comprar. Stop mínimo de la barrida - 0,10 ATR20, nunca menor a 0,5 ATR20. Máximo dos disparos, medio R cada uno. Sin barrida: comprar medio R 11:30. Salida 16:35.",
+   "mecanismo": "Al bajar el pánico corto, los vendedores de cobertura recompran durante días. Las barridas nocturnas son residuos de miedo que entregan precio a quien toma el otro lado.",
+   "datos": "VIX9D y VIX diarios Cboe (VIX9D desde 2011 aproximadamente), M1. Costo hasta 0,07 R. Comparar: (a) 18:05 y 02:00 fijas con la misma señal; (b) barrida idéntica en sesiones sin señal. Agrupar errores por episodio.",
+   "ops_mes": 9,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-ESTRES-CBOE-ID08-ID10",
+    "F-PRERANGO-0812",
+    "F-S2I-C2VZ-LONDON-ASIA-ROJA-NO"
+   ],
+   "diferencia": "ID08 mantiene cuatro días con 0,69 operaciones mensuales; aquí se fracciona en sesiones con entrada tras barrida. No condiciona a Asia roja, ya refutada con otra señal, sino a perforar y recuperar el mínimo.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/externo_antigravity_20261220/EXPLORACION.md y FACTORES_MINI.txt",
+   "prob_exito": 0.18
+  },
+  {
+   "id": 57,
+   "nombre": "C2VZ_LIMITE_HASTA_LONDRES",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: C2_VZ congelada (compresión z<-1 de VIX/VXN y VIX9D). ES, NQ, YM, RTY. P = precio 18:05. Límite de compra P-0,15 ATR20 desde 18:05, llenado si atraviesa un tick. Si no llenó, comprar a mercado cinco minutos antes de las 08:00 de Londres. Stop 1,0 ATR20 desde la entrada, salida 09:25 NY. Un disparo por mercado; 1 R total repartido entre los índices con señal.",
+   "mecanismo": "El riesgo nocturno se paga a quien lo sostiene cuando faltan compradores; con volatilidad implícita comprimiéndose, dealers y fondos recomponen exposición. El límite cobra además la iliquidez asiática.",
+   "datos": "VIX, VXN, VIX9D, M1 con roll ajustado (el empalme cae de noche). Bruto conocido 0,067 ATR por noche contra costo 0,035: mejorar 0,05 ATR el precio medio importa. Comparar: (a) 18:05 y Londres fijas; (b) misma orden sin señal.",
+   "ops_mes": 16,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-C2VZ-GLOBEX-SESION-CME",
+    "F-C2VZ-GLOBEX-HOLDOUT-A6",
+    "F-C2VZ-VENTAJA-NOCTURNA",
+    "F-S2I-C2VZ-LONDON-ASIA-ROJA-NO"
+   ],
+   "diferencia": "Las pruebas entraron siempre a mercado a las 18:00 o en Londres, con costo que come tres cuartos del bruto. Ésta ataca precio de entrada y ensancha el stop de 0,5 a 1,0 ATR; el respaldo conserva los días.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/c2vz_intradia_20261130/RESULTADO.md",
+   "prob_exito": 0.25
+  },
+  {
+   "id": 58,
+   "nombre": "COMPRESION_ASIATICA_ENTRADA_LONDRES_STOP_NATURAL",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: C2_VZ activa o prima VXN en quintil alto. ES, NQ, YM, RTY. A = rango 18:05 hasta 07:55 de Londres, en ATR20. Si A <= percentil 33 de 60 sesiones previas: comprar a mercado 07:55 de Londres. Stop = mínimo asiático - 0,10 ATR20, con distancia mínima 0,35 y máxima 0,60 ATR20. Salida 09:25 NY. Si A no cumple, no se opera y se anota cero. Un disparo, 1 R por mercado sin superar 2 R diarios.",
+   "mecanismo": "Con Asia quieta no hubo venta informada; el flujo europeo que repone riesgo encuentra poca oferta. Se cobra la misma prima nocturna arriesgando menos distancia.",
+   "datos": "VIX/VXN/VIX9D y M1. Costo cerca de 0,08 R por stop corto: exige bruto > 0,16 R. Comparar en ATR y en R: (a) misma hora sin exigir compresión; (b) compresión en días sin señal. Ajustar semanas con horario de verano desfasado.",
+   "ops_mes": 10,
+   "stop_atr": 0.45,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-S2I-C2VZ-LONDON-ASIA-ROJA-NO",
+    "F-TRAMOS-SWING-NO-CREAN-VENTAJA",
+    "F-GEN-SESION2-REVERSION-SESION-NO"
+   ],
+   "diferencia": "No busca ganancia por recortar el tramo, sino un stop natural más corto cuando Asia está comprimida. La prueba refutada separaba por signo de Asia con stop fijo de 1 ATR; ésta usa amplitud y stop estructural.",
+   "fuente": "Leído: s2i_caida_previa_rep_20261220/RESULTADO.md y mapa_tramos_swing_20261221/EXPLORACION.md, bajo E:/EdgeLab-sistema/docs/research",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 59,
+   "nombre": "PRE_FOMC_MITAD_FIJA_MITAD_RETROCESO_NOCTURNO",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "FOMC programado día D, calendario corregido. ES, NQ, YM. Medio tamaño a mercado 18:05 de D-1 (precio P); el otro medio con límite P-0,20 ATR20 hasta 09:30, llenado si atraviesa; sin respaldo. Stop de cada mitad 1,25 ATR20, salida cinco minutos antes del comunicado, máximo 13:55. Declarar aparte víspera roja (sesión D-1 09:30-15:55 negativa) y verde. Riesgo diario total 1 R repartido entre tres mercados.",
+   "mecanismo": "Quien reduce riesgo antes del comunicado paga la prima; al acercarse la hora se recompone exposición. La deriva aparece más tras una víspera negativa, cuando hubo más descarga.",
+   "datos": "Calendario FOMC corregido (error K73), M1. Costo 0,03 R. Comparar: (a) todo a 18:05; (b) mismas órdenes en noches sin FOMC con igual víspera. Sin respaldo a las 09:30 porque la mañana sola dio bruto cero.",
+   "ops_mes": 2,
+   "stop_atr": 1.25,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-S2I-IBS-PREFOMC-CME-ST15-K73",
+    "F-PRE-FOMC-HOLDOUT-A6",
+    "F-PRE-FOMC-MANANA-NO"
+   ],
+   "diferencia": "Todas las pruebas entraron a hora fija. Se agrega retroceso nocturno sin tocar señal ni salida. La separación roja/verde ya se vio en REP: sólo es descriptiva y no debe elegir. Baja frecuencia: pata de canasta.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/s2i_caida_previa_rep_20261220/RESULTADO.md; la definición exacta de víspera roja es SUPUESTO",
+   "prob_exito": 0.25
+  },
+  {
+   "id": 60,
+   "nombre": "TESOROS_FIN_DE_MES_CON_CONCESION_DE_LA_MANANA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "ZN y ZB, sólo compra, dos últimos días hábiles del mes (cada uno operación separada). Medio tamaño 18:05 de la víspera (precio P). Otro medio: límite P-0,20 ATR20 entre 08:30 y 13:00 NY, llenado si atraviesa; si no llenó, a mercado 13:00. Stop 1,0 ATR20 desde cada entrada; salida 16:35. Riesgo diario 1 R sumando ambos mercados. Excluir la sesión de roll.",
+   "mecanismo": "Fondos indexados deben extender duración con el índice nuevo al cierre de mes y compran sin mirar precio. La baja matinal por datos o venta táctica permite comprar antes de ese flujo.",
+   "datos": "M1 de ZN/ZB con spread medido: costo 0,085 ATR, 0,085 R; exige stop ancho. Comparar: (a) tamaño completo 18:05 y 13:00; (b) misma regla en días hábiles 5 a 15 y en días con dato 08:30 fuera de fin de mes.",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+    "F-TOM-DURACION-4-PISTA-20261214",
+    "F-TRAMOS-SWING-NO-CREAN-VENTAJA"
+   ],
+   "diferencia": "La regla vieja incluía pata vendida que diluía el efecto. Aquí sólo compra en los dos días donde vive, y la segunda mitad busca la concesión previa al flujo, sin perder el día gracias al respaldo de 13:00.",
+   "fuente": "Factores leídos en FACTORES_A/B; el horario del flujo de extensión es SUPUESTO",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 61,
+   "nombre": "REBALANCEO_60_40_CONFIRMADO_POR_VWAP",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Al cierre: cartera 60 % ES/40 % ZN que deriva; para d de 0 a 2,5 % (paso 0,1) se reinicia si |w-0,6|>d; S = promedio de desvíos. Señal si |S| >= percentil 67 de 250 días. Sesión siguiente 09:45-14:00, lado -signo(S) en ES y +signo(S) en ZN. Disparo por mercado: tras 15 cierres M1 seguidos del lado contrario del VWAP (desde 09:30), primer cierre M1 a favor. Sin disparo, entrar 14:00 con medio tamaño. Stop 0,75 ATR20, salida 15:55.",
+   "mecanismo": "Fondos con pesos fijos deben vender lo que subió y comprar lo rezagado, sin apuro por precio. El cruce de VWAP pide evidencia de que el flujo está operando ese día.",
+   "datos": "M1 de ES y ZN con volumen. Costo ES 0,045 R; ZN 0,11 R. Comparar por mercado: (a) 09:45, 14:00 y 18:05 fijas con S; (b) mismo cruce con S pequeño. Placebo adicional: signo del retorno de 5 días sin cartera simulada.",
+   "ops_mes": 14,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO",
+    "F-FUNDEDSYNC-SIN-VENTAJA"
+   ],
+   "diferencia": "Lo probado usa calendario de fin de mes o trimestre; el umbral diario no figura medido. El cruce de VWAP perdía por costo sin lado; aquí sólo confirma un flujo externo y da una pata vendedora de índices.",
+   "fuente": "https://www.semanticscholar.org/paper/The-Unintended-Consequences-of-Rebalancing-Harvey-Mazzoleni/b3a3c9601dd1f81fd0d524398ee1ed9103ea6ec2 (sólo ficha y notas secundarias, no el texto completo); la fórmula viene de la lista de ideas",
+   "prob_exito": 0.17
+  },
+  {
+   "id": 62,
+   "nombre": "DOUBLE7_Y_MARTES_LIMITE_BAJO_MINIMO_PREVIO",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "ES, NQ, YM, RTY, serie ajustada por roll. Señal: (cierre > media 200 y cierre = mínimo de 7 cierres) o (lunes con cierre < viernes); excluir IBS<0,10. PDL = mínimo 09:30-16:00 previo. Desde 18:05 hasta 12:00: límite medio tamaño en PDL-0,05 ATR20 y otro medio en PDL-0,35 ATR20, llenado si atraviesa. Stop único PDL-1,0 ATR20; salida 16:35. Sin llenado no se opera. Riesgo máximo diario 0,8 ATR del tamaño completo.",
+   "mecanismo": "Los stops de compradores bajo el mínimo previo se ejecutan a mercado y pagan a la orden que espera. En pullbacks dentro de tendencia, compradores sistemáticos de varios días sostienen el rebote.",
+   "datos": "M1 y diarios ajustados. Costo cerca de 0,045 R. Comparar: (a) 18:05 con misma señal y stop en ATR equivalente; (b) mismos límites sin señal. Informar la ganancia de los días no llenados: es el riesgo principal de esta entrada.",
+   "ops_mes": 6,
+   "stop_atr": 0.8,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-CONNORS-INDICES-SQX",
+    "F-CANASTA-CARRIL2-HOLDOUT-A5",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION",
+    "F-SELECCION-ADVERSA-PASIVA"
+   ],
+   "diferencia": "Recuperar el mínimo previo destruyó IBS porque compraba tarde (-0,12 R). Aquí se compra debajo, sin esperar reclamo, y sobre señales sin IBS bajo para no repetir la misma pata. La selección adversa puede anularlo.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/ibs_lente_direccional_20261217/RESULTADO.md; reglas exactas de Double 7 y martes son la forma pública (SUPUESTO frente al módulo)",
+   "prob_exito": 0.2
+  },
+  {
+   "id": 63,
+   "nombre": "PRIMA_GVZ_ORO_ENTRADA_ANTES_DEL_FIX",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "GC (micro MGC). P = (GVZ/100)² - 252 x varianza media de 20 sesiones, al cierre. Señal: P >= percentil 80 de 252 sesiones. Q = precio 18:05. Límite de compra Q-0,20 ATR20 entre 18:05 y 15:00 de Londres, llenado si atraviesa; si no llenó, comprar a mercado 15:05 de Londres, tras la subasta. Stop 1,0 ATR20 desde la entrada; salida 16:35 NY. Un disparo por sesión, 1 R.",
+   "mecanismo": "Quien compra opciones de oro como seguro paga de más; tomar el riesgo del metal cobra esa prima. Productores que venden en la subasta dan precio antes del respaldo.",
+   "datos": "GVZ diario Cboe (desde 2008), M1 de GC. Costo 0,05 R. Comparar: (a) 18:05 y 15:05 de Londres fijas; (b) misma orden sin señal. Un solo mercado: potencia baja, leer junto con la prima de los índices.",
+   "ops_mes": 4.4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-ORO-INTRADIA-NO-PAGA-COSTO",
+    "F-FTQ-VIX-GC-HOLDOUT-NO",
+    "F-CARRIL2-VOL-LOCAL-K61"
+   ],
+   "diferencia": "El oro intradía falló sin información externa; el refugio por VIX también. Ésta usa la volatilidad implícita propia del oro y entrada pasiva con respaldo. Es transferencia del hallazgo del Nasdaq, sin evidencia propia todavía.",
+   "fuente": "FACTORES_MINI.txt y prima_nasdaq_canasta_20261221/EXPLORACION.md leídos; presión de productores en la subasta es SUPUESTO",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 64,
+   "nombre": "TENDENCIA_DIARIA_METALES_RUPTURA_DE_ASIA_COMPRIMIDA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "GC, SI, HG, serie ajustada. Lado: largo desde cierre > máximo de 55 días hasta cierre < mínimo de 20; corto, espejo. Cada sesión: rango 18:05-03:00 NY <= percentil 33 de 60 sesiones. De 03:00 a 10:00, primera M5 que cierra más allá del extremo asiático a favor del lado: entrar apertura siguiente. Stop en extremo opuesto, distancia mínima 0,5 y máxima 0,8 ATR20. Salida 16:35. Un disparo por mercado; máximo 2 R diarios.",
+   "mecanismo": "Coberturistas y asignadores lentos ajustan posición durante semanas y pagan la tendencia. Tras una noche quieta, Londres trae el volumen que reanuda ese ajuste.",
+   "datos": "M1 y diarios ajustados. Costo 0,05/0,6 = 0,08 R. Comparar: (a) entrar 03:00 con el mismo lado; (b) misma ruptura contra el lado o sin estado. Decidir por canasta de tres metales, no por el mejor.",
+   "ops_mes": 9,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TURTLES-ORO-MESETA-C",
+    "F-RELEVO-LONDRES-COMMODITIES-NO",
+    "F-REELS-20261108",
+    "F-DONCH-SOLO-ORO"
+   ],
+   "diferencia": "Ruptura de Londres y compresión asiática fallaron sin lado diario. Aquí el lado viene de una tendencia de semanas, coherente con entrar por ruptura. Turtles sólo mostró ventaja en oro, y casi 5 operaciones por año.",
+   "fuente": "FACTORES_A/B y MINI leídos; transferir el lado a plata y cobre es SUPUESTO",
+   "prob_exito": 0.09
+  },
+  {
+   "id": 65,
+   "nombre": "TEMPORADA_INTL4_ENTRADA_ESCALONADA_DOS_SESIONES",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal, semanas y salida: TEMPORADA_INTL4 congelada, sin cambios (DAX, CAC, Nikkei, ASX). Cambia sólo la entrada: medio tamaño a la hora original; otro medio con límite 0,35 ATR20 por debajo de esa entrada, válido durante las dos primeras sesiones locales en horario regular, llenado con ask real. Si no llenó, comprar cinco minutos antes del cierre de la segunda sesión. Stop de catástrofe 2,5 ATR20 común. Una operación por mercado y ventana.",
+   "mecanismo": "El riesgo de resultados se paga a quien lo sostiene en semanas de publicación. Los que descargan al comenzar la ventana entregan mejor precio a la segunda mitad.",
+   "datos": "Dukascopy M1 bid/ask de los cuatro índices; el financiamiento nocturno del CFD debe incluirse. Comparar: (a) entrada original completa; (b) misma escalera en semanas fuera de ventana. Medir ganancia por operación y peor caída.",
+   "ops_mes": 3,
+   "stop_atr": 2.5,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-TEMPORADA-INTL4-HOLDOUT-20261213",
+    "F-IBS-CIERRE-M1-SPREAD-REAL",
+    "F-TRAMOS-SWING-NO-CREAN-VENTAJA",
+    "F-SWAP-CFD-COME-CARRIL2"
+   ],
+   "diferencia": "No parte la señal en tramos diarios (0 de 8 sirvieron): conserva la tenencia de la semana y sólo reparte la compra. La probabilidad refleja la señal base; la mejora de entrada es incierta.",
+   "fuente": "FACTORES_B y CONTEXTO.md leídos; no abrí la carpeta de resultado por la restricción de lectura. Frecuencia estimada (SUPUESTO)",
+   "prob_exito": 0.45
+  },
+  {
+   "id": 66,
+   "nombre": "CRIPTO_COMBO_ENTRADA_EN_RETROCESO_15M",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Pesos objetivo de CRIPTO_COMBO (1D+4H) sin tocar. En cada rebalanceo, para cada cambio de peso: s = desvío de retornos de 15 m de las 96 velas previas. Compra con límite en precio de decisión x (1-1,0 s); venta espejo. Llena si la vela siguiente atraviesa. Vigencia 8 velas; lo no llenado va a mercado en la vela 9. Aplicar igual a largos y cortos, y si queda desbalance entre patas > 5 % del bruto, cerrarlo a mercado al instante.",
+   "mecanismo": "El momentum transversal lo paga el minorista apalancado que llega tarde. El límite cobra la inmediatez de quien cruza el libro en quince minutos, ahorrando parte de la fricción.",
+   "datos": "Binance 15 m, universo con altas y bajas, funding. Costo taker completo en respaldo; maker sólo si atraviesa. Comparar en puntos básicos por ajuste: (a) mercado en el instante de decisión y a las 2 h; (b) mismo límite con lado aleatorio.",
+   "ops_mes": 120,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-CRIPTO-COMBO-HOLDOUT-A5",
+    "F-CRIPTO-BUILDER-4H",
+    "F-ENTRADA-RETROCESO-SELECCION-ADVERSA",
+    "F-CRIPTO-DEADBAND-V2"
+   ],
+   "diferencia": "Existe un re-peg pasivo a 15 minutos; aquí se exige retroceso de un desvío con plazo y respaldo fijo, y se mide contra lado aleatorio. En momentum los retrocesos sufrieron selección adversa: puede quedar sólo empate.",
+   "fuente": "FACTORES_A/B leídos (combo, builder 4H); detalle del re-peg existente no revisado (SUPUESTO)",
+   "prob_exito": 0.4
+  },
+  {
+   "id": 67,
+   "nombre": "LADO_R_SEGUNDO_DISPARO_TRAS_PAUSA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: primera entrada del módulo R (AtrPhase de fábrica) en NQ, antes de 14:00; fija el lado del día. Después: primera M5 que cierra en contra del lado; luego, dentro de las 6 M5 siguientes, primer cierre M5 más allá del extremo a favor de esa vela contraria. Entrar apertura siguiente en NQ y ES, medio R cada uno. Stop 0,5 ATR20 de cada mercado, salida 15:55. Un disparo por mercado; no agregar si la operación R original ya fue detenida.",
+   "mecanismo": "Dealers y fondos que siguen al precio pagan la continuación cuando el día ya tomó dirección. La pausa indica absorción de quien vende contra ese flujo.",
+   "datos": "Señales históricas de R, M1 de NQ/ES. Costo 0,056 R en NQ y 0,07 en ES. Comparar: (a) duplicar tamaño en la entrada original y entrar 60 minutos después; (b) misma pausa en días sin R, lado por el signo desde 09:30.",
+   "ops_mes": 4,
+   "stop_atr": 0.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-LADO-R-CARGA-LA-GANANCIA",
+    "F-ENTRADA-RETROCESO-SELECCION-ADVERSA",
+    "F-MULTIACTIVO-INDICES-ORO-NO-DIVERSIFICA"
+   ],
+   "diferencia": "El retroceso límite falló en T y RQ5 por selección adversa; aquí se exige reanudación y se prueba en R, cuyo lado sí carga. ES usa la señal de NQ, no una propia, que no transfirió.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/mecanismos_trz_20261212/RESULTADO.md (365 operaciones DESC)",
+   "prob_exito": 0.17
+  },
+  {
+   "id": 68,
+   "nombre": "CIERRE_APALANCADO_COMO_AGREGADO_Y_SALIDA",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Base: posición larga abierta por IBS<0,10 o prima VXN alta en ES, NQ, YM, RTY, salida normal 15:55. A las 15:30, d = (precio - cierre 16:00 previo)/ATR20. Si d >= 0,75: agregar medio tamaño a mercado, stop 0,35 ATR20, y salir todo 15:59. Si d <= -0,75: cerrar la base a las 15:30 y no reabrir. En otro caso, no hacer nada. Riesgo adicional máximo 0,175 ATR del tamaño base.",
+   "mecanismo": "ETF apalancados deben comprar tras subas y vender tras bajas cerca del cierre, sin elegir precio. Mantener a favor y retirarse en contra aprovecha ese flujo sin pagar otro viaje.",
+   "datos": "M1 y VXN. La salida anticipada no agrega costo; el agregado cuesta 0,10 R de su riesgo y su bruto conocido es sólo 3-4 puntos básicos. Comparar cada rama: (a) base hasta 15:55; (b) agregado con |d| igual en días sin señal.",
+   "ops_mes": 4,
+   "stop_atr": 0.35,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION",
+    "F-SALIDA-CON-EL-DIA-NULA",
+    "F-T-MECANISMO-ETF-APALANCADOS"
+   ],
+   "diferencia": "FF1 aislado no paga el viaje. Se mide el uso que su resultado dejó abierto: sincronizar otra posición. La salida nula previa fue sobre Franklin y T y cualquier signo; aquí sólo días extremos y señal de reversión.",
+   "fuente": "Leído: E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md",
+   "prob_exito": 0.14
+  },
+  {
+   "id": 69,
+   "nombre": "COT_LIQUIDEZ_CON_FALLO_DE_EXTREMO_SEMANAL",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "GC, SI, HG, CL, NG (managed money), 6E, 6B, 6J, ZN, ZB (leveraged). Cambio semanal neto/interés abierto, disponible lunes; |cambio| >= percentil 80 de 156 semanas. Lado: contra ese cambio. Lunes 09:30 a miércoles 15:00: el precio supera el máximo o mínimo de la semana previa en dirección del cambio y una vela H1 cierra de vuelta dentro; entrar apertura siguiente. Stop 1,25 ATR20, salida viernes 15:55. Una entrada semanal por mercado, máximo 3 R simultáneos; excluir semanas de roll.",
+   "mecanismo": "Especuladores que cambian rápido su posición pagan por inmediatez; el fallo del extremo muestra que se quedaron sin seguidores y deberán deshacer.",
+   "datos": "COT por clase 2010-2026 y M1. Costo 0,04 a 0,07 R con stop 1,25. Comparar: (a) lunes 09:30 con la misma señal; (b) mismo fallo semanal sin cambio COT extremo. Decidir por canasta completa.",
+   "ops_mes": 4,
+   "stop_atr": 1.25,
+   "vehiculo": "PROP_SWING",
+   "antecedentes": [
+    "F-COT-CLASES-SESION-NO",
+    "F-COT-LIQUIDEZ-SEMANAL"
+   ],
+   "diferencia": "La versión dentro del día perdió por costo repetido y entradas diarias a hora fija. Aquí hay una sola entrada semanal, sostenida hasta el viernes, y se exige rechazo del extremo.",
+   "fuente": "FACTORES_MINI.txt, FACTORES_A/B y DATOS_CRUCES.md leídos; Kang, Rouwenhorst y Tang citado allí, no verificado en la web",
+   "prob_exito": 0.08
+  },
+  {
+   "id": 70,
+   "nombre": "MIEDO_PREVIO_AL_DATO_BARRIDA_POSTERIOR",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Días con empleo, CPI, PPI o ventas minoristas 08:30. Señal: cierre VIX D-1 > cierre VIX D-6. ES, NQ, YM, RTY. L = mínimo 18:05-08:29. Entre 08:30 y 10:30: tras una M1 con mínimo < L, primera M5 completa que cierra > L; comprar apertura siguiente con un tick extra de deslizamiento. Stop mínimo de la barrida - 0,10 ATR20, distancia mínima 0,5 ATR20. Salida 15:55. Un disparo; sin respaldo. Riesgo total 1 R entre los cuatro mercados.",
+   "mecanismo": "Se compró cobertura antes del dato; al resolverse la incertidumbre esa cobertura se desarma y sostiene al índice. La barrida saca primero a los compradores apalancados.",
+   "datos": "Calendario de eventos (verificar cobertura de PPI y ventas), VIX diario, M1. Costo 0,07 R más deslizamiento. Comparar: (a) compra 08:35 y 09:31 con igual señal; (b) barrida idéntica con VIX bajando o sin dato.",
+   "ops_mes": 3,
+   "stop_atr": 0.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-ANUNCIOS-MACRO-DIAS",
+    "F-IMPULSO-0830-BONOS-NO",
+    "F-PRERANGO-0812"
+   ],
+   "diferencia": "La prima de días de anuncio falló comprando todos los eventos. Aquí se exige miedo previo medido por VIX y fallo del mínimo nocturno. No sigue el impulso del dato, que ya se descartó en bonos.",
+   "fuente": "FACTORES_MINI.txt leído; mecanismo y combinación SUPUESTO",
+   "prob_exito": 0.1
+  },
+  {
+   "id": 71,
+   "nombre": "PRIMA_VXN_CON_CONFIRMACION_FRANKLIN",
+   "tipo": "MACRO_CON_ENTRADA_MICRO",
+   "regla": "Señal: prima VXN (implícita al cuadrado menos varianza de 20 sesiones) en quintil alto de 252. NQ y ES. A las 10:00 NY, si cierre M1 > máximo 03:00-09:29 y > VWAP desde 09:30, comprar 10:01. Si no cumple, repetir la comprobación una sola vez a las 11:00 con el mismo máximo. Stop 0,6 ATR20, salida 15:55. Un disparo por mercado, medio R cada uno. No operar el lado vendedor ni días con IBS<0,10.",
+   "mecanismo": "La prima la paga quien compra protección cara; al superar Londres sin que ocurra el temor, esas coberturas y los cortos se recompran durante la sesión.",
+   "datos": "VXN y M1 de NQ/ES. Costo 0,05 R. Comparar: (a) compra 10:01 fija con prima alta; (b) Franklin largo sin prima alta. Si (a) iguala, el gatillo sobra. Sirve como agregado a la compra de 18:05, no como reemplazo.",
+   "ops_mes": 3.5,
+   "stop_atr": 0.6,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-NQ-LARGOS-APERTURA-A5",
+    "F-FRANKLIN-SIN-PIEZA-QUE-CARGUE",
+    "F-FRANKLIN-QQQ-PLAZO-IV"
+   ],
+   "diferencia": "Franklin solo no cubre fricción y se separó por plazo de volatilidad, no por prima. La prima no es reversión pura, así que una ruptura puede ser coherente; se excluye IBS bajo, donde las rupturas destruyen.",
+   "fuente": "Leído: mecanismos_trz_20261212/RESULTADO.md y prima_nasdaq_canasta_20261221/EXPLORACION.md, bajo E:/EdgeLab-sistema/docs/research",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 72,
+   "nombre": "CINCO_PRIMAS_DOS_CLASES (unión con presupuesto por clase)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Índices ES/NQ/YM/RTY: comprar 18:05 y vender 16:35 si hay al menos una: IBS<0,10; C2_VZ congelada; prima QQQ en percentil ≥80 de 252 días. La víspera de FOMC entra igual y sale 13:55. Bonos ZN/ZB: comprar 18:05-16:35 los 2 últimos hábiles del mes. Riesgo: 0,5 R repartido entre índices y 0,5 R entre bonos; varias señales no suman tamaño. Stop 1,5 ATR20. Control: compra al azar con igual cantidad de sesiones por año.",
+   "mecanismo": "Pagan vendedores forzados tras caídas, compradores de seguro caro y fondos que alargan duración a fin de mes. Son demandas recurrentes y obligadas, con calendarios distintos.",
+   "datos": "M1 CME, VIX, VXN, VIX9D, opciones QQQ (VXN como sustituto en 2026), calendario FOMC corregido, calendario de fin de mes",
+   "ops_mes": 12,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-IBS-SESION-CME",
+    "F-COMPRESION-VOL-CRECE",
+    "F-S2I-IBS-PREFOMC-CME-ST15-K73",
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA"
+   ],
+   "diferencia": "Ya se midió IBS+C2_VZ+prima (Sharpe 0,74, 10 días/mes). Se agregan bonos y FOMC con tope por clase. Vale más que una parte porque la frecuencia triplica y los bonos cubren la cola accionaria.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md y potenciar_sesion_20261221/EXPLORACION.md. SUPUESTO: aporte de los bonos dentro de esta unión",
+   "prob_exito": 0.4
+  },
+  {
+   "id": 73,
+   "nombre": "CARRIL2_NETEADA_POR_SESIONES (la canasta swing hecha apta para prop)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Correr las 16 series de Carril2_Sell16 con su código congelado. Cada tarde, por mercado, sumar pesos de las posiciones que seguirían abiertas. Si la suma supera 0: comprar 18:05 y vender 16:35, repitiendo mientras siga positiva; si es 0 o menos, fuera. Tamaño proporcional a la suma, máximo 1 R diario total. Stop 1,5 ATR20 por sesión. Un solo costo por mercado y sesión. Control: misma canasta durmiendo posición, y compra simple con igual exposición.",
+   "mecanismo": "Paga quien vende por miedo de corto plazo y necesita liquidez inmediata. La canasta reparte esa provisión entre varias medidas de sobreventa y calendario.",
+   "datos": "M1 CME ES/NQ/YM/RTY/GC con ajuste de roll, VIX",
+   "ops_mes": 12,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-CANASTA-CARRIL2-HOLDOUT-A5",
+    "F-IBS-SESION-CME",
+    "F-LUCID-SIN-OVERNIGHT",
+    "F-TRAMOS-SWING-NO-CREAN-VENTAJA",
+    "F-REVERSION-CORTA-APAGADA-2018"
+   ],
+   "diferencia": "Figura como no medida en el mapa de tramos. Netear paga un costo cuando varias reglas coinciden; partir IBS no perdió ventaja. Riesgo: tenencias largas pagan más costos y varias reglas se apagaron desde 2018.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/mapa_tramos_swing_20261221/EXPLORACION.md, huecos_intradia_prop_20261215/RESULTADO.md; FACTORES_B.txt",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 74,
+   "nombre": "RELEVO_NOCHE_DIA (primas de noche, tendencia NQ de día)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Noche: si hay C2_VZ o víspera de FOMC, comprar MES y MNQ 18:05 y vender 09:25; stop 1,0 ATR20; riesgo 0,4 R. Día: desde 09:30 operar T, R, Z-banda y RQ5 sólo en NQ, reglas de fábrica, 0,25 R cada una, todo plano 15:59. Nunca se superponen los dos bloques. No cambiar el tamaño del día por lo ocurrido de noche. Comparar R por mes y peor racha contra cada bloque solo.",
+   "mecanismo": "De noche pagan quienes no quieren cargar riesgo sin liquidez; de día, coberturas de gamma y fondos de momentum que siguen el movimiento.",
+   "datos": "M1 CME NQ/ES, VIX, VXN, VIX9D, calendario FOMC",
+   "ops_mes": 32,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-C2VZ-GLOBEX-SESION-CME",
+    "F-C2VZ-GLOBEX-HOLDOUT-A6",
+    "F-CANASTA-T-R-Z-RQ5-DIVERSIFICA",
+    "F-C2VZ-ESTABILIZA-CARTERA-INTRADIA",
+    "F-CAIDA-2026-ESTRATEGIAS-DE-LA-MANANA"
+   ],
+   "diferencia": "El antecedente usaba C2_VZ durmiendo posición, no apto para prop, y otras ocho patas. Acá comparten el mismo riesgo diario por turnos. Vale más porque la correlación entre bloques fue cercana a cero.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/canasta_correlacion_20261120/RESULTADO.md y c2vz_intradia_20261130/RESULTADO.md",
+   "prob_exito": 0.36
+  },
+  {
+   "id": 75,
+   "nombre": "REBALANCEO_COMO_LADO_CORTO_Y_FRENO",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "S = promedio, para δ de 0 a 2,5% cada 0,1%, del desvío del peso 60/40 ES/ZN al cierre 16:00. Extremo: |S| ≥ percentil 67 de 250 días. P = IBS<0,10, C2_VZ o prima QQQ alta. P y S no extremo alto: comprar ES/NQ/YM/RTY. P con S alto: fuera. Sin P y S alto: vender índices y comprar ZN. S extremo bajo: comprar índices aunque no haya P. Sesión 18:05-16:35, stop 1,5 ATR20, 1 R diario.",
+   "mecanismo": "Fondos con mandato 60/40 venden lo que subió y compran lo que bajó aunque el precio sea malo; pagan impacto a quien se adelanta.",
+   "datos": "M1 CME ES/NQ/YM/RTY/ZN sin salto de roll, VIX, VXN, VIX9D, opciones QQQ",
+   "ops_mes": 16,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FLUJOS-INST-20Y",
+    "F-FLUJOS-PRIMAS-MULTIDIA-DESC-NO",
+    "F-IBS-SESION-CME",
+    "F-PRIMA-NASDAQ-SESION"
+   ],
+   "diferencia": "Lo refutado era 60/40 sólo a fin de mes o trimestre; esto es umbral diario. La unión agrega un lado vendedor que las primas no tienen y elimina operaciones contradictorias, bajando correlación con acciones.",
+   "fuente": "https://www.nber.org/system/files/working_papers/w33554/revisions/w33554.rev0.pdf (sólo extracto leído). SUPUESTO: efecto neto en futuros y como freno",
+   "prob_exito": 0.28
+  },
+  {
+   "id": 76,
+   "nombre": "RELEVO_DE_FIN_DE_MES (bonos y después índices rezagados)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "T = último hábil. Sesiones T-1 y T: comprar ZN y ZB, 18:05-16:35. Sesiones T+1 a T+3: comprar ES/NQ/YM/RTY 18:05-16:35 sólo si el peso 60/40 ES/ZN reiniciado el mes anterior llegó a T por debajo de 0,595; si no, fuera. Riesgo 1 R diario por clase, stop 1,0 ATR20. Placebo: mismas dos fases ancladas al día 12 del mes.",
+   "mecanismo": "Fondos indexados alargan duración al cierre de mes; después aportes y rebalanceos compran las acciones que quedaron cortas de peso. Ambos siguen reglas de mandato, no opinión.",
+   "datos": "M1 CME ZN, ZB, ES, NQ, YM, RTY con roll tratado",
+   "ops_mes": 4,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+    "F-TOM-DURACION-4-PISTA-20261214",
+    "F-TRANSFER-TESOROS-FIN-MES-OTRAS-CLASES",
+    "F-FLUJOS-INST-20Y"
+   ],
+   "diferencia": "No vende bonos después de T, defecto que diluía FXF3, y no compra acciones siempre como cambio de mes. Las fases no compiten por riesgo: la segunda agrega fechas y casi no se correlaciona.",
+   "fuente": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3440417 (sólo extracto leído) y FACTORES_B.txt. SUPUESTO: fase accionaria y umbral 0,595",
+   "prob_exito": 0.27
+  },
+  {
+   "id": 77,
+   "nombre": "TESOROS_TRES_FLUJOS (fin de mes, FOMC y rebalanceo)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "ZN y ZB, sólo compra, una posición por sesión 18:05-16:35. Activar si se cumple cualquiera: último o penúltimo hábil del mes; sesión D-1 de FOMC programado; S del 60/40 por umbral, promedio de desvíos con δ 0-2,5%, en percentil ≥80 de 250 días. Riesgo 0,5 R por mercado, stop 1,0 ATR20. Excluir la sesión del comunicado. Informar aporte incremental de cada activador. Placebo: activadores corridos 7 sesiones.",
+   "mecanismo": "Tres compradores obligados distintos: índices que alargan duración, carteras 60/40 que reponen bonos y cobertura previa a la Fed. Ninguno espera mejor precio.",
+   "datos": "M1 CME ZN, ZB, ES; calendario FOMC corregido",
+   "ops_mes": 7,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+    "F-FIN-DE-MES-TESOROS-TRES-SENALES",
+    "F-PRE-FOMC-TRANSFER-CLASES",
+    "F-SUBASTA-TESORO-24H"
+   ],
+   "diferencia": "Cada flujo tiene 1 a 3 sesiones mensuales y no alcanza potencia. Juntos superan 4 y forman una pata sin acciones. Se deja afuera la subasta, ya refutada. El costo de 0,085 ATR es el principal riesgo.",
+   "fuente": "FACTORES_B.txt; https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3440417 (extracto). SUPUESTO: activador de rebalanceo",
+   "prob_exito": 0.28
+  },
+  {
+   "id": 78,
+   "nombre": "IBS_AMPLIADO_POR_MIEDO_RESIDUAL",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "IBS de 09:30-15:55 por índice. Residuo e = cambio diario de ln(IV propia: VIX, VXN, VXD, RVX) menos lo predicho por regresión sobre retorno y retorno negativo en las 250 sesiones previas. Comprar ese índice 18:05 y vender 16:35 si IBS<0,10, o si IBS está entre 0,10 y 0,30 y e ≥ percentil 70 de 250 sesiones. Stop 1,5 ATR20, 1 R diario repartido. Leer aparte la franja 0,10-0,30 con y sin miedo.",
+   "mecanismo": "Cierre débil más seguro anormalmente caro indica venta por necesidad de cobertura. Paga quien compra protección o reduce riesgo sin esperar.",
+   "datos": "M1 CME ES/NQ/YM/RTY; diarios VIX, VXN, VXD, RVX",
+   "ops_mes": 8,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-IBS-SESION-CME",
+    "F-IBS-U20-YM-DESC",
+    "F-CRASH-VIX-INVERTIDA-REFUTADO",
+    "F-COBERTURA-COLA-IBS-DESC-NO"
+   ],
+   "diferencia": "No recorta el IBS bajo: usa el miedo sólo para aceptar cierres intermedios. Conserva la mejor parte y suma frecuencia. El residuo descuenta la caída del día, defecto del filtro simple de VIX.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/potenciar_sesion_20261221/EXPLORACION.md; residuo y umbrales SUPUESTO",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 79,
+   "nombre": "DOS_DE_TRES_LECTURAS_DE_OPCIONES",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Foto 16:00 de QQQ, strikes estándar. V1: IV30² menos varianza de 20 días en percentil ≥80. V2: residuo del cambio de VXN contra retorno del NQ ≥ percentil 80. V3: residuo del cambio de skew (IV put delta 0,25 menos call delta 0,25, 20-40 días) ≥ percentil 80. Ventana de 252 días. Con dos o tres votos: comprar ES/NQ/YM/RTY 18:05-16:35, stop 1,5 ATR20. Comparar con V1 sola en las mismas fechas disponibles.",
+   "mecanismo": "Compradores de puts pagan de más después de sustos. Nivel, sorpresa e inclinación miden ese mismo exceso de demanda con errores distintos.",
+   "datos": "Opciones QQQ 2011-2025, VXN diario, M1 CME",
+   "ops_mes": 4.5,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-PRIMA-NASDAQ-SESION",
+    "F-CARRIL2-VOL-LOCAL-K61"
+   ],
+   "diferencia": "La prima sola depende de medir varianza a 20 días y no muestra gradiente. Exigir dos lecturas reduce falsos positivos del estimador. Si las tres resultan casi idénticas, el conjunto no agrega y se descarta.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md y prima_iv_sesion_20261221/EXPLORACION.md. SUPUESTO: V2 y V3",
+   "prob_exito": 0.2
+  },
+  {
+   "id": 80,
+   "nombre": "PRIMA_DE_EVENTO_UNIFICADA (cuatro anuncios, una regla)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Eventos: FOMC programado, empleo, PIB e ISM manufacturero. Exigir VIX del cierre D-1 mayor que VIX del cierre D-6. Comprar MES/MNQ/MYM/M2K 18:05 de D-1; vender cinco minutos antes del anuncio: 13:55, 08:25, 08:25 o 09:55, usando la hora histórica. Dos eventos en la misma sesión: una posición, salida antes del último. Stop 1,0 ATR20, 1 R repartido. Placebo: noches sin evento con VIX igualmente subido.",
+   "mecanismo": "Quien no tolera la incertidumbre del dato vende o paga cobertura antes; la prima se cobra al resolverse la espera. El calendario oficial la renueva cada mes.",
+   "datos": "M1 CME, VIX diario, calendario de eventos con FOMC corregido",
+   "ops_mes": 2.5,
+   "stop_atr": 1,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-ANUNCIOS-MACRO-DIAS",
+    "F-PRE-FOMC-HOLDOUT-A6",
+    "F-PRE-FOMC-MANANA-NO",
+    "F-PRE-FOMC-LIMPIO-20Y"
+   ],
+   "diferencia": "La prueba negativa compraba el día completo, incluido el dato, y sin mirar incertidumbre. Esta sale antes. La unión multiplica eventos frente a FOMC solo, aunque sola queda bajo 4 mensuales: necesita canasta.",
+   "fuente": "https://www.sciencedirect.com/science/article/abs/pii/S0304405X21004037 (resumen y extractos leídos; muestra 1994-2018)",
+   "prob_exito": 0.23
+  },
+  {
+   "id": 81,
+   "nombre": "NIKKEI_CME_TEMPORADA_MAS_COMPRESION",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Operar NKD, no CFD. Activar si la ventana de TEMPORADA_INTL4 para Nikkei está abierta según su código congelado, o si C2_VZ congelada se activó con VIX y VIX9D del cierre 16:15 NY anterior. Comprar 18:05, vender 16:35, repetir cada sesión activa, una sola posición. Stop 1,5 ATR20 propio. Excluir empalmes. Exigir antes que haya velas en más de 90% de las sesiones y medir spread de 18:05. Placebo: mismas ventanas corridas tres semanas.",
+   "mecanismo": "Durante resultados, inversores exigen prima por incertidumbre; tras caer la volatilidad estadounidense, fondos de volatilidad objetivo recompran riesgo global con rezago.",
+   "datos": "M1 NKD desde 2015, VIX, VIX9D; Dukascopy Japón para comprobar traslado",
+   "ops_mes": 9,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-TEMPORADA-INTL4-HOLDOUT-20261213",
+    "F-GLOBAL-VOLCOMP-M1DK-B",
+    "F-DIV-ORT-HOLDOUT-20261213",
+    "F-IBS-RETROCESO-NO-EMD"
+   ],
+   "diferencia": "Lleva la pata japonesa a futuro CME sin swap ni posición en el corte diario. Temporada cubre algunas semanas y compresión el resto. Suma otro mercado, aunque comparte beta accionaria mundial.",
+   "fuente": "FACTORES_B.txt; también leí holdout_a6_intl_m1_20261213/RESULTADO.md, carpeta con nombre «holdout» que CONTEXTO.md pedía no abrir; no fijó parámetros. SUPUESTO: liquidez y costo de NKD",
+   "prob_exito": 0.3
+  },
+  {
+   "id": 82,
+   "nombre": "CIERRE_TRES_PRESIONES",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "15:30 NY: r = precio / cierre 16:00 previo - 1. Exigir dos cosas: |r| en percentil ≥67 de 250 sesiones y GEX de QQQ de D-1, strikes estándar, menor que cero. Tercera presión: el tramo 15:00-15:30 no revirtió, es decir, tiene igual signo que r. Entrar a favor en NQ, ES, YM, RTY; stop 0,35 ATR20; salida 15:59. Costo a precio de cada fecha. Decidir en 2022-2025. Placebo: mismos |r| con GEX positivo.",
+   "mecanismo": "ETF apalancados y vendedores de opciones deben comprar subas y vender caídas antes del cierre. Pagan impacto porque su cobertura es obligatoria y tiene hora fija.",
+   "datos": "M1 CME, opciones QQQ con interés abierto y gamma hasta 2025",
+   "ops_mes": 8,
+   "stop_atr": 0.35,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-EOD-MOM-M1-FRICCION",
+    "F-GEX-DIA-TENDENCIA-REV",
+    "F-GEX-REGIMEN-DIRECCION-NO"
+   ],
+   "diferencia": "El tercil alto dejaba 3-4 pb brutos contra 4,2 de costo. Sumar presiones del mismo lado busca más movimiento por el mismo costo. GEX falló a la mañana; acá se usa sólo al cierre.",
+   "fuente": "https://academicweb.nd.edu/~zda/intramom.pdf (extracto) y E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md",
+   "prob_exito": 0.18
+  },
+  {
+   "id": 83,
+   "nombre": "SALIDA_ANTICIPADA_POR_FLUJO_DE_CIERRE",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Aplicar sólo a compras ya abiertas a las 18:05 por IBS<0,10, C2_VZ o prima QQQ alta. A las 15:30 calcular r contra el cierre 16:00 previo. Si r es negativo y |r| está en percentil ≥67 de 250 sesiones: vender 15:30. En los demás casos mantener hasta 16:35. No abrir ninguna posición nueva ni invertir. Medir diferencia pareada contra salir siempre 16:35. Placebo: anticipar la salida en días bajistas chicos.",
+   "mecanismo": "Los ETF apalancados venden al final de días muy bajistas. Quien sale antes evita financiar ese flujo; no hace falta pagar otro viaje.",
+   "datos": "M1 CME ES/NQ/YM/RTY, VIX, VXN, VIX9D, opciones QQQ",
+   "ops_mes": 10,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-FF1-LETF-CIERRE-B",
+    "F-SALIDA-CON-EL-DIA-NULA",
+    "F-PRIMA-NASDAQ-SESION",
+    "F-IBS-SESION-CME"
+   ],
+   "diferencia": "FF1 fallaba por pagar un viaje propio; acá sólo adelanta una salida existente. La regla nula usaba cualquier signo del día y otras estrategias. Mejora esperada chica: evita unas pocas pérdidas mensuales.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/flujos_forzados_20261210/RESULTADO_FF1.md, que deja abierto ese uso. Aplicación a estas primas: SUPUESTO",
+   "prob_exito": 0.2
+  },
+  {
+   "id": 84,
+   "nombre": "YEN_Y_NIKKEI_COMO_FRENO_DE_LAS_PRIMAS",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Partir de compras 18:05 por IBS<0,10, C2_VZ o prima QQQ alta. z1 = retorno 6J 18:00-09:30 sobre su desvío de 120 sesiones; z2 = retorno NKD menos ES 19:00-02:00 sobre su desvío. S=z2-z1. A las 09:35 vender si S está en el tercio inferior de 120 sesiones; si no, mantener hasta 16:35. Sin entradas nuevas. Stop 1,5 ATR20. Medir diferencia pareada; placebo: S de tres sesiones antes.",
+   "mecanismo": "El fortalecimiento del yen refleja cierre de carry financiado en yenes. Quienes desarman deben vender activos estadounidenses durante la rueda de mayor liquidez.",
+   "datos": "M1 CME 6J, NKD, ES, NQ, YM, RTY; VIX, VXN, VIX9D, opciones QQQ",
+   "ops_mes": 10,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-JAPON-NOCTURNO-A-INDICES-US",
+    "F-JAPON-NOCTURNO-NO-CONFIRMA",
+    "F-CATALOGO-62-M1-NO",
+    "F-PRIMA-NASDAQ-SESION"
+   ],
+   "diferencia": "Como estrategia no confirmó en 2007-2014. El uso nuevo es adelantar una salida sin pagar otro viaje. Vale más sólo si evita sesiones regulares malas conservando la ganancia nocturna; puede recortar rebotes de IBS.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md; uso como freno SUPUESTO",
+   "prob_exito": 0.15
+  },
+  {
+   "id": 85,
+   "nombre": "DOMINGO_CON_INFORMACION_O_SIN_ELLA",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "16 futuros. g = reapertura dominical menos último precio del viernes, sin roll, sobre ATR20. b = retorno de BTC viernes 17:00 a domingo 17:45 NY sobre desvío de 52 fines de semana. Si |g| ≥0,15 y b no confirma (|b|<0,75 o sentido riesgo contrario): entrar 18:15 contra g y salir lunes 15:55. Sentido riesgo: índices, 6E y HG a favor; 6J, ZN y ZB en contra; GC, SI, CL y NG sólo exigen |b|<0,75. Stop 0,75 ATR20.",
+   "mecanismo": "En la reapertura paga quien necesita cubrirse con poca liquidez. BTC, abierto el fin de semana, ayuda a separar noticia verdadera de empujón transitorio.",
+   "datos": "M1 de 16 futuros CME, velas 15m BTC desde 2017 o inicio disponible",
+   "ops_mes": 5,
+   "stop_atr": 0.75,
+   "vehiculo": "PROP_INTRADIA",
+   "antecedentes": [
+    "F-GAP-DOMINGO-FX-ORO",
+    "F-CRIPTO-T3-HUECO-CME-Y-LISTADOS-SIN-FACTOR"
+   ],
+   "diferencia": "El gap solo mezclaba noticias con falta de liquidez y tuvo poca muestra. BTC funciona como veto externo, sin añadir operaciones ni costo. Usar todos los futuros compensa parte de las señales descartadas.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/huecos_intradia_prop_20261215/RESULTADO.md. SUPUESTO: poder informativo de BTC y umbrales",
+   "prob_exito": 0.12
+  },
+  {
+   "id": 86,
+   "nombre": "SWING_ACCIONES_BONOS_METALES",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Tres bloques con igual volatilidad estimada en 252 sesiones: Carril2_Sell16 congelada; FAM_BONOS_METALES_MOM_ACTIVO congelada, sin las familias V4 rechazadas; compra ZN/ZB durante los 2 últimos hábiles. Recalcular pesos el primer hábil mensual con datos previos. Volatilidad conjunta objetivo 8% anual, cada bloque máximo 45% del riesgo. Netear posiciones repetidas en ZN/ZB o GC. Stops originales; pérdida diaria máxima 1,5% por tamaño, no por apagado. Roll ajustado.",
+   "mecanismo": "Paga quien vende acciones con urgencia, quien ajusta lentamente carteras de bonos y metales, y los índices que alargan duración. Son tres necesidades económicas distintas.",
+   "datos": "M1/D1 CME con roll, ETF de bonos y metales que usa la familia congelada, VIX",
+   "ops_mes": 24,
+   "stop_atr": 1.5,
+   "vehiculo": "PROP_SWING",
+   "antecedentes": [
+    "F-CANASTA-CARRIL2-HOLDOUT-A5",
+    "F-FABRICA-FRECUENTE-PROP-V4",
+    "F-TESOROS-FIN-DE-MES-PREMUESTRA",
+    "F-PRIMAS-CANASTA-HOLDOUT-A6"
+   ],
+   "diferencia": "El bloque bonos-metales tuvo correlación 0,06 con Carril 2 y Sharpe DESC 0,54. Vale más por diversificar una cartera cargada de acciones, no por mejorar señales. La cartera V4 previa mezclaba muchas más familias.",
+   "fuente": "E:/EdgeLab-sistema/docs/research/fabrica_frecuente_prop_v4_20261206/RESULTADO.md; pesos y topes SUPUESTO",
+   "prob_exito": 0.45
+  },
+  {
+   "id": 87,
+   "nombre": "CRIPTO_TRES_ESTADOS (neutral, carry y caja)",
+   "tipo": "COMBINACION_MISMO_NIVEL",
+   "regla": "Cada domingo 20:00 UTC, top 30 líquido vigente: D = desvío transversal del funding de 7 días; F = funding anualizado medio BTC/ETH. Si D ≥ mediana de 52 semanas: 100% del riesgo a CRIPTO_COMBO. Si no, y F > T-bill+5 puntos: BTC/ETH contado comprado y perpetuo vendido, igual nocional, hasta F<T-bill+1. Si no: T-bill. Combo pausado no abre; cierra posiciones. Costo carry 30 pb ida y vuelta. Control: combo siempre activo.",
+   "mecanismo": "En dispersión alta pagan operadores que persiguen monedas. Con funding alto, compradores apalancados pagan alquiler al cubierto. Sin demanda de apalancamiento, ninguna prima justifica quedarse invertido.",
+   "datos": "Binance 15m/4h, funding, universo con altas y bajas, contado BTC/ETH, T-bill",
+   "ops_mes": 20,
+   "stop_atr": 0,
+   "vehiculo": "CAPITAL_PROPIO",
+   "antecedentes": [
+    "F-CRIPTO-COMBO-HOLDOUT-A5",
+    "F-CRIPTO-ID44-DISPERSION-FUNDING",
+    "F-CRIPTO-FUNDING-CARRY-PIT"
+   ],
+   "diferencia": "ID44 cambiaba a tendencia direccional; acá cambia a carry cubierto. El carry refutado ordenaba perpetuos entre sí, sin contado. El conjunto usa capital ocioso, pero suma riesgo de plataforma, margen y ejecución de cuatro patas.",
+   "fuente": "FACTORES_B.txt y CATALOGO_62_RESULTADO.md. SUPUESTO: beneficio del tercer estado y rentabilidad actual del carry",
+   "prob_exito": 0.33
+  }
+ ],
+ "entradas": [
+  {
+   "nombre": "Retroceso límite de 0,25 U bajo la apertura (vara de referencia)",
+   "regla": "Notación común a todas las fichas: se escribe el lado L = largo (el corto es el espejo); la señal swing fija L antes de la sesión; O = open de la vela M1 09:30 NY; salida por defecto al close de 15:55; entrada a mercado = open de la M1 siguiente al disparo; límite = llena sólo si el precio atraviesa un tick. Regla: U = desvío de (close 15:55 - open 09:30) en las 120 sesiones previas. Límite de compra en O - 0,25·U, vigente 09:30-12:00; salida 15:55; la versión medida no tiene stop.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Con IBS<0,10 y fill atraviesa: DESC bruto 0,278, costo 0,059, neto 0,219 R (n 622); REP neto 0,215 R (p 0,052). Pareado contra entrar 09:30: DESC +0,036 (p 0,002), REP +0,026 (p 0,19). En días sin señal -0,105 R. Entra en 631 de 806 días con señal.",
+   "por_que_fallo": "POCOS_DATOS",
+   "sirve_con": "IBS bajo y otras señales de reversión en índices. No es una entrada perdida: es la vara contra la que debe medirse cualquier otra de esta lista, en diferencia pareada por día con señal (0 si no dispara). No usar con señales de impulso: en T y RQ5 el retroceso sufrió selección adversa.",
+   "disparos_por_dia": 0.78,
+   "antecedentes": [
+    "F-IBS-RETROCESO-FILL-REAL (docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md)",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION (docs/research/ibs_lente_direccional_20261217/RESULTADO.md)",
+    "F-ENTRADA-RETROCESO-SELECCION-ADVERSA (caida_2026_20261125/RESULTADO_EXP7_ESTABILIZADORES.md)",
+    "F-IBS-RETROCESO-NO-EMD (no transfiere a EMD)"
+   ]
+  },
+  {
+   "nombre": "Primera vela M5 a favor tras una en contra",
+   "regla": "Velas M5 desde 09:30. Disparo: primera vela k (close_k > open_k) cuya anterior k-1 cumple close < open; compra al open de la M1 siguiente al cierre de k; ventana hasta 12:00; salida 15:55. Definición propuesta: el resultado leído sólo nombra VELA_A_FAVOR_TRAS_CONTRA y no da la regla exacta.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Sobre IBS: DESC +0,035 R por día contra entrar 09:30 (p 0,004, q 0,041); REP -0,028 (p 0,98). Absoluto neto DESC 0,177 / REP 0,103 R. Entra los 806 de 806 días.",
+   "por_que_fallo": "OTRO",
+   "sirve_con": "Señal de reversión, como confirmación de pausa antes de entrar cuando el retroceso límite no llena. Probabilidad baja: la mejora de DESC no repitió en REP, igual que esperar 09:45 y el precio medio.",
+   "disparos_por_dia": 1,
+   "antecedentes": [
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION (ibs_lente_direccional_20261217/RESULTADO.md): VELA_A_FAVOR_TRAS_CONTRA, ESPERA_0945, PRECIO_MEDIO"
+   ]
+  },
+  {
+   "nombre": "Barrida del mínimo del día previo y reclamo (ruptura falsa)",
+   "regla": "PDL = mínimo 09:30-16:00 de la sesión previa (mismo contrato, sin cruzar roll). Entre 09:30 y 12:00 una M1 hace low < PDL; dentro de las 15 velas siguientes la primera M1 con close > PDL dispara compra. Stop = mínimo de la barrida - 0,02·ATR20 diario; salida 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Ruptura falsa intradía (NQ, S&P, Dow, DAX 2012-2026): bruto -0,05 / +0,07 / +0,14 / -0,17 R por tramo; neto DESC -0,81 (stop corto y spread CFD). Sobre IBS, 'recuperar el mínimo previo' rindió -0,123 R por día contra entrar 09:30 (457 días). Frecuencia sin filtro: estimada.",
+   "por_que_fallo": "SIN_BRUTO",
+   "sirve_con": "Sólo señales de reversión, y con advertencia fuerte: en la lente IBS comprar al recuperar el mínimo llegó tarde y destruyó señal (la definición exacta de esa variante no está en el resultado leído). Distinto sería comprar con límite bajo PDL sin esperar el reclamo (no medido).",
+   "disparos_por_dia": 0.3,
+   "antecedentes": [
+    "F-GAP-Y-RUPTURA-PREVIO-M1 (m1_intradia_20261114/RESULTADO_LOTE2.md)",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION: RECUPERA_MINIMO_PREVIO"
+   ]
+  },
+  {
+   "nombre": "Barrida del rango previo a la sesión regular (pre-rango 08:12 o noche) y vuelta",
+   "regla": "H,L = máximo y mínimo de 08:12-09:12 NY. Después de 09:12 y hasta 12:00, primera M1 con low < L; disparo en la primera M1 posterior (o la misma) con close > L; compra; objetivo H; stop = mínimo de la barrida; salida 15:55. La geometría de stop y objetivo es propuesta; el factor sólo describe barrido y vuelta al extremo opuesto.",
+   "caracter": "REVERSION",
+   "resultado_sola": "8 índices M1 2012-2026: bruto -0,03 / +0,02 / +0,04 / -0,02 R por tramo (n 1.800-7.900), cerca de 0; doble toque en 63 % de las sesiones. Variante asiática TJR en NQ: -0,265 R neto (n 1.977), traducción sin paridad verificada. Frecuencia: estimada.",
+   "por_que_fallo": "SIN_BRUTO",
+   "sirve_con": "Reversión diaria (IBS) o señales que se cobran de noche (PRE_FOMC, C2_VZ), usando el rango asiático como L-H y la barrida en Londres (variante no medida). Probabilidad baja.",
+   "disparos_por_dia": 0.5,
+   "antecedentes": [
+    "F-PRERANGO-0812 (m1_intradia_20261114/RESULTADO.md)",
+    "F-ATH-LOTE2-REFUTADAS (ath_plantillas_20261209/RESULTADO_LOTE2.md)",
+    "F-FILTRO-PICOS-NO-AGREGA: esperar un barrido no superó a esperar sin barrido (filtro_picos_20261118/RESULTADO.md)",
+    "Catálogo ID32 (reversión en apertura de Londres): no pasa DESC"
+   ]
+  },
+  {
+   "nombre": "Retroceso al VWAP en día de tendencia (RQ6)",
+   "regla": "VWAP desde 09:30 con (H+L+C)/3 y volumen M1. Día de tendencia a la hora t>=10:00: (close - O) >= 0,25·ATR20 y al menos 80 % de los cierres M1 desde 09:30 sobre el VWAP. Disparo: primera M1 con low <= VWAP y close > VWAP; compra; stop VWAP - 0,15·ATR20; salida 15:55. Umbrales propuestos: la regla exacta de RQ6 está en su pre-registro, que no leí.",
+   "caracter": "CONTINUACION",
+   "resultado_sola": "ES+NQ+YM DESC 2006-2025: bruto +0,054 R (p 0,001, n 6.668, 70 % de años), fricción 0,08, neto -0,029; con filtro de fricción operable +0,036. Parejo en los tres índices (+0,067 / +0,055 / +0,041).",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Cualquier lado fijado por swing: si la señal ya paga la operación, sólo importa la mejora de precio contra entrar 10:00. Más coherente con señales de impulso o el lado SOM/Franklin; con IBS probarlo pareado contra el retroceso de 0,25 U.",
+   "disparos_por_dia": 0.38,
+   "antecedentes": [
+    "F-ROBOQUANT-BRUTO-SIN-NETO (roboquant_20261118/RESULTADO.md)",
+    "F-CONFLUENCIA-MISMA-INFORMACION (RQ6 redunda con otras señales de momentum)",
+    "F-REELS-20261108: mecha en VWAP con salida EMA9, neto -0,19 R"
+   ]
+  },
+  {
+   "nombre": "Extensión a -3 desvíos del VWAP con objetivo VWAP",
+   "regla": "VWAP desde 09:30 NY y σ = desvío ponderado por volumen del precio típico alrededor del VWAP. Primera M1 con close < VWAP - 3σ (desde las 10:00, hora propuesta) dispara compra; objetivo VWAP vigente en cada vela; stop = mínimo extremo - 0,5σ; salida 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "8 índices: bruto DESC +0,161 R contra +0,085 en banda 2 (t 4,5); 2025-08 a 2026-09 +0,16 a +0,24; 2020-2023 -0,03 a -0,06; 2024 a 2025-07 cerca de 0. Neto DESC negativo (CFD); reciente Nasdaq +0,13, Dow +0,11, DAX +0,14, S&P -0,05. Frecuencia: estimada.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Reversión (IBS, prima de volatilidad del Nasdaq): sólo la banda del lado L. Es de régimen (hoy a favor), y nunca se midió en futuros reales ni condicionada a una señal diaria. Dispara poco: usarla como segundo intento además del límite de 0,25 U.",
+   "disparos_por_dia": 0.15,
+   "antecedentes": [
+    "F-VWAP-BANDA3-REVERSION (m1_intradia_20261114/RESULTADO.md)"
+   ]
+  },
+  {
+   "nombre": "Reclamo del VWAP desde abajo",
+   "regla": "VWAP desde 09:30. Condición: al menos 15 cierres M1 consecutivos con close < VWAP. Disparo: primera M1 con close > VWAP, ventana 09:45-14:00; compra; stop = mínimo de las 15 velas previas; salida 15:55. Definición propuesta.",
+   "caracter": "CONTINUACION",
+   "resultado_sola": "Como regla propia (W de FundedSync, cruce de VWAP, 60-110 operaciones al mes) neto cerca de 0 o negativo 2012-2026; la salida por recruce de VWAP regala la ganancia frente a mantener al cierre. Bruto de esta definición exacta: no medido.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Señal de reversión: confirma que el día dejó de caer sin comprar en máximos. Riesgo de que llegue tarde como 'recuperar el mínimo previo'; medir pareado contra 09:30. Usar sólo para entrar, no para salir.",
+   "disparos_por_dia": 1.2,
+   "antecedentes": [
+    "F-FUNDEDSYNC-SIN-VENTAJA",
+    "F-SALIDA-TECNICA-REGALA-LA-GANANCIA",
+    "F-ORB-CONSOL-VWAP-PREV-RANGE (VWAP alineado como filtro)"
+   ]
+  },
+  {
+   "nombre": "Fade de un impulso intradía fuerte en contra del lado",
+   "regla": "Aproximación propia a D3_20 (la definición del repo no la leí): B = close M1; A = máximo de las 20 M1 previas; D = A - B. Impulso si D >= percentil 60 de los D de la misma hora en 60 sesiones. Disparo: primera M1 posterior con close > high de la anterior; compra; objetivo A (B + 1,0·D); stop B - 0,5·D; máximo hasta 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Visor LUX-IMB en NQ: bruto +0,02 a +0,11 R en 21 de 21 celdas DESC 2006-2022; REP confirma z0 stop 0,2 (+0,053, p 1e-5) y z1 stop 0,35 (+0,076). Neto negativo por fricción (ensanchar el stop baja el bruto a la par). Zonas en el 25 % inicial suman +0,03. Frecuencia: estimada.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Reversión diaria en índices: con el lado ya fijado, comprar el impulso bajista intradía en vez de la apertura. La fricción se paga una sola vez por señal. Es la reversión bruta más larga y estable del inventario.",
+   "disparos_por_dia": 1.5,
+   "antecedentes": [
+    "F-LUXIMB-A5-REVERSION-BRUTA",
+    "F-LUXIMB-A5-REVERSION-BRUTA-B",
+    "F-LUXIMB-ZONAS-VS-CONTROL-B",
+    "F-LUXIMB-EJECUCION-TIMING (no rediseñar stop y objetivo)"
+   ]
+  },
+  {
+   "nombre": "Caja tras impulso: entrar después del cierre de vuelta, lejos del VWAP",
+   "regla": "Impulso A->B bajista (como en la ficha de fade); caja = rango de consolidación en B; el precio rompe la caja a favor del impulso (close < piso), regresa y la entrada es DESPUES: primera M1 que cierra de vuelta por encima del borde interno, con precio <= VWAP - 1 desvío; objetivo 50 % de A-B; stop en el extremo. El tamaño de la caja (W) y la espera (e) están en el módulo luximb_amarilla_r2, que no leí.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Control sin zonas, filtro VWAP lejos a favor: bruto +0,08 a +0,21 R, neto +0,07 a +0,20, t 4,2-4,9 sobre el p95 del nulo (4,02), fricción 0,014, pero n 76-114 entre 14.166 celdas exploradas. Misma forma (DESPUES) repetida en los cuatro cortes.",
+   "por_que_fallo": "POCOS_DATOS",
+   "sirve_con": "Reversión diaria: es la versión estricta del fallo de ruptura. Frecuencia demasiado baja para ser pata; serviría como entrada preferida cuando aparece, con respaldo en la apertura o el límite si no. Probabilidad baja.",
+   "disparos_por_dia": 0.03,
+   "antecedentes": [
+    "F-AMARILLA-DESPUES-VWAP-LEJOS (luximb_amarilla_20261111/r2/EXPLORACION.md)",
+    "F-LUXIMB-AMARILLA-B (las celdas netas positivas son menos que las esperables por azar)"
+   ]
+  },
+  {
+   "nombre": "Fallo de ruptura del Initial Balance",
+   "regla": "IB = máximo y mínimo 09:30-10:30 (una hora, supuesto). Después de 10:30 una vela M5 completa cierra bajo IBL; disparo en la primera M5 posterior que cierra de nuevo sobre IBL; compra; stop = mínimo de la excursión; objetivo punto medio del IB; salida 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "V4 'ruptura fallida' NQ/ES/YM DESC: bruto +0,021 R (EE 0,025, n 2.735, 65 % de años), neto operable -0,053. El fade simple del primer rechazo del borde pierde -0,128 bruto.",
+   "por_que_fallo": "SIN_BRUTO",
+   "sirve_con": "Reversión (IBS) con lado largo: exige el fallo confirmado y no el toque del borde. No comprar el mero toque del IBL: está medido que no defiende. Probabilidad baja.",
+   "disparos_por_dia": 0.15,
+   "antecedentes": [
+    "F-IB-MADONNA-NO-DEFIENDE (ib_madonna_20261118/RESULTADO.md)",
+    "Catálogo ID53 (defensa fallida de la primera hora): no pasa DESC"
+   ]
+  },
+  {
+   "nombre": "Aceptación fuera del Initial Balance y continuación",
+   "regla": "IB = 09:30-10:30. Disparo: dos velas M5 completas consecutivas con close > IBH (criterio de aceptación propuesto); compra; stop punto medio del IB; salida 15:55.",
+   "caracter": "RUPTURA",
+   "resultado_sola": "V3 NQ/ES/YM DESC 2006-2025: bruto +0,044 R (EE 0,018, n 4.265, 60 % de años), neto operable -0,002; p 0,0073 contra umbral BH 0,0063.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Sólo señales de impulso (Donchian diario en oro, severidad Z, lado SOM). No usar con IBS: las rupturas destruyen la reversión.",
+   "disparos_por_dia": 0.25,
+   "antecedentes": [
+    "F-IB-MADONNA-NO-DEFIENDE (V3)",
+    "F-FILTRO-PICOS-NO-AGREGA: en IBV3 esperar siempre empeora",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION"
+   ]
+  },
+  {
+   "nombre": "ORB de 5 minutos (Zarattini-Aziz)",
+   "regla": "Vela 09:30-09:35. Si close > open, compra al open de 09:35; stop = mínimo de esa vela; salida 15:55. Geometría según la publicación; la exacta del repo no la leí.",
+   "caracter": "RUPTURA",
+   "resultado_sola": "NQ/ES/YM más EMD/RTY, holdout A5 ya abierto (n 10.082): bruto +0,073 R (p 0,009 contra nivel 0,0036, no confirmada); neto negativo en todo instrumento y época.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Como confirmación de dirección para señales de impulso: entrar sólo si la primera vela acompaña al lado swing. Con IBS no (ruptura de apertura 15 y 30 min restó 0,08-0,12 R por día).",
+   "disparos_por_dia": 0.5,
+   "antecedentes": [
+    "F-ORB5-BRUTO-ESTABLE",
+    "F-ORB30-RR1-Y-EUROPA-REFUTADOS",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION"
+   ]
+  },
+  {
+   "nombre": "Ruptura de OR30, consolidación estrecha y VWAP alineado",
+   "regla": "OR = 09:30-10:00 (en CL, 6E y GC, la apertura propia del piso; supuesto). Tras un close M5 sobre ORH, esperar >= 3 velas M5 en una caja de alto < 0,35·ATR20 y < 0,60 del alto del OR (umbral leído como ATR20 del OR, verificar), con precio sobre VWAP; compra stop sobre la caja; stop bajo la caja; salida al cierre.",
+   "caracter": "RUPTURA",
+   "resultado_sola": "DESC A5 (112.366 eventos, 155 celdas): CL OR30_CONSOL+VWAP n 76, neto +0,178 R, t 2,36, fricción 0,030; t ajustado 1,25.",
+   "por_que_fallo": "POCOS_DATOS",
+   "sirve_con": "Señales de impulso en crudo, euro u oro. Sirve como forma de entrar en ruptura con stop corto pero no diminuto. Celda elegida entre 155: probabilidad baja.",
+   "disparos_por_dia": 0.02,
+   "antecedentes": [
+    "F-ORB-CONSOL-VWAP-PREV-RANGE (docs/research/tablas/ORB-V3-MEC/EXPLORACION.md)",
+    "F-RUPTURA-TARDE-MEDIODIA-NO (compresión de almuerzo sin bruto)",
+    "F-SQX-CATALOGO-NO"
+   ]
+  },
+  {
+   "nombre": "ORB 30 con primer retroceso a la EMA20 de 2 minutos",
+   "regla": "OR 09:30-10:00. Tras el primer close M2 sobre ORH, primera vela M2 posterior cuyo low <= EMA20(M2, continua entre sesiones); compra en la vela de entrada; stop = ORL; objetivo 1R; salida 15:55.",
+   "caracter": "CONTINUACION",
+   "resultado_sola": "NQ: +0,013 a +0,023 R neto (2023-2026), +0,04 a +0,075 en futuros jul-mar; ningún IC90 excluye 0. ES no. En 8 índices 2012-2026 el ORB con retroceso dio bruto cerca de 0 o negativo.",
+   "por_que_fallo": "SIN_BRUTO",
+   "sirve_con": "Señal de impulso en NQ solamente. Probabilidad muy baja: la prueba grande (unas 20 mil operaciones por variante) lo refutó.",
+   "disparos_por_dia": 0.3,
+   "antecedentes": [
+    "F-ORB-EMA20-NQ-STOP-OPUESTO (estrategias_scrapeadas_20261108/RESULTADO_DESC.md)",
+    "m1_intradia_20261114/RESULTADO.md (refutación ORB)"
+   ]
+  },
+  {
+   "nombre": "Banda de ruido desde la apertura (RQ5, Zarattini)",
+   "regla": "Para cada minuto m: s(m) = media de |close(m)/O - 1| en las 14 sesiones previas. Banda superior = max(O, cierre previo)·(1 + s(m)). En cada :00 y :30 desde 10:00, si close > banda, compra; salida si close < max(banda, VWAP) en un punto de control, o 15:55. Versión publicada; la variante 'temprana' del repo puede diferir (no leída).",
+   "caracter": "CONTINUACION",
+   "resultado_sola": "ES+NQ+YM DESC 2006-2025: bruto +0,062 R (p 0,001, n 5.683, 70 % de años; bruto 2006-2011 +0,061), fricción 0,07, neto -0,011; operable +0,035.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Señales de impulso: entra sólo cuando el día confirma fuera de lo normal. FM2 (banda ATR desde la apertura, bruto +0,057) es la misma familia y no se lista aparte.",
+   "disparos_por_dia": 0.33,
+   "antecedentes": [
+    "F-ROBOQUANT-BRUTO-SIN-NETO (roboquant_20261118/RESULTADO.md)",
+    "F-FLUJOS-MACRO-C1 (flujos_macro_20261119/RESULTADO.md)",
+    "F-CONFLUENCIA-MISMA-INFORMACION"
+   ]
+  },
+  {
+   "nombre": "Franklin: sobre máximo de Londres y VWAP a las 10:00",
+   "regla": "A las 10:00 NY, si close > máximo de 03:00-09:30 y close > VWAP de sesión, compra; stop = mínimo de 09:30-10:00; salida al cierre.",
+   "caracter": "RUPTURA",
+   "resultado_sola": "2020 a 2026-09: NQ +0,10 R neto (p 0,018), ES +0,12 (p 0,037); 2012-2019 -0,05 / -0,14; RTY y YM no replican. Holdout propio NO_CONCLUYENTE a favor (+0,27, n 28). Como filtro de T: +11,9 pts (p 0,012).",
+   "por_que_fallo": "OTRO",
+   "sirve_con": "Señales de impulso o como confirmación de lado en NQ/ES en el régimen actual. No con IBS. Falló la prueba por régimen y BH sobre 18, no por costo.",
+   "disparos_por_dia": 0.2,
+   "antecedentes": [
+    "F-FRANKLIN-NY-LONDRES-VWAP (reels_20261116/RESULTADO.md)",
+    "F-FRANKLIN-OTROS-INDICES",
+    "F-NQ-LARGOS-APERTURA-A5"
+   ]
+  },
+  {
+   "nombre": "Ruptura del rango de 24 horas en la apertura de Nueva York",
+   "regla": "Velas H1. Entre 9 y 11 ET, close H1 > máximo de las 24 velas H1 previas: compra; stop 1,5·ATR20, objetivo 3·ATR20, máximo 24 velas (así está declarada la celda; que ATR20 sea de H1 es supuesto). Para prop: recortar la salida a 15:55 (cambio no medido).",
+   "caracter": "RUPTURA",
+   "resultado_sola": "DESC 2006-2026: contraste contra comprar a la misma hora sin ruptura +0,104 R ES (t 1,74), +0,133 YM (t 2,25), +0,169 NQ; neto por operación -0,019 ES, +0,055 YM, +0,096 NQ; bruto +0,125 a +0,214.",
+   "por_que_fallo": "COSTO",
+   "sirve_con": "Señales de impulso en índices: usar como filtro de 'entrar sólo si rompe', que es donde está la información (0,1-0,2 R). Contradice la reversión diaria.",
+   "disparos_por_dia": 0.22,
+   "antecedentes": [
+    "F-NYO-RUPTURA-INFORMA-NO-PAGA (nyo_ruptura_20261203/RESULTADO.md)"
+   ]
+  },
+  {
+   "nombre": "Gap de apertura en contra del lado: comprar hacia el relleno",
+   "regla": "C_prev = close 16:00 previo (mismo contrato). Si O <= C_prev - 0,25·ATR20, compra al open de 09:31; objetivo C_prev; stop O - 0,5·ATR20; salida 15:55. Umbrales propuestos.",
+   "caracter": "EVENTO",
+   "resultado_sola": "Relleno de gap sin lado externo (NQ, S&P, Dow, DAX 2012-2026): bruto entre -0,13 y +0,14 R sin signo estable (chico, medio y grande); neto DESC -0,07 a -0,28. 'Gap a favor' sobre IBS restó -0,093 R por día.",
+   "por_que_fallo": "SIN_LADO",
+   "sirve_con": "IBS bajo y prima de volatilidad del Nasdaq: el gap bajista tras la señal es una mejora de precio gratis. El gap en contra condicionado a una señal diaria no está medido en lo leído.",
+   "disparos_por_dia": 0.2,
+   "antecedentes": [
+    "F-GAP-Y-RUPTURA-PREVIO-M1 (m1_intradia_20261114/RESULTADO_LOTE2.md)",
+    "F-LENTE-TENDENCIA-ROMPE-REVERSION: GAP_A_FAVOR",
+    "F-REELS-20261108 (continuación de gap refutada, -0,149 R)"
+   ]
+  },
+  {
+   "nombre": "Límite en zona de hueco de precio (FVG / ZONAS_GAPS en M15)",
+   "regla": "Aproximación propuesta, no es la celda M1_c0_o0_m1_e11 del repo: en M15, si low(i) > high(i-2), zona = [high(i-2), low(i)]. Desde la vela i+1, límite de compra en low(i), stop bajo high(i-2) - 0,05·ATR20, vigente 8 velas M15, salida 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "NQ M15: DESC +0,10, REP +0,112 R (n 651, p 0,05), holdout A5 ya abierto -0,001 (n 670). Con una vela de latencia -0,148 R; no transfiere a ES ni YM.",
+   "por_que_fallo": "OTRO",
+   "sirve_con": "Retroceso dentro de una señal de impulso o de continuación diaria. Probabilidad muy baja: no sostuvo fuera de muestra y depende del fill inmediato.",
+   "disparos_por_dia": 0.4,
+   "antecedentes": [
+    "F-ZGAP-MACRO-M15-NQ",
+    "F-ZGAP-M15-HOLDOUT-A5-ABIERTO",
+    "F-LUXIMB-RETROCESO-EN-SECUENCIA (retroceso límite a zona, 0/54)"
+   ]
+  },
+  {
+   "nombre": "Límite en el primer regreso a un racimo de volumen",
+   "regla": "Aproximación propuesta (la definición U1/aVolCluster usa barras por ticks y no la leí): racimo = 3 o más M1 dentro de 15 minutos con volumen >= percentil 95 del mismo minuto en 20 sesiones previas y rango conjunto <= 0,08·ATR20. Con precio ya alejado >= 0,15·ATR20 por encima, límite de compra en el borde superior al primer regreso; stop 0,15·ATR20 bajo el borde inferior; salida 15:55.",
+   "caracter": "REVERSION",
+   "resultado_sola": "Familia U1 (zonas y grillas): +0,013 R por sesión, 5/5 sub-bloques, p de selección 0,0099; holdout exploratorio -0,011 (30 operaciones). En contra: el primer regreso a un nivel o cluster no rebota (fade pasivo -0,101 R neto, bruto -0,02).",
+   "por_que_fallo": "POCOS_DATOS",
+   "sirve_con": "Reversión diaria como punto de compra más barato. Probabilidad baja: las zonas de actividad HFT defienden menos que un nivel cualquiera, y la orden límite paga selección adversa (cerca de 0,07 R en caminata al azar).",
+   "disparos_por_dia": 1,
+   "antecedentes": [
+    "F-U1-BAJA-FRECUENCIA",
+    "F-OP1-FADE-NIVEL-LIMPIO",
+    "F-REBOTE-NIVEL-SESION-B",
+    "F-HFT-ZONAS-NO-SON-SOPORTE",
+    "F-SELECCION-ADVERSA-PASIVA"
+   ]
+  }
+ ],
+ "critica": {
+  "aprobadas": [
+   {
+    "id": 32,
+    "puesto": 1,
+    "prob_exito": 0.25,
+    "motivo": "Mejor idea nueva: flujo obligado, dos lados (también vende índices), paper con regla exacta y datos en casa. Nunca se midió la señal diaria por umbral; INST1 sólo miró fin de mes.",
+    "correccion": "Prueba primaria: los 4 índices como una canasta; ZN/ZB aparte, porque su costo medido en el motor es 0,12-0,13 ATR. S se toma con el desvío ANTES de reiniciar, retornos hasta 15:59 y roll ajustado. Controles: signo del retorno de 1 y 5 días de ES-ZN, y excluir días con IBS<0,10. Informar compras y ventas por separado, 2022-2026 aparte, y el corte T-4 a T con rebote (reemplaza a la 2).",
+    "lote": "REBALANCEO_60_40",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 18,
+    "puesto": 2,
+    "prob_exito": 0.2,
+    "motivo": "Fecha y hora exactas, mecanismo de liquidación AM, incluye pata vendida. Unos 16-18 pb brutos publicados contra 3-5 de costo. INST2 probó el ciclo de varios días, no esta ventana. Muy barata de medir.",
+    "correccion": "Son 12 fechas por año con índices muy correlacionados, no 8 pruebas al mes: agrupar por fecha. Dos pruebas separadas (noche comprada, mañana vendida). Sólo ES, NQ, YM, RTY. Leer 2022-2026 aparte, porque el paper termina en 2021. Trimestrales con el contrato ya rolado y sin sesión de empalme. Pata de canasta por frecuencia.",
+    "lote": "CALENDARIO_PRIMAS",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 34,
+    "puesto": 3,
+    "prob_exito": 0.2,
+    "motivo": "Información externa al precio, la clase que sí dio señal. El residuo quita la caída del día, defecto de los filtros de VIX, y vale para cinco mercados. Riesgo: el nivel de implícita alta solo no pagó.",
+    "correccion": "El VIX cierra 16:15: medir el retorno del futuro hasta 16:14, no 15:59, o el residuo es sólo desfase horario. Regresión con sesiones previas continuas, no sólo días DESC. Primaria: canasta de 4 índices; GC aparte. Control: días con igual retorno y residuo normal, y repetir sin IBS<0,10. La franja IBS 0,10-0,30 queda como corte descriptivo.",
+    "lote": "MIEDO_OPCIONES",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 35,
+    "puesto": 4,
+    "prob_exito": 0.18,
+    "motivo": "Paper revisado con ventana exacta. La prueba negativa compró el día entero, incluido el dato, y sin condicionar. Aquí se sale antes de publicar; el bruto publicado supera el costo de índices.",
+    "correccion": "Frecuencia real: 1,5-2 noches por mes, no 8 operaciones independientes. Empezar con empleo e ISM (el PIB exige fechas de BEA); CPI fuera de la primaria. Horas históricas. Placebo principal: noches sin dato con el VIX igualmente subido. Excluir vísperas de FOMC para no recontar esa pata. Agrupar por noche.",
+    "lote": "CALENDARIO_PRIMAS",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 73,
+    "puesto": 5,
+    "prob_exito": 0.3,
+    "motivo": "Lleva a formato prop la canasta swing con mejor respaldo. IBS partido por sesión no perdió nada y el mapa de tramos la deja sin medir. No es una pata nueva: es volver ejecutable lo que hay.",
+    "correccion": "Medir primero cuánto agrega sobre IBS por sesión solo: ésa es la pregunta. Cambio de mes por sesión ya dio +0,006 R. Control de igual exposición, mostrar 2018-2026 aparte porque varias reglas se apagaron, y costo por cada sesión reabierta. Excluir empalmes. Tope de 1 R diario entre índices.",
+    "lote": "CANASTAS_CONGELADAS",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 72,
+    "puesto": 6,
+    "prob_exito": 0.3,
+    "motivo": "Casi todo está medido: IBS, C2_VZ y prima juntas dan 10 días por mes y Sharpe 0,74. Es la forma con más potencia de confirmar la familia; aporte nuevo limitado a FOMC y bonos.",
+    "correccion": "Vara: superar 0,74 en los mismos meses, no cero. Los bonos entran sólo si la 60 baja su costo: su sesión ya dio +0,024 R neto con 0,13 de costo. Usar calendario FOMC corregido (K73) y pesos iguales sin optimizar. Informar desde 2022, donde IBS deja +0,025 R.",
+    "lote": "CANASTAS_CONGELADAS",
+    "esfuerzo": "FICHA_YA"
+   },
+   {
+    "id": 33,
+    "puesto": 7,
+    "prob_exito": 0.13,
+    "motivo": "Los índices ya se midieron en prima_iv_sesion_20261221: quintil alto +0,016 R, p 0,36. Vale repetir por un defecto escrito allí: varianza calculada sólo con cierres DESC. Suma oro y 2008-2010 como años no vistos.",
+    "correccion": "Declararla reintento del control flojo, no idea nueva. Único cambio: varianza de 20 sesiones y percentil sobre serie diaria continua. Primaria: VXN sobre NQ y ES. Leer 2008-2010 aparte, como prueba de la prima QQQ. GC con GVZ separado. Si vuelve a salir plano, bajar la confianza de F-PRIMA-NASDAQ-SESION.",
+    "lote": "MIEDO_OPCIONES",
+    "esfuerzo": "FICHA_YA"
+   },
+   {
+    "id": 60,
+    "puesto": 8,
+    "prob_exito": 0.2,
+    "motivo": "La sesión entera ya dio bruto +0,153 ATR, placebo 0,037 y +0,25 neto en la última época; la mata un costo de 0,13. Lo único por atacar es la ejecución, y esta idea lo hace.",
+    "correccion": "Simplificar a tres variantes: mercado 18:05 (base ya medida), todo límite sin respaldo, y límite con respaldo 13:00. Al límite cobrarle comisión sin spread ni deslizamiento, llenado sólo si atraviesa. Costo de la pata a mercado: 0,12-0,13 ATR, no 0,085. Son 2 días por mes: pata de canasta; confirma sólo hacia adelante.",
+    "lote": "LIMITE_CON_RESPALDO",
+    "esfuerzo": "MOTOR_NUEVO"
+   },
+   {
+    "id": 57,
+    "puesto": 9,
+    "prob_exito": 0.16,
+    "motivo": "C2_VZ tiene bruto conocido y chico, 0,07 ATR, del cual el costo se lleva la mitad o más. Mejorar el precio de entrada ataca justo eso. Comparte código con 60 y 50.",
+    "correccion": "Salida principal 16:35: la sesión entera rinde +0,038 R y es la mejor base; 09:25 queda secundaria. Aplicar la misma orden a los días de prima QQQ (reemplaza a la 55). Comparar por día con señal, contando los días sin llenado, contra 18:05 a mercado. Roll ajustado de noche.",
+    "lote": "LIMITE_CON_RESPALDO",
+    "esfuerzo": "MOTOR_NUEVO"
+   },
+   {
+    "id": 86,
+    "puesto": 10,
+    "prob_exito": 0.33,
+    "motivo": "Une dos series congeladas con correlación 0,06 y mecanismos distintos: Carril 2 y momentum de bonos-metales. Mejora probable por diversificación, no por señal nueva. Vehículo: prop swing o capital propio.",
+    "correccion": "Sacar el bloque de Tesoros a fin de mes: no está confirmado y duplica ZN/ZB. Dos bloques a riesgo igual, sin tope de 45 %, que con dos no cierra. La familia de bonos-metales se eligió entre varias de la V4: descontar esa selección. Futuros o ETF, no CFD por la financiación nocturna.",
+    "lote": "CANASTAS_CONGELADAS",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 10,
+    "puesto": 11,
+    "prob_exito": 0.14,
+    "motivo": "Mecanismo real, con dosis-respuesta t 3,0-3,5. El costo fijo en puntos dividido por precios viejos infló los 4,2 pb. Ojo: FF1 con costo actual ya figura cerrado por falta de potencia.",
+    "correccion": "Sólo vale si suma potencia: 4 índices, cola extrema y toda la historia DESC con fricción relativa actual constante, además de 2022-2026. Agrupar por día. Medir spread real de 15:30-16:00. Una sola primaria (quintil alto, stop 0,35 ATR). Si el bruto 2022-2026 queda bajo 2 veces el costo, cerrar la familia.",
+    "lote": "CIERRE_FORZADO",
+    "esfuerzo": "FICHA_YA"
+   },
+   {
+    "id": 11,
+    "puesto": 12,
+    "prob_exito": 0.12,
+    "motivo": "Es la condición que predice el paper: gamma negativa junto con día grande, justo al cierre. El GEX sólo falló a la mañana. Datos 2011-2025 listos; reutiliza los eventos de la 10.",
+    "correccion": "Correr sólo si la 10 conserva bruto positivo. Usar el mismo umbral de día grande que la 10, no 0,5 ATR nuevo. La prueba es la diferencia entre GEX negativo y positivo con igual tamaño de movimiento. Interés abierto de la foto D-1 y strikes múltiplos de 0,5. En vivo requiere cadena diaria.",
+    "lote": "CIERRE_FORZADO",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 6,
+    "puesto": 13,
+    "prob_exito": 0.35,
+    "motivo": "Pata realmente distinta, con pagador claro. Lo refutado ordenaba perpetuos entre sí, sin contado. Más que ventaja, es una renta: la duda es cuánto queda hoy sobre la tasa y el riesgo de plataforma.",
+    "correccion": "Contar primero, sin P&L, qué fracción del tiempo 2024-2026 el funding superó T-bill+5 puntos; si es menos de 15 %, no seguir. Medir exceso sobre T-bill del capital total, incluido margen inmovilizado. Sólo BTC y ETH. Agregar base contado-perpetuo al entrar y salir, y escenario de liquidación de la pata corta.",
+    "lote": "CRIPTO_CAPITAL_PROPIO",
+    "esfuerzo": "DATO_NUEVO"
+   },
+   {
+    "id": 14,
+    "puesto": 14,
+    "prob_exito": 0.14,
+    "motivo": "Dos lados y 24 operaciones por mes; Nikkei menos ES dio t 3,36 en 2022-2026. En contra: el yen no confirmó en 2007-2014 y depende de marzo de 2020.",
+    "correccion": "Son datos ya mirados: sirve para decidir seguimiento, no como evidencia nueva. Medir S contra z2 sola y z1 sola; aprobar el compuesto sólo si gana sin sus 3 mejores meses. Resultado principal 2022-2026. Stop 0,75 ATR y exigir ganancia también en el lado vendido.",
+    "lote": "SEÑALES_NOCTURNAS",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 12,
+    "puesto": 15,
+    "prob_exito": 0.12,
+    "motivo": "El contraste contra comprar a la misma hora pasó BH; falló por fricción de 0,10-0,15 R y por tenencia de 24 horas. Stop diario y salida plana corrigen ambos defectos con motor existente.",
+    "correccion": "El riesgo es que sea comprar índices cuando suben: exigir ganancia neta y también exceso sobre la compra a la misma hora con igual retorno previo. Informar la venta simétrica. Comprobar que el bruto en puntos sobreviva al recorte a 15:55; si cae, cerrar.",
+    "lote": "PRECIO_CON_DEFECTO_CORREGIDO",
+    "esfuerzo": "FICHA_YA"
+   },
+   {
+    "id": 15,
+    "puesto": 16,
+    "prob_exito": 0.1,
+    "motivo": "Signo a favor en 3 mercados (+0,036 R) sin potencia. Ampliar a 16 futuros con una sola regla es la corrección honesta, y agrega dos lados y clases no accionarias.",
+    "correccion": "Costo por hora, no el diurno: en CL el spread de la reapertura fue 3,45 ticks contra 1,46. Ampliar la medición a los demás o entrar 18:30. Los 13 mercados nuevos son la prueba; 6E, 6B y GC ya se vieron. Agrupar por fin de semana, no por operación.",
+    "lote": "PRECIO_CON_DEFECTO_CORREGIDO",
+    "esfuerzo": "SENAL_NUEVA"
+   },
+   {
+    "id": 50,
+    "puesto": 17,
+    "prob_exito": 0.2,
+    "motivo": "La base es la mejor pata intradía del repo (+0,22 R DESC, +0,215 REP). Falta el stop para cuentas prop y ver los días no llenados. Es variante de IBS, por eso va atrás.",
+    "correccion": "Separar las dos preguntas: (a) stop de 1 ATR sobre la regla congelada; (b) respaldo de las 12:00. Decidir por R al mes y peor día, no por operación. El 62 % citado es del mismo día de la señal; en la sesión siguiente mediodía y tarde solos dan neto casi nulo.",
+    "lote": "LIMITE_CON_RESPALDO",
+    "esfuerzo": "MOTOR_NUEVO"
+   },
+   {
+    "id": 66,
+    "puesto": 18,
+    "prob_exito": 0.22,
+    "motivo": "No busca señal nueva: baja el costo de una cartera ya confirmada fuera de muestra. Mejora chica pero segura si existe. Riesgo principal: selección adversa en momentum.",
+    "correccion": "Comparar contra el re-peg pasivo de 15 minutos existente, no sólo contra mercado. Medir en pb por ajuste con las tarifas del lugar donde se opera, separando llenados y respaldos. Una sola distancia (1 desvío) y un solo plazo; sin grilla. Incluir el desbalance transitorio entre patas.",
+    "lote": "CRIPTO_CAPITAL_PROPIO",
+    "esfuerzo": "MOTOR_NUEVO"
+   },
+   {
+    "id": 81,
+    "puesto": 19,
+    "prob_exito": 0.15,
+    "motivo": "Lleva TEMPORADA, confirmada en CFD, a un futuro CME sin financiación nocturna. Agrega mercado distinto. La compresión de VIX sobre índices no estadounidenses quedó débil.",
+    "correccion": "Partir en dos: primaria sólo TEMPORADA sobre NKD; compresión aparte. Antes contar velas de NKD y spread a las 18:05; verificar que la cuenta prop admita NKD. Un mercado y pocas semanas al año: medir como pata. No usar la carpeta con holdout para ajustar nada.",
+    "lote": "SEÑALES_NOCTURNAS",
+    "esfuerzo": "FICHA_YA"
+   },
+   {
+    "id": 41,
+    "puesto": 20,
+    "prob_exito": 0.1,
+    "motivo": "El skew del Nasdaq por delta no se midió nunca y los datos están. Probablemente sea casi lo mismo que la sorpresa de miedo; por eso va última de su lote.",
+    "correccion": "Correr sólo si la 34 da señal o si la correlación entre ambos residuos es menor a 0,5. Deltas y volatilidades de la foto 16:00, strikes estándar, exigir cotizaciones válidas en ambos lados. Primaria NQ y ES. Termina en 2025: definir antes un sustituto público diario para seguirla.",
+    "lote": "MIEDO_OPCIONES",
+    "esfuerzo": "SENAL_NUEVA"
+   }
+  ],
+  "descartadas": [
+   {
+    "id": 0,
+    "motivo": "Equivalente a la 32, que usa más mercados y la sesión entera."
+   },
+   {
+    "id": 1,
+    "motivo": "FF1 con costo actual ya figura cerrado por falta de potencia. Reemplaza 10, con más mercados y cola extrema."
+   },
+   {
+    "id": 2,
+    "motivo": "INST1 y fin de trimestre no pasaron. Queda como corte de fin de mes dentro de la 32."
+   },
+   {
+    "id": 3,
+    "motivo": "Costo 0,05-0,085 ATR con stop 0,25: 0,20-0,34 R por viaje, muy sobre el bruto esperable. Reemplaza 10."
+   },
+   {
+    "id": 4,
+    "motivo": "Regla congelada: sólo falta acumular sesiones nuevas. Seguimiento, no una medición; un mercado y sin historia."
+   },
+   {
+    "id": 5,
+    "motivo": "Stop 0,2 ATR cuesta unos 0,17 R y el bruto medido fue 0,16 R. Además, negativa 2020-2023."
+   },
+   {
+    "id": 7,
+    "motivo": "El bruto era mayor en 2006-2011, no ahora; mecanismo ya cubierto por RQ5 y NQ_TR."
+   },
+   {
+    "id": 8,
+    "motivo": "No pasó su umbral, neto cero, e ID53 casi igual también falló."
+   },
+   {
+    "id": 9,
+    "motivo": "Ya medida en el mapa de tramos: sesión +0,024 R neto, Sharpe 0,11, placebo 0,037. Reemplaza 60, que ataca el costo."
+   },
+   {
+    "id": 13,
+    "motivo": "DESCOMPRESION_VIX9D por sesión ya medida: +0,073 R, p 0,15, un día por mes. Las 11 operaciones son irreales."
+   },
+   {
+    "id": 16,
+    "motivo": "Un evento por mes con divisas correlacionadas: agregar 6J no resuelve la potencia."
+   },
+   {
+    "id": 17,
+    "motivo": "Decae desde 2015 y ensanchar R no crea ventaja si el bruto en puntos es constante."
+   },
+   {
+    "id": 19,
+    "motivo": "Equivalente a la 32: misma señal, mismos fondos, menos mercados."
+   },
+   {
+    "id": 20,
+    "motivo": "Pariente de la deriva nocturna tras cierre débil, con bruto negativo 2022-2026; en bonos y crudo el costo pesa más."
+   },
+   {
+    "id": 21,
+    "motivo": "Cambio de mes por sesión dio +0,006 R; la dosis coincide con días de IBS bajo."
+   },
+   {
+    "id": 22,
+    "motivo": "Rebalanceo mensual: su mejora sobre momentum simple no se detecta con esta muestra; MVC1 ya ocupa ese lugar."
+   },
+   {
+    "id": 23,
+    "motivo": "Unos 6 pb brutos en ZN contra 4-5 de costo, 8 fechas al año."
+   },
+   {
+    "id": 24,
+    "motivo": "Efecto de 27 materias primas llevado a 16 futuros con sólo 5; mensual, sin potencia."
+   },
+   {
+    "id": 25,
+    "motivo": "Prima propia cubierta por la 33; sumar COT la complica sin respaldo intradía."
+   },
+   {
+    "id": 26,
+    "motivo": "Ocho fechas al año, tres índices casi idénticos, CFD con financiación; post-FOMC equivalente no pagó."
+   },
+   {
+    "id": 27,
+    "motivo": "Primera señal en 2013, cuatro activos por lado y rotación mensual: sin potencia posible."
+   },
+   {
+    "id": 28,
+    "motivo": "Noche contra día ya dio negativo (MRV2); los autores advierten efecto débil en futuros y cifras sin costos."
+   },
+   {
+    "id": 29,
+    "motivo": "Fuera de índices el costo es 0,14-0,24 R con ese stop. La parte de índices queda en 11."
+   },
+   {
+    "id": 30,
+    "motivo": "Filtración documentada hasta 2014, ventana de 20 minutos y deslizamiento alto: el costo la consume."
+   },
+   {
+    "id": 31,
+    "motivo": "Movimiento 0,3-0,9 pb de tasa contra dos viajes caros; subastas ya refutadas e ID28 igual."
+   },
+   {
+    "id": 36,
+    "motivo": "INST4 ya comparó la prima implícita entre los mismos índices y falló. Reemplaza 34."
+   },
+   {
+    "id": 37,
+    "motivo": "VIX1D desde 2022 deja unos dos años DESC: sin potencia. Seguir en papel si la 34 funciona."
+   },
+   {
+    "id": 38,
+    "motivo": "Equivalente a la 11, con menos mercados y menos eventos."
+   },
+   {
+    "id": 39,
+    "motivo": "Episodios raros y agrupados en crisis; señal sólo de precio, bonos con costo 0,13 ATR."
+   },
+   {
+    "id": 40,
+    "motivo": "COT por clase no cubrió costo; el golpe diario agrega sólo precio, pocos eventos y FX/bonos caros."
+   },
+   {
+    "id": 42,
+    "motivo": "Volumen sin lado comprador o vendedor no identifica el mecanismo; la 41 usa mejor los mismos datos."
+   },
+   {
+    "id": 43,
+    "motivo": "Dos días por mes, signo de la posición de dealers supuesto, y vencimiento a la tarde ya falló."
+   },
+   {
+    "id": 44,
+    "motivo": "Función del precio pasado sin dato externo; equivale a comprar tras calma o reversión corta."
+   },
+   {
+    "id": 45,
+    "motivo": "Tres días por mes en un mercado, agrupados en temporada; sería casi sólo exposición a NQ."
+   },
+   {
+    "id": 46,
+    "motivo": "Gap, desarme nocturno (ID02) y volumen anormal ya fallaron; combinarlos no agrega información externa."
+   },
+   {
+    "id": 47,
+    "motivo": "Equivalente a la 20, también descartada; en futuros la dislocación es menor que el costo."
+   },
+   {
+    "id": 48,
+    "motivo": "Un evento por mes; el hueco dominical absorbe la noticia. Reversión del hueco ya dio en contra en cripto."
+   },
+   {
+    "id": 49,
+    "motivo": "Promedia dos entradas de IBS ya medidas, y la fija rindió más en REP. Reemplaza 50."
+   },
+   {
+    "id": 51,
+    "motivo": "Muy pocos disparos en días habilitados y banda 3 inestable por época. Primero medir entradas del lote de límites."
+   },
+   {
+    "id": 52,
+    "motivo": "Hasta tres viajes a 0,06 R en dos días por mes; esperar reclamo empeoró IBS. Reemplaza 50."
+   },
+   {
+    "id": 53,
+    "motivo": "Con stop 1 ATR el Sharpe ya baja de 0,72 a 0,59; reentrar paga otro costo. Reemplaza 50."
+   },
+   {
+    "id": 54,
+    "motivo": "ID26 operó la pata rezagada y falló; elegir índice entre cuatro muy correlacionados agrega poco."
+   },
+   {
+    "id": 55,
+    "motivo": "Reemplaza 57, corregida para probar la misma orden límite también en días de prima."
+   },
+   {
+    "id": 56,
+    "motivo": "Señal de un día por mes, además filtrada por barrida: sin muestra."
+   },
+   {
+    "id": 58,
+    "motivo": "C2_VZ en Londres da neto negativo; el stop corto sube el costo a 0,08-0,10 R. Reemplaza 57."
+   },
+   {
+    "id": 59,
+    "motivo": "Ocho reuniones al año y corte rojo/verde ya visto en REP. FOMC queda en la 72."
+   },
+   {
+    "id": 61,
+    "motivo": "Primero saber si la señal paga: reemplaza 32. El cruce de VWAP es entrada de tendencia sobre reversión."
+   },
+   {
+    "id": 62,
+    "motivo": "Señales base apagadas desde 2018 y límites con selección adversa. Reemplaza 73."
+   },
+   {
+    "id": 63,
+    "motivo": "Oro con GVZ se mide simple dentro de la 33; la entrada del fix sería después."
+   },
+   {
+    "id": 64,
+    "motivo": "Donchian y ruptura de Londres fallaron fuera del oro; lado diario casi sin señales."
+   },
+   {
+    "id": 65,
+    "motivo": "Pocas ventanas por año: repartir la compra no se distingue del ruido y paga igual costo."
+   },
+   {
+    "id": 67,
+    "motivo": "R da unas 2,5 señales por mes en un mercado; el segundo disparo queda sin muestra."
+   },
+   {
+    "id": 68,
+    "motivo": "Agregar tamaño gana 3-4 pb en pocos días por mes; primero debe pagar la 10."
+   },
+   {
+    "id": 69,
+    "motivo": "Fallo semanal sobre COT extremo deja poquísimos eventos; la señal madre no cubrió costo por sesión."
+   },
+   {
+    "id": 70,
+    "motivo": "Barrida pre-rango ya falló y quedan pocos días. Reemplaza 35, que sale antes del dato."
+   },
+   {
+    "id": 71,
+    "motivo": "Ninguna pieza de Franklin carga; combinarla con prima reduce días a menos de dos por mes."
+   },
+   {
+    "id": 74,
+    "motivo": "C2_VZ junto a la cartera intradía ya se midió; noche neta sólo +0,02 a +0,03 R. Reemplaza 72."
+   },
+   {
+    "id": 75,
+    "motivo": "Combina una señal sin medir con tres conocidas. Reabrir sólo si la 32 pasa."
+   },
+   {
+    "id": 76,
+    "motivo": "Bonos cubiertos por 60; compra de índices tras cambio de mes por sesión dio casi cero."
+   },
+   {
+    "id": 77,
+    "motivo": "Pre-FOMC en ZN dio bruto +0,1 pb; fin de mes va en 60 y rebalanceo en 32."
+   },
+   {
+    "id": 78,
+    "motivo": "Variante de IBS que depende del residuo: queda como corte descriptivo de la 34."
+   },
+   {
+    "id": 79,
+    "motivo": "Votar exige que existan los votos: medir antes 33, 34 y 41 por separado."
+   },
+   {
+    "id": 80,
+    "motivo": "Equivalente a la 35; FOMC ya está medido y entra por la 72."
+   },
+   {
+    "id": 82,
+    "motivo": "Equivalente a la 11 con un tercer filtro que quita muestra."
+   },
+   {
+    "id": 83,
+    "motivo": "Ahorra 3-4 pb en dos o tres días por mes: indetectable. Salida con el día ya fue nula."
+   },
+   {
+    "id": 84,
+    "motivo": "La señal japonesa no confirmó; como freno recorta rebotes de IBS. Reemplaza 14."
+   },
+   {
+    "id": 85,
+    "motivo": "Veto de BTC sólo desde 2019 y con umbrales supuestos. Reemplaza 15."
+   },
+   {
+    "id": 87,
+    "motivo": "Tres estados con dos sin confirmar. Medir antes la 6; la dispersión de funding ya es pista (ID44)."
+   }
+  ],
+  "orden_de_lotes": [
+   "REBALANCEO_60_40",
+   "CALENDARIO_PRIMAS",
+   "MIEDO_OPCIONES",
+   "CANASTAS_CONGELADAS",
+   "LIMITE_CON_RESPALDO",
+   "CIERRE_FORZADO",
+   "CRIPTO_CAPITAL_PROPIO",
+   "SEÑALES_NOCTURNAS",
+   "PRECIO_CON_DEFECTO_CORREGIDO"
+  ],
+  "faltantes": [
+   "Costo a las 18:05: casi todas las aprobadas entran en la reapertura y el spread canónico que revisé se midió en horario diurno (08:30-15:00 CT). En CL la hora de reapertura costó 3,45 ticks contra 1,46. Medirlo en ES, NQ, YM, RTY, ZN, ZB, GC y NKD antes de creer cualquier neto.",
+   "Costo por época: el motor de fichas usa una fricción fija en puntos para todos los años, lo que castiga a los años de precio bajo y tapa ventajas actuales. Conviene agregar una vez, en el motor, la columna con fricción relativa actual en lugar de discutirlo idea por idea.",
+   "Concentración: 34, 33, 41, 35, 72 y 73 compran los mismos índices en la misma sesión. Falta un control común (días en que ya hay IBS, C2_VZ o prima) y contar días nuevos y correlación, no operaciones. Cuatro índices no son cuatro pruebas.",
+   "Pocas ideas ganan cuando los índices caen: de las aprobadas sólo 32, 18 (pata de día), 10, 11, 14 y 15 pueden vender. Es el hueco más grande de la cartera.",
+   "Bonos cortos: el efecto de fin de mes fue más nítido en SHY (t 3,1) que en IEF y TLT, y nadie propuso ZT o ZF. No están entre los datos y habría que conseguirlos y medir su costo.",
+   "Flujos con fecha conocida que nadie propuso: reconstitución del Russell, rebalanceos trimestrales del S&P y especiales del Nasdaq 100, y ventana de roll de los índices de materias primas (días hábiles 5 a 9). Son pocos eventos: sólo como canasta única de calendario.",
+   "Series diarias de Cboe que faltan en la PC (VVIX, VIX3M, VIX6M, OVX): permitirían volver a medir ID10 (Tesoros por estrés de volatilidad, 2 de 2 bonos a favor) y llevar la 34 al petróleo. Verificar fuente y descarga gratuita.",
+   "Multiplicidad: estas 20 salen de 88 ideas y se suman a cientos de variantes ya miradas en el mismo DESC. Fijar una sola prueba primaria por idea y registrar las 20 como una tanda, para no elegir la mejor celda.",
+   "Potencia: con el DESC de 2022-2026 casi ninguna idea de 2 a 4 días por mes puede probarse sola. Decidir antes qué patas se confirmarán juntas como canasta y con qué pesos fijos."
+  ]
+ },
+ "conteo": {
+  "rescatesA": 9,
+  "rescatesB": 9,
+  "papers": 14,
+  "datos": 17,
+  "macro": 23,
+  "mismo": 16
+ }
+}

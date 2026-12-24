@@ -84,9 +84,32 @@
    "retiro_max": null,
    "retiro_cada_dias": 10,
    "reparto": 0.8,
-   "leido": "2026-12-15",
+   "leido": "2026-12-23",
    "fuente": "https://ftmo.com/en/trading-objectives/",
-   "nota": "precio 540 EUR ≈ 580 USD (supuesto); retiro cada 14 días corridos = 10 ruedas, mínimo 1 % como en _mc_ftmo_100k"
+   "nota": "precio 540 EUR ≈ 580 USD (supuesto; promoción de 439 EUR el 2026-12-22); retiro cada 14 días corridos = 10 ruedas, mínimo 1 % como en _mc_ftmo_100k"
+  },
+  "FTMO_SWING_PAISES": {
+   "firma": "FTMO (Swing, países seleccionados)",
+   "saldo": 100000,
+   "objetivos": [
+    0.1,
+    0.06
+   ],
+   "dia": 0.03,
+   "total": 0.1,
+   "movil": false,
+   "min_dias": 4,
+   "precio": 580,
+   "devuelve": true,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.8,
+   "leido": "2026-12-23",
+   "fuente": "https://ftmo.com/en/trading-objectives/",
+   "nota": "Swing comprada desde 2026-12-17 en los países que marca el formulario de compra: 3 % diario y 6 % en la verificación; la lista de países no es pública. Resto igual a FTMO_DOS_PASOS"
   },
   "FTMO_UN_PASO": {
    "firma": "FTMO",
@@ -99,14 +122,14 @@
    "movil": true,
    "min_dias": 0,
    "precio": 580,
-   "devuelve": true,
+   "devuelve": false,
    "tope_dia_objetivo": null,
    "consistencia": 0.5,
    "retiro_min": 0.01,
    "retiro_max": null,
    "retiro_cada_dias": 10,
-   "reparto": 0.8,
-   "leido": "2026-12-15",
+   "reparto": 0.9,
+   "leido": "2026-12-23",
    "fuente": "https://ftmo.com/en/trading-objectives/",
    "nota": "precio supuesto igual al de dos pasos: sin verificar; el piso móvil se toma sin tope (conservador)"
   },

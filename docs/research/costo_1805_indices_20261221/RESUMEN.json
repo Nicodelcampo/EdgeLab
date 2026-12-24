@@ -1,0 +1,596 @@
+{
+ "estudio": "costo_1805_indices_20261221",
+ "criterio": "ask - bid en ticks y USD, libro valido (bid > 0, ask >= bid), America/New_York (ET), solo dias < 2026-10-01 en DESC/REP/EMBARGO",
+ "fuente": "E:\\DatosNT8\\tick_history (NT8)",
+ "referencia_m2k": "M2K (medido antes): 3.6 ticks a las 18:05 vs 1.8 ticks de dia (2.0x)",
+ "instrumentos": {
+  "ES": {
+   "instrumento": "ES",
+   "tick_size": 0.25,
+   "tick_value_usd": 12.5,
+   "spread_canonico_ticks": 1.09,
+   "dias_validos": 57,
+   "rango_dias": [
+    20260614,
+    20260831
+   ],
+   "ticks_leidos": 56509894,
+   "ticks_invalidos": 0,
+   "dias_saltados_manifiesto": 0,
+   "dias_saltados_bloque": 63,
+   "ratio_1805_vs_rth": 1.23,
+   "dif_1805_menos_rth_ticks": 0.245,
+   "dif_1805_menos_rth_usd": 3.06,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 64476,
+     "media_ticks": 1.897,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 3,
+     "frac_le1": 0.537,
+     "media_usd": 23.72,
+     "mediana_usd": 12.5,
+     "p90_usd": 37.5
+    },
+    "18:05-18:15": {
+     "n": 63794,
+     "media_ticks": 1.331,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.757,
+     "media_usd": 16.64,
+     "mediana_usd": 12.5,
+     "p90_usd": 25.0
+    },
+    "18:15-18:30": {
+     "n": 66071,
+     "media_ticks": 1.266,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.811,
+     "media_usd": 15.83,
+     "mediana_usd": 12.5,
+     "p90_usd": 25.0
+    },
+    "18:30-20:00": {
+     "n": 321224,
+     "media_ticks": 1.182,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.862,
+     "media_usd": 14.78,
+     "mediana_usd": 12.5,
+     "p90_usd": 25.0
+    },
+    "03:00-08:20": {
+     "n": 2637699,
+     "media_ticks": 1.14,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.91,
+     "media_usd": 14.25,
+     "mediana_usd": 12.5,
+     "p90_usd": 12.5
+    },
+    "09:30-15:55": {
+     "n": 29308652,
+     "media_ticks": 1.086,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 1,
+     "frac_le1": 0.952,
+     "media_usd": 13.57,
+     "mediana_usd": 12.5,
+     "p90_usd": 12.5
+    },
+    "16:00-16:35": {
+     "n": 1103268,
+     "media_ticks": 1.242,
+     "mediana_ticks": 1,
+     "p75_ticks": 1,
+     "p90_ticks": 2,
+     "frac_le1": 0.865,
+     "media_usd": 15.53,
+     "mediana_usd": 12.5,
+     "p90_usd": 25.0
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 44492,
+    "media_ticks": 1.456,
+    "mediana_ticks": 1,
+    "p75_ticks": 2,
+    "p90_ticks": 2,
+    "frac_le1": 0.703,
+    "media_usd": 18.2,
+    "mediana_usd": 12.5,
+    "p90_usd": 25.0
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 85373,
+    "media_ticks": 1.216,
+    "mediana_ticks": 1,
+    "p75_ticks": 1,
+    "p90_ticks": 2,
+    "frac_le1": 0.827,
+    "media_usd": 15.2,
+    "mediana_usd": 12.5,
+    "p90_usd": 25.0
+   },
+   "por_contrato": {
+    "ES_06-26": {
+     "dias": 1,
+     "rth": {
+      "n": 324490,
+      "media_ticks": 1.088,
+      "mediana_ticks": 1,
+      "p75_ticks": 1,
+      "p90_ticks": 1,
+      "frac_le1": 0.947,
+      "media_usd": 13.59,
+      "mediana_usd": 12.5,
+      "p90_usd": 12.5
+     },
+     "reap_1805": {
+      "n": 525,
+      "media_ticks": 1.539,
+      "mediana_ticks": 1,
+      "p75_ticks": 2,
+      "p90_ticks": 2,
+      "frac_le1": 0.747,
+      "media_usd": 19.24,
+      "mediana_usd": 12.5,
+      "p90_usd": 25.0
+     }
+    },
+    "ES_09-26": {
+     "dias": 52,
+     "rth": {
+      "n": 28972119,
+      "media_ticks": 1.085,
+      "mediana_ticks": 1,
+      "p75_ticks": 1,
+      "p90_ticks": 1,
+      "frac_le1": 0.953,
+      "media_usd": 13.56,
+      "mediana_usd": 12.5,
+      "p90_usd": 12.5
+     },
+     "reap_1805": {
+      "n": 63244,
+      "media_ticks": 1.328,
+      "mediana_ticks": 1,
+      "p75_ticks": 1,
+      "p90_ticks": 2,
+      "frac_le1": 0.757,
+      "media_usd": 16.6,
+      "mediana_usd": 12.5,
+      "p90_usd": 25.0
+     }
+    },
+    "ES_12-26": {
+     "dias": 30,
+     "rth": {
+      "n": 12043,
+      "media_ticks": 3.479,
+      "mediana_ticks": 3,
+      "p75_ticks": 4,
+      "p90_ticks": 5,
+      "frac_le1": 0.145,
+      "media_usd": 43.49,
+      "mediana_usd": 37.5,
+      "p90_usd": 62.5
+     },
+     "reap_1805": {
+      "n": 25,
+      "media_ticks": 3.6,
+      "mediana_ticks": 3,
+      "p75_ticks": 5,
+      "p90_ticks": 6,
+      "frac_le1": 0.08,
+      "media_usd": 45.0,
+      "mediana_usd": 37.5,
+      "p90_usd": 75.0
+     }
+    }
+   }
+  },
+  "NQ": {
+   "instrumento": "NQ",
+   "tick_size": 0.25,
+   "tick_value_usd": 5.0,
+   "spread_canonico_ticks": 3.03,
+   "dias_validos": 56,
+   "rango_dias": [
+    20260628,
+    20260831
+   ],
+   "ticks_leidos": 29626075,
+   "ticks_invalidos": 0,
+   "dias_saltados_manifiesto": 0,
+   "dias_saltados_bloque": 56,
+   "ratio_1805_vs_rth": 2.37,
+   "dif_1805_menos_rth_ticks": 4.89,
+   "dif_1805_menos_rth_usd": 24.45,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 58780,
+     "media_ticks": 10.646,
+     "mediana_ticks": 9,
+     "p75_ticks": 12,
+     "p90_ticks": 18,
+     "frac_le1": 0.018,
+     "media_usd": 53.23,
+     "mediana_usd": 45.0,
+     "p90_usd": 90.0
+    },
+    "18:05-18:15": {
+     "n": 55457,
+     "media_ticks": 8.45,
+     "mediana_ticks": 8,
+     "p75_ticks": 10,
+     "p90_ticks": 13,
+     "frac_le1": 0.018,
+     "media_usd": 42.25,
+     "mediana_usd": 40.0,
+     "p90_usd": 65.0
+    },
+    "18:15-18:30": {
+     "n": 62322,
+     "media_ticks": 7.729,
+     "mediana_ticks": 7,
+     "p75_ticks": 9,
+     "p90_ticks": 12,
+     "frac_le1": 0.023,
+     "media_usd": 38.64,
+     "mediana_usd": 35.0,
+     "p90_usd": 60.0
+    },
+    "18:30-20:00": {
+     "n": 359005,
+     "media_ticks": 6.695,
+     "mediana_ticks": 6,
+     "p75_ticks": 8,
+     "p90_ticks": 10,
+     "frac_le1": 0.024,
+     "media_usd": 33.48,
+     "mediana_usd": 30.0,
+     "p90_usd": 50.0
+    },
+    "03:00-08:20": {
+     "n": 1606709,
+     "media_ticks": 5.281,
+     "mediana_ticks": 5,
+     "p75_ticks": 6,
+     "p90_ticks": 8,
+     "frac_le1": 0.033,
+     "media_usd": 26.41,
+     "mediana_usd": 25.0,
+     "p90_usd": 40.0
+    },
+    "09:30-15:55": {
+     "n": 15289740,
+     "media_ticks": 3.56,
+     "mediana_ticks": 3,
+     "p75_ticks": 4,
+     "p90_ticks": 6,
+     "frac_le1": 0.096,
+     "media_usd": 17.8,
+     "mediana_usd": 15.0,
+     "p90_usd": 30.0
+    },
+    "16:00-16:35": {
+     "n": 589159,
+     "media_ticks": 5.528,
+     "mediana_ticks": 4,
+     "p75_ticks": 6,
+     "p90_ticks": 11,
+     "frac_le1": 0.08,
+     "media_usd": 27.64,
+     "mediana_usd": 20.0,
+     "p90_usd": 55.0
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 36300,
+    "media_ticks": 9.651,
+    "mediana_ticks": 9,
+    "p75_ticks": 11,
+    "p90_ticks": 15,
+    "frac_le1": 0.015,
+    "media_usd": 48.26,
+    "mediana_usd": 45.0,
+    "p90_usd": 75.0
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 81479,
+    "media_ticks": 7.364,
+    "mediana_ticks": 7,
+    "p75_ticks": 9,
+    "p90_ticks": 11,
+    "frac_le1": 0.023,
+    "media_usd": 36.82,
+    "mediana_usd": 35.0,
+    "p90_usd": 55.0
+   },
+   "por_contrato": {
+    "NQ_09-26": {
+     "dias": 57,
+     "rth": {
+      "n": 15272399,
+      "media_ticks": 3.548,
+      "mediana_ticks": 3,
+      "p75_ticks": 4,
+      "p90_ticks": 6,
+      "frac_le1": 0.096,
+      "media_usd": 17.74,
+      "mediana_usd": 15.0,
+      "p90_usd": 30.0
+     },
+     "reap_1805": {
+      "n": 55417,
+      "media_ticks": 8.437,
+      "mediana_ticks": 8,
+      "p75_ticks": 10,
+      "p90_ticks": 13,
+      "frac_le1": 0.018,
+      "media_usd": 42.18,
+      "mediana_usd": 40.0,
+      "p90_usd": 65.0
+     }
+    },
+    "NQ_12-26": {
+     "dias": 30,
+     "rth": {
+      "n": 17341,
+      "media_ticks": 13.974,
+      "mediana_ticks": 11,
+      "p75_ticks": 16,
+      "p90_ticks": 25,
+      "frac_le1": 0.009,
+      "media_usd": 69.87,
+      "mediana_usd": 55.0,
+      "p90_usd": 125.0
+     },
+     "reap_1805": {
+      "n": 40,
+      "media_ticks": 26.975,
+      "mediana_ticks": 25,
+      "p75_ticks": 37,
+      "p90_ticks": 41,
+      "frac_le1": 0.0,
+      "media_usd": 134.88,
+      "mediana_usd": 125.0,
+      "p90_usd": 205.0
+     }
+    }
+   }
+  },
+  "MYM": {
+   "instrumento": "MYM",
+   "tick_size": 1.0,
+   "tick_value_usd": 0.5,
+   "spread_canonico_ticks": 1.69,
+   "dias_validos": 123,
+   "rango_dias": [
+    20251102,
+    20260629
+   ],
+   "ticks_leidos": 20769246,
+   "ticks_invalidos": 0,
+   "dias_saltados_manifiesto": 0,
+   "dias_saltados_bloque": 322,
+   "ratio_1805_vs_rth": 3.71,
+   "dif_1805_menos_rth_ticks": 4.676,
+   "dif_1805_menos_rth_usd": 2.34,
+   "ventanas": {
+    "18:00-18:05": {
+     "n": 24707,
+     "media_ticks": 10.248,
+     "mediana_ticks": 7,
+     "p75_ticks": 12,
+     "p90_ticks": 20,
+     "frac_le1": 0.038,
+     "media_usd": 5.12,
+     "mediana_usd": 3.5,
+     "p90_usd": 10.0
+    },
+    "18:05-18:15": {
+     "n": 28151,
+     "media_ticks": 6.403,
+     "mediana_ticks": 4,
+     "p75_ticks": 7,
+     "p90_ticks": 12,
+     "frac_le1": 0.054,
+     "media_usd": 3.2,
+     "mediana_usd": 2.0,
+     "p90_usd": 6.0
+    },
+    "18:15-18:30": {
+     "n": 31186,
+     "media_ticks": 4.01,
+     "mediana_ticks": 3,
+     "p75_ticks": 4,
+     "p90_ticks": 7,
+     "frac_le1": 0.107,
+     "media_usd": 2.01,
+     "mediana_usd": 1.5,
+     "p90_usd": 3.5
+    },
+    "18:30-20:00": {
+     "n": 181425,
+     "media_ticks": 3.269,
+     "mediana_ticks": 2,
+     "p75_ticks": 4,
+     "p90_ticks": 6,
+     "frac_le1": 0.162,
+     "media_usd": 1.63,
+     "mediana_usd": 1.0,
+     "p90_usd": 3.0
+    },
+    "03:00-08:20": {
+     "n": 1171470,
+     "media_ticks": 2.667,
+     "mediana_ticks": 2,
+     "p75_ticks": 3,
+     "p90_ticks": 4,
+     "frac_le1": 0.186,
+     "media_usd": 1.33,
+     "mediana_usd": 1.0,
+     "p90_usd": 2.0
+    },
+    "09:30-15:55": {
+     "n": 9337582,
+     "media_ticks": 1.727,
+     "mediana_ticks": 1,
+     "p75_ticks": 2,
+     "p90_ticks": 3,
+     "frac_le1": 0.526,
+     "media_usd": 0.86,
+     "mediana_usd": 0.5,
+     "p90_usd": 1.5
+    },
+    "16:00-16:35": {
+     "n": 205419,
+     "media_ticks": 2.384,
+     "mediana_ticks": 2,
+     "p75_ticks": 3,
+     "p90_ticks": 4,
+     "frac_le1": 0.329,
+     "media_usd": 1.19,
+     "mediana_usd": 1.0,
+     "p90_usd": 2.0
+    }
+   },
+   "domingo_1805_1830": {
+    "n": 19206,
+    "media_ticks": 7.077,
+    "mediana_ticks": 4,
+    "p75_ticks": 8,
+    "p90_ticks": 16,
+    "frac_le1": 0.053,
+    "media_usd": 3.54,
+    "mediana_usd": 2.0,
+    "p90_usd": 8.0
+   },
+   "lunes_jueves_1805_1830": {
+    "n": 40131,
+    "media_ticks": 4.221,
+    "mediana_ticks": 3,
+    "p75_ticks": 5,
+    "p90_ticks": 8,
+    "frac_le1": 0.096,
+    "media_usd": 2.11,
+    "mediana_usd": 1.5,
+    "p90_usd": 4.0
+   },
+   "por_contrato": {
+    "MYM_03-26": {
+     "dias": 68,
+     "rth": {
+      "n": 3667150,
+      "media_ticks": 1.712,
+      "mediana_ticks": 1,
+      "p75_ticks": 2,
+      "p90_ticks": 3,
+      "frac_le1": 0.518,
+      "media_usd": 0.86,
+      "mediana_usd": 0.5,
+      "p90_usd": 1.5
+     },
+     "reap_1805": {
+      "n": 10335,
+      "media_ticks": 9.624,
+      "mediana_ticks": 7,
+      "p75_ticks": 11,
+      "p90_ticks": 19,
+      "frac_le1": 0.03,
+      "media_usd": 4.81,
+      "mediana_usd": 3.5,
+      "p90_usd": 9.5
+     }
+    },
+    "MYM_06-26": {
+     "dias": 55,
+     "rth": {
+      "n": 2885904,
+      "media_ticks": 1.841,
+      "mediana_ticks": 2,
+      "p75_ticks": 2,
+      "p90_ticks": 3,
+      "frac_le1": 0.483,
+      "media_usd": 0.92,
+      "mediana_usd": 1.0,
+      "p90_usd": 1.5
+     },
+     "reap_1805": {
+      "n": 7709,
+      "media_ticks": 4.995,
+      "mediana_ticks": 4,
+      "p75_ticks": 5,
+      "p90_ticks": 9,
+      "frac_le1": 0.056,
+      "media_usd": 2.5,
+      "mediana_usd": 2.0,
+      "p90_usd": 4.5
+     }
+    },
+    "MYM_09-26": {
+     "dias": 41,
+     "rth": {
+      "n": 990044,
+      "media_ticks": 1.877,
+      "mediana_ticks": 2,
+      "p75_ticks": 2,
+      "p90_ticks": 3,
+      "frac_le1": 0.454,
+      "media_usd": 0.94,
+      "mediana_usd": 1.0,
+      "p90_usd": 1.5
+     },
+     "reap_1805": {
+      "n": 5048,
+      "media_ticks": 3.451,
+      "mediana_ticks": 3,
+      "p75_ticks": 4,
+      "p90_ticks": 6,
+      "frac_le1": 0.091,
+      "media_usd": 1.73,
+      "mediana_usd": 1.5,
+      "p90_usd": 3.0
+     }
+    },
+    "MYM_12-25": {
+     "dias": 26,
+     "rth": {
+      "n": 1794484,
+      "media_ticks": 1.49,
+      "mediana_ticks": 1,
+      "p75_ticks": 2,
+      "p90_ticks": 2,
+      "frac_le1": 0.651,
+      "media_usd": 0.75,
+      "mediana_usd": 0.5,
+      "p90_usd": 1.0
+     },
+     "reap_1805": {
+      "n": 5059,
+      "media_ticks": 4.913,
+      "mediana_ticks": 4,
+      "p75_ticks": 6,
+      "p90_ticks": 9,
+      "frac_le1": 0.061,
+      "media_usd": 2.46,
+      "mediana_usd": 2.0,
+      "p90_usd": 4.5
+     }
+    }
+   }
+  }
+ }
+}

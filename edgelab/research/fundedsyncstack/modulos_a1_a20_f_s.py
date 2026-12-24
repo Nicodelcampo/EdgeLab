@@ -428,7 +428,9 @@ class _ModuleExecutionTracker:
         point_value: float,
         loss_cooldown_bars: int,
         commission_rt: float,
+        daily_flatten: Optional[Tuple[int, int]] = None,
     ) -> None:
+        self.daily_flatten = daily_flatten  # (hora de cierre, hora de reapertura) CT, o None
         self.tag = module_tag
         self.m1 = m1
         self.n_m1 = len(m1.close)
@@ -577,13 +579,14 @@ class _ModuleExecutionTracker:
                 return
             if has_tp and o >= self.target_price:
                 self.mfe_pts = max(self.mfe_pts, o - self.entry_price)
-                self._record_close(m, o, "TARGET")
+                self._record_close(m, self.target_price, "TARGET")  # la limite llena a su precio aunque abra mejor
                 return
-            if has_sl and l <= self.stop_price:
+            # NT8: si la apertura esta mas cerca del maximo recorre O-H-L-C (objetivo antes que stop); si no, O-L-H-C
+            if has_sl and l <= self.stop_price and not (has_tp and h > self.target_price and h - o < o - l):
                 self.mae_pts = max(self.mae_pts, self.entry_price - self.stop_price)
                 self._record_close(m, self.stop_price, "STOP")
                 return
-            if has_tp and h >= self.target_price:
+            if has_tp and h > self.target_price:  # NT8: la limite necesita que el precio la atraviese
                 self.mfe_pts = max(self.mfe_pts, h - self.entry_price)
                 self.mae_pts = max(self.mae_pts, self.entry_price - l)
                 self._record_close(m, self.target_price, "TARGET")
@@ -597,13 +600,13 @@ class _ModuleExecutionTracker:
                 return
             if has_tp and o <= self.target_price:
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - o)
-                self._record_close(m, o, "TARGET")
+                self._record_close(m, self.target_price, "TARGET")  # la limite llena a su precio aunque abra mejor
                 return
-            if has_sl and h >= self.stop_price:
+            if has_sl and h >= self.stop_price and not (has_tp and l < self.target_price and o - l < h - o):
                 self.mae_pts = max(self.mae_pts, self.stop_price - self.entry_price)
                 self._record_close(m, self.stop_price, "STOP")
                 return
-            if has_tp and l <= self.target_price:
+            if has_tp and l < self.target_price:
                 self.mfe_pts = max(self.mfe_pts, self.entry_price - l)
                 self.mae_pts = max(self.mae_pts, h - self.entry_price)
                 self._record_close(m, self.target_price, "TARGET")
@@ -641,6 +644,11 @@ class _ModuleExecutionTracker:
                 self._check_intrabar_protection(m)
             elif self.net_side != 0:
                 self._check_intrabar_protection(m)
+            # el cierre diario del producto corre en la serie de 1m (BIP 1), no al cierre de la vela de senal
+            if self.daily_flatten is not None and self.net_side != 0 and _is_daily_futures_close_blocked(
+                int(self.m1.hhmmss_ct[m]), int(self.m1.dow_ct[m]), *self.daily_flatten
+            ):
+                self.request_exit("DAILY_FUTURES_CLOSE", m)
         if limit > self.last_m1_idx:
             self.last_m1_idx = limit
 
@@ -737,6 +745,11 @@ def _run_absorb(
         point_value=ms.point_value,
         loss_cooldown_bars=cfg.loss_cooldown_bars,
         commission_rt=cfg.virtual_round_turn_commission,
+        daily_flatten=(
+            (cfg.daily_futures_flatten_time_central, cfg.daily_futures_resume_time_central)
+            if cfg.flatten_before_daily_futures_close
+            else None
+        ),
     )
 
     vp_res = max(1, int(cfg.vp_resolution))
@@ -979,9 +992,7 @@ def _run_absorb(
             if cfg.flatten_before_daily_futures_close
             else False
         )
-        if daily_close_blocked and pos != _POS_FLAT:
-            tracker.request_exit("DAILY_FUTURES_CLOSE", e_j)
-        elif cfg.exit_on_st_flip and pos == _POS_LONG and st_flip_down:
+        if cfg.exit_on_st_flip and pos == _POS_LONG and st_flip_down:
             tracker.request_exit("ST", e_j)
         elif cfg.exit_on_st_flip and pos == _POS_SHORT and st_flip_up:
             tracker.request_exit("ST", e_j)
@@ -1242,6 +1253,11 @@ def run_s(
         point_value=ms.point_value,
         loss_cooldown_bars=cfg.loss_cooldown_bars,
         commission_rt=cfg.virtual_round_turn_commission,
+        daily_flatten=(
+            (cfg.daily_futures_flatten_time_central, cfg.daily_futures_resume_time_central)
+            if cfg.flatten_before_daily_futures_close
+            else None
+        ),
     )
 
     last_day = -1
@@ -1369,9 +1385,7 @@ def run_s(
             if cfg.flatten_before_daily_futures_close
             else False
         )
-        if daily_close_blocked and pos != _POS_FLAT:
-            tracker.request_exit("DAILY_FUTURES_CLOSE", e_j)
-        elif cfg.exit_on_st_flip and pos == _POS_LONG and st_flip_down:
+        if cfg.exit_on_st_flip and pos == _POS_LONG and st_flip_down:
             tracker.request_exit("ST", e_j)
         elif cfg.exit_on_st_flip and pos == _POS_SHORT and st_flip_up:
             tracker.request_exit("ST", e_j)

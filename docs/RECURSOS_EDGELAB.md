@@ -18,6 +18,10 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab triage [--write] propuesta` | Propuesta de ideas externa (JSON): encaje + choques con NO_REPETIR por idea, antes de gastar pruebas. |
 | `python -m edgelab confirmar-sintetico --prior PRIOR --fric FRIC [--potencia POTENCIA] [--sim [SIM ...]] [--real REAL] [--alfa ALFA] [--t-mitad T_MITAD] [--reps REPS] [--compatible] {requisito,veredicto}` | Confirmar con n real acotado usando potencia y falsos del motor en sintético. |
 | `python -m edgelab movimiento --ventana VENTANA mercados [mercados ...]` | Cuánto se mueve un mercado o un par contra lo que cuesta; antes de pre-registrar una idea intradía. |
+| `python -m edgelab forja [orden ...]` | Fábrica automática de estrategias intradía contra su doble falso: vuelta, correr, estado o local (docs/FORJA.md). |
+| `python -m edgelab matriz [--mercado MERCADO] [--mecanismo MECANISMO] [--hora HORA] [--tope TOPE] [--examen] [--ideas IDEAS] [--sugerir SUGERIR]` | Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio. |
+| `python -m edgelab confirmar camp_id` | Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide. |
+| `python -m edgelab explorar lote` | Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
@@ -58,6 +62,11 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `carril2_serie_canonica` | `docs/research/canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz` | `2006–2026-09 (< 2026-10-01)` | `SOLO_LECTURA_SERIES_PUBLICADAS` | `` |
 | `dukascopy_holdout_sellado` | `E:/dukascopy_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
 | `datos_holdout_sellado` | `E:/datos_HOLDOUT_SELLADO` | `>= 2026-10-01` | `PROHIBIDO_SELLADO_TERMINAL` | `` |
+| `cot_cftc_publico` | `E:/CFTC_COT_publico` | `2010 -> informe del 2026-09-22` | `PERMITIDO` | `edgelab.sdk.cot.cambio_z` |
+| `opciones_qqq_publico` | `E:/QQQ_espejo_publico/qqq` | `2011-03 -> 2025-12-15, foto diaria 16:00` | `PERMITIDO` | `edgelab.sdk.opciones_qqq.serie` |
+| `dukascopy_m1_jforex` | `E:/dukascopy_parquet_dev` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `nt8_m1_v2_20261222` | `E:/EdgeLab-turnos/subida_kaggle_20261223/nt8_m1_v2` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `externos_20261223` | `E:/EdgeLab-turnos/subida_kaggle_20261223/externos` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

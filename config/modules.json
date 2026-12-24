@@ -1473,6 +1473,60 @@
         "tests/research/test_s2i_caida_previa_rep.py"
       ],
       "doc": "docs/research/s2i_caida_previa_rep_20261220/PREREGISTRO.md"
+    },
+    {
+      "id": "fichas",
+      "name": "Motor de fichas",
+      "layer": 4,
+      "status": "experimental",
+      "function": "Una campana intradia es una ficha (senal, mercados, ventana, entrada, stop): el motor arma las operaciones, las mide en DESC con placebo y registra la huella; las senales diarias se definen una sola vez.",
+      "paths": [
+        "edgelab/sdk/fichas.py",
+        "edgelab/sdk/senales.py",
+        "edgelab/sdk/disparadores.py",
+        "edgelab/sdk/cot.py",
+        "edgelab/sdk/opciones_qqq.py"
+      ],
+      "inputs": [
+        "docs/research/<lote>/FICHAS.json",
+        "data/m1nt8"
+      ],
+      "outputs": [
+        "MEDIDAS.json",
+        "TABLA.md",
+        "docs/research/FICHAS_MEDIDAS.jsonl"
+      ],
+      "depends_on": [
+        "calendario-fomc"
+      ],
+      "doc": "edgelab/sdk/fichas.py",
+      "tests": [
+        "tests/test_fichas.py",
+        "tests/test_disparadores.py"
+      ]
+    },
+    {
+      "id": "forja",
+      "name": "Forja: fabrica automatica de estrategias",
+      "layer": 7,
+      "status": "experimental",
+      "function": "Genera estrategias intradia al azar y por mutacion, las mide por etapas contra un doble falso, cierra brazos sin ventaja, lanza y recoge kernels privados y arma la canasta. Sin modelo de lenguaje.",
+      "paths": [
+        "edgelab/forja"
+      ],
+      "inputs": [
+        "M1 sin ajustar de 16 futuros"
+      ],
+      "outputs": [
+        "EDGELAB_FORJA (fuera del repo)"
+      ],
+      "depends_on": [
+        "config-core"
+      ],
+      "doc": "docs/FORJA.md",
+      "tests": [
+        "tests/test_forja.py"
+      ]
     }
   ],
   "unowned_ok": [

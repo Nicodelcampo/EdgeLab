@@ -1,0 +1,10 @@
+using System; using System.Collections.Generic; using System.Globalization; using System.IO; using EdgeLabFundedSyncCfd;
+internal static class ParidadTRZ {
+  static PortfolioCoordinator Arma(bool nuevo){
+    var f=new bool[]{true,true,true,false,false,false,false}; var w=FundedSyncMath.GetPresetWeights(FundedSyncPortfolioPreset.P_OPT_SF_v2); var k=new List<string>(w.Keys); foreach(var x in k) w[x]=1.0;
+    return new PortfolioCoordinator(w,f,false,3.0,660,0.50,15,20,nuevo?45.0:40.0,0.50,nuevo?1.25:1.0,nuevo?0.0:1.5){SignalTickSize=0.25,UsdPerPointPerUnit=1.0,VolumeStep=0.01,MinVolumeUnits=0.01,MaxVolumeUnitsPerSleeve=1e7,MaxTotalNetVolumeUnits=1e8,FrictionPts=0.0,AccountMode=FundedSyncAccountMode.Evaluation,SizingMode=FundedSyncRiskSizingMode.FixedUsd,EvalRisk1R_USD=100000.0,FundedRisk1R_USD=100000.0,MaxOpenR=999.0,CollisionPolicy=FundedSyncCollisionPolicy.Independent,HardFlattenHHMM_ET=1640,EnforceEvalDailyCap=false,EvalDailyCapUSD=0.0,DailyLossLimitUSD=0.0}; }
+  public static int Main(string[] a){
+    var ny=FundedSyncMath.ResolveTz("Eastern Standard Time"); var ct=FundedSyncMath.ResolveTz("Central Standard Time"); var A=Arma(true); var B=Arma(false);
+    using(var r=new BinaryReader(File.OpenRead(a[0]))){ long n=r.BaseStream.Length/48; var e=new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc); for(long i=0;i<n;i++){ var t=e.AddSeconds(r.ReadDouble()); double o=r.ReadDouble(),h=r.ReadDouble(),l=r.ReadDouble(),c=r.ReadDouble(),v=r.ReadDouble(); var x=FundedSyncMath.BuildBarTimeContext(t,o,h,l,c,v,ny,ct); A.FeedHistoricalBar(x); B.FeedHistoricalBar(x);} }
+    using(var s=new StreamWriter(a[1])){ s.WriteLine("conf,fecha,mod,side,ent,sal,px,stop,salpx,riesgo,pts,fin"); foreach(var p in new[]{Tuple.Create("nuevo",A),Tuple.Create("viejo",B)}) foreach(var q in p.Item2.CompletedTrades) s.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0},{1},{2},{3},{4:yyyy-MM-dd HH:mm},{5:yyyy-MM-dd HH:mm},{6},{7},{8},{9},{10},{11}",p.Item1,q.SessionDate,q.ModuleId,q.Side,q.EntryNy,q.ExitNy,q.EntryPrice,q.InitialStopPrice,q.ExitPrice,q.RiskPts,q.PnlPts,q.ExitName)); }
+    return 0; } }

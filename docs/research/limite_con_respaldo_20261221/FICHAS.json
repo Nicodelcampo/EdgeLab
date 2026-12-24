@@ -1,0 +1,39 @@
+{
+ "pregunta": "Ideas 60, 57 (+ IV_NASDAQ) y 50: entrada con limite y respaldo a mercado vs mercado fijo (solo DESC)",
+ "fichas": [
+  {"id": "ID60_MKT_1805_S1", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0},
+  {"id": "ID60_MKT_1805_SIN", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"]},
+  {"id": "ID60_LIM_PURO_S1", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.2, "desde": "08:30", "costo_limite": "comision"}},
+  {"id": "ID60_LIM_PURO_SIN", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "entrada": {"limite_atr": 0.2, "desde": "08:30", "costo_limite": "comision"}},
+  {"id": "ID60_LIM_RESP13_S1", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.2, "desde": "08:30", "respaldo": "13:00", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID60_LIM_RESP13_SIN", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "entrada": {"limite_atr": 0.2, "desde": "08:30", "respaldo": "13:00", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID60_50_50_RESP13_S1", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.2, "desde": "08:30", "respaldo": "13:00", "peso_inicial": 0.5, "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID60_50_50_RESP13_SIN", "senal": "TESOROS_FIN_MES", "mercados": ["ZN", "ZB"], "ventana": ["18:05", "16:35"], "entrada": {"limite_atr": 0.2, "desde": "08:30", "respaldo": "13:00", "peso_inicial": 0.5, "peso_respaldo": 1.0, "costo_limite": "comision"}},
+
+  {"id": "ID57_C2VZ_MKT1805_1635_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0},
+  {"id": "ID57_C2VZ_MKT1805_1635_SIN", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"]},
+  {"id": "ID57_C2VZ_MKT0255_1635_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["02:55", "16:35"], "stop_atr": 1.0},
+  {"id": "ID57_C2VZ_LIM_PURO_1635_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "costo_limite": "comision"}},
+  {"id": "ID57_C2VZ_LIM_RESP_COM_1635_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID57_C2VZ_LIM_RESP_BASE_1635_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "base"}},
+  {"id": "ID57_C2VZ_LIM_RESP_COM_1635_SIN", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID57_C2VZ_MKT1805_0925_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "09:25"], "stop_atr": 1.0},
+  {"id": "ID57_C2VZ_LIM_RESP_COM_0925_S1", "senal": "C2_VZ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "09:25"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+
+  {"id": "ID57_IVNQ_MKT1805_1635_S1", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0},
+  {"id": "ID57_IVNQ_MKT1805_1635_SIN", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"]},
+  {"id": "ID57_IVNQ_MKT0255_1635_S1", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["02:55", "16:35"], "stop_atr": 1.0},
+  {"id": "ID57_IVNQ_LIM_PURO_1635_S1", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "costo_limite": "comision"}},
+  {"id": "ID57_IVNQ_LIM_RESP_COM_1635_S1", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID57_IVNQ_LIM_RESP_BASE_1635_S1", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "base"}},
+  {"id": "ID57_IVNQ_LIM_RESP_COM_1635_SIN", "senal": "IV_NASDAQ", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:05", "16:35"], "entrada": {"limite_atr": 0.15, "respaldo": "02:55", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+
+  {"id": "ID50_0930_SIN_STOP", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"]},
+  {"id": "ID50_0930_STOP1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0},
+  {"id": "ID50_LIM025_PURO_S1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.25, "costo_limite": "comision"}},
+  {"id": "ID50_LIM025_RESP12_50_COM_S1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.25, "respaldo": "12:00", "peso_respaldo": 0.5, "costo_limite": "comision"}},
+  {"id": "ID50_LIM025_RESP12_50_BASE_S1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.25, "respaldo": "12:00", "peso_respaldo": 0.5, "costo_limite": "base"}},
+  {"id": "ID50_LIM025_RESP12_100_COM_S1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.25, "respaldo": "12:00", "peso_respaldo": 1.0, "costo_limite": "comision"}},
+  {"id": "ID50_LIM025_RESP12_100_BASE_S1", "senal": "IBS10", "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["09:30", "15:55"], "stop_atr": 1.0, "entrada": {"limite_atr": 0.25, "respaldo": "12:00", "peso_respaldo": 1.0, "costo_limite": "base"}}
+ ]
+}

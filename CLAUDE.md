@@ -9,13 +9,15 @@
 Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
 **Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.
 
+**Prioridad 1 del sistema (Nico, 2026-12-22): la matriz de conocimiento** (`docs/MATRIZ_CONOCIMIENTO.md`): qué hizo cada estrategia en cada estado del mercado, medido igual para todas, con los fracasos incluidos. Crearla y mejorarla va antes que cualquier otra herramienta nueva. No frena la búsqueda de ventajas: cada corrida guarda sus operaciones para alimentarla, y lo que la matriz sugiere es una pista, no una prueba.
+
 ## 2. Dos carriles
 | | **EXPLORAR** (por defecto) | **CONFIRMAR** (sólo lo nominado) |
 |---|---|---|
 | Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
 | Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
 | Antes | `buscar "<idea>"` y una frase con el mecanismo | pre-registro, `potencia`, `bloquear`, `puerta` |
-| Medir | muchas variantes por corrida, con `edgelab.sdk.regla_fija.medir` o `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
+| Medir | muchas variantes por corrida, con `python -m edgelab explorar <lote>` (fichas, sin código nuevo) o, si no entra en una ficha, `regla_fija.medir` / `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
 | Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
 | Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
 
@@ -40,6 +42,7 @@ Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión 
 ## 5. El repo hace el trabajo mecánico
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
 - `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
+- `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.

@@ -5,10 +5,55 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (112)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **T+R+Z con un cuarto del riesgo en reglas propias pesadas por ventaja contraida** (`F-CARTERA-TRZ-MAS-REGLAS-PROPIAS`, 2026-12-23, opus_20261223)
+  - Efecto: Corrige un promedio diario que miraba el futuro: la cartera de las 35 reglas da Sharpe 2,96, no 3,73, y no mejora a T+R+Z (3,36). T+R+Z con 25 % de propias 3,55, con 50 % 3,19; propias solas 1,18, correlacion 0,02. Inflado: las reglas se eligieron o disenaron con esta historia
+  - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
+  - Siguiente: Pesos congelados; seguir en papel; planear con Sharpe 1 a 1,5
+  - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **Comprar ES/NQ/YM/RTY de 18:05 a 15:55 cuando al cierre previo coinciden 3+ razones de caida y 2+ de miedo caro** (`F-PANICO-CAIDA-MAS-MIEDO-SESION`, 2026-12-23, opus_20261223)
+  - Efecto: Neto +0,165 ATR por operacion, t 3,1 por dia, 6 ops/mes, Sharpe 0,93; caida sin miedo y miedo sin caida dan cero o pierden; correlacion 0,01 con T+R+Z. Escrita despues de ver las parejas en DESC
+  - Dónde: Indices de EE. UU., DESC 2008-2026; no se traslada a Europa ni Japon; 2022-2023 pierde
+  - Siguiente: Seguimiento sin dinero; REP solo con permiso (potencia 65 %, 33 % con la mitad del efecto)
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento (modulos V y A20) sigue; espejo de Z** (`F-TOQUES-AYER-CONTINUACION-V-A20`, 2026-12-23, opus_20261223)
+  - Efecto: V: neto +0,035 ATR con el factor alto contra -0,009 con el bajo, t 3,7, 3,7 ops/mes; A20 +0,042 contra -0,027, t 2,2
+  - Dónde: NQ, DESC, positivo en taller y examen pero elegido viendo ambos
+  - Siguiente: Papel; no sirve como filtro general: como efecto comun a todas las reglas baja de t 3,9 a 1,1
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **ORB 15 y 60 min en NQ solo con 2 de 3: ayer ida y vuelta, VIX sin salto, noche a favor** (`F-ORB-NQ-CON-CONTEXTO`, 2026-12-23, opus_20261223)
+  - Efecto: Bruto 0,036 y 0,041 ATR en las dos mitades, neto +0,007 y +0,011, t 0,5 y 0,6, 10 ops/mes; sin contexto neto -0,031 y -0,010
+  - Dónde: NQ con micros, DESC
+  - Siguiente: Bajar costo (mini) o juntar con otra pata antes de pensar en REP
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Entradas a favor en CL, GC, HG y SI con volumen relativo alto, empuje de 30 min, fuera de la banda de ruido y rango chico ayer** (`F-MATERIAS-4-CONDICIONES-BRUTO`, 2026-12-23, opus_20261223)
+  - Efecto: Bruto 0,043 ATR en las dos mitades contra 0,007 o menos con 0 a 2 condiciones; costo 0,038
+  - Dónde: Seis disparos, DESC
+  - Siguiente: Buscar menor costo (contrato grande, limite) antes de otra senal
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10** (`F-PANICO-INTENSIDAD-VIX`, 2026-12-23, opus_20261223)
+  - Efecto: +0,226 ATR neto (t 2,5); +0,385 sobre 1,25; +0,513 sobre 1,3. En SPY, DIA y QQQ 1993-2005 no vistos, +0,75 (t 3,9, 19 dias)
+  - Dónde: ES NQ YM RTY, DESC
+  - Siguiente: Calcular potencia y nominar para REP con permiso
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **Comprar índices de EE. UU. a las 18:05 cuando la noche subió más de 0,3 ATR y el día cayó más de 0,3; salir al primer cierre con IBS mayor a 0,7 (tope 5 sesiones)** (`F-NOCHE-ARRIBA-DIA-ABAJO`, 2026-12-23, SWING_Y_CANASTAS_20261223)
+  - Efecto: +0,275 ATR neto, Sharpe 1,16 (2018+ 1,19), 1,9 días por mes; la misma caída sin noche arriba +0,016; filtro corrido p < 0,01. En ETF 1993-2005 +0,109 (t 1,4). Correlación con IBS con miedo 0,09
+  - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
+  - Siguiente: Congelar y calcular potencia con el efecto reducido antes de pedir REP; débil fuera de EE. UU.
+  - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Módulo V (compra al romper la banda de ruido sobre el VWAP) sólo con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor)** (`F-V-CONTEXTO-INDICES-18-ANOS`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: Neto +0,039 R, t 3,2, Sharpe 0,98 en 2008-2026; 2008-2017 +0,041 (t 2,1, sobre el máximo de 200 placebos) y 2017-2026 +0,038 (t 2,4); sin contexto -0,012. Correlación 0,12 con T+R+Z. Sólo compra: contra la misma hora otros días t 1,7 y 1,5
+  - Dónde: NQ, ES, YM y RTY, DESC; 16 a 25 ops/mes; NQ y ES cargan la ventaja
+  - Siguiente: Papel en NQ y ES junto con T+R+Z; no cambiar cortes; REP sólo con permiso
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
+- **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
+  - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
+  - Siguiente: Seguir en papel cada fin de mes; complemento de un dia por mes, no motor. No gastar REP sin calcular potencia
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`, `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Intradía CME plano antes de 16:40, stop 1,5 ATR: IBS < 0,10 de 18:05 a 15:55 (ES/NQ/YM/RTY) + víspera de FOMC de 18:05 a 13:55 (ES/NQ/YM), con el calendario FOMC corregido** (`F-S2I-IBS-PREFOMC-CME-ST15-K73`, 2026-12-21, K73)
   - Efecto: REP: canasta fija Sharpe 1,02 (p 0,053) y con límite 0,96 (p 0,037). DESC con calendario corregido: canasta 0,65 y 0,81; la pata FOMC baja de Sharpe 0,59 (p 0,019) a 0,37 (p 0,104). El veredicto registrado no cambia (Simes 0,098). Rinde ≈ 0,13–0,19 R por mes
   - Dónde: s2i_caida_previa_rep_20261220 + K73_SENSIBILIDAD.json
@@ -24,6 +69,51 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: externo_antigravity_20261220 (NT8 M1 + CBOE diario, DESC)
   - Siguiente: Solas no dan frecuencia: medir ID08 desagregada por tramo horario como lado de una entrada intradía, y su solapamiento con IBS
   - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
+- **Prima de volatilidad del Nasdaq (opciones de QQQ: IV30² menos varianza de 20 días) en el quintil alto de un año: comprar ES, NQ, YM y RTY 18:05 y salir 16:35** (`F-PRIMA-NASDAQ-SESION`, 2026-12-21, CRUCE_A3_DATOS_NUEVOS)
+  - Efecto: +0,099 R neto por día de señal, 4,4 días/mes, Sharpe 0,73 (con stop 1,5 ATR 0,72), placebo 0,003, 4/4 mercados; correlación mensual 0,06 con C2_VZ y 0,35 con IBS. Elegida entre unas 60 variantes; se cae con varianza de 10 o 40 días y con el cociente
+  - Dónde: Sólo DESC 2011-2025; REP y HOLDOUT sin leer para esta regla
+  - Siguiente: Seguir en papel con VXN; no gastar REP sola (potencia 45 %): confirmar junta la familia de sesión entera si Nico lo decide
+  - Evidencia: `docs/research/prima_nasdaq_canasta_20261221/EXPLORACION.md`, `docs/research/iv_nasdaq_sesion_20261221/EXPLORACION.md`, `docs/research/prima_iv_sesion_20261221/EXPLORACION.md`
+- **IBS de AlgoTradingHub en Japón: compra 15:25 Tokio si IBS < 0,30 y sale a las 15:25 del primer día con IBS > 0,5** (`F-ATH-IBS-JAPON-DESC`, 2026-12-21, ath_faltantes_20261221)
+  - Efecto: DESC 2018-2026: +0,114 R neto (161 ops), Sharpe 0,70 [0,11; 1,36], p 0,045; placebo +0,019 (p 0,11). Correlación mensual con las patas de EE. UU. -0,04 a 0,21; la canasta pasa de Sharpe 1,00 a 1,15. Medición independiente de Antigravity: +0,117 R (146 ops) en el CFD y +0,122 R en el futuro NKD, Sharpe 0,42 por su costo
+  - Dónde: JPNIDXJPY Dukascopy M1, sólo DESC; pasa la noche
+  - Siguiente: Calcular potencia antes de pedir REP; candidata a pata del pilar IBS en cuenta swing, no en props intradía
+  - Evidencia: `docs/research/ath_faltantes_20261221/EXPLORACION.md`, `docs/research/ath_exactas_20261221/EXPLORACION.md`
+- **Opciones SPY (SPY_options.parquet 2008-2025, foto causal D-1 16:00): Skew 25D (put25-call25 >= p80 252d) y Put/Call volumen DTE<=30 (>= p80 252d) -> comprar ES/NQ/YM/RTY 18:30-16:35 ET, stop 1,5 ATR (o stop 1,0 + REENT_0m)** (`F-SPY-SKEW25-PCR30-SESION`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2025: SKEW25 +0,066 R (+0,061 con spread real 18:30), 2,91 d/m, Sh 0,79 (18:30 0,74; sin top-3 0,59), p 0,010, placebo 0,007, meseta p75 Sh 0,84, sin dias IBS +0,045 R (218 dias nuevos, corr 0,17), 2022+ +0,049 R. PCR30 +0,056 R (+0,050 con 18:30), 3,44 d/m, Sh 0,66 (no3 0,46), p 0,019, 4/4 mercados, meseta p75/p80/p85 (0,63-0,66), sin dias IBS +0,047 R (p 0,047, 277 dias nuevos). RTH puro cae a Sh 0,12-0,19
+  - Dónde: Solo DESC 2008-2025 (SPY_options.parquet); REP y HOLDOUT 100% virgenes
+  - Siguiente: Candidata a lectura unica congelada en REP dentro de canasta nueva con FOMC_MINUTES y FED_TESTIMONY (decide Nico); antes de operar en vivo requiere fuente diaria post-2025 de skew/PCR SPY
+  - Evidencia: `docs/research/spy_gex_local_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
+- **Calendario Fed no-anuncio (calendario_usd_tier1.csv): comprar ES/NQ/YM/RTY antes de FOMC_MINUTES (09:30-13:55 ET, stop 1,0 ATR) y en sesion FED_CHAIR_TESTIMONY (18:30-16:35 ET, stop 1,5 ATR)** (`F-FED-MINUTES-TESTIMONY-INTRADIA`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2026: FOMC_MINUTES +0,096 R (bruto +0,136, 4/4 mercados, p_placebo 0,015, 2022+ +0,120 R); FED_TESTIMONY +0,098 R (Sh 0,57, p 0,028, 2022+ +0,110 R). Solapamiento 0,0% con PRE_FOMC. Juntas: FED_NUEVAS_SOLO 0,90 d/m, Sh 0,58 (p 0,030, 2022+ Sh 0,71). Con PRE_FOMC: FED_UNIFICADA 1,49 d/m, Sh 0,71 (no3 0,53, p 0,009, 2022+ Sh 1,04, corr -0,08 a +0,13 vs IBS10)
+  - Dónde: Solo DESC 2008-2026; REP y HOLDOUT 100% virgenes
+  - Siguiente: Confirmar en una sola lectura congelada en REP junto con SPY_SKEW25 y SPY_PCR30 (decide Nico)
+  - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
+- **Barrido Kaggle S2I Neon Cripto (430 ensayos + auditoria forense 1H + HyroTrader 6.000 caminos, solo DESC): Rank-Hysteresis Deadband 4H/8H (K=4/Hold<=10, 7,3x/mes) sobre COMBO_TRIPLE_42 y COMBO_FCARRY_42 en Bybit PIT** (`F-S2I-NEON-CRIPTO-HYRO-4H8H`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: Resuelve en DESC F-CRIPTO-COMBO-HYRO-NO-APTA: B_BYB_COMBO_TRIPLE_42_K4H10_8H Sh 10/20/40 bps = 1,37/1,17/0,77 (ex-2024 1,46, ex-top3m 0,80, 5/5 anos +, Inv -1,77, p_plac 0,020); B_BYB_COMBO_FCARRY_42_K4H10_8H Sh 1,56/1,37/0,98 (p_plac 0,010). En HyroTrader (f=0,50, delist -30%, 1H real): APTA_EXT = True hasta 20 bps taker (10 bps 1H@20% P12=0,77, Net12 +$6.679 vs +$2.340; 20 bps EXT@15% P12=0,50-0,51). Cripto flat diario (Sh_20 <= -1,12), 1m cortes 8H, ID44 switching rapido y BTC/ETH puro quedan descartados
+  - Dónde: Solo A5 DESC < 2026-10-01 (Bybit PIT 2022-2026, 942d; Kaggle s2i-neon-cripto-20261221); REP y HOLDOUT intocados (q_neff=0,0016; q_430=0,272 m)
+  - Siguiente: Pre-registrar 2 candidatos congelados (TRIPLE_42_K4H10_8H y FCARRY_42_K4H10_8H) para una lectura unica en REP antes de comprar evaluacion HyroTrader (decide Nico)
+  - Evidencia: `docs/research/s2i_neon_cripto/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon Fed y Opciones SPY (505 ensayos + simulacion LucidFlex 50K/150K, solo DESC): auditoria de proxies CBOE, horarios 3I (ES/NQ/YM) 15:55 S1.5 y canastas virgenes REP** (`F-S2I-NEON-FED-OPCIONES-CBOE-AUDIT`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: Hallazgo critico de feed: CBOE SKEW publico tiene corr=-0,106 con SPY_SKEW25 y 11/11 proxies publicos CBOE fallan o colapsan en 2022+ (VIRGIN_PUBLIC_ONLY 22+ -0,40 -> descartada). Con cadena real SPY: VIRGIN_CLEAN_SKEW80_FED (3I 15:55 S1.5) 2,73 d/m, Sh +0,81, no3 +0,65, 22+ +0,48, p=0,0035, MAE max 1,11 R; sumada a IBS+PRE_FOMC (4,99 d/m) da Lucid 50K EV(0,5x)=+$210 (alpha +$207) y 150K +$389. 100% publica: FED_VIRGIN_3I_S15 (FOMC_MIN + FED_TEST) 0,90 d/m, Sh +0,60, 22+ +0,80. Cross-asset ZN+ZB/GC refutado 10/10
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-fed-opciones-20261221); REP y HOLDOUT 100% virgenes
+  - Siguiente: FED_VIRGIN_3I_S15 lista para lectura REP sin dependencias; VIRGIN_CLEAN_SKEW80_FED condicionada a confirmar feed diario 16:00 ET de cadena SPY
+  - Evidencia: `docs/research/s2i_neon_fed_opciones/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon CARRIL2 resto (846 ensayos no-benchmark, spread horario real, control NO_IBS10, solo DESC): solo ID08_D1_3 sobrevive de forma limpia; D7, VBB, TT aislada y ROT ES/GC cerrados intradia** (`F-S2I-NEON-CARRIL2-ID08-Y-CIERRES`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/846 pasan BH FDR global (min q_pl 0,253), pero ID08_D1_3 muestra meseta 33/33 (100%): 18:30-15:55 ST10 4IDX da 0,85 d/m, +0,121 R/op, Sh_h +0,54, NI_Sh +0,60 (NI_no3 +0,45, NI_22 +0,42), corr IBS -0,038, DeltaSh +0,23, MDD 2,75 R, 4/4 mkts (RTH puro 09:30-15:55 ST10 Sh_h +0,46, 22+ +0,93). Entrar 18:30 vs 18:05 eleva Sh medio +30% en 24 senales. Double7 (62/62 colapsan 2022+, espejismo IBS10), VBB (ni_sh -0,16), TT aislada y ROT ES/GC (0/9) quedan cerrados NO_REPETIR intradia
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-carril2-20261221); REP y HOLDOUT intocados
+  - Siguiente: Incluir ID08_D1_3 (18:30-15:55 ST10) como pata ortogonal publica en paquete REP conjunto con IBS y FED; no reabrir D7/VBB/TT/ROT intradia
+  - Evidencia: `docs/research/s2i_neon_carril2/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Barrido Kaggle S2I Neon TEMPORADA_INTL4 (414 Kaggle + 289 local INTL4/NKD, solo DESC): solo indices europeos en horas US (15:30-21:55 CET, flat diario, S15) en TueFri/MonTueFri muestran meseta 9/9; NKD, AUS y US5 incondicional cerrados** (`F-S2I-NEON-TEMPORADA-EU2-US-HOURS`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/397 pasan BH FDR global (q_BH 0,496-0,635), pero meseta 9/9 ventanas en DEU/FRA: DEU MonTueFri Sh +1,20 (no3 +0,95, 22+ +1,52, p_pl42d 0,008, MDD 1,87 R, 10/11 anos +), BASKET_EU2 TueFri Sh +0,87 (no3 +0,55, MDD 1,98 R), XREG DEU+RTY MonTue Sh +1,02 (22+ +1,66, MDD 2,22 R). Exceso calendario concentrado en martes (DEU z=+2,68, RTY z=+2,26). NKD (0/20), AUS, US5 incondicional, filtros estado y disparadores M1 quedan NO_VIABLE_INTRADIA
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-temporada-20261221 + local INTL4); REP y HOLDOUT intocados
+  - Siguiente: Opcional para FTMO sin swap: pre-registrar maximo 2 celdas congeladas (BASKET_EU2_US_S15_TueFri y XREG_DEU_RTY_MonTue) para lectura unica REP (decide Nico)
+  - Evidencia: `docs/research/s2i_neon_temporada/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Comparar en papel contra CRIPTO_COMBO; un pariente con funding (CFC3) falló en REP, no gastar lectura sin decisión de Nico
+  - Evidencia: `docs/research/opus_cripto_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_1_20261222/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -570,10 +660,110 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (77)
+## PALANCA_DE_DISENO (96)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
+  - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
+  - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
+  - Siguiente: Agregar minimo intradia real y contratos enteros
+  - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **La ventaja del IBS bajo en la sesion siguiente aparece solo cuando ademas hay miedo caro** (`F-IBS-VIVE-DEL-PANICO`, 2026-12-23, opus_20261223)
+  - Efecto: IBS<0,10 con panico +0,66 ATR por dia (148 dias, suma de mercados, t 2,6); sin panico t -0,8
+  - Dónde: ES, NQ, YM, RTY, EMD, NKD y DAX, DESC
+  - Siguiente: Condicionar las patas IBS vivas antes de seguir sumandolas
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Que muchas reglas coincidan en un factor no es mucha evidencia: ganan los mismos dias; contar por mes comun** (`F-MUCHAS-REGLAS-MISMOS-DIAS`, 2026-12-23, opus_20261223)
+  - Efecto: Factores con t 5 sumando reglas quedan en 2 por mes; los dos mejores (3,8 y 3,9) bajan a 0,4 y 1,1 en meses nuevos
+  - Dónde: 985 filas regla-mercado x 33 factores, DESC
+  - Siguiente: Usar t por mes comun en toda prueba de transferencia
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **La firma de una regla (como estan sus entradas) predice que factor la mejora, aun en familias nunca vistas** (`F-SUGERIDOR-FACTOR-POR-FIRMA`, 2026-12-23, opus_20261223)
+  - Efecto: El 5 % mas fuerte suma +0,011 ATR brutos contra +0,0025 del placebo; de la mejora elegida se conserva 23 %
+  - Dónde: 137 canastas, DESC, taller y examen
+  - Siguiente: python -m edgelab matriz --sugerir; medir si lo que propone rinde mas que elegir sin ella
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **PANICO entrando a las 9:30 en lugar de 18:05** (`F-PANICO-SE-GANA-DE-NOCHE`, 2026-12-23, opus_20261223)
+  - Efecto: +0,022 ATR y t 0,5 contra +0,165 y t 3,1; gana de 18 a 20 y de 0 a 3
+  - Dónde: ES NQ YM RTY, DESC
+  - Siguiente: No convertirlo a solo dia
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **V con una entrada y 2 de 3 contextos** (`F-V-CONTEXTO-SE-GASTA`, 2026-12-23, opus_20261223)
+  - Efecto: Neto +0,032, Sharpe 1,7 desde 2018, pero -0,2 en 2025 y 0,1 en 2026; 2008-2017 en cero
+  - Dónde: NQ, DESC; no viaja a otros mercados ni a cortos
+  - Siguiente: Usarla dentro del ORB, no sola
+  - Evidencia: `docs/research/v_orb_panico_20261223/EXPLORACION.md`
+- **Una confirmacion entre mercados contada por noche o por sesion usa senales que todavia no ocurrieron** (`F-ACUERDO-ENTRE-PARES-MIRA-FUTURO`, 2026-12-23, opus_20261223)
+  - Efecto: Acuerdo del dolar entre 7 pares: t 5,4 contado por noche, entre -1,4 y 1,8 contado con lo ya sabido al entrar; la version con futuro reproduce 4,9-6,1
+  - Dónde: caja_rollover_eurusd_20261223, etapa 4
+  - Siguiente: En toda confirmacion entre mercados comparar la hora de cada senal con la de entrada
+  - Evidencia: `docs/research/caja_rollover_eurusd_20261223/EXPLORACION.md`
+- **En una fabrica con mutaciones, dos fichas distintas pueden hacer las mismas operaciones y contarse como descubrimientos nuevos** (`F-FABRICA-REPETIDAS-INFLAN-LO-REAL`, 2026-12-23, opus_20261223)
+  - Efecto: Forja: 29 terminadas reales contra 7 falsas pasan a 12 contra 4 al comparar operaciones. Cortes por etapas: 44% del trabajo y pierde 7% de las ventajas plantadas de 0,05 ATR; las de 0,03 ATR casi no se ven (3 de 100)
+  - Dónde: edgelab/forja, 16 futuros, velas de 5 min, DESC 2008-2026
+  - Siguiente: Deduplicar por operaciones y no contar hijas como evidencia en todo generador; para ventajas chicas juntar mercados o subir la frecuencia, no el computo
+  - Evidencia: `docs/research/forja_20261223/EXPLORACION.md`
+- **Reloj de las cadenas de opciones diarias de QQQ y SPY (espejo LambdaClass)** (`F-OPCIONES-EOD-RELOJ`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: La foto es de ~16:05 NY (el ruido contra el futuro es mínimo ahí: 2,2 y 1,7 pb contra 5,7 y 4,6 a las 15:59) y el interés abierto es el del arranque del mismo día (su cambio cabe en el volumen de ese día en 98 % de los contratos)
+  - Dónde: paredes_opciones_20261223 (DESC 2018–2025)
+  - Siguiente: Convertir de ETF a futuro con el precio de las 16:05; usar desde la sesión siguiente; la IV del viernes reparte tres días calendario
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Puntuar cada regla en todos los mercados a la vez en lugar de mercado por mercado** (`F-EVIDENCIA-CONJUNTA-ENTRE-MERCADOS`, 2026-12-23, FORJA_20261223)
+  - Efecto: Conjunta: 874 reglas con t ≥ 2,5 en taller dan t media +1,40 en examen (83 % positivas) contra −0,13 las falsas. Mercado por mercado: 43.486 bases reales y 44.303 falsas terminan 40 contra 34, canasta real t −1,8
+  - Dónde: voto_reglas_debiles_20261223 y forja_20261223
+  - Siguiente: Modo conjunto en la forja
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Costo sobre ATR por mercado como primer filtro de una idea intradía** (`F-COSTO-PARED-INTRADIA-FUERA-DE-NQ`, 2026-12-23, MERCADOS_Y_HORAS_COSTO_20261223)
+  - Efecto: Costo NQ 0,006 ATR contra 0,011 a 0,092 en los otros 15. Lo que aparece en bruto (ORB con contexto, repetición por hora t 4,0, reversión de 5 días en tramos de 3 h) vale 0,0005 a 0,02 ATR y fuera de NQ casi nunca paga
+  - Dónde: 16 futuros, DESC A5 2008-2026
+  - Siguiente: Intradía sólo NQ salvo que el bruto esperado supere dos veces el costo; en otros mercados, operaciones de varios días
+  - Evidencia: `docs/research/mercados_y_horas_costo_20261223/EXPLORACION.md`
+- **La réplica EdgeLab reproduce 97–100 % de las entradas del producto en 12 módulos; lo que queda es casi todo hueco de nuestro M1, no regla mal copiada** (`F-FUNDEDSYNC-PARIDAD-RESUELTA`, 2026-12-22, sesion)
+  - Efecto: Entradas iguales: Z 1,000; F 0,996; O 0,995; C 0,994; A1 0,993; W y P 0,992; A20 0,991; V 0,988; S 0,986; E 0,975; R 0,967. T, Q y N sin verificar
+  - Dónde: edgelab/research/fundedsyncstack contra FUNDEDSYNCSTACK 1.0.0.5, 2024-01 a 2026-09; no es evidencia de rentabilidad
+  - Siguiente: Rehacer las series de los módulos con las reglas corregidas y medir cada uno en DESC; completar el M1 de NQ (2025-06-30, 2025-07-01, 2026-01-26 y domingos de cambio de contrato)
+  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`
+- **IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME (stop 1,5 ATR), partido por período con DESC y la REP ya abierta** (`F-IBS-SESION-MAS-DEBIL-2018`, 2026-12-22, SWING_A_INTRADIA_20261222)
+  - Efecto: R por día con señal, juntos: +0,125 hasta 2017, +0,007 en 2018-21, +0,037 en 2022-26 (IC 90 % -0,04 a 0,12). En 2022-26 DESC -0,026 y REP +0,238 (33 días)
+  - Dónde: DESC A5 y REP ya leída en ibs_giro_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: Seguir en papel; si entra en una cuenta, con el tamaño que sale de +0,04 R y no del promedio histórico
+  - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
+- **Partir las ventajas swing (IBS, C2_VZ, pre-FOMC, Tesoros, cambio de mes, estrés de VIX, VIX9D) en tramos horarios** (`F-TRAMOS-SWING-NO-CREAN-VENTAJA`, 2026-12-21, FRENTE_2_20261221)
+  - Efecto: 0 de los tramos sueltos pasan netos: el bruto se reparte por la sesión y cada tramo paga el costo entero; la sesión CME entera (18:05-16:35) conserva la ventaja (IBS +0,138 R, Sharpe 0,82)
+  - Dónde: DESC, 57 + 36 variantes
+  - Siguiente: Pasar swing a intradía con la sesión entera, no con tramos; sumar señales distintas sobre la misma sesión
+  - Evidencia: `docs/research/mapa_tramos_swing_20261221/EXPLORACION.md`, `docs/research/potenciar_sesion_20261221/EXPLORACION.md`
+- **Entrada intradía por giro con hasta 3 disparos dentro de una señal diaria ya fijada** (`F-ENTRADA-FINA-RESCATA-STOP-IBS`, 2026-12-21, FRENTE_2_20261221)
+  - Efecto: En IBS con stop de 0,5 ATR pasa de +0,002 a +0,252 R por día (p pareado 0,009), por las reentradas; no supera a operar sin stop. En C2_VZ empeora, en la prima y la caída fuerte casi no cambia
+  - Dónde: DESC, 61 variantes y 10 de contraste
+  - Siguiente: Usarla sólo para IBS con stop obligatorio; comparar con reentradas sin disparador
+  - Evidencia: `docs/research/sniper_piloto_20261221/EXPLORACION.md`, `docs/research/sniper_reversion_20261221/EXPLORACION.md`
+- **Control sin disparador para IBS10 (18:05-16:35): reentrar a ciegas 0/15/30/60/120 min tras el stop (hasta 3 disparos) vs disparador giro** (`F-IBS-REENTRADA-CIEGA-EXPLICA-RESCATE`, 2026-12-21, FRENTE_2_20261221)
+  - Efecto: Con stop 1,0 ATR: REENT_0m_10 suma +0,105 ATR/mes sobre FIJA_10 (t=+3,00, p=0,003) e iguala a GIRO_3_10 (+0,165 vs +0,167 ATR/mes, dif +0,001, p=0,485); giro solo recorta peor mes (-1,75 vs -2,87) y mejora 2022+. Con stop 0,5: REENT_30m_05 suma +0,095 sobre FIJA_05 (p=0,011) y GIRO_3_05 no lo supera significativo (+0,053, p=0,142). Ninguna supera operar sin stop (+0,175 ATR/mes)
+  - Dónde: DESC, 15 variantes
+  - Siguiente: No atribuir el rescate al patron giro: el efecto principal es reentrar; evaluar giro solo por cola (peor mes)
+  - Evidencia: `docs/research/ibs_reentradas_control_20261221/EXPLORACION.md`
+- **Spread real bid-ask a las 18:05-18:15 ET vs horario regular (09:30-15:55 ET) en ES, NQ y MYM (NT8 tick_history, 0 alpha)** (`F-SPREAD-1805-INDICES-MEDIDO`, 2026-12-21, COSTO_1805_INDICES)
+  - Efecto: ES (57 d): 1,33 vs 1,09 ticks (1,23x, +$3,06). NQ (56 d): 8,45 vs 3,56 ticks (2,37x, +$24,45; 18:00-18:05 10,65 ticks; dom 18:05-18:30 9,65 ticks). MYM (123 d): 6,40 vs 1,73 ticks (3,71x, +$2,34; dom 18:05-18:30 7,08 ticks)
+  - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
+  - Siguiente: Usar spread horario en simulaciones de reapertura (18:05 y domingo), especialmente en NQ/MNQ donde el canonico RTH subestima ~5,4 ticks
+  - Evidencia: `docs/research/costo_1805_indices_20261221/MEDICION.md`
+- **Gamma local +-2% de dealers (SPY_options.parquet D-1) condiciona el regimen de IBS10 intradia** (`F-IBS10-GEX-LOCAL-NEGATIVO`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: DESC 2008-2025: IBS10 con GEX local negativo da +0,172 R sesion (Sh 0,83, p 0,003) y +0,106 R RTH (Sh 0,61, p_placebo 0,005, 2022+ +0,052), mientras con GEX local positivo da +0,033 R sesion (Sh 0,14) y -0,020 R RTH (Sh -0,12). Ponerse corto bajo GEX negativo pierde (-0,027 a -0,061 R en 6 variantes)
+  - Dónde: DESC 2008-2025 (SPY_options + ES/NQ/YM/RTY)
+  - Siguiente: Usar GEX local negativo como comprension del mecanismo de IBS10; no usarlo como pata corta direccional
+  - Evidencia: `docs/research/spy_gex_local_20261221/EXPLORACION.md`
+- **Spread real bid-ask 18:05-18:15 vs 18:30-20:00 vs RTH en MGC, ZB, 6E, 6B y 6J (NT8 ticks, 178-207 dias/activo, 0 alpha)** (`F-SPREAD-1805-MULTIACTIVO-MEDIDO`, 2026-12-21, COSTO_1805_MULTIACTIVO)
+  - Efecto: MGC salta a 6,82 ticks a las 18:05 (2,26x vs 3,02 RTH, p90 12t) y baja a 3,97t a las 18:30. En cambio ZB (1,02t), 6J (1,20t), 6E (1,41t) y 6B (1,34t) se mantienen baratos y a las 18:30 igualan al RTH (1,01-1,15t)
+  - Dónde: DESC/REP/EMBARGO < 2026-10-01; 0 pruebas alfa
+  - Siguiente: Entrar desde 18:30 ET en estrategias nocturnas CME en vez de 18:05 ET para ahorrar 30-50% de spread en MGC/MYM/NQ
+  - Evidencia: `docs/research/costo_1805_multiactivo_20261221/MEDICION.md`
+- **vix9d_open y vix1d_open del panel CBOE** (`F-VIX9D-APERTURA-VICIADA`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Son iguales al cierre del mismo día en 2011-2013 (VIX9D), 2022 y un cuarto de 2023 (VIX1D): fabricaron un Sharpe 0,93 falso
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No usar esas aperturas antes de 2014 y mediados de 2023; ninguna señal del repo las usa
+  - Evidencia: `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`
 - **Tamaño de cuenta prop elegido por valor de la ventaja por dólar de evaluación (cobro esperado menos el de media cero)** (`F-LUCID-CUENTAS-CHICAS-POR-DOLAR`, 2026-12-19, IBS_RETROCESO_CUENTAS_20261219)
   - Efecto: 50K UNOx3 6,11 por dólar, 25K INV_VOL B400 5,02, mejor de 150K 3,23; con media cero el simulador cobra hasta 526,587 USD.
   - Dónde: LucidFlex 25K/50K/150K con la cartera de 8 más la pata IBS retroceso
@@ -709,11 +899,6 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Paridad de la traducción Python/NT8 de FundedSync contra el producto (NQ, 2021-09 → 2026-04)
   - Siguiente: Exportar operaciones del FundedSync original en el Strategy Analyzer (2021-09-01 → 2026-09-01) y comparar operación por operación O, S y W primero; no ajustar parámetros a la imagen
   - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.json`
-- **En el FUNDEDSYNCSTACK original, Z, O y F siguen el reloj de la PC: con hora de Argentina operan a la hora de reloj de Chicago en el huso equivocado (Z a las 06:32 ET en invierno, no en la apertura regular); R, E, C y S de EdgeLab reproducen al producto operación por operación** (`F-FUNDEDSYNC-HORA-LOCAL-Z-O-F`, 2026-11-30, sesion)
-  - Efecto: Grilla NT8 18317f22 (2024-01 → 2026-09, modo cartera, NQ DEC26 ajustado): misma entrada ±1 min E 0,98, R 0,96, C 0,96, S 0,76 (precio igual al tick); V 0,55 y A20 0,32 con 0,95 y 0,85 en mismo día y sentido; Z 0,41 y O 0,86 sólo leyendo la hora local como Chicago, con precio distinto; W 0,19, P 0,04, F 0,03
-  - Dónde: Operación del producto FundedSync en NT8 (PC de Nico) y paridad de la traducción EdgeLab
-  - Siguiente: Poner NT8 (o la PC) en hora de Chicago, volver a exportar la grilla con T y Z y verificar que T entra a la apertura regular de Nueva York antes de operarlo; cargar un año de historia antes del inicio en el Strategy Analyzer
-  - Evidencia: `docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md`, `docs/research/paridad_imagen_vendedor_20261130/RESULTADO_GRILLAS_NT8.json`
 - **Unificar toda la evidencia en un libro con una unidad común (Sharpe neto en vivo), sólo muestras limpias en la verosimilitud, priors declarados (mezcla real/ajuste cuando la duda es binaria) y carteras por lugar de ejecución con C^-1 mu** (`F-VIAS-LIBRO-EVIDENCIA-UNIFICADO`, 2026-11-29, sesion)
   - Efecto: Carril 2 0,47 (P>0 0,98, q20 0,27); CM4 0,54 y OFI 0,49 (P 0,91); Macro RP 0,33; motor V2 0,37; NQ T+R 0,42 bimodal (P 0,67). Cartera capital propio (Carril 2 + Macro + MVC1 + Pre-FOMC + CM4 + OFI) Sharpe 0,89, P(>0) 0,98, q20 0,53, estable 0,82-0,89 en 4 sensibilidades. Ninguna prueba pendiente sola tiene P(confirmar) > 0,26.
   - Dónde: Todas las candidatas vigentes (swing CME/ETF, cripto perpetuos, prop intradía, bonos AR)
@@ -1030,10 +1215,65 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (69)
+## EN_SEGUIMIENTO (80)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
+  - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
+  - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
+  - Siguiente: Usar el contexto sólo en ORB y V
+  - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
+- **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
+  - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
+  - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
+  - Siguiente: Papel con la regla congelada. No cambiar rango, contexto, stop, salida ni índice sobre estos datos, ni volver a leer REP
+  - Evidencia: `docs/research/orb_contexto_nq_rep_20261223/RESULTADO.md`
+- **IBS bajo en índices de EE. UU. sólo paga si el día fue de rango amplio o el VIX está 10 % sobre su media de 10** (`F-IBS-PAGA-CON-DIA-VIOLENTO`, 2026-12-23, SWING_Y_CANASTAS_20261223)
+  - Efecto: Con miedo Sharpe 1,28 contra 0,22 sin miedo; el rango pasa la corrección por 35 contextos (t 4,5). No se repite en ETF 1993-2005 (-0,007 contra +0,094 sin miedo) y elegido antes de 2017 no mejora después (0,44 contra 0,57)
+  - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
+  - Siguiente: Papel con y sin filtro; no cambiar la regla operativa del pilar IBS por esto. Es la misma apuesta que PANICO
+  - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Canasta swing: IBS con miedo, noche arriba y día abajo y nueve patas de calendario y macro, peso por riesgo del pasado** (`F-CANASTA-SWING-NOCHE-DIA-Y-MIEDO`, 2026-12-23, SWING_Y_CANASTAS_20261223)
+  - Efecto: Sharpe 1,18 a 1,71 y caída -28,9 a -22,6 desvíos (reglas elegidas en DESC: inflado). Volatilidad objetivo y freno no suben el Sharpe. En el molde prop no acelera a T+R+Z: 59 % en ambas a mitad de ventaja
+  - Dónde: DESC A5 2012-2026
+  - Siguiente: Usarla para cuenta swing o capital propio, no para cobrar antes en prop; medirla en papel
+  - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **T+R+Z sobre US100 con stop en las tres y riesgo fijo de 1 % por operación en FTMO de dos fases** (`F-FTMO-US100-TRZ-RIESGO-FIJO`, 2026-12-23, FTMO_US100_TRZ_20261223)
+  - Efecto: Sharpe 2,58 en US100 contra 2,40 en NQ. Con la mitad de la ventaja cobra dentro de 12 meses 0,72 (0,36 sin ventaja), 7,6 meses; con 3 % diario y 10+6, 0,69. El robot repite 99-100 % de las entradas de Python en su gemelo C#
+  - Dónde: US100 Dukascopy M1, DESC A5 2018-2026; REP de T, R y Z ya visto; 2018-2019 negativos en T
+  - Siguiente: Demo de FTMO con EdgeLabTRZ_US100 y comparación operación por operación
+  - Evidencia: `docs/research/ftmo_us100_trz_20261223/EXPLORACION.md`
+- **Rupturas intradía sólo cuando no hay una zona Lux contraria sin tocar (72 h) a 0,5 R o más por delante** (`F-CAMINO-LIBRE-ZONA-CONTRARIA`, 2026-12-22, LUX_HFT_25_20261222)
+  - Efecto: NQ 2018-26, banda A2: +0,328 R bruto libre contra -0,004 con zona, post hoc. Con el marco principal de 5 min no se sostiene en 5 muestras ajenas; con 60 min las 5 son positivas, p 0,05 a 0,39
+  - Dónde: DESC A5
+  - Siguiente: Anotar la etiqueta en papel junto a la banda NQ; no usar como filtro
+  - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
+- **Turnaround Tuesday DAX de AlgoTradingHub: lunes desde 02:05 NY bajo la media de 40 días, sale martes 15:55 NY** (`F-ATH-TT-DAX-SIN-POTENCIA`, 2026-12-21, ath_faltantes_20261221)
+  - Efecto: DESC: -0,004 R neto (48 ops), Sharpe -0,01, mínimo detectable 0,32 R; el mismo filtro en martes da +0,016 R
+  - Dónde: DEUIDXEUR Dukascopy M1, sólo DESC 2016-2026
+  - Siguiente: No insistir con estos datos: hace falta historia del DAX anterior a 2016 para decidir
+  - Evidencia: `docs/research/ath_faltantes_20261221/EXPLORACION.md`
+- **Bonos, oro y materias primas en tendencia, comprados tras una caída de 5 ruedas (swing)** (`F-RETROCESO-EN-TENDENCIA-SIN-ACCIONES`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: ETF Sharpe 0,98 contra 0,71 de estar siempre en tendencia; futuros 0,71 con vecinos en 0,39; desde 2022 0,48 y 0,33
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Complemento de capital propio; esperar cerca de 0,4 en futuros
+  - Evidencia: `docs/research/opus_primas_canasta_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_2_20261222/EXPLORACION.md`
+- **Seguir la reacción del día de la Fed en metales y divisas, 18:30 a 08:20** (`F-NOCHE-TRAS-FOMC-METALES-FX`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,173 R, Sharpe 0,76, 0,6 noches por mes; sin las 10 mejores noches queda en cero. El Libro Beige pierde y las minutas dan cero
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Seguir en papel; no gastar REP sola
+  - Evidencia: `docs/research/opus_fed_macro_20261222/EXPLORACION.md`
+- **Oro: seguir un movimiento grande de la sesión asiática en Londres y Nueva York** (`F-ORO-SIGUE-MADRUGADA`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Neto 0,071 R, Sharpe 0,58, casi todo ventas y desde 2022; q 1,0. No depende del horario de Shanghái
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel; no gastar REP
+  - Evidencia: `docs/research/opus_nuevo_flujos_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_2_20261222/EXPLORACION.md`
+- **Comprar BTC y ETH al romper la zona de ruido desde las 09:30 NY y salir 17:00** (`F-RUPTURA-NY-BTC-ETH`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 36 pb netos, Sharpe 1,28, 6,6 operaciones por mes; q 0,15 y sin los 3 mejores meses 0,58; BTC solo 0,11 desde 2024
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: Papel como segunda pata de cripto
+  - Evidencia: `docs/research/opus_nuevo_cripto_20261222/EXPLORACION.md`
 - **Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde 2022; entrando después de la reapertura no paga el costo** (`F-GOTOBI-USDJPY-BID-ASK`, 2026-12-17, GOTOBI_USDJPY_20261217)
   - Efecto: DESC 0,0924 R (p 0,008), REP 0,1893 R (p 0,075); 2022–2026 0,003 R en 122 operaciones
   - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
@@ -1380,10 +1620,155 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (163)
+## NO_REPETIR (209)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
+  - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
+  - Dónde: NQ M1 2018-2026, sólo DESC
+  - Siguiente: Papel con la regla congelada para medir ejecución; no buscar más gestión sobre estos datos
+  - Evidencia: `docs/research/orb_rentable_20261224/EXPLORACION.md`
+- **70 filtros de la web y Substack conocidos antes de las 09:30 (medias, saltos, compresión, ADX, calendario, FOMC, fuerza relativa, movimiento previo a la apertura) sobre 14 módulos de NQ** (`F-FILTROS-WEB-70-SIN-VENTAJA`, 2026-12-24, FILTROS_WEB_20261224)
+  - Efecto: El mejor p corregido por cantidad es 0,59 en la tanda de 57 y 0,23 en la de 13
+  - Dónde: NQ, DESC 2018–2026
+  - Siguiente: No agregar más filtros a los mismos módulos; buscar mecanismos distintos
+  - Evidencia: `docs/research/filtros_web_20261224/EXPLORACION.md`
+- **Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las mejores celdas** (`F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA`, 2026-12-23, opus_20261223)
+  - Efecto: 14,1 millones de celdas: lo elegido rinde en los anios no vistos como los dos placebos, casi siempre Sharpe negativo
+  - Dónde: 32 mercados M1, DESC A5
+  - Siguiente: No ampliar la grilla; partir de reglas con causa y bruto propio
+  - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
+- **Ideas con causa por minuto en energia, metales, agro, indices europeos, bonos y divisas (apertura, rezago, fijaciones, puntas, spread, sesiones)** (`F-DATOS-NUEVOS-INTRADIA-41-MERCADOS`, 2026-12-23, opus_20261223)
+  - Efecto: Cartera elegida hacia adelante: Sharpe bruto +1,28 contra maximo placebo +1,04; con costo real -0,20 a -1,89 y con medio costo tambien negativa. La entrada con limite no la rescata
+  - Dónde: 41 mercados Dukascopy, 2016-2026, DESC
+  - Siguiente: Solo reabrir con costo muy inferior o con mayor recorrido por operacion
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Reversion o seguimiento de la brecha intradia entre 28 pares con beta de 60 ruedas** (`F-DOS-PATAS-INTRADIA-DUKASCOPY`, 2026-12-23, opus_20261223)
+  - Efecto: 16 de 336 variantes con t bruto mayor a 2; mejor t neto +0,4. Brent-WTI revierte pero cuesta 6 a 12 veces lo que rinde
+  - Dónde: Indices, energia, metales, bonos y divisas, DESC
+  - Siguiente: Brent-WTI solo con spread de futuros listado, si hay datos
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Regresion lineal regularizada con retornos y puntas de todos los mercados para predecir 60 y 120 minutos** (`F-MODELO-CONJUNTO-35-MERCADOS-60-120M`, 2026-12-23, opus_20261223)
+  - Efecto: Correlacion fuera de muestra 0,003, igual que tres placebos
+  - Dónde: 18 mercados objetivo, 2019-2026, DESC
+  - Siguiente: Ninguno
+  - Evidencia: `docs/research/datos_nuevos_intradia_20261223/EXPLORACION.md`
+- **Razones diarias con signo previo, solas, votadas o en parejas, en metales, energia, bonos, divisas, Europa y Japon** (`F-RAZONES-ECONOMICAS-SOLAS-Y-PAREJAS-FUERA-DE-INDICES`, 2026-12-23, opus_20261223)
+  - Efecto: Solas: 63 celdas con z>2 contra 68 esperables. Parejas elegidas hacia adelante sin ganancia neta clara; votos netos cero o negativos
+  - Dónde: 22 mercados fuera de los cuatro indices, 13 formas de operar, DESC
+  - Siguiente: No repetir con estas razones diarias; reabrir solo con informacion nueva
+  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Varios disparos de tendencia en cuatro indices filtrados por contexto de ayer y noche, y su inversa sin contexto** (`F-DIA-CON-AIRE-COMBINADA`, 2026-12-23, opus_20261223)
+  - Efecto: A favor: neto +0,018 a -0,012; en contra: +0,026 a -0,053
+  - Dónde: ES, NQ, YM, RTY, DESC taller contra examen
+  - Siguiente: No repetir en canasta de indices; ORB solo en NQ queda aparte
+  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
+- **Continuacion del lado aceptado (distancia, tiempo o volumen sostenidos) de la caja 17-18 NY / 19-20 UTC-3 en EURUSD, con entrada directa, retesteo, reentrada o Londres** (`F-CAJA-ROLLOVER-EURUSD-NO`, 2026-12-23, Nico + opus_20261223)
+  - Efecto: 1.532 noches DESC 2016-2026: bruto +0,004 y neto -0,011 ATR; las 50 mejores del taller dan -0,007 en el examen; igual que cajas en otras 13 horas y negativa en 10 pares y cajas de 30 a 180 min (~180.000 variantes)
+  - Dónde: EURUSD y 9 pares spot, Dukascopy M1
+  - Siguiente: No repetir cajas horarias en divisas con otra definicion de aceptacion; reabrir solo con una causa externa (dato, tasas, flujo) conocida al entrar
+  - Evidencia: `docs/research/caja_rollover_eurusd_20261223/EXPLORACION.md`
+- **Fundir la pared de volatilidad implícita (cierre anterior ± k movimientos esperados) en la sesión siguiente** (`F-IV-PARED-REVERSION`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: DESC 2010–2026, 12 variantes en ES, NQ, GC, YM y RTY: todas negativas. Con IV corta a 1 movimiento: 42 % de rebote, bruto −0,14 R, neto −0,25 R; contra volatilidad histórica +0,01 R (t 0,2)
+  - Dónde: paredes_opciones_20261223 (NT8 M1 + índices de volatilidad CBOE + QQQ)
+  - Siguiente: No repetir la pared como techo o piso. La IV sirve como escala de tamaño, freno u objetivo
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Seguir la ruptura de la banda de volatilidad implícita del día hasta las 15:55** (`F-IV-BANDA-RUPTURA-NO`, 2026-12-23, PAREDES_OPCIONES_20261223)
+  - Efecto: DESC 2010–2026: NQ neto +0,023 ATR (t 1,25), pero ES, YM, RTY y GC juntos −0,019 (t −1,7) y −0,002 desde 2018; bandas de 0,5 y 0,75 peores
+  - Dónde: paredes_opciones_20261223 (cinco mercados, 5 a 10 operaciones por mes)
+  - Siguiente: No abrir como estrategia propia; no se transporta fuera de NQ
+  - Evidencia: `docs/research/paredes_opciones_20261223/EXPLORACION.md`
+- **Operar solo el voto de reglas débiles conjuntas en velas de 5 minutos** (`F-VOTO-REGLAS-DEBILES-SOLO-NO`, 2026-12-23, FORJA_20261223)
+  - Efecto: DESC, examen: bruto +0,015 ATR por operación (t 2,3 a 3,2; falso −0,005) contra costo 0,041: neto −0,026. Subir el umbral no concentra la ventaja
+  - Dónde: voto_reglas_debiles_20261223 (16 futuros, 26 a 255 operaciones por mes)
+  - Siguiente: No operarlo solo: usarlo donde el costo ya está pago
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Pared gamma de QQQ al frente a 0,4 ATR o menos como filtro de entrada en NQ** (`F-GAMMA-PARED-AL-FRENTE-FILTRO`, 2026-12-23, GAMMA_AL_FRENTE_20261223)
+  - Efecto: DESC 2018–2025, 14 módulos, 3.517 de 10.378 operaciones en 573 fechas: diferencia −0,015 desvíos por operación (IC 95 % −0,062 a +0,039), p 0,77 contra paredes de otras fechas; sin W p 0,63. Omitirlas sube el Sharpe de 1,04 a 1,22, pero con paredes de otras fechas sube a 1,27
+  - Dónde: gamma_al_frente_20261223 (operaciones de 14 módulos NQ + paredes de walls_02)
+  - Siguiente: No repetir como filtro de proximidad en NQ. Todo filtro por nivel se compara contra el mismo nivel de otra fecha: un nivel cualquiera ya parece mejorar el Sharpe
+  - Evidencia: `docs/research/gamma_al_frente_20261223/EXPLORACION.md`
+- **Voto de 1.500 reglas conjuntas nuevas como filtro de entrada en NQ** (`F-VOTO-REGLAS-DEBILES-LENTE-2`, 2026-12-23, VOTO_REGLAS_DEBILES_20261223)
+  - Efecto: Examen t 2,51 y taller 1,24; 15 controles p 0,06; en regresión con día, VWAP y noche t 0,2 en taller y 1,9 en examen. No mejora V, ORB, T ni R
+  - Dónde: NQ, DESC, 22.624 reglas nuevas
+  - Siguiente: No seguir con el voto; usar el contexto de noche y ayer
+  - Evidencia: `docs/research/voto_reglas_debiles_20261223/EXPLORACION.md`
+- **Buscar al azar otros disparos dentro de los días de NQ con 2 de 3 contextos** (`F-DISPAROS-NUEVOS-EN-DIAS-CON-CONTEXTO`, 2026-12-23, DISPAROS_EN_DIAS_CON_CONTEXTO_20261223)
+  - Efecto: Elegidas en taller: examen t 2,05 contra −0,75 del control, pero correlación 0,73 con el ORB y t −1,24 una vez descontado; en ES, YM y RTY juntos con NQ, t −0,43
+  - Dónde: NQ, ES, YM y RTY, M1 2018-2026, DESC A5
+  - Siguiente: No repetir la búsqueda por disparo; para una pata distinta cambiar mercado, horario o mecanismo
+  - Evidencia: `docs/research/disparos_en_dias_con_contexto_20261223/EXPLORACION.md`
+- **Comprar capitulación (rango, volumen y caída extremos) en materias primas, bonos, divisas, Europa y Asia, y vender euforia** (`F-CAPITULACION-FUERA-DE-INDICES-US`, 2026-12-23, SWING_Y_CANASTAS_20261223)
+  - Efecto: Neto negativo o cercano a cero en los cinco grupos; en índices 1990-2005, sólo con precio, -0,073 ATR (t -2,6)
+  - Dónde: 27 mercados, DESC A5 2008-2026
+  - Siguiente: No repetir; el efecto es de índices de EE. UU. en el período moderno
+  - Evidencia: `docs/research/swing_y_canastas_20261223/EXPLORACION.md`
+- **Llevar «noche arriba, día abajo» a otras horas, otros mercados con señal propia, ETF de sectores y umbrales más flojos para sumar operaciones** (`F-NOCHE-DIA-SOLO-CIERRE-US`, 2026-12-23, FTMO_DOS_FASES_Y_NOCHE_DIA_20261223)
+  - Efecto: 16.560 celdas por hora y mercado: ninguna con Sharpe neto mayor a 0,8 y promedio igual al placebo de fecha; los días que agregan los umbrales flojos rinden entre -0,04 y +0,04 ATR
+  - Dónde: 32 mercados y 17 ETF, DESC A5 2005-2026
+  - Siguiente: No repetir; la ventaja es del cierre de EE. UU. con 2 o 3 sesiones de tenencia
+  - Evidencia: `docs/research/ftmo_dos_fases_y_noche_dia_20261223/EXPLORACION.md`
+- **Comprar DAX, CAC y FTSE con la señal noche arriba y día abajo de EE. UU.** (`F-NOCHE-DIA-EUROPA-ES-BETA`, 2026-12-23, FTMO_US100_TRZ_20261223)
+  - Efecto: En las mismas fechas Europa rinde igual o menos que EE. UU.; ventaja propia entre -0,07 y +0,05 ATR (t entre -1,3 y 0,8), correlación 0,68 a 0,81
+  - Dónde: DESC A5 2008-2026, 14 combinaciones de hora y tenencia
+  - Siguiente: No repetir; operar EE. UU.
+  - Evidencia: `docs/research/ftmo_us100_trz_20261223/EXPLORACION.md`
+- **Filtro 2 de 3 contextos sobre los módulos en materias primas, monedas, bonos e índices de otras aperturas** (`F-CONTEXTO-SOLO-INDICES-US`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: Examen fijado antes en 9 mercados que no son índices: bruto +0,002 con contexto contra 0,000 sin, p 0,36; neto -0,067 R. Fuera de EE. UU. con apertura local, diferencia 0,000. Sólo separa en índices de EE. UU.
+  - Dónde: DESC 2017-2026, entradas 09:30-16:00
+  - Siguiente: No usar fuera de los índices de EE. UU.; aplicar sólo a entradas desde las 09:30, antes ve el futuro
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
+- **Módulos de fábrica de NQ (T, R, Z, V, N, C, P, E, A20, S) corridos a la apertura local de 10 índices de Europa, Asia y Australia** (`F-MODULOS-NQ-OTRAS-APERTURAS-NO`, 2026-12-23, MODULOS_OTROS_MERCADOS_20261223)
+  - Efecto: 9 de 10 módulos pierden netos en el conjunto (t entre -9,3 y -1,0) y Z da +0,003 R; el bruto queda entre -0,015 y +0,051 R
+  - Dónde: Dukascopy M1 con spread real, DESC 2017-2026
+  - Siguiente: No repetir; la ventaja intradía de estos módulos es de NQ
+  - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
+- **Canasta intradía de cuatro patas elegidas en DESC: noche tras caída después del cierre, yen tras desinfle de volatilidad, yen tras choque de SPY e índices rezagados a fin de mes; 1 R por día** (`F-CANASTA-4P-INTRADIA-REP-NO`, 2026-12-22, CANASTA_4P_REP_20261222)
+  - Efecto: DESC 0,0851 R por día, Sharpe 1,2; REP −0,0053 R, Sharpe −0,07, p 0,5363, p placebo 0,7107
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No rearmar la canasta con las patas que salieron mejor ni abrir HOLDOUT. Antes de otra lectura de REP, exigir que la regla sobreviva a descontar toda su búsqueda dentro de DESC, no sólo a sus vecinas
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`
+- **Comprar 6J una sesión CME (18:30 a 15:55) tras el primer día en que se desinfla un pico de volatilidad (VIX9D/VIX, VIX/VIX3M, VIX o VVIX), stop 1 ATR** (`F-YEN-DESINFLE-VOL-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,203 R; REP 0,053 R en 95 operaciones, p 0,305, p placebo 0,459. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_carril2_vol_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_3_20261222/EXPLORACION.md`
+- **6J el día después de un movimiento de SPY de 2 desvíos o más, del lado del movimiento de SPY, 18:30 a 15:55, stop 1,5 ATR** (`F-YEN-CHOQUE-SPY-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,176 R; REP 0,015 R en 54 operaciones, p 0,448, p placebo 0,304. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_rotacion_motor_20261222/EXPLORACION.md`
+- **Comprar índices en las últimas 7 sesiones del mes si el ES quedó más de 1 desvío por debajo del ZN en ese mes, 18:30 a 15:55** (`F-REZAGO-FIN-MES-INDICES-REP-NO`, 2026-12-22, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: DESC 0,200 R; REP -0,066 R en 86 operaciones, p 0,666, p placebo 0,678. Descriptivo: la que decidía era la canasta, que no replicó
+  - Dónde: canasta_4p_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No repetir en REP ni ajustar la regla; ver F-CANASTA-4P-INTRADIA-REP-NO
+  - Evidencia: `docs/research/canasta_4p_rep_20261222/RESULTADO.md`, `docs/research/canasta_intradia_20261221/EXPLORACION.md`, `docs/research/opus_tesoros_20261222/EXPLORACION.md`
+- **Usar señales swing (IBS, C2_VZ, VIX, ID08, FOMC, cambio de mes, caída, prima, tendencia 20/60) como dirección de reglas intradía (banda NQ, RQ5, SOM, Franklin, T, R)** (`F-SENAL-SWING-COMO-DIRECCION-NO`, 2026-12-22, SWING_A_INTRADIA_20261222)
+  - Efecto: 174 celdas: 10 con p < 0,05 contra 8,7 esperadas. Única con muestra: Franklin vendiendo tras caída fuerte -0,339 R (n 91)
+  - Dónde: DESC A5 2018-26
+  - Siguiente: No repetir en general; sólo vigilar Franklin en contra de una caída fuerte
+  - Evidencia: `docs/research/swing_a_intradia_20261222/EXPLORACION.md`
+- **El 25 % inicial de zonas Lux (OG/VI/FVG) o racimos HFT como freno, como objetivo o como salida de reglas con entrada propia** (`F-ZONA-25-OBJETIVO-Y-SALIDA-NO`, 2026-12-22, LUX_HFT_25_20261222)
+  - Efecto: Como objetivo +1,5 puntos de acierto contra igual distancia al otro lado (+0,6 en 2022-26), 0,001-0,002 ATR contra 0,022 de costo; como salida 0 de 96 celdas ganan a la vez contra la propia y contra un objetivo falso
+  - Dónde: DESC A5, 7 mercados 2006-26 (Lux) y NQ/ES 2025-26 (HFT)
+  - Siguiente: Sólo reabrir si Nico trae eventos exportados de HFTClusterZonesNQ que difieran de esta definición
+  - Evidencia: `docs/research/lux_hft_25_20261222/EXPLORACION.md`
+- **Ruptura del value area a favor de la tendencia, retesteo del extremo y rechazo (M1/M5)** (`F-VALUE-AREA-RETESTEO-RECHAZO-NO`, 2026-12-22, VALUE_AREA_ABSORCION_20261222)
+  - Efecto: A 60 min bruto +0,03 ATR de 5 min y neto -0,18; 0 de 156 entradas positivas en 2018-21 y 2022-26; el extremo real no se distingue de un nivel falso
+  - Dónde: DESC A5 2018-26, NQ ES YM RTY GC CL
+  - Siguiente: No repetir con velas
+  - Evidencia: `docs/research/value_area_absorcion_20261222/EXPLORACION.md`
+- **Ruptura de la banda de ruido en NQ (M5, 9:40-14:55) con filtro de tendencia, stop 2 ATR, arrastre 3,5 ATR y freno tras la primera pérdida** (`F-BANDA-NQ-ARRASTRE-REP-CERO`, 2026-12-22, BANDA_NQ_REP_20261222)
+  - Efecto: DESC 0,1991 R, Sharpe 1,63; REP 0,0047 R, Sharpe 0,04, p 0,4885
+  - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
+  - Siguiente: No ajustar stop, arrastre, media, freno ni índice sobre estos datos. Papel en Sim101 sin costo, sólo para juntar operaciones nuevas y ver llenados
+  - Evidencia: `docs/research/banda_nq_rep_20261222/RESULTADO.md`
+- **BigTrap2Absorption (original y sin el 3 a 1 apilado) en el borde del área de valor, 10 mercados; y el borde sin señal en M1 desde 2008** (`F-BT2A-BORDE-VA-NO-AGREGA`, 2026-12-22, VALUE_AREA_ABSORCION_20261222)
+  - Efecto: Exceso sobre estar en el mismo borde sin señal: NQ +0,02 ATR (t 0,1), sin NQ -0,02 a +0,07. El borde solo en NQ da +0,01 bruto en 2022-jul 2025
+  - Dónde: NQ, ES, YM, RTY, GC, 6E, 6J, 6B, ZB, MBT; DESC A5
+  - Siguiente: Toda señal en un nivel se compara primero contra estar en el nivel sin señal
+  - Evidencia: `docs/research/bt2a_potencia_20261222/EXPLORACION.md`
 - **Ir hacia el strike de QQQ con mayor interés abierto del vencimiento del día (a ±1 % del precio), NQ 14:00 → 15:55** (`F-PINNING-QQQ-NQ-NO`, 2026-12-21, PINNING_QQQ_NQ_20261219)
   - Efecto: DESC: neto −0,0223 R (n 649, p 0,707), p contra placebo 0,382; REP sin abrir
   - Dónde: pinning_qqq_nq_20261219 (opciones QQQ EOD 2011–2025, NQ M1 NT8)
@@ -1394,6 +1779,91 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: externo_antigravity_20261220 y campañas propias del 2026-12-17
   - Siguiente: No repetir estas reglas; una idea intradía nueva necesita información que no esté en las velas M1 del mismo mercado
   - Evidencia: `docs/research/externo_antigravity_20261220/EXPLORACION.md`
+- **Ir contra el cambio semanal de posición por clase de operador (COT desagregado y TFF) con entradas diarias planas al cierre, 15 futuros** (`F-COT-CLASES-SESION-NO`, 2026-12-21, CRUCE_B1_DATOS_NUEVOS)
+  - Efecto: Bruto de +0,012 a +0,042 R por día en especuladores contra 0,03 a 0,09 R de costo; mejor neto +0,009 R (p 0,35); comerciales y gestores, nada
+  - Dónde: DESC 2010-2026, 18 variantes
+  - Siguiente: No repetir intradía; como swing semanal de un solo costo sigue F-COT-LIQUIDEZ-SEMANAL
+  - Evidencia: `docs/research/cot_clases_sesion_20261221/EXPLORACION.md`
+- **Dentro de la sesión en ES, NQ, YM y RTY: flujo de rebalanceo 60/40 por bandas, sorpresa de volatilidad implícita, noche previa a empleo/ISM/CPI con VIX subiendo, tercer viernes, y última media hora en días extremos** (`F-IDEAS-MASIVAS-LOTE1-NO`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: Netos de +0,006, −0,056, −0,029 a −0,110, −0,017 y −0,022 R por operación; ninguna cubre el costo
+  - Dónde: DESC, 57 variantes
+  - Siguiente: No repetir; lo que quedó vivo es F-CAIDA-FUERTE-SESION
+  - Evidencia: `docs/research/rebalanceo_60_40_20261221/EXPLORACION.md`, `docs/research/calendario_miedo_20261221/EXPLORACION.md`, `docs/research/cierre_forzado_20261221/EXPLORACION.md`
+- **Caída del ES de 16:00 a 16:00 mayor que el 67 % de los movimientos de 250 sesiones: comprar ES, NQ, YM y RTY 18:05 y salir 16:35** (`F-CAIDA-FUERTE-SESION-NO-REPLICA`, 2026-12-21, CAIDA_FUERTE_REP_20261221)
+  - Efecto: DESC 0,1729 R, Sharpe 1,12; REP −0,0568 R, Sharpe −0,26, p 0,6979. Con stop y sin los días de IBS también pierde en REP
+  - Dónde: caida_fuerte_rep_20261221; HOLDOUT sin abrir
+  - Siguiente: No repetir ni ajustar umbral, filtro o stop mirando REP; tampoco sumarla a la canasta de sesión entera
+  - Evidencia: `docs/research/caida_fuerte_rep_20261221/RESULTADO.md`
+- **Idea 73: netear las 16 series congeladas de Carril2_Sell16 por sesiones CME (18:05-16:35, tope 1 R/dia) con friccion canonica en cada reapertura** (`F-CARRIL2-NETEADA-SESION-NO`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: Binaria 5 mercados: +0,003 R/op, +0,023 R/mes, Sharpe 0,05 (2018+: -0,27; 2022+: -0,56) vs IBS10 solo +0,138 R/op, Sharpe 0,82; 95,6% de los dias de IBS10 ya estaban dentro de Carril 2 y los 2.129 dias sin IBS10 dan -0,012 R/op (-0,076 R/mes)
+  - Dónde: DESC, 12 variantes y solapamiento; REP y HOLDOUT sin tocar para la version neteada
+  - Siguiente: No repetir; en prop intradia usar IBS10 solo en vez de netear Carril 2
+  - Evidencia: `docs/research/carril2_neteada_20261221/EXPLORACION.md`
+- **Ideas 60, 57 (+ IV_NASDAQ) y 50: sustituir entrada a mercado en apertura por orden limite (0,15-0,25 ATR) con respaldo a mercado (12:00/13:00/02:55)** (`F-LIMITE-RESPALDO-SELECCION-ADVERSA`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: Seleccion adversa en las 4 senales: los dias no llenados (15-31%) ganan +0,65 a +1,05 R a mercado. ID60 ZN/ZB cae de +0,024 a -0,093 R puro / -0,122 R respaldo (solo comision); C2_VZ cae de +0,046 a +0,026 R (com.) / +0,018 R (base); IV_NASDAQ (pendiente) negativo (-0,011 a -0,034 R); ID50 IBS10 rescata stop 1,0 (+0,022 a +0,050 com. / +0,035 base) sin superar 09:30 sin stop (+0,075 R, Sh 0,55)
+  - Dónde: DESC, 31 variantes
+  - Siguiente: No reemplazar entradas fijas de C2_VZ o ZN/ZB por limites; evaluar si conviene ID50 solo como rescate de stop obligatorio
+  - Evidencia: `docs/research/limite_con_respaldo_20261221/EXPLORACION.md`
+- **Ideas 33 (prima de volatilidad CBOE propia VIX/VXN/VXD/RVX/GVZ), 14 (compuesto nocturno 6J + NKD-ES), 12 (ruptura 24h NY) y 15 (gap dominical en 16 futuros)** (`F-IDEAS-BAJISTAS-Y-PRIMA-CBOE-NO`, 2026-12-21, IDEAS_MASIVAS_20261221)
+  - Efecto: ID33 plana: 4 indices +0,012 R (Sh 0,14), VXN en NQ/ES 2008-2010 +0,004 R (Sh 0,08, sin top 3 -0,130 R/m), GC/GVZ +0,005 R; ID14 compuesto -0,017 R (Sh -0,19, 6J solo -0,071, cortos -0,037; z2 solo plano +0,003 en todo DESC pero +0,110 en 2022+); ID12 combinada -0,041 R (Sh -0,45, cortos -0,061/-0,085); ID15 16 futuros -0,095 R (Sh -1,48, 13 nuevos t=-5,37)
+  - Dónde: DESC, 25 variantes
+  - Siguiente: No repetir ID33/ID12/ID15 ni el compuesto ID14; rebajar confianza en F-PRIMA-NASDAQ-SESION
+  - Evidencia: `docs/research/bajistas_y_prima_cboe_20261221/EXPLORACION.md`
+- **En sesion CME diaria (DESC): Oro Overnight GC/SI (18:05/18:30-08:20), Goldman Roll dias 5-9 (CL/NG/GC/SI/HG), Idea 81 TEMPORADA_NKD diaria, y superficie CBOE (ID10 VVIX+VIX3M/VIX6M, VolTarget corto, HYG/LQD credito corto)** (`F-ORO-GOLDMAN-NKD-VOLSURFACE-SESION-NO`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
+  - Efecto: Ninguna cubre la friccion de reapertura diaria: GC overnight -0,053 a -0,062 R (Sh -1,16 a -1,51, bruto +0,001); Goldman Roll -0,015 a -0,063 R (0/5 mercados); NKD TEMPORADA diaria -0,070 a -0,102 R (Sh -0,70 a -0,82); ID10 bonos -0,251 R, VolTarget/credito corto -0,048 a -0,153 R (0/4 mercados)
+  - Dónde: DESC, 41 variantes
+  - Siguiente: No repetir en reapertura diaria CME; TEMPORADA_INTL4 e ID10 solo tienen sentido en tenencia semanal/swing de un solo costo
+  - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`
+- **Hipotesis #4 de Astra (Subasta interrumpida por costo: desplazamiento >=2 sigma + ensanchamiento y normalizacion de spread L1 en 10-60s) sobre ticks L1 reales de MGC, MYM, 6E, 6B y 6J** (`F-SUBASTA-INTERRUMPIDA-L1-NO`, 2026-12-21, ASTRA_MICROESTRUCTURA_20261221)
+  - Efecto: 10.993 eventos DESC (92-120 dias/activo): continuacion pierde tras cruzar bid/ask en 5/5 activos (-1,05 a -4,11 ticks; t=-5,2 a -13,5 en FX; Ev-Ctrl negativo en MGC/MYM a 30m: -17,1 y -23,5 ticks); el fade tampoco cubre spread+comision+1 tick
+  - Dónde: Solo A5 DESC < 2026-10-01 (tick_history + tick_history_MGC_20261002)
+  - Siguiente: No repetir sobre L1 en barras de 10s; cerrar Hipotesis #4 de Astra
+  - Evidencia: `docs/research/subasta_interrumpida_20261221/EXPLORACION.md`
+- **Barrido Kaggle S2I Neon Primas y Bonos/Metales (919 ensayos v3, flat <=15:55 ET, costos horarios reales, solo DESC): friccion diaria destruye 5/6 familias lentas no-equity** (`F-S2I-NEON-NO-EQUITY-INTRADIA-NO`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
+  - Efecto: 0/919 pasan BH FDR (2/919 nominal). FAM_BONOS_METALES_MOM_ACTIVO (0/286 net>0), ESTAC_COMMOD (bruto real p_plac 0,027 pero 2/152 net>0), ID11 HG/GC (81,9% bruto>0 pero 0/116 net>0), MACRO_TASAS_VOL DTB3/VIX/GVZ (0/104) y COMBO_SINERGIA (0/164) quedan cerradas intradia por barrera aritmetica de friccion diaria (0,017-0,053 R/d vs deriva +0,015-0,021 R/d). Unica excepcion micro-satelite: EOM_T2 ZN+ZB VOL_HIGH 18:30-15:55 S15 (0,42 d/m, Sh +0,63, 22+ +1,40, corr_ES -0,101, q_BH=1,0; solo forward en papel)
+  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-no-equity-20261221 v3)
+  - Siguiente: Mantener primas lentas no-equity (MOM, ESTAC, ID11) exclusivamente en swing multi-dia; no reintentar conversion diaria plana CME en estas 5 familias
+  - Evidencia: `docs/research/s2i_neon_no_equity/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
+- **IBS < 0,10 en ES/NQ/YM/RTY dentro de la sesión CME, entrada en giro tras caer 0,5 ATR (memoria 60 min), stop 1 ATR, hasta 3 disparos, 18:30 a 16:35** (`F-IBS-GIRO-REP-NO-MEJORA`, 2026-12-21, IBS_GIRO_REP_20261222)
+  - Efecto: DESC 0,1532 R, Sharpe 0,95; REP 0,0368 R, Sharpe 0,13, p 0,4253. Caída máxima en REP 5.12 R contra 3.91 R de una sola entrada con stop 1,5 ATR
+  - Dónde: ibs_giro_rep_20261222; HOLDOUT sin abrir
+  - Siguiente: No ajustar el giro ni probar sus vecinos (VWAP, falla de rango, mezcla) en REP: comparten días y mecanismo. Para props, IBS con una sola entrada como pata y buscar patas de otra fuente
+  - Evidencia: `docs/research/ibs_giro_rep_20261222/RESULTADO.md`
+- **Reversión al VWAP anclado (02:00 a 04:00 CT) en 6E, bandas de 0,5 a 1,5 desvíos, objetivo VWAP o banda opuesta, con filtro de distancia y RSI(7); regla de @hengyanquant y vecinos** (`F-VWAP-ANCLADO-6E-PICO`, 2026-12-21, VWAP_ANCLA_6E_20261221)
+  - Efecto: Regla corta del autor (ancla 03:00 CT, k 0,75, distancia 19-23, RSI <= 25): PF neto 1,61 en 2020-2026 (n 87, período de su elección) y 0,81 en 2006-2019 (n 134). Distancias vecinas 0,80 y 0,66. Correlación del bruto entre épocas 0,006 en 4.476 variantes. Libra y yen no la repiten
+  - Dónde: DESC A5 de 6E, 6B y 6J, M1; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir ni ajustar distancia, ancla o RSI. El estiramiento con RSI extremo deja unos 4 ticks brutos en 6E, igual al costo: sólo se retoma con ejecución límite medida
+  - Evidencia: `docs/research/vwap_ancla_6e_20261221/EXPLORACION.md`, `docs/research/vwap_ancla_6e_20261221/INDAGACION.json`
+- **K4H10 8H de Antigravity (TRIPLE y FCARRY de 7 días, una fase)** (`F-CRIPTO-8H-NEON-COSTO-Y-RELOJ`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: Informado 1,37 y 1,56 con 5 pb por lado; con 10 por lado y deriva real 1,04 y 1,18; con el reloj 00/08/16 UTC 0,73 y 0,18
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No gastar REP en esa regla; repartir en tramos y cobrar 10 pb o más por lado
+  - Evidencia: `docs/research/opus_cripto_20261222/EXPLORACION.md`
+- **Subir la frecuencia de IBS con otras sobreventas diarias, sobreventa del mismo día o lado corto** (`F-IBS-MAS-FRECUENCIA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 350 reglas: nada fuera de los días de IBS (mejor q 0,94); la sobreventa del mismo día pierde; el corto con IBS alto no paga
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No agregar variantes de IBS; la frecuencia sale de otras patas
+  - Evidencia: `docs/research/opus_ibs_20261222/EXPLORACION.md`
+- **Flujos con hora fija: liquidación de CL, NG, GC, SI, HG, ZN y ZB, ETF apalancados, fixing de Londres, cierre LME, cierre de Europa, EIA y API** (`F-FLUJOS-HORA-FIJA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 1.179 mediciones; el empuje a la liquidación se ve en plata pero es la mitad del costo
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir con órdenes a mercado
+  - Evidencia: `docs/research/opus_nuevo_flujos_20261222/EXPLORACION.md`
+- **Adelanto y rezago intradía entre 16 futuros y 3 índices europeos y japonés** (`F-RELATIVO-INTRADIA-CLASES-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 15.224 variantes: correlación entre años pares e impares 0,04; la mejor (ZB contra CL) da 0,25 desde 2019
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir el mapa
+  - Evidencia: `docs/research/opus_nuevo_relativo_20261222/EXPLORACION.md`
+- **Ciclo de subastas del Tesoro dentro del día y fin de mes intradía en ZN y ZB** (`F-SUBASTAS-TESORO-INTRADIA-NO`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: 2.682 miradas: ninguna regla de subasta paga el costo; fin de mes 0,075 neto y -0,005 con costo adverso
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No repetir intradía
+  - Evidencia: `docs/research/opus_tesoros_20261222/EXPLORACION.md`
+- **DAX y CAC en horario de EE. UU. en temporada de balances, eligiendo lunes, martes y viernes** (`F-TEMPORADA-DAX-DIAS-SOBREAJUSTE`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
+  - Efecto: p de 0,013 a 0,14 al descontar las 31 combinaciones de días; sin elegir días Sharpe 0,71 en DAX y 0,50 juntos
+  - Dónde: DESC A5; REP y HOLDOUT sin abrir
+  - Siguiente: No usar el filtro de días
+  - Evidencia: `docs/research/opus_temporada_20261222/EXPLORACION.md`
 - **Señal XS dollar-neutral cripto log(qvol_7d/qvol_30d) * sign(ret_7d), quintiles, liquidez >= $50M/día, rebalanceo semanal t+1** (`F-CRIPTO-ID17-VOL-RATIO-NO`, 2026-12-20, CRIPTO_ID17_VOL_RATIO_20261220)
   - Efecto: DESC (1154 d): Sh_d 1,563 (30 bps: 1,320), p_mes 0,001, p_placebo 0,0025; REP única lectura LibroLord (360 d, t=1, nivel=0,01094): −9,84 % anual, Sh_d −0,211 (30 bps: −0,419), MDD −55,74 %, p_mes 0,592, p_placebo 0,6933; 4/6 años negativos; empeora CRIPTO_COMBO en REP (ΔSh 70/30 = −0,590, 50/50 = −1,182)
   - Dónde: cripto_id17_vol_ratio_20261220 (Binance USDT perpetuos 4h->1d + funding, < 2026-10-01)
@@ -2200,10 +2670,35 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (20)
+## SIN_FACTOR (24)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Modelo conjunto (lineal y árboles) sobre 16 futuros que decide a las 03:00, 10:00 y 13:00 NY con la forma del precio propia y de otros 5 mercados** (`F-FORMA-DEL-PRECIO-16-FUTUROS-NO-PREDICE-EL-DIA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC 2013-2026, 18 miradas: bruto -0,012 a +0,008 ATR contra costo 0,015 a 0,040, igual al control con días mezclados; todas pierden netas. Sensibilidad baja: una ventaja plantada de 0,06 ATR sólo dejó 0,008 a 0,012 de bruto
+  - Dónde: ES NQ YM RTY EMD NKD GC SI HG CL NG 6E 6B 6J ZN ZB, M1, DESC A5
+  - Siguiente: No repetir modelos amplios de sólo precio; buscar causas con hora fija y condiciones puntuales descorrelacionadas de T
+  - Evidencia: `docs/research/cobro_rapido_20261222/EXPLORACION.md`
+- **Reglas intradía de sólo precio en 15 minutos (comprar una ventana, seguir el movimiento previo, romper un rango) cruzadas con hasta 2 estados del día previo o conocidos al entrar, por mercado, por canasta de clase y entre mercados** (`F-PRECIO-POR-ESTADOS-38-MERCADOS-NO-PAGA`, 2026-12-22, opus_20261222)
+  - Efecto: DESC 2008-2026, unos 5 millones de casillas superpuestas por corte: lo mejor de unos años da en los otros entre -0,08 y +0,003 ATR neto, parecido al calendario corrido. Las rupturas dejan bruto +0,008 ATR de media contra 0,035 de costo
+  - Dónde: 16 futuros y 22 series de Dukascopy, DESC A5, plano en el día
+  - Siguiente: No repetir barridos de sólo precio en 15 minutos; buscar más recorrido por operación, entrada pasiva que baje el costo o causas fuera del precio. Consultar python -m edgelab matriz antes de proponer
+  - Evidencia: `docs/research/matriz_precio_20261222/EXPLORACION.md`
+- **Estrategias de la fábrica SQX (fabrica_sqx_20261130) contra sus propias corridas de control** (`F-SQX-FABRICA-IGUAL-A-SU-CONTROL`, 2026-12-22, opus_20261222)
+  - Efecto: DESC, 153 reales y 925 controles con 60 o más operaciones en años pares y en impares: t mayor que 1 en las dos mitades, 1,3 % contra 1,7 %; t media -0,52 contra -0,58
+  - Dónde: 12 instrumentos, 29 familias, DESC A5
+  - Siguiente: No reciclar esa fábrica; al reunir operaciones guardadas, excluir siempre las corridas con nulo verdadero
+  - Evidencia: `docs/research/matriz_precio_20261222/EXPLORACION.md`
+- **121 ideas intradia con causa declarada (datos macro, fixings, opciones, posiciones, entre mercados, limite, recorrido, volumen), 346 variantes** (`F-CIEN-IDEAS-INTRADIA-BRUTO-NO-PAGA`, 2026-12-22, opus_20261222)
+  - Efecto: 33 variantes superan al placebo por 2 desvios contra 8 esperables, pero solo 2 llegan a t neto 2; elegir 10 en unos anios da Sharpe -0,3 a -0,6 en los otros
+  - Dónde: 29 mercados en 1 minuto, DESC A5, plano en el dia
+  - Siguiente: Mirar python -m edgelab matriz --ideas antes de proponer; buscar flujos obligados con hora fija
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`
+- **Encender y apagar muchas estrategias segun su desempeno reciente, el de su familia y mercado, duracion y contexto** (`F-ENCENDER-POR-RACHA-NO-PREDICE`, 2026-12-22, opus_20261222)
+  - Efecto: La racha propia rinde igual que en el placebo. Un ridge con todo sube el bruto a +0,012 ATR contra +0,002 del placebo (correlacion 0,05) pero no paga el costo; compensar ordenes ahorra 5 a 8 % entre las elegidas
+  - Dónde: 896 mil operaciones de 346 variantes, 2012-2026, y 1.446 estrategias del repo; DESC A5
+  - Siguiente: Repetir el modelo lineal solo sobre reglas con bruto propio; no elegir por racha
+  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`
 - **Franklin (NQ/ES, señal 09:59) separado por volatilidad implícita de QQQ 1–7 días menos 25–35 días de la víspera** (`F-FRANKLIN-QQQ-PLAZO-IV`, 2026-12-21, FRANKLIN_QQQ_20261219)
   - Efecto: DESC: invertida menos normal 0,219 R (IC95 −0,17 a 0,64), p 0,285, p placebo 0,239
   - Dónde: franklin_qqq_20261219 (DESC 2022–2025)
@@ -2214,11 +2709,6 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: DESC A5, REP sin leer
   - Siguiente: No volver a correr ni perseguir las celdas chicas; de ORB v3 queda sólo la lección de diseño ya asentada
   - Evidencia: `docs/research/cierre_tablas_20261202/RESULTADO.md`, `docs/research/tablas/CAMPANA-EMA-POC/EXPLORACION.md`, `docs/research/campana_ema_poc_20261202/PREREGISTRO.md`, `docs/research/tablas/IMP-ESF-PICOS/EXPLORACION.md`, `docs/research/impulso_esfuerzo_picos_20261202/PREREGISTRO.md`, `docs/research/tablas/ORB-V3-MEC/EXPLORACION.md`, `docs/research/orb_v3_mecanica_20261202/PREREGISTRO.md`
-- **Cobertura cambiaria de fin de mes: 6E y 6B hacia el fixing de Londres segun el retorno del mes de ES** (`F-FIX-FIN-DE-MES-FX`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
-  - Efecto: DESC +0,036 R por operacion (bruto +0,067 contra +0,008 otros dias), t 0,75, p 0,23, MDE 0,087 R/mes: sin potencia
-  - Dónde: DESC A5, REP sin leer
-  - Siguiente: No perseguir solo: un evento por mes no alcanza; reabrir solo con mas monedas con spread medido
-  - Evidencia: `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Contra el gap de reapertura del domingo (>= 0,15 ATR) en 6E, 6B y GC, salida lunes 16:00** (`F-GAP-DOMINGO-FX-ORO`, 2026-12-15, HUECOS_INTRADIA_PROP_20261215)
   - Efecto: DESC +0,036 R por operacion, t 0,91, p 0,18, MDE 0,061 R/mes: sin potencia
   - Dónde: DESC A5, REP sin leer

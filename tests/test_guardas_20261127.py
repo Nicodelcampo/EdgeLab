@@ -40,3 +40,12 @@ def test_k60_exigir_sin_holdout_no_abierto_bloquea_y_permite():
     exigir_sin_holdout_no_abierto([f_ho], "CARRIL2_A5")
     with pytest.raises(ValueError, match="TERMINAL"):
         exigir_sin_holdout_no_abierto([20261005], "CARRIL2_A5")
+
+
+def test_mascara_desc_no_deja_pasar_rep():
+    from edgelab.holdout import a5_meses, mascara_a5_desc
+    por_bloque = {b: int(f"2024{m:02d}15") for m, b in a5_meses(2024).items()}
+    d, r, h = por_bloque["DESC"], por_bloque["REP"], por_bloque["HOLDOUT"]
+    assert list(mascara_a5_desc([d, r, h, 20261001])) == [True, False, False, False]
+    assert list(mascara_a5_desc([d, d, d], [d, r, h])) == [True, False, False]
+    assert list(mascara_a5_limpia([d, r, h])) == [True, True, False]      # por eso no sirve para explorar

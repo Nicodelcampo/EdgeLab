@@ -1,0 +1,15 @@
+{
+ "pregunta": "¿Ir contra el cambio semanal de posición de una clase de operador (Kang, Rouwenhorst y Tang) paga dentro de la sesión, plano cada día, la semana en que el informe ya es público?",
+ "senales": [
+  {"id": "MATERIAS_ESPEC", "senal": "COT", "parametros": {"clase": "especulador"}, "mercados": ["GC", "SI", "HG", "CL", "NG"]},
+  {"id": "MATERIAS_ESPEC_Z1", "senal": "COT", "parametros": {"clase": "especulador", "umbral": 1.0}, "mercados": ["GC", "SI", "HG", "CL", "NG"]},
+  {"id": "MATERIAS_COMERCIAL", "senal": "COT", "parametros": {"clase": "institucional"}, "mercados": ["GC", "SI", "HG", "CL", "NG"]},
+  {"id": "INDICES_ESPEC", "senal": "COT", "parametros": {"clase": "especulador"}, "mercados": ["ES", "NQ", "YM", "RTY", "EMD"]},
+  {"id": "INDICES_ESPEC_Z1", "senal": "COT", "parametros": {"clase": "especulador", "umbral": 1.0}, "mercados": ["ES", "NQ", "YM", "RTY", "EMD"]},
+  {"id": "INDICES_GESTOR", "senal": "COT", "parametros": {"clase": "institucional"}, "mercados": ["ES", "NQ", "YM", "RTY", "EMD"]},
+  {"id": "FX_TASAS_ESPEC", "senal": "COT", "parametros": {"clase": "especulador"}, "mercados": ["6E", "6B", "6J", "ZN", "ZB"]},
+  {"id": "FX_TASAS_ESPEC_Z1", "senal": "COT", "parametros": {"clase": "especulador", "umbral": 1.0}, "mercados": ["6E", "6B", "6J", "ZN", "ZB"]},
+  {"id": "FX_TASAS_GESTOR", "senal": "COT", "parametros": {"clase": "institucional"}, "mercados": ["6E", "6B", "6J", "ZN", "ZB"]}
+ ],
+ "ventanas": {"SESION": ["18:05", "16:35"], "DIA": ["09:30", "16:35"]}
+}

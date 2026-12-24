@@ -1,0 +1,12 @@
+{
+ "pregunta": "¿La canasta de cuatro patas intradía elegida en DESC gana neto en REP como una sola regla?",
+ "familia": "CANASTA_INTRADIA_4P",
+ "primarias": ["CANASTA"],
+ "canasta": {"id": "CANASTA", "patas": ["POSCIERRE", "YEN_VOL", "YEN_CHOQUE", "REZAGO"]},
+ "fichas": [
+  {"id": "POSCIERRE", "senal": "POSCIERRE", "parametros": {"caida": 0.12, "desde": "15:55", "hasta": "16:45"}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "09:25"]},
+  {"id": "YEN_VOL", "senal": "DESINFLE_VOL", "parametros": {"pico": 0.8, "baja": 0.05, "ventana": 250, "memoria": 6}, "mercados": ["6J"], "ventana": ["18:30", "15:55"], "stop_atr": 1.0},
+  {"id": "YEN_CHOQUE", "senal": "CHOQUE_SPY", "parametros": {"desvios": 2.0, "lado": 1}, "mercados": ["6J"], "ventana": ["18:30", "15:55"], "stop_atr": 1.5},
+  {"id": "REZAGO", "senal": "REZAGO_FIN_MES", "parametros": {"desvios": 1.0, "ultimos": 7}, "mercados": ["ES", "NQ", "YM", "RTY"], "ventana": ["18:30", "15:55"]}
+ ]
+}

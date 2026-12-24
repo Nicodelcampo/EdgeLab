@@ -1,0 +1,9 @@
+{
+ "pregunta": "¿La prima de volatilidad del Nasdaq en su quintil alto (opciones de QQQ) paga comprar los cuatro índices en la sesión siguiente, neto y con stop de cuenta prop?",
+ "senales": [
+  {"id": "PRIMA_QQQ_4", "senal": "IV_NASDAQ", "parametros": {"medida": "prima", "percentil": 0.8}, "mercados": ["ES", "NQ", "YM", "RTY"]},
+  {"id": "PRIMA_QQQ_NQ_ES", "senal": "IV_NASDAQ", "parametros": {"medida": "prima", "percentil": 0.8}, "mercados": ["ES", "NQ"]}
+ ],
+ "ventanas": {"SESION": ["18:05", "16:35"], "NOCHE": ["18:05", "09:25"]},
+ "variantes": {"SIN_STOP": {}, "STOP15": {"stop_atr": 1.5}, "STOP10": {"stop_atr": 1.0}}
+}

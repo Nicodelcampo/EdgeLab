@@ -1,0 +1,106 @@
+{
+ "pregunta": "¿El flujo de los fondos 60/40, leído con la señal diaria por bandas, mueve los índices y los bonos la sesión siguiente, más que la reversión simple?",
+ "senales": [
+  {
+   "id": "IND",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {},
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "IND_TODOS",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "percentil": 0.0
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "IND_COMPRAS",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": 1
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "IND_VENTAS",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "solo": -1
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "CTRL_R1",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "medida": "r1"
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "CTRL_R5",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {
+    "medida": "r5"
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "BONOS",
+   "senal": "REBALANCEO_60_40",
+   "parametros": {},
+   "mercados": [
+    "ZN",
+    "ZB"
+   ]
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ],
+  "DIA": [
+   "09:30",
+   "15:55"
+  ]
+ },
+ "variantes": {
+  "SIN": {},
+  "ST15": {
+   "stop_atr": 1.5
+  }
+ }
+}

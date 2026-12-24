@@ -1,0 +1,66 @@
+{
+ "pregunta": "¿IBS con entrada en giro replica en REP y baja el riesgo frente a entrar a ciegas?",
+ "familia": "S2I_CAIDA_PREVIA_REP",
+ "primarias": [
+  "GIRO"
+ ],
+ "fichas": [
+  {
+   "senal": "IBS10",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "ventana": [
+    "18:30",
+    "16:35"
+   ],
+   "id": "GIRO",
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "giro",
+    "parametros": {
+     "atr": 0.5,
+     "memoria": 60
+    },
+    "disparos": 3
+   }
+  },
+  {
+   "senal": "IBS10",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "ventana": [
+    "18:30",
+    "16:35"
+   ],
+   "id": "REENTRADA_CIEGA",
+   "stop_atr": 1.0,
+   "entrada": {
+    "disparador": "inmediata",
+    "disparos": 3
+   }
+  },
+  {
+   "senal": "IBS10",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "ventana": [
+    "18:30",
+    "16:35"
+   ],
+   "id": "FIJA_ST15",
+   "stop_atr": 1.5
+  }
+ ]
+}

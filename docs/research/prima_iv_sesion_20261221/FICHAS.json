@@ -1,0 +1,121 @@
+{
+ "pregunta": "¿La prima de volatilidad alta del propio índice paga comprar la sesión siguiente en los cuatro índices, crece con el percentil y viene de la prima o de una de sus dos partes?",
+ "senales": [
+  {
+   "id": "Q1",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "desde": 0.0,
+    "hasta": 0.2
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "Q2",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "desde": 0.2,
+    "hasta": 0.4
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "Q3",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "desde": 0.4,
+    "hasta": 0.6
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "Q4",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "desde": 0.6,
+    "hasta": 0.8
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "Q5",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "desde": 0.8,
+    "hasta": 1.0
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "IMPLICITA_ALTA",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "medida": "implicita"
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "REALIZADA_BAJA",
+   "senal": "PRIMA_IV",
+   "parametros": {
+    "medida": "realizada",
+    "desde": 0.0,
+    "hasta": 0.2
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ]
+  },
+  {
+   "id": "SOLO_NQ_Q5",
+   "senal": "PRIMA_IV",
+   "parametros": {},
+   "mercados": [
+    "NQ"
+   ]
+  }
+ ],
+ "ventanas": {
+  "SESION": [
+   "18:05",
+   "16:35"
+  ],
+  "DIA": [
+   "09:30",
+   "16:35"
+  ]
+ }
+}

@@ -203,3 +203,100 @@ Episodios (§6):
 Aporte al referente:
 - R, E, C y S de EdgeLab reproducen al producto operación por operación, con precio igual al tick.
 - Se encontró que Z, O y F del producto operan a otra hora en una PC con hora de Argentina: es un riesgo operativo directo sobre Z.
+
+## 8. Con la hora correcta la réplica coincide en 12 módulos (agregado el 2026-12-22; reemplaza la lectura por módulo de §6)
+- **Corrida:** el mismo producto (1.0.0.5, build 2026-10-29.1), 2024-01-01 → 2026-09-30, NQ DEC26 sin ajustar, modo cartera, perfil
+  Lucid50K, bloqueo de noticias apagado. Windows, NinjaTrader **y los datos guardados** en hora de Chicago.
+- **Qué fallaba en noviembre:** la hora, no la traducción. Además de Windows y NT8, el historial M1 de NQ estaba grabado en hora de Buenos
+  Aires y NT8 lo leía como hora local; hubo que volver a bajarlo. ES y MNQ muestran las mismas horas en sus archivos.
+- **Uso:** paridad. No se midió rentabilidad ni se eligió ninguna regla.
+
+| Módulo | Entradas NT8 / EdgeLab | Misma entrada (±1 min) | Mismo precio | Misma salida (±1 min) | Mismo precio de salida |
+|---|---|---|---|---|---|
+| **R** | 92 / 90 | 0,967 | 1,000 | 1,000 | 1,000 |
+| **Z** | 73 / 73 | 1,000 | 1,000 | 0,986 | 0,986 |
+| **A20** | 634 / 630 | 0,989 | 0,997 | 0,960 | 0,995 |
+| **V** | 403 / 404 | 0,938 | 1,000 | 0,965 | 0,990 |
+| **S** | 1183 / 1189 | 0,986 | 1,000 | 0,988 | 0,889 |
+| **E** | 634 / 624 | 0,975 | 1,000 | 0,982 | 0,997 |
+| **C** | 179 / 176 | 0,966 | 0,827 | 0,955 | 0,899 |
+| **O** | 182 / 188 | 0,923 | 1,000 | 0,884 | 1,000 |
+| **W** | 3360 / 3340 | 0,992 | 0,999 | 0,998 | 0,998 |
+| **P** | 365 / 363 | 0,992 | 1,000 | 0,972 | 0,994 |
+| **F** | 223 / 223 | 0,996 | 1,000 | 0,991 | 1,000 |
+| **A1** | 2547 / 2543 | 0,993 | 1,000 | 0,994 | 0,998 |
+
+- **Diferencias que quedan:** O (parte de los días), V (una vela de 5 min de diferencia), C (minutos y precio) y precio de salida de S.
+  En E, varias caen en lunes de cambio de contrato.
+- **Sin comparar:** T, Q y N vienen apagados y el panel no permite prenderlos.
+- Salida completa: `RESULTADO_ORIGINAL_CT.json`. Comando: `python tools/paridad_imagen_vendedor_20261130.py originales <carpeta>`.
+
+## 9. Diferencias resueltas (2026-12-22)
+
+Paridad con `cartera_CT2.csv` (2024-01-01 a 2026-09-30, Chicago). Mide si copiamos el producto, no si gana.
+
+| Módulo | Producto en réplica | Réplica en producto | Mismo precio | Misma salida | Mismo precio de salida |
+|---|---|---|---|---|---|
+| Z | 1,000 | 1,000 | 1,000 | 1,000 | 0,986 |
+| F | 0,996 | 0,996 | 1,000 | 1,000 | 1,000 |
+| O | 0,995 | 0,995 | 1,000 | 0,995 | 1,000 |
+| C | 0,994 | 1,000 | 1,000 | 0,983 | 1,000 |
+| A1 | 0,993 | 0,994 | 1,000 | 0,994 | 0,998 |
+| W | 0,992 | 0,998 | 0,999 | 0,998 | 0,998 |
+| P | 0,992 | 0,997 | 1,000 | 1,000 | 0,997 |
+| A20 | 0,991 | 0,997 | 0,997 | 0,997 | 0,995 |
+| V | 0,988 | 0,990 | 1,000 | 0,993 | 1,000 |
+| S | 0,986 | 0,981 | 1,000 | 0,988 | 1,000 |
+| E | 0,975 | 0,990 | 1,000 | 0,990 | 0,998 |
+| R | 0,967 | 0,989 | 1,000 | 1,000 | 1,000 |
+
+Causas corregidas:
+- la sesión RTH de NT8 cierra 16:00 CT, no 15:15 (V);
+- a las 15:00 la última vela diaria cerrada es la de ayer; la vela diaria se arma con el día ETH y cierre de las 15:00 (O);
+- las limitadas exigen atravesar el precio y llenan al límite; el medio tick sube en C;
+- el cierre diario se evalúa en cada vela de un minuto (A1, A20, S);
+- en C, stop y objetivo actúan desde la vela siguiente a la entrada: deducido de las operaciones, no documentado;
+- en P, un stop nacido del lado equivocado no se coloca: evidencia de una sola operación.
+
+Lo que queda viene, probablemente, de nuestro M1: falta 2025-06-30, 2025-07-01 y 2026-01-26 están incompletos, y en los cambios de
+contrato faltan las velas del domingo de 17:00 a unas 22:00 CT. Unas 10 diferencias siguen sin explicación.
+**Las series anteriores de estos módulos se calcularon con las reglas viejas: hay que rehacerlas antes de usarlas (sobre todo O).**
+
+**T, Q y N siguen sin verificar.** Una plantilla con sus interruptores prendidos corrió con los valores de fábrica. No se forzó el producto.
+Q cambió además porque comparte ejecutor con R, Z y E.
+
+## 10. La curva publicada parece una cuenta común, no cada módulo por separado (2026-12-22)
+**Qué se comparó:** los mismos puntos vectorizados de §1 contra la réplica corregida, de septiembre de 2021 a abril de 2026, en dólares brutos (sin costos)
+y con una escala libre por módulo. La imagen que pasó Nico el 2026-12-22 es el mismo archivo (mismo sha256).
+
+**Idea:** NT8 empareja entradas y salidas por orden de llegada (FIFO). Con todos los módulos en una estrategia, la salida de uno cierra la entrada de otro.
+En `cartera_CT2.csv`, el 60 % de las filas del producto tiene la salida de otro módulo; en la réplica mezclada, el 63 %.
+
+| Módulo | r mensual por separado | r mensual cuenta común | Otro módulo (p95) | r nivel cuenta común | USD propio | USD cuenta común |
+|---|---|---|---|---|---|---|
+| R | 0,73 | 0,87 | 0,50 | 0,99 | 171.235 | 91.445 |
+| W | 0,17 | 0,85 | 0,32 | 0,99 | 202.325 | 583.305 |
+| A20 | 0,73 | 0,85 | 0,33 | 0,98 | 457.300 | 319.560 |
+| F | 0,42 | 0,84 | 0,18 | 0,29 | 77.205 | 7.485 |
+| A1 | 0,34 | 0,83 | 0,51 | 0,96 | 148.705 | 304.840 |
+| Q | 0,16 | 0,83 | 0,47 | 0,99 | 332.010 | 768.380 |
+| V | 0,66 | 0,80 | 0,31 | 0,99 | 266.640 | 282.925 |
+| T | 0,56 | 0,77 | 0,42 | 0,97 | 1.094.190 | 570.665 |
+| O | 0,63 | 0,57 | 0,23 | 0,99 | 174.700 | 189.885 |
+| E | 0,31 | 0,56 | 0,33 | 0,83 | 39.710 | 58.275 |
+| P | 0,38 | 0,56 | 0,16 | 0,99 | 407.250 | 485.545 |
+| S | 0,25 | 0,28 | 0,13 | 0,86 | 273.950 | 122.640 |
+| Z | 0,14 | −0,04 | 0,15 | 0,84 | 129.950 | 13.655 |
+| **Media** | **0,42** | **0,66** | | | | |
+
+C no se mide (21 puntos). Suma de los 14: 3,82 millones por separado y 3,83 en cuenta común: cambia el reparto, no el total.
+
+- **Controles:** separar en dos cuentas por bundle (A y B) da 0,58; 20 particiones al azar dan 0,48 a 0,60. No hay señal de que se haya corrido por bundle.
+  Se miraron cinco armados: separado, cuenta común, por bundle, por bundle a 1 contrato y sin T ni Q.
+- **Es una inferencia.** El vendedor no dice cómo armó el gráfico. La mezcla del export sí está medida; la de la imagen se deduce del ajuste.
+- **T y Q:** sus curvas superan a las de otros módulos. Es el primer apoyo externo a esas dos réplicas, pero no es paridad por operación. N no está en la imagen.
+- **Sin resolver:** Z y S no ajustan; F acierta los meses pero no el nivel (cae donde la imagen sube). El reparto depende del orden exacto de cada llenado
+  y del tamaño, que en la réplica no coincide del todo (§9).
+- **Lectura:** las curvas publicadas no sirven para juzgar un módulo suelto. Para eso, `docs/research/fundedsync_modulos_desc_20261222/EXPLORACION.md`.
+
+Gráfico: `COMPARACION_CUENTA_COMUN.png`. Guiones: `cuenta_comun_1_operaciones.py`, `cuenta_comun_2_reparto.py`, `cuenta_comun_3_controles.py`.
