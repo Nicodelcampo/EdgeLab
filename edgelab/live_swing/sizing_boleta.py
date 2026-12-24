@@ -63,7 +63,7 @@ def construir_boleta_nucleo3p(
 
     ordenes: list[dict[str, Any]] = []
     nocional_etf_usado = 0.0
-    advertencias: list[str] = []
+    advertencias: list[str] = list(senales.get("avisos", []))
 
     if m == "futuros" and cap < 75000.0:
         advertencias.append("Capital < $75k: granularidad de contratos futuros (M2K/FESX) excede 1R objetivo; considerar --modo etf.")
@@ -123,7 +123,10 @@ def construir_boleta_nucleo3p(
     sgov_usd = max(cap_ibkr - nocional_etf_usado, 0.0) if m == "etf" else 0.85 * cap_ibkr
     ordenes.append({"pata": "CAJA_TBILLS", "instrumento": "SGOV / BIL (IBKR)", "accion": "MANTENER", "nocional_usd": round(sgov_usd, 2), "swap_esperado": f"+{tasa_rf*100:.2f}%/año"})
 
-    ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M", "accion": "MANTENER_NEUTRAL", "nocional_usd": round(cap_cripto, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
+    detalle = (senales.get("cripto_combo") or {}).get("pesos")
+    ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": "Lighter / Binance USDT-M", "accion": "CAJA_DE_LA_PATA" if detalle else "MANTENER_NEUTRAL", "nocional_usd": round(cap_cripto, 2), "swap_esperado": "~0% (funding neutral 50/50)"})
+    for sym, w in (detalle or {}).items():      # sólo en vivo: posiciones por moneda dentro de esa caja
+        ordenes.append({"pata": "CRIPTO_COMBO", "instrumento": sym, "accion": "LARGO" if w > 0 else "CORTO", "nocional_usd": round(abs(w) * cap_cripto, 2), "swap_esperado": f"peso {w:+.1%}"})
     # XS_TAKER_FLOW_7D_DB: PISTA con peso 0 (DESC q 0,135; HOLDOUT p 0,093 a 0 pb y 0,127 a 10 pb). Se lista para seguimiento.
     taker_info = senales.get("cripto_taker_7d") or {}
     for lado, clave in (("LARGO", "longs"), ("CORTO", "shorts")):

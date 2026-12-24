@@ -25,7 +25,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/decisions` | 1 |
 | `docs/forward` | 4 |
 | `docs/foundation` | 2 |
-| `docs/incidents` | 23 |
+| `docs/incidents` | 24 |
 | `docs/indicadores` | 1 |
 | `docs/infra` | 29 |
 | `docs/notion` | 2 |
