@@ -179,8 +179,9 @@ def cargar_sesiones_dukascopy_m1(
     parquet_root: Path | None = None,
 ) -> pd.DataFrame:
     """Carga M1 real Dukascopy (< 2026-10-01 y fecha local no-TERMINAL) con spread ask-bid."""
-    p_root = Path(parquet_root) if parquet_root is not None else Path(r"E:\dukascopy_parquet_dev")
-    d = pd.read_parquet(p_root / inst / f"{inst}_m1.parquet")
+    p_root = Path(parquet_root) if parquet_root is not None else Path(r"E:\dukascopy_parquet_dev"); archivo = p_root / inst / f"{inst}_m1.parquet"
+    if parquet_root is None and not archivo.exists(): archivo = raiz_datos() / "dukascopy_m1" / f"{inst}_m1.parquet"
+    d = pd.read_parquet(archivo)
     if (d["time_utc_ns"] >= holdout.HOLDOUT_APERTURA_UTC_NS).any():
         raise ValueError(f"{inst}: contiene barras TERMINAL >= {holdout.HOLDOUT_APERTURA_UTC_NS}")
     t = pd.to_datetime(d["time_utc_ns"].to_numpy(np.int64), unit="ns", utc=True).tz_convert(tz).tz_localize(None)

@@ -1,0 +1,91 @@
+"""Las piezas con que se arman las corridas: ninguna mira el futuro, la revisión caza las que sí, y el catálogo, el armador y la comparación con NT8 funcionan."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab import costos
+from edgelab.cli_workflow import construir_parser
+from edgelab import cli_piezas as CP
+from edgelab.sdk import disparadores as DI, estrategias as E, fichas as F, piezas as P, senales as Q
+from tests.test_fichas import FICHA, _mercado
+
+
+def _con_unidad(n=60, sym="ES"):
+    M = _mercado(n, sym=sym); M.S["atr"] = 20.0; return M
+
+
+@pytest.mark.parametrize("nombre", [*DI.DISPARADORES, *DI.DOS_LADOS])
+def test_ningun_disparador_mira_el_futuro(nombre): assert P.revisar_disparador(nombre) == []
+
+
+def test_la_revision_caza_una_senal_que_espia(monkeypatch):
+    def espia(M): x = M.primera(M.O, 955, 5) - M.primera(M.O, 570, 5); return Q._r(x > 0, np.isfinite(x))      # usa el final del día
+    monkeypatch.setitem(Q.SENALES, "ESPIA", Q.Senal(espia, ("ES",), Q.M0, "prueba")); monkeypatch.setitem(Q.SENALES, "HONESTA", Q.Senal(espia, ("ES",), 960, "prueba"))
+    for k in P.SERIES: monkeypatch.setattr(Q, k, lambda: pd.DataFrame({"x": [1.0]}, index=pd.to_datetime(["2015-01-05"])))
+    M = _mercado(); assert "mira el futuro" in P.revisar_senal(M, "ESPIA")[0] and P.revisar_senal(M, "HONESTA") == []
+
+
+def test_datos_sanos_y_rotos():
+    M = _mercado(); M.O[:], M.H[:], M.L[:], M.C[:] = (np.round(A * 4) / 4 for A in (M.O, M.H, M.L, M.C)); M.H[:] = np.maximum(M.H, np.maximum(M.O, M.C)); M.L[:] = np.minimum(M.L, np.minimum(M.O, M.C)); assert P.revisar_datos(M)["fallas"] == []
+    M.C[20, 300] += 400; M.H[20, 300] = M.C[20, 300]; M.C[21, 40] = M.H[21, 40] + 1; r = P.revisar_datos(M)["fallas"]; assert any("saltan y vuelven" in x for x in r) and any("máximo" in x for x in r)
+
+
+def test_verificar_rehace_y_caza_un_precio_cambiado():
+    M = _mercado(); f = {**FICHA, "stop_atr": 0.3}; D = F.operar(M, f, detalle=True); assert D.stop.any() and P.verificar(M, D, f) == []
+    X = D.copy(); X.loc[3, "p_sal"] += 1; assert len(P.verificar(M, X, f)) == 1
+
+
+def test_tocar_el_stop_justo_cuenta_aunque_el_redondeo_no_quiera():
+    M = _mercado(sym="6E"); a = M.col(570)
+    for A in (M.O, M.H, M.L, M.C): A[5] = 1.3315
+    u = np.full(60, 0.0157); assert 1.3158 > 1.3315 - 0.0157            # la resta da un pelo menos que el tick
+    M.L[5, a + 30] = 1.3158; r = F.operar(M, {**FICHA, "mercados": ["6E"], "stop_atr": 1.0}, u).set_index("fecha").loc[M.ses[5]]; assert r.stop and r.bruto == pytest.approx(-1)
+
+
+def _plano(n=1, w=60, p=100.0): return [np.full((n, w), p) for _ in range(4)]
+
+
+def test_dos_lados_stop_salida_pedida_y_tope():
+    O, H, L, C = _plano(); D, X = np.zeros((1, 60), np.int8), np.zeros((1, 60), np.int8); D[0, 5] = -1; D[0, 20] = 1; D[0, 40] = 1; H[0, 10] = 103; X[0, 30] = -1; O[0, 31] = 101
+    c = lambda **k: DI.ejecutar_dos_lados(D, X, O, H, L, np.array([2.0]), 0, 60, np.array([59]), np.array([100.0]), np.array([True]), k.get("stop", 1.0), 0.0, k.get("tope", 3), k.get("espera", 0)); r = c()
+    assert r[0, 1:8].tolist() == [6, 10, -1, 100, 102, 2, 1] and r[1, 1:8].tolist() == [21, 31, 1, 100, 101, 2, 0] and len(r) == 3 and len(c(tope=1)) == 1 and c(espera=2)[0, 1] == 8
+
+
+def test_cruza_dias_sale_por_ibs_o_por_tope_y_no_cruza_huecos():
+    M = _con_unidad(); f = dict(id="x", senal="IBS_CIERRE", parametros=dict(hora="15:55"), ventana=["15:56", "15:56"], unidad="tr20", salida_dias=dict(ibs=.5, tope=3)); D = F.operar(M, f, detalle=True); x = D[D.clase == "EVENTO"]
+    ib = Q.ibs_al(M, 956, "sesion"); pos = {s: i for i, s in enumerate(M.ses)}; assert len(x) > 5 and P.verificar(M, x, f) == []
+    for r in x.itertuples(): a, b = pos[r.fecha], pos[r.fecha_sal]; assert b - a <= 3 and not (ib[a + 1:b] > .5).any() and (ib[b] > .5 or b - a == 3)
+    M.contigua[pos[x.fecha.iloc[2]] + 1] = False; assert x.fecha.iloc[2] not in set(F.operar(M, f, detalle=True).fecha)
+
+
+def test_costo_por_hora_zona_y_huellas_viejas():
+    assert F.costo_puntos("SIL", "base", -355, 120) > costos.friccion_rt_puntos("SIL", "base") * .5 and F.costo_puntos("MES", "base", 600, 700) == pytest.approx(costos.friccion_rt_puntos("MES", "base"))
+    M = _mercado(400, sym="GC"); m = Q.minuto_en_zona(M, "15:05", "Asia/Shanghai"); assert set(m) == {125, 185}                                  # 02:05 en invierno, 03:05 en verano
+    with pytest.raises(ValueError, match="antes de que se conozca"): F.operar(M, dict(id="x", senal="SIGUE_ASIA", ventana=["14:00", "16:30"], zona="Asia/Shanghai"))
+    assert F.huella(FICHA) == "20039d464e93" and F.huella(dict(id="y", senal="C2_VZ", ventana=["18:05", "09:25"], stop_atr=.5, entrada=dict(disparador="barrida", disparos=2), objetivo_r=2)) == "a03ea10264ca"
+
+
+def test_invertir_da_vuelta_el_bruto():
+    M = _mercado(); u = np.full(60, 10.0); a, b = F.operar(M, FICHA, u), F.operar(M, {**FICHA, "invertir": True}, u); assert np.allclose(a.bruto, -b.bruto) and np.allclose(a.costo, b.costo)
+
+
+def test_catalogo_completo_y_con_regla_escrita():
+    C = E.catalogo(); assert len(C) >= 20
+    for k, e in C.items(): t = E.regla_escrita(e); assert "**Entrada:**" in t and "**Salida:**" in t and e["evidencia"] and e["idea"], k
+    A = json.loads((E.SALIDA / "AUDITORIA.json").read_text(encoding="utf-8")); assert set(A) == set(C) and not [k for k, x in A.items() if x["construccion"] == "CON FALLA"]
+    for k in C: assert E.regla_escrita(C[k]) in (E.SALIDA / f"{k}.md").read_text(encoding="utf-8"), f"{k}: la hoja quedó vieja, correr `python -m edgelab estrategias {k} --write`"
+
+
+def test_comparar_con_nt8():
+    M = _mercado(); e = dict(id="x", ficha=F.completar({**FICHA, "mercados": ["ES"]})); V = E.vectores(e, F.operar(M, e["ficha"], detalle=True)); assert E.comparar(V, V)["coincide"] == 1.0
+    N = V.copy(); N.loc[N.index[1], "precio_entrada"] += 5; r = E.comparar(V, N.drop(N.index[3])); assert r["distintas"] == 1 and r["faltan_en_nt8"] == 1
+    with pytest.raises(ValueError): E.comparar(V, V.drop(columns="lado"))
+
+
+def test_armar_sin_codigo():
+    a = construir_parser().parse_args(["armar", "x", "--senal", "IBS10:tope=0.2", "SIEMPRE", "--ventana", "18:05-15:55", "09:31-15:55", "--mercados", "ES", "NQ", "--stop", "no", "1.5", "--entrada", "mercado", "limite:0.2"]); L = CP.armar(a)
+    assert len(L) == 16 and len({f["id"] for f in L}) == 16 and L[0]["parametros"] == {"tope": 0.2} and any(f.get("entrada") == {"limite_atr": .2} for f in L)
+    with pytest.raises(ValueError, match="no existe la señal"): CP.armar(construir_parser().parse_args(["armar", "x", "--senal", "NADA", "--ventana", "18:05-15:55"]))
+    assert {x["nombre"] for x in P.listar()} >= {*Q.SENALES, *DI.DISPARADORES, *DI.DOS_LADOS}

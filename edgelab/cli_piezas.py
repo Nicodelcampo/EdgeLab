@@ -1,0 +1,119 @@
+"""Los botones para trabajar con piezas: ver cuáles hay, armar una corrida, revisar que estén sanas, auditar estrategias y comparar con NT8. Todo por `python -m edgelab`."""
+from __future__ import annotations
+
+import argparse
+import json
+from itertools import product
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad")
+
+
+def registrar(sub: Any) -> None:
+    p = sub.add_parser("piezas", help="Señales, disparadores y sus parámetros de fábrica: lo que ya existe para armar una corrida."); p.add_argument("texto", nargs="*", help="palabras para filtrar")
+    p = sub.add_parser("armar", help="Arma una corrida eligiendo piezas, sin escribir código: deja docs/research/<lote>/FICHAS.json y con --correr la mide en DESC.")
+    p.add_argument("lote"); p.add_argument("--senal", nargs="+", required=True, metavar="NOMBRE[:param=valor,…]"); p.add_argument("--ventana", nargs="+", required=True, metavar="HH:MM-HH:MM")
+    p.add_argument("--mercados", nargs="+"); p.add_argument("--entrada", nargs="+", default=["mercado"], metavar="mercado|DISPARADOR[:param=valor,…]|limite:0.25"); p.add_argument("--disparos", type=int, default=1)
+    p.add_argument("--stop", nargs="+", default=["no"], help="en unidades, `no` o `estructura`"); p.add_argument("--objetivo", nargs="+", default=["no"], help="en R, o `no`"); p.add_argument("--unidad", default="atr20")
+    p.add_argument("--salida-dias", metavar="tope=5,ibs=0.5,rango=dia", help="cruza días"); p.add_argument("--contrato", choices=("micro", "mini"), default="micro"); p.add_argument("--costo", choices=("fijo", "hora"), default="fijo"); p.add_argument("--invertir", action="store_true")
+    p.add_argument("--pregunta", default=""); p.add_argument("--correr", action="store_true")
+    p = sub.add_parser("revisar", help="Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas."); p.add_argument("--mercados", nargs="+", default=["NQ", "GC", "ZN"]); p.add_argument("--senal", nargs="+")
+    p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
+    p = sub.add_parser("paridad", help="Compara las operaciones que hizo NT8 con las de referencia de una estrategia."); p.add_argument("id"); p.add_argument("archivo"); p.add_argument("--ticks", type=float, default=2.0); p.add_argument("--minutos", type=int, default=1)
+
+
+def _valor(x: str) -> Any:
+    try: return json.loads(x)
+    except json.JSONDecodeError: return x
+
+
+def _nombre_y_parametros(x: str) -> tuple[str, dict[str, Any]]:
+    n, _, r = x.partition(":"); return n, {k: _valor(v) for k, v in (y.split("=", 1) for y in r.split(",") if y)} if "=" in r else {}
+
+
+def armar(args: argparse.Namespace) -> list[dict[str, Any]]:
+    """Todas las combinaciones de lo elegido. Una combinación que las piezas no admiten es un error que dice por qué."""
+    from edgelab.sdk import disparadores as DI
+    from edgelab.sdk import fichas as F
+    from edgelab.sdk import senales as Q
+    out = []; num = lambda x: None if x == "no" else x if x == "estructura" else float(x)
+    for s, v, e, st, ob in product(args.senal, args.ventana, args.entrada, args.stop, args.objetivo):
+        ns, ps = _nombre_y_parametros(s); ne, pe = _nombre_y_parametros(e)
+        if ns not in Q.SENALES: raise ValueError(f"no existe la señal {ns}: `python -m edgelab piezas` las lista")
+        if ne == "limite": en = dict(limite_atr=float(e.split(":")[1]))
+        elif ne == "mercado": en = None
+        elif ne in {**DI.DISPARADORES, **DI.DOS_LADOS}: en = dict(disparador=ne, disparos=args.disparos, **({"parametros": pe} if pe else {}))
+        else: raise ValueError(f"no existe el disparador {ne}: `python -m edgelab piezas disparador` los lista")
+        a, _, b = v.partition("-"); f: dict[str, Any] = dict(id="__".join([s, v, *([e] if en else []), *([f"stop{st}"] if st != "no" else []), *([f"obj{ob}"] if ob != "no" else [])]), senal=ns, ventana=[a, b], unidad=args.unidad)
+        f.update({k: x for k, x in dict(parametros=ps, mercados=args.mercados, entrada=en, stop_atr=num(st), objetivo_r=num(ob)).items() if x}); f.update({k: getattr(args, k) for k, d in (("contrato", "micro"), ("costo", "fijo"), ("invertir", False)) if getattr(args, k) != d})
+        if args.salida_dias: f["salida_dias"] = _nombre_y_parametros("x:" + args.salida_dias)[1]
+        F.completar(f); out.append(f)
+    return out
+
+
+def _piezas(texto: list[str]) -> int:
+    from edgelab.sdk import piezas as P
+    from edgelab.sdk.senales import M0
+    L = P.listar(" ".join(texto)); hora = lambda m: "siempre" if m is None or m <= M0 else f"{m % 1440 // 60:02d}:{m % 60:02d}"
+    for x in L:
+        print(f"{x['tipo']:10s} {x['nombre']}  " + (f"[se conoce: {'antes de abrir' if hora(x['desde']) == 'siempre' else hora(x['desde'])} | {' '.join(x['mercados'][:6])}{'…' if len(x['mercados']) > 6 else ''}]" if x["tipo"] == "senal" else ""))
+        print(f"           {x['que_es'][:230]}\n           parámetros: " + (", ".join(f"{k}={v}" for k, v in x["parametros"].items()) or "ninguno"))
+    print(f"\n{len(L)} piezas. Armar: python -m edgelab armar <lote> --senal IBS10 --ventana 18:05-15:55 --stop no 1.5 --correr"); return 0 if L else 1
+
+
+def _armar(args: argparse.Namespace) -> int:
+    d = ROOT / "docs" / "research" / args.lote; f = d / "FICHAS.json"
+    if f.exists(): print(f"ya existe {f.relative_to(ROOT).as_posix()}: usar otro nombre o borrarlo"); return 1
+    try: L = armar(args)
+    except (ValueError, KeyError) as x: print(f"No se puede armar: {x}"); return 1
+    d.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(pregunta=args.pregunta, fichas=L), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"); print(f"{len(L)} fichas en {f.relative_to(ROOT).as_posix()}")
+    if args.correr:
+        from edgelab.cli_workflow import cmd_explorar
+        return cmd_explorar(args.lote)
+    print(f"Medir: python -m edgelab explorar {args.lote}"); return 0
+
+
+def _revisar(mercados: list[str], senales: list[str] | None) -> int:
+    from edgelab.sdk import disparadores as DI
+    from edgelab.sdk import piezas as P
+    from edgelab.sdk import senales as Q
+    mal, faltan, n, vistas = [], [], 0, set()
+    for k in (*DI.DISPARADORES, *DI.DOS_LADOS): mal += P.revisar_disparador(k); n += 1
+    for m in mercados:
+        try: M = Q.cargar(m)
+        except P.FALTA as x: faltan.append(f"{m}: {x}"); continue
+        r = P.revisar_datos(M); print(f"{m}: {r['sesiones']} sesiones DESC, {r['tramos']} tramos, {r['empalmes']} cambios de contrato, {r['sesiones_cortas']} cortas" + (f". Saltos sin rebote: {r['saltos']}" if r["saltos"] else "")); mal += [f"{m}: {x}" for x in r["fallas"]]
+        for k, s in Q.SENALES.items():
+            if (senales and k not in senales) or k in vistas or m not in s.mercados: continue
+            try: mal += P.revisar_senal(M, k, cortes=2); n += 1; vistas.add(k)
+            except P.FALTA as x: faltan.append(f"{k}: {str(x.filename or x)[-90:]}"); vistas.add(k)
+        del M
+    print(f"\nPiezas probadas: {n}. Con falla: {len(mal)}. Sin datos en esta máquina: {len(faltan)}. Señales de otros mercados sin probar: {', '.join(k for k in Q.SENALES if k not in vistas and not senales) or 'ninguna'}")
+    for t, L in (("FALLA", mal), ("FALTA DATO", faltan)):
+        for x in L: print(f"  {t} {x}")
+    return 1 if mal else 0
+
+
+def _estrategias(args: argparse.Namespace) -> int:
+    from edgelab.sdk import estrategias as E
+    if args.lista: print((E.SALIDA / "README.md").read_text(encoding="utf-8")); return 0
+    try: A = (E.escribir if args.write else E.auditar_todas)(args.ids or None)
+    except KeyError as x: print(f"no existe la estrategia {x}; están: {', '.join(E.catalogo())}"); return 1
+    print("estrategia           construcción  ops/mes     neto  publicado     t  1 min tarde  puntos flojos"); v = lambda x, k, s, w: ("—" if x.get(k) is None else format(x[k], s)).rjust(w)
+    for x in A: print(f"{x['id']:20s} {x['construccion']:12s} {v(x, 'ops_mes', '.1f', 7)} {v(x, 'neto', '+.3f', 8)} {v(x, 'publicado', '+.3f', 10)} {v(x, 't', '.1f', 5)} {v(x, 'un_minuto_tarde', '+.3f', 12)}  {'; '.join(x['fallas'][:2] + x['puntos_flojos'])}")
+    return 1 if any(x["construccion"] == "CON FALLA" for x in A) else 0
+
+
+def _paridad(args: argparse.Namespace) -> int:
+    from edgelab.sdk import estrategias as E
+    f = E.SALIDA / f"{args.id}.csv.gz"
+    if not f.exists(): print(f"falta {f.relative_to(ROOT).as_posix()}: python -m edgelab estrategias {args.id} --write"); return 1
+    r = E.comparar(pd.read_csv(f), pd.read_csv(args.archivo), args.ticks, args.minutos); print(json.dumps(r, indent=1, ensure_ascii=False, default=str)); print("COINCIDE" if r["coincide"] >= 0.98 else "NO COINCIDE: no usar esa versión hasta explicar las diferencias"); return 0 if r["coincide"] >= 0.98 else 1
+
+
+def despachar(args: argparse.Namespace) -> int:
+    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args)}[args.cmd]()

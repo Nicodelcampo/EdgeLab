@@ -32,6 +32,17 @@ Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos 
 - `python tools/cierre.py` — regenera todos los índices, sincroniza `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/skills y corre la suite completa de gobernanza.
 - `python tools/boleta_diaria_nucleo3p.py --capital 25000 --modo etf --fecha 2026-09-30` — emite boleta diaria del **Núcleo 3P Confirmado** (`IBS_US2 + TEMPORADA_INTL4 + CRIPTO_COMBO`).
 
+## 2 bis. Armar una corrida sin escribir código
+```bash
+python -m edgelab piezas ibs                 # qué hay, desde qué hora se conoce y con qué parámetros
+python -m edgelab armar mi_lote --senal IBS10:tope=0.15 PANICO --mercados NQ ES --ventana 18:05-15:55 09:31-15:55 --stop no 1.5 --correr
+python -m edgelab armar mi_orb --senal SIEMPRE --mercados NQ --ventana 09:30-15:55 --unidad sesion20 --entrada ruptura_rango --disparos 2 --stop 0.4 --correr
+python -m edgelab revisar                    # ninguna pieza mira el futuro y los datos están sanos
+python -m edgelab estrategias ORB_NQ --write # audita una estrategia y deja su regla y sus operaciones de referencia
+python -m edgelab paridad ORB_NQ nt8.csv     # columnas: mercado, sesion, lado, entra_ny, precio_entrada, precio_salida
+```
+Lo que `armar` no combina se escribe en `FICHAS.json` (formato en `edgelab/sdk/fichas.py`).
+
 ## 3. Reglas de CI (Evitar los 5 Errores Clásicos)
 1. **Cero `matplotlib`, `scipy` o `requests` dentro de `edgelab/` o `tools/`**: todo gráfico va en `viz/` (`test_dependencias_lock.py`).
 2. **Cero constantes en mayúsculas como defaults** (`def fn(x=MI_CONSTANTE):` falla en `test_parametros_por_defecto.py`; usar literales o `None`).

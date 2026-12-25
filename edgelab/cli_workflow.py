@@ -97,7 +97,7 @@ def cmd_inicio(dias: int = 60) -> int:
         for e in s[:5]: print(f"  {e['fecha']} {e['id']} -> {e['siguiente'][:150]}")
     from edgelab.research.encaje import resumen
     print("\nNECESIDADES DE NICO (config/necesidades.json): " + resumen())
-    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> explorar | confirmar -> cerrar --commit. Plan y traspaso: docs/FRENTES_20261221.md. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
+    print("\nFLUJO: encaje -> buscar -> nueva-campana -> bloquear -> puerta -> piezas -> armar --correr | confirmar -> cerrar --commit. Plan y traspaso: docs/FRENTES_20261221.md. Contexto: docs/ESTADO_VIVO.md; recursos: docs/RECURSOS_EDGELAB.md")
     return 0
 
 
@@ -394,6 +394,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
     p_exp.add_argument("lote")
 
+    from edgelab import cli_piezas
+    cli_piezas.registrar(sub)
     p_pot = sub.add_parser("potencia", help="Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan.")
     p_pot.add_argument("--t", type=float, required=True, help="t medido en DESC")
     p_pot.add_argument("--meses", type=int, required=True, help="meses DESC con los que se midió")
@@ -442,6 +444,9 @@ def construir_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
+    from edgelab import cli_piezas
+    if args.cmd in cli_piezas.COMANDOS:
+        return cli_piezas.despachar(args)
     if args.cmd == "inicio":
         return cmd_inicio(args.dias)
     if args.cmd == "buscar":
