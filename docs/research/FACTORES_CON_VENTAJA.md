@@ -1230,10 +1230,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (83)
+## EN_SEGUIMIENTO (84)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **RUPTURA_NY cuando el funding de ayer está en o bajo su mediana de 30 días** (`F-RUPTURA-NY-FUNDING-BAJO`, 2026-12-25, S2I_CRIPTO_20261224)
+  - Efecto: 137 ops +69,4 pb contra 125 ops +1,7; Sharpe 1,49 contra 1,29 sin filtro. Replicado. q 0,90 con todo lo mirado; se debilita fuera del ancla de 9:30, desaparece con velas de 1 hora y 2026 da -2,4 %.
+  - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
+  - Siguiente: Anotar el funding en papel junto a cada RUPTURA_NY, sin filtrar.
+  - Evidencia: `docs/research/s2i_cripto_20261224/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1650,10 +1655,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (217)
+## NO_REPETIR (218)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
+  - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
+  - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
+  - Siguiente: Mantenerlas como swing. Sólo se reabre con costo ida y vuelta de 4 a 8 pb medido con órdenes límite reales.
+  - Evidencia: `docs/research/s2i_cripto_20261224/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC
