@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (134)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC 2000-2026, USDJPY de HistData y de Dukascopy; REP sin leer
   - Siguiente: En papel los días 25 y último hábil. No suma nada a la cuenta de fondeo (996 contra 988). Medir el spread de 6J a esa hora antes de pensar en REP: potencia baja a mitad de ventaja
   - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Metales: si entre 18:06 y 20:00 NY el precio se aparta 0,2 ATR del de 18:05, entrar en contra y salir 02:00** (`F-METALES-DEVUELVEN-REAPERTURA`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Prueba en datos que no la eligieron: platino y paladio 2005-2026 bruto +0,044 ATR (t 3,4, 663 noches); oro, plata y cobre de años anteriores +0,079 (t 2,6). Futuros MGC, SIL y MHG: neto +0,033 (t 2,5), con costo x1,5 +0,013 y al doble -0,006. El mediodía también devuelve +0,028, así que una parte es reversión común de hora flaca. En divisas no da nada
+  - Dónde: DESC 2005-2026; REP sin leer
+  - Siguiente: Medir con ticks el spread de MGC, SIL y MHG de 18:05 a 20:00 y a las 02:00; papel mientras tanto
+  - Evidencia: `docs/research/metales_reapertura_afuera_20261225/EXPLORACION.md`, `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
   - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
@@ -1240,7 +1245,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (88)
+## EN_SEGUIMIENTO (90)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1274,6 +1279,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC 2000-2026, 8 pares al contado de HistData
   - Siguiente: Sólo papel, sin REP. Fue real y se gastó
   - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **A las 10:00, seguir hasta 15:55 los futuros con volumen mayor que 1,25 veces lo normal y movimiento mayor que 0,5 ATR** (`F-FUTUROS-EN-JUEGO-10H`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Elección neto +0,040 (t 1,3); reserva +0,022 (t 0,7), 5 de 11 años y cero desde 2017. El volumen relativo separa en bruto: +0,05 a +0,07 contra +0,02 a +0,03
+  - Dónde: DESC 2007-2026, 14 futuros
+  - Siguiente: No operar; sólo como contexto
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Vender 09:36 a 16:00 acciones líquidas con volumen de apertura de 4 veces o más, sin stop** (`F-ACCIONES-CORTO-TEMPRANO-LIQUIDAS`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Datos nuevos: exceso 44 pb (t 2,4), neto +28 (t 1,4), pero sin 5 días queda en +4 y pierde los cuatro años de 2022 a 2025
+  - Dónde: DESC 2003-2025
+  - Siguiente: No operar
+  - Evidencia: `docs/research/acciones_en_juego_intradia_20261225/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1685,7 +1700,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (231)
+## NO_REPETIR (236)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1759,6 +1774,31 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2020-2026
   - Siguiente: No repetir
   - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
+- **Comprar índices de 18:30 a 09:25 tras un cierre con volumen muy vendedor** (`F-NOCHE-CIERRE-VENDEDOR-EXTREMO-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Elección +0,039 (t 2,4), reserva +0,001; la Reserva Federal de Nueva York publicó que esa deriva desapareció
+  - Dónde: DESC 2007-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Oro y plata de noche contra día, misma media hora de días previos entre 14 futuros, y primera hora de DAX, CAC, Nikkei, FTSE y ASX** (`F-FUTUROS-NOCHE-DIA-Y-MEDIA-HORA-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Las dos primeras no pagan el costo ni en bruto; la tercera da 0,000 en FTSE y ASX y sólo gana en DAX
+  - Dónde: DESC 2007-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Ruptura de los primeros 5 minutos en las acciones con más volumen relativo de apertura** (`F-ACCIONES-ORB-EN-JUEGO-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Bruto 15 a 17 pb repetido en reserva, pero se va con un minuto de atraso; en líquidas y años nuevos el corto queda en -0,6 pb netos y con orden límite en -4,6. La versión publicada (stop de 10 % del ATR) muere a 10 pb
+  - Dónde: DESC 2003-2026, 507 variantes y tres lecturas
+  - Siguiente: Reabrir sólo con cotizaciones o ticks de la apertura
+  - Evidencia: `docs/research/acciones_en_juego_intradia_20261225/EXPLORACION.md`
+- **Salto nocturno, reversión de la primera hora, misma media hora de ayer y último tramo en acciones; volumen de apertura en ETF líquidos** (`F-ACCIONES-SALTO-REVERSION-MEDIA-HORA-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Efectos de 2 a 7 pb, del orden del spread; en ETF ninguna de 72 variantes le gana al placebo
+  - Dónde: DESC 2010-2025
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/acciones_en_juego_intradia_20261225/EXPLORACION.md`
+- **Amplitud, dispersión, concentración y volumen de unas 870 acciones cada 5 minutos para seguir, revertir o vender ES, NQ, YM y RTY** (`F-AMPLITUD-ACCIONES-INTRADIA-INDICES-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Mejor de 2.769 reglas t 3,41 contra 3,42 que da el azar; las tres congeladas pierden en reserva (-0,017, -0,043 y -0,104 ATR). No filtra el ORB
+  - Dónde: DESC 2010-2026
+  - Siguiente: No repetir. El corto necesita un dato que no salga de precios de acciones
+  - Evidencia: `docs/research/amplitud_intradia_futuros_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC

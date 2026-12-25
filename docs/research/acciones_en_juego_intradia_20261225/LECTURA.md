@@ -38,3 +38,19 @@ Cada una se mide sola y neutral al mercado (contra la media del universo en la m
 
 ## Placebo y cuenta
 Mismo día y misma hora con acciones del mismo universo elegidas al azar, igual cantidad y lado. El error estándar se agrupa por día. Se informa el total de variantes y la mejor de otras tantas señales al azar.
+
+## Segunda ronda (congelado el 2026-12-25 antes de abrir los meses nuevos; datos ya vistos: `R2_T1_LIQUIDEZ.csv`, `R2_T3_VISTOS.csv`)
+**Mecanismo:** noticia grande en una acción seguida por muchos; el que no puede salir en 5 minutos sigue vendiendo todo el día. En lo ya visto,
+en líquidas sólo aparece en los cortos: los largos de más de 100 M USD no dan nada.
+- **R1:** volumen medio de 14 días ≥ 100 M USD y volumen relativo de 5 min ≥ 4, primera vela de 5 min roja; corto al romper el mínimo de esos 5 min,
+  stop 1 ATR (peor orden), salida 15:59. En lo visto: bruto 19 pb, costo 6, neto 13 (t 2,0); un minuto tarde, neto 3,5.
+- **R2:** mismas acciones; corto 09:36 si a las 09:35 está más de 0,25 ATR bajo la apertura; sin stop. En lo visto: neto 5,6 (t 0,6).
+- Costo por acción y día en `R2_comun.py` (Roll por acción con piso de 1 centavo, comisión y deslizamiento). Placebo: vender en ese momento
+  todas las acciones de ≥ 100 M USD hasta el cierre.
+- **Reglas de venta en corto:** la SSR vigente (caída ≥ 10 %, hoy o ayer) se adoptó en 2010 y se aplica acá a TODOS los años. De 2003 a julio de 2007 regía
+  la «uptick rule» (y la prueba del bid en Nasdaq): una orden stop de venta en corto no se habría llenado así. Esos años prueban el efecto, no la
+  ejecución. Se saca la veda de financieras (2008-09-19 a 2008-10-08).
+- **Datos nuevos:** DESC de 2003-01 a 2010-05 y los meses DESC sueltos de 2012 a 2025 (72 meses, `R2_extraer.py`). Una lectura.
+- **Pasa** con neto > 0 a costo por acción, exceso con t ≥ 2 por día y mismo signo en 2 de 3 tramos (2003-06, 2007-10, 2012-25). Con ~500 días con
+  señal la potencia es baja: ~40 % si el efecto es como en lo visto, ~15 % si es la mitad.
+- Extra ETF: se elige en los bloques de «elegir» y se prueba en los «reservados» de la primera ronda, donde los ETF no se miraron.

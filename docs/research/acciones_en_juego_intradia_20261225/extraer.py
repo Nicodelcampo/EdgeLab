@@ -32,6 +32,7 @@ GRILLA = np.arange(0, 390, 5)        # precio = apertura de la primera vela en o
 TARDE_T = np.array([0, 5, 15, 30, 60, 90, 150, 210, 270, 330, 360, 375])
 RATIOS = np.array([1.5, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100])
 TOL = np.where(RATIOS < 2, 0.015, 0.035)   # división: salto a menos de 3,5 % de un cociente entero (1,5 % para 3 por 2)
+CFG = {"acciones": True, "etf": False, "prefijo": "r_", "ruta_liquidas": False}   # la segunda ronda (R2_extraer.py) lo cambia
 U = 0.5e-4                           # unidad de guardado: medio punto básico contra la apertura del día
 
 
@@ -93,7 +94,8 @@ def procesar(tk, d, m, cols, nd, validos, hist, util, sal, etf):
         F[b, 10:23] = (px[b, 1:] / px[b, :-1] - 1)
     H = np.vstack([hist, F]) if hist is not None else F
     n0 = H.shape[0] - nd
-    if tk in etf and tk not in ("SPY", "QQQ", "IWM"): return F
+    es_etf = tk in etf
+    if not CFG["etf" if es_etf else "acciones"] and tk not in ("SPY", "QQQ", "IWM"): return F
     for j in range(nd):
         if not util[j] or not bien[j]: continue
         q = n0 + j
@@ -103,14 +105,14 @@ def procesar(tk, d, m, cols, nd, validos, hist, util, sal, etf):
         ok = np.isfinite(P[:, 3])
         if ok.sum() < 10: continue
         dv14 = P[ok, 4].mean()
-        if dv14 < 30e6 or ay[3] <= 5: continue
+        if dv14 < (100e6 if CFG["etf"] and es_etf else 30e6) or ay[3] <= 5: continue
         ca = H[q - 15:q - 1, 3]
         rz = P[:, 0] / ca
         part = (np.abs(np.log(rz)) > 0.35) & ((np.abs(np.maximum(rz, 1 / rz)[:, None] / RATIOS - 1) < TOL).any(1))
         ca = np.where(part | ~np.isfinite(ca), P[:, 0], ca)
         tr = (np.fmax(P[:, 1], ca) - np.fmin(P[:, 2], ca)) / ca
         atr = np.nanmean(tr)
-        if atr * ay[3] <= 0.5: continue
+        if atr * ay[3] <= 0.5 and not (CFG["etf"] and es_etf): continue
         gz = F[j, 0] / ay[3]
         if abs(np.log(gz)) > 0.35 and (np.abs(max(gz, 1 / gz) / RATIOS - 1) < TOL).any():
             sal["div"].append((tk, j, float(ay[3]), float(F[j, 0]))); continue
@@ -120,7 +122,7 @@ def procesar(tk, d, m, cols, nd, validos, hist, util, sal, etf):
             s1, s2 = np.nanmean(r1[1:] * r1[:-1]), np.nanmean(r2[1:] * r2[:-1])
             ret_ay = ay[3] / H[q - 2, 3] - 1 if np.isfinite(H[q - 2, 3]) else np.nan
         base = F[j, 0]
-        sal["tk"].append(tk); sal["d"].append(j)
+        sal["tk"].append(tk); sal["d"].append(j); sal["etf"].append(es_etf)
         sal["x"].append([base, ay[3], base / ay[3] - 1, atr, dv14, *rv, ret_ay, s1, s2, F[j, 4], np.isfinite(o[j]).sum(),
                          ay[3] / ay[0] - 1])
         g = np.concatenate([prox[j, GRILLA], [cf[j, 389]], prox[j, TARDE_T + 1], prox[j, TARDE_T + 2]])
@@ -152,7 +154,7 @@ def correr_mes(a, m, tmp, estado, etf, prueba):
     n_prev = estado["n"]
     util = validos & (np.arange(nd) + n_prev >= 15)
     pos = np.full(claves[-1] - claves[0] + 1, -1); pos[claves - claves[0]] = np.arange(nd)
-    sal = {"tk": [], "d": [], "x": [], "g": [], "hh": [], "p": {}, "div": []}
+    sal = {"tk": [], "d": [], "x": [], "g": [], "hh": [], "p": {}, "div": [], "etf": []}
     nuevo, vistos, rep, arr = {}, set(), 0, None
     pf = pq.ParquetFile(f)
 
@@ -198,10 +200,11 @@ def correr_mes(a, m, tmp, estado, etf, prueba):
         for j in np.unique(D):
             z = np.flatnonzero(D == j)
             for col in (5, 6, 7): quedan |= set(z[np.argsort(-np.nan_to_num(X[z, col]))[:30]].tolist())
+        if CFG["ruta_liquidas"]: quedan |= set(np.flatnonzero((X[:, 4] >= 100e6) & (X[:, 5] >= 2) | np.array(sal["etf"])).tolist())
         ip = np.array([i for i in sal["p"] if i in quedan or sal["tk"][i] == "SPY"])
-        np.savez_compressed(tmp / f"r_{a}{m:02d}.npz", tk=np.array(sal["tk"]), dia=np.array(ses)[D], x=X.astype(np.float32),
-                            g=np.array(sal["g"]), hh=np.array(sal["hh"]), ip=ip, p=np.array([sal["p"][i] for i in ip], np.int16))
-    tam = (tmp / f"r_{a}{m:02d}.npz").stat().st_size / 1e6 if sal["tk"] else 0
+        np.savez_compressed(tmp / f"{CFG['prefijo']}{a}{m:02d}.npz", tk=np.array(sal["tk"]), dia=np.array(ses)[D], x=X.astype(np.float32),
+                            g=np.array(sal["g"]), hh=np.array(sal["hh"]), etf=np.array(sal["etf"]), ip=ip, p=np.array([sal["p"][i] for i in ip], np.int16))
+    tam = (tmp / f"{CFG['prefijo']}{a}{m:02d}.npz").stat().st_size / 1e6 if sal["tk"] else 0
     lin = dict(mes=f"{a}{m:02d}", bajar=round(t1 - t0), proc=round(time.time() - t1), simbolos=len(vistos), repetidos=rep, sesiones=nd,
                incompletos={str(s): n_spy[k] for s, k, v in zip(ses, claves, validos) if not v}, utiles=int(util.sum()),
                filas=len(sal["tk"]), divisiones=[(t, ses[j], round(x, 2), round(y, 2)) for t, j, x, y in sal["div"]][:12], mb=round(tam, 2))
@@ -219,7 +222,7 @@ def main():
     for ini, fin in bloques:
         ms = list(meses(ini, fin))
         # se saltea el bloque ya hecho (16 columnas = versión vigente del resumen)
-        if all((q := tmp / f"r_{a}{m:02d}.npz").exists() and np.load(q)["x"].shape[1] == 16 for a, m in ms): continue
+        if all((q := tmp / f"{CFG['prefijo']}{a}{m:02d}.npz").exists() and np.load(q)["x"].shape[1] == 16 for a, m in ms): continue
         estado = {"h": {}, "n": 0}
         for a, m in ms: correr_mes(a, m, tmp, estado, etf, cual not in ("eleccion", "reserva"))
 

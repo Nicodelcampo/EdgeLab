@@ -8,6 +8,7 @@ Miradas: 610 filas de tabla (reglas, vecinas, cortes y controles; se superponen)
 2. **La pista de fin de mes en divisas existió de verdad, pero está gastada.** En pares y años que no la eligieron da bruto +0,155 (t 3,3); desde 2014, +0,057 y neto cero.
 3. **Ninguna de las dos mueve las cuentas.** Son poca frecuencia y poca plata por operación. No hay motor nuevo para la cuenta de fondeo.
 4. Todo lo demás de la lista se cierra.
+5. **Segunda ronda (al final): otra pista, 8,7 operaciones por mes.** Los metales devuelven el golpe de la reapertura de 18:05 a 20:00 NY. Pasó su reserva; en una cuenta de 50K todavía no suma.
 
 ## La pista del yen
 Quién está obligado: los importadores japoneses pagan en dólares los días terminados en 5 y 0, sobre todo el 25 y a fin de mes. Los bancos compran esos dólares hasta el fix de las 09:55. Cuando termina la compra, el dólar cae.
@@ -78,3 +79,36 @@ HistData dice «EST fija», pero la etiqueta es **hora local de Nueva York todo 
 3. Buscar flujos más frecuentes: estas dos ventajas son reales y no alcanzan para una cuenta.
 
 Reproducir: `bajar_histdata.py`, `spx.py`, `control_reloj.py`, `tanda2.py`, `tanda2b.py`, `tanda3.py`, `tanda4.py`, `tanda5.py`, `afuera_finmes_indices.py`, `remate12.py`, `yen.py` a `yen6.py`, `cuentas.py`. Serie principal: `SERIE_YEN_25_Y_ULTIMO.csv` (USD por 6J).
+
+## Segunda ronda: algo más frecuente
+Lista y nominadas escritas antes en `LECTURA.md`. Impares eligen (196 variantes), pares prueban una vez. Después, unas 60 filas de remate.
+
+**Queda una pista nueva: los metales devuelven el golpe de la reapertura, antes de que abra Asia.** Entre 18:05 y 20:00 NY casi nadie opera; un movimiento de 0,2 ATR ahí suele ser ruido.
+Regla: precio de 18:05 como referencia; orden límite de compra 0,2 ATR abajo y de venta 0,2 ATR arriba; vale la primera que el precio atraviesa, hasta las 20:00; salida a mercado 02:00 NY, sin stop.
+
+| Corte | Ops | Bruto | Neto | t neto |
+|---|---|---|---|---|
+| Lista original (6E, 6B, GC, SI, HG), impares, eligen | 820 | +0,058 | +0,036 | 2,6 |
+| **Lista original, pares, reserva** | 943 | +0,054 | **+0,033** | 2,2 |
+| Reserva, un minuto después y a mercado, costo completo | 941 | +0,061 | +0,026 | 1,7 |
+| Reserva sin los 10 mejores días / sin plata | | | +0,012 / +0,014 | |
+| Placebo: misma orden a las 09:30 (pares) | 4.671 | −0,007 | −0,029 | −4,3 |
+| **Sólo GC, SI y HG, todos los años** (recorte posterior) | 1.090 | +0,074 | +0,049 | 3,7 |
+| Metales sin 2026 / sin plata | 1.029 / 691 | | +0,041 / +0,034 | 3,1 / 2,2 |
+
+- **A favor:** 16 de 19 años; compras y ventas ganan; 8,7 operaciones por mes en 5,8 noches. La misma orden a otras diez horas pierde siempre. El oro y la plata al contado, con otra fuente, dan lo mismo en las mismas fechas (0,057 contra 0,053; correlación 0,93). Con referencia en cualquier minuto de 18:01 a 18:14 sigue neta. A 0,3 ATR rinde más (+0,107), 4 por mes.
+- **En contra:** el recorte a metales se hizo con la reserva ya vista; las divisas fallan (6E y 6B −0,04 en pares; cinco pares al contado −0,027). GC gana sólo en pares y HG sólo en impares; SI en los dos. Lo que se llena después de las 20:00 pierde (−0,04): cuando abre Asia, el movimiento es información. Con la orden viva hasta 20:30 el neto baja a +0,015; con referencia a las 18:30, a +0,024 (t 1,4). El spread nocturno de SIL y MHG no está medido; el de MGC a las 18:05 es 2,3 veces el diurno (la orden límite evita pagarlo al entrar).
+- **Cuentas (Lucid Flex 50K, neto a 12 meses, ventaja medida / a la mitad):** T+R+Z sola 3.207 / 988. Con MGC y MHG 2.935 / 520; con stop de 0,4 ATR 3.322 / 866. Con SIL 1.612 / −230: un micro de plata mueve 800 USD de desvío por noche. **Hoy no suma**, aunque la correlación con la canasta es cero. Sirve para una cuenta más grande.
+
+| Familia | Mejor o nominada | Impares, neto | Pares, neto | Veredicto |
+|---|---|---|---|---|
+| D. En juego a las 10:00 | volumen > 1,25, movimiento > 0,5 ATR, costo < 0,04; seguir a 15:55 | +0,040 (t 1,3) | +0,022 (t 0,7), placebo +0,002 | no pasa: 5 de 11 años, −0,030 sin 10 días, 0 desde 2017 |
+| A. Noche tras cierre muy vendedor | volumen con signo en el 20 % más bajo; 18:30 a 09:25 | +0,039 (t 2,4) | +0,001 (t 0,0) | cerrada; coincide con el Banco de la Reserva de Nueva York |
+| C. Índices en su sesión | primera hora de acuerdo con el salto | +0,026 (t 0,9) | +0,015; FTSE y ASX 0,000 | cerrada; sólo DAX (+0,105 en pares), pista que ya estaba |
+| F. Oro y plata, noche contra día | comprar GC 18:05 a 02:00 | −0,013 | no se abrió | cerrada: bruto 0,026 contra costo 0,038 |
+| G. Misma media hora | 60 sesiones, 3 contra 3 | −0,044 | no se abrió | cerrada: bruto 0,0007 |
+| E. Límite al mediodía | 0,3 ATR, sale 14:00 | −0,005 | no se abrió | cerrada |
+
+**Lo útil de D:** el volumen relativo sí separa. A las 10:00 el bruto es +0,067 y +0,048 en los activos contra +0,021 y +0,026 en los normales; después de las 11:00 se apaga. No alcanza para pagar el costo en todos los años. Tokio diario (B) no se midió: ya estaba mirado.
+**Qué sigue:** medir con ticks el spread de MGC, SIL y MHG de 18:05 a 20:00 y a las 02:00. Si aguanta, pre-registrar metales tal cual (0,2 ATR, 18:05 a 20:00, salida 02:00). Platino y paladio serían la mejor prueba de afuera: la descarga de Dukascopy devolvió «demasiados pedidos» y no se insistió.
+Reproducir: `R2_prepara.py`, `R2_d.py`, `R2_a_f_g.py`, `R2_c_e.py`, `R2_e2.py`, `R2_vuelta2.py`, `R2_reserva.py`, `R2_remate_e.py`, `R2_remate_e2.py`, `R2_cuentas.py` (`R2_achica.py` sólo ahorra disco). Serie: `R2_SERIE_METALES_NOCHE.csv` (un MGC, un SIL y un MHG, USD).
