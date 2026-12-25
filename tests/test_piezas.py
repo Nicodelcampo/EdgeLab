@@ -100,3 +100,14 @@ def test_la_frecuencia_no_cuenta_los_dias_sin_atr():
 
     M = SimpleNamespace(ses=np.arange(20200101, 20200111), S=pd.DataFrame(dict(atr=[np.nan] * 4 + [1.0] * 6)))
     assert E.sesiones_utiles(pd.DataFrame(dict(fecha=[20200101, 20200110])), dict(ficha=dict(mercados=["NQ"])), {"NQ": M}) == 6
+
+
+def test_ruptura_con_rango_previo_y_rearme():
+    """El rango puede armarse antes de la ventana: opera desde que abre, y `veces` exige una ruptura nueva."""
+    w, i0 = 120, 30; C = np.full((1, w), 10.0); C[0, 25:40] = 12.0; C[0, 40:60] = 10.0; C[0, 60:80] = 8.0; H, L = C + 0.5, C - 0.5
+    s = DI.Sesion(C.copy(), H, L, C, np.ones((1, w)), i0, np.array([5.0])); D = lambda **k: DI.ruptura_rango(s, (15,), 15, 90, 0, **k)[0][0]
+    una, dos = D(antes=30), D(antes=30, veces=2)
+    assert np.flatnonzero(una).tolist() == [30] and una[30] == 1                    # ya había roto al abrir: entra con la primera vela
+    assert np.flatnonzero(dos).tolist() == [30, 74] and dos[74] == -1
+    assert not D(antes=30)[:30].any()
+    with pytest.raises(ValueError): D(antes=7)

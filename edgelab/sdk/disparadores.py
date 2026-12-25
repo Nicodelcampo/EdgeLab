@@ -9,7 +9,7 @@ Para sumar uno: una función y una línea en `DISPARADORES`.
 (D, X): D[i, j] = 1 compra, -1 vende, 0 nada con la vela j cerrada; X[i, j] = 1 o -1 pide cerrar lo que vaya en contra de ese signo, en la apertura siguiente."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable
 
 import numpy as np
@@ -156,16 +156,22 @@ def ejecutar(D: np.ndarray, S: np.ndarray, O: np.ndarray, L: np.ndarray, H: np.n
     return np.array(out) if out else np.empty((0, 8))
 
 
-def ruptura_rango(s: Sesion, rangos: tuple[int, ...] = (15, 60), vela: int = 5, hasta: int = 330, salida_vwap: int = 2):
+def ruptura_rango(s: Sesion, rangos: tuple[int, ...] | int = (15, 60), vela: int = 5, hasta: int = 330, salida_vwap: int = 2, antes: int = 0, veces: int = 1):
     """Primer cierre de `vela` minutos fuera del rango de los primeros `rangos` minutos de la ventana: uno por rango y sólo si llega antes de `hasta` minutos.
-    Pide salir con `salida_vwap` cierres seguidos del otro lado del VWAP de la ventana (0 = nunca)."""
+    Pide salir con `salida_vwap` cierres seguidos del otro lado del VWAP de la ventana (0 = nunca). `antes`: el rango arranca esos minutos antes de la ventana y
+    una ruptura ya hecha al abrirla se opera con su primera vela. `veces`: rupturas nuevas que se toman por rango (hay que volver adentro o cruzar al otro lado)."""
+    if antes < 0 or antes % vela or antes > s.i0: raise ValueError("`antes` tiene que ser múltiplo de `vela` y caber en la sesión")
+    if antes: s, abre = replace(s, i0=s.i0 - antes), s.i0
+    else: abre = s.i0
     n, w = s.C.shape; k = (w - s.i0) // vela; D, X = np.zeros((n, w), np.int8), np.zeros((n, w), np.int8); b = slice(s.i0, s.i0 + k * vela)
     q = lambda A: A[:, b].reshape(n, k, vela); lle = _llenar(s.C); c = lle[:, s.i0 + vela - 1:s.i0 + k * vela:vela]; h = np.fmax(np.where(np.isfinite(q(s.H)), q(s.H), -np.inf).max(2), c); l = np.fmin(np.where(np.isfinite(q(s.L)), q(s.L), np.inf).min(2), c)
     col = s.i0 + vela * (np.arange(k) + 1) - 1
-    for r in rangos:
-        m = r // vela
+    for r in np.atleast_1d(rangos):
+        m = int(r) // vela
         if m >= k: continue
-        alto, bajo = h[:, :m].max(1)[:, None], l[:, :m].min(1)[:, None]; f = np.where(c > alto, 1, np.where(c < bajo, -1, 0)); f[:, :m] = 0; j = (f != 0).argmax(1); i = np.flatnonzero((f != 0).any(1) & (j < hasta // vela)); D[i, col[j[i]]] = f[i, j[i]]
+        alto, bajo = h[:, :m].max(1)[:, None], l[:, :m].min(1)[:, None]; f = np.where(c > alto, 1, np.where(c < bajo, -1, 0)); f[:, :m] = 0
+        f[:, col < abre - 1] = 0; f[:, (antes + hasta) // vela:] = 0; nueva = f != 0; nueva[:, 1:] &= f[:, 1:] != f[:, :-1]; nueva &= np.cumsum(nueva, 1) <= veces
+        i, j = np.nonzero(nueva); D[i, np.maximum(col[j], abre)] = f[i, j]
     if salida_vwap:
         v = np.nansum(q(s.V), 2)
         with np.errstate(invalid="ignore"): y = np.sign(c - np.cumsum((h + l + c) / 3 * v, 1) / np.maximum(np.cumsum(v, 1), 1))

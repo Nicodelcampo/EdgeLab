@@ -332,6 +332,43 @@
    "desde": 20180101
   },
   {
+   "id": "RUPTURA_PREVIA",
+   "nombre": "Ruptura del rango de los minutos previos a la apertura del Nasdaq",
+   "evidencia": "pista de DESC",
+   "idea": "El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos de tres contextos y con stop corto.",
+   "ficha": {
+    "senal": "CONTEXTO_RUPTURA",
+    "mercados": [
+     "NQ"
+    ],
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "unidad": "sesion20",
+    "stop_atr": 0.15,
+    "entrada": {
+     "disparador": "ruptura_rango",
+     "disparos": 2,
+     "parametros": {
+      "rangos": 15,
+      "vela": 15,
+      "salida_vwap": 2,
+      "antes": 30
+     }
+    }
+   },
+   "publicado": {
+    "neto": 0.386,
+    "fuente": "docs/research/ruptura_previa_20261225"
+   },
+   "cuidados": [
+    "Antes de 2020 pierde neta: el costo se comía la ventaja. El número es de 2020 en adelante y esa fecha se eligió mirando.",
+    "Gana pocas veces y con stop corto: el deslizamiento en la apertura no está medido."
+   ],
+   "desde": 20200101
+  },
+  {
    "id": "METALES_02",
    "nombre": "Metales: en contra del golpe de la reapertura (0,2)",
    "evidencia": "pista de DESC",
