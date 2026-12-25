@@ -106,6 +106,13 @@ def cargar_calendario_eventos(path: Path | None = None) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+def media_previa(x: np.ndarray, contigua: np.ndarray, n: int = 20, minimo: int = 10) -> np.ndarray:
+    """Media de las `n` sesiones anteriores SIN cruzar huecos entre tramos: la cuenta empieza de nuevo donde la sesión previa no es contigua.
+    Pegar tramos separados por meses daba una unidad de otra época (docs/incidents/RANGO_MEDIO_CRUZA_HUECOS_DESC_2026-12-25.md)."""
+    g = np.cumsum(~np.asarray(contigua, bool)); d = pd.Series(np.asarray(x, float)).groupby(g)
+    return d.transform(lambda y: y.rolling(n, min_periods=minimo).mean().shift(1)).to_numpy()
+
+
 def cargar_sesiones_nt8(
     sym: str,
     bloques: tuple[str, ...] = ("DESC", "REP"),
@@ -138,7 +145,7 @@ def cargar_sesiones_nt8(
     cp = CC._previo(c)
     ok_c = s["contigua"].to_numpy(bool) & np.isfinite(cp)
     tr = np.where(ok_c, np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    s["atr"] = CC._previo(pd.Series(tr).rolling(CC.VENTANA_ATR, min_periods=15).mean().to_numpy())
+    s["atr"] = media_previa(tr, s["contigua"].to_numpy(bool), CC.VENTANA_ATR, 15)
     s["fecha"] = s.index.to_numpy(np.int64)
     s["blq"] = [bmap[int(f)] for f in s["fecha"]]
     return s.reset_index(drop=True)
@@ -152,7 +159,7 @@ def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -
     S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN))
     cp = CC._previo(S.c.to_numpy(float)); h, l = S.h.to_numpy(float), S.l.to_numpy(float)
     tr = np.where(S.contigua.to_numpy(bool) & np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    S["atr"] = CC._previo(pd.Series(tr).rolling(CC.VENTANA_ATR, min_periods=15).mean().to_numpy())
+    S["atr"] = media_previa(tr, S.contigua.to_numpy(bool), CC.VENTANA_ATR, 15)
     S["blq"] = [bl[int(x)] for x in S.index]; S["bid"] = bloques_contiguos(S.index.to_numpy(np.int64), S.blq.to_numpy(str))
     ix = pd.DatetimeIndex(M.index)
     D = pd.DataFrame(dict(t=ix, f=CC.fecha_operativa(ix), m=np.asarray(ix.hour * 60 + ix.minute), o=M.o.to_numpy(float),
@@ -208,8 +215,10 @@ def cargar_sesiones_dukascopy_m1(
     s["spread"] = m_ibs["sp"].last().reindex(vf).to_numpy(float)
     s = s.dropna().sort_values("fecha").reset_index(drop=True)
     h, l, c = s["h"].to_numpy(float), s["l"].to_numpy(float), s["c"].to_numpy(float)
-    cp = np.r_[np.nan, c[:-1]]
+    # Los bloques vienen en tramos: ni el cierre previo ni la media de 20 cruzan un hueco de más de 5 días.
+    salto = pd.to_datetime(s["fecha"].astype(str)).diff() > pd.Timedelta(days=5)
+    cp = np.where(salto, np.nan, np.r_[np.nan, c[:-1]])
     tr = np.where(np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
-    s["atr"] = pd.Series(tr).rolling(20, min_periods=15).mean().shift(1).to_numpy(float)
+    s["atr"] = pd.Series(tr).groupby(salto.cumsum()).transform(lambda x: x.rolling(20, min_periods=15).mean().shift(1)).to_numpy(float)
     s["blq"] = [bmap[int(f)] for f in s["fecha"]]
     return s

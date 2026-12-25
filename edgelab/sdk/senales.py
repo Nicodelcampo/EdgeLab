@@ -23,7 +23,7 @@ from edgelab.research import catalogo_condiciones as CC
 from edgelab.sdk import cot as COT
 from edgelab.sdk import opciones_qqq as OQ
 from edgelab import noticias
-from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, sesiones_y_velas_nt8
+from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, media_previa, sesiones_y_velas_nt8
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
 MICRO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC"}
@@ -160,7 +160,7 @@ def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "
     """Prima de volatilidad del propio índice (VIX, VXN, VXD, RVX o GVZ al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
     `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`; `indice_iv` permite forzar una columna de CBOE (p. ej. `vxn_close` en ES)."""
     iv = _de_la_vispera(M, _cboe()[indice_iv or IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
-    rv = M.previo((pd.Series(r) ** 2).rolling(20, min_periods=15).mean().to_numpy() * 252); x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
+    rv = media_previa(r ** 2, M.contigua, 20, 15) * 252; x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
     q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
 
 
@@ -288,7 +288,7 @@ def gap_domingo(M: Mercado, umbral: float = 0.15):
     """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo."""
     es_lunes = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy() == 0
     gap = M.primera(M.O, -360, 15) - M.previo(M.S.c16.to_numpy(float)); gap[M.empalme | ~M.contigua] = np.nan
-    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     val = es_lunes & np.isfinite(gap) & np.isfinite(u) & (u > 0) & (gap != 0)
     return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
 
@@ -392,7 +392,7 @@ def vol_surface(M: Mercado, modo: str = "id10_estres", lado: int = 1):
 
 def poscierre(M: Mercado, caida: float = 0.12, desde: str = "15:55", hasta: str = "16:45"):
     """Compra la noche siguiente a una caída de más de `caida` ATR20 entre `desde` y `hasta`, después del cierre del contado: quien absorbió la venta del cierre la devuelve de noche."""
-    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     x = M.previo(np.where(~M.empalme, (M.primera(M.O, minuto(hasta), 9) - M.primera(M.O, minuto(desde), 9)) / u, np.nan)); return _r(x < -caida, np.isfinite(x))
 
 

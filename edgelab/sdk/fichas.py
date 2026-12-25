@@ -29,7 +29,7 @@ import pandas as pd
 from edgelab import costos
 from edgelab.sdk import disparadores as DI
 from edgelab.sdk import regla_fija as RF
-from edgelab.sdk.senales import MICRO, SENALES, Mercado, cargar, minuto, movimiento_implicito
+from edgelab.sdk.senales import MICRO, SENALES, Mercado, cargar, media_previa, minuto, movimiento_implicito
 from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,7 +103,7 @@ def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None) -> p
     elif unidad is not None: u = np.asarray(unidad, float)
     elif f["unidad"] == "iv": u = movimiento_implicito(M)
     else:
-        h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+        h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     val &= hay & np.isfinite(u) & (u > 0); j = np.arange(ancho)[None, :]; dentro = (j >= e[:, None]) & (j < fin[:, None]); cons = f["relleno"] == "conservador"
     if f["condicion"]:
         ca, cb = (minuto(h) for h in f["condicion"]["ventana"]); r0 = _retorno(M, ca, cb, tol); val &= np.isfinite(r0) & (np.sign(r0) == f["condicion"]["signo"])
@@ -232,7 +232,7 @@ def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: in
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
-    L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
+    L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="por_tramo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R
 
 

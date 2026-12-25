@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,11 +29,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
   - Siguiente: Congelar con la señal promediada de varias ventanas y medir qué agrega sobre PANICO e IBS antes de papel
   - Evidencia: `docs/research/intradia_nuevas_indices_20261224/EXPLORACION.md`
-- **Gas natural: el movimiento de 14:30 a 16:55 mayor que 0,8 desvíos sigue de 18:30 a 14:25** (`F-GAS-SIGUE-TRAS-LIQUIDACION`, 2026-12-24, AGENTES_INTRADIA_20261224)
-  - Efecto: Neto +0,075 ATR, t 3,0, 5 ops/mes; rehecho desde el minuto crudo +0,052, t 2,2; p corregido por las 17 ideas cerca de 0,25. No aparece en cobre, bonos, euro ni libra
-  - Dónde: DESC A5, unas 290 variantes y una malla de 2.430 celdas; REP y HOLDOUT sin abrir
-  - Siguiente: Medir el spread de las 18:30 y el costo de un contrato chico; no gastar REP
-  - Evidencia: `docs/research/intradia_nuevas_otras_clases_20261224/EXPLORACION.md`
 - **T+R+Z con un cuarto del riesgo en reglas propias pesadas por ventaja contraida** (`F-CARTERA-TRZ-MAS-REGLAS-PROPIAS`, 2026-12-23, opus_20261223)
   - Efecto: Corrige un promedio diario que miraba el futuro: la cartera de las 35 reglas da Sharpe 2,96, no 3,73, y no mejora a T+R+Z (3,36). T+R+Z con 25 % de propias 3,55, con 50 % 3,19; propias solas 1,18, correlacion 0,02. Inflado: las reglas se eligieron o disenaron con esta historia
   - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
@@ -99,11 +94,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo DESC 2008-2025 (SPY_options.parquet); REP y HOLDOUT 100% virgenes
   - Siguiente: Candidata a lectura unica congelada en REP dentro de canasta nueva con FOMC_MINUTES y FED_TESTIMONY (decide Nico); antes de operar en vivo requiere fuente diaria post-2025 de skew/PCR SPY
   - Evidencia: `docs/research/spy_gex_local_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
-- **Calendario Fed no-anuncio (calendario_usd_tier1.csv): comprar ES/NQ/YM/RTY antes de FOMC_MINUTES (09:30-13:55 ET, stop 1,0 ATR) y en sesion FED_CHAIR_TESTIMONY (18:30-16:35 ET, stop 1,5 ATR)** (`F-FED-MINUTES-TESTIMONY-INTRADIA`, 2026-12-21, DESCUBRIMIENTO_INTRADIA_20261221)
-  - Efecto: DESC 2008-2026: FOMC_MINUTES +0,096 R (bruto +0,136, 4/4 mercados, p_placebo 0,015, 2022+ +0,120 R); FED_TESTIMONY +0,098 R (Sh 0,57, p 0,028, 2022+ +0,110 R). Solapamiento 0,0% con PRE_FOMC. Juntas: FED_NUEVAS_SOLO 0,90 d/m, Sh 0,58 (p 0,030, 2022+ Sh 0,71). Con PRE_FOMC: FED_UNIFICADA 1,49 d/m, Sh 0,71 (no3 0,53, p 0,009, 2022+ Sh 1,04, corr -0,08 a +0,13 vs IBS10)
-  - Dónde: Solo DESC 2008-2026; REP y HOLDOUT 100% virgenes
-  - Siguiente: Confirmar en una sola lectura congelada en REP junto con SPY_SKEW25 y SPY_PCR30 (decide Nico)
-  - Evidencia: `docs/research/descubrimiento_flujos_oro_volsurface_20261221/EXPLORACION.md`, `docs/research/auditoria_hallazgos_desc_20261221/EXPLORACION.md`
 - **Barrido Kaggle S2I Neon Cripto (430 ensayos + auditoria forense 1H + HyroTrader 6.000 caminos, solo DESC): Rank-Hysteresis Deadband 4H/8H (K=4/Hold<=10, 7,3x/mes) sobre COMBO_TRIPLE_42 y COMBO_FCARRY_42 en Bybit PIT** (`F-S2I-NEON-CRIPTO-HYRO-4H8H`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
   - Efecto: Resuelve en DESC F-CRIPTO-COMBO-HYRO-NO-APTA: B_BYB_COMBO_TRIPLE_42_K4H10_8H Sh 10/20/40 bps = 1,37/1,17/0,77 (ex-2024 1,46, ex-top3m 0,80, 5/5 anos +, Inv -1,77, p_plac 0,020); B_BYB_COMBO_FCARRY_42_K4H10_8H Sh 1,56/1,37/0,98 (p_plac 0,010). En HyroTrader (f=0,50, delist -30%, 1H real): APTA_EXT = True hasta 20 bps taker (10 bps 1H@20% P12=0,77, Net12 +$6.679 vs +$2.340; 20 bps EXT@15% P12=0,50-0,51). Cripto flat diario (Sh_20 <= -1,12), 1m cortes 8H, ID44 switching rapido y BTC/ETH puro quedan descartados
   - Dónde: Solo A5 DESC < 2026-10-01 (Bybit PIT 2022-2026, 942d; Kaggle s2i-neon-cripto-20261221); REP y HOLDOUT intocados (q_neff=0,0016; q_430=0,272 m)
@@ -119,11 +109,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-carril2-20261221); REP y HOLDOUT intocados
   - Siguiente: Incluir ID08_D1_3 (18:30-15:55 ST10) como pata ortogonal publica en paquete REP conjunto con IBS y FED; no reabrir D7/VBB/TT/ROT intradia
   - Evidencia: `docs/research/s2i_neon_carril2/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
-- **Barrido Kaggle S2I Neon TEMPORADA_INTL4 (414 Kaggle + 289 local INTL4/NKD, solo DESC): solo indices europeos en horas US (15:30-21:55 CET, flat diario, S15) en TueFri/MonTueFri muestran meseta 9/9; NKD, AUS y US5 incondicional cerrados** (`F-S2I-NEON-TEMPORADA-EU2-US-HOURS`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
-  - Efecto: 0/397 pasan BH FDR global (q_BH 0,496-0,635), pero meseta 9/9 ventanas en DEU/FRA: DEU MonTueFri Sh +1,20 (no3 +0,95, 22+ +1,52, p_pl42d 0,008, MDD 1,87 R, 10/11 anos +), BASKET_EU2 TueFri Sh +0,87 (no3 +0,55, MDD 1,98 R), XREG DEU+RTY MonTue Sh +1,02 (22+ +1,66, MDD 2,22 R). Exceso calendario concentrado en martes (DEU z=+2,68, RTY z=+2,26). NKD (0/20), AUS, US5 incondicional, filtros estado y disparadores M1 quedan NO_VIABLE_INTRADIA
-  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-temporada-20261221 + local INTL4); REP y HOLDOUT intocados
-  - Siguiente: Opcional para FTMO sin swap: pre-registrar maximo 2 celdas congeladas (BASKET_EU2_US_S15_TueFri y XREG_DEU_RTY_MonTue) para lectura unica REP (decide Nico)
-  - Evidencia: `docs/research/s2i_neon_temporada/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
 - **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
   - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
@@ -675,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (101)
+## PALANCA_DE_DISENO (104)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +689,21 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Exploraciones con datos sólo DESC y edgelab/sdk/senales.py
   - Siguiente: Corregir el código compartido con versión nueva y remedir las pistas vivas que usan ATR
   - Evidencia: `docs/research/reversion_horas_flacas_20261225/EXPLORACION.md`
+- **Pistas vivas remedidas con el rango medio por tramo** (`F-REMEDICION-RANGO-PISTAS-VIVAS`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Aguantan: reversión de día +0,197 (t 2,9), DEVUELVE en 4 índices +0,079 (t 2,2), yen +0,082 (t 4,0), prima Nasdaq +0,110 (t 1,8), SKEW25 +0,092 (t 2,2), testimonio Fed +0,113 (t 1,9), IBS con día violento +0,230 (t 3,4). El neto sube porque se pierden sesiones al arrancar cada tramo: no es una mejora. ORB, V, pánico, noche arriba y banda NQ no tenían el defecto; IBS_US2 no cambia
+  - Dónde: DESC
+  - Siguiente: Falta placebo y un minuto de demora con el rango nuevo en reversión de día y DEVUELVE
+  - Evidencia: `docs/research/remedir_rango_intradia_20261225/EXPLORACION.md`
+- **IBS, pánico, DEVUELVE, reversión de día, noche arriba e ID08 son la misma apuesta** (`F-COMPRAS-TRAS-CAIDA-SON-UNA-APUESTA`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Seis reglas juntas dan casi la misma potencia que una; IBS y VIX no agregan nada sobre las demás
+  - Dónde: Índices, DESC
+  - Siguiente: Un solo tope de riesgo para todas; no sumarlas como patas separadas
+  - Evidencia: `docs/research/familia_reversion_indices_20261225/EXPLORACION.md`
+- **Un contrato grande en vez de diez micros** (`F-CONTRATO-GRANDE-AHORRO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Ahorra 0,9 USD por micro equivalente en ORB y 1,0 en V; pide diez veces el tamaño
+  - Dónde: NQ, ES
+  - Siguiente: Usarlo cuando la cuenta aguante diez micros
+  - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
 - **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
   - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
   - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
@@ -1255,7 +1255,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (91)
+## EN_SEGUIMIENTO (99)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1304,6 +1304,46 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC 2008-2026
   - Siguiente: No operar; medir spread 05:24 a 05:32 NY si el rango sigue alto
   - Evidencia: `docs/research/metales_literatura_20261225/EXPLORACION.md`, `docs/research/regimenes_oro_20261225/EXPLORACION.md`
+- **El gas natural sigue tras la liquidación** (`F-GAS-SIGUE-TRAS-LIQUIDACION-V2`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Con rango corregido, panel +0,060 ATR (t 2,1) y desde el minuto crudo +0,023 (t 0,8)
+  - Dónde: NG, DESC
+  - Siguiente: Fuera de cuentas; no gastar REP
+  - Evidencia: `docs/research/remedir_rango_intradia_20261225/EXPLORACION.md`
+- **Comprar índices en días de minutas de la Fed y de testimonio del presidente** (`F-FED-MINUTES-TESTIMONY-INTRADIA-V2`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Con rango corregido, minutas +0,066 R (t 1,0) y testimonio +0,113 (t 1,9, 37 días); sin los 10 mejores días quedan en cero o menos
+  - Dónde: Índices, DESC
+  - Siguiente: Minutas en espera; testimonio en papel
+  - Evidencia: `docs/research/remedir_rango_sesion_20261225/EXPLORACION.md`
+- **Temporada de Europa en horario de EE. UU.** (`F-S2I-NEON-TEMPORADA-EU2-US-HOURS-V2`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Con rango corregido, DAX +0,020, con CAC +0,023, con RTY +0,039 (t 1,1 a 1,3)
+  - Dónde: DESC
+  - Siguiente: En espera; no pre-registrar
+  - Evidencia: `docs/research/remedir_rango_sesion_20261225/EXPLORACION.md`
+- **Seis votos de compra tras caída en índices, tamaño por votos, sesión 18:05 a 15:55** (`F-REVERSION-INDICES-COMPUESTA-SESION`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Neto +0,124 ATR (t 3,4), Sharpe 1,35; pares +0,111 (t 2,3); 2022-2026 +0,055 (t 0,7). No se distingue de PÁNICO sola y el 95 % de la ganancia sale de días que REP ya mostró. Potencia en REP con la mitad del efecto: 34 %
+  - Dónde: NQ, ES, YM, RTY, DESC; 12 variantes; ETF 1993-2005 +0,089 (t 1,9)
+  - Siguiente: Papel; no nominar
+  - Evidencia: `docs/research/familia_reversion_indices_20261225/EXPLORACION.md`
+- **Reapertura de metales con 0,3 ATR y entrada con límite** (`F-METALES-03-LIMITE`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Años pares +0,013 (t 1,3); la versión pesimista pierde. Desde 2019, 18.934 USD con límite contra 18.218 a mercado
+  - Dónde: GC, SI, HG, DESC
+  - Siguiente: Papel a mercado, contando qué límites se habrían llenado
+  - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
+- **Una Lucid Flex 50K (T+R+Z) más una Hyro de un paso (COMBO, 12 %), las siguientes con lo cobrado** (`F-PLAN-CONJUNTO-LUCID-HYRO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Con 500 USD y mitad de ventaja, a 12 meses media 1.417 y mediana 249, pierde 0,39; a 24 meses media 5.619 y mediana 652, pierde 0,35. Sin ventaja pierde 0,80. Media positiva a cero: modelo optimista
+  - Dónde: DESC 2022-2026, 1.000 caminos de 104 semanas; 60 combinaciones
+  - Siguiente: Respuesta escrita de Lucid sobre T+R+Z, precio con cupón y prueba gratis de Hyro
+  - Evidencia: `docs/research/plan_cuentas_conjunto_20261225/EXPLORACION.md`
+- **Pasar la mitad de cada cobro a capital propio desde el principio** (`F-PROPIO-DESPUES-DE-CUENTAS`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Cuesta 45 % de la media a 24 meses con 500 USD y 3 % con 5.000
+  - Dónde: DESC 2022-2026, 1.000 caminos de 104 semanas; 60 combinaciones
+  - Siguiente: Repetir con cobros reales
+  - Evidencia: `docs/research/plan_cuentas_conjunto_20261225/EXPLORACION.md`
+- **Agregar FTMO US100 al plan conjunto** (`F-FTMO-SUMA-AL-CONJUNTO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Suma unos 2.100 USD de media con 500 y baja la chance de perder de 0,35 a 0,22
+  - Dónde: DESC 2022-2026, 1.000 caminos de 104 semanas; 60 combinaciones
+  - Siguiente: Demo gratis de FTMO comparada operación por operación
+  - Evidencia: `docs/research/plan_cuentas_conjunto_20261225/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1715,7 +1755,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (244)
+## NO_REPETIR (247)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1854,6 +1894,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM y RTY, DESC 2006-2026
   - Siguiente: No repetir
   - Evidencia: `docs/research/reversion_horas_flacas_20261225/EXPLORACION.md`
+- **La misma compuesta sólo de 09:31 a 15:55** (`F-REVERSION-INDICES-COMPUESTA-DIA-NO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Neto +0,096 (t 2,0), pares +0,071 (t 1,1); no supera a sus piezas ni se repite en ETF viejos, Europa o Asia
+  - Dónde: DESC
+  - Siguiente: No insistir
+  - Evidencia: `docs/research/familia_reversion_indices_20261225/EXPLORACION.md`
+- **Entrar con orden límite pegada al precio en ORB y V** (`F-EJECUCION-LIMITE-PEGADA-NO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Desde 2019 mejora 0,000 ATR en ORB y +0,002 en V, nula si se exige atravesar 2 ticks; las que no se llenan son las mejores
+  - Dónde: NQ, ES, DESC, relleno conservador
+  - Siguiente: Dejar la entrada a mercado
+  - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
+- **Entrar con límite en el yen tras el fix de Tokio** (`F-YEN-TOKIO-LIMITE-NO`, 2026-12-25, MAXIMO_20261225)
+  - Efecto: Pierde 0,065 ATR por señal en años pares (t -2,4)
+  - Dónde: 6J, DESC
+  - Siguiente: Entrar a mercado
+  - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC
