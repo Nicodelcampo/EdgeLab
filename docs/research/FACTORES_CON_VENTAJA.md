@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC 2005-2026; REP sin leer
   - Siguiente: Papel anotando 0,2 y 0,3 ATR en los tres micros; calcular potencia antes de pensar en REP; planear con el valor sin 2025-26
   - Evidencia: `docs/research/regimenes_oro_20261225/EXPLORACION.md`, `docs/research/metales_reapertura_afuera_20261225/EXPLORACION.md`
+- **Las reversiones de día en índices (DEVUELVE y REVERSION_DE_DIA) pagan con el VIX de la víspera arriba de 22 y casi nada con menos** (`F-MIEDO-VIX22-PRENDE-REVERSIONES`, 2026-12-25, MIEDO_Y_MESETA_20261225)
+  - Efecto: DESC, 4 índices: DEVUELVE +0,159 por día (143 días, t 2,8) con miedo contra +0,011 (272, t 0,3) sin él; REVERSION_DE_DIA +0,31 contra +0,05. Meseta: 40 de 40 combinaciones de umbral y corte ganan. En dos cuentas de 50K el filtro no suma plata y duplicar tamaño empeora.
+  - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
+  - Siguiente: Papel anotando el VIX de cada reversión; usar el módulo DEVUELVE_CON_MIEDO donde haya pocos lugares para operar.
+  - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
+- **La ruptura intradía del Nasdaq con contexto es una meseta desde 2020, y antes ya ganaba en bruto: lo que cambió fue el costo contra el rango** (`F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO`, 2026-12-25, MIEDO_Y_MESETA_20261225)
+  - Efecto: DESC, 56 variantes a la vez sin elegir: neto +0,046 R (t 2,9) desde 2020, 100 % ganan, +0,034 en 2020-22 y +0,056 en 2023-26; p 0,014 con el año de arranque vuelto a elegir. Antes de 2020 bruto +0,030 (t 2,7), neto -0,015. Costo contra rango: 0,048 a 0,007. 10 días hacen el 58 % de la ganancia.
+  - Dónde: NQ/MNQ M1; ES igual pero débil, YM y RTY casi cero
+  - Siguiente: Planear con el promedio de la familia (0,046), no con la mejor variante (0,070).
+  - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
 - **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
   - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir

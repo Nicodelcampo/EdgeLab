@@ -55,6 +55,8 @@ def auditar(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> dict[str, Any]
     """Mide, verifica operación por operación y prueba: un minuto tarde, costo adverso, mitades, sin los 10 mejores días y contra otras fechas."""
     D = operaciones(e, mercados); X = D[D.clase == "EVENTO"]; fallas = [m for s in e["ficha"]["mercados"] for m in P.verificar(mercados[s], D[D.mercado == s], e["ficha"])]
     for s in e["ficha"]["mercados"]: fallas += P.revisar_senal(mercados[s], e["ficha"]["senal"], e["ficha"]["parametros"], cortes=2)
+    if fi := e["ficha"].get("filtro"):
+        for s in e["ficha"]["mercados"]: fallas += P.revisar_senal(mercados[s], fi["senal"], fi.get("parametros"), cortes=2)
     if (en := e["ficha"]["entrada"]) and "disparador" in en: fallas += P.revisar_disparador(en["disparador"])
     dia = X.groupby("fecha").R.sum(); a = X.fecha // 10000; r = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 4); con_disparador = bool(en) and "disparador" in en
     cierra = Q.minuto(e["ficha"]["ventana"][0]) + 1 >= Q.M0 + Q.COLUMNAS_MIN; tarde = None if cierra or (en and not (con_disparador and en["disparador"] in DOS_LADOS)) else pd.concat([_corte(F.operar(mercados[m], {**e["ficha"], "espera": 1}), e) for m in e["ficha"]["mercados"]]).query("clase == 'EVENTO'").R.mean()
@@ -93,6 +95,9 @@ def regla_escrita(e: dict[str, Any]) -> str:
     f = e["ficha"]; s = Q.SENALES[f["senal"]]; par = {**{k: v for k, v in P._parametros(s.funcion).items() if v != "obligatorio"}, **(s.parametros or {}), **f["parametros"]}; a, b = f["ventana"]; en, sd = f["entrada"] or {}, f["salida_dias"]; ps = lambda d: ", ".join(f"{k} = {v}" for k, v in d.items()) or "ninguno"
     L = [f"- **Mercados:** {', '.join(f['mercados'])}, con el costo de {', '.join(F._contrato(m, f) for m in f['mercados'])}.", f"- **Señal `{f['senal']}`:** {P._primera_frase(s.funcion)} Parámetros: {ps(par)}." + (" Se opera **al revés** del lado de la señal." if f["invertir"] else ""),
          f"- **Unidad (U):** {UNIDAD[f['unidad']]}. Se reinicia después de un hueco de más de 5 días."]
+    if fi := f["filtro"]:
+        z = Q.SENALES[fi["senal"]]; pz = {**{k: v for k, v in P._parametros(z.funcion).items() if v != "obligatorio"}, **(z.parametros or {}), **(fi.get("parametros") or {})}
+        L.append(f"- **Filtro `{fi['senal']}`:** sólo opera si esto {'NO ' if fi.get('no') else ''}se cumple. {P._primera_frase(z.funcion)} Parámetros: {ps(pz)}.")
     if sd:
         sig = Q.minuto(a) < s.minuto_conocida(f["parametros"]); ib = f"el primer día con IBS mayor que {sd['ibs']} a esa hora (rango {'de la sesión completa' if sd.get('rango', 'sesion') == 'sesion' else 'desde las 09:30'}, hasta el cierre del minuto anterior), o " if sd.get("ibs") is not None else ""
         L += [f"- **Entrada:** a mercado a las {a} NY {'de la sesión siguiente' if sig else 'del mismo día de la señal'}.", f"- **Salida:** a mercado a las {b} NY, {ib}al cumplir {sd['tope']} sesiones desde la señal. No abre otra mientras está adentro.", "- **Stop:** no lleva."]

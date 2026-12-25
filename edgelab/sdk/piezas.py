@@ -117,6 +117,7 @@ def revisar_datos(M: Q.Mercado) -> dict[str, Any]:
 def verificar(M: Q.Mercado, D: pd.DataFrame, f: dict[str, Any], tope: int = 5) -> list[str]:
     """Rehace cada operación de `D` (con detalle) desde las velas: precio de entrada y de salida, stop, resultado y que no cruce un empalme. No usa el motor."""
     pos = {int(x): i for i, x in enumerate(M.ses)}; mal = []; limite = "limite_atr" in (f.get("entrada") or {}); T = costos.tick_size(M.sym); varios = "fecha_sal" in D; sabe = Q.SENALES[f["senal"]].minutos_conocida(M, f.get("parametros"))
+    if f.get("filtro"): sabe = np.maximum(sabe, Q.SENALES[f["filtro"]["senal"]].minutos_conocida(M, f["filtro"].get("parametros")))
     for r in D.itertuples():
         i, j0, j1 = pos[int(r.fecha)], int(r.m_ent) - Q.M0, int(r.m_sal) - Q.M0; k = pos[int(r.fecha_sal)] if varios else i; g = r.lado; e = []; o = lambda s, j: next((M.O[s, q] for q in range(j, min(j + 16, M.O.shape[1])) if np.isfinite(M.O[s, q])), np.nan)
         if not limite and abs(o(i, j0) - r.p_ent) > 1e-6: e.append("precio de entrada")

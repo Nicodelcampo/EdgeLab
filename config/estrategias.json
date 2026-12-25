@@ -207,6 +207,39 @@
    ]
   },
   {
+   "id": "DEVUELVE_CON_MIEDO",
+   "nombre": "Al revés del último rato de ayer, sólo con el VIX alto",
+   "evidencia": "pista de DESC",
+   "idea": "La misma regla que DEVUELVE, prendida sólo si el VIX cerró arriba de 22: con miedo el empujón del cierre se devuelve; sin miedo, no.",
+   "ficha": {
+    "senal": "DEVUELVE",
+    "filtro": {
+     "senal": "MIEDO"
+    },
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/miedo_y_meseta_20261225"
+   },
+   "cuidados": [
+    "Reemplaza a DEVUELVE, no se suma: son las mismas operaciones filtradas.",
+    "Incluye las de REVERSION_DE_DIA con miedo.",
+    "Las compras hacen casi toda la ganancia; las ventas solas no llegan a t 1.",
+    "Opera en rachas: hay años con una o dos señales."
+   ]
+  },
+  {
    "id": "REVERSION_DE_DIA",
    "nombre": "Al revés del día de ayer si fue exagerado",
    "evidencia": "pista de DESC",

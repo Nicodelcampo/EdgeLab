@@ -20,6 +20,7 @@ def registrar(sub: Any) -> None:
     p.add_argument("--mercados", nargs="+"); p.add_argument("--entrada", nargs="+", default=["mercado"], metavar="mercado|DISPARADOR[:param=valor,…]|limite:0.25"); p.add_argument("--disparos", type=int, default=1)
     p.add_argument("--stop", nargs="+", default=["no"], help="en unidades, `no` o `estructura`"); p.add_argument("--objetivo", nargs="+", default=["no"], help="en R, o `no`"); p.add_argument("--unidad", default="atr20")
     p.add_argument("--salida-dias", metavar="tope=5,ibs=0.5,rango=dia", help="cruza días"); p.add_argument("--contrato", choices=("micro", "mini"), default="micro"); p.add_argument("--costo", choices=("fijo", "hora"), default="fijo"); p.add_argument("--invertir", action="store_true")
+    p.add_argument("--filtro", nargs="+", default=["no"], metavar="[!]NOMBRE[:param=valor,…]", help="otra señal que prende o apaga la regla, p. ej. MIEDO o MIEDO:desde=25; con ! adelante opera cuando no está; `no` = sin filtro")
     p.add_argument("--pregunta", default=""); p.add_argument("--correr", action="store_true")
     p = sub.add_parser("revisar", help="Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas."); p.add_argument("--mercados", nargs="+", default=["NQ", "GC", "ZN"]); p.add_argument("--senal", nargs="+")
     p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
@@ -41,16 +42,18 @@ def armar(args: argparse.Namespace) -> list[dict[str, Any]]:
     from edgelab.sdk import fichas as F
     from edgelab.sdk import senales as Q
     out = []; num = lambda x: None if x == "no" else x if x == "estructura" else float(x)
-    for s, v, e, st, ob in product(args.senal, args.ventana, args.entrada, args.stop, args.objetivo):
-        ns, ps = _nombre_y_parametros(s); ne, pe = _nombre_y_parametros(e)
+    for s, v, e, st, ob, fi in product(args.senal, args.ventana, args.entrada, args.stop, args.objetivo, args.filtro):
+        ns, ps = _nombre_y_parametros(s); ne, pe = _nombre_y_parametros(e); nf, pf = _nombre_y_parametros(fi.lstrip("!"))
         if ns not in Q.SENALES: raise ValueError(f"no existe la señal {ns}: `python -m edgelab piezas` las lista")
+        if fi != "no" and nf not in Q.SENALES: raise ValueError(f"no existe el filtro {nf}: es una señal de `python -m edgelab piezas`")
         if ne == "limite": en = dict(limite_atr=float(e.split(":")[1]))
         elif ne == "mercado": en = None
         elif ne in {**DI.DISPARADORES, **DI.DOS_LADOS}: en = dict(disparador=ne, disparos=args.disparos, **({"parametros": pe} if pe else {}))
         else: raise ValueError(f"no existe el disparador {ne}: `python -m edgelab piezas disparador` los lista")
-        a, _, b = v.partition("-"); f: dict[str, Any] = dict(id="__".join([s, v, *([e] if en else []), *([f"stop{st}"] if st != "no" else []), *([f"obj{ob}"] if ob != "no" else [])]), senal=ns, ventana=[a, b], unidad=args.unidad)
+        a, _, b = v.partition("-"); f: dict[str, Any] = dict(id="__".join([s, v, *([e] if en else []), *([f"stop{st}"] if st != "no" else []), *([f"obj{ob}"] if ob != "no" else []), *([f"si_{fi}"] if fi != "no" else [])]), senal=ns, ventana=[a, b], unidad=args.unidad)
         f.update({k: x for k, x in dict(parametros=ps, mercados=args.mercados, entrada=en, stop_atr=num(st), objetivo_r=num(ob)).items() if x}); f.update({k: getattr(args, k) for k, d in (("contrato", "micro"), ("costo", "fijo"), ("invertir", False)) if getattr(args, k) != d})
         if args.salida_dias: f["salida_dias"] = _nombre_y_parametros("x:" + args.salida_dias)[1]
+        if fi != "no": f["filtro"] = dict(senal=nf, **({"parametros": pf} if pf else {}), **({"no": True} if fi.startswith("!") else {}))
         F.completar(f); out.append(f)
     return out
 

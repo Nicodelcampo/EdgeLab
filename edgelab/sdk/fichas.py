@@ -12,6 +12,8 @@ Piezas que se agregan sólo si hacen falta:
 - "salida_dias": {"ibs": 0.5, "tope": 10, "rango": "sesion" | "dia"}: cruza días. Entra a la primera hora de la ventana (la sesión siguiente si la señal todavía no se
   conoce) y sale a la segunda, el primer día con IBS mayor o al llegar al tope. No abre otra mientras está adentro ni cruza un empalme.
 - "costo": "hora" usa el spread medido a cada hora (config/costos/spread_por_hora.json); "contrato": "mini" o {"SI": "SIL"}; "zona": la hora de entrada se lee en ese huso.
+- "filtro": {"senal": "MIEDO", "parametros"?: {}, "no"?: true}: sólo se opera si esa otra señal está activa (o, con "no", si no lo está). Prende o apaga el día;
+  el lado lo sigue dando la señal. Los días que el filtro saca quedan como NADA; si el filtro no tiene dato, el día no se mide.
 - "invertir": true opera al revés del lado que da la señal.
 - "espera": minutos de demora al entrar. Es una prueba de robustez, no un parámetro para elegir.
 
@@ -42,9 +44,9 @@ from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
 CAMPOS = {"id", "senal", "parametros", "mercados", "ventana", "entrada", "stop_atr", "objetivo_r", "condicion", "unidad", "salida", "tolerancia", "relleno", "empalme",
-          "salida_dias", "costo", "contrato", "zona", "espera", "invertir"}
+          "salida_dias", "costo", "contrato", "zona", "espera", "invertir", "filtro"}
 DEFECTO = dict(parametros={}, entrada=None, stop_atr=None, objetivo_r=None, condicion=None, unidad="atr20", salida="apertura", tolerancia=15, relleno="conservador", empalme="excluye")
-NUEVOS = dict(salida_dias=None, costo="fijo", contrato="micro", zona=None, espera=0, invertir=False)          # si valen esto no entran en la huella: las viejas no cambian
+NUEVOS = dict(salida_dias=None, costo="fijo", contrato="micro", zona=None, espera=0, invertir=False, filtro=None)          # si valen esto no entran en la huella: las viejas no cambian
 UNIDADES = ("atr20", "iv", "sd120", "tr20", "sesion20")
 
 
@@ -53,6 +55,11 @@ def completar(f: dict[str, Any]) -> dict[str, Any]:
     s = SENALES[f["senal"]]; x = {**DEFECTO, **NUEVOS, "mercados": list(s.mercados), **f}; a, b = (minuto(h) for h in x["ventana"])
     if x["unidad"] not in UNIDADES: raise ValueError(f"{x['id']}: unidad desconocida {x['unidad']}")
     if x["costo"] not in ("fijo", "hora") or not (x["contrato"] in ("micro", "mini") or isinstance(x["contrato"], dict)) or int(x["espera"]) < 0: raise ValueError(f"{x['id']}: costo, contrato o espera desconocidos")
+    if x["filtro"]:
+        if not isinstance(x["filtro"], dict) or set(x["filtro"]) - {"senal", "parametros", "no"} or x["filtro"].get("senal") not in SENALES: raise ValueError(f"{x['id']}: filtro lleva senal (que exista), parametros y no")
+        fs = SENALES[x["filtro"]["senal"]]; tope_f = s.minuto_conocida(x["parametros"]) if x["salida_dias"] or x["zona"] else a          # cruzando días o en otro huso, tiene que saberse no más tarde que la señal
+        if fs.hasta is not None or fs.hora_zona: raise ValueError(f"{x['id']}: {x['filtro']['senal']} no sirve de filtro: su salida o su hora dependen del día")
+        if fs.minuto_conocida(x["filtro"].get("parametros")) > tope_f: raise ValueError(f"{x['id']}: el filtro {x['filtro']['senal']} se conoce después de la entrada")
     if x["salida_dias"]:
         if set(x["salida_dias"]) - {"ibs", "tope", "rango"} or int(x["salida_dias"].get("tope", 0)) < 1: raise ValueError(f"{x['id']}: salida_dias lleva ibs, tope y rango")
         if any(x[k] for k in ("entrada", "stop_atr", "objetivo_r", "condicion", "zona")) or x["unidad"] == "sd120": raise ValueError(f"{x['id']}: salida_dias va sola, sin disparador, stop, objetivo ni condición")
@@ -133,11 +140,18 @@ def _unidad(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None) -> np.ndar
 def _retorno(M: Mercado, a: int, b: int, tol: int) -> np.ndarray: return M.primera(M.O, b, tol) - M.primera(M.O, a, tol)
 
 
+def _filtrar(M: Mercado, q: dict[str, np.ndarray], filtro: dict[str, Any] | None) -> dict[str, np.ndarray]:
+    """La señal `q` sólo los días que el filtro permite."""
+    if not filtro: return q
+    s = SENALES[filtro["senal"]]; z = s.funcion(M, **{**(s.parametros or {}), **(filtro.get("parametros") or {})}); pasa = z["valida"] & (z["activa"] != bool(filtro.get("no")))
+    q = dict(q, activa=q["activa"] & pasa, valida=q["valida"] & z["valida"]); return dict(q, lados=np.asarray(q["lados"], bool) & pasa[:, None]) if "lados" in q else q
+
+
 def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None, detalle: bool = False) -> pd.DataFrame:
     """Operaciones de una ficha en un mercado: EVENTO con la señal, NADA la misma operación sin ella. `unidad` (puntos por sesión) reemplaza al ATR.
     `detalle` agrega minuto y precio de entrada y salida (para comparar contra otra plataforma)."""
     f = completar(f); s = SENALES[f["senal"]]; a, b = (minuto(h) for h in f["ventana"]); tol = int(f["tolerancia"]); n = len(M.ses); fila = np.arange(n)
-    q = s.funcion(M, **{**(s.parametros or {}), **f["parametros"]}); val, act, lado = q["valida"].copy(), q["activa"], q["lado"]
+    q = _filtrar(M, s.funcion(M, **{**(s.parametros or {}), **f["parametros"]}), f["filtro"]); val, act, lado = q["valida"].copy(), q["activa"], q["lado"]
     if f["invertir"]: lado = -lado; q = dict(q, lado=lado)
     if s.hasta is not None: val &= ~act | np.isin(M.ses, list(s.hasta(b)))
     limpia = M.contigua & ~M.empalme & ~np.r_[False, M.empalme[:-1]] if f["empalme"] == "excluye" else np.ones(n, bool)

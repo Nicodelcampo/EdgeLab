@@ -111,3 +111,16 @@ def test_ruptura_con_rango_previo_y_rearme():
     assert np.flatnonzero(dos).tolist() == [30, 74] and dos[74] == -1
     assert not D(antes=30)[:30].any()
     with pytest.raises(ValueError): D(antes=7)
+
+
+def test_filtro_prende_y_apaga_sin_tocar_el_resto(monkeypatch):
+    """El filtro saca días de la señal, no cambia lo que hace cada operación, y con `no` deja justo los otros."""
+    M = _mercado(); u = np.full(60, 10.0); vix = pd.DataFrame(dict(vix_close=np.where(np.arange(200) % 2, 30.0, 15.0)), index=pd.bdate_range("2014-12-01", periods=200)); monkeypatch.setattr(Q, "_cboe", lambda: vix)
+    f = dict(id="x", senal="SIEMPRE", ventana=["09:31", "15:55"], mercados=["ES"]); ev = lambda **k: F.operar(M, {**f, **k}, u).query("clase == 'EVENTO'").set_index("fecha").R
+    todo, si, no = ev(), ev(filtro={"senal": "MIEDO"}), ev(filtro={"senal": "MIEDO", "no": True})
+    assert len(si) and len(no) and not set(si.index) & set(no.index) and set(si.index) | set(no.index) == set(todo.index) and np.allclose(todo[si.index], si)
+    assert ev(filtro={"senal": "MIEDO", "parametros": {"desde": 40}}).empty and F.huella({**f, "filtro": None}) == F.huella(f) != F.huella({**f, "filtro": {"senal": "MIEDO"}})
+    q = F._filtrar(M, dict(activa=np.ones(60, bool), valida=np.ones(60, bool), lado=np.ones(60), lados=np.ones((60, 2), bool)), {"senal": "MIEDO"}); assert np.array_equal(q["lados"], np.c_[q["activa"], q["activa"]]) and 0 < q["activa"].sum() < 60
+    for malo, dice in (({"senal": "NO_EXISTE"}, "filtro lleva"), ({"senal": "MIEDO", "otro": 1}, "filtro lleva"), ({"senal": "IBS10_HOY"}, "se conoce después"), ({"senal": "PRE_FOMC"}, "no sirve de filtro")):
+        with pytest.raises(ValueError, match=dice): F.completar({**f, "filtro": malo})
+    L = CP.armar(construir_parser().parse_args(["armar", "x", "--senal", "SIEMPRE", "--ventana", "09:31-15:55", "--filtro", "no", "MIEDO:desde=25", "!MIEDO"])); assert [x.get("filtro") for x in L] == [None, {"senal": "MIEDO", "parametros": {"desde": 25}}, {"senal": "MIEDO", "no": True}]

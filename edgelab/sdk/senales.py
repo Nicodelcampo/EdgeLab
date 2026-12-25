@@ -122,6 +122,11 @@ def estres_vix(M: Mercado, veces: float = 1.15):
     v = _cboe()["vix_close"].dropna(); x = _de_la_vispera(M, v / v.rolling(20).mean()); return _r(x > veces, np.isfinite(x))
 
 
+def miedo(M: Mercado, desde: float = 22.0, hasta: float = 1e9):
+    """El VIX del último cierre conocido antes de abrir la sesión está por encima de `desde` y no pasa de `hasta`. Pensada para usarse como `filtro` de otra señal."""
+    x = _de_la_vispera(M, _cboe()["vix_close"]); return _r((x > desde) & (x <= hasta), np.isfinite(x))
+
+
 def descompresion_vix9d(M: Mercado, alto: float = 1.10, memoria: int = 10, sesiones: int = 3):
     """ID08: VIX9D/VIX vuelve a menos de 1 tras superar `alto` en los últimos `memoria` cierres; activa `sesiones` sesiones."""
     c = _cboe(); r = (c["vix9d_close"] / c["vix_close"]).dropna(); cruce = (r < 1) & (r.shift(1) >= 1) & (r.rolling(memoria).max() >= alto)
@@ -583,6 +588,7 @@ SENALES = {
     "HABIL_DEL_MES": Senal(habil_del_mes, ("ZN", "ZB"), M0, "TESOROS_FIN_MES_LARGO: un día fijo contado desde el fin de mes"),
     "CAMBIO_DE_MES": Senal(cambio_de_mes, INDICES, M0, "ToM de CARRIL2 / atlas F3"),
     "ESTRES_VIX": Senal(estres_vix, INDICES, M0, "atlas F6"),
+    "MIEDO": Senal(miedo, INDICES, M0, "miedo_y_meseta_20261225: nivel del VIX como interruptor"),
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),
