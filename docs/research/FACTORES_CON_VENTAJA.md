@@ -675,10 +675,20 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (96)
+## PALANCA_DE_DISENO (98)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
+  - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
+  - Dónde: Lucid Flex 50K con T+R+Z, DESC
+  - Siguiente: Usar 500 USD de reserva por cuenta. Verificar el precio en la compra.
+  - Evidencia: `docs/research/canon_props_intradia_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
+- **Abrir varias cuentas con la misma estrategia** (`F-ROTACION-CUENTAS-IGUALES-NO-DIVERSIFICAN`, 2026-12-25, CANON_CUENTAS_20261225)
+  - Efecto: Multiplica neto y pérdida; la chance de perder queda igual (0,39 con 1, 2 o 5 cuentas en Lucid). En FTMO diez juntas con 1.000 USD pierden 0,47 contra 0,14 con tres; sumar una por cobro es más sano
+  - Dónde: Lucid Flex 50K y FTMO dos pasos, DESC
+  - Siguiente: Diversificar con estrategias distintas, no con copias.
+  - Evidencia: `docs/research/canon_props_intradia_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`, `docs/research/canon_swing_20261225/EXPLORACION.md`
 - **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
   - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
   - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
@@ -1230,7 +1240,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (85)
+## EN_SEGUIMIENTO (86)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1244,6 +1254,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC: DAX, CAC, Japón y Australia
   - Siguiente: Papel. Antes, comparar las dos fuentes del DAX: con data/m1dk da +0,003 neto contra +0,021 publicado.
   - Evidencia: `docs/research/s2i_primas_20261224/EXPLORACION.md`
+- **CRIPTO_COMBO en una cuenta HyroTrader de un paso a 15 % de volatilidad anual, sola o con RUPTURA_NY 2 a 1** (`F-HYRO-COMBO-VOL15-UNA-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
+  - Efecto: 500 USD, 24 meses, mitad de ventaja: COMBO sola 823 de media y pierde 0,32; con RUPTURA 1.578 y 0,11 (réplica aparte 1.639 y 0,13). Sin ventaja también da +323 por la forma de las reglas; si la firma cierra al mes 9 queda en 352
+  - Dónde: HyroTrader un paso 10K, DESC 2022-2026
+  - Siguiente: Prueba gratis de Hyro para medir la fricción real; probar RUPTURA en datos que no la eligieron.
+  - Evidencia: `docs/research/canon_swing_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1660,7 +1675,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (219)
+## NO_REPETIR (220)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1674,6 +1689,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC: bonos, metales, energía, monedas e índices
   - Siguiente: Mantenerlas como swing.
   - Evidencia: `docs/research/s2i_primas_20261224/EXPLORACION.md`
+- **Pasar pruebas de fondeo de CFD con IBS_US2 y PÁNICO** (`F-SWING-INDICES-EN-PRUEBAS-NO`, 2026-12-25, CANON_CUENTAS_20261225)
+  - Efecto: PÁNICO+IBS en FTMO pierde a 24 meses en 0,80 de los casos a mitad de ventaja y en 0,56 con toda la medida
+  - Dónde: FTMO dos pasos y un paso, DESC
+  - Siguiente: Capital propio con ETF o micros.
+  - Evidencia: `docs/research/canon_swing_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC

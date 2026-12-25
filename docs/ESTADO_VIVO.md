@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 133 | Palancas (`PALANCA_DE_DISENO`): 96
+- Pistas vivas (`PISTA_VIVA`): 133 | Palancas (`PALANCA_DE_DISENO`): 98
   - `F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE` (2026-12-25): Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si…
   - `F-GAS-SIGUE-TRAS-LIQUIDACION` (2026-12-24): Gas natural: el movimiento de 14:30 a 16:55 mayor que 0,8 desvíos sigue de 18:30 a 14:25
   - `F-DEVUELVE-1530-1550-DIA-SIGUIENTE` (2026-12-24): Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés…
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (219 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (220 vigentes en FACTORES.jsonl)
+- `F-SWING-INDICES-EN-PRUEBAS-NO` (2026-12-25): Pasar pruebas de fondeo de CFD con IBS_US2 y PÁNICO
 - `F-S2I-PRIMAS-LENTAS-NO` (2026-12-25): Volver intradía las primas lentas (bonos y metales, estación, crédito, MACRO_…
 - `F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO` (2026-12-25): Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverla…
 - `F-VENTA-APURADA-CIERRE-INTERRUPTOR-NOCHE-NO` (2026-12-24): Volumen firmado por minuto 15:15–16:15 en el 20 % más vendedor como interrupt…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-IV-BANDA-RUPTURA-NO` (2026-12-23): Seguir la ruptura de la banda de volatilidad implícita del día hasta las 15:55
 - `F-GAMMA-PARED-AL-FRENTE-FILTRO` (2026-12-23): Pared gamma de QQQ al frente a 0,4 ATR o menos como filtro de entrada en NQ
 - `F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA` (2026-12-23): Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las m…
-- `F-DOS-PATAS-INTRADIA-DUKASCOPY` (2026-12-23): Reversion o seguimiento de la brecha intradia entre 28 pares con beta de 60 r…
-- Ver lista completa `NO_REPETIR` (219) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (220) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
