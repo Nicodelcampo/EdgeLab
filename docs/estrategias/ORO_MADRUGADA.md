@@ -18,7 +18,7 @@ A favor del movimiento de la sesión asiática, desde las 15:05 de Shanghái has
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 390 | 3.0 | +0.111 | 0.046 | +0.065 | +0.065 | 1.6 | +0.079 / +0.052 | +0.135 | -0.000 | +0.064 | +0.052 | 0.003 |
+| 390 | 4.6 | +0.111 | 0.046 | +0.065 | +0.065 | 1.6 | +0.079 / +0.052 | +0.135 | -0.000 | +0.064 | +0.052 | 0.003 |
 
 ## Fallas y cuidados
 

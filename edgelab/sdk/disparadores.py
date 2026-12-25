@@ -167,7 +167,9 @@ def ruptura_rango(s: Sesion, rangos: tuple[int, ...] = (15, 60), vela: int = 5, 
         if m >= k: continue
         alto, bajo = h[:, :m].max(1)[:, None], l[:, :m].min(1)[:, None]; f = np.where(c > alto, 1, np.where(c < bajo, -1, 0)); f[:, :m] = 0; j = (f != 0).argmax(1); i = np.flatnonzero((f != 0).any(1) & (j < hasta // vela)); D[i, col[j[i]]] = f[i, j[i]]
     if salida_vwap:
-        v = np.nansum(q(s.V), 2); y = np.sign(c - np.cumsum((h + l + c) / 3 * v, 1) / np.maximum(np.cumsum(v, 1), 1)); z = y.copy()
+        v = np.nansum(q(s.V), 2)
+        with np.errstate(invalid="ignore"): y = np.sign(c - np.cumsum((h + l + c) / 3 * v, 1) / np.maximum(np.cumsum(v, 1), 1))
+        z = y.copy()
         for a in range(1, salida_vwap): z[:, a:] = np.where(y[:, :-a] == z[:, a:], z[:, a:], 0); z[:, :a] = 0
         X[:, col] = np.nan_to_num(z).astype(np.int8)
     return D, X

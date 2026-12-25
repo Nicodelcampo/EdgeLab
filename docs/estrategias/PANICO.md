@@ -18,7 +18,7 @@ Tres o más razones de caída y dos o más de miedo al cierre: compra 18:05 y sa
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 441 | 3.1 | +0.231 | 0.031 | +0.201 | +0.210 | 2.8 | +0.215 / +0.184 | +0.228 | +0.071 | +0.204 | +0.190 | 0.003 |
+| 441 | 4.6 | +0.231 | 0.031 | +0.201 | +0.210 | 2.8 | +0.215 / +0.184 | +0.228 | +0.071 | +0.204 | +0.190 | 0.003 |
 
 ## Fallas y cuidados
 

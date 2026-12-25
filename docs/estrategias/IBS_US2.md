@@ -18,7 +18,7 @@ El día cerró pegado al mínimo: se compra el cierre y se vende cuando un cierr
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 162 | 1.1 | +0.253 | 0.031 | +0.221 | — | 2.7 | +0.367 / +0.075 | +0.149 | +0.099 | — | +0.212 | 0.052 |
+| 162 | 1.7 | +0.253 | 0.031 | +0.221 | — | 2.7 | +0.367 / +0.075 | +0.149 | +0.099 | — | +0.212 | 0.052 |
 
 ## Fallas y cuidados
 

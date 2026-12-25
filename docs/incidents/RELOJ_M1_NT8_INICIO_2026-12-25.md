@@ -1,6 +1,6 @@
 # Las velas de `data/m1nt8` marcan el inicio del minuto, no el final (2026-12-25)
 
-Estado: ABIERTO. No se cambió ningún resultado publicado.
+Estado: CERRADO. No se cambió ningún resultado publicado.
 
 **Cómo se ve:** en `*_M1_nonadj_utc.parquet` el volumen salta en la etiqueta 09:30 (NQ 687 a 3.523; ES 2.520 a 12.764), la última vela de contado con volumen de cierre es 15:59, la sesión arranca en 18:00 y termina en 16:59. Con etiqueta de final sería 09:31, 16:00, 18:01 y 17:00.
 
@@ -10,4 +10,4 @@ Estado: ABIERTO. No se cambió ningún resultado publicado.
 
 **Regla desde hoy:** el robot y el papel del ORB usan un solo reloj, el real: rango 09:30–09:45 y 09:30–10:30, salida 15:55. Código nuevo: la etiqueta es el inicio, así que el cierre de la vela `t` recién se conoce en `t` + 1 minuto.
 
-**Falta:** comprobar si el archivo `m1nt8_v2` de la PC, con el que se corrió el REP del ORB, tiene la misma etiqueta. Se mira el volumen por minuto; no hace falta tocar resultados.
+**Comprobado (2026-12-25):** `m1nt8_v2` tiene la misma etiqueta. La regla congelada del ORB, corrida con el archivo de esta máquina, da 805 de 817 operaciones idénticas y el 99,6 % de los puntos. El rango publicado va entonces de 09:31 a 10:00; con el reloj bien puesto da 785 operaciones y +0,130 R contra +0,127. No cambia la conclusión. Las 12 que difieren no se explicaron una por una.

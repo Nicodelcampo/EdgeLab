@@ -18,7 +18,7 @@ Prima por el evento.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 125 | 0.9 | +0.144 | 0.031 | +0.113 | +0.113 | 1.9 | +0.135 / +0.093 | +0.127 | -0.048 | +0.111 | +0.103 | 0.115 |
+| 125 | 1.3 | +0.144 | 0.031 | +0.113 | +0.113 | 1.9 | +0.135 / +0.093 | +0.127 | -0.048 | +0.111 | +0.103 | 0.115 |
 
 ## Fallas y cuidados
 

@@ -45,6 +45,12 @@ def operaciones(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> pd.DataFra
     return D
 
 
+def sesiones_utiles(D: pd.DataFrame, e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> int:
+    """Sesiones en que la regla podía operar: con ATR y dentro del período. Los primeros 15 días de cada bloque DESC no tienen ATR y no cuentan."""
+    dias = {int(d) for m in e["ficha"]["mercados"] for d, u in zip(mercados[m].ses, mercados[m].S.atr.to_numpy(float)) if np.isfinite(u)}
+    return sum(int(D.fecha.min()) <= d <= int(D.fecha.max()) for d in dias)
+
+
 def auditar(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> dict[str, Any]:
     """Mide, verifica operación por operación y prueba: un minuto tarde, costo adverso, mitades, sin los 10 mejores días y contra otras fechas."""
     D = operaciones(e, mercados); X = D[D.clase == "EVENTO"]; fallas = [m for s in e["ficha"]["mercados"] for m in P.verificar(mercados[s], D[D.mercado == s], e["ficha"])]
@@ -54,7 +60,7 @@ def auditar(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> dict[str, Any]
     cierra = Q.minuto(e["ficha"]["ventana"][0]) + 1 >= Q.M0 + Q.COLUMNAS_MIN; tarde = None if cierra or (en and not (con_disparador and en["disparador"] in DOS_LADOS)) else pd.concat([_corte(F.operar(mercados[m], {**e["ficha"], "espera": 1}), e) for m in e["ficha"]["mercados"]]).query("clase == 'EVENTO'").R.mean()
     B = pd.concat([_corte(F.operar(mercados[m], e["ficha"]), e) for m in e["ficha"]["mercados"]], ignore_index=True); C = F.medir_canasta(B) if B.clase.eq("NADA").any() else {}
     pub = e.get("publicado") or {}; neto = float(X.R.mean()); rep = None if pub.get("neto") is None else bool(abs(neto - pub["neto"]) <= max(0.03, 0.35 * abs(pub["neto"])))
-    x = dict(ops=len(X), dias=int(len(dia)), ops_mes=r(len(X) / max(D.fecha.floordiv(100).nunique(), 1)), bruto=r(X.bruto.mean()), costo=r(X.costo.mean()), neto=r(neto), t=r(_t(dia)), pares=r(X.R[a % 2 == 0].mean()), impares=r(X.R[a % 2 == 1].mean()), desde_2019=r(X.R[a >= 2019].mean()),
+    x = dict(ops=len(X), dias=int(len(dia)), ops_mes=r(len(X) / max(sesiones_utiles(D, e, mercados), 1) * 21), bruto=r(X.bruto.mean()), costo=r(X.costo.mean()), neto=r(neto), t=r(_t(dia)), pares=r(X.R[a % 2 == 0].mean()), impares=r(X.R[a % 2 == 1].mean()), desde_2019=r(X.R[a >= 2019].mean()),
              sin_10_mejores=r(X.R[~X.fecha.isin(dia.nlargest(10).index)].mean()), un_minuto_tarde=r(tarde), costo_adverso=r(X.R_adv.mean()), p_otras_fechas=C.get("p_placebo"), por_mercado={k: r(v) for k, v in X.groupby("mercado").R.mean().items()}, publicado=pub.get("neto"), reproduce=rep)
     debil = [n for n, malo in (("no reproduce lo publicado", rep is False), ("t menor que 2", not x["t"] or x["t"] < 2), ("pierde en años pares o impares", min(x["pares"] or -1, x["impares"] or -1) <= 0), ("pierde desde 2019", (x["desde_2019"] or 0) <= 0), ("vive de sus 10 mejores días", (x["sin_10_mejores"] or 0) <= 0),
                                ("se cae con un minuto de demora", tarde is not None and tarde < .6 * neto), ("no paga el costo adverso", (x["costo_adverso"] or 0) <= 0), ("no le gana a otras fechas", x["p_otras_fechas"] is not None and x["p_otras_fechas"] > .05)) if malo]

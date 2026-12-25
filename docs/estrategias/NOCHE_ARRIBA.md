@@ -18,7 +18,7 @@ La noche subió y el día la deshizo: compra 18:05 y sale cuando un cierre queda
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 245 | 1.7 | +0.353 | 0.036 | +0.317 | +0.275 | 3.5 | +0.344 / +0.289 | +0.375 | +0.119 | +0.318 | +0.305 | 0.005 |
+| 245 | 2.6 | +0.353 | 0.036 | +0.317 | +0.275 | 3.5 | +0.344 / +0.289 | +0.375 | +0.119 | +0.318 | +0.305 | 0.005 |
 
 ## Fallas y cuidados
 

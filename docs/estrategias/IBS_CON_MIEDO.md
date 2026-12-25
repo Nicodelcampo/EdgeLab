@@ -18,7 +18,7 @@ IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 394 | 2.7 | +0.291 | 0.035 | +0.256 | +0.230 | 3.4 | +0.245 / +0.270 | +0.146 | +0.126 | +0.255 | +0.245 | 0.005 |
+| 394 | 4.1 | +0.291 | 0.035 | +0.256 | +0.230 | 3.4 | +0.245 / +0.270 | +0.146 | +0.126 | +0.255 | +0.245 | 0.005 |
 
 ## Fallas y cuidados
 

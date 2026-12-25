@@ -18,7 +18,7 @@ La misma con un golpe más grande: menos operaciones y más ganancia por cada un
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 264 | 3.0 | +0.120 | 0.041 | +0.080 | +0.078 | 2.0 | -0.009 / +0.152 | +0.107 | +0.015 | +0.076 | +0.067 | — |
+| 264 | 3.1 | +0.120 | 0.041 | +0.080 | +0.078 | 2.0 | -0.009 / +0.152 | +0.107 | +0.015 | +0.076 | +0.067 | — |
 
 ## Fallas y cuidados
 

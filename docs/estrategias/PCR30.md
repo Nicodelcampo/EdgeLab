@@ -18,7 +18,7 @@ Relación entre puts y calls de SPY en su 20 % más alto del año.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1160 | 9.7 | +0.082 | 0.031 | +0.051 | +0.049 | 1.7 | +0.059 / +0.046 | +0.061 | +0.006 | +0.050 | +0.041 | 0.070 |
+| 1160 | 14.5 | +0.082 | 0.031 | +0.051 | +0.049 | 1.7 | +0.059 / +0.046 | +0.061 | +0.006 | +0.050 | +0.041 | 0.070 |
 
 ## Fallas y cuidados
 

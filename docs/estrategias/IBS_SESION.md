@@ -18,7 +18,7 @@ La misma idea que IBS_US2 en una sola sesión, apta para cuentas que exigen term
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 618 | 4.3 | +0.098 | 0.026 | +0.072 | — | 1.9 | +0.041 / +0.108 | +0.007 | +0.010 | +0.074 | +0.063 | 0.020 |
+| 618 | 6.5 | +0.098 | 0.026 | +0.072 | — | 1.9 | +0.041 / +0.108 | +0.007 | +0.010 | +0.074 | +0.063 | 0.020 |
 
 ## Fallas y cuidados
 

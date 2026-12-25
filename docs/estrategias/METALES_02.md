@@ -18,7 +18,7 @@ Entre 18:06 y 20:00 el precio se aparta del de 18:05: entra en contra y sale 02:
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 748 | 6.4 | +0.073 | 0.043 | +0.030 | +0.027 | 1.7 | -0.003 / +0.065 | +0.066 | +0.001 | +0.031 | +0.016 | — |
+| 748 | 8.8 | +0.073 | 0.043 | +0.030 | +0.027 | 1.7 | -0.003 / +0.065 | +0.066 | +0.001 | +0.031 | +0.016 | — |
 
 ## Fallas y cuidados
 

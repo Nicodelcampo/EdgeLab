@@ -89,3 +89,14 @@ def test_armar_sin_codigo():
     assert len(L) == 16 and len({f["id"] for f in L}) == 16 and L[0]["parametros"] == {"tope": 0.2} and any(f.get("entrada") == {"limite_atr": .2} for f in L)
     with pytest.raises(ValueError, match="no existe la señal"): CP.armar(construir_parser().parse_args(["armar", "x", "--senal", "NADA", "--ventana", "18:05-15:55"]))
     assert {x["nombre"] for x in P.listar()} >= {*Q.SENALES, *DI.DISPARADORES, *DI.DOS_LADOS}
+
+
+def test_la_frecuencia_no_cuenta_los_dias_sin_atr():
+    """Diez sesiones, cuatro sin ATR: 3 operaciones en 6 días útiles, no en 10."""
+    from types import SimpleNamespace
+
+    import pandas as pd
+    from edgelab.sdk import estrategias as E
+
+    M = SimpleNamespace(ses=np.arange(20200101, 20200111), S=pd.DataFrame(dict(atr=[np.nan] * 4 + [1.0] * 6)))
+    assert E.sesiones_utiles(pd.DataFrame(dict(fecha=[20200101, 20200110])), dict(ficha=dict(mercados=["NQ"])), {"NQ": M}) == 6
