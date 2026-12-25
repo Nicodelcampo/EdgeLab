@@ -1245,7 +1245,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Papel junto al combo; la lectura de REP la decide Nico
   - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
 - **La devolución de 15:30 a 15:50 en índices, medida contra PANICO e IBS_US2** (`F-DEVUELVE-CIERRE-AGREGA-POCO-SOBRE-PANICO`, 2026-12-24, DEVUELVE_VS_PANICO_20261224)
-  - Efecto: Conserva 67 % de la ganancia descontadas las dos (t 1,9); sin sus días queda +0,042 ATR neto, t 1,4; cartera pareja 0,77 a 0,95 de Sharpe, p 0,06. En días de PANICO la señal separa +0,202 de +0,028 al operar sólo de día
+  - Efecto: Conserva 67 % de la ganancia descontadas las dos (t 1,9); sin sus días queda +0,042 ATR neto, t 1,4; cartera pareja 0,77 a 0,95 de Sharpe, p 0,06. En días de PANICO la señal separa +0,202 de +0,028 al operar sólo de día. Corrección: con la IBS confirmada en HOLDOUT (rango 09:30-15:55) la cartera queda igual, 1,26 contra 1,25 de Sharpe mensual
   - Dónde: NQ, ES, YM y RTY, DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: Papel con la señal promediada, marcando los días de PANICO; no gastar REP ni sumar riesgo como apuesta separada
   - Evidencia: `docs/research/devuelve_vs_panico_20261224/EXPLORACION.md`

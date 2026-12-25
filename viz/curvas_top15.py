@@ -26,6 +26,27 @@ def lee(f: str, col: str | list[str], fecha: str | None = None, q: str | None = 
     return s[(b == "DESC") | (b == "REP")]
 
 
+def ibs_diaria(sym: str, bloques: tuple[str, ...] = ("DESC", "REP"), sesion_completa: bool = False) -> pd.DataFrame:
+    """Resultado neto diario en ATR de la regla de IBS que pasó HOLDOUT (tools/evaluar_holdout_a6_ibs_donch.py): IBS de 09:30 a 15:55 menor que 0,10,
+    compra y vende a las 15:55, sale con IBS mayor que 0,50 o a las 10 sesiones. `sesion_completa` usa el rango de 18:00 al cierre, como la boleta."""
+    from edgelab import costos
+    from edgelab.sdk.datos import sesiones_y_velas_nt8
+    s, v = sesiones_y_velas_nt8(sym, bloques); q = v[(v.m > 570) & (v.m <= 955)].groupby("f"); T = pd.DataFrame(dict(c=q.c.last(), h=q.h.max(), l=q.l.min())).reindex(s.index)
+    if sesion_completa: T = pd.DataFrame(dict(c=s.c_crudo, h=s.h - s.c + s.c_crudo, l=s.l - s.c + s.c_crudo))
+    ibs = ((T.c - T.l) / (T.h - T.l)).to_numpy(); p = (T.c + s.c - s.c_crudo).to_numpy(float); atr, emp, bid = s.atr.to_numpy(float), s.empalme.to_numpy(bool), s.bid.to_numpy(); f = costos.friccion_rt_puntos(sym, "base"); r, ab, n, d = np.zeros(len(s)), np.zeros(len(s), bool), 0, 0
+    while d < len(s) - 1:
+        if ibs[d] < 0.10 and atr[d] > 0:
+            e = next((j for j in range(d + 1, min(d + 10, len(s) - 1) + 1) if ibs[j] > 0.50), d + 10)
+            if e < len(s) and bid[e] == bid[d] and not emp[d:e + 1].any() and np.isfinite(p[d:e + 1]).all():
+                r[d + 1:e + 1] += np.diff(p[d:e + 1]) / atr[d]; r[e] -= f / atr[d]; ab[d + 1:e + 1] = True; n += 1; d = e + 1; continue
+        d += 1
+    return pd.DataFrame(dict(r=r, abierta=ab, ops=n), index=s.index.astype(int))
+
+
+def ibs_us2() -> pd.Series:
+    return pd.concat([ibs_diaria(k).r for k in ("YM", "RTY")], axis=1).fillna(0.0).mean(axis=1)
+
+
 def primas() -> pd.Series:
     P = [("fabrica_primas_prop_20261206", "FAM_CALENDARIO_FLUJOS"), ("fabrica_primas_prop_v2_20261206", "FAM_ESTAC_METALES_ENERGIA"), ("fabrica_primas_prop_v2_20261206", "FAM_CREDITO_FTQ_ROTACION"),
          ("fabrica_primas_prop_v2_20261206", "FAM_GLOBAL_DUAL_MOM"), ("fabrica_frecuente_prop_v4_20261206", "FAM_BONOS_METALES_MOM_ACTIVO")]
@@ -36,7 +57,7 @@ def primas() -> pd.Series:
 E = [
     ("CRIPTO_COMBO", "Canasta de 25 criptos, compra unas y vende otras", "Confirmada", lambda: lee("cripto_builder_v3_20261206/SERIES_DESC_REP.csv.gz", "V2_COMBO_1D_4H_taker"), 0.95, 1.47),
     ("TEMPORADA_INTL4", "4 índices de afuera en temporada de balances", "Confirmada", lambda: lee("curvas_top15_20261224/TEMPORADA_INTL4_DESC_REP.csv", ["GER40", "FRA40", "JP225", "AUS200"], q="fecha >= 20160101"), 0.59, 1.75),
-    ("IBS_US2", "Dow y Russell: compra cierres muy bajos", "Confirmada", lambda: lee("ibs_ejecucion_real_20261215/OPS_FUT4.csv.gz", "R", "fecha", "act in ['YM','RTY'] and var == 's1550'"), 0.56, 1.10),
+    ("IBS_US2", "Dow y Russell: compra cierres muy bajos", "Confirmada", ibs_us2, 0.56, 1.10),
     ("PRIMAS_CANASTA", "5 primas: calendario, metales, crédito, bonos", "Probable", primas, 0.49, 1.02),
     ("OFI", "Cripto: flujo de compradores entre monedas", "Probable", lambda: lee("cripto_ofi_20261127/SERIES_CRIPTO_OFI_DR.csv.gz", "OFI_Canasta_InvVol"), 0.49, 1.13),
     ("CARRIL2", "Reversión corta y calendario en índices de EE. UU.", "Probable", lambda: lee("canasta_amplia_20261127/SERIE_CANONICA_CARRIL2.csv.gz", "Carril2_Sell16_Canonica"), 0.47, 1.06),
