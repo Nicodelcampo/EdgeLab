@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (134)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,11 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC 2000-2026, USDJPY de HistData y de Dukascopy; REP sin leer
   - Siguiente: En papel los días 25 y último hábil. No suma nada a la cuenta de fondeo (996 contra 988). Medir el spread de 6J a esa hora antes de pensar en REP: potencia baja a mitad de ventaja
   - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
-- **Metales: si entre 18:06 y 20:00 NY el precio se aparta 0,2 ATR del de 18:05, entrar en contra y salir 02:00** (`F-METALES-DEVUELVEN-REAPERTURA`, 2026-12-25, NOCHE_INTRADIA_20261225)
-  - Efecto: Prueba en datos que no la eligieron: platino y paladio 2005-2026 bruto +0,044 ATR (t 3,4, 663 noches); oro, plata y cobre de años anteriores +0,079 (t 2,6). Futuros MGC, SIL y MHG: neto +0,033 (t 2,5), con costo x1,5 +0,013 y al doble -0,006. El mediodía también devuelve +0,028, así que una parte es reversión común de hora flaca. En divisas no da nada
+- **Metales: si entre 18:06 y 20:00 NY el precio se aparta 0,2 ATR del de 18:05, entrar en contra y salir 02:00** (`F-METALES-DEVUELVEN-REAPERTURA-V2`, 2026-12-25, METALES_20261225)
+  - Efecto: Con rango medio corregido y spread medido por hora: neto +0,027 ATR (t 1,9, 529 noches), desde 2019 +0,060 (t 2,4), años pares +0,012 (t 0,7). A precio de hoy y sin 2025-26 +0,046 (t 3,2), 12 de 17 años, costo doble +0,029. Con umbral 0,3: +0,078 (t 2,9) y +0,090 (t 3,2), 13 de 17. Afuera, bruto en platino y paladio +0,048 (t 3,3). Sólo oro t 1,2. En dólares la plata concentra casi todo en 2026
   - Dónde: DESC 2005-2026; REP sin leer
-  - Siguiente: Medir con ticks el spread de MGC, SIL y MHG de 18:05 a 20:00 y a las 02:00; papel mientras tanto
-  - Evidencia: `docs/research/metales_reapertura_afuera_20261225/EXPLORACION.md`, `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+  - Siguiente: Papel anotando 0,2 y 0,3 ATR en los tres micros; calcular potencia antes de pensar en REP; planear con el valor sin 2025-26
+  - Evidencia: `docs/research/regimenes_oro_20261225/EXPLORACION.md`, `docs/research/metales_reapertura_afuera_20261225/EXPLORACION.md`
 - **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
   - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
@@ -53,11 +53,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Efecto: Bruto 0,036 y 0,041 ATR en las dos mitades, neto +0,007 y +0,011, t 0,5 y 0,6, 10 ops/mes; sin contexto neto -0,031 y -0,010
   - Dónde: NQ con micros, DESC
   - Siguiente: Bajar costo (mini) o juntar con otra pata antes de pensar en REP
-  - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
-- **Entradas a favor en CL, GC, HG y SI con volumen relativo alto, empuje de 30 min, fuera de la banda de ruido y rango chico ayer** (`F-MATERIAS-4-CONDICIONES-BRUTO`, 2026-12-23, opus_20261223)
-  - Efecto: Bruto 0,043 ATR en las dos mitades contra 0,007 o menos con 0 a 2 condiciones; costo 0,038
-  - Dónde: Seis disparos, DESC
-  - Siguiente: Buscar menor costo (contrato grande, limite) antes de otra senal
   - Evidencia: `docs/research/factores_transferibles_20261223/EXPLORACION.md`
 - **Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10** (`F-PANICO-INTENSIDAD-VIX`, 2026-12-23, opus_20261223)
   - Efecto: +0,226 ATR neto (t 2,5); +0,385 sobre 1,25; +0,513 sobre 1,3. En SPY, DIA y QQQ 1993-2005 no vistos, +0,75 (t 3,9, 19 dias)
@@ -680,7 +675,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (98)
+## PALANCA_DE_DISENO (101)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -694,6 +689,21 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Lucid Flex 50K y FTMO dos pasos, DESC
   - Siguiente: Diversificar con estrategias distintas, no con copias.
   - Evidencia: `docs/research/canon_props_intradia_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`, `docs/research/canon_swing_20261225/EXPLORACION.md`
+- **Quien va a comprar oro a la noche entra mejor a las 16:30 NY que a las 18:05** (`F-ORO-SALTO-CIERRE-17H`, 2026-12-25, METALES_20261225)
+  - Efecto: +2,8 pb (t 5,5) entre 16:30 y 19:00, menos que el costo (5,2); desde las 18:05 no queda nada
+  - Dónde: DESC 2008-2026
+  - Siguiente: Usar sólo para elegir hora de entrada
+  - Evidencia: `docs/research/metales_literatura_20261225/EXPLORACION.md`
+- **Separar precio de agitación: rehacer la historia con el costo de hoy (costo en ATR por precio de época sobre precio actual)** (`F-REGIMEN-ORO-PRECIO-Y-AGITACION`, 2026-12-25, METALES_20261225)
+  - Efecto: 2025-26 mezcla oro caro, que baja el costo relativo, con rango diario de 2,9 % contra 1,0 a 1,5 % habitual. La agitación se apaga: correlación del rango 0,74 a un mes, 0,15 a 12 y -0,02 a 24
+  - Dónde: DESC 2008-2026, GC, SI y HG
+  - Siguiente: Aplicar a toda regla que gane sólo en 2025-26: sin bruto anterior no se opera; con bruto anterior se planea con el valor viejo a precio de hoy
+  - Evidencia: `docs/research/regimenes_oro_20261225/EXPLORACION.md`
+- **El rango medio de 20 sesiones debe calcularse por tramo DESC seguido** (`F-RANGO-CRUZA-HUECOS-DESC`, 2026-12-25, METALES_20261225)
+  - Efecto: Pegar tramos separados por meses infló reglas: de +0,041 a -0,003 en una y de +0,124 a +0,086 en otra. No mira el futuro
+  - Dónde: Exploraciones con datos sólo DESC y edgelab/sdk/senales.py
+  - Siguiente: Corregir el código compartido con versión nueva y remedir las pistas vivas que usan ATR
+  - Evidencia: `docs/research/reversion_horas_flacas_20261225/EXPLORACION.md`
 - **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
   - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
   - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
@@ -1245,7 +1255,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (90)
+## EN_SEGUIMIENTO (91)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1289,6 +1299,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC 2003-2025
   - Siguiente: No operar
   - Evidencia: `docs/research/acciones_en_juego_intradia_20261225/EXPLORACION.md`
+- **Vender oro 10:25 y recomprar 10:31 de Londres** (`F-ORO-SUBASTA-LONDRES-6MIN`, 2026-12-25, METALES_20261225)
+  - Efecto: Bruto real y repetido (1,6 pb, t 11,7; 2008-2010, t 4,2) contra 5,1 pb de costo. Neto +0,006 ATR en 2025-26 (t 2,1) y -0,004 en 2008-2024 aun a precio de hoy. Sólo paga con rango medio mayor que 75 USD (MGC) o 58 (GC), y esa agitación sigue a 12 meses el 25 % de las veces
+  - Dónde: DESC 2008-2026
+  - Siguiente: No operar; medir spread 05:24 a 05:32 NY si el rango sigue alto
+  - Evidencia: `docs/research/metales_literatura_20261225/EXPLORACION.md`, `docs/research/regimenes_oro_20261225/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1700,7 +1715,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (236)
+## NO_REPETIR (244)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1799,6 +1814,46 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2010-2026
   - Siguiente: No repetir. El corto necesita un dato que no salga de precios de acciones
   - Evidencia: `docs/research/amplitud_intradia_futuros_20261225/EXPLORACION.md`
+- **Filtro de víspera movida (rango de 1 ATR o más) sobre la reapertura con 0,3 ATR** (`F-METALES-REAPERTURA-UMBRAL-03-VISPERA`, 2026-12-25, METALES_20261225)
+  - Efecto: Con el rango corregido no agrega: +0,086 (t 1,9) contra +0,090 (t 3,2) sin filtro, a precio de hoy sin 2025-26. El azar lo igualaba el 54 % de las veces
+  - Dónde: DESC 2008-2026; elegida entre 167 variantes
+  - Siguiente: Usar 0,3 ATR sin filtro
+  - Evidencia: `docs/research/metales_reapertura_maximizar_20261225/EXPLORACION.md`, `docs/research/regimenes_oro_20261225/EXPLORACION.md`
+- **Variantes de la reapertura: par oro-plata, objetivo en la referencia, esperar el giro, golpe solo o acompañado, euro quieto, régimen de tendencia o rango** (`F-METALES-REAPERTURA-VARIANTES-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: Ninguna mejora la ganancia por mes de forma comprobable; los 12 cortes de régimen son positivos y sin orden
+  - Dónde: DESC 2008-2026
+  - Siguiente: No repetir ni filtrar por régimen
+  - Evidencia: `docs/research/metales_reapertura_maximizar_20261225/EXPLORACION.md`, `docs/research/regimenes_oro_20261225/EXPLORACION.md`
+- **Impulso entre sesiones, noche de Shanghái, prima de volatilidad del oro, septiembre y noviembre, enero y agosto, Año Nuevo chino** (`F-METALES-PUBLICADAS-SESIONES-CALENDARIO-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: Pierden netas después de publicadas o se dieron vuelta; el Año Nuevo chino salía de 5 eventos
+  - Dónde: DESC 2008-2026, 40 reglas-mercado
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/metales_literatura_20261225/EXPLORACION.md`
+- **ORB COMEX con contexto de NQ, sobreventa, tres caídas, noche comprada, golpe de otro mercado, Shanghái, calendario y razones oro/plata y oro/cobre** (`F-METALES-HUECOS-REPO-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: 0 de 116 pasan; la más cercana, vender tras tres caídas, da neto +0,347 en años pares y +0,027 en impares
+  - Dónde: DESC 2008-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/metales_oportunidades_repo_20261225/EXPLORACION.md`
+- **Entradas a favor en GC, HG y SI con volumen relativo alto, empuje de 30 min, fuera de la banda de ruido y rango chico ayer** (`F-MATERIAS-4-CONDICIONES-BRUTO-V2`, 2026-12-25, METALES_20261225)
+  - Efecto: No se reproduce el bruto publicado (0,031 contra 0,043). A precio de hoy +0,016 por operación (t 1,0) y -0,026 por día, porque los seis disparos saltan juntos
+  - Dónde: DESC 2008-2024
+  - Siguiente: No repetir en metales; CL queda como estaba
+  - Evidencia: `docs/research/metales_remedir_costo_20261225/EXPLORACION.md`
+- **Descartes viejos por costo en metales rehechos a precio de hoy: ventas a los fixes, hacia la liquidación, banda ATR y relevo de Londres** (`F-METALES-DESCARTES-A-PRECIO-DE-HOY-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: Neto de -0,055 a +0,038; ningún t llega a 2
+  - Dónde: DESC 2008-2024
+  - Siguiente: No remedir salvo que cambie el costo
+  - Evidencia: `docs/research/metales_remedir_costo_20261225/EXPLORACION.md`
+- **Ir contra golpes de 0,5 ATR en cualquier hora de poco volumen, fuera de metales** (`F-HORAS-FLACAS-GENERAL-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: Impares neto +0,034 (t 1,5), pares +0,009 (t 0,4); en Brent y cinco divisas nuevas, bruto -0,020
+  - Dónde: DESC 2006-2026, 13 futuros y OANDA; unas 370 filas
+  - Siguiente: No repetir a mercado
+  - Evidencia: `docs/research/reversion_horas_flacas_20261225/EXPLORACION.md`
+- **Índices: ir contra un golpe de 0,2 ATR entre 23:00 y 01:30 NY** (`F-INDICES-ASIA-LONDRES-GOLPE-NO`, 2026-12-25, METALES_20261225)
+  - Efecto: Con rango corregido, impares +0,030 (t 0,9) y pares -0,003; sólo ganaban las compras, como la deriva nocturna ya cerrada
+  - Dónde: ES, NQ, YM y RTY, DESC 2006-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/reversion_horas_flacas_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC

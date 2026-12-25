@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION, sólo días DESC; REP y HOLDOUT sin leer. 2026-12-25. Una regla congelada, una lectura (17 filas con cortes y placebos).
 
+> **Corrección del 2026-12-25 (tarde).** El rango medio cruzaba los huecos entre tramos DESC. Rehecho con sesiones seguidas y el spread nocturno medido de SIL y MHG (`regimenes_oro_20261225/CORREGIDO.txt`): platino y paladio, bruto +0,048 (t 3,3, 482 noches): la prueba se sostiene. Futuros: neto +0,027 (t 1,9), desde 2019 +0,060 (t 2,4), años pares +0,012 (t 0,7). Las tablas de abajo son las anteriores. Ver `docs/incidents/RANGO_MEDIO_CRUZA_HUECOS_DESC_2026-12-25.md`.
+
 ## Respuesta
 **La pista pasa su prueba de afuera.** En platino y paladio (2005 a 2026), que nadie había mirado, da bruto +0,044 ATR por noche (t 3,4). En oro, plata y cobre de años anteriores a la muestra original, +0,079 (t 2,6). **Lo que falta saber es el costo real de noche**: al costo del repo gana, al doble no.
 
