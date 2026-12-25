@@ -33,10 +33,15 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (220 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (225 vigentes en FACTORES.jsonl)
+- `F-TEMPORADA-INTL-TRAS-CAIDA-SESION-V2` (2026-12-25): TEMPORADA de una sesión sólo tras cinco sesiones en baja
 - `F-SWING-INDICES-EN-PRUEBAS-NO` (2026-12-25): Pasar pruebas de fondeo de CFD con IBS_US2 y PÁNICO
 - `F-S2I-PRIMAS-LENTAS-NO` (2026-12-25): Volver intradía las primas lentas (bonos y metales, estación, crédito, MACRO_…
 - `F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO` (2026-12-25): Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverla…
+- `F-RUPTURA-NY-FUNDING-BAJO-V2` (2026-12-25): Filtrar RUPTURA_NY por funding de ayer bajo su mediana
+- `F-DEVUELVE-EN-CUENTA-50K` (2026-12-25): Operar la devolución del cierre con 3 o 4 micros en una cuenta de 50K
+- `F-DEVUELVE-CIERRE-NO-PASA-A-EUROPA` (2026-12-25): Devolución del movimiento de cierre fuera de EE. UU.
+- `F-CRIPTO-CUANDO-COMPRAR-BTC-NO` (2026-12-25): Señales de cuándo estar comprado: premio de Coinbase, DVOL contra volatilidad…
 - `F-VENTA-APURADA-CIERRE-INTERRUPTOR-NOCHE-NO` (2026-12-24): Volumen firmado por minuto 15:15–16:15 en el 20 % más vendedor como interrupt…
 - `F-RTY-CONTRA-ES-ANTES-DE-FIN-DE-MES-NO` (2026-12-24): Corto RTY y largo ES por sesión en la semana previa al fin de mes, corrida po…
 - `F-PANICO-EN-CRIPTO-NO` (2026-12-24): PANICO de indices llevado a BTC y ETH, solo o contra una venta de altcoins
@@ -54,11 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-NOCHE-DIA-EUROPA-ES-BETA` (2026-12-23): Comprar DAX, CAC y FTSE con la señal noche arriba y día abajo de EE. UU.
 - `F-MODULOS-NQ-OTRAS-APERTURAS-NO` (2026-12-23): Módulos de fábrica de NQ (T, R, Z, V, N, C, P, E, A20, S) corridos a la apert…
 - `F-MODELO-CONJUNTO-35-MERCADOS-60-120M` (2026-12-23): Regresion lineal regularizada con retornos y puntas de todos los mercados par…
-- `F-IV-PARED-REVERSION` (2026-12-23): Fundir la pared de volatilidad implícita (cierre anterior ± k movimientos esp…
-- `F-IV-BANDA-RUPTURA-NO` (2026-12-23): Seguir la ruptura de la banda de volatilidad implícita del día hasta las 15:55
-- `F-GAMMA-PARED-AL-FRENTE-FILTRO` (2026-12-23): Pared gamma de QQQ al frente a 0,4 ATR o menos como filtro de entrada en NQ
-- `F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA` (2026-12-23): Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las m…
-- Ver lista completa `NO_REPETIR` (220) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (225) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

@@ -2,6 +2,7 @@
 
 Estado: EXPLORACIÓN, sólo DESC, 25-dic-2026. Nada confirmado. Se miraron 5.504 combinaciones de rotación (40 de FTMO Instant se quitaron de la tabla porque el modelo no la representa), 96 de capital propio y 4 pesos para calibrar T+R+Z.
 ## 1. Recomendación
+> **Corregida el mismo día** (`docs/cartera/CUENTAS_Y_ROTACION.md`): RUPTURA_NY no se repitió en 2013–2019. Lo que queda es COMBO sola al 12 % de volatilidad.
 1. **Las swing de índices (IBS_US2, PÁNICO) van con capital propio, no en pruebas.** A mitad de ventaja, PÁNICO+IBS en FTMO pierde plata a 24 meses en 8 de cada 10 casos. Aun con toda la ventaja medida pierde en 56 %.
 2. **La cripto sí entra en HyroTrader: una sola cuenta, un paso, 15 % de volatilidad anual.** COMBO sola es la única confirmada. Con RUPTURA_NY rinde casi el doble, pero ese agregado es una pista.
 3. **T+R+Z en FTMO es lo que más daría, pero todavía no se compra:** el robot de MT5 no se comparó en demo. Es intradía y el repo espera en vivo bastante menos que la mitad de lo medido.

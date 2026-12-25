@@ -1240,25 +1240,35 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (86)
+## EN_SEGUIMIENTO (87)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
-- **RUPTURA_NY cuando el funding de ayer está en o bajo su mediana de 30 días** (`F-RUPTURA-NY-FUNDING-BAJO`, 2026-12-25, S2I_CRIPTO_20261224)
-  - Efecto: 137 ops +69,4 pb contra 125 ops +1,7; Sharpe 1,49 contra 1,29 sin filtro. Replicado. q 0,90 con todo lo mirado; se debilita fuera del ancla de 9:30, desaparece con velas de 1 hora y 2026 da -2,4 %.
-  - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
-  - Siguiente: Anotar el funding en papel junto a cada RUPTURA_NY, sin filtrar.
-  - Evidencia: `docs/research/s2i_cripto_20261224/EXPLORACION.md`
-- **TEMPORADA abriendo y cerrando en la misma sesión, sólo si las 5 sesiones previas suman menos de -1 ATR** (`F-TEMPORADA-INTL-TRAS-CAIDA-SESION`, 2026-12-25, S2I_PRIMAS_20261224)
-  - Efecto: 369 ops, +0,065 R netos, Sharpe 0,66, t 1,72, elegida después de mirar entre unas 120 variantes. Réplica propia sin DAX: 213 ops +0,084 (t 1,9); temporada sin caída -0,039; caída fuera de temporada -0,022. Años pares 0,018, impares 0,157. Sin el filtro, -0,002.
-  - Dónde: DESC: DAX, CAC, Japón y Australia
-  - Siguiente: Papel. Antes, comparar las dos fuentes del DAX: con data/m1dk da +0,003 neto contra +0,021 publicado.
-  - Evidencia: `docs/research/s2i_primas_20261224/EXPLORACION.md`
-- **CRIPTO_COMBO en una cuenta HyroTrader de un paso a 15 % de volatilidad anual, sola o con RUPTURA_NY 2 a 1** (`F-HYRO-COMBO-VOL15-UNA-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
-  - Efecto: 500 USD, 24 meses, mitad de ventaja: COMBO sola 823 de media y pierde 0,32; con RUPTURA 1.578 y 0,11 (réplica aparte 1.639 y 0,13). Sin ventaja también da +323 por la forma de las reglas; si la firma cierra al mes 9 queda en 352
+- **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
+  - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
-  - Siguiente: Prueba gratis de Hyro para medir la fricción real; probar RUPTURA en datos que no la eligieron.
+  - Siguiente: Prueba gratis de Hyro con COMBO sola al 12 % para medir la fricción real.
   - Evidencia: `docs/research/canon_swing_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
+- **RUPTURA_NY con la regla congelada en años que no la eligieron** (`F-RUPTURA-NY-BTC-ETH-V2`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
+  - Efecto: BTC y ETH 2013-2019: 371 ops, bruto 9,5 pb, neto −3,0 (t −0,2); réplica propia igual operación por operación. Altcoins 2018-2021 +25 pb netos (t 1,3), pero se mueven con BTC (0,88). Lo publicado sin sus 10 mejores días baja de 36 a 2 pb
+  - Dónde: BTC y ETH 2013-2019 y diez altcoins
+  - Siguiente: Planear con un cuarto de la ventaja; papel, sin riesgo.
+  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
+- **Reversión de día (sobreventa más caída al cierre) con la regla congelada en índices de otros países** (`F-REVERSION-DE-DIA-AFUERA-DEBIL`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
+  - Efecto: 273 ops, bruto +0,049 ATR contra −0,009 del placebo (p 0,12), neto +0,020 (t 0,4); lo publicado en EE. UU. era +0,151. La media regla en ETF hasta 2005 no gana
+  - Dónde: DAX, CAC, SMI, FTSE, Nikkei y ASX
+  - Siguiente: Seguirla en papel dentro de DEVUELVE; esperar 40 % de lo medido.
+  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
+- **Juntar las patas intradía propias (ORB con contexto, devolución y corto del tercer viernes) para no depender de T, R y Z** (`F-CANASTA-PROPIA-INTRADIA-LUCID`, 2026-12-25, CANASTA_PROPIA_INTRADIA_20261225)
+  - Efecto: La mejor deja 948 USD y pierde 0,53; T+R+Z deja 1.164 y pierde 0,39. ORB más tercer viernes, con un solo MNQ abierto: 715 y 0,36 (réplica aparte 819 y 0,36 sin ese tope). Ninguna supera a ORB sola fuera del ruido
+  - Dónde: Lucid Flex 50K, 500 USD, 12 meses, mitad de ventaja
+  - Siguiente: Papel con ORB y tercer viernes, un solo MNQ abierto.
+  - Evidencia: `docs/research/canasta_propia_intradia_20261225/EXPLORACION.md`
+- **Comprar BTC y ETH cuando USDT + USDC crecen más de 0,05 % por día en 7 días** (`F-CRIPTO-EMISION-STABLECOINS`, 2026-12-25, CRIPTO_TERCERA_FUENTE_20261225)
+  - Efecto: Sharpe 1,19 neto en 2022-2026, 0,12 en 2018-2021; q 0,69 con 32 variantes. Sube la suma de 1,90 a 2,15, todo por 2024
+  - Dónde: BTC y ETH, DESC 2018-2026
+  - Siguiente: Papel con peso cero; no gastar REP.
+  - Evidencia: `docs/research/cripto_tercera_fuente_20261225/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1324,11 +1334,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: Papel; no gastar REP
   - Evidencia: `docs/research/opus_nuevo_flujos_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_2_20261222/EXPLORACION.md`
-- **Comprar BTC y ETH al romper la zona de ruido desde las 09:30 NY y salir 17:00** (`F-RUPTURA-NY-BTC-ETH`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: 36 pb netos, Sharpe 1,28, 6,6 operaciones por mes; q 0,15 y sin los 3 mejores meses 0,58; BTC solo 0,11 desde 2024
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Papel como segunda pata de cripto
-  - Evidencia: `docs/research/opus_nuevo_cripto_20261222/EXPLORACION.md`
 - **Comprar USDJPY a las 03:00 de Tokio y vender en el fixing de las 09:55 en días 5, 10, 15, 20 y 25 rinde más que en los demás días, pero se apagó desde 2022; entrando después de la reapertura no paga el costo** (`F-GOTOBI-USDJPY-BID-ASK`, 2026-12-17, GOTOBI_USDJPY_20261217)
   - Efecto: DESC 0,0924 R (p 0,008), REP 0,1893 R (p 0,075); 2022–2026 0,003 R en 122 operaciones
   - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
@@ -1675,7 +1680,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (220)
+## NO_REPETIR (225)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1694,6 +1699,31 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: FTMO dos pasos y un paso, DESC
   - Siguiente: Capital propio con ETF o micros.
   - Evidencia: `docs/research/canon_swing_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
+- **Filtrar RUPTURA_NY por funding de ayer bajo su mediana** (`F-RUPTURA-NY-FUNDING-BAJO-V2`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
+  - Efecto: No se repite: con funding alto gana más (89 contra 58 pb brutos, t −0,6); sin sus 10 mejores días lo publicado pasa de 69 a −8 pb
+  - Dónde: Diez altcoins 2020-2021
+  - Siguiente: No usarlo para decidir.
+  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
+- **TEMPORADA de una sesión sólo tras cinco sesiones en baja** (`F-TEMPORADA-INTL-TRAS-CAIDA-SESION-V2`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
+  - Efecto: Fuera de lo que la eligió: 229 ops, neto −0,022 ATR (t −0,4); diario 1990-2005, bruto 0,001 en 1.575 ops y mejor sin la caída
+  - Dónde: FTSE, SMI, Japón 2011-2015 y diario 1990-2005
+  - Siguiente: No ponerle riesgo. La TEMPORADA semanal confirmada no cambia.
+  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
+- **Devolución del movimiento de cierre fuera de EE. UU.** (`F-DEVUELVE-CIERRE-NO-PASA-A-EUROPA`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
+  - Efecto: Bruto −0,007 ATR y neto −0,041 (t −1,2); los otros cuatro países dan neto −0,005. En EE. UU. no hay dato nuevo permitido
+  - Dónde: DAX y SMI, 450 ops
+  - Siguiente: No llevarla a otras plazas; en EE. UU. sólo papel.
+  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
+- **Operar la devolución del cierre con 3 o 4 micros en una cuenta de 50K** (`F-DEVUELVE-EN-CUENTA-50K`, 2026-12-25, CANASTA_PROPIA_INTRADIA_20261225)
+  - Efecto: Sube la media y quema más: la chance de perder pasa de 0,33 a 0,57. Son cuatro índices casi iguales con 1.585 USD de desvío diario
+  - Dónde: Lucid Flex 50K
+  - Siguiente: Sólo anotarla en papel.
+  - Evidencia: `docs/research/canasta_propia_intradia_20261225/EXPLORACION.md`
+- **Señales de cuándo estar comprado: premio de Coinbase, DVOL contra volatilidad real, funding bajo, vencimientos de Deribit, ETH contra BTC y altcoins contra BTC** (`F-CRIPTO-CUANDO-COMPRAR-BTC-NO`, 2026-12-25, CRIPTO_TERCERA_FUENTE_20261225)
+  - Efecto: Sharpe 0,21 a 0,70; ninguna pasa contando lo mirado y vender empeora todas las que lo permiten. La tendencia de 20 días da 0,96, repite a la emisión y depende de los mismos meses
+  - Dónde: BTC y ETH, DESC 2017-2026
+  - Siguiente: Una fuente distinta tendría que cobrar un premio neutral.
+  - Evidencia: `docs/research/cripto_tercera_fuente_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC

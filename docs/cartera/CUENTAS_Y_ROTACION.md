@@ -9,8 +9,8 @@ Vigente desde: 2026-12-25. Estado: EXPLORACIÓN (sólo DESC). El dinero real lo 
 ## Qué va en cada lugar
 | Estrategia | Dónde | Por qué |
 |---|---|---|
-| T+R+Z y ORB (intradía NQ) | Lucid Flex 50K, 1 micro de cada una | Es el único plan que da cerca de cero sin ventaja y no pide mensualidad |
-| CRIPTO_COMBO (con RUPTURA_NY, que es pista) | HyroTrader un paso, **una sola cuenta**, 15 % de volatilidad | Rinde unas 10 veces más por dólar que en propio |
+| T+R+Z; o, sólo con reglas propias, ORB de NQ | Lucid Flex 50K, 1 micro de cada una | Es el único plan que da cerca de cero sin ventaja y no pide mensualidad |
+| CRIPTO_COMBO **sola** | HyroTrader un paso, **una sola cuenta**, 12 % de volatilidad | Rinde bastante más por dólar que en propio. Al 15 % sus peores días tocan el límite diario |
 | T+R+Z en FTMO | Todavía no | Falta comparar el robot de MT5 en demo |
 | IBS_US2 y PÁNICO | Capital propio | En pruebas de fondeo pierden 8 de cada 10 veces a mitad de ventaja |
 | TEMPORADA_INTL4 | ETF en capital propio | El costo del CFD supera lo que rinde |
@@ -35,6 +35,18 @@ Cripto, HyroTrader un paso, a 24 meses (con 200 USD, plan Core y COMBO sola):
 | 1.000 | 25K | 3.981 (3.706), 0,11 | 2.116, 0,31 | +871 |
 | 2.500 | 50K | 8.240 (7.582), 0,06 | 4.849, 0,22 | +2.046 |
 | 5.000 | 100K | 16.856 (15.414), 0,06 | 10.415, 0,19 | +4.871 |
+
+**Corrección del mismo día:** RUPTURA_NY no se repitió en datos que no la eligieron (BTC y ETH 2013–2019: −3 pb netos). No hay que contar con la columna del medio. Cuenta de 10K, 500 USD, 24 meses, COMBO a mitad (cálculo aparte):
+
+| Cartera | Medio (mediana) | Pierde |
+|---|---:|---:|
+| COMBO sola, 15 % de volatilidad | 940 (780) | 0,31 |
+| **COMBO sola, 12 %** | **1.040 (858)** | **0,20** |
+| COMBO sola, 10 % | 797 (601) | 0,25 |
+| COMBO + RUPTURA a un cuarto, 15 % | 1.459 (1.332) | 0,17 |
+| COMBO + RUPTURA sin ventaja, 15 % | 1.192 (1.016) | 0,21 |
+
+El 12 % se eligió entre cuatro tamaños ya mirados; lo respalda el motivo: al 15 % hay dos días con mínimo de −4,2 %, contra un límite de −4 %. RUPTURA ayuda sobre todo porque achica el peso de COMBO.
 
 **Cuidado con la segunda tabla:** da ganancia media aun sin ventaja, por la forma de las reglas. Esa parte depende de que la firma pague siempre. Si cierra al mes 9, el caso de 500 USD baja de 1.578 a 352.
 
