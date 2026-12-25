@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (218 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (219 vigentes en FACTORES.jsonl)
+- `F-S2I-PRIMAS-LENTAS-NO` (2026-12-25): Volver intradía las primas lentas (bonos y metales, estación, crédito, MACRO_…
 - `F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO` (2026-12-25): Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverla…
 - `F-VENTA-APURADA-CIERRE-INTERRUPTOR-NOCHE-NO` (2026-12-24): Volumen firmado por minuto 15:15–16:15 en el 20 % más vendedor como interrupt…
 - `F-RTY-CONTRA-ES-ANTES-DE-FIN-DE-MES-NO` (2026-12-24): Corto RTY y largo ES por sesión en la semana previa al fin de mes, corrida po…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-GAMMA-PARED-AL-FRENTE-FILTRO` (2026-12-23): Pared gamma de QQQ al frente a 0,4 ATR o menos como filtro de entrada en NQ
 - `F-FABRICA-MASIVA-EVENTO-SENAL-VENTANA` (2026-12-23): Busqueda masiva evento x senal x ventana horaria x mercado y cartera de las m…
 - `F-DOS-PATAS-INTRADIA-DUKASCOPY` (2026-12-23): Reversion o seguimiento de la brecha intradia entre 28 pares con beta de 60 r…
-- `F-DISPAROS-NUEVOS-EN-DIAS-CON-CONTEXTO` (2026-12-23): Buscar al azar otros disparos dentro de los días de NQ con 2 de 3 contextos
-- Ver lista completa `NO_REPETIR` (218) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (219) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
