@@ -1,4 +1,5 @@
 # LECTURA — amplitud interna de acciones para operar ES, NQ, YM y RTY (2026-12-25)
+Estado: EXPLORACION, sólo días DESC.
 
 Escrita antes de medir nada contra el futuro del índice. Exploración: sólo días DESC, nada queda confirmado.
 

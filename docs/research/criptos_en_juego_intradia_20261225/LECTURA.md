@@ -1,4 +1,5 @@
 # Criptos en juego, intradía: qué se va a mirar (escrito antes de medir)
+Estado: EXPLORACION, sólo días DESC.
 Fecha: 2026-12-25. Carril EXPLORAR, sólo días DESC (UTC). Agente 2 de la noche.
 
 ## Datos

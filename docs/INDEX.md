@@ -115,6 +115,6 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 - `docs/research/PARIDAD_AVOLCLUSTERPOI_ESTADO_2026-09-02.md` — SUPERADO
 - `docs/research/cartera_lucid_20261125/RESULTADO.md` — RESULTADO (descriptivo de cuenta, plan PLAN.md con enmienda 1; no suma pruebas).
 
-## Documentos nuevos sin `Estado:` (1)
+## Documentos nuevos sin `Estado:` (0)
 
-- docs/research/criptos_en_juego_intradia_20261225/LECTURA.md: falta `Estado:` en el encabezado
+Ninguno.

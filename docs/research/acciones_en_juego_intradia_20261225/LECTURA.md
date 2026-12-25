@@ -1,4 +1,5 @@
 # Acciones «en juego», intradía: lectura previa y lista cerrada (2026-12-25)
+Estado: EXPLORACION, sólo días DESC.
 Escrito ANTES de medir retornos. Carril EXPLORAR, sólo días DESC.
 
 ## Qué dice lo leído

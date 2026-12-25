@@ -1,4 +1,5 @@
 # Flujos obligados a hora fija en futuros y divisas: lista cerrada antes de medir
+Estado: EXPLORACION, sólo días DESC.
 Carril EXPLORAR, sólo días DESC. Escrito el 2026-12-25 antes de cualquier resultado propio. Agente 3 de la noche.
 ## Lo que ya estaba medido (no se repite)
 - `F-FLUJOS-HORA-FIJA-NO` (1.179 mediciones): rebote o continuación en liquidaciones de CL, NG, GC, SI, HG, ZN y ZB, ETF apalancados en energía y metales, fix de Londres y del oro, Platts, EIA y API.
