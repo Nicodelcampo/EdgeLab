@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-24
+Fecha: 2026-12-25
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 132 | Palancas (`PALANCA_DE_DISENO`): 96
+- Pistas vivas (`PISTA_VIVA`): 133 | Palancas (`PALANCA_DE_DISENO`): 96
+  - `F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE` (2026-12-25): Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si…
   - `F-GAS-SIGUE-TRAS-LIQUIDACION` (2026-12-24): Gas natural: el movimiento de 14:30 a 16:55 mayor que 0,8 desvíos sigue de 18:30 a 14:25
   - `F-DEVUELVE-1530-1550-DIA-SIGUIENTE` (2026-12-24): Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés…
   - `F-V-CONTEXTO-INDICES-18-ANOS` (2026-12-23): Módulo V (compra al romper la banda de ruido sobre el VWAP) sólo con 2 de 3 contextos (ayer…
   - `F-TOQUES-AYER-CONTINUACION-V-A20` (2026-12-23): Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento…
   - `F-PANICO-INTENSIDAD-VIX` (2026-12-23): Comprar indices a las 18:05 tras caida cuando el VIX supera 1,2 veces su media de 10
-  - `F-PANICO-CAIDA-MAS-MIEDO-SESION` (2026-12-23): Comprar ES/NQ/YM/RTY de 18:05 a 15:55 cuando al cierre previo coinciden 3+ razones de caida…
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 

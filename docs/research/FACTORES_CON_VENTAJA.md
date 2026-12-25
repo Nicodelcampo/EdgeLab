@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
+  - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
+  - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
+  - Siguiente: Marcar estos días en el papel de DEVUELVE, sin tocar umbrales ni gastar REP (potencia cercana al 45 %).
+  - Evidencia: `docs/research/s2i_reversion_20261224/EXPLORACION.md`
 - **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
   - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
