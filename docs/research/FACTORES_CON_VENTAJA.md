@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
   - Siguiente: Marcar estos días en el papel de DEVUELVE, sin tocar umbrales ni gastar REP (potencia cercana al 45 %).
   - Evidencia: `docs/research/s2i_reversion_20261224/EXPLORACION.md`
+- **Comprar yenes (6J) en el fix de Tokio, 09:55 de Tokio, el día 25 (o el viernes anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York: después de que los importadores japoneses compran sus dólares** (`F-YEN-TRAS-FIX-TOKIO-25-Y-ULTIMO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Bruto +0,110 ATR (t 5,4), neto +0,081 (t 4,0), 295 días, 22 de 26 años; rehecho con código y fuente propios: +9,0 pb brutos, t 4,7, 280 días, contra +2,1 los días sin pago. Tercera versión de la regla, vista con todo junto antes de separar; 1,6 operaciones por mes y unos 37 USD por contrato desde 2019
+  - Dónde: DESC 2000-2026, USDJPY de HistData y de Dukascopy; REP sin leer
+  - Siguiente: En papel los días 25 y último hábil. No suma nada a la cuenta de fondeo (996 contra 988). Medir el spread de 6J a esa hora antes de pensar en REP: potencia baja a mitad de ventaja
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Índices de EE. UU.: si ayer se movió más de 0,15 ATR de 15:30 a 15:50, hoy operar al revés de 09:31 a 15:55** (`F-DEVUELVE-1530-1550-DIA-SIGUIENTE`, 2026-12-24, AGENTES_INTRADIA_20261224)
   - Efecto: NQ +0,118 ATR neto, t 3,6, 3 ops/mes; con ES, YM y RTY +0,074, 11 ops/mes. Verificado minuto a minuto: las 121 ventanas vecinas de NQ ganan, media +0,065; ese es el número para planear. Vive de los días de miedo y de las compras; con stop baja; no se repite en 4 plazas de afuera
   - Dónde: DESC A5, 234 variantes; REP y HOLDOUT sin abrir
@@ -64,11 +69,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, ES, YM y RTY, DESC; 16 a 25 ops/mes; NQ y ES cargan la ventaja
   - Siguiente: Papel en NQ y ES junto con T+R+Z; no cambiar cortes; REP sólo con permiso
   - Evidencia: `docs/research/modulos_otros_mercados_20261223/EXPLORACION.md`
-- **Cobertura cambiaria de fin de mes en 8 series de divisas: el ultimo dia habil, vender dolar si ES subio en el mes (comprar si bajo), 18:05 a 11:00 NY, y la vuelta 11:00 a 15:55** (`F-FIX-FIN-DE-MES-FX-IDA-Y-VUELTA`, 2026-12-22, opus_20261222)
-  - Efecto: DESC: ida neta +0,172 ATR, t 4,07, 71 dias; vuelta neta +0,078, t 1,9; otros dias del mes cerca de cero. La variante escrita primero (08:00) da t 1,1 y la hora se eligio mirando; desde 2021 t 1,5; mas de 400 variantes en el lote
-  - Dónde: DESC A5, 6E y 6B desde 2008 y 6 pares de Dukascopy desde 2016; REP sin leer
-  - Siguiente: Seguir en papel cada fin de mes; complemento de un dia por mes, no motor. No gastar REP sin calcular potencia
-  - Evidencia: `docs/research/cien_ideas_20261222/EXPLORACION.md`, `docs/research/huecos_intradia_prop_20261215/RESULTADO.md`
 - **Intradía CME plano antes de 16:40, stop 1,5 ATR: IBS < 0,10 de 18:05 a 15:55 (ES/NQ/YM/RTY) + víspera de FOMC de 18:05 a 13:55 (ES/NQ/YM), con el calendario FOMC corregido** (`F-S2I-IBS-PREFOMC-CME-ST15-K73`, 2026-12-21, K73)
   - Efecto: REP: canasta fija Sharpe 1,02 (p 0,053) y con límite 0,96 (p 0,037). DESC con calendario corregido: canasta 0,65 y 0,81; la pata FOMC baja de Sharpe 0,59 (p 0,019) a 0,37 (p 0,104). El veredicto registrado no cambia (Simes 0,098). Rinde ≈ 0,13–0,19 R por mes
   - Dónde: s2i_caida_previa_rep_20261220 + K73_SENSIBILIDAD.json
@@ -1240,7 +1240,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (87)
+## EN_SEGUIMIENTO (88)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1269,6 +1269,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: BTC y ETH, DESC 2018-2026
   - Siguiente: Papel con peso cero; no gastar REP.
   - Evidencia: `docs/research/cripto_tercera_fuente_20261225/EXPLORACION.md`
+- **Cobertura cambiaria del último día hábil del mes, 18:05 a 11:00 de Nueva York** (`F-FIX-FIN-DE-MES-FX-GASTADO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Congelada en pares y años que no la eligieron: bruto +0,155 ATR (t 3,3), neto +0,108 (t 2,3); placebo cero. Desde 2014 el neto es cero y la vuelta no paga (-0,005)
+  - Dónde: DESC 2000-2026, 8 pares al contado de HistData
+  - Siguiente: Sólo papel, sin REP. Fue real y se gastó
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Operar módulos de NQ sólo con 2 de 3 contextos, con la hora del panel corregida** (`F-CONTEXTO-EN-MODULOS-RELOJ-CORREGIDO`, 2026-12-24, FILTROS_WEB_20261224)
   - Efecto: 14 módulos, 14.997 operaciones: +0,034 contra +0,006 desvíos, p 0,24; sin W p 0,039; sólo ayer ida y vuelta p 0,055 y 0,010 sin W. El p 0,021 anterior veía un minuto del futuro. En ORB y V el contexto se sostiene
   - Dónde: NQ, sesión de Nueva York, DESC 2018–2026
@@ -1680,7 +1685,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (225)
+## NO_REPETIR (231)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1724,6 +1729,36 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: BTC y ETH, DESC 2017-2026
   - Siguiente: Una fuente distinta tendría que cobrar un premio neutral.
   - Evidencia: `docs/research/cripto_tercera_fuente_20261225/EXPLORACION.md`
+- **Vaivén diario del dólar alrededor de los fix en 6E, 6B y oro** (`F-W-DOLAR-FIXES-COSTO-BAJO-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Elección +0,030 ATR neto (t 3,0); reserva -0,002 (t -0,2)
+  - Dónde: DESC 2000-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Duración de fin de mes en ZN y ZB dentro del día, subastas del oro y la plata, días 5 a 9 de materias primas, índices en corto tras caída fuerte, índices contra el mes el último hábil, 16:00 a 16:50 y bolsa europea sobre su divisa** (`F-FLUJOS-HORA-FIJA-RESTO-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Ninguna paga: bonos -0,094 en la reserva, índices en corto -0,030, índices contra el mes +0,065 pero depende de 10 días y falla en otros índices; el resto no pasó la elección
+  - Dónde: DESC 2000-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+- **Perpetuos de Binance con toda la lista: en juego, precio por open interest, amplitud, agresión compradora, euforia, hora del día y dirección de BTC; 15 minutos a 24 horas** (`F-CRIPTO-INTRADIA-LISTA-ANCHA-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: 939 variantes; las 6 reglas congeladas cayeron en meses que no las eligieron. Nada paga 20 pb ida y vuelta
+  - Dónde: DESC 2020-08 a 2026-07, 829 contratos con dados de baja
+  - Siguiente: No repetir a precio de mercado. PROBAR y RECIENTE ya están gastados
+  - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
+- **Entre 00 y 03 UTC, contra la moneda que se apartó 2 desvíos de la lista, 8 horas** (`F-CRIPTO-REVERSION-MADRUGADA-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: La operación mediana gana en cuatro muestras (+39 a +113 pb) pero pocas explosiones se comen el promedio: Sharpe 1,78 en elección, -1,10 en prueba. El freno saca 15 a 60 % de lo ganado
+  - Dónde: DESC 2018-2026
+  - Siguiente: No repetir como regla a mercado: es cobrar seguros
+  - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
+- **Vender contratos recién nacidos, días 2 a 8, cubierto con BTC** (`F-CRIPTO-CONTRATOS-NUEVOS-VENDER-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: +78 pb netos por día en elección, +11 en prueba y -32 en lo reciente; lo ganado es de 2020 a 2022
+  - Dónde: DESC 2020-2026, 372 contratos
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
+- **Entrar antes del cobro del funding extremo para cobrarlo** (`F-CRIPTO-COBRO-FUNDING-ES-DIVIDENDO`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Con tasa de -15 pb o peor (media 47) el precio cae 50 pb en los 15 minutos siguientes
+  - Dónde: DESC 2020-2026
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC
@@ -2810,10 +2845,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (24)
+## SIN_FACTOR (25)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Suma lineal de 22 rasgos chicos para ordenar monedas cada 4 horas** (`F-CRIPTO-PRONOSTICO-COMBINADO-4H`, 2026-12-25, NOCHE_INTRADIA_20261225)
+  - Efecto: Correlación 0,035 en elección y en prueba (t 11) y 0,022 en lo reciente; Sharpe neto afuera 0,43 (t 0,6). Como reloj del COMBO suma +0,06 pb por día
+  - Dónde: DESC 2020-2026
+  - Siguiente: Sólo sirve con ejecución de 2 a 4 pb ida y vuelta
+  - Evidencia: `docs/research/criptos_en_juego_intradia_20261225/EXPLORACION.md`
 - **Modelo conjunto (lineal y árboles) sobre 16 futuros que decide a las 03:00, 10:00 y 13:00 NY con la forma del precio propia y de otros 5 mercados** (`F-FORMA-DEL-PRECIO-16-FUTUROS-NO-PREDICE-EL-DIA`, 2026-12-22, opus_20261222)
   - Efecto: DESC 2013-2026, 18 miradas: bruto -0,012 a +0,008 ATR contra costo 0,015 a 0,040, igual al control con días mezclados; todas pierden netas. Sensibilidad baja: una ventaja plantada de 0,06 ATR sólo dejó 0,008 a 0,012 de bruto
   - Dónde: ES NQ YM RTY EMD NKD GC SI HG CL NG 6E 6B 6J ZN ZB, M1, DESC A5
