@@ -25,7 +25,7 @@ La lenta gana en 12 de 18 años y casi no paga costo, pero no se separa de la mi
 Primera pasada: inflación y ventas minoristas quedaban afuera de lo intradía, y las sorpresas anteriores al primer día de cada mercado achicaban la posición. Se corrigieron las dos; la conclusión no cambió.
 
 ## Límites
-- Calendario de terceros, con horas reparadas. Empleo, inflación, ventas e ISM coinciden con el calendario oficial en 1.030 de 1.031 fechas.
+- Calendario de terceros, con horas reparadas. Empleo, inflación y ventas toman su hora del calendario oficial. Antes de ese arreglo coincidían empleo (96 de 96), precios al productor (186 de 186) e ISM (207 de 208).
 - El dato esperado es el de ForexFactory, no el de una encuesta paga.
 - No se midieron balances de empresas ni informes agrícolas: no hay futuros de granos en `data/m1nt8`.
 

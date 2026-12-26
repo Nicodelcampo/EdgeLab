@@ -2116,3 +2116,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-26):** YEN_PAGO_REP_20261226: Yen tras el día de pago en REP: suma, sin concluir. `yen_pago_rep_20261226/RESULTADO.md`. <!-- cierre:YEN_PAGO_REP_20261226 -->
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:YEN_PAGO_REP_20261226 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **MEDIDO (2026-12-26):** NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226: Noche arriba con miedo en REP y HOLDOUT juntos: no concluye; HOLDOUT solo da cero. `noche_arriba_con_miedo_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** La versión plana al cierre en REP o HOLDOUT. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** La regla con stop: no se mide sobre estos datos. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->

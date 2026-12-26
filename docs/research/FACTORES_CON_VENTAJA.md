@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,11 +19,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
-- **NOCHE_ARRIBA sólo con el VIX en su media de 10 o arriba** (`F-NOCHE-ARRIBA-SE-REPITE-1993-2005`, 2026-12-26, IBS_MIEDO_NOCHE_ARRIBA_20261226)
-  - Efecto: DESC 0,308 R por día contra 0,048 debajo; ETF 1993-2005 0,411 contra 0,170 (p 0,08); sin filtro 0,292, t 3,5
-  - Dónde: ES, NQ, YM, RTY
-  - Siguiente: No buscar entradas ni stops: 153 sin mejora
-  - Evidencia: `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1310,7 +1305,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (108)
+## EN_SEGUIMIENTO (109)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1364,6 +1359,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: 6J de NT8; HOLDOUT sin leer
   - Siguiente: Peso cero. No separar el 25 del último mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
   - Evidencia: `docs/research/yen_pago_rep_20261226/RESULTADO.md`
+- **Comprar índices 18:05 tras noche arriba y día abajo, con el VIX en su media de 10 o arriba; salir cuando un día cierra arriba** (`F-NOCHE-ARRIBA-MIEDO-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-26, NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226)
+  - Efecto: REP y HOLDOUT juntos 0,1943 R por día, p 0,1156; REP 0,6007, HOLDOUT −0,0032; DESC 0,3142
+  - Dónde: ES, NQ, YM y RTY M1 desde 2006
+  - Siguiente: Peso cero; no releer ni cambiar el VIX, la salida ni los índices sobre estos datos
+  - Evidencia: `docs/research/noche_arriba_con_miedo_rep_holdout_20261226/RESULTADO.md`, `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`, `docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026

@@ -1,6 +1,6 @@
 # NOCHE_ARRIBA_CON_MIEDO — Noche arriba y día abajo, sólo con el VIX sobre su media
 
-Estado: SANA · evidencia: pista de DESC; el filtro de VIX se eligió mirando DESC y va a favor en SPY, DIA y QQQ 1993-2005 (p 0,08) (GENERADO por `python -m edgelab estrategias NOCHE_ARRIBA_CON_MIEDO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: no concluye: REP y HOLDOUT juntos +0,194 R por día (p 0,12), con +0,601 en REP y −0,003 en HOLDOUT; el filtro de VIX se eligió mirando DESC (GENERADO por `python -m edgelab estrategias NOCHE_ARRIBA_CON_MIEDO --write`; se edita `config/estrategias.json`)
 
 La misma regla que NOCHE_ARRIBA, prendida sólo si el VIX cerró en su media de 10 o arriba: compra 18:05 y sale cuando un cierre queda arriba.
 
@@ -23,7 +23,7 @@ La misma regla que NOCHE_ARRIBA, prendida sólo si el VIX cerró en su media de 
 ## Fallas y cuidados
 
 - Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.
-- Es NOCHE_ARRIBA con menos días: no sumarlas. REP y HOLDOUT ya se gastaron con la regla sin filtro.
+- Es NOCHE_ARRIBA con menos días: no sumarlas. REP y HOLDOUT ya se gastaron, con y sin filtro.
 - En EMD el filtro no mejora.
 
 ## Para pasarla a NT8

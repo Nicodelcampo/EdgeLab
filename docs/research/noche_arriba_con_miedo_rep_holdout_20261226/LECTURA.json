@@ -1,0 +1,257 @@
+{
+ "titulo": "Noche arriba con miedo: en REP gana mucho, en HOLDOUT nada, y junta no concluye",
+ "fecha": "2026-12-26",
+ "campania": "NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226",
+ "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos el neto es {{NUEVOS/neto}} R por día (p {{NUEVOS/p}}) contra {{DESC/neto}} en DESC. LORD++ no rechaza. No va a una cuenta.",
+ "gana": "No se puede afirmar: intervalo de {{NUEVOS/ic90_neto/0}} a {{NUEVOS/ic90_neto/1}} R; con costo adverso, {{NUEVOS/neto_adverso}}. REP solo da {{REP/neto}} con {{REP/ops}} días y HOLDOUT {{HOLDOUT/neto}} con {{HOLDOUT/ops}}; decidía la suma.",
+ "de_donde": "El miedo separa en la dirección esperada, sin probarse: con el VIX sobre su media {{con_y_sin/NUEVOS/con}} R, debajo {{con_y_sin/NUEVOS/sin}} (p {{con_y_sin/NUEVOS/p}}). Comprar sin la señal rinde {{NUEVOS/placebo_neto}} R (p placebo {{NUEVOS/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "Neto por día operado, promedio de los índices con señal",
+   "encabezado": [
+    "Corte",
+    "Días",
+    "Operaciones",
+    "Bruto R",
+    "Neto R",
+    "Desde",
+    "Hasta",
+    "Total R",
+    "Sharpe",
+    "p",
+    "Sin señal",
+    "Total sin los 3 mejores días"
+   ],
+   "filas": [
+    [
+     "Meses nuevos (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/operaciones}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/ic90_neto/0}}",
+     "{{NUEVOS/ic90_neto/1}}",
+     "{{NUEVOS/total}}",
+     "{{NUEVOS/sharpe}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/placebo_neto}}",
+     "{{NUEVOS/sin_3_mejores}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/ops}}",
+     "{{DESC/operaciones}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/ic90_neto/0}}",
+     "{{DESC/ic90_neto/1}}",
+     "{{DESC/total}}",
+     "{{DESC/sharpe}}",
+     "{{DESC/p}}",
+     "{{DESC/placebo_neto}}",
+     "{{DESC/sin_3_mejores}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/operaciones}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/ic90_neto/0}}",
+     "{{REP/ic90_neto/1}}",
+     "{{REP/total}}",
+     "{{REP/sharpe}}",
+     "{{REP/p}}",
+     "{{REP/placebo_neto}}",
+     "{{REP/sin_3_mejores}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/operaciones}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/ic90_neto/0}}",
+     "{{HOLDOUT/ic90_neto/1}}",
+     "{{HOLDOUT/total}}",
+     "{{HOLDOUT/sharpe}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/placebo_neto}}",
+     "{{HOLDOUT/sin_3_mejores}}"
+    ],
+    [
+     "Todo",
+     "{{TOTAL/ops}}",
+     "{{TOTAL/operaciones}}",
+     "{{TOTAL/bruto}}",
+     "{{TOTAL/neto}}",
+     "{{TOTAL/ic90_neto/0}}",
+     "{{TOTAL/ic90_neto/1}}",
+     "{{TOTAL/total}}",
+     "{{TOTAL/sharpe}}",
+     "{{TOTAL/p}}",
+     "{{TOTAL/placebo_neto}}",
+     "{{TOTAL/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2006-2012",
+     "{{NUEVOS_2006_2012/ops}}",
+     "{{NUEVOS_2006_2012/operaciones}}",
+     "{{NUEVOS_2006_2012/bruto}}",
+     "{{NUEVOS_2006_2012/neto}}",
+     "{{NUEVOS_2006_2012/ic90_neto/0}}",
+     "{{NUEVOS_2006_2012/ic90_neto/1}}",
+     "{{NUEVOS_2006_2012/total}}",
+     "{{NUEVOS_2006_2012/sharpe}}",
+     "{{NUEVOS_2006_2012/p}}",
+     "{{NUEVOS_2006_2012/placebo_neto}}",
+     "{{NUEVOS_2006_2012/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2013-2019",
+     "{{NUEVOS_2013_2019/ops}}",
+     "{{NUEVOS_2013_2019/operaciones}}",
+     "{{NUEVOS_2013_2019/bruto}}",
+     "{{NUEVOS_2013_2019/neto}}",
+     "{{NUEVOS_2013_2019/ic90_neto/0}}",
+     "{{NUEVOS_2013_2019/ic90_neto/1}}",
+     "{{NUEVOS_2013_2019/total}}",
+     "{{NUEVOS_2013_2019/sharpe}}",
+     "{{NUEVOS_2013_2019/p}}",
+     "{{NUEVOS_2013_2019/placebo_neto}}",
+     "{{NUEVOS_2013_2019/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2020-2026",
+     "{{NUEVOS_2020_2026/ops}}",
+     "{{NUEVOS_2020_2026/operaciones}}",
+     "{{NUEVOS_2020_2026/bruto}}",
+     "{{NUEVOS_2020_2026/neto}}",
+     "{{NUEVOS_2020_2026/ic90_neto/0}}",
+     "{{NUEVOS_2020_2026/ic90_neto/1}}",
+     "{{NUEVOS_2020_2026/total}}",
+     "{{NUEVOS_2020_2026/sharpe}}",
+     "{{NUEVOS_2020_2026/p}}",
+     "{{NUEVOS_2020_2026/placebo_neto}}",
+     "{{NUEVOS_2020_2026/sin_3_mejores}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Con miedo contra sin miedo, misma señal",
+   "encabezado": [
+    "Corte",
+    "Días con miedo",
+    "Días sin",
+    "Con miedo R",
+    "Sin miedo R",
+    "Diferencia",
+    "p"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT",
+     "{{con_y_sin/NUEVOS/dias_con}}",
+     "{{con_y_sin/NUEVOS/dias_sin}}",
+     "{{con_y_sin/NUEVOS/con}}",
+     "{{con_y_sin/NUEVOS/sin}}",
+     "{{con_y_sin/NUEVOS/diferencia}}",
+     "{{con_y_sin/NUEVOS/p}}"
+    ],
+    [
+     "REP",
+     "{{con_y_sin/REP/dias_con}}",
+     "{{con_y_sin/REP/dias_sin}}",
+     "{{con_y_sin/REP/con}}",
+     "{{con_y_sin/REP/sin}}",
+     "{{con_y_sin/REP/diferencia}}",
+     "{{con_y_sin/REP/p}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{con_y_sin/HOLDOUT/dias_con}}",
+     "{{con_y_sin/HOLDOUT/dias_sin}}",
+     "{{con_y_sin/HOLDOUT/con}}",
+     "{{con_y_sin/HOLDOUT/sin}}",
+     "{{con_y_sin/HOLDOUT/diferencia}}",
+     "{{con_y_sin/HOLDOUT/p}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Meses nuevos, por índice",
+   "encabezado": [
+    "Índice",
+    "Operaciones",
+    "Bruto R",
+    "Neto R"
+   ],
+   "filas": [
+    [
+     "ES",
+     "{{por_indice/ES/ops}}",
+     "{{por_indice/ES/bruto}}",
+     "{{por_indice/ES/neto}}"
+    ],
+    [
+     "NQ",
+     "{{por_indice/NQ/ops}}",
+     "{{por_indice/NQ/bruto}}",
+     "{{por_indice/NQ/neto}}"
+    ],
+    [
+     "YM",
+     "{{por_indice/YM/ops}}",
+     "{{por_indice/YM/bruto}}",
+     "{{por_indice/YM/neto}}"
+    ],
+    [
+     "RTY",
+     "{{por_indice/RTY/ops}}",
+     "{{por_indice/RTY/bruto}}",
+     "{{por_indice/RTY/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Depende de pocos días: sin los tres mejores, el total de los meses nuevos baja de {{NUEVOS/total}} a {{NUEVOS/sin_3_mejores}} R.",
+  "2014 y 2022 concentran la pérdida de HOLDOUT.",
+  "Operó menos de lo esperado: {{NUEVOS/ops}} días contra unos 82, en parte (no medido) porque los bloques son cortos y una operación que podría pasar a otro no cuenta. La potencia real fue menor que la declarada.",
+  "La regla sin filtro suma acá 101 días, no los 127 de la canasta de 15. Aquella lectura descartaba una operación sólo si salía en otro bloque, y así quedaban de más las que cierran rápido, que son las ganadoras. El motor ya lo decide por calendario.",
+  "La versión rehecha desde los minutos coincide en las {{VERIFICACION.json#REP/comunes}} operaciones de REP y las {{VERIFICACION.json#HOLDOUT/comunes}} de HOLDOUT."
+ ],
+ "limites": [
+  "No prueba que la regla no sirva: la mitad del efecto de DESC sigue dentro del intervalo.",
+  "Los días no eran vírgenes: la regla sin filtro ya se había leído en ellos.",
+  "El filtro de VIX se eligió mirando DESC, entre 17 contextos.",
+  "Cruza noches y no lleva stop: no entra en una cuenta que obliga a cerrar todos los días."
+ ],
+ "frecuencia": "{{NUEVOS/ops_mes}} días por mes en los meses nuevos y {{TOTAL/ops_mes}} en toda la historia.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — si entre la señal y las cinco sesiones siguientes hay un empalme o un hueco, no opera.",
+ "herramientas": [
+  "docs/research/noche_arriba_con_miedo_rep_holdout_20261226/leer.py",
+  "docs/research/noche_arriba_con_miedo_rep_holdout_20261226/verificar.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-NOCHE-ARRIBA-MIEDO-REP-HOLDOUT-NO-CONCLUYE",
+  "reemplaza": "F-NOCHE-ARRIBA-SE-REPITE-1993-2005",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "Comprar índices 18:05 tras noche arriba y día abajo, con el VIX en su media de 10 o arriba; salir cuando un día cierra arriba",
+  "efecto": "REP y HOLDOUT juntos {{NUEVOS/neto}} R por día, p {{NUEVOS/p}}; REP {{REP/neto}}, HOLDOUT {{HOLDOUT/neto}}; DESC {{DESC/neto}}",
+  "donde": "ES, NQ, YM y RTY M1 desde 2006",
+  "siguiente": "Peso cero; no releer ni cambiar el VIX, la salida ni los índices sobre estos datos",
+  "evidencia": [
+   "docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md",
+   "docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md"
+  ]
+ },
+ "medido": "Noche arriba con miedo en REP y HOLDOUT juntos: no concluye; HOLDOUT solo da cero.",
+ "no_medido": [
+  "La versión plana al cierre en REP o HOLDOUT.",
+  "La regla con stop: no se mide sobre estos datos."
+ ]
+}
