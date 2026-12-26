@@ -36,6 +36,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/referencias` | 2 |
 | `docs/research` | 2579 |
 | `docs/spike_in` | 1 |
+| `docs/transferencias` | 1 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
 
