@@ -670,7 +670,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (104)
+## PALANCA_DE_DISENO (105)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +714,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ, ES
   - Siguiente: Usarlo cuando la cuenta aguante diez micros
   - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
+- **Área de ruido y ruptura de apertura ± k con espera de vela en contra: son la misma ventaja que la ruptura del Nasdaq** (`F-APERTURA-K-ES-LA-RUPTURA-NQ`, 2026-12-25, IDEAS_WEB_MEDIDAS_20261225)
+  - Efecto: DESC desde 2020: ruptura de apertura NQ +0,035 R neto (t 2,2), 24 de 24 variantes; correlación 0,84 con la ruptura ya anotada y agrega +0,007 (t 0,7) sobre la versión con contexto. Área de ruido NQ +0,018 (t 1,3). Esperar la vela en contra no mejora.
+  - Dónde: NQ/MNQ M1; ES casi cero, YM y RTY pierden
+  - Siguiente: Usarla como apoyo de la ruptura del Nasdaq, no como pata aparte.
+  - Evidencia: `docs/research/ideas_web_medidas_20261225/EXPLORACION.md`
 - **Riesgo diario segun distancia al piso y fase de la cuenta prop, buscado por simulacion** (`F-RIESGO-SEGUN-ESTADO-DE-CUENTA-V2`, 2026-12-23, opus_20261223)
   - Efecto: Con Sharpe 1 a 1,5 el neto de cobros sube 21 a 27 % contra el mejor tamanio fijo; sin ventaja casi no agrega. Fuerte en la prueba, suave cerca del objetivo y en la fondeada
   - Dónde: Molde general de prop, trayectorias de T+R+Z con reglas propias, DESC
@@ -1765,7 +1770,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (247)
+## NO_REPETIR (249)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1919,6 +1924,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 6J, DESC
   - Siguiente: Entrar a mercado
   - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
+- **ETF apalancados de petróleo y gas, inventarios del miércoles, noche de Shanghái, subastas del Tesoro a divisas, fixings condicionados, modelo cúbico y compresión del oro** (`F-IDEAS-WEB-NEON-FUTUROS-NO`, 2026-12-25, IDEAS_WEB_MEDIDAS_20261225)
+  - Efecto: DESC, 240 variantes y controles: ninguna familia gana neto desde 2020. El empuje de los ETF en gas existió antes de 2020 (bruto +0,027 R, t 3,4, neto -0,005) y ya no está.
+  - Dónde: CL, NG, GC, SI, 6E, 6B, ES, NQ M1
+  - Siguiente: Ninguno
+  - Evidencia: `docs/research/ideas_web_medidas_20261225/EXPLORACION.md`
+- **Vuelta de BTC, ETH y SOL tras el vencimiento de Deribit de las 08:00 UTC, sin datos de opciones** (`F-DERIBIT-VIERNES-ES-AZAR`, 2026-12-25, IDEAS_WEB_MEDIDAS_20261225)
+  - Efecto: DESC: viernes +20 pb brutos la familia, pero puesto 28 de 168 combinaciones de día y hora, p 0,12, negativa en 2020-22 y -10 pb sin los 10 mejores viernes.
+  - Dónde: BTC, ETH, SOL por hora
+  - Siguiente: Sólo reabrir con interés abierto y gamma históricos de Deribit.
+  - Evidencia: `docs/research/ideas_web_medidas_20261225/EXPLORACION.md`
 - **Cambiar la gestión del ORB de NQ con contexto: salida, stop, reentrada, corte por tiempo, tamaño o tipo de entrada** (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`, 2026-12-24, ORB_RENTABLE_20261224)
   - Efecto: 84 variantes en DESC: el mejor t a igual riesgo es 1,27 y p corregido 0,94. Ninguna familia mejora al elegir en años pares y medir en impares y viceversa. Más tamaño con 3 contextos: Sharpe 2,53 contra 2,60. Orden stop y límites empeoran. Mitad en 1,5–2R es pista débil: no sube la ganancia
   - Dónde: NQ M1 2018-2026, sólo DESC
