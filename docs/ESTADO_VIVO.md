@@ -33,8 +33,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (264 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (265 vigentes en FACTORES.jsonl)
 - `F-VIX-FORMAS-NO` (2026-12-26): Formas del VIX como señal de la sesión siguiente: sube con el índice, cierra…
+- `F-SORPRESA-FUNDAMENTAL-NO` (2026-12-26): Seguir la sorpresa de los datos económicos (real menos esperado, estandarizad…
 - `F-SEGUIR-AYER-BONOS-DIVISAS-NO` (2026-12-26): Seguir el movimiento de ayer en divisas y bonos con volatilidad propia alta
 - `F-SALIDAS-RUPTURA-NQ-NO-MEJORAN` (2026-12-26): Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con conte…
 - `F-RUPTURA-NQ-TAMANO-FIJO-ATR` (2026-12-26): Cambiar el tamaño de la ruptura del Nasdaq con contexto según VIX, volatilida…
@@ -59,8 +60,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-REVERSION-INDICES-COMPUESTA-DIA-NO` (2026-12-25): La misma compuesta sólo de 09:31 a 15:55
 - `F-NOCHE-CIERRE-VENDEDOR-EXTREMO-NO` (2026-12-25): Comprar índices de 18:30 a 09:25 tras un cierre con volumen muy vendedor
 - `F-METALES-REAPERTURA-VARIANTES-NO` (2026-12-25): Variantes de la reapertura: par oro-plata, objetivo en la referencia, esperar…
-- `F-METALES-REAPERTURA-UMBRAL-03-VISPERA` (2026-12-25): Filtro de víspera movida (rango de 1 ATR o más) sobre la reapertura con 0,3 A…
-- Ver lista completa `NO_REPETIR` (264) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (265) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

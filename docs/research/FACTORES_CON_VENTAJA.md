@@ -1855,7 +1855,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (264)
+## NO_REPETIR (265)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1934,6 +1934,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros, DESC, velas de 1, 5 y 15 minutos
   - Siguiente: No pulir. Russell 5 min (+0,056, 3,4 por mes) queda anotado: no se repite en otros mercados
   - Evidencia: `docs/research/lux_campanas_20261226/EXPLORACION.md`
+- **Seguir la sorpresa de los datos económicos (real menos esperado, estandarizada) desde 5 minutos después, o acumulada por varios días** (`F-SORPRESA-FUNDAMENTAL-NO`, 2026-12-26, SORPRESA_FUNDAMENTAL_20261226)
+  - Efecto: La reacción de 5 minutos es fuerte (t 5 a 14), después no queda: 0 de 544 medidas con t neto de 2. Acumulada lenta: Sharpe 0,50, p 0,28 contra la señal corrida
+  - Dónde: 15 futuros, DESC, 2007 a abril de 2025
+  - Siguiente: No pulir lo intradía. La lenta sólo como dato de contexto en swing
+  - Evidencia: `docs/research/sorpresa_fundamental_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
