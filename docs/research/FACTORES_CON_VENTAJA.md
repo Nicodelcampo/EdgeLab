@@ -1329,11 +1329,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
   - Siguiente: Sólo PÁNICO con caída limpia, en papel; sin REP
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`, `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
-- **Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos** (`F-RUPTURA-PREVIA-HOLDOUT-A-FAVOR`, 2026-12-26, RUPTURA_PREVIA_NQ_HOLDOUT_20261226)
-  - Efecto: HOLDOUT 0,3994 R, p 0,0136; 2025-26 0,196 R, sin 3 días casi nada
+- **Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos** (`F-RUPTURA-PREVIA-REP-NO-CONCLUYE`, 2026-12-26, RUPTURA_PREVIA_NQ_REP_20261226)
+  - Efecto: REP 0,1769 R, HOLDOUT 0,3994, juntos 0,3051; 2025-26 0,1664
   - Dónde: NQ M1 desde 2020
-  - Siguiente: Papel; no releer HOLDOUT ni ajustar
-  - Evidencia: `docs/research/ruptura_previa_nq_holdout_20261226/RESULTADO.md`
+  - Siguiente: Papel; no queda dato sin leer ni se ajusta
+  - Evidencia: `docs/research/ruptura_previa_nq_rep_20261226/RESULTADO.md`, `docs/research/ruptura_previa_nq_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026

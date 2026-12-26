@@ -3854,7 +3854,7 @@
   "RUPTURA_PREVIA_NQ": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
+   "t": 2,
    "rechazos": [],
    "historia": [
     {
@@ -3862,6 +3862,14 @@
      "etiqueta": "ruptura_previa_nq_holdout_20261226",
      "p": 0.0136,
      "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "ruptura_previa_nq_rep_20261226",
+     "p": 0.1718,
+     "nivel": 0.003607974489558189,
      "rechazo": false,
      "reservada": true
     }
@@ -7251,6 +7259,17 @@
    "familia": "RUPTURA_PREVIA_NQ",
    "run_id": "ruptura_previa_nq_holdout_20261226",
    "reservada": true
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.1718,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "RUPTURA_PREVIA_NQ",
+   "run_id": "ruptura_previa_nq_rep_20261226",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7900,6 +7919,24 @@
     "t": 1,
     "familia": "RUPTURA_PREVIA_NQ",
     "run_id": "ruptura_previa_nq_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "familia": "RUPTURA_PREVIA_NQ",
+   "reserva_id": "ruptura_previa_nq_rep_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.1718,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "RUPTURA_PREVIA_NQ",
+    "run_id": "ruptura_previa_nq_rep_20261226",
     "reservada": true
    }
   }

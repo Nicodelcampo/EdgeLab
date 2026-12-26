@@ -2100,3 +2100,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** REP (sin leer para esta regla). <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** RUPTURA_PREVIA_NQ_REP_20261226: Ruptura previa del Nasdaq en REP: positiva sin concluir; la regla entera quedó leída hasta septiembre de 2026. `ruptura_previa_nq_rep_20261226/RESULTADO.md`. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->
+- **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->

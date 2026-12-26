@@ -1,5 +1,6 @@
 """Rehace RUPTURA_PREVIA día por día desde las velas de un minuto, sin usar el SDK de señales ni el ejecutor, y la compara con OPS_LECTURA. Misma regla, sin variantes.
 Del repo toma sólo el lector de velas y la lista de cambios de contrato. Escribe VERIFICACION.json.
+Uso: verificar.py [carpeta de la campaña] [bloque]; sin nada, la de HOLDOUT.
 
 K68: excluye — la sesión con cambio de contrato, la siguiente y la que sigue a un hueco de más de 5 días."""
 from __future__ import annotations
@@ -40,7 +41,7 @@ def dia(v: pd.DataFrame, u: float, puede: dict[int, bool]) -> list[tuple[float, 
     return [(g, g * (fin - pe) / r, 0)]
 
 
-def main() -> None:
+def main(carpeta: Path, bloque: str) -> None:
     M = leer_m1nt8(ROOT / "data/m1nt8/NQ_M1_nonadj_utc.parquet"); t = pd.DatetimeIndex(M.index)
     M = pd.DataFrame(dict(f=(t + pd.Timedelta(hours=6)).strftime("%Y%m%d").astype(int), m=np.asarray(t.hour * 60 + t.minute), o=M.o.to_numpy(float), h=M.h.to_numpy(float), l=M.l.to_numpy(float), c=M.c.to_numpy(float), v=M.v.to_numpy(float)))
     M = M[(M.f >= 20180101) & (M.f < 20261001)]; M = M[(M.m < 1020) | (M.m >= 1080)]; S, _ = sesiones_y_velas_nt8("NQ", ("DESC", "REP", "HOLDOUT", "EMBARGO")); empalme = S.empalme
@@ -53,11 +54,11 @@ def main() -> None:
     g = np.cumsum(~corrido); u = pd.Series(ancho).groupby(g).transform(lambda s: s.rolling(20, min_periods=10).mean().shift(1)).to_numpy(); pct = lambda s: pd.Series(s).rolling(250, min_periods=60).rank(pct=True).to_numpy()
     ay = pd.Series(toques, dtype=float).shift(1).where(corrido); ayer, vx = pct(ay), pct(np.where(corrido, cambio, np.nan)); r = np.array(noche) / u; out = []
     for i, d in enumerate(F):
-        if d < 20200101 or a5_bloque(d) != "HOLDOUT" or not corrido[i] or empalme[d] or empalme[F[i - 1]] or not np.isfinite([u[i], ayer[i], vx[i], r[i]]).all(): continue
+        if d < 20200101 or a5_bloque(d) != bloque or not corrido[i] or empalme[d] or empalme[F[i - 1]] or not np.isfinite([u[i], ayer[i], vx[i], r[i]]).all(): continue
         k = int(ayer[i] > .5) + int(vx[i] < .6); out += [(d, *o) for o in dia(G[d].set_index("m").sort_index(), u[i], {1: k + (r[i] > .1) >= 2, -1: k + (r[i] < -.1) >= 2})]
-    A = pd.DataFrame(out, columns=["fecha", "lado", "bruto", "stop"]); B = pd.read_csv(DIR / "OPS_LECTURA.csv.gz"); J = A.merge(B, on="fecha", how="outer", suffixes=("_a", "_b"), indicator=True); T = J[J._merge == "both"]
+    A = pd.DataFrame(out, columns=["fecha", "lado", "bruto", "stop"]); B = pd.read_csv(carpeta / "OPS_LECTURA.csv.gz"); J = A.merge(B, on="fecha", how="outer", suffixes=("_a", "_b"), indicator=True); T = J[J._merge == "both"]
     R = dict(propias=len(A), publicadas=len(B), dias_comunes=len(T), mismo_lado=int((T.lado_a == T.lado_b).sum()), bruto_propio=round(float(A.bruto.mean()), 4), bruto_publicado=round(float(B.bruto.mean()), 4), dif_max=round(float((T.bruto_a - T.bruto_b).abs().max()), 6), dif_mayor_a_un_centesimo=int(((T.bruto_a - T.bruto_b).abs() > .01).sum()))
-    (DIR / "VERIFICACION.json").write_text(json.dumps(R, indent=1) + "\n", encoding="utf-8"); print(R); X = J[(J._merge != "both") | ((J.bruto_a - J.bruto_b).abs() > .01)]; print(X[["fecha", "lado_a", "bruto_a", "stop_a", "bruto_b", "stop_b"]].assign(ultimo=[int(G[d].m[G[d].m < 1020].max()) for d in X.fecha], velas=[len(G[d]) for d in X.fecha]).to_string())
+    (carpeta / "VERIFICACION.json").write_text(json.dumps(R, indent=1) + "\n", encoding="utf-8"); print(R); X = J[(J._merge != "both") | ((J.bruto_a - J.bruto_b).abs() > .01)]; print(X[["fecha", "lado_a", "bruto_a", "stop_a", "bruto_b", "stop_b"]].assign(ultimo=[int(G[d].m[G[d].m < 1020].max()) for d in X.fecha], velas=[len(G[d]) for d in X.fecha]).to_string())
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": main(*((ROOT / sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else (DIR, "HOLDOUT")))
