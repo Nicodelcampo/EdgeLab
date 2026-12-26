@@ -1,5 +1,6 @@
 """Las piezas con que se arman las corridas: ninguna mira el futuro, la revisión caza las que sí, y el catálogo, el armador y la comparación con NT8 funcionan."""
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -132,6 +133,14 @@ def test_ayer_al_reves_y_volatilidad_propia_solo_miran_ayer():
     ayer = M.ultimo(955) - M.primera(M.O, 571, 5); assert all(a["lado"][i] == -np.sign(ayer[i - 1]) for i in q)
     M.O[-1:], M.H[-1:], M.L[-1:], M.C[-1:] = 1.0, 2.0, 0.5, 1.0; a2, v2 = Q.ayer_al_reves(M, umbral=0.1), Q.volatilidad_propia(M)
     for x, y in ((a, a2), (v, v2)): assert all(np.array_equal(x[k][-1:], y[k][-1:]) for k in ("activa", "valida", "lado"))
+
+
+def test_bce_sigue_solo_los_dias_del_bce_y_sin_mirar_despues():
+    """Va para el lado de la mañana, sólo en días de conferencia, y lo que pasa desde las 09:30 no lo cambia."""
+    M = _mercado(); M.S["atr"] = 10.0; dias = json.loads((Path(Q.__file__).parents[2] / "config/calendarios/bce.json").read_text(encoding="utf-8"))["conferencias"]
+    a = Q.bce_sigue(M, umbral=0.0); q = np.flatnonzero(a["activa"] & a["valida"]); assert len(q) and set(M.ses[q]) <= set(dias)
+    mov = M.ultimo(570) - M.ultimo(460); assert np.array_equal(a["lado"][q], np.sign(mov[q])) and not Q.bce_sigue(M, umbral=1e9)["activa"].any()
+    M.C[:, M.col(570):] = 1.0; b = Q.bce_sigue(M, umbral=0.0); assert all(np.array_equal(a[k], b[k]) for k in a)
 
 
 def test_indice_debil_no_mira_la_sesion_que_opera():

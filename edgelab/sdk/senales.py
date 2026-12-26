@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import datetime as dt
 import gc
+import json
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -549,6 +550,12 @@ def opciones_diarias(M: Mercado, columna: str = "skew25", desde: float = 0.8, me
     v = _de_la_vispera(M, x); q = _rango_previo(v, 252); return _r(q >= desde, np.isfinite(v) & np.isfinite(q))
 
 
+def bce_sigue(M: Mercado, umbral: float = 0.25, desde: str = "07:40", hasta: str = "09:30"):
+    """Día de conferencia del BCE: seguir lo que la divisa se movió de `desde` a `hasta` (Nueva York), si fue de `umbral` rangos medios o más."""
+    x = (M.ultimo(minuto(hasta)) - M.ultimo(minuto(desde))) / M.S.atr.to_numpy(float); dias = json.loads((Path(__file__).parents[2] / "config" / "calendarios" / "bce.json").read_text(encoding="utf-8"))["conferencias"]
+    return dict(activa=np.isin(M.ses, dias) & (np.abs(x) >= umbral), valida=np.isfinite(x) & (x != 0), lado=np.where(x > 0, 1.0, -1.0))
+
+
 def puesto_indice(M: Mercado, fuente: str = "precio", media: int = 20, memoria: int = 252) -> np.ndarray:
     """De 0 (débil) a 1 (fuerte): puesto en su último año de lo que la víspera mostró. `precio`: cierre de las 15:55 contra su media de `media` sesiones, en rangos medios y
     sin los saltos de contrato. `gamma`: gamma neta de los dealers de SPY sobre la bruta (calls suman, puts restan)."""
@@ -684,6 +691,7 @@ SENALES = {
     "IBS_CON_MIEDO": Senal(ibs_bajo_con_miedo, INDICES, 1019, "swing_y_canastas_20261223: IBS que paga con día violento"),
     "SIGUE_FED": Senal(sigue_reaccion_fed, FUTUROS_16, M0, "opus_fed_macro_20261222: noche tras la Fed"),
     "SIGUE_ASIA": Senal(sigue_asia, ("GC",), 186, "opus_nuevo_flujos_20261222: oro sigue la madrugada", hora_zona=("15:05", "Asia/Shanghai")),
+    "BCE_SIGUE": Senal(bce_sigue, ("6E", "6B"), 570, "obligados_nuevos_20261226: fondos lentos tras la conferencia del BCE", conocida=lambda p: minuto(p.get("hasta", "09:30"))),
     "PAGO_JAPON": Senal(pago_japon, ("6J",), M0, "futuros_flujos_hora_fija_20261225: yen tras el fix de Tokio"),
     "REZAGO_FIN_MES": Senal(rezago_fin_mes, INDICES, M0, "opus_tesoros_20261222; Harvey, Mazzoleni y Melone, NBER 33554"),
 }

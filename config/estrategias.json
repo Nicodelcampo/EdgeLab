@@ -547,6 +547,36 @@
    ]
   },
   {
+   "id": "BCE_SIGUE",
+   "nombre": "Seguir a la divisa después del BCE",
+   "evidencia": "pista de DESC",
+   "idea": "Después de la conferencia del Banco Central Europeo, los fondos lentos tardan horas en ajustar sus divisas. Si el euro o la libra ya se movieron 0,25 rangos de 07:40 a 09:30, se sigue ese lado hasta 15:55.",
+   "ficha": {
+    "senal": "BCE_SIGUE",
+    "stop_atr": 0.5,
+    "mercados": [
+     "6E",
+     "6B"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/obligados_nuevos_20261226"
+   },
+   "cuidados": [
+    "La R es el stop: medio rango medio de 20 sesiones.",
+    "Opera poco: 8 conferencias por año (12 hasta 2014) y sólo las que mueven el precio lo suficiente.",
+    "Es la mejor de 17 reglas miradas en la misma tanda.",
+    "En Inglaterra, Australia y Suiza la misma regla dio el mismo signo en conjunto, sin alcanzar el corte fijado (t 1,27 contra 1,65).",
+    "REP y HOLDOUT sin leer."
+   ]
+  },
+  {
    "id": "YEN_PAGO",
    "nombre": "Comprar yenes después del pago de los importadores",
    "evidencia": "pista de DESC",

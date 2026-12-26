@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+- **Día de conferencia del BCE: si 6E o 6B se movió 0,25 rangos de 07:40 a 09:30, seguirlo de 09:31 a 15:55 (stop 0,5)** (`F-BCE-SIGUE`, 2026-12-26, OBLIGADOS_NUEVOS_20261226)
+  - Efecto: +0,125 rangos netos (+0,25 R; 105 ops, 82 días, bruto t 2,8); el mismo movimiento otros días −0,023; 26 vecinas positivas. Afuera (Inglaterra, Australia, Suiza y 2001-2005) mismo signo, t 1,27: no llegó al corte
+  - Dónde: 6E y 6B, DESC 2006-2026; 0,6 días por mes
+  - Siguiente: Pata de una canasta de eventos raros; sola tiene 65 % de potencia con REP y HOLDOUT juntos
+  - Evidencia: `docs/research/obligados_nuevos_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1325,7 +1330,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (113)
+## EN_SEGUIMIENTO (114)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1404,6 +1409,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC
   - Siguiente: No usar como filtro: describe DESC y falló donde más prometía
   - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`, `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`
+- **CL se mueve 0,1 rangos de 16:29 a 16:45 del martes (dato privado de inventarios): seguirlo de 18:05 a 10:25** (`F-API-PETROLEO-MARTES`, 2026-12-26, OBLIGADOS_NUEVOS_20261226)
+  - Efecto: +0,055 rangos netos (149 ops, t 1,7); no se demuestra que sea el dato (p 0,13) y desde 2023 casi no aparece
+  - Dónde: CL, DESC 2009-2026
+  - Siguiente: Sólo como compañía de una canasta de eventos
+  - Evidencia: `docs/research/obligados_nuevos_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1895,7 +1905,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (282)
+## NO_REPETIR (283)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2064,6 +2074,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ M1 desde 2018
   - Siguiente: No usar ni releer con otro corte, otra media ni gamma sobre estos datos
   - Evidencia: `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`
+- **Oro vendido para cubrir pérdidas en bolsa, vencimiento de opciones de metales y petróleo, gas a fin de mes, viernes contra la semana, víspera y alivio del dato, feriado al día siguiente, recompras de empresas, subasta del VIX, emisión de bonos, oficial contra API, Banco de Japón, balances de las grandes y aviso de entrega** (`F-OBLIGADOS-QUINCE-NO`, 2026-12-26, OBLIGADOS_NUEVOS_20261226)
+  - Efecto: Quince reglas en su versión base: once no cubren el costo o van al revés; las otras (VISPERA, OPCIONES_PETROLEO, API_DESMENTIDO, JAPON_SIGUE) no pasan de t 1,5
+  - Dónde: 16 futuros, DESC 2006-2026
+  - Siguiente: No insistir sin un dato nuevo
+  - Evidencia: `docs/research/obligados_nuevos_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
