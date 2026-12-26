@@ -1,5 +1,5 @@
 """Mide la lista cerrada en los meses de elegir. Uso: python -I medir.py <tmp> <salida.csv>. Placebo de filtros: sacar al azar, por día, la misma cantidad."""
-import json, sys
+import json, sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from pathlib import Path
 import numpy as np, pandas as pd
 import motor as M
