@@ -7,7 +7,7 @@ North Star sha256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66
 
 Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — revisado (§2 partición A5 sin tocar TERMINAL; §3 costos canónicos `edgelab.costos`; §4/#11 lectura en dos preguntas y causalidad K61/K68).
 Antecedentes: `canasta_total_rep_holdout_20261226` (la regla sin VIX, ya leída); `ibs_miedo_noche_arriba_20261226` (de donde sale el filtro); `panico_rep_holdout_20261226`.
-Cambio respecto a falla previa: la regla sin filtro dio +0,282 R en REP y +0,003 en HOLDOUT. Acá sólo se opera si el VIX cerró en su media de 10 o arriba, filtro elegido en DESC antes de aquella lectura o aparte de ella.
+Cambio respecto a falla previa: la regla sin filtro dio +0,282 R en REP y +0,003 en HOLDOUT. Acá sólo se opera si el VIX cerró en su media de 10 o arriba, filtro elegido después de aquella lectura, mirando sólo DESC.
 Potencia previa: remuestreo de los 144 meses DESC a 105 meses, p <= 0,05: 0,87 con el efecto medido, 0,36 con la mitad, 0,05 sin efecto.
 
 ## Justificación económica y cómo podría refutarse
