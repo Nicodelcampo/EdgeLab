@@ -24,9 +24,9 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ, YM, RTY
   - Siguiente: No buscar entradas ni stops: 153 sin mejora
   - Evidencia: `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`
-- **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR al cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
-  - Efecto: DESC: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136. Sobreventa sin caída al cierre -0,026; caída sin sobreventa +0,028. Elegida entre unas 340 variantes; es parte de DEVUELVE.
-  - Dónde: NQ, ES, YM y RTY
+- **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
+  - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
+  - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
   - Siguiente: Marcar estos días en el papel de DEVUELVE; no gastar REP (potencia 45 %).
   - Evidencia: `docs/research/s2i_reversion_20261224/EXPLORACION.md`
 - **Comprar yenes (6J) en el fix de Tokio, 09:55 de Tokio, el día 25 (o el viernes anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York: después de que los importadores japoneses compran sus dólares** (`F-YEN-TRAS-FIX-TOKIO-25-Y-ULTIMO`, 2026-12-25, NOCHE_INTRADIA_20261225)
@@ -44,8 +44,8 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
   - Siguiente: Papel anotando el VIX de cada reversión; usar el módulo DEVUELVE_CON_MIEDO donde haya pocos lugares para operar.
   - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
-- **La ruptura intradía del Nasdaq con contexto es una meseta desde 2020; antes ganaba en bruto y se la comía el costo** (`F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO`, 2026-12-25, MIEDO_Y_MESETA_20261225)
-  - Efecto: DESC, 56 variantes sin elegir: neto +0,046 R (t 2,9) desde 2020, todas ganan; p 0,014 con el año de arranque vuelto a elegir. Antes, bruto +0,030, neto -0,015. 10 días hacen el 58 % de la ganancia.
+- **La ruptura intradía del Nasdaq con contexto es una meseta desde 2020, y antes ya ganaba en bruto: lo que cambió fue el costo contra el rango** (`F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO`, 2026-12-25, MIEDO_Y_MESETA_20261225)
+  - Efecto: DESC, 56 variantes a la vez sin elegir: neto +0,046 R (t 2,9) desde 2020, 100 % ganan, +0,034 en 2020-22 y +0,056 en 2023-26; p 0,014 con el año de arranque vuelto a elegir. Antes de 2020 bruto +0,030 (t 2,7), neto -0,015. Costo contra rango: 0,048 a 0,007. 10 días hacen el 58 % de la ganancia.
   - Dónde: NQ/MNQ M1; ES igual pero débil, YM y RTY casi cero
   - Siguiente: Planear con el promedio de la familia (0,046), no con la mejor variante (0,070).
   - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
@@ -680,7 +680,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (111)
+## PALANCA_DE_DISENO (112)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -695,12 +695,12 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Usarla como filtro de costo, no como fuente de ideas.
   - Evidencia: `docs/research/volpropia_biblioteca_20261226/EXPLORACION.md`
 - **El archivo del DAX de HistData (GRXEUR) trae el Euro Stoxx 50 entre el 15/6/2020 y el 1/12/2023** (`F-DATO-HISTDATA-DAX-ES-STOXX`, 2026-12-26, VOLUMEN_EXTREMO_EXTERNO_20261226)
-  - Efecto: 457 días de DESC con el precio de otro índice. Los otros cuatro coinciden con Yahoo.
+  - Efecto: 457 días de DESC con el precio de otro índice (difiere del Euro Stoxx 50 en 0,07 % de mediana). Los otros cuatro índices revisados coinciden con Yahoo.
   - Dónde: HistData M1, índices CFD
   - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
   - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
-- **Clima común intradía de índices (`sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
-  - Efecto: Bruto: +0,093 desvíos en el tercio bueno, +0,037 en el malo. En neto no le gana al azar
+- **Clima común de las estrategias intradía de índices (`edgelab sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
+  - Efecto: Bruto: +0,093 desvíos en el tercio bueno, +0,037 en el malo. En neto y en cuentas prop no le gana al azar
   - Dónde: 22 campañas, DESC
   - Siguiente: Sólo para saber dónde buscar
   - Evidencia: `docs/research/clima_en_props_20261226/EXPLORACION.md`
@@ -710,10 +710,15 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Flujos obligados de varias horas
   - Evidencia: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`
 - **Historial cortado a DESC y salidas elegidas por el corte de bloque** (`F-HISTORIAL-CORTADO-INFLA`, 2026-12-26, HISTORIA_OCULTA_20261226)
-  - Efecto: IBS_US2 baja de 0,172 a 0,061; perdía 4.585 operaciones de 23 reglas
+  - Efecto: IBS_US2 baja de 0,172 a 0,061. Pierde 4.585 operaciones de 23 reglas; ahí el neto medio es 0,075 contra 0,132. Ninguna descartada se rescata
   - Dónde: 14 futuros, DESC
   - Siguiente: Motor corregido
   - Evidencia: `docs/research/historia_oculta_20261226/EXPLORACION.md`, `docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md`
+- **Generar variantes de una regla con evidencia para armar canasta** (`F-RAZONES-DISTINTAS-NO-VARIANTES`, 2026-12-26, GENERADOR_CON_EVIDENCIA_20261226)
+  - Efecto: 36 formas de comprar la caída en índices ganan todas (Sharpe 0,80; 0,72 en ETF 1993-2005) pero valen 1,6 apuestas; elegir no le gana a promediar. Reglas propias de cada período: +0,12 a +0,20 afuera contra +0,30 a +0,43 de elegir con los otros años; en vivo gana toda la historia. Pedir dos formas a la vez, sin elegir: +0,181 contra +0,108 (2011-2026) y +0,161 contra +0,108 (1993-2005)
+  - Dónde: 14 futuros y 5 ETF
+  - Siguiente: Familias con otra razón (Fed, calendario, Asia); juzgar con `aporte`. En la caída, el promedio de las 66 parejas
+  - Evidencia: `docs/research/generador_con_evidencia_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1310,30 +1315,35 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (106)
+## EN_SEGUIMIENTO (107)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
-  - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops); con volatilidad baja -0,023. Hasta 2013 perdía. Auditada: el cálculo está bien, pero tras la selección se espera cerca de +0,007. Afuera: gasolina -0,031; Brent y los ETF son redundantes.
+  - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Reabrir sólo con gasoil o con otro mercado de energía independiente.
   - Evidencia: `docs/research/miedo_busqueda_20261226/EXPLORACION.md`, `docs/research/energia_auditoria_20261226/EXPLORACION.md`, `docs/research/energia_externa_20261226/EXPLORACION.md`
 - **El filtro VIX>22 de REVERSION_DE_DIA no queda demostrado** (`F-REVERSION-DE-DIA-SIN-VIX`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: sin filtro +0,188 ATR neto (t 2,8, 3,1 ops por mes); con filtro +0,302 (t 2,7, 1,4 por mes). Un día (9/4/2025) hace el 44 % de la ganancia con filtro desde 2020
+  - Efecto: DESC: sin filtro +0,188 ATR neto (t 2,8, Sharpe 0,91, 3,1 ops por mes); con filtro +0,302 (t 2,7, Sharpe 0,84, 1,4 por mes). Rachas de VIX corridas: p 0,15 a 0,30. Desde 2020, un día (9/4/2025) hace el 44 % de la ganancia con filtro.
   - Dónde: ES NQ YM RTY M1
   - Siguiente: Decidir una sola versión antes de confirmar.
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
 - **Ir contra la sesión de ayer en índices cuando tuvo volumen extremo** (`F-VOLUMEN-EXTREMO-CONTRA-INDICES`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. 2025 aporta el 42 %; más de la mitad coincide con otras reversiones. Afuera no se confirma: DAX, FTSE y Nikkei +0,072 (t 0,8; +0,002 desde 2020).
+  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. En EMD, que no participó, +0,101 (t 0,9). 2025 aporta el 42 % de la ganancia; menos de 1 día por mes; más de la mitad coincide con DEVUELVE, REVERSION_DE_DIA o PANICO. Afuera no se confirma: DAX, FTSE y Nikkei +0,072 (t 0,8, 59 días; +0,002 desde 2020; -0,137 sin 10 días); con CAC y Hang Seng +0,005.
   - Dónde: ES NQ YM RTY M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
-- **Comprar índices 18:00 a 15:55 sin máximo de 15 min intacto cerca por encima y bajo el precio más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
-  - Efecto: +0,189 rangos netos en EE. UU. (838 operaciones, 410 noches, t 4,1), pero 2022-26 −0,020; en DAX, FTSE, Nikkei y Stoxx +0,049 (t 0,8)
+- **Comprar índices 18:00 y salir 15:55 cuando no hay máximo de 15 min intacto a menos de medio rango por encima y el precio está bajo el más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: +0,189 rangos netos en EE. UU. (838 operaciones, 410 noches, t 4,1), pero 2022-26 −0,020; en DAX, FTSE, Nikkei y Stoxx +0,049 (209 noches, t 0,8) y −0,098 cuando EE. UU. no avisó
   - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
   - Siguiente: Sólo PÁNICO con caída limpia, en papel; sin REP
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`, `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
+- **Caída limpia (F-CAIDA-LIMPIA-NOCHE-INDICES) sin tocar en DAX, FTSE, Nikkei y Euro Stoxx** (`F-CAIDA-LIMPIA-AFUERA-NO-CONCLUYE`, 2026-12-26, CAIDA_LIMPIA_EXTERNA_20261226)
+  - Efecto: +0,049 rangos netos por noche (209 noches, t 0,8); −0,098 en las 110 noches en que no avisó en EE. UU.; CAC, Suiza y Australia −0,044; 30 minutos tarde −0,008
+  - Dónde: CFD Dukascopy, DESC 2012-2026
+  - Siguiente: Sólo PÁNICO con caída limpia en papel; sin REP
+  - Evidencia: `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
 - **Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos** (`F-RUPTURA-PREVIA-REP-NO-CONCLUYE`, 2026-12-26, RUPTURA_PREVIA_NQ_REP_20261226)
   - Efecto: REP 0,1769 R, HOLDOUT 0,3994, juntos 0,3051; 2025-26 0,1664
   - Dónde: NQ M1 desde 2020
@@ -1850,12 +1860,12 @@ _Regla congelada que se sigue hacia adelante (papel)._
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
-  - Efecto: DESC desde 2020: ninguna de 16 salidas mejora por riesgo; cerrar 11:00 si pierde, Sharpe 1,73 a 2,00 (t 0,7), en ES empeora
+  - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
   - Siguiente: Dejar la salida al cierre.
   - Evidencia: `docs/research/miedo_busqueda_20261226/EXPLORACION.md`
 - **Cambiar el tamaño de la ruptura del Nasdaq con contexto según VIX, volatilidad propia o ATR corto** (`F-RUPTURA-NQ-TAMANO-FIJO-ATR`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC desde 2020: 8 reglas, la mejor +0,06 de Sharpe (p 0,57); a ciegas -0,12 y +0,03
+  - Efecto: DESC desde 2020: 8 reglas, la mejor suma +0,06 de Sharpe (p corregido 0,57); elegida en una mitad da -0,12 y +0,03 en la otra. Contratos fijos -0,40.
   - Dónde: NQ M1
   - Siguiente: Riesgo fijo en dólares dividido por el ATR de 20 sesiones.
   - Evidencia: `docs/research/tamano_regimen_20261226/EXPLORACION.md`
@@ -1870,7 +1880,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: REVERSION_DE_DIA sola como complemento chico de la ruptura del Nasdaq (Sharpe conjunto 1,49 a 1,76; 1,54 a media ventaja).
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
 - **Un mercado anticipa a otro a escala de horas (bonos, petróleo, oro, rotación entre índices), partido por volatilidad** (`F-CRUCES-HORAS-POR-VOLATILIDAD-NO`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: 358 casillas, 7 % netas positivas; mayor t bruto 3,26 contra 2,97 del azar
+  - Efecto: DESC: 358 casillas, 7 % netas positivas; mayor t bruto 3,26 contra 2,97 de mediana del azar. Lo mejor, oro contra la noche del ES con volatilidad alta: +0,039 (t 1,8), +0,006 sin 10 días.
   - Dónde: Futuros M1
   - Siguiente: Nada.
   - Evidencia: `docs/research/cruces_mercados_20261226/EXPLORACION.md`
@@ -1889,24 +1899,24 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 6E 6B ZN ZB M1 y contado
   - Siguiente: Nada.
   - Evidencia: `docs/research/bonos_divisas_20261226/EXPLORACION.md`
-- **U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con ancho adaptado a cada mercado** (`F-AREAS-LUXIMB-ADAPTADAS`, 2026-12-26, AREAS_ADAPTADAS_20261226)
-  - Efecto: 1 de 228 celdas neta positiva; bruto +0,0007 rangos, costo 0,03 a 0,04. NQ sólo positivo en 2025-26.
+- **Lógica de U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con el ancho adaptado al rango de cada mercado, con zonas propias o del CFD** (`F-AREAS-LUXIMB-ADAPTADAS`, 2026-12-26, AREAS_ADAPTADAS_20261226)
+  - Efecto: 1 de 228 celdas neta positiva en 14 futuros y 5 pares CFD-futuro; bruto +0,0007 y +0,0006 rangos de sesión contra −0,0009 y −0,0020 del control; costo 0,03 a 0,04. NQ sólo positivo en 2025-26 (+0,023, 66 operaciones, t 1,2).
   - Dónde: DESC 2006-2026
   - Siguiente: U1-CRUZADO queda congelado; las zonas sólo como contexto de rupturas.
   - Evidencia: `docs/research/areas_adaptadas_20261226/EXPLORACION.md`
-- **Zonas, BigTrap2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
-  - Efecto: En la otra mitad de los años queda el 24 % del t; ninguna entrada genérica paga el costo; ningún filtro mejora ORB_NQ ni RUPTURA_PREVIA. Ticks sin veredicto
+- **Zonas LUX-IMB M1, M5 y M60, BigTrap2, AVCL, AVZP2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias y 11 entradas genéricas** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: Con datos de un minuto queda el 24 % del t en la otra mitad de los años; ninguna entrada genérica paga el costo; ORB_NQ y RUPTURA_PREVIA sin filtro que supere al azar. Con ticks (85 sesiones) sin veredicto
   - Dónde: 14 futuros, DESC 2006-2026
   - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
-- **Perfil de volumen de 5 y 20 sesiones como filtro** (`F-PERFIL-VOLUMEN-5-20-NO-MEJORA`, 2026-12-26, PERFIL_HONDO_20261226)
+- **Perfil de volumen de 5 y 20 sesiones, nodos y precios más operados sin tocar, como filtro** (`F-PERFIL-VOLUMEN-5-20-NO-MEJORA`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: No supera al de ayer; el centro del rango, sin volumen, da lo mismo
   - Dónde: 14 futuros, 40 grupos, DESC
   - Siguiente: Usar la mitad del rango de ayer
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
-  - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden.
-  - Dónde: DESC 2022-2026
+  - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
+  - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
   - Siguiente: Mantenerlas como swing. Se reabre sólo con costo real de 4 a 8 pb.
   - Evidencia: `docs/research/s2i_cripto_20261224/EXPLORACION.md`
 - **Volver intradía las primas lentas (bonos y metales, estación, crédito, MACRO_RP, MVC1) abriendo y cerrando cada día** (`F-S2I-PRIMAS-LENTAS-NO`, 2026-12-25, S2I_PRIMAS_20261224)
@@ -3155,7 +3165,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
 - **La ruptura del Nasdaq pagaría más tras caídas (RSI bajo)** (`F-RSI5-RUPTURA-NQ-FLOJO`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC desde 2020, 429 días: correlación -0,066 con RSI de 5; con RSI de 14, nada
+  - Efecto: DESC desde 2020, 429 días: correlación -0,066 con RSI de 5; en 2020-22 no separa nada (+0,034 y +0,034) y en 2023+ +0,091 contra +0,037; con RSI de 14 no hay efecto.
   - Dónde: NQ M1
   - Siguiente: Nada.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`

@@ -48,6 +48,7 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.
 - `estrategias [ID] --write`: rehace y audita las que muestran ventaja (`config/estrategias.json` → `docs/estrategias/`). `paridad ID archivo.csv`: antes de usar una versión de NT8. Una regla escrita en un documento no se da por buena: se contrasta con el código que dio el número.
+- `aporte <lote|ID>`: ¿suma una apuesta o es más de lo mismo? Se juzga la familia entera, no la mejor variante. Obligatorio antes de sumar algo a una canasta.
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.
 - Datos, indicadores, estadística y evaluación salen de `edgelab.sdk`. Grillas y eventos, de `tools/tablas.py`. Lista completa: `python -m edgelab --help`.
 
