@@ -1,6 +1,6 @@
 # SKEW25 — Comprar cuando la protección está cara (skew de SPY)
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias SKEW25 --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias SKEW25 --write`; se edita `config/estrategias.json`)
 
 Inclinación de las opciones de SPY en su 20 % más alto del año.
 

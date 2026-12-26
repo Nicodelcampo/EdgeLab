@@ -1,6 +1,6 @@
 # NOCHE_ARRIBA — Noche arriba y día abajo: comprar
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias NOCHE_ARRIBA --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias NOCHE_ARRIBA --write`; se edita `config/estrategias.json`)
 
 La noche subió y el día la deshizo: compra 18:05 y sale cuando un cierre queda arriba.
 

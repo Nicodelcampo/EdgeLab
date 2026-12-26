@@ -1,6 +1,6 @@
 # REVERSION_DE_DIA — Al revés del día de ayer si fue exagerado
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias REVERSION_DE_DIA --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias REVERSION_DE_DIA --write`; se edita `config/estrategias.json`)
 
 Reversión del movimiento de la víspera, de 09:31 a 15:55.
 

@@ -1,6 +1,6 @@
 # DEVUELVE_CON_MIEDO — Al revés del último rato de ayer, sólo con el VIX alto
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias DEVUELVE_CON_MIEDO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias DEVUELVE_CON_MIEDO --write`; se edita `config/estrategias.json`)
 
 La misma regla que DEVUELVE, prendida sólo si el VIX cerró arriba de 22: con miedo el empujón del cierre se devuelve; sin miedo, no.
 

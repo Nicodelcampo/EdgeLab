@@ -1,6 +1,6 @@
 # IBS_SESION — Comprar los índices a las 18:05 si el cierre quedó en el piso, y salir antes del plano
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias IBS_SESION --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias IBS_SESION --write`; se edita `config/estrategias.json`)
 
 La misma idea que IBS_US2 en una sola sesión, apta para cuentas que exigen terminar planas.
 

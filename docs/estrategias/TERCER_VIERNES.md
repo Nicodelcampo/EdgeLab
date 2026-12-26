@@ -1,6 +1,6 @@
 # TERCER_VIERNES — Vender el Nasdaq la mañana del vencimiento
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias TERCER_VIERNES --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias TERCER_VIERNES --write`; se edita `config/estrategias.json`)
 
 Las opciones se liquidan a la apertura: vende 09:31 y cierra 11:00.
 

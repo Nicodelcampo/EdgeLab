@@ -1,6 +1,6 @@
 # TESTIMONIO — Comprar el día que el jefe de la Fed declara en el Congreso
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias TESTIMONIO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias TESTIMONIO --write`; se edita `config/estrategias.json`)
 
 Prima por el evento.
 

@@ -1,6 +1,6 @@
 # SIGUE_FED — La noche siguiente a la Fed, a favor
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias SIGUE_FED --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias SIGUE_FED --write`; se edita `config/estrategias.json`)
 
 Metales y monedas siguen de noche lo que hicieron tras el comunicado.
 

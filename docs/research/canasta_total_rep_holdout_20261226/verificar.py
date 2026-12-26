@@ -29,7 +29,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex: P = [r for x in ex.map(precios, [(s, B) for s in dict.fromkeys(m for f in leer.FICHAS for m in f["mercados"])]) for r in x]
     T = pd.DataFrame(P, columns=["pata", "mercado", "ops", "distintas"]).groupby("pata")[["ops", "distintas"]].sum(); print(T.to_string()); R = dict(precios={k: [int(q) for q in v] for k, v in T.iterrows()}, ops=int(T.ops.sum()), distintas=int(T.distintas.sum()))
     if not ensayo:
-        d = pd.read_csv(leer.DIR / "DIAS_LECTURA.csv.gz"); W = json.loads((leer.DIR / "PESOS.json").read_text()); pub = json.loads((leer.DIR / "RESULTADO.json").read_text()); d = d[d.fecha // 100 >= 200602]
+        d = pd.read_csv(leer.DIR / "DIAS_LECTURA.csv.gz"); W = json.loads((leer.DIR / "PESOS.json").read_text()); pub = json.loads((leer.DIR / "RESULTADO.json").read_text()); I = json.loads((leer.DIR / "INICIO.json").read_text()); d = d[(d.fecha // 100 >= 200602) & (d.fecha // 100 >= d.pata.map(I))]
         for n, w in W.items(): s = sum(float(r.R) * w.get(r.pata, 0.0) for r in d.itertuples()); R[n] = [round(s, 2), pub[n]["NUEVOS"]["total"]]
         (leer.DIR / "VERIFICACION.json").write_text(json.dumps(R, indent=1) + "\n", encoding="utf-8")
     print({k: v for k, v in R.items() if k != "precios"})

@@ -690,7 +690,7 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Usarla como filtro de costo, no como fuente de ideas.
   - Evidencia: `docs/research/volpropia_biblioteca_20261226/EXPLORACION.md`
 - **El archivo del DAX de HistData (GRXEUR) trae el Euro Stoxx 50 entre el 15/6/2020 y el 1/12/2023** (`F-DATO-HISTDATA-DAX-ES-STOXX`, 2026-12-26, VOLUMEN_EXTREMO_EXTERNO_20261226)
-  - Efecto: 457 días de DESC con el precio de otro índice (difiere del Euro Stoxx 50 en 0,07 % de mediana). Los otros cuatro índices revisados coinciden con Yahoo.
+  - Efecto: 457 días de DESC con el precio de otro índice. Los otros cuatro coinciden con Yahoo.
   - Dónde: HistData M1, índices CFD
   - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
   - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
@@ -1300,7 +1300,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (105)
+## EN_SEGUIMIENTO (106)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1339,6 +1339,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES, NQ, YM y RTY M1 desde 2006
   - Siguiente: Peso cero; no releer ni agregar stop o filtros sobre estos datos
   - Evidencia: `docs/research/panico_rep_holdout_20261226/RESULTADO.md`, `docs/research/libro_de_razones_20261223/EXPLORACION.md`
+- **Canasta de riesgo parejo de 15 pistas de DESC que operan poco** (`F-CANASTA-15-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-26, CANASTA_TOTAL_REP_HOLDOUT_20261226)
+  - Efecto: REP y HOLDOUT juntos: Sharpe 0,46, p 0,0745; DESC 1,89; correlación media 0,048
+  - Dónde: 13 futuros CME M1 desde 2006
+  - Siguiente: Peso cero; REP y HOLDOUT gastados para las 15; no elegir patas con esta lectura
+  - Evidencia: `docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1874,12 +1879,12 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 6E 6B ZN ZB M1 y contado
   - Siguiente: Nada.
   - Evidencia: `docs/research/bonos_divisas_20261226/EXPLORACION.md`
-- **Lógica de U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con el ancho adaptado al rango de cada mercado, con zonas propias o del CFD** (`F-AREAS-LUXIMB-ADAPTADAS`, 2026-12-26, AREAS_ADAPTADAS_20261226)
-  - Efecto: 1 de 228 celdas neta positiva en 14 futuros y 5 pares CFD-futuro; bruto +0,0007 y +0,0006 rangos de sesión contra −0,0009 y −0,0020 del control; costo 0,03 a 0,04. NQ sólo positivo en 2025-26 (+0,023, 66 operaciones, t 1,2).
+- **U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con ancho adaptado a cada mercado** (`F-AREAS-LUXIMB-ADAPTADAS`, 2026-12-26, AREAS_ADAPTADAS_20261226)
+  - Efecto: 1 de 228 celdas neta positiva en 14 futuros y 5 pares CFD-futuro; bruto +0,0007 y +0,0006 rangos de sesión contra −0,0009 y −0,0020 del control; costo 0,03 a 0,04. NQ sólo positivo en 2025-26.
   - Dónde: DESC 2006-2026
   - Siguiente: U1-CRUZADO queda congelado; las zonas sólo como contexto de rupturas.
   - Evidencia: `docs/research/areas_adaptadas_20261226/EXPLORACION.md`
-- **Zonas LUX-IMB, BigTrap2, AVCL, AVZP2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
+- **Zonas, BigTrap2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
   - Efecto: Con datos de un minuto queda el 24 % del t en la otra mitad de los años; ninguna entrada genérica paga el costo; ORB_NQ y RUPTURA_PREVIA sin filtro que supere al azar. Con ticks (85 sesiones) sin veredicto
   - Dónde: 14 futuros, DESC 2006-2026
   - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia

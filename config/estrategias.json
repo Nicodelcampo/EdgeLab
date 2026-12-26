@@ -74,7 +74,7 @@
   {
    "id": "IBS_SESION",
    "nombre": "Comprar los índices a las 18:05 si el cierre quedó en el piso, y salir antes del plano",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "La misma idea que IBS_US2 en una sola sesión, apta para cuentas que exigen terminar planas.",
    "ficha": {
     "ventana": [
@@ -209,7 +209,7 @@
   {
    "id": "DEVUELVE_CON_MIEDO",
    "nombre": "Al revés del último rato de ayer, sólo con el VIX alto",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "La misma regla que DEVUELVE, prendida sólo si el VIX cerró arriba de 22: con miedo el empujón del cierre se devuelve; sin miedo, no.",
    "ficha": {
     "senal": "DEVUELVE",
@@ -242,7 +242,7 @@
   {
    "id": "ENERGIA_AL_REVES",
    "nombre": "Petróleo y gas al revés de ayer, con volatilidad alta",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Si ayer el petróleo o el gas se movió fuerte y su propia volatilidad está alta, hoy devuelve una parte de 09:31 a 15:55. Con volatilidad baja no pasa.",
    "ficha": {
     "senal": "AYER_AL_REVES",
@@ -275,7 +275,7 @@
   {
    "id": "REVERSION_DE_DIA",
    "nombre": "Al revés del día de ayer si fue exagerado",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Reversión del movimiento de la víspera, de 09:31 a 15:55.",
    "ficha": {
     "senal": "REVERSION_DE_DIA",
@@ -302,7 +302,7 @@
   {
    "id": "NOCHE_ARRIBA",
    "nombre": "Noche arriba y día abajo: comprar",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "La noche subió y el día la deshizo: compra 18:05 y sale cuando un cierre queda arriba.",
    "ficha": {
     "ventana": [
@@ -335,7 +335,7 @@
   {
    "id": "IBS_CON_MIEDO",
    "nombre": "Cierre en el piso con el VIX saltando",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando un cierre queda arriba.",
    "ficha": {
     "ventana": [
@@ -476,7 +476,7 @@
   {
    "id": "METALES_03",
    "nombre": "Metales: en contra del golpe de la reapertura (0,3)",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "La misma con un golpe más grande: menos operaciones y más ganancia por cada una.",
    "ficha": {
     "senal": "SIEMPRE",
@@ -539,7 +539,7 @@
   {
    "id": "SKEW25",
    "nombre": "Comprar cuando la protección está cara (skew de SPY)",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Inclinación de las opciones de SPY en su 20 % más alto del año.",
    "ficha": {
     "senal": "OPCIONES",
@@ -569,7 +569,7 @@
   {
    "id": "PCR30",
    "nombre": "Comprar cuando se compran muchos puts (SPY)",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Relación entre puts y calls de SPY en su 20 % más alto del año.",
    "ficha": {
     "senal": "OPCIONES",
@@ -599,7 +599,7 @@
   {
    "id": "PRIMA_QQQ",
    "nombre": "Comprar cuando las opciones del Nasdaq están caras",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Prima de volatilidad de QQQ en su 20 % más alto del año.",
    "ficha": {
     "senal": "OPCIONES",
@@ -629,7 +629,7 @@
   {
    "id": "TESTIMONIO",
    "nombre": "Comprar el día que el jefe de la Fed declara en el Congreso",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Prima por el evento.",
    "ficha": {
     "senal": "CALENDARIO_FLUJO",
@@ -660,7 +660,7 @@
   {
    "id": "SIGUE_FED",
    "nombre": "La noche siguiente a la Fed, a favor",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Metales y monedas siguen de noche lo que hicieron tras el comunicado.",
    "ficha": {
     "senal": "SIGUE_FED",
@@ -688,7 +688,7 @@
   {
    "id": "ORO_MADRUGADA",
    "nombre": "Oro: seguir lo que hizo Shanghái",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "A favor del movimiento de la sesión asiática, desde las 15:05 de Shanghái hasta las 16:30 NY.",
    "ficha": {
     "senal": "SIGUE_ASIA",
@@ -712,7 +712,7 @@
   {
    "id": "TERCER_VIERNES",
    "nombre": "Vender el Nasdaq la mañana del vencimiento",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Las opciones se liquidan a la apertura: vende 09:31 y cierra 11:00.",
    "ficha": {
     "senal": "TERCER_VIERNES",
@@ -737,7 +737,7 @@
   {
    "id": "TESOROS_FIN_MES",
    "nombre": "Comprar bonos los últimos dos días del mes",
-   "evidencia": "pista de DESC",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
    "idea": "Los fondos alargan plazo a fin de mes: compra al cierre del antepenúltimo hábil y vende al del último.",
    "ficha": {
     "senal": "HABIL_DEL_MES",

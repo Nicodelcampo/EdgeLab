@@ -1,6 +1,6 @@
 # METALES_03 — Metales: en contra del golpe de la reapertura (0,3)
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias METALES_03 --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias METALES_03 --write`; se edita `config/estrategias.json`)
 
 La misma con un golpe más grande: menos operaciones y más ganancia por cada una.
 

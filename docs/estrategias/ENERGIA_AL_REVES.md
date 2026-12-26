@@ -1,6 +1,6 @@
 # ENERGIA_AL_REVES — Petróleo y gas al revés de ayer, con volatilidad alta
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias ENERGIA_AL_REVES --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias ENERGIA_AL_REVES --write`; se edita `config/estrategias.json`)
 
 Si ayer el petróleo o el gas se movió fuerte y su propia volatilidad está alta, hoy devuelve una parte de 09:31 a 15:55. Con volatilidad baja no pasa.
 

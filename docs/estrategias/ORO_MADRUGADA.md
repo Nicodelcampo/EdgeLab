@@ -1,6 +1,6 @@
 # ORO_MADRUGADA — Oro: seguir lo que hizo Shanghái
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias ORO_MADRUGADA --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias ORO_MADRUGADA --write`; se edita `config/estrategias.json`)
 
 A favor del movimiento de la sesión asiática, desde las 15:05 de Shanghái hasta las 16:30 NY.
 

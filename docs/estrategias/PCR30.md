@@ -1,6 +1,6 @@
 # PCR30 — Comprar cuando se compran muchos puts (SPY)
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias PCR30 --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias PCR30 --write`; se edita `config/estrategias.json`)
 
 Relación entre puts y calls de SPY en su 20 % más alto del año.
 

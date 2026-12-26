@@ -1,6 +1,6 @@
 # TESOROS_FIN_MES — Comprar bonos los últimos dos días del mes
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias TESOROS_FIN_MES --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias TESOROS_FIN_MES --write`; se edita `config/estrategias.json`)
 
 Los fondos alargan plazo a fin de mes: compra al cierre del antepenúltimo hábil y vende al del último.
 

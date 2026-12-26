@@ -1,6 +1,6 @@
 # PRIMA_QQQ — Comprar cuando las opciones del Nasdaq están caras
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias PRIMA_QQQ --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias PRIMA_QQQ --write`; se edita `config/estrategias.json`)
 
 Prima de volatilidad de QQQ en su 20 % más alto del año.
 

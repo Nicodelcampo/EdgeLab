@@ -1,6 +1,6 @@
 # IBS_CON_MIEDO — Cierre en el piso con el VIX saltando
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias IBS_CON_MIEDO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye (GENERADO por `python -m edgelab estrategias IBS_CON_MIEDO --write`; se edita `config/estrategias.json`)
 
 IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando un cierre queda arriba.
 

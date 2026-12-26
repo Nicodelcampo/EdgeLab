@@ -2110,3 +2110,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-26):** PANICO_REP_HOLDOUT_20261226: PÁNICO en REP y HOLDOUT juntos: no concluye; pierde desde 2020. `panico_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** PÁNICO con stop: no se mide sobre estos datos. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** PÁNICO como etiqueta de otras reglas fuera de DESC. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** CANASTA_TOTAL_REP_HOLDOUT_20261226: Canasta de 15 reglas de baja frecuencia en REP y HOLDOUT juntos: suma, no concluye; correlación media casi cero. `canasta_total_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Canasta con otros pesos o menos patas: no se mide sobre estos datos. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Encaje de la canasta en una cuenta con sus reglas de pérdida. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
