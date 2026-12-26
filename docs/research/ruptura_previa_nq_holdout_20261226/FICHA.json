@@ -1,0 +1,37 @@
+{
+ "parametros": {},
+ "entrada": {
+  "disparador": "ruptura_rango",
+  "disparos": 2,
+  "parametros": {
+   "rangos": 15,
+   "vela": 15,
+   "salida_vwap": 2,
+   "antes": 30
+  }
+ },
+ "stop_atr": 0.15,
+ "objetivo_r": null,
+ "condicion": null,
+ "unidad": "sesion20",
+ "salida": "apertura",
+ "tolerancia": 15,
+ "relleno": "conservador",
+ "empalme": "excluye",
+ "salida_dias": null,
+ "costo": "fijo",
+ "contrato": "micro",
+ "zona": null,
+ "espera": 0,
+ "invertir": false,
+ "filtro": null,
+ "mercados": [
+  "NQ"
+ ],
+ "senal": "CONTEXTO_RUPTURA",
+ "ventana": [
+  "09:30",
+  "15:55"
+ ],
+ "id": "RUPTURA_PREVIA"
+}

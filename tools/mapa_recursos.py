@@ -57,7 +57,7 @@ def generar_markdown(root: Path | None = None) -> str:
         "| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |",
         "| `edgelab.sdk.regla_fija` | Campaña de reglas fijas: el agente escribe `operaciones()` y `correr` mide, decide (BH, placebo, costo, época, episodios) y guarda |",
         "| `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |",
-        "| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado |",
+        "| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado. Todas las firmas y cómo rotarlas: `config/propfirms/canon_cuentas.json` y `docs/cartera/CUENTAS_Y_ROTACION.md` |",
         "",
         "## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)",
         "_(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_",

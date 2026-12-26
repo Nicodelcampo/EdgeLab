@@ -13,19 +13,20 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 129 |
+| `docs` | 130 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 4 |
+| `docs/cartera` | 5 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
+| `docs/estrategias` | 27 |
 | `docs/forward` | 4 |
 | `docs/foundation` | 2 |
-| `docs/incidents` | 23 |
+| `docs/incidents` | 31 |
 | `docs/indicadores` | 1 |
 | `docs/infra` | 29 |
 | `docs/notion` | 2 |
@@ -33,8 +34,9 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2467 |
+| `docs/research` | 2618 |
 | `docs/spike_in` | 1 |
+| `docs/transferencias` | 2 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
 

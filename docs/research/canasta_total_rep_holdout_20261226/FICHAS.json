@@ -1,0 +1,592 @@
+[
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": {
+   "ibs": 0.7,
+   "tope": 5,
+   "rango": "dia"
+  },
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "NOCHE_ARRIBA",
+  "id": "NOCHE_ARRIBA"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": {
+   "ibs": 0.5,
+   "tope": 5,
+   "rango": "dia"
+  },
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "IBS_CON_MIEDO",
+  "id": "IBS_CON_MIEDO"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "IBS10",
+  "id": "IBS_SESION"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "REVERSION_DE_DIA",
+  "ventana": [
+   "09:31",
+   "15:55"
+  ],
+  "id": "REVERSION_DE_DIA"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": {
+   "senal": "MIEDO"
+  },
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "DEVUELVE",
+  "ventana": [
+   "09:31",
+   "15:55"
+  ],
+  "id": "DEVUELVE_CON_MIEDO"
+ },
+ {
+  "parametros": {
+   "columna": "skew25"
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "SKEW25"
+ },
+ {
+  "parametros": {
+   "columna": "pcr_30"
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "PCR30"
+ },
+ {
+  "parametros": {
+   "columna": "qqq_prima",
+   "memoria": "serie"
+  },
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:05",
+   "16:35"
+  ],
+  "id": "PRIMA_QQQ"
+ },
+ {
+  "parametros": {},
+  "entrada": {
+   "disparador": "golpe_contra_apertura",
+   "parametros": {
+    "atr": 0.3
+   }
+  },
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "hora",
+  "contrato": {
+   "SI": "SIL",
+   "HG": "MHG"
+  },
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "GC",
+   "SI",
+   "HG"
+  ],
+  "senal": "SIEMPRE",
+  "ventana": [
+   "18:05",
+   "02:00"
+  ],
+  "id": "METALES_03"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 0.75,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": "Asia/Shanghai",
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "GC"
+  ],
+  "senal": "SIGUE_ASIA",
+  "ventana": [
+   "15:05",
+   "16:30"
+  ],
+  "id": "ORO_MADRUGADA"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": {
+   "senal": "VOLATILIDAD_PROPIA"
+  },
+  "mercados": [
+   "CL",
+   "NG"
+  ],
+  "senal": "AYER_AL_REVES",
+  "ventana": [
+   "09:31",
+   "15:55"
+  ],
+  "id": "ENERGIA_AL_REVES"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 1.0,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "GC",
+   "SI",
+   "HG",
+   "6E",
+   "6B"
+  ],
+  "senal": "SIGUE_FED",
+  "ventana": [
+   "18:30",
+   "08:20"
+  ],
+  "id": "SIGUE_FED"
+ },
+ {
+  "parametros": {
+   "tipo": "fed_testimony",
+   "lado": 1
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "CALENDARIO_FLUJO",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "TESTIMONIO"
+ },
+ {
+  "parametros": {
+   "desde_el_final": 3
+  },
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": {
+   "tope": 2
+  },
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ZN",
+   "ZB"
+  ],
+  "senal": "HABIL_DEL_MES",
+  "ventana": [
+   "15:55",
+   "15:55"
+  ],
+  "id": "TESOROS_FIN_MES"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": true,
+  "filtro": null,
+  "mercados": [
+   "NQ"
+  ],
+  "senal": "TERCER_VIERNES",
+  "ventana": [
+   "09:31",
+   "11:00"
+  ],
+  "id": "TERCER_VIERNES"
+ },
+ {
+  "parametros": {},
+  "entrada": {
+   "disparador": "ruptura_rango",
+   "disparos": 2
+  },
+  "stop_atr": 0.4,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "NQ"
+  ],
+  "senal": "CONTEXTO_RUPTURA",
+  "ventana": [
+   "09:30",
+   "15:55"
+  ],
+  "id": "ORB_NQ",
+  "desde": 20180101
+ },
+ {
+  "parametros": {},
+  "entrada": {
+   "disparador": "ruptura_rango",
+   "disparos": 2,
+   "parametros": {
+    "rangos": 15,
+    "vela": 15,
+    "salida_vwap": 2,
+    "antes": 30
+   }
+  },
+  "stop_atr": 0.15,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "sesion20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "NQ"
+  ],
+  "senal": "CONTEXTO_RUPTURA",
+  "ventana": [
+   "09:30",
+   "15:55"
+  ],
+  "id": "RUPTURA_PREVIA",
+  "desde": 20200101
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "PANICO",
+  "id": "PANICO"
+ }
+]

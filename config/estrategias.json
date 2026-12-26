@@ -1,0 +1,850 @@
+{
+ "que_es": "Una definición por estrategia. Cambiar una regla es cambiarla acá; después `python -m edgelab estrategias ID --write`.",
+ "estrategias": [
+  {
+   "id": "IBS_US2",
+   "nombre": "Comprar Dow y Russell cuando cierran en el piso del día (futuros)",
+   "evidencia": "confirmada",
+   "idea": "El día cerró pegado al mínimo: se compra el cierre y se vende cuando un cierre queda en la mitad de arriba.",
+   "ficha": {
+    "senal": "IBS_CIERRE",
+    "parametros": {
+     "hora": "16:58",
+     "rango": "sesion"
+    },
+    "mercados": [
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "16:59",
+     "16:59"
+    ],
+    "unidad": "tr20",
+    "salida_dias": {
+     "ibs": 0.5,
+     "tope": 10,
+     "rango": "sesion"
+    }
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": null
+   },
+   "cuidados": [
+    "La regla confirmada decide y compra con el mismo cierre de las 16:59: así no se puede operar. Esta es la versión ejecutable más parecida, decide con lo visto hasta las 16:58.",
+    "El número confirmado (+0,125) es por día activo y no por operación: no se compara con el neto de acá.",
+    "La lectura que la confirmó contaba sólo las que salían antes del fin del bloque o del cambio de contrato, que son las ganadoras: está inflada y falta remedirla (docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md)."
+   ]
+  },
+  {
+   "id": "IBS_US2_1555",
+   "nombre": "La misma, a las 15:55 (para ETF)",
+   "evidencia": "otra regla que la confirmada",
+   "idea": "Con ETF no se puede comprar a las 16:59: la bolsa cierra a las 16:00. Decide a las 15:55 con el rango de la sesión hasta esa hora.",
+   "ficha": {
+    "senal": "IBS_CIERRE",
+    "parametros": {
+     "hora": "15:55",
+     "rango": "sesion"
+    },
+    "mercados": [
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "15:56",
+     "15:56"
+    ],
+    "unidad": "tr20",
+    "salida_dias": {
+     "ibs": 0.5,
+     "tope": 10,
+     "rango": "sesion"
+    }
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": null
+   },
+   "cuidados": [
+    "No es la regla que se confirmó: comparte la idea, pero en DESC rinde menos y con menos prueba.",
+    "Medida con futuros; el ETF además tiene rango sólo desde las 09:30."
+   ]
+  },
+  {
+   "id": "IBS_SESION",
+   "nombre": "Comprar los índices a las 18:05 si el cierre quedó en el piso, y salir antes del plano",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "La misma idea que IBS_US2 en una sola sesión, apta para cuentas que exigen terminar planas.",
+   "ficha": {
+    "ventana": [
+     "18:05",
+     "15:55"
+    ],
+    "senal": "IBS10",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "stop_atr": 1.5
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/s2i_caida_previa_rep_20261220"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias."
+   ]
+  },
+  {
+   "id": "PRE_FOMC",
+   "nombre": "Comprar la víspera de la decisión de la Fed",
+   "evidencia": "pista de DESC",
+   "idea": "Los índices suben en las horas previas al comunicado. Sale 13:55, antes de las 14:00.",
+   "ficha": {
+    "senal": "PRE_FOMC",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM"
+    ],
+    "ventana": [
+     "18:30",
+     "13:55"
+    ],
+    "stop_atr": 1.5
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": null
+   },
+   "cuidados": [
+    "Con el calendario corregido perdió fuerza: pocas fechas por año."
+   ]
+  },
+  {
+   "id": "C2VZ",
+   "nombre": "Comprar la noche cuando el miedo está caro (C2VZ_GLOBEX)",
+   "evidencia": "pista de DESC",
+   "idea": "Volatilidad implícita cara contra la realizada: se compra 18:05 y se sale 09:25.",
+   "ficha": {
+    "senal": "C2_VZ",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "18:05",
+     "09:25"
+    ],
+    "stop_atr": 0.5
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": null
+   },
+   "cuidados": [
+    "El costo se come casi todo lo que gana en bruto."
+   ]
+  },
+  {
+   "id": "PANICO",
+   "nombre": "Comprar cuando coinciden la caída y el miedo caro",
+   "evidencia": "no concluye en REP y HOLDOUT juntos (ya gastados); pierde ahí desde 2020",
+   "idea": "Tres o más razones de caída y dos o más de miedo al cierre: compra 18:05 y sale 15:55.",
+   "ficha": {
+    "ventana": [
+     "18:05",
+     "15:55"
+    ],
+    "senal": "PANICO",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": 0.2104,
+    "fuente": "docs/research/remedir_rango_intradia_20261225"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.",
+    "2022 y 2023 pierde."
+   ]
+  },
+  {
+   "id": "DEVUELVE",
+   "nombre": "Al revés del movimiento del último rato de ayer",
+   "evidencia": "pista de DESC",
+   "idea": "Lo que el índice corrió antes del cierre se devuelve al día siguiente, de 09:31 a 15:55.",
+   "ficha": {
+    "senal": "DEVUELVE",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": 0.0791,
+    "fuente": "docs/research/remedir_rango_intradia_20261225"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias."
+   ]
+  },
+  {
+   "id": "DEVUELVE_CON_MIEDO",
+   "nombre": "Al revés del último rato de ayer, sólo con el VIX alto",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "La misma regla que DEVUELVE, prendida sólo si el VIX cerró arriba de 22: con miedo el empujón del cierre se devuelve; sin miedo, no.",
+   "ficha": {
+    "senal": "DEVUELVE",
+    "filtro": {
+     "senal": "MIEDO"
+    },
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/miedo_y_meseta_20261225"
+   },
+   "cuidados": [
+    "Reemplaza a DEVUELVE, no se suma: son las mismas operaciones filtradas.",
+    "Incluye las de REVERSION_DE_DIA con miedo.",
+    "Las compras hacen casi toda la ganancia; las ventas solas no llegan a t 1.",
+    "Opera en rachas: hay años con una o dos señales."
+   ]
+  },
+  {
+   "id": "ENERGIA_AL_REVES",
+   "nombre": "Petróleo y gas al revés de ayer, con volatilidad alta",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Si ayer el petróleo o el gas se movió fuerte y su propia volatilidad está alta, hoy devuelve una parte de 09:31 a 15:55. Con volatilidad baja no pasa.",
+   "ficha": {
+    "senal": "AYER_AL_REVES",
+    "filtro": {
+     "senal": "VOLATILIDAD_PROPIA"
+    },
+    "mercados": [
+     "CL",
+     "NG"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "sesion20"
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/miedo_busqueda_20261226"
+   },
+   "cuidados": [
+    "Salió de un mapa de 7.680 celdas: lo esperable es cerca de +0,01, no lo medido.",
+    "No se confirmó en gasolina; Brent se mueve igual que el petróleo y no cuenta como prueba.",
+    "Un solo día (9/3/2026) hace el 20 % de la ganancia.",
+    "Hasta 2013 no ganaba.",
+    "El stop no tiene un valor claramente mejor; sin stop, el peor día perdió 2 rangos medios.",
+    "El micro del gas no tiene costo medido: el gas está calculado con el contrato grande."
+   ]
+  },
+  {
+   "id": "REVERSION_DE_DIA",
+   "nombre": "Al revés del día de ayer si fue exagerado",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Reversión del movimiento de la víspera, de 09:31 a 15:55.",
+   "ficha": {
+    "senal": "REVERSION_DE_DIA",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "tr20"
+   },
+   "publicado": {
+    "neto": 0.1974,
+    "fuente": "docs/research/remedir_rango_intradia_20261225"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias."
+   ]
+  },
+  {
+   "id": "NOCHE_ARRIBA",
+   "nombre": "Noche arriba y día abajo: comprar",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "La noche subió y el día la deshizo: compra 18:05 y sale cuando un cierre queda arriba.",
+   "ficha": {
+    "ventana": [
+     "18:05",
+     "15:55"
+    ],
+    "senal": "NOCHE_ARRIBA",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "unidad": "tr20",
+    "salida_dias": {
+     "ibs": 0.7,
+     "tope": 5,
+     "rango": "dia"
+    }
+   },
+   "publicado": {
+    "neto": 0.275,
+    "fuente": "docs/research/swing_y_canastas_20261223"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.",
+    "Lo publicado incluye EMD."
+   ]
+  },
+  {
+   "id": "NOCHE_ARRIBA_CON_MIEDO",
+   "nombre": "Noche arriba y día abajo, sólo con el VIX sobre su media",
+   "evidencia": "no concluye: REP y HOLDOUT juntos +0,194 R por día (p 0,12), con +0,601 en REP y −0,003 en HOLDOUT; el filtro de VIX se eligió mirando DESC",
+   "idea": "La misma regla que NOCHE_ARRIBA, prendida sólo si el VIX cerró en su media de 10 o arriba: compra 18:05 y sale cuando un cierre queda arriba.",
+   "ficha": {
+    "ventana": [
+     "18:05",
+     "15:55"
+    ],
+    "senal": "NOCHE_ARRIBA_CON_MIEDO",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "unidad": "tr20",
+    "salida_dias": {
+     "ibs": 0.7,
+     "tope": 5,
+     "rango": "dia"
+    }
+   },
+   "publicado": {
+    "neto": 0.387,
+    "fuente": "docs/research/ibs_miedo_noche_arriba_20261226"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.",
+    "Es NOCHE_ARRIBA con menos días: no sumarlas. REP y HOLDOUT ya se gastaron, con y sin filtro.",
+    "En EMD el filtro no mejora."
+   ]
+  },
+  {
+   "id": "IBS_CON_MIEDO",
+   "nombre": "Cierre en el piso con el VIX saltando",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando un cierre queda arriba.",
+   "ficha": {
+    "ventana": [
+     "18:05",
+     "15:55"
+    ],
+    "senal": "IBS_CON_MIEDO",
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "unidad": "sesion20",
+    "salida_dias": {
+     "ibs": 0.5,
+     "tope": 5,
+     "rango": "dia"
+    }
+   },
+   "publicado": {
+    "neto": 0.2297,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.",
+    "Lo publicado incluye EMD.",
+    "En SPY, DIA y QQQ 1993-2005 no gana (-0,04). Salir con IBS 0,7 en vez de 0,5 da más en DESC; no se cambió porque se eligió mirando."
+   ]
+  },
+  {
+   "id": "ORB_NQ",
+   "nombre": "Ruptura del rango de apertura del Nasdaq con contexto",
+   "evidencia": "a favor en HOLDOUT, al borde en REP (ya gastados)",
+   "idea": "Romper el rango de 15 o 60 minutos sólo cuando acompañan dos de tres contextos.",
+   "ficha": {
+    "senal": "CONTEXTO_RUPTURA",
+    "mercados": [
+     "NQ"
+    ],
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "unidad": "sesion20",
+    "stop_atr": 0.4,
+    "contrato": "mini",
+    "entrada": {
+     "disparador": "ruptura_rango",
+     "disparos": 2
+    }
+   },
+   "publicado": {
+    "neto": 0.1274,
+    "fuente": "docs/research/orb_contexto_nq_rep_20261223"
+   },
+   "cuidados": [
+    "El REP publicado se midió con un minuto corrido (rango desde 09:31): `docs/incidents/RELOJ_M1_NT8_INICIO_2026-12-25.md`. Acá va con el reloj real.",
+    "Costo de contrato entero: con micros gana algo menos.",
+    "Desde 2025, fuera de DESC, casi no gana: va a papel antes que a una cuenta."
+   ],
+   "desde": 20180101
+  },
+  {
+   "id": "RUPTURA_PREVIA",
+   "nombre": "Ruptura del rango de los minutos previos a la apertura del Nasdaq",
+   "evidencia": "a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025",
+   "idea": "El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos de tres contextos y con stop corto.",
+   "ficha": {
+    "senal": "CONTEXTO_RUPTURA",
+    "mercados": [
+     "NQ"
+    ],
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "unidad": "sesion20",
+    "stop_atr": 0.15,
+    "entrada": {
+     "disparador": "ruptura_rango",
+     "disparos": 2,
+     "parametros": {
+      "rangos": 15,
+      "vela": 15,
+      "salida_vwap": 2,
+      "antes": 30
+     }
+    }
+   },
+   "publicado": {
+    "neto": 0.386,
+    "fuente": "docs/research/ruptura_previa_20261225"
+   },
+   "cuidados": [
+    "Antes de 2020 pierde neta: el costo se comía la ventaja. El número es de 2020 en adelante y esa fecha se eligió mirando.",
+    "Gana pocas veces y con stop corto: el deslizamiento en la apertura no está medido.",
+    "Desde 2025 rinde menos de la mitad y casi toda la ganancia son tres días: va a papel antes que a una cuenta."
+   ],
+   "desde": 20200101
+  },
+  {
+   "id": "METALES_02",
+   "nombre": "Metales: en contra del golpe de la reapertura (0,2)",
+   "evidencia": "pista de DESC",
+   "idea": "Entre 18:06 y 20:00 el precio se aparta del de 18:05: entra en contra y sale 02:00.",
+   "ficha": {
+    "senal": "SIEMPRE",
+    "mercados": [
+     "GC",
+     "SI",
+     "HG"
+    ],
+    "ventana": [
+     "18:05",
+     "02:00"
+    ],
+    "unidad": "sesion20",
+    "costo": "hora",
+    "contrato": {
+     "SI": "SIL",
+     "HG": "MHG"
+    },
+    "entrada": {
+     "disparador": "golpe_contra_apertura",
+     "parametros": {
+      "atr": 0.2
+     }
+    }
+   },
+   "publicado": {
+    "neto": 0.027,
+    "fuente": "docs/research/metales_reapertura_maximizar_20261225"
+   },
+   "cuidados": [
+    "El oro solo casi no gana; la plata concentra casi todo en 2026."
+   ]
+  },
+  {
+   "id": "METALES_03",
+   "nombre": "Metales: en contra del golpe de la reapertura (0,3)",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "La misma con un golpe más grande: menos operaciones y más ganancia por cada una.",
+   "ficha": {
+    "senal": "SIEMPRE",
+    "mercados": [
+     "GC",
+     "SI",
+     "HG"
+    ],
+    "ventana": [
+     "18:05",
+     "02:00"
+    ],
+    "unidad": "sesion20",
+    "costo": "hora",
+    "contrato": {
+     "SI": "SIL",
+     "HG": "MHG"
+    },
+    "entrada": {
+     "disparador": "golpe_contra_apertura",
+     "parametros": {
+      "atr": 0.3
+     }
+    }
+   },
+   "publicado": {
+    "neto": 0.078,
+    "fuente": "docs/research/metales_reapertura_maximizar_20261225"
+   },
+   "cuidados": [
+    "El oro solo casi no gana; la plata concentra casi todo en 2026."
+   ]
+  },
+  {
+   "id": "YEN_PAGO",
+   "nombre": "Comprar yenes después del pago de los importadores",
+   "evidencia": "pista de DESC",
+   "idea": "Los importadores japoneses compran dólares en el fix de Tokio; después el yen se recupera.",
+   "ficha": {
+    "senal": "PAGO_JAPON",
+    "parametros": {
+     "bancos": true
+    },
+    "stop_atr": 0.5,
+    "mercados": [
+     "6J"
+    ],
+    "ventana": [
+     "09:55",
+     "02:00"
+    ],
+    "zona": "Asia/Tokyo",
+    "unidad": "tr20",
+    "costo": "hora"
+   },
+   "publicado": {
+    "neto": 0.184,
+    "fuente": "docs/research/yen_mejorar_20261226"
+   },
+   "cuidados": [
+    "La R es el stop: medio rango medio de 20 sesiones. +0,184 R son +0,092 rangos.",
+    "Desde 2020 rinde menos (+0,072 rangos netos): necesita varias patas al lado.",
+    "REP leído el 2026-12-26: +0,131 R, p 0,12. Suma, pero no concluye; no se ajusta mirando REP. HOLDOUT sin leer."
+   ]
+  },
+  {
+   "id": "SKEW25",
+   "nombre": "Comprar cuando la protección está cara (skew de SPY)",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Inclinación de las opciones de SPY en su 20 % más alto del año.",
+   "ficha": {
+    "senal": "OPCIONES",
+    "parametros": {
+     "columna": "skew25"
+    },
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "stop_atr": 1.5,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ]
+   },
+   "publicado": {
+    "neto": 0.092,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "Necesita el dato diario de opciones: en vivo hoy no hay quien lo traiga."
+   ]
+  },
+  {
+   "id": "PCR30",
+   "nombre": "Comprar cuando se compran muchos puts (SPY)",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Relación entre puts y calls de SPY en su 20 % más alto del año.",
+   "ficha": {
+    "senal": "OPCIONES",
+    "parametros": {
+     "columna": "pcr_30"
+    },
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "stop_atr": 1.5,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ]
+   },
+   "publicado": {
+    "neto": 0.049,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "Necesita el dato diario de opciones: en vivo hoy no hay quien lo traiga."
+   ]
+  },
+  {
+   "id": "PRIMA_QQQ",
+   "nombre": "Comprar cuando las opciones del Nasdaq están caras",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Prima de volatilidad de QQQ en su 20 % más alto del año.",
+   "ficha": {
+    "senal": "OPCIONES",
+    "parametros": {
+     "columna": "qqq_prima",
+     "memoria": "serie"
+    },
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "ventana": [
+     "18:05",
+     "16:35"
+    ]
+   },
+   "publicado": {
+    "neto": 0.11,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "Necesita el dato diario de opciones: en vivo hoy no hay quien lo traiga."
+   ]
+  },
+  {
+   "id": "TESTIMONIO",
+   "nombre": "Comprar el día que el jefe de la Fed declara en el Congreso",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Prima por el evento.",
+   "ficha": {
+    "senal": "CALENDARIO_FLUJO",
+    "parametros": {
+     "tipo": "fed_testimony",
+     "lado": 1
+    },
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "stop_atr": 1.5,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ]
+   },
+   "publicado": {
+    "neto": 0.113,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "Son 37 días en total."
+   ]
+  },
+  {
+   "id": "SIGUE_FED",
+   "nombre": "La noche siguiente a la Fed, a favor",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Metales y monedas siguen de noche lo que hicieron tras el comunicado.",
+   "ficha": {
+    "senal": "SIGUE_FED",
+    "mercados": [
+     "GC",
+     "SI",
+     "HG",
+     "6E",
+     "6B"
+    ],
+    "ventana": [
+     "18:30",
+     "08:20"
+    ],
+    "stop_atr": 1.0
+   },
+   "publicado": {
+    "neto": 0.141,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": [
+    "En las monedas casi no gana."
+   ]
+  },
+  {
+   "id": "ORO_MADRUGADA",
+   "nombre": "Oro: seguir lo que hizo Shanghái",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "A favor del movimiento de la sesión asiática, desde las 15:05 de Shanghái hasta las 16:30 NY.",
+   "ficha": {
+    "senal": "SIGUE_ASIA",
+    "mercados": [
+     "GC"
+    ],
+    "ventana": [
+     "15:05",
+     "16:30"
+    ],
+    "zona": "Asia/Shanghai",
+    "unidad": "sesion20",
+    "stop_atr": 0.75
+   },
+   "publicado": {
+    "neto": 0.0646,
+    "fuente": "docs/research/remedir_rango_sesion_20261225"
+   },
+   "cuidados": []
+  },
+  {
+   "id": "TERCER_VIERNES",
+   "nombre": "Vender el Nasdaq la mañana del vencimiento",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Las opciones se liquidan a la apertura: vende 09:31 y cierra 11:00.",
+   "ficha": {
+    "senal": "TERCER_VIERNES",
+    "mercados": [
+     "NQ"
+    ],
+    "ventana": [
+     "09:31",
+     "11:00"
+    ],
+    "unidad": "tr20",
+    "invertir": true
+   },
+   "publicado": {
+    "neto": 0.06,
+    "fuente": "docs/research/remedir_rango_intradia_20261225"
+   },
+   "cuidados": [
+    "Una operación por mes."
+   ]
+  },
+  {
+   "id": "TESOROS_FIN_MES",
+   "nombre": "Comprar bonos los últimos dos días del mes",
+   "evidencia": "pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye",
+   "idea": "Los fondos alargan plazo a fin de mes: compra al cierre del antepenúltimo hábil y vende al del último.",
+   "ficha": {
+    "senal": "HABIL_DEL_MES",
+    "parametros": {
+     "desde_el_final": 3
+    },
+    "mercados": [
+     "ZN",
+     "ZB"
+    ],
+    "ventana": [
+     "15:55",
+     "15:55"
+    ],
+    "unidad": "tr20",
+    "salida_dias": {
+     "tope": 2
+    }
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/cartera/EDGES_PROBABLES.md"
+   },
+   "cuidados": []
+  }
+ ],
+ "por_codigo": [
+  {
+   "id": "TEMPORADA_INTL4",
+   "codigo": "edgelab/live_swing/",
+   "estado": "confirmada; los datos para rehacerla están en la PC"
+  },
+  {
+   "id": "CRIPTO_COMBO",
+   "codigo": "edgelab/live_swing/",
+   "estado": "confirmada; cartera de criptos, no entra en una ficha"
+  },
+  {
+   "id": "CARRIL2",
+   "codigo": "tools/forward_mensual.py",
+   "estado": "operativa por probabilidad; no auditada acá"
+  },
+  {
+   "id": "PRIMAS_CANASTA",
+   "codigo": "tools/forward_mensual.py",
+   "estado": "operativa por probabilidad; no auditada acá"
+  },
+  {
+   "id": "IBS_RETROCESO",
+   "codigo": "tools/ibs_retroceso_ejecucion_20261219.py",
+   "estado": "pista +0,286; el límite vence 12:00 y la ficha todavía no lo sabe hacer"
+  }
+ ],
+ "afuera": [
+  {
+   "id": "Módulos T, R, Z, A20 y V",
+   "motivo": "son código con licencia de terceros: no se copian ni se portan."
+  },
+  {
+   "id": "Banda de ruido NQ",
+   "motivo": "en REP dio cero."
+  },
+  {
+   "id": "Gas, minutas de la Fed, temporada europea",
+   "motivo": "se cayeron o achicaron al corregir el rango medio."
+  }
+ ]
+}

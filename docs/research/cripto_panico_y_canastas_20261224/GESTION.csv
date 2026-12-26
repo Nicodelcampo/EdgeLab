@@ -1,0 +1,16 @@
+regla,sharpe,sin_2026,suma_pct,peor_dia,caida_a_15_vol,cinco_mejores,exposicion,rotacion_dia,correl,p_no_mejora,placebo_media,p_placebo
+base,1.29,0.59,77.7,-7.7,-15.1,0.45,0.77,0.27,1.0,1.0,,
+E1 volatilidad pareja (30 días),1.29,0.65,66.5,-4.8,-19.7,0.37,0.69,0.26,0.94,0.442,1.21,0.38
+E2 mitad si perdió en 60 días,1.42,0.73,79.9,-7.7,-12.3,0.44,0.67,0.27,0.98,0.257,1.19,0.125
+E3 mitad si las monedas se mueven parejo,1.36,0.66,77.3,-7.7,-15.2,0.46,0.68,0.28,0.98,0.347,1.22,0.085
+E4 mitad con BTC bajo su media de 100 días,1.42,0.87,75.8,-7.7,-14.9,0.41,0.64,0.25,0.97,0.215,1.23,0.07
+E5 mitad con BTC más volátil que su mediana,1.35,0.69,62.2,-7.7,-18.2,0.41,0.6,0.23,0.94,0.372,1.21,0.23
+E6 mitad 5 días tras perder 5 % en 5 días,1.36,0.7,80.4,-7.7,-13.3,0.44,0.75,0.27,0.99,0.269,1.27,0.06
+M1 cortar la moneda que pierde 15 %,1.52,0.6,80.6,-7.0,-13.9,0.44,0.61,0.25,0.94,0.183,1.35,0.25
+M2 cobrar la moneda que gana 30 %,0.17,0.28,6.2,-4.8,-19.1,2.09,0.56,0.24,0.64,0.933,0.4,0.9
+M3 no vender lo que subió 20 % en un día,0.96,0.31,53.3,-7.5,-14.3,0.63,0.7,0.26,0.96,0.886,0.95,0.475
+M4 no comprar lo que subió 50 % en 3 días,0.79,0.3,37.0,-7.5,-18.4,0.47,0.71,0.26,0.83,0.965,0.88,0.65
+C1 beta cero contra BTC,1.25,0.53,75.3,-7.7,-14.3,0.47,0.82,0.3,0.98,0.686,,
+C2 beta cero contra BTC y ETH,1.22,0.48,74.1,-7.7,-15.2,0.48,0.81,0.29,0.97,0.753,,
+"C3 sólo compras, cubiertas con BTC y ETH",0.51,0.01,29.0,-8.6,-15.4,1.1,0.65,0.15,0.71,0.957,,
+"C4 sólo ventas, cubiertas con BTC y ETH",0.98,0.56,44.6,-5.0,-15.0,0.43,0.67,0.16,0.44,0.644,,

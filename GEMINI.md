@@ -16,20 +16,21 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 |---|---|---|
 | Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
 | Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
-| Antes | `buscar "<idea>"` y una frase con el mecanismo | pre-registro, `potencia`, `bloquear`, `puerta` |
+| Antes | `buscar "<idea>"` y una frase: quién está obligado a operar a esa hora | pre-registro, `potencia`, `bloquear`, `puerta` |
 | Medir | muchas variantes por corrida, con `python -m edgelab explorar <lote>` (fichas, sin código nuevo) o, si no entra en una ficha, `regla_fija.medir` / `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
 | Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
 | Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
 
 - **Explorar no lleva** pre-registro, actas, tabla de guardas ni cierre completo. Tampoco permite decir «confirmado»: lo que sale es una pista.
 - **Pasa a confirmar** lo que en DESC gana neto, le gana a su placebo, se sostiene en más de un período o mercado y tiene potencia razonable. Si no tiene potencia, se junta con su familia o va a papel; no se gasta la lectura.
+- **Primero una variante, después la grilla:** si su bruto no cubre el costo, se corta; `explorar` lo hace solo (`--todo` lo saltea). Manda el bruto sobre el costo, no el t. Lo más rendidor: flujos obligados y hechos raros que duran horas; lo menos: pulir lo que ya hay o llevarlo a otro mercado (`docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`).
 - **Una idea floja no se remata con más controles:** se anota en una línea y se pasa a la siguiente. Una variante buena se indaga antes de descartarla.
 - Los protocolos largos (`docs/research/LEER_ANTES_DE_CADA_CORRIDA.md`, `CADENA_DE_CORRIDA.md`, guardas K) valen para CONFIRMAR. Si chocan con esta sección, manda esta sección.
 
 ## 3. Lo que nunca se saltea, en ningún carril
 Son pocas y evitan casi todos los falsos positivos:
 1. **Nada de futuro:** cada decisión usa sólo velas ya cerradas y datos ya publicados a esa hora.
-2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar.
+2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar; sus precios entran sólo como pasado del indicador (`senales.cargar_con_pasado`).
 3. **Costos reales:** bruto y neto juntos, sólo con `edgelab/costos.py`.
 4. **Contra qué se compara:** siempre un placebo o control con la misma exposición.
 5. **Contar lo que se miró:** el mejor de 200 no se presenta como si fuera el único.
@@ -45,6 +46,9 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
+- **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.
+- `estrategias [ID] --write`: rehace y audita las que muestran ventaja (`config/estrategias.json` → `docs/estrategias/`). `paridad ID archivo.csv`: antes de usar una versión de NT8. Una regla escrita en un documento no se da por buena: se contrasta con el código que dio el número.
+- `aporte <lote|ID>`: ¿suma una apuesta o es más de lo mismo? Se juzga la familia entera, no la mejor variante. Obligatorio antes de sumar algo a una canasta.
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.
 - Datos, indicadores, estadística y evaluación salen de `edgelab.sdk`. Grillas y eventos, de `tools/tablas.py`. Lista completa: `python -m edgelab --help`.
 

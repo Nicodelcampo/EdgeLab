@@ -1,0 +1,72 @@
+[
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": {
+   "ibs": 0.7,
+   "tope": 5,
+   "rango": "dia"
+  },
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "NOCHE_ARRIBA_CON_MIEDO",
+  "id": "NOCHE_ARRIBA_CON_MIEDO"
+ },
+ {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": {
+   "ibs": 0.7,
+   "tope": 5,
+   "rango": "dia"
+  },
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "NOCHE_ARRIBA",
+  "id": "NOCHE_ARRIBA"
+ }
+]

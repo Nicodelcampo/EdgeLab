@@ -3,10 +3,13 @@
 Cada disparador recibe la sesión completa ya orientada al lado de la operación (para una venta, los precios cambian de signo) y devuelve
 (D, S): D[i, j] es verdadero si la condición se cumple con la vela j cerrada y S[i, j] es el nivel de stop estructural de ese momento.
 Se entra en la apertura de la vela siguiente. Nada usa velas posteriores a j (`tests/test_disparadores.py` lo comprueba para todos).
-Para sumar uno: una función y una línea en `DISPARADORES`."""
+Para sumar uno: una función y una línea en `DISPARADORES`.
+
+`DOS_LADOS`: disparadores que eligen el lado al dispararse (ruptura de un rango, devolución de un golpe). Reciben la sesión sin orientar y devuelven
+(D, X): D[i, j] = 1 compra, -1 vende, 0 nada con la vela j cerrada; X[i, j] = 1 o -1 pide cerrar lo que vaya en contra de ese signo, en la apertura siguiente."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable
 
 import numpy as np
@@ -129,7 +132,7 @@ DISPARADORES: dict[str, Callable[..., tuple[np.ndarray, np.ndarray]]] = dict(ret
 def ejecutar(D: np.ndarray, S: np.ndarray, O: np.ndarray, L: np.ndarray, H: np.ndarray, u: np.ndarray, i0: int, hasta: int, fin: np.ndarray, px: np.ndarray, valida: np.ndarray,
              stop_atr: float, estructural: bool, objetivo: float, tope: int, riesgo_min: float, riesgo_max: float, enfriamiento: int = 0) -> np.ndarray:
     """Disparos sucesivos por sesión, uno a la vez, hasta `tope`: filas (sesión, entrada, salida, precio de entrada, de salida, riesgo, toca, mínimo).
-    El stop con hueco sale en la apertura; si una vela toca stop y objetivo, cuenta el stop; el objetivo exige atravesarlo."""
+    Tocar el precio justo cuenta como tocarlo: el margen de 1e-9 R es por el redondeo. El stop con hueco sale en la apertura; si una vela toca stop y objetivo, cuenta el stop; el objetivo exige atravesarlo."""
     out = []
     for i in range(D.shape[0]):
         if not valida[i]: continue
@@ -147,7 +150,71 @@ def ejecutar(D: np.ndarray, S: np.ndarray, O: np.ndarray, L: np.ndarray, H: np.n
             for m in range(e, fin[i]):
                 if not np.isfinite(L[i, m]): continue
                 peor = min(peor, L[i, m])
-                if hay_stop and L[i, m] <= sp: sale = min(sp, O[i, m]) if m > e else sp; x = m; toca = 1.0; break
-                if objetivo > 0 and H[i, m] > tp: sale = tp; x = m; break
+                if hay_stop and L[i, m] <= sp + 1e-9 * riesgo: sale = min(sp, O[i, m]) if m > e else sp; x = m; toca = 1.0; break
+                if objetivo > 0 and H[i, m] > tp + 1e-9 * riesgo: sale = tp; x = m; break
             out.append((float(i), float(e), float(x), pe, sale, riesgo, toca, peor)); k += 1; j = max(x + enfriamiento, j + 1)
     return np.array(out) if out else np.empty((0, 8))
+
+
+def ruptura_rango(s: Sesion, rangos: tuple[int, ...] | int = (15, 60), vela: int = 5, hasta: int = 330, salida_vwap: int = 2, antes: int = 0, veces: int = 1):
+    """Primer cierre de `vela` minutos fuera del rango de los primeros `rangos` minutos de la ventana: uno por rango y sólo si llega antes de `hasta` minutos.
+    Pide salir con `salida_vwap` cierres seguidos del otro lado del VWAP de la ventana (0 = nunca). `antes`: el rango arranca esos minutos antes de la ventana y
+    una ruptura ya hecha al abrirla se opera con su primera vela. `veces`: rupturas nuevas que se toman por rango (hay que volver adentro o cruzar al otro lado)."""
+    if antes < 0 or antes % vela or antes > s.i0: raise ValueError("`antes` tiene que ser múltiplo de `vela` y caber en la sesión")
+    if antes: s, abre = replace(s, i0=s.i0 - antes), s.i0
+    else: abre = s.i0
+    n, w = s.C.shape; k = (w - s.i0) // vela; D, X = np.zeros((n, w), np.int8), np.zeros((n, w), np.int8); b = slice(s.i0, s.i0 + k * vela)
+    q = lambda A: A[:, b].reshape(n, k, vela); lle = _llenar(s.C); c = lle[:, s.i0 + vela - 1:s.i0 + k * vela:vela]; h = np.fmax(np.where(np.isfinite(q(s.H)), q(s.H), -np.inf).max(2), c); l = np.fmin(np.where(np.isfinite(q(s.L)), q(s.L), np.inf).min(2), c)
+    col = s.i0 + vela * (np.arange(k) + 1) - 1
+    for r in np.atleast_1d(rangos):
+        m = int(r) // vela
+        if m >= k: continue
+        alto, bajo = h[:, :m].max(1)[:, None], l[:, :m].min(1)[:, None]; f = np.where(c > alto, 1, np.where(c < bajo, -1, 0)); f[:, :m] = 0
+        f[:, col < abre - 1] = 0; f[:, (antes + hasta) // vela:] = 0; nueva = f != 0; nueva[:, 1:] &= f[:, 1:] != f[:, :-1]; nueva &= np.cumsum(nueva, 1) <= veces
+        i, j = np.nonzero(nueva); D[i, np.maximum(col[j], abre)] = f[i, j]
+    if salida_vwap:
+        v = np.nansum(q(s.V), 2)
+        with np.errstate(invalid="ignore"): y = np.sign(c - np.cumsum((h + l + c) / 3 * v, 1) / np.maximum(np.cumsum(v, 1), 1))
+        z = y.copy()
+        for a in range(1, salida_vwap): z[:, a:] = np.where(y[:, :-a] == z[:, a:], z[:, a:], 0); z[:, :a] = 0
+        X[:, col] = np.nan_to_num(z).astype(np.int8)
+    return D, X
+
+
+def golpe_contra_apertura(s: Sesion, atr: float = 0.2, hasta: int = 115, espera_apertura: int = 5):
+    """El precio se aleja `atr` unidades de la primera apertura de la ventana: se opera de vuelta. Sólo el primer golpe; si una vela pasa los dos lados, no opera."""
+    n, w = s.O.shape; D = np.zeros((n, w), np.int8); W = np.isfinite(s.O[:, s.i0:s.i0 + espera_apertura]); a = np.where(W.any(1), W.argmax(1), w); fila = np.arange(n); p = np.where(W.any(1), s.O[fila, np.minimum(s.i0 + a, w - 1)], np.nan)
+    j = np.arange(w)[None, :]; en = (j > (s.i0 + a)[:, None]) & (j < s.i0 + hasta); d = (atr * s.u)[:, None]
+    with np.errstate(invalid="ignore"): x = np.where(en, (s.L < p[:, None] - d).astype(int) + 2 * (s.H > p[:, None] + d), 0)
+    k = (x != 0).argmax(1); y = x[fila, k]; i = np.flatnonzero((y == 1) | (y == 2)); D[i, k[i]] = np.where(y[i] == 1, 1, -1); return D, np.zeros_like(D)
+
+
+DOS_LADOS: dict[str, Callable[..., tuple[np.ndarray, np.ndarray]]] = dict(ruptura_rango=ruptura_rango, golpe_contra_apertura=golpe_contra_apertura)
+
+
+@njit(cache=True)
+def ejecutar_dos_lados(D: np.ndarray, X: np.ndarray, O: np.ndarray, H: np.ndarray, L: np.ndarray, u: np.ndarray, i0: int, hasta: int, fin: np.ndarray, px: np.ndarray, valida: np.ndarray,
+                       stop_atr: float, objetivo: float, tope: int, espera: int = 0) -> np.ndarray:
+    """Una posición por vez, hasta `tope` por sesión: filas (sesión, entrada, salida, lado, precio de entrada, de salida, riesgo, toca, peor precio).
+    Mismas reglas que `ejecutar`: stop con hueco en la apertura, stop antes que objetivo, el objetivo exige atravesarlo. `espera`: minutos de demora al entrar."""
+    out = []
+    for i in range(D.shape[0]):
+        if not valida[i]: continue
+        j, k = i0, 0
+        while j < min(hasta, fin[i]) and k < tope:
+            if D[i, j] == 0: j += 1; continue
+            g = float(D[i, j]); e = j + 1 + espera
+            while e < fin[i] and not np.isfinite(O[i, e]): e += 1
+            if e >= fin[i] or e > j + espera + 15: j += 1; continue
+            pe = O[i, e]; riesgo = (stop_atr if stop_atr > 0 else 1.0) * u[i]; sp, tp = pe - g * riesgo, pe + g * objetivo * riesgo
+            sale, x, toca, peor, abierto, pide = px[i], fin[i], 0.0, pe, True, False
+            for m in range(e, fin[i]):
+                if m > e and X[i, m - 1] == -g: pide = True
+                if not np.isfinite(L[i, m]): continue
+                if pide: sale = O[i, m]; x = m; break
+                a, f = (L[i, m], H[i, m]) if g > 0 else (H[i, m], L[i, m])
+                if g * (a - peor) < 0: peor = a
+                if stop_atr > 0 and g * (a - sp) <= 1e-9 * riesgo: sale = O[i, m] if m > e and g * (O[i, m] - sp) < 0 else sp; x = m; toca = 1.0; abierto = False; break
+                if objetivo > 0 and g * (f - tp) > 1e-9 * riesgo: sale = tp; x = m; abierto = False; break
+            out.append((float(i), float(e), float(x), g, pe, sale, riesgo, toca, peor)); k += 1; j = max(x - 1 if abierto else x, j + 1)
+    return np.array(out) if out else np.empty((0, 9))

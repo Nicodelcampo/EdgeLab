@@ -1,5 +1,5 @@
 {
- "_doc": "Reglas de cuentas prop por saldo (cripto y CFD), como fracción del saldo inicial. Las lee edgelab/propfirm/cuenta.py. Las cuentas de futuros con contratos (Lucid, Topstep) siguen en los catalogo_*.json y edgelab/propfirm/rules.py. Al cambiar una regla: actualizar `leido` y `fuente`. `retiro_max` null = sin tope; `tope_dia_objetivo` = fracción del objetivo que cuenta como mucho un día; `consistencia` = peso máximo del mejor día en la ganancia total.",
+ "_doc": "Reglas de cuentas prop por saldo (cripto y CFD), como fracción del saldo inicial. Las lee edgelab/propfirm/cuenta.py. Las cuentas de futuros con contratos (Lucid, Topstep) siguen en los catalogo_*.json y edgelab/propfirm/rules.py. Al cambiar una regla: actualizar `leido` y `fuente`. `retiro_max` null = sin tope; `tope_dia_objetivo` = fracción del objetivo que cuenta como mucho un día; `consistencia` = peso máximo del mejor día en la ganancia total. Precios, tamaños y topes por persona al día: canon_cuentas.json.",
  "planes": {
   "HYRO_DOS_PASOS": {
    "firma": "HyroTrader",
@@ -21,7 +21,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "HYRO_UN_PASO": {
    "firma": "HyroTrader",
@@ -42,7 +43,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "HYRO_CORE": {
    "firma": "HyroTrader",
@@ -63,7 +65,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "FTMO_DOS_PASOS": {
    "firma": "FTMO (Swing)",
@@ -131,7 +134,7 @@
    "reparto": 0.9,
    "leido": "2026-12-23",
    "fuente": "https://ftmo.com/en/trading-objectives/",
-   "nota": "precio supuesto igual al de dos pasos: sin verificar; el piso móvil se toma sin tope (conservador)"
+   "nota": "100K: 499 EUR (oferta 399) leído el 2026-12-25, cerca de los 580 USD usados con EUR/USD supuesto 1,17; el piso móvil se toma sin tope (conservador)"
   },
   "PHIDIAS_PREMIUM_100K": {
    "firma": "Phidias (Premium, swing futuros)",

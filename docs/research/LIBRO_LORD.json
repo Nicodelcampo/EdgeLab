@@ -3836,13 +3836,121 @@
   "ORB_CONTEXTO": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
-   "rechazos": [],
+   "t": 2,
+   "rechazos": [
+    2
+   ],
    "historia": [
     {
      "t": 1,
      "etiqueta": "orb_contexto_nq_rep_20261223",
      "p": 0.1083,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "orb_contexto_nq_holdout_20261226",
+     "p": 0.0,
+     "nivel": 0.003607974489558189,
+     "rechazo": true,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "RUPTURA_PREVIA_NQ": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 2,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "ruptura_previa_nq_holdout_20261226",
+     "p": 0.0136,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "ruptura_previa_nq_rep_20261226",
+     "p": 0.1718,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "PANICO_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "panico_rep_holdout_20261226",
+     "p": 0.3156,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CANASTA_TOTAL": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "canasta_total_rep_holdout_20261226",
+     "p": 0.0745,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "YEN_PAGO_JAPON": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "yen_pago_rep_20261226",
+     "p": 0.1205,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "noche_arriba_con_miedo_rep_holdout_20261226",
+     "p": 0.1156,
      "nivel": 0.010937333410740489,
      "rechazo": false,
      "reservada": true
@@ -7222,6 +7330,89 @@
    "familia": "ORB_CONTEXTO",
    "run_id": "orb_contexto_nq_rep_20261223",
    "reservada": true
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0136,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURA_PREVIA_NQ",
+   "run_id": "ruptura_previa_nq_holdout_20261226",
+   "reservada": true
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.1718,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "RUPTURA_PREVIA_NQ",
+   "run_id": "ruptura_previa_nq_rep_20261226",
+   "reservada": true
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.0,
+   "rechazo": true,
+   "confirmadas": [
+    {
+     "test": "ORB_NQ",
+     "p": 0.0,
+     "nivel": 0.003607974489558189
+    }
+   ],
+   "m": 1,
+   "t": 2,
+   "familia": "ORB_CONTEXTO",
+   "run_id": "orb_contexto_nq_holdout_20261226",
+   "reservada": true
+  },
+  "PANICO_INDICES::panico_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.3156,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "PANICO_INDICES",
+   "run_id": "panico_rep_holdout_20261226",
+   "reservada": true
+  },
+  "CANASTA_TOTAL::canasta_total_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0745,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CANASTA_TOTAL",
+   "run_id": "canasta_total_rep_holdout_20261226",
+   "reservada": true
+  },
+  "YEN_PAGO_JAPON::yen_pago_rep_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.1205,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "YEN_PAGO_JAPON",
+   "run_id": "yen_pago_rep_20261226",
+   "reservada": true
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES::noche_arriba_con_miedo_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.1156,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+   "run_id": "noche_arriba_con_miedo_rep_holdout_20261226",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7853,6 +8044,138 @@
     "t": 1,
     "familia": "ORB_CONTEXTO",
     "run_id": "orb_contexto_nq_rep_20261223",
+    "reservada": true
+   }
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_holdout_20261226": {
+   "familia": "RUPTURA_PREVIA_NQ",
+   "reserva_id": "ruptura_previa_nq_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0136,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURA_PREVIA_NQ",
+    "run_id": "ruptura_previa_nq_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "familia": "RUPTURA_PREVIA_NQ",
+   "reserva_id": "ruptura_previa_nq_rep_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.1718,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "RUPTURA_PREVIA_NQ",
+    "run_id": "ruptura_previa_nq_rep_20261226",
+    "reservada": true
+   }
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "familia": "ORB_CONTEXTO",
+   "reserva_id": "orb_contexto_nq_holdout_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.0,
+    "rechazo": true,
+    "confirmadas": [
+     {
+      "test": "ORB_NQ",
+      "p": 0.0,
+      "nivel": 0.003607974489558189
+     }
+    ],
+    "m": 1,
+    "t": 2,
+    "familia": "ORB_CONTEXTO",
+    "run_id": "orb_contexto_nq_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "PANICO_INDICES::panico_rep_holdout_20261226": {
+   "familia": "PANICO_INDICES",
+   "reserva_id": "panico_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.3156,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "PANICO_INDICES",
+    "run_id": "panico_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "CANASTA_TOTAL::canasta_total_rep_holdout_20261226": {
+   "familia": "CANASTA_TOTAL",
+   "reserva_id": "canasta_total_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0745,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CANASTA_TOTAL",
+    "run_id": "canasta_total_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "YEN_PAGO_JAPON::yen_pago_rep_20261226": {
+   "familia": "YEN_PAGO_JAPON",
+   "reserva_id": "yen_pago_rep_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.1205,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "YEN_PAGO_JAPON",
+    "run_id": "yen_pago_rep_20261226",
+    "reservada": true
+   }
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES::noche_arriba_con_miedo_rep_holdout_20261226": {
+   "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+   "reserva_id": "noche_arriba_con_miedo_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.1156,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+    "run_id": "noche_arriba_con_miedo_rep_holdout_20261226",
     "reservada": true
    }
   }

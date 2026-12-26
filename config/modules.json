@@ -1154,6 +1154,7 @@
       "paths": [
         "edgelab/sdk/__init__.py",
         "edgelab/sdk/datos.py",
+        "edgelab/sdk/calendario_japon.py",
         "edgelab/sdk/stats.py",
         "edgelab/sdk/costos_swap.py",
         "edgelab/sdk/cartera.py",
@@ -1161,6 +1162,7 @@
         "edgelab/sdk/cierre_campana.py",
         "edgelab/sdk/regla_fija.py",
         "edgelab/sdk/indicadores.py",
+        "edgelab/sdk/ticks.py",
         "config/datasets_locales.json"
       ],
       "inputs": [
@@ -1181,7 +1183,8 @@
       "tests": [
         "tests/test_sdk_y_live_swing.py",
         "tests/test_cierre_campana.py",
-        "tests/test_regla_fija.py"
+        "tests/test_regla_fija.py",
+        "tests/test_sdk_ticks.py"
       ]
     },
     {
@@ -1302,6 +1305,9 @@
         "edgelab/live_swing/__init__.py",
         "edgelab/live_swing/senales.py",
         "edgelab/live_swing/sizing_boleta.py",
+        "edgelab/live_swing/ruptura_ny.py",
+        "edgelab/live_swing/devuelve_cierre.py",
+        "edgelab/live_swing/vivo.py",
         "tools/boleta_diaria_nucleo3p.py"
       ],
       "inputs": [
@@ -1316,7 +1322,8 @@
       ],
       "doc": "docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md",
       "tests": [
-        "tests/test_sdk_y_live_swing.py"
+        "tests/test_sdk_y_live_swing.py",
+        "tests/test_boleta_viva.py"
       ]
     },
     {
@@ -1484,6 +1491,11 @@
         "edgelab/sdk/fichas.py",
         "edgelab/sdk/senales.py",
         "edgelab/sdk/disparadores.py",
+        "edgelab/sdk/filtros.py",
+        "edgelab/sdk/piezas.py",
+        "edgelab/sdk/estrategias.py",
+        "edgelab/sdk/aporte.py",
+        "edgelab/cli_piezas.py",
         "edgelab/sdk/cot.py",
         "edgelab/sdk/opciones_qqq.py"
       ],
@@ -1502,7 +1514,9 @@
       "doc": "edgelab/sdk/fichas.py",
       "tests": [
         "tests/test_fichas.py",
-        "tests/test_disparadores.py"
+        "tests/test_disparadores.py",
+        "tests/test_filtros.py",
+        "tests/test_piezas.py"
       ]
     },
     {
@@ -1526,6 +1540,30 @@
       "doc": "docs/FORJA.md",
       "tests": [
         "tests/test_forja.py"
+      ]
+    },
+    {
+      "id": "sinapsis",
+      "name": "Sinapsis: red que aprende de las corridas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Aprende de las operaciones guardadas en qué estados rinde cada estrategia; se examina y se apaga si reprueba.",
+      "paths": [
+        "edgelab/sinapsis"
+      ],
+      "inputs": [
+        "docs/research/*/OPS*.csv.gz",
+        "config/sinapsis.json"
+      ],
+      "outputs": [
+        "docs/sinapsis"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SINAPSIS.md",
+      "tests": [
+        "tests/test_sinapsis.py"
       ]
     }
   ],

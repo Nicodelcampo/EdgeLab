@@ -2096,3 +2096,26 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
 - **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
 - **NO MEDIDO:** ES e YM con esta regla en REP. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
+- **MEDIDO (2026-12-26):** RUPTURA_PREVIA_NQ_HOLDOUT_20261226: Ruptura previa del Nasdaq en HOLDOUT: a favor en el total, floja desde 2025. `ruptura_previa_nq_holdout_20261226/RESULTADO.md`. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** REP (sin leer para esta regla). <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** RUPTURA_PREVIA_NQ_REP_20261226: Ruptura previa del Nasdaq en REP: positiva sin concluir; la regla entera quedó leída hasta septiembre de 2026. `ruptura_previa_nq_rep_20261226/RESULTADO.md`. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->
+- **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:RUPTURA_PREVIA_NQ_REP_20261226 -->
+- **MEDIDO (2026-12-26):** ORB_CONTEXTO_NQ_HOLDOUT_20261226: ORB de NQ con contexto en HOLDOUT: a favor, LORD++ rechaza; débil desde 2025 fuera de DESC. `orb_contexto_nq_holdout_20261226/RESULTADO.md`. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Resultado en vivo o en papel de esta regla con el reloj corregido. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Cuentas prop con el neto de fuera de DESC. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** PANICO_REP_HOLDOUT_20261226: PÁNICO en REP y HOLDOUT juntos: no concluye; pierde desde 2020. `panico_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** PÁNICO con stop: no se mide sobre estos datos. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** PÁNICO como etiqueta de otras reglas fuera de DESC. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** CANASTA_TOTAL_REP_HOLDOUT_20261226: Canasta de 15 reglas de baja frecuencia en REP y HOLDOUT juntos: suma, no concluye; correlación media casi cero. `canasta_total_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Canasta con otros pesos o menos patas: no se mide sobre estos datos. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Encaje de la canasta en una cuenta con sus reglas de pérdida. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** YEN_PAGO_REP_20261226: Yen tras el día de pago en REP: suma, sin concluir. `yen_pago_rep_20261226/RESULTADO.md`. <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **MEDIDO (2026-12-26):** NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226: Noche arriba con miedo en REP y HOLDOUT juntos: no concluye; HOLDOUT solo da cero. `noche_arriba_con_miedo_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** La versión plana al cierre en REP o HOLDOUT. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** La regla con stop: no se mide sobre estos datos. <!-- cierre:NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226 -->

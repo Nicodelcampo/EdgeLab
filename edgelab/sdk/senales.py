@@ -20,15 +20,18 @@ import pandas as pd
 
 from edgelab.calendario_fomc import anuncios, sesiones_pre_fomc
 from edgelab.research import catalogo_condiciones as CC
+from edgelab.sdk import calendario_japon as CJ
 from edgelab.sdk import cot as COT
 from edgelab.sdk import opciones_qqq as OQ
 from edgelab import noticias
-from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, sesiones_y_velas_nt8
+from edgelab.live_swing import devuelve_cierre as DC
+from edgelab.sdk.datos import cargar_sesiones_nt8, raiz_datos, media_previa, sesiones_y_velas_nt8
 
 M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
 MICRO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC"}
 IV = {"ES": "vix_close", "NQ": "vxn_close", "YM": "vxd_close", "RTY": "rvx_close", "GC": "gvz_close"}
 INDICES = ("ES", "NQ", "YM", "RTY")
+PASADO = ("DESC", "REP", "HOLDOUT", "EMBARGO")          # TERMINAL no se carga nunca
 FUTUROS_16 = ("ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD")
 
 
@@ -41,8 +44,13 @@ def minuto(hhmm: str) -> int:
 class Mercado:
     sym: str; ses: np.ndarray; bloque: np.ndarray; contigua: np.ndarray; empalme: np.ndarray
     O: np.ndarray; H: np.ndarray; L: np.ndarray; C: np.ndarray; S: pd.DataFrame; V: np.ndarray | None = None
+    pide: tuple[str, ...] | None = None          # bloques cuyos resultados se pueden devolver; las demás sesiones están sólo como pasado
 
     def col(self, m: int) -> int: return m - M0
+
+    def pedidas(self) -> np.ndarray:
+        """Sesiones que se pueden mostrar. Las otras están cargadas sólo para que los indicadores tengan su pasado."""
+        return np.ones(len(self.ses), bool) if self.pide is None else np.isin(self.bloque, self.pide)
 
     def previo(self, x: np.ndarray) -> np.ndarray:
         """Valor de la sesión anterior; vacío si la anterior no es contigua."""
@@ -52,6 +60,11 @@ class Mercado:
         """Primer valor presente en [a, a + tolerancia]."""
         W = X[:, self.col(a):self.col(a + tolerancia) + 1]; ok = np.isfinite(W); i = ok.argmax(1)
         return np.where(ok.any(1), W[np.arange(len(W)), i], np.nan)
+
+    def ultimo(self, b: int, a: int = M0) -> np.ndarray:
+        """Último cierre conocido antes del minuto `b`, mirando desde `a`."""
+        W = self.C[:, self.col(a):self.col(b)]; ok = np.isfinite(W); u = W.shape[1] - 1 - ok[:, ::-1].argmax(1)
+        return np.where(ok.any(1), W[np.arange(len(W)), u], np.nan)
 
     def rango(self, a: int, b: int) -> tuple[np.ndarray, np.ndarray]:
         """Máximo y mínimo de [a, b)."""
@@ -64,6 +77,12 @@ def cargar(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado:
     ok = m - M0 < COLUMNAS_MIN; i, j = np.searchsorted(S.index.to_numpy(), f[ok]), (m - M0)[ok]; X = {}
     for k in ("o", "h", "l", "c", *(("v",) if "v" in D else ())): X[k] = np.full((len(S), COLUMNAS_MIN), np.nan); X[k][i, j] = D[k].to_numpy(float)[ok]
     return Mercado(sym, S.index.to_numpy(np.int64), S.blq.to_numpy(str), S.contigua.to_numpy(bool), S.empalme.to_numpy(bool), X["o"], X["h"], X["l"], X["c"], S, X.get("v"))
+
+
+def cargar_con_pasado(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado:
+    """El mercado con todas las sesiones anteriores al sellado como pasado, pero `operar` devuelve sólo las de `bloques`. Los bloques son meses salteados: con sólo DESC
+    un promedio de 20 sesiones no existe al empezar cada racha y se perdía el 30 % de las operaciones (docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md)."""
+    M = cargar(sym, PASADO); M.pide = tuple(bloques); return M
 
 
 def _cboe() -> pd.DataFrame:
@@ -116,6 +135,11 @@ def estres_vix(M: Mercado, veces: float = 1.15):
     v = _cboe()["vix_close"].dropna(); x = _de_la_vispera(M, v / v.rolling(20).mean()); return _r(x > veces, np.isfinite(x))
 
 
+def miedo(M: Mercado, desde: float = 22.0, hasta: float = 1e9):
+    """El VIX del último cierre conocido antes de abrir la sesión está por encima de `desde` y no pasa de `hasta`. Pensada para usarse como `filtro` de otra señal."""
+    x = _de_la_vispera(M, _cboe()["vix_close"]); return _r((x > desde) & (x <= hasta), np.isfinite(x))
+
+
 def descompresion_vix9d(M: Mercado, alto: float = 1.10, memoria: int = 10, sesiones: int = 3):
     """ID08: VIX9D/VIX vuelve a menos de 1 tras superar `alto` en los últimos `memoria` cierres; activa `sesiones` sesiones."""
     c = _cboe(); r = (c["vix9d_close"] / c["vix_close"]).dropna(); cruce = (r < 1) & (r.shift(1) >= 1) & (r.rolling(memoria).max() >= alto)
@@ -143,6 +167,11 @@ def fin_de_mes(M: Mercado, ultimos: int = 2):
     _, b = _posicion_en_el_mes(M); return _r(b <= ultimos, np.ones(len(b), bool))
 
 
+def habil_del_mes(M: Mercado, desde_el_final: int = 3):
+    """Sólo el hábil número `desde_el_final` contando desde el último del mes (1 = último)."""
+    _, b = _posicion_en_el_mes(M); return _r(b == desde_el_final, np.ones(len(b), bool))
+
+
 def cot(M: Mercado, clase: str = "especulador", umbral: float = 0.0):
     """Contra el cambio semanal de la posición neta de una clase de operador; el informe se usa de lunes a viernes de la semana siguiente."""
     z = _de_la_vispera(M, COT.cambio_z(M.sym, clase), 5); return dict(activa=np.abs(z) > umbral, valida=np.isfinite(z) & (z != 0), lado=np.where(z > 0, -1.0, 1.0))
@@ -160,7 +189,7 @@ def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "
     """Prima de volatilidad del propio índice (VIX, VXN, VXD, RVX o GVZ al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
     `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`; `indice_iv` permite forzar una columna de CBOE (p. ej. `vxn_close` en ES)."""
     iv = _de_la_vispera(M, _cboe()[indice_iv or IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
-    rv = M.previo((pd.Series(r) ** 2).rolling(20, min_periods=15).mean().to_numpy() * 252); x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
+    rv = media_previa(r ** 2, M.contigua, 20, 15) * 252; x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
     q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
 
 
@@ -288,7 +317,7 @@ def gap_domingo(M: Mercado, umbral: float = 0.15):
     """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo."""
     es_lunes = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy() == 0
     gap = M.primera(M.O, -360, 15) - M.previo(M.S.c16.to_numpy(float)); gap[M.empalme | ~M.contigua] = np.nan
-    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     val = es_lunes & np.isfinite(gap) & np.isfinite(u) & (u > 0) & (gap != 0)
     return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
 
@@ -392,7 +421,7 @@ def vol_surface(M: Mercado, modo: str = "id10_estres", lado: int = 1):
 
 def poscierre(M: Mercado, caida: float = 0.12, desde: str = "15:55", hasta: str = "16:45"):
     """Compra la noche siguiente a una caída de más de `caida` ATR20 entre `desde` y `hasta`, después del cierre del contado: quien absorbió la venta del cierre la devuelve de noche."""
-    h, l = M.rango(570, 956); u = pd.Series(np.where(h > l, h - l, np.nan)).rolling(20, min_periods=10).mean().shift(1).to_numpy()
+    h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     x = M.previo(np.where(~M.empalme, (M.primera(M.O, minuto(hasta), 9) - M.primera(M.O, minuto(desde), 9)) / u, np.nan)); return _r(x < -caida, np.isfinite(x))
 
 
@@ -425,10 +454,171 @@ def rezago_fin_mes(M: Mercado, desvios: float = 1.0, ultimos: int = 7):
     z = M.previo(_rezago_del_mes(tuple(sorted(set(M.bloque)))).reindex(M.ses).to_numpy()); a, b = _posicion_en_el_mes(M); mismo = M.ses // 100 == np.r_[0, M.ses[:-1]] // 100; return _r((z < -desvios) & (b <= ultimos) & (a > 2), np.isfinite(z) & mismo)
 
 
+def ibs_al(M: Mercado, b: int, rango: str = "dia") -> np.ndarray:
+    """IBS conocido al minuto `b`: último cierre anterior contra el rango desde las 09:30 (`dia`) o desde las 18:00 (`sesion`). Vacío si el mercado ya había cerrado."""
+    a = {"dia": 570, "sesion": M0}[rango]; h, l = M.rango(a, b); c, vivo = M.ultimo(b, a), np.isfinite(M.C[:, M.col(b) - 15:M.col(b)]).any(1)
+    with np.errstate(invalid="ignore", divide="ignore"): return np.where(vivo & (h > l), (c - l) / (h - l), np.nan)
+
+
+def ibs_cierre(M: Mercado, tope: float = 0.10, hora: str = "16:55", rango: str = "sesion"):
+    """La compra de IBS_US2 el mismo día: con lo que se sabe a las `hora`."""
+    x = ibs_al(M, minuto(hora), rango); return _r(x < tope, np.isfinite(x))
+
+
+def _por_tramo(M: Mercado) -> np.ndarray:
+    """Número de tramo: cambia en cada hueco y en cada empalme de contrato."""
+    return np.cumsum(~(M.contigua & ~M.empalme))
+
+
+def _motivos(M: Mercado) -> tuple[np.ndarray, np.ndarray]:
+    """Motivos de caída (0 a 10) y de miedo (0 a 4) al cierre de cada sesión: los de `live_swing.devuelve_cierre`, los mismos que usa la boleta."""
+    h, l = M.rango(M0, 960); S = pd.DataFrame(dict(h=h, l=l, c=M.ultimo(956), atr=M.S.atr.to_numpy(float)), index=pd.to_datetime(M.ses.astype(str)))
+    caida = pd.concat([DC.motivos_caida(x) for _, x in S.groupby(_por_tramo(M))]).to_numpy(float)
+    c, v = _cboe(), _curva_vix(); vix = c[["vix_high", "vix_low", "vix_close"]].set_axis(["h", "l", "c"], axis=1).dropna()
+    m = DC.motivos_miedo(vix, v.VIX3M, v.VVIX.reindex(vix.index)); return caida, m.reindex(S.index).to_numpy(float)
+
+
+def _curva_vix() -> pd.DataFrame:
+    """VIX3M y VVIX diarios de CBOE."""
+    try: d = _vol_surface()[["VIX3M", "VVIX"]]
+    except FileNotFoundError:
+        d = pd.read_csv(Path(__file__).resolve().parents[2] / "docs/research/cripto_panico_y_canastas_20261224/VOL.csv", index_col=0, parse_dates=True)
+    return d[d.index < pd.Timestamp("2026-10-01")].sort_index()
+
+
+def _movimiento_del_cierre(M: Mercado) -> np.ndarray:
+    """Precio medio de 15:45 a 15:55 menos el de 15:25 a 15:35, en ATR; vacío en días de cierre anticipado (igual que `devuelve_cierre.dias_de_velas`)."""
+    q = lambda r: np.mean([M.ultimo(b) for b in r], 0); entera = np.isfinite(M.O[:, M.col(945):M.col(960)]).sum(1) >= 8
+    return np.where(entera, (q(DC.CIERRE_FIN) - q(DC.CIERRE_INI)) / M.S.atr.to_numpy(float), np.nan)
+
+
+def panico(M: Mercado, caidas: int = 3, miedos: int = 2):
+    """Al cierre de ayer coinciden `caidas` motivos de caída o más y `miedos` motivos de miedo o más."""
+    c, m = (M.previo(x) for x in _motivos(M)); return _r((c >= caidas) & (m >= miedos), np.isfinite(c) & np.isfinite(m))
+
+
+def devuelve(M: Mercado, umbral: float = 0.14):
+    """Al revés del movimiento del cierre de ayer, si pasó de `umbral` ATR."""
+    v = M.previo(_movimiento_del_cierre(M)); return dict(activa=np.abs(v) > umbral, valida=np.isfinite(v) & (v != 0), lado=np.where(v > 0, -1.0, 1.0))
+
+
+def reversion_de_dia(M: Mercado, umbral: float = 0.14):
+    """Sobreventa ayer (IBS < 0,10, o 2 motivos de caída y 1 de miedo) y además cayó más de `umbral` ATR en el cierre."""
+    v, i = M.previo(_movimiento_del_cierre(M)), M.previo(ibs_al(M, 955)); c, m = (M.previo(x) for x in _motivos(M)); va = np.isfinite(v) & np.isfinite(i) & np.isfinite(c) & np.isfinite(m)
+    return _r(((i < 0.10) | ((c >= 2) & (m >= 1))) & (v < -umbral), va)
+
+
+def noche_arriba(M: Mercado, noche: float = 0.3, dia: float = 0.3):
+    """La noche subió más de `noche` ATR y el día cayó más de `dia`; se conoce a las 15:55."""
+    a, o, c, u = M.primera(M.O, -355, 5), M.primera(M.O, 570, 5), M.ultimo(955, 570), M.S.atr.to_numpy(float); n, d = (o - a) / u, (c - o) / u
+    return _r((n > noche) & (d < -dia), np.isfinite(n) & np.isfinite(d))
+
+
+def contexto_ruptura(M: Mercado, minimo: int = 2, noche: float = 0.1, memoria: int = 250):
+    """Al menos `minimo` de tres contextos, conocidos a las 09:30: ayer fue de ida y vuelta (tocó su media de 15 minutos más que la mediana), el VIX no saltó
+    (cambio bajo el percentil 60) y la noche fue para el lado de la ruptura (más de `noche` ATR). El tercero depende del lado: devuelve `lados` (compra, venta)."""
+    pct = lambda x: pd.Series(x).rolling(memoria, min_periods=60).rank(pct=True).to_numpy(); n = len(M.ses); t = COLUMNAS_MIN // 15
+    C = pd.DataFrame(M.C).ffill(axis=1).to_numpy()[:, 14::15]; e = pd.DataFrame(C.T).ewm(span=20, adjust=False).mean().to_numpy().T; w = slice(62, 88)
+    H, L = np.where(np.isfinite(M.H), M.H, -np.inf).reshape(n, t, 15).max(2), np.where(np.isfinite(M.L), M.L, np.inf).reshape(n, t, 15).min(2)
+    ayer = pct(M.previo(((H[:, w] >= e[:, w]) & (L[:, w] <= e[:, w])).sum(1))); vix = pct(_de_la_vispera(M, _cboe()["vix_close"].dropna().pct_change()))
+    r = (M.ultimo(570) - M.primera(M.O, M0, 60)) / ancho_sesion(M); k = (ayer > .5).astype(int) + (vix < .6); va = np.isfinite(ayer) & np.isfinite(vix) & np.isfinite(r)
+    z = np.c_[k + (r > noche), k + (r < -noche)] >= minimo; return dict(activa=z.any(1) & va, valida=va, lado=np.ones(n), lados=z)
+
+
+def ancho_sesion(M: Mercado) -> np.ndarray:
+    """Media del máximo menos el mínimo de las 20 sesiones completas previas."""
+    h, l = M.rango(M0, 1019); return media_previa(np.where(h > l, h - l, np.nan), M.contigua, 20, 10)
+
+
+def volatilidad_propia(M: Mercado, desde: float = 0.7, hasta: float = 1.01, memoria: int = 250):
+    """El rango medio de 20 sesiones, contra el precio, está en su percentil `desde` o más de `memoria` sesiones. Pensada para usarse como `filtro` en cualquier mercado."""
+    q = pd.Series(ancho_sesion(M) / M.previo(M.ultimo(955))).rolling(memoria, min_periods=100).rank(pct=True).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
+
+
+def ayer_al_reves(M: Mercado, umbral: float = 0.75, memoria: int = 60):
+    """Al revés de lo que hizo ayer de 09:31 a 15:55, si pasó de `umbral` desvíos de sus últimas `memoria` sesiones."""
+    x = M.previo(M.ultimo(955) - M.primera(M.O, 571, 5)) / ancho_sesion(M); d = pd.Series(x).rolling(memoria, min_periods=memoria // 2).std().shift(1).to_numpy()
+    return dict(activa=np.abs(x) > umbral * d, valida=np.isfinite(x) & np.isfinite(d) & (x != 0), lado=np.where(x > 0, -1.0, 1.0))
+
+
+def opciones_diarias(M: Mercado, columna: str = "skew25", desde: float = 0.8, memoria: str = "sesiones"):
+    """Medida diaria de opciones al cierre de la víspera en su percentil `desde` o más de un año: `skew25` y `pcr_30` (SPY), `qqq_prima` (QQQ).
+    `memoria`: el percentil se arma con las sesiones del mercado (`sesiones`) o con la serie diaria completa (`serie`)."""
+    x = _opciones_diarias()[columna].dropna()
+    if memoria == "serie": q = _de_la_vispera(M, x.rolling(252, min_periods=126).rank(pct=True)); return _r(q > desde, np.isfinite(q))
+    v = _de_la_vispera(M, x); q = _rango_previo(v, 252); return _r(q >= desde, np.isfinite(v) & np.isfinite(q))
+
+
+@lru_cache(maxsize=1)
+def _opciones_diarias() -> pd.DataFrame:
+    d = pd.read_csv(Path(__file__).resolve().parents[2] / "config" / "series" / "opciones_diarias.csv"); d.index = pd.to_datetime(d.pop("fecha").astype(str)); return d.sort_index()
+
+
+def miedo_unico(M: Mercado, avisos: int = 1):
+    """`avisos` o más de estos tres: PANICO, prima de QQQ alta, sesgo de SPY alto; y el último cierre antes de las 18:30 está bajo la mitad del rango de la sesión anterior."""
+    z = [panico(M), opciones_diarias(M, "qqq_prima", memoria="serie"), opciones_diarias(M, "skew25")]; h, l = M.rango(M0, 1019); p = M.ultimo(-330); lugar = p - (M.previo(h) + M.previo(l)) / 2
+    return _r((sum(x["activa"].astype(int) for x in z) >= avisos) & (lugar < 0), np.all([x["valida"] for x in z], axis=0) & np.isfinite(lugar))
+
+
+def _vix_sobre_media(M: Mercado) -> np.ndarray:
+    """VIX del cierre de cada sesión sobre su media de 10, incluido ese cierre."""
+    v = _cboe()["vix_close"].dropna(); return (v / v.rolling(10, min_periods=6).mean()).reindex(pd.to_datetime(M.ses.astype(str))).to_numpy()
+
+
+def ibs_bajo_con_miedo(M: Mercado, tope: float = 0.3, veces: float = 1.1):
+    """IBS del contado bajo y VIX al menos `veces` su media de 10 al cierre del mismo día: el VIX cierra 16:15, se opera desde las 18:05."""
+    r = _vix_sobre_media(M); x = ibs_al(M, 955); return _r((x < tope) & (r >= veces), np.isfinite(x) & np.isfinite(r))
+
+
+def noche_arriba_con_miedo(M: Mercado, noche: float = 0.3, dia: float = 0.3, veces: float = 1.0):
+    """NOCHE_ARRIBA sólo si el VIX cerró ese mismo día al menos en `veces` su media de 10: el VIX cierra 16:15, se opera desde las 18:05."""
+    q, r = noche_arriba(M, noche, dia), _vix_sobre_media(M); return _r(q["activa"] & (r >= veces), q["valida"] & np.isfinite(r))
+
+
+def sigue_reaccion_fed(M: Mercado, a: str = "13:55", b: str = "15:55"):
+    """La noche siguiente a la decisión de la Fed, a favor del movimiento de `a` a `b` de ese día."""
+    r = M.previo(M.primera(M.O, minuto(b), 5) - M.primera(M.O, minuto(a), 5)); g = M.previo(np.isin(M.ses, list(anuncios())).astype(float)) == 1; va = np.isfinite(r) & (r != 0)
+    return dict(activa=g & va, valida=va, lado=np.where(r > 0, 1.0, -1.0))
+
+
+def sigue_asia(M: Mercado, umbral: float = 0.3, desde: str = "19:00", cierre: str = "15:00", zona: str = "Asia/Shanghai"):
+    """A favor de lo que se movió de las `desde` (NY) al `cierre` en `zona`, si pasó de `umbral` rangos de sesión."""
+    m = minuto_en_zona(M, cierre, zona); W = np.array([M.O[i, k:k + 5] for i, k in enumerate(m - M0)]); ok = np.isfinite(W); p = np.where(ok.any(1), W[np.arange(len(W)), ok.argmax(1)], np.nan)
+    x = (p - M.primera(M.O, minuto(desde), 5)) / ancho_sesion(M); return dict(activa=np.abs(x) > umbral, valida=np.isfinite(x) & (x != 0), lado=np.where(x > 0, 1.0, -1.0))
+
+
+def minuto_en_zona(M: Mercado, hhmm: str, zona: str) -> np.ndarray:
+    """Minuto de cada sesión en que son las `hhmm` del huso `zona`, dentro de las 23 horas que abren a las 18:00 de Nueva York (sigue los cambios de hora de los dos)."""
+    t = pd.to_datetime(M.ses.astype(str)); out = np.full(len(t), -9999)
+    for d in (0, 1):
+        x = (t + pd.Timedelta(days=d) + pd.Timedelta(f"{hhmm}:00")).tz_localize(zona).tz_convert("America/New_York").tz_localize(None); m = ((x - t) / pd.Timedelta(minutes=1)).to_numpy().astype(int); out = np.where((m >= M0) & (m < M0 + COLUMNAS_MIN), m, out)
+    if (out == -9999).any(): raise ValueError(f"{hhmm} de {zona} cae con el mercado cerrado")
+    return out
+
+
+def pago_japon(M: Mercado, dia: int = 25, bancos: bool = False):
+    """Día de pago de los importadores japoneses: el `dia` del mes (o el hábil anterior) y el último hábil, en fecha de Tokio, que es la de la sesión.
+    `bancos`: hábil según los feriados bancarios de Japón; sin eso, de lunes a viernes y el calendario de EE. UU."""
+    if bancos: return _r(np.isin(M.ses, list(CJ.dias_de_pago(int(M.ses[0]) // 10000, int(M.ses[-1]) // 10000, dia))), np.ones(len(M.ses), bool))
+    _, b = _posicion_en_el_mes(M); t = pd.to_datetime(M.ses.astype(str)); paga = np.zeros(len(t), bool)
+    for y, m in sorted(set(zip(t.year, t.month))):
+        d = pd.Timestamp(year=y, month=m, day=dia); paga |= np.asarray(t == d - pd.Timedelta(days=max(d.dayofweek - 4, 0)))
+    return _r(paga | (b == 1), np.ones(len(t), bool))
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
     hasta: Callable[[int], "set[int]"] | None = None; parametros: dict[str, Any] | None = None
+    conocida: Callable[[dict[str, Any]], int] | None = None          # si la hora en que se conoce depende de los parámetros
+    hora_zona: tuple[str, str] | None = None                           # si se conoce a una hora de otro huso: cambia con el horario de verano y `desde` es la más tarde
+
+    def minuto_conocida(self, parametros: dict[str, Any] | None = None) -> int:
+        return self.desde if self.conocida is None else self.conocida({**(self.parametros or {}), **(parametros or {})})
+
+    def minutos_conocida(self, M: Mercado, parametros: dict[str, Any] | None = None) -> np.ndarray:
+        """Lo mismo, sesión por sesión."""
+        return minuto_en_zona(M, *self.hora_zona) if self.hora_zona else np.full(len(M.ses), self.minuto_conocida(parametros))
 
 
 SENALES = {
@@ -437,8 +627,12 @@ SENALES = {
     "C2_VZ": Senal(c2_vz, INDICES, M0, "C2VZ_GLOBEX (cartera)"),
     "PRE_FOMC": Senal(pre_fomc, INDICES, M0, "PRE_FOMC (cartera), sin K73", hasta=sesiones_pre_fomc),
     "TESOROS_FIN_MES": Senal(fin_de_mes, ("ZN", "ZB"), M0, "TESOROS_FIN_MES_LARGO (cartera)"),
+    "HABIL_DEL_MES": Senal(habil_del_mes, ("ZN", "ZB"), M0, "TESOROS_FIN_MES_LARGO: un día fijo contado desde el fin de mes"),
     "CAMBIO_DE_MES": Senal(cambio_de_mes, INDICES, M0, "ToM de CARRIL2 / atlas F3"),
     "ESTRES_VIX": Senal(estres_vix, INDICES, M0, "atlas F6"),
+    "MIEDO": Senal(miedo, INDICES, M0, "miedo_y_meseta_20261225: nivel del VIX como interruptor"),
+    "VOLATILIDAD_PROPIA": Senal(volatilidad_propia, FUTUROS_16, M0, "miedo_busqueda_20261226: volatilidad del propio mercado como interruptor"),
+    "AYER_AL_REVES": Senal(ayer_al_reves, FUTUROS_16, M0, "miedo_busqueda_20261226: reversión del día anterior en energía"),
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),
@@ -461,5 +655,18 @@ SENALES = {
     "POSCIERRE": Senal(poscierre, INDICES, M0, "opus_nuevo_apertura_cierre_20261222"),
     "DESINFLE_VOL": Senal(desinfle_vol, ("6J",), M0, "opus_carril2_vol_20261222"),
     "CHOQUE_SPY": Senal(choque_spy, ("6J",), M0, "opus_rotacion_motor_20261222"),
+    "IBS_CIERRE": Senal(ibs_cierre, INDICES, 1015, "IBS_US2 (núcleo 3P), decidida con lo que se ve a la hora de operar", conocida=lambda p: minuto(p.get("hora", "16:55"))),
+    "PANICO": Senal(panico, INDICES, M0, "libro_de_razones_20261223: caída con miedo"),
+    "DEVUELVE": Senal(devuelve, INDICES, M0, "devuelve_vs_panico_20261224: devolución del cierre"),
+    "REVERSION_DE_DIA": Senal(reversion_de_dia, INDICES, M0, "s2i_reversion_20261224"),
+    "NOCHE_ARRIBA": Senal(noche_arriba, INDICES, 955, "swing_y_canastas_20261223: noche arriba y día abajo"),
+    "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos"),
+    "OPCIONES": Senal(opciones_diarias, INDICES, M0, "spy_gex_local_20261221 e iv_nasdaq_sesion_20261221"),
+    "MIEDO_UNICO": Senal(miedo_unico, INDICES, -330, "miedo_unico_20261226: PÁNICO u opciones con el precio bajo la mitad de ayer"),
+    "NOCHE_ARRIBA_CON_MIEDO": Senal(noche_arriba_con_miedo, INDICES, 1019, "ibs_miedo_noche_arriba_20261226: noche arriba y día abajo con el VIX sobre su media"),
+    "IBS_CON_MIEDO": Senal(ibs_bajo_con_miedo, INDICES, 1019, "swing_y_canastas_20261223: IBS que paga con día violento"),
+    "SIGUE_FED": Senal(sigue_reaccion_fed, FUTUROS_16, M0, "opus_fed_macro_20261222: noche tras la Fed"),
+    "SIGUE_ASIA": Senal(sigue_asia, ("GC",), 186, "opus_nuevo_flujos_20261222: oro sigue la madrugada", hora_zona=("15:05", "Asia/Shanghai")),
+    "PAGO_JAPON": Senal(pago_japon, ("6J",), M0, "futuros_flujos_hora_fija_20261225: yen tras el fix de Tokio"),
     "REZAGO_FIN_MES": Senal(rezago_fin_mes, INDICES, M0, "opus_tesoros_20261222; Harvey, Mazzoleni y Melone, NBER 33554"),
 }

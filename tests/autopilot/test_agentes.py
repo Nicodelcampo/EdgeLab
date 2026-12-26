@@ -51,11 +51,12 @@ def test_nucleo_completo_entra_y_pasa_el_saneado():
 
 
 def test_paquete_del_proponente_trae_el_nucleo_y_recorta_solo_lo_rotativo():
-    p = C.armar_paquete(tablero={}, vacios=["v" * 4000] * 40, fichas=["f" * 4000] * 40, retiradas=[], lente=next(iter(C.LENTES)))
+    n = A.rol("proponente")["contexto_max_chars"] // 8000   # el relleno solo ya ocupa todo el presupuesto, sea cual sea el tope
+    p = C.armar_paquete(tablero={}, vacios=["v" * 4000] * n, fichas=["f" * 4000] * n, retiradas=[], lente=next(iter(C.LENTES)))
     assert "12. **Memoria de ideas" in p["directivas_de_nico"]                      # directivas completas
     assert {"errores_y_guardas", "aprendizajes_espiral", "decisiones_de_validacion"} <= set(p["nucleo_proyecto"])
     assert len(json.dumps(p, ensure_ascii=False)) <= A.rol("proponente")["contexto_max_chars"]
-    assert len(p["fichas"]) < 40                                                     # lo que cedió fue lo rotativo
+    assert len(p["fichas"]) < n                                                     # lo que cedió fue lo rotativo
 
 
 def test_con_nucleo_falla_en_vez_de_recortar():

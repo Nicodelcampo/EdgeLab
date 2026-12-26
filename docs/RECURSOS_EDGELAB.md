@@ -11,7 +11,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
-| `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
+| `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--bruto BRUTO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
 | `python -m edgelab encaje --cuenta CUENTA --ops-mes OPS_MES [--ops-rep OPS_REP] [--potencia-rep POTENCIA_REP] [--bruto-sd BRUTO_SD]` | Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json) |
 | `python -m edgelab contexto-ideas [--write]` | Necesidades, lo ya muerto, lo vivo y el costo de hoy: para proponer o pegar en un deep research. |
 | `python -m edgelab m1-a-parquet [--origen ORIGEN] simbolos [simbolos ...]` | Descarga por contrato de NT8 (m1_history) -> data/m1nt8/<SYM>_M1_nonadj_utc.parquet (líder, sin sellado). |
@@ -21,7 +21,15 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab forja [orden ...]` | Fábrica automática de estrategias intradía contra su doble falso: vuelta, correr, estado o local (docs/FORJA.md). |
 | `python -m edgelab matriz [--mercado MERCADO] [--mecanismo MECANISMO] [--hora HORA] [--tope TOPE] [--examen] [--ideas IDEAS] [--sugerir SUGERIR]` | Matriz de conocimiento: bruto esperado contra costo por mercado, mecanismo y hora. Antes de proponer una idea de precio. |
 | `python -m edgelab confirmar camp_id` | Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide. |
-| `python -m edgelab explorar lote` | Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. |
+| `python -m edgelab sinapsis [--forzar]` | Red que aprende sola de todas las operaciones intradía guardadas: se reexamina, muestra qué estados mueven a más estrategias y se apaga si reprueba. |
+| `python -m edgelab explorar [--todo] lote` | Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. |
+| `python -m edgelab piezas [texto ...]` | Señales, disparadores y sus parámetros de fábrica: lo que ya existe para armar una corrida. |
+| `python -m edgelab armar --senal NOMBRE[:param=valor,…] [NOMBRE[:param=valor,…] ...] --ventana HH:MM-HH:MM [HH:MM-HH:MM ...] [--mercados MERCADOS [MERCADOS ...]] [--entrada mercado/DISPARADOR[:param=valor,…]/limite:0.25 [mercado/DISPARADOR[:param=valor,…]/limite:0.25 ...]] [--disparos DISPAROS] [--stop STOP [STOP ...]] [--objetivo OBJETIVO [OBJETIVO ...]] [--unidad UNIDAD] [--salida-dias tope=5,ibs=0.5,rango=dia] [--contrato {micro,mini}] [--costo {fijo,hora}] [--invertir] [--filtro [!]NOMBRE[:param=valor,…] [[!]NOMBRE[:param=valor,…] ...]] [--pregunta PREGUNTA] [--correr] lote` | Arma una corrida eligiendo piezas, sin escribir código: deja docs/research/<lote>/FICHAS.json y con --correr la mide en DESC. |
+| `python -m edgelab revisar [--mercados MERCADOS [MERCADOS ...]] [--senal SENAL [SENAL ...]]` | Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas. |
+| `python -m edgelab estrategias [--write] [--lista] [ids ...]` | Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8. |
+| `python -m edgelab paridad [--ticks TICKS] [--minutos MINUTOS] id archivo` | Compara las operaciones que hizo NT8 con las de referencia de una estrategia. |
+| `python -m edgelab filtros [--filas FILAS] ids [ids ...]` | Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC. |
+| `python -m edgelab aporte que [que ...]` | ¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
@@ -42,7 +50,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
 | `edgelab.sdk.regla_fija` | Campaña de reglas fijas: el agente escribe `operaciones()` y `correr` mide, decide (BH, placebo, costo, época, episodios) y guarda |
 | `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |
-| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado |
+| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado. Todas las firmas y cómo rotarlas: `config/propfirms/canon_cuentas.json` y `docs/cartera/CUENTAS_Y_ROTACION.md` |
 
 ## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)
 _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_
@@ -67,6 +75,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `dukascopy_m1_jforex` | `E:/dukascopy_parquet_dev` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `nt8_m1_v2_20261222` | `E:/EdgeLab-turnos/subida_kaggle_20261223/nt8_m1_v2` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `externos_20261223` | `E:/EdgeLab-turnos/subida_kaggle_20261223/externos` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `ticks_crudos` | `data/ticks_crudos` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.ticks.leer` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

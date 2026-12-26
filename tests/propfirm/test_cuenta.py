@@ -19,7 +19,7 @@ def test_igual_al_simulador_de_hyro():
         a = H._sim_hyro(p, lo, 300, 730, 10, r["obj"][0], r["obj"][1], r["dia"], r["total"], r["min_dias"], r["precio"], r["devuelve"], 0.001, 11)
         b = C.correr(p, lo, C.planes()[nuevo], caminos=300, costo_plano=0.001)
         assert a[:, 4].sum() > 0
-        np.testing.assert_allclose(a, b)
+        np.testing.assert_allclose(a, b[:, :6])
 
 
 def test_ftmo_dos_pasos_a_mano():
@@ -67,3 +67,13 @@ def test_ftmo_swing_paises_corta_al_3_por_ciento():
     rotas = lambda n: C.correr(np.full(50, 0.01), lo, p[n], caminos=5, dias=100)[:, 2]
     assert (rotas("FTMO_SWING_PAISES") == 101).all() and (rotas("FTMO_DOS_PASOS") == 1).all()
     assert p["FTMO_SWING_PAISES"]["objetivos"] == [0.1, 0.06]
+
+
+def test_bruto_cero_y_una_sola_evaluacion():
+    p = np.random.default_rng(8).normal(0.0006, 0.01, 800); r = C.evaluar(p, None, ["FTMO_DOS_PASOS"], vols=(0.12,), caminos=1500, bruto=p + 0.0004)["tabla"]
+    cero, nada = r["FTMO_DOS_PASOS|vol12|cero"], r["FTMO_DOS_PASOS|vol12|bruto_cero"]
+    assert nada["p_retiro12"] < cero["p_retiro12"] and nada["neto12"] < cero["neto12"]      # pierde el costo: peor que neto cero
+    assert all(0 < x["p_una12"] < x["p_retiro12"] for x in r.values())                       # sin recompra se cobra menos
+    igual = C.evaluar(p, None, ["FTMO_DOS_PASOS"], vols=(0.12,), caminos=300, bruto=p)["tabla"]
+    assert igual["FTMO_DOS_PASOS|vol12|bruto_cero"] == igual["FTMO_DOS_PASOS|vol12|cero"]     # sin costos, bruto cero es neto cero
+    with pytest.raises(ValueError): C.evaluar(p, None, ["FTMO_DOS_PASOS"], bruto=p - 0.001)
