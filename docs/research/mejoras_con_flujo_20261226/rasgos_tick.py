@@ -57,9 +57,9 @@ def poc(p, v, ini, caja, desde, N):
     return R
 
 
-def sesion(X, caja, grande):
+def sesion(X, caja, grande, barre=3):
     t, p, v, g = X["t"], X["p"], X["v"], X["g"].astype(np.int64); t0 = pd.Timestamp(t[len(t) // 2], unit="ns", tz="UTC").tz_convert("America/New_York"); t0 = ((t0 + pd.Timedelta("6h")).normalize() - pd.Timedelta("6h")).value; mi = np.clip((t - t0) // 60_000_000_000, 0, N - 1); ini = np.searchsorted(mi, np.arange(N + 1)); suma = lambda x, q=mi: np.bincount(q, x, N)[:N]
-    f, z, s, w = ordenes(t, p, v, g); mo = mi[f]; V = suma(v.astype(float)); d = suma((v * g).astype(float)); bg = suma(np.where(z >= grande, z * s, 0).astype(float), mo); ch = suma(np.where(z == 1, s, 0).astype(float), mo); ba = suma(np.where(w >= 3, s, 0).astype(float), mo); nb_ = suma((w >= 3).astype(float), mo); no = np.bincount(mo, minlength=N)[:N].astype(float); ac = suma(np.r_[0, s[1:].astype(float) * s[:-1]], mo)
+    f, z, s, w = ordenes(t, p, v, g); mo = mi[f]; V = suma(v.astype(float)); d = suma((v * g).astype(float)); bg = suma(np.where(z >= grande, z * s, 0).astype(float), mo); ch = suma(np.where(z == 1, s, 0).astype(float), mo); ba = suma(np.where(w >= barre, s, 0).astype(float), mo); nb_ = suma((w >= barre).astype(float), mo); no = np.bincount(mo, minlength=N)[:N].astype(float); ac = suma(np.r_[0, s[1:].astype(float) * s[:-1]], mo)
     b, a = pd.Series(X["b"]).ffill().to_numpy(), pd.Series(X["a"]).ffill().to_numpy(); q = np.nan_to_num(np.sign(np.diff(b, prepend=b[0])) + np.sign(np.diff(a, prepend=a[0]))); of = suma(q); nq = suma(np.abs(q)); sp = suma(np.nan_to_num(a - b)); nt = np.bincount(mi, minlength=N)[:N].astype(float)
     C = pd.Series(np.where(ini[1:] > ini[:-1], p[np.maximum(ini[1:] - 1, 0)], np.nan)).ffill().bfill().to_numpy(float); dp = np.diff(C, prepend=C[0]); c0 = lambda x: np.r_[0, np.cumsum(x)]; K = {k: c0(x) for k, x in dict(V=V, d=d, bg=bg, ch=ch, ba=ba, nb=nb_, no=no, ac=ac, of=of, nq=nq, sp=sp, nt=nt, dd=d * d, dx=d * dp, pa=np.abs(dp), up=np.where(d > 0, d * dp, 0), u2=np.where(d > 0, d * d, 0), dn=np.where(d < 0, d * dp, 0), d2=np.where(d < 0, d * d, 0)).items()}; j = np.arange(N); F = {}
     def ven(k, W): return K[k][j] - K[k][np.maximum(j - W, 0)]

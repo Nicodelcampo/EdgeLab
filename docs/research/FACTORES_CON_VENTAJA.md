@@ -1860,7 +1860,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (270)
+## NO_REPETIR (274)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1969,6 +1969,26 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ocho reglas, DESC 2018-2026
   - Siguiente: Entrar en hora y dejar correr hasta la salida original
   - Evidencia: `docs/research/mejoras_con_flujo_20261226/EXPLORACION.md`
+- **Estrategias populares de biblioteca (huecos, barridas, rangos de sesión, medias, Ichimoku, Supertrend, patrones diarios) con reglas públicas** (`F-POSITIONALPHA-BIBLIOTECA-NO`, 2026-12-26, POSITIONALPHA_20261226)
+  - Efecto: 38 reglas en 16 futuros: 122 de 584 pares ganan neto y ninguna regla pasa el listón; rangos de sesión −0,15 a −0,20 R y hueco invertido −0,48 R por costo; la mejor, trampa del rango diaria, +0,097 R (t 2,3), es un pico y no una meseta
+  - Dónde: 16 futuros M1, DESC 2008-2026
+  - Siguiente: No bajar más estrategias de precio de bibliotecas; descartar de entrada las de stop chico
+  - Evidencia: `docs/research/positionalpha_20261226/EXPLORACION.md`
+- **Ruptura de volatilidad: apertura más una fracción del rango de ayer, plana al cierre** (`F-RUPTURA-VOLATILIDAD-ES-LA-RUPTURA-NQ`, 2026-12-26, POSITIONALPHA_20261226)
+  - Efecto: Bruto positivo en 8 de 8 variantes (t 3,3 a 4,6 en 16 mercados) y neto sólo en NQ desde 2020 (+0,025 a +0,028 ATR por sesión); los días sin ORB ni ruptura previa −0,011 y sobre las dos agrega +0,012 (t 1,1)
+  - Dónde: 16 futuros M1, DESC 2008-2026
+  - Siguiente: No sumarla a la canasta: es la misma apuesta que ORB_NQ y RUPTURA_PREVIA
+  - Evidencia: `docs/research/positionalpha_20261226/EXPLORACION.md`
+- **Momentum sólo de precio en velas de 4 horas y diarias: canales y cruces de medias** (`F-MOMENTUM-LENTO-FUTUROS-SIN-NETO`, 2026-12-26, POSITIONALPHA_20261226)
+  - Efecto: 24 variantes en 16 futuros: ninguna llega a t 1,3 neto de costo; los canales diarios largos ganaban antes de 2018 y pierden después
+  - Dónde: 16 futuros M1 ajustados por cambio de contrato, DESC 2008-2026
+  - Siguiente: Momentum sólo con un motivo (flujo obligado) o en la familia ya confirmada de bonos y metales
+  - Evidencia: `docs/research/positionalpha_20261226/EXPLORACION.md`
+- **Reglas nacidas de lecturas de ticks (absorción, barridas, puntas, impacto, toxicidad) con diez mercados juntos** (`F-TICKS-DIEZ-MERCADOS-SIN-REGLA`, 2026-12-26, REGLAS_TICKS_20261226)
+  - Efecto: Hasta 776 celdas por grupo: mejor t 2,9 a 3,3 contra listón 3,5 a 3,7; fuera de los índices sólo 3 % paga el costo
+  - Dónde: Diez futuros, ticks DESC agosto 2025 a julio 2026
+  - Siguiente: Sólo volver a medir sin cambios, con más sesiones, la asimetría de impacto en índices en NY (30 min, −0,028 a −0,047 ATR al revés)
+  - Evidencia: `docs/research/reglas_ticks_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
