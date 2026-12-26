@@ -2113,3 +2113,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-26):** CANASTA_TOTAL_REP_HOLDOUT_20261226: Canasta de 15 reglas de baja frecuencia en REP y HOLDOUT juntos: suma, no concluye; correlación media casi cero. `canasta_total_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Canasta con otros pesos o menos patas: no se mide sobre estos datos. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Encaje de la canasta en una cuenta con sus reglas de pérdida. <!-- cierre:CANASTA_TOTAL_REP_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** YEN_PAGO_REP_20261226: Yen tras el día de pago en REP: suma, sin concluir. `yen_pago_rep_20261226/RESULTADO.md`. <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:YEN_PAGO_REP_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:YEN_PAGO_REP_20261226 -->

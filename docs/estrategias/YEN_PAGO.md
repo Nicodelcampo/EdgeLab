@@ -24,6 +24,7 @@ Los importadores japoneses compran dólares en el fix de Tokio; después el yen 
 
 - La R es el stop: medio rango medio de 20 sesiones. +0,184 R son +0,092 rangos.
 - Desde 2020 rinde menos (+0,072 rangos netos): necesita varias patas al lado.
+- REP leído el 2026-12-26: +0,131 R, p 0,12. Suma, pero no concluye; no se ajusta mirando REP. HOLDOUT sin leer.
 
 ## Para pasarla a NT8
 

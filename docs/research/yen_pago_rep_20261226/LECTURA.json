@@ -1,0 +1,149 @@
+{
+ "titulo": "Yen tras el pago de los importadores: en REP suma, pero no concluye",
+ "fecha": "2026-12-26",
+ "campania": "YEN_PAGO_REP_20261226",
+ "familia": "YEN_PAGO_JAPON",
+ "veredicto": "SIN_POTENCIA según el criterio fijado: neto {{REP/YEN_PAGO/neto}} R en REP (p {{REP/YEN_PAGO/p}}; hacía falta 0,10 o menos) contra {{DESC/YEN_PAGO/neto}} en DESC. LORD++ no rechaza. Sigue como pista; no va a una cuenta.",
+ "gana": "Neto positivo, sin poder afirmarlo: Sharpe {{REP/YEN_PAGO/sharpe}}, entre {{REP/YEN_PAGO/ic90/0}} y {{REP/YEN_PAGO/ic90/1}}. Una sola noche deja {{DESCRIPTIVO.json#mejor_REP/R}} R; sin ella el neto baja a {{DESCRIPTIVO.json#REP/sin_la_mejor}}.",
+ "de_donde": "Del día de pago: los otros días a la misma hora dan {{REP/YEN_PAGO/placebo_neto}} R (p placebo {{REP/YEN_PAGO/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "R por operación (1 R es el stop, medio rango medio de 20 sesiones); decide sólo la fila REP",
+   "encabezado": [
+    "Corte",
+    "Ops",
+    "Neto R",
+    "t",
+    "Total R",
+    "Neto sin las 3 mejores",
+    "USD por contrato"
+   ],
+   "filas": [
+    [
+     "**REP (decide)**",
+     "{{DESCRIPTIVO.json#REP/ops}}",
+     "{{DESCRIPTIVO.json#REP/neto}}",
+     "{{DESCRIPTIVO.json#REP/t}}",
+     "{{DESCRIPTIVO.json#REP/total}}",
+     "{{DESCRIPTIVO.json#REP/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP/usd}}"
+    ],
+    [
+     "DESC",
+     "{{DESCRIPTIVO.json#DESC/ops}}",
+     "{{DESCRIPTIVO.json#DESC/neto}}",
+     "{{DESCRIPTIVO.json#DESC/t}}",
+     "{{DESCRIPTIVO.json#DESC/total}}",
+     "{{DESCRIPTIVO.json#DESC/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#DESC/usd}}"
+    ],
+    [
+     "REP hasta 2012",
+     "{{DESCRIPTIVO.json#REP_hasta2012/ops}}",
+     "{{DESCRIPTIVO.json#REP_hasta2012/neto}}",
+     "{{DESCRIPTIVO.json#REP_hasta2012/t}}",
+     "{{DESCRIPTIVO.json#REP_hasta2012/total}}",
+     "{{DESCRIPTIVO.json#REP_hasta2012/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP_hasta2012/usd}}"
+    ],
+    [
+     "REP 2013-2019",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/ops}}",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/neto}}",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/t}}",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/total}}",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP_de2013a2019/usd}}"
+    ],
+    [
+     "REP desde 2020",
+     "{{DESCRIPTIVO.json#REP_desde2020/ops}}",
+     "{{DESCRIPTIVO.json#REP_desde2020/neto}}",
+     "{{DESCRIPTIVO.json#REP_desde2020/t}}",
+     "{{DESCRIPTIVO.json#REP_desde2020/total}}",
+     "{{DESCRIPTIVO.json#REP_desde2020/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP_desde2020/usd}}"
+    ],
+    [
+     "REP, día 25",
+     "{{DESCRIPTIVO.json#REP_dia25/ops}}",
+     "{{DESCRIPTIVO.json#REP_dia25/neto}}",
+     "{{DESCRIPTIVO.json#REP_dia25/t}}",
+     "{{DESCRIPTIVO.json#REP_dia25/total}}",
+     "{{DESCRIPTIVO.json#REP_dia25/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP_dia25/usd}}"
+    ],
+    [
+     "REP, último hábil",
+     "{{DESCRIPTIVO.json#REP_ultimo/ops}}",
+     "{{DESCRIPTIVO.json#REP_ultimo/neto}}",
+     "{{DESCRIPTIVO.json#REP_ultimo/t}}",
+     "{{DESCRIPTIVO.json#REP_ultimo/total}}",
+     "{{DESCRIPTIVO.json#REP_ultimo/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#REP_ultimo/usd}}"
+    ],
+    [
+     "DESC y REP, desde 2020",
+     "{{DESCRIPTIVO.json#TODO_desde2020/ops}}",
+     "{{DESCRIPTIVO.json#TODO_desde2020/neto}}",
+     "{{DESCRIPTIVO.json#TODO_desde2020/t}}",
+     "{{DESCRIPTIVO.json#TODO_desde2020/total}}",
+     "{{DESCRIPTIVO.json#TODO_desde2020/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#TODO_desde2020/usd}}"
+    ],
+    [
+     "DESC y REP, todo",
+     "{{DESCRIPTIVO.json#TODO/ops}}",
+     "{{DESCRIPTIVO.json#TODO/neto}}",
+     "{{DESCRIPTIVO.json#TODO/t}}",
+     "{{DESCRIPTIVO.json#TODO/total}}",
+     "{{DESCRIPTIVO.json#TODO/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#TODO/usd}}"
+    ],
+    [
+     "Todo, sin el 28-abr-2016 ni el Brexit",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/ops}}",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/neto}}",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/t}}",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/total}}",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/sin_3_mejores}}",
+     "{{DESCRIPTIVO.json#TODO_sin_2_noches/usd}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El control sí se repite: en DESC y en REP, a esa hora los días sin pago pierden y los de pago ganan.",
+  "En REP el día 25 no gana ({{DESCRIPTIVO.json#REP_dia25/neto}} R) y todo sale del último hábil ({{DESCRIPTIVO.json#REP_ultimo/neto}} R). En DESC ganaban los dos. No se separa la regla por esto: sería elegir mirando REP.",
+  "La mejor noche es el 28 de abril de 2016, último hábil de ese mes. Junto con la del Brexit pesa mucho en la historia; sin las dos, el total sigue en {{DESCRIPTIVO.json#TODO_sin_2_noches/neto}} R por operación.",
+  "La versión rehecha vela por vela coincide en las {{VERIFICACION.json#REP/comunes}} operaciones."
+ ],
+ "limites": [
+  "Potencia declarada: 0,87 con el efecto de DESC y 0,43 con la mitad. El resultado queda en el medio: no la confirma ni la descarta.",
+  "El total de DESC y REP está inflado, porque la regla se eligió en DESC.",
+  "Hace menos de dos operaciones por mes: corrió por una excepción de Nico al mínimo de cuatro."
+ ],
+ "frecuencia": "{{REP/YEN_PAGO/ops_mes}} operaciones por mes en REP y {{DESC/YEN_PAGO/ops_mes}} en DESC.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — sesión con cambio de contrato, la siguiente y las que siguen a un hueco.",
+ "herramientas": [
+  "edgelab/sdk/fichas.py",
+  "edgelab/sdk/calendario_japon.py",
+  "docs/research/yen_pago_rep_20261226/verificar.py",
+  "docs/research/yen_pago_rep_20261226/descriptivo.py"
+ ],
+ "factor": {
+  "id": "F-YEN-PAGO-REP-NO-CONCLUYE",
+  "estado": "EN_SEGUIMIENTO",
+  "reemplaza": "F-YEN-PAGO-BANCOS-Y-STOP",
+  "factor": "Comprar 6J a las 09:55 de Tokio el 25 y el último hábil japonés del mes, salir 02:00 de Nueva York, stop de 0,5 rangos",
+  "efecto": "REP {{REP/YEN_PAGO/neto}} R (p {{REP/YEN_PAGO/p}}, p placebo {{REP/YEN_PAGO/p_placebo}}); DESC {{DESC/YEN_PAGO/neto}}. En REP el día 25 no gana",
+  "donde": "6J de NT8; HOLDOUT sin leer",
+  "siguiente": "Peso cero. No separar el 25 del último mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico"
+ },
+ "medido": "Yen tras el día de pago en REP: suma, sin concluir.",
+ "no_medido": [
+  "HOLDOUT (sellado).",
+  "Operación en papel o en vivo."
+ ]
+}
