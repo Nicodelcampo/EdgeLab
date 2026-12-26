@@ -541,6 +541,12 @@ def _opciones_diarias() -> pd.DataFrame:
     d = pd.read_csv(Path(__file__).resolve().parents[2] / "config" / "series" / "opciones_diarias.csv"); d.index = pd.to_datetime(d.pop("fecha").astype(str)); return d.sort_index()
 
 
+def miedo_unico(M: Mercado, avisos: int = 1):
+    """`avisos` o más de estos tres: PANICO, prima de QQQ alta, sesgo de SPY alto; y el último cierre antes de las 18:30 está bajo la mitad del rango de la sesión anterior."""
+    z = [panico(M), opciones_diarias(M, "qqq_prima", memoria="serie"), opciones_diarias(M, "skew25")]; h, l = M.rango(M0, 1019); p = M.ultimo(-330); lugar = p - (M.previo(h) + M.previo(l)) / 2
+    return _r((sum(x["activa"].astype(int) for x in z) >= avisos) & (lugar < 0), np.all([x["valida"] for x in z], axis=0) & np.isfinite(lugar))
+
+
 def ibs_bajo_con_miedo(M: Mercado, tope: float = 0.3, veces: float = 1.1):
     """IBS del contado bajo y VIX al menos `veces` su media de 10 al cierre del mismo día: el VIX cierra 16:15, se opera desde las 18:05."""
     v = _cboe()["vix_close"].dropna(); r = (v / v.rolling(10, min_periods=6).mean()).reindex(pd.to_datetime(M.ses.astype(str))).to_numpy(); x = ibs_al(M, 955); return _r((x < tope) & (r >= veces), np.isfinite(x) & np.isfinite(r))
@@ -631,6 +637,7 @@ SENALES = {
     "NOCHE_ARRIBA": Senal(noche_arriba, INDICES, 955, "swing_y_canastas_20261223: noche arriba y día abajo"),
     "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos"),
     "OPCIONES": Senal(opciones_diarias, INDICES, M0, "spy_gex_local_20261221 e iv_nasdaq_sesion_20261221"),
+    "MIEDO_UNICO": Senal(miedo_unico, INDICES, -330, "miedo_unico_20261226: PÁNICO u opciones con el precio bajo la mitad de ayer"),
     "IBS_CON_MIEDO": Senal(ibs_bajo_con_miedo, INDICES, 1019, "swing_y_canastas_20261223: IBS que paga con día violento"),
     "SIGUE_FED": Senal(sigue_reaccion_fed, FUTUROS_16, M0, "opus_fed_macro_20261222: noche tras la Fed"),
     "SIGUE_ASIA": Senal(sigue_asia, ("GC",), 186, "opus_nuevo_flujos_20261222: oro sigue la madrugada", hora_zona=("15:05", "Asia/Shanghai")),

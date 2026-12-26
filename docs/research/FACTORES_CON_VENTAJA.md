@@ -10,10 +10,10 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
-  - Efecto: +0,161 rangos netos (304 noches, t 3,7; desde 2020 +0,134); arriba de la mitad, cerca de 0; noches bajas sin aviso, negativas
+  - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
-  - Siguiente: Unirla con PÁNICO en una sola regla de miedo; sin REP por separado
-  - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+  - Siguiente: Papel: tamaño según avisos y stop de 1 rango; sin REP
+  - Evidencia: `docs/research/miedo_unico_20261226/EXPLORACION.md`
 - **ORO_MADRUGADA sólo si el rango de ayer fue angosto** (`F-ORO-MADRUGADA-TRAS-DIA-QUIETO`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: +0,126 rangos netos con ayer menor que 0,6 del normal (185 noches, t 2,9; desde 2020 +0,177); −0,021 si no
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
