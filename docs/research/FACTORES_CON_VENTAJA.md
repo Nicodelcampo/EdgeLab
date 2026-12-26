@@ -1325,7 +1325,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (112)
+## EN_SEGUIMIENTO (111)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1393,11 +1393,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Efecto: 10 días por mes, +0,026 ATR por día al costo de cada época (t 1,5) y +0,053 al de hoy (t 3,1); 2025 aporta 70 % de lo ganado desde 2020; correlación 0,19 o menos con lo que ya hay
   - Dónde: DESC 2006-2026
   - Siguiente: No abrir REP: potencia 50 % con la ventaja medida y 21 % con la mitad
-  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
-- **Asia corrió 0,3 ATR o más en una divisa, Londres cruza la apertura asiática y ayer no fue para ese lado: seguir el cruce hasta las 11:00** (`F-ASIA-ATRAPADA-DIVISAS`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
-  - Efecto: Bruto +0,070 ATR (t 2,0), neto +0,041 (t 1,2), 5 de 5 divisas; sube con el tamaño del movimiento; 1 de 300 placebos la iguala. 11 de 21 años positivos y −0,027 sin los 10 mejores días. El corte a divisas se vio después
-  - Dónde: DESC 2006-2026: 6E, 6B, 6J, AUDUSD, USDCHF; 234 ops
-  - Siguiente: Sólo como pata de una canasta de divisas junto con YEN_PAGO; sola no tiene potencia
   - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
@@ -1890,7 +1885,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (278)
+## NO_REPETIR (279)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2039,6 +2034,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2006-2026, futuros e índices de contado
   - Siguiente: No buscar más formas de atrapados
   - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
+- **Asia corrió 0,3 ATR o más en una divisa, Londres cruza la apertura asiática y ayer no fue para ese lado: seguir el cruce hasta las 11:00** (`F-ASIA-ATRAPADA-DIVISAS`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: Bruto +0,070 ATR (t 2,0), neto +0,041 (t 1,2), 5 de 5 divisas; sube con el tamaño del movimiento; 1 de 300 placebos la iguala. 11 de 21 años positivos y −0,027 sin los 10 mejores días. El corte a divisas se vio después. Junto con YEN_PAGO baja el Sharpe de 1,08 a 0,89 y mejora sólo en 19 % de los remuestreos
+  - Dónde: DESC 2006-2026: 6E, 6B, 6J, AUDUSD, USDCHF; 234 ops
+  - Siguiente: Cerrada: no tiene potencia sola ni suma acompañada
+  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`, `docs/research/canasta_divisas_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

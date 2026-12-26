@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (278 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (279 vigentes en FACTORES.jsonl)
 - `F-VIX-FORMAS-NO` (2026-12-26): Formas del VIX como señal de la sesión siguiente: sube con el índice, cierra…
 - `F-TICKS-NO-MEJORAN-LAS-REGLAS-NQ` (2026-12-26): Filtro, tamaño, demora, corte, suma y reentrada con lecturas de ticks (absorc…
 - `F-TICKS-DIEZ-MERCADOS-SIN-REGLA` (2026-12-26): Reglas nacidas de lecturas de ticks (absorción, barridas, puntas, impacto, to…
@@ -59,7 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-DATO-EMPALME-6J-NKD-SIN-PAUSA` (2026-12-26): Usar 6J o NKD de noche sin coser el cambio de contrato de la 01:00
 - `F-CRUCES-HORAS-POR-VOLATILIDAD-NO` (2026-12-26): Un mercado anticipa a otro a escala de horas (bonos, petróleo, oro, rotación…
 - `F-CRUCES-HORAS-15-MERCADOS-NO` (2026-12-26): El movimiento previo de un futuro anticipa las horas siguientes de otro, incl…
-- Ver lista completa `NO_REPETIR` (278) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (279) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

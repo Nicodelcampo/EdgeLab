@@ -94,5 +94,5 @@ ASIA_ATRAPADA sólo empataba a su control, así que por la regla escrita no le t
 
 ## Sigue
 1. No buscar más formas de «quedó atrapado»: diez probadas, una dudosa y una que sólo anda desde 2016.
-2. Asia atrapada en divisas: juntar con `YEN_PAGO` como patas de poca frecuencia en divisas; sola no tiene potencia para REP.
+2. Asia atrapada en divisas: medida junto con `YEN_PAGO`, no suma; cerrada (`docs/research/canasta_divisas_20261226/EXPLORACION.md`).
 3. CIERRE_CONFIRMADO: entender por qué se apagó en 2020 antes de usarla.
