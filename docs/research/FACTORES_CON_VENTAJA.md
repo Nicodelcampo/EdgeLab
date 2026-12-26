@@ -1290,7 +1290,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (102)
+## EN_SEGUIMIENTO (103)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1309,6 +1309,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES NQ YM RTY M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
+- **Caída limpia (F-CAIDA-LIMPIA-NOCHE-INDICES) sin tocar en DAX, FTSE, Nikkei y Euro Stoxx** (`F-CAIDA-LIMPIA-AFUERA-NO-CONCLUYE`, 2026-12-26, CAIDA_LIMPIA_EXTERNA_20261226)
+  - Efecto: +0,049 rangos netos por noche (209 noches, t 0,8); −0,098 en las 110 noches en que no avisó en EE. UU.; CAC, Suiza y Australia −0,044; 30 minutos tarde −0,008
+  - Dónde: CFD Dukascopy, DESC 2012-2026
+  - Siguiente: Sólo PÁNICO con caída limpia en papel; sin REP
+  - Evidencia: `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
