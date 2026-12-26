@@ -1,5 +1,7 @@
 # Diecisiete reglas con alguien obligado a operar: queda una
 
+> **Después:** la regla del BCE no se repitió en cuatro divisas nuevas (neto −0,006). Queda en seguimiento, no como pista. Ver `grupos_de_eventos_20261226/EXPLORACION.md`.
+
 Estado: EXPLORACION, sólo DESC. No se leyó REP ni HOLDOUT; nada confirmado.
 Frecuencia: la que queda opera 0,6 días por mes (82 días en 21 años de DESC).
 Lectura en dos preguntas: ¿gana neto? Sí, +0,125 ATR por operación (+0,25 R). ¿De dónde sale? Del día del BCE: el mismo movimiento cualquier otro día no paga.

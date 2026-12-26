@@ -1,6 +1,6 @@
 # BCE_SIGUE — Seguir a la divisa después del BCE
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias BCE_SIGUE --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista débil de DESC, sin réplica (GENERADO por `python -m edgelab estrategias BCE_SIGUE --write`; se edita `config/estrategias.json`)
 
 Después de la conferencia del Banco Central Europeo, los fondos lentos tardan horas en ajustar sus divisas. Si el euro o la libra ya se movieron 0,25 rangos de 07:40 a 09:30, se sigue ese lado hasta 15:55.
 
@@ -27,6 +27,7 @@ Después de la conferencia del Banco Central Europeo, los fondos lentos tardan h
 - Opera poco: 8 conferencias por año (12 hasta 2014) y sólo las que mueven el precio lo suficiente.
 - Es la mejor de 17 reglas miradas en la misma tanda.
 - En Inglaterra, Australia y Suiza la misma regla dio el mismo signo en conjunto, sin alcanzar el corte fijado (t 1,27 contra 1,65).
+- No se repitió en cuatro divisas nuevas con seis bancos centrales: neto −0,006 rangos en 138 días.
 - REP y HOLDOUT sin leer.
 
 ## Para pasarla a NT8
