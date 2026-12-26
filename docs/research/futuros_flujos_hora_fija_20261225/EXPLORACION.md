@@ -104,7 +104,7 @@ Regla: precio de 18:05 como referencia; orden límite de compra 0,2 ATR abajo y 
 |---|---|---|---|---|
 | D. En juego a las 10:00 | volumen > 1,25, movimiento > 0,5 ATR, costo < 0,04; seguir a 15:55 | +0,040 (t 1,3) | +0,022 (t 0,7), placebo +0,002 | no pasa: 5 de 11 años, −0,030 sin 10 días, 0 desde 2017 |
 | A. Noche tras cierre muy vendedor | volumen con signo en el 20 % más bajo; 18:30 a 09:25 | +0,039 (t 2,4) | +0,001 (t 0,0) | cerrada; coincide con el Banco de la Reserva de Nueva York |
-| C. Índices en su sesión | primera hora de acuerdo con el salto | +0,026 (t 0,9) | +0,015; FTSE y ASX 0,000 | cerrada; sólo DAX (+0,105 en pares), pista que ya estaba |
+| C. Índices en su sesión | primera hora de acuerdo con el salto | ~~+0,026~~ −0,009 (t −0,6) | ~~+0,015~~ −0,006; FTSE y ASX 0,000 | cerrada. **Corregido el 26/12:** el DAX se leía con el reloj corrido (el archivo está en UTC); bien leído da −0,016 en pares, no +0,105 |
 | F. Oro y plata, noche contra día | comprar GC 18:05 a 02:00 | −0,013 | no se abrió | cerrada: bruto 0,026 contra costo 0,038 |
 | G. Misma media hora | 60 sesiones, 3 contra 3 | −0,044 | no se abrió | cerrada: bruto 0,0007 |
 | E. Límite al mediodía | 0,3 ATR, sale 14:00 | −0,005 | no se abrió | cerrada |

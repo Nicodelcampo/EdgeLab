@@ -40,8 +40,8 @@ def local(nombre):
     if not f.exists():
         D = Path("/home/user/EdgeLab/data") / ruta
         if ruta.endswith("csv"):
-            d = pd.read_csv(D, usecols=["Date", "Time", "Open"]); t = pd.to_datetime(d.Date.astype(str) + " " + d.Time) - pd.Timedelta(hours=7)   # sello de la fuente = hora de NY + 7
-            d = pd.DataFrame(dict(t=t.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT"), o=d.Open, sp=np.nan)).dropna(subset=["t"])
+            d = pd.read_csv(D, usecols=["Date", "Time", "Open"]); from edgelab.discovery.lectura_contado import sqx_utc   # 2026-12-26: el DAX viene en UTC; antes se leía como Nueva York + 7
+            d = pd.DataFrame(dict(t=pd.Series(sqx_utc(d, D.name).tz_localize("UTC")), o=d.Open.to_numpy(), sp=np.nan))
         else:
             d = pd.read_parquet(D, columns=["time_utc_ns", "bid_open", "ask_open"]); o = (d.bid_open + d.ask_open) / 2
             d = pd.DataFrame(dict(t=pd.to_datetime(d.time_utc_ns, utc=True), o=o, sp=(d.ask_open - d.bid_open) / o * 1e4))

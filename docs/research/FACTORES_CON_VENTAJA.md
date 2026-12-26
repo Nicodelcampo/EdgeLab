@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+- **La noche corrió 0,3 ATR o más, en la sesión el precio cruza la apertura de la noche y ayer no fue para ese lado: seguir el cruce hasta el cierre** (`F-NOCHE-ATRAPADA-FRESCA`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: EE. UU. bruto +0,060 ATR (t 2,2); siete índices que no la eligieron +0,053 (t 2,7), control −0,027. Neto +0,027 (t 1,5) y −0,005 sin los 10 mejores días. Sube con el tamaño de la noche en los dos grupos
+  - Dónde: DESC 2006-2026, 11 índices, 1.326 ops
+  - Siguiente: Más muestra con noche de 0,4 ATR o más y cruce en los primeros 15 minutos; no agrandar la grilla
+  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -670,7 +675,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (113)
+## PALANCA_DE_DISENO (115)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +719,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ M1, DESC 2018-2026, 2.294 operaciones
   - Siguiente: Usarla sólo para elegir cuando faltan contratos o cupo de operaciones; no como regla nueva
   - Evidencia: `docs/research/mejoras_con_flujo_20261226/EXPLORACION.md`
+- **Seguir el movimiento del día sólo cuando hay alguien obligado y ayer no fue para ese lado** (`F-MOMENTUM-PAGA-CUANDO-ES-FRESCO`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: Sin motivo +0,003 ATR en 86.391 casos; con ayer a favor pierden 5 de 6 reglas. No mejora ORB_NQ ni RUPTURA_PREVIA
+  - Dónde: DESC, 16 futuros
+  - Siguiente: Usarlo al diseñar reglas nuevas; no agregarlo a ORB ni a RUPTURA_PREVIA
+  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
+- **En data/m1dk, DAX, Nikkei, WTI y Russell están en UTC; sólo los pares *_M1_dukas están en hora de Nueva York + 7** (`F-DATO-M1DK-RELOJ-DAX-UTC`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: Leer el DAX como Nueva York + 7 lo corre 2 o 3 horas y creó una ventaja falsa: +0,105 pasó a −0,016
+  - Dónde: Corregido en R2_base.py. Siguen con el reloj viejo edgelab/metasimu/datos_v2.py (DAX, WTI y Nikkei) y herramientas de noviembre
+  - Siguiente: Leer siempre con el lector de edgelab.research.m1_intradia, que ya distingue los dos relojes desde el 16 de noviembre
+  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`, `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1310,7 +1325,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (109)
+## EN_SEGUIMIENTO (110)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1369,6 +1384,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES, NQ, YM y RTY M1 desde 2006
   - Siguiente: Peso cero; no releer ni cambiar el VIX, la salida ni los índices sobre estos datos
   - Evidencia: `docs/research/noche_arriba_con_miedo_rep_holdout_20261226/RESULTADO.md`, `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`, `docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md`
+- **Seis reglas de momentum con motivo juntas y con el mismo riesgo (stops frescos, acuerdo, noche atrapada, cierre confirmado, squeeze, imán)** (`F-MOMENTUM-MOTIVO-CANASTA-SEIS`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: 10 días por mes, +0,026 ATR por día al costo de cada época (t 1,5) y +0,053 al de hoy (t 3,1); 2025 aporta 70 % de lo ganado desde 2020; correlación 0,19 o menos con lo que ya hay
+  - Dónde: DESC 2006-2026
+  - Siguiente: No abrir REP: potencia 50 % con la ventaja medida y 21 % con la mitad
+  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1860,7 +1880,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (274)
+## NO_REPETIR (276)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1989,6 +2009,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Diez futuros, ticks DESC agosto 2025 a julio 2026
   - Siguiente: Sólo volver a medir sin cambios, con más sesiones, la asimetría de impacto en índices en NY (30 min, −0,028 a −0,047 ATR al revés)
   - Evidencia: `docs/research/reglas_ticks_20261226/EXPLORACION.md`
+- **Momentum por volatilidad objetivo, cruce de medias, retroceso al VWAP, márgenes, márgenes en Japón, cobertura en el fix, envolvente y noche atrapada en materias primas** (`F-MOMENTUM-MOTIVOS-MUERTOS`, 2026-12-26, MOMENTUM_CON_MOTIVO_20261226)
+  - Efecto: Bruto menor al costo. Stops viejos por varios días: +0,148 donde se eligió y −0,034 en mercados nuevos
+  - Dónde: DESC 2006-2026
+  - Siguiente: No repetir estas formas
+  - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
+- **9AM CR Model: barrida del extremo de la vela 08:00-09:00 y vuelta, con cuatro entradas, cuatro objetivos y filtro de nivel mayor** (`F-9AM-CR-MASSIMOTSR-NO`, 2026-12-26, VELA_9AM_20261226)
+  - Efecto: NQ bruto +0,02 a +0,23 R y neto −0,36 a −0,66 al extremo opuesto; acierta 26-37 %. El bruto del order block es sobre todo relleno ideal. La vela de las 7 rinde igual
+  - Dónde: DESC 2006-2026, NQ ES YM RTY EMD, 51 variantes
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/vela_9am_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
@@ -2065,7 +2095,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No repetir
   - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Oro y plata de noche contra día, misma media hora de días previos entre 14 futuros, y primera hora de DAX, CAC, Nikkei, FTSE y ASX** (`F-FUTUROS-NOCHE-DIA-Y-MEDIA-HORA-NO`, 2026-12-25, NOCHE_INTRADIA_20261225)
-  - Efecto: Las dos primeras no pagan el costo ni en bruto; la tercera da 0,000 en FTSE y ASX y sólo gana en DAX
+  - Efecto: Las dos primeras no pagan el costo ni en bruto; la tercera da 0,000 en FTSE y ASX y tampoco gana en DAX (corregido el 26/12: el reloj del DAX estaba corrido)
   - Dónde: DESC 2007-2026
   - Siguiente: No repetir
   - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
