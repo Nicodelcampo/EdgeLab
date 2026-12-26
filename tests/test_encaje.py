@@ -34,3 +34,11 @@ def test_lo_medido_manda_sobre_lo_declarado():
     assert any("operaciones/mes" in x for x in E.verificar_medido(pre, 1.2, 40))
     assert E.verificar_medido(pre, 6.0, 300) == []
     assert E.verificar_medido("Fecha: 2026-12-10\n", 1.0, 5) == []                # pre-registro viejo, sin «Encaje:»
+
+
+def test_excepcion_de_frecuencia_vale_solo_para_la_campana_autorizada():
+    cuerpo = "\nFecha: 2026-12-26\nEncaje: cuenta=intradia_prop; ops_mes=1.6; ops_rep=67; potencia_rep={}; bruto_sd=0.2\n"
+    si, otra = "# Pre-registro: yen_pago_rep_20261226 (`X`)", "# Pre-registro: yen_pago_holdout_20261226 (`X`)"
+    assert E.errores_preregistro(si + cuerpo.format(0.87)) == [] and E.verificar_medido(si + cuerpo.format(0.87), 1.6, 67) == []
+    assert any("operaciones por mes" in x for x in E.errores_preregistro(otra + cuerpo.format(0.87))) and E.verificar_medido(otra + cuerpo.format(0.87), 1.6, 67)
+    assert any("potencia" in x for x in E.errores_preregistro(si + cuerpo.format(0.3)))      # los otros mínimos siguen

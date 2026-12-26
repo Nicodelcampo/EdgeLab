@@ -1,0 +1,8 @@
+{
+ "pregunta": "¿Comprar yenes tras el pago de los importadores japoneses gana neto en REP?",
+ "familia": "YEN_PAGO_JAPON",
+ "primarias": ["YEN_PAGO"],
+ "fichas": [
+  {"id": "YEN_PAGO", "senal": "PAGO_JAPON", "parametros": {"bancos": true}, "mercados": ["6J"], "ventana": ["09:55", "02:00"], "zona": "Asia/Tokyo", "unidad": "tr20", "stop_atr": 0.5, "costo": "hora"}
+ ]
+}

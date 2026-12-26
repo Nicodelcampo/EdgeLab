@@ -13,19 +13,26 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 ENCAJE_RX = r"^Encaje:\s*(.*)$"
 FECHA_RX = r"^Fecha:\s*(\d{4}-\d{2}-\d{2})"
+TITULO_RX = r"\A# Pre-registro: ([A-Za-z0-9_]+)"
 
 
 def necesidades(root: Path | None = None) -> dict[str, Any]:
     return json.loads(((root or ROOT) / "config/necesidades.json").read_text(encoding="utf-8"))
 
 
+def frecuencia_autorizada(texto: str, root: Path | None = None) -> bool:
+    """¿Nico autorizó esta campaña, por su nombre en el título, por debajo de la frecuencia mínima? (`excepciones` de necesidades.json)"""
+    m = re.search(TITULO_RX, texto); return bool(m and not m.group(1).startswith("_") and necesidades(root).get("excepciones", {}).get(m.group(1)))
+
+
 def evaluar(cuenta: str, ops_mes: float, ops_rep: float | None = None, potencia_rep: float | None = None,
-            bruto_sd: float | None = None, root: Path | None = None) -> dict[str, Any]:
-    """ENCAJA o NO_ENCAJA con los motivos; nada se calcula acá, sólo se compara lo declarado contra los mínimos."""
+            bruto_sd: float | None = None, root: Path | None = None, frecuencia: bool = True) -> dict[str, Any]:
+    """ENCAJA o NO_ENCAJA con los motivos; nada se calcula acá, sólo se compara lo declarado contra los mínimos.
+    `frecuencia=False`: campaña que Nico autorizó por debajo de las operaciones por mes."""
     n = necesidades(root); m = n["minimos"]; motivos: list[str] = []
     if cuenta not in n["cuentas"]:
         motivos.append(f"cuenta «{cuenta}» desconocida; opciones: {', '.join(n['cuentas'])}")
-    if ops_mes < m["ops_mes"]:
+    if frecuencia and ops_mes < m["ops_mes"]:
         motivos.append(f"{ops_mes:g} operaciones por mes < {m['ops_mes']} ({n['por_que']['ops_mes']})")
     if (ops_rep is None or ops_rep < m["ops_rep"]) and (potencia_rep is None or potencia_rep < m["potencia_rep"]):
         motivos.append(f"no se puede confirmar: REP con {ops_rep if ops_rep is not None else '?'} operaciones (mínimo {m['ops_rep']}) y potencia "
@@ -55,7 +62,7 @@ def errores_preregistro(texto: str, root: Path | None = None) -> list[str]:
         return ["falta la línea «Encaje: cuenta=…; ops_mes=…; ops_rep=…» (config/necesidades.json; se arma con `python -m edgelab encaje`)"]
     try:
         num = lambda k: float(d[k].replace(",", ".")) if k in d else None
-        r = evaluar(d.get("cuenta", ""), num("ops_mes") or 0.0, num("ops_rep"), num("potencia_rep"), num("bruto_sd"), root)
+        r = evaluar(d.get("cuenta", ""), num("ops_mes") or 0.0, num("ops_rep"), num("potencia_rep"), num("bruto_sd"), root, not frecuencia_autorizada(texto, root))
     except ValueError as ex:
         return [f"línea «Encaje:» ilegible ({ex})"]
     return [f"la idea no encaja con las necesidades de Nico: {x}" for x in r["motivos"]]
@@ -72,7 +79,7 @@ def verificar_medido(texto_prereg: str, ops_mes: float, ops_rep_esperadas: float
     """Lo declarado no alcanza: con las operaciones que la regla hizo de verdad en DESC (por mes) y las que tendrá en REP (ops/mes de DESC
     × meses de REP; no mira resultados de REP), ¿sigue encajando? Sin línea «Encaje:» (pre-registros viejos) no aplica."""
     d = leer_linea(texto_prereg)
-    if not d or not ((root or ROOT) / "config/necesidades.json").exists(): return []
+    if not d or not ((root or ROOT) / "config/necesidades.json").exists() or frecuencia_autorizada(texto_prereg, root): return []
     m = necesidades(root)["minimos"]; out = []
     if ops_mes < m["ops_mes"]: out.append(f"medido en DESC: {ops_mes:.2f} operaciones/mes (mínimo {m['ops_mes']}; declaradas {d.get('ops_mes', '?')})")
     if ops_rep_esperadas < m["ops_rep"]:
