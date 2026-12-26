@@ -560,7 +560,8 @@ def puesto_indice(M: Mercado, fuente: str = "precio", media: int = 20, memoria: 
 
 def indice_debil(M: Mercado, desde: float = 0.0, hasta: float = 2 / 3, fuente: str = "precio", media: int = 20):
     """El índice no viene fuerte (`puesto_indice` hasta `hasta`). Pensada como `filtro` de estrategias que siguen el movimiento: con el índice fuerte el día va y vuelve.
-    Con `hasta` 1/3 deja sólo los días débiles. No sirve para las que compran caídas."""
+    Con `hasta` 1/3 deja sólo los días débiles. No sirve para las que compran caídas.
+    Ojo: en ORB_NQ y RUPTURA_PREVIA salió en contra en REP y HOLDOUT (docs/research/rupturas_indice_debil_rep_holdout_20261226)."""
     x = puesto_indice(M, fuente, media); return _r((x >= desde) & (x <= hasta), np.isfinite(x))
 
 

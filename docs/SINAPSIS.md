@@ -22,7 +22,7 @@ Cifras rehechas el mismo día al sacar de la memoria 19 filas separadas por moti
 | Lo mismo en 57 filas auditadas, examinadas aparte | **Aprueba, menos holgado:** 0,103 contra 0,082 |
 | De qué sabe | Miedo 0,23, tendencia 0,21, crédito 0,12, tasas y dólar 0,11. Sin prueba en calendario ni precio de la víspera |
 | Clima común de las estrategias de índices, en campañas y años no vistos | **Aprueba, modesto:** +0,070 desvíos por operación en el tercio bueno, +0,027 en el malo; le gana al 96 % de 48 gemelos |
-| Elegir un filtro para cada estrategia | **No pasa:** −0,002 contra +0,022 que logra el azar. Un filtro común a toda una familia sí funciona: `docs/research/filtro_indice_debil_20261226` |
+| Elegir un filtro para cada estrategia | **No pasa:** −0,002 contra +0,022 que logra el azar. Un filtro común a una familia parecía funcionar y salió en contra fuera de DESC: `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md` |
 | Apagar los días de clima malo, en neto y en una cuenta prop | **No sirve:** no le gana al azar y se cobra menos |
 | Cambiar el tamaño según el clima | **No sirve:** el Sharpe casi no cambia |
 | Anticipar disparadores mecánicos sin una razón detrás | **No pasa:** correlación −0,005 en bruto sobre 811 reglas nuevas |

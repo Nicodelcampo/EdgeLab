@@ -1,5 +1,7 @@
 # El filtro de índice débil, pasado por todas las estrategias de índices
 
+> **Leído después en REP y HOLDOUT: en contra.** En ORB_NQ y RUPTURA_PREVIA los días que el filtro saca rindieron más (0,247 R) que los que deja (0,191 R). Lo de abajo vale sólo como descripción de DESC; el filtro no se usa. Ver [`rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`](../rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md).
+
 **Conclusión:** sirve, y donde más sirve es en las ganadoras. ORB_NQ y RUPTURA_PREVIA juntas ganan lo mismo por mes con un tercio menos de caída y de días operados. También hace que 112 variantes que no pagaban costos pasen a pagarlos (por azar, 34), pero casi todas son otra forma de la misma apuesta: no aparece ninguna estrategia nueva e independiente.
 
 Sólo DESC. REP y HOLDOUT no se tocaron. Se mide con `python -m edgelab filtro-indice --destino <carpeta>`.
@@ -57,6 +59,8 @@ Las otras diez armadas no mejoran: siguen poco el movimiento (PÁNICO, DEVUELVE,
 **Lo que no cierra:** para este par, dejar sólo el tercio bajo empeora (0,132): la ganancia está en los días del medio y los débiles juntos. El filtro sirve para evitar el índice fuerte, no para buscar el débil.
 
 ## Decisión
+
+*Retirada tras la lectura: las dos versiones `_DEBIL` ya no están en `config/estrategias.json`.*
 
 - Se agregan `ORB_NQ_DEBIL` y `RUPTURA_PREVIA_DEBIL` a `config/estrategias.json`, auditadas y sanas. Reemplazan a las originales, no se suman. Las originales quedan para comparar.
 - Cumplen con el criterio escrito antes ORB_NQ y el par; RUPTURA_PREVIA sola queda en el borde (0,055).

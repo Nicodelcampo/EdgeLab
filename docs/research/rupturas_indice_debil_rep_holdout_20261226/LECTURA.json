@@ -1,0 +1,306 @@
+{
+ "titulo": "El filtro de índice débil no funciona fuera de DESC: saca los días buenos",
+ "fecha": "2026-12-26",
+ "campania": "RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226",
+ "familia": "RUPTURAS_INDICE_DEBIL",
+ "veredicto": "EN_CONTRA: en REP y HOLDOUT juntos los días que el filtro deja rinden {{NUEVOS/deja}} R y los que saca {{NUEVOS/saca}} R (diferencia {{NUEVOS/diferencia}}, p {{NUEVOS/p}}); en DESC la diferencia era {{DESC/diferencia}}. LORD++ no rechaza. No se usa.",
+ "gana": "Las dos reglas con filtro suman {{NUEVOS/con_total}} R contra {{NUEVOS/sin_total}} sin filtro, y la peor caída sube de {{NUEVOS/sin_caida}} a {{NUEVOS/con_caida}} R. Ganan por la regla, no por el filtro.",
+ "de_donde": "El filtro no separa días buenos de malos: queda debajo de lo que logra un filtro corrido en el tiempo (percentil 95 del azar: {{NUEVOS/azar_p95}}). El intervalo de la diferencia, por meses, va de {{INTERVALO.json#desde}} a {{INTERVALO.json#hasta}} R y deja afuera el efecto de DESC.",
+ "tablas": [
+  {
+   "titulo": "Neto por día de cada regla, según el filtro",
+   "encabezado": [
+    "Corte",
+    "Días que deja",
+    "Días que saca",
+    "Deja R",
+    "Saca R",
+    "Diferencia",
+    "Azar p95",
+    "p"
+   ],
+   "filas": [
+    [
+     "Meses nuevos (decide)",
+     "{{NUEVOS/dias_deja}}",
+     "{{NUEVOS/dias_saca}}",
+     "{{NUEVOS/deja}}",
+     "{{NUEVOS/saca}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/azar_p95}}",
+     "{{NUEVOS/p}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/dias_deja}}",
+     "{{DESC/dias_saca}}",
+     "{{DESC/deja}}",
+     "{{DESC/saca}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/azar_p95}}",
+     "{{DESC/p}}"
+    ],
+    [
+     "REP",
+     "{{REP/dias_deja}}",
+     "{{REP/dias_saca}}",
+     "{{REP/deja}}",
+     "{{REP/saca}}",
+     "{{REP/diferencia}}",
+     "{{REP/azar_p95}}",
+     "{{REP/p}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/dias_deja}}",
+     "{{HOLDOUT/dias_saca}}",
+     "{{HOLDOUT/deja}}",
+     "{{HOLDOUT/saca}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/azar_p95}}",
+     "{{HOLDOUT/p}}"
+    ],
+    [
+     "Nuevos, ORB_NQ",
+     "{{NUEVOS_ORB_NQ/dias_deja}}",
+     "{{NUEVOS_ORB_NQ/dias_saca}}",
+     "{{NUEVOS_ORB_NQ/deja}}",
+     "{{NUEVOS_ORB_NQ/saca}}",
+     "{{NUEVOS_ORB_NQ/diferencia}}",
+     "{{NUEVOS_ORB_NQ/azar_p95}}",
+     "{{NUEVOS_ORB_NQ/p}}"
+    ],
+    [
+     "Nuevos, RUPTURA_PREVIA",
+     "{{NUEVOS_RUPTURA_PREVIA/dias_deja}}",
+     "{{NUEVOS_RUPTURA_PREVIA/dias_saca}}",
+     "{{NUEVOS_RUPTURA_PREVIA/deja}}",
+     "{{NUEVOS_RUPTURA_PREVIA/saca}}",
+     "{{NUEVOS_RUPTURA_PREVIA/diferencia}}",
+     "{{NUEVOS_RUPTURA_PREVIA/azar_p95}}",
+     "{{NUEVOS_RUPTURA_PREVIA/p}}"
+    ],
+    [
+     "Nuevos 2020-2024",
+     "{{NUEVOS_2020_2024/dias_deja}}",
+     "{{NUEVOS_2020_2024/dias_saca}}",
+     "{{NUEVOS_2020_2024/deja}}",
+     "{{NUEVOS_2020_2024/saca}}",
+     "{{NUEVOS_2020_2024/diferencia}}",
+     "{{NUEVOS_2020_2024/azar_p95}}",
+     "{{NUEVOS_2020_2024/p}}"
+    ],
+    [
+     "Nuevos 2025-2026",
+     "{{NUEVOS_2025_2026/dias_deja}}",
+     "{{NUEVOS_2025_2026/dias_saca}}",
+     "{{NUEVOS_2025_2026/deja}}",
+     "{{NUEVOS_2025_2026/saca}}",
+     "{{NUEVOS_2025_2026/diferencia}}",
+     "{{NUEVOS_2025_2026/azar_p95}}",
+     "{{NUEVOS_2025_2026/p}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Las dos reglas juntas, sin filtro y con filtro",
+   "encabezado": [
+    "Corte",
+    "Total sin",
+    "Total con",
+    "R por mes sin",
+    "R por mes con",
+    "Caída sin",
+    "Caída con"
+   ],
+   "filas": [
+    [
+     "Meses nuevos (decide)",
+     "{{NUEVOS/sin_total}}",
+     "{{NUEVOS/con_total}}",
+     "{{NUEVOS/sin_R_mes}}",
+     "{{NUEVOS/con_R_mes}}",
+     "{{NUEVOS/sin_caida}}",
+     "{{NUEVOS/con_caida}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/sin_total}}",
+     "{{DESC/con_total}}",
+     "{{DESC/sin_R_mes}}",
+     "{{DESC/con_R_mes}}",
+     "{{DESC/sin_caida}}",
+     "{{DESC/con_caida}}"
+    ],
+    [
+     "REP",
+     "{{REP/sin_total}}",
+     "{{REP/con_total}}",
+     "{{REP/sin_R_mes}}",
+     "{{REP/con_R_mes}}",
+     "{{REP/sin_caida}}",
+     "{{REP/con_caida}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/sin_total}}",
+     "{{HOLDOUT/con_total}}",
+     "{{HOLDOUT/sin_R_mes}}",
+     "{{HOLDOUT/con_R_mes}}",
+     "{{HOLDOUT/sin_caida}}",
+     "{{HOLDOUT/con_caida}}"
+    ],
+    [
+     "Nuevos, ORB_NQ",
+     "{{NUEVOS_ORB_NQ/sin_total}}",
+     "{{NUEVOS_ORB_NQ/con_total}}",
+     "{{NUEVOS_ORB_NQ/sin_R_mes}}",
+     "{{NUEVOS_ORB_NQ/con_R_mes}}",
+     "{{NUEVOS_ORB_NQ/sin_caida}}",
+     "{{NUEVOS_ORB_NQ/con_caida}}"
+    ],
+    [
+     "Nuevos, RUPTURA_PREVIA",
+     "{{NUEVOS_RUPTURA_PREVIA/sin_total}}",
+     "{{NUEVOS_RUPTURA_PREVIA/con_total}}",
+     "{{NUEVOS_RUPTURA_PREVIA/sin_R_mes}}",
+     "{{NUEVOS_RUPTURA_PREVIA/con_R_mes}}",
+     "{{NUEVOS_RUPTURA_PREVIA/sin_caida}}",
+     "{{NUEVOS_RUPTURA_PREVIA/con_caida}}"
+    ],
+    [
+     "Nuevos 2020-2024",
+     "{{NUEVOS_2020_2024/sin_total}}",
+     "{{NUEVOS_2020_2024/con_total}}",
+     "{{NUEVOS_2020_2024/sin_R_mes}}",
+     "{{NUEVOS_2020_2024/con_R_mes}}",
+     "{{NUEVOS_2020_2024/sin_caida}}",
+     "{{NUEVOS_2020_2024/con_caida}}"
+    ],
+    [
+     "Nuevos 2025-2026",
+     "{{NUEVOS_2025_2026/sin_total}}",
+     "{{NUEVOS_2025_2026/con_total}}",
+     "{{NUEVOS_2025_2026/sin_R_mes}}",
+     "{{NUEVOS_2025_2026/con_R_mes}}",
+     "{{NUEVOS_2025_2026/sin_caida}}",
+     "{{NUEVOS_2025_2026/con_caida}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Meses nuevos por año, total en R",
+   "encabezado": [
+    "Año",
+    "Días que deja",
+    "Días que saca",
+    "Deja",
+    "Saca"
+   ],
+   "filas": [
+    [
+     "2018",
+     "{{por_anio/2018/dias_deja}}",
+     "{{por_anio/2018/dias_saca}}",
+     "{{por_anio/2018/deja}}",
+     "{{por_anio/2018/saca}}"
+    ],
+    [
+     "2019",
+     "{{por_anio/2019/dias_deja}}",
+     "{{por_anio/2019/dias_saca}}",
+     "{{por_anio/2019/deja}}",
+     "{{por_anio/2019/saca}}"
+    ],
+    [
+     "2020",
+     "{{por_anio/2020/dias_deja}}",
+     "{{por_anio/2020/dias_saca}}",
+     "{{por_anio/2020/deja}}",
+     "{{por_anio/2020/saca}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/dias_deja}}",
+     "{{por_anio/2021/dias_saca}}",
+     "{{por_anio/2021/deja}}",
+     "{{por_anio/2021/saca}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/dias_deja}}",
+     "{{por_anio/2022/dias_saca}}",
+     "{{por_anio/2022/deja}}",
+     "{{por_anio/2022/saca}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/dias_deja}}",
+     "{{por_anio/2023/dias_saca}}",
+     "{{por_anio/2023/deja}}",
+     "{{por_anio/2023/saca}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/dias_deja}}",
+     "{{por_anio/2024/dias_saca}}",
+     "{{por_anio/2024/deja}}",
+     "{{por_anio/2024/saca}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/dias_deja}}",
+     "{{por_anio/2025/dias_saca}}",
+     "{{por_anio/2025/deja}}",
+     "{{por_anio/2025/saca}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/dias_deja}}",
+     "{{por_anio/2026/dias_saca}}",
+     "{{por_anio/2026/deja}}",
+     "{{por_anio/2026/saca}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "En REP la diferencia es {{REP/diferencia}} y en HOLDOUT {{HOLDOUT/diferencia}}: ninguno de los dos la muestra.",
+  "En 2025 y 2026 fue al revés: lo que saca rindió {{NUEVOS_2025_2026/saca}} R por día y lo que deja {{NUEVOS_2025_2026/deja}}. 2026 pesa mucho en eso.",
+  "ORB_NQ queda a favor sin probarse ({{NUEVOS_ORB_NQ/diferencia}} R, p {{NUEVOS_ORB_NQ/p}}); RUPTURA_PREVIA, en contra.",
+  "El p de DESC ({{DESC/p}}) no servía de prueba: el filtro se eligió entre unas 35 medidas sobre esos mismos años y el par se eligió por ser donde más ayudaba.",
+  "El filtro rehecho desde los minutos toma la misma decisión en {{VERIFICACION.json#misma_decision}} de {{VERIFICACION.json#dias}} días, y las operaciones son las mismas ya publicadas."
+ ],
+ "limites": [
+  "Un efecto de la mitad del de DESC queda en el borde del intervalo: no se descarta un efecto chico.",
+  "Los meses no eran vírgenes: las dos reglas ya se habían leído ahí sin filtro.",
+  "Las dos reglas se parecen, así que los días no son del todo independientes.",
+  "La caída se mide sobre meses salteados puestos en orden."
+ ],
+ "frecuencia": "{{INTERVALO.json#dias_mes_con}} días por mes con filtro en los meses nuevos.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con cambio de contrato no opera; el filtro usa precios sin esos saltos.",
+ "herramientas": [
+  "docs/research/rupturas_indice_debil_rep_holdout_20261226/leer.py",
+  "docs/research/rupturas_indice_debil_rep_holdout_20261226/verificar.py",
+  "docs/research/rupturas_indice_debil_rep_holdout_20261226/intervalo.py"
+ ],
+ "factor": {
+  "id": "F-RUPTURAS-INDICE-DEBIL-REP-HOLDOUT-EN-CONTRA",
+  "reemplaza": "F-RUPTURAS-NQ-CON-INDICE-DEBIL",
+  "estado": "NO_REPETIR",
+  "factor": "Sacar de ORB_NQ y RUPTURA_PREVIA los días con el índice en el tercio alto de su año contra la media de 20",
+  "efecto": "REP y HOLDOUT juntos: deja {{NUEVOS/deja}} R, saca {{NUEVOS/saca}} R, p {{NUEVOS/p}}; en DESC la diferencia era {{DESC/diferencia}}",
+  "donde": "NQ M1 desde 2018",
+  "siguiente": "No usar ni releer con otro corte, otra media ni gamma sobre estos datos",
+  "evidencia": [
+   "docs/research/filtro_indice_debil_20261226/EXPLORACION.md",
+   "docs/research/gamma_filtro_20261226/EXPLORACION.md"
+  ]
+ },
+ "medido": "Filtro de índice débil en ORB y RUPTURA, REP y HOLDOUT juntos: en contra.",
+ "no_medido": [
+  "El mismo filtro en las otras familias fuera de DESC.",
+  "La versión con gamma en REP o HOLDOUT: es la misma apuesta y no se lee."
+ ]
+}

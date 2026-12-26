@@ -1,5 +1,7 @@
 # Filtro de gamma: vale la pena, y cómo aplicarlo
 
+> **Leído después en REP y HOLDOUT: en contra.** En ORB_NQ y RUPTURA_PREVIA los días que el filtro saca rindieron más (0,247 R) que los que deja (0,191 R). Lo de abajo vale sólo como descripción de DESC; el filtro no se usa. Ver [`rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`](../rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md).
+
 Estado: EXPLORACION, sólo DESC. No se aplicó todavía a ninguna estrategia: esto define si conviene y el método.
 Frecuencia: sacando el tercio malo queda cerca de dos tercios de las operaciones de cada estrategia.
 Lectura en dos preguntas: ¿gana neto? No es una estrategia, es un filtro: en el tercio malo las que siguen el movimiento tienen bruto cero y pierden el costo. ¿De dónde sale? De si el índice viene débil o fuerte: débil, el día sigue; fuerte, va y vuelve.

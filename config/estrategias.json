@@ -435,44 +435,6 @@
    "desde": 20180101
   },
   {
-   "id": "ORB_NQ_DEBIL",
-   "nombre": "Ruptura del rango de apertura del Nasdaq con contexto, salvo con el índice fuerte",
-   "evidencia": "pista de DESC; el filtro nunca se leyó en REP ni HOLDOUT, y los de la regla sin filtro ya están gastados",
-   "idea": "Romper el rango de 15 o 60 minutos sólo cuando acompañan dos de tres contextos. No opera si la víspera el índice cerró en el tercio más alto de su año contra su media de 20 sesiones: ahí el día va y vuelve.",
-   "ficha": {
-    "senal": "CONTEXTO_RUPTURA",
-    "filtro": {
-     "senal": "INDICE_DEBIL"
-    },
-    "mercados": [
-     "NQ"
-    ],
-    "ventana": [
-     "09:30",
-     "15:55"
-    ],
-    "unidad": "sesion20",
-    "stop_atr": 0.4,
-    "contrato": "mini",
-    "entrada": {
-     "disparador": "ruptura_rango",
-     "disparos": 2
-    }
-   },
-   "publicado": {
-    "neto": null,
-    "fuente": "docs/research/filtro_indice_debil_20261226"
-   },
-   "cuidados": [
-    "Reemplaza a ORB_NQ, no se suma: son las mismas operaciones filtradas.",
-    "En DESC opera un tercio menos y gana algo menos por mes (1,26 contra 1,44 R), con menos caída.",
-    "El REP publicado se midió con un minuto corrido (rango desde 09:31): `docs/incidents/RELOJ_M1_NT8_INICIO_2026-12-25.md`. Acá va con el reloj real.",
-    "Costo de contrato entero: con micros gana algo menos.",
-    "Desde 2025, fuera de DESC, casi no gana: va a papel antes que a una cuenta."
-   ],
-   "desde": 20180101
-  },
-  {
    "id": "RUPTURA_PREVIA",
    "nombre": "Ruptura del rango de los minutos previos a la apertura del Nasdaq",
    "evidencia": "a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025",
@@ -504,49 +466,6 @@
     "fuente": "docs/research/ruptura_previa_20261225"
    },
    "cuidados": [
-    "Antes de 2020 pierde neta: el costo se comía la ventaja. El número es de 2020 en adelante y esa fecha se eligió mirando.",
-    "Gana pocas veces y con stop corto: el deslizamiento en la apertura no está medido.",
-    "Desde 2025 rinde menos de la mitad y casi toda la ganancia son tres días: va a papel antes que a una cuenta."
-   ],
-   "desde": 20200101
-  },
-  {
-   "id": "RUPTURA_PREVIA_DEBIL",
-   "nombre": "Ruptura del rango previo a la apertura del Nasdaq, salvo con el índice fuerte",
-   "evidencia": "pista de DESC; el filtro nunca se leyó en REP ni HOLDOUT, y los de la regla sin filtro ya están gastados",
-   "idea": "El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos de tres contextos y con stop corto. No opera si la víspera el índice cerró en el tercio más alto de su año contra su media de 20 sesiones: ahí el día va y vuelve.",
-   "ficha": {
-    "senal": "CONTEXTO_RUPTURA",
-    "filtro": {
-     "senal": "INDICE_DEBIL"
-    },
-    "mercados": [
-     "NQ"
-    ],
-    "ventana": [
-     "09:30",
-     "15:55"
-    ],
-    "unidad": "sesion20",
-    "stop_atr": 0.15,
-    "entrada": {
-     "disparador": "ruptura_rango",
-     "disparos": 2,
-     "parametros": {
-      "rangos": 15,
-      "vela": 15,
-      "salida_vwap": 2,
-      "antes": 30
-     }
-    }
-   },
-   "publicado": {
-    "neto": null,
-    "fuente": "docs/research/filtro_indice_debil_20261226"
-   },
-   "cuidados": [
-    "Reemplaza a RUPTURA_PREVIA, no se suma: son las mismas operaciones filtradas.",
-    "En DESC opera un tercio menos y gana lo mismo o algo más por mes, con menos caída.",
     "Antes de 2020 pierde neta: el costo se comía la ventaja. El número es de 2020 en adelante y esa fecha se eligió mirando.",
     "Gana pocas veces y con stop corto: el deslizamiento en la apertura no está medido.",
     "Desde 2025 rinde menos de la mitad y casi toda la ganancia son tres días: va a papel antes que a una cuenta."

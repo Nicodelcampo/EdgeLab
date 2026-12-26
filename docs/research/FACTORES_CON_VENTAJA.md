@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (136)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,26 +19,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
-- **Operar RUPTURA_PREVIA y ORB_NQ sólo con el precio bajo gamma cero de QQQ (foto de la víspera)** (`F-GAMMA-NEGATIVA-RUPTURAS-NQ`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
-  - Efecto: RUPTURA +0,592 R bajo contra +0,049 sobre; ORB +0,179 contra +0,105. Juntas: peor caída a la mitad (11,8 a 5,7 desvíos, p 0,015 contra filtros corridos), Sharpe igual (2,12 a 2,07), 43 % menos operaciones
-  - Dónde: DESC
-  - Siguiente: Lectura única del filtro congelado en REP y HOLDOUT ya abiertos, sólo si Nico la autoriza: potencia 72 % con el efecto entero
-  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`
-- **Gamma baja en la víspera: el día de índices tiende más y las estrategias tendenciales rinden mejor** (`F-GAMMA-SIGUE-O-REVIERTE`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
-  - Efecto: Tendencia y autocorrelación siguen tras quitar VIX y los dos días previos; el rango no. En 453 estrategias, mejora proporcional a lo tendenciales que son (correlación 0,58 a 0,60, p 0,01). El precio contra su media de 20 días anticipa casi lo mismo (−0,104 contra −0,105); gamma agrega poco (−0,040, p 0,05)
-  - Dónde: DESC
-  - Siguiente: Segunda opinión del filtro por precio (F-INDICE-DEBIL-FILTRO-TENDENCIA)
-  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`
-- **No operar estrategias de índices que siguen el movimiento cuando el precio está en el tercio más alto de su año contra la media de 20 días** (`F-INDICE-DEBIL-FILTRO-TENDENCIA`, 2026-12-26, pedido de Nico: definir el filtro de gamma y su importancia)
-  - Efecto: Bruto en desvíos por día: 0,145 en el tercio bajo, −0,034 en el alto; las que pagan el costo pasan de 70 a 94 % (azar 63 %). En 2006–2011, años que no la eligieron, mejoran 8 de 8 familias (p 0,016). Pasado por 1.425 estrategias de índices, en neto: 112 de 284 que no pagaban pasan a pagar (azar 34), mejora por familias p 0,005; las rescatadas son la misma apuesta que ORB y RUPTURA
-  - Dónde: DESC
-  - Siguiente: Usarlo como filtro de toda regla nueva de índices que siga el movimiento (`filtro: INDICE_DEBIL`) y juzgarla con `aporte`
-  - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`
-- **ORB_NQ y RUPTURA_PREVIA sin operar cuando el índice viene fuerte (tercio alto de su año contra la media de 20)** (`F-RUPTURAS-NQ-CON-INDICE-DEBIL`, 2026-12-26, pedido de Nico: aplicar el filtro a todas, ganadoras incluidas)
-  - Efecto: Las dos juntas desde 2020: 3,95 → 4,04 R por mes, peor caída 18,9 → 12,1 R, 30 % menos de días (p 0,006 contra filtros corridos)
-  - Dónde: DESC
-  - Siguiente: Lectura única del filtro congelado en REP y HOLDOUT ya abiertos, sólo si Nico la autoriza
-  - Evidencia: `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1345,7 +1325,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (111)
+## EN_SEGUIMIENTO (113)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1414,6 +1394,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC 2006-2026
   - Siguiente: No abrir REP: potencia 50 % con la ventaja medida y 21 % con la mitad
   - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`
+- **Gamma baja en la víspera: el día de índices tiende más y las estrategias tendenciales rinden mejor** (`F-GAMMA-SIGUE-O-REVIERTE`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
+  - Efecto: Tendencia y autocorrelación siguen tras quitar VIX y los dos días previos; el rango no. En 453 estrategias, mejora proporcional a lo tendenciales que son (correlación 0,58 a 0,60, p 0,01). El precio contra su media de 20 días anticipa casi lo mismo (−0,104 contra −0,105); gamma agrega poco (−0,040, p 0,05). Fuera de DESC no se sostuvo en ORB_NQ y RUPTURA_PREVIA (−0,056 R, p 0,65)
+  - Dónde: DESC
+  - Siguiente: No usar como filtro: describe DESC y falló donde más prometía
+  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`, `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`
+- **No operar estrategias de índices que siguen el movimiento cuando el precio está en el tercio más alto de su año contra la media de 20 días** (`F-INDICE-DEBIL-FILTRO-TENDENCIA`, 2026-12-26, pedido de Nico: definir el filtro de gamma y su importancia)
+  - Efecto: Bruto en desvíos por día: 0,145 en el tercio bajo, −0,034 en el alto; las que pagan el costo pasan de 70 a 94 % (azar 63 %). En 2006–2011, años que no la eligieron, mejoran 8 de 8 familias (p 0,016). Pasado por 1.425 estrategias de índices, en neto: 112 de 284 que no pagaban pasan a pagar (azar 34), mejora por familias p 0,005; las rescatadas son la misma apuesta que ORB y RUPTURA. Fuera de DESC no se sostuvo en ORB_NQ y RUPTURA_PREVIA (−0,056 R, p 0,65)
+  - Dónde: DESC
+  - Siguiente: No usar como filtro: describe DESC y falló donde más prometía
+  - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`, `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1905,7 +1895,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (280)
+## NO_REPETIR (282)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2059,11 +2049,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2006-2026: 6E, 6B, 6J, AUDUSD, USDCHF; 234 ops
   - Siguiente: Cerrada: no tiene potencia sola ni suma acompañada
   - Evidencia: `docs/research/momentum_con_motivo_20261226/EXPLORACION.md`, `docs/research/canasta_divisas_20261226/EXPLORACION.md`
+- **Operar RUPTURA_PREVIA y ORB_NQ sólo con el precio bajo gamma cero de QQQ (foto de la víspera)** (`F-GAMMA-NEGATIVA-RUPTURAS-NQ`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
+  - Efecto: RUPTURA +0,592 R bajo contra +0,049 sobre; ORB +0,179 contra +0,105. Juntas: peor caída a la mitad (11,8 a 5,7 desvíos, p 0,015 contra filtros corridos), Sharpe igual (2,12 a 2,07), 43 % menos operaciones
+  - Dónde: DESC
+  - Siguiente: No usar ni leer: el filtro gemelo por precio salió en contra en REP y HOLDOUT
+  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`, `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`
 - **Rechazo o ruptura de paredes de opciones y cruce de gamma cero como entrada en ES, NQ, YM y RTY** (`F-GAMMA-PAREDES-REGLAS-PROPIAS-NO`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
   - Efecto: Seis reglas: neto −0,005 a −0,055 ATR; ninguna le gana a niveles de otra fecha (p 0,13 a 0,81)
   - Dónde: DESC
   - Siguiente: No repetir niveles de gamma como entrada
   - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`
+- **Sacar de ORB_NQ y RUPTURA_PREVIA los días con el índice en el tercio alto de su año contra la media de 20** (`F-RUPTURAS-INDICE-DEBIL-REP-HOLDOUT-EN-CONTRA`, 2026-12-26, RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226)
+  - Efecto: REP y HOLDOUT juntos: deja 0,1913 R, saca 0,2471 R, p 0,6501; en DESC la diferencia era 0,3195
+  - Dónde: NQ M1 desde 2018
+  - Siguiente: No usar ni releer con otro corte, otra media ni gamma sobre estos datos
+  - Evidencia: `docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

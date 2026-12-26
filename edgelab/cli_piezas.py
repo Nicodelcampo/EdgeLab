@@ -151,7 +151,7 @@ def _aporte(ques: list[str]) -> int:
 def _filtro_indice(destino: str) -> int:
     from pathlib import Path
     from edgelab.sdk import filtro_estado as FE
-    print(FE.correr(Path(destino))); print("Una variante rescatada no es una apuesta nueva: mirar FAMILIAS.csv y pasar la familia por `aporte`."); return 0
+    print(FE.correr(Path(destino))); print("Una variante rescatada no es una apuesta nueva: mirar FAMILIAS.csv y pasar la familia por `aporte`. Es DESC: en ORB_NQ y RUPTURA_PREVIA este filtro salió en contra en REP y HOLDOUT."); return 0
 
 
 def despachar(args: argparse.Namespace) -> int:

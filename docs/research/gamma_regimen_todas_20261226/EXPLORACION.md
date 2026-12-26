@@ -1,5 +1,7 @@
 # Gamma de los dealers: en qué estrategias se puede aplicar
 
+> **Leído después en REP y HOLDOUT: en contra.** En ORB_NQ y RUPTURA_PREVIA los días que el filtro saca rindieron más (0,247 R) que los que deja (0,191 R). Lo de abajo vale sólo como descripción de DESC; el filtro no se usa. Ver [`rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`](../rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md).
+
 Estado: EXPLORACION, sólo DESC. Nada nominado.
 Frecuencia: con el filtro, las dos rupturas de NQ pasan de unas 23 a unas 13 operaciones por mes.
 Lectura en dos preguntas: ¿gana neto? Las rupturas ya ganaban; con gamma negativa ganan más por operación. ¿De dónde sale? De días que siguen de largo, no de la dirección ni de un nivel exacto.
