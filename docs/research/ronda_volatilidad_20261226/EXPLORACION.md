@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION, sólo DESC. Nada confirmado.
 
+> **Actualizado el mismo día:** la pista de volumen extremo no se confirmó en DAX, FTSE y Nikkei (`volumen_extremo_externo_20261226`).
+
 **Respuesta:** queda una sola pista nueva, ir contra ayer cuando hubo volumen extremo en índices, con pocos casos. Lo demás no aportó. La ruptura del Nasdaq con contexto sigue siendo lo mejor y su versión simple no se deja mejorar. El complemento más útil es `REVERSION_DE_DIA` sola. La pista de petróleo y gas pierde prioridad.
 
 | Pregunta | Respuesta | Nota |

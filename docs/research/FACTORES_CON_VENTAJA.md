@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Ir contra la sesión de ayer en índices cuando tuvo volumen extremo** (`F-VOLUMEN-EXTREMO-CONTRA-INDICES`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. En EMD, que no participó, +0,101 (t 0,9). 2025 aporta el 42 % de la ganancia; menos de 1 día por mes; más de la mitad coincide con DEVUELVE, REVERSION_DE_DIA o PANICO.
-  - Dónde: ES NQ YM RTY M1, 09:31-15:55
-  - Siguiente: Probarla sin tocar en DAX, FTSE y Nikkei antes de pensar en REP.
-  - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -675,7 +670,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (107)
+## PALANCA_DE_DISENO (108)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -689,6 +684,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Biblioteca del SDK, 13 futuros
   - Siguiente: Usarla como filtro de costo, no como fuente de ideas.
   - Evidencia: `docs/research/volpropia_biblioteca_20261226/EXPLORACION.md`
+- **El archivo del DAX de HistData (GRXEUR) trae el Euro Stoxx 50 entre el 15/6/2020 y el 1/12/2023** (`F-DATO-HISTDATA-DAX-ES-STOXX`, 2026-12-26, VOLUMEN_EXTREMO_EXTERNO_20261226)
+  - Efecto: 457 días de DESC con el precio de otro índice (difiere del Euro Stoxx 50 en 0,07 % de mediana). Los otros cuatro índices revisados coinciden con Yahoo.
+  - Dónde: HistData M1, índices CFD
+  - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
+  - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1285,7 +1285,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (101)
+## EN_SEGUIMIENTO (102)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1299,6 +1299,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES NQ YM RTY M1
   - Siguiente: Decidir una sola versión antes de confirmar.
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
+- **Ir contra la sesión de ayer en índices cuando tuvo volumen extremo** (`F-VOLUMEN-EXTREMO-CONTRA-INDICES`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
+  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. En EMD, que no participó, +0,101 (t 0,9). 2025 aporta el 42 % de la ganancia; menos de 1 día por mes; más de la mitad coincide con DEVUELVE, REVERSION_DE_DIA o PANICO. Afuera no se confirma: DAX, FTSE y Nikkei +0,072 (t 0,8, 59 días; +0,002 desde 2020; -0,137 sin 10 días); con CAC y Hang Seng +0,005.
+  - Dónde: ES NQ YM RTY M1, 09:31-15:55
+  - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
+  - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
