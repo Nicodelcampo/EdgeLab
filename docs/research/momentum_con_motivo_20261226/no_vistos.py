@@ -16,7 +16,13 @@ FX = {k: (f"dukascopy_m1/{k}_m1{J}.parquet", "America/New_York", 570) for k in (
 
 def armar(x):
     s, (f, tz, ap), d = x; p = raiz_datos() / f; W = ["open", "high", "low", "close"]
-    if f.endswith(".csv"):
+    if f.startswith("/"):
+        # HistData bajado con bajar_ohlc.py: carpeta/par:desde:hasta (días), varios tramos con «+»; `t` en minutos UTC, ya sellado
+        P = []
+        for a in Path(f).name.split("+"):
+            par, i, j = a.split(":"); h = pd.concat([pd.read_parquet(z) for z in sorted(Path(f).parent.glob(f"{par}_*.parquet"))]); q = pd.to_datetime(h.t.astype("int64") * 60, unit="s", utc=True); k = (q >= pd.Timestamp(i, tz="UTC")) & (q < pd.Timestamp(j, tz="UTC")); P.append(h[k].assign(q=q[k]))
+        h = pd.concat(P).drop_duplicates("t").sort_values("t"); u = h.q.reset_index(drop=True); X = h[list("ohlc")].to_numpy(float); sp = np.full(len(h), np.nan)
+    elif f.endswith(".csv"):
         # reloj del archivo: UTC (la apertura de Fráncfort cae 08:00 en enero y 07:00 en julio); no es Nueva York + 7
         t = pd.read_csv(p); u = pd.to_datetime(t.Date.astype(str) + " " + t.Time).dt.tz_localize("UTC"); X = t[["Open", "High", "Low", "Close"]].to_numpy(float); sp = np.full(len(t), np.nan); ok = u.notna().to_numpy(); u, X, sp = u[ok], X[ok], sp[ok]
     else: t = pd.read_parquet(p, columns=["time_utc_ns", *("bid_" + w for w in W), "ask_open"]); u = pd.Series(pd.to_datetime(t.time_utc_ns.astype("int64"), utc=True)); X = t[["bid_" + w for w in W]].to_numpy(float); sp = (t.ask_open - t.bid_open).to_numpy(float)
@@ -27,7 +33,7 @@ def armar(x):
     rth = np.isfinite(A["C"][:, 570 - B.M0:955 - B.M0]).sum(1) >= 200; A = {k: v[rth] for k, v in A.items()}; ses = ses[rth]; f_ = pd.to_datetime(ses.astype(str)); cont = np.r_[False, np.diff(f_.to_numpy()) <= np.timedelta64(5, "D")]
     h, lo = np.nanmax(A["H"], 1), np.nanmin(A["L"], 1); c = pd.DataFrame(A["C"]).ffill(axis=1).to_numpy(); cp = np.r_[np.nan, c[:-1, -1]]; tr = np.where(cont, np.fmax(h, cp) - np.fmin(lo, cp), h - lo); un = media_previa(tr, cont, 20, 15); desc = np.array([a5_bloque(int(z)) == "DESC" for z in ses])
     for k in "OHLC": np.save(d / f"{s}_{k}.npy", A[k].astype(np.float32))
-    np.save(d / f"{s}_V.npy", np.isfinite(A["C"]).astype(np.float32)); np.save(d / f"{s}_F.npy", c.astype(np.float32)); np.savez(d / f"{s}_s.npz", ses=ses, u=un, ok=desc & cont & np.isfinite(un), cont=cont)
+    np.save(d / f"{s}_V.npy", np.isfinite(A["C"]).astype(np.int8)); np.save(d / f"{s}_F.npy", c.astype(np.float32)); np.savez(d / f"{s}_s.npz", ses=ses, u=un, ok=desc & cont & np.isfinite(un), cont=cont)
     e = q & (m > 570) & (m < 840); g = np.nanmedian(sp[e] / 1.0) if np.isfinite(sp).any() else np.nan; return s, dict(ses=len(ses), desc=int(desc.sum()), desde=int(ses[0]), noche=round(float(np.isfinite(A["C"][:, :570 - B.M0]).mean()), 2), spread_atr=round(float(g / np.nanmedian(un)), 4))
 
 
