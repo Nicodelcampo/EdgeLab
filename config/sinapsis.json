@@ -1,0 +1,52 @@
+{
+ "nota": "Campañas cuya fecha guardada es el día en que se ENTRA y cuya operación vive dentro de una sesión (revisadas el 2026-12-26). Las que duermen varios días quedan afuera: si guardan la fecha de salida, el estado de ese día ya contiene el resultado. Los lotes de fichas nuevos entran solos si ninguna ficha usa salida_dias.",
+ "campanas": [
+  "a20_multiactivo_20261119",
+  "adaptar_presente_20261126",
+  "auditoria_exclusiones_fs_20261119",
+  "banda_nq_rep_20261222",
+  "commodities_intradia_20261217",
+  "confluencia_20261119",
+  "deriva_apertura_europea_20261217",
+  "friccion_rq_20261119",
+  "fundedsyncstack_20261115",
+  "gex_regimen_intradia_20261217",
+  "gotobi_usdjpy_20261217",
+  "huecos_intradia_prop_20261215",
+  "ibs_dia_siguiente_rth_20261217",
+  "ibs_lente_direccional_20261217",
+  "impulso_0830_bonos_20261217",
+  "indices_tarde_opex_20261217",
+  "japon_nocturno_confirma_20261217",
+  "londres_revierte_asia_fx_20261217",
+  "m1_largo_20261117",
+  "neto_pistas_20261119",
+  "nyo_ruptura_20261203",
+  "orb_contexto_nq_rep_20261223",
+  "pinning_qqq_nq_20261219",
+  "remedicion_fs_il_20261121",
+  "rezago_nocturno_chicos_20261219",
+  "selectividad_20261119",
+  "senal_nocturna_cruzada_20261217",
+  "trz_extranjeros_20261127",
+  "valor_relativo_intradia_20261217",
+  "z_pico_20261119",
+  "zgap_macro_a5_20261208",
+  "regimen_som_franklin_20261119",
+  "t_regimen_20261118"
+ ],
+ "reglas_afuera": [
+  "SOM"
+ ],
+ "gemelos": 24,
+ "mercado_de": {
+  "fundedsyncstack_20261115": "NQ",
+  "adaptar_presente_20261126": "NQ",
+  "t_regimen_20261118": "NQ",
+  "banda_nq_rep_20261222": "NQ",
+  "orb_contexto_nq_rep_20261223": "NQ",
+  "pinning_qqq_nq_20261219": "NQ",
+  "rezago_nocturno_chicos_20261219": "EMD",
+  "gotobi_usdjpy_20261217": "USDJPY"
+ }
+}

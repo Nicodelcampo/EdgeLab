@@ -62,6 +62,7 @@ Capas (una dependencia nunca apunta a una capa superior):
 | 6 | `edgelab-s2i-protocolo` | Protocolo estandar Swing a Intradia (S2I) | experimental | Aplica de forma uniforme y fail-closed las compuertas G1..G4 (costos 0 alpha, anatomia horaria bruta, stop homogeneo en ATR20 con roll ajustado K68, placebo de fechas y estabilidad anual) para convertir edges swing en reglas intradia prop. | edgelab-sdk | `edgelab/research/s2i_protocolo.py` | `tests/research/test_s2i_protocolo.py` |
 | 6 | `edgelab-sdk` | SDK unificado de research, costos/swap y gobernanza | core | Fachada canónica de carga segura (<2026-10-01), estadística BH/bootstrap, swap/carry, cartera ex-ante 1/SD y pre-registros. | config-core, research | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py`, `tests/test_cierre_campana.py`, `tests/test_regla_fija.py` |
 | 6 | `governance` | Gobernanza y documentacion | core | North Star, protocolo de documentacion, registro de edges, canal auditor, contratos de validacion y compuertas de holdout. Define las reglas; ningun modulo las sobrescribe. | - | `docs/DOCUMENTATION_PROTOCOL.md` | `tests/test_north_star_hash.py` |
+| 6 | `sinapsis` | Sinapsis: red que aprende de las corridas | experimental | Aprende de las operaciones guardadas en qué estados rinde cada estrategia; se examina y se apaga si reprueba. | edgelab-sdk | `docs/SINAPSIS.md` | `tests/test_sinapsis.py` |
 | 7 | `agent-bridge` | Puente multi-IA (Drive/Kaggle) | experimental | Permite que agentes sin red o sin datos (Gemini, Notion) pidan lecturas y kernels a la PC local por una carpeta de Drive, con politica de acciones permitidas y parches solo para revision. | kaggle-custody | `docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACION.md` | `tests/bridge` |
 | 7 | `autopilot` | Agente autonomo (autopilot) | experimental | Ciclo autonomo: paquete de contexto y lentes para el proponente, roles LLM aislados, criterio de friccion, promocion automatica con pre-registro committeado, ejecucion en Kaggle, sala de Chaski y mejora recursiva acotada. No promueve edges: lanza y registra corridas. Biblioteca trazable del proyecto, doble revisión, auditor post-corrida y abogado del diablo. | kaggle-custody, research | `docs/autopilot/ARQUITECTURA_MULTIAGENTE.md` | `tests/test_autopilot.py`, `tests/test_autopilot_promocion.py`, `tests/test_autopilot_contexto_mejora.py`, `tests/test_autopilot_roles.py`, `tests/test_autopilot_sala.py`, `tests/test_autopilot_conocimiento.py`, `tests/test_autopilot_auditoria.py`, `tests/test_autopilot_pedidos.py`, `tests/test_autopilot_holdout_apertura.py`, `tests/test_autopilot_escalera.py` |
 | 7 | `edgelab-cli-workflow` | CLI transaccional unificado python -m edgelab | core | Subcomandos inicio, buscar, indexar-investigacion, encaje, contexto-ideas, triage, m1-a-parquet, puerta, movimiento, potencia, cerrar, cuenta, doctor-datos, nueva-campana, bloquear, auditar y recursos sobre edgelab.sdk. | edgelab-sdk, edgelab-research-index | `docs/SDK_QUICKSTART.md` | `tests/test_sdk_y_live_swing.py` |
@@ -137,6 +138,7 @@ graph LR
   edgelab_s2i_protocolo --> edgelab_sdk
   edgelab_sdk --> config_core
   edgelab_sdk --> research
+  sinapsis --> edgelab_sdk
   agent_bridge --> kaggle_custody
   autopilot --> kaggle_custody
   autopilot --> research
@@ -196,6 +198,7 @@ graph LR
 - **edgelab-s2i-protocolo** — entra: data/m1nt8/*_M1_nonadj_utc.parquet, senales diarias causales por activo; sale: metricas G1..G4 en R homogeneo, series diarias 1x/2x.
 - **edgelab-sdk** — entra: data/m1nt8, config/costos/costos_canonicos.json, config/datasets_locales.json; sale: sesiones limpias, métricas estadísticas BH/IC90, preregistros y trial_shard.json.
 - **governance** — entra: decisiones de Nico; sale: reglas, estado vivo.
+- **sinapsis** — entra: docs/research/*/OPS*.csv.gz, config/sinapsis.json; sale: docs/sinapsis.
 - **agent-bridge** — entra: pedidos JSON; sale: respuestas JSON, snapshots de codigo.
 - **autopilot** — entra: candidatas, tablero y fichas de literatura, config/autopilot/*.json; sale: pre-registros, candidates.json, promociones.jsonl, llm_calls.sqlite.
 - **edgelab-cli-workflow** — entra: config/datasets_locales.json, docs/research/*/PREREGISTRO.md; sale: diagnóstico de datasets y bloqueos pre-registrados.

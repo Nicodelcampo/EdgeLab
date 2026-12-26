@@ -91,6 +91,8 @@ def cmd_inicio(dias: int = 60) -> int:
     elif viejos: print(f"\nPR SIN INTEGRAR hace más de 3 días: {len(viejos)} (lo medido ahí no está en esta rama; se unen con `git merge` + `tools/unir_registros.py resolver`)\n  " + "\n  ".join(viejos))
     from edgelab.research import sueltos as SU
     if s := SU.resumen(): print("\nTRABAJO SUELTO (medido y fuera de esta rama; registrarlo antes de proponer algo parecido):\n" + s)
+    if (e := ROOT / "docs/sinapsis/ESTADO.json").exists():
+        q = json.loads(e.read_text(encoding="utf-8")); print(f"\nSINAPSIS: {'prendida' if q['prendida'] else 'APAGADA'}, {q['estrategias']} estrategias, clima de índices {'aprueba' if q['clima']['aprueba'] else 'no pasa'}. Detalle: python -m edgelab sinapsis")
     es = FA.cargar()
     for est in ("EN_SEGUIMIENTO", "PISTA_VIVA"):
         s = sorted((e for e in es if e["estado"] == est), key=lambda e: e["fecha"], reverse=True); print(f"\n{est}: {len(s)} (últimas 5)")
@@ -230,6 +232,11 @@ def cmd_matriz(mercado: str | None, mecanismo: str | None, entrada: str | None, 
     print(f"{n} casillas comparadas; {pagan} de las {len(filas)} mostradas pagan el costo. Bruto negativo = se opera al revés. Es una pista de DESC, no una confirmación."); return 0
 
 
+def cmd_sinapsis(forzar: bool) -> int:
+    from edgelab.sinapsis import red as SI
+    print(SI.texto(SI.actualizar(ROOT, forzar), ROOT)); return 0
+
+
 def cmd_explorar(lote: str) -> int:
     from edgelab.sdk import fichas as F
     d = ROOT / "docs" / "research" / lote
@@ -238,7 +245,7 @@ def cmd_explorar(lote: str) -> int:
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
     if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
     if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
-    return 0
+    print(); return cmd_sinapsis(False)          # la red absorbe lo recién medido y se reexamina sola
 
 
 def cmd_confirmar(camp_id: str) -> int:
@@ -391,6 +398,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_mat.add_argument("--sugerir", help="qué factor probar en qué regla (texto de la regla o del factor; \"\" las lista todas); se combina con --mercado")
     p_conf = sub.add_parser("confirmar", help="Única lectura de REP de una campaña de fichas pre-registrada y contada: reserva LORD++, mide y decide.")
     p_conf.add_argument("camp_id")
+    p_sin = sub.add_parser("sinapsis", help="Red que aprende sola de todas las operaciones intradía guardadas: se reexamina, muestra qué estados mueven a más estrategias y se apaga si reprueba.")
+    p_sin.add_argument("--forzar", action="store_true", help="Recalcula aunque no haya corridas nuevas.")
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
     p_exp.add_argument("lote")
 
@@ -487,6 +496,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_movimiento(args.mercados, args.ventana)
     if args.cmd == "confirmar":
         return cmd_confirmar(args.camp_id)
+    if args.cmd == "sinapsis":
+        return cmd_sinapsis(args.forzar)
     if args.cmd == "explorar":
         return cmd_explorar(args.lote)
     if args.cmd == "potencia":

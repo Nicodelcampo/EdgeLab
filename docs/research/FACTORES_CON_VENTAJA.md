@@ -19,10 +19,10 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
-- **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
-  - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
-  - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
-  - Siguiente: Marcar estos días en el papel de DEVUELVE, sin tocar umbrales ni gastar REP (potencia cercana al 45 %).
+- **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR al cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
+  - Efecto: DESC: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136. Sobreventa sin caída al cierre -0,026; caída sin sobreventa +0,028. Elegida entre unas 340 variantes; es parte de DEVUELVE.
+  - Dónde: NQ, ES, YM y RTY
+  - Siguiente: Marcar estos días en el papel de DEVUELVE; no gastar REP (potencia 45 %).
   - Evidencia: `docs/research/s2i_reversion_20261224/EXPLORACION.md`
 - **Comprar yenes (6J) en el fix de Tokio, 09:55 de Tokio, el día 25 (o el viernes anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York: después de que los importadores japoneses compran sus dólares** (`F-YEN-TRAS-FIX-TOKIO-25-Y-ULTIMO`, 2026-12-25, NOCHE_INTRADIA_20261225)
   - Efecto: Bruto +0,110 ATR (t 5,4), neto +0,081 (t 4,0), 295 días, 22 de 26 años; rehecho con código y fuente propios: +9,0 pb brutos, t 4,7, 280 días, contra +2,1 los días sin pago. Tercera versión de la regla, vista con todo junto antes de separar; 1,6 operaciones por mes y unos 37 USD por contrato desde 2019
@@ -680,7 +680,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (108)
+## PALANCA_DE_DISENO (109)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -699,6 +699,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: HistData M1, índices CFD
   - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
   - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
+- **Clima común de las estrategias intradía de índices (`edgelab sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
+  - Efecto: Bruto por operación: +0,093 desvíos en el tercio bueno, +0,037 en el malo, en campañas y años no vistos
+  - Dónde: 22 campañas, DESC
+  - Siguiente: Medir ideas nuevas en clima bueno y malo
+  - Evidencia: `docs/research/sinapsis_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1875,9 +1880,9 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: Usar la mitad del rango de ayer
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
-  - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
-  - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
-  - Siguiente: Mantenerlas como swing. Sólo se reabre con costo ida y vuelta de 4 a 8 pb medido con órdenes límite reales.
+  - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden.
+  - Dónde: DESC 2022-2026
+  - Siguiente: Mantenerlas como swing. Se reabre sólo con costo real de 4 a 8 pb.
   - Evidencia: `docs/research/s2i_cripto_20261224/EXPLORACION.md`
 - **Volver intradía las primas lentas (bonos y metales, estación, crédito, MACRO_RP, MVC1) abriendo y cerrando cada día** (`F-S2I-PRIMAS-LENTAS-NO`, 2026-12-25, S2I_PRIMAS_20261224)
   - Efecto: El swing deja 0,002 a 0,025 R brutos por día y mercado contra 0,031 a 0,059 de costo; de 09:30 a 15:55 el bruto es cero o negativo. Límites: 16 de 16 pierden. Bonos a fin de mes: 0,056 bruto contra 0,081 de costo.

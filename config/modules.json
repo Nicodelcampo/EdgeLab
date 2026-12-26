@@ -1537,6 +1537,30 @@
       "tests": [
         "tests/test_forja.py"
       ]
+    },
+    {
+      "id": "sinapsis",
+      "name": "Sinapsis: red que aprende de las corridas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Aprende de las operaciones guardadas en qué estados rinde cada estrategia; se examina y se apaga si reprueba.",
+      "paths": [
+        "edgelab/sinapsis"
+      ],
+      "inputs": [
+        "docs/research/*/OPS*.csv.gz",
+        "config/sinapsis.json"
+      ],
+      "outputs": [
+        "docs/sinapsis"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SINAPSIS.md",
+      "tests": [
+        "tests/test_sinapsis.py"
+      ]
     }
   ],
   "unowned_ok": [
