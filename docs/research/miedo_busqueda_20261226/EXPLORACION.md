@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION, sólo DESC. No se leyó REP ni HOLDOUT; nada confirmado.
 
+> **Corregido el mismo día** (`ronda_volatilidad_20261226`): la pista de energía queda débil (esperable cerca de +0,01) y la volatilidad alta abarata el costo más que crear ventaja.
+
 **Idea:** el miedo prende las reversiones de índices (`miedo_y_meseta_20261225`). Entonces el promedio de todos los regímenes puede haber tapado otras reglas.
 **Qué se miró:** 7.680 celdas de mapa (13 futuros en 5 grupos), 25 señales de la biblioteca en 98 ventanas, 17 salidas de la ruptura en 2 índices, 150 vecinas de la energía, 25 cortes y controles de las candidatas, 5 pares de divisas, 6 stops y 12 fichas. Unidad: ATR = rango medio de 20 sesiones. Costo de micro donde está medido.
 
