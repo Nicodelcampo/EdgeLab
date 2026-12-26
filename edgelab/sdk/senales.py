@@ -559,9 +559,19 @@ def miedo_unico(M: Mercado, avisos: int = 1):
     return _r((sum(x["activa"].astype(int) for x in z) >= avisos) & (lugar < 0), np.all([x["valida"] for x in z], axis=0) & np.isfinite(lugar))
 
 
+def _vix_sobre_media(M: Mercado) -> np.ndarray:
+    """VIX del cierre de cada sesión sobre su media de 10, incluido ese cierre."""
+    v = _cboe()["vix_close"].dropna(); return (v / v.rolling(10, min_periods=6).mean()).reindex(pd.to_datetime(M.ses.astype(str))).to_numpy()
+
+
 def ibs_bajo_con_miedo(M: Mercado, tope: float = 0.3, veces: float = 1.1):
     """IBS del contado bajo y VIX al menos `veces` su media de 10 al cierre del mismo día: el VIX cierra 16:15, se opera desde las 18:05."""
-    v = _cboe()["vix_close"].dropna(); r = (v / v.rolling(10, min_periods=6).mean()).reindex(pd.to_datetime(M.ses.astype(str))).to_numpy(); x = ibs_al(M, 955); return _r((x < tope) & (r >= veces), np.isfinite(x) & np.isfinite(r))
+    r = _vix_sobre_media(M); x = ibs_al(M, 955); return _r((x < tope) & (r >= veces), np.isfinite(x) & np.isfinite(r))
+
+
+def noche_arriba_con_miedo(M: Mercado, noche: float = 0.3, dia: float = 0.3, veces: float = 1.0):
+    """NOCHE_ARRIBA sólo si el VIX cerró ese mismo día al menos en `veces` su media de 10: el VIX cierra 16:15, se opera desde las 18:05."""
+    q, r = noche_arriba(M, noche, dia), _vix_sobre_media(M); return _r(q["activa"] & (r >= veces), q["valida"] & np.isfinite(r))
 
 
 def sigue_reaccion_fed(M: Mercado, a: str = "13:55", b: str = "15:55"):
@@ -650,6 +660,7 @@ SENALES = {
     "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos"),
     "OPCIONES": Senal(opciones_diarias, INDICES, M0, "spy_gex_local_20261221 e iv_nasdaq_sesion_20261221"),
     "MIEDO_UNICO": Senal(miedo_unico, INDICES, -330, "miedo_unico_20261226: PÁNICO u opciones con el precio bajo la mitad de ayer"),
+    "NOCHE_ARRIBA_CON_MIEDO": Senal(noche_arriba_con_miedo, INDICES, 1019, "ibs_miedo_noche_arriba_20261226: noche arriba y día abajo con el VIX sobre su media"),
     "IBS_CON_MIEDO": Senal(ibs_bajo_con_miedo, INDICES, 1019, "swing_y_canastas_20261223: IBS que paga con día violento"),
     "SIGUE_FED": Senal(sigue_reaccion_fed, FUTUROS_16, M0, "opus_fed_macro_20261222: noche tras la Fed"),
     "SIGUE_ASIA": Senal(sigue_asia, ("GC",), 186, "opus_nuevo_flujos_20261222: oro sigue la madrugada", hora_zona=("15:05", "Asia/Shanghai")),

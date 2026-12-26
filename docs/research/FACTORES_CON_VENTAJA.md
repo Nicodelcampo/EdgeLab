@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (134)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
   - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+- **NOCHE_ARRIBA sólo con el VIX en su media de 10 o arriba** (`F-NOCHE-ARRIBA-SE-REPITE-1993-2005`, 2026-12-26, IBS_MIEDO_NOCHE_ARRIBA_20261226)
+  - Efecto: DESC 0,308 R por día contra 0,048 debajo; ETF 1993-2005 0,411 contra 0,170 (p 0,08); sin filtro 0,292, t 3,5
+  - Dónde: ES, NQ, YM, RTY
+  - Siguiente: No buscar entradas ni stops: 153 sin mejora
+  - Evidencia: `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR al cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136. Sobreventa sin caída al cierre -0,026; caída sin sobreventa +0,028. Elegida entre unas 340 variantes; es parte de DEVUELVE.
   - Dónde: NQ, ES, YM y RTY
@@ -705,9 +710,9 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Flujos obligados de varias horas
   - Evidencia: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`
 - **Historial cortado a DESC y salidas elegidas por el corte de bloque** (`F-HISTORIAL-CORTADO-INFLA`, 2026-12-26, HISTORIA_OCULTA_20261226)
-  - Efecto: Perdía 4.585 operaciones de 23 reglas (neto 0,075 ahí contra 0,132). IBS_US2 baja de 0,172 a 0,061
+  - Efecto: IBS_US2 baja de 0,172 a 0,061; perdía 4.585 operaciones de 23 reglas
   - Dónde: 14 futuros, DESC
-  - Siguiente: Motor corregido; falta remedir IBS_US2
+  - Siguiente: Motor corregido
   - Evidencia: `docs/research/historia_oculta_20261226/EXPLORACION.md`, `docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
@@ -1315,7 +1320,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Nada: ni REP ni dinero. Reabrir sólo con gasoil o con otro mercado de energía independiente.
   - Evidencia: `docs/research/miedo_busqueda_20261226/EXPLORACION.md`, `docs/research/energia_auditoria_20261226/EXPLORACION.md`, `docs/research/energia_externa_20261226/EXPLORACION.md`
 - **El filtro VIX>22 de REVERSION_DE_DIA no queda demostrado** (`F-REVERSION-DE-DIA-SIN-VIX`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: sin filtro +0,188 ATR neto (t 2,8, Sharpe 0,91, 3,1 ops por mes); con filtro +0,302 (t 2,7, Sharpe 0,84, 1,4 por mes). Rachas de VIX corridas: p 0,15 a 0,30. Desde 2020, un día (9/4/2025) hace el 44 % de la ganancia con filtro.
+  - Efecto: DESC: sin filtro +0,188 ATR neto (t 2,8, 3,1 ops por mes); con filtro +0,302 (t 2,7, 1,4 por mes). Un día (9/4/2025) hace el 44 % de la ganancia con filtro desde 2020
   - Dónde: ES NQ YM RTY M1
   - Siguiente: Decidir una sola versión antes de confirmar.
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
@@ -1845,12 +1850,12 @@ _Regla congelada que se sigue hacia adelante (papel)._
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
-  - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
+  - Efecto: DESC desde 2020: ninguna de 16 salidas mejora por riesgo; cerrar 11:00 si pierde, Sharpe 1,73 a 2,00 (t 0,7), en ES empeora
   - Dónde: NQ y ES M1
   - Siguiente: Dejar la salida al cierre.
   - Evidencia: `docs/research/miedo_busqueda_20261226/EXPLORACION.md`
 - **Cambiar el tamaño de la ruptura del Nasdaq con contexto según VIX, volatilidad propia o ATR corto** (`F-RUPTURA-NQ-TAMANO-FIJO-ATR`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC desde 2020: 8 reglas, la mejor suma +0,06 de Sharpe (p corregido 0,57); elegida en una mitad da -0,12 y +0,03 en la otra. Contratos fijos -0,40.
+  - Efecto: DESC desde 2020: 8 reglas, la mejor +0,06 de Sharpe (p 0,57); a ciegas -0,12 y +0,03
   - Dónde: NQ M1
   - Siguiente: Riesgo fijo en dólares dividido por el ATR de 20 sesiones.
   - Evidencia: `docs/research/tamano_regimen_20261226/EXPLORACION.md`
@@ -1865,7 +1870,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: REVERSION_DE_DIA sola como complemento chico de la ruptura del Nasdaq (Sharpe conjunto 1,49 a 1,76; 1,54 a media ventaja).
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
 - **Un mercado anticipa a otro a escala de horas (bonos, petróleo, oro, rotación entre índices), partido por volatilidad** (`F-CRUCES-HORAS-POR-VOLATILIDAD-NO`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: 358 casillas, 7 % netas positivas; mayor t bruto 3,26 contra 2,97 de mediana del azar. Lo mejor, oro contra la noche del ES con volatilidad alta: +0,039 (t 1,8), +0,006 sin 10 días.
+  - Efecto: DESC: 358 casillas, 7 % netas positivas; mayor t bruto 3,26 contra 2,97 del azar
   - Dónde: Futuros M1
   - Siguiente: Nada.
   - Evidencia: `docs/research/cruces_mercados_20261226/EXPLORACION.md`
@@ -3150,7 +3155,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
 - **La ruptura del Nasdaq pagaría más tras caídas (RSI bajo)** (`F-RSI5-RUPTURA-NQ-FLOJO`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC desde 2020, 429 días: correlación -0,066 con RSI de 5; en 2020-22 no separa nada (+0,034 y +0,034) y en 2023+ +0,091 contra +0,037; con RSI de 14 no hay efecto.
+  - Efecto: DESC desde 2020, 429 días: correlación -0,066 con RSI de 5; con RSI de 14, nada
   - Dónde: NQ M1
   - Siguiente: Nada.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`

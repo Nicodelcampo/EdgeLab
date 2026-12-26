@@ -17,6 +17,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [ENERGIA_AL_REVES](ENERGIA_AL_REVES.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 3.8 | +0.042 | — | 1.7 | +0.039 | t menor que 2 |
 | [REVERSION_DE_DIA](REVERSION_DE_DIA.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 3.4 | +0.119 | +0.197 | 2.2 | +0.112 | no reproduce lo publicado |
 | [NOCHE_ARRIBA](NOCHE_ARRIBA.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 2.4 | +0.315 | +0.275 | 4.0 | +0.315 | ninguno |
+| [NOCHE_ARRIBA_CON_MIEDO](NOCHE_ARRIBA_CON_MIEDO.md) | pista de DESC; el filtro de VIX se eligió mirando DESC y va a favor en SPY, DIA y QQQ 1993-2005 (p 0,08) | SANA | 1.6 | +0.393 | +0.387 | 3.7 | +0.394 | ninguno |
 | [IBS_CON_MIEDO](IBS_CON_MIEDO.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 2.9 | +0.200 | +0.230 | 2.7 | +0.200 | ninguno |
 | [ORB_NQ](ORB_NQ.md) | a favor en HOLDOUT, al borde en REP (ya gastados) | SANA | 12.5 | +0.132 | +0.127 | 4.5 | +0.161 | ninguno |
 | [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025 | SANA | 9.3 | +0.327 | +0.386 | 2.9 | +0.213 | ninguno |
