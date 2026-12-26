@@ -24,6 +24,7 @@ Edge Brain sigue siendo la memoria escrita (linaje, invalidaciones, texto). Sina
 | Apagar los días de clima malo, en neto y en una cuenta prop | **No sirve:** no le gana al azar y se cobra menos |
 | Cambiar el tamaño según el clima | **No sirve:** el Sharpe casi no cambia |
 | Anticipar disparadores mecánicos sin una razón detrás | **No pasa:** correlación −0,005 en bruto sobre 811 reglas nuevas |
+| Sumarle posiciones de operadores (COT, 40 estados) | **No agrega:** 0,128 contra 0,130 sin ellas; solas, −0,006 |
 | Predecir estrategias por el texto de su nombre | **No pasa** por orden de fecha |
 | Predecir el mercado día por día | **No pasa**, tres versiones |
 

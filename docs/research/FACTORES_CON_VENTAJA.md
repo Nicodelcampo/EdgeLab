@@ -1855,7 +1855,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (265)
+## NO_REPETIR (268)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1939,6 +1939,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 15 futuros, DESC, 2007 a abril de 2025
   - Siguiente: No pulir lo intradía. La lenta sólo como dato de contexto en swing
   - Evidencia: `docs/research/sorpresa_fundamental_20261226/EXPLORACION.md`
+- **Posiciones de operadores (COT, nivel y cambio por clase y tipo de operador) como estados del cerebro** (`F-SINAPSIS-COT-NO-AGREGA`, 2026-12-26, CEREBRO_COT_Y_FLUJO_20261226)
+  - Efecto: Solo COT −0,006 de correlación en años no vistos; sumado 0,128 contra 0,130 sin él; como filtro 0,014 contra 0,019 del azar
+  - Dónde: 472 estrategias, 40 estados, DESC desde 2006
+  - Siguiente: No sumar más estados al cerebro salvo opciones intradía
+  - Evidencia: `docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`
+- **El movimiento previo de un futuro anticipa las horas siguientes de otro, incluida la apertura de Tokio contra oro, plata y yen** (`F-CRUCES-HORAS-15-MERCADOS-NO`, 2026-12-26, CEREBRO_COT_Y_FLUJO_20261226)
+  - Efecto: 19.530 casillas: mejor t 3,97 contra 4,17 de mediana del azar; la de Tokio cae a −0,003 neto al correr la ventana 5 minutos
+  - Dónde: 15 futuros M1, DESC 2006-2026
+  - Siguiente: No repetir con sólo precio
+  - Evidencia: `docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`
+- **NQ: a las 10:00 seguir el movimiento desde las 18:00 y salir 15:55** (`F-NQ-SEGUIR-SESION-10H-ES-LA-RUPTURA`, 2026-12-26, CEREBRO_COT_Y_FLUJO_20261226)
+  - Efecto: +0,027 ATR neto (t 1,7), +0,071 desde 2020 (t 2,6), meseta; correlación 0,78 con RUPTURA_PREVIA; +0,004 los días sin ORB ni ruptura. ES +0,005, RTY −0,017 y YM −0,053 desde 2020
+  - Dónde: NQ, ES, YM y RTY M1, DESC 2006-2026
+  - Siguiente: No sumarla como pata: es la misma apuesta
+  - Evidencia: `docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
@@ -3185,7 +3200,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (26)
+## SIN_FACTOR (27)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -3194,6 +3209,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: NQ M1
   - Siguiente: Nada.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`
+- **Desequilibrio entre compras y ventas agresivas de 30 minutos a toda la sesión como anticipo de las horas siguientes, en el mismo mercado o en otro** (`F-FLUJO-AGRESIVO-HORAS-SIN-SENAL`, 2026-12-26, CEREBRO_COT_Y_FLUJO_20261226)
+  - Efecto: 11.145 casillas: mejor t 3,16 propio y 4,27 cruzado contra 3,33 y 4,19 de mediana del azar; 35 a 65 operaciones por casilla, poca potencia
+  - Dónde: ES, NQ, YM, RTY, GC, 6E, 6B, 6J, ZB y MBT, DESC 2025-07 a 2026-09
+  - Siguiente: Retomar sólo con más años de ticks
+  - Evidencia: `docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`
 - **Suma lineal de 22 rasgos chicos para ordenar monedas cada 4 horas** (`F-CRIPTO-PRONOSTICO-COMBINADO-4H`, 2026-12-25, NOCHE_INTRADIA_20261225)
   - Efecto: Correlación 0,035 en elección y en prueba (t 11) y 0,022 en lo reciente; Sharpe neto afuera 0,43 (t 0,6). Como reloj del COMBO suma +0,06 pb por día
   - Dónde: DESC 2020-2026

@@ -41,6 +41,7 @@ Correlación con años no vistos, promedio de los tres cortes. Base: 0,130.
 **51 auditadas:** se examinan aparte, pero salieron del mismo repo y se eligieron en DESC; no son una prueba independiente del todo.
 
 ## Qué sigue
+**Hecho el mismo día** (`docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`): COT no agrega nada y el flujo agresivo no muestra señal.
 Datos que no sean miedo: posiciones de operadores (COT, sólo en la máquina de Nico) y flujo de órdenes. No repetir algoritmos sobre los mismos estados. `REGLAS_NUEVAS.csv` y `FICHAS_MEDIDAS.jsonl` evitan repetir las 60 fichas.
 
 Rehacer: `python -m edgelab sinapsis --forzar` y `reglas_nuevas.py`. Las dos primeras filas y la del tamaño se midieron con programas descartables que no se guardaron.
