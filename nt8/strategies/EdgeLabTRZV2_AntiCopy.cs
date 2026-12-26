@@ -106,8 +106,9 @@ namespace NinjaTrader.NinjaScript.Strategies
         private double _ethOpen1800 = double.NaN;
         private bool _hasPrevRth;
 
-        // VWAP RTH causal
+        // VWAP RTH causal (+ acumulados previos para VWAP2D de Z_V2)
         private double _vwapPv, _vwapVol, _rthVwap;
+        private double _prevRthPv, _prevRthVol;
         private int _vwapBelowStreak, _vwapAboveStreak;
 
         // Agregadores internos causales
@@ -148,6 +149,7 @@ namespace NinjaTrader.NinjaScript.Strategies
 
         // Control de pérdida diaria máxima (realizado + flotante entre todos los módulos)
         private double _sessionRealizedUsd;
+        private double _sessionRealizedPts;
         private bool _dailyLossLocked;
         private ModPos[] _allMods;
 
@@ -167,7 +169,8 @@ namespace NinjaTrader.NinjaScript.Strategies
                 EnableT = true; EnableR = true; EnableZ = true; EnableV = true;
                 QtyT = 1; QtyR = 1; QtyZ = 1; QtyV = 1;
                 HardExitTimeET = 154700;
-                VHardExitTimeET = 95500;
+                VEarliestEntryTimeET = 95500;
+                VFlattenTimeET = 154600;
                 GapResetDays = 5;
                 TStopAtrFrac = 0.15;
                 RStopAtrFrac = 0.50;
@@ -175,7 +178,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 ZStopAtrFrac = 0.30;
                 VNoiseMult = 0.30;
                 VLookbackDays = 126;
-                DailyMaxLossUsd = 900.0;
+                AllowOppositeReversal = false;
+                DailyMaxLossUsd = 0.0;
+                DailyMaxLossPoints = 0.0;
                 VixCsvPath = string.Empty;
                 AuditCsvPath = string.Empty;
             }
@@ -267,6 +272,8 @@ namespace NinjaTrader.NinjaScript.Strategies
                     _prevRthClose = _rthClose;
                     _prevRthHigh = _rthHigh;
                     _prevRthLow = _rthLow;
+                    _prevRthPv = _vwapPv;
+                    _prevRthVol = _vwapVol;
                     _hasPrevRth = true;
                     PushQueueCap(_ayerTouchHist, _todayTouches15, 250);
                     _prevAyerPct = PctRank(_ayerTouchHist, _todayTouches15);
@@ -311,6 +318,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             _zDoneToday = false; _zQualify = false; _zFadeSide = 0;
             _vDoneToday = false;
             _sessionRealizedUsd = 0.0;
+            _sessionRealizedPts = 0.0;
             _dailyLossLocked = false;
             _agg3p2.Reset(); _agg5.Reset(); _agg7.Reset(); _agg11.Reset(); _agg15.Reset();
         }
@@ -340,7 +348,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 {
                     _zQualify = true;
                     _zFadeSide = pRet > 0 ? -1 : 1;
-                    _zTargetRef = 0.5 * (_prevRthHigh + _prevRthLow);
+                    _zTargetRef = _prevRthVol > 0 ? (_prevRthPv / _prevRthVol) : 0.5 * (_prevRthHigh + _prevRthLow);
                 }
             }
         }
@@ -349,6 +357,21 @@ namespace NinjaTrader.NinjaScript.Strategies
         {
             if (!pos.Flat || side == 0 || qty <= 0 || double.IsNaN(riskPts) || riskPts <= TickSize)
                 return;
+            // Evitar reversiones forzadas ("Close position") de NT8 cuando otro módulo mantiene el lado opuesto
+            if (!AllowOppositeReversal)
+            {
+                if ((side > 0 && Position.MarketPosition == MarketPosition.Short)
+                    || (side < 0 && Position.MarketPosition == MarketPosition.Long))
+                    return;
+                if (_allMods != null)
+                {
+                    foreach (ModPos other in _allMods)
+                    {
+                        if (!other.Flat && other != pos && other.Side != side)
+                            return;
+                    }
+                }
+            }
             double stopPx = Instrument.MasterInstrument.RoundToTickSize(entryRefPx - side * riskPts);
             pos.Side = side; pos.Qty = qty; pos.EntryPx = entryRefPx;
             pos.InitRiskPts = riskPts; pos.StopPx = stopPx; pos.TargetPx = double.NaN;
@@ -370,7 +393,9 @@ namespace NinjaTrader.NinjaScript.Strategies
         {
             if (pos.Flat) return;
             double ptVal = Instrument.MasterInstrument.PointValue;
-            _sessionRealizedUsd += pos.Side * (exitPx - pos.EntryPx) * pos.Qty * ptVal;
+            double pts = pos.Side * (exitPx - pos.EntryPx) * pos.Qty;
+            _sessionRealizedPts += pts;
+            _sessionRealizedUsd += pts * ptVal;
             if (pos.Side > 0) ExitLong(pos.Qty, pos.Tag + "_" + reason, pos.Tag);
             else ExitShort(pos.Qty, pos.Tag + "_" + reason, pos.Tag);
             WriteAudit(pos, exitPx, etNow, reason);
@@ -383,13 +408,17 @@ namespace NinjaTrader.NinjaScript.Strategies
             double ptVal = Instrument.MasterInstrument.PointValue;
             if (pos.Side > 0 && l <= pos.StopPx)
             {
-                _sessionRealizedUsd += (pos.StopPx - pos.EntryPx) * pos.Qty * ptVal;
+                double pts = (pos.StopPx - pos.EntryPx) * pos.Qty;
+                _sessionRealizedPts += pts;
+                _sessionRealizedUsd += pts * ptVal;
                 WriteAudit(pos, pos.StopPx, etNow, "STOP");
                 pos.Side = 0; pos.Qty = 0;
             }
             else if (pos.Side < 0 && h >= pos.StopPx)
             {
-                _sessionRealizedUsd += (pos.EntryPx - pos.StopPx) * pos.Qty * ptVal;
+                double pts = (pos.EntryPx - pos.StopPx) * pos.Qty;
+                _sessionRealizedPts += pts;
+                _sessionRealizedUsd += pts * ptVal;
                 WriteAudit(pos, pos.StopPx, etNow, "STOP");
                 pos.Side = 0; pos.Qty = 0;
             }
@@ -417,7 +446,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 // Salida por stop del broker/Sim: contabilizar y auditar una sola vez
                 if (!pos.Flat && (oName == pos.Tag + "_SL" || (fSig == pos.Tag && oName.EndsWith("_SL", StringComparison.Ordinal))))
                 {
-                    _sessionRealizedUsd += pos.Side * (price - pos.EntryPx) * pos.Qty * ptVal;
+                    double pts = pos.Side * (price - pos.EntryPx) * pos.Qty;
+                    _sessionRealizedPts += pts;
+                    _sessionRealizedUsd += pts * ptVal;
                     WriteAudit(pos, price, etFill, "STOP_EXEC");
                     pos.Side = 0; pos.Qty = 0;
                     return;
@@ -427,13 +458,18 @@ namespace NinjaTrader.NinjaScript.Strategies
 
         private bool CheckDailyMaxLoss(double closePx, DateTime etNow)
         {
-            if (DailyMaxLossUsd <= 0 || _dailyLossLocked) return _dailyLossLocked;
+            if ((DailyMaxLossUsd <= 0 && DailyMaxLossPoints <= 0) || _dailyLossLocked)
+                return _dailyLossLocked;
             double ptVal = Instrument.MasterInstrument.PointValue;
-            double unreal = 0.0;
+            double unrealPts = 0.0;
             foreach (ModPos pos in _allMods)
                 if (!pos.Flat)
-                    unreal += pos.Side * (closePx - pos.EntryPx) * pos.Qty * ptVal;
-            if (_sessionRealizedUsd + unreal <= -Math.Abs(DailyMaxLossUsd))
+                    unrealPts += pos.Side * (closePx - pos.EntryPx) * pos.Qty;
+            double totPts = _sessionRealizedPts + unrealPts;
+            double totUsd = _sessionRealizedUsd + unrealPts * ptVal;
+            bool hitPts = DailyMaxLossPoints > 0 && totPts <= -Math.Abs(DailyMaxLossPoints);
+            bool hitUsd = DailyMaxLossUsd > 0 && totUsd <= -Math.Abs(DailyMaxLossUsd);
+            if (hitPts || hitUsd)
             {
                 foreach (ModPos pos in _allMods)
                     if (!pos.Flat)
@@ -441,6 +477,19 @@ namespace NinjaTrader.NinjaScript.Strategies
                 _dailyLossLocked = true;
             }
             return _dailyLossLocked;
+        }
+
+        private static double Quantile(List<double> values, double q)
+        {
+            if (values == null || values.Count == 0) return double.NaN;
+            List<double> sorted = new List<double>(values);
+            sorted.Sort();
+            double pos = (sorted.Count - 1) * q;
+            int idx = (int)Math.Floor(pos);
+            double frac = pos - idx;
+            if (idx + 1 < sorted.Count)
+                return sorted[idx] + frac * (sorted[idx + 1] - sorted[idx]);
+            return sorted[idx];
         }
 
         private void WriteAudit(ModPos pos, double exitPx, DateTime exitEt, string reason)
@@ -477,6 +526,19 @@ namespace NinjaTrader.NinjaScript.Strategies
 
             double o = Open[0], h = High[0], l = Low[0], c = Close[0], v = Volume[0];
             if (double.IsNaN(_ethOpen1800) && hhmmss >= 180000) _ethOpen1800 = o;
+
+            // Reconciliar estado interno si NT8 quedó flat (evita drift tras "Close position" / sesión)
+            if (Position.MarketPosition == MarketPosition.Flat && _allMods != null)
+            {
+                foreach (ModPos mp in _allMods)
+                {
+                    if (!mp.Flat && mp.EntryEt != etNow)
+                    {
+                        mp.Side = 0;
+                        mp.Qty = 0;
+                    }
+                }
+            }
 
             // Chequeo conservador de stop para auditoría interna
             CheckStopFill(_posTPre, h, l, etNow);
@@ -517,7 +579,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
 
             // Salidas duras configurables
-            if (hhmmss >= VHardExitTimeET && !_posV.Flat) ExitMod(_posV, c, etNow, "VHX");
+            if (hhmmss >= VFlattenTimeET && !_posV.Flat) ExitMod(_posV, c, etNow, "VEOD");
             if (hhmmss >= HardExitTimeET)
             {
                 if (!_posTPre.Flat) ExitMod(_posTPre, c, etNow, "EOD");
@@ -548,6 +610,21 @@ namespace NinjaTrader.NinjaScript.Strategies
 
                 if (!_posTPre.Flat && ((_posTPre.Side > 0 && _vwapBelowStreak >= 2) || (_posTPre.Side < 0 && _vwapAboveStreak >= 2)))
                     ExitMod(_posTPre, c, etNow, "VWAP2");
+
+                // Salida 2-cierres VWAP RTH también para V_V2
+                if (!_posV.Flat && ((_posV.Side > 0 && _vwapBelowStreak >= 2) || (_posV.Side < 0 && _vwapAboveStreak >= 2)))
+                    ExitMod(_posV, c, etNow, "VWAP2");
+
+                // Z_V2 REV5: entrar en el primer cierre 5m a favor del fade (09:35-11:00 ET)
+                if (EnableZ && !_zDoneToday && _zQualify && hhmmss >= 93500 && hhmmss < 110000 && !double.IsNaN(_atr20) && _atr20 > 0)
+                {
+                    bool revOk = (_zFadeSide > 0 && cc > co) || (_zFadeSide < 0 && cc < co);
+                    if (revOk)
+                    {
+                        EnterMod(_posZ, _zFadeSide, QtyZ, ZStopAtrFrac * _atr20, c, etNow, 0);
+                        _zDoneToday = true;
+                    }
+                }
 
                 if (EnableT && !_tPreDone && hhmmss >= 93500 && hhmmss < 143000 && _preHi > _preLo && !double.IsNaN(_atr20) && _atr20 > 0)
                 {
@@ -621,27 +698,29 @@ namespace NinjaTrader.NinjaScript.Strategies
                 }
             }
 
-            // Z_V2: entrada 09:35 ET + salida target dinámico VWAP/rango medio
-            if (EnableZ && !_zDoneToday && _zQualify && hhmmss >= 93500 && hhmmss < 100000 && !double.IsNaN(_atr20) && _atr20 > 0)
+            // Z_V2: target dinámico VWAP2D anclado a RTH previo + hoy (actualizado cada 7m)
+            if (!_posZ.Flat && inRth && ((minOfDay - 570) % 7 == 6))
             {
-                EnterMod(_posZ, _zFadeSide, QtyZ, ZStopAtrFrac * _atr20, c, etNow, 0);
-                _zDoneToday = true;
+                double totVol2d = _prevRthVol + _vwapVol;
+                if (totVol2d > 0)
+                    _zTargetRef = (_prevRthPv + _vwapPv) / totVol2d;
             }
             if (!_posZ.Flat && !double.IsNaN(_zTargetRef))
             {
                 if ((_posZ.Side > 0 && h >= _zTargetRef) || (_posZ.Side < 0 && l <= _zTargetRef))
-                    ExitMod(_posZ, _zTargetRef, etNow, "TGT_EQ");
+                    ExitMod(_posZ, _zTargetRef, etNow, "TGT_VWAP2D");
             }
 
-            // V_V2: 3m+2m banda de ruido bidireccional + CONTEXTO_RUPTURA + k3=1.5x
+            // V_V2: 3m+2m banda de ruido Q65 bidireccional (desde 09:55 ET hasta 15:46 ET) + CONTEXTO_RUPTURA + k3=1.5x
             if (_agg3p2.Push(minuteKey, o, h, l, c, v, out co, out ch, out cl, out cc, out cv)
                 && inRth && !_vDoneToday && EnableV && !double.IsNaN(_rthOpen) && _rthOpen > 0
-                && !double.IsNaN(_rthVwap) && !double.IsNaN(_atr20) && _atr20 > 0 && hhmmss >= 93500 && hhmmss < VHardExitTimeET)
+                && !double.IsNaN(_rthVwap) && !double.IsNaN(_atr20) && _atr20 > 0
+                && hhmmss >= VEarliestEntryTimeET && hhmmss < VFlattenTimeET)
             {
                 List<double> hist;
                 if (_vMoveByMin.TryGetValue(minOfDay, out hist) && hist.Count >= 20)
                 {
-                    double band = hist.Average() * VNoiseMult;
+                    double band = Quantile(hist, 0.65) * VNoiseMult;
                     double upper = Math.Max(_rthOpen, _prevRthClose) * (1.0 + band);
                     double lower = Math.Min(_rthOpen, _prevRthClose) * (1.0 - band);
                     if (cc > upper && cc > _rthVwap && _ctxL2)
@@ -670,15 +749,18 @@ namespace NinjaTrader.NinjaScript.Strategies
         [NinjaScriptProperty][Range(1, 20)][Display(Name = "Qty Z_V2", GroupName = "2_Sizing", Order = 3)] public int QtyZ { get; set; }
         [NinjaScriptProperty][Range(1, 20)][Display(Name = "Qty V_V2", GroupName = "2_Sizing", Order = 4)] public int QtyV { get; set; }
         [NinjaScriptProperty][Display(Name = "Hard Exit ET (HHMMSS)", GroupName = "3_Risk", Order = 1)] public int HardExitTimeET { get; set; }
-        [NinjaScriptProperty][Display(Name = "V Exit ET (HHMMSS)", GroupName = "3_Risk", Order = 2)] public int VHardExitTimeET { get; set; }
-        [NinjaScriptProperty][Range(2, 10)][Display(Name = "Gap Reset Days", GroupName = "3_Risk", Order = 3)] public int GapResetDays { get; set; }
-        [NinjaScriptProperty][Display(Name = "T Stop ATR Frac", GroupName = "3_Risk", Order = 4)] public double TStopAtrFrac { get; set; }
-        [NinjaScriptProperty][Display(Name = "R Stop ATR Frac", GroupName = "3_Risk", Order = 5)] public double RStopAtrFrac { get; set; }
-        [NinjaScriptProperty][Display(Name = "R Keltner Mult", GroupName = "3_Risk", Order = 6)] public double RKeltnerMult { get; set; }
-        [NinjaScriptProperty][Display(Name = "Z Stop ATR Frac", GroupName = "3_Risk", Order = 7)] public double ZStopAtrFrac { get; set; }
-        [NinjaScriptProperty][Display(Name = "V Noise Mult", GroupName = "3_Risk", Order = 8)] public double VNoiseMult { get; set; }
-        [NinjaScriptProperty][Range(30, 252)][Display(Name = "V Lookback Days", GroupName = "3_Risk", Order = 9)] public int VLookbackDays { get; set; }
-        [NinjaScriptProperty][Range(0, 10000)][Display(Name = "Daily Max Loss USD (0=off)", GroupName = "3_Risk", Order = 10)] public double DailyMaxLossUsd { get; set; }
+        [NinjaScriptProperty][Display(Name = "V Earliest Entry ET (HHMMSS)", GroupName = "3_Risk", Order = 2)] public int VEarliestEntryTimeET { get; set; }
+        [NinjaScriptProperty][Display(Name = "V Flatten ET (HHMMSS)", GroupName = "3_Risk", Order = 3)] public int VFlattenTimeET { get; set; }
+        [NinjaScriptProperty][Range(2, 10)][Display(Name = "Gap Reset Days", GroupName = "3_Risk", Order = 4)] public int GapResetDays { get; set; }
+        [NinjaScriptProperty][Display(Name = "T Stop ATR Frac", GroupName = "3_Risk", Order = 5)] public double TStopAtrFrac { get; set; }
+        [NinjaScriptProperty][Display(Name = "R Stop ATR Frac", GroupName = "3_Risk", Order = 6)] public double RStopAtrFrac { get; set; }
+        [NinjaScriptProperty][Display(Name = "R Keltner Mult", GroupName = "3_Risk", Order = 7)] public double RKeltnerMult { get; set; }
+        [NinjaScriptProperty][Display(Name = "Z Stop ATR Frac", GroupName = "3_Risk", Order = 8)] public double ZStopAtrFrac { get; set; }
+        [NinjaScriptProperty][Display(Name = "V Noise Mult", GroupName = "3_Risk", Order = 9)] public double VNoiseMult { get; set; }
+        [NinjaScriptProperty][Range(30, 252)][Display(Name = "V Lookback Days", GroupName = "3_Risk", Order = 10)] public int VLookbackDays { get; set; }
+        [NinjaScriptProperty][Display(Name = "Allow Opposite Reversal", GroupName = "3_Risk", Order = 11)] public bool AllowOppositeReversal { get; set; }
+        [NinjaScriptProperty][Range(0, 10000)][Display(Name = "Daily Max Loss USD (0=off)", GroupName = "3_Risk", Order = 12)] public double DailyMaxLossUsd { get; set; }
+        [NinjaScriptProperty][Range(0, 5000)][Display(Name = "Daily Max Loss Points (0=off)", GroupName = "3_Risk", Order = 13)] public double DailyMaxLossPoints { get; set; }
         [NinjaScriptProperty][Display(Name = "VIX CSV Path (date,close)", GroupName = "4_Telemetry", Order = 1)] public string VixCsvPath { get; set; }
         [NinjaScriptProperty][Display(Name = "Audit CSV Path", GroupName = "4_Telemetry", Order = 2)] public string AuditCsvPath { get; set; }
         #endregion
