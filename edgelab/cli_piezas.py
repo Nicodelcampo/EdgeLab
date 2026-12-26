@@ -10,7 +10,7 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "aporte")
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte")
 
 
 def registrar(sub: Any) -> None:
@@ -26,6 +26,7 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
     p = sub.add_parser("paridad", help="Compara las operaciones que hizo NT8 con las de referencia de una estrategia."); p.add_argument("id"); p.add_argument("archivo"); p.add_argument("--ticks", type=float, default=2.0); p.add_argument("--minutos", type=int, default=1)
     p = sub.add_parser("filtros", help="Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC."); p.add_argument("ids", nargs="+"); p.add_argument("--filas", type=int, default=10)
+    p = sub.add_parser("filtro-indice", help="Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos."); p.add_argument("--destino", required=True)
     p = sub.add_parser("aporte", help="¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC."); p.add_argument("que", nargs="+", help="lote explorado o estrategia")
 
 
@@ -147,5 +148,11 @@ def _aporte(ques: list[str]) -> int:
     return 0
 
 
+def _filtro_indice(destino: str) -> int:
+    from pathlib import Path
+    from edgelab.sdk import filtro_estado as FE
+    print(FE.correr(Path(destino))); print("Una variante rescatada no es una apuesta nueva: mirar FAMILIAS.csv y pasar la familia por `aporte`."); return 0
+
+
 def despachar(args: argparse.Namespace) -> int:
-    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "aporte": lambda: _aporte(args.que)}[args.cmd]()
+    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que)}[args.cmd]()

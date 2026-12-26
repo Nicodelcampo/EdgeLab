@@ -43,3 +43,8 @@ def test_puesto_solo_mira_atras():
 
 def test_sabe_de_la_familia_plantada_y_examina_aparte_las_de_afuera():
     M, Z = _mundo(.25); af = np.arange(48) >= 42; x = RE.examen(M, Z, 6, 2, af, ["si"] * 4 + ["no"] * 20); assert x["familias"]["si"]["correlacion"] > .2 and "curadas" in x and x["resumida"]["correlacion"] > x["mezcla"]["correlacion"]
+
+
+def test_el_motivo_de_cierre_no_separa_reglas():
+    """`salida` es cómo terminó la operación: agrupar por ella elige con el resultado en la mano."""
+    assert "salida" not in ME.REGLA

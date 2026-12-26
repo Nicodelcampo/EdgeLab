@@ -549,6 +549,21 @@ def opciones_diarias(M: Mercado, columna: str = "skew25", desde: float = 0.8, me
     v = _de_la_vispera(M, x); q = _rango_previo(v, 252); return _r(q >= desde, np.isfinite(v) & np.isfinite(q))
 
 
+def puesto_indice(M: Mercado, fuente: str = "precio", media: int = 20, memoria: int = 252) -> np.ndarray:
+    """De 0 (débil) a 1 (fuerte): puesto en su último año de lo que la víspera mostró. `precio`: cierre de las 15:55 contra su media de `media` sesiones, en rangos medios y
+    sin los saltos de contrato. `gamma`: gamma neta de los dealers de SPY sobre la bruta (calls suman, puts restan)."""
+    if fuente == "gamma": return _de_la_vispera(M, _opciones_diarias()["gamma_spy"].dropna().rolling(memoria, min_periods=memoria // 2).rank(pct=True))
+    if fuente != "precio": raise ValueError(f"fuente desconocida: {fuente}")
+    from edgelab.sdk.filtros import corrimiento
+    c = pd.Series(M.ultimo(955) - corrimiento(M)).ffill(); x = (c - c.rolling(media).mean()) / M.S.atr.to_numpy(float); return M.previo(x.rolling(memoria, min_periods=memoria // 2).rank(pct=True).to_numpy())
+
+
+def indice_debil(M: Mercado, desde: float = 0.0, hasta: float = 2 / 3, fuente: str = "precio", media: int = 20):
+    """El índice no viene fuerte (`puesto_indice` hasta `hasta`). Pensada como `filtro` de estrategias que siguen el movimiento: con el índice fuerte el día va y vuelve.
+    Con `hasta` 1/3 deja sólo los días débiles. No sirve para las que compran caídas."""
+    x = puesto_indice(M, fuente, media); return _r((x >= desde) & (x <= hasta), np.isfinite(x))
+
+
 @lru_cache(maxsize=1)
 def _opciones_diarias() -> pd.DataFrame:
     d = pd.read_csv(Path(__file__).resolve().parents[2] / "config" / "series" / "opciones_diarias.csv"); d.index = pd.to_datetime(d.pop("fecha").astype(str)); return d.sort_index()
@@ -662,6 +677,7 @@ SENALES = {
     "NOCHE_ARRIBA": Senal(noche_arriba, INDICES, 955, "swing_y_canastas_20261223: noche arriba y día abajo"),
     "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos"),
     "OPCIONES": Senal(opciones_diarias, INDICES, M0, "spy_gex_local_20261221 e iv_nasdaq_sesion_20261221"),
+    "INDICE_DEBIL": Senal(indice_debil, INDICES, M0, "gamma_filtro_20261226: filtro para estrategias que siguen el movimiento"),
     "MIEDO_UNICO": Senal(miedo_unico, INDICES, -330, "miedo_unico_20261226: PÁNICO u opciones con el precio bajo la mitad de ayer"),
     "NOCHE_ARRIBA_CON_MIEDO": Senal(noche_arriba_con_miedo, INDICES, 1019, "ibs_miedo_noche_arriba_20261226: noche arriba y día abajo con el VIX sobre su media"),
     "IBS_CON_MIEDO": Senal(ibs_bajo_con_miedo, INDICES, 1019, "swing_y_canastas_20261223: IBS que paga con día violento"),

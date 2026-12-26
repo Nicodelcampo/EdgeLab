@@ -132,3 +132,23 @@ def test_ayer_al_reves_y_volatilidad_propia_solo_miran_ayer():
     ayer = M.ultimo(955) - M.primera(M.O, 571, 5); assert all(a["lado"][i] == -np.sign(ayer[i - 1]) for i in q)
     M.O[-1:], M.H[-1:], M.L[-1:], M.C[-1:] = 1.0, 2.0, 0.5, 1.0; a2, v2 = Q.ayer_al_reves(M, umbral=0.1), Q.volatilidad_propia(M)
     for x, y in ((a, a2), (v, v2)): assert all(np.array_equal(x[k][-1:], y[k][-1:]) for k in ("activa", "valida", "lado"))
+
+
+def test_indice_debil_no_mira_la_sesion_que_opera():
+    """El puesto del índice sale de la víspera en las dos fuentes; un salto de contrato no lo mueve."""
+    M = _mercado(); M.S["atr"] = 10.0; a = [Q.puesto_indice(M, f, memoria=20) for f in ("precio", "gamma")]
+    assert np.isfinite(a[0]).any() and np.nanmin(a[0]) >= 0 and np.nanmax(a[0]) <= 1
+    M.O[-1:], M.H[-1:], M.L[-1:], M.C[-1:] = 1.0, 2.0, 0.5, 1.0
+    for x, f in zip(a, ("precio", "gamma")): assert np.array_equal(x, Q.puesto_indice(M, f, memoria=20), equal_nan=True)
+    with pytest.raises(ValueError): Q.puesto_indice(M, "otra")
+
+
+def test_filtro_indice_encuentra_lo_plantado_y_no_inventa():
+    """Con ganancia sólo en días débiles la rescata; con ruido, la mejora no se separa de los filtros corridos. El tipo sale de años distintos a los medidos."""
+    from edgelab.sdk import filtro_estado as FE
+    d = pd.bdate_range("2008-01-01", "2023-12-29").strftime("%Y%m%d").astype(int).to_numpy(); d = d[[FE.a5_bloque(int(i)) == "DESC" for i in d]]; r = np.random.default_rng(3); x = np.repeat(r.random(len(d) // 10 + 1), 10)[:len(d)]; sigue = r.normal(size=len(d))
+    E = {"ES": pd.DataFrame(dict(precio=x, gamma=x, sigue=sigue), index=d)}
+    def mundo(ef): return FE.tabla([("ficha", f"f{i}", f"r{i}", "ES", pd.Series(y - .1, d), pd.Series(y, d)) for i in range(6) for y in [r.normal(size=len(d)) + .4 * sigue + np.where(x < 2 / 3, ef, -ef)]])
+    T = mundo(.2); _, v, S = FE.cruzar(T, E); assert v.any() and FE.aplicar(T, v, S["precio"], 2 / 3, 40)[2]["p_familias"] < .06
+    T = mundo(0.); _, v, S = FE.cruzar(T, E); assert abs(FE.aplicar(T, v, S["precio"], 2 / 3, 40)[2]["mejora_familias"]) < .08
+    q = d // 10000 == 2010; b = T.B.copy(); T.B[:, q] += 50 * sigue[q]; w = FE.cruzar(T, E)[1]; assert np.array_equal(w[:, q], v[:, q]) and FE.caida(np.array([1., -2., 1.])) == 2.          # tocar 2010 no cambia qué se mide en 2010

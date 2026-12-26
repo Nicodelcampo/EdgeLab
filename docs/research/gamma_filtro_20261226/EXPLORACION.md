@@ -70,4 +70,4 @@ Esos años no se usaron para elegir la medida. Con el precio contra su media de 
 - Es bruto contra un costo típico, no el neto de cada una. Eso lo da el punto 3.
 - Corrige lo dicho en `gamma_regimen_todas_20261226`: gamma le gana al VIX, pero no al precio contra su media.
 
-Medidas comparadas: 36. Detalle: `DEFINICIONES.csv`. Rehacer: `definiciones.py`, `importancia.py`, `replica.py`.
+Medidas comparadas: 35. Detalle: `DEFINICIONES.csv`. Rehacer: `definiciones.py`, `importancia.py`, `replica.py`.

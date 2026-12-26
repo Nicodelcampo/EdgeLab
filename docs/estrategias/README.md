@@ -20,7 +20,9 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [NOCHE_ARRIBA_CON_MIEDO](NOCHE_ARRIBA_CON_MIEDO.md) | no concluye: REP y HOLDOUT juntos +0,194 R por día (p 0,12), con +0,601 en REP y −0,003 en HOLDOUT; el filtro de VIX se eligió mirando DESC | SANA | 1.6 | +0.393 | +0.387 | 3.7 | +0.394 | ninguno |
 | [IBS_CON_MIEDO](IBS_CON_MIEDO.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 2.9 | +0.200 | +0.230 | 2.7 | +0.200 | ninguno |
 | [ORB_NQ](ORB_NQ.md) | a favor en HOLDOUT, al borde en REP (ya gastados) | SANA | 12.5 | +0.132 | +0.127 | 4.5 | +0.161 | ninguno |
+| [ORB_NQ_DEBIL](ORB_NQ_DEBIL.md) | pista de DESC; el filtro nunca se leyó en REP ni HOLDOUT, y los de la regla sin filtro ya están gastados | SANA | 8.4 | +0.172 | — | 4.8 | +0.211 | ninguno |
 | [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025 | SANA | 9.3 | +0.327 | +0.386 | 2.9 | +0.213 | ninguno |
+| [RUPTURA_PREVIA_DEBIL](RUPTURA_PREVIA_DEBIL.md) | pista de DESC; el filtro nunca se leyó en REP ni HOLDOUT, y los de la regla sin filtro ya están gastados | SANA | 6.5 | +0.492 | — | 3.6 | +0.367 | ninguno |
 | [METALES_02](METALES_02.md) | pista de DESC | SANA | 8.0 | +0.024 | +0.027 | 1.6 | +0.023 | t menor que 2; pierde en años pares o impares |
 | [METALES_03](METALES_03.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 2.9 | +0.067 | +0.078 | 2.0 | +0.060 | pierde en años pares o impares |
 | [YEN_PAGO](YEN_PAGO.md) | pista de DESC | SANA | 1.5 | +0.184 | +0.184 | 3.9 | +0.153 | ninguno |

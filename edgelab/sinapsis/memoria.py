@@ -16,12 +16,13 @@ from edgelab import costos
 from edgelab.holdout import a5_bloque
 
 FECHA = ("ses", "dia", "fecha", "fecha_int")
-REGLA = ("regla", "variante", "definicion", "celda", "codigo", "clave", "modulo", "familia", "module", "ejecucion", "tf", "salida", "estrategia", "ficha"); MERCADO = ("inst", "mercado", "sym", "indice", "simbolo")
+# `salida` no va: en estos archivos es el MOTIVO de cierre (STOP, TARGET, EOD_CLOSE). Separar por él elige operaciones sabiendo cómo terminaron.
+REGLA = ("regla", "variante", "definicion", "celda", "codigo", "clave", "modulo", "familia", "module", "ejecucion", "tf", "estrategia", "ficha"); MERCADO = ("inst", "mercado", "sym", "indice", "simbolo")
 CLASE = {**dict.fromkeys("ES NQ YM RTY EMD NKD MES MNQ MYM M2K DAX CAC FTSE NIKKEI SPY QQQ IWM DIA USA500 USATECH USA30 USSC2000 DEUIDXEUR FRAIDXEUR GBRIDXGBP JPNIDXJPY".split(), "INDICES"),
          **dict.fromkeys("GC SI HG PL MGC XAUUSD XAGUSD".split(), "METALES"), **dict.fromkeys("CL NG RB HO LIGHTCMDUSD".split(), "ENERGIA"), **dict.fromkeys("ZN ZB ZF ZT".split(), "BONOS"),
          **dict.fromkeys("6E 6B 6J 6A 6C EURUSD GBPUSD USDJPY AUDUSD EURJPY GBPJPY".split(), "DIVISAS")}
 FUTUROS = ("ES", "NQ", "YM", "RTY", "EMD")
-VERSION = b"bruto-1"          # cambia cuando cambia la forma de leer: así no se usa una memoria vieja
+VERSION = b"bruto-2"          # cambia cuando cambia la forma de leer: así no se usa una memoria vieja
 FUERA = re.compile(r"HOLDOUT|PLACEBO|CTRL|NULO|TERMINAL|/forward/|/fw2026|_dias\.csv", re.I)
 
 
@@ -56,9 +57,24 @@ def en_bruto(d: pd.DataFrame, mercado: str) -> pd.Series | None:
     return (n("neto") + costos.friccion_rt_puntos(mercado)) / riesgo if "neto" in d and mercado in FUTUROS else None          # neto en puntos: se le devuelve la fricción fija que se le restó
 
 
-def leer(ruta: str, fuera: tuple[str, ...] = (), mercado: str = "") -> list[tuple[dict[str, str], pd.Series]]:
+def en_neto(d: pd.DataFrame, mercado: str) -> pd.Series | None:
+    """Lo mismo que `en_bruto` ya descontado el costo que cobró cada corrida (o la fricción vigente si el archivo trae puntos sin costo). Para medir filtros, no para entrenar."""
+    if (b := en_bruto(d, mercado)) is None: return None
+    n = lambda k: pd.to_numeric(d[k], errors="coerce"); solo_fric = "fricR" in d and "Rb" not in d and "bruto" not in d and "R_bruto" not in d
+    if solo_fric and "R" in d and n("R").min() >= -1.0001: return n("R") - n("fricR")
+    if "R" in d: return n("R")
+    c = next((k for k in MERCADO if k in d), None); m = d[c].astype(str).map(lambda v: clase_de(v)[0]) if c else pd.Series(mercado, index=d.index); de = lambda f: m.map({k: _costo(f, k) for k in m.unique()})
+    r = next(n(k) for k in ("riesgo", "riesgo_pts") if k in d); r = r.where(r >= de(costos.tick_size)); return n("neto") / r if "neto" in d else b - de(costos.friccion_rt_puntos) / r          # con riesgo menor a un tick la R no significa nada
+
+
+def _costo(f, mercado: str) -> float:
+    try: return f(mercado)
+    except costos.CostoNoMedido: return float("nan")          # sin dato medido la operación no entra en neto
+
+
+def leer(ruta: str, fuera: tuple[str, ...] = (), mercado: str = "", medida=None) -> list[tuple[dict[str, str], pd.Series]]:
     """Las estrategias de un archivo de operaciones, cada una con su resultado por sesión."""
-    p = Path(ruta); d = pd.read_csv(ruta, low_memory=False); fe = next((c for c in FECHA if c in d), None); x = en_bruto(d, mercado or clase_de(p.name.split(".")[0])[0])
+    p = Path(ruta); d = pd.read_csv(ruta, low_memory=False); fe = next((c for c in FECHA if c in d), None); x = (medida or en_bruto)(d, mercado or clase_de(p.name.split(".")[0])[0])
     if fe is None or x is None or len(d) < 60: return []
     n = pd.to_numeric(d[fe], errors="coerce"); entera = n.notna().mean() > .9 and n.dropna().between(19900101, 20991231).all()
     t = pd.to_datetime(n.astype("Int64").astype(str), errors="coerce") if entera else pd.to_datetime(d[fe].astype(str), errors="coerce", utc=True, format="mixed").dt.tz_localize(None)

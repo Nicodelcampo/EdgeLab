@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (135)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -30,10 +30,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Segunda opinión del filtro por precio (F-INDICE-DEBIL-FILTRO-TENDENCIA)
   - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`
 - **No operar estrategias de índices que siguen el movimiento cuando el precio está en el tercio más alto de su año contra la media de 20 días** (`F-INDICE-DEBIL-FILTRO-TENDENCIA`, 2026-12-26, pedido de Nico: definir el filtro de gamma y su importancia)
-  - Efecto: Bruto en desvíos por día: 0,145 en el tercio bajo, −0,034 en el alto; las que pagan el costo pasan de 70 a 94 % (azar 63 %). En 2006–2011, años que no la eligieron, mejoran 8 de 8 familias (p 0,016)
+  - Efecto: Bruto en desvíos por día: 0,145 en el tercio bajo, −0,034 en el alto; las que pagan el costo pasan de 70 a 94 % (azar 63 %). En 2006–2011, años que no la eligieron, mejoran 8 de 8 familias (p 0,016). Pasado por 1.425 estrategias de índices, en neto: 112 de 284 que no pagaban pasan a pagar (azar 34), mejora por familias p 0,005; las rescatadas son la misma apuesta que ORB y RUPTURA
   - Dónde: DESC
-  - Siguiente: Armar la señal INDICE_DEBIL y pasarla por todas las fichas de índices y las ganadoras; las que compran caídas quedan afuera
-  - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`
+  - Siguiente: Usarlo como filtro de toda regla nueva de índices que siga el movimiento (`filtro: INDICE_DEBIL`) y juzgarla con `aporte`
+  - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`, `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`
+- **ORB_NQ y RUPTURA_PREVIA sin operar cuando el índice viene fuerte (tercio alto de su año contra la media de 20)** (`F-RUPTURAS-NQ-CON-INDICE-DEBIL`, 2026-12-26, pedido de Nico: aplicar el filtro a todas, ganadoras incluidas)
+  - Efecto: Las dos juntas desde 2020: 3,95 → 4,04 R por mes, peor caída 18,9 → 12,1 R, 30 % menos de días (p 0,006 contra filtros corridos)
+  - Dónde: DESC
+  - Siguiente: Lectura única del filtro congelado en REP y HOLDOUT ya abiertos, sólo si Nico la autoriza
+  - Evidencia: `docs/research/filtro_indice_debil_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
