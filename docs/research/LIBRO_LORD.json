@@ -3836,8 +3836,10 @@
   "ORB_CONTEXTO": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
-   "rechazos": [],
+   "t": 2,
+   "rechazos": [
+    2
+   ],
    "historia": [
     {
      "t": 1,
@@ -3845,6 +3847,14 @@
      "p": 0.1083,
      "nivel": 0.010937333410740489,
      "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "orb_contexto_nq_holdout_20261226",
+     "p": 0.0,
+     "nivel": 0.003607974489558189,
+     "rechazo": true,
      "reservada": true
     }
    ],
@@ -7270,6 +7280,23 @@
    "familia": "RUPTURA_PREVIA_NQ",
    "run_id": "ruptura_previa_nq_rep_20261226",
    "reservada": true
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.0,
+   "rechazo": true,
+   "confirmadas": [
+    {
+     "test": "ORB_NQ",
+     "p": 0.0,
+     "nivel": 0.003607974489558189
+    }
+   ],
+   "m": 1,
+   "t": 2,
+   "familia": "ORB_CONTEXTO",
+   "run_id": "orb_contexto_nq_holdout_20261226",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7937,6 +7964,30 @@
     "t": 2,
     "familia": "RUPTURA_PREVIA_NQ",
     "run_id": "ruptura_previa_nq_rep_20261226",
+    "reservada": true
+   }
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "familia": "ORB_CONTEXTO",
+   "reserva_id": "orb_contexto_nq_holdout_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.0,
+    "rechazo": true,
+    "confirmadas": [
+     {
+      "test": "ORB_NQ",
+      "p": 0.0,
+      "nivel": 0.003607974489558189
+     }
+    ],
+    "m": 1,
+    "t": 2,
+    "familia": "ORB_CONTEXTO",
+    "run_id": "orb_contexto_nq_holdout_20261226",
     "reservada": true
    }
   }

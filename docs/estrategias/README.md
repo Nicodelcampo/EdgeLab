@@ -18,7 +18,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [REVERSION_DE_DIA](REVERSION_DE_DIA.md) | pista de DESC | SANA | 3.4 | +0.192 | +0.197 | 2.8 | +0.187 | ninguno |
 | [NOCHE_ARRIBA](NOCHE_ARRIBA.md) | pista de DESC | SANA | 2.6 | +0.317 | +0.275 | 3.5 | +0.318 | ninguno |
 | [IBS_CON_MIEDO](IBS_CON_MIEDO.md) | pista de DESC | SANA | 4.1 | +0.256 | +0.230 | 3.4 | +0.255 | ninguno |
-| [ORB_NQ](ORB_NQ.md) | quedó al borde en REP (ya gastada) | SANA | 14.8 | +0.124 | +0.127 | 3.7 | +0.145 | ninguno |
+| [ORB_NQ](ORB_NQ.md) | a favor en HOLDOUT, al borde en REP (ya gastados) | SANA | 14.8 | +0.124 | +0.127 | 3.7 | +0.145 | ninguno |
 | [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025 | SANA | 11.2 | +0.386 | +0.386 | 3.0 | +0.256 | ninguno |
 | [METALES_02](METALES_02.md) | pista de DESC | SANA | 8.8 | +0.030 | +0.027 | 1.7 | +0.031 | t menor que 2; pierde en años pares o impares |
 | [METALES_03](METALES_03.md) | pista de DESC | SANA | 3.1 | +0.080 | +0.078 | 2.0 | +0.076 | pierde en años pares o impares |

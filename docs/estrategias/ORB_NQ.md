@@ -1,6 +1,6 @@
 # ORB_NQ — Ruptura del rango de apertura del Nasdaq con contexto
 
-Estado: SANA · evidencia: quedó al borde en REP (ya gastada) (GENERADO por `python -m edgelab estrategias ORB_NQ --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: a favor en HOLDOUT, al borde en REP (ya gastados) (GENERADO por `python -m edgelab estrategias ORB_NQ --write`; se edita `config/estrategias.json`)
 
 Romper el rango de 15 o 60 minutos sólo cuando acompañan dos de tres contextos.
 
@@ -23,7 +23,8 @@ Romper el rango de 15 o 60 minutos sólo cuando acompañan dos de tres contextos
 ## Fallas y cuidados
 
 - El REP publicado se midió con un minuto corrido (rango desde 09:31): `docs/incidents/RELOJ_M1_NT8_INICIO_2026-12-25.md`. Acá va con el reloj real.
-- Costo de contrato entero: con micros gana bastante menos.
+- Costo de contrato entero: con micros gana algo menos.
+- Desde 2025, fuera de DESC, casi no gana: va a papel antes que a una cuenta.
 
 ## Para pasarla a NT8
 

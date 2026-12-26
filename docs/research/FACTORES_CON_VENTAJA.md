@@ -1334,6 +1334,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ M1 desde 2020
   - Siguiente: Papel; no queda dato sin leer ni se ajusta
   - Evidencia: `docs/research/ruptura_previa_nq_rep_20261226/RESULTADO.md`, `docs/research/ruptura_previa_nq_holdout_20261226/RESULTADO.md`
+- **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos, salida por VWAP** (`F-ORB-CONTEXTO-NQ-HOLDOUT-A-FAVOR`, 2026-12-26, ORB_CONTEXTO_NQ_HOLDOUT_20261226)
+  - Efecto: HOLDOUT 0,1885 R por día, p < 0,001, LORD++ rechaza; REP 0,0634; fuera de DESC desde 2025 0,0213
+  - Dónde: NQ M1 desde 2018
+  - Siguiente: Papel y ejecución; no ajustar
+  - Evidencia: `docs/research/orb_contexto_nq_holdout_20261226/RESULTADO.md`, `docs/research/orb_contexto_nq_rep_20261223/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1439,11 +1444,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, ES, YM y RTY, DESC A5; REP y HOLDOUT sin abrir
   - Siguiente: Papel con la señal promediada, marcando los días de PANICO; no gastar REP ni sumar riesgo como apuesta separada
   - Evidencia: `docs/research/devuelve_vs_panico_20261224/EXPLORACION.md`
-- **ORB de NQ a 15 y 60 minutos con 2 de 3 contextos (ayer ida y vuelta, VIX sin salto, noche a favor), stop 0,4 ATR, salida por VWAP** (`F-ORB-CONTEXTO-NQ-REP-AL-BORDE`, 2026-12-23, ORB_CONTEXTO_NQ_REP_20261223)
-  - Efecto: DESC 0,1274 R, Sharpe 2,6; REP 0,0566 R, Sharpe 0,96, p 0,1083. Sin contexto, REP −0,0505 R
-  - Dónde: NQ M1 2018-2026, DESC y REP A5; HOLDOUT sin abrir
-  - Siguiente: Papel con la regla congelada. No cambiar rango, contexto, stop, salida ni índice sobre estos datos, ni volver a leer REP
-  - Evidencia: `docs/research/orb_contexto_nq_rep_20261223/RESULTADO.md`
 - **IBS bajo en índices de EE. UU. sólo paga si el día fue de rango amplio o el VIX está 10 % sobre su media de 10** (`F-IBS-PAGA-CON-DIA-VIOLENTO`, 2026-12-23, SWING_Y_CANASTAS_20261223)
   - Efecto: Con miedo Sharpe 1,28 contra 0,22 sin miedo; el rango pasa la corrección por 35 contextos (t 4,5). No se repite en ETF 1993-2005 (-0,007 contra +0,094 sin miedo) y elegido antes de 2017 no mejora después (0,44 contra 0,57)
   - Dónde: ES, NQ, YM, RTY y EMD, DESC A5 2008-2026
