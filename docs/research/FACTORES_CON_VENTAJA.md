@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (128)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -154,16 +154,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ibs_cuenta_lucid_20261217
   - Siguiente: Forward de la pata junto con la cartera, sin cambiar el plan; no esperar que mejore la chance de pasar la evaluación
   - Evidencia: `docs/research/ibs_cuenta_lucid_20261217/RESULTADO.md`
-- **XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma** (`F-CRIPTO-TAKER-FLOW-AUDITADA`, 2026-12-16, CRIPTO_TAKER_AUDITORIA_20261216)
-  - Efecto: Sharpe 1,03 (p 0,020), sólo Bybit 1,44 (p 0,006); con 25 % de peso CRIPTO_COMBO pasa de 1,49 a 1,53
-  - Dónde: DESC+REP A5, perpetuos Binance, ya vistos
-  - Siguiente: Boleta en peso 0 hasta que Nico decida; si se activa, satélite chico. Antes, revisar qué monedas lista Lighter y su funding
-  - Evidencia: `docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`
-- **Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0** (`F-CRIPTO-TAKER-FLOW-PESO-0`, 2026-12-15, revision 2026-12-15)
-  - Efecto: DESC no paso BH (q 0,135), REP p 0,09-0,13, HOLDOUT p 0,093 a 0 pb y 0,127 a 10 pb; baja el Sharpe del pilar cripto 1,607->1,447. Ningun tramo rechaza a 0,05 y el HOLDOUT ya esta gastado
-  - Dónde: Boleta Nucleo 3P (edgelab/live_swing/sizing_boleta.py)
-  - Siguiente: Solo seguimiento en papel
-  - Evidencia: `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESULTADO.md`
 - **Flujo fin de mes en duracion (ZN, ZB, IEF, TLT, T-3 -> T+1 con exceso K66) aporta cobertura negativa en cola izquierda de acciones** (`F-TOM-DURACION-4-PISTA-20261214`, 2026-12-14, Antigravity+Nico)
   - Efecto: DESC+REP (250 ops, 1.3 ops/m): +0.109 R neto (adv +0.042 R), Sh=0.16 (p=0.2600), supera placebo (pm=-0.068, p=0.01); 4/4 activos >0 en neto; corr cola20% vs IBS=-0.30, delta Sharpe=+0.095 y delta N_eff=+0.96 sobre Nucleo 3P
   - Dónde: ZN, ZB M1 NT8 y IEF, TLT Yahoo K66
@@ -174,16 +164,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 11 ETFs EE.UU./globales (< 2026-10-01), A5 DESC + REP (6.001 ops)
   - Siguiente: Evaluar apertura unica HOLDOUT A5 (si Nico autoriza) o integrar en canasta IBS/Carril 2 en IBKR ETFs+T-Bills sin doble conteo de beta US (+0,67 vs IBS_ES_YM)
   - Evidencia: `docs/research/ibs_global_sectores_20261214/RESULTADO.md`, `docs/research/ibs_global_sectores_20261214/RESUMEN.json`, `docs/research/ibs_global_sectores_20261214/PREREGISTRO.md`
-- **XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre top-30 PIT) con compresion de turnover en DESC A5** (`F-CRIPTO-TAKER-FLOW-7D-DB-PISTA`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
-  - Efecto: Rotacion baja de 1,234/dia a 0,161/dia (7,7x menos). En DESC (1151 dias, 40m): Sh 0bps +1,061 (q_BH=0,0809<=0,10, +46,4%/año), Sh 10bps +0,933 IC90[+0,224,+1,623] (+40,8%/año, p_boot=0,0450, q_BH=0,1350 > 0,10 por multiplicidad de 3), Sh 40bps +0,550 (+24,1%/año), p_plac=0,0025, corr mensual vs CRIPTO_COMBO +0,4466. No se abrio REP ni HOLDOUT por la regla estricta a 10 bps
-  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
-  - Siguiente: Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel junto a CRIPTO_COMBO
-  - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`, `docs/research/cripto_mn_baja_rotacion_20261214/PREREGISTRO.md`
-- **Lectura unica congelada en REP A5 de XS_TAKER_FLOW_7D_DB (flujo taker 7d dollar-neutral, banda muerta top-6/hold<=12)** (`F-CRIPTO-TAKER-FLOW-7D-DB-REP`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
-  - Efecto: CONFIRMADA_REP_SOLO_0BPS: 360 dias (12m), turnover 0,160/dia; 0 bps Lighter Sh +1,278 (+42,9%/año, p_boot 0,0921), 10 bps Sh +1,101 (+37,1%/año, p_boot 0,1266), 40 bps Sh +0,580 (+19,8%/año), p_plac 0,0200 (placebo -1,510). Corr mensual vs CRIPTO_COMBO +0,2769; mejora combo 50/50 con CRIPTO_COMBO en REP de 1,652 -> 1,723 (10bps) / 1,833 (0bps). HOLDOUT A5 intacto
-  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 REP
-  - Siguiente: Autorizar apertura unica HOLDOUT A5 para validar incorporacion como segunda pata cripto 100% dollar-neutral en Lighter Post-Only
-  - Evidencia: `docs/research/cripto_taker_flow_7d_rep_20261214/RESULTADO.md`, `docs/research/cripto_taker_flow_7d_rep_20261214/RESUMEN.json`, `docs/research/cripto_taker_flow_7d_rep_20261214/PREREGISTRO.md`
 - **Cinco celdas BH en diversificacion ortogonal DESC+REP: FTQ_VIX__GC (+0.408 R, q=0.075), VOLCOMP_M1 (DEU/FRA/JPN q=0.075, canasta Sh=0.88, 12.5 ops/m) y TT_M1__JPNIDXJPY (+0.205 R, q=0.090)** (`F-DIV-ORT-M1-VIX-GC-20261213`, 2026-12-13, Antigravity+Nico)
   - Efecto: FTQ_VIX__GC Sh=0.55 (placebo p=0.02); VOLCOMP_M1 DESC Sh=0.55 y REP Sh=2.06 (p=0.0066, corr_cola20%=-0.09); TT_M1__JPN DESC +0.217 y REP +0.166 (p=0.032). La auditoria forense de pilares detecto ademas que TEMP_US y TEMP_INTL4 tienen corr_cola20%=+0.93 y TEMP_US 2006-2026 es mayormente beta (Sh_LS=0.03 vs 0.57 de TEMP_INTL4)
   - Dónde: GC (FTQ VIX), DEUIDXEUR/FRAIDXEUR/JPNIDXJPY M1 (VOLCOMP_M1) y JPNIDXJPY M1 (TT_M1)
@@ -1325,7 +1305,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (115)
+## EN_SEGUIMIENTO (119)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1564,6 +1544,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: USDJPY M1 bid/ask Dukascopy 2016–2026, DESC+REP A5
   - Siguiente: No operar. Volver a mirar sólo si los días de pago vuelven a rendir en los meses nuevos; no probar más horas ni fechas
   - Evidencia: `docs/research/gotobi_usdjpy_20261217/RESULTADO.md`
+- **XS_TAKER_FLOW_7D_DB con universo sin acciones tokenizadas, funding real y deriva sigue positiva; el funding suma** (`F-CRIPTO-TAKER-FLOW-AUDITADA`, 2026-12-16, CRIPTO_TAKER_AUDITORIA_20261216)
+  - Efecto: Sharpe 1,03 (p 0,020), sólo Bybit 1,44 (p 0,006); con 25 % de peso CRIPTO_COMBO pasa de 1,49 a 1,53. CORREGIDO 2026-12-26: usaba monedas hasta dos meses antes de que entraran en la lista; con la lista real, en DESC, Sharpe 0,86 (p 0,060) y sólo Bybit 0,77 (p 0,114)
+  - Dónde: DESC+REP A5, perpetuos Binance, ya vistos
+  - Siguiente: Boleta en peso 0 hasta que Nico decida; si se activa, satélite chico. Antes, revisar qué monedas lista Lighter y su funding
+  - Evidencia: `docs/research/cripto_taker_auditoria_20261216/RESULTADO.md`, `docs/research/grupos_cripto_20261226/EXPLORACION.md`
+- **Correccion de peso de XS_TAKER_FLOW_7D_DB: de satelite <=25 % del cupo cripto a pista con peso 0** (`F-CRIPTO-TAKER-FLOW-PESO-0`, 2026-12-15, revision 2026-12-15)
+  - Efecto: DESC no paso BH (q 0,135), REP p 0,09-0,13, HOLDOUT p 0,093 a 0 pb y 0,127 a 10 pb; baja el Sharpe del pilar cripto 1,607->1,447. Ningun tramo rechaza a 0,05 y el HOLDOUT ya esta gastado. CORREGIDO 2026-12-26: usaba monedas hasta dos meses antes de que entraran en la lista; con la lista real, en DESC, Sharpe 0,86 (p 0,060) y sólo Bybit 0,77 (p 0,114)
+  - Dónde: Boleta Nucleo 3P (edgelab/live_swing/sizing_boleta.py)
+  - Siguiente: Solo seguimiento en papel
+  - Evidencia: `docs/research/holdout_a6_cripto_taker_flow_7d_20261214/RESULTADO.md`, `docs/research/grupos_cripto_20261226/EXPLORACION.md`
 - **IBS U20 en 11 ETF contra control de exposicion desde 2009 (entrada a la apertura) y senal 15:50 en ES/NQ/YM/RTY** (`F-IBS-EJECUCION-REAL`, 2026-12-15, IBS_EJECUCION_REAL_20261215)
   - Efecto: ETF: exceso +0,052 R, Sharpe 0,50, p 0,031 (DESC solo p 0,15); al cierre +0,110 R, Sharpe 0,96. Futuros: senal 15:50 +0,144 R contra 0,138 ideal (conserva 105 %)
   - Dónde: DESC+REP A5, sin HOLDOUT
@@ -1579,11 +1569,21 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: 6E, 6B, GC, SI, HG, CL M1 NT8 roll ajustado K68
   - Siguiente: Seguir en forward / considerar apertura HOLDOUT A5 combinada con prior economico si requiere cobertura macro multi-clase
   - Evidencia: `docs/research/ejecucion_y_tasas_20261214/RESULTADO.md`, `docs/research/ejecucion_y_tasas_20261214/SOLAPAMIENTO_CARRIL2_Y_LIBRO.md`, `docs/research/ejecucion_y_tasas_20261214/AUDITORIA_EJECUCION_IBKR_LIGHTER.md`
+- **XS_TAKER_FLOW_7D_DB: flujo taker acumulado 7d 100% dollar-neutral (top-6 / hold<=12 sobre top-30 PIT) con compresion de turnover en DESC A5** (`F-CRIPTO-TAKER-FLOW-7D-DB-PISTA`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: Rotacion baja de 1,234/dia a 0,161/dia (7,7x menos). En DESC (1151 dias, 40m): Sh 0bps +1,061 (q_BH=0,0809<=0,10, +46,4%/año), Sh 10bps +0,933 IC90[+0,224,+1,623] (+40,8%/año, p_boot=0,0450, q_BH=0,1350 > 0,10 por multiplicidad de 3), Sh 40bps +0,550 (+24,1%/año), p_plac=0,0025, corr mensual vs CRIPTO_COMBO +0,4466. No se abrio REP ni HOLDOUT por la regla estricta a 10 bps. CORREGIDO 2026-12-26: usaba monedas hasta dos meses antes de que entraran en la lista; con la lista real, en DESC, Sharpe 0,86 (p 0,060) y sólo Bybit 0,77 (p 0,114)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 DESC
+  - Siguiente: Confirmar en una sola lectura congelada REP (pre-registrada a Lighter 0 bps / 10 bps) o seguimiento en papel junto a CRIPTO_COMBO
+  - Evidencia: `docs/research/cripto_mn_baja_rotacion_20261214/RESULTADO.md`, `docs/research/cripto_mn_baja_rotacion_20261214/RESUMEN.json`, `docs/research/cripto_mn_baja_rotacion_20261214/PREREGISTRO.md`, `docs/research/grupos_cripto_20261226/EXPLORACION.md`
 - **Apertura unica HOLDOUT A5 (A6-2) de IBS_U20_SECTORES_11ETF (11 ETFs sectoriales/globales, K66 DTB3 + 2/5 bps, sin tocar TERMINAL)** (`F-IBS-U20-SECTORES-11ETF-HOLDOUT`, 2026-12-14, IBS_GLOBAL_SECTORES_20261214)
   - Efecto: CONFIRMADO_HOLDOUT_A5: 2.018 ops (30,58/mes, 66m), 11/11 ETFs positivos, bruto +0,1732 R, neto +0,1527 R, adverso +0,1339 R, Sh +1,436 IC90[+0,636,+2,775] (Sh adv +1,261), p_boot 0,0000, p_plac 0,0025; sin 3 mejores meses +0,118 R. Total DESC+REP+HOLDOUT = 8.019 ops. En 18m comunes de HOLDOUT A5 eleva Nucleo 3P (blend 50/50 dentro del pilar IBS) de Sh 2,767 -> 3,119 (delta +0,352) y como 4a pata Sh 3,327 (corr_cola20% vs IBS_US2 = 0,9746)
   - Dónde: 11 ETFs EE.UU./globales (< 2026-10-01), HOLDOUT A5 (66 meses)
   - Siguiente: Integrar en boleta IBKR ETFs+T-Bills dentro del pilar IBS (50/50 con IBS_US2 respetando cola conjunta 0,97) y monitorear en TERMINAL/forward
   - Evidencia: `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESULTADO.md`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/RESUMEN.json`, `docs/research/holdout_a6_ibs_sectores_11etf_20261214/OPS_HOLDOUT_IBS_SECTORES_11ETF.csv.gz`
+- **Lectura unica congelada en REP A5 de XS_TAKER_FLOW_7D_DB (flujo taker 7d dollar-neutral, banda muerta top-6/hold<=12)** (`F-CRIPTO-TAKER-FLOW-7D-DB-REP`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
+  - Efecto: CONFIRMADA_REP_SOLO_0BPS: 360 dias (12m), turnover 0,160/dia; 0 bps Lighter Sh +1,278 (+42,9%/año, p_boot 0,0921), 10 bps Sh +1,101 (+37,1%/año, p_boot 0,1266), 40 bps Sh +0,580 (+19,8%/año), p_plac 0,0200 (placebo -1,510). Corr mensual vs CRIPTO_COMBO +0,2769; mejora combo 50/50 con CRIPTO_COMBO en REP de 1,652 -> 1,723 (10bps) / 1,833 (0bps). HOLDOUT A5 intacto. CORREGIDO 2026-12-26: usaba monedas hasta dos meses antes de que entraran en la lista; con la lista real, en DESC, Sharpe 0,86 (p 0,060) y sólo Bybit 0,77 (p 0,114)
+  - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), A5 REP
+  - Siguiente: Autorizar apertura unica HOLDOUT A5 para validar incorporacion como segunda pata cripto 100% dollar-neutral en Lighter Post-Only
+  - Evidencia: `docs/research/cripto_taker_flow_7d_rep_20261214/RESULTADO.md`, `docs/research/cripto_taker_flow_7d_rep_20261214/RESUMEN.json`, `docs/research/cripto_taker_flow_7d_rep_20261214/PREREGISTRO.md`, `docs/research/grupos_cripto_20261226/EXPLORACION.md`
 - **Apertura unica HOLDOUT A5 (A6-2) de XS_TAKER_FLOW_7D_DB con motor estrictamente causal (sin look-ahead ret_fwd, prefijo invariante bit a bit True en 711 dias)** (`F-CRIPTO-TAKER-FLOW-7D-DB-HOLDOUT`, 2026-12-14, CRIPTO_MN_BAJA_ROTACION_20261214)
   - Efecto: CONFIRMADO_HOLDOUT_SOLO_0BPS: 605 dias (20m, 70% meses+), turnover 0,160/dia; 0 bps Lighter Sh +1,013 (+43,62%/a, p_boot 0,0928), 10 bps Sh +0,878 (+37,82%/a, p_boot 0,1271), 40 bps Sh +0,474 (+20,42%/a), p_plac 0,0025. Corr mensual vs CRIPTO_COMBO 0,2832; en 18m HOLDOUT el mix 50/50 cripto pasa 1,607->1,447 (0bps) pero eleva Nucleo 3P de 2,767->3,118 (N_eff 2,7->3,3)
   - Dónde: 221 perpetuos Binance USDT 4H PIT (< 2026-10-01), HOLDOUT A5 (20 meses)
@@ -1905,7 +1905,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (284)
+## NO_REPETIR (285)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2084,6 +2084,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 15 futuros, 8 grupos de eventos, DESC 2006-2026; divisas nuevas en HistData
   - Siguiente: No insistir con el precio después de noticias
   - Evidencia: `docs/research/grupos_de_eventos_20261226/EXPLORACION.md`
+- **Una misma regla de evento (rupturas, golpes, volumen, flujo, funding, tamaño de operación, golpe de BTC) en toda la lista de perpetuos cripto, mantenida 1, 3 o 7 días, elegida por grupos** (`F-GRUPOS-CRIPTO-NO`, 2026-12-26, GRUPOS_CRIPTO_20261226)
+  - Efecto: Elegida en media lista y medios años y medida en el resto: −56 pb netos por operación (t −1,7), p 0,74 contra retornos corridos
+  - Dónde: 219 perpetuos de Binance, lista mensual real, DESC 2020-2026
+  - Siguiente: No insistir con eventos de precio o flujo en cripto. Todo estudio nuevo filtra por UNIVERSO_PIT.csv: los archivos traen dos meses de calentamiento
+  - Evidencia: `docs/research/grupos_cripto_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir
