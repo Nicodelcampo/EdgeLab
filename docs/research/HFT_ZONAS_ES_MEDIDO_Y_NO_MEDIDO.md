@@ -2096,3 +2096,7 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
 - **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
 - **NO MEDIDO:** ES e YM con esta regla en REP. <!-- cierre:ORB_CONTEXTO_NQ_REP_20261223 -->
+- **MEDIDO (2026-12-26):** RUPTURA_PREVIA_NQ_HOLDOUT_20261226: Ruptura previa del Nasdaq en HOLDOUT: a favor en el total, floja desde 2025. `ruptura_previa_nq_holdout_20261226/RESULTADO.md`. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** REP (sin leer para esta regla). <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->
+- **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:RUPTURA_PREVIA_NQ_HOLDOUT_20261226 -->

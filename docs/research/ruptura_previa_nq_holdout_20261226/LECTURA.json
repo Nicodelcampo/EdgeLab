@@ -1,0 +1,224 @@
+{
+ "titulo": "Ruptura previa del Nasdaq: a favor en HOLDOUT, pero floja desde 2025",
+ "fecha": "2026-12-26",
+ "campania": "RUPTURA_PREVIA_NQ_HOLDOUT_20261226",
+ "familia": "RUPTURA_PREVIA_NQ",
+ "veredicto": "A_FAVOR según el criterio fijado: neto {{HOLDOUT/neto}} R por operación en HOLDOUT (p {{HOLDOUT/p}}) contra {{DESC/neto}} en DESC. No confirma: la lectura es informativa (A6-2) y LORD++ no rechaza (nivel {{lord/nivel :.4f}}). Desde 2025 el neto baja a {{RECIENTE.json#2025-2026/neto}} R y depende de tres días.",
+ "gana": "Sí en el total de HOLDOUT, también con costo adverso ({{HOLDOUT/neto_adverso}} R). En 2025 y 2026, juntando DESC y HOLDOUT, no se puede afirmar: {{RECIENTE.json#2025-2026/neto}} R, intervalo de {{RECIENTE.json#2025-2026/ic90/0}} a {{RECIENTE.json#2025-2026/ic90/1}}.",
+ "de_donde": "Del contexto: la misma ruptura en días con 0 o 1 contexto pierde {{HOLDOUT/placebo_neto}} R. La diferencia es {{CONTRASTE.json#HOLDOUT/diferencia}} R, intervalo de {{CONTRASTE.json#HOLDOUT/ic95/0}} a {{CONTRASTE.json#HOLDOUT/ic95/1}}.",
+ "tablas": [
+  {
+   "titulo": "DESC y HOLDOUT, con historia continua",
+   "encabezado": [
+    "Bloque",
+    "Ops",
+    "Bruto R",
+    "Neto R",
+    "Neto adverso",
+    "R por mes",
+    "Sharpe",
+    "p",
+    "Aciertos"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{DESC/ops}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/neto_adverso}}",
+     "{{DESC/R_mes}}",
+     "{{DESC/sharpe}}",
+     "{{DESC/p}}",
+     "{{DESC/aciertos}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/neto_adverso}}",
+     "{{HOLDOUT/R_mes}}",
+     "{{HOLDOUT/sharpe}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/aciertos}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Con y sin contexto, neto en R",
+   "encabezado": [
+    "Bloque",
+    "Con contexto",
+    "Sin contexto",
+    "Diferencia",
+    "Desde",
+    "Hasta",
+    "p de una cola"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{CONTRASTE.json#DESC/con}}",
+     "{{CONTRASTE.json#DESC/sin}}",
+     "{{CONTRASTE.json#DESC/diferencia}}",
+     "{{CONTRASTE.json#DESC/ic95/0}}",
+     "{{CONTRASTE.json#DESC/ic95/1}}",
+     "{{CONTRASTE.json#DESC/p_una_cola}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{CONTRASTE.json#HOLDOUT/con}}",
+     "{{CONTRASTE.json#HOLDOUT/sin}}",
+     "{{CONTRASTE.json#HOLDOUT/diferencia}}",
+     "{{CONTRASTE.json#HOLDOUT/ic95/0}}",
+     "{{CONTRASTE.json#HOLDOUT/ic95/1}}",
+     "{{CONTRASTE.json#HOLDOUT/p_una_cola}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, DESC y HOLDOUT juntos (REP sin leer)",
+   "encabezado": [
+    "Período",
+    "Ops",
+    "Neto R",
+    "Total R",
+    "Desde",
+    "Hasta",
+    "Total sin las 3 mejores"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{RECIENTE.json#2020/ops}}",
+     "{{RECIENTE.json#2020/neto}}",
+     "{{RECIENTE.json#2020/total}}",
+     "{{RECIENTE.json#2020/ic90/0}}",
+     "{{RECIENTE.json#2020/ic90/1}}",
+     "{{RECIENTE.json#2020/sin_3_mejores}}"
+    ],
+    [
+     "2021",
+     "{{RECIENTE.json#2021/ops}}",
+     "{{RECIENTE.json#2021/neto}}",
+     "{{RECIENTE.json#2021/total}}",
+     "{{RECIENTE.json#2021/ic90/0}}",
+     "{{RECIENTE.json#2021/ic90/1}}",
+     "{{RECIENTE.json#2021/sin_3_mejores}}"
+    ],
+    [
+     "2022",
+     "{{RECIENTE.json#2022/ops}}",
+     "{{RECIENTE.json#2022/neto}}",
+     "{{RECIENTE.json#2022/total}}",
+     "{{RECIENTE.json#2022/ic90/0}}",
+     "{{RECIENTE.json#2022/ic90/1}}",
+     "{{RECIENTE.json#2022/sin_3_mejores}}"
+    ],
+    [
+     "2023",
+     "{{RECIENTE.json#2023/ops}}",
+     "{{RECIENTE.json#2023/neto}}",
+     "{{RECIENTE.json#2023/total}}",
+     "{{RECIENTE.json#2023/ic90/0}}",
+     "{{RECIENTE.json#2023/ic90/1}}",
+     "{{RECIENTE.json#2023/sin_3_mejores}}"
+    ],
+    [
+     "2024",
+     "{{RECIENTE.json#2024/ops}}",
+     "{{RECIENTE.json#2024/neto}}",
+     "{{RECIENTE.json#2024/total}}",
+     "{{RECIENTE.json#2024/ic90/0}}",
+     "{{RECIENTE.json#2024/ic90/1}}",
+     "{{RECIENTE.json#2024/sin_3_mejores}}"
+    ],
+    [
+     "2025",
+     "{{RECIENTE.json#2025/ops}}",
+     "{{RECIENTE.json#2025/neto}}",
+     "{{RECIENTE.json#2025/total}}",
+     "{{RECIENTE.json#2025/ic90/0}}",
+     "{{RECIENTE.json#2025/ic90/1}}",
+     "{{RECIENTE.json#2025/sin_3_mejores}}"
+    ],
+    [
+     "2026",
+     "{{RECIENTE.json#2026/ops}}",
+     "{{RECIENTE.json#2026/neto}}",
+     "{{RECIENTE.json#2026/total}}",
+     "{{RECIENTE.json#2026/ic90/0}}",
+     "{{RECIENTE.json#2026/ic90/1}}",
+     "{{RECIENTE.json#2026/sin_3_mejores}}"
+    ],
+    [
+     "2020-2024",
+     "{{RECIENTE.json#2020-2024/ops}}",
+     "{{RECIENTE.json#2020-2024/neto}}",
+     "{{RECIENTE.json#2020-2024/total}}",
+     "{{RECIENTE.json#2020-2024/ic90/0}}",
+     "{{RECIENTE.json#2020-2024/ic90/1}}",
+     "{{RECIENTE.json#2020-2024/sin_3_mejores}}"
+    ],
+    [
+     "2025-2026",
+     "{{RECIENTE.json#2025-2026/ops}}",
+     "{{RECIENTE.json#2025-2026/neto}}",
+     "{{RECIENTE.json#2025-2026/total}}",
+     "{{RECIENTE.json#2025-2026/ic90/0}}",
+     "{{RECIENTE.json#2025-2026/ic90/1}}",
+     "{{RECIENTE.json#2025-2026/sin_3_mejores}}"
+    ],
+    [
+     "desde 2025-03",
+     "{{RECIENTE.json#desde 2025-03/ops}}",
+     "{{RECIENTE.json#desde 2025-03/neto}}",
+     "{{RECIENTE.json#desde 2025-03/total}}",
+     "{{RECIENTE.json#desde 2025-03/ic90/0}}",
+     "{{RECIENTE.json#desde 2025-03/ic90/1}}",
+     "{{RECIENTE.json#desde 2025-03/sin_3_mejores}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El efecto no se achicó en HOLDOUT: {{HOLDOUT/ops_mes}} operaciones por mes y {{HOLDOUT/total}} R en total, dentro de lo esperado.",
+  "Desde 2025 rinde cerca de la mitad que antes. La diferencia, {{RECIENTE.json#antes_menos_reciente/diferencia}} R, tiene un intervalo de {{RECIENTE.json#antes_menos_reciente/ic90/0}} a {{RECIENTE.json#antes_menos_reciente/ic90/1}}: no se distingue del azar.",
+  "Sorteando operaciones de 2020 a 2024, una racha de {{RECIENTE.json#tramos_previos_iguales/ops}} tan mala o peor sale {{RECIENTE.json#tramos_previos_iguales/azar_peores_o_iguales}} de las veces. En el orden real casi no había ocurrido ({{RECIENTE.json#tramos_previos_iguales/peores_o_iguales}} de los tramos).",
+  "El costo no explica la baja: pasó de {{RECIENTE.json#2020-2024/costo}} a {{RECIENTE.json#2025-2026/costo}} R. Bajó el bruto, de {{RECIENTE.json#2020-2024/bruto}} a {{RECIENTE.json#2025-2026/bruto}}.",
+  "La ganancia está concentrada: las 10 mejores operaciones de HOLDOUT suman {{CONTRASTE.json#HOLDOUT/ganancia_10_mejores}} R y sin ellas quedan {{HOLDOUT/sin_10_mejores}}. La peor caída fue {{HOLDOUT/peor_caida}} R.",
+  "Reescrita día por día desde las velas (`verificar.py`): {{VERIFICACION.json#dias_comunes}} de {{VERIFICACION.json#publicadas}} días y lados iguales; sólo {{VERIFICACION.json#dif_mayor_a_un_centesimo}} difieren en más de un centésimo de R. Los 10 días de más de esa versión son feriados, medias jornadas o noches que abrieron tarde, que la regla no opera."
+ ],
+ "limites": [
+  "Potencia declarada: 0,34 con la mitad del efecto medido.",
+  "La regla y el arranque en 2020 se eligieron mirando DESC.",
+  "HOLDOUT no es del todo virgen: otra regla de la apertura del NQ ya se había leído en estos meses.",
+  "La mirada de 2025 en adelante y los intervalos por año se agregaron después de leer: describen, no deciden.",
+  "El deslizamiento de la apertura no está medido, y el stop es corto."
+ ],
+ "frecuencia": "{{HOLDOUT/ops_mes}} operaciones por mes en HOLDOUT y {{DESC/ops_mes}} en DESC.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — sesión con empalme, la siguiente y las que siguen a un hueco.",
+ "herramientas": [
+  "docs/research/ruptura_previa_nq_holdout_20261226/regla.py",
+  "docs/research/ruptura_previa_nq_holdout_20261226/verificar.py",
+  "docs/research/ruptura_previa_nq_holdout_20261226/contraste.py",
+  "docs/research/ruptura_previa_nq_holdout_20261226/reciente.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-RUPTURA-PREVIA-HOLDOUT-A-FAVOR",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos",
+  "efecto": "HOLDOUT {{HOLDOUT/neto}} R, p {{HOLDOUT/p}}; 2025-26 {{RECIENTE.json#2025-2026/neto}} R, sin 3 días casi nada",
+  "donde": "NQ M1 desde 2020",
+  "siguiente": "Papel; no releer HOLDOUT ni ajustar"
+ },
+ "medido": "Ruptura previa del Nasdaq en HOLDOUT: a favor en el total, floja desde 2025.",
+ "no_medido": [
+  "REP (sin leer para esta regla).",
+  "Operación en papel o en vivo.",
+  "Deslizamiento real en la apertura."
+ ]
+}

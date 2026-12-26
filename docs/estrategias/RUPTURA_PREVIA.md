@@ -1,6 +1,6 @@
 # RUPTURA_PREVIA — Ruptura del rango de los minutos previos a la apertura del Nasdaq
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias RUPTURA_PREVIA --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: a favor en HOLDOUT (ya gastado), floja desde 2025 (GENERADO por `python -m edgelab estrategias RUPTURA_PREVIA --write`; se edita `config/estrategias.json`)
 
 El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos de tres contextos y con stop corto.
 
@@ -24,6 +24,7 @@ El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos 
 
 - Antes de 2020 pierde neta: el costo se comía la ventaja. El número es de 2020 en adelante y esa fecha se eligió mirando.
 - Gana pocas veces y con stop corto: el deslizamiento en la apertura no está medido.
+- Desde 2025 rinde la mitad y casi toda la ganancia son tres días: va a papel antes que a una cuenta.
 
 ## Para pasarla a NT8
 

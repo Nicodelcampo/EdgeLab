@@ -19,7 +19,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [NOCHE_ARRIBA](NOCHE_ARRIBA.md) | pista de DESC | SANA | 2.6 | +0.317 | +0.275 | 3.5 | +0.318 | ninguno |
 | [IBS_CON_MIEDO](IBS_CON_MIEDO.md) | pista de DESC | SANA | 4.1 | +0.256 | +0.230 | 3.4 | +0.255 | ninguno |
 | [ORB_NQ](ORB_NQ.md) | quedó al borde en REP (ya gastada) | SANA | 14.8 | +0.124 | +0.127 | 3.7 | +0.145 | ninguno |
-| [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | pista de DESC | SANA | 11.2 | +0.386 | +0.386 | 3.0 | +0.256 | ninguno |
+| [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | a favor en HOLDOUT (ya gastado), floja desde 2025 | SANA | 11.2 | +0.386 | +0.386 | 3.0 | +0.256 | ninguno |
 | [METALES_02](METALES_02.md) | pista de DESC | SANA | 8.8 | +0.030 | +0.027 | 1.7 | +0.031 | t menor que 2; pierde en años pares o impares |
 | [METALES_03](METALES_03.md) | pista de DESC | SANA | 3.1 | +0.080 | +0.078 | 2.0 | +0.076 | pierde en años pares o impares |
 | [YEN_PAGO](YEN_PAGO.md) | pista de DESC | FALTA DATO | — | — | — | — | — | falta 6J_M1_nonadj_utc.parquet |

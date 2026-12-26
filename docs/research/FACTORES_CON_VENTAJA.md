@@ -39,8 +39,8 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
   - Siguiente: Papel anotando el VIX de cada reversión; usar el módulo DEVUELVE_CON_MIEDO donde haya pocos lugares para operar.
   - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
-- **La ruptura intradía del Nasdaq con contexto es una meseta desde 2020, y antes ya ganaba en bruto: lo que cambió fue el costo contra el rango** (`F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO`, 2026-12-25, MIEDO_Y_MESETA_20261225)
-  - Efecto: DESC, 56 variantes a la vez sin elegir: neto +0,046 R (t 2,9) desde 2020, 100 % ganan, +0,034 en 2020-22 y +0,056 en 2023-26; p 0,014 con el año de arranque vuelto a elegir. Antes de 2020 bruto +0,030 (t 2,7), neto -0,015. Costo contra rango: 0,048 a 0,007. 10 días hacen el 58 % de la ganancia.
+- **La ruptura intradía del Nasdaq con contexto es una meseta desde 2020; antes ganaba en bruto y se la comía el costo** (`F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO`, 2026-12-25, MIEDO_Y_MESETA_20261225)
+  - Efecto: DESC, 56 variantes sin elegir: neto +0,046 R (t 2,9) desde 2020, todas ganan; p 0,014 con el año de arranque vuelto a elegir. Antes, bruto +0,030, neto -0,015. 10 días hacen el 58 % de la ganancia.
   - Dónde: NQ/MNQ M1; ES igual pero débil, YM y RTY casi cero
   - Siguiente: Planear con el promedio de la familia (0,046), no con la mejor variante (0,070).
   - Evidencia: `docs/research/miedo_y_meseta_20261225/EXPLORACION.md`
@@ -699,8 +699,8 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: HistData M1, índices CFD
   - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
   - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
-- **Clima común de las estrategias intradía de índices (`edgelab sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
-  - Efecto: Bruto: +0,093 desvíos en el tercio bueno, +0,037 en el malo. En neto y en cuentas prop no le gana al azar
+- **Clima común intradía de índices (`sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
+  - Efecto: Bruto: +0,093 desvíos en el tercio bueno, +0,037 en el malo. En neto no le gana al azar
   - Dónde: 22 campañas, DESC
   - Siguiente: Sólo para saber dónde buscar
   - Evidencia: `docs/research/clima_en_props_20261226/EXPLORACION.md`
@@ -1305,7 +1305,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (103)
+## EN_SEGUIMIENTO (104)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1329,6 +1329,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
   - Siguiente: Sólo PÁNICO con caída limpia, en papel; sin REP
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`, `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
+- **Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos** (`F-RUPTURA-PREVIA-HOLDOUT-A-FAVOR`, 2026-12-26, RUPTURA_PREVIA_NQ_HOLDOUT_20261226)
+  - Efecto: HOLDOUT 0,3994 R, p 0,0136; 2025-26 0,196 R, sin 3 días casi nada
+  - Dónde: NQ M1 desde 2020
+  - Siguiente: Papel; no releer HOLDOUT ni ajustar
+  - Evidencia: `docs/research/ruptura_previa_nq_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1874,12 +1879,12 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2006-2026
   - Siguiente: U1-CRUZADO queda congelado; las zonas sólo como contexto de rupturas.
   - Evidencia: `docs/research/areas_adaptadas_20261226/EXPLORACION.md`
-- **Zonas LUX-IMB M1, M5 y M60, BigTrap2, AVCL, AVZP2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias y 11 entradas genéricas** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
+- **Zonas LUX-IMB, BigTrap2, AVCL, AVZP2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
   - Efecto: Con datos de un minuto queda el 24 % del t en la otra mitad de los años; ninguna entrada genérica paga el costo; ORB_NQ y RUPTURA_PREVIA sin filtro que supere al azar. Con ticks (85 sesiones) sin veredicto
   - Dónde: 14 futuros, DESC 2006-2026
   - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
-- **Perfil de volumen de 5 y 20 sesiones, nodos y precios más operados sin tocar, como filtro** (`F-PERFIL-VOLUMEN-5-20-NO-MEJORA`, 2026-12-26, PERFIL_HONDO_20261226)
+- **Perfil de volumen de 5 y 20 sesiones como filtro** (`F-PERFIL-VOLUMEN-5-20-NO-MEJORA`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: No supera al de ayer; el centro del rango, sin volumen, da lo mismo
   - Dónde: 14 futuros, 40 grupos, DESC
   - Siguiente: Usar la mitad del rango de ayer
