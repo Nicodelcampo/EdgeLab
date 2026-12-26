@@ -675,7 +675,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (110)
+## PALANCA_DE_DISENO (111)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 446 reglas, DESC
   - Siguiente: Flujos obligados de varias horas
   - Evidencia: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`
+- **Cargar sólo DESC corta el historial de los indicadores** (`F-HISTORIAL-CORTADO-INFLA`, 2026-12-26, HISTORIA_OCULTA_20261226)
+  - Efecto: Pierde 4.585 operaciones de 23 reglas; ahí el neto medio es 0,075 contra 0,132. Ninguna descartada se rescata
+  - Dónde: 14 futuros, DESC
+  - Siguiente: Cargar todo como pasado y mostrar sólo el bloque
+  - Evidencia: `docs/research/historia_oculta_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1319,8 +1324,8 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES NQ YM RTY M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
-- **Comprar índices 18:00 y salir 15:55 cuando no hay máximo de 15 min intacto a menos de medio rango por encima y el precio está bajo el más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
-  - Efecto: +0,189 rangos netos en EE. UU. (838 operaciones, 410 noches, t 4,1), pero 2022-26 −0,020; en DAX, FTSE, Nikkei y Stoxx +0,049 (209 noches, t 0,8) y −0,098 cuando EE. UU. no avisó
+- **Comprar índices 18:00 a 15:55 sin máximo de 15 min intacto cerca por encima y bajo el precio más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: +0,189 rangos netos en EE. UU. (838 operaciones, 410 noches, t 4,1), pero 2022-26 −0,020; en DAX, FTSE, Nikkei y Stoxx +0,049 (t 0,8)
   - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
   - Siguiente: Sólo PÁNICO con caída limpia, en papel; sin REP
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`, `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
@@ -1342,7 +1347,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
 - **Canasta de riesgo parejo de 15 pistas de DESC que operan poco** (`F-CANASTA-15-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-26, CANASTA_TOTAL_REP_HOLDOUT_20261226)
   - Efecto: REP y HOLDOUT juntos: Sharpe 0,46, p 0,0745; DESC 1,89; correlación media 0,048
   - Dónde: 13 futuros CME M1 desde 2006
-  - Siguiente: Peso cero; REP y HOLDOUT gastados para las 15; no elegir patas con esta lectura
+  - Siguiente: Peso cero; no elegir patas con esta lectura
   - Evidencia: `docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
@@ -1880,12 +1885,12 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: Nada.
   - Evidencia: `docs/research/bonos_divisas_20261226/EXPLORACION.md`
 - **U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con ancho adaptado a cada mercado** (`F-AREAS-LUXIMB-ADAPTADAS`, 2026-12-26, AREAS_ADAPTADAS_20261226)
-  - Efecto: 1 de 228 celdas neta positiva en 14 futuros y 5 pares CFD-futuro; bruto +0,0007 y +0,0006 rangos de sesión contra −0,0009 y −0,0020 del control; costo 0,03 a 0,04. NQ sólo positivo en 2025-26.
+  - Efecto: 1 de 228 celdas neta positiva; bruto +0,0007 rangos, costo 0,03 a 0,04. NQ sólo positivo en 2025-26.
   - Dónde: DESC 2006-2026
   - Siguiente: U1-CRUZADO queda congelado; las zonas sólo como contexto de rupturas.
   - Evidencia: `docs/research/areas_adaptadas_20261226/EXPLORACION.md`
 - **Zonas, BigTrap2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
-  - Efecto: Con datos de un minuto queda el 24 % del t en la otra mitad de los años; ninguna entrada genérica paga el costo; ORB_NQ y RUPTURA_PREVIA sin filtro que supere al azar. Con ticks (85 sesiones) sin veredicto
+  - Efecto: En la otra mitad de los años queda el 24 % del t; ninguna entrada genérica paga el costo; ningún filtro mejora ORB_NQ ni RUPTURA_PREVIA. Ticks sin veredicto
   - Dónde: 14 futuros, DESC 2006-2026
   - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
