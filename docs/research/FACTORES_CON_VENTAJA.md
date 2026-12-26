@@ -24,16 +24,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ, YM, RTY
   - Siguiente: No buscar entradas ni stops: 153 sin mejora
   - Evidencia: `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`
+- **Comprar 6J a las 09:55 de Tokio el día 25 (o el hábil anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York** (`F-YEN-PAGO-6J-REAL`, 2026-12-26, YEN_6J_REAL_20261226)
+  - Efecto: Neto +0,084 ATR (t 3,3) en 221 operaciones, 1,6 por mes; desde 2020 +0,065 (t 1,6) y 39 USD por contrato. Los demás días a la misma hora −0,008. Igual que el contado los mismos días (correlación 0,998): valida precio y costo, no es otra prueba de la idea. No se parece a las otras familias
+  - Dónde: 6J de NT8, DESC 2006-2026; REP y HOLDOUT sin leer
+  - Siguiente: Pata chica de una canasta. Para confirmarla: REP y HOLDOUT juntos (potencia 94 % entera, 55 % a la mitad), decide Nico
+  - Evidencia: `docs/research/yen_6j_real_20261226/EXPLORACION.md`, `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
   - Siguiente: Marcar estos días en el papel de DEVUELVE; no gastar REP (potencia 45 %).
   - Evidencia: `docs/research/s2i_reversion_20261224/EXPLORACION.md`
-- **Comprar yenes (6J) en el fix de Tokio, 09:55 de Tokio, el día 25 (o el viernes anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York: después de que los importadores japoneses compran sus dólares** (`F-YEN-TRAS-FIX-TOKIO-25-Y-ULTIMO`, 2026-12-25, NOCHE_INTRADIA_20261225)
-  - Efecto: Bruto +0,110 ATR (t 5,4), neto +0,081 (t 4,0), 295 días, 22 de 26 años; rehecho con código y fuente propios: +9,0 pb brutos, t 4,7, 280 días, contra +2,1 los días sin pago. Tercera versión de la regla, vista con todo junto antes de separar; 1,6 operaciones por mes y unos 37 USD por contrato desde 2019
-  - Dónde: DESC 2000-2026, USDJPY de HistData y de Dukascopy; REP sin leer
-  - Siguiente: En papel los días 25 y último hábil. No suma nada a la cuenta de fondeo (996 contra 988). Medir el spread de 6J a esa hora antes de pensar en REP: potencia baja a mitad de ventaja
-  - Evidencia: `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
 - **Metales: si entre 18:06 y 20:00 NY el precio se aparta 0,2 ATR del de 18:05, entrar en contra y salir 02:00** (`F-METALES-DEVUELVEN-REAPERTURA-V2`, 2026-12-25, METALES_20261225)
   - Efecto: Con rango medio corregido y spread medido por hora: neto +0,027 ATR (t 1,9, 529 noches), desde 2019 +0,060 (t 2,4), años pares +0,012 (t 0,7). A precio de hoy y sin 2025-26 +0,046 (t 3,2), 12 de 17 años, costo doble +0,029. Con umbral 0,3: +0,078 (t 2,9) y +0,090 (t 3,2), 13 de 17. Afuera, bruto en platino y paladio +0,048 (t 3,3). Sólo oro t 1,2. En dólares la plata concentra casi todo en 2026
   - Dónde: DESC 2005-2026; REP sin leer
@@ -1855,7 +1855,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (260)
+## NO_REPETIR (261)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1914,6 +1914,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 14 futuros, 40 grupos, DESC
   - Siguiente: Usar la mitad del rango de ayer
   - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+- **Usar 6J o NKD de noche sin coser el cambio de contrato de la 01:00** (`F-DATO-EMPALME-6J-NKD-SIN-PAUSA`, 2026-12-26, YEN_6J_REAL_20261226)
+  - Efecto: Hasta 2,6 ATR de ganancia falsa por trimestre para el comprado. Corregido en sdk/datos.py. ES, 6E y 6B comprobados contra el contado: bien. Además el 10-11 de septiembre y el 19-23 de octubre de 2020 tienen el reloj corrido 8 y 672 minutos
+  - Dónde: 6J y NKD de NT8; reloj de 2020 en todos los futuros
+  - Siguiente: Repetir lo de 6J y NKD de las PR 241 y 242; reexportar esas semanas de 2020
+  - Evidencia: `docs/incidents/EMPALME_6J_NKD_SIN_PAUSA_2026-12-26.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

@@ -1,6 +1,6 @@
 # YEN_PAGO — Comprar yenes después del pago de los importadores
 
-Estado: FALTA DATO · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias YEN_PAGO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias YEN_PAGO --write`; se edita `config/estrategias.json`)
 
 Los importadores japoneses compran dólares en el fix de Tokio; después el yen se recupera.
 
@@ -14,10 +14,15 @@ Los importadores japoneses compran dólares en el fix de Tokio; después el yen 
 - **Stop:** no lleva.
 - **No se opera** la sesión con cambio de contrato, la siguiente, ni la que viene después de un hueco de datos.
 
+## Lo que da en DESC (R por operación; 1 R = una U)
+
+| Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 221 | 1.5 | +0.116 | 0.033 | +0.084 | +0.084 | 3.3 | +0.089 / +0.079 | +0.074 | +0.040 | +0.068 | +0.067 | 0.003 |
+
 ## Fallas y cuidados
 
-- FALLA: falta 6J_M1_nonadj_utc.parquet
-- El número publicado sale de USDJPY al contado, no del futuro 6J.
+- Desde 2020 rinde menos (+0,065 neto, t 1,6) y unos 39 USD por contrato: necesita varias patas al lado.
 
 ## Para pasarla a NT8
 

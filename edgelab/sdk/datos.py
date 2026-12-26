@@ -18,6 +18,7 @@ from edgelab.research.m1_intradia import leer_m1nt8
 from edgelab.sdk.stats import bloques_contiguos
 
 ROOT = Path(__file__).resolve().parents[2]
+EMPALME_SIN_PAUSA = ("6J", "NKD")          # archivos cuyo cambio de contrato no deja pausa
 
 
 def raiz_datos() -> Path:
@@ -129,7 +130,8 @@ def cargar_sesiones_nt8(
     bmap = {int(f): holdout.a5_bloque(int(f)) for f in u_fe}
     blq_m1 = np.array([bmap[int(f)] for f in fe_m1], dtype=object)
     m = d[np.isin(blq_m1, list(bloques))].sort_index()
-    saltos = CC.saltos_por_empalme(m, sym, RN)
+    if sym in EMPALME_SIN_PAUSA: m, saltos = coser_sin_pausa(m)
+    else: saltos = CC.saltos_por_empalme(m, sym, RN)
     s = CC.resumen_sesiones(m, saltos)
     # c1355 ajustada con el mismo offset de roll que o/c16 (para análisis pre-FOMC 14:00 ET)
     idx_m = pd.DatetimeIndex(m.index)
@@ -151,12 +153,28 @@ def cargar_sesiones_nt8(
     return s.reset_index(drop=True)
 
 
+def coser_sin_pausa(M: pd.DataFrame) -> tuple[pd.DataFrame, dict[int, float]]:
+    """6J y NKD cambian de contrato a la 01:00 de Nueva York del jueves ocho días antes del tercer viernes de marzo, junio, septiembre y diciembre, sin la pausa que
+    delata al resto (docs/incidents/EMPALME_6J_NKD_SIN_PAUSA_2026-12-26.md). Pasa las velas previas de esa sesión al contrato nuevo y devuelve {sesión: salto},
+    para que el empalme quede en la apertura de la sesión y se excluya como los demás."""
+    ix = pd.DatetimeIndex(M.index); X = {k: M[k].to_numpy(float).copy() for k in ("o", "h", "l", "c")}; saltos: dict[int, float] = {}
+    for a in range(ix[0].year, ix[-1].year + 1) if len(ix) else ():
+        for m in (3, 6, 9, 12):
+            uno = pd.Timestamp(a, m, 1); d = uno + pd.Timedelta(days=(4 - uno.dayofweek) % 7 + 14 - 8)
+            i0, i1, i2, i3 = ix.searchsorted([d - pd.Timedelta(hours=6), d + pd.Timedelta(minutes=58), d + pd.Timedelta(minutes=91), d + pd.Timedelta(hours=17)])
+            if i1 <= i0 or i1 >= i3: continue                                      # sin velas antes o después: no hay nada que coser dentro de la sesión
+            v = np.arange(i1, max(i2, i1 + 1)); g = X["o"][v] - X["c"][v - 1]; j = int(np.abs(g).argmax()); saltos[int(d.strftime("%Y%m%d"))] = float(g[j])
+            for k in X: X[k][i0:v[j]] += g[j]
+    return M.assign(**X), saltos
+
+
 def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(S por sesión con atr previo, bloque e id de tramo contiguo, velas con fecha operativa y minuto NY)."""
     M = leer_m1nt8(raiz_datos() / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
     f = CC.fecha_operativa(M.index); bl = {int(x): holdout.a5_bloque(int(x)) for x in np.unique(f)}
-    M = M[np.array([bl[int(x)] in bloques for x in f])].sort_index()
-    S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN))
+    M = M[np.array([bl[int(x)] in bloques for x in f])].sort_index(); saltos = None
+    if sym in EMPALME_SIN_PAUSA: M, saltos = coser_sin_pausa(M)
+    S = CC.resumen_sesiones(M, CC.saltos_por_empalme(M, sym, RN) if saltos is None else saltos)
     cp = CC._previo(S.c.to_numpy(float)); h, l = S.h.to_numpy(float), S.l.to_numpy(float)
     tr = np.where(S.contigua.to_numpy(bool) & np.isfinite(cp), np.maximum(h, cp) - np.minimum(l, cp), h - l)
     S["atr"] = media_previa(tr, S.contigua.to_numpy(bool), CC.VENTANA_ATR, 15)

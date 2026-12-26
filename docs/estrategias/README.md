@@ -23,7 +23,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [RUPTURA_PREVIA](RUPTURA_PREVIA.md) | a favor en HOLDOUT, sin concluir en REP (ya gastados); floja desde 2025 | SANA | 9.3 | +0.327 | +0.386 | 2.9 | +0.213 | ninguno |
 | [METALES_02](METALES_02.md) | pista de DESC | SANA | 8.0 | +0.024 | +0.027 | 1.6 | +0.023 | t menor que 2; pierde en años pares o impares |
 | [METALES_03](METALES_03.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 2.9 | +0.067 | +0.078 | 2.0 | +0.060 | pierde en años pares o impares |
-| [YEN_PAGO](YEN_PAGO.md) | pista de DESC | FALTA DATO | — | — | — | — | — | falta 6J_M1_nonadj_utc.parquet |
+| [YEN_PAGO](YEN_PAGO.md) | pista de DESC | SANA | 1.5 | +0.084 | +0.084 | 3.3 | +0.068 | ninguno |
 | [SKEW25](SKEW25.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 8.4 | +0.072 | +0.092 | 1.8 | +0.071 | t menor que 2 |
 | [PCR30](PCR30.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 12.5 | +0.055 | +0.049 | 2.1 | +0.053 | ninguno |
 | [PRIMA_QQQ](PRIMA_QQQ.md) | pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que no concluye | SANA | 15.9 | +0.108 | +0.110 | 2.1 | +0.109 | ninguno |

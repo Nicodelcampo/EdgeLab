@@ -59,9 +59,9 @@ def apuestas(X: pd.DataFrame) -> float:
 def juzgar(ops: pd.DataFrame, hay: pd.DataFrame) -> dict[str, Any]:
     """`ops`: fecha, variante, bruto y costo. Las tres preguntas: ¿la familia paga su costo?, ¿aguanta en todos los cortes de años?, ¿suma algo que no estaba?"""
     m = list(hay.index); o = ops.assign(neto=ops.bruto - ops.costo); x = por_mes(o, "neto", m); a = np.array(m) // 100; ganan = float((o.groupby("variante").neto.mean() > 0).mean())
-    cortes = {"pares": sharpe(x[a % 2 == 0]), "impares": sharpe(x[a % 2 == 1]), "hasta_2016": sharpe(x[a <= 2016]), "desde_2017": sharpe(x[a > 2016])}; c = hay.corrwith(x); cerca = str(c.abs().idxmax()) if c.notna().any() else None
+    cortes = {"pares": sharpe(x[a % 2 == 0]), "impares": sharpe(x[a % 2 == 1]), "hasta_2016": sharpe(x[a <= 2016]), "desde_2017": sharpe(x[a > 2016])}; c = hay.corrwith(x); cerca = str(c.idxmax()) if c.notna().any() else None          # moverse al revés no es ser lo mismo
     Z = np.c_[hay.to_numpy(), np.ones(len(m))]; b = np.linalg.lstsq(Z, x.to_numpy(), rcond=None)[0]; r = x.to_numpy() - Z @ b; propio = float(b[-1] / r.std() * 12 ** .5) if r.std() > 0 else float("nan")
-    paga, aguanta = o.bruto.mean() >= 1.5 * o.costo.mean() and ganan >= .7, all(v > 0 for v in cortes.values() if np.isfinite(v)); igual = cerca is not None and abs(c[cerca]) >= .3
+    paga, aguanta = o.bruto.mean() >= 1.5 * o.costo.mean() and ganan >= .7, all(v > 0 for v in cortes.values() if np.isfinite(v)); igual = cerca is not None and c[cerca] >= .3
     return dict(variantes=int(o.variante.nunique()), ops_mes=round(len(o) / o.variante.nunique() / len(m), 2), bruto_sobre_costo=round(float(o.bruto.mean() / o.costo.mean()), 2), neto=round(float(o.neto.mean()), 4), variantes_que_ganan=round(ganan, 2), sharpe=round(sharpe(x), 2),
                 cortes={k: round(v, 2) if np.isfinite(v) else None for k, v in cortes.items()}, parecido={k: round(float(v), 2) for k, v in c.items()}, mas_cerca=cerca, sharpe_propio=round(propio, 2), apuestas_antes=round(apuestas(hay), 1), apuestas_despues=round(apuestas(hay.assign(nueva=x)), 1),
                 veredicto="NO PAGA" if not paga else "NO AGUANTA" if not aguanta else "MÁS DE LO MISMO" if igual else "SUMA" if propio > 0 else "NO SUMA")

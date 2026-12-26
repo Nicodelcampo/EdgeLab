@@ -22,3 +22,6 @@ Se leyeron los textos y las tablas. No se repitió ninguna corrida ni se fusion�
 4. **Pistas de flujo de las 08:30.** 22 a 24 operaciones y 23 hipótesis: la mejor (p 0,005) no pasa al contar todas.
 5. **P1 midió el rango sólo con tramos seguidos de DESC.** El guion del PR 242 usa el historial completo como pasado: vale ese.
 6. **Operación de −7.680 USD en NT8 (PR 242).** 384 puntos en una operación: el stop no protegió. Esa versión no va a ninguna cuenta hasta corregirlo.
+
+## Agregado: 6J y NKD
+El M1 de 6J y NKD cambia de contrato a la 01:00 de Nueva York sin dejar pausa, y el detector no lo veía. Está corregido en `edgelab/sdk/datos.py`. Lo de 6J y NKD que cruce esa hora en las PR 241 y 242 hay que repetirlo con esa versión. Además, en todos los futuros, el 10 y 11 de septiembre y del 19 al 23 de octubre de 2020 tienen el reloj corrido: conviene reexportarlos desde NT8. Detalle: `docs/incidents/EMPALME_6J_NKD_SIN_PAUSA_2026-12-26.md`.

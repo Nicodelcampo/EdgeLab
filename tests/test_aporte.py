@@ -30,6 +30,10 @@ def test_no_alcanza_con_una_variante_buena_ni_con_la_mitad_de_los_anios():
     assert A.juzgar(_ops(np.where(a % 2 == 0, 1.5, -.3) + rng.normal(0, .3, len(a))), H)["veredicto"] == "NO AGUANTA"
 
 
+def test_moverse_al_reves_no_es_mas_de_lo_mismo():
+    rng = np.random.default_rng(8); H = _hay(rng); r = A.juzgar(_ops(1.2 - .5 * H.a.to_numpy() + rng.normal(0, .5, len(MESES))), H); assert r["parecido"]["a"] < -.3 and r["veredicto"] == "SUMA"
+
+
 def test_solo_meses_desc_y_familias_sin_repetir(tmp_path):
     assert MESES and all(holdout.a5_meses(m // 100)[m % 100] == "DESC" for m in MESES)
     p = tmp_path / "f.json"; p.write_text('{"familias": {"x": {"razon": "", "estrategias": ["A"]}, "y": {"razon": "", "estrategias": ["A"]}}}')
