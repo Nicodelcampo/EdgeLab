@@ -5,15 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (134)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Comprar índices 18:00 y salir 15:55 cuando no hay máximo de 15 min intacto a menos de medio rango por encima y el precio está bajo el más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
-  - Efecto: +0,189 rangos netos (838 operaciones, 410 noches, t 4,1); meseta de 30 umbrales positivos. 2022-2026 −0,020. PÁNICO con la condición +0,343, sin ella +0,067
-  - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
-  - Siguiente: Probar tal cual en índices de afuera; no gastar REP: la prima cercana F-CAIDA-FUERTE-SESION-NO-REPLICA falló ahí
-  - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
+- **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
+  - Efecto: +0,161 rangos netos (304 noches, t 3,7; desde 2020 +0,134); arriba de la mitad, cerca de 0; noches bajas sin aviso, negativas
+  - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
+  - Siguiente: Unirla con PÁNICO en una sola regla de miedo; sin REP por separado
+  - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
+- **ORO_MADRUGADA sólo si el rango de ayer fue angosto** (`F-ORO-MADRUGADA-TRAS-DIA-QUIETO`, 2026-12-26, PERFIL_HONDO_20261226)
+  - Efecto: +0,126 rangos netos con ayer menor que 0,6 del normal (185 noches, t 2,9; desde 2020 +0,177); −0,021 si no
+  - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
+  - Siguiente: Medir neto en oro y plata con una regla propia escrita antes
+  - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1309,11 +1314,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES NQ YM RTY M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
-- **Caída limpia (F-CAIDA-LIMPIA-NOCHE-INDICES) sin tocar en DAX, FTSE, Nikkei y Euro Stoxx** (`F-CAIDA-LIMPIA-AFUERA-NO-CONCLUYE`, 2026-12-26, CAIDA_LIMPIA_EXTERNA_20261226)
-  - Efecto: +0,049 rangos netos por noche (209 noches, t 0,8); −0,098 en las 110 noches en que no avisó en EE. UU.; CAC, Suiza y Australia −0,044; 30 minutos tarde −0,008
-  - Dónde: CFD Dukascopy, DESC 2012-2026
-  - Siguiente: Sólo PÁNICO con caída limpia en papel; sin REP
-  - Evidencia: `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
+- **Comprar índices 18:00 y salir 15:55 cuando no hay máximo de 15 min intacto a menos de medio rango por encima y el precio está bajo el más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: +0,189 rangos netos en EE. UU. (838 operaciones, 410 noches, t 4,1), pero 2022-26 −0,020; en DAX, FTSE, Nikkei y Stoxx +0,049 (209 noches, t 0,8) y −0,098 cuando EE. UU. no avisó
+  - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
+  - Siguiente: Sólo PÁNICO con caída limpia, en papel; sin REP
+  - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`, `docs/research/caida_limpia_externa_20261226/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
@@ -1810,7 +1815,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (259)
+## NO_REPETIR (260)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1864,6 +1869,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 14 futuros, DESC 2006-2026
   - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia
   - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
+- **Perfil de volumen de 5 y 20 sesiones, nodos y precios más operados sin tocar, como filtro** (`F-PERFIL-VOLUMEN-5-20-NO-MEJORA`, 2026-12-26, PERFIL_HONDO_20261226)
+  - Efecto: No supera al de ayer; el centro del rango, sin volumen, da lo mismo
+  - Dónde: 14 futuros, 40 grupos, DESC
+  - Siguiente: Usar la mitad del rango de ayer
+  - Evidencia: `docs/research/perfil_hondo_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

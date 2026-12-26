@@ -82,3 +82,8 @@ todo; las conclusiones casi no cambiaron. `tests/test_filtros.py` falla con la v
 esperable afuera. Las zonas de ticks se leen de `data/zonas_ticks`, que no se sube al repo; sin ellas funciona igual con el resto.
 
 Archivos: `celdas.csv.gz` (toda la tabla), `todo_junto.csv`, `noches.csv`, `umbrales.csv`, `caida_limpia.csv`, `ataque.csv` y los ocho pasos en `.py`.
+
+## Segundo error corregido (2026-12-26)
+
+El día del cambio de contrato se comparaba con el precio del contrato anterior. Corregido y repetido entero: el t que más cambió se movió 0,34 y ninguna conclusión varió. Detalle en
+`docs/research/perfil_hondo_20261226/EXPLORACION.md`.

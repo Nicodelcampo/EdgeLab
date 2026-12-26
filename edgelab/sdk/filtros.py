@@ -141,10 +141,18 @@ def _acum(X: np.ndarray) -> np.ndarray: return np.c_[np.zeros(len(X)), np.nancum
 def _habitual(X: np.ndarray, n: int = 20) -> np.ndarray: return pd.DataFrame(X).rolling(n, min_periods=10).mean().shift(1).to_numpy()
 
 
+def corrimiento(M: Mercado) -> np.ndarray:
+    """Salto acumulado por cambios de contrato: `precio − corrimiento` es una serie sin escalones (K68: ajusta). Sale de `c_crudo − c` de la tabla de sesiones; si no está, toma el hueco entre
+    el último precio de la sesión anterior y la primera vela del contrato nuevo, a la hora que sea."""
+    if {"c", "c_crudo"} <= set(M.S.columns): return (M.S.c_crudo - M.S.c).to_numpy(float)
+    ok = np.isfinite(M.O); a = np.where(ok.any(1), M.O[np.arange(len(ok)), ok.argmax(1)], np.nan); return np.cumsum(np.where(M.empalme, np.nan_to_num(a - M.previo(M.ultimo(1019))), 0.0))
+
+
 def _flujo(M: Mercado, i, j, s, u, p) -> dict[str, np.ndarray]:
     """VWAP, impulso, volumen, compresión, perfil de ayer y contexto. `j` es la columna de la vela de entrada y `p` el precio de entrada: de las velas se usa hasta `j − 1`."""
     C = pd.DataFrame(M.C).ffill(axis=1).to_numpy(); V = np.nan_to_num(M.V) if M.V is not None else np.zeros(C.shape); aV = _acum(V); tp = (M.H + M.L + M.C) / 3; aP = _acum(tp * V); nueva = j < 1; k = np.maximum(j - 1, 0); R = {}      # en la primera vela de la sesión no hay anterior: lo que la necesita queda vacío
     atras = lambda n: C[i, np.maximum(k - n, 0)]; hi, lo = (np.nan_to_num(f.accumulate(np.where(np.isfinite(X), X, z), axis=1), posinf=np.nan, neginf=np.nan)[i, k] for f, X, z in ((np.maximum, M.H, -np.inf), (np.minimum, M.L, np.inf)))
+    ayer = lambda x: np.where(M.empalme, np.nan, M.previo(x))                                        # K68: en la sesión del empalme ayer es otro contrato
     with np.errstate(invalid="ignore", divide="ignore"):
         R["PRECIO:vwap"] = s * (p - aP[i, j] / aV[i, j]) / u; r0 = 570 - M0; dia = j > r0 + 5
         R["PRECIO:vwap_contado"] = np.where(dia, s * (p - (aP[i, j] - aP[i, r0]) / (aV[i, j] - aV[i, r0])) / u, np.nan)
@@ -157,11 +165,11 @@ def _flujo(M: Mercado, i, j, s, u, p) -> dict[str, np.ndarray]:
         hh, ll = (pd.DataFrame(X).T.rolling(30, min_periods=5).agg(f).T.to_numpy() for X, f in ((M.H, "max"), (M.L, "min"))); a30 = hh - ll; ra = a30[i, k] / _habitual(a30)[i, k]
         R["PRECIO:compresion_30"] = np.log(ra); R["VOLUMEN:esfuerzo_sin_avance"] = R["VOLUMEN:relativo_30"] - np.log(ra); R["VOLUMEN:esfuerzo_a_favor"] = R["VOLUMEN:esfuerzo_sin_avance"] * np.sign(R["PRECIO:impulso_15"])
         v5 = np.stack([V[i, np.maximum(k - q, 0)] for q in range(5)]).max(0); R["VOLUMEN:climax_5"] = np.log1p(v5 / np.maximum((aV[i, j] - aV[i, np.maximum(j - 60, 0)]) / 60, 1))
-        ap, ci = M.primera(M.O, 571, 5), M.ultimo(955); H, L = M.rango(M0, 1019); PH, PL, PC = (M.previo(x) for x in (H, L, ci)); a0 = M.primera(M.O, M0, 30)
-        R["AYER:hueco_sesion"] = s * (a0 - PC)[i] / u; R["AYER:falta_al_extremo_de_ayer"] = np.where(s > 0, PH[i] - p, p - PL[i]) / u; R["AYER:lugar_en_ayer"] = s * ((p - PL[i]) / (PH - PL)[i] - 0.5); R["AYER:retorno"] = s * M.previo(ci - ap)[i] / u
-        R["AYER:cierre_en_el_rango"] = s * (M.previo((ci - L) / (H - L))[i] - 0.5); poc, vl, vh = _perfil(M, V); poc, vl, vh = M.previo(poc), M.previo(vl), M.previo(vh)
+        ap, ci = M.primera(M.O, 571, 5), M.ultimo(955); H, L = M.rango(M0, 1019); PH, PL, PC = (ayer(x) for x in (H, L, ci)); a0 = M.primera(M.O, M0, 30)
+        R["AYER:hueco_sesion"] = s * (a0 - PC)[i] / u; R["AYER:falta_al_extremo_de_ayer"] = np.where(s > 0, PH[i] - p, p - PL[i]) / u; R["AYER:lugar_en_ayer"] = s * ((p - PL[i]) / (PH - PL)[i] - 0.5); R["AYER:retorno"] = s * ayer(ci - ap)[i] / u
+        R["AYER:cierre_en_el_rango"] = s * (ayer((ci - L) / (H - L))[i] - 0.5); poc, vl, vh = _perfil(M, V); poc, vl, vh = ayer(poc), ayer(vl), ayer(vh)
         R["PERFIL:poc_de_ayer"] = s * (p - poc[i]) / u; R["PERFIL:falta_al_borde_del_area"] = np.where(s > 0, vh[i] - p, p - vl[i]) / u; R["PERFIL:fuera_del_area"] = np.where(p > vh[i], s, np.where(p < vl[i], -s, 0.0)) + 0 * poc[i]
-        x = pd.Series(ci); m = x.rolling(20, min_periods=15).mean().to_numpy(); R["CONTEXTO:tendencia_20"] = s * M.previo(ci - m)[i] / u; w = pd.Series(ancho_sesion(M) / M.previo(ci)); R["CONTEXTO:volatilidad_propia"] = w.rolling(250, min_periods=100).rank(pct=True).to_numpy()[i]
+        x = pd.Series(ci - corrimiento(M)); m = x.rolling(20, min_periods=15).mean().to_numpy(); R["CONTEXTO:tendencia_20"] = s * M.previo(x.to_numpy() - m)[i] / u; w = pd.Series(ancho_sesion(M) / M.previo(ci)); R["CONTEXTO:volatilidad_propia"] = w.rolling(250, min_periods=100).rank(pct=True).to_numpy()[i]
         q = _cboe().vix_close; R["CONTEXTO:vix"] = _de_la_vispera(M, q)[i]; R["CONTEXTO:salto_del_vix"] = np.log(_de_la_vispera(M, q) / _de_la_vispera(M, q.rolling(10).mean()))[i]
         R["HORA:minuto"] = (j + M0).astype(float)
     return {n: x if n.split(":")[0] in ("AYER", "PERFIL", "CONTEXTO", "HORA") else np.where(nueva, np.nan, x) for n, x in R.items()}

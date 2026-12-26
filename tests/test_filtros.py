@@ -40,3 +40,14 @@ def test_lado_y_distancia_de_las_zonas():
 
 def test_examinar_encuentra_lo_que_hay_y_no_lo_que_no():
     r = np.random.default_rng(3); n = 4000; X = r.uniform(-1, 1, (n, 30)); y = 0.3 * X[:, 4] + r.normal(size=n); t, nulo = FI.examinar(X, y, np.repeat(np.arange(n // 4), 4)); lim = np.quantile(nulo, 0.95); assert t.argmax() == 4 and t[4] > lim and (np.abs(np.delete(t, 4)) < lim + 1).all()
+
+
+def test_el_cambio_de_contrato_no_mezcla_precios(monkeypatch):
+    d = pd.bdate_range("2014-10-01", "2015-06-01"); monkeypatch.setattr(FI, "_cboe", lambda: pd.DataFrame(dict(vix_close=15 + np.sin(np.arange(len(d)))), index=d)); A = _mercado(60); B = _mercado(60)
+    for m in (A, B):
+        m.empalme[50] = True
+        for X in (m.O, m.H, m.L, m.C, m.V): X[50, :245] = np.nan                                       # el contrato nuevo suele arrancar cuatro horas tarde
+    for X in (B.O, B.H, B.L, B.C): X[50:] += 300.0                                                    # el mismo mercado con otro salto de contrato
+    u = FI.ancho_sesion(A); T = _entradas(A, u); Z = T.copy(); Z.loc[Z.ses >= A.ses[50], "p_ent"] += 300.0; X, _ = FI.rasgos(A, T); Y, _ = FI.rasgos(B, Z); q = T.ses >= A.ses[50]; assert q.any(); np.testing.assert_allclose(X[q], Y[q], rtol=1e-3, atol=1e-3)
+    c = FI.corrimiento(B) - FI.corrimiento(A); np.testing.assert_allclose(c, np.where(np.arange(60) >= 50, 300.0, 0.0))
+    assert X.loc[T.ses == A.ses[50], ["AYER:lugar_en_ayer", "PERFIL:poc_de_ayer"]].isna().all().all() and X.loc[T.ses > A.ses[50], "CONTEXTO:tendencia_20"].notna().all()
