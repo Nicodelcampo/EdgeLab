@@ -6,6 +6,8 @@ Lectura en dos preguntas: ¿gana neto? Las rupturas ya ganaban; con gamma negati
 
 **En una línea:** el reel acierta el mecanismo y la mitad útil es la de gamma **negativa**: sirve para las rupturas de índices. La de gamma positiva (revertir en paredes) no sirvió en ninguna prueba.
 
+> Segunda vuelta: el precio contra su media de 20 días da casi lo mismo sin opciones. Ver `docs/research/gamma_filtro_20261226/EXPLORACION.md`.
+
 Pedido: `Reel_DhTKww1hVBv_Gamma_Regimen_GEX.md`. Plan escrito antes en `IDEAS.md`. Datos: cadenas de SPY (2008–2025) y QQQ (2011–2025), foto de la víspera. Toda comparación es contra la misma serie corrida en el tiempo (200 veces).
 
 ## A. El estado sí anticipa cómo se mueve el día

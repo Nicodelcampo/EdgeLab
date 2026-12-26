@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (134)
+## PISTA_VIVA (135)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -25,10 +25,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Lectura única del filtro congelado en REP y HOLDOUT ya abiertos, sólo si Nico la autoriza: potencia 72 % con el efecto entero
   - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`
 - **Gamma baja en la víspera: el día de índices tiende más y las estrategias tendenciales rinden mejor** (`F-GAMMA-SIGUE-O-REVIERTE`, 2026-12-26, reel DhTKww1hVBv, pedido de Nico)
-  - Efecto: Tendencia y autocorrelación siguen tras quitar VIX y los dos días previos; el rango no. En 453 estrategias, mejora proporcional a lo tendenciales que son (correlación 0,58 a 0,60, p 0,01)
+  - Efecto: Tendencia y autocorrelación siguen tras quitar VIX y los dos días previos; el rango no. En 453 estrategias, mejora proporcional a lo tendenciales que son (correlación 0,58 a 0,60, p 0,01). El precio contra su media de 20 días anticipa casi lo mismo (−0,104 contra −0,105); gamma agrega poco (−0,040, p 0,05)
   - Dónde: DESC
-  - Siguiente: Usarla como estado en la matriz de conocimiento y para decidir cuándo prender familias tendenciales de índices
-  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`
+  - Siguiente: Segunda opinión del filtro por precio (F-INDICE-DEBIL-FILTRO-TENDENCIA)
+  - Evidencia: `docs/research/gamma_regimen_todas_20261226/EXPLORACION.md`, `docs/research/gamma_filtro_20261226/EXPLORACION.md`
+- **No operar estrategias de índices que siguen el movimiento cuando el precio está en el tercio más alto de su año contra la media de 20 días** (`F-INDICE-DEBIL-FILTRO-TENDENCIA`, 2026-12-26, pedido de Nico: definir el filtro de gamma y su importancia)
+  - Efecto: Bruto en desvíos por día: 0,145 en el tercio bajo, −0,034 en el alto; las que pagan el costo pasan de 70 a 94 % (azar 63 %). En 2006–2011, años que no la eligieron, mejoran 8 de 8 familias (p 0,016)
+  - Dónde: DESC
+  - Siguiente: Armar la señal INDICE_DEBIL y pasarla por todas las fichas de índices y las ganadoras; las que compran caídas quedan afuera
+  - Evidencia: `docs/research/gamma_filtro_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
