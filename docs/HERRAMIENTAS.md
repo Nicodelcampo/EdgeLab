@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1126 scripts.
+1137 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -419,6 +419,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/expansion_cartera_multiactivo.py` | Paso 4: Expansion multi-activo y multi-estrategia (2026-11-26). |
 | `tools/explo_asimetria_excursion.py` | Exploración (descriptiva, sin decisión): asimetría de la excursión posterior a la creación de zonas. |
 | `tools/explo_edgereplica_mgc_20261006.py` | Exploración (decisión de Nico 2026-10-06, sin custodia de holdout): EdgeReplica en MNQ 12-26 y celda MGC 04:15 |
+| `tools/exploracion_derivada_20261225.py` | Segunda exploración derivada (2026-12-25): construida directamente sobre los hallazgos de Phase 3 (RUPTURA_PREVIA). |
 | `tools/export_head_snapshot.py` | Exporta un snapshot de CÓDIGO del commit HEAD como un .tar.gz chico, para que un auditor externo lo descargue de una vez y corra los tests. |
 | `tools/exportar_vix_nt8.py` | Exporta series diarias causales de volatilidad CBOE (VIX, VXN, VIX9D) para `EdgeLabCandidataCarril2` en NT8. |
 | `tools/externas_a5.py` | EXTERNAS-28, fase 0 (EF2, sin retornos): fricción en R de cada una de las 114 variantes (pre-registro |
@@ -456,6 +457,10 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/fs_nfco_a5.py` | FS-NFCO-A5 (2026-11-26): N, F, C y O de FundedSync (traducción corregida) en R por bloque A5: DESC (BH q 0,10) → REP. |
 | `tools/ftmo_swap_20261130.py` | Swaps de CFD en FTMO Swing 100K con Carril 2: arrastre de Sharpe por financiación nocturna y su efecto en la cuenta. |
 | `tools/ftmo_swing_sin_swap_20261216.py` | FTMO_SWING_SIN_SWAP_20261216: IBS por sesión + PRE_FOMC + TEMPORADA_INTL4 con costos de CFD, en cuenta FTMO Swing. |
+| `tools/fundedsync_anticopy_r2_trwn.py` | Round 2 Anti-Copy-Trading Engineering for FundedSync modules T, R, W, N. |
+| `tools/fundedsync_anticopy_r2_zvs.py` | Round 2 Anti-Copy-Trading Engineering (STRICTLY DESC, < 2026-10-01) for FundedSync |
+| `tools/fundedsync_anticopy_tr.py` | Fast, strictly causal anti-copy-trading study for FundedSync modules T, R, N, W. |
+| `tools/fundedsync_anticopy_zv.py` | Anti-copy-trading engineering & backtest (STRICTLY DESC, < 2026-10-01) for FundedSync |
 | `tools/fundedsync_bar_phase_shift.py` | Bar-open phase shift sensitivity analysis on real CME NQ and CFD USATECHIDXUSD ticks. |
 | `tools/fundedsync_cadena.py` | FUNDEDSYNCSTACK por la cadena (pre-registro docs/research/fundedsyncstack_20261115/PREREGISTRO_CADENA.md). |
 | `tools/fundedsync_frecuencia_y_roadmap.py` | Audit of Overnight O (2020..2026-11 + CFD Swaps), Anti-Overfit Structural Frequency Expansion, |
@@ -466,6 +471,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/fundedsync_parity_sweep.py` | Barrido ordenado de paridad (Etapas 0 -> 1 -> 2) y graficado OOS de `fundedsyncstack`. |
 | `tools/fundedsync_post_il_cadena.py` | Campana post-IL de `FUNDEDSYNCSTACK` sobre M1 real de futuros (NQ, ES, YM, RTY, EMD) en unidad R. |
 | `tools/fundedsync_prop_opt.py` | Iteracion 4 FUNDEDSYNC: busqueda exhaustiva de factores de edge y optimizacion prop firm (LucidFlex). |
+| `tools/fundedsync_r2_stack_resumen.py` | Combina los DAILY_R.json de Ronda 2 (T/R/W/N y Z/V/S) para evaluar Stack V2 vs Stack Original. |
 | `tools/fundedsync_satelites_prop.py` | Quantified Monte Carlo & Portfolio proposals to monetize excluded profitable strategies. |
 | `tools/fundedsync_tanda2.py` | FundedSync tanda 2 (pre-registro docs/research/fundedsyncstack_20261115/PREREGISTRO_TANDA2.md). |
 | `tools/futuros_no_equity_v2.py` | FUTUROS-NO-EQUITY v2 (2026-11-27): 22 futuros continuos reales de 5 clases balanceadas (Energia, Metales, |
@@ -679,6 +685,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_spec_v2.py` | Technical aggregate jobs only, NOT certified research data. |
 | `tools/kaggle_subasta_tesoro_20261211.py` | Arma el script autocontenido de la medición pre-registrada SUBASTA_TESORO (ciclo de subastas del Tesoro en ZN y ZB) para un notebook |
 | `tools/kaggle_subastas_tesoro_20261211.py` | Arma el script de Kaggle de SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). |
+| `tools/kaggle_tick_microestructura_p3_20261225/run.py` | EdgeLab P3: Auditoria de spreads reales en ticks + 12 hipotesis de microestructura/OFI y limites pasivos. |
 | `tools/kaggle_transferencia_20261211.py` | Arma el script autocontenido que corre la medición pre-registrada del generador por transferencia dentro de un notebook de Kaggle. |
 | `tools/kaggle_volumen_reversion_20261211.py` | Arma el script de Kaggle de VOLUMEN-REVERSION (pre-registro docs/research/volumen_reversion_20261211/PREREGISTRO.md). |
 | `tools/kernels_todos_los_activos.py` | ¿Corren los 6 kernels en TODOS los activos, o sólo en 6E? |
@@ -837,6 +844,8 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ortogonalidad_mesetas.py` | Ortogonalidad de las mesetas amplias: ¿la misma regla con otros parámetros es una estrategia descorrelacionada? |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
+| `tools/p1_spread_flujos_reales_20261225.py` | P1: Auditoría de spreads horarios medidos en ticks para MGC/SIL/MHG (reapertura) y 6J/MJY (fix Tokio). |
+| `tools/p2_cripto_hyro_maker_20261225.py` | P2: Auditoría intrahora HyroTrader (10%/12%/15% vol) + frontera Maker (0-5 bps) vs Taker (20 bps) en cripto. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
 | `tools/paridad_atrphase_nt8.py` | Paridad del algoritmo de nt8/strategies/EdgeLabAtrPhaseStop.cs contra el simulador de EdgeLab (run_r): reimplementación línea a línea de la |
 | `tools/paridad_avolzonepoi2.py` | Paridad aVolZonePOI2 NT8 <-> Python: bloques (score, nivel, franja), zonas y clasificación orderblock. |
@@ -987,6 +996,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/run_synthetic_smoke_census.py` | Reproducible runner for synthetic geometric bands software smoke census. |
 | `tools/run_visual_configurations.py` | Causal configuration runner and density field evaluation script for HP007-CAMP-002. |
 | `tools/ruptura3h_regimen_motor.py` | RUPTURA3H-REGIMEN (2026-12-12): la ruptura de 3 h de USDJPY leída como ventaja de régimen. |
+| `tools/ruptura_previa_indagar.py` | Indagación profunda del mecanismo de RUPTURA_PREVIA (PR #240) y mejoras estructurales. |
 | `tools/rupturas_historia_motor.py` | RUPTURAS-HISTORIA (pre-registro docs/research/rupturas_historia_20261212/PREREGISTRO.md): motor autocontenido que corre dentro de un |
 | `tools/salidas_r.py` | Políticas de salida y filtros comunes en R (docs/research/programa_r_20261103/PREREGISTRO_SALIDAS_Y_FILTROS.md), evaluados OFFLINE |
 | `tools/sandbox/kaggle_streaming_parity.py` | Paridad streaming vs batch del acumulador de integridad. |
@@ -1080,6 +1090,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/triage_ideas.py` | Mide las señales de triage de ideas contra el historial de FACTORES (pre-registro docs/research/triage_ideas_20261212/PREREGISTRO.md). |
 | `tools/triaje_dos_preguntas.py` | Triaje con la lectura en dos preguntas (enmienda propuesta LECTURA-A1) sobre resultados que ya existen. |
 | `tools/trz_extranjeros.py` | TRZ-EXTRANJEROS (pre-registro docs/research/trz_extranjeros_20261127/PREREGISTRO.md): T, R y Z de la cartera NT8, sin cambios, en |
+| `tools/trzv2_prop_sim_20261225.py` | P0-B: Simulación de rotación Lucid Flex 50K para TRZ/TRZV V2 vs Original (y T_V2 solo). |
 | `tools/turtles_oro_seguimiento.py` | TURTLES-ORO (base congelada) en datos no vistos: holdout (ACTA_HOLDOUT.md, una apertura) y forward bajo demanda. |
 | `tools/u1/u1_regimen_mensual_causal.py` | Experimento 1 (regimen_causal/PREREGISTRO_REGIMEN_MENSUAL_CAUSAL.md): U1-CRUZADO causal, media neta mensual (E1A/T3/S3, tope mult:3) |
 | `tools/u1/u1_regimen_rango.py` | U1-CRUZADO: régimen de rango como explicación del nulo 2023-25 (PREREGISTRO_REGIMEN_RANGO_U1.md). Sólo datos ya en el repo. |
