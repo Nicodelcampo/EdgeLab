@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (257 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (258 vigentes en FACTORES.jsonl)
 - `F-SEGUIR-AYER-BONOS-DIVISAS-NO` (2026-12-26): Seguir el movimiento de ayer en divisas y bonos con volatilidad propia alta
 - `F-SALIDAS-RUPTURA-NQ-NO-MEJORAN` (2026-12-26): Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con conte…
 - `F-RUPTURA-NQ-TAMANO-FIJO-ATR` (2026-12-26): Cambiar el tamaño de la ruptura del Nasdaq con contexto según VIX, volatilida…
@@ -42,6 +42,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-EIA-GOLPE-1036-NO` (2026-12-26): Seguir o revertir el golpe de 10:30-10:35 de los inventarios de petróleo y ga…
 - `F-CRUCES-HORAS-POR-VOLATILIDAD-NO` (2026-12-26): Un mercado anticipa a otro a escala de horas (bonos, petróleo, oro, rotación…
 - `F-CANASTA-REVERSION-MIEDO` (2026-12-26): Votar o juntar REVERSION_DE_DIA, DEVUELVE y CAIDA_FUERTE con VIX>22
+- `F-AREAS-LUXIMB-ADAPTADAS` (2026-12-26): Lógica de U1-CRUZADO (área de zonas LUX-IMB, alejamiento y regreso) con el an…
 - `F-YEN-TOKIO-LIMITE-NO` (2026-12-25): Entrar con límite en el yen tras el fix de Tokio
 - `F-W-DOLAR-FIXES-COSTO-BAJO-NO` (2026-12-25): Vaivén diario del dólar alrededor de los fix en 6E, 6B y oro
 - `F-TEMPORADA-INTL-TRAS-CAIDA-SESION-V2` (2026-12-25): TEMPORADA de una sesión sólo tras cinco sesiones en baja
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-METALES-DESCARTES-A-PRECIO-DE-HOY-NO` (2026-12-25): Descartes viejos por costo en metales rehechos a precio de hoy: ventas a los…
 - `F-MATERIAS-4-CONDICIONES-BRUTO-V2` (2026-12-25): Entradas a favor en GC, HG y SI con volumen relativo alto, empuje de 30 min,…
 - `F-INDICES-ASIA-LONDRES-GOLPE-NO` (2026-12-25): Índices: ir contra un golpe de 0,2 ATR entre 23:00 y 01:30 NY
-- `F-IDEAS-WEB-NEON-FUTUROS-NO` (2026-12-25): ETF apalancados de petróleo y gas, inventarios del miércoles, noche de Shangh…
-- Ver lista completa `NO_REPETIR` (257) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (258) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
