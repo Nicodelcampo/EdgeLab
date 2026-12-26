@@ -12,13 +12,13 @@ IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando
 - **Entrada:** a mercado a las 18:05 NY de la sesión siguiente.
 - **Salida:** a mercado a las 15:55 NY, el primer día con IBS mayor que 0.5 a esa hora (rango desde las 09:30, hasta el cierre del minuto anterior), o al cumplir 5 sesiones desde la señal. No abre otra mientras está adentro.
 - **Stop:** no lleva.
-- **No se opera** si entre la señal y la salida hay cambio de contrato o un hueco de datos.
+- **No se opera** si dentro de las 5 sesiones que puede durar cae un cambio de contrato o un hueco de datos, aunque hubiera salido antes.
 
 ## Lo que da en DESC (R por operación; 1 R = una U)
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 394 | 4.1 | +0.291 | 0.035 | +0.256 | +0.230 | 3.4 | +0.245 / +0.270 | +0.146 | +0.126 | +0.255 | +0.245 | 0.005 |
+| 409 | 2.9 | +0.234 | 0.034 | +0.200 | +0.230 | 2.7 | +0.154 / +0.247 | +0.133 | +0.070 | +0.200 | +0.189 | 0.015 |
 
 ## Fallas y cuidados
 

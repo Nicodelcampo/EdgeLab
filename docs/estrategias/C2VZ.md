@@ -18,7 +18,7 @@ Volatilidad implícita cara contra la realizada: se compra 18:05 y se sale 09:25
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1287 | 17.8 | +0.112 | 0.077 | +0.035 | — | 1.1 | +0.047 / +0.025 | +0.064 | -0.014 | +0.035 | +0.009 | 0.037 |
+| 1620 | 14.9 | +0.103 | 0.076 | +0.027 | — | 0.9 | +0.025 / +0.029 | +0.073 | -0.012 | +0.029 | +0.002 | 0.027 |
 
 ## Fallas y cuidados
 

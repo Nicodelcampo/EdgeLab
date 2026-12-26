@@ -18,7 +18,7 @@ Metales y monedas siguen de noche lo que hicieron tras el comunicado.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 318 | 3.3 | +0.198 | 0.057 | +0.141 | +0.141 | 1.8 | +0.079 / +0.203 | +0.113 | -0.037 | +0.138 | +0.116 | 0.003 |
+| 376 | 2.6 | +0.196 | 0.057 | +0.138 | +0.141 | 1.9 | +0.089 / +0.190 | +0.102 | -0.016 | +0.136 | +0.113 | 0.003 |
 
 ## Fallas y cuidados
 

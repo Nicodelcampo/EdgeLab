@@ -12,13 +12,13 @@ Los fondos alargan plazo a fin de mes: compra al cierre del antepenúltimo hábi
 - **Entrada:** a mercado a las 15:55 NY del mismo día de la señal.
 - **Salida:** a mercado a las 15:55 NY, al cumplir 2 sesiones desde la señal. No abre otra mientras está adentro.
 - **Stop:** no lleva.
-- **No se opera** si entre la señal y la salida hay cambio de contrato o un hueco de datos.
+- **No se opera** si dentro de las 2 sesiones que puede durar cae un cambio de contrato o un hueco de datos, aunque hubiera salido antes.
 
 ## Lo que da en DESC (R por operación; 1 R = una U)
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 127 | 1.3 | +0.234 | 0.080 | +0.154 | — | 1.6 | +0.148 / +0.159 | +0.256 | -0.068 | +0.157 | +0.103 | 0.010 |
+| 127 | 0.9 | +0.233 | 0.080 | +0.154 | — | 1.6 | +0.149 / +0.157 | +0.252 | -0.067 | +0.157 | +0.103 | 0.025 |
 
 ## Fallas y cuidados
 

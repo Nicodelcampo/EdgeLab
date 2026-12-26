@@ -30,7 +30,7 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 ## 3. Lo que nunca se saltea, en ningún carril
 Son pocas y evitan casi todos los falsos positivos:
 1. **Nada de futuro:** cada decisión usa sólo velas ya cerradas y datos ya publicados a esa hora.
-2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar.
+2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar; sus precios entran sólo como pasado del indicador (`senales.cargar_con_pasado`).
 3. **Costos reales:** bruto y neto juntos, sólo con `edgelab/costos.py`.
 4. **Contra qué se compara:** siempre un placebo o control con la misma exposición.
 5. **Contar lo que se miró:** el mejor de 200 no se presenta como si fuera el único.

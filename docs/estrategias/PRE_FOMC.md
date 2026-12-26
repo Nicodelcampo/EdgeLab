@@ -18,7 +18,7 @@ Los índices suben en las horas previas al comunicado. Sale 13:55, antes de las 
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 213 | 2.2 | +0.085 | 0.033 | +0.052 | — | 1.2 | +0.112 / -0.004 | +0.052 | -0.044 | +0.051 | +0.041 | 0.132 |
+| 246 | 1.7 | +0.086 | 0.033 | +0.054 | — | 1.3 | +0.111 / -0.000 | +0.042 | -0.031 | +0.052 | +0.043 | 0.125 |
 
 ## Fallas y cuidados
 

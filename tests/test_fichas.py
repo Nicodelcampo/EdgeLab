@@ -68,7 +68,7 @@ def test_lote_huella_e_indice(tmp_path, monkeypatch):
     assert F.huella(FICHA) == F.huella({**FICHA, "id": "otro"}) != F.huella({**FICHA, "stop_atr": 1})
     lote = dict(senales=["IBS10", "IBS10_HOY", {"id": "DOS", "senal": "COMBINADA", "parametros": {"de": ["IBS10"]}}], ventanas={"DIA": ["09:30", "15:55"], "COLA": ["15:56", "16:35"]})
     assert [x["id"] for x in F.expandir(lote)] == ["IBS10__DIA", "IBS10__COLA", "IBS10_HOY__COLA", "DOS__DIA", "DOS__COLA"]
-    pedidos = []; monkeypatch.setattr(F, "cargar", lambda s, b: pedidos.append(b) or _mercado(400, sym=s)); idx = tmp_path / "i.jsonl"
+    pedidos = []; monkeypatch.setattr(F, "cargar_con_pasado", lambda s, b: pedidos.append(b) or _mercado(400, sym=s)); idx = tmp_path / "i.jsonl"
     for k in ("a", "b"): (tmp_path / k).mkdir(); (tmp_path / k / "FICHAS.json").write_text(json.dumps(dict(fichas=[FICHA])), encoding="utf-8")
     assert F.explorar(tmp_path / "a", "2026-01-01", idx)["ya_medidas"] == {} and F.explorar(tmp_path / "b", "2026-01-01", idx)["ya_medidas"] == {"x": "a"}
     assert set(pedidos) == {("DESC",)} and len(F.medidas(idx)) == 1 and "x (a)" in F.ya_medidas("retroceso IBS10", idx)[0] and (tmp_path / "a" / "TABLA.md").exists()
@@ -134,7 +134,7 @@ def test_confirmar_lee_una_vez_y_resuelve_lord(tmp_path, monkeypatch):
     d = tmp_path / "c"; d.mkdir(); (d / "PREREGISTRO.md").write_text("x", encoding="utf-8"); (d / "FICHAS.json").write_text(json.dumps(dict(familia="FAM", primarias=["x"], fichas=[FICHA])), encoding="utf-8")
     L = LibroLord(tmp_path / "l.json", permitir_otra_ruta=True); leidos = []
     def cargar(s, b): leidos.append(b); assert "FAM::c" in L.estado["reservas"]; M = _mercado(400, sym=s); M.bloque[300:] = "REP"; return M
-    monkeypatch.setattr(F, "cargar", cargar); contada = [False]; monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: contada[0])
+    monkeypatch.setattr(F, "cargar_con_pasado", cargar); contada = [False]; monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: contada[0])
     with pytest.raises(SystemExit, match="K51"): F.confirmar(d, L)
     assert not leidos and not L.estado["reservas"]; contada[0] = True; r = F.confirmar(d, L)
     assert leidos and L.estado["reservas"]["FAM::c"]["resuelta"] and (r["nominadas"] or r["lord"]["p_simes"] == 1.0)
@@ -227,5 +227,25 @@ def test_confirmar_decide_por_la_canasta(tmp_path, monkeypatch):
     from edgelab.funnel.libro_lord import LibroLord
     d = tmp_path / "c"; d.mkdir(); (d / "PREREGISTRO.md").write_text("x", encoding="utf-8"); (d / "FICHAS.json").write_text(json.dumps(dict(familia="FAM", primarias=["TODAS"], canasta=dict(id="TODAS", patas=["x", "y"]), fichas=[FICHA, {**FICHA, "id": "y"}])), encoding="utf-8")
     def cargar(s, b): M = _mercado(400, sym=s); M.bloque[300:] = "REP"; return M
-    monkeypatch.setattr(F, "cargar", cargar); monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: True); r = F.confirmar(d, LibroLord(tmp_path / "l.json", permitir_otra_ruta=True))
+    monkeypatch.setattr(F, "cargar_con_pasado", cargar); monkeypatch.setattr(F.RF, "_esta_en_registro_global", lambda *a: True); r = F.confirmar(d, LibroLord(tmp_path / "l.json", permitir_otra_ruta=True))
     assert r["primarias"] == ["TODAS"] and set(r["DESC"]) == {"TODAS", "x", "y"} and "TODAS" not in r["canasta_REP"] and ("TODAS" in r["REP"] or r["lord"]["p_simes"] == 1.0)
+
+
+def test_otros_bloques_son_solo_pasado(monkeypatch):
+    """El historial completo da la unidad y los percentiles, pero ninguna operación de otro bloque sale, ni entera ni por una punta."""
+    pedidos = []; T = _mercado(120); T.bloque = np.where((np.arange(120) // 20) % 2 == 0, "HOLDOUT", "DESC").astype(str); monkeypatch.setattr(Q, "cargar", lambda s, b: pedidos.append(b) or T)
+    M = Q.cargar_con_pasado("ES"); assert "TERMINAL" not in pedidos[0] and set(pedidos[0]) == set(Q.PASADO) and M.pedidas().sum() == 60
+    for f in (FICHA, dict(id="x", senal="IBS10", ventana=["09:30", "15:55"], salida_dias=dict(ibs=.6, tope=4))):
+        M.pide = None; todo = F.operar(M, f, detalle=True); M.pide = ("DESC",); D = F.operar(M, f, detalle=True); b = dict(zip(M.ses, M.bloque)); assert set(D.bloque) == {"DESC"} and {b[x] for x in D.fecha} == {"DESC"}
+        q = todo.bloque.eq("DESC") & todo.fecha.map(b).eq("DESC")
+        if "fecha_sal" in todo: assert (todo.fecha_sal.map(b)[q] != "DESC").any() and {b[x] for x in D.fecha_sal} == {"DESC"}; q &= todo.fecha_sal.map(b).eq("DESC")
+        if "fecha_sal" not in todo: pd.testing.assert_frame_equal(D, todo[q].reset_index(drop=True))
+        assert len(D) and set(D.fecha) <= set(todo.fecha[q]) and list(F.operar(M, f).columns) == list(D.columns[:12])
+    i = np.flatnonzero(M.bloque == "DESC")[0]; assert M.ses[i] in set(F.operar(M, FICHA).fecha)          # el primer día de la racha ya tiene su rango de 20 sesiones
+
+
+def test_varios_dias_no_elige_por_cuando_salio():
+    """Con un corte cerca (cambio de contrato o fin de bloque) la operación se admite por calendario: contar sólo las que alcanzaron a salir deja las ganadoras."""
+    M = _mercado(120); M.empalme[60] = True; M.bloque = np.where(np.arange(120) < 90, "DESC", "REP").astype(str); M.pide = ("DESC",); t = 4
+    D = F.operar(M, dict(id="x", senal="SIEMPRE", ventana=["09:30", "15:55"], salida_dias=dict(ibs=.5, tope=t)), detalle=True); i = np.searchsorted(M.ses, D.fecha); s = np.searchsorted(M.ses, D.fecha_sal)
+    assert len(D) and (s - i).min() < t and not ((i < 60) & (i + t >= 60)).any() and not (i + t >= 90).any() and {50, 55, 80, 85} <= set(i)

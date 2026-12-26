@@ -18,10 +18,11 @@ Reversión del movimiento de la víspera, de 09:31 a 15:55.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 321 | 3.4 | +0.228 | 0.036 | +0.192 | +0.197 | 2.8 | +0.158 / +0.229 | +0.266 | +0.056 | +0.187 | +0.180 | 0.003 |
+| 487 | 3.4 | +0.153 | 0.034 | +0.119 | +0.197 | 2.2 | +0.059 / +0.186 | +0.167 | +0.027 | +0.112 | +0.108 | 0.003 |
 
 ## Fallas y cuidados
 
+- Punto flojo: no reproduce lo publicado.
 - Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.
 
 ## Para pasarla a NT8

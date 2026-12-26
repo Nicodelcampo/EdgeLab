@@ -12,13 +12,13 @@ La noche subió y el día la deshizo: compra 18:05 y sale cuando un cierre queda
 - **Entrada:** a mercado a las 18:05 NY de la sesión siguiente.
 - **Salida:** a mercado a las 15:55 NY, el primer día con IBS mayor que 0.7 a esa hora (rango desde las 09:30, hasta el cierre del minuto anterior), o al cumplir 5 sesiones desde la señal. No abre otra mientras está adentro.
 - **Stop:** no lleva.
-- **No se opera** si entre la señal y la salida hay cambio de contrato o un hueco de datos.
+- **No se opera** si dentro de las 5 sesiones que puede durar cae un cambio de contrato o un hueco de datos, aunque hubiera salido antes.
 
 ## Lo que da en DESC (R por operación; 1 R = una U)
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 245 | 2.6 | +0.353 | 0.036 | +0.317 | +0.275 | 3.5 | +0.344 / +0.289 | +0.375 | +0.119 | +0.318 | +0.305 | 0.005 |
+| 338 | 2.4 | +0.349 | 0.034 | +0.315 | +0.275 | 4.0 | +0.268 / +0.372 | +0.368 | +0.162 | +0.315 | +0.303 | 0.003 |
 
 ## Fallas y cuidados
 

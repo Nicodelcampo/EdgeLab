@@ -39,7 +39,7 @@ import pandas as pd
 from edgelab import costos
 from edgelab.sdk import disparadores as DI
 from edgelab.sdk import regla_fija as RF
-from edgelab.sdk.senales import M0, MICRO, SENALES, Mercado, ancho_sesion, cargar, ibs_al, media_previa, minuto, minuto_en_zona, movimiento_implicito
+from edgelab.sdk.senales import M0, MICRO, SENALES, Mercado, ancho_sesion, cargar_con_pasado, ibs_al, media_previa, minuto, minuto_en_zona, movimiento_implicito
 from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -148,6 +148,15 @@ def _filtrar(M: Mercado, q: dict[str, np.ndarray], filtro: dict[str, Any] | None
 
 
 def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None, detalle: bool = False) -> pd.DataFrame:
+    """Operaciones de una ficha (ver `_operar`). Si `M` trae otros bloques como pasado, devuelve sólo las de los bloques pedidos; la que cruza días tiene que
+    entrar, conocer su señal y salir en el mismo bloque."""
+    if M.pide is None: return _operar(M, f, unidad, detalle)
+    f = completar(f); varios = bool(f["salida_dias"]); D = _operar(M, f, unidad, detalle or varios); b = pd.Series(M.bloque, index=M.ses); q = D.bloque.isin(M.pide).to_numpy() & (b.reindex(D.fecha).to_numpy() == D.bloque.to_numpy())
+    if varios: q &= b.reindex(D.fecha_sal).to_numpy() == D.bloque.to_numpy()
+    D = D[q].reset_index(drop=True); return D if detalle or not varios else D.iloc[:, :12]
+
+
+def _operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None, detalle: bool = False) -> pd.DataFrame:
     """Operaciones de una ficha en un mercado: EVENTO con la señal, NADA la misma operación sin ella. `unidad` (puntos por sesión) reemplaza al ATR.
     `detalle` agrega minuto y precio de entrada y salida (para comparar contra otra plataforma)."""
     f = completar(f); s = SENALES[f["senal"]]; a, b = (minuto(h) for h in f["ventana"]); tol = int(f["tolerancia"]); n = len(M.ses); fila = np.arange(n)
@@ -247,9 +256,11 @@ def _varios_dias(M: Mercado, f: dict[str, Any], q: dict[str, np.ndarray], u: np.
     a, b = (minuto(h) for h in f["ventana"]); sd, n = f["salida_dias"], len(M.ses); sig = a < SENALES[f["senal"]].minuto_conocida(f["parametros"]); esp = int(f["espera"]); act, val, lado = q["activa"], q["valida"], q["lado"]
     ent, sal = M.primera(M.O, a + esp, 3), M.primera(M.O, b, 3); x = ibs_al(M, b, sd.get("rango", "sesion")) if sd.get("ibs") is not None else np.full(n, -np.inf); lim = float(sd.get("ibs") if sd.get("ibs") is not None else np.inf); tope = int(sd["tope"])
     h, l = M.rango(M0, 1019); inst = _contrato(M.sym, f); hs = (a, b) if f["costo"] == "hora" else (None, None); c1, c2 = (float(costo_puntos(inst, k, *hs)) for k in ("base", "adverso")); out, libre = [], 0
+    # Se decide el día de la señal y con el calendario, no con cuándo salió: descartar sólo la que llega al cambio de contrato o al fin del bloque deja las que salieron rápido, que son las ganadoras.
+    corta = np.cumsum(~M.contigua | M.empalme); fin = np.arange(n) + tope; cabe = fin < n; e = np.minimum(fin, n - 1); cabe &= corta[e] == corta; otro = np.cumsum(np.r_[False, M.bloque[1:] != M.bloque[:-1]]); mismo = otro[e] == otro if M.pide is not None else np.ones(n, bool)
     for d in range(n - 1):
         k = d + 1 if sig else d
-        if not (val[d] and np.isfinite(u[d]) and u[d] > 0 and np.isfinite(ent[k])): continue
+        if not (cabe[d] and val[d] and np.isfinite(u[d]) and u[d] > 0 and np.isfinite(ent[k])): continue
         s = None
         for m in range(d + 1, min(d + 2 * tope, n - 1) + 1):
             if not M.contigua[m] or M.empalme[m]: break                                     # hueco o cambio de contrato: la operación no existe
@@ -257,6 +268,7 @@ def _varios_dias(M: Mercado, f: dict[str, Any], q: dict[str, np.ndarray], u: np.
         if s is None or M.empalme[d]: continue
         ev = bool(act[d] and d >= libre)
         if ev: libre = s + 1
+        if not mismo[d]: continue
         peor = (np.nanmin(l[k:s + 1]) if lado[d] > 0 else np.nanmax(h[k:s + 1])) if s > k else ent[k]; g = lado[d] * (sal[s] - ent[k]) / u[d]
         out.append((M.ses[k], M.bloque[d], M.sym, "EVENTO" if ev else "NADA", lado[d], u[d], g, c1 / u[d], g - c1 / u[d], g - c2 / u[d], False, max(0.0, lado[d] * (ent[k] - peor) / u[d]), u[d], a + esp, ent[k], b, sal[s], M.ses[s], s - k))
     T = pd.DataFrame(out, columns=["fecha", "bloque", "mercado", "clase", "lado", "unidad", "bruto", "costo", "R", "R_adv", "stop", "mae", "riesgo_pts", "m_ent", "p_ent", "m_sal", "p_sal", "fecha_sal", "sesiones"]); return T if detalle else T.iloc[:, :12]
@@ -273,7 +285,7 @@ def _con_disparador(M: Mercado, f: dict[str, Any], lado, act, val, u, i0: int, f
 
 
 def _un_mercado(sym: str, F: list[dict[str, Any]], bloques: tuple[str, ...]) -> list[tuple[str, pd.DataFrame]]:
-    M = cargar(sym, bloques); r = [(f["id"], operar(M, f)) for f in F if sym in f["mercados"]]; del M; gc.collect(); return r
+    M = cargar_con_pasado(sym, bloques); r = [(f["id"], operar(M, f)) for f in F if sym in f["mercados"]]; del M; gc.collect(); return r
 
 
 def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC",), procesos: int = 1) -> dict[str, pd.DataFrame]:
@@ -370,7 +382,7 @@ def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: in
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
-    L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="por_tramo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
+    L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="historial_completo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R
 
 

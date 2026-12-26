@@ -12,19 +12,23 @@ El día cerró pegado al mínimo: se compra el cierre y se vende cuando un cierr
 - **Entrada:** a mercado a las 16:59 NY del mismo día de la señal.
 - **Salida:** a mercado a las 16:59 NY, el primer día con IBS mayor que 0.5 a esa hora (rango de la sesión completa, hasta el cierre del minuto anterior), o al cumplir 10 sesiones desde la señal. No abre otra mientras está adentro.
 - **Stop:** no lleva.
-- **No se opera** si entre la señal y la salida hay cambio de contrato o un hueco de datos.
+- **No se opera** si dentro de las 10 sesiones que puede durar cae un cambio de contrato o un hueco de datos, aunque hubiera salido antes.
 
 ## Lo que da en DESC (R por operación; 1 R = una U)
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 162 | 1.7 | +0.253 | 0.031 | +0.221 | — | 2.7 | +0.367 / +0.075 | +0.149 | +0.099 | — | +0.212 | 0.052 |
+| 163 | 1.1 | +0.090 | 0.029 | +0.061 | — | 0.7 | +0.244 / -0.111 | +0.003 | -0.070 | — | +0.053 | 0.429 |
 
 ## Fallas y cuidados
 
+- Punto flojo: t menor que 2.
+- Punto flojo: pierde en años pares o impares.
+- Punto flojo: vive de sus 10 mejores días.
 - Punto flojo: no le gana a otras fechas.
 - La regla confirmada decide y compra con el mismo cierre de las 16:59: así no se puede operar. Esta es la versión ejecutable más parecida, decide con lo visto hasta las 16:58.
 - El número confirmado (+0,125) es por día activo y no por operación: no se compara con el neto de acá.
+- La lectura que la confirmó contaba sólo las que salían antes del fin del bloque o del cambio de contrato, que son las ganadoras: está inflada y falta remedirla (docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md).
 
 ## Para pasarla a NT8
 

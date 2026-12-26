@@ -46,8 +46,8 @@ def operaciones(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> pd.DataFra
 
 
 def sesiones_utiles(D: pd.DataFrame, e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> int:
-    """Sesiones en que la regla podía operar: con ATR y dentro del período. Los primeros 15 días de cada bloque DESC no tienen ATR y no cuentan."""
-    dias = {int(d) for m in e["ficha"]["mercados"] for d, u in zip(mercados[m].ses, mercados[m].S.atr.to_numpy(float)) if np.isfinite(u)}
+    """Sesiones en que la regla podía operar: con ATR y dentro del período. Sólo cuentan las de los bloques pedidos."""
+    dias = {int(d) for m in e["ficha"]["mercados"] for d, u, q in zip(mercados[m].ses, mercados[m].S.atr.to_numpy(float), mercados[m].pedidas()) if q and np.isfinite(u)}
     return sum(int(D.fecha.min()) <= d <= int(D.fecha.max()) for d in dias)
 
 
@@ -73,7 +73,7 @@ def auditar_todas(ids: list[str] | None = None) -> list[dict[str, Any]]:
     """Agrupa por mercado para tener pocos cargados a la vez. Si falta un archivo, la estrategia queda FALTA DATO y no frena a las demás."""
     C = catalogo(); quiero = ids or list(C); out = {}
     for ms in sorted({tuple(C[i]["ficha"]["mercados"]) for i in quiero}):
-        try: M = {m: Q.cargar(m) for m in ms}
+        try: M = {m: Q.cargar_con_pasado(m) for m in ms}
         except P.FALTA as x: out.update({i: dict(id=i, construccion="FALTA DATO", fallas=[f"falta {Path(str(x.filename or x)).name}"], puntos_flojos=[]) for i in quiero if tuple(C[i]["ficha"]["mercados"]) == ms}); continue
         for i in quiero:
             if tuple(C[i]["ficha"]["mercados"]) != ms: continue
@@ -105,7 +105,7 @@ def regla_escrita(e: dict[str, Any]) -> str:
         hora = f"{a} de {f['zona']}" if f["zona"] else f"{a} NY"; d = {**DISPARADORES, **DOS_LADOS}.get(en.get("disparador", ""))
         L += [f"- **Entrada:** " + (f"a mercado a las {hora}." if not en else f"disparador `{en['disparador']}` desde las {hora}: {P._primera_frase(d)} Parámetros: {ps({**P._parametros(d), **en.get('parametros', {})})}. Entra en la apertura del minuto siguiente, hasta {en.get('disparos', 1)} por sesión y de a una." if d else f"límite {en['limite_atr']} U mejor que la apertura de las {hora}; exige que el precio lo atraviese."),
               f"- **Salida:** a mercado a las {b} NY.", "- **Stop:** " + (f"{f['stop_atr']} U desde la entrada; con hueco sale en la apertura." if f["stop_atr"] else "no lleva.")]
-    return "\n".join(L + ["- **No se opera** la sesión con cambio de contrato, la siguiente, ni la que viene después de un hueco de datos." if not sd else "- **No se opera** si entre la señal y la salida hay cambio de contrato o un hueco de datos."])
+    return "\n".join(L + ["- **No se opera** la sesión con cambio de contrato, la siguiente, ni la que viene después de un hueco de datos." if not sd else f"- **No se opera** si dentro de las {sd['tope']} sesiones que puede durar cae un cambio de contrato o un hueco de datos, aunque hubiera salido antes."])
 
 
 def vectores(e: dict[str, Any], D: pd.DataFrame) -> pd.DataFrame:
@@ -142,7 +142,7 @@ def escribir(ids: list[str] | None = None) -> list[dict[str, Any]]:
         e = C[x["id"]]; (SALIDA / f"{e['id']}.md").write_text(ficha_md(e, x), encoding="utf-8", newline="\n")
         if x["construccion"] == "FALTA DATO": continue
         for m in [k for k in M if k not in e["ficha"]["mercados"]]: del M[m]
-        for m in e["ficha"]["mercados"]: M[m] = M[m] if m in M else Q.cargar(m)
+        for m in e["ficha"]["mercados"]: M[m] = M[m] if m in M else Q.cargar_con_pasado(m)
         vectores(e, operaciones(e, M)).to_csv(SALIDA / f"{e['id']}.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     p = SALIDA / "AUDITORIA.json"; J = {**(json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}), **{x["id"]: x for x in A}}; J = {k: J[k] for k in C if k in J}; p.write_text(json.dumps(J, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"); (SALIDA / "README.md").write_text(resumen_md(C, J), encoding="utf-8", newline="\n"); return A
 

@@ -98,7 +98,7 @@ def test_la_frecuencia_no_cuenta_los_dias_sin_atr():
     import pandas as pd
     from edgelab.sdk import estrategias as E
 
-    M = SimpleNamespace(ses=np.arange(20200101, 20200111), S=pd.DataFrame(dict(atr=[np.nan] * 4 + [1.0] * 6)))
+    M = SimpleNamespace(pedidas=lambda: np.ones(10, bool), ses=np.arange(20200101, 20200111), S=pd.DataFrame(dict(atr=[np.nan] * 4 + [1.0] * 6)))
     assert E.sesiones_utiles(pd.DataFrame(dict(fecha=[20200101, 20200110])), dict(ficha=dict(mercados=["NQ"])), {"NQ": M}) == 6
 
 

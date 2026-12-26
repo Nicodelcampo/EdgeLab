@@ -18,10 +18,11 @@ Inclinación de las opciones de SPY en su 20 % más alto del año.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 826 | 11.0 | +0.112 | 0.020 | +0.092 | +0.092 | 2.2 | +0.101 / +0.082 | +0.086 | +0.024 | +0.090 | +0.086 | 0.005 |
+| 1020 | 8.4 | +0.094 | 0.022 | +0.072 | +0.092 | 1.8 | +0.061 / +0.085 | +0.084 | +0.010 | +0.071 | +0.065 | 0.015 |
 
 ## Fallas y cuidados
 
+- Punto flojo: t menor que 2.
 - Necesita el dato diario de opciones: en vivo hoy no hay quien lo traiga.
 
 ## Para pasarla a NT8

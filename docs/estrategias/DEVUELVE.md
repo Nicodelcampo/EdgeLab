@@ -18,7 +18,7 @@ Lo que el índice corrió antes del cierre se devuelve al día siguiente, de 09:
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 979 | 10.3 | +0.107 | 0.040 | +0.068 | +0.079 | 1.8 | +0.038 / +0.108 | +0.116 | +0.005 | +0.066 | +0.054 | 0.003 |
+| 1546 | 10.8 | +0.092 | 0.037 | +0.055 | +0.079 | 2.0 | +0.046 / +0.066 | +0.086 | +0.015 | +0.053 | +0.043 | 0.003 |
 
 ## Fallas y cuidados
 

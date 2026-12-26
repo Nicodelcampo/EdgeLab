@@ -18,7 +18,7 @@ Romper el rango de 15 o 60 minutos sólo cuando acompañan dos de tres contextos
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 550 | 14.8 | +0.143 | 0.019 | +0.124 | +0.127 | 3.7 | +0.149 / +0.096 | +0.110 | +0.074 | +0.145 | +0.118 | 0.003 |
+| 748 | 12.5 | +0.151 | 0.019 | +0.132 | +0.127 | 4.5 | +0.144 / +0.118 | +0.111 | +0.090 | +0.161 | +0.126 | 0.003 |
 
 ## Fallas y cuidados
 

@@ -704,11 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 446 reglas, DESC
   - Siguiente: Flujos obligados de varias horas
   - Evidencia: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`
-- **Cargar sólo DESC corta el historial de los indicadores** (`F-HISTORIAL-CORTADO-INFLA`, 2026-12-26, HISTORIA_OCULTA_20261226)
-  - Efecto: Pierde 4.585 operaciones de 23 reglas; ahí el neto medio es 0,075 contra 0,132. Ninguna descartada se rescata
+- **Historial cortado a DESC y salidas elegidas por el corte de bloque** (`F-HISTORIAL-CORTADO-INFLA`, 2026-12-26, HISTORIA_OCULTA_20261226)
+  - Efecto: Perdía 4.585 operaciones de 23 reglas (neto 0,075 ahí contra 0,132). IBS_US2 baja de 0,172 a 0,061
   - Dónde: 14 futuros, DESC
-  - Siguiente: Cargar todo como pasado y mostrar sólo el bloque
-  - Evidencia: `docs/research/historia_oculta_20261226/EXPLORACION.md`
+  - Siguiente: Motor corregido; falta remedir IBS_US2
+  - Evidencia: `docs/research/historia_oculta_20261226/EXPLORACION.md`, `docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC

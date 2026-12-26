@@ -18,11 +18,13 @@ La misma idea que IBS_US2 en una sola sesión, apta para cuentas que exigen term
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 618 | 6.5 | +0.098 | 0.026 | +0.072 | — | 1.9 | +0.041 / +0.108 | +0.007 | +0.010 | +0.074 | +0.063 | 0.020 |
+| 814 | 5.7 | +0.071 | 0.026 | +0.045 | — | 1.4 | +0.045 / +0.046 | +0.002 | -0.007 | +0.048 | +0.037 | 0.057 |
 
 ## Fallas y cuidados
 
 - Punto flojo: t menor que 2.
+- Punto flojo: vive de sus 10 mejores días.
+- Punto flojo: no le gana a otras fechas.
 - Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.
 
 ## Para pasarla a NT8

@@ -126,7 +126,7 @@ def _filtros(ids: list[str], filas: int) -> int:
         if not f.exists(): print(f"falta {f.relative_to(ROOT).as_posix()}: python -m edgelab estrategias {r} --write"); return 1
         d = pd.read_csv(f); T, X, Z = [], [], []
         for sym in d.mercado.unique():
-            M = Q.cargar(sym); t = FI.operaciones(d, M, r)
+            M = Q.cargar_con_pasado(sym); t = FI.operaciones(d, M, r)
             if t.empty: continue
             t["costo"] = float(F.costo_puntos(F._contrato(sym, {"contrato": "micro"}), "base")) / t.u; x, z = FI.rasgos(M, t); T.append(t); X.append(x); Z.append(z)
         t = pd.concat(T, ignore_index=True); R, _ = FI.comparar_filtros(t, pd.concat(X, ignore_index=True), [pd.concat(k, ignore_index=True) for k in zip(*Z)], {r: t.regla.eq(r).to_numpy()}); neto = (t.bruto - t.costo).mean(); lim = R.limite_azar.iloc[0]

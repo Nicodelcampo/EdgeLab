@@ -19,7 +19,7 @@ Si ayer el petróleo o el gas se movió fuerte y su propia volatilidad está alt
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 360 | 4.5 | +0.063 | 0.018 | +0.045 | — | 1.7 | +0.045 / +0.044 | +0.034 | +0.004 | +0.042 | +0.035 | 0.005 |
+| 466 | 3.8 | +0.062 | 0.020 | +0.042 | — | 1.7 | +0.022 / +0.089 | +0.013 | +0.006 | +0.039 | +0.031 | 0.003 |
 
 ## Fallas y cuidados
 

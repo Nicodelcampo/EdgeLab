@@ -30,6 +30,7 @@ M0, COLUMNAS_MIN = -360, 1380          # 18:00 de la víspera; hasta 16:59
 MICRO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC"}
 IV = {"ES": "vix_close", "NQ": "vxn_close", "YM": "vxd_close", "RTY": "rvx_close", "GC": "gvz_close"}
 INDICES = ("ES", "NQ", "YM", "RTY")
+PASADO = ("DESC", "REP", "HOLDOUT", "EMBARGO")          # TERMINAL no se carga nunca
 FUTUROS_16 = ("ES", "NQ", "YM", "RTY", "EMD", "GC", "SI", "HG", "CL", "NG", "ZN", "ZB", "6E", "6B", "6J", "NKD")
 
 
@@ -42,8 +43,13 @@ def minuto(hhmm: str) -> int:
 class Mercado:
     sym: str; ses: np.ndarray; bloque: np.ndarray; contigua: np.ndarray; empalme: np.ndarray
     O: np.ndarray; H: np.ndarray; L: np.ndarray; C: np.ndarray; S: pd.DataFrame; V: np.ndarray | None = None
+    pide: tuple[str, ...] | None = None          # bloques cuyos resultados se pueden devolver; las demás sesiones están sólo como pasado
 
     def col(self, m: int) -> int: return m - M0
+
+    def pedidas(self) -> np.ndarray:
+        """Sesiones que se pueden mostrar. Las otras están cargadas sólo para que los indicadores tengan su pasado."""
+        return np.ones(len(self.ses), bool) if self.pide is None else np.isin(self.bloque, self.pide)
 
     def previo(self, x: np.ndarray) -> np.ndarray:
         """Valor de la sesión anterior; vacío si la anterior no es contigua."""
@@ -70,6 +76,12 @@ def cargar(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado:
     ok = m - M0 < COLUMNAS_MIN; i, j = np.searchsorted(S.index.to_numpy(), f[ok]), (m - M0)[ok]; X = {}
     for k in ("o", "h", "l", "c", *(("v",) if "v" in D else ())): X[k] = np.full((len(S), COLUMNAS_MIN), np.nan); X[k][i, j] = D[k].to_numpy(float)[ok]
     return Mercado(sym, S.index.to_numpy(np.int64), S.blq.to_numpy(str), S.contigua.to_numpy(bool), S.empalme.to_numpy(bool), X["o"], X["h"], X["l"], X["c"], S, X.get("v"))
+
+
+def cargar_con_pasado(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado:
+    """El mercado con todas las sesiones anteriores al sellado como pasado, pero `operar` devuelve sólo las de `bloques`. Los bloques son meses salteados: con sólo DESC
+    un promedio de 20 sesiones no existe al empezar cada racha y se perdía el 30 % de las operaciones (docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md)."""
+    M = cargar(sym, PASADO); M.pide = tuple(bloques); return M
 
 
 def _cboe() -> pd.DataFrame:

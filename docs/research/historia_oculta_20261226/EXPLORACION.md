@@ -26,6 +26,6 @@ Operaciones que duran mucho: de las que empiezan en DESC, terminan en DESC el 89
 - No corrieron por falta de datos o porque su hora no admite la versión básica: COMBINADA, COT, IV_NASDAQ, JAPON_COMPUESTO y VOL_SURFACE; IBS10_HOY e IBS_CIERRE, aunque la segunda se cubre con IBS_US2.
 - Las lecturas de hoy de REP y HOLDOUT (ORB, PÁNICO y la canasta) ya usaron el historial completo.
 
-Sigue: que el motor cargue siempre el historial completo como pasado y muestre sólo el bloque pedido. Es código compartido: lo decide Nico.
+Hecho el 2026-12-26: el motor carga siempre el historial completo como pasado y muestra sólo el bloque pedido. Al hacerlo apareció otro defecto en las reglas que cruzan días: `docs/incidents/HISTORIAL_CORTADO_SOLO_DESC_2026-12-26.md`. Los números de acá son de antes de ese segundo arreglo.
 
 Archivos: `medir.py`, `dias_perdidos.py`, `COMPARACION.csv`, `DIAS_PERDIDOS.json`.

@@ -18,12 +18,10 @@ Relación entre puts y calls de SPY en su 20 % más alto del año.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1160 | 14.5 | +0.082 | 0.031 | +0.051 | +0.049 | 1.7 | +0.059 / +0.046 | +0.061 | +0.006 | +0.050 | +0.041 | 0.070 |
+| 1526 | 12.5 | +0.084 | 0.029 | +0.055 | +0.049 | 2.1 | +0.011 / +0.087 | +0.077 | +0.018 | +0.053 | +0.045 | 0.015 |
 
 ## Fallas y cuidados
 
-- Punto flojo: t menor que 2.
-- Punto flojo: no le gana a otras fechas.
 - Necesita el dato diario de opciones: en vivo hoy no hay quien lo traiga.
 
 ## Para pasarla a NT8
