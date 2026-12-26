@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Comprar índices 18:00 y salir 15:55 cuando no hay máximo de 15 min intacto a menos de medio rango por encima y el precio está bajo el más operado de ayer** (`F-CAIDA-LIMPIA-NOCHE-INDICES`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: +0,189 rangos netos (838 operaciones, 410 noches, t 4,1); meseta de 30 umbrales positivos. 2022-2026 −0,020. PÁNICO con la condición +0,343, sin ella +0,067
+  - Dónde: NQ ES YM RTY EMD, DESC 2006-2026; no en oro ni petróleo
+  - Siguiente: Probar tal cual en índices de afuera; no gastar REP: la prima cercana F-CAIDA-FUERTE-SESION-NO-REPLICA falló ahí
+  - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1800,7 +1805,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (258)
+## NO_REPETIR (259)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1849,6 +1854,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC 2006-2026
   - Siguiente: U1-CRUZADO queda congelado; las zonas sólo como contexto de rupturas.
   - Evidencia: `docs/research/areas_adaptadas_20261226/EXPLORACION.md`
+- **Zonas LUX-IMB M1, M5 y M60, BigTrap2, AVCL, AVZP2, HFT, delta y otros 205 rasgos como filtro de 24 estrategias y 11 entradas genéricas** (`F-INDICADORES-COMO-FILTRO`, 2026-12-26, FILTROS_INDICADORES_20261226)
+  - Efecto: Con datos de un minuto queda el 24 % del t en la otra mitad de los años; ninguna entrada genérica paga el costo; ORB_NQ y RUPTURA_PREVIA sin filtro que supere al azar. Con ticks (85 sesiones) sin veredicto
+  - Dónde: 14 futuros, DESC 2006-2026
+  - Siguiente: Perfil de volumen más hondo; ticks sólo con más historia
+  - Evidencia: `docs/research/filtros_indicadores_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

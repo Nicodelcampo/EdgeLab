@@ -10,7 +10,7 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad")
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros")
 
 
 def registrar(sub: Any) -> None:
@@ -25,6 +25,7 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("revisar", help="Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas."); p.add_argument("--mercados", nargs="+", default=["NQ", "GC", "ZN"]); p.add_argument("--senal", nargs="+")
     p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
     p = sub.add_parser("paridad", help="Compara las operaciones que hizo NT8 con las de referencia de una estrategia."); p.add_argument("id"); p.add_argument("archivo"); p.add_argument("--ticks", type=float, default=2.0); p.add_argument("--minutos", type=int, default=1)
+    p = sub.add_parser("filtros", help="Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC."); p.add_argument("ids", nargs="+"); p.add_argument("--filas", type=int, default=10)
 
 
 def _valor(x: str) -> Any:
@@ -118,5 +119,21 @@ def _paridad(args: argparse.Namespace) -> int:
     r = E.comparar(pd.read_csv(f), pd.read_csv(args.archivo), args.ticks, args.minutos); print(json.dumps(r, indent=1, ensure_ascii=False, default=str)); print("COINCIDE" if r["coincide"] >= 0.98 else "NO COINCIDE: no usar esa versión hasta explicar las diferencias"); return 0 if r["coincide"] >= 0.98 else 1
 
 
+def _filtros(ids: list[str], filas: int) -> int:
+    from edgelab.sdk import estrategias as E, fichas as F, filtros as FI, senales as Q
+    for r in ids:
+        f = E.SALIDA / f"{r}.csv.gz"
+        if not f.exists(): print(f"falta {f.relative_to(ROOT).as_posix()}: python -m edgelab estrategias {r} --write"); return 1
+        d = pd.read_csv(f); T, X, Z = [], [], []
+        for sym in d.mercado.unique():
+            M = Q.cargar(sym); t = FI.operaciones(d, M, r)
+            if t.empty: continue
+            t["costo"] = float(F.costo_puntos(F._contrato(sym, {"contrato": "micro"}), "base")) / t.u; x, z = FI.rasgos(M, t); T.append(t); X.append(x); Z.append(z)
+        t = pd.concat(T, ignore_index=True); R, _ = FI.comparar_filtros(t, pd.concat(X, ignore_index=True), [pd.concat(k, ignore_index=True) for k in zip(*Z)], {r: t.regla.eq(r).to_numpy()}); neto = (t.bruto - t.costo).mean(); lim = R.limite_azar.iloc[0]
+        print(f"\n{r}: {len(t)} operaciones, neto {neto:+.3f} rangos de sesión. {len(R)} filtros mirados: por azar el mejor llega a t {lim:.1f}; {(R.t > lim).sum()} lo superan."); R["neto_esperable"] = neto + 0.24 * R.efecto      # en docs/research/filtros_indicadores_20261226 quedó fuera de muestra el 24 %
+        print(R.sort_values("t", ascending=False).head(filas)[["rasgo", "conviene", "queda", "t", "t_mejor_falsa", "t_mitad1", "t_mitad2", "neto_filtrado", "neto_esperable"]].round(3).to_string(index=False))
+    return 0
+
+
 def despachar(args: argparse.Namespace) -> int:
-    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args)}[args.cmd]()
+    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas)}[args.cmd]()

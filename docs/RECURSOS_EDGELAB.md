@@ -27,6 +27,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab revisar [--mercados MERCADOS [MERCADOS ...]] [--senal SENAL [SENAL ...]]` | Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas. |
 | `python -m edgelab estrategias [--write] [--lista] [ids ...]` | Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8. |
 | `python -m edgelab paridad [--ticks TICKS] [--minutos MINUTOS] id archivo` | Compara las operaciones que hizo NT8 con las de referencia de una estrategia. |
+| `python -m edgelab filtros [--filas FILAS] ids [ids ...]` | Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
