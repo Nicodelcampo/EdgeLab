@@ -4,10 +4,11 @@ Estado: VIGENTE (`2026-12-14`).
 
 **Regla de oro:** antes de reescribir cualquier lector M1, bootstrap, cálculo de costos o pre-registro en un script ad hoc, importa `edgelab.sdk` o usa el CLI `python -m edgelab`. `tests/test_existente.py` falla si duplicas funciones de `>= 6` sentencias.
 
-## 1. Los 6 módulos de `edgelab.sdk`
+## 1. Los módulos de `edgelab.sdk`
 | Módulo | Qué provee | Funciones principales |
 |---|---|---|
 | `edgelab.sdk.datos` | Carga segura `< 2026-10-01` (`TERMINAL` sellado), husos locales y lag K61 / roll K68 | `inventario_datos()`, `cargar_vix_dtb3_causal()`, `vix_dtb3_previo_para_fechas()`, `cargar_calendario_eventos()`, `cargar_sesiones_nt8()`, `cargar_sesiones_dukascopy_m1()` |
+| `edgelab.sdk.ticks` | Ticks crudos saneados: contrato del catálogo decidido la víspera, sin la sesión de roll ni la siguiente, sellado por metadatos | `sesiones(sym)`, `leer(sym, ("DESC",))`, `limpiar(d, contrato)` |
 | `edgelab.sdk.indicadores` | Indicadores causales y perfil de volumen RTH / RVOL | `calcular_tod_rvol()`, `perfil_rth_diario()`, `calcular_lat_mapa_compuesto()`, `detectar_failed_auction_va()`, `condiciones_perfil_y_rvol()` |
 | `edgelab.sdk.costos_swap` | Costos canónicos K33 + financiamiento overnight CFD y carry T-Bills | `friccion_rt_puntos()`, `estimados_permitidos()`, `swap_overnight_r()`, `carry_anual_venue()` |
 | `edgelab.sdk.stats` | Estadística uniforme de research | `bh_fdr()`, `bootstrap_p_mensual()`, `sharpe_ic90_bloques()`, `mdd_acumulado()`, `neff_correlacion()`, `bloques_contiguos()` |

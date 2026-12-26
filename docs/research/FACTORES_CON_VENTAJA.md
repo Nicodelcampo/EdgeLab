@@ -670,7 +670,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (112)
+## PALANCA_DE_DISENO (113)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 14 futuros y 5 ETF
   - Siguiente: Familias con otra razón (Fed, calendario, Asia); juzgar con `aporte`. En la caída, el promedio de las 66 parejas
   - Evidencia: `docs/research/generador_con_evidencia_20261226/EXPLORACION.md`
+- **Rupturas del NQ (T, ORB_NQ, RUPTURA_PREVIA) que llegan con el precio a favor en los 45 a 60 minutos previos** (`F-RUPTURA-NQ-ULTIMA-HORA-A-FAVOR`, 2026-12-26, MEJORAS_CON_FLUJO_20261226)
+  - Efecto: Ganan +0,064 contra +0,020 ATR neto por operación con umbral decidido antes (45 min), en los dos períodos; doblar tamaño no mejora el Sharpe (2,08 a 2,12, p 0,17); operar sólo esas deja 1,99 con la mitad de operaciones
+  - Dónde: NQ M1, DESC 2018-2026, 2.294 operaciones
+  - Siguiente: Usarla sólo para elegir cuando faltan contratos o cupo de operaciones; no como regla nueva
+  - Evidencia: `docs/research/mejoras_con_flujo_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1855,7 +1860,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (268)
+## NO_REPETIR (270)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1954,6 +1959,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, YM y RTY M1, DESC 2006-2026
   - Siguiente: No sumarla como pata: es la misma apuesta
   - Evidencia: `docs/research/cerebro_cot_y_flujo_20261226/EXPLORACION.md`
+- **Filtro, tamaño, demora, corte, suma y reentrada con lecturas de ticks (absorción, impacto, toxicidad, grandes, barridas, puntas) sobre T, R, Z, V, A20, S, ORB_NQ y RUPTURA_PREVIA** (`F-TICKS-NO-MEJORAN-LAS-REGLAS-NQ`, 2026-12-26, MEJORAS_CON_FLUJO_20261226)
+  - Efecto: 2.430 combinaciones: mejor t 3,1 contra listón 4,0; 30 lógicas compuestas: la única que pasa en NQ no se repite en ES ni a igual cantidad; coeficientes hacia adelante t máximo 1,4
+  - Dónde: NQ y ES, ticks DESC desde 2025-08, 664 operaciones
+  - Siguiente: Potencia baja (se vería sólo una brecha de 0,12 ATR); volver cuando haya el triple de sesiones
+  - Evidencia: `docs/research/mejoras_con_flujo_20261226/EXPLORACION.md`
+- **Demorar la entrada, cortar temprano si va en contra o reentrar tras perder, decidido con flujo o precio** (`F-GESTION-FLUJO-MINUTO-EMPEORA`, 2026-12-26, MEJORAS_CON_FLUJO_20261226)
+  - Efecto: Empeora en ticks y en 2018-25: cortar a los 5 min −0,021 y −0,011 ATR (t −2,6 y −3,6); demorar 1 min t −2,4 y −3,5. Sumar a favor gana en bruto pero no a igual riesgo
+  - Dónde: NQ, ocho reglas, DESC 2018-2026
+  - Siguiente: Entrar en hora y dejar correr hasta la salida original
+  - Evidencia: `docs/research/mejoras_con_flujo_20261226/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

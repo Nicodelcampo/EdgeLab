@@ -1,6 +1,6 @@
 {
   "schema": "edgelab_datasets_v1",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-26",
   "frontera_holdout": "2026-10-01",
   "datasets": [
     {
@@ -288,6 +288,20 @@
       "corte_temporal": "< 2026-09-30 22:00 UTC",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "notas": "COT de la CFTC, volatilidad CBOE diaria, funding de perpetuos y opciones QQQ. Copia privada en Kaggle: nicolasbuttaro/edgelab-externos-20261223."
+    },
+    {
+      "id": "ticks_crudos",
+      "ruta": "data/ticks_crudos",
+      "tipo": "parquet_por_simbolo",
+      "patron": "*_ticks.parquet",
+      "activos": [
+        "NQ",
+        "ES"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "edgelab.sdk.ticks.leer",
+      "notas": "Copia local y privada de nicolasbuttaro/edgelab-liquid-ticks-20261014 (data/<SYM>_ticks.parquet). Nunca al repo."
     }
   ]
 }
