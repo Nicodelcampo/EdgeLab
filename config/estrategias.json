@@ -240,6 +240,37 @@
    ]
   },
   {
+   "id": "ENERGIA_AL_REVES",
+   "nombre": "Petróleo y gas al revés de ayer, con volatilidad alta",
+   "evidencia": "pista de DESC",
+   "idea": "Si ayer el petróleo o el gas se movió fuerte y su propia volatilidad está alta, hoy devuelve una parte de 09:31 a 15:55. Con volatilidad baja no pasa.",
+   "ficha": {
+    "senal": "AYER_AL_REVES",
+    "filtro": {
+     "senal": "VOLATILIDAD_PROPIA"
+    },
+    "mercados": [
+     "CL",
+     "NG"
+    ],
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "unidad": "sesion20"
+   },
+   "publicado": {
+    "neto": null,
+    "fuente": "docs/research/miedo_busqueda_20261226"
+   },
+   "cuidados": [
+    "Salió de un mapa de 7.680 celdas: hay que esperar menos que lo medido.",
+    "Hasta 2013 no ganaba.",
+    "El stop no tiene un valor claramente mejor; sin stop, el peor día perdió 2 rangos medios.",
+    "El micro del gas no tiene costo medido: el gas está calculado con el contrato grande."
+   ]
+  },
+  {
    "id": "REVERSION_DE_DIA",
    "nombre": "Al revés del día de ayer si fue exagerado",
    "evidencia": "pista de DESC",

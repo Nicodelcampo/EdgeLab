@@ -517,6 +517,17 @@ def ancho_sesion(M: Mercado) -> np.ndarray:
     h, l = M.rango(M0, 1019); return media_previa(np.where(h > l, h - l, np.nan), M.contigua, 20, 10)
 
 
+def volatilidad_propia(M: Mercado, desde: float = 0.7, hasta: float = 1.01, memoria: int = 250):
+    """El rango medio de 20 sesiones, contra el precio, está en su percentil `desde` o más de `memoria` sesiones. Pensada para usarse como `filtro` en cualquier mercado."""
+    q = pd.Series(ancho_sesion(M) / M.previo(M.ultimo(955))).rolling(memoria, min_periods=100).rank(pct=True).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
+
+
+def ayer_al_reves(M: Mercado, umbral: float = 0.75, memoria: int = 60):
+    """Al revés de lo que hizo ayer de 09:31 a 15:55, si pasó de `umbral` desvíos de sus últimas `memoria` sesiones."""
+    x = M.previo(M.ultimo(955) - M.primera(M.O, 571, 5)) / ancho_sesion(M); d = pd.Series(x).rolling(memoria, min_periods=memoria // 2).std().shift(1).to_numpy()
+    return dict(activa=np.abs(x) > umbral * d, valida=np.isfinite(x) & np.isfinite(d) & (x != 0), lado=np.where(x > 0, -1.0, 1.0))
+
+
 def opciones_diarias(M: Mercado, columna: str = "skew25", desde: float = 0.8, memoria: str = "sesiones"):
     """Medida diaria de opciones al cierre de la víspera en su percentil `desde` o más de un año: `skew25` y `pcr_30` (SPY), `qqq_prima` (QQQ).
     `memoria`: el percentil se arma con las sesiones del mercado (`sesiones`) o con la serie diaria completa (`serie`)."""
@@ -589,6 +600,8 @@ SENALES = {
     "CAMBIO_DE_MES": Senal(cambio_de_mes, INDICES, M0, "ToM de CARRIL2 / atlas F3"),
     "ESTRES_VIX": Senal(estres_vix, INDICES, M0, "atlas F6"),
     "MIEDO": Senal(miedo, INDICES, M0, "miedo_y_meseta_20261225: nivel del VIX como interruptor"),
+    "VOLATILIDAD_PROPIA": Senal(volatilidad_propia, FUTUROS_16, M0, "miedo_busqueda_20261226: volatilidad del propio mercado como interruptor"),
+    "AYER_AL_REVES": Senal(ayer_al_reves, FUTUROS_16, M0, "miedo_busqueda_20261226: reversión del día anterior en energía"),
     "DESCOMPRESION_VIX9D": Senal(descompresion_vix9d, INDICES, M0, "ID08 del catálogo de 62"),
     "COT": Senal(cot, tuple(m for v in COT.CODIGOS.values() for m in v), M0, "mapa de cruces B1; extiende F-COT-LIQUIDEZ-SEMANAL"),
     "IV_NASDAQ": Senal(iv_nasdaq, ("NQ", "ES", "YM", "RTY"), M0, "mapa de cruces A3"),

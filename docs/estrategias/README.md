@@ -14,6 +14,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [PANICO](PANICO.md) | pista de DESC | SANA | 4.6 | +0.201 | +0.210 | 2.8 | +0.204 | ninguno |
 | [DEVUELVE](DEVUELVE.md) | pista de DESC | SANA | 10.3 | +0.068 | +0.079 | 1.8 | +0.066 | t menor que 2 |
 | [DEVUELVE_CON_MIEDO](DEVUELVE_CON_MIEDO.md) | pista de DESC | SANA | 4.0 | +0.140 | — | 2.2 | +0.134 | ninguno |
+| [ENERGIA_AL_REVES](ENERGIA_AL_REVES.md) | pista de DESC | SANA | 4.5 | +0.045 | — | 1.7 | +0.042 | t menor que 2 |
 | [REVERSION_DE_DIA](REVERSION_DE_DIA.md) | pista de DESC | SANA | 3.4 | +0.192 | +0.197 | 2.8 | +0.187 | ninguno |
 | [NOCHE_ARRIBA](NOCHE_ARRIBA.md) | pista de DESC | SANA | 2.6 | +0.317 | +0.275 | 3.5 | +0.318 | ninguno |
 | [IBS_CON_MIEDO](IBS_CON_MIEDO.md) | pista de DESC | SANA | 4.1 | +0.256 | +0.230 | 3.4 | +0.255 | ninguno |

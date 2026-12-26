@@ -124,3 +124,11 @@ def test_filtro_prende_y_apaga_sin_tocar_el_resto(monkeypatch):
     for malo, dice in (({"senal": "NO_EXISTE"}, "filtro lleva"), ({"senal": "MIEDO", "otro": 1}, "filtro lleva"), ({"senal": "IBS10_HOY"}, "se conoce después"), ({"senal": "PRE_FOMC"}, "no sirve de filtro")):
         with pytest.raises(ValueError, match=dice): F.completar({**f, "filtro": malo})
     L = CP.armar(construir_parser().parse_args(["armar", "x", "--senal", "SIEMPRE", "--ventana", "09:31-15:55", "--filtro", "no", "MIEDO:desde=25", "!MIEDO"])); assert [x.get("filtro") for x in L] == [None, {"senal": "MIEDO", "parametros": {"desde": 25}}, {"senal": "MIEDO", "no": True}]
+
+
+def test_ayer_al_reves_y_volatilidad_propia_solo_miran_ayer():
+    """Van al revés del día anterior y no cambian si se borra o se altera la sesión de hoy."""
+    M = _mercado(); a, v = Q.ayer_al_reves(M, umbral=0.1), Q.volatilidad_propia(M); q = np.flatnonzero(a["activa"] & a["valida"]); assert len(q)
+    ayer = M.ultimo(955) - M.primera(M.O, 571, 5); assert all(a["lado"][i] == -np.sign(ayer[i - 1]) for i in q)
+    M.O[-1:], M.H[-1:], M.L[-1:], M.C[-1:] = 1.0, 2.0, 0.5, 1.0; a2, v2 = Q.ayer_al_reves(M, umbral=0.1), Q.volatilidad_propia(M)
+    for x, y in ((a, a2), (v, v2)): assert all(np.array_equal(x[k][-1:], y[k][-1:]) for k in ("activa", "valida", "lado"))

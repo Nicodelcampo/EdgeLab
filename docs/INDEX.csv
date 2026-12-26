@@ -52,7 +52,7 @@ docs/ESTADO_2026-08-07_TRASPASO.md,docs,2026-08-07,,0,Estado al 2026-08-07 — t
 docs/ESTADO_2026-08-09_EMPEZAR_ACA.md,docs,2026-08-09,,0,EMPEZAR ACÁ — estado al 2026-08-09
 docs/ESTADO_2026-08-10_EMPEZAR_ACA.md,docs,2026-08-10,,0,EMPEZAR ACÁ — estado canónico al 2026-08-10
 docs/ESTADO_PRODUCCION.md,docs,,VIGENTE (GENERADO con python tools/estado_produccion.py --write desde config/cue,0,Estado de producción
-docs/ESTADO_VIVO.md,docs,2026-12-25,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
+docs/ESTADO_VIVO.md,docs,2026-12-26,VIGENTE,0,Estado vivo de EdgeLab (snapshot maestro de contexto)
 docs/ESTADO_Y_PENDIENTES.md,docs,,,0,Estado y pendientes de EdgeLab — repo y Kaggle
 docs/EXPORT_REQUISITOS.md,docs,,,0,Requisitos de export — qué tiene que cumplir un parquet para entrar
 docs/F0.2_CENSO_ZONAS_RESULTADO_2026-08-10.md,docs,2026-08-10,,0,F0.2 — censo completo de zonas · RESULTADO
@@ -250,6 +250,7 @@ docs/edge_validation_contract.md,docs,,,0,"Contrato de ""edge válido y aplicabl
 docs/estrategias/C2VZ.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias C2VZ,0,C2VZ — Comprar la noche cuando el miedo está caro (C2VZ_GLOBEX)
 docs/estrategias/DEVUELVE.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias DEVU,0,DEVUELVE — Al revés del movimiento del último rato de ayer
 docs/estrategias/DEVUELVE_CON_MIEDO.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias DEVU,0,"DEVUELVE_CON_MIEDO — Al revés del último rato de ayer, sólo con el VIX alto"
+docs/estrategias/ENERGIA_AL_REVES.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias ENER,0,"ENERGIA_AL_REVES — Petróleo y gas al revés de ayer, con volatilidad alta"
 docs/estrategias/IBS_CON_MIEDO.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias IBS_,0,IBS_CON_MIEDO — Cierre en el piso con el VIX saltando
 docs/estrategias/IBS_SESION.md,docs/estrategias,,SANA · evidencia: pista de DESC (GENERADO por python -m edgelab estrategias IBS_,0,"IBS_SESION — Comprar los índices a las 18:05 si el cierre quedó en el piso, y salir antes del plano"
 docs/estrategias/IBS_US2.md,docs/estrategias,,SANA · evidencia: confirmada (GENERADO por python -m edgelab estrategias IBS_US2,0,IBS_US2 — Comprar Dow y Russell cuando cierran en el piso del día (futuros)
@@ -1581,6 +1582,8 @@ docs/research/ema_trend/README.md,docs/research/ema_trend,,,0,"Zonas de tendenci
 docs/research/ema_trend/RESULTADO_EMAZ1.md,docs/research/ema_trend,,,0,"EMAZ-1 — calibración descriptiva de zonas EMA-estables (NQ 25T, EMA 200)"
 docs/research/ema_trend/RESULTADO_EMAZ_D1.md,docs/research/ema_trend,,,0,"EMAZ-D1 — estadística descriptiva de las zonas (NQ 25T, EMA 200, configuración «larga y permisiva» del usuario)"
 docs/research/encargos_antigravity_20261117/PROMPTS.md,docs/research/encargos_antigravity_20261117,,VIGENTE — dos prompts listos para pegar en la sesión de Antigravity. Rama: claud,0,Encargos para Antigravity (2026-11-17)
+docs/research/energia_reversion_20261226/EXPLORACION.md,docs/research/energia_reversion_20261226,,"EXPLORACION, sólo DESC. Nada confirmado.",0,Reversión de energía con las piezas del repo
+docs/research/energia_reversion_20261226/TABLA.md,docs/research/energia_reversion_20261226,,GENERADO (python -m edgelab explorar energia_reversion_20261226),0,
 docs/research/eod_momentum_m1_20261205/PREREGISTRO.md,docs/research/eod_momentum_m1_20261205,,PRE-REGISTRO CONGELADO (2026-12-05) — se escribe antes de correr. Etapas:,0,"EOD_MOM_M1: momentum de la última media hora re-medido en M1 largo, como bloque del builder (pre-registro, 2026-12-05)"
 docs/research/eod_momentum_m1_20261205/RESULTADO.md,docs/research/eod_momentum_m1_20261205,,"RESULTADO — EF2 pre-registrado en [PREREGISTRO.md](PREREGISTRO.md), 12 pruebas c",0,EOD_MOM_M1: resultado de la exploración en DESC (2026-12-05)
 docs/research/equivalence_20261004/PREREGISTRO_EQUIVALENCIA.md,docs/research/equivalence_20261004,,,0,Pre-registro: equivalencia entre XAU/USD spot (Dukascopy) y MGC para la EMA 200/500/2000 de barras de 25 ticks
@@ -2238,6 +2241,7 @@ docs/research/mgc_ema_20261002/NONEMA_D0_D1.md,docs/research/mgc_ema_20261002,,,
 docs/research/mgc_ema_20261002/PREREGISTRO_FAMILIA_20261004.md,docs/research/mgc_ema_20261002,2026-10-04,escrito ANTES de correr. Solo datos de descubrimiento (trade_date <= 20260331). ,0,"MGC EMA 200/500/2000 — pruebas de familia e información direccional (pre-registro, 2026-10-04)"
 docs/research/mgc_ema_20261002/README.md,docs/research/mgc_ema_20261002,,,0,MGC EMA 200/500/2000 — rerun 2026-10-02
 docs/research/mgc_ema_20261002/RESULTADO_VEREDICTO_20261003.md,docs/research/mgc_ema_20261002,2026-10-03,,0,MGC EMA 200/500/2000 — veredicto con los datos disponibles (2026-10-03)
+docs/research/miedo_busqueda_20261226/EXPLORACION.md,docs/research/miedo_busqueda_20261226,,"EXPLORACION, sólo DESC. No se leyó REP ni HOLDOUT; nada confirmado.",0,Buscar con la volatilidad como llave
 docs/research/miedo_y_meseta_20261225/EXPLORACION.md,docs/research/miedo_y_meseta_20261225,,pista de DESC. No se leyó REP ni HOLDOUT; nada confirmado.,0,El miedo como módulo y la meseta del Nasdaq desde 2020
 docs/research/mini_builder_bloques_nativos_20261205/PREREGISTRO.md,docs/research/mini_builder_bloques_nativos_20261205,,"PRE-REGISTRO — EF2. Es una calibración del constructor, no un descubrimiento. Se",0,"MINI_BUILDER_BLOQUES_NATIVOS: ¿cada gatillo diario nativo del catálogo v2 le gana a su placebo? (pre-registro, 2026-12-05)"
 docs/research/mini_builder_bloques_nativos_20261205/RESULTADO.md,docs/research/mini_builder_bloques_nativos_20261205,,"RESULTADO — EF2. Calibración del constructor en los meses DESC de A5. REP, HOLDO",0,MINI_BUILDER_BLOQUES_NATIVOS: resultado (2026-12-05)
