@@ -680,7 +680,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (109)
+## PALANCA_DE_DISENO (110)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 22 campañas, DESC
   - Siguiente: Sólo para saber dónde buscar
   - Evidencia: `docs/research/clima_en_props_20261226/EXPLORACION.md`
+- **Bruto sobre costo de la primera variante** (`F-BRUTO-SOBRE-COSTO-ANTICIPA`, 2026-12-26, TASA_DE_DESCUBRIMIENTO_20261226)
+  - Efecto: Años cruzados: debajo de 1 sobrevive hasta 10 %; sobre 3, 34 %. El t no ordena
+  - Dónde: 446 reglas, DESC
+  - Siguiente: Flujos obligados de varias horas
+  - Evidencia: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
@@ -1305,7 +1310,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 _Regla congelada que se sigue hacia adelante (papel)._
 
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
-  - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
+  - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops); con volatilidad baja -0,023. Hasta 2013 perdía. Auditada: el cálculo está bien, pero tras la selección se espera cerca de +0,007. Afuera: gasolina -0,031; Brent y los ETF son redundantes.
   - Dónde: CL y NG M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Reabrir sólo con gasoil o con otro mercado de energía independiente.
   - Evidencia: `docs/research/miedo_busqueda_20261226/EXPLORACION.md`, `docs/research/energia_auditoria_20261226/EXPLORACION.md`, `docs/research/energia_externa_20261226/EXPLORACION.md`
@@ -1315,7 +1320,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decidir una sola versión antes de confirmar.
   - Evidencia: `docs/research/canasta_reversion_20261226/EXPLORACION.md`
 - **Ir contra la sesión de ayer en índices cuando tuvo volumen extremo** (`F-VOLUMEN-EXTREMO-CONTRA-INDICES`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
-  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. En EMD, que no participó, +0,101 (t 0,9). 2025 aporta el 42 % de la ganancia; menos de 1 día por mes; más de la mitad coincide con DEVUELVE, REVERSION_DE_DIA o PANICO. Afuera no se confirma: DAX, FTSE y Nikkei +0,072 (t 0,8, 59 días; +0,002 desde 2020; -0,137 sin 10 días); con CAC y Hang Seng +0,005.
+  - Efecto: DESC: +0,238 ATR neto por día (t 2,9, 89 días); sin volumen extremo +0,021. 2025 aporta el 42 %; más de la mitad coincide con otras reversiones. Afuera no se confirma: DAX, FTSE y Nikkei +0,072 (t 0,8; +0,002 desde 2020).
   - Dónde: ES NQ YM RTY M1, 09:31-15:55
   - Siguiente: Nada: ni REP ni dinero. Mirar sólo lo que ocurra de ahora en más.
   - Evidencia: `docs/research/ronda_volatilidad_20261226/EXPLORACION.md`, `docs/research/descartes_por_regimen_20261226/EXPLORACION.md`, `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`

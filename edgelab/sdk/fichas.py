@@ -319,10 +319,10 @@ def ya_medidas(idea: str, ruta: Path | None = None, tope: int = 12) -> list[str]
 
 
 def _tabla(filas: Iterable[tuple[str, dict[str, Any]]]) -> str:
-    L = ["| Ficha | Días/mes | Bruto | Costo | Neto | Sin señal | R/mes | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    L = ["| Ficha | Días/mes | Bruto | Costo | Bruto/costo | Neto | Sin señal | R/mes | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for k, x in filas:
-        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | | |"); continue
-        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['R_mes']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
+        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | | | |"); continue
+        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['bruto'] / max(x['costo'], 1e-9):.1f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['R_mes']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
     return "\n".join(L)
 
 
@@ -334,16 +334,41 @@ def guardar_operaciones(O: dict[str, pd.DataFrame], destino: Path, tope: int = 2
     X.round(4).to_csv(destino, index=False, compression={"method": "gzip", "mtime": 0}); return len(X)
 
 
-def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1) -> dict[str, Any]:
-    """Mide en DESC todo el lote de `carpeta`/FICHAS.json; escribe MEDIDAS.json, TABLA.md, OPS_DESC.csv.gz y las huellas. No lee REP ni decide nada."""
-    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F = expandir(lote); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos); X = {k: medir_canasta(v) for k, v in O.items()}
+def cobertura(o: pd.DataFrame, minimo: int = 30) -> float:
+    """Cuántas veces cubre el bruto al costo, sólo en años pares y en la clase de mercado donde mejor le va. Vacío si ninguna clase junta `minimo` operaciones."""
+    from edgelab.sinapsis.memoria import CLASE
+    x = o[(o.clase == "EVENTO") & (pd.to_numeric(o.fecha.astype(str).str[:4]) % 2 == 0)]; g = x.groupby(x.mercado.map(lambda m: CLASE.get(m, m)))[["bruto", "costo"]].agg(["mean", "size"]); g = g[g[("bruto", "size")] >= minimo]
+    return float((g[("bruto", "mean")] / g[("costo", "mean")].clip(lower=1e-9)).max()) if len(g) else float("nan")
+
+
+def grupo(f: dict[str, Any]) -> str:
+    """Qué es la misma idea para el tanteo: la señal y su filtro. En COMBINADA la idea son las señales que junta."""
+    return "|".join([f["senal"], *(json.dumps(f[k], sort_keys=True, default=str) for k in ("filtro", *(("parametros",) if f["senal"] == "COMBINADA" else ())) if f.get(k))])
+
+
+def tantear(F: list[dict[str, Any]], procesos: int = 1, piso: float = 1.0) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Mide primero UNA ficha por señal y ventana. Si en años pares su bruto no cubre el costo, no corre las demás de ese grupo: (fichas que siguen, grupos con su nota).
+    Medido el 2026-12-26 sobre 446 reglas: corre el 35 % de las variantes, conserva el 78 % de las que sobreviven en los otros años y duplica la tasa de acierto (`tasa_de_descubrimiento_20261226`)."""
+    G: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for f in F: G.setdefault((grupo(f), str(f.get("ventana"))), []).append(f)
+    if all(len(v) < 2 for v in G.values()): return F, []
+    O = operaciones([v[0] for v in G.values()], ("DESC",), procesos); sigue, nota = [], []
+    for (s, w), v in G.items():
+        c = cobertura(O[v[0]["id"]]); pasa = not c <= piso; sigue += v if pasa else v[:1]          # sin casos suficientes no se corta: no hay con qué
+        nota.append(dict(senal=s, ventana=w, base=v[0]["id"], bruto_sobre_costo=None if np.isnan(c) else round(c, 2), sigue=pasa, variantes=len(v), sin_correr=0 if pasa else len(v) - 1))
+    return sigue, nota
+
+
+def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1, tanteo: bool = False) -> dict[str, Any]:
+    """Mide en DESC todo el lote de `carpeta`/FICHAS.json (con `tanteo`, sólo lo que pasa `tantear`); escribe MEDIDAS.json, TABLA.md, OPS_DESC.csv.gz y las huellas. No lee REP ni decide nada."""
+    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F, T = tantear(expandir(lote), procesos) if tanteo else (expandir(lote), []); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos); X = {k: medir_canasta(v) for k, v in O.items()}
     con = [k for k in X if "p" in X[k]]
     q = bh_fdr([X[k]["p"] for k in con], 0.10)[1] if con else []
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)
     H = {f["id"]: huella(f) for f in F}; antes = {k: ya[h]["lote"] for k, h in H.items() if h in ya and ya[h]["lote"] != carpeta.name}
-    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
+    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), tanteo=T, ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
+    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
     L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="por_tramo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R

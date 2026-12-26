@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 134 | Palancas (`PALANCA_DE_DISENO`): 109
+- Pistas vivas (`PISTA_VIVA`): 134 | Palancas (`PALANCA_DE_DISENO`): 110
   - `F-ORO-MADRUGADA-TRAS-DIA-QUIETO` (2026-12-26): ORO_MADRUGADA sólo si el rango de ayer fue angosto
   - `F-OPCIONES-BAJO-MITAD-DE-AYER` (2026-12-26): PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices…
   - `F-YEN-TRAS-FIX-TOKIO-25-Y-ULTIMO` (2026-12-25): Comprar yenes (6J) en el fix de Tokio, 09:55 de Tokio, el día 25 (o el viernes anterior) y…

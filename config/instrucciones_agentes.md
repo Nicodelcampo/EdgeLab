@@ -16,13 +16,14 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 |---|---|---|
 | Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
 | Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
-| Antes | `buscar "<idea>"` y una frase con el mecanismo | pre-registro, `potencia`, `bloquear`, `puerta` |
+| Antes | `buscar "<idea>"` y una frase: quién está obligado a operar a esa hora | pre-registro, `potencia`, `bloquear`, `puerta` |
 | Medir | muchas variantes por corrida, con `python -m edgelab explorar <lote>` (fichas, sin código nuevo) o, si no entra en una ficha, `regla_fija.medir` / `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
 | Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
 | Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
 
 - **Explorar no lleva** pre-registro, actas, tabla de guardas ni cierre completo. Tampoco permite decir «confirmado»: lo que sale es una pista.
 - **Pasa a confirmar** lo que en DESC gana neto, le gana a su placebo, se sostiene en más de un período o mercado y tiene potencia razonable. Si no tiene potencia, se junta con su familia o va a papel; no se gasta la lectura.
+- **Primero una variante, después la grilla:** si su bruto no cubre el costo, se corta; `explorar` lo hace solo (`--todo` lo saltea). Manda el bruto sobre el costo, no el t. Lo más rendidor: flujos obligados y hechos raros que duran horas; lo menos: pulir lo que ya hay o llevarlo a otro mercado (`docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`).
 - **Una idea floja no se remata con más controles:** se anota en una línea y se pasa a la siguiente. Una variante buena se indaga antes de descartarla.
 - Los protocolos largos (`docs/research/LEER_ANTES_DE_CADA_CORRIDA.md`, `CADENA_DE_CORRIDA.md`, guardas K) valen para CONFIRMAR. Si chocan con esta sección, manda esta sección.
 

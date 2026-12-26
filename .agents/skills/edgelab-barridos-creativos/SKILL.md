@@ -9,6 +9,9 @@ Guía completa: `docs/research/agente/PLAYBOOK_CREATIVIDAD_Y_ESCALA_20261024.md`
 `docs/research/GUIA_GRILLA_MASIVA.md`, `docs/research/revision_20261024/DECISIONES_VALIDACION_20261024.md`. Si algo de acá
 contradice esas reglas, mandan ellas. Nunca cambiar gates, FDR, mandato, archivos protegidos ni el protocolo del holdout.
 
+## 0. Antes de barrer
+Una sola variante, en años pares: si el bruto no supera al costo, no hay barrido (`python -m edgelab explorar` lo hace solo). Medido sobre 446 reglas: `docs/research/tasa_de_descubrimiento_20261226/EXPLORACION.md`.
+
 ## 1. Arranque
 1. `python tools/estado.py`; árbol limpio; rama al día con `foundation/f0b-compatibility-probe`.
 2. Leer `autopilot_runs/embudo/*/MEDIDO.md` (qué está vivo) y `docs/research/LINAJES.jsonl`.

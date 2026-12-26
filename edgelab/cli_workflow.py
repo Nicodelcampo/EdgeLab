@@ -237,12 +237,13 @@ def cmd_sinapsis(forzar: bool) -> int:
     print(SI.texto(SI.actualizar(ROOT, forzar), ROOT)); return 0
 
 
-def cmd_explorar(lote: str) -> int:
+def cmd_explorar(lote: str, todo: bool = False) -> int:
     from edgelab.sdk import fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
-    r = F.explorar(d, dt.date.today().isoformat(), procesos=2); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    r = F.explorar(d, dt.date.today().isoformat(), procesos=2, tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
+    if (n := sum(t["sin_correr"] for t in r["tanteo"])): print(f"Tanteo: {n} variantes sin correr porque su primera ficha no cubre el costo en años pares (--todo las corre igual).")
     if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))
     if not (d / "EXPLORACION.md").exists(): print(f"Falta la nota corta {d.name}/EXPLORACION.md: qué se miró, {r['variantes']} variantes, qué sigue.")
     print(); return cmd_sinapsis(False)          # la red absorbe lo recién medido y se reexamina sola
@@ -401,7 +402,7 @@ def construir_parser() -> argparse.ArgumentParser:
     p_sin = sub.add_parser("sinapsis", help="Red que aprende sola de todas las operaciones intradía guardadas: se reexamina, muestra qué estados mueven a más estrategias y se apaga si reprueba.")
     p_sin.add_argument("--forzar", action="store_true", help="Recalcula aunque no haya corridas nuevas.")
     p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
-    p_exp.add_argument("lote")
+    p_exp.add_argument("lote"); p_exp.add_argument("--todo", action="store_true", help="Sin tanteo: corre todas las variantes aunque la primera de su grupo no cubra el costo.")
 
     from edgelab import cli_piezas
     cli_piezas.registrar(sub)
@@ -499,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sinapsis":
         return cmd_sinapsis(args.forzar)
     if args.cmd == "explorar":
-        return cmd_explorar(args.lote)
+        return cmd_explorar(args.lote, args.todo)
     if args.cmd == "potencia":
         return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":

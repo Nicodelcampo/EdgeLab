@@ -75,6 +75,16 @@ def test_lote_huella_e_indice(tmp_path, monkeypatch):
     g = pd.read_csv(tmp_path / "a" / "OPS_DESC.csv.gz"); assert set(g.bloque) == {"DESC"} and set(g.ficha) == {"x"} and len(g) == json.loads((tmp_path / "a" / "MEDIDAS.json").read_text(encoding="utf-8"))["medidas"]["x"]["ops"]
 
 
+def test_tanteo_corta_lo_que_no_paga_y_conserva_lo_que_paga(monkeypatch):
+    f = lambda i, s, v: dict(id=i, senal=s, ventana=v, stop_atr=None); L = [f("a1", "A", ["09:30", "15:55"]), f("a2", "A", ["09:30", "15:55"]), f("b1", "B", ["09:30", "15:55"]), f("b2", "B", ["09:30", "15:55"]), f("c1", "C", ["18:05", "15:55"]), f("c2", "C", ["18:05", "15:55"])]
+    def ops(F_, bloques, procesos):
+        assert bloques == ("DESC",) and [x["id"] for x in F_] == ["a1", "b1", "c1"]; o = {}
+        for k, par, impar, n in (("a1", .2, .0, 60), ("b1", .05, 9., 60), ("c1", .0, 0., 10)):          # B sólo paga en años impares: el tanteo no los mira
+            o[k] = pd.concat([pd.DataFrame(dict(fecha=[a * 10000 + 101 + j for j in range(n)], mercado="ES", clase="EVENTO", bruto=b, costo=.1)) for a, b in ((2018, par), (2019, impar))])
+        return o
+    monkeypatch.setattr(F, "operaciones", ops); sigue, nota = F.tantear(L); assert [x["id"] for x in sigue] == ["a1", "a2", "b1", "c1", "c2"] and [n["sin_correr"] for n in nota] == [0, 1, 0]
+
+
 def test_guardar_operaciones_no_escribe_lotes_enormes(tmp_path):
     O = {"x": pd.DataFrame(dict(fecha=[1, 2], bloque="DESC", mercado="ES", clase=["EVENTO", "NADA"], lado=1, bruto=0.1, costo=0.0, R=0.1, R_adv=0.0, stop=False))}; d = tmp_path / "o.csv.gz"
     assert F.guardar_operaciones(O, d) == 1 and d.exists() and F.guardar_operaciones(O, d, tope=0) == 0 and not d.exists()
