@@ -2107,3 +2107,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Deslizamiento real en la apertura. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Resultado en vivo o en papel de esta regla con el reloj corregido. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
 - **NO MEDIDO:** Cuentas prop con el neto de fuera de DESC. <!-- cierre:ORB_CONTEXTO_NQ_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-26):** PANICO_REP_HOLDOUT_20261226: PÁNICO en REP y HOLDOUT juntos: no concluye; pierde desde 2020. `panico_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** PÁNICO con stop: no se mide sobre estos datos. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->
+- **NO MEDIDO:** PÁNICO como etiqueta de otras reglas fuera de DESC. <!-- cierre:PANICO_REP_HOLDOUT_20261226 -->

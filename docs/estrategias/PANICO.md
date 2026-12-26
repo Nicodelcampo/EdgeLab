@@ -1,6 +1,6 @@
 # PANICO — Comprar cuando coinciden la caída y el miedo caro
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias PANICO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: no concluye en REP y HOLDOUT juntos (ya gastados); pierde ahí desde 2020 (GENERADO por `python -m edgelab estrategias PANICO --write`; se edita `config/estrategias.json`)
 
 Tres o más razones de caída y dos o más de miedo al cierre: compra 18:05 y sale 15:55.
 

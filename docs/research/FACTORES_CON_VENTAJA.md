@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (134)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -54,11 +54,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 24 mercados M1, DESC A5, 2020-2026 hacia adelante
   - Siguiente: Pesos congelados; seguir en papel; planear con Sharpe 1 a 1,5
   - Evidencia: `docs/research/cartera_conjunta_20261223/EXPLORACION.md`
-- **Comprar ES/NQ/YM/RTY de 18:05 a 15:55 cuando al cierre previo coinciden 3+ razones de caida y 2+ de miedo caro** (`F-PANICO-CAIDA-MAS-MIEDO-SESION`, 2026-12-23, opus_20261223)
-  - Efecto: Neto +0,165 ATR por operacion, t 3,1 por dia, 6 ops/mes, Sharpe 0,93; caida sin miedo y miedo sin caida dan cero o pierden; correlacion 0,01 con T+R+Z. Escrita despues de ver las parejas en DESC
-  - Dónde: Indices de EE. UU., DESC 2008-2026; no se traslada a Europa ni Japon; 2022-2023 pierde
-  - Siguiente: Seguimiento sin dinero; REP solo con permiso (potencia 65 %, 33 % con la mitad del efecto)
-  - Evidencia: `docs/research/libro_de_razones_20261223/EXPLORACION.md`
 - **Ayer el precio cruzo muchas veces su media de 15 min: hoy la entrada a favor del movimiento (modulos V y A20) sigue; espejo de Z** (`F-TOQUES-AYER-CONTINUACION-V-A20`, 2026-12-23, opus_20261223)
   - Efecto: V: neto +0,035 ATR con el factor alto contra -0,009 con el bajo, t 3,7, 3,7 ops/mes; A20 +0,042 contra -0,027, t 2,2
   - Dónde: NQ, DESC, positivo en taller y examen pero elegido viendo ambos
@@ -1305,7 +1300,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (104)
+## EN_SEGUIMIENTO (105)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1339,6 +1334,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ M1 desde 2018
   - Siguiente: Papel y ejecución; no ajustar
   - Evidencia: `docs/research/orb_contexto_nq_holdout_20261226/RESULTADO.md`, `docs/research/orb_contexto_nq_rep_20261223/RESULTADO.md`
+- **Comprar índices 18:05 a 15:55 con 3+ motivos de caída y 2+ de miedo (PÁNICO)** (`F-PANICO-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-26, PANICO_REP_HOLDOUT_20261226)
+  - Efecto: REP y HOLDOUT juntos 0,0435 R por día, p 0,3156; DESC 0,1732; desde 2020 −0,143
+  - Dónde: ES, NQ, YM y RTY M1 desde 2006
+  - Siguiente: Peso cero; no releer ni agregar stop o filtros sobre estos datos
+  - Evidencia: `docs/research/panico_rep_holdout_20261226/RESULTADO.md`, `docs/research/libro_de_razones_20261223/EXPLORACION.md`
 - **CRIPTO_COMBO sola en una cuenta HyroTrader de un paso; volatilidad anual 12 % en vez de 15 %** (`F-HYRO-COMBO-UNA-CUENTA-VOL12`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: 500 USD, 24 meses, mitad de ventaja, cálculo aparte: al 12 % deja 1.040 de media y pierde 0,20; al 15 %, 940 y 0,31, porque sus peores días (−4,2 %) tocan el límite diario de 4 %. Sin ventaja da +280 por la forma de las reglas. Sumar RUPTURA_NY no tiene apoyo fuera de los años que la eligieron
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026

@@ -11,7 +11,7 @@ Estado: VIGENTE (GENERADO por `python -m edgelab estrategias --write`)
 | [IBS_SESION](IBS_SESION.md) | pista de DESC | SANA | 6.5 | +0.072 | — | 1.9 | +0.074 | t menor que 2 |
 | [PRE_FOMC](PRE_FOMC.md) | pista de DESC | SANA | 2.2 | +0.052 | — | 1.2 | +0.051 | t menor que 2; pierde en años pares o impares; vive de sus 10 mejores días; no le gana a otras fechas |
 | [C2VZ](C2VZ.md) | pista de DESC | SANA | 17.8 | +0.035 | — | 1.1 | +0.035 | t menor que 2; vive de sus 10 mejores días |
-| [PANICO](PANICO.md) | pista de DESC | SANA | 4.6 | +0.201 | +0.210 | 2.8 | +0.204 | ninguno |
+| [PANICO](PANICO.md) | no concluye en REP y HOLDOUT juntos (ya gastados); pierde ahí desde 2020 | SANA | 4.6 | +0.201 | +0.210 | 2.8 | +0.204 | ninguno |
 | [DEVUELVE](DEVUELVE.md) | pista de DESC | SANA | 10.3 | +0.068 | +0.079 | 1.8 | +0.066 | t menor que 2 |
 | [DEVUELVE_CON_MIEDO](DEVUELVE_CON_MIEDO.md) | pista de DESC | SANA | 4.0 | +0.140 | — | 2.2 | +0.134 | ninguno |
 | [ENERGIA_AL_REVES](ENERGIA_AL_REVES.md) | pista de DESC | SANA | 4.5 | +0.045 | — | 1.7 | +0.042 | t menor que 2 |

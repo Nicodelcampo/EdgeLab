@@ -1,0 +1,213 @@
+{
+ "titulo": "PÁNICO en índices: en los meses no usados suma poco y no concluye",
+ "fecha": "2026-12-26",
+ "campania": "PANICO_REP_HOLDOUT_20261226",
+ "familia": "PANICO_INDICES",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos el neto es {{NUEVOS/neto}} R por día (p {{NUEVOS/p}}), un cuarto de lo que daba en DESC ({{DESC/neto}}). LORD++ no rechaza. No pasa a papel como pata propia ni a una cuenta.",
+ "gana": "No se puede afirmar: intervalo de {{NUEVOS/ic90_neto/0}} a {{NUEVOS/ic90_neto/1}} R; con costo adverso, {{NUEVOS/neto_adverso}}. HOLDOUT solo da {{HOLDOUT/neto}} (p {{HOLDOUT/p}}) y REP {{REP/neto}}; decidía la suma, así que HOLDOUT solo no cuenta como confirmación.",
+ "de_donde": "No se distingue de comprar otros días: sin señal rinde {{NUEVOS/placebo_neto}} R (p placebo {{NUEVOS/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "Neto por día operado, promedio de los índices con señal",
+   "encabezado": [
+    "Corte",
+    "Días",
+    "Operaciones",
+    "Bruto R",
+    "Neto R",
+    "Desde",
+    "Hasta",
+    "Total R",
+    "Sharpe",
+    "p",
+    "Sin señal",
+    "Total sin los 3 mejores días"
+   ],
+   "filas": [
+    [
+     "Meses nuevos (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/operaciones}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/ic90_neto/0}}",
+     "{{NUEVOS/ic90_neto/1}}",
+     "{{NUEVOS/total}}",
+     "{{NUEVOS/sharpe}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/placebo_neto}}",
+     "{{NUEVOS/sin_3_mejores}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/ops}}",
+     "{{DESC/operaciones}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/ic90_neto/0}}",
+     "{{DESC/ic90_neto/1}}",
+     "{{DESC/total}}",
+     "{{DESC/sharpe}}",
+     "{{DESC/p}}",
+     "{{DESC/placebo_neto}}",
+     "{{DESC/sin_3_mejores}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/operaciones}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/ic90_neto/0}}",
+     "{{REP/ic90_neto/1}}",
+     "{{REP/total}}",
+     "{{REP/sharpe}}",
+     "{{REP/p}}",
+     "{{REP/placebo_neto}}",
+     "{{REP/sin_3_mejores}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/operaciones}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/ic90_neto/0}}",
+     "{{HOLDOUT/ic90_neto/1}}",
+     "{{HOLDOUT/total}}",
+     "{{HOLDOUT/sharpe}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/placebo_neto}}",
+     "{{HOLDOUT/sin_3_mejores}}"
+    ],
+    [
+     "Todo",
+     "{{TOTAL/ops}}",
+     "{{TOTAL/operaciones}}",
+     "{{TOTAL/bruto}}",
+     "{{TOTAL/neto}}",
+     "{{TOTAL/ic90_neto/0}}",
+     "{{TOTAL/ic90_neto/1}}",
+     "{{TOTAL/total}}",
+     "{{TOTAL/sharpe}}",
+     "{{TOTAL/p}}",
+     "{{TOTAL/placebo_neto}}",
+     "{{TOTAL/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2006-2012",
+     "{{NUEVOS_2006_2012/ops}}",
+     "{{NUEVOS_2006_2012/operaciones}}",
+     "{{NUEVOS_2006_2012/bruto}}",
+     "{{NUEVOS_2006_2012/neto}}",
+     "{{NUEVOS_2006_2012/ic90_neto/0}}",
+     "{{NUEVOS_2006_2012/ic90_neto/1}}",
+     "{{NUEVOS_2006_2012/total}}",
+     "{{NUEVOS_2006_2012/sharpe}}",
+     "{{NUEVOS_2006_2012/p}}",
+     "{{NUEVOS_2006_2012/placebo_neto}}",
+     "{{NUEVOS_2006_2012/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2013-2019",
+     "{{NUEVOS_2013_2019/ops}}",
+     "{{NUEVOS_2013_2019/operaciones}}",
+     "{{NUEVOS_2013_2019/bruto}}",
+     "{{NUEVOS_2013_2019/neto}}",
+     "{{NUEVOS_2013_2019/ic90_neto/0}}",
+     "{{NUEVOS_2013_2019/ic90_neto/1}}",
+     "{{NUEVOS_2013_2019/total}}",
+     "{{NUEVOS_2013_2019/sharpe}}",
+     "{{NUEVOS_2013_2019/p}}",
+     "{{NUEVOS_2013_2019/placebo_neto}}",
+     "{{NUEVOS_2013_2019/sin_3_mejores}}"
+    ],
+    [
+     "Nuevos 2020-2026",
+     "{{NUEVOS_2020_2026/ops}}",
+     "{{NUEVOS_2020_2026/operaciones}}",
+     "{{NUEVOS_2020_2026/bruto}}",
+     "{{NUEVOS_2020_2026/neto}}",
+     "{{NUEVOS_2020_2026/ic90_neto/0}}",
+     "{{NUEVOS_2020_2026/ic90_neto/1}}",
+     "{{NUEVOS_2020_2026/total}}",
+     "{{NUEVOS_2020_2026/sharpe}}",
+     "{{NUEVOS_2020_2026/p}}",
+     "{{NUEVOS_2020_2026/placebo_neto}}",
+     "{{NUEVOS_2020_2026/sin_3_mejores}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Meses nuevos, por índice",
+   "encabezado": [
+    "Índice",
+    "Operaciones",
+    "Bruto R",
+    "Neto R"
+   ],
+   "filas": [
+    [
+     "ES",
+     "{{por_indice/ES/ops}}",
+     "{{por_indice/ES/bruto}}",
+     "{{por_indice/ES/neto}}"
+    ],
+    [
+     "NQ",
+     "{{por_indice/NQ/ops}}",
+     "{{por_indice/NQ/bruto}}",
+     "{{por_indice/NQ/neto}}"
+    ],
+    [
+     "YM",
+     "{{por_indice/YM/ops}}",
+     "{{por_indice/YM/bruto}}",
+     "{{por_indice/YM/neto}}"
+    ],
+    [
+     "RTY",
+     "{{por_indice/RTY/ops}}",
+     "{{por_indice/RTY/bruto}}",
+     "{{por_indice/RTY/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Los peores días son desplomes que siguieron: febrero de 2018, agosto de 2015 y la última semana de febrero de 2020. Ese último mes solo explica la pérdida de REP.",
+  "Desde 2020 los meses nuevos pierden {{NUEVOS_2020_2026/neto}} R por día.",
+  "Operó menos de lo esperado: {{NUEVOS/ops}} días contra unos 171. La potencia real fue menor que la declarada.",
+  "La versión rehecha desde los minutos coincide en las {{VERIFICACION.json#REP/comunes}} operaciones de REP y las {{VERIFICACION.json#HOLDOUT/comunes}} de HOLDOUT."
+ ],
+ "limites": [
+  "No prueba que la regla no sirva: la mitad del efecto de DESC sigue dentro del intervalo.",
+  "La combinación se escribió después de mirar DESC.",
+  "No lleva stop: agregarle uno ahora, después de ver febrero de 2020, sería ajustar a la lectura."
+ ],
+ "frecuencia": "{{NUEVOS/ops_mes}} días por mes en los meses nuevos y {{TOTAL/ops_mes}} en toda la historia.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — sesión con empalme, la siguiente y las que siguen a un hueco.",
+ "herramientas": [
+  "docs/research/panico_rep_holdout_20261226/leer.py",
+  "docs/research/panico_rep_holdout_20261226/verificar.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-PANICO-REP-HOLDOUT-NO-CONCLUYE",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "Comprar índices 18:05 a 15:55 con 3+ motivos de caída y 2+ de miedo (PÁNICO)",
+  "efecto": "REP y HOLDOUT juntos {{NUEVOS/neto}} R por día, p {{NUEVOS/p}}; DESC {{DESC/neto}}; desde 2020 {{NUEVOS_2020_2026/neto}}",
+  "donde": "ES, NQ, YM y RTY M1 desde 2006",
+  "siguiente": "Peso cero; no releer ni agregar stop o filtros sobre estos datos",
+  "reemplaza": "F-PANICO-CAIDA-MAS-MIEDO-SESION",
+  "evidencia": [
+   "docs/research/libro_de_razones_20261223/EXPLORACION.md"
+  ]
+ },
+ "medido": "PÁNICO en REP y HOLDOUT juntos: no concluye; pierde desde 2020.",
+ "no_medido": [
+  "PÁNICO con stop: no se mide sobre estos datos.",
+  "PÁNICO como etiqueta de otras reglas fuera de DESC."
+ ]
+}
