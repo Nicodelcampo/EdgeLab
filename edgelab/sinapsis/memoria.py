@@ -107,3 +107,20 @@ def cargar(raiz: Path, procesos: int = 3) -> tuple[Memoria, str, bool]:
     filas.sort(key=lambda f: tuple(f[0].values())); M = armar(filas); c.parent.mkdir(parents=True, exist_ok=True)
     for v in c.parent.glob("memoria_*.npz"): v.unlink()
     np.savez_compressed(c, **M.__dict__); return M, h, True
+
+
+def unir(A: Memoria, B: Memoria) -> Memoria:
+    """Las estrategias de las dos, sobre las mismas sesiones."""
+    return Memoria(np.concatenate([A.Y, B.Y]), A.ses, *(np.concatenate([getattr(A, k), getattr(B, k)]) for k in ("campana", "regla", "mercado", "clase")))
+
+
+def curadas(raiz: Path, ses: np.ndarray, minimo: int = 60) -> Memoria:
+    """Las estrategias auditadas de `docs/estrategias/` que no duermen de un día al otro. No entran al clima ni a los ejes: se examinan aparte."""
+    filas = []
+    for p in sorted((raiz / "docs/estrategias").glob("*.csv.gz")):
+        d = pd.read_csv(p)
+        if (pd.to_datetime(d.sale_ny) - pd.to_datetime(d.entra_ny)).max() > pd.Timedelta(hours=24): continue
+        for m, g in d.groupby("mercado"):
+            s = g.groupby("sesion").R_bruto.sum(); s = s[np.isin(s.index, ses) & np.array([_desc(int(i)) for i in s.index], bool)]
+            if len(s) >= minimo: filas.append((dict(campana="curada_" + p.name.split(".")[0], regla=p.name.split(".")[0], mercado=str(m), clase=CLASE.get(str(m), "?")), s))
+    M = armar(filas); Y = np.full((len(M.Y), len(ses)), np.nan, np.float32); Y[:, np.searchsorted(ses, M.ses)] = M.Y; return Memoria(Y, ses, M.campana, M.regla, M.mercado, M.clase)

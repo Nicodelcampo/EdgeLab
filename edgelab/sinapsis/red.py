@@ -1,7 +1,8 @@
 """Red: conexiones entre estrategias y estados. Una sinapsis dice cuánto mejora la estrategia A cuando dispara el estado B, en desvíos (z).
 
 Cada sinapsis se estima con lo propio y con lo que ya aprendieron sus vecinas: la misma regla en otro mercado, otras reglas de su clase, todas las demás,
-las que ganan los mismos días y los estados parecidos. Cuánto pesa cada vecindad se aprende partiendo en dos los años de entrenamiento. El examen predice
+las que ganan los mismos días y los estados parecidos. Cuánto pesa cada vecindad, y en cuántos
+ejes comunes se resume todo, se aprende partiendo en dos los años de entrenamiento. El examen predice
 años que no vio y compara contra gemelos falsos: los mismos estados corridos en el calendario. Si no les gana, la red se apaga sola."""
 from __future__ import annotations
 
@@ -32,41 +33,65 @@ def vecinas(z: np.ndarray, Y: np.ndarray, Z: np.ndarray, M: Memoria) -> np.ndarr
     return np.stack([v, med((M.regla[:, None] == M.regla[None]) * lejos * 1.), med((M.clase[:, None] == M.clase[None]) * lejos * 1.), med(lejos * 1.), med(np.where((np.abs(R) > .1) & (np.abs(R) < .3) & otra, R, 0)), v @ B / np.sqrt(o @ B ** 2 + 4)], -1)
 
 
-def pesos(Y: np.ndarray, Z: np.ndarray, anios: np.ndarray, M: Memoria, vueltas: int = 6) -> np.ndarray:
-    """Cuánto creerle a cada vecindad: la que mejor anticipa la otra mitad de los años, dentro del entrenamiento."""
-    n = len(VECINDADES); G, h, u = np.zeros((n, n)), np.zeros(n), np.unique(anios)
+def _mitades(Y: np.ndarray, Z: np.ndarray, anios: np.ndarray, M: Memoria, vueltas: int) -> list[tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    """Parte en dos los años de entrenamiento: lo que dice cada vecindad con una mitad, la z de esa mitad y la de la otra."""
+    u = np.unique(anios); out = []
     for s in range(vueltas):
-        p = np.random.default_rng(s).permutation(u); a = np.isin(anios, p[::2])
-        za, zb = medir(Y[:, a], Z[a]), medir(Y[:, ~a], Z[~a])
-        for i, x, w in ((a, za, zb), (~a, zb, za)):
-            q = vecinas(x, Y[:, i], Z[i], M); ok = np.isfinite(x) & np.isfinite(w); G += q[ok].T @ q[ok]; h += q[ok].T @ w[ok]
-    return np.linalg.solve(G + np.eye(n) * (np.trace(G) / n * .05 + 1e-9), h)
-
-
-def predecir(M: Memoria, Z: np.ndarray, dias: np.ndarray) -> dict[str, np.ndarray]:
-    """Con los `dias` de entrenamiento: z propia, lo que dicen sólo las otras campañas, y la mezcla de lo propio y la red."""
-    Y, X, a = M.Y[:, dias], Z[dias], M.ses[dias] // 10000; z = medir(Y, X); q = vecinas(z, Y, X, M); w = pesos(Y, X, a, M); red = q @ w; ok = np.isfinite(z); e = lambda x: x / max(float(np.std(x[ok])), 1e-9) if ok.any() else x
-    return {"propia": z, "ajena": q[..., 1:5] @ w[1:5], "mezcla": e(np.nan_to_num(z)) + e(red), "pesos": w}
-
-
-def _corte(x: tuple[Memoria, np.ndarray, str, int]) -> list[tuple[str, str, int, float, list[float]]]:
-    M, Z, c, corrido = x; Z = np.roll(Z, corrido, axis=0); m = CORTES[c](M.ses // 10000); p = predecir(M, Z, m); z = medir(M.Y[:, ~m], Z[~m]); out = []
-    for k in ("propia", "ajena", "mezcla"):
-        ok = np.isfinite(p["propia"]) & np.isfinite(z); a, b = p[k][ok], z[ok]; o = np.argsort(-np.abs(a)); n = len(a); s = (np.sign(a) * b)[o]
-        out.append((k, c, corrido, float(np.corrcoef(a, b)[0, 1]), [float((s[int(i * n):int(j * n)] > 0).mean()) for i, j in ((0, .02), (.02, .10), (.10, .30), (.30, 1))]))
+        a = np.isin(anios, np.random.default_rng(s).permutation(u)[::2]); za, zb = medir(Y[:, a], Z[a]), medir(Y[:, ~a], Z[~a])
+        out += [(vecinas(za, Y[:, a], Z[a], M), za, zb), (vecinas(zb, Y[:, ~a], Z[~a], M), zb, za)]
     return out
 
 
-def examen(M: Memoria, Z: np.ndarray, gemelos: int, procesos: int = 4) -> dict[str, object]:
-    """Predice años no vistos en tres cortes y compara contra `gemelos` corridos entre 60 y n − 60 sesiones. Aprueba si la mezcla supera al 95 % en promedio y es positiva en los tres."""
-    k = np.random.default_rng(20261226).choice(np.arange(60, len(Z) - 60), gemelos, replace=False); T = [(M, Z, c, int(g)) for g in (0, *k) for c in CORTES]
-    with ProcessPoolExecutor(procesos) as ex: R = [y for r in ex.map(_corte, T, chunksize=3) for y in r]
+def pesos(H: list[tuple[np.ndarray, np.ndarray, np.ndarray]]) -> np.ndarray:
+    """Cuánto creerle a cada vecindad: la que mejor anticipa la otra mitad de los años, dentro del entrenamiento."""
+    n = len(VECINDADES); G, h = np.zeros((n, n)), np.zeros(n)
+    for q, x, w in H: ok = np.isfinite(x) & np.isfinite(w); G += q[ok].T @ q[ok]; h += q[ok].T @ w[ok]
+    return np.linalg.solve(G + np.eye(n) * (np.trace(G) / n * .05 + 1e-9), h)
+
+
+def _mezcla(z: np.ndarray, red: np.ndarray, rango: int = 0) -> np.ndarray:
+    """Lo propio más la red, en partes iguales. Con `rango` se queda sólo con esa cantidad de ejes comunes a todas las estrategias."""
+    ok = np.isfinite(z); e = lambda x: x / max(float(np.std(x[ok])), 1e-9) if ok.any() else x; A = np.where(ok, e(np.nan_to_num(z)) + e(red), 0.)
+    if not rango: return A
+    U, s, V = np.linalg.svd(A, full_matrices=False); return (U[:, :rango] * s[:rango]) @ V[:rango]
+
+
+def predecir(M: Memoria, Z: np.ndarray, dias: np.ndarray, rangos: tuple[int, ...] = (0, 2, 4, 8, 16)) -> dict[str, np.ndarray]:
+    """Con los `dias` de entrenamiento: z propia, lo que dicen sólo las otras campañas, la mezcla, y la misma resumida en pocos ejes (cuántos lo eligen las mitades del entrenamiento)."""
+    Y, X, a = M.Y[:, dias], Z[dias], M.ses[dias] // 10000; z = medir(Y, X); q = vecinas(z, Y, X, M); H = _mitades(Y, X, a, M, 6); w = pesos(H); nota = np.zeros(len(rangos))
+    for t, x, y in H[:4]:
+        ok = np.isfinite(x) & np.isfinite(y)
+        if ok.sum() > 50: nota += [np.corrcoef(_mezcla(x, t @ w, r)[ok], y[ok])[0, 1] for r in rangos]
+    r = rangos[int(np.nan_to_num(nota).argmax())]; return {"propia": z, "ajena": q[..., 1:5] @ w[1:5], "mezcla": _mezcla(z, q @ w), "resumida": _mezcla(z, q @ w, r), "pesos": w, "rango": np.array(r)}
+
+
+CAPAS = ("propia", "ajena", "mezcla", "resumida")
+
+
+def _corte(x: tuple[Memoria, np.ndarray, str, int, np.ndarray, np.ndarray]) -> list[tuple[str, str, int, float, list[float]]]:
+    M, Z, c, corrido, afuera, fam = x; Z = np.roll(Z, corrido, axis=0); m = CORTES[c](M.ses // 10000); p = predecir(M, Z, m); z = medir(M.Y[:, ~m], Z[~m]); ok = np.isfinite(p["propia"]) & np.isfinite(z); out = []
+    def pon(n: str, k: str, f: np.ndarray) -> None:          # por familia se mide sin restar la media: si todos sus estados empujan igual, eso también es saber
+        a, b = p[k][f], z[f]
+        if len(a) < 50: return
+        o = np.argsort(-np.abs(a)); t = len(a); s = (np.sign(a) * b)[o]
+        v = a @ b / max(float(np.sqrt((a @ a) * (b @ b))), 1e-9) if n.startswith("familia ") else np.corrcoef(a, b)[0, 1]; out.append((n, c, corrido, float(v), [float((s[int(i * t):int(j * t)] > 0).mean()) for i, j in ((0, .02), (.02, .10), (.10, .30), (.30, 1))]))
+    for k in CAPAS: pon(k, k, ok & ~afuera[:, None])
+    if afuera.any(): pon("curadas", "resumida", ok & afuera[:, None])
+    for f in np.unique(fam): pon("familia " + f, "resumida", ok & ~afuera[:, None] & (fam == f)[None])
+    return out
+
+
+def examen(M: Memoria, Z: np.ndarray, gemelos: int, procesos: int = 4, afuera: np.ndarray | None = None, familias: list[str] | None = None) -> dict[str, object]:
+    """Predice años no vistos en tres cortes y compara contra `gemelos` corridos entre 60 y n − 60 sesiones. Aprueba si la red resumida supera al 95 % en promedio y es positiva en los tres.
+    `afuera` marca estrategias que se examinan aparte; `familias`, la razón de cada estado, para saber de qué temas aprende y de cuáles no."""
+    af = np.zeros(len(M.Y), bool) if afuera is None else afuera; fa = np.array([] if familias is None else familias); k = np.random.default_rng(20261226).choice(np.arange(60, len(Z) - 60), gemelos, replace=False)
+    with ProcessPoolExecutor(procesos) as ex: R = [y for r in ex.map(_corte, [(M, Z, c, int(g), af, fa) for g in (0, *k) for c in CORTES], chunksize=3) for y in r]
     d = {}
-    for q in ("propia", "ajena", "mezcla"):
-        real = {c: v for a, c, g, v, _ in R if a == q and g == 0}; f = np.array([np.mean([v for a, _, h, v, _ in R if a == q and h == g]) for g in k]); m = float(np.mean(list(real.values())))
+    for q in dict.fromkeys(a for a, *_ in R):
+        real = {c: v for a, c, g, v, _ in R if a == q and g == 0}; f = np.array([np.mean([v for a, _, h, v, _ in R if a == q and h == g] or [0.]) for g in k]); m = float(np.mean(list(real.values()) or [0.]))
         d[q] = dict(correlacion=round(m, 4), por_corte={c: round(v, 4) for c, v in real.items()}, gemelos_95=round(float(np.quantile(f, .95)), 4), gemelos_max=round(float(f.max()), 4), le_gana_a=round(float((f < m).mean()), 3))
-    ac = np.mean([s for a, _, g, _, s in R if a == "mezcla" and g == 0], 0); x = d["mezcla"]
-    return dict(**d, gemelos=gemelos, acierta_el_signo=dict(zip(("2 % más fuerte", "2 a 10 %", "10 a 30 %", "resto"), [round(float(v), 3) for v in ac])), aprueba=bool(x["correlacion"] > x["gemelos_95"] and min(x["por_corte"].values()) > 0))
+    ac = np.mean([s for a, _, g, _, s in R if a == "resumida" and g == 0], 0); x = d["resumida"]; pasa = lambda v: bool(v["correlacion"] > v["gemelos_95"] and min(v["por_corte"].values()) > 0)
+    return dict(**{q: v for q, v in d.items() if not q.startswith("familia ")}, familias={q[8:]: {**v, "sabe": pasa(v)} for q, v in d.items() if q.startswith("familia ")}, gemelos=gemelos, acierta_el_signo=dict(zip(("2 % más fuerte", "2 a 10 %", "10 a 30 %", "resto"), [round(float(v), 3) for v in ac])), aprueba=pasa(x))
 
 
 def elegir(p: np.ndarray, Y: np.ndarray, Z: np.ndarray, minimo: float = .15) -> tuple[np.ndarray, np.ndarray]:
@@ -80,7 +105,7 @@ def _filtros(x: tuple[Memoria, np.ndarray, int]) -> pd.DataFrame:
     """Elige el filtro con una mitad de los años y lo mide en la otra, en los dos sentidos. Todo en bruto y en desvíos por operación."""
     M, Z, g = x; Z = np.roll(Z, g, axis=0); par = M.ses // 10000 % 2 == 0; L = []
     for m in (par, ~par):
-        k, l = elegir(predecir(M, Z, m)["mezcla"], M.Y[:, m], Z[m]); Y, X = M.Y[:, ~m], Z[~m]
+        k, l = elegir(predecir(M, Z, m)["resumida"], M.Y[:, m], Z[m]); Y, X = M.Y[:, ~m], Z[~m]
         with np.errstate(all="ignore"):
             on = np.where(l[:, None] > 0, X[:, k].T > 0, X[:, k].T <= 0) & np.isfinite(Y); n = on.sum(1); L.append(pd.DataFrame(dict(estado=k, lado=l, dias=n, antes=np.nanmean(Y, 1), despues=np.where(on, Y, 0).sum(1) / np.maximum(n, 1), entrena=np.nanmean(M.Y[:, m], 1))))
     return pd.concat(L, keys=("elige pares", "elige impares"), names=["corte", "i"]).reset_index()
@@ -92,7 +117,7 @@ def sugerir(M: Memoria, Z: np.ndarray, nombres: list[str], gemelos: int, proceso
     with ProcessPoolExecutor(procesos) as ex: D = list(ex.map(_filtros, [(M, Z, int(g)) for g in (0, *G)]))
     def media(d: pd.DataFrame) -> float:
         d = d[(d.entrena > .03) & (d.dias >= 30)]; return float((d.despues - d.antes).groupby(M.campana[d.i]).mean().mean())
-    v = [media(d) for d in D]; d = D[0]; w = d.pivot(index="i", columns="corte", values=["antes", "despues", "dias", "estado", "lado"]); K, L = elegir(predecir(M, Z, np.ones(len(Z), bool))["mezcla"], M.Y, Z); out = []
+    v = [media(d) for d in D]; d = D[0]; w = d.pivot(index="i", columns="corte", values=["antes", "despues", "dias", "estado", "lado"]); K, L = elegir(predecir(M, Z, np.ones(len(Z), bool))["resumida"], M.Y, Z); out = []
     for i in w.index:
         a, b = w.loc[i, "antes"].mean(), w.loc[i, "despues"]
         if w.loc[i, "dias"].min() >= 30 and b.min() > 0 and b.mean() > a > 0: out.append(dict(campana=M.campana[i], regla=M.regla[i], mercado=M.mercado[i], filtro=("sólo con " if L[i] > 0 else "nunca con ") + nombres[K[i]], bruto_sin=round(float(a), 3), bruto_con=round(float(b.mean()), 3), peor_mitad=round(float(b.min()), 3), dias=int(w.loc[i, "dias"].sum())))
@@ -140,8 +165,8 @@ def actualizar(raiz: Path, forzar: bool = False) -> dict[str, object]:
     d = raiz / "docs/sinapsis"; e = d / "ESTADO.json"; M, h, _ = ME.cargar(raiz); antes = json.loads(e.read_text(encoding="utf-8")) if e.exists() else {}
     if antes.get("huella") == h and not forzar: return {**antes, "nuevo": False}
     Zt, fam = NE.cargar(raiz); i = np.isin(M.ses, Zt.index); M = Memoria(M.Y[:, i], M.ses[i], M.campana, M.regla, M.mercado, M.clase); Z = Zt.loc[M.ses].to_numpy(np.float64); g = int(json.loads((raiz / "config/sinapsis.json").read_text(encoding="utf-8"))["gemelos"])
-    x = examen(M, Z, g); s, u = sugerir(M, Z, list(Zt), g); E = ejes(M, Z, list(Zt), fam); cl = examen_clima(M, Z, 2 * g); d.mkdir(parents=True, exist_ok=True); prende = bool(x["aprueba"])
-    r = dict(huella=h, estrategias=len(M.Y), campanas=int(len(set(M.campana))), estados=len(fam), sesiones=len(M.ses), prendida=prende, filtros_pasan=bool(u["mejora"] > u["gemelos_95"]), examen=x, clima=cl, filtros=u, sugerencias=len(s) if prende and u["mejora"] > u["gemelos_95"] else 0, campanas_nuevas=sorted(set(map(str, M.campana)) - set(antes.get("lista_campanas", []))) if antes else [], lista_campanas=sorted(set(map(str, M.campana))))
+    C = ME.curadas(raiz, M.ses); T = ME.unir(M, C); x = examen(T, Z, g, afuera=np.arange(len(T.Y)) >= len(M.Y), familias=[fam[k] for k in Zt]); s, u = sugerir(M, Z, list(Zt), g); E = ejes(M, Z, list(Zt), fam); cl = examen_clima(M, Z, 2 * g); d.mkdir(parents=True, exist_ok=True); prende = bool(x["aprueba"])
+    r = dict(huella=h, estrategias=len(M.Y), curadas=len(C.Y), campanas=int(len(set(M.campana))), estados=len(fam), sesiones=len(M.ses), prendida=prende, filtros_pasan=bool(u["mejora"] > u["gemelos_95"]), examen=x, clima=cl, filtros=u, sugerencias=len(s) if prende and u["mejora"] > u["gemelos_95"] else 0, campanas_nuevas=sorted(set(map(str, M.campana)) - set(antes.get("lista_campanas", []))) if antes else [], lista_campanas=sorted(set(map(str, M.campana))))
     e.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); (s if r["sugerencias"] else s.iloc[:0]).to_csv(d / "SUGERENCIAS.csv", index=False, lineterminator="\n"); E.to_csv(d / "EJES.csv", index=False, lineterminator="\n")
     return {**r, "nuevo": True}
 
@@ -150,7 +175,9 @@ def texto(r: dict[str, object], raiz: Path, tope: int = 8) -> str:
     """Lo que aprendió, en pocas líneas. Lo que no aprueba su examen no se muestra como recomendación."""
     x, c, u = r["examen"], r["clima"], r["filtros"]; si = lambda b: "APRUEBA" if b else "NO PASA"
     L = [f"SINAPSIS: {r['estrategias']} estrategias de {r['campanas']} campañas × {r['estados']} estados, {r['sesiones']} sesiones (DESC, en bruto)." + (" Aprendió recién." if r["nuevo"] else " Sin corridas nuevas."),
-         f"  Conexiones {si(x['aprueba'])}: correlación {x['mezcla']['correlacion']:.3f} con años no vistos (gemelos falsos hasta {x['mezcla']['gemelos_max']:.3f}); las más fuertes aciertan el signo {x['acierta_el_signo']['2 % más fuerte']:.0%}.",
+         f"  Conexiones {si(x['aprueba'])}: correlación {x['resumida']['correlacion']:.3f} con años no vistos (gemelos falsos hasta {x['resumida']['gemelos_max']:.3f}); las más fuertes aciertan el signo {x['acierta_el_signo']['2 % más fuerte']:.0%}.",
+         f"  En las {r['curadas']} estrategias auditadas, examinadas aparte: {x['curadas']['correlacion']:.3f} (gemelos hasta {x['curadas']['gemelos_max']:.3f}).",
+         "  Sabe de: " + ", ".join(f"{k} {v['correlacion']:.2f}" for k, v in sorted(x["familias"].items(), key=lambda t: -t[1]["correlacion"]) if v["sabe"]) + ". Sin prueba de que sepa de: " + ", ".join(k for k, v in x["familias"].items() if not v["sabe"]) + ".",
          f"  Clima de índices {si(c['aprueba'])}: por operación, {c['bueno']:+.3f} desvíos en el tercio bueno y {c['malo']:+.3f} en el malo, en campañas y años no vistos.",
          f"  Un filtro por estrategia {si(r['filtros_pasan'])}: mejora {u['mejora']:+.4f} contra {u['gemelos_95']:+.4f} que logra el azar."]
     if r["campanas_nuevas"]: L.append("  Campañas nuevas: " + ", ".join(r["campanas_nuevas"]))

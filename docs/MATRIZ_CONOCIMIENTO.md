@@ -73,7 +73,7 @@ Detalle: `docs/research/matriz_examen_20261222/EXPLORACION.md` y `docs/research/
 | Libro de razones económicas (parejas) en índices de EE. UU. | **Pasa:** elegidas hacia adelante, Sharpe neto 0,46–0,77 contra 0,05–0,40 del mejor placebo; el mecanismo es caída con miedo caro | regla PÁNICO en seguimiento; ver `docs/research/libro_de_razones_20261223/EXPLORACION.md` |
 | Libro de razones en las otras clases | **No pasa** | no repetir con las mismas razones |
 | Sugeridor de factores por firma de la regla (985 filas × 33 factores) | **Pasa por poco** para ordenar pruebas: +0,005 de bruto contra −0,003 del placebo, en los dos sentidos. Como estrategia **no pasa** | `matriz --sugerir`; ver `docs/research/factores_transferibles_20261223/EXPLORACION.md` |
-| Red estrategia × estado (`edgelab sinapsis`, en bruto) | **Pasa:** correlación 0,130 contra 0,066 del mejor gemelo; el clima común de los índices también pasa, modesto. Elegir un filtro por estrategia **no pasa** | decidir dónde buscar; ver `docs/SINAPSIS.md` |
+| Red estrategia × estado (`edgelab sinapsis`, en bruto) | **Pasa:** correlación 0,139 contra 0,084 del mejor gemelo; sabe sobre todo de miedo y tendencia. El clima común de los índices pasa en bruto, pero en neto y en cuentas prop **no le gana al azar**. Elegir un filtro por estrategia **no pasa** | decidir dónde buscar; ver `docs/SINAPSIS.md` |
 | Cobertura | Sin examinar | — |
 
 **Corrección:** la primera versión mezclaba las corridas de control de la fábrica SQX y un placebo de H3 con estrategias reales. Se sacaron y se repitió el examen: las conclusiones no cambian.

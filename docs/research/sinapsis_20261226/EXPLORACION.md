@@ -22,7 +22,25 @@ La red parecía anticipar las 811 reglas que nunca había visto (0,043 contra 0,
 ## Qué muestra
 Las estrategias intradía de índices rinden más después de caídas (S&P bajo su precio de hace 200 días, Alemania y Japón débiles, crédito débil) y menos cuando la volatilidad de 9 días está baja contra la de 30, o en días de la Fed. Es la misma causa que PÁNICO, vista en 22 campañas; no es un edge nuevo.
 
+## Segunda vuelta (mismo día)
+Correlación con años no vistos, promedio de los tres cortes. Base: 0,130.
+
+| Cambio | Resultado | Queda |
+|---|---|---|
+| Resumir todo en 2 a 16 ejes comunes, elegidos dentro del entrenamiento | 0,139 en la memoria (empata en el corte hasta 2018 → desde 2019); en las 51 auditadas, de 0,105 a 0,124 | **Sí, mejora chica** |
+| Vecinas por la firma de cada regla (cómo le va según se mueve su mercado) | 0,124; en reglas nuevas −0,008 | No |
+| Sumar a la memoria las auditadas o las 811 mecánicas | 0,130 y 0,124 | No |
+| Estados nuevos: opciones (skew, put/call, prima del QQQ) y anuncios macro | 0,129; opciones 0,051 y anuncios 0,076, los dos con un corte negativo | No |
+| Un peso por familia de estados | baja de 0,119 a 0,097 | No |
+| Quitar lo que explican miedo, tendencia e índices y aprender del resto | −0,004 y 0,013: no queda nada | No |
+| Filtro por estrategia con la red resumida | +0,001 contra +0,019 del azar | No |
+| Usar el clima en neto y en una cuenta prop | no le gana al azar (`docs/research/clima_en_props_20261226/`) | No |
+
+**Lo que enseña:** la red sabe casi todo por miedo y tendencia, algo por crédito y tasas, y no hay prueba de que sepa de calendario ni del precio de la víspera. Cambiar el algoritmo mueve poco: falta información que no sea miedo.
+
+**51 auditadas:** se examinan aparte, pero salieron del mismo repo y se eligieron en DESC; no son una prueba independiente del todo.
+
 ## Qué sigue
-Usar el clima al diseñar: medir las próximas ideas de índices por separado en clima bueno y malo. `REGLAS_NUEVAS.csv` y `FICHAS_MEDIDAS.jsonl` evitan repetir las 60 fichas.
+Datos que no sean miedo: posiciones de operadores (COT, sólo en la máquina de Nico) y flujo de órdenes. No repetir algoritmos sobre los mismos estados. `REGLAS_NUEVAS.csv` y `FICHAS_MEDIDAS.jsonl` evitan repetir las 60 fichas.
 
 Rehacer: `python -m edgelab sinapsis --forzar` y `reglas_nuevas.py`. Las dos primeras filas y la del tamaño se midieron con programas descartables que no se guardaron.

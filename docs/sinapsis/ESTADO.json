@@ -1,6 +1,7 @@
 {
  "huella": "9e141b12ebe5c269",
  "estrategias": 472,
+ "curadas": 51,
  "campanas": 29,
  "estados": 166,
  "sesiones": 3024,
@@ -19,33 +20,129 @@
    "le_gana_a": 1.0
   },
   "ajena": {
-   "correlacion": 0.1126,
+   "correlacion": 0.1122,
    "por_corte": {
-    "pares → impares": 0.1409,
-    "impares → pares": 0.124,
-    "hasta 2018 → desde 2019": 0.0729
+    "pares → impares": 0.1419,
+    "impares → pares": 0.1267,
+    "hasta 2018 → desde 2019": 0.0679
    },
-   "gemelos_95": 0.0427,
-   "gemelos_max": 0.0884,
+   "gemelos_95": 0.0404,
+   "gemelos_max": 0.0908,
    "le_gana_a": 1.0
   },
   "mezcla": {
-   "correlacion": 0.1301,
+   "correlacion": 0.1299,
    "por_corte": {
-    "pares → impares": 0.1504,
-    "impares → pares": 0.1377,
-    "hasta 2018 → desde 2019": 0.1023
+    "pares → impares": 0.1512,
+    "impares → pares": 0.1387,
+    "hasta 2018 → desde 2019": 0.0997
    },
    "gemelos_95": 0.0604,
-   "gemelos_max": 0.0655,
+   "gemelos_max": 0.0632,
    "le_gana_a": 1.0
+  },
+  "resumida": {
+   "correlacion": 0.1394,
+   "por_corte": {
+    "pares → impares": 0.1651,
+    "impares → pares": 0.154,
+    "hasta 2018 → desde 2019": 0.099
+   },
+   "gemelos_95": 0.0634,
+   "gemelos_max": 0.0835,
+   "le_gana_a": 1.0
+  },
+  "curadas": {
+   "correlacion": 0.1244,
+   "por_corte": {
+    "pares → impares": 0.078,
+    "impares → pares": 0.0846,
+    "hasta 2018 → desde 2019": 0.2107
+   },
+   "gemelos_95": 0.0383,
+   "gemelos_max": 0.0546,
+   "le_gana_a": 1.0
+  },
+  "familias": {
+   "CALENDARIO": {
+    "correlacion": -0.0655,
+    "por_corte": {
+     "pares → impares": -0.0675,
+     "impares → pares": -0.0262,
+     "hasta 2018 → desde 2019": -0.1027
+    },
+    "gemelos_95": 0.0671,
+    "gemelos_max": 0.1823,
+    "le_gana_a": 0.167,
+    "sabe": false
+   },
+   "CREDITO": {
+    "correlacion": 0.1349,
+    "por_corte": {
+     "pares → impares": 0.1568,
+     "impares → pares": 0.167,
+     "hasta 2018 → desde 2019": 0.0808
+    },
+    "gemelos_95": 0.0443,
+    "gemelos_max": 0.0817,
+    "le_gana_a": 1.0,
+    "sabe": true
+   },
+   "MIEDO": {
+    "correlacion": 0.2365,
+    "por_corte": {
+     "pares → impares": 0.3058,
+     "impares → pares": 0.176,
+     "hasta 2018 → desde 2019": 0.2277
+    },
+    "gemelos_95": 0.2217,
+    "gemelos_max": 0.2302,
+    "le_gana_a": 1.0,
+    "sabe": true
+   },
+   "PRECIO": {
+    "correlacion": 0.0102,
+    "por_corte": {
+     "pares → impares": 0.0076,
+     "impares → pares": -0.0197,
+     "hasta 2018 → desde 2019": 0.0427
+    },
+    "gemelos_95": 0.1113,
+    "gemelos_max": 0.1222,
+    "le_gana_a": 0.708,
+    "sabe": false
+   },
+   "TASAS_DOLAR": {
+    "correlacion": 0.1026,
+    "por_corte": {
+     "pares → impares": 0.1211,
+     "impares → pares": 0.1303,
+     "hasta 2018 → desde 2019": 0.0564
+    },
+    "gemelos_95": 0.0785,
+    "gemelos_max": 0.1226,
+    "le_gana_a": 0.958,
+    "sabe": true
+   },
+   "TENDENCIA": {
+    "correlacion": 0.2169,
+    "por_corte": {
+     "pares → impares": 0.2558,
+     "impares → pares": 0.2772,
+     "hasta 2018 → desde 2019": 0.1177
+    },
+    "gemelos_95": 0.0653,
+    "gemelos_max": 0.0658,
+    "le_gana_a": 1.0,
+    "sabe": true
+   }
   },
   "gemelos": 24,
   "acierta_el_signo": {
-   "2 % más fuerte": 0.661,
-   "2 a 10 %": 0.605,
-   "10 a 30 %": 0.561,
-   "resto": 0.519
+   "2 % más fuerte": 0.682,
+   "2 a 10 %": 0.63,
+   "10 a 30 %": 0.558,
+   "resto": 0.516
   },
   "aprueba": true
  },
@@ -68,9 +165,9 @@
   "aprueba": true
  },
  "filtros": {
-  "mejora": 0.0192,
-  "gemelos_95": 0.0271,
-  "le_gana_a": 0.917
+  "mejora": 0.0012,
+  "gemelos_95": 0.0189,
+  "le_gana_a": 0.417
  },
  "sugerencias": 0,
  "campanas_nuevas": [],

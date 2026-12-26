@@ -14,7 +14,7 @@ def _mundo(efecto: float, semilla: int = 0) -> tuple[ME.Memoria, np.ndarray]:
 def test_encuentra_lo_plantado_y_rechaza_el_ruido():
     M, Z = _mundo(.25); x = RE.examen(M, Z, 6, 2); assert x["aprueba"] and x["mezcla"]["correlacion"] > x["propia"]["correlacion"]
     c = RE.examen_clima(M, Z, 6, 2); assert c["aprueba"] and c["bueno"] > c["malo"]
-    M, Z = _mundo(0.); assert abs(RE.examen(M, Z, 6, 2)["mezcla"]["correlacion"]) < .05
+    M, Z = _mundo(0.); x = RE.examen(M, Z, 6, 2); assert abs(x["mezcla"]["correlacion"]) < .05 and abs(x["resumida"]["correlacion"]) < .06
 
 
 def test_la_prediccion_no_toca_los_dias_de_prueba():
@@ -39,3 +39,7 @@ def test_no_entra_nada_fuera_de_desc(tmp_path):
 
 def test_puesto_solo_mira_atras():
     x = pd.Series(np.random.default_rng(1).normal(size=400)); y = x.copy(); y[300:] = 50.; pd.testing.assert_series_equal(NE.puesto(x)[:300], NE.puesto(y)[:300])
+
+
+def test_sabe_de_la_familia_plantada_y_examina_aparte_las_de_afuera():
+    M, Z = _mundo(.25); af = np.arange(48) >= 42; x = RE.examen(M, Z, 6, 2, af, ["si"] * 4 + ["no"] * 20); assert x["familias"]["si"]["correlacion"] > .2 and "curadas" in x and x["resumida"]["correlacion"] > x["mezcla"]["correlacion"]

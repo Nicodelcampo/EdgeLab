@@ -700,10 +700,10 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Comparar el cierre diario contra otra fuente antes de usar un índice de HistData.
   - Evidencia: `docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`
 - **Clima común de las estrategias intradía de índices (`edgelab sinapsis`)** (`F-CLIMA-COMUN-INDICES`, 2026-12-26, SINAPSIS_20261226)
-  - Efecto: Bruto por operación: +0,093 desvíos en el tercio bueno, +0,037 en el malo, en campañas y años no vistos
+  - Efecto: Bruto: +0,093 desvíos en el tercio bueno, +0,037 en el malo. En neto y en cuentas prop no le gana al azar
   - Dónde: 22 campañas, DESC
-  - Siguiente: Medir ideas nuevas en clima bueno y malo
-  - Evidencia: `docs/research/sinapsis_20261226/EXPLORACION.md`
+  - Siguiente: Sólo para saber dónde buscar
+  - Evidencia: `docs/research/clima_en_props_20261226/EXPLORACION.md`
 - **Cuántas pruebas reservar por cada cuenta simultánea antes de parar** (`F-ROTACION-RESERVA-POR-CUENTA`, 2026-12-25, CANON_CUENTAS_20261225)
   - Efecto: A mitad de ventaja la chance de perder a 12 meses baja de 0,77 (1 prueba) a 0,36 (5); de 6 a 8 suma unos 90 USD y después nada. Pasar de 1 a 2 micros la sube de 0,40 a 0,78. Réplica aparte: 1.291 USD y 0,40 contra 1.164 y 0,39
   - Dónde: Lucid Flex 50K con T+R+Z, DESC
