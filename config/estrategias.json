@@ -553,6 +553,10 @@
    "idea": "Los importadores japoneses compran dólares en el fix de Tokio; después el yen se recupera.",
    "ficha": {
     "senal": "PAGO_JAPON",
+    "parametros": {
+     "bancos": true
+    },
+    "stop_atr": 0.5,
     "mercados": [
      "6J"
     ],
@@ -565,11 +569,12 @@
     "costo": "hora"
    },
    "publicado": {
-    "neto": 0.084,
-    "fuente": "docs/research/yen_6j_real_20261226"
+    "neto": 0.184,
+    "fuente": "docs/research/yen_mejorar_20261226"
    },
    "cuidados": [
-    "Desde 2020 rinde menos (+0,065 neto, t 1,6) y unos 39 USD por contrato: necesita varias patas al lado."
+    "La R es el stop: medio rango medio de 20 sesiones. +0,184 R son +0,092 rangos.",
+    "Desde 2020 rinde menos (+0,072 rangos netos): necesita varias patas al lado."
    ]
   },
   {

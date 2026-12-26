@@ -20,6 +20,7 @@ import pandas as pd
 
 from edgelab.calendario_fomc import anuncios, sesiones_pre_fomc
 from edgelab.research import catalogo_condiciones as CC
+from edgelab.sdk import calendario_japon as CJ
 from edgelab.sdk import cot as COT
 from edgelab.sdk import opciones_qqq as OQ
 from edgelab import noticias
@@ -595,8 +596,10 @@ def minuto_en_zona(M: Mercado, hhmm: str, zona: str) -> np.ndarray:
     return out
 
 
-def pago_japon(M: Mercado, dia: int = 25):
-    """Día de pago de los importadores japoneses: el `dia` del mes (o el hábil anterior) y el último hábil, en fecha de Tokio, que es la de la sesión."""
+def pago_japon(M: Mercado, dia: int = 25, bancos: bool = False):
+    """Día de pago de los importadores japoneses: el `dia` del mes (o el hábil anterior) y el último hábil, en fecha de Tokio, que es la de la sesión.
+    `bancos`: hábil según los feriados bancarios de Japón; sin eso, de lunes a viernes y el calendario de EE. UU."""
+    if bancos: return _r(np.isin(M.ses, list(CJ.dias_de_pago(int(M.ses[0]) // 10000, int(M.ses[-1]) // 10000, dia))), np.ones(len(M.ses), bool))
     _, b = _posicion_en_el_mes(M); t = pd.to_datetime(M.ses.astype(str)); paga = np.zeros(len(t), bool)
     for y, m in sorted(set(zip(t.year, t.month))):
         d = pd.Timestamp(year=y, month=m, day=dia); paga |= np.asarray(t == d - pd.Timedelta(days=max(d.dayofweek - 4, 0)))

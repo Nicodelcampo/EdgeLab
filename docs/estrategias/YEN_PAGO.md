@@ -7,22 +7,23 @@ Los importadores japoneses compran dólares en el fix de Tokio; después el yen 
 ## La regla
 
 - **Mercados:** 6J, con el costo de 6J.
-- **Señal `PAGO_JAPON`:** Día de pago de los importadores japoneses: el `dia` del mes (o el hábil anterior) y el último hábil, en fecha de Tokio, que es la de la sesión. Parámetros: dia = 25.
+- **Señal `PAGO_JAPON`:** Día de pago de los importadores japoneses: el `dia` del mes (o el hábil anterior) y el último hábil, en fecha de Tokio, que es la de la sesión. `bancos`: hábil según los feriados bancarios de Japón; sin eso, de lunes a viernes y el calendario de EE. UU. Parámetros: dia = 25, bancos = True.
 - **Unidad (U):** media de las 20 sesiones previas del rango verdadero de la sesión completa (18:00 a 16:59, contando el cierre anterior). Se reinicia después de un hueco de más de 5 días.
 - **Entrada:** a mercado a las 09:55 de Asia/Tokyo.
 - **Salida:** a mercado a las 02:00 NY.
-- **Stop:** no lleva.
+- **Stop:** 0.5 U desde la entrada; con hueco sale en la apertura.
 - **No se opera** la sesión con cambio de contrato, la siguiente, ni la que viene después de un hueco de datos.
 
-## Lo que da en DESC (R por operación; 1 R = una U)
+## Lo que da en DESC (R por operación; 1 R = la distancia al stop)
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 221 | 1.5 | +0.116 | 0.033 | +0.084 | +0.084 | 3.3 | +0.089 / +0.079 | +0.074 | +0.040 | +0.068 | +0.067 | 0.003 |
+| 224 | 1.5 | +0.250 | 0.065 | +0.184 | +0.184 | 3.9 | +0.196 / +0.174 | +0.156 | +0.095 | +0.153 | +0.151 | 0.003 |
 
 ## Fallas y cuidados
 
-- Desde 2020 rinde menos (+0,065 neto, t 1,6) y unos 39 USD por contrato: necesita varias patas al lado.
+- La R es el stop: medio rango medio de 20 sesiones. +0,184 R son +0,092 rangos.
+- Desde 2020 rinde menos (+0,072 rangos netos): necesita varias patas al lado.
 
 ## Para pasarla a NT8
 

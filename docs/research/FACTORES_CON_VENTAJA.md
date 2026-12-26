@@ -24,11 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ, YM, RTY
   - Siguiente: No buscar entradas ni stops: 153 sin mejora
   - Evidencia: `docs/research/ibs_miedo_noche_arriba_20261226/EXPLORACION.md`
-- **Comprar 6J a las 09:55 de Tokio el día 25 (o el hábil anterior) y el último hábil del mes, y salir a las 02:00 de Nueva York** (`F-YEN-PAGO-6J-REAL`, 2026-12-26, YEN_6J_REAL_20261226)
-  - Efecto: Neto +0,084 ATR (t 3,3) en 221 operaciones, 1,6 por mes; desde 2020 +0,065 (t 1,6) y 39 USD por contrato. Los demás días a la misma hora −0,008. Igual que el contado los mismos días (correlación 0,998): valida precio y costo, no es otra prueba de la idea. No se parece a las otras familias
+- **Comprar 6J a las 09:55 de Tokio el 25 y el último hábil del mes según los feriados bancarios de Japón, salir 02:00 de Nueva York, stop de 0,5 rangos** (`F-YEN-PAGO-BANCOS-Y-STOP`, 2026-12-26, YEN_MEJORAR_20261226)
+  - Efecto: Neto +0,092 rangos (t 3,9) en 224 operaciones; desde 2020 +0,072. La mejora en ganancia contra la versión simple no está probada (+0,005 por el stop, entre −0,004 y +0,017); la peor operación pasa de −1,62 a −0,57. Dólar previo, volatilidad, otras horas y otros días de pago no ayudan
   - Dónde: 6J de NT8, DESC 2006-2026; REP y HOLDOUT sin leer
-  - Siguiente: Pata chica de una canasta. Para confirmarla: REP y HOLDOUT juntos (potencia 94 % entera, 55 % a la mitad), decide Nico
-  - Evidencia: `docs/research/yen_6j_real_20261226/EXPLORACION.md`, `docs/research/futuros_flujos_hora_fija_20261225/EXPLORACION.md`
+  - Siguiente: Congelada en FICHA.json. REP: potencia 76 % entera y 26 % a la mitad; el mínimo de 4 operaciones por mes la frena y decide Nico
+  - Evidencia: `docs/research/yen_mejorar_20261226/EXPLORACION.md`, `docs/research/yen_6j_real_20261226/EXPLORACION.md`
 - **Comprar índices de 09:31 a 15:55 tras sobreventa (IBS < 0,10 o PÁNICO amplio) sólo paga si ayer cayeron más de 0,14 ATR en el cierre** (`F-REVERSION-DE-DIA-EXIGE-CAIDA-AL-CIERRE`, 2026-12-25, DEVUELVE_VS_PANICO_20261224)
   - Efecto: DESC, NQ/ES/YM/RTY: 481 ops, +0,151 ATR netos, t 2,7 por día, Sharpe mensual 0,77, 2018+ +0,136; sin los 10 mejores días +0,057. Sobreventa sin caída al cierre -0,026 (1.184 ops); caída sin sobreventa +0,028. Replicado con código independiente. La unión se armó después de ver la tabla, entre unas 340 variantes: es la mejor parte de DEVUELVE, no una pata nueva.
   - Dónde: Futuros NQ, ES, YM y RTY (M1 NT8)
@@ -1855,7 +1855,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (261)
+## NO_REPETIR (263)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1919,6 +1919,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 6J y NKD de NT8; reloj de 2020 en todos los futuros
   - Siguiente: Repetir lo de 6J y NKD de las PR 241 y 242; reexportar esas semanas de 2020
   - Evidencia: `docs/incidents/EMPALME_6J_NKD_SIN_PAUSA_2026-12-26.md`
+- **Formas del VIX como señal de la sesión siguiente: sube con el índice, cierra en un extremo, pico desarmado, tres subas o bajas, cruza 20, VIX del Nasdaq, Russell u oro contra el VIX** (`F-VIX-FORMAS-NO`, 2026-12-26, VIX_FORMAS_20261226)
+  - Efecto: Lo elegido en una mitad deja +0,012 y −0,016 en la otra; la mejor celda (t 2,9) sale por azar el 15 % de las veces. Bajar de 20 gana +0,122 pero bajar de 18 pierde −0,108. Tres subas en índices es la compra de miedo de siempre: +0,017 donde no avisaba otra
+  - Dónde: DESC 2006-2026, 14 futuros en 7 grupos
+  - Siguiente: No buscar otra señal hecha con el VIX diario en índices
+  - Evidencia: `docs/research/vix_formas_20261226/EXPLORACION.md`
+- **Seguir el rechazo del salto de apertura del Nasdaq de 10:31 a 15:55** (`F-HUECO-RECHAZADO-INFLADO`, 2026-12-26, VIX_FORMAS_20261226)
+  - Efecto: Desde 2020 +0,063 (t 1,8) con el historial entero, no +0,114; los 74 días que el corte escondía dan −0,018. EMD +0,015; hasta 2019 pierde
+  - Dónde: NQ, ES, YM, RTY y EMD, DESC
+  - Siguiente: No llevar a papel ni a la canasta
+  - Evidencia: `docs/research/vix_formas_20261226/EXPLORACION.md`, `docs/research/reglas_propias_huecos_20261225/EXPLORACION.md`
 - **Cerrar y reabrir cada día las canastas CRIPTO_COMBO, FC84 u OFI para volverlas intradía** (`F-S2I-CRIPTO-CANASTAS-CIERRE-DIARIO-NO`, 2026-12-25, S2I_CRIPTO_20261224)
   - Efecto: La señal sigue dentro del día (13,6, 11,1 y 20,6 pb brutos, le gana al placebo) pero el costo es 18-19 pb: netos -5,2, -7,4 y +1,5. Los 21 tramos menores a 24 h pierden y ninguna hora concentra la ganancia de forma estable.
   - Dónde: DESC A5 2022-2026; REP y HOLDOUT sin abrir

@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION (sólo DESC; REP y HOLDOUT sin abrir; nada confirmado)
 
+> **Corregido el 2026-12-26** (`vix_formas_20261226`): con el historial entero, `HUECO_RECHAZADO` en NQ desde 2020 baja de +0,114 a +0,063 (t 1,8). Deja de ser candidata a papel.
+
 **Respuesta: ninguna de las 12 reglas pasa la vara escrita antes de medir. No hay reemplazo para el conjunto de módulos.**
 Queda una pista para papel, `HUECO_RECHAZADO` en NQ: mañana direccional distinta de la ruptura, 4 operaciones por mes. Sólo gana desde 2020, y ese corte y el mercado se eligieron después de ver los números.
 Los huecos de reversión que compense a ORB, tarde, noche y otros mercados siguen vacíos.
