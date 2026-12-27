@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Acciones de EE. UU. de más de 10 millones por día, 2003-2026, DESC; la mejor de 128 reglas
   - Siguiente: Medir costo real y préstamo de acciones por nombre; sin eso no se confirma. REP y HOLDOUT sin leer
   - Evidencia: `docs/research/vida_de_combinaciones_20261227/EXPLORACION.md`
+- **Som y Franklin en una cuenta prop** (`SOM_FRANKLIN_EN_PROP`, 2026-12-27, pedido de Nico, exploración en DESC)
+  - Efecto: Som cerrando 15:55, un MNQ: +48 USD por día (t 2,9), sola +556 en 12 meses con 47 % de la ventaja, pero pierde 62 %; sumada a ORB_NQ −267 y a T+R+Z −618. Franklin en NQ +55 USD por día (t 2,3), sola +103 y pierde 72 %; en ES pierde.
+  - Dónde: NQ, ES; DESC desde 2018
+  - Siguiente: Som sólo en cuenta propia; Franklin no
+  - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/CUENTA_MODULOS.csv`, `docs/research/combinaciones_intradia_20261227/CANASTAS.csv`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -665,7 +670,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (129)
+## PALANCA_DE_DISENO (130)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -734,6 +739,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 652 reglas en acciones de EE. UU., 2008-2026, DESC
   - Siguiente: Ordenar candidatas con toda la historia disponible; cuantos más factores, más historia
   - Evidencia: `docs/research/vida_de_combinaciones_20261227/EXPLORACION.md`
+- **Cinco causas sumadas (ayer de ida y vuelta, abrió a favor, otros índices, últimos 45 minutos, VIX alto) en reglas que siguen el movimiento** (`PUNTAJE_DE_CAUSAS_SEGUIDORAS`, 2026-12-27, pedido de Nico, exploración en DESC)
+  - Efecto: El bruto crece por punto: +0,020 rangos antes de 2018 (t 4,5) y +0,009 desde 2018 (t 1,9). Ningún módulo de FundedSync pasa solo; T con 3 o más mejora poco dentro de T+R+Z (+37 USD, pierde 6 puntos menos). En las contrarias el puntaje va al revés.
+  - Dónde: NQ y ES, 13 reglas; DESC 2006-2026
+  - Siguiente: Usarlo para el tamaño de ORB_NQ y T, no como filtro
+  - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/PUNTAJE.csv`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1385,7 +1395,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (122)
+## EN_SEGUIMIENTO (123)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1409,6 +1419,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Siete planes, 630 combinaciones, forma de los días DESC 2018-2026
   - Siguiente: Decide Nico si compra; antes, sumar otra pata con otro motivo
   - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
+- **U1 cruzado en Lucid Flex 50K con un MNQ** (`U1_CRUZADO_EN_PROP`, 2026-12-27, pedido de Nico, exploración en DESC)
+  - Efecto: Permitido por reglas. Si queda la mitad de la ventaja, entre −37 y +215 USD en 12 meses según el peor momento de cada operación; con el 30 %, pierde. No ganaba antes de agosto de 2025. Correlación −0,09 con ORB_NQ.
+  - Dónde: NQ desde agosto de 2025
+  - Siguiente: Recuperar el peor momento de cada operación
+  - Evidencia: `docs/research/u1_cruzado_en_prop_20261227/EXPLORACION.md`, `docs/research/u1_cruzado_en_prop_20261227/CUENTAS.csv`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -2000,7 +2015,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (326)
+## NO_REPETIR (327)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2209,6 +2224,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, RTY e YM, 2006-2026, DESC
   - Siguiente: Es la misma apuesta que PÁNICO: no sumarla como regla aparte
   - Evidencia: `docs/research/bnf_desviacion_20261227/EXPLORACION.md`
+- **Doce hechos con cuatro condiciones escritas antes, en índices, metales, energía, monedas, bonos y Nikkei** (`DOCE_COMBINACIONES_CON_MOTIVO`, 2026-12-27, pedido de Nico, exploración en DESC)
+  - Efecto: Ninguna gana con 3 de 4 condiciones. Con las cuatro asoman dos en índices: miedo que afloja con apertura arriba (+0,091 rangos, t 2,4, 1 día por mes) y día fuerte a las 15:00 con cobertura obligada (+0,024, t 2,3, 5 días); ninguna sirve en la cuenta.
+  - Dónde: 16 futuros; DESC 2006-2026
+  - Siguiente: Las dos de índices, sólo como día de más tamaño
+  - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/COMBINACIONES.csv`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
