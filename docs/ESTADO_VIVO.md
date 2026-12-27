@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 128 | Palancas (`PALANCA_DE_DISENO`): 122
+- Pistas vivas (`PISTA_VIVA`): 128 | Palancas (`PALANCA_DE_DISENO`): 123
   - `F-ORO-MADRUGADA-TRAS-DIA-QUIETO` (2026-12-26): ORO_MADRUGADA sólo si el rango de ayer fue angosto
   - `F-OPCIONES-BAJO-MITAD-DE-AYER` (2026-12-26): PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices…
   - `F-RUPTURA-NQ-MESETA-DESDE-2020-POR-COSTO` (2026-12-25): La ruptura intradía del Nasdaq con contexto es una meseta desde 2020, y antes ya ganaba en…

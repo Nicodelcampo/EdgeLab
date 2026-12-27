@@ -650,7 +650,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (122)
+## PALANCA_DE_DISENO (123)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -684,6 +684,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Reglas de varios mercados con señal común
   - Siguiente: Potencia con la mitad del efecto de DESC (mediana de 14 reglas leídas afuera). Partir DESC no reemplaza otra época u otro origen de datos: la idea ya se eligió con todo DESC
   - Evidencia: `docs/research/trabado_amplitud_holdout_20261227/RESULTADO.md`, `docs/research/trabado_amplitud_holdout_20261227/ROBUSTEZ.json`, `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
+- **Costo real de entrar y salir en el ORB de NQ con contexto, medido contra las puntas con demora** (`F-ORB-NQ-EJECUCION-MEDIDA`, 2026-12-27, ORB_EJECUCION_CUENTA_20261227)
+  - Efecto: Con 0,5 s: 10,6 ticks de MNQ ida y vuelta sin comisión (error 3,7) contra 4,1 cobrados; unos 0,008 R más por operación. Con 5 s, 15 ticks. El spread es 1,8; lo demás es el precio que sigue de largo, sobre todo hasta las 10:00
+  - Dónde: NQ y MNQ, DESC, agosto 2025 a julio 2026, 160 operaciones
+  - Siguiente: Sumar 4 a 8 ticks al costo de rupturas a mercado en la apertura; medir la demora de la plataforma real
+  - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1335,7 +1340,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (122)
+## EN_SEGUIMIENTO (123)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1354,6 +1359,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Las 40 acciones de más volumen relativo, DESC 2004-09 a 2026-03
   - Siguiente: No operar. Medir préstamo y diferencia de precio reales en acciones baratas antes de seguir
   - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
+- **ORB de NQ con contexto solo, en cuentas prop, con ejecución medida y ventaja reducida** (`F-ORB-NQ-CUENTA-PROP`, 2026-12-27, ORB_EJECUCION_CUENTA_20261227)
+  - Efecto: Lucid Flex 50K, 1 micro, 12 meses: +623 USD de media y 42 % de perder con 0,092 R por día; −11 y 70 % con 0,021; −111 y 77 % sin ventaja. Con 2 micros pierde 60 %
+  - Dónde: Siete planes, 630 combinaciones, forma de los días DESC 2018-2026
+  - Siguiente: Decide Nico si compra; antes, sumar otra pata con otro motivo
+  - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
