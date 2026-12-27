@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 126
+- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 124
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
   - `F-GIGANTES-BALANCE-1130` (2026-12-27): A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presenta…
   - `F-ORO-MADRUGADA-TRAS-DIA-QUIETO` (2026-12-26): ORO_MADRUGADA sólo si el rango de ayer fue angosto
@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (315 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (317 vigentes en FACTORES.jsonl)
 - `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-YEN-PAGO-EN-CUENTA` (2026-12-27): YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT
 - `F-TRABADO-TEMPORALIDAD-MAYOR-NO` (2026-12-27): Mercado trabado 20 a 120 sesiones, amplitud o doble pico diario: seguir el mo…
@@ -59,11 +59,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-DOBLE-PICO-REP-HOLDOUT` (2026-12-27): Oro y plata: seguir la noche sólo si hay picos de dos épocas a menos de 0,25…
 - `F-DATOS-RAROS-DIARIOS-NO` (2026-12-27): 85 series diarias ajenas al mercado (clima, Kp, luna, sismos, posteos de Trum…
 - `F-BALANCE-CONTRA-Y-TARDE-NO` (2026-12-27): Después de un balance: ir en contra del salto o del día, retroceso al VWAP, e…
-- Ver lista completa `NO_REPETIR` (315) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (317) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 73 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 74 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

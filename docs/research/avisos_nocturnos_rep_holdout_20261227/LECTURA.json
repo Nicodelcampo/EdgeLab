@@ -1,0 +1,298 @@
+{
+ "titulo": "Avisos nocturnos juntos: fuera de DESC un solo aviso gana igual que dos o más",
+ "fecha": "2026-12-27",
+ "campania": "AVISOS_NOCTURNOS_REP_HOLDOUT_20261227",
+ "familia": "AVISOS_NOCTURNOS_INDICES",
+ "veredicto": "EN_CONTRA: en REP y HOLDOUT juntos el contrato rinde {{NUEVOS/dos}} ATR con dos avisos o más y {{NUEVOS/una}} con uno; la diferencia es {{NUEVOS/diferencia}} (en DESC era {{DESC/diferencia}}). Saltear las noches de un aviso no se sostiene.",
+ "gana": "Con dos avisos o más, no se puede afirmar: {{NUEVOS/dos}} ATR por noche, de {{NUEVOS/dos_90/0}} a {{NUEVOS/dos_90/1}}. Con uno solo sí gana: {{NUEVOS/una}}, de {{NUEVOS/una_90/0}} a {{NUEVOS/una_90/1}} (p {{NUEVOS/p_una_gana}}).",
+ "de_donde": "No de la coincidencia de avisos. Las ocho reglas juntas dejan {{VERIFICACION.json#neto_por_operacion}} ATR por operación, cerca de la mitad que en DESC, repartidas parejo entre noches de uno y de varios. Comprar sin ningún aviso da {{dosis/NUEVOS/0/neto}}.",
+ "tablas": [
+  {
+   "titulo": "ES, neto por noche y contrato (ATR)",
+   "encabezado": [
+    "Corte",
+    "Noches con dos o más",
+    "Neto",
+    "Noches con uno",
+    "Neto",
+    "Diferencia",
+    "Desde",
+    "Hasta",
+    "p"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/noches_dos}}",
+     "{{NUEVOS/dos}}",
+     "{{NUEVOS/noches_una}}",
+     "{{NUEVOS/una}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/dif_90/0}}",
+     "{{NUEVOS/dif_90/1}}",
+     "{{NUEVOS/p}}"
+    ],
+    [
+     "REP",
+     "{{REP/noches_dos}}",
+     "{{REP/dos}}",
+     "{{REP/noches_una}}",
+     "{{REP/una}}",
+     "{{REP/diferencia}}",
+     "{{REP/dif_90/0}}",
+     "{{REP/dif_90/1}}",
+     "{{REP/p}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/noches_dos}}",
+     "{{HOLDOUT/dos}}",
+     "{{HOLDOUT/noches_una}}",
+     "{{HOLDOUT/una}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/dif_90/0}}",
+     "{{HOLDOUT/dif_90/1}}",
+     "{{HOLDOUT/p}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/noches_dos}}",
+     "{{DESC/dos}}",
+     "{{DESC/noches_una}}",
+     "{{DESC/una}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/dif_90/0}}",
+     "{{DESC/dif_90/1}}",
+     "{{DESC/p}}"
+    ],
+    [
+     "Nuevos 2011-2017",
+     "{{epocas/2011_2017/noches_dos}}",
+     "{{epocas/2011_2017/dos}}",
+     "{{epocas/2011_2017/noches_una}}",
+     "{{epocas/2011_2017/una}}",
+     "{{epocas/2011_2017/diferencia}}",
+     "{{epocas/2011_2017/dif_90/0}}",
+     "{{epocas/2011_2017/dif_90/1}}",
+     "{{epocas/2011_2017/p}}"
+    ],
+    [
+     "Nuevos 2018-2026",
+     "{{epocas/2018_2026/noches_dos}}",
+     "{{epocas/2018_2026/dos}}",
+     "{{epocas/2018_2026/noches_una}}",
+     "{{epocas/2018_2026/una}}",
+     "{{epocas/2018_2026/diferencia}}",
+     "{{epocas/2018_2026/dif_90/0}}",
+     "{{epocas/2018_2026/dif_90/1}}",
+     "{{epocas/2018_2026/p}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Los otros índices, REP y HOLDOUT",
+   "encabezado": [
+    "Corte",
+    "Noches con dos o más",
+    "Neto",
+    "Noches con uno",
+    "Neto",
+    "Diferencia",
+    "Desde",
+    "Hasta",
+    "p"
+   ],
+   "filas": [
+    [
+     "NQ",
+     "{{otros/NQ/noches_dos}}",
+     "{{otros/NQ/dos}}",
+     "{{otros/NQ/noches_una}}",
+     "{{otros/NQ/una}}",
+     "{{otros/NQ/diferencia}}",
+     "{{otros/NQ/dif_90/0}}",
+     "{{otros/NQ/dif_90/1}}",
+     "{{otros/NQ/p}}"
+    ],
+    [
+     "YM",
+     "{{otros/YM/noches_dos}}",
+     "{{otros/YM/dos}}",
+     "{{otros/YM/noches_una}}",
+     "{{otros/YM/una}}",
+     "{{otros/YM/diferencia}}",
+     "{{otros/YM/dif_90/0}}",
+     "{{otros/YM/dif_90/1}}",
+     "{{otros/YM/p}}"
+    ],
+    [
+     "RTY",
+     "{{otros/RTY/noches_dos}}",
+     "{{otros/RTY/dos}}",
+     "{{otros/RTY/noches_una}}",
+     "{{otros/RTY/una}}",
+     "{{otros/RTY/diferencia}}",
+     "{{otros/RTY/dif_90/0}}",
+     "{{otros/RTY/dif_90/1}}",
+     "{{otros/RTY/p}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Comprar ES 18:30 y vender 15:55, según cuántos avisan (ATR netos)",
+   "encabezado": [
+    "Avisos",
+    "Noches nuevas",
+    "Neto",
+    "t",
+    "Neto en REP",
+    "Neto en HOLDOUT",
+    "Neto en DESC"
+   ],
+   "filas": [
+    [
+     "0",
+     "{{dosis/NUEVOS/0/noches}}",
+     "{{dosis/NUEVOS/0/neto}}",
+     "{{dosis/NUEVOS/0/t}}",
+     "{{dosis/REP/0/neto}}",
+     "{{dosis/HOLDOUT/0/neto}}",
+     "{{dosis/DESC/0/neto}}"
+    ],
+    [
+     "1",
+     "{{dosis/NUEVOS/1/noches}}",
+     "{{dosis/NUEVOS/1/neto}}",
+     "{{dosis/NUEVOS/1/t}}",
+     "{{dosis/REP/1/neto}}",
+     "{{dosis/HOLDOUT/1/neto}}",
+     "{{dosis/DESC/1/neto}}"
+    ],
+    [
+     "2",
+     "{{dosis/NUEVOS/2/noches}}",
+     "{{dosis/NUEVOS/2/neto}}",
+     "{{dosis/NUEVOS/2/t}}",
+     "{{dosis/REP/2/neto}}",
+     "{{dosis/HOLDOUT/2/neto}}",
+     "{{dosis/DESC/2/neto}}"
+    ],
+    [
+     "3 o más",
+     "{{dosis/NUEVOS/3 o más/noches}}",
+     "{{dosis/NUEVOS/3 o más/neto}}",
+     "{{dosis/NUEVOS/3 o más/t}}",
+     "{{dosis/REP/3 o más/neto}}",
+     "{{dosis/HOLDOUT/3 o más/neto}}",
+     "{{dosis/DESC/3 o más/neto}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Cada regla en los meses nuevos, ES",
+   "encabezado": [
+    "Regla",
+    "Operaciones sola",
+    "Neto sola",
+    "Operaciones acompañada",
+    "Neto acompañada"
+   ],
+   "filas": [
+    [
+     "C2VZ",
+     "{{reglas/C2VZ/sola/ops}}",
+     "{{reglas/C2VZ/sola/neto}}",
+     "{{reglas/C2VZ/acompanada/ops}}",
+     "{{reglas/C2VZ/acompanada/neto}}"
+    ],
+    [
+     "IBS_SESION",
+     "{{reglas/IBS_SESION/sola/ops}}",
+     "{{reglas/IBS_SESION/sola/neto}}",
+     "{{reglas/IBS_SESION/acompanada/ops}}",
+     "{{reglas/IBS_SESION/acompanada/neto}}"
+    ],
+    [
+     "PANICO",
+     "{{reglas/PANICO/sola/ops}}",
+     "{{reglas/PANICO/sola/neto}}",
+     "{{reglas/PANICO/acompanada/ops}}",
+     "{{reglas/PANICO/acompanada/neto}}"
+    ],
+    [
+     "PCR30",
+     "{{reglas/PCR30/sola/ops}}",
+     "{{reglas/PCR30/sola/neto}}",
+     "{{reglas/PCR30/acompanada/ops}}",
+     "{{reglas/PCR30/acompanada/neto}}"
+    ],
+    [
+     "PRE_FOMC",
+     "{{reglas/PRE_FOMC/sola/ops}}",
+     "{{reglas/PRE_FOMC/sola/neto}}",
+     "{{reglas/PRE_FOMC/acompanada/ops}}",
+     "{{reglas/PRE_FOMC/acompanada/neto}}"
+    ],
+    [
+     "PRIMA_QQQ",
+     "{{reglas/PRIMA_QQQ/sola/ops}}",
+     "{{reglas/PRIMA_QQQ/sola/neto}}",
+     "{{reglas/PRIMA_QQQ/acompanada/ops}}",
+     "{{reglas/PRIMA_QQQ/acompanada/neto}}"
+    ],
+    [
+     "SKEW25",
+     "{{reglas/SKEW25/sola/ops}}",
+     "{{reglas/SKEW25/sola/neto}}",
+     "{{reglas/SKEW25/acompanada/ops}}",
+     "{{reglas/SKEW25/acompanada/neto}}"
+    ],
+    [
+     "TESTIMONIO",
+     "{{reglas/TESTIMONIO/sola/ops}}",
+     "{{reglas/TESTIMONIO/sola/neto}}",
+     "{{reglas/TESTIMONIO/acompanada/ops}}",
+     "{{reglas/TESTIMONIO/acompanada/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La potencia alcanzaba: con el efecto de DESC se habría visto 92 de cada 100 veces. El intervalo llega a {{NUEVOS/dif_90/1}}, por debajo de la diferencia de DESC.",
+  "REP va para el lado esperado ({{REP/diferencia}}) y HOLDOUT para el contrario ({{HOLDOUT/diferencia}}); ninguno se distingue de cero.",
+  "Tres avisos o más dan {{dosis/NUEVOS/3 o más/neto}} con {{dosis/NUEVOS/3 o más/noches}} noches: REP pierde y HOLDOUT gana. No alcanza para decir nada y no se declaró antes.",
+  "La regla se vio en DESC sobre las mismas noches que eligieron las ocho reglas: ésa era la debilidad anotada, y explica el espejismo.",
+  "Rehecho desde los minutos sin el motor: {{VERIFICACION.json#dentro_de_0005}} de {{VERIFICACION.json#operaciones}} operaciones iguales, con {{VERIFICACION.json#con_stop}} stops."
+ ],
+ "limites": [
+  "Los meses no eran vírgenes para ninguna de las ocho reglas; sí lo era el reparto por cantidad de avisos.",
+  "Las fechas de señal de seis reglas coinciden con las listas ya publicadas. Las de C2VZ y PRE_FOMC salen sólo del repo.",
+  "Que un aviso solo gane acá no confirma nada: en DESC daba cero."
+ ],
+ "frecuencia": "334 noches con dos o más y 646 con uno en 80 meses: 4,2 y 8,1 por mes.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con empalme y la siguiente a un hueco no operan.",
+ "herramientas": [
+  "docs/research/avisos_nocturnos_rep_holdout_20261227/leer.py",
+  "docs/research/avisos_nocturnos_rep_holdout_20261227/verificar.py",
+  "edgelab/sdk/fichas.py"
+ ],
+ "factor": {
+  "id": "F-AVISOS-NOCTURNOS-REP-HOLDOUT-NO",
+  "reemplaza": "F-UN-SOLO-AVISO-NOCTURNO-NO-PAGA",
+  "estado": "NO_REPETIR",
+  "factor": "Operar las ocho reglas nocturnas de índices sólo cuando avisan dos o más, o agrandar según cuántas avisan",
+  "efecto": "REP y HOLDOUT juntos: dos o más {{NUEVOS/dos}} ATR por noche, uno {{NUEVOS/una}}; diferencia {{NUEVOS/diferencia}} (p {{NUEVOS/p}}) contra {{DESC/diferencia}} en DESC. Las ocho juntas, {{VERIFICACION.json#neto_por_operacion}} por operación",
+  "donde": "ES decide; NQ, YM y RTY descriptivos, desde 2011",
+  "siguiente": "Operar cada regla con su contrato, sin saltear noches ni agrandar por coincidencia. No releer con otro mínimo ni otra lista",
+  "evidencia": [
+   "docs/research/avisos_tamano_20261227/EXPLORACION.md",
+   "docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md"
+  ]
+ },
+ "medido": "Avisos nocturnos juntos en REP y HOLDOUT: en contra; un aviso solo gana igual que dos o más.",
+ "no_medido": [
+  "La combinación con TERMINAL (desde 2026-10-01).",
+  "Otro mínimo de avisos: no se mide sobre estos datos."
+ ]
+}

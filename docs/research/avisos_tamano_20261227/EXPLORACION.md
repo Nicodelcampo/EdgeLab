@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION (sólo DESC desde 2011; nada confirmado, no se leyó REP ni HOLDOUT). Se miraron 6 formas de tamaño y 4 de operar, en 4 mercados.
 
+**Corrección (2026-12-27): no se repitió.** Leído una vez en REP y HOLDOUT, un aviso solo gana +0,043 ATR y dos o más +0,037. No saltear noches ni agrandar por coincidencia. Ver `avisos_nocturnos_rep_holdout_20261227/RESULTADO.md`. Lo que sigue vale sólo como descripción de DESC.
+
 Frecuencia: 12,7 noches y 18,9 operaciones por mes operando todas; 4,4 noches y 10,6 operaciones con dos avisos o más (ES).
 
 Lectura en dos preguntas: **¿gana neto?** Sí en DESC, las dos formas. **¿De dónde sale?** De las noches con dos avisos o más. Cuando avisa una sola regla, el conjunto no gana nada.
@@ -60,4 +62,4 @@ Entre paréntesis, operaciones. PANICO ya exige varias razones por dentro, así 
 - La primera medición usaba salida común a las 15:55, que representa mal a PRE_FOMC (sale 13:55) y a C2VZ (sale 09:25). Con las salidas propias la conclusión es la misma.
 
 ## Qué sigue
-Regla práctica para capital propio: **un contrato por aviso, y saltear las noches con un solo aviso**. No cambia la ganancia esperada; baja las operaciones a la mitad. Que «una sola no gana» se cumpla fuera de DESC no está comprobado: leerlo en REP u HOLDOUT requiere permiso.
+Nada con esta idea: quedó refutada fuera de DESC. Cada regla se opera con su contrato, sin mirar cuántas avisan.

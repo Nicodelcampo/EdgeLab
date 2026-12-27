@@ -2138,3 +2138,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_BALANCE_HOLDOUT_20261227 -->
 - **MEDIDO (2026-12-27):** YEN_PAGO_HOLDOUT_20261227: Yen tras el pago en HOLDOUT: casi no gana y desde 2020 nada. `yen_pago_holdout_20261227/RESULTADO.md`. <!-- cierre:YEN_PAGO_HOLDOUT_20261227 -->
 - **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:YEN_PAGO_HOLDOUT_20261227 -->
+- **MEDIDO (2026-12-27):** AVISOS_NOCTURNOS_REP_HOLDOUT_20261227: Avisos nocturnos juntos en REP y HOLDOUT: en contra; un aviso solo gana igual que dos o más. `avisos_nocturnos_rep_holdout_20261227/RESULTADO.md`. <!-- cierre:AVISOS_NOCTURNOS_REP_HOLDOUT_20261227 -->
+- **NO MEDIDO:** La combinación con TERMINAL (desde 2026-10-01). <!-- cierre:AVISOS_NOCTURNOS_REP_HOLDOUT_20261227 -->
+- **NO MEDIDO:** Otro mínimo de avisos: no se mide sobre estos datos. <!-- cierre:AVISOS_NOCTURNOS_REP_HOLDOUT_20261227 -->

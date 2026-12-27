@@ -4062,6 +4062,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "AVISOS_NOCTURNOS_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "avisos_nocturnos_rep_holdout_20261227",
+     "p": 0.5427,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7605,6 +7623,17 @@
    "familia": "YEN_PAGO_JAPON",
    "run_id": "yen_pago_holdout_20261227",
    "reservada": true
+  },
+  "AVISOS_NOCTURNOS_INDICES::avisos_nocturnos_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.5427,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "AVISOS_NOCTURNOS_INDICES",
+   "run_id": "avisos_nocturnos_rep_holdout_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8512,6 +8541,24 @@
     "t": 2,
     "familia": "YEN_PAGO_JAPON",
     "run_id": "yen_pago_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "AVISOS_NOCTURNOS_INDICES::avisos_nocturnos_rep_holdout_20261227": {
+   "familia": "AVISOS_NOCTURNOS_INDICES",
+   "reserva_id": "avisos_nocturnos_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.5427,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "AVISOS_NOCTURNOS_INDICES",
+    "run_id": "avisos_nocturnos_rep_holdout_20261227",
     "reservada": true
    }
   }

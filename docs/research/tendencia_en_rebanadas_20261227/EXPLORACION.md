@@ -71,4 +71,4 @@ No se midió en la cuenta. Su nota (`modulos_otros_mercados_20261223`) ya dice q
 - Las reglas del paraguas entran entre 18:05 y 18:38; comprar a las 18:30 no usa nada posterior.
 
 ## Qué sigue
-No repetir tendencia diaria en rebanadas ni sumar patas nocturnas de índices a ORB en Lucid Flex 50K. La pista útil es «dos avisos o más» como regla de tamaño donde ya se operan esas reglas con capital propio.
+No repetir tendencia diaria en rebanadas ni sumar patas nocturnas de índices a ORB en Lucid Flex 50K. La pista de «dos avisos o más» se leyó después en REP y HOLDOUT y no se sostuvo (`avisos_nocturnos_rep_holdout_20261227`).
