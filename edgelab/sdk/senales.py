@@ -515,14 +515,14 @@ def noche_arriba(M: Mercado, noche: float = 0.3, dia: float = 0.3):
     return _r((n > noche) & (d < -dia), np.isfinite(n) & np.isfinite(d))
 
 
-def contexto_ruptura(M: Mercado, minimo: int = 2, noche: float = 0.1, memoria: int = 250):
-    """Al menos `minimo` de tres contextos, conocidos a las 09:30: ayer fue de ida y vuelta (tocó su media de 15 minutos más que la mediana), el VIX no saltó
+def contexto_ruptura(M: Mercado, minimo: int = 2, noche: float = 0.1, memoria: int = 250, hora: int = 570):
+    """Al menos `minimo` de tres contextos, conocidos a la `hora` (minuto de Nueva York; 570 = 09:30): ayer fue de ida y vuelta (tocó su media de 15 minutos más que la mediana), el VIX no saltó
     (cambio bajo el percentil 60) y la noche fue para el lado de la ruptura (más de `noche` ATR). El tercero depende del lado: devuelve `lados` (compra, venta)."""
     pct = lambda x: pd.Series(x).rolling(memoria, min_periods=60).rank(pct=True).to_numpy(); n = len(M.ses); t = COLUMNAS_MIN // 15
     C = pd.DataFrame(M.C).ffill(axis=1).to_numpy()[:, 14::15]; e = pd.DataFrame(C.T).ewm(span=20, adjust=False).mean().to_numpy().T; w = slice(62, 88)
     H, L = np.where(np.isfinite(M.H), M.H, -np.inf).reshape(n, t, 15).max(2), np.where(np.isfinite(M.L), M.L, np.inf).reshape(n, t, 15).min(2)
     ayer = pct(M.previo(((H[:, w] >= e[:, w]) & (L[:, w] <= e[:, w])).sum(1))); vix = pct(_de_la_vispera(M, _cboe()["vix_close"].dropna().pct_change()))
-    r = (M.ultimo(570) - M.primera(M.O, M0, 60)) / ancho_sesion(M); k = (ayer > .5).astype(int) + (vix < .6); va = np.isfinite(ayer) & np.isfinite(vix) & np.isfinite(r)
+    r = (M.ultimo(hora) - M.primera(M.O, M0, 60)) / ancho_sesion(M); k = (ayer > .5).astype(int) + (vix < .6); va = np.isfinite(ayer) & np.isfinite(vix) & np.isfinite(r)
     z = np.c_[k + (r > noche), k + (r < -noche)] >= minimo; return dict(activa=z.any(1) & va, valida=va, lado=np.ones(n), lados=z)
 
 
@@ -683,7 +683,7 @@ SENALES = {
     "DEVUELVE": Senal(devuelve, INDICES, M0, "devuelve_vs_panico_20261224: devolución del cierre"),
     "REVERSION_DE_DIA": Senal(reversion_de_dia, INDICES, M0, "s2i_reversion_20261224"),
     "NOCHE_ARRIBA": Senal(noche_arriba, INDICES, 955, "swing_y_canastas_20261223: noche arriba y día abajo"),
-    "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos"),
+    "CONTEXTO_RUPTURA": Senal(contexto_ruptura, INDICES, 570, "orb_contexto_nq_rep_20261223: dos de tres contextos", parametros=dict(hora=570), conocida=lambda p: int(p["hora"])),
     "OPCIONES": Senal(opciones_diarias, INDICES, M0, "spy_gex_local_20261221 e iv_nasdaq_sesion_20261221"),
     "INDICE_DEBIL": Senal(indice_debil, INDICES, M0, "gamma_filtro_20261226: filtro para estrategias que siguen el movimiento"),
     "MIEDO_UNICO": Senal(miedo_unico, INDICES, -330, "miedo_unico_20261226: PÁNICO u opciones con el precio bajo la mitad de ayer"),

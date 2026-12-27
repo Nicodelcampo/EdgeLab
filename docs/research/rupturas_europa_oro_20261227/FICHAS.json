@@ -1,0 +1,153 @@
+{
+ "pregunta": "¿La ruptura con contexto gana en la apertura de Europa, donde el costo deja lugar?",
+ "fichas": [
+  {
+   "id": "EUROPA",
+   "senal": "CONTEXTO_RUPTURA",
+   "parametros": {
+    "hora": 180,
+    "noche": 0.05
+   },
+   "ventana": [
+    "03:00",
+    "09:25"
+   ],
+   "unidad": "sesion20",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": 0.4,
+   "entrada": {
+    "disparador": "ruptura_rango",
+    "disparos": 2,
+    "parametros": {
+     "rangos": [
+      15,
+      60
+     ],
+     "antes": 0,
+     "hasta": 330
+    }
+   }
+  },
+  {
+   "id": "EUROPA_HASTA_EL_CIERRE",
+   "senal": "CONTEXTO_RUPTURA",
+   "parametros": {
+    "hora": 180,
+    "noche": 0.05
+   },
+   "ventana": [
+    "03:00",
+    "15:55"
+   ],
+   "unidad": "sesion20",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": 0.4,
+   "entrada": {
+    "disparador": "ruptura_rango",
+    "disparos": 2,
+    "parametros": {
+     "rangos": [
+      15,
+      60
+     ],
+     "antes": 0,
+     "hasta": 330
+    }
+   }
+  },
+  {
+   "id": "RANGO_DE_ASIA",
+   "senal": "CONTEXTO_RUPTURA",
+   "parametros": {
+    "hora": 180,
+    "noche": 0.05
+   },
+   "ventana": [
+    "03:00",
+    "09:25"
+   ],
+   "unidad": "sesion20",
+   "mercados": [
+    "NQ",
+    "ES",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": 0.4,
+   "entrada": {
+    "disparador": "ruptura_rango",
+    "disparos": 2,
+    "parametros": {
+     "rangos": 540,
+     "antes": 540,
+     "hasta": 300
+    }
+   }
+  },
+  {
+   "id": "ORO_LONDRES",
+   "senal": "CONTEXTO_RUPTURA",
+   "parametros": {
+    "hora": 180,
+    "noche": 0.05
+   },
+   "ventana": [
+    "03:00",
+    "08:15"
+   ],
+   "unidad": "sesion20",
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": 0.4,
+   "entrada": {
+    "disparador": "ruptura_rango",
+    "disparos": 2,
+    "parametros": {
+     "rangos": [
+      15,
+      60
+     ],
+     "antes": 0,
+     "hasta": 330
+    }
+   }
+  },
+  {
+   "id": "ORO_RANGO_DE_ASIA",
+   "senal": "CONTEXTO_RUPTURA",
+   "parametros": {
+    "hora": 180,
+    "noche": 0.05
+   },
+   "ventana": [
+    "03:00",
+    "08:15"
+   ],
+   "unidad": "sesion20",
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": 0.4,
+   "entrada": {
+    "disparador": "ruptura_rango",
+    "disparos": 2,
+    "parametros": {
+     "rangos": 540,
+     "antes": 540,
+     "hasta": 300
+    }
+   }
+  }
+ ]
+}

@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (125)
+## PALANCA_DE_DISENO (126)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Reglas intradía o de una sesión en futuros
   - Siguiente: Agregar cada lectura nueva a config/conservacion.json; `exige --familia` la usa antes de correr
   - Evidencia: `config/conservacion.json`, `docs/research/props_por_razon_20261227/EXPLORACION.md`
+- **Qué bruto necesita una ruptura por mercado y horario para servir al lado de ORB_NQ** (`F-RUPTURAS-PUERTA-DE-COSTO`, 2026-12-27, rupturas_europa_oro_20261227)
+  - Efecto: 0,02 a 0,04 rangos en índices y oro; 0,04 a 0,09 en petróleo, plata y cobre; 0,07 a 0,36 en gas, divisas, bonos, Nikkei y EMD. ORB_NQ da 0,053
+  - Dónde: 16 futuros, Lucid Flex 50K
+  - Siguiente: Mirar PUERTA.csv antes de proponer una ruptura en un mercado nuevo
+  - Evidencia: `docs/research/rupturas_europa_oro_20261227/PUERTA.csv`, `docs/research/rupturas_europa_oro_20261227/IDEAS.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1975,7 +1980,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (321)
+## NO_REPETIR (322)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2159,6 +2164,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Lucid Flex 50K, un contrato chico, 12 meses
   - Siguiente: Buscar razones nuevas que pasen `exige`; no más variantes de compras de caídas
   - Evidencia: `docs/research/props_por_razon_20261227/REPASO.csv`, `docs/research/props_por_razon_20261227/EXPLORACION.md`
+- **Llevar la ruptura con contexto a la apertura de Europa en los índices y a la de Londres en el oro** (`F-RUPTURAS-EUROPA-Y-ORO-LONDRES-NO`, 2026-12-27, rupturas_europa_oro_20261227)
+  - Efecto: 14 casillas en DESC desde 2018, todas netas negativas; bruto de NQ −5,8 USD por día contra 19 que hacían falta; p de placebo 0,12 a 0,84
+  - Dónde: NQ, ES, YM, RTY y GC, 03:00 a 09:25 o hasta 15:55
+  - Siguiente: No repetir en otras aperturas: la ventaja es de las 09:30 de Nueva York
+  - Evidencia: `docs/research/rupturas_europa_oro_20261227/EXPLORACION.md`, `docs/research/rupturas_europa_oro_20261227/MEDIDAS.json`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
