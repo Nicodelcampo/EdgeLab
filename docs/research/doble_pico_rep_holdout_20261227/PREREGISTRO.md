@@ -48,4 +48,4 @@ Diagnóstico de mecanismo: no aplica — una regla fija, sin grilla en esta camp
 Pregunta 1: neto mensual en REP y HOLDOUT juntos contra cero, una prueba; LORD++ aparte.
 Pregunta 2: exceso sobre el placebo: noches movidas de los mismos metales sin doble pico.
 Encaje: cuenta=intradia_prop; ops_mes=3.0; ops_rep=254; potencia_rep=0.51; bruto_sd=0.2
-Frecuencia: ~3 días por mes.
+Frecuencia: ~3 días por mes, por debajo del mínimo de 4. Va con excepción sólo para esta campaña (`config/necesidades.json`), por orden directa de Nico.
