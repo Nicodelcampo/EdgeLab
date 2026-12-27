@@ -15,7 +15,7 @@ Los conteos son congelados: el PR de este cierre es adicional y no los modifica.
 **Qué falta.**
 1. Una definición única de pico: tamaño contra lo que lo rodea, toques, volumen operado ahí, antigüedad y escala (15 minutos, 1 hora, día).
 2. Distinguir pico suelto, zona con varios toques y pico ya roto.
-3. Entender por qué cambia el signo: si actúa como imán, como freno o como señal de zona muy operada.
+3. ~~Entender por qué cambia el signo.~~ Respondido el 2026-12-27 (`docs/research/picos_por_que_20261227/`): no es imán, frena un poco; en el oro marca un tipo de día y no se traslada a índices, bonos ni divisas.
 4. Recién después, volver a probarlo como filtro, con reparto en tercios.
 
 ## Avance posterior al corte: AVZVOL incremental

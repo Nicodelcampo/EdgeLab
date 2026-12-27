@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC, DESC 2008-2026; no se repite en platino ni paladio
   - Siguiente: Elegido en los mismos datos y REP y HOLDOUT de la regla ya gastados: versión candidata, decide Nico
   - Evidencia: `docs/research/metales_noche_picos_20261226/EXPLORACION.md`
+- **Con balance recién presentado, a las 09:35: seguir el salto si supera 2,3 ATR, o seguir la primera vela de 5 minutos si presentó ayer. Plana al cierre, stop de 1 ATR** (`F-ACCIONES-BALANCE-SALTO-O-VELA`, 2026-12-27, BALANCES_INTRADIA_20261227)
+  - Efecto: En 106 meses que no eligieron: salto +26,2 pb netos por día (t 2,5), vela +18,9 (t 2,1); no llegan al 2,6 que pide leer cinco. Juntas en 163 meses +26,3 (t 4,3), un minuto tarde +24,4, 41 operaciones por mes. Sin balance pierden
+  - Dónde: Acciones de EE. UU. con más volumen relativo de apertura, DESC 2004-2026
+  - Siguiente: Lectura única en REP de «salto o vela» con la regla sin tocar, si Nico lo decide
+  - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -660,7 +665,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (117)
+## PALANCA_DE_DISENO (118)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -669,6 +674,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
   - Siguiente: Usarla sólo donde el recorrido supere varias veces el costo
   - Evidencia: `docs/research/rangos_volumen_20261227/EXPLORACION.md`
+- **Los picos previos no atraen al precio: frenan un poco y, al cruzarlos, sigue apenas** (`F-PICOS-NO-SON-IMAN`, 2026-12-27, PICOS_POR_QUE_20261227)
+  - Efecto: Se llega al pico el 33,3 % de las veces contra 34,7 % a un nivel falso a igual distancia (t -19); al cruzarlo sigue +0,007 ATR, muy por debajo del costo
+  - Dónde: 15 futuros, 910.890 casos, DESC 2005-2026
+  - Siguiente: No diseñar entradas que esperen que el precio busque un pico
+  - Evidencia: `docs/research/picos_por_que_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1930,7 +1940,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (288)
+## NO_REPETIR (290)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1949,6 +1959,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 15 futuros, 659.787 eventos, 102.640 combinaciones, DESC 2005-2026
   - Siguiente: No insistir con rupturas de rango en futuros a estos costos
   - Evidencia: `docs/research/rangos_volumen_20261227/EXPLORACION.md`
+- **Usar picos por delante, extremo de 5 días cerca y ayer angosto como filtro de reglas que siguen el movimiento, fuera de metales** (`F-MERCADO-COMPRIMIDO-NO-SE-TRASLADA`, 2026-12-27, PICOS_POR_QUE_20261227)
+  - Efecto: Diferencia de -0,003 ATR (t 0,1) con los tres juntos y +0,011 (t 1,2) con picos solos en los 12 mercados que decidían; en metales +0,021 (t 2,4)
+  - Dónde: Índices, bonos, divisas y energía, DESC 2005-2026; ORB_NQ y RUPTURA_PREVIA tampoco cambian
+  - Siguiente: Dejar el filtro sólo en ORO_MADRUGADA; en energía (+0,049, t 3,0) se miró después y se concentra antes de 2016
+  - Evidencia: `docs/research/picos_por_que_20261227/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`
+- **Después de un balance: ir en contra del salto o del día, retroceso al VWAP, estirón contra el VWAP, seguir desde las 10:00 o más tarde, y última hora** (`F-BALANCE-CONTRA-Y-TARDE-NO`, 2026-12-27, BALANCES_INTRADIA_20261227)
+  - Efecto: En contra pierde siempre (hasta -22 pb); seguir el salto confirmado a las 11:30 daba +13,0 al elegir y -0,4 en los otros 106 meses; el resto no paga el costo
+  - Dónde: Mismas acciones, DESC 2004-2026
+  - Siguiente: Lo que paga se juega desde las 09:35
+  - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

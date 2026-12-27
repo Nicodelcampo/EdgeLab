@@ -14,7 +14,7 @@ def abrir(tmp, cual):
 
 def entrada(G, lado, j, tarde=0):
     """lado -1/0/1 y minuto de entrada por acción; saca los cortos que la SSR no deja."""
-    n = len(lado); j = np.minimum(np.where(np.isfinite(j), j, 0).astype(int) + tarde, 388); lm = np.minimum.accumulate(G["p"][:, 2], 1)[np.arange(n), np.maximum(j - 1, 0)]; mal = (lado == 0) | ~np.isfinite(lado) | ((lado < 0) & (lm <= G["x"].ssr.to_numpy())); e = np.full((n, 3), np.nan); k = ~mal; e[k, 0] = lado[k]; e[k, 1] = j[k]; e[k, 2] = G["p"][k, 0, j[k]]; return e
+    n = len(lado); j = np.minimum(np.where(np.isfinite(j), j, 0).astype(int) + tarde, 388); lm = np.fmin.accumulate(G["p"][:, 2], 1)[np.arange(n), np.maximum(j - 1, 0)]; mal = (lado == 0) | ~np.isfinite(lado) | ((lado < 0) & (lm <= G["x"].ssr.to_numpy())); e = np.full((n, 3), np.nan); k = ~mal; e[k, 0] = lado[k]; e[k, 1] = j[k]; e[k, 2] = G["p"][k, 0, j[k]]; return e
 
 
 def reglas(G):
