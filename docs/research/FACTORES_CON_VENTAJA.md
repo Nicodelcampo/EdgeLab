@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (129)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES, 0,65 días por mes
   - Siguiente: Anotar esos días en la boleta; no cambiar tamaño: fuera de DESC hay unos 60 días y no alcanza para decidir
   - Evidencia: `docs/research/obligados_tercera_20261227/EXPLORACION.md`
+- **A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presentado; salida al cierre** (`F-GIGANTES-BALANCE-1130`, 2026-12-27, gigantes_balance_20261227)
+  - Efecto: +26,5 pb netos (t 2,4), un minuto tarde +22,5, igual en las dos mitades; sin balance +0,9 y en no gigantes −1,6. Contra la mejor de 26, p 0,13
+  - Dónde: 30 acciones más operadas, 438 operaciones, DESC
+  - Siguiente: No abrir REP ni HOLDOUT: ya gastados en la familia y sin potencia (3 operaciones por mes)
+  - Evidencia: `docs/research/gigantes_balance_20261227/EXPLORACION.md`, `docs/research/gigantes_balance_20261227/AZAR.json`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1960,7 +1965,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (310)
+## NO_REPETIR (311)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2089,6 +2094,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ORB_NQ y RUPTURA_PREVIA en NQ, ES, YM y RTY, DESC
   - Siguiente: No agregar el filtro: el contexto de 2 de 3 ya hace ese trabajo
   - Evidencia: `docs/research/datos_raros_20261227/EXPLORACION.md`, `docs/research/datos_raros_20261227/NO_PERSEGUIR.csv`
+- **Ruptura del rango de apertura en la propia acción gigante el día después de su balance, con o sin contexto** (`F-GIGANTES-BALANCE-RUPTURA-NO`, 2026-12-27, gigantes_balance_20261227)
+  - Efecto: Principal (15 minutos) +20,1 pb netos con t 1,3; meses impares −10,2. El contexto 2 de 3 no mejora (+12,8 contra +23,0)
+  - Dónde: 480 balances de 87 empresas, 163 meses DESC
+  - Siguiente: No repetir. Los datos de acciones por minuto ya están: no hace falta Dukascopy
+  - Evidencia: `docs/research/gigantes_balance_20261227/EXPLORACION.md`, `docs/research/gigantes_balance_20261227/GIGANTES.csv`, `docs/research/gigantes_balance_20261227/CONTEXTO.csv`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
