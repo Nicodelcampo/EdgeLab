@@ -3976,6 +3976,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "ACCIONES_CON_BALANCE": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "acciones_balance_rep_20261227",
+     "p": 0.0361,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7442,6 +7460,17 @@
    "familia": "RUPTURAS_INDICE_DEBIL",
    "run_id": "rupturas_indice_debil_rep_holdout_20261226",
    "reservada": true
+  },
+  "ACCIONES_CON_BALANCE::acciones_balance_rep_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0361,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "ACCIONES_CON_BALANCE",
+   "run_id": "acciones_balance_rep_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8223,6 +8252,24 @@
     "t": 1,
     "familia": "RUPTURAS_INDICE_DEBIL",
     "run_id": "rupturas_indice_debil_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "ACCIONES_CON_BALANCE::acciones_balance_rep_20261227": {
+   "familia": "ACCIONES_CON_BALANCE",
+   "reserva_id": "acciones_balance_rep_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0361,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "ACCIONES_CON_BALANCE",
+    "run_id": "acciones_balance_rep_20261227",
     "reservada": true
    }
   }

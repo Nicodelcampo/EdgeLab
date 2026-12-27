@@ -9,11 +9,6 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre el cierre de ayer y las 09:30** (`F-ACCIONES-RUPTURA-CON-BALANCE`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
-  - Efecto: +19,3 pb netos por día operado (t 3,5; 5.614 operaciones, 37 por mes) y positivo en los tres grupos de meses y las tres épocas; un minuto tarde +7,4 (t 1,3); vender +22,0, comprar +10,3
-  - Dónde: Acciones de EE. UU., 163 meses DESC 2003-2026
-  - Siguiente: Leerla como principal en REP si Nico lo autoriza; medir spread real en la apertura
-  - Evidencia: `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
 - **ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si ayer fue quieto** (`F-ORO-MADRUGADA-PICOS-POR-DELANTE`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
   - Efecto: Con picos +0,132 ATR neto (t 3,5), sin picos -0,020; con al menos uno de los dos +0,123 (387 operaciones, 3 por mes, t 4,1); 24 de 24 parámetros van para el mismo lado
   - Dónde: GC, DESC 2008-2026; no se repite en platino ni paladio
@@ -34,6 +29,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: SI, DESC 2008-2026, 1,4 operaciones por mes
   - Siguiente: Leerla junto con el oro, no sola
   - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
+- **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre las 09:30 de ayer y las 09:30 de hoy** (`F-ACCIONES-RUPTURA-CON-BALANCE-REP`, 2026-12-27, ACCIONES_BALANCE_REP_20261227)
+  - Efecto: REP 0,1961 % neto por día (p 0,0361, p placebo 0,0025); DESC 0,1932. LORD++ no rechaza
+  - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
+  - Siguiente: No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
+  - Evidencia: `docs/research/acciones_balance_rep_20261227/RESULTADO.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025

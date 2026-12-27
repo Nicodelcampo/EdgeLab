@@ -1,0 +1,50 @@
+{
+ "titulo": "Ruptura de apertura en acciones con balance: replica en REP",
+ "fecha": "2026-12-27",
+ "campania": "ACCIONES_BALANCE_REP_20261227",
+ "familia": "ACCIONES_CON_BALANCE",
+ "veredicto": "REPLICA según el criterio fijado: neto {{REP/RUPTURA_CON_BALANCE/neto}} % por día operado en REP (p {{REP/RUPTURA_CON_BALANCE/p}}; hacía falta 0,10 o menos) contra {{DESC/RUPTURA_CON_BALANCE/neto}} en DESC. Un minuto tarde sigue positiva ({{REP/RUPTURA_CON_BALANCE/neto_adverso}}), así que cumple la condición de operable. LORD++, que pide {{lord/nivel}}, no rechaza: no está confirmada.",
+ "gana": "Sí: Sharpe {{REP/RUPTURA_CON_BALANCE/sharpe}}, entre {{REP/RUPTURA_CON_BALANCE/ic90/0}} y {{REP/RUPTURA_CON_BALANCE/ic90/1}}. Sin los 10 mejores días queda {{cortes/REP_todo/sin10}}.",
+ "de_donde": "Del balance: las otras rupturas de las mismas 20 acciones, sin balance, dan {{REP/RUPTURA_CON_BALANCE/placebo_neto}} % (p placebo {{REP/RUPTURA_CON_BALANCE/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "Neto en % por día operado; decide sólo la primera fila",
+   "encabezado": ["Corte", "Ops", "Días", "Neto", "t", "1 min tarde", "Sin 10 mejores días"],
+   "filas": [
+    ["**REP (decide)**", "{{cortes/REP_todo/ops}}", "{{cortes/REP_todo/dias}}", "{{cortes/REP_todo/neto}}", "{{cortes/REP_todo/t}}", "{{cortes/REP_todo/tarde}}", "{{cortes/REP_todo/sin10}}"],
+    ["DESC", "{{cortes/DESC_todo/ops}}", "{{cortes/DESC_todo/dias}}", "{{cortes/DESC_todo/neto}}", "{{cortes/DESC_todo/t}}", "{{cortes/DESC_todo/tarde}}", "{{cortes/DESC_todo/sin10}}"],
+    ["REP hasta 2010-06", "{{cortes/REP_hasta201006/ops}}", "{{cortes/REP_hasta201006/dias}}", "{{cortes/REP_hasta201006/neto}}", "{{cortes/REP_hasta201006/t}}", "{{cortes/REP_hasta201006/tarde}}", "{{cortes/REP_hasta201006/sin10}}"],
+    ["REP 2010-07 a 2016", "{{cortes/REP_de2010a2016/ops}}", "{{cortes/REP_de2010a2016/dias}}", "{{cortes/REP_de2010a2016/neto}}", "{{cortes/REP_de2010a2016/t}}", "{{cortes/REP_de2010a2016/tarde}}", "{{cortes/REP_de2010a2016/sin10}}"],
+    ["REP desde 2017", "{{cortes/REP_desde2017/ops}}", "{{cortes/REP_desde2017/dias}}", "{{cortes/REP_desde2017/neto}}", "{{cortes/REP_desde2017/t}}", "{{cortes/REP_desde2017/tarde}}", "{{cortes/REP_desde2017/sin10}}"],
+    ["REP, comprar", "{{cortes/REP_comprar/ops}}", "{{cortes/REP_comprar/dias}}", "{{cortes/REP_comprar/neto}}", "{{cortes/REP_comprar/t}}", "{{cortes/REP_comprar/tarde}}", "{{cortes/REP_comprar/sin10}}"],
+    ["REP, vender", "{{cortes/REP_vender/ops}}", "{{cortes/REP_vender/dias}}", "{{cortes/REP_vender/neto}}", "{{cortes/REP_vender/t}}", "{{cortes/REP_vender/tarde}}", "{{cortes/REP_vender/sin10}}"]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El tamaño se repite casi igual que en DESC, y las tres épocas de REP son positivas, aunque por separado sólo la primera pasa t de 2.",
+  "En REP ganan las compras y no las ventas; en DESC era al revés. No se separa la regla por lado: sería elegir mirando REP.",
+  "Rehecha vela por vela con otro código, coincide en {{VERIFICACION.json#dias_comunes}} de {{VERIFICACION.json#dias_motor}} días, con una diferencia máxima de {{VERIFICACION.json#mayor_diferencia}} %."
+ ],
+ "limites": [
+  "Potencia declarada: 0,73 con el efecto de DESC y 0,36 con la mitad.",
+  "La lista de balances sólo tiene empresas que siguen cotizando, lo que favorece las compras. Es la punta que ganó en REP.",
+  "El costo es estimado (medio spread en cada punta, comisión y deslizamiento), no medido con órdenes reales.",
+  "Opera acciones individuales: no entra en las cuentas prop de futuros."
+ ],
+ "frecuencia": "{{REP/RUPTURA_CON_BALANCE/ops_mes}} días por mes en REP y {{DESC/RUPTURA_CON_BALANCE/ops_mes}} en DESC, con unas 40 operaciones por mes.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "no aplica — acciones al contado; los días de división se sacan.",
+ "herramientas": ["edgelab/sdk/regla_fija.py", "docs/research/acciones_rupturas_picos_20261226/motor.py", "docs/research/acciones_balance_rep_20261227/verificar.py"],
+ "factor": {
+  "id": "F-ACCIONES-RUPTURA-CON-BALANCE-REP",
+  "estado": "PISTA_VIVA",
+  "reemplaza": "F-ACCIONES-RUPTURA-CON-BALANCE",
+  "factor": "Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre las 09:30 de ayer y las 09:30 de hoy",
+  "efecto": "REP {{REP/RUPTURA_CON_BALANCE/neto}} % neto por día (p {{REP/RUPTURA_CON_BALANCE/p}}, p placebo {{REP/RUPTURA_CON_BALANCE/p_placebo}}); DESC {{DESC/RUPTURA_CON_BALANCE/neto}}. LORD++ no rechaza",
+  "donde": "Acciones de EE. UU. 2004-2026; HOLDOUT sin leer",
+  "siguiente": "No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico"
+ },
+ "medido": "Ruptura de apertura en acciones con balance en REP: replica.",
+ "no_medido": ["HOLDOUT (sellado).", "Operación en papel o en vivo."]
+}

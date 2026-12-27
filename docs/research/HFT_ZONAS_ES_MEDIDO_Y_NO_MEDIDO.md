@@ -2122,3 +2122,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-26):** RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226: Filtro de índice débil en ORB y RUPTURA, REP y HOLDOUT juntos: en contra. `rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`. <!-- cierre:RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** El mismo filtro en las otras familias fuera de DESC. <!-- cierre:RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226 -->
 - **NO MEDIDO:** La versión con gamma en REP o HOLDOUT: es la misma apuesta y no se lee. <!-- cierre:RUPTURAS_INDICE_DEBIL_REP_HOLDOUT_20261226 -->
+- **MEDIDO (2026-12-27):** ACCIONES_BALANCE_REP_20261227: Ruptura de apertura en acciones con balance en REP: replica. `acciones_balance_rep_20261227/RESULTADO.md`. <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
