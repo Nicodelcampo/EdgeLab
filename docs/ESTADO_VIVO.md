@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 126
+- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 127
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
   - `F-GIGANTES-BALANCE-1130` (2026-12-27): A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presenta…
   - `F-ORO-MADRUGADA-TRAS-DIA-QUIETO` (2026-12-26): ORO_MADRUGADA sólo si el rango de ayer fue angosto
@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (322 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (324 vigentes en FACTORES.jsonl)
 - `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-YEN-PAGO-EN-CUENTA` (2026-12-27): YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT
 - `F-TRABADO-TEMPORALIDAD-MAYOR-NO` (2026-12-27): Mercado trabado 20 a 120 sesiones, amplitud o doble pico diario: seguir el mo…
@@ -55,10 +55,10 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-OBLIGADOS-TERCERA-TANDA-NO` (2026-12-27): Balance de gigantes en el índice, víspera del balance, volatilidad objetivo p…
 - `F-NOCHES-CON-AVISO-STOP-CORTO-CUENTA-NO` (2026-12-27): Un solo micro de índice comprado 18:30 si avisa alguna de las ocho reglas noc…
 - `F-MOMENTUM-SEIS-CONTRATOS-ENTEROS-CUENTA-NO` (2026-12-27): Las seis reglas de momentum con motivo, con contratos chicos enteros, como se…
+- `F-MIEDO-CON-GIGANTES-EN-CORTO-NO` (2026-12-27): Comprar índices el día después de miedo caro (futuro del VIX bajo contra VIX)…
 - `F-METALES-RUPTURAS-DE-NOCHE-NO` (2026-12-27): Romper de noche el rango de la reapertura, de Asia, de ayer, de 5 o de 20 ses…
 - `F-MERCADO-COMPRIMIDO-NO-SE-TRASLADA` (2026-12-27): Usar picos por delante, extremo de 5 días cerca y ayer angosto como filtro de…
-- `F-HECHOS-CON-MINUTO-NO` (2026-12-27): Seguir el movimiento de 5 minutos tras posteos de Trump, 8-K de gigantes, sis…
-- Ver lista completa `NO_REPETIR` (322) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (324) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

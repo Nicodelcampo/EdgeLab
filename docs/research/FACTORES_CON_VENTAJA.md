@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (126)
+## PALANCA_DE_DISENO (127)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +714,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 16 futuros, Lucid Flex 50K
   - Siguiente: Mirar PUERTA.csv antes de proponer una ruptura en un mercado nuevo
   - Evidencia: `docs/research/rupturas_europa_oro_20261227/PUERTA.csv`, `docs/research/rupturas_europa_oro_20261227/IDEAS.md`
+- **Comprar la ruptura de las 09:30 cuando el mercado abrió muy arriba (salto en el tercio alto de 250 días)** (`F-RUPTURA-COMPRA-CON-SALTO-ALTO`, 2026-12-27, cadenas_causales_20261227)
+  - Efecto: NQ +0,20 netos por operación desde 2018 (236 ops, t 3,8) y +0,10 en 2006-2009 (t 1,1); ES +0,15 (t 3,0). Tres de cada cuatro días ya los opera ORB_NQ; doblar ORB esos días no se distingue de doblar al azar (p 0,15)
+  - Dónde: NQ, ES, YM, RTY y EMD, DESC
+  - Siguiente: Es la misma apuesta que ORB_NQ: no sumarla como pata aparte
+  - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1980,7 +1985,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (322)
+## NO_REPETIR (324)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2169,6 +2174,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, YM, RTY y GC, 03:00 a 09:25 o hasta 15:55
   - Siguiente: No repetir en otras aperturas: la ventaja es de las 09:30 de Nueva York
   - Evidencia: `docs/research/rupturas_europa_oro_20261227/EXPLORACION.md`, `docs/research/rupturas_europa_oro_20261227/MEDIDAS.json`
+- **Cadenas de tres causas con datos diarios de flujos (ETF apalancados, público, protección, futuro del VIX, ventas en corto) para operar índices todos los días** (`F-CADENAS-TRES-CAUSAS-DIARIAS-NO`, 2026-12-27, cadenas_causales_20261227)
+  - Efecto: Diez cadenas escritas antes: ninguna pasa (mejor t 1,7). Unas 3.450 casillas de uno, dos y tres factores: aprendiendo sólo del pasado, la mejor forma de todos los días da +1,7 USD netos por día (t 0,1); sólo días fuertes en la última hora +14,8 (t 1,0)
+  - Dónde: NQ, ES, RTY e YM, DESC 2010-2026
+  - Siguiente: No buscar más tríos de datos diarios sobre índices; hace falta información de adentro del día
+  - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
+- **Comprar índices el día después de miedo caro (futuro del VIX bajo contra VIX) con mucha venta en corto en las gigantes** (`F-MIEDO-CON-GIGANTES-EN-CORTO-NO`, 2026-12-27, cadenas_causales_20261227)
+  - Efecto: Elegida desde 2019: +334 USD por día en cuatro índices (t 1,9). Congelada y leída en 2010-2019: −138 USD (t −2,2, 183 días)
+  - Dónde: NQ, ES, YM (y RTY desde 2019), DESC
+  - Siguiente: No repetir; usar el archivo de FINRA desde 2009 para controlar cualquier idea con ventas en corto
+  - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

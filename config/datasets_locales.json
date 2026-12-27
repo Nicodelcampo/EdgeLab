@@ -302,6 +302,22 @@
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.ticks.leer",
       "notas": "Copia local y privada de nicolasbuttaro/edgelab-liquid-ticks-20261014 (data/<SYM>_ticks.parquet). Nunca al repo."
+    },
+    {
+      "id": "flujos_etf_diarios",
+      "ruta": "docs/research/cadenas_causales_20261227/SERIES.csv.gz",
+      "tipo": "csv_gz",
+      "patron": "SERIES.csv.gz",
+      "activos": [
+        "NQ",
+        "ES",
+        "RTY",
+        "YM"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "pandas.read_csv + senales._de_la_vispera",
+      "notas": "Series diarias públicas: rebalanceo obligado y flujo de ETF apalancados (ProShares), creaciones de SPY, DIA, MDY y XLK (State Street), futuro del VIX contra VIX (CBOE, desde 2006) y ventas en corto (FINRA, desde 2009; antes de agosto de 2018 sólo plataforma Nasdaq). Se conocen después del cierre: usar siempre las de la víspera. Las arman datos.py y largo.py."
     }
   ]
 }
