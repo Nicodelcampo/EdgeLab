@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (125)
+## PALANCA_DE_DISENO (126)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ES, YM y RTY, DESC; reglas elegidas en los mismos datos
   - Siguiente: Usarlo como tamaño donde ya se operan con capital propio; no como pata de una cuenta de 50K
   - Evidencia: `docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md`, `docs/research/tendencia_en_rebanadas_20261227/PARAGUAS.csv`, `docs/research/tendencia_en_rebanadas_20261227/PARAGUAS_CUENTA.csv`
+- **Operar las ocho reglas que compran índices de noche sólo cuando avisan dos o más, un contrato por aviso** (`F-UN-SOLO-AVISO-NOCTURNO-NO-PAGA`, 2026-12-27, AVISOS_TAMANO_20261227)
+  - Efecto: ES: con un solo aviso -0,002 ATR por operación (883), con dos o más +0,162 (1.131). Sharpe 1,36 contra 1,25 de operar todas, sin diferencia probada (80 %, vara 95 %); misma ganancia con 10,6 operaciones por mes en vez de 18,9. Un aviso solo da +0,022 en NQ y +0,007 en YM y RTY. La peor noche no mejora
+  - Dónde: ES, NQ, YM y RTY, DESC desde 2011, con entrada, salida y stop de catálogo
+  - Siguiente: Capital propio: saltear las noches con un solo aviso. Comprobarlo fuera de DESC sólo con permiso
+  - Evidencia: `docs/research/avisos_tamano_20261227/EXPLORACION.md`, `docs/research/avisos_tamano_20261227/PROPIAS.csv`, `docs/research/avisos_tamano_20261227/DOSIS.csv`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
