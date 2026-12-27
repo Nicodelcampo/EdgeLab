@@ -23,6 +23,7 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 ## Últimos cierres (los escribe `python -m edgelab cerrar`)
 
 <!-- cierres:inicio -->
+- 2026-12-27 · NO_REPETIR · Yen tras el pago de los importadores: en HOLDOUT casi no gana: NO_CONCLUYE según el criterio fijado: neto 0,0298 R en HOLDOUT (p 0,2966) contra 0,1844 en DESC y 0,1305 en REP; con costo adverso queda en −0,0028. LORD++ no rechaza. No va a una cuenta: fuera de DESC y desde 2020 deja 0,009 R. (`docs/research/yen_pago_holdout_20261227/RESULTADO.md`)
 - 2026-12-27 · NO_REPETIR · Ruptura de apertura en acciones con balance: pierde en HOLDOUT: EN_CONTRA: neto −0,0752 % por día en HOLDOUT (p 0,8363; hacía falta 0,025 o menos) contra 0,1998 en DESC. Un minuto tarde −0,1655. LORD++ no rechaza. No se opera. (`docs/research/ruptura_balance_holdout_20261227/RESULTADO.md`)
 - 2026-12-27 · NO_REPETIR · Salto o vela con balance: en REP y HOLDOUT no alcanza: NO_CONCLUYE: neto 0,0489 % por día en REP y HOLDOUT (p 0,2324) contra 0,2704 en DESC. Un minuto tarde queda 0,0082. LORD++ no rechaza. No se opera. (`docs/research/salto_vela_rep_holdout_20261227/RESULTADO.md`)
 - 2026-12-27 · NO_REPETIR · Doble pico en oro y plata: falla en REP y HOLDOUT: EN_CONTRA: neto −0,0148 R por día en REP y HOLDOUT (p 0,6112) contra 0,1518 en DESC. LORD++ no rechaza. La regla se descarta. (`docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`)
@@ -30,7 +31,6 @@ este archivo nombraba antes (PR #48, `claude/focused-fermat-qjt805`) son histori
 - 2026-12-27 · PISTA_VIVA · Trabado con amplitud en 13 futuros: replica en REP: REPLICA según el criterio fijado: neto 0,069 R por operación en REP (p 0,0861; hacía falta 0,10 o menos) contra 0,0966 en DESC. LORD++, que pide 0,010937333410740489, no rechaza: no está confirmada. (`docs/research/trabado_amplitud_rep_20261227/RESULTADO.md`)
 - 2026-12-27 · PISTA_VIVA · Ruptura de apertura en acciones con balance: replica en REP: REPLICA según el criterio fijado: neto 0,1961 % por día operado en REP (p 0,0361; hacía falta 0,10 o menos) contra 0,1932 en DESC. Un minuto tarde sigue positiva (0,1077), así que cumple la condición de operable. LORD++, que pide 0,010937333410740489, no rechaza: no está confirmada. (`docs/research/acciones_balance_rep_20261227/RESULTADO.md`)
 - 2026-12-26 · NO_REPETIR · El filtro de índice débil no funciona fuera de DESC: saca los días buenos: EN_CONTRA: en REP y HOLDOUT juntos los días que el filtro deja rinden 0,1913 R y los que saca 0,2471 R (diferencia −0,0558, p 0,6501); en DESC la diferencia era 0,3195. LORD++ no rechaza. No se usa. (`docs/research/rupturas_indice_debil_rep_holdout_20261226/RESULTADO.md`)
-- 2026-12-26 · EN_SEGUIMIENTO · Noche arriba con miedo: en REP gana mucho, en HOLDOUT nada, y junta no concluye: NO_CONCLUYE: en REP y HOLDOUT juntos el neto es 0,1943 R por día (p 0,1156) contra 0,3142 en DESC. LORD++ no rechaza. No va a una cuenta. (`docs/research/noche_arriba_con_miedo_rep_holdout_20261226/RESULTADO.md`)
 <!-- cierres:fin -->
 
 ## Estado al 2026-12-11 (leer primero)

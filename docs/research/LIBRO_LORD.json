@@ -3926,7 +3926,7 @@
   "YEN_PAGO_JAPON": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
+   "t": 2,
    "rechazos": [],
    "historia": [
     {
@@ -3934,6 +3934,14 @@
      "etiqueta": "yen_pago_rep_20261226",
      "p": 0.1205,
      "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "yen_pago_holdout_20261227",
+     "p": 0.2966,
+     "nivel": 0.003607974489558189,
      "rechazo": false,
      "reservada": true
     }
@@ -7586,6 +7594,17 @@
    "familia": "ACCIONES_CON_BALANCE",
    "run_id": "ruptura_balance_holdout_20261227",
    "reservada": true
+  },
+  "YEN_PAGO_JAPON::yen_pago_holdout_20261227": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.2966,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "YEN_PAGO_JAPON",
+   "run_id": "yen_pago_holdout_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8475,6 +8494,24 @@
     "t": 3,
     "familia": "ACCIONES_CON_BALANCE",
     "run_id": "ruptura_balance_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "YEN_PAGO_JAPON::yen_pago_holdout_20261227": {
+   "familia": "YEN_PAGO_JAPON",
+   "reserva_id": "yen_pago_holdout_20261227",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.2966,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "YEN_PAGO_JAPON",
+    "run_id": "yen_pago_holdout_20261227",
     "reservada": true
    }
   }

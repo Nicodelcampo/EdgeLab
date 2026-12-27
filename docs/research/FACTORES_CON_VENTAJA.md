@@ -1345,7 +1345,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (124)
+## EN_SEGUIMIENTO (123)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1419,11 +1419,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: 13 futuros CME M1 desde 2006
   - Siguiente: Peso cero; no elegir patas con esta lectura
   - Evidencia: `docs/research/canasta_total_rep_holdout_20261226/RESULTADO.md`
-- **Comprar 6J a las 09:55 de Tokio el 25 y el último hábil japonés del mes, salir 02:00 de Nueva York, stop de 0,5 rangos** (`F-YEN-PAGO-REP-NO-CONCLUYE`, 2026-12-26, YEN_PAGO_REP_20261226)
-  - Efecto: REP 0,1305 R (p 0,1205, p placebo 0,015); DESC 0,1844. En REP el día 25 no gana
-  - Dónde: 6J de NT8; HOLDOUT sin leer
-  - Siguiente: Peso cero. No separar el 25 del último mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
-  - Evidencia: `docs/research/yen_pago_rep_20261226/RESULTADO.md`
 - **Comprar índices 18:05 tras noche arriba y día abajo, con el VIX en su media de 10 o arriba; salir cuando un día cierra arriba** (`F-NOCHE-ARRIBA-MIEDO-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-26, NOCHE_ARRIBA_CON_MIEDO_REP_HOLDOUT_20261226)
   - Efecto: REP y HOLDOUT juntos 0,1943 R por día, p 0,1156; REP 0,6007, HOLDOUT −0,0032; DESC 0,3142
   - Dónde: ES, NQ, YM y RTY M1 desde 2006
@@ -1970,7 +1965,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (304)
+## NO_REPETIR (305)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2069,6 +2064,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: futuros, sólo DESC
   - Siguiente: No armar otra tanda igual
   - Evidencia: `docs/research/obligados_tercera_20261227/EXPLORACION.md`
+- **Comprar yenes tras el fix de Tokio el día 25 y el último hábil** (`F-YEN-PAGO-HOLDOUT-CASI-NADA`, 2026-12-27, YEN_PAGO_HOLDOUT_20261227)
+  - Efecto: HOLDOUT 0,0298 R (p 0,2966), REP 0,1305, DESC 0,1844; fuera de DESC desde 2020 0,009
+  - Dónde: 6J, 1,6 operaciones por mes
+  - Siguiente: No operar ni ajustar; REP y HOLDOUT gastados
+  - Evidencia: `docs/research/yen_pago_holdout_20261227/RESULTADO.md`, `docs/research/yen_pago_rep_20261226/RESULTADO.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

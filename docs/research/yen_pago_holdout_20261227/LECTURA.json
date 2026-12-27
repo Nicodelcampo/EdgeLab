@@ -1,0 +1,190 @@
+{
+ "titulo": "Yen tras el pago de los importadores: en HOLDOUT casi no gana",
+ "fecha": "2026-12-27",
+ "campania": "YEN_PAGO_HOLDOUT_20261227",
+ "familia": "YEN_PAGO_JAPON",
+ "veredicto": "NO_CONCLUYE según el criterio fijado: neto {{HOLDOUT/neto}} R en HOLDOUT (p {{HOLDOUT/p}}) contra {{DESC/neto}} en DESC y {{REP/neto}} en REP; con costo adverso queda en {{HOLDOUT/neto_adverso}}. LORD++ no rechaza. No va a una cuenta: fuera de DESC y desde 2020 deja {{cortes/FUERA_DE_DESC_desde2020/neto}} R.",
+ "gana": "Casi nada: el bruto baja de {{DESC/bruto}} a {{HOLDOUT/bruto}} R y el costo se lleva dos tercios. Desde 2020 HOLDOUT da {{cortes/HOLDOUT_desde2020/neto}} R.",
+ "de_donde": "De los días de pago, pero poco: los otros días a la misma hora dan {{HOLDOUT/placebo_neto}} R (p placebo {{HOLDOUT/p_placebo}}). El sentido se repite en los tres bloques; el tamaño no.",
+ "tablas": [
+  {
+   "titulo": "R por operación (1 R es el stop); decide sólo la fila HOLDOUT",
+   "encabezado": [
+    "Corte",
+    "Ops",
+    "Bruto R",
+    "Neto R",
+    "t",
+    "Total R",
+    "Neto sin las 3 mejores",
+    "USD por contrato"
+   ],
+   "filas": [
+    [
+     "**HOLDOUT (decide)**",
+     "{{cortes/HOLDOUT_todo/ops}}",
+     "{{cortes/HOLDOUT_todo/bruto}}",
+     "{{cortes/HOLDOUT_todo/neto}}",
+     "{{cortes/HOLDOUT_todo/t}}",
+     "{{cortes/HOLDOUT_todo/total}}",
+     "{{cortes/HOLDOUT_todo/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_todo/usd}}"
+    ],
+    [
+     "REP",
+     "{{cortes/REP_todo/ops}}",
+     "{{cortes/REP_todo/bruto}}",
+     "{{cortes/REP_todo/neto}}",
+     "{{cortes/REP_todo/t}}",
+     "{{cortes/REP_todo/total}}",
+     "{{cortes/REP_todo/sin_3_mejores}}",
+     "{{cortes/REP_todo/usd}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC_todo/ops}}",
+     "{{cortes/DESC_todo/bruto}}",
+     "{{cortes/DESC_todo/neto}}",
+     "{{cortes/DESC_todo/t}}",
+     "{{cortes/DESC_todo/total}}",
+     "{{cortes/DESC_todo/sin_3_mejores}}",
+     "{{cortes/DESC_todo/usd}}"
+    ],
+    [
+     "Fuera de DESC",
+     "{{cortes/FUERA_DE_DESC_todo/ops}}",
+     "{{cortes/FUERA_DE_DESC_todo/bruto}}",
+     "{{cortes/FUERA_DE_DESC_todo/neto}}",
+     "{{cortes/FUERA_DE_DESC_todo/t}}",
+     "{{cortes/FUERA_DE_DESC_todo/total}}",
+     "{{cortes/FUERA_DE_DESC_todo/sin_3_mejores}}",
+     "{{cortes/FUERA_DE_DESC_todo/usd}}"
+    ],
+    [
+     "Fuera de DESC, desde 2020",
+     "{{cortes/FUERA_DE_DESC_desde2020/ops}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/bruto}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/neto}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/t}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/total}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/sin_3_mejores}}",
+     "{{cortes/FUERA_DE_DESC_desde2020/usd}}"
+    ],
+    [
+     "Fuera de DESC, día 25",
+     "{{cortes/FUERA_DE_DESC_dia25/ops}}",
+     "{{cortes/FUERA_DE_DESC_dia25/bruto}}",
+     "{{cortes/FUERA_DE_DESC_dia25/neto}}",
+     "{{cortes/FUERA_DE_DESC_dia25/t}}",
+     "{{cortes/FUERA_DE_DESC_dia25/total}}",
+     "{{cortes/FUERA_DE_DESC_dia25/sin_3_mejores}}",
+     "{{cortes/FUERA_DE_DESC_dia25/usd}}"
+    ],
+    [
+     "Fuera de DESC, último hábil",
+     "{{cortes/FUERA_DE_DESC_ultimo/ops}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/bruto}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/neto}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/t}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/total}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/sin_3_mejores}}",
+     "{{cortes/FUERA_DE_DESC_ultimo/usd}}"
+    ],
+    [
+     "HOLDOUT hasta 2012",
+     "{{cortes/HOLDOUT_hasta2012/ops}}",
+     "{{cortes/HOLDOUT_hasta2012/bruto}}",
+     "{{cortes/HOLDOUT_hasta2012/neto}}",
+     "{{cortes/HOLDOUT_hasta2012/t}}",
+     "{{cortes/HOLDOUT_hasta2012/total}}",
+     "{{cortes/HOLDOUT_hasta2012/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_hasta2012/usd}}"
+    ],
+    [
+     "HOLDOUT 2013-2019",
+     "{{cortes/HOLDOUT_de2013a2019/ops}}",
+     "{{cortes/HOLDOUT_de2013a2019/bruto}}",
+     "{{cortes/HOLDOUT_de2013a2019/neto}}",
+     "{{cortes/HOLDOUT_de2013a2019/t}}",
+     "{{cortes/HOLDOUT_de2013a2019/total}}",
+     "{{cortes/HOLDOUT_de2013a2019/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_de2013a2019/usd}}"
+    ],
+    [
+     "HOLDOUT desde 2020",
+     "{{cortes/HOLDOUT_desde2020/ops}}",
+     "{{cortes/HOLDOUT_desde2020/bruto}}",
+     "{{cortes/HOLDOUT_desde2020/neto}}",
+     "{{cortes/HOLDOUT_desde2020/t}}",
+     "{{cortes/HOLDOUT_desde2020/total}}",
+     "{{cortes/HOLDOUT_desde2020/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_desde2020/usd}}"
+    ],
+    [
+     "HOLDOUT, día 25",
+     "{{cortes/HOLDOUT_dia25/ops}}",
+     "{{cortes/HOLDOUT_dia25/bruto}}",
+     "{{cortes/HOLDOUT_dia25/neto}}",
+     "{{cortes/HOLDOUT_dia25/t}}",
+     "{{cortes/HOLDOUT_dia25/total}}",
+     "{{cortes/HOLDOUT_dia25/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_dia25/usd}}"
+    ],
+    [
+     "HOLDOUT, último hábil",
+     "{{cortes/HOLDOUT_ultimo/ops}}",
+     "{{cortes/HOLDOUT_ultimo/bruto}}",
+     "{{cortes/HOLDOUT_ultimo/neto}}",
+     "{{cortes/HOLDOUT_ultimo/t}}",
+     "{{cortes/HOLDOUT_ultimo/total}}",
+     "{{cortes/HOLDOUT_ultimo/sin_3_mejores}}",
+     "{{cortes/HOLDOUT_ultimo/usd}}"
+    ],
+    [
+     "Los tres bloques",
+     "{{cortes/TODO_todo/ops}}",
+     "{{cortes/TODO_todo/bruto}}",
+     "{{cortes/TODO_todo/neto}}",
+     "{{cortes/TODO_todo/t}}",
+     "{{cortes/TODO_todo/total}}",
+     "{{cortes/TODO_todo/sin_3_mejores}}",
+     "{{cortes/TODO_todo/usd}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La potencia era 0,90 con el efecto de DESC: un neto de {{HOLDOUT/neto}} descarta en la práctica que la ventaja sea de ese tamaño.",
+  "El último hábil da positivo en los tres bloques y el día 25 sólo en DESC. Es una lectura hecha después de mirar: no se congela una regla nueva con eso, porque ya no quedan meses para probarla.",
+  "La versión rehecha vela por vela coincide en {{VERIFICACION.json#HOLDOUT/iguales_a_un_centesimo}} de {{VERIFICACION.json#HOLDOUT/regla}} operaciones."
+ ],
+ "limites": [
+  "La mitad del efecto de DESC tenía potencia 0,36: una ventaja chica sigue siendo posible, pero no paga el costo.",
+  "El total de los tres bloques está inflado, porque la regla se eligió en DESC."
+ ],
+ "frecuencia": "{{HOLDOUT/ops_mes}} operaciones por mes en HOLDOUT.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — sesión con cambio de contrato, la siguiente y las que siguen a un hueco.",
+ "herramientas": [
+  "docs/research/yen_pago_holdout_20261227/leer.py",
+  "docs/research/yen_pago_holdout_20261227/verificar.py",
+  "edgelab/sdk/fichas.py",
+  "edgelab/sdk/calendario_japon.py"
+ ],
+ "factor": {
+  "id": "F-YEN-PAGO-HOLDOUT-CASI-NADA",
+  "estado": "NO_REPETIR",
+  "factor": "Comprar yenes tras el fix de Tokio el día 25 y el último hábil",
+  "efecto": "HOLDOUT {{HOLDOUT/neto}} R (p {{HOLDOUT/p}}), REP {{REP/neto}}, DESC {{DESC/neto}}; fuera de DESC desde 2020 {{cortes/FUERA_DE_DESC_desde2020/neto}}",
+  "donde": "6J, 1,6 operaciones por mes",
+  "siguiente": "No operar ni ajustar; REP y HOLDOUT gastados",
+  "reemplaza": "F-YEN-PAGO-REP-NO-CONCLUYE",
+  "evidencia": [
+   "docs/research/yen_pago_rep_20261226/RESULTADO.md"
+  ]
+ },
+ "medido": "Yen tras el pago en HOLDOUT: casi no gana y desde 2020 nada.",
+ "no_medido": [
+  "Operación en vivo o en papel."
+ ]
+}

@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (304 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (305 vigentes en FACTORES.jsonl)
+- `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-TRABADO-TEMPORALIDAD-MAYOR-NO` (2026-12-27): Mercado trabado 20 a 120 sesiones, amplitud o doble pico diario: seguir el mo…
 - `F-TRABADO-SALIDAS-Y-HORAS-NO` (2026-12-27): Subir el R de trabado con amplitud usando stop corto, objetivo, seguir giros,…
 - `F-TRABADO-FILTROS-QUE-NO` (2026-12-27): Filtrar trabado con amplitud por nivel del VIX, VIX9D, sesgo, gamma, índice d…
@@ -57,12 +58,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-TICKS-NO-MEJORAN-LAS-REGLAS-NQ` (2026-12-26): Filtro, tamaño, demora, corte, suma y reentrada con lecturas de ticks (absorc…
 - `F-TICKS-DIEZ-MERCADOS-SIN-REGLA` (2026-12-26): Reglas nacidas de lecturas de ticks (absorción, barridas, puntas, impacto, to…
 - `F-SORPRESA-FUNDAMENTAL-NO` (2026-12-26): Seguir la sorpresa de los datos económicos (real menos esperado, estandarizad…
-- `F-SINAPSIS-COT-NO-AGREGA` (2026-12-26): Posiciones de operadores (COT, nivel y cambio por clase y tipo de operador) c…
-- Ver lista completa `NO_REPETIR` (304) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (305) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 72 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 73 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

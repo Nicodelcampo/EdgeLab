@@ -2136,3 +2136,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:SALTO_VELA_REP_HOLDOUT_20261227 -->
 - **MEDIDO (2026-12-27):** RUPTURA_BALANCE_HOLDOUT_20261227: Ruptura con balance en acciones, HOLDOUT: pierde. `ruptura_balance_holdout_20261227/RESULTADO.md`. <!-- cierre:RUPTURA_BALANCE_HOLDOUT_20261227 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:RUPTURA_BALANCE_HOLDOUT_20261227 -->
+- **MEDIDO (2026-12-27):** YEN_PAGO_HOLDOUT_20261227: Yen tras el pago en HOLDOUT: casi no gana y desde 2020 nada. `yen_pago_holdout_20261227/RESULTADO.md`. <!-- cierre:YEN_PAGO_HOLDOUT_20261227 -->
+- **NO MEDIDO:** Operación en vivo o en papel. <!-- cierre:YEN_PAGO_HOLDOUT_20261227 -->
