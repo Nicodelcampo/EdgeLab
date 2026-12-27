@@ -157,14 +157,14 @@ def _repaso_mercado(sym: str, L: list[dict[str, Any]]) -> tuple[dict[str, pd.Dat
     return O, X, mal
 
 
-def repasar(raiz: Path = ROOT, guardar: Path | None = None) -> tuple[pd.DataFrame, dict[str, str]]:
+def repasar(raiz: Path | None = None, guardar: Path | None = None) -> tuple[pd.DataFrame, dict[str, str]]:
     """Todas las fichas intradía de todos los lotes, medidas otra vez en DESC con el costo de hoy y pasadas por la cuenta: una fila por ficha y mercado (y otra con todos juntos),
     más las que no se pudieron medir. `guardar`: carpeta donde dejar las operaciones (`REPASO_OPS.parquet`, fuera del repo)."""
     import json
     from concurrent.futures import ProcessPoolExecutor
     from edgelab.sdk import fichas as F
     B: dict[str, tuple[str, dict[str, Any]]] = {}
-    for p in sorted((raiz / "docs" / "research").glob("*/FICHAS.json")):
+    for p in sorted(((raiz or ROOT) / "docs" / "research").glob("*/FICHAS.json")):
         lote = json.loads(p.read_text(encoding="utf-8"))
         for f in F.expandir(lote) if isinstance(lote, dict) else []:          # una lista es una regla congelada de una lectura de REP u HOLDOUT, no un lote de exploración
             if not f.get("salida_dias"): B.setdefault(F.huella(f), (p.parent.name, f))
