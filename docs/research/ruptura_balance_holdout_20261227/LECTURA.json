@@ -1,0 +1,148 @@
+{
+ "titulo": "Ruptura de apertura en acciones con balance: pierde en HOLDOUT",
+ "fecha": "2026-12-27",
+ "campania": "RUPTURA_BALANCE_HOLDOUT_20261227",
+ "familia": "ACCIONES_CON_BALANCE",
+ "veredicto": "EN_CONTRA: neto {{HOLDOUT/neto}} % por día en HOLDOUT (p {{HOLDOUT/p}}; hacía falta 0,025 o menos) contra {{DESC/neto}} en DESC. Un minuto tarde {{HOLDOUT/neto_adverso}}. LORD++ no rechaza. No se opera.",
+ "gana": "No: pierde aun antes de costos ({{HOLDOUT/bruto}} bruto). Sharpe {{HOLDOUT/sharpe}}, entre {{HOLDOUT/ic90/0}} y {{HOLDOUT/ic90/1}}.",
+ "de_donde": "Nada que explicar: las rupturas del mismo grupo sin balance dan {{HOLDOUT/placebo_neto}}, mejor que con balance (p placebo {{HOLDOUT/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "En % por día; decide sólo la primera fila",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Días",
+    "Bruto",
+    "Neto",
+    "t",
+    "Un minuto tarde",
+    "Con 0,15 % de costo",
+    "Sin los 10 mejores días"
+   ],
+   "filas": [
+    [
+     "**HOLDOUT (decide)**",
+     "{{cortes/HOLDOUT/ops}}",
+     "{{cortes/HOLDOUT/dias}}",
+     "{{cortes/HOLDOUT/bruto}}",
+     "{{cortes/HOLDOUT/neto}}",
+     "{{cortes/HOLDOUT/t}}",
+     "{{cortes/HOLDOUT/tarde}}",
+     "{{cortes/HOLDOUT/costo15}}",
+     "{{cortes/HOLDOUT/sin10}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC/ops}}",
+     "{{cortes/DESC/dias}}",
+     "{{cortes/DESC/bruto}}",
+     "{{cortes/DESC/neto}}",
+     "{{cortes/DESC/t}}",
+     "{{cortes/DESC/tarde}}",
+     "{{cortes/DESC/costo15}}",
+     "{{cortes/DESC/sin10}}"
+    ],
+    [
+     "HOLDOUT hasta 2010-06",
+     "{{cortes/HOLDOUT_hasta201006/ops}}",
+     "{{cortes/HOLDOUT_hasta201006/dias}}",
+     "{{cortes/HOLDOUT_hasta201006/bruto}}",
+     "{{cortes/HOLDOUT_hasta201006/neto}}",
+     "{{cortes/HOLDOUT_hasta201006/t}}",
+     "{{cortes/HOLDOUT_hasta201006/tarde}}",
+     "{{cortes/HOLDOUT_hasta201006/costo15}}",
+     "{{cortes/HOLDOUT_hasta201006/sin10}}"
+    ],
+    [
+     "HOLDOUT 2010-07 a 2016",
+     "{{cortes/HOLDOUT_de2010a2016/ops}}",
+     "{{cortes/HOLDOUT_de2010a2016/dias}}",
+     "{{cortes/HOLDOUT_de2010a2016/bruto}}",
+     "{{cortes/HOLDOUT_de2010a2016/neto}}",
+     "{{cortes/HOLDOUT_de2010a2016/t}}",
+     "{{cortes/HOLDOUT_de2010a2016/tarde}}",
+     "{{cortes/HOLDOUT_de2010a2016/costo15}}",
+     "{{cortes/HOLDOUT_de2010a2016/sin10}}"
+    ],
+    [
+     "HOLDOUT desde 2017",
+     "{{cortes/HOLDOUT_desde2017/ops}}",
+     "{{cortes/HOLDOUT_desde2017/dias}}",
+     "{{cortes/HOLDOUT_desde2017/bruto}}",
+     "{{cortes/HOLDOUT_desde2017/neto}}",
+     "{{cortes/HOLDOUT_desde2017/t}}",
+     "{{cortes/HOLDOUT_desde2017/tarde}}",
+     "{{cortes/HOLDOUT_desde2017/costo15}}",
+     "{{cortes/HOLDOUT_desde2017/sin10}}"
+    ],
+    [
+     "HOLDOUT desde 2020",
+     "{{cortes/HOLDOUT_desde2020/ops}}",
+     "{{cortes/HOLDOUT_desde2020/dias}}",
+     "{{cortes/HOLDOUT_desde2020/bruto}}",
+     "{{cortes/HOLDOUT_desde2020/neto}}",
+     "{{cortes/HOLDOUT_desde2020/t}}",
+     "{{cortes/HOLDOUT_desde2020/tarde}}",
+     "{{cortes/HOLDOUT_desde2020/costo15}}",
+     "{{cortes/HOLDOUT_desde2020/sin10}}"
+    ],
+    [
+     "HOLDOUT, comprar",
+     "{{cortes/HOLDOUT_comprar/ops}}",
+     "{{cortes/HOLDOUT_comprar/dias}}",
+     "{{cortes/HOLDOUT_comprar/bruto}}",
+     "{{cortes/HOLDOUT_comprar/neto}}",
+     "{{cortes/HOLDOUT_comprar/t}}",
+     "{{cortes/HOLDOUT_comprar/tarde}}",
+     "{{cortes/HOLDOUT_comprar/costo15}}",
+     "{{cortes/HOLDOUT_comprar/sin10}}"
+    ],
+    [
+     "HOLDOUT, vender",
+     "{{cortes/HOLDOUT_vender/ops}}",
+     "{{cortes/HOLDOUT_vender/dias}}",
+     "{{cortes/HOLDOUT_vender/bruto}}",
+     "{{cortes/HOLDOUT_vender/neto}}",
+     "{{cortes/HOLDOUT_vender/t}}",
+     "{{cortes/HOLDOUT_vender/tarde}}",
+     "{{cortes/HOLDOUT_vender/costo15}}",
+     "{{cortes/HOLDOUT_vender/sin10}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "REP había replicado (+0,196 %, p 0,036). REP y HOLDOUT juntos dan +0,034 % por día en 1.392 días (t 0,5), con REP tal como se leyó. Una réplica con p de 0,036 en 42 meses no alcanzaba.",
+  "Con «salto o vela», son dos reglas de acciones con balance que fallan fuera de DESC. La idea común, seguir la primera dirección del día después del balance, queda descartada para operar.",
+  "**Revisión de errores:** otro código coincide en {{VERIFICACION.json#nuevos/en_comun}} de {{VERIFICACION.json#nuevos/motor}} operaciones, diferencia máxima {{VERIFICACION.json#nuevos/mayor_diferencia_pct}} %. HOLDOUT se parece a DESC en operaciones por mes (36 y 37), movimiento mediano (2,0 % en ambos), costo, stops y lados. Bajar los datos otra vez dio las mismas 2.510 operaciones de «salto o vela».",
+  "Máximo, mínimo y cierre de cuatro de los días más extremos (GME, ZS, TWLO, PTON) coinciden con Twelve Data con diferencias menores a 0,2 %.",
+  "El peor día es real: compra de GME el 2024-06-07, −27 %. Sin ese día HOLDOUT sigue negativo (−0,042 %)."
+ ],
+ "limites": [
+  "Segunda lectura de HOLDOUT de la familia, por excepción firmada (`ADENDA.md`). Potencia a 0,025: 0,64 con el efecto de DESC, 0,22 con la mitad.",
+  "Costo estimado. La lista de balances sólo tiene empresas que siguen cotizando.",
+  "REP se leyó con el defecto de balances viejos y no se recalculó."
+ ],
+ "frecuencia": "{{HOLDOUT/ops_mes}} días y unas 36 operaciones por mes en HOLDOUT; {{DESC/ops_mes}} días en DESC.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "no aplica — acciones al contado; los días de división se sacan.",
+ "herramientas": [
+  "edgelab/sdk/regla_fija.py",
+  "docs/research/ruptura_balance_holdout_20261227/leer.py",
+  "docs/research/ruptura_balance_holdout_20261227/verificar.py"
+ ],
+ "factor": {
+  "id": "F-ACCIONES-RUPTURA-CON-BALANCE-HOLDOUT",
+  "estado": "NO_REPETIR",
+  "reemplaza": "F-ACCIONES-RUPTURA-CON-BALANCE-REP",
+  "factor": "Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa acaba de presentar balance",
+  "efecto": "HOLDOUT {{HOLDOUT/neto}} % neto por día (p {{HOLDOUT/p}}), desde 2017 {{cortes/HOLDOUT_desde2017/neto}}; REP +0,196; DESC {{DESC/neto}}; sin balance {{HOLDOUT/placebo_neto}}",
+  "donde": "Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos",
+  "siguiente": "No operar ni pulir: REP y HOLDOUT gastados"
+ },
+ "medido": "Ruptura con balance en acciones, HOLDOUT: pierde.",
+ "no_medido": [
+  "Operación en papel o en vivo."
+ ]
+}

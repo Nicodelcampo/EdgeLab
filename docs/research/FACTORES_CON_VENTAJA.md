@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (129)
+## PISTA_VIVA (128)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre las 09:30 de ayer y las 09:30 de hoy** (`F-ACCIONES-RUPTURA-CON-BALANCE-REP`, 2026-12-27, ACCIONES_BALANCE_REP_20261227)
-  - Efecto: REP 0,1961 % neto por día (p 0,0361, p placebo 0,0025); DESC 0,1932. LORD++ no rechaza
-  - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
-  - Siguiente: No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
-  - Evidencia: `docs/research/acciones_balance_rep_20261227/RESULTADO.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1955,7 +1950,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (302)
+## NO_REPETIR (303)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2044,6 +2039,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos
   - Siguiente: No operar ni pulir: REP y HOLDOUT gastados
   - Evidencia: `docs/research/salto_vela_rep_holdout_20261227/RESULTADO.md`
+- **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa acaba de presentar balance** (`F-ACCIONES-RUPTURA-CON-BALANCE-HOLDOUT`, 2026-12-27, RUPTURA_BALANCE_HOLDOUT_20261227)
+  - Efecto: HOLDOUT −0,0752 % neto por día (p 0,8363), desde 2017 −0,2479; REP +0,196; DESC 0,1998; sin balance 0,0056
+  - Dónde: Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos
+  - Siguiente: No operar ni pulir: REP y HOLDOUT gastados
+  - Evidencia: `docs/research/ruptura_balance_holdout_20261227/RESULTADO.md`, `docs/research/acciones_balance_rep_20261227/RESULTADO.md`, `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

@@ -4002,9 +4002,9 @@
     {
      "t": 3,
      "etiqueta": "ruptura_balance_holdout_20261227",
-     "p": null,
+     "p": 0.8363,
      "nivel": 0.0018858947159882456,
-     "rechazo": null,
+     "rechazo": false,
      "reservada": true
     }
    ],
@@ -7575,6 +7575,17 @@
    "familia": "ACCIONES_CON_BALANCE",
    "run_id": "salto_vela_rep_holdout_20261227",
    "reservada": true
+  },
+  "ACCIONES_CON_BALANCE::ruptura_balance_holdout_20261227": {
+   "nivel": 0.0018858947159882456,
+   "p_simes": 0.8363,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 3,
+   "familia": "ACCIONES_CON_BALANCE",
+   "run_id": "ruptura_balance_holdout_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8454,7 +8465,18 @@
    "reserva_id": "ruptura_balance_holdout_20261227",
    "t": 3,
    "nivel": 0.0018858947159882456,
-   "resuelta": false
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.0018858947159882456,
+    "p_simes": 0.8363,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 3,
+    "familia": "ACCIONES_CON_BALANCE",
+    "run_id": "ruptura_balance_holdout_20261227",
+    "reservada": true
+   }
   }
  }
 }
