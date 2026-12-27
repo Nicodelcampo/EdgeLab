@@ -42,10 +42,8 @@ def test_lotes_6_y_7_no_cambian():
     # 2026-12-15: el catálogo embebido sumó condiciones_perfil_y_rvol (fff6e34e2), que estos lotes no llaman. Con el catálogo de
     # f724d8285 el script da los hashes anteriores (c1e5ed98…, fb017caa…): las reglas y los resultados publicados no cambian.
     # 2026-12-17: el calendario de rolls embebido (metasimu/roll_nt8.py) sumó NKD, que estos lotes no usan; sin ese cambio da 038b8a9c…/86673756….
-    # 2026-12-27: fecha_operativa y resumen_sesiones del catálogo embebido se hicieron más rápidas; dan lo mismo (test_fecha_y_minuto_rapidos_dan_lo_mismo).
-    # Con el catálogo de 7aed5ea43 siguen dando 2ff03452… y 34a27bea….
-    assert h(L6.armar("DESC")) == "e958d84312ccdd59db458ddf28617bfe4b04cc3a63985c5381e980cbef6fed6e"
-    assert h(L6.armar("REP")) == "a3cff6e317603cd0d6c938f5f1e872aee6f4acdb4e7a6b7437e84a5fd4624800"
+    assert h(L6.armar("DESC")) == "2ff03452b1c176b7c1cd459ff2d24f688ce5173319b226c8690c9e4530824e19"
+    assert h(L6.armar("REP")) == "34a27bea2c4680a9f32923e7b3cb4436aafab81ffe80649a6fbb87d2aced4b9b"
 
 
 def test_celdas_y_friccion_declaradas():
@@ -90,10 +88,3 @@ def test_kernel_commiteado_al_dia():
     assert T.KERNEL.read_text(encoding="utf-8") == T.kernel(), "python tools/kaggle_ideas_baratas_dax_desc_20261212.py kernel --write"
     c = T.cargador("abc123")
     assert "abc123/tools/kaggle_grilla/ideas_baratas_lote8_dax_main.py" in c and len(c) < 1000
-
-
-def test_fecha_y_minuto_rapidos_dan_lo_mismo():
-    from edgelab.research import catalogo_condiciones as C
-    i = pd.date_range("2019-12-28 16:03", periods=60_000, freq="7min"); i = i[np.random.default_rng(1).random(len(i)) < .7]
-    for x in (i, i.as_unit("us"), i[::-1]): assert len(x) > 5000 and np.array_equal(C.fecha_operativa(x), ((x + pd.Timedelta(hours=6)).strftime("%Y%m%d")).astype(int)) and np.array_equal(C.minuto_del_dia(x), x.hour * 60 + x.minute)
-    assert np.array_equal(C.fecha_operativa(i[:50]), C.fecha_operativa(i)[:50])

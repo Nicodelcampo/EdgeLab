@@ -260,3 +260,10 @@ def test_si_falta_un_archivo_la_ficha_se_nombra_y_no_frena_al_explorar(monkeypat
     L = [dict(id=i, senal="SIEMPRE", mercados=["NQ", "ES"], ventana=["09:30", "15:55"]) for i in ("CON", "SIN")]; falta = {}
     O = F.operaciones(L, faltan=falta); assert list(O) == ["CON"] and len(O["CON"]) == 2 and "opciones" in falta["SIN"]
     with pytest.raises(FileNotFoundError): F.operaciones(L)
+
+
+def test_fechas_y_minutos_rapidos_dan_lo_mismo_que_el_catalogo():
+    from edgelab.research import catalogo_condiciones as C
+    from edgelab.sdk import datos as D
+    i = pd.date_range("2019-12-28 16:03", periods=60_000, freq="7min"); i = i[np.random.default_rng(1).random(len(i)) < .7]
+    for x in (i, i.as_unit("us"), i[::-1], i[:1], i[:0]): assert np.array_equal(D.fechas_rapidas(x), C.fecha_operativa(x)) and np.array_equal(D.minuto_del_dia(x), x.hour * 60 + x.minute)

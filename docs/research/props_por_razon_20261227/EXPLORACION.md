@@ -33,7 +33,7 @@ La ruptura sin contexto pierde a favor (−26,4) y también en contra: esos día
 
 ## Infraestructura
 - `exige`: antes de correr dice si la idea es en vano. `explorar` agrega la columna «En la cuenta, hoy». `en-cuenta` repasa todo lo medido.
-- `buscar`: de 32 a 4,5 segundos. Cargar los 16 mercados: de 131 a 64. Ocho fichas, de 25,8 a 15,4. Mismas 40.096 filas que el código anterior.
+- `buscar`: de 32 a 4,5 segundos. Cargar cuatro mercados: de 22,8 a 13 (dos repeticiones). Un lote de ocho fichas casi no cambia: de 23 a entre 19 y 23. Mismas 40.096 filas que el código anterior.
 - Si falta un archivo, esa ficha se saltea y queda nombrada; antes se caía el lote. Al confirmar sigue frenando todo.
 
 ## Verificación

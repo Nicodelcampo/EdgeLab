@@ -154,6 +154,19 @@ def cargar_sesiones_nt8(
     return s.reset_index(drop=True)
 
 
+def fechas_rapidas(idx: Any) -> np.ndarray:
+    """Lo mismo que `catalogo_condiciones.fecha_operativa` para marcas sin zona, con la fecha calculada una vez por día y no por vela.
+    Va acá y no en el catálogo porque ese archivo está copiado dentro de scripts de Kaggle ya publicados y no se toca."""
+    d = (pd.DatetimeIndex(idx) + pd.Timedelta(hours=6)).to_numpy().astype("datetime64[D]").astype(np.int64)
+    if not len(d): return CC.fecha_operativa(idx)
+    a = int(d.min()); u = pd.DatetimeIndex(np.arange(a, int(d.max()) + 1).astype("datetime64[D]")); return (u.year * 10000 + u.month * 100 + u.day).to_numpy()[d - a]
+
+
+def minuto_del_dia(idx: Any) -> np.ndarray:
+    """Hora × 60 + minuto de cada marca sin zona, con cuentas enteras."""
+    t = pd.DatetimeIndex(idx).to_numpy(); return (t - t.astype("datetime64[D]")).astype("timedelta64[m]").astype(np.int32)
+
+
 _bloque = lru_cache(maxsize=None)(holdout.a5_bloque)          # la partición de cada fecha es fija: se calcula una vez por proceso, no por mercado
 
 
@@ -175,7 +188,7 @@ def coser_sin_pausa(M: pd.DataFrame) -> tuple[pd.DataFrame, dict[int, float]]:
 def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(S por sesión con atr previo, bloque e id de tramo contiguo, velas con fecha operativa y minuto NY)."""
     M = leer_m1nt8(raiz_datos() / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet")
-    f = CC.fecha_operativa(M.index); u, k = np.unique(f, return_inverse=True); bl = {int(x): _bloque(int(x)) for x in u}
+    f = fechas_rapidas(M.index); u, k = np.unique(f, return_inverse=True); bl = {int(x): _bloque(int(x)) for x in u}
     M = M[np.array([bl[int(x)] in bloques for x in u])[k]]; saltos = None
     if not M.index.is_monotonic_increasing: M = M.sort_index()
     if sym in EMPALME_SIN_PAUSA: M, saltos = coser_sin_pausa(M)
@@ -185,7 +198,7 @@ def sesiones_y_velas_nt8(sym: str, bloques: tuple[str, ...] = ("DESC", "REP")) -
     S["atr"] = media_previa(tr, S.contigua.to_numpy(bool), CC.VENTANA_ATR, 15)
     S["blq"] = [bl[int(x)] for x in S.index]; S["bid"] = bloques_contiguos(S.index.to_numpy(np.int64), S.blq.to_numpy(str))
     ix = pd.DatetimeIndex(M.index)
-    D = pd.DataFrame(dict(t=ix, f=CC.fecha_operativa(ix), m=CC.minuto_del_dia(ix), o=M.o.to_numpy(float),
+    D = pd.DataFrame(dict(t=ix, f=fechas_rapidas(ix), m=minuto_del_dia(ix), o=M.o.to_numpy(float),
                           h=M.h.to_numpy(float), l=M.l.to_numpy(float), c=M.c.to_numpy(float)))
     if "v" in M: D["v"] = M.v.to_numpy(float)
     return S, D
