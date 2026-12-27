@@ -3980,7 +3980,7 @@
   "ACCIONES_CON_BALANCE": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 2,
+   "t": 3,
    "rechazos": [],
    "historia": [
     {
@@ -3997,6 +3997,14 @@
      "p": 0.2324,
      "nivel": 0.003607974489558189,
      "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 3,
+     "etiqueta": "ruptura_balance_holdout_20261227",
+     "p": null,
+     "nivel": 0.0018858947159882456,
+     "rechazo": null,
      "reservada": true
     }
    ],
@@ -8440,6 +8448,13 @@
     "run_id": "salto_vela_rep_holdout_20261227",
     "reservada": true
    }
+  },
+  "ACCIONES_CON_BALANCE::ruptura_balance_holdout_20261227": {
+   "familia": "ACCIONES_CON_BALANCE",
+   "reserva_id": "ruptura_balance_holdout_20261227",
+   "t": 3,
+   "nivel": 0.0018858947159882456,
+   "resuelta": false
   }
  }
 }
