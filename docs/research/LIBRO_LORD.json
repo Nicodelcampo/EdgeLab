@@ -3994,6 +3994,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "TRABADO_CON_AMPLITUD": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "trabado_amplitud_rep_20261227",
+     "p": 0.0861,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7471,6 +7489,17 @@
    "familia": "ACCIONES_CON_BALANCE",
    "run_id": "acciones_balance_rep_20261227",
    "reservada": true
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_rep_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0861,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "TRABADO_CON_AMPLITUD",
+   "run_id": "trabado_amplitud_rep_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8270,6 +8299,24 @@
     "t": 1,
     "familia": "ACCIONES_CON_BALANCE",
     "run_id": "acciones_balance_rep_20261227",
+    "reservada": true
+   }
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_rep_20261227": {
+   "familia": "TRABADO_CON_AMPLITUD",
+   "reserva_id": "trabado_amplitud_rep_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0861,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "TRABADO_CON_AMPLITUD",
+    "run_id": "trabado_amplitud_rep_20261227",
     "reservada": true
    }
   }

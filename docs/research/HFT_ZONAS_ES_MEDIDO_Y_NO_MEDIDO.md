@@ -2125,3 +2125,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-27):** ACCIONES_BALANCE_REP_20261227: Ruptura de apertura en acciones con balance en REP: replica. `acciones_balance_rep_20261227/RESULTADO.md`. <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:ACCIONES_BALANCE_REP_20261227 -->
+- **MEDIDO (2026-12-27):** TRABADO_AMPLITUD_REP_20261227: Trabado con amplitud en REP: replica. `trabado_amplitud_rep_20261227/RESULTADO.md`. <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->
+- **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->

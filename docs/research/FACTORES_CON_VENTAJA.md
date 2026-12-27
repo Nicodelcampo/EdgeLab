@@ -34,11 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
   - Siguiente: No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
   - Evidencia: `docs/research/acciones_balance_rep_20261227/RESULTADO.md`
-- **Seguir la noche hasta las 16:30 cuando el mercado viene trabado (10 a 20 sesiones con recorrido y sin avance) y muchos mercados se mueven a la vez; entrada de 00:00 a 08:00, stop 0,5 ATR, dos por día** (`F-TRABADO-CON-AMPLITUD`, 2026-12-27, PICOS_MECANISMO_20261227)
-  - Efecto: +0,048 ATR neto (0,097 R, t 3,3, 17 ops por mes); todas +0,039 (25 por mes); destrabado -0,061 y moviéndose solo -0,023; p 0,0025 al azar; en divisas al contado con los mismos cortes, bruto +0,051 (t 2,2)
-  - Dónde: 13 futuros, DESC 2009-2026; el bruto se repite en 9 divisas al contado
-  - Siguiente: Lectura única en REP si Nico lo decide, sin filtros y con las cuatro condiciones como dato secundario
-  - Evidencia: `docs/research/picos_mecanismo_20261227/EXPLORACION.md`, `docs/research/trabado_filtros_20261227/EXPLORACION.md`
+- **Seguir la noche hasta las 16:30 cuando el mercado viene trabado (10 a 20 sesiones con recorrido y sin avance) y muchos mercados se mueven a la vez; entrada de 00:00 a 08:00, stop 0,5 ATR, dos por día** (`F-TRABADO-CON-AMPLITUD-REP`, 2026-12-27, TRABADO_AMPLITUD_REP_20261227)
+  - Efecto: REP 0,069 R neto por operación (p 0,0861, p placebo 0,0025); DESC 0,0966; oro 0,0579 y resto 0,0705 en REP. LORD++ no rechaza
+  - Dónde: 13 futuros 2009-2026; HOLDOUT sin leer
+  - Siguiente: No quitar mercados ni sumar filtros mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
+  - Evidencia: `docs/research/trabado_amplitud_rep_20261227/RESULTADO.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1360,7 +1360,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (122)
+## EN_SEGUIMIENTO (121)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1374,11 +1374,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Oro, acciones y 15 futuros, DESC
   - Siguiente: Definir un pico por tamaño, toques, volumen, antigüedad y escala, con una sola definición para todas las reglas
   - Evidencia: `docs/ESTADO_Y_PENDIENTES.md`, `docs/research/metales_noche_picos_20261226/EXPLORACION.md`, `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`
-- **Filtrar trabado con amplitud: sale del rango de ayer, se mueve más que los demás, el VIX no subió ayer y especuladores sin cargar para ese lado** (`F-TRABADO-CUATRO-CONDICIONES`, 2026-12-27, TRABADO_FILTROS_20261227)
-  - Efecto: Futuros: 3 o 4 condiciones +0,090 contra -0,001, igual R por mes con caída de 10,6 en vez de 27,8; divisas al contado al revés (-0,014 contra +0,028)
-  - Dónde: 13 futuros y 9 divisas al contado, DESC
-  - Siguiente: No agregarlo a la regla; mirarlo como dato secundario si se lee REP
-  - Evidencia: `docs/research/trabado_filtros_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -1975,7 +1970,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (293)
+## NO_REPETIR (294)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2009,6 +2004,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 13 futuros, DESC
   - Siguiente: No insistir con salidas
   - Evidencia: `docs/research/picos_mecanismo_20261227/EXPLORACION.md`
+- **Filtrar trabado con amplitud: sale del rango de ayer, se mueve más que los demás, el VIX no subió ayer y especuladores sin cargar para ese lado** (`F-TRABADO-CUATRO-CONDICIONES`, 2026-12-27, TRABADO_FILTROS_20261227)
+  - Efecto: Futuros: 3 o 4 condiciones +0,090 contra -0,001, igual R por mes con caída de 10,6 en vez de 27,8; divisas al contado al revés (-0,014 contra +0,028). En REP al revés: 3 o 4 condiciones -0,049 R contra +0,139 R
+  - Dónde: 13 futuros y 9 divisas al contado, DESC
+  - Siguiente: No usarlo: falló en divisas al contado y en REP
+  - Evidencia: `docs/research/trabado_filtros_20261227/EXPLORACION.md`, `docs/research/trabado_amplitud_rep_20261227/RESULTADO.md`
 - **Filtrar trabado con amplitud por nivel del VIX, VIX9D, sesgo, gamma, índice débil, volumen de la noche, volatilidad propia, ayer de ida y vuelta, dato de EE. UU. o rumbo de la familia** (`F-TRABADO-FILTROS-QUE-NO`, 2026-12-27, TRABADO_FILTROS_20261227)
   - Efecto: t entre -0,6 y 0,9 con el signo esperado; ninguno pasa
   - Dónde: 13 futuros, DESC
