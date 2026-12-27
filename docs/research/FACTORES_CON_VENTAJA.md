@@ -1345,7 +1345,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (123)
+## EN_SEGUIMIENTO (122)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1369,11 +1369,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Siete planes, 630 combinaciones, forma de los días DESC 2018-2026
   - Siguiente: Decide Nico si compra; antes, sumar otra pata con otro motivo
   - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
-- **YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT** (`F-YEN-PAGO-EN-CUENTA`, 2026-12-27, yen_en_cuenta_20261227)
-  - Efecto: 1 contrato 6J suma 100 a 230 USD por año, 3 contratos 400 a 740; HOLDOUT (116 fechas) pasa 92 % con la ventaja de DESC, 39 % con la mitad
-  - Dónde: 6J, 1,6 operaciones por mes
-  - Siguiente: Decidir si se abre HOLDOUT una vez, con la regla congelada
-  - Evidencia: `docs/research/yen_en_cuenta_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -1965,7 +1960,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (305)
+## NO_REPETIR (310)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2064,11 +2059,36 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: futuros, sólo DESC
   - Siguiente: No armar otra tanda igual
   - Evidencia: `docs/research/obligados_tercera_20261227/EXPLORACION.md`
+- **YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT** (`F-YEN-PAGO-EN-CUENTA`, 2026-12-27, yen_en_cuenta_20261227)
+  - Efecto: 1 contrato 6J suma 100 a 230 USD por año, 3 contratos 400 a 740; HOLDOUT (116 fechas) pasa 92 % con la ventaja de DESC, 39 % con la mitad
+  - Dónde: 6J, 1,6 operaciones por mes
+  - Siguiente: Superado: HOLDOUT se leyó el 2026-12-27 y casi no gana (F-YEN-PAGO-HOLDOUT-CASI-NADA). No sumarlo a la cuenta
+  - Evidencia: `docs/research/yen_en_cuenta_20261227/EXPLORACION.md`
 - **Comprar yenes tras el fix de Tokio el día 25 y el último hábil** (`F-YEN-PAGO-HOLDOUT-CASI-NADA`, 2026-12-27, YEN_PAGO_HOLDOUT_20261227)
   - Efecto: HOLDOUT 0,0298 R (p 0,2966), REP 0,1305, DESC 0,1844; fuera de DESC desde 2020 0,009
   - Dónde: 6J, 1,6 operaciones por mes
   - Siguiente: No operar ni ajustar; REP y HOLDOUT gastados
   - Evidencia: `docs/research/yen_pago_holdout_20261227/RESULTADO.md`, `docs/research/yen_pago_rep_20261226/RESULTADO.md`
+- **85 series diarias ajenas al mercado (clima, Kp, luna, sismos, posteos de Trump, Wikipedia, EPU, riesgo geopolítico, sentimiento, EFFR y SOFR, GDELT, SEC) para elegir dirección en 16 futuros** (`F-DATOS-RAROS-DIARIOS-NO`, 2026-12-27, datos_raros_20261227)
+  - Efecto: 48.155 celdas: correlación entre mitades de años 0,003 (p 0,43); las elegidas dan −0,001 ATR en la otra mitad. El aparato ve un efecto plantado de 0,20 ATR con 500 días
+  - Dónde: DESC 2006-2026, noche, rueda y seguimiento
+  - Siguiente: No repetir a ciegas; sólo volver con una causa concreta y un día obligado
+  - Evidencia: `docs/research/datos_raros_20261227/EXPLORACION.md`, `docs/research/datos_raros_20261227/CIEGO.json`
+- **Seguir el movimiento de 5 minutos tras posteos de Trump, 8-K de gigantes, sismos en Japón o el toque de números redondos** (`F-HECHOS-CON-MINUTO-NO`, 2026-12-27, datos_raros_20261227)
+  - Efecto: 18 de 348 celdas con t mayor que 2, lo que da el azar; el único hallazgo salía de la palabra «down» tomada por «dow»; redondos menos de +0,008 ATR contra un nivel cualquiera
+  - Dónde: NQ, ES, YM, RTY, CL, GC, ZN, 6E, 6J, NKD; redondos en 16 futuros, DESC
+  - Siguiente: No repetir; escribir las palabras con límites y probar el tema contra una palabra sin sentido
+  - Evidencia: `docs/research/datos_raros_20261227/EXPLORACION.md`, `docs/research/datos_raros_20261227/POSTEOS.csv`, `docs/research/datos_raros_20261227/MINUTOS.csv`, `docs/research/datos_raros_20261227/REDONDOS.csv`
+- **Comprar en la rueda los futuros que ayer cerraron abajo y vender los que cerraron arriba (lo encontraron solas 4.000 fórmulas al azar)** (`F-REVERSION-DE-UN-DIA-ENTRE-FUTUROS-NO-PAGA`, 2026-12-27, datos_raros_20261227)
+  - Efecto: Bruto +0,026 ATR (t 3,5; p 0,010 contra la mejor de 81), costo 0,040, neto −0,018; desde 2020 −0,007. 14 de 16 mercados con el mismo signo
+  - Dónde: 16 futuros, 09:31 a 15:55, DESC
+  - Siguiente: No operarla sola. Sirve de vara: una regla diaria entre futuros tiene que superar 0,04 ATR de costo
+  - Evidencia: `docs/research/datos_raros_20261227/EXPLORACION.md`, `docs/research/datos_raros_20261227/REVERSION.csv`, `docs/research/datos_raros_20261227/JUNTAS.csv`
+- **No tomar rupturas hacia el lado donde ayer cerró en el extremo** (`F-RUPTURA-QUE-PERSIGUE-EL-CIERRE-DE-AYER`, 2026-12-27, datos_raros_20261227)
+  - Efecto: Sin contexto −0,199 contra −0,067 R en NQ (p 0,001); con el contexto que ya usa ORB_NQ no hay diferencia (+0,050 contra +0,037; p 0,61)
+  - Dónde: ORB_NQ y RUPTURA_PREVIA en NQ, ES, YM y RTY, DESC
+  - Siguiente: No agregar el filtro: el contexto de 2 de 3 ya hace ese trabajo
+  - Evidencia: `docs/research/datos_raros_20261227/EXPLORACION.md`, `docs/research/datos_raros_20261227/NO_PERSEGUIR.csv`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

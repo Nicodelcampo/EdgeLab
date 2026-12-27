@@ -1,6 +1,6 @@
 # YEN_PAGO — Comprar yenes después del pago de los importadores
 
-Estado: SANA · evidencia: pista de DESC (GENERADO por `python -m edgelab estrategias YEN_PAGO --write`; se edita `config/estrategias.json`)
+Estado: SANA · evidencia: HOLDOUT casi nada (REP y HOLDOUT ya gastados) (GENERADO por `python -m edgelab estrategias YEN_PAGO --write`; se edita `config/estrategias.json`)
 
 Los importadores japoneses compran dólares en el fix de Tokio; después el yen se recupera.
 

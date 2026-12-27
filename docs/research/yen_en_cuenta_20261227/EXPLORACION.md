@@ -1,5 +1,7 @@
 # El yen en la cuenta de ORB_NQ, y si su HOLDOUT puede decidir algo
 
+> **Superado el mismo día:** HOLDOUT se leyó una vez y casi no gana (+0,030 R, p 0,30; `docs/research/yen_pago_holdout_20261227/RESULTADO.md`). Las cuentas de abajo quedan como registro: el yen no se suma a la cuenta.
+
 Estado: EXPLORACION. No abrió HOLDOUT: de ese tramo sólo se contaron fechas.
 Frecuencia: 1,6 operaciones por mes.
 Lectura en dos preguntas: (1) ¿gana neto? DESC +0,184 R (224 ops), REP +0,131 R (66 ops, p 0,12). (2) ¿De dónde sale? Del pago de los importadores japoneses (día 25 y último hábil).
