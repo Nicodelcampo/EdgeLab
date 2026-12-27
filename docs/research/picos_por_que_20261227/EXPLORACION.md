@@ -4,6 +4,8 @@ Estado: EXPLORACION, sólo días DESC, 2026-12-27. Seis explicaciones escritas a
 Frecuencia: ORO_MADRUGADA tiene 530 operaciones DESC; no se propone ninguna regla nueva.
 Lectura en dos preguntas: ¿gana neto? Fuera del oro, no: seguir el movimiento con picos por delante da −0,027 ATR neto en los 12 mercados que decidían. ¿De dónde sale en el oro? De que el movimiento nace dentro de una zona con giros recientes; el pico no empuja al precio.
 
+> **Corregido el mismo día** (`oro_picos_versiones_20261227`): con más versiones de pico y sólo de noche, el efecto bruto sí aparece en otros mercados (+0,049 ATR, t 2,5), pero no paga el costo fuera de oro y plata. Para operar, la respuesta de abajo sigue valiendo.
+
 **Respuesta: no llevar el filtro a otras estrategias.** En el oro marca un tipo de día, no una fuerza que atraiga al precio, y esa explicación falló cuando se la puso a prueba en otros mercados.
 
 ## 1. Qué pasa en el oro

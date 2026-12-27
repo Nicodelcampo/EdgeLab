@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Acciones de EE. UU. con más volumen relativo de apertura, DESC 2004-2026
   - Siguiente: Lectura única en REP de «salto o vela» con la regla sin tocar, si Nico lo decide
   - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
+- **ORO_MADRUGADA sólo cuando hay picos por delante de dos épocas: de las 5 sesiones previas y de 6 a 15 atrás, los dos a menos de 0,25 ATR** (`F-ORO-DOBLE-PICO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
+  - Efecto: +0,189 ATR neto (168 ops, t 3,9) contra -0,005 el resto; 18 de 19 años; p 0,003 contra la mejor pareja del azar; 108 de 108 vecinas a favor; corte causal +0,179
+  - Dónde: GC, DESC 2008-2026, 1,3 operaciones por mes
+  - Siguiente: Lectura única en REP junto con la plata, si Nico lo decide
+  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
+- **Plata: seguir a las 03:00 NY lo que se movió desde las 18:00 (más de 0,3 ATR) si hay doble pico por delante, hasta las 16:30** (`F-PLATA-NOCHE-DOBLE-PICO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
+  - Efecto: +0,105 ATR neto (173 ops, t 2,4), impares +0,120 y pares +0,096; correlación 0,22 con ORO_MADRUGADA. Se destacó entre 14 mercados y dos horas
+  - Dónde: SI, DESC 2008-2026, 1,4 operaciones por mes
+  - Siguiente: Leerla junto con el oro, no sola
+  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -665,7 +675,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (118)
+## PALANCA_DE_DISENO (119)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -679,6 +689,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 15 futuros, 910.890 casos, DESC 2005-2026
   - Siguiente: No diseñar entradas que esperen que el precio busque un pico
   - Evidencia: `docs/research/picos_por_que_20261227/EXPLORACION.md`
+- **Probar otras definiciones de un filtro sólo suma evidencia si marcan días distintos** (`F-VERSIONES-DEL-MISMO-FILTRO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
+  - Efecto: 22 versiones de pico equivalen a unas 3 pruebas; la que más aportó fue la menos parecida a la original (0,27), y exigir las dos juntas subió el neto de +0,115 a +0,189
+  - Dónde: ORO_MADRUGADA, DESC
+  - Siguiente: Al reforzar un filtro, buscar otra fuente o época del mismo motivo y pedir acuerdo
+  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1960,10 +1975,10 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No insistir con rupturas de rango en futuros a estos costos
   - Evidencia: `docs/research/rangos_volumen_20261227/EXPLORACION.md`
 - **Usar picos por delante, extremo de 5 días cerca y ayer angosto como filtro de reglas que siguen el movimiento, fuera de metales** (`F-MERCADO-COMPRIMIDO-NO-SE-TRASLADA`, 2026-12-27, PICOS_POR_QUE_20261227)
-  - Efecto: Diferencia de -0,003 ATR (t 0,1) con los tres juntos y +0,011 (t 1,2) con picos solos en los 12 mercados que decidían; en metales +0,021 (t 2,4)
+  - Efecto: Diferencia de -0,003 ATR (t 0,1) con los tres juntos y +0,011 (t 1,2) con picos solos en los 12 mercados que decidían; en metales +0,021 (t 2,4). Con doble pico y de noche el efecto bruto sí aparece (+0,049, t 2,5) sin pagar el costo
   - Dónde: Índices, bonos, divisas y energía, DESC 2005-2026; ORB_NQ y RUPTURA_PREVIA tampoco cambian
   - Siguiente: Dejar el filtro sólo en ORO_MADRUGADA; en energía (+0,049, t 3,0) se miró después y se concentra antes de 2016
-  - Evidencia: `docs/research/picos_por_que_20261227/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`
+  - Evidencia: `docs/research/picos_por_que_20261227/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`, `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
 - **Después de un balance: ir en contra del salto o del día, retroceso al VWAP, estirón contra el VWAP, seguir desde las 10:00 o más tarde, y última hora** (`F-BALANCE-CONTRA-Y-TARDE-NO`, 2026-12-27, BALANCES_INTRADIA_20261227)
   - Efecto: En contra pierde siempre (hasta -22 pb); seguir el salto confirmado a las 11:30 daba +13,0 al elegir y -0,4 en los otros 106 meses; el resto no paga el costo
   - Dónde: Mismas acciones, DESC 2004-2026
