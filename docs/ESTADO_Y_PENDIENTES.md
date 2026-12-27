@@ -8,6 +8,16 @@ semántica completa de cada rama. El trabajo no pusheado de la PC no es visible.
 [Snapshot legible por agentes](../config/repository_inventory_20261010.json).
 Los conteos son congelados: el PR de este cierre es adicional y no los modifica.
 
+## Pendiente: los picos, su efecto y cómo detectarlos (Nico, 2026-12-27)
+
+**Qué se sabe.** El efecto cambia de signo según la regla: por delante, suman en ORO_MADRUGADA; hacia el stop, restan en acciones desde 2017 y suman en rupturas de futuros. Contar giros separa menos que contar cuántas velas pasaron por la zona. Salir en picos no mejora ninguna regla medida.
+
+**Qué falta.**
+1. Una definición única de pico: tamaño contra lo que lo rodea, toques, volumen operado ahí, antigüedad y escala (15 minutos, 1 hora, día).
+2. Distinguir pico suelto, zona con varios toques y pico ya roto.
+3. Entender por qué cambia el signo: si actúa como imán, como freno o como señal de zona muy operada.
+4. Recién después, volver a probarlo como filtro, con reparto en tercios.
+
 ## Avance posterior al corte: AVZVOL incremental
 
 Se preparó [protocolo y controles sintéticos](research/AVZVOL_SIGUIENTE_ETAPA_20261010.md):

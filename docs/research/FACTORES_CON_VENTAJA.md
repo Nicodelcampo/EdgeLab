@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (128)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre el cierre de ayer y las 09:30** (`F-ACCIONES-RUPTURA-CON-BALANCE`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
+  - Efecto: +19,3 pb netos por día operado (t 3,5; 5.614 operaciones, 37 por mes) y positivo en los tres grupos de meses y las tres épocas; un minuto tarde +7,4 (t 1,3); vender +22,0, comprar +10,3
+  - Dónde: Acciones de EE. UU., 163 meses DESC 2003-2026
+  - Siguiente: Leerla como principal en REP si Nico lo autoriza; medir spread real en la apertura
+  - Evidencia: `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
+- **ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si ayer fue quieto** (`F-ORO-MADRUGADA-PICOS-POR-DELANTE`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
+  - Efecto: Con picos +0,132 ATR neto (t 3,5), sin picos -0,020; con al menos uno de los dos +0,123 (387 operaciones, 3 por mes, t 4,1); 24 de 24 parámetros van para el mismo lado
+  - Dónde: GC, DESC 2008-2026; no se repite en platino ni paladio
+  - Siguiente: Elegido en los mismos datos y REP y HOLDOUT de la regla ya gastados: versión candidata, decide Nico
+  - Evidencia: `docs/research/metales_noche_picos_20261226/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -650,10 +660,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (116)
+## PALANCA_DE_DISENO (117)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
+  - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
+  - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
+  - Siguiente: Usarla sólo donde el recorrido supere varias veces el costo
+  - Evidencia: `docs/research/rangos_volumen_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1305,10 +1320,20 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (119)
+## EN_SEGUIMIENTO (121)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Descartar rupturas de acciones con historia de precio entre la entrada y el stop, con reparto forzado en tercios** (`F-ACCIONES-PICOS-HACIA-EL-STOP`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
+  - Efecto: Neto +18,2 y +27,1 pb en 91 meses y -10,8 en los otros 72; por época -16,5, +9,0 y +25,5 desde 2017
+  - Dónde: 20 acciones con más volumen relativo, DESC 2003-2026
+  - Siguiente: Mejorar cómo se detecta un pico antes de volver a medir
+  - Evidencia: `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
+- **Pendiente de Nico: profundizar en los picos, su efecto y cómo se detectan e interpretan** (`F-PICOS-MEJORAR-DETECCION`, 2026-12-27, PICOS_PENDIENTE_20261227)
+  - Efecto: El signo cambia con la regla: por delante suman en ORO_MADRUGADA (+0,132 contra -0,020); hacia el stop restan en acciones desde 2017 y suman en rupturas de futuros
+  - Dónde: Oro, acciones y 15 futuros, DESC
+  - Siguiente: Definir un pico por tamaño, toques, volumen, antigüedad y escala, con una sola definición para todas las reglas
+  - Evidencia: `docs/ESTADO_Y_PENDIENTES.md`, `docs/research/metales_noche_picos_20261226/EXPLORACION.md`, `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -1905,10 +1930,25 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (285)
+## NO_REPETIR (288)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
+  - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
+  - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
+  - Siguiente: No insistir con niveles diarios en acciones en juego
+  - Evidencia: `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
+- **Romper de noche el rango de la reapertura, de Asia, de ayer, de 5 o de 20 sesiones en oro, plata y cobre, a favor o en contra; filtro de picos hacia el stop en la reapertura de 0,2 ATR** (`F-METALES-RUPTURAS-DE-NOCHE-NO`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
+  - Efecto: 44 combinaciones netas negativas (bruto -0,024 a +0,025 ATR contra 0,04 de costo); el filtro de picos congelado da +0,007 (t 0,3) en platino y paladio
+  - Dónde: GC, SI, HG y OANDA, DESC 2005-2026
+  - Siguiente: No insistir con rupturas nocturnas de metales
+  - Evidencia: `docs/research/metales_noche_picos_20261226/EXPLORACION.md`
+- **Romper rangos fijos o cajas quietas en futuros, a favor o en contra, filtrando por volumen del rango y de la vela, absorción en velas, fakeout, horario, picos, nodo de volumen y VWAP** (`F-RANGOS-VOLUMEN-PICOS-NODO-NO-PAGA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
+  - Efecto: Las 100 mejores de media historia dan -0,020 ATR neto en la otra (t -5,5); juntando seis condiciones el bruto llega a +0,022 contra 0,037 de costo
+  - Dónde: 15 futuros, 659.787 eventos, 102.640 combinaciones, DESC 2005-2026
+  - Siguiente: No insistir con rupturas de rango en futuros a estos costos
+  - Evidencia: `docs/research/rangos_volumen_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

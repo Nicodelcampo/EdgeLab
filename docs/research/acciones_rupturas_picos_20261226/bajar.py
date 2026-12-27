@@ -101,7 +101,15 @@ if __name__ == "__main__":
     for lin in (tmp / "nasdaqtraded.txt").read_text().splitlines()[1:]:
         c = lin.split("|")
         if len(c) > 8 and (c[5] == "Y" or c[7] == "Y"): etf.add(c[1])
-    if "-" in sys.argv[2]: B = [tuple(sys.argv[2].split("-"))]
+    if sys.argv[2] == "tercero":                             # los DESC de 2003 en adelante que no están en los otros dos grupos
+        from edgelab.holdout import a5_meses
+        v = {z for q in (E.ELECCION, E.RESERVA) for b in q for z in E.meses(*b)}; B = []
+        for z in ((y, m) for y in range(2003, 2027) for m, c in sorted(a5_meses(y).items()) if c == "DESC" and y * 100 + m <= 202603 and (y, m) not in v):
+            n = z[0] * 12 + z[1]; k = f"{z[0]}{z[1]:02d}"
+            if B and n == B[-1][2] + 1: B[-1][1:] = [k, n]
+            else: B.append([k, k, n])
+        B = [(a, b) for a, b, _ in B]
+    elif "-" in sys.argv[2]: B = [tuple(sys.argv[2].split("-"))]
     else: B = {"eleccion": E.ELECCION, "reserva": E.RESERVA}[sys.argv[2]]
     B = sorted(B, key=lambda b: -len(list(E.meses(*b)))); carga = [0] * partes; mio = []
     for b in B:
