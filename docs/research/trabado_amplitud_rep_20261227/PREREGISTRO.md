@@ -29,6 +29,7 @@ Potencia previa: remuestreo de los 122 meses DESC a 36 meses, p <= 0,10: 0,74 co
 - `REPLICA`: neto > 0 y p mensual <= 0,10 en REP. `SIN_POTENCIA`: neto > 0 y p > 0,10. `NO_REPLICA`: neto <= 0.
 - **Descriptivo, no decide:** todas sin el tope de dos, familias, lados, tres épocas, cinco minutos tarde, costo adverso.
 - **Dato secundario escrito de antes:** operaciones con 3 o 4 de las cuatro condiciones de `trabado_filtros_20261227` contra las de 0 a 2. En DESC, +0,160 contra +0,033 R, pero en divisas al contado dio al revés. No cambia el veredicto ni la regla; sólo si el signo se repite se sigue mirando.
+- **Oro y el resto por separado** (pedido de Nico, agregado antes de leer REP): descriptivo. En DESC, oro +0,092 R (155 operaciones, t 1,0) y los otros 12 +0,097 (1.875, t 3,2). El oro solo trae unas 45 operaciones en REP: no alcanza para decidir.
 - No se ajusta nada después de leer ni se eligen mercados con REP. Sólo un rechazo de LORD++ permitiría decir «confirmado».
 - Lo esperado en 36 meses: unas 600 operaciones y +58 R con el efecto medido; la mitad con la mitad.
 

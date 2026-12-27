@@ -104,7 +104,7 @@ def cortes(e: pd.DataFrame) -> dict:
     import amplitud as AM
     C = {}; fam = e.sym.map(AM.FAM).fillna("divisas")
     for b in sorted(set(e.bloque)):
-        z = e[e.bloque == b]; x = z[z.dos]; f = fam[x.index]; q = {"decide": x, "todas": z, **{k: x[f == k] for k in sorted(set(fam))}, "comprar": x[x.g > 0], "vender": x[x.g < 0], "hasta2015": x[x.fecha < 20160101], "de2016a2019": x[x.fecha.between(20160101, 20191231)], "desde2020": x[x.fecha >= 20200101], "0 a 2 condiciones": x[x.n <= 2], "3 o 4 condiciones": x[x.n >= 3]}
+        z = e[e.bloque == b]; x = z[z.dos]; f = fam[x.index]; q = {"decide": x, "todas": z, "oro": x[x.sym == "GC"], "sin oro": x[x.sym != "GC"], "oro, todas": z[z.sym == "GC"], "sin oro, todas": z[z.sym != "GC"], **{k: x[f == k] for k in sorted(set(fam))}, "comprar": x[x.g > 0], "vender": x[x.g < 0], "hasta2015": x[x.fecha < 20160101], "de2016a2019": x[x.fecha.between(20160101, 20191231)], "desde2020": x[x.fecha >= 20200101], "0 a 2 condiciones": x[x.n <= 2], "3 o 4 condiciones": x[x.n >= 3]}
         for n, y in q.items():
             if len(y) < 5: continue
             s = y.groupby("fecha").R.sum(); m = y.groupby(y.fecha // 100).R.sum().reindex(np.unique(e.fecha[e.bloque == b] // 100)).fillna(0); c = s.cumsum(); C[f"{b}_{n}"] = dict(ops=len(y), dias=len(s), bruto=round(float(y.bruto.mean()), 4), neto=round(float(y.R.mean()), 4), t=round(float(s.sum() / np.sqrt((s ** 2).sum())), 2), adverso=round(float(y.R_adv.mean()), 4), tarde=round(float(y.tarde.mean()), 4), R_mes=round(float(m.mean()), 2), meses_a_favor=round(float((m > 0).mean()), 2), peor_mes=round(float(m.min()), 1), caida=round(float((c - c.cummax()).min()), 1), sin10=round(float(np.sort(y.R)[:-10].mean()), 4))
