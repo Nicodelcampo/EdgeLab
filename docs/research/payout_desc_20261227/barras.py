@@ -7,7 +7,7 @@ import pyarrow.dataset as ds
 from evaluar import a5_bloque, exigir_desc, operaciones
 
 
-def leer(m, desde=2020):
+def leer(m, desde=2020, volumen=False):
     f = Path(os.environ["M1_DIR"]) / f"{m}_M1_nonadj_utc.parquet"
     source = ds.dataset(f,format="parquet")
     fechas = pd.date_range(f"{desde}-01-01", "2026-09-30")
@@ -26,7 +26,7 @@ def leer(m, desde=2020):
     for inicio, fin in tramos:
         tramo = (t >= utc(inicio - pd.Timedelta(days=1))) & (t < utc(fin))
         mask = tramo if mask is None else mask | tramo
-    a = source.to_table(columns=["datetime","open","high","low","close"],filter=mask).to_pandas(ignore_metadata=True)
+    a = source.to_table(columns=["datetime","open","high","low","close"]+(["volume"] if volumen else []),filter=mask).to_pandas(ignore_metadata=True)
     a.index = pd.DatetimeIndex(a.pop("datetime")).tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
     if not a.index.is_monotonic_increasing or a.index.has_duplicates:
         raise ValueError(m + ": reloj ambiguo")

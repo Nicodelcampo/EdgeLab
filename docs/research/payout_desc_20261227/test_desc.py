@@ -48,3 +48,41 @@ def test_plazos():
         assert (np.diff(x[[f"cobra_{h}" for h in t]],axis=1)>=0).all()
         for h in t:
             assert (x[f"cobra_{h}"]>=x[f"recupera_{h}"]).all()
+
+
+def test_sesiones_sin_fuga():
+    from sesiones import tendencia
+    fechas=[20240102,20240103,20240104,20240105,20240109]
+    a=pd.Series([1,1,1,-5,2],index=fechas)
+    assert tendencia(a)[3]==1
+    assert np.isnan(tendencia(a)[4])
+    assert tendencia(-a)[3]==-1
+
+
+def test_sesiones_trace():
+    x=pd.read_csv(DIR/"SESIONES_OPS.csv.gz")
+    exigir_desc(x.sesion)
+    assert (x.inicio<=x.fin).all()
+    assert (x.riesgo<=240).all()
+    assert (x.minimo<=x.neto+1e-6).all()
+    assert (x.estres<=x.neto).all()
+    assert not x.duplicated(["sesion","pata"]).any()
+    s=pd.read_csv(DIR/"SESIONES.csv").set_index("pata")
+    assert len(s)==44
+    e=x[x.evento].groupby("pata")
+    assert e.size().eq(s.n).all()
+    assert np.allclose(e.neto.mean(),s.loc[e.size().index,"neto"],atol=.00001)
+
+
+def test_sesiones_cuenta():
+    x=pd.read_csv(DIR/"SESIONES_CUENTA.csv")
+    for grupo,g in x.groupby("grupo"):
+        assert set(g.semilla)=={5,77}
+        assert (g.dias_nuevos<=g.operaciones).all()
+        assert (g.cobra_63<=g.cobra_252).all()
+    y=pd.read_csv(DIR/"PLAZOS.csv")
+    y=y[(y.grupo=="cuatro") & (y.plan=="Flex50_50") & (y.excursion==0) & y.retencion.isin([.25,.5])]
+    for k in ("cobra_63","cobra_252","pierde_252"):
+        def filas(t):
+            return t.set_index(["semilla","retencion"])[k].sort_index()
+        pd.testing.assert_series_equal(filas(x[x.grupo=="base"]),filas(y))
