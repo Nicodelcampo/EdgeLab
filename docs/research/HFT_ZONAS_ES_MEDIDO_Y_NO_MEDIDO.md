@@ -2132,3 +2132,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:TRABADO_AMPLITUD_HOLDOUT_20261227 -->
 - **MEDIDO (2026-12-27):** DOBLE_PICO_REP_HOLDOUT_20261227: Doble pico en oro y plata, REP y HOLDOUT: en contra. `doble_pico_rep_holdout_20261227/RESULTADO.md`. <!-- cierre:DOBLE_PICO_REP_HOLDOUT_20261227 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:DOBLE_PICO_REP_HOLDOUT_20261227 -->
+- **MEDIDO (2026-12-27):** SALTO_VELA_REP_HOLDOUT_20261227: Salto o vela con balance en acciones, REP y HOLDOUT: no concluye, casi sin ganancia. `salto_vela_rep_holdout_20261227/RESULTADO.md`. <!-- cierre:SALTO_VELA_REP_HOLDOUT_20261227 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:SALTO_VELA_REP_HOLDOUT_20261227 -->

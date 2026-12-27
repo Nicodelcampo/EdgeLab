@@ -5,25 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (129)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Con balance recién presentado, a las 09:35: seguir el salto si supera 2,3 ATR, o seguir la primera vela de 5 minutos si presentó ayer. Plana al cierre, stop de 1 ATR** (`F-ACCIONES-BALANCE-SALTO-O-VELA`, 2026-12-27, BALANCES_INTRADIA_20261227)
-  - Efecto: En 106 meses que no eligieron: salto +26,2 pb netos por día (t 2,5), vela +18,9 (t 2,1); no llegan al 2,6 que pide leer cinco. Juntas en 163 meses +26,3 (t 4,3), un minuto tarde +24,4, 41 operaciones por mes. Sin balance pierden
-  - Dónde: Acciones de EE. UU. con más volumen relativo de apertura, DESC 2004-2026
-  - Siguiente: Lectura única en REP de «salto o vela» con la regla sin tocar, si Nico lo decide
-  - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
 - **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre las 09:30 de ayer y las 09:30 de hoy** (`F-ACCIONES-RUPTURA-CON-BALANCE-REP`, 2026-12-27, ACCIONES_BALANCE_REP_20261227)
   - Efecto: REP 0,1961 % neto por día (p 0,0361, p placebo 0,0025); DESC 0,1932. LORD++ no rechaza
   - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
   - Siguiente: No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
   - Evidencia: `docs/research/acciones_balance_rep_20261227/RESULTADO.md`
-- **«Salto o vela» con las condiciones reales de cuentas de acciones y de capital propio** (`F-ACCIONES-SALTO-O-VELA-EN-CUENTA`, 2026-12-27, ACCIONES_RENTABLES_20261227)
-  - Efecto: Trade The Pool 100.000: +2.570 USD por año con lo medido, +457 con la mitad, −868 sin ventaja; cobra en 12 meses 60 / 36 / 16 %. Se da vuelta con 5 pb peor y mitad de ventaja (−100). Propio 10.000: 163 / 68 USD por mes en Alpaca, 134 / 39 en Interactive Brokers
-  - Dónde: Acciones de EE. UU. con balance, DESC 2004-09 a 2026-03
-  - Siguiente: Una lectura de la regla en REP y HOLDOUT juntos (potencia 72 % con media ventaja) si Nico lo autoriza; después medir la ejecución real
-  - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1965,7 +1955,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (300)
+## NO_REPETIR (302)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2039,11 +2029,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC y SI 2010-2026, los tres bloques leídos
   - Siguiente: Cerrar los picos como filtro de metales: REP y HOLDOUT gastados
   - Evidencia: `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
+- **«Salto o vela» con las condiciones reales de cuentas de acciones y de capital propio** (`F-ACCIONES-SALTO-O-VELA-EN-CUENTA`, 2026-12-27, ACCIONES_RENTABLES_20261227)
+  - Efecto: Con lo medido en REP y HOLDOUT: Trade The Pool 100.000 +640 USD por año, −403 desde 2020. En DESC era: Trade The Pool 100.000: +2.570 USD por año con lo medido, +457 con la mitad, −868 sin ventaja; cobra en 12 meses 60 / 36 / 16 %. Se da vuelta con 5 pb peor y mitad de ventaja (−100). Propio 10.000: 163 / 68 USD por mes en Alpaca, 134 / 39 en Interactive Brokers
+  - Dónde: Acciones de EE. UU. con balance, DESC 2004-09 a 2026-03
+  - Siguiente: No comprar la cuenta por esta regla: no se sostuvo fuera de DESC
+  - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`, `docs/research/salto_vela_rep_holdout_20261227/RESULTADO.md`
 - **Seguir o ir contra el salto o la primera vela en acciones con oferta, compra, fusión u otra 8-K presentada, y comprar caídas grandes sin noticia** (`F-ACCIONES-OFERTA-FUSION-NO`, 2026-12-27, ACCIONES_RENTABLES_20261227)
   - Efecto: Ninguna de 24 variantes pasa de t 0,6; dos quedan apenas arriba de cero en las dos mitades de meses; comprar la caída grande sin noticia −14 pb
   - Dónde: Las 40 acciones de más volumen relativo, DESC 2004-09 a 2026-03
   - Siguiente: No insistir con el salto intradía según el tipo de presentación
   - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
+- **Con balance recién presentado, a las 09:35: seguir el salto de más de 2,3 ATR, o la primera vela si presentó ayer; plana al cierre** (`F-ACCIONES-SALTO-O-VELA-REP-HOLDOUT`, 2026-12-27, SALTO_VELA_REP_HOLDOUT_20261227)
+  - Efecto: REP y HOLDOUT 0,0489 % por día (p 0,2324), un minuto tarde 0,0082, desde 2017 −0,0266; DESC 0,2704; sin balance −0,0859
+  - Dónde: Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos
+  - Siguiente: No operar ni pulir: REP y HOLDOUT gastados
+  - Evidencia: `docs/research/salto_vela_rep_holdout_20261227/RESULTADO.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

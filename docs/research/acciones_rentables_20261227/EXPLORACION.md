@@ -1,6 +1,8 @@
 # Acciones: qué reglas ganan y dónde conviene operarlas
 
 Estado: PISTA. Sólo DESC (2004-09 a 2026-03). No abre REP ni HOLDOUT de nada.
+
+**Actualización del mismo día:** «salto o vela» se leyó en REP y HOLDOUT y no alcanzó (+0,049 % por día contra +0,270 en DESC; desde 2020 la cuenta de 100.000 pierde 403 USD por año). Las cifras de abajo son de DESC y no valen para decidir. Ver `../salto_vela_rep_holdout_20261227/RESULTADO.md`.
 Frecuencia: «salto o vela» 41 operaciones por mes en 11 días; vender el salto sin noticia, 25 por mes en 13 días.
 Lectura en dos preguntas: 1) ¿gana neto? «Salto o vela» sí, y sigue ganando con las reglas de una cuenta de acciones; la venta sin noticia gana poco y puede ser azar. 2) ¿De dónde sale? Del balance recién presentado. Sin balance, las mismas entradas pierden.
 
