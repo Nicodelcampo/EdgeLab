@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (124)
+## PALANCA_DE_DISENO (125)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 19 reglas, DESC desde 2020 con medias publicadas de REP y HOLDOUT
   - Siguiente: No sumar RUPTURA_PREVIA; buscar reglas nuevas contra esa vara
   - Evidencia: `docs/research/segunda_pata_orb_20261227/EXPLORACION.md`, `docs/research/segunda_pata_orb_20261227/CUENTA.csv`, `docs/research/segunda_pata_orb_20261227/JUNTAS.csv`, `docs/research/segunda_pata_orb_20261227/META.csv`
+- **Cuántas de ocho reglas que compran índices de noche avisan a la vez, con un solo contrato** (`F-AVISOS-NOCTURNOS-JUNTOS-INDICES`, 2026-12-27, TENDENCIA_EN_REBANADAS_20261227)
+  - Efecto: MES 18:30 a 15:55 desde 2011: dos avisos o más +0,152 ATR (t 4,1, 4,6 días por mes), una o más +0,046 (t 2,3), ninguna -0,030. En RTY es más débil (t 1,3). Con ORB en Lucid Flex 50K y la mitad de la ventaja no mejora: M2K +658 y pierde 38 %, contra +625 y 39 % de ORB sola
+  - Dónde: ES, YM y RTY, DESC; reglas elegidas en los mismos datos
+  - Siguiente: Usarlo como tamaño donde ya se operan con capital propio; no como pata de una cuenta de 50K
+  - Evidencia: `docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md`, `docs/research/tendencia_en_rebanadas_20261227/PARAGUAS.csv`, `docs/research/tendencia_en_rebanadas_20261227/PARAGUAS_CUENTA.csv`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1970,7 +1975,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (313)
+## NO_REPETIR (315)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2114,6 +2119,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 2.445 días DESC, 2009 a 2026
   - Siguiente: No repetir intradía: la caída del VXX no ocurre dentro de la rueda
   - Evidencia: `docs/research/etf_volatilidad_20261227/EXPLORACION.md`, `docs/research/etf_volatilidad_20261227/CELDAS.csv`, `docs/research/etf_volatilidad_20261227/AZAR.json`
+- **Tendencia de 20, 60 y 250 sesiones (y canal de 20) operada una sesión por vez, plana antes del cierre, en los ocho micros baratos** (`F-TENDENCIA-DIARIA-EN-REBANADAS-NO`, 2026-12-27, TENDENCIA_EN_REBANADAS_20261227)
+  - Efecto: Bruto +0,003 ATR y neto -0,016 (t -1,4). Las 24 celdas juntas pierden neto y rinden menos que estar siempre del lado medio; la mejor, p 0,87 contra fechas corridas
+  - Dónde: ES, NQ, YM, RTY, GC, SI, HG y CL, DESC, 3 ventanas
+  - Siguiente: No repetir: el bruto es casi cero, no es un problema de costo
+  - Evidencia: `docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md`, `docs/research/tendencia_en_rebanadas_20261227/CELDAS.csv`
+- **Las seis reglas de momentum con motivo, con contratos chicos enteros, como segunda pata de ORB_NQ en Lucid Flex 50K** (`F-MOMENTUM-SEIS-CONTRATOS-ENTEROS-CUENTA-NO`, 2026-12-27, TENDENCIA_EN_REBANADAS_20261227)
+  - Efecto: Una operación por día gana +24,6 USD por día en DESC (t 3,6, inflado por elección), pero a la mitad la cuenta baja de +625 y 39 % a +492 y 47 %; con dos por día, +95 y 65 %
+  - Dónde: MES, MYM, M2K, MHG y MCL, DESC, 8,4 días por mes
+  - Siguiente: No sumar a esa cuenta. Falta ganancia por unidad de riesgo, no más días
+  - Evidencia: `docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md`, `docs/research/tendencia_en_rebanadas_20261227/ENTEROS.csv`, `docs/research/tendencia_en_rebanadas_20261227/ENTEROS_REGLAS.csv`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
