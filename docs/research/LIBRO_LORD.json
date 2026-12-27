@@ -4020,6 +4020,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "DOBLE_PICO_METALES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "doble_pico_rep_holdout_20261227",
+     "p": 0.6112,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7519,6 +7537,17 @@
    "familia": "TRABADO_CON_AMPLITUD",
    "run_id": "trabado_amplitud_holdout_20261227",
    "reservada": true
+  },
+  "DOBLE_PICO_METALES::doble_pico_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.6112,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "DOBLE_PICO_METALES",
+   "run_id": "doble_pico_rep_holdout_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8354,6 +8383,24 @@
     "t": 2,
     "familia": "TRABADO_CON_AMPLITUD",
     "run_id": "trabado_amplitud_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "DOBLE_PICO_METALES::doble_pico_rep_holdout_20261227": {
+   "familia": "DOBLE_PICO_METALES",
+   "reserva_id": "doble_pico_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.6112,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "DOBLE_PICO_METALES",
+    "run_id": "doble_pico_rep_holdout_20261227",
     "reservada": true
    }
   }

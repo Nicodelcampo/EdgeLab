@@ -5,30 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si ayer fue quieto** (`F-ORO-MADRUGADA-PICOS-POR-DELANTE`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
-  - Efecto: Con picos +0,132 ATR neto (t 3,5), sin picos -0,020; con al menos uno de los dos +0,123 (387 operaciones, 3 por mes, t 4,1); 24 de 24 parámetros van para el mismo lado
-  - Dónde: GC, DESC 2008-2026; no se repite en platino ni paladio
-  - Siguiente: Elegido en los mismos datos y REP y HOLDOUT de la regla ya gastados: versión candidata, decide Nico
-  - Evidencia: `docs/research/metales_noche_picos_20261226/EXPLORACION.md`
 - **Con balance recién presentado, a las 09:35: seguir el salto si supera 2,3 ATR, o seguir la primera vela de 5 minutos si presentó ayer. Plana al cierre, stop de 1 ATR** (`F-ACCIONES-BALANCE-SALTO-O-VELA`, 2026-12-27, BALANCES_INTRADIA_20261227)
   - Efecto: En 106 meses que no eligieron: salto +26,2 pb netos por día (t 2,5), vela +18,9 (t 2,1); no llegan al 2,6 que pide leer cinco. Juntas en 163 meses +26,3 (t 4,3), un minuto tarde +24,4, 41 operaciones por mes. Sin balance pierden
   - Dónde: Acciones de EE. UU. con más volumen relativo de apertura, DESC 2004-2026
   - Siguiente: Lectura única en REP de «salto o vela» con la regla sin tocar, si Nico lo decide
   - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
-- **ORO_MADRUGADA sólo cuando hay picos por delante de dos épocas: de las 5 sesiones previas y de 6 a 15 atrás, los dos a menos de 0,25 ATR** (`F-ORO-DOBLE-PICO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
-  - Efecto: +0,189 ATR neto (168 ops, t 3,9) contra -0,005 el resto; 18 de 19 años; p 0,003 contra la mejor pareja del azar; 108 de 108 vecinas a favor; corte causal +0,179
-  - Dónde: GC, DESC 2008-2026, 1,3 operaciones por mes
-  - Siguiente: Lectura única en REP junto con la plata, si Nico lo decide
-  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
-- **Plata: seguir a las 03:00 NY lo que se movió desde las 18:00 (más de 0,3 ATR) si hay doble pico por delante, hasta las 16:30** (`F-PLATA-NOCHE-DOBLE-PICO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
-  - Efecto: +0,105 ATR neto (173 ops, t 2,4), impares +0,120 y pares +0,096; correlación 0,22 con ORO_MADRUGADA. Se destacó entre 14 mercados y dos horas
-  - Dónde: SI, DESC 2008-2026, 1,4 operaciones por mes
-  - Siguiente: Leerla junto con el oro, no sola
-  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`
 - **Ruptura de los primeros 5 minutos en las 20 acciones con más volumen relativo, sólo si la empresa presentó balance entre las 09:30 de ayer y las 09:30 de hoy** (`F-ACCIONES-RUPTURA-CON-BALANCE-REP`, 2026-12-27, ACCIONES_BALANCE_REP_20261227)
   - Efecto: REP 0,1961 % neto por día (p 0,0361, p placebo 0,0025); DESC 0,1932. LORD++ no rechaza
   - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
@@ -705,10 +690,10 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Siguiente: Usarlo por defecto al trasladar reglas
   - Evidencia: `docs/research/picos_mecanismo_20261227/EXPLORACION.md`
 - **Una meseta, otros mercados del mismo día u otras variantes sobre los mismos meses no son evidencia independiente** (`F-MESETA-NO-ES-REPLICA`, 2026-12-27, TRABADO_AMPLITUD_HOLDOUT_20261227)
-  - Efecto: Trabado con amplitud: 47 de 48 variantes y 12 de 13 mercados a favor en DESC; en HOLDOUT 6 de 13 y neto cero. Sin ventaja, si la mejor llega a t 2, quedan a favor 96 % de las variantes
+  - Efecto: Trabado con amplitud: 47 de 48 variantes y 12 de 13 mercados a favor en DESC; en HOLDOUT 6 de 13 y neto cero. Sin ventaja, si la mejor llega a t 2, quedan a favor 96 % de las variantes. Doble pico: además pasó elegir en unos meses de DESC y medir en otros (p 0,0007) y falló igual
   - Dónde: Reglas de varios mercados con señal común
-  - Siguiente: Antes de gastar REP, contar días y meses y no operaciones; exigir otra época, otro origen de datos u otros días como réplica
-  - Evidencia: `docs/research/trabado_amplitud_holdout_20261227/RESULTADO.md`, `docs/research/trabado_amplitud_holdout_20261227/ROBUSTEZ.json`
+  - Siguiente: Potencia con la mitad del efecto de DESC (mediana de 14 reglas leídas afuera). Partir DESC no reemplaza otra época u otro origen de datos: la idea ya se eligió con todo DESC
+  - Evidencia: `docs/research/trabado_amplitud_holdout_20261227/RESULTADO.md`, `docs/research/trabado_amplitud_holdout_20261227/ROBUSTEZ.json`, `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1970,7 +1955,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (295)
+## NO_REPETIR (299)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -1979,6 +1964,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
   - Siguiente: No insistir con niveles diarios en acciones en juego
   - Evidencia: `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
+- **ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si ayer fue quieto** (`F-ORO-MADRUGADA-PICOS-POR-DELANTE`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
+  - Efecto: Con picos +0,132 ATR neto (t 3,5), sin picos -0,020; con al menos uno de los dos +0,123 (387 operaciones, 3 por mes, t 4,1); 24 de 24 parámetros van para el mismo lado
+  - Dónde: GC, DESC 2008-2026; no se repite en platino ni paladio
+  - Siguiente: Oro y plata con doble pico leídos en REP y HOLDOUT: −0,015 R por día. Ver F-DOBLE-PICO-REP-HOLDOUT
+  - Evidencia: `docs/research/metales_noche_picos_20261226/EXPLORACION.md`, `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
 - **Romper de noche el rango de la reapertura, de Asia, de ayer, de 5 o de 20 sesiones en oro, plata y cobre, a favor o en contra; filtro de picos hacia el stop en la reapertura de 0,2 ATR** (`F-METALES-RUPTURAS-DE-NOCHE-NO`, 2026-12-27, METALES_NOCHE_PICOS_20261226)
   - Efecto: 44 combinaciones netas negativas (bruto -0,024 a +0,025 ATR contra 0,04 de costo); el filtro de picos congelado da +0,007 (t 0,3) en platino y paladio
   - Dónde: GC, SI, HG y OANDA, DESC 2005-2026
@@ -1999,6 +1989,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Mismas acciones, DESC 2004-2026
   - Siguiente: Lo que paga se juega desde las 09:35
   - Evidencia: `docs/research/balances_intradia_20261227/EXPLORACION.md`
+- **Plata: seguir a las 03:00 NY lo que se movió desde las 18:00 (más de 0,3 ATR) si hay doble pico por delante, hasta las 16:30** (`F-PLATA-NOCHE-DOBLE-PICO`, 2026-12-27, ORO_PICOS_VERSIONES_20261227)
+  - Efecto: +0,105 ATR neto (173 ops, t 2,4), impares +0,120 y pares +0,096; correlación 0,22 con ORO_MADRUGADA. Se destacó entre 14 mercados y dos horas
+  - Dónde: SI, DESC 2008-2026, 1,4 operaciones por mes
+  - Siguiente: Oro y plata con doble pico leídos en REP y HOLDOUT: −0,015 R por día. Ver F-DOBLE-PICO-REP-HOLDOUT
+  - Evidencia: `docs/research/oro_picos_versiones_20261227/EXPLORACION.md`, `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
 - **Subir el R de trabado con amplitud usando stop corto, objetivo, seguir giros, entrada de 19 a 23 o de 09 a 13** (`F-TRABADO-SALIDAS-Y-HORAS-NO`, 2026-12-27, PICOS_MECANISMO_20261227)
   - Efecto: Stop 0,2 +0,013; seguir giros +0,002 a +0,023; 19 a 23 -0,012; 09 a 13 -0,006, contra +0,039 de la base
   - Dónde: 13 futuros, DESC
@@ -2024,6 +2019,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 13 futuros 2009-2026, los tres bloques leídos
   - Siguiente: No operarla sola ni ajustarla: REP y HOLDOUT están gastados. A lo sumo, contexto para otra regla, medido en DESC
   - Evidencia: `docs/research/trabado_amplitud_holdout_20261227/RESULTADO.md`
+- **Mercado trabado 20 a 120 sesiones, amplitud o doble pico diario: seguir el movimiento 1 a 20 sesiones, o ir en contra** (`F-TRABADO-TEMPORALIDAD-MAYOR-NO`, 2026-12-27, TRABADO_TEMPORALIDAD_MAYOR_20261227)
+  - Efecto: 18 de 66 variantes a favor; la mejor t 2,76, p 0,13 contra el azar. En contra: neto +0,006 ATR (t 0,4); sólo gana comprar índices tras caída (+0,071, t 2,0), ya conocido
+  - Dónde: 16 futuros, DESC 2007-2026
+  - Siguiente: No insistir con esta familia en ninguna temporalidad
+  - Evidencia: `docs/research/trabado_temporalidad_mayor_20261227/EXPLORACION.md`
+- **Oro y plata: seguir la noche sólo si hay picos de dos épocas a menos de 0,25 ATR por delante** (`F-DOBLE-PICO-REP-HOLDOUT`, 2026-12-27, DOBLE_PICO_REP_HOLDOUT_20261227)
+  - Efecto: REP y HOLDOUT −0,0148 R por día (p 0,6112); sin doble pico 0,0143; DESC 0,1518
+  - Dónde: GC y SI 2010-2026, los tres bloques leídos
+  - Siguiente: Cerrar los picos como filtro de metales: REP y HOLDOUT gastados
+  - Evidencia: `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
