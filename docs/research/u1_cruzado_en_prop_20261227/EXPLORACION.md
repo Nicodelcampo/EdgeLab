@@ -1,4 +1,4 @@
-# U1 cruzado en una cuenta prop: se puede operar, pero todavía no conviene pagar una cuenta por esto (2026-12-27)
+# U1 cruzado en una cuenta prop: se puede operar; depende de que siga funcionando (2026-12-27)
 
 Estado: EXPLORACION (usa las operaciones ya publicadas de la regla congelada; no lee precios nuevos).
 
@@ -17,4 +17,4 @@ Lectura en dos preguntas: Pregunta 1, gana neto desde agosto de 2025 (+25,1 punt
 - No se parece a lo que hay: correlación −0,09 con ORB_NQ y 0,01 con T, sobre 119 días comunes.
 - Falta operar con el precio del CFD de Dukascopy en vivo, que es el que dibuja la zona; la paridad sigue pendiente.
 
-**Qué sigue:** recuperar el peor momento de cada operación. Es lo único que separa −37 de +215 si queda la mitad de la ventaja.
+**Actualizado el mismo día:** el peor momento se recuperó con los minutos del NQ (`docs/research/mejorar_todas_20261227/EXPLORACION.md`). Las ganadoras tocan el 22 % de su stop en la mediana. Si queda la mitad de la ventaja: +195 USD con un micro (pierde 67 %) y +1.107 con dos (pierde 26 %). Esto reemplaza al caso duro de la tabla.

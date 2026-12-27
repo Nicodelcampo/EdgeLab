@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (133)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ, ES; DESC desde 2018
   - Siguiente: Som sólo en cuenta propia; Franklin no
   - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/CUENTA_MODULOS.csv`, `docs/research/combinaciones_intradia_20261227/CANASTAS.csv`
+- **Diez causas sumadas para distinguir los días de T, C y Franklin ES** (`F-DIEZ-CAUSAS-EN-T-Y-C`, 2026-12-27, Claude)
+  - Efecto: Con 7 o más: T +0,075 rangos netos contra +0,025 el resto (con doble tamaño esos días t 3,6 a 4,1); C +0,069 contra −0,006; Franklin ES +0,060 contra −0,016. Las tres p 0,02 contra azar del año; 3 de 19 reglas
+  - Dónde: NQ y ES; DESC, control desde 2018
+  - Siguiente: T con uno o dos micros según las causas; no filtrar T
+  - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/CAUSAS.csv`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -670,7 +675,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (130)
+## PALANCA_DE_DISENO (131)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -744,6 +749,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ y ES, 13 reglas; DESC 2006-2026
   - Siguiente: Usarlo para el tamaño de ORB_NQ y T, no como filtro
   - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/PUNTAJE.csv`
+- **Sumar otra unidad cuando va 0,15 rangos a favor** (`F-SUMAR-AL-GANADOR`, 2026-12-27, Claude)
+  - Efecto: La unidad agregada gana (+0,027, t 3,2 desde 2018; ORB_NQ +0,065, t 4,0; Som +0,049, t 3,1), pero sumar a la misma hora sin mirar da +0,023: es más tamaño, no más calidad
+  - Dónde: 17 reglas; DESC
+  - Siguiente: Usarlo sólo como forma de repartir el riesgo en ORB_NQ y Som
+  - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/SUMAR.csv`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1395,7 +1405,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (123)
+## EN_SEGUIMIENTO (124)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1424,6 +1434,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ desde agosto de 2025
   - Siguiente: Recuperar el peor momento de cada operación
   - Evidencia: `docs/research/u1_cruzado_en_prop_20261227/EXPLORACION.md`, `docs/research/u1_cruzado_en_prop_20261227/CUENTAS.csv`
+- **Peor momento real de U1 cruzado con minutos de NQ** (`F-U1-PEOR-MOMENTO`, 2026-12-27, Claude)
+  - Efecto: Las ganadoras tocan 22 % del stop en la mediana y 79 % en el decil duro. Si queda la mitad de la ventaja, Lucid 50K a 12 meses: +195 USD con un micro (pierde 67 %), +1.107 con dos (26 %). Achicar el stop la arruina
+  - Dónde: NQ desde agosto de 2025, 66 operaciones DESC
+  - Siguiente: Dos micros con tope de stop; no ganaba antes de agosto de 2025
+  - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -2015,7 +2030,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (327)
+## NO_REPETIR (328)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2229,6 +2244,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros; DESC 2006-2026
   - Siguiente: Las dos de índices, sólo como día de más tamaño
   - Evidencia: `docs/research/combinaciones_intradia_20261227/EXPLORACION.md`, `docs/research/combinaciones_intradia_20261227/COMBINACIONES.csv`
+- **Sostener al cierre, cortar a los 60 minutos si pierde, límite 0,05 mejor, pérdida máxima 0,25** (`F-MANEJO-NO-AGREGA`, 2026-12-27, Claude)
+  - Efecto: Con 19 reglas juntas desde 2018: +0,003, −0,006 (t −4,0), −0,013 (t −4,6) y −0,005 (t −3,7) rangos por operación
+  - Dónde: 19 reglas, índices; DESC 2006-2026
+  - Siguiente: Dejar las salidas y entradas de fábrica
+  - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/MANEJO.csv`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
