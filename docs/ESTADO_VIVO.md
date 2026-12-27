@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 123
+- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 124
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
   - `F-GIGANTES-BALANCE-1130` (2026-12-27): A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presenta…
   - `F-ORO-MADRUGADA-TRAS-DIA-QUIETO` (2026-12-26): ORO_MADRUGADA sólo si el rango de ayer fue angosto

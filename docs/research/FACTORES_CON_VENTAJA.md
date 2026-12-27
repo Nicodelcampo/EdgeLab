@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (123)
+## PALANCA_DE_DISENO (124)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -699,6 +699,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ y MNQ, DESC, agosto 2025 a julio 2026, 160 operaciones
   - Siguiente: Sumar 4 a 8 ticks al costo de rupturas a mercado en la apertura; medir la demora de la plataforma real
   - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
+- **Sumarle a ORB_NQ, en Lucid Flex 50K, cada regla del catálogo que cierra en el día, con un contrato chico y lo que conservó fuera de DESC** (`F-SEGUNDA-PATA-ORB-ENTRE-LO-QUE-HAY-NO-ALCANZA`, 2026-12-27, segunda_pata_orb_20261227)
+  - Efecto: ORB sola +625 USD por año y pierde 39 %. Tercer viernes, BCE y testimonio pasan pero suman poco (+717 y 37 % juntas a la mitad). RUPTURA_PREVIA es la misma apuesta (relación 0,54): con lo de 2025-2026 da +998 y pierde 49 %, como dos micros de ORB. Vara para una pata nueva: 10 días por mes, sin relación, unos 240 USD de riesgo y 100 USD netos por mes
+  - Dónde: 19 reglas, DESC desde 2020 con medias publicadas de REP y HOLDOUT
+  - Siguiente: No sumar RUPTURA_PREVIA; buscar reglas nuevas contra esa vara
+  - Evidencia: `docs/research/segunda_pata_orb_20261227/EXPLORACION.md`, `docs/research/segunda_pata_orb_20261227/CUENTA.csv`, `docs/research/segunda_pata_orb_20261227/JUNTAS.csv`, `docs/research/segunda_pata_orb_20261227/META.csv`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
