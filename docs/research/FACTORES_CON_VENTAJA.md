@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Acciones de EE. UU. 2004-2026; HOLDOUT sin leer
   - Siguiente: No separar por lado mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico
   - Evidencia: `docs/research/acciones_balance_rep_20261227/RESULTADO.md`
+- **«Salto o vela» con las condiciones reales de cuentas de acciones y de capital propio** (`F-ACCIONES-SALTO-O-VELA-EN-CUENTA`, 2026-12-27, ACCIONES_RENTABLES_20261227)
+  - Efecto: Trade The Pool 100.000: +2.570 USD por año con lo medido, +457 con la mitad, −868 sin ventaja; cobra en 12 meses 60 / 36 / 16 %. Se da vuelta con 5 pb peor y mitad de ventaja (−100). Propio 10.000: 163 / 68 USD por mes en Alpaca, 134 / 39 en Interactive Brokers
+  - Dónde: Acciones de EE. UU. con balance, DESC 2004-09 a 2026-03
+  - Siguiente: Una lectura de la regla en REP y HOLDOUT juntos (potencia 72 % con media ventaja) si Nico lo autoriza; después medir la ejecución real
+  - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1345,7 +1350,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (121)
+## EN_SEGUIMIENTO (122)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1359,6 +1364,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Oro, acciones y 15 futuros, DESC
   - Siguiente: Definir un pico por tamaño, toques, volumen, antigüedad y escala, con una sola definición para todas las reglas
   - Evidencia: `docs/ESTADO_Y_PENDIENTES.md`, `docs/research/metales_noche_picos_20261226/EXPLORACION.md`, `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`, `docs/research/rangos_volumen_20261227/EXPLORACION.md`
+- **Vender a las 09:35 el salto de más de 1 ATR hacia arriba sin nada presentado a la SEC, hasta el cierre** (`F-ACCIONES-SALTO-ARRIBA-SIN-NOTICIA`, 2026-12-27, ACCIONES_RENTABLES_20261227)
+  - Efecto: +18 pb netos por día (t 2,5), crece con el salto; con balance −13; en empresas sin datos +5; sin los 10 mejores días +5; casi todo en acciones de menos de 20 USD. Mejor de 148 cortes
+  - Dónde: Las 40 acciones de más volumen relativo, DESC 2004-09 a 2026-03
+  - Siguiente: No operar. Medir préstamo y diferencia de precio reales en acciones baratas antes de seguir
+  - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -1955,7 +1965,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (299)
+## NO_REPETIR (300)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2029,6 +2039,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC y SI 2010-2026, los tres bloques leídos
   - Siguiente: Cerrar los picos como filtro de metales: REP y HOLDOUT gastados
   - Evidencia: `docs/research/doble_pico_rep_holdout_20261227/RESULTADO.md`
+- **Seguir o ir contra el salto o la primera vela en acciones con oferta, compra, fusión u otra 8-K presentada, y comprar caídas grandes sin noticia** (`F-ACCIONES-OFERTA-FUSION-NO`, 2026-12-27, ACCIONES_RENTABLES_20261227)
+  - Efecto: Ninguna de 24 variantes pasa de t 0,6; dos quedan apenas arriba de cero en las dos mitades de meses; comprar la caída grande sin noticia −14 pb
+  - Dónde: Las 40 acciones de más volumen relativo, DESC 2004-09 a 2026-03
+  - Siguiente: No insistir con el salto intradía según el tipo de presentación
+  - Evidencia: `docs/research/acciones_rentables_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

@@ -179,6 +179,75 @@
    "leido": "2026-12-19",
    "fuente": "https://phidiaspropfirm.com/swing-allowed",
    "nota": "50K: objetivo 3.000, piso EOD trailing 2.500 USD; precio 180 supuesto igual al de 100K (sin verificar)"
+  },
+  "TTP_FLEX_DIA_100K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "Trade The Pool (acciones)",
+   "saldo": 100000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": false,
+   "precio": 545,
+   "consistencia": 0.5,
+   "retiro_min": 0.003,
+   "fuente": "https://tradethepool.com/program-terms/",
+   "nota": "La pausa diaria cierra las posiciones y no quema la cuenta: quien arma la serie la corta en ese valor (`pausa`). Simulada; comisión 0,005 USD por acción y mínimo 0,75 por orden; cierra 15:50; no cuenta ganancias de menos de 10 centavos por acción; entra sólo con 200.000 acciones operadas y hasta 5 % del minuto previo. Consistencia es por posición; acá se aplica al día (más dura). Total fijo, pasa al saldo inicial al llegar a 3 pausas (no modelado)"
+  },
+  "TTP_FLEX_DIA_25K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "Trade The Pool (acciones)",
+   "saldo": 25000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": false,
+   "precio": 120,
+   "consistencia": 0.5,
+   "retiro_min": 0.012,
+   "fuente": "https://tradethepool.com/program-terms/",
+   "nota": "La pausa diaria cierra las posiciones y no quema la cuenta: quien arma la serie la corta en ese valor (`pausa`). Simulada; comisión 0,005 USD por acción y mínimo 0,75 por orden; cierra 15:50; no cuenta ganancias de menos de 10 centavos por acción; entra sólo con 200.000 acciones operadas y hasta 5 % del minuto previo. Consistencia es por posición; acá se aplica al día (más dura). Total fijo, pasa al saldo inicial al llegar a 3 pausas (no modelado)"
+  },
+  "TRADING_PIT_ACCIONES_50K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "The Trading Pit (acciones)",
+   "saldo": 50000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": true,
+   "precio": 265,
+   "consistencia": 0.4,
+   "retiro_min": 0.004,
+   "fuente": "https://traderssecondbrain.com/guides/prop-firms-for-stock-traders",
+   "nota": "Leído en una comparación de terceros, no en el contrato. 225 EUR ≈ 265 USD (supuesto). El piso móvil deja de subir en el saldo inicial (no modelado: más duro). Sin posiciones de noche"
   }
  }
 }
