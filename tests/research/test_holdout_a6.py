@@ -50,6 +50,21 @@ def test_combinada(tmp_path):
         HV.registrar_apertura_combinada(["A", "C"], "g2", 20100101, 50, plan=dict(alfa=0.05), libro=lib)
 
 
+def test_excepcion_firmada_vale_para_un_solo_cid_y_no_baja_la_exigencia(tmp_path):
+    lib, err = tmp_path / "v.jsonl", _err(tmp_path)
+    fam, cid = "ACCIONES_CON_BALANCE", "RUPTURA_CON_BALANCE::holdout_a5_20261227"
+    exc = "docs/incidents/EXCEPCION_HOLDOUT_RUPTURA_BALANCE_2026-12-27.md"
+    HV.registrar_apertura_a6(fam, "c0", 20100101, 50, plan=dict(alfa=0.05), informativa=True, libro=lib, errores=err)
+    with pytest.raises(ValueError, match="K de errores"):
+        HV.registrar_apertura_a6(fam, "otro", 20100101, 50, plan=dict(alfa=0.025), informativa=True, libro=lib, errores=err, excepcion=exc)
+    with pytest.raises(ValueError, match="K de errores"):
+        HV.registrar_apertura_a6(fam, cid, 20100101, 50, plan=dict(alfa=0.025), informativa=True, libro=lib, errores=err, excepcion="docs/incidents/no_existe.md")
+    with pytest.raises(ValueError, match="α"):
+        HV.registrar_apertura_a6(fam, cid, 20100101, 50, plan=dict(alfa=0.05), informativa=True, libro=lib, errores=err, excepcion=exc)
+    r = HV.registrar_apertura_a6(fam, cid, 20100101, 50, plan=dict(alfa=0.025), informativa=True, libro=lib, errores=err, excepcion=exc)
+    assert r["a6"]["lectura"] == 2 and r["a6"]["excepcion"] == exc
+
+
 def test_enmienda_firmada():
     from pathlib import Path
     t = (Path(__file__).resolve().parents[2] / "docs/incidents/AMENDMENT_HOLDOUT-A6_2026-12-09.md").read_text(encoding="utf-8")
