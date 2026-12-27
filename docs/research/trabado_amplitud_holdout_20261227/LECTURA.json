@@ -1,0 +1,187 @@
+{
+ "titulo": "Trabado con amplitud en 13 futuros: en HOLDOUT no cubre el costo",
+ "fecha": "2026-12-27",
+ "campania": "TRABADO_AMPLITUD_HOLDOUT_20261227",
+ "familia": "TRABADO_CON_AMPLITUD",
+ "veredicto": "NO_CONCLUYE según la letra del criterio, porque el neto no es negativo: {{HOLDOUT/neto}} R por operación (p {{HOLDOUT/p}}) contra {{DESC/neto}} en DESC. En la práctica es cero, y con costo adverso pierde ({{HOLDOUT/neto_adverso}}). LORD++ no rechaza. La regla no se usa así.",
+ "gana": "No: {{HOLDOUT/R_mes}} R por mes, Sharpe {{HOLDOUT/sharpe}}, entre {{HOLDOUT/ic90/0}} y {{HOLDOUT/ic90/1}}. REP y HOLDOUT juntos dan {{REP_y_HOLDOUT/neto}} R en {{REP_y_HOLDOUT/ops}} operaciones (p {{REP_y_HOLDOUT/p}}).",
+ "de_donde": "La señal separa pero no alcanza: las demás noches movidas dan {{HOLDOUT/placebo_neto}} R (p placebo {{HOLDOUT/p_placebo}}). El bruto, {{HOLDOUT/bruto}} R, apenas iguala al costo de {{HOLDOUT/costo}}.",
+ "tablas": [
+  {
+   "titulo": "En R por operación; decide sólo la primera fila",
+   "encabezado": [
+    "Corte",
+    "Ops",
+    "Bruto",
+    "Neto",
+    "t",
+    "5 min tarde",
+    "Costo adverso"
+   ],
+   "filas": [
+    [
+     "**HOLDOUT (decide)**",
+     "{{cortes/HOLDOUT_decide/ops}}",
+     "{{cortes/HOLDOUT_decide/bruto}}",
+     "{{cortes/HOLDOUT_decide/neto}}",
+     "{{cortes/HOLDOUT_decide/t}}",
+     "{{cortes/HOLDOUT_decide/tarde}}",
+     "{{cortes/HOLDOUT_decide/adverso}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC_decide/ops}}",
+     "{{cortes/DESC_decide/bruto}}",
+     "{{cortes/DESC_decide/neto}}",
+     "{{cortes/DESC_decide/t}}",
+     "{{cortes/DESC_decide/tarde}}",
+     "{{cortes/DESC_decide/adverso}}"
+    ],
+    [
+     "HOLDOUT, sólo oro",
+     "{{cortes/HOLDOUT_oro/ops}}",
+     "{{cortes/HOLDOUT_oro/bruto}}",
+     "{{cortes/HOLDOUT_oro/neto}}",
+     "{{cortes/HOLDOUT_oro/t}}",
+     "{{cortes/HOLDOUT_oro/tarde}}",
+     "{{cortes/HOLDOUT_oro/adverso}}"
+    ],
+    [
+     "HOLDOUT, sin oro",
+     "{{cortes/HOLDOUT_sin oro/ops}}",
+     "{{cortes/HOLDOUT_sin oro/bruto}}",
+     "{{cortes/HOLDOUT_sin oro/neto}}",
+     "{{cortes/HOLDOUT_sin oro/t}}",
+     "{{cortes/HOLDOUT_sin oro/tarde}}",
+     "{{cortes/HOLDOUT_sin oro/adverso}}"
+    ],
+    [
+     "HOLDOUT, índices",
+     "{{cortes/HOLDOUT_índices/ops}}",
+     "{{cortes/HOLDOUT_índices/bruto}}",
+     "{{cortes/HOLDOUT_índices/neto}}",
+     "{{cortes/HOLDOUT_índices/t}}",
+     "{{cortes/HOLDOUT_índices/tarde}}",
+     "{{cortes/HOLDOUT_índices/adverso}}"
+    ],
+    [
+     "HOLDOUT, divisas",
+     "{{cortes/HOLDOUT_divisas/ops}}",
+     "{{cortes/HOLDOUT_divisas/bruto}}",
+     "{{cortes/HOLDOUT_divisas/neto}}",
+     "{{cortes/HOLDOUT_divisas/t}}",
+     "{{cortes/HOLDOUT_divisas/tarde}}",
+     "{{cortes/HOLDOUT_divisas/adverso}}"
+    ],
+    [
+     "HOLDOUT, metales",
+     "{{cortes/HOLDOUT_metales/ops}}",
+     "{{cortes/HOLDOUT_metales/bruto}}",
+     "{{cortes/HOLDOUT_metales/neto}}",
+     "{{cortes/HOLDOUT_metales/t}}",
+     "{{cortes/HOLDOUT_metales/tarde}}",
+     "{{cortes/HOLDOUT_metales/adverso}}"
+    ],
+    [
+     "HOLDOUT, energía",
+     "{{cortes/HOLDOUT_energía/ops}}",
+     "{{cortes/HOLDOUT_energía/bruto}}",
+     "{{cortes/HOLDOUT_energía/neto}}",
+     "{{cortes/HOLDOUT_energía/t}}",
+     "{{cortes/HOLDOUT_energía/tarde}}",
+     "{{cortes/HOLDOUT_energía/adverso}}"
+    ],
+    [
+     "HOLDOUT, comprar",
+     "{{cortes/HOLDOUT_comprar/ops}}",
+     "{{cortes/HOLDOUT_comprar/bruto}}",
+     "{{cortes/HOLDOUT_comprar/neto}}",
+     "{{cortes/HOLDOUT_comprar/t}}",
+     "{{cortes/HOLDOUT_comprar/tarde}}",
+     "{{cortes/HOLDOUT_comprar/adverso}}"
+    ],
+    [
+     "HOLDOUT, vender",
+     "{{cortes/HOLDOUT_vender/ops}}",
+     "{{cortes/HOLDOUT_vender/bruto}}",
+     "{{cortes/HOLDOUT_vender/neto}}",
+     "{{cortes/HOLDOUT_vender/t}}",
+     "{{cortes/HOLDOUT_vender/tarde}}",
+     "{{cortes/HOLDOUT_vender/adverso}}"
+    ],
+    [
+     "HOLDOUT hasta 2015",
+     "{{cortes/HOLDOUT_hasta2015/ops}}",
+     "{{cortes/HOLDOUT_hasta2015/bruto}}",
+     "{{cortes/HOLDOUT_hasta2015/neto}}",
+     "{{cortes/HOLDOUT_hasta2015/t}}",
+     "{{cortes/HOLDOUT_hasta2015/tarde}}",
+     "{{cortes/HOLDOUT_hasta2015/adverso}}"
+    ],
+    [
+     "HOLDOUT 2016 a 2019",
+     "{{cortes/HOLDOUT_de2016a2019/ops}}",
+     "{{cortes/HOLDOUT_de2016a2019/bruto}}",
+     "{{cortes/HOLDOUT_de2016a2019/neto}}",
+     "{{cortes/HOLDOUT_de2016a2019/t}}",
+     "{{cortes/HOLDOUT_de2016a2019/tarde}}",
+     "{{cortes/HOLDOUT_de2016a2019/adverso}}"
+    ],
+    [
+     "HOLDOUT desde 2020",
+     "{{cortes/HOLDOUT_desde2020/ops}}",
+     "{{cortes/HOLDOUT_desde2020/bruto}}",
+     "{{cortes/HOLDOUT_desde2020/neto}}",
+     "{{cortes/HOLDOUT_desde2020/t}}",
+     "{{cortes/HOLDOUT_desde2020/tarde}}",
+     "{{cortes/HOLDOUT_desde2020/adverso}}"
+    ],
+    [
+     "HOLDOUT, todas sin tope",
+     "{{cortes/HOLDOUT_todas/ops}}",
+     "{{cortes/HOLDOUT_todas/bruto}}",
+     "{{cortes/HOLDOUT_todas/neto}}",
+     "{{cortes/HOLDOUT_todas/t}}",
+     "{{cortes/HOLDOUT_todas/tarde}}",
+     "{{cortes/HOLDOUT_todas/adverso}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El efecto se achicó en cada lectura: 0,097 R en DESC, 0,069 en REP y 0,002 en HOLDOUT.",
+  "Desde 2020 en HOLDOUT el bruto es cero: no es un problema de costo ni de años viejos.",
+  "Los grupos que ganaban en REP no se repiten: divisas pasó de +0,134 a pérdida e índices de +0,122 a +0,034. Elegir mercados por REP habría fallado.",
+  "El oro pierde en HOLDOUT, con pocas operaciones. El resto tampoco gana.",
+  "Fuera de DESC el bruto sigue positivo (+0,093 R, t 2,8, 1.413 operaciones): hay algo de información, menor que el costo de operarla sola.",
+  "La meseta y los otros mercados no eran pruebas independientes (`ROBUSTEZ.json`). Las 48 variantes usan los mismos meses, con correlación de {{ROBUSTEZ.json#meseta/correlacion_mensual_mediana_con_la_elegida}} con la elegida. Sorteando meses sin ninguna ventaja, cuando la mejor llega a t 2 también quedan a favor {{ROBUSTEZ.json#sin_ventaja/variantes_a_favor_en_esos_casos}} de las variantes.",
+  "De 13 mercados ganan {{ROBUSTEZ.json#mercados/DESC/a_favor}} en DESC, {{ROBUSTEZ.json#mercados/REP/a_favor}} en REP y {{ROBUSTEZ.json#mercados/HOLDOUT/a_favor}} en HOLDOUT: suben y bajan juntos (correlación {{ROBUSTEZ.json#mismo_dia/correlacion_entre_operaciones_del_dia}} entre operaciones del mismo día).",
+  "Rehecha con otro código, coincide en {{VERIFICACION.json#en_comun}} de {{VERIFICACION.json#motor}} operaciones. La diferencia es un casi empate entre S&P y Dow el mismo día, con igual resultado."
+ ],
+ "limites": [
+  "Potencia declarada: 0,76 con el efecto de DESC, 0,51 con el de REP y 0,22 con la mitad. No descarta una ventaja chica, pero sí la de DESC.",
+  "El intervalo es ancho: el Sharpe verdadero podría ser algo positivo o negativo."
+ ],
+ "frecuencia": "{{HOLDOUT/ops_mes}} operaciones por mes en HOLDOUT y {{DESC/ops_mes}} en DESC, en unos 10 días por mes.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "ajusta — matrices con el salto de contrato quitado; no se opera la sesión del empalme ni la siguiente.",
+ "herramientas": [
+  "edgelab/sdk/regla_fija.py",
+  "docs/research/trabado_amplitud_holdout_20261227/leer.py",
+  "docs/research/trabado_amplitud_holdout_20261227/verificar.py",
+  "docs/research/trabado_amplitud_holdout_20261227/robustez.py"
+ ],
+ "factor": {
+  "id": "F-TRABADO-CON-AMPLITUD-HOLDOUT",
+  "estado": "NO_REPETIR",
+  "reemplaza": "F-TRABADO-CON-AMPLITUD-REP",
+  "factor": "Seguir la noche hasta las 16:30 cuando el mercado viene trabado y muchos mercados se mueven a la vez; 13 futuros, entrada de 00:00 a 08:00, stop 0,5 ATR, dos por día",
+  "efecto": "HOLDOUT {{HOLDOUT/neto}} R neto por operación (p {{HOLDOUT/p}}, bruto {{HOLDOUT/bruto}}); REP +0,069; DESC {{DESC/neto}}. Le gana a su placebo (p {{HOLDOUT/p_placebo}}) pero no al costo",
+  "donde": "13 futuros 2009-2026, los tres bloques leídos",
+  "siguiente": "No operarla sola ni ajustarla: REP y HOLDOUT están gastados. A lo sumo, contexto para otra regla, medido en DESC"
+ },
+ "medido": "Trabado con amplitud en HOLDOUT: neto cero, no cubre el costo.",
+ "no_medido": [
+  "Operación en papel o en vivo."
+ ]
+}

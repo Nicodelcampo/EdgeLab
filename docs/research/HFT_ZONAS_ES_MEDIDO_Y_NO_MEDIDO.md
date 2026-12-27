@@ -2128,3 +2128,5 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-27):** TRABADO_AMPLITUD_REP_20261227: Trabado con amplitud en REP: replica. `trabado_amplitud_rep_20261227/RESULTADO.md`. <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->
 - **NO MEDIDO:** HOLDOUT (sellado). <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->
 - **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:TRABADO_AMPLITUD_REP_20261227 -->
+- **MEDIDO (2026-12-27):** TRABADO_AMPLITUD_HOLDOUT_20261227: Trabado con amplitud en HOLDOUT: neto cero, no cubre el costo. `trabado_amplitud_holdout_20261227/RESULTADO.md`. <!-- cierre:TRABADO_AMPLITUD_HOLDOUT_20261227 -->
+- **NO MEDIDO:** Operación en papel o en vivo. <!-- cierre:TRABADO_AMPLITUD_HOLDOUT_20261227 -->
