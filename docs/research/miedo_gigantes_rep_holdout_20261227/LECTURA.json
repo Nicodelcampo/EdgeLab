@@ -1,0 +1,185 @@
+{
+ "titulo": "Miedo caro con gigantes en corto desde 2019: gana algo, pero no concluye y el tercer factor casi no agrega",
+ "fecha": "2026-12-27",
+ "campania": "MIEDO_GIGANTES_REP_HOLDOUT_20261227",
+ "familia": "MIEDO_GIGANTES_EN_CORTO",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos, desde febrero de 2019, deja {{NUEVOS/neto}} USD netos por día con un micro en cada índice (en DESC eran {{DESC/neto}}), sin seguridad (t {{NUEVOS/t}}), y le gana a los demás días de miedo por sólo {{NUEVOS/diferencia}}.",
+ "gana": "No se puede afirmar: {{NUEVOS/neto}} USD por día, de {{NUEVOS/neto_90/0}} a {{NUEVOS/neto_90/1}} (p {{NUEVOS/p}}, t {{NUEVOS/t}}). Sin los cinco mejores días, {{NUEVOS/sin_5_mejores}}.",
+ "de_donde": "Más del miedo que del tercer factor: los demás días de miedo dieron {{NUEVOS/otros_neto}}; la diferencia es {{NUEVOS/diferencia}} (p {{NUEVOS/p_diferencia}}). En REP resta y en HOLDOUT suma.",
+ "tablas": [
+  {
+   "titulo": "Un micro en NQ, ES, RTY e YM, USD de hoy por día",
+   "encabezado": [
+    "Corte",
+    "Días",
+    "Neto",
+    "t",
+    "Mediana",
+    "Sin los 5 mejores",
+    "Otros días de miedo",
+    "Diferencia",
+    "p de la diferencia"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/dias}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/mediana}}",
+     "{{NUEVOS/sin_5_mejores}}",
+     "{{NUEVOS/otros_neto}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/p_diferencia}}"
+    ],
+    [
+     "REP",
+     "{{REP/dias}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/mediana}}",
+     "{{REP/sin_5_mejores}}",
+     "{{REP/otros_neto}}",
+     "{{REP/diferencia}}",
+     "{{REP/p_diferencia}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/dias}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/mediana}}",
+     "{{HOLDOUT/sin_5_mejores}}",
+     "{{HOLDOUT/otros_neto}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/p_diferencia}}"
+    ],
+    [
+     "DESC (donde se eligió)",
+     "{{DESC/dias}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/mediana}}",
+     "{{DESC/sin_5_mejores}}",
+     "{{DESC/otros_neto}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/p_diferencia}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por índice, REP y HOLDOUT",
+   "encabezado": [
+    "Índice",
+    "Días",
+    "Neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "NQ",
+     "{{por_indice/NQ/dias}}",
+     "{{por_indice/NQ/neto}}",
+     "{{por_indice/NQ/t}}"
+    ],
+    [
+     "ES",
+     "{{por_indice/ES/dias}}",
+     "{{por_indice/ES/neto}}",
+     "{{por_indice/ES/t}}"
+    ],
+    [
+     "YM",
+     "{{por_indice/YM/dias}}",
+     "{{por_indice/YM/neto}}",
+     "{{por_indice/YM/t}}"
+    ],
+    [
+     "RTY",
+     "{{por_indice/RTY/dias}}",
+     "{{por_indice/RTY/neto}}",
+     "{{por_indice/RTY/t}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "Días",
+    "Suma en USD"
+   ],
+   "filas": [
+    [
+     "2019",
+     "{{por_anio/2019/dias}}",
+     "{{por_anio/2019/neto}}"
+    ],
+    [
+     "2020",
+     "{{por_anio/2020/dias}}",
+     "{{por_anio/2020/neto}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/dias}}",
+     "{{por_anio/2021/neto}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/dias}}",
+     "{{por_anio/2022/neto}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/dias}}",
+     "{{por_anio/2024/neto}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/dias}}",
+     "{{por_anio/2025/neto}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/dias}}",
+     "{{por_anio/2026/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Hipótesis de Nico: el tercer factor sería real desde 2019. El signo acompaña y conserva 39 % de lo medido, pero estos datos no la prueban ni la descartan.",
+  "La potencia era baja (0,45 con el efecto entero) y hubo menos días de los esperados: {{NUEVOS/dias}} contra 84.",
+  "Las {{VERIFICACION.json#operaciones}} operaciones rehechas desde las velas crudas dan lo mismo."
+ ],
+ "limites": [
+  "Los precios de estos meses ya se habían usado en otras reglas; la combinación con ventas en corto, no.",
+  "Un día (2021-10-08) queda en el borde del tercio y entra o sale según cómo se cuenten las 250 sesiones.",
+  "Unos pocos días de 2019, 2020 y 2025 hacen toda la ganancia."
+ ],
+ "frecuencia": "65 días en REP y HOLDOUT desde febrero de 2019: unos 1,6 por mes de esos tramos, 6 operaciones por mes entre los cuatro índices.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión con empalme y la siguiente a un hueco no operan.",
+ "herramientas": [
+  "docs/research/miedo_gigantes_rep_holdout_20261227/leer.py",
+  "docs/research/miedo_gigantes_rep_holdout_20261227/verificar.py"
+ ],
+ "factor": {
+  "id": "F-MIEDO-GIGANTES-REP-HOLDOUT-NO-CONCLUYE",
+  "reemplaza": "F-MIEDO-CON-GIGANTES-EN-CORTO-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Comprar índices de 09:31 a 15:55 tras miedo caro con mucha venta en corto en las gigantes, desde 2019",
+  "efecto": "REP y HOLDOUT: {{NUEVOS/neto}} USD por día en cuatro micros (t {{NUEVOS/t}}, {{NUEVOS/dias}} días) contra {{DESC/neto}} en DESC; sobre los demás días de miedo, {{NUEVOS/diferencia}} (p {{NUEVOS/p_diferencia}}). En 2010-2019 perdía 138",
+  "donde": "NQ, ES, RTY e YM; REP y HOLDOUT gastados desde 2019",
+  "siguiente": "No releer ni ajustar. Pocos días y todo en cinco: no sirve para una cuenta",
+  "evidencia": [
+   "docs/research/cadenas_causales_20261227/EXPLORACION.md"
+  ]
+ },
+ "medido": "Miedo caro con gigantes en corto en REP y HOLDOUT desde 2019: +126 USD por día, no concluye.",
+ "no_medido": [
+  "TERMINAL (desde 2026-10-01).",
+  "Otros tercios, la última hora y la versión con caída de ayer: no se miden sobre estos datos."
+ ]
+}

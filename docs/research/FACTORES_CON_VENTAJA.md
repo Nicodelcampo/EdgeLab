@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 30 acciones más operadas, 438 operaciones, DESC
   - Siguiente: No abrir REP ni HOLDOUT: ya gastados en la familia y sin potencia (3 operaciones por mes)
   - Evidencia: `docs/research/gigantes_balance_20261227/EXPLORACION.md`, `docs/research/gigantes_balance_20261227/AZAR.json`
+- **Vender a las 09:35 la acción que cayó más de 15 % en 20 días y ayer rebotó 3 % o más con pocas otras hundidas; cerrar a las 16:00** (`F-REBOTE-SIN-COMPRADOR-EN-VENTA`, 2026-12-27, Claude)
+  - Efecto: +18 pb netos por día cubierta con SPY (t 2,7, 9,5 días por mes); con rebote de 8 %, +51 (t 3,1). Los controles sin rebote o sin caída previa pierden. Con 35 pb de costo queda en 3
+  - Dónde: Acciones de EE. UU. de más de 10 millones por día, 2003-2026, DESC; la mejor de 128 reglas
+  - Siguiente: Medir costo real y préstamo de acciones por nombre; sin eso no se confirma. REP y HOLDOUT sin leer
+  - Evidencia: `docs/research/vida_de_combinaciones_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -660,7 +665,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (127)
+## PALANCA_DE_DISENO (129)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -719,6 +724,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ, ES, YM, RTY y EMD, DESC
   - Siguiente: Es la misma apuesta que ORB_NQ: no sumarla como pata aparte
   - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
+- **Sumar 3 a 5 factores con motivo a una regla** (`F-MAS-FACTORES-NO-ES-SIEMPRE-SOBREAJUSTE`, 2026-12-27, Claude)
+  - Efecto: Lo que agregan se repite a más de cuatro años (p < 0,01) y tiene una parte pasajera: después de dos años queda 71 % de la fuerza con 2 factores, 65 % con 3 y 58 % con 4 y 5 (diferencia sin probar, p 0,13)
+  - Dónde: 652 reglas en acciones de EE. UU., 2003-2026, DESC
+  - Siguiente: No descartar por cantidad de factores si cada uno tiene motivo; esperar que lo agregado pierda cerca de la mitad en dos años
+  - Evidencia: `docs/research/vida_de_combinaciones_20261227/EXPLORACION.md`
+- **Elegir reglas con los últimos 6 a 12 meses en vez de toda la historia** (`F-ELEGIR-CON-LO-RECIENTE-EMPEORA`, 2026-12-27, Claude)
+  - Efecto: A tres días, 4 y 5 factores: 1 pb con seis meses de memoria contra 30 con toda la historia; 1 y 2 factores: 16 contra 31 (antes de costos)
+  - Dónde: 652 reglas en acciones de EE. UU., 2008-2026, DESC
+  - Siguiente: Ordenar candidatas con toda la historia disponible; cuantos más factores, más historia
+  - Evidencia: `docs/research/vida_de_combinaciones_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1985,7 +2000,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (324)
+## NO_REPETIR (326)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2179,11 +2194,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, RTY e YM, DESC 2010-2026
   - Siguiente: No buscar más tríos de datos diarios sobre índices; hace falta información de adentro del día
   - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
-- **Comprar índices el día después de miedo caro (futuro del VIX bajo contra VIX) con mucha venta en corto en las gigantes** (`F-MIEDO-CON-GIGANTES-EN-CORTO-NO`, 2026-12-27, cadenas_causales_20261227)
-  - Efecto: Elegida desde 2019: +334 USD por día en cuatro índices (t 1,9). Congelada y leída en 2010-2019: −138 USD (t −2,2, 183 días)
-  - Dónde: NQ, ES, YM (y RTY desde 2019), DESC
-  - Siguiente: No repetir; usar el archivo de FINRA desde 2009 para controlar cualquier idea con ventas en corto
-  - Evidencia: `docs/research/cadenas_causales_20261227/EXPLORACION.md`, `docs/research/cadenas_causales_20261227/IDEAS.md`
+- **Comprar índices de 09:31 a 15:55 tras miedo caro con mucha venta en corto en las gigantes, desde 2019** (`F-MIEDO-GIGANTES-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-27, MIEDO_GIGANTES_REP_HOLDOUT_20261227)
+  - Efecto: REP y HOLDOUT: 125,82 USD por día en cuatro micros (t 0,81, 65 días) contra 319,52 en DESC; sobre los demás días de miedo, 46,94 (p 0,3679). En 2010-2019 perdía 138
+  - Dónde: NQ, ES, RTY e YM; REP y HOLDOUT gastados desde 2019
+  - Siguiente: No releer ni ajustar. Pocos días y todo en cinco: no sirve para una cuenta
+  - Evidencia: `docs/research/miedo_gigantes_rep_holdout_20261227/RESULTADO.md`, `docs/research/cadenas_causales_20261227/EXPLORACION.md`
+- **Comprar lo que cerró 10 a 35 % (o 2 a 5 desvíos) debajo de su media de 25 y tenerlo de 1 a 10 días** (`F-BNF-BAJO-LA-MEDIA-DE-25-NO`, 2026-12-27, Claude)
+  - Efecto: Regla del video: −25 pb por día de señal, 0 contra las demás acciones. Futuros dentro del día: bruto negativo de día, 12 % de 6.924 celdas gana. Cripto: nada pasa
+  - Dónde: Acciones de EE. UU. 2003-2026 con las que salieron de cotización, 8 futuros, 219 pares
+  - Siguiente: No repetir con otro umbral ni otra media. De cierre a apertura con −30 % queda +27 pb netos (t 2,5): sólo con subasta de cierre
+  - Evidencia: `docs/research/bnf_desviacion_20261227/EXPLORACION.md`
+- **Cantidad de acciones hundidas contra su media como señal para comprar índices la sesión siguiente** (`F-ACCIONES-HUNDIDAS-ES-PANICO`, 2026-12-27, Claude)
+  - Efecto: Escalera limpia (más de 15 % hundidas: +1.077 USD con un contrato de cada índice, t 2,4), pero con VIX alto no agrega nada y casi todo es de noche
+  - Dónde: NQ, ES, RTY e YM, 2006-2026, DESC
+  - Siguiente: Es la misma apuesta que PÁNICO: no sumarla como regla aparte
+  - Evidencia: `docs/research/bnf_desviacion_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

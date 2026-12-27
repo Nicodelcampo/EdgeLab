@@ -4080,6 +4080,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "MIEDO_GIGANTES_EN_CORTO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "miedo_gigantes_rep_holdout_20261227",
+     "p": 0.0796,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7634,6 +7652,17 @@
    "familia": "AVISOS_NOCTURNOS_INDICES",
    "run_id": "avisos_nocturnos_rep_holdout_20261227",
    "reservada": true
+  },
+  "MIEDO_GIGANTES_EN_CORTO::miedo_gigantes_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0796,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "MIEDO_GIGANTES_EN_CORTO",
+   "run_id": "miedo_gigantes_rep_holdout_20261227",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8559,6 +8588,24 @@
     "t": 1,
     "familia": "AVISOS_NOCTURNOS_INDICES",
     "run_id": "avisos_nocturnos_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "MIEDO_GIGANTES_EN_CORTO::miedo_gigantes_rep_holdout_20261227": {
+   "familia": "MIEDO_GIGANTES_EN_CORTO",
+   "reserva_id": "miedo_gigantes_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0796,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "MIEDO_GIGANTES_EN_CORTO",
+    "run_id": "miedo_gigantes_rep_holdout_20261227",
     "reservada": true
    }
   }

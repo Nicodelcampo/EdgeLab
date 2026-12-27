@@ -12,7 +12,7 @@ Rebalanceo obligado de ETF apalancados, plata que el público pone o saca de eso
 
 ## Resultados
 1. **Las diez cadenas escritas antes:** ninguna pasa. La mejor en NQ es +57 USD por día (t 1,7); contra fechas corridas, ninguna baja de p 0,18. El tercer eslabón casi nunca mejora a sus versiones de dos (`CADENAS.csv`).
-2. **La búsqueda señaló una cadena nueva:** miedo caro ayer y gigantes con mucha venta en corto, comprar hoy. Desde 2019: +334 USD por día en cuatro índices, t 1,9. **Congelada y leída en 2010-2019, que no participó: −138 USD, t −2,2 (183 días).** Era azar o algo que no dura. Descartada.
+2. **La búsqueda señaló una cadena nueva:** miedo caro ayer y gigantes con mucha venta en corto, comprar hoy. Desde 2019: +334 USD por día en cuatro índices, t 1,9. **Congelada y leída en 2010-2019, que no participó: −138 USD, t −2,2 (183 días).** Nico pidió leer REP y HOLDOUT desde 2019 por si es algo nuevo: +126 USD por día (t 0,8, 65 días), no concluye (`../miedo_gigantes_rep_holdout_20261227/RESULTADO.md`).
 3. **Todos los días, aprendiendo sólo de los años anteriores (2018 en adelante, cuatro micros):**
 
 | Forma | Días/mes | Bruto | Neto | t |
