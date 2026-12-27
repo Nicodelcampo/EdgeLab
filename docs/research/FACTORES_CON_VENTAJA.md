@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (128)
+## PISTA_VIVA (129)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
+  - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
+  - Dónde: NQ y ES, 0,65 días por mes
+  - Siguiente: Anotar esos días en la boleta; no cambiar tamaño: fuera de DESC hay unos 60 días y no alcanza para decidir
+  - Evidencia: `docs/research/obligados_tercera_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -1340,7 +1345,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (123)
+## EN_SEGUIMIENTO (124)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1364,6 +1369,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Siete planes, 630 combinaciones, forma de los días DESC 2018-2026
   - Siguiente: Decide Nico si compra; antes, sumar otra pata con otro motivo
   - Evidencia: `docs/research/orb_ejecucion_cuenta_20261227/EXPLORACION.md`
+- **YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT** (`F-YEN-PAGO-EN-CUENTA`, 2026-12-27, yen_en_cuenta_20261227)
+  - Efecto: 1 contrato 6J suma 100 a 230 USD por año, 3 contratos 400 a 740; HOLDOUT (116 fechas) pasa 92 % con la ventaja de DESC, 39 % con la mitad
+  - Dónde: 6J, 1,6 operaciones por mes
+  - Siguiente: Decidir si se abre HOLDOUT una vez, con la regla congelada
+  - Evidencia: `docs/research/yen_en_cuenta_20261227/EXPLORACION.md`
 - **Petróleo y gas devuelven el movimiento fuerte de ayer cuando su propia volatilidad está alta** (`F-ENERGIA-AL-REVES-DE-AYER-VOL-ALTA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC: +0,054 ATR neto por día (t 2,1, 425 ops, 4,5 por mes); con volatilidad baja -0,023. 141 de 150 vecinas ganan; mismas rachas en otras fechas -0,004 (p 0,02). Hasta 2013 perdía. Correlación -0,04 con la ruptura del Nasdaq. Salió de un mapa de 7.680 celdas. Auditada: cálculo correcto, +0,047 por operación (t 1,8), 20 % de la ganancia es el 9/3/2026; esperable tras la selección cerca de +0,007. Afuera: gasolina neto -0,031; Brent y ETF de petróleo y gas son redundantes con CL y NG (correlación 0,94 a 0,99).
   - Dónde: CL y NG M1, 09:31-15:55
@@ -1960,7 +1970,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (303)
+## NO_REPETIR (304)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2054,6 +2064,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos
   - Siguiente: No operar ni pulir: REP y HOLDOUT gastados
   - Evidencia: `docs/research/ruptura_balance_holdout_20261227/RESULTADO.md`, `docs/research/acciones_balance_rep_20261227/RESULTADO.md`, `docs/research/acciones_rupturas_picos_20261226/EXPLORACION.md`
+- **Balance de gigantes en el índice, víspera del balance, volatilidad objetivo por ventana de 20, cruce de media de 100, cobertura de hipotecas en bonos, venta de productores en energía tras suba de 5 sesiones, metales en feriado chino, repatriación japonesa de marzo y septiembre** (`F-OBLIGADOS-TERCERA-TANDA-NO`, 2026-12-27, obligados_tercera_20261227)
+  - Efecto: Diez reglas y 25 vecinas en DESC: ninguna paga con firmeza. La mejor, energía tras suba fuerte, +0,047 ATR neto (t 1,2) y se borra con 10 sesiones o umbral 3
+  - Dónde: futuros, sólo DESC
+  - Siguiente: No armar otra tanda igual
+  - Evidencia: `docs/research/obligados_tercera_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
