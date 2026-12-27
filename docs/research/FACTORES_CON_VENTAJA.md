@@ -660,7 +660,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (124)
+## PALANCA_DE_DISENO (125)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 19 reglas, DESC desde 2020 con medias publicadas de REP y HOLDOUT
   - Siguiente: No sumar RUPTURA_PREVIA; buscar reglas nuevas contra esa vara
   - Evidencia: `docs/research/segunda_pata_orb_20261227/EXPLORACION.md`, `docs/research/segunda_pata_orb_20261227/CUENTA.csv`, `docs/research/segunda_pata_orb_20261227/JUNTAS.csv`, `docs/research/segunda_pata_orb_20261227/META.csv`
+- **Cuánto de lo ganado en DESC queda en REP y HOLDOUT depende de la razón de la regla** (`F-CONSERVACION-POR-FAMILIA`, 2026-12-27, props_por_razon_20261227)
+  - Efecto: 28 lecturas ya gastadas: 30 % en promedio; rupturas 47 %, Fed 46 %, opciones 44 %, compras de caídas 23 %, metales 15 %, calendario 11 %
+  - Dónde: Reglas intradía o de una sesión en futuros
+  - Siguiente: Agregar cada lectura nueva a config/conservacion.json; `exige --familia` la usa antes de correr
+  - Evidencia: `config/conservacion.json`, `docs/research/props_por_razon_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1970,7 +1975,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (319)
+## NO_REPETIR (321)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2144,6 +2149,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, YM y RTY, 12 noches por mes; Lucid Flex 50K
   - Siguiente: Dejarlas para capital propio; en la cuenta, ORB_NQ sola con un micro
   - Evidencia: `docs/research/stop_corto_20261227/EXPLORACION.md`
+- **Exprimir ORB_NQ: darse vuelta cuando falla, ir contra la ruptura sin contexto, cubrir con MES u operar la señal con MES, MYM o M2K** (`F-ORB-NQ-GIRO-CONTRA-PAR-CHICOS-NO`, 2026-12-27, props_por_razon_20261227)
+  - Efecto: Neto por operación en DESC desde 2018: giro −6,5 USD, contra −13,8, par 16,1, MES 23,6, MYM 13,4, M2K 5,8; ORB_NQ sola 51,2 y mejor Sharpe (1,72)
+  - Dónde: NQ, ES, YM, RTY; intradía
+  - Siguiente: No repetir: un MNQ sigue siendo la mejor forma de operar ORB_NQ
+  - Evidencia: `docs/research/props_por_razon_20261227/EXPLORACION.md`, `docs/research/props_por_razon_20261227/FILAS.csv`
+- **Buscar otra pata para la cuenta prop entre las fichas intradía ya medidas** (`F-REPASO-INTRADIA-EN-LA-CUENTA`, 2026-12-27, props_por_razon_20261227)
+  - Efecto: 1.853 filas de 47 ideas: ninguna sirve sola; al lado de ORB_NQ sólo la noche previa a la Fed, ya gastada y con 0,6 días por mes. 282 sin datos en esta máquina
+  - Dónde: Lucid Flex 50K, un contrato chico, 12 meses
+  - Siguiente: Buscar razones nuevas que pasen `exige`; no más variantes de compras de caídas
+  - Evidencia: `docs/research/props_por_razon_20261227/REPASO.csv`, `docs/research/props_por_razon_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

@@ -241,7 +241,7 @@ def cmd_explorar(lote: str, todo: bool = False) -> int:
     from edgelab.sdk import fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
-    r = F.explorar(d, dt.date.today().isoformat(), procesos=2, tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
+    r = F.explorar(d, dt.date.today().isoformat(), procesos=F.procesos_posibles(), tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
     if (n := sum(t["sin_correr"] for t in r["tanteo"])): print(f"Tanteo: {n} variantes sin correr porque su primera ficha no cubre el costo en años pares (--todo las corre igual).")
     if r["ya_medidas"]: print("Ya medidas antes:", ", ".join(f"{k} ({v})" for k, v in r["ya_medidas"].items()))

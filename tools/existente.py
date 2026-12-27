@@ -21,6 +21,7 @@ import ast
 import copy
 import hashlib
 import json
+import os
 import re
 import sys
 import warnings
@@ -57,21 +58,35 @@ def _partes(nombre: str) -> str:
     return " ".join([nombre] + [p for p in re.split(r"[_\W]+|(?<=[a-z])(?=[A-Z])", nombre) if p])
 
 
-def entradas(root: Path = ROOT) -> list:
-    """Una entrada por script (docstring del módulo) y por función o clase: lo que el buscador indexa."""
-    out = []
-    for rel, src in archivos(root):
-        t = _arbol(src)
-        if t is None: continue
-        mod = (ast.get_docstring(t) or "").strip()
-        out.append(dict(ref=f"{rel}:1", nombre=Path(rel).stem, doc=mod[:600], texto=f"{_partes(rel)} {mod[:1500]}"))
-        for n in ast.walk(t):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and not n.name.startswith("__"):
-                doc = (ast.get_docstring(n) or "").strip()
-                firma = ", ".join(a.arg for a in n.args.args) if not isinstance(n, ast.ClassDef) else ""
-                out.append(dict(ref=f"{rel}:{n.lineno}", nombre=n.name, doc=doc[:600],
-                                texto=f"{_partes(n.name)} {_partes(firma)} {_partes(Path(rel).stem)} {doc[:1500]}"))
+def _entradas_de(rel: str, src: str) -> list:
+    t = _arbol(src)
+    if t is None: return []
+    mod = (ast.get_docstring(t) or "").strip()
+    out = [dict(ref=f"{rel}:1", nombre=Path(rel).stem, doc=mod[:600], texto=f"{_partes(rel)} {mod[:1500]}")]
+    for n in ast.walk(t):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and not n.name.startswith("__"):
+            doc = (ast.get_docstring(n) or "").strip()
+            firma = ", ".join(a.arg for a in n.args.args) if not isinstance(n, ast.ClassDef) else ""
+            out.append(dict(ref=f"{rel}:{n.lineno}", nombre=n.name, doc=doc[:600],
+                            texto=f"{_partes(n.name)} {_partes(firma)} {_partes(Path(rel).stem)} {doc[:1500]}"))
     return out
+
+
+def entradas(root: Path = ROOT) -> list:
+    """Una entrada por script (docstring del módulo) y por función o clase: lo que el buscador indexa. Sólo se vuelve a leer el archivo que
+    cambió: el resto sale de `runs/cache/existente.json`, con la huella del contenido y la de este script como llave."""
+    ruta = root / "runs" / "cache" / "existente.json"; version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+    try: viejo = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError): viejo = {}
+    antes = viejo.get("archivos", {}) if viejo.get("version") == version else {}; ahora = {}
+    for rel, src in archivos(root):
+        h = hashlib.sha256(src.encode("utf-8", "surrogatepass")).hexdigest()[:20]; v = antes.get(rel)
+        ahora[rel] = v if v and v["h"] == h else dict(h=h, e=_entradas_de(rel, src))
+    if ahora != antes and (root / "runs").is_dir():
+        try:
+            ruta.parent.mkdir(exist_ok=True); tmp = ruta.with_suffix(f".{os.getpid()}"); tmp.write_text(json.dumps(dict(version=version, archivos=ahora), ensure_ascii=False), encoding="utf-8"); tmp.replace(ruta)
+        except OSError: pass                                            # sin disco o sin permiso: anda igual, sólo que más lento
+    return [e for v in ahora.values() for e in v["e"]]
 
 
 def buscar(consulta: str, k: int = 12, root: Path = ROOT) -> list:

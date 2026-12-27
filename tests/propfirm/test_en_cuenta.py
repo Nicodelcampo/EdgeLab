@@ -1,0 +1,54 @@
+"""La cuenta prop dentro de la exploración: el motor es el auditado, los dólares son los de hoy y el filtro previo no deja pasar lo imposible."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab import costos
+from edgelab.propfirm import rotacion as RT
+from edgelab.sdk import en_cuenta as Q, senales as S
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _mercado(n=80, sym="ES"):
+    r = np.random.default_rng(1); c = 4000 + r.normal(0, 0.5, (n, S.COLUMNAS_MIN)).cumsum(1); ses = np.array([int(d.strftime("%Y%m%d")) for d in pd.bdate_range("2019-01-07", periods=n)]); f = np.zeros(n, bool)
+    return S.Mercado(sym, ses, np.full(n, "DESC"), ~f, f, c, c + .25, c - .25, c, pd.DataFrame(index=ses))
+
+
+def test_el_motor_es_el_de_la_auditoria():
+    ruta = ROOT / "docs/research/canon_props_intradia_20261225/rotacion.py"; e = importlib.util.spec_from_file_location("rotacion_auditada", ruta); A = importlib.util.module_from_spec(e); sys.modules["rotacion_auditada"] = A; e.loader.exec_module(A)
+    g = np.random.default_rng(4); p = g.normal(20, 400, 500); lo = np.minimum(p, 0) - 50; J = g.integers(0, 500, (60, 252)); P, L = np.stack([p, p]), np.stack([lo, lo])
+    for plan in ("Lucid Flex 50K", "Tradeify Select Flex 50K", "Topstep Challenge 3K"):
+        a, b = (X.rotar(J, P, L, np.stack([X.PLANES[plan]]), np.zeros(1, np.int64), np.ones(1), np.ones(1), 500.0, 1.0, 1, 10, 10, 0, 1e18, 0, 0., 0., 0., -1, 10, 0) for X in (A, RT)); assert np.array_equal(a, b) and a[:, 3].sum() > 60
+
+
+def test_los_dolares_son_los_de_hoy():
+    M = _mercado(); o = pd.DataFrame(dict(fecha=M.ses[[5, 40]], unidad=[20.0, 20.0], bruto=[1.0, 1.0])); d = Q.en_dolares(M, dict(stop_atr=0.5), o); p = M.ultimo(960)
+    assert np.allclose(d.usd, 10.0 / p[[5, 40]] * p[-1] * 5) and np.allclose(d.costo_usd, costos.friccion_rt_usd("MES", "base"))          # MES: 5 USD por punto
+    assert np.allclose(Q.en_dolares(M, dict(stop_atr=0.5), o.assign(disparos=2)).costo_usd, 2 * costos.friccion_rt_usd("MES", "base"))
+    assert "usd" not in Q.en_dolares(M, dict(salida_dias={"tope": 5}), o)
+
+
+def test_un_dia_junta_los_mercados_y_el_peor_momento_no_mejora_el_resultado():
+    o = pd.DataFrame(dict(fecha=[1, 1, 2, 3], clase=["EVENTO", "EVENTO", "EVENTO", "NADA"], bruto=[1.0, -2.0, 1.0, 9.0], usd=[100.0, 50.0, 100.0, 100.0], costo_usd=[5.0, 5.0, 5.0, 5.0], mae=[0.3, 1.0, 0.0, 0.0])); d = Q.por_dia(o)
+    assert d.bruto.tolist() == [0.0, 100.0] and d.costo.tolist() == [10.0, 5.0] and d.peor.tolist() == [-130.0, 0.0]
+
+
+def test_juzga_igual_una_regla_mala_y_una_buena():
+    f = Q._orb()[0]; g = np.random.default_rng(2); x = g.random(len(f)) < .6; k = int(x.sum()); o = lambda m: pd.DataFrame(dict(fecha=f[x], clase="EVENTO", mercado="ES", bruto=g.normal(m, 1, k), usd=200.0, costo_usd=5.0, mae=0.5))
+    assert Q.juzgar(o(-0.1), .5)["veredicto"] == "NO" and Q.juzgar(o(0.0), .5)["veredicto"] == "NO" and Q.juzgar(o(0.5), .5)["veredicto"] == "SOLA" and Q.juzgar(o(0.5).head(20), .5) is None
+
+
+def test_el_filtro_previo_corta_lo_imposible():
+    rara, seguida = Q.exigencia(2, 300, de="rupturas"), Q.exigencia(16, 300, de="rupturas"); assert rara["sola"]["veredicto"] == "EN VANO" and rara["al_lado"]["veredicto"] == "POSIBLE" and seguida["sola"]["veredicto"] != "EN VANO" and seguida["sola"]["sharpe_desc"] < rara["sola"]["sharpe_desc"]
+    assert Q.exigencia(12, 300, 60.0)["sola"]["bruto_desc"] == pytest.approx(Q.exigencia(12, 300, 5.0)["sola"]["bruto_desc"] + 55 / Q.conservacion()["otra"], abs=.3) and Q.tamano(100, 400) == 4 and Q.tamano(900, 400) == 1
+
+
+def test_cada_familia_se_descuenta_por_lo_que_conservo():
+    q = Q.conservacion(); assert q["calendario"] < q["caida_en_indices"] < q["otra"] < q["rupturas"] < 1 and .2 < q["otra"] < .4
+    f = lambda s, **k: Q.familia(dict(senal=s, parametros=k, entrada=None)); assert f("IBS10") == "caida_en_indices" and f("SIEMPRE") == "otra" and f("COMBINADA", de=["PRE_FOMC", {"senal": "CAIDA_FUERTE"}]) == "caida_en_indices"
+    assert Q.familia(dict(senal="SIEMPRE", parametros={}, entrada={"disparador": "ruptura_rango"})) == "rupturas"

@@ -77,7 +77,7 @@ def test_lote_huella_e_indice(tmp_path, monkeypatch):
 
 def test_tanteo_corta_lo_que_no_paga_y_conserva_lo_que_paga(monkeypatch):
     f = lambda i, s, v: dict(id=i, senal=s, ventana=v, stop_atr=None); L = [f("a1", "A", ["09:30", "15:55"]), f("a2", "A", ["09:30", "15:55"]), f("b1", "B", ["09:30", "15:55"]), f("b2", "B", ["09:30", "15:55"]), f("c1", "C", ["18:05", "15:55"]), f("c2", "C", ["18:05", "15:55"])]
-    def ops(F_, bloques, procesos):
+    def ops(F_, bloques, procesos, faltan=None):
         assert bloques == ("DESC",) and [x["id"] for x in F_] == ["a1", "b1", "c1"]; o = {}
         for k, par, impar, n in (("a1", .2, .0, 60), ("b1", .05, 9., 60), ("c1", .0, 0., 10)):          # B sólo paga en años impares: el tanteo no los mira
             o[k] = pd.concat([pd.DataFrame(dict(fecha=[a * 10000 + 101 + j for j in range(n)], mercado="ES", clase="EVENTO", bruto=b, costo=.1)) for a, b in ((2018, par), (2019, impar))])
@@ -249,3 +249,14 @@ def test_varios_dias_no_elige_por_cuando_salio():
     M = _mercado(120); M.empalme[60] = True; M.bloque = np.where(np.arange(120) < 90, "DESC", "REP").astype(str); M.pide = ("DESC",); t = 4
     D = F.operar(M, dict(id="x", senal="SIEMPRE", ventana=["09:30", "15:55"], salida_dias=dict(ibs=.5, tope=t)), detalle=True); i = np.searchsorted(M.ses, D.fecha); s = np.searchsorted(M.ses, D.fecha_sal)
     assert len(D) and (s - i).min() < t and not ((i < 60) & (i + t >= 60)).any() and not (i + t >= 90).any() and {50, 55, 80, 85} <= set(i)
+
+
+def test_si_falta_un_archivo_la_ficha_se_nombra_y_no_frena_al_explorar(monkeypatch):
+    from edgelab.sdk import fichas as F
+    def operar(M, f, unidad=None, detalle=False):
+        if f["id"] == "SIN" and M == "ES": raise FileNotFoundError(2, "faltan las opciones", "x")
+        return pd.DataFrame(dict(fecha=[20200102], mercado=[M]))
+    monkeypatch.setattr(F, "cargar_con_pasado", lambda s, b: s); monkeypatch.setattr(F, "operar", operar); monkeypatch.setattr("edgelab.sdk.en_cuenta.en_dolares", lambda M, f, o: o)
+    L = [dict(id=i, senal="SIEMPRE", mercados=["NQ", "ES"], ventana=["09:30", "15:55"]) for i in ("CON", "SIN")]; falta = {}
+    O = F.operaciones(L, faltan=falta); assert list(O) == ["CON"] and len(O["CON"]) == 2 and "opciones" in falta["SIN"]
+    with pytest.raises(FileNotFoundError): F.operaciones(L)

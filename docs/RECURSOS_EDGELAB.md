@@ -31,6 +31,8 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab filtros [--filas FILAS] ids [ids ...]` | Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC. |
 | `python -m edgelab filtro-indice --destino DESTINO` | Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos. |
 | `python -m edgelab aporte que [que ...]` | ¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC. |
+| `python -m edgelab exige --dias-mes DIAS_MES [--mercado MERCADO [MERCADO ...]] [--ventana VENTANA] [--desvio DESVIO] [--familia FAMILIA]` | ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre. |
+| `python -m edgelab en-cuenta [--referencia] [--ops CARPETA] destino` | Repasa todas las fichas intradía ya medidas con el costo de hoy y la cuenta prop: qué sirve sola, qué acompaña a ORB_NQ. Sólo DESC. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |
 | `python -m edgelab doctor-datos [--json]` | Audita datasets locales sin tocar sellados. |
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |

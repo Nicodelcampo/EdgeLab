@@ -127,7 +127,14 @@ POR_MERCADO = tuple(k for k in CONDICIONES if k not in COMUNES)
 # ----------------------------------------------------------------------------------------------------------- sesiones
 def fecha_operativa(idx) -> np.ndarray:
     t = pd.DatetimeIndex(idx) + pd.Timedelta(hours=6)
-    return (t.year * 10000 + t.month * 100 + t.day).to_numpy()
+    if len(t) < 5000 or t.tz is not None or t.hasnans: return (t.year * 10000 + t.month * 100 + t.day).to_numpy()
+    d = t.to_numpy().astype("datetime64[D]").astype(np.int64); a = int(d.min()); u = pd.DatetimeIndex(np.arange(a, int(d.max()) + 1).astype("datetime64[D]"))   # la fecha se calcula una vez por día, no por vela
+    return (u.year * 10000 + u.month * 100 + u.day).to_numpy()[d - a]
+
+
+def minuto_del_dia(idx) -> np.ndarray:
+    """Hora × 60 + minuto de cada marca sin zona, con cuentas enteras (sobre millones de velas es varias veces más rápido que `.hour` y `.minute`)."""
+    t = pd.DatetimeIndex(idx).to_numpy(); return (t - t.astype("datetime64[D]")).astype("timedelta64[m]").astype(np.int32)
 
 
 def _fecha(f: int) -> _dt.date:
@@ -145,7 +152,7 @@ def resumen_sesiones(M: pd.DataFrame, saltos_empalme: dict | None = None) -> pd.
         return pd.DataFrame(columns=["o", "h", "l", "c", "p930", "c16", "noche_h", "noche_l", "c_crudo", "contigua", "empalme"])
     idx = pd.DatetimeIndex(M.index)
     f = fecha_operativa(idx)
-    minuto = idx.hour * 60 + idx.minute
+    minuto = minuto_del_dia(idx)
     D = pd.DataFrame(dict(f=f, o=M["o"].to_numpy(float), h=M["h"].to_numpy(float), l=M["l"].to_numpy(float),
                           c=M["c"].to_numpy(float), m=np.asarray(minuto)))
     # marca de cierre: 18:01..23:59 son la noche anterior (minuto >= 18*60) y siempre previas a 09:30

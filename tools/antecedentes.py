@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -87,10 +88,7 @@ def fuente_gh(dias: int = 90, base: str = "foundation/f0b-compatibility-probe") 
     Devuelve [{pr, rama, titulo, prereg: [{ruta, texto}], factores: [dict]}]. Lee solo lo que cada PR agrega bajo docs/research."""
     repo, desde = _repo(), datetime.now(timezone.utc) - timedelta(days=dias)
     actual = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    out = []
-    for pr in _gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100"):
-        if pr["head"]["ref"] == actual: continue
-        if datetime.fromisoformat(pr["updated_at"].replace("Z", "+00:00")) < desde: continue
+    def leer(pr: dict) -> dict:
         prereg, factores = [], []
         for f in _gh(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100"):
             ruta = f["filename"]
@@ -104,8 +102,11 @@ def fuente_gh(dias: int = 90, base: str = "foundation/f0b-compatibility-probe") 
                     if l.startswith("+{"):
                         try: factores.append(json.loads(l[1:]))
                         except ValueError: pass
-        out.append({"pr": pr["number"], "rama": pr["head"]["ref"], "titulo": pr["title"], "prereg": prereg, "factores": factores})
-    return out
+        return {"pr": pr["number"], "rama": pr["head"]["ref"], "titulo": pr["title"], "prereg": prereg, "factores": factores}
+
+    prs = [pr for pr in _gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100")
+           if pr["head"]["ref"] != actual and datetime.fromisoformat(pr["updated_at"].replace("Z", "+00:00")) >= desde]
+    with ThreadPoolExecutor(6) as ex: return list(ex.map(leer, prs))
 
 
 def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
@@ -136,7 +137,8 @@ def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
 def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -> str:
     import familias as FA
     from existente import buscar
-    ws = palabras(q); md = [f"# Antecedentes: «{q}»", ""]
+    ws = palabras(q); md = [f"# Antecedentes: «{q}»", ""]; codigo = buscar(q, k=8)
+    red = ThreadPoolExecutor(1).submit(ramas_abiertas, ws, fuente) if ramas else None          # la red trabaja mientras se lee el repo
     fam = sorted(((_puntaje(json.dumps(f, ensure_ascii=False), ws), f) for f in FA.tabla()), key=lambda x: -x[0])
     md += ["## Familias parecidas", "", "| familia | padres | pruebas | último desenlace | factores |", "|---|---|---|---|---|"]
     md += [f"| {f['familia']} | {', '.join(f['padres'])} | {f['pruebas']} | {(f['desenlaces'] or ['—'])[-1]} | {', '.join(f['factores'][:3])} |"
@@ -161,7 +163,7 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
             md += [f"- [{h['kind']}] `{h['path']}` ({h['family']} | {h['status'] or '—'}) — {h['title'][:100]}" for h in fts_hits[:8]]
     except Exception:
         pass
-    md += ["", "## Código reutilizable (tools/existente.py)", ""] + [f"- `{r['ref']}` — {r['doc'][:120]}" for r in buscar(q, k=8)]
+    md += ["", "## Código reutilizable (tools/existente.py)", ""] + [f"- `{r['ref']}` — {r['doc'][:120]}" for r in codigo]
     md += ["", "## Ventanas del holdout ya consumidas (todas las familias)", ""]
     md += [f"- {r['familia']}: {r['desde']} → {r['hasta']} (relacionadas: {', '.join(r.get('relacionadas', []))})" for r in _jsonl(R / "HOLDOUT_VENTANAS.jsonl")
            if r.get("tipo") == "consumida" and _puntaje(r["familia"] + " " + " ".join(r.get("relacionadas", [])), ws)]
@@ -176,12 +178,12 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
     except Exception:
         pass
     corto = None
-    if ramas:
-        bloque, corto = ramas_abiertas(ws, fuente)
+    if red:
+        bloque, corto = red.result()
         md += [""] + bloque
     nr = [e["id"] for s, e in fac[:12] if s > 0 and e["estado"] == "NO_REPETIR"]
     md += ["", f"Antecedentes: «{q}» — familias parecidas: {', '.join(f['familia'] for s, f in fam[:3] if s > 0) or 'ninguna'}; "
-               f"NO_REPETIR: {', '.join(nr[:4]) or 'ninguno'}; código: {', '.join(r['ref'] for r in buscar(q, k=3)) or '—'}"
+               f"NO_REPETIR: {', '.join(nr[:4]) or 'ninguno'}; código: {', '.join(r['ref'] for r in codigo[:3]) or '—'}"
                + (f"; ramas abiertas: {corto}" if corto is not None else "")]
     return "\n".join(md) + "\n"
 

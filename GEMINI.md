@@ -16,7 +16,7 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 |---|---|---|
 | Para qué | descartar rápido y encontrar pistas | decidir si una ventaja es real |
 | Datos | sólo DESC | REP y después HOLDOUT, una lectura cada uno |
-| Antes | `buscar "<idea>"` y una frase: quién está obligado a operar a esa hora | pre-registro, `potencia`, `bloquear`, `puerta` |
+| Antes | `buscar "<idea>"`, `exige` (si dice EN VANO, no se corre) y una frase: quién está obligado a operar a esa hora | pre-registro, `potencia`, `bloquear`, `puerta` |
 | Medir | muchas variantes por corrida, con `python -m edgelab explorar <lote>` (fichas, sin código nuevo) o, si no entra en una ficha, `regla_fija.medir` / `tools/tablas.py` | la regla congelada, `regla_fija.correr` |
 | Al terminar | un `EXPLORACION.md` corto por tanda: qué se miró, **cuántas variantes**, qué sigue | `cerrar <id> --commit` |
 | Pruebas | las del código tocado y `tools/cierre.py --rapido` | `tools/cierre.py` completo |
@@ -44,6 +44,7 @@ Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión 
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
 - `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
 - `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
+- `exige --dias-mes N --mercado NQ --familia rupturas`: cuánto tendría que ganar la idea para servir en una cuenta prop hoy, sola o al lado de ORB_NQ, con lo que su familia conservó fuera de DESC (`config/conservacion.json`: 30 % en promedio; cada lectura nueva se agrega). `explorar` lo juzga solo al terminar (columna «En la cuenta, hoy») y `en-cuenta archivo.csv` repasa todo lo medido.
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.

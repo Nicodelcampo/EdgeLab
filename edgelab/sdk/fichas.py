@@ -26,6 +26,7 @@ from __future__ import annotations
 import gc
 import hashlib
 import json
+import os
 import re
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -284,19 +285,39 @@ def _con_disparador(M: Mercado, f: dict[str, Any], lado, act, val, u, i0: int, f
                              R_adv=(T.bruto - T.adv).to_numpy(), stop=T.stop.to_numpy(), mae=T.mae.to_numpy(), disparos=T.disparos.to_numpy(), riesgo_atr=(T.riesgo.to_numpy() / u[i])))
 
 
-def _un_mercado(sym: str, F: list[dict[str, Any]], bloques: tuple[str, ...]) -> list[tuple[str, pd.DataFrame]]:
-    M = cargar_con_pasado(sym, bloques); r = [(f["id"], operar(M, f)) for f in F if sym in f["mercados"]]; del M; gc.collect(); return r
+def _un_mercado(sym: str, F: list[dict[str, Any]], bloques: tuple[str, ...], saltear: bool = False) -> list[tuple[str, pd.DataFrame | str]]:
+    """Las operaciones de cada ficha en un mercado; con `saltear`, la que necesita un archivo que no está devuelve el motivo en vez de frenar a las demás."""
+    from edgelab.sdk.en_cuenta import en_dolares
+    M = cargar_con_pasado(sym, bloques); r: list[tuple[str, pd.DataFrame | str]] = []
+    for f in F:
+        if sym not in f["mercados"]: continue
+        try: r.append((f["id"], en_dolares(M, f, operar(M, f))))
+        except FileNotFoundError as x:
+            if not saltear: raise
+            r.append((f["id"], str(x)[-160:]))
+    del M; gc.collect(); return r
 
 
-def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC",), procesos: int = 1) -> dict[str, pd.DataFrame]:
-    """Todas las fichas, cargando cada mercado una sola vez (hasta 1 GB por proceso: no más de 2)."""
+def procesos_posibles(gigas: float = 1.5) -> int:
+    """Cuántos mercados se pueden medir a la vez sin ahogar la máquina: deja un núcleo libre y pide `gigas` libres por proceso. Donde no se puede saber la memoria, dos."""
+    try: libre = next(int(x.split()[1]) for x in open("/proc/meminfo", encoding="ascii") if x.startswith("MemAvailable")) / 2 ** 20
+    except (OSError, StopIteration, ValueError): return 2
+    return int(max(1, min((os.cpu_count() or 2) - 1, libre // gigas, 6)))
+
+
+def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC",), procesos: int = 1, faltan: dict[str, str] | None = None) -> dict[str, pd.DataFrame]:
+    """Todas las fichas, cargando cada mercado una sola vez; con `procesos`, varios mercados a la vez, hasta donde dé la memoria (`procesos_posibles`).
+    Con `faltan`, la ficha a la que le falta un archivo en algún mercado sale entera y queda anotada ahí con su motivo; sin él (al confirmar) frena todo."""
     F = [completar(f) for f in fichas]; ids = [f["id"] for f in F]; out: dict[str, list[pd.DataFrame]] = {i: [] for i in ids}
     if len(set(ids)) < len(ids): raise ValueError("hay id repetidos")
     S = list(dict.fromkeys(m for f in F for m in f["mercados"]))
     if procesos > 1 and len(S) > 1:
-        with ProcessPoolExecutor(min(procesos, 2)) as ex: partes = list(ex.map(_un_mercado, S, [F] * len(S), [bloques] * len(S)))
-    else: partes = [_un_mercado(s, F, bloques) for s in S]
-    for k, d in (x for p in partes for x in p): out[k].append(d)
+        with ProcessPoolExecutor(min(procesos, procesos_posibles(), len(S))) as ex: partes = list(ex.map(_un_mercado, S, [F] * len(S), [bloques] * len(S), [faltan is not None] * len(S)))
+    else: partes = [_un_mercado(s, F, bloques, faltan is not None) for s in S]
+    for k, d in (x for p in partes for x in p):
+        if isinstance(d, str): faltan[k] = d
+        else: out[k].append(d)
+    out = {k: v for k, v in out.items() if k not in (faltan or {})}
     return {k: pd.concat(v, ignore_index=True).sort_values(["fecha", "mercado"], ignore_index=True) for k, v in out.items()}
 
 
@@ -330,18 +351,24 @@ def ya_medidas(idea: str, ruta: Path | None = None, tope: int = 12) -> list[str]
     return [t for *_, t in sorted(q)[:tope]]
 
 
+def _en_la_cuenta(c: dict[str, dict[str, Any]]) -> str:
+    """Los mercados donde sirve; si en ninguno, lo que da con todos juntos. `edgelab/sdk/en_cuenta.py`."""
+    v = [f"{m} {r['veredicto']} ({r['neto_usd']:+.0f} USD/día, {r['dias_mes']:.0f} días/mes)" for m, r in c.items() if r["veredicto"] != "NO"]; t = c.get("todos")
+    return "; ".join(v[:3]) if v else f"NO ({t['neto_usd']:+.0f} USD/día)" if t else "—"
+
+
 def _tabla(filas: Iterable[tuple[str, dict[str, Any]]]) -> str:
-    L = ["| Ficha | Días/mes | Bruto | Costo | Bruto/costo | Neto | Sin señal | R/mes | Sharpe | p | q | p placebo | Mercados + | Últimos años |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    L = ["| Ficha | Días/mes | Bruto | Costo | Bruto/costo | Neto | Sin señal | R/mes | Sharpe | p | q | p placebo | Mercados + | Últimos años | En la cuenta, hoy |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for k, x in filas:
-        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | | | |"); continue
-        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['bruto'] / max(x['costo'], 1e-9):.1f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['R_mes']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} |")
+        if "p" not in x: L.append(f"| {k} | — | pocas operaciones ({x['ops']}) | | | | | | | | | | | | |"); continue
+        L.append(f"| {k} | {x['dias_mes']} | {x['bruto']:+.3f} | {x['costo']:.3f} | {x['bruto'] / max(x['costo'], 1e-9):.1f} | {x['neto']:+.3f} | {'—' if x['sin_senal'] is None else format(x['sin_senal'], '+.3f')} | {x['R_mes']:+.3f} | {x['sharpe']:.2f} | {x['p']:.3f} | {x['q']:.3f} | {x['p_placebo']:.3f} | {x['mercados_pos']} | {list(x['por_epoca'].values())[-1]:+.3f} | {_en_la_cuenta(x.get('cuenta') or {})} |")
     return "\n".join(L)
 
 
 def guardar_operaciones(O: dict[str, pd.DataFrame], destino: Path, tope: int = 200_000) -> int:
     """Las operaciones de cada ficha, también las que pierden, para la matriz, la cuenta y las canastas. Un lote más grande que `tope` no se guarda
     (pesaría en el repo): devuelve cuántas filas quedaron escritas."""
-    X = pd.concat([v.loc[v.clase == "EVENTO", ["fecha", "bloque", "mercado", "lado", "bruto", "costo", "R", "R_adv", "stop", *(["mae"] if "mae" in v else [])]].assign(ficha=k) for k, v in O.items()], ignore_index=True)
+    X = pd.concat([v.loc[v.clase == "EVENTO", ["fecha", "bloque", "mercado", "lado", "bruto", "costo", "R", "R_adv", "stop", *(k for k in ("mae", "usd", "costo_usd") if k in v)]].assign(ficha=k) for k, v in O.items()], ignore_index=True)
     if len(X) > tope: destino.unlink(missing_ok=True); return 0
     X.round(4).to_csv(destino, index=False, compression={"method": "gzip", "mtime": 0}); return len(X)
 
@@ -364,8 +391,9 @@ def tantear(F: list[dict[str, Any]], procesos: int = 1, piso: float = 1.0) -> tu
     G: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for f in F: G.setdefault((grupo(f), str(f.get("ventana"))), []).append(f)
     if all(len(v) < 2 for v in G.values()): return F, []
-    O = operaciones([v[0] for v in G.values()], ("DESC",), procesos); sigue, nota = [], []
+    O = operaciones([v[0] for v in G.values()], ("DESC",), procesos, falta := {}); sigue, nota = [], []
     for (s, w), v in G.items():
+        if v[0]["id"] in falta: sigue += v; continue          # no se pudo medir la base: decide `explorar`, que la nombra
         c = cobertura(O[v[0]["id"]]); pasa = not c <= piso; sigue += v if pasa else v[:1]          # sin casos suficientes no se corta: no hay con qué
         nota.append(dict(senal=s, ventana=w, base=v[0]["id"], bruto_sobre_costo=None if np.isnan(c) else round(c, 2), sigue=pasa, variantes=len(v), sin_correr=0 if pasa else len(v) - 1))
     return sigue, nota
@@ -373,14 +401,17 @@ def tantear(F: list[dict[str, Any]], procesos: int = 1, piso: float = 1.0) -> tu
 
 def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1, tanteo: bool = False) -> dict[str, Any]:
     """Mide en DESC todo el lote de `carpeta`/FICHAS.json (con `tanteo`, sólo lo que pasa `tantear`); escribe MEDIDAS.json, TABLA.md, OPS_DESC.csv.gz y las huellas. No lee REP ni decide nada."""
-    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F, T = tantear(expandir(lote), procesos) if tanteo else (expandir(lote), []); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos); X = {k: medir_canasta(v) for k, v in O.items()}
+    from edgelab.sdk.en_cuenta import conservacion, familia, por_mercado
+    lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F, T = tantear(expandir(lote), procesos) if tanteo else (expandir(lote), []); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos, faltan := {}); F = [f for f in F if f["id"] not in faltan]; X = {k: medir_canasta(v) for k, v in O.items()}; fa = {f["id"]: familia(completar(f)) for f in F}
+    if faltan and (carpeta / "MEDIDAS.json").exists() and (ya_no := set(json.loads((carpeta / "MEDIDAS.json").read_text(encoding="utf-8"))["medidas"]) & set(faltan)): raise SystemExit(f"{carpeta.name} ya tiene medidas {len(ya_no)} fichas que acá no se pueden rehacer; no se pisa. {next(iter(faltan.values()))}")
+    for k, v in O.items(): X[k]["cuenta"] = por_mercado(v, conservacion()[fa[k]]) if "usd" in v else {}
     con = [k for k in X if "p" in X[k]]
     q = bh_fdr([X[k]["p"] for k in con], 0.10)[1] if con else []
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)
     H = {f["id"]: huella(f) for f in F}; antes = {k: ya[h]["lote"] for k, h in H.items() if h in ya and ya[h]["lote"] != carpeta.name}
-    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), tanteo=T, ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
+    R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), sin_datos=faltan, tanteo=T, ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
+    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "".join(f"- Sin medir por falta de datos: {k} ({v}).\n" for k, v in faltan.items()) + "\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
     L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="historial_completo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R
