@@ -1965,7 +1965,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (311)
+## NO_REPETIR (313)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2099,6 +2099,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 480 balances de 87 empresas, 163 meses DESC
   - Siguiente: No repetir. Los datos de acciones por minuto ya están: no hace falta Dukascopy
   - Evidencia: `docs/research/gigantes_balance_20261227/EXPLORACION.md`, `docs/research/gigantes_balance_20261227/GIGANTES.csv`, `docs/research/gigantes_balance_20261227/CONTEXTO.csv`
+- **Cambio de contrato (índices de materias primas, acciones, divisas), primer aviso de entrega, vencimiento de energía, rebalanceo trimestral, Russell, MSCI, vencimiento del VIX, fondo de opciones trimestral, impuestos, cierre fiscal japonés y opciones de metales** (`F-FECHAS-OBLIGADAS-CAMBIO-DE-CONTRATO-NO`, 2026-12-27, fechas_obligadas_20261227)
+  - Efecto: 84 celdas: 3 con t mayor que 2 contra 4 esperables por azar; la mejor t 2,1 (p 0,93). El cambio de contrato mueve la diferencia entre contratos, no el precio
+  - Dónde: 16 futuros, noche y rueda, DESC
+  - Siguiente: No repetir sobre un solo contrato. Subas de margen: falta que Nico baje los PDF del CME
+  - Evidencia: `docs/research/fechas_obligadas_20261227/EXPLORACION.md`, `docs/research/fechas_obligadas_20261227/CELDAS.csv`, `docs/research/fechas_obligadas_20261227/AZAR.json`
+- **Vender VXX o UVXY, o comprar SVXY, dentro de la rueda según la curva del VIX; seguir el día y usar el desacuerdo entre VXX y el S&P** (`F-ETF-VOLATILIDAD-INTRADIA-NO`, 2026-12-27, etf_volatilidad_20261227)
+  - Efecto: Principal +3,5 pb netos (t 0,5) y −1,3 contra el S&P con igual riesgo; la mejor de 110 da t 1,26 (p 0,91)
+  - Dónde: 2.445 días DESC, 2009 a 2026
+  - Siguiente: No repetir intradía: la caída del VXX no ocurre dentro de la rueda
+  - Evidencia: `docs/research/etf_volatilidad_20261227/EXPLORACION.md`, `docs/research/etf_volatilidad_20261227/CELDAS.csv`, `docs/research/etf_volatilidad_20261227/AZAR.json`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
