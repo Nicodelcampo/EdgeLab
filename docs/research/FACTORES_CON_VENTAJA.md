@@ -1970,7 +1970,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (317)
+## NO_REPETIR (319)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2134,6 +2134,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES decide; NQ, YM y RTY descriptivos, desde 2011
   - Siguiente: Operar cada regla con su contrato, sin saltear noches ni agrandar por coincidencia. No releer con otro mínimo ni otra lista
   - Evidencia: `docs/research/avisos_nocturnos_rep_holdout_20261227/RESULTADO.md`, `docs/research/avisos_tamano_20261227/EXPLORACION.md`, `docs/research/tendencia_en_rebanadas_20261227/EXPLORACION.md`
+- **Entradas de precio con stop corto dado por el mercado (calma rota, golpe sostenido, primer retroceso, nivel vuelto a tocar, calma de varias sesiones) y salida horas después, en índices, metales y petróleo** (`F-STOP-CORTO-ENTRADAS-NO`, 2026-12-27, docs/research/stop_corto_20261227)
+  - Efecto: DESC 2008-2026, 120 celdas con los ocho mercados: 4 con neto positivo por operación, mejor t 0,9 contra listón 3,2; el costo se lleva 0,12 a 0,24 R
+  - Dónde: ES, NQ, YM, RTY, GC, SI, HG y CL, micros, cuatro franjas de 19:00 a 14:30
+  - Siguiente: No buscar más entradas de sólo precio con stop chico
+  - Evidencia: `docs/research/stop_corto_20261227/EXPLORACION.md`
+- **Un solo micro de índice comprado 18:30 si avisa alguna de las ocho reglas nocturnas, con stop corto, como segunda pata de ORB_NQ en una cuenta de 50K** (`F-NOCHES-CON-AVISO-STOP-CORTO-CUENTA-NO`, 2026-12-27, docs/research/stop_corto_20261227)
+  - Efecto: DESC: MNQ con stop 0,25 gana +0,056 ATR por noche (t 4,2) contra +0,002 sin aviso, pero con la mitad de esa ventaja la cuenta pierde 65 % de las veces contra 40 % de ORB sola
+  - Dónde: NQ, ES, YM y RTY, 12 noches por mes; Lucid Flex 50K
+  - Siguiente: Dejarlas para capital propio; en la cuenta, ORB_NQ sola con un micro
+  - Evidencia: `docs/research/stop_corto_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
