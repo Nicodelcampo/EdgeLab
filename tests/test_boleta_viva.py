@@ -38,8 +38,8 @@ def test_el_resto_sigue_sellado():
 
 
 def test_solo_la_boleta_usa_la_puerta():
-    usan = {f.relative_to(ROOT).as_posix() for d in ("edgelab", "tools") for f in (ROOT / d).rglob("*.py") if re.search(r"live_swing(\.vivo| import vivo)", f.read_text(encoding="utf-8", errors="ignore"))}
-    assert usan == {"tools/boleta_diaria_nucleo3p.py"}
+    usan = {f.relative_to(ROOT).as_posix() for d in ("edgelab", "tools") for f in (ROOT / d).rglob("*.py") if re.search(r"live_swing(\.vivo| import [^\n]*\bvivo\b)", f.read_text(encoding="utf-8", errors="ignore"))}
+    assert usan == {"tools/boleta_diaria_nucleo3p.py", "tools/boleta_t.py"}
 
 
 def test_sesion_cme_y_vela_vieja():

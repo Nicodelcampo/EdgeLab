@@ -1,4 +1,4 @@
-"""Única puerta para leer precios desde el 2026-10-01: la señal del día del Núcleo 3P y el control de ejecución.
+"""Única puerta para leer precios desde el 2026-10-01: la señal del día del Núcleo 3P y de T, y el control de ejecución.
 
 Autorizada por Nico el 2026-12-24 (docs/incidents/AMENDMENT_BOLETA-VIVA_2026-12-24.md). No sirve para medir ni ajustar reglas:
 - sólo acepta la fecha de hoy o los `DIAS_ATRAS` días previos, así no se puede recorrer el tramo sellado;
@@ -29,6 +29,7 @@ DIAS_ATRAS = 4
 VIS = "https://data.binance.vision"
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 COLS = ["open", "high", "low", "close", "qvol", "count", "taker_qvol"]
+TARDE_MAX = 30                       # minutos: entrar hasta media hora tarde conservaba la ventaja de T en DESC (docs/research/t_siete_causas_20261228/)
 YAHOO = {"YM": "YM=F", "RTY": "RTY=F"}
 YAHOO_DEVUELVE = {"NQ": "NQ=F", "ES": "ES=F", **YAHOO}
 
@@ -283,3 +284,86 @@ def registrar(ruta: Path, fila: dict[str, Any]) -> bool:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with ruta.open("a", encoding="utf-8") as h: h.write(json.dumps(fila, ensure_ascii=False) + "\n")
     return True
+
+
+# --- T en NQ ----------------------------------------------------------------------------------------------------------------------------
+def _minutos(simbolo: str, consulta: str, iv: str = "1m") -> tuple[pd.DataFrame, pd.Timestamp, dict[str, Any]]:
+    """Velas cerradas de Yahoo en hora de NY (la que se está formando se descarta), la hora del último dato y la ficha del mercado."""
+    j = json.loads(_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?interval={iv}&{consulta}") or b"{}")["chart"]["result"][0]; q = j["indicators"]["quote"][0]
+    t = pd.to_datetime(j["timestamp"], unit="s", utc=True).tz_convert("America/New_York").tz_localize(None); D = pd.DataFrame(dict(o=q["open"], h=q["high"], l=q["low"], c=q["close"], v=q["volume"]), index=t, dtype=float); D = D[D.o.notna()]; ult = D.index[-1]
+    D = D[(D.index.second == 0) & (D.index + pd.Timedelta(iv.replace("m", "min")) <= ult.floor("min"))]; return D[~D.index.duplicated(keep="last")].fillna({"v": 0.0}), ult, j["meta"]
+
+
+def _seguro_vix(hoy: dt.date) -> tuple[pd.Series, pd.Series]:
+    """VIX al cierre y el «seguro» de la regla: futuro del VIX a 30 días contra el VIX, menos uno. Archivos diarios de CBOE."""
+    v = pd.read_csv(io.BytesIO(_get("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv") or b"")); v = pd.Series(v.CLOSE.to_numpy(float), pd.to_datetime(v.DATE)); C = []
+    for k in range(-1, 4):
+        m = pd.Period(hoy, "M") + k; p = (m + 1).start_time; vence = p + pd.Timedelta(days=(4 - p.dayofweek) % 7 + 14 - 30)          # 30 días antes del tercer viernes del mes siguiente
+        for d in (vence, vence - pd.Timedelta(days=1)):
+            b = _vx(d)
+            if b is None: continue
+            x = pd.read_csv(io.BytesIO(b)); C.append(pd.DataFrame(dict(d=pd.to_datetime(x["Trade Date"]), s=x.Settle.astype(float), v=d))); break
+    q = pd.concat(C); q = q[(q.s > 0) & (q.v > q.d)].sort_values(["d", "v"]); q["k"] = q.groupby("d").cumcount(); a, b_ = (q[q.k == k].set_index("d") for k in (0, 1)); n = (a.v - a.index.to_series()).dt.days
+    return v, ((a.s * (n / 30).clip(upper=1) + b_.s * (1 - n / 30).clip(lower=0)) / v - 1).dropna()
+
+
+def _vx(d: pd.Timestamp) -> bytes | None:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_{d:%Y-%m-%d}.csv", headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r: return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404): return None          # ese día no vence ningún contrato
+        raise
+
+
+def _historia_t(hoy: dt.date, cache: Path) -> tuple[pd.DataFrame, frozenset[int]]:
+    """Velas de NQ de las sesiones anteriores a hoy, en precios del contrato vigente, y las sesiones que hubo que armar con velas de 5 minutos.
+    Hasta donde llega el archivo local de NT8, ése; después, Yahoo, que da 28 días de un minuto y 60 de cinco: lo que se baja queda guardado."""
+    from . import boleta_t as T
+    hoy_i = int(hoy.strftime("%Y%m%d")); g = cache / "NQ_1m.parquet"; ahora = int(dt.datetime.now(dt.timezone.utc).timestamp()); dia = 86400
+    P = [_minutos("NQ=F", f"period1={ahora - (k + 7) * dia}&period2={ahora - k * dia}")[0] for k in (21, 14, 7, 0)]
+    if g.exists(): P.insert(0, pd.read_parquet(g))
+    U = pd.concat(P); U = U[~U.index.duplicated(keep="last")].sort_index(); U = U[T.sesiones(U.index) < hoy_i]; cache.mkdir(parents=True, exist_ok=True); U.to_parquet(g)
+    c5 = _minutos("NQ=F", "range=60d", "5m")[0]; v5 = _minutos(f"NQ{T.contrato(hoy)}.CME", "range=60d", "5m")[0]; salto = (v5.c - c5.c).dropna().rolling(13, center=True, min_periods=1).median()          # Yahoo cambia de contrato en medio de una rueda: la diferencia va punto a punto
+    f = ROOT / "data" / "m1nt8" / "NQ_M1_nonadj_utc.parquet"
+    if not f.exists(): raise RuntimeError("falta data/m1nt8/NQ_M1_nonadj_utc.parquet: sin la historia de NT8 el módulo no se puede armar")
+    d = pd.read_parquet(f, filters=[("datetime", ">=", pd.Timestamp(hoy) - pd.Timedelta(days=430))]); t = d.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None); L = pd.DataFrame(dict(o=d.open, h=d.high, l=d.low, c=d.close, v=d.volume), dtype=float).set_axis(t).sort_index(); L = L[~L.index.duplicated(keep="last")]
+    sl, su = T.sesiones(L.index), T.sesiones(U.index); L = L[sl < sl.max()]; fin = T.sesiones(L.index).max(); U = U[su > fin]; su = T.sesiones(U.index); n = pd.Series(1, su).groupby(level=0).size(); buenas = set(n[n > 1200].index) if len(n) else set()
+    s5 = T.sesiones(c5.index); G = c5[(s5 > fin) & (s5 < hoy_i) & ~np.isin(s5, list(buenas))]; gruesas = frozenset(int(x) for x in np.unique(T.sesiones(G.index))); K = []
+    for k in range(5): z = G if k == 0 else G.assign(o=G.c, h=G.c, l=G.c); K.append(z.assign(v=G.v / 5).set_axis(G.index + pd.Timedelta(minutes=k)))
+    N = pd.concat([U[np.isin(su, list(buenas))], *K]).sort_index(); a = pd.Series(salto.to_numpy()[np.clip(np.searchsorted(salto.index, N.index, side="right") - 1, 0, None)], N.index); N[["o", "h", "l", "c"]] = N[["o", "h", "l", "c"]].add(a.where(a.abs() > 1, 0.0), axis=0); return _caja_entera(pd.concat([L, N])), gruesas
+
+
+def _caja_entera(V: pd.DataFrame) -> pd.DataFrame:
+    """Completa quietos los minutos sin operaciones entre la primera y la última vela de 09:30 a 16:00: en Yahoo a veces falta alguno y el módulo anula el día entero."""
+    m = V.index.hour * 60 + V.index.minute; q = V[(m >= 570) & (m < 960)]; r = q.groupby(q.index.normalize()).apply(lambda x: pd.Series([x.index[0], x.index[-1], len(x)])); F = []
+    for a, b, n in r.to_numpy():
+        k = int((b - a) / pd.Timedelta(minutes=1)) + 1
+        if 0 < k - n <= 15: F.append(pd.date_range(a, b, freq="min"))
+    if not F: return V
+    nuevos = V.index.append(F).unique().sort_values(); W = V.reindex(nuevos); c = W.c.ffill(); return W.assign(o=W.o.fillna(c), h=W.h.fillna(c), l=W.l.fillna(c), c=c, v=W.v.fillna(0.0))
+
+
+def t_nq(cache: Path | None = None, memoria: dict[str, Any] | None = None, ahora: pd.Timestamp | None = None) -> dict[str, Any]:
+    """La boleta de T para la sesión de hoy: estado, lado, precio, stop, objetivo, causas y micros. `memoria` guarda lo que no cambia en el día entre una consulta y otra."""
+    from . import boleta_t as T
+    cache = cache or ROOT / "data" / "vivo_t"; K = memoria if memoria is not None else {}; ahora = pd.Timestamp.now(tz="America/New_York").tz_localize(None) if ahora is None else ahora; hoy = ahora.date(); exigir_vivo(hoy); hoy_i = int(hoy.strftime("%Y%m%d")); R: dict[str, Any] = dict(fecha=hoy.isoformat(), hora_ny=f"{ahora:%H:%M}", contrato="MNQ " + T.contrato(hoy))
+    if K.get("dia") != hoy_i:
+        j = _minutos("SPY", "range=1d", "5m")[2]["currentTradingPeriod"]["regular"]; a, b = (pd.Timestamp(j[k], unit="s", tz="UTC").tz_convert("America/New_York").tz_localize(None) for k in ("start", "end")); K.clear(); K.update(dia=hoy_i, abre=a, cierra=b)
+    if K["abre"].date() != hoy or K["cierra"].hour != 16: return R | dict(estado="NO_OPERA", motivo="mercado cerrado o media rueda")
+    anterior = np.busday_offset(np.datetime64(hoy), -1, roll="backward").astype(object)
+    if T.contrato(hoy) != T.contrato(anterior - dt.timedelta(days=0 if anterior.weekday() else 3)): return R | dict(estado="NO_OPERA", motivo="cambio de contrato, ayer u hoy")
+    if "V" not in K:
+        f = cache / "filas_modelo.parquet"; K["V"], K["gruesas"] = _historia_t(hoy, cache); K["vix"], K["seguro"] = _seguro_vix(hoy)
+        if not f.exists():
+            d = pd.read_parquet(ROOT / "data" / "m1nt8" / "NQ_M1_nonadj_utc.parquet", filters=[("datetime", ">=", pd.Timestamp("2010-01-01"))]); t = d.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None); d = pd.DataFrame(dict(o=d.open, h=d.high, l=d.low, c=d.close, v=d.volume), dtype=float).set_axis(t); s = T.sesiones(t); T.filas_del_modelo(d[s < s.max()]).to_parquet(f)
+        K["F"] = pd.read_parquet(f)
+    cod = T.contrato(hoy); X = {s: _minutos(f"{s}{cod}.{'CBT' if s == 'YM' else 'CME'}", "range=2d") for s in ("NQ", "ES", "RTY", "YM")}; ult = X["NQ"][1]; R["demora_min"] = round((ahora - ult).total_seconds() / 60, 1); H = X["NQ"][0]; H = H[T.sesiones(H.index) == hoy_i]
+    V = _caja_entera(pd.concat([K["V"], H])); Y = {s: x[0] for s, x in X.items()} | {"NQ": V}; faltan = sorted({int(x) for x in pd.bdate_range(K["V"].index[-1].normalize() - pd.Timedelta(days=30), pd.Timestamp(hoy) - pd.Timedelta(days=1)).strftime("%Y%m%d")} - set(T.sesiones(K["V"].index).tolist())); R["sesiones_sin_velas"] = faltan
+    ca = lambda m, l: T.causas(Y, K["vix"], K["seguro"], hoy_i, m, l, set())
+    if ahora < K["abre"] + pd.Timedelta(minutes=30): return R | dict(estado="ANTES", causas={n: ca(570, l) for n, l in (("compra", 1), ("venta", -1))})
+    if ahora >= K["cierra"]: return R | dict(estado="CERRO", motivo="la rueda terminó")
+    if R["demora_min"] > 25: return R | dict(estado="SIN_DATO", motivo=f"último precio de las {ult:%H:%M}")
+    e = T.entrada(V, K["F"], K["gruesas"])
+    if e is None: return R | dict(estado="ESPERA", motivo=f"sin entrada hasta las {ult:%H:%M}")
+    c = ca(e["minuto"], e["lado"]); p = T.puntaje(c); tarde = (ahora - e["hora"]).total_seconds() / 60; R["ultimo"] = float(H.c.iloc[-1]); estado = "TERMINADA" if e["terminada"] else "ENTRAR" if tarde <= TARDE_MAX else "TARDE"
+    return R | dict(estado=estado, tarde_min=round(tarde, 1), causas=c, puntaje=p, micros=T.micros(p), **{k: v for k, v in e.items() if k not in ("hora", "terminada")}, hora=f"{e['hora']:%H:%M}")

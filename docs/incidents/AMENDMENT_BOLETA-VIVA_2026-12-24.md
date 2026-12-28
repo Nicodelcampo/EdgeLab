@@ -31,3 +31,14 @@ Autorizada por Nico el mismo día («Si», a la pregunta «¿Sumo la pista de í
 - El registro anota la señal y, de los días ya cerrados que la puerta admite, el precio de entrada y salida. No calcula el resultado.
 - Adentro usa 7 días de velas de 1 minuto y un año de velas de 1 hora, sólo para el ATR y la marca; no se muestran.
 - Rigen los mismos límites: hoy o los 4 días previos, ninguna medición ni ajuste.
+
+## Ampliación del 2026-12-28: T en NQ con uno o dos micros
+
+Autorizada por Nico el mismo día («Armá la boleta de T»). Suma la regla congelada de `docs/research/t_siete_causas_20261228/`: dos micros con siete causas o más, uno el resto. No manda órdenes; el dinero real lo decide Nico.
+
+- `python tools/boleta_t.py` da la señal de la sesión de hoy; `--esperar` avisa cuando aparece la entrada o se mueve el stop.
+- Adentro usa las velas de NQ posteriores al 2026-10-01 que el módulo necesita como pasado (120 aperturas, 21 cierres y su modelo trimestral). Quedan en `data/vivo_t/`, fuera del repo, y no se muestran.
+- Yahoo da los futuros con unos 10 minutos de demora. En DESC, entrar 11 minutos tarde con la misma salida dejaba +0,067 rangos los días de siete causas o más (a tiempo, +0,078) y +0,033 en total (+0,038). Después de 30 minutos la boleta dice que no se entre.
+- No opera en media rueda, feriado, cambio de contrato ni el día siguiente, igual que en la medición.
+- No calcula resultados. El último holdout de T sigue siendo una lectura aparte, desde el 2026-10-01.
+- Al probarla se repitió la sesión del 2026-12-23 y se vio la entrada de las 10:15 (5 causas) y que ya estaba cerrada a las 10:20. No se usó para nada.
