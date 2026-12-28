@@ -33,8 +33,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (335 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (336 vigentes en FACTORES.jsonl)
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
+- `F-TRZ-SIN-COMPLEMENTO-CHICO` (2026-12-28): Agregar patas de pocas operaciones (oro y Russell de las 10:02, BCE_SIGUE, TE…
 - `F-OPTIMIZAR-INTRADIA-NO-PAGA` (2026-12-28): Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de…
 - `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-YEN-PAGO-EN-CUENTA` (2026-12-27): YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-OBLIGADOS-TERCERA-TANDA-NO` (2026-12-27): Balance de gigantes en el índice, víspera del balance, volatilidad objetivo p…
 - `F-NOCHES-CON-AVISO-STOP-CORTO-CUENTA-NO` (2026-12-27): Un solo micro de índice comprado 18:30 si avisa alguna de las ocho reglas noc…
 - `F-MOMENTUM-SEIS-CONTRATOS-ENTEROS-CUENTA-NO` (2026-12-27): Las seis reglas de momentum con motivo, con contratos chicos enteros, como se…
-- `F-MIEDO-GIGANTES-REP-HOLDOUT-NO-CONCLUYE` (2026-12-27): Comprar índices de 09:31 a 15:55 tras miedo caro con mucha venta en corto en…
-- Ver lista completa `NO_REPETIR` (335) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (336) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

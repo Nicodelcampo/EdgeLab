@@ -153,6 +153,11 @@ def _vispera(x: pd.Series, f: pd.Timestamp, dias: int = 4) -> float:
     x = x.dropna(); x = x[x.index < f]; return float(x.iloc[-1]) if len(x) and (f - x.index[-1]).days <= dias else np.nan
 
 
+def sesiones_que_faltan(hay: np.ndarray, desde: pd.Timestamp, hasta: pd.Timestamp) -> list[int]:
+    """Días hábiles sin velas, sin contar Navidad ni Año Nuevo, cuando el CME no abre (2026-12-28: avisaba que faltaba el 25). Viernes Santo sí se avisa: algunos años abre."""
+    return sorted({int(x.strftime("%Y%m%d")) for x in pd.bdate_range(desde, hasta) if (x.month, x.day) not in ((12, 25), (1, 1))} - {int(x) for x in hay})
+
+
 def puntaje(R: dict[str, bool | None]) -> float:
     """Causas a favor sobre diez; si faltan hasta tres datos, la proporción cumplida. Vacío si faltan más."""
     v = [x for x in R.values() if x is not None]; return round(sum(v) / len(v) * 10, 2) if len(v) >= 7 else np.nan

@@ -60,3 +60,9 @@ def test_texto_de_la_canasta_muestra_el_stop():
     r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="09:45", estado="ESPERA", micros=1, R=dict(estado="ENTRAR", lado=1, hora="09:41", precio=100.0, tarde_min=4.0, stop=90.0), Z=dict(estado="ARMADA", media=95.0, stop_puntos=12.0)); s = T.texto_canasta(r); assert "Stop 90.00, fijo · riesgo 20 USD" in s and "12.00 puntos de la entrada (24 USD)" in s and "95.00" in s
     assert "cerrar ya" in T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11", por_stop=False)))
     x = T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11", por_stop=True, stop=90.0))); assert "Tocó el stop de 90.00" in x and "no entrar" in x
+
+
+def test_navidad_no_es_una_sesion_que_falta():
+    from edgelab.live_swing.boleta_t import sesiones_que_faltan
+    hay = np.array([20261222, 20261223, 20261224]); a, b = pd.Timestamp("2026-12-22"), pd.Timestamp("2026-12-28")
+    assert sesiones_que_faltan(hay, a, b) == [20261228] and sesiones_que_faltan(hay[1:], a, b) == [20261222, 20261228]

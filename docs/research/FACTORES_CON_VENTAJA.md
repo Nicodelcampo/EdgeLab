@@ -2055,7 +2055,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (335)
+## NO_REPETIR (336)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2069,6 +2069,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, RTY, YM; DESC 2022-10 a 2026-09
   - Siguiente: La de 30 minutos, sólo si aparece VIX por minuto anterior a 2022
   - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/APERTURA.csv`
+- **Agregar patas de pocas operaciones (oro y Russell de las 10:02, BCE_SIGUE, TESTIMONIO, TERCER_VIERNES) u ORB_NQ a la cuenta de T+R+Z** (`F-TRZ-SIN-COMPLEMENTO-CHICO`, 2026-12-28, CANASTA_TRZ_COMPLEMENTOS_20261228)
+  - Efecto: Con la mitad de la ventaja, T+R+Z da primer retiro en 63 ruedas 26 % y pierde a 252 32 %. Oro y Russell: +38 USD y mismo riesgo. ORB_NQ sube la pérdida a 55 %; las cuatro viejas, a 63 %
+  - Dónde: Lucid Flex 50K, DESC desde 2020, un micro por pata
+  - Siguiente: T+R+Z sola en su cuenta; ORB_NQ, si se usa, en otra
+  - Evidencia: `docs/research/canasta_trz_complementos_20261228/EXPLORACION.md`, `docs/research/canasta_trz_complementos_20261228/CUENTA.csv`, `docs/research/canasta_trz_complementos_20261228/PATAS.csv`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
