@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (133)
+## PISTA_VIVA (134)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES; DESC, control desde 2018
   - Siguiente: T con uno o dos micros según las causas; no filtrar T
   - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/CAUSAS.csv`
+- **Vender índices a las 14:45 del día de la Fed y salir 15:55** (`F-FED-1445-EN-CONTRA`, 2026-12-27, Claude)
+  - Efecto: Neto +0,137 rangos (t 2,0), 4 de 4 mercados, desde 2022 +0,358, y a favor en siete horas de entrada; elegida mirando la compra, unas 57 reuniones, sin las cinco mejores +0,06 bruto; nada en oro, euro ni bonos
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: No alcanza sola; anotar como posible miembro de la familia Fed
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -2030,7 +2035,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (328)
+## NO_REPETIR (333)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2249,6 +2254,31 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 19 reglas, índices; DESC 2006-2026
   - Siguiente: Dejar las salidas y entradas de fábrica
   - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/MANEJO.csv`
+- **Flujo de charm y de imán de strikes calculado con la cadena completa al precio de las 14:00 y 15:00, hasta las 15:55** (`F-CHARM-Y-PIN-CADENA-COMPLETA-NO`, 2026-12-27, Claude)
+  - Efecto: Bruto −0,004 a +0,003 rangos contra 0,030 a 0,035 de costo; en días tranquilos tampoco, y de noche igual que cualquier noche
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: Reabrir sólo con posiciones intradía de SPX
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
+- **Comprar tras IPC, empleo e IPP con volatilidad cara y vanna positiva, o seguir vanna por la caída del VIX en la apertura** (`F-VANNA-DATO-Y-APERTURA-NO`, 2026-12-27, Claude)
+  - Efecto: Bruto −0,019 y −0,022 tras el dato; −0,008 con la apertura del VIX
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: Reabrir sólo con minutos del VIX
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
+- **Ir contra un movimiento de 10 minutos durante 30, según cuánta gamma vence hoy** (`F-0DTE-VUELTA-30-MINUTOS-NO`, 2026-12-27, Claude)
+  - Efecto: Con precio, bruto 0,000 a 0,002 rangos contra 0,030; con órdenes de YM y RTY, +0,010 contra 0,012 (dos meses)
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: Reabrir sólo con posiciones intradía de SPX
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
+- **15:30: gamma al precio actual, ETF apalancados y charm sumados** (`F-FLUJO-OBLIGADO-CIERRE-EXISTE-NO-PAGA`, 2026-12-27, Claude)
+  - Efecto: Bruto +0,020 (t 3,1; p 0 contra 60 cadenas de otra fecha), costo 0,031; desde 2018 bruto +0,008. A las 13:00 y 14:00 tampoco paga
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: No abrir operaciones por esto
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
+- **Sacar los días de gamma alta de las reglas que siguen el movimiento** (`F-GAMMA-FILTRO-APAGADO-2022`, 2026-12-27, Claude)
+  - Efecto: Hasta 2021 mejora 14 y 15 de 16 reglas; desde 2022 la pendiente es cero (t 0,1; con la gamma del proveedor −0,2). Con VIX y tendencia al lado, t −0,8
+  - Dónde: Índices, 16 reglas
+  - Siguiente: No usar gamma como filtro; mirar siempre por época
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1
@@ -3675,10 +3705,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (27)
+## SIN_FACTOR (28)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Contra el flujo obligado (gamma, ETF y charm) del cierre de ayer, de 18:05 a 15:55** (`F-FLUJO-OBLIGADO-SE-DEVUELVE-ES-PANICO`, 2026-12-28, Claude)
+  - Efecto: Neto +0,020 rangos, +0,045 desde 2018 (t 1,4), 4 de 4 mercados. Día grande con flujo +0,094 bruto, sin él −0,037 (p 0,017). Con miedo: +0,142 en días de PANICO, +0,008 afuera
+  - Dónde: ES, NQ, RTY, YM
+  - Siguiente: No sumar como regla nueva; explica por qué gana PANICO
+  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
 - **La ruptura del Nasdaq pagaría más tras caídas (RSI bajo)** (`F-RSI5-RUPTURA-NQ-FLOJO`, 2026-12-26, RONDA_VOLATILIDAD_20261226)
   - Efecto: DESC desde 2020, 429 días: correlación -0,066 con RSI de 5; en 2020-22 no separa nada (+0,034 y +0,034) y en 2023+ +0,091 contra +0,037; con RSI de 14 no hay efecto.
   - Dónde: NQ M1
