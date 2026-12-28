@@ -42,3 +42,12 @@ Autorizada por Nico el mismo día («Armá la boleta de T»). Suma la regla cong
 - No opera en media rueda, feriado, cambio de contrato ni el día siguiente, igual que en la medición.
 - No calcula resultados. El último holdout de T sigue siendo una lectura aparte, desde el 2026-10-01.
 - Al probarla se repitió la sesión del 2026-12-23 y se vio la entrada de las 10:15 (5 causas) y que ya estaba cerrada a las 10:20. No se usó para nada.
+
+## Ampliación del 2026-12-28: R y Z al lado de T
+
+Autorizada por Nico («Si dale», a sumar R y Z a la boleta). `tools/boleta_t.py` muestra por defecto la canasta T+R+Z, un micro de NQ cada una; `--solo-t` deja a T sola con sus causas.
+
+- Rigen los mismos límites que para T: precios desde el 2026-10-01 sólo como pasado del indicador y para la señal de hoy, sin resultados ni ajustes.
+- R y Z se calculan con los módulos sin modificar. Coinciden con la medición en 256 consultas con operación y 80 sin operación, todas en DESC. Z se conoce antes de la apertura (110 de 110).
+- Con los 10 minutos de demora de Yahoo, en DESC desde 2020, R deja 200 USD por operación en vez de 230 y Z 95 en vez de 123. Z se puede entrar a mano a las 9:31, porque queda armada antes. Pasados 30 minutos la boleta dice que no se entre.
+- R y Z no tienen stop en la regla original, y la boleta lo avisa.

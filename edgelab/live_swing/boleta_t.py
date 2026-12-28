@@ -13,9 +13,10 @@ from typing import Any, Iterator
 import numpy as np
 import pandas as pd
 
-from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data, modulos_w_n_t as MT
+from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data, modulos_r_z_e_q as MR, modulos_w_n_t as MT
 
 CORTE, MICROS, USD_PUNTO = 7, (1, 2), 2.0
+DIAS_RZ = 45                         # R y Z miran días, no meses
 DIAS_MOTOR = 330                     # días corridos: el módulo mira 120 aperturas y 21 cierres hacia atrás
 CAUSAS = {"ida_y_vuelta": "ayer fue de ida y vuelta", "vix_alto": "VIX alto para el último año", "tendencia": "20 días a favor", "cierre_ayer": "última media hora de ayer a favor", "proteccion": "cambio del seguro (VIX futuro) a favor",
           "abrio_a_favor": "abrió a favor", "acompanan": "ES, RTY y YM acompañan", "ultimos_45": "últimos 45 minutos a favor", "volumen": "más volumen que lo normal", "recorrido": "todavía queda recorrido"}
@@ -70,14 +71,50 @@ def _filas(F: pd.DataFrame) -> list[Any]:
 def entrada(V: pd.DataFrame, F: pd.DataFrame, omitir: frozenset[int] = frozenset()) -> dict[str, Any] | None:
     """La entrada de T en la última sesión de `V`, cuya última vela ya cerró. El resto del día se completa quieto en el último precio (sin eso el módulo no abre la sesión)
     y lo que nazca de ese relleno se descarta. `omitir`: sesiones armadas con velas gruesas, que no enseñan al modelo. `terminada` si ya tocó el stop o el objetivo, o si venció."""
-    u = V.index[-1]; V = V[V.index >= u.normalize() - pd.Timedelta(days=DIAS_MOTOR)]; r = pd.date_range(u + pd.Timedelta(minutes=1), u.normalize() + pd.Timedelta(hours=16, minutes=1), freq="min"); c = float(V.c.iloc[-1]); planes: dict[int, tuple] = {}
-    with _modelo(_filas(F), [], planes, omitir): d = correr_modulo("T", _serie(pd.concat([V, pd.DataFrame(dict(o=c, h=c, l=c, c=c, v=1.0), index=r)])))
+    u = V.index[-1]; V = V[V.index >= u.normalize() - pd.Timedelta(days=DIAS_MOTOR)]; planes: dict[int, tuple] = {}
+    with _modelo(_filas(F), [], planes, omitir): d = correr_modulo("T", _serie(_con_relleno(V, DIAS_MOTOR)))
     if d.empty: return None
     ny = lambda ns: pd.to_datetime(ns, unit="ns", utc=True).tz_convert("America/New_York").tz_localize(None) - pd.Timedelta(minutes=1); x = d.iloc[-1]; t = ny(x.entry_time_utc)          # el módulo marca el final de la vela
     if t.date() != u.date() or t > u + pd.Timedelta(minutes=1): return None
     L = int(x.side); obj, gatillo, traba, _ = planes[L]; p = float(x.entry_price); q = float(x.target_price); riesgo = abs(q - p) / obj; hecho = V[(V.index >= t) & (V.index < u.normalize() + pd.Timedelta(hours=15, minutes=45))]
     m = hecho.index.hour * 60 + hecho.index.minute + 1; arriba = bool(((m % 15 == 0) & (L * (hecho.c - p) >= gatillo * riesgo)).any()); s = _tic(p + L * riesgo * traba) if arriba else _tic(p - L * riesgo)
     return dict(hora=t, minuto=t.hour * 60 + t.minute, lado=L, precio=p, stop=s, stop_movido=arriba, objetivo=q, avisar_en=_tic(p + L * gatillo * riesgo), mover_a=_tic(p + L * riesgo * traba), riesgo_puntos=round(riesgo, 2), un_riesgo=_tic(p + L * riesgo), terminada=bool(ny(x.exit_time_utc) <= u))
+
+
+def _con_relleno(V: pd.DataFrame, dias: int) -> pd.DataFrame:
+    """Los últimos `dias` de `V` y el resto de la rueda quieto en el último precio: los módulos anotan una operación recién cuando cierra."""
+    u = V.index[-1]; c = float(V.c.iloc[-1]); r = pd.date_range(u + pd.Timedelta(minutes=1), u.normalize() + pd.Timedelta(hours=16, minutes=1), freq="min"); return pd.concat([V[V.index >= u.normalize() - pd.Timedelta(days=dias)], pd.DataFrame(dict(o=c, h=c, l=c, c=c, v=1.0), index=r)])
+
+
+@contextlib.contextmanager
+def _objetivos(L: list[list[float]]) -> Iterator[None]:
+    """Anota, por operación, el objetivo con el que entra y cada uno de los que siguen."""
+    C = MR._ModuleExecTracker; entra, mueve = C.request_entry, C.update_target
+    def e(self: Any, *a: Any, **k: Any) -> None: L.append([k.get("target_price", np.nan)]); entra(self, *a, **k)
+    def m(self: Any, x: float) -> None: L[-1].append(x); mueve(self, x)
+    C.request_entry, C.update_target = e, m
+    try: yield
+    finally: C.request_entry, C.update_target = entra, mueve
+
+
+def acompanante(k: str, V: pd.DataFrame) -> dict[str, Any] | None:
+    """R o Z en la última sesión de `V`: la última entrada ya dada, y si sigue abierta. Ninguna usa stop. En Z el objetivo es la media de 20 velas de 15 minutos y se mueve con cada una."""
+    u = V.index[-1]; A: list[list[float]] = []
+    with _objetivos(A): d = correr_modulo(k, _serie(_con_relleno(V, DIAS_RZ)))
+    if d.empty: return None
+    ny = lambda x: pd.to_datetime(x, unit="ns", utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None) - pd.Timedelta(minutes=1); d = d.assign(t=ny(d.entry_time_utc), y=ny(d.exit_time_utc)); d = d[(d.t.dt.date == u.date()) & (d.t <= u + pd.Timedelta(minutes=1))]          # lo que nace del relleno se descarta
+    if d.empty: return None
+    x = d.iloc[-1]; r = dict(hora=f"{x.t:%H:%M}", minuto=x.t.hour * 60 + x.t.minute, lado=int(x.side), precio=float(x.entry_price), terminada=bool(x.y <= u), salio=f"{x.y:%H:%M}" if x.y <= u else None)
+    if k == "Z" and not r["terminada"]: r["objetivo"] = A[-1][min((u.hour * 60 + u.minute + 1 - 570) // 15, len(A[-1]) - 1)]          # el de la entrada y uno más por cada vela de 15 minutos cerrada
+    return r
+
+
+def z_armada(V: pd.DataFrame) -> float | None:
+    """Antes de la apertura: la media contra la que Z entraría hoy, o vacío si ayer no fue un día de tendencia que nunca la tocó. Prueba dos aperturas inventadas, una lejos de cada lado."""
+    u = V.index[-1].normalize(); c = float(V.c.iloc[-1]); hoy = V.index[-1].hour < 18; dia = u if hoy else u + pd.Timedelta(days=1); A: list[list[float]] = []; W = V[(V.index < dia + pd.Timedelta(hours=9, minutes=30)) & (V.index >= dia - pd.Timedelta(days=DIAS_RZ))]; r = pd.date_range(dia + pd.Timedelta(hours=9, minutes=30), dia + pd.Timedelta(hours=16, minutes=1), freq="min")
+    with _objetivos(A): d = correr_modulo("Z", _serie(pd.concat([W, pd.DataFrame(dict(o=c * 1.1, h=c * 1.1, l=c * 1.1, c=c * 1.1, v=1.0), index=r)])))
+    if d.empty or (pd.to_datetime(d.entry_time_utc.iloc[-1], unit="ns", utc=True).tz_convert("America/New_York").date() != dia.date()): return None
+    return A[-1][0]
 
 
 def _tic(p: float) -> float: return round(round(p * 4) / 4, 2)
@@ -124,10 +161,26 @@ def texto(r: dict[str, Any]) -> str:
     if r["estado"] == "ANTES":
         n = {k: sum(v is True for v in c.values()) for k, c in r["causas"].items()}; return cab + f"\nCausas ya conocidas (faltan cinco, que salen con la rueda abierta):\n compra {n['compra']} de 5 · venta {n['venta']} de 5\n" + "\n".join(f" {k}:\n{lista(c)}" for k, c in r["causas"].items())
     if "lado" not in r: return cab + f"\n{r.get('motivo', '')}"
-    L, m = r["lado"], r["micros"]; dato = f"\nEntrada de la regla: {'COMPRA' if L > 0 else 'VENTA'} a las {r['hora']} en {r['precio']:.2f} · causas {r['puntaje']:g} de 10 → {m} micro{'s' if m > 1 else ''}" + (" (uno solo si en la misma cuenta de 50K corren R y Z)" if m > 1 else "")
+    L, m = r["lado"], r["micros"]; dato = f"\nEntrada de la regla: {'COMPRA' if L > 0 else 'VENTA'} a las {r['hora']} en {r['precio']:.2f} · causas {r['puntaje']:g} de 10 → {m} micro{'s' if m > 1 else ''}" + (" (uno solo si en la misma cuenta de 50K corren R y Z)" if m > 1 else " (canasta: siempre uno)" if "R" in r else "")
     if r["estado"] == "TERMINADA": return cab + dato + "\nEsa operación ya se cerró: no entrar."
     if r["estado"] == "TARDE": return cab + dato + f"\nPasaron {r['tarde_min']:.0f} minutos: no entrar. Si ya estás adentro, stop {r['stop']:.2f}{' (ya movido)' if r['stop_movido'] else ''} y objetivo {r['objetivo']:.2f}."
     return cab + dato + f"\nÚltimo precio visto {r['ultimo']:.2f}, con {r['demora_min']:.0f} minutos de demora." \
         f"\nStop {r['stop']:.2f}{' (ya movido)' if r['stop_movido'] else ''} · objetivo {r['objetivo']:.2f} · riesgo inicial {r['riesgo_puntos'] * USD_PUNTO * m:.0f} USD desde el precio de la regla" \
         f"\nSi una vela de 15 minutos cierra en {r['avisar_en']:.2f} o mejor, mover el stop a {r['mover_a']:.2f}." \
         f"\nA las 15:30 cerrar si va perdiendo o si pasó {r['un_riesgo']:.2f}. Si no, cerrar a las 16:00.\nCausas:\n{lista(r['causas'])}"
+
+
+def texto_canasta(r: dict[str, Any]) -> str:
+    """T más R y Z en palabras."""
+    s = texto(r)
+    for k in ("R", "Z"):
+        x = r.get(k)
+        if not x: continue
+        e = x["estado"]; s += f"\n\n{k} · {e}"
+        if e == "ARMADA": s += f"\nAyer fue día de tendencia. A las 09:31: si el primer minuto quedó entero por encima de {x['media']:.2f}, VENTA de un micro; si quedó entero por debajo, COMPRA. Si la tocó, nada. Objetivo {x['media']:.2f}. Sin stop."; continue
+        if "lado" not in x: s += {"ANTES": "\nPuede entrar entre 09:40 y 11:00.", "ESPERA": "\nSin entrada todavía; busca hasta las 11:00."}.get(e, "\nHoy no opera."); continue
+        s += f"\n{'COMPRA' if x['lado'] > 0 else 'VENTA'} a las {x['hora']} en {x['precio']:.2f} · un micro"
+        if e == "TERMINADA": s += f"\nLa regla salió a las {x['salio']}. Si estás adentro, cerrar ya. Si no, no entrar."; continue
+        if e == "TARDE": s += f"\nPasaron {x['tarde_min']:.0f} minutos: no entrar."
+        s += (f"\nObjetivo {x['objetivo']:.2f}: se mueve cada 15 minutos." if k == "Z" else "\nSale si la señal se da vuelta (la boleta avisa).") + " Si no, cerrar a las 16:00. OJO: esta regla no usa stop."
+    return s

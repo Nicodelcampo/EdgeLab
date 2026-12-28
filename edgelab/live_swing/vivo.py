@@ -359,7 +359,7 @@ def t_nq(cache: Path | None = None, memoria: dict[str, Any] | None = None, ahora
             d = pd.read_parquet(ROOT / "data" / "m1nt8" / "NQ_M1_nonadj_utc.parquet", filters=[("datetime", ">=", pd.Timestamp("2010-01-01"))]); t = d.index.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None); d = pd.DataFrame(dict(o=d.open, h=d.high, l=d.low, c=d.close, v=d.volume), dtype=float).set_axis(t); s = T.sesiones(t); T.filas_del_modelo(d[s < s.max()]).to_parquet(f)
         K["F"] = pd.read_parquet(f)
     cod = T.contrato(hoy); X = {s: _minutos(f"{s}{cod}.{'CBT' if s == 'YM' else 'CME'}", "range=2d") for s in ("NQ", "ES", "RTY", "YM")}; ult = X["NQ"][1]; R["demora_min"] = round((ahora - ult).total_seconds() / 60, 1); H = X["NQ"][0]; H = H[T.sesiones(H.index) == hoy_i]
-    V = _caja_entera(pd.concat([K["V"], H])); Y = {s: x[0] for s, x in X.items()} | {"NQ": V}; faltan = sorted({int(x) for x in pd.bdate_range(K["V"].index[-1].normalize() - pd.Timedelta(days=30), pd.Timestamp(hoy) - pd.Timedelta(days=1)).strftime("%Y%m%d")} - set(T.sesiones(K["V"].index).tolist())); R["sesiones_sin_velas"] = faltan
+    V = _caja_entera(pd.concat([K["V"], H])); Y = {s: x[0] for s, x in X.items()} | {"NQ": V}; faltan = sorted({int(x) for x in pd.bdate_range(K["V"].index[-1].normalize() - pd.Timedelta(days=30), pd.Timestamp(hoy) - pd.Timedelta(days=1)).strftime("%Y%m%d")} - set(T.sesiones(K["V"].index).tolist())); R["sesiones_sin_velas"] = faltan; K["hoy"], K["ultima"] = V, ult
     ca = lambda m, l: T.causas(Y, K["vix"], K["seguro"], hoy_i, m, l, set())
     if ahora < K["abre"] + pd.Timedelta(minutes=30): return R | dict(estado="ANTES", causas={n: ca(570, l) for n, l in (("compra", 1), ("venta", -1))})
     if ahora >= K["cierra"]: return R | dict(estado="CERRO", motivo="la rueda terminó")
@@ -368,3 +368,18 @@ def t_nq(cache: Path | None = None, memoria: dict[str, Any] | None = None, ahora
     if e is None: return R | dict(estado="ESPERA", motivo=f"sin entrada hasta las {ult:%H:%M}")
     c = ca(e["minuto"], e["lado"]); p = T.puntaje(c); tarde = (ahora - e["hora"]).total_seconds() / 60; R["ultimo"] = float(H.c.iloc[-1]); estado = "TERMINADA" if e["terminada"] else "ENTRAR" if tarde <= TARDE_MAX else "TARDE"
     return R | dict(estado=estado, tarde_min=round(tarde, 1), causas=c, puntaje=p, micros=T.micros(p), **{k: v for k, v in e.items() if k not in ("hora", "terminada")}, hora=f"{e['hora']:%H:%M}")
+
+
+def canasta_nq(cache: Path | None = None, memoria: dict[str, Any] | None = None, ahora: pd.Timestamp | None = None) -> dict[str, Any]:
+    """T, R y Z juntas, un micro cada una (docs/research/canasta_intradia_t_20261228/): lo de `t_nq` más el estado de R y de Z."""
+    from . import boleta_t as T
+    K = memoria if memoria is not None else {}; K.pop("hoy", None); r = t_nq(cache, K, ahora); r["micros"] = 1
+    if "hoy" not in K or r["estado"] == "SIN_DATO": return r | dict(R=None, Z=None)
+    V, ult = K["hoy"], K["ultima"]; ahora = pd.Timestamp.now(tz="America/New_York").tz_localize(None) if ahora is None else ahora; abierta = ult >= K["abre"]
+    if "z" not in K: K["z"] = T.z_armada(V[V.index < K["abre"]])
+    def pata(k: str) -> dict[str, Any]:
+        if not abierta: return dict(estado="ARMADA" if k == "Z" and K["z"] else "NO_OPERA" if k == "Z" else "ANTES", **(dict(media=K["z"]) if k == "Z" and K["z"] else {}))
+        e = T.acompanante(k, V); tarde = (ahora - (K["abre"].normalize() + pd.Timedelta(minutes=e["minuto"]))).total_seconds() / 60 if e else 0.0
+        if e is None: return dict(estado="ESPERA" if ult < K["abre"].normalize() + pd.Timedelta(hours=11) and k == "R" else "NO_OPERA")
+        return e | dict(estado="TERMINADA" if e["terminada"] else "ENTRAR" if tarde <= TARDE_MAX else "TARDE", tarde_min=round(tarde, 1))
+    return r | dict(R=pata("R"), Z=pata("Z"), ultimo=float(V.c.iloc[-1]))

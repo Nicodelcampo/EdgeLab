@@ -680,7 +680,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (133)
+## PALANCA_DE_DISENO (134)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -694,6 +694,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ, REP y HOLDOUT gastados para esta canasta desde 2020
   - Siguiente: Último holdout completo desde el 2026-10-01, cuando Nico lo diga. No cambiar patas ni tamaños mirando estos datos
   - Evidencia: `docs/research/canasta_intradia_t_20261228/RESULTADO.md`, `docs/research/canasta_intradia_t_20261228/EXPLORACION.md`
+- **Stop de 0,40 rangos medios de 20 días en R y Z dentro de la canasta T+R+Z** (`F-R-Z-STOP-DE-SEGURIDAD`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
+  - Efecto: DESC desde 2020: resigna 3 % por mes (1.684 contra 1.741 USD), el peor momento de R y Z baja de 2.012 a 791 USD y la cuenta de 50K con media ventaja deja 1.787 contra 1.448 y pierde 31 % contra 38 %. Meseta de 0,20 a 0,60. No mejora la media
+  - Dónde: NQ, un micro; DESC desde 2020, sin confirmar
+  - Siguiente: Nico decide si la boleta lo incluye
+  - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/STOP_RZ.csv`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
@@ -2045,10 +2050,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (333)
+## NO_REPETIR (334)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
+  - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
+  - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
+  - Siguiente: No mover más perillas de estas reglas; buscar reglas distintas que acompañen a T+R+Z
+  - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/MANEJO_ENTRADA.csv`, `docs/research/optimizar_intradia_20261228/PARAMETROS.csv`, `docs/research/optimizar_intradia_20261228/CONFIRMACION.csv`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

@@ -35,3 +35,20 @@ def test_texto_no_invita_a_entrar_tarde():
     r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="10:12", lado=1, hora="10:00", precio=100.0, puntaje=8.0, micros=2, tarde_min=12.0, stop=90.0, stop_movido=False, objetivo=130.0, ultimo=101.0, demora_min=10.0, riesgo_puntos=10.0, avisar_en=112.5, mover_a=100.0, un_riesgo=110.0, causas=dict.fromkeys(T.CAUSAS, True))
     assert "2 micros (uno solo" in T.texto(r | dict(estado="ENTRAR")) and "40 USD" in T.texto(r | dict(estado="ENTRAR"))
     for e in ("TARDE", "TERMINADA"): assert "no entrar" in T.texto(r | dict(estado=e))
+
+
+def _dos_meses(final: float, hasta: str) -> pd.DataFrame:
+    """Días quietos y uno último de tendencia que nunca toca su media; `hasta`: última vela de hoy, que abre en `final`."""
+    t = pd.date_range("2025-06-08 18:00", "2025-07-16 16:59", freq="min"); t = t[(t.hour != 17) & ((t + pd.Timedelta(hours=6)).dayofweek < 5)]; c = pd.Series(20000.0, t) + np.sin(np.arange(len(t)) / 7) * 5; m = t.hour * 60 + t.minute
+    ayer = (t >= "2025-07-16 09:30") & (m < 960) & (m >= 570); c[ayer] = 20100 + np.arange(ayer.sum()) * 1.0; c[(t >= "2025-07-16 16:00")] = 20490.0; h = pd.date_range("2025-07-16 18:00", hasta, freq="min"); c = pd.concat([c, pd.Series(np.where(h < pd.Timestamp("2025-07-17 09:30"), 20490.0, final), h)]); return pd.DataFrame(dict(o=c, h=c + 1, l=c - 1, c=c, v=10.0))
+
+
+def test_z_se_arma_la_vispera_y_entra_contra_la_media():
+    V = _dos_meses(20600, "2025-07-17 09:32"); z = T.z_armada(V[V.index < "2025-07-17 09:30"]); e = T.acompanante("Z", V); assert 20300 < z < 20490 and e["lado"] == -1 and e["minuto"] == 571 and abs(e["objetivo"] - z) < 1e-9 and not e["terminada"]
+    W = _dos_meses(20600, "2025-07-17 09:50"); f = T.acompanante("Z", W); assert f["objetivo"] > z and f["minuto"] == 571          # la media ya sumó una vela
+    assert T.acompanante("Z", _dos_meses(20100, "2025-07-17 09:32"))["lado"] == 1 and T.z_armada(V[V.index < "2025-07-16 09:30"]) is None
+
+
+def test_texto_de_la_canasta_avisa_que_no_hay_stop():
+    r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="09:45", estado="ESPERA", micros=1, R=dict(estado="ENTRAR", lado=1, hora="09:41", precio=100.0, tarde_min=4.0), Z=dict(estado="ARMADA", media=95.0)); s = T.texto_canasta(r); assert "no usa stop" in s and "Sin stop" in s and "95.00" in s
+    assert "cerrar ya" in T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11")))

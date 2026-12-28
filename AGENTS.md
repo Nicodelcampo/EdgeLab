@@ -38,7 +38,7 @@ Son pocas y evitan casi todos los falsos positivos:
 
 ## 4. Cuándo sí revisar a fondo
 Sólo si: (a) el resultado es demasiado bueno; (b) contradice algo ya medido; (c) está por gastar REP u HOLDOUT, ir a cartera o a dinero real; (d) se toca código compartido (`edgelab/`, costos, datos, holdout).
-Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión se anota y no frena. Uno que sí la cambia se corrige en la fuente y se propaga (`config/errores_afectados.json`).
+Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión se anota y no frena. Uno que sí la cambia se corrige en la fuente, se propaga (`config/errores_afectados.json`) y **deja una guarda en código con una prueba que reproduce el error**: una nota sola no alcanza.
 
 ## 5. El repo hace el trabajo mecánico
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
@@ -50,6 +50,7 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.
 - `estrategias [ID] --write`: rehace y audita las que muestran ventaja (`config/estrategias.json` → `docs/estrategias/`). `paridad ID archivo.csv`: antes de usar una versión de NT8. Una regla escrita en un documento no se da por buena: se contrasta con el código que dio el número.
 - `aporte <lote|ID>`: ¿suma una apuesta o es más de lo mismo? Se juzga la familia entera, no la mejor variante. Obligatorio antes de sumar algo a una canasta.
+- **Cambiar una regla ya medida** (stop, objetivo, entrada, reentrada, parámetros): sólo con `edgelab.sdk.variantes`. `preparar` rechaza horas corridas y años sellados, `elegir_afuera` elige dejando un año afuera y `prueba_neutra` corre el cambio en un mercado al azar: si ahí gana, mira el futuro (K74).
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.
 - Datos, indicadores, estadística y evaluación salen de `edgelab.sdk`. Grillas y eventos, de `tools/tablas.py`. Lista completa: `python -m edgelab --help`.
 

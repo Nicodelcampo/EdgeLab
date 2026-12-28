@@ -81,7 +81,8 @@ def tamano(desvio: float, meta: float) -> int:
 
 
 def cuenta(p: np.ndarray, peor: np.ndarray) -> dict[str, float]:
-    """12 meses de cuentas Lucid Flex 50K, una por vez; los días se sortean en tramos de diez seguidos. `peor` es el peor momento del día."""
+    """12 meses de cuentas Lucid Flex 50K, una por vez; los días se sortean en tramos de diez seguidos. `peor` es el peor momento del día, en negativo si perdía."""
+    if np.any(np.asarray(peor) > np.maximum(p, 0) + 1e-6): raise ValueError("`peor` va con signo: no puede ser mejor que el resultado del día (con el signo al revés la cuenta ignora las caídas dentro del día)")
     plan = RT.lflex(3000, 2000, 1200, 150, 2000, 97.6, cons_e=.5, dmin=2); lo = np.minimum(np.minimum(peor, p), 0.0)
     r = RT.rotar(_caminos(len(p)), np.stack([p, p]), np.stack([lo, lo]), np.stack([plan]), np.zeros(1, np.int64), np.ones(1), np.ones(1), 500.0, 1.0, 1, 10, 10, 0, 1e18, 0, 0., 0., 0., -1, 10, 0)[:, 1]
     return dict(neto=float(r.mean()), pierde=float((r < 0).mean()))

@@ -37,6 +37,8 @@ Son 3 de 19 con p de 0,023 o menos; por azar se esperaba menos de una. Aviso: la
 - Sigue valiendo lo importante: son 16 meses, la regla se eligió en parte de ellos y en el CFD de 2023 a julio de 2025 perdía (−4,2). Con 2 micros, el stop más grande (2.626 USD) supera la caída permitida: haría falta saltear esas operaciones.
 
 ## Errores corregidos en el camino
+**K74 (2026-12-28):** los cambios de salida y entrada usaron horas mal puestas en ORB_NQ, Franklin, AFLOJA y TARDE. El error favorecía al cambio y aun así nada sumó, así que la conclusión queda; los números por regla de esas cuatro no se citan. Repetido bien en `optimizar_intradia_20261228`.
+
 En los archivos de U1 para NQ, `lado` es el lado de la zona y no el de la operación; mi primera lectura mostraba ganadoras más allá de su stop. La dirección se toma ahora del stop. El resultado publicado no cambia.
 
 **Qué sigue:** T con uno o dos micros según las causas es la mejora con más respaldo, y U1 con dos micros y tope de stop.

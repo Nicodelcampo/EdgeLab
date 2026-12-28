@@ -149,5 +149,18 @@
    "las otras seis no se remidieron: sus cifras de FOMC no se citan sin remedirlas",
    "flujos_macro_20261119, option_alpha_20261118, roboquant_20261118 y filtros_masivos_20261212 usan is_fomc_day sólo como filtro de exclusión o etiqueta de día macro (5 días de más y 1 de menos): efecto esperable chico, no medido"
   ]
+ },
+ "K74": {
+  "fecha": "2026-12-28",
+  "que": "probar cambios sobre operaciones ya hechas con el minuto o la hora de salida mal puestos: ORB_NQ y RUPTURA_PREVIA con la entrada corrida un minuto (se salteaban pérdidas y una confirmación parecía ganar con t 4), Franklin, AFLOJA y TARDE con salida 15:55/15:59 aunque el stop hubiera saltado, SOM con velas de cinco minutos, C con un minuto de más; órdenes llenadas entre dos ticks; peor momento del día con el signo cambiado en la cuenta",
+  "afecta": [],
+  "familias": [
+   "MEJORAR_TODAS"
+  ],
+  "notas": [
+   "docs/research/mejorar_todas_20261227: los cambios de manejo G1 a G5 usaron esas horas en ORB_NQ, Franklin, AFLOJA y TARDE. El sesgo favorecía al cambio y aun así ninguno sumó: la conclusión «cambiar el manejo no agrega» se mantiene y se repitió con las horas corregidas en docs/research/optimizar_intradia_20261228. Los números por regla de G1 a G5 en esas cuatro no se citan",
+   "las operaciones base (hora de entrada, precio y resultado) estaban bien: no cambia ningún resultado neto publicado ni lo leído en REP u HOLDOUT"
+  ],
+  "resuelto": "2026-12-28: edgelab/sdk/variantes.py (preparar, ubicar_salida, prueba_neutra) y tests/test_variantes.py, que además exige pasar por ahí a todo estudio nuevo que recorra velas"
  }
 }
