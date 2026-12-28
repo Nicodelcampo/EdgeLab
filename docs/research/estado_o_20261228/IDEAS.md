@@ -26,3 +26,9 @@ Pedido de Nico: seguir con O, cambiando el enfoque de raíz para tener más chan
 Lo que pasa va a la cuenta junto a ORB_NQ. Lo que no pasa no se da vuelta ni se refina.
 
 **Qué espero:** C es la que más chances tiene, porque usa toda la información ya medida; D1 dice si O es un fenómeno general o sólo la suba de NQ de estos años.
+
+## Agregado después de medir A, B, C y D
+Nada pasó la vara. En A apareció algo en las dos épocas: con estado O, los índices **caen de 9:30 a 10:00** (−0,014 contra +0,010 desde 2018, t −2,2; −0,025 contra +0,016 antes, t −3,2). Motivo posible, escrito después de verlo: quien compró de noche toma ganancia cuando abre el contado.
+Como se vio después, no cuenta con esos datos. **Una sola prueba, en datos sin usar:** enero de 2006 a mayo de 2010 (DESC, excluido de A por la fecha de inicio), promedio de ES, NQ, YM y EMD.
+- **Se sostiene** si la diferencia es negativa con p < 0,05 de un lado, contra el estado corrido en el tiempo. Potencia a lápiz: 65 %.
+- Se informa además qué deja neto vender 9:30 y recomprar 10:00 en todas las épocas. Si no paga el costo, sirve a lo sumo para demorar compras, no como regla.
