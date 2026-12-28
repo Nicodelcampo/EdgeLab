@@ -19,7 +19,7 @@ def resumen(T, por="regla"):
 
 def ordenes(MM, Z):
     L = []
-    for s in ("YM", "RTY"):
+    for s in ("YM", "RTY", "ES", "NQ"):
         M = MM[s]; a, C, u, pc, pos, ok = armar(s, M, Z[s]); f = flujos(Z[s], pos, {t: u(t) / pc - 1 for t in (600, 630, 840, 900, 930)}); v = puesto(np.where(ok, f["vence", "diez"], np.nan)); c = costo(s, M, a, u); d = pd.read_parquet(Path("data/flujo_60s") / f"{s}__60s.parquet", columns=["bucket_utc_ns", "signed_volume", "volume"]); t = pd.to_datetime(d.bucket_utc_ns, utc=True).dt.tz_convert("America/New_York"); d["m"] = t.dt.hour * 60 + t.dt.minute; d["fecha"] = t.dt.year * 10000 + t.dt.month * 100 + t.dt.day; d = d[d.m.between(560, 929) & d.fecha.isin(M.ses[ok & M.pedidas()])]; d["fin"] = (d.m // 10 + 1) * 10
         g = d.groupby(["fecha", "fin"])[["signed_volume", "volume"]].sum().reset_index(); g["des"] = g.signed_volume / g.volume; g = g[g.fin.between(600, 920)]; i = pd.Series(np.arange(len(M.ses)), index=M.ses).reindex(g.fecha).to_numpy().astype(int); p = lambda m: C[i, m - S.M0 - 1]; g["si"] = -np.sign(g.des) * (p(g.fin.to_numpy() + 30) - p(g.fin.to_numpy())) / a[i]; g["v"], g["costo"], g["mercado"], g["lado"], g["no"] = v[i], c[i], s, -np.sign(g.des), np.nan; m = g.des.abs().rolling(33 * 20, min_periods=33 * 5).quantile(.8).shift(1); g = g[g.des.abs() > m]; L.append(g)          # umbral de los 20 días previos
     g = pd.concat(L); g["regla"] = np.where(g.v > .5, "N4 vence mucho", "N4 vence poco"); return g.dropna(subset=["v"])

@@ -57,3 +57,6 @@ Correcciones: el Russell pasa a usar opciones de IWM (se había usado SPY). El s
 
 ## Cuarta ronda (después de ver la tercera): ¿N1 es el flujo o ir contra un día grande?
 Con N1 sesión (18:05 → 15:55, contra el flujo obligado de ayer): días grandes con flujo grande a favor contra días igual de grandes sin él; con miedo alto (VIX sobre su mediana) y bajo; contra la cadena de otra fecha; y cuánto coincide con lo que ya tenemos (días de compra tras caída). N4 (órdenes): umbral que sólo mire el pasado y por mes.
+
+## Quinta ronda: N4 en ES y NQ
+La misma regla N4, sin tocar nada (10 minutos de desequilibrio, umbral de los 20 días previos, contra 30 minutos), con los ticks de ES y NQ que ya estaban en el servidor. Suma muestra a YM y RTY.

@@ -5,7 +5,7 @@ Estado: EXPLORACION (sólo DESC; nada nominado). Plan escrito antes en `IDEAS.md
 Frecuencia: de 0,2 (Fed) a 7,5 días por mes, en cuatro índices.
 Lectura en dos preguntas: Pregunta 1, ninguna regla de griegas gana neto con respaldo. Pregunta 2, el flujo obligado del cierre existe y sale de la gamma, pero mueve menos que el costo; en charm, vanna y 0DTE no aparece nada.
 
-**Cuánto se miró:** cuatro rondas, unas 40 versiones de reglas con sus controles; 7 medidas de gamma a 6 horas; 4 condiciones sobre 19 reglas; gamma por época en 16 reglas, con dos cálculos.
+**Cuánto se miró:** cinco rondas, unas 40 versiones de reglas con sus controles; 7 medidas de gamma a 6 horas; 4 condiciones sobre 19 reglas; gamma por época en 16 reglas, con dos cálculos.
 
 ## Dictamen por concepto
 | Concepto | Qué se había hecho | ¿Bien? | Qué da ahora |
@@ -18,7 +18,7 @@ Lectura en dos preguntas: Pregunta 1, ninguna regla de griegas gana neto con res
 | Charm | descartado en una línea, sin datos | **motivo malo, conclusión correcta** | bruto −0,004; en días tranquilos +0,001; de noche +0,022, igual que cualquier otra noche |
 | Vanna tras el dato | propuesta en octubre, **nunca corrida**; sí se había medido comprar días de dato | **omitida** | −0,019 a las 08:45 y −0,022 a las 09:45, brutos |
 | Vanna con la caída real del VIX en la apertura | nunca | **omitida** | bruto −0,008, neto −0,044 |
-| 0DTE: vuelta en 30 minutos | propuesta en octubre, **nunca corrida** | **omitida** | con precio, 0,000 a 0,002 bruto contra 0,030 de costo; con órdenes reales (YM y RTY, dos meses de DESC), +0,010 contra 0,012 |
+| 0DTE: vuelta en 30 minutos | propuesta en octubre, **nunca corrida** | **omitida** | con precio, 0,000 a 0,002 bruto contra 0,030 de costo; con órdenes reales en los cuatro índices (579 operaciones, julio a noviembre de 2025), +0,002 contra 0,012 |
 | Precio de las opciones (`SKEW25`, `PCR30`, `PRIMA_QQQ`) | pistas; REP y HOLDOUT gastados en la canasta, sin conclusión | **bien usado** | no se rehízo; es lo único de opciones que mostró ventaja neta en DESC |
 
 Unidad: rangos medios de 20 días por operación.
@@ -57,7 +57,7 @@ Lo útil: explica por qué gana PÁNICO. Compra lo que otros vendieron obligados
 - La gamma de las 10:30 se usó como condición de operaciones que entraban a las 09:30: precio del futuro. Daba t de 6 y 9 en A20 y O; con la del cierre previo, t −1,3 y −0,7. Las tablas son las corregidas.
 
 - El Russell usaba opciones de SPY. Rehecho con las de IWM: ninguna conclusión cambia.
-- El umbral de órdenes de YM y RTY miraba toda la muestra. Con los 20 días previos, el neto pasa de +0,012 a +0,008 con poco vencimiento, y a −0,003 en total.
+- El umbral de órdenes miraba toda la muestra. Con los 20 días previos, el neto de YM y RTY pasa de +0,012 a +0,008 con poco vencimiento. Al sumar ES y NQ (quinta ronda) queda en −0,005, y −0,010 en total.
 - **El signo de la gamma neta no es confiable:** es la resta de dos números enormes y cambia según de dónde salga la volatilidad. El puesto dentro del año sí se parece (0,85 con el proveedor).
 - Control independiente en tres fechas: delta, gamma bruta y vanna coinciden con el proveedor y con diferencias finitas, a 4 % o menos.
 
@@ -68,4 +68,4 @@ Lo útil: explica por qué gana PÁNICO. Compra lo que otros vendieron obligados
 
 Qué sigue: no gastar más en griegas con estos datos. Reabrir vanna sólo con minutos del VIX, y 0DTE sólo con posiciones intradía de SPX.
 
-Rehacer: bajar `SPY_options.parquet`, `QQQ_options.parquet` e `IWM_options.parquet` (dirección en `tools/download_options_gex_history.py`) como `SPY.parquet`, `QQQ.parquet` e `IWM.parquet`, y `DIX.csv` de SqueezeMetrics, a una carpeta; `exposicion.py` (también con `viejo`), `reglas.py`, `segunda.py`, `tercera.py`, `cuarta.py` (también con `proveedor`), `quinta.py` y `sexta.py`.
+Rehacer: bajar `SPY_options.parquet`, `QQQ_options.parquet` e `IWM_options.parquet` (dirección en `tools/download_options_gex_history.py`) como `SPY.parquet`, `QQQ.parquet` e `IWM.parquet`, y `DIX.csv` de SqueezeMetrics, a una carpeta; `exposicion.py` (también con `viejo`), `reglas.py`, `segunda.py`, `tercera.py`, `cuarta.py` (también con `proveedor`), `quinta.py` y `sexta.py`; antes, `ticks_a_minuto.py ES` y `NQ`.

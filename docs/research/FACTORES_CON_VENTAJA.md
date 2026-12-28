@@ -2265,7 +2265,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: Reabrir sólo con minutos del VIX
   - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
 - **Ir contra un movimiento de 10 minutos durante 30, según cuánta gamma vence hoy** (`F-0DTE-VUELTA-30-MINUTOS-NO`, 2026-12-27, Claude)
-  - Efecto: Con precio, bruto 0,000 a 0,002 rangos contra 0,030; con órdenes de YM y RTY, +0,010 contra 0,012 (dos meses)
+  - Efecto: Con precio, bruto 0,000 a 0,002 rangos contra 0,030; con órdenes de ES, NQ, YM y RTY, +0,002 contra 0,012 (579 operaciones de 2025)
   - Dónde: ES, NQ, RTY, YM
   - Siguiente: Reabrir sólo con posiciones intradía de SPX
   - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
