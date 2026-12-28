@@ -40,7 +40,7 @@ def cargar(bl: tuple[str, ...]) -> pd.DataFrame:
     with ThreadPoolExecutor(2) as ex: MM = dict(zip(INDICES, ex.map(lambda s: S.cargar_con_pasado(s, bl), INDICES)))
     M = MM["NQ"]; assert M.ses.max() < 20261001; P = {s: panel(m) for s, m in MM.items()}; o = reloj(operaciones(bl, M), M); x = causas(condiciones(o, "NQ", MM, P), M, P["NQ"], nuevas(M, P["NQ"])); L = SEG + NUEVAS; z = x[L]
     x["puntaje"] = z.mean(axis=1).where(z.notna().sum(axis=1) >= len(L) - 3) * len(L); hoy = P["NQ"]["C"][:, 960 - S.M0 - 1]; hoy = hoy[np.isfinite(hoy) & M.pedidas()][-1]; x["costoR"] *= hoy / plan()["precio_hoy"]; c = E.contrato("NQ"); x["adverso"] = x.R - x.costoR * costos.friccion_rt_usd(c, "adverso") / costos.friccion_rt_usd(c, "base")
-    x["neto"], x["alto"], x["bloque"] = x.R - x.costoR, x.puntaje >= plan()["corte"], x.fecha.map(a5_bloque); assert set(x.bloque) <= set(bl) and x.puntaje.notna().all(); return x[x.fecha >= plan()["desde"]]
+    x["neto"], x["alto"], x["bloque"] = x.R - x.costoR, x.puntaje >= plan()["corte"], x.fecha.map(a5_bloque); assert set(x.bloque) <= set(bl); return x[x.fecha >= plan()["desde"]]
 
 
 def meses(x: pd.DataFrame) -> np.ndarray:

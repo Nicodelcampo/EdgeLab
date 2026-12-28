@@ -1,8 +1,18 @@
-# Borrador de pre-registro: t_siete_causas_20261228 (`T_SIETE_CAUSAS`, 1 prueba)
+# Pre-registro: t_siete_causas_20261228 (`T_SIETE_CAUSAS`, `1` prueba)
 
-Estado: PREPARADO. No se registró ninguna apertura ni se leyó nada fuera de DESC. Falta la autorización de Nico.
-Frecuencia: 4,5 operaciones por mes con siete causas o más; T completa, unas 17.
-Lectura en dos preguntas: Pregunta 1, si esos días ganan neto. Pregunta 2, si ganan más que los demás días de T; es la que importa.
+Estado: PRE-REGISTRO
+Fecha: 2026-12-28
+Etapa del embudo: EF4 (**una sola lectura conjunta de `REP` y `HOLDOUT`** de A5 desde 2018, bajo A6-2; `TERMINAL >= 2026-10-01` sellado). Autorizada por Nico el 2026-12-28: «Si, abrí REP y HOLDOUT para T».
+North Star sha256: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`
+
+Lectura previa: LEER_ANTES_DE_CADA_CORRIDA v8 — revisado (§2 partición A5 sin tocar TERMINAL; §3 costos canónicos `edgelab.costos`; §4/#11 lectura en dos preguntas y causalidad K61/K68).
+Antecedentes: `mejorar_todas_20261227`; `fundedsyncstack_20261115`; F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B.
+Cambio respecto a falla previa: ninguna falla previa del puntaje; T sola ya se vio en estos meses y por eso decide la diferencia entre grupos.
+Potencia previa: remuestreo de los meses DESC: 0,79 con el efecto medido, 0,41 con la mitad, 0,10 si las causas no sirven.
+
+## Justificación económica y cómo podría refutarse
+- **Justificación económica:** T sigue rupturas de la apertura. Cuando otros índices, el día anterior, el VIX, la tendencia y el volumen empujan para el mismo lado, hay más participantes obligados a seguir comprando o vendiendo.
+- **Cómo podría refutarse:** que las operaciones con siete causas o más no ganen, o rindan igual o menos que las otras.
 
 ## Regla congelada (`PLAN.json`, `leer.py`)
 - Módulo T en NQ sin cambios. Puntaje: cuántas de diez causas están a favor al entrar, todas conocidas antes de la entrada (`mejorar_todas_20261227`).
@@ -41,4 +51,13 @@ Dos lecturas separadas, en este orden:
 - Que el grupo alto gane solo no alcanza: T ya gana sin separar, y ya se vio en esos meses.
 - Las operaciones quedan sólo en local; se publican totales.
 
-K68: excluye — la sesión de un empalme y la siguiente.
+- Una operación sin puntaje por falta de datos cuenta en el resto.
+- `leer.py ensayo` carga sólo resultados de DESC. Al leer se exige que DESC reproduzca las 270 operaciones.
+
+K68: excluye — la sesión de un empalme roll_nt8 y la siguiente.
+Diagnóstico de mecanismo: no aplica — una regla fija, sin grilla en esta campaña.
+Pregunta 1: neto por operación con siete causas o más, con costo adverso.
+Pregunta 2: diferencia contra las demás operaciones de T en los mismos meses.
+Encaje: cuenta=intradia_prop; ops_mes=4.5; ops_rep=207; potencia_rep=0.41; bruto_sd=0.23
+Frecuencia: 4,5 operaciones por mes con siete causas o más; T completa, unas 17.
+Lectura en dos preguntas: la primera es si esos días ganan neto; la segunda, si ganan más que los demás días de T.
