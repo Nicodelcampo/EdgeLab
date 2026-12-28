@@ -13,15 +13,15 @@ def extra_neto(x,ret):
     return y
 
 
-def principal():
+def principal(lote="FUENTES",planes=("Flex50_50","FTMO_Growth")):
     dias=calendario()
     op=pd.read_csv(DIR/"OPERACIONES.csv.gz")
     exigir_desc(op.sesion)
     base=base_causal(op)
-    tabla=pd.read_csv(DIR/"FUENTES.csv").query("n>0")
+    tabla=pd.read_csv(DIR/f"{lote}.csv").query("n>0")
     elegidas=tabla.groupby(tabla.pata.str.split("_").str[1],sort=False).head(1)
     nombres=set(elegidas.pata)|set(tabla.loc[tabla.neto>0,"pata"])
-    datos=pd.read_csv(DIR/"FUENTES_OPS.csv.gz")
+    datos=pd.read_csv(DIR/f"{lote}_OPS.csv.gz")
     exigir_desc(datos.sesion)
     datos=datos[datos.evento & datos.sesion.isin(dias)].copy()
     datos["entra_ny"]=(pd.to_datetime(datos.sesion.astype(str))+pd.to_timedelta(datos.inicio,unit="m")).dt.strftime("%Y-%m-%d %H:%M")
@@ -40,13 +40,13 @@ def principal():
                         a,b=serie(extra_neto(extra,factor),dias,1.,0)
                         p,lo=p+a,lo+b
                     assert np.all(lo<=np.minimum(p,0)+1e-6)
-                    for firma in ("Flex50_50","FTMO_Growth"):
+                    for firma in planes:
                         filas.append(dict(semilla=sem,grupo=nombre,plan=firma,retencion=ret,extra=factor,
                             operaciones=len(extra),dias_nuevos=(~extra.sesion.isin(base.sesion)).sum(),
                             reemplazadas=len(base)+len(extra)-len(g),
                             **metricas(J,p,lo,PLANES[firma])))
             print(sem,nombre,flush=True)
-    pd.DataFrame(filas).round(6).to_csv(DIR/"FUENTES_CUENTA.csv",index=False)
+    pd.DataFrame(filas).round(6).to_csv(DIR/f"{lote}_CUENTA.csv",index=False)
 
 
 if __name__=="__main__":

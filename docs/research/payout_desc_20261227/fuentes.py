@@ -100,7 +100,7 @@ def casos(m,d,u,voto,es,z):
         yield "refugio","am",pd.Series(1 if m=="GC" else -1,index=d.index).where(es<0),ev
 
 
-def preparar(m,dias):
+def preparar(m,dias,continuo=True):
     b=leer(m,2006)
     ix=pd.to_datetime(dias.astype(str))
     def pos(n):
@@ -119,7 +119,10 @@ def preparar(m,dias):
         f,i,j=pos(hora),pos(hora+2),pos(fin)
         ok=valid & (f==k+hora-570)
         z[reloj]=np.where(ok,(o[f]/o[k]-1)*1e4,np.nan)
-        ok &= (i==f+2)&(j==k+fin-570)
+        if continuo:
+            ok &= (i==f+2)&(j==k+fin-570)
+        else:
+            ok &= (i>f)&(j>i+1)&(pos(hora+3)==i+1)
         for lado in (-1,1):
             filas=[]
             for n in np.flatnonzero(ok):
@@ -127,8 +130,9 @@ def preparar(m,dias):
                 def ejecutar(p):
                     return salida(o[p:t+1],h[p:t+1],l[p:t+1],lado,r,tick,valor)
                 bruto,peor,delta=ejecutar(a)
-                filas.append((dias[n],lado,hora+2,o[a],hora+2+delta,bruto,peor-fee,ejecutar(a+1)[0]-fee,
-                              bruto-fee,bruto-adv,fee,r*valor+fee,c,hora+2+delta<fin))
+                minuto=hora+2+delta if continuo else b.index[a+delta].hour*60+b.index[a+delta].minute
+                filas.append((dias[n],lado,hora+2,o[a],minuto,bruto,peor-fee,ejecutar(a+1)[0]-fee,
+                              bruto-fee,bruto-adv,fee,r*valor+fee,c,minuto<fin))
             y=pd.DataFrame(filas,columns="sesion lado inicio precio fin bruto minimo demora neto estres costo riesgo contrato stop".split())
             yield reloj,lado,y
     yield None,None,z
