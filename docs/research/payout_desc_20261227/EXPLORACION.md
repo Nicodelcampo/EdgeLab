@@ -39,3 +39,7 @@ Desde esta carpeta, en un checkout completo de EdgeLab, instalar numpy, pandas, 
     python -m pytest -q test_desc.py
 
 Los archivos de datos originales deben mantenerse fuera del repositorio.
+
+## Tanda 10 · Memoria del vacío
+
+Dos definiciones de reentrada, cuatro desenlaces previos, tres comparaciones de esfuerzo y una agrupación posterior de cruce con rechazo profundo. 139 resúmenes superpuestos, cero estrategias nominadas. Segunda señal +0,597 anchos en 62 fechas tras contacto profundo o cruce. Siguientes +0,031. Explorar recuperación por densidad frontal y permanencia. Ver [memoria](MEMORIA_DESC.md).
