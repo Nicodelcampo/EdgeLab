@@ -10,23 +10,26 @@ Lectura en dos preguntas: Pregunta 1, si esos días ganan neto. Pregunta 2, si g
 - Neto en rangos medios de 20 días, con el costo de hoy.
 - DESC desde 2018: 270 operaciones a +0,0755 (t 3,7) contra +0,0248 en las otras 789. Con doble tamaño esos días, el t de T pasa de 3,6 a 4,1.
 
-## Qué datos quedan limpios
-| Datos | Estado | Operaciones esperadas |
-|---|---|---|
-| 1 de octubre al 13 de noviembre de 2026 | **ya leídos para T** el 2026-11-16 (26 operaciones, `fundedsyncstack_20261115/RESULTADO_HOLDOUT.md`) | no sirven como prueba limpia |
-| 16 de noviembre a hoy | sin leer | unas 4 |
-| REP desde 2018 | T ya vista; el puntaje, nunca | unas 80 |
-| HOLDOUT intercalado desde 2018 | sin lectura encontrada para T; el puntaje, nunca | unas 125 |
+## Qué se vio y qué no
+| Datos | T sola | El puntaje de causas | Operaciones esperadas con siete o más |
+|---|---|---|---|
+| REP desde 2018 | vista | nunca | unas 80 |
+| HOLDOUT intercalado desde 2018 | vista en los estudios de cartera (`F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B`) | nunca | unas 125 |
+| Último holdout, desde el 2026-10-01 | vista hasta el 13 de noviembre (`fundedsyncstack_20261115/RESULTADO_HOLDOUT.md`) | nunca | unas 14 |
 
-Por eso la lectura es sobre REP y HOLDOUT juntos desde 2018. Los datos nuevos no entran.
+Dos lecturas separadas, en este orden:
+1. **REP y HOLDOUT juntos desde 2018** (`leer.py`). Como T ya se vio ahí, que gane no es noticia; lo nuevo es la diferencia entre los dos grupos.
+2. **Último holdout, completo desde el 1 de octubre.** Decisión de Nico del 2026-12-28: «aunque se haya visto seguí considerando el 1 oct como el punto de inicio del último holdout, y después lo abrimos». El tramo hasta el 13 de noviembre se informa también aparte, porque T ya se vio ahí. Se abre sólo cuando Nico lo diga; `leer.py` no lo toca y su lector falta escribir. Con unas 14 operaciones, aun con el efecto medido hay 16 % de llegar a p ≤ 0,05: sirve para ver si contradice, no para decidir sola.
 
-## Decisión, escrita antes de leer
+`F-FUNDEDSYNC-SIN-HOLDOUT-A5-PARA-VARIANTES-B` pide confirmar variantes de FundedSync sólo en el último holdout y en vivo. La lectura 1 es entonces evidencia más débil que una virgen, y se informa así.
+
+## Decisión de la lectura 1, escrita antes de leer
 - `A_FAVOR`: el grupo alto gana neto con p ≤ 0,05, sigue ganando con costo adverso y rinde más que el resto con p ≤ 0,10 (meses enteros remuestreados).
 - `EN_CONTRA`: el grupo alto no gana, o no rinde más que el resto.
 - `NO_CONCLUYE`: lo demás.
 - Uso: sólo `A_FAVOR` habilita más tamaño esos días. Con cualquier otro resultado, T sigue con un solo tamaño.
 
-## Qué puede pasar (`leer.py chances`, meses de DESC remuestreados)
+## Qué puede pasar en la lectura 1 (`leer.py chances`, meses de DESC remuestreados)
 | Si la verdad es | A_FAVOR | NO_CONCLUYE | EN_CONTRA |
 |---|---|---|---|
 | el efecto medido | 79 % | 19 % | 2 % |
@@ -35,7 +38,7 @@ Por eso la lectura es sobre REP y HOLDOUT juntos desde 2018. Los datos nuevos no
 
 ## Avisos
 - El puntaje salió de mirar 19 reglas, y cinco de las diez causas ya se habían visto en ellas: el efecto de DESC está inflado.
-- Que el grupo alto gane solo no alcanza: T ya gana sin separar.
+- Que el grupo alto gane solo no alcanza: T ya gana sin separar, y ya se vio en esos meses.
 - Las operaciones quedan sólo en local; se publican totales.
 
 K68: excluye — la sesión de un empalme y la siguiente.
