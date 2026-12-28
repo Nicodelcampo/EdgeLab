@@ -34,7 +34,7 @@ Un micro cada una, DESC desde 2020. Cuenta Lucid Flex 50K a 12 meses, si queda l
 
 - Entre 0,20 y 0,60 la cuenta mejora siempre: es meseta. Con 0,40 se resigna un 3 % por mes, y el peor momento de R y Z baja de 2.012 a 791 USD.
 - Por etapa, a R el stop la ayuda antes de 2020 y le resta desde 2023; a Z le resta en casi todas. Por eso es un seguro.
-- El 0,40 se vio en los mismos datos: no está confirmado. Ponerlo en la boleta lo decide Nico.
+- El 0,40 se vio en los mismos datos: no está confirmado. Nico aprobó ponerlo en la boleta el 2026-12-28.
 
 ## Errores encontrados y cómo quedaron trabados
 La primera versión decía que confirmar la entrada en RUPTURA_PREVIA mejoraba con t 2,0 en el año afuera y t 4,4 antes de 2018. **Era falso:** el minuto de entrada estaba corrido uno y se salteaban pérdidas. Al revisar aparecieron otros cinco:

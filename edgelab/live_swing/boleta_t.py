@@ -16,6 +16,7 @@ import pandas as pd
 from edgelab.research.fundedsyncstack import build_multi_series, correr_modulo, load_m1_data, modulos_r_z_e_q as MR, modulos_w_n_t as MT
 
 CORTE, MICROS, USD_PUNTO = 7, (1, 2), 2.0
+STOP_RZ = .4                         # seguro de R y Z, en rangos medios de 20 sesiones (docs/research/optimizar_intradia_20261228/); la regla original no tiene stop
 DIAS_RZ = 45                         # R y Z miran días, no meses
 DIAS_MOTOR = 330                     # días corridos: el módulo mira 120 aperturas y 21 cierres hacia atrás
 CAUSAS = {"ida_y_vuelta": "ayer fue de ida y vuelta", "vix_alto": "VIX alto para el último año", "tendencia": "20 días a favor", "cierre_ayer": "última media hora de ayer a favor", "proteccion": "cambio del seguro (VIX futuro) a favor",
@@ -98,13 +99,14 @@ def _objetivos(L: list[list[float]]) -> Iterator[None]:
 
 
 def acompanante(k: str, V: pd.DataFrame) -> dict[str, Any] | None:
-    """R o Z en la última sesión de `V`: la última entrada ya dada, y si sigue abierta. Ninguna usa stop. En Z el objetivo es la media de 20 velas de 15 minutos y se mueve con cada una."""
+    """R o Z en la última sesión de `V`: la última entrada ya dada, y si sigue abierta. Lleva el stop de seguridad `STOP_RZ` contado desde el precio de la regla; si una vela lo tocó antes de la salida de la regla, la operación terminó ahí. En Z el objetivo es la media de 20 velas de 15 minutos y se mueve con cada una."""
     u = V.index[-1]; A: list[list[float]] = []
     with _objetivos(A): d = correr_modulo(k, _serie(_con_relleno(V, DIAS_RZ)))
     if d.empty: return None
     ny = lambda x: pd.to_datetime(x, unit="ns", utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None) - pd.Timedelta(minutes=1); d = d.assign(t=ny(d.entry_time_utc), y=ny(d.exit_time_utc)); d = d[(d.t.dt.date == u.date()) & (d.t <= u + pd.Timedelta(minutes=1))]          # lo que nace del relleno se descarta
     if d.empty: return None
-    x = d.iloc[-1]; r = dict(hora=f"{x.t:%H:%M}", minuto=x.t.hour * 60 + x.t.minute, lado=int(x.side), precio=float(x.entry_price), terminada=bool(x.y <= u), salio=f"{x.y:%H:%M}" if x.y <= u else None)
+    x = d.iloc[-1]; r = dict(hora=f"{x.t:%H:%M}", minuto=x.t.hour * 60 + x.t.minute, lado=int(x.side), precio=float(x.entry_price), terminada=bool(x.y <= u), salio=f"{x.y:%H:%M}" if x.y <= u else None, por_stop=False); L = r["lado"]; r["stop"] = _tic(r["precio"] - L * STOP_RZ * ancho_medio(V, int(sesiones(V.index[-1:])[0]))); h = V[(V.index >= x.t) & (V.index < x.y)]; q = h.index[(h.l <= r["stop"]) if L > 0 else (h.h >= r["stop"])]
+    if len(q): r |= dict(terminada=True, salio=f"{q[0]:%H:%M}", por_stop=True)
     if k == "Z" and not r["terminada"]: r["objetivo"] = A[-1][min((u.hour * 60 + u.minute + 1 - 570) // 15, len(A[-1]) - 1)]          # el de la entrada y uno más por cada vela de 15 minutos cerrada
     return r
 
@@ -115,6 +117,11 @@ def z_armada(V: pd.DataFrame) -> float | None:
     with _objetivos(A): d = correr_modulo("Z", _serie(pd.concat([W, pd.DataFrame(dict(o=c * 1.1, h=c * 1.1, l=c * 1.1, c=c * 1.1, v=1.0), index=r)])))
     if d.empty or (pd.to_datetime(d.entry_time_utc.iloc[-1], unit="ns", utc=True).tz_convert("America/New_York").date() != dia.date()): return None
     return A[-1][0]
+
+
+def ancho_medio(V: pd.DataFrame, dia: int) -> float:
+    """Máximo menos mínimo de las 20 sesiones previas a `dia`, de 18:00 a 16:59, en promedio: la misma unidad con la que se midió."""
+    m = V.index.hour * 60 + V.index.minute; d = sesiones(V.index); q = V[((m < 1020) | (m >= 1080)) & (d < dia) & (V.index + pd.Timedelta(hours=6)).dayofweek.isin(range(5))]; g = q.groupby(sesiones(q.index)); return float((g.h.max() - g.l.min()).tail(20).mean())
 
 
 def _tic(p: float) -> float: return round(round(p * 4) / 4, 2)
@@ -177,10 +184,12 @@ def texto_canasta(r: dict[str, Any]) -> str:
         x = r.get(k)
         if not x: continue
         e = x["estado"]; s += f"\n\n{k} · {e}"
-        if e == "ARMADA": s += f"\nAyer fue día de tendencia. A las 09:31: si el primer minuto quedó entero por encima de {x['media']:.2f}, VENTA de un micro; si quedó entero por debajo, COMPRA. Si la tocó, nada. Objetivo {x['media']:.2f}. Sin stop."; continue
+        if e == "ARMADA": s += f"\nAyer fue día de tendencia. A las 09:31: si el primer minuto quedó entero por encima de {x['media']:.2f}, VENTA de un micro; si quedó entero por debajo, COMPRA. Si la tocó, nada. Objetivo {x['media']:.2f}. Stop a {x['stop_puntos']:.2f} puntos de la entrada ({x['stop_puntos'] * USD_PUNTO:.0f} USD)."; continue
         if "lado" not in x: s += {"ANTES": "\nPuede entrar entre 09:40 y 11:00.", "ESPERA": "\nSin entrada todavía; busca hasta las 11:00."}.get(e, "\nHoy no opera."); continue
         s += f"\n{'COMPRA' if x['lado'] > 0 else 'VENTA'} a las {x['hora']} en {x['precio']:.2f} · un micro"
+        if e == "TERMINADA" and x["por_stop"]: s += f"\nTocó el stop de {x['stop']:.2f} a las {x['salio']}: no entrar. Si no tenías la orden puesta, cerrar ya."; continue
         if e == "TERMINADA": s += f"\nLa regla salió a las {x['salio']}. Si estás adentro, cerrar ya. Si no, no entrar."; continue
         if e == "TARDE": s += f"\nPasaron {x['tarde_min']:.0f} minutos: no entrar."
-        s += (f"\nObjetivo {x['objetivo']:.2f}: se mueve cada 15 minutos." if k == "Z" else "\nSale si la señal se da vuelta (la boleta avisa).") + " Si no, cerrar a las 16:00. OJO: esta regla no usa stop."
+        s += f"\nStop {x['stop']:.2f}, fijo · riesgo {abs(x['precio'] - x['stop']) * USD_PUNTO:.0f} USD desde el precio de la regla. Dejar la orden puesta al entrar."
+        s += (f"\nObjetivo {x['objetivo']:.2f}: se mueve cada 15 minutos." if k == "Z" else "\nSale si la señal se da vuelta (la boleta avisa).") + " Si no, cerrar a las 16:00."
     return s

@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (134)
+## PISTA_VIVA (135)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **VIX en contra de la operación desde las 9:30 al entrar con N** (`F-VIX-MINUTO-FILTRA-N`, 2026-12-28, VIX_MINUTO_20261228)
+  - Efecto: N con VIX a favor +0,037 rangos netos y en contra −0,075 (t 3,5, p 0,0005; única de 34 que pasa BH 10 %). N filtrada llega sólo a t 1,5. T va para el mismo lado, p 0,035, sin pasar la corrección
+  - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
+  - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
+  - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -697,7 +702,7 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
 - **Stop de 0,40 rangos medios de 20 días en R y Z dentro de la canasta T+R+Z** (`F-R-Z-STOP-DE-SEGURIDAD`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: DESC desde 2020: resigna 3 % por mes (1.684 contra 1.741 USD), el peor momento de R y Z baja de 2.012 a 791 USD y la cuenta de 50K con media ventaja deja 1.787 contra 1.448 y pierde 31 % contra 38 %. Meseta de 0,20 a 0,60. No mejora la media
   - Dónde: NQ, un micro; DESC desde 2020, sin confirmar
-  - Siguiente: Nico decide si la boleta lo incluye
+  - Siguiente: Ya está en la boleta por decisión de Nico (2026-12-28). Se confirma con el último holdout, cuando Nico lo abra
   - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/STOP_RZ.csv`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
@@ -2050,7 +2055,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (334)
+## NO_REPETIR (335)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2059,6 +2064,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
   - Siguiente: No mover más perillas de estas reglas; buscar reglas distintas que acompañen a T+R+Z
   - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/MANEJO_ENTRADA.csv`, `docs/research/optimizar_intradia_20261228/PARAMETROS.csv`, `docs/research/optimizar_intradia_20261228/CONFIRMACION.csv`
+- **El VIX por minuto confirma o desmiente los primeros 15 minutos del índice** (`F-VIX-MINUTO-APERTURA-15-NO`, 2026-12-28, VIX_MINUTO_20261228)
+  - Efecto: Diferencia hasta las 15:55: NQ +0,016 rangos (p 0,54), ES +0,006, RTY +0,002, YM +0,048. En puntos parecía grande porque los días confirmados son más grandes. A los 30 minutos +0,06 a +0,15, p de 0,02 a 0,09: débil
+  - Dónde: NQ, ES, RTY, YM; DESC 2022-10 a 2026-09
+  - Siguiente: La de 30 minutos, sólo si aparece VIX por minuto anterior a 2022
+  - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/APERTURA.csv`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

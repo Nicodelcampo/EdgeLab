@@ -49,6 +49,14 @@ def test_z_se_arma_la_vispera_y_entra_contra_la_media():
     assert T.acompanante("Z", _dos_meses(20100, "2025-07-17 09:32"))["lado"] == 1 and T.z_armada(V[V.index < "2025-07-16 09:30"]) is None
 
 
-def test_texto_de_la_canasta_avisa_que_no_hay_stop():
-    r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="09:45", estado="ESPERA", micros=1, R=dict(estado="ENTRAR", lado=1, hora="09:41", precio=100.0, tarde_min=4.0), Z=dict(estado="ARMADA", media=95.0)); s = T.texto_canasta(r); assert "no usa stop" in s and "Sin stop" in s and "95.00" in s
-    assert "cerrar ya" in T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11")))
+def test_stop_de_z_cierra_la_operacion_solo_despues_de_tocarse():
+    V = _dos_meses(20600, "2025-07-17 09:50"); a = T.ancho_medio(V, 20250717); e = T.acompanante("Z", V); assert e["stop"] == T._tic(e["precio"] + .4 * a) and not e["terminada"]
+    W = V.copy(); W.loc["2025-07-17 09:40", "h"] = e["stop"] - .25; assert not T.acompanante("Z", W)["terminada"]
+    W.loc["2025-07-17 09:40", "h"] = e["stop"]; f = T.acompanante("Z", W); assert f["terminada"] and f["por_stop"] and f["salio"] == "09:40"
+    W = V.copy(); W.loc["2025-07-17 09:35":, ["h", "l"]] *= 3; assert T.ancho_medio(W, 20250717) == a          # el día de hoy no entra en la unidad
+
+
+def test_texto_de_la_canasta_muestra_el_stop():
+    r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="09:45", estado="ESPERA", micros=1, R=dict(estado="ENTRAR", lado=1, hora="09:41", precio=100.0, tarde_min=4.0, stop=90.0), Z=dict(estado="ARMADA", media=95.0, stop_puntos=12.0)); s = T.texto_canasta(r); assert "Stop 90.00, fijo · riesgo 20 USD" in s and "12.00 puntos de la entrada (24 USD)" in s and "95.00" in s
+    assert "cerrar ya" in T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11", por_stop=False)))
+    x = T.texto_canasta(r | dict(R=dict(estado="TERMINADA", lado=1, hora="09:41", precio=100.0, salio="10:11", por_stop=True, stop=90.0))); assert "Tocó el stop de 90.00" in x and "no entrar" in x

@@ -378,7 +378,7 @@ def canasta_nq(cache: Path | None = None, memoria: dict[str, Any] | None = None,
     V, ult = K["hoy"], K["ultima"]; ahora = pd.Timestamp.now(tz="America/New_York").tz_localize(None) if ahora is None else ahora; abierta = ult >= K["abre"]
     if "z" not in K: K["z"] = T.z_armada(V[V.index < K["abre"]])
     def pata(k: str) -> dict[str, Any]:
-        if not abierta: return dict(estado="ARMADA" if k == "Z" and K["z"] else "NO_OPERA" if k == "Z" else "ANTES", **(dict(media=K["z"]) if k == "Z" and K["z"] else {}))
+        if not abierta: return dict(estado="ARMADA" if k == "Z" and K["z"] else "NO_OPERA" if k == "Z" else "ANTES", **(dict(media=K["z"], stop_puntos=T._tic(T.STOP_RZ * T.ancho_medio(V, K["dia"]))) if k == "Z" and K["z"] else {}))
         e = T.acompanante(k, V); tarde = (ahora - (K["abre"].normalize() + pd.Timedelta(minutes=e["minuto"]))).total_seconds() / 60 if e else 0.0
         if e is None: return dict(estado="ESPERA" if ult < K["abre"].normalize() + pd.Timedelta(hours=11) and k == "R" else "NO_OPERA")
         return e | dict(estado="TERMINADA" if e["terminada"] else "ENTRAR" if tarde <= TARDE_MAX else "TARDE", tarde_min=round(tarde, 1))

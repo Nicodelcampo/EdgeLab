@@ -50,4 +50,4 @@ Autorizada por Nico («Si dale», a sumar R y Z a la boleta). `tools/boleta_t.py
 - Rigen los mismos límites que para T: precios desde el 2026-10-01 sólo como pasado del indicador y para la señal de hoy, sin resultados ni ajustes.
 - R y Z se calculan con los módulos sin modificar. Coinciden con la medición en 256 consultas con operación y 80 sin operación, todas en DESC. Z se conoce antes de la apertura (110 de 110).
 - Con los 10 minutos de demora de Yahoo, en DESC desde 2020, R deja 200 USD por operación en vez de 230 y Z 95 en vez de 123. Z se puede entrar a mano a las 9:31, porque queda armada antes. Pasados 30 minutos la boleta dice que no se entre.
-- R y Z no tienen stop en la regla original, y la boleta lo avisa.
+- R y Z no tienen stop en la regla original. Nico aprobó sumarles uno de seguridad («Si», 2026-12-28): 0,40 rangos medios de 20 sesiones desde el precio de entrada, fijo. Se eligió en DESC y no está confirmado; en DESC desde 2020 resigna un 3 % por mes y baja el peor momento de R y Z de 2.012 a 791 USD.
