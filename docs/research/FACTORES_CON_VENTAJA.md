@@ -20,10 +20,10 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: ES5N para capital propio; no sumarlas a T+R+Z
   - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
 - **Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O** (`F-NOCHE-NQ-SIN-CONDICION`, 2026-12-28, DESARMAR_O_20261228)
-  - Efecto: Neto +0,014 rangos a las 3:00 (t 3,2; 18 de 21 años) y +0,024 a las 9:30 (t 3,6), positivo en tres épocas. En ES, YM y RTY no paga. En la cuenta, demasiado chica para operarla todas las noches
+  - Efecto: Neto +0,014 rangos a las 3:00 (t 3,2; 18 de 21 años) y +0,024 a las 9:30 (t 3,6), positivo en tres épocas. En ES, YM y RTY no paga. En la cuenta, demasiado chica para operarla todas las noches. Corrección: parte de la diferencia con los otros índices es costo; el contrato chico de NQ paga 0,008 rangos menos por noche
   - Dónde: NQ, DESC 2006-2026
-  - Siguiente: Ver si las reglas nocturnas ya medidas mejoran concentradas en NQ
-  - Evidencia: `docs/research/desarmar_o_20261228/EXPLORACION.md`
+  - Siguiente: Medido: concentrar en NQ las reglas nocturnas ahorra costo pero no suma ventaja (F-NOCTURNAS-EN-NQ-SOLO-COSTO)
+  - Evidencia: `docs/research/desarmar_o_20261228/EXPLORACION.md`, `docs/research/noches_en_nq_20261228/EXPLORACION.md`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -695,7 +695,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (138)
+## PALANCA_DE_DISENO (139)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -734,6 +734,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ contra ES e YM, DESC
   - Siguiente: Partir una regla de índices en mercado y propio antes de filtrarla
   - Evidencia: `docs/research/desarmar_o_20261228/EXPLORACION.md`
+- **Operar en NQ, y no en ES, YM o RTY, las ocho reglas que compran índices de noche** (`F-NOCTURNAS-EN-NQ-SOLO-COSTO`, 2026-12-28, NOCHES_EN_NQ_20261228)
+  - Efecto: La misma noche, 18:05 a 9:30, NQ deja +0,012 rangos más neto (t 2,9), con la primera época apenas negativa; 0,008 es menor costo y lo que sube de más no se distingue de cero (+0,004, t 1,0). Al lado de ORB_NQ en la cuenta: 405 USD y pierde 54 %, contra 489 y 46 % de ORB sola
+  - Dónde: NQ, ES, YM y RTY, DESC, 12 noches por mes
+  - Siguiente: Con un solo contrato, usar MNQ por costo y con capital propio; no sumarlas a la cuenta de ORB_NQ
+  - Evidencia: `docs/research/noches_en_nq_20261228/EXPLORACION.md`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés

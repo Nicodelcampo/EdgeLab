@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 138
+- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 139
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
