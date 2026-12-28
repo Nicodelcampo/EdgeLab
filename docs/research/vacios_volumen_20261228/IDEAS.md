@@ -32,3 +32,10 @@ Pedido de Nico, 2026-12-28: seguir lo que dejó Codex en `codex/payout-desc-90` 
 Bruto mayor que el costo; gana a los tres controles; positiva en años pares, en impares y desde 2020; en más de la mitad de los mercados; y supera lo que da el azar al mirar 150 (se cambia el signo de días enteros al azar y se guarda el mejor). Con 4 operaciones por mes o más en total. Si nada cumple, la línea se cierra.
 
 **Primero** se repite la medida de Codex (seis mercados, mañana, 10 minutos) para comprobar que el código ve lo mismo.
+
+## Segunda tanda: la misma idea en grande (escrita después de ver la primera y antes de medir ésta)
+La primera dio 150 de 150 variantes en pérdida: una zona mide 0,02 a 0,04 del rango diario, lo mismo que cuesta operar. El efecto, medido en zonas, existe en el perfil de la mañana (+0,27). Si se mantiene en proporción, con zonas de 0,15 a 0,30 del rango diario pagaría el costo. Además, cuanto más ancha la zona, menos importa cómo se reparte el volumen de cada vela.
+
+- **Dos perfiles:** las 5 y las 20 sesiones previas completas. Mismas seis reglas, umbrales, controles y vara.
+- **Cambios por la escala, fijados ahora:** 60 minutos de espera en la misma zona y sentido, y el primer intento se juzga a 60 minutos. Salidas a 30, 120 y 240 minutos, al cierre de las 15:55, y con niveles hasta el cierre.
+- Son 6 × 2 × 5 = **60 variantes más, 210 en total**. Si ninguna cumple, la línea se cierra: no se prueban otros anchos ni umbrales.
