@@ -1,0 +1,24 @@
+﻿fuente,tipo,alcance,politica,uso_en_esta_tanda
+m1nt8_futuros_cme,parquet_por_simbolo,"ES, NQ, YM, RTY, EMD, GC, SI, HG, CL, NG, ZN, ZB, 6E, 6B",PERMITIDO_DEV_A5,M1 en 7 mercados de ejecución. Sólo DESC.
+cboe_vix_dtb3,parquet_diario,,PERMITIDO_RECORTADO_<2026-10-01,VX/VIX vía SERIES. Sin uso de tasa.
+calendario_eventos_us,parquet_diario,,PERMITIDO_RECORTADO_<2026-10-01,Inventario y antecedentes. Sin uso en señales nuevas.
+dukascopy_m1_indices_dev,parquet_por_simbolo,"DEUIDXEUR, FRAIDXEUR, GBRIDXGBP, JPNIDXJPY, AUSIDXAUD, HKGIDXHKD",PERMITIDO_DEV_A5,Inventario y antecedentes. Sin uso en señales nuevas.
+pre2006_diario_yahoo,parquet_por_simbolo,"S&P500, Nasdaq100, DowJones, Russell2000, DAX, CAC40, FTSE100, Nikkei225, ASX200, HangSeng",PERMITIDO_PREMUESTRA,Inventario y antecedentes. Sin uso en señales nuevas.
+intl_moderno_diario,parquet_por_simbolo,"US_SP500, US_NDX, US_DJI, US_RUT, DAX, CAC40, FTSE100, Nikkei225, ASX200, HangSeng",PERMITIDO_DEV_A5,Inventario y antecedentes. Sin uso en señales nuevas.
+fabrica_primas_prop_28,parquet_diario_28_activos,,PERMITIDO_DEV_A5,Inventario y antecedentes. Sin uso en señales nuevas.
+cripto_combo_series_a5,serie_diaria_comprimida,,SOLO_LECTURA_SERIES_PUBLICADAS,Inventario y antecedentes. Sin uso en señales nuevas.
+crypto_binance_15m_calib,parquet_15m_por_simbolo,,PERMITIDO_DEV_A5,Inventario y antecedentes. Sin uso en señales nuevas.
+crypto_binance_pit_4h,parquet_4h_por_simbolo,,PERMITIDO_DEV_A5,Inventario y antecedentes. Sin uso en señales nuevas.
+carril2_serie_canonica,serie_diaria_comprimida,,SOLO_LECTURA_SERIES_PUBLICADAS,Inventario y antecedentes. Sin uso en señales nuevas.
+dukascopy_holdout_sellado,sellado_terminal,,PROHIBIDO_SELLADO_TERMINAL,Sellado. Sin lectura.
+datos_holdout_sellado,sellado_terminal,,PROHIBIDO_SELLADO_TERMINAL,Sellado. Sin lectura.
+cot_cftc_publico,zip_anual_mas_csv,"ES, NQ, YM, RTY, EMD, 6E, 6B, 6J, ZN, ZB, GC, SI, HG, CL, NG",PERMITIDO,"Antecedentes COT, sin nuevos precios."
+opciones_qqq_publico,parquet_por_anio,QQQ,PERMITIDO,Antecedentes de griegas y OI.
+dukascopy_m1_jforex,parquet_por_simbolo,"AUDJPY, AUDUSD, AUSIDXAUD, BRENTCMDUSD, BUNDTREUR, CHEIDXCHF, COCOACMDUSD, COFFEECMDUSX, COPPERCMDUSD, COTTONCMDUSX, DIESELCMDUSD, DOLLARIDXUSD, ESPIDXEUR, EURCHF, EURGBP, EURJPY, EURUSD, EUSIDXEUR, FRAIDXEUR, GBPJPY, GBPUSD, GBRIDXGBP, HKGIDXHKD, JPNIDXJPY, LIGHTCMDUSD, NLDIDXEUR, NZDUSD, SUGARCMDUSD, UKGILTTRGBP, USA30IDXUSD, USA500IDXUSD, USATECHIDXUSD, USDCAD, USDCHF, USDJPY, USDMXN, USSC2000IDXUSD, USTBONDTRUSD, VOLIDXUSD, XAGUSD, XAUUSD, XPDCMDUSD, XPTCMDUSD",PERMITIDO_DEV_A5,Paquete privado inaccesible.
+nt8_m1_v2_20261222,parquet_por_simbolo,"6A, 6B, 6C, 6E, EMD, ES, NQ, RTY, YM, ZF, ZN",PERMITIDO_DEV_A5,"Paquete privado inaccesible, se usaron M1 de la campaña anterior."
+externos_20261223,varios,"COT, CBOE, FUNDING, QQQ_OPCIONES",PERMITIDO_DEV_A5,Paquete privado inaccesible.
+ticks_crudos,parquet_por_simbolo,"NQ, ES",PERMITIDO_DEV_A5,Derivado de 60 s en 8 activos.
+flujos_etf_diarios,csv_gz,"NQ, ES, RTY, YM",PERMITIDO_DEV_A5,"SERIES.csv.gz en #240, D-1 o D-2."
+AMPLITUD.csv.gz,csv_gz,Acciones EE. UU.,#240,"D-1 para refugio en GC, HG y CL."
+nicolasbuttaro/edgelab-vix-m1-20261227,M1 CFD,VOL.IDX/USD,#243,Informe y ficha técnica. Kaggle 403.
+nicolasbuttaro/edgelab-flujo-60s-20261226,parquet,14 futuros en v2,#243,Kaggle 403 para v2. Agregado propio en 8 mercados.
