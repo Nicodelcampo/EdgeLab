@@ -680,7 +680,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (132)
+## PALANCA_DE_DISENO (133)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -689,6 +689,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
   - Siguiente: Último holdout completo desde el 2026-10-01, cuando Nico lo diga. No mover el corte ni las causas
   - Evidencia: `docs/research/t_siete_causas_20261228/RESULTADO.md`, `docs/research/mejorar_todas_20261227/EXPLORACION.md`
+- **Canasta intradía T+R+Z en NQ, un micro cada una, para una cuenta prop de 50K** (`F-CANASTA-TRZ-REP-HOLDOUT-A-FAVOR`, 2026-12-28, CANASTA_INTRADIA_T_20261228)
+  - Efecto: REP y HOLDOUT desde 2020: 1.214 USD por mes, t 3,75, Sharpe 2,24 contra 1,72 de T sola; siete años de siete. T con causas en la canasta sube la pérdida de 33 % a 44 %; sola conviene. Las ocho reglas juntas funden la cuenta (94 %)
+  - Dónde: NQ, REP y HOLDOUT gastados para esta canasta desde 2020
+  - Siguiente: Último holdout completo desde el 2026-10-01, cuando Nico lo diga. No cambiar patas ni tamaños mirando estos datos
+  - Evidencia: `docs/research/canasta_intradia_t_20261228/RESULTADO.md`, `docs/research/canasta_intradia_t_20261228/EXPLORACION.md`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés

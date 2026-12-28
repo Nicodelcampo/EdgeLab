@@ -33,5 +33,5 @@ def test_las_causas_no_miran_adelante():
 
 def test_texto_no_invita_a_entrar_tarde():
     r = dict(contrato="MNQ H27", fecha="2026-12-28", hora_ny="10:12", lado=1, hora="10:00", precio=100.0, puntaje=8.0, micros=2, tarde_min=12.0, stop=90.0, stop_movido=False, objetivo=130.0, ultimo=101.0, demora_min=10.0, riesgo_puntos=10.0, avisar_en=112.5, mover_a=100.0, un_riesgo=110.0, causas=dict.fromkeys(T.CAUSAS, True))
-    assert "2 micros" in T.texto(r | dict(estado="ENTRAR")) and "40 USD" in T.texto(r | dict(estado="ENTRAR"))
+    assert "2 micros (uno solo" in T.texto(r | dict(estado="ENTRAR")) and "40 USD" in T.texto(r | dict(estado="ENTRAR"))
     for e in ("TARDE", "TERMINADA"): assert "no entrar" in T.texto(r | dict(estado=e))

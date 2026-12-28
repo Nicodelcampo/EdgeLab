@@ -124,7 +124,7 @@ def texto(r: dict[str, Any]) -> str:
     if r["estado"] == "ANTES":
         n = {k: sum(v is True for v in c.values()) for k, c in r["causas"].items()}; return cab + f"\nCausas ya conocidas (faltan cinco, que salen con la rueda abierta):\n compra {n['compra']} de 5 · venta {n['venta']} de 5\n" + "\n".join(f" {k}:\n{lista(c)}" for k, c in r["causas"].items())
     if "lado" not in r: return cab + f"\n{r.get('motivo', '')}"
-    L, m = r["lado"], r["micros"]; dato = f"\nEntrada de la regla: {'COMPRA' if L > 0 else 'VENTA'} a las {r['hora']} en {r['precio']:.2f} · causas {r['puntaje']:g} de 10 → {m} micro{'s' if m > 1 else ''}"
+    L, m = r["lado"], r["micros"]; dato = f"\nEntrada de la regla: {'COMPRA' if L > 0 else 'VENTA'} a las {r['hora']} en {r['precio']:.2f} · causas {r['puntaje']:g} de 10 → {m} micro{'s' if m > 1 else ''}" + (" (uno solo si en la misma cuenta de 50K corren R y Z)" if m > 1 else "")
     if r["estado"] == "TERMINADA": return cab + dato + "\nEsa operación ya se cerró: no entrar."
     if r["estado"] == "TARDE": return cab + dato + f"\nPasaron {r['tarde_min']:.0f} minutos: no entrar. Si ya estás adentro, stop {r['stop']:.2f}{' (ya movido)' if r['stop_movido'] else ''} y objetivo {r['objetivo']:.2f}."
     return cab + dato + f"\nÚltimo precio visto {r['ultimo']:.2f}, con {r['demora_min']:.0f} minutos de demora." \

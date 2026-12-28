@@ -6,6 +6,7 @@ Autorizada por Nico el 2026-12-24 (docs/incidents/AMENDMENT_BOLETA-VIVA_2026-12-
 - las reglas son las congeladas y se llaman sin modificarlas.
 
 Fuentes públicas: Yahoo (futuros de índices en velas de 1 hora y 1 minuto, diario de ETF y de volatilidad) y data.binance.vision (perpetuos USDT-M, archivo del día anterior)."""
+# K68: excluye — T no opera la sesión del cambio de contrato ni la siguiente; la historia de antes se lleva al nivel del contrato vigente (`_historia_t`).
 from __future__ import annotations
 
 import concurrent.futures

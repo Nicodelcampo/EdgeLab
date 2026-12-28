@@ -4116,6 +4116,26 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "CANASTA_TRZ": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [
+    1
+   ],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "canasta_intradia_t_20261228",
+     "p": 0.0002,
+     "nivel": 0.010937333410740489,
+     "rechazo": true,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7692,6 +7712,23 @@
    "familia": "T_SIETE_CAUSAS",
    "run_id": "t_siete_causas_20261228",
    "reservada": true
+  },
+  "CANASTA_TRZ::canasta_intradia_t_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0002,
+   "rechazo": true,
+   "confirmadas": [
+    {
+     "test": "NETO_POR_DIA",
+     "p": 0.0002,
+     "nivel": 0.010937333410740489
+    }
+   ],
+   "m": 1,
+   "t": 1,
+   "familia": "CANASTA_TRZ",
+   "run_id": "canasta_intradia_t_20261228",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8653,6 +8690,30 @@
     "t": 1,
     "familia": "T_SIETE_CAUSAS",
     "run_id": "t_siete_causas_20261228",
+    "reservada": true
+   }
+  },
+  "CANASTA_TRZ::canasta_intradia_t_20261228": {
+   "familia": "CANASTA_TRZ",
+   "reserva_id": "canasta_intradia_t_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0002,
+    "rechazo": true,
+    "confirmadas": [
+     {
+      "test": "NETO_POR_DIA",
+      "p": 0.0002,
+      "nivel": 0.010937333410740489
+     }
+    ],
+    "m": 1,
+    "t": 1,
+    "familia": "CANASTA_TRZ",
+    "run_id": "canasta_intradia_t_20261228",
     "reservada": true
    }
   }
