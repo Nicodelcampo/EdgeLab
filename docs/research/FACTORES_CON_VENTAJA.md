@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (137)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,11 +14,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
   - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
   - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
-- **T y ORB_NQ sólo cuando otra regla del grupo (Som, Franklin, RQ5, ORB_NQ, T) ya está abierta para el mismo lado** (`F-T-Y-ORB-ACOMPANADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
-  - Efecto: Acompañadas +0,062 rangos netos contra +0,009 solas desde 2018 y +0,033 contra −0,020 antes (t 3,3 en las dos). ORB_NQ: misma plata, 31 % menos de días y caída de 4.162 a 2.543 USD. En otras diez reglas el efecto es débil (+0,014, t 1,8) y en la cuenta prop no mejora claro
-  - Dónde: NQ, DESC 2006-2026
-  - Siguiente: Lectura única de REP y HOLDOUT con la condición fija, si Nico la autoriza
-  - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
 - **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
   - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
   - Dónde: NQ y ES, DESC 2006-2026
@@ -2080,7 +2075,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (344)
+## NO_REPETIR (345)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2139,6 +2134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ y ES, DESC
   - Siguiente: No repetir
   - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
+- **Operar T y ORB_NQ sólo cuando otra regla del grupo ya está abierta para el mismo lado** (`F-T-Y-ORB-ACOMPANADAS-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-28, ACOMPANADAS_REP_HOLDOUT_20261228)
+  - Efecto: REP y HOLDOUT: acompañadas 0,0398 rangos netos, solas 0,0204; diferencia 0,02 (p 0,059), 35 % de la de DESC. Las solas también ganan: saltearlas quita plata
+  - Dónde: NQ; REP y HOLDOUT gastados para esta separación
+  - Siguiente: Operar T y ORB_NQ siempre. No probar otras compañeras sobre estos meses
+  - Evidencia: `docs/research/acompanadas_rep_holdout_20261228/RESULTADO.md`, `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

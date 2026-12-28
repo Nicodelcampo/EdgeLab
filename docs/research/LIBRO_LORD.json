@@ -4154,6 +4154,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "RUPTURAS_ACOMPANADAS": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "acompanadas_rep_holdout_20261228",
+     "p": 0.059,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7758,6 +7776,17 @@
    "familia": "BONOS_MANDAN_CON_MIEDO",
    "run_id": "bonos_miedo_rep_holdout_20261228",
    "reservada": true
+  },
+  "RUPTURAS_ACOMPANADAS::acompanadas_rep_holdout_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.059,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURAS_ACOMPANADAS",
+   "run_id": "acompanadas_rep_holdout_20261228",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8761,6 +8790,24 @@
     "t": 1,
     "familia": "BONOS_MANDAN_CON_MIEDO",
     "run_id": "bonos_miedo_rep_holdout_20261228",
+    "reservada": true
+   }
+  },
+  "RUPTURAS_ACOMPANADAS::acompanadas_rep_holdout_20261228": {
+   "familia": "RUPTURAS_ACOMPANADAS",
+   "reserva_id": "acompanadas_rep_holdout_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.059,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURAS_ACOMPANADAS",
+    "run_id": "acompanadas_rep_holdout_20261228",
     "reservada": true
    }
   }

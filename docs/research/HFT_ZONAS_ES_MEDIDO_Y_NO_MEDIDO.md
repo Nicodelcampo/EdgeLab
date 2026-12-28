@@ -2153,3 +2153,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-28):** BONOS_MIEDO_REP_HOLDOUT_20261228: Bonos con miedo en REP y HOLDOUT: −0,036 ATR por operación, en contra. `bonos_miedo_rep_holdout_20261228/RESULTADO.md`. <!-- cierre:BONOS_MIEDO_REP_HOLDOUT_20261228 -->
 - **NO MEDIDO:** TERMINAL (desde 2026-10-01). <!-- cierre:BONOS_MIEDO_REP_HOLDOUT_20261228 -->
 - **NO MEDIDO:** Otras horas, otros cortes de VIX y ZB: no se miden sobre estos datos. <!-- cierre:BONOS_MIEDO_REP_HOLDOUT_20261228 -->
+- **MEDIDO (2026-12-28):** ACOMPANADAS_REP_HOLDOUT_20261228: T y ORB_NQ acompañadas en REP y HOLDOUT: +0,040 rangos contra +0,020 solas; no concluye (p 0,059). `acompanadas_rep_holdout_20261228/RESULTADO.md`. <!-- cierre:ACOMPANADAS_REP_HOLDOUT_20261228 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:ACOMPANADAS_REP_HOLDOUT_20261228 -->
+- **NO MEDIDO:** Otras compañeras u otras reglas: no se miden sobre estos datos. <!-- cierre:ACOMPANADAS_REP_HOLDOUT_20261228 -->

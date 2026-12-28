@@ -56,3 +56,5 @@ Un micro cada una, DESC desde 2018. Lucid Flex 50K, 12 meses, si queda la mitad 
 - Control: ES5N da igual que el código original en las 106 operaciones comparadas; RQ5 usa la misma función que dio sus números.
 
 **Qué sigue:** la única novedad para confirmar es «T y ORB_NQ, sólo acompañadas», con la regla fija de arriba. A lápiz, una lectura de REP y HOLDOUT tendría más de 95 % de chances de verla si el efecto se mantiene y cerca de 60 % si queda la mitad. Lo decide Nico.
+
+**Después (2026-12-28):** se leyó una vez en REP y HOLDOUT y no concluye: la diferencia queda en +0,020 (p 0,059) y las solas también ganan. T y ORB_NQ se operan siempre ([RESULTADO](../acompanadas_rep_holdout_20261228/RESULTADO.md)).
