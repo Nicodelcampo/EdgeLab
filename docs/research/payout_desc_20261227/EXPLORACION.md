@@ -43,3 +43,7 @@ Los archivos de datos originales deben mantenerse fuera del repositorio.
 ## Tanda 10 · Memoria del vacío
 
 Dos definiciones de reentrada, cuatro desenlaces previos, tres comparaciones de esfuerzo y una agrupación posterior de cruce con rechazo profundo. 139 resúmenes superpuestos, cero estrategias nominadas. Segunda señal +0,597 anchos en 62 fechas tras contacto profundo o cruce. Siguientes +0,031. Explorar recuperación por densidad frontal y permanencia. Ver [memoria](MEMORIA_DESC.md).
+
+## Tanda 11 · Densidad y recuperación
+
+Tres niveles frontales, dos controles pareados y cuatro contextos de dirección. Después se examinaron 23 celdas de densidad ocupadas y tres extensiones. 248 resúmenes superpuestos, cero estrategias nominadas. La franja de 0,50 a 0,75 frente a pared cambia de signo según la mañana. Probar desplazamientos del perfil antes de ampliar. Ver [informe](DENSIDAD_DESC.md).
