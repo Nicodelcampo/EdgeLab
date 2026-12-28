@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import datetime as dt
 import gc
+import inspect
 import json
 import os
 from functools import lru_cache
@@ -128,8 +129,8 @@ def ibs_hoy(M: Mercado, tope: float = 0.10):
     x = _ibs(M, "apertura_1555"); return _r(x < tope, np.isfinite(x))
 
 
-def c2_vz(M: Mercado, umbral: float = -1.0):
-    c = _cboe(); a, b = c[IV[M.sym]], c["vix9d_close"]; ok = a.notna() & b.notna(); x = _de_la_vispera(M, 0.5 * (_z6(a[ok]) + _z6(b[ok]))); return _r(x < umbral, np.isfinite(x))
+def c2_vz(M: Mercado, umbral: float = -1.0, iv: "str | None" = None):
+    c = _cboe(); a, b = c[iv or IV[M.sym]], c["vix9d_close"]; ok = a.notna() & b.notna(); x = _de_la_vispera(M, 0.5 * (_z6(a[ok]) + _z6(b[ok]))); return _r(x < umbral, np.isfinite(x))
 
 
 def estres_vix(M: Mercado, veces: float = 1.15):
@@ -629,6 +630,14 @@ def pago_japon(M: Mercado, dia: int = 25, bancos: bool = False):
     return _r(paga | (b == 1), np.ones(len(t), bool))
 
 
+def trasladada(M: Mercado, senal: str = "IBS10", parametros: "dict | None" = None, frecuencia: float = 0.1, escala: "list[str]" = ("tope",)):
+    """Otra señal con sus umbrales `escala` multiplicados por un mismo factor, el que en las sesiones anteriores la hizo avisar más cerca de `frecuencia` de los días.
+    Para llevar una regla a otro mercado sin arrastrar el tamaño del original (`edgelab.sdk.traslado`). Las primeras 120 sesiones usan el umbral original."""
+    s = SENALES[senal]; p = {**{k: v.default for k, v in inspect.signature(s.funcion).parameters.items() if k in escala}, **(s.parametros or {}), **(parametros or {})}; K = np.array(sorted(2.0 ** (np.arange(-12, 13) / 4), key=lambda k: abs(np.log(k))))
+    Q = [s.funcion(M, **{**p, **{e: p[e] * k for e in escala}}) for k in K]; V = np.array([q["valida"] for q in Q]); A = np.array([q["activa"] for q in Q]) & V
+    antes = lambda X: np.cumsum(X, 1) - X; n = antes(V); d = np.abs(antes(A) / np.maximum(n, 1) - frecuencia); j = np.where(n[0] < 120, 0, d.argmin(0)); i = np.arange(len(M.ses)); return {k: np.array([np.asarray(q[k]) for q in Q])[j, i] for k in Q[0]}
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
@@ -693,5 +702,6 @@ SENALES = {
     "SIGUE_ASIA": Senal(sigue_asia, ("GC",), 186, "opus_nuevo_flujos_20261222: oro sigue la madrugada", hora_zona=("15:05", "Asia/Shanghai")),
     "BCE_SIGUE": Senal(bce_sigue, ("6E", "6B"), 570, "obligados_nuevos_20261226: fondos lentos tras la conferencia del BCE", conocida=lambda p: minuto(p.get("hasta", "09:30"))),
     "PAGO_JAPON": Senal(pago_japon, ("6J",), M0, "futuros_flujos_hora_fija_20261225: yen tras el fix de Tokio"),
+    "TRASLADADA": Senal(trasladada, FUTUROS_16, M0, "traslado estándar: umbral por frecuencia propia (F-UMBRAL-PERCENTIL-PROPIO)", parametros=dict(senal="IBS10", parametros=None, frecuencia=0.1, escala=("tope",)), conocida=lambda p: SENALES[p["senal"]].minuto_conocida(p["parametros"])),
     "REZAGO_FIN_MES": Senal(rezago_fin_mes, INDICES, M0, "opus_tesoros_20261222; Harvey, Mazzoleni y Melone, NBER 33554"),
 }
