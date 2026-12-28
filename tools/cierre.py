@@ -3,9 +3,12 @@
 corre los tests que los vigilan, para que ningún commit deje el CI rojo por un índice viejo (pasó dos veces el 2026-11-11).
   python tools/cierre.py            # regenera y prueba; sale 1 si algo falla
   python tools/cierre.py --rapido   # sólo regenera
+Además de la lista fija corre las pruebas de cualquier carpeta que importan un módulo cambiado y todavía no subido (2026-12-28: una guarda nueva
+en `edgelab/sdk/en_cuenta.py` rompió `tests/propfirm/`, que no estaba en la lista, y se vio recién en el CI).
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +33,18 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
 SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 
 
+def pruebas_de(cambiados: list[str], raiz: Path) -> list[str]:
+    """Pruebas cambiadas, y las que importan directamente un módulo cambiado de `edgelab/` o `tools/`."""
+    mods = [Path(c).with_suffix("") for c in cambiados if c.endswith(".py") and c.startswith(("edgelab/", "tools/")) and not c.endswith("__init__.py")]
+    q = [re.compile(rf"{re.escape('.'.join(m.parts))}\b|from {re.escape('.'.join(m.parts[:-1]))} import [^\n]*\b{re.escape(m.name)}\b" + (rf"|^\s*(import|from) {re.escape(m.name)}\b|{re.escape(m.name)}\.py" if m.parts[0] == "tools" else ""), re.M) for m in mods]
+    todas = sorted(p for p in (raiz / "tests").rglob("test_*.py")); return [r for p in todas if (r := p.relative_to(raiz).as_posix()) in cambiados or any(x.search(p.read_text(encoding="utf-8", errors="ignore")) for x in q)]
+
+
+def sin_subir() -> list[str]:
+    """Archivos distintos de lo que ya está en GitHub, con y sin commit."""
+    g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, **SALIDA).stdout.split("\n"); base = (g("merge-base", "HEAD", "@{upstream}")[0] or "HEAD"); return sorted({f for f in g("diff", "--name-only", base) + g("ls-files", "--others", "--exclude-standard") if f})
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     mal = 0
@@ -38,10 +53,14 @@ def main() -> int:
         print(("ok   " if not r.returncode else "FALLA"), " ".join(c)); mal += bool(r.returncode)
         if r.returncode: print((r.stdout + r.stderr)[-600:])
     if "--rapido" not in sys.argv:
+        propias = [t for t in pruebas_de(sin_subir(), ROOT) if t not in TESTS]; p = subprocess.Popen([sys.executable, "-m", "pytest", *propias, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in SALIDA.items() if k != "capture_output"}) if propias else None
         r = subprocess.run([sys.executable, "-m", "pytest", *[t for t in TESTS if (ROOT / t.split("::")[0]).exists()], "-q", "-p", "no:cacheprovider"],
                            cwd=ROOT, **SALIDA)
         print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-600:]); mal += bool(r.returncode)
         if r.returncode: print(r.stdout[-2500:])
+        if p:
+            s = p.communicate()[0].strip(); print(f"pruebas de lo cambiado ({len(propias)} archivos): {s.splitlines()[-1] if s else 'sin salida'}"); mal += bool(p.returncode)
+            if p.returncode: print(s[-2500:])
     st = subprocess.run(["git", "status", "--short"], cwd=ROOT, **SALIDA).stdout
     print("archivos cambiados:\n" + (st or "  (ninguno)"))
     return 1 if mal else 0
