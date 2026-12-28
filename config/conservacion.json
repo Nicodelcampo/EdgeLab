@@ -1,6 +1,11 @@
 {
  "nota": "Qué parte de lo ganado en DESC quedó en REP y HOLDOUT, en R neto por día u operación, para las reglas intradía o de una sesión que ya gastaron su lectura y tienen los dos números publicados en la misma unidad (faltan las de acciones, en %, y PRE_FOMC y C2VZ, leídas con otra vara). `fuera` es el promedio de los tramos leídos. Lo usa edgelab/sdk/en_cuenta.py para descontar una regla nueva según su familia; cada lectura nueva se agrega acá. No sirve para volver a elegir entre las reglas ya leídas.",
  "prior": 3,
+ "sin_motivo": {
+  "queda": 0.05,
+  "fuente": "factores_que_se_potencian_20261228/EXPLORACION.md",
+  "que_es": "Reglas armadas cruzando precio y contexto, sin decir quién está obligado a operar: 38.000 a 42.000 por corte en 16 futuros; las que en unos años daban t mayor que 2 y pagaban el costo conservaron 5 % en los otros, igual que el azar (95 % del azar: 10 %)."
+ },
  "senales": {
   "rupturas": [
    "CONTEXTO_RUPTURA",

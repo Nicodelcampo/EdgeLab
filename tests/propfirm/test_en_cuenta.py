@@ -50,5 +50,13 @@ def test_el_filtro_previo_corta_lo_imposible():
 
 def test_cada_familia_se_descuenta_por_lo_que_conservo():
     q = Q.conservacion(); assert q["calendario"] < q["caida_en_indices"] < q["otra"] < q["rupturas"] < 1 and .2 < q["otra"] < .4
-    f = lambda s, **k: Q.familia(dict(senal=s, parametros=k, entrada=None)); assert f("IBS10") == "caida_en_indices" and f("SIEMPRE") == "otra" and f("COMBINADA", de=["PRE_FOMC", {"senal": "CAIDA_FUERTE"}]) == "caida_en_indices"
+    f = lambda s, **k: Q.familia(dict(senal=s, parametros=k, entrada=None)); assert f("IBS10") == "caida_en_indices" and f("SIEMPRE") == "sin_motivo" and f("COMBINADA", de=["PRE_FOMC", {"senal": "CAIDA_FUERTE"}]) == "caida_en_indices"
     assert Q.familia(dict(senal="SIEMPRE", parametros={}, entrada={"disparador": "ruptura_rango"})) == "rupturas"
+
+
+def test_una_regla_sin_motivo_no_se_descuenta_como_las_que_lo_tenian():
+    """El error: a cualquier combinación de precio y contexto se le suponía el 30 % que conservaron las reglas con motivo; lo medido es 5 % (factores_que_se_potencian_20261228)."""
+    from edgelab.sdk import fichas as F
+    q = Q.conservacion(); f = dict(id="x", senal="SIEMPRE", ventana=["09:30", "15:55"]); con = {**f, "motivo": "los fondos apalancados rebalancean al cierre"}
+    assert q["sin_motivo"] <= .10 < q["otra"] and Q.familia(F.completar(f)) == "sin_motivo" and Q.familia(F.completar({**f, "motivo": "  "})) == "sin_motivo" and Q.familia(F.completar(con)) == "otra" and F.huella(f) == F.huella(con)
+    assert Q.exigencia(12, 300, de="sin_motivo")["sola"]["veredicto"] == "EN VANO" and Q.exigencia(12, 300, de="otra")["sola"]["bruto_desc"] < Q.exigencia(12, 300, de="sin_motivo")["sola"]["bruto_desc"] / 4

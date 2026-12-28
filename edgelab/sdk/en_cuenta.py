@@ -31,19 +31,19 @@ REFERENCIA = ROOT / "docs" / "estrategias" / "ORB_NQ_DIAS.csv"
 
 @lru_cache(maxsize=1)
 def conservacion() -> dict[str, float]:
-    """Parte de lo ganado en DESC que quedó afuera, por familia: cada una pesa por sus lecturas y se arrima al promedio de todas (`prior` lecturas imaginarias). «otra» es el promedio."""
+    """Parte de lo ganado en DESC que quedó afuera, por familia: cada una pesa por sus lecturas y se arrima al promedio de todas (`prior` lecturas imaginarias). «otra» es el promedio de las que tenían un motivo; «sin_motivo», lo medido en reglas armadas sin él."""
     import json
     c = json.loads((ROOT / "config" / "conservacion.json").read_text(encoding="utf-8")); d = pd.DataFrame(c["lecturas"]); g = d.groupby("familia")[["desc", "fuera"]].sum(); n = d.groupby("familia").size(); todo = d.fuera.sum() / d.desc.sum(); k = float(c["prior"])
-    return {"otra": float(todo), **{f: float((n[f] * g.fuera[f] / g.desc[f] + k * todo) / (n[f] + k)) for f in g.index}}
+    return {"sin_motivo": float(c["sin_motivo"]["queda"]), "otra": float(todo), **{f: float((n[f] * g.fuera[f] / g.desc[f] + k * todo) / (n[f] + k)) for f in g.index}}
 
 
 def familia(f: dict[str, Any]) -> str:
-    """La familia de razón de una ficha, por su señal o las que junta; si junta varias, la que menos conservó. Seguir una ruptura cuenta como ruptura sólo si la elige el disparador de dos lados."""
+    """La familia de razón de una ficha, por su señal o las que junta; si junta varias, la que menos conservó. Fuera de esas familias hace falta el campo `motivo` (quién está obligado a operar): sin él se descuenta como lo que es, una combinación sin razón. Seguir una ruptura cuenta como ruptura sólo si la elige el disparador de dos lados."""
     import json
     s = json.loads((ROOT / "config" / "conservacion.json").read_text(encoding="utf-8"))["senales"]; de = {x: k for k, v in s.items() for x in v}
     ns = [f["senal"]] if f["senal"] != "COMBINADA" else [x if isinstance(x, str) else x["senal"] for x in f["parametros"]["de"]]; fs = [de[x] for x in ns if x in de]
     if not fs and (f.get("entrada") or {}).get("disparador") == "ruptura_rango": return "rupturas"
-    return min(fs, key=conservacion().get) if fs else "otra"
+    return min(fs, key=conservacion().get) if fs else "otra" if str(f.get("motivo") or "").strip() else "sin_motivo"
 
 
 def contrato(sym: str) -> str: return CHICO.get(sym, sym)

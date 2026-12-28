@@ -1,4 +1,5 @@
 """Tres hechos con causas sumadas a pesos iguales. Uso: medir.py <matrices> [control]. Escribe PUNTAJES.csv y CAUSAS.csv."""
+# RECORRIDO: arma las causas de la señal antes de entrar; las operaciones salen de `base.operar`.
 # K68: ajusta — matrices sin el salto de contrato; la sesión del empalme y la siguiente no se operan.
 import sys, time
 from pathlib import Path

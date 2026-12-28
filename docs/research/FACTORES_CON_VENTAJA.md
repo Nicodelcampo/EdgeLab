@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (135)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
   - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
   - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
+- **Con el VIX en su tercio alto, si a las 10:00 los bonos (ZN) van para el mismo lado que fue el índice ayer, operar el índice al revés hasta las 15:55** (`F-BONOS-MANDAN-CON-MIEDO`, 2026-12-28, matriz de factores)
+  - Efecto: Bruto 0,114, neto +0,088 ATR (t 2,45; 284 días). Sólo bonos +0,033, sólo ayer 0,000, sin miedo −0,066. Crece con el miedo (0,054 a 0,139), positiva en 7 horas y 4 índices, antes y desde 2020. Contra el mejor de 390 pares al azar p 0,095; sin PÁNICO +0,027
+  - Dónde: ES, NQ, YM y RTY, DESC 2006-2026, 2 días por mes
+  - Siguiente: Leer REP y HOLDOUT juntos una vez si Nico lo autoriza (potencia 81 % entera, 42 % a la mitad). En cuenta prop no sirve si conserva 30 %
+  - Evidencia: `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`, `docs/research/factores_que_se_potencian_20261228/BONOS_MIEDO.csv`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -685,7 +690,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (136)
+## PALANCA_DE_DISENO (137)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +719,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: T, R, Z, N, V y Franklin en NQ, DESC; lectura posterior
   - Siguiente: No agregarla a T; tenerla como causa candidata en reglas de tendencia nuevas
   - Evidencia: `docs/research/movimiento_con_o_sin_volumen_20261228/EXPLORACION.md`
+- **Qué anticipa que una regla se repita: su origen, no los controles de robustez** (`F-REGLA-GENERICA-CONSERVA-5`, 2026-12-28, pedido de Nico: que lo descubierto se repita en REP y HOLDOUT)
+  - Efecto: Cruces de precio y contexto elegidos por mercado y hora conservan 5 % en años no vistos (azar hasta 10 %); elegidos con todos los mercados juntos y t mayor que 3, 34 % (azar hasta 16 %); reglas con motivo ya leídas, 30 %. Dos mitades, hora vecina, dosis y bruto sobre costo no anticipan nada
+  - Dónde: 40.000 reglas por corte en 16 futuros, tres cortes de años, DESC; 28 reglas ya leídas
+  - Siguiente: Escribir el motivo en la ficha (`motivo`); sin él la cuenta descuenta al 5 %. Medir la conducta en todos los mercados a la vez antes de elegir uno
+  - Evidencia: `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`, `docs/research/factores_que_se_potencian_20261228/GENERAL.csv`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
@@ -2065,7 +2075,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (338)
+## NO_REPETIR (340)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2094,6 +2104,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros, DESC, salida a 120 minutos y al cierre
   - Siguiente: No probar otras bandas ni horas con velas M1
   - Evidencia: `docs/research/movimiento_con_o_sin_volumen_20261228/EXPLORACION.md`, `docs/research/movimiento_con_o_sin_volumen_20261228/VARIANTES.csv`
+- **Juntar factores con bruto parejo y sin neto en un puntaje a partes iguales: devolver lo de ayer (7 causas), seguir el día (7) y devolver el golpe nocturno en metales (4)** (`F-CAUSAS-SUMADAS-A-PARTES-IGUALES-NO-PAGAN`, 2026-12-28, pedido de Nico)
+  - Efecto: Cada causa agrega 0,002 a 0,005 ATR en 16 futuros contra 0,042 de costo; con el corte fijado, neto −0,032, −0,033 y −0,039. Metales +0,034 (t 1,4), igual que el azar
+  - Dónde: 16 futuros, DESC 2006-2026
+  - Siguiente: No sumar causas a partes iguales: buscar pares que se potencien
+  - Evidencia: `docs/research/un_costo_varias_causas_20261228/EXPLORACION.md`
+- **Pares de estados del cerebro (`sinapsis`) que se potencien** (`F-ESTADOS-DEL-DIA-SE-SUMAN-NO-SE-POTENCIAN`, 2026-12-28, pedido de Nico: usar el cerebro)
+  - Efecto: Correlación con años no vistos +0,013 en índices (azar 95 % +0,008) y −0,010 en el resto; 13.559 pares
+  - Dónde: 485 estrategias, DESC
+  - Siguiente: No buscar tríos ni pares de estados diarios; dentro del día la potencia existe con miedo (0,19 contra 0,15 del azar)
+  - Evidencia: `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

@@ -1,4 +1,5 @@
 """Lo que falta ganar en operaciones ya abiertas según la aceptación del precio. Uso: abiertas.py <matrices> <carpeta local de operaciones>. Las operaciones no salen de la máquina."""
+# RECORRIDO: sólo mide cuánto tiempo pasó cerca del precio; no cambia ninguna operación.
 # K68: ajusta — diferencias de precio dentro de la misma sesión.
 import sys
 from pathlib import Path

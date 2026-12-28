@@ -45,7 +45,7 @@ from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
 CAMPOS = {"id", "senal", "parametros", "mercados", "ventana", "entrada", "stop_atr", "objetivo_r", "condicion", "unidad", "salida", "tolerancia", "relleno", "empalme",
-          "salida_dias", "costo", "contrato", "zona", "espera", "invertir", "filtro"}
+          "salida_dias", "costo", "contrato", "zona", "espera", "invertir", "filtro", "motivo"}          # `motivo`: quién está obligado a operar; no cambia lo que se mide
 DEFECTO = dict(parametros={}, entrada=None, stop_atr=None, objetivo_r=None, condicion=None, unidad="atr20", salida="apertura", tolerancia=15, relleno="conservador", empalme="excluye")
 NUEVOS = dict(salida_dias=None, costo="fijo", contrato="micro", zona=None, espera=0, invertir=False, filtro=None)          # si valen esto no entran en la huella: las viejas no cambian
 UNIDADES = ("atr20", "iv", "sd120", "tr20", "sesion20")
@@ -93,7 +93,7 @@ def completar(f: dict[str, Any]) -> dict[str, Any]:
 
 def huella(f: dict[str, Any]) -> str:
     """Identidad de lo que se mide, sin el nombre: dos fichas iguales dan la misma huella."""
-    return hashlib.sha256(json.dumps({k: v for k, v in completar(f).items() if k != "id" and not (k == "objetivo_r" and v is None) and not (k in NUEVOS and v == NUEVOS[k])}, sort_keys=True).encode()).hexdigest()[:12]
+    return hashlib.sha256(json.dumps({k: v for k, v in completar(f).items() if k not in ("id", "motivo") and not (k == "objetivo_r" and v is None) and not (k in NUEVOS and v == NUEVOS[k])}, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def expandir(lote: dict[str, Any]) -> list[dict[str, Any]]:

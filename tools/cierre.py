@@ -34,9 +34,10 @@ SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace"
 
 
 def pruebas_de(cambiados: list[str], raiz: Path) -> list[str]:
-    """Pruebas cambiadas, y las que importan directamente un módulo cambiado de `edgelab/` o `tools/`."""
+    """Pruebas cambiadas, y las que importan directamente un módulo cambiado de `edgelab/` o `tools/`. Un script de estudio cambiado suma las pruebas que revisan todo `docs/research` (el 2026-12-28 una de ellas falló recién en el CI)."""
     mods = [Path(c).with_suffix("") for c in cambiados if c.endswith(".py") and c.startswith(("edgelab/", "tools/")) and not c.endswith("__init__.py")]
     q = [re.compile(rf"{re.escape('.'.join(m.parts))}\b|from {re.escape('.'.join(m.parts[:-1]))} import [^\n]*\b{re.escape(m.name)}\b" + (rf"|^\s*(import|from) {re.escape(m.name)}\b|{re.escape(m.name)}\.py" if m.parts[0] == "tools" else ""), re.M) for m in mods]
+    if any(re.fullmatch(r"docs/research/[^/]+/.*\.py", c) for c in cambiados): q.append(re.compile(r"""docs/research/\*/\*\.py"""))
     todas = sorted(p for p in (raiz / "tests").rglob("test_*.py")); return [r for p in todas if (r := p.relative_to(raiz).as_posix()) in cambiados or any(x.search(p.read_text(encoding="utf-8", errors="ignore")) for x in q)]
 
 
@@ -52,7 +53,10 @@ def main() -> int:
         r = subprocess.run([sys.executable, *c], cwd=ROOT, **SALIDA)
         print(("ok   " if not r.returncode else "FALLA"), " ".join(c)); mal += bool(r.returncode)
         if r.returncode: print((r.stdout + r.stderr)[-600:])
-    if "--rapido" not in sys.argv:
+    if "--rapido" in sys.argv:          # explorando también se tocan scripts de estudio: sus guardas tardan segundos
+        ch = [c for c in sin_subir() if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)]; g = pruebas_de(ch, ROOT) if ch else []
+        if g: r = subprocess.run([sys.executable, "-m", "pytest", *g, "-q", "-p", "no:cacheprovider"], cwd=ROOT, **SALIDA); print("guardas de los estudios:", (r.stdout.strip().splitlines() or ["sin salida"])[-1]); mal += bool(r.returncode); print(r.stdout[-900:] if r.returncode else "", end="")
+    else:
         propias = [t for t in pruebas_de(sin_subir(), ROOT) if t not in TESTS]; p = subprocess.Popen([sys.executable, "-m", "pytest", *propias, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in SALIDA.items() if k != "capture_output"}) if propias else None
         r = subprocess.run([sys.executable, "-m", "pytest", *[t for t in TESTS if (ROOT / t.split("::")[0]).exists()], "-q", "-p", "no:cacheprovider"],
                            cwd=ROOT, **SALIDA)
