@@ -2070,7 +2070,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (341)
+## NO_REPETIR (343)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2114,6 +2114,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM y RTY; REP y HOLDOUT gastados
   - Siguiente: No releer ni ajustar. Escribir el motivo antes de medir: puesto después, la regla vale como genérica
   - Evidencia: `docs/research/bonos_miedo_rep_holdout_20261228/RESULTADO.md`, `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`
+- **Fondos de tendencia que pierden juntos, pedido de garantía al día siguiente, acciones y bonos que caen juntos, stops en el extremo de la semana previa y ruptura del extremo de 100 sesiones, con motivo escrito antes** (`F-FLUJOS-CON-MOTIVO-PREVIO-NO`, 2026-12-28, motivo escrito antes de medir)
+  - Efecto: Cinco reglas de una sola versión: bruto de −0,074 a +0,007 ATR contra 0,04 a 0,05 de costo; tres no se distinguen de su control. El nivel semanal real rinde igual que uno corrido 0,25 ATR
+  - Dónde: 16 futuros, DESC 2006-2026
+  - Siguiente: No repetir ni invertir. Estimar el tamaño del flujo contra el costo antes de medir
+  - Evidencia: `docs/research/obligados_motivo_previo_20261228/EXPLORACION.md`
+- **A las 10:00 el precio va más de 0,5 ATR contra especuladores muy cargados: seguir hasta 15:55** (`F-ESPECULADORES-APRETADOS-EXISTE-NO-PAGA`, 2026-12-28, motivo escrito antes de medir)
+  - Efecto: Bruto 0,024 ATR (t 2,1) contra 0,000 con la carga al otro lado, costo 0,040, neto −0,017; p 0,24 contra el mejor de seis
+  - Dónde: 16 futuros, DESC 2006-2026
+  - Siguiente: No operar sola; metales y energía dieron neto +0,02 pero se vieron después
+  - Evidencia: `docs/research/obligados_motivo_previo_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
