@@ -47,3 +47,7 @@ Dos definiciones de reentrada, cuatro desenlaces previos, tres comparaciones de 
 ## Tanda 11 · Densidad y recuperación
 
 Tres niveles frontales, dos controles pareados y cuatro contextos de dirección. Después se examinaron 23 celdas de densidad ocupadas y tres extensiones. 248 resúmenes superpuestos, cero estrategias nominadas. La franja de 0,50 a 0,75 frente a pared cambia de signo según la mañana. Probar desplazamientos del perfil antes de ampliar. Ver [informe](DENSIDAD_DESC.md).
+
+## Tanda 12 · Sensibilidad al origen
+
+Tres ramas por tres posiciones de perfil y una unión de reversión con control horario. Dos ramas cambian de signo y la unión pierde USD 1,36 netos por micro reciente. No seleccionar origen. Próxima hipótesis con ventanas centradas en el precio observado. Ver [informe](ORIGEN_DESC.md).
