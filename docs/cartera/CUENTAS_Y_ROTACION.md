@@ -11,6 +11,7 @@ Vigente desde: 2026-12-25. Estado: EXPLORACIÓN (sólo DESC). El dinero real lo 
 |---|---|---|
 | T+R+Z; o, sólo con reglas propias, ORB de NQ | Lucid Flex 50K, 1 micro de cada una | Es el único plan que da cerca de cero sin ventaja y no pide mensualidad |
 | CRIPTO_COMBO **sola** | HyroTrader un paso, **una sola cuenta**, 12 % de volatilidad | Rinde bastante más por dólar que en propio. Al 15 % sus peores días tocan el límite diario |
+| T+R+Z, segunda opción | FundedNext Stellar 2-Step de 15K o 25K, **una sola**, a mano, 0,25 a 0,35 micros equivalentes cada 10K | Pérdida fija y precio bajo, pero fondeada no deja operar lo mismo en otra cuenta. Falta ver el spread de la apertura (`docs/research/fundednext_stellar_20261228/`) |
 | T+R+Z en FTMO | Todavía no | Falta comparar el robot de MT5 en demo |
 | IBS_US2 y PÁNICO | Capital propio | En pruebas de fondeo pierden 8 de cada 10 veces a mitad de ventaja |
 | TEMPORADA_INTL4 | ETF en capital propio | El costo del CFD supera lo que rinde |

@@ -248,6 +248,29 @@
    "retiro_min": 0.004,
    "fuente": "https://traderssecondbrain.com/guides/prop-firms-for-stock-traders",
    "nota": "Leído en una comparación de terceros, no en el contrato. 225 EUR ≈ 265 USD (supuesto). El piso móvil deja de subir en el saldo inicial (no modelado: más duro). Sin posiciones de noche"
+  },
+  "FUNDEDNEXT_DOS_PASOS": {
+   "firma": "FundedNext (Stellar 2-Step)",
+   "saldo": 25000,
+   "objetivos": [
+    0.08,
+    0.05
+   ],
+   "dia": 0.05,
+   "total": 0.1,
+   "movil": false,
+   "min_dias": 5,
+   "precio": 199.99,
+   "devuelve": true,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 15,
+   "reparto": 0.8,
+   "leido": "2026-12-28",
+   "fuente": "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge",
+   "nota": "primer retiro a los 21 días corridos y después cada 14: se usan 15 ruedas para todos, prudente. Descontar hasta 3,5 % por retiro. Fondeada: riesgo abierto máximo 3 %, noticias cuentan 40 % de lo ganado y prohibido copiar"
   }
  }
 }

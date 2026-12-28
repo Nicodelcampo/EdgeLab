@@ -685,7 +685,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (134)
+## PALANCA_DE_DISENO (135)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ, un micro; DESC desde 2020, sin confirmar
   - Siguiente: Ya está en la boleta por decisión de Nico (2026-12-28). Se confirma con el último holdout, cuando Nico lo abra
   - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/STOP_RZ.csv`
+- **T+R+Z en FundedNext Stellar 2-Step: posición chica (0,25 a 0,35 micros equivalentes cada 10K), una sola cuenta y cobro normal** (`F-FUNDEDNEXT-2P-TRZ`, 2026-12-28, FUNDEDNEXT_STELLAR_20261228)
+  - Efecto: Cuenta de 25K a mitad de ventaja, 12 meses: primer retiro 80 a 89 % y pierde 14 a 21 % a precio de hoy; 46 a 67 % y 33 a 54 % en los puntos de cada día. Con 0,75 a precio de hoy pierde 76 %. Sin ventaja también da hasta +503
+  - Dónde: FundedNext Stellar 2-Step, NDX100, DESC desde 2020, 39 combinaciones miradas
+  - Siguiente: Ver spread de NDX100 en la apertura, contrato y lote mínimo; no se puede operar lo mismo en otra cuenta de la firma una vez fondeada
+  - Evidencia: `docs/research/fundednext_stellar_20261228/EXPLORACION.md`, `docs/research/fundednext_stellar_20261228/CUENTA.csv`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
