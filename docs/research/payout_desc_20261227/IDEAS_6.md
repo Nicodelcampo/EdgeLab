@@ -1,0 +1,6 @@
+# Frecuencia antes de resultados
+Estado: EXPLORACION. Sólo DESC.
+
+K68. Usar las oportunidades de HUECOS_OPS con el filtro de roll de la tanda 4 y los mismos horarios y fills. Extender la hipótesis de desarme de inventario a movimientos de cualquier magnitud. Al aparecer la contraparte norteamericana, seguir 09:30–10:00 si contradice 03:00–09:30. Variante de continuidad si ambos tramos concuerdan por demanda persistente. Dos condiciones complementarias, misma dirección de 09:30–10:00 en eventos y controles. GC desde enero 2008, RTY desde enero 2018 y YM desde enero 2006, hasta septiembre 2026. Seis conteos. La información aprovechada es la dirección de la reversión sin imponer el extremo ni el VIX alto que quitaron frecuencia. Sin grilla.
+
+Exigir por regla antes de medir los mínimos de config/necesidades.json, sin presumir potencia. Costo del micro sobre el desvío logarítmico de 10:02 a 14:21 desde 2015 o inicio posterior. REP se proyecta por calendario. Repetir el control de cantidad en 2020–2026 con 46 meses DESC. Sólo las elegibles pasan a medición. Para elegibles, R por mes incluyendo ceros, t, proporción de meses positivos, costo adverso, placebo y BH 10 %. Sin simulación de cuenta si falla neto, adverso, placebo o BH. Sin alterar producción.
