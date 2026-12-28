@@ -23,17 +23,17 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 136 | Palancas (`PALANCA_DE_DISENO`): 137
+- Pistas vivas (`PISTA_VIVA`): 135 | Palancas (`PALANCA_DE_DISENO`): 137
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
-  - `F-BONOS-MANDAN-CON-MIEDO` (2026-12-28): Con el VIX en su tercio alto, si a las 10:00 los bonos (ZN) van para el mismo lado que fue…
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
   - `F-REBOTE-SIN-COMPRADOR-EN-VENTA` (2026-12-27): Vender a las 09:35 la acción que cayó más de 15 % en 20 días y ayer rebotó 3 % o más con po…
   - `F-GIGANTES-BALANCE-1130` (2026-12-27): A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presenta…
+  - `F-FED-1445-EN-CONTRA` (2026-12-27): Vender índices a las 14:45 del día de la Fed y salir 15:55
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (340 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (341 vigentes en FACTORES.jsonl)
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
 - `F-VACIOS-VOLUMEN-M1-NO-PAGA` (2026-12-28): Entrar a una zona de poco volumen del perfil armado con velas M1 (con o sin z…
@@ -41,6 +41,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-OPTIMIZAR-INTRADIA-NO-PAGA` (2026-12-28): Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de…
 - `F-ESTADOS-DEL-DIA-SE-SUMAN-NO-SE-POTENCIAN` (2026-12-28): Pares de estados del cerebro (`sinapsis`) que se potencien
 - `F-CAUSAS-SUMADAS-A-PARTES-IGUALES-NO-PAGAN` (2026-12-28): Juntar factores con bruto parejo y sin neto en un puntaje a partes iguales: d…
+- `F-BONOS-CON-MIEDO-REP-HOLDOUT-NO` (2026-12-28): Con el VIX en su tercio alto, operar el índice contra los bonos de la mañana…
 - `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-YEN-PAGO-EN-CUENTA` (2026-12-27): YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT
 - `F-VANNA-DATO-Y-APERTURA-NO` (2026-12-27): Comprar tras IPC, empleo e IPP con volatilidad cara y vanna positiva, o segui…
@@ -59,11 +60,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-RANGOS-VOLUMEN-PICOS-NODO-NO-PAGA` (2026-12-27): Romper rangos fijos o cajas quietas en futuros, a favor o en contra, filtrand…
 - `F-PLATA-NOCHE-DOBLE-PICO` (2026-12-27): Plata: seguir a las 03:00 NY lo que se movió desde las 18:00 (más de 0,3 ATR)…
 - `F-ORO-MADRUGADA-PICOS-POR-DELANTE` (2026-12-27): ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si…
-- Ver lista completa `NO_REPETIR` (340) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (341) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 77 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 78 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`

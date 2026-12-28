@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (136)
+## PISTA_VIVA (135)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,11 +14,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
   - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
   - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
-- **Con el VIX en su tercio alto, si a las 10:00 los bonos (ZN) van para el mismo lado que fue el índice ayer, operar el índice al revés hasta las 15:55** (`F-BONOS-MANDAN-CON-MIEDO`, 2026-12-28, matriz de factores)
-  - Efecto: Bruto 0,114, neto +0,088 ATR (t 2,45; 284 días). Sólo bonos +0,033, sólo ayer 0,000, sin miedo −0,066. Crece con el miedo (0,054 a 0,139), positiva en 7 horas y 4 índices, antes y desde 2020. Contra el mejor de 390 pares al azar p 0,095; sin PÁNICO +0,027
-  - Dónde: ES, NQ, YM y RTY, DESC 2006-2026, 2 días por mes
-  - Siguiente: Leer REP y HOLDOUT juntos una vez si Nico lo autoriza (potencia 81 % entera, 42 % a la mitad). En cuenta prop no sirve si conserva 30 %
-  - Evidencia: `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`, `docs/research/factores_que_se_potencian_20261228/BONOS_MIEDO.csv`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -2075,7 +2070,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (340)
+## NO_REPETIR (341)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2114,6 +2109,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 485 estrategias, DESC
   - Siguiente: No buscar tríos ni pares de estados diarios; dentro del día la potencia existe con miedo (0,19 contra 0,15 del azar)
   - Evidencia: `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`
+- **Con el VIX en su tercio alto, operar el índice contra los bonos de la mañana cuando van para el lado que fue el índice ayer** (`F-BONOS-CON-MIEDO-REP-HOLDOUT-NO`, 2026-12-28, BONOS_MIEDO_REP_HOLDOUT_20261228)
+  - Efecto: REP y HOLDOUT: −0,0363 ATR netos por operación (t −1,006, 188 días) contra 0,0882 en DESC; pierde en los dos bloques y en los cuatro índices. El par no agrega sobre los bonos solos (0,0049)
+  - Dónde: ES, NQ, YM y RTY; REP y HOLDOUT gastados
+  - Siguiente: No releer ni ajustar. Escribir el motivo antes de medir: puesto después, la regla vale como genérica
+  - Evidencia: `docs/research/bonos_miedo_rep_holdout_20261228/RESULTADO.md`, `docs/research/factores_que_se_potencian_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

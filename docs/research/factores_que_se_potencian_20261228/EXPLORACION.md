@@ -74,6 +74,6 @@ El primer control barajaba cada mercado por separado y hacía parecer que casi t
 - Los porcentajes del 5 % y del 30 % no son del todo comparables: el primero mezcla años dentro de DESC y el segundo es REP y HOLDOUT de reglas ya filtradas. La diferencia es grande igual.
 - Escribir cualquier motivo sube el descuento a 30 %: depende de que el motivo sea cierto.
 
-**Qué sigue:** decidir si se leen REP y HOLDOUT una vez para «con miedo, los bonos mandan», congelada como está arriba.
+**Después de este informe (2026-12-28):** REP y HOLDOUT se leyeron una vez y la pista **falló** (−0,036 ATR, t −1,0): `../bonos_miedo_rep_holdout_20261228/RESULTADO.md`. El motivo de la sección 2 se escribió después de ver el número, así que correspondía descontarla al 5 %.
 
 Rehacer: `matriz.py … armar`, después `general.py`, `cuales.py`, `repite.py`, `bonos_miedo.py`, `cuenta.py`, `cerebro_pares.py`, `mecanismo.py`, `control.py`.
