@@ -43,19 +43,40 @@ Lectura en dos preguntas: Pregunta 1, con la mitad de la ventaja y el costo del 
 
 - El spread sale de propspread.com y fxempire.com. **Falta el de la apertura**, que es cuando opera T+R+Z y suele ser mayor.
 - La página de reglas dice que la comisión es por lado; otras fuentes la toman como ida y vuelta. En índices da igual porque es cero. El cero sale de fxempire y propspread y de la ayuda de la cuenta Instant; la página de Stellar no nombra los índices.
-- **El costo no decide:** T+R+Z gana unos 74 USD por operación y micro (DESC, a precio de hoy). Con 4 puntos de spread quedan 70.
+- **El costo no decide:** T+R+Z gana unos 74 USD por operación cada 0,20 lotes (DESC, a precio de hoy). Con 4 puntos de spread quedan 70.
+
+## Tamaño: son CFD, se opera en lotes
+No hay micros ni vencimientos. FundedNext usa **contrato 10 en índices** y 100 en oro ([símbolos](https://fundednext.com/symbols)): 1 lote de NDX100 son 10 USD por punto y 0,01 lote son 0,10 USD.
+
+| Futuro | Equivale en CFD |
+|---|---|
+| 1 MNQ (2 USD el punto) | 0,20 lotes de NDX100 |
+| 1 NQ (20 USD el punto) | 2 lotes de NDX100 |
+| 1 MGC (10 onzas) | 0,10 lotes de XAUUSD |
+
+| Cuenta | Lotes de NDX100 por regla (T, R y Z), con 0,25 a 0,35 | USD por punto |
+|---|---:|---:|
+| 6K | 0,03 a 0,04 | 0,30 a 0,40 |
+| 15K | 0,07 a 0,10 | 0,70 a 1,00 |
+| 25K | 0,12 a 0,17 | 1,20 a 1,70 |
+
+- **Es una ventaja:** esos tamaños son menos de un micro, imposibles en una cuenta de futuros.
+- **El precio no es el mismo.** El CFD sigue al contado y el futuro trae el costo financiero: los niveles se pasan como **distancia en puntos** desde la entrada, nunca como precio del NQ.
+- **El volumen del CFD no es el del mercado:** si una regla lo usa, sale del futuro.
+- **Margen:** 0,17 lotes a unos 28.000 puntos son 47.600 USD; con 1:15, unos 3.200 por regla. Las tres juntas entran en la de 25K.
+- El 10 por punto sale del tamaño de contrato. **Falta confirmar en MT5** el lote mínimo y el paso (0,01 es lo habitual): Observación de mercado, Especificación.
 
 ## T+R+Z en la cuenta de 25K, a mitad de ventaja y 12 meses
-Micros equivalentes: 1 = 2 USD el punto. Cada celda muestra el resultado con los movimientos llevados al precio actual y, después de la barra, en los puntos que tuvo cada día.
+La medición se hizo en micros equivalentes (1 = 2 USD el punto = 0,20 lotes). Cada celda muestra el resultado con los movimientos llevados al precio actual y, después de la barra, en los puntos que tuvo cada día.
 
-| Posición cada 10K | En la de 25K | Primer retiro | Caja media | Pierde | Cuentas usadas en 24 meses | Sin ventaja, caja |
+| Micros equivalentes cada 10K | Lotes en la de 25K | Primer retiro | Caja media | Pierde | Cuentas usadas en 24 meses | Sin ventaja, caja |
 |---:|---:|---:|---:|---:|---:|---:|
-| 0,15 | 0,4 micros | 55 % / 12 % | 809 / −102 | 45 % / 88 % | 1,2 / 1,0 | −152 / −209 |
-| **0,25** | **0,6** | 80 % / 46 % | 2.524 / 516 | 21 % / 54 % | 2,2 / 1,2 | 164 / −188 |
-| **0,35** | **0,9** | 89 % / 67 % | 4.139 / 1.382 | 14 % / 33 % | 3,9 / 1,6 | 503 / −62 |
-| 0,50 | 1,25 | 91 % / 82 % | 4.288 / 2.749 | 18 % / 20 % | 10,8 / 2,7 | −1.094 / 251 |
-| 0,75 | 1,9 | 58 % / 88 % | −1.840 / 3.758 | 76 % / 19 % | 40 / 7,2 | −5.135 / 25 |
-| 1,00 | 2,5 | 29 % / 84 % | −5.705 / 2.592 | 95 % / 33 % | 67 / 17 | −8.801 / −1.677 |
+| 0,15 | 0,07 | 55 % / 12 % | 809 / −102 | 45 % / 88 % | 1,2 / 1,0 | −152 / −209 |
+| **0,25** | **0,12** | 80 % / 46 % | 2.524 / 516 | 21 % / 54 % | 2,2 / 1,2 | 164 / −188 |
+| **0,35** | **0,17** | 89 % / 67 % | 4.139 / 1.382 | 14 % / 33 % | 3,9 / 1,6 | 503 / −62 |
+| 0,50 | 0,25 | 91 % / 82 % | 4.288 / 2.749 | 18 % / 20 % | 10,8 / 2,7 | −1.094 / 251 |
+| 0,75 | 0,37 | 58 % / 88 % | −1.840 / 3.758 | 76 % / 19 % | 40 / 7,2 | −5.135 / 25 |
+| 1,00 | 0,50 | 29 % / 84 % | −5.705 / 2.592 | 95 % / 33 % | 67 / 17 | −8.801 / −1.677 |
 
 - **0,25 a 0,35 es la zona que aguanta en las dos formas de contar.** Desde 0,75 el peor día pasa el 5 % y la cuenta se quema en serie.
 - **Conviene el cobro normal:** a pedido baja de 2.524 a 1.195, porque el 40 % por día traba el retiro. Con 0,25.
@@ -72,7 +93,7 @@ Micros equivalentes: 1 = 2 USD el punto. Cada celda muestra el resultado con los
 - **El riesgo grande es la firma:** es simulado, no está regulada y hay quejas de pagos negados al pedir el retiro (relatos individuales, sin comprobar).
 
 ## Qué sigue
-Una sola cuenta de 15K o 25K, cobro normal, manual con la boleta y 0,25 a 0,35 micros equivalentes cada 10K. Antes: mirar en la plataforma el tamaño de contrato, el lote mínimo y el spread de NDX100 entre 9:30 y 10:30, y preguntar a soporte lo de operar igual en otra firma. IBS y PÁNICO siguen fuera: ya perdían en FTMO dos pasos (`../canon_swing_20261225/EXPLORACION.md`).
+Una sola cuenta de 15K o 25K, cobro normal, manual y 0,05 a 0,07 lotes por regla cada 10K (0,12 a 0,17 en la de 25K). Antes: mirar en la plataforma el lote mínimo y el spread de NDX100 entre 9:30 y 10:30, y preguntar a soporte lo de operar igual en otra firma. IBS y PÁNICO siguen fuera: ya perdían en FTMO dos pasos (`../canon_swing_20261225/EXPLORACION.md`).
 
 ## Fuentes
 [Producto](https://fundednext.com/cfds/stellar-2-step) · [Reglas](https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge) · [Copiar](https://help.fundednext.com/en/articles/8019805-what-is-the-copy-trading-rule-at-fundednext) · [Prohibido](https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies) · [Riesgo 3 %](https://help.fundednext.com/en/articles/14702245-what-are-the-risk-limits-on-a-fundednext-account) · [Pérdida diaria](https://help.fundednext.com/en/articles/8019811-how-can-i-calculate-the-daily-loss-limit) · [Símbolos y comisiones](https://fundednext.com/general-rules/cfds/symbols-and-conditions) · [Robots](https://help.fundednext.com/en/articles/8020763-is-ea-allowed-in-fundednext) · [Inactividad](https://help.fundednext.com/en/articles/8019664-is-there-an-inactivity-period-for-my-accounts-in-fundednext-cfd) · [Países](https://help.fundednext.com/en/articles/8020080-are-any-countries-restricted-on-fundednext-cfds) · [Spread Nasdaq](https://www.propspread.com/best/cheapest-nas100) · [Spread oro](https://www.propspread.com/providers/fundednext) · [FXEmpire](https://www.fxempire.com/prop-firms/fundednext/rules)

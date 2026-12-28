@@ -685,7 +685,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (135)
+## PALANCA_DE_DISENO (136)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,11 +704,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ, un micro; DESC desde 2020, sin confirmar
   - Siguiente: Ya está en la boleta por decisión de Nico (2026-12-28). Se confirma con el último holdout, cuando Nico lo abra
   - Evidencia: `docs/research/optimizar_intradia_20261228/EXPLORACION.md`, `docs/research/optimizar_intradia_20261228/STOP_RZ.csv`
-- **T+R+Z en FundedNext Stellar 2-Step: posición chica (0,25 a 0,35 micros equivalentes cada 10K), una sola cuenta y cobro normal** (`F-FUNDEDNEXT-2P-TRZ`, 2026-12-28, FUNDEDNEXT_STELLAR_20261228)
+- **T+R+Z en FundedNext Stellar 2-Step: posición chica (0,05 a 0,07 lotes de NDX100 por regla cada 10K, o 0,25 a 0,35 micros equivalentes), una sola cuenta y cobro normal** (`F-FUNDEDNEXT-2P-TRZ`, 2026-12-28, FUNDEDNEXT_STELLAR_20261228)
   - Efecto: Cuenta de 25K a mitad de ventaja, 12 meses: primer retiro 80 a 89 % y pierde 14 a 21 % a precio de hoy; 46 a 67 % y 33 a 54 % en los puntos de cada día. Con 0,75 a precio de hoy pierde 76 %. Sin ventaja también da hasta +503
   - Dónde: FundedNext Stellar 2-Step, NDX100, DESC desde 2020, 39 combinaciones miradas
-  - Siguiente: Ver spread de NDX100 en la apertura, contrato y lote mínimo; no se puede operar lo mismo en otra cuenta de la firma una vez fondeada
+  - Siguiente: Ver spread de NDX100 en la apertura, y confirmar lote mínimo (contrato 10: 1 lote = 10 USD el punto); no se puede operar lo mismo en otra cuenta de la firma una vez fondeada
   - Evidencia: `docs/research/fundednext_stellar_20261228/EXPLORACION.md`, `docs/research/fundednext_stellar_20261228/CUENTA.csv`
+- **Las reglas de tendencia de NQ ganan cuando entran o siguen lejos de donde el precio pasó más tiempo ese día; pegadas a esa zona rinden casi cero** (`F-TENDENCIA-GANA-LEJOS-DE-LO-OPERADO`, 2026-12-28, MOVIMIENTO_CON_O_SIN_VOLUMEN_20261228)
+  - Efecto: T +0,025 contra −0,024 ATR neto al entrar (t 2,6); juntas +0,027 contra −0,015 (t 3,0), parejo antes y desde 2020. Contar minutos separa mejor que contar volumen. Con siete causas o más T gana igual pegada (+0,042): no agrega
+  - Dónde: T, R, Z, N, V y Franklin en NQ, DESC; lectura posterior
+  - Siguiente: No agregarla a T; tenerla como causa candidata en reglas de tendencia nuevas
+  - Evidencia: `docs/research/movimiento_con_o_sin_volumen_20261228/EXPLORACION.md`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés
@@ -2060,7 +2065,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (337)
+## NO_REPETIR (338)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2084,6 +2089,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 15 futuros, DESC 2005-2026, 8,8 millones de señales
   - Siguiente: No probar otros anchos, umbrales ni ticks. Antes de medir una idea dentro de la sesión, comparar el tamaño de su zona con el costo
   - Evidencia: `docs/research/vacios_volumen_20261228/EXPLORACION.md`, `docs/research/vacios_volumen_20261228/VARIANTES_chica.csv`, `docs/research/vacios_volumen_20261228/VARIANTES_grande.csv`
+- **Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, mediodía, tarde o ayer) sigue o se devuelve: volumen relativo, esfuerzo por rango, aceptación cerca del precio y volumen a favor** (`F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA`, 2026-12-28, MOVIMIENTO_CON_O_SIN_VOLUMEN_20261228)
+  - Efecto: 475 de 488 celdas pierden neto y ninguna supera el azar. Con volumen y aceptación rinde más que con rango y tiempo en 24 de 24 vecinas, pero menos que el costo. Ayer con volumen y rango altos se devuelve 0,055 bruto (t 2,3) y neto desde 2020 +0,008
+  - Dónde: 16 futuros, DESC, salida a 120 minutos y al cierre
+  - Siguiente: No probar otras bandas ni horas con velas M1
+  - Evidencia: `docs/research/movimiento_con_o_sin_volumen_20261228/EXPLORACION.md`, `docs/research/movimiento_con_o_sin_volumen_20261228/VARIANTES.csv`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026

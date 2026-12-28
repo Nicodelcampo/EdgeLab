@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 135 | Palancas (`PALANCA_DE_DISENO`): 135
+- Pistas vivas (`PISTA_VIVA`): 135 | Palancas (`PALANCA_DE_DISENO`): 136
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (337 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (338 vigentes en FACTORES.jsonl)
+- `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
 - `F-VACIOS-VOLUMEN-M1-NO-PAGA` (2026-12-28): Entrar a una zona de poco volumen del perfil armado con velas M1 (con o sin z…
 - `F-TRZ-SIN-COMPLEMENTO-CHICO` (2026-12-28): Agregar patas de pocas operaciones (oro y Russell de las 10:02, BCE_SIGUE, TE…
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ORO-MADRUGADA-PICOS-POR-DELANTE` (2026-12-27): ORO_MADRUGADA sólo si hay picos de giro a menos de 0,25 ATR por delante, o si…
 - `F-ORB-NQ-GIRO-CONTRA-PAR-CHICOS-NO` (2026-12-27): Exprimir ORB_NQ: darse vuelta cuando falla, ir contra la ruptura sin contexto…
 - `F-OBLIGADOS-TERCERA-TANDA-NO` (2026-12-27): Balance de gigantes en el índice, víspera del balance, volatilidad objetivo p…
-- `F-NOCHES-CON-AVISO-STOP-CORTO-CUENTA-NO` (2026-12-27): Un solo micro de índice comprado 18:30 si avisa alguna de las ocho reglas noc…
-- Ver lista completa `NO_REPETIR` (337) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (338) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
