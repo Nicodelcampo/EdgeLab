@@ -63,7 +63,8 @@ def correr(carpeta: Path, operaciones: Callable[[], dict[str, pd.DataFrame]], cl
     pre = (carpeta / "PREREGISTRO.md").read_text(encoding="utf-8")
     for k, a, b in zip(ops, pasa, q):
         x = R["DESC"][k]; x["q_bh"] = round(float(b), 4); mrep = ops[k].loc[ops[k].bloque == "REP", "fecha"].floordiv(100).nunique()
-        x["no_encaja"] = verificar_medido(pre, x["ops_mes"], x["ops_mes"] * mrep, ROOT)
+        frecuencia = x["ops"] / x["meses"]  # comparar antes de redondear para el informe
+        x["no_encaja"] = verificar_medido(pre, frecuencia, frecuencia * mrep, ROOT)
         x["nominada"] = bool(a and x["R_mes"] > 0 and x["bruto"] >= 2 * x["costo"] and x["neto_adverso"] > 0 and x["p_placebo"] <= 0.10 and not x["no_encaja"]); nom += [k] * x["nominada"]
     R["nominadas"] = nom; R["REP"] = {k: medir(ops[k], clase, "REP", semilla) for k in nom}; R["epoca"], R["episodios"], G = {}, {}, []
     for k, x in ops.items():
