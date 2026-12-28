@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (135)
+## PISTA_VIVA (137)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
   - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
   - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
+- **T y ORB_NQ sólo cuando otra regla del grupo (Som, Franklin, RQ5, ORB_NQ, T) ya está abierta para el mismo lado** (`F-T-Y-ORB-ACOMPANADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
+  - Efecto: Acompañadas +0,062 rangos netos contra +0,009 solas desde 2018 y +0,033 contra −0,020 antes (t 3,3 en las dos). ORB_NQ: misma plata, 31 % menos de días y caída de 4.162 a 2.543 USD. En otras diez reglas el efecto es débil (+0,014, t 1,8) y en la cuenta prop no mejora claro
+  - Dónde: NQ, DESC 2006-2026
+  - Siguiente: Lectura única de REP y HOLDOUT con la condición fija, si Nico la autoriza
+  - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
+- **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
+  - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
+  - Dónde: NQ y ES, DESC 2006-2026
+  - Siguiente: ES5N para capital propio; no sumarlas a T+R+Z
+  - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -2070,7 +2080,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (343)
+## NO_REPETIR (344)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2124,6 +2134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros, DESC 2006-2026
   - Siguiente: No operar sola; metales y energía dieron neto +0,02 pero se vieron después
   - Evidencia: `docs/research/obligados_motivo_previo_20261228/EXPLORACION.md`
+- **Juntar ORB_NQ, T, Som, Franklin y RQ5 en una sola posición por votos, no entrar si otra ya falló hoy, o salir cuando otra entra en contra** (`F-GRUPO-RUPTURAS-UNA-POSICION-NO`, 2026-12-28, GRUPO_RUPTURAS_20261228)
+  - Efecto: Con 2 votos Sharpe 1,61 contra 1,72 de ORB_NQ sola y 1,85 de las cinco sumadas; las otras dos, t 1,1 al revés y −0,5. Las cinco sumadas pierden la cuenta el 97 % de las veces
+  - Dónde: NQ y ES, DESC
+  - Siguiente: No repetir
+  - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
