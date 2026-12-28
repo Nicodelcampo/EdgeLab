@@ -21,3 +21,13 @@ VIX, cambio del VIX en 5 días, VIX contra su media de 10, VIX9D sobre VIX, noch
 De cada uno: su efecto solo y su cruce con la pieza. **Pasa** con t de 2,5 en años impares y en pares por separado, o t de 3,5 en total con el mismo signo en las tres épocas. Son 15 factores por hasta 2 efectos: por azar se esperan menos de 0,1.
 
 Lo que pase se convierte en una regla con costo, se compara con O y con comprar todas las noches, y va a la cuenta junto a ORB_NQ.
+
+## Resultado del paso 1 y paso 3, escrito antes de medirlo
+La única pieza que sirve es SOBRE × SUBE sobre lo **propio** de NQ (NQ menos ES e YM, de noche): t 3,4 y el mismo signo en las tres épocas. La parte de mercado cambia de signo. El paso 2 se hace sobre lo propio de noche.
+
+**Paso 3. La pieza con su propia señal.** Si lo que sigue es la fuerza relativa, la señal correcta es la tendencia de la **diferencia** entre los dos mercados, no la de NQ. Motivo: quien rota de un índice a otro lo hace en varios días y con órdenes repartidas; el lado que viene ganando sigue recibiendo compras.
+- Diferencia diaria = cambio de A en sus rangos menos cambio de B en los suyos, acumulada. Señal: la acumulada sobre su media de 20 y la media subiendo contra 6 días atrás → comprar A y vender B; al revés → lo contrario. Mismos números que O, sin elegir.
+- Pares de índices: NQ−ES, NQ−YM, RTY−ES, YM−ES, NQ−RTY. Control en parientes de otras clases: GC−SI, ZB−ZN, 6E−6B.
+- Noche (18:05 a 9:30) y día (9:30 a 15:55), con el costo de las dos patas.
+- **Pasa** si los cinco pares de índices juntos dan t de 3 o más con el mismo signo en las tres épocas, y neto positivo desde 2018.
+- Uso que se mide si pasa: el par en la cuenta, o elegir qué índice comprar en las reglas nocturnas que ya tenemos.
