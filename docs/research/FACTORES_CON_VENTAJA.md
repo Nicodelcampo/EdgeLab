@@ -680,10 +680,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (131)
+## PALANCA_DE_DISENO (132)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
+  - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
+  - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
+  - Siguiente: Último holdout completo desde el 2026-10-01, cuando Nico lo diga. No mover el corte ni las causas
+  - Evidencia: `docs/research/t_siete_causas_20261228/RESULTADO.md`, `docs/research/mejorar_todas_20261227/EXPLORACION.md`
 - **La ruptura que sigue sale de una zona muy operada (nodo de volumen, precio previo alrededor, poco volumen en el rango), no a terreno vacío** (`F-RUPTURA-SALE-DE-ZONA-OPERADA`, 2026-12-27, RANGOS_VOLUMEN_20261227)
   - Efecto: Bruto ordenado de -0,008 a +0,022 ATR según cuántas condiciones se cumplen; no paga el costo sola y no mejora 17 reglas que ya ganan (11 de 218 comparaciones con |t|>2, igual que por azar)
   - Dónde: 15 futuros, DESC 2005-2026; en acciones los picos hacia el stop van al revés

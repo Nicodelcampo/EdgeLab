@@ -4098,6 +4098,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "T_SIETE_CAUSAS": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "t_siete_causas_20261228",
+     "p": 0.062,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7663,6 +7681,17 @@
    "familia": "MIEDO_GIGANTES_EN_CORTO",
    "run_id": "miedo_gigantes_rep_holdout_20261227",
    "reservada": true
+  },
+  "T_SIETE_CAUSAS::t_siete_causas_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.062,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "T_SIETE_CAUSAS",
+   "run_id": "t_siete_causas_20261228",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8606,6 +8635,24 @@
     "t": 1,
     "familia": "MIEDO_GIGANTES_EN_CORTO",
     "run_id": "miedo_gigantes_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "T_SIETE_CAUSAS::t_siete_causas_20261228": {
+   "familia": "T_SIETE_CAUSAS",
+   "reserva_id": "t_siete_causas_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.062,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "T_SIETE_CAUSAS",
+    "run_id": "t_siete_causas_20261228",
     "reservada": true
    }
   }

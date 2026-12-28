@@ -2144,3 +2144,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-27):** MIEDO_GIGANTES_REP_HOLDOUT_20261227: Miedo caro con gigantes en corto en REP y HOLDOUT desde 2019: +126 USD por día, no concluye. `miedo_gigantes_rep_holdout_20261227/RESULTADO.md`. <!-- cierre:MIEDO_GIGANTES_REP_HOLDOUT_20261227 -->
 - **NO MEDIDO:** TERMINAL (desde 2026-10-01). <!-- cierre:MIEDO_GIGANTES_REP_HOLDOUT_20261227 -->
 - **NO MEDIDO:** Otros tercios, la última hora y la versión con caída de ayer: no se miden sobre estos datos. <!-- cierre:MIEDO_GIGANTES_REP_HOLDOUT_20261227 -->
+- **MEDIDO (2026-12-28):** T_SIETE_CAUSAS_20261228: T con siete causas o más en REP y HOLDOUT desde 2018: +0,068 rangos contra +0,029 del resto; a favor. `t_siete_causas_20261228/RESULTADO.md`. <!-- cierre:T_SIETE_CAUSAS_20261228 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): queda para después, por decisión de Nico. <!-- cierre:T_SIETE_CAUSAS_20261228 -->
+- **NO MEDIDO:** Otros cortes del puntaje: no se miden sobre estos datos. <!-- cierre:T_SIETE_CAUSAS_20261228 -->
