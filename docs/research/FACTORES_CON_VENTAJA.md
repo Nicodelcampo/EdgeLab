@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (137)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,11 +19,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES, DESC 2006-2026
   - Siguiente: ES5N para capital propio; no sumarlas a T+R+Z
   - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
-- **Módulo O (compra NQ de 18:00 a 9:30 en tendencia alcista calma) como pata al lado de ORB_NQ** (`F-MODULO-O-ACOMPANA-A-ORB`, 2026-12-28, PATAS_DIAS_MALOS_20261228)
-  - Efecto: +0,053 rangos netos desde 2018 (t 3,4), correlación −0,01 con T+R+Z y ORB_NQ, único de 1.785 series que pasa (p 0,048 contra el máximo al azar). Con ORB_NQ y mitad de ventaja la cuenta deja 790 contra 489 USD y pierde 34 % contra 46 %. En contra: antes de 2018 las noches con señal rendían menos que las otras (ES t −2,5)
-  - Dónde: NQ, DESC 2010-2026
-  - Siguiente: Lectura única de REP y HOLDOUT desde 2018 contra las noches sin señal, si Nico la autoriza
-  - Evidencia: `docs/research/patas_dias_malos_20261228/EXPLORACION.md`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -1455,10 +1450,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (124)
+## EN_SEGUIMIENTO (125)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
+  - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
+  - Dónde: NQ, DESC
+  - Siguiente: No gastar REP ni HOLDOUT: 25 % de chance de verla si queda la mitad
+  - Evidencia: `docs/research/mejorar_modulo_o_20261228/EXPLORACION.md`
 - **Descartar rupturas de acciones con historia de precio entre la entrada y el stop, con reparto forzado en tercios** (`F-ACCIONES-PICOS-HACIA-EL-STOP`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Neto +18,2 y +27,1 pb en 91 meses y -10,8 en los otros 72; por época -16,5, +9,0 y +25,5 desde 2017
   - Dónde: 20 acciones con más volumen relativo, DESC 2003-2026
@@ -2080,7 +2080,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (347)
+## NO_REPETIR (348)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2154,6 +2154,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, ES, YM y RTY, DESC
   - Siguiente: No repetir
   - Evidencia: `docs/research/patas_dias_malos_20261228/EXPLORACION.md`
+- **Siete causas, puntaje, salidas, stops y objetivos sobre el módulo O (compra nocturna en tendencia calma)** (`F-MODULO-O-NO-SE-DEJA-MEJORAR`, 2026-12-28, MEJORAR_MODULO_O_20261228)
+  - Efecto: Ninguna causa pasa en cuatro índices; la mejor de 60 salidas pierde en los años no usados (t −2,3). La señal no se distingue de las otras noches (dif +0,019, t 1,1, p 0,24) y antes de 2018 era al revés (t −2,6)
+  - Dónde: ES, NQ, YM y RTY, DESC
+  - Siguiente: No probar más filtros sobre O
+  - Evidencia: `docs/research/mejorar_modulo_o_20261228/EXPLORACION.md`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
