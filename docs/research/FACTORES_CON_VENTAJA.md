@@ -2060,7 +2060,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (336)
+## NO_REPETIR (337)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2079,6 +2079,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Lucid Flex 50K, DESC desde 2020, un micro por pata
   - Siguiente: T+R+Z sola en su cuenta; ORB_NQ, si se usa, en otra
   - Evidencia: `docs/research/canasta_trz_complementos_20261228/EXPLORACION.md`, `docs/research/canasta_trz_complementos_20261228/CUENTA.csv`, `docs/research/canasta_trz_complementos_20261228/PATAS.csv`
+- **Entrar a una zona de poco volumen del perfil armado con velas M1 (con o sin zona densa adelante, hacia el POC o alejándose, segundo intento), con perfiles de mañana, noche, ayer, 120 y 240 minutos, 5 y 20 días** (`F-VACIOS-VOLUMEN-M1-NO-PAGA`, 2026-12-28, VACIOS_VOLUMEN_20261228)
+  - Efecto: 209 de 210 variantes pierden y una empata (+0,001 ATR). En perfiles del día la zona mide lo mismo que el costo: bruto máximo 0,010 contra 0,032. La pista de Codex se repite en sus seis mercados (+0,27 zonas, t 3,2) y casi no en los otros nueve (+0,05). Con 20 días y salida al cierre, +0,043 bruto (t 1,9) contra 0,042, y negativo en índices
+  - Dónde: 15 futuros, DESC 2005-2026, 8,8 millones de señales
+  - Siguiente: No probar otros anchos, umbrales ni ticks. Antes de medir una idea dentro de la sesión, comparar el tamaño de su zona con el costo
+  - Evidencia: `docs/research/vacios_volumen_20261228/EXPLORACION.md`, `docs/research/vacios_volumen_20261228/VARIANTES_chica.csv`, `docs/research/vacios_volumen_20261228/VARIANTES_grande.csv`
 - **Romper el extremo previo a la apertura, de ayer, de 5 o de 20 días, o rangos de 15 y 30 minutos; esperar cierre, volumen o segunda ruptura; cobrar en picos o estirones; filtrar por fuerza, tamaño, sector o salto** (`F-ACCIONES-NIVELES-Y-CONFIRMACION-NO`, 2026-12-27, ACCIONES_RUPTURAS_PICOS_20261226)
   - Efecto: Todos los niveles netos negativos (-1,5 a -15,9 pb); toda confirmación empeora; los filtros elegidos (hasta +29,0) dan +12,6 y -9,4 en meses nuevos
   - Dónde: 20 acciones con más volumen relativo, 330 variantes, DESC 2003-2026
