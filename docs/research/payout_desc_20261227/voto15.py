@@ -12,11 +12,11 @@ def seleccionar(g):
             "dos_de_tres":(t&(s|a))|(s&a)}
 
 
-def resumen(x,dias,base):
+def resumen(x,dias,base,reglas=seleccionar):
     b=base.groupby("sesion").neto.sum().reindex(dias,fill_value=0)
     meses=np.unique(dias//100)
     out=[]
-    for nombre,m in seleccionar(x).items():
+    for nombre,m in reglas(x).items():
         g=x[m]
         v=g.set_index("sesion").neto.reindex(dias,fill_value=0)
         r=(g.neto/g.riesgo).groupby(g.sesion//100).sum().reindex(meses,fill_value=0)
@@ -28,13 +28,13 @@ def resumen(x,dias,base):
     return pd.DataFrame(out)
 
 
-def cuentas(x,dias,base):
+def cuentas(x,dias,base,reglas=seleccionar):
     out=[]
     for sem in [5,77]:
         J=rt.indices(4000,253,len(dias),sem)[:,:91]
         for ret in [.3,.5]:
             p,l=serie(base,dias,ret,0)
-            for k,mask in seleccionar(x).items():
+            for k,mask in reglas(x).items():
                 u=x[mask].assign(pata="cierre")
                 for factor in [0,ret]:
                     v,w=serie(extra_neto(u,factor),dias,1,0)

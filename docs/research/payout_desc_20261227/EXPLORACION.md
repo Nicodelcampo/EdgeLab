@@ -63,3 +63,7 @@ Cuatro filtros en tres mercados y dos agrupaciones posteriores. VIX previo mayor
 ## Tanda 15 · Mecanismo del cierre
 
 Cinco factores, dos comparaciones emparejadas, cambio de calendario, dos rezagos de QQQ, cinco variantes de cartera. La mejora ya estaba antes de octubre de 2022. Las ventas contribuyen más. El ajuste selectivo sube la media y pierde el piso de frecuencia. Mantener sólo en papel el cierre original. Ver [informe](CIERRE_DESC.md).
+
+## Tanda 16 · Presión vendedora y compras rezagadas
+
+Cinco factores primarios de venta, ninguno supera BH. Seguimiento posterior de cinco variantes. Filtrar sólo compras rezagadas alcanza cuatro operaciones por mes y cambia poco el cobro. Se aislaron tres sesiones de octubre de 2020 por posible anomalía de reloj. Ver [informe](PRESION_DESC.md). Sin nominación.
