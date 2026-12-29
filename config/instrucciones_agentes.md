@@ -5,6 +5,8 @@
 > **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
 > Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 
+@@ENFOQUE@@
+
 ## 1. Objetivo y prioridad
 Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
 **Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.

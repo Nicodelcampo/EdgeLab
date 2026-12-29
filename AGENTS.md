@@ -5,6 +5,11 @@
 > **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
 > Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 
+**Enfoque de Nico para cada mensaje (2026-12-29): probar y mejorar a la vez.** Mientras probás estrategias, mejorá el proyecto para que cada vez tenga más chance de encontrar ventajas netas.
+1. Antes de probar una idea: `python -m edgelab buscar "<idea>"` (si ya se probó) y `python -m edgelab encaje` (si hay recorrido contra el costo y entra en alguna cuenta). Motivo escrito y subido antes de medir.
+2. Al terminar, preguntate qué trabó o hizo perder tiempo en esta tanda y dejalo resuelto en el repo: una herramienta, una guarda con su prueba o un dato. Chico y usado vale más que grande y teórico.
+3. Decí en el commit y en la respuesta qué mejoró. Si el mensaje no pide medir nada (una pregunta, un dato), no fuerces una mejora.
+
 ## 1. Objetivo y prioridad
 Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
 **Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.
