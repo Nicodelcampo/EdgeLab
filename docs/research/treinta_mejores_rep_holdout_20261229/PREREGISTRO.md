@@ -16,7 +16,7 @@ Potencia previa: tabla de abajo, meses DESC remuestreados a 104 meses nuevos.
 
 ## Regla congelada (`PLAN.json`, `leer.py`; código en `SELLOS.json`)
 - **De dónde salen (`universo.py`, `medir_todo.py`):** todas las reglas que el repo guardó como ficha (809 distintas, de 32 tandas), las 200 mejores celdas del traslado, las 30 reglas de momentum con motivo y fin de mes en divisas. Se rehicieron todas con el motor de hoy, sólo en DESC.
-- **Cuáles (`elegir.py`):** 920 con 30 operaciones o más, por t de meses con todos sus mercados juntos. Se salteó la que correlaciona más de 0,5 por día con una ya leída (182) o con una ya elegida (36), y la previa de la Fed, que ya se abrió en HOLDOUT en doce mercados (9).
+- **Cuáles (`elegir.py`):** 920 con 30 operaciones o más, por t de meses con todos sus mercados juntos. Se salteó la que correlaciona más de 0,5 por día con una ya leída (182) o con una ya elegida (36), y la previa de la Fed, que ya se abrió en HOLDOUT en índices y en seis mercados más (9).
 - Cada operación va en desvíos de su regla en DESC y pesa 1/raíz(n): así ninguna de mucha frecuencia tapa a las otras.
 - DESC: 16.132 operaciones, neto +0,112 desvíos, t 8,3 (inflado: se eligieron por eso).
 
@@ -40,7 +40,7 @@ Deciden REP y HOLDOUT juntos y las treinta juntas.
 
 ## Qué no entra y por qué
 - Tandas con programa propio que no guardaron la regla como ficha (acciones, cripto, picos, metales de noche, VIX por minuto y otras): sus mejores ya se leyeron, o usan otros datos y otra partición. Quedan listadas como pendiente, no como descartadas.
-- 157 reglas que necesitan las opciones de QQQ u otros archivos que no están en esta copia, en los mercados donde faltan.
+- 122 de las 809 fichas necesitan las opciones de QQQ u otros archivos que no están en esta copia: no se pudieron rehacer.
 
 ## Avisos
 - `leer.py desc` no abre nada sellado. Al leer se exige que DESC reproduzca las treinta y se niega a correr dos veces.

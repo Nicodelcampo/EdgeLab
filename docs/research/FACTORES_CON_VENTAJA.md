@@ -2105,7 +2105,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (352)
+## NO_REPETIR (353)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2119,6 +2119,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES NQ YM RTY, DESC
   - Siguiente: No abrir REP. Corrige las cifras de las ideas 15 y 33 de F-IDEAS-BAJISTAS-Y-PRIMA-CBOE-NO
   - Evidencia: `docs/research/traslado_nq_20261228/EXPLORACION.md`, `docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md`
+- **Ocho reglas intradía de petróleo, gas y oro con motivo previo: sorpresa y nivel de inventarios de la EIA, curva entre vencimientos, OVX y GVZ en alza, oro contra dólar y tasas, demanda conjunta** (`F-PETROLEO-ORO-CON-MOTIVO-NO`, 2026-12-29, petroleo_oro_motivo_20261229)
+  - Efecto: DESC: brutos de −0,034 a +0,022 rangos contra costos de 0,019 a 0,036; juntas neto −0,030 (t −2,3) y sus controles rinden más
+  - Dónde: CL NG GC, DESC
+  - Siguiente: Reabrir sólo con la sorpresa contra el consenso de analistas
+  - Evidencia: `docs/research/petroleo_oro_motivo_20261229/EXPLORACION.md`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
