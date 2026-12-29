@@ -695,7 +695,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (140)
+## PALANCA_DE_DISENO (141)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -704,6 +704,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 16 futuros, DESC
   - Siguiente: Contar los índices como una sola apuesta; fuera de ellos buscar motivos propios del mercado, no copias
   - Evidencia: `docs/research/traslado_nq_20261228/EXPLORACION.md`
+- **Con pocos sorteos la corrección por muchas pruebas no puede aprobar nada: el p mínimo es 1/(sorteos+1)** (`F-CORRIMIENTOS-ALCANZAN-LA-VARA`, 2026-12-29, miedos_relativos_20261229)
+  - Efecto: 300 corrimientos y 210 cruces: p mínimo 0,0033 contra 0,0005 pedido al primero. Con 3.000 aparece el cruce que pasa
+  - Dónde: Toda prueba por azar con corrección Benjamini-Hochberg
+  - Siguiente: Exigir 1/(sorteos+1) menor que q dividido la cantidad de pruebas
+  - Evidencia: `docs/research/miedos_relativos_20261229/filtros.py`
 - **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
   - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
@@ -2100,7 +2105,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (357)
+## NO_REPETIR (358)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2139,6 +2144,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Acciones de EE.UU. por minuto 2003-10 a 2026-03 e índices, divisas, crudo y bonos; sólo DESC
   - Siguiente: No repetir ni combinar; buscar hechos del día que sorprenden y duran horas
   - Evidencia: `docs/research/flujos_por_accion_20261229/EXPLORACION.md`, `docs/research/flujos_por_accion_20261229/TABLA.csv`
+- **Comparar índices de volatilidad diarios entre sí (VXN, RVX, VXD, OVX y GVZ contra VIX, curva VIX/VIX3M/VIX1Y, SKEW): ocho reglas nuevas y ocho filtros** (`F-MIEDO-RELATIVO-ENTRE-MERCADOS-NO`, 2026-12-29, miedos_relativos_20261229)
+  - Efecto: Reglas: siete de ocho netas negativas, la mejor +0,057 rangos t 1,4. Filtros: pasa 1 de 210 (seguidoras con VIX3M/VIX1Y alto, +0,034 contra +0,004) y es el nivel del VIX (correlación 0,88; descontado, t 0,5); desde 2018 t 0,7
+  - Dónde: Índices, crudo y oro y 26 reglas intradía, DESC
+  - Siguiente: No buscar más reglas intradía con volatilidad diaria; lo útil es el VIX por minuto
+  - Evidencia: `docs/research/miedos_relativos_20261229/EXPLORACION.md`, `docs/research/miedos_relativos_20261229/FILTROS.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

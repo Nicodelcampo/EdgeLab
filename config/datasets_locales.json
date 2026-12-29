@@ -1,6 +1,6 @@
 {
   "schema": "edgelab_datasets_v1",
-  "actualizado": "2026-12-26",
+  "actualizado": "2026-12-29",
   "frontera_holdout": "2026-10-01",
   "datasets": [
     {
@@ -318,6 +318,29 @@
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "pandas.read_csv + senales._de_la_vispera",
       "notas": "Series diarias públicas: rebalanceo obligado y flujo de ETF apalancados (ProShares), creaciones de SPY, DIA, MDY y XLK (State Street), futuro del VIX contra VIX (CBOE, desde 2006) y ventas en corto (FINRA, desde 2009; antes de agosto de 2018 sólo plataforma Nasdaq). Se conocen después del cierre: usar siempre las de la víspera. Las arman datos.py y largo.py."
+    },
+    {
+      "id": "cboe_vol_11_diario",
+      "ruta": "data/cboe_vol_11",
+      "tipo": "parquet_por_indice",
+      "patron": "ext_2006/*_daily_ext2006.parquet",
+      "activos": [
+        "VIX",
+        "VXN",
+        "RVX",
+        "VXD",
+        "GVZ",
+        "OVX",
+        "VIX9D",
+        "VIX3M",
+        "VIX6M",
+        "VIX1Y",
+        "SKEW"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "docs/research/miedos_relativos_20261229/miedos.py (cierres, medidas, vispera)",
+      "notas": "Copia privada de nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228. Nunca al repo. Usar sólo cierres de una fecha anterior a la sesión: las aperturas de VIX9D están viciadas y GVZ, OVX y SKEW no las traen."
     }
   ]
 }

@@ -7,6 +7,7 @@ Enmienda `docs/incidents/AMENDMENT_HOLDOUT-A5_2026-11-17.md`; primer uso `tools/
   diferencia(...)         celda − control con bootstrap por sesión (comparten sesiones y a veces eventos)
   calibrar_por_sesion     criterio de M1 contra ticks (`papel_m1_20261115/VALIDACION.md`, el de `atras_m1`)
   bh(ps, q)               Benjamini–Hochberg
+  exigir_sorteos(n, m, q) frena una prueba por azar cuyo p mínimo no alcanza la vara de la corrección
 Los eventos (sin retornos) se calculan de corrido en toda la ventana; los desenlaces de HOLDOUT/EMBARGO sólo con la apertura
 registrada (`holdout_ventanas.registrar_apertura`) y la reserva de LORD++.
 """
@@ -60,6 +61,12 @@ def diferencia(ses_a, r_a, ses_b, r_b, B: int = 2000, seed: int = 7):
 def bh(ps, q: float):
     from edgelab.research.banco_eventos import bh as _bh
     return _bh(list(ps), q)
+
+
+def exigir_sorteos(sorteos: int, pruebas: int, q: float) -> None:
+    """El p mínimo de una prueba por azar es 1/(sorteos+1): si es mayor que q/pruebas, un hallazgo único no puede pasar la corrección por bueno que sea."""
+    if 1 / (sorteos + 1) > q / pruebas:
+        raise ValueError(f"faltan sorteos: con {sorteos} el p mínimo es {1 / (sorteos + 1):.5f} y la corrección sobre {pruebas} pruebas pide {q / pruebas:.5f}; hacen falta {int(np.ceil(pruebas / q)) - 1} o más")
 
 
 def calibrar_por_sesion(t: dict, m: dict) -> dict:

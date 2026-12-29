@@ -34,7 +34,7 @@ Son pocas y evitan casi todos los falsos positivos:
 1. **Nada de futuro:** cada decisión usa sólo velas ya cerradas y datos ya publicados a esa hora. También la lista de activos: se arma con el mes anterior, y el que sale de ella en el mes medido se mide igual.
 2. **Sellado:** `edgelab/holdout.py` manda. Desde `2026-10-01` no se lee nada; HOLDOUT y REP no se miran al explorar; sus precios entran sólo como pasado del indicador (`senales.cargar_con_pasado`).
 3. **Costos reales:** bruto y neto juntos, sólo con `edgelab/costos.py`.
-4. **Contra qué se compara:** siempre un placebo o control con la misma exposición.
+4. **Contra qué se compara:** siempre un placebo o control con la misma exposición. Si se sortea y después se corrige por cantidad de pruebas, `a5.exigir_sorteos`: con pocos sorteos nada puede pasar.
 5. **Contar lo que se miró:** el mejor de 200 no se presenta como si fuera el único.
 6. **Confirmar en datos que no eligieron la regla**, con `Pregunta 1` (¿gana neto?) y `Pregunta 2` (¿de dónde sale?).
 
