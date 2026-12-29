@@ -20,11 +20,15 @@ def salto(rz): return (np.abs(np.log(rz)) > .35) & (np.abs(np.maximum(rz, 1 / rz
 
 
 def dos_meses(car, y, m):
-    """Mes anterior y mes medido pegados, por acción. `mio`: días del mes medido."""
-    a, b = abrir(car, *B.anterior(y, m)), abrir(car, y, m); tk = np.unique(np.r_[a["tk"], b["tk"]]); n1, n = len(a["ses"]), len(a["ses"]) + len(b["ses"]); E = {}
+    """Mes anterior y mes medido pegados, por acción, más la primera sesión del mes siguiente si también es DESC (salida de lo que se compra el último día). `mio`: días del mes medido."""
+    p = [abrir(car, *B.anterior(y, m)), abrir(car, y, m)]; sig = (y + 1, 1) if m == 12 else (y, m + 1)
+    if sig in B.meses_desc(): z = abrir(car, *sig); p.append({k: (v[:, :1] if k in "OCX" else v[:1] if k == "ses" else v) for k, v in z.items()})
+    tk = np.unique(np.concatenate([z["tk"] for z in p])); L = [len(z["ses"]) for z in p]; n = sum(L); E = {}
     for k in ("O", "C", "X"):
-        Z = np.full((len(tk), n, a[k].shape[2]), np.nan, "f4"); Z[np.searchsorted(tk, a["tk"]), :n1] = a[k]; Z[np.searchsorted(tk, b["tk"]), n1:] = b[k]; E[k] = Z.astype("f8")
-    return E["O"], E["C"], E["X"], tk, np.r_[a["ses"], b["ses"]], np.arange(n) >= n1
+        Z = np.full((len(tk), n, p[0][k].shape[2]), np.nan, "f4"); d = 0
+        for z, q in zip(p, L): Z[np.searchsorted(tk, z["tk"]), d:d + q] = z[k]; d += q
+        E[k] = Z.astype("f8")
+    dia = np.arange(n); return E["O"], E["C"], E["X"], tk, np.concatenate([z["ses"] for z in p]), (dia >= L[0]) & (dia < L[0] + L[1])
 
 
 def largo(car, y, m, desde, quien):
@@ -40,7 +44,7 @@ def largo(car, y, m, desde, quien):
 
 
 def mes(arg):
-    car, y, m, E, SES = arg; O, C, X, tk, ses, mio = dos_meses(car, y, m); F = []; N, nd = len(tk), len(ses); n1 = int((~mio).sum()); ix = {t: i for i, t in enumerate(tk)}; spy = ix["SPY"]
+    car, y, m, E, SES = arg; O, C, X, tk, ses, mio = dos_meses(car, y, m); F = []; N, nd = len(tk), len(ses); n1 = int(mio.argmax()); ix = {t: i for i, t in enumerate(tk)}; spy = ix["SPY"]
     cl = X[..., 2]; pc = np.c_[np.full(N, np.nan), pd.DataFrame(cl).ffill(axis=1, limit=3).to_numpy()[:, :-1]]; dol = pd.DataFrame(np.nan_to_num(X[..., 3]).T).rolling(20, min_periods=1).mean().shift(1).to_numpy().T; nh = pd.DataFrame(np.isfinite(cl).T).rolling(20, min_periods=1).sum().shift(1).to_numpy().T
     dol = dol * np.minimum(np.arange(nd), 20)[None] / np.maximum(nh, 1); etf = np.array([t in E["etf"] or t in VIEJOS or bool(PRUEBA.match(t)) for t in tk]); sp = salto(O[:, :, 0] / pc); bien = (pc >= 5) & (nh >= 5) & ~etf[:, None] & ~sp; med = bien & (dol >= 5e6)
     tot = np.nansum(X[:, :n1, 3], 1); pre = np.nanmedian(X[:, :n1, 2], 1); orden = [i for i in np.argsort(-tot) if not etf[i] and pre[i] > 5][:200]; top = np.zeros(N, bool); top[orden] = True; top200 = np.array(orden); gr = top[:, None] & np.isfinite(pc) & ~sp
@@ -87,8 +91,8 @@ def mes(arg):
             i, l = extremos(R[:, j[-1]] if len(j) else np.full(len(top200), np.nan), d, n, g)
             if i is not None: op(regla, clase, i, d, l, 15, 385)
     if m in (11, 12, 1):                                                  # ganadoras y perdedoras del año, hasta el cierre de la víspera
-        if m in (11, 12): R, sr = largo(car, y, m, (y - 1, 12), tk[top200]); dd = [d for d in propio[1:] if (m == 11 or ses[d] % 100 >= 10)]; por_ranking("10 PERDEDORAS_DE_DICIEMBRE", int(m == 12), R, sr, dd, 20, 1)
-        elif (y - 2, 12) >= (2003, 9): R, sr = largo(car, y - 1, 12, (y - 2, 12), tk[top200]); por_ranking("11 REBOTE_DE_ENERO", 1, R, sr, propio[:5], 20, -1); por_ranking("11 REBOTE_DE_ENERO", 0, R, sr, propio[10:15], 20, -1)
+        if m in (11, 12) and y >= 2004: R, sr = largo(car, y, m, (y - 1, 12), tk[top200]); dd = [d for d in propio[1:] if (m == 11 or ses[d] % 100 >= 10)]; por_ranking("10 PERDEDORAS_DE_DICIEMBRE", int(m == 12), R, sr, dd, 20, 1)
+        elif m == 1 and (y - 2, 12) >= (2003, 9): R, sr = largo(car, y - 1, 12, (y - 2, 12), tk[top200]); por_ranking("11 REBOTE_DE_ENERO", 1, R, sr, propio[:5], 20, -1); por_ranking("11 REBOTE_DE_ENERO", 0, R, sr, propio[10:15], 20, -1)
     a = (y, m)
     for _ in range(3): a = B.anterior(*a)
     if a >= (2003, 9): R, sr = largo(car, y, m, a, tk[top200]); por_ranking("12 VIDRIERA", int(m % 3 == 0), R, sr, propio[-1:], 20, 1)
@@ -118,7 +122,7 @@ def mes(arg):
             if k > 0: x = C[top200, d, J[330]] / cl[top200, k - 1] - 1; x[sp[top200, k:d + 1].any(1)] = np.nan; i, l = extremos(x, d, 10, -1); i is None or op("18 VIERNES_GANADORAS", int(ds[d] == 4), i, d, l, 330, 385)
     ayer_min = np.c_[np.full(N, np.nan), (X[..., 1] / pc)[:, :-1]]; i, d = np.nonzero(bien & (dol >= 1e7) & (ayer_min <= .9) & (ayer_min > .3) & ~np.c_[np.zeros((N, 1), bool), sp[:, :-1]] & mio[None]); op("19 SIN_VENTA_CORTA", int((y, m) >= (2011, 3)), i, d, 1, 15, 385)
     reb = {int(ses[d]) for d in propio if (fecha[d].dayofweek == 4 and fecha[d].month % 3 == 0 and 15 <= fecha[d].day <= 21) or (fecha[d].month == 6 and fecha[d].dayofweek == 4 and fecha[d].day >= 24) or d == propio[-1]}
-    for d in propio[:-1]:
+    for d in propio[propio + 1 < nd]:
         for c, (h0, h1) in ((1, (380, 389)), (0, (270, 279))):
             x = C[top200, d, J[h1]] / O[top200, d, J[h0]] - 1; x[sp[top200, d + 1]] = np.nan; i, l = extremos(x, d, 20, -1)
             if i is None: continue
@@ -135,11 +139,11 @@ def eventos(ruta):
 
 
 def main():
-    car = Path(sys.argv[1]); E, SES = eventos(sys.argv[2])
+    car = Path(sys.argv[1]); E, SES = eventos(sys.argv[2]); (car / "ops.pkl").unlink(missing_ok=True)              # si falla, la tabla no puede leer una corrida vieja
     M = [x for x in B.meses_desc() if (car / f"d_{x[0]}{x[1]:02d}.npz").exists() and (car / f"d_{B.anterior(*x)[0]}{B.anterior(*x)[1]:02d}.npz").exists()]
     if len(sys.argv) > 3: M = M[:: int(sys.argv[3])]
     with ProcessPoolExecutor(3) as p: T = pd.concat(p.map(mes, [(car, y, m, E, SES) for y, m in M]), ignore_index=True)
-    T.to_pickle(car / "ops.pkl"); print(len(M), "meses", len(T), "operaciones")
+    assert len(sys.argv) > 3 or len(np.unique(T.fecha // 100)) == len(B.meses_desc()), "faltan meses"; T.to_pickle(car / "ops.pkl"); print(len(M), "meses", len(T), "operaciones")
 
 
 if __name__ == "__main__": main()

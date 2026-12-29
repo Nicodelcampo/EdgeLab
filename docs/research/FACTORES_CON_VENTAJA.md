@@ -2100,7 +2100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (356)
+## NO_REPETIR (357)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2134,6 +2134,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GDX y GDXJ, DESC 2008-2026
   - Siguiente: No seguir puliendo. Las listas de activos se arman sólo con el mes anterior
   - Evidencia: `docs/research/amplitud_gigantes_20261229/EXPLORACION.md`
+- **Flujo obligado con fecha u hora pública, acción por acción (dividendos, bloqueo, S&P 500, impuestos, vidriera, opciones del viernes, misma media hora, últimos diez minutos)** (`F-FLUJO-OBLIGADO-POR-ACCION-VALE-LO-QUE-CUESTA`, 2026-12-29, flujos_por_accion_20261229)
+  - Efecto: 26 ideas en 29 reglas, ninguna pasa. Reales pero del tamaño del costo: primera y última media hora +3,8 pb t 10,1 contra 5,8; últimos diez minutos +5,8 t 7,0 contra 5,8. Fechas conocidas: nada
+  - Dónde: Acciones de EE.UU. por minuto 2003-10 a 2026-03 e índices, divisas, crudo y bonos; sólo DESC
+  - Siguiente: No repetir ni combinar; buscar hechos del día que sorprenden y duran horas
+  - Evidencia: `docs/research/flujos_por_accion_20261229/EXPLORACION.md`, `docs/research/flujos_por_accion_20261229/TABLA.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
@@ -3885,7 +3890,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (29)
+## SIN_FACTOR (30)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -3894,6 +3899,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: GDX y GDXJ, DESC 2009-2026
   - Siguiente: Cerrado: ver F-MINERAS-DE-ORO-BAJAR-COSTO-NO-ALCANZA
   - Evidencia: `docs/research/amplitud_gigantes_20261229/EXPLORACION.md`
+- **Último día del mes: vender las 20 que más subieron en el trimestre y comprar las 20 que más cayeron, 09:45 a 15:55** (`F-FIN-DE-MES-DEVUELVE-EL-TRIMESTRE`, 2026-12-29, flujos_por_accion_20261229)
+  - Efecto: Neto +13,0 pb t 2,5 en 157 días, +23 desde 2020; signo visto después de medir, 14 de 24 años a favor y +0,9 sin los 10 mejores días
+  - Dónde: 200 acciones más operadas de EE.UU., DESC
+  - Siguiente: Un día por mes: no alcanza para prop. Mirar sólo si se arma una canasta de fin de mes
+  - Evidencia: `docs/research/flujos_por_accion_20261229/INDAGAR.csv`
 - **Contra el flujo obligado (gamma, ETF y charm) del cierre de ayer, de 18:05 a 15:55** (`F-FLUJO-OBLIGADO-SE-DEVUELVE-ES-PANICO`, 2026-12-28, Claude)
   - Efecto: Neto +0,020 rangos, +0,045 desde 2018 (t 1,4), 4 de 4 mercados. Día grande con flujo +0,094 bruto, sin él −0,037 (p 0,017). Con miedo: +0,142 en días de PANICO, +0,008 afuera
   - Dónde: ES, NQ, RTY, YM
