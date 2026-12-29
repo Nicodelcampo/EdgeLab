@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1127 scripts.
+1128 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -411,6 +411,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/evaluar_tercer_frente_k27.py` | Evaluador de preparación K27 del 3er Frente Ortogonal (`Macro_MVC` vs `MetaSimu ETFs/Futuros D1`) + Sintesis Multi-Frente. |
 | `tools/evaluar_u1_cruzado_traslado.py` | Evaluación de U1-CRUZADO trasladado (US500 → ES, USA30 → YM) sobre el TERMINAL sellado, según su pre-registro. |
 | `tools/eventos_desde_noticias.py` | Genera `edgelab/research/eventos_datos.py` desde el calendario canónico de noticias (`edgelab/noticias.py`, |
+| `tools/evidencia.py` | Catálogo de evidencia publicada. Sólo metadatos de Git, nunca series ni operaciones. |
 | `tools/evx.py` | EVX: cruces EMA × VWAP de sesión. Etapas E0 (censo) y E1 (información, sin P&L). |
 | `tools/exec_qi.py` | EXEC-QI: costo de entrar pasivo vs agresivo, condicionado al desequilibrio del libro (QI). |
 | `tools/exec_qi_nt8_compare.py` | EXEC-QI, validación de fills: lee los CSV de EdgeLabExecQIProbe (NT8) y compara. |

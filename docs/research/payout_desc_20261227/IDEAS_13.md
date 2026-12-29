@@ -1,0 +1,4 @@
+# Tensión de opciones y reversión de inventario
+Estado: EXPLORACION. Sólo DESC. La reversión de la apertura frente al movimiento nocturno podría prolongarse si quienes quedaron atrapados tienen que deshacer riesgo bajo tensión específica del activo. El precio de las opciones es un proxy indirecto.
+
+Usar las tres reglas revierte de OPERACIONES6, sin variar entradas ni costos. Cierres de la sesión NYSE anterior y de la anterior a ésta, ambas DESC. Desde enero de 2020 hasta septiembre de 2026. Un voto por operación, separar mercados. Misma muestra para cuatro filtros por mercado. VIX mayor a 22 como referencia heredada, VIX9D mayor al VIX, subida del indicador propio y subida relativa al VIX por cociente. RVX para RTY, GVZ para GC, VXD para YM. Comparar con las operaciones descartadas, costo adverso y tasa en 46 meses. No proponer para validación si queda por debajo de frecuencia. Inventariar las demás series sin buscar combinaciones.

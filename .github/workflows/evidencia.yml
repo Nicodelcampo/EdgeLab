@@ -1,0 +1,23 @@
+name: Evidencia entre ramas
+on:
+  push:
+    paths: ['docs/**', 'tools/evidencia.py', '.github/workflows/evidencia.yml']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * *'
+permissions:
+  contents: read
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            docs/evidencia
+      - run: python3 tools/evidencia.py
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tools/evidencia.py --remoto

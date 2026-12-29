@@ -1,0 +1,4 @@
+# Sensibilidad al origen del perfil
+Estado: EXPLORACION. Sólo DESC y exclusión K68. Mismo mecanismo de posiciones atrapadas de la tanda 11. Si el flujo depende del nivel negociado, un ajuste pequeño del origen debería conservar al menos el sentido medio.
+
+Mover los 15 bordes internos en −0,25 y +0,25 anchos conservando extremos, masa y media. Mantener las tres ramas de la tanda 11 hacia el máximo. A es vacío con frente desde la media, contacto profundo o cruce y mañana direccional. B y C son volumen de 0,50 a menos de 0,75 con pared, primer intento resuelto y mañana direccional o lateral respectivamente. Sentidos esperados +, − y +. Recalcular desde cero. Comparar coincidencia exacta de mercado, fecha, minuto, lado y rama, y resultados sin las fechas originales. Comparar también la clasificación de densidad al cierre original sin requerir que siga siendo entrada. Sin seleccionar un nuevo origen.

@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeLab · Volatilidad y cobros</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;color:#133145;font:16px/1.5 system-ui;margin:0}main{max-width:1240px;margin:auto;padding:3vw}header,section{background:white;padding:clamp(16px,3vw,34px);border-radius:16px;margin-bottom:20px}header{background:#103348;color:#fff}h1,h2{line-height:1.12;margin:.4em 0}h1{font-size:clamp(27px,4vw,50px);letter-spacing:-.03em}p{max-width:85ch}small{color:#87e1ce;letter-spacing:.1em;font-weight:700}label{display:inline-grid;margin:0 12px 14px 0;font-size:14px;color:#34566b}select{font:inherit;background:white;color:#163d53;border:1px solid #9cb4be;padding:8px;border-radius:6px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #dae4e7}th{background:#e0efef;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tr:hover{background:#f2f8f9}.pos{color:#006d59}.neg{color:#a63d28}.scroll{overflow:auto;max-height:570px}strong{color:#00715a}.note{color:#506a7b;font-size:14px}.bar{display:inline-block;background:#159384;height:9px;margin-right:8px;border-radius:2px}
+</style>
+<main><header><small>EDGELAB · DESC · TANDA 14</small><h1>Volatilidad y primer cobro</h1>
+<p>14 futuros, 405 comparaciones por período. Ninguna superó la corrección por pruebas múltiples al 10 %. Simulación histórica sin validación externa.</p></header>
+<section><h2>Probabilidad de al menos un cobro</h2>
+<p>La base incluye ORB_NQ, TERCER_VIERNES, BCE_SIGUE y TESTIMONIO. El cierre sigue al Nasdaq desde las 15:02 si está libre. El trío opera la reversión matinal en oro, Russell y Dow.</p>
+<label>Plan<select id="firma"><option value="Flex50_50">Lucid Flex 50K · 50 %</option><option value="Flex50_40">Lucid Flex 50K · 40 %</option><option value="FTMO_Growth">FTMO Futures Growth 50K</option></select></label>
+<label>Media retenida<select id="ret"><option value="0.5">50 %</option><option value="0.3">30 %</option></select></label>
+<label>Ruedas<select id="h"><option>90</option><option>42</option></select></label>
+<div class="scroll"><table><thead><tr><th>Adición a la base</th><th>MNQ cierre</th><th>Cobro</th><th>Caja media</th><th>Mediana</th><th>Caja negativa</th><th>Cuentas perdidas¹</th></tr></thead><tbody id="planes"></tbody></table></div>
+<p class="note">¹ Media por trayectoria. USD 500 para cuotas, una cuenta a la vez, 8.000 simulaciones por escenario. La base retiene parte de la media neta positiva y las adiciones parte del bruto positivo antes de restar costos. Planes del repositorio. Verificar vigencia antes de cualquier uso real.</p></section>
+<section><h2>Variantes por mercado</h2><p>Las operaciones se miden con un contrato. La matriz incluye todas las señales elegibles antes de descontar solapamientos con la base.</p>
+<div id="filtros"></div><strong id="cantidad"></strong>
+<div class="scroll"><table><thead><tr><th>Mercado</th><th>Regla</th><th>Filtro</th><th>N</th><th>Ops/mes</th><th>Bruto</th><th>Neto</th><th>Adverso</th><th>Demora</th><th>Opuesto</th><th>Saldo sin 5</th><th>t mes</th><th>q</th></tr></thead><tbody id="datos"></tbody></table></div>
+<p class="note">USD por operación salvo saldo acumulado sin las cinco mejores fechas. Demora de un minuto. Opuesto invierte el sentido. Alto indica VIX &gt; 22, curva indica VIX9D &gt; VIX, unión admite cualquiera y ambos exige los dos. Apertura agrupa reversión y continuación. Dos turnos agrupa reversión y cierre. Los grupos se solapan. Los contratos de divisas, tasas y gas son estándar. El resto usa equivalentes micro.</p></section></main>
+<script>
+const m=/*MATRIZ*/, s=/*PLANES*/, el=k=>document.getElementById(k), num=x=>x==null?'—':x.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>num(x*100)+' %',cell=x=>'<td class="'+(x>0?'pos':'neg')+'">'+num(x)+'</td>'
+const nombres={base:'Base sola',cierre_libre:'Cierre',juntos:'Trío + cierre',juntos_venta:'Trío + cierre vendedor'}
+for(let [k,l,v] of [['epoca','Período','reciente'],['grupo','Mercado',''],['regla','Regla','cierre'],['filtro','Filtro','union']]){
+ let opciones=[...new Set(m.map(a=>a[k]))].sort()
+ if(k!='epoca')opciones.unshift('')
+ el('filtros').insertAdjacentHTML('beforeend','<label>'+l+'<select id="'+k+'">'+opciones.map(o=>'<option value="'+o+'">'+({previa:'2012–2019',reciente:'2020–sep 2026'}[o]||o||'Todos')+'</option>').join('')+'</select></label>')
+ el(k).value=v
+}
+function render(){
+ el('planes').innerHTML=s.filter(a=>['firma','ret','h'].every(k=>a[k]==el(k).value)).map(a=>'<tr><td>'+nombres[a.grupo]+'</td><td>'+a.tam+'</td><td><span class="bar" style="width:'+a.cobro*360+'px"></span>'+pct(a.cobro)+'</td>'+cell(a.caja)+cell(a.mediana)+'<td>'+pct(a.pierde)+'</td><td>'+num(a.quemadas)+'</td></tr>').join('')
+ let d=m.filter(a=>['epoca','grupo','regla','filtro'].every(k=>!el(k).value||el(k).value===a[k])).sort((a,b)=>b.t-a.t)
+ el('cantidad').textContent=d.length+' resultados ordenados por t mensual'
+ el('datos').innerHTML=d.map(a=>'<tr><td>'+a.grupo+'</td><td>'+a.regla+'</td><td>'+a.filtro+'</td><td>'+a.n+'</td><td>'+num(a.mes)+'</td>'+['bruto','neto','estres','demora','opuesto','sin5','t'].map(k=>cell(a[k])).join('')+'<td>'+num(a.q)+'</td></tr>').join('')
+}
+document.querySelectorAll('select').forEach(a=>a.onchange=render);render()
+</script></html>
