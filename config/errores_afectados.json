@@ -175,5 +175,16 @@
    "CAIDA_FUERTE 0,67 (leyó REP) conserva el 99,7 % de los días y PANICO (leyó REP y HOLDOUT) el 100 %: sus lecturas quedan como están"
   ],
   "resuelto": "2026-12-29: cierre16_previo y retorno16 en edgelab/sdk/senales.py; `python -m edgelab revisar` rechaza cualquier señal que cambie al desplazar el ajuste; tests/test_traslado.py reproduce el error"
+ },
+ "K76": {
+  "fecha": "2026-12-29",
+  "que": "reloj corrido 672 minutos (11 h 12 min) en los futuros M1 de NT8, del 2020-10-18 10:48 al 2020-10-23 09:48 UTC: la madrugada figuraba como la rueda de Nueva York. Lo encontró Codex; se confirmó contra S&P 500 y Nikkei de Dukascopy",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Cinco ruedas de DESC. En T, ORB_NQ y RUPTURA_PREVIA son 6 operaciones de 4.844 (−0,19 rangos sobre 147): ninguna conclusión cambia y no se remide",
+   "Los scripts que leen el parquet sin leer_m1nt8 siguen con la semana corrida: usar leer_m1nt8 o sacar esas cinco ruedas"
+  ],
+  "resuelto": "2026-12-29: enderezar_reloj en edgelab/research/m1_intradia.py, que usa leer_m1nt8; tests/test_reloj_nt8.py lo reproduce y revisa las ruedas de los datos locales"
  }
 }

@@ -49,6 +49,14 @@ def leer_m1(path) -> pd.DataFrame:
                              v=D.volume.to_numpy(float) if "volume" in D else np.ones(len(D))), index=t)
 
 
+def enderezar_reloj(t: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """K76: del 2020-10-18 10:48 al 2020-10-23 09:48 UTC, NT8 exportó todos los futuros 672 minutos antes de su hora (contrastado con USA500 de Dukascopy).
+    Se reconoce porque ese viernes casi no hay velas después de las 12:00 UTC (NKD trae una suelta): si algún día se vuelve a exportar bien, no toca nada."""
+    a, b, c, d = (pd.Timestamp(x) for x in ("2020-10-18 10:00", "2020-10-23 09:49", "2020-10-23 12:00", "2020-10-23 21:30"))
+    q = (t >= a) & (t < b)
+    return t if not q.any() or ((t >= c) & (t < d)).sum() > 10 else t.where(~q, t + pd.Timedelta(minutes=672))
+
+
 def leer_m1nt8(path) -> pd.DataFrame:
     """M1 REAL de futuros de NT8 (`edgelab-nt8-m1-futuros`, índice = apertura de la vela en UTC) → índice en hora de NY sin zona, como
     `leer_m1`. Corta en la frontera del holdout (nunca devuelve velas desde su apertura)."""
@@ -56,6 +64,7 @@ def leer_m1nt8(path) -> pd.DataFrame:
     D = pd.read_parquet(path)
     t = pd.DatetimeIndex(D.index if "datetime" not in D else D["datetime"]).astype("datetime64[ns]")
     ok = t.asi8 < HOLDOUT_APERTURA_UTC_NS; D, t = D[ok], t[ok]
+    t = enderezar_reloj(t); uno = ~t.duplicated(); D, t = D[uno], t[uno]
     ny = t.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
     return pd.DataFrame(dict(o=D.open.to_numpy(float), h=D.high.to_numpy(float), l=D.low.to_numpy(float), c=D.close.to_numpy(float),
                              v=D.volume.to_numpy(float)), index=ny)

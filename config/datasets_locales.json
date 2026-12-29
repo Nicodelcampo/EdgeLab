@@ -27,7 +27,7 @@
       "corte_temporal": "< 2026-10-01",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_nt8",
-      "notas": "Futuros CME M1 sin ajustar UTC; requiere exclusión de empalme roll_nt8 (K68). Cada vela lleva la hora de INICIO (09:30 trae el volumen de la apertura): no restar un minuto.",
+      "notas": "Futuros CME M1 sin ajustar UTC; requiere exclusión de empalme roll_nt8 (K68). Cada vela lleva la hora de INICIO (09:30 trae el volumen de la apertura): no restar un minuto. K76: del 19 al 23 de octubre de 2020 el archivo trae todos los futuros 11 h 12 min antes de su hora; leer_m1nt8 lo corrige, leer el parquet directo no.",
       "kaggle": "nicolasbuttaro/edgelab-nt8-m1-futuros"
     },
     {

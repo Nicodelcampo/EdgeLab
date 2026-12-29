@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (136)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
+  - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
+  - Dónde: M1 futuros, tandas 17 a 19
+  - Siguiente: Separar calendario de empalmes de CL y presión energética. Sin nominar.
+  - Evidencia: `docs/research/payout_desc_20261227/SENSORES_DESC.md`, `docs/research/payout_desc_20261227/CELDAS17.csv`, `docs/research/payout_desc_20261227/CELDAS18.csv`, `docs/research/payout_desc_20261227/ATRIBUCION19.csv`
+- **Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %** (`F-ES-VETO-ENERGIA-23`, 2026-12-29, humano)
+  - Efecto: DESC desde 2020, 563 operaciones a +10,56 USD netos por MES. Antes de 2020 −5,86. Caja simulada a 90 ruedas negativa a media ventaja de 1 a 4 micros.
+  - Dónde: ES 10:32 a 12:32 NY, M1, selección posterior
+  - Siguiente: Sólo papel. Verificar ejecución MES y contratos reales de CL, luego aporte marginal.
+  - Evidencia: `docs/research/payout_desc_20261227/ENERGIA_DESC.md`, `docs/research/payout_desc_20261227/VETO23.csv`, `docs/research/payout_desc_20261227/TAMANO23.csv`
 - **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
   - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
   - Dónde: NQ y ES, DESC 2006-2026
@@ -690,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (143)
+## PALANCA_DE_DISENO (144)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -829,6 +839,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 17 reglas; DESC
   - Siguiente: Usarlo sólo como forma de repartir el riesgo en ORB_NQ y Som
   - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/SUMAR.csv`
+- **Cinco lecciones del diagnóstico forense de U1-CRUZADO (< 2026-10-01) sobre por qué sobrevivió causalmente frente a grillas masivas (U1-B / áreas adaptadas)** (`F-U1-LECCION-SENSOR-Y-SIMPLICIDAD`, 2026-12-27, Antigravity)
+  - Efecto: Con causal=True (tras corregir lookahead en areas_expansion.disparos): DESC ago-25→mar-26 64 ops +4,4 pts/op, REP abr→sep-26 109 ops +15,6 pts/op (p 0,026), mientras que U1-B (11,9M celdas) dio −0,18 y F-AREAS-LUXIMB-ADAPTADAS 1/228 positivas. Diferenciales clave: (1) sensor mid-quote (bid+ask)/2 de Dukascopy filtra rebote bid-ask del Last en CME; (2) sólo 4 parámetros geométricos desnudos (N>=3, W=40, A/H>=8, x=0,25, tope 3×) sin sub-filtros sobreajustados; (3) Bruto/Costo > 10× (TP mediano 36–44 pts vs ~1,55–1,98 pts); (4) W=40 fijo comprime de ~0,31% (2023) a ~0,14% (2025–26) actuando como filtro implícito de régimen; (5) reversión RTH (09:00–14:00 NY) entrega correlación −0,09 con ORB_NQ y 0,01 con T
+  - Dónde: Diseño de nuevas familias intradía en futuros e índices (evidencia sólo < 2026-10-01)
+  - Siguiente: Antes de lanzar una búsqueda intradía nueva: validar sensor (mid-quote vs Last), limitar a <= 4 parámetros estructurales con motivo, exigir B/C >= 3×, revisar escala fija vs relativa y verificar decorrelación frente a rupturas 09:30
+  - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_minuto_y_flujo60s_20261227/RESULTADOS.json`, `docs/research/HALLAZGO_LOOKAHEAD_DISPAROS_U1_20261102.md`, `docs/research/u1_cruzado_en_prop_20261227/EXPLORACION.md`
 - **La volatilidad del propio mercado separa mejor que el VIX dónde un patrón horario se repite y paga el costo** (`F-VOLATILIDAD-PROPIA-ORDENA-EL-MAPA`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC, 7.680 celdas: correlación entre años impares y pares 0,34 con volatilidad propia alta contra 0,08 a 0,16 en los otros regímenes; netas positivas 32 % contra 4 % con volatilidad baja. Elegir las 15 mejores no alcanza por sí solo.
   - Dónde: 13 futuros en 5 grupos
@@ -1480,7 +1495,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (126)
+## EN_SEGUIMIENTO (129)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1489,6 +1504,21 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
   - Siguiente: No operar ni gastar REP; no comprar VIX por minuto para esto
   - Evidencia: `docs/research/vix_2020_2022_20261229/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/TABLA.csv`
+- **Evitar compras de NQ rezagado frente a ES al cierre en la campaña payout_desc_20261227** (`F-PAYOUT-DESC-CIERRE-NQ-RELATIVO`, 2026-12-29, humano)
+  - Efecto: Sólo DESC, selección posterior. 184 operaciones, 4 al mes, USD 29,25 netos por operación. Con el trío y la base, 20,06 % de cobros y caja media de −USD 12,34 a 90 ruedas a mitad de ventaja.
+  - Dónde: NQ al cierre, Lucid Flex 50K simulada
+  - Siguiente: Papel. Verificar reloj y aporte incremental con costos adversos. Reservar REP, HOLDOUT y terminal.
+  - Evidencia: `docs/research/payout_desc_20261227/PRESION_DESC.md`, `docs/research/payout_desc_20261227/EXPLORACION.md`
+- **Presión de ES en MNQ con veto de CL por rango relativo** (`F-CL-ES-MNQ-24`, 2026-12-29, humano)
+  - Efecto: DESC 579 operaciones +11,99 USD desde 2020. Antes −6,03. Sólo 89 operaciones exclusivas de MNQ, −5,49. No agregar a ES.
+  - Dónde: Índices de futuros en DESC
+  - Siguiente: Evitar solapamiento con ES. Verificar con flujo firmado antes de diseñar entradas.
+  - Evidencia: `docs/research/payout_desc_20261227/EXTERNOS_DESC.md`, `docs/research/payout_desc_20261227/VETOS24.csv`
+- **VIX confirmando la ruptura de apertura del Nasdaq: ¿separa de verdad?** (`F-VIX-M1-CONFIRMA-APERTURA-SIN-DIFERENCIA`, 2026-12-29, integracion_codex_20261229)
+  - Efecto: Con las cifras de Codex la diferencia entre confirmar (+0,0658, t 2,31) y contradecir (+0,0295, t 0,83) es +0,036 con t cercano a 0,8: no se distingue del azar. En ORB_NQ el VIX a favor no separa ni desde octubre de 2022 (−0,003) ni en 2020-2022 (−0,024)
+  - Dónde: NQ, DESC 2020-02 a 2026-09
+  - Siguiente: No filtrar ORB_NQ con el VIX ni pre-registrar esta prueba
+  - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/EXPLORACION.md`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
@@ -2115,7 +2145,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (366)
+## NO_REPETIR (371)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2199,6 +2229,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ en DESC, 2020-02 a 2022-10, con VIXY cada 5 minutos
   - Siguiente: No filtrar T ni ORB_NQ con el VIX del día
   - Evidencia: `docs/research/vix_2020_2022_20261229/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/TABLA.csv`
+- **Unanimidad de presión, precio y volumen débiles o absorción en extremo** (`F-VOTOS-LOCALES-Y-ABSORCION-17`, 2026-12-29, humano)
+  - Efecto: DESC 2020–26. Votos locales −5,70 USD por entrada y absorción −9,23. Sólo 13 de 42 señales mantuvieron el signo bruto.
+  - Dónde: M1 futuros, tandas 17 a 19
+  - Siguiente: Evitar la misma combinación de votos del mismo activo.
+  - Evidencia: `docs/research/payout_desc_20261227/SENSORES_DESC.md`, `docs/research/payout_desc_20261227/CELDAS17.csv`, `docs/research/payout_desc_20261227/CELDAS18.csv`, `docs/research/payout_desc_20261227/ATRIBUCION19.csv`
+- **Usar presión M1 del índice vecino para anticipar cruce de vacíos** (`F-VACIO-APOYO-EXTERNO-26`, 2026-12-29, humano)
+  - Efecto: Interacción +3,66 puntos desde 2020 y −2,19 por precio típico. RTY firmado coincide 56,3 % con la aproximación.
+  - Dónde: Índices de futuros en DESC
+  - Siguiente: Evitar solapamiento con ES. Verificar con flujo firmado antes de diseñar entradas.
+  - Evidencia: `docs/research/payout_desc_20261227/EXTERNOS_DESC.md`, `docs/research/payout_desc_20261227/CRUCES26.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
@@ -2524,6 +2564,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Índices, 16 reglas
   - Siguiente: No usar gamma como filtro; mirar siempre por época
   - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
+- **F2 descompresión tras pico de VOLIDX_M1 (+2,5%/+4% que retrocede 50%) → largo índices, y F1 fade de apertura cuando VOLIDX_M1 contradice el movimiento (09:45/10:00/10:30 NY)** (`F-VIX-M1-DESCOMP-Y-FADE-NO`, 2026-12-27, Antigravity)
+  - Efecto: DESC A5 2022-10→2026-09 (562 sesiones, costos canónicos): F2 4/4 celdas sin efecto (t −0,63 a +0,31, p 0,264–0,667, todas ex_top5 < 0). F1 09:45 y 10:00 planos/negativos; 10:30 thr=0,20 da +0,0497 ATR (n=126, B/C=4,53, p=0,005, corr_orb −0,081) pero t=1,02, ex_top5 −0,0228 y thr=0,35 gira a −0,0640 (t −0,97)
+  - Dónde: Futuros de índices EE. UU. con VOLIDX_M1 (Dukascopy), DESC 2022-10 → 2026-09
+  - Siguiente: No repetir F2 ni F1 con umbrales similares. REP y HOLDOUT intactos
+  - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_minuto_y_flujo60s_20261227/RESULTADOS.json`
+- **Divergencias y asimetrías de flujo de órdenes en barras de 60 s v2 (F5a trampa precio-delta, F5b desequilibrio opuesto NQ-ES, F5c asimetría de impacto NY en 4 índices)** (`F-FLUJO-60S-DIV-Y-ASIMETRIA-NO`, 2026-12-27, Antigravity)
+  - Efecto: DESC A5 (dataset edgelab-flujo-60s-20261226 v2, costos canónicos): F5a casi sin muestra (n=0 en NQ, n=5–7 en ES); F5b NQ-ES opuesto −0,0257 ATR (n=36, t −2,10, p 0,925); F5c asimetría 30m/60m −0,0387/−0,0399 ATR (n=64, t −1,79/−1,38, p 0,871–0,881)
+  - Dónde: NQ, ES, MNQ, MES, YM, RTY en barras 60 s (sólo tramo 2025–2026 disponible en DESC)
+  - Siguiente: No repetir reglas de scalping/divergencia de 60 s bajo fricción canónica; la fricción y la escasez de eventos matan la señal
+  - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_minuto_y_flujo60s_20261227/RESULTADOS.json`
+- **Salto intradía de VOLIDX_M1 (>= +3% en 30m, 10:00–12:00 NY → 15:55 NY): hipótesis FTQ original (largo refugios, corto cíclicos) y reversión opuesta en 15 futuros M1 (10 hermanos no vistos)** (`F-VIX-M1-SALTO-EXHAUSTION-INTRADIA`, 2026-12-27, Antigravity)
+  - Efecto: DESC A5 2022-10→2026-09 (cero parámetros nuevos, costos canónicos): dirección FTQ original muerta (14/14 celdas Colab neg., t −0,83 a −5,00; 14/15 futuros orig_g < 0). En el lado opuesto (agotamiento/reversión), ZN (+0,0820 bruto, p_placebo 0,015) y ZB (+0,0934 bruto, p_placebo 0,000) muestran agotamiento bruto real, pero sus costos (0,0857/0,0839 ATR) lo consumen entero (B/C 0,96–1,11). Los 10 hermanos no vistos NO replican: UNSEEN_FX_LONG −0,0140 (t −0,36), UNSEEN_CYCLICALS_LONG −0,0144 (t −0,55), UNSEEN_EQUITIES_LONG +0,0242 (t +0,39, similar al drift sin salto nj_rv), ALL_UNSEEN_RISK_ON_LONG +0,0060 (t +0,14), y las 5 canastas caen bajo cero ex_top5 (−0,0169 a −0,0609). 6J (+0,0508, t +1,18) y CL (+0,0476, t +0,89) son los únicos originales que despejan costo, ambos con ex_top5 < 0
+  - Dónde: 15 futuros M1 (ZN, ZB, 6J, GC, CL + 10 no vistos: 6E, 6B, HG, SI, NG, NQ, ES, YM, RTY, EMD) con VOLIDX_M1, DESC
+  - Siguiente: No operar la dirección FTQ ni perseguir 6J/CL sueltos en REP (cherry-picking). Sólo revisitar el agotamiento bruto de ZN/ZB si existiera un proxy de ejecución mucho más barato que el futuro canónico o como timing de salidas existentes, con pre-registro propio
+  - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_minuto_y_flujo60s_20261227/RESULTADOS.json`
 - **Cortar temprano, arrastrar, cubrir o sumar en la ruptura del Nasdaq con contexto** (`F-SALIDAS-RUPTURA-NQ-NO-MEJORAN`, 2026-12-26, MIEDO_BUSQUEDA_20261226)
   - Efecto: DESC desde 2020, 16 salidas contra la de siempre: ninguna mejora por riesgo con claridad. Cerrar a las 11:00 si pierde sube el Sharpe de NQ de 1,73 a 2,00 (t 0,7) pero en ES la caída empeora; sumar a +0,2 ATR gana más por arriesgar más.
   - Dónde: NQ y ES M1

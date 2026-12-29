@@ -1,0 +1,7 @@
+# ¿Se mantiene la presión inversa de CL fuera de los extremos del mes?
+
+Estado: PLAN posterior a 17–19. Sólo DESC. K68: intrasesión. Se mantienen ES, 10:32 NY, salida y costos de la tanda 17. Se amplía sólo el sensor CL, con sus 60 velas completas de 09:30 a 10:29. El parquet continuo carece de identificador de contrato. No se atribuirá un efecto a un vencimiento específico.
+
+Comparar extremos (1–4 y 26 al fin) con centro (5–25) y aislar 5–10 como sensibilidad más alejada del vencimiento. Sin reentrenar ni cambiar signos. Repetir el selector anual congelado en sus años activos, CL inverso solo en las mismas oportunidades y la confirmación fija de NQ contra CL en todos los años disponibles junto a CL solo. Estudiar también CL solo sobre todo ES sin exigir datos de NQ. Contrastar antes de 2020, desde 2020 y la pausa 2023–25. Para el selector los años activos ya se eligieron en la tanda anterior.
+
+En el centro desde 2020 medir para selector y pareja fija el neto, el exceso respecto de redistribuir las mismas entradas y lados dentro de cada mes y franja, y la diferencia de caja por mes frente al crudo solo. Cuatro pruebas principales, exceso e incremento de caja por cada pareja, Holm unilateral. Medir la interacción centro menos extremos por mes. Revisar costo adverso, concentración sin cinco mejores días, frecuencia y estabilidad. No nominar sin ventaja incremental ni operaciones suficientes. Todo es exploratorio.

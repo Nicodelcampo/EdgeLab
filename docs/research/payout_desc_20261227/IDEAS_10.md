@@ -1,0 +1,8 @@
+# Memoria de un nivel y esfuerzo de entrada
+Estado: EXPLORACION. Sólo DESC, K68 heredado de PARED9. Sin órdenes ni análisis económico de muestras pequeñas.
+
+Conservar los 501 eventos separados diez minutos de la tanda 9. Primero distinguir primer evento del mercado y día, primera entrada a otra zona y repeticiones exactas. Una zona es el mismo intervalo del perfil de la mañana en el mismo mercado y sesión. La memoria primaria es el primer evento de esa configuración en esa zona, con diez minutos enteramente observados antes del siguiente. Distinguir atravesó, rechazó sin alcanzar la mitad, rechazó tras alcanzar la mitad, o quedó dentro. Profundidad máxima por cierres antes de la salida, incluido el de entrada. Segunda señal separada por zona como control de repetición. Las visitas adyacentes sin filtro de señal se cuentan aparte.
+
+Medir avance firmado a diez minutos en anchos de zona, cruce, medianas, sensibilidad sin cinco mejores fechas y por época. Un voto por fecha. Esfuerzo de entrada = volumen de tres velas relativo a los quince minutos anteriores dividido por desplazamiento neto absoluto de tres minutos en anchos. Piso de un tick. Comparar esfuerzo de reentrada contra el primer evento, separando volumen y desplazamiento. Hipótesis: con menos esfuerzo resulta más fácil avanzar.
+
+Control de mecanismo sobre todas las zonas interiores. Para cada zona elegir la primera visita adyacente y la primera posterior al menos diez minutos después en el mismo sentido. Comparar mismo antecedente en vacíos con pared y zonas normales con pared dentro de mañanas direccionales hacia POC. No exigir que el primer toque sea ya una señal. Diagnósticos descriptivos, sin optimizar ni consumir validación.

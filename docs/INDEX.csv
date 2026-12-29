@@ -277,6 +277,7 @@ docs/estrategias/TESOROS_FIN_MES.md,docs/estrategias,,"SANA · evidencia: pista 
 docs/estrategias/TESTIMONIO.md,docs/estrategias,,"SANA · evidencia: pista de DESC; REP y HOLDOUT gastados en la canasta de 15, que",0,TESTIMONIO — Comprar el día que el jefe de la Fed declara en el Congreso
 docs/estrategias/YEN_PAGO.md,docs/estrategias,,SANA · evidencia: HOLDOUT casi nada (REP y HOLDOUT ya gastados) (GENERADO por py,0,YEN_PAGO — Comprar yenes después del pago de los importadores
 docs/event_identity_v2.md,docs,,implementado en Python; probe NT8 pendiente de compilación y medición real.,0,EventIdentity v2 — contrato de identidad y procedencia de captura
+docs/evidencia/README.md,docs/evidencia,,,0,EdgeLab · Decisión para la próxima prueba
 docs/execution_simulator_spec.md,docs,,,0,Spec del simulador de ejecución mínimo (CAMP-001)
 docs/external_model_contract.md,docs,2026-07-26,,0,Contrato de features de modelos EXTERNOS pre-entrenados
 docs/forward/FLUJO_SEMANAL.md,docs/forward,,VIGENTE — procedimiento operativo. Es el paso 1 de docs/research/revision_motor_,0,Flujo semanal y mensual del forward (2026-11-30)
@@ -2598,6 +2599,53 @@ docs/research/paridad_imagen_vendedor_20261130/GUIA_EXPORTAR_ORIGINAL.md,docs/re
 docs/research/paridad_imagen_vendedor_20261130/RESULTADO.md,docs/research/paridad_imagen_vendedor_20261130,,RESULTADO — descriptivo. Compara curvas ya medidas contra una imagen publicada: ,0,"PARIDAD-IMAGEN-VENDEDOR: con el backtest arrancando el 2021-09-01 y el tamaño del vendedor, 6 de 14 curvas de FundedSync coinciden con la im"
 docs/research/patas_dias_malos_20261228/EXPLORACION.md,docs/research/patas_dias_malos_20261228,,"EXPLORACION, sólo DESC. Nada confirmado. Plan subido antes de medir: IDEAS.md.",0,"Patas para los días en que T, R, Z y ORB_NQ pierden (2026-12-28)"
 docs/research/patas_dias_malos_20261228/IDEAS.md,docs/research/patas_dias_malos_20261228,,PLAN. Escrito y subido antes de medir. Sólo DESC. Pedido de Nico: patas nuevas p,0,"Patas para los días en que T, R, Z y ORB_NQ pierden (plan, 2026-12-28)"
+docs/research/payout_desc_20261227/CBOE_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION · Tanda 13 · 46 meses DESC entre enero de 2020 y septiembre de 2026.,0,Volatilidad antes de la apertura
+docs/research/payout_desc_20261227/CIERRE_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION · Tanda 15 · Solo DESC · Enero de 2012 a septiembre de 2026.,0,Qué cambió en el cierre del Nasdaq
+docs/research/payout_desc_20261227/COMPLEMENTOS_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Sin órdenes ni nuevas lecturas de validación.,0,Oro y Russell como complementos de la canasta
+docs/research/payout_desc_20261227/DENSIDAD_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Tanda 11 · Seis futuros · DESC de 2008 a septiembre de 2026.,0,Cuándo cambia de signo la segunda visita
+docs/research/payout_desc_20261227/ENERGIA_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION · Tandas 20 a 23 · Sólo DESC. Sin REP, HOLDOUT ni terminal.",0,Cuándo usar el petróleo para filtrar una entrada en el S&P 500
+docs/research/payout_desc_20261227/EXPLORACION.md,docs/research/payout_desc_20261227,,"EXPLORACION. Peso real cero. Trabajo local sobre 7aed5ea43. No se abrió REP, HOL",0,Payout temprano en futuros con datos de descubrimiento
+docs/research/payout_desc_20261227/EXTERNOS_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION · Tandas 24–28 · Sólo DESC. No se abrió REP, HOLDOUT ni terminal.",0,Cuándo conviene descartar una entrada de Nasdaq
+docs/research/payout_desc_20261227/FRECUENCIA_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Seis reglas fijadas en bd830219. Ninguna se nomina.,0,Frecuencia y resultado mensual para cuentas prop
+docs/research/payout_desc_20261227/FUENTES_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Las 19 hipótesis se fijaron en IDEAS_3.md.,0,Nuevas fuentes para la canasta de futuros
+docs/research/payout_desc_20261227/IDEAS.md,docs/research/payout_desc_20261227,,EXPLORACION · Sólo DESC,0,Exploración de complementos a ORB
+docs/research/payout_desc_20261227/IDEAS_10.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC, K68 heredado de PARED9. Sin órdenes ni análisis económic",0,Memoria de un nivel y esfuerzo de entrada
+docs/research/payout_desc_20261227/IDEAS_11.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC, exclusión K68 de PARED9.",0,Densidad y recuperación
+docs/research/payout_desc_20261227/IDEAS_12.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC y exclusión K68. Mismo mecanismo de posiciones atrapadas ,0,Sensibilidad al origen del perfil
+docs/research/payout_desc_20261227/IDEAS_13.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. La reversión de la apertura frente al movimiento nocturn,0,Tensión de opciones y reversión de inventario
+docs/research/payout_desc_20261227/IDEAS_14.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. K68 excluye las ventanas de empalme. Sin lecturas de val,0,Transferencia de la tensión de opciones
+docs/research/payout_desc_20261227/IDEAS_15.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC, sobre las señales K68 y horarios de la tanda 14. Quienes",0,Qué cambió en el cierre del Nasdaq
+docs/research/payout_desc_20261227/IDEAS_15B.md,docs/research/payout_desc_20261227,,EXPLORACION. La diferencia de cambios de martes y jueves es inestable. Ensayo so,0,Seguimiento posterior al contraste de calendario
+docs/research/payout_desc_20261227/IDEAS_16.md,docs/research/payout_desc_20261227,,"EXPLORACION. K68 heredado, sólo DESC. El riesgo de liquidaciones al cierre puede",0,Presión vendedora antes de las 15:00
+docs/research/payout_desc_20261227/IDEAS_16B.md,docs/research/payout_desc_20261227,,EXPLORACION. Los cinco contrastes principales de ventas no separaron los grupos ,0,Seguimiento posterior de la fuerza relativa
+docs/research/payout_desc_20261227/IDEAS_17.md,docs/research/payout_desc_20261227,,,0,Señales baratas para una sola orden y absorción intradía
+docs/research/payout_desc_20261227/IDEAS_18.md,docs/research/payout_desc_20261227,,,0,Sensores externos sin operar el mercado que informa
+docs/research/payout_desc_20261227/IDEAS_19.md,docs/research/payout_desc_20261227,,,0,Comprobar la pista de ES sin selección anual
+docs/research/payout_desc_20261227/IDEAS_2.md,docs/research/payout_desc_20261227,,EXPLORACION · DESC exclusivamente,0,"Sesiones, coberturas, liquidez y tendencia"
+docs/research/payout_desc_20261227/IDEAS_20.md,docs/research/payout_desc_20261227,,"PLAN posterior a 17–19. Sólo DESC. K68: intrasesión. Se mantienen ES, 10:32 NY, ",0,¿Se mantiene la presión inversa de CL fuera de los extremos del mes?
+docs/research/payout_desc_20261227/IDEAS_21.md,docs/research/payout_desc_20261227,,"diagnóstico posterior a 20, sólo DESC. Mantener la misma muestra común, horario,",0,¿CL agrega información a NQ?
+docs/research/payout_desc_20261227/IDEAS_22.md,docs/research/payout_desc_20261227,,diagnóstico posterior a observar el peso de 2022. Sólo DESC. K68: intrasesión. S,0,¿Hay una perturbación energética o simplemente volatilidad de bolsa?
+docs/research/payout_desc_20261227/IDEAS_23.md,docs/research/payout_desc_20261227,,posterior a la tanda 22. K68: intrasesión. Sólo DESC. Seguir NQ sobre un MES sie,0,Veto energético condicional
+docs/research/payout_desc_20261227/IDEAS_24.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. K68: intrasesión. Hipótesis previa a medir. Los gestores,0,"Presión externa, pérdidas evitables y pasos por vacíos"
+docs/research/payout_desc_20261227/IDEAS_27.md,docs/research/payout_desc_20261227,,,0,Diagnóstico posterior de MNQ con presión de ES y filtro de CL
+docs/research/payout_desc_20261227/IDEAS_28.md,docs/research/payout_desc_20261227,,,0,Contraste auxiliar del Russell en los vacíos de YM
+docs/research/payout_desc_20261227/IDEAS_3.md,docs/research/payout_desc_20261227,,"EXPLORACION. Plan previo a la medición. K68, se excluyen las ventanas de empalme",0,Fuentes nuevas y absorción después de la apertura
+docs/research/payout_desc_20261227/IDEAS_4.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Plan previo a los resultados.,0,Complementos sin reemplazar operaciones
+docs/research/payout_desc_20261227/IDEAS_5.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC.,0,Inventario y confirmaciones de apertura
+docs/research/payout_desc_20261227/IDEAS_6.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC.,0,Frecuencia antes de resultados
+docs/research/payout_desc_20261227/IDEAS_7.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC. K68, excluir ventanas de empalme de ambas fechas. Doce c",0,Presión de cierre en futuros de índices
+docs/research/payout_desc_20261227/IDEAS_8.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC. Experimento de comportamiento del precio, sin órdenes, s",0,Microestructura de zonas poco negociadas
+docs/research/payout_desc_20261227/IDEAS_9.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC. K68 heredado de PERFIL8. Hipótesis fuerte a contrastar, ",0,Qué ocurre después de entrar al vacío
+docs/research/payout_desc_20261227/INVENTARIO_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Plan inicial f609d880. Peso real cero.,0,Oro y Russell ante el miedo del mercado
+docs/research/payout_desc_20261227/LITERATURA_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC. Plan 87eadda0. Doce conteos previos, once pruebas de ren",0,¿Alcanza el impulso del cierre para pagar un micro?
+docs/research/payout_desc_20261227/MEMORIA_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION. Tanda 10 · ES, NQ, YM, RTY, GC y CL · Sólo DESC entre 2008 y septie",0,Qué recuerda un vacío de volumen
+docs/research/payout_desc_20261227/ORIGEN_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION. Tanda 12 · Sólo DESC · ES, NQ, YM, RTY, GC y CL.",0,La señal depende de dónde empieza cada franja
+docs/research/payout_desc_20261227/PARED_DESC.md,docs/research/payout_desc_20261227,,EXPLORACION. Sólo DESC. Plan inicial 759a0b49 y diagnósticos posteriores en IDEA,0,"Volumen, pared y regreso al POC"
+docs/research/payout_desc_20261227/PERFIL_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION. Sólo DESC. Plan 3ab4d0db, contextos 9ab3b5ae, antes de observar res",0,¿Cuándo atraviesa el precio un vacío de volumen?
+docs/research/payout_desc_20261227/PRESION_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION · Tanda 16 · Sólo DESC · Se mantienen reservados REP, HOLDOUT y term",0,Cuándo evitar una compra de Nasdaq al cierre
+docs/research/payout_desc_20261227/SENSORES_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION · Tandas 17–19 · Sólo DESC, sin abrir REP, HOLDOUT ni terminal.",0,Una sola orden en el S&P 500 a partir del flujo en otros mercados
+docs/research/payout_desc_20261227/SESIONES_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION cerrada en DESC. Sin nominaciones, sin usar REP, HOLDOUT ni TERMINAL",0,¿Aceleran el primer cobro las nuevas señales intradiarias?
+docs/research/payout_desc_20261227/TRANSFERENCIA_DESC.md,docs/research/payout_desc_20261227,,"EXPLORACION · Tanda 14 · Sólo DESC, enero de 2012 a septiembre de 2026.",0,Nasdaq al cierre y tensión previa en opciones
 docs/research/perfil_hondo_20261226/EXPLORACION.md,docs/research/perfil_hondo_20261226,,"EXPLORACION, sólo DESC. Nada confirmado.",0,Perfil de volumen de 5 y 20 días como filtro
 docs/research/petroleo_oro_motivo_20261229/EXPLORACION.md,docs/research/petroleo_oro_motivo_20261229,,"EXPLORACION, sólo DESC. Plan escrito y subido antes de medir: [IDEAS.md](IDEAS.m",0,Petróleo y oro con motivo propio: ninguna de las ocho paga (2026-12-29)
 docs/research/petroleo_oro_motivo_20261229/IDEAS.md,docs/research/petroleo_oro_motivo_20261229,,"PLAN, escrito y subido antes de calcular nada. Sólo DESC.",0,Petróleo y oro con motivo propio: ocho ideas (2026-12-29)
@@ -3138,6 +3186,7 @@ docs/research/vix_2020_2022_20261229/IDEAS.md,docs/research/vix_2020_2022_202612
 docs/research/vix_formas_20261226/EXPLORACION.md,docs/research/vix_formas_20261226,,"EXPLORACION, sólo días DESC. Nada confirmado. 2026-12-26.",0,"Otras formas de usar el VIX, el hueco rechazado y el oro de Shanghái"
 docs/research/vix_minuto_20261228/EXPLORACION.md,docs/research/vix_minuto_20261228,,"EXPLORACION (sólo DESC, octubre de 2022 a septiembre de 2026; REP y HOLDOUT no s",0,VIX minuto a minuto (2026-12-28)
 docs/research/vix_minuto_20261228/IDEAS.md,docs/research/vix_minuto_20261228,,,0,"VIX minuto a minuto: ideas y método, escritos antes de medir (2026-12-28)"
+docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md,docs/research/vix_minuto_y_flujo60s_20261227,,EXPLORACION (sólo DESC A5 < 2026-10-01; nada confirmado; REP y HOLDOUT intactos),0,Exploración de datos vírgenes `VOLIDX_M1` y `flujo_60s` v2 + lecciones `U1-CRUZADO` (2026-12-27)
 docs/research/volpropia_biblioteca_20261226/EXPLORACION.md,docs/research/volpropia_biblioteca_20261226,,"EXPLORACION, sólo DESC. Nada confirmado.",0,La biblioteca de señales partida por la volatilidad del propio mercado
 docs/research/volumen_extremo_externo_20261226/EXPLORACION.md,docs/research/volumen_extremo_externo_20261226,,"EXPLORACION, sólo DESC. Nada confirmado.",0,"Contra ayer con volumen extremo, en índices que no la eligieron"
 docs/research/volumen_reversion_20261211/PREREGISTRO.md,docs/research/volumen_reversion_20261211,,PRE-REGISTRO. 2 pruebas. Familia nueva VOLUMEN_REVERSION. Etapa EF2: primera lec,0,"VOLUMEN-REVERSION — reversión del día siguiente después de un día de volumen anormal alto, en futuros no accionarios (pre-registro, 2026-12-"
@@ -3166,4 +3215,7 @@ docs/spike_in_enmiendas_2026-08-01.md,docs,2026-08-01,,0,Spike-in end-to-end —
 docs/transferencias/LECTURA_PR_241_242_2026-12-26_nube_a_local.md,docs/transferencias,2026-12-26,LECTURA_HECHA,0,Lectura de los PR 241 y 242 desde la nube
 docs/transferencias/PEDIDO_DATOS_2026-12-26_nube_a_local.md,docs/transferencias,2026-12-26,PEDIDO ABIERTO.,0,Pedido de datos: de la nube al agente local (2026-12-26)
 docs/transferencias/PEDIDO_DATOS_2026-12-27_vix_minuto.md,docs/transferencias,2026-12-27,RESPONDIDO (VIX de Dukascopy desde octubre de 2022) y medido en docs/research/vi,0,"Pedido de datos: VIX minuto a minuto, de la nube al agente local (2026-12-27)"
+docs/transferencias/PEDIDO_VOLATILIDAD_2026-12-28.md,docs/transferencias,2026-12-28,RESPONDIDO EN PARTE. Diarios entregados en edgelab-cboe-vol-11-diario-20261228. ,0,Pedido al agente local de EdgeLab · Históricos de volatilidad
+docs/transferencias/RESPUESTA_DATOS_2026-12-27_flujo_60s.md,docs/transferencias,2026-12-27,RESPUESTA COMPLETA (complementa tools/kaggle_flujo_60s_20261226/run.py).,0,"Respuesta de datos: dataset `edgelab-flujo-60s-20261226` v2 completo (14 activos, 2026-12-27)"
+docs/transferencias/RESPUESTA_DATOS_2026-12-27_vix_minuto.md,docs/transferencias,2026-12-27,RESPUESTA COMPLETA (responde a docs/transferencias/PEDIDO_DATOS_2026-12-27_vix_m,0,"Respuesta de datos: VIX minuto a minuto, del agente local a la nube (2026-12-27)"
 docs/validation/G2_RATIO_COVERAGE_BASELINE.md,docs/validation,,PASS PROVISIONAL EN SANDBOX; REPLAY CANÓNICO PENDIENTE.,0,G2 — cobertura del estimando ratio por sesiones
