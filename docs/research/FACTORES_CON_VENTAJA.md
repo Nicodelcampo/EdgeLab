@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (137)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Banda de ruido pública en fondos de canasta; mineras de oro como la más separada del Nasdaq** (`F-TENDENCIA-DEL-DIA-ES-DE-LA-CANASTA`, 2026-12-29, amplitud_gigantes_20261229)
+  - Efecto: 20 canastas: bruto +0,0145 rangos (t 4,6) contra 0,030 de costo. Mineras de oro +0,029 (t 3,9; azar de 20: 2,6), 15 de 18 años, relación con QQQ 0,02; al costo de hoy neto +0,012, Sharpe 0,5
+  - Dónde: GDX y GDXJ, DESC 2009-2026
+  - Siguiente: No operar. Reabrir sólo con costo menor que 0,01 rangos por vuelta o con menos entradas y motivo escrito antes
+  - Evidencia: `docs/research/amplitud_gigantes_20261229/EXPLORACION.md`
 - **VIX en contra de la operación desde las 9:30 al entrar con N** (`F-VIX-MINUTO-FILTRA-N`, 2026-12-28, VIX_MINUTO_20261228)
   - Efecto: N con VIX a favor +0,037 rangos netos y en contra −0,075 (t 3,5, p 0,0005; única de 34 que pasa BH 10 %). N filtrada llega sólo a t 1,5. T va para el mismo lado, p 0,035, sin pasar la corrección
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
@@ -2100,7 +2105,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (354)
+## NO_REPETIR (355)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2124,6 +2129,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros; REP y HOLDOUT gastados para estas treinta
   - Siguiente: La vara queda. No gastar otra lectura en rescatar descartadas: ni el puesto en la lista ni el bruto sobre el costo dicen cuál va a aguantar
   - Evidencia: `docs/research/treinta_mejores_rep_holdout_20261229/RESULTADO.md`, `docs/research/diez_mejores_rep_holdout_20261229/RESULTADO.md`
+- **Banda de ruido, noche que se devuelve y tironeo entre día y noche en las 60 acciones más operadas, con lista causal** (`F-TENDENCIA-DEL-DIA-NO-ESTA-EN-ACCIONES-SUELTAS`, 2026-12-29, amplitud_gigantes_20261229)
+  - Efecto: DESC, 3.276 días: brutos de cero o en contra; lo propio de la acción, sin el grupo, se devuelve (t −6,3). Costo 0,02 rangos, igual que en futuros
+  - Dónde: 60 acciones de EE. UU. más operadas, 2003-2026, DESC
+  - Siguiente: No llevar reglas de tendencia del Nasdaq a acciones sueltas
+  - Evidencia: `docs/research/amplitud_gigantes_20261229/EXPLORACION.md`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
