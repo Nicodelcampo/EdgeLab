@@ -1,0 +1,456 @@
+{
+ "elegidas": [
+  {
+   "sym": "EMD",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 0.35,
+    "senal": "DIA_EXTREMO",
+    "parametros": {
+     "percentil": 0.95
+    },
+    "ventana": [
+     "15:31",
+     "15:59"
+    ],
+    "id": "e21a15_FAVOR_P95__C__ST035@EMD",
+    "mercados": [
+     "EMD"
+    ],
+    "contrato": {
+     "EMD": "EMD"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 158,
+    "neto": 0.2096,
+    "bruto": 0.2893,
+    "sd": 0.7486,
+    "t_mes": 2.9
+   }
+  },
+  {
+   "sym": "RTY",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "PRE_FOMC",
+    "ventana": [
+     "18:05",
+     "03:00"
+    ],
+    "id": "bceb60_PRE_FOMC__ASIA@RTY",
+    "parametros": {},
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 38,
+    "neto": 0.0899,
+    "bruto": 0.1115,
+    "sd": 0.194,
+    "t_mes": 2.9
+   }
+  },
+  {
+   "sym": "RTY",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "COMBINADA",
+    "parametros": {
+     "de": [
+      {
+       "senal": "REBALANCEO_60_40",
+       "parametros": {
+        "solo": 1,
+        "medida": "r1"
+       }
+      }
+     ],
+     "sin": [
+      {
+       "senal": "TRASLADADA",
+       "parametros": {
+        "senal": "IBS10",
+        "parametros": {},
+        "frecuencia": 0.09372,
+        "escala": [
+         "tope"
+        ]
+       }
+      }
+     ]
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN@RTY",
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 134,
+    "neto": 0.1901,
+    "bruto": 0.2089,
+    "sd": 0.8414,
+    "t_mes": 2.83
+   }
+  },
+  {
+   "sym": "YM",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 1.0,
+    "entrada": {
+     "disparador": "barrida",
+     "parametros": {
+      "memoria": 360,
+      "espera": 30
+     },
+     "disparos": 3
+    },
+    "senal": "TRASLADADA",
+    "ventana": [
+     "09:30",
+     "16:35"
+    ],
+    "id": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10@YM",
+    "parametros": {
+     "senal": "IBS10",
+     "parametros": {},
+     "frecuencia": 0.09372,
+     "escala": [
+      "tope"
+     ]
+    },
+    "mercados": [
+     "YM"
+    ],
+    "contrato": {
+     "YM": "MYM"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 170,
+    "neto": 0.1377,
+    "bruto": 0.1803,
+    "sd": 0.6873,
+    "t_mes": 2.79
+   }
+  },
+  {
+   "sym": "YM",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "columna": "skew25"
+    },
+    "entrada": null,
+    "stop_atr": 1.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": {
+     "YM": "MYM"
+    },
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "senal": "OPCIONES",
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "id": "9a207a_SKEW25@YM",
+    "mercados": [
+     "YM"
+    ]
+   },
+   "desc": {
+    "ops": 287,
+    "neto": 0.0861,
+    "bruto": 0.1105,
+    "sd": 0.7232,
+    "t_mes": 2.5
+   }
+  },
+  {
+   "sym": "ES",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 1.5,
+    "senal": "REBALANCEO_60_40",
+    "parametros": {
+     "solo": 1
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "4e7710_IND_COMPRAS__SESION__ST15@ES",
+    "mercados": [
+     "ES"
+    ],
+    "contrato": {
+     "ES": "MES"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 145,
+    "neto": 0.1072,
+    "bruto": 0.1355,
+    "sd": 0.7039,
+    "t_mes": 2.33
+   }
+  },
+  {
+   "sym": "ES",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "CAIDA_FUERTE",
+    "parametros": {
+     "percentil": 0.5,
+     "propia": true
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "e55e69_PROPIA_P50@ES",
+    "mercados": [
+     "ES"
+    ],
+    "contrato": {
+     "ES": "MES"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 545,
+    "neto": 0.092,
+    "bruto": 0.1406,
+    "sd": 1.0613,
+    "t_mes": 2.26
+   }
+  },
+  {
+   "sym": "ES",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "tipo": "fed_testimony",
+     "lado": 1
+    },
+    "entrada": null,
+    "stop_atr": 1.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": {
+     "ES": "MES"
+    },
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "senal": "CALENDARIO_FLUJO",
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "id": "e189e3_TESTIMONIO@ES",
+    "mercados": [
+     "ES"
+    ]
+   },
+   "desc": {
+    "ops": 46,
+    "neto": 0.1176,
+    "bruto": 0.1541,
+    "sd": 0.4214,
+    "t_mes": 2.25
+   }
+  },
+  {
+   "sym": "RTY",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "C2_VZ",
+    "ventana": [
+     "18:05",
+     "09:25"
+    ],
+    "stop_atr": 1.0,
+    "id": "96212f_ID57_C2VZ_MKT1805_0925_S1@RTY",
+    "parametros": {},
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "desc": {
+    "ops": 258,
+    "neto": 0.0417,
+    "bruto": 0.0619,
+    "sd": 0.3272,
+    "t_mes": 2.17
+   }
+  },
+  {
+   "sym": "6B",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {},
+    "entrada": null,
+    "stop_atr": 1.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": {
+     "6B": "6B"
+    },
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "senal": "PRE_FOMC",
+    "ventana": [
+     "18:30",
+     "13:55"
+    ],
+    "id": "b983e1_PRE_FOMC@6B",
+    "mercados": [
+     "6B"
+    ]
+   },
+   "desc": {
+    "ops": 80,
+    "neto": 0.143,
+    "bruto": 0.1843,
+    "sd": 0.6093,
+    "t_mes": 2.11
+   }
+  }
+ ],
+ "salteadas": [
+  {
+   "id": "947e6d_ID50_LIM025_PURO_S1",
+   "sym": "YM",
+   "se_parece_a": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/YM",
+   "correlacion": 0.75
+  },
+  {
+   "id": "18bf4b_FAVOR_P95__C__SIN",
+   "sym": "EMD",
+   "se_parece_a": "e21a15_FAVOR_P95__C__ST035/EMD",
+   "correlacion": 0.98
+  },
+  {
+   "id": "e52bd0_REFUGIO_SIN_IBS__SESION__ST15",
+   "sym": "RTY",
+   "se_parece_a": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN/RTY",
+   "correlacion": 0.97
+  },
+  {
+   "id": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN",
+   "sym": "YM",
+   "se_parece_a": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN/RTY",
+   "correlacion": 0.52
+  },
+  {
+   "id": "e21a15_FAVOR_P95__C__ST035",
+   "sym": "YM",
+   "se_parece_a": "e21a15_FAVOR_P95__C__ST035/EMD",
+   "correlacion": 0.55
+  },
+  {
+   "id": "88e628_IND_COMPRAS__SESION__SIN",
+   "sym": "ES",
+   "se_parece_a": "4e7710_IND_COMPRAS__SESION__ST15/ES",
+   "correlacion": 0.96
+  },
+  {
+   "id": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN",
+   "sym": "ES",
+   "se_parece_a": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN/RTY",
+   "correlacion": 0.53
+  },
+  {
+   "id": "3ef4fa_IBS_Y_ESTRES__DIA__SIN_STOP",
+   "sym": "YM",
+   "se_parece_a": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/YM",
+   "correlacion": 0.5
+  },
+  {
+   "id": "f4a499_IBS__DIA__VWAP_BARATO_ST10",
+   "sym": "YM",
+   "se_parece_a": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/YM",
+   "correlacion": 0.77
+  },
+  {
+   "id": "de897b_ID50_LIM025_RESP12_50_COM_S1",
+   "sym": "YM",
+   "se_parece_a": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/YM",
+   "correlacion": 0.76
+  },
+  {
+   "id": "c8f1d9_R5_COMPRAS__SESION__SIN",
+   "sym": "ES",
+   "se_parece_a": "e55e69_PROPIA_P50/ES",
+   "correlacion": 0.53
+  },
+  {
+   "id": "f4a499_IBS__DIA__VWAP_BARATO_ST10",
+   "sym": "ES",
+   "se_parece_a": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/YM",
+   "correlacion": 0.63
+  },
+  {
+   "id": "931895_R1_SIN_COMPRAS__SESION__SIN",
+   "sym": "ES",
+   "se_parece_a": "e55e69_PROPIA_P50/ES",
+   "correlacion": 0.62
+  },
+  {
+   "id": "931895_R1_SIN_COMPRAS__SESION__SIN",
+   "sym": "YM",
+   "se_parece_a": "e55e69_PROPIA_P50/ES",
+   "correlacion": 0.58
+  }
+ ]
+}
