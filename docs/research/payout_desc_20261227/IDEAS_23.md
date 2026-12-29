@@ -1,0 +1,3 @@
+# Veto energético condicional
+
+Estado: posterior a la tanda 22. K68: intrasesión. Sólo DESC. Seguir NQ sobre un MES siempre, salvo si el rango de CL supera 1 % y la presión de CL acompaña a NQ. Probar 0,8 % y 1,2 % sin elegir el mejor. Comparar con NQ, con la pareja permanente y con descartar todas las mañanas de CL agitado. Separar extremos y centro, 2008–19, 2020–22, desde 2023 y sin 2022. Medir la diferencia contra quitar al azar el mismo número de señales de NQ por mes, franja y dirección dentro del régimen de CL alto. Nueva regla elegida sobre resultados conocidos, sin inferencia confirmatoria.
