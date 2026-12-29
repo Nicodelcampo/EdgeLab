@@ -44,6 +44,7 @@ Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión 
 
 ## 5. El repo hace el trabajo mecánico
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
+- **No perder el contexto:** `contexto` (en qué se está, decisiones de Nico y lecturas gastadas) al abrir y después de cada compactación; `datos <palabra>` antes de pedir o bajar un dato; `anotar --en-curso … --sigue …` al cerrar cada tanda (sin eso `cierre.py` falla) y `anotar --decision …` cuando Nico fija algo. Lo que no está en el repo, el próximo agente no lo sabe.
 - `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
 - `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
 - `exige --dias-mes N --mercado NQ --familia rupturas`: cuánto tendría que ganar la idea para servir en una cuenta prop hoy, sola o al lado de ORB_NQ, con lo que su familia conservó fuera de DESC (`config/conservacion.json`: 30 % en promedio y 5 % si no hay motivo; cada lectura nueva se agrega). `explorar` lo juzga solo al terminar (columna «En la cuenta, hoy») y `en-cuenta archivo.csv` repasa todo lo medido.

@@ -8,6 +8,9 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | Comando | Función |
 |---|---|
 | `python -m edgelab inicio [--dias DIAS]` | Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas. |
+| `python -m edgelab contexto` | Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas. |
+| `python -m edgelab datos palabras [palabras ...]` | ¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas. |
+| `python -m edgelab anotar [--en-curso EN_CURSO] [--sigue SIGUE] [--decision DECISION] [--gastada GASTADA]` | Deja en el repo en qué se está, una decisión de Nico o una lectura gastada. |
 | `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
@@ -82,6 +85,11 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `ticks_crudos` | `data/ticks_crudos` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.ticks.leer` |
 | `flujos_etf_diarios` | `docs/research/cadenas_causales_20261227/SERIES.csv.gz` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `pandas.read_csv + senales._de_la_vispera` |
 | `cboe_vol_11_diario` | `data/cboe_vol_11` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `docs/research/miedos_relativos_20261229/miedos.py (cierres, medidas, vispera)` |
+| `vix_minuto_dukascopy` | `sólo en Kaggle` | `2022-10-06 a 2026-09-30` | `PERMITIDO_DEV_A5` | `docs/research/vix_minuto_20261228/vix_minuto.py (cargar_vix)` |
+| `vixy_5min_twelvedata` | `fuera del repo; se vuelve a bajar con Twelve Data` | `2020-02-10 a 2022-10-31` | `PERMITIDO_DEV_A5` | `docs/research/vix_2020_2022_20261229/medir.py (vixy)` |
+| `flujo_60s` | `data/flujo_60s` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `nt8_m1_6j_nkd` | `data/m1nt8` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `sqx_m1` | `sólo en Kaggle` | `ver fechas en el archivo; recortar < 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

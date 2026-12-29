@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (137)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **VIX en contra de la operación desde las 9:30 al entrar con N** (`F-VIX-MINUTO-FILTRA-N`, 2026-12-28, VIX_MINUTO_20261228)
-  - Efecto: N con VIX a favor +0,037 rangos netos y en contra −0,075 (t 3,5, p 0,0005; única de 34 que pasa BH 10 %). N filtrada llega sólo a t 1,5. T va para el mismo lado, p 0,035, sin pasar la corrección
-  - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato
-  - Siguiente: Conseguir VIX por minuto anterior a octubre de 2022 y repetir sin tocar la regla
-  - Evidencia: `docs/research/vix_minuto_20261228/EXPLORACION.md`, `docs/research/vix_minuto_20261228/FILTROS.csv`, `docs/research/vix_minuto_20261228/CONTROL_N.csv`
 - **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
   - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
   - Dónde: NQ y ES, DESC 2006-2026
@@ -1485,10 +1480,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (125)
+## EN_SEGUIMIENTO (126)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
+  - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
+  - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
+  - Siguiente: No operar ni gastar REP; no comprar VIX por minuto para esto
+  - Evidencia: `docs/research/vix_2020_2022_20261229/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/TABLA.csv`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
@@ -2115,7 +2115,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (365)
+## NO_REPETIR (366)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2194,6 +2194,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC, SI, HG, CL, NG, ZN, ZB, 6E, 6B, 6J y NKD en DESC
   - Siguiente: No buscar otra pata fuera de acciones a partir del Nasdaq
   - Evidencia: `docs/research/dias_buenos_nq_20261229/EXPLORACION.md`, `docs/research/dias_buenos_nq_20261229/TABLA.csv`, `docs/research/dias_buenos_nq_20261229/DESCRIPCION.csv`
+- **VIX a favor de la operación desde las 09:30 como filtro de T y ORB_NQ** (`F-VIX-A-FAVOR-T-ORB-2020-2022-NO`, 2026-12-29, vix_2020_2022_20261229)
+  - Efecto: Entre 2020 y 2022 T gana igual con el VIX a favor (+0,054 rangos) y en contra (+0,055); ORB_NQ −0,024 de diferencia. La pista de T desde octubre de 2022 (p 0,035) no se repite
+  - Dónde: NQ en DESC, 2020-02 a 2022-10, con VIXY cada 5 minutos
+  - Siguiente: No filtrar T ni ORB_NQ con el VIX del día
+  - Evidencia: `docs/research/vix_2020_2022_20261229/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/TABLA.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

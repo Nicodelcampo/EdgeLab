@@ -81,6 +81,8 @@ def _pr_sin_integrar(dias: int = 3, ventana: int = 90) -> list[str] | None:
 def cmd_inicio(dias: int = 60) -> int:
     from edgelab.research import factores as FA
     from edgelab.sdk.cierre_campana import abiertas
+    from edgelab.research import contexto_agentes as CA
+    print(CA.resumen() + "\n"); sys.stdout.flush()      # primero lo que no se puede perder, por si lo demás tarda
     cod, txt = _correr("tools/estado.py", mostrar=False)
     print("ÁRBOL: " + ("todo alineado" if not cod else "requiere atención\n" + txt.split("REQUIERE ATENCIÓN:")[-1].strip("\n")))
     ab = abiertas(); desde = (dt.date.today() - dt.timedelta(days=dias)).strftime("%Y%m%d"); rec = [a for a in ab if a["fecha"] >= desde]
@@ -337,6 +339,11 @@ def construir_parser() -> argparse.ArgumentParser:
     p_ini = sub.add_parser("inicio", help="Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas.")
     p_ini.add_argument("--dias", type=int, default=60)
 
+    sub.add_parser("contexto", help="Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas.")
+    p_dat = sub.add_parser("datos", help="¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas."); p_dat.add_argument("palabras", nargs="+")
+    p_ano = sub.add_parser("anotar", help="Deja en el repo en qué se está, una decisión de Nico o una lectura gastada.")
+    for o in ("--en-curso", "--sigue", "--decision", "--gastada"): p_ano.add_argument(o)
+
     p_bus = sub.add_parser("buscar", help="Antecedentes de una idea y código del repo que ya lo hace.")
     p_bus.add_argument("idea")
     p_bus.add_argument("--familia")
@@ -459,6 +466,10 @@ def main(argv: list[str] | None = None) -> int:
         return cli_piezas.despachar(args)
     if args.cmd == "inicio":
         return cmd_inicio(args.dias)
+    if args.cmd in ("contexto", "datos", "anotar"):
+        from edgelab.research import contexto_agentes as CA
+        if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.decision, args.gastada)
+        print(CA.datos(args.palabras) if args.cmd == "datos" else CA.resumen()); return 0
     if args.cmd == "buscar":
         return cmd_buscar(args.idea, args.familia)
     if args.cmd == "puerta":

@@ -1,0 +1,44 @@
+"""El contexto de los agentes no se pierde: aviso al compactar, tanda anotada, datos con su lugar y pedidos con estado."""
+import json
+from pathlib import Path
+
+import pytest
+
+from edgelab.research import contexto_agentes as CA
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _copia(tmp_path):
+    for f in ("config/contexto_agentes.json", "config/datasets_locales.json", "docs/research/FACTORES.jsonl"):
+        d = tmp_path / f; d.parent.mkdir(parents=True, exist_ok=True); d.write_bytes((ROOT / f).read_bytes())
+    (tmp_path / "docs/transferencias").mkdir(); return tmp_path
+
+
+def test_el_aviso_corre_tambien_al_compactar():
+    m = [h["matcher"] for h in json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))["hooks"]["SessionStart"]]
+    assert all(any(x in k.split("|") for k in m) for x in ("startup", "resume", "clear", "compact"))
+
+
+def test_resumen_trae_lo_que_no_se_puede_perder():
+    r = CA.resumen(); assert all(x in r for x in ("EN CURSO", "Sigue:", "DECISIONES VIGENTES", "YA GASTADOS", "LO ÚLTIMO MEDIDO")) and len(r) < 9000
+
+
+def test_medir_sin_anotar_avisa_y_anotar_lo_arregla(tmp_path):
+    r = _copia(tmp_path); f = r / "docs/research/FACTORES.jsonl"
+    with f.open("a", encoding="utf-8") as h: h.write(json.dumps(dict(id="F-NUEVO", fecha="2030-01-01", estado="NO_REPETIR")) + "\n")
+    assert "F-NUEVO" in CA.atrasado(r)
+    CA.anotar("se midió F-NUEVO", "seguir con otra", decision="una nueva", gastada="F-NUEVO", raiz=r)
+    assert CA.atrasado(r) is None and CA.leer(r)["decisiones"][-1]["que"] == "una nueva" and "F-NUEVO" in CA.leer(r)["lecturas_gastadas"]
+    with pytest.raises(ValueError): CA.anotar(en_curso="sin decir qué sigue", raiz=r)
+
+
+def test_el_vix_ya_pedido_aparece_con_su_fecha_y_su_lugar():
+    """El 2026-12-29 se iba a pedir de nuevo el VIX por minuto, ya respondido dos días antes."""
+    r = CA.datos(["vix", "minuto"]); assert "edgelab-vix-m1-20261227" in r and "2022-10-06" in r and "PEDIDO_DATOS_2026-12-27_vix_minuto.md" in r
+
+
+def test_datasets_y_pedidos_completos():
+    D = json.loads((ROOT / "config/datasets_locales.json").read_text(encoding="utf-8"))["datasets"]; assert len({x["id"] for x in D}) == len(D)
+    assert not [x["id"] for x in D if not (x.get("ruta") and x.get("corte_temporal") and x.get("acceso_agente"))]
+    assert not [a for a, s in CA.pedidos() if s == "SIN ESTADO"]

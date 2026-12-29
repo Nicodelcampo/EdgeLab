@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 REGENERAR = json.loads((ROOT / "config/indices.json").read_text(encoding="utf-8"))["generadores"]   # una sola lista (tools/indices.py)
 TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "tests/test_holdout_a5.py", "tests/research/test_m1nt8.py", "tests/research/test_u1_zonas_grilla_sellado.py", "tests/test_verify_indices.py", "tests/research/test_factores.py", "tests/test_holdout_unico.py",
          "tests/test_dependencias_lock.py", "tests/test_parametros_por_defecto.py", "tests/test_cadena_accesible.py",
@@ -53,6 +54,8 @@ def main() -> int:
         r = subprocess.run([sys.executable, *c], cwd=ROOT, **SALIDA)
         print(("ok   " if not r.returncode else "FALLA"), " ".join(c)); mal += bool(r.returncode)
         if r.returncode: print((r.stdout + r.stderr)[-600:])
+    from edgelab.research.contexto_agentes import atrasado
+    a = atrasado(ROOT); print("FALLA contexto: " + a if a else "ok    contexto de los agentes al día"); mal += bool(a)
     if "--rapido" in sys.argv:          # explorando también se tocan scripts de estudio: sus guardas tardan segundos
         ch = [c for c in sin_subir() if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)]; g = pruebas_de(ch, ROOT) if ch else []
         if g: r = subprocess.run([sys.executable, "-m", "pytest", *g, "-q", "-p", "no:cacheprovider"], cwd=ROOT, **SALIDA); print("guardas de los estudios:", (r.stdout.strip().splitlines() or ["sin salida"])[-1]); mal += bool(r.returncode); print(r.stdout[-900:] if r.returncode else "", end="")

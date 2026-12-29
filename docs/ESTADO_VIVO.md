@@ -23,17 +23,18 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 143
-  - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
+- Pistas vivas (`PISTA_VIVA`): 136 | Palancas (`PALANCA_DE_DISENO`): 143
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
   - `F-REBOTE-SIN-COMPRADOR-EN-VENTA` (2026-12-27): Vender a las 09:35 la acción que cayó más de 15 % en 20 días y ayer rebotó 3 % o más con po…
+  - `F-GIGANTES-BALANCE-1130` (2026-12-27): A las 11:30, seguir para donde va desde la apertura una gigante con balance recién presenta…
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (365 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (366 vigentes en FACTORES.jsonl)
+- `F-VIX-A-FAVOR-T-ORB-2020-2022-NO` (2026-12-29): VIX a favor de la operación desde las 09:30 como filtro de T y ORB_NQ
 - `F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN` (2026-12-29): Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda
 - `F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA` (2026-12-29): Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con r…
 - `F-TENDENCIA-DEL-DIA-NO-ESTA-EN-ACCIONES-SUELTAS` (2026-12-29): Banda de ruido, noche que se devuelve y tironeo entre día y noche en las 60 a…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-T-Y-ORB-ACOMPANADAS-REP-HOLDOUT-NO-CONCLUYE` (2026-12-28): Operar T y ORB_NQ sólo cuando otra regla del grupo ya está abierta para el mi…
 - `F-OPTIMIZAR-INTRADIA-NO-PAGA` (2026-12-28): Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de…
 - `F-MODULO-O-NO-SE-DEJA-MEJORAR` (2026-12-28): Siete causas, puntaje, salidas, stops y objetivos sobre el módulo O (compra n…
-- `F-GRUPO-RUPTURAS-UNA-POSICION-NO` (2026-12-28): Juntar ORB_NQ, T, Som, Franklin y RQ5 en una sola posición por votos, no entr…
-- Ver lista completa `NO_REPETIR` (365) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (366) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
