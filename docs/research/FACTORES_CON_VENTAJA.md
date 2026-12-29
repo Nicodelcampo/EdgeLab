@@ -695,7 +695,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (142)
+## PALANCA_DE_DISENO (143)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +714,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 16 futuros en DESC
   - Siguiente: Pedir en el motivo que el obligado opere durante horas; no proponer «sale un dato, seguilo»
   - Evidencia: `docs/research/quien_compro_la_subasta_20261229/EXPLORACION.md`, `docs/research/sorpresas_del_dia_20261229/EXPLORACION.md`, `docs/research/discursos_fed_20261229/EXPLORACION.md`
+- **T, ORB_NQ y RUPTURA_PREVIA cuando llegan a la entrada con avance parejo y grande desde las 09:30** (`F-RUPTURA-NQ-LLEGA-PAREJO`, 2026-12-29, orden_en_pedazos_20261229)
+  - Efecto: T y ORB_NQ +0,058 contra +0,013 rangos netos (t 3,4; 13 de 13 vecinos a favor); RUPTURA_PREVIA, que no participó, +0,118 contra +0,017 (t 3,2). Darles más tamaño sólo mejora si afuera queda casi entero
+  - Dónde: NQ en DESC
+  - Siguiente: Pedirlo desde el principio en rupturas nuevas y para elegir cuando falta cupo; no cambiar T ni ORB_NQ
+  - Evidencia: `docs/research/orden_en_pedazos_20261229/EXPLORACION.md`, `docs/research/orden_en_pedazos_20261229/INDAGAR.csv`, `docs/research/orden_en_pedazos_20261229/USO.csv`
 - **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
   - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
@@ -2110,7 +2115,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (362)
+## NO_REPETIR (363)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2174,6 +2179,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ZN, ZB y cuatro índices, 2009 a 2026 en DESC
   - Siguiente: No operar después del resultado
   - Evidencia: `docs/research/quien_compro_la_subasta_20261229/EXPLORACION.md`, `docs/research/quien_compro_la_subasta_20261229/MECANISMO.csv`
+- **Avance parejo (orden grande partida en pedazos) contra salto, por precio M1: seguirlo de mañana, con plazo, de noche, en canasta, al día siguiente o hasta la liquidación, y contra él al terminar** (`F-AVANCE-PAREJO-SOLO-NO`, 2026-12-29, orden_en_pedazos_20261229)
+  - Efecto: Diez reglas en 16 futuros: bruto de −0,012 a +0,019 rangos contra 0,032 a 0,043 de costo; más parejo no sigue más
+  - Dónde: 16 futuros en DESC
+  - Siguiente: No operar lo parejo sin una ruptura
+  - Evidencia: `docs/research/orden_en_pedazos_20261229/TABLA.csv`, `docs/research/orden_en_pedazos_20261229/DOSIS.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
