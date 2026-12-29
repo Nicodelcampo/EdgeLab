@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (139)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,11 +19,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES 10:32 a 12:32 NY, M1, selección posterior
   - Siguiente: Sólo papel. Verificar ejecución MES y contratos reales de CL, luego aporte marginal.
   - Evidencia: `docs/research/payout_desc_20261227/ENERGIA_DESC.md`, `docs/research/payout_desc_20261227/VETO23.csv`, `docs/research/payout_desc_20261227/TAMANO23.csv`
-- **Seguir al Nasdaq de 15:02 a 15:55 para el lado del día (09:30 a 15:00) cuando el VIX previo cerró sobre 22 o VIX9D sobre VIX** (`F-CIERRE-NQ-CON-TENSION-SUMA-A-T-Y-ORB`, 2026-12-29, Regla de Codex medida al lado de T y ORB_NQ)
-  - Efecto: DESC desde 2020: 375 operaciones, +23,36 USD netos por micro, t 3,1; sin tensión −3,00 (diferencia p 0,010). Descontando T y ORB_NQ quedan +17,90, t 2,4. La canasta de tres pasa de Sharpe 2,28 a 2,55, p 0,03. 12 de 12 vecinas ganan; ES, YM y RTY repiten el patrón. Cero en 2012-2019; 2023-2026 solo, t 1,6
-  - Dónde: NQ/MNQ, 15:02 a 15:55 de Nueva York, 8,2 por mes
-  - Siguiente: Una sola lectura de REP y HOLDOUT juntos si Nico la autoriza (potencia 85 % si queda todo, 38 % si queda la mitad)
-  - Evidencia: `docs/research/cierre_nq_con_tension_20261229/EXPLORACION.md`, `docs/research/payout_desc_20261227/TRANSFERENCIA_DESC.md`
 - **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
   - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
   - Dónde: NQ y ES, DESC 2006-2026
@@ -2145,7 +2140,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (371)
+## NO_REPETIR (372)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2239,6 +2234,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Índices de futuros en DESC
   - Siguiente: Evitar solapamiento con ES. Verificar con flujo firmado antes de diseñar entradas.
   - Evidencia: `docs/research/payout_desc_20261227/EXTERNOS_DESC.md`, `docs/research/payout_desc_20261227/CRUCES26.csv`
+- **Seguir al Nasdaq de 15:02 a 15:55 para el lado del día cuando el VIX previo cerró sobre 22 o VIX9D sobre VIX** (`F-CIERRE-NQ-CON-TENSION-REP-HOLDOUT-NO-CONCLUYE`, 2026-12-29, CIERRE_NQ_REP_HOLDOUT_20261229)
+  - Efecto: REP y HOLDOUT desde 2020: 236 operaciones, 8,46 USD netos por micro (p 0,152), 36 % de DESC; sin tensión −4,15. Desde 2023 −1,16. Al lado de T y ORB_NQ suma 57 USD por mes
+  - Dónde: NQ; REP y HOLDOUT gastados para esta regla
+  - Siguiente: No operarla ni ajustar nivel u hora sobre estos meses. El signo de la tensión se repite: sirve como contexto, no como regla sola
+  - Evidencia: `docs/research/cierre_nq_rep_holdout_20261229/RESULTADO.md`, `docs/research/cierre_nq_con_tension_20261229/EXPLORACION.md`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

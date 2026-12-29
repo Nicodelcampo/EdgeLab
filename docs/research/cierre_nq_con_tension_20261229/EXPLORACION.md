@@ -1,6 +1,6 @@
 # La regla del cierre del Nasdaq suma al lado de T y ORB_NQ (2026-12-29)
 
-Estado: PISTA_VIVA. Sólo DESC. No confirmada: Codex la encontró en estos mismos meses.
+Estado: LEÍDA después en REP y HOLDOUT: no concluye, conserva 36 % ([resultado](../cierre_nq_rep_holdout_20261229/RESULTADO.md)). Lo de abajo es sólo DESC.
 Frecuencia: 8,2 operaciones por mes desde 2020.
 Variantes miradas acá: 1 regla, 11 vecinas y 3 mercados más. Codex miró muchas otras antes y con esa cuenta la suya no pasaba la corrección (q 1).
 Plan escrito antes: [IDEAS.md](IDEAS.md). Tablas: `TABLA`, `CRITERIOS`, `CANASTA`, `VECINOS` y `REVISION` (.csv).

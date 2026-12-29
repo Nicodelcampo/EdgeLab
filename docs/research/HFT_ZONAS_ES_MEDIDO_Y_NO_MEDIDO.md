@@ -2162,3 +2162,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-29):** TREINTA_MEJORES_REP_HOLDOUT_20261229: Treinta mejores reglas nunca abiertas en REP y HOLDOUT: neto cero, 15 de 30 positivas; no sobreviven. `treinta_mejores_rep_holdout_20261229/RESULTADO.md`. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Tandas con programa propio que no guardaron ficha. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->
+- **MEDIDO (2026-12-29):** CIERRE_NQ_REP_HOLDOUT_20261229: Cierre del Nasdaq con VIX alto en REP y HOLDOUT: +8,46 USD por micro (DESC +23,36), p 0,15; no concluye. `cierre_nq_rep_holdout_20261229/RESULTADO.md`. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->
+- **NO MEDIDO:** Otros niveles, horas o mercados: no se miden sobre estos datos. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->

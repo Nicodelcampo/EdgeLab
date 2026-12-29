@@ -23,17 +23,17 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 139 | Palancas (`PALANCA_DE_DISENO`): 144
+- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 144
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
-  - `F-CIERRE-NQ-CON-TENSION-SUMA-A-T-Y-ORB` (2026-12-29): Seguir al Nasdaq de 15:02 a 15:55 para el lado del día (09:30 a 15:00) cuando el VIX previo…
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
+  - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (371 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (372 vigentes en FACTORES.jsonl)
 - `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
 - `F-VIX-A-FAVOR-T-ORB-2020-2022-NO` (2026-12-29): VIX a favor de la operación desde las 09:30 como filtro de T y ORB_NQ
 - `F-VACIO-APOYO-EXTERNO-26` (2026-12-29): Usar presión M1 del índice vecino para anticipar cruce de vacíos
@@ -51,6 +51,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-FLUJO-OBLIGADO-POR-ACCION-VALE-LO-QUE-CUESTA` (2026-12-29): Flujo obligado con fecha u hora pública, acción por acción (dividendos, bloqu…
 - `F-DISCURSOS-FED-NO` (2026-12-29): Discursos de la Junta de la Fed con hora anunciada: comprar antes, seguir la…
 - `F-DIAS-BUENOS-NQ-NO-SE-COBRAN-AFUERA` (2026-12-29): Usar la entrada o la ganancia de T y ORB_NQ como aviso para operar metales, e…
+- `F-CIERRE-NQ-CON-TENSION-REP-HOLDOUT-NO-CONCLUYE` (2026-12-29): Seguir al Nasdaq de 15:02 a 15:55 para el lado del día cuando el VIX previo c…
 - `F-AVANCE-PAREJO-SOLO-NO` (2026-12-29): Avance parejo (orden grande partida en pedazos) contra salto, por precio M1:…
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
@@ -58,12 +59,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-TRZ-SIN-COMPLEMENTO-CHICO` (2026-12-28): Agregar patas de pocas operaciones (oro y Russell de las 10:02, BCE_SIGUE, TE…
 - `F-TARDE-TRAS-MANANA-FALLIDA-NO` (2026-12-28): Ruptura de la tarde sólo si las de la mañana fallaron; comprar el quiebre fal…
 - `F-T-Y-ORB-ACOMPANADAS-REP-HOLDOUT-NO-CONCLUYE` (2026-12-28): Operar T y ORB_NQ sólo cuando otra regla del grupo ya está abierta para el mi…
-- `F-OPTIMIZAR-INTRADIA-NO-PAGA` (2026-12-28): Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de…
-- Ver lista completa `NO_REPETIR` (371) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (372) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
-- Aperturas confirmatorias activas: 79 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
+- Aperturas confirmatorias activas: 80 (ZONAS_GAPS:ZGAP-NQ-CANASTA, U1_RACIMOS_GRILLA_NQ:U1-RACIMOS-GRILLA-NQ, U1_ZONAS_BT2_NQ:U1-ZONAS-BT2-NQ, U1_ZONAS_BT2_ES:U1-ZONAS-BT2-ES, U1_RACIMOS_GRILLA_ES:U1-RACIMOS-GRILLA-ES)
 
 ## 6. Arranque y Cierre Obligatorios (4 comandos)
 1. `python tools/estado.py`  2. `python tools/antecedentes.py "<idea>" --familia <FAM>`
