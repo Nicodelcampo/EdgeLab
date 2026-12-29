@@ -23,3 +23,9 @@ Cada mes: las 60 acciones con más dólares operados el mes anterior, precio may
 
 ## Qué se exige
 Neto positivo desde 2018 y antes; t mayor que 2,5 (la mejor de cuatro); mejor que su control con p menor que 0,05; y Sharpe de 1,5 o más en DESC, porque afuera queda cerca de un tercio. Si ninguna cubre el costo, se cierra sin variantes.
+
+## Segunda tanda, escrita después de ver la primera y antes de medir ésta
+La primera no pagó: en la acción suelta la tendencia del día no existe, y lo propio de cada una se devuelve. Queda como supuesto que **la tendencia es de la canasta, no de la acción**. Si es así, tiene que verse en otras canastas que tienen fondos apalancados encima, obligados a comprar lo que sube y vender lo que baja.
+
+5. **BANDA_CANASTAS.** La misma BANDA, sin tocar, en los fondos cotizados sin apalancar que tienen uno apalancado de la misma canasta y que no son un índice que ya operamos: SMH, XLF, XLE, XBI, KRE, GDX, GDXJ, XOP, FXI, EEM, EWZ, TLT, GLD, SLV, USO, UNG, XLK, KWEB, FNGS, IBIT. Sólo los meses en que están entre los 200 más operados. Mismos controles y misma exigencia.
+Comprobación del medidor, no cuenta como idea: BANDA en QQQ, SPY, DIA e IWM. Tiene que dar bruto a favor en QQQ desde 2018, porque eso ya se sabe.
