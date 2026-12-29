@@ -1470,10 +1470,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (125)
+## EN_SEGUIMIENTO (126)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Leer afuera las diez mejores celdas de una búsqueda aunque ninguna supere el máximo del azar** (`F-DIEZ-MEJORES-BAJO-EL-AZAR-CONSERVAN-UN-TERCIO`, 2026-12-29, DIEZ_MEJORES_REP_HOLDOUT_20261229)
+  - Efecto: REP y HOLDOUT: neto 0,0533 desvíos (t 1,45), 34 % de DESC; placebo −0,0174 (p 0,0299); 8 de 10 positivas y ninguna probada
+  - Dónde: EMD RTY YM ES 6B; REP y HOLDOUT gastados para estas diez
+  - Siguiente: Para cambiar la vara hace falta la curva entera: cuánto conserva cada nivel de t en todas las celdas trasladadas, publicando sólo totales
+  - Evidencia: `docs/research/diez_mejores_rep_holdout_20261229/RESULTADO.md`, `docs/research/traslado_nq_20261228/EXPLORACION.md`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
