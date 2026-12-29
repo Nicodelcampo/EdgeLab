@@ -49,6 +49,8 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.
+- **Llevar una regla a otro mercado:** sólo con `trasladar <lote> --mercados …`. Adapta reloj, umbrales, tamaño, lado y costo, y avisa si la regla quedó muda. Lo que falla en NQ ya se probó en los 15 futuros y no sirve (`docs/research/traslado_nq_20261228/EXPLORACION.md`).
+- **`S.c16` no es un precio:** para retornos o huecos, `retorno16` y `cierre16_previo` (K75).
 - `estrategias [ID] --write`: rehace y audita las que muestran ventaja (`config/estrategias.json` → `docs/estrategias/`). `paridad ID archivo.csv`: antes de usar una versión de NT8. Una regla escrita en un documento no se da por buena: se contrasta con el código que dio el número.
 - `aporte <lote|ID>`: ¿suma una apuesta o es más de lo mismo? Se juzga la familia entera, no la mejor variante. Obligatorio antes de sumar algo a una canasta.
 - **Cambiar una regla ya medida** (stop, objetivo, entrada, reentrada, parámetros): sólo con `edgelab.sdk.variantes`. `preparar` rechaza horas corridas y años sellados, `elegir_afuera` elige dejando un año afuera y `prueba_neutra` corre el cambio en un mercado al azar: si ahí gana, mira el futuro (K74).

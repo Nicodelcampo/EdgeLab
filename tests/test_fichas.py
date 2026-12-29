@@ -109,13 +109,13 @@ def test_iv_nasdaq_usa_la_vispera(monkeypatch):
 
 
 def test_prima_iv_no_mira_el_dia(monkeypatch):
-    M = _mercado(300); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(9); c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t); M.S = pd.DataFrame(dict(c16=100 + r.normal(0, 1, len(t)).cumsum()), index=M.ses); monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.prima_iv(M)["activa"]
+    M = _mercado(300); t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(9); c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t); M.S = pd.DataFrame(dict(c16=100 + r.normal(0, 1, len(t)).cumsum()), index=M.ses).assign(c=0.0, c_crudo=0.0, empalme=False); monkeypatch.setattr(Q, "_cboe", lambda: c); a = Q.prima_iv(M)["activa"]
     k = 260; M.S.iloc[k:, M.S.columns.get_loc("c16")] *= 1.2; b = Q.prima_iv(M)["activa"]; assert a[:k].any() and (b[:k + 1] == a[:k + 1]).all() and (b != a).any()
 
 
 def test_desvio_60_40_y_caida_fuerte_usan_la_vispera(monkeypatch):
     M = _mercado(400); r = np.random.default_rng(4); n = len(M.ses)
-    T = {k: pd.DataFrame(dict(fecha=M.ses, c16=100 * np.exp(r.normal(0, s, n).cumsum()), contigua=np.r_[False, np.ones(n - 1, bool)], empalme=False)) for k, s in (("ES", 0.01), ("ZN", 0.003))}
+    T = {k: pd.DataFrame(dict(fecha=M.ses, c16=100 * np.exp(r.normal(0, s, n).cumsum()), contigua=np.r_[False, np.ones(n - 1, bool)], empalme=False, c=0.0, c_crudo=0.0)) for k, s in (("ES", 0.01), ("ZN", 0.003))}
     M.S = T["ES"].set_index("fecha"); monkeypatch.setattr(Q, "cargar_sesiones_nt8", lambda k, b: T[k].copy()); k = 350
     def medir():
         Q._desvio_60_40.cache_clear(); return [f(M, **p) for f, p in ((Q.rebalanceo_60_40, {}), (Q.caida_fuerte, {}), (Q.caida_fuerte, dict(propia=True)))]
@@ -171,7 +171,7 @@ def test_limite_con_respaldo_y_comision():
 
 def test_senales_nuevas_son_causales(monkeypatch):
     M = _mercado(200)
-    M.S = pd.DataFrame(dict(c16=M.primera(M.O, 955, 5)), index=M.ses)
+    M.S = pd.DataFrame(dict(c16=M.primera(M.O, 955, 5)), index=M.ses).assign(c=0.0, c_crudo=0.0, empalme=False)
     # RUPTURA_24H_NY
     a10 = Q.ruptura_24h_ny(M, "10:00", 1); a11 = Q.ruptura_24h_ny(M, "11:00", 1)
     N = _mercado(200); N.S = M.S.copy()
@@ -191,7 +191,7 @@ def test_senales_nuevas_son_causales(monkeypatch):
     t = pd.to_datetime(M.ses.astype(str)); r = np.random.default_rng(11)
     c = pd.DataFrame({v: 15 + r.normal(0, 2, len(t)) for v in Q.IV.values()}, index=t)
     monkeypatch.setattr(Q, "_cboe", lambda: c)
-    G = _mercado(200, sym="GC"); G.S = pd.DataFrame(dict(c16=1800 + r.normal(0, 5, len(t)).cumsum()), index=G.ses)
+    G = _mercado(200, sym="GC"); G.S = pd.DataFrame(dict(c16=1800 + r.normal(0, 5, len(t)).cumsum()), index=G.ses).assign(c=0.0, c_crudo=0.0, empalme=False)
     assert Q.prima_iv(G)["valida"].any() and Q.prima_iv(M, indice_iv="vxn_close")["valida"].any()
     # SIEMPRE, GOLDMAN_ROLL, TEMPORADA_NKD, VOL_SURFACE
     assert Q.siempre(M)["activa"].all() and Q.goldman_roll(M)["activa"].any() and Q.temporada_nkd(M)["activa"].any()

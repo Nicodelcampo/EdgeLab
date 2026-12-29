@@ -1,5 +1,8 @@
 # K75 — Un cierre corrido por los cambios de contrato, usado como si fuera un precio
 
+Estado: RESUELTO (2026-12-29), con guarda en código.
+
+
 **Qué pasó.** `S.c16` trae sumados todos los saltos de contrato posteriores: el NQ de 2012 figura en 6.200 en vez de 2.700. Restar dos cierres está bien; dividir por él o compararlo con una vela, no. `edgelab/sdk/senales.py` lo hacía en seis lugares.
 
 **Cómo se vio.** Al igualar frecuencias para trasladar reglas, `GAP_DOMINGO` avisaba el 99 % de los lunes: el «hueco» medio era de 50 rangos, y siempre para el mismo lado.

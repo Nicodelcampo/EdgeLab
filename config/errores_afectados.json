@@ -162,5 +162,18 @@
    "las operaciones base (hora de entrada, precio y resultado) estaban bien: no cambia ningún resultado neto publicado ni lo leído en REP u HOLDOUT"
   ],
   "resuelto": "2026-12-28: edgelab/sdk/variantes.py (preparar, ubicar_salida, prueba_neutra) y tests/test_variantes.py, que además exige pasar por ahí a todo estudio nuevo que recorra velas"
+ },
+ "K75": {
+  "fecha": "2026-12-28",
+  "que": "el cierre de 16:00 corrido por los cambios de contrato (S.c16) usado como precio en edgelab/sdk/senales.py: retornos divididos por un nivel inflado y huecos medidos contra él",
+  "afecta": [],
+  "familias": [
+   "IDEAS_MASIVAS_OPUS"
+  ],
+  "notas": [
+   "GAP_DOMINGO, DIA_EXTREMO, PRIMA_IV y REBALANCEO_60_40 operaban otros días: sus números anteriores al 2026-12-29 no se citan; los corregidos están en docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md",
+   "CAIDA_FUERTE 0,67 (leyó REP) conserva el 99,7 % de los días y PANICO (leyó REP y HOLDOUT) el 100 %: sus lecturas quedan como están"
+  ],
+  "resuelto": "2026-12-29: cierre16_previo y retorno16 en edgelab/sdk/senales.py; `python -m edgelab revisar` rechaza cualquier señal que cambie al desplazar el ajuste; tests/test_traslado.py reproduce el error"
  }
 }

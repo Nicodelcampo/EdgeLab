@@ -11,7 +11,7 @@ Lo que usa ticks, opciones por strike o zonas de NQ no se traslada: esos datos n
 **Falló en NQ:** en DESC no llega a neto positivo con t de 2 y p de placebo menor que 0,05.
 
 **Cómo se adapta** (`edgelab/sdk/traslado.py`, igual para todas y decidido antes): reloj propio del mercado cuando la razón es su sesión, y Nueva York cuando es la Fed, el VIX o el calendario; tamaños en rangos medios del destino; umbrales fijos corridos para avisar tan seguido como en NQ, sólo con el pasado; lado contrario en refugios (bonos, yen) para lo que compra riesgo; volatilidad implícita propia o no se traslada; contrato chico con su costo.
-En los módulos, los topes en puntos: cada sesión del destino se lleva a la escala de NQ con el cociente de sus rangos medios previos.
+En los módulos, los topes en puntos: el precio del destino se multiplica por un factor fijo, la mediana del cociente entre el rango medio de NQ y el suyo. (Corregido el 2026-12-29 antes de medir: un factor distinto por sesión metía saltos falsos entre días.)
 
 **Motivo:** la misma conducta (fondos lentos, cierre forzado, miedo) puede existir donde hay menos competencia que en NQ. **En contra:** lo medido dice que lo genérico elegido por mercado conserva 5 %, y los módulos en CFD de otros países ya perdieron. Lo esperado es poco.
 

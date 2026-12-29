@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-28
+Fecha: 2026-12-29
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -11,7 +11,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Contador global: `997` campanas / `538,668,476` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1, BOLETA-VIVA; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
-- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
+- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K75: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
 
 ## 2. Guardas y Leyes Empiricas Activas
 - Costos canonicos unicos: `edgelab/costos.py` (`config/costos/costos_canonicos.json`); prohibido tablas ad-hoc
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 139
+- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 140
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
@@ -33,7 +33,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (350 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (352 vigentes en FACTORES.jsonl)
+- `F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA` (2026-12-29): Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con r…
+- `F-HUECO-DOMINGO-Y-PRIMA-CBOE-CORREGIDOS` (2026-12-29): Contra el hueco del domingo y prima de volatilidad CBOE alta en índices, rehe…
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
 - `F-VACIOS-VOLUMEN-M1-NO-PAGA` (2026-12-28): Entrar a una zona de poco volumen del perfil armado con velas M1 (con o sin z…
@@ -57,9 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-TRABADO-TEMPORALIDAD-MAYOR-NO` (2026-12-27): Mercado trabado 20 a 120 sesiones, amplitud o doble pico diario: seguir el mo…
 - `F-TRABADO-SALIDAS-Y-HORAS-NO` (2026-12-27): Subir el R de trabado con amplitud usando stop corto, objetivo, seguir giros,…
 - `F-TRABADO-FILTROS-QUE-NO` (2026-12-27): Filtrar trabado con amplitud por nivel del VIX, VIX9D, sesgo, gamma, índice d…
-- `F-TRABADO-DISENO-NO` (2026-12-27): Reentrar después del stop, salir antes, esperar un retroceso o cortar la oper…
-- `F-TRABADO-CUATRO-CONDICIONES` (2026-12-27): Filtrar trabado con amplitud: sale del rango de ayer, se mueve más que los de…
-- Ver lista completa `NO_REPETIR` (350) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (352) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

@@ -20,7 +20,7 @@ import numpy as np
 
 from edgelab.sdk import fichas as F
 from edgelab.sdk.en_cuenta import CHICO
-from edgelab.sdk.senales import COLUMNAS_MIN, FUTUROS_16, INDICES, IV, M0, SENALES, Mercado, minuto
+from edgelab.sdk.senales import COLUMNAS_MIN, FUTUROS_16, INDICES, IV, M0, SENALES, Mercado, cargar_con_pasado, minuto
 
 # Apertura y cierre (liquidación) de la sesión principal, hora de Nueva York. Los que no están usan 09:30 a 16:00. NKD: su sesión de contado cae de noche, no se puede alinear y queda en Nueva York.
 SESION = {"GC": ("08:20", "13:30"), "SI": ("08:25", "13:25"), "HG": ("08:10", "13:00"), "CL": ("09:00", "14:30"), "NG": ("09:00", "14:30"), "ZN": ("08:20", "15:00"), "ZB": ("08:20", "15:00"),
@@ -62,6 +62,17 @@ def reloj_propio(M: Mercado) -> Mercado:
     if (a, b) == (A, B): return M
     X = {k: None if getattr(M, k) is None else np.concatenate([_tramo(getattr(M, k)[:, p:q], n, j) for p, q, n in ((0, a, A), (a, b, B - A), (b, COLUMNAS_MIN, COLUMNAS_MIN - B))], 1) for k, j in JUNTA.items()}
     R = replace(M, **X); S = M.S.copy(); S["c16"] = S.c16.to_numpy(float) + R.ultimo(960) - M.ultimo(960); return replace(R, S=S)          # c16 trae el ajuste de empalme: se le suma sólo el cambio de hora
+
+
+def sin_hueco(M: Mercado) -> Mercado:
+    """Llena con velas planas, al último cierre y sin volumen, los minutos que el reloj propio deja vacíos entre las 09:30 y las 16:00. Hace falta para el código que exige una
+    sesión completa: Franklin pide 380 velas y los módulos Z y T cuentan minutos, así que en el oro quedaban mudos sin avisar. Las fichas no lo necesitan."""
+    a, b = 570 - M0, 960 - M0; ap, ci = cortes(M.sym)
+    if ci - ap >= b - a: return M
+    d = ci - ap; h = slice(a + d // 2, b - (d - d // 2)); C = M.C[:, :h.stop]; k = np.where(np.isfinite(C), np.arange(C.shape[1]), 0).max(1); u = C[np.arange(len(C)), k]; hay = np.isfinite(M.C[:, h.stop:b]).any(1) & (k >= a); X = {}
+    for n in "OHLCV":
+        if getattr(M, n) is not None: Y = getattr(M, n).copy(); Y[hay, h] = 0.0 if n == "V" else u[hay, None]; X[n] = Y
+    return replace(M, **X)
 
 
 def minuto_real(sym: str, m: int) -> int:
@@ -136,3 +147,19 @@ def trasladar(f: dict[str, Any], sym: str, frec: dict[str, float]) -> tuple[dict
         if v != list(f["ventana"]): notas.append(f"ventana {v[0]} a {v[1]}")
         g["ventana"] = v
     g |= dict(mercados=[sym], contrato={sym: CHICO.get(sym, sym)}, costo="fijo", id=f"{f['id']}@{sym}"); F.completar(g); return g, "propio" if propio else "NY", notas
+
+
+def medir(fichas: list[dict[str, Any]], mercados: list[str], origen: str = "NQ") -> list[dict[str, Any]]:
+    """Cada ficha en el origen y en cada mercado, ya trasladada, sólo en DESC: qué se cambió, cuán seguido avisa contra el origen (si no se parece, el traslado está mal) y cuánto deja."""
+    N = cargar_con_pasado(origen, ("DESC",)); fr = frecuencias(N, fichas); out: list[dict[str, Any]] = []; base: dict[str, float] = {}
+    for sym in [origen, *[m for m in mercados if m != origen]]:
+        M = N if sym == origen else cargar_con_pasado(sym, ("DESC",)); P = reloj_propio(M)
+        for f in fichas:
+            try: g, reloj, notas = trasladar(f, sym, fr)
+            except NoAplica as e: out.append(dict(id=f["id"], mercado=sym, nota=str(e))); continue
+            o = F.operar(P if reloj == "propio" else M, g); x = o[o.clase == "EVENTO"]; n = len(x); q = n / max(o.fecha.nunique(), 1); base.setdefault(f["id"], q)
+            r = dict(id=f["id"], mercado=sym, ops=n, frecuencia=round(q / base[f["id"]], 2) if base[f["id"]] else None, bruto=round(float(x.bruto.mean()), 4), neto=round(float(x.R.mean()), 4), t=round(float(x.R.mean() / x.R.std() * n ** .5), 2) if n > 20 else None, nota="; ".join(dict.fromkeys(notas)))
+            if n and not .5 <= (r["frecuencia"] or 1) <= 2: r["nota"] = "REVISAR: avisa muy distinto que en el origen; " + r["nota"]
+            if not n: r["nota"] = "REVISAR: no opera nunca; " + r["nota"]
+            out.append(r)
+    return out

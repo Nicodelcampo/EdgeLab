@@ -91,7 +91,8 @@ def cierre16_previo(S: pd.DataFrame) -> np.ndarray:
     """Cierre de las 16:00 de la sesión anterior, en la escala de precios de hoy: el mismo contrato y los mismos puntos que las velas `O/H/L/C`.
     `S.c16` viene corrido por todos los cambios de contrato posteriores (NQ de 2012 figura en 6.200 en vez de 2.700): sirve para restar dos cierres,
     nunca para dividir ni para compararlo con una vela (docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md)."""
-    c = S.c16.to_numpy(float); return np.r_[np.nan, c[:-1]] - (S.c.to_numpy(float) - S.c_crudo.to_numpy(float))
+    c, corre = S.c16.to_numpy(float), S.c.to_numpy(float) - S.c_crudo.to_numpy(float); ayer = np.r_[np.nan, corre[:-1]]          # el corrimiento sólo cambia el día del empalme; los demás sale de la víspera, sin tocar el cierre de hoy
+    return np.r_[np.nan, c[:-1]] - np.where(S.empalme.to_numpy(bool), corre, ayer)
 
 
 def retorno16(S: pd.DataFrame) -> np.ndarray:

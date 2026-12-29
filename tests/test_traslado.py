@@ -9,7 +9,7 @@ from edgelab.sdk import fichas as F, senales as S, traslado as T
 def _mercado(sym="NQ", n=400, semilla=1):
     g = np.random.default_rng(semilla); f = pd.bdate_range("2012-01-02", periods=n); ses = (f.year * 10000 + f.month * 100 + f.day).to_numpy(np.int64)
     C = 3000 + np.cumsum(g.normal(0, 1.0, n * S.COLUMNAS_MIN)).reshape(n, -1); O = np.c_[np.r_[3000, C[:-1, -1]], C[:, :-1]]; e = np.abs(g.normal(0, .5, C.shape)); H, L = np.maximum(O, C) + e, np.minimum(O, C) - e
-    t = pd.DataFrame(dict(c16=C[:, 960 - S.M0 - 1], c=C[:, -1], c_crudo=C[:, -1], atr=np.full(n, 40.0)), index=ses); return S.Mercado(sym, ses, np.full(n, "DESC"), np.r_[False, np.ones(n - 1, bool)], np.zeros(n, bool), O, H, L, C, t, np.ones(C.shape))
+    t = pd.DataFrame(dict(c16=C[:, 960 - S.M0 - 1], c=C[:, -1], c_crudo=C[:, -1], empalme=np.zeros(n, bool), atr=np.full(n, 40.0)), index=ses); return S.Mercado(sym, ses, np.full(n, "DESC"), np.r_[False, np.ones(n - 1, bool)], np.zeros(n, bool), O, H, L, C, t, np.ones(C.shape))
 
 
 def _disfrazar(M, sym, escala):
@@ -32,6 +32,11 @@ def test_el_reloj_no_pierde_ni_inventa(sym):
     assert np.allclose(R.S.c16, M.C[:, b - 1])
     for m in (-355, -200, 100, 569, 570, 600, 959, 960, 1019):
         if np.isfinite(R.O[0, m - S.M0]) and m not in (570 + 195, 990): assert np.allclose(R.O[:, m - S.M0], M.O[:, T.minuto_real(sym, m) - S.M0]), m
+
+
+def test_el_hueco_se_llena_plano_y_sin_volumen():
+    M = _mercado("GC", 30); R = T.reloj_propio(M); L = T.sin_hueco(R); q = slice(930, 1320); assert np.isfinite(R.C[:, q]).sum(1).max() == 310 and np.isfinite(L.C[:, q]).all() and np.allclose(np.nansum(L.V, 1), np.nansum(R.V, 1))
+    v = np.isfinite(R.C); assert np.allclose(L.C[v], R.C[v]) and np.allclose(np.nanmax(L.H, 1), np.nanmax(R.H, 1)) and (L.H[:, q][~v[:, q]] == L.L[:, q][~v[:, q]]).all()
 
 
 def test_mercado_con_la_misma_sesion_queda_igual():
@@ -73,7 +78,7 @@ def test_lo_que_no_tiene_sentido_dice_por_que():
 
 def test_el_ajuste_por_cambio_de_contrato_no_entra_en_los_porcentajes():
     """Reproduce el error del 2026-12-28: con un cambio de contrato, `c16` corre todo lo anterior y un retorno o un hueco medidos contra él salen mal."""
-    M = _mercado(n=60); salto = 3500.0; C16 = M.S.c16.to_numpy(); A = M.S.copy(); A.iloc[:40, [A.columns.get_loc("c16"), A.columns.get_loc("c")]] += salto          # el contrato cambia en la sesión 40
+    M = _mercado(n=60); salto = 3500.0; C16 = M.S.c16.to_numpy(); A = M.S.copy(); A.iloc[:40, [A.columns.get_loc("c16"), A.columns.get_loc("c")]] += salto; A.iloc[40, A.columns.get_loc('empalme')] = True          # el contrato cambia en la sesión 40
     r = np.r_[np.nan, C16[1:] / C16[:-1] - 1]; k = np.arange(60) != 40; assert np.allclose(S.retorno16(A)[k], r[k], equal_nan=True) and np.allclose(S.cierre16_previo(A)[1:40], C16[:39])
     mal = np.r_[np.nan, A.c16.to_numpy()[1:] / A.c16.to_numpy()[:-1] - 1]; assert abs(mal[20] / r[20] - 1) > .4          # la cuenta vieja achicaba el retorno a menos de la mitad
 

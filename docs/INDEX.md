@@ -34,7 +34,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2748 |
+| `docs/research` | 2749 |
 | `docs/spike_in` | 1 |
 | `docs/transferencias` | 3 |
 | `docs/validation` | 1 |
@@ -119,6 +119,6 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 - `docs/research/oro_picos_versiones_20261227/IDEAS.md` — SUPERADO
 - `docs/research/yen_en_cuenta_20261227/EXPLORACION.md` — EXPLORACION. No abrió HOLDOUT: de ese tramo sólo se contaron fechas.
 
-## Documentos nuevos sin `Estado:` (1)
+## Documentos nuevos sin `Estado:` (0)
 
-- docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md: falta `Estado:` en el encabezado
+Ninguno.
