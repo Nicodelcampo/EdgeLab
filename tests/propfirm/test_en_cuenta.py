@@ -60,3 +60,11 @@ def test_una_regla_sin_motivo_no_se_descuenta_como_las_que_lo_tenian():
     q = Q.conservacion(); f = dict(id="x", senal="SIEMPRE", ventana=["09:30", "15:55"]); con = {**f, "motivo": "los fondos apalancados rebalancean al cierre"}
     assert q["sin_motivo"] <= .10 < q["otra"] and Q.familia(F.completar(f)) == "sin_motivo" and Q.familia(F.completar({**f, "motivo": "  "})) == "sin_motivo" and Q.familia(F.completar(con)) == "otra" and F.huella(f) == F.huella(con)
     assert Q.exigencia(12, 300, de="sin_motivo")["sola"]["veredicto"] == "EN VANO" and Q.exigencia(12, 300, de="otra")["sola"]["bruto_desc"] < Q.exigencia(12, 300, de="sin_motivo")["sola"]["bruto_desc"] / 4
+
+
+def test_lo_que_queda_rechaza_el_cero_que_queria_decir_sin_descuento():
+    """El error (2026-12-29): `queda=0` quitó toda la ventaja y la cuenta «perdía» 88 de cada 100 veces; con 1 pierde 14."""
+    from edgelab.sdk import en_cuenta
+    assert en_cuenta.lo_que_queda(1) == 1.0 and en_cuenta.lo_que_queda(.3) == .3
+    for malo in (0, -.2, 1.5, float("nan")):
+        with pytest.raises(ValueError): en_cuenta.lo_que_queda(malo)

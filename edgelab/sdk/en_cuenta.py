@@ -96,8 +96,15 @@ def referencia() -> pd.DataFrame:
     x = d.reindex(ses); neto = x.bruto - x.costo; quita = neto.mean() * (1 - ORB_NETO_R / e.R.mean()); z = pd.DataFrame(dict(neto=neto - quita, peor=x.peor - x.costo - quita)).fillna(0.0).round(2); z.index.name = "fecha"; z.to_csv(REFERENCIA, lineterminator="\n"); _orb.cache_clear(); return z
 
 
+def lo_que_queda(queda: float) -> float:
+    """Parte de la ventaja que se supone que queda: 1 es sin descuento y 0,3 deja el 30 %. Con 0 la regla no vale nada y la cuenta siempre pierde, así que se rechaza: es casi seguro un «sin descuento» mal escrito (pasó en `reparto_acompanadas_20261229`)."""
+    if not 0 < queda <= 1: raise ValueError(f"`queda` = {queda}: tiene que estar entre 0 (sin incluir) y 1; sin descuento es 1")
+    return float(queda)
+
+
 def juzgar(o: pd.DataFrame, queda: float) -> dict[str, Any] | None:
     """La regla en la cuenta: cómo es hoy (días por mes, bruto, costo y desvío por día en dólares), con `queda` de su bruto sola y al lado de ORB_NQ. Vacío si no hay dólares o hay menos de 30 días desde 2018."""
+    queda = lo_que_queda(queda)
     if "usd" not in o: return None
     fechas, orb, orb_peor = _orb(); d = por_dia(o).reindex(fechas); hay = d.bruto.notna().to_numpy(); n = int(hay.sum())
     if n < 30: return None

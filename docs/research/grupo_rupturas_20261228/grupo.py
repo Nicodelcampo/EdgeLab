@@ -70,7 +70,7 @@ def resumen(d, ses):
 
 
 def cuenta(d, m, ses, queda=.5):
-    a = ses >= CORTE; x, y = d[a], m[a]; h = x != 0; q = np.where(h, x[h].mean() * (1 - queda), 0.0); j = E.cuenta(x - q, y - q); return dict(cuenta_mitad=j["neto"], pierde=j["pierde"])
+    queda = E.lo_que_queda(queda); a = ses >= CORTE; x, y = d[a], m[a]; h = x != 0; q = np.where(h, x[h].mean() * (1 - queda), 0.0); j = E.cuenta(x - q, y - q); return dict(cuenta_mitad=j["neto"], pierde=j["pierde"])
 
 
 def parte_b(T):

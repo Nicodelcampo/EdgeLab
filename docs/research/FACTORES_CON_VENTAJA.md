@@ -695,7 +695,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (141)
+## PALANCA_DE_DISENO (142)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Toda prueba por azar con corrección Benjamini-Hochberg
   - Siguiente: Exigir 1/(sorteos+1) menor que q dividido la cantidad de pruebas
   - Evidencia: `docs/research/miedos_relativos_20261229/filtros.py`
+- **Tipo de motivo: noticia pública que se sigue después de salir** (`F-LA-NOTICIA-SE-COBRA-EN-MINUTOS`, 2026-12-29, quien_compro_la_subasta_20261229)
+  - Efecto: Golpes sin aviso, discursos de la Fed y subastas: 23 reglas, ninguna pasa; la reacción se completa en 5 a 30 minutos y después no hay dirección
+  - Dónde: 16 futuros en DESC
+  - Siguiente: Pedir en el motivo que el obligado opere durante horas; no proponer «sale un dato, seguilo»
+  - Evidencia: `docs/research/quien_compro_la_subasta_20261229/EXPLORACION.md`, `docs/research/sorpresas_del_dia_20261229/EXPLORACION.md`, `docs/research/discursos_fed_20261229/EXPLORACION.md`
 - **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
   - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
@@ -2105,7 +2110,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (359)
+## NO_REPETIR (362)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2154,6 +2159,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros M1, DESC, umbral propio de cada mercado y hora
   - Siguiente: No repetir golpes aislados ni arrastre entre mercados
   - Evidencia: `docs/research/sorpresas_del_dia_20261229/EXPLORACION.md`, `docs/research/sorpresas_del_dia_20261229/TABLA.csv`
+- **Más tamaño a T y ORB_NQ cuando van acompañadas y menos cuando van solas, con el mismo desvío diario** (`F-REPARTO-DE-TAMANO-ACOMPANADAS-NO`, 2026-12-29, reparto_acompanadas_20261229)
+  - Efecto: En DESC el Sharpe sube de 1,52 a 1,73, pero con la ventaja que quedó en REP y HOLDOUT baja 0,02 a 0,20: las acompañadas ganan más y también juntan más riesgo
+  - Dónde: NQ, 3.548 operaciones en DESC
+  - Siguiente: Mismo tamaño siempre
+  - Evidencia: `docs/research/reparto_acompanadas_20261229/EXPLORACION.md`, `docs/research/reparto_acompanadas_20261229/REPARTO.csv`
+- **Discursos de la Junta de la Fed con hora anunciada: comprar antes, seguir la primera hora, seguir al bono en índices, la noche siguiente e ir contra el movimiento previo de tasas** (`F-DISCURSOS-FED-NO`, 2026-12-29, discursos_fed_20261229)
+  - Efecto: Cuatro de cinco pierden; la mejor +0,019 rangos netos (t 0,5) e igual a su control. A la hora del discurso el mercado se mueve 1,65 veces lo normal, sin dirección después
+  - Dónde: Índices, ZN, metales y divisas, 2017 a 2026 en DESC
+  - Siguiente: Usar DISCURSOS.csv sólo como aviso de volatilidad
+  - Evidencia: `docs/research/discursos_fed_20261229/EXPLORACION.md`, `docs/research/discursos_fed_20261229/TABLA.csv`
+- **Parte de los operadores primarios y cola de cada subasta del Tesoro, contra las 8 previas del mismo plazo** (`F-RESULTADO-DE-SUBASTA-EN-CINCO-MINUTOS`, 2026-12-29, quien_compro_la_subasta_20261229)
+  - Efecto: ZN se mueve −0,095 y +0,096 rangos en los primeros 5 minutos (t −12,6) y nada después (t 1,2); seis reglas desde el minuto 5 pierden en bonos e índices
+  - Dónde: ZN, ZB y cuatro índices, 2009 a 2026 en DESC
+  - Siguiente: No operar después del resultado
+  - Evidencia: `docs/research/quien_compro_la_subasta_20261229/EXPLORACION.md`, `docs/research/quien_compro_la_subasta_20261229/MECANISMO.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
