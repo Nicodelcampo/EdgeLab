@@ -23,17 +23,18 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 139 | Palancas (`PALANCA_DE_DISENO`): 142
+  - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
   - `F-VIX-M1-CONFIRMA-APERTURA` (2026-12-27): VOLIDX_M1 confirmando vs contradiciendo la dirección de la ruptura de apertura (F4: NQ/ES e…
-  - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (362 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (363 vigentes en FACTORES.jsonl)
+- `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
 - `F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN` (2026-12-29): Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda
 - `F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA` (2026-12-29): Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con r…
 - `F-TENDENCIA-DEL-DIA-NO-ESTA-EN-ACCIONES-SUELTAS` (2026-12-29): Banda de ruido, noche que se devuelve y tironeo entre día y noche en las 60 a…
@@ -58,7 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ESTADO-O-NO-PAGA-EN-OTROS-LUGARES` (2026-12-28): Tendencia calma (estado O) como contexto: por hora, decidiendo de noche, sobr…
 - `F-ESPECULADORES-APRETADOS-EXISTE-NO-PAGA` (2026-12-28): A las 10:00 el precio va más de 0,5 ATR contra especuladores muy cargados: se…
 - `F-DIAS-LIBRES-DEL-GRUPO-NO-ALCANZAN` (2026-12-28): Buscar reglas sólo para los días en que T, R, Z y ORB_NQ no operan
-- Ver lista completa `NO_REPETIR` (362) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (363) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

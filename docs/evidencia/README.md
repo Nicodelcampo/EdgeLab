@@ -4,6 +4,10 @@
 
 El objetivo para comparar alternativas es la proporción de caminos con al menos un retiro **y caja positiva después de todos los gastos a 90 ruedas**, con el mismo presupuesto. También importan la pérdida del presupuesto y el tiempo al primer cobro. El repositorio todavía no publica esa comparación homogénea para todas las candidatas. Este orden refleja la evidencia disponible, sin asignar una probabilidad real de éxito.
 
+## Investigación de estrategias nuevas
+
+[Resultados de las tandas 17 a 19](../research/payout_desc_20261227/SENSORES_DESC.md). Entre las ideas nuevas, priorizar el contraste entre presión de petróleo y calendario de fin de mes en ES. La combinación elevó el neto por entrada en DESC, redujo el total frente al petróleo solo en los años activos y no alcanza la frecuencia exigida. Ninguna incorporación a cartera.
+
 ## Qué cambia la decisión
 
 [Estudio de la canasta](../research/canasta_intradia_t_20261228/RESULTADO.md) · [Regla fijada y exposición previa](../research/canasta_intradia_t_20261228/PREREGISTRO.md) · [Motor de cuenta](../../edgelab/sdk/en_cuenta.py)
