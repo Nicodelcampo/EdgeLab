@@ -63,6 +63,7 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - Sin parámetros por defecto atados a constantes en MAYÚSCULAS, sin funciones duplicadas y sin `simular*`/`_sim*` sin calibrar.
 - Módulo nuevo en `edgelab/`: registrarlo en `config/modules.json`. `RESULTADO*.md` nuevo: `Frecuencia:`, `Lectura en dos preguntas:` y su factor.
 - `tools/cierre.py` completo antes de `push` o de confirmar; en commits de exploración alcanza `--rapido`.
+- En cada copia nueva, una vez: `git config core.hooksPath .githooks`. Frena la subida si los índices están viejos, aunque sólo se suba un `IDEAS.md`.
 
 ## 7. Cartera vigente
 Núcleo 3P confirmado, swing y con capital propio: `IBS_US2` + `TEMPORADA_INTL4` + `CRIPTO_COMBO` (detalle en `docs/cartera/EDGES_PROBABLES.md`; boleta con `tools/boleta_diaria_nucleo3p.py`). Las cuentas prop intradía necesitan otras patas, planas antes del cierre. El dinero real lo decide Nico.
