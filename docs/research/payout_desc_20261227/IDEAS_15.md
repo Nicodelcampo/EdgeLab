@@ -1,0 +1,6 @@
+# Qué cambió en el cierre del Nasdaq
+Estado: EXPLORACION. Sólo DESC, sobre las señales K68 y horarios de la tanda 14. Quienes administran coberturas intradía pueden necesitar ajustar riesgo al final de la rueda. No observamos su inventario.
+
+Congelar la unión de VIX previo mayor a 22 o VIX9D por encima de VIX, y la dirección de 09:30 a 15:00. Comparar 2012–2019, 2020 hasta el 30 de septiembre de 2022 y desde el 3 de octubre de 2022. Separar retorno bruto y neto en puntos básicos, rango previo, costos y componentes de 15:02–15:30 y 15:30–15:55 sin stop para estudiar la trayectoria. Contrastar por año y lado con días sin tensión de movimiento y rango semejantes. Diferencia de cambios de martes y jueves respecto de lunes, miércoles y viernes tras el anuncio de nuevas expiraciones semanales de CME. Calendario como aproximación, sin atribuirlo directamente a gamma.
+
+Cinco factores sin ajustar umbrales. Volumen de 14:30 a 14:59 mayor que el de la media hora anterior, tres índices pares alineados desde 09:30, último tramo de media hora alineado, variación del CFD de volatilidad opuesta desde la apertura, delta agresor de 14:30–14:59 alineado con el índice. Exigir conciliación con M1 y disponibilidad antes de la entrada. Mostrar ausencias. Comparar grupos, estabilidad y días libres. No abrir REP ni HOLDOUT.
