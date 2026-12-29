@@ -59,6 +59,8 @@ def revisar_senal(M: Q.Mercado, nombre: str, parametros: dict[str, Any] | None =
     if not (q["activa"] & q["valida"]).any(): mal.append(f"{nombre}: nunca se activa en {M.sym}")
     otra = s.funcion(M, **par)
     if any(not np.array_equal(q[k], otra[k], equal_nan=q[k].dtype.kind == "f") for k in q): mal.append(f"{nombre}: dos llamadas iguales dan distinto")
+    corrida = s.funcion(replace(M, S=M.S.assign(**{k: M.S[k] + 10 * float(np.nanmax(np.abs(M.C))) for k in ("o", "h", "l", "c", "p930", "noche_h", "noche_l", "c16") if k in M.S})), **par)
+    if any(not np.array_equal(q[k], corrida[k], equal_nan=q[k].dtype.kind == "f") for k in q): mal.append(f"{nombre}: cambia con el ajuste por cambio de contrato: usa un cierre corrido como si fuera un precio (`cierre16_previo` o `retorno16`)")
     r = np.random.default_rng(semilla); act = np.flatnonzero(q["activa"] & q["valida"]); act = act[(act > n // 4) & (act < n - 1)]; sabe = s.minutos_conocida(M, par); orig = {k: getattr(Q, k) for k in SERIES}
     for k in (r.choice(act, min(cortes, len(act)), replace=False) if len(act) else ()):
         m = int(sabe[k]); dia = pd.Timestamp(str(M.ses[k])); lim = dia if m < CIERRE_VIX else dia + pd.Timedelta(days=1); fac = r.uniform(.6, 1.6)

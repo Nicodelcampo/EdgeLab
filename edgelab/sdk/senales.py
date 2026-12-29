@@ -87,6 +87,18 @@ def cargar_con_pasado(sym: str, bloques: tuple[str, ...] = ("DESC",)) -> Mercado
     M = cargar(sym, PASADO); M.pide = tuple(bloques); return M
 
 
+def cierre16_previo(S: pd.DataFrame) -> np.ndarray:
+    """Cierre de las 16:00 de la sesión anterior, en la escala de precios de hoy: el mismo contrato y los mismos puntos que las velas `O/H/L/C`.
+    `S.c16` viene corrido por todos los cambios de contrato posteriores (NQ de 2012 figura en 6.200 en vez de 2.700): sirve para restar dos cierres,
+    nunca para dividir ni para compararlo con una vela (docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md)."""
+    c = S.c16.to_numpy(float); return np.r_[np.nan, c[:-1]] - (S.c.to_numpy(float) - S.c_crudo.to_numpy(float))
+
+
+def retorno16(S: pd.DataFrame) -> np.ndarray:
+    """Retorno de 16:00 a 16:00 sobre el precio real, sin el salto del cambio de contrato."""
+    c = S.c16.to_numpy(float); return np.r_[np.nan, np.diff(c)] / cierre16_previo(S)
+
+
 def _cboe() -> pd.DataFrame:
     d = pd.read_parquet(raiz_datos() / "m1nt8" / "cboe_volatility_daily.parquet"); d.index = pd.to_datetime(d.index).tz_localize(None)
     return d[d.index < pd.Timestamp("2026-10-01")].sort_index()
@@ -129,8 +141,8 @@ def ibs_hoy(M: Mercado, tope: float = 0.10):
     x = _ibs(M, "apertura_1555"); return _r(x < tope, np.isfinite(x))
 
 
-def c2_vz(M: Mercado, umbral: float = -1.0, iv: "str | None" = None):
-    c = _cboe(); a, b = c[iv or IV[M.sym]], c["vix9d_close"]; ok = a.notna() & b.notna(); x = _de_la_vispera(M, 0.5 * (_z6(a[ok]) + _z6(b[ok]))); return _r(x < umbral, np.isfinite(x))
+def c2_vz(M: Mercado, umbral: float = -1.0):
+    c = _cboe(); a, b = c[IV.get(M.sym, "vix_close")], c["vix9d_close"]; ok = a.notna() & b.notna(); x = _de_la_vispera(M, 0.5 * (_z6(a[ok]) + _z6(b[ok]))); return _r(x < umbral, np.isfinite(x))
 
 
 def estres_vix(M: Mercado, veces: float = 1.15):
@@ -190,7 +202,7 @@ def iv_nasdaq(M: Mercado, medida: str = "pendiente", percentil: float = 0.8):
 def prima_iv(M: Mercado, desde: float = 0.8, hasta: float = 1.0, medida: str = "prima", ventana: int = 252, indice_iv: str | None = None):
     """Prima de volatilidad del propio índice (VIX, VXN, VXD, RVX o GVZ al cuadrado menos la varianza realizada de 20 cierres), por percentil de `ventana` sesiones.
     `medida`: `prima`, o sus dos partes como control: `implicita` y `realizada`; `indice_iv` permite forzar una columna de CBOE (p. ej. `vxn_close` en ES)."""
-    iv = _de_la_vispera(M, _cboe()[indice_iv or IV[M.sym]]) / 100; c = M.S.c16.to_numpy(float); r = np.log(c / M.previo(c)); r[M.empalme] = np.nan
+    iv = _de_la_vispera(M, _cboe()[indice_iv or IV[M.sym]]) / 100; r = np.log1p(retorno16(M.S)); r[M.empalme | ~M.contigua] = np.nan
     rv = media_previa(r ** 2, M.contigua, 20, 15) * 252; x = {"prima": iv ** 2 - rv, "implicita": iv, "realizada": rv}[medida]
     q = pd.Series(np.where(np.isfinite(iv) & np.isfinite(rv), x, np.nan)).dropna(); q = q.rolling(ventana, min_periods=ventana // 2).rank(pct=True).reindex(range(len(x))).to_numpy(); return _r((q > desde) & (q <= hasta), np.isfinite(q))
 
@@ -209,7 +221,7 @@ def _desvio_60_40(bloques: tuple[str, ...]) -> pd.DataFrame:
     `acciones` y `bonos`, sus dos partes en 1 sesión."""
     A, B = (cargar_sesiones_nt8(k, bloques).set_index("fecha") for k in ("ES", "ZN")); f = A.index.intersection(B.index); A, B = A.loc[f], B.loc[f]
     sigue = (A.contigua & B.contigua).to_numpy(bool); R = []
-    for X in (A, B): c = X.c16.to_numpy(float); r = np.r_[np.nan, c[1:] / c[:-1] - 1]; r[X.empalme.to_numpy(bool)] = 0.0; R.append(np.where(np.isfinite(r), r, 0.0))
+    for X in (A, B): r = retorno16(X); r[X.empalme.to_numpy(bool)] = 0.0; R.append(np.where(np.isfinite(r), r, 0.0))
     banda = np.arange(26) / 1000; w = np.full(26, 0.6); s = np.full(len(f), np.nan); d = R[0] - R[1]; r5 = np.full(len(f), np.nan); desde = 0
     for i in range(len(f)):
         if not sigue[i]: w[:] = 0.6; desde = i; continue
@@ -247,14 +259,14 @@ def predato(M: Mercado, eventos: "list[str]" = ("NFP_EMPLOYMENT_SITUATION", "ISM
 
 def dia_extremo(M: Mercado, percentil: float = 0.8, lado: int = 1, hora: str = "15:30"):
     """A favor (`lado` 1) o en contra (−1) del movimiento desde el cierre de la víspera, medido a `hora`, si es grande contra las 250 sesiones previas."""
-    r = M.primera(M.O, minuto(hora), 5) / M.previo(M.S.c16.to_numpy(float)) - 1; r[M.empalme] = np.nan; q = _rango_previo(np.abs(r))
+    r = M.primera(M.O, minuto(hora), 5) / cierre16_previo(M.S) - 1; r[M.empalme | ~M.contigua] = np.nan; q = _rango_previo(np.abs(r))
     val = np.isfinite(r) & np.isfinite(q) & (r != 0); return dict(activa=(q >= percentil) & val, valida=val, lado=np.where(r > 0, 1.0, -1.0) * lado)
 
 
 def caida_fuerte(M: Mercado, percentil: float = 0.8, ventana: int = 250, propia: bool = False):
     """Compra la sesión siguiente a una caída de 16:00 a 16:00 que, por tamaño, supera `percentil` de los movimientos (subas y bajas) de las `ventana` sesiones
     previas. La caída es la del ES para todos los índices, o la `propia`."""
-    if propia: c = M.S.c16.to_numpy(float); x = pd.Series(c / M.previo(c) - 1, index=M.ses); x[M.empalme] = np.nan
+    if propia: x = pd.Series(retorno16(M.S), index=M.ses); x[M.empalme | ~M.contigua] = np.nan
     else: x = _desvio_60_40(tuple(sorted(set(M.bloque))))["acciones"]
     z = M.previo(x.reindex(M.ses).to_numpy()); q = M.previo(pd.Series(_rango_previo(x.abs().to_numpy(), ventana), index=x.index).reindex(M.ses).to_numpy()); return _r((z < 0) & (q >= percentil), np.isfinite(z) & np.isfinite(q))
 
@@ -318,7 +330,7 @@ def ruptura_24h_ny(M: Mercado, hora: str = "10:00", lado: int = 1, modo: str = "
 def gap_domingo(M: Mercado, umbral: float = 0.15):
     """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo."""
     es_lunes = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy() == 0
-    gap = M.primera(M.O, -360, 15) - M.previo(M.S.c16.to_numpy(float)); gap[M.empalme | ~M.contigua] = np.nan
+    gap = M.primera(M.O, -360, 15) - cierre16_previo(M.S); gap[M.empalme | ~M.contigua] = np.nan
     h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     val = es_lunes & np.isfinite(gap) & np.isfinite(u) & (u > 0) & (gap != 0)
     return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
@@ -402,7 +414,7 @@ def vol_surface(M: Mercado, modo: str = "id10_estres", lado: int = 1):
     if modo == "vol_target_corto":
         vs = _vol_surface(); cr = _credito_hyg_lqd(); cr5 = np.log(cr / cr.shift(5))
         rv3 = _de_la_vispera(M, vs["ratio_vix_3m"]); dcr = _de_la_vispera(M, cr5)
-        c = M.S.c16.to_numpy(float); ret_prev = M.previo(c / M.previo(c) - 1); ret_prev[M.empalme] = np.nan
+        r16 = retorno16(M.S); r16[M.empalme | ~M.contigua] = np.nan; ret_prev = M.previo(r16)
         val = np.isfinite(rv3) & np.isfinite(dcr) & np.isfinite(ret_prev)
         return _r((rv3 > 1.0) & (dcr < 0.0) & (ret_prev < 0.0), val, lado)
     if modo == "credito_estres":

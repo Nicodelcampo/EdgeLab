@@ -20,6 +20,7 @@ En los módulos, los topes en puntos: cada sesión del destino se lleva a la esc
 - *Una regla en todos los mercados a la vez:* neto positivo y t de 3 agrupado por día.
 - *Una celda:* t neto mayor que el máximo que logra el azar en el 95 % de los sorteos, contando todas las celdas miradas. Más abajo queda «pista»: t de 3, mismo signo en las tres épocas, p de placebo menor que 0,01 y bruto de 1,5 costos o más.
 - *Cuánto se conserva:* elegir en años impares, medir en pares, y al revés.
+- *Aclaración del 2026-12-29, antes de medir:* en las reglas que operan todos los días correr el calendario no cambia nada. El azar de «una celda» y de «todas juntas» se arma dando vuelta meses enteros, los mismos para todas las celdas; el calendario corrido queda como p de placebo de las que eligen días.
 - Lo que pase va a la cuenta (Lucid Flex 50K) solo y al lado de ORB_NQ.
 
 ES, YM y RTY ya se habían medido junto con NQ en casi todas las fichas: se rehacen con el traslado para comparar, no como hallazgo nuevo.

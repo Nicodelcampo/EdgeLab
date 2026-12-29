@@ -99,7 +99,7 @@ def _senal(s: str, p: dict[str, Any], sym: str, frec: dict[str, float], notas: l
     if s in CON_IV and sym not in IV: raise NoAplica(f"{s} necesita la volatilidad implícita de {sym}, que no está")
     if s == "REBALANCEO_60_40" and sym not in (*INDICES, "ZN", "ZB"): raise NoAplica("REBALANCEO_60_40 es el reparto entre acciones y bonos")
     if s not in PROPIAS and s not in RIESGO and s not in CON_IV and sym not in SENALES[s].mercados: raise NoAplica(f"{s} no existe para {sym}")
-    if s == "C2_VZ" and sym not in IV: p.setdefault("iv", "vix_close"); notas.append("VIX en lugar de la implícita propia")
+    if s == "C2_VZ" and sym not in IV: notas.append("VIX en lugar de la implícita propia")
     if s == "CAIDA_FUERTE" and sym not in INDICES and not p.get("propia"): p["propia"] = True; notas.append("la caída es la del destino")
     e = PROPIAS.get(s, ()); k = json.dumps([s, p], sort_keys=True)
     if e and sym != "NQ":

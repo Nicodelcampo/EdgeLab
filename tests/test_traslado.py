@@ -9,7 +9,7 @@ from edgelab.sdk import fichas as F, senales as S, traslado as T
 def _mercado(sym="NQ", n=400, semilla=1):
     g = np.random.default_rng(semilla); f = pd.bdate_range("2012-01-02", periods=n); ses = (f.year * 10000 + f.month * 100 + f.day).to_numpy(np.int64)
     C = 3000 + np.cumsum(g.normal(0, 1.0, n * S.COLUMNAS_MIN)).reshape(n, -1); O = np.c_[np.r_[3000, C[:-1, -1]], C[:, :-1]]; e = np.abs(g.normal(0, .5, C.shape)); H, L = np.maximum(O, C) + e, np.minimum(O, C) - e
-    t = pd.DataFrame(dict(c16=C[:, 960 - S.M0 - 1], atr=np.full(n, 40.0)), index=ses); return S.Mercado(sym, ses, np.full(n, "DESC"), np.r_[False, np.ones(n - 1, bool)], np.zeros(n, bool), O, H, L, C, t, np.ones(C.shape))
+    t = pd.DataFrame(dict(c16=C[:, 960 - S.M0 - 1], c=C[:, -1], c_crudo=C[:, -1], atr=np.full(n, 40.0)), index=ses); return S.Mercado(sym, ses, np.full(n, "DESC"), np.r_[False, np.ones(n - 1, bool)], np.zeros(n, bool), O, H, L, C, t, np.ones(C.shape))
 
 
 def _disfrazar(M, sym, escala):
@@ -21,7 +21,7 @@ def _disfrazar(M, sym, escala):
             h = n // 2
             if n <= Q - P: Z[:, P + h:Q - (n - h)] = np.nan; W[:, r:r + h] = Z[:, P:P + h] * k0; W[:, r + h:r + n] = Z[:, Q - (n - h):Q] * k0
         Z[:, 1320:] = np.nan; X[k], Y[k] = Z, W
-    t = M.S.assign(atr=M.S.atr * escala, c16=M.S.c16 * escala); return S.Mercado("NQ", M.ses, M.bloque, M.contigua, M.empalme, *(X[k] for k in "OHLC"), M.S, X["V"]), S.Mercado(sym, M.ses, M.bloque, M.contigua, M.empalme, *(Y[k] for k in "OHLC"), t, Y["V"])
+    t = M.S.assign(atr=M.S.atr * escala, **{k: M.S[k] * escala for k in ('c16', 'c', 'c_crudo')}); return S.Mercado("NQ", M.ses, M.bloque, M.contigua, M.empalme, *(X[k] for k in "OHLC"), M.S, X["V"]), S.Mercado(sym, M.ses, M.bloque, M.contigua, M.empalme, *(Y[k] for k in "OHLC"), t, Y["V"])
 
 
 @pytest.mark.parametrize("sym", ["GC", "CL", "ZN", "HG"])
@@ -69,3 +69,16 @@ def test_lo_que_no_tiene_sentido_dice_por_que():
     g, r, n = T.trasladar(dict(id="x", senal="ESTRES_VIX", ventana=["18:05", "15:55"]), "ZN", {}); assert g["invertir"] and r == "NY" and g["contrato"] == {"ZN": "ZN"}
     assert T.trasladar(dict(id="x", senal="ESTRES_VIX", ventana=["18:05", "15:55"]), "CL", {})[0]["contrato"] == {"CL": "MCL"}
     assert T.trasladar(dict(id="x", senal="SIEMPRE", ventana=["12:55", "15:55"]), "HG", {})[0]["ventana"][0] == "13:35"
+
+
+def test_el_ajuste_por_cambio_de_contrato_no_entra_en_los_porcentajes():
+    """Reproduce el error del 2026-12-28: con un cambio de contrato, `c16` corre todo lo anterior y un retorno o un hueco medidos contra él salen mal."""
+    M = _mercado(n=60); salto = 3500.0; C16 = M.S.c16.to_numpy(); A = M.S.copy(); A.iloc[:40, [A.columns.get_loc("c16"), A.columns.get_loc("c")]] += salto          # el contrato cambia en la sesión 40
+    r = np.r_[np.nan, C16[1:] / C16[:-1] - 1]; k = np.arange(60) != 40; assert np.allclose(S.retorno16(A)[k], r[k], equal_nan=True) and np.allclose(S.cierre16_previo(A)[1:40], C16[:39])
+    mal = np.r_[np.nan, A.c16.to_numpy()[1:] / A.c16.to_numpy()[:-1] - 1]; assert abs(mal[20] / r[20] - 1) > .4          # la cuenta vieja achicaba el retorno a menos de la mitad
+
+
+def test_la_revision_caza_una_senal_que_usa_el_cierre_corrido(monkeypatch):
+    from edgelab.sdk import piezas as P
+    M = _mercado(); s = S.Senal(lambda M: S._r(M.primera(M.O, 570, 5) > M.previo(M.S.c16.to_numpy(float)), M.contigua), S.FUTUROS_16, 571, "prueba"); monkeypatch.setitem(S.SENALES, "MALA", s); assert any("cierre corrido" in x for x in P.revisar_senal(M, "MALA"))
+    s = S.Senal(lambda M: S._r(M.primera(M.O, 570, 5) > S.cierre16_previo(M.S), M.contigua), S.FUTUROS_16, 571, "prueba"); monkeypatch.setitem(S.SENALES, "BUENA", s); assert not any("cierre corrido" in x for x in P.revisar_senal(M, "BUENA"))
