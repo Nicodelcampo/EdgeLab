@@ -55,3 +55,7 @@ Tres ramas por tres posiciones de perfil y una unión de reversión con control 
 ## Tanda 13 · Tensión de opciones
 
 Cuatro filtros en tres mercados y dos agrupaciones posteriores. VIX previo mayor a 22 deja 321 operaciones, 21 meses sin actividad y 97,7 operaciones proyectadas. Sin nominación. Ver [fuentes, costos y concentración](CBOE_DESC.md).
+
+## Tanda 14 · Transferencia de volatilidad
+
+405 comparaciones en cada época, seis complementos de cartera y sensibilidad del tamaño de cierre. Ninguna pasa BH. Priorizar en papel Nasdaq de 15:02 a 15:55 bajo tensión diaria si está libre. El filtro falla en el tramo anterior y depende del control. Sin nominaciones. Ver [transferencia](TRANSFERENCIA_DESC.md).
