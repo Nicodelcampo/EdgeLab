@@ -2159,3 +2159,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-29):** DIEZ_MEJORES_REP_HOLDOUT_20261229: Diez mejores del traslado en REP y HOLDOUT: +0,053 desvíos netos, un tercio de DESC; no concluye (p 0,075). `diez_mejores_rep_holdout_20261229/RESULTADO.md`. <!-- cierre:DIEZ_MEJORES_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado. <!-- cierre:DIEZ_MEJORES_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Las demás celdas del traslado en REP y HOLDOUT: no autorizado. <!-- cierre:DIEZ_MEJORES_REP_HOLDOUT_20261229 -->
+- **MEDIDO (2026-12-29):** TREINTA_MEJORES_REP_HOLDOUT_20261229: Treinta mejores reglas nunca abiertas en REP y HOLDOUT: neto cero, 15 de 30 positivas; no sobreviven. `treinta_mejores_rep_holdout_20261229/RESULTADO.md`. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->
+- **NO MEDIDO:** Tandas con programa propio que no guardaron ficha. <!-- cierre:TREINTA_MEJORES_REP_HOLDOUT_20261229 -->

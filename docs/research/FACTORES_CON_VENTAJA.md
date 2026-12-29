@@ -1470,15 +1470,10 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (126)
+## EN_SEGUIMIENTO (125)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
-- **Leer afuera las diez mejores celdas de una búsqueda aunque ninguna supere el máximo del azar** (`F-DIEZ-MEJORES-BAJO-EL-AZAR-CONSERVAN-UN-TERCIO`, 2026-12-29, DIEZ_MEJORES_REP_HOLDOUT_20261229)
-  - Efecto: REP y HOLDOUT: neto 0,0533 desvíos (t 1,45), 34 % de DESC; placebo −0,0174 (p 0,0299); 8 de 10 positivas y ninguna probada
-  - Dónde: EMD RTY YM ES 6B; REP y HOLDOUT gastados para estas diez
-  - Siguiente: Para cambiar la vara hace falta la curva entera: cuánto conserva cada nivel de t en todas las celdas trasladadas, publicando sólo totales
-  - Evidencia: `docs/research/diez_mejores_rep_holdout_20261229/RESULTADO.md`, `docs/research/traslado_nq_20261228/EXPLORACION.md`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
@@ -2105,7 +2100,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (353)
+## NO_REPETIR (354)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2124,6 +2119,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: CL NG GC, DESC
   - Siguiente: Reabrir sólo con la sorpresa contra el consenso de analistas
   - Evidencia: `docs/research/petroleo_oro_motivo_20261229/EXPLORACION.md`
+- **Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda** (`F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN`, 2026-12-29, TREINTA_MEJORES_REP_HOLDOUT_20261229)
+  - Efecto: Treinta de 920, nunca abiertas: en REP y HOLDOUT neto −0,0028 desvíos (t −0,13), 15 de 30 positivas; bruto 0,0603, 34 % del de DESC, igual al costo
+  - Dónde: 16 futuros; REP y HOLDOUT gastados para estas treinta
+  - Siguiente: La vara queda. No gastar otra lectura en rescatar descartadas: ni el puesto en la lista ni el bruto sobre el costo dicen cuál va a aguantar
+  - Evidencia: `docs/research/treinta_mejores_rep_holdout_20261229/RESULTADO.md`, `docs/research/diez_mejores_rep_holdout_20261229/RESULTADO.md`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

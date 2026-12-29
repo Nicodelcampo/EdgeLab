@@ -1,0 +1,514 @@
+{
+ "titulo": "Las treinta mejores nunca abiertas no sobreviven: afuera ganan cero neto",
+ "fecha": "2026-12-29",
+ "campania": "TREINTA_MEJORES_REP_HOLDOUT_20261229",
+ "familia": "TREINTA_MEJORES",
+ "veredicto": "NO_SOBREVIVEN: juntas dejan {{NUEVOS/neto}} desvíos netos por operación en REP y HOLDOUT contra {{NUEVOS/en_desc}} en DESC (p {{NUEVOS/p}}). Con {{NUEVOS/ops}} operaciones la prueba tenía fuerza: si conservaban la mitad se veía en 96 de cada 100 casos. La vara que las había descartado acertó.",
+ "gana": "No: neto {{NUEVOS/neto}}, t {{NUEVOS/t}}; {{NUEVOS/ganan}} de 30 en positivo, lo mismo que tirando una moneda.",
+ "de_donde": "El bruto sí es distinto de cero ({{NUEVOS/bruto}}, t {{VERIFICACION.json#t_bruto_afuera}}): queda 34 % del de DESC y alcanza justo para pagar el costo. Los mismos lados en otras fechas dan {{NUEVOS/placebo}} neto (p {{NUEVOS/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "Las treinta juntas, en desvíos por operación",
+   "encabezado": [
+    "Corte",
+    "Reglas",
+    "Operaciones",
+    "Bruto",
+    "Neto",
+    "t",
+    "p",
+    "Placebo",
+    "Conserva"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/reglas}}",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/placebo}}",
+     "{{NUEVOS/conserva}}"
+    ],
+    [
+     "Sólo REP",
+     "{{REP/reglas}}",
+     "{{REP/ops}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/p}}",
+     "{{REP/placebo}}",
+     "{{REP/conserva}}"
+    ],
+    [
+     "Sólo HOLDOUT",
+     "{{HOLDOUT/reglas}}",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/placebo}}",
+     "{{HOLDOUT/conserva}}"
+    ],
+    [
+     "Desde 2020",
+     "{{desde_2020/reglas}}",
+     "{{desde_2020/ops}}",
+     "{{desde_2020/bruto}}",
+     "{{desde_2020/neto}}",
+     "{{desde_2020/t}}",
+     "{{desde_2020/p}}",
+     "{{desde_2020/placebo}}",
+     "{{desde_2020/conserva}}"
+    ],
+    [
+     "13 de familias nunca leídas",
+     "{{familia_nunca_leida/reglas}}",
+     "{{familia_nunca_leida/ops}}",
+     "{{familia_nunca_leida/bruto}}",
+     "{{familia_nunca_leida/neto}}",
+     "{{familia_nunca_leida/t}}",
+     "{{familia_nunca_leida/p}}",
+     "{{familia_nunca_leida/placebo}}",
+     "{{familia_nunca_leida/conserva}}"
+    ],
+    [
+     "17 de familias ya leídas con otra ficha",
+     "{{familia_ya_leida/reglas}}",
+     "{{familia_ya_leida/ops}}",
+     "{{familia_ya_leida/bruto}}",
+     "{{familia_ya_leida/neto}}",
+     "{{familia_ya_leida/t}}",
+     "{{familia_ya_leida/p}}",
+     "{{familia_ya_leida/placebo}}",
+     "{{familia_ya_leida/conserva}}"
+    ],
+    [
+     "Las 15 mejores",
+     "{{primeras_15/reglas}}",
+     "{{primeras_15/ops}}",
+     "{{primeras_15/bruto}}",
+     "{{primeras_15/neto}}",
+     "{{primeras_15/t}}",
+     "{{primeras_15/p}}",
+     "{{primeras_15/placebo}}",
+     "{{primeras_15/conserva}}"
+    ],
+    [
+     "Las 15 siguientes",
+     "{{ultimas_15/reglas}}",
+     "{{ultimas_15/ops}}",
+     "{{ultimas_15/bruto}}",
+     "{{ultimas_15/neto}}",
+     "{{ultimas_15/t}}",
+     "{{ultimas_15/p}}",
+     "{{ultimas_15/placebo}}",
+     "{{ultimas_15/conserva}}"
+    ],
+    [
+     "Sin fin de mes en divisas",
+     "{{sin_fin_de_mes/reglas}}",
+     "{{sin_fin_de_mes/ops}}",
+     "{{sin_fin_de_mes/bruto}}",
+     "{{sin_fin_de_mes/neto}}",
+     "{{sin_fin_de_mes/t}}",
+     "{{sin_fin_de_mes/p}}",
+     "{{sin_fin_de_mes/placebo}}",
+     "{{sin_fin_de_mes/conserva}}"
+    ],
+    [
+     "Índices",
+     "{{indices/reglas}}",
+     "{{indices/ops}}",
+     "{{indices/bruto}}",
+     "{{indices/neto}}",
+     "{{indices/t}}",
+     "{{indices/p}}",
+     "{{indices/placebo}}",
+     "{{indices/conserva}}"
+    ],
+    [
+     "Lo demás",
+     "{{no_indices/reglas}}",
+     "{{no_indices/ops}}",
+     "{{no_indices/bruto}}",
+     "{{no_indices/neto}}",
+     "{{no_indices/t}}",
+     "{{no_indices/p}}",
+     "{{no_indices/placebo}}",
+     "{{no_indices/conserva}}"
+    ],
+    [
+     "DESC (donde se eligieron)",
+     "{{DESC/reglas}}",
+     "{{DESC/ops}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/p}}",
+     "{{DESC/placebo}}",
+     "{{DESC/conserva}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Una por una, en rangos medios (descriptivo)",
+   "encabezado": [
+    "Regla",
+    "Mercado",
+    "Operaciones",
+    "t en DESC",
+    "DESC neto",
+    "Afuera bruto",
+    "Afuera neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "{{reglas/0/regla}}",
+     "{{reglas/0/mercados}}",
+     "{{reglas/0/ops}}",
+     "{{reglas/0/t_desc}}",
+     "{{reglas/0/desc}}",
+     "{{reglas/0/bruto}}",
+     "{{reglas/0/neto}}",
+     "{{reglas/0/t}}"
+    ],
+    [
+     "{{reglas/1/regla}}",
+     "{{reglas/1/mercados}}",
+     "{{reglas/1/ops}}",
+     "{{reglas/1/t_desc}}",
+     "{{reglas/1/desc}}",
+     "{{reglas/1/bruto}}",
+     "{{reglas/1/neto}}",
+     "{{reglas/1/t}}"
+    ],
+    [
+     "{{reglas/2/regla}}",
+     "{{reglas/2/mercados}}",
+     "{{reglas/2/ops}}",
+     "{{reglas/2/t_desc}}",
+     "{{reglas/2/desc}}",
+     "{{reglas/2/bruto}}",
+     "{{reglas/2/neto}}",
+     "{{reglas/2/t}}"
+    ],
+    [
+     "{{reglas/3/regla}}",
+     "{{reglas/3/mercados}}",
+     "{{reglas/3/ops}}",
+     "{{reglas/3/t_desc}}",
+     "{{reglas/3/desc}}",
+     "{{reglas/3/bruto}}",
+     "{{reglas/3/neto}}",
+     "{{reglas/3/t}}"
+    ],
+    [
+     "{{reglas/4/regla}}",
+     "{{reglas/4/mercados}}",
+     "{{reglas/4/ops}}",
+     "{{reglas/4/t_desc}}",
+     "{{reglas/4/desc}}",
+     "{{reglas/4/bruto}}",
+     "{{reglas/4/neto}}",
+     "{{reglas/4/t}}"
+    ],
+    [
+     "{{reglas/5/regla}}",
+     "{{reglas/5/mercados}}",
+     "{{reglas/5/ops}}",
+     "{{reglas/5/t_desc}}",
+     "{{reglas/5/desc}}",
+     "{{reglas/5/bruto}}",
+     "{{reglas/5/neto}}",
+     "{{reglas/5/t}}"
+    ],
+    [
+     "{{reglas/6/regla}}",
+     "{{reglas/6/mercados}}",
+     "{{reglas/6/ops}}",
+     "{{reglas/6/t_desc}}",
+     "{{reglas/6/desc}}",
+     "{{reglas/6/bruto}}",
+     "{{reglas/6/neto}}",
+     "{{reglas/6/t}}"
+    ],
+    [
+     "{{reglas/7/regla}}",
+     "{{reglas/7/mercados}}",
+     "{{reglas/7/ops}}",
+     "{{reglas/7/t_desc}}",
+     "{{reglas/7/desc}}",
+     "{{reglas/7/bruto}}",
+     "{{reglas/7/neto}}",
+     "{{reglas/7/t}}"
+    ],
+    [
+     "{{reglas/8/regla}}",
+     "{{reglas/8/mercados}}",
+     "{{reglas/8/ops}}",
+     "{{reglas/8/t_desc}}",
+     "{{reglas/8/desc}}",
+     "{{reglas/8/bruto}}",
+     "{{reglas/8/neto}}",
+     "{{reglas/8/t}}"
+    ],
+    [
+     "{{reglas/9/regla}}",
+     "{{reglas/9/mercados}}",
+     "{{reglas/9/ops}}",
+     "{{reglas/9/t_desc}}",
+     "{{reglas/9/desc}}",
+     "{{reglas/9/bruto}}",
+     "{{reglas/9/neto}}",
+     "{{reglas/9/t}}"
+    ],
+    [
+     "{{reglas/10/regla}}",
+     "{{reglas/10/mercados}}",
+     "{{reglas/10/ops}}",
+     "{{reglas/10/t_desc}}",
+     "{{reglas/10/desc}}",
+     "{{reglas/10/bruto}}",
+     "{{reglas/10/neto}}",
+     "{{reglas/10/t}}"
+    ],
+    [
+     "{{reglas/11/regla}}",
+     "{{reglas/11/mercados}}",
+     "{{reglas/11/ops}}",
+     "{{reglas/11/t_desc}}",
+     "{{reglas/11/desc}}",
+     "{{reglas/11/bruto}}",
+     "{{reglas/11/neto}}",
+     "{{reglas/11/t}}"
+    ],
+    [
+     "{{reglas/12/regla}}",
+     "{{reglas/12/mercados}}",
+     "{{reglas/12/ops}}",
+     "{{reglas/12/t_desc}}",
+     "{{reglas/12/desc}}",
+     "{{reglas/12/bruto}}",
+     "{{reglas/12/neto}}",
+     "{{reglas/12/t}}"
+    ],
+    [
+     "{{reglas/13/regla}}",
+     "{{reglas/13/mercados}}",
+     "{{reglas/13/ops}}",
+     "{{reglas/13/t_desc}}",
+     "{{reglas/13/desc}}",
+     "{{reglas/13/bruto}}",
+     "{{reglas/13/neto}}",
+     "{{reglas/13/t}}"
+    ],
+    [
+     "{{reglas/14/regla}}",
+     "{{reglas/14/mercados}}",
+     "{{reglas/14/ops}}",
+     "{{reglas/14/t_desc}}",
+     "{{reglas/14/desc}}",
+     "{{reglas/14/bruto}}",
+     "{{reglas/14/neto}}",
+     "{{reglas/14/t}}"
+    ],
+    [
+     "{{reglas/15/regla}}",
+     "{{reglas/15/mercados}}",
+     "{{reglas/15/ops}}",
+     "{{reglas/15/t_desc}}",
+     "{{reglas/15/desc}}",
+     "{{reglas/15/bruto}}",
+     "{{reglas/15/neto}}",
+     "{{reglas/15/t}}"
+    ],
+    [
+     "{{reglas/16/regla}}",
+     "{{reglas/16/mercados}}",
+     "{{reglas/16/ops}}",
+     "{{reglas/16/t_desc}}",
+     "{{reglas/16/desc}}",
+     "{{reglas/16/bruto}}",
+     "{{reglas/16/neto}}",
+     "{{reglas/16/t}}"
+    ],
+    [
+     "{{reglas/17/regla}}",
+     "{{reglas/17/mercados}}",
+     "{{reglas/17/ops}}",
+     "{{reglas/17/t_desc}}",
+     "{{reglas/17/desc}}",
+     "{{reglas/17/bruto}}",
+     "{{reglas/17/neto}}",
+     "{{reglas/17/t}}"
+    ],
+    [
+     "{{reglas/18/regla}}",
+     "{{reglas/18/mercados}}",
+     "{{reglas/18/ops}}",
+     "{{reglas/18/t_desc}}",
+     "{{reglas/18/desc}}",
+     "{{reglas/18/bruto}}",
+     "{{reglas/18/neto}}",
+     "{{reglas/18/t}}"
+    ],
+    [
+     "{{reglas/19/regla}}",
+     "{{reglas/19/mercados}}",
+     "{{reglas/19/ops}}",
+     "{{reglas/19/t_desc}}",
+     "{{reglas/19/desc}}",
+     "{{reglas/19/bruto}}",
+     "{{reglas/19/neto}}",
+     "{{reglas/19/t}}"
+    ],
+    [
+     "{{reglas/20/regla}}",
+     "{{reglas/20/mercados}}",
+     "{{reglas/20/ops}}",
+     "{{reglas/20/t_desc}}",
+     "{{reglas/20/desc}}",
+     "{{reglas/20/bruto}}",
+     "{{reglas/20/neto}}",
+     "{{reglas/20/t}}"
+    ],
+    [
+     "{{reglas/21/regla}}",
+     "{{reglas/21/mercados}}",
+     "{{reglas/21/ops}}",
+     "{{reglas/21/t_desc}}",
+     "{{reglas/21/desc}}",
+     "{{reglas/21/bruto}}",
+     "{{reglas/21/neto}}",
+     "{{reglas/21/t}}"
+    ],
+    [
+     "{{reglas/22/regla}}",
+     "{{reglas/22/mercados}}",
+     "{{reglas/22/ops}}",
+     "{{reglas/22/t_desc}}",
+     "{{reglas/22/desc}}",
+     "{{reglas/22/bruto}}",
+     "{{reglas/22/neto}}",
+     "{{reglas/22/t}}"
+    ],
+    [
+     "{{reglas/23/regla}}",
+     "{{reglas/23/mercados}}",
+     "{{reglas/23/ops}}",
+     "{{reglas/23/t_desc}}",
+     "{{reglas/23/desc}}",
+     "{{reglas/23/bruto}}",
+     "{{reglas/23/neto}}",
+     "{{reglas/23/t}}"
+    ],
+    [
+     "{{reglas/24/regla}}",
+     "{{reglas/24/mercados}}",
+     "{{reglas/24/ops}}",
+     "{{reglas/24/t_desc}}",
+     "{{reglas/24/desc}}",
+     "{{reglas/24/bruto}}",
+     "{{reglas/24/neto}}",
+     "{{reglas/24/t}}"
+    ],
+    [
+     "{{reglas/25/regla}}",
+     "{{reglas/25/mercados}}",
+     "{{reglas/25/ops}}",
+     "{{reglas/25/t_desc}}",
+     "{{reglas/25/desc}}",
+     "{{reglas/25/bruto}}",
+     "{{reglas/25/neto}}",
+     "{{reglas/25/t}}"
+    ],
+    [
+     "{{reglas/26/regla}}",
+     "{{reglas/26/mercados}}",
+     "{{reglas/26/ops}}",
+     "{{reglas/26/t_desc}}",
+     "{{reglas/26/desc}}",
+     "{{reglas/26/bruto}}",
+     "{{reglas/26/neto}}",
+     "{{reglas/26/t}}"
+    ],
+    [
+     "{{reglas/27/regla}}",
+     "{{reglas/27/mercados}}",
+     "{{reglas/27/ops}}",
+     "{{reglas/27/t_desc}}",
+     "{{reglas/27/desc}}",
+     "{{reglas/27/bruto}}",
+     "{{reglas/27/neto}}",
+     "{{reglas/27/t}}"
+    ],
+    [
+     "{{reglas/28/regla}}",
+     "{{reglas/28/mercados}}",
+     "{{reglas/28/ops}}",
+     "{{reglas/28/t_desc}}",
+     "{{reglas/28/desc}}",
+     "{{reglas/28/bruto}}",
+     "{{reglas/28/neto}}",
+     "{{reglas/28/t}}"
+    ],
+    [
+     "{{reglas/29/regla}}",
+     "{{reglas/29/mercados}}",
+     "{{reglas/29/ops}}",
+     "{{reglas/29/t_desc}}",
+     "{{reglas/29/desc}}",
+     "{{reglas/29/bruto}}",
+     "{{reglas/29/neto}}",
+     "{{reglas/29/t}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "**La forma de medir no hay que reemplazarla.** Lo que la vara tira, tomado en grupo, no paga. La lectura de las diez (34 % conservado, sin concluir) no se repitió con el triple de reglas.",
+  "**Del bruto queda un tercio ({{VERIFICACION.json#conserva_bruto}}) y el costo no se achica: por eso el neto se va a cero.** Pero pedir más bruto por costo en DESC no alcanza para elegir: las 13 reglas que ahí tenían más de 3,5 veces su costo dejan afuera {{VERIFICACION.json#neto_por_bruto_sobre_costo_en_desc/mas_de_3.5/neto}}, igual que las demás (corte mirado después de leer).",
+  "El orden de la lista casi no predice: la correlación entre el puesto en DESC y el de afuera es {{VERIFICACION.json#orden_t_desc_contra_t_afuera}}. La mejor t de afuera es {{VERIFICACION.json#mejor_t}}: ninguna llega a 2.",
+  "Ni REP, ni HOLDOUT, ni desde 2020, ni las familias nunca leídas dan un grupo que gane.",
+  "Verificado desde velas crudas en 14 reglas: mismo signo en todas las operaciones salvo una de cada mil en una."
+ ],
+ "limites": [
+  "El placebo, que descuenta estar comprado en índices que subieron, deja la diferencia sin probar (p {{NUEVOS/p_placebo}}).",
+  "122 fichas no se pudieron rehacer porque faltan datos en esta copia.",
+  "Las tandas con programa propio (acciones, cripto, picos, metales de noche) no guardaron su regla como ficha y no entraron."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones en {{NUEVOS/meses}} meses de REP y HOLDOUT: 112 por mes entre las treinta.",
+ "diagnostico": "treinta reglas fijas; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión de un empalme y la siguiente.",
+ "herramientas": [
+  "docs/research/treinta_mejores_rep_holdout_20261229/universo.py",
+  "docs/research/treinta_mejores_rep_holdout_20261229/medir_todo.py",
+  "docs/research/treinta_mejores_rep_holdout_20261229/elegir.py",
+  "docs/research/treinta_mejores_rep_holdout_20261229/propias.py",
+  "docs/research/treinta_mejores_rep_holdout_20261229/leer.py",
+  "docs/research/treinta_mejores_rep_holdout_20261229/verificar.py"
+ ],
+ "factor": {
+  "id": "F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN",
+  "estado": "NO_REPETIR",
+  "factor": "Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda",
+  "efecto": "Treinta de 920, nunca abiertas: en REP y HOLDOUT neto {{NUEVOS/neto}} desvíos (t {{NUEVOS/t}}), 15 de 30 positivas; bruto {{NUEVOS/bruto}}, 34 % del de DESC, igual al costo",
+  "donde": "16 futuros; REP y HOLDOUT gastados para estas treinta",
+  "siguiente": "La vara queda. No gastar otra lectura en rescatar descartadas: ni el puesto en la lista ni el bruto sobre el costo dicen cuál va a aguantar",
+  "evidencia": [
+   "docs/research/diez_mejores_rep_holdout_20261229/RESULTADO.md"
+  ],
+  "reemplaza": "F-DIEZ-MEJORES-BAJO-EL-AZAR-CONSERVAN-UN-TERCIO"
+ },
+ "medido": "Treinta mejores reglas nunca abiertas en REP y HOLDOUT: neto cero, 15 de 30 positivas; no sobreviven.",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado.",
+  "Tandas con programa propio que no guardaron ficha."
+ ]
+}
