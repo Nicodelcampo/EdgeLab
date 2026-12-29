@@ -75,8 +75,8 @@
  "en_curso": {
   "fecha": "2026-12-29",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Se trajeron los informes y las 11 notas que Codex tenía sólo en codex/evidencia-unificada (payout_desc_20261227, VIX y flujo por minuto, evidencia). Su código, sus listas de operaciones y sus catálogos siguen allá.",
-  "sigue": "Lo más prometedor de Codex: seguir al Nasdaq de 15:02 a 15:55 cuando el VIX previo pasa 22 o VIX9D supera al VIX. Falta medir si suma al lado de T y ORB_NQ. Nico decide.",
-  "tras_factor": "F-VIX-M1-CONFIRMA-APERTURA-SIN-DIFERENCIA"
+  "que": "La regla de Codex del cierre del Nasdaq (15:02 a 15:55 con VIX alto) suma al lado de T y ORB_NQ en DESC: pasó los cuatro criterios escritos antes. Falta confirmarla fuera de muestra.",
+  "sigue": "Pedir permiso a Nico para una sola lectura de REP y HOLDOUT juntos con la regla congelada. No ajustar nada antes.",
+  "tras_factor": "F-CIERRE-NQ-CON-TENSION-SUMA-A-T-Y-ORB"
  }
 }

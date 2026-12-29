@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (139)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES 10:32 a 12:32 NY, M1, selección posterior
   - Siguiente: Sólo papel. Verificar ejecución MES y contratos reales de CL, luego aporte marginal.
   - Evidencia: `docs/research/payout_desc_20261227/ENERGIA_DESC.md`, `docs/research/payout_desc_20261227/VETO23.csv`, `docs/research/payout_desc_20261227/TAMANO23.csv`
+- **Seguir al Nasdaq de 15:02 a 15:55 para el lado del día (09:30 a 15:00) cuando el VIX previo cerró sobre 22 o VIX9D sobre VIX** (`F-CIERRE-NQ-CON-TENSION-SUMA-A-T-Y-ORB`, 2026-12-29, Regla de Codex medida al lado de T y ORB_NQ)
+  - Efecto: DESC desde 2020: 375 operaciones, +23,36 USD netos por micro, t 3,1; sin tensión −3,00 (diferencia p 0,010). Descontando T y ORB_NQ quedan +17,90, t 2,4. La canasta de tres pasa de Sharpe 2,28 a 2,55, p 0,03. 12 de 12 vecinas ganan; ES, YM y RTY repiten el patrón. Cero en 2012-2019; 2023-2026 solo, t 1,6
+  - Dónde: NQ/MNQ, 15:02 a 15:55 de Nueva York, 8,2 por mes
+  - Siguiente: Una sola lectura de REP y HOLDOUT juntos si Nico la autoriza (potencia 85 % si queda todo, 38 % si queda la mitad)
+  - Evidencia: `docs/research/cierre_nq_con_tension_20261229/EXPLORACION.md`, `docs/research/payout_desc_20261227/TRANSFERENCIA_DESC.md`
 - **RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas** (`F-RQ5-ES5N-REVISADAS`, 2026-12-28, GRUPO_RUPTURAS_20261228)
   - Efecto: ES5N +0,057 rangos netos desde 2018 y +0,050 antes (t 2,1 y 2,1); RQ5 en NQ +0,033 (t 2,3) y +0,012; RQ5 en ES cero. Ninguna mejora con causas ni variantes. En la cuenta prop ES5N pierde 95 % y RQ5 56 %
   - Dónde: NQ y ES, DESC 2006-2026
@@ -1495,7 +1500,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (129)
+## EN_SEGUIMIENTO (128)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1504,11 +1509,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
   - Siguiente: No operar ni gastar REP; no comprar VIX por minuto para esto
   - Evidencia: `docs/research/vix_2020_2022_20261229/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/TABLA.csv`
-- **Evitar compras de NQ rezagado frente a ES al cierre en la campaña payout_desc_20261227** (`F-PAYOUT-DESC-CIERRE-NQ-RELATIVO`, 2026-12-29, humano)
-  - Efecto: Sólo DESC, selección posterior. 184 operaciones, 4 al mes, USD 29,25 netos por operación. Con el trío y la base, 20,06 % de cobros y caja media de −USD 12,34 a 90 ruedas a mitad de ventaja.
-  - Dónde: NQ al cierre, Lucid Flex 50K simulada
-  - Siguiente: Papel. Verificar reloj y aporte incremental con costos adversos. Reservar REP, HOLDOUT y terminal.
-  - Evidencia: `docs/research/payout_desc_20261227/PRESION_DESC.md`, `docs/research/payout_desc_20261227/EXPLORACION.md`
 - **Presión de ES en MNQ con veto de CL por rango relativo** (`F-CL-ES-MNQ-24`, 2026-12-29, humano)
   - Efecto: DESC 579 operaciones +11,99 USD desde 2020. Antes −6,03. Sólo 89 operaciones exclusivas de MNQ, −5,49. No agregar a ES.
   - Dónde: Índices de futuros en DESC
