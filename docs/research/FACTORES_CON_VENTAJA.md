@@ -2105,7 +2105,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (358)
+## NO_REPETIR (359)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2149,6 +2149,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Índices, crudo y oro y 26 reglas intradía, DESC
   - Siguiente: No buscar más reglas intradía con volatilidad diaria; lo útil es el VIX por minuto
   - Evidencia: `docs/research/miedos_relativos_20261229/EXPLORACION.md`, `docs/research/miedos_relativos_20261229/FILTROS.csv`
+- **Golpe de 5 minutos fuera de cuarto de hora (sorpresa) en 16 futuros: seguirlo, su arrastre a otro mercado, el segundo golpe, el volumen que sigue, la falsa alarma y la noche** (`F-GOLPE-SIN-AVISO-NO`, 2026-12-29, sorpresas_del_dia_20261229)
+  - Efecto: Once de doce reglas netas negativas; seguir el golpe da bruto −0,004 rangos en 5.426 operaciones contra 0,045 de costo. El mercado que no se movió en esos 5 minutos no se mueve después
+  - Dónde: 16 futuros M1, DESC, umbral propio de cada mercado y hora
+  - Siguiente: No repetir golpes aislados ni arrastre entre mercados
+  - Evidencia: `docs/research/sorpresas_del_dia_20261229/EXPLORACION.md`, `docs/research/sorpresas_del_dia_20261229/TABLA.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
@@ -3900,7 +3905,7 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (30)
+## SIN_FACTOR (31)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
@@ -3914,6 +3919,11 @@ _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
   - Dónde: 200 acciones más operadas de EE.UU., DESC
   - Siguiente: Un día por mes: no alcanza para prop. Mirar sólo si se arma una canasta de fin de mes
   - Evidencia: `docs/research/flujos_por_accion_20261229/INDAGAR.csv`
+- **Golpe sin aviso en tres clases de activos dentro de 10 minutos: seguirlo en cada mercado golpeado** (`F-GOLPE-EN-TRES-CLASES-A-LA-VEZ`, 2026-12-29, sorpresas_del_dia_20261229)
+  - Efecto: Neto +0,014 rangos a 3 horas y +0,044 al cierre (t 0,4 y 0,9), control −0,016 bruto (t de la diferencia 2,3); desde 2020 +0,057 a +0,129; sin los cinco mejores días pierde
+  - Dónde: 16 futuros, 145 días en DESC
+  - Siguiente: Un día por mes y concentrada en pocas noticias: no es pata de cuenta
+  - Evidencia: `docs/research/sorpresas_del_dia_20261229/INDAGAR.csv`
 - **Contra el flujo obligado (gamma, ETF y charm) del cierre de ayer, de 18:05 a 15:55** (`F-FLUJO-OBLIGADO-SE-DEVUELVE-ES-PANICO`, 2026-12-28, Claude)
   - Efecto: Neto +0,020 rangos, +0,045 desde 2018 (t 1,4), 4 de 4 mercados. Día grande con flujo +0,094 bruto, sin él −0,037 (p 0,017). Con miedo: +0,142 en días de PANICO, +0,008 afuera
   - Dónde: ES, NQ, RTY, YM
