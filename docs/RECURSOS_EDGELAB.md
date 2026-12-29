@@ -10,7 +10,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab inicio [--dias DIAS]` | Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas. |
 | `python -m edgelab contexto` | Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas. |
 | `python -m edgelab datos palabras [palabras ...]` | ¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas. |
-| `python -m edgelab anotar [--en-curso EN_CURSO] [--sigue SIGUE] [--decision DECISION] [--gastada GASTADA]` | Deja en el repo en qué se está, una decisión de Nico o una lectura gastada. |
+| `python -m edgelab anotar [--en-curso EN_CURSO] [--sigue SIGUE] [--mejora MEJORA] [--decision DECISION] [--gastada GASTADA]` | Deja en el repo en qué se está, una decisión de Nico o una lectura gastada. |
 | `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
@@ -35,6 +35,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab filtro-indice --destino DESTINO` | Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos. |
 | `python -m edgelab aporte que [que ...]` | ¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC. |
 | `python -m edgelab exige --dias-mes DIAS_MES [--mercado MERCADO [MERCADO ...]] [--ventana VENTANA] [--desvio DESVIO] [--familia FAMILIA]` | ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre. |
+| `python -m edgelab donde [--mercado MERCADO [MERCADO ...]] [--dias-mes DIAS_MES [DIAS_MES ...]] [--familia FAMILIA] [--csv CSV]` | ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias. |
 | `python -m edgelab trasladar [--mercados MERCADOS [MERCADOS ...]] [--origen ORIGEN] [--ids IDS [IDS ...]] lote` | Lleva las fichas de un lote a otros mercados adaptando reloj, umbrales, tamaño, lado, contrato y costo, y avisa si alguna quedó mal trasladada. Sólo DESC. |
 | `python -m edgelab en-cuenta [--referencia] [--ops CARPETA] destino` | Repasa todas las fichas intradía ya medidas con el costo de hoy y la cuenta prop: qué sirve sola, qué acompaña a ORB_NQ. Sólo DESC. |
 | `python -m edgelab potencia --t T --meses MESES --desde DESDE [--hasta HASTA] [--alfa ALFA]` | Antes de abrir REP u HOLDOUT: t esperado y probabilidad de pasar con los meses que quedan. |

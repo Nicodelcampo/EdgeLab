@@ -700,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (144)
+## PALANCA_DE_DISENO (145)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -724,6 +724,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: NQ en DESC
   - Siguiente: Pedirlo desde el principio en rupturas nuevas y para elegir cuando falta cupo; no cambiar T ni ORB_NQ
   - Evidencia: `docs/research/orden_en_pedazos_20261229/EXPLORACION.md`, `docs/research/orden_en_pedazos_20261229/INDAGAR.csv`, `docs/research/orden_en_pedazos_20261229/USO.csv`
+- **Mapa de mercado, horario y frecuencia donde una regla nueva puede servir al lado de ORB_NQ, por lo que se mueve la ventana y lo que cuesta** (`F-DONDE-HAY-LUGAR-PARA-UNA-PATA-INTRADIA`, 2026-12-29, Error propio: `exige` sin horas dio POSIBLE a dos reglas EN VANO)
+  - Efecto: Con 8 días por mes, 9 de 16 futuros no tienen lugar en ninguna de 13 ventanas (6B, 6E, 6J, EMD, NG, NKD, SI, ZB, ZN). Lo que menos puntería pide fuera del Nasdaq: Russell y Dow de varias horas (0,10 a 0,11) y oro 08:20-13:28 (0,13)
+  - Dónde: Comando `python -m edgelab donde`; 16 futuros, DESC desde 2018
+  - Siguiente: Mirarlo antes de pensar una idea y pasarle a `exige` las horas reales
+  - Evidencia: `docs/research/miedo_propio_energia_oro_20261229/LUGAR.csv`, `docs/research/miedo_propio_energia_oro_20261229/EXPLORACION.md`
 - **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
   - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
@@ -2140,7 +2145,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (372)
+## NO_REPETIR (373)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2239,6 +2244,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ; REP y HOLDOUT gastados para esta regla
   - Siguiente: No operarla ni ajustar nivel u hora sobre estos meses. El signo de la tensión se repite: sirve como contexto, no como regla sola
   - Evidencia: `docs/research/cierre_nq_rep_holdout_20261229/RESULTADO.md`, `docs/research/cierre_nq_con_tension_20261229/EXPLORACION.md`
+- **Seguir el día hacia la liquidación de petróleo y oro cuando su propio índice de miedo (OVX, GVZ) está alto, e ir en contra cuando está bajo** (`F-MIEDO-PROPIO-PETROLEO-ORO-VALE-LO-QUE-CUESTA`, 2026-12-29, Pedido de Nico: otra pata intradía fuera del Nasdaq)
+  - Efecto: DESC: petróleo última hora +0,020 rangos brutos (t 3,0; miedo p 0,001) contra 0,017 de costo; desde 2020 neto cero. Oro +0,001. Las otras cuatro no cubren el costo
+  - Dónde: CL y GC, 2010-2026; réplicas NG y SI
+  - Siguiente: No abrir variantes. Reglas de una hora fuera del Nasdaq no tienen tamaño para la cuenta
+  - Evidencia: `docs/research/miedo_propio_energia_oro_20261229/EXPLORACION.md`, `docs/research/miedo_propio_energia_oro_20261229/TABLA.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

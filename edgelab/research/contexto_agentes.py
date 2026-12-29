@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CLAVES = {"decisiones", "lecturas_gastadas", "en_curso"}
+CLAVES = {"decisiones", "lecturas_gastadas", "en_curso", "mejoras"}
 
 
 def leer(raiz: Path | None = None) -> dict:
@@ -34,13 +34,14 @@ def pedidos(raiz: Path | None = None) -> list[tuple[str, str]]:
 def atrasado(raiz: Path | None = None) -> str | None:
     """Aviso si se registró una medición después de la última vez que se anotó en qué se está."""
     ult, tras = _factores(raiz)[-1]["id"], leer(raiz)["en_curso"]["tras_factor"]
-    return None if ult == tras else f"«En curso» quedó en {tras} y lo último registrado es {ult}. Actualizar: python -m edgelab anotar --en-curso \"<qué se hizo>\" --sigue \"<qué falta>\""
+    return None if ult == tras else f"«En curso» quedó en {tras} y lo último registrado es {ult}. Actualizar: python -m edgelab anotar --en-curso \"<qué se hizo>\" --sigue \"<qué falta>\" --mejora \"<qué quedó mejor en el proyecto>\""
 
 
 def resumen(raiz: Path | None = None, n: int = 6) -> str:
     d = leer(raiz); e = d["en_curso"]; L = [f"EN CURSO ({e['fecha']}, rama {e['rama']}): {e['que']}", f"  Sigue: {e['sigue']}"]
     if a := atrasado(raiz): L.append("  OJO: " + a)
     L += ["", f"LO ÚLTIMO MEDIDO (de FACTORES.jsonl, {n} más nuevos)"] + [f"  {f['fecha']} {f['estado']} {f['id']}: {str(f.get('efecto', ''))[:170]}" for f in _factores(raiz)[::-1][:n]]
+    L += ["", "ÚLTIMAS MEJORAS DEL PROYECTO"] + [f"  - {x['fecha']} {x['que']}" for x in d["mejoras"][::-1][:3]]
     L += ["", "DECISIONES VIGENTES DE NICO"] + [f"  - {x['que']}" for x in d["decisiones"]] + ["", "REP Y HOLDOUT YA GASTADOS (no releer para ajustar): " + ", ".join(d["lecturas_gastadas"])]
     ab = [f"  {a}: {s[:200]}" for a, s in pedidos(raiz) if not re.match(r"(RESPONDIDO|CERRADO)", s)]
     L += ["", f"PEDIDOS DE DATOS SIN RESPUESTA: {len(ab)}", *ab, "", "¿Hay tal dato? python -m edgelab datos <palabra> (antes de pedirlo o bajarlo). ¿Se probó tal idea? python -m edgelab buscar \"<idea>\""]
@@ -63,9 +64,10 @@ def datos(palabras: list[str], raiz: Path | None = None) -> str:
     return "\n".join([*L, "", f"PEDIDOS Y RESPUESTAS QUE LO NOMBRAN: {len(P)}", *P])
 
 
-def anotar(en_curso: str | None = None, sigue: str | None = None, decision: str | None = None, gastada: str | None = None, raiz: Path | None = None) -> dict:
+def anotar(en_curso: str | None = None, sigue: str | None = None, mejora: str | None = None, decision: str | None = None, gastada: str | None = None, raiz: Path | None = None) -> dict:
     raiz = raiz or ROOT; d = leer(raiz); hoy = dt.date.today().isoformat()
-    if bool(en_curso) != bool(sigue): raise ValueError("--en-curso y --sigue van juntos")
+    if len({bool(x) for x in (en_curso, sigue, mejora)}) > 1: raise ValueError("--en-curso, --sigue y --mejora van juntos: cada tanda deja también algo mejor en el proyecto (Nico, 2026-12-29); si no hubo, decir por qué")
+    if mejora: d["mejoras"].append(dict(fecha=hoy, que=mejora))
     if en_curso: d["en_curso"] = dict(fecha=hoy, rama=subprocess.run(["git", "branch", "--show-current"], cwd=raiz, capture_output=True, text=True).stdout.strip(), que=en_curso, sigue=sigue, tras_factor=_factores(raiz)[-1]["id"])
     if decision: d["decisiones"].append(dict(fecha=hoy, que=decision))
     if gastada and gastada not in d["lecturas_gastadas"]: d["lecturas_gastadas"].append(gastada)

@@ -10,7 +10,7 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "en-cuenta", "trasladar")
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "donde", "en-cuenta", "trasladar")
 
 
 def registrar(sub: Any) -> None:
@@ -28,7 +28,8 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("filtros", help="Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC."); p.add_argument("ids", nargs="+"); p.add_argument("--filas", type=int, default=10)
     p = sub.add_parser("filtro-indice", help="Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos."); p.add_argument("--destino", required=True)
     p = sub.add_parser("aporte", help="¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC."); p.add_argument("que", nargs="+", help="lote explorado o estrategia")
-    p = sub.add_parser("exige", help="ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre."); p.add_argument("--dias-mes", type=float, required=True); p.add_argument("--mercado", nargs="+", default=[]); p.add_argument("--ventana", default="09:30-15:55"); p.add_argument("--desvio", type=float, help="desvío en dólares de un contrato por día operado; si falta, sale de mercado y ventana"); p.add_argument("--familia", default="sin_motivo", help="sin_motivo (lo normal si no se dice nada: conserva 5 %%), rupturas, caida_en_indices, opciones, fed, calendario, metales_y_oro, energia, yen, zonas_y_niveles u otra (hay alguien obligado a operar, pero no es ninguna de esas): cuánto conservó afuera (config/conservacion.json)")
+    p = sub.add_parser("exige", help="ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre."); p.add_argument("--dias-mes", type=float, required=True); p.add_argument("--mercado", nargs="+", default=[]); p.add_argument("--ventana", help="hora NY de entrada y salida de la regla, 13:32-14:28; obligatoria salvo con --desvio"); p.add_argument("--desvio", type=float, help="desvío en dólares de un contrato por día operado; si falta, sale de mercado y ventana"); p.add_argument("--familia", default="sin_motivo", help="sin_motivo (lo normal si no se dice nada: conserva 5 %%), rupturas, caida_en_indices, opciones, fed, calendario, metales_y_oro, energia, yen, zonas_y_niveles u otra (hay alguien obligado a operar, pero no es ninguna de esas): cuánto conservó afuera (config/conservacion.json)")
+    p = sub.add_parser("donde", help="ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias."); p.add_argument("--mercado", nargs="+", default=None); p.add_argument("--dias-mes", nargs="+", type=float, default=[8]); p.add_argument("--familia", default="otra", help="como en exige"); p.add_argument("--csv", help="deja la tabla entera acá")
     p = sub.add_parser("trasladar", help="Lleva las fichas de un lote a otros mercados adaptando reloj, umbrales, tamaño, lado, contrato y costo, y avisa si alguna quedó mal trasladada. Sólo DESC."); p.add_argument("lote", help="carpeta de docs/research con FICHAS.json"); p.add_argument("--mercados", nargs="+", default=None); p.add_argument("--origen", default="NQ"); p.add_argument("--ids", nargs="+", default=None)
     p = sub.add_parser("en-cuenta", help="Repasa todas las fichas intradía ya medidas con el costo de hoy y la cuenta prop: qué sirve sola, qué acompaña a ORB_NQ. Sólo DESC."); p.add_argument("destino", help="CSV donde dejar la tabla"); p.add_argument("--referencia", action="store_true", help="rehace antes los días de ORB_NQ"); p.add_argument("--ops", metavar="CARPETA", help="deja también las operaciones, fuera del repo")
 
@@ -158,9 +159,17 @@ def _filtro_indice(destino: str) -> int:
     print(FE.correr(Path(destino))); print("Una variante rescatada no es una apuesta nueva: mirar FAMILIAS.csv y pasar la familia por `aporte`. Es DESC: en ORB_NQ y RUPTURA_PREVIA este filtro salió en contra en REP y HOLDOUT."); return 0
 
 
-def _exige(dias: float, mercados: list[str], ventana: str, desvio: float | None, de: str) -> int:
+def _donde(mercados: list[str] | None, dias: list[float], de: str, csv: str | None) -> int:
+    from edgelab.sdk import en_cuenta as Q, traslado as T
+    d = Q.lugar(mercados or list(T.FUTUROS_16), tuple(dias), de)
+    if csv: d.to_csv(csv, index=False)
+    p = d[d.veredicto == "POSIBLE"]; print(p.groupby("mercado", sort=False).head(3).to_string(index=False) if len(p) else "Ninguna combinación da lugar."); print("Sin lugar en ninguna ventana: " + (", ".join(sorted(set(d.mercado) - set(p.mercado))) or "ninguno")); print(f"\n{len(p)} de {len(d)} combinaciones con lugar (arriba, las tres mejores de cada mercado). `punteria`: bruto pedido sobre lo que se mueve esa ventana; más bajo es más fácil. ORB_NQ, la mejor que aguantó, tuvo {Q.punteria_orb():.3f} en DESC."); return 0
+
+
+def _exige(dias: float, mercados: list[str], ventana: str | None, desvio: float | None, de: str) -> int:
     from edgelab.sdk import en_cuenta as Q
     if not mercados and desvio is None: print("Falta --mercado o --desvio."); return 2
+    if desvio is None and not ventana: print("Falta --ventana con las horas de la regla (13:32-14:28). Sin ella se suponía el día entero y daba POSIBLE a reglas de una hora que no tienen lugar."); return 2
     vano = 0; q = Q.conservacion()
     if de not in q: print(f"Familia desconocida. Hay: {', '.join(sorted(q))}"); return 2
     for m in mercados or ["desvío dado"]:
@@ -187,4 +196,4 @@ def _en_cuenta(destino: str, referencia: bool, ops: str | None) -> int:
 
 
 def despachar(args: argparse.Namespace) -> int:
-    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]()
+    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]()

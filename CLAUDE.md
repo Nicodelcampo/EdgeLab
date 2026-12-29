@@ -11,6 +11,8 @@ Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejec
 
 **Prioridad 1 del sistema (Nico, 2026-12-22): la matriz de conocimiento** (`docs/MATRIZ_CONOCIMIENTO.md`): qué hizo cada estrategia en cada estado del mercado, medido igual para todas, con los fracasos incluidos. Crearla y mejorarla va antes que cualquier otra herramienta nueva. No frena la búsqueda de ventajas: cada corrida guarda sus operaciones para alimentarla, y lo que la matriz sugiere es una pista, no una prueba.
 
+**Probar y mejorar a la vez (Nico, 2026-12-29):** cada tanda mide ideas y además deja el proyecto con más chance de encontrar ventaja: una herramienta, una guarda o un dato que evite repetir lo que falló o acorte la próxima búsqueda. Sale de lo que trabó esa tanda, no de una lista aparte. Se anota con `--mejora`.
+
 ## 2. Dos carriles
 | | **EXPLORAR** (por defecto) | **CONFIRMAR** (sólo lo nominado) |
 |---|---|---|
@@ -44,10 +46,11 @@ Fuera de eso, una verificación y seguir. Un error que no cambia la conclusión 
 
 ## 5. El repo hace el trabajo mecánico
 El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo que ya existe; si un paso se repite a mano, se extiende el CLI en vez de sumar un script.
-- **No perder el contexto:** `contexto` (en qué se está, decisiones de Nico y lecturas gastadas) al abrir y después de cada compactación; `datos <palabra>` antes de pedir o bajar un dato; `anotar --en-curso … --sigue …` al cerrar cada tanda (sin eso `cierre.py` falla) y `anotar --decision …` cuando Nico fija algo. Lo que no está en el repo, el próximo agente no lo sabe.
+- **No perder el contexto:** `contexto` (en qué se está, decisiones de Nico y lecturas gastadas) al abrir y después de cada compactación; `datos <palabra>` antes de pedir o bajar un dato; `anotar --en-curso … --sigue … --mejora …` al cerrar cada tanda (sin eso `cierre.py` falla) y `anotar --decision …` cuando Nico fija algo. Lo que no está en el repo, el próximo agente no lo sabe.
 - `python -m edgelab inicio` (corre solo al abrir la sesión), `buscar`, `sueltos` (trabajo de otros agentes sin registrar), `recursos`.
 - `matriz`: ¿qué hace ese mercado a esa hora y paga el costo? Obligatorio mirarla antes de proponer una idea de sólo precio.
-- `exige --dias-mes N --mercado NQ --familia rupturas`: cuánto tendría que ganar la idea para servir en una cuenta prop hoy, sola o al lado de ORB_NQ, con lo que su familia conservó fuera de DESC (`config/conservacion.json`: 30 % en promedio y 5 % si no hay motivo; cada lectura nueva se agrega). `explorar` lo juzga solo al terminar (columna «En la cuenta, hoy») y `en-cuenta archivo.csv` repasa todo lo medido.
+- `donde`: **antes de pensar la idea**, en qué mercado y horario una regla puede servir al lado de ORB_NQ. Al 2026-12-29, 9 de los 16 futuros no tienen lugar en ninguna ventana.
+- `exige --dias-mes N --mercado NQ --ventana 09:32-15:55 --familia rupturas` (con las horas reales de la regla): cuánto tendría que ganar la idea para servir en una cuenta prop hoy, sola o al lado de ORB_NQ, con lo que su familia conservó fuera de DESC (`config/conservacion.json`: 30 % en promedio y 5 % si no hay motivo; cada lectura nueva se agrega). `explorar` lo juzga solo al terminar (columna «En la cuenta, hoy») y `en-cuenta archivo.csv` repasa todo lo medido.
 - `movimiento` y `encaje`: ¿hay recorrido contra el costo, y entra en alguna cuenta?
 - `nueva-campana` → `bloquear --shard` → `puerta` → correr → `cerrar --commit`: carril CONFIRMAR.
 - **Armar con piezas, no con código:** `piezas [palabras]` (qué señales y disparadores hay) → `armar <lote> --senal … --ventana … --stop … --correr`. Si falta una pieza, se agrega a `edgelab/sdk/senales.py` o `disparadores.py` con su prueba, y `revisar` tiene que dar sin fallas.

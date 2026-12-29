@@ -28,9 +28,11 @@ def test_medir_sin_anotar_avisa_y_anotar_lo_arregla(tmp_path):
     r = _copia(tmp_path); f = r / "docs/research/FACTORES.jsonl"
     with f.open("a", encoding="utf-8") as h: h.write(json.dumps(dict(id="F-NUEVO", fecha="2030-01-01", estado="NO_REPETIR")) + "\n")
     assert "F-NUEVO" in CA.atrasado(r)
-    CA.anotar("se midió F-NUEVO", "seguir con otra", decision="una nueva", gastada="F-NUEVO", raiz=r)
+    CA.anotar("se midió F-NUEVO", "seguir con otra", "una herramienta", decision="una nueva", gastada="F-NUEVO", raiz=r)
     assert CA.atrasado(r) is None and CA.leer(r)["decisiones"][-1]["que"] == "una nueva" and "F-NUEVO" in CA.leer(r)["lecturas_gastadas"]
+    assert CA.leer(r)["mejoras"][-1]["que"] == "una herramienta" and "una herramienta" in CA.resumen(r)
     with pytest.raises(ValueError): CA.anotar(en_curso="sin decir qué sigue", raiz=r)
+    with pytest.raises(ValueError): CA.anotar("sin mejora", "seguir", raiz=r)
 
 
 def test_el_vix_ya_pedido_aparece_con_su_fecha_y_su_lugar():

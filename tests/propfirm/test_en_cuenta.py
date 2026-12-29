@@ -68,3 +68,17 @@ def test_lo_que_queda_rechaza_el_cero_que_queria_decir_sin_descuento():
     assert en_cuenta.lo_que_queda(1) == 1.0 and en_cuenta.lo_que_queda(.3) == .3
     for malo in (0, -.2, 1.5, float("nan")):
         with pytest.raises(ValueError): en_cuenta.lo_que_queda(malo)
+
+
+def test_exige_no_supone_el_dia_entero(capsys):
+    """2026-12-29: sin --ventana se suponía 09:30-15:55 y dio POSIBLE a dos reglas de una hora en petróleo y oro que con su ventana eran EN VANO."""
+    from edgelab import cli_piezas as P
+    assert P._exige(8, ["CL"], None, None, "otra") == 2 and "ventana" in capsys.readouterr().out
+
+
+def test_una_ventana_corta_pide_mas_punteria_que_una_larga(monkeypatch):
+    M = _mercado(400, "CL"); monkeypatch.setattr(S, "cargar_con_pasado", lambda s, b: M); m = Q.movimientos("CL", ["09:32-15:55", "13:32-14:28"])
+    (largo, c), (corto, _) = m["09:32-15:55"], m["13:32-14:28"]; assert corto < largo and m["13:32-14:28"] == Q.movimiento("CL", "13:32-14:28")
+    a, b = (Q.exigencia(8, s, c, "otra", ("al_lado",)) for s in (60.0, 250.0)); assert "sola" not in a and a["al_lado"]["bruto_desc"] / 60 > b["al_lado"]["bruto_desc"] / 250
+    assert a["al_lado"] == Q.exigencia(8, 60.0, c)["al_lado"]
+    with pytest.raises(ValueError): Q.movimientos("CL", ["15:55-09:32"])

@@ -39,6 +39,10 @@
   {
    "fecha": "2026-12-29",
    "que": "Hablarle a Nico en castellano rioplatense, simple y corto."
+  },
+  {
+   "fecha": "2026-12-29",
+   "que": "Probar y mejorar a la vez: cada tanda mide ideas y además deja el proyecto con más chance de encontrar ventaja; se anota con --mejora."
   }
  ],
  "lecturas_gastadas": [
@@ -76,8 +80,14 @@
  "en_curso": {
   "fecha": "2026-12-29",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Cierre del Nasdaq con VIX alto leído una vez en REP y HOLDOUT: no concluye (+8,46 USD por micro contra 23,36 en DESC, p 0,15). No se suma a T y ORB_NQ.",
-  "sigue": "Buscar otra pata intradía con motivo propio. De Codex queda el S&P de 10:32 con veto de petróleo, más débil. Nico decide.",
-  "tras_factor": "F-CIERRE-NQ-CON-TENSION-REP-HOLDOUT-NO-CONCLUYE"
- }
+  "que": "Petróleo y oro con su propio miedo alto (OVX, GVZ): seis reglas en DESC, ninguna paga. En petróleo el motivo se ve (t 3,0) pero vale lo que cuesta.",
+  "sigue": "Buscar reglas de varias horas en Russell, Dow u oro, donde `donde` marca lugar, con un motivo distinto al de ORB_NQ.",
+  "tras_factor": "F-DONDE-HAY-LUGAR-PARA-UNA-PATA-INTRADIA"
+ },
+ "mejoras": [
+  {
+   "fecha": "2026-12-29",
+   "que": "Comando `donde`: en qué mercado y horario puede servir una regla, antes de pensarla. `exige` ahora pide las horas de la regla: sin ellas daba POSIBLE a reglas sin lugar."
+  }
+ ]
 }
