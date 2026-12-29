@@ -5,13 +5,16 @@
 > **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
 > Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 
+**Enfoque de Nico para cada mensaje (2026-12-29): probar y mejorar a la vez.** Mientras probás estrategias, mejorá el proyecto para que cada vez tenga más chance de encontrar ventajas netas.
+1. Antes de pensar una idea: `python -m edgelab donde` (dónde hay lugar), `buscar "<idea>"` (si ya se probó) y `exige` con las horas reales. Motivo escrito y subido antes de medir.
+2. Al terminar, preguntate qué trabó o hizo perder tiempo en esta tanda y dejalo resuelto en el repo: una herramienta, una guarda con su prueba o un dato. Chico y usado vale más que grande y teórico.
+3. Se anota con `python -m edgelab anotar --en-curso … --sigue … --mejora …`; sin eso `tools/cierre.py` falla. Si el mensaje no pide medir nada (una pregunta, un dato), no fuerces una mejora.
+
 ## 1. Objetivo y prioridad
 Encontrar ventajas **netas**, que valgan **fuera de muestra** y se puedan **ejecutar** en cuentas reales. Prioridad: props intradía; también props swing y capital propio.
 **Avanzar, probar y descubrir va primero.** El control es proporcional a lo que el resultado decide: liviano al explorar, completo al confirmar. Un resultado simple hoy vale más que un proceso perfecto sin resultado.
 
 **Prioridad 1 del sistema (Nico, 2026-12-22): la matriz de conocimiento** (`docs/MATRIZ_CONOCIMIENTO.md`): qué hizo cada estrategia en cada estado del mercado, medido igual para todas, con los fracasos incluidos. Crearla y mejorarla va antes que cualquier otra herramienta nueva. No frena la búsqueda de ventajas: cada corrida guarda sus operaciones para alimentarla, y lo que la matriz sugiere es una pista, no una prueba.
-
-**Probar y mejorar a la vez (Nico, 2026-12-29):** cada tanda mide ideas y además deja el proyecto con más chance de encontrar ventaja: una herramienta, una guarda o un dato que evite repetir lo que falló o acorte la próxima búsqueda. Sale de lo que trabó esa tanda, no de una lista aparte. Se anota con `--mejora`.
 
 ## 2. Dos carriles
 | | **EXPLORAR** (por defecto) | **CONFIRMAR** (sólo lo nominado) |
