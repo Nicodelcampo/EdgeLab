@@ -29,3 +29,12 @@ La primera no pagó: en la acción suelta la tendencia del día no existe, y lo 
 
 5. **BANDA_CANASTAS.** La misma BANDA, sin tocar, en los fondos cotizados sin apalancar que tienen uno apalancado de la misma canasta y que no son un índice que ya operamos: SMH, XLF, XLE, XBI, KRE, GDX, GDXJ, XOP, FXI, EEM, EWZ, TLT, GLD, SLV, USO, UNG, XLK, KWEB, FNGS, IBIT. Sólo los meses en que están entre los 200 más operados. Mismos controles y misma exigencia.
 Comprobación del medidor, no cuenta como idea: BANDA en QQQ, SPY, DIA e IWM. Tiene que dar bruto a favor en QQQ desde 2018, porque eso ya se sabe.
+
+## Tercera tanda, pedida por Nico después de ver las mineras de oro y antes de medir ésta
+Las mineras ya se eligieron mirando estos años, así que lo que salga acá está inflado. Tres versiones y ninguna más:
+
+6. **UNA_ENTRADA.** La primera señal de la BANDA entre 10:00 y 15:30 se sostiene hasta las 15:55, sin salir ni darse vuelta. Motivo: el fondo apalancado compensa al cierre, a favor de lo que hizo el día; salir antes regala esa parte. Una vuelta por día como máximo.
+7. **EN_APALANCADO.** La BANDA original de GDX, ejecutada comprando NUGT o DUST (JNUG o JDST para GDXJ). Recorren 2 o 3 veces más por casi el mismo costo.
+8. **LAS_DOS.** Una entrada y en el apalancado.
+
+Controles: la misma señal corrida a otras fechas; UNA_ENTRADA en las 20 canastas y en QQQ (si mejora sólo en mineras es casualidad); un minuto tarde. Exigencia: Sharpe neto de 1,5 al costo de cada época, a favor antes y después de 2018. Si no llega, se cierra.
