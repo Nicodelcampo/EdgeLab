@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (139)
+## PISTA_VIVA (140)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: M1 futuros, tandas 17 a 19
   - Siguiente: Separar calendario de empalmes de CL y presión energética. Sin nominar.
   - Evidencia: `docs/research/payout_desc_20261227/SENSORES_DESC.md`, `docs/research/payout_desc_20261227/CELDAS17.csv`, `docs/research/payout_desc_20261227/CELDAS18.csv`, `docs/research/payout_desc_20261227/ATRIBUCION19.csv`
+- **Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %** (`F-ES-VETO-ENERGIA-23`, 2026-12-29, humano)
+  - Efecto: DESC desde 2020, 563 operaciones a +10,56 USD netos por MES. Antes de 2020 −5,86. Caja simulada a 90 ruedas negativa a media ventaja de 1 a 4 micros.
+  - Dónde: ES 10:32 a 12:32 NY, M1, selección posterior
+  - Siguiente: Sólo papel. Verificar ejecución MES y contratos reales de CL, luego aporte marginal.
+  - Evidencia: `docs/research/payout_desc_20261227/ENERGIA_DESC.md`, `docs/research/payout_desc_20261227/VETO23.csv`, `docs/research/payout_desc_20261227/TAMANO23.csv`
 - **VIX en contra de la operación desde las 9:30 al entrar con N** (`F-VIX-MINUTO-FILTRA-N`, 2026-12-28, VIX_MINUTO_20261228)
   - Efecto: N con VIX a favor +0,037 rangos netos y en contra −0,075 (t 3,5, p 0,0005; única de 34 que pasa BH 10 %). N filtrada llega sólo a t 1,5. T va para el mismo lado, p 0,035, sin pasar la corrección
   - Dónde: Módulos N y T en NQ; DESC 2022-10 a 2026-09, 155 y 416 operaciones con dato

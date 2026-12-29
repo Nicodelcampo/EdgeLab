@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Actualización de las tandas 20–23](../research/payout_desc_20261227/ENERGIA_DESC.md). El veto energético condicional en ES cubrió costos desde 2020 y falló antes. Mantener en simulación. La caja media a 90 ruedas es negativa a mitad de ventaja.
+
 [Resultados de las tandas 17 a 19](../research/payout_desc_20261227/SENSORES_DESC.md). Entre las ideas nuevas, priorizar el contraste entre presión de petróleo y calendario de fin de mes en ES. La combinación elevó el neto por entrada en DESC, redujo el total frente al petróleo solo en los años activos y no alcanza la frecuencia exigida. Ninguna incorporación a cartera.
 
 ## Qué cambia la decisión
