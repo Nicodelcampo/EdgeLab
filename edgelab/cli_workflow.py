@@ -361,7 +361,10 @@ def construir_parser() -> argparse.ArgumentParser:
 
     p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
     p_enc.add_argument("--cuenta", required=True, help="intradia_prop, swing_prop, cripto_prop o capital_propio")
-    p_enc.add_argument("--ops-mes", type=float, required=True, help="operaciones por mes esperadas (regla o canasta)")
+    origen = p_enc.add_mutually_exclusive_group(required=True)
+    origen.add_argument("--conteo-desc", type=int, help="cantidad de operaciones DESC en todo el período")
+    p_enc.add_argument("--periodo-a5", nargs=2, metavar=("DESDE", "HASTA"), help="meses AAAA-MM inclusivos, incluso sin operaciones")
+    origen.add_argument("--ops-mes", type=float, help="operaciones por mes esperadas (regla o canasta)")
     p_enc.add_argument("--ops-rep", type=float, help="operaciones esperadas en los meses REP")
     p_enc.add_argument("--potencia-rep", type=float, help="potencia de la lectura REP con el efecto esperado")
     p_enc.add_argument("--bruto-sd", type=float, help="bruto necesario de `movimiento` (desvíos)")
@@ -471,6 +474,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sueltos":
         return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
+        if args.conteo_desc is not None or args.periodo_a5:
+            if args.conteo_desc is None or not args.periodo_a5 or args.ops_rep is not None:
+                print("Usar --conteo-desc y --periodo-a5 juntos, sin --ops-rep")
+                return 2
+            from edgelab.research.encaje import proyectar_a5
+            try:
+                datos = proyectar_a5(args.conteo_desc, *args.periodo_a5)
+            except ValueError as error:
+                print(error)
+                return 2
+            args.ops_mes, args.ops_rep = datos["ops_mes"], datos["ops_rep"]
+            print(f"Calendario A5: {datos['meses_desc']} meses DESC, {datos['meses_rep']} meses REP. Proyección sin leer REP.")
         return cmd_encaje(args.cuenta, args.ops_mes, args.ops_rep, args.potencia_rep, args.bruto_sd)
     if args.cmd == "contexto-ideas":
         from edgelab.research import contexto_ideas as CI

@@ -1,0 +1,11 @@
+# Exploración de complementos a ORB
+Estado: EXPLORACION · Sólo DESC
+Sólo DESC. El trabajo previo en mejoras_con_flujo_20261226 no encontró mejora al filtrar NQ por flujo. Cambio respecto a falla previa: investigar una entrada propia en otros mercados. En la apertura estadounidense, los gestores que ajustan coberturas por la subasta pueden agotar las órdenes agresivas. Si el precio se mueve contra el saldo de agresión de 09:30 a 09:59 NY, seguir el precio. Control de precio sin flujo en esa misma ventana con exposición equiparada por dirección. Entrada 10:01, salida 11:01. Ocho mercados, una regla fija por mercado. Alternativa relativa: si YM y RTY divergen de dirección y de agresión, seguir al líder de precio en el rezagado cuando el flujo del rezagado acompaña al líder. Dos direcciones de transmisión. Los días sin ORB sólo describen coincidencia posterior, nunca deciden una entrada. Costo base y adverso. Peso cero.
+
+## Segunda tanda M1, criterios previos
+Tras revisar la matriz y los antecedentes de Londres, cambio respecto a falla previa: no barrer horarios ni optimizar filtros. Las cuatro familias comparten entrada 11:06 NY, salida 14:21 NY y stop de hasta USD 240 incluyendo fricción base en un contrato. Sólo sesiones DESC fuera de la ventana potencial de roll del SDK. Entre 08:30 y 11:00 se observa el ajuste estadounidense tras los datos y la apertura. Hipótesis:
+- Continuidad por órdenes institucionales fraccionadas cuando el último precio queda en el 20 % extremo del rango y el cambio desde la apertura acompaña.
+- Reversión de inventario de los intermediarios cuando la dirección de 10:00 a 11:00 contradice el primer tramo y devuelve al menos la mitad de éste. Seguir el segundo tramo.
+- Coberturas relativas: si el mercado hermano sigue la primera dirección mientras el objetivo se da vuelta, comprar el rezago en la dirección del hermano.
+- Reversión del flujo de fin de mes: últimas dos fechas hábiles de lunes a viernes, contra la dirección de la mañana.
+16 mercados × 4 reglas. Control: mismo contrato, año, hora y lado en días sin el evento. Descartar si neto no positivo, costo adverso no cubierto, no vence al control, menos de 60 casos o falla en algún tramo (antes de 2020 y desde 2020, mínimo 15 casos por tramo). Inspeccionar dependencia de los mejores cinco días. Conservar resultados negativos. No habilitar validación.

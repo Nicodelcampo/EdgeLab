@@ -6,6 +6,7 @@ idea que no sirve para las cuentas de Nico no llega a gastar pruebas aunque el a
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,9 @@ def evaluar(cuenta: str, ops_mes: float, ops_rep: float | None = None, potencia_
     """ENCAJA o NO_ENCAJA con los motivos; nada se calcula acá, sólo se compara lo declarado contra los mínimos.
     `frecuencia=False`: campaña que Nico autorizó por debajo de las operaciones por mes."""
     n = necesidades(root); m = n["minimos"]; motivos: list[str] = []
+    for campo, valor in (("ops_mes", ops_mes), ("ops_rep", ops_rep), ("potencia_rep", potencia_rep), ("bruto_sd", bruto_sd)):
+        if valor is not None and (not math.isfinite(valor) or valor < 0 or (campo == "potencia_rep" and valor > 1)):
+            motivos.append(f"{campo} fuera de rango")
     if cuenta not in n["cuentas"]:
         motivos.append(f"cuenta «{cuenta}» desconocida; opciones: {', '.join(n['cuentas'])}")
     if frecuencia and ops_mes < m["ops_mes"]:
@@ -85,3 +89,22 @@ def verificar_medido(texto_prereg: str, ops_mes: float, ops_rep_esperadas: float
     if ops_rep_esperadas < m["ops_rep"]:
         out.append(f"medido en DESC: ≈ {ops_rep_esperadas:.0f} operaciones esperadas en REP (mínimo {m['ops_rep']}; declaradas {d.get('ops_rep', '?')})")
     return out
+
+
+def proyectar_a5(operaciones_desc: int, desde: str, hasta: str) -> dict[str, Any]:
+    """Meses completos AAAA-MM, incluidos los de cero señales. Sólo usa calendario."""
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_meses
+
+    if not isinstance(operaciones_desc, int) or operaciones_desc < 0:
+        raise ValueError("Se requiere un conteo DESC entero no negativo")
+    for fecha in (desde, hasta):
+        if not re.fullmatch(r"[1-9]\d{3}-(0[1-9]|1[0-2])", fecha):
+            raise ValueError("Usar meses AAAA-MM")
+    if desde > hasta or int(hasta.replace("-", "")) >= HOLDOUT_PRIMERA_SESION_INT // 100:
+        raise ValueError("Período invertido o fuera de desarrollo")
+    meses = [bloque for anio in range(int(desde[:4]), int(hasta[:4])+1)
+             for mes, bloque in a5_meses(anio).items() if desde <= f"{anio}-{mes:02d}" <= hasta]
+    d, r = meses.count("DESC"), meses.count("REP")
+    if not d:
+        raise ValueError("El período no incluye meses DESC")
+    return dict(meses_desc=d, meses_rep=r, ops_mes=operaciones_desc/d, ops_rep=operaciones_desc*r/d)

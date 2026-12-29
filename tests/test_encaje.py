@@ -42,3 +42,32 @@ def test_excepcion_de_frecuencia_vale_solo_para_la_campana_autorizada():
     assert E.errores_preregistro(si + cuerpo.format(0.87)) == [] and E.verificar_medido(si + cuerpo.format(0.87), 1.6, 67) == []
     assert any("operaciones por mes" in x for x in E.errores_preregistro(otra + cuerpo.format(0.87))) and E.verificar_medido(otra + cuerpo.format(0.87), 1.6, 67)
     assert any("potencia" in x for x in E.errores_preregistro(si + cuerpo.format(0.3)))      # los otros mínimos siguen
+
+
+def test_conteo_a5_incluye_meses_sin_senal():
+    import pytest
+    r = E.proyectar_a5(187, "2020-01", "2026-09")
+    assert r["meses_desc"] == 46 and r["meses_rep"] == 14
+    assert r["ops_mes"] == 187/46 and r["ops_rep"] == 187*14/46
+    assert E.evaluar("intradia_prop", r["ops_mes"], r["ops_rep"], bruto_sd=.2)["veredicto"] == "NO_ENCAJA"
+    for args in [(-1, "2020-01", "2020-12"), (3, "2020-13", "2021-03"),
+                 (3, "2020-02", "2020-01"), (2, "2020-01", "2026-10")]:
+        with pytest.raises(ValueError):
+            E.proyectar_a5(*args)
+
+
+def test_encaje_descarta_numeros_invalidos():
+    for valor in (float("nan"), float("inf"), -1):
+        assert E.evaluar("intradia_prop", valor, 200, bruto_sd=.2)["veredicto"] == "NO_ENCAJA"
+        assert E.evaluar("intradia_prop", 6, 200, bruto_sd=valor)["veredicto"] == "NO_ENCAJA"
+    assert E.evaluar("swing_prop", 6, 20, 1.1)["veredicto"] == "NO_ENCAJA"
+
+
+def test_cli_conteo_proyecta_sin_leer_precios(capsys):
+    from edgelab.cli_workflow import main
+    args = ["encaje", "--cuenta", "intradia_prop", "--bruto-sd", "0.2",
+            "--periodo-a5", "2020-01", "2026-09", "--conteo-desc"]
+    assert main(args + ["187"]) == 1
+    assert "46 meses DESC, 14 meses REP" in capsys.readouterr().out
+    assert main(args + ["394"]) == 0
+    assert main(args + ["394", "--ops-rep", "500"]) == 2

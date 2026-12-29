@@ -24,6 +24,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
 | `docs/estrategias` | 28 |
+| `docs/evidencia` | 1 |
 | `docs/forward` | 4 |
 | `docs/foundation` | 2 |
 | `docs/incidents` | 33 |
@@ -34,9 +35,9 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2763 |
+| `docs/research` | 2798 |
 | `docs/spike_in` | 1 |
-| `docs/transferencias` | 3 |
+| `docs/transferencias` | 6 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
 
