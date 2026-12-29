@@ -1,0 +1,48 @@
+"""La vara de una tanda de ideas con motivo, una versión de cada una: ¿paga?, ¿lo que la hace ganar es la causa?, ¿le gana a la mejor de N por azar?, ¿sirve en la cuenta con los días que de verdad opera?
+Antes se copiaba en cada script. Entra una tabla de operaciones con `fecha` (AAAAMMDD), `clase` (1 con la causa, 0 control), `bruto` y `costo` en rangos, `u` (rango en puntos) y `tam` (tamaño del movimiento que la dispara).
+Orden: `alcanza` con las fechas de las señales, ANTES de mirar ganancias; después `resumen` y `tope_azar`. Sólo DESC."""
+# K68: no aplica — recibe operaciones ya armadas.
+from __future__ import annotations
+
+from collections.abc import Iterable
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from edgelab import costos
+from edgelab.sdk import en_cuenta as EC
+
+PASADA = 1.5                         # veces la puntería de ORB_NQ (0,17: la mejor regla intradía que aguantó) desde la que ya no se mide
+
+
+def t(x: Any) -> float:
+    v = np.asarray(x, float); return float(v.mean() / v.std(ddof=1) * len(v) ** .5) if len(v) > 2 else float("nan")
+
+
+def alcanza(fechas: Any, sesiones: Any, mercado: str, ventana: str, de: str = "otra") -> dict[str, Any]:
+    """Con las señales que hay desde 2020, ¿cuánto tendría que ganar cada una al lado de ORB_NQ? Una idea con motivo que opera un día por mes puede ser EN VANO antes de medirla. No mira ganancias.
+    `exigencia` juzga por Sharpe anual y con pocos días deja pasar pedidos absurdos (140 USD por operación en el oro, 29/12): acá además se compara la puntería por operación con la de ORB_NQ."""
+    f, s = (np.unique(np.asarray(x)) for x in (fechas, sesiones)); f, s = f[f >= 20200101], s[s >= 20200101]; dias = len(f) / max(1, len(np.unique(s // 100)))
+    if dias == 0: return dict(dias_mes=0.0, pide_usd=float("inf"), punteria=float("inf"), veredicto="EN VANO")
+    mueve, costo = EC.movimiento(mercado, ventana); r = EC.exigencia(dias, mueve, costo, de, ("al_lado",))["al_lado"]; p = r["bruto_desc"] / mueve; orb = EC.punteria_orb()
+    return dict(dias_mes=round(dias, 1), pide_usd=r["bruto_desc"], punteria=round(p, 3), veredicto="EN VANO" if p > PASADA * orb else "DIFÍCIL" if p > orb and r["veredicto"] == "POSIBLE" else r["veredicto"])
+
+
+def p_causa(x: pd.DataFrame, az: np.random.Generator, n: int = 3000) -> float:
+    """p de una cola de que la causa no importe: reparte la etiqueta al azar dentro del mismo año y la misma mitad de tamaño. Vacío con menos de 30 de cada lado."""
+    if min((x.clase == 1).sum(), (x.clase == 0).sum()) < 30: return float("nan")
+    y = x.fecha // 10000; g = (y * 10 + x.groupby(y).tam.transform(lambda s: (s.rank(method="first") > len(s) / 2).astype(int))).to_numpy(int); o = np.argsort(g, kind="stable")
+    c, r, g = x.clase.to_numpy()[o] == 1, (x.bruto - x.costo).to_numpy()[o], g[o]; obs = r[c].mean() - 1e-12; return float((1 + sum(r[c[np.lexsort((az.random(len(r)), g))]].mean() >= obs for _ in range(n))) / (n + 1))
+
+
+def tope_azar(brutos: Iterable[Any], az: np.random.Generator, n: int = 4000) -> float:
+    """t que supera sólo el 5 % de las veces la mejor de todas estas ideas si el lado de cada operación se sortea: la vara de haber mirado varias."""
+    L = [np.asarray(b, float) for b in brutos if len(b) > 2]; return float(np.quantile([max(t(b * az.choice([-1., 1.], len(b))) for b in L) for _ in range(n)], .95))
+
+
+def resumen(x: pd.DataFrame, mercado: str, ventana: str, sesiones: Any, az: np.random.Generator, de: str = "otra") -> dict[str, Any]:
+    """Una fila por idea, con todo lo que hace falta para decir si pasa. En rangos, y en dólares de un contrato chico desde 2020."""
+    x = x.assign(neto=x.bruto - x.costo, y=x.fecha // 10000); e, k = x[x.clase == 1], x[x.clase == 0]; z = e[e.y >= 2020]; c = EC.contrato(mercado); usd = costos.tick_value_usd(c) / costos.tick_size(c)
+    R = dict(n=len(e), bruto=e.bruto.mean(), t_bruto=t(e.bruto), costo=e.costo.mean(), neto=e.neto.mean(), t_neto=t(e.neto), n_control=len(k), control_bruto=k.bruto.mean(), p_causa=p_causa(x, az), neto_antes_2020=e.neto[e.y < 2020].mean(), neto_2020_22=z.neto[z.y <= 2022].mean(), neto_2023_26=z.neto[z.y >= 2023].mean(),
+             n_2020=len(z), usd_bruto_2020=(z.bruto * z.u).mean() * usd, usd_neto_2020=(z.neto * z.u).mean() * usd); return {**R, **alcanza(e.fecha, sesiones, mercado, ventana, de)}

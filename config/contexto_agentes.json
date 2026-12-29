@@ -80,14 +80,18 @@
  "en_curso": {
   "fecha": "2026-12-29",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Petróleo y oro con su propio miedo alto (OVX, GVZ): seis reglas en DESC, ninguna paga. En petróleo el motivo se ve (t 3,0) pero vale lo que cuesta.",
-  "sigue": "Buscar reglas de varias horas en Russell, Dow u oro, donde `donde` marca lugar, con un motivo distinto al de ORB_NQ.",
-  "tras_factor": "F-DONDE-HAY-LUGAR-PARA-UNA-PATA-INTRADIA"
+  "que": "Russell, Dow y oro con quien tiene que cerrar durante horas: seis ideas en DESC, ninguna paga. Seguir contra especuladores atrapados existe (t 3,0 en diez mercados) pero vale lo que cuesta.",
+  "sigue": "Medir si los especuladores atrapados ayudan a elegir entre las operaciones de ORB_NQ, que ya pagan su costo, con motivo escrito antes.",
+  "tras_factor": "F-POCOS-DIAS-POR-MES-ES-EN-VANO-ANTES-DE-MEDIR"
  },
  "mejoras": [
   {
    "fecha": "2026-12-29",
    "que": "Comando `donde`: en qué mercado y horario puede servir una regla, antes de pensarla. `exige` ahora pide las horas de la regla: sin ellas daba POSIBLE a reglas sin lugar."
+  },
+  {
+   "fecha": "2026-12-29",
+   "que": "El enfoque de Nico llega en cada mensaje a Claude, Codex y Gemini (config/enfoque.md); vara única para ideas con motivo (sdk/causa) que corta antes de medir las que casi no operan; posiciones de la CFTC en cualquier máquina."
   }
  ]
 }
