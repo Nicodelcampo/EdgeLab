@@ -51,3 +51,7 @@ Tres niveles frontales, dos controles pareados y cuatro contextos de dirección.
 ## Tanda 12 · Sensibilidad al origen
 
 Tres ramas por tres posiciones de perfil y una unión de reversión con control horario. Dos ramas cambian de signo y la unión pierde USD 1,36 netos por micro reciente. No seleccionar origen. Próxima hipótesis con ventanas centradas en el precio observado. Ver [informe](ORIGEN_DESC.md).
+
+## Tanda 13 · Tensión de opciones
+
+Cuatro filtros en tres mercados y dos agrupaciones posteriores. VIX previo mayor a 22 deja 321 operaciones, 21 meses sin actividad y 97,7 operaciones proyectadas. Sin nominación. Ver [fuentes, costos y concentración](CBOE_DESC.md).
