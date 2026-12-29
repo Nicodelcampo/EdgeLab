@@ -2115,7 +2115,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (363)
+## NO_REPETIR (364)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2184,6 +2184,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros en DESC
   - Siguiente: No operar lo parejo sin una ruptura
   - Evidencia: `docs/research/orden_en_pedazos_20261229/TABLA.csv`, `docs/research/orden_en_pedazos_20261229/DOSIS.csv`
+- **Rupturas del Nasdaq después de las 11:00 o de madrugada que piden llegada pareja: extremo del día, mediodía, ayer, semana, noche, segundo intento y rango de Asia** (`F-RUPTURA-PAREJA-NUEVA-NQ-NO`, 2026-12-29, ruptura_pareja_20261229)
+  - Efecto: Ocho versiones, ninguna pasa (mejor neto +0,005 rangos). Las seis de Nueva York pierden cuando T y ORB_NQ no están abiertas para el mismo lado (−0,016 a −0,116). SEGUNDO_INTENTO +0,067 desde 2018, pero 75 % repite la apuesta y con media ventaja baja el Sharpe de 2,26 a 2,19
+  - Dónde: NQ, ES, YM y RTY en DESC
+  - Siguiente: No buscar otra pata entre las rupturas del Nasdaq
+  - Evidencia: `docs/research/ruptura_pareja_20261229/EXPLORACION.md`, `docs/research/ruptura_pareja_20261229/TABLA.csv`, `docs/research/ruptura_pareja_20261229/APARTE.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
