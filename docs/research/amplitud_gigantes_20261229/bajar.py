@@ -14,7 +14,7 @@ def anterior(y, m): return (y - 1, 12) if m == 1 else (y, m - 1)
 def meses_desc(): return sorted((y, m) for y in range(2003, 2027) for m, b in a5_meses(y).items() if b == "DESC" and (2003, 10) <= (y, m) <= (2026, 3))
 
 
-def mes(y, m, car, tag):
+def mes(y, m, car, tag, fijos=("SPY", "QQQ", "QQQQ")):
     f = car / f"crudo{tag}.parquet"
     for k in range(8):
         if subprocess.run(["curl", "-sL", "--fail", "-m", "200", "-o", str(f), URL.format(y, m)]).returncode == 0: break
@@ -24,9 +24,9 @@ def mes(y, m, car, tag):
     tk = t["ticker"].combine_chunks().dictionary_encode(); tk = tk.combine_chunks() if isinstance(tk, pa.ChunkedArray) else tk; nom = np.array(tk.dictionary.to_pylist()); ix = tk.indices.to_numpy(); o, c, v = (t[k].to_numpy() for k in ("open", "close", "volume")); dv = c * v
     dia = ts // 1440; dd = np.unique(dia); off = np.array([int(dt.datetime.combine(dt.date(1970, 1, 1) + dt.timedelta(int(x)), dt.time(12), NY).utcoffset().total_seconds() // 60) for x in dd]); jd = np.searchsorted(dd, dia); mi = ts % 1440 + off[jd] - 570; reg = (mi >= 0) & (mi < 390)
     spy = np.bincount(jd[reg & (ix == np.flatnonzero(nom == "SPY")[0])], minlength=len(dd)); ok = spy >= 385; nd = np.cumsum(ok) - 1; reg &= ok[jd]; tot = np.bincount(ix[reg], dv[reg], len(nom)); top = np.argsort(-tot)[:200]
-    top = np.unique(np.r_[top, [np.flatnonzero(nom == k)[0] for k in ("SPY", "QQQ", "QQQQ") if (nom == k).any()]]); pos = np.full(len(nom), -1); pos[top] = np.arange(len(top)); q = reg & (pos[ix] >= 0)
+    top = np.unique(np.r_[top, [np.flatnonzero(nom == k)[0] for k in fijos if (nom == k).any()]]); pos = np.full(len(nom), -1); pos[top] = np.arange(len(top)); q = reg & (pos[ix] >= 0)
     A = np.full((3, len(top), ok.sum(), 390), np.nan, "f4"); z = (pos[ix[q]], nd[jd[q]], mi[q]); A[0][z], A[1][z], A[2][z] = o[q], c[q], dv[q]
-    ses = np.array([int((dt.date(1970, 1, 1) + dt.timedelta(int(x))).strftime("%Y%m%d")) for x in dd[ok]]); np.savez_compressed(car / f"m_{y}{m:02d}.npz", A=A, tk=nom[top].astype("U12"), dv=tot[top], ses=ses)
+    ses = np.array([int((dt.date(1970, 1, 1) + dt.timedelta(int(x))).strftime("%Y%m%d")) for x in dd[ok]]); np.savez(car / f"m_{y}{m:02d}.npz", A=A, tk=nom[top].astype("U12"), dv=tot[top], ses=ses)
 
 
 def main():

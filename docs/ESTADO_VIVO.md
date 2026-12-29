@@ -23,21 +23,22 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 140
-  - `F-TENDENCIA-DEL-DIA-ES-DE-LA-CANASTA` (2026-12-29): Banda de ruido pública en fondos de canasta; mineras de oro como la más separada del Nasdaq
+- Pistas vivas (`PISTA_VIVA`): 137 | Palancas (`PALANCA_DE_DISENO`): 140
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `F-NOCHE-NQ-SIN-CONDICION` (2026-12-28): Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
   - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
+  - `F-REBOTE-SIN-COMPRADOR-EN-VENTA` (2026-12-27): Vender a las 09:35 la acción que cayó más de 15 % en 20 días y ayer rebotó 3 % o más con po…
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (355 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (356 vigentes en FACTORES.jsonl)
 - `F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN` (2026-12-29): Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda
 - `F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA` (2026-12-29): Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con r…
 - `F-TENDENCIA-DEL-DIA-NO-ESTA-EN-ACCIONES-SUELTAS` (2026-12-29): Banda de ruido, noche que se devuelve y tironeo entre día y noche en las 60 a…
 - `F-PETROLEO-ORO-CON-MOTIVO-NO` (2026-12-29): Ocho reglas intradía de petróleo, gas y oro con motivo previo: sorpresa y niv…
+- `F-MINERAS-DE-ORO-BAJAR-COSTO-NO-ALCANZA` (2026-12-29): Banda de ruido en mineras de oro con menos costo: una entrada hasta el cierre…
 - `F-HUECO-DOMINGO-Y-PRIMA-CBOE-CORREGIDOS` (2026-12-29): Contra el hueco del domingo y prima de volatilidad CBOE alta en índices, rehe…
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-BONOS-CON-MIEDO-REP-HOLDOUT-NO` (2026-12-28): Con el VIX en su tercio alto, operar el índice contra los bonos de la mañana…
 - `F-YEN-PAGO-HOLDOUT-CASI-NADA` (2026-12-27): Comprar yenes tras el fix de Tokio el día 25 y el último hábil
 - `F-YEN-PAGO-EN-CUENTA` (2026-12-27): YEN_PAGO sumado a ORB_NQ en una cuenta prop y potencia de su HOLDOUT
-- `F-VANNA-DATO-Y-APERTURA-NO` (2026-12-27): Comprar tras IPC, empleo e IPP con volatilidad cara y vanna positiva, o segui…
-- Ver lista completa `NO_REPETIR` (355) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (356) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

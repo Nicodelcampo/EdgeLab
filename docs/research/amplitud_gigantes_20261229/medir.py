@@ -39,17 +39,29 @@ def bandas(pos, px, w, cos, cob):
     ca = np.abs(np.diff(np.concatenate([np.zeros_like(pos[:, :, :1]), pos, np.zeros_like(pos[:, :, :1])], 2), axis=2)).sum(2) / 2; b = np.nansum(np.nan_to_num(pos * r), 2) * w; return b, ca * cos * w, ca
 
 
-def mes(a):
-    car, y, m = a; etf = etfs(car); P, tp, q = lista(car, *anterior(y, m), etf); M, tm, _, ses = cargar(car, y, m); ix = {k: i for i, k in enumerate(tm)}; q = [i for i in q if tp[i] in ix]; j = [ix[tp[i]] for i in q]
-    A = np.concatenate([P[:, q], M[:, j]], 2); n0 = P.shape[2]; nd = A.shape[2]; o, c, dv = A; px = proximo(o, c); cf = pd.DataFrame(c.reshape(-1, 390)).ffill(axis=1).to_numpy().reshape(c.shape); o0 = px[:, :, 0]; cl = cf[:, :, -1]; pc = np.c_[np.full(len(q), np.nan), cl[:, :-1]]
+def base(A):
+    """precios, rango medio y costo por acción y día; todo lo que decide usa sesiones anteriores o velas cerradas."""
+    o, c, dv = A; px = proximo(o, c); cf = pd.DataFrame(c.reshape(-1, 390)).ffill(axis=1).to_numpy().reshape(c.shape); o0 = px[:, :, 0]; cl = cf[:, :, -1]; pc = np.c_[np.full(len(o), np.nan), cl[:, :-1]]
     rz = o0 / pc; sp = (np.abs(np.log(rz)) > .35) & (np.abs(np.maximum(rz, 1 / rz)[..., None] / RAZ - 1) < .035).any(-1); pc = np.where(sp, np.nan, pc); g = o0 / pc - 1
     ran = (np.nanmax(cf, 2) - np.nanmin(cf, 2)) / o0; S = lambda x, k, mn: pd.DataFrame(x.T).rolling(k, min_periods=mn).mean().shift(1).to_numpy().T
     rm = S(ran, 14, 10); pr = S(cl, 5, 3); pr = np.where(np.isfinite(pr), pr, o0); cos = np.maximum(.01 / pr, 1e-4) + .007 / pr + 1e-4; H = HORAS[:-1]
-    ref = [k for k in ("QQQ", "QQQQ", "SPY") if k in ix and (k in tp)][0]; ip = int(np.flatnonzero(tp == ref)[0]); R = np.concatenate([P[:, [ip]], M[:, [ix[ref]]]], 2); qp = proximo(R[0], R[1])[0]
-    pt = np.concatenate([px[:, :, HORAS]], 2); qt = qp[:, HORAS]; tar = px[:, :, np.minimum(HORAS + 1, 389)]; qta = qp[:, np.minimum(HORAS + 1, 389)]; dec = cf[:, :, H - 1]
-    # 1 BANDA
+    dec = cf[:, :, H - 1]; return o, c, dv, px, cf, o0, cl, pc, sp, g, S, rm, cos, H, dec
+
+
+def senal(o0, pc, cf, c, dv, dec, S, H):
+    """BANDA: +1, 0 o -1 en cada media hora."""
     vol = np.nan_to_num(dv / c); vw = (np.cumsum(np.nan_to_num(dv), 2) / np.maximum(np.cumsum(vol, 2), 1e-9))[:, :, H - 1]; mv = np.abs(dec / o0[..., None] - 1); sg = np.stack([S(mv[:, :, k], 14, 10) for k in range(len(H))], 2)
     hi, lo = np.fmax(o0, pc)[..., None] * (1 + sg), np.fmin(o0, pc)[..., None] * (1 - sg); p1 = np.where((dec > hi) & (dec > vw), 1., np.where((dec < lo) & (dec < vw), -1., 0.)); p1[~np.isfinite(sg)] = 0
+    return p1, vol
+
+
+def mes(a):
+    car, y, m = a; etf = etfs(car); P, tp, q = lista(car, *anterior(y, m), etf); M, tm, _, ses = cargar(car, y, m); ix = {k: i for i, k in enumerate(tm)}; q = [i for i in q if tp[i] in ix]; j = [ix[tp[i]] for i in q]
+    A = np.concatenate([P[:, q], M[:, j]], 2); n0 = P.shape[2]; nd = A.shape[2]; o, c, dv, px, cf, o0, cl, pc, sp, g, S, rm, cos, H, dec = base(A)
+    ref = [k for k in ("QQQ", "QQQQ", "SPY") if k in ix and (k in tp)][0]; ip = int(np.flatnonzero(tp == ref)[0]); R = np.concatenate([P[:, [ip]], M[:, [ix[ref]]]], 2); qp = proximo(R[0], R[1])[0]
+    pt = np.concatenate([px[:, :, HORAS]], 2); qt = qp[:, HORAS]; tar = px[:, :, np.minimum(HORAS + 1, 389)]; qta = qp[:, np.minimum(HORAS + 1, 389)]
+    # 1 BANDA
+    p1, vol = senal(o0, pc, cf, c, dv, dec, S, H)
     # 2 BANDA_PROPIA: movimiento menos beta por el del grupo
     L = np.log(cf / o0[..., None]); G = np.nanmean(L, 0); G0 = np.nanmean(np.log(1 + g), 0); rs = np.diff(np.concatenate([np.zeros_like(L[:, :, :1]), L[:, :, 29::30]], 2), axis=2); rg = np.nanmean(rs, 0); rq = np.diff(np.log(qp[:, np.r_[0, 29:390:30]]), axis=1)
     acum = lambda z: pd.DataFrame(z.T).rolling(20, min_periods=10).sum().shift(1).to_numpy().T; be = acum(np.nansum(rs * rg[None], 2)) / acum(np.nansum(rg ** 2, 1)[None]); bq = acum(np.nansum(rs * rq[None], 2)) / acum(np.nansum(rq ** 2, 1)[None])

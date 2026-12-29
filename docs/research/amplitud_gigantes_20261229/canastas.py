@@ -1,4 +1,4 @@
-"""K68: no aplica, fondos sin contratos. BANDA de medir.py, sin tocarla, en fondos cotizados de canasta, y la comprobación del medidor en índices. Uso: canastas.py CARPETA -> CANASTAS.csv"""
+"""K68: no aplica, fondos sin contratos. BANDA de medir.py, sin tocarla, en fondos cotizados de canasta, y la comprobación del medidor en índices. Uso: canastas.py CARPETA (la de bajar_fondos.py) -> CANASTAS.csv"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -8,12 +8,17 @@ import medir as M
 CAN = "SMH XLF XLE XBI KRE GDX GDXJ XOP FXI EEM EWZ TLT GLD SLV USO UNG XLK KWEB FNGS IBIT".split(); IND = "QQQ SPY DIA IWM".split()
 
 
+def dentro(car, x, s):
+    """¿estaba entre los 200 más operados el mes ANTERIOR? Preguntarlo por el mes que se mide es mirar el futuro (error corregido el 2026-12-29); por eso exige la carpeta de bajar_fondos.py, que guarda el fondo aunque salga de la lista."""
+    z = np.load(car / "m_{}{:02d}.npz".format(*x)); return bool(z["top"][z["tk"] == s][0]) or s in ("QQQ", "SPY")
+
+
 def uno(a):
     car, y, m = a; ant = M.anterior(y, m)
     if not all((car / "m_{}{:02d}.npz".format(*x)).exists() for x in (ant, (y, m))): return []
     X, Y = M.cargar(car, *ant), M.cargar(car, y, m); idx = [np.flatnonzero(np.isin(z[1], CAN + IND + ["QQQQ"])) for z in (X, Y)]; X, Y = ((z[0][:, i], z[1][i], z[2][i], z[3]) for z, i in zip((X, Y), idx)); M.etfs = lambda c: set(); M.cargar = lambda c, yy, mm: Y if (yy, mm) == (y, m) else X; out = []
     for s in CAN + IND:
-        if s in X[1] and s in Y[1]: M.lista = lambda c, yy, mm, e, n=60: (X[0], X[1], [int(np.flatnonzero(X[1] == s)[0])]); out += [(s, *r[1:]) for r in M.mes((car, y, m))[0] if r[0] == "BANDA" and np.isfinite(r[2])]
+        if s in X[1] and s in Y[1] and dentro(car, ant, s): M.lista = lambda c, yy, mm, e, n=60: (X[0], X[1], [int(np.flatnonzero(X[1] == s)[0])]); out += [(s, *r[1:]) for r in M.mes((car, y, m))[0] if r[0] == "BANDA" and np.isfinite(r[2])]
     return out
 
 
