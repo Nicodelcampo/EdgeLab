@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Tandas 24–28](../research/payout_desc_20261227/EXTERNOS_DESC.md). El filtro del petróleo aporta en MNQ desde 2020, pero las operaciones exclusivas frente a ES pierden. Descartar la suma de ambas y la confirmación de vacíos por presión M1 del índice vecino.
+
 [Actualización de las tandas 20–23](../research/payout_desc_20261227/ENERGIA_DESC.md). El veto energético condicional en ES cubrió costos desde 2020 y falló antes. Mantener en simulación. La caja media a 90 ruedas es negativa a mitad de ventaja.
 
 [Resultados de las tandas 17 a 19](../research/payout_desc_20261227/SENSORES_DESC.md). Entre las ideas nuevas, priorizar el contraste entre presión de petróleo y calendario de fin de mes en ES. La combinación elevó el neto por entrada en DESC, redujo el total frente al petróleo solo en los años activos y no alcanza la frecuencia exigida. Ninguna incorporación a cartera.

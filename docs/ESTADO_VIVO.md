@@ -33,8 +33,9 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (363 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (364 vigentes en FACTORES.jsonl)
 - `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
+- `F-VACIO-APOYO-EXTERNO-26` (2026-12-29): Usar presión M1 del índice vecino para anticipar cruce de vacíos
 - `F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN` (2026-12-29): Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda
 - `F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA` (2026-12-29): Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con r…
 - `F-TENDENCIA-DEL-DIA-NO-ESTA-EN-ACCIONES-SUELTAS` (2026-12-29): Banda de ruido, noche que se devuelve y tironeo entre día y noche en las 60 a…
@@ -58,8 +59,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ESTADOS-DEL-DIA-SE-SUMAN-NO-SE-POTENCIAN` (2026-12-28): Pares de estados del cerebro (`sinapsis`) que se potencien
 - `F-ESTADO-O-NO-PAGA-EN-OTROS-LUGARES` (2026-12-28): Tendencia calma (estado O) como contexto: por hora, decidiendo de noche, sobr…
 - `F-ESPECULADORES-APRETADOS-EXISTE-NO-PAGA` (2026-12-28): A las 10:00 el precio va más de 0,5 ATR contra especuladores muy cargados: se…
-- `F-DIAS-LIBRES-DEL-GRUPO-NO-ALCANZAN` (2026-12-28): Buscar reglas sólo para los días en que T, R, Z y ORB_NQ no operan
-- Ver lista completa `NO_REPETIR` (363) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (364) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
