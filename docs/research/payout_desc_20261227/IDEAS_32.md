@@ -1,0 +1,3 @@
+# Aporte de la reversión de la noche al lado de la base
+
+Diagnóstico posterior a 29. K68: intrasesión. Sólo DESC. La reversión del Dow y del Russell parece beneficiarse del filtro de CL. Comparar sin filtro, con filtro y vetando igual cantidad al azar dentro del mismo mercado y año. Mantener fija la canasta de base de 29. Una sola pata de índices por sesión, elegida por primera entrada, priorizar MNQ y después YM y RTY en empates. Contabilizar las operaciones de base desplazadas. Medir también el trío original con oro sin alterar los índices elegidos. Presupuesto y caminos de 29. Desglosar concentración por mejores días y cambios de caja a 90 y 252 ruedas. No elegir pesos.
