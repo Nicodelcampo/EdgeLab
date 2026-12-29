@@ -59,3 +59,7 @@ Cuatro filtros en tres mercados y dos agrupaciones posteriores. VIX previo mayor
 ## Tanda 14 · Transferencia de volatilidad
 
 405 comparaciones en cada época, seis complementos de cartera y sensibilidad del tamaño de cierre. Ninguna pasa BH. Priorizar en papel Nasdaq de 15:02 a 15:55 bajo tensión diaria si está libre. El filtro falla en el tramo anterior y depende del control. Sin nominaciones. Ver [transferencia](TRANSFERENCIA_DESC.md).
+
+## Tanda 15 · Mecanismo del cierre
+
+Cinco factores, dos comparaciones emparejadas, cambio de calendario, dos rezagos de QQQ, cinco variantes de cartera. La mejora ya estaba antes de octubre de 2022. Las ventas contribuyen más. El ajuste selectivo sube la media y pierde el piso de frecuencia. Mantener sólo en papel el cierre original. Ver [informe](CIERRE_DESC.md).
