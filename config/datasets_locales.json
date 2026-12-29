@@ -189,6 +189,18 @@
       "lector_recomendado": "edgelab.sdk.cot.cambio_z"
     },
     {
+      "id": "fed_compras_publico",
+      "ruta": "data/fed_compras",
+      "tipo": "json_por_anio",
+      "activos": [
+        "TESORO_EEUU"
+      ],
+      "corte_temporal": "2009 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.fed.por_dia",
+      "notas": "Compras de deuda del Tesoro por la Fed de Nueva York: dia, hora de cierre y monto. Publico; python -m edgelab.sdk.fed lo baja."
+    },
+    {
       "id": "opciones_qqq_publico",
       "ruta": "E:/QQQ_espejo_publico/qqq",
       "tipo": "parquet_por_anio",
