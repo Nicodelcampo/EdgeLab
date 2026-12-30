@@ -39,3 +39,13 @@ El oro subió mucho en el período: comprar siempre ya gana. Por eso estas cuatr
 
 ## Cuándo pasa
 Neto con t de 2 o más, a favor en años pares, impares y desde 2020, positiva sin sus diez mejores días, causa con p de 0,05 o menos, y mejor que la mejor de todas por azar. Para una cuenta prop además `alcanza` no puede decir EN VANO. Se cuentan 12 miradas intradía y 4 de varios días, más 6 vecinas.
+
+## Segunda ronda: intentar romper el modelo de las 03:01 (escrita después de ver la primera y antes de medir esto)
+Ninguna de las reglas I1 a I7 ni S1 a S3 paga. **I9 a las 03:01** da neto +0,030 (684 operaciones) y +0,08 desde 2020 (440, unos 10 días por mes), comprando y vendiendo parecido; antes de 2020 pierde. Es la mejor de cuatro horas y coincide con lo visto ayer a las 05:30 UTC. S4 también gana sólo desde 2020.
+**La versión no cambia:** entra 03:01, sale 15:55, stop 0,5, freno 10, mitad más fuerte. Lo que sigue es para ver si es meseta o casualidad; no se elige la mejor vecina.
+- **V1 horas:** 00:31, 01:31, 02:01, 02:31, 03:31, 04:01, 05:01 y 06:01. **V2 salidas:** 08:15, 11:30, 13:30 y 16:30. **V3 stop:** 0,3, 0,75, 1 y sin stop. **V4 freno:** 3, 30 y 100. **V5 fuerza:** todas, un tercio y un quinto. **V6 memoria:** sólo los seis años anteriores.
+- **V7 otros metales:** la misma receta en plata y cobre, cada uno con su modelo. **V8 metales juntos:** un solo modelo que aprende de los tres.
+- **V9 de qué vive:** quitar por grupos (el propio oro, metales, bonos, dólar, acciones, energía, estados, motivos) y ver cuánto cae la correlación.
+- **V10 azar:** la receta completa, con sus 27 variantes, contra el resultado corrido en el tiempo 200 veces: qué tan seguido el promedio de las ocho horas vecinas y la versión fija dan lo que dieron, en todo el período y desde 2020.
+- **V11 al lado de lo que hay:** correlación diaria con ORO_MADRUGADA y ORB_NQ, y qué queda los días en que ORO_MADRUGADA no opera.
+**Sigue viva** si 6 de 8 horas, 3 de 4 salidas, 3 de 4 stops y los 3 frenos dan neto positivo desde 2020, la p del promedio de las horas es 0,05 o menos, y plata o cobre dan bruto positivo con t de 1,5. Si no, se cierra.
