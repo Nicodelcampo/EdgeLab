@@ -222,5 +222,39 @@
    "Los estudios del oro tienen un caso por día y mercado: no los alcanza"
   ],
   "resuelto": "2026-12-30: `dia` es obligatorio en las tres funciones y con varios casos por día se da vuelta el signo de días enteros; test_k79_varios_casos_por_dia_no_inventan lo reproduce"
+ },
+ "K80": {
+  "fecha": "2026-12-30",
+  "que": "lectura_ops.leer promediaba por fecha las operaciones del mismo mercado: un día con dos stops contaba como uno, y una regla de dos disparos no se reconocía a sí misma",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "La herramienta tenía un día: sólo se había usado con fichas, que traen una fila por mercado y día (cero repetidas en las 381.526 operaciones repasadas), así que ningún número publicado cambia",
+   "ORB_NQ leída con ella pasaba de +0,203 a +0,178 por día operado; su cifra publicada sale de otro código"
+  ],
+  "resuelto": "2026-12-30: ganado_por_dia suma dentro del mercado y promedia entre mercados; test_dos_operaciones_del_mismo_dia_se_suman_y_los_mercados_se_promedian lo reproduce"
+ },
+ "K81": {
+  "fecha": "2026-12-30",
+  "que": "m1_intradia.orb usaba la media de 2 minutos desde el comienzo de la vela: leía un minuto futuro; y motor_intradia.cargar_5m traía REP si no se le decía nada",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Medido en auditoria_descartes_20261225: corregida, ORB30 con EMA20 pasa de −0,199 a −0,201 R (stop opuesto) y de −0,395 a −0,338 R (mitad). Sigue perdiendo: ninguna conclusión cambia",
+   "Las tres campañas que leían REP por omisión lo tenían registrado y ahora lo piden por su nombre"
+  ],
+  "resuelto": "2026-12-30: ema_2min y bloques sólo DESC por omisión; tests/test_ema_2min_sin_futuro.py lo reproduce"
+ },
+ "K82": {
+  "fecha": "2026-12-30",
+  "que": "`leer ID` y el aviso de apuesta repetida calculaban el costo de las listas auditadas como costo en puntos dividido U; con stop, 1 R no es una U (RUPTURA_PREVIA: 0,15 U) y en el yen U se redondeaba a cero",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Ningún número publicado cambia: la auditoría y las fichas usan el costo de cada operación; el cálculo malo tenía un día y sólo lo mostraba `leer ID`",
+   "RUPTURA_PREVIA mostraba costo 0,007 contra 0,048; ORB_NQ 0,010 contra 0,019; IBS_SESION 0,038 contra 0,026; YEN_PAGO infinito",
+   "Al rehacer las listas aparecieron una a cuatro operaciones distintas en 15 reglas: eran anteriores a corregir la semana del 19 al 23 de octubre de 2020 (K76)"
+  ],
+  "resuelto": "2026-12-30: las listas traen `costo` y `R_puntos`; de_estrategia falla si faltan; tests/test_panorama.py compara el costo de cada lista con el de la auditoría"
  }
 }

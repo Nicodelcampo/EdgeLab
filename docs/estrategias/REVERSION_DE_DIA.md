@@ -18,7 +18,7 @@ Reversión del movimiento de la víspera, de 09:31 a 15:55.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 487 | 3.4 | +0.153 | 0.034 | +0.119 | +0.197 | 2.2 | +0.059 / +0.186 | +0.167 | +0.027 | +0.112 | +0.108 | 0.003 |
+| 487 | 3.4 | +0.153 | 0.034 | +0.119 | +0.197 | 2.2 | +0.059 / +0.186 | +0.167 | +0.027 | +0.112 | +0.108 | 0.005 |
 
 ## Fallas y cuidados
 

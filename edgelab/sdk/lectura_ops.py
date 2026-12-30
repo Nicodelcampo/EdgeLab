@@ -28,13 +28,25 @@ def esperado_afuera(neto: float, raiz: Path | None = None) -> str:
     t = pd.read_csv(p).dropna(subset=["afuera"]); t = t[(t.neto >= .15) == (neto >= .15)]; return f"las {len(t)} reglas ya leídas con neto {'de 0,15 o más' if neto >= .15 else 'menor que 0,15'} dieron afuera {t.afuera.mean():+.3f} de promedio, {int((t.afuera > 0).sum())} a favor"
 
 
+def ganado_por_dia(d: pd.DataFrame, col: str) -> pd.Series:
+    """Lo ganado por fecha: dos operaciones del mismo mercado en un día se SUMAN (se ganan o se pierden las dos) y después se promedian los mercados, que son una sola apuesta.
+    Hasta el 2026-12-30 se promediaba todo y un día con dos stops contaba como uno."""
+    return (d.groupby(["fecha", "mercado"])[col].sum(min_count=1).groupby("fecha").mean() if "mercado" in d else d.groupby("fecha")[col].sum(min_count=1)).sort_index()
+
+
+def de_estrategia(o: pd.DataFrame) -> pd.DataFrame:
+    """Las operaciones auditadas (`docs/estrategias/ID.csv.gz`) con los nombres que usa `leer`. El costo se lee, no se calcula: reconstruirlo desde U daba 0,007 donde la auditoría tiene 0,048 (K82)."""
+    if falta := {"sesion", "R_bruto", "costo", "R_puntos"} - set(o): raise ValueError(f"lista de operaciones vieja, le falta {sorted(falta)}: rehacerla con python -m edgelab estrategias ID --write")
+    return o.assign(fecha=o.sesion, bruto=o.R_bruto, R=o.R_bruto - o.costo)
+
+
 def leer(o: pd.DataFrame, col: str = "R") -> dict[str, Any]:
     """`o`: una fila por operación con `fecha` (AAAAMMDD) y `col` neto; si están, usa `bruto`, `costo`, `clase` (EVENTO y NADA), `mercado` y `lado`.
-    Todo se promedia primero por día: cuatro índices el mismo día son una apuesta, no cuatro."""
+    Todo va primero por día (`ganado_por_dia`): cuatro índices el mismo día son una apuesta, no cuatro."""
     if o.duplicated(["fecha"] + (["clase"] if "clase" in o else [])).any() and "mercado" not in o and "lado" not in o: raise ValueError("hay varias operaciones por fecha: hace falta la columna mercado (o lado) para no contarlas como días distintos")
     a = o[o.clase == "EVENTO"] if "clase" in o else o; a = a[a[col].notna()]
     if a.empty: raise ValueError("sin operaciones")
-    dia = lambda d, c=col: d.groupby("fecha")[c].mean().sort_index(); x = dia(a); m, e, n, t = _mes(x); meses = max(len(np.unique(np.asarray(x.index) // 100)), 1); r = dict(neto=m, error=e, dias=n, ops=len(a), t=t, dias_mes=n / meses, minimo_visible=2.5 * e, sin_diez=float(x.sort_values().iloc[:-10].mean()) if n > 30 else np.nan)
+    dia = lambda d, c=col: ganado_por_dia(d, c); x = dia(a); m, e, n, t = _mes(x); meses = max(len(np.unique(np.asarray(x.index) // 100)), 1); r = dict(neto=m, error=e, dias=n, ops=len(a), t=t, dias_mes=n / meses, minimo_visible=2.5 * e, sin_diez=float(x.sort_values().iloc[:-10].mean()) if n > 30 else np.nan)
     if {"bruto", "costo"} <= set(a): r["bruto_sobre_costo"] = float(a.bruto.mean() / a.costo.mean()) if a.costo.mean() else np.inf
     r["partes"] = {"época": {k: _mes(x[(x.index >= d) & (x.index < h)]) for (d, k), h in zip(EPOCAS, [v[0] for v in EPOCAS[1:]] + [99999999])}} | {c: {str(k): _mes(dia(g)) for k, g in a.groupby(c)} for c in ("mercado", "lado") if c in a and a[c].nunique() > 1}
     if "clase" in o and (o.clase == "NADA").any(): cm, ce, cn, _ = _mes(dia(o[(o.clase == "NADA") & o[col].notna()])); r |= dict(control=cm, contra_control=(m - cm) / np.hypot(e, ce))

@@ -13,6 +13,7 @@ registrada (`holdout_ventanas.registrar_apertura`) y la reserva de LORD++.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from math import erfc, sqrt
 
 import numpy as np
@@ -22,9 +23,13 @@ VISIBLES = ("DESC", "REP")
 MIN_CORR, MIN_SES_COMUNES = 0.5, 30
 
 
+@lru_cache(maxsize=None)
+def _bloque(calcula, s: int): return calcula(s)          # el bloque de un día no cambia; la función va en la clave por si una prueba la reemplaza
+
+
 def bloques(ses) -> np.ndarray:
     from edgelab.holdout import a5_bloque
-    ses = np.asarray(ses); u = np.unique(ses); m = {int(s): a5_bloque(int(s)) for s in u}
+    ses = np.asarray(ses); u = np.unique(ses); m = {int(s): _bloque(a5_bloque, int(s)) for s in u}
     return np.array([m[int(s)] for s in ses])
 
 

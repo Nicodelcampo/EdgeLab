@@ -18,7 +18,7 @@ El rango de 09:00 a 09:15 se rompe con la apertura; sólo cuando acompañan dos 
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 429 | 9.3 | +0.375 | 0.048 | +0.327 | +0.386 | 2.9 | +0.400 / +0.236 | +0.327 | +0.133 | +0.213 | +0.315 | 0.003 |
+| 430 | 9.3 | +0.373 | 0.048 | +0.325 | +0.386 | 2.9 | +0.395 / +0.236 | +0.325 | +0.130 | +0.210 | +0.313 | 0.003 |
 
 ## Fallas y cuidados
 

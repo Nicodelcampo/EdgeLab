@@ -8,6 +8,7 @@ Sólo DESC. No confirma nada: ordena qué vale la pena seguir."""
 # K68: excluye — sólo lee operaciones ya armadas por las fichas, que no operan la sesión del empalme ni la siguiente.
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ import pandas as pd
 
 from edgelab import costos
 from edgelab.propfirm import rotacion as RT
+from edgelab.research.por_contenido import recordar
 
 ROOT = Path(__file__).resolve().parents[2]
 CHICO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "SI": "SIL", "HG": "MHG", "CL": "MCL"}          # los demás, el contrato entero: no hay chico con costo leído
@@ -180,7 +182,16 @@ def movimiento(sym: str, ventana: str) -> tuple[float, float]:
 VENTANAS = ("18:05-02:55", "18:05-09:25", "03:00-08:15", "03:00-11:30", "08:20-13:28", "09:00-14:28", "09:32-11:30", "09:32-13:00", "09:32-15:55", "11:30-15:55", "13:30-14:28", "14:00-15:55", "15:00-15:55")
 
 
-def _lugar(x: tuple[str, tuple[float, ...], str]) -> list[dict[str, Any]]:
+def depende_de(sym: str) -> list[Path]:
+    """Los archivos que deciden `movimiento` y `exigencia` de un mercado (visto con un gancho de `open`, 2026-12-30): si cambia uno, no vale lo recordado."""
+    from edgelab.sdk.datos import raiz_datos
+    return [raiz_datos() / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet", ROOT / "config/conservacion.json", ROOT / "config/costos/costos_canonicos.json", REFERENCIA]
+
+
+def _lugar(x: tuple[str, tuple[float, ...], str]) -> list[dict[str, Any]]: return recordar("lugar", json.dumps(x), lambda: _calcular_lugar(x), depende_de(x[0]))
+
+
+def _calcular_lugar(x: tuple[str, tuple[float, ...], str]) -> list[dict[str, Any]]:
     sym, dias, de = x; R = []
     try: M = movimientos(sym, list(VENTANAS))
     except (OSError, ValueError, KeyError) as e: return [dict(mercado=sym, veredicto=f"SIN DATO: {str(e)[:80]}")]

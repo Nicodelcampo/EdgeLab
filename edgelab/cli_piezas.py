@@ -31,7 +31,7 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("nota", help="Una nota entera de la memoria (FACTORES.jsonl) por su id o un pedazo, sin abrir el archivo de 830 KB."); p.add_argument("ids", nargs="+")
     p = sub.add_parser("pistas", help="Las pistas que siguen abiertas, un renglón cada una, y las que otra nota ya cerró sin marcarlo."); p.add_argument("palabras", nargs="*"); p.add_argument("-k", type=int, default=20)
     p = sub.add_parser("codigo", help="El código de una función (`senales.miedo_unico`) o las firmas de un módulo (`sdk.tanda`), sin leer el archivo entero."); p.add_argument("nombres", nargs="+"); p.add_argument("--lineas", type=int, default=70)
-    p = sub.add_parser("leer", help="Lee el resultado de una corrida, siempre igual: cuánto gana, de dónde sale, cuánto puede ser azar, qué esperar afuera. Sólo DESC."); p.add_argument("que", help="CSV o parquet con fecha y R por operación, o un lote explorado de docs/research"); p.add_argument("--col", default="R"); p.add_argument("--ficha", help="si el archivo trae varias")
+    p = sub.add_parser("leer", help="Lee el resultado de una corrida, siempre igual: cuánto gana, de dónde sale, cuánto puede ser azar, qué esperar afuera. Sólo DESC."); p.add_argument("que", nargs="?", default="", help="CSV o parquet con fecha y R por operación, un lote explorado de docs/research o el ID de una estrategia auditada"); p.add_argument("--col", default="R"); p.add_argument("--ficha", help="si el archivo trae varias"); p.add_argument("--rehacer-leidas", action="store_true", help="rehace la lista de reglas que ya gastaron REP u HOLDOUT (después de cada lectura nueva, 90 segundos)")
     p = sub.add_parser("vecinas", help="¿Cuánto prueban las variantes vecinas de una regla? Las arma solas (un número por vez), dice a cuántas pruebas distintas equivalen y qué tan seguido el azar da lo mismo. Sólo DESC."); p.add_argument("que", help="estrategia de config/estrategias.json, o lote de docs/research con FICHAS.json"); p.add_argument("--ficha", help="si es un lote: el id de la ficha")
     p = sub.add_parser("exige", help="ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre."); p.add_argument("--dias-mes", type=float, required=True); p.add_argument("--mercado", nargs="+", default=[]); p.add_argument("--ventana", help="hora NY de entrada y salida de la regla, 13:32-14:28; obligatoria salvo con --desvio"); p.add_argument("--desvio", type=float, help="desvío en dólares de un contrato por día operado; si falta, sale de mercado y ventana"); p.add_argument("--familia", default="sin_motivo", help="sin_motivo (lo normal si no se dice nada: conserva 5 %%), rupturas, caida_en_indices, opciones, fed, calendario, metales_y_oro, energia, yen, zonas_y_niveles u otra (hay alguien obligado a operar, pero no es ninguna de esas): cuánto conservó afuera (config/conservacion.json)")
     p = sub.add_parser("donde", help="ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias."); p.add_argument("--mercado", nargs="+", default=None); p.add_argument("--dias-mes", nargs="+", type=float, default=[8]); p.add_argument("--familia", default="otra", help="como en exige"); p.add_argument("--csv", help="deja la tabla entera acá")
@@ -74,7 +74,9 @@ def armar(args: argparse.Namespace) -> list[dict[str, Any]]:
 def _piezas(texto: list[str]) -> int:
     from edgelab.sdk import piezas as P
     from edgelab.sdk.senales import M0
-    L = P.listar(" ".join(texto)); hora = lambda m: "siempre" if m is None or m <= M0 else f"{m % 1440 // 60:02d}:{m % 60:02d}"
+    L = P.listar(" ".join(texto))
+    if not texto: print("\n".join(f"{t}: " + ", ".join(x["nombre"] for x in L if x["tipo"] == t) for t in dict.fromkeys(x["tipo"] for x in L)) + f"\n\n{len(L)} piezas. Qué hace cada una y sus parámetros: python -m edgelab piezas <palabra o nombre> (`piezas .` las muestra todas)"); return 0
+    L = P.listar("" if texto == ["."] else " ".join(texto)); hora = lambda m: "siempre" if m is None or m <= M0 else f"{m % 1440 // 60:02d}:{m % 60:02d}"
     for x in L:
         print(f"{x['tipo']:10s} {x['nombre']}  " + (f"[se conoce: {'antes de abrir' if hora(x['desde']) == 'siempre' else hora(x['desde'])} | {' '.join(x['mercados'][:6])}{'…' if len(x['mercados']) > 6 else ''}]" if x["tipo"] == "senal" else ""))
         print(f"           {x['que_es'][:230]}\n           parámetros: " + (", ".join(f"{k}={v}" for k, v in x["parametros"].items()) or "ninguno"))
@@ -116,6 +118,7 @@ def _revisar(mercados: list[str], senales: list[str] | None) -> int:
 
 def _estrategias(args: argparse.Namespace) -> int:
     from edgelab.sdk import estrategias as E
+    if not args.ids and not args.lista: print("Auditando todas: unos minutos. `--lista` muestra la última sin recalcular.", flush=True)
     if args.lista: print((E.SALIDA / "README.md").read_text(encoding="utf-8")); return 0
     try: A = (E.escribir if args.write else E.auditar_todas)(args.ids or None)
     except KeyError as x: print(f"no existe la estrategia {x}; están: {', '.join(E.catalogo())}"); return 1
@@ -184,13 +187,14 @@ def _donde(mercados: list[str] | None, dias: list[float], de: str, csv: str | No
 
 
 def _exige(dias: float, mercados: list[str], ventana: str | None, desvio: float | None, de: str) -> int:
+    from edgelab.research.por_contenido import recordar
     from edgelab.sdk import en_cuenta as Q
     if not mercados and desvio is None: print("Falta --mercado o --desvio."); return 2
     if desvio is None and not ventana: print("Falta --ventana con las horas de la regla (13:32-14:28). Sin ella se suponía el día entero y daba POSIBLE a reglas de una hora que no tienen lugar."); return 2
     vano = 0; q = Q.conservacion()
     if de not in q: print(f"Familia desconocida. Hay: {', '.join(sorted(q))}"); return 2
     for m in mercados or ["desvío dado"]:
-        s, c = (desvio, 5.0) if desvio is not None else Q.movimiento(m, ventana); r = Q.exigencia(dias, s, c, de); vano += all(r[k]["veredicto"] == "EN VANO" for k in ("sola", "al_lado")); print(f"{m}: se mueve {s:.0f} USD por día y contrato, cuesta {c:.2f}; {dias:g} días por mes")
+        s, c = (desvio, 5.0) if desvio is not None else recordar("movimiento", f"{m} {ventana}", lambda m=m: Q.movimiento(m, ventana), Q.depende_de(m)); r = Q.exigencia(dias, s, c, de); vano += all(r[k]["veredicto"] == "EN VANO" for k in ("sola", "al_lado")); print(f"{m}: se mueve {s:.0f} USD por día y contrato, cuesta {c:.2f}; {dias:g} días por mes")
         for k, t in (("sola", "Sola"), ("al_lado", "Al lado de ORB_NQ")): x = r[k]; print(f"  {t}: {x['veredicto']} · bruto en DESC {x['bruto_desc']} USD por operación (Sharpe {x['sharpe_desc']}), con {x['contratos']} contrato(s)")
     print(f"El bruto pedido ya descuenta que de «{de}» queda afuera el {q[de]:.0%}. La mejor regla intradía que aguantó tenía Sharpe {Q.TECHO} en DESC."); return int(vano == len(mercados or [1]))
 
@@ -213,18 +217,24 @@ def _en_cuenta(destino: str, referencia: bool, ops: str | None) -> int:
     return 0
 
 
+def _rehacer_leidas() -> int:
+    from edgelab.sdk import ya_leidas as Y
+    print(Y.guardar()); return 0
+
+
 def _leer(que: str, col: str, ficha: str | None) -> int:
     import pandas as pd
     from edgelab.research.a5 import bloques
-    from edgelab.sdk import lectura_ops as L
-    p = next((x for x in (Path(que), ROOT / que, ROOT / "docs/research" / que / "OPS_DESC.csv.gz") if x.is_file()), None)
-    if p is None: print(f"no hay archivo ni lote explorado {que}"); return 1
+    from edgelab.sdk import lectura_ops as L, ya_leidas as Y
+    p = next((x for x in (Path(que), ROOT / que, ROOT / "docs/estrategias" / f"{que}.csv.gz", ROOT / "docs/research" / que / "OPS_DESC.csv.gz") if x.is_file()), None)
+    if p is None: d = ROOT / "docs/research" / que; print(f"no hay archivo ni lote explorado {que}" + (f"; esa carpeta no guardó operaciones, sólo {', '.join(sorted(x.name for x in d.iterdir()))}" if que and d.is_dir() else "")); return 1
     o = pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
+    if {"sesion", "R_bruto", "mercado"} <= set(o): o = L.de_estrategia(o)
     if "ficha" in o and (o.ficha.nunique() > 1 or ficha):
         if ficha not in set(o.ficha): print("trae varias fichas; elegir una con --ficha: " + ", ".join(map(str, o.ficha.unique()[:20]))); return 1
         o = o[o.ficha == ficha]
     if falta := {"fecha", col} - set(o): print(f"faltan las columnas {sorted(falta)}; trae: {', '.join(o)}"); return 1
-    n = len(o); o = o[bloques(o.fecha) == "DESC"]; print(L.texto(L.leer(o, col)) + (f"\nSe dejaron afuera {n - len(o)} operaciones que no son de DESC." if n > len(o) else "")); return 0
+    n = len(o); o = o[bloques(o.fecha) == "DESC"]; print(L.texto(L.leer(o, col)) + (f"\nSe dejaron afuera {n - len(o)} operaciones que no son de DESC." if n > len(o) else "")); t = Y.aviso(Y.por_dia(o, "bruto" if "bruto" in o else col)); print(t or "No se parece a ninguna de las reglas ya leídas que se pueden comparar."); return 0
 
 
 def _memoria(cmd: str, args: argparse.Namespace) -> int:
@@ -233,5 +243,5 @@ def _memoria(cmd: str, args: argparse.Namespace) -> int:
 
 
 def despachar(args: argparse.Namespace) -> int:
-    elegido = {"leer": lambda: _leer(args.que, args.col, args.ficha), **{c: (lambda c=c: _memoria(c, args)) for c in ("nota", "pistas", "codigo")}, "vecinas": lambda: _vecinas(args.que, args.ficha), "piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]
+    elegido = {"leer": lambda: _rehacer_leidas() if args.rehacer_leidas else _leer(args.que, args.col, args.ficha), **{c: (lambda c=c: _memoria(c, args)) for c in ("nota", "pistas", "codigo")}, "vecinas": lambda: _vecinas(args.que, args.ficha), "piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]
     return elegido()          # aparte: en la misma línea, un error imprimía el diccionario entero (6 KB)

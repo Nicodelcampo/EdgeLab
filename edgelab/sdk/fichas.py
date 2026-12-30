@@ -402,16 +402,19 @@ def tantear(F: list[dict[str, Any]], procesos: int = 1, piso: float = 1.0) -> tu
 def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: int = 1, tanteo: bool = False) -> dict[str, Any]:
     """Mide en DESC todo el lote de `carpeta`/FICHAS.json (con `tanteo`, sólo lo que pasa `tantear`); escribe MEDIDAS.json, TABLA.md, OPS_DESC.csv.gz y las huellas. No lee REP ni decide nada."""
     from edgelab.sdk.en_cuenta import conservacion, familia, por_mercado
+    from edgelab.sdk.ya_leidas import aviso, por_dia
     lote = json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")); F, T = tantear(expandir(lote), procesos) if tanteo else (expandir(lote), []); ya = medidas(indice); O = operaciones(F, ("DESC",), procesos, faltan := {}); F = [f for f in F if f["id"] not in faltan]; X = {k: medir_canasta(v) for k, v in O.items()}; fa = {f["id"]: familia(completar(f)) for f in F}
     if faltan and (carpeta / "MEDIDAS.json").exists() and (ya_no := set(json.loads((carpeta / "MEDIDAS.json").read_text(encoding="utf-8"))["medidas"]) & set(faltan)): raise SystemExit(f"{carpeta.name} ya tiene medidas {len(ya_no)} fichas que acá no se pueden rehacer; no se pisa. {next(iter(faltan.values()))}")
     for k, v in O.items(): X[k]["cuenta"] = por_mercado(v, conservacion()[fa[k]]) if "usd" in v else {}
     con = [k for k in X if "p" in X[k]]
     q = bh_fdr([X[k]["p"] for k in con], 0.10)[1] if con else []
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)
+    for k, v in O.items():
+        if len(v) and (t := aviso(por_dia(v, "bruto"))): X[k]["ya_leida"] = t
     H = {f["id"]: huella(f) for f in F}; antes = {k: ya[h]["lote"] for k, h in H.items() if h in ya and ya[h]["lote"] != carpeta.name}
     R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), sin_datos=faltan, tanteo=T, ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "".join(f"- Sin medir por falta de datos: {k} ({v}).\n" for k, v in faltan.items()) + "\n" + _tabla(X.items()) + "\n", encoding="utf-8", newline="\n")
+    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "".join(f"- Sin medir por falta de datos: {k} ({v}).\n" for k, v in faltan.items()) + "\n" + _tabla(X.items()) + "\n" + "".join(f"\n- `{k}`: {x['ya_leida']}." for k, x in X.items() if "ya_leida" in x) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
     L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="historial_completo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R

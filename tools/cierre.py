@@ -2,7 +2,7 @@
 """Cierre de un turno de trabajo en UN comando (AUTOMATIZACION_PROCESOS_20261111 C3): regenera todos los archivos generados y
 corre los tests que los vigilan, para que ningún commit deje el CI rojo por un índice viejo (pasó dos veces el 2026-11-11).
   python tools/cierre.py            # regenera y prueba; sale 1 si algo falla
-  python tools/cierre.py --rapido   # sólo regenera
+  python tools/cierre.py --rapido   # regenera y corre las guardas que revisan el repo sin medir nada
 Además de la lista fija corre las pruebas de cualquier carpeta que importan un módulo cambiado y todavía no subido (2026-12-28: una guarda nueva
 en `edgelab/sdk/en_cuenta.py` rompió `tests/propfirm/`, que no estaba en la lista, y se vio recién en el CI).
 """
@@ -30,6 +30,10 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/test_current_md.py", "tests/test_contexto_agentes.py", "tests/test_regla_fija.py", "tests/autopilot/test_agentes.py",
          "tests/research/test_kaggle_ideas_baratas_dax.py::test_lotes_6_y_7_no_cambian", "tests/generador_prior/test_presupuesto.py"]   # frecuencia y diagnóstico (2026-12-08)
 
+# Las que más frenaron cierres completos en 189 corridas y no necesitan correr nada: van también en --rapido (2026-12-30).
+ESTATICAS = ["tests/test_parametros_por_defecto.py", "tests/test_existente.py", "tests/test_dependencias_lock.py", "tests/test_auditoria_patrones.py", "tests/test_guardas_principiante_20261117.py",
+             "tests/research/test_factores.py", "tests/foundation/test_product_registry.py", "tests/test_current_md.py"]
+
 # Los hijos escriben en UTF-8 aunque la consola de Windows sea cp1252 (2026-12-16: un generador caía por una flecha y el cierre moría sin decir por qué).
 SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 COMO_CI = {**SALIDA, "env": {**SALIDA["env"], "EDGELAB_SIN_DATOS": "1"}}   # las pruebas de lo cambiado corren sin los datos locales (tests/conftest.py)
@@ -48,6 +52,15 @@ def sin_subir() -> list[str]:
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, **SALIDA).stdout.split("\n"); base = (g("merge-base", "HEAD", "@{upstream}")[0] or "HEAD"); return sorted({f for f in g("diff", "--name-only", base) + g("ls-files", "--others", "--exclude-standard") if f})
 
 
+def en_paralelo(grupos: dict[str, list[str]], entorno: dict[str, dict]) -> int:
+    """Corre cada grupo de pruebas en su proceso, todos a la vez, y muestra sólo el resumen y lo que falló. Devuelve cuántos grupos fallaron."""
+    P = {n: subprocess.Popen([sys.executable, "-m", "pytest", *t, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in entorno.get(n, SALIDA).items() if k != "capture_output"}) for n, t in grupos.items() if t}; mal = 0
+    for n, p in P.items():
+        s = p.communicate()[0].strip(); L = s.splitlines(); print(f"{n} ({len(grupos[n])} archivos): {L[-1] if L else 'sin salida'}")
+        if p.returncode: mal += 1; print("\n".join([l[:700] for l in L if l.startswith(("E  ", "FAILED", "ERROR"))][-30:]) or s[-2500:])
+    return mal
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     mal = 0
@@ -57,18 +70,11 @@ def main() -> int:
         if r.returncode: print((r.stdout + r.stderr)[-600:])
     from edgelab.research.contexto_agentes import atrasado
     a = atrasado(ROOT); print("FALLA contexto: " + a if a else "ok    contexto de los agentes al día"); mal += bool(a)
+    hay = [t for t in TESTS if (ROOT / t.split("::")[0]).exists()]; ch = sin_subir()
     if "--rapido" in sys.argv:          # explorando también se tocan scripts de estudio: sus guardas tardan segundos
-        ch = [c for c in sin_subir() if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)]; g = pruebas_de(ch, ROOT) if ch else []
-        if g: r = subprocess.run([sys.executable, "-m", "pytest", *g, "-q", "-p", "no:cacheprovider"], cwd=ROOT, **SALIDA); print("guardas de los estudios:", (r.stdout.strip().splitlines() or ["sin salida"])[-1]); mal += bool(r.returncode); print(r.stdout[-900:] if r.returncode else "", end="")
+        est = [c for c in ch if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)]; g = [t for t in (pruebas_de(est, ROOT) if est else []) if t not in ESTATICAS]; mal += en_paralelo({"guardas del repo": ESTATICAS, "guardas de los estudios": g}, {})
     else:
-        propias = [t for t in pruebas_de(sin_subir(), ROOT) if t not in TESTS]; p = subprocess.Popen([sys.executable, "-m", "pytest", *propias, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in COMO_CI.items() if k != "capture_output"}) if propias else None
-        r = subprocess.run([sys.executable, "-m", "pytest", *[t for t in TESTS if (ROOT / t.split("::")[0]).exists()], "-q", "-p", "no:cacheprovider"],
-                           cwd=ROOT, **SALIDA)
-        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-600:]); mal += bool(r.returncode)
-        if r.returncode: print(r.stdout[-2500:])
-        if p:
-            s = p.communicate()[0].strip(); print(f"pruebas de lo cambiado ({len(propias)} archivos): {s.splitlines()[-1] if s else 'sin salida'}"); mal += bool(p.returncode)
-            if p.returncode: print(s[-2500:])
+        propias = [t for t in pruebas_de(ch, ROOT) if t not in hay]; mal += en_paralelo({"cierre 1": hay[::2], "cierre 2": hay[1::2], "pruebas de lo cambiado 1": propias[::2], "pruebas de lo cambiado 2": propias[1::2]}, {f"pruebas de lo cambiado {i}": COMO_CI for i in (1, 2)})
     st = subprocess.run(["git", "status", "--short"], cwd=ROOT, **SALIDA).stdout
     print("archivos cambiados:\n" + (st or "  (ninguno)"))
     return 1 if mal else 0

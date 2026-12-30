@@ -33,12 +33,28 @@ class Indice:
     def __init__(self, textos: Iterable[str], k1: float = 1.2, b: float = .5) -> None:
         self.D = [Counter(raices(x)) for x in textos]; largo = [sum(x.values()) for x in self.D]; medio = sum(largo) / max(len(largo), 1) or 1; self.k1 = k1; self.piso = [k1 * (1 - b + b * x / medio) for x in largo]
 
-    def puntajes(self, consulta: str) -> list[float]:
-        n = len(self.D); s = [0.] * n
-        for w in set(raices(consulta)):
-            con = [j for j, x in enumerate(self.D) if w in x]; peso = math.log(1 + (n - len(con) + .5) / (len(con) + .5))
-            for j in con: s[j] += peso * self.D[j][w] * (self.k1 + 1) / (self.D[j][w] + self.piso[j])
+    def _palabra(self, w: str) -> dict[int, float]:
+        con = [j for j, x in enumerate(self.D) if w in x]; peso = math.log(1 + (len(self.D) - len(con) + .5) / (len(con) + .5)); return {j: peso * self.D[j][w] * (self.k1 + 1) / (self.D[j][w] + self.piso[j]) for j in con}
+
+    def puntajes(self, consulta: str, grupos: Iterable[set[str]] = (), peso: float = .5) -> list[float]:
+        """`grupos`: equivalentes de lo que dice la consulta. De cada grupo cuenta sólo la palabra que más suma en cada texto, y vale `peso` de una escrita."""
+        s = [0.] * len(self.D); propias = set(raices(consulta))
+        for w in propias:
+            for j, x in self._palabra(w).items(): s[j] += x
+        for g in grupos:
+            mejor: dict[int, float] = {}
+            for w in g - propias:
+                for j, x in self._palabra(w).items(): mejor[j] = max(x, mejor.get(j, 0.))
+            for j, x in mejor.items(): s[j] += peso * x
         return s
+
+
+def equivalentes(consulta: str, raiz: Path | None = None) -> list[set[str]]:
+    """Para cada grupo de `config/sinonimos.json` que la consulta nombra, sus palabras sueltas (de una frase, ninguna: sólo sirve para reconocerla)."""
+    f = (raiz or ROOT) / "config/sinonimos.json"
+    if not f.exists(): return []
+    t = f" {' '.join(raices(consulta))} "; G = [[raices(x) for x in g] for g in json.loads(f.read_text(encoding="utf-8"))["grupos"]]
+    return [{x[0] for x in g if len(x) == 1} for g in G if any(x and f" {' '.join(x)} " in t for x in g)]
 
 
 def puntajes(consulta: str, textos: Iterable[str]) -> list[float]: return Indice(textos).puntajes(consulta)
@@ -55,7 +71,7 @@ def buscador(raiz: Path | None = None, informe: bool = True) -> Callable[[str, i
     V = FA.cargar(raiz / "docs/research/FACTORES.jsonl"); campos = ("factor", "factor", "donde", "efecto", "siguiente"); I = [Indice([" ".join([e["id"].replace("-", " ")] * 2 + [str(e.get(c, "")) for c in campos]) for e in V])] + ([Indice([_informe(e, raiz) for e in V])] if informe else [])
 
     def busca(idea: str, k: int = 6) -> list[dict[str, Any]]:
-        s = [sum(x) for x in zip(*(i.puntajes(idea) for i in I))]; return [V[i] for i in sorted(range(len(V)), key=lambda i: -s[i])[:k] if s[i] > 0]
+        g = equivalentes(idea, raiz); s = [sum(x) for x in zip(*(i.puntajes(idea, g) for i in I))]; return [V[i] for i in sorted(range(len(V)), key=lambda i: -s[i])[:k] if s[i] > 0]
     return busca
 
 

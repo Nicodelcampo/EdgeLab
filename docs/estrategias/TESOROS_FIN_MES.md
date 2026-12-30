@@ -18,7 +18,7 @@ Los fondos alargan plazo a fin de mes: compra al cierre del antepenúltimo hábi
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 127 | 0.9 | +0.233 | 0.080 | +0.154 | — | 1.6 | +0.149 / +0.157 | +0.252 | -0.067 | +0.157 | +0.103 | 0.025 |
+| 127 | 0.9 | +0.233 | 0.080 | +0.154 | — | 1.6 | +0.149 / +0.157 | +0.252 | -0.067 | +0.157 | +0.103 | 0.020 |
 
 ## Fallas y cuidados
 

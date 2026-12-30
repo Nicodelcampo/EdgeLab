@@ -70,12 +70,11 @@ def _correr(*args: str, mostrar: bool = True) -> tuple[int, str]:
 
 def _pr_sin_integrar(dias: int = 3, ventana: int = 90) -> list[str] | None:
     """PR abiertos hacia la rama viva, quietos hace más de `dias` y tocados en la `ventana`. None si no hay red o `gh`."""
-    try:
-        r = subprocess.run(["gh", "pr", "list", "--state", "open", "--base", "foundation/f0b-compatibility-probe", "--limit", "100", "--json", "number,title,updatedAt"],
-                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=10)
+    try:      # REST y no `gh pr list`: en la nube GitHub rechaza GraphQL y el aviso decía siempre «no se pudo consultar» (2026-12-30)
+        r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&base=foundation/f0b-compatibility-probe&per_page=100"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=10)
         if r.returncode: return None
-        hoy = dt.date.today(); edad = lambda p: (hoy - dt.date.fromisoformat(p["updatedAt"][:10])).days
-        return [f"PR {p['number']} ({p['updatedAt'][:10]}): {p['title'][:100]}" for p in json.loads(r.stdout) if dias < edad(p) <= ventana]
+        hoy = dt.date.today(); edad = lambda p: (hoy - dt.date.fromisoformat(p["updated_at"][:10])).days
+        return [f"PR {p['number']} ({p['updated_at'][:10]}): {p['title'][:100]}" for p in json.loads(r.stdout) if dias < edad(p) <= ventana]
     except (OSError, ValueError, subprocess.TimeoutExpired): return None
 
 
@@ -472,7 +471,7 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_inicio(args.dias)
     if args.cmd in ("contexto", "datos", "anotar"):
         from edgelab.research import contexto_agentes as CA
-        if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.mejora, args.decision, args.gastada)
+        if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.mejora, args.decision, args.gastada); print("anotado en config/contexto_agentes.json"); return 0
         print(CA.datos(args.palabras) if args.cmd == "datos" else CA.resumen()); return 0
     if args.cmd == "buscar":
         return cmd_buscar(args.idea, args.familia, args.largo)

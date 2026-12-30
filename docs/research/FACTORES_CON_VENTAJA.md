@@ -665,7 +665,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (162)
+## PALANCA_DE_DISENO (163)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -744,6 +744,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: python -m edgelab buscar, nota, pistas, codigo, leer
   - Siguiente: Correr `buscar` antes de escribir IDEAS.md y también cuando un resultado sorprende
   - Evidencia: `docs/research/memoria_en_una_pagina_20261230/EXPLORACION.md`
+- **La mitad de las fichas intradía medidas son, con otro nombre, una regla que ya gastó REP u HOLDOUT** (`F-MITAD-DE-LO-INTRADIA-ES-UNA-APUESTA-YA-LEIDA`, 2026-12-30, segunda vuelta contra la fricción)
+  - Efecto: De 423 fichas con 30 días o más, 70 % se parece a una ya leída (correlación diaria de 0,35 o más) y 52 % es la misma apuesta (0,60 o más); al azar el máximo es 0,16. Se juntan en comprar índices tras una caída, la ruptura del Nasdaq y las primas
+  - Dónde: DESC, 436 fichas intradía contra 69 reglas leídas; parte es esperable porque incluye las fichas de las que salieron esas reglas
+  - Siguiente: Si explorar o leer marca la misma apuesta, no contarla como idea nueva ni pedir otra lectura; buscar donde no se parece a nada: flujos de oro, COT, prima de opciones
+  - Evidencia: `docs/research/friccion_segunda_vuelta_20261230/EXPLORACION.md`, `edgelab/sdk/ya_leidas.py`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC

@@ -18,7 +18,7 @@ Prima de volatilidad de QQQ en su 20 % más alto del año.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1560 | 15.9 | +0.146 | 0.039 | +0.108 | +0.110 | 2.1 | +0.088 / +0.131 | +0.143 | +0.044 | +0.109 | +0.095 | 0.005 |
+| 1560 | 15.9 | +0.150 | 0.039 | +0.111 | +0.110 | 2.2 | +0.094 / +0.131 | +0.149 | +0.048 | +0.112 | +0.098 | 0.005 |
 
 ## Fallas y cuidados
 

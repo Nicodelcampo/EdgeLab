@@ -129,17 +129,23 @@ def _huella(fn) -> str | None:
     return hashlib.sha256(ast.dump(m, annotate_fields=False).encode()).hexdigest()[:16]
 
 
+def _huellas_de(src: str) -> list:
+    """[nombre, huella] de cada función del archivo con cuerpo suficiente para comparar."""
+    t = _arbol(src); q = []
+    for n in ast.walk(t) if t is not None else ():
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            try: h = _huella(n)
+            except (SyntaxError, ValueError, IndexError): h = None
+            if h: q.append([n.name, h])
+    return q
+
+
 def clones(root: Path = ROOT) -> dict:
     """huella -> funciones (ruta::nombre) con el mismo cuerpo anonimizado, sólo grupos de 2 o más."""
+    from edgelab.research.por_contenido import analizar
     g = {}
-    for rel, src in archivos(root):
-        t = _arbol(src)
-        if t is None: continue
-        for n in ast.walk(t):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                try: h = _huella(n)
-                except (SyntaxError, ValueError, IndexError): h = None
-                if h: g.setdefault(h, set()).add(f"{rel}::{n.name}")
+    for rel, q in analizar("clones", archivos(root), _huellas_de, Path(__file__), raiz=root).items():
+        for nombre, h in q: g.setdefault(h, set()).add(f"{rel}::{nombre}")
     return {h: sorted(v) for h, v in sorted(g.items()) if len(v) > 1}
 
 

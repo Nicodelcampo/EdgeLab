@@ -70,7 +70,7 @@ def medir(bloque: str, reglas: list[tuple[str, str]] | None = None) -> list[dict
     from a5_campana import _fric
     filas = []
     for inst in INST:
-        b = M.cargar_5m(inst)
+        b = M.cargar_5m(inst, bloques=("DESC", "REP"))
         S = M.Serie(b.index, b.o, b.h, b.l, b.c, b.v, b.ses, b.blq)
         m = np.array([S.blq[S.ini[i]] == bloque for i in range(len(S.us))])
         fric = float(_fric(inst))

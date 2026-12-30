@@ -19,7 +19,7 @@ La misma regla que DEVUELVE, prendida sólo si el VIX cerró arriba de 22: con m
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 630 | 4.4 | +0.135 | 0.028 | +0.107 | — | 2.3 | +0.080 / +0.175 | +0.107 | +0.032 | +0.103 | +0.098 | 0.003 |
+| 634 | 4.4 | +0.136 | 0.028 | +0.108 | — | 2.3 | +0.081 / +0.175 | +0.109 | +0.034 | +0.104 | +0.099 | 0.003 |
 
 ## Fallas y cuidados
 

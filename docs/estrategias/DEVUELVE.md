@@ -18,11 +18,10 @@ Lo que el índice corrió antes del cierre se devuelve al día siguiente, de 09:
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1546 | 10.8 | +0.092 | 0.037 | +0.055 | +0.079 | 2.0 | +0.046 / +0.066 | +0.086 | +0.015 | +0.053 | +0.043 | 0.003 |
+| 1550 | 10.8 | +0.092 | 0.037 | +0.055 | +0.079 | 2.0 | +0.046 / +0.066 | +0.087 | +0.015 | +0.053 | +0.043 | 0.003 |
 
 ## Fallas y cuidados
 
-- Punto flojo: t menor que 2.
 - Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.
 
 ## Para pasarla a NT8
