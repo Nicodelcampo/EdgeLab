@@ -2,17 +2,31 @@
  "pregunta": "¿Quién paga apuro en horas de apertura y de fijación de precio?",
  "fichas": [
   {
+   "id": "VENCE_VIX",
+   "senal": "CALENDARIO_FLUJO",
+   "parametros": {
+    "tipo": "vix_expiry",
+    "lado": 1
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "stop_atr": null,
+   "motivo": "La mañana en que vencen los futuros del VIX los creadores deshacen la cobertura en opciones del S&P cargada para la subasta de las 09:30: dejan de vender futuros.",
+   "mercados": [
+    "NQ"
+   ]
+  },
+  {
    "id": "EUROPA_0300",
    "senal": "SIEMPRE",
    "ventana": [
     "03:00",
-    "08:15"
+    "09:25"
    ],
    "mercados": [
-    "ES",
-    "NQ",
-    "YM",
-    "RTY"
+    "NQ"
    ],
    "entrada": {
     "disparador": "golpe_contra_apertura",
@@ -23,223 +37,6 @@
    },
    "stop_atr": null,
    "motivo": "Los fondos europeos ejecutan en la apertura de su bolsa los pedidos juntados desde la víspera, con el libro de los futuros de EE. UU. todavía fino: el golpe es pago por apuro y debería devolverse cuando entra liquidez."
-  },
-  {
-   "id": "METALES_0820",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "08:20",
-    "13:00"
-   ],
-   "mercados": [
-    "GC",
-    "SI",
-    "HG"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "A las 08:20 abre el horario fuerte del COMEX: productores y fabricantes cubren de golpe lo de la noche y quien da la contrapartida cobra la vuelta."
-  },
-  {
-   "id": "PETROLEO_0900",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "09:00",
-    "14:28"
-   ],
-   "mercados": [
-    "CL"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "A las 09:00 abre el horario fuerte del crudo: refinerías y productores cubren al abrir sin mirar precio."
-  },
-  {
-   "id": "METALES_1330",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "13:30",
-    "15:55"
-   ],
-   "mercados": [
-    "GC",
-    "SI",
-    "HG"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "A las 13:30 fija precio el oro (13:25 la plata, 13:00 el cobre): los fondos que siguen índice quedan en regla y la liquidez cae; un golpe posterior sale de rezagados."
-  },
-  {
-   "id": "PETROLEO_1430",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "14:31",
-    "15:55"
-   ],
-   "mercados": [
-    "CL"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "A las 14:30 fija precio el crudo: quien copia el precio de ajuste ya ejecutó y el golpe que sigue es de rezagados con poco libro."
-  },
-  {
-   "id": "RUSSELL_1000",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "10:01",
-    "15:55"
-   ],
-   "mercados": [
-    "RTY"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "El Russell es el índice con menos libro: los pedidos de fondos tras los datos de las 10:00 lo mueven de más y los creadores lo devuelven."
-  },
-  {
-   "id": "DOW_0931",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "09:31",
-    "15:55"
-   ],
-   "mercados": [
-    "YM"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "El Dow pesa por precio: un pedido grande en dos o tres acciones caras a la apertura lo mueve sin que cambie el resto y el arbitraje contra el S&P lo devuelve."
-  },
-  {
-   "id": "INDICES_0830",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "08:31",
-    "15:55"
-   ],
-   "mercados": [
-    "ES",
-    "NQ",
-    "YM",
-    "RTY"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "Los programas leen el dato de las 08:30 en milisegundos con libro fino; las mesas que deciden con el dato completo llegan después de la apertura."
-  },
-  {
-   "id": "COBRE_2100",
-   "senal": "SIEMPRE",
-   "ventana": [
-    "21:00",
-    "08:15"
-   ],
-   "mercados": [
-    "HG"
-   ],
-   "entrada": {
-    "disparador": "golpe_contra_apertura",
-    "parametros": {
-     "atr": 0.15,
-     "hasta": 60
-    }
-   },
-   "stop_atr": null,
-   "motivo": "A las 21:00 abre Shanghái: los fabricantes chinos cubren al abrir y el COMEX, sin locales, absorbe el golpe."
-  },
-  {
-   "id": "VENCE_VIX",
-   "senal": "CALENDARIO_FLUJO",
-   "parametros": {
-    "tipo": "vix_expiry",
-    "lado": 1
-   },
-   "ventana": [
-    "09:31",
-    "11:30"
-   ],
-   "stop_atr": null,
-   "motivo": "La mañana en que vencen los futuros del VIX los creadores deshacen la cobertura en opciones del S&P cargada para la subasta de las 09:30: dejan de vender futuros."
-  },
-  {
-   "id": "RUSSELL_TARDE",
-   "senal": "DIA_EXTREMO",
-   "parametros": {
-    "percentil": 0.8,
-    "lado": -1,
-    "hora": "14:00"
-   },
-   "mercados": [
-    "RTY"
-   ],
-   "ventana": [
-    "14:01",
-    "15:55"
-   ],
-   "stop_atr": null,
-   "motivo": "Quien ajusta riesgo por volatilidad recorta en el índice menos líquido durante el día; terminado el recorte, el Russell devuelve parte contra los grandes."
-  },
-  {
-   "id": "ORO_COT",
-   "senal": "COT",
-   "parametros": {
-    "clase": "especulador"
-   },
-   "mercados": [
-    "GC",
-    "SI",
-    "HG"
-   ],
-   "ventana": [
-    "08:20",
-    "13:00"
-   ],
-   "stop_atr": null,
-   "motivo": "Los especuladores pagan para que alguien les tome la posición de la semana: ir en contra cobra ese pago en el horario con más libro."
   }
  ]
 }

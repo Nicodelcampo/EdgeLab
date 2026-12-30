@@ -47,9 +47,9 @@ def peso(o: pd.DataFrame) -> dict[str, float] | None:
     return dict(dias=len(d), desvio=float(s.std()), costo=float(d.costo.mean()), costo_mov=float(d.costo.mean() / s.std())) if len(d) >= MIN_DIAS and s.std() > 0 else None
 
 
-def baratos(o: pd.DataFrame) -> list[str]:
-    """La mitad de los mercados (redondeada para arriba) donde el costo pesa menos contra lo que se mueve."""
-    q = {m: p["costo_mov"] for m, g in o.groupby("mercado") if (p := peso(g))}; return sorted(q, key=lambda m: q[m])[:(len(q) + 1) // 2]
+def mercados_a_probar(o: pd.DataFrame) -> list[list[str]]:
+    """Todos, la mitad donde el costo pesa menos (redondeada para arriba) y el más barato solo: varios contratos a la vez pueden no entrar en la cuenta aunque la idea sea la misma."""
+    q = {m: p["costo_mov"] for m, g in o.groupby("mercado") if (p := peso(g))}; r = sorted(q, key=lambda m: q[m]); return [list(x) for x in dict.fromkeys((tuple(r), tuple(r[:(len(r) + 1) // 2]), tuple(r[:1]))) if x]
 
 
 def _serie(o: pd.DataFrame) -> pd.Series:
@@ -64,24 +64,31 @@ def _parecido(a: pd.Series, b: pd.Series) -> float:
 def competir(fichas: list[dict[str, Any]], quedan: int | None = None, procesos: int = 1, indice: Path | None = None) -> pd.DataFrame:
     """Una fila por idea, de mejor a peor: su mejor versión (`ficha`), días por mes, costo sobre movimiento, bruto pedido y si `pasa` o por qué no. `quedan`: cuántas pasan; sin él, un tercio de las que llegan sanas (de una a cinco)."""
     from edgelab.sdk.ya_leidas import MISMA, comparar
-    V: dict[str, list[dict[str, Any]]] = {}; ya = F.medidas(indice); vistas = {}
+    V: dict[str, list[dict[str, Any]]] = {}; ya = F.medidas(indice); vistas = {}; malas = []
     for f in fichas:
+        try: F.completar(f)
+        except (ValueError, KeyError) as x: malas.append(dict(id=f["id"], motivo=str(f.get("motivo") or "").strip(), propuesta=f, ficha=f, versiones=0, porque=f"mal armada: {x}")); continue
         for v in versiones(f):
             if (h := F.huella(v)) not in vistas: vistas[h] = v["id"]; V.setdefault(idea(f), []).append(v)
-    todas = [v for vs in V.values() for v in vs]; O = F.operaciones(todas, ("DESC",), procesos, faltan := {}); q = []; S: dict[str, pd.Series] = {}; conserva = Q.conservacion(); sesiones = len(Q._orb()[0])
+    todas = [v for vs in V.values() for v in vs]; O = F.operaciones(todas, ("DESC",), procesos, faltan := {}); q = malas; S: dict[str, pd.Series] = {}; conserva = Q.conservacion(); sesiones = len(Q._orb()[0])
     for vs in V.values():
-        base = vs[0]; r: dict[str, Any] = dict(id=base["id"], motivo=str(base.get("motivo") or "").strip(), propuesta=base, ficha=base, versiones=len(vs), porque=""); mejor = None
+        base = vs[0]; r: dict[str, Any] = dict(id=base["id"], motivo=str(base.get("motivo") or "").strip(), propuesta=base, ficha=base, versiones=len(vs), porque=""); cand = []; mejor = None
         for v in vs:
             o = O.get(v["id"]); o = None if o is None else o[o.clase == "EVENTO"]
-            if o is None or not len(o) or not (ms := baratos(o)): continue
-            p = peso(o[o.mercado.isin(ms)])
-            if p and (mejor is None or p["costo_mov"] < mejor[0]["costo_mov"] - 1e-9): mejor = (p, {**v, "mercados": ms}, o[o.mercado.isin(ms)])
+            if o is None or not len(o): continue
+            for ms in mercados_a_probar(o):
+                w = o[o.mercado.isin(ms)]
+                if p := peso(w): cand.append((p, {**v, "mercados": ms}, w))
+        for p, f, w in sorted(cand, key=lambda c: c[0]["costo_mov"]):          # de menor a mayor costo: gana la primera que entra en la cuenta; si no entra ninguna, queda la más barata, en vano
+            fam = Q.familia(F.completar(f)); dm = p["dias"] / sesiones * 21; e = Q.exigencia(dm, p["desvio"], p["costo"], fam); vano = all(e[k]["veredicto"] == "EN VANO" for k in ("sola", "al_lado"))
+            if mejor is None or not vano: mejor = (vano, p, f, w, fam, dm, e)
+            if not vano: break
         if mejor is None: q.append({**r, "porque": faltan.get(base["id"], "") and "falta el dato acá" or ("cruza días: no se juzga en la cuenta" if base.get("salida_dias") else f"opera menos de {MIN_DIAS} días desde 2018")}); continue
-        p, f, o = mejor; fam = Q.familia(F.completar(f)); dm = p["dias"] / sesiones * 21; e = Q.exigencia(dm, p["desvio"], p["costo"], fam); S[base["id"]] = _serie(o); m = comparar(S[base["id"]], k=1); r |= dict(ficha=f, dias_mes=round(dm, 1), se_mueve_usd=round(p["desvio"]), costo_usd=round(p["costo"], 2), costo_mov=p["costo_mov"], familia=fam, bruto_pedido=e["al_lado"]["bruto_desc"])
+        vano, p, f, o, fam, dm, e = mejor; S[base["id"]] = _serie(o); m = comparar(S[base["id"]], k=1); r |= dict(ficha=f, dias_mes=round(dm, 1), se_mueve_usd=round(p["desvio"]), costo_usd=round(p["costo"], 2), costo_mov=p["costo_mov"], familia=fam, bruto_pedido=e["al_lado"]["bruto_desc"])
         if not r["motivo"]: r["porque"] = "sin motivo escrito"
         elif F.huella(f) in ya: r["porque"] = f"ya medida en {ya[F.huella(f)]['lote']}"
         elif m and m[0][1] >= MISMA: r["porque"] = f"es una apuesta ya leída: {m[0][0].split('|')[-1]} ({m[0][1]:.2f})"
-        elif all(e[k]["veredicto"] == "EN VANO" for k in ("sola", "al_lado")): r["porque"] = f"en vano: pide {e['al_lado']['bruto_desc']:.0f} USD brutos por día"
+        elif vano: r["porque"] = f"en vano: pide {e['al_lado']['bruto_desc']:.0f} USD brutos por día"
         q.append(r)
     T = pd.DataFrame(q).assign(orden=lambda t: t.get("costo_mov", pd.Series(np.nan, t.index)).fillna(9.)).sort_values("orden", ignore_index=True); T["pasa"] = False; T["parecida_a"] = ""; sanas = T.porque == ""; tope = quedan or int(np.clip(-(-int(sanas.sum()) // 3), 1, 5)); entran: list[str] = []
     for i in T.index[sanas]:
@@ -94,6 +101,7 @@ def competir(fichas: list[dict[str, Any]], quedan: int | None = None, procesos: 
 
 def cambios(a: dict[str, Any], b: dict[str, Any]) -> str:
     """Qué cambió la mejora respecto de lo propuesto."""
+    if a is b: return "quedó como vino"
     x, y = F.completar(a), F.completar(b); r = ([f"sale {y['ventana'][1]} y no {x['ventana'][1]}"] if x["ventana"] != y["ventana"] else []) + ([f"sólo {' '.join(y['mercados'])}"] if set(x["mercados"]) != set(y["mercados"]) else [])
     return "; ".join(r) or "quedó como vino"
 
