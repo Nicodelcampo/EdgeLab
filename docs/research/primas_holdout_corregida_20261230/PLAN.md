@@ -13,3 +13,6 @@ Estado: PLAN — autorizado por Nico el 2026-12-30 («Si» a recalcular la cifra
 - Se recalculan la expectativa y el nivel de la canasta con la misma cuenta de siempre.
 - No se cambia ninguna regla, familia ni peso por lo que se vea.
 - La premuestra de 2006 a 2010 tiene el mismo defecto y no entra en este permiso: queda anotada.
+
+## Agregado antes de ver ningún resultado
+La primera corrida cortó en el control: con cinco fondos la diferencia máxima fue 0,000033 y el tope es 0,00001. No mostró ninguna otra cifra. Los datos son los mismos archivos y el único cambio que toca a estos contratos es la corrección de spreads del 17/12. Con los costos del 9/12 se repiten las 12 cifras publicadas de DESC+REP. Se usan entonces esos costos en las dos versiones (`costos.costos_al`), como dice «Qué no cambia». El tope no se afloja: si vuelve a cortar, no se informa.

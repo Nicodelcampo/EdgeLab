@@ -133,17 +133,20 @@ CORREGIDA = ROOT / "docs/research/primas_holdout_corregida_20261230"
 
 def corregir() -> dict:
     """La lectura del 9/12 con la regla completa (K77). Sin prueba ni apertura nueva: corta si no repite primero la publicada."""
+    from edgelab import costos
     from edgelab import fabrica_frecuente_prop_v4 as F4
     from edgelab.research import holdout_ventanas as HV
     from edgelab.research import lectura_dos_preguntas as L2
     from edgelab.sdk.tanda import exigir_subido
     exigir_subido(CORREGIDA, "PLAN.md")
     vieja = json.loads((OUT / "RESULTADO.json").read_text(encoding="utf-8")); mala = FAMILIAS[-1]
-    with HV.LIBRO.open("a", encoding="utf-8", newline="\n") as f:             # queda registrado ANTES de calcular
+    if not any(r.get("tipo") == "correccion" and r.get("cid") == CID for r in HV.leer()):                 # queda registrado ANTES de calcular
+      with HV.LIBRO.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(dict(tipo="correccion", familia=mala, cid=CID, motivo="K77: bonos y metales sin DBC; misma regla y mismos meses", plan=str(CORREGIDA.relative_to(ROOT)), autoriza="Nico 2026-12-30"), ensure_ascii=False) + "\n")
 
     def medir() -> pd.DataFrame:
-        df = series_diarias("razon"); return mensual(df, bloques(df.index) == "HOLDOUT")
+        with costos.costos_al("2026-12-09"): df = series_diarias("razon")           # el 17/12 se corrigieron spreads: la lectura conserva los suyos
+        return mensual(df, bloques(df.index) == "HOLDOUT")
     completa = F4.BONOS_METALES_ETFS; F4.BONOS_METALES_ETFS = tuple(k for k in completa if k != "DBC")
     try: cinco = medir()
     finally: F4.BONOS_METALES_ETFS = completa
