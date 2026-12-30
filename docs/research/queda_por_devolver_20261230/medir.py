@@ -1,4 +1,4 @@
-"""K68: ajusta — matrices de base.py; entra y sale en la misma sesión. RECORRIDO: el stop se mira antes que la meta en cada vela. Cuánto queda por devolver a la hora de entrar. Uso: medir.py MATRICES [--cuenta]. Sólo DESC."""
+"""K68: ajusta — matrices de base.py; entra y sale en la misma sesión. RECORRIDO: el stop se mira antes que la meta en cada vela. Cuánto queda por devolver a la hora de entrar. Uso: medir.py MATRICES [--cuenta | --stop1]. Sólo DESC."""
 import sys
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 from numba import njit
 from edgelab.sdk import causa as K, senales as Q
 AQ = Path(__file__).resolve().parent; _s = spec_from_file_location("base_mom", AQ.parent / "momentum_con_motivo_20261226/base.py"); B = module_from_spec(_s); sys.modules["base_mom"] = B; _s.loader.exec_module(B)
-IDX = ("ES", "NQ", "YM", "RTY"); m = Q.minuto; ENT, SAL = m("09:31"), m("15:55"); STOP = 1.0
+IDX = ("ES", "NQ", "YM", "RTY"); m = Q.minuto; ENT, SAL = m("09:31"), m("15:55"); STOP = 50.            # sin stop, como las reglas originales; con --stop1, un rango
 
 
 def activa(S, nombre, **p):
@@ -65,7 +65,8 @@ def fila(x, **k):
 
 
 def principal(args):
-    d = Path(args[0]); L, CT = [], []
+    global STOP
+    STOP = 1. if "--stop1" in args else 50.; nom = "TABLA_STOP1.csv" if "--stop1" in args else "TABLA.csv"; d = Path(args[0]); L, CT = [], []
     for s in (*IDX, "CL", "NG"):
         M, D = senales(s, d)
         for fam, (l, v, a, z) in D.items():
@@ -85,7 +86,7 @@ def principal(args):
         e = x[x.dev.notna()].copy(); e["clase"] = (e.dev < .5).astype(int); r = dict(fam=f, p_queda=K.p_causa(e, az))
         for k in ("pac", "meta"): g = (x[k] - x.neto).groupby(x.fecha).mean(); r |= {f"{k}_neto": x[k].mean(), f"{k}_dif": g.mean(), f"{k}_t": K.t(g)}
         print({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items()}, "llenas", round(x.lleno.mean(), 2))
-    F = pd.DataFrame(F).round(4); F.to_csv(AQ / "TABLA.csv", index=False); print(F.round(3).to_string())
+    F = pd.DataFrame(F).round(4); F.to_csv(AQ / nom, index=False); print(F.round(3).to_string())
 
 
 if __name__ == "__main__": principal(sys.argv[1:])

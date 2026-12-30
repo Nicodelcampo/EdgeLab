@@ -22,3 +22,13 @@ Pedido de Nico: en vez de buscar reglas nuevas, mejorar las poco trabajadas, alg
 - QUEDA pasa si, con las cuatro juntas: las que quedan ganan neto con t de 2 o más, antes y después de 2020; le ganan a las que se sacan con p de 0,05 o menos repartiendo la etiqueta dentro del año; la diferencia tiene el mismo signo en 3 de 4 familias y con cortes de 0,3 y 0,7; y el mismo corte en días sin señal no muestra lo mismo.
 - PACIENCIA y META pasan si la diferencia por día contra la original (la que no se llena vale cero) tiene t de 2 o más y va para el mismo lado en 3 de 4 familias.
 - Lo que pase se mira en dólares de cuenta contra lo que pide `exige`. Son tres cambios: con tres pruebas el p se lee contra 0,017.
+
+## Segunda vuelta: las que siguen el movimiento (escrita después de ver que la primera falla y antes de medir esta)
+La primera vuelta falló entera: las operaciones que ya habían devuelto ganan igual o más.
+
+Las otras poco trabajadas son las seis de `momentum_con_motivo_20261226` (stops frescos, acuerdo, noche atrapada, cierre confirmado, squeeze, imán), con su versión base y sin tocar parámetros. Nunca se les aplicaron las dos palancas que sí separaron en las rupturas del Nasdaq:
+4. **PAREJO:** entrar sólo si desde la apertura el precio venía a favor, con movimiento grande y avance sobre recorrido alto (los dos sobre su percentil 60 de 250 sesiones a esa misma hora). Motivo: detrás hay una orden grande partida en pedazos que todavía no terminó. Es la definición de `orden_en_pedazos_20261229` sin la condición de la vela mayor, que ahí sobraba.
+5. **CONTEXTO:** entrar sólo con dos de tres (ayer de ida y vuelta, VIX sin salto, noche a favor), igual que ORB_NQ. Sólo en índices. Motivo: el movimiento del día no compite con uno viejo ni con un susto.
+
+**Criterio.** Pasa la palanca que, con las seis juntas: separa con t de 2,2 o más (dos pruebas) y p de 0,025 o menos repartiendo la etiqueta por regla y año; separa antes y después de 2018; va para el mismo lado en 4 de 6 reglas (3 de 5 en índices si una no opera); y lo que queda gana neto con t de 2 o más. En las operaciones de control de esas mismas reglas (sin el motivo) la separación tiene que ser menor: si no, es la palanca sola y ya se sabe que sola no paga.
+**Aviso:** CIERRE_CONFIRMADO y ACUERDO_FRESCO ya gastaron REP y HOLDOUT sin palanca (bruto afuera +0,031 y 0,000). Lo que salga es una pista de DESC.
