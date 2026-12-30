@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Swing 37](../research/regimen_nocturno_20261230/SWING37.md). Seguir en papel la salida de lunes a las 09:30. Mejora reciente, sin aporte antes de 2022.
+
 [Swing 35](../research/regimen_nocturno_20261230/EXPLORACION.md). La prima no mejora todas las reversiones. Medir exposición simultánea y entradas desplazadas antes de sumar frecuencia.
 
 [Swing 34](../research/swing_prima_relativa_20261230/EXPLORACION.md). Mínimo propio de Nasdaq con prima nocturna positiva e IBS de salida. Sólo simulación por concentración y baja frecuencia.

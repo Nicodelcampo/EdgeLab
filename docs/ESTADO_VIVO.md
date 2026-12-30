@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 142 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 143 | Palancas (`PALANCA_DE_DISENO`): 142
   - `F-PRIMA-NOCHE-TRANSFERENCIA-35` (2026-12-30): Prima nocturna positiva para mínimos de siete e IBS extremo
   - `F-NQ-MINIMO7-PRIMA-IBS` (2026-12-30): Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida
+  - `F-LUNES-PRIMA-NO-POSITIVA-APERTURA-37` (2026-12-30): Lunes bajo viernes con IBS menor a 0,50 y prima no positiva, salida 09:30
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
   - `F-VIX-MINUTO-FILTRA-N` (2026-12-28): VIX en contra de la operación desde las 9:30 al entrar con N
-  - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (142)
+## PISTA_VIVA (143)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES NQ YM RTY swing 15:55
   - Siguiente: Medir en papel IBS fuera de mínimos y reconciliar huecos sin abrir reservas.
   - Evidencia: `docs/research/regimen_nocturno_20261230/EXPLORACION.md`
+- **Lunes bajo viernes con IBS menor a 0,50 y prima no positiva, salida 09:30** (`F-LUNES-PRIMA-NO-POSITIVA-APERTURA-37`, 2026-12-30, humano)
+  - Efecto: DESC posterior en cuatro índices, +6221 USD incrementales y menos caída frente a pareja D7 o IBS. Sólo 44 fechas de lunes. Aporte negativo en los dos períodos previos a 2022.
+  - Dónde: ES NQ YM RTY 15:55 NY, cuatro micros como máximo
+  - Siguiente: Seguir en papel contra la pareja y medir deslizamiento en la apertura. Reservas cerradas.
+  - Evidencia: `docs/research/regimen_nocturno_20261230/SWING37.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
