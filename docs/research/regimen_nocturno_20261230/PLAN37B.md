@@ -1,0 +1,3 @@
+# Concentración posterior · sólo DESC
+
+El 7 de abril de 2025 explica dos tercios del incremento de la regla principal con cuatro plazas. Descomponer los lunes entre primera noche (hasta las 09:30), resto de la primera rueda y tenencia posterior. Contabilizar el costo entero en la noche. Comparar sin ese día y sin los mejores cinco días incrementales. Medir dos cambios de forma separada contra la pareja sin modificar sus reglas. Uno, un único lunes adicional por fecha en el índice elegible de menor IBS, sin reemplazar señales previas ni cambiar la salida. Dos, mantener todas las entradas de la regla principal pero salir del componente lunes a las 15:55 de la rueda siguiente. Tope cuatro. Misma exigencia del plan.
