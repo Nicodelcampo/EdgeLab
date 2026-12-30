@@ -16,3 +16,6 @@ Estado: PLAN — autorizado por Nico el 2026-12-30 («Si» a recalcular la cifra
 
 ## Agregado antes de ver ningún resultado
 La primera corrida cortó en el control: con cinco fondos la diferencia máxima fue 0,000033 y el tope es 0,00001. No mostró ninguna otra cifra. Los datos son los mismos archivos y el único cambio que toca a estos contratos es la corrección de spreads del 17/12. Con los costos del 9/12 se repiten las 12 cifras publicadas de DESC+REP. Se usan entonces esos costos en las dos versiones (`costos.costos_al`), como dice «Qué no cambia». El tope no se afloja: si vuelve a cortar, no se informa.
+
+## Segundo agregado, también antes de ver ningún resultado
+Volvió a cortar (0,000034): los costos no eran la causa. Se corrió el código exacto del 9/12 al lado del actual en DESC y REP: las familias coinciden, salvo cuatro ruedas de calendario desde el 28/10/2020. Es la corrección K76 (NT8 exportó con el reloj corrido la semana del 18 al 23/10/2020), hecha después de la lectura; HOLDOUT tiene noviembre y diciembre de 2020. Las dos versiones se calculan con los datos y costos de aquel día, para que lo único distinto sea DBC. Aparte se informa la de seis fondos con todo lo corregido hasta hoy (K76 y spreads). El tope sigue igual.

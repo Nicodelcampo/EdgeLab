@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -137,6 +138,7 @@ def corregir() -> dict:
     from edgelab import fabrica_frecuente_prop_v4 as F4
     from edgelab.research import holdout_ventanas as HV
     from edgelab.research import lectura_dos_preguntas as L2
+    from edgelab.research import m1_intradia as MI
     from edgelab.sdk.tanda import exigir_subido
     exigir_subido(CORREGIDA, "PLAN.md")
     vieja = json.loads((OUT / "RESULTADO.json").read_text(encoding="utf-8")); mala = FAMILIAS[-1]
@@ -144,8 +146,13 @@ def corregir() -> dict:
       with HV.LIBRO.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(dict(tipo="correccion", familia=mala, cid=CID, motivo="K77: bonos y metales sin DBC; misma regla y mismos meses", plan=str(CORREGIDA.relative_to(ROOT)), autoriza="Nico 2026-12-30"), ensure_ascii=False) + "\n")
 
-    def medir() -> pd.DataFrame:
-        with costos.costos_al("2026-12-09"): df = series_diarias("razon")           # el 17/12 se corrigieron spreads: la lectura conserva los suyos
+    def medir(como_el_9: bool = True) -> pd.DataFrame:
+        """`como_el_9`: con los spreads y el reloj de octubre de 2020 de aquel día (después vinieron la corrección de spreads y K76)."""
+        reloj = MI.enderezar_reloj
+        if como_el_9: MI.enderezar_reloj = lambda t: t
+        try:
+            with costos.costos_al("2026-12-09") if como_el_9 else nullcontext(): df = series_diarias("razon")
+        finally: MI.enderezar_reloj = reloj
         return mensual(df, bloques(df.index) == "HOLDOUT")
     completa = F4.BONOS_METALES_ETFS; F4.BONOS_METALES_ETFS = tuple(k for k in completa if k != "DBC")
     try: cinco = medir()
@@ -160,7 +167,7 @@ def corregir() -> dict:
         an = c.groupby(c.index.year).sum()
         return dict(canasta=dict(_st(c), **{k: prim[k] for k in ("p", "ic90", "mde", "estado")}), familias={k: dict(_st(m[k]), **{x: fam[k][x] for x in ("estado", "p", "ic90")}) for k in FAMILIAS},
                     por_mes=round(float(c.mean()), 5), meses_a_favor=round(float((c > 0).mean()), 3), anios_a_favor=f"{int((an > 0).sum())}/{len(an)}", sin_2020_2025_2026=_st(c[~c.index.year.isin((2020, 2025, 2026))]))
-    res = dict(cid=CID, control_diferencia_maxima=lejos, cinco_fondos=resumen(cinco), seis_fondos=resumen(seis), parecido_familia=round(float(seis[mala].corr(cinco[mala])), 4), parecido_canasta=round(float(canasta(seis).corr(canasta(cinco))), 4))
+    res = dict(cid=CID, control_diferencia_maxima=lejos, cinco_fondos=resumen(cinco), seis_fondos=resumen(seis), seis_fondos_todo_corregido=resumen(medir(como_el_9=False)), parecido_familia=round(float(seis[mala].corr(cinco[mala])), 4), parecido_canasta=round(float(canasta(seis).corr(canasta(cinco))), 4))
     (CORREGIDA / "MEDIDAS.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=1, ensure_ascii=False)); return res
 
