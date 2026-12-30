@@ -1,0 +1,5 @@
+# Ejecución escalonada en el tiempo · posterior, sólo DESC
+
+Los stops realizaron pérdidas en caídas que después revirtieron. Probar entrar más abajo, sin aumentar tamaño ni inventar fills. Preservar lunes y salida original de la base. Para D7 e IBS colocar a las 15:55 una compra limitada por debajo del último cierre observado de 15:54 a 0,25 del rango regular de esa sesión. Redondear el precio hacia abajo al tick. Exigir que una vela M1 opere al menos un tick por debajo, imputar el límite incluso con hueco. Si no se ejecuta, comprar a mercado a las 09:30 siguientes. Control de plazo a las 16:40 del día de señal. Sensibilidad a medio rango, y a usar sólo IBS o sólo D7 al cuarto de rango. Conservar plazas y salidas. No mover los lunes de la tanda 37.
+
+Medir beneficio del descuento y costo de perseguir entradas omitidas. Probar dos ticks de penetración y aplazar un minuto el inicio y el rescate. Mismos criterios del PLAN38. Señalar operaciones intradía. Control de exposición, comparar con entrar siempre al vencimiento de la orden. Sólo simulación, sin datos de libro ni garantía de llenado.
