@@ -142,10 +142,10 @@ def entera(neto: Any, tramo: Any, sigue: Any) -> np.ndarray:
     return a + np.where(s, b, 0.0)
 
 
-def usa_futuro(lados: Callable[[], np.ndarray], mercados: Any, ses: Any, minuto: int, n: int = 40, semilla: int = 30) -> int:
+def usa_futuro(lados: Callable[[], np.ndarray], mercados: Any, ses: Any, minuto: Any, n: int = 40, semilla: int = 30) -> int:
     """Para reglas que miran varios mercados: en cuántas de `n` sesiones al azar cambia el lado de ESE día si se alteran los precios de TODOS los mercados desde `minuto` de ese día en adelante. Tiene que dar 0.
-    `lados()` recalcula la regla entera con los `mercados` (leen `M.F`) y devuelve un lado por sesión de `ses`."""
-    az = np.random.default_rng(semilla); ses = np.asarray(ses); base = np.asarray(lados(), float); hay = np.flatnonzero(np.isfinite(base) & (base != 0))
+    `minuto` puede ser uno por sesión, para horarios que se corren con el cambio de hora o entradas que dependen del precio. `lados()` recalcula la regla entera con los `mercados` (leen `M.F`) y devuelve un lado por sesión de `ses`."""
+    az = np.random.default_rng(semilla); ses = np.asarray(ses); corte = np.broadcast_to(np.asarray(minuto, int), len(ses)); base = np.asarray(lados(), float); hay = np.flatnonzero(np.isfinite(base) & (base != 0))
     if len(hay) < 2: raise ValueError("la regla casi no da avisos: no hay qué probar")
     prueba = az.choice(hay, min(n, len(hay)), replace=False); orig = {id(M): M.F for M in mercados}; mal = 0
     try:
@@ -153,7 +153,7 @@ def usa_futuro(lados: Callable[[], np.ndarray], mercados: Any, ses: Any, minuto:
         for i in prueba:
             for M in mercados:
                 j = int(np.searchsorted(M.ses, ses[i])); G = M.F; G[j + 1:] *= 1 + .1 * az.standard_normal((len(G) - j - 1, 1), dtype=np.float32)
-                if j < len(G) and M.ses[j] == ses[i]: G[j, minuto - Q.M0:] *= 1.2
+                if j < len(G) and M.ses[j] == ses[i]: G[j, corte[i] - Q.M0:] *= 1.2
             mal += int(not np.array_equal(np.asarray(lados(), float)[i], base[i], equal_nan=True))
             for M in mercados: j = int(np.searchsorted(M.ses, ses[i])); M.F[j:] = orig[id(M)][j:]
         return mal
@@ -177,3 +177,37 @@ def codigo_de(commit: str, destino: Path, repo: Path) -> Path:
     for d in ("data", "artifacts"):
         if (repo / d).exists(): (destino / d).symlink_to((repo / d).resolve())
     return destino
+
+
+def minuto_utc(ses: Any, hora: str) -> np.ndarray:
+    """Minuto de Nueva York de una hora UTC fija, sesión por sesión. Lo que pasa en China no cambia de hora: en Nueva York se corre 60 minutos entre invierno y verano. La hora tiene que caer antes de las 18:00 de Nueva York."""
+    t = pd.DatetimeIndex(pd.to_datetime(np.asarray(ses).astype(str)) + pd.Timedelta(hora + ":00")).tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
+    return ((t - pd.to_datetime(np.asarray(ses).astype(str))) // pd.Timedelta("1min")).to_numpy(int)
+
+
+@dataclass(frozen=True)
+class ConControl:
+    """Una idea que mira precios y trae su propio control. `arma(M, X)` devuelve cuatro columnas por sesión: lado con la causa, minuto de entrada, lado del control y minuto de entrada del control.
+    `sale` es una hora de Nueva York; el control se mantiene lo mismo que la regla. `X` son todos los mercados pedidos. El minuto de entrada tiene que valer también los días sin aviso."""
+    mercado: str
+    arma: Callable[[Any, dict[str, Any]], tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]
+    sale: str
+    stop: float = .5
+
+
+def con_control(base: Any, reglas: dict[str, ConControl], mercados: tuple[str, ...], carpeta: Path, args: list[str]) -> pd.DataFrame:
+    """Tanda completa de ideas que miran precios. `args`: MATRICES [--antes]. Con --antes cuenta días y prueba que no usa futuro, sin mirar ganancias; sin eso exige el plan subido, mide y guarda TABLA.csv."""
+    dir_, solo = Path(args[0]), "--antes" in args; az = np.random.default_rng(30); F: list[dict[str, Any]] = []; L: list[pd.Series] = []
+    if not solo: exigir_subido(carpeta)
+    X = {s: base.Mkt(s, dir_) for s in mercados}
+    for k, r in reglas.items():
+        M = X[r.mercado]; n = np.arange(len(M.ses)); w, e, v, d = (np.asarray(a) for a in r.arma(M, X)); sale = Q.minuto(r.sale); q = M.ok & (w != 0); hora = int(np.median(e)) % 1440; ventana = f"{hora // 60:02d}:{hora % 60:02d}-{r.sale}"
+        if solo:
+            F.append(dict(regla=k, ventana=ventana, **K.alcanza(M.ses[q], M.ses[M.ok], r.mercado, ventana), control_dias=int((M.ok & (v != 0)).sum()), cambian=usa_futuro(lambda: r.arma(M, X)[0], list(X.values()), M.ses, e, 12))); continue
+        o = pd.concat([base.operar(M, n, e, np.full(len(n), sale), w, r.stop, np.ones(len(n))), base.operar(M, n, d, d + sale - e, v, r.stop, np.zeros(len(n)))], ignore_index=True); o["tam"] = 1.; a = o[o.clase == 1]
+        largo, corto = (base.operar(M, n, e, np.full(len(n), sale), np.full(len(n), g), r.stop).set_index("fecha").bruto.reindex(M.ses).to_numpy() for g in (1., -1.))
+        def mide(z: np.ndarray, x: np.ndarray = largo, y: np.ndarray = corto) -> float: return float(np.nanmean(np.where(z > 0, x, np.where(z < 0, y, np.nan))))
+        f = K.resumen(o, r.mercado, ventana, M.ses[M.ok], az); f["p_corrida"] = K.p_corrida(w, n, mide)[1]; f["compra_neto"], f["venta_neto"] = ((a.bruto - a.costo)[a.lado == g].mean() for g in (1, -1)); F.append(dict(regla=k, ventana=ventana, **f)); L.append(a.bruto)
+    T = pd.DataFrame(F)
+    if not solo: T["tope_azar_t"] = K.tope_azar(L, az); T.round(4).to_csv(carpeta / "TABLA.csv", index=False)
+    print(T.round(3).T.to_string()); return T

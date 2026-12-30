@@ -104,3 +104,30 @@ def test_codigo_de_trae_el_de_aquel_dia_y_los_datos_de_hoy(tmp_path):
     for d in ("edgelab", "data"): (r / d / "a.txt").write_text("nuevo", encoding="utf-8")
     d = N.codigo_de(c, tmp_path / "v", r); assert (d / "edgelab/a.txt").read_text() == "viejo" and (d / "data/a.txt").read_text() == "nuevo" and (r / "edgelab/a.txt").read_text() == "nuevo"
     with pytest.raises(FileExistsError): N.codigo_de(c, tmp_path / "v", r)
+
+
+def test_minuto_utc_se_corre_con_el_cambio_de_hora():
+    assert list(N.minuto_utc([20260115, 20260715, 20260306, 20260309], "05:30")) == [30, 90, 30, 90]
+
+
+def test_usa_futuro_acepta_un_minuto_por_sesion():
+    M = M_(); n = len(M.ses); e = np.where(np.arange(n) % 2, 700, 760); i = np.arange(n)
+    def lado(corre): return lambda: np.sign(np.asarray(M.F)[i, e - Q.M0 - 1 + corre] - np.asarray(M.F)[i, 0])
+    assert N.usa_futuro(lado(0), [M], M.ses, e, 30) == 0 and N.usa_futuro(lado(3), [M], M.ses, e, 30) > 0
+
+
+class _Base:
+    """Mercado de mentira para la tanda completa: la causa vale `efecto` y el control nada."""
+    @staticmethod
+    def Mkt(sym, dir_): return M_()
+    @staticmethod
+    def operar(M, fila, ent, sal, lado, stop, clase=1):
+        assert np.all(np.asarray(ent) < np.asarray(sal)); q = np.asarray(lado) != 0; c = np.broadcast_to(clase, len(fila))[q]
+        g = np.random.default_rng(int(np.mean(ent))).normal(0, .3, len(fila))[q]; return pd.DataFrame(dict(fecha=M.ses[fila][q], bruto=lado[q] * g + .2 * c, costo=.01, u=10., lado=lado[q], clase=c))
+
+
+def test_con_control_mide_causa_y_control(tmp_path, monkeypatch):
+    def arma(M, X): n = len(M.ses); w = np.where(np.arange(n) % 2, 1., -1.); return w, np.full(n, 600), w, np.full(n, 480)
+    noche = N.con_control(_Base, {"NOCHE": N.ConControl("GC", lambda M, X: tuple(a - (0 if k % 2 == 0 else 840) for k, a in enumerate(arma(M, X))), "08:15")}, ("GC",), tmp_path, [str(tmp_path), "--antes"]); assert noche.ventana[0] == "20:00-08:15"      # entra la noche anterior
+    R = {"PLANTADA": N.ConControl("GC", arma, "15:00")}; T = N.con_control(_Base, R, ("GC",), tmp_path, [str(tmp_path), "--antes"]); assert T.cambian[0] == 0 and not (tmp_path / "TABLA.csv").exists()
+    monkeypatch.setattr(N, "exigir_subido", lambda c: None); T = N.con_control(_Base, R, ("GC",), tmp_path, [str(tmp_path)]); assert T.bruto[0] > .1 and abs(T.control_bruto[0]) < .08 and (tmp_path / "TABLA.csv").exists()

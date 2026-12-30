@@ -7,6 +7,7 @@ import sys, json
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np, pandas as pd
+if (_raiz := str(Path(__file__).resolve().parents[3])) not in sys.path: sys.path.insert(0, _raiz)                # sin esto, un script lanzado sin el entorno no encuentra `edgelab`
 from edgelab import costos
 from edgelab.sdk import fichas as F, senales as Q
 from edgelab.sdk.filtros import corrimiento
