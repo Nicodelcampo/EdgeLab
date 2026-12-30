@@ -134,6 +134,19 @@ def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
     return md + [""], (", ".join(dict.fromkeys(h[2] for h in hits[:4])) or "ninguna")
 
 
+def ramas_cortas(q: str, fuente=None, tope: int = 3) -> str:
+    """Lo que otra rama abierta ya mide de esta idea, en tres renglones. Pide tres palabras distintas en común (o todas): contar repetidas llenaba la página."""
+    from edgelab.research.memoria_corta import raices
+    try: prs = (fuente or fuente_gh)()
+    except Exception as e: return f"Ramas abiertas: no se pudo consultar ({str(e)[:60]}); mirar los PR a mano antes de pre-registrar."
+    w = set(raices(q)); piso = min(3, len(w)); h = {}
+    for pr in prs:
+        for nombre, texto in [(p["ruta"].split("docs/research/")[-1], p["ruta"] + " " + p["texto"]) for p in pr.get("prereg", [])] + [(e.get("id", "?"), " ".join(str(e.get(k, "")) for k in ("id", "factor", "donde", "efecto"))) for e in pr.get("factores", [])]:
+            n = len(w & set(raices(texto.replace("_", " "))))
+            if n >= piso: h[nombre] = max(h.get(nombre, (0, 0)), (n, pr["pr"]))
+    return "== Ramas abiertas ==\n" + ("\n".join(f"- PR {p}: {k}" for k, (n, p) in sorted(h.items(), key=lambda x: -x[1][0])[:tope]) or "- ninguna mide algo parecido")
+
+
 def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -> str:
     import familias as FA
     from existente import buscar
@@ -191,4 +204,5 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     fam = sys.argv[sys.argv.index("--familia") + 1] if "--familia" in sys.argv else None
+    if "--solo-ramas" in sys.argv: print(ramas_cortas(a[0])); raise SystemExit
     print(ficha(a[0] if a and a[0] != fam else "", fam, ramas="--sin-ramas" not in sys.argv))

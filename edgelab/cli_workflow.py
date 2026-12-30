@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -130,11 +131,13 @@ def cmd_encaje(cuenta: str, ops_mes: float, ops_rep: float | None, potencia_rep:
     return 0 if not r["motivos"] else 1
 
 
-def cmd_buscar(idea: str, familia: str | None) -> int:
+def cmd_buscar(idea: str, familia: str | None, largo: bool = False) -> int:
+    from edgelab.research import memoria_corta as MC
+    print(MC.pagina(idea)); sys.stdout.flush()
+    if not largo and not familia:
+        _, c = _correr("tools/existente.py", "buscar", idea, "-k", "4", mostrar=False); print("\n== Código parecido (verlo: python -m edgelab codigo <módulo.función>) ==\n" + "\n".join(re.sub(r"\s{2,}", "  ", l.strip())[:190] for l in c.splitlines() if ".py:" in l))
+        _, r = _correr("tools/antecedentes.py", idea, "--solo-ramas", mostrar=False); print("\n" + r.strip()); return 0
     a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
-    from edgelab.sdk.fichas import ya_medidas
-    if fichas := ya_medidas(idea): print("\n== Fichas ya medidas (sólo DESC) ==\n" + "\n".join(fichas))
-    print("\n== Código que ya lo hace ==")
     b, _ = _correr("tools/existente.py", "buscar", idea, "-k", "8")
     return a or b
 
@@ -344,9 +347,10 @@ def construir_parser() -> argparse.ArgumentParser:
     p_ano = sub.add_parser("anotar", help="Deja en el repo en qué se está, una decisión de Nico o una lectura gastada.")
     for o in ("--en-curso", "--sigue", "--mejora", "--decision", "--gastada"): p_ano.add_argument(o)
 
-    p_bus = sub.add_parser("buscar", help="Antecedentes de una idea y código del repo que ya lo hace.")
+    p_bus = sub.add_parser("buscar", help="Una página para plantear bien una idea: lo más parecido ya medido, fichas, piezas, código y ramas abiertas.")
     p_bus.add_argument("idea")
     p_bus.add_argument("--familia")
+    p_bus.add_argument("--largo", action="store_true", help="además, familias, documentos y ventanas gastadas (16 KB)")
 
     p_pue = sub.add_parser("puerta", help="Puerta previa a una corrida: estado, memoria, pre-registro y conteo.")
     p_pue.add_argument("camp_id")
@@ -471,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.mejora, args.decision, args.gastada)
         print(CA.datos(args.palabras) if args.cmd == "datos" else CA.resumen()); return 0
     if args.cmd == "buscar":
-        return cmd_buscar(args.idea, args.familia)
+        return cmd_buscar(args.idea, args.familia, args.largo)
     if args.cmd == "puerta":
         return _correr("tools/puerta_corrida.py", "--prereg", f"docs/research/{args.camp_id}/PREREGISTRO.md", "--exigir-contada",
                        *(["--modulo", args.modulo] if args.modulo else []))[0]

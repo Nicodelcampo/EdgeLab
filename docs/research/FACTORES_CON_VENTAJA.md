@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (135)
+## PISTA_VIVA (131)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -54,11 +54,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES; DESC, control desde 2018
   - Siguiente: T con uno o dos micros según las causas; no filtrar T
   - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/CAUSAS.csv`
-- **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
-  - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
-  - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
-  - Siguiente: Papel: tamaño según avisos y stop de 1 rango; sin REP
-  - Evidencia: `docs/research/miedo_unico_20261226/EXPLORACION.md`
 - **ORO_MADRUGADA sólo si el rango de ayer fue angosto** (`F-ORO-MADRUGADA-TRAS-DIA-QUIETO`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: +0,126 rangos netos con ayer menor que 0,6 del normal (185 noches, t 2,9; desde 2020 +0,177); −0,021 si no
   - Dónde: GC, DESC 2008-2025; bruto parecido en SI y en horas vecinas
@@ -169,21 +164,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
   - Siguiente: No seleccionar patas sobre este REP ni repetir RTY con stop $150; evaluar únicamente en forward/datos no vistos F4_FOMC_NQ__GLOBEX (+0,470/+0,297 R), F4_FOMC_YM__RTH_OPEN y F1_IBS10_YM__RTH_CLOSE
   - Evidencia: `docs/research/macro_intradia_limpia7p_20261220/RESULTADO.md`
-- **IBS < 0,10 → compra límite 0,25 U debajo de la apertura de 09:30 (hasta 12:00) en la sesión siguiente, salida 15:55, con fill «atraviesa»** (`F-IBS-RETROCESO-FILL-REAL`, 2026-12-19, IBS_RETROCESO_EJECUCION_20261219)
-  - Efecto: DESC neto 0,2193 R (t 2,9), REP 0,215 R (t 1,49, p 0,0523); el fill realista pierde 9 de 631 operaciones.
-  - Dónde: micros de ES/NQ/YM/RTY en cuenta prop intradía, plana de noche
-  - Siguiente: Forward con e-proceso como pata intradía principal de la cuenta prop; medir su efecto en la cuenta (python -m edgelab cuenta) con la media contraída.
-  - Evidencia: `docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md`
 - **Pata IBS retroceso 0,25 U con fill atraviesa sumada a la cartera de 8 estrategias de LucidFlex 150K** (`F-IBS-RETROCESO-EN-LUCID`, 2026-12-19, IBS_RETROCESO_CUENTA_LUCID_20261219)
   - Efecto: Media del libro: probabilidad de cobrar +0,019 a +0,061 en los 5 planes; supera a la pata base en todos; correlación diaria 0,037.
   - Dónde: LucidFlex 150K con micros de ES/NQ/YM/RTY, plana de noche
   - Siguiente: Reemplazar la pata IBS base por la RET en el forward de la cuenta (e-proceso); plan INV_VOL B400 es donde más suma. Dinero real: decide Nico.
   - Evidencia: `docs/research/ibs_retroceso_cuenta_lucid_20261219/RESULTADO.md`
-- **Yen nocturno (en contra) y Nikkei menos ES en Tokio (a favor) anticipan la sesión regular de ES/NQ/YM/RTY, 09:35–15:55, con micros** (`F-JAPON-NOCTURNO-A-INDICES-US`, 2026-12-17, SENAL_NOCTURNA_CRUZADA_20261217)
-  - Efecto: DESC 2015–2026: yen neto 0,0873 R (bruto 0,1237, p placebo 0,0025, p mensual 0,124); Nikkei−ES neto 0,0612 (p placebo 0,0025, p mensual 0,1581); bonos premarket, cobre y crudo negativos
-  - Dónde: senal_nocturna_cruzada_20261217 (NT8 M1 6J/NKD/ES/NQ/YM/RTY)
-  - Siguiente: Confirmar con la misma regla congelada en DESC 2007–2014 (pide descargar 6J y NKD 2007–2014 de NT8); si sostiene, abrir REP. No tocar umbral ni horarios. Bonos premarket, cobre y crudo nocturnos: no repetir
-  - Evidencia: `docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`
 - **Compra de ES/NQ/YM/RTY (micros) de 09:30 a 15:55 en la sesión siguiente a un cierre con IBS < 0,10; plana de noche** (`F-IBS-SESION-SIGUIENTE-PROP`, 2026-12-17, IBS_DIA_SIGUIENTE_RTH_20261217)
   - Efecto: DESC 2006–2019: neto 0,1246 R (bruto 0,1831, costo 0,0585, p 0,0354, placebo p 0,0025); REP neto 0,1308 (p 0,152, sin potencia); la noche previa ≈ 0
   - Dónde: ibs_dia_siguiente_rth_20261217 (NT8 M1 ES/NQ/YM/RTY)
@@ -539,11 +524,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES, NQ
   - Siguiente: Sólo cuenta de broker y en canasta; no operable en Lucid. No hay confirmación histórica con potencia.
   - Evidencia: `docs/research/RE_INDAGACION_PISTAS_20261119.md`, `docs/research/carril2_20261119/RESULTADO_LOTE2.md`, `docs/research/transfer_rty_emd_20261119/RESULTADO.md`
-- **Z (ZetaTrend de FundedSync, fábrica, stop 0,25 × ATR20) en Russell (RTY) y MidCap (EMD), nunca medida ahí** (`F-Z-TRANSFER-RTY`, 2026-11-19, humano)
-  - Efecto: DESC A5 2018–2025: +0,146 R neto (p 0,085, n 97; bruto +0,197), antes de 2018 −0,05: mismo patrón que NQ. EMD casi no dispara (M1 con menos de la mitad de los minutos). MDE 0,26. Z-PICO: en RTY la fábrica es 15.ª de 27 (sin pico) pero 26/27 variantes son positivas (mediana +0,15–0,17 R; grilla 2018+ p 0,06): meseta. En NQ el exceso de la fábrica (+0,115) es del tamaño del ruido de elegir la mejor de 27 (p 0,55), pero la grilla desde 2018 da +0,146 R/op, 23/27 positivas, p 0,001.
-  - Dónde: RTY (EMD sin datos suficientes)
-  - Siguiente: Esperar Z como grilla promediada, no como fábrica (≈ +0,15 R/op); confirmar con REP de RTY (sellado) o forward de una versión pre-registrada de grilla promediada o variante central.
-  - Evidencia: `docs/research/transfer_rty_emd_20261119/RESULTADO.md`, `docs/research/z_pico_20261119/RESULTADO.md`
 - **Z (ZetaTrend): severidad del filtro de día de tendencia (ninguna cubeta toca la EMA de cubetas + eficiencia) → continuación al día siguiente** (`F-Z-SEVERIDAD-DOSIS-RESPUESTA`, 2026-11-19, humano)
   - Efecto: Más estricto → mejor: Spearman(n_ops, R) −0,63 a −0,89 en NQ (dos épocas), ES y RTY. La fábrica está en una banda de 9 configuraciones equivalentes (≈ 230 op. en NQ) con NQ 2018+ +0,32 R/op (p < 0,001), RTY DESC +0,24 (p 0,014, banda vista mirando), ES +0,09. Correlación diaria con T y R ≈ 0: T+R Sharpe 2,11 → T+R+Z 2,38. La 'variante rápida' (cubeta 10/EMA 10) es degenerada (4 operaciones): retirada.
   - Dónde: NQ, RTY (ES débil)
@@ -685,7 +665,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (161)
+## PALANCA_DE_DISENO (162)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -759,6 +739,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 20 reglas con ficha y lectura publicada
   - Siguiente: python -m edgelab vecinas ID; entre pistas parecidas, mirar primero la que más gana neto
   - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
+- **Buscar antecedentes pesando las palabras por rareza y leer una página en vez de los archivos** (`F-BUSCAR-PESANDO-LO-RARO`, 2026-12-30, PISTAS_POR_NETO_20261230)
+  - Efecto: En 296 ideas ya medidas el antecedente directo aparece entre los seis primeros en 95 % de los casos (antes 68 %), con 4 KB en vez de 16
+  - Dónde: python -m edgelab buscar, nota, pistas, codigo, leer
+  - Siguiente: Correr `buscar` antes de escribir IDEAS.md y también cuando un resultado sorprende
+  - Evidencia: `docs/research/memoria_en_una_pagina_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -1565,7 +1550,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (136)
+## EN_SEGUIMIENTO (137)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1604,6 +1589,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, DESC 2006-2026, 2.769 noches
   - Siguiente: No operarla sola; queda como explicación de O
   - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
+- **PRIMA_QQQ, SKEW25 o PÁNICO avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-MITAD-DE-AYER-ES-OTRO-CORTE-DE-NOCHES-LEIDAS`, 2026-12-30, PISTAS_POR_NETO_20261230)
+  - Efecto: +0,120 rangos netos en 415 noches (t 3,2), +0,094 más que con el precio arriba (p 0,012); desde 2022 +0,029 y el agregado +0,014. Casi todo sale de 2020-2021
+  - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
+  - Siguiente: No pedir REP: elige entre noches ya leídas, y el corte parecido (dos avisos o más) dio +0,139 en DESC y −0,006 afuera
+  - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`, `docs/research/miedo_unico_20261226/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2250,7 +2240,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (400)
+## NO_REPETIR (404)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2379,6 +2369,26 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: MGC, 03:01 a 15:55 NY
   - Siguiente: No gastar otra lectura en esta familia
   - Evidencia: `docs/research/oro_0301_rep_holdout_20261230/RESULTADO.md`
+- **Yen nocturno en contra y Nikkei menos ES a favor como aviso de la sesión regular de índices US** (`F-JAPON-NOCTURNO-SE-CIERRA`, 2026-12-30, MEMORIA_EN_UNA_PAGINA_20261230)
+  - Efecto: No confirmó en 2007–2014: bruto 0,0378 R, p placebo 0,1172. La pista había quedado viva por no marcar el reemplazo
+  - Dónde: ES, NQ, YM, RTY; DESC
+  - Siguiente: Cerrada; no seguir yen ni Nikkei nocturnos sobre índices US
+  - Evidencia: `docs/research/senal_nocturna_cruzada_20261217/RESULTADO.md`, `docs/research/japon_nocturno_confirma_20261217/RESULTADO.md`, `docs/research/memoria_en_una_pagina_20261230/EXPLORACION.md`
+- **Z en Russell (RTY) con sus parámetros de fábrica** (`F-Z-RTY-SE-CIERRA`, 2026-12-30, MEMORIA_EN_UNA_PAGINA_20261230)
+  - Efecto: REP 2018–25 −0,058 R en 33 operaciones; 2020–25 −0,341. La pista había quedado viva por no marcar el reemplazo
+  - Dónde: RTY, DESC y REP ya leídos
+  - Siguiente: No llevar Z a Russell
+  - Evidencia: `docs/research/memoria_en_una_pagina_20261230/EXPLORACION.md`
+- **Entrar en la compra de IBS con orden límite 0,25 rangos debajo de la apertura en vez de a mercado** (`F-IBS-LIMITE-NO-AGREGA`, 2026-12-30, PISTAS_POR_NETO_20261230)
+  - Efecto: Contando con cero los días sin llenar, +0,022 contra +0,016 a mercado (p 0,38); desde 2020 cero. Las llenadas solas dan +0,064: ése era el espejismo
+  - Dónde: ES, NQ, YM, RTY, 09:30 a 15:55, DESC
+  - Siguiente: Al comparar entradas límite, contar siempre los días en que no se llenan
+  - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`, `docs/research/ibs_retroceso_ejecucion_20261219/RESULTADO.md`
+- **Reordenar por neto las reglas intradía con ficha que nunca se leyeron afuera** (`F-PISTAS-INTRADIA-SIN-LEER-AGOTADAS`, 2026-12-30, PISTAS_POR_NETO_20261230)
+  - Efecto: 203 fichas de 19 ideas; tope al azar 0,191 rangos. Lo pasa una (+0,239), que es la compra tras caída fuerte ya leída en REP (−0,057 R) con otro nombre
+  - Dónde: Índices, metales, energía y bonos, DESC
+  - Siguiente: No volver a barrer lo ya medido; hacen falta motivos nuevos
+  - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

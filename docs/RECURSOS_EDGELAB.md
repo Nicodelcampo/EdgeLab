@@ -11,7 +11,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab contexto` | Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas. |
 | `python -m edgelab datos palabras [palabras ...]` | ¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas. |
 | `python -m edgelab anotar [--en-curso EN_CURSO] [--sigue SIGUE] [--mejora MEJORA] [--decision DECISION] [--gastada GASTADA]` | Deja en el repo en qué se está, una decisión de Nico o una lectura gastada. |
-| `python -m edgelab buscar [--familia FAMILIA] idea` | Antecedentes de una idea y código del repo que ya lo hace. |
+| `python -m edgelab buscar [--familia FAMILIA] [--largo] idea` | Una página para plantear bien una idea: lo más parecido ya medido, fichas, piezas, código y ramas abiertas. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
 | `python -m edgelab cerrar [--commit] camp_id` | Cierra una campaña desde LECTURA.json: RESULTADO.md, factor, MEDIDO/NO MEDIDO, índices, tests y commit. |
 | `python -m edgelab cuenta --col COL [--minimo MINIMO] [--plan PLAN] [--dias-anio DIAS_ANIO] [--costo-plano COSTO_PLANO] [--bruto BRUTO] [--json] serie` | Evalúa una serie diaria (DESC/REP) en cuentas prop por saldo: config/propfirms/cuentas_saldo_fijo.json. |
@@ -34,6 +34,10 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab filtros [--filas FILAS] ids [ids ...]` | Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC. |
 | `python -m edgelab filtro-indice --destino DESTINO` | Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos. |
 | `python -m edgelab aporte que [que ...]` | ¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC. |
+| `python -m edgelab nota ids [ids ...]` | Una nota entera de la memoria (FACTORES.jsonl) por su id o un pedazo, sin abrir el archivo de 830 KB. |
+| `python -m edgelab pistas [-k K] [palabras ...]` | Las pistas que siguen abiertas, un renglón cada una, y las que otra nota ya cerró sin marcarlo. |
+| `python -m edgelab codigo [--lineas LINEAS] nombres [nombres ...]` | El código de una función (`senales.miedo_unico`) o las firmas de un módulo (`sdk.tanda`), sin leer el archivo entero. |
+| `python -m edgelab leer [--col COL] [--ficha FICHA] que` | Lee el resultado de una corrida, siempre igual: cuánto gana, de dónde sale, cuánto puede ser azar, qué esperar afuera. Sólo DESC. |
 | `python -m edgelab vecinas [--ficha FICHA] que` | ¿Cuánto prueban las variantes vecinas de una regla? Las arma solas (un número por vez), dice a cuántas pruebas distintas equivalen y qué tan seguido el azar da lo mismo. Sólo DESC. |
 | `python -m edgelab exige --dias-mes DIAS_MES [--mercado MERCADO [MERCADO ...]] [--ventana VENTANA] [--desvio DESVIO] [--familia FAMILIA]` | ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre. |
 | `python -m edgelab donde [--mercado MERCADO [MERCADO ...]] [--dias-mes DIAS_MES [DIAS_MES ...]] [--familia FAMILIA] [--csv CSV]` | ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias. |

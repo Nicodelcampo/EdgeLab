@@ -10,7 +10,7 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "donde", "en-cuenta", "trasladar", "vecinas")
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "donde", "en-cuenta", "trasladar", "vecinas", "nota", "pistas", "codigo", "leer")
 
 
 def registrar(sub: Any) -> None:
@@ -28,6 +28,10 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("filtros", help="Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC."); p.add_argument("ids", nargs="+"); p.add_argument("--filas", type=int, default=10)
     p = sub.add_parser("filtro-indice", help="Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos."); p.add_argument("--destino", required=True)
     p = sub.add_parser("aporte", help="¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC."); p.add_argument("que", nargs="+", help="lote explorado o estrategia")
+    p = sub.add_parser("nota", help="Una nota entera de la memoria (FACTORES.jsonl) por su id o un pedazo, sin abrir el archivo de 830 KB."); p.add_argument("ids", nargs="+")
+    p = sub.add_parser("pistas", help="Las pistas que siguen abiertas, un renglón cada una, y las que otra nota ya cerró sin marcarlo."); p.add_argument("palabras", nargs="*"); p.add_argument("-k", type=int, default=20)
+    p = sub.add_parser("codigo", help="El código de una función (`senales.miedo_unico`) o las firmas de un módulo (`sdk.tanda`), sin leer el archivo entero."); p.add_argument("nombres", nargs="+"); p.add_argument("--lineas", type=int, default=70)
+    p = sub.add_parser("leer", help="Lee el resultado de una corrida, siempre igual: cuánto gana, de dónde sale, cuánto puede ser azar, qué esperar afuera. Sólo DESC."); p.add_argument("que", help="CSV o parquet con fecha y R por operación, o un lote explorado de docs/research"); p.add_argument("--col", default="R"); p.add_argument("--ficha", help="si el archivo trae varias")
     p = sub.add_parser("vecinas", help="¿Cuánto prueban las variantes vecinas de una regla? Las arma solas (un número por vez), dice a cuántas pruebas distintas equivalen y qué tan seguido el azar da lo mismo. Sólo DESC."); p.add_argument("que", help="estrategia de config/estrategias.json, o lote de docs/research con FICHAS.json"); p.add_argument("--ficha", help="si es un lote: el id de la ficha")
     p = sub.add_parser("exige", help="ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre."); p.add_argument("--dias-mes", type=float, required=True); p.add_argument("--mercado", nargs="+", default=[]); p.add_argument("--ventana", help="hora NY de entrada y salida de la regla, 13:32-14:28; obligatoria salvo con --desvio"); p.add_argument("--desvio", type=float, help="desvío en dólares de un contrato por día operado; si falta, sale de mercado y ventana"); p.add_argument("--familia", default="sin_motivo", help="sin_motivo (lo normal si no se dice nada: conserva 5 %%), rupturas, caida_en_indices, opciones, fed, calendario, metales_y_oro, energia, yen, zonas_y_niveles u otra (hay alguien obligado a operar, pero no es ninguna de esas): cuánto conservó afuera (config/conservacion.json)")
     p = sub.add_parser("donde", help="ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias."); p.add_argument("--mercado", nargs="+", default=None); p.add_argument("--dias-mes", nargs="+", type=float, default=[8]); p.add_argument("--familia", default="otra", help="como en exige"); p.add_argument("--csv", help="deja la tabla entera acá")
@@ -202,11 +206,32 @@ def _trasladar(args: argparse.Namespace) -> int:
 
 def _en_cuenta(destino: str, referencia: bool, ops: str | None) -> int:
     from edgelab.sdk import en_cuenta as Q
+    for d in (Path(destino).parent, *([Path(ops)] if ops else [])): d.mkdir(parents=True, exist_ok=True)          # antes de los 6 minutos de medición, no después
     if referencia: Q.referencia()
     T, mal = Q.repasar(guardar=Path(ops) if ops else None); T.to_csv(destino, index=False, lineterminator="\n"); v = T[T.veredicto != "NO"].sort_values("con_orb_neto", ascending=False); print(v.drop(columns=["idea", "contratos"]).head(40).to_string(index=False)); print(f"{len(v)} de {len(T)} filas sirven, de {v.idea.nunique()} ideas sobre {T.idea.nunique()}. Es DESC y se miraron todas: pista, no prueba.")
     if mal: print(f"Sin medir {len(mal)}: " + "; ".join(f"{n} por {v}" for v, n in sorted(((v, list(mal.values()).count(v)) for v in set(mal.values())), key=lambda x: -x[1])[:6]))
     return 0
 
 
+def _leer(que: str, col: str, ficha: str | None) -> int:
+    import pandas as pd
+    from edgelab.research.a5 import bloques
+    from edgelab.sdk import lectura_ops as L
+    p = next((x for x in (Path(que), ROOT / que, ROOT / "docs/research" / que / "OPS_DESC.csv.gz") if x.is_file()), None)
+    if p is None: print(f"no hay archivo ni lote explorado {que}"); return 1
+    o = pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
+    if "ficha" in o and (o.ficha.nunique() > 1 or ficha):
+        if ficha not in set(o.ficha): print("trae varias fichas; elegir una con --ficha: " + ", ".join(map(str, o.ficha.unique()[:20]))); return 1
+        o = o[o.ficha == ficha]
+    if falta := {"fecha", col} - set(o): print(f"faltan las columnas {sorted(falta)}; trae: {', '.join(o)}"); return 1
+    n = len(o); o = o[bloques(o.fecha) == "DESC"]; print(L.texto(L.leer(o, col)) + (f"\nSe dejaron afuera {n - len(o)} operaciones que no son de DESC." if n > len(o) else "")); return 0
+
+
+def _memoria(cmd: str, args: argparse.Namespace) -> int:
+    from edgelab.research import memoria_corta as MC
+    print({"nota": lambda: "\n\n".join(MC.entera(i) for i in args.ids), "pistas": lambda: MC.pistas(" ".join(args.palabras), args.k), "codigo": lambda: "\n\n".join(MC.fuente(n, tope=args.lineas) for n in args.nombres)}[cmd]()); return 0
+
+
 def despachar(args: argparse.Namespace) -> int:
-    return {"vecinas": lambda: _vecinas(args.que, args.ficha), "piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]()
+    elegido = {"leer": lambda: _leer(args.que, args.col, args.ficha), **{c: (lambda c=c: _memoria(c, args)) for c in ("nota", "pistas", "codigo")}, "vecinas": lambda: _vecinas(args.que, args.ficha), "piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]
+    return elegido()          # aparte: en la misma línea, un error imprimía el diccionario entero (6 KB)

@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Vecinas revisadas: en 20 reglas ya leídas equivalen a 1,1 pruebas y no anticipan qué aguanta afuera. ID08, Fed 14:45 y noche del Nasdaq pasan a seguimiento.",
-  "sigue": "Repasar las pistas vivas intradía sin leer ordenadas por cuánto ganan netas en DESC, no por sus vecinas.",
-  "tras_factor": "F-NOCHE-NQ-DEPENDE-DEL-COSTO"
+  "que": "Pistas intradía sin leer ordenadas por neto: ninguna merece REP (la única que supera el azar es CAIDA_FUERTE con otro nombre). Buscador nuevo de una página.",
+  "sigue": "Reglas intradía con motivo nuevo en los horarios que marca donde, planteadas con la página de buscar; no reordenar lo ya medido.",
+  "tras_factor": "F-BUSCAR-PESANDO-LO-RARO"
  },
  "mejoras": [
   {
@@ -188,6 +188,10 @@
   {
    "fecha": "2026-12-30",
    "que": "python -m edgelab vecinas ID: arma las vecinas de cualquier regla y dice cuánto prueban de verdad."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "buscar en una página (el antecedente sale entre los seis primeros en 95 %, antes 68 %), nota, pistas, codigo y leer; cerrar una pista obliga a marcar el reemplazo."
   }
  ],
  "carpetas_de_lectura": [
