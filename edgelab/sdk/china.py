@@ -1,4 +1,4 @@
-"""Datos chinos y tasas reales, públicos y diarios, para estudiar metales: futuros de Shanghái (oro, plata, cobre), precio de referencia de la bolsa de oro de Shanghái, yuan y tasa real de EE. UU.
+"""Datos chinos y tasas reales, públicos y diarios, para estudiar metales: futuros de Shanghái (oro, plata, cobre), precio de referencia de la bolsa de oro de Shanghái, yuan, tasa real de EE. UU. e índice diario de riesgo geopolítico (Caldara e Iacoviello, noticias desde 1985).
 
 `python -m edgelab.sdk.china` los baja a data/china_publico (fuera del repo). TERMINAL se corta antes de guardar.
 Cada lector dice desde cuándo se conoce el dato: usarlo antes es mirar el futuro. `vispera` da lo último de días anteriores; sólo `referencia()["am"]` puede usarse el mismo día, desde las 02:30 UTC."""
@@ -23,12 +23,16 @@ SINA = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_x=/Inner
 SGE = "https://en.sge.com.cn/graph/DayilyJzj"
 YUAN = "https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm"
 REAL = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{0}/all?type=daily_treasury_real_yield_curve&field_tdr_date_value={0}&page&_format=csv"
+GEOPOLITICA = "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.dta"
 ONZA = 31.1034768                                # gramos
 
 
-def _pedir(u: str, cuerpo: bytes | None = None) -> str:
+def _crudo(u: str, cuerpo: bytes | None = None) -> bytes:
     q = urllib.request.Request(u, data=cuerpo, headers={"User-Agent": "Mozilla/5.0 research-client", "Referer": "https://finance.sina.com.cn"})
-    with urllib.request.urlopen(q, timeout=90) as r: return r.read().decode("utf-8")
+    with urllib.request.urlopen(q, timeout=90) as r: return bytes(r.read())
+
+
+def _pedir(u: str, cuerpo: bytes | None = None) -> str: return _crudo(u, cuerpo).decode("utf-8")
 
 
 def leer_futuro(texto: str) -> pd.DataFrame:
@@ -48,11 +52,17 @@ def leer_yuan(html: str) -> pd.DataFrame:
     x = pd.DataFrame(F, columns=["fecha", "yuan"]); x["yuan"] = pd.to_numeric(x.yuan, errors="coerce"); x["fecha"] = pd.to_datetime(x.fecha.str.title(), format="%d-%b-%y").dt.strftime("%Y%m%d").astype(int); return x[x.fecha < FIN].dropna()
 
 
+def leer_geopolitica(crudo: bytes) -> pd.DataFrame:
+    """Índice total (`riesgo`), de hechos y de amenazas. El sitio lo actualiza una vez por semana: leerlo con `vispera(..., dias=8)`, no con el del día anterior."""
+    d = pd.read_stata(io.BytesIO(crudo)); x = pd.DataFrame({"fecha": pd.to_datetime(d.date).dt.strftime("%Y%m%d").astype(int), "riesgo": d.GPRD.astype(float), "hechos": d.GPRD_ACT.astype(float), "amenazas": d.GPRD_THREAT.astype(float)}); return x[x.fecha < FIN]
+
+
 def bajar() -> list[str]:
     """Lo que ya está no se repite: para actualizar, borrar el archivo."""
     PUBLICO.mkdir(parents=True, exist_ok=True); hechos = []
     pedidos: dict[str, Any] = {f"{s}.csv": (lambda s=s: leer_futuro(_pedir(SINA.format(s)))) for s in FUTUROS}
     pedidos["referencia.csv"] = lambda: leer_referencia(_pedir(SGE, b"")); pedidos["yuan.csv"] = lambda: leer_yuan(_pedir(YUAN))
+    pedidos["geopolitica.csv"] = lambda: leer_geopolitica(_crudo(GEOPOLITICA))
     def real() -> pd.DataFrame:
         x = pd.concat([pd.read_csv(io.StringIO(_pedir(REAL.format(a)))) for a in range(2007, FIN // 10000 + 1)]); f = pd.to_datetime(x.Date, format="%m/%d/%Y").dt.strftime("%Y%m%d").astype(int)
         y = pd.DataFrame({"fecha": f, **{c: x[f"{c[4:]} YR"] for c in ("real5", "real10")}}); return y[y.fecha < FIN].sort_values("fecha")
@@ -66,7 +76,7 @@ def bajar() -> list[str]:
 
 
 def leer(n: str) -> pd.DataFrame:
-    """Una tabla por `fecha` (AAAAMMDD): AU0, AG0, CU0, referencia, yuan o real."""
+    """Una tabla por `fecha` (AAAAMMDD): AU0, AG0, CU0, referencia, yuan, real o geopolitica."""
     f = PUBLICO / f"{n}.csv"
     if not f.exists(): raise FileNotFoundError(f"{n}: no está en esta máquina. Es público: python -m edgelab.sdk.china lo baja")
     x = pd.read_csv(f); return x[x.fecha < FIN].drop_duplicates("fecha", keep="last").set_index("fecha").sort_index()
