@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Swing 35](../research/regimen_nocturno_20261230/EXPLORACION.md). La prima no mejora todas las reversiones. Medir exposición simultánea y entradas desplazadas antes de sumar frecuencia.
+
 [Swing 34](../research/swing_prima_relativa_20261230/EXPLORACION.md). Mínimo propio de Nasdaq con prima nocturna positiva e IBS de salida. Sólo simulación por concentración y baja frecuencia.
 
 [Tandas 29–33](../research/payout_desc_20261227/FILTROS_DESC.md). No extender el veto de petróleo a toda la canasta. El oro aporta la mayor parte de la mejora del trío, concentrada en pocas ruedas. Sólo simulación.
