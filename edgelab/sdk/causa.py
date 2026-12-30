@@ -30,9 +30,10 @@ def alcanza(fechas: Any, sesiones: Any, mercado: str, ventana: str, de: str = "o
 
 
 def p_causa(x: pd.DataFrame, az: np.random.Generator, n: int = 3000) -> float:
-    """p de una cola de que la causa no importe: reparte la etiqueta al azar dentro del mismo año y la misma mitad de tamaño. Vacío con menos de 30 de cada lado."""
+    """p de una cola de que la causa no importe: reparte la etiqueta al azar dentro del mismo año y la misma mitad de tamaño. Vacío con menos de 30 de cada lado.
+    Tamaños iguales van a la misma mitad (K78): desempatados por el orden de la tabla, los casos quedaban en una mitad y los controles en la otra, y la p daba 0,5 hubiera o no causa."""
     if min((x.clase == 1).sum(), (x.clase == 0).sum()) < 30: return float("nan")
-    y = x.fecha // 10000; g = (y * 10 + x.groupby(y).tam.transform(lambda s: (s.rank(method="first") > len(s) / 2).astype(int))).to_numpy(int); o = np.argsort(g, kind="stable")
+    y = x.fecha // 10000; g = (y * 10 + x.groupby(y).tam.transform(lambda s: (s.rank() > len(s) / 2).astype(int))).to_numpy(int); o = np.argsort(g, kind="stable")
     c, r, g = x.clase.to_numpy()[o] == 1, (x.bruto - x.costo).to_numpy()[o], g[o]; obs = r[c].mean() - 1e-12; return float((1 + sum(r[c[np.lexsort((az.random(len(r)), g))]].mean() >= obs for _ in range(n))) / (n + 1))
 
 

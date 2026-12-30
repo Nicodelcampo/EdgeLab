@@ -16,6 +16,11 @@ def test_p_causa_ve_la_causa_y_no_la_inventa():
     falsas = np.mean([K.p_causa(_ops(0., 400, k), az, 200) < .05 for k in range(120)]); assert .01 <= falsas <= .11          # sin ventaja tiene que avisar cerca de 5 de cada 100 veces
 
 
+def test_k78_p_causa_con_tamanos_iguales_ve_la_causa():
+    """Casos arriba y controles abajo en la tabla, todos con el mismo tamaño: así la arma `con_control`."""
+    x = _ops(.08, 600).sort_values("clase", ascending=False, kind="stable"); x["tam"] = 1.; assert K.p_causa(x, np.random.default_rng(1), 400) < .02
+
+
 def test_p_causa_no_confunde_la_causa_con_el_anio():
     """La causa sólo aparece en años buenos: a igual año no separa nada."""
     x = _ops(0.); y = x.fecha // 10000; x["bruto"] += .2 * (y >= 2018); g = np.random.default_rng(3); x["clase"] = (g.random(len(x)) < np.where(y >= 2018, .8, .2)).astype(int)

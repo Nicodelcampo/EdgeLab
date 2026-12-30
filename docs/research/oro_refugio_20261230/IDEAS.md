@@ -49,3 +49,10 @@ Ninguna de las reglas I1 a I7 ni S1 a S3 paga. **I9 a las 03:01** da neto +0,030
 - **V10 azar:** la receta completa, con sus 27 variantes, contra el resultado corrido en el tiempo 200 veces: qué tan seguido el promedio de las ocho horas vecinas y la versión fija dan lo que dieron, en todo el período y desde 2020.
 - **V11 al lado de lo que hay:** correlación diaria con ORO_MADRUGADA y ORB_NQ, y qué queda los días en que ORO_MADRUGADA no opera.
 **Sigue viva** si 6 de 8 horas, 3 de 4 salidas, 3 de 4 stops y los 3 frenos dan neto positivo desde 2020, la p del promedio de las horas es 0,05 o menos, y plata o cobre dan bruto positivo con t de 1,5. Si no, se cierra.
+
+## Tercera ronda: ¿por qué sólo desde 2020? (escrita después de ver la segunda y antes de medir esto)
+La versión fija cumplió lo pedido para seguir viva. Falta saber si antes de 2020 perdía por falta de datos para aprender o porque la relación no existía, y si suma en la cuenta. No cambia la regla.
+- **D1 menos datos:** predecir 2020 a 2026 aprendiendo sólo de 800, 1.100 y 1.400 días anteriores sorteados (20 sorteos cada uno). Si cae con pocos, el modelo tenía hambre de datos.
+- **D2 al revés:** predecir cada año de 2009 a 2019 aprendiendo de todos los demás años, también los posteriores. No se puede operar; sólo dice si la relación ya existía.
+- **D3 al lado de lo que hay:** correlación diaria y Sharpe desde 2020 con T, R, Z y ORB_NQ, a igual desvío diario.
+- **D4 retraso y costo:** entrar 5 y 15 minutos tarde y con costo de una vez y media.
