@@ -131,3 +131,11 @@ def tramo_siguiente(M: Any, fila: Any, lado: Any, sesiones: int = 1, minuto: int
     for j in range(1, sesiones + 1): i = np.minimum(np.arange(n) + j, n - 1); q &= (np.arange(n) + j < n) & buena[i] & np.asarray(M.cont, bool)[i]
     x = np.where(q, (np.asarray(M.p(minuto), float)[np.minimum(k, n - 1)] - np.asarray(M.p(cierre), float)) / M.u, np.nan); media = pd.Series(x).groupby(M.ses // 10000).transform("mean").to_numpy()
     f, g = np.asarray(fila, int), np.asarray(lado, float); return g * x[f], g * (x - media)[f]
+
+
+def entera(neto: Any, tramo: Any, sigue: Any) -> np.ndarray:
+    """La operación completa cuando sólo algunas siguen abiertas: `neto` del día más el `tramo` de las que siguen. Devuelve TODAS, también las que tocaron el stop.
+    Promediar sólo las que siguieron es mirar cómo terminó el día: el 30/12 convertía +0,02 rangos en +0,16 con t 6."""
+    a, b, s = np.asarray(neto, float), np.asarray(tramo, float), np.asarray(sigue, bool)
+    if not a.shape == b.shape == s.shape: raise ValueError("`neto`, `tramo` y `sigue` van con todas las operaciones, no sólo con las que siguieron")
+    return a + np.where(s, b, 0.0)

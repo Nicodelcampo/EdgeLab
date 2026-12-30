@@ -700,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (151)
+## PALANCA_DE_DISENO (152)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -724,6 +724,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: ES, NQ, YM, RTY en DESC
   - Siguiente: Medirlas sin stop o con uno de 2 rangos, y manejar el riesgo con el tamaño
   - Evidencia: `docs/research/queda_por_devolver_20261230/EXPLORACION.md`, `docs/research/queda_por_devolver_20261230/TABLA_STOPS.csv`
+- **El movimiento de las reglas de momentum con motivo llega tarde en el día, pero no sigue en la sesión siguiente** (`F-MOMENTUM-DEL-DIA-TERMINA-AL-CIERRE`, 2026-12-30, no_cerrar_20261230)
+  - Efecto: Seis reglas: tramo siguiente −0,015 rangos (t −0,6), a 5 sesiones −0,088 (t −1,7)
+  - Dónde: Índices, metales y energía en DESC
+  - Siguiente: Diseñar momentum intradía con salida a las 15:55, ni antes ni después
+  - Evidencia: `docs/research/no_cerrar_20261230/TABLA.csv`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2185,7 +2190,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (378)
+## NO_REPETIR (379)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2204,6 +2209,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM, RTY, CL, NG y demás futuros en DESC
   - Siguiente: No tocar más entradas ni salidas de estas diez
   - Evidencia: `docs/research/queda_por_devolver_20261230/EXPLORACION.md`, `docs/research/queda_por_devolver_20261230/TABLA_SALIDA.csv`
+- **Sostener hasta otra sesión las diez reglas intradía poco trabajadas, todas o sólo las que ganan a las 15:55** (`F-NO-CERRAR-15-55-NO-AGREGA`, 2026-12-30, no_cerrar_20261230)
+  - Efecto: Tramo agregado sin la deriva del mercado: las que devuelven +0,021 rangos (t 1,1), las de momentum −0,015 (t −0,6); sólo ganadoras −0,006 y −0,017. A 3 sesiones CIERRE da +0,143, pero es la compra en día de sobreventa (+0,228 contra +0,020 en los demás días)
+  - Dónde: Futuros de índices, energía y demás en DESC
+  - Siguiente: No sostener estas diez; para cualquier otra regla usar tanda.tramo_siguiente
+  - Evidencia: `docs/research/no_cerrar_20261230/EXPLORACION.md`, `docs/research/no_cerrar_20261230/TABLA.csv`, `docs/research/no_cerrar_20261230/TABLA_CIERRE.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

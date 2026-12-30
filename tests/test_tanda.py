@@ -66,3 +66,10 @@ def test_tramo_siguiente_respeta_huecos_y_quita_la_deriva():
     assert np.allclose(x[q], 1.) and np.allclose(e[q], 0.) and not q[49] and not q[-1]          # sube siempre lo mismo: el tramo gana y la regla no agrega nada
     b = np.array([a5_bloque(int(z)) == "DESC" for z in d]); assert not q[:-1][b[:-1] & ~b[1:]].any() and not q[~b].any()  # nunca termina fuera de DESC
     assert np.allclose(tramo_siguiente(M, f, -np.ones(n), 3)[0][np.isfinite(tramo_siguiente(M, f, -np.ones(n), 3)[0])], -3.) and np.allclose(tramo_siguiente(M, f, np.ones(n), 1, 571)[0][q], .5)
+
+
+def test_entera_cuenta_las_que_tocaron_el_stop():
+    from edgelab.sdk.tanda import entera
+    neto, tramo, sigue = np.array([-.5, .3, -.5, .2]), np.array([9., .1, np.nan, -.1]), np.array([False, True, False, True])
+    assert np.allclose(entera(neto, tramo, sigue), [-.5, .4, -.5, .1])
+    with pytest.raises(ValueError, match="todas las operaciones"): entera(neto, tramo[sigue], sigue[sigue])
