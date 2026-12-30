@@ -288,5 +288,16 @@
    "Las fichas y las reglas de `docs/estrategias` entran una vez por sesión y mercado, a una hora fija o la primera señal: no les pasa"
   ],
   "resuelto": "2026-12-30: `edgelab.sdk.causa.por_operacion`; tests/test_salud_datos.py reproduce el error con un precio al azar"
+ },
+ "K86": {
+  "fecha": "2026-12-30",
+  "que": "`fichas.operaciones` devuelve también las sesiones sin aviso (clase NADA, la comparación). Un script propio que promedia todo mide casi siempre «estar comprado» y no la regla",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció midiendo los avisos de miedo contra la canasta: el domingo daba 1.473 operaciones y −0,024 en vez de 158 y +0,225. Se vio por la cantidad, antes de publicar",
+   "Repasados los scripts que la usan: otro caso, la correlación mensual de la ruptura de BTC y ETH con IBS, 0,18 que es −0,02. No cambia su conclusión"
+  ],
+  "resuelto": "2026-12-30: `fichas.avisos` deja sólo los avisos; tests/test_avisos_solos.py reproduce el error y frena al script que use `operaciones` sin separarlos"
  }
 }

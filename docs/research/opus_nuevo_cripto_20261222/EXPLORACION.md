@@ -12,7 +12,7 @@ Desde las 9:30 NY, si el precio sube más de 2 veces su movimiento medio de 14 d
 - Placebo de días al azar a las mismas horas: bruto 2,5 pb, p 0,0025 (su stop es fijo de 1,2 %, no el de la regla). Subir sin romper la zona: bruto 6,9 pb, neto −5,5.
 - La hora importa: largos con ancla entre 8:00 y 12:00 dan positivo, y de 14:00 a 20:00 negativo. En altcoins 4H sólo el ancla 12 UTC gana (bruto 70 pb, Sharpe 0,68, t 1,2). Son los mismos días: no es réplica independiente.
 - Costo: 20 pb → 1,00; 30 pb → 0,65. Entrar 15 min tarde: 1,11 (sin stop y 60 min tarde: 0,32).
-- Correlación: IBS10 mensual 0,18; FC84 diaria −0,10. Con FC84 en los mismos días, Sharpe 2,10 → 2,64 (2 partes de riesgo a 1).
+- Correlación: IBS10 mensual −0,02 (corregida el 2026-12-30, K86: decía 0,18 porque contaba también los días sin aviso); FC84 diaria −0,10. Con FC84 en los mismos días, Sharpe 2,10 → 2,64 (2 partes de riesgo a 1).
 - Cuenta HyroTrader sola: P(cobrar en 12 m) 0,27 como máximo con ventaja a la mitad. No alcanza; sirve como segunda pata.
 - Versión CME (sólo BTC, costo tipo MBT de 5 a 8 pb, 9:30-16:30): Sharpe 1,1-1,2, pero 2024+ sólo 0,3-0,4. ETH solo: 1,30 y 1,51 en 2024+.
 

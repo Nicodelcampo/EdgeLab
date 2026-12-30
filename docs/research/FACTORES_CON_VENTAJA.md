@@ -1614,11 +1614,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
   - Siguiente: No pedir REP: elige entre noches ya leídas, y el corte parecido (dos avisos o más) dio +0,139 en DESC y −0,006 afuera
   - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`, `docs/research/miedo_unico_20261226/EXPLORACION.md`
-- **Comprar índices el domingo 18:20 si abrieron con hueco abajo y el VIX está en 20 o más; salir lunes 09:25** (`F-DOMINGO-CON-MIEDO-COMPRA`, 2026-12-30, riesgo_ajeno_20261230)
-  - Efecto: +0,217 rangos netos por día (49 días, t 2,2); vendiendo el hueco arriba −0,114. Las dos juntas ganan en los cuatro índices, pero pierden sin sus 10 mejores días
-  - Dónde: ES, NQ, YM y RTY, DESC; lado visto después de medir
-  - Siguiente: Sólo como día de aviso dentro de la canasta de pocas operaciones; no gastar REP sola
-  - Evidencia: `docs/research/riesgo_ajeno_20261230/EXPLORACION.md`
+- **Hueco del domingo al revés con VIX de 20 o más, sumado a la canasta de hoy (18:20 a 09:25, ES NQ YM RTY)** (`F-DOMINGO-CON-MIEDO-SUMA-JUSTO`, 2026-12-30, avisos_a_la_canasta_20261230)
+  - Efecto: Desde 2011 +0,225 rangos netos (59 días, t 3,0) contra 0,065 de otros domingos con miedo (p 0,01); canasta 2,67 a 2,79. Con 2008-2010, +0,169 y no suma; sin 5 días +0,055; al lado de ORB_NQ resta
+  - Dónde: DESC; REP y HOLDOUT sin abrir
+  - Siguiente: Sólo capital propio; no gastar REP: 40 días no alcanzan para decidir
+  - Evidencia: `docs/research/avisos_a_la_canasta_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2265,7 +2265,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (410)
+## NO_REPETIR (411)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2444,6 +2444,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, NQ, YM, RTY, GC y HG, DESC
   - Siguiente: El riesgo ajeno pagó sólo comprando bolsa con miedo ya caro; no usarlo como receta general
   - Evidencia: `docs/research/riesgo_ajeno_20261230/EXPLORACION.md`
+- **Sumar a la canasta avisos de miedo de pocas operaciones en índices: caída contra bonos, IBS con refugio, IBS con estrés del VIX, VIX9D que afloja** (`F-AVISOS-DE-MIEDO-A-LA-CANASTA-NO`, 2026-12-30, avisos_a_la_canasta_20261230)
+  - Efecto: Ganan de 0,067 a 0,219 rangos netos, pero comprar otro día con miedo da 0,09; t propio de −0,14 a 1,87 y la canasta no mejora de forma pareja
+  - Dónde: DESC desde 2011, ES NQ YM RTY, 18:05 a 16:35
+  - Siguiente: No juntar más compras de índices con miedo: es la apuesta que ya está
+  - Evidencia: `docs/research/avisos_a_la_canasta_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

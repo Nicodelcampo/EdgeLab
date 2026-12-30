@@ -327,6 +327,11 @@ def operaciones(fichas: list[dict[str, Any]], bloques: tuple[str, ...] = ("DESC"
     return {k: pd.concat(v, ignore_index=True).sort_values(["fecha", "mercado"], ignore_index=True) for k, v in out.items()}
 
 
+def avisos(O: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Lo que devuelve `operaciones`, sólo con las veces que la regla avisó. Las filas NADA son la misma operación hecha sin aviso y sirven de comparación: promediarlas juntas diluye la regla (K86)."""
+    return {k: v[v.clase == "EVENTO"].reset_index(drop=True) for k, v in O.items()}
+
+
 def medir_canasta(O: pd.DataFrame, semilla: int = 20261221, reps: int = 400) -> dict[str, Any]:
     """1 R por día repartido entre los mercados. Placebo: corre el calendario de la señal, con su lado (mismo agrupamiento de días y mercados,
     otras fechas). Con señales de dos lados y stop o límite, el lado cambiado usa el resultado espejo: es aproximado."""

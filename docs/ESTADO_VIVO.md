@@ -11,7 +11,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Contador global: `997` campanas / `538,668,476` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1, BOLETA-VIVA; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
-- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K75: 0 afectadas; K76: 0 afectadas; K77: 0 afectadas; K78: 0 afectadas; K79: 0 afectadas; K80: 0 afectadas; K81: 0 afectadas; K82: 0 afectadas; K83: 0 afectadas; K84: 0 afectadas; K85: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
+- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K75: 0 afectadas; K76: 0 afectadas; K77: 0 afectadas; K78: 0 afectadas; K79: 0 afectadas; K80: 0 afectadas; K81: 0 afectadas; K82: 0 afectadas; K83: 0 afectadas; K84: 0 afectadas; K85: 0 afectadas; K86: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
 
 ## 2. Guardas y Leyes Empiricas Activas
 - Costos canonicos unicos: `edgelab/costos.py` (`config/costos/costos_canonicos.json`); prohibido tablas ad-hoc
@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (410 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (411 vigentes en FACTORES.jsonl)
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA` (2026-12-30): Prima por vender protección del S&P todos los meses (índice PUT de CBOE)
 - `F-VENDER-OPCIONES-DE-UN-DIA-NO` (2026-12-30): Vender opciones de una o cinco sesiones con pérdida topada (cóndor, puts, cal…
@@ -57,7 +57,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-MORDIDA-EN-CAMPANA-NO-ATRAE` (2026-12-30): Campana muy buena del perfil de volumen con un pedazo sin volumen, reconocida…
 - `F-MONEDA-FUERTE-CONTRA-DEBIL-NO` (2026-12-30): Comprar la moneda más fuerte contra la más débil en Forex, o al revés, mirand…
 - `F-JAPON-NOCTURNO-SE-CIERRA` (2026-12-30): Yen nocturno en contra y Nikkei menos ES a favor como aviso de la sesión regu…
-- Ver lista completa `NO_REPETIR` (410) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (411) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

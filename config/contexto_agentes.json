@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Pedido de ticks de Forex y oro al contado para el agente local, con la lista de para qué sirven. En la cola: medir en DESC si los avisos de miedo de pocas operaciones, domingo incluido, suman a la canasta.",
-  "sigue": "Medir los avisos de miedo; cuando lleguen los ticks, costo por hora, demora y binarias desde 5 segundos.",
-  "tras_factor": "F-DOMINGO-CON-MIEDO-COMPRA"
+  "que": "Traspaso a Antigravity escrito en docs/transferencias/TRASPASO_ANTIGRAVITY_2026-12-30.md. Avisos de miedo medidos contra la canasta: sólo el domingo agrega algo y no alcanza.",
+  "sigue": "Antigravity: ticks de Forex y oro al contado, después costo por hora, ejecución al segundo y binarias; ideas intradía nuevas con motivo.",
+  "tras_factor": "F-AVISOS-DE-MIEDO-A-LA-CANASTA-NO"
  },
  "mejoras": [
   {
@@ -220,6 +220,10 @@
   {
    "fecha": "2026-12-30",
    "que": "Los ticks al contado que ya había en Kaggle están en la lista de datos (antes decía que no existían) y tools/ticks_forex.py los une, los corta en el sellado y los resume por segundo."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "K86: fichas.avisos separa los avisos de los días sin aviso y una prueba frena al script que los mezcle; tools/ticks_forex.py arma los ticks por mes y por segundo."
   }
  ],
  "carpetas_de_lectura": [
