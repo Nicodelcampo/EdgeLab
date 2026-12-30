@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Binarias desde 5 segundos y moneda fuerte contra débil, medidas y cerradas: las binarias quedan justo en el peaje y la fuerza de monedas no paga el spread.",
-  "sigue": "Escribir ideas intradía donde se cobre por quedarse con un riesgo que otro quiere sacarse, con lo que se vería si fuera cierto, y medirlas todas en DESC.",
-  "tras_factor": "F-MONEDA-FUERTE-CONTRA-DEBIL-NO"
+  "que": "Ideas que cobran por quedarse con un riesgo ajeno, medidas: vender opciones de un día no paga el spread y en futuros sólo asoma comprar el domingo con miedo, con 49 días.",
+  "sigue": "Ticks de Forex y oro al contado si Nico los sube; mientras tanto, juntar los avisos de miedo de pocas operaciones (domingo incluido) y ver si suman a la canasta.",
+  "tras_factor": "F-DOMINGO-CON-MIEDO-COMPRA"
  },
  "mejoras": [
   {
@@ -212,6 +212,10 @@
   {
    "fecha": "2026-12-30",
    "que": "K85: causa.por_operacion evita que el promedio por día invente ventaja; datos --revisar, campo noticias, K84 y competencia que ya no descarta."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Las cadenas de opciones de SPY, QQQ e IWM con precio real se bajan en segundos y están en la lista de datos; MOVIO y GAP_DOMINGO aceptan sólo compras o sólo ventas."
   }
  ],
  "carpetas_de_lectura": [

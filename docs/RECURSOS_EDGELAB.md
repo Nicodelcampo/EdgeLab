@@ -89,6 +89,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `flujos_publicos` | `data/flujos_publicos` | `1990 -> 2026-09-30` | `PERMITIDO` | `edgelab.sdk.flujos_publicos` |
 | `china_publico` | `data/china_publico` | `2000 -> 2026-09-30` | `PERMITIDO` | `edgelab.sdk.china` |
 | `opciones_qqq_publico` | `E:/QQQ_espejo_publico/qqq` | `2011-03 -> 2025-12-15, foto diaria 16:00` | `PERMITIDO` | `edgelab.sdk.opciones_qqq.serie` |
+| `opciones_etf_publico` | `/dev/shm/opc` | `2008-01 (QQQ 2011-03) -> 2025-12, foto diaria 16:00` | `PERMITIDO` | `docs/research/riesgo_ajeno_20261230/opciones.py` |
 | `dukascopy_m1_jforex` | `E:/dukascopy_parquet_dev` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `nt8_m1_v2_20261222` | `E:/EdgeLab-turnos/subida_kaggle_20261223/nt8_m1_v2` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `externos_20261223` | `E:/EdgeLab-turnos/subida_kaggle_20261223/externos` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |

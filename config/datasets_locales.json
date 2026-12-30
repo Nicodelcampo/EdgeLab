@@ -243,6 +243,20 @@
       "lector_recomendado": "edgelab.sdk.opciones_qqq.serie"
     },
     {
+      "id": "opciones_etf_publico",
+      "ruta": "/dev/shm/opc",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "SPY",
+        "QQQ",
+        "IWM"
+      ],
+      "corte_temporal": "2008-01 (QQQ 2011-03) -> 2025-12, foto diaria 16:00",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "docs/research/riesgo_ajeno_20261230/opciones.py",
+      "nota": "Se baja en segundos (1,3 GB los tres): https://github.com/lambdaclass/options_backtester/releases/download/data-v1/<SPY|QQQ|IWM>_options.parquet, guardado como <SPY|QQQ|IWM>.parquet. Trae compra, venta y delta de cada opción; el precio del ETF sale por paridad. Filtrar DESC al leer."
+    },
+    {
       "id": "dukascopy_m1_jforex",
       "ruta": "E:/dukascopy_parquet_dev",
       "tipo": "parquet_por_simbolo",

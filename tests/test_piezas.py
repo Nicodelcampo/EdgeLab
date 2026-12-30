@@ -175,5 +175,6 @@ def test_movio_sigue_a_otro_mercado_pide_acuerdo_y_no_ve_despues(monkeypatch):
     assert 20 < k.sum() < 200 and (q["lado"][k] == -np.sign(z[k])).all() and (np.sign(g[k]) == -np.sign(z[k])).all() and np.abs(z[k]).mean() > np.abs(z).mean()
     for m in mundo.values(): m.O = m.C = np.where(np.arange(Q.COLUMNAS_MIN) >= 600 - Q.M0, m.C * 1.5, m.C)          # todo lo que pasa desde las 10:00 cambia y nada se mueve
     limpiar(); r = Q.movio(M, **par); assert all(np.array_equal(q[c], r[c]) for c in q); limpiar()
+    u, v = (Q.movio(M, **par, solo=k)["activa"] for k in (1, -1)); assert np.array_equal(u, q["activa"] & (q["lado"] > 0)) and np.array_equal(v, q["activa"] & (q["lado"] < 0)); limpiar()
     ayer = Q.movio(M, desde="09:30", hasta="16:00", ayer=True); hoy = Q.movio(M, desde="09:30", hasta="16:00"); i = np.flatnonzero(ayer["activa"]); assert len(i) and (ayer["lado"][i] == hoy["lado"][i - 1]).all()
     s = Q.SENALES["MOVIO"]; assert s.minuto_conocida(dict(hasta="10:00")) == 600 and s.minuto_conocida(dict(hasta="16:00", ayer=True)) == Q.M0

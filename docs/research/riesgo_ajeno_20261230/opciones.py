@@ -22,11 +22,11 @@ def armar(sym, carpeta):
     f = pq.ParquetFile(Path(carpeta) / f"{sym}.parquet"); X = []
     for g in range(f.metadata.num_row_groups):
         t = f.read_row_group(g, columns=["date", "expiration", "type", "strike", "bid", "ask", "delta", "implied_volatility"]).to_pandas(); t["date"] = pd.to_datetime(t.date); t["expiration"] = pd.to_datetime(t.expiration); X.append(t[(t.expiration - t.date).dt.days.between(0, 12)])
-    t = pd.concat(X); dias = np.sort(t.date.unique()); e = np.searchsorted(dias, t.expiration.to_numpy(), side="right") - 1; t["i"] = np.searchsorted(dias, t.date.to_numpy()); t["j"] = e; t["tipo"] = t.type.str.lower().str[0]; t["n"] = dias.astype("datetime64[D]").astype(str).astype("U10")[t.i] if len(t) else ""
+    t = pd.concat(X); dias = np.sort(t.date.unique()); e = np.searchsorted(dias, t.expiration.to_numpy(), side="right") - 1; t["i"] = np.searchsorted(dias, t.date.to_numpy()); t["j"] = e; t["tipo"] = t.type.str.lower().str[0]
     num = pd.DatetimeIndex(dias).strftime("%Y%m%d").astype(int).to_numpy(); desc = mascara_a5_desc(num)
     # precio del ETF a la hora de la foto: paridad entre compra y venta en los strikes más cercanos
-    m = t.assign(mid=(t.bid + t.ask) / 2)[(t.ask > 0)]; m = m[m.expiration == m.groupby("i").expiration.transform("min")]; w = m.pivot_table(index=["i", "strike"], columns="tipo", values="mid").dropna().reset_index(); w["d"] = (w.c - w.p).abs(); w["s"] = w.strike + w.c - w.p; S = w.sort_values("d").groupby("i").head(5).groupby("i").s.median().reindex(range(len(dias))).to_numpy(); S[~desc] = np.nan
-    r = pd.Series(np.log(S)).diff(); vr = r.rolling(20, min_periods=15).std().to_numpy(); q = []
+    m = t.assign(mid=(t.bid + t.ask) / 2)[(t.ask > 0)]; m = m[m.expiration == m.groupby("i").expiration.transform("min")]; w = m.pivot_table(index=["i", "strike"], columns="tipo", values="mid").dropna().reset_index(); w["d"] = (w.c - w.p).abs(); w["s"] = w.strike + w.c - w.p; S = w.sort_values("d").groupby("i").head(5).groupby("i").s.median().reindex(range(len(dias))).to_numpy(copy=True); S[~desc] = np.nan
+    pd.DataFrame(dict(dia=num, S=S)).to_csv(Path(carpeta) / f"precio_{sym}.csv", index=False); r = pd.Series(np.log(S)).diff(); vr = r.rolling(20, min_periods=15).std().to_numpy(); q = []
     for h in (1, 5):
         u = t[(t.j == t.i + h) & (t.bid > 0) & (t.ask >= t.bid) & (t.expiration - t.date).dt.days.gt(0)]; u = u[desc[u.i] & desc[u.j]]
         for i, g in u.groupby("i"):

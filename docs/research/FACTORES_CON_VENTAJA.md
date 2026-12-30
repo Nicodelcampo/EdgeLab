@@ -1570,7 +1570,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (137)
+## EN_SEGUIMIENTO (138)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1614,6 +1614,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
   - Siguiente: No pedir REP: elige entre noches ya leídas, y el corte parecido (dos avisos o más) dio +0,139 en DESC y −0,006 afuera
   - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`, `docs/research/miedo_unico_20261226/EXPLORACION.md`
+- **Comprar índices el domingo 18:20 si abrieron con hueco abajo y el VIX está en 20 o más; salir lunes 09:25** (`F-DOMINGO-CON-MIEDO-COMPRA`, 2026-12-30, riesgo_ajeno_20261230)
+  - Efecto: +0,217 rangos netos por día (49 días, t 2,2); vendiendo el hueco arriba −0,114. Las dos juntas ganan en los cuatro índices, pero pierden sin sus 10 mejores días
+  - Dónde: ES, NQ, YM y RTY, DESC; lado visto después de medir
+  - Siguiente: Sólo como día de aviso dentro de la canasta de pocas operaciones; no gastar REP sola
+  - Evidencia: `docs/research/riesgo_ajeno_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2260,7 +2265,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (408)
+## NO_REPETIR (410)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2429,6 +2434,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Cinco monedas 2016-2026 y seis desde 2023, contado con spread real, DESC, 90 celdas
   - Siguiente: No repetir; por semana y a 3 días ya había perdido
   - Evidencia: `docs/research/binarias_y_fuerza_de_monedas_20261230/EXPLORACION.md`
+- **Vender opciones de una o cinco sesiones con pérdida topada (cóndor, puts, calls, centro), todos los días, con dato grande, en fin de semana o cuando están caras** (`F-VENDER-OPCIONES-DE-UN-DIA-NO`, 2026-12-30, riesgo_ajeno_20261230)
+  - Efecto: Cóndor a una sesión: bruto +0,1 % del riesgo, neto −3,7 % (t −3,0). Con dato −3,9 %, con la opción cara −9,4 %. Sólo el fin de semana queda a favor: centro +4,3 % (t 1,3), sin sus 5 mejores +1,5 %
+  - Dónde: SPY, QQQ e IWM 2008-2025, compra y venta reales de la cadena de las 16:00, DESC, 56 celdas
+  - Siguiente: No repetir; el mensual era sólo bolsa y el diario no paga el spread
+  - Evidencia: `docs/research/riesgo_ajeno_20261230/EXPLORACION.md`
+- **Comprar la descarga con miedo en horas sin compradores: madrugada, mañana europea, mediodía del Russell, última hora, víspera de inflación, oro y cobre agitados** (`F-RIESGO-AJENO-EN-HORAS-SIN-COMPRADOR-NO`, 2026-12-30, riesgo_ajeno_20261230)
+  - Efecto: Ocho reglas y versiones baratas: la mejor fuera del domingo +0,032 rangos netos (p 0,24); oro −0,106 y cobre −0,142
+  - Dónde: ES, NQ, YM, RTY, GC y HG, DESC
+  - Siguiente: El riesgo ajeno pagó sólo comprando bolsa con miedo ya caro; no usarlo como receta general
+  - Evidencia: `docs/research/riesgo_ajeno_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

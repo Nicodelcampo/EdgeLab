@@ -328,13 +328,13 @@ def ruptura_24h_ny(M: Mercado, hora: str = "10:00", lado: int = 1, modo: str = "
     return _r(act, val, lado)
 
 
-def gap_domingo(M: Mercado, umbral: float = 0.15):
-    """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo."""
+def gap_domingo(M: Mercado, umbral: float = 0.15, solo: int = 0):
+    """Idea 15: reapertura dominical CME (sesión de lunes). Contra el gap >= `umbral` * ATR20 previo. `solo`: 1 sólo compras, −1 sólo ventas."""
     es_lunes = pd.to_datetime(M.ses.astype(str), format="%Y%m%d").dayofweek.to_numpy() == 0
     gap = M.primera(M.O, -360, 15) - cierre16_previo(M.S); gap[M.empalme | ~M.contigua] = np.nan
     h, l = M.rango(570, 956); u = media_previa(np.where(h > l, h - l, np.nan), M.contigua)
     val = es_lunes & np.isfinite(gap) & np.isfinite(u) & (u > 0) & (gap != 0)
-    return dict(activa=val & (np.abs(gap) >= umbral * u), valida=val, lado=np.where(gap > 0, -1.0, 1.0))
+    y = np.where(gap > 0, -1.0, 1.0); return dict(activa=val & (np.abs(gap) >= umbral * u) & ((y == solo) | (solo == 0)), valida=val, lado=y)
 
 
 def siempre(M: Mercado, lado: int = 1, dias: "list[int] | None" = None):

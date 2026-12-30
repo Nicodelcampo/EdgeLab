@@ -17,11 +17,11 @@ Neto en R por día operado, con el costo de hoy, en DESC. «Afuera»: lo que dio
 | TESTIMONIO | Comprar el día que el jefe de la Fed declara en el Congreso [ES NQ YM RTY] | 18:30–16:35 | 0,4 | +0,095 | 1,8 | +0,073 | — | 0,6 (83%) | 23 | ninguna |
 | PRIMA_QQQ | Comprar cuando las opciones del Nasdaq están caras [ES NQ YM RTY] | 18:05–16:35 | 4,4 | +0,113 | 2,4 | +0,070 | +0,097 | 0,9 (95%) | 220 | PANICO 0,42 |
 | PANICO | Comprar cuando coinciden la caída y el miedo caro [ES NQ YM RTY] | 18:05–15:55 | 1,7 | +0,173 | 3,6 | +0,043 | +0,150 | 1,1 (99%) | 189 | SKEW25 0,54 |
-| SKEW25 | Comprar cuando la protección está cara (skew de SPY) [ES NQ YM RTY] | 18:30–16:35 | 2,7 | +0,070 | 2,1 | +0,038 | +0,046 | 0,7 (89%) | 141 | PANICO 0,54 |
+| SKEW25 | Comprar cuando la protección está cara (skew de SPY) [ES NQ YM RTY] | 18:30–16:35 | 2,7 | +0,070 | 2,1 | +0,038 | +0,046 | 0,7 (90%) | 141 | PANICO 0,54 |
 | TERCER_VIERNES | Vender el Nasdaq la mañana del vencimiento [NQ] | 09:31–11:00 | 1,0 | +0,055 | 1,9 | +0,034 | +0,117 | 0,6 (82%) | 44 | ninguna |
 | IBS_CON_MIEDO | Cierre en el piso con el VIX saltando [ES NQ YM RTY] | 18:05–15:55 (días) | 1,1 | +0,211 | 2,9 | +0,032 | +0,095 | 0,8 (95%) | 114 | PANICO 0,40 |
 | PCR30 | Comprar cuando se compran muchos puts (SPY) [ES NQ YM RTY] | 18:30–16:35 | 3,7 | +0,052 | 1,9 | +0,028 | +0,028 | 0,6 (85%) | 110 | PRIMA_QQQ 0,31 |
-| ORO_MADRUGADA | Oro: seguir lo que hizo Shanghái [GC] | 15:05–16:30 | 4,0 | +0,093 | 2,5 | +0,028 | +0,168 | 0,8 (92%) | 153 | ninguna |
+| ORO_MADRUGADA | Oro: seguir lo que hizo Shanghái [GC] | 15:05–16:30 | 4,0 | +0,093 | 2,5 | +0,028 | +0,168 | 0,8 (93%) | 153 | ninguna |
 | IBS_SESION | Comprar los índices a las 18:05 si el cierre quedó en el piso, [ES NQ YM RTY] | 18:05–15:55 | 2,5 | +0,036 | 1,3 | +0,024 | -0,039 | 0,4 (72%) | 85 | REVERSION_DE_DIA 0,39 |
 | TESOROS_FIN_MES | Comprar bonos los últimos dos días del mes [ZN ZB] | 15:55–15:55 (días) | 0,5 | +0,163 | 1,8 | +0,001 | — | 0,5 (79%) | 77 | ninguna |
 | ENERGIA_AL_REVES | Petróleo y gas al revés de ayer, con volatilidad alta [CL NG] | 09:31–15:55 | 3,4 | +0,036 | 1,4 | -0,001 | -0,015 | 0,4 (76%) | 139 | ninguna |
@@ -29,10 +29,10 @@ Neto en R por día operado, con el costo de hoy, en DESC. «Afuera»: lo que dio
 | REVERSION_DE_DIA | Al revés del día de ayer si fue exagerado [ES NQ YM RTY] | 09:31–15:55 | 1,4 | +0,111 | 2,3 | -0,015 | +0,095 | 0,7 (88%) | 92 | DEVUELVE 0,60 |
 | DEVUELVE_CON_MIEDO | Al revés del último rato de ayer, sólo con el VIX alto [ES NQ YM RTY] | 09:31–15:55 | 1,8 | +0,107 | 2,1 | -0,045 | +0,074 | 0,6 (87%) | 116 | DEVUELVE 0,65 |
 | BCE_SIGUE | Seguir a la divisa después del BCE [6E 6B] | 09:31–15:55 | 0,6 | +0,239 | 2,1 | — | — | 0,6 (87%) | 46 | ninguna |
-| PRE_FOMC | Comprar la víspera de la decisión de la Fed [ES NQ YM] | 18:30–13:55 | 0,6 | +0,056 | 1,4 | — | +0,140 | 0,4 (73%) | 43 | ninguna |
+| PRE_FOMC | Comprar la víspera de la decisión de la Fed [ES NQ YM] | 18:30–13:55 | 0,6 | +0,056 | 1,4 | — | +0,140 | 0,4 (74%) | 43 | ninguna |
 | DEVUELVE | Al revés del movimiento del último rato de ayer [ES NQ YM RTY] | 09:31–15:55 | 4,5 | +0,040 | 1,6 | — | +0,042 | 0,5 (78%) | 134 | DEVUELVE_CON_MIEDO 0,65 |
-| METALES_02 | Metales: en contra del golpe de la reapertura (0,2) [GC SI HG] | 18:05–02:00 | 5,3 | +0,021 | 1,7 | — | +0,037 | 0,5 (80%) | 143 | METALES_03 0,57 |
-| IBS_US2 | Comprar Dow y Russell cuando cierran en el piso del día (futur [YM RTY] | 16:59–16:59 (días) | 1,0 | +0,018 | 0,2 | — | -0,259 | 0,1 (53%) | 16 | IBS_US2_1555 0,60 |
+| METALES_02 | Metales: en contra del golpe de la reapertura (0,2) [GC SI HG] | 18:05–02:00 | 5,3 | +0,021 | 1,7 | — | +0,037 | 0,5 (81%) | 143 | METALES_03 0,57 |
+| IBS_US2 | Comprar Dow y Russell cuando cierran en el piso del día (futur [YM RTY] | 16:59–16:59 (días) | 1,0 | +0,018 | 0,2 | — | -0,259 | 0,1 (54%) | 16 | IBS_US2_1555 0,60 |
 | IBS_US2_1555 | La misma, a las 15:55 (para ETF) [YM RTY] | 15:56–15:56 (días) | 1,1 | +0,010 | 0,1 | — | -0,124 | 0,0 (52%) | 14 | IBS_US2 0,60 |
 | C2VZ | Comprar la noche cuando el miedo está caro (C2VZ_GLOBEX) [ES NQ YM RTY] | 18:05–09:25 | 5,3 | +0,007 | 0,3 | — | +0,029 | 0,1 (56%) | 22 | ninguna |
 
@@ -74,6 +74,7 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **flujos_publicos** — Caja del Tesoro, subastas, estrenos en bolsa, toneladas de GLD, tasas de ocho monedas. Lector: `sdk.flujos_publicos`.
 - **china_publico** — Oro, plata y cobre en Shanghái, yuan, tasa real de EE. UU. y riesgo geopolítico. Sirve para el oro de noche. Lector: `sdk.china`.
 - **opciones_qqq_publico** — Cadenas de QQQ a las 16:00 (2011-2025): prima, skew, gamma. Sirve para la sesión siguiente. Lector: `sdk.opciones_qqq.serie`.
+- **opciones_etf_publico** — Cadenas de SPY, QQQ e IWM con compra y venta (2008-2025), foto de las 16:00: se bajan de internet en segundos. Sirven para medir venta de opciones a precio real.
 - **dukascopy_m1_jforex** — 43 CFD con compra y venta por minuto: DAX, Nikkei, USDJPY, dólar, petróleo. Revisar el huso de cada serie. Kaggle: edgelab-dukascopy-m1-20261222.
 - **nt8_m1_v2_20261222** — Segunda exportación con 6A, 6C y ZF desde 2022. Kaggle: edgelab-nt8-m1-v2-20261222.
 - **externos_20261223** — Copia privada junta de COT, CBOE, funding y opciones. Kaggle: edgelab-externos-20261223.
