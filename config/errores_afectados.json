@@ -51,6 +51,7 @@
    "motor_timing_desmediado_v5_20261207": "cita la hipótesis de motor_v3 como motivación; corrió con código posterior al arreglo (queda afectada por K71)",
    "motor_v3c_20261208": "usa la cifra de motor_v3 ya corregida por K69 (0,452)",
    "motor_v4_primas_20261205": "regeneró la base de motor_v3 y usa la cifra corregida (0,452), no la publicada",
+   "primas_holdout_corregida_20261230": "calcula las cinco familias de cero con los precios diarios; no usa el caché ni las cifras del motor",
    "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con el código posterior al arreglo ea6de4ae6 (2026-12-01); llega a datos.py por roll_nt8, no por la fricción de 6J/USDJPY",
    "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada",
    "evaluador_canasta_20261211": "carpeta del PR 213: corrió el 2026-12-12 con el código posterior al arreglo ea6de4ae6 (2026-12-01); llega a datos.py por transferir.canasta_que_suma, no por la fricción de 6J/USDJPY",
@@ -100,6 +101,7 @@
   "corregido_en": "befb8d617",
   "revisado_no_afecta": {
    "fabrica_frecuente_prop_v4_20261206": "intradía sin overnight; de fabrica_primas_prop sólo importa constantes de fricción, _sellar_a5 y aplicar_posiciones_y_costos_d1, no cargar_cme_d1_limpio",
+   "primas_holdout_corregida_20261230": "misma lectura, con el roll ajustado por razón (series_diarias(\"razon\"))",
    "primas_holdout_a6_20261209": "corrió después de befb8d617 con el roll ajustado (lo declara su pre-registro); cita fabrica_primas_prop como antecedente",
    "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con fabrica_primas_prop.py posterior al arreglo befb8d617 (2026-12-09)",
    "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada"
@@ -193,7 +195,7 @@
   "afecta": [],
   "familias": [],
   "notas": [
-   "primas_holdout_a6_20261209 (1,02) y primas_premuestra_20261209 (0,73) leyeron la canasta con esa familia en cinco fondos. En DESC la canasta pasa de 0,81 a 0,80 y los meses se parecen en 0,999: la conclusión no cambia, por eso no se invalida. Recalcular la cifra de HOLDOUT necesita permiso de Nico",
+   "primas_holdout_a6_20261209 (1,02) y primas_premuestra_20261209 (0,73) leyeron la canasta con esa familia en cinco fondos. En DESC la canasta pasa de 0,81 a 0,80 y los meses se parecen en 0,999: la conclusión no cambia, por eso no se invalida. La cifra de HOLDOUT se recalculó con permiso de Nico (primas_holdout_corregida_20261230): 1,013 en vez de 1,017. La premuestra queda sin recalcular",
    "motor_timing_desmediado_v5_20261207 (NO_CONFIRMA) corrió 42 series en vez de 44; no se remidió",
    "El forward (tools/forward_eproceso.py) arma su propia lista y sí tiene los seis"
   ],

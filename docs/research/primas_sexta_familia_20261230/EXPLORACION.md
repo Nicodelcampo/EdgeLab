@@ -48,7 +48,7 @@ Ninguno empeora y sacan duplicación o suerte, así que cumplen lo escrito para 
 ## Error encontrado y corregido (K77)
 La familia de bonos y metales tiene seis fondos. El 7 de diciembre un arreglo propio unió dos lectores de datos que parecían iguales y la dejó en cinco, sin DBC (materias primas); el código salteaba el faltante sin avisar.
 - **A qué llegó:** la lectura de HOLDOUT del 9 de diciembre (1,02) y la premuestra (0,73) usaron la familia con cinco fondos. El seguimiento en vivo usa los seis. El motor v5 (NO_CONFIRMA) también corrió sin DBC ni IEI.
-- **Cuánto mueve, en DESC:** la canasta da 0,80 en vez de 0,81 y los meses se parecen en 0,999. No cambia ninguna conclusión de acá. La cifra de HOLDOUT con seis fondos **no se recalculó**: hace falta permiso de Nico.
+- **Cuánto mueve, en DESC:** la canasta da 0,80 en vez de 0,81 y los meses se parecen en 0,999. No cambia ninguna conclusión de acá. La cifra de HOLDOUT con seis fondos se recalculó después, con permiso de Nico: 1,013 en vez de 1,017 ([RESULTADO](../primas_holdout_corregida_20261230/RESULTADO.md)).
 - **Guarda:** cada familia pide su lista y corta si le falta un activo, con prueba que reproduce el error. `medir.py` además no sigue si alguna familia no coincide con la publicada.
 
 **Qué sigue:** no hacer variantes de estas cuatro. La canasta queda como está; no hay sexta familia por ahora.

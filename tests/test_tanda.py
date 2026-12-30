@@ -94,3 +94,13 @@ def test_exigir_subido_pide_el_plan_en_el_remoto(tmp_path):
     git("push", "-qu", "origin", "main"); exigir_subido(tmp_path / "a")
     f.write_text("otro motivo\n", encoding="utf-8")
     with pytest.raises(RuntimeError, match="no está subido"): exigir_subido(tmp_path / "a")
+
+
+def test_codigo_de_trae_el_de_aquel_dia_y_los_datos_de_hoy(tmp_path):
+    import subprocess
+    r = tmp_path / "r"; r.mkdir(); g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=x", "-c", "user.email=x@x", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout.strip()
+    for d in ("edgelab", "tools", "config", "data"): (r / d).mkdir(); (r / d / "a.txt").write_text("viejo", encoding="utf-8")
+    g("init"); g("add", "edgelab", "tools", "config"); g("commit", "-m", "a"); c = g("rev-parse", "HEAD")
+    for d in ("edgelab", "data"): (r / d / "a.txt").write_text("nuevo", encoding="utf-8")
+    d = N.codigo_de(c, tmp_path / "v", r); assert (d / "edgelab/a.txt").read_text() == "viejo" and (d / "data/a.txt").read_text() == "nuevo" and (r / "edgelab/a.txt").read_text() == "nuevo"
+    with pytest.raises(FileExistsError): N.codigo_de(c, tmp_path / "v", r)

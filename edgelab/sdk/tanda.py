@@ -166,3 +166,14 @@ def exigir_subido(carpeta: Path, nombre: str = "IDEAS.md") -> None:
     def git(*a: str) -> str: return subprocess.run(["git", "-C", str(carpeta), *a], capture_output=True, text=True, check=False).stdout.strip()
     arriba, aca = git("rev-parse", f"@{{u}}:./{nombre}"), git("hash-object", nombre)
     if not aca or arriba != aca: raise RuntimeError(f"{nombre} no está subido tal como está acá: primero git push, después medir")
+
+
+def codigo_de(commit: str, destino: Path, repo: Path) -> Path:
+    """Deja en `destino` el código tal como estaba en `commit`, con los datos de hoy enlazados. Para saber por qué una cifra publicada ya no se repite:
+    se corre el mismo cálculo con las dos raíces y se comparan las series (el 30/12 mostró en un minuto que era K76 y no los costos). Sólo con meses que se pueden mirar."""
+    destino.mkdir(parents=True, exist_ok=False)
+    paquete = subprocess.run(["git", "-C", str(repo), "archive", commit, "edgelab", "tools", "config"], capture_output=True, check=True).stdout
+    subprocess.run(["tar", "x", "-C", str(destino)], input=paquete, check=True)
+    for d in ("data", "artifacts"):
+        if (repo / d).exists(): (destino / d).symlink_to((repo / d).resolve())
+    return destino

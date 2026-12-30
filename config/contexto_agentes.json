@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Primas por dentro y cuatro candidatas a sexta familia: ninguna suma. Se corrigió K77 (bonos y metales sin DBC).",
-  "sigue": "Decide Nico: recalcular la cifra de HOLDOUT de PRIMAS_CANASTA con los seis fondos (misma regla, mismos meses). Después, volver a intradía: T, R, Z y ORB_NQ, o Nasdaq de 15:00 a 15:55 y de 03:00 a 08:15.",
-  "tras_factor": "F-LECTOR-COMPARTIDO-PIERDE-UN-ACTIVO"
+  "que": "PRIMAS_CANASTA en HOLDOUT corregida con los seis fondos: Sharpe 1,013 en vez de 1,017; nada cambia. Primas queda cerrada como está.",
+  "sigue": "Volver a intradía: mejorar T, R, Z y ORB_NQ juntas, o buscar en el Nasdaq de 15:00 a 15:55 y de 03:00 a 08:15, donde hay lugar. Lo elige Nico.",
+  "tras_factor": "F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO"
  },
  "mejoras": [
   {
@@ -151,6 +151,10 @@
   {
    "fecha": "2026-12-30",
    "que": "aporte.suma_a_canasta (juzga la canasta entera descontando la bolsa), tasas de ocho monedas e índice PUT en flujos_publicos, y exigir_activos: una familia ya no puede medirse con un activo de menos."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "tanda.codigo_de: trae el código de un commit con los datos de hoy, para saber por qué una cifra publicada ya no se repite."
   }
  ],
  "carpetas_de_lectura": [
