@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "PRIMAS_CANASTA en HOLDOUT corregida con los seis fondos: Sharpe 1,013 en vez de 1,017; nada cambia. Primas queda cerrada como está.",
-  "sigue": "Volver a intradía: mejorar T, R, Z y ORB_NQ juntas, o buscar en el Nasdaq de 15:00 a 15:55 y de 03:00 a 08:15, donde hay lugar. Lo elige Nico.",
-  "tras_factor": "F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO"
+  "que": "Nasdaq en los dos horarios con lugar (5 reglas) y oro en los minutos fijos de Shanghái (6 reglas y 19 vecinas): ninguna pasa. La más cercana, seguir el almuerzo chino en oro, no se repite en plata ni cobre.",
+  "sigue": "Lo elige Nico: mejorar T, R, Z y ORB_NQ juntas, o la lista escrita de qué operar hoy en una cuenta prop.",
+  "tras_factor": "F-ORO-SIGUE-EL-ALMUERZO-NO-SE-REPITE"
  },
  "mejoras": [
   {
@@ -155,6 +155,10 @@
   {
    "fecha": "2026-12-30",
    "que": "tanda.codigo_de: trae el código de un commit con los datos de hoy, para saber por qué una cifra publicada ya no se repite."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "tanda.con_control (tanda de ideas de precio con su control, sin copiar código) y tanda.minuto_utc (horas de China corridas con el cambio de hora); usa_futuro acepta una entrada distinta cada día."
   }
  ],
  "carpetas_de_lectura": [

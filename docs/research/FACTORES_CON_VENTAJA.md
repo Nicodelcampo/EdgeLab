@@ -2200,7 +2200,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (387)
+## NO_REPETIR (390)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2264,6 +2264,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC, SI, HG, CL, NG; 101 meses DESC desde 2012
   - Siguiente: No repetir con estos cinco mercados; el cambio semanal tampoco había pagado
   - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **NQ 03:01-08:15 y 15:01-15:55: seguir la tarde que Europa no operó, el premercado de las 04:00, los chips de Asia, el cierre del bono y el día dado vuelta** (`F-NQ-VENTANAS-LIBRES-CINCO-NO`, 2026-12-30, Claude)
+  - Efecto: Bruto de −0,026 a +0,006 rangos contra 0,026 a 0,037 de costo; ninguna le gana a su control (p 0,41 a 0,96). Tras una noche movida el NQ devuelve 0,026 desde las 04:00, igual al costo
+  - Dónde: NQ, DESC 2007-2026
+  - Siguiente: No afinar ni dar vuelta
+  - Evidencia: `docs/research/nq_ventanas_libres_20261230/EXPLORACION.md`
+- **Oro en el minuto en que salta el volumen, todos los días: 05:30 UTC (02:30 de Argentina, vuelta del almuerzo de Shanghái) y 01:00 UTC (22:00, apertura); seguir la vela, la primera media hora, la ruptura del rango previo o comprar tras una caída** (`F-ORO-SHANGHAI-MINUTO-FIJO-NO`, 2026-12-30, Claude)
+  - Efecto: El volumen salta 3,5 a 4 y 6 veces, casi todos los días; seguirlo da bruto de −0,007 a +0,021 rangos contra 0,035 a 0,037 de costo
+  - Dónde: GC, DESC 2008-2026, salida 08:15 NY
+  - Siguiente: No operar por el minuto; evitar stops ajustados a esa hora
+  - Evidencia: `docs/research/oro_vuelta_del_almuerzo_20261230/EXPLORACION.md`
+- **Oro: seguir a las 05:30 UTC lo que corrió 0,1 rangos o más mientras Shanghái almorzaba, hasta las 08:15 NY** (`F-ORO-SIGUE-EL-ALMUERZO-NO-SE-REPITE`, 2026-12-30, Claude)
+  - Efecto: Bruto +0,044 (t 3,1), neto +0,009; desde 2020 +0,041 (t 1,8) y 24 USD por operación. Es la mejor de nueve horas, pero plata +0,001 y cobre +0,009 en bruto, perdía hasta 2019 y sin diez días queda en −0,003
+  - Dónde: GC, SI, HG, DESC 2008-2026
+  - Siguiente: No afinar ni gastar REP
+  - Evidencia: `docs/research/oro_vuelta_del_almuerzo_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC
