@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (135)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,11 +29,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES, DESC 2006-2026
   - Siguiente: ES5N para capital propio; no sumarlas a T+R+Z
   - Evidencia: `docs/research/grupo_rupturas_20261228/EXPLORACION.md`
-- **Comprar NQ todas las noches, 18:05 a 3:00 o a 9:30: la pieza que sostiene a O** (`F-NOCHE-NQ-SIN-CONDICION`, 2026-12-28, DESARMAR_O_20261228)
-  - Efecto: Neto +0,014 rangos a las 3:00 (t 3,2; 18 de 21 años) y +0,024 a las 9:30 (t 3,6), positivo en tres épocas. En ES, YM y RTY no paga. En la cuenta, demasiado chica para operarla todas las noches. Corrección: parte de la diferencia con los otros índices es costo; el contrato chico de NQ paga 0,008 rangos menos por noche
-  - Dónde: NQ, DESC 2006-2026
-  - Siguiente: Medido: concentrar en NQ las reglas nocturnas ahorra costo pero no suma ventaja (F-NOCTURNAS-EN-NQ-SOLO-COSTO)
-  - Evidencia: `docs/research/desarmar_o_20261228/EXPLORACION.md`, `docs/research/noches_en_nq_20261228/EXPLORACION.md`
 - **ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica** (`F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE`, 2026-12-27, obligados_tercera_20261227)
   - Efecto: DESC 2018+: ORB_NQ +0,420 R (68 días) contra +0,134; RUPTURA_PREVIA +1,103 contra +0,178; ES a favor, YM y antes de 2018 no. Visto después de mirar
   - Dónde: NQ y ES, 0,65 días por mes
@@ -59,11 +54,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: NQ y ES; DESC, control desde 2018
   - Siguiente: T con uno o dos micros según las causas; no filtrar T
   - Evidencia: `docs/research/mejorar_todas_20261227/EXPLORACION.md`, `docs/research/mejorar_todas_20261227/CAUSAS.csv`
-- **Vender índices a las 14:45 del día de la Fed y salir 15:55** (`F-FED-1445-EN-CONTRA`, 2026-12-27, Claude)
-  - Efecto: Neto +0,137 rangos (t 2,0), 4 de 4 mercados, desde 2022 +0,358, y a favor en siete horas de entrada; elegida mirando la compra, unas 57 reuniones, sin las cinco mejores +0,06 bruto; nada en oro, euro ni bonos
-  - Dónde: ES, NQ, RTY, YM
-  - Siguiente: No alcanza sola; anotar como posible miembro de la familia Fed
-  - Evidencia: `docs/research/griegas_a_fondo_20261227/EXPLORACION.md`
 - **PRIMA_QQQ o SKEW25 avisan y el precio está bajo la mitad del rango de ayer: comprar índices a la noche** (`F-OPCIONES-BAJO-MITAD-DE-AYER`, 2026-12-26, PERFIL_HONDO_20261226)
   - Efecto: Unidas a PÁNICO: +0,138 rangos netos (308 noches, t 3,4), Sharpe 1,29; PÁNICO sola, 1,39. Paga según cuántas avisan: +0,08, +0,21, +0,39
   - Dónde: ES, NQ, YM, RTY, DESC 2011-2025
@@ -169,11 +159,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-fed-opciones-20261221); REP y HOLDOUT 100% virgenes
   - Siguiente: FED_VIRGIN_3I_S15 lista para lectura REP sin dependencias; VIRGIN_CLEAN_SKEW80_FED condicionada a confirmar feed diario 16:00 ET de cadena SPY
   - Evidencia: `docs/research/s2i_neon_fed_opciones/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
-- **Barrido Kaggle S2I Neon CARRIL2 resto (846 ensayos no-benchmark, spread horario real, control NO_IBS10, solo DESC): solo ID08_D1_3 sobrevive de forma limpia; D7, VBB, TT aislada y ROT ES/GC cerrados intradia** (`F-S2I-NEON-CARRIL2-ID08-Y-CIERRES`, 2026-12-21, S2I_NEON_KAGGLE_20261221)
-  - Efecto: 0/846 pasan BH FDR global (min q_pl 0,253), pero ID08_D1_3 muestra meseta 33/33 (100%): 18:30-15:55 ST10 4IDX da 0,85 d/m, +0,121 R/op, Sh_h +0,54, NI_Sh +0,60 (NI_no3 +0,45, NI_22 +0,42), corr IBS -0,038, DeltaSh +0,23, MDD 2,75 R, 4/4 mkts (RTH puro 09:30-15:55 ST10 Sh_h +0,46, 22+ +0,93). Entrar 18:30 vs 18:05 eleva Sh medio +30% en 24 senales. Double7 (62/62 colapsan 2022+, espejismo IBS10), VBB (ni_sh -0,16), TT aislada y ROT ES/GC (0/9) quedan cerrados NO_REPETIR intradia
-  - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-carril2-20261221); REP y HOLDOUT intocados
-  - Siguiente: Incluir ID08_D1_3 (18:30-15:55 ST10) como pata ortogonal publica en paquete REP conjunto con IBS y FED; no reabrir D7/VBB/TT/ROT intradia
-  - Evidencia: `docs/research/s2i_neon_carril2/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
 - **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
   - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
   - Dónde: DESC A5; REP y HOLDOUT sin abrir
@@ -700,7 +685,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (160)
+## PALANCA_DE_DISENO (161)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -769,6 +754,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Cualquier regla juzgada por sus vecinas
   - Siguiente: Usar edgelab.sdk.causa.pruebas_distintas y sortear también la elección de hora, stop y año de inicio
   - Evidencia: `docs/research/oro_0301_rep_holdout_20261230/RESULTADO.md`
+- **Usar que ganen todas las variantes vecinas como argumento a favor de una regla** (`F-VECINAS-NO-ANTICIPAN-AFUERA`, 2026-12-30, Claude)
+  - Efecto: En 20 reglas ya leídas las vecinas equivalen a 1,1 pruebas; sin ventaja ganan todas en 30 % de los casos; ese porcentaje no anticipó qué aguantó (orden 0,18, p 0,22). Lo que mejor ordenó fue el neto en DESC (0,64, p 0,001): 0,15 rangos o más dejó 0,113 afuera, menos dejó 0,025. Casi todo sale de cuatro reglas
+  - Dónde: 20 reglas con ficha y lectura publicada
+  - Siguiente: python -m edgelab vecinas ID; entre pistas parecidas, mirar primero la que más gana neto
+  - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -1575,7 +1565,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (133)
+## EN_SEGUIMIENTO (136)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1599,6 +1589,21 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Oro, DESC
   - Siguiente: Sólo para tamaño: su REP y HOLDOUT ya están gastados
   - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **ID08: comprar índices 18:30 a 15:55 los tres días después de que VIX9D baja del VIX** (`F-ID08-VECINAS-NO-ALCANZA`, 2026-12-30, Claude)
+  - Efecto: 13 de 13 vecinas ganan pero la familia da p 0,137 y desde 2020 pierde (−0,050). Por operación +0,040, contra +0,121 publicado en Kaggle
+  - Dónde: ES, NQ, YM, RTY, DESC, 113 días
+  - Siguiente: No pedir REP
+  - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
+- **Vender índices a las 14:45 del día de la Fed y salir 15:55, con sus siete horas de entrada** (`F-FED-1445-VECINAS-NO-ALCANZA`, 2026-12-30, Claude)
+  - Efecto: +0,139 rangos netos en 59 reuniones; las siete horas equivalen a 1,3 pruebas y la familia da p 0,053, sin contar que se eligió mirando la compra
+  - Dónde: ES, NQ, YM, RTY, DESC
+  - Siguiente: No pedir REP: ocho días por año
+  - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
+- **Comprar NQ todas las noches, 18:05 a 3:00** (`F-NOCHE-NQ-DEPENDE-DEL-COSTO`, 2026-12-30, Claude)
+  - Efecto: Bruto 0,019 rangos. Neto +0,014 si el costo se achica con el precio de cada época; −0,007 con el costo de hoy en todos los años y contrato grande. Desde 2020, entre +0,006 y +0,009: demasiado poco para una cuenta
+  - Dónde: NQ, DESC 2006-2026, 2.769 noches
+  - Siguiente: No operarla sola; queda como explicación de O
+  - Evidencia: `docs/research/vecinas_y_lo_que_aguanta_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos

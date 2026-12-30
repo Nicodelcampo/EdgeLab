@@ -1,0 +1,242 @@
+regla,variante,dias,neto
+IBS_SESION,la regla,359,0.0363
+IBS_SESION,entra 15 min después,359,0.0393
+IBS_SESION,sale 15 min antes,359,0.0378
+IBS_SESION,entra 30 min después,359,0.0385
+IBS_SESION,sale 30 min antes,359,0.0277
+IBS_SESION,entra 60 min después,359,0.0305
+IBS_SESION,sale 60 min antes,359,0.0244
+IBS_SESION,stop 0.7 veces,359,0.0251
+IBS_SESION,stop 1.4 veces,359,0.0347
+IBS_SESION,tope por 0.8,317,0.0444
+IBS_SESION,tope por 1.25,443,0.044
+PANICO,la regla,234,0.1731
+PANICO,entra 15 min después,234,0.174
+PANICO,sale 15 min antes,234,0.1777
+PANICO,entra 30 min después,234,0.1733
+PANICO,sale 30 min antes,234,0.1659
+PANICO,entra 60 min después,234,0.1618
+PANICO,sale 60 min antes,234,0.1263
+PANICO,con stop de 1.0,234,0.116
+PANICO,con stop de 1.5,234,0.1074
+PANICO,caidas por 0.8,262,0.1426
+PANICO,miedos por 0.8,234,0.1731
+PANICO,caidas por 1.25,198,0.1663
+DEVUELVE_CON_MIEDO,la regla,237,0.1074
+DEVUELVE_CON_MIEDO,entra 15 min después,237,0.1025
+DEVUELVE_CON_MIEDO,sale 15 min antes,237,0.0959
+DEVUELVE_CON_MIEDO,entra 30 min después,237,0.0855
+DEVUELVE_CON_MIEDO,sale 30 min antes,237,0.0967
+DEVUELVE_CON_MIEDO,entra 60 min después,237,0.0667
+DEVUELVE_CON_MIEDO,sale 60 min antes,237,0.0626
+DEVUELVE_CON_MIEDO,con stop de 1.0,237,0.0754
+DEVUELVE_CON_MIEDO,con stop de 1.5,237,0.0668
+DEVUELVE_CON_MIEDO,umbral por 0.8,302,0.0552
+DEVUELVE_CON_MIEDO,filtro desde por 0.8,383,0.06
+DEVUELVE_CON_MIEDO,filtro hasta por 0.8,237,0.1074
+DEVUELVE_CON_MIEDO,umbral por 1.25,176,0.1601
+DEVUELVE_CON_MIEDO,filtro desde por 1.25,118,0.1256
+DEVUELVE_CON_MIEDO,filtro hasta por 1.25,237,0.1074
+ENERGIA_AL_REVES,la regla,424,0.0357
+ENERGIA_AL_REVES,entra 15 min después,424,0.0365
+ENERGIA_AL_REVES,sale 15 min antes,424,0.0362
+ENERGIA_AL_REVES,entra 30 min después,424,0.0374
+ENERGIA_AL_REVES,sale 30 min antes,423,0.0365
+ENERGIA_AL_REVES,entra 60 min después,424,0.0468
+ENERGIA_AL_REVES,sale 60 min antes,423,0.0398
+ENERGIA_AL_REVES,con stop de 1.0,424,0.0302
+ENERGIA_AL_REVES,con stop de 1.5,424,0.021
+ENERGIA_AL_REVES,umbral por 0.8,513,0.028
+ENERGIA_AL_REVES,memoria por 0.8,416,0.0472
+ENERGIA_AL_REVES,filtro desde por 0.8,604,0.0102
+ENERGIA_AL_REVES,filtro hasta por 0.8,172,0.0311
+ENERGIA_AL_REVES,filtro memoria por 0.8,425,0.025
+ENERGIA_AL_REVES,umbral por 1.25,324,0.0416
+ENERGIA_AL_REVES,memoria por 1.25,424,0.0398
+ENERGIA_AL_REVES,filtro desde por 1.25,185,0.0347
+ENERGIA_AL_REVES,filtro hasta por 1.25,424,0.0357
+ENERGIA_AL_REVES,filtro memoria por 1.25,420,0.0323
+REVERSION_DE_DIA,la regla,202,0.1106
+REVERSION_DE_DIA,entra 15 min después,202,0.1176
+REVERSION_DE_DIA,sale 15 min antes,202,0.1023
+REVERSION_DE_DIA,entra 30 min después,202,0.0923
+REVERSION_DE_DIA,sale 30 min antes,202,0.0935
+REVERSION_DE_DIA,entra 60 min después,202,0.0723
+REVERSION_DE_DIA,sale 60 min antes,202,0.0476
+REVERSION_DE_DIA,con stop de 1.0,202,0.0777
+REVERSION_DE_DIA,con stop de 1.5,202,0.0675
+REVERSION_DE_DIA,umbral por 0.8,259,0.0754
+REVERSION_DE_DIA,umbral por 1.25,151,0.1209
+NOCHE_ARRIBA,la regla,189,0.2098
+NOCHE_ARRIBA,tope de días -1,195,0.2029
+NOCHE_ARRIBA,tope de días +1,179,0.1948
+NOCHE_ARRIBA,sale con ibs -0.1,191,0.1843
+NOCHE_ARRIBA,sale con ibs +0.1,189,0.2294
+NOCHE_ARRIBA,noche por 0.8,227,0.1637
+NOCHE_ARRIBA,dia por 0.8,205,0.1992
+NOCHE_ARRIBA,noche por 1.25,133,0.2712
+NOCHE_ARRIBA,dia por 1.25,161,0.2475
+NOCHE_ARRIBA_CON_MIEDO,la regla,113,0.3142
+NOCHE_ARRIBA_CON_MIEDO,tope de días -1,116,0.3315
+NOCHE_ARRIBA_CON_MIEDO,tope de días +1,105,0.2771
+NOCHE_ARRIBA_CON_MIEDO,sale con ibs -0.1,114,0.2694
+NOCHE_ARRIBA_CON_MIEDO,sale con ibs +0.1,113,0.3522
+NOCHE_ARRIBA_CON_MIEDO,noche por 0.8,139,0.2405
+NOCHE_ARRIBA_CON_MIEDO,dia por 0.8,117,0.3088
+NOCHE_ARRIBA_CON_MIEDO,veces por 0.8,187,0.2226
+NOCHE_ARRIBA_CON_MIEDO,noche por 1.25,84,0.3408
+NOCHE_ARRIBA_CON_MIEDO,dia por 1.25,102,0.3147
+NOCHE_ARRIBA_CON_MIEDO,veces por 1.25,14,0.7316
+IBS_CON_MIEDO,la regla,156,0.2107
+IBS_CON_MIEDO,tope de días -1,166,0.1912
+IBS_CON_MIEDO,tope de días +1,150,0.1923
+IBS_CON_MIEDO,sale con ibs -0.1,160,0.1882
+IBS_CON_MIEDO,sale con ibs +0.1,150,0.255
+IBS_CON_MIEDO,tope por 0.8,142,0.2004
+IBS_CON_MIEDO,veces por 0.8,597,0.1055
+IBS_CON_MIEDO,tope por 1.25,170,0.2147
+IBS_CON_MIEDO,veces por 1.25,14,0.6569
+ORB_NQ,la regla,594,0.1659
+ORB_NQ,sale 15 min antes,594,0.1591
+ORB_NQ,sale 30 min antes,594,0.1575
+ORB_NQ,sale 60 min antes,592,0.126
+ORB_NQ,stop 0.7 veces,594,0.2286
+ORB_NQ,stop 1.4 veces,594,0.1173
+ORB_NQ,minimo por 0.8,594,0.1659
+ORB_NQ,noche por 0.8,618,0.1649
+ORB_NQ,memoria por 0.8,594,0.1657
+ORB_NQ,hora por 0.8,591,0.159
+ORB_NQ,disparador hasta por 0.8,584,0.1651
+ORB_NQ,noche por 1.25,580,0.1756
+ORB_NQ,memoria por 1.25,593,0.1673
+ORB_NQ,disparador hasta por 1.25,599,0.1639
+RUPTURA_PREVIA,la regla,430,0.3249
+RUPTURA_PREVIA,sale 15 min antes,430,0.3006
+RUPTURA_PREVIA,sale 30 min antes,430,0.3053
+RUPTURA_PREVIA,sale 60 min antes,430,0.2967
+RUPTURA_PREVIA,stop 0.7 veces,430,0.4988
+RUPTURA_PREVIA,stop 1.4 veces,430,0.2001
+RUPTURA_PREVIA,minimo por 0.8,430,0.3249
+RUPTURA_PREVIA,noche por 0.8,443,0.2984
+RUPTURA_PREVIA,memoria por 0.8,432,0.3443
+RUPTURA_PREVIA,hora por 0.8,413,0.3438
+RUPTURA_PREVIA,disparador hasta por 0.8,430,0.3249
+RUPTURA_PREVIA,noche por 1.25,420,0.3307
+RUPTURA_PREVIA,memoria por 1.25,431,0.336
+RUPTURA_PREVIA,disparador hasta por 1.25,430,0.3249
+METALES_03,la regla,257,0.0705
+METALES_03,sale 15 min antes,257,0.0661
+METALES_03,sale 30 min antes,257,0.0592
+METALES_03,sale 60 min antes,257,0.0577
+METALES_03,disparador atr por 0.8,446,0.0367
+METALES_03,disparador hasta por 0.8,203,0.1054
+METALES_03,disparador atr por 1.25,159,0.1271
+METALES_03,disparador hasta por 1.25,484,0.0117
+YEN_PAGO,la regla,224,0.1844
+YEN_PAGO,stop 0.7 veces,224,0.2612
+YEN_PAGO,stop 1.4 veces,224,0.1286
+SKEW25,la regla,295,0.07
+SKEW25,entra 15 min después,295,0.0736
+SKEW25,sale 15 min antes,295,0.0675
+SKEW25,entra 30 min después,295,0.0675
+SKEW25,sale 30 min antes,301,0.0629
+SKEW25,entra 60 min después,295,0.0655
+SKEW25,sale 60 min antes,301,0.0656
+SKEW25,stop 0.7 veces,295,0.0812
+SKEW25,stop 1.4 veces,295,0.0524
+SKEW25,desde por 0.8,629,0.0456
+SKEW25,desde por 1.25,10,0.3717
+PCR30,la regla,445,0.0524
+PCR30,entra 15 min después,445,0.0507
+PCR30,sale 15 min antes,445,0.0516
+PCR30,entra 30 min después,445,0.05
+PCR30,sale 30 min antes,471,0.0438
+PCR30,entra 60 min después,445,0.0433
+PCR30,sale 60 min antes,471,0.042
+PCR30,stop 0.7 veces,445,0.054
+PCR30,stop 1.4 veces,445,0.0422
+PCR30,desde por 0.8,806,0.0467
+PCR30,desde por 1.25,12,-0.2535
+PRIMA_QQQ,la regla,433,0.1133
+PRIMA_QQQ,entra 15 min después,433,0.1102
+PRIMA_QQQ,sale 15 min antes,433,0.1088
+PRIMA_QQQ,entra 30 min después,433,0.1085
+PRIMA_QQQ,sale 30 min antes,438,0.0986
+PRIMA_QQQ,entra 60 min después,433,0.1056
+PRIMA_QQQ,sale 60 min antes,438,0.108
+PRIMA_QQQ,con stop de 1.0,433,0.0847
+PRIMA_QQQ,con stop de 1.5,433,0.0712
+PRIMA_QQQ,desde por 0.8,734,0.0573
+PRIMA_QQQ,desde por 1.25,0,
+TESTIMONIO,la regla,46,0.0948
+TESTIMONIO,entra 15 min después,46,0.0957
+TESTIMONIO,sale 15 min antes,46,0.0928
+TESTIMONIO,entra 30 min después,46,0.0865
+TESTIMONIO,sale 30 min antes,46,0.0989
+TESTIMONIO,entra 60 min después,46,0.083
+TESTIMONIO,sale 60 min antes,46,0.0976
+TESTIMONIO,stop 0.7 veces,46,0.1319
+TESTIMONIO,stop 1.4 veces,46,0.0649
+SIGUE_FED,la regla,87,0.1164
+SIGUE_FED,entra 15 min después,87,0.1226
+SIGUE_FED,sale 15 min antes,87,0.0777
+SIGUE_FED,entra 30 min después,87,0.1211
+SIGUE_FED,sale 30 min antes,87,0.067
+SIGUE_FED,entra 60 min después,87,0.1131
+SIGUE_FED,sale 60 min antes,87,0.0682
+SIGUE_FED,stop 0.7 veces,87,0.1581
+SIGUE_FED,stop 1.4 veces,87,0.0869
+ORO_MADRUGADA,la regla,517,0.0933
+ORO_MADRUGADA,stop 0.7 veces,517,0.0834
+ORO_MADRUGADA,stop 1.4 veces,517,0.0689
+ORO_MADRUGADA,umbral por 0.8,735,0.0565
+ORO_MADRUGADA,umbral por 1.25,319,0.1254
+TERCER_VIERNES,la regla,137,0.0554
+TERCER_VIERNES,entra 15 min después,137,0.0128
+TERCER_VIERNES,sale 15 min antes,137,0.0332
+TERCER_VIERNES,entra 30 min después,137,0.0004
+TERCER_VIERNES,sale 30 min antes,137,0.0335
+TERCER_VIERNES,entra 60 min después,137,-0.0141
+TERCER_VIERNES,sale 60 min antes,137,0.0191
+TERCER_VIERNES,con stop de 1.0,137,0.0556
+TERCER_VIERNES,con stop de 1.5,137,0.0369
+TESOROS_FIN_MES,la regla,72,0.1635
+TESOROS_FIN_MES,tope de días -1,115,0.075
+TESOROS_FIN_MES,tope de días +1,48,0.0096
+TESOROS_FIN_MES,desde_el_final por 0.8,51,-0.1528
+TESOROS_FIN_MES,desde_el_final por 1.25,110,0.0979
+BCE_SIGUE,la regla,81,0.2388
+BCE_SIGUE,entra 15 min después,81,0.2378
+BCE_SIGUE,sale 15 min antes,81,0.2463
+BCE_SIGUE,entra 30 min después,81,0.164
+BCE_SIGUE,sale 30 min antes,81,0.2653
+BCE_SIGUE,entra 60 min después,81,0.0458
+BCE_SIGUE,sale 60 min antes,81,0.2584
+BCE_SIGUE,stop 0.7 veces,81,0.3245
+BCE_SIGUE,stop 1.4 veces,81,0.1533
+BCE_SIGUE,umbral por 0.8,92,0.2541
+BCE_SIGUE,umbral por 1.25,67,0.2445
+ID08,la regla,113,0.0585
+ID08,entra 15 min después,113,0.0636
+ID08,sale 15 min antes,113,0.0582
+ID08,entra 30 min después,113,0.0677
+ID08,sale 30 min antes,113,0.0696
+ID08,entra 60 min después,113,0.0759
+ID08,sale 60 min antes,113,0.0697
+ID08,stop 0.7 veces,113,0.1025
+ID08,stop 1.4 veces,113,0.0488
+ID08,alto por 0.8,422,0.0289
+ID08,memoria por 0.8,100,0.0324
+ID08,sesiones por 0.8,77,0.0359
+ID08,alto por 1.25,3,-0.4958
+ID08,memoria por 1.25,117,0.0381
+ID08,sesiones por 1.25,146,0.0357
+NOCHE_NQ,la regla,2765,-0.0218
+NOCHE_NQ,entra 15 min después,2766,-0.0144
+NOCHE_NQ,sale 15 min antes,2764,-0.0213
+NOCHE_NQ,entra 30 min después,2761,-0.0151
+NOCHE_NQ,sale 30 min antes,2763,-0.0222
+NOCHE_NQ,entra 60 min después,2759,-0.0165
+NOCHE_NQ,sale 60 min antes,2764,-0.0266
+NOCHE_NQ,con stop de 1.0,2765,-0.0213
+NOCHE_NQ,con stop de 1.5,2765,-0.0142

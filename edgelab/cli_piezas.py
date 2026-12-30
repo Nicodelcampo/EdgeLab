@@ -10,7 +10,7 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "donde", "en-cuenta", "trasladar")
+COMANDOS = ("piezas", "armar", "revisar", "estrategias", "paridad", "filtros", "filtro-indice", "aporte", "exige", "donde", "en-cuenta", "trasladar", "vecinas")
 
 
 def registrar(sub: Any) -> None:
@@ -28,6 +28,7 @@ def registrar(sub: Any) -> None:
     p = sub.add_parser("filtros", help="Prueba los indicadores (zonas, perfil, volumen, delta) como filtro de una estrategia ya auditada, contra el azar y contra zonas falsas. Sólo DESC."); p.add_argument("ids", nargs="+"); p.add_argument("--filas", type=int, default=10)
     p = sub.add_parser("filtro-indice", help="Pasa el filtro INDICE_DEBIL (no operar con el índice fuerte) por todas las estrategias de índices del repo: a cuáles les sirve, cuáles rescata y qué cambia en las ganadoras. Sólo DESC, 4 minutos."); p.add_argument("--destino", required=True)
     p = sub.add_parser("aporte", help="¿Una idea suma una apuesta o es más de lo mismo? Junta todas las variantes de un lote (o una estrategia) y las compara con las familias que ya hay (config/familias_razon.json). Sólo DESC."); p.add_argument("que", nargs="+", help="lote explorado o estrategia")
+    p = sub.add_parser("vecinas", help="¿Cuánto prueban las variantes vecinas de una regla? Las arma solas (un número por vez), dice a cuántas pruebas distintas equivalen y qué tan seguido el azar da lo mismo. Sólo DESC."); p.add_argument("que", help="estrategia de config/estrategias.json, o lote de docs/research con FICHAS.json"); p.add_argument("--ficha", help="si es un lote: el id de la ficha")
     p = sub.add_parser("exige", help="ANTES de correr: cuánto tendría que ganar la idea para servir en una cuenta prop, sola o al lado de ORB_NQ, con el costo de hoy. Si dice EN VANO, no se corre."); p.add_argument("--dias-mes", type=float, required=True); p.add_argument("--mercado", nargs="+", default=[]); p.add_argument("--ventana", help="hora NY de entrada y salida de la regla, 13:32-14:28; obligatoria salvo con --desvio"); p.add_argument("--desvio", type=float, help="desvío en dólares de un contrato por día operado; si falta, sale de mercado y ventana"); p.add_argument("--familia", default="sin_motivo", help="sin_motivo (lo normal si no se dice nada: conserva 5 %%), rupturas, caida_en_indices, opciones, fed, calendario, metales_y_oro, energia, yen, zonas_y_niveles u otra (hay alguien obligado a operar, pero no es ninguna de esas): cuánto conservó afuera (config/conservacion.json)")
     p = sub.add_parser("donde", help="ANTES de pensar una idea: en qué mercado, horario y frecuencia una regla puede servir al lado de ORB_NQ, y cuánto tendría que acertar. No mira ganancias."); p.add_argument("--mercado", nargs="+", default=None); p.add_argument("--dias-mes", nargs="+", type=float, default=[8]); p.add_argument("--familia", default="otra", help="como en exige"); p.add_argument("--csv", help="deja la tabla entera acá")
     p = sub.add_parser("trasladar", help="Lleva las fichas de un lote a otros mercados adaptando reloj, umbrales, tamaño, lado, contrato y costo, y avisa si alguna quedó mal trasladada. Sólo DESC."); p.add_argument("lote", help="carpeta de docs/research con FICHAS.json"); p.add_argument("--mercados", nargs="+", default=None); p.add_argument("--origen", default="NQ"); p.add_argument("--ids", nargs="+", default=None)
@@ -142,6 +143,18 @@ def _filtros(ids: list[str], filas: int) -> int:
     return 0
 
 
+def _vecinas(que: str, ficha: str | None) -> int:
+    from edgelab.sdk import estrategias as E, fichas as F, vecinas as V
+    C = E.catalogo(); f = C[que]["ficha"] if que in C else None
+    if f is None:
+        g = ROOT / "docs" / "research" / que / "FICHAS.json"; L = {x["id"]: x for x in F.expandir(json.loads(g.read_text(encoding="utf-8")))} if g.exists() else {}
+        if ficha not in L: print(f"no existe {que}{' / ' + ficha if ficha else ''}; {'fichas: ' + ', '.join(L) if L else 'estrategias: ' + ', '.join(C)}"); return 1
+        f = L[ficha]
+    try: r, T = V.medir(f, int(C.get(que, {}).get("desde", 0)), 3)
+    except ValueError as x: print(x); return 1
+    print(T.round(3).to_string()); print(f"\n{r['vecinas']} vecinas, ganan {r['ganan']:.0%}, y equivalen a {r['pruebas_distintas']:.1f} pruebas. Sin ventaja ganarían todas en {r['azar_todas_ganan']:.0%} de los casos.\nregla {r['neto']:+.3f}, promedio de vecinas {r['promedio_vecinas']:+.3f}; p de la familia {r['p_familia']:.3f} (no cuenta cómo se eligió la regla)"); return 0
+
+
 def _aporte(ques: list[str]) -> int:
     from edgelab.sdk import aporte as A
     for q in ques:
@@ -196,4 +209,4 @@ def _en_cuenta(destino: str, referencia: bool, ops: str | None) -> int:
 
 
 def despachar(args: argparse.Namespace) -> int:
-    return {"piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]()
+    return {"vecinas": lambda: _vecinas(args.que, args.ficha), "piezas": lambda: _piezas(args.texto), "armar": lambda: _armar(args), "revisar": lambda: _revisar(args.mercados, args.senal), "estrategias": lambda: _estrategias(args), "paridad": lambda: _paridad(args), "filtros": lambda: _filtros(args.ids, args.filas), "filtro-indice": lambda: _filtro_indice(args.destino), "aporte": lambda: _aporte(args.que), "donde": lambda: _donde(args.mercado, args.dias_mes, args.familia, args.csv), "exige": lambda: _exige(args.dias_mes, args.mercado, args.ventana, args.desvio, args.familia), "trasladar": lambda: _trasladar(args), "en-cuenta": lambda: _en_cuenta(args.destino, args.referencia, args.ops)}[args.cmd]()

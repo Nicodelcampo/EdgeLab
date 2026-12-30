@@ -28,3 +28,14 @@ def test_pocos_dias_no_se_juzga():
 def test_armar_nunca_adelanta_la_entrada_y_cambia_de_a_una_cosa():
     f = dict(senal="DEVUELVE", mercados=["NQ"], ventana=["09:31", "15:55"], stop_atr=.5); A = V.armar(f); assert next(iter(A)) == "la regla" and len(A) > 8
     for n, x in A.items(): assert x["ventana"][0] >= "09:31" and x["ventana"][1] <= "15:55" and sum(x.get(k) != f.get(k) for k in ("ventana", "stop_atr", "parametros")) == (n != "la regla")
+
+
+def test_con_disparador_no_corre_la_entrada_ni_cambia_el_rango():
+    """El rango de una ruptura se cuenta desde la entrada: correrla dejaba el rango vacío y cortaba la corrida."""
+    A = V.armar(dict(senal="CONTEXTO_RUPTURA", mercados=["NQ"], ventana=["09:30", "15:55"], unidad="sesion20", stop_atr=.15, entrada=dict(disparador="ruptura_rango", disparos=2, parametros=dict(rangos=15, vela=15, salida_vwap=2, antes=30))))
+    assert len(A) > 5 and all(x["ventana"][0] == "09:30" and x["entrada"]["parametros"]["rangos"] == 15 for x in A.values())
+
+
+def test_el_comando_avisa_si_no_existe(capsys):
+    from edgelab import cli_piezas as C
+    assert C._vecinas("NO_EXISTE", None) == 1 and "ORB_NQ" in capsys.readouterr().out

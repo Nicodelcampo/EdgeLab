@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Oro de las 03:01 leído una vez en REP y HOLDOUT: 360 operaciones, −0,025 rangos netos, en contra. Familia cerrada.",
-  "sigue": "Volver a medir con pruebas_distintas las pistas vivas que se apoyan en vecinas, antes de pedir otra lectura.",
-  "tras_factor": "F-VECINAS-NO-SON-CONFIRMACIONES"
+  "que": "Vecinas revisadas: en 20 reglas ya leídas equivalen a 1,1 pruebas y no anticipan qué aguanta afuera. ID08, Fed 14:45 y noche del Nasdaq pasan a seguimiento.",
+  "sigue": "Repasar las pistas vivas intradía sin leer ordenadas por cuánto ganan netas en DESC, no por sus vecinas.",
+  "tras_factor": "F-NOCHE-NQ-DEPENDE-DEL-COSTO"
  },
  "mejoras": [
   {
@@ -184,6 +184,10 @@
   {
    "fecha": "2026-12-30",
    "que": "causa.pruebas_distintas y causa.lados_barajados: cuántas confirmaciones reales dan las vecinas (nueve horas del oro eran 1,9) y placebo que rechaza vacíos."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "python -m edgelab vecinas ID: arma las vecinas de cualquier regla y dice cuánto prueban de verdad."
   }
  ],
  "carpetas_de_lectura": [
