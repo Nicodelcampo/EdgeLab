@@ -9,7 +9,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 |---|---|
 | `python -m edgelab inicio [--dias DIAS]` | Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas. |
 | `python -m edgelab contexto` | Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas. |
-| `python -m edgelab datos palabras [palabras ...]` | ¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas. |
+| `python -m edgelab datos [--revisar] [palabras ...]` | ¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas. |
 | `python -m edgelab anotar [--en-curso EN_CURSO] [--sigue SIGUE] [--mejora MEJORA] [--decision DECISION] [--gastada GASTADA]` | Deja en el repo en qué se está, una decisión de Nico o una lectura gastada. |
 | `python -m edgelab buscar [--familia FAMILIA] [--largo] idea` | Una página para plantear bien una idea: lo más parecido ya medido, fichas, piezas, código y ramas abiertas. |
 | `python -m edgelab puerta [--modulo MODULO] camp_id` | Puerta previa a una corrida: estado, memoria, pre-registro y conteo. |
@@ -28,7 +28,7 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab explorar [--sin-competir] [--todo] lote` | Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. Con tres ideas intradía o más, antes compiten. |
 | `python -m edgelab piezas [texto ...]` | Señales, disparadores y sus parámetros de fábrica: lo que ya existe para armar una corrida. |
 | `python -m edgelab armar --senal NOMBRE[:param=valor,…] [NOMBRE[:param=valor,…] ...] --ventana HH:MM-HH:MM [HH:MM-HH:MM ...] [--mercados MERCADOS [MERCADOS ...]] [--entrada mercado/DISPARADOR[:param=valor,…]/limite:0.25 [mercado/DISPARADOR[:param=valor,…]/limite:0.25 ...]] [--disparos DISPAROS] [--stop STOP [STOP ...]] [--objetivo OBJETIVO [OBJETIVO ...]] [--unidad UNIDAD] [--salida-dias tope=5,ibs=0.5,rango=dia] [--contrato {micro,mini}] [--costo {fijo,hora}] [--invertir] [--filtro [!]NOMBRE[:param=valor,…] [[!]NOMBRE[:param=valor,…] ...]] [--pregunta PREGUNTA] [--motivo MOTIVO] [--sin-competir] [--correr] lote` | Arma una corrida eligiendo piezas, sin escribir código: deja docs/research/<lote>/FICHAS.json y con --correr la mide en DESC. |
-| `python -m edgelab competir [--quedan QUEDAN] lote` | ANTES de medir: hace competir las ideas de un lote y deja la mejor versión de las que ganan, sin mirar ganancias. Después se corre `explorar`. |
+| `python -m edgelab competir [--quedan QUEDAN] lote` | ANTES de medir: separa las ideas que no se pueden medir o usar y agrega a las demás su versión más barata, sin mirar ganancias. Después se corre `explorar`. |
 | `python -m edgelab revisar [--mercados MERCADOS [MERCADOS ...]] [--senal SENAL [SENAL ...]]` | Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas. |
 | `python -m edgelab estrategias [--write] [--lista] [ids ...]` | Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8. |
 | `python -m edgelab paridad [--ticks TICKS] [--minutos MINUTOS] id archivo` | Compara las operaciones que hizo NT8 con las de referencia de una estrategia. |

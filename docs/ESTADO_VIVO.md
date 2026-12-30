@@ -11,7 +11,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Contador global: `997` campanas / `538,668,476` pruebas registradas
 - Edges promovidos: `ninguno` (`EDGES_DISCOVERED.md`)
 - Enmiendas firmadas (`docs/incidents/`): HOLDOUT-A3, HOLDOUT-A4, HOLDOUT-A5, LECTURA-A1, HOLDOUT-A6, HOLDOUT-A7, MDE-A1, BOLETA-VIVA; lectura de resultados: LECTURA-A1 (Pregunta 1 y 2)
-- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K75: 0 afectadas; K76: 0 afectadas; K77: 0 afectadas; K78: 0 afectadas; K79: 0 afectadas; K80: 0 afectadas; K81: 0 afectadas; K82: 0 afectadas; K83: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
+- Errores con resultados afectados (`config/errores_afectados.json`, `tools/grafo_integridad.py`): K68: 4 afectadas; K69: 5 afectadas; K70: 2 afectadas; K71: 5 afectadas; K72: 0 afectadas; K73: 8 afectadas; K74: 0 afectadas; K75: 0 afectadas; K76: 0 afectadas; K77: 0 afectadas; K78: 0 afectadas; K79: 0 afectadas; K80: 0 afectadas; K81: 0 afectadas; K82: 0 afectadas; K83: 0 afectadas; K84: 0 afectadas; K66 (financiación de ETF) remedido en `k66_remedicion_20261130`
 
 ## 2. Guardas y Leyes Empiricas Activas
 - Costos canonicos unicos: `edgelab/costos.py` (`config/costos/costos_canonicos.json`); prohibido tablas ad-hoc
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 131 | Palancas (`PALANCA_DE_DISENO`): 164
+- Pistas vivas (`PISTA_VIVA`): 131 | Palancas (`PALANCA_DE_DISENO`): 166
   - `F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO` (2026-12-30): PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
@@ -33,9 +33,10 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (405 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (406 vigentes en FACTORES.jsonl)
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA` (2026-12-30): Prima por vender protección del S&P todos los meses (índice PUT de CBOE)
+- `F-UN-MERCADO-ARRASTRA-A-OTRO-NO` (2026-12-30): Seguir en un futuro lo que ya hicieron otros (Asia a Europa, cobre a Russell,…
 - `F-ROTACION-NASDAQ-DOW-RUSSELL-NO` (2026-12-30): Seguir al Dow o al Russell cuando a las 10:30 van al revés que el Nasdaq
 - `F-RETROCESO-EN-TENDENCIA-SE-APAGO` (2026-12-30): Comprar bonos, materias primas o divisas en tendencia de seis meses después d…
 - `F-REGLAS-POCO-TRABAJADAS-ENTRADA-Y-SALIDA-NO-MEJORAN` (2026-12-30): Diez reglas intradía poco trabajadas (cierre que se devuelve, sobreventa, ene…
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-IBS-LIMITE-NO-AGREGA` (2026-12-30): Entrar en la compra de IBS con orden límite 0,25 rangos debajo de la apertura…
 - `F-GOLPE-DE-APERTURAS-Y-FIJACIONES-NO` (2026-12-30): Ir en contra de un golpe de 0,15 rangos tras las aperturas y fijaciones de pr…
 - `F-FLUJOS-ANUNCIADOS-INDICES-NO-PAGAN` (2026-12-30): Flujos conocidos antes en índices: vender el día o la semana de salidas a bol…
-- `F-DATOS-CHINOS-NO-DICEN-LA-DIRECCION-DEL-ORO` (2026-12-30): Prima china de la mañana y de ayer, yuan, interés abierto y volumen de los fu…
-- Ver lista completa `NO_REPETIR` (405) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (406) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

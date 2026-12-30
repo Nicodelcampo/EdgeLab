@@ -241,12 +241,20 @@ def cmd_sinapsis(forzar: bool) -> int:
     print(SI.texto(SI.actualizar(ROOT, forzar), ROOT)); return 0
 
 
+def _datos(revisar: bool) -> int:
+    """La lista entera de datos con su salud. Con `revisar`, vuelve a controlar los futuros y las series y deja la fecha en config/salud_datos.json."""
+    from edgelab.research import panorama as PA
+    from edgelab.sdk import salud_datos as SD
+    if revisar: R = SD.revisar(); SD.guardar(R); print(SD.texto(R)); return int(any(x["fallas"] for x in R["futuros"] + R["series"]))
+    print(PA.lista_de_datos()); print("\n" + SD.texto(json.loads(SD.RUTA.read_text(encoding="utf-8")))); return 0
+
+
 def cmd_explorar(lote: str, todo: bool = False, compite: bool = True) -> int:
     from edgelab.sdk import competencia as CO, fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
     if compite and CO.toca(d):
-        T = CO.correr(d, procesos=F.procesos_posibles()); print(CO.tabla(T) + "\n\nPrimero compitieron (lo propuesto quedó en PROPUESTAS.json; `--sin-competir` mide todo). Se miden las que pasan.\n")
+        T = CO.correr(d, procesos=F.procesos_posibles()); print(CO.tabla(T) + "\n\nSe miden todas las sanas, como vinieron y retocadas (`_R`); lo propuesto quedó en PROPUESTAS.json. `--sin-competir` no toca nada.\n")
         if not T.pasa.any(): print("Ninguna vale la corrida: no se midió nada."); return 1
     r = F.explorar(d, dt.date.today().isoformat(), procesos=F.procesos_posibles(), tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
@@ -345,7 +353,7 @@ def construir_parser() -> argparse.ArgumentParser:
     p_ini.add_argument("--dias", type=int, default=60)
 
     sub.add_parser("contexto", help="Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas.")
-    p_dat = sub.add_parser("datos", help="¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas."); p_dat.add_argument("palabras", nargs="+")
+    p_dat = sub.add_parser("datos", help="¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas."); p_dat.add_argument("palabras", nargs="*", help="sin palabras: la lista entera, con el lector de cada uno y su último control"); p_dat.add_argument("--revisar", action="store_true", help="revisa velas, reloj, cambio de contrato y huecos (un minuto) y anota la fecha")
     p_ano = sub.add_parser("anotar", help="Deja en el repo en qué se está, una decisión de Nico o una lectura gastada.")
     for o in ("--en-curso", "--sigue", "--mejora", "--decision", "--gastada"): p_ano.add_argument(o)
 
@@ -476,6 +484,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd in ("contexto", "datos", "anotar"):
         from edgelab.research import contexto_agentes as CA
         if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.mejora, args.decision, args.gastada); print("anotado en config/contexto_agentes.json"); return 0
+        if args.cmd == "datos" and (args.revisar or not args.palabras): return _datos(args.revisar)
         print(CA.datos(args.palabras) if args.cmd == "datos" else CA.resumen()); return 0
     if args.cmd == "buscar":
         return cmd_buscar(args.idea, args.familia, args.largo)

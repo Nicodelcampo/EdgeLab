@@ -267,3 +267,10 @@ def test_fechas_y_minutos_rapidos_dan_lo_mismo_que_el_catalogo():
     from edgelab.sdk import datos as D
     i = pd.date_range("2019-12-28 16:03", periods=60_000, freq="7min"); i = i[np.random.default_rng(1).random(len(i)) < .7]
     for x in (i, i.as_unit("us"), i[::-1], i[:1], i[:0]): assert np.array_equal(D.fechas_rapidas(x), C.fecha_operativa(x)) and np.array_equal(D.minuto_del_dia(x), x.hour * 60 + x.minute)
+
+
+def test_tanteo_no_corta_una_idea_por_otra_con_la_misma_senal(monkeypatch):
+    """El error: 24 ideas distintas armadas con la misma pieza caían juntas si la primera no cubría el costo."""
+    from edgelab.sdk import fichas as F
+    L = [dict(id=i, senal="MOVIO", ventana=["10:00", "11:30"], mercados=["NQ"], motivo=m) for i, m in (("a", "refugio"), ("b", "inflación"), ("b2", "inflación"))]; monkeypatch.setattr(F, "cobertura", lambda o: 0.); monkeypatch.setattr(F, "operaciones", lambda fs, *a: {f["id"]: None for f in fs})
+    assert [f["id"] for f in F.tantear(L)[0]] == ["a", "b"]

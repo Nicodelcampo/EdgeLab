@@ -15,6 +15,8 @@ Piezas que se agregan sólo si hacen falta:
 - "filtro": {"senal": "MIEDO", "parametros"?: {}, "no"?: true}: sólo se opera si esa otra señal está activa (o, con "no", si no lo está). Prende o apaga el día;
   el lado lo sigue dando la señal. Los días que el filtro saca quedan como NADA; si el filtro no tiene dato, el día no se mide.
 - "invertir": true opera al revés del lado que da la señal.
+- "noticias": "evitar" no opera los días en que la hora prevista de entrar o salir cae de un minuto antes a cinco después de un dato de EE. UU.; "afuera", los días con un dato mientras
+  estaría abierta (`edgelab.sdk.noticias_en_regla`).
 - "espera": minutos de demora al entrar. Es una prueba de robustez, no un parámetro para elegir.
 
 EXPLORAR (`explorar`): sólo DESC, muchas fichas por corrida, sin pre-registro. CONFIRMAR (`confirmar`): las mismas fichas por `regla_fija.correr`.
@@ -39,15 +41,16 @@ import pandas as pd
 
 from edgelab import costos
 from edgelab.sdk import disparadores as DI
+from edgelab.sdk import noticias_en_regla as NE
 from edgelab.sdk import regla_fija as RF
 from edgelab.sdk.senales import M0, MICRO, SENALES, Mercado, ancho_sesion, cargar_con_pasado, ibs_al, media_previa, minuto, minuto_en_zona, movimiento_implicito
 from edgelab.sdk.stats import bh_fdr, bootstrap_p_mensual, sharpe_ic90_bloques
 
 ROOT = Path(__file__).resolve().parents[2]
 CAMPOS = {"id", "senal", "parametros", "mercados", "ventana", "entrada", "stop_atr", "objetivo_r", "condicion", "unidad", "salida", "tolerancia", "relleno", "empalme",
-          "salida_dias", "costo", "contrato", "zona", "espera", "invertir", "filtro", "motivo"}          # `motivo`: quién está obligado a operar; no cambia lo que se mide
+          "salida_dias", "costo", "contrato", "zona", "espera", "invertir", "filtro", "noticias", "motivo"}          # `motivo`: quién está obligado a operar; no cambia lo que se mide
 DEFECTO = dict(parametros={}, entrada=None, stop_atr=None, objetivo_r=None, condicion=None, unidad="atr20", salida="apertura", tolerancia=15, relleno="conservador", empalme="excluye")
-NUEVOS = dict(salida_dias=None, costo="fijo", contrato="micro", zona=None, espera=0, invertir=False, filtro=None)          # si valen esto no entran en la huella: las viejas no cambian
+NUEVOS = dict(salida_dias=None, costo="fijo", contrato="micro", zona=None, espera=0, invertir=False, filtro=None, noticias=None)          # si valen esto no entran en la huella: las viejas no cambian
 UNIDADES = ("atr20", "iv", "sd120", "tr20", "sesion20")
 
 
@@ -56,6 +59,7 @@ def completar(f: dict[str, Any]) -> dict[str, Any]:
     s = SENALES[f["senal"]]; x = {**DEFECTO, **NUEVOS, "mercados": list(s.mercados), **f}; a, b = (minuto(h) for h in x["ventana"])
     if x["unidad"] not in UNIDADES: raise ValueError(f"{x['id']}: unidad desconocida {x['unidad']}")
     if x["costo"] not in ("fijo", "hora") or not (x["contrato"] in ("micro", "mini") or isinstance(x["contrato"], dict)) or int(x["espera"]) < 0: raise ValueError(f"{x['id']}: costo, contrato o espera desconocidos")
+    if x["noticias"] not in NE.MODOS or (x["noticias"] and (x["salida_dias"] or x["zona"])): raise ValueError(f"{x['id']}: noticias es evitar o afuera, y no va con salida_dias ni zona")
     if x["filtro"]:
         if not isinstance(x["filtro"], dict) or set(x["filtro"]) - {"senal", "parametros", "no"} or x["filtro"].get("senal") not in SENALES: raise ValueError(f"{x['id']}: filtro lleva senal (que exista), parametros y no")
         fs = SENALES[x["filtro"]["senal"]]; tope_f = s.minuto_conocida(x["parametros"]) if x["salida_dias"] or x["zona"] else a          # cruzando días o en otro huso, tiene que saberse no más tarde que la señal
@@ -151,8 +155,10 @@ def _filtrar(M: Mercado, q: dict[str, np.ndarray], filtro: dict[str, Any] | None
 def operar(M: Mercado, f: dict[str, Any], unidad: np.ndarray | None = None, detalle: bool = False) -> pd.DataFrame:
     """Operaciones de una ficha (ver `_operar`). Si `M` trae otros bloques como pasado, devuelve sólo las de los bloques pedidos; la que cruza días tiene que
     entrar, conocer su señal y salir en el mismo bloque."""
+    f = completar(f)
+    if f["noticias"]: D = operar(M, {**f, "noticias": None}, unidad, detalle); return D[~NE.saltea(f, D.fecha)].reset_index(drop=True)
     if M.pide is None: return _operar(M, f, unidad, detalle)
-    f = completar(f); varios = bool(f["salida_dias"]); D = _operar(M, f, unidad, detalle or varios); b = pd.Series(M.bloque, index=M.ses); q = D.bloque.isin(M.pide).to_numpy() & (b.reindex(D.fecha).to_numpy() == D.bloque.to_numpy())
+    varios = bool(f["salida_dias"]); D = _operar(M, f, unidad, detalle or varios); b = pd.Series(M.bloque, index=M.ses); q = D.bloque.isin(M.pide).to_numpy() & (b.reindex(D.fecha).to_numpy() == D.bloque.to_numpy())
     if varios: q &= b.reindex(D.fecha_sal).to_numpy() == D.bloque.to_numpy()
     D = D[q].reset_index(drop=True); return D if detalle or not varios else D.iloc[:, :12]
 
@@ -386,13 +392,13 @@ def grupo(f: dict[str, Any]) -> str:
 
 
 def tantear(F: list[dict[str, Any]], procesos: int = 1, piso: float = 1.0) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Mide primero UNA ficha por señal y ventana. Si en años pares su bruto no cubre el costo, no corre las demás de ese grupo: (fichas que siguen, grupos con su nota).
+    """Mide primero UNA ficha por señal, ventana y motivo (con otro motivo es otra idea y no paga por la primera). Si en años pares su bruto no cubre el costo, no corre las demás de ese grupo: (fichas que siguen, grupos con su nota).
     Medido el 2026-12-26 sobre 446 reglas: corre el 35 % de las variantes, conserva el 78 % de las que sobreviven en los otros años y duplica la tasa de acierto (`tasa_de_descubrimiento_20261226`)."""
-    G: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    for f in F: G.setdefault((grupo(f), str(f.get("ventana"))), []).append(f)
+    G: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for f in F: G.setdefault((grupo(f), str(f.get("ventana")), str(f.get("motivo") or "").strip()), []).append(f)
     if all(len(v) < 2 for v in G.values()): return F, []
     O = operaciones([v[0] for v in G.values()], ("DESC",), procesos, falta := {}); sigue, nota = [], []
-    for (s, w), v in G.items():
+    for (s, w, _), v in G.items():
         if v[0]["id"] in falta: sigue += v; continue          # no se pudo medir la base: decide `explorar`, que la nombra
         c = cobertura(O[v[0]["id"]]); pasa = not c <= piso; sigue += v if pasa else v[:1]          # sin casos suficientes no se corta: no hay con qué
         nota.append(dict(senal=s, ventana=w, base=v[0]["id"], bruto_sobre_costo=None if np.isnan(c) else round(c, 2), sigue=pasa, variantes=len(v), sin_correr=0 if pasa else len(v) - 1))
@@ -411,10 +417,12 @@ def explorar(carpeta: Path, fecha: str, indice: Path | None = None, procesos: in
     for k, q in zip(con, q): X[k]["q"] = round(float(q), 4)
     for k, v in O.items():
         if len(v) and (t := aviso(por_dia(v, "bruto"))): X[k]["ya_leida"] = t
+    for f in F:
+        o = O[f["id"]]; o = o[o.clase == "EVENTO"]; X[f["id"]]["noticias"] = NE.pisa(completar(f), o.fecha.unique(), tuple(_contrato(m, completar(f)) for m in sorted(o.mercado.unique())))
     H = {f["id"]: huella(f) for f in F}; antes = {k: ya[h]["lote"] for k, h in H.items() if h in ya and ya[h]["lote"] != carpeta.name}
     R = dict(lote=carpeta.name, pregunta=lote.get("pregunta", ""), bloque="DESC", variantes=len(F), sin_datos=faltan, tanteo=T, ya_medidas=antes, operaciones_guardadas=guardar_operaciones(O, carpeta / "OPS_DESC.csv.gz"), fichas={f["id"]: {**f, "huella": H[f["id"]]} for f in F}, medidas=X)
     (carpeta / "MEDIDAS.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "".join(f"- Sin medir por falta de datos: {k} ({v}).\n" for k, v in faltan.items()) + "\n" + _tabla(X.items()) + "\n" + "".join(f"\n- `{k}`: {x['ya_leida']}." for k, x in X.items() if "ya_leida" in x) + "\n", encoding="utf-8", newline="\n")
+    (carpeta / "TABLA.md").write_text(f"Estado: GENERADO (python -m edgelab explorar {carpeta.name})\n\n{len(F)} variantes, sólo DESC, en R por operación; nada de esto está confirmado.\n\n" + "".join(f"- Cortada en el tanteo: {t['senal']} {t['ventana']}, el bruto cubre {t['bruto_sobre_costo']} veces el costo en años pares; {t['sin_correr']} variantes sin correr.\n" for t in T if t["sin_correr"]) + "".join(f"- Sin medir por falta de datos: {k} ({v}).\n" for k, v in faltan.items()) + "\n" + _tabla(X.items()) + "\n" + "".join(f"\n- `{k}`: {x['ya_leida']}." for k, x in X.items() if "ya_leida" in x) + "".join(f"\n- `{k}`: {t}." for k, x in X.items() if (t := NE.frase(x["noticias"]))) + "\n", encoding="utf-8", newline="\n")
     p = Path(indice or ROOT / "docs" / "research" / "FICHAS_MEDIDAS.jsonl"); L = [x for x in ya.values() if x["lote"] != carpeta.name]
     L += [dict(huella=H[f["id"]], lote=carpeta.name, fecha=fecha, rango="historial_completo", id=f["id"], senal=f["senal"], ventana=f["ventana"], **{k: X[f["id"]].get(k) for k in ("ops", "neto", "sharpe", "p", "p_placebo")}) for f in F if H[f["id"]] not in {x["huella"] for x in L}]
     p.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in L), encoding="utf-8", newline="\n"); return R

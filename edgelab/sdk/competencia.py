@@ -1,8 +1,8 @@
-"""Entre lo que se propone y lo que se mide: las ideas compiten y de cada una queda su mejor versión, SIN mirar cuánto ganan.
+"""Entre lo que se propone y lo que se mide: de cada idea se arma la versión que más barata sale y se separa lo que NO se puede medir o usar, SIN mirar cuánto ganan.
 
-El agente escribe ideas con su motivo (muchas, sin pulir) y esto hace el resto: arma versiones, descarta lo que no puede servir o ya se leyó, y ordena por el único
-criterio que aguantó en los dos juegos de años y en las dos épocas (`docs/research/competencia_de_ideas_20261230`, 423 fichas, 46 señales): costo chico contra lo que se mueve la
-posición, que también elige mercado y hora de salida. Elegir la que más ganó no conserva, así que acá no se calcula ni se muestra ninguna ganancia: sólo días, desvío y costo."""
+No descarta por perder: con 24 ideas nuevas (`docs/research/tanda_acuerdos_20261230`) el orden por costo contra movimiento acertó lo mismo que el azar (−0,02) y el tercio elegido dio peor que
+el resto, aunque en 423 fichas viejas había ordenado bien (0,40). Medir es barato y descartar mal es caro: pasan todas las sanas, tal como vinieron y con su versión retocada al lado. Quedan
+afuera sólo las que tampoco se medían antes: sin motivo, sin datos, con menos de `MIN_DIAS` días o en vano para la cuenta. Las repetidas y las que se parecen a una ya leída pasan con aviso."""
 # K68: excluye — lo hace el motor de fichas.
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def _parecido(a: pd.Series, b: pd.Series) -> float:
 
 
 def competir(fichas: list[dict[str, Any]], quedan: int | None = None, procesos: int = 1, indice: Path | None = None) -> pd.DataFrame:
-    """Una fila por idea, de mejor a peor: su mejor versión (`ficha`), días por mes, costo sobre movimiento, bruto pedido y si `pasa` o por qué no. `quedan`: cuántas pasan; sin él, un tercio de las que llegan sanas (de una a cinco)."""
+    """Una fila por idea, de mejor a peor: su mejor versión (`ficha`), días por mes, costo sobre movimiento, bruto pedido y si `pasa` o por qué no. `quedan`: tope a mano; sin él pasan todas las sanas. `aviso`: a qué se parece."""
     from edgelab.sdk.ya_leidas import MISMA, comparar
     V: dict[str, list[dict[str, Any]]] = {}; ya = F.medidas(indice); vistas = {}; malas = []
     for f in fichas:
@@ -84,19 +84,19 @@ def competir(fichas: list[dict[str, Any]], quedan: int | None = None, procesos: 
             if mejor is None or not vano: mejor = (vano, p, f, w, fam, dm, e)
             if not vano: break
         if mejor is None: q.append({**r, "porque": faltan.get(base["id"], "") and "falta el dato acá" or ("cruza días: no se juzga en la cuenta" if base.get("salida_dias") else f"opera menos de {MIN_DIAS} días desde 2018")}); continue
-        vano, p, f, o, fam, dm, e = mejor; S[base["id"]] = _serie(o); m = comparar(S[base["id"]], k=1); r |= dict(ficha=f, dias_mes=round(dm, 1), se_mueve_usd=round(p["desvio"]), costo_usd=round(p["costo"], 2), costo_mov=p["costo_mov"], familia=fam, bruto_pedido=e["al_lado"]["bruto_desc"])
+        vano, p, f, o, fam, dm, e = mejor; S[base["id"]] = _serie(o); m = comparar(S[base["id"]], k=1); r |= dict(ficha=f, dias_mes=round(dm, 1), se_mueve_usd=round(p["desvio"]), costo_usd=round(p["costo"], 2), costo_mov=p["costo_mov"], familia=fam, tipo_conservo=conserva[fam], bruto_pedido=e["al_lado"]["bruto_desc"])
         if not r["motivo"]: r["porque"] = "sin motivo escrito"
         elif F.huella(f) in ya: r["porque"] = f"ya medida en {ya[F.huella(f)]['lote']}"
-        elif m and m[0][1] >= MISMA: r["porque"] = f"es una apuesta ya leída: {m[0][0].split('|')[-1]} ({m[0][1]:.2f})"
         elif vano: r["porque"] = f"en vano: pide {e['al_lado']['bruto_desc']:.0f} USD brutos por día"
+        if m and m[0][1] >= MISMA: r["aviso"] = f"se parece a {m[0][0].split('|')[-1]}, ya leída ({m[0][1]:.2f})"
         q.append(r)
-    T = pd.DataFrame(q).assign(orden=lambda t: t.get("costo_mov", pd.Series(np.nan, t.index)).fillna(9.)).sort_values("orden", ignore_index=True); T["pasa"] = False; T["parecida_a"] = ""; sanas = T.porque == ""; tope = quedan or int(np.clip(-(-int(sanas.sum()) // 3), 1, 5)); entran: list[str] = []
+    T = pd.DataFrame(q).assign(orden=lambda t: t.get("costo_mov", pd.Series(np.nan, t.index)).fillna(9.)).sort_values("orden", ignore_index=True); T["pasa"] = False; sanas = T.porque == ""; T["aviso"] = T["aviso"].fillna("") if "aviso" in T else ""; entran: list[str] = []
     for i in T.index[sanas]:
         k = T.id[i]; igual = next((e for e in entran if _parecido(S[k], S[e]) >= REPETIDA), None)
-        if igual: T.loc[i, "porque"] = f"misma apuesta que {igual}, que cuesta menos"
-        elif len(entran) < tope: entran.append(k); T.loc[i, "pasa"] = True
-        else: T.loc[i, "porque"] = "perdió: el costo le pesa más que a las que entraron"
-    return T.drop(columns=["orden", "parecida_a"])
+        if igual: T.loc[i, "aviso"] = "; ".join(x for x in (T.aviso[i], f"misma apuesta que {igual}") if x)
+        if quedan is None or len(entran) < quedan: entran.append(k); T.loc[i, "pasa"] = True
+        else: T.loc[i, "porque"] = f"fuera del tope de {quedan} pedido a mano"
+    return T.drop(columns=["orden"])
 
 
 def cambios(a: dict[str, Any], b: dict[str, Any]) -> str:
@@ -108,8 +108,16 @@ def cambios(a: dict[str, Any], b: dict[str, Any]) -> str:
 
 def tabla(T: pd.DataFrame) -> str:
     v = lambda x, f: "—" if x is None or (isinstance(x, float) and not np.isfinite(x)) else format(x, f); g = lambda k: T[k] if k in T else pd.Series(np.nan, T.index)
-    L = ["| Idea | Resultado | Mejor versión | Días/mes | Se mueve (USD) | Costo/movimiento | Bruto pedido (USD) |", "|---|---|---|---:|---:|---:|---:|"]
-    return "\n".join(L + [f"| {i} | {'**pasa**' if p else 'no: ' + w} | {cambios(a, b)} | {v(d, '.1f')} | {v(s, '.0f')} | {v(c, '.3f')} | {v(e, '.0f')} |" for i, p, w, a, b, d, s, c, e in zip(T.id, T.pasa, T.porque, T.propuesta, T.ficha, g("dias_mes"), g("se_mueve_usd"), g("costo_mov"), g("bruto_pedido"))])
+    L = ["| Idea | Resultado | Versión retocada | Días/mes | Se mueve (USD) | Costo/movimiento | Bruto pedido (USD) | Afuera, su tipo conservó |", "|---|---|---|---:|---:|---:|---:|---:|"]
+    return "\n".join(L + [f"| {i} | {('**se mide**' + (f' ({n})' if n else '')) if p else 'no: ' + w} | {cambios(a, b)} | {v(d, '.1f')} | {v(s, '.0f')} | {v(c, '.3f')} | {v(e, '.0f')} | {v(z, '.0%')} |" for i, p, n, w, a, b, d, s, c, e, z in zip(T.id, T.pasa, T.aviso, T.porque, T.propuesta, T.ficha, g("dias_mes"), g("se_mueve_usd"), g("costo_mov"), g("bruto_pedido"), g("tipo_conservo"))])
+
+
+def a_medir(T: pd.DataFrame) -> list[dict[str, Any]]:
+    """Las fichas que se miden: cada idea como vino y, si el retoque la cambió, también la versión retocada (`_R`)."""
+    r = []
+    for i, a, b, p in zip(T.id, T.propuesta, T.ficha, T.pasa):
+        if p: r += [{**a, "id": i}] + ([{**b, "id": f"{i}_R"}] if F.huella(a) != F.huella(b) else [])
+    return r
 
 
 def toca(carpeta: Path, minimo: int = 3) -> bool:
@@ -121,9 +129,9 @@ def toca(carpeta: Path, minimo: int = 3) -> bool:
 
 
 def correr(carpeta: Path, quedan: int | None = None, procesos: int = 1) -> pd.DataFrame:
-    """Compite el lote de `carpeta`: guarda lo propuesto en PROPUESTAS.json, la tabla en COMPETENCIA.md y deja en FICHAS.json sólo las ganadoras, ya mejoradas, listas para `explorar`."""
+    """Compite el lote de `carpeta`: guarda lo propuesto en PROPUESTAS.json, la tabla en COMPETENCIA.md y deja en FICHAS.json las que se miden (`a_medir`), listas para `explorar`."""
     pr, fi = carpeta / "PROPUESTAS.json", carpeta / "FICHAS.json"
     if (carpeta / "MEDIDAS.json").exists(): raise ValueError(f"{carpeta.name} ya se midió: competir después de ver el resultado no vale. Usar otro lote")
     lote = json.loads((pr if pr.exists() else fi).read_text(encoding="utf-8")); fs = F.expandir(lote); T = competir(fs, quedan, procesos); escribir = lambda p, d: p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    escribir(pr, lote); escribir(fi, dict(pregunta=lote.get("pregunta", ""), fichas=[{**f, "id": i} for i, f, p in zip(T.id, T.ficha, T.pasa) if p]))
-    (carpeta / "COMPETENCIA.md").write_text(f"Estado: GENERADO (python -m edgelab competir {carpeta.name})\n\n{len(T)} ideas, {int(T.versiones.sum())} versiones, {int(T.pasa.sum())} pasan. Sólo DESC; no se calculó ninguna ganancia: se eligió por días, costo y movimiento.\n\n{tabla(T)}\n\n" + "".join(f"- `{i}`: {m}\n" for i, m in zip(T.id, T.motivo) if m), encoding="utf-8", newline="\n"); return T
+    escribir(pr, lote); escribir(fi, dict(pregunta=lote.get("pregunta", ""), fichas=a_medir(T)))
+    (carpeta / "COMPETENCIA.md").write_text(f"Estado: GENERADO (python -m edgelab competir {carpeta.name})\n\n{len(T)} ideas, {int(T.versiones.sum())} versiones, {int(T.pasa.sum())} se miden. Sólo DESC; no se calculó ninguna ganancia.\n\n{tabla(T)}\n\n" + "".join(f"- `{i}`: {m}\n" for i, m in zip(T.id, T.motivo) if m), encoding="utf-8", newline="\n"); return T

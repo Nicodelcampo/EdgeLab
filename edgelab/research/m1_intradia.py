@@ -64,8 +64,8 @@ def leer_m1nt8(path) -> pd.DataFrame:
     D = pd.read_parquet(path)
     t = pd.DatetimeIndex(D.index if "datetime" not in D else D["datetime"]).astype("datetime64[ns]")
     ok = t.asi8 < HOLDOUT_APERTURA_UTC_NS; D, t = D[ok], t[ok]
-    t = enderezar_reloj(t); uno = ~t.duplicated(); D, t = D[uno], t[uno]
-    ny = t.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
+    t = enderezar_reloj(t); uno = ~t.duplicated() & (D[["open", "high", "low", "close"]].to_numpy(float) != 0).all(1); D, t = D[uno], t[uno]          # un cero exacto es una vela rota (NKD, 2024-01-20); el crudo negativo no
+    ny = t.tz_localize("UTC").tz_convert("America/New_York").tz_localize(None); habil = (ny + pd.Timedelta(hours=6)).dayofweek < 5; D, ny = D[habil], ny[habil]          # K84: 6J y NKD traen velas sueltas de sábado y domingo que armaban sesiones fantasma
     return pd.DataFrame(dict(o=D.open.to_numpy(float), h=D.high.to_numpy(float), l=D.low.to_numpy(float), c=D.close.to_numpy(float),
                              v=D.volume.to_numpy(float)), index=ny)
 

@@ -266,5 +266,16 @@
    "Ningún número cambia: el corte era después de guardar la medición"
   ],
   "resuelto": "2026-12-30: curadas saltea lo que no trae entrada y salida; tests/test_competencia.py la corre sobre la carpeta real y exige que estén todas las estrategias de un día"
+ },
+ "K84": {
+  "fecha": "2026-12-30",
+  "que": "Los M1 de 6J y NKD traen velas sueltas de sábado y domingo (unas 350 sesiones de una vela cada uno en DESC, 25 a 34 por año desde 2016): el lector armaba con ellas sesiones fantasma que achicaban el rango medio de 20 sesiones y eran el «ayer» del lunes. NKD trae además una vela con precio cero (2024-01-20)",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Rehechas en DESC las 18 fichas con operaciones en 6J o NKD: ninguna cambia de signo. YEN_PAGO baja de +0,184 a +0,161 R (t 3,8 a 3,7); la familia ID15 pierde fuerza en esos dos mercados (t 2,7 a 1,9) porque aparecen 43 días que antes faltaban",
+   "REP y HOLDOUT de YEN_PAGO, YEN_VOL y YEN_CHOQUE se leyeron con el dato viejo; no se releen"
+  ],
+  "resuelto": "2026-12-30: leer_m1nt8 descarta sesiones de fin de semana y precios en cero; `python -m edgelab datos --revisar` las busca; tests/test_salud_datos.py reproduce el error"
  }
 }

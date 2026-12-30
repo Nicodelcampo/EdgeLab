@@ -78,8 +78,17 @@ def permitidos(raiz: Path | None = None) -> list[dict]:
     return [d for d in _json(raiz or ROOT, "config/datasets_locales.json")["datasets"] if not d["corte_temporal"].startswith(">=")]
 
 
+def salud(raiz: Path | None = None) -> str:
+    """Una línea con el último control de los datos (`python -m edgelab datos --revisar`)."""
+    from edgelab.sdk.salud_datos import resumen
+    return resumen(_json(raiz or ROOT, "config/salud_datos.json"))
+
+
+def lista_de_datos(raiz: Path | None = None) -> str: return datos(raiz).split("\n## ")[0]
+
+
 def datos(raiz: Path | None = None) -> str:
-    raiz = raiz or ROOT; c = _json(raiz, "config/panorama.json"); L = ["## Datos: qué hay, para qué sirve y cómo se lee", "", "Antes de pedir o bajar algo: `python -m edgelab datos <palabra>`. Nada desde el 2026-10-01; al explorar, sólo DESC.", ""]
+    raiz = raiz or ROOT; c = _json(raiz, "config/panorama.json"); L = ["## Datos: qué hay, para qué sirve y cómo se lee", "", "Antes de pedir o bajar algo: `python -m edgelab datos <palabra>`. Nada desde el 2026-10-01; al explorar, sólo DESC.", "", salud(raiz) + " Cambio de contrato: el lector ya lo marca y las fichas lo excluyen; nunca comparar precios de dos sesiones sin `retorno16` o `cierre16_previo`. Noticias: `edgelab.noticias.cargar()` trae fecha y hora de cada dato de EE. UU. desde 2008; el libro está fino de un minuto antes a cinco después (Nasdaq, 2,5 veces el spread en el minuto del dato): `\"noticias\": \"evitar\"` o `\"afuera\"` en la ficha.", ""]
     for d in permitidos(raiz):
         lector = (d.get("lector_recomendado") or "").replace("edgelab.sdk.", "sdk."); k = (d.get("kaggle") or "").split("/")[-1]; L.append(f"- **{d['id']}** — {c['datos'][d['id']]}" + (f" Lector: `{lector}`." if lector.startswith("sdk.") else "") + (f" Kaggle: {k}." if k and d["ruta"].startswith(("E:", "sólo")) else ""))
     return "\n".join(L + ["", "## Cómo se prueba, se cruza y se lee", "", "Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.sdk` (firmas: `codigo sdk.contexto_minuto`).", ""] + [f"- **{a}:** {b}" for a, b in c["recetas"]])

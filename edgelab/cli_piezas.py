@@ -22,7 +22,7 @@ def registrar(sub: Any) -> None:
     p.add_argument("--salida-dias", metavar="tope=5,ibs=0.5,rango=dia", help="cruza días"); p.add_argument("--contrato", choices=("micro", "mini"), default="micro"); p.add_argument("--costo", choices=("fijo", "hora"), default="fijo"); p.add_argument("--invertir", action="store_true")
     p.add_argument("--filtro", nargs="+", default=["no"], metavar="[!]NOMBRE[:param=valor,…]", help="otra señal que prende o apaga la regla, p. ej. MIEDO o MIEDO:desde=25; con ! adelante opera cuando no está; `no` = sin filtro")
     p.add_argument("--pregunta", default=""); p.add_argument("--motivo", default="", help="quién está obligado a operar a esa hora y por qué, escrito antes de medir; sin esto la cuenta supone que afuera queda 5 %%, no 30 %%"); p.add_argument("--sin-competir", action="store_true", help="con --correr: mide todo tal como vino"); p.add_argument("--correr", action="store_true")
-    p = sub.add_parser("competir", help="ANTES de medir: hace competir las ideas de un lote y deja la mejor versión de las que ganan, sin mirar ganancias. Después se corre `explorar`."); p.add_argument("lote"); p.add_argument("--quedan", type=int, default=None, help="cuántas pasan; sin esto, un tercio (de una a cinco)")
+    p = sub.add_parser("competir", help="ANTES de medir: separa las ideas que no se pueden medir o usar y agrega a las demás su versión más barata, sin mirar ganancias. Después se corre `explorar`."); p.add_argument("lote"); p.add_argument("--quedan", type=int, default=None, help="cuántas pasan; sin esto, un tercio (de una a cinco)")
     p = sub.add_parser("revisar", help="Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas."); p.add_argument("--mercados", nargs="+", default=["NQ", "GC", "ZN"]); p.add_argument("--senal", nargs="+")
     p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
     p = sub.add_parser("paridad", help="Compara las operaciones que hizo NT8 con las de referencia de una estrategia."); p.add_argument("id"); p.add_argument("archivo"); p.add_argument("--ticks", type=float, default=2.0); p.add_argument("--minutos", type=int, default=1)
@@ -102,7 +102,7 @@ def _competir(lote: str, quedan: int | None) -> int:
     if not (d / "FICHAS.json").exists() and not (d / "PROPUESTAS.json").exists(): print(f"falta docs/research/{lote}/FICHAS.json: se arma con `armar {lote} …` o a mano (formato: edgelab/sdk/fichas.py)"); return 1
     try: T = C.correr(d, quedan, F.procesos_posibles())
     except ValueError as x: print(x); return 1
-    print(C.tabla(T)); print(f"\n{int(T.pasa.sum())} de {len(T)} ideas quedan en FICHAS.json, ya mejoradas. " + (f"Subir los motivos y medir: python -m edgelab explorar {lote}" if T.pasa.any() else "Ninguna vale la corrida.")); return 0 if T.pasa.any() else 1
+    print(C.tabla(T)); print(f"\n{int(T.pasa.sum())} de {len(T)} ideas se miden, como vinieron y retocadas. " + (f"Subir los motivos y medir: python -m edgelab explorar {lote}" if T.pasa.any() else "Ninguna vale la corrida.")); return 0 if T.pasa.any() else 1
 
 
 def _revisar(mercados: list[str], senales: list[str] | None) -> int:

@@ -12,7 +12,7 @@ Neto en R por día operado, con el costo de hoy, en DESC. «Afuera»: lo que dio
 | NOCHE_ARRIBA_CON_MIEDO | Noche arriba y día abajo, sólo con el VIX sobre su media [ES NQ YM RTY] | 18:05–15:55 (días) | 0,8 | +0,314 | 3,0 | +0,194 | +0,485 | 0,9 (96%) | 98 | NOCHE_ARRIBA 0,80 |
 | ORB_NQ | Ruptura del rango de apertura del Nasdaq con contexto [NQ] | 09:30–15:55 | 9,9 | +0,166 | 4,5 | +0,137 | +0,151 | 2,5 (100%) | 590 | RUPTURA_PREVIA 0,55 |
 | NOCHE_ARRIBA | Noche arriba y día abajo: comprar [ES NQ YM RTY] | 18:05–15:55 (días) | 1,4 | +0,210 | 2,8 | +0,109 | +0,309 | 0,8 (95%) | 139 | NOCHE_ARRIBA_CON_MIEDO 0,80 |
-| YEN_PAGO | Comprar yenes después del pago de los importadores [6J] | 09:55–02:00 | 1,6 | +0,184 | 3,8 | +0,080 | +0,200 | 1,2 (100%) | 109 | ninguna |
+| YEN_PAGO | Comprar yenes después del pago de los importadores [6J] | 09:55–02:00 | 1,6 | +0,161 | 3,6 | +0,080 | +0,146 | 1,1 (99%) | 109 | ninguna |
 | SIGUE_FED | La noche siguiente a la Fed, a favor [GC SI HG 6E 6B] | 18:30–08:20 | 0,6 | +0,116 | 1,7 | +0,077 | +0,130 | 0,5 (78%) | 41 | ninguna |
 | TESTIMONIO | Comprar el día que el jefe de la Fed declara en el Congreso [ES NQ YM RTY] | 18:30–16:35 | 0,4 | +0,095 | 1,8 | +0,073 | — | 0,6 (83%) | 23 | ninguna |
 | PRIMA_QQQ | Comprar cuando las opciones del Nasdaq están caras [ES NQ YM RTY] | 18:05–16:35 | 4,4 | +0,113 | 2,4 | +0,070 | +0,097 | 0,9 (95%) | 220 | PANICO 0,42 |
@@ -56,6 +56,8 @@ Neto en R por día operado, con el costo de hoy, en DESC. «Afuera»: lo que dio
 
 Antes de pedir o bajar algo: `python -m edgelab datos <palabra>`. Nada desde el 2026-10-01; al explorar, sólo DESC.
 
+Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato marcado y escondido). Sin fallas. Cambio de contrato: el lector ya lo marca y las fichas lo excluyen; nunca comparar precios de dos sesiones sin `retorno16` o `cierre16_previo`. Noticias: `edgelab.noticias.cargar()` trae fecha y hora de cada dato de EE. UU. desde 2008; el libro está fino de un minuto antes a cinco después (Nasdaq, 2,5 veces el spread en el minuto del dato): `"noticias": "evitar"` o `"afuera"` en la ficha.
+
 - **m1nt8_futuros_cme** — Velas de 1 minuto de los futuros: la base de casi todo. `senales.cargar_con_pasado(sym)` da matrices O/H/L/C por sesión y minuto. La vela lleva la hora de inicio; leer el parquet directo trae una semana corrida (K76). Lector: `sdk.datos.cargar_sesiones_nt8`.
 - **cboe_vix_dtb3** — VIX, VXN, RVX, GVZ y tasa corta por día. Siempre el valor de la víspera (K61). Lector: `sdk.datos.cargar_vix_dtb3_causal`.
 - **calendario_eventos_us** — Fed, vencimientos y datos. Nunca el archivo crudo: las fechas de la Fed están mal (K73). Lector: `sdk.datos.cargar_calendario_eventos`.
@@ -88,7 +90,7 @@ Antes de pedir o bajar algo: `python -m edgelab datos <palabra>`. Nada desde el 
 
 Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.sdk` (firmas: `codigo sdk.contexto_minuto`).
 
-- **Probar una idea nueva:** `donde` → `buscar "<idea>"` → `exige --dias-mes N --mercado M --ventana HH:MM-HH:MM --familia F` → motivo en IDEAS.md y en cada ficha, subido → `armar <lote> --senal … --ventana … --stop …` → `explorar <lote>`. Con tres ideas o más compiten solas antes de medirse (`competir`): se queda con la mejor versión de las que valen la pena, sin mirar ganancias. Escribí muchas ideas distintas con motivo y no las pulas a mano. El bruto tiene que cubrir el costo; si no, se corta.
+- **Probar una idea nueva:** `donde` → `buscar "<idea>"` → `exige --dias-mes N --mercado M --ventana HH:MM-HH:MM --familia F` → motivo en IDEAS.md y en cada ficha, subido → `armar <lote> --senal … --ventana … --stop …` → `explorar <lote>`. Con tres ideas o más separa solo las que no se pueden medir o usar y mide todas las demás, como vinieron y con su versión más barata al lado. Escribí muchas ideas distintas con motivo y no las pulas a mano. Avisa si la regla pisa una noticia. El bruto tiene que cubrir el costo; si no, se corta.
 - **Leer el resultado:** `leer <lote>`: cuánto gana, de dónde sale, si es ruido, qué dieron afuera las parecidas y si es una apuesta ya leída con otro nombre.
 - **Mejorar una regla que ya gana:** `edgelab.sdk.variantes`: `preparar`, `elegir_afuera` (elige dejando un año afuera) y `prueba_neutra`. Mover varias perillas a la vez y quedarse con la mejor no conserva.
 - **Cruzar una regla con el estado de 15 mercados:** `contexto_minuto.de_operaciones` ordena las entradas; `contexto_minuto.contexto(X, T)` da factores con signo y estados justo antes de cada una; `barrido.cruces(S, E)` los combina y `barrido.juzgar(X, y, bloque, az, dia=…)` dice si lo aprendido del pasado acierta después. Con menos de 1.200 operaciones casi todo es ruido: juntar reglas parecidas.
