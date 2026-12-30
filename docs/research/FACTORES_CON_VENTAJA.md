@@ -1495,7 +1495,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (127)
+## EN_SEGUIMIENTO (128)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1509,6 +1509,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Índices de futuros en DESC
   - Siguiente: Evitar solapamiento con ES. Verificar con flujo firmado antes de diseñar entradas.
   - Evidencia: `docs/research/payout_desc_20261227/EXTERNOS_DESC.md`, `docs/research/payout_desc_20261227/VETOS24.csv`
+- **Reversión nocturna de oro con VIX alto como suplemento de la base de cuatro** (`F-ORO-APORTE-33`, 2026-12-29, humano)
+  - Efecto: DESC. 97 entradas, +1.925 USD y −435 sin cinco mejores días. A media ventaja la caja a 90 ruedas sigue negativa. Sólo papel.
+  - Dónde: Futuros intradía, DESC
+  - Siguiente: Conservar descartes. Comparar oro en demo sólo como complemento.
+  - Evidencia: `docs/research/payout_desc_20261227/FILTROS_DESC.md`, `docs/research/payout_desc_20261227/ORO33.csv`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
@@ -2135,7 +2140,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (364)
+## NO_REPETIR (366)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2194,6 +2199,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Índices de futuros en DESC
   - Siguiente: Evitar solapamiento con ES. Verificar con flujo firmado antes de diseñar entradas.
   - Evidencia: `docs/research/payout_desc_20261227/EXTERNOS_DESC.md`, `docs/research/payout_desc_20261227/CRUCES26.csv`
+- **Aplicar el veto de CL a todas las reglas de la base de cuatro** (`F-CL-BASE-29`, 2026-12-29, humano)
+  - Efecto: DESC simulación a media ventaja. Retiro a 90 ruedas baja de 11,89 a 5,11 %. ORB_NQ pierde 3.778 USD de caja histórica frente a conservar las entradas.
+  - Dónde: Futuros intradía, DESC
+  - Siguiente: Conservar descartes. Comparar oro en demo sólo como complemento.
+  - Evidencia: `docs/research/payout_desc_20261227/FILTROS_DESC.md`, `docs/research/payout_desc_20261227/FILTROS29.csv`
+- **Seguir al precio cuando el flujo firmado de media hora discrepa en oro y FX** (`F-FIRMADO-ABSORCION-30`, 2026-12-29, humano)
+  - Efecto: 106 desacuerdos en DESC. Seguir al precio da −63,49 USD por entrada y el sentido opuesto −36,15. M1 coincide con el firmado en 64,1 % de 270 casos.
+  - Dónde: Futuros intradía, DESC
+  - Siguiente: Conservar descartes. Comparar oro en demo sólo como complemento.
+  - Evidencia: `docs/research/payout_desc_20261227/FILTROS_DESC.md`, `docs/research/payout_desc_20261227/FLUJO30.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC
