@@ -139,3 +139,22 @@ def entera(neto: Any, tramo: Any, sigue: Any) -> np.ndarray:
     a, b, s = np.asarray(neto, float), np.asarray(tramo, float), np.asarray(sigue, bool)
     if not a.shape == b.shape == s.shape: raise ValueError("`neto`, `tramo` y `sigue` van con todas las operaciones, no sólo con las que siguieron")
     return a + np.where(s, b, 0.0)
+
+
+def usa_futuro(lados: Callable[[], np.ndarray], mercados: Any, ses: Any, minuto: int, n: int = 40, semilla: int = 30) -> int:
+    """Para reglas que miran varios mercados: en cuántas de `n` sesiones al azar cambia el lado de ESE día si se alteran los precios de TODOS los mercados desde `minuto` de ese día en adelante. Tiene que dar 0.
+    `lados()` recalcula la regla entera con los `mercados` (leen `M.F`) y devuelve un lado por sesión de `ses`."""
+    az = np.random.default_rng(semilla); ses = np.asarray(ses); base = np.asarray(lados(), float); hay = np.flatnonzero(np.isfinite(base) & (base != 0))
+    if len(hay) < 2: raise ValueError("la regla casi no da avisos: no hay qué probar")
+    prueba = az.choice(hay, min(n, len(hay)), replace=False); orig = {id(M): M.F for M in mercados}; mal = 0
+    try:
+        for M in mercados: M.F = np.array(orig[id(M)])
+        for i in prueba:
+            for M in mercados:
+                j = int(np.searchsorted(M.ses, ses[i])); G = M.F; G[j + 1:] *= 1 + .1 * az.standard_normal((len(G) - j - 1, 1), dtype=np.float32)
+                if j < len(G) and M.ses[j] == ses[i]: G[j, minuto - Q.M0:] *= 1.2
+            mal += int(not np.array_equal(np.asarray(lados(), float)[i], base[i], equal_nan=True))
+            for M in mercados: j = int(np.searchsorted(M.ses, ses[i])); M.F[j:] = orig[id(M)][j:]
+        return mal
+    finally:
+        for M in mercados: M.F = orig[id(M)]

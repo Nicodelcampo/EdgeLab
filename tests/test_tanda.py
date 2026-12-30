@@ -73,3 +73,12 @@ def test_entera_cuenta_las_que_tocaron_el_stop():
     neto, tramo, sigue = np.array([-.5, .3, -.5, .2]), np.array([9., .1, np.nan, -.1]), np.array([False, True, False, True])
     assert np.allclose(entera(neto, tramo, sigue), [-.5, .4, -.5, .1])
     with pytest.raises(ValueError, match="todas las operaciones"): entera(neto, tramo[sigue], sigue[sigue])
+
+
+def test_usa_futuro_con_varios_mercados():
+    from edgelab.sdk.tanda import usa_futuro
+    A, C = M_(200), M_(200); C.F = np.array(C.F)[:, ::1] + np.random.default_rng(7).normal(0, 5, (200, 1)); f, g = A.F, C.F
+    sana = lambda: np.sign((A.p(600) - A.ayer(A.p(960))) - (C.p(600) - C.ayer(C.p(960))))
+    mira = lambda: np.sign((A.p(960) - A.ayer(A.p(960))) - (C.p(960) - C.ayer(C.p(960))) * 3)
+    assert usa_futuro(sana, [A, C], A.ses, 600) == 0 and usa_futuro(mira, [A, C], A.ses, 600) > 0 and A.F is f and C.F is g
+    with pytest.raises(ValueError, match="casi no da avisos"): usa_futuro(lambda: np.zeros(200), [A, C], A.ses, 600)
