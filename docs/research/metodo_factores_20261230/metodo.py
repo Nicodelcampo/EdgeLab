@@ -50,7 +50,7 @@ def parte_c(X):
     for f in sorted((AQ.parents[1] / "estrategias").glob("*.csv.gz")):
         T = CM.de_operaciones(pd.read_csv(f)); T = T[T.ses.map(a5_bloque).eq("DESC") & T.mercado.isin(list(X))].reset_index(drop=True); n = f.name[:-7]
         if len(T) < 150: F.append(dict(regla=n, ops=len(T))); continue
-        s, e = CM.contexto(X, T); W = pd.concat([s, e], axis=1); a = T.ses.to_numpy() // 10000; j = R.juzgar(W, T.r, a, np.random.default_rng(30), veces=200, aprende_min=100); d = dict(regla=n, ops=len(T), factores=W.shape[1], casos=j["casos"], bruto=T.r.mean())
+        s, e = CM.contexto(X, T); W = pd.concat([s, e], axis=1); a = T.ses.to_numpy() // 10000; j = R.juzgar(W, T.r, a, np.random.default_rng(30), veces=min(200, len(T) - 60), aprende_min=100); d = dict(regla=n, ops=len(T), factores=W.shape[1], casos=j["casos"], bruto=T.r.mean())
         if "corr" in j:
             p = pd.Series(j["pronostico"]); q = p.notna(); al = p > p[q].groupby(a[q]).transform("median").reindex(p.index); sep = lambda w: T.r[q & w & al].mean() - T.r[q & w & ~al].mean(); d |= dict(corr=j["corr"], p=j["p"], alto=j["alto"], bajo=j["bajo"], impares=sep(a % 2 == 1), pares=sep(a % 2 == 0)); L.append(j["corr"])
         F.append(d); print({k: round(v, 3) if isinstance(v, float) else v for k, v in d.items()}, flush=True)
@@ -80,5 +80,32 @@ def parte_d(X):
     pd.DataFrame(F).round(4).to_csv(AQ / "D_DOS_ACTIVOS.csv", index=False)
 
 
+def avisos(X, a, b):
+    """Por mercado: aviso propio fuerte (−1, 0, 1), lo que pasó y su costo, y el movimiento diario para medir quién se relaciona con quién."""
+    cal = np.unique(np.concatenate([M.ses[M.ok] for M in X.values()])); todo = np.unique(np.concatenate([M.ses for M in X.values()])); P, Y, U, V = {}, {}, {}, {}
+    for s, M in X.items():
+        y = (M.p(b) - M.p(a)) / M.u; k = M.ok & np.isfinite(y) & (M.ses >= 20090101); s1, e1 = CM.contexto({s: M}, pd.DataFrame(dict(mercado=s, ses=M.ses[k], minuto=a, lado=1.)), 250); W = pd.concat([t.loc[:, [c for c in t if c.startswith(s)]] for t in (s1, e1)], axis=1)
+        p = R.adelante(W, y[k][:, None], M.ses[k] // 10000, aprende_min=500)[:, 0]; med = pd.Series(np.abs(p)).rolling(250, min_periods=60).median().shift(1).to_numpy(); P[s] = pd.Series(np.where(np.abs(p) >= med, np.sign(p), 0.), M.ses[k]).where(np.isfinite(p)).reindex(cal); Y[s] = pd.Series(y[k], M.ses[k]).reindex(cal)
+        U[s] = pd.Series(O.B.costo(s, np.full(k.sum(), a), np.full(k.sum(), b))[0] / M.u[k], M.ses[k]).reindex(cal); z = np.asarray(M.p(960), float); V[s] = pd.Series((z - M.ayer(z)) / M.u, M.ses).reindex(todo)
+    return pd.DataFrame(P), pd.DataFrame(Y), pd.DataFrame(U), pd.DataFrame(V)
+
+
+def parte_e(X):
+    az = np.random.default_rng(30); F = []
+    for a, b, nom in ((586, 955, "09:46"), (631, 955, "10:31"), (691, 955, "11:31")):
+        P, Y, U, V = avisos(X, a, b); k = P.notna().sum(1) >= 8; P, Y, U = P[k], Y[k], U[k]; n = len(P); lazo = np.zeros((n, len(X), len(X)))
+        for i, s in enumerate(P):
+            for j, t in enumerate(P):
+                if i != j: c = V[s].rolling(60, min_periods=45).corr(V[t]).shift(1).reindex(P.index).to_numpy(); lazo[:, i, j] = np.where(np.abs(c) >= .3, np.sign(c), 0.)
+        p, y, u, fe = P.fillna(0).to_numpy(), Y.to_numpy(), U.to_numpy(), np.repeat(P.index.to_numpy()[:, None], len(X), 1)
+        def saldo(o): return p * np.einsum("nij,nj->ni", lazo, o)
+        def bruto(o, k): z = saldo(o); q = (p != 0) & np.isfinite(y) & (z >= 3 if k == 3 else z <= 0 if k == 0 else z == k); return q, (p * y)[q]
+        for g in (0, 1, 2, 3):
+            q, x = bruto(p, g); f, ne, mer = fe[q], x - u[q], np.tile(np.array(list(P)), (n, 1))[q]; an = f // 10000; d = dict(entra=nom, saldo="3 o más" if g == 3 else "0 o menos" if g == 0 else str(g), ops=len(x), dias=len(np.unique(f)), bruto=x.mean(), neto=ne.mean(), t_neto=O.B.t_dia(pd.Series(ne), pd.Series(f)), impares=ne[an % 2 == 1].mean(), pares=ne[an % 2 == 0].mean(), neto_2020=ne[an >= 2020].mean())
+            if g == 3: nu = np.array([bruto(np.roll(p, c, 0), 3)[1].mean() for c in R.corridas(n, 200, az)]); d |= dict(azar_95=np.quantile(nu, .95), p=(1 + (nu >= x.mean()).sum()) / 201); M = pd.DataFrame(dict(m=mer, ne=ne, b=x)).groupby("m").agg(ops=("ne", "size"), bruto=("b", "mean"), neto=("ne", "mean")); print(nom, M.round(3).T.to_string(), flush=True)
+            F.append(d)
+    T = pd.DataFrame(F).round(4); T.to_csv(AQ / "E_VARIOS.csv", index=False); print(T.to_string())
+
+
 if __name__ == "__main__":
-    exigir_subido(AQ); d = Path(sys.argv[1]); X = {s: O.B.Mkt(s, d) for s in O.B.TODOS if s != "EMD"}; {"A": parte_a, "B": parte_b, "C": parte_c, "D": parte_d}[sys.argv[2]](X)
+    exigir_subido(AQ); d = Path(sys.argv[1]); X = {s: O.B.Mkt(s, d) for s in O.B.TODOS if s != "EMD"}; {"A": parte_a, "B": parte_b, "C": parte_c, "D": parte_d, "E": parte_e}[sys.argv[2]](X)

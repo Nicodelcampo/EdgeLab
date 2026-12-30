@@ -20,3 +20,9 @@ Aviso: varias ya gastaron REP y HOLDOUT. Lo que salga acá no se puede confirmar
 **Cómo:** cada mercado hace su pronóstico sólo con sus propios factores, año por año. Pares con correlación de 60 días de 0,3 o más en valor absoluto. Se mira qué hizo el mercado A según si su pronóstico y el de B (dado vuelta si la relación es inversa) son fuertes y coinciden. 15 mercados, tres horarios: 01:31 a 08:15, 03:01 a 08:15 y 09:46 a 15:55.
 **La pregunta exacta:** lo que gana cuando los dos avisan, ¿es más que la suma de lo que gana cuando avisa cada uno solo? El azar corre el pronóstico de B en el tiempo, 200 veces.
 **Pasa** si el excedente es positivo con p de 0,05 o menos en el conjunto y el neto con los dos avisos es positivo.
+
+## E. ¿Y si coinciden varios? (escrita después de ver D y antes de medir esto)
+En D, de 09:46 a 15:55, cuando avisan los dos el bruto es 0,021 contra 0,0002 y 0,0011 de cada uno solo (p 0,005), pero no paga el costo de 0,042. En los dos horarios de noche no hay excedente.
+**Qué se mide:** sólo ese horario. Para cada mercado con aviso propio fuerte se cuentan los relacionados (correlación de 0,3 o más) que avisan para el mismo lado, menos los que se oponen: saldo de cero o menos, 1, 2, 3 o más. ¿Sube el bruto con el saldo? ¿Paga el costo con 3 o más?
+**Controles:** el mismo saldo con los avisos ajenos corridos en el tiempo, todos juntos para conservar cómo se parecen entre sí (200 veces); mitades de años; y otras dos horas de entrada, 10:31 y 11:31.
+**Pasa** si con 3 o más el neto es positivo con t de 2 o más agrupado por día, en las dos mitades, con p de 0,05 o menos, y las otras dos horas también dan excedente. Son un horario elegido de tres: cuenta como mirado.
