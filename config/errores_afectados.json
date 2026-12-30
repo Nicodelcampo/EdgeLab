@@ -277,5 +277,16 @@
    "REP y HOLDOUT de YEN_PAGO, YEN_VOL y YEN_CHOQUE se leyeron con el dato viejo; no se releen"
   ],
   "resuelto": "2026-12-30: leer_m1nt8 descarta sesiones de fin de semana y precios en cero; `python -m edgelab datos --revisar` las busca; tests/test_salud_datos.py reproduce el error"
+ },
+ "K85": {
+  "fecha": "2026-12-30",
+  "que": "Promediar primero por día y después entre días, en una regla con varias entradas en el día a horas distintas: pesan más los días de pocas señales, y cuántas señales hubo se sabe recién al final. En un precio al azar inventa ventaja a favor de ir contra el movimiento",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en la moneda fuerte contra débil: +2,9 puntos básicos netos (t 4,2) que eran −1,9",
+   "Las fichas y las reglas de `docs/estrategias` entran una vez por sesión y mercado, a una hora fija o la primera señal: no les pasa"
+  ],
+  "resuelto": "2026-12-30: `edgelab.sdk.causa.por_operacion`; tests/test_salud_datos.py reproduce el error con un precio al azar"
  }
 }

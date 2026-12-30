@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from medir import ACA, cargar
 
+from edgelab.sdk.causa import por_operacion
 from edgelab.sdk.tanda import exigir_subido
 
 
@@ -18,10 +19,10 @@ def main():
         for d in (0, 1):
             f, c = neto(x, y, d)
             for h, v in (("todas", np.ones(len(k), bool)), ("sin cierre", calma)):
-                g = pd.DataFrame(dict(b=f, c=c, n=f - c, d=dia[k]))[v].dropna(); m = g.groupby("d")[["b", "c", "n"]].mean(); te = lambda z: z.mean() / z.std() * len(z) ** .5; az_ = []
-                for _ in range(200 if d and h != "todas" else 0): o = az.permuted(np.tile(np.arange(P.shape[1]), (len(k), 1)), axis=1); fa, _c = neto(o[:, 0], o[:, 1], d); az_.append(pd.Series(fa[v]).groupby(dia[k][v]).mean().mean())
-                q.append(dict(monedas=nom, tarde=d, horas=h, n=len(g), dias=len(m), bruto=m.b.mean(), costo=m.c.mean(), neto=m.n.mean(), t_bruto=te(m.b), t_neto=te(m.n), sin_10_mejores=m.n.sort_values()[:-10].mean(), azar_95=np.quantile(az_, .95) if az_ else np.nan))
-                if d and h != "todas": por += [dict(monedas=nom, corte=str(i), dias=len(z), neto=z.mean(), t=te(z)) for i, z in m.n.groupby(m.index // 10000)] + [dict(monedas=nom, corte=f"hora {i}", dias=z.d.nunique(), neto=z.groupby("d").n.mean().mean(), t=te(z.groupby("d").n.mean())) for i, z in g.assign(h=hora[k][v][np.isfinite(f - c)[v]]).groupby("h")]
+                g = pd.DataFrame(dict(b=f, c=c, n=f - c, d=dia[k]))[v].dropna(); po = lambda z, c="n": por_operacion(z[c], z.d); az_ = []
+                for _ in range(200 if d and h != "todas" else 0): o = az.permuted(np.tile(np.arange(P.shape[1]), (len(k), 1)), axis=1); fa, _c = neto(o[:, 0], o[:, 1], d); az_.append(np.nanmean(fa[v]))
+                q.append(dict(monedas=nom, tarde=d, horas=h, n=len(g), dias=g.d.nunique(), bruto=g.b.mean(), costo=g.c.mean(), neto=g.n.mean(), t_bruto=po(g, "b")[1], t_neto=po(g)[1], media_de_dias=g.groupby("d").n.mean().mean(), azar_95=np.quantile(az_, .95) if az_ else np.nan))
+                if d and h != "todas": por += [dict(monedas=nom, corte=str(i), dias=z.d.nunique(), neto=po(z)[0], t=po(z)[1]) for i, z in g.groupby(g.d // 10000)] + [dict(monedas=nom, corte=f"hora {i}", dias=z.d.nunique(), neto=po(z)[0], t=po(z)[1]) for i, z in g.assign(h=hora[k][v][np.isfinite(f - c)[v]]).groupby("h")]
     T, A = pd.DataFrame(q).round(3), pd.DataFrame(por).round(3); T.to_csv(ACA / "examen.csv", index=False); A.to_csv(ACA / "examen_cortes.csv", index=False); print(T.to_string(index=False)); print(A.to_string(index=False))
 
 

@@ -3,10 +3,10 @@
 Estado: EXPLORACION
 Frecuencia: vuelta tras un movimiento grande, decenas por día; pago de Tokio, 1,6 por mes
 Lectura en dos preguntas:
-- Pregunta 1 (¿gana neto?): no. Con pago del 90 % hace falta acertar 52,63 %. Lo mejor que aguanta un minuto de demora y saca la hora del cierre queda en 52 a 53 %: justo el peaje. En Forex la moneda fuerte contra la débil no paga el spread en los plazos cortos.
+- Pregunta 1 (¿gana neto?): no. Con pago del 90 % hace falta acertar 52,63 %. Lo mejor que aguanta un minuto de demora y saca la hora del cierre queda en 52 a 53 %: justo el peaje. En Forex, la moneda fuerte contra la débil no paga el spread en ningún plazo.
 - Pregunta 2 (¿de dónde sale?): el precio sí vuelve un poco después de un movimiento grande, pero buena parte de lo que se ve es la cotización y no el mercado: empates, spread del cierre y pasos del futuro.
 
-Variantes miradas: 135 de reglas propias, 1.728 de vuelta en divisas, 180 de fuerza, 5.040 celdas con ticks y 80 de Tokio. Sólo DESC.
+Variantes miradas: 135 de reglas propias, 1.728 de vuelta en divisas, 180 de fuerza, 5.040 celdas con ticks, 100 de Tokio y 8 del examen final. Sólo DESC.
 
 ## Nuestras reglas a plazo corto (27 reglas, desde 2018)
 | Minutos | 1 | 5 | 15 | 30 | 60 |
@@ -32,9 +32,10 @@ Son los mismos años en que se eligieron: están infladas. Cuanto más corto el 
 
 ## Moneda fuerte contra débil en Forex
 - Seguir a la fuerte pierde. Ir en contra acierta 54,5 % a 5 minutos, pero son 0,3 puntos básicos contra casi 2 de spread; un minuto tarde y sin el cierre baja a 51,8 %, y con el yen (desde 2023) casi desaparece.
-- Lo que cubre el costo: con la diferencia de 24 horas en el quinto más alto, ir en contra 4 horas deja 4,9 puntos básicos contra 2 de spread (t 7,0 bruto; con el yen 5,3 contra 1,9, t 4,1). Se eligió mirando 90 celdas, falta sacarle la hora del cierre y ya se sabe que la versión de 3 días pierde (Sharpe −0,32).
+- Ninguna celda pasa a la vez el techo al azar y el spread. En el examen final (24 horas, 4 horas, un minuto tarde, sin el cierre) deja −0,3 puntos básicos brutos y −2,0 netos; con el yen −1,9. De once años, tres quedan apenas arriba de cero. Cerrada.
 
-## Error propio, corregido
-La tabla de «todas las horas» sumaba sobre el eje equivocado y daba 70 a 80 %. Se notó porque todos los plazos salían iguales.
+## Dos errores propios, corregidos
+1. La tabla de «todas las horas» sumaba sobre el eje equivocado y daba 70 a 80 %. Se notó porque todos los plazos salían iguales.
+2. **K85:** la primera cuenta de Forex promediaba por día y mostraba +2,9 netos (t 4,2) donde la verdad era −1,9. Los días con pocas señales pesaban de más, y son justo los que se dieron vuelta rápido: eso se sabe después. Se notó porque casi todas las horas perdían y el total ganaba. Ahora se cuenta por operación (`causa.por_operacion`), con una prueba que reproduce el error.
 
-Sigue: pasar a examen la vuelta de 4 horas contra la moneda más fuerte, sin la hora del cierre. Binarias: no seguir sin las cotizaciones de la casa.
+Sigue: nada en Forex por fuerza. Binarias, no seguir sin las cotizaciones y la regla de empates de la casa.

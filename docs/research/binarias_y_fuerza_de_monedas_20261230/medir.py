@@ -11,6 +11,7 @@ import pandas as pd
 
 from edgelab import holdout
 from edgelab.sdk import senales as Q
+from edgelab.sdk.causa import por_operacion
 from edgelab.sdk.tanda import exigir_subido
 
 ACA = Path(__file__).resolve().parent; RAIZ = ACA.parents[2]; PIDE = 1 / 1.9; PLAZOS = (1, 5, 15, 30, 60)
@@ -87,8 +88,8 @@ def fuerza():
                 z = v & (k + h < len(P)); i, x, y = k[z], a[z], b[z]; f = (P[i + h, x] - P[i, x]) - (P[i + h, y] - P[i, y]); c = S[i, x] + S[i, y]; fin = np.isfinite(f) & np.isfinite(c) & si[np.minimum(i + h, len(si) - 1)]
                 for g in (False, True):
                     for hh, (d0, d1) in dict(todas=(0, 23), h03_05=(3, 5), h08_11=(8, 11)).items():
-                        u = fin & (hora[i] >= d0) & (hora[i] <= d1) & (alto[z] if g else True); d = pd.DataFrame(dict(f=f[u] * 1e4, d=dia[i[u]], y=dia[i[u]] // 10000)); m = d.groupby("d").f.mean(); s = np.sign(f[u]); ac = acierto(s, dia[i[u]]); t_ = m.mean() / m.std() * len(m) ** .5; D.append(m.rename(len(q)))
-                        q.append(dict(mira=w, sostiene=h, extremo=g, horas=hh, n=int(u.sum()), acierto=ac["acierto"], empates=ac["empates"], bruto_pb=m.mean(), t=t_, spread_pb=float(c[u].mean() * 1e4), t_pares=(lambda x: x.mean() / x.std() * len(x) ** .5)(m[m.index // 10000 % 2 == 0]), t_impares=(lambda x: x.mean() / x.std() * len(x) ** .5)(m[m.index // 10000 % 2 == 1])))
+                        u = fin & (hora[i] >= d0) & (hora[i] <= d1) & (alto[z] if g else True); d = pd.DataFrame(dict(f=f[u] * 1e4, d=dia[i[u]], y=dia[i[u]] // 10000)); m, t_ = por_operacion(d.f, d.d); s = np.sign(f[u]); ac = acierto(s, dia[i[u]]); D.append(d.groupby("d").f.sum().rename(len(q)))
+                        q.append(dict(mira=w, sostiene=h, extremo=g, horas=hh, n=int(u.sum()), acierto=ac["acierto"], empates=ac["empates"], bruto_pb=m, t=t_, spread_pb=float(c[u].mean() * 1e4), t_pares=por_operacion(*d.loc[d.y % 2 == 0, ["f", "d"]].to_numpy().T)[1], t_impares=por_operacion(*d.loc[d.y % 2 == 1, ["f", "d"]].to_numpy().T)[1]))
         T = pd.DataFrame(q); T["neto_mejor_lado_pb"] = T.bruto_pb.abs() - T.spread_pb; X = pd.concat(D, axis=1).to_numpy(); n = np.isfinite(X).sum(0); X = np.nan_to_num(X); sd = np.sqrt((X ** 2).sum(0)); nulo = np.array([np.abs((az.choice([-1., 1.], len(X))[:, None] * X).sum(0) / sd).max() for _ in range(1000)])
         T.round(4).to_csv(ACA / f"fuerza_{nombre}.csv", index=False); R[nombre] = dict(dias=int(n.max()), desde=int(dia[si].min()), techo_azar_t=round(float(np.quantile(nulo, .95)), 2), mejor_t=round(float(T.t.abs().max()), 2), acierto_mayor=float(T.acierto.max()), acierto_menor=float(T.acierto.min()), celdas_que_pagan_el_spread=int((T.neto_mejor_lado_pb > 0).sum()))
         print(nombre); print(T.reindex(T.t.abs().sort_values(ascending=False).index).head(14).round(3).to_string(index=False)); print(T.nlargest(8, "neto_mejor_lado_pb").round(3).to_string(index=False)); print(T[(T.horas == "todas") & ~T.extremo].round(3).to_string(index=False))

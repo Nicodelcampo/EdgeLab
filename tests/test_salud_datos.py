@@ -56,3 +56,14 @@ def test_la_ficha_que_evita_noticias_pierde_solo_esos_dias(monkeypatch):
     monkeypatch.setattr(NE, "minutos", lambda: {malo: (NE.previstas(F.completar(f))[2],)}); r = F.operar(M, {**f, "noticias": "evitar"}); assert set(o.fecha) - set(r.fecha) == {malo} and a is not None
     pd.testing.assert_frame_equal(r, o[o.fecha != malo].reset_index(drop=True)); assert F.huella({**f, "noticias": None}) == F.huella(f) != F.huella({**f, "noticias": "evitar"})
     with pytest.raises(ValueError, match="noticias"): F.completar({**f, "noticias": "siempre"})
+
+
+def test_la_media_de_dias_no_inventa_ventaja():
+    """K85: ir contra el movimiento hasta que se da vuelta, en un precio al azar. Los días que se dan vuelta rápido tienen pocas señales y pesan de más."""
+    from edgelab.sdk.causa import por_operacion
+    g = np.random.default_rng(3); v, d = [], []
+    for i in range(3000):
+        for _ in range(12):
+            x = g.normal(); v.append(x); d.append(i)
+            if x > 1: break
+    m, t = por_operacion(v, d); s = pd.Series(v).groupby(np.array(d)).mean(); assert abs(t) < 2.5 and abs(m) < .03 and s.mean() / s.std() * len(s) ** .5 > 10

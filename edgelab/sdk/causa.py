@@ -69,3 +69,9 @@ def lados_barajados(lado: Any, este: Any, otro: Any, grupo: Any, az: np.random.G
 def pruebas_distintas(R: pd.DataFrame) -> float:
     """A cuántas pruebas independientes equivalen las columnas (una variante u hora vecina por columna, un día por fila). Nueve horas que salen a la misma hora comparten casi todo el día: que ganen todas no son nueve confirmaciones."""
     c = R.fillna(0.).corr().fillna(0.).to_numpy(); return float(len(c) ** 2 / np.maximum(c.sum(), len(c))) if len(c) else 0.
+
+
+def por_operacion(valor: Any, dia: Any) -> tuple[float, float]:
+    """Media por operación y t agrupado por día. Para reglas con varias entradas en el día a horas distintas: la media de las medias diarias pesa más los días de pocas señales, y cuántas señales hubo se sabe recién al final (K85)."""
+    from edgelab.research.a5 import cluster
+    v = np.asarray(valor, float); ok = np.isfinite(v); m, e, _ = cluster(np.asarray(dia)[ok], v[ok]); return m, m / e if e else np.nan
