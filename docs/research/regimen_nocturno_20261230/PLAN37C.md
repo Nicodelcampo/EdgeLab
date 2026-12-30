@@ -1,0 +1,3 @@
+# Salida de apertura posterior · sólo DESC
+
+En la descomposición de los lunes, la primera noche sigue positiva sin el 7 de abril y apenas positiva sin las cinco mejores fechas. Probar una única regla adicional, posterior. Cuatro plazas, mantener la pareja y cerrar sólo el lunes adicional a las 09:30 de la siguiente sesión. Conservar bloqueada la plaza hasta terminar esa rueda por comparabilidad con la salida fija. Control con apertura de otros días del mismo mes, índice y signo de prima. Verificar precios contra M1, extremos y retraso de ambas puntas un minuto en la pata nueva. Mantener las exigencias del PLAN37. Rehacer sin ajustar nada si falla.
