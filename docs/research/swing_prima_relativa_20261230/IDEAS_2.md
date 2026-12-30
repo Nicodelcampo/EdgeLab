@@ -1,0 +1,5 @@
+# Relevo al cierre · PLAN en DESC
+
+La primera comparación sugiere conservar el mínimo ajeno con IBS sólo de salida. Para ganar frecuencia, separar dos motivos de compra. Si hay mínimo ajeno y prima positiva, usar sin_ibs. Las demás ruedas, comprar el índice con mayor prima positiva a 60 noches que haya subido de 18:30 a 09:30 y caído desde 09:30 hasta 15:54. Hipótesis de demanda nocturna persistente interrumpida por venta local. A diferencia de NOCHE_ARRIBA se exige persistencia, se opera antes del cierre y no se pide tamaño en ATR. Una sola posición, idéntico calendario, salida y criterios del plan original.
+
+Controles: segunda fuente sola, combinación con salida fija a una rueda, combinación sin exigir noche actual positiva en la segunda fuente y combinación sin pedir caída diurna en esa fuente. Separar contribución y desplazamiento de la primera fuente. Recalcular controles de día y mercado aplicando la propia regla de salida a cada control, para evitar condicionar por duración realizada. Registrar lo que se pierde por mantener riesgo durante la rueda en vez de vender a las 09:30 siguientes.
