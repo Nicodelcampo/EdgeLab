@@ -1,4 +1,5 @@
 """Caja del Tesoro: signo, sin lo que renueva la Fed, sin subastas que no se conocían y sin TERMINAL."""
+import numpy as np
 import pandas as pd
 
 from edgelab.sdk import flujos_publicos as P
@@ -16,3 +17,12 @@ def test_caja():
 
 
 def test_subastas_largas(): assert P.subastas_largas(T).tolist() == [20200204, 20260929]
+
+
+def test_cupones_cada_seis_meses_despues_de_emitido():
+    t = pd.DataFrame([{**_f("Note", "2020-02-25", "2020-02-29", "2022-02-28", "11000000000", "1000000000"), "int_rate": "2.0"}, {**_f("Bill", "2020-02-25", "2020-02-27", "2020-08-27", "9000000000"), "int_rate": "null"}])
+    c = P.cupones(t); assert c.index.tolist() == [20200831, 20210228, 20210831, 20220228] and np.allclose(c, 0.1)
+
+
+def test_salidas_a_bolsa_no_guarda_el_futuro():
+    h = "<tr>" + "".join(f"<td>{x}</td>" for x in ("Jan 17, 2020", "<a>VEL</a>", "Velocity", "$13.00", "$15.04", "15.69%")) + "</tr>"; T = P.leer_bolsa(h); assert T.to_dict("records") == [dict(fecha=20200117, simbolo="VEL", precio=13.0)]

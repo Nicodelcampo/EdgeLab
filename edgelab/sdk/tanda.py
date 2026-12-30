@@ -1,0 +1,92 @@
+"""Una tanda de ideas de calendario o flujo: cada idea es un lado por sesión (+1 compra, −1 vende, 0 nada) y un horario. El resto (contar antes de medir, probar que no usa futuro, medir, réplicas, tablas) está acá y no se copia.
+
+Uso en un script: `principal(base, IDEAS, REPLICAS, carpeta, argumentos)`, con `base` = momentum_con_motivo_20261226/base.py y argumentos `MATRICES [--cuenta | --futuro]`.
+Orden obligado: `--cuenta` y `--futuro` antes de medir. Al medir, lo que da EN VANO no se mide. Si las matrices no están (la memoria temporal se vacía), se arman solas. Sólo DESC."""
+# K68: ajusta — las matrices de base.py quitan los escalones de contrato; se entra y se sale en la misma sesión.
+from __future__ import annotations
+
+import subprocess
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from edgelab.sdk import causa as K
+from edgelab.sdk import senales as Q
+
+
+@dataclass(frozen=True)
+class Regla:
+    """`lado` recibe las sesiones AAAAMMDD y devuelve el lado con lo sabido antes de cada una. Con `mira`, sólo entra si a esa hora el precio va más de `minimo` rangos hacia ese lado contra las 16:00 de ayer; `entra` va después de `mira`."""
+    mercado: str
+    lado: Callable[[np.ndarray], np.ndarray]
+    entra: str
+    sale: str
+    mira: str | None = None
+    minimo: float = .2
+
+    def __post_init__(self) -> None:
+        if self.mira and Q.minuto(self.mira) >= Q.minuto(self.entra): raise ValueError(f"mira a las {self.mira} y entra a las {self.entra}: tiene que entrar después")
+
+    @property
+    def ventana(self) -> str: return f"{self.entra}-{self.sale}"
+
+    def en(self, mercado: str) -> Regla: return Regla(mercado, self.lado, self.entra, self.sale, self.mira, self.minimo)
+
+
+def tercios(x: pd.Series, n: int) -> pd.Series:
+    """+1 en el tercio alto y −1 en el bajo contra los n datos previos, sin contar el de hoy."""
+    g = x.shift(1).rolling(n, min_periods=n // 2); return pd.Series(np.where(x > g.quantile(2 / 3), 1., np.where(x < g.quantile(1 / 3), -1., 0.)), x.index)
+
+
+def camino(M: Any, r: Regla, ayer: np.ndarray | None = None) -> np.ndarray | None:
+    """Cuánto va el precio, en rangos, a la hora de mirar contra las 16:00 de ayer. Vacío si la regla no mira precio."""
+    return (M.p(Q.minuto(r.mira)) - M.ayer(M.p(960) if ayer is None else ayer)) / M.u if r.mira else None
+
+
+def elegir(w: np.ndarray, x: np.ndarray | None, minimo: float) -> np.ndarray:
+    with np.errstate(invalid="ignore"): return w if x is None else np.where(w * x > minimo, w, 0.)
+
+
+def correr(M: Any, operar: Callable[..., pd.DataFrame], r: Regla, stop: float = .5) -> tuple[pd.DataFrame, float]:
+    """Operaciones de la regla y p de la causa corriendo la serie de lados en el tiempo."""
+    n = len(M.ses); a, b = (operar(M, np.arange(n), Q.minuto(r.entra), Q.minuto(r.sale), np.full(n, g), stop).set_index("fecha")[["bruto", "costo", "u"]].reindex(M.ses) for g in (1., -1.))
+    x, w = camino(M, r), np.asarray(r.lado(M.ses), float); s = elegir(w, x, r.minimo); br = np.where(s > 0, a.bruto, b.bruto); q = (s != 0) & np.isfinite(br)
+    e = pd.DataFrame(dict(fecha=M.ses, clase=1, bruto=br, costo=np.where(s > 0, a.costo, b.costo), u=a.u.to_numpy(), tam=1., lado=s))[q].reset_index(drop=True); ab, bb = a.bruto.to_numpy(), b.bruto.to_numpy()
+    def mide(v: np.ndarray) -> float: z = elegir(v, x, r.minimo); t = np.where(z > 0, ab, np.where(z < 0, bb, np.nan)); return float(np.nanmean(t)) if np.isfinite(t).any() else float("nan")
+    return e, K.p_corrida(w, np.arange(n), mide)[1]
+
+
+def cuenta(M: Any, r: Regla) -> dict[str, Any]:
+    """Días por mes y lo que pide la cuenta. No mira ganancias."""
+    s = elegir(np.asarray(r.lado(M.ses), float), camino(M, r), r.minimo); return K.alcanza(M.ses[M.ok & (s != 0)], M.ses[M.ok], r.mercado, r.ventana)
+
+
+def cambian_con_futuro(M: Any, r: Regla) -> int:
+    """Sesiones cuyo lado cambia si se alteran los precios desde la hora de mirar: tiene que dar 0. Los lados que no miran precio no pueden cambiar."""
+    if not r.mira: return 0
+    w, antes, ayer, F = np.asarray(r.lado(M.ses), float), camino(M, r), M.p(960), M.F
+    try: G = np.array(F); G[:, Q.minuto(r.mira) - Q.M0:] *= 1.5; M.F = G; return int((elegir(w, antes, r.minimo) != elegir(w, camino(M, r, ayer), r.minimo)).sum())
+    finally: M.F = F
+
+
+def principal(base: Any, ideas: dict[str, Regla], replicas: dict[str, Regla], carpeta: Path, args: list[str]) -> None:
+    dir_ = Path(args[0]); az = np.random.default_rng(30); todas = {**ideas, **replicas}
+    if any(not (dir_ / f"{r.mercado}_s.npz").exists() for r in todas.values()): dir_.mkdir(parents=True, exist_ok=True); print("armo las matrices", flush=True); subprocess.run([sys.executable, base.__file__, str(dir_)], check=True, stdout=subprocess.DEVNULL)
+    F: dict[str, Any] = {}; L: dict[str, pd.Series] = {}
+    for sym in dict.fromkeys(r.mercado for r in todas.values()):
+        M = base.Mkt(sym, dir_)
+        for k, r in todas.items():
+            if r.mercado != sym: continue
+            if "--futuro" in args: F[k] = dict(sesiones=len(M.ses), cambian=cambian_con_futuro(M, r)); continue
+            c = cuenta(M, r); F[k] = c
+            if "--cuenta" in args or k in ideas and c["veredicto"] == "EN VANO": continue
+            e, p = correr(M, base.operar, r); x = K.resumen(e, sym, r.ventana, M.ses[M.ok], az); F[k] = {**{a: b for a, b in x.items() if a not in ("n_control", "control_bruto")}, "p_causa": p, "compras": int((e.lado > 0).sum())}; L[k] = e.bruto
+    T = pd.DataFrame([dict(idea=k, mercado=r.mercado, ventana=r.ventana, **F[k]) for k, r in todas.items()])
+    if not {"--cuenta", "--futuro"} & set(args):
+        T["tope_azar_t"] = K.tope_azar([L[k] for k in ideas if k in L], az) if any(k in L for k in ideas) else np.nan; q = T.idea.isin(list(ideas)); T[q].round(4).to_csv(carpeta / "TABLA.csv", index=False); T[~q].round(4).to_csv(carpeta / "REPLICAS.csv", index=False)
+    print(T.round(3).T.to_string())
