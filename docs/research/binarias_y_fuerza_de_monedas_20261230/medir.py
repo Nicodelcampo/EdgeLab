@@ -26,7 +26,7 @@ def cargar(monedas):
         me = (d.bid_close.to_numpy() + d.ask_close.to_numpy()) / 2; P[m] = pd.Series(s * np.log(me), k); S[m] = pd.Series((d.ask_close.to_numpy() - d.bid_close.to_numpy()) / me, k)
     g = np.arange(max(x.index[0] for x in P.values()), min(x.index[-1] for x in P.values()) + 1); f = lambda D: np.column_stack([D[m].reindex(g).ffill(limit=5).to_numpy() for m in monedas])
     t = pd.DatetimeIndex((g * 60 + 60).astype("datetime64[s]")).tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)          # hora en que cierra la vela: recién ahí se decide
-    ses = t + pd.Timedelta(hours=6); fecha = (ses.year * 10000 + ses.month * 100 + ses.day).to_numpy(); u = np.unique(fecha); si = [x for x in u if not holdout.es_holdout_trade_date(int(x)) and not holdout.sesion_excluida(int(x)) and holdout.a5_bloque(int(x)) == "DESC"]
+    ses = t + pd.Timedelta(hours=6); fecha = (ses.year * 10000 + ses.month * 100 + ses.day).to_numpy(); u = np.unique(fecha); si = [x for x in u if not holdout.es_holdout_trade_date(int(x)) and holdout.a5_bloque(int(x)) == "DESC"]
     return f(P), f(S), t, fecha, np.isin(fecha, si)
 
 
@@ -57,7 +57,7 @@ def reglas():
 
 
 def vuelta():
-    mon = ["EUR", "GBP", "AUD", "CHF"]; P, _, t, dia, si = cargar(mon); hora = t.hour.to_numpy(); anio = dia // 10000; q = []; F = {h: corre(P, h) for h in (1, 5, 15)}
+    mon = ["EUR", "GBP", "AUD", "CHF"]; P, _, t, dia, si = cargar(mon); hora = t.hour.to_numpy(); anio = dia // 10000; q = []; F = {h: np.where(np.roll(si, -h)[:, None], corre(P, h), np.nan) for h in (1, 5, 15)}
     for w in (1, 5, 15):
         a = np.full(P.shape, np.nan); a[w:] = P[w:] - P[:-w]; normal = pd.DataFrame(np.abs(a)).rolling(1440, min_periods=700).mean().shift(1).to_numpy(); mueve = np.isfinite(a) & (a != 0) & si[:, None]
         for h, fu in F.items():
