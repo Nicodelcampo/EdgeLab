@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (139)
+## PISTA_VIVA (140)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Índices, DESC
   - Siguiente: Sólo para tamaño; REP y HOLDOUT de la regla ya están gastados
   - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
+- **Oro a las 03:01 de Nueva York con todos los factores juntos (15 mercados y motivos), mitad más fuerte de los días, salida 15:55** (`F-ORO-REFUGIO-0301`, 2026-12-30, Claude)
+  - Efecto: Desde 2020 neto +0,079 rangos (440 ops, t 3,0, 43 USD por micro, 10 por mes); ocho horas vecinas a favor, promedio +0,047 (p 0,005). Todo el período +0,030 (t 1,5): antes de 2020 pierde
+  - Dónde: MGC, DESC
+  - Siguiente: Pre-registrar y leer REP y HOLDOUT desde 2020 una vez, si Nico lo aprueba
+  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -705,7 +710,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (156)
+## PALANCA_DE_DISENO (157)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -754,6 +759,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 15 futuros, 178 pares, DESC 2009-2026
   - Siguiente: Usarlo para el tamaño de reglas que ya ganan y cuestan poco, no como regla sola
   - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
+- **K78: una p que da cerca de 0,5 en casi todas las ideas es señal de cálculo roto, no de ideas malas** (`F-P-CAUSA-CON-EMPATES-DABA-MEDIO`, 2026-12-30, Claude)
+  - Efecto: Cinco tandas con la p mal; corregidas, ninguna conclusión cambia
+  - Dónde: edgelab/sdk/causa.py
+  - Siguiente: Probar cada vara con un caso que sabemos bueno, con la misma forma de tabla que se usa
+  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -1560,7 +1570,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (132)
+## EN_SEGUIMIENTO (133)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1579,6 +1589,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, DESC 2009-2026
   - Siguiente: No sumar a la cartera ni gastar REP
   - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
+- **ORO_MADRUGADA sólo si bono, euro, yen y S&P dado vuelta suman a favor** (`F-ORO-MADRUGADA-ACOMPANADA`, 2026-12-30, Claude)
+  - Efecto: Bruto +0,136 contra +0,044 sin acompañamiento (303 y 208 ops, p 0,04 entre doce miradas)
+  - Dónde: Oro, DESC
+  - Siguiente: Sólo para tamaño: su REP y HOLDOUT ya están gastados
+  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2225,7 +2240,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (391)
+## NO_REPETIR (394)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2309,6 +2324,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC a las 01:00 y 05:30 UTC, DESC 2009-2026 (prima desde 2016)
   - Siguiente: No repetir con datos diarios
   - Evidencia: `docs/research/oro_direccion_shanghai_20261230/EXPLORACION.md`
+- **Oro como refugio por regla: derrumbe del S&P, noche siguiente, puntaje de seis motivos fundamentales, voto de cinco refugios, oro y bonos en alza** (`F-REFUGIO-ESCRITO-A-MANO-NO-PAGA-EN-ORO`, 2026-12-30, Claude)
+  - Efecto: Siete reglas intradía con neto entre −0,016 y −0,056; de varios días no superan a estar siempre comprado
+  - Dónde: Oro, DESC
+  - Siguiente: No repetir con otros umbrales
+  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **Tasa real, dólar, VIX, bono, bolsa a 20 días y riesgo geopolítico para la dirección del oro en el día** (`F-MOTIVOS-LENTOS-NO-DICEN-EL-DIA-DEL-ORO`, 2026-12-30, Claude)
+  - Efecto: Solos: −0,042 neto desde 2020 y correlación −0,01. Lo que sirve es lo que hicieron esa noche plata, cobre, acciones y monedas
+  - Dónde: Oro 03:01 a 15:55, DESC
+  - Siguiente: No bajar más series lentas para operar oro intradía
+  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **Variar el tamaño de T, R, Z y ORB_NQ por acuerdo entre mercados o por contexto** (`F-ACUERDO-NO-SIRVE-PARA-EL-TAMANO`, 2026-12-30, Claude)
+  - Efecto: Acuerdo: Sharpe de 1,96 a 1,83. Contexto: 2,02 (p 0,06), pero empeora impares y desde 2020
+  - Dónde: NQ, DESC
+  - Siguiente: Mismo tamaño para las cuatro; no probar otros cortes
+  - Evidencia: `docs/research/acuerdo_para_el_tamano_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

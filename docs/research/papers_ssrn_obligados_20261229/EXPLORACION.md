@@ -3,13 +3,13 @@
 Estado: CERRADA. Sólo DESC. Plan escrito y subido antes de medir (`IDEAS.md`, commit 271eabc36).
 Variantes miradas: 6 ideas, una versión de cada una, más 9 réplicas informativas.
 Frecuencia: de 1,9 a 9,5 operaciones por mes desde 2020.
-Lectura en dos preguntas: Pregunta 1 (¿gana neto?): no, salvo ORB_NQ, que ya ganaba. Pregunta 2 (¿de dónde sale?): la causa de los papers no separa en ninguna (p de 0,46 a 0,92).
+Lectura en dos preguntas: Pregunta 1 (¿gana neto?): no, salvo ORB_NQ, que ya ganaba. Pregunta 2 (¿de dónde sale?): la causa de los papers no separa en ninguna (p de 0,48 a 0,92).
 
 | Idea | Operaciones | Bruto (rangos) | Costo | Neto | t neto | Control bruto | p de la causa |
 |---|---|---|---|---|---|---|---|
 | 1 Fed compra, Russell | 295 | −0,013 | 0,015 | −0,029 | −1,3 | −0,033 | 0,48 |
 | 2 Fed compra con Russell en caída | 94 | +0,034 | 0,015 | +0,019 | 0,4 | −0,024 | sin muestra (25 de control) |
-| 3 ORB_NQ comprando en día de compra | 280 | +0,042 | 0,005 | +0,037 | 2,1 | +0,049 | 0,46 |
+| 3 ORB_NQ comprando en día de compra | 280 | +0,042 | 0,005 | +0,037 | 2,1 | +0,049 | 0,52 (K78) |
 | 4 Ruptura tras noticia de 08:30, Russell | 375 | −0,034 | 0,017 | −0,051 | −2,0 | −0,015 | 0,73 |
 | 5 Ruptura tras noticia de 10:00, Russell | 149 | −0,018 | 0,018 | −0,036 | −1,0 | +0,013 | 0,82 |
 | 6 Retroceso a la media de 50, oro | 1.220 | −0,007 | 0,036 | −0,043 | −5,5 | +0,001 | 0,92 |

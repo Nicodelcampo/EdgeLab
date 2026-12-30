@@ -19,3 +19,5 @@ Variantes miradas: 5, una por idea.
 - Que `donde` diga que hay lugar significa que una regla buena serviría ahí, no que haya una.
 
 Sigue: no afinar ninguna. No se abre REP ni HOLDOUT.
+
+**Corrección K78 (2026-12-30):** la p de la causa estaba mal calculada con tamaños iguales. Las corregidas están en `TABLA.csv`: EUROPA_TARDE 0,39, PREMERCADO 0,90, CHIPS_ASIA 0,57, BONO_CIERRA 0,09 y DADO_VUELTA 0,84. Ninguna pasa y ninguna paga: no cambia la conclusión.

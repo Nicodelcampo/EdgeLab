@@ -200,5 +200,15 @@
    "El forward (tools/forward_eproceso.py) arma su propia lista y sí tiene los seis"
   ],
   "resuelto": "2026-12-30: _cargar_yahoo_v2 recibe la lista de cada familia y exigir_activos corta si falta uno; test_k77_cada_familia_recibe_todos_sus_activos lo reproduce"
+ },
+ "K78": {
+  "fecha": "2026-12-30",
+  "que": "causa.p_causa partía por tamaño con rank(method='first'): con tamaños iguales el desempate era el orden de la tabla, casos y controles quedaban en mitades distintas y la p daba cerca de 0,5 hubiera o no causa",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Afectó las p de la causa de oro_vuelta_del_almuerzo_20261230, nq_ventanas_libres_20261230, atrapados_eligen_rupturas_20261229, papers_ssrn_obligados_20261229 y la primera corrida de oro_refugio_20261230. Vueltas a correr y corregidas: ninguna conclusión cambia, porque las descartadas no pagaban el costo"
+  ],
+  "resuelto": "2026-12-30: tamaños iguales van a la misma mitad; test_k78_p_causa_con_tamanos_iguales_ve_la_causa lo reproduce"
  }
 }

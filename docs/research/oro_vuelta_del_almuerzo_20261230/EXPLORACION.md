@@ -25,7 +25,7 @@ Contra los 15 minutos previos, desde 2020 (hora de Argentina):
 | MINUTO_0230, todos los días | 2.129 | +0,005 | 0,8 | −0,030 | −1 USD |
 | MINUTO_2200, todos los días | 2.270 | −0,007 | −1,0 | −0,045 | −4 USD |
 
-El tope de la mejor de seis por azar es t 2,4. ROMPE_ALMUERZO lo pasa en bruto, pero no paga el costo y su control hace casi lo mismo (p 0,67).
+El tope de la mejor de seis por azar es t 2,4. ROMPE_ALMUERZO lo pasa en bruto, pero no paga el costo y su control hace casi lo mismo (p 0,10; se había publicado 0,67 por el error K78, y la conclusión no cambia).
 
 ## Por qué no se sigue con ALMUERZO
 - **A favor:** entre nueve medias horas, 05:30 UTC es la que más gana, y las vecinas bajan parejo. Desde 2020, neto +0,041 (t 1,8).

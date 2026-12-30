@@ -11,7 +11,7 @@ Lectura en dos preguntas: Pregunta 1 (¿gana neto?): no agrega. En dólares, con
 | Fondos en el medio | 416 | +0,060 |
 | Va del mismo lado que los fondos | 542 | +0,009 |
 
-**Pasó lo que se había fijado.** Diferencia +0,043 rangos (p 0,011), mismo signo en compras, ventas, antes y desde 2020, y en RUPTURA_PREVIA y T.
+**Pasó lo que se había fijado.** Diferencia +0,043 rangos (p 0,015; antes 0,011, corregida por K78), mismo signo en compras, ventas, antes y desde 2020, y en RUPTURA_PREVIA y T.
 
 **Pasó también un control más duro.** La posición cambia despacio y muchas operaciones comparten el dato. Corriendo la serie semanal en el tiempo, p 0,022 en ORB_NQ, 0,047 en T y 0,163 en RUPTURA_PREVIA. Con gestores de activos o con fondos en otros cinco mercados la diferencia va de −0,018 a +0,015. Con cortes de 0,2 a 0,5 y ventanas de 52 a 208 semanas el signo no cambia.
 
