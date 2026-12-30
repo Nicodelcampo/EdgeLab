@@ -4,6 +4,18 @@ from lunes37 import candidatos,limitar,preparar,operar,comparar,curva,medir,pd,n
 REGLAS=["base","piso","am_ibs","am_d7","am_ambas","pm_ibs","pm_d7","pm_ambas","dos","rango","rango_piso"]
 
 
+FILTROS=["doble","inversa","noche","dia","extender"]
+SEGUNDA=[f+tope for f in FILTROS for tope in ("","_2")]
+
+
+def presion(q,k):
+    noche=q.am<q.noche
+    dia=q.c<q.am
+    cond={"doble":noche&dia,"inversa":(q.am>=q.noche)&dia,
+          "noche":noche,"dia":dia,"extender":noche&dia}
+    return (q.nivel.eq(1)|((k=="extender")&q.nivel.eq(0))) & cond[k]
+
+
 def panel():
     a,m=preparar()
     p=pd.read_csv(D/"PANEL_DESC.csv.gz").sort_values(["mercado","pos"])
@@ -27,7 +39,9 @@ def plan(a,k):
     if k.endswith("piso"):
         for h in (2,1):
             q.loc[(q.fin>h)&(q[f"c{h}"]<q.bajo),"fin"]=h
-    if k=="dos":
+    if k in SEGUNDA:
+        q["manana"] |= presion(q,k.removesuffix("_2"))
+    if k=="dos" or k.endswith("_2"):
         q["fin"]=q.fin.clip(upper=2)
     if "_" in k and k[:2] in ("am","pm"):
         niveles={"ibs":[1],"d7":[0],"ambas":[0,1]}[k.split("_")[1]]
@@ -117,3 +131,4 @@ def guardar(datos,sufijo):
 
 if __name__=="__main__":
     guardar(ejecutar(REGLAS),"38")
+    guardar(ejecutar(SEGUNDA),"38B")

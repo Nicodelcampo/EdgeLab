@@ -1,0 +1,5 @@
+# Entrada posterior · sólo DESC
+
+La primera noche de los mínimos de siete perdió en agregado y el rebote se produjo después. El tramo nocturno de IBS también aportó poco. Si la presión de los gestores que reducen exposición persiste fuera de la rueda, se puede esperar a la apertura de la sesión siguiente para comprar, cuando vuelve la liquidez. Este diagnóstico se hizo sobre las entradas base, con la salida original.
+
+Programar la compra a las 09:30 tras la señal sin conocer la apertura, con la misma salida a las 15:55 y la misma reserva de plaza desde la señal. Comparar mover D7, IBS o ambas entradas manteniendo siempre los lunes adicionales. Cada una con salida original o con máximo dos ruedas. Control adicional, posponer sólo ante noche y día negativos conocidos en la señal IBS, con y sin máximo de dos. Medir en el mismo calendario anterior y con M1, incluyendo una demora de un minuto y un control de compra un minuto antes de las 09:30 si hay barra. Repetir criterios iniciales y publicar cuántas operaciones quedan intradía. Ninguna clasificación depende del historial D7 faltante como condición separada. No abrir reservas.
