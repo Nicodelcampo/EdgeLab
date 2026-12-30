@@ -30,3 +30,14 @@ def test_referencia():
     assert a.n==92 and np.isclose(a.total,6065.64)
     x=pd.read_csv(BASE/"INCREMENTAL.csv")
     assert np.allclose(x.suma-x.resta,x.total,atol=.002)
+
+
+def test_conteo_publicado_contra_operaciones():
+    from edgelab.research.encaje import proyectar_operaciones
+    for fila in pd.read_csv(BASE / "LIMITES.csv").itertuples():
+        r = proyectar_operaciones(BASE / "LIMITES_OPS.csv.gz", "2008-01", "2026-09",
+                                  [f"regla={fila.regla}", f"tope={fila.tope}"])
+        assert (r["completas"], r["incompletas"], r["fechas"]) == (fila.n, fila.faltan, fila.fechas)
+        assert r["simultaneas"] <= fila.tope
+        assert np.isclose(r["ops_mes"], fila.ops, atol=1e-5)
+        assert np.isclose(r["ops_rep"], fila.rep, atol=1e-5)

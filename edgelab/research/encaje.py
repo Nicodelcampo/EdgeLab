@@ -83,7 +83,10 @@ def verificar_medido(texto_prereg: str, ops_mes: float, ops_rep_esperadas: float
     """Lo declarado no alcanza: con las operaciones que la regla hizo de verdad en DESC (por mes) y las que tendrá en REP (ops/mes de DESC
     × meses de REP; no mira resultados de REP), ¿sigue encajando? Sin línea «Encaje:» (pre-registros viejos) no aplica."""
     d = leer_linea(texto_prereg)
-    if not d or not ((root or ROOT) / "config/necesidades.json").exists() or frecuencia_autorizada(texto_prereg, root): return []
+    if not d or not ((root or ROOT) / "config/necesidades.json").exists(): return []
+    if any(not math.isfinite(v) or v < 0 for v in (ops_mes, ops_rep_esperadas)):
+        return ["medido en DESC: frecuencia o proyección inválida"]
+    if frecuencia_autorizada(texto_prereg, root): return []
     m = necesidades(root)["minimos"]; out = []
     if ops_mes < m["ops_mes"]: out.append(f"medido en DESC: {ops_mes:.2f} operaciones/mes (mínimo {m['ops_mes']}; declaradas {d.get('ops_mes', '?')})")
     if ops_rep_esperadas < m["ops_rep"]:
@@ -95,7 +98,7 @@ def proyectar_a5(operaciones_desc: int, desde: str, hasta: str) -> dict[str, Any
     """Meses completos AAAA-MM, incluidos los de cero señales. Sólo usa calendario."""
     from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT, a5_meses
 
-    if not isinstance(operaciones_desc, int) or operaciones_desc < 0:
+    if isinstance(operaciones_desc, bool) or not isinstance(operaciones_desc, int) or operaciones_desc < 0:
         raise ValueError("Se requiere un conteo DESC entero no negativo")
     for fecha in (desde, hasta):
         if not re.fullmatch(r"[1-9]\d{3}-(0[1-9]|1[0-2])", fecha):
@@ -108,3 +111,75 @@ def proyectar_a5(operaciones_desc: int, desde: str, hasta: str) -> dict[str, Any
     if not d:
         raise ValueError("El período no incluye meses DESC")
     return dict(meses_desc=d, meses_rep=r, ops_mes=operaciones_desc/d, ops_rep=operaciones_desc*r/d)
+
+
+def proyectar_operaciones(archivo: Path, desde: str, hasta: str, filtros: list[str]) -> dict[str, Any]:
+    """Cuenta una cartera swing DESC ya exportada. Un contrato por mercado, sin reentrada al salir."""
+    import csv
+    import gzip
+    from datetime import date, timedelta
+    from functools import lru_cache
+    from edgelab.holdout import a5_bloque
+
+    proyectar_a5(0, desde, hasta)
+    variantes = {"regla", "regimen", "modo", "tope", "variante", "estrategia"}
+    seleccion = {}
+    for filtro in filtros:
+        campo, _, valor = filtro.partition("=")
+        if campo not in variantes or not valor or campo in seleccion:
+            raise ValueError(f"Filtro inválido o repetido: {filtro}")
+        seleccion[campo] = valor
+
+    @lru_cache(maxsize=8192)
+    def sesion(texto: str) -> date:
+        if not re.fullmatch(r"[0-9]{8}", texto):
+            raise ValueError("Fecha inválida, usar AAAAMMDD")
+        dia = date.fromisoformat(texto)
+        if not desde <= dia.isoformat()[:7] <= hasta or dia.weekday() >= 5 or a5_bloque(texto) != "DESC":
+            raise ValueError(f"Sesión fuera del calendario DESC solicitado: {texto}")
+        return dia
+
+    abrir = gzip.open if archivo.suffix == ".gz" else open
+    operaciones = []
+    valores = {}
+    with abrir(archivo, "rt", encoding="utf-8-sig", newline="") as f:
+        lector = csv.DictReader(f, strict=True)
+        columnas = lector.fieldnames or []
+        if len(columnas) != len(set(columnas)) or not {"sesion", "salida", "mercado", "completo", *seleccion}.issubset(columnas):
+            raise ValueError("Columnas repetidas o faltantes. Se requieren sesion, salida, mercado, completo y los filtros")
+        for fila in lector:
+            if None in fila or None in fila.values():
+                raise ValueError(f"Fila irregular en línea {lector.line_num}")
+            if any(fila[c] != v for c, v in seleccion.items()):
+                continue
+            for c in sorted(variantes.intersection(columnas)):
+                if valores.setdefault(c, fila[c]) != fila[c]:
+                    raise ValueError(f"Se mezclan variantes. Especificar --filtro {c}=VALOR")
+            inicio, fin = sesion(fila["sesion"]), sesion(fila["salida"])
+            mercado = fila["mercado"].strip().upper()
+            estado = fila["completo"].lower()
+            if not mercado or fin <= inicio or estado not in ("true", "false", "1", "0"):
+                raise ValueError(f"Mercado, duración o estado inválido en línea {lector.line_num}")
+            dia = inicio + timedelta(days=1)
+            while dia < fin:
+                if dia.weekday() < 5:
+                    sesion(dia.strftime("%Y%m%d"))
+                dia += timedelta(days=1)
+            operaciones.append((inicio, fin, mercado, estado in ("true", "1")))
+    if not operaciones:
+        raise ValueError("La selección no tiene filas")
+    activos = {}
+    fechas = set()
+    total = pico = 0
+    for inicio, fin, mercado, completa in sorted(operaciones):
+        activos = {m: t for m, t in activos.items() if t >= inicio}
+        if mercado in activos:
+            raise ValueError(f"Entrada duplicada o solapada en {mercado} el {inicio}")
+        activos[mercado] = fin
+        pico = max(pico, len(activos))
+        if completa:
+            fechas.add(inicio)
+            total += 1
+    datos = proyectar_a5(total, desde, hasta)
+    return dict(datos, completas=total, incompletas=len(operaciones)-total, fechas=len(fechas),
+                fechas_mes=len(fechas)/datos["meses_desc"], simultaneas=pico)

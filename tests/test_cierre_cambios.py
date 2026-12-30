@@ -15,3 +15,13 @@ def test_encuentra_pruebas_de_otras_carpetas():
 def test_un_script_de_estudio_corre_las_guardas_que_revisan_los_estudios():
     """El error: `abiertas.py` pasó el cierre y la guarda de velas falló recién en el CI."""
     assert "tests/test_variantes.py" in pruebas_de(["docs/research/x_20261228/abiertas.py"], ROOT) and pruebas_de(["docs/research/x_20261228/EXPLORACION.md"], ROOT) == []
+
+
+def test_cierre_incluye_pruebas_locales_solo_del_estudio_tocado(tmp_path):
+    for nombre in ("uno", "dos"):
+        carpeta = tmp_path / "docs/research" / nombre
+        carpeta.mkdir(parents=True)
+        (carpeta / "test_curva.py").touch()
+    assert pruebas_de(["docs/research/uno/calculo.py", "docs/research/uno/test_curva.py"], tmp_path) == [
+        "docs/research/uno/test_curva.py"]
+    assert pruebas_de(["docs/research/uno/EXPLORACION.md"], tmp_path) == []

@@ -37,8 +37,23 @@ def pruebas_de(cambiados: list[str], raiz: Path) -> list[str]:
     """Pruebas cambiadas, y las que importan directamente un módulo cambiado de `edgelab/` o `tools/`. Un script de estudio cambiado suma las pruebas que revisan todo `docs/research` (el 2026-12-28 una de ellas falló recién en el CI)."""
     mods = [Path(c).with_suffix("") for c in cambiados if c.endswith(".py") and c.startswith(("edgelab/", "tools/")) and not c.endswith("__init__.py")]
     q = [re.compile(rf"{re.escape('.'.join(m.parts))}\b|from {re.escape('.'.join(m.parts[:-1]))} import [^\n]*\b{re.escape(m.name)}\b" + (rf"|^\s*(import|from) {re.escape(m.name)}\b|{re.escape(m.name)}\.py" if m.parts[0] == "tools" else ""), re.M) for m in mods]
-    if any(re.fullmatch(r"docs/research/[^/]+/.*\.py", c) for c in cambiados): q.append(re.compile(r"""docs/research/\*/\*\.py"""))
-    todas = sorted(p for p in (raiz / "tests").rglob("test_*.py")); return [r for p in todas if (r := p.relative_to(raiz).as_posix()) in cambiados or any(x.search(p.read_text(encoding="utf-8", errors="ignore")) for x in q)]
+    estudios = {Path(c).parts[2] for c in cambiados if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)}
+    if estudios:
+        q.append(re.compile(r"""docs/research/\*/\*\.py"""))
+    elegidas = set()
+    for p in (raiz / "tests").rglob("test_*.py"):
+        ruta = p.relative_to(raiz).as_posix()
+        if ruta in cambiados:
+            elegidas.add(ruta)
+        elif q:
+            texto = p.read_text(encoding="utf-8", errors="ignore")
+            if any(x.search(texto) for x in q):
+                elegidas.add(ruta)
+    # Los estudios tienen pruebas propias fuera de tests/, incluso para scripts importados localmente.
+    for estudio in estudios:
+        for p in (raiz / "docs/research" / estudio).rglob("test_*.py"):
+            elegidas.add(p.relative_to(raiz).as_posix())
+    return sorted(elegidas)
 
 
 def sin_subir() -> list[str]:

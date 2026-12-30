@@ -68,3 +68,28 @@ Corte documental inicial de 174 ramas, 3.055 rutas y 3.477 pares ruta y contenid
 - Se tomó como base de investigación `42323286`. Se integraron la campaña y el pedido de `23a02fa4`, los informes de transferencia y cinco factores ausentes de `8af83c86`. También se recuperó la proyección de frecuencia por calendario que requerían los scripts de Codex y se registró la hipótesis del cierre. Durante la revisión, el control detectó una actualización y se integraron [doce reglas de sorpresas](../research/sorpresas_del_dia_20261229/EXPLORACION.md) de `3f60098a`. Once pierden y la restante da t = 0,4. El catálogo pasó a 3.480 versiones de 3.056 rutas. Quedaron 2.871 rutas locales y 185 sólo en otras ramas. Los demás antecedentes siguen vinculados, incluidos resultados incompatibles. La etiqueta de referencia institucional sigue siendo la indicada en AGENTS.md. Los índices documentales no fusionan código ni modifican reservas.
 - Al empezar, correr `python tools/evidencia.py --remoto`. Si hay versiones nuevas, revisar las rutas indicadas y ejecutar `python tools/evidencia.py --sincronizar`. Esto registra las fuentes. Para adoptar cambios, comparar las reglas, incorporar los archivos compatibles y añadir sólo factores nuevos en [el registro](../research/FACTORES.jsonl). Conservar fallos y documentar discrepancias aquí. Ante cambios de decisión guardar campaña, versión, tramo, costos, comparador, frecuencia, evidencia contraria y próximo criterio de descarte.
 - Al cerrar, ejecutar `python tools/cierre.py`, añadir los cambios con `git add`, correr `python tools/evidencia.py --write` y añadir los índices de docs/evidencia. Verificar con `python tools/evidencia.py`. El control en push y PR contrasta el índice con Git. La revisión remota manual y diaria requiere el workflow en la rama correspondiente y, para el calendario, en la predeterminada. Las ramas borradas permanecen en el historial. El catálogo registra puntas observadas, no versiones intermedias entre revisiones.
+
+## Verificar el conteo de una canasta swing
+
+Desde la raíz, con Python 3.12 y el entorno activo, se puede comprobar una cartera publicada sin descargar barras ni consultar Kaggle.
+
+```sh
+python -m pip install --require-hashes -r requirements/core-bridge-dev.lock
+python -m pip install --require-hashes -r requirements/calendarios-swing.txt
+python -m pip check
+python -m edgelab encaje --cuenta swing_prop --periodo-a5 2008-01 2026-09 --ops-desc docs/research/regimen_nocturno_20261230/LIMITES_OPS.csv.gz --filtro regla=union --filtro tope=4
+```
+
+Se esperan 734 operaciones completas en 405 fechas y 20 incompletas. La proyección usa 130 meses DESC, incluso los vacíos, y 38 meses REP **sólo de calendario**. El resultado ENCAJA verifica mínimos de diseño. No acredita potencia efectiva, rentabilidad ni tolerancia al drawdown. Para contrastar, cambiar a `regla=pareja` da 511 completas y 3,93 por mes, por debajo del mínimo.
+
+- Usar únicamente exportaciones DESC en CSV o CSV.gz. Cada fila representa una posición por mercado. Se requieren `sesion` y `salida` en AAAAMMDD, `mercado` y `completo` (True/False o 1/0). La salida debe ser posterior. Los días de semana intermedios también deben pertenecer a DESC. El control no comprueba feriados de cada bolsa ni la calidad de las velas.
+- Los filtros exactos admiten `regla`, `regimen`, `modo`, `tope`, `variante` y `estrategia`. El comando rechaza mezclar valores de esos campos, duplicar una entrada o reabrir el mismo mercado hasta la fecha de salida inclusive. Una posición incompleta ocupa capacidad aunque no sume frecuencia. La marca de completitud viene del estudio.
+- Salida 0 si alcanza los mínimos, 1 si queda por debajo y 2 para entradas inválidas. El flujo de GitHub Actions «Reproducibilidad swing DESC» comprueba las 12 combinaciones de la tanda 35 y la referencia de la 34. En local, `python tools/cierre.py --rapido` incluye las pruebas de los estudios con cambios en Python desde la base de la rama.
+
+Para ejecutar además el cierre general en Linux x86_64 con Python 3.12, instalar el complemento del validador de esquemas que usa el CI. En una copia parcial, comprobar que estén presentes ambos árboles de esquemas y las rutas citadas en el registro de factores. La prueba de integridad exige que existan en disco.
+
+```sh
+python -m pip install --no-deps --require-hashes -r requirements/jsonschema-ci.lock
+python -m pip check
+python tools/cierre.py
+```

@@ -362,6 +362,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
     p_enc.add_argument("--cuenta", required=True, help="intradia_prop, swing_prop, cripto_prop o capital_propio")
     origen = p_enc.add_mutually_exclusive_group(required=True)
+    origen.add_argument("--ops-desc", type=Path, help="CSV o CSV.gz swing DESC con sesion, salida, mercado y completo")
+    p_enc.add_argument("--filtro", action="append", default=[], help="selección de --ops-desc, por ejemplo regla=union (repetible)")
     origen.add_argument("--conteo-desc", type=int, help="cantidad de operaciones DESC en todo el período")
     p_enc.add_argument("--periodo-a5", nargs=2, metavar=("DESDE", "HASTA"), help="meses AAAA-MM inclusivos, incluso sin operaciones")
     origen.add_argument("--ops-mes", type=float, help="operaciones por mes esperadas (regla o canasta)")
@@ -474,14 +476,24 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sueltos":
         return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
-        if args.conteo_desc is not None or args.periodo_a5:
-            if args.conteo_desc is None or not args.periodo_a5 or args.ops_rep is not None:
-                print("Usar --conteo-desc y --periodo-a5 juntos, sin --ops-rep")
+        if args.filtro and not args.ops_desc:
+            print("--filtro requiere --ops-desc")
+            return 2
+        if args.conteo_desc is not None or args.ops_desc or args.periodo_a5:
+            if args.ops_mes is not None or not args.periodo_a5 or args.ops_rep is not None:
+                print("Usar --conteo-desc o --ops-desc con --periodo-a5, sin --ops-rep")
                 return 2
-            from edgelab.research.encaje import proyectar_a5
+            import csv
+            from edgelab.research.encaje import proyectar_a5, proyectar_operaciones
             try:
-                datos = proyectar_a5(args.conteo_desc, *args.periodo_a5)
-            except ValueError as error:
+                if args.ops_desc:
+                    datos = proyectar_operaciones(args.ops_desc, *args.periodo_a5, args.filtro)
+                    print(f"Operaciones completas: {datos['completas']}. Fechas: {datos['fechas']} ({datos['fechas_mes']:.2f}/mes). "
+                          f"{datos['incompletas']} incompletas excluidas del conteo. Máximo simultáneo con incompletas: {datos['simultaneas']}.")
+                    print("El conteo de contratos no mide independencia ni rentabilidad.")
+                else:
+                    datos = proyectar_a5(args.conteo_desc, *args.periodo_a5)
+            except (ValueError, OSError, EOFError, csv.Error) as error:
                 print(error)
                 return 2
             args.ops_mes, args.ops_rep = datos["ops_mes"], datos["ops_rep"]

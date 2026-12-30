@@ -71,3 +71,43 @@ def test_cli_conteo_proyecta_sin_leer_precios(capsys):
     assert "46 meses DESC, 14 meses REP" in capsys.readouterr().out
     assert main(args + ["394"]) == 0
     assert main(args + ["394", "--ops-rep", "500"]) == 2
+
+
+def test_medido_no_deja_pasar_nan():
+    pre = "Encaje: cuenta=swing_prop; ops_mes=6; ops_rep=200"
+    assert E.verificar_medido(pre, float("nan"), 200)
+    assert E.verificar_medido(pre, 6, float("inf"))
+
+
+def test_archivo_desc_separa_fechas_y_capacidad(tmp_path, capsys):
+    import gzip
+    from edgelab.cli_workflow import main
+    archivo = tmp_path / "ops.csv.gz"
+    with gzip.open(archivo, "wt") as f:
+        f.write("regla,sesion,salida,mercado,completo\n"
+                "a,20200107,20200109,YM,False\n"
+                "a,20200106,20200107,ES,True\n"
+                "a,20200106,20200108,NQ,True\n"
+                "b,20200106,20200108,NQ,True\n")
+    r = E.proyectar_operaciones(archivo, "2020-01", "2020-03", ["regla=a"])
+    assert (r["completas"], r["incompletas"], r["fechas"], r["simultaneas"]) == (2, 1, 1, 3)
+    assert r["ops_mes"] == 1 and r["fechas_mes"] == .5
+    args = ["encaje", "--cuenta", "swing_prop", "--ops-desc", str(archivo), "--periodo-a5", "2020-01", "2020-03"]
+    assert main(args) == 2
+    assert "mezclan variantes" in capsys.readouterr().out
+    assert main(args + ["--filtro", "regla=a"]) == 1
+    assert "Operaciones completas: 2. Fechas: 1" in capsys.readouterr().out
+    assert main(args + ["--filtro", "regla=c"]) == 2
+
+
+def test_archivo_desc_rechaza_solapes_huecos_y_fechas_invalidas(tmp_path):
+    import pytest
+    archivo = tmp_path / "ops.csv"
+    for registro in ["20200106,20200107,ES,True", "20200107,20200108,es,False",
+                     "20200108,20200303,NQ,True", "20200203,20200204,NQ,True",
+                     "20200112,20200114,NQ,True", "20200109,20200108,ES,True",
+                     "20200108,20200109,ES,?", "20200108,20200109,,1",
+                     "20260108,20260109,NQ,1", "20200108,20200109,NQ"]:
+        archivo.write_text("sesion,salida,mercado,completo\n20200106,20200107,ES,True\n" + registro)
+        with pytest.raises(ValueError):
+            E.proyectar_operaciones(archivo, "2020-01", "2020-03", [])

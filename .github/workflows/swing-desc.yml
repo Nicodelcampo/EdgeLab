@@ -1,0 +1,52 @@
+name: Reproducibilidad swing DESC
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/swing-desc.yml'
+      - 'docs/research/regimen_nocturno_20261230/**'
+      - 'docs/research/swing_prima_relativa_20261230/**'
+      - 'docs/research/payout_desc_20261227/*.py'
+      - 'edgelab/research/encaje.py'
+      - 'edgelab/cli_workflow.py'
+      - 'edgelab/holdout.py'
+      - 'edgelab/costos.py'
+      - 'tools/cierre.py'
+      - 'requirements/calendarios-swing.txt'
+      - 'requirements/core-bridge-dev.lock'
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            config
+            edgelab
+            tools
+            tests
+            requirements
+            docs/research/canon_props_intradia_20261225
+            docs/research/payout_desc_20261227
+            docs/research/swing_prima_relativa_20261230
+            docs/research/regimen_nocturno_20261230
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements/core-bridge-dev.lock
+            requirements/calendarios-swing.txt
+      - run: |
+          python -m pip install --require-hashes -r requirements/core-bridge-dev.lock
+          python -m pip install --require-hashes -r requirements/calendarios-swing.txt
+          python -m pip check
+      - run: >-
+          python -m pytest -q tests/test_encaje.py tests/test_cierre_cambios.py
+          docs/research/swing_prima_relativa_20261230/test_swing.py
+          docs/research/regimen_nocturno_20261230/test_regimen.py
