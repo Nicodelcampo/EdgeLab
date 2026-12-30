@@ -29,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.copia_completa import exigir
 RAICES = ("edgelab", "tools")
 CATALOGO = ROOT / "docs" / "HERRAMIENTAS.md"
 BASELINE = ROOT / "config" / "clones_baseline.json"
@@ -159,7 +160,7 @@ def main():
         print("\nSi alguno ya lo hace: reutilizarlo. Si se construye igual, el commit dice qué se encontró y por qué no sirve.")
     elif a.cmd == "catalogo":
         txt = catalogo()
-        if a.write: CATALOGO.write_text(txt, encoding="utf-8", newline="\n"); print(CATALOGO.relative_to(ROOT))
+        if a.write: exigir(ROOT, "tools", ".py"); CATALOGO.write_text(txt, encoding="utf-8", newline="\n"); print(CATALOGO.relative_to(ROOT))
         elif a.check:
             ok = CATALOGO.exists() and CATALOGO.read_text(encoding="utf-8") == txt
             print("OK" if ok else "docs/HERRAMIENTAS.md desactualizado: python tools/existente.py catalogo --write (y mirá qué ya existía)"); sys.exit(0 if ok else 1)
