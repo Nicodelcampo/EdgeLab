@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (140)
+## PISTA_VIVA (141)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
+  - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
+  - Dónde: NQ swing 15:55 NY, hasta tres ruedas
+  - Siguiente: Reconciliar dos horizontes incompletos y medir solape con IBS_US2 y Carril 2 en papel. Reservas cerradas.
+  - Evidencia: `docs/research/swing_prima_relativa_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
