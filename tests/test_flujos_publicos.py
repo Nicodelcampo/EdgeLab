@@ -26,3 +26,12 @@ def test_cupones_cada_seis_meses_despues_de_emitido():
 
 def test_salidas_a_bolsa_no_guarda_el_futuro():
     h = "<tr>" + "".join(f"<td>{x}</td>" for x in ("Jan 17, 2020", "<a>VEL</a>", "Velocity", "$13.00", "$15.04", "15.69%")) + "</tr>"; T = P.leer_bolsa(h); assert T.to_dict("records") == [dict(fecha=20200117, simbolo="VEL", precio=13.0)]
+
+
+def test_lista_de_florida(monkeypatch, tmp_path):
+    """Las celdas vacías no se escriben en el archivo: se leen por letra de columna, no por posición."""
+    import zipfile
+    n = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'; s = ["offer date", "Ticker", "ADR (2=ADR)", "VRC"]; c = lambda r, t, v: f'<c r="{r}"{t}><v>{v}</v></c>'; i = ' t="s"'
+    h = c("A1", i, 0) + c("C1", i, 1) + c("E1", i, 2), c("A2", "", 20100105) + c("E2", "", 1), c("A3", "", 20120203) + c("C3", i, 3) + c("E3", "", 5), c("A4", "", 20261113) + c("E4", "", 1)
+    with zipfile.ZipFile(tmp_path / "salidas_florida.xlsx", "w") as z: z.writestr("xl/sharedStrings.xml", f"<sst {n}>" + "".join(f"<si><t>{x}</t></si>" for x in s) + "</sst>"); z.writestr("xl/worksheets/sheet1.xml", f"<worksheet {n}><sheetData>" + "".join(f"<row>{x}</row>" for x in h) + "</sheetData></worksheet>")
+    monkeypatch.setattr(P, "PUBLICO", tmp_path); P.salidas_florida.cache_clear(); T = P.salidas_florida(); P.salidas_florida.cache_clear(); assert T.to_dict("list") == dict(fecha=[20100105, 20120203], simbolo=["", "VRC"], tipo=[1, 5])

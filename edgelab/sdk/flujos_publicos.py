@@ -26,6 +26,7 @@ TESORO = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/acc
 GLD = "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&exchange=NYSE&lang=en"
 RECOMPRAS = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations?fields=operation_date,operation_close_time_est,total_par_amt_accepted&filter=operation_date:gte:2024-01-01&page%5Bsize%5D=5000"
 BOLSA = "https://stockanalysis.com/ipos/{}/"            # listas completas desde 2019
+FLORIDA = "https://site.warrington.ufl.edu/ritter/files/IPO-age.xlsx"       # todas las salidas desde 1975, sin precio
 HOJA = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -47,6 +48,8 @@ def bajar() -> list[str]:
     if not f.exists(): pd.DataFrame(json.loads(_pedir(RECOMPRAS))["data"]).to_csv(f, index=False); hechos.append(f.name)
     f = PUBLICO / "salidas_a_bolsa.csv"
     if not f.exists(): pd.concat([leer_bolsa(_pedir(BOLSA.format(a)).decode("utf-8")) for a in range(2019, FIN // 10000 + 1)]).to_csv(f, index=False); hechos.append(f.name)
+    f = PUBLICO / "salidas_florida.xlsx"
+    if not f.exists(): b = _pedir(FLORIDA); zipfile.ZipFile(io.BytesIO(b)).testzip(); f.write_bytes(b); hechos.append(f.name)
     f = PUBLICO / "gld.xlsx"
     if not f.exists(): b = _pedir(GLD); zipfile.ZipFile(io.BytesIO(b)).testzip(); f.write_bytes(b); hechos.append(f.name)
     return hechos
@@ -89,6 +92,15 @@ def cupones(T: pd.DataFrame) -> pd.Series:
 def salidas_a_bolsa(minimo: float = 12.) -> np.ndarray:
     """Primer día de cotización de cada empresa nueva desde 2019, una entrada por empresa. `minimo` saca las cáscaras que salen a 10 dólares y las muy chicas. El precio se fija la noche anterior."""
     T = pd.read_csv(_archivo("salidas_a_bolsa.csv")); return np.sort(T.fecha[(T.precio >= minimo) & (T.fecha < FIN)].to_numpy(int))
+
+
+@lru_cache(maxsize=1)
+def salidas_florida() -> pd.DataFrame:
+    """Lista de la Universidad de Florida desde 1975: `fecha`, `simbolo` y `tipo` (1 empresa, 2 extranjera; el resto son fondos y otros)."""
+    z = zipfile.ZipFile(_archivo("salidas_florida.xlsx")); s = ["".join(t.text or "" for t in x.iter(HOJA + "t")) for x in ElementTree.fromstring(z.read("xl/sharedStrings.xml"))]; F = []
+    for r in ElementTree.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(HOJA + "row"): F.append({re.sub(r"\d", "", c.get("r", "")): s[int(v)] if c.get("t") == "s" else v for c in r.iter(HOJA + "c") if (v := c.findtext(HOJA + "v")) is not None})
+    if (F[0].get("A"), F[0].get("C"), F[0].get("E")) != ("offer date", "Ticker", "ADR (2=ADR)"): raise ValueError(f"cambió el formato de la lista de Florida: {F[0]}")
+    T = pd.DataFrame([(f.get("A"), f.get("C", ""), f.get("E", "")) for f in F[1:]], columns=["fecha", "simbolo", "tipo"]); T["fecha"] = pd.to_numeric(T.fecha, errors="coerce"); T["tipo"] = pd.to_numeric(T.tipo, errors="coerce"); T = T.dropna().astype(dict(fecha=int, tipo=int)); return T[T.fecha < FIN].reset_index(drop=True)
 
 
 def recompras() -> np.ndarray:

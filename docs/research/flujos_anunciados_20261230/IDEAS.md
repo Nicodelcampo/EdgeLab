@@ -27,3 +27,12 @@ Estado: PLAN, escrito y subido antes de medir. Sólo DESC. No abre REP ni HOLDOU
 La que falla la 1 se cierra sin variantes. **Sólo informe:** S&P, Nasdaq y Dow.
 
 **Lo que espero:** 1 y 2 con signo correcto y chicas, quizás confundidas con que las empresas salen a cotizar cuando el mercado sube. 3 parecida al cambio de mes, ya conocido.
+
+## Anexo: la misma regla 1 en años que no la eligieron (escrito después de la primera medición y antes de ésta)
+La primera medición dio, en la idea 1 desde 2019, bruto +0,049 en el Russell (t 1,5) y signo positivo en los cuatro índices. No pasa la vara y no se toca la regla. Se prueba **igual** en 2008-2018, con otra lista pública (Universidad de Florida, tipos 1 y 2: empresas y extranjeras), que en 2019-2026 da la misma fecha en 672 de 682 empresas comunes.
+
+- **Regla:** día con al menos una empresa nueva → vender 09:32 a 15:55, stop 0,5 rangos. Sesiones de DESC anteriores a 2019.
+- **Diferencia inevitable:** esa lista no trae precio de colocación, así que no se puede exigir 12 dólares.
+- **Mercados:** ES, NQ, YM y EMD (medianas), promediados por día; el Russell sólo tiene velas desde 2017.
+- **Pasa si:** promedio neto mayor que cero con t de 2 o más, y p ≤ 0,05 corriendo la serie de días. Si el bruto es cero o negativo, la idea se cierra.
+- Es una lectura más: con ésta son seis.
