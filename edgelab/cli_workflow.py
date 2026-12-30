@@ -241,10 +241,13 @@ def cmd_sinapsis(forzar: bool) -> int:
     print(SI.texto(SI.actualizar(ROOT, forzar), ROOT)); return 0
 
 
-def cmd_explorar(lote: str, todo: bool = False) -> int:
-    from edgelab.sdk import fichas as F
+def cmd_explorar(lote: str, todo: bool = False, compite: bool = True) -> int:
+    from edgelab.sdk import competencia as CO, fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
+    if compite and CO.toca(d):
+        T = CO.correr(d, procesos=F.procesos_posibles()); print(CO.tabla(T) + "\n\nPrimero compitieron (lo propuesto quedó en PROPUESTAS.json; `--sin-competir` mide todo). Se miden las que pasan.\n")
+        if not T.pasa.any(): print("Ninguna vale la corrida: no se midió nada."); return 1
     r = F.explorar(d, dt.date.today().isoformat(), procesos=F.procesos_posibles(), tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
     if (n := sum(t["sin_correr"] for t in r["tanteo"])): print(f"Tanteo: {n} variantes sin correr porque su primera ficha no cubre el costo en años pares (--todo las corre igual).")
@@ -411,7 +414,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_conf.add_argument("camp_id")
     p_sin = sub.add_parser("sinapsis", help="Red que aprende sola de todas las operaciones intradía guardadas: se reexamina, muestra qué estados mueven a más estrategias y se apaga si reprueba.")
     p_sin.add_argument("--forzar", action="store_true", help="Recalcula aunque no haya corridas nuevas.")
-    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
+    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. Con tres ideas intradía o más, antes compiten.")
+    p_exp.add_argument("--sin-competir", action="store_true", help="mide todas las ideas tal como vinieron")
     p_exp.add_argument("lote"); p_exp.add_argument("--todo", action="store_true", help="Sin tanteo: corre todas las variantes aunque la primera de su grupo no cubra el costo.")
 
     from edgelab import cli_piezas
@@ -514,7 +518,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sinapsis":
         return cmd_sinapsis(args.forzar)
     if args.cmd == "explorar":
-        return cmd_explorar(args.lote, args.todo)
+        return cmd_explorar(args.lote, args.todo, not args.sin_competir)
     if args.cmd == "potencia":
         return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":

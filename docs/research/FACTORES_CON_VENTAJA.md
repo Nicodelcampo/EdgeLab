@@ -665,7 +665,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (163)
+## PALANCA_DE_DISENO (164)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -749,6 +749,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC, 436 fichas intradía contra 69 reglas leídas; parte es esperable porque incluye las fichas de las que salieron esas reglas
   - Siguiente: Si explorar o leer marca la misma apuesta, no contarla como idea nueva ni pedir otra lectura; buscar donde no se parece a nada: flujos de oro, COT, prima de opciones
   - Evidencia: `docs/research/friccion_segunda_vuelta_20261230/EXPLORACION.md`, `edgelab/sdk/ya_leidas.py`
+- **Elegir entre ideas propuestas, y entre versiones de cada una, antes de medirlas y sin mirar ganancias** (`F-ELEGIR-IDEAS-POR-COSTO-CONTRA-MOVIMIENTO`, 2026-12-30, competencia_de_ideas_20261230)
+  - Efecto: Un criterio aguanta en todas las épocas: costo chico contra lo que se mueve la posición. Tercio elegido +0,128 desvíos netos por día contra +0,019 del resto (orden 0,40, p 0,003); entre versiones +0,015 y entre mercados +0,018. Elegir la que más ganó en años pares no gana más en impares (p 0,18)
+  - Dónde: 423 fichas intradía, 46 señales, DESC desde 2018
+  - Siguiente: Usar `competir`; comprobar el criterio con las próximas ideas nuevas
+  - Evidencia: `docs/research/competencia_de_ideas_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2245,7 +2250,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (404)
+## NO_REPETIR (405)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2394,6 +2399,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Índices, metales, energía y bonos, DESC
   - Siguiente: No volver a barrer lo ya medido; hacen falta motivos nuevos
   - Evidencia: `docs/research/pistas_por_neto_20261230/EXPLORACION.md`
+- **Ir en contra de un golpe de 0,15 rangos tras las aperturas y fijaciones de precio (Europa, COMEX, crudo, Shanghái, datos de 08:30, Russell 10:01, Dow 09:31), comprar la mañana del vencimiento del VIX y metales contra especuladores** (`F-GOLPE-DE-APERTURAS-Y-FIJACIONES-NO`, 2026-12-30, primera_competencia_20261230)
+  - Efecto: Once ideas: ninguna gana neto con t mayor que 0,5; metales 08:20 t −3,2 y 13:30 −2,2, crudo 14:31 −2,5, índices 08:31 −2,5. Las dos mejoradas pierden (−0,016 y −0,054 rangos)
+  - Dónde: DESC desde 2018, costo de hoy
+  - Siguiente: No repetir estos horarios con golpe contra la apertura
+  - Evidencia: `docs/research/primera_competencia_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

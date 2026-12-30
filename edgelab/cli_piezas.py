@@ -21,7 +21,7 @@ def registrar(sub: Any) -> None:
     p.add_argument("--stop", nargs="+", default=["no"], help="en unidades, `no` o `estructura`"); p.add_argument("--objetivo", nargs="+", default=["no"], help="en R, o `no`"); p.add_argument("--unidad", default="atr20")
     p.add_argument("--salida-dias", metavar="tope=5,ibs=0.5,rango=dia", help="cruza días"); p.add_argument("--contrato", choices=("micro", "mini"), default="micro"); p.add_argument("--costo", choices=("fijo", "hora"), default="fijo"); p.add_argument("--invertir", action="store_true")
     p.add_argument("--filtro", nargs="+", default=["no"], metavar="[!]NOMBRE[:param=valor,…]", help="otra señal que prende o apaga la regla, p. ej. MIEDO o MIEDO:desde=25; con ! adelante opera cuando no está; `no` = sin filtro")
-    p.add_argument("--pregunta", default=""); p.add_argument("--motivo", default="", help="quién está obligado a operar a esa hora y por qué, escrito antes de medir; sin esto la cuenta supone que afuera queda 5 %%, no 30 %%"); p.add_argument("--competir", action="store_true", help="antes de medir, deja sólo las mejores ideas en su mejor versión"); p.add_argument("--correr", action="store_true")
+    p.add_argument("--pregunta", default=""); p.add_argument("--motivo", default="", help="quién está obligado a operar a esa hora y por qué, escrito antes de medir; sin esto la cuenta supone que afuera queda 5 %%, no 30 %%"); p.add_argument("--sin-competir", action="store_true", help="con --correr: mide todo tal como vino"); p.add_argument("--correr", action="store_true")
     p = sub.add_parser("competir", help="ANTES de medir: hace competir las ideas de un lote y deja la mejor versión de las que ganan, sin mirar ganancias. Después se corre `explorar`."); p.add_argument("lote"); p.add_argument("--quedan", type=int, default=None, help="cuántas pasan; sin esto, un tercio (de una a cinco)")
     p = sub.add_parser("revisar", help="Prueba todas las piezas y los datos: que nada mire el futuro, que dos corridas den lo mismo y que las velas estén sanas."); p.add_argument("--mercados", nargs="+", default=["NQ", "GC", "ZN"]); p.add_argument("--senal", nargs="+")
     p = sub.add_parser("estrategias", help="Audita las estrategias con alguna ventaja (config/estrategias.json); con --write deja la hoja y las operaciones de referencia para NT8."); p.add_argument("ids", nargs="*"); p.add_argument("--write", action="store_true"); p.add_argument("--lista", action="store_true", help="sólo muestra la última auditoría guardada")
@@ -90,10 +90,9 @@ def _armar(args: argparse.Namespace) -> int:
     try: L = armar(args)
     except (ValueError, KeyError) as x: print(f"No se puede armar: {x}"); return 1
     d.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(pregunta=args.pregunta, fichas=L), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"); print(f"{len(L)} fichas en {f.relative_to(ROOT).as_posix()}")
-    if args.competir and (r := _competir(args.lote, None)): return r
     if args.correr:
         from edgelab.cli_workflow import cmd_explorar
-        return cmd_explorar(args.lote)
+        return cmd_explorar(args.lote, compite=not args.sin_competir)
     print(f"Medir: python -m edgelab explorar {args.lote}"); return 0
 
 

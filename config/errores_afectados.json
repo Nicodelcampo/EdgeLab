@@ -256,5 +256,15 @@
    "Al rehacer las listas aparecieron una a cuatro operaciones distintas en 15 reglas: eran anteriores a corregir la semana del 19 al 23 de octubre de 2020 (K76)"
   ],
   "resuelto": "2026-12-30: las listas traen `costo` y `R_puntos`; de_estrategia falla si faltan; tests/test_panorama.py compara el costo de cada lista con el de la auditoría"
+ },
+ "K83": {
+  "fecha": "2026-12-30",
+  "que": "YA_LEIDAS.csv.gz se guardó en docs/estrategias y la red de sinapsis lo leía como una estrategia: `explorar` medía bien y se cortaba al final, sin actualizar la red",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Ningún número cambia: el corte era después de guardar la medición"
+  ],
+  "resuelto": "2026-12-30: curadas saltea lo que no trae entrada y salida; tests/test_competencia.py la corre sobre la carpeta real y exige que estén todas las estrategias de un día"
  }
 }

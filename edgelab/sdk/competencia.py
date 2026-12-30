@@ -112,6 +112,14 @@ def tabla(T: pd.DataFrame) -> str:
     return "\n".join(L + [f"| {i} | {'**pasa**' if p else 'no: ' + w} | {cambios(a, b)} | {v(d, '.1f')} | {v(s, '.0f')} | {v(c, '.3f')} | {v(e, '.0f')} |" for i, p, w, a, b, d, s, c, e in zip(T.id, T.pasa, T.porque, T.propuesta, T.ficha, g("dias_mes"), g("se_mueve_usd"), g("costo_mov"), g("bruto_pedido"))])
 
 
+def toca(carpeta: Path, minimo: int = 3) -> bool:
+    """¿Hay que hacerlas competir antes de medir? Sí con `minimo` ideas intradía o más; no si ya compitieron, ya se midieron o hay un pre-registro."""
+    if any((carpeta / x).exists() for x in ("COMPETENCIA.md", "MEDIDAS.json", "PREREGISTRO.md", "PLAN.json")): return False
+    fs = F.expandir(json.loads((carpeta / "FICHAS.json").read_text(encoding="utf-8")))
+    try: return not any(f.get("salida_dias") for f in fs) and len({idea(f) for f in fs}) >= minimo
+    except (ValueError, KeyError): return len(fs) >= minimo          # hay una mal armada: la competencia dice cuál
+
+
 def correr(carpeta: Path, quedan: int | None = None, procesos: int = 1) -> pd.DataFrame:
     """Compite el lote de `carpeta`: guarda lo propuesto en PROPUESTAS.json, la tabla en COMPETENCIA.md y deja en FICHAS.json sólo las ganadoras, ya mejoradas, listas para `explorar`."""
     pr, fi = carpeta / "PROPUESTAS.json", carpeta / "FICHAS.json"

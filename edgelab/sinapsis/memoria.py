@@ -135,6 +135,7 @@ def curadas(raiz: Path, ses: np.ndarray, minimo: int = 60) -> Memoria:
     filas = []
     for p in sorted((raiz / "docs/estrategias").glob("*.csv.gz")):
         d = pd.read_csv(p)
+        if not {"entra_ny", "sale_ny", "R_bruto"} <= set(d): continue          # en esa carpeta también vive YA_LEIDAS, que no es una estrategia (K83)
         if (pd.to_datetime(d.sale_ny) - pd.to_datetime(d.entra_ny)).max() > pd.Timedelta(hours=24): continue
         for m, g in d.groupby("mercado"):
             s = g.groupby("sesion").R_bruto.sum(); s = s[np.isin(s.index, ses) & np.array([_desc(int(i)) for i in s.index], bool)]

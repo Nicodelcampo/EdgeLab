@@ -88,7 +88,7 @@ Antes de pedir o bajar algo: `python -m edgelab datos <palabra>`. Nada desde el 
 
 Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.sdk` (firmas: `codigo sdk.contexto_minuto`).
 
-- **Probar una idea nueva:** `donde` → `buscar "<idea>"` → `exige --dias-mes N --mercado M --ventana HH:MM-HH:MM --familia F` → motivo en IDEAS.md, subido → `armar <lote> --senal … --ventana … --stop … --correr`. El bruto tiene que cubrir el costo; si no, se corta.
+- **Probar una idea nueva:** `donde` → `buscar "<idea>"` → `exige --dias-mes N --mercado M --ventana HH:MM-HH:MM --familia F` → motivo en IDEAS.md y en cada ficha, subido → `armar <lote> --senal … --ventana … --stop …` → `explorar <lote>`. Con tres ideas o más compiten solas antes de medirse (`competir`): se queda con la mejor versión de las que valen la pena, sin mirar ganancias. Escribí muchas ideas distintas con motivo y no las pulas a mano. El bruto tiene que cubrir el costo; si no, se corta.
 - **Leer el resultado:** `leer <lote>`: cuánto gana, de dónde sale, si es ruido, qué dieron afuera las parecidas y si es una apuesta ya leída con otro nombre.
 - **Mejorar una regla que ya gana:** `edgelab.sdk.variantes`: `preparar`, `elegir_afuera` (elige dejando un año afuera) y `prueba_neutra`. Mover varias perillas a la vez y quedarse con la mejor no conserva.
 - **Cruzar una regla con el estado de 15 mercados:** `contexto_minuto.de_operaciones` ordena las entradas; `contexto_minuto.contexto(X, T)` da factores con signo y estados justo antes de cada una; `barrido.cruces(S, E)` los combina y `barrido.juzgar(X, y, bloque, az, dia=…)` dice si lo aprendido del pasado acierta después. Con menos de 1.200 operaciones casi todo es ruido: juntar reglas parecidas.
