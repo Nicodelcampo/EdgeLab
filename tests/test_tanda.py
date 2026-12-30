@@ -47,3 +47,11 @@ def test_base_se_carga_con_dos_nombres_y_el_mismo_cache(tmp_path):
               "x = np.ones((1, 9)); r = B._ejecutar(x, x, x, x, np.zeros(1, np.int64), np.ones(1, np.int64), np.full(1, 5), np.ones(1), np.ones(1), 5); assert r[0, 0] == 1 and r[0, 3] == 5")
     for nombre in ("base", "base_mom"):
         r = subprocess.run([sys.executable, "-c", codigo, nombre, str(ruta)], env={**os.environ, "NUMBA_CACHE_DIR": str(tmp_path), "PYTHONPATH": str(raiz)}, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-800:]
+
+
+def test_primeras_del_dia_no_mira_la_ganancia():
+    from edgelab.sdk.tanda import primeras_del_dia
+    T = pd.DataFrame([(1, "ES", 600, "b", -1.), (1, "RTY", 600, "a", -2.), (1, "RTY", 610, "c", 9.), (1, "YM", 700, "a", 9.), (2, "ES", 900, "a", 3.)], columns=["fecha", "sym", "ent", "regla", "bruto"]); o = ("RTY", "YM", "ES")
+    a = primeras_del_dia(T, o); assert a.sym.tolist() == ["RTY", "ES"] and a.bruto.tolist() == [-2., 3.]
+    b = primeras_del_dia(T.assign(bruto=-T.bruto).sample(frac=1, random_state=1), o, 2); assert list(zip(b.fecha, b.sym, b.ent)) == [(1, "RTY", 600), (1, "ES", 600), (2, "ES", 900)]
+    with pytest.raises(ValueError, match="orden"): primeras_del_dia(T, ("ES", "YM"))

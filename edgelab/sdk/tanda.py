@@ -112,3 +112,11 @@ def principal(base: Any, ideas: dict[str, Regla], replicas: dict[str, Regla], ca
     if not {"--cuenta", "--futuro"} & set(args):
         T["tope_azar_t"] = K.tope_azar([L[k] for k in ideas if k in L], az) if any(k in L for k in ideas) else np.nan; q = T.idea.isin(list(ideas)); T[q].round(4).to_csv(carpeta / "TABLA.csv", index=False); T[~q].round(4).to_csv(carpeta / "REPLICAS.csv", index=False)
     print(T.round(3).T.to_string())
+
+
+def primeras_del_dia(T: pd.DataFrame, orden: tuple[str, ...], tope: int = 1) -> pd.DataFrame:
+    """Varias reglas y mercados en una sola cuenta: quedan las `tope` primeras entradas de cada día. Si dos entran en el mismo minuto manda `orden`, fijado de antemano, y nunca se toma dos veces el mismo mercado.
+    Elegir por la ganancia o por algo que pasa después de la primera entrada es mirar el futuro; acá sólo se usan la hora de entrada, el mercado y el nombre de la regla."""
+    if not set(T.sym) <= set(orden): raise ValueError(f"mercados sin lugar en `orden`: {sorted(set(T.sym) - set(orden))}")
+    x = T.assign(_o=T.sym.map({s: k for k, s in enumerate(orden)})).sort_values(["fecha", "ent", "_o", "regla"], kind="stable").drop_duplicates(["fecha", "sym"])
+    return x.groupby("fecha").head(tope).drop(columns="_o").reset_index(drop=True)

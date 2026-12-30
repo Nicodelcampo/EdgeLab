@@ -29,3 +29,5 @@ Lectura en dos preguntas: Pregunta 1, casi todas ganan poco en DESC (la mejor, C
 - 386 de 40.158 operaciones de la prueba de salidas caen en medios horarios y se sacaron de todas las salidas por igual.
 
 **Qué sigue:** no tocar más entradas, salidas ni stops de estas diez. Si se diseña otra regla de momentum en índices, pedirle el contexto desde el principio.
+
+La continuación (las seis en un contrato por día) está en `docs/research/momentum_un_contrato_20261230/`.
