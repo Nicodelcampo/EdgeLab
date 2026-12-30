@@ -32,3 +32,10 @@ Las otras poco trabajadas son las seis de `momentum_con_motivo_20261226` (stops 
 
 **Criterio.** Pasa la palanca que, con las seis juntas: separa con t de 2,2 o más (dos pruebas) y p de 0,025 o menos repartiendo la etiqueta por regla y año; separa antes y después de 2018; va para el mismo lado en 4 de 6 reglas (3 de 5 en índices si una no opera); y lo que queda gana neto con t de 2 o más. En las operaciones de control de esas mismas reglas (sin el motivo) la separación tiene que ser menor: si no, es la palanca sola y ya se sabe que sola no paga.
 **Aviso:** CIERRE_CONFIRMADO y ACUERDO_FRESCO ya gastaron REP y HOLDOUT sin palanca (bruto afuera +0,031 y 0,000). Lo que salga es una pista de DESC.
+
+## Tercera vuelta: salir cuando la causa ya cobró (escrita después de ver las dos primeras y antes de medir esta)
+Las palancas 4 y 5 no cumplen: PAREJO no separa (t −0,5) y CONTEXTO va bien orientado en 5 de 6 reglas y en las dos épocas, pero con t 1,1.
+6. **CORTA:** salir a los 60, 120 o 180 minutos de la entrada en vez de sostener hasta las 15:55. Motivo: el que está obligado opera al principio (la nota de momentum ya decía que casi todo el recorrido llega en la primera hora); lo que sigue agrega riesgo y no ganancia, y a una cuenta prop le importa la ganancia por unidad de riesgo. El costo es el mismo, así que la ganancia bruta que se pierde pesa entera.
+
+Se prueba en las cuatro familias que devuelven y en las seis que siguen, cada regla con la misma salida para todos sus mercados. Se elige dejando un año afuera, una sola salida por mitad (devuelven, siguen), por el t del resultado neto diario.
+**Criterio.** Pasa si, en los años que no eligieron, el Sharpe sube 0,2 o más contra la original, la diferencia sale positiva en 95 % de los sorteos por bloques de meses, y sube en más de la mitad de las reglas. Es la última vuelta de esta tanda: si no pasa, se cierra.

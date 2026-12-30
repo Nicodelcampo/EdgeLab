@@ -36,3 +36,14 @@ def test_no_usa_futuro_y_lo_detecta(monkeypatch):
 
 def test_tercios_no_cuenta_hoy():
     x = pd.Series(np.r_[np.arange(30.), 100., 0.]); t = N.tercios(x, 20); assert t.iloc[30] == 1 and t.iloc[31] == -1 and t.iloc[5] == 0
+
+
+def test_base_se_carga_con_dos_nombres_y_el_mismo_cache(tmp_path):
+    """2026-12-30: con la función compilada dentro de base.py, el segundo nombre daba ModuleNotFoundError al leer el caché."""
+    import os, subprocess, sys
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]; ruta = raiz / "docs/research/momentum_con_motivo_20261226/base.py"
+    codigo = ("import sys, numpy as np\nfrom importlib.util import module_from_spec as m, spec_from_file_location as s\ne = s(sys.argv[1], sys.argv[2]); B = m(e); sys.modules[sys.argv[1]] = B; e.loader.exec_module(B)\n"
+              "x = np.ones((1, 9)); r = B._ejecutar(x, x, x, x, np.zeros(1, np.int64), np.ones(1, np.int64), np.full(1, 5), np.ones(1), np.ones(1), 5); assert r[0, 0] == 1 and r[0, 3] == 5")
+    for nombre in ("base", "base_mom"):
+        r = subprocess.run([sys.executable, "-c", codigo, nombre, str(ruta)], env={**os.environ, "NUMBA_CACHE_DIR": str(tmp_path), "PYTHONPATH": str(raiz)}, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-800:]

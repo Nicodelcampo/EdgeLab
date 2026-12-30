@@ -7,10 +7,10 @@ import sys, json
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np, pandas as pd
-from numba import njit
 from edgelab import costos
 from edgelab.sdk import fichas as F, senales as Q
 from edgelab.sdk.filtros import corrimiento
+from edgelab.sdk.tanda import ejecutar as _ejecutar
 
 INDICES, METALES, ENERGIA, BONOS, DIVISAS = ("ES", "NQ", "YM", "RTY"), ("GC", "SI", "HG"), ("CL", "NG"), ("ZN", "ZB"), ("6E", "6B", "6J")
 TODOS = (*INDICES, "EMD", *METALES, *ENERGIA, *BONOS, *DIVISAS, "NKD")
@@ -53,26 +53,6 @@ def costo(sym: str, a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, bool]:
     try: return np.full(np.shape(a), float(costos.friccion_rt_puntos(k, "base"))), False
     except costos.CostoNoMedido:
         with costos.estimados_permitidos("exploración 2026-12-26: sólo pista, se marca en la tabla"): return np.full(np.shape(a), float(costos.friccion_rt_puntos(k, "base"))), True
-
-
-@njit(cache=True)
-def _ejecutar(O, H, L, C, fila, ent, sal, lado, dist, tol):
-    n = len(fila); R = np.full((n, 4), np.nan)                 # entrada, salida, columna de entrada y de salida
-    for k in range(n):
-        i, g = fila[k], lado[k]; e = -1
-        for j in range(ent[k], min(ent[k] + tol + 1, sal[k])):
-            if O[i, j] == O[i, j]: e = j; break
-        if e < 0: continue
-        pe = O[i, e]; st = pe - g * dist[k]; px = np.nan; jx = -1; ult = np.nan; ju = -1
-        for j in range(e, min(sal[k] + tol + 1, O.shape[1])):
-            if O[i, j] != O[i, j]: continue
-            if j >= sal[k]: px = O[i, j]; jx = j; break
-            if j > e and g * (O[i, j] - st) <= 0: px = O[i, j]; jx = j; break          # hueco: se paga la apertura
-            if (g > 0 and L[i, j] <= st) or (g < 0 and H[i, j] >= st): px = st; jx = j; break
-            ult = C[i, j]; ju = j
-        if jx < 0 and ju >= 0 and sal[k] - ju <= 30: px = ult; jx = ju                 # cierre anticipado o minuto sin velas
-        if jx >= 0: R[k, 0] = pe; R[k, 1] = px; R[k, 2] = e; R[k, 3] = jx
-    return R
 
 
 def operar(M: Mkt, fila, ent, sal, lado, stop: float = 0.5, clase=None, tol: int = 5) -> pd.DataFrame:
