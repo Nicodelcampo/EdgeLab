@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 146
+- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 147
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
@@ -33,7 +33,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (374 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (375 vigentes en FACTORES.jsonl)
 - `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
 - `F-VIX-A-FAVOR-T-ORB-2020-2022-NO` (2026-12-29): VIX a favor de la operación desde las 09:30 como filtro de T y ORB_NQ
 - `F-VACIO-APOYO-EXTERNO-26` (2026-12-29): Usar presión M1 del índice vecino para anticipar cruce de vacíos
@@ -44,6 +44,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-RESULTADO-DE-SUBASTA-EN-CINCO-MINUTOS` (2026-12-29): Parte de los operadores primarios y cola de cada subasta del Tesoro, contra l…
 - `F-REPARTO-DE-TAMANO-ACOMPANADAS-NO` (2026-12-29): Más tamaño a T y ORB_NQ cuando van acompañadas y menos cuando van solas, con…
 - `F-PETROLEO-ORO-CON-MOTIVO-NO` (2026-12-29): Ocho reglas intradía de petróleo, gas y oro con motivo previo: sorpresa y niv…
+- `F-PAPERS-SSRN-OBLIGADOS-NO-PAGAN` (2026-12-29): Ideas de los papers de SSRN: comprar índices tras la compra de bonos de la Fe…
 - `F-MINERAS-DE-ORO-BAJAR-COSTO-NO-ALCANZA` (2026-12-29): Banda de ruido en mineras de oro con menos costo: una entrada hasta el cierre…
 - `F-MIEDO-RELATIVO-ENTRE-MERCADOS-NO` (2026-12-29): Comparar índices de volatilidad diarios entre sí (VXN, RVX, VXD, OVX y GVZ co…
 - `F-MIEDO-PROPIO-PETROLEO-ORO-VALE-LO-QUE-CUESTA` (2026-12-29): Seguir el día hacia la liquidación de petróleo y oro cuando su propio índice…
@@ -57,9 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ATRAPADOS-RUSSELL-DOW-ORO-NO-PAGA` (2026-12-29): Russell, Dow y oro de 10:01 a 15:55: seguir contra fondos muy vendidos o gest…
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
 - `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
-- `F-VACIOS-VOLUMEN-M1-NO-PAGA` (2026-12-28): Entrar a una zona de poco volumen del perfil armado con velas M1 (con o sin z…
-- `F-TRZ-SIN-COMPLEMENTO-CHICO` (2026-12-28): Agregar patas de pocas operaciones (oro y Russell de las 10:02, BCE_SIGUE, TE…
-- Ver lista completa `NO_REPETIR` (374) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (375) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

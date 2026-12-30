@@ -80,9 +80,9 @@
  "en_curso": {
   "fecha": "2026-12-29",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Russell, Dow y oro con quien tiene que cerrar durante horas: seis ideas en DESC, ninguna paga. Seguir contra especuladores atrapados existe (t 3,0 en diez mercados) pero vale lo que cuesta.",
-  "sigue": "Medir si los especuladores atrapados ayudan a elegir entre las operaciones de ORB_NQ, que ya pagan su costo, con motivo escrito antes.",
-  "tras_factor": "F-POCOS-DIAS-POR-MES-ES-EN-VANO-ANTES-DE-MEDIR"
+  "que": "Papers de SSRN: seis ideas en DESC, ninguna paga. Los fondos del mismo lado que la ruptura restan en ORB_NQ medido en rangos (p 0,022), pero en dólares con T no cambia nada.",
+  "sigue": "Dejar de filtrar T y ORB_NQ y buscar otra pata con dato nuevo fuera del precio: listar qué fuentes públicas con hora exacta faltan (como las compras de la Fed) y quién queda obligado con cada una.",
+  "tras_factor": "F-CAUSA-LENTA-SE-PRUEBA-CORRIENDO-LA-SERIE"
  },
  "mejoras": [
   {
@@ -92,6 +92,10 @@
   {
    "fecha": "2026-12-29",
    "que": "El enfoque de Nico llega en cada mensaje a Claude, Codex y Gemini (config/enfoque.md); vara única para ideas con motivo (sdk/causa) que corta antes de medir las que casi no operan; posiciones de la CFTC en cualquier máquina."
+  },
+  {
+   "fecha": "2026-12-29",
+   "que": "Compras de la Fed con hora y monto (sdk/fed); registro de papers ya medidos que aparece al buscar en el corpus; causa.p_corrida para causas que cambian despacio."
   }
  ]
 }

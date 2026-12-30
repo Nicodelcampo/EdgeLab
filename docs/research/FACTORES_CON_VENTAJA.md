@@ -700,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (146)
+## PALANCA_DE_DISENO (147)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -734,6 +734,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: toda idea intradía para cuenta prop
   - Siguiente: Diseñar umbrales que dejen 5 días por mes o más, o juntar mercados con la misma causa
   - Evidencia: `docs/research/obligados_russell_dow_oro_20261229/EXPLORACION.md`
+- **Causas que cambian despacio (posición semanal, régimen, tasas): correr la serie en el tiempo en vez de repartir la etiqueta (`causa.p_corrida`), y juzgar en dólares de la cuenta** (`F-CAUSA-LENTA-SE-PRUEBA-CORRIENDO-LA-SERIE`, 2026-12-29, exploración 2026-12-29)
+  - Efecto: Con una causa lenta sin efecto, repartir al azar da alarma falsa al menos 12 de 60 veces; corriendo la serie, 8 o menos. En ORB_NQ el p pasó de 0,011 a 0,022 y en dólares la mejora era cero
+  - Dónde: todo filtro o regla de tamaño sobre operaciones ya existentes
+  - Siguiente: Usarla en todo filtro con dato semanal o de régimen
+  - Evidencia: `docs/research/atrapados_eligen_rupturas_20261229/EXPLORACION.md`, `tests/test_causa.py`
 - **Operar T más grande cuando hay siete o más de diez causas a favor** (`F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR`, 2026-12-28, T_SIETE_CAUSAS_20261228)
   - Efecto: REP y HOLDOUT desde 2018: 0,0679 rangos netos (202 operaciones, t 3,0583) contra 0,0287 del resto; diferencia 0,0393 (p 0,062). DESC: 0,0755 contra 0,0248
   - Dónde: Módulo T en NQ; REP y HOLDOUT gastados para el puntaje desde 2018
@@ -1505,7 +1510,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (128)
+## EN_SEGUIMIENTO (129)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1524,6 +1529,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: NQ, DESC 2020-02 a 2026-09
   - Siguiente: No filtrar ORB_NQ con el VIX ni pre-registrar esta prueba
   - Evidencia: `docs/research/vix_minuto_y_flujo60s_20261227/EXPLORACION.md`, `docs/research/vix_2020_2022_20261229/EXPLORACION.md`
+- **Rupturas del Nasdaq según si van contra o a favor de la posición de los fondos apalancados (CFTC, 156 semanas)** (`F-FONDOS-DEL-MISMO-LADO-RUPTURAS-NQ-SOLO-EN-RANGOS`, 2026-12-29, exploración 2026-12-29)
+  - Efecto: DESC: ORB_NQ del mismo lado que los fondos +0,009 rangos netos contra +0,053 en contra y +0,060 en el medio; p 0,022 corriendo la serie en el tiempo, placebos en cero. En dólares T y ORB_NQ juntas: 0,85 USD por día de diferencia (t 0,1); achicar baja de 337 a 296 USD por mes con igual Sharpe. T desde 2020 al revés
+  - Dónde: NQ, ORB_NQ, T y RUPTURA_PREVIA, DESC
+  - Siguiente: No cambiar tamaño ni gastar REP: una lectura afuera tiene 6 % de chance de decidirlo
+  - Evidencia: `docs/research/atrapados_eligen_rupturas_20261229/EXPLORACION.md`, `docs/research/atrapados_eligen_rupturas_20261229/CONTROLES.csv`, `docs/research/atrapados_eligen_rupturas_20261229/JUNTAS.csv`
 - **Módulo O como pata al lado de ORB_NQ, con el valor de su meseta** (`F-MODULO-O-ACOMPANA-A-ORB-MESETA`, 2026-12-28, MEJORAR_MODULO_O_20261228)
   - Efecto: 72 juegos vecinos de parámetros ganan todos en NQ desde 2018, en promedio +0,034 y no +0,053. Un stop de 0,6 rangos no cuesta nada
   - Dónde: NQ, DESC
@@ -2150,7 +2160,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (374)
+## NO_REPETIR (375)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2259,6 +2269,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: RTY, YM, GC y repetición en ES, NQ, EMD, SI, HG, CL, NG
   - Siguiente: No como regla propia. A lo sumo, para elegir entre operaciones que ya pagan su costo
   - Evidencia: `docs/research/obligados_russell_dow_oro_20261229/EXPLORACION.md`, `docs/research/obligados_russell_dow_oro_20261229/TABLA.csv`
+- **Ideas de los papers de SSRN: comprar índices tras la compra de bonos de la Fed (solo, con caída y sobre ORB_NQ), ruptura tras noticia de 08:30 y 10:00, retroceso del oro a la media de 50** (`F-PAPERS-SSRN-OBLIGADOS-NO-PAGAN`, 2026-12-29, exploración 2026-12-29)
+  - Efecto: DESC: ninguna paga. Fed en Russell bruto -0,013 rangos (295 ops); en ES, NQ e YM +0,01 (t 0,7) y menos que los días sin compra. Noticias -0,034 y -0,018. Oro -0,007 en 1.220 ops. ORB_NQ compra: +0,042 con Fed y +0,049 sin Fed
+  - Dónde: RTY, ES, NQ, YM, EMD, GC, SI, M1, DESC
+  - Siguiente: No recorrer otra vez el corpus entero: casi no trae reglas intradía con alguien obligado. Ver config/papers_medidos.json
+  - Evidencia: `docs/research/papers_ssrn_obligados_20261229/EXPLORACION.md`, `docs/research/papers_ssrn_obligados_20261229/TABLA.csv`
 - **Elegir stop, objetivo, hora, demora, confirmación, reentrada o parámetros de la señal en las reglas intradía** (`F-OPTIMIZAR-INTRADIA-NO-PAGA`, 2026-12-28, OPTIMIZAR_INTRADIA_20261228)
   - Efecto: Salidas: +62,8 rangos en los años que eligen, +15,9 (t 1,0) en el año afuera, −39,5 antes de 2018. Entradas: +28,1, +7,5 (t 0,7), −10,5. 69 parámetros: +4,4, −3,3 (t −0,7), +6,5. Ninguna variante cumple el criterio; los originales están en mesetas
   - Dónde: T, R, Z, V, N, C, F, W, S, E, A20, Q, O, P, Som, Franklin, ORB_NQ, RUPTURA_PREVIA, AFLOJA y TARDE; DESC

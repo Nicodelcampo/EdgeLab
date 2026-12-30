@@ -40,3 +40,16 @@ def test_cot_fechas_mezcladas_y_sin_adelantar_el_informe():
 def test_cot_sin_datos_dice_como_bajarlos(monkeypatch, tmp_path):
     monkeypatch.setattr(cot, "PUBLICO", tmp_path); monkeypatch.setattr(cot.json, "loads", lambda _: dict(datasets=[dict(id="cot_cftc_publico", ruta=str(tmp_path / "no"))]))
     with pytest.raises(FileNotFoundError, match="edgelab.sdk.cot"): cot.carpeta()
+
+
+def test_p_corrida_no_se_deja_enganar_por_una_causa_lenta():
+    """Con causa y ganancia lentas e independientes, repartir al azar da falsas alarmas; correr la serie no."""
+    corrida = simple = 0
+    for s in range(60):
+        az = np.random.default_rng(s); n = 300; w, g = (np.repeat(az.random(n // 15), 15) for _ in range(2)); k = np.arange(n); mide = lambda v: g[v > .5].mean() - g[v <= .5].mean() if 0 < (v > .5).sum() < n else np.nan
+        o, p = K.p_corrida(w, k, mide); corrida += p <= .05; simple += np.mean([mide(az.permutation(w)) >= o for _ in range(200)]) <= .05
+    assert corrida <= 8 and simple >= 12
+
+
+def test_p_corrida_ve_una_causa_de_verdad():
+    az = np.random.default_rng(3); w = np.repeat(az.random(40), 10); g = w + az.normal(0, .3, 400); assert K.p_corrida(w, np.arange(400), lambda v: np.corrcoef(v, g)[0, 1])[1] < .02

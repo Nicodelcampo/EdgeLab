@@ -4,7 +4,7 @@ Orden: `alcanza` con las fechas de las señales, ANTES de mirar ganancias; despu
 # K68: no aplica — recibe operaciones ya armadas.
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 import numpy as np
@@ -34,6 +34,14 @@ def p_causa(x: pd.DataFrame, az: np.random.Generator, n: int = 3000) -> float:
     if min((x.clase == 1).sum(), (x.clase == 0).sum()) < 30: return float("nan")
     y = x.fecha // 10000; g = (y * 10 + x.groupby(y).tam.transform(lambda s: (s.rank(method="first") > len(s) / 2).astype(int))).to_numpy(int); o = np.argsort(g, kind="stable")
     c, r, g = x.clase.to_numpy()[o] == 1, (x.bruto - x.costo).to_numpy()[o], g[o]; obs = r[c].mean() - 1e-12; return float((1 + sum(r[c[np.lexsort((az.random(len(r)), g))]].mean() >= obs for _ in range(n))) / (n + 1))
+
+
+def p_corrida(serie: Any, cual: Any, mide: Callable[[np.ndarray], float], borde: int = 26) -> tuple[float, float]:
+    """(medida, p de una cola) cuando la causa cambia despacio (posición semanal, régimen, tasa): muchas operaciones vecinas comparten el mismo dato y `p_causa` sale optimista.
+    `serie` son los datos en orden, `cual` qué dato regía en cada operación y `mide` recibe el dato de cada operación. Corre la serie entera, así conserva cuánto dura cada estado."""
+    w, k = np.asarray(serie, float), np.asarray(cual, int); n = len(w)
+    if n < 4 * borde: raise ValueError(f"serie de {n} datos: con menos de {4 * borde} no hay corrimientos que alcancen")
+    o = mide(w[k]); a = np.array([mide(w[(k + s) % n]) for s in range(borde, n - borde)]); a = a[np.isfinite(a)]; return float(o), float((1 + (a >= o - 1e-12).sum()) / (1 + len(a)))
 
 
 def tope_azar(brutos: Iterable[Any], az: np.random.Generator, n: int = 4000) -> float:
