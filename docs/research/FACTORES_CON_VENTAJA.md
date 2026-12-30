@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (139)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
   - Siguiente: Usar 1,013 como cifra de HOLDOUT; swing con capital propio, no prop intradía
   - Evidencia: `docs/research/primas_holdout_corregida_20261230/RESULTADO.md`, `docs/research/primas_holdout_corregida_20261230/MEDIDAS.json`
+- **NOCHE_ARRIBA: el contexto de 15 mercados en el minuto de entrada separa las buenas de las flojas** (`F-CONTEXTO-NOCHE-ARRIBA-SEPARA`, 2026-12-30, Claude)
+  - Efecto: Bruto 0,48 contra 0,22 en la mitad alta y baja del pronóstico, en pares e impares (p 0,010; única que pasa de 18). Sólo 231 casos: tamaño inflado
+  - Dónde: Índices, DESC
+  - Siguiente: Sólo para tamaño; REP y HOLDOUT de la regla ya están gastados
+  - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -700,7 +705,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (154)
+## PALANCA_DE_DISENO (156)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -739,6 +744,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/fabrica_frecuente_prop_v4.py y motor_timing_desmediado_v5.py
   - Siguiente: exigir_activos en cada familia; comparar siempre con la serie publicada antes de construir encima
   - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **Cómo buscar factores: todos juntos con freno y aprendiendo sólo del pasado, en vez de elegir el mejor o el mejor cruce** (`F-METODO-JUNTOS-CON-FRENO-CONSERVA`, 2026-12-30, Claude)
+  - Efecto: Correlación afuera 0,031 contra 0,007 del mejor factor y 0,005 del mejor cruce. Con menos de 1.200 casos se recupera menos de la mitad de cualquier efecto débil plantado
+  - Dónde: Oro, seis objetivos, y efectos plantados
+  - Siguiente: No buscar filtros en estrategias de pocas operaciones una por una: juntarlas
+  - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
+- **Dos mercados relacionados que avisan a la vez, cada uno con sus propios factores, de 09:46 a 15:55** (`F-ACUERDO-ENTRE-MERCADOS-MULTIPLICA`, 2026-12-30, Claude)
+  - Efecto: Bruto 0,021 contra 0,0002 y 0,0011 cuando avisa uno solo (excedente p 0,005); con tres o más de acuerdo 0,035. No cubre el costo: neto −0,021 y −0,005. De noche no aparece
+  - Dónde: 15 futuros, 178 pares, DESC 2009-2026
+  - Siguiente: Usarlo para el tamaño de reglas que ya ganan y cuestan poco, no como regla sola
+  - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -1545,7 +1560,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (130)
+## EN_SEGUIMIENTO (132)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1554,6 +1569,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
   - Siguiente: No armar más combinaciones de estas seis ni pedir REP; usarla como vara de 23 USD brutos por día
   - Evidencia: `docs/research/momentum_un_contrato_20261230/EXPLORACION.md`, `docs/research/momentum_un_contrato_20261230/TABLA.csv`
+- **Dirección del oro desde las 05:30 UTC (02:30 de Argentina) hasta las 08:15 NY: el oro de las horas previas sigue, y lo acompañan bono y yen; las acciones, al revés** (`F-ORO-0530-DIRECCION-SE-ANTICIPA-NO-PAGA`, 2026-12-30, Claude)
+  - Efecto: Modelo con unos 300 factores que aprende sólo del pasado: correlación 0,081 (p 0,005), acierto 52 %, neto +0,004 y desde 2020 +0,022. Hacen falta 57 % de aciertos. Cinco reglas: ninguna pasa
+  - Dónde: GC, DESC 2009-2026
+  - Siguiente: No gastar REP; usarlo sólo para no ir en contra con otra regla de oro
+  - Evidencia: `docs/research/oro_direccion_shanghai_20261230/EXPLORACION.md`
+- **NQ a las 09:46 con aviso propio y tres o más mercados relacionados de acuerdo** (`F-NQ-CON-ACUERDO-DE-TRES-NO-PASA`, 2026-12-30, Claude)
+  - Efecto: Sin stop +0,067, el mejor de 15 mercados (p 0,04); con stop +0,033, t 1,0, años pares −0,007 y sin diez días −0,027. Correlación 0,44 con ORB_NQ
+  - Dónde: NQ, DESC 2009-2026
+  - Siguiente: No sumar a la cartera ni gastar REP
+  - Evidencia: `docs/research/metodo_factores_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2200,7 +2225,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (390)
+## NO_REPETIR (391)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2279,6 +2304,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC, SI, HG, DESC 2008-2026
   - Siguiente: No afinar ni gastar REP
   - Evidencia: `docs/research/oro_vuelta_del_almuerzo_20261230/EXPLORACION.md`
+- **Prima china de la mañana y de ayer, yuan, interés abierto y volumen de los futuros de Shanghái, feriados chinos** (`F-DATOS-CHINOS-NO-DICEN-LA-DIRECCION-DEL-ORO`, 2026-12-30, Claude)
+  - Efecto: t entre −1,4 y +0,9 con el signo escrito antes; el cruce de prima y rango a las 22:00 pasaba con t 5,1 y como regla quedó en 0,5
+  - Dónde: GC a las 01:00 y 05:30 UTC, DESC 2009-2026 (prima desde 2016)
+  - Siguiente: No repetir con datos diarios
+  - Evidencia: `docs/research/oro_direccion_shanghai_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

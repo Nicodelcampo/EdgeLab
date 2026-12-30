@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Nasdaq en los dos horarios con lugar (5 reglas) y oro en los minutos fijos de Shanghái (6 reglas y 19 vecinas): ninguna pasa. La más cercana, seguir el almuerzo chino en oro, no se repite en plata ni cobre.",
-  "sigue": "Lo elige Nico: mejorar T, R, Z y ORB_NQ juntas, o la lista escrita de qué operar hoy en una cuenta prop.",
-  "tras_factor": "F-ORO-SIGUE-EL-ALMUERZO-NO-SE-REPITE"
+  "que": "Dirección del oro a las 02:30 de Argentina y método para buscar factores: la dirección se anticipa (p 0,005) pero no paga el costo; juntar todos los factores con freno conserva y elegir el mejor no; dos mercados relacionados de acuerdo dan más que la suma.",
+  "sigue": "Juntar T, R, Z y ORB_NQ en una sola tabla y usar el acuerdo entre mercados para el tamaño.",
+  "tras_factor": "F-CONTEXTO-NOCHE-ARRIBA-SEPARA"
  },
  "mejoras": [
   {
@@ -159,6 +159,10 @@
   {
    "fecha": "2026-12-30",
    "que": "tanda.con_control (tanda de ideas de precio con su control, sin copiar código) y tanda.minuto_utc (horas de China corridas con el cambio de hora); usa_futuro acepta una entrada distinta cada día."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "sdk/china (futuros, prima y yuan), sdk/barrido (miles de factores contra el azar, y pronóstico que aprende sólo del pasado) y sdk/contexto_minuto (qué pasaba en 15 mercados en cada entrada de cualquier estrategia)."
   }
  ],
  "carpetas_de_lectura": [
