@@ -30,3 +30,12 @@ Todas salen a las 08:15 de Nueva York, con stop de 0,5 rangos. Una versión de c
 4. Llega en dólares a lo que pide la cuenta al lado de ORB_NQ.
 
 La que en bruto no cubra el costo se corta sin variantes. No se abre REP ni HOLDOUT.
+
+## Segunda mirada a ALMUERZO (escrita después de ver la primera tabla y antes de medir esto)
+Resultado que la motiva: bruto +0,044 con t 3,1, neto +0,009 en toda la historia y +24 USD por operación desde 2020. No pasa el criterio. Cuatro preguntas, en `vecinas.py`:
+1. **¿Es de Shanghái?** La misma regla en cada media hora, de 03:00 a 07:00 UTC. Si 05:30 no se destaca, es seguir la noche, que ya se midió.
+2. **¿Se repite?** La misma regla en plata y cobre, que también cierran al almuerzo en Shanghái.
+3. **¿Es meseta?** Umbral de 0,05 a 0,25 y mirada de 60 a 180 minutos.
+4. **¿Es nueva?** Desde 2020, cuánto depende de sus diez mejores días y cuánto se parece a seguir la noche entera desde las 18:06.
+
+Sigue como pista sólo si 05:30 gana más que las otras horas, y plata y cobre dan bruto positivo. Si no, se cierra.
