@@ -700,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (149)
+## PALANCA_DE_DISENO (151)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -714,6 +714,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: toda idea con dato que empieza en 2018 o después
   - Siguiente: Buscar la fuente larga antes de pulir
   - Evidencia: `docs/research/flujos_anunciados_20261230/EXPLORACION.md`
+- **Contexto dos de tres (ayer de ida y vuelta, VIX sin salto, noche a favor) sobre las seis reglas de momentum con motivo en índices** (`F-CONTEXTO-EN-MOMENTUM-DE-INDICES`, 2026-12-30, queda_por_devolver_20261230)
+  - Efecto: Con contexto +0,040 rangos netos (t 2,5) contra +0,014; 5 de 6 reglas y las dos épocas a favor, pero la diferencia tiene t 1,1 y no cumple. En la cuenta da de un sexto a la mitad de lo pedido
+  - Dónde: ES, NQ, YM, RTY en DESC
+  - Siguiente: Pedirlo desde el diseño en reglas nuevas de momentum en índices; no gastar REP con estas
+  - Evidencia: `docs/research/queda_por_devolver_20261230/TABLA_MOMENTUM.csv`
+- **Ponerle un stop corto a una regla de índices que cobra la devolución de un exceso** (`F-STOP-ARRUINA-LAS-QUE-DEVUELVEN`, 2026-12-30, queda_por_devolver_20261230)
+  - Efecto: CIERRE en DESC: +0,055 rangos netos sin stop, +0,054 con 2 rangos, +0,037 con 1 y +0,003 con 0,5. Sobreventa y Japón igual; en energía no cambia
+  - Dónde: ES, NQ, YM, RTY en DESC
+  - Siguiente: Medirlas sin stop o con uno de 2 rangos, y manejar el riesgo con el tamaño
+  - Evidencia: `docs/research/queda_por_devolver_20261230/EXPLORACION.md`, `docs/research/queda_por_devolver_20261230/TABLA_STOPS.csv`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2170,7 +2180,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (377)
+## NO_REPETIR (378)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2184,6 +2194,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: RTY; réplicas en ES, NQ, YM; otros años en ES, NQ, YM y EMD; DESC
   - Siguiente: No seguir por calendario de flujos en índices
   - Evidencia: `docs/research/flujos_anunciados_20261230/EXPLORACION.md`, `docs/research/flujos_anunciados_20261230/TABLA.csv`, `docs/research/flujos_anunciados_20261230/REPLICAS.csv`, `docs/research/flujos_anunciados_20261230/OTROS_ANOS.csv`
+- **Diez reglas intradía poco trabajadas (cierre que se devuelve, sobreventa, energía, Japón, stops frescos, acuerdo, noche atrapada, cierre confirmado, squeeze, imán): entrar según lo que queda por devolver, con límite, con meta en el origen, con avance parejo o salir a los 60, 120 o 180 minutos** (`F-REGLAS-POCO-TRABAJADAS-ENTRADA-Y-SALIDA-NO-MEJORAN`, 2026-12-30, queda_por_devolver_20261230)
+  - Efecto: Ninguno mejora: queda por devolver +0,025 contra +0,052 de las sacadas; límite 0,000 por día; meta −0,010 (t −2,0); parejo t −0,5; salir antes baja el Sharpe en las diez: la ganancia llega tarde
+  - Dónde: ES, NQ, YM, RTY, CL, NG y demás futuros en DESC
+  - Siguiente: No tocar más entradas ni salidas de estas diez
+  - Evidencia: `docs/research/queda_por_devolver_20261230/EXPLORACION.md`, `docs/research/queda_por_devolver_20261230/TABLA_SALIDA.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

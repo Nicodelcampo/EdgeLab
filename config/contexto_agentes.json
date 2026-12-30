@@ -84,9 +84,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Mejorar reglas intradía poco trabajadas con motivo real (no T ni ORB_NQ). Los flujos anunciados quedaron cerrados: ninguno paga.",
-  "sigue": "Aplicar los mismos pocos cambios con motivo a todas esas reglas juntas, elegir dejando un año afuera y juzgar en dólares de cuenta.",
-  "tras_factor": "F-PISTA-CORTA-SE-PRUEBA-IGUAL-EN-OTROS-ANOS"
+  "que": "Diez reglas intradía poco trabajadas, seis cambios con motivo: ninguno cumple. La ganancia llega tarde en el día y un stop se las come; el contexto es la única palanca bien orientada.",
+  "sigue": "Mejorar las poco trabajadas por otro lado: juntarlas en un solo contrato por día con contexto y tamaño según volatilidad, o pasar a las de varios días, que no necesitan salir a las 15:55.",
+  "tras_factor": "F-STOP-ARRUINA-LAS-QUE-DEVUELVEN"
  },
  "mejoras": [
   {
@@ -112,6 +112,10 @@
   {
    "fecha": "2026-12-30",
    "que": "Tope de contexto de los agentes a 1.200.000 para no recortar notas; sdk/tanda nombrado en las instrucciones."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "La ejecución compilada pasó de base.py a sdk/tanda: cargarla con otro nombre ya no corta el script, con prueba."
   }
  ]
 }

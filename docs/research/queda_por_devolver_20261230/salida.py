@@ -16,8 +16,9 @@ def principal(d):
     for (s, st), x in X.groupby(["sym", "stop"]):
         M = B.Mkt(s, d); i = np.searchsorted(M.ses, x.fecha.to_numpy())
         for p in PLAZOS:
-            z = np.minimum(x.ent.to_numpy(int) + p, FIN) if p else np.full(len(x), FIN); T = B.operar(M, i, x.ent.to_numpy(int), z, x.lado.to_numpy(), st).assign(regla=x.regla.to_numpy(), mitad=x.mitad.to_numpy(), plazo=p) if len(x) else None; assert len(T) == len(x), (s, p, len(T), len(x)); L.append(T)
-    T = pd.concat(L, ignore_index=True); T["neto"] = T.bruto - T.costo; F = []; az = np.random.default_rng(30); print(T[T.plazo == 0].groupby("regla").neto.mean().round(4).to_dict())
+            z = np.minimum(x.ent.to_numpy(int) + p, FIN) if p else np.full(len(x), FIN); T = B.operar(M, i, x.ent.to_numpy(int), z, x.lado.to_numpy(), st); assert M.ok[i].all() and (x.fecha.to_numpy()[T.index] == T.fecha).all()
+            L.append(T.assign(regla=x.regla.to_numpy()[T.index], mitad=x.mitad.to_numpy()[T.index], plazo=p))
+    T = pd.concat(L, ignore_index=True); n = len(T); T["neto"] = T.bruto - T.costo; T = T[T.groupby(["regla", "sym", "fecha", "lado"]).plazo.transform("nunique") == len(PLAZOS)]; print("sin alguna de las salidas (medio horario):", n - len(T), "de", n); F = []; az = np.random.default_rng(30); print(T[T.plazo == 0].groupby("regla").neto.mean().round(4).to_dict())
     for k, x in [*((f"MITAD {m}", y.assign(q=y.regla)) for m, y in T.groupby("mitad")), *T.groupby("regla")]:
         D = x.groupby(["plazo", "regla", "fecha"]).neto.mean().groupby(["plazo", "fecha"]).mean().unstack("plazo"); a = D.index // 10000; r = dict(que=k, dias=len(D))
         for p in PLAZOS: r |= {f"neto_{p}": D[p].mean(), f"sh_{p}": sharpe(D[p])}
