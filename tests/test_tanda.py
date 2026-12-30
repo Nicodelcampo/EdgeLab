@@ -55,3 +55,14 @@ def test_primeras_del_dia_no_mira_la_ganancia():
     a = primeras_del_dia(T, o); assert a.sym.tolist() == ["RTY", "ES"] and a.bruto.tolist() == [-2., 3.]
     b = primeras_del_dia(T.assign(bruto=-T.bruto).sample(frac=1, random_state=1), o, 2); assert list(zip(b.fecha, b.sym, b.ent)) == [(1, "RTY", 600), (1, "ES", 600), (2, "ES", 900)]
     with pytest.raises(ValueError, match="orden"): primeras_del_dia(T, ("ES", "YM"))
+
+
+def test_tramo_siguiente_respeta_huecos_y_quita_la_deriva():
+    from types import SimpleNamespace
+    from edgelab.holdout import a5_bloque
+    from edgelab.sdk.tanda import tramo_siguiente
+    d = pd.bdate_range("2012-01-02", "2014-12-31").strftime("%Y%m%d").astype(int).to_numpy(); n = len(d); c = 100. + 2. * np.arange(n); cont = np.ones(n, bool); ok = np.ones(n, bool); cont[50] = False
+    M = SimpleNamespace(ses=d, ok=ok, cont=cont, u=np.full(n, 2.), p=lambda m: c if m == 955 else c - 1.); f = np.arange(n); x, e = tramo_siguiente(M, f, np.ones(n)); q = np.isfinite(x)
+    assert np.allclose(x[q], 1.) and np.allclose(e[q], 0.) and not q[49] and not q[-1]          # sube siempre lo mismo: el tramo gana y la regla no agrega nada
+    b = np.array([a5_bloque(int(z)) == "DESC" for z in d]); assert not q[:-1][b[:-1] & ~b[1:]].any() and not q[~b].any()  # nunca termina fuera de DESC
+    assert np.allclose(tramo_siguiente(M, f, -np.ones(n), 3)[0][np.isfinite(tramo_siguiente(M, f, -np.ones(n), 3)[0])], -3.) and np.allclose(tramo_siguiente(M, f, np.ones(n), 1, 571)[0][q], .5)

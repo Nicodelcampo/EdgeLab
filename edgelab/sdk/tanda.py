@@ -120,3 +120,14 @@ def primeras_del_dia(T: pd.DataFrame, orden: tuple[str, ...], tope: int = 1) -> 
     if not set(T.sym) <= set(orden): raise ValueError(f"mercados sin lugar en `orden`: {sorted(set(T.sym) - set(orden))}")
     x = T.assign(_o=T.sym.map({s: k for k, s in enumerate(orden)})).sort_values(["fecha", "ent", "_o", "regla"], kind="stable").drop_duplicates(["fecha", "sym"])
     return x.groupby("fecha").head(tope).drop(columns="_o").reset_index(drop=True)
+
+
+def tramo_siguiente(M: Any, fila: Any, lado: Any, sesiones: int = 1, minuto: int = 955, cierre: int = 955) -> tuple[np.ndarray, np.ndarray]:
+    """¿Conviene no cerrar? Lo que gana en rangos seguir desde `cierre` hasta `minuto` de `sesiones` más adelante, y lo mismo sin lo que ese mercado hizo en promedio ese año en ese tramo.
+    El segundo es el que responde: quedarse comprado en índices gana solo. Vacío si en el medio hay un hueco, un empalme o una sesión que no es DESC: sostener cruza de un bloque al otro sin que se note."""
+    from edgelab.holdout import a5_bloque
+    if sesiones < 1: raise ValueError("el tramo empieza al otro día: `sesiones` tiene que ser 1 o más")
+    n = len(M.ses); buena = np.asarray(M.ok, bool) & np.array([a5_bloque(int(x)) == "DESC" for x in M.ses]); k = np.arange(n) + sesiones; q = buena.copy()
+    for j in range(1, sesiones + 1): i = np.minimum(np.arange(n) + j, n - 1); q &= (np.arange(n) + j < n) & buena[i] & np.asarray(M.cont, bool)[i]
+    x = np.where(q, (np.asarray(M.p(minuto), float)[np.minimum(k, n - 1)] - np.asarray(M.p(cierre), float)) / M.u, np.nan); media = pd.Series(x).groupby(M.ses // 10000).transform("mean").to_numpy()
+    f, g = np.asarray(fila, int), np.asarray(lado, float); return g * x[f], g * (x - media)[f]
