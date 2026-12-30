@@ -87,7 +87,7 @@ def principal(d, solo):
         A, E = factores(X, salto, espera, D, q); Z = pd.concat([A, R.cruces(A, E)], axis=1)
         if solo: print(m, f"{A.shape[1]} factores, {E.shape[1]} estados, {Z.shape[1]} en total; días {int(G.ok.sum())}; cambian con futuro: {sin_futuro(X, D, q, salto, espera)} de 6; vacíos: {[c for c in A if (A[c] != 0).mean() < .05]}", flush=True); continue
         for h, y in objetivos(G, salto, espera).items():
-            k = G.ok & np.isfinite(y) & (G.ses >= 20090101); x = Z[k]; T, j = R.barrer(x, y[k], az, 300); solos = R.barrer(A[k], y[k], az, 300)[1]; o = R.eligen_afuera(x, y[k], G.ses[k] // 10000 % 2 == 1, az)
+            k = G.ok & np.isfinite(y) & (G.ses >= 20090101); x = Z[k]; T, j = R.barrer(x, y[k], az, 300, dia=None); solos = R.barrer(A[k], y[k], az, 300, dia=None)[1]; o = R.eligen_afuera(x, y[k], G.ses[k] // 10000 % 2 == 1, az, dia=None)
             J.append(dict(momento=m, sale=h, dias=int(k.sum()), **j, solos_mejor_t=solos["mejor_t"], solos_tope=solos["tope_azar"], solos_p=solos["p_conjunto"], **o)); print({a: round(b, 3) if isinstance(b, float) else b for a, b in J[-1].items()}, flush=True)
             for n, g in MOTIVOS.items():
                 if n in A and h == "hasta las 08:15": z = A[n][k].to_numpy(); an = G.ses[k] // 10000; t = lambda w: g * float(R._tes(z[w][:, None], y[k][w][:, None], 1)[0, 0]); H.append(dict(momento=m, factor=n, espera=g, dias=int((z != 0).sum()), t=t(z != 0), t_impares=t((z != 0) & (an % 2 == 1)), t_pares=t((z != 0) & (an % 2 == 0)), t_2020=t((z != 0) & (an >= 2020))))

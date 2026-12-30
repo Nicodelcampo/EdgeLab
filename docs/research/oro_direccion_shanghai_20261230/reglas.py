@@ -42,7 +42,7 @@ if __name__ == "__main__":
     for m, (salto, espera) in D.MOMENTOS.items():
         A, E = D.factores(X, salto, espera, I, Q); t = minuto_utc(G.ses, salto) + espera; dura = 120 if m == "ANTES_2200" else None
         for h, y in D.objetivos(G, salto, espera).items(): k = G.ok & np.isfinite(y) & (G.ses >= 20090101); Z.append(dict(momento=m, sale=h, **modelo(A[k], y[k], G.ses[k], (.692 / G.u)[k], az)))
-        T = R.barrer(A[k], D.objetivos(G, salto, espera)["hasta las 08:15"][k], az, 100)[0].head(8).round(2); print(m, "solos:", list(zip(T.factor, T.t)))
+        T = R.barrer(A[k], D.objetivos(G, salto, espera)["hasta las 08:15"][k], az, 100, dia=None)[0].head(8).round(2); print(m, "solos:", list(zip(T.factor, T.t)))
         if m == "DESPUES_0230": continue
         for r, w in lados(A, E, m).items():
             f = fila(G, t, dura, w); q = G.ok & (w != 0); F.append(dict(regla=r, **f, **K.alcanza(G.ses[q], G.ses[G.ok], "GC", "01:31-08:15" if dura is None else "21:01-23:00")))

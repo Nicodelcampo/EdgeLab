@@ -48,7 +48,7 @@ def main(D, archivo):
     X = {s: MT.O.B.Mkt(s, D) for s in MT.O.B.TODOS if s != "EMD"}; T = tabla(archivo, X); az = np.random.default_rng(30); a = acuerdo(X, T); s, e = CM.contexto(X, T); W = pd.concat([s, e], axis=1); W["acuerdo"] = a.fillna(0) / 3
     for k in CUATRO: W[f"es {k}"] = (T.regla == k) * 1.
     y = (T.ses // 10000).to_numpy(); print("operaciones", T.regla.value_counts().to_dict()); F = [juicio("ACUERDO", a, T, az)]
-    for nom, Z in (("JUNTOS", W), ("JUNTOS sin acuerdo", W.drop(columns="acuerdo"))): j = R.juzgar(Z, T.r, y, np.random.default_rng(30), veces=200, aprende_min=500); print(nom, round(j["corr"], 4), "p", round(j["p"], 3)); F.append(juicio(nom, pd.Series(j["pronostico"]), T, az))
+    for nom, Z in (("JUNTOS", W), ("JUNTOS sin acuerdo", W.drop(columns="acuerdo"))): j = R.juzgar(Z, T.r, y, np.random.default_rng(30), veces=200, aprende_min=500, dia=T.ses); print(nom, round(j["corr"], 4), "p", round(j["p"], 3)); F.append(juicio(nom, pd.Series(j["pronostico"]), T, az))
     t = pd.DataFrame(F).round(4); t.to_csv(AQ / "TABLA.csv", index=False); print(t.T.to_string()); g = a.clip(-4, 4); q = a.notna(); z = T.r[q].groupby(g[q]).agg(["size", "mean"]).round(3); z.to_csv(AQ / "SALDO.csv"); print(z.T.to_string())
 
 

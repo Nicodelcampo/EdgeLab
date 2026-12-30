@@ -210,5 +210,17 @@
    "Afectó las p de la causa de oro_vuelta_del_almuerzo_20261230, nq_ventanas_libres_20261230, atrapados_eligen_rupturas_20261229, papers_ssrn_obligados_20261229 y la primera corrida de oro_refugio_20261230. Vueltas a correr y corregidas: ninguna conclusión cambia, porque las descartadas no pagaban el costo"
   ],
   "resuelto": "2026-12-30: tamaños iguales van a la misma mitad; test_k78_p_causa_con_tamanos_iguales_ve_la_causa lo reproduce"
+ },
+ "K79": {
+  "fecha": "2026-12-30",
+  "que": "barrido.barrer, eligen_afuera y juzgar sorteaban corriendo filas aunque hubiera varios casos por día: con compras y ventas del mismo día eso rompe el parecido entre ellos, deja un azar demasiado angosto y la p sale chica de más",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "metodo_factores_20261230, parte C, vuelta a correr y corregida en su texto: NOCHE_ARRIBA pasaba con p 0,010 y queda en 0,070; ya no pasa ninguna",
+   "acuerdo_para_el_tamano_20261230 vuelta a correr: el pronóstico junto sigue con p 0,010; su conclusión (no sirve para el tamaño) no cambia",
+   "Los estudios del oro tienen un caso por día y mercado: no los alcanza"
+  ],
+  "resuelto": "2026-12-30: `dia` es obligatorio en las tres funciones y con varios casos por día se da vuelta el signo de días enteros; test_k79_varios_casos_por_dia_no_inventan lo reproduce"
  }
 }

@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Regla del oro 03:01: adaptarse más rápido empeora; LAS TRES JUNTAS (menos ruido) es más pareja entre horas y años pero no cumple la condición escrita a las 03:01. Reconocedor de campanas con mordida hecho sobre ticks de diez mercados: reconoce bien, pero la mordida no atrae al precio.",
-  "sigue": "Nico decide si se pre-registra LAS TRES JUNTAS a las 03:01 y se leen REP y HOLDOUT una vez, y si los dibujos de mordidas son lo que ve.",
-  "tras_factor": "F-BUENA-ES-EL-UNO-POR-CIENTO"
+  "que": "Mordidas en campanas del perfil: ni solas ni con contexto (14 contextos, estado del día, 180 cruces) dan ventaja. Regla del oro 03:01: LAS TRES JUNTAS es más pareja, pero no cumple la condición escrita a las 03:01.",
+  "sigue": "Nico decide si se pre-registra LAS TRES JUNTAS a las 03:01 y se leen REP y HOLDOUT una vez.",
+  "tras_factor": "F-P-CON-VARIOS-CASOS-POR-DIA"
  },
  "mejoras": [
   {
@@ -175,6 +175,10 @@
   {
    "fecha": "2026-12-30",
    "que": "sdk/campanas: reconoce campanas buenas del perfil y dónde les falta volumen, con prueba que planta la mordida; sirve para cualquier perfil."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "K79: barrido obliga a declarar el día cuando hay varios casos por día y sortea por día; NOCHE_ARRIBA con contexto deja de pasar."
   }
  ],
  "carpetas_de_lectura": [

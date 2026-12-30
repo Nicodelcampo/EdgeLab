@@ -28,9 +28,9 @@ Agregar miles de cruces no suma nada. Es lo mismo que el repo ya había medido p
 
 ## C. Las estrategias del repo (243 factores en el minuto de cada entrada)
 - 24 miradas (3 más tienen menos de 150 operaciones); 22 con juicio y 18 con tamaño para juicio propio.
-- **En promedio el contexto ayuda algo:** correlación 0,035, a favor en 16 de 22, y 6 de 18 con p de 0,10 o menos contra 1,8 por azar. Muchas comparten días, así que no son 22 pruebas independientes.
-- **Pasa una, NOCHE_ARRIBA:** 0,48 brutos en la mitad con pronóstico alto contra 0,22 en la baja, en pares y en impares (p 0,010). Son 231 casos: por B, el tamaño está inflado.
-- PRIMA_QQQ da p 0,005 pero sólo en años impares. ORB_NQ, 0,149 contra 0,111 (p 0,05): no alcanza para filtrarla.
+- **En promedio el contexto ayuda algo:** correlación 0,035, a favor en 16 de 22, y 4 de 18 con p de 0,10 o menos contra 1,8 por azar (eran 6 antes de corregir K79). Muchas comparten días, así que no son 22 pruebas independientes.
+- **No pasa ninguna.** Corregido por K79: NOCHE_ARRIBA (0,48 brutos en la mitad alta contra 0,22 en la baja) figuraba como la única que pasaba, con p 0,010. Opera varios mercados el mismo día y el azar estaba mal sorteado; bien hecho, la p es 0,070.
+- PRIMA_QQQ da p 0,020 pero sólo en años impares. ORB_NQ, 0,149 contra 0,111 (p 0,05): no alcanza para filtrarla.
 
 ## D y E. ¿Dos activos relacionados multiplican?
 | De 09:46 a 15:55, 178 pares | Bruto |

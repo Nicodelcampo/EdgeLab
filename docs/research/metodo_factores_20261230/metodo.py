@@ -23,7 +23,7 @@ def parte_a(X):
         for h, v in y.items():
             k = G.ok & np.isfinite(v) & (G.ses >= 20090101); a = G.ses[k] // 10000
             for n, W in (("solos", A[k]), ("con cruces", Z[k])):
-                for f in SOLOS: j = R.juzgar(W, v[k], a, np.random.default_rng(30), f, 100, aprende_min=800); F.append(dict(momento=m, sale=h, factores=n, forma=f, corr=j["corr"], p=j["p"], alto_menos_bajo=j["alto"] - j["bajo"])); print(F[-1], flush=True)
+                for f in SOLOS: j = R.juzgar(W, v[k], a, np.random.default_rng(30), f, 100, aprende_min=800, dia=None); F.append(dict(momento=m, sale=h, factores=n, forma=f, corr=j["corr"], p=j["p"], alto_menos_bajo=j["alto"] - j["bajo"])); print(F[-1], flush=True)
     T = pd.DataFrame(F); T.round(4).to_csv(AQ / "A_FORMAS.csv", index=False); print(T.groupby(["factores", "forma"])["corr"].agg(["mean", "min"]).round(4)); print((T.assign(pasa=T.p <= .05).groupby(["factores", "forma"]).pasa.sum()))
 
 
@@ -50,7 +50,7 @@ def parte_c(X):
     for f in sorted((AQ.parents[1] / "estrategias").glob("*.csv.gz")):
         T = CM.de_operaciones(pd.read_csv(f)); T = T[T.ses.map(a5_bloque).eq("DESC") & T.mercado.isin(list(X))].reset_index(drop=True); n = f.name[:-7]
         if len(T) < 150: F.append(dict(regla=n, ops=len(T))); continue
-        s, e = CM.contexto(X, T); W = pd.concat([s, e], axis=1); a = T.ses.to_numpy() // 10000; j = R.juzgar(W, T.r, a, np.random.default_rng(30), veces=min(200, len(T) - 60), aprende_min=100); d = dict(regla=n, ops=len(T), factores=W.shape[1], casos=j["casos"], bruto=T.r.mean())
+        s, e = CM.contexto(X, T); W = pd.concat([s, e], axis=1); a = T.ses.to_numpy() // 10000; j = R.juzgar(W, T.r, a, np.random.default_rng(30), veces=200, aprende_min=100, dia=T.ses); d = dict(regla=n, ops=len(T), factores=W.shape[1], casos=j["casos"], bruto=T.r.mean())
         if "corr" in j:
             p = pd.Series(j["pronostico"]); q = p.notna(); al = p > p[q].groupby(a[q]).transform("median").reindex(p.index); sep = lambda w: T.r[q & w & al].mean() - T.r[q & w & ~al].mean(); d |= dict(corr=j["corr"], p=j["p"], alto=j["alto"], bajo=j["bajo"], impares=sep(a % 2 == 1), pares=sep(a % 2 == 0)); L.append(j["corr"])
         F.append(d); print({k: round(v, 3) if isinstance(v, float) else v for k, v in d.items()}, flush=True)

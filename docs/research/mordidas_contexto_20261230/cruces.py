@@ -28,7 +28,7 @@ def main(D, mat):
     for m in ("verla", "tocarla"):
         for y in ("y", "y_fin"):
             for g in (1, 0):
-                z = ((Q.momento == m) & (Q.tipo == g)).to_numpy(); s, e = S[z].reset_index(drop=True), E[z].reset_index(drop=True); X = pd.concat([s, e, barrido.cruces(s, e, corte=1 / 3)], axis=1).astype(np.float32); X = X.loc[:, X.std() > 0]; v = Q[y][z].clip(-3, 3).to_numpy(); bb, dia, co = b[z], Q.ses[z].to_numpy(), Q.costo[z].to_numpy(); f = dict(momento=m, plazo="corto" if y == "y" else "cierre", grupo="mordida" if g else "sana", casos=len(v)); f |= barrido.eligen_afuera(X, v, bb <= 3, az, mejores=30, veces=300)
+                z = ((Q.momento == m) & (Q.tipo == g)).to_numpy(); s, e = S[z].reset_index(drop=True), E[z].reset_index(drop=True); X = pd.concat([s, e, barrido.cruces(s, e, corte=1 / 3)], axis=1).astype(np.float32); X = X.loc[:, X.std() > 0]; v = Q[y][z].clip(-3, 3).to_numpy(); bb, dia, co = b[z], Q.ses[z].to_numpy(), Q.costo[z].to_numpy(); f = dict(momento=m, plazo="corto" if y == "y" else "cierre", grupo="mordida" if g else "sana", casos=len(v)); f |= barrido.eligen_afuera(X, v, bb <= 3, az, mejores=30, veces=300, dia=dia)
                 for forma, X1 in (("solos", X.iloc[:, :19]), ("con_cruces", X)):
                     P = barrido.adelante(X1, v[:, None], bb, "juntos", freno=10., aprende_min=300)[:, 0]; k = np.isfinite(P); p, w = P[k], v[k]; d = pd.Series((p - p.mean()) * (w - w.mean())).groupby(dia[k]).sum(); fu = np.abs(p) >= np.quantile(np.abs(p), .75); u = np.sign(p) * w; f |= {f"{forma}_acierto": np.corrcoef(p, w)[0, 1], f"{forma}_t": d.sum() / np.sqrt((d ** 2).sum()), f"{forma}_cuarto_bruto": u[fu].mean(), f"{forma}_cuarto_neto": (u - co[k])[fu].mean()}
                 F.append(f)
