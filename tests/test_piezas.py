@@ -1,4 +1,5 @@
 """Las piezas con que se arman las corridas: ninguna mira el futuro, la revisión caza las que sí, y el catálogo, el armador y la comparación con NT8 funcionan."""
+from dataclasses import replace
 import json
 from pathlib import Path
 
@@ -161,3 +162,18 @@ def test_filtro_indice_encuentra_lo_plantado_y_no_inventa():
     T = mundo(.2); _, v, S = FE.cruzar(T, E); assert v.any() and FE.aplicar(T, v, S["precio"], 2 / 3, 40)[2]["p_familias"] < .06
     T = mundo(0.); _, v, S = FE.cruzar(T, E); assert abs(FE.aplicar(T, v, S["precio"], 2 / 3, 40)[2]["mejora_familias"]) < .08
     q = d // 10000 == 2010; b = T.B.copy(); T.B[:, q] += 50 * sigue[q]; w = FE.cruzar(T, E)[1]; assert np.array_equal(w[:, q], v[:, q]) and FE.caida(np.array([1., -2., 1.])) == 2.          # tocar 2010 no cambia qué se mide en 2010
+
+
+def _cruzado(sym, n=700, semilla=3):
+    ses = pd.bdate_range("2016-01-04", periods=n).strftime("%Y%m%d").astype(int).to_numpy(); C = 100 + np.random.default_rng(semilla).normal(0, .02, (n, Q.COLUMNAS_MIN)).cumsum(1); si = np.ones(n, bool)
+    return Q.Mercado(sym, ses, np.full(n, "DESC"), si, ~si, C, C, C, C, pd.DataFrame(index=ses))
+
+
+def test_movio_sigue_a_otro_mercado_pide_acuerdo_y_no_ve_despues(monkeypatch):
+    M = _cruzado("NQ", semilla=1); mundo = {"ZN": _cruzado("ZN", semilla=2), "GC": _cruzado("GC", semilla=3)}; monkeypatch.setattr(Q, "cargar", lambda s, b: replace(mundo[s])); limpiar = lambda: (Q._otro_mercado.cache_clear(), Q._tramo_ajeno.cache_clear()); limpiar()
+    par = dict(de="ZN", desde="08:20", hasta="10:00", lado=-1, acompanan={"GC": -1}); q = Q.movio(M, **par); z = Q.corrido(mundo["ZN"], 500, 600); g = Q.corrido(mundo["GC"], 500, 600); k = q["activa"]
+    assert 20 < k.sum() < 200 and (q["lado"][k] == -np.sign(z[k])).all() and (np.sign(g[k]) == -np.sign(z[k])).all() and np.abs(z[k]).mean() > np.abs(z).mean()
+    for m in mundo.values(): m.O = m.C = np.where(np.arange(Q.COLUMNAS_MIN) >= 600 - Q.M0, m.C * 1.5, m.C)          # todo lo que pasa desde las 10:00 cambia y nada se mueve
+    limpiar(); r = Q.movio(M, **par); assert all(np.array_equal(q[c], r[c]) for c in q); limpiar()
+    ayer = Q.movio(M, desde="09:30", hasta="16:00", ayer=True); hoy = Q.movio(M, desde="09:30", hasta="16:00"); i = np.flatnonzero(ayer["activa"]); assert len(i) and (ayer["lado"][i] == hoy["lado"][i - 1]).all()
+    s = Q.SENALES["MOVIO"]; assert s.minuto_conocida(dict(hasta="10:00")) == 600 and s.minuto_conocida(dict(hasta="16:00", ayer=True)) == Q.M0

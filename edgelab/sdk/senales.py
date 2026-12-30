@@ -651,6 +651,32 @@ def trasladada(M: Mercado, senal: str = "IBS10", parametros: "dict | None" = Non
     antes = lambda X: np.cumsum(X, 1) - X; n = antes(V); d = np.abs(antes(A) / np.maximum(n, 1) - frecuencia); j = np.where(n[0] < 120, 0, d.argmin(0)); i = np.arange(len(M.ses)); return {k: np.array([np.asarray(q[k]) for q in Q])[j, i] for k in Q[0]}
 
 
+@lru_cache(maxsize=2)
+def _otro_mercado(sym: str, bloques: tuple[str, ...]) -> Mercado:
+    m = cargar(sym, bloques); vacio = np.empty((0, 0)); m.H = m.L = vacio; m.V = None; m.O, m.C = m.O.astype(np.float32), m.C.astype(np.float32); gc.collect(); return m
+
+
+def corrido(m: Mercado, a: int, b: int) -> np.ndarray:
+    """Cuánto se movió entre `a` y `b`, en tanto por uno: de la primera apertura en la media hora desde `a` al último cierre anterior a `b` (no más viejo que media hora)."""
+    if not M0 <= a < b: raise ValueError("el tramo termina antes de empezar")
+    x = m.primera(m.O, a, min(30, b - a - 1)).astype(float); return np.divide(m.ultimo(b, max(a, b - 30)).astype(float), x, out=np.full(len(x), np.nan), where=x > 0) - 1
+
+
+@lru_cache(maxsize=128)
+def _tramo_ajeno(sym: str, bloques: tuple[str, ...], a: int, b: int) -> pd.Series: m = _otro_mercado(sym, bloques); return pd.Series(corrido(m, a, b), index=m.ses)
+
+
+def movio(M: Mercado, desde: str = "18:00", hasta: str = "08:00", de: str = "propio", percentil: float = 0.7, lado: int = 1, acompanan: "dict[str, int] | None" = None, ayer: bool = False, memoria: int = 250):
+    """Un mercado (`de`; `propio` = el que se opera) se movió fuerte de `desde` a `hasta`, contra sus `memoria` sesiones previas: se opera a favor (`lado` 1) o en contra (−1) de ese movimiento.
+    `acompanan`: otros mercados que en el mismo tramo tienen que ir para el mismo lado (1) o el opuesto (−1), p. ej. {"ZN": -1}; sin eso el día es NADA. `ayer`: el tramo es de la sesión anterior."""
+    a, b = minuto(desde), minuto(hasta); blq = tuple(sorted(set(M.bloque)))
+    def tramo(sym: str) -> np.ndarray:
+        x = corrido(M, a, b) if sym in ("propio", M.sym) else _tramo_ajeno(sym, blq, a, b).reindex(M.ses).to_numpy(float); return M.previo(x) if ayer else x
+    x = tramo(de); q = _rango_previo(np.abs(x), memoria); val = np.isfinite(x) & np.isfinite(q) & (x != 0); act = q >= percentil
+    for sym, signo in (acompanan or {}).items(): y = tramo(sym); val &= np.isfinite(y); act = act & (np.sign(y) == signo * np.sign(x))
+    return dict(activa=act & val, valida=val, lado=np.where(x > 0, 1.0, -1.0) * lado)
+
+
 @dataclass
 class Senal:
     funcion: Callable[..., dict[str, np.ndarray]]; mercados: tuple[str, ...]; desde: int; origen: str
@@ -716,5 +742,6 @@ SENALES = {
     "BCE_SIGUE": Senal(bce_sigue, ("6E", "6B"), 570, "obligados_nuevos_20261226: fondos lentos tras la conferencia del BCE", conocida=lambda p: minuto(p.get("hasta", "09:30"))),
     "PAGO_JAPON": Senal(pago_japon, ("6J",), M0, "futuros_flujos_hora_fija_20261225: yen tras el fix de Tokio"),
     "TRASLADADA": Senal(trasladada, FUTUROS_16, M0, "traslado estándar: umbral por frecuencia propia (F-UMBRAL-PERCENTIL-PROPIO)", parametros=dict(senal="IBS10", parametros=None, frecuencia=0.1, escala=("tope",)), conocida=lambda p: SENALES[p["senal"]].minuto_conocida(p["parametros"])),
+    "MOVIO": Senal(movio, FUTUROS_16, M0, "tanda_acuerdos_20261230: lo que hizo un mercado, y quién lo acompaña, decide a otro", conocida=lambda p: M0 if p.get("ayer") else minuto(p.get("hasta", "08:00"))),
     "REZAGO_FIN_MES": Senal(rezago_fin_mes, INDICES, M0, "opus_tesoros_20261222; Harvey, Mazzoleni y Melone, NBER 33554"),
 }
