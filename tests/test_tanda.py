@@ -127,6 +127,7 @@ class _Base:
 
 
 def test_con_control_mide_causa_y_control(tmp_path, monkeypatch):
+    monkeypatch.setattr(N.K.EC, "movimiento", lambda *_: (300., 6.92))                 # sin esto lee el oro local, que en el CI no está
     def arma(M, X): n = len(M.ses); w = np.where(np.arange(n) % 2, 1., -1.); return w, np.full(n, 600), w, np.full(n, 480)
     noche = N.con_control(_Base, {"NOCHE": N.ConControl("GC", lambda M, X: tuple(a - (0 if k % 2 == 0 else 840) for k, a in enumerate(arma(M, X))), "08:15")}, ("GC",), tmp_path, [str(tmp_path), "--antes"]); assert noche.ventana[0] == "20:00-08:15"      # entra la noche anterior
     R = {"PLANTADA": N.ConControl("GC", arma, "15:00")}; T = N.con_control(_Base, R, ("GC",), tmp_path, [str(tmp_path), "--antes"]); assert T.cambian[0] == 0 and not (tmp_path / "TABLA.csv").exists()

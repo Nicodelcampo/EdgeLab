@@ -27,11 +27,12 @@ TESTS = ["tests/test_existente.py", "tests/test_persistencia_contexto.py", "test
          "tests/research/test_lucid_canastas.py", "tests/research/test_vida_ventaja.py",
          "tests/test_frecuencia_obligatoria.py", "tests/test_diagnostico_obligatorio.py",
          "tests/test_indices.py", "tests/test_cierre_campana.py", "tests/test_estado_rama.py", "tests/propfirm/test_cuenta.py", "tests/test_grafo_integridad.py", "tests/test_preregistro_generado.py",
-         "tests/test_current_md.py", "tests/test_regla_fija.py", "tests/autopilot/test_agentes.py",
+         "tests/test_current_md.py", "tests/test_contexto_agentes.py", "tests/test_regla_fija.py", "tests/autopilot/test_agentes.py",
          "tests/research/test_kaggle_ideas_baratas_dax.py::test_lotes_6_y_7_no_cambian", "tests/generador_prior/test_presupuesto.py"]   # frecuencia y diagnóstico (2026-12-08)
 
 # Los hijos escriben en UTF-8 aunque la consola de Windows sea cp1252 (2026-12-16: un generador caía por una flecha y el cierre moría sin decir por qué).
 SALIDA = dict(capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
+COMO_CI = {**SALIDA, "env": {**SALIDA["env"], "EDGELAB_SIN_DATOS": "1"}}   # las pruebas de lo cambiado corren sin los datos locales (tests/conftest.py)
 
 
 def pruebas_de(cambiados: list[str], raiz: Path) -> list[str]:
@@ -60,7 +61,7 @@ def main() -> int:
         ch = [c for c in sin_subir() if re.fullmatch(r"docs/research/[^/]+/.*\.py", c)]; g = pruebas_de(ch, ROOT) if ch else []
         if g: r = subprocess.run([sys.executable, "-m", "pytest", *g, "-q", "-p", "no:cacheprovider"], cwd=ROOT, **SALIDA); print("guardas de los estudios:", (r.stdout.strip().splitlines() or ["sin salida"])[-1]); mal += bool(r.returncode); print(r.stdout[-900:] if r.returncode else "", end="")
     else:
-        propias = [t for t in pruebas_de(sin_subir(), ROOT) if t not in TESTS]; p = subprocess.Popen([sys.executable, "-m", "pytest", *propias, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in SALIDA.items() if k != "capture_output"}) if propias else None
+        propias = [t for t in pruebas_de(sin_subir(), ROOT) if t not in TESTS]; p = subprocess.Popen([sys.executable, "-m", "pytest", *propias, "-q", "-p", "no:cacheprovider"], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **{k: v for k, v in COMO_CI.items() if k != "capture_output"}) if propias else None
         r = subprocess.run([sys.executable, "-m", "pytest", *[t for t in TESTS if (ROOT / t.split("::")[0]).exists()], "-q", "-p", "no:cacheprovider"],
                            cwd=ROOT, **SALIDA)
         print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-600:]); mal += bool(r.returncode)
