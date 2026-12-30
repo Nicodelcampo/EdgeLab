@@ -214,6 +214,23 @@
       "notas": "Caja que saca o devuelve el Tesoro por liquidacion, intereses que paga, recompras, dias de subasta, primer dia de cada empresa nueva en bolsa (desde 2019) toneladas y prima de GLD, tasas a tres meses de ocho monedas (OCDE, tasas_cortas) e indice PUT de CBOE (indice_put). Publico; python -m edgelab.sdk.flujos_publicos lo baja. No subir el archivo de GLD. El archivo de GLD trae fechas selladas: leerlo solo con el lector."
     },
     {
+      "id": "china_publico",
+      "ruta": "data/china_publico",
+      "tipo": "csv",
+      "activos": [
+        "AU0",
+        "AG0",
+        "CU0",
+        "REFERENCIA_SGE",
+        "USDCNY",
+        "TASA_REAL"
+      ],
+      "corte_temporal": "2000 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.china",
+      "notas": "China, Shanghai, oro, plata, cobre y yuan: futuros diarios de Shanghai (Sina, sin ajustar vencimientos), precio de referencia AM y PM de la bolsa de oro de Shanghai desde 2016, yuan diario de la Reserva Federal y tasa real de EE. UU. a 5 y 10 anios. Publico; python -m edgelab.sdk.china lo baja. No subir los archivos. El banco central chino rechaza pedidos automaticos grandes: no insistir."
+    },
+    {
       "id": "opciones_qqq_publico",
       "ruta": "E:/QQQ_espejo_publico/qqq",
       "tipo": "parquet_por_anio",

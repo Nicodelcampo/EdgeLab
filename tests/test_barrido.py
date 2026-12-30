@@ -1,0 +1,28 @@
+"""Barrido de factores: encuentra uno plantado entre miles, no inventa con ruido y no mira el dato de hoy."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from edgelab.sdk import barrido as R
+
+
+def _datos(efecto, n=1500, k=60):
+    g = np.random.default_rng(4); S = pd.DataFrame(g.normal(size=(n, k)), columns=[f"s{i}" for i in range(k)]); E = pd.DataFrame(g.normal(size=(n, 5)), columns=list("abcde")); X = pd.concat([S, R.cruces(S, E)], axis=1)
+    return X, g.normal(size=n) + efecto * S.s7 * (E.c > .43)
+
+
+def test_encuentra_el_plantado_y_se_conserva():
+    X, y = _datos(.6); g = np.random.default_rng(1); T, j = R.barrer(X, y, g, 100); assert T.factor[0] == "s7 | c alto" and T.p_todos[0] < .02 and j["mejor_t"] > j["tope_azar"]
+    assert R.eligen_afuera(X, y, np.arange(len(y)) % 2 == 0, g, 5, 60)["p"] < .05
+
+
+def test_con_ruido_no_pasa_nada():
+    X, y = _datos(0.); T, j = R.barrer(X, y, np.random.default_rng(1), 100); assert T.p_todos[0] > .05 and abs(R.eligen_afuera(X, y, np.arange(len(y)) % 2 == 0, np.random.default_rng(2), 30, 60)["t_afuera"]) < .6
+
+
+def test_causal_no_cuenta_hoy():
+    x = np.random.default_rng(1).normal(size=400); a = R.causal(x); x2 = x.copy(); x2[300:] = 50.; b = R.causal(x2); assert np.array_equal(a[:300], b[:300]) and b[300] == 3 and (R.causal(np.full(400, np.nan)) == 0).all()
+
+
+def test_pocos_dias_no_alcanzan():
+    with pytest.raises(ValueError): R.corridas(100, 300, np.random.default_rng(1))
