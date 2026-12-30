@@ -1,7 +1,7 @@
 # Estado vivo de EdgeLab (snapshot maestro de contexto)
 
 Estado: VIGENTE
-Fecha: 2026-12-29
+Fecha: 2026-12-30
 Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 
 ## 1. Anclas e Invariantes (fail-closed)
@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 147
+- Pistas vivas (`PISTA_VIVA`): 138 | Palancas (`PALANCA_DE_DISENO`): 148
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (375 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (376 vigentes en FACTORES.jsonl)
+- `F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN` (2026-12-30): Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de…
 - `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
 - `F-VIX-A-FAVOR-T-ORB-2020-2022-NO` (2026-12-29): VIX a favor de la operación desde las 09:30 como filtro de T y ORB_NQ
 - `F-VACIO-APOYO-EXTERNO-26` (2026-12-29): Usar presión M1 del índice vecino para anticipar cruce de vacíos
@@ -57,8 +58,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-AVANCE-PAREJO-SOLO-NO` (2026-12-29): Avance parejo (orden grande partida en pedazos) contra salto, por precio M1:…
 - `F-ATRAPADOS-RUSSELL-DOW-ORO-NO-PAGA` (2026-12-29): Russell, Dow y oro de 10:01 a 15:55: seguir contra fondos muy vendidos o gest…
 - `F-VOLUMEN-CALIFICA-MOVIMIENTO-NO-PAGA` (2026-12-28): Usar el volumen M1 para decidir si un movimiento de horas (noche, apertura, m…
-- `F-VIX-MINUTO-APERTURA-15-NO` (2026-12-28): El VIX por minuto confirma o desmiente los primeros 15 minutos del índice
-- Ver lista completa `NO_REPETIR` (375) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (376) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

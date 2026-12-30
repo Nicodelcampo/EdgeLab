@@ -700,10 +700,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (147)
+## PALANCA_DE_DISENO (148)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Los flujos diarios que se publican después del cierre acompañan al precio del mismo día y no dejan nada al siguiente** (`F-FLUJO-PUBLICADO-LLEGA-TARDE`, 2026-12-30, exploración 2026-12-30)
+  - Efecto: GLD: con el dato del mismo día el oro va a favor +0,079 rangos (t 7,1, no operable); al día siguiente -0,012. Las compras de la Fed en índices tampoco pagaron
+  - Dónde: GC con GLD, DESC
+  - Siguiente: Pedirle a cada fuente nueva que se conozca antes y con hora, o que se vea en vivo
+  - Evidencia: `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/EXPLORACION.md`, `docs/research/papers_ssrn_obligados_20261229/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2160,10 +2165,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (375)
+## NO_REPETIR (376)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
+  - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
+  - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
+  - Siguiente: No repetir con otro umbral ni otro índice
+  - Evidencia: `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/EXPLORACION.md`, `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/TABLA.csv`, `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/REPLICAS.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

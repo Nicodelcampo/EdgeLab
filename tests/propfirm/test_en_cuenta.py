@@ -82,3 +82,10 @@ def test_una_ventana_corta_pide_mas_punteria_que_una_larga(monkeypatch):
     a, b = (Q.exigencia(8, s, c, "otra", ("al_lado",)) for s in (60.0, 250.0)); assert "sola" not in a and a["al_lado"]["bruto_desc"] / 60 > b["al_lado"]["bruto_desc"] / 250
     assert a["al_lado"] == Q.exigencia(8, 60.0, c)["al_lado"]
     with pytest.raises(ValueError): Q.movimientos("CL", ["15:55-09:32"])
+
+
+def test_movimiento_carga_cada_mercado_una_vez(monkeypatch):
+    """Una tanda pregunta varias ventanas del mismo mercado: se carga una vez, y otro lector no recibe lo guardado."""
+    M, veces = _mercado(400, "CL"), []; lee = lambda s, b: (veces.append(s), M)[1]; monkeypatch.setattr(S, "cargar_con_pasado", lee)
+    a = [Q.movimiento("CL", v) for v in ("09:32-15:55", "13:32-14:28", "09:32-15:55")]; assert veces == ["CL"] and a[0] == a[2] == Q.movimientos("CL", ["09:32-15:55"])["09:32-15:55"]
+    monkeypatch.setattr(S, "cargar_con_pasado", lambda s, b: lee(s, b)); Q.movimiento("CL", "09:32-15:55"); assert len(veces) == 3

@@ -78,11 +78,11 @@
   "CIERRE_NQ_CON_TENSION"
  ],
  "en_curso": {
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Papers de SSRN: seis ideas en DESC, ninguna paga. Los fondos del mismo lado que la ruptura restan en ORB_NQ medido en rangos (p 0,022), pero en dólares con T no cambia nada.",
-  "sigue": "Dejar de filtrar T y ORB_NQ y buscar otra pata con dato nuevo fuera del precio: listar qué fuentes públicas con hora exacta faltan (como las compras de la Fed) y quién queda obligado con cada una.",
-  "tras_factor": "F-CAUSA-LENTA-SE-PRUEBA-CORRIENDO-LA-SERIE"
+  "que": "Caja del Tesoro y ETF de oro: seis ideas en DESC, ninguna cubre el costo. El flujo de GLD mueve el oro el mismo día, pero se publica a la noche y al día siguiente no queda nada.",
+  "sigue": "Buscar flujos que se conozcan antes y con hora, o que se vean en vivo; no más datos diarios publicados después del cierre.",
+  "tras_factor": "F-FLUJO-PUBLICADO-LLEGA-TARDE"
  },
  "mejoras": [
   {
@@ -96,6 +96,10 @@
   {
    "fecha": "2026-12-29",
    "que": "Compras de la Fed con hora y monto (sdk/fed); registro de papers ya medidos que aparece al buscar en el corpus; causa.p_corrida para causas que cambian despacio."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Lector de flujos públicos (sdk/flujos_publicos: liquidaciones del Tesoro, subastas, GLD) y tandas el doble de rápidas: el movimiento de cada mercado se carga una sola vez."
   }
  ]
 }

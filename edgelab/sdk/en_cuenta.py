@@ -151,10 +151,16 @@ def punteria_orb() -> float:
     _, neto, _ = _orb(); return 1.85 / float((neto != 0).mean() * 252) ** .5
 
 
-def movimientos(sym: str, ventanas: list[str]) -> dict[str, tuple[float, float]]:
+@lru_cache(maxsize=1)
+def _cargado(sym: str, cargar: Any) -> Any:
+    """El último mercado pedido queda en memoria: una tanda pregunta varias veces por el mismo y cada carga son 4 s. `cargar` va en la clave para que otro lector no reciba datos ajenos."""
+    return cargar(sym, ("DESC",))
+
+
+def movimientos(sym: str, ventanas: list[str], M: Any = None) -> dict[str, tuple[float, float]]:
     """Por ventana: (desvío en dólares de hoy de un contrato chico entre las dos horas, costo de hoy), con los días DESC desde 2018. No mira ganancias: no gasta pruebas."""
     from edgelab.sdk import senales as S
-    M = S.cargar_con_pasado(sym, ("DESC",)); c = contrato(sym); q = M.pedidas() & M.contigua & ~M.empalme & (M.ses >= 20180101); R = {}
+    M = S.cargar_con_pasado(sym, ("DESC",)) if M is None else M; c = contrato(sym); q = M.pedidas() & M.contigua & ~M.empalme & (M.ses >= 20180101); R = {}
     for v in ventanas:
         a, b = (S.minuto(h) for h in v.split("-"))
         if b <= a: raise ValueError(f"ventana {v}: la salida tiene que ser posterior a la entrada, dentro de la rueda de 18:00 a 17:00")
@@ -165,7 +171,8 @@ def movimientos(sym: str, ventanas: list[str]) -> dict[str, tuple[float, float]]
 
 def movimiento(sym: str, ventana: str) -> tuple[float, float]:
     """`movimientos` de una sola ventana; falla si hay menos de 100 días."""
-    r = movimientos(sym, [ventana])
+    from edgelab.sdk import senales as S
+    r = movimientos(sym, [ventana], _cargado(sym, S.cargar_con_pasado))
     if not r: raise ValueError(f"{sym} {ventana}: menos de 100 días con precio en esas horas")
     return r[ventana]
 
