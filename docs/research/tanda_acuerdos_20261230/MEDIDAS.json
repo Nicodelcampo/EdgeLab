@@ -1,0 +1,440 @@
+{
+ "lote": "tanda_acuerdos_20261230",
+ "pregunta": "¿El acuerdo entre mercados dice a quién le falta ajustar?",
+ "bloque": "DESC",
+ "variantes": 5,
+ "sin_datos": {},
+ "tanteo": [],
+ "ya_medidas": {},
+ "operaciones_guardadas": 3595,
+ "fichas": {
+  "DOLAR_A_NASDAQ": {
+   "id": "DOLAR_A_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "09:30",
+    "acompanan": {
+     "6B": 1
+    }
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Las grandes del Nasdaq cobran la mitad afuera: euro y libra subiendo juntos es un dólar débil de verdad, y mejora sus ganancias.",
+   "huella": "9bb9cb267287"
+  },
+  "BONO_AYER_NASDAQ": {
+   "id": "BONO_AYER_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ZN",
+    "desde": "11:30",
+    "hasta": "15:00",
+    "ayer": true
+   },
+   "ventana": [
+    "03:01",
+    "13:00"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Los fondos europeos que replican acciones y bonos ven el cierre del bono de EE. UU. con su bolsa cerrada: ajustan a la mañana siguiente.",
+   "huella": "37d5dbf216c8"
+  },
+  "ASIA_A_EUROPA": {
+   "id": "ASIA_A_EUROPA",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "NKD",
+    "desde": "18:05",
+    "hasta": "02:00"
+   },
+   "ventana": [
+    "03:01",
+    "14:28"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "El Nikkei cierra a las 02:00 de Nueva York; los fondos europeos leen esa sesión y ajustan acciones globales al abrir.",
+   "huella": "5dad096cfa24"
+  },
+  "INFLACION_VENDE_NASDAQ": {
+   "id": "INFLACION_VENDE_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "CL",
+    "desde": "08:20",
+    "hasta": "10:00",
+    "acompanan": {
+     "ZN": -1
+    },
+    "lado": -1
+   },
+   "ventana": [
+    "10:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Crudo para un lado y bono para el otro es un susto de inflación: sube la tasa que descuenta ganancias lejanas y los fondos ajustan durante el día.",
+   "huella": "76c811fad0c5"
+  },
+  "CRECIMIENTO_SIGUE": {
+   "id": "CRECIMIENTO_SIGUE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "10:30",
+    "acompanan": {
+     "ZN": -1
+    }
+   },
+   "ventana": [
+    "10:31",
+    "15:55"
+   ],
+   "mercados": [
+    "YM",
+    "ES"
+   ],
+   "stop_atr": null,
+   "motivo": "Acciones y bono opuestos en la primera hora es noticia de crecimiento: dura, porque obliga a cambiar la mezcla de cartera.",
+   "huella": "2e16beb4ecd5"
+  }
+ },
+ "medidas": {
+  "DOLAR_A_NASDAQ": {
+   "ops": 634,
+   "dias": 634,
+   "dias_mes": 4.84,
+   "bruto": -0.0392,
+   "costo": 0.0377,
+   "neto": -0.0768,
+   "neto_adverso": -0.0864,
+   "sin_senal": -0.0301,
+   "compras": 0.46,
+   "R_mes": -0.3718,
+   "sharpe": -0.9,
+   "ic90": [
+    -1.4,
+    -0.42
+   ],
+   "p": 0.9989,
+   "p_placebo": 0.8903,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0768
+   },
+   "anios_pos": "4/20",
+   "por_epoca": {
+    "2008-2014": -0.0933,
+    "2015-2021": -0.0689,
+    "2022-2026": -0.0587
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 4.6,
+     "bruto_usd": 3.3,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 0.8,
+     "neto_usd": -0.7,
+     "desvio_usd": 720.0,
+     "sharpe_hoy": -0.01,
+     "t": -0.02,
+     "pares": 13.5,
+     "impares": -37.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.04,
+     "sola_neto": -146.0,
+     "sola_pierde": 0.846,
+     "con_orb_neto": -378.0,
+     "con_orb_pierde": 0.249,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9989
+  },
+  "BONO_AYER_NASDAQ": {
+   "ops": 794,
+   "dias": 794,
+   "dias_mes": 5.75,
+   "bruto": -0.0068,
+   "costo": 0.0382,
+   "neto": -0.0449,
+   "neto_adverso": -0.0546,
+   "sin_senal": -0.0206,
+   "compras": 0.47,
+   "R_mes": -0.2584,
+   "sharpe": -0.51,
+   "ic90": [
+    -1.04,
+    0.03
+   ],
+   "p": 0.9597,
+   "p_placebo": 0.601,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0449
+   },
+   "anios_pos": "6/21",
+   "por_epoca": {
+    "2008-2014": -0.0914,
+    "2015-2021": 0.0038,
+    "2022-2026": -0.0335
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 5.8,
+     "bruto_usd": -28.3,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -7.1,
+     "neto_usd": -32.2,
+     "desvio_usd": 709.0,
+     "sharpe_hoy": -0.38,
+     "t": -0.85,
+     "pares": -30.9,
+     "impares": -33.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.05,
+     "sola_neto": -101.0,
+     "sola_pierde": 0.803,
+     "con_orb_neto": -555.0,
+     "con_orb_pierde": 0.326,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9989
+  },
+  "ASIA_A_EUROPA": {
+   "ops": 565,
+   "dias": 565,
+   "dias_mes": 5.43,
+   "bruto": 0.0464,
+   "costo": 0.0254,
+   "neto": 0.021,
+   "neto_adverso": 0.0146,
+   "sin_senal": -0.0098,
+   "compras": 0.5,
+   "R_mes": 0.1141,
+   "sharpe": 0.27,
+   "ic90": [
+    -0.32,
+    0.82
+   ],
+   "p": 0.2141,
+   "p_placebo": 0.0474,
+   "stops": 0.0,
+   "mercados_pos": "1/1",
+   "por_mercado": {
+    "NQ": 0.021
+   },
+   "anios_pos": "11/16",
+   "por_epoca": {
+    "2008-2014": -0.0344,
+    "2015-2021": 0.005,
+    "2022-2026": 0.0692
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 6.3,
+     "bruto_usd": 64.6,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 16.3,
+     "neto_usd": 60.7,
+     "desvio_usd": 705.0,
+     "sharpe_hoy": 0.74,
+     "t": 1.67,
+     "pares": 37.5,
+     "impares": 93.4,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.06,
+     "sola_neto": -167.0,
+     "sola_pierde": 0.805,
+     "con_orb_neto": -521.0,
+     "con_orb_pierde": 0.296,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9989
+  },
+  "INFLACION_VENDE_NASDAQ": {
+   "ops": 433,
+   "dias": 433,
+   "dias_mes": 3.52,
+   "bruto": 0.0358,
+   "costo": 0.0336,
+   "neto": 0.0022,
+   "neto_adverso": -0.0064,
+   "sin_senal": -0.0336,
+   "compras": 0.56,
+   "R_mes": 0.0076,
+   "sharpe": 0.02,
+   "ic90": [
+    -0.51,
+    0.57
+   ],
+   "p": 0.4731,
+   "p_placebo": 0.1172,
+   "stops": 0.0,
+   "mercados_pos": "1/1",
+   "por_mercado": {
+    "NQ": 0.0022
+   },
+   "anios_pos": "10/18",
+   "por_epoca": {
+    "2008-2014": 0.0469,
+    "2015-2021": -0.0228,
+    "2022-2026": -0.0141
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 3.5,
+     "bruto_usd": -2.9,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -0.7,
+     "neto_usd": -6.8,
+     "desvio_usd": 643.0,
+     "sharpe_hoy": -0.07,
+     "t": -0.15,
+     "pares": -3.1,
+     "impares": -13.1,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.04,
+     "sola_neto": -171.0,
+     "sola_pierde": 0.864,
+     "con_orb_neto": -551.0,
+     "con_orb_pierde": 0.272,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9989
+  },
+  "CRECIMIENTO_SIGUE": {
+   "ops": 1169,
+   "dias": 722,
+   "dias_mes": 5.23,
+   "bruto": 0.0184,
+   "costo": 0.0478,
+   "neto": -0.0293,
+   "neto_adverso": -0.0466,
+   "sin_senal": -0.0515,
+   "compras": 0.49,
+   "R_mes": -0.1243,
+   "sharpe": -0.32,
+   "ic90": [
+    -0.87,
+    0.12
+   ],
+   "p": 0.8673,
+   "p_placebo": 0.1671,
+   "stops": 0.0,
+   "mercados_pos": "0/2",
+   "por_mercado": {
+    "ES": -0.0154,
+    "YM": -0.0438
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.0271,
+    "2015-2021": -0.0607,
+    "2022-2026": 0.0279
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 4.9,
+     "bruto_usd": 7.9,
+     "costo_usd": 7.5,
+     "bruto_sobre_costo": 1.1,
+     "neto_usd": 0.4,
+     "desvio_usd": 616.0,
+     "sharpe_hoy": 0.01,
+     "t": 0.01,
+     "pares": -40.1,
+     "impares": 69.1,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.1,
+     "sola_neto": -127.0,
+     "sola_pierde": 0.893,
+     "con_orb_neto": -468.0,
+     "con_orb_pierde": 0.246,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 3.8,
+     "bruto_usd": 15.3,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": 2.6,
+     "neto_usd": 9.5,
+     "desvio_usd": 425.0,
+     "sharpe_hoy": 0.15,
+     "t": 0.34,
+     "pares": -17.5,
+     "impares": 52.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.1,
+     "sola_neto": -153.0,
+     "sola_pierde": 0.957,
+     "con_orb_neto": -290.0,
+     "con_orb_pierde": 0.156,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 3.7,
+     "bruto_usd": -5.6,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": -1.5,
+     "neto_usd": -9.3,
+     "desvio_usd": 304.0,
+     "sharpe_hoy": -0.2,
+     "t": -0.46,
+     "pares": -33.4,
+     "impares": 35.5,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.09,
+     "sola_neto": -160.0,
+     "sola_pierde": 0.99,
+     "con_orb_neto": -335.0,
+     "con_orb_pierde": 0.115,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9989
+  }
+ }
+}

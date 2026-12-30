@@ -20,7 +20,7 @@ def orden(a, b): return float(np.corrcoef(pd.Series(a).rank(), pd.Series(b).rank
 def main():
     exigir_subido(ACA); fs = F.expandir(json.loads((ACA / "PROPUESTAS.json").read_text(encoding="utf-8"))); O = F.operaciones(fs, procesos=F.procesos_posibles()); az = np.random.default_rng(12); q, azar = [], []
     for f in fs:
-        o = O[f["id"]]; o = o[o.fecha >= 20180101]; X = {c: Q.por_dia(o[o.clase == c]) for c in ("EVENTO", "NADA")}; e, n = (x.bruto - x.costo for x in X.values()); u = X["EVENTO"].bruto; s = e.std(); t = e.mean() / s * len(e) ** .5
+        o = O[f["id"]]; o = o[o.fecha >= 20180101]; X = {c: Q.por_dia(o[o.clase == c].assign(clase="EVENTO")) for c in ("EVENTO", "NADA")}; e, n = (x.bruto - x.costo for x in X.values()); u = X["EVENTO"].bruto; s = e.std(); t = e.mean() / s * len(e) ** .5
         azar.append([(w := az.choice([-1., 1.], len(u)) * u.to_numpy() - X["EVENTO"].costo.to_numpy()).mean() / w.std() * len(w) ** .5 for _ in range(2000)]); a = e.index // 10000
         q.append(dict(id=f["id"], dias=len(e), bruto=u.mean(), costo=X["EVENTO"].costo.mean(), neto=e.mean(), net_sd=e.mean() / s, t=t, contra_control=(e.mean() - n.mean()) / (e.var() / len(e) + n.var() / len(n)) ** .5, desde2022=e[a >= 2022].mean(), pares=e[a % 2 == 0].mean(), impares=e[a % 2 == 1].mean(), costo_mov=X["EVENTO"].costo.mean() / s))
     T = pd.DataFrame(q).sort_values("t", ascending=False); r = orden(-T.costo_mov, T.net_sd); p = float(np.mean([orden(-T.costo_mov, az.permutation(T.net_sd)) >= r for _ in range(5000)])); b = orden(-T.costo_mov, T.bruto / (T.neto / T.net_sd)); tope = float(np.quantile(np.max(azar, 0), .95)); k = T.costo_mov.rank() <= len(T) / 3

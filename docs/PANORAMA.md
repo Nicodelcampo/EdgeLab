@@ -33,8 +33,8 @@ Neto en R por día operado, con el costo de hoy, en DESC. «Afuera»: lo que dio
 | DEVUELVE | Al revés del movimiento del último rato de ayer [ES NQ YM RTY] | 09:31–15:55 | 4,5 | +0,040 | 1,6 | — | +0,042 | 0,5 (78%) | 134 | DEVUELVE_CON_MIEDO 0,65 |
 | METALES_02 | Metales: en contra del golpe de la reapertura (0,2) [GC SI HG] | 18:05–02:00 | 5,3 | +0,021 | 1,7 | — | +0,037 | 0,5 (80%) | 143 | METALES_03 0,57 |
 | IBS_US2 | Comprar Dow y Russell cuando cierran en el piso del día (futur [YM RTY] | 16:59–16:59 (días) | 1,0 | +0,018 | 0,2 | — | -0,259 | 0,1 (53%) | 16 | IBS_US2_1555 0,60 |
-| IBS_US2_1555 | La misma, a las 15:55 (para ETF) [YM RTY] | 15:56–15:56 (días) | 1,1 | +0,010 | 0,1 | — | -0,124 | 0,0 (51%) | 14 | IBS_US2 0,60 |
-| C2VZ | Comprar la noche cuando el miedo está caro (C2VZ_GLOBEX) [ES NQ YM RTY] | 18:05–09:25 | 5,3 | +0,007 | 0,3 | — | +0,029 | 0,1 (55%) | 22 | ninguna |
+| IBS_US2_1555 | La misma, a las 15:55 (para ETF) [YM RTY] | 15:56–15:56 (días) | 1,1 | +0,010 | 0,1 | — | -0,124 | 0,0 (52%) | 14 | IBS_US2 0,60 |
+| C2VZ | Comprar la noche cuando el miedo está caro (C2VZ_GLOBEX) [ES NQ YM RTY] | 18:05–09:25 | 5,3 | +0,007 | 0,3 | — | +0,029 | 0,1 (56%) | 22 | ninguna |
 
 **Las que no tienen operaciones públicas o usan otra vara:**
 - IBS_US2 e IBS en índices, HOLDOUT (swing): HOLDOUT A5: RTY +0.237 R/op (Sharpe 1.38, q_BH=0.033, GANA), YM +0.219 R/op (Sharpe 1.04, q_BH=0.015), canasta YM+RTY+EMD Sharpe 0.90 (p=0.013, 71% meses +); en DEUIDXEUR M1 +0.115 R/op (Sharpe… (`nota F-IBS-YM-RTY-HOLDOUT-20261213`)
