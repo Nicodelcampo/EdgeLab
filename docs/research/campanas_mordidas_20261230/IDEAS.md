@@ -28,3 +28,8 @@ Sólo si pasa el examen. Dos motivos opuestos: el mercado vuelve a completar el 
 - **U2 ¿la cruza rápido o frena?** Al entrar, minutos y chance de salir por el otro lado contra un pedazo igual sin mordida.
 - **U3 en plata:** ir hacia la mordida con objetivo en su centro y stop a la misma distancia; y entrar al borde a favor del cruce. Neto de costos, una por mercado y sesión como mucho.
 Se cuentan 3 preguntas × 4 ventanas. Es pista si el exceso contra los dos controles tiene t de 2,5 o más juntando mercados por día, y mismo signo en índices y en el resto.
+
+## Ajuste del reconocedor (después de un primer examen que no pasó, y antes del segundo)
+Con «buena» = el décimo mejor, el primer examen con NQ y ES encontró 2 % de las mordidas de 60 %: las propias campanas «buenas» traían huecos. Mirando **sólo los meses de aprendizaje** (aprender hasta octubre de 2025 y probar en noviembre y diciembre) quedó fijo: buena = el 1 % mejor explicado, perfil alisado 0,7 casilleros, pedazos de 4 a 12 casilleros y sólo donde la campana tiene volumen a la vista. El segundo examen es con los diez mercados; NQ y ES ya se habían mirado una vez, por eso se informan aparte los otros ocho.
+
+Antes de mirar la utilidad se agregó una exigencia más: en la mordida tiene que faltar **al menos la mitad** del volumen. Una prueba con campanas armadas mostró que el corte solo marca ruido.
