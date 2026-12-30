@@ -28,7 +28,7 @@ def cruce(V, t, a, b, desde):
     cerca, lejos = (a, b) if desde < a else (b, a); k = toca(V, t, cerca, desde, FIN)
     if k < 0: return np.nan, np.nan
     H, L, _ = V; t0 = t + k; s = 1 if lejos > cerca else -1; w = abs(b - a) / 2
-    for i in range(t0, min(t0 + 120, FIN)):
+    for i in range(t0 + 1, min(t0 + 120, FIN)):                        # el minuto del toque no cuenta: su mínimo o máximo puede ser anterior
         if (L[i] <= cerca - w) if s > 0 else (H[i] >= cerca + w): return i - t0, 0.
         if (H[i] >= lejos) if s > 0 else (L[i] <= lejos): return i - t0, 1.
     return np.nan, np.nan
@@ -58,7 +58,7 @@ def main(D):
         for r in m.itertuples():
             if any(min(r.zb, y) - max(r.za, x) > .5 * min(r.zb - r.za, y - x) for x, y in ya.get(r.ses, [])): continue                                                        # la misma mordida, ya contada
             ya.setdefault(r.ses, []).append((r.za, r.zb)); L.append(dict(sym=s, ses=r.ses, t=r.t, n=r.n, tipo=1, ancho=r.b - r.a, id=len(L)) | caso(V[r.ses], r.t, r.za, r.zb, cost)); base = len(L) - 1
-            q = sanas[(sanas.n == r.n) & ((sanas.pos - r.pos).abs() <= .08) & ((sanas.t - r.t).abs() <= 180) & (sanas.ses != r.ses) & (((sanas.b - sanas.a) / (r.b - r.a)).between(.5, 2))]
+            q = sanas[(sanas.n == r.n) & ((sanas.pos - r.pos).abs() <= .08) & ((sanas.t - r.t).abs() <= 180) & (sanas.ses != r.ses) & (((sanas.b - sanas.a) / (r.b - r.a)).between(.8, 1.25))]
             for z in q.sample(min(5, len(q)), random_state=int(az.integers(1 << 30))).itertuples():
                 u = (z.b - z.a) / C.N; a, b = z.a + u * r.da, z.a + u * r.db
                 if a <= z.p <= b: continue

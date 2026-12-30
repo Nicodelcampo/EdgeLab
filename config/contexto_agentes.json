@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Oro como refugio: las reglas a mano no pagan; el modelo de las 03:01 con todos los factores juntos gana desde 2020 (+0,079, unas 10 por mes) y aguantó 44 variantes. El acuerdo entre mercados no sirve para el tamaño de T, R, Z y ORB_NQ.",
-  "sigue": "Si Nico lo aprueba, pre-registrar ORO_REFUGIO_0301 y leer REP y HOLDOUT desde 2020 una sola vez.",
-  "tras_factor": "F-P-CAUSA-CON-EMPATES-DABA-MEDIO"
+  "que": "Regla del oro 03:01: adaptarse más rápido empeora; LAS TRES JUNTAS (menos ruido) es más pareja entre horas y años pero no cumple la condición escrita a las 03:01. Reconocedor de campanas con mordida hecho sobre ticks de diez mercados: reconoce bien, pero la mordida no atrae al precio.",
+  "sigue": "Nico decide si se pre-registra LAS TRES JUNTAS a las 03:01 y se leen REP y HOLDOUT una vez, y si los dibujos de mordidas son lo que ve.",
+  "tras_factor": "F-BUENA-ES-EL-UNO-POR-CIENTO"
  },
  "mejoras": [
   {
@@ -171,6 +171,10 @@
   {
    "fecha": "2026-12-30",
    "que": "El cierre completo corre las pruebas de lo cambiado sin los datos locales, como el CI (EDGELAB_SIN_DATOS): una prueba que leía el oro local pasaba acá y rompía GitHub."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "sdk/campanas: reconoce campanas buenas del perfil y dónde les falta volumen, con prueba que planta la mordida; sirve para cualquier perfil."
   }
  ],
  "carpetas_de_lectura": [

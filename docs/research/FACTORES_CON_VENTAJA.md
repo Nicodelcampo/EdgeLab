@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (140)
+## PISTA_VIVA (141)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: MGC, DESC
   - Siguiente: Pre-registrar y leer REP y HOLDOUT desde 2020 una vez, si Nico lo aprueba
   - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **Pronóstico promediado con las cuatro horas anteriores, tamaño por fuerza y stop de 0,75: LAS TRES JUNTAS** (`F-ORO-0301-MENOS-RUIDO`, 2026-12-30, Claude)
+  - Efecto: Ocho horas vecinas de +0,048 a +0,083 y Sharpe de 0,96 a 1,50 desde 2020 (p de la mejora 0,05). A las 03:01 +0,084 (t 2,8), siete años a favor, pero Sharpe 1,48 contra 1,59: no cumple la condición escrita
+  - Dónde: GC, 03:01 a 15:55 NY, DESC
+  - Siguiente: Si Nico aprueba, pre-registrar y leer REP y HOLDOUT una vez
+  - Evidencia: `docs/research/oro_0301_aprende_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -710,7 +715,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (157)
+## PALANCA_DE_DISENO (158)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -764,6 +769,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/sdk/causa.py
   - Siguiente: Probar cada vara con un caso que sabemos bueno, con la misma forma de tabla que se usa
   - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **Para detectar un defecto, aprender sólo de los casos realmente buenos** (`F-BUENA-ES-EL-UNO-POR-CIENTO`, 2026-12-30, Claude)
+  - Efecto: Con el 10 % mejor encontraba 2 % de las mordidas plantadas; con el 1 %, 83 %
+  - Dónde: edgelab/sdk/campanas.py
+  - Siguiente: Plantar el defecto y medir si se encuentra antes de usar cualquier reconocedor de formas
+  - Evidencia: `docs/research/campanas_mordidas_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2240,7 +2250,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (394)
+## NO_REPETIR (396)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2339,6 +2349,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ, DESC
   - Siguiente: Mismo tamaño para las cuatro; no probar otros cortes
   - Evidencia: `docs/research/acuerdo_para_el_tamano_20261230/EXPLORACION.md`
+- **Reaprender cada mes, olvidar lo viejo y pesar 42 maneras por su acierto reciente en la regla del oro de las 03:01** (`F-ORO-0301-ADAPTARSE-MAS-RAPIDO-EMPEORA`, 2026-12-30, Claude)
+  - Efecto: Neto desde 2020 de +0,079 a +0,042; pierde en siete de nueve horas. Con pocas noches por año falta pasado, no sobra
+  - Dónde: GC, 03:01 a 15:55 NY, DESC
+  - Siguiente: No probar memorias cortas ni elegir el modelo del mes en esta regla
+  - Evidencia: `docs/research/oro_0301_aprende_20261230/EXPLORACION.md`
+- **Campana muy buena del perfil de volumen con un pedazo sin volumen, reconocida con un modelo sobre ticks** (`F-MORDIDA-EN-CAMPANA-NO-ATRAE`, 2026-12-30, Claude, idea de Nico)
+  - Efecto: 844 casos en diez mercados: llega a la mordida 49 % en 60 min y 49 % al punto espejo; operarla da neto negativo de las dos formas
+  - Dónde: Diez futuros, ticks, feb-jul 2026, DESC
+  - Siguiente: Sólo volver con una regla de entrada y salida distinta, dada por Nico
+  - Evidencia: `docs/research/campanas_mordidas_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC
