@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1125 scripts.
+1126 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -350,6 +350,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/embudo_sistema.py` | Tablero ejecutable del Sistema de 4 Compuertas (EdgeLab 2026-12-03). |
 | `tools/emisor_senales_nt8.py` | Emisor de Señales y Validador de Paridad para NinjaTrader 8 (`EdgeLabSpiralBasketExecutor.cs`, 2026-10-29). |
 | `tools/empaquetar_dukascopy_jforex.py` | Empaqueta una descarga JForex de Dukascopy (<SIM>/ticks/YYYY-MM-DD.bin, 32 B big-endian) en parquet para Kaggle, día por día |
+| `tools/enfoque.py` | El enfoque de trabajo de Nico, para que llegue al agente en cada mensaje. Lo llaman los ganchos por mensaje de Claude (`.claude/settings.json`), Codex (`.codex/hooks.json`) y Gemini CLI (`.gemini/settings.json`); |
 | `tools/eod_momentum_m1.py` | EOD_MOM_M1 (2026-12-05): momentum de la última media hora (Gao, Han, Li y Zhou 2018) re-medido sobre M1 largo de NT8 con el motor |
 | `tools/equity_pistas.py` | Curvas de equity IS + OOS de las celdas congeladas (pistas/candidatas) de campañas del embudo (2026-11-01, pedido de Nico: «de las |
 | `tools/equivalence_check.py` | Mide qué tan buen sustituto es una serie de ticks de otra fuente (p. ej. spot XAU/USD de Dukascopy) para la EMA 200/500/2000 de barras de 25 ticks de MGC. |

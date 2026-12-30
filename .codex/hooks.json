@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 tools/enfoque.py UserPromptSubmit",
+            "timeout": 10,
+            "commandWindows": "python tools/enfoque.py UserPromptSubmit"
+          }
+        ]
+      }
+    ]
+  }
+}

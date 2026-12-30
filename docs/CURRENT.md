@@ -1,9 +1,10 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-21
+**Fecha:** 2026-12-30
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
-**Corte:** 2026-12-21
-**Último cambio de estado (2026-12-20):** siguen 0 edges promovidos. Higiene y gobernanza Fase 1: hook `PreToolUse` (`tools/hook_guard_agente.py`), índice FTS5 local (`edgelab/research/research_index.py`), SDK/CLI sincronizados (`edgelab/sdk/__init__.py`, `edgelab/cli_workflow.py`), paridad de esquemas `schemas/edge_brain/`, CI deduplicado (`.github/workflows/cpu-runtime.yml`) y declaraciones `K68: excluye` en referencias sin PnL.
+**Corte:** 2026-12-30
+**Último cambio de estado (2026-12-30):** siguen 0 edges promovidos. El enfoque de Nico («probar y mejorar a la vez», `config/enfoque.md`) llega en cada mensaje a Claude, Codex y Gemini con `tools/enfoque.py`. La investigación posterior al 2026-12-21 todavía no está en esta rama: vive en el PR 240, sin unir.
+**Anterior (2026-12-20):** siguen 0 edges promovidos. Higiene y gobernanza Fase 1: hook `PreToolUse` (`tools/hook_guard_agente.py`), índice FTS5 local (`edgelab/research/research_index.py`), SDK/CLI sincronizados (`edgelab/sdk/__init__.py`, `edgelab/cli_workflow.py`), paridad de esquemas `schemas/edge_brain/`, CI deduplicado (`.github/workflows/cpu-runtime.yml`) y declaraciones `K68: excluye` en referencias sin PnL.
 **Anterior (2026-12-17):** siguen 0 edges promovidos. Taker cripto auditado y en peso 0; FTMO swing no apta; tres intentos de fuente
 intradía independiente del IBS sin nada operable (yen en días de pago, gas tras inventarios, valor relativo). Spread medido de ZN, ZB, CL, NG, HG y
 SI. EdgeLab suma `movimiento` (costo contra movimiento antes de gastar pruebas) y `edgelab.sdk.regla_fija` (mide, decide y guarda).
