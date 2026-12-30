@@ -1,0 +1,80 @@
+"""Flujos obligados que se publican gratis: caja que saca o devuelve el Tesoro en cada liquidación, días de subasta y oro que entra o sale del ETF GLD.
+
+`python -m edgelab.sdk.flujos_publicos` los baja a data/flujos_publicos (fuera del repo: State Street no permite redistribuir el archivo de GLD).
+Todo se corta en TERMINAL al leer."""
+# K68: no aplica — no lee precios de futuros.
+from __future__ import annotations
+
+import csv
+import io
+import json
+import urllib.request
+import zipfile
+from functools import lru_cache
+from pathlib import Path
+from xml.etree import ElementTree
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLICO = ROOT / "data" / "flujos_publicos"
+FIN = 20261001                                   # TERMINAL no se lee
+CAMPOS = "security_type,auction_date,issue_date,maturity_date,closing_time_comp,total_accepted,soma_accepted"
+TESORO = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?fields=" + CAMPOS + "&filter=auction_date:gte:1990-01-01,auction_date:lte:2026-09-30&page%5Bsize%5D=10000&page%5Bnumber%5D={}"
+GLD = "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&exchange=NYSE&lang=en"
+HOJA = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def _pedir(u: str) -> bytes:
+    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 research-client"}), timeout=90) as r: return r.read()
+
+
+def bajar() -> list[str]:
+    """Lo que ya está no se repite: para actualizar, borrar el archivo."""
+    PUBLICO.mkdir(parents=True, exist_ok=True); hechos = []; f = PUBLICO / "subastas.csv"
+    if not f.exists():
+        filas, n = [], 1
+        while True:
+            d = json.loads(_pedir(TESORO.format(n))); filas += d["data"]
+            if n >= d["meta"]["total-pages"]: break
+            n += 1
+        pd.DataFrame(filas).to_csv(f, index=False, quoting=csv.QUOTE_MINIMAL); hechos.append(f.name)
+    f = PUBLICO / "gld.xlsx"
+    if not f.exists(): b = _pedir(GLD); zipfile.ZipFile(io.BytesIO(b)).testzip(); f.write_bytes(b); hechos.append(f.name)
+    return hechos
+
+
+def _archivo(n: str) -> Path:
+    f = PUBLICO / n
+    if not f.exists(): raise FileNotFoundError(f"{n}: no está en esta máquina. Es público: python -m edgelab.sdk.flujos_publicos lo baja a data/flujos_publicos")
+    return f
+
+
+def caja(T: pd.DataFrame) -> pd.Series:
+    """Miles de millones que el Tesoro saca (+) o devuelve (−) al público por fecha AAAAMMDD de liquidación, sin lo que renueva la Fed.
+    Se conoce antes: sólo entran subastas hechas antes del día en que se pagan."""
+    n = lambda c: pd.to_numeric(T[c], errors="coerce").fillna(0.); q = T.auction_date < T.issue_date; m = ((n("total_accepted") - n("soma_accepted")) / 1e9)[q]; f = lambda c: T.loc[q, c].str.replace("-", "").astype(int)
+    r = pd.concat([pd.Series(m.to_numpy(), f("issue_date")), pd.Series(-m.to_numpy(), f("maturity_date"))]).groupby(level=0).sum(); return r[r.index < FIN]
+
+
+def subastas_largas(T: pd.DataFrame) -> np.ndarray:
+    """Fechas con subasta de notas o bonos que cierra a las 13:00 NY."""
+    q = T.security_type.isin(("Note", "Bond")) & (T.closing_time_comp == "01:00 PM"); f = np.unique(T.auction_date[q].str.replace("-", "").astype(int)); return f[f < FIN]
+
+
+@lru_cache(maxsize=1)
+def tesoro() -> pd.DataFrame: return pd.read_csv(_archivo("subastas.csv"), dtype=str, keep_default_na=False)
+
+
+@lru_cache(maxsize=1)
+def gld() -> pd.DataFrame:
+    """Por fecha: `toneladas` en el fondo (se conocen esa noche) y `prima` en % del ETF sobre su oro a las 16:15 NY."""
+    z = zipfile.ZipFile(_archivo("gld.xlsx")); s = ["".join(t.text or "" for t in x.iter(HOJA + "t")) for x in ElementTree.fromstring(z.read("xl/sharedStrings.xml"))]; F = []
+    for r in ElementTree.fromstring(z.read("xl/worksheets/sheet2.xml")).iter(HOJA + "row"): c = [(x.get("t"), x.findtext(HOJA + "v")) for x in r.iter(HOJA + "c")]; F.append([s[int(v)] if t == "s" and v else v for t, v in c])
+    if F[0][6][:16] != "Premium/Discount" or F[0][9] != "Tonnes of Gold": raise ValueError(f"cambió el formato del archivo de GLD: {F[0]}")
+    T = pd.DataFrame([(x[0], x[9], x[6]) for x in F[1:] if len(x) >= 10], columns=["fecha", "toneladas", "prima"]); T["fecha"] = pd.to_datetime(T.fecha, format="%d-%b-%Y").dt.strftime("%Y%m%d").astype(int)
+    T[["toneladas", "prima"]] = T[["toneladas", "prima"]].apply(pd.to_numeric, errors="coerce"); return T[T.fecha < FIN].dropna().set_index("fecha").sort_index()
+
+
+if __name__ == "__main__": print("bajado:", bajar() or "ya estaba"); print("liquidaciones", len(caja(tesoro())), "| subastas largas", len(subastas_largas(tesoro())), "| GLD", len(gld()), gld().index[0], gld().index[-1])

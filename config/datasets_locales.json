@@ -201,6 +201,19 @@
       "notas": "Compras de deuda del Tesoro por la Fed de Nueva York: dia, hora de cierre y monto. Publico; python -m edgelab.sdk.fed lo baja."
     },
     {
+      "id": "flujos_publicos",
+      "ruta": "data/flujos_publicos",
+      "tipo": "csv_y_xlsx",
+      "activos": [
+        "TESORO_EEUU",
+        "GLD"
+      ],
+      "corte_temporal": "1990 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.flujos_publicos",
+      "notas": "Caja que saca o devuelve el Tesoro por liquidacion, dias de subasta y toneladas y prima de GLD. Publico; python -m edgelab.sdk.flujos_publicos lo baja. No subir el archivo de GLD. El archivo de GLD trae fechas selladas: leerlo solo con el lector."
+    },
+    {
       "id": "opciones_qqq_publico",
       "ruta": "E:/QQQ_espejo_publico/qqq",
       "tipo": "parquet_por_anio",
