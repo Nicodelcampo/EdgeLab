@@ -48,3 +48,39 @@ def eligen_afuera(X: pd.DataFrame, y: Any, mitad: Any, az: np.random.Generator, 
     for q in (h, ~h): z = y[q]; P.append(np.vstack([_tes(A[q][:, i:i + 4000], np.column_stack([z, *(np.roll(z, k) for k in corridas(len(z), veces, az))]), minimo) for i in range(0, A.shape[1], 4000)]))
     def conserva(a: np.ndarray, b: np.ndarray) -> float: i = np.argpartition(-np.abs(a), mejores)[:mejores]; return float((np.sign(a[i]) * b[i]).mean())
     r = np.array([(conserva(P[0][:, k], P[1][:, k]) + conserva(P[1][:, k], P[0][:, k])) / 2 for k in range(veces + 1)]); return dict(t_afuera=float(r[0]), azar_95=float(np.quantile(r[1:], .95)), p=float((1 + (r[1:] >= r[0]).sum()) / (veces + 1)))
+
+
+FORMAS = ("juntos", "mejor", "treinta", "promedio")
+
+
+def adelante(X: pd.DataFrame, Y: np.ndarray, bloque: Any, forma: str = "juntos", freno: float = 10., aprende_min: int = 150) -> np.ndarray:
+    """Pronóstico de cada columna de Y aprendiendo, bloque por bloque (años), sólo de los anteriores. Vacío mientras no haya `aprende_min` casos.
+    juntos: regresión con todos los factores y freno `freno` × cantidad de factores. mejor: el de mayor |t| hasta ahí. treinta: los 30 de mayor |t| votando con su signo. promedio: todos votando con el signo que traen (para factores ya orientados)."""
+    if forma not in FORMAS: raise ValueError(f"forma {forma!r}: usar {FORMAS}")
+    x, b = X.to_numpy(np.float32), np.asarray(bloque); P = np.full(Y.shape, np.nan)
+    if np.any(np.diff(b) < 0): raise ValueError("los casos tienen que venir ordenados en el tiempo")
+    for h in np.unique(b):
+        e, q = b < h, b == h
+        if e.sum() < aprende_min: continue
+        if forma == "promedio": P[q] = x[q].mean(1)[:, None]; continue
+        z, y = x[e], Y[e] - Y[e].mean(0)
+        if forma == "juntos":
+            l = freno * x.shape[1]; w = z.astype(float); K = w @ w.T + l * np.eye(len(w)) if len(w) < x.shape[1] else w.T @ w + l * np.eye(x.shape[1])
+            P[q] = x[q].astype(float) @ (w.T @ np.linalg.solve(K, y) if len(w) < x.shape[1] else np.linalg.solve(K, w.T @ y)); continue
+        usa = np.flatnonzero((z != 0).sum(0) >= min(100, len(z) // 4)); T = _tes(z[:, usa], y.astype(np.float32), 1); k = 1 if forma == "mejor" else 30
+        for c in range(Y.shape[1]): i = np.argpartition(-np.abs(T[:, c]), k)[:k]; P[q, c] = x[q][:, usa[i]] @ np.sign(T[i, c]) / k
+    return P
+
+
+def juzgar(X: pd.DataFrame, y: Any, bloque: Any, az: np.random.Generator, forma: str = "juntos", veces: int = 200, **k: Any) -> dict[str, Any]:
+    """¿El pronóstico hecho sólo con el pasado acierta? Correlación con lo que pasó y su p contra el resultado corrido en el tiempo; y lo que dan los casos de pronóstico alto y bajo (mitades de cada bloque)."""
+    y = np.asarray(y, float); Y = np.column_stack([y, *(np.roll(y, c) for c in corridas(len(y), veces, az))]); P = adelante(X, Y, bloque, forma, **k); q = np.isfinite(P[:, 0])
+    if q.sum() < 60: return dict(casos=int(q.sum()))
+    def corr(a: np.ndarray, b: np.ndarray) -> float: return float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 else 0.
+    r = np.array([corr(P[q, c], Y[q, c]) for c in range(Y.shape[1])]); f = pd.Series(P[q, 0]); alto = (f > f.groupby(np.asarray(bloque)[q]).transform("median")).to_numpy()
+    return dict(casos=int(q.sum()), corr=r[0], p=float((1 + (r[1:] >= r[0]).sum()) / (veces + 1)), alto=float(y[q][alto].mean()), bajo=float(y[q][~alto].mean()), pronostico=P[:, 0])
+
+
+def en_grupo(p: Any, q: float = .10) -> np.ndarray:
+    """Cuáles pasan cuando se miraron todas estas a la vez (Benjamini y Hochberg)."""
+    p = np.asarray(p, float); o = np.argsort(p); ok = p[o] <= q * np.arange(1, len(p) + 1) / len(p); n = int(np.max(np.flatnonzero(ok)) + 1) if ok.any() else 0; r = np.zeros(len(p), bool); r[o[:n]] = True; return r

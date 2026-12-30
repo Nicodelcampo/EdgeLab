@@ -26,3 +26,14 @@ def test_causal_no_cuenta_hoy():
 
 def test_pocos_dias_no_alcanzan():
     with pytest.raises(ValueError): R.corridas(100, 300, np.random.default_rng(1))
+
+
+def test_adelante_aprende_solo_del_pasado():
+    X, y = _datos(.8); y = np.asarray(y); a = np.arange(len(y)) // 150; g = np.random.default_rng(1); j = R.juzgar(X, y, a, g, "mejor", 40); assert j["corr"] > .15 and j["p"] < .05 and j["alto"] > j["bajo"]
+    Y = y[:, None].copy(); Z = Y.copy(); Z[a >= 6] = 99.
+    for f in R.FORMAS: assert np.array_equal(R.adelante(X, Y, a, f)[a <= 6], R.adelante(X, Z, a, f)[a <= 6], equal_nan=True)
+    with pytest.raises(ValueError): R.adelante(X, Y, a[::-1])
+
+
+def test_en_grupo():
+    assert list(R.en_grupo([.001, .5, .03, .9])) == [True, False, True, False] and not R.en_grupo([.2, .5]).any()
