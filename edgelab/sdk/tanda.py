@@ -97,6 +97,7 @@ def cambian_con_futuro(M: Any, r: Regla) -> int:
 
 
 def principal(base: Any, ideas: dict[str, Regla], replicas: dict[str, Regla], carpeta: Path, args: list[str]) -> None:
+    if not {"--cuenta", "--futuro"} & set(args): exigir_subido(carpeta)
     dir_ = Path(args[0]); az = np.random.default_rng(30); todas = {**ideas, **replicas}
     if any(not (dir_ / f"{r.mercado}_s.npz").exists() for r in todas.values()): dir_.mkdir(parents=True, exist_ok=True); print("armo las matrices", flush=True); subprocess.run([sys.executable, base.__file__, str(dir_)], check=True, stdout=subprocess.DEVNULL)
     F: dict[str, Any] = {}; L: dict[str, pd.Series] = {}
@@ -158,3 +159,10 @@ def usa_futuro(lados: Callable[[], np.ndarray], mercados: Any, ses: Any, minuto:
         return mal
     finally:
         for M in mercados: M.F = orig[id(M)]
+
+
+def exigir_subido(carpeta: Path, nombre: str = "IDEAS.md") -> None:
+    """Corta si el plan no está ya en el repositorio remoto con el mismo contenido. El 30/12 se midió con el plan guardado pero con la subida todavía en marcha: que el motivo es anterior al número tiene que poder probarse."""
+    def git(*a: str) -> str: return subprocess.run(["git", "-C", str(carpeta), *a], capture_output=True, text=True, check=False).stdout.strip()
+    arriba, aca = git("rev-parse", f"@{{u}}:./{nombre}"), git("hash-object", nombre)
+    if not aca or arriba != aca: raise RuntimeError(f"{nombre} no está subido tal como está acá: primero git push, después medir")

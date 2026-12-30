@@ -82,3 +82,15 @@ def test_usa_futuro_con_varios_mercados():
     mira = lambda: np.sign((A.p(960) - A.ayer(A.p(960))) - (C.p(960) - C.ayer(C.p(960))) * 3)
     assert usa_futuro(sana, [A, C], A.ses, 600) == 0 and usa_futuro(mira, [A, C], A.ses, 600) > 0 and A.F is f and C.F is g
     with pytest.raises(ValueError, match="casi no da avisos"): usa_futuro(lambda: np.zeros(200), [A, C], A.ses, 600)
+
+
+def test_exigir_subido_pide_el_plan_en_el_remoto(tmp_path):
+    import subprocess
+    from edgelab.sdk.tanda import exigir_subido
+    git = lambda *a: subprocess.run(["git", "-C", str(tmp_path / "a"), "-c", "user.name=x", "-c", "user.email=x@x", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "r")], check=True); (tmp_path / "a").mkdir(); git("init", "-q", "-b", "main"); git("remote", "add", "origin", str(tmp_path / "r"))
+    f = tmp_path / "a" / "IDEAS.md"; f.write_text("motivo\n", encoding="utf-8"); git("add", "."); git("commit", "-qm", "plan")
+    with pytest.raises(RuntimeError, match="no está subido"): exigir_subido(tmp_path / "a")
+    git("push", "-qu", "origin", "main"); exigir_subido(tmp_path / "a")
+    f.write_text("otro motivo\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="no está subido"): exigir_subido(tmp_path / "a")

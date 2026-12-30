@@ -2185,7 +2185,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (380)
+## NO_REPETIR (383)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2214,6 +2214,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GC y XAUUSD
   - Siguiente: No mejorarla ni proponerla: todas sus lecturas están gastadas
   - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`
+- **Operar RTY, YM y ES hacia lo que piden bonos, petróleo y euro (relación de 60 sesiones, con el signo de la época) cuando el índice va atrasado a las 10:30** (`F-INDICE-ATRASADO-CONTRA-OTROS-MERCADOS-NO`, 2026-12-30, obligados_russell_dow_sp_20261230)
+  - Efecto: Bruto −0,032 rangos, neto −0,065 (t −3,8; 1.026 ops); con contexto −0,082. Al revés el bruto apenas iguala al costo
+  - Dónde: RTY, YM y ES, 10:31 a 15:55, DESC
+  - Siguiente: No probar más relaciones entre mercados a escala de horas en índices
+  - Evidencia: `docs/research/obligados_russell_dow_sp_20261230/EXPLORACION.md`, `docs/research/obligados_russell_dow_sp_20261230/TABLA.csv`, `docs/research/obligados_russell_dow_sp_20261230/CUENTA.csv`
+- **Comprar la caída de la mañana con la ventana de recompras de acciones abierta y venderla durante la veda previa a los balances** (`F-RECOMPRAS-Y-VEDA-INTRADIA-NO`, 2026-12-30, obligados_russell_dow_sp_20261230)
+  - Efecto: Bruto −0,009 comprando y −0,012 vendiendo; neto −0,052 (t −2,6; 1.179 ops); igual que en el Russell, donde casi no hay recompras
+  - Dónde: YM y ES, 10:31 a 15:55, DESC
+  - Siguiente: No repetir de día; la veda se fechó por calendario, no por empresa
+  - Evidencia: `docs/research/obligados_russell_dow_sp_20261230/EXPLORACION.md`, `docs/research/obligados_russell_dow_sp_20261230/TABLA.csv`, `docs/research/obligados_russell_dow_sp_20261230/CUENTA.csv`
+- **Seguir al Dow o al Russell cuando a las 10:30 van al revés que el Nasdaq** (`F-ROTACION-NASDAQ-DOW-RUSSELL-NO`, 2026-12-30, obligados_russell_dow_sp_20261230)
+  - Efecto: Bruto +0,001 rangos, neto −0,028 (t −1,4; 511 ops); con contexto −0,012; igual que su control
+  - Dónde: YM y RTY, 10:31 a 15:55, DESC
+  - Siguiente: No repetir; apostar a que la diferencia vuelve tampoco paga (cruces_mercados_20261226)
+  - Evidencia: `docs/research/obligados_russell_dow_sp_20261230/EXPLORACION.md`, `docs/research/obligados_russell_dow_sp_20261230/TABLA.csv`, `docs/research/obligados_russell_dow_sp_20261230/CUENTA.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Poco trabajadas, tres tandas: ni entradas ni salidas ni sostenerlas varios días las mejora. Lo mejor fue momentum con contexto en un contrato (t 1,9; 19 USD de 23).",
-  "sigue": "Reglas nuevas con motivo en Russell, Dow y S&P de día, con lo aprendido: contexto desde el diseño, salida 15:55, stop de 2 rangos y vara de 23 USD brutos por día. Donchian de oro y pre-Fed fuera de índices NO: ya leídas.",
-  "tras_factor": "F-ATH-DONCHIAN-ORO-HOLDOUT-NO"
+  "que": "Reglas nuevas en Russell, Dow y S&P desde las 10:31: índice atrasado, rotación y recompras, ninguna gana ni en bruto.",
+  "sigue": "Decide Nico: dejar escrita la lista de qué operar ya en una cuenta (T, R, Z y ORB_NQ, con lo leído afuera) o buscar en el Nasdaq en horarios con lugar (15:00-15:55 y 03:00-08:15).",
+  "tras_factor": "F-ROTACION-NASDAQ-DOW-RUSSELL-NO"
  },
  "mejoras": [
   {
@@ -143,6 +143,10 @@
   {
    "fecha": "2026-12-30",
    "que": "La lista de lecturas gastadas tenía huecos: se completó y una prueba falla si aparece una carpeta de HOLDOUT sin anotar."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "sdk/tanda.usa_futuro (prueba de futuro para reglas de varios mercados) y exigir_subido (no deja medir si el plan no está en el remoto), con pruebas."
   }
  ],
  "carpetas_de_lectura": [

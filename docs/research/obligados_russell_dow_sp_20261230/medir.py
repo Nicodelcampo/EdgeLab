@@ -11,7 +11,7 @@ def _mod(n, r): s = spec_from_file_location(n, AQ.parent / r); m = module_from_s
 
 B = _mod("base_mom", "momentum_con_motivo_20261226/base.py"); U = _mod("un_contrato", "momentum_un_contrato_20261230/medir.py")
 from edgelab.sdk import causa as K, en_cuenta as EC, senales as S  # noqa: E402
-from edgelab.sdk.tanda import primeras_del_dia, usa_futuro  # noqa: E402
+from edgelab.sdk.tanda import exigir_subido, primeras_del_dia, usa_futuro  # noqa: E402
 MIRA, ENTRA, SALE = 630, 631, 955; ORDEN = ("RTY", "YM", "ES")
 
 
@@ -68,6 +68,7 @@ def p_tiempo(L):
 def principal(d, solo):
     X = {s: B.Mkt(s, d) for s in TODOS}
     if solo: return antes(X)
+    exigir_subido(AQ)
     Q = {s: S.cargar_con_pasado(s) for s in ORDEN}; QD = {s: S.cargar_con_pasado(s, ("DESC",)) for s in ORDEN}; T, F = [], []
     for r, (f, _, stops) in REGLAS.items():
         for s in ORDEN:
