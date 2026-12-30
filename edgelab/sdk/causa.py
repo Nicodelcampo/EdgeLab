@@ -55,3 +55,17 @@ def resumen(x: pd.DataFrame, mercado: str, ventana: str, sesiones: Any, az: np.r
     x = x.assign(neto=x.bruto - x.costo, y=x.fecha // 10000); e, k = x[x.clase == 1], x[x.clase == 0]; z = e[e.y >= 2020]; c = EC.contrato(mercado); usd = costos.tick_value_usd(c) / costos.tick_size(c)
     R = dict(n=len(e), bruto=e.bruto.mean(), t_bruto=t(e.bruto), costo=e.costo.mean(), neto=e.neto.mean(), t_neto=t(e.neto), n_control=len(k), control_bruto=k.bruto.mean(), p_causa=p_causa(x, az), neto_antes_2020=e.neto[e.y < 2020].mean(), neto_2020_22=z.neto[z.y <= 2022].mean(), neto_2023_26=z.neto[z.y >= 2023].mean(),
              n_2020=len(z), usd_bruto_2020=(z.bruto * z.u).mean() * usd, usd_neto_2020=(z.neto * z.u).mean() * usd); return {**R, **alcanza(e.fecha, sesiones, mercado, ventana, de)}
+
+
+def lados_barajados(lado: Any, este: Any, otro: Any, grupo: Any, az: np.random.Generator, peso: Any = None, n: int = 2000) -> tuple[float, float]:
+    """(ventaja del lado elegido, p) contra los mismos días y tamaños con los lados barajados dentro de cada `grupo` (el año): igual cantidad de compras y ventas.
+    `este` es lo que dejó el lado elegido y `otro` lo que dejaba el contrario ese día. Un vacío se rechaza: en oro_0301_rep_holdout_20261230 un feriado sin dato del otro lado dejó la p en 0,43 cuando era 0,72."""
+    l, a, b = (np.asarray(x, float) for x in (lado, este, otro)); w = np.ones(len(l)) if peso is None else np.asarray(peso, float); g = np.unique(np.asarray(grupo), return_inverse=True)[1]
+    if not (np.isfinite(l) & np.isfinite(a) & np.isfinite(b) & np.isfinite(w)).all(): raise ValueError("falta el resultado de algún lado: completar o sacar ese día antes de barajar")
+    o = np.argsort(g, kind="stable"); l, a, b, w, g = l[o], a[o], b[o], w[o], g[o]; sube, baja = np.where(l > 0, a, b), np.where(l > 0, b, a); real = float((a * w).sum() / w.sum())
+    N = np.array([(np.where(l[np.lexsort((az.random(len(l)), g))] > 0, sube, baja) * w).sum() / w.sum() for _ in range(n)]); return real - float(N.mean()), float((1 + (N >= real - 1e-12).sum()) / (n + 1))
+
+
+def pruebas_distintas(R: pd.DataFrame) -> float:
+    """A cuántas pruebas independientes equivalen las columnas (una variante u hora vecina por columna, un día por fila). Nueve horas que salen a la misma hora comparten casi todo el día: que ganen todas no son nueve confirmaciones."""
+    c = R.fillna(0.).corr().fillna(0.).to_numpy(); return float(len(c) ** 2 / np.maximum(c.sum(), len(c))) if len(c) else 0.

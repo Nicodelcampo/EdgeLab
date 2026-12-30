@@ -58,3 +58,14 @@ def test_p_corrida_no_se_deja_enganar_por_una_causa_lenta():
 
 def test_p_corrida_ve_una_causa_de_verdad():
     az = np.random.default_rng(3); w = np.repeat(az.random(40), 10); g = w + az.normal(0, .3, 400); assert K.p_corrida(w, np.arange(400), lambda v: np.corrcoef(v, g)[0, 1])[1] < .02
+
+
+def test_lados_barajados_ve_la_ventaja_no_inventa_y_rechaza_vacios():
+    az = np.random.default_rng(4); d = az.normal(.0, 1., 400); g = np.repeat(np.arange(4), 100); azar = np.where(az.random(400) < .5, 1., -1.); sabe = np.where(az.random(400) < .7, np.sign(d), -np.sign(d))
+    assert K.lados_barajados(sabe, sabe * d, -sabe * d, g, az, n=400)[1] < .01 < .05 < K.lados_barajados(azar, azar * d, -azar * d, g, az, n=400)[1]
+    otro = -sabe * d; otro[7] = np.nan
+    with pytest.raises(ValueError, match="algún lado"): K.lados_barajados(sabe, sabe * d, otro, g, az, n=10)
+
+
+def test_pruebas_distintas_no_cuenta_dos_veces_lo_mismo():
+    az = np.random.default_rng(5); x = az.normal(0, 1, (500, 9)); comun = az.normal(0, 1, (500, 1)); assert K.pruebas_distintas(pd.DataFrame(x)) > 7 and K.pruebas_distintas(pd.DataFrame(comun + .2 * x)) < 1.3

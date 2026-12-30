@@ -4190,6 +4190,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "ORO_REFUGIO_0301": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "oro_0301_rep_holdout_20261230",
+     "p": 0.7568,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7816,6 +7834,17 @@
    "familia": "CIERRE_NQ_CON_TENSION",
    "run_id": "cierre_nq_rep_holdout_20261229",
    "reservada": true
+  },
+  "ORO_REFUGIO_0301::oro_0301_rep_holdout_20261230": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.7568,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "ORO_REFUGIO_0301",
+   "run_id": "oro_0301_rep_holdout_20261230",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8855,6 +8884,24 @@
     "t": 1,
     "familia": "CIERRE_NQ_CON_TENSION",
     "run_id": "cierre_nq_rep_holdout_20261229",
+    "reservada": true
+   }
+  },
+  "ORO_REFUGIO_0301::oro_0301_rep_holdout_20261230": {
+   "familia": "ORO_REFUGIO_0301",
+   "reserva_id": "oro_0301_rep_holdout_20261230",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.7568,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "ORO_REFUGIO_0301",
+    "run_id": "oro_0301_rep_holdout_20261230",
     "reservada": true
    }
   }

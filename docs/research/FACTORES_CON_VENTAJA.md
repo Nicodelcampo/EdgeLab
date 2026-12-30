@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (140)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,16 +14,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
   - Siguiente: Usar 1,013 como cifra de HOLDOUT; swing con capital propio, no prop intradía
   - Evidencia: `docs/research/primas_holdout_corregida_20261230/RESULTADO.md`, `docs/research/primas_holdout_corregida_20261230/MEDIDAS.json`
-- **Oro a las 03:01 de Nueva York con todos los factores juntos (15 mercados y motivos), mitad más fuerte de los días, salida 15:55** (`F-ORO-REFUGIO-0301`, 2026-12-30, Claude)
-  - Efecto: Desde 2020 neto +0,079 rangos (440 ops, t 3,0, 43 USD por micro, 10 por mes); ocho horas vecinas a favor, promedio +0,047 (p 0,005). Todo el período +0,030 (t 1,5): antes de 2020 pierde
-  - Dónde: MGC, DESC
-  - Siguiente: Pre-registrar y leer REP y HOLDOUT desde 2020 una vez, si Nico lo aprueba
-  - Evidencia: `docs/research/oro_refugio_20261230/EXPLORACION.md`
-- **Pronóstico promediado con las cuatro horas anteriores, tamaño por fuerza y stop de 0,75: LAS TRES JUNTAS** (`F-ORO-0301-MENOS-RUIDO`, 2026-12-30, Claude)
-  - Efecto: Ocho horas vecinas de +0,048 a +0,083 y Sharpe de 0,96 a 1,50 desde 2020 (p de la mejora 0,05). A las 03:01 +0,084 (t 2,8), siete años a favor, pero Sharpe 1,48 contra 1,59: no cumple la condición escrita
-  - Dónde: GC, 03:01 a 15:55 NY, DESC
-  - Siguiente: Si Nico aprueba, pre-registrar y leer REP y HOLDOUT una vez
-  - Evidencia: `docs/research/oro_0301_aprende_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -710,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (159)
+## PALANCA_DE_DISENO (160)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -774,6 +764,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/sdk/barrido.py
   - Siguiente: Lo que asome en el año de ticks, buscarlo en los años de M1 antes de creerlo
   - Evidencia: `docs/research/mordidas_contexto_20261230/EXPLORACION.md`
+- **Contar a cuántas pruebas distintas equivalen las horas o variantes vecinas antes de tomarlas como apoyo** (`F-VECINAS-NO-SON-CONFIRMACIONES`, 2026-12-30, Claude)
+  - Efecto: Las nueve horas vecinas del oro ganaban todas en DESC y equivalían a 1,9 pruebas: salen a la misma hora y comparten casi todo el día. Afuera la regla dio cero
+  - Dónde: Cualquier regla juzgada por sus vecinas
+  - Siguiente: Usar edgelab.sdk.causa.pruebas_distintas y sortear también la elección de hora, stop y año de inicio
+  - Evidencia: `docs/research/oro_0301_rep_holdout_20261230/RESULTADO.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2250,7 +2245,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (398)
+## NO_REPETIR (400)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2369,6 +2364,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Diez futuros, ticks, jul 2025 a jul 2026, DESC
   - Siguiente: No buscar más filtros a la mordida como señal de dirección
   - Evidencia: `docs/research/mordidas_contexto_20261230/EXPLORACION.md`
+- **Oro a las 03:01 de Nueva York con unos 250 factores juntos, promedio de cinco horas, tamaño por fuerza y stop de 0,75 rangos** (`F-ORO-0301-REP-HOLDOUT-NO`, 2026-12-30, ORO_0301_REP_HOLDOUT_20261230)
+  - Efecto: REP y HOLDOUT desde 2020: 360 operaciones, −0,025 rangos netos (p 0,7568) contra 0,0836 en DESC. El lado elegido no vale más que uno al azar
+  - Dónde: MGC, 03:01 a 15:55 NY; REP y HOLDOUT gastados
+  - Siguiente: No reajustar hora, stop ni factores sobre estos meses, ni leer LA FIJA
+  - Evidencia: `docs/research/oro_0301_rep_holdout_20261230/RESULTADO.md`, `docs/research/oro_0301_aprende_20261230/EXPLORACION.md`, `docs/research/oro_refugio_20261230/EXPLORACION.md`
+- **Oro a las 03:01 con todos los factores juntos, versión original (LA FIJA)** (`F-ORO-REFUGIO-0301-SE-DESCARTA`, 2026-12-30, Claude)
+  - Efecto: No se leyó sola: su versión más pareja, con los mismos factores y casi los mismos días, dio −0,025 rangos netos en 360 operaciones de REP y HOLDOUT
+  - Dónde: MGC, 03:01 a 15:55 NY
+  - Siguiente: No gastar otra lectura en esta familia
+  - Evidencia: `docs/research/oro_0301_rep_holdout_20261230/RESULTADO.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

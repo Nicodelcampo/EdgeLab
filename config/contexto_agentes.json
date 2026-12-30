@@ -94,14 +94,15 @@
   "MACRO_RP",
   "CARRIL2",
   "MOTOR_V2 y mini-builder v2",
-  "CRIPTO_COMBO y cripto taker 7 días"
+  "CRIPTO_COMBO y cripto taker 7 días",
+  "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)"
  ],
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Mordidas en campanas del perfil: ni solas ni con contexto (14 contextos, estado del día, 180 cruces) dan ventaja. Regla del oro 03:01: LAS TRES JUNTAS es más pareja, pero no cumple la condición escrita a las 03:01.",
-  "sigue": "Nico decide si se pre-registra LAS TRES JUNTAS a las 03:01 y se leen REP y HOLDOUT una vez.",
-  "tras_factor": "F-P-CON-VARIOS-CASOS-POR-DIA"
+  "que": "Oro de las 03:01 leído una vez en REP y HOLDOUT: 360 operaciones, −0,025 rangos netos, en contra. Familia cerrada.",
+  "sigue": "Volver a medir con pruebas_distintas las pistas vivas que se apoyan en vecinas, antes de pedir otra lectura.",
+  "tras_factor": "F-VECINAS-NO-SON-CONFIRMACIONES"
  },
  "mejoras": [
   {
@@ -179,6 +180,10 @@
   {
    "fecha": "2026-12-30",
    "que": "K79: barrido obliga a declarar el día cuando hay varios casos por día y sortea por día; NOCHE_ARRIBA con contexto deja de pasar."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "causa.pruebas_distintas y causa.lados_barajados: cuántas confirmaciones reales dan las vecinas (nueve horas del oro eran 1,9) y placebo que rechaza vacíos."
   }
  ],
  "carpetas_de_lectura": [
@@ -206,6 +211,7 @@
   "mvc1_holdout_a6_20261209",
   "noche_arriba_con_miedo_rep_holdout_20261226",
   "orb_contexto_nq_holdout_20261226",
+  "oro_0301_rep_holdout_20261230",
   "panico_rep_holdout_20261226",
   "pre_fomc_holdout_a6_20261209",
   "primas_holdout_a6_20261209",

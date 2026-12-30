@@ -2165,3 +2165,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-29):** CIERRE_NQ_REP_HOLDOUT_20261229: Cierre del Nasdaq con VIX alto en REP y HOLDOUT: +8,46 USD por micro (DESC +23,36), p 0,15; no concluye. `cierre_nq_rep_holdout_20261229/RESULTADO.md`. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->
 - **NO MEDIDO:** Otros niveles, horas o mercados: no se miden sobre estos datos. <!-- cierre:CIERRE_NQ_REP_HOLDOUT_20261229 -->
+- **MEDIDO (2026-12-30):** ORO_0301_REP_HOLDOUT_20261230: Oro de las 03:01 en REP y HOLDOUT: −0,025 rangos netos (DESC 0,0836); no gana. `oro_0301_rep_holdout_20261230/RESULTADO.md`. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
+- **NO MEDIDO:** La versión original y las otras horas: no se leen. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
