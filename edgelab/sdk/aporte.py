@@ -82,3 +82,17 @@ def cargar(que: str) -> tuple[pd.DataFrame, tuple[str, ...], list[str]]:
 
 def aporte(que: str) -> tuple[dict[str, Any], list[str]]:
     o, sin, avisos = cargar(que); m = meses_desc(int(o.fecha.min()) // 100, int(o.fecha.max()) // 100); return juzgar(o, ya_hay(m, sin)), avisos
+
+
+def suma_a_canasta(F: pd.DataFrame, nueva: pd.Series, mercado: pd.Series, p_control: float, seed: int = 20261230) -> dict[str, Any]:
+    """¿Mejora la canasta entera, no la idea suelta? `F`: retorno neto por mes de cada familia; `nueva`: el de la candidata; `mercado`: el de la bolsa (para no pagar por algo que ya da tenerla).
+
+    La candidata entra con el riesgo medio de las otras familias. `t_propio` es lo que gana sin lo que explican la canasta y la bolsa. `p_control`: chance de que su control la iguale."""
+    X = F.join(nueva.rename("nueva"), how="inner").join(mercado.rename("mercado"), how="inner"); X = X[X.nueva.notna() & X.mercado.notna() & X[F.columns].notna().any(axis=1)]
+    n = X.nueva * X[F.columns].std().mean() / X.nueva.std(); antes = X[F.columns].mean(axis=1); k = X[F.columns].notna().sum(axis=1); despues = (antes * k + n) / (k + 1)
+    Z = np.c_[np.ones(len(X)), antes, X.mercado]; b = np.linalg.lstsq(Z, n.to_numpy(), rcond=None)[0]; r = n.to_numpy() - Z @ b; t = float(b[0] / np.sqrt(r @ r / (len(X) - 3) * np.linalg.inv(Z.T @ Z)[0, 0]))
+    tercios = [round(sharpe(despues.iloc[i]) - sharpe(antes.iloc[i]), 2) for i in np.array_split(np.arange(len(X)), 3)]; i = np.random.default_rng(seed).integers(0, len(X), (4000, len(X)))
+    A, D = antes.to_numpy()[i], despues.to_numpy()[i]; dif = D.mean(1) / D.std(1, ddof=1) - A.mean(1) / A.std(1, ddof=1); gana, aguanta = float(n.mean()) > 0, sum(v > 0 for v in tercios) >= 2
+    return dict(meses=len(X), sharpe=round(sharpe(n), 2), t=round(sharpe(n) * (len(X) / 12) ** .5, 2), t_propio=round(t, 2), corr_canasta=round(float(n.corr(antes)), 2), corr_bolsa=round(float(n.corr(X.mercado)), 2), canasta_antes=round(sharpe(antes), 2),
+                canasta_despues=round(sharpe(despues), 2), p_no_mejora=round(float((dif <= 0).mean()), 3), mejora_por_tercio=tercios, p_control=round(p_control, 3),
+                veredicto="PASA" if gana and aguanta and t >= 2 and p_control < .1 else "DEBIL" if gana and aguanta and t >= 1 else "NO SUMA")

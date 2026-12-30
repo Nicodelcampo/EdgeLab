@@ -186,5 +186,17 @@
    "Los scripts que leen el parquet sin leer_m1nt8 siguen con la semana corrida: usar leer_m1nt8 o sacar esas cinco ruedas"
   ],
   "resuelto": "2026-12-29: enderezar_reloj en edgelab/research/m1_intradia.py, que usa leer_m1nt8; tests/test_reloj_nt8.py lo reproduce y revisa las ruedas de los datos locales"
+ },
+ "K77": {
+  "fecha": "2026-12-30",
+  "que": "FAM_BONOS_METALES_MOM_ACTIVO medida con cinco fondos en vez de seis: el 2026-12-07 (c5a625622) su lector pasó a ser el de la tanda 2, que no trae DBC, y `if k in barras` lo salteaba sin avisar. El motor v5 usaba el mismo lector y tampoco recibía DBC ni IEI",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "primas_holdout_a6_20261209 (1,02) y primas_premuestra_20261209 (0,73) leyeron la canasta con esa familia en cinco fondos. En DESC la canasta pasa de 0,81 a 0,80 y los meses se parecen en 0,999: la conclusión no cambia, por eso no se invalida. Recalcular la cifra de HOLDOUT necesita permiso de Nico",
+   "motor_timing_desmediado_v5_20261207 (NO_CONFIRMA) corrió 42 series en vez de 44; no se remidió",
+   "El forward (tools/forward_eproceso.py) arma su propia lista y sí tiene los seis"
+  ],
+  "resuelto": "2026-12-30: _cargar_yahoo_v2 recibe la lista de cada familia y exigir_activos corta si falta uno; test_k77_cada_familia_recibe_todos_sus_activos lo reproduce"
  }
 }

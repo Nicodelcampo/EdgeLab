@@ -93,7 +93,7 @@ def construir_universo_desmediado_v5(
 
     base_cme = cme_dir or (ROOT / "data/m1nt8")
     cme_all = cargar_cme_d1_limpio(CME_V5_INSTS, m1_dir=base_cme, fecha_fin=ffecha)
-    yahoo_all = _cargar_yahoo_v2(primas_dir=primas_dir, fecha_fin=ffecha)
+    yahoo_all = _cargar_yahoo_v2(primas_dir=primas_dir, fecha_fin=ffecha, simbolos=tuple(dict.fromkeys((*FX_PARES, *ETFS_V5))))     # K77: con la lista de la tanda 2 faltaban DBC e IEI
     cboe_p = base_cme / "cboe_volatility_daily.parquet"
     cboe_df = pd.read_parquet(cboe_p) if cboe_p.exists() else None
 

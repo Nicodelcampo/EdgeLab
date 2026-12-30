@@ -41,12 +41,13 @@ GLOBAL_DM_ETFS: tuple[str, ...] = ("SPY", "QQQ", "EFA", "EEM", "GLD", "TLT")
 TODOS_YAHOO_V2: tuple[str, ...] = tuple(dict.fromkeys((*FX_PARES, "SHY", "IEF", "TLT", "GLD", *SECTORES_SPDR, "HYG", "LQD", "SPY", "QQQ", "EFA", "EEM")))
 
 
-def _cargar_yahoo_v2(primas_dir: Path | None = None, fecha_fin: int = 20260930) -> dict[str, pd.DataFrame]:
+def _cargar_yahoo_v2(primas_dir: Path | None = None, fecha_fin: int = 20260930, simbolos: tuple[str, ...] | None = None) -> dict[str, pd.DataFrame]:
+    """Diarios de `simbolos` (por defecto, los de la tanda 2). Cada familia pide los suyos: la tanda 4 usó dos semanas la lista de ésta y perdió DBC sin aviso (K77)."""
     if fecha_fin >= 20261001:
         raise ValueError(f"Violacion TERMINAL en fecha_fin={fecha_fin}")
     base = primas_dir or (ROOT / "data/fabrica_primas_prop")
     out: dict[str, pd.DataFrame] = {}
-    for sym in TODOS_YAHOO_V2:
+    for sym in simbolos or TODOS_YAHOO_V2:
         fp = base / f"{sym}.parquet"
         if not fp.exists():
             continue
@@ -56,6 +57,12 @@ def _cargar_yahoo_v2(primas_dir: Path | None = None, fecha_fin: int = 20260930) 
             df["fecha"] = df.index.strftime("%Y%m%d").astype(np.int64)
         out[sym] = df.loc[df["fecha"] <= fecha_fin, ["o", "h", "l", "c", "v", "fecha"]].sort_index()
     return out
+
+
+def exigir_activos(barras: dict[str, pd.DataFrame], pedidos: tuple[str, ...], familia: str) -> tuple[str, ...]:
+    """Corta si a la familia le falta un activo de su regla, en vez de saltearlo y medir otra regla (K77)."""
+    if faltan := [k for k in pedidos if k not in barras]: raise ValueError(f"{familia}: faltan {faltan}; sin ellos es otra regla")
+    return pedidos
 
 
 def _rf_diaria(cboe_df: pd.DataFrame | None, idx: pd.DatetimeIndex) -> pd.Series:
@@ -180,7 +187,7 @@ def generar_global_dual_mom(
     reb_cada: int = 21,
 ) -> dict[str, pd.Series]:
     """Familia 5 V2: Dual Momentum mensual (top-2 de {SPY,QQQ,EFA,EEM,GLD,TLT} si r126 > SHY)."""
-    keys = [k for k in GLOBAL_DM_ETFS if k in yahoo_bars]
+    keys = list(exigir_activos(yahoo_bars, GLOBAL_DM_ETFS, "GLOBAL_DUAL_MOM"))
     idx = yahoo_bars["SPY"].index.intersection(yahoo_bars["SHY"].index)
     rf = _rf_diaria(cboe_df, idx)
     C_df = pd.DataFrame({k: yahoo_bars[k]["c"].reindex(idx).ffill() for k in keys}, index=idx)

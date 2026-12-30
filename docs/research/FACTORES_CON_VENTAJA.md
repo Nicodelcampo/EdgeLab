@@ -695,7 +695,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (152)
+## PALANCA_DE_DISENO (154)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -724,6 +724,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: Índices, metales y energía en DESC
   - Siguiente: Diseñar momentum intradía con salida a las 15:55, ni antes ni después
   - Evidencia: `docs/research/no_cerrar_20261230/TABLA.csv`
+- **Pesos iguales en plata no son riesgos iguales: la canasta de primas por dentro** (`F-PRIMAS-CANASTA-DOS-FAMILIAS-PONEN-EL-RIESGO`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: Momentum global y crédito ponen 70 % del riesgo; calendario, Sharpe 1,37, pone 1 %. Último tercio 0,24. Contar una vez fin de trimestre y oro y escalonar el rebalanceo: 0,80 a 0,89 (p 0,17). Sólo por el día de arranque momentum global va de 0,44 a 0,76
+  - Dónde: PRIMAS_CANASTA, 138 meses DESC
+  - Siguiente: Al operarla, repartir el rebalanceo en tandas. No reponderar por esta tabla: el orden de las familias cambió en HOLDOUT
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **K77: unir dos lectores casi iguales dejó a una familia sin uno de sus fondos y el código lo salteó sin avisar** (`F-LECTOR-COMPARTIDO-PIERDE-UN-ACTIVO`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: Bonos y metales sin DBC del 7 al 30 de diciembre; canasta en DESC 0,81 contra 0,80, meses parecidos en 0,999. Tocó la lectura de HOLDOUT y la premuestra
+  - Dónde: edgelab/fabrica_frecuente_prop_v4.py y motor_timing_desmediado_v5.py
+  - Siguiente: exigir_activos en cada familia; comparar siempre con la serie publicada antes de construir encima
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2185,7 +2195,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (383)
+## NO_REPETIR (387)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2229,6 +2239,26 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: YM y RTY, 10:31 a 15:55, DESC
   - Siguiente: No repetir; apostar a que la diferencia vuelve tampoco paga (cruces_mercados_20261226)
   - Evidencia: `docs/research/obligados_russell_dow_sp_20261230/EXPLORACION.md`, `docs/research/obligados_russell_dow_sp_20261230/TABLA.csv`, `docs/research/obligados_russell_dow_sp_20261230/CUENTA.csv`
+- **Prima de carry en divisas: comprar cada mes las 3 monedas de tasa a tres meses más alta y vender las 3 más bajas** (`F-CARRY-DIVISAS-G10-NO`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: Sharpe −0,03 neto (sin cobrar la tasa, −0,35); t sin canasta ni bolsa −1,2; se mueve con la bolsa 0,56; igual que ordenar al azar (p 0,43)
+  - Dónde: Ocho monedas, 138 meses DESC 2006–2026
+  - Siguiente: No repetir en las monedas grandes
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **Prima por vender protección del S&P todos los meses (índice PUT de CBOE)** (`F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: Sharpe 0,35 en exceso de caja, pero rinde 2,3 % por año menos que tener 68 % de S&P; peor que la bolsa en los tres tercios
+  - Dónde: Índice PUT, 137 meses DESC 2007–2026, 0,10 % de costo por mes
+  - Siguiente: No sumarla a ninguna canasta: es exposición a bolsa más cara
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **Comprar bonos, materias primas o divisas en tendencia de seis meses después de una semana de caída** (`F-RETROCESO-EN-TENDENCIA-SE-APAGO`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: En ocho fondos que no eligieron la regla: Sharpe 0,60 (t 2,0), le gana a los retrocesos corridos (p 0,04) pero apenas a estar siempre en tendencia (0,52). Por tercios 1,56, 0,38 y −0,09; en la canasta 0,80 a 0,87 y sólo mejora el primer tercio
+  - Dónde: SLV, USO, TIP, FXA, FXB, FXE, FXY, UUP; 138 meses DESC. Los cinco fondos originales: opus_primas_canasta_20261222
+  - Siguiente: El motivo existió; no operarlo ni pulirlo mientras el último tercio siga en cero
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
+- **Prima de cobertura: comprar las materias primas donde los productores están más vendidos (promedio de 52 semanas, CFTC) y vender donde menos** (`F-COBERTURA-DE-PRODUCTORES-NIVEL-NO`, 2026-12-30, primas_sexta_familia_20261230)
+  - Efecto: Sharpe −0,30, t propio −1,5; baja la canasta en los tres tercios; igual que elegir al azar (p 0,70)
+  - Dónde: GC, SI, HG, CL, NG; 101 meses DESC desde 2012
+  - Siguiente: No repetir con estos cinco mercados; el cambio semanal tampoco había pagado
+  - Evidencia: `docs/research/primas_sexta_familia_20261230/EXPLORACION.md`, `docs/research/primas_sexta_familia_20261230/MEDIDAS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

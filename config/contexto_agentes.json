@@ -99,9 +99,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Reglas nuevas en Russell, Dow y S&P desde las 10:31: índice atrasado, rotación y recompras, ninguna gana ni en bruto.",
-  "sigue": "Decide Nico: dejar escrita la lista de qué operar ya en una cuenta (T, R, Z y ORB_NQ, con lo leído afuera) o buscar en el Nasdaq en horarios con lugar (15:00-15:55 y 03:00-08:15).",
-  "tras_factor": "F-ROTACION-NASDAQ-DOW-RUSSELL-NO"
+  "que": "Primas por dentro y cuatro candidatas a sexta familia: ninguna suma. Se corrigió K77 (bonos y metales sin DBC).",
+  "sigue": "Decide Nico: recalcular la cifra de HOLDOUT de PRIMAS_CANASTA con los seis fondos (misma regla, mismos meses). Después, volver a intradía: T, R, Z y ORB_NQ, o Nasdaq de 15:00 a 15:55 y de 03:00 a 08:15.",
+  "tras_factor": "F-LECTOR-COMPARTIDO-PIERDE-UN-ACTIVO"
  },
  "mejoras": [
   {
@@ -147,6 +147,10 @@
   {
    "fecha": "2026-12-30",
    "que": "sdk/tanda.usa_futuro (prueba de futuro para reglas de varios mercados) y exigir_subido (no deja medir si el plan no está en el remoto), con pruebas."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "aporte.suma_a_canasta (juzga la canasta entera descontando la bolsa), tasas de ocho monedas e índice PUT en flujos_publicos, y exigir_activos: una familia ya no puede medirse con un activo de menos."
   }
  ],
  "carpetas_de_lectura": [

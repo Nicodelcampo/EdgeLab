@@ -27,6 +27,9 @@ GLD = "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&exch
 RECOMPRAS = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations?fields=operation_date,operation_close_time_est,total_par_amt_accepted&filter=operation_date:gte:2024-01-01&page%5Bsize%5D=5000"
 BOLSA = "https://stockanalysis.com/ipos/{}/"            # listas completas desde 2019
 FLORIDA = "https://site.warrington.ufl.edu/ritter/files/IPO-age.xlsx"       # todas las salidas desde 1975, sin precio
+TASAS = {"AUS": "AUD", "NZL": "NZD", "CAN": "CAD", "CHE": "CHF", "GBR": "GBP", "JPN": "JPY", "USA": "USD", "EA20": "EUR"}      # interbancaria a tres meses
+OCDE = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/" + "+".join(TASAS) + ".M.IR3TIB.PA.....?startPeriod=2004-01&endPeriod=2026-09&format=csvfile"
+PUT = "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/PUT_History.csv"      # vender cada mes una opción de venta del S&P con garantía en letras
 HOJA = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -52,6 +55,14 @@ def bajar() -> list[str]:
     if not f.exists(): b = _pedir(FLORIDA); zipfile.ZipFile(io.BytesIO(b)).testzip(); f.write_bytes(b); hechos.append(f.name)
     f = PUBLICO / "gld.xlsx"
     if not f.exists(): b = _pedir(GLD); zipfile.ZipFile(io.BytesIO(b)).testzip(); f.write_bytes(b); hechos.append(f.name)
+    f = PUBLICO / "tasas_cortas.csv"
+    if not f.exists():
+        d = pd.read_csv(io.BytesIO(_pedir(OCDE))); T = d.pivot(index="TIME_PERIOD", columns="REF_AREA", values="OBS_VALUE").rename(columns=TASAS)
+        if set(T) != set(TASAS.values()): raise ValueError(f"faltan países en la tabla de tasas: {sorted(set(TASAS.values()) - set(T))}")
+        T.rename_axis("mes").to_csv(f); hechos.append(f.name)
+    f = PUBLICO / "indice_put.csv"
+    if not f.exists():                           # el archivo trae días de TERMINAL: se cortan antes de guardar
+        d = pd.read_csv(io.BytesIO(_pedir(PUT))); q = pd.to_datetime(d.DATE, format="%m/%d/%Y"); d[(q < pd.Timestamp(str(FIN))).to_numpy()].to_csv(f, index=False); hechos.append(f.name)
     return hechos
 
 
@@ -120,6 +131,16 @@ def gld() -> pd.DataFrame:
     if F[0][6][:16] != "Premium/Discount" or F[0][9] != "Tonnes of Gold": raise ValueError(f"cambió el formato del archivo de GLD: {F[0]}")
     T = pd.DataFrame([(x[0], x[9], x[6]) for x in F[1:] if len(x) >= 10], columns=["fecha", "toneladas", "prima"]); T["fecha"] = pd.to_datetime(T.fecha, format="%d-%b-%Y").dt.strftime("%Y%m%d").astype(int)
     T[["toneladas", "prima"]] = T[["toneladas", "prima"]].apply(pd.to_numeric, errors="coerce"); return T[T.fecha < FIN].dropna().set_index("fecha").sort_index()
+
+
+def tasas_cortas() -> pd.DataFrame:
+    """Tasa a tres meses (% anual) de ocho monedas, fechada el día en que ya se puede usar: el promedio de marzo, desde el 1 de mayo. Lo que un país dejó de informar se arrastra hasta un año."""
+    T = pd.read_csv(_archivo("tasas_cortas.csv"), index_col=0, parse_dates=True).astype(float).ffill(limit=12); T.index = T.index + pd.DateOffset(months=2); return T[T.index < pd.Timestamp(str(FIN))]
+
+
+def indice_put() -> pd.Series:
+    """Índice PUT de CBOE por día, desde 2007 (antes el archivo salta fechas)."""
+    d = pd.read_csv(_archivo("indice_put.csv")); s = pd.Series(d.PUT.to_numpy(float), pd.to_datetime(d.DATE, format="%m/%d/%Y")).sort_index(); return s[(s.index >= "2007-01-03") & (s.index < pd.Timestamp(str(FIN)))]
 
 
 if __name__ == "__main__": print("bajado:", bajar() or "ya estaba"); print("liquidaciones", len(caja(tesoro())), "| subastas largas", len(subastas_largas(tesoro())), "| GLD", len(gld()), gld().index[0], gld().index[-1])

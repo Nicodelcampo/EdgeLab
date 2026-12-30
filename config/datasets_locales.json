@@ -211,7 +211,7 @@
       "corte_temporal": "1990 -> 2026-09-30",
       "acceso_agente": "PERMITIDO",
       "lector_recomendado": "edgelab.sdk.flujos_publicos",
-      "notas": "Caja que saca o devuelve el Tesoro por liquidacion, intereses que paga, recompras, dias de subasta, primer dia de cada empresa nueva en bolsa (desde 2019) y toneladas y prima de GLD. Publico; python -m edgelab.sdk.flujos_publicos lo baja. No subir el archivo de GLD. El archivo de GLD trae fechas selladas: leerlo solo con el lector."
+      "notas": "Caja que saca o devuelve el Tesoro por liquidacion, intereses que paga, recompras, dias de subasta, primer dia de cada empresa nueva en bolsa (desde 2019) toneladas y prima de GLD, tasas a tres meses de ocho monedas (OCDE, tasas_cortas) e indice PUT de CBOE (indice_put). Publico; python -m edgelab.sdk.flujos_publicos lo baja. No subir el archivo de GLD. El archivo de GLD trae fechas selladas: leerlo solo con el lector."
     },
     {
       "id": "opciones_qqq_publico",

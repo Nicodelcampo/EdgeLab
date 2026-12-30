@@ -47,3 +47,5 @@ que el forward tiene que mostrar que no fue un régimen.
 
 Aporte al referente: primera lectura de datos no usados de las primas: la canasta replica con Sharpe 1,02 y entra como PROBABLE, con la
 advertencia medida de que la mejor familia del desarrollo no replicó; se opera la canasta entera, no las ganadoras.
+
+> **Corrección 2026-12-30 (K77):** la familia de bonos y metales se leyó con cinco fondos en vez de seis (faltaba DBC por un lector mal unido). En DESC eso mueve la canasta de 0,80 a 0,81. La cifra de esta lectura no se recalculó.
