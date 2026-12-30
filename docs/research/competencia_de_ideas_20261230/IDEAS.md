@@ -20,3 +20,11 @@ Prueba: correlación por rango con lo que cada señal ganó neto en dólares sob
 Prueba: lo que gana la elegida menos el promedio de sus hermanas, por señal. Azar: elegir una hermana cualquiera.
 
 Lo que no le gane al azar no entra a la herramienta como criterio; a lo sumo queda como dato a la vista.
+
+## Segunda ronda (escrita después de ver la primera)
+La primera dejó un solo criterio en pie entre ideas, el costo sobre el movimiento, y ninguno estable entre versiones. «Parecida a una ya leída» acierta por construcción (se leyeron por ganar en estos años): queda como aviso, nunca como puntaje. Se mira ahora, en todos los años y por separado en pares, impares, 2018-2021 y 2022 en adelante:
+1. Entre ideas: costo sobre movimiento contra lo ganado **bruto** (¿es sólo aritmética del costo?) y contra el Sharpe anual.
+2. Entre versiones: la de menor costo sobre movimiento; la de más horas.
+3. Entre mercados de una misma ficha: los de menor costo sobre movimiento.
+4. No elegir: repartir el contrato entre todas las versiones, contra una cualquiera (Sharpe).
+Un criterio entra a la herramienta sólo si mejora en las dos mitades de años y en las dos épocas.
