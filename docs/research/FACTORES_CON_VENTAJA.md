@@ -700,7 +700,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (148)
+## PALANCA_DE_DISENO (149)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -709,6 +709,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: GC con GLD, DESC
   - Siguiente: Pedirle a cada fuente nueva que se conozca antes y con hora, o que se vea en vivo
   - Evidencia: `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/EXPLORACION.md`, `docs/research/papers_ssrn_obligados_20261229/EXPLORACION.md`
+- **Cuando una idea parece buena pero el dato empieza tarde, buscar otra fuente del mismo hecho para años anteriores y correr la regla igual, en vez de agregarle filtros** (`F-PISTA-CORTA-SE-PRUEBA-IGUAL-EN-OTROS-ANOS`, 2026-12-30, exploración 2026-12-30)
+  - Efecto: Salidas a bolsa: tres veces el costo y signo repetido en cuatro índices desde 2019; una lista académica gratis llevó la prueba a 2008-2018 y dio cero, sin gastar REP ni HOLDOUT
+  - Dónde: toda idea con dato que empieza en 2018 o después
+  - Siguiente: Buscar la fuente larga antes de pulir
+  - Evidencia: `docs/research/flujos_anunciados_20261230/EXPLORACION.md`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2165,7 +2170,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (376)
+## NO_REPETIR (377)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2174,6 +2179,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
   - Siguiente: No repetir con otro umbral ni otro índice
   - Evidencia: `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/EXPLORACION.md`, `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/TABLA.csv`, `docs/research/caja_del_tesoro_y_etf_de_oro_20261230/REPLICAS.csv`
+- **Flujos conocidos antes en índices: vender el día o la semana de salidas a bolsa, comprar en días de cobro y sumar varios flujos del mismo lado (cobro, intereses y recompras del Tesoro, caja, salidas)** (`F-FLUJOS-ANUNCIADOS-INDICES-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
+  - Efecto: DESC, Russell: salida a bolsa bruto +0,049 rangos desde 2019 (211 ops, t neto 1,0); la misma regla en 2008-2018 en cuatro índices -0,007 (670 días). Semana cargada +0,016, cobro +0,007, suma +0,003: sin neto
+  - Dónde: RTY; réplicas en ES, NQ, YM; otros años en ES, NQ, YM y EMD; DESC
+  - Siguiente: No seguir por calendario de flujos en índices
+  - Evidencia: `docs/research/flujos_anunciados_20261230/EXPLORACION.md`, `docs/research/flujos_anunciados_20261230/TABLA.csv`, `docs/research/flujos_anunciados_20261230/REPLICAS.csv`, `docs/research/flujos_anunciados_20261230/OTROS_ANOS.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

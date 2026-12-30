@@ -43,6 +43,10 @@
   {
    "fecha": "2026-12-29",
    "que": "Probar y mejorar a la vez: cada tanda mide ideas y además deja el proyecto con más chance de encontrar ventaja; se anota con --mejora."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "2026-12-30: en vez de buscar estrategias nuevas, mejorar las que ya hay; primero las poco trabajadas, más inestables pero con un motivo real detrás. Intradía antes que swing."
   }
  ],
  "lecturas_gastadas": [
@@ -80,9 +84,9 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Caja del Tesoro y ETF de oro: seis ideas en DESC, ninguna cubre el costo. El flujo de GLD mueve el oro el mismo día, pero se publica a la noche y al día siguiente no queda nada.",
-  "sigue": "Buscar flujos que se conozcan antes y con hora, o que se vean en vivo; no más datos diarios publicados después del cierre.",
-  "tras_factor": "F-FLUJO-PUBLICADO-LLEGA-TARDE"
+  "que": "Mejorar reglas intradía poco trabajadas con motivo real (no T ni ORB_NQ). Los flujos anunciados quedaron cerrados: ninguno paga.",
+  "sigue": "Aplicar los mismos pocos cambios con motivo a todas esas reglas juntas, elegir dejando un año afuera y juzgar en dólares de cuenta.",
+  "tras_factor": "F-PISTA-CORTA-SE-PRUEBA-IGUAL-EN-OTROS-ANOS"
  },
  "mejoras": [
   {
@@ -100,6 +104,14 @@
   {
    "fecha": "2026-12-30",
    "que": "Lector de flujos públicos (sdk/flujos_publicos: liquidaciones del Tesoro, subastas, GLD) y tandas el doble de rápidas: el movimiento de cada mercado se carga una sola vez."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "sdk/tanda: una tanda de ideas nueva sólo escribe el lado de cada una; contar, descartar, probar el futuro y medir ya está hecho. Listas de salidas a bolsa desde 1975."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Tope de contexto de los agentes a 1.200.000 para no recortar notas; sdk/tanda nombrado en las instrucciones."
   }
  ]
 }
