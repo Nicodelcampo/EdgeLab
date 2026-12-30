@@ -1,0 +1,485 @@
+{
+ "pregunta": "¿El acuerdo entre mercados dice a quién le falta ajustar?",
+ "fichas": [
+  {
+   "id": "COBRE_A_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "HG",
+    "desde": "18:00",
+    "hasta": "08:00"
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "El cobre de noche lo mueve la demanda china; los fondos de acciones cíclicas de EE. UU. recién pueden ajustar cuando abre el contado."
+  },
+  {
+   "id": "COBRE_A_CRUDO",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "HG",
+    "desde": "18:00",
+    "hasta": "08:00"
+   },
+   "ventana": [
+    "08:21",
+    "14:28"
+   ],
+   "mercados": [
+    "CL"
+   ],
+   "stop_atr": null,
+   "motivo": "La misma noticia de demanda china vale para el crudo, pero sus coberturas grandes se hacen en horario de Nueva York."
+  },
+  {
+   "id": "BONO_A_ORO",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ZN",
+    "desde": "08:20",
+    "hasta": "10:00"
+   },
+   "ventana": [
+    "10:01",
+    "15:55"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "motivo": "El oro no paga interés: cuando la tasa larga salta con los datos, los fondos que lo valúan contra el bono ajustan durante el día."
+  },
+  {
+   "id": "BONO_A_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ZN",
+    "desde": "18:00",
+    "hasta": "08:20"
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY"
+   ],
+   "stop_atr": null,
+   "motivo": "Las empresas chicas deben a tasa variable: si el bono se movió de noche, sus tenedores ajustan con el contado abierto."
+  },
+  {
+   "id": "EURO_A_CRUDO",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "08:20"
+   },
+   "ventana": [
+    "08:21",
+    "14:28"
+   ],
+   "mercados": [
+    "CL"
+   ],
+   "stop_atr": null,
+   "motivo": "El crudo se paga en dólares: si el dólar cae en la mañana europea, los compradores de afuera tienen más poder de compra y sus mesas cubren al abrir Nueva York."
+  },
+  {
+   "id": "EURO_A_COBRE",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "08:20"
+   },
+   "ventana": [
+    "08:21",
+    "13:00"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "motivo": "Igual que el crudo: consumidores de fuera de EE. UU. compran cobre cuando el dólar se abarata."
+  },
+  {
+   "id": "DOLAR_A_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "09:30",
+    "acompanan": {
+     "6B": 1
+    }
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Las grandes del Nasdaq cobran la mitad afuera: euro y libra subiendo juntos es un dólar débil de verdad, y mejora sus ganancias."
+  },
+  {
+   "id": "ORO_CON_BONO_Y_DOLAR",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "08:20",
+    "acompanan": {
+     "ZN": 1
+    }
+   },
+   "ventana": [
+    "08:21",
+    "13:00"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "motivo": "Cuando dólar y tasa empujan al oro para el mismo lado, los modelos de los fondos coinciden y la orden se reparte en la mañana."
+  },
+  {
+   "id": "REFUGIO_VENDE_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "GC",
+    "desde": "18:00",
+    "hasta": "09:25",
+    "acompanan": {
+     "ZN": 1,
+     "6J": 1
+    },
+    "lado": -1
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "Oro, bono y yen juntos de noche son busca de refugio: quien baja riesgo vende primero lo menos líquido cuando abre el contado."
+  },
+  {
+   "id": "APETITO_COMPRA_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "HG",
+    "desde": "18:00",
+    "hasta": "09:25",
+    "acompanan": {
+     "CL": 1,
+     "6E": 1
+    }
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "Cobre, crudo y euro juntos de noche es el mundo ajustando crecimiento; los fondos de EE. UU. llegan tarde."
+  },
+  {
+   "id": "INFLACION_VENDE_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "CL",
+    "desde": "08:20",
+    "hasta": "10:00",
+    "acompanan": {
+     "ZN": -1
+    },
+    "lado": -1
+   },
+   "ventana": [
+    "10:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "motivo": "Crudo para un lado y bono para el otro es un susto de inflación: sube la tasa que descuenta ganancias lejanas y los fondos ajustan durante el día."
+  },
+  {
+   "id": "INFLACION_COMPRA_ORO",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "CL",
+    "desde": "08:20",
+    "hasta": "10:00",
+    "acompanan": {
+     "ZN": -1
+    }
+   },
+   "ventana": [
+    "10:01",
+    "15:55"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "motivo": "El mismo susto lleva a los fondos de cobertura de inflación al oro."
+  },
+  {
+   "id": "CRECIMIENTO_SIGUE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "10:30",
+    "acompanan": {
+     "ZN": -1
+    }
+   },
+   "ventana": [
+    "10:31",
+    "15:55"
+   ],
+   "mercados": [
+    "ES",
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "Acciones y bono opuestos en la primera hora es noticia de crecimiento: dura, porque obliga a cambiar la mezcla de cartera."
+  },
+  {
+   "id": "TASA_SE_DEVUELVE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "10:30",
+    "acompanan": {
+     "ZN": 1
+    },
+    "lado": -1
+   },
+   "ventana": [
+    "10:31",
+    "15:55"
+   ],
+   "mercados": [
+    "ES",
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "Acciones y bono para el mismo lado en la primera hora es noticia de tasa: la cartera mixta no tiene cómo compensar, recorta de golpe y después recompone."
+  },
+  {
+   "id": "RIESGO_FUERA_SIGUE",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ES",
+    "desde": "09:31",
+    "hasta": "11:00",
+    "acompanan": {
+     "ZN": -1,
+     "6J": -1
+    }
+   },
+   "ventana": [
+    "11:01",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY"
+   ],
+   "stop_atr": null,
+   "motivo": "Acciones para un lado y bono con yen para el otro hasta las 11:00: los que tienen límite de pérdida siguen vendiendo lo menos líquido hasta el cierre."
+  },
+  {
+   "id": "EUROPA_SE_VA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "11:30",
+    "lado": -1
+   },
+   "ventana": [
+    "11:31",
+    "15:55"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "motivo": "Los fondos europeos terminan de ejecutar a las 11:30, cuando cierra su bolsa: sin ese empuje, el exceso de la mañana se devuelve."
+  },
+  {
+   "id": "ASIA_A_EUROPA",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "NKD",
+    "desde": "18:05",
+    "hasta": "02:00"
+   },
+   "ventana": [
+    "03:01",
+    "11:30"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM"
+   ],
+   "stop_atr": null,
+   "motivo": "El Nikkei cierra a las 02:00 de Nueva York; los fondos europeos leen esa sesión y ajustan acciones globales al abrir."
+  },
+  {
+   "id": "ASIA_A_COBRE",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "NKD",
+    "desde": "18:05",
+    "hasta": "02:00"
+   },
+   "ventana": [
+    "03:01",
+    "11:30"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "motivo": "La bolsa japonesa y el cobre responden a la misma demanda de Asia; los metaleros de Londres abren a las 03:00 y cubren ahí."
+  },
+  {
+   "id": "BOLSA_A_CRUDO",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ES",
+    "desde": "09:31",
+    "hasta": "11:00"
+   },
+   "ventana": [
+    "11:01",
+    "14:28"
+   ],
+   "mercados": [
+    "CL"
+   ],
+   "stop_atr": null,
+   "motivo": "Los fondos macro que cambian riesgo por la bolsa ajustan el crudo antes de que fije precio a las 14:30."
+  },
+  {
+   "id": "CRUDO_AYER_ASIA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:00",
+    "hasta": "14:30",
+    "ayer": true
+   },
+   "ventana": [
+    "18:05",
+    "04:30"
+   ],
+   "mercados": [
+    "CL"
+   ],
+   "stop_atr": null,
+   "motivo": "Las refinerías de Asia fijan precio con Singapur a las 04:30: lo que el crudo hizo ayer en Nueva York lo cubren recién esa noche."
+  },
+  {
+   "id": "COBRE_AYER_SHANGHAI",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:30",
+    "hasta": "13:00",
+    "ayer": true
+   },
+   "ventana": [
+    "21:01",
+    "08:15"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "motivo": "Shanghái abre a las 21:00 y tiene que ponerse al día con lo que el cobre hizo ayer en Nueva York; hay límite de precio y se reparte."
+  },
+  {
+   "id": "CRUDO_A_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "CL",
+    "desde": "18:00",
+    "hasta": "09:00"
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY"
+   ],
+   "stop_atr": null,
+   "motivo": "El Russell tiene el doble de energía y de bancos que prestan a petroleras que el S&P: lo de la noche se ajusta con el contado abierto."
+  },
+  {
+   "id": "BONO_AYER_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ZN",
+    "desde": "11:30",
+    "hasta": "15:00",
+    "ayer": true
+   },
+   "ventana": [
+    "03:01",
+    "11:30"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Los fondos europeos que replican acciones y bonos ven el cierre del bono de EE. UU. con su bolsa cerrada: ajustan a la mañana siguiente."
+  },
+  {
+   "id": "PLATA_CON_COBRE",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "SI",
+    "desde": "18:00",
+    "hasta": "08:20",
+    "acompanan": {
+     "HG": 1
+    }
+   },
+   "ventana": [
+    "08:21",
+    "13:00"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "motivo": "Plata y cobre juntos de noche es demanda industrial y no refugio; el oro que quedó atrás lo compran los fondos de metales en el horario fuerte."
+  }
+ ]
+}

@@ -24,8 +24,8 @@ REPETIDA = 0.60          # misma vara que `ya_leidas.MISMA`
 
 
 def idea(f: dict[str, Any]) -> str:
-    """Qué es la misma idea: señal, parámetros, lado, condición, filtro y hora de entrada. Lo demás (salida, stop, mercados, disparador) son versiones."""
-    x = F.completar(f); return json.dumps([F.grupo(x), x["parametros"], x["invertir"], x["condicion"], x["ventana"][0]], sort_keys=True, default=str)
+    """Qué es la misma idea: motivo, señal, parámetros, lado, condición, filtro y hora de entrada. Lo demás (salida, stop, mercados, disparador) son versiones. Con otro motivo es otra idea aunque la señal sea igual."""
+    x = F.completar(f); return json.dumps([F.grupo(x), x["parametros"], x["invertir"], x["condicion"], x["ventana"][0], str(f.get("motivo") or "").strip()], sort_keys=True, default=str)
 
 
 def versiones(f: dict[str, Any]) -> list[dict[str, Any]]:

@@ -63,3 +63,8 @@ def test_la_sinapsis_lee_solo_estrategias():
     """K83: YA_LEIDAS.csv.gz vive en la misma carpeta y cortaba `explorar` al final."""
     dias = np.array([int(x) for x in pd.date_range("2016-01-01", "2026-12-31").strftime("%Y%m%d")]); M = ME.curadas(ROOT, dias); hay = set(M.regla)
     assert "YA_LEIDAS" not in hay and {"ORB_NQ", "RUPTURA_PREVIA", "PANICO"} <= hay
+
+
+def test_misma_senal_en_otro_mercado_con_otro_motivo_es_otra_idea(monkeypatch, tmp_path):
+    """El error: de 24 ideas dos desaparecían sin aviso."""
+    _mundo(monkeypatch, tmp_path); T = C.competir([_ficha("A"), dict(_ficha("B", motivo="otro obligado"), mercados=["RTY"])]); assert set(T.id) == {"A", "B"}

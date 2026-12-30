@@ -651,7 +651,7 @@ def trasladada(M: Mercado, senal: str = "IBS10", parametros: "dict | None" = Non
     antes = lambda X: np.cumsum(X, 1) - X; n = antes(V); d = np.abs(antes(A) / np.maximum(n, 1) - frecuencia); j = np.where(n[0] < 120, 0, d.argmin(0)); i = np.arange(len(M.ses)); return {k: np.array([np.asarray(q[k]) for q in Q])[j, i] for k in Q[0]}
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=8)          # unos 50 MB cada uno; con dos se recargaban todo el tiempo
 def _otro_mercado(sym: str, bloques: tuple[str, ...]) -> Mercado:
     m = cargar(sym, bloques); vacio = np.empty((0, 0)); m.H = m.L = vacio; m.V = None; m.O, m.C = m.O.astype(np.float32), m.C.astype(np.float32); gc.collect(); return m
 
