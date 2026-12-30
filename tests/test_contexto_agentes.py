@@ -55,3 +55,13 @@ def test_el_enfoque_llega_en_cada_mensaje_a_los_tres_agentes():
         c = json.loads((ROOT / f).read_text(encoding="utf-8"))["hooks"][ev][0]["hooks"][0]["command"]; assert f"tools/enfoque.py {ev}" in c
         r = subprocess.run([sys.executable, "tools/enfoque.py", ev], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONIOENCODING": "ascii"}); s = json.loads(r.stdout)["hookSpecificOutput"]
         assert s == {"hookEventName": ev, "additionalContext": texto}
+
+
+def test_toda_carpeta_de_holdout_leida_esta_anotada():
+    """2026-12-30: se propuso mejorar el Donchian de oro sin ver que su HOLDOUT ya se había leído; la lista de gastadas no lo nombraba. Al agregar una carpeta acá, sumar también la regla a `lecturas_gastadas`."""
+    import json
+    from pathlib import Path
+    R = Path(__file__).resolve().parents[1]; c = json.loads((R / "config/contexto_agentes.json").read_text(encoding="utf-8"))
+    hay = {x.name for x in (R / "docs/research").iterdir() if x.is_dir() and "holdout" in x.name.lower() and (list(x.glob("RESULTADO*")) or list(x.glob("LECTURA*")))}
+    assert not hay - set(c["carpetas_de_lectura"]), f"lecturas sin anotar: {sorted(hay - set(c['carpetas_de_lectura']))}"
+    assert "DONCHIAN de oro" in " ".join(c["lecturas_gastadas"])

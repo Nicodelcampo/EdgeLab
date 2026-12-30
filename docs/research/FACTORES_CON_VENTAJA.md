@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (137)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -244,11 +244,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM (M1 NT8), DESC
   - Siguiente: Forward en papel como pata dependiente de la familia IBS (Carril 2), reemplazando a IBS__YM, no sumándose; REP una vez a N fijo dentro de la cartera débil.
   - Evidencia: `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC.md`, `docs/research/ideas_baratas_20261212/RESULTADO_LOTE9_VARIANTES_DESC_elegidas.json`, `docs/research/ideas_baratas_20261212/LOTE9_VARIANTES_DESC.md`
-- **Donchian de AlgoTradingHub en el oro: cierre M1 fuera del canal de 175 velas H1 (desplazado 2), stop 0,5 %, objetivo 1 %, trailing 0,1 % desde +0,5 %, lado bloqueado hasta cruzar el medio** (`F-ATH-DONCHIAN-ORO-XAUUSD`, 2026-12-12, agente)
-  - Efecto: GC: DESC +0,096 R (n 371, p 0,03), REP +0,146 R (n 106, p 0,07); ACIERTO, LECTURA-A1 NO_CONCLUYENTE → FORWARD_REGLA. XAUUSD CFD DESC 2003–2026 (canal dentro de cada tramo DESC): n 379, bruto +0,182 R, neto +0,083 con fricción base 0,10 R/op, adverso −0,016; le gana a las fechas corridas (p 0,006) pero no al neto mensual (p 0,067): SIN_POTENCIA. 2003–05 −0,39 (40 ops), 2018+ +0,03. El costo del CFD se come la mitad del bruto.
-  - Dónde: GC futuro y XAUUSD CFD (Dukascopy), M1 con canal H1
-  - Siguiente: Forward secuencial en el venue más barato (GC o MGC, no CFD de oro con fricción ≥ 0,03 %). No transferir a otros futuros (F-DONCH-SOLO-ORO). No leer REP de XAUUSD por este resultado.
-  - Evidencia: `docs/research/ath_plantillas_20261209/RESULTADO_LOTE2.md`, `docs/research/donch_transfer_20261209/RESULTADO.md`, `docs/research/conclusiones_revisadas_20261211/REVISION.md`, `docs/research/rupturas_historia_20261212/RESULTADO.md`
 - **Ruptura del rango de 3 horas en USDJPY (canasta de 10 horas) como ventaja de régimen** (`F-USDJPY-RUPTURA-3H-REGIMEN`, 2026-12-12, agente)
   - Efecto: Más historia (DESC 2003–2015): −0,028 R/op, NO_CONFIRMA como mecanismo estable. Como régimen: 2018+ +0,048 R/op pero 2022 carga el 52 % del R (R1 no estable); los tramos buenos son 2012–2015 y 2022–2025. Regla de corte (operar el mes si los 12 meses DESC anteriores suman > 0): +4,4 R/mes contra +2,2 sin filtro, p neto 0,033, contra meses al azar 0,023, separa meses en las dos eras, pero con costo adverso −1,2 R/mes (no pasa, SIN_POTENCIA por costo); en 2016+ cuesta ≈ 1,3 R/mes. Tendencia a 60 días: apunta bien en las dos eras, p 0,23 (SIN_POTENCIA); volatilidad: NO_CONFIRMA. REP: +0,070, p 0,107.
   - Dónde: USDJPY M1, DESC 2003–2026 y REP (22 meses)
@@ -2190,7 +2185,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (379)
+## NO_REPETIR (380)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2214,6 +2209,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Futuros de índices, energía y demás en DESC
   - Siguiente: No sostener estas diez; para cualquier otra regla usar tanda.tramo_siguiente
   - Evidencia: `docs/research/no_cerrar_20261230/EXPLORACION.md`, `docs/research/no_cerrar_20261230/TABLA.csv`, `docs/research/no_cerrar_20261230/TABLA_CIERRE.csv`
+- **Donchian de AlgoTradingHub en el oro, con su HOLDOUT ya leído** (`F-ATH-DONCHIAN-ORO-HOLDOUT-NO`, 2026-12-30, no_cerrar_20261230)
+  - Efecto: DESC +0,096 R y REP +0,146 R, pero HOLDOUT A5 −0,046 R neto (90 ops, Sharpe −0,24, leído el 2026-12-12): FIN. Las notas anteriores seguían figurando como pista viva
+  - Dónde: GC y XAUUSD
+  - Siguiente: No mejorarla ni proponerla: todas sus lecturas están gastadas
+  - Evidencia: `docs/research/holdout_a6_ibs_donch_20261212/RESULTADO.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

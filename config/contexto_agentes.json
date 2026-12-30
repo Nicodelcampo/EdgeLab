@@ -79,14 +79,25 @@
   "TREINTA_MEJORES",
   "módulos de FundedSync con Som y Franklin (vistos en cartera)",
   "RQ5 y ES5N (REP viejo)",
-  "CIERRE_NQ_CON_TENSION"
+  "CIERRE_NQ_CON_TENSION",
+  "DONCHIAN de oro (REP y HOLDOUT; afuera −0,046 R neto)",
+  "PRE_FOMC en seis mercados fuera de índices",
+  "IBS_US2 e IBS en EMD",
+  "IBS en 11 ETF de sectores",
+  "TEMPORADA_INTL4 y las demás de índices de otros países en M1 (VOLCOMP, Turnaround Tuesday)",
+  "PRIMAS_CANASTA y sus cinco familias",
+  "MVC1",
+  "MACRO_RP",
+  "CARRIL2",
+  "MOTOR_V2 y mini-builder v2",
+  "CRIPTO_COMBO y cripto taker 7 días"
  ],
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Las diez poco trabajadas sostenidas varios días: no agrega nada propio. El momentum termina a las 15:55 y lo que devuelve a 3 sesiones es la sobreventa (IBS) ya leída.",
-  "sigue": "Poco trabajadas que no dependen de comprar caídas de índices: deriva previa al comunicado de la Fed fuera de índices y Donchian de oro (meseta, DESC y REP a favor).",
-  "tras_factor": "F-MOMENTUM-DEL-DIA-TERMINA-AL-CIERRE"
+  "que": "Poco trabajadas, tres tandas: ni entradas ni salidas ni sostenerlas varios días las mejora. Lo mejor fue momentum con contexto en un contrato (t 1,9; 19 USD de 23).",
+  "sigue": "Reglas nuevas con motivo en Russell, Dow y S&P de día, con lo aprendido: contexto desde el diseño, salida 15:55, stop de 2 rangos y vara de 23 USD brutos por día. Donchian de oro y pre-Fed fuera de índices NO: ya leídas.",
+  "tras_factor": "F-ATH-DONCHIAN-ORO-HOLDOUT-NO"
  },
  "mejoras": [
   {
@@ -124,6 +135,46 @@
   {
    "fecha": "2026-12-30",
    "que": "sdk/tanda.tramo_siguiente (¿conviene no cerrar?, sin deriva ni cruce de bloques) y sdk/tanda.entera (no deja contar sólo las que siguieron), con pruebas."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "La lista de lecturas gastadas tenía huecos: se completó y una prueba falla si aparece una carpeta de HOLDOUT sin anotar."
   }
+ ],
+ "carpetas_de_lectura": [
+  "acompanadas_rep_holdout_20261228",
+  "avisos_nocturnos_rep_holdout_20261227",
+  "bonos_miedo_rep_holdout_20261228",
+  "c2vz_globex_holdout_a6_20261209",
+  "canasta_total_rep_holdout_20261226",
+  "cierre_nq_rep_holdout_20261229",
+  "cripto_combo_holdout_a5_20261205",
+  "diez_mejores_rep_holdout_20261229",
+  "doble_pico_rep_holdout_20261227",
+  "holdout_a5_nocme_20261127",
+  "holdout_a5_segundo_intento_20261208",
+  "holdout_a5_zgap_m15_20261208",
+  "holdout_a6_cripto_taker_flow_7d_20261214",
+  "holdout_a6_div_ort_20261213",
+  "holdout_a6_ibs_donch_20261212",
+  "holdout_a6_ibs_sectores_11etf_20261214",
+  "holdout_a6_intl_m1_20261213",
+  "holdout_a6_prefomc_no_equity_20261214",
+  "metasimu_v2_holdout_20261129",
+  "miedo_gigantes_rep_holdout_20261227",
+  "mini_builder_v2_holdout_20261209",
+  "mvc1_holdout_a6_20261209",
+  "noche_arriba_con_miedo_rep_holdout_20261226",
+  "orb_contexto_nq_holdout_20261226",
+  "panico_rep_holdout_20261226",
+  "pre_fomc_holdout_a6_20261209",
+  "primas_holdout_a6_20261209",
+  "ruptura_balance_holdout_20261227",
+  "ruptura_previa_nq_holdout_20261226",
+  "rupturas_indice_debil_rep_holdout_20261226",
+  "salto_vela_rep_holdout_20261227",
+  "trabado_amplitud_holdout_20261227",
+  "treinta_mejores_rep_holdout_20261229",
+  "yen_pago_holdout_20261227"
  ]
 }
