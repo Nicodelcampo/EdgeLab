@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
   - Siguiente: Usar 1,013 como cifra de HOLDOUT; swing con capital propio, no prop intradía
   - Evidencia: `docs/research/primas_holdout_corregida_20261230/RESULTADO.md`, `docs/research/primas_holdout_corregida_20261230/MEDIDAS.json`
+- **Vender la moneda más fuerte de las últimas 24 horas contra la más débil, con la diferencia en el quinto más alto, y sostener 4 horas** (`F-MONEDA-FUERTE-DEVUELVE-EN-HORAS`, 2026-12-30, binarias_y_fuerza_de_monedas_20261230)
+  - Efecto: Bruto 4,9 puntos básicos contra 2,0 de spread (t 7,0; techo al azar 3,4); con el yen 5,3 contra 1,9 (t 4,1). Seguir a la fuerte pierde en todos los plazos
+  - Dónde: Cinco monedas 2016-2026 y seis desde 2023, contado con spread real, DESC
+  - Siguiente: Sacarle la hora del cierre, demorar la entrada y medir el neto por año; la versión de 3 días ya perdió
+  - Evidencia: `docs/research/binarias_y_fuerza_de_monedas_20261230/EXPLORACION.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -2260,7 +2265,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (406)
+## NO_REPETIR (407)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2419,6 +2424,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC desde 2018, 10 futuros, costo de hoy
   - Siguiente: No repetir acuerdos entre mercados de la misma mañana; no dar vuelta las perdedoras
   - Evidencia: `docs/research/tanda_acuerdos_20261230/EXPLORACION.md`
+- **Opciones binarias que pagan 90 % (piden 52,63 % de acierto) de 5 segundos a una hora: nuestras reglas, vuelta tras un movimiento y empuje de compradores** (`F-BINARIAS-JUSTO-EL-PEAJE`, 2026-12-30, binarias_y_fuerza_de_monedas_20261230)
+  - Efecto: Vuelta en divisas al contado con un minuto de demora, 51 a 52,8 %; oro con ticks 50 a 54 %, inestable entre meses; euro, libra y yen 55 a 66 % pero con 57 a 77 % de empates a 5 segundos. A las 17:00 es el spread. Nuestras reglas 50 a 55 % en los años que las eligieron
+  - Dónde: Cuatro divisas 2016-2026, ticks de GC, 6E, 6B y 6J 2025-08 a 2026-07, 27 reglas desde 2018; DESC
+  - Siguiente: Sólo reabrir con las cotizaciones y la regla de empates de la casa
+  - Evidencia: `docs/research/binarias_y_fuerza_de_monedas_20261230/EXPLORACION.md`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC
