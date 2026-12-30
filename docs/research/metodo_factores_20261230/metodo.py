@@ -107,5 +107,20 @@ def parte_e(X):
     T = pd.DataFrame(F).round(4); T.to_csv(AQ / "E_VARIOS.csv", index=False); print(T.to_string())
 
 
+def parte_f(X):
+    az = np.random.default_rng(30); P, Y, U, V = avisos(X, 586, 955); k = P.notna().sum(1) >= 8; P, Y, U = P[k], Y[k], U[k]; n = len(P); nom = list(P); p, y, u = P.fillna(0).to_numpy(), Y.to_numpy(), U.to_numpy(); lazo = np.zeros((n, len(nom), len(nom)))
+    for i, s in enumerate(nom):
+        for j, t in enumerate(nom):
+            if i != j: c = V[s].rolling(60, min_periods=45).corr(V[t]).shift(1).reindex(P.index).to_numpy(); lazo[:, i, j] = np.where(np.abs(c) >= .3, np.sign(c), 0.)
+    def tes(o):
+        z = p * np.einsum("nij,nj->ni", lazo, o); q = (p != 0) & np.isfinite(y) & (z >= 3); return [K.t((p * y - u)[q[:, i], i]) if q[:, i].sum() >= 60 else -9. for i in range(len(nom))]
+    real = tes(p); nulo = np.array([max(tes(np.roll(p, c, 0))) for c in R.corridas(n, 200, az)]); w = nom.index("NQ"); print("t neto por mercado", dict(zip(nom, np.round(real, 2))), "· tope del mejor de 15 por azar", round(float(np.quantile(nulo, .95)), 2), "· p de NQ contra el mejor", (1 + (nulo >= real[w]).sum()) / 201)
+    M = X["NQ"]; ajeno = np.einsum("nj,nj->n", lazo[:, w], p); fila = np.searchsorted(M.ses, P.index); orb = pd.read_csv(AQ.parents[1] / "estrategias" / "ORB_NQ.csv.gz"); orb = orb.groupby("sesion").R_bruto.sum(); F = []
+    for nm, lado in (("saldo 3 (la regla)", np.where(p[:, w] * ajeno >= 3, p[:, w], 0.)), ("saldo 2", np.where(p[:, w] * ajeno >= 2, p[:, w], 0.)), ("saldo 4", np.where(p[:, w] * ajeno >= 4, p[:, w], 0.)), ("sólo los otros, 3", np.where(np.abs(ajeno) >= 3, np.sign(ajeno), 0.)), ("sólo el propio", p[:, w])):
+        o = O.B.operar(M, fila, 586, 955, lado, .5); z = o.bruto - o.costo; an = o.fecha // 10000; d = dict(que=nm, ops=len(o), bruto=o.bruto.mean(), neto=z.mean(), t=K.t(z), impares=z[an % 2 == 1].mean(), pares=z[an % 2 == 0].mean(), neto_2020=z[an >= 2020].mean(), t_2020=K.t(z[an >= 2020]), sin_10=z.sort_values().iloc[:-10].mean(), compra=z[o.lado > 0].mean(), vende=z[o.lado < 0].mean(), usd_bruto_2020=(o.bruto * o.u * 2)[an >= 2020].mean())
+        r = o.fecha.map(orb); d |= dict(dias_con_orb=int(r.notna().sum()), neto_con_orb=z[r.notna()].mean(), neto_sin_orb=z[r.isna()].mean(), neto_sin_orb_2020=z[r.isna() & (an >= 2020)].mean(), corr_orb=float(np.corrcoef(z[r.notna()], r[r.notna()])[0, 1]), **K.alcanza(o.fecha, M.ses[M.ok], "NQ", "09:46-15:55")); F.append(d)
+    T = pd.DataFrame(F).round(4); T.to_csv(AQ / "F_NASDAQ.csv", index=False); print(T.T.to_string())
+
+
 if __name__ == "__main__":
-    exigir_subido(AQ); d = Path(sys.argv[1]); X = {s: O.B.Mkt(s, d) for s in O.B.TODOS if s != "EMD"}; {"A": parte_a, "B": parte_b, "C": parte_c, "D": parte_d, "E": parte_e}[sys.argv[2]](X)
+    exigir_subido(AQ); d = Path(sys.argv[1]); X = {s: O.B.Mkt(s, d) for s in O.B.TODOS if s != "EMD"}; {"A": parte_a, "B": parte_b, "C": parte_c, "D": parte_d, "E": parte_e, "F": parte_f}[sys.argv[2]](X)

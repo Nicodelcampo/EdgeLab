@@ -26,3 +26,9 @@ En D, de 09:46 a 15:55, cuando avisan los dos el bruto es 0,021 contra 0,0002 y 
 **Qué se mide:** sólo ese horario. Para cada mercado con aviso propio fuerte se cuentan los relacionados (correlación de 0,3 o más) que avisan para el mismo lado, menos los que se oponen: saldo de cero o menos, 1, 2, 3 o más. ¿Sube el bruto con el saldo? ¿Paga el costo con 3 o más?
 **Controles:** el mismo saldo con los avisos ajenos corridos en el tiempo, todos juntos para conservar cómo se parecen entre sí (200 veces); mitades de años; y otras dos horas de entrada, 10:31 y 11:31.
 **Pasa** si con 3 o más el neto es positivo con t de 2 o más agrupado por día, en las dos mitades, con p de 0,05 o menos, y las otras dos horas también dan excedente. Son un horario elegido de tres: cuenta como mirado.
+
+## F. El Nasdaq con acuerdo de varios (escrita después de ver E y antes de medir esto)
+E no pasa con los 15 mercados (neto −0,005 con 3 o más). El Nasdaq solo deja +0,067, +0,042 y +0,018 en las tres horas. Es el mejor de los cuatro índices y de 15 mercados mirados, así que se juzga con esa cuenta.
+**Regla fija:** a las 09:46, NQ con aviso propio fuerte y saldo de 3 o más; stop de 0,5 rangos; salida 15:55.
+**Se mira:** neto, t, mitades y desde 2020; contra el azar del mejor de los 15 mercados (avisos ajenos corridos juntos); saldo de 2 y de 4; sin el aviso propio; sin los diez mejores días; qué da los días en que ORB_NQ opera y los que no, y la correlación con ella; y lo que pide la cuenta.
+**Pasa a pista** si neto t de 2 o más, positiva en las dos mitades y desde 2020, y p de 0,10 o menos contra el mejor de 15.
