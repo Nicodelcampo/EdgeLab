@@ -93,6 +93,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `dukascopy_m1_jforex` | `E:/dukascopy_parquet_dev` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `nt8_m1_v2_20261222` | `E:/EdgeLab-turnos/subida_kaggle_20261223/nt8_m1_v2` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
 | `externos_20261223` | `E:/EdgeLab-turnos/subida_kaggle_20261223/externos` | `< 2026-09-30 22:00 UTC` | `PERMITIDO_DEV_A5` | `` |
+| `ticks_spot_dukascopy` | `E:/dukascopy_desarrollo` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
 | `ticks_crudos` | `data/ticks_crudos` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `edgelab.sdk.ticks.leer` |
 | `flujos_etf_diarios` | `docs/research/cadenas_causales_20261227/SERIES.csv.gz` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `pandas.read_csv + senales._de_la_vispera` |
 | `cboe_vol_11_diario` | `data/cboe_vol_11` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `docs/research/miedos_relativos_20261229/miedos.py (cierres, medidas, vispera)` |

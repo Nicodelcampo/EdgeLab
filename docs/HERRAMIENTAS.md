@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1130 scripts.
+1131 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -1072,6 +1072,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/test_js_match.py` | (sin docstring) |
 | `tools/tickbar_diag.py` | TICKBAR-001 B2b — comparador que CLASIFICA la causa del mismatch en tick bars. |
 | `tools/tickbar_diag_v2.py` | TICKBAR-001 classifier v2: separates bar cuts from event attribution. |
+| `tools/ticks_forex.py` | Ticks de Forex y oro al contado listos para la nube: un archivo por mes de sesión y su versión de un segundo. |
 | `tools/toxic_es_estabilidad.py` | TOXIC-ES-1 (docs/research/PREREG_TOXIC_ES_ESTABILIDAD_20260929.md) y CLIMA-NQ-EST-1 |
 | `tools/trace_avzvol_postexpiry_identities.py` | Trace bounded post-expiry source identities; never decode prices or outcomes. |
 | `tools/transfer_rty_emd.py` | TRANSFER-RTY-EMD (pre-registro docs/research/transfer_rty_emd_20261119/PREREGISTRO.md): Z (FundedSync, stop 0,25 × ATR20) y VZ (compresión de |

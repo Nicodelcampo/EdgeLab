@@ -351,6 +351,23 @@
       "kaggle": "nicolasbuttaro/edgelab-externos-20261223"
     },
     {
+      "id": "ticks_spot_dukascopy",
+      "ruta": "E:/dukascopy_desarrollo",
+      "tipo": "parquet_por_simbolo",
+      "patron": "*_ticks.parquet",
+      "activos": [
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "",
+      "notas": "Ticks de Forex y oro al contado (Dukascopy), privados en Kaggle: edgelab-dukascopy-6e-eurusd, edgelab-dukascopy-6j-usdjpy, edgelab-dukascopy-usdjpy-2016-2022, edgelab-dukascopy-6b-gbpusd y edgelab-dukascopy-xauusd-ticks-m1 (con meses faltantes). Para armarlos por mes y por segundo: tools/ticks_forex.py. Pedido para completarlos: docs/transferencias/PEDIDO_TICKS_FOREX_2026-12-30.md.",
+      "kaggle": "nicolasbuttaro/edgelab-dukascopy-6e-eurusd"
+    },
+    {
       "id": "ticks_crudos",
       "ruta": "data/ticks_crudos",
       "tipo": "parquet_por_simbolo",

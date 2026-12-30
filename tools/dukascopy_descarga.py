@@ -26,7 +26,9 @@ import numpy as np
 import pandas as pd
 
 URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y:04d}/{m:02d}/{d:02d}/{h:02d}h_ticks.bi5"
-PUNTO = {"USATECHIDXUSD": 1000.0, "USA500IDXUSD": 1000.0, "USA30IDXUSD": 1000.0, "XAUUSD": 1000.0, "EURUSD": 100000.0, "GBPUSD": 100000.0, "USDJPY": 1000.0}
+PUNTO = {"USATECHIDXUSD": 1000.0, "USA500IDXUSD": 1000.0, "USA30IDXUSD": 1000.0, "XAUUSD": 1000.0, "EURUSD": 100000.0, "GBPUSD": 100000.0, "USDJPY": 1000.0,
+         # comprobados el 2026-12-30 contra velas o cruces; EURGBP, EURCHF, AUDJPY y XAGUSD sin comprobar: usar --validar-contra antes
+         **dict.fromkeys(("AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURGBP", "EURCHF"), 100000.0), **dict.fromkeys(("EURJPY", "GBPJPY", "AUDJPY", "XAGUSD"), 1000.0)}
 
 
 def decodificar(crudo: bytes, hora_utc_ms: int, punto: float) -> pd.DataFrame:

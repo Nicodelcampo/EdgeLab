@@ -78,7 +78,8 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **dukascopy_m1_jforex** — 43 CFD con compra y venta por minuto: DAX, Nikkei, USDJPY, dólar, petróleo. Revisar el huso de cada serie. Kaggle: edgelab-dukascopy-m1-20261222.
 - **nt8_m1_v2_20261222** — Segunda exportación con 6A, 6C y ZF desde 2022. Kaggle: edgelab-nt8-m1-v2-20261222.
 - **externos_20261223** — Copia privada junta de COT, CBOE, funding y opciones. Kaggle: edgelab-externos-20261223.
-- **ticks_crudos** — Ticks con comprador y vendedor, DESC desde 2025-08: acá están NQ y ES; 6E, 6B, 6J, GC, YM, RTY y ZB se bajan del dataset de Kaggle. No hay ticks de Forex al contado. El contrato se decide la víspera; sin la sesión del cambio de contrato. Lector: `sdk.ticks.leer`.
+- **ticks_spot_dukascopy** — Ticks al contado con compra y venta en Kaggle: EURUSD y USDJPY desde 2023, USDJPY 2016-2022, oro desde 2022-07 y GBPUSD (fechas a confirmar). Desde la nube el conector niega el listado. Son cotizaciones, no operaciones: no hay comprador ni vendedor. Pedido abierto para completarlos. Kaggle: edgelab-dukascopy-6e-eurusd.
+- **ticks_crudos** — Ticks con comprador y vendedor, DESC desde 2025-08: acá están NQ y ES; 6E, 6B, 6J, GC, YM, RTY y ZB se bajan del dataset de Kaggle. Ticks de Forex al contado: ver ticks_spot_dukascopy. El contrato se decide la víspera; sin la sesión del cambio de contrato. Lector: `sdk.ticks.leer`.
 - **flujos_etf_diarios** — Rebalanceo de ETF apalancados, creaciones, futuro del VIX, ventas en corto. Usar la víspera.
 - **cboe_vol_11_diario** — Once índices de volatilidad (plazos del VIX, SKEW, OVX). Sólo cierres de días anteriores; las aperturas de VIX9D están mal.
 - **vix_minuto_dukascopy** — VIX minuto a minuto, desde octubre de 2022. Anota sólo cuando cambia: arrastrar hasta 30 minutos. Kaggle: edgelab-vix-m1-20261227.

@@ -100,8 +100,8 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Ideas que cobran por quedarse con un riesgo ajeno, medidas: vender opciones de un día no paga el spread y en futuros sólo asoma comprar el domingo con miedo, con 49 días.",
-  "sigue": "Ticks de Forex y oro al contado si Nico los sube; mientras tanto, juntar los avisos de miedo de pocas operaciones (domingo incluido) y ver si suman a la canasta.",
+  "que": "Pedido de ticks de Forex y oro al contado para el agente local, con la lista de para qué sirven. En la cola: medir en DESC si los avisos de miedo de pocas operaciones, domingo incluido, suman a la canasta.",
+  "sigue": "Medir los avisos de miedo; cuando lleguen los ticks, costo por hora, demora y binarias desde 5 segundos.",
   "tras_factor": "F-DOMINGO-CON-MIEDO-COMPRA"
  },
  "mejoras": [
@@ -216,6 +216,10 @@
   {
    "fecha": "2026-12-30",
    "que": "Las cadenas de opciones de SPY, QQQ e IWM con precio real se bajan en segundos y están en la lista de datos; MOVIO y GAP_DOMINGO aceptan sólo compras o sólo ventas."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Los ticks al contado que ya había en Kaggle están en la lista de datos (antes decía que no existían) y tools/ticks_forex.py los une, los corta en el sellado y los resume por segundo."
   }
  ],
  "carpetas_de_lectura": [
