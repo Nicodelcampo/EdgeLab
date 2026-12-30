@@ -666,15 +666,15 @@ def corrido(m: Mercado, a: int, b: int) -> np.ndarray:
 def _tramo_ajeno(sym: str, bloques: tuple[str, ...], a: int, b: int) -> pd.Series: m = _otro_mercado(sym, bloques); return pd.Series(corrido(m, a, b), index=m.ses)
 
 
-def movio(M: Mercado, desde: str = "18:00", hasta: str = "08:00", de: str = "propio", percentil: float = 0.7, lado: int = 1, acompanan: "dict[str, int] | None" = None, ayer: bool = False, memoria: int = 250):
+def movio(M: Mercado, desde: str = "18:00", hasta: str = "08:00", de: str = "propio", percentil: float = 0.7, lado: int = 1, acompanan: "dict[str, int] | None" = None, ayer: bool = False, memoria: int = 250, solo: int = 0):
     """Un mercado (`de`; `propio` = el que se opera) se movió fuerte de `desde` a `hasta`, contra sus `memoria` sesiones previas: se opera a favor (`lado` 1) o en contra (−1) de ese movimiento.
-    `acompanan`: otros mercados que en el mismo tramo tienen que ir para el mismo lado (1) o el opuesto (−1), p. ej. {"ZN": -1}; sin eso el día es NADA. `ayer`: el tramo es de la sesión anterior."""
+    `acompanan`: otros mercados que en el mismo tramo tienen que ir para el mismo lado (1) o el opuesto (−1), p. ej. {"ZN": -1}; sin eso el día es NADA. `ayer`: el tramo es de la sesión anterior. `solo`: 1 sólo compras, −1 sólo ventas."""
     a, b = minuto(desde), minuto(hasta); blq = tuple(sorted(set(M.bloque)))
     def tramo(sym: str) -> np.ndarray:
         x = corrido(M, a, b) if sym in ("propio", M.sym) else _tramo_ajeno(sym, blq, a, b).reindex(M.ses).to_numpy(float); return M.previo(x) if ayer else x
     x = tramo(de); q = _rango_previo(np.abs(x), memoria); val = np.isfinite(x) & np.isfinite(q) & (x != 0); act = q >= percentil
     for sym, signo in (acompanan or {}).items(): y = tramo(sym); val &= np.isfinite(y); act = act & (np.sign(y) == signo * np.sign(x))
-    return dict(activa=act & val, valida=val, lado=np.where(x > 0, 1.0, -1.0) * lado)
+    y = np.where(x > 0, 1.0, -1.0) * lado; return dict(activa=act & val & ((y == solo) | (solo == 0)), valida=val, lado=y)
 
 
 @dataclass
