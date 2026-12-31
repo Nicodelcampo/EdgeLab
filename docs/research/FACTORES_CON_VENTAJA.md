@@ -1630,7 +1630,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (141)
+## EN_SEGUIMIENTO (142)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1644,6 +1644,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: EUR/GBP/JPY/AUD/CHF + indices Dukascopy M1 DESC (~12 meses/ano)
   - Siguiente: No gastar REP ni HOLDOUT por baja potencia de la canasta; mantener como referencia de sesgo mensual si se opera EOM manual
   - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
+- **Lectura unica congelada REP de A1_DN_EURJPY_GBPJPY (08:00 UTC, K33_1X + triple miercoles, commit 40a4a0884)** (`F-FX-DN-EURJPY-GBPJPY-REP`, 2026-12-31, Antigravity)
+  - Efecto: REP A5 (2016-2026-09, cero HOLDOUT): NO_CONCLUYENTE, casi plano neto. Primario 08UTC K33_1X: n=17, WR 52,9%, gross=+7,20 pb, swap=+4,43, net=+0,36 pb, t=+0,05, p=0,4807, MDE80=18,74 pb, ex5=-15,39 (3% retencion vs DESC +12,31). K33_2X: -4,07 pb; both_in_REP (n=13): -0,20 pb; 00UTC K33_1X: +4,20 pb (t=+0,50). 2022-2026: 4/5 ops negativas. Spread real EURJPY s1 DESC (25m): 0,587 pb (16UK) a 0,801 pb (00UTC)
+  - Dónde: EURJPY y GBPJPY M1 Dukascopy REP A5 (2016-2026-09) + EURJPY s1 DESC (2023-2026-07)
+  - Siguiente: No gastar HOLDOUT; baja retencion en REP y 4/5 perdidas en 2022-2026. Dejar en seguimiento sin promover
+  - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/PREREGISTRO_REP.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADO_REP.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADO_REP.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
