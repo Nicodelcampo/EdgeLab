@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Swing 38](../research/regimen_nocturno_20261230/SWING38.md). Mejora histórica con compra limitada y espera selectiva, dependiente de cinco fechas.
+
 [Swing 37](../research/regimen_nocturno_20261230/SWING37.md). Seguir en papel la salida de lunes a las 09:30. Mejora reciente, sin aporte antes de 2022.
 
 [Swing 35](../research/regimen_nocturno_20261230/EXPLORACION.md). La prima no mejora todas las reversiones. Medir exposición simultánea y entradas desplazadas antes de sumar frecuencia.

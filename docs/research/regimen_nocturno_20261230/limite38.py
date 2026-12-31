@@ -27,7 +27,8 @@ def extraer(base):
                         return (i+d+int(toca[0]),precio) if len(toca) else (j+d,o[j+d])
                     h,px=llenar(0,1)
                     filas.append(dict(sesion=r.sesion,mercado=mercado,plazo=plazo,frac=frac,limite=precio,
-                                      llena=h<j,cuando=b.index[h],precio=px,dos_ticks=llenar(0,2)[1],
+                                      llena=h<j,llena2=llenar(0,2)[0]<j,llena_tarde=llenar(1,1)[0]<j+1,
+                                      minimo_am=l[h:j].min() if h<j else np.nan,cuando=b.index[h],precio=px,dos_ticks=llenar(0,2)[1],
                                       hora_espera=b.index[j],espera=o[j],tarde1=llenar(1,1)[1],minimo=l[h:fin].min(),
                                       minimo_espera=l[j:fin].min()))
         del b

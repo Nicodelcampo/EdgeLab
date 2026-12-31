@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (143)
+## PISTA_VIVA (144)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES NQ YM RTY 15:55 NY, cuatro micros como máximo
   - Siguiente: Seguir en papel contra la pareja y medir deslizamiento en la apertura. Reservas cerradas.
   - Evidencia: `docs/research/regimen_nocturno_20261230/SWING37.md`
+- **Orden limitada a cuarto de rango y espera ante venta nocturna y diurna en IBS** (`F-SWING-LIMITE-ESPERA-38`, 2026-12-30, humano)
+  - Efecto: Incremento DESC USD 2091, caída M1 de 4514 a 3879, incremento sin cinco fechas -1270.
+  - Dónde: Cuatro índices CME
+  - Siguiente: Mantener referencia 37 y reservas cerradas. Verificar ejecución sin ajustar más la muestra.
+  - Evidencia: `docs/research/regimen_nocturno_20261230/SWING38.md`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
