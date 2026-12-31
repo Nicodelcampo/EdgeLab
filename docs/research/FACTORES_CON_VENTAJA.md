@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (139)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
   - Siguiente: Validar en vivo payout real PUT 15m/30m en Deriv (y otros brokers) a las 16:00 UK del ultimo dia habil del mes; ~12 ops/ano calendario
   - Evidencia: `docs/research/binarias_eventos_y_brokers_20261230/EXPLORACION.md`, `docs/research/binarias_eventos_y_brokers_20261230/GBPUSD_EOM_SEC_RESULTADOS.json`
+- **Fix WM/Reuters 16:00 Europe/London en el ultimo dia habil del mes (EOM) vs NON_EOM en GBPUSD y EURUSD al segundo (lat 5/60s, 2018-2026-09 DESC)** (`F-WMR1600-EOM-GBP-EUR-BIN`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (716 filas, 0 solape, Quotex demo 14:30 UTC pago real 90% 5+m): GBPUSD SHORT_FIX_1600 lat=60s h=1800s (UNICA sobreviviente de la vara): n=59, WR 69,5%, tie 0,0%, pBE 43,9%, EV75 +21,61%, EV80 +25,08% (t +2,31), EV90 +32,03%, sk -1,13, ea/la +16,5/+36,8, ev/od +4,5/+47,9 vs NON_EOM 47,2% (EV80 -15,02%, t -5,87). EURUSD EOM replica signo (WR 65,0%, EV80 +17,0%, EV90 +23,5%, t +1,52, ea/la y ev/od >0) vs NON_EOM 47,8% (-13,6%)
+  - Dónde: GBPUSD/EURUSD spot Dukascopy s1+ticks (2018-2026-09 DESC), ~1 op/mes calendario por par
+  - Siguiente: Validar en vivo (cuenta real) payout y ejecucion 15:59-16:01 UK EOM en Quotex (OPERACION PENDIENTE), Pocket Option e IQ Binary (no Digital); ~12 ops/ano por par
+  - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/IDEAS.md`, `docs/research/binarias_solape_y_fixes_20261231/EXPLORACION.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -2315,7 +2320,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (419)
+## NO_REPETIR (420)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2324,6 +2329,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: XAUUSD spot Dukascopy 18:05 NY -> 02:00 NY (2018-2026-09), DESC
   - Siguiente: No repetir fade de reapertura en XAUUSD spot; solo sobrevivio hasta 2021 y cambia de signo entre meses pares/impares
   - Evidencia: `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md`, `docs/research/binarias_ticks_spot_20261230/GOLD_REOPEN_8Y_RESULTADOS.json`
+- **Fixes ECB 14:15 CET, LBMA oro 10:30/15:00 UK y continuacion de barrida de rango asiatico/Londres (SWEEP_CONT) para binarias FX/oro (lat 5/60s, 2018-2026-09 DESC)** (`F-FIXES-ECB-LBMA-Y-SWEEP-CONT-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (716 filas totales): ECB_1415CET mejor fila WR 60,0% (t +0,70), LBMA_1030/1500UK WR 55,9-57,6% (t <= +0,32, lineal neg). En Bloque 3, SWEEP_CONT pierde fuerte en EURUSD (WR 44,8%, EV80 -18,8%, t -6,61 vs BOTH_FADE 54,7%, EV80 -1,1%); solo ASIA_SWEEP_LDN SWEEP_LO_FADE asoma WR 58,3% (t +1,38) sin pasar vara
+  - Dónde: EURUSD/GBPUSD/XAUUSD/USDJPY s1+ticks Dukascopy 2018-2026-09 DESC
+  - Siguiente: No repetir ECB/LBMA ni rupturas SWEEP_CONT para binarias; mantener como hecho de microestructura que las barridas del rango asiatico en EURUSD revierten mas que continuan
+  - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/EXPLORACION.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
