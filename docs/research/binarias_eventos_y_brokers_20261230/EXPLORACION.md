@@ -94,3 +94,19 @@ De `72` celdas (`NQ, ES, GC, 6E, 6B, 6J`), **ninguna alcanza `t >= 2,5`**. Mejor
 
 - **Correlaciones entre señales diarias:** `IBS_US2` vs `NOCHE_ARRIBA` = **`-0,381`** (operan en días opuestos); `NOCHE_ARRIBA` vs `NOCHE_ARRIBA_MIEDO` = `+0,544`; `YEN_PAGO` y `TESOROS_FIN_MES` son ortogonales (`-0,09` a `+0,001`).
 - **Conclusión práctica:** con los payouts reales de Deriv hoy (`74–82 %`), **ninguna** de las reglas diarias de equity de Bloque D gana en binarias salvo que el broker/exchange pague **`>= 80–85 %`** (p. ej. Kalshi `KXWTI` o futuros/lineal cuando la skewness es positiva como `IBS_US2` y `PANICO`).
+
+---
+
+## 6. Validación al segundo — `GBPUSD` Fix de Londres `16:00 UK EOM` (`2018–2026-09 DESC`)
+
+Corrida en Colab CPU (`212,2 s`, `0` sesiones activas) combinando `nicolasbuttaro/edgelab-forex-s1-20261230` (`2018-01..2022-12`) + `edgelab-dukascopy-6b-gbpusd` (`2023-01..2026-09`): `1.299` ventanas `DESC` (`59` días `EOM` operables vs `1.234` `NON_EOM`), `0,0 %` empates en `EOM`, spread real `0,54–0,57 pb`. Ver `GBPUSD_EOM_SEC_RESULTADOS.json`.
+
+| Grupo | Regla | `lat` | `h` | `n` | `WR` | Spread (pb) | Lineal neto (pb, `t`) | **`EV_90` (`t`)** | **`EV_74`** | `ea / la` (`EV_90`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **`EOM`** | **`SHORT_FIX_1600`** | `1 / 5 / 60s` | **`1800s`** | **59** | **`69,5 %`** | `0,54–0,57` | `+1,20 / +0,96 / +0,40` (`+0,88`) | **`+32,0 %` (`+2,79`)** | **`+20,9 %`** | **`+22,9 / +44,4 %`** |
+| **`EOM`** | **`FADE_PREFIX_15M`** | **`60s`** | **`900s`** | **59** | **`67,8 %`** | `0,57` | **`+2,85`** (`+2,02`) | **`+28,8 %` (`+2,47`)** | **`+18,0 %`** | **`+22,9 / +36,8 %`** |
+| `EOM` | `SHORT_FIX_1600` | `5s` | `300s` | 59 | `66,1 %` | `0,54` | `+1,20` (`+1,44`) | `+25,6 %` (`+2,17`) | `+15,0 %` | `+28,5 / +21,6 %` |
+| `NON_EOM` *(ctrl)* | `SHORT_FIX_1600` | `1 / 5 / 60s` | `1800s` | 1.234 | `47,2–48,5 %` | `0,56–0,58` | `-0,98 a -1,07` (`-3,69 a -3,95`) | **`-7,8 a -10,3 %`** (`-2,87 a -3,82`) | `-15,5 a -17,9 %` | neg / neg |
+| `NON_EOM` *(ctrl)* | `FADE_PREFIX_15M` | `60s` | `900s` | 1.234 | `53,6 %` | `0,56` | `-0,21` (`-1,05`) | `+2,2 %` (`+0,81`) | `-6,4 %` | `+3,7 / +0,0 %` |
+
+- **Hallazgo real:** **2.ª candidata verificada al segundo en EdgeLab para binarias** (junto a `F-TOKIO-GOTOBI-AL-SEGUNDO`): en fin de mes (`EOM`), `SHORT_FIX_1600` (`30m`) mantiene **`WR 69,5 %`** tanto entrando a `+1s` como a `+60s`, **`+20,9 %` EV teórico incluso al `74 %` PUT real de Deriv**, frente a **`47,2–48,5 %` (`EV90 -7,8 a -10,3 %`)** en días `NON_EOM` (`+21 pp` de brecha!). Falta validar en vivo el payout real `16:00 UK` de fin de mes antes de operar.

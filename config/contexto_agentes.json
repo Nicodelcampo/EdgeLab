@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Turno nocturno: Rondas A-F cerradas en DESC; las 3 descargas JForex Tanda 1 completadas; subiendo GBPUSD ticks privado",
-  "sigue": "Confirmar GBPUSD ticks ready, borrar .bin GBPUSD, empaquetar/subir XAUUSD y EURUSD, extender estudios tick y auditoria pre-Londres",
-  "tras_factor": "F-CARTERA-GLOBAL-S3-S1"
+  "que": "Turno nocturno: GBPUSD 1822 ready+privado+limpiado; XAUUSD 1822 empaquetando; GBPUSD 16:00 UK EOM al segundo validado (EV74 +20.9%)",
+  "sigue": "Subir XAUUSD y EURUSD a Kaggle privado, extender GOLD_REOPEN_SEC 8.75y y auditoria pre-Londres Deriv/Kalshi (~05:30 UTC)",
+  "tras_factor": "F-GBPUSD-LONDON-EOM-TICK"
  },
  "mejoras": [
   {
@@ -252,6 +252,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Ronda F sin cherry-picking: GLOBAL_50S3_50S1_C3 Sharpe +1.377 (peor ano -0.29%) y C4 +1.291 (DD -4.05%, Calmar 1.29) en 1.548 dias DESC"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "F-GBPUSD-LONDON-EOM-TICK: SHORT_FIX_1600 30m WR 69.5% EV90 +32.0% (t=+2.79) EV74 +20.9% vs NON_EOM 47.2-48.5%"
   }
  ],
  "carpetas_de_lectura": [

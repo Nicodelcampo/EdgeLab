@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (138)
+## PISTA_VIVA (139)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **GBPUSD corto tras el Fix de Londres 16:00 UK en el ultimo dia habil del mes (EOM) vs dias NON_EOM, medido al segundo con ticks/s1 reales (8,75 anos DESC)** (`F-GBPUSD-LONDON-EOM-TICK`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2018-01..2026-09, n=59 EOM vs 1.234 NON_EOM, 0,0 % empates, spread real 0,54-0,57 pb): SHORT_FIX_1600 h=1800s (lat=1/5/60s) da WR 69,5 %, EV90 +32,0 % (t +2,79), EV74 +20,9 % (sobre el payout real 73,9 % PUT de Deriv), ea/la +22,9/+44,4 % vs NON_EOM WR 47,2-48,5 % (EV90 -7,8 a -10,3 %, t -2,87 a -3,82). FADE_PREFIX_15M lat=60s h=900s: WR 67,8 %, lineal +2,85 pb (t +2,02), EV90 +28,8 % (t +2,47), EV74 +18,0 %
+  - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
+  - Siguiente: Validar en vivo payout real PUT 15m/30m en Deriv (y otros brokers) a las 16:00 UK del ultimo dia habil del mes; ~12 ops/ano calendario
+  - Evidencia: `docs/research/binarias_eventos_y_brokers_20261230/EXPLORACION.md`, `docs/research/binarias_eventos_y_brokers_20261230/GBPUSD_EOM_SEC_RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
