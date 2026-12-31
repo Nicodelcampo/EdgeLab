@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (151)
+## PISTA_VIVA (153)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,6 +44,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Dukascopy spot, DESC, 1, 2 y 5 segundos de demora
   - Siguiente: Registrar pagos y tiempos de cada ticket en demo antes de considerar ejecución.
   - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`, `docs/research/patas_y_binarias_20261231/DEMORAS42.csv`, `docs/research/patas_y_binarias_20261231/BINARIAS41.csv`
+- **Oro y riesgo compartido de ORB_NQ en Espera38** (`F-ORO-ROJOS-43`, 2026-12-31, codex)
+  - Efecto: En días negativos del resto oro suma USD 3978 y ORB resta 4162, cada uno contra su base. Ambas patas positivas en total.
+  - Dónde: DESC, tanda 43
+  - Siguiente: Comparar retiros con riesgo diario equiparado, sin filtrar por pérdidas futuras.
+  - Evidencia: `docs/research/memoria_20261231/EXPLORACION.md`, `docs/research/memoria_20261231/APORTE43.csv`
+- **USDJPY Tokio 300 s y dependencia entre pago y acierto** (`F-USDJPY-PAGO-43`, 2026-12-31, codex)
+  - Efecto: 406 eventos, media 70%, empate perdido, demora uniforme. Cota +1,90%, con 11 faltantes perdidos −0,79%.
+  - Dónde: DESC, tanda 43
+  - Siguiente: Registrar pagos, demoras y ausencias en demo.
+  - Evidencia: `docs/research/memoria_20261231/EXPLORACION.md`, `docs/research/memoria_20261231/PAGOS43.csv`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas

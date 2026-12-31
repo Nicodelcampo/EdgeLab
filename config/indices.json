@@ -1,6 +1,7 @@
 {
  "_doc": "Generadores de índices y documentos derivados, en orden (los que leen a otros van después). Lo leen tools/indices.py y tools/cierre.py. Todo documento con «GENERADO por `python tools/X`» fuera de las carpetas fechadas de docs/research tiene que tener su generador acá (tests/test_indices.py).",
  "generadores": [
+  ["tools/parciales.py", "--write"],
   ["tools/reconstruir_kernels.py"],
   ["tools/canastas_vigentes.py", "--write"],
   ["tools/edges_probables.py", "--write"],
@@ -18,7 +19,7 @@
   ["tools/sincronizar_contexto_ia.py", "--write"],
   ["tools/docs_index.py", "--write"]
  ],
- "salidas": ["docs/research/ideas/BANCO_IDEAS.md", "docs/autopilot/AGENTES.md", "config/autopilot/TOPOLOGIA_AGENTES_DEBIAN.json",
+ "salidas": ["docs/research/PARCIALES.csv", "docs/research/ideas/BANCO_IDEAS.md", "docs/autopilot/AGENTES.md", "config/autopilot/TOPOLOGIA_AGENTES_DEBIAN.json",
   "tools/kaggle_areas/kernel_areas.py", "tools/kaggle_grilla/kernel_u1_indaga.py", "tools/kaggle_grilla/kernel_u1_cruzado.py", "tools/kaggle_grilla/kernel_luximb_grilla.py",
   "AGENTS.md", "CLAUDE.md", "GEMINI.md", "config/integridad/sellos.json", "docs/ESTADO_PRODUCCION.md", "docs/ESTADO_VIVO.md", "docs/HERRAMIENTAS.md",
   "docs/INDEX.csv", "docs/INDEX.md", "docs/MODULES.md", "docs/RECURSOS_EDGELAB.md", "docs/cartera/CANASTAS_VIGENTES.md", "docs/cartera/EDGES_PROBABLES.md",

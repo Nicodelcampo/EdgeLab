@@ -3,6 +3,7 @@
 > **North Star** `docs/NORTH_STAR.md` · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 > **Rama viva:** `foundation/f0b-compatibility-probe` (`git fetch` e integrar antes de `push`).
 > **Entre ramas:** leer [decisión y evidencia](docs/evidencia/README.md) y ejecutar `python tools/evidencia.py --remoto` al iniciar. Si hay faltantes, revisar y sincronizar según esa guía. Tras añadir informes al índice de Git, ejecutar `python tools/evidencia.py --write` y añadir `docs/evidencia/vigente.csv`.
+> **Antes de repetir una idea** ejecutar `python -m edgelab buscar "mercado mecanismo"`. Consultar los costos, cortes y descartes de [PARCIALES.csv](docs/research/PARCIALES.csv) y su [guía](docs/research/memoria_20261231/EXPLORACION.md). NO_REPETIR prevalece. Registrar también los resultados negativos en FACTORES y conservar la tabla completa de cada tanda.
 > **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
 > Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 

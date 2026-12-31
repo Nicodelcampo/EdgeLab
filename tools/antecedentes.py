@@ -219,6 +219,9 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
         fuente = (e.get("evidencia") or [""])[0]
         md += [f"- **{e['estado']}** `{e['id']}` {e.get('factor', e.get('resumen', ''))} — {e.get('efecto','')[:180]}",
                f"  Siguiente prueba — {e.get('siguiente','')[:180]} · `{fuente}`"]
+    from parciales import consultar
+    if parciales := consultar(ws, ROOT):
+        md += ["", "## Ventajas parciales y riesgos", ""] + parciales
     if fuentes := referencias_ramas(ws, ROOT):
         md += ["", "## Otras ramas en el catálogo local (histórico, verificar vigencia)", ""]
         md += [f"- [{f['ruta']}]({f['fuente']}) · {f['rama']}" for f in fuentes]

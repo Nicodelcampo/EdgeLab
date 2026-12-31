@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Tanda 43](../research/memoria_20261231/EXPLORACION.md) · [Inventario de efectos parciales](../research/PARCIALES.csv). Oro suma en días negativos del resto. ORB concentra riesgo. El pago variable y los faltantes pueden borrar la ventaja del yen. Sólo seguimiento en papel.
+
 [Tanda 42](../research/patas_y_binarias_20261231/EXPLORACION42.md) · [Registro de pruebas y controles](../research/patas_y_binarias_20261231/REGISTRO42.csv). Oro con cierre programado de 15:54 NY y ORB suma en DESC. La simulación de 90 ruedas sigue sin cubrir la evaluación. Contrastar en demo el plazo de cinco minutos del yen.
 
 [Tanda 41](../research/patas_y_binarias_20261231/EXPLORACION.md). Priorizar el aporte del oro en papel. Comparar en demo las liquidaciones de USD/JPY con el precio medio de referencia y separar OTC. Las binarias quedan fuera de la cuenta prop.

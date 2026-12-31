@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 151 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 153 | Palancas (`PALANCA_DE_DISENO`): 142
   - `F-YEN-DEMORA-42` (2026-12-31): USDJPY binarias en pago japonés de Tokio, sensibilidad a demora
+  - `F-USDJPY-PAGO-43` (2026-12-31): USDJPY Tokio 300 s y dependencia entre pago y acierto
   - `F-SWING-RUPTURA-NETA-39` (2026-12-31): Neutralización de largos swing por ruptura previa en MNQ
   - `F-SWING-ORB-40` (2026-12-31): ORB junto con ruptura y swing, reservando capacidad de restauración
   - `F-ORO-SWING-41` (2026-12-31): Oro de madrugada tras Shanghái junto a Espera38 y ruptura previa
-  - `F-ORO-ORB-42` (2026-12-31): Oro de Shanghái hasta 15:54 NY con ORB, ruptura y Espera38
-  - `F-LONDRES-GBP-42` (2026-12-31): GBPUSD reversión del fixing de Londres a fin de mes
+  - `F-ORO-ROJOS-43` (2026-12-31): Oro y riesgo compartido de ORB_NQ en Espera38
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
