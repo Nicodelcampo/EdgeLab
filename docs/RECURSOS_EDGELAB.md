@@ -49,6 +49,11 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 | `python -m edgelab nueva-campana --familia FAMILIA --idea IDEA [--n-pruebas N_PRUEBAS] camp_id` | Genera PREREGISTRO.md validado con antecedentes. |
 | `python -m edgelab bloquear --familia FAMILIA [--n-pruebas N_PRUEBAS] [--shard] camp_id` | Valida, commitea y registra pruebas (global o shard). |
 | `python -m edgelab auditar ruta` | Diagnóstico forense de episodios y Sharpe sobre CSV/JSON. |
+| `python -m edgelab colab-run [--session SESSION] [--out OUT] [--remote-out REMOTE_OUT] [--timeout TIMEOUT] [--high-mem] job` | Ejecuta un script Python en Colab con cloud_kit y cierre seguro. |
+| `python -m edgelab sync-kaggle-catalog [--write] [--simbolo SIMBOLO]` | Sincroniza config/kaggle_catalog.json con datasets privados vivos de Kaggle. |
+| `python -m edgelab cerrar-desc [--top TOP] [--write-md] [--json] carpeta` | Audita un RESULTADOS.json DESC: fugas A5, BH-FDR y meseta vecina. |
+| `python -m edgelab radar [--cuenta CUENTA] [--top TOP] [--json]` | Resume pistas vivas, familias saturadas y símbolos Kaggle sin explorar. |
+| `python -m edgelab techo-fx --simbolo SIMBOLO [--sesion SESION] [--dias-hold DIAS_HOLD] [--lado {1,-1}] [--tie {refund,loss}] [--empate-pct EMPATE_PCT] [--json]` | Guía previa de costo FX prop (swap asimétrico) y pBE de binarias. |
 | `python -m edgelab sueltos [--absorber ARCHIVO [ARCHIVO ...]] [--fuente FUENTE] [--fecha FECHA] [--gancho]` | Trabajo medido que no está en esta rama (otros worktrees, informes de agentes fuera del repo) y cómo traerlo. |
 | `python -m edgelab recursos [--json]` | Mapa vivo de SDK, datasets, condiciones y ejecutores. |
 | `python -m edgelab indexar-investigacion [--build] [--audit] [--query QUERY] [--limit LIMIT] [--kind KIND] [--json]` | Construye, audita o consulta el índice FTS5 local docs/research/research_index.sqlite (sin sellados). |

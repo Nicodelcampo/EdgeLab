@@ -21,6 +21,11 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `nueva-campana`         Consulta antecedentes y crea `PREREGISTRO.md` validado.
   - `bloquear`              Valida, commitea aislado y registra pruebas (global o `--shard`).
   - `auditar`               Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `colab-run`             Lanza un script en Colab con `cloud_kit` y cierre seguro.
+  - `sync-kaggle-catalog`   Actualiza `config/kaggle_catalog.json` con datasets privados vivos.
+  - `cerrar-desc`           Audita un `RESULTADOS.json` `DESC` (fugas A5, BH-FDR y meseta).
+  - `radar`                 Prioriza pistas vivas, familias saturadas y símbolos poco explorados.
+  - `techo-fx`              Guía previa de costo FX prop (swap asimétrico) y `pBE` de binarias.
   - `recursos`              Mapa vivo de SDK, datasets, condiciones y ejecutores.
 
 K68: excluye — el CLI no calcula retornos ni PnL sobre M1_nonadj_utc; sólo documenta la salida del subcomando m1-a-parquet.
@@ -181,6 +186,8 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
         n = r["tabla"].get(k.replace("contraida", "bruto_cero"))
         print(f"{'':26} con una sola evaluación: {e['p_una12']} ({z['p_una12']})" + (f"; si la señal no vale nada: {n['p_retiro12']}, con una sola {n['p_una12']}, neto {n['neto12']}" if n else ""))
     print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
+    if gp := r.get("guia_prop"):
+        print(f"GUIA PROP ({gp['veredicto_guia']}, Sharpe 1x={gp['sharpe_1x']:.3f}): {gp['nota_guia']}")
     return 0
 
 
@@ -453,6 +460,38 @@ def construir_parser() -> argparse.ArgumentParser:
     p_aud = sub.add_parser("auditar", help="Diagnóstico forense de episodios y Sharpe sobre CSV/JSON.")
     p_aud.add_argument("ruta")
 
+    p_col = sub.add_parser("colab-run", help="Ejecuta un script Python en Colab con cloud_kit y cierre seguro.")
+    p_col.add_argument("job")
+    p_col.add_argument("--session", default="edgelab-job")
+    p_col.add_argument("--out")
+    p_col.add_argument("--remote-out", default="/content/resultados.json")
+    p_col.add_argument("--timeout", type=int, default=1200)
+    p_col.add_argument("--high-mem", action="store_true")
+
+    p_kcat = sub.add_parser("sync-kaggle-catalog", help="Sincroniza config/kaggle_catalog.json con datasets privados vivos de Kaggle.")
+    p_kcat.add_argument("--write", action="store_true")
+    p_kcat.add_argument("--simbolo", help="Consulta únicamente las fuentes autorizadas de este símbolo.")
+
+    p_cd = sub.add_parser("cerrar-desc", help="Audita un RESULTADOS.json DESC: fugas A5, BH-FDR y meseta vecina.")
+    p_cd.add_argument("carpeta")
+    p_cd.add_argument("--top", type=int, default=10)
+    p_cd.add_argument("--write-md", action="store_true")
+    p_cd.add_argument("--json", action="store_true")
+
+    p_rad = sub.add_parser("radar", help="Resume pistas vivas, familias saturadas y símbolos Kaggle sin explorar.")
+    p_rad.add_argument("--cuenta", help="Prioriza por texto de cuenta/familia (p. ej. fx, prop, binarias, swing).")
+    p_rad.add_argument("--top", type=int, default=8)
+    p_rad.add_argument("--json", action="store_true")
+
+    p_tfx = sub.add_parser("techo-fx", help="Guía previa de costo FX prop (swap asimétrico) y pBE de binarias.")
+    p_tfx.add_argument("--simbolo", required=True)
+    p_tfx.add_argument("--sesion", default="solape_ldn_ny")
+    p_tfx.add_argument("--dias-hold", type=float, default=0.0)
+    p_tfx.add_argument("--lado", type=int, default=1, choices=[1, -1])
+    p_tfx.add_argument("--tie", default="refund", choices=["refund", "loss"])
+    p_tfx.add_argument("--empate-pct", type=float, default=0.0)
+    p_tfx.add_argument("--json", action="store_true")
+
     p_su = sub.add_parser("sueltos", help="Trabajo medido que no está en esta rama (otros worktrees, informes de agentes fuera del repo) y cómo traerlo.")
     p_su.add_argument("--absorber", nargs="+", metavar="ARCHIVO", help="Copia estos informes y lo que citan a docs/research/externo_<fuente>_<fecha>/ con su sha256.")
     p_su.add_argument("--fuente", default="antigravity"); p_su.add_argument("--fecha", help="AAAA-MM-DD (hoy por defecto)")
@@ -538,6 +577,40 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_bloquear(args.camp_id, args.familia, args.n_pruebas, shard=args.shard)
     if args.cmd == "auditar":
         return cmd_auditar(args.ruta)
+    if args.cmd == "colab-run":
+        cr_args = ["tools/colab_runner.py", args.job, "--session", args.session, "--remote-out", args.remote_out, "--timeout", str(args.timeout)]
+        if args.out:
+            cr_args += ["--out", args.out]
+        if args.high_mem:
+            cr_args.append("--high-mem")
+        return _correr(*cr_args)[0]
+    if args.cmd == "sync-kaggle-catalog":
+        from edgelab.research import kaggle_catalog as KC
+        if args.simbolo:
+            print(json.dumps(KC.consultar_simbolo(args.simbolo, ROOT), indent=2, ensure_ascii=False))
+            return 0
+        cat = KC.sincronizar_catalogo(write=args.write, root=ROOT)
+        print(f"Catálogo Kaggle: {cat['total_datasets_kaggle']} datasets vivos, {len(cat['simbolos'])} símbolos" + (f" -> {KC.CATALOG_PATH}" if args.write else ""))
+        return 0
+    if args.cmd == "cerrar-desc":
+        from edgelab.research import cerrar_desc as CD
+        rep = CD.analizar_carpeta_desc(args.carpeta, top=args.top, root=ROOT)
+        md = CD.formatear_markdown(rep)
+        if args.write_md:
+            p_dir = Path(args.carpeta) if Path(args.carpeta).is_absolute() else (ROOT / "docs" / "research" / args.carpeta)
+            (p_dir / "AUDITORIA_DESC_AUTO.md").write_text(md, encoding="utf-8", newline="\n")
+        print(json.dumps(rep, indent=2, ensure_ascii=False) if args.json else md)
+        return 1 if rep["alertas_fuga"] else 0
+    if args.cmd == "radar":
+        from edgelab.research import radar as RD
+        rad = RD.construir_radar(cuenta=args.cuenta, top=args.top, root=ROOT)
+        print(json.dumps(rad, indent=2, ensure_ascii=False) if args.json else RD.formatear_radar(rad))
+        return 0
+    if args.cmd == "techo-fx":
+        from edgelab.research import techo_fx as TFX
+        info = TFX.calcular_techo_fx(args.simbolo, sesion=args.sesion, dias_hold=args.dias_hold, lado=args.lado, tie=args.tie, empate_pct=args.empate_pct, root=ROOT)
+        print(json.dumps(info, indent=2, ensure_ascii=False) if args.json else TFX.formatear_techo_fx(info))
+        return 0
     if args.cmd == "indexar-investigacion":
         from edgelab.research import research_index as RI
 

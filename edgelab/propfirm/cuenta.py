@@ -99,5 +99,15 @@ def evaluar(neto, minimo, nombres: list[str], *, vols=(0.06, 0.08, 0.10, 0.12, 0
                 x = correr((p - (1 - f) * mu) * k, np.minimum(lo - (1 - f) * mu, 0.0) * k, cat[n], caminos=caminos, dias=2 * dias_anio, costo_plano=costo_plano_1x * k)
                 T[f"{n}|vol{round(v * 100)}|{medio}"] = resumir(x, dias_anio)
     el = max((k for k in T if k.endswith("|contraida")), key=lambda k: T[k]["neto12"]); e, z = T[el], T[el.replace("contraida", "cero")]
-    return dict(dias=len(p), vol_anual_1x=round(sd, 4), minimo_intradia=minimo is not None, elegido=el,
-                apta=bool(e["p_retiro12"] >= 0.5 and e["neto12"] > max(0, z["neto12"])), tabla=T)
+    apta = bool(e["p_retiro12"] >= 0.5 and e["neto12"] > max(0, z["neto12"]))
+    rentable_propia = bool(mu > 0.0)
+    sharpe_1x = round(float(mu * dias_anio / sd), 3) if sd > 0 else 0.0
+    if apta:
+        v_guia, nota_guia = "APTA_PROP", "Guía positiva para este plan prop; igual validar ejecución y costos reales."
+    elif rentable_propia:
+        v_guia = "RENTABLE_NO_DESCARTAR"
+        nota_guia = "No encaja en esta simulación prop específica, pero TIENE ventaja neta positiva: NO descartar (evaluar capital propio, cartera u otro plan prop)."
+    else:
+        v_guia, nota_guia = "SIN_VENTAJA_NETA", "Media neta <= 0 en esta serie; revisar costos, ejecución o descartar."
+    return dict(dias=len(p), vol_anual_1x=round(sd, 4), minimo_intradia=minimo is not None, elegido=el, apta=apta,
+                guia_prop=dict(es_guia=True, rentable_propia=rentable_propia, sharpe_1x=sharpe_1x, veredicto_guia=v_guia, nota_guia=nota_guia), tabla=T)
