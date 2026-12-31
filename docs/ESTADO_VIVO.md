@@ -23,17 +23,18 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 148 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 151 | Palancas (`PALANCA_DE_DISENO`): 142
+  - `F-YEN-DEMORA-42` (2026-12-31): USDJPY binarias en pago japonés de Tokio, sensibilidad a demora
   - `F-SWING-RUPTURA-NETA-39` (2026-12-31): Neutralización de largos swing por ruptura previa en MNQ
   - `F-SWING-ORB-40` (2026-12-31): ORB junto con ruptura y swing, reservando capacidad de restauración
   - `F-ORO-SWING-41` (2026-12-31): Oro de madrugada tras Shanghái junto a Espera38 y ruptura previa
-  - `F-FIX-YEN-TICKS` (2026-12-31): USDJPY binarias en el fixing de Tokio, días de pago japoneses
-  - `F-SWING-LIMITE-ESPERA-38` (2026-12-30): Orden limitada a cuarto de rango y espera ante venta nocturna y diurna en IBS
-  - `F-PRIMA-NOCHE-TRANSFERENCIA-35` (2026-12-30): Prima nocturna positiva para mínimos de siete e IBS extremo
+  - `F-ORO-ORB-42` (2026-12-31): Oro de Shanghái hasta 15:54 NY con ORB, ruptura y Espera38
+  - `F-LONDRES-GBP-42` (2026-12-31): GBPUSD reversión del fixing de Londres a fin de mes
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (366 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (367 vigentes en FACTORES.jsonl)
+- `F-ORO-TOPE-42` (2026-12-31): Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55
 - `F-VOTOS-LOCALES-Y-ABSORCION-17` (2026-12-29): Unanimidad de presión, precio y volumen débiles o absorción en extremo
 - `F-VACIO-APOYO-EXTERNO-26` (2026-12-29): Usar presión M1 del índice vecino para anticipar cruce de vacíos
 - `F-TREINTA-MEJORES-BAJO-EL-AZAR-NO-SOBREVIVEN` (2026-12-29): Rescatar en grupo las mejores reglas que no superan el azar de su búsqueda
@@ -59,7 +60,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-FUERZA-RELATIVA-NOCTURNA-INDICES-NO` (2026-12-28): Comprar de noche o de día el índice que viene ganando y vender el otro; quinc…
 - `F-FLUJOS-CON-MOTIVO-PREVIO-NO` (2026-12-28): Fondos de tendencia que pierden juntos, pedido de garantía al día siguiente,…
 - `F-ESTADOS-DEL-DIA-SE-SUMAN-NO-SE-POTENCIAN` (2026-12-28): Pares de estados del cerebro (`sinapsis`) que se potencien
-- Ver lista completa `NO_REPETIR` (366) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (367) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

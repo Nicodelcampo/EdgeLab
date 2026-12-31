@@ -41,7 +41,7 @@ def admitir(q,s):
     return q.loc[ids]
 
 
-def pico(s,x,a):
+def exposicion(s,x,a):
     # Contar exposición neta por mercado. La pata corta NQ puede neutralizar al swing.
     cambios=[]
     for g,i,j,signo in [
@@ -51,7 +51,11 @@ def pico(s,x,a):
         for reloj,lado in [(i,signo),(j,-signo)]:
             cambios.append(pd.DataFrame(dict(t=pd.to_datetime(reloj).to_numpy(),m=g.mercado.to_numpy(),q=lado)))
     posiciones=pd.concat(cambios).groupby(["t","m"]).q.sum().unstack(fill_value=0).sort_index().cumsum()
-    return posiciones.abs().sum(axis=1).max()
+    return posiciones.abs().sum(axis=1)
+
+
+def pico(s,x,a):
+    return exposicion(s,x,a).max()
 
 
 def cuenta_oro(s,x,a,pnl,ref):

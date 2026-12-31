@@ -4,6 +4,8 @@
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
 **Corte:** 2026-12-31
 
+**Tanda 42.** Se registraron las pruebas y controles de ambas tandas en `docs/research/patas_y_binarias_20261231/REGISTRO42.csv`. La base 37 con oro original excede cuatro contratos. La salida a las 15:54 NY conserva el aporte del oro junto a ORB en ambas bases. Sólo seguimiento en papel. El yen a cinco minutos sigue condicionado al pago y la demora efectivos. Ver `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`.
+
 **Tanda 41.** El oro tras el cierre de Shanghái suma al swing en DESC con correlación diaria cercana a cero. El tamaño original sigue sin retiros positivos simulados a 90 ruedas. Estudio aparte de USD/JPY a plazo fijo y protocolo de comparación en demo en `docs/research/patas_y_binarias_20261231/EXPLORACION.md`.
 
 **Rama de evidencia unificada (2026-12-31).** En DESC, agregar ORB a Espera38 y ruptura previa subió el neto y también la caída máxima. A 90 sesiones, todas las escalas ensayadas dieron caja media negativa bajo estrés. Se mantiene en investigación, sin comprar evaluación ni abrir REP o HOLDOUT para esta combinación. Ver `docs/research/regimen_nocturno_20261230/SWING40.md`.

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (148)
+## PISTA_VIVA (151)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -29,6 +29,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GC con costes MGC y swing de índices
   - Siguiente: Verificar fills MGC y contribución bajo estrés en papel. No presentar como cobertura ni comprar evaluación.
   - Evidencia: `docs/research/patas_y_binarias_20261231/CANASTA.md`, `docs/research/patas_y_binarias_20261231/APORTE41.csv`, `docs/research/patas_y_binarias_20261231/RETIROS41.csv`
+- **Oro de Shanghái hasta 15:54 NY con ORB, ruptura y Espera38** (`F-ORO-ORB-42`, 2026-12-31, codex)
+  - Efecto: 198 operaciones de oro. Aporte neto USD 11.259. Caída M1 de 4.867 a 4.500. FTMO Swing a 90 ruedas sin retiros positivos en 10.000 caminos.
+  - Dónde: GC con fricción MGC y Nasdaq, 46 meses DESC
+  - Siguiente: Seguir ejecuciones en papel con tope neto. No comprar evaluación.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`, `docs/research/patas_y_binarias_20261231/CONJUNTO42.csv`, `docs/research/patas_y_binarias_20261231/RETIROS42.csv`
+- **GBPUSD reversión del fixing de Londres a fin de mes** (`F-LONDRES-GBP-42`, 2026-12-31, codex)
+  - Efecto: 37 fechas con las tres demoras. Al 70 % y empate perdido, expectativa +25,6 % uniforme, +19,5 % peor demora. EURUSD −0,5 % uniforme.
+  - Dónde: Ticks spot, sólo DESC con filtro japonés heredado
+  - Siguiente: Contrastar calendario de Reino Unido y precios de demo, sin tratar los dos pares como independientes.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`, `docs/research/patas_y_binarias_20261231/DEMORAS42.csv`, `docs/research/patas_y_binarias_20261231/EUROPA41.csv`
+- **USDJPY binarias en pago japonés de Tokio, sensibilidad a demora** (`F-YEN-DEMORA-42`, 2026-12-31, codex)
+  - Efecto: Al 70 % con empate perdido, PUT a 300 s en 406 fechas da +9,70 % uniforme y −0,76 % peor demora. A 5 s cae a −44,15 % en peor demora.
+  - Dónde: Dukascopy spot, DESC, 1, 2 y 5 segundos de demora
+  - Siguiente: Registrar pagos y tiempos de cada ticket en demo antes de considerar ejecución.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`, `docs/research/patas_y_binarias_20261231/DEMORAS42.csv`, `docs/research/patas_y_binarias_20261231/BINARIAS41.csv`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas
@@ -2180,10 +2195,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (366)
+## NO_REPETIR (367)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55** (`F-ORO-TOPE-42`, 2026-12-31, codex)
+  - Efecto: Cuatro fechas con cinco contratos netos frente al tope de cuatro, tanto con ORB como sin ORB.
+  - Dónde: Base 37 original con ORO_MADRUGADA
+  - Siguiente: Reservar futuras altas o cerrar oro antes de que entren.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION42.md`, `docs/research/patas_y_binarias_20261231/EXCESOS42.csv`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC
@@ -4015,10 +4035,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (31)
+## SIN_FACTOR (32)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **ENERGIA_AL_REVES sobre CL como complemento de Espera38 y ruptura** (`F-PETROLEO-41`, 2026-12-31, codex)
+  - Efecto: 69 entradas. Aporte −USD 1.057. Ambos tramos negativos. Fed y BCE positivos pero dependientes de pocas fechas.
+  - Dónde: Canasta swing en DESC, precios CL con costos MCL
+  - Siguiente: No incorporar petróleo con la regla probada. Conservar Fed y BCE fuera hasta contar con más operaciones.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/CANASTA.md`, `docs/research/patas_y_binarias_20261231/APORTE41.csv`
 - **Banda de ruido pública en fondos de canasta; mineras de oro como la más separada del Nasdaq** (`F-TENDENCIA-DEL-DIA-ES-DE-LA-CANASTA`, 2026-12-29, amplitud_gigantes_20261229)
   - Efecto: 20 canastas: bruto +0,0133 rangos (t 4,3) contra 0,030 de costo. Mineras de oro +0,029 (t 4,0; azar de 20: 2,7), 16 de 19 años, relación con QQQ 0,02; al costo de hoy neto +0,012, Sharpe 0,5
   - Dónde: GDX y GDXJ, DESC 2009-2026
