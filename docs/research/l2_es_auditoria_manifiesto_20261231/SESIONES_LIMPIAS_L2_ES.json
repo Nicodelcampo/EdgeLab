@@ -1,0 +1,866 @@
+{
+  "generado_utc": "2026-12-31T19:39:12.533123+00:00",
+  "alcance": "QA TECNICO ESTRICTO \u2014 CERO retornos, CERO PnL, CERO etiquetas",
+  "elapsed_s": 679.9,
+  "blocker_1_payload_sha256": {
+    "total_manifest_files": 708,
+    "aggregates_sha256": {
+      "checked": 177,
+      "matched": 177,
+      "failed": 0,
+      "failed_sample": []
+    },
+    "conversion_manifests_sha256": {
+      "checked": 6,
+      "matched": 6,
+      "failed": 0,
+      "failed_sample": []
+    },
+    "l2_depth_sha256_stratified": {
+      "checked": 4,
+      "matched": 4,
+      "failed": 0,
+      "failed_sample": []
+    },
+    "l1_quotes_sha256_stratified": {
+      "checked": 4,
+      "matched": 4,
+      "failed": 0,
+      "failed_sample": []
+    },
+    "sample_schemas": {
+      "l2_depth": {
+        "sample_file": "data/ES_09-26/l2_depth/20260628.parquet",
+        "num_rows": 1475329,
+        "columns": {
+          "side": "int8",
+          "operation": "int8",
+          "level": "int8",
+          "size": "int32",
+          "source_row": "int64",
+          "ts_us": "int64",
+          "price_tick": "int32"
+        }
+      },
+      "l1_quotes": {
+        "sample_file": "data/ES_09-26/l1_quotes/20260628.parquet",
+        "num_rows": 1177490,
+        "columns": {
+          "side": "int8",
+          "size": "int32",
+          "source_row": "int64",
+          "ts_us": "int64",
+          "price_tick": "int32"
+        }
+      },
+      "aggregate_npz": {
+        "sample_file": "aggregates/ES_09-26/20260628.npz",
+        "meta": "{\"schema\": \"L2_FAST_BOOK_V1\", \"source_l2\": \"20260628.parquet\", \"l2_events\": 1475329, \"snapshots\": 21230, \"snap_seconds\": 1, \"status\": \"PASS\", \"abstain_row\": null, \"edge_resync\": 1, \"crossed_events\": 951, \"crossed_ratio\": 0.0006446019836931288, \"trades_cells\": 21480, \"seconds\": 1.4}",
+        "keys": {
+          "meta": {
+            "shape": [],
+            "dtype": "<U282"
+          },
+          "bucket": {
+            "shape": [
+              21230
+            ],
+            "dtype": "int64"
+          },
+          "n": {
+            "shape": [
+              21230,
+              2
+            ],
+            "dtype": "int16"
+          },
+          "tick": {
+            "shape": [
+              21230,
+              2,
+              11
+            ],
+            "dtype": "int32"
+          },
+          "size": {
+            "shape": [
+              21230,
+              2,
+              11
+            ],
+            "dtype": "int32"
+          },
+          "tr_bucket": {
+            "shape": [
+              21480
+            ],
+            "dtype": "int64"
+          },
+          "tr_tick": {
+            "shape": [
+              21480
+            ],
+            "dtype": "int64"
+          },
+          "tr_vol": {
+            "shape": [
+              21480
+            ],
+            "dtype": "int64"
+          },
+          "tr_cnt": {
+            "shape": [
+              21480
+            ],
+            "dtype": "int64"
+          }
+        }
+      }
+    }
+  },
+  "blocker_2_p84_clock_shift": {
+    "median_corr0_art_as_utc": 1.0,
+    "median_corr0_raw_utc": 0.0614,
+    "n_shifted_detected": 9,
+    "shifted_sessions": [
+      {
+        "contract": "ES_09-26",
+        "date": "20260913",
+        "lag_art_min": -310,
+        "corr0_art": 0.1342,
+        "corr_best_art": 0.6723,
+        "corr0_utc": -0.0495
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260629",
+        "lag_art_min": -344,
+        "corr0_art": 0.3569,
+        "corr_best_art": 0.5596,
+        "corr0_utc": -0.0022
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260707",
+        "lag_art_min": -100,
+        "corr0_art": 0.0917,
+        "corr_best_art": 0.6284,
+        "corr0_utc": 0.0114
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260727",
+        "lag_art_min": -214,
+        "corr0_art": 0.3081,
+        "corr_best_art": 0.5309,
+        "corr0_utc": 0.0469
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260803",
+        "lag_art_min": -269,
+        "corr0_art": 0.2435,
+        "corr_best_art": 0.4568,
+        "corr0_utc": 0.0169
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260811",
+        "lag_art_min": -254,
+        "corr0_art": 0.1966,
+        "corr_best_art": 0.5233,
+        "corr0_utc": 0.0262
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260814",
+        "lag_art_min": -69,
+        "corr0_art": 0.1411,
+        "corr_best_art": 0.354,
+        "corr0_utc": 0.1203
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260817",
+        "lag_art_min": -359,
+        "corr0_art": 0.1885,
+        "corr_best_art": 0.6477,
+        "corr0_utc": -0.0126
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260824",
+        "lag_art_min": -269,
+        "corr0_art": 0.2396,
+        "corr_best_art": 0.6799,
+        "corr0_utc": 0.0102
+      }
+    ]
+  },
+  "blocker_3_flagged_and_corrupt": {
+    "known_flagged_confirmed": [
+      {
+        "contract": "ES_09-26",
+        "date": "20260811",
+        "status": "ABSTAIN_CROSSED_BOOK",
+        "pre_tick_holdout": true,
+        "n_snaps": 31635,
+        "n_valid_top": 31635,
+        "l2_events": 2264423,
+        "crossed_ratio": 0.999988,
+        "non_mono": false,
+        "n_neg_sz": 0,
+        "lag_art_min": 4,
+        "corr0_art": 0.4505,
+        "corr_best_art": 0.8939,
+        "corr0_utc": 0.0836,
+        "known_flagged": true,
+        "p84_shifted": false,
+        "extra_corrupt": false,
+        "snaps_0930_1130_ny": 0,
+        "snaps_1550_1600_ny": 600
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260717",
+        "status": "ABSTAIN_INVALID_LEVEL",
+        "pre_tick_holdout": true,
+        "n_snaps": 7,
+        "n_valid_top": 7,
+        "l2_events": 2165256,
+        "crossed_ratio": 0.0,
+        "non_mono": false,
+        "n_neg_sz": 0,
+        "lag_art_min": null,
+        "corr0_art": null,
+        "corr_best_art": null,
+        "corr0_utc": null,
+        "known_flagged": true,
+        "p84_shifted": false,
+        "extra_corrupt": false,
+        "snaps_0930_1130_ny": 0,
+        "snaps_1550_1600_ny": 0
+      },
+      {
+        "contract": "ES_12-26",
+        "date": "20260811",
+        "status": "ABSTAIN_CROSSED_BOOK",
+        "pre_tick_holdout": true,
+        "n_snaps": 20679,
+        "n_valid_top": 20679,
+        "l2_events": 265150,
+        "crossed_ratio": 0.994697,
+        "non_mono": false,
+        "n_neg_sz": 0,
+        "lag_art_min": -254,
+        "corr0_art": 0.1966,
+        "corr_best_art": 0.5233,
+        "corr0_utc": 0.0262,
+        "known_flagged": true,
+        "p84_shifted": true,
+        "extra_corrupt": false,
+        "snaps_0930_1130_ny": 0,
+        "snaps_1550_1600_ny": 567
+      }
+    ],
+    "n_extra_weekday_corrupt": 0,
+    "extra_weekday_corrupt": []
+  },
+  "blocker_4_contract_overlap_and_boundary": {
+    "total_session_entries": 177,
+    "unique_dates": 102,
+    "overlap_dates_count": 75,
+    "date_min": "20260628",
+    "date_max": "20261014",
+    "causal_switch_date_es09_to_es12": "20260808",
+    "clean_weekday_sessions_le_20260930": 64,
+    "clean_weekday_sessions_ge_20261001": 10
+  },
+  "deeplob_feasibility_metrics": {
+    "clean_sessions_le_20260930": 64,
+    "total_l2_events_clean_pre_oct": 474843956,
+    "total_1s_snapshots_clean_pre_oct": 4483162,
+    "snaps_0930_1130_ny_pre_oct": 458717,
+    "snaps_1550_1600_ny_pre_oct": 37025,
+    "tensor_100x40_f32_full_gb": 66.8,
+    "tensor_100x40_f32_0930_1130_gb": 6.84
+  },
+  "clean_session_list_le_20260930": [
+    {
+      "date": "20260629",
+      "contract": "ES_09-26",
+      "n_snaps": 81181,
+      "l2_events": 11550519,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260630",
+      "contract": "ES_09-26",
+      "n_snaps": 81036,
+      "l2_events": 9159033,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260701",
+      "contract": "ES_09-26",
+      "n_snaps": 80458,
+      "l2_events": 10132429,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260702",
+      "contract": "ES_09-26",
+      "n_snaps": 80745,
+      "l2_events": 15406666,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260703",
+      "contract": "ES_09-26",
+      "n_snaps": 42816,
+      "l2_events": 1107117,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 6962
+    },
+    {
+      "date": "20260706",
+      "contract": "ES_09-26",
+      "n_snaps": 80175,
+      "l2_events": 7709150,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260707",
+      "contract": "ES_09-26",
+      "n_snaps": 80943,
+      "l2_events": 10106851,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260708",
+      "contract": "ES_09-26",
+      "n_snaps": 81317,
+      "l2_events": 12993195,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260709",
+      "contract": "ES_09-26",
+      "n_snaps": 80440,
+      "l2_events": 8256085,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260710",
+      "contract": "ES_09-26",
+      "n_snaps": 59583,
+      "l2_events": 6709063,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260713",
+      "contract": "ES_09-26",
+      "n_snaps": 78951,
+      "l2_events": 11096478,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260714",
+      "contract": "ES_09-26",
+      "n_snaps": 80122,
+      "l2_events": 9809646,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260715",
+      "contract": "ES_09-26",
+      "n_snaps": 79319,
+      "l2_events": 10063555,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260716",
+      "contract": "ES_09-26",
+      "n_snaps": 80850,
+      "l2_events": 10652693,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260717",
+      "contract": "ES_09-26",
+      "n_snaps": 60968,
+      "l2_events": 12950022,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260720",
+      "contract": "ES_09-26",
+      "n_snaps": 80885,
+      "l2_events": 10526928,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260721",
+      "contract": "ES_09-26",
+      "n_snaps": 80065,
+      "l2_events": 6947779,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260722",
+      "contract": "ES_09-26",
+      "n_snaps": 81732,
+      "l2_events": 8024563,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260723",
+      "contract": "ES_09-26",
+      "n_snaps": 81345,
+      "l2_events": 13665289,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260724",
+      "contract": "ES_09-26",
+      "n_snaps": 60724,
+      "l2_events": 11137631,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260727",
+      "contract": "ES_09-26",
+      "n_snaps": 80724,
+      "l2_events": 13514541,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260728",
+      "contract": "ES_09-26",
+      "n_snaps": 82278,
+      "l2_events": 12244172,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260729",
+      "contract": "ES_09-26",
+      "n_snaps": 82528,
+      "l2_events": 17979407,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260730",
+      "contract": "ES_09-26",
+      "n_snaps": 82068,
+      "l2_events": 12743709,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260731",
+      "contract": "ES_09-26",
+      "n_snaps": 60622,
+      "l2_events": 13405619,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260803",
+      "contract": "ES_09-26",
+      "n_snaps": 80068,
+      "l2_events": 8471945,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260804",
+      "contract": "ES_09-26",
+      "n_snaps": 80610,
+      "l2_events": 9129677,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260805",
+      "contract": "ES_09-26",
+      "n_snaps": 80356,
+      "l2_events": 11103846,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260806",
+      "contract": "ES_09-26",
+      "n_snaps": 80120,
+      "l2_events": 11400139,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260807",
+      "contract": "ES_09-26",
+      "n_snaps": 59564,
+      "l2_events": 9126833,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260810",
+      "contract": "ES_12-26",
+      "n_snaps": 54518,
+      "l2_events": 1018405,
+      "lag_art_min": 323,
+      "corr0_art": 0.1834,
+      "snaps_0930_1130": 7130
+    },
+    {
+      "date": "20260812",
+      "contract": "ES_12-26",
+      "n_snaps": 49103,
+      "l2_events": 822499,
+      "lag_art_min": -222,
+      "corr0_art": 0.1172,
+      "snaps_0930_1130": 7138
+    },
+    {
+      "date": "20260813",
+      "contract": "ES_12-26",
+      "n_snaps": 49291,
+      "l2_events": 761954,
+      "lag_art_min": -318,
+      "corr0_art": 0.316,
+      "snaps_0930_1130": 7133
+    },
+    {
+      "date": "20260818",
+      "contract": "ES_12-26",
+      "n_snaps": 61070,
+      "l2_events": 925752,
+      "lag_art_min": 0,
+      "corr0_art": 0.3377,
+      "snaps_0930_1130": 7161
+    },
+    {
+      "date": "20260819",
+      "contract": "ES_12-26",
+      "n_snaps": 60931,
+      "l2_events": 1118884,
+      "lag_art_min": 0,
+      "corr0_art": 0.4227,
+      "snaps_0930_1130": 7173
+    },
+    {
+      "date": "20260820",
+      "contract": "ES_12-26",
+      "n_snaps": 61424,
+      "l2_events": 1151373,
+      "lag_art_min": 0,
+      "corr0_art": 0.4539,
+      "snaps_0930_1130": 7194
+    },
+    {
+      "date": "20260821",
+      "contract": "ES_12-26",
+      "n_snaps": 43149,
+      "l2_events": 701347,
+      "lag_art_min": 0,
+      "corr0_art": 0.4138,
+      "snaps_0930_1130": 7127
+    },
+    {
+      "date": "20260825",
+      "contract": "ES_12-26",
+      "n_snaps": 58352,
+      "l2_events": 814863,
+      "lag_art_min": -4,
+      "corr0_art": 0.3216,
+      "snaps_0930_1130": 7117
+    },
+    {
+      "date": "20260826",
+      "contract": "ES_12-26",
+      "n_snaps": 60592,
+      "l2_events": 845293,
+      "lag_art_min": 0,
+      "corr0_art": 0.3842,
+      "snaps_0930_1130": 7031
+    },
+    {
+      "date": "20260827",
+      "contract": "ES_12-26",
+      "n_snaps": 59071,
+      "l2_events": 980160,
+      "lag_art_min": -262,
+      "corr0_art": 0.4192,
+      "snaps_0930_1130": 7133
+    },
+    {
+      "date": "20260828",
+      "contract": "ES_12-26",
+      "n_snaps": 43919,
+      "l2_events": 1210471,
+      "lag_art_min": 0,
+      "corr0_art": 0.5186,
+      "snaps_0930_1130": 7146
+    },
+    {
+      "date": "20260831",
+      "contract": "ES_12-26",
+      "n_snaps": 56652,
+      "l2_events": 931494,
+      "lag_art_min": 0,
+      "corr0_art": 0.6388,
+      "snaps_0930_1130": 7155
+    },
+    {
+      "date": "20260901",
+      "contract": "ES_12-26",
+      "n_snaps": 62780,
+      "l2_events": 1165584,
+      "lag_art_min": 1,
+      "corr0_art": 0.4686,
+      "snaps_0930_1130": 7140
+    },
+    {
+      "date": "20260902",
+      "contract": "ES_12-26",
+      "n_snaps": 62222,
+      "l2_events": 1228803,
+      "lag_art_min": 0,
+      "corr0_art": 0.5265,
+      "snaps_0930_1130": 7184
+    },
+    {
+      "date": "20260903",
+      "contract": "ES_12-26",
+      "n_snaps": 58548,
+      "l2_events": 1272459,
+      "lag_art_min": 0,
+      "corr0_art": 0.4929,
+      "snaps_0930_1130": 7181
+    },
+    {
+      "date": "20260904",
+      "contract": "ES_12-26",
+      "n_snaps": 45466,
+      "l2_events": 1117702,
+      "lag_art_min": 0,
+      "corr0_art": 0.6283,
+      "snaps_0930_1130": 7191
+    },
+    {
+      "date": "20260907",
+      "contract": "ES_12-26",
+      "n_snaps": 48051,
+      "l2_events": 586593,
+      "lag_art_min": 0,
+      "corr0_art": 0.5367,
+      "snaps_0930_1130": 6226
+    },
+    {
+      "date": "20260908",
+      "contract": "ES_12-26",
+      "n_snaps": 67892,
+      "l2_events": 2305463,
+      "lag_art_min": 0,
+      "corr0_art": 0.5569,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260909",
+      "contract": "ES_12-26",
+      "n_snaps": 69966,
+      "l2_events": 1898993,
+      "lag_art_min": 0,
+      "corr0_art": 0.653,
+      "snaps_0930_1130": 7196
+    },
+    {
+      "date": "20260910",
+      "contract": "ES_12-26",
+      "n_snaps": 76430,
+      "l2_events": 4610206,
+      "lag_art_min": 0,
+      "corr0_art": 0.9153,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260911",
+      "contract": "ES_12-26",
+      "n_snaps": 58175,
+      "l2_events": 5879954,
+      "lag_art_min": 0,
+      "corr0_art": 0.9473,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260914",
+      "contract": "ES_12-26",
+      "n_snaps": 78615,
+      "l2_events": 8899895,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260915",
+      "contract": "ES_12-26",
+      "n_snaps": 79551,
+      "l2_events": 8735782,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7199
+    },
+    {
+      "date": "20260916",
+      "contract": "ES_12-26",
+      "n_snaps": 80626,
+      "l2_events": 11127150,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260917",
+      "contract": "ES_12-26",
+      "n_snaps": 78841,
+      "l2_events": 7938369,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260918",
+      "contract": "ES_12-26",
+      "n_snaps": 59955,
+      "l2_events": 7075019,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260921",
+      "contract": "ES_12-26",
+      "n_snaps": 77986,
+      "l2_events": 6312837,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260922",
+      "contract": "ES_12-26",
+      "n_snaps": 78661,
+      "l2_events": 7937963,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260923",
+      "contract": "ES_12-26",
+      "n_snaps": 78352,
+      "l2_events": 9435204,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260924",
+      "contract": "ES_12-26",
+      "n_snaps": 79649,
+      "l2_events": 12479358,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260925",
+      "contract": "ES_12-26",
+      "n_snaps": 60090,
+      "l2_events": 10983744,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260928",
+      "contract": "ES_12-26",
+      "n_snaps": 79604,
+      "l2_events": 12167419,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260929",
+      "contract": "ES_12-26",
+      "n_snaps": 80011,
+      "l2_events": 11266637,
+      "lag_art_min": 0,
+      "corr0_art": 1.0,
+      "snaps_0930_1130": 7200
+    },
+    {
+      "date": "20260930",
+      "contract": "ES_12-26",
+      "n_snaps": 81026,
+      "l2_events": 12011747,
+      "lag_art_min": 0,
+      "corr0_art": 0.9997,
+      "snaps_0930_1130": 7200
+    }
+  ]
+}

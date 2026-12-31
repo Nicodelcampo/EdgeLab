@@ -51,6 +51,10 @@
   {
    "fecha": "2026-12-30",
    "que": "2026-12-30: después de tres tandas sobre las poco trabajadas, Nico dio el sí a buscar reglas intradía nuevas en Russell, Dow y S&P con lo aprendido."
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Enfasis sistematico en EdgeLab en mapear y mitigar riesgos no considerados (brecha backtest-to-live): noticias atravesando stops/DLL/Stop-Market servidor en props, y gaps overnight/margin call IBKR/solapamiento equity/4 desastres cripto/fiscal-FX en cuenta capital propio  swing"
   }
  ],
  "lecturas_gastadas": [
@@ -95,14 +99,15 @@
   "CARRIL2",
   "MOTOR_V2 y mini-builder v2",
   "CRIPTO_COMBO y cripto taker 7 días",
-  "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)"
+  "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
+  "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)"
  ],
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Punto 3 FX cerrado (NO_REPETIR: rupturas H4/H1 FX pierden -6.9/-2.4 pb y filtros macro empeoran -11.9/-3.4 pb); corriendo Punto 4 (ordenes limite fill-through en ticks reales) en Colab",
-  "sigue": "Cerrar Punto 4 y entregar sintesis final de las 4 lineas Forex Props",
-  "tras_factor": "F-FX-RUPTURAS-REGIMEN-MACRO-NO"
+  "que": "Cerradas Prioridades 1A/1B (spreads CFD reales, STOP_RZ=0,40U, boletas y split 2 cuentas Lucid 50K), 2 (settlement CME causal 0/66), 3 (WMR_1600UK EOM HOLDOUT A5), 4 (L2 ES QA tecnico sin PnL, 64 sesiones limpias, DeepLOB vs compuertas livianas) y marco de riesgos no considerados (props +  capital propio swing)",
+  "sigue": "Confirmar limpieza local JForex EURGBP/GBPJPY (~15-20 GB); aplicar boletas 1A/1B con --estres-vivo y 100K swing con --estres-propio; decidir si abrir L2 DESC para compuertas livianas de spread/profundidad/OBI (research_allowed sigue false)",
+  "tras_factor": "F-RIESGOS-VIVO-ESTRES-EJECUCION"
  },
  "mejoras": [
   {
@@ -280,6 +285,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Confirmacion estructural de que FX moderno 2016-2026 revierte rupturas y excesos 20d"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md + cuenta.estres_ejecucion (--estres-vivo) + cuenta.estres_capital_propio (--estres-propio --capital 100000) con pruebas en tests/propfirm/test_cuenta.py e integracion en AGENTS/CLAUDE/GEMINI.md"
   }
  ],
  "carpetas_de_lectura": [

@@ -169,12 +169,20 @@ def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
     return 0
 
 
-def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool, bruto: str | None = None) -> int:
+def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool,
+               bruto: str | None = None, estres_vivo: bool = False, estres_propio: bool = False, capital: float = 100_000.0) -> int:
     from edgelab.propfirm import cuenta as CU
     cat = CU.planes(); nombres = planes or list(cat); malos = [n for n in nombres if n not in cat]
     if malos: raise SystemExit(f"plan desconocido {malos}; hay: {', '.join(cat)}")
     df = pd.read_csv(ruta if Path(ruta).is_absolute() else ROOT / ruta)
-    r = CU.evaluar(df[col], df[minimo] if minimo else None, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano, bruto=df[bruto] if bruto else None)
+    min_s = df[minimo] if minimo else None
+    r = CU.evaluar(df[col], min_s, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano, bruto=df[bruto] if bruto else None)
+    if estres_vivo:
+        plan_el, vol_el, _ = r["elegido"].split("|")
+        vol_num = float(vol_el.replace("vol", "")) / 100.0
+        r["estres_vivo"] = CU.estres_ejecucion(df[col], min_s, cat[plan_el], vol_anual=vol_num, dias_anio=dias_anio, costo_plano_1x=costo_plano)
+    if estres_propio:
+        r["estres_propio"] = CU.estres_capital_propio(df[col], min_s, capital=capital, dias_anio=dias_anio)
     if as_json: print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
     if not minimo: print("AVISO: sin mínimo del día; los límites diarios se miden al cierre y salen optimistas.")
     print(f"{r['dias']} días, vol anual 1x {r['vol_anual_1x']:.3f}. Por cuenta; media contraída a la mitad y, entre paréntesis, sin ventaja")
@@ -188,6 +196,16 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
     print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
     if gp := r.get("guia_prop"):
         print(f"GUIA PROP ({gp['veredicto_guia']}, Sharpe 1x={gp['sharpe_1x']:.3f}): {gp['nota_guia']}")
+    if ev := r.get("estres_vivo"):
+        print(f"\nESTRES VIVO PROP ({ev['veredicto_estres']}): peor_lo_base={ev['peor_lo_base']:.4f}, shock_2x={ev['peor_lo_shock_x2']:.4f} vs lim_dia={ev['limite_dia_prop']:.4f}, factor_seguro_2x={ev['factor_tamano_seguro_x2']:.3f}, DLL_broker_sug={ev['dll_broker_sugerido']:.4f}")
+        for nom, sc in ev["escenarios"].items():
+            print(f"  {nom:28} neto12={sc['neto12']:>8} P12={sc['p_retiro12']:.3f} evals24={sc['evals24']:.2f} retiros24={sc['retiros24']:.2f}")
+        print(f"  Nota: {ev['nota_estres']}")
+    if ep := r.get("estres_propio"):
+        print(f"\nESTRES CAPITAL PROPIO ${ep['capital']} ({ep['veredicto_propio']}): peor_dia_gap2.5x={ep['peor_dia_gap_x25_pct']:.4f}, factor_dd20={ep['factor_tamano_max_dd20']:.3f}, freno_mitad=-${ep['freno_mitad_usd']}, freno_pausa=-${ep['freno_pausa_usd']}")
+        for nom, sc in ep["escenarios"].items():
+            print(f"  {nom:28} neto24={sc['neto24_medio_usd']:>9} DD_med={sc['max_dd_mediano_pct']:.3f} DD_p95={sc['max_dd_p95_pct']:.3f} P(>15%)={sc['p_dd_gt_15']:.3f}")
+        print(f"  Nota: {ep['nota_propio']}")
     return 0
 
 
@@ -385,6 +403,9 @@ def construir_parser() -> argparse.ArgumentParser:
     p_cta.add_argument("--dias-anio", type=int, default=252)
     p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
     p_cta.add_argument("--bruto", help="columna antes de costos: agrega el caso de una señal que no vale nada")
+    p_cta.add_argument("--estres-vivo", action="store_true", help="estrés de ejecución prop: noticias que atraviesan stops (2×/3×), slippage y DLL sugerido")
+    p_cta.add_argument("--estres-propio", action="store_true", help="estrés de capital propio swing: gaps overnight, correlación/decaimiento y Cisne Negro")
+    p_cta.add_argument("--capital", type=float, default=100_000.0, help="capital propio en USD para --estres-propio (default 100000)")
     p_cta.add_argument("--json", action="store_true")
 
     p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
@@ -533,7 +554,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "cerrar":
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
-        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json, args.bruto)
+        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json, args.bruto,
+                          estres_vivo=args.estres_vivo, estres_propio=args.estres_propio, capital=args.capital)
     if args.cmd == "sueltos":
         return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":

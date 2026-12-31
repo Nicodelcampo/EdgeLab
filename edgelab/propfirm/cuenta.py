@@ -111,3 +111,192 @@ def evaluar(neto, minimo, nombres: list[str], *, vols=(0.06, 0.08, 0.10, 0.12, 0
         v_guia, nota_guia = "SIN_VENTAJA_NETA", "Media neta <= 0 en esta serie; revisar costos, ejecución o descartar."
     return dict(dias=len(p), vol_anual_1x=round(sd, 4), minimo_intradia=minimo is not None, elegido=el, apta=apta,
                 guia_prop=dict(es_guia=True, rentable_propia=rentable_propia, sharpe_1x=sharpe_1x, veredicto_guia=v_guia, nota_guia=nota_guia), tabla=T)
+
+
+def _aplicar_choques(p_base: np.ndarray, lo_base: np.ndarray, frac_dias: float, mult: float, drag: float, rng: np.random.Generator | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Aplica choques de deslizamiento/gap sobre la cola peor (`frac_dias` de días activos) + fricción extra diaria."""
+    p_s = p_base.copy()
+    lo_s = lo_base.copy()
+    act = (p_base != 0.0) | (lo_base != 0.0)
+    neg_idx = np.flatnonzero(act & ((p_base < 0.0) | (lo_base < 0.0)))
+    if len(neg_idx) > 0 and frac_dias > 0.0 and mult > 1.0:
+        n_shocks = max(1, int(round(frac_dias * int(act.sum()))))
+        n_shocks = min(n_shocks, len(neg_idx))
+        # Ordenar por peor excursión intradía/diaria para estresar realmente la cola (no días de ruido).
+        order = np.argsort(lo_base[neg_idx], kind="stable")
+        chosen = neg_idx[order[:n_shocks]]
+        p_s[chosen] = np.where(p_s[chosen] < 0.0, p_s[chosen] * mult, p_s[chosen])
+        lo_s[chosen] = np.minimum(lo_s[chosen] * mult, p_s[chosen])
+    if drag > 0.0:
+        p_s[act] -= drag
+        lo_s[act] = np.minimum(lo_s[act] - drag, p_s[act])
+    return p_s, np.minimum(np.minimum(lo_s, p_s), 0.0)
+
+
+def estres_ejecucion(neto, minimo, plan: dict[str, Any], *, vol_anual: float | None = None, dias_anio: int = 252,
+                     costo_plano_1x: float = 0.0, caminos: int = 6000, seed: int = 11) -> dict[str, Any]:
+    """Estrés consultivo de brecha backtest→vivo para cuentas prop (noticias que atraviesan stops, slippage y decaimiento).
+
+    Nunca descarta una estrategia rentable: devuelve métricas de cola, factor de tamaño seguro ante choque 2× y DLL sugerido."""
+    p = np.asarray(neto, float)
+    lo = p if minimo is None else np.asarray(minimo, float)
+    if not (np.isfinite(p).all() and np.isfinite(lo).all()):
+        raise ValueError("la serie tiene huecos: completar o filtrar antes")
+    if len(p) < 50:
+        raise ValueError(f"muy pocos días ({len(p)}): mínimo 50")
+    mu = float(p.mean())
+    sd_dia = float(p.std(ddof=1)) if len(p) > 1 else 0.0
+    sd_anual = sd_dia * float(np.sqrt(dias_anio))
+    k = float(vol_anual / sd_anual) if (vol_anual is not None and sd_anual > 0.0) else 1.0
+    p_05 = (p - 0.5 * mu) * k
+    lo_05 = np.minimum(lo - 0.5 * mu, 0.0) * k
+    p_035 = (p - 0.65 * mu) * k
+    lo_035 = np.minimum(lo - 0.65 * mu, 0.0) * k
+    drag = max(0.05 * sd_dia, 0.0002) * k
+
+    rng = np.random.default_rng(seed + 101)
+    p_x2, lo_x2 = _aplicar_choques(p_05, lo_05, 0.02, 2.0, 0.0, rng)
+    p_sl, lo_sl = _aplicar_choques(p_05, lo_05, 0.02, 2.0, drag, np.random.default_rng(seed + 101))
+    p_x3, lo_x3 = _aplicar_choques(p_035, lo_035, 0.01, 3.0, drag, np.random.default_rng(seed + 202))
+
+    escenarios = {}
+    for nombre, ps, ls in (
+        ("BASE_05X", p_05, lo_05),
+        ("SLIP_NOTICIA_X2", p_x2, lo_x2),
+        ("SLIP_Y_LATENCIA", p_sl, lo_sl),
+        ("GAP_EXTREMO_X3_DECAIMIENTO", p_x3, lo_x3),
+    ):
+        x = correr(ps, ls, plan, caminos=caminos, dias=2 * dias_anio, costo_plano=costo_plano_1x * k, seed=seed)
+        escenarios[nombre] = resumir(x, dias_anio)
+
+    dia = float(plan["dia"])
+    peor_lo_base = float(lo_05.min())
+    peor_lo_x2 = peor_lo_base * 2.0
+    factor_seguro = min(1.0, (0.80 * dia) / max(abs(peor_lo_base) * 2.0, 1e-9))
+    dll_sugerido = 0.70 * dia
+
+    b = escenarios["BASE_05X"]
+    s2 = escenarios["SLIP_NOTICIA_X2"]
+    sl = escenarios["SLIP_Y_LATENCIA"]
+    if abs(peor_lo_x2) >= dia or (s2["evals24"] > b["evals24"] * 1.5 and s2["neto12"] <= 0):
+        veredicto = "VULNERABLE_A_BREACH_NOTICIA"
+        nota = "Un choque 2× en stop cruza el límite diario prop: reducir tamaño, usar Stop-Market en servidor y DLL interno."
+    elif sl["neto12"] <= 0 and b["neto12"] > 0:
+        veredicto = "FRAGIL_A_SLIPPAGE"
+        nota = "Sensible a fricción extra de ejecución: vigilar spreads, blackout de noticias y demoras antes de escalar."
+    else:
+        veredicto = "ROBUSTA_A_COLAS"
+        nota = "Soporta choques 2× y fricción extra manteniendo control; conservar DLL interno 30% adentro del límite prop."
+
+    return dict(
+        es_guia=True,
+        escala_aplicada=round(k, 4),
+        peor_lo_base=round(peor_lo_base, 4),
+        peor_lo_shock_x2=round(peor_lo_x2, 4),
+        limite_dia_prop=dia,
+        factor_tamano_seguro_x2=round(float(factor_seguro), 3),
+        dll_broker_sugerido=round(float(dll_sugerido), 4),
+        veredicto_estres=veredicto,
+        nota_estres=nota,
+        escenarios=escenarios,
+    )
+
+
+def _sim_capital_propio(p: np.ndarray, lo: np.ndarray, *, capital: float, caminos: int, dias: int, bloque: int,
+                        shock_cisne: float, rng: np.random.Generator) -> dict[str, Any]:
+    """Bootstrap por bloques vectorizado para cuenta propia sin reglas prop (equity compuesta + DD intradía)."""
+    L = len(p)
+    n_blocks = (dias + bloque - 1) // bloque
+    starts = rng.integers(0, L, size=(caminos, n_blocks))
+    offsets = np.arange(bloque)
+    idx = (starts[:, :, None] + offsets[None, None, :]).reshape(caminos, n_blocks * bloque)[:, :dias] % L
+    rp = p[idx].copy()
+    rlo = np.minimum(np.minimum(lo[idx], rp), 0.0)
+    if shock_cisne > 0.0:
+        shock_days = rng.integers(0, dias, size=caminos)
+        rows = np.arange(caminos)
+        rp[rows, shock_days] = np.minimum(rp[rows, shock_days], -shock_cisne)
+        rlo[rows, shock_days] = np.minimum(rlo[rows, shock_days], -shock_cisne)
+
+    mult = np.maximum(1.0 + rp, 1e-6)
+    eq_after = np.cumprod(mult, axis=1)
+    eq_prev = np.empty_like(eq_after)
+    eq_prev[:, 0] = 1.0
+    eq_prev[:, 1:] = eq_after[:, :-1]
+    peak_prev = np.maximum.accumulate(eq_prev, axis=1)
+    eq_lo = eq_prev * np.maximum(1.0 + rlo, 0.0)
+    peak_all = np.maximum(peak_prev, eq_after)
+    dd_close = 1.0 - eq_after / peak_all
+    dd_lo = 1.0 - eq_lo / peak_prev
+    max_dd = np.maximum(dd_close.max(axis=1), dd_lo.max(axis=1))
+    eq_end = eq_after[:, -1]
+
+    return dict(
+        capital_final_mediano=round(float(np.median(eq_end) * capital)),
+        neto24_medio_usd=round(float((eq_end.mean() - 1.0) * capital)),
+        max_dd_mediano_pct=round(float(np.median(max_dd)), 4),
+        max_dd_p95_pct=round(float(np.quantile(max_dd, 0.95)), 4),
+        p_dd_gt_15=round(float((max_dd >= 0.15).mean()), 3),
+        p_dd_gt_25=round(float((max_dd >= 0.25).mean()), 3),
+        p_positivo_24m=round(float((eq_end > 1.0).mean()), 3),
+    )
+
+
+def estres_capital_propio(neto, minimo=None, *, capital: float = 100_000.0, vol_anual: float | None = None,
+                          dias_anio: int = 252, caminos: int = 4000, bloque: int = 10, shock_cisne_pct: float = 0.15,
+                          seed: int = 11) -> dict[str, Any]:
+    """Estrés consultivo para cuenta de capital propio swing ($100K por defecto): gaps overnight, correlación/decaimiento y Cisne Negro."""
+    p = np.asarray(neto, float)
+    lo = p if minimo is None else np.asarray(minimo, float)
+    if not (np.isfinite(p).all() and np.isfinite(lo).all()):
+        raise ValueError("la serie tiene huecos: completar o filtrar antes")
+    if len(p) < 50:
+        raise ValueError(f"muy pocos días ({len(p)}): mínimo 50")
+    mu = float(p.mean())
+    sd_dia = float(p.std(ddof=1)) if len(p) > 1 else 0.0
+    sd_anual = sd_dia * float(np.sqrt(dias_anio))
+    k = float(vol_anual / sd_anual) if (vol_anual is not None and sd_anual > 0.0) else 1.0
+    p_05 = (p - 0.5 * mu) * k
+    lo_05 = np.minimum(lo - 0.5 * mu, 0.0) * k
+    p_035 = (p - 0.65 * mu) * k
+    lo_035 = np.minimum(lo - 0.65 * mu, 0.0) * k
+    drag = max(0.03 * sd_dia, 0.0001) * k
+
+    p_gap, lo_gap = _aplicar_choques(p_05, lo_05, 0.015, 2.5, drag, np.random.default_rng(seed + 303))
+    p_cor, lo_cor = _aplicar_choques(p_035, lo_035, 0.02, 2.5, drag, np.random.default_rng(seed + 404))
+
+    dias = 2 * dias_anio
+    escenarios = {
+        "BASE_05X": _sim_capital_propio(p_05, lo_05, capital=capital, caminos=caminos, dias=dias, bloque=bloque, shock_cisne=0.0, rng=np.random.default_rng(seed + 1)),
+        "GAP_OVER_X25": _sim_capital_propio(p_gap, lo_gap, capital=capital, caminos=caminos, dias=dias, bloque=bloque, shock_cisne=0.0, rng=np.random.default_rng(seed + 2)),
+        "CORRELACION_Y_DECAIMIENTO": _sim_capital_propio(p_cor, lo_cor, capital=capital, caminos=caminos, dias=dias, bloque=bloque, shock_cisne=0.0, rng=np.random.default_rng(seed + 3)),
+        "CISNE_NEGRO_UNICO": _sim_capital_propio(p_05, lo_05, capital=capital, caminos=caminos, dias=dias, bloque=bloque, shock_cisne=shock_cisne_pct, rng=np.random.default_rng(seed + 4)),
+    }
+
+    dd95_gap = escenarios["GAP_OVER_X25"]["max_dd_p95_pct"]
+    factor_dd20 = min(1.0, 0.20 / max(dd95_gap, 1e-9))
+    if dd95_gap > 0.30:
+        veredicto = "REVISAR_COLA_Y_PESOS"
+        nota = "DD p95 bajo gaps > 30%: reducir exposición neta equity, sumar no-correlación y sostener SGOV/Excess Liquidity >= 60%."
+    elif dd95_gap > 0.20:
+        veredicto = "REDUCIR_APALANCAMIENTO"
+        nota = "DD p95 bajo gaps entre 20% y 30%: escalar tamaño por factor_tamano_max_dd20 para acotar pérdida de cola."
+    else:
+        veredicto = "SOLIDA_CAPITAL_PROPIO"
+        nota = "DD p95 bajo gaps <= 20%; mantener frenos globales (-10% mitad / -18% pausa) y techos por bloque."
+
+    return dict(
+        es_guia=True,
+        capital=round(float(capital)),
+        escala_aplicada=round(k, 4),
+        shock_cisne_pct=round(float(shock_cisne_pct), 4),
+        perdida_cisne_usd=round(float(capital * shock_cisne_pct)),
+        peor_dia_base_pct=round(float(lo_05.min()), 4),
+        peor_dia_gap_x25_pct=round(float(lo_gap.min()), 4),
+        factor_tamano_max_dd20=round(float(factor_dd20), 3),
+        freno_mitad_usd=round(float(capital * 0.10)),
+        freno_pausa_usd=round(float(capital * 0.18)),
+        veredicto_propio=veredicto,
+        nota_propio=nota,
+        escenarios=escenarios,
+    )

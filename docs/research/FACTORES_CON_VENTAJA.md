@@ -720,7 +720,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (168)
+## PALANCA_DE_DISENO (171)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -729,6 +729,21 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: 14 futuros CME M1 (2006-2026-09 DESC) + docs/estrategias/*.csv.gz (cero REP, cero HOLDOUT)
   - Siguiente: Priorizar canastas de estrategias decorrelacionadas en horarios distintos (tipo B2_INTRADIA_5) en lugar de buscar una sola estrategia perfecta; no descartar estrategias individuales rentables (guia_prop consultiva)
   - Evidencia: `docs/research/colab_prop_cartera_m1_20261231/IDEAS.md`, `docs/research/colab_prop_cartera_m1_20261231/EXPLORACION.md`, `docs/research/colab_prop_cartera_m1_20261231/RESULTADOS.json`
+- **Spreads CFD reales por ventana horaria, stop de seguridad STOP_RZ=0,40U y arquitectura de 2 cuentas Lucid Flex 50K con boletas/lotajes adaptados** (`F-PROP-1A1B-BOLETAS-SPREADS-REALES`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2020-2026-09, cero REP/HOLDOUT, 25k MC lo_real_m1): USATECH OPEN_0930_0945 = 1,417 pt (0,709 bp) vs MID 1,415 pt (no se ensancha drasticamente en Dukascopy); XAUUSD 0,394-0,508 pt; USDJPY 0,006 pt; EURUSD 0,00003. STOP_RZ=0,40U recorta peor MAE de R en 64% (-$3.286->-$1.169, 88,4% retencion) y Z en 56% (-$2.008->-$888, 96,4%). 1A CFD: FN25K_HIBRIDA_TRZ_ORO_YEN Sh +3,13 (+$3.254 0,5x, P12 86,8%); 100K_B2_REAL_CFD +$11.800..+$14.053 (escalar ~0,7x en FN por tope 3% riesgo abierto). 1B Lucid 50K (r=0,417-0,429): 2 cuentas separadas suman neto12 +$2.868 (+$6.730 24m) vs +$23 (+$333 24m) combinadas en 1 cuenta
+  - Dónde: Ticks Dukascopy + futures CME M1 DESC A5 (2020-2026-09)
+  - Siguiente: Aplicar split de 2 cuentas en futuros Lucid 50K (CTA1 TRZ_SAFE 0,40U / CTA2 propias B2) y escalar lotajes CFD con --estres-vivo antes de dinero real
+  - Evidencia: `docs/research/arquitectura_prop_boletas_1a1b_20261231/IDEAS.md`, `docs/research/arquitectura_prop_boletas_1a1b_20261231/EXPLORACION.md`, `docs/research/arquitectura_prop_boletas_1a1b_20261231/RESULTADOS.json`
+- **Auditoria tecnica y desbloqueo de los 4 bloqueadores de edgelab-l2-es-20261015 (cero retornos/PnL) + dictamen DeepLOB vs filtros livianos L2** (`F-L2-ES-QA-DESBLOQUEO-DEEPLOB`, 2026-12-31, Antigravity)
+  - Efecto: QA tecnico estricto: SHA-256 177/177 aggregates, 6/6 manifests, 4/4 l2_depth, 4/4 l1_quotes (0 fallos). Hallazgo critico P84: timestamps guardados en ART (UTC-3) etiquetado como UTC (corr mediana ART=1,000 vs UTC=0,061) y 9 sesiones desplazadas (-69..-359 min). 3 marcadas confirmadas, 0 corruptas extra; switch causal ES_09->ES_12 = 2026-08-08. 64 sesiones habiles limpias <=2026-09-30 (474,8M eventos L2, 4,48M snaps 1s; 09:30-11:30=458k snaps/6,84 GB f32). Dictamen: NO entrenar DeepLOB profundo (alto sobreajuste en 64d + descalce ES vs NQ); priorizar compuertas livianas de riesgo (spread, profundidad pre-noticia, OBI)
+  - Dónde: nicolasbuttaro/edgelab-l2-es-20261015 (64 sesiones limpias <=2026-09-30, cero PnL)
+  - Siguiente: Mantener research_allowed=false hasta OK explicito de Nico; si autoriza DESC, medir primero compuertas de libro delgado/spread/OBI (corrigiendo ART y los 9 lags)
+  - Evidencia: `docs/research/l2_es_auditoria_manifiesto_20261231/QA_TECNICO_Y_VIABILIDAD_DEEPLOB.md`, `docs/research/l2_es_auditoria_manifiesto_20261231/SESIONES_LIMPIAS_L2_ES.json`
+- **Marco operativo de riesgos no considerados (brecha backtest->vivo) y estres ejecutable para props intradia (--estres-vivo) y capital propio $100K swing (--estres-propio)** (`F-RIESGOS-VIVO-ESTRES-EJECUCION`, 2026-12-31, Antigravity)
+  - Efecto: Implementado playbook operativo (8 vectores prop: noticia atravesando stop, Stop-Market servidor, DLL 25-30% adentro, rollover K68, clausulas prop, correlacion, infra/DST, lotaje; + 5 bloques $100K capital propio swing: gap overnight/circuit breakers, solapamiento equity corr->0,95, 4 desastres CRIPTO_COMBO [liq asimetrica, ADL, hack/de-peg, taker fallback], impuestos/FX/feriados, frenos -10%/-18%) + cuenta.estres_ejecucion y cuenta.estres_capital_propio (ordenados por peor cola) integrados en cli_workflow.py y contexto de los 3 agentes
+  - Dónde: edgelab/propfirm/cuenta.py, edgelab/cli_workflow.py, docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md
+  - Siguiente: Correr cuenta --estres-vivo / --estres-propio --capital 100000 antes de activar dinero real en cualquier pata o canasta y cumplir checklists pre-vuelo de 10 puntos
+  - Evidencia: `docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md`, `edgelab/propfirm/cuenta.py`, `tests/propfirm/test_cuenta.py`
 - **Los flujos diarios que se publican después del cierre acompañan al precio del mismo día y no dejan nada al siguiente** (`F-FLUJO-PUBLICADO-LLEGA-TARDE`, 2026-12-30, exploración 2026-12-30)
   - Efecto: GLD: con el dato del mismo día el oro va a favor +0,079 rangos (t 7,1, no operable); al día siguiente -0,012. Las compras de la Fed en índices tampoco pagaron
   - Dónde: GC con GLD, DESC
@@ -1635,7 +1650,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (142)
+## EN_SEGUIMIENTO (144)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1654,6 +1669,16 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: EURJPY y GBPJPY M1 Dukascopy REP A5 (2016-2026-09) + EURJPY s1 DESC (2023-2026-07)
   - Siguiente: No gastar HOLDOUT; baja retencion en REP y 4/5 perdidas en 2022-2026. Dejar en seguimiento sin promover
   - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/PREREGISTRO_REP.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADO_REP.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADO_REP.json`
+- **Lectura unica congelada REP de WMR_1600UK EOM SHORT_FIX_1600 (GBPUSD y canasta GBPUSD+EURUSD, 16:01->16:31 UK, h=1800s)** (`F-WMR1600-EOM-REP`, 2026-12-31, Antigravity)
+  - Efecto: REP A5 (2018-2026-08, cero HOLDOUT): etiqueta estricta NO_CONCLUYENTE (falta t>=1,65 por n=18 dias), pero replica >100% de DESC en ambos pares y en spot neto. GBPUSD EOM lat=60s: n=18, WR 72,2%, EV80 +30,00% (t=+1,53, p=0,0625), EV90 +37,22%, spot neto +3,31 bp (vs NON_EOM 50,7% / -8,43% / -0,77 bp; T-1 EOM 44,4% / -20,00% / -1,94 bp). BASKET GBP+EUR lat=60s: n=36 (18d), WR 66,7%, EV80 +20,00% (t=+1,39, t_cl=+1,23), EV90 +26,67%, spot neto +2,62 bp (t=+1,70). Info lat=5s BASKET: WR 69,4%, EV80 +25,00% (t=+1,78, t_cl=+1,94, p=0,0372), spot neto +3,11 bp (t=+2,10). 0 anos 0/2 en GBPUSD (2018-2026)
+  - Dónde: GBPUSD y EURUSD ticks/s1 Dukascopy REP A5 (2018-01..2026-09)
+  - Siguiente: Verificar payout real >=80% abierto a las 15:59-16:01 UK en EOM (o operar spot FX) y pedir autorizacion explicita a Nico antes de abrir HOLDOUT congelado A5
+  - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/PREREGISTRO_REP.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_REP.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_REP.json`
+- **Lectura unica congelada HOLDOUT A5 de WMR_1600UK EOM SHORT_FIX_1600 (GBPUSD y canasta GBPUSD+EURUSD, 16:01->16:31 UK, h=1800s)** (`F-WMR1600-EOM-HOLDOUT`, 2026-12-31, Antigravity)
+  - Efecto: HOLDOUT A5 (2018-2026-09, 27d EOM, cero >=2026-10-01): etiqueta estricta NO_CONCLUYENTE (t_ev80=+0,78 indiv / +1,12 canasta < 1,65), pero signo positivo en ambos pares y 3 escalones de costo FX prop: GBPUSD WR 63,0%, EV80 +13,33%, spot raw +2,82 bp / +$5L +2,37 bp / cons +1,80 bp; EURUSD WR 63,0%, raw +3,83 / +$5L +3,38 / cons +2,88; BASKET WR 63,0%, raw +3,33 bp (t=+2,68) / +$5L +2,88 / cons +2,34 (vs NON_EOM 49,8% / -0,71 bp; T-1 EOM raw -0,14 bp). Combinado REP+HOLDOUT (45d / 90 ops): BASKET WR 64,4%, EV80 +16,0% (t=+1,75, t_cl=+1,52), spot raw +3,04 bp (t=+3,16, t_cl=+2,52) / +$5L +2,59 bp / cons +2,07 bp (8/9 anos pos). Salvedad Stage 2: 2006-2017 CME 6B/6E plano/negativo -> regimen post-2018
+  - Dónde: GBPUSD y EURUSD ticks/s1 Dukascopy HOLDOUT A5 (2018-01..2026-09)
+  - Siguiente: No es motor principal (~12 ops/anio/par); considerar solo como pata mensual complementaria en spot FX prop (sin depender de payout binario) y monitorear en forward
+  - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/PREREGISTRO_HOLDOUT.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_HOLDOUT.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_HOLDOUT.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
@@ -2350,7 +2375,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (424)
+## NO_REPETIR (427)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2384,6 +2409,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EURJPY, GBPJPY, AUDJPY, USDJPY M1 Dukascopy DESC
   - Siguiente: No repetir spread dolar-neutral con AUDJPY o USDJPY como pata de cobertura
   - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADOS.json`
+- **Escaneo GPU max_null (100.000 permutaciones sign-flip) sobre 840 celdas (M1_COMP_BO, M2_MOC_IMB, M3_PAIR_RS) en 15 futuros CME M1** (`F-COLAB-GPU-MAXNULL-M1-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2006-2026-09, 3.054 sesiones, Tesla T4): paridad CPU-GPU PASS (1,43e-6). 100k permutaciones en 4,28 s: mean=3,161, q95=3,814, q99=4,193. 0/840 celdas superan q95=3,814 en direccion positiva. Mayor z positivo: M2_MOC_IMB SI OVN_0930 (n=103, +0,37 R neto, z=+2,07, p_max_gpu=0,99999, q_BH=0,073); YM/ES 1500_1530->1555 CONT z=+1,74..+1,77; RTY/EMD 0930 M1_COMP_BO z=+1,48..+1,73. M3_PAIR_RS muerto en bruto (~0,00 R, neto -0,04..-0,14 R, z=-7,7..-13,5)
+  - Dónde: 15 futuros CME M1 (2006-2026-09 DESC, cero REP, cero HOLDOUT)
+  - Siguiente: No gastar REP ni HOLDOUT; reutilizar el umbral q95=3,81 y el motor GPU max_null (4,28 s para 100k perms) en futuras grillas
+  - Evidencia: `docs/research/colab_gpu_maxnull_m1_20261231/IDEAS.md`, `docs/research/colab_gpu_maxnull_m1_20261231/EXPLORACION.md`, `docs/research/colab_gpu_maxnull_m1_20261231/RESULTADOS.json`
+- **Reversion IBS extrema (M1) y ventana Goldman Roll bdom 5-9 (M2) en 8 CFDs Dukascopy de materias primas y softs (bid/ask real)** (`F-SOFTS-COMMODITIES-CFD-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09, cero REP/HOLDOUT): 0 sobrevivientes. Spreads medianos reales de cierre Dukascopy: 11-27 bp (COCOA 19,69, COFFEE 21,01, COTTON 24,46, SUGAR 15,93, XPT 27,13, XPD 24,70 p90=66,32, COPPER 11,89, BRENT 11,42). M1_IBS SOFTS_4 tiene reversion bruta (+11,01 bp 1d, +14,31 2d, +17,09 SHORT vs -4,98 ctrl), pero el spread la borra (net_1x=-11,40 bp, net_2x=-31,67 bp, 0/4 pos). M2_GSCI_ROLL ALL_8 sin edge bruto vs placebo (ROLL_5D +31,23 vs PLACEBO +32,61 bp; ROLL_DAILY +6,77 vs +6,77)
+  - Dónde: COCOA, COFFEE, COTTON, SUGAR, XPT, XPD, COPPER, BRENT M1 Dukascopy DESC (2016-2026-09)
+  - Siguiente: No repetir en CFDs Dukascopy (spreads 11-27 bp); solo re-testear M1_SOFTS_INVENTORY_IBS si se consiguen futuros ICE/CME (1-3 bp RT)
+  - Evidencia: `docs/research/materias_primas_softs_roll_y_apertura_20261231/IDEAS.md`, `docs/research/materias_primas_softs_roll_y_apertura_20261231/EXPLORACION.md`, `docs/research/materias_primas_softs_roll_y_apertura_20261231/RESULTADOS.json`
+- **Cuatro relojes institucionales de settlement/fixing en 20 anos de M1 CME (CL 14:30 NY, GC 13:30 NY, ZN/ZB 15:00 NY EOM vs NON_EOM, 6B/6E WMR 16:00 UK)** (`F-SETTLEMENT-CLOCKS-CME-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 estrictamente causal (2006-2026-09, D=3.049, K=66, Tesla T4 100k max_null en 0,06 s: q95=3,202, q99=3,622): 0/66 sobrevivientes. Se detecto y corrigio lookahead de 25 min en PRE_* (CL_PRE 14:00->14:30 t=+4,16 era falso). Mayor celda causal: GC_POST_1331_1555_FADE_EOM (n=47, net1=+0,0638 ATR/+3,88 bp, t=+1,49, p_mx=0,9975). En 6B/6E WMR 16:00 UK: 2006-2017 independiente pre-Dukascopy es plano/negativo en bruto (6B -1,77 bp, 6E -0,01 bp) vs 2018-2026 positivo en bruto (6B +0,68 bp, 6E +1,57 bp), confirmando que el efecto WMR EOM es un regimen post-2018
+  - Dónde: CL, GC, ZN, ZB, 6B, 6E M1 CME DESC (2006-2026-09, cero REP, cero HOLDOUT)
+  - Siguiente: No gastar REP ni HOLDOUT en CL 14:30, GC 13:30 ni ZN/ZB 15:00. Para WMR_1600UK EOM (Stage 3), considerar explicitamente que es fenomeno post-2018 antes de autorizar HOLDOUT
+  - Evidencia: `docs/research/flujos_settlement_institucionales_20261231/IDEAS.md`, `docs/research/flujos_settlement_institucionales_20261231/EXPLORACION.md`, `docs/research/flujos_settlement_institucionales_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

@@ -1,6 +1,6 @@
 # Pre-registro de lectura única de `REP` — `WMR_1600UK EOM` (`GBPUSD` + `EURUSD`)
 
-Estado: `PREREGISTRO_REP` (**BORRADOR — pendiente de autorización explícita de Nico antes de leer `REP`**; **cero `HOLDOUT`**).
+Estado: `EJECUTADO` (ver [RESULTADO_REP.md](RESULTADO_REP.md); lectura única `REP` autorizada por Nico, **cero `HOLDOUT`**).
 Rama / referencia congelada: `gemini/ticks-forex-y-binarias-20261230`, commits `be50644b8` ([EXPLORACION.md](EXPLORACION.md)) y `40a4a0884` (`docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`).
 
 ## 1. Reglas congeladas (cero re-optimización, cero grilla)

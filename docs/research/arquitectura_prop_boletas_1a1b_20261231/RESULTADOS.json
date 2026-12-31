@@ -1,0 +1,971 @@
+{
+  "generado_utc": "2026-12-31T18:43:19.849139+00:00",
+  "particion": "SOLO DESC A5 (2020-2026-09, < 2026-09-30T22:00:00Z, sin K68 roll+next, sin K76); CERO REP, CERO HOLDOUT",
+  "elapsed_s": 1039.0,
+  "hoy_nq_ref": 28402.75,
+  "stop_rz_u": 0.4,
+  "guia_consultiva_nota": "APTA_PROP / RENTABLE_NO_DESCARTAR son estrictamente orientativos.",
+  "real_cfd_spreads_desc": {
+    "USATECH": {
+      "n_sampled_quotes_desc": 8372744,
+      "windows": {
+        "OPEN_0930_0945": {
+          "n_quotes": 96925,
+          "pts_med": 1.417,
+          "pts_mean": 1.34054,
+          "pts_p90": 1.517,
+          "bps_med": 0.709,
+          "bps_mean": 0.711,
+          "bps_p90": 0.973
+        },
+        "EARLY_0945_1030": {
+          "n_quotes": 290303,
+          "pts_med": 1.417,
+          "pts_mean": 1.33398,
+          "pts_p90": 1.515,
+          "bps_med": 0.71,
+          "bps_mean": 0.708,
+          "bps_p90": 0.968
+        },
+        "MID_1030_1555": {
+          "n_quotes": 2058403,
+          "pts_med": 1.415,
+          "pts_mean": 1.33703,
+          "pts_p90": 1.515,
+          "bps_med": 0.714,
+          "bps_mean": 0.712,
+          "bps_p90": 0.965
+        },
+        "CLOSE_1555_1600": {
+          "n_quotes": 31090,
+          "pts_med": 1.416,
+          "pts_mean": 1.33942,
+          "pts_p90": 1.515,
+          "bps_med": 0.714,
+          "bps_mean": 0.714,
+          "bps_p90": 0.969
+        }
+      }
+    },
+    "XAUUSD": {
+      "n_sampled_quotes_desc": 9027154,
+      "windows": {
+        "ORO_IN_1505": {
+          "n_quotes": 19136,
+          "pts_med": 0.394,
+          "pts_mean": 0.44386,
+          "pts_p90": 0.67,
+          "bps_med": 1.57,
+          "bps_mean": 1.604,
+          "bps_p90": 1.937
+        },
+        "ORO_OUT_1630": {
+          "n_quotes": 16419,
+          "pts_med": 0.44,
+          "pts_mean": 0.49402,
+          "pts_p90": 0.707,
+          "bps_med": 1.673,
+          "bps_mean": 1.758,
+          "bps_p90": 2.302
+        },
+        "METALES_1805_2000": {
+          "n_quotes": 640074,
+          "pts_med": 0.508,
+          "pts_mean": 0.60543,
+          "pts_p90": 0.89,
+          "bps_med": 1.846,
+          "bps_mean": 2.064,
+          "bps_p90": 2.752
+        },
+        "NIGHT_OUT_0200": {
+          "n_quotes": 20473,
+          "pts_med": 0.42,
+          "pts_mean": 0.4833,
+          "pts_p90": 0.71,
+          "bps_med": 1.666,
+          "bps_mean": 1.749,
+          "bps_p90": 2.229
+        }
+      }
+    },
+    "USDJPY": {
+      "n_sampled_quotes_desc": 8147920,
+      "windows": {
+        "YEN_FIX_1955_2105": {
+          "n_quotes": 427266,
+          "pts_med": 0.006,
+          "pts_mean": 0.00634,
+          "pts_p90": 0.009,
+          "bps_med": 0.416,
+          "bps_mean": 0.427,
+          "bps_p90": 0.63
+        },
+        "YEN_OUT_0200": {
+          "n_quotes": 18581,
+          "pts_med": 0.006,
+          "pts_mean": 0.00585,
+          "pts_p90": 0.008,
+          "bps_med": 0.384,
+          "bps_mean": 0.394,
+          "bps_p90": 0.57
+        }
+      }
+    },
+    "EURUSD": {
+      "n_sampled_quotes_desc": 7453451,
+      "windows": {
+        "BCE_IN_0930": {
+          "n_quotes": 31832,
+          "pts_med": 3e-05,
+          "pts_mean": 3e-05,
+          "pts_p90": 5e-05,
+          "bps_med": 0.261,
+          "bps_mean": 0.267,
+          "bps_p90": 0.439
+        },
+        "BCE_OUT_1555": {
+          "n_quotes": 16078,
+          "pts_med": 3e-05,
+          "pts_mean": 3e-05,
+          "pts_p90": 5e-05,
+          "bps_med": 0.259,
+          "bps_mean": 0.279,
+          "bps_p90": 0.47
+        }
+      }
+    }
+  },
+  "compare_rz_stop_040u": {
+    "T_RAW": {
+      "n": 852,
+      "avg_net_usd_scaled": 54.4,
+      "avg_net_usd_hist": 28.6,
+      "worst_mae_usd_scaled": -900.1,
+      "avg_risk_040u_usd_scaled": 468.5
+    },
+    "R_RAW": {
+      "n": 126,
+      "n_stopped": 0,
+      "avg_net_usd_scaled": 229.5,
+      "avg_net_usd_hist": 133.5,
+      "worst_mae_usd_scaled": -3286.5,
+      "p5_mae_usd_scaled": -791.2,
+      "avg_risk_040u_usd_scaled": 445.1
+    },
+    "R_STOP040": {
+      "n": 126,
+      "n_stopped": 28,
+      "avg_net_usd_scaled": 202.9,
+      "avg_net_usd_hist": 113.0,
+      "worst_mae_usd_scaled": -1168.6,
+      "p5_mae_usd_scaled": -522.8,
+      "avg_risk_040u_usd_scaled": 445.1
+    },
+    "Z_RAW": {
+      "n": 102,
+      "n_stopped": 0,
+      "avg_net_usd_scaled": 112.7,
+      "avg_net_usd_hist": 72.3,
+      "worst_mae_usd_scaled": -2007.9,
+      "p5_mae_usd_scaled": -1283.9,
+      "avg_risk_040u_usd_scaled": 473.8
+    },
+    "Z_STOP040": {
+      "n": 102,
+      "n_stopped": 18,
+      "avg_net_usd_scaled": 108.6,
+      "avg_net_usd_hist": 66.4,
+      "worst_mae_usd_scaled": -887.9,
+      "p5_mae_usd_scaled": -651.3,
+      "avg_risk_040u_usd_scaled": 473.8
+    }
+  },
+  "bloque_1a_cfd_props": {
+    "spread_inputs_pts": {
+      "NDX100_open_rt": 1.841,
+      "NDX100_mid_rt": 1.837,
+      "XAUUSD_day_rt": 0.549,
+      "XAUUSD_night_rt": 0.664,
+      "USDJPY_night_rt": 0.00609,
+      "EURUSD_rt": 3e-05
+    },
+    "scenarios": {
+      "FN25K_TRZ_0.05L10K_SCALED": {
+        "usd_mes": 1056.6,
+        "sharpe": 2.889,
+        "worst_day_usd": -710.3,
+        "worst_lo_usd": -710.3,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 4.72,
+        "avg_risk_pct": 1.4,
+        "mc": {
+          "05x": {
+            "neto12": 2712,
+            "mediana12": 2261,
+            "p_loss12": 0.203,
+            "p_retiro12": 0.822,
+            "neto24": 7355,
+            "p_loss24": 0.031,
+            "evals24": 2.17,
+            "retiros24": 12.95
+          },
+          "1x": {
+            "neto12": 6991,
+            "mediana12": 6857,
+            "p_loss12": 0.011,
+            "p_retiro12": 0.991,
+            "neto24": 16997,
+            "p_loss24": 0.0,
+            "evals24": 1.27,
+            "retiros24": 23.7
+          },
+          "0x": {
+            "neto12": 243,
+            "mediana12": -400,
+            "p_loss12": 0.668,
+            "p_retiro12": 0.392,
+            "neto24": 1069,
+            "p_loss24": 0.462,
+            "evals24": 4.29,
+            "retiros24": 3.47
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_TRZ_0.05L10K_HIST": {
+        "usd_mes": 577.4,
+        "sharpe": 2.943,
+        "worst_day_usd": -383.0,
+        "worst_lo_usd": -383.0,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 0.4,
+        "avg_risk_pct": 0.78,
+        "mc": {
+          "05x": {
+            "neto12": 662,
+            "mediana12": 123,
+            "p_loss12": 0.465,
+            "p_retiro12": 0.538,
+            "neto24": 3104,
+            "p_loss24": 0.098,
+            "evals24": 1.13,
+            "retiros24": 10.29
+          },
+          "1x": {
+            "neto12": 2717,
+            "mediana12": 2652,
+            "p_loss12": 0.058,
+            "p_retiro12": 0.943,
+            "neto24": 8229,
+            "p_loss24": 0.0,
+            "evals24": 1.01,
+            "retiros24": 21.13
+          },
+          "0x": {
+            "neto12": -172,
+            "mediana12": -200,
+            "p_loss12": 0.901,
+            "p_retiro12": 0.103,
+            "neto24": 43,
+            "p_loss24": 0.739,
+            "evals24": 1.87,
+            "retiros24": 1.44
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_TRZ_0.06L10K_SCALED": {
+        "usd_mes": 1320.7,
+        "sharpe": 2.889,
+        "worst_day_usd": -887.9,
+        "worst_lo_usd": -887.9,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 7.83,
+        "avg_risk_pct": 1.75,
+        "mc": {
+          "05x": {
+            "neto12": 3842,
+            "mediana12": 3327,
+            "p_loss12": 0.149,
+            "p_retiro12": 0.883,
+            "neto24": 9528,
+            "p_loss24": 0.02,
+            "evals24": 3.12,
+            "retiros24": 13.25
+          },
+          "1x": {
+            "neto12": 9263,
+            "mediana12": 9121,
+            "p_loss12": 0.006,
+            "p_retiro12": 0.996,
+            "neto24": 21583,
+            "p_loss24": 0.0,
+            "evals24": 1.68,
+            "retiros24": 23.9
+          },
+          "0x": {
+            "neto12": 532,
+            "mediana12": -400,
+            "p_loss12": 0.585,
+            "p_retiro12": 0.508,
+            "neto24": 1690,
+            "p_loss24": 0.382,
+            "evals24": 6.05,
+            "retiros24": 4.11
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_TRZ_0.07L10K_SCALED": {
+        "usd_mes": 1496.8,
+        "sharpe": 2.889,
+        "worst_day_usd": -1006.2,
+        "worst_lo_usd": -1006.2,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 10.84,
+        "avg_risk_pct": 1.98,
+        "mc": {
+          "05x": {
+            "neto12": 4534,
+            "mediana12": 3964,
+            "p_loss12": 0.128,
+            "p_retiro12": 0.908,
+            "neto24": 10890,
+            "p_loss24": 0.016,
+            "evals24": 3.89,
+            "retiros24": 13.27
+          },
+          "1x": {
+            "neto12": 10741,
+            "mediana12": 10577,
+            "p_loss12": 0.005,
+            "p_retiro12": 0.997,
+            "neto24": 24563,
+            "p_loss24": 0.0,
+            "evals24": 2.01,
+            "retiros24": 23.86
+          },
+          "0x": {
+            "neto12": 728,
+            "mediana12": -267,
+            "p_loss12": 0.543,
+            "p_retiro12": 0.57,
+            "neto24": 2099,
+            "p_loss24": 0.351,
+            "evals24": 7.38,
+            "retiros24": 4.4
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_ORB_RUP_0.07L10K": {
+        "usd_mes": 840.8,
+        "sharpe": 1.54,
+        "worst_day_usd": -1845.0,
+        "worst_lo_usd": -1845.0,
+        "active_days_pct": 50.7,
+        "pct_days_risk_gt_3pct": 12.95,
+        "avg_risk_pct": 2.45,
+        "mc": {
+          "05x": {
+            "neto12": 2179,
+            "mediana12": 1478,
+            "p_loss12": 0.302,
+            "p_retiro12": 0.762,
+            "neto24": 5654,
+            "p_loss24": 0.095,
+            "evals24": 5.0,
+            "retiros24": 8.57
+          },
+          "1x": {
+            "neto12": 4824,
+            "mediana12": 4470,
+            "p_loss12": 0.095,
+            "p_retiro12": 0.932,
+            "neto24": 11847,
+            "p_loss24": 0.008,
+            "evals24": 3.62,
+            "retiros24": 14.79
+          },
+          "0x": {
+            "neto12": 373,
+            "mediana12": -400,
+            "p_loss12": 0.605,
+            "p_retiro12": 0.501,
+            "neto24": 1337,
+            "p_loss24": 0.419,
+            "evals24": 7.2,
+            "retiros24": 3.76
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_ORB_RUP_0.10L10K": {
+        "usd_mes": 1236.4,
+        "sharpe": 1.54,
+        "worst_day_usd": -2713.3,
+        "worst_lo_usd": -2713.3,
+        "active_days_pct": 50.7,
+        "pct_days_risk_gt_3pct": 26.2,
+        "avg_risk_pct": 3.61,
+        "mc": {
+          "05x": {
+            "neto12": 2910,
+            "mediana12": 2079,
+            "p_loss12": 0.278,
+            "p_retiro12": 0.835,
+            "neto24": 6919,
+            "p_loss24": 0.105,
+            "evals24": 10.1,
+            "retiros24": 7.66
+          },
+          "1x": {
+            "neto12": 5968,
+            "mediana12": 5316,
+            "p_loss12": 0.104,
+            "p_retiro12": 0.945,
+            "neto24": 13757,
+            "p_loss24": 0.013,
+            "evals24": 7.77,
+            "retiros24": 12.06
+          },
+          "0x": {
+            "neto12": 505,
+            "mediana12": -475,
+            "p_loss12": 0.564,
+            "p_retiro12": 0.62,
+            "neto24": 1622,
+            "p_loss24": 0.42,
+            "evals24": 13.5,
+            "retiros24": 3.93
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN25K_HIBRIDA_TRZ_ORO_YEN": {
+        "usd_mes": 1195.9,
+        "sharpe": 3.132,
+        "worst_day_usd": -1023.7,
+        "worst_lo_usd": -1023.7,
+        "active_days_pct": 91.0,
+        "pct_days_risk_gt_3pct": 6.83,
+        "avg_risk_pct": 1.52,
+        "mc": {
+          "05x": {
+            "neto12": 3254,
+            "mediana12": 2887,
+            "p_loss12": 0.153,
+            "p_retiro12": 0.868,
+            "neto24": 8541,
+            "p_loss24": 0.018,
+            "evals24": 2.21,
+            "retiros24": 14.3
+          },
+          "1x": {
+            "neto12": 8268,
+            "mediana12": 8197,
+            "p_loss12": 0.004,
+            "p_retiro12": 0.997,
+            "neto24": 19618,
+            "p_loss24": 0.0,
+            "evals24": 1.25,
+            "retiros24": 25.23
+          },
+          "0x": {
+            "neto12": 273,
+            "mediana12": -400,
+            "p_loss12": 0.651,
+            "p_retiro12": 0.414,
+            "neto24": 1145,
+            "p_loss24": 0.443,
+            "evals24": 4.54,
+            "retiros24": 3.67
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FN100K_B2_REAL_CFD": {
+        "usd_mes": 4551.5,
+        "sharpe": 1.757,
+        "worst_day_usd": -8283.9,
+        "worst_lo_usd": -8283.9,
+        "active_days_pct": 66.1,
+        "pct_days_risk_gt_3pct": 21.18,
+        "avg_risk_pct": 2.57,
+        "mc": {
+          "05x": {
+            "neto12": 13138,
+            "mediana12": 10249,
+            "p_loss12": 0.208,
+            "p_retiro12": 0.825,
+            "neto24": 31292,
+            "p_loss24": 0.047,
+            "evals24": 6.67,
+            "retiros24": 7.96
+          },
+          "1x": {
+            "neto12": 27376,
+            "mediana12": 25645,
+            "p_loss12": 0.048,
+            "p_retiro12": 0.962,
+            "neto24": 63547,
+            "p_loss24": 0.002,
+            "evals24": 4.78,
+            "retiros24": 13.83
+          },
+          "0x": {
+            "neto12": 3615,
+            "mediana12": -286,
+            "p_loss12": 0.513,
+            "p_retiro12": 0.556,
+            "neto24": 9488,
+            "p_loss24": 0.308,
+            "evals24": 9.39,
+            "retiros24": 3.5
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "THE5_100K_B2_REAL_CFD": {
+        "usd_mes": 4551.5,
+        "sharpe": 1.757,
+        "worst_day_usd": -8283.9,
+        "worst_lo_usd": -8283.9,
+        "active_days_pct": 66.1,
+        "pct_days_risk_gt_3pct": 21.18,
+        "avg_risk_pct": 2.57,
+        "mc": {
+          "05x": {
+            "neto12": 14053,
+            "mediana12": 11278,
+            "p_loss12": 0.182,
+            "p_retiro12": 0.847,
+            "neto24": 32676,
+            "p_loss24": 0.036,
+            "evals24": 6.94,
+            "retiros24": 9.67
+          },
+          "1x": {
+            "neto12": 28649,
+            "mediana12": 27024,
+            "p_loss12": 0.037,
+            "p_retiro12": 0.97,
+            "neto24": 65311,
+            "p_loss24": 0.001,
+            "evals24": 5.03,
+            "retiros24": 17.38
+          },
+          "0x": {
+            "neto12": 4471,
+            "mediana12": 978,
+            "p_loss12": 0.462,
+            "p_retiro12": 0.599,
+            "neto24": 11033,
+            "p_loss24": 0.255,
+            "evals24": 9.59,
+            "retiros24": 4.3
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FTMO_100K_B2_REAL_CFD": {
+        "usd_mes": 4551.5,
+        "sharpe": 1.757,
+        "worst_day_usd": -8283.9,
+        "worst_lo_usd": -8283.9,
+        "active_days_pct": 66.1,
+        "pct_days_risk_gt_3pct": 21.18,
+        "avg_risk_pct": 2.57,
+        "mc": {
+          "05x": {
+            "neto12": 11800,
+            "mediana12": 8539,
+            "p_loss12": 0.245,
+            "p_retiro12": 0.789,
+            "neto24": 28210,
+            "p_loss24": 0.065,
+            "evals24": 6.65,
+            "retiros24": 8.54
+          },
+          "1x": {
+            "neto12": 26148,
+            "mediana12": 24292,
+            "p_loss12": 0.058,
+            "p_retiro12": 0.953,
+            "neto24": 60787,
+            "p_loss24": 0.004,
+            "evals24": 4.92,
+            "retiros24": 16.26
+          },
+          "0x": {
+            "neto12": 2814,
+            "mediana12": -1160,
+            "p_loss12": 0.555,
+            "p_retiro12": 0.51,
+            "neto24": 7644,
+            "p_loss24": 0.359,
+            "evals24": 9.09,
+            "retiros24": 3.51
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "FTMO_100K_TRZ_0.06L10K": {
+        "usd_mes": 5282.8,
+        "sharpe": 2.889,
+        "worst_day_usd": -3551.4,
+        "worst_lo_usd": -3551.4,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 7.83,
+        "avg_risk_pct": 1.75,
+        "mc": {
+          "05x": {
+            "neto12": 14384,
+            "mediana12": 12090,
+            "p_loss12": 0.169,
+            "p_retiro12": 0.84,
+            "neto24": 35833,
+            "p_loss24": 0.025,
+            "evals24": 3.16,
+            "retiros24": 12.53
+          },
+          "1x": {
+            "neto12": 35921,
+            "mediana12": 35321,
+            "p_loss12": 0.008,
+            "p_retiro12": 0.992,
+            "neto24": 84390,
+            "p_loss24": 0.0,
+            "evals24": 1.78,
+            "retiros24": 26.2
+          },
+          "0x": {
+            "neto12": 2207,
+            "mediana12": -1160,
+            "p_loss12": 0.605,
+            "p_retiro12": 0.426,
+            "neto24": 6484,
+            "p_loss24": 0.392,
+            "evals24": 5.8,
+            "retiros24": 3.31
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      }
+    }
+  },
+  "bloque_1b_futuros_lucidflex": {
+    "scenarios": {
+      "CTA1_TRZ_RAW_1MNQ": {
+        "usd_mes": 1829.0,
+        "sharpe": 2.966,
+        "worst_day_usd": -1971.9,
+        "worst_lo_usd": -3301.7,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 3.31,
+        "avg_risk_pct": 1.16,
+        "mc": {
+          "05x": {
+            "neto12": 2392,
+            "mediana12": 1806,
+            "p_loss12": 0.244,
+            "p_retiro12": 0.761,
+            "neto24": 5380,
+            "p_loss24": 0.082,
+            "evals24": 13.81,
+            "retiros24": 4.1
+          },
+          "1x": {
+            "neto12": 7733,
+            "mediana12": 7448,
+            "p_loss12": 0.021,
+            "p_retiro12": 0.98,
+            "neto24": 16783,
+            "p_loss24": 0.0,
+            "evals24": 9.13,
+            "retiros24": 10.9
+          },
+          "0x": {
+            "neto12": -221,
+            "mediana12": -878,
+            "p_loss12": 0.671,
+            "p_retiro12": 0.342,
+            "neto24": -239,
+            "p_loss24": 0.65,
+            "evals24": 20.82,
+            "retiros24": 1.1
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "CTA1_TRZ_SAFE_040U_1MNQ": {
+        "usd_mes": 1749.2,
+        "sharpe": 2.871,
+        "worst_day_usd": -1184.9,
+        "worst_lo_usd": -1184.9,
+        "active_days_pct": 86.8,
+        "pct_days_risk_gt_3pct": 3.31,
+        "avg_risk_pct": 1.16,
+        "mc": {
+          "05x": {
+            "neto12": 2333,
+            "mediana12": 1410,
+            "p_loss12": 0.253,
+            "p_retiro12": 0.749,
+            "neto24": 5290,
+            "p_loss24": 0.076,
+            "evals24": 12.26,
+            "retiros24": 3.97
+          },
+          "1x": {
+            "neto12": 7795,
+            "mediana12": 7586,
+            "p_loss12": 0.021,
+            "p_retiro12": 0.979,
+            "neto24": 17052,
+            "p_loss24": 0.0,
+            "evals24": 6.74,
+            "retiros24": 10.91
+          },
+          "0x": {
+            "neto12": -179,
+            "mediana12": -878,
+            "p_loss12": 0.679,
+            "p_retiro12": 0.335,
+            "neto24": -141,
+            "p_loss24": 0.62,
+            "evals24": 19.13,
+            "retiros24": 1.07
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      },
+      "CTA2_ORB_1MNQ": {
+        "usd_mes": 531.7,
+        "sharpe": 1.399,
+        "worst_day_usd": -1605.9,
+        "worst_lo_usd": -1664.9,
+        "active_days_pct": 46.8,
+        "pct_days_risk_gt_3pct": 2.01,
+        "avg_risk_pct": 1.23,
+        "mc": {
+          "05x": {
+            "neto12": 568,
+            "mediana12": -195,
+            "p_loss12": 0.627,
+            "p_retiro12": 0.373,
+            "neto24": 1808,
+            "p_loss24": 0.314,
+            "evals24": 5.41,
+            "retiros24": 1.5
+          },
+          "1x": {
+            "neto12": 1844,
+            "mediana12": 1507,
+            "p_loss12": 0.328,
+            "p_retiro12": 0.673,
+            "neto24": 4999,
+            "p_loss24": 0.064,
+            "evals24": 4.09,
+            "retiros24": 3.56
+          },
+          "0x": {
+            "neto12": -123,
+            "mediana12": -390,
+            "p_loss12": 0.862,
+            "p_retiro12": 0.138,
+            "neto24": 28,
+            "p_loss24": 0.691,
+            "evals24": 7.21,
+            "retiros24": 0.46
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      },
+      "CTA2_RUP_1MNQ": {
+        "usd_mes": 466.6,
+        "sharpe": 1.328,
+        "worst_day_usd": -670.1,
+        "worst_lo_usd": -852.7,
+        "active_days_pct": 43.1,
+        "pct_days_risk_gt_3pct": 0.0,
+        "avg_risk_pct": 0.36,
+        "mc": {
+          "05x": {
+            "neto12": 276,
+            "mediana12": -293,
+            "p_loss12": 0.761,
+            "p_retiro12": 0.239,
+            "neto24": 1061,
+            "p_loss24": 0.49,
+            "evals24": 4.74,
+            "retiros24": 0.87
+          },
+          "1x": {
+            "neto12": 1140,
+            "mediana12": -98,
+            "p_loss12": 0.51,
+            "p_retiro12": 0.49,
+            "neto24": 3403,
+            "p_loss24": 0.175,
+            "evals24": 3.26,
+            "retiros24": 2.15
+          },
+          "0x": {
+            "neto12": -181,
+            "mediana12": -390,
+            "p_loss12": 0.912,
+            "p_retiro12": 0.088,
+            "neto24": -158,
+            "p_loss24": 0.787,
+            "evals24": 6.63,
+            "retiros24": 0.28
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      },
+      "CTA2_ORB_RUP_1MNQ": {
+        "usd_mes": 998.3,
+        "sharpe": 1.554,
+        "worst_day_usd": -2167.2,
+        "worst_lo_usd": -2167.2,
+        "active_days_pct": 50.7,
+        "pct_days_risk_gt_3pct": 3.71,
+        "avg_risk_pct": 1.44,
+        "mc": {
+          "05x": {
+            "neto12": 180,
+            "mediana12": -488,
+            "p_loss12": 0.672,
+            "p_retiro12": 0.328,
+            "neto24": 690,
+            "p_loss24": 0.418,
+            "evals24": 11.57,
+            "retiros24": 1.04
+          },
+          "1x": {
+            "neto12": 1683,
+            "mediana12": 1312,
+            "p_loss12": 0.349,
+            "p_retiro12": 0.652,
+            "neto24": 4092,
+            "p_loss24": 0.095,
+            "evals24": 8.28,
+            "retiros24": 2.83
+          },
+          "0x": {
+            "neto12": -581,
+            "mediana12": -781,
+            "p_loss12": 0.888,
+            "p_retiro12": 0.112,
+            "neto24": -1018,
+            "p_loss24": 0.788,
+            "evals24": 15.73,
+            "retiros24": 0.29
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      },
+      "CTA2_B2_FUTUROS_RTH": {
+        "usd_mes": 1232.8,
+        "sharpe": 1.868,
+        "worst_day_usd": -2167.2,
+        "worst_lo_usd": -2167.2,
+        "active_days_pct": 61.0,
+        "pct_days_risk_gt_3pct": 4.82,
+        "avg_risk_pct": 1.43,
+        "mc": {
+          "05x": {
+            "neto12": 535,
+            "mediana12": -488,
+            "p_loss12": 0.563,
+            "p_retiro12": 0.442,
+            "neto24": 1440,
+            "p_loss24": 0.299,
+            "evals24": 12.38,
+            "retiros24": 1.55
+          },
+          "1x": {
+            "neto12": 2805,
+            "mediana12": 2646,
+            "p_loss12": 0.21,
+            "p_retiro12": 0.793,
+            "neto24": 6476,
+            "p_loss24": 0.037,
+            "evals24": 8.31,
+            "retiros24": 4.31
+          },
+          "0x": {
+            "neto12": -531,
+            "mediana12": -878,
+            "p_loss12": 0.837,
+            "p_retiro12": 0.164,
+            "neto24": -913,
+            "p_loss24": 0.744,
+            "evals24": 17.13,
+            "retiros24": 0.44
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      },
+      "COMBINADA_1CTA_TRZ_ORB_RUP": {
+        "usd_mes": 2747.5,
+        "sharpe": 2.596,
+        "worst_day_usd": -2755.6,
+        "worst_lo_usd": -2755.6,
+        "active_days_pct": 90.6,
+        "pct_days_risk_gt_3pct": 15.56,
+        "avg_risk_pct": 1.92,
+        "mc": {
+          "05x": {
+            "neto12": 23,
+            "mediana12": -410,
+            "p_loss12": 0.533,
+            "p_retiro12": 0.51,
+            "neto24": 333,
+            "p_loss24": 0.518,
+            "evals24": 27.54,
+            "retiros24": 1.75
+          },
+          "1x": {
+            "neto12": 3826,
+            "mediana12": 3179,
+            "p_loss12": 0.113,
+            "p_retiro12": 0.896,
+            "neto24": 8360,
+            "p_loss24": 0.036,
+            "evals24": 18.09,
+            "retiros24": 5.93
+          },
+          "0x": {
+            "neto12": -1640,
+            "mediana12": -1854,
+            "p_loss12": 0.921,
+            "p_retiro12": 0.163,
+            "neto24": -3164,
+            "p_loss24": 0.964,
+            "evals24": 39.35,
+            "retiros24": 0.4
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      }
+    },
+    "corrs": {
+      "TRZ_SAFE_vs_ORB_RUP": 0.429,
+      "TRZ_SAFE_vs_B2_FUT_RTH": 0.417
+    },
+    "split_2_cuentas_sum_05x": {
+      "cuentas": [
+        "CTA1_TRZ_SAFE_040U_1MNQ",
+        "CTA2_B2_FUTUROS_RTH"
+      ],
+      "neto12_suma_usd": 2868,
+      "neto24_suma_usd": 6730,
+      "combinada_1cta_neto12_usd": 23,
+      "combinada_1cta_p_loss12": 0.533,
+      "cta1_p_loss12": 0.253,
+      "cta2_p_loss12": 0.563
+    }
+  }
+}

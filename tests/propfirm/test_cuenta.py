@@ -77,3 +77,42 @@ def test_bruto_cero_y_una_sola_evaluacion():
     igual = C.evaluar(p, None, ["FTMO_DOS_PASOS"], vols=(0.12,), caminos=300, bruto=p)["tabla"]
     assert igual["FTMO_DOS_PASOS|vol12|bruto_cero"] == igual["FTMO_DOS_PASOS|vol12|cero"]     # sin costos, bruto cero es neto cero
     with pytest.raises(ValueError): C.evaluar(p, None, ["FTMO_DOS_PASOS"], bruto=p - 0.001)
+
+
+def test_estres_ejecucion_detecta_breach_por_noticia_en_stop():
+    p = np.full(250, 0.0025)
+    lo = np.full(250, -0.005)
+    # 10 días con caída intradía -2,6%: seguros en BASE_05X (< 5%), breach (-5,2%) bajo choque 2× de noticia
+    p[::25] = -0.015
+    lo[::25] = -0.026
+    r = C.estres_ejecucion(p, lo, C.planes()["FTMO_DOS_PASOS"], caminos=1500, seed=11)
+    assert r["es_guia"] is True
+    assert r["veredicto_estres"] == "VULNERABLE_A_BREACH_NOTICIA"
+    assert r["factor_tamano_seguro_x2"] < 1.0
+    assert r["dll_broker_sugerido"] == pytest.approx(0.70 * 0.05)
+    assert r["escenarios"]["SLIP_NOTICIA_X2"]["evals24"] > r["escenarios"]["BASE_05X"]["evals24"]
+    assert r["escenarios"]["SLIP_Y_LATENCIA"]["neto12"] < r["escenarios"]["SLIP_NOTICIA_X2"]["neto12"]
+    assert r["escenarios"]["GAP_EXTREMO_X3_DECAIMIENTO"]["neto12"] < r["escenarios"]["BASE_05X"]["neto12"]
+
+
+def test_estres_ejecucion_robusta_con_riesgo_acotado():
+    p = np.full(250, 0.0020)
+    lo = np.full(250, -0.008)
+    r = C.estres_ejecucion(p, lo, C.planes()["FTMO_DOS_PASOS"], caminos=1000, seed=11)
+    assert r["factor_tamano_seguro_x2"] == 1.0
+    assert r["dll_broker_sugerido"] == pytest.approx(0.70 * 0.05)
+    assert r["veredicto_estres"] == "ROBUSTA_A_COLAS"
+
+
+def test_estres_capital_propio_cisne_negro_y_preservacion():
+    rng = np.random.default_rng(7)
+    p = rng.normal(0.0005, 0.008, 300)
+    lo = np.minimum(p, 0.0) - 0.002
+    r = C.estres_capital_propio(p, lo, capital=100_000.0, caminos=1500, shock_cisne_pct=0.15, seed=11)
+    assert r["es_guia"] is True
+    assert r["capital"] == 100_000
+    assert r["perdida_cisne_usd"] == 15_000
+    assert r["freno_mitad_usd"] == 10_000 and r["freno_pausa_usd"] == 18_000
+    assert r["escenarios"]["CISNE_NEGRO_UNICO"]["max_dd_mediano_pct"] >= 0.15
+    assert r["escenarios"]["GAP_OVER_X25"]["max_dd_p95_pct"] >= r["escenarios"]["BASE_05X"]["max_dd_p95_pct"]
+    assert 0.0 < r["factor_tamano_max_dd20"] <= 1.0
