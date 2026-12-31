@@ -100,8 +100,8 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Lectura unica REP SCHERMAN S3+S1 cerrada (NO_CONCLUYENTE C3, DESCARTA C4); cerrando subida privada EURUSD s1 v3 Tanda 1",
-  "sigue": "Verificar ready en Kaggle para EURUSD ticks + s1 v3, limpiar .bin y staging (+18 GB libres en C:), actualizar RESPUESTA_TICKS_FOREX",
+  "que": "Tanda 1 forex 100% cerrada (505.6M ticks privados en Kaggle, C: 24.93 GB libres + EURJPY ya en 2.0 GB); corriendo barrido Bloque 1+3 DESC en Colab",
+  "sigue": "Analizar RESULTADOS.json de Bloque 1+3 (fixes WMR/ECB/NYCut/LBMA + barridas Asia/Londres con lat 5s/60s), registrar factores y subir",
   "tras_factor": "F-CARTERA-GLOBAL-S3-S1-REP"
  },
  "mejoras": [
@@ -264,6 +264,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Veredicto honesto de REP registrado con alerta de correlacion de estres S3_US vs S3_NON_US 0.663 y S3_US vs IBS 0.573"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Validacion en vivo Quotex 14:30 UTC (EUR/JPY 92%/92%, GBP/USD 86%/90% + OPERACION PENDIENTE) incorporada al pre-registro"
   }
  ],
  "carpetas_de_lectura": [

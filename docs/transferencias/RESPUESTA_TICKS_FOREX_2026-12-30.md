@@ -1,24 +1,29 @@
 # Respuesta: ticks de Forex y oro al contado (2026-12-30)
 
-Estado: RESPUESTA PARCIAL (inventario completo + Paso 2a/2b/2c ejecutado sobre lo ya subido + estrategias JForex listas para Tanda 1; pendiente decisión/descarga local por espacio en disco).
+Estado: **TANDA 1 COMPLETA** (`2018-01 .. 2026-09` completos en `EURUSD`, `GBPUSD`, `XAUUSD` y `USDJPY`; `505.567.248` ticks empaquetados con **`0` errores** y subidos privados a Kaggle; limpieza local completada).
 Rama: `gemini/ticks-forex-y-binarias-20261230`.
 
 ## 1. Inventario verificado en Kaggle (privado, corte `< 2026-10-01`)
 
-| Símbolo | Dataset Kaggle (`nicolasbuttaro/...`) | Archivo(s) | Cobertura verificada | Tamaño | Faltante para Tanda 1 (`2018-01..2026-09`) |
+| Símbolo | Dataset(s) Kaggle (`nicolasbuttaro/...`) | Archivo(s) | Cobertura verificada | Tamaño | Faltante para Tanda 1 (`2018-01..2026-09`) |
 |---|---|---|---|---:|---|
 | **`USDJPY`** | `edgelab-dukascopy-usdjpy-2016-2022` + `edgelab-dukascopy-6j-usdjpy` | `USDJPY_ticks_2016..2022.parquet` + `USDJPY_ticks.parquet` | **`2016-01 .. 2026-09`** (`1.610` días `DESC`) | `3,56 GB` | **NADA** (completo) |
-| **`XAUUSD`** | `edgelab-dukascopy-xauusd-ticks-m1` | `XAUUSD_ticks.parquet` | **`2022-07 .. 2026-09`** (`51` meses, **`0` faltantes**, `258,5 M` ticks) | `2,68 GB` | `2018-01-01 .. 2022-06-30` |
-| **`EURUSD`** | `edgelab-dukascopy-6e-eurusd` | `EURUSD_ticks.parquet` | **`2023-01 .. 2026-09`** (`543` días `DESC`) | `0,88 GB` | `2018-01-01 .. 2022-12-31` |
-| **`GBPUSD`** | `edgelab-dukascopy-6b-gbpusd` | `GBPUSD_ticks.parquet` | **`2023-01 .. 2026-09`** (`544` días `DESC`) | `0,94 GB` | `2018-01-01 .. 2022-12-31` |
+| **`XAUUSD`** | `edgelab-forex-xauusd-ticks-1822-20261230` + `edgelab-forex-s1-20261230` (v3) + `edgelab-dukascopy-xauusd-ticks-m1` | `XAUUSD/s1_201801..202207.parquet` (`55 m`) + ticks `2018-01..2026-09` | **`2018-01 .. 2026-09`** (`210,3 M` ticks `18–22` + `258,5 M` `22–26`) | `2,41 GB` (`18–22`) + `2,68 GB` (`22–26`) | **NADA** (completo) |
+| **`EURUSD`** | `edgelab-forex-eurusd-ticks-1822-20261230` + `edgelab-forex-s1-20261230` (v3) + `edgelab-dukascopy-6e-eurusd` | `EURUSD/s1_201801..202212.parquet` (`60 m`) + ticks `2018-01..2026-09` | **`2018-01 .. 2026-09`** (`141,7 M` ticks `18–22` + `23–26`) | `1,76 GB` (`18–22`) + `0,88 GB` (`23–26`) | **NADA** (completo) |
+| **`GBPUSD`** | `edgelab-forex-ticks-20261230` + `edgelab-forex-s1-20261230` (v3) + `edgelab-dukascopy-6b-gbpusd` | `GBPUSD/s1_201801..202212.parquet` (`60 m`) + ticks `2018-01..2026-09` | **`2018-01 .. 2026-09`** (`153,6 M` ticks `18–22` + `23–26`) | `1,86 GB` (`18–22`) + `0,94 GB` (`23–26`) | **NADA** (completo) |
 
-- **Nota de calidad:** en `XAUUSD` (`calidad.json`) **no faltan meses** dentro de `2022-07 .. 2026-09` (`51/51` meses continuos).
+- **Manifiestos exactos Tanda 1 (`docs/transferencias/manifiestos_tanda1/`, `0` `desordenados`, `0` `puntas_invalidas` en los 3):**
+  - `GBPUSD_1822_MANIFIESTO.json`: `153.557.880` ticks, `60` meses (`20180101..20221230`), `sin_datos=[20210101]`.
+  - `XAUUSD_1822_MANIFIESTO.json`: `210.262.114` ticks, `55` meses (`20180102..20220701`; `202207` son `4.071` ticks del rollover CME del `2022-06-30`), `12` feriados (`Good Friday / Navidad / Año Nuevo`).
+  - `EURUSD_1822_MANIFIESTO.json`: `141.747.254` ticks, `60` meses (`20180101..20221230`), `sin_datos=[20210101]`.
+- **`nicolasbuttaro/edgelab-forex-s1-20261230` (v3, `178` archivos verificados):** `EURUSD` (`60` `s1` + manifiesto), `GBPUSD` (`60` `s1` + manifiesto) y `XAUUSD` (`55` `s1` + manifiesto).
 - **Otros pares (Tanda 2 y 3):** `AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY, XAGUSD, EURGBP, AUDJPY, EURCHF` no tienen ticks en Kaggle todavía (sólo M1 en `edgelab-dukascopy-m1-20261222`).
 
-## 2. Alerta de disco (Regla 4 del pedido)
+## 2. Estado de disco tras cierre de Tanda 1
 - Esta máquina **no tiene unidad `E:\`** — sólo **`C:\`** (`236,94 GB` totales).
-- Antes de la limpieza aprobada por Nico, `C:` tenía `14,60–18,20 GB` libres (debajo del mínimo de `50 GB`). Tras borrar los grupos A y B aprobados + cachés de Chrome (protegiendo `HOLDOUT_SELLADO`, `worktree_cloud`, `JForex4\Strategies`, `NinjaTrader.sqlite` y perfil de Chrome; se salteó `OneDrive\...\db\minute` para evitar hidratación de nube), `C:` quedó en **`40,06 GB` libres**. Ver `RESPUESTA_ANTIGRAVITY_2026-12-30.md`.
-- **Implicación operativa:** `GBPUSD_PRUEBA` ya terminó OK (`32 s`, `700.557` ticks) y fue validado end-to-end con `tools/ticks_forex.py` (ver sección 3b). Las 3 descargas de Tanda 1 siguen activas en paralelo al control `+60 min` (`EURUSD 318 bins / 0,79 GB` hasta `2019-01-06`; `GBPUSD 368 bins / 0,97 GB`; `XAUUSD 329 bins / 1,11 GB` hasta `2019-01-20`; `C:` `33,54 GB` libres, proyección `~13–14,5 GB` crudos / `~3,5–4 h` restantes). Al terminar cada símbolo, armar `s1_*.parquet` + `ticks_*.parquet` + `MANIFIESTO.json`, subir privado a `edgelab-forex-s1-20261230` / `edgelab-forex-ticks-20261230` y borrar `.bin` tras confirmar `ready`.
+- Tras confirmar `ready` (y los `178` archivos en `s1` v3) en Kaggle, se borraron los `.bin` crudos de `GBPUSD`, `XAUUSD` y `EURUSD` (`EUR_BINS_LEFT=0`) más las 5 carpetas de staging (`forex_tanda1_stage`, `kaggle_stage_s1`, `kaggle_stage_ticks`, `kaggle_stage_xau_tmp`, `kaggle_stage_eur_tmp`): **`+12,39 GB` liberados en la limpieza final**, dejando **`C:` con `24,93 GB` libres**.
+- *(Se conservaron intactos `HOLDOUT_SELLADO`, `GBPUSD/ticks_prueba_202403` [21 MB], `worktree_cloud`, `JForex4\Strategies` y `NinjaTrader.sqlite`.)*
+- **Capacidad para Tanda 2 (`2023-01..2026-09`):** `EURJPY`, `GBPJPY` y `AUDUSD` (~`2,5–3,5 GB` crudos c/u) entran cómodamente en paralelo manteniendo `> 12 GB` libres, o de a `2` si se quiere mayor margen.
 
 ## 3. Estrategias JForex 4 preparadas (`C:\Users\nicoc\JForex4\Strategies\`)
 Todas derivadas de la plantilla verificada `HD_HOLDOUT_TICKS_7.java` (`onlyM1=false`, `writeBin=true`, `writeCsv=false`, `outDir = C:\EdgeLab\dukascopy_desarrollo`, corte `<= 2026-09-30`, sintaxis balanceada y sin `getTimeOfFirstCandle`):
