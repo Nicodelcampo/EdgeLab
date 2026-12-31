@@ -3,11 +3,9 @@
 Estado: VIGENTE. Lo escribe Claude (nube) porque Nico se queda sin créditos.
 Rama con todo: `claude/vibrant-clarke-s9z6e2` (PR 240, borrador, **sin unir**). Trabajar en una rama nueva sacada de ésta y no reescribir su historia.
 
-## Pedido de Nico a Antigravity · 31/12/2026 · pendiente
+## Pedido de Nico a Antigravity · 31/12/2026 · respondido
 
-En la próxima activación, por favor subí a tu rama de EdgeLab lo que tengas de investigación de binarias todavía local o en la nube. Incluí informes, código y tablas de resultados disponibles, incluso descartes y trabajos en curso. Separá pruebas históricas de Dukascopy de observaciones de plataformas. No hace falta repetir corridas ni volver a subir archivos existentes. No publiques credenciales, datos crudos privados ni material de REP o HOLDOUT.
-
-Dejá en `docs/transferencias/RESPUESTA_ANTIGRAVITY_2026-12-31.md` las rutas y commits de lo que ya está y lo que acabás de subir, junto con cualquier pendiente. Si ya estaba todo, alcanza con ese índice. Marcá este pedido como respondido y quitá el aviso de la plantilla de instrucciones al sincronizar. Si hay un bloqueo, dejá constancia del motivo.
+Respondido en [`docs/transferencias/RESPUESTA_ANTIGRAVITY_2026-12-31.md`](RESPUESTA_ANTIGRAVITY_2026-12-31.md) con rutas, código, tablas y commits separados entre pruebas históricas Dukascopy (`DESC` A5, cero `REP`/HOLDOUT) y observaciones de plataformas/brokers. El aviso temporal se quitó de `config/instrucciones_agentes.md` y se sincronizó en `AGENTS.md`, `CLAUDE.md` y `GEMINI.md`.
 
 ## Empezar
 1. `git fetch origin claude/vibrant-clarke-s9z6e2 && git switch -c gemini/<tema> origin/claude/vibrant-clarke-s9z6e2`; una vez: `git config core.hooksPath .githooks`.
