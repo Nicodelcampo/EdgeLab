@@ -1,5 +1,7 @@
 # EdgeLab — Instrucciones de trabajo (Claude, Codex y Gemini)
 
+> **Sólo Antigravity · pedido de Nico del 31/12/2026, por única vez.** En tu próxima activación, subí a tu rama de GitHub la investigación pendiente de binarias y dejá los enlaces según [el traspaso](docs/transferencias/TRASPASO_ANTIGRAVITY_2026-12-30.md). Si ya respondiste, ignorá este aviso.
+
 > **North Star** `docs/NORTH_STAR.md` · `SHA256-BODY-ABOVE`: `@@NS@@`.
 > **Rama viva:** `foundation/f0b-compatibility-probe` (`git fetch` e integrar antes de `push`).
 > **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
