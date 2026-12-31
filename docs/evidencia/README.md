@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Swing 39](../research/regimen_nocturno_20261230/SWING39.md). RUPTURA_PREVIA reduce las caídas simuladas en dos referencias. La protección depende de poder neutralizar el largo.
+
 [Swing 38](../research/regimen_nocturno_20261230/SWING38.md). Mejora histórica con compra limitada y espera selectiva, dependiente de cinco fechas.
 
 [Swing 37](../research/regimen_nocturno_20261230/SWING37.md). Seguir en papel la salida de lunes a las 09:30. Mejora reciente, sin aporte antes de 2022.

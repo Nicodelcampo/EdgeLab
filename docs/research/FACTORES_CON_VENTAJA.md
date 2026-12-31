@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (144)
+## PISTA_VIVA (145)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Neutralización de largos swing por ruptura previa en MNQ** (`F-SWING-RUPTURA-NETA-39`, 2026-12-31, humano)
+  - Efecto: DESC 2020+, 427 entradas con cuatro plazas, +12642 USD. Caída M1 de espera 3879 a 3235. Placebo de las peores diez fechas no concluyente.
+  - Dónde: Canastas 37 y 38
+  - Siguiente: Probar en motor de órdenes el paso a cero y restauración. Sin abrir reservas.
+  - Evidencia: `docs/research/regimen_nocturno_20261230/SWING39.md`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas
