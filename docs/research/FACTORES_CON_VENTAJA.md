@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (139)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,11 +49,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM/RTY/EMD NT8, USA30/XAU/XAG/FRA/EUS/JPN Dukascopy + CBOE VXD/RVX/GVZ/VIX (DESC)
   - Siguiente: Priorizar YM+VXD y XAU+GVZ como piernas centrales S1 para lectura futura en REP
   - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADOS.json`
-- **Cartera global congelada sin cherry-picking: 50 % SCHERMAN_S3 en los 10 indices globales (incl. CHEIDXCHF) + 50 % SCHERMAN_S1 L5 (YM+VXD, NQ+VXN, XAU+GVZ [+ XAG+GVZ])** (`F-CARTERA-GLOBAL-S3-S1`, 2026-12-30, Antigravity)
-  - Efecto: DESC A5 (2016-01-04..2026-09-30, 1.548 dias, lat=1, 0 parametros re-optimizados): GLOBAL_50S3_50S1_C3 ret +4,63 %/ano, vol 3,36 %, Sharpe +1,377, MaxDD -5,19 %, 10/11 anos +, peor ano -0,29 %, ea/la +1,28/+1,48. GLOBAL_50S3_50S1_C4 (con XAG+GVZ): +5,20 %/ano, Sh +1,291, MaxDD -4,05 %, Calmar 1,29, ea/la +0,96/+1,53. S3_NON_US_ALL6 sola: +3,55 %/ano, Sh +0,818, 9/11 anos +. Corr S1_METALS vs resto: 0,006 a 0,116; S3_NON_US vs S1_EQ: 0,069. VT20 no mejora esta canasta diversificada (+1,291->+1,166)
-  - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, DESC
-  - Siguiente: Candidata principal congelada para una sola lectura futura de REP cuando Nico lo autorice (sin tocar HOLDOUT)
-  - Evidencia: `docs/research/cartera_global_scherman_20261230/EXPLORACION.md`, `docs/research/cartera_global_scherman_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -1615,10 +1610,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (139)
+## EN_SEGUIMIENTO (140)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Lectura unica congelada de REP (commit 4ecb1e7cc, cero HOLDOUT) de la cartera global SCHERMAN_S3 + S1** (`F-CARTERA-GLOBAL-S3-S1-REP`, 2026-12-31, Antigravity)
+  - Efecto: REP A5 (450 dias 2016-2026-09, lat=1, 0 cambios): GLOBAL_50S3_50S1_C3 ret +0,52 %/ano (2x +0,32 %), Sh +0,125 (retencion 9,1 %), t +0,17, DD -6,25 % -> NO_CONCLUYENTE. GLOBAL_50S3_50S1_C4 ret -0,41 %/ano (2x -0,69 %), Sh -0,099 -> DESCARTA. Desglose entry_REP: 9/14 piernas positivas (todas las de futuros US 6/6, JPN +86,6 bp PF 3,45, XAU+GVZ +68,2 bp WR 84,6 %; perdieron AUS/ESP/FRA/EUS/XAG). EQ5_REF: +2,25 %/ano, Sh +0,434 (5/5 piernas +), corr S1_METALS vs resto -0,11 a +0,07, pero S3_US vs IBS subio a 0,573 y vs S3_NON_US a 0,663
+  - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, REP ya leido
+  - Siguiente: NO gastar HOLDOUT en C3/C4. Seguir en forward en papel (e-proceso) solo el nucleo EQ5 (S3 ES/NQ + S1 YM+VXD/NQ+VXN/XAU+GVZ), sin re-elegir sobre REP
+  - Evidencia: `docs/research/cartera_global_scherman_20261230/PREREGISTRO_REP.md`, `docs/research/cartera_global_scherman_20261230/RESULTADO_REP.md`, `docs/research/cartera_global_scherman_20261230/RESULTADO_REP.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC

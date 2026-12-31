@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Turno nocturno: GBPUSD 1822 completo; XAUUSD s1 v2 live; subiendo backup privado XAUUSD ticks; GOLD_REOPEN 8.75y cerrado",
-  "sigue": "Confirmar XAUUSD ticks ready, borrar .bin (+6.27 GB), empaquetar/subir EURUSD 1822 y auditoria pre-Londres Deriv/Kalshi (~05:30 UTC)",
-  "tras_factor": "F-GOLD-REOPEN-SEC-NO"
+  "que": "Lectura unica REP SCHERMAN S3+S1 cerrada (NO_CONCLUYENTE C3, DESCARTA C4); cerrando subida privada EURUSD s1 v3 Tanda 1",
+  "sigue": "Verificar ready en Kaggle para EURUSD ticks + s1 v3, limpiar .bin y staging (+18 GB libres en C:), actualizar RESPUESTA_TICKS_FOREX",
+  "tras_factor": "F-CARTERA-GLOBAL-S3-S1-REP"
  },
  "mejoras": [
   {
@@ -260,6 +260,10 @@
   {
    "fecha": "2026-12-31",
    "que": "GOLD_REOPEN_SEC 8.75y (1.187 sesiones DESC) cerrado como NO_REPETIR (cambia de signo 2018-21 vs 2022-26 y par/impar)"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Veredicto honesto de REP registrado con alerta de correlacion de estres S3_US vs S3_NON_US 0.663 y S3_US vs IBS 0.573"
   }
  ],
  "carpetas_de_lectura": [
