@@ -100,14 +100,15 @@
   "MOTOR_V2 y mini-builder v2",
   "CRIPTO_COMBO y cripto taker 7 días",
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
-  "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)"
+  "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)",
+  "M2_WMR_DAILY_PREFIX (REP A5, 16:01->16:06 UK)"
  ],
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Prioridades 1, 2 y 3 completadas: guarda encaje en todo PREREGISTRO*.md, carteras 1A/1B depuradas (sin YEN_PAGO ni METALES_03) con estres vivo real, y binarias alta frecuencia (17,5 ops/m M2_WMR_DAILY_PREFIX 5/5 pares WR 62,6% t_cl=+7,31 vs placebo 50,6%)",
-  "sigue": "Verificar payout >=80% en vivo a 16:01->16:06 UK para M2_WMR_DAILY_PREFIX antes de pedir REP (con linea Encaje:); confirmar limpieza local JForex EURGBP/GBPJPY (~15-20 GB); decidir si abrir L2 DESC para compuertas livianas",
-  "tras_factor": "F-BINARIAS-ALTA-FREC-FLUJOS-TICKS"
+  "que": "M2_WMR_DAILY_PREFIX CONFIRMA_REP (5/5 pares, p_BE 63,7%); pistas nico66fx cerradas (Axi Select +EV, HELIOS 0/42, cap R_puntos ruido)",
+  "sigue": "Pedir OK a Nico para abrir HOLDOUT A5 unico de M2_WMR_DAILY_PREFIX (16:01->16:06 UK) y confirmar borrado local EURGBP/GBPJPY JForex",
+  "tras_factor": "F-PISTAS-NICO66FX-T2-T3-DESC"
  },
  "mejoras": [
   {
@@ -293,6 +294,10 @@
   {
    "fecha": "2026-12-31",
    "que": "edgelab/research/encaje.py (errores_preregistro_archivo y auditar_preregistros_desde) con regresion WMR_1600UK EOM en tests/test_encaje.py + auditoria de estres real sobre carteras limpias DESC"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Bug stop booleano->R_puntos corregido en Track 3; AXI_SELECT_INCUBATION_20K y AXI_SELECT_ACCEL_100K agregados a cuentas_saldo_fijo.json"
   }
  ],
  "carpetas_de_lectura": [
