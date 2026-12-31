@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (146)
+## PISTA_VIVA (148)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Índices CME, dos planes simulados
   - Siguiente: Medir costos CFD y swaps antes de valorar una evaluación. Reservas cerradas.
   - Evidencia: `docs/research/regimen_nocturno_20261230/SWING40.md`
+- **USDJPY binarias en el fixing de Tokio, días de pago japoneses** (`F-FIX-YEN-TICKS`, 2026-12-31, codex)
+  - Efecto: PUT 300 s a 00:55 UTC, acierto 67,3 % en 407 días DESC con 1 s de demora y 62,4 % con 5 s. A plazo 5 s la ventaja es frágil.
+  - Dónde: USDJPY en ticks, EURJPY GBPJPY AUDJPY en M1
+  - Siguiente: Comparar en demo pago, reloj y liquidación. Contar los cruces JPY como una apuesta. No extrapolar a OTC.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/EXPLORACION.md`, `docs/research/patas_y_binarias_20261231/BINARIAS41.csv`, `docs/research/patas_y_binarias_20261231/PLATAFORMAS.md`
+- **Oro de madrugada tras Shanghái junto a Espera38 y ruptura previa** (`F-ORO-SWING-41`, 2026-12-31, codex)
+  - Efecto: 198 operaciones DESC aportan USD 11.606, correlación diaria −0,021. El drawdown de cierre sube y en 90 ruedas no se simularon retiros positivos.
+  - Dónde: GC con costes MGC y swing de índices
+  - Siguiente: Verificar fills MGC y contribución bajo estrés en papel. No presentar como cobertura ni comprar evaluación.
+  - Evidencia: `docs/research/patas_y_binarias_20261231/CANASTA.md`, `docs/research/patas_y_binarias_20261231/APORTE41.csv`, `docs/research/patas_y_binarias_20261231/RETIROS41.csv`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas

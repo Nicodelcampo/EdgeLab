@@ -528,3 +528,24 @@ def test_push_kernel_bloquea_sintaxis_holdout_y_script_de_datos_sin_guarda(tmp_p
         raise AssertionError("require_canonical_kernel=True debio exigir contrato canonico")
     except KaggleBridgeError as exc:
         assert "puerta_kernel" in str(exc)
+
+
+def test_inventario_continua_sin_token_y_controla_paginas(monkeypatch):
+    import pytest
+    from tools.kaggle_drive_bridge import KaggleClient
+    c=KaggleClient({})
+    paginas=[]
+    def listar(path,params):
+        i=int(params["page"])
+        paginas.append(i)
+        return [{"ref":f"dueño/{n}"} for n in range(20*(i-1),min(20*i,64))]
+    monkeypatch.setattr(c,"_get_json",listar)
+    r=c.all_my_datasets()
+    assert paginas==[1,2,3,4] and r["returned_count"]==64
+    assert r["results"][-1]["ref"]=="dueño/63"
+    monkeypatch.setattr(c,"_get_json",lambda *a:[{"ref":str(i)} for i in range(20)])
+    with pytest.raises(KaggleBridgeError,match="repitió"):
+        c.all_my_datasets()
+    monkeypatch.setattr(c,"_get_json",lambda *a:{"error":"no disponible"})
+    with pytest.raises(KaggleBridgeError,match="inesperada"):
+        c.all_my_datasets()

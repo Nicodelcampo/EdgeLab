@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 146 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 148 | Palancas (`PALANCA_DE_DISENO`): 142
   - `F-SWING-RUPTURA-NETA-39` (2026-12-31): Neutralización de largos swing por ruptura previa en MNQ
   - `F-SWING-ORB-40` (2026-12-31): ORB junto con ruptura y swing, reservando capacidad de restauración
+  - `F-ORO-SWING-41` (2026-12-31): Oro de madrugada tras Shanghái junto a Espera38 y ruptura previa
+  - `F-FIX-YEN-TICKS` (2026-12-31): USDJPY binarias en el fixing de Tokio, días de pago japoneses
   - `F-SWING-LIMITE-ESPERA-38` (2026-12-30): Orden limitada a cuarto de rango y espera ante venta nocturna y diurna en IBS
   - `F-PRIMA-NOCHE-TRANSFERENCIA-35` (2026-12-30): Prima nocturna positiva para mínimos de siete e IBS extremo
-  - `F-NQ-MINIMO7-PRIMA-IBS` (2026-12-30): Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida
-  - `F-LUNES-PRIMA-NO-POSITIVA-APERTURA-37` (2026-12-30): Lunes bajo viernes con IBS menor a 0,50 y prima no positiva, salida 09:30
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 

@@ -36,3 +36,41 @@ def test_la_linea_final_cita_las_ramas():
     linea = [l for l in A.ficha("subasta del tesoro ZN ZB", fuente=lambda: PRS).splitlines() if l.startswith("Antecedentes:")][-1]
     assert "ramas abiertas: subastas_tesoro_20261211 (PR 211)" in linea
     assert "ramas abiertas" not in A.ficha("subasta del tesoro", ramas=False).splitlines()[-1]
+
+
+def test_fuentes_historicas_y_factores_vigentes(tmp_path):
+    f=tmp_path/"docs/evidencia/procedencia.csv"
+    f.parent.mkdir(parents=True)
+    f.write_text("ruta,rama,fuente\ndocs/research/binarias_20261230/IDEAS.md,otra,idea\n"
+                 "docs/research/binarias_20261230/EXPLORACION.md,otra,estudio\n",encoding="utf-8")
+    hits=A.referencias_ramas(["binarias"],tmp_path)
+    assert [r["fuente"] for r in hits]==["estudio"]
+    libro=tmp_path/"memoria.jsonl"
+    libro.write_text('{"id":"a","estado":"NO_REPETIR","factor":"yen binaria"}\n'
+                     '{"id":"b","reemplaza":"a","factor":"yen binaria"}\n'
+                     '{"id":"c","factor":"yen yen yen yen"}\n',encoding="utf-8")
+    assert [r["id"] for r in A.factores_relevantes(["yen","binaria"],libro)]==["b","c"]
+
+
+def test_cache_pr_invalida_ambas_puntas(tmp_path,monkeypatch):
+    (tmp_path/"runs").mkdir()
+    llamadas=[]
+    def gh(ruta):
+        llamadas.append(ruta)
+        return [{"filename":"docs/research/nuevo/EXPLORACION.md","patch":"@@ -0 +1 @@\n+# Yen","status":"added"}]
+    monkeypatch.setattr(A,"_gh",gh)
+    pr=dict(number=5,base=dict(sha="b"),head=dict(sha="h",ref="rama"),title="t")
+    for _ in range(2):
+        assert A._leer_pr("repo",pr,tmp_path)["prereg"][0]["texto"]=="# Yen"
+    assert len(llamadas)==1
+    for punta in ["head","base"]:
+        pr[punta]["sha"]+="2"
+        A._leer_pr("repo",pr,tmp_path)
+    assert len(llamadas)==3
+
+
+def test_presupuesto_no_infiere_muestra_libre(tmp_path,monkeypatch):
+    monkeypatch.setattr(A,"R",tmp_path)
+    texto=" ".join(A.presupuesto("PRUEBA_A5"))
+    assert "limpia para el linaje" not in texto
+    assert "a5_bloque" in texto and "TERMINAL" in texto and "uso desconocido" in texto

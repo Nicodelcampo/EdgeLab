@@ -262,7 +262,9 @@ class KaggleClient:
         if query:
             params["search"] = query
         data = self._get_json("/datasets/list", params)
-        items = data if isinstance(data, list) else []
+        if not isinstance(data, list):
+            raise KaggleBridgeError("Respuesta inesperada de Kaggle al listar datasets")
+        items = data
         return {
             "group": "my",
             "query": query,
@@ -271,6 +273,23 @@ class KaggleClient:
             "potentially_truncated": len(items) >= 20,
             "results": items,
         }
+
+    def all_my_datasets(self, query: str | None = None) -> dict[str, Any]:
+        """Kaggle puede devolver veinte resultados sin token aun cuando quedan páginas."""
+        items = {}
+        for page in range(1, 501):
+            response = self.list_my_datasets(query=query, page=page)
+            before = len(items)
+            for row in response["results"]:
+                if not isinstance(row, dict) or not row.get("ref"):
+                    raise KaggleBridgeError("Dataset sin referencia de Kaggle")
+                items.setdefault(row["ref"], row)
+            if response["results"] and len(items) == before:
+                raise KaggleBridgeError("Kaggle repitió una página. Inventario incompleto")
+            if not response["potentially_truncated"]:
+                return dict(group="my", query=query, pages=page, returned_count=len(items),
+                            potentially_truncated=False, results=list(items.values()))
+        raise KaggleBridgeError("Inventario incompleto por límite de páginas")
 
     def list_dataset_files(self, dataset: str, page_size: int = 100, page_token: str | None = None) -> dict[str, Any]:
         owner, slug, _ = parse_dataset_ref(dataset)
@@ -816,10 +835,10 @@ def process_bridge_request(
             page=int(params.get("page", 1)),
         )
     elif action == "list_my_datasets":
-        result = client.list_my_datasets(
-            query=params.get("query"),
-            page=int(params.get("page", 1)),
-        )
+        if params.get("all_pages") is True:
+            result = client.all_my_datasets(query=params.get("query"))
+        else:
+            result = client.list_my_datasets(query=params.get("query"), page=int(params.get("page", 1)))
     elif action == "list_dataset_files":
         _check_not_sealed(params["dataset"])
         result = client.list_dataset_files(
@@ -1015,7 +1034,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bridge-dir", type=Path, help="Path to synced Google Drive folder (e.g., EdgeLab_Bridge)")
     parser.add_argument("--watch", action="store_true", help="Run continuous watcher on --bridge-dir")
     parser.add_argument("--once", action="store_true", help="Process current inbox once and exit")
-    parser.add_argument("--list-my-datasets", action="store_true", help="Test credentials by listing private datasets")
+    parser.add_argument("--list-my-datasets", action="store_true", help="List all pages of private datasets (metadata only)")
     parser.add_argument("--inspect", type=str, help="Inspect owner/dataset metadata and files")
     parser.add_argument("--chunk-file", type=Path, help="Split a local file into <9 MB Drive chunks")
     parser.add_argument("--out-dir", type=Path, help="Output directory for --chunk-file")
@@ -1056,7 +1075,7 @@ def main(argv: list[str] | None = None) -> int:
                           allowed_source_owners=tuple(args.allow_source_owner), repos=repos)
 
     if args.list_my_datasets:
-        print(json.dumps(client.list_my_datasets(), indent=2))
+        print(json.dumps(client.all_my_datasets(), indent=2))
         return 0
 
     if args.inspect:

@@ -132,9 +132,8 @@ def cmd_buscar(idea: str, familia: str | None) -> int:
     a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
     from edgelab.sdk.fichas import ya_medidas
     if fichas := ya_medidas(idea): print("\n== Fichas ya medidas (sólo DESC) ==\n" + "\n".join(fichas))
-    print("\n== Código que ya lo hace ==")
-    b, _ = _correr("tools/existente.py", "buscar", idea, "-k", "8")
-    return a or b
+    # La ficha de antecedentes ya incluye los ocho resultados de existente.buscar.
+    return a
 
 
 def cmd_cerrar(camp_id: str, commit: bool = False) -> int:

@@ -10,6 +10,8 @@ documentos, código reutilizable, ventanas del holdout ya consumidas y datos que
 Ramas abiertas (2026-12-11): el mismo día se midió la subasta del Tesoro en dos familias de dos ramas (PR 205 y PR 211) porque esta
 ficha solo miraba la rama propia. Ahora también lee los pre-registros y los factores nuevos de los PR abiertos de los últimos días.
 """
+import csv
+import os
 import json
 import re
 import shutil
@@ -22,12 +24,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 R = ROOT / "docs/research"
 VACIAS = {"de", "la", "el", "los", "las", "en", "con", "por", "para", "que", "una", "uno", "sin", "del", "más", "mas", "y", "o", "a"}
-# Ventanas de datos estándar del repo (fuentes_ticks y catálogo). «limpia» = nadie del linaje la nombra en sus documentos.
-VENTANAS = [("DESC", "2025-08 → 2026-03", ("20250805", "2025-08", "DESC")), ("REP", "2026-04 → 2026-09", ("20260401", "2026-04", "réplica", "REP")),
-            ("SPOT 2023–2025", "Dukascopy 2023-01 → 2025-07 (CFD; futuros no hay)", ("2023", "20230103", "2024")),
-            ("HOLDOUT", "desde la sesión CME del 2026-10-01 (una apertura por familia)", ())]
-
-
 def palabras(q: str) -> list:
     return [w for w in re.findall(r"[a-záéíóúñ0-9]+", q.lower()) if len(w) >= 2 and w not in VACIAS]
 
@@ -58,14 +54,55 @@ def presupuesto(familia: str) -> list:
     for l in _jsonl(R / "LINAJES.jsonl"):
         if l["familia"] in lin: carpetas |= set(re.findall(r"docs/research/([\w\-]+)/", l.get("justificacion", "")))
     texto = " ".join(p.read_text(encoding="utf-8", errors="ignore") for c in carpetas for p in (R / c).glob("*.md") if (R / c).is_dir())
-    for nom, desc, marcas in VENTANAS:
-        if nom == "HOLDOUT":
-            u = [x for f in lin if (x := HV.ultima_consumida(f))]; ap = [a for f in lin for a in HV.aperturas_vigentes(f)]
-            md.append(f"- **{nom}** {desc}: consumido hasta {max(u) if u else '—'}; aperturas del linaje: {len(ap)}"
-                      + (f" ({', '.join(a['cid'] for a in ap)})" if ap else "") + "."); continue
-        usada = [m for m in marcas if m in texto]
-        md.append(f"- **{nom}** {desc}: " + (f"**mirada** por el linaje (aparece {usada[0]!r} en sus documentos)" if usada else "limpia para el linaje (verificar)"))
+    from edgelab.holdout import HOLDOUT_PRIMERA_SESION_INT
+    md.append("- A5 asigna meses por año y aplica embargo por sesión. Usar a5_bloque y sólo DESC para explorar.")
+    for nom in ("DESC", "REP", "HOLDOUT"):
+        mencion = bool(re.search(rf"\b{nom}\b", texto, re.I))
+        md.append(f"- **{nom}** " + ("mencionado" if mencion else "sin mención, uso desconocido"))
+    u = [x for f in lin if (x := HV.ultima_consumida(f))]
+    ap = [a for f in lin for a in HV.aperturas_vigentes(f)]
+    md.append(f"- Registro de HOLDOUT del linaje hasta {max(u) if u else '—'}, aperturas {len(ap)} "
+              + ", ".join(a["cid"] for a in ap))
+    md.append(f"- TERMINAL reservado desde {HOLDOUT_PRIMERA_SESION_INT}. La falta de registro no autoriza lecturas.")
     return md + [""]
+
+
+def referencias_ramas(ws, root):
+    """Fuentes históricas del catálogo local, incluso cuando una rama no tiene PR abierto."""
+    catalogo = root / "docs/evidencia/procedencia.csv"
+    if not catalogo.is_file() or not ws:
+        return []
+    hits = {}
+    with catalogo.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            ruta = r["ruta"]
+            if not ruta.endswith(".md") or not ruta.startswith(("docs/research/", "docs/transferencias/")):
+                continue
+            nombre = ruta.split("/")[-1]
+            if not nombre.startswith(("EXPLORACION", "RESULTADO", "RESPUESTA", "SWING", "IDEAS")):
+                continue
+            score = _puntaje(ruta, ws)
+            if not score or (root / ruta).exists():
+                continue
+            carpeta = ruta.rsplit("/",1)[0]
+            clave = (score, not nombre.startswith("IDEAS"), ruta)
+            if carpeta not in hits or clave > hits[carpeta][0]:
+                hits[carpeta] = (clave, r)
+    return [r for _,r in sorted(hits.values(), key=lambda h:h[0], reverse=True)[:5]]
+
+
+def factores_relevantes(ws, libro):
+    from edgelab.research.factores import cargar
+    filas = []
+    for e in cargar(libro):
+        texto = " ".join(str(e.get(k) or "") for k in ("id","factor","resumen","donde","efecto"))
+        score = _puntaje(texto,ws)
+        if score:
+            # Cobertura de conceptos antes que cantidad de repeticiones de un solo término.
+            cobertura = sum(bool(_puntaje(texto,[w])) for w in set(ws))
+            filas.append((cobertura,score,e))
+    filas.sort(key=lambda fila:(fila[0],fila[1],fila[2].get("fecha","")),reverse=True)
+    return [e for _,_,e in filas[:12]]
 
 
 def _gh(ruta: str, crudo: bool = False):
@@ -82,31 +119,63 @@ def _repo() -> str:
     return m.group(1) if m else "Nicodelcampo/EdgeLab"
 
 
+def _paginas_gh(ruta):
+    for n in range(1, 101):
+        pagina = _gh(f"{ruta}&page={n}")
+        yield from pagina
+        if len(pagina) < 100:
+            return
+    raise RuntimeError("GitHub no terminó la paginación")
+
+
+def _leer_pr(repo, pr, root):
+    """Reusar sólo si tanto la base como la punta del PR siguen iguales."""
+    clave = [repo, pr["number"], pr["base"]["sha"], pr["head"]["sha"], pr["head"]["ref"], pr["title"], 1]
+    cache = root / "runs/cache/antecedentes" / f"{pr['number']}.json"
+    try:
+        previo = json.loads(cache.read_text(encoding="utf-8"))
+        if previo["clave"] == clave and isinstance(previo["datos"]["prereg"],list):
+            return previo["datos"]
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    prereg, factores = [], []
+    for f in _paginas_gh(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100"):
+        ruta = f["filename"]
+        if f.get("status") == "removed" or not ruta.startswith("docs/research/"):
+            continue
+        if re.search(r"/(PRE_?REGISTRO|RESULTADO|EXPLORACION)[^/]*\.md$", ruta):
+            # En documentos agregados, el parche ya contiene la cabecera.
+            texto = ""
+            if f.get("status")=="added":
+                texto = "\n".join(l[1:] for l in f.get("patch","").splitlines() if l.startswith("+"))[:2000]
+            if not texto:
+                texto = _gh(f"repos/{repo}/contents/{ruta}?ref={pr['head']['sha']}", crudo=True)[:2000]
+            prereg.append({"ruta": ruta, "texto": texto})
+        elif ruta.endswith("FACTORES.jsonl"):
+            for l in f.get("patch","").splitlines():
+                if l.startswith("+{"):
+                    factores.append(json.loads(l[1:]))
+    datos = dict(pr=pr["number"],rama=pr["head"]["ref"],titulo=pr["title"],prereg=prereg,factores=factores)
+    if (root/"runs").is_dir():
+        try:
+            cache.parent.mkdir(parents=True,exist_ok=True)
+            tmp=cache.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(dict(clave=clave,datos=datos)),encoding="utf-8")
+            tmp.replace(cache)
+        except OSError:
+            pass
+    return datos
+
+
 def fuente_gh(dias: int = 90, base: str = "foundation/f0b-compatibility-probe") -> list:
     """PR abiertos hacia `base` tocados en los últimos `dias`, con sus pre-registros y resultados (cabecera) y los factores que agregan.
     Eran 2 días: once PR de resultados quedaron invisibles para `buscar` una semana (2026-12-17).
     Devuelve [{pr, rama, titulo, prereg: [{ruta, texto}], factores: [dict]}]. Lee solo lo que cada PR agrega bajo docs/research."""
     repo, desde = _repo(), datetime.now(timezone.utc) - timedelta(days=dias)
     actual = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    def leer(pr: dict) -> dict:
-        prereg, factores = [], []
-        for f in _gh(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100"):
-            ruta = f["filename"]
-            if f.get("status") == "removed" or not ruta.startswith("docs/research/"): continue
-            if re.search(r"/(PRE_?REGISTRO|RESULTADO)[^/]*\.md$", ruta):
-                try: texto = _gh(f"repos/{repo}/contents/{ruta}?ref={pr['head']['sha']}", crudo=True)[:2000]
-                except RuntimeError: texto = ""
-                prereg.append({"ruta": ruta, "texto": texto})
-            elif ruta.endswith("FACTORES.jsonl"):
-                for l in (f.get("patch") or "").splitlines():
-                    if l.startswith("+{"):
-                        try: factores.append(json.loads(l[1:]))
-                        except ValueError: pass
-        return {"pr": pr["number"], "rama": pr["head"]["ref"], "titulo": pr["title"], "prereg": prereg, "factores": factores}
-
-    prs = [pr for pr in _gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100")
+    prs = [pr for pr in _paginas_gh(f"repos/{repo}/pulls?state=open&base={base}&per_page=100")
            if pr["head"]["ref"] != actual and datetime.fromisoformat(pr["updated_at"].replace("Z", "+00:00")) >= desde]
-    with ThreadPoolExecutor(6) as ex: return list(ex.map(leer, prs))
+    with ThreadPoolExecutor(6) as ex: return list(ex.map(lambda pr: _leer_pr(repo,pr,ROOT), prs))
 
 
 def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
@@ -129,7 +198,7 @@ def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
                              f"{e.get('id', '?')} (PR {pr['pr']})"))
     hits.sort(key=lambda x: -x[0])
     md = ["## Ramas abiertas (otras familias en curso)", "", f"PR abiertos revisados: {', '.join(str(p['pr']) for p in prs) or 'ninguno'}.", ""]
-    md += [h[1] for h in hits[:10]] or ["- Ninguna rama abierta pre-registró algo parecido."]
+    md += [h[1] for h in hits[:10]] or ["- Ninguna rama revisada presentó coincidencias."]
     if hits: md.append("- Si es la misma idea: no la midas otra vez en otra familia; sumate a esa rama o esperá su resultado (cuenta como un solo ensayo).")
     return md + [""], (", ".join(dict.fromkeys(h[2] for h in hits[:4])) or "ninguna")
 
@@ -137,21 +206,29 @@ def ramas_abiertas(ws, fuente=None, minimo: int = 2) -> tuple:
 def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -> str:
     import familias as FA
     from existente import buscar
-    ws = palabras(q); md = [f"# Antecedentes: «{q}»", ""]; codigo = buscar(q, k=8)
+    ws = palabras(q); md = [f"# Antecedentes: «{q}»", ""]
     red = ThreadPoolExecutor(1).submit(ramas_abiertas, ws, fuente) if ramas else None          # la red trabaja mientras se lee el repo
+    codigo = buscar(q, k=8)
     fam = sorted(((_puntaje(json.dumps(f, ensure_ascii=False), ws), f) for f in FA.tabla()), key=lambda x: -x[0])
     md += ["## Familias parecidas", "", "| familia | padres | pruebas | último desenlace | factores |", "|---|---|---|---|---|"]
     md += [f"| {f['familia']} | {', '.join(f['padres'])} | {f['pruebas']} | {(f['desenlaces'] or ['—'])[-1]} | {', '.join(f['factores'][:3])} |"
            for s, f in fam[:8] if s > 0]
-    fac = sorted(((_puntaje(e.get("factor", e.get("resumen", "")) + " " + e.get("donde", "") + " " + e.get("efecto", ""), ws), e) for e in _jsonl(R / "FACTORES.jsonl")), key=lambda x: -x[0])
-    md += ["", "## Factores relacionados (NO_REPETIR primero)", ""]
-    md += [f"- **{e['estado']}** `{e['id']}`: {e.get('factor', e.get('resumen', ''))} — {e.get('siguiente', '')[:160]}"
-           for s, e in sorted([x for x in fac[:12] if x[0] > 0], key=lambda x: (x[1]["estado"] != "NO_REPETIR", -x[0]))]
+    fac = factores_relevantes(ws, R / "FACTORES.jsonl")
+    md += ["", "## Factores vigentes (NO_REPETIR primero)", ""]
+    for e in sorted(fac, key=lambda x:x["estado"]!="NO_REPETIR"):
+        fuente = (e.get("evidencia") or [""])[0]
+        md += [f"- **{e['estado']}** `{e['id']}` {e.get('factor', e.get('resumen', ''))} — {e.get('efecto','')[:180]}",
+               f"  Siguiente prueba — {e.get('siguiente','')[:180]} · `{fuente}`"]
+    if fuentes := referencias_ramas(ws, ROOT):
+        md += ["", "## Otras ramas en el catálogo local (histórico, verificar vigencia)", ""]
+        md += [f"- [{f['ruta']}]({f['fuente']}) · {f['rama']}" for f in fuentes]
     docs = []
     for p in R.glob("**/*.md"):
-        try: cab = p.read_text(encoding="utf-8", errors="ignore")[:600]
+        try:
+            with p.open(encoding="utf-8", errors="ignore") as archivo:
+                cab = archivo.read(600)
         except OSError: continue
-        s = _puntaje(p.name + " " + cab, ws)
+        s = _puntaje(p.parent.name + " " + p.name + " " + cab, ws)
         if s >= 2: docs.append((s, p))
     md += ["", "## Documentos", ""] + [f"- `{p.relative_to(ROOT)}`" for s, p in sorted(docs, key=lambda x: -x[0])[:10]]
     try:
@@ -161,8 +238,8 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
         if fts_hits:
             md += ["", "## Índice FTS5 completo (research_index.sqlite)", ""]
             md += [f"- [{h['kind']}] `{h['path']}` ({h['family']} | {h['status'] or '—'}) — {h['title'][:100]}" for h in fts_hits[:8]]
-    except Exception:
-        pass
+    except Exception as error:
+        md.append(f"- No se pudo consultar el índice FTS5 ({type(error).__name__}).")
     md += ["", "## Código reutilizable (tools/existente.py)", ""] + [f"- `{r['ref']}` — {r['doc'][:120]}" for r in codigo]
     md += ["", "## Ventanas del holdout ya consumidas (todas las familias)", ""]
     md += [f"- {r['familia']}: {r['desde']} → {r['hasta']} (relacionadas: {', '.join(r.get('relacionadas', []))})" for r in _jsonl(R / "HOLDOUT_VENTANAS.jsonl")
@@ -175,13 +252,13 @@ def ficha(q: str, familia: str | None = None, ramas: bool = True, fuente=None) -
             md += ["", "## Bloqueo de memoria activa (NO_REPETIR)", ""]
             md += [f"- `{c['id']}` ({', '.join(c['motivos'])}): {c['factor']}" for c in col[:6]]
             md.append("- Todo pre-registro relacionado exige: `Cambio respecto a falla previa: <qué cambia estructuralmente>`.")
-    except Exception:
-        pass
+    except Exception as error:
+        md.append(f"- Control NO_REPETIR incompleto ({type(error).__name__}). Revisar FACTORES.jsonl.")
     corto = None
     if red:
         bloque, corto = red.result()
         md += [""] + bloque
-    nr = [e["id"] for s, e in fac[:12] if s > 0 and e["estado"] == "NO_REPETIR"]
+    nr = [e["id"] for e in fac if e["estado"] == "NO_REPETIR"]
     md += ["", f"Antecedentes: «{q}» — familias parecidas: {', '.join(f['familia'] for s, f in fam[:3] if s > 0) or 'ninguna'}; "
                f"NO_REPETIR: {', '.join(nr[:4]) or 'ninguno'}; código: {', '.join(r['ref'] for r in codigo[:3]) or '—'}"
                + (f"; ramas abiertas: {corto}" if corto is not None else "")]

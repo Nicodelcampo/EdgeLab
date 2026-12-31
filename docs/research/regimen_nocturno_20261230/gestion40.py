@@ -49,6 +49,19 @@ def fuentes():
     return sw,x
 
 
+def trayecto(b,r):
+    i,j=pd.Timestamp(r.entra_ny),pd.Timestamp(r.sale_ny)
+    v=b.loc[i:j]
+    assert v.index[0]==i and v.index[-1]==j and v.ses.eq(r.sesion).all()
+    assert np.isclose(v.open.iloc[0],r.precio_entrada,rtol=0,atol=1e-7)
+    if not r.stop:
+        assert np.isclose(v.open.iloc[-1],r.precio_salida,rtol=0,atol=1e-7)
+    px=v.close.to_numpy().copy()
+    px[-1]=r.precio_salida
+    serie=(px-r.precio_entrada)*r.mult*(1 if r.lado=="COMPRA" else -1)-r.costo
+    return pd.Series(np.diff(serie,prepend=0.),index=v.index)
+
+
 def tramos(sw,x):
     zonas={};intr={}
     for m,g in sw.groupby("mercado"):
@@ -57,12 +70,7 @@ def tramos(sw,x):
             zonas.setdefault(k,[]).append(cambios(b,y)[0])
         if m=="NQ":
             for r in x.itertuples():
-                v=b.loc[pd.Timestamp(r.entra_ny):pd.Timestamp(r.sale_ny)]
-                assert v.ses.eq(r.sesion).all() and np.isclose(v.open.iloc[0],r.precio_entrada)
-                px=v.close.to_numpy().copy()
-                px[-1]=r.precio_salida
-                serie=(px-r.precio_entrada)*r.mult*(1 if r.lado=="COMPRA" else -1)-r.costo
-                intr[r.Index]=pd.Series(np.diff(serie,prepend=0.),index=v.index)
+                intr[r.Index]=trayecto(b,r)
         del b
     return zonas,intr
 
