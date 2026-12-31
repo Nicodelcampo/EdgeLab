@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (140)
+## PISTA_VIVA (142)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: EURJPY y GBPJPY M1 Dukascopy (2016-2026-09 DESC), ~7 ops/ano calendario
   - Siguiente: Verificar swap real asimetrico y spread real de EURJPY/GBPJPY en FTMO/5%ers (con ticks EURJPY/GBPJPY) antes de pensar en REP; no tocar HOLDOUT
   - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/IDEAS.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
+- **Auditoria K33/horario/meseta de A1_DN_EURJPY_GBPJPY (EURJPY vs GBPJPY L20 H10, triple swap miercoles, ejecucion 08UTC vs 00UTC)** (`F-FX-DN-EURJPY-GBPJPY-AUDIT-K33`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09): sobrevive K33_1X (n=75, WR 72,0%, PF 2,38, +14,52 pb, t=+3,09, ex5=+9,72, 11/11 anos positivos), K33_15X (+12,82 pb, t=+2,70), K33_2X (+11,12 pb, t=+2,32) y ejecucion 08:00 UTC (+12,31 pb, t=+2,70, ex5=+7,15). Meseta 45/45 celdas positivas (10 con t>=2,0). Ambos lados ganan (L +15,54 / S +13,14), aunque L concentra ea (+25,1/-0,7) y S concentra la (+3,1/+24,5)
+  - Dónde: EURJPY y GBPJPY M1 Dukascopy DESC (2016-2026-09)
+  - Siguiente: Validar en ticks reales (EURJPY ya subido + GBPJPY pendiente) y pedir permiso a Nico para lectura unica de REP
+  - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/IDEAS.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADOS.json`
+- **Anatomia en ticks/s1 de WMR_1600UK EOM vs T1_EOM vs NON_EOM (15:30-16:45 UK, EURUSD/GBPUSD)** (`F-WMR1600-EOM-TICKS-ANATOMIA`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2018-2026-07): patron pre-fix (+1,47 pb GBP / +1,05 pb EUR entre 15:55 y 16:00 UK) y reversion post-fix (-2,02 pb / -1,55 pb a +30m), exclusivo de EOM (T1_EOM GBPUSD EV80 -7% a -19%; NON_EOM +0,42/+0,53 pb). Spread real al fix 0,53 pb GBP / 0,25 pb EUR. Canasta GBPUSD+EURUSD 16:01 1800s: n=120, WR 65,8%, EV80 +18,5% (t=+2,36), EV90 +25,1%
+  - Dónde: GBPUSD y EURUSD ticks/s1 Dukascopy DESC (2018-2026-07)
+  - Siguiente: Refinamiento descriptivo (multiplicidad en offsets 16:01 FADE_PREFIX_15M); verificar payout real de Quotex/IQ/PO en cuenta real y pedir permiso si se decide lectura unica de REP
+  - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -2330,7 +2340,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (423)
+## NO_REPETIR (424)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2359,6 +2369,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EURUSD, GBPUSD, XAUUSD, USDJPY ticks/s1 Dukascopy (2018-01..2026-07 DESC, ~1.300 dias/simbolo)
   - Siguiente: No abrir REP ni HOLDOUT; no usar limites pasivos para rescatar reversiones cortas FX/oro sin filtro estructural de flujo
   - Evidencia: `docs/research/forex_limite_ticks_fillthrough_20261231/IDEAS.md`, `docs/research/forex_limite_ticks_fillthrough_20261231/EXPLORACION.md`, `docs/research/forex_limite_ticks_fillthrough_20261231/RESULTADOS.json`
+- **Generalizacion de spread dolar-neutral a otros cruces JPY (EURJPY_AUDJPY, GBPJPY_AUDJPY, EURJPY_USDJPY)** (`F-FX-DN-VECINAS-JPY-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (K33_1X): EURJPY_AUDJPY L20 H10 +2,61 pb (t=+0,35), GBPJPY_AUDJPY L20 H10 -8,01 pb (t=-0,94), EURJPY_USDJPY L20 H10 -7,96 pb (t=-0,55). El edge no es carry JPY generico sino EUR/GBP cubierto por yen
+  - Dónde: EURJPY, GBPJPY, AUDJPY, USDJPY M1 Dukascopy DESC
+  - Siguiente: No repetir spread dolar-neutral con AUDJPY o USDJPY como pata de cobertura
+  - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
