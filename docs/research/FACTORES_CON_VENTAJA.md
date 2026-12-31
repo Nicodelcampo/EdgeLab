@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
   - Siguiente: Usar 1,013 como cifra de HOLDOUT; swing con capital propio, no prop intradía
   - Evidencia: `docs/research/primas_holdout_corregida_20261230/RESULTADO.md`, `docs/research/primas_holdout_corregida_20261230/MEDIDAS.json`
+- **USDJPY corto en el segundo exacto de la fijación de Tokio 00:55:00 UTC (09:55 JST) en días Gotobi vs no Gotobi, medido en ticks spot (10,75 años DESC)** (`F-TOKIO-GOTOBI-AL-SEGUNDO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 2016-01→2026-07 (n=444 días Gotobi vs 1.161 no Gotobi, lat=1 s): Gotobi h=300 s da WR 65,45 % (empate 0,9 %), EV_refund +24,14 % (t +5,66), EV_lose_tie +23,24 %, EV_pen025 +21,53 %, 2016–2022 +23,16 % y 2023–2026 +26,07 % (payout equilibrio 52,8 % vs 90 %). Control no Gotobi al mismo segundo: WR 50,61 %, EV −3,81 % (t −1,37). En spot lineal: Gotobi h=300 s neto +1,12 pb (t +5,53) vs no Gotobi −0,08 pb; h=3600 s neto +2,45 pb (t +4,17); entrar 60 s tarde recorta −43 % del neto en h=300 s (+0,64 pb)
+  - Dónde: USDJPY spot Dukascopy 00:55:00 UTC, 2016–2026-09 DESC (3,4 días/mes DESC, ~5 Gotobi/mes calendario)
+  - Siguiente: No releer REP/HOLDOUT de YEN_PAGO (ya leídos). Para binarias, verificar únicamente en vivo con cotización real, payout efectivo y regla de empates del broker a las 00:55:00 UTC en días Gotobi; para ejecución lineal, apuntar a latencia <= 5 s tras 00:55:00 UTC
+  - Evidencia: `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md`, `docs/research/binarias_ticks_spot_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -2265,7 +2270,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (411)
+## NO_REPETIR (412)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2449,6 +2454,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC desde 2011, ES NQ YM RTY, 18:05 a 16:35
   - Siguiente: No juntar más compras de índices con miedo: es la apuesta que ya está
   - Evidencia: `docs/research/avisos_a_la_canasta_20261230/EXPLORACION.md`
+- **Opciones binarias micro continuas (5 a 300 s, pago 90 %, equilibrio 52,63 %) en ticks spot de 5 decimales (EURUSD, GBPUSD, USDJPY, XAUUSD): reversión, desequilibrio de puntas L1, shock de spread, ráfaga de ticks, lead-lag entre pares, figuras redondas y fijaciones Londres/NY10/BCE** (`F-BINARIAS-SPOT-CONTINUAS-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (< 2026-10-01, 1.442 celdas totales, K85 por operación): al usar 5 decimales los empates bajan de 57–77 % (CME) a 17–19 % en 5 s (2–4 % en 30–60 s), pero EURUSD (50,8–51,0 %), GBPUSD (50,7–51,1 %) y XAUUSD (50,6–51,6 %) caen directo debajo de 52,63 %. M5_LEAD_LAG EU->GBPUSD 3s/5s da +4,52 % (t +22,5) a 0 s pero desaparece entero a 1 s (−0,28 %, t −1,55). En USDJPY, las continuas (M1, M2, M4, M6, M8) mueren todas bajo penalización de llenado 0,25×spread (−3,39 % a −57,90 %)
+  - Dónde: EURUSD/GBPUSD (2023–2026-09), XAUUSD (2022-07–2026-09), USDJPY (2016–2026-09), Dukascopy ticks spot, DESC
+  - Siguiente: No bajar más pares sólo para binarias micro continuas. No operar lead-lag ni reversión continua en binarias retail
+  - Evidencia: `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md`, `docs/research/binarias_ticks_spot_20261230/RESULTADOS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

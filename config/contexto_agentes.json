@@ -99,10 +99,10 @@
  ],
  "en_curso": {
   "fecha": "2026-12-30",
-  "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Traspaso a Antigravity escrito en docs/transferencias/TRASPASO_ANTIGRAVITY_2026-12-30.md. Avisos de miedo medidos contra la canasta: sólo el domingo agrega algo y no alcanza.",
-  "sigue": "Antigravity: ticks de Forex y oro al contado, después costo por hora, ejecución al segundo y binarias; ideas intradía nuevas con motivo.",
-  "tras_factor": "F-AVISOS-DE-MIEDO-A-LA-CANASTA-NO"
+  "rama": "gemini/ticks-forex-y-binarias-20261230",
+  "que": "Ticks spot Forex/oro y binarias 5s en DESC",
+  "sigue": "Correr GOLD_REOPEN_SEC (corregir tope UTC 78000), prueba corta GBPUSD en JForex y Tanda 1 de a 1-2 simbolos segun espacio libre en C:",
+  "tras_factor": "F-TOKIO-GOTOBI-AL-SEGUNDO"
  },
  "mejoras": [
   {
@@ -224,6 +224,10 @@
   {
    "fecha": "2026-12-30",
    "que": "K86: fichas.avisos separa los avisos de los días sin aviso y una prueba frena al script que los mezcle; tools/ticks_forex.py arma los ticks por mes y por segundo."
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Medicion de spread/demora al segundo y binarias 5-decimales K85-segura sobre 8,7 GB de ticks spot (EURUSD, GBPUSD, USDJPY 10,75a, XAUUSD)"
   }
  ],
  "carpetas_de_lectura": [

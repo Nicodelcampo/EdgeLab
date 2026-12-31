@@ -23,17 +23,17 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 131 | Palancas (`PALANCA_DE_DISENO`): 166
+- Pistas vivas (`PISTA_VIVA`): 132 | Palancas (`PALANCA_DE_DISENO`): 166
+  - `F-TOKIO-GOTOBI-AL-SEGUNDO` (2026-12-30): USDJPY corto en el segundo exacto de la fijación de Tokio 00:55:00 UTC (09:55 JST) en días…
   - `F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO` (2026-12-30): PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
   - `F-RQ5-ES5N-REVISADAS` (2026-12-28): RQ5 (NQ y ES) y ES5N (ES) de fábrica con causas, salidas y entradas
   - `SOM_FRANKLIN_EN_PROP` (2026-12-27): Som y Franklin en una cuenta prop
-  - `F-RUPTURAS-NQ-TRAS-BALANCE-GIGANTE` (2026-12-27): ORB_NQ y RUPTURA_PREVIA con contexto, el día después del balance de una gigante tecnológica
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (411 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (412 vigentes en FACTORES.jsonl)
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA` (2026-12-30): Prima por vender protección del S&P todos los meses (índice PUT de CBOE)
 - `F-VENDER-OPCIONES-DE-UN-DIA-NO` (2026-12-30): Vender opciones de una o cinco sesiones con pérdida topada (cóndor, puts, cal…
@@ -57,7 +57,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-MORDIDA-EN-CAMPANA-NO-ATRAE` (2026-12-30): Campana muy buena del perfil de volumen con un pedazo sin volumen, reconocida…
 - `F-MONEDA-FUERTE-CONTRA-DEBIL-NO` (2026-12-30): Comprar la moneda más fuerte contra la más débil en Forex, o al revés, mirand…
 - `F-JAPON-NOCTURNO-SE-CIERRA` (2026-12-30): Yen nocturno en contra y Nikkei menos ES a favor como aviso de la sesión regu…
-- Ver lista completa `NO_REPETIR` (411) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (412) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021
