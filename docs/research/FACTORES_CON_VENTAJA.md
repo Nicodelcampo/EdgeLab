@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (132)
+## PISTA_VIVA (135)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: USDJPY spot Dukascopy 00:55:00 UTC, 2016–2026-09 DESC (3,4 días/mes DESC, ~5 Gotobi/mes calendario)
   - Siguiente: No releer REP/HOLDOUT de YEN_PAGO (ya leídos). Para binarias, verificar únicamente en vivo con cotización real, payout efectivo y regla de empates del broker a las 00:55:00 UTC en días Gotobi; para ejecución lineal, apuntar a latencia <= 5 s tras 00:55:00 UTC
   - Evidencia: `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md`, `docs/research/binarias_ticks_spot_20261230/RESULTADOS.json`
+- **EURJPY corto en 00:56 UTC (lat=1 min) tras la fijacion de Tokio 00:55 UTC en dias Gotobi vs no Gotobi (10,75 anos M1 DESC)** (`F-EURJPY-GOTOBI-DERRAME`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 2016-2026-09 (n=444 vs 1.162 no Gotobi): POST_5m WR 59,64 % (pBE 67,7 %), EV90 +13,25 % (t +3,00), ea/la +24,4/+10,6 %, ev/od +19,6/+8,2 %; POST_15m WR 58,90 %, EV90 +11,76 % (t +2,67), ea/la +9,9/+12,2 %, ev/od +13,4/+10,4 %. Control no Gotobi negativo (-2,77 % a -9,82 %)
+  - Dónde: EURJPY M1 Dukascopy 2016-2026-09 DESC (3,4 dias/mes DESC)
+  - Siguiente: En lineal el spread (~0,9 pb) achica el neto (+0,70 pb en 15m). En binarias 15m (Deriv frxEURJPY PUT 15m cotizo hoy 74,90 %), validar payout real a 00:55 UTC en vivo antes de operar
+  - Evidencia: `docs/research/binarias_eventos_y_brokers_20261230/EXPLORACION.md`, `docs/research/binarias_eventos_y_brokers_20261230/BROKER_AUDIT_LIVE.json`
+- **Regla publica Ivan Scherman (Rankia): 3 cierres bajistas consecutivos con C < SMA5 y SMA200 subiendo; salida primer cierre > SMA5 (entrada lat=1 apertura siguiente)** (`F-SCHERMAN-S3-3DOWN-SMA200`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 2006-2026-09 (lat=1, costos 2-4 pb RT): ES_FUT n=123 WR 74,0 % PF 1,98 +40,0 bp (t +2,58, ex5 +27, DD -10,6 %, ea/la +39/+41, ev/od +41/+39); NQ_FUT n=118 WR 67,0 % PF 1,91 +46,5 bp (t +2,60, ex5 +31, DD -7,9 %); USA500_SPOT roll-free n=60 WR 71,7 % PF 2,18 +37,8 bp (t +2,32). Con stop 3xATR20 en ES: +38,6 bp (t +2,50). Correlacion de dias de disparo vs IBS_US2: +0,01
+  - Dónde: ES/NQ futuros NT8 (2006-2026-09) y USA500 spot Dukascopy (2016-2026-09), DESC (~6 ops/ano por activo)
+  - Siguiente: Congelar ES+NQ sin re-optimizar para una sola lectura futura en REP (cuenta swing_prop / capital propio)
+  - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
+- **Regla publica Ivan Scherman (Business Insider): divergencia precio nuevo minimo L5 vs indice de volatilidad CBOE < max L5 dentro de BB30 inferior; salida C > SMA30, stop C < BB30_lo (lat=1)** (`F-SCHERMAN-S1-DIV-VOL-BB30`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (lat=1): positiva en 10/10 series. Destacan XAUUSD+GVZ (n=71, WR 73,2 %, PF 2,16, +63,3 bp, t +2,78, ex5 +41, DD -7,8 %, ea/la +51/+74), YM+VXD (n=78, PF 2,32, +110,8 bp, t +2,35, ex5 +37) y NQ+VXN (n=56, PF 1,89, +86,4 bp, t +2,02). Aviso: ES+VIX L10 (58,0 %, PF 1,51, t +0,98, ex5 -37 bp) NO replica el 75,3 %/PF 3,16 reportado desde 1957
+  - Dónde: ES/NQ/RTY/YM NT8 (2006-2026-09) y spot Dukascopy + 6 indices CBOE (GVZ/VXD/VXN/VIX/RVX/OVX), DESC
+  - Siguiente: Congelar XAUUSD+GVZ y YM+VXD (L5) para una sola lectura futura en REP; no usar en WTI+OVX (DD -54 %)
+  - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -2270,7 +2285,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (412)
+## NO_REPETIR (413)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2459,6 +2474,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EURUSD/GBPUSD (2023–2026-09), XAUUSD (2022-07–2026-09), USDJPY (2016–2026-09), Dukascopy ticks spot, DESC
   - Siguiente: No bajar más pares sólo para binarias micro continuas. No operar lead-lag ni reversión continua en binarias retail
   - Evidencia: `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md`, `docs/research/binarias_ticks_spot_20261230/RESULTADOS.json`
+- **Rechazo de volatilidad CBOE tras cerrar > SMA20+2*SD20 (vuelve debajo de banda con retorno negativo), largo indice hasta vol<=SMA20 o 10 sesiones** (`F-SCHERMAN-S2-VIX-BB20-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (lat=1 apertura siguiente): pese a WR aparente 65-74 %, la cola izquierda borra toda ventaja (ES -0,2 bp PF 1,00 DD -33,0 %, NQ -10,7 bp PF 0,91, YM -24,9 bp PF 0,78, USA30 -44,9 bp PF 0,63, WTI -41,5 bp DD -55,2 %)
+  - Dónde: ES/NQ/RTY/YM NT8 y spot Dukascopy + CBOE vol, DESC
+  - Siguiente: No repetir rechazo de BB20 del VIX aislado en indices; usar divergencia S1 o tendencia+3down S3
+  - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

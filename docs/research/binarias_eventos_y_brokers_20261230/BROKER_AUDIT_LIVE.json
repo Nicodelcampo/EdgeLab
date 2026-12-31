@@ -1,0 +1,1321 @@
+{
+  "captured_utc": "2026-12-31T03:00:50Z",
+  "deriv": {
+    "endpoint": "wss://api.derivws.com/trading/v1/options/ws/public",
+    "status": "ok",
+    "timestamp_utc": "2026-12-31T03:00:32Z",
+    "active_fx_gold_indices": [
+      {
+        "underlying_symbol": "OTC_DJI",
+        "name": "Wall Street 30",
+        "market": "indices",
+        "submarket": "americas_OTC",
+        "pip_size": 0.01,
+        "exchange_is_open": 0,
+        "trade_count": 224
+      },
+      {
+        "underlying_symbol": "OTC_NDX",
+        "name": "US Tech 100",
+        "market": "indices",
+        "submarket": "americas_OTC",
+        "pip_size": 0.01,
+        "exchange_is_open": 0,
+        "trade_count": 386
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "name": "AUD/JPY",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 0.001,
+        "exchange_is_open": 1,
+        "trade_count": 2018
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "name": "EUR/JPY",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 0.001,
+        "exchange_is_open": 1,
+        "trade_count": 1488
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "name": "EUR/USD",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 1e-05,
+        "exchange_is_open": 1,
+        "trade_count": 5013
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "name": "GBP/JPY",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 0.001,
+        "exchange_is_open": 1,
+        "trade_count": 1559
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "name": "GBP/USD",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 1e-05,
+        "exchange_is_open": 1,
+        "trade_count": 2261
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "name": "USD/JPY",
+        "market": "forex",
+        "submarket": "major_pairs",
+        "pip_size": 0.001,
+        "exchange_is_open": 1,
+        "trade_count": 2224
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "name": "Gold/USD",
+        "market": "commodities",
+        "submarket": "metals",
+        "pip_size": 0.01,
+        "exchange_is_open": 1,
+        "trade_count": 22184
+      }
+    ],
+    "min_durations_by_sym": {
+      "frxUSDJPY": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxEURUSD": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxGBPUSD": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxEURJPY": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxGBPJPY": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxAUDJPY": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "15m",
+          "max_dur": "1d"
+        }
+      ],
+      "frxXAUUSD": [
+        {
+          "contract_type": "CALL",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "daily",
+          "min_dur": "1d",
+          "max_dur": "365d"
+        },
+        {
+          "contract_type": "CALL",
+          "expiry_type": "intraday",
+          "min_dur": "5m",
+          "max_dur": "1d"
+        },
+        {
+          "contract_type": "PUT",
+          "expiry_type": "intraday",
+          "min_dur": "5m",
+          "max_dur": "1d"
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 99.5
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 84.0
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.18,
+        "payout_pct": 0.818,
+        "breakeven_wr": 0.5501,
+        "spot": 162.401,
+        "longcode": "Win payout if USD/JPY is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 95.2
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 162.401,
+        "longcode": "Win payout if USD/JPY is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 149.8
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 92.2
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 84.0
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 83.0
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.62,
+        "payout_pct": 0.762,
+        "breakeven_wr": 0.5675,
+        "spot": 162.401,
+        "longcode": "Win payout if USD/JPY is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 93.6
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.18,
+        "payout_pct": 0.818,
+        "breakeven_wr": 0.5501,
+        "spot": 162.401,
+        "longcode": "Win payout if USD/JPY is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 603.7
+      },
+      {
+        "underlying_symbol": "frxUSDJPY",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 81.6
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 84.6
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 87.9
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.86,
+        "payout_pct": 0.786,
+        "breakeven_wr": 0.5599,
+        "spot": 1.05981,
+        "longcode": "Win payout if EUR/USD is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 103.9
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.86,
+        "payout_pct": 0.786,
+        "breakeven_wr": 0.5599,
+        "spot": 1.05981,
+        "longcode": "Win payout if EUR/USD is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 157.7
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 104.5
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 92.8
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 87.3
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.47,
+        "payout_pct": 0.747,
+        "breakeven_wr": 0.5724,
+        "spot": 1.05982,
+        "longcode": "Win payout if EUR/USD is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 102.5
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.85,
+        "payout_pct": 0.785,
+        "breakeven_wr": 0.5602,
+        "spot": 1.05982,
+        "longcode": "Win payout if EUR/USD is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 217.6
+      },
+      {
+        "underlying_symbol": "frxEURUSD",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 94.8
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 89.8
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 83.1
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.86,
+        "payout_pct": 0.786,
+        "breakeven_wr": 0.5599,
+        "spot": 1.26984,
+        "longcode": "Win payout if GBP/USD is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 106.4
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.86,
+        "payout_pct": 0.786,
+        "breakeven_wr": 0.5599,
+        "spot": 1.26985,
+        "longcode": "Win payout if GBP/USD is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 212.8
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 86.9
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 81.9
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 83.3
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.39,
+        "payout_pct": 0.739,
+        "breakeven_wr": 0.575,
+        "spot": 1.26985,
+        "longcode": "Win payout if GBP/USD is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 96.5
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.85,
+        "payout_pct": 0.785,
+        "breakeven_wr": 0.5602,
+        "spot": 1.26985,
+        "longcode": "Win payout if GBP/USD is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 148.2
+      },
+      {
+        "underlying_symbol": "frxGBPUSD",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 85.0
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 86.0
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 79.9
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 172.118,
+        "longcode": "Win payout if EUR/JPY is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 176.9
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 172.118,
+        "longcode": "Win payout if EUR/JPY is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 533.0
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 101.5
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 82.6
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 82.5
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.49,
+        "payout_pct": 0.749,
+        "breakeven_wr": 0.5718,
+        "spot": 172.119,
+        "longcode": "Win payout if EUR/JPY is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 492.4
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.18,
+        "payout_pct": 0.818,
+        "breakeven_wr": 0.5501,
+        "spot": 172.119,
+        "longcode": "Win payout if EUR/JPY is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 124.3
+      },
+      {
+        "underlying_symbol": "frxEURJPY",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 80.7
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 91.3
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 83.4
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 206.229,
+        "longcode": "Win payout if GBP/JPY is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 451.3
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 206.228,
+        "longcode": "Win payout if GBP/JPY is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 557.4
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 100.5
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 110.7
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 93.8
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.4,
+        "payout_pct": 0.74,
+        "breakeven_wr": 0.5747,
+        "spot": 206.232,
+        "longcode": "Win payout if GBP/JPY is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 510.9
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.18,
+        "payout_pct": 0.818,
+        "breakeven_wr": 0.5501,
+        "spot": 206.232,
+        "longcode": "Win payout if GBP/JPY is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 111.2
+      },
+      {
+        "underlying_symbol": "frxGBPJPY",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 83.8
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 84.7
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 87.4
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 105.43,
+        "longcode": "Win payout if AUD/JPY is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 171.8
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.19,
+        "payout_pct": 0.819,
+        "breakeven_wr": 0.5498,
+        "spot": 105.43,
+        "longcode": "Win payout if AUD/JPY is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 595.1
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 84.1
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 81.3
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 102.7
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.9,
+        "payout_pct": 0.79,
+        "breakeven_wr": 0.5587,
+        "spot": 105.425,
+        "longcode": "Win payout if AUD/JPY is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 570.2
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 18.17,
+        "payout_pct": 0.817,
+        "breakeven_wr": 0.5504,
+        "spot": 105.425,
+        "longcode": "Win payout if AUD/JPY is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 123.7
+      },
+      {
+        "underlying_symbol": "frxAUDJPY",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 88.7
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "CALL",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 83.0
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "CALL",
+        "duration": "5m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.39,
+        "payout_pct": 0.739,
+        "breakeven_wr": 0.575,
+        "spot": 3567.22,
+        "longcode": "Win payout if Gold/USD is strictly higher than entry spot at 5 minutes after contract start time.",
+        "rtt_ms": 215.3
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "CALL",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.4,
+        "payout_pct": 0.74,
+        "breakeven_wr": 0.5747,
+        "spot": 3566.73,
+        "longcode": "Win payout if Gold/USD is strictly higher than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 134.8
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "CALL",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.41,
+        "payout_pct": 0.741,
+        "breakeven_wr": 0.5744,
+        "spot": 3566.73,
+        "longcode": "Win payout if Gold/USD is strictly higher than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 148.6
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "CALL",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 87.3
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "PUT",
+        "duration": "1m",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "Trading is not offered for this duration.",
+        "rtt_ms": 87.2
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "PUT",
+        "duration": "5m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.22,
+        "payout_pct": 0.722,
+        "breakeven_wr": 0.5807,
+        "spot": 3566.73,
+        "longcode": "Win payout if Gold/USD is strictly lower than entry spot at 5 minutes after contract start time.",
+        "rtt_ms": 103.8
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "PUT",
+        "duration": "15m",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 16.57,
+        "payout_pct": 0.657,
+        "breakeven_wr": 0.6035,
+        "spot": 3566.73,
+        "longcode": "Win payout if Gold/USD is strictly lower than entry spot at 15 minutes after contract start time.",
+        "rtt_ms": 94.8
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "PUT",
+        "duration": "1h",
+        "ok": true,
+        "ask_price": 10.0,
+        "payout": 17.37,
+        "payout_pct": 0.737,
+        "breakeven_wr": 0.5757,
+        "spot": 3566.73,
+        "longcode": "Win payout if Gold/USD is strictly lower than entry spot at 1 hour after contract start time.",
+        "rtt_ms": 124.4
+      },
+      {
+        "underlying_symbol": "frxXAUUSD",
+        "contract_type": "PUT",
+        "duration": "1d",
+        "ok": false,
+        "error_code": "ContractBuyValidationError",
+        "error_msg": "The contract must expire on a trading day.",
+        "rtt_ms": 100.2
+      }
+    ],
+    "active_symbols_rtt_ms": 90.6,
+    "total_active_symbols": 95
+  },
+  "kalshi": {
+    "endpoint": "https://external-api-read.kalshi.com/trade-api/v2",
+    "status": "ok",
+    "timestamp_utc": "2026-12-31T03:00:45Z",
+    "series": [
+      {
+        "series_ticker": "KXINXU",
+        "open_count": 200,
+        "atm_count": 41,
+        "atm_top5": [
+          {
+            "ticker": "KXINXU-26DEC31H1600-T7339.9999",
+            "title": "Will the S&P 500 be above 7339.9999 on Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.49,
+            "yes_ask": 0.52,
+            "spread_dollars": 0.03,
+            "mid_prob": 0.505,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          },
+          {
+            "ticker": "KXINXU-26DEC31H1500-T7339.9999",
+            "title": "Will the S&P 500 be above 7339.9999 on Dec 31, 2026 at 3pm EST?",
+            "yes_bid": 0.42,
+            "yes_ask": 0.54,
+            "spread_dollars": 0.12,
+            "mid_prob": 0.48,
+            "volume": "0.00",
+            "close_time": "2026-12-31T20:00:00Z"
+          },
+          {
+            "ticker": "KXINXU-26DEC31H1500-T7334.9999",
+            "title": "Will the S&P 500 be above 7334.9999 on Dec 31, 2026 at 3pm EST?",
+            "yes_bid": 0.45,
+            "yes_ask": 0.59,
+            "spread_dollars": 0.14,
+            "mid_prob": 0.52,
+            "volume": "0.00",
+            "close_time": "2026-12-31T20:00:00Z"
+          },
+          {
+            "ticker": "KXINXU-26DEC31H1400-T7334.9999",
+            "title": "Will the S&P 500 be above 7334.9999 on Dec 31, 2026 at 2pm EST?",
+            "yes_bid": 0.46,
+            "yes_ask": 0.58,
+            "spread_dollars": 0.12,
+            "mid_prob": 0.52,
+            "volume": "0.00",
+            "close_time": "2026-12-31T19:00:00Z"
+          },
+          {
+            "ticker": "KXINXU-26DEC31H1400-T7339.9999",
+            "title": "Will the S&P 500 be above 7339.9999 on Dec 31, 2026 at 2pm EST?",
+            "yes_bid": 0.41,
+            "yes_ask": 0.54,
+            "spread_dollars": 0.13,
+            "mid_prob": 0.475,
+            "volume": "0.00",
+            "close_time": "2026-12-31T19:00:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXNASDAQ100U",
+        "open_count": 200,
+        "atm_count": 12,
+        "atm_top5": [
+          {
+            "ticker": "KXNASDAQ100U-26DEC31H1600-T27699.99",
+            "title": "Will the Nasdaq-100 be above 27699.99 at the end of Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.38,
+            "yes_ask": 0.48,
+            "spread_dollars": 0.1,
+            "mid_prob": 0.43,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          },
+          {
+            "ticker": "KXNASDAQ100U-26DEC31H1600-T27709.99",
+            "title": "Will the Nasdaq-100 be above 27709.99 at the end of Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.35,
+            "yes_ask": 0.47,
+            "spread_dollars": 0.12,
+            "mid_prob": 0.41,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          },
+          {
+            "ticker": "KXNASDAQ100U-26DEC31H1600-T27719.99",
+            "title": "Will the Nasdaq-100 be above 27719.99 at the end of Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.34,
+            "yes_ask": 0.43,
+            "spread_dollars": 0.09,
+            "mid_prob": 0.385,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          },
+          {
+            "ticker": "KXNASDAQ100U-26DEC31H1600-T27729.99",
+            "title": "Will the Nasdaq-100 be above 27729.99 at the end of Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.32,
+            "yes_ask": 0.43,
+            "spread_dollars": 0.11,
+            "mid_prob": 0.375,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          },
+          {
+            "ticker": "KXNASDAQ100U-26DEC31H1600-T27739.99",
+            "title": "Will the Nasdaq-100 be above 27739.99 at the end of Dec 31, 2026 at 4pm EST?",
+            "yes_bid": 0.3,
+            "yes_ask": 0.41,
+            "spread_dollars": 0.11,
+            "mid_prob": 0.355,
+            "volume": "0.00",
+            "close_time": "2026-12-31T21:00:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXEURUSD",
+        "open_count": 15,
+        "atm_count": 2,
+        "atm_top5": [
+          {
+            "ticker": "KXEURUSD-26DEC3110-B1.059",
+            "title": "Will the EUR/USD open price be between 1.05800 and 1.05999 at Dec 31, 2026 at 10am EST?",
+            "yes_bid": 0.23,
+            "yes_ask": 0.32,
+            "spread_dollars": 0.09,
+            "mid_prob": 0.275,
+            "volume": "0.00",
+            "close_time": "2026-12-31T15:00:00Z"
+          },
+          {
+            "ticker": "KXEURUSD-26DEC3110-B1.061",
+            "title": "Will the EUR/USD open price be between 1.06000 and 1.06199 at Dec 31, 2026 at 10am EST?",
+            "yes_bid": 0.21,
+            "yes_ask": 0.3,
+            "spread_dollars": 0.09,
+            "mid_prob": 0.255,
+            "volume": "0.00",
+            "close_time": "2026-12-31T15:00:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXUSDJPY",
+        "open_count": 15,
+        "atm_count": 1,
+        "atm_top5": [
+          {
+            "ticker": "KXUSDJPY-26DEC3110-B162.375",
+            "title": "Will the USD/JPY open price be between 162.250 and 162.499 at Dec 31, 2026 at 10am EST?",
+            "yes_bid": 0.38,
+            "yes_ask": 0.43,
+            "spread_dollars": 0.05,
+            "mid_prob": 0.405,
+            "volume": "0.00",
+            "close_time": "2026-12-31T15:00:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXWTI",
+        "open_count": 60,
+        "atm_count": 12,
+        "atm_top5": [
+          {
+            "ticker": "KXWTI-26DEC3118-T78.99",
+            "title": "Will the WTI crude oil settlement price be above 78.99 USD/Bbl on Dec 31, 2026?",
+            "yes_bid": 0.5,
+            "yes_ask": 0.51,
+            "spread_dollars": 0.01,
+            "mid_prob": 0.505,
+            "volume": "7396.32",
+            "close_time": "2026-12-31T23:30:00Z"
+          },
+          {
+            "ticker": "KXWTI-27JAN0418-T78.99",
+            "title": "Will the WTI crude oil settlement price be above 78.99 USD/Bbl on Jan 4, 2027?",
+            "yes_bid": 0.47,
+            "yes_ask": 0.5,
+            "spread_dollars": 0.03,
+            "mid_prob": 0.485,
+            "volume": "0.00",
+            "close_time": "2027-01-04T23:30:00Z"
+          },
+          {
+            "ticker": "KXWTI-27JAN0418-T78.49",
+            "title": "Will the WTI crude oil settlement price be above 78.49 USD/Bbl on Jan 4, 2027?",
+            "yes_bid": 0.54,
+            "yes_ask": 0.56,
+            "spread_dollars": 0.02,
+            "mid_prob": 0.55,
+            "volume": "5.00",
+            "close_time": "2027-01-04T23:30:00Z"
+          },
+          {
+            "ticker": "KXWTI-27JAN0418-T79.49",
+            "title": "Will the WTI crude oil settlement price be above 79.49 USD/Bbl on Jan 4, 2027?",
+            "yes_bid": 0.39,
+            "yes_ask": 0.42,
+            "spread_dollars": 0.03,
+            "mid_prob": 0.405,
+            "volume": "0.00",
+            "close_time": "2027-01-04T23:30:00Z"
+          },
+          {
+            "ticker": "KXWTI-26DEC3118-T79.49",
+            "title": "Will the WTI crude oil settlement price be above 79.49 USD/Bbl on Dec 31, 2026?",
+            "yes_bid": 0.38,
+            "yes_ask": 0.4,
+            "spread_dollars": 0.02,
+            "mid_prob": 0.39,
+            "volume": "7305.33",
+            "close_time": "2026-12-31T23:30:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXGOLD",
+        "open_count": 0,
+        "atm_count": 0,
+        "atm_top5": []
+      },
+      {
+        "series_ticker": "KXFED",
+        "open_count": 200,
+        "atm_count": 21,
+        "atm_top5": [
+          {
+            "ticker": "KXFED-27OCT-T4.50",
+            "title": "Will the upper bound of the federal funds rate be above 4.50% following the Fed's Oct 27, 2027 meeting?",
+            "yes_bid": 0.07,
+            "yes_ask": 0.83,
+            "spread_dollars": 0.76,
+            "mid_prob": 0.45,
+            "volume": "401.00",
+            "close_time": "2027-10-27T17:55:00Z"
+          },
+          {
+            "ticker": "KXFED-27DEC-T4.50",
+            "title": "Will the upper bound of the federal funds rate be above 4.50% following the Fed's Dec 8, 2027 meeting?",
+            "yes_bid": 0.07,
+            "yes_ask": 0.78,
+            "spread_dollars": 0.71,
+            "mid_prob": 0.425,
+            "volume": "1579.00",
+            "close_time": "2027-12-08T18:55:00Z"
+          },
+          {
+            "ticker": "KXFED-27MAR-T4.50",
+            "title": "Will the upper bound of the federal funds rate be above 4.50% following the Fed's Mar 17, 2027 meeting?",
+            "yes_bid": 0.56,
+            "yes_ask": 0.62,
+            "spread_dollars": 0.06,
+            "mid_prob": 0.59,
+            "volume": "8222.88",
+            "close_time": "2027-03-17T17:55:00Z"
+          },
+          {
+            "ticker": "KXFED-28JAN-T4.50",
+            "title": "Will the upper bound of the federal funds rate be above 4.50% following the Fed's Jan 26, 2028 meeting?",
+            "yes_bid": 0.5,
+            "yes_ask": 0.7,
+            "spread_dollars": 0.2,
+            "mid_prob": 0.6,
+            "volume": "0.00",
+            "close_time": "2028-01-26T18:55:00Z"
+          },
+          {
+            "ticker": "KXFED-27DEC-T4.75",
+            "title": "Will the upper bound of the federal funds rate be above 4.75% following the Fed's Dec 8, 2027 meeting?",
+            "yes_bid": 0.0,
+            "yes_ask": 0.77,
+            "spread_dollars": 0.77,
+            "mid_prob": 0.385,
+            "volume": "2039.00",
+            "close_time": "2027-12-08T18:55:00Z"
+          }
+        ]
+      },
+      {
+        "series_ticker": "KXBTC",
+        "open_count": 200,
+        "atm_count": 0,
+        "atm_top5": []
+      }
+    ]
+  },
+  "manual_brokers_note": "Quotex, IQ Option y Pocket Option no tienen API pública oficial de cotización/ejecución; no se evaden Cloudflare/CAPTCHAs ni logins. Usar plantilla CSV manual scratch/brokers_manual_quotex_iq_pocket.csv para capturar payouts reales en demo."
+}

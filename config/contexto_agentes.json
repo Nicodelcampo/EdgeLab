@@ -98,11 +98,11 @@
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)"
  ],
  "en_curso": {
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Tanda 1 FX ticks 2018-2022 descargando en paralelo (EURUSD 0,79 GB, GBPUSD 0,97 GB, XAUUSD 1,11 GB; C: 33,54 GB libres). GOLD_REOPEN_SEC medido en DESC (579 sesiones) y GBPUSD_PRUEBA validado en tools/ticks_forex.py (0 sin_datos/desordenados/puntas_invalidas).",
-  "sigue": "Al terminar Tanda 1 (~3,5-4 h), empaquetar con tools/ticks_forex.py, subir privado a edgelab-forex-s1-20261230 y edgelab-forex-ticks-20261230, borrar .bin tras confirmar ready y remedir Paso 2a y GOLD_REOPEN_SEC en 2018-2026-09 DESC.",
-  "tras_factor": "F-TOKIO-GOTOBI-AL-SEGUNDO"
+  "que": "Tanda 1 FX ticks 2018-2022 reanudable en JForex; cerrados binarias_eventos_y_brokers_20261230 (Deriv/Kalshi en vivo + Gotobi EURJPY + Londres EOM + flujo CME + Binaria vs Lineal) e ivan_scherman_20261230 (S1/S2/S3 en 10 series 2006-2026-09 DESC). Cron 15m x 3h activo.",
+  "sigue": "En las proximas iteraciones del cron: monitorear Tanda 1/disco C:, correr segunda captura Deriv/Kalshi pre-Londres (~05:30 UTC), y explorar PRAC-VOL-TARGET, EL-CAJA-AMARILLA-MACRO + EL-VWAP-LEJOS y estructura temporal CBOE 11 indices (DESC).",
+  "tras_factor": "F-SCHERMAN-S2-VIX-BB20-NO"
  },
  "mejoras": [
   {
@@ -232,6 +232,10 @@
   {
    "fecha": "2026-12-30",
    "que": "Corregido el cruce de medianoche UTC y domingos 18:05 NY en GOLD_REOPEN_SEC (colab_gold_reopen_sec_desc.py), validado end-to-end el pipeline JForex .bin -> tools/ticks_forex.py -> parquet/MANIFIESTO.json, liberado disco en C: y eliminados duplicados obsoletos EURUSD_1922/GBPUSD_1922."
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Auditoria en vivo de payouts reales Deriv v1 (65,7-81,9 %) y Kalshi v2 (KXWTI 1c), replicacion de 3 estrategias publicas de Ivan Scherman (+3 PISTA_VIVA, +1 NO_REPETIR en FACTORES.jsonl) y hallazgo de derrame Gotobi en EURJPY."
   }
  ],
  "carpetas_de_lectura": [
