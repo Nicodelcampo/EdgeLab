@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (136)
+## PISTA_VIVA (138)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -39,6 +39,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/YM NT8 + XAUUSD Dukascopy + VXD/VXN/GVZ CBOE, DESC
   - Siguiente: Candidata principal para una sola lectura futura de REP cuando Nico lo autorice (sin tocar HOLDOUT)
   - Evidencia: `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/RESULTADOS.json`
+- **Generalizacion fuera de activo (0 parametros re-optimizados) de SCHERMAN_S3 (3 cierres bajistas, C<SMA5, SMA200 subiendo; salida C>SMA5, lat=1) a indices bursatiles globales no vistos** (`F-SCHERMAN-S3-GLOBAL-INDICES`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (exceso Welch vs retorno incondicional de cada activo): 9/10 indices no vistos positivos netos y con exceso positivo (11/17 incluyendo bonos/FX/metales). Destacan JPNIDXJPY (n=57, WR 70,2 %, PF 3,30, +67,9 bp, EX +61,2, t_ex +2,64, ex5 +39,4, DD -4,0 %), FRAIDXEUR (PF 2,16, EX +43,9, t_ex +2,24), ESPIDXEUR (PF 2,15, EX +45,2, t_ex +2,10), AUSIDXAUD (PF 2,01, EX +29,4) y EMD_FUT (PF 1,74, EX +37,0). Pierde en metales, bonos spot y EURUSD -> especificidad limpia de indices accionarios
+  - Dónde: JPNIDXJPY, FRAIDXEUR, ESPIDXEUR, AUSIDXAUD, EUSIDXEUR, USA30, EMD/RTY/YM NT8 (DESC)
+  - Siguiente: Evaluar ampliar la canasta swing EQ5_FIXED con JPN/FRA/ESP/AUS/EMD antes de la unica lectura futura de REP (con autorizacion de Nico); NO aplicar S3 en metales/bonos/FX spot
+  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADOS.json`
+- **Generalizacion fuera de activo (0 parametros re-optimizados) de SCHERMAN_S1 (L5, BB30, lat=1) con exceso Welch vs incondicional** (`F-SCHERMAN-S1-OUT-OF-ASSET`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5: 8/8 pares no vistos positivos netos y 7/8 con exceso positivo sobre incondicional. Destacan YM_FUT+VXD (n=78, PF 2,32, +110,8 bp, EX +102,2, t_ex +2,13, ex5 +37,3, DD -6,2 %), XAUUSD+GVZ ref (WR 76,1 %, PF 2,35, EX +62,7, t_ex +2,04), USA30+VXD (PF 2,00, EX +97,4), RTY+RVX (PF 1,64, EX +79,1) y XAGUSD+GVZ (PF 1,40, EX +67,4). Solo JPNIDXJPY+VIX tiene exceso negativo (-16,5 bp)
+  - Dónde: YM/RTY/EMD NT8, USA30/XAU/XAG/FRA/EUS/JPN Dukascopy + CBOE VXD/RVX/GVZ/VIX (DESC)
+  - Siguiente: Priorizar YM+VXD y XAU+GVZ como piernas centrales S1 para lectura futura en REP
+  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -2300,7 +2310,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (417)
+## NO_REPETIR (418)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2514,6 +2524,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES futuros NT8 + CBOE VXN/VIX/VIX3M (2006-2026-09), DESC
   - Siguiente: No gastar REP en VXN-VIX NQ-ES ni en contango NQ; siempre restar deriva incondicional en pares NQ/ES y largos de NQ
   - Evidencia: `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/RESULTADOS.json`
+- **CBOE SKEW (11.o indice diario sin probar): SKEW > 140, z_score(60d) > +1,5 y < -1,5 como senal standalone en ES y XAUUSD (h=1/5/10d)** (`F-CBOE-SKEW-STANDALONE-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (18 celdas vs incondicional Welch): 17/18 celdas con exceso negativo (t_ex entre -1,30 y +0,10). En S3_ES, SKEW_Z > 0 y <= 0 rinden igual (+38,2 bp)
+  - Dónde: ES NT8 y XAUUSD Dukascopy + CBOE SKEW (2006-2026-09), DESC
+  - Siguiente: No repetir CBOE SKEW como senal standalone ni como filtro adicional sobre S3_ES
+  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADOS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

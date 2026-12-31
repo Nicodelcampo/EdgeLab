@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Turno nocturno: Rondas A-D cerradas en DESC; monitoreando JForex Tanda 1",
-  "sigue": "Empaquetar/subir Tanda 1 al terminar y auditoria pre-Londres Deriv/Kalshi (~05:30 UTC)",
-  "tras_factor": "F-CARTERA-SWING-S3-S1"
+  "que": "Turno nocturno: Rondas A-E cerradas en DESC; GBPUSD 1822 empaquetado (153.6M ticks, 0 errores) subiendo s1 privado a Kaggle",
+  "sigue": "Subir GBPUSD ticks privado, borrar .bin tras ready, empaquetar/subir XAUUSD y EURUSD",
+  "tras_factor": "F-CBOE-SKEW-STANDALONE-NO"
  },
  "mejoras": [
   {
@@ -244,6 +244,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Ronda D descarto VIX3M/VXN-VIX por deriva secular y confirmo cartera EQ5_FIXED (Sh +0.955, DD -7.0%, corr XAU 0.01-0.05)"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Ronda E: SCHERMAN_S3 9/10 indices globales no vistos positivos+EX>0 (JPN PF 3.30, t_ex +2.64) y S1 8/8 positivos netos (7/8 EX>0); SKEW NO_REPETIR (17/18 EX<0)"
   }
  ],
  "carpetas_de_lectura": [
