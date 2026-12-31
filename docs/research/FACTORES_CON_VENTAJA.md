@@ -2400,7 +2400,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (428)
+## NO_REPETIR (429)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2454,6 +2454,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: M1 Dukascopy (Colab) + docs/estrategias/{ORB_NQ,RUPTURA_PREVIA}.csv.gz DESC A5
   - Siguiente: No repetir HELIOS H1 (PB/RE12/SC_FADE), subastas XETRA ni cap R_puntos en ORB_NQ/RUPTURA_PREVIA; opcionalmente sumar XAUUSD solo si aparece una hipotesis distinta
   - Evidencia: `docs/research/pistas_nico66fx_experimentos_20261231/EXPLORACION.md`, `docs/research/pistas_nico66fx_experimentos_20261231/RESULTADOS_T2_COLAB.json`, `docs/research/pistas_nico66fx_experimentos_20261231/RESULTADOS_T1_T3_LOCAL.json`
+- **Modificar dinamicamente TP<->SL segun penetracion de precio, tiempo (fraccion/rojo/verde) o volumen horizontal penetrado (M1 analitico validado vs ticks CME reales) en 99 series DESC (incluyendo positivas en bruto y negativas en neto)** (`F-GESTION-DINAMICA-SL-TP-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (187.001 ops totales, cero REP/HOLDOUT; Sanity 0A Martingala PASS, Sanity 0B corr=0,9987, MDE80=0,00518 R, 10k perms max_null por dia): (1) Cohorte 1 (25 oficiales, 15.505 ops): 0/24 sobrevivientes positivos (23/24 dR<0; unica >0 es control opuesto P_SL2TP_WIDEN_05 +0,0032 R t=+2,27; unica significativa negativa V_SHARE_DUAL -0,0216 R t=-2,98). En PROP_B2_LIMPIA (AXI_100K) todas las reglas causales Precio/Vol bajan neto12 ($2.307->$1.685..$2.109). Fuga t_max por sale_ny detectada y corregida con reloj programado fijo: RATCHET_BE_TGRN40 en MOMENTUM cae de +0,0366 R (t=+5,94) a -0,0012 R (t=-0,21). (2) Cohorte 2 (171.496 ops, 74 series): NET_POS (14) 0/24 pos (V_SHARE_DUAL -0,0355 R, t=-3,65); BRUTO_POS_NETO_NEG (44) 0/24 pos sobre q95=2,913, rescata solo 1-2/44 (0 con t>1,65); en BRUTO_NEG/ORB_5M_4/FUNDEDSYNC ajustar SL suma +0,005..+0,016 R solo por reducir exposicion a drift negativo (0/3 rescatadas en ORB_5M_4). (3) Exp C Ticks CME (382 trades NQ/YM/ES): M1 analitico valida sh_adv/sh_fav con Spearman 0,9872 (MAE 0,21 pp) y corr R 0,93-0,99; en ticks reales las reglas dinamicas dan -0,002..-0,012 R
+  - Dónde: 27/27 oficiales + FundedSync 15x4 + ATH 9 + ORB_5M x4 M1 NT8 + ticks MES/MNQ/MYM (SOLO DESC <2026-10)
+  - Siguiente: No aplicar gestion dinamica SL<->TP ni rescates TP0 a estrategias ganadoras ni esperar que rescaten BRUTO+/NETO-; reutilizar _update_hv_bar (M1 analitico, Spearman 0,987 vs ticks) solo si surge una senal ex-ante distinta
+  - Evidencia: `docs/research/gestion_dinamica_sl_tp_desc_20261231/IDEAS.md`, `docs/research/gestion_dinamica_sl_tp_desc_20261231/EXPLORACION.md`, `docs/research/gestion_dinamica_sl_tp_desc_20261231/RESULTADOS.json`, `docs/research/gestion_dinamica_sl_tp_desc_20261231/RESULTADOS_COHORTE2.json`, `docs/research/gestion_dinamica_sl_tp_desc_20261231/EXP_C_TICK_PARITY.json`, `docs/research/gestion_dinamica_sl_tp_desc_20261231/ESTRES_PROP_B2.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

@@ -1,0 +1,350 @@
+{
+  "generado_utc": "2026-12-31T21:27:46.677779+00:00",
+  "elapsed_s": 331.0,
+  "fixed_horizon_zero_leak_time_check": {
+    "ALL_13_SCHED": {
+      "n": 7821,
+      "tp2_time_rules": {
+        "T_TP_DECAY_05": {
+          "dr_mean": -0.00674,
+          "t_cl": -2.511,
+          "dsh": -0.082,
+          "dsh_ci95": [
+            -0.188,
+            0.021
+          ]
+        },
+        "T_SL_TIGHT_05": {
+          "dr_mean": -0.01188,
+          "t_cl": -3.016,
+          "dsh": -0.245,
+          "dsh_ci95": [
+            -0.462,
+            -0.05
+          ]
+        },
+        "T_RED_TP_SHRINK": {
+          "dr_mean": -0.00447,
+          "t_cl": -2.595,
+          "dsh": -0.071,
+          "dsh_ci95": [
+            -0.138,
+            -0.01
+          ]
+        },
+        "T_GREEN_SL_TIGHT": {
+          "dr_mean": -0.00546,
+          "t_cl": -1.632,
+          "dsh": -0.085,
+          "dsh_ci95": [
+            -0.259,
+            0.082
+          ]
+        },
+        "T_DUAL_ASYM": {
+          "dr_mean": -0.00975,
+          "t_cl": -2.614,
+          "dsh": -0.158,
+          "dsh_ci95": [
+            -0.36,
+            0.016
+          ]
+        },
+        "T_STOP_EARLY_50": {
+          "dr_mean": -0.02849,
+          "t_cl": -3.616,
+          "dsh": -0.465,
+          "dsh_ci95": [
+            -0.854,
+            -0.073
+          ]
+        }
+      },
+      "ov_time_rules": {
+        "RESCUE_TP0_TRED40": {
+          "dr_mean": -0.00719,
+          "t_cl": -1.488,
+          "dsh": -0.03,
+          "dsh_ci95": [
+            -0.234,
+            0.178
+          ]
+        },
+        "RATCHET_BE_TGRN40": {
+          "dr_mean": -0.01666,
+          "t_cl": -2.809,
+          "dsh": -0.218,
+          "dsh_ci95": [
+            -0.48,
+            0.044
+          ]
+        }
+      }
+    },
+    "MOMENTUM_RUPTURA": {
+      "n": 2843,
+      "tp2_time_rules": {
+        "T_TP_DECAY_05": {
+          "dr_mean": -0.00595,
+          "t_cl": -1.328,
+          "dsh": -0.019,
+          "dsh_ci95": [
+            -0.173,
+            0.156
+          ]
+        },
+        "T_SL_TIGHT_05": {
+          "dr_mean": 0.00045,
+          "t_cl": 0.101,
+          "dsh": 0.06,
+          "dsh_ci95": [
+            -0.129,
+            0.238
+          ]
+        },
+        "T_RED_TP_SHRINK": {
+          "dr_mean": -0.00398,
+          "t_cl": -1.64,
+          "dsh": -0.048,
+          "dsh_ci95": [
+            -0.129,
+            0.047
+          ]
+        },
+        "T_GREEN_SL_TIGHT": {
+          "dr_mean": 0.00424,
+          "t_cl": 1.132,
+          "dsh": 0.134,
+          "dsh_ci95": [
+            -0.028,
+            0.28
+          ]
+        },
+        "T_DUAL_ASYM": {
+          "dr_mean": 0.00058,
+          "t_cl": 0.132,
+          "dsh": 0.091,
+          "dsh_ci95": [
+            -0.084,
+            0.262
+          ]
+        },
+        "T_STOP_EARLY_50": {
+          "dr_mean": -0.01287,
+          "t_cl": -1.704,
+          "dsh": -0.108,
+          "dsh_ci95": [
+            -0.403,
+            0.186
+          ]
+        }
+      },
+      "ov_time_rules": {
+        "RESCUE_TP0_TRED40": {
+          "dr_mean": -0.01166,
+          "t_cl": -2.573,
+          "dsh": -0.139,
+          "dsh_ci95": [
+            -0.275,
+            -0.004
+          ]
+        },
+        "RATCHET_BE_TGRN40": {
+          "dr_mean": -0.00117,
+          "t_cl": -0.21,
+          "dsh": 0.055,
+          "dsh_ci95": [
+            -0.119,
+            0.227
+          ]
+        }
+      }
+    },
+    "PROP_B2_LIMPIA": {
+      "n": 1800,
+      "tp2_time_rules": {
+        "T_TP_DECAY_05": {
+          "dr_mean": -0.01095,
+          "t_cl": -1.712,
+          "dsh": -0.081,
+          "dsh_ci95": [
+            -0.265,
+            0.143
+          ]
+        },
+        "T_SL_TIGHT_05": {
+          "dr_mean": -0.0027,
+          "t_cl": -0.427,
+          "dsh": 0.0,
+          "dsh_ci95": [
+            -0.223,
+            0.196
+          ]
+        },
+        "T_RED_TP_SHRINK": {
+          "dr_mean": -0.00159,
+          "t_cl": -0.523,
+          "dsh": -0.002,
+          "dsh_ci95": [
+            -0.088,
+            0.091
+          ]
+        },
+        "T_GREEN_SL_TIGHT": {
+          "dr_mean": 0.00551,
+          "t_cl": 1.049,
+          "dsh": 0.135,
+          "dsh_ci95": [
+            -0.049,
+            0.304
+          ]
+        },
+        "T_DUAL_ASYM": {
+          "dr_mean": 0.00487,
+          "t_cl": 0.825,
+          "dsh": 0.147,
+          "dsh_ci95": [
+            -0.052,
+            0.345
+          ]
+        },
+        "T_STOP_EARLY_50": {
+          "dr_mean": 6e-05,
+          "t_cl": 0.008,
+          "dsh": 0.088,
+          "dsh_ci95": [
+            -0.164,
+            0.335
+          ]
+        }
+      },
+      "ov_time_rules": {
+        "RESCUE_TP0_TRED40": {
+          "dr_mean": -0.0018,
+          "t_cl": -0.434,
+          "dsh": -0.009,
+          "dsh_ci95": [
+            -0.108,
+            0.091
+          ]
+        },
+        "RATCHET_BE_TGRN40": {
+          "dr_mean": 0.0079,
+          "t_cl": 1.16,
+          "dsh": 0.14,
+          "dsh_ci95": [
+            -0.016,
+            0.306
+          ]
+        }
+      }
+    }
+  },
+  "exp_c_tick_parity": {
+    "status": "OK",
+    "n_trades_matched": 382,
+    "markets": {
+      "NQ": 183,
+      "YM": 100,
+      "ES": 99
+    },
+    "tick_type_seen": {
+      "ES": {
+        "trade": 50000
+      },
+      "NQ": {
+        "trade": 50000
+      },
+      "YM": {
+        "trade": 50000
+      }
+    },
+    "note_scale": "Micro ticks (MES/MNQ/MGC/MYM) matched to mini M1 (ES/NQ/GC/YM) by exact price_ticks * tick_size; Spearman & sh_adv/sh_fav are scale-invariant.",
+    "hv_m1_vs_tick_corr": {
+      "w_adv": {
+        "spearman": 0.9392,
+        "pearson": 0.7954,
+        "scale_m1_over_tk": 0.652,
+        "med_rel_err_scaled": 0.416
+      },
+      "w_fav": {
+        "spearman": 0.9469,
+        "pearson": 0.8066,
+        "scale_m1_over_tk": 0.64,
+        "med_rel_err_scaled": 0.4682
+      },
+      "v_adv": {
+        "spearman": 0.9219,
+        "pearson": 0.7826,
+        "scale_m1_over_tk": 0.657,
+        "med_rel_err_scaled": 0.4655
+      },
+      "v_fav": {
+        "spearman": 0.9329,
+        "pearson": 0.7801,
+        "scale_m1_over_tk": 0.703,
+        "med_rel_err_scaled": 0.4329
+      },
+      "sh_adv": {
+        "spearman": 0.9872,
+        "pearson": 0.9918,
+        "med_abs_err": 0.0021
+      },
+      "sh_fav": {
+        "spearman": 0.9872,
+        "pearson": 0.9918,
+        "med_abs_err": 0.0021
+      }
+    },
+    "rule_parity_tick_vs_m1": {
+      "BASE": {
+        "mean_r_tk": 0.1236,
+        "mean_r_m1": 0.1007,
+        "mean_diff_tk": 0.0,
+        "mean_diff_m1": 0.0,
+        "mean_abs_gap_dr": 0.0,
+        "corr_tk_m1": 0.9858
+      },
+      "P_SL2TP_BE_50": {
+        "mean_r_tk": 0.1125,
+        "mean_r_m1": 0.0944,
+        "mean_diff_tk": -0.0111,
+        "mean_diff_m1": -0.0063,
+        "mean_abs_gap_dr": 0.023,
+        "corr_tk_m1": 0.988
+      },
+      "P_TP2SL_BE_50": {
+        "mean_r_tk": 0.1294,
+        "mean_r_m1": 0.1092,
+        "mean_diff_tk": 0.0058,
+        "mean_diff_m1": 0.0085,
+        "mean_abs_gap_dr": 0.0042,
+        "corr_tk_m1": 0.9869
+      },
+      "P_DUAL_SHRINK05_TIGHT05": {
+        "mean_r_tk": 0.1201,
+        "mean_r_m1": 0.1049,
+        "mean_diff_tk": -0.0035,
+        "mean_diff_m1": 0.0041,
+        "mean_abs_gap_dr": 0.0149,
+        "corr_tk_m1": 0.9877
+      },
+      "V_ADV_TP_SHRINK_NORM": {
+        "mean_r_tk": 0.1216,
+        "mean_r_m1": 0.1075,
+        "mean_diff_tk": -0.002,
+        "mean_diff_m1": 0.0068,
+        "mean_abs_gap_dr": 0.0442,
+        "corr_tk_m1": 0.9572
+      },
+      "V_DUAL_NORM": {
+        "mean_r_tk": 0.1118,
+        "mean_r_m1": 0.1032,
+        "mean_diff_tk": -0.0118,
+        "mean_diff_m1": 0.0025,
+        "mean_abs_gap_dr": 0.0824,
+        "corr_tk_m1": 0.9271
+      }
+    }
+  }
+}

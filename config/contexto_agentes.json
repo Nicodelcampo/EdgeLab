@@ -106,9 +106,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "M2_WMR_DAILY_PREFIX CONFIRMA_REP (5/5 pares, p_BE 63,7%); pistas nico66fx cerradas (Axi Select +EV, HELIOS 0/42, cap R_puntos ruido)",
-  "sigue": "Pedir OK a Nico para abrir HOLDOUT A5 unico de M2_WMR_DAILY_PREFIX (16:01->16:06 UK) y confirmar borrado local EURGBP/GBPJPY JForex",
-  "tras_factor": "F-PISTAS-NICO66FX-T2-T3-DESC"
+  "que": "Estudio transversal SL<->TP cerrado (187k trades, 99 series + ticks CME): NO_REPETIR en ganadoras ni rescata BRUTO+/NETO-; volumen M1 analitico validado Spearman 0,987",
+  "sigue": "APERTURA_ROBOT_nico66fx.ex5 recibido (binario MT5): confirmar terminal/simbolo/TF o pasar .set/Inputs; pendiente OK para HOLDOUT A5 M2_WMR_DAILY_PREFIX y borrado local EURGBP/GBPJPY",
+  "tras_factor": "F-GESTION-DINAMICA-SL-TP-DESC"
  },
  "mejoras": [
   {
@@ -298,6 +298,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Bug stop booleano->R_puntos corregido en Track 3; AXI_SELECT_INCUBATION_20K y AXI_SELECT_ACCEL_100K agregados a cuentas_saldo_fijo.json"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Auditada y corregida fuga t_max por sale_ny en reglas de tiempo; _update_hv_bar validado contra ticks reales MES/MNQ/MYM"
   }
  ],
  "carpetas_de_lectura": [
