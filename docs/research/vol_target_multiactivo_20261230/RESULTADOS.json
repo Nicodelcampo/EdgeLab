@@ -1,0 +1,978 @@
+{
+  "generado_utc": "2026-12-31T03:20:56Z",
+  "corte_estricto": "SOLO DESC A5 (< 2026-10-01); cero REP y cero HOLDOUT",
+  "elapsed_s": 67.6,
+  "exp1_trend_portfolio": {
+    "configs": [
+      {
+        "name": "EMA16_64_SIGN_FIXED_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.32,
+        "vol_ann_pct": 8.7,
+        "sharpe": -0.151,
+        "max_dd_pct": -16.6,
+        "calmar": -0.079,
+        "sh_early": -0.196,
+        "sh_late": -0.087,
+        "sh_even": 0.112,
+        "sh_odd": -0.322,
+        "ann_turnover_x": 9.44,
+        "stress_yrs_pct": {
+          "2020": -0.75,
+          "2022": 2.33,
+          "2025": 0.11
+        }
+      },
+      {
+        "name": "EMA16_64_SIGN_FIXED_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.5,
+        "vol_ann_pct": 8.7,
+        "sharpe": -0.173,
+        "max_dd_pct": -17.19,
+        "calmar": -0.087,
+        "sh_early": -0.217,
+        "sh_late": -0.109,
+        "sh_even": 0.087,
+        "sh_odd": -0.341,
+        "ann_turnover_x": 9.44,
+        "stress_yrs_pct": {
+          "2020": -0.88,
+          "2022": 2.21,
+          "2025": 0.0
+        }
+      },
+      {
+        "name": "EMA16_64_SIGN_VT20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.05,
+        "vol_ann_pct": 4.98,
+        "sharpe": -0.211,
+        "max_dd_pct": -10.88,
+        "calmar": -0.097,
+        "sh_early": -0.276,
+        "sh_late": -0.117,
+        "sh_even": -0.073,
+        "sh_odd": -0.317,
+        "ann_turnover_x": 17.71,
+        "stress_yrs_pct": {
+          "2020": -1.3,
+          "2022": 0.51,
+          "2025": 0.16
+        }
+      },
+      {
+        "name": "EMA16_64_SIGN_VT60_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.86,
+        "vol_ann_pct": 4.86,
+        "sharpe": -0.176,
+        "max_dd_pct": -10.12,
+        "calmar": -0.085,
+        "sh_early": -0.144,
+        "sh_late": -0.224,
+        "sh_even": -0.137,
+        "sh_odd": -0.207,
+        "ann_turnover_x": 12.02,
+        "stress_yrs_pct": {
+          "2020": -0.37,
+          "2022": 0.31,
+          "2025": -0.34
+        }
+      },
+      {
+        "name": "EMA16_64_SIGN_VT20_DB20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.99,
+        "vol_ann_pct": 5.13,
+        "sharpe": -0.193,
+        "max_dd_pct": -10.64,
+        "calmar": -0.093,
+        "sh_early": -0.256,
+        "sh_late": -0.101,
+        "sh_even": -0.077,
+        "sh_odd": -0.281,
+        "ann_turnover_x": 13.11,
+        "stress_yrs_pct": {
+          "2020": -1.26,
+          "2022": 0.24,
+          "2025": 0.18
+        }
+      },
+      {
+        "name": "EMA16_64_SIGN_VT20_DB20_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.21,
+        "vol_ann_pct": 5.13,
+        "sharpe": -0.236,
+        "max_dd_pct": -10.78,
+        "calmar": -0.112,
+        "sh_early": -0.298,
+        "sh_late": -0.146,
+        "sh_even": -0.124,
+        "sh_odd": -0.322,
+        "ann_turnover_x": 13.11,
+        "stress_yrs_pct": {
+          "2020": -1.39,
+          "2022": 0.13,
+          "2025": 0.05
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_FIXED_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.95,
+        "vol_ann_pct": 8.15,
+        "sharpe": -0.116,
+        "max_dd_pct": -24.25,
+        "calmar": -0.039,
+        "sh_early": -0.055,
+        "sh_late": -0.2,
+        "sh_even": 0.436,
+        "sh_odd": -0.477,
+        "ann_turnover_x": 4.42,
+        "stress_yrs_pct": {
+          "2020": -8.07,
+          "2022": -2.09,
+          "2025": 2.92
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_FIXED_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.03,
+        "vol_ann_pct": 8.15,
+        "sharpe": -0.126,
+        "max_dd_pct": -24.46,
+        "calmar": -0.042,
+        "sh_early": -0.064,
+        "sh_late": -0.211,
+        "sh_even": 0.424,
+        "sh_odd": -0.485,
+        "ann_turnover_x": 4.42,
+        "stress_yrs_pct": {
+          "2020": -8.13,
+          "2022": -2.13,
+          "2025": 2.88
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_VT20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.15,
+        "vol_ann_pct": 4.76,
+        "sharpe": -0.241,
+        "max_dd_pct": -15.46,
+        "calmar": -0.074,
+        "sh_early": -0.008,
+        "sh_late": -0.572,
+        "sh_even": 0.079,
+        "sh_odd": -0.487,
+        "ann_turnover_x": 12.77,
+        "stress_yrs_pct": {
+          "2020": -3.77,
+          "2022": -0.89,
+          "2025": 1.44
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_VT60_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.69,
+        "vol_ann_pct": 4.6,
+        "sharpe": -0.151,
+        "max_dd_pct": -14.58,
+        "calmar": -0.048,
+        "sh_early": 0.197,
+        "sh_late": -0.631,
+        "sh_even": 0.043,
+        "sh_odd": -0.305,
+        "ann_turnover_x": 7.31,
+        "stress_yrs_pct": {
+          "2020": -2.19,
+          "2022": -1.41,
+          "2025": 0.97
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_VT20_DB20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.07,
+        "vol_ann_pct": 4.88,
+        "sharpe": -0.22,
+        "max_dd_pct": -15.73,
+        "calmar": -0.068,
+        "sh_early": 0.016,
+        "sh_late": -0.554,
+        "sh_even": 0.097,
+        "sh_odd": -0.465,
+        "ann_turnover_x": 8.22,
+        "stress_yrs_pct": {
+          "2020": -3.8,
+          "2022": -1.31,
+          "2025": 1.47
+        }
+      },
+      {
+        "name": "EMA32_128_SIGN_VT20_DB20_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.21,
+        "vol_ann_pct": 4.88,
+        "sharpe": -0.249,
+        "max_dd_pct": -16.09,
+        "calmar": -0.075,
+        "sh_early": -0.011,
+        "sh_late": -0.585,
+        "sh_even": 0.067,
+        "sh_odd": -0.492,
+        "ann_turnover_x": 8.22,
+        "stress_yrs_pct": {
+          "2020": -3.91,
+          "2022": -1.37,
+          "2025": 1.39
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_FIXED_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.84,
+        "vol_ann_pct": 6.79,
+        "sharpe": -0.124,
+        "max_dd_pct": -15.71,
+        "calmar": -0.054,
+        "sh_early": -0.032,
+        "sh_late": -0.269,
+        "sh_even": 0.204,
+        "sh_odd": -0.32,
+        "ann_turnover_x": 8.18,
+        "stress_yrs_pct": {
+          "2020": 1.25,
+          "2022": -0.63,
+          "2025": -0.26
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_FIXED_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -1.0,
+        "vol_ann_pct": 6.79,
+        "sharpe": -0.147,
+        "max_dd_pct": -16.16,
+        "calmar": -0.062,
+        "sh_early": -0.053,
+        "sh_late": -0.296,
+        "sh_even": 0.176,
+        "sh_odd": -0.341,
+        "ann_turnover_x": 8.18,
+        "stress_yrs_pct": {
+          "2020": 1.15,
+          "2022": -0.73,
+          "2025": -0.35
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_VT20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.83,
+        "vol_ann_pct": 3.74,
+        "sharpe": -0.223,
+        "max_dd_pct": -9.34,
+        "calmar": -0.089,
+        "sh_early": -0.132,
+        "sh_late": -0.365,
+        "sh_even": 0.016,
+        "sh_odd": -0.392,
+        "ann_turnover_x": 12.04,
+        "stress_yrs_pct": {
+          "2020": -0.07,
+          "2022": -0.82,
+          "2025": -0.01
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_VT60_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.63,
+        "vol_ann_pct": 3.67,
+        "sharpe": -0.172,
+        "max_dd_pct": -10.27,
+        "calmar": -0.061,
+        "sh_early": 0.037,
+        "sh_late": -0.491,
+        "sh_even": -0.038,
+        "sh_odd": -0.267,
+        "ann_turnover_x": 8.93,
+        "stress_yrs_pct": {
+          "2020": 0.78,
+          "2022": -1.18,
+          "2025": -0.44
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_VT20_DB20_c1x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.72,
+        "vol_ann_pct": 3.79,
+        "sharpe": -0.19,
+        "max_dd_pct": -9.34,
+        "calmar": -0.077,
+        "sh_early": -0.097,
+        "sh_late": -0.337,
+        "sh_even": 0.021,
+        "sh_odd": -0.339,
+        "ann_turnover_x": 8.82,
+        "stress_yrs_pct": {
+          "2020": -0.08,
+          "2022": -0.96,
+          "2025": 0.23
+        }
+      },
+      {
+        "name": "EMA16_64_TANH_VT20_DB20_c2x",
+        "n_days": 1610,
+        "ret_ann_pct": -0.87,
+        "vol_ann_pct": 3.79,
+        "sharpe": -0.23,
+        "max_dd_pct": -9.69,
+        "calmar": -0.09,
+        "sh_early": -0.136,
+        "sh_late": -0.38,
+        "sh_even": -0.024,
+        "sh_odd": -0.376,
+        "ann_turnover_x": 8.82,
+        "stress_yrs_pct": {
+          "2020": -0.18,
+          "2022": -1.03,
+          "2025": 0.15
+        }
+      }
+    ],
+    "by_class_vt20_db": {
+      "equity": {
+        "name": "equity",
+        "n_days": 1605,
+        "ret_ann_pct": 4.2,
+        "vol_ann_pct": 7.85,
+        "sharpe": 0.535,
+        "max_dd_pct": -11.19,
+        "calmar": 0.376,
+        "sh_early": 0.441,
+        "sh_late": 0.669,
+        "sh_even": 0.577,
+        "sh_odd": 0.503,
+        "ann_turnover_x": null,
+        "stress_yrs_pct": {
+          "2020": 5.24,
+          "2022": -4.04,
+          "2025": 4.97
+        }
+      },
+      "bonds": {
+        "name": "bonds",
+        "n_days": 1277,
+        "ret_ann_pct": -3.54,
+        "vol_ann_pct": 5.84,
+        "sharpe": -0.607,
+        "max_dd_pct": -23.02,
+        "calmar": -0.154,
+        "sh_early": -0.461,
+        "sh_late": -0.719,
+        "sh_even": -0.757,
+        "sh_odd": -0.49,
+        "ann_turnover_x": null,
+        "stress_yrs_pct": {
+          "2020": -6.31,
+          "2022": 0.42,
+          "2025": -5.55
+        }
+      },
+      "metals": {
+        "name": "metals",
+        "n_days": 1605,
+        "ret_ann_pct": -2.25,
+        "vol_ann_pct": 6.95,
+        "sharpe": -0.323,
+        "max_dd_pct": -21.6,
+        "calmar": -0.104,
+        "sh_early": -0.513,
+        "sh_late": -0.076,
+        "sh_even": 0.111,
+        "sh_odd": -0.718,
+        "ann_turnover_x": null,
+        "stress_yrs_pct": {
+          "2020": -2.13,
+          "2022": 1.97,
+          "2025": 11.2
+        }
+      },
+      "energy": {
+        "name": "energy",
+        "n_days": 1605,
+        "ret_ann_pct": 0.57,
+        "vol_ann_pct": 10.4,
+        "sharpe": 0.055,
+        "max_dd_pct": -15.14,
+        "calmar": 0.038,
+        "sh_early": -0.014,
+        "sh_late": 0.149,
+        "sh_even": -0.087,
+        "sh_odd": 0.124,
+        "ann_turnover_x": null,
+        "stress_yrs_pct": {
+          "2020": -2.14,
+          "2022": 6.89,
+          "2025": -3.32
+        }
+      },
+      "fx": {
+        "name": "fx",
+        "n_days": 1610,
+        "ret_ann_pct": -2.52,
+        "vol_ann_pct": 4.9,
+        "sharpe": -0.514,
+        "max_dd_pct": -17.7,
+        "calmar": -0.142,
+        "sh_early": -0.252,
+        "sh_late": -0.865,
+        "sh_even": -0.118,
+        "sh_odd": -0.81,
+        "ann_turnover_x": null,
+        "stress_yrs_pct": {
+          "2020": 0.08,
+          "2022": -3.13,
+          "2025": -2.04
+        }
+      }
+    }
+  },
+  "exp2_overlay": [
+    {
+      "name": "USA500_BUY_HOLD_FIXED",
+      "n_days": 1599,
+      "ret_ann_pct": 6.33,
+      "vol_ann_pct": 17.98,
+      "sharpe": 0.352,
+      "max_dd_pct": -29.42,
+      "calmar": 0.215,
+      "sh_early": 0.267,
+      "sh_late": 0.455,
+      "sh_even": 0.308,
+      "sh_odd": 0.386,
+      "ann_turnover_x": 0.16,
+      "stress_yrs_pct": {
+        "2020": -8.5,
+        "2022": -2.04,
+        "2025": 2.52
+      },
+      "activo": "USA500",
+      "estrategia": "BUY_HOLD",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USA500_BUY_HOLD_VT20",
+      "n_days": 1599,
+      "ret_ann_pct": 7.95,
+      "vol_ann_pct": 17.77,
+      "sharpe": 0.447,
+      "max_dd_pct": -23.06,
+      "calmar": 0.345,
+      "sh_early": 0.47,
+      "sh_late": 0.418,
+      "sh_even": 0.255,
+      "sh_odd": 0.606,
+      "ann_turnover_x": 10.74,
+      "stress_yrs_pct": {
+        "2020": 0.18,
+        "2022": -4.93,
+        "2025": -1.8
+      },
+      "activo": "USA500",
+      "estrategia": "BUY_HOLD",
+      "sizing": "VT20"
+    },
+    {
+      "name": "USA500_IBS_LT02_FIXED",
+      "n_days": 1599,
+      "ret_ann_pct": -1.53,
+      "vol_ann_pct": 10.13,
+      "sharpe": -0.151,
+      "max_dd_pct": -27.97,
+      "calmar": -0.055,
+      "sh_early": -0.338,
+      "sh_late": 0.045,
+      "sh_even": -0.357,
+      "sh_odd": 0.062,
+      "ann_turnover_x": 69.5,
+      "stress_yrs_pct": {
+        "2020": 0.71,
+        "2022": -5.29,
+        "2025": 7.51
+      },
+      "activo": "USA500",
+      "estrategia": "IBS_LT02",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USA500_IBS_LT02_VT20",
+      "n_days": 1599,
+      "ret_ann_pct": -2.49,
+      "vol_ann_pct": 8.62,
+      "sharpe": -0.289,
+      "max_dd_pct": -26.13,
+      "calmar": -0.095,
+      "sh_early": -0.268,
+      "sh_late": -0.317,
+      "sh_even": -0.635,
+      "sh_odd": 0.115,
+      "ann_turnover_x": 90.04,
+      "stress_yrs_pct": {
+        "2020": 1.65,
+        "2022": -5.0,
+        "2025": -0.27
+      },
+      "activo": "USA500",
+      "estrategia": "IBS_LT02",
+      "sizing": "VT20"
+    },
+    {
+      "name": "USA500_SCHERMAN_S3_FIXED",
+      "n_days": 1599,
+      "ret_ann_pct": 0.83,
+      "vol_ann_pct": 9.7,
+      "sharpe": 0.086,
+      "max_dd_pct": -21.89,
+      "calmar": 0.038,
+      "sh_early": -0.219,
+      "sh_late": 0.366,
+      "sh_even": 0.245,
+      "sh_odd": -0.089,
+      "ann_turnover_x": 18.12,
+      "stress_yrs_pct": {
+        "2020": -13.66,
+        "2022": 1.6,
+        "2025": -5.61
+      },
+      "activo": "USA500",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USA500_SCHERMAN_S3_VT20",
+      "n_days": 1599,
+      "ret_ann_pct": 2.42,
+      "vol_ann_pct": 8.37,
+      "sharpe": 0.289,
+      "max_dd_pct": -17.55,
+      "calmar": 0.138,
+      "sh_early": 0.114,
+      "sh_late": 0.472,
+      "sh_even": 0.137,
+      "sh_odd": 0.476,
+      "ann_turnover_x": 25.42,
+      "stress_yrs_pct": {
+        "2020": -5.64,
+        "2022": 0.99,
+        "2025": -8.11
+      },
+      "activo": "USA500",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "VT20"
+    },
+    {
+      "name": "USATECH_BUY_HOLD_FIXED",
+      "n_days": 1602,
+      "ret_ann_pct": 14.76,
+      "vol_ann_pct": 22.53,
+      "sharpe": 0.655,
+      "max_dd_pct": -27.78,
+      "calmar": 0.531,
+      "sh_early": 0.795,
+      "sh_late": 0.509,
+      "sh_even": 0.56,
+      "sh_odd": 0.728,
+      "ann_turnover_x": 0.16,
+      "stress_yrs_pct": {
+        "2020": 6.77,
+        "2022": -6.57,
+        "2025": -0.1
+      },
+      "activo": "USATECH",
+      "estrategia": "BUY_HOLD",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USATECH_BUY_HOLD_VT20",
+      "n_days": 1602,
+      "ret_ann_pct": 14.63,
+      "vol_ann_pct": 17.85,
+      "sharpe": 0.819,
+      "max_dd_pct": -21.72,
+      "calmar": 0.673,
+      "sh_early": 0.977,
+      "sh_late": 0.61,
+      "sh_even": 0.592,
+      "sh_odd": 1.001,
+      "ann_turnover_x": 9.85,
+      "stress_yrs_pct": {
+        "2020": 9.76,
+        "2022": -5.37,
+        "2025": -3.52
+      },
+      "activo": "USATECH",
+      "estrategia": "BUY_HOLD",
+      "sizing": "VT20"
+    },
+    {
+      "name": "USATECH_IBS_LT02_FIXED",
+      "n_days": 1602,
+      "ret_ann_pct": 3.25,
+      "vol_ann_pct": 12.37,
+      "sharpe": 0.262,
+      "max_dd_pct": -27.42,
+      "calmar": 0.118,
+      "sh_early": 0.661,
+      "sh_late": -0.126,
+      "sh_even": 0.157,
+      "sh_odd": 0.364,
+      "ann_turnover_x": 72.99,
+      "stress_yrs_pct": {
+        "2020": 14.73,
+        "2022": -11.18,
+        "2025": 10.01
+      },
+      "activo": "USATECH",
+      "estrategia": "IBS_LT02",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USATECH_IBS_LT02_VT20",
+      "n_days": 1602,
+      "ret_ann_pct": 2.03,
+      "vol_ann_pct": 8.58,
+      "sharpe": 0.236,
+      "max_dd_pct": -24.14,
+      "calmar": 0.084,
+      "sh_early": 0.767,
+      "sh_late": -0.478,
+      "sh_even": 0.143,
+      "sh_odd": 0.335,
+      "ann_turnover_x": 68.43,
+      "stress_yrs_pct": {
+        "2020": 10.08,
+        "2022": -7.01,
+        "2025": 1.44
+      },
+      "activo": "USATECH",
+      "estrategia": "IBS_LT02",
+      "sizing": "VT20"
+    },
+    {
+      "name": "USATECH_SCHERMAN_S3_FIXED",
+      "n_days": 1602,
+      "ret_ann_pct": -0.01,
+      "vol_ann_pct": 9.4,
+      "sharpe": -0.001,
+      "max_dd_pct": -25.62,
+      "calmar": -0.0,
+      "sh_early": -0.222,
+      "sh_late": 0.285,
+      "sh_even": -0.046,
+      "sh_odd": 0.034,
+      "ann_turnover_x": 18.88,
+      "stress_yrs_pct": {
+        "2020": -17.93,
+        "2022": 1.01,
+        "2025": -10.13
+      },
+      "activo": "USATECH",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "USATECH_SCHERMAN_S3_VT20",
+      "n_days": 1602,
+      "ret_ann_pct": 1.21,
+      "vol_ann_pct": 7.21,
+      "sharpe": 0.167,
+      "max_dd_pct": -18.5,
+      "calmar": 0.065,
+      "sh_early": 0.091,
+      "sh_late": 0.26,
+      "sh_even": 0.086,
+      "sh_odd": 0.245,
+      "ann_turnover_x": 19.23,
+      "stress_yrs_pct": {
+        "2020": -8.78,
+        "2022": 0.37,
+        "2025": -9.8
+      },
+      "activo": "USATECH",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "VT20"
+    },
+    {
+      "name": "XAUUSD_BUY_HOLD_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": 11.13,
+      "vol_ann_pct": 15.72,
+      "sharpe": 0.708,
+      "max_dd_pct": -18.91,
+      "calmar": 0.589,
+      "sh_early": 0.435,
+      "sh_late": 1.007,
+      "sh_even": 1.257,
+      "sh_odd": 0.31,
+      "ann_turnover_x": 0.16,
+      "stress_yrs_pct": {
+        "2020": 2.42,
+        "2022": 10.4,
+        "2025": 27.09
+      },
+      "activo": "XAUUSD",
+      "estrategia": "BUY_HOLD",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "XAUUSD_BUY_HOLD_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": 11.3,
+      "vol_ann_pct": 16.75,
+      "sharpe": 0.674,
+      "max_dd_pct": -24.57,
+      "calmar": 0.46,
+      "sh_early": 0.429,
+      "sh_late": 1.02,
+      "sh_even": 1.048,
+      "sh_odd": 0.373,
+      "ann_turnover_x": 11.27,
+      "stress_yrs_pct": {
+        "2020": 2.96,
+        "2022": 11.97,
+        "2025": 29.82
+      },
+      "activo": "XAUUSD",
+      "estrategia": "BUY_HOLD",
+      "sizing": "VT20"
+    },
+    {
+      "name": "XAUUSD_IBS_LT02_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": -3.25,
+      "vol_ann_pct": 6.53,
+      "sharpe": -0.498,
+      "max_dd_pct": -25.06,
+      "calmar": -0.13,
+      "sh_early": -0.925,
+      "sh_late": 0.213,
+      "sh_even": -0.656,
+      "sh_odd": -0.386,
+      "ann_turnover_x": 71.28,
+      "stress_yrs_pct": {
+        "2020": -9.82,
+        "2022": 3.46,
+        "2025": 0.08
+      },
+      "activo": "XAUUSD",
+      "estrategia": "IBS_LT02",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "XAUUSD_IBS_LT02_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": -5.05,
+      "vol_ann_pct": 7.66,
+      "sharpe": -0.659,
+      "max_dd_pct": -33.4,
+      "calmar": -0.151,
+      "sh_early": -0.922,
+      "sh_late": -0.181,
+      "sh_even": -0.861,
+      "sh_odd": -0.5,
+      "ann_turnover_x": 87.47,
+      "stress_yrs_pct": {
+        "2020": -7.7,
+        "2022": 4.38,
+        "2025": 0.73
+      },
+      "activo": "XAUUSD",
+      "estrategia": "IBS_LT02",
+      "sizing": "VT20"
+    },
+    {
+      "name": "XAUUSD_SCHERMAN_S3_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": -0.22,
+      "vol_ann_pct": 8.07,
+      "sharpe": -0.027,
+      "max_dd_pct": -14.74,
+      "calmar": -0.015,
+      "sh_early": 0.217,
+      "sh_late": -0.203,
+      "sh_even": 1.164,
+      "sh_odd": -0.787,
+      "ann_turnover_x": 16.17,
+      "stress_yrs_pct": {
+        "2020": -3.21,
+        "2022": -2.44,
+        "2025": 7.06
+      },
+      "activo": "XAUUSD",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "XAUUSD_SCHERMAN_S3_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": -0.55,
+      "vol_ann_pct": 6.77,
+      "sharpe": -0.081,
+      "max_dd_pct": -17.06,
+      "calmar": -0.032,
+      "sh_early": 0.389,
+      "sh_late": -0.455,
+      "sh_even": 1.054,
+      "sh_odd": -0.725,
+      "ann_turnover_x": 20.12,
+      "stress_yrs_pct": {
+        "2020": -2.64,
+        "2022": -3.29,
+        "2025": 7.13
+      },
+      "activo": "XAUUSD",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "VT20"
+    },
+    {
+      "name": "WTI_BUY_HOLD_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": 18.59,
+      "vol_ann_pct": 49.24,
+      "sharpe": 0.378,
+      "max_dd_pct": -71.12,
+      "calmar": 0.261,
+      "sh_early": 0.187,
+      "sh_late": 0.609,
+      "sh_even": 0.512,
+      "sh_odd": 0.333,
+      "ann_turnover_x": 0.16,
+      "stress_yrs_pct": {
+        "2020": -30.66,
+        "2022": 4.9,
+        "2025": -16.59
+      },
+      "activo": "WTI",
+      "estrategia": "BUY_HOLD",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "WTI_BUY_HOLD_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": 9.09,
+      "vol_ann_pct": 32.66,
+      "sharpe": 0.278,
+      "max_dd_pct": -47.39,
+      "calmar": 0.192,
+      "sh_early": -0.002,
+      "sh_late": 0.633,
+      "sh_even": 0.565,
+      "sh_odd": 0.117,
+      "ann_turnover_x": 8.17,
+      "stress_yrs_pct": {
+        "2020": -34.06,
+        "2022": 11.28,
+        "2025": -10.86
+      },
+      "activo": "WTI",
+      "estrategia": "BUY_HOLD",
+      "sizing": "VT20"
+    },
+    {
+      "name": "WTI_IBS_LT02_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": 8.88,
+      "vol_ann_pct": 21.94,
+      "sharpe": 0.405,
+      "max_dd_pct": -42.2,
+      "calmar": 0.21,
+      "sh_early": 0.314,
+      "sh_late": 0.651,
+      "sh_even": -0.046,
+      "sh_odd": 0.629,
+      "ann_turnover_x": 74.11,
+      "stress_yrs_pct": {
+        "2020": -17.71,
+        "2022": -2.82,
+        "2025": 11.71
+      },
+      "activo": "WTI",
+      "estrategia": "IBS_LT02",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "WTI_IBS_LT02_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": 6.95,
+      "vol_ann_pct": 15.55,
+      "sharpe": 0.447,
+      "max_dd_pct": -23.35,
+      "calmar": 0.298,
+      "sh_early": 0.42,
+      "sh_late": 0.521,
+      "sh_even": 0.099,
+      "sh_odd": 0.64,
+      "ann_turnover_x": 63.32,
+      "stress_yrs_pct": {
+        "2020": -6.98,
+        "2022": -0.69,
+        "2025": 11.44
+      },
+      "activo": "WTI",
+      "estrategia": "IBS_LT02",
+      "sizing": "VT20"
+    },
+    {
+      "name": "WTI_SCHERMAN_S3_FIXED",
+      "n_days": 1605,
+      "ret_ann_pct": 4.09,
+      "vol_ann_pct": 11.96,
+      "sharpe": 0.342,
+      "max_dd_pct": -21.81,
+      "calmar": 0.187,
+      "sh_early": -0.06,
+      "sh_late": 0.831,
+      "sh_even": -0.086,
+      "sh_odd": 0.653,
+      "ann_turnover_x": 11.3,
+      "stress_yrs_pct": {
+        "2020": 2.91,
+        "2022": 13.09,
+        "2025": 0.0
+      },
+      "activo": "WTI",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "FIXED"
+    },
+    {
+      "name": "WTI_SCHERMAN_S3_VT20",
+      "n_days": 1605,
+      "ret_ann_pct": 2.3,
+      "vol_ann_pct": 9.7,
+      "sharpe": 0.237,
+      "max_dd_pct": -24.88,
+      "calmar": 0.092,
+      "sh_early": 0.023,
+      "sh_late": 0.588,
+      "sh_even": -0.135,
+      "sh_odd": 0.526,
+      "ann_turnover_x": 10.18,
+      "stress_yrs_pct": {
+        "2020": 5.81,
+        "2022": 5.32,
+        "2025": 0.0
+      },
+      "activo": "WTI",
+      "estrategia": "SCHERMAN_S3",
+      "sizing": "VT20"
+    }
+  ]
+}
