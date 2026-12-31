@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (145)
+## PISTA_VIVA (146)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -14,6 +14,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Canastas 37 y 38
   - Siguiente: Probar en motor de órdenes el paso a cero y restauración. Sin abrir reservas.
   - Evidencia: `docs/research/regimen_nocturno_20261230/SWING39.md`
+- **ORB junto con ruptura y swing, reservando capacidad de restauración** (`F-SWING-ORB-40`, 2026-12-31, humano)
+  - Efecto: Espera más ORB gana 12570 USD adicionales en DESC, con caída M1 4867 frente a 3235. Sin caja positiva media en estrés a 90 ruedas.
+  - Dónde: Índices CME, dos planes simulados
+  - Siguiente: Medir costos CFD y swaps antes de valorar una evaluación. Reservas cerradas.
+  - Evidencia: `docs/research/regimen_nocturno_20261230/SWING40.md`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas

@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Swing 40](../research/regimen_nocturno_20261230/SWING40.md). ORB mejora el neto y sube la caída. Ninguna escala probada paga en promedio a 90 ruedas bajo estrés.
+
 [Swing 39](../research/regimen_nocturno_20261230/SWING39.md). RUPTURA_PREVIA reduce las caídas simuladas en dos referencias. La protección depende de poder neutralizar el largo.
 
 [Swing 38](../research/regimen_nocturno_20261230/SWING38.md). Mejora histórica con compra limitada y espera selectiva, dependiente de cinco fechas.
