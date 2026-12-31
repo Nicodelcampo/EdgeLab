@@ -1,0 +1,9 @@
+# Tanda 44 · recuperación de la matriz y comparación de riesgo en DESC
+
+Auditar sin reglas ni entradas nuevas las 224 filas REVISAR_COSTOS y 3.089 SOLO_CONTEXTO de PRECIO. Conservar cada fila incluso si no se consigue la fuente. No producir un backtest de una estrategia seleccionada en la misma muestra.
+
+Reconstruir la liquidación por sesión de cada regla disponible con barras de 15 minutos y costos originales. Sólo meses DESC, sin usar otros meses para el promedio de rango. Por ello el ATR puede diferir del publicado. Conservar conteos, discrepancias y calendarios. Comparar hasta 2022 y desde 2023 y duplicar fricción como estrés. Describir correlación diaria con la canasta Espera38 más oro y ORB, días negativos y control por rotaciones mensuales. No tratar una asociación contemporánea como señal de entrada. K68, sin movimientos entre contratos, se heredan las limitaciones de las velas originales.
+
+Comparar Espera38 y oro 15:54 con y sin ORB, en fechas comunes. Equiparar pérdida diaria media de la peor cola del 5% del piso intradiario, usando sólo el histórico hasta 2022. Bajar proporcionalmente la exposición del grupo de mayor riesgo al de menor riesgo, sin aumentar ninguna. Congelar multiplicadores y evaluar desde 2023, histórico y estrés con las dos reglas de cuenta y los dos horizontes de la tanda 42. Conservar también el control sin ajuste. Fracciones teóricas. El peor día histórico de las dos variantes ya es idéntico. Simulación exploratoria sin nominar ni abrir REP ni HOLDOUT.
+
+Extensión exploratoria al leer la limitación del stop en la matriz original. Para las 42 rupturas de futuros REVISAR_COSTOS originales, comparar con M1, entrada un tick más allá del extremo, stop redondeado hacia afuera, hueco adverso a apertura, toque de stop dentro del minuto de entrada contado como pérdida, ambas direcciones en el mismo minuto penalizadas con un rango. No optimizar horarios ni usar este diagnóstico para promover una regla.

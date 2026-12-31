@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 153 | Palancas (`PALANCA_DE_DISENO`): 142
+- Pistas vivas (`PISTA_VIVA`): 156 | Palancas (`PALANCA_DE_DISENO`): 142
   - `F-YEN-DEMORA-42` (2026-12-31): USDJPY binarias en pago japonés de Tokio, sensibilidad a demora
   - `F-USDJPY-PAGO-43` (2026-12-31): USDJPY Tokio 300 s y dependencia entre pago y acierto
   - `F-SWING-RUPTURA-NETA-39` (2026-12-31): Neutralización de largos swing por ruptura previa en MNQ

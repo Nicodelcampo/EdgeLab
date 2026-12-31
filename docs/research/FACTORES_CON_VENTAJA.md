@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (153)
+## PISTA_VIVA (156)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -54,6 +54,21 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC, tanda 43
   - Siguiente: Registrar pagos, demoras y ausencias en demo.
   - Evidencia: `docs/research/memoria_20261231/EXPLORACION.md`, `docs/research/memoria_20261231/PAGOS43.csv`
+- **ORB_NQ con oro a igual riesgo de cola hasta 2022** (`F-ORB-RIESGO-44`, 2026-12-31, codex)
+  - Efecto: Swing + ORB, 4/10000 positivos en 90 ruedas y 30,89% a 252 frente a 2,89% en estrés. Mediana −580 USD.
+  - Dónde: Sólo DESC, tanda 44
+  - Siguiente: Verificar tamaño ejecutable y simulación en papel.
+  - Evidencia: `docs/research/recuperacion_20261231/EXPLORACION.md`, `docs/research/recuperacion_20261231/RIESGO44.csv`
+- **6J RUPT6h de medianoche NY con activación M1** (`F-6J-EMPALMES-44`, 2026-12-31, codex)
+  - Efecto: En fechas comunes, excluir ventanas de empalme lleva el neto adverso de +8358 a −3898 USD. Dos saltos sospechosos.
+  - Dónde: DESC, tanda 44, diagnóstico posterior
+  - Siguiente: No incorporar. Exigir contratos individuales para distinguir empalmes.
+  - Evidencia: `docs/research/recuperacion_20261231/EXPLORACION.md`, `docs/research/recuperacion_20261231/YEN_K68.csv`
+- **CL ruptura matinal fuera de los días 5 a 25** (`F-CL-CALENDARIO-44`, 2026-12-31, codex)
+  - Efecto: 16 celdas superpuestas seleccionadas en DESC. Seis positivas al doble costo en USD. Ninguna desde 2023 a costo adverso sin cinco mejores.
+  - Dónde: DESC, tanda 44, diagnóstico posterior
+  - Siguiente: Separar calendario y empalmes con contratos individuales y ejecución MCL.
+  - Evidencia: `docs/research/recuperacion_20261231/EXPLORACION.md`, `docs/research/recuperacion_20261231/CL44.csv`
 - **Mínimo propio de siete cierres NQ con media nocturna positiva y recuperación IBS de salida** (`F-NQ-MINIMO7-PRIMA-IBS`, 2026-12-30, humano)
   - Efecto: DESC posterior, 92 operaciones, USD 65,93 netos por micro y 30,96 sin cinco mejores. Sólo 0,71 por mes.
   - Dónde: NQ swing 15:55 NY, hasta tres ruedas
