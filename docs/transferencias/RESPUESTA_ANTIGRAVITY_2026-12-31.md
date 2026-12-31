@@ -41,7 +41,7 @@ Todas las corridas abajo están **separadas de las observaciones de plataformas*
 - **Binarias — verificación pendiente en cuenta real:** comprobar en **cuenta real** de Quotex / IQ Option (Binary, nunca Digital) / Pocket Option el payout exacto y que no congelen entradas en `15:59–16:01 UK` del último día hábil del mes (`EOM`).
 - **Binarias — `REP` y `HOLDOUT`:** permanecen **sellados** (`0` lecturas).
 - **Trabajo en curso — datos ticks FX (no binarias):**
-  - `EURJPY` (`2023-01-02..2026-09-30`): descarga JForex completa (`189.085.702` ticks, `45` `ticks` + `45` `s1`, `0` días sin datos, `0` desordenados, `0` puntas inválidas, corte `< 2026-09-30T22:00:00Z`). Subida privada a Kaggle (`nicolasbuttaro/edgelab-forex-eurjpy-ticks-2326-20261231`) en curso en la máquina local; manifiesto copiado en `docs/transferencias/manifiestos_tanda1/EURJPY_2326_MANIFIESTO.json`.
+  - `EURJPY` (`2023-01-02..2026-09-30`): descarga JForex completa (`189.085.702` ticks, `45` `ticks` + `45` `s1`, `0` días sin datos, `0` desordenados, `0` puntas inválidas, corte `< 2026-09-30T22:00:00Z`). Subida **privada completada** en Kaggle (`nicolasbuttaro/edgelab-forex-eurjpy-ticks-2326-20261231`, `2,51 GB` zip); manifiesto en `docs/transferencias/manifiestos_tanda1/EURJPY_2326_MANIFIESTO.json`. *(Archivos locales intactos; ~`12 GB` liberables cuando Nico confirme borrar `.bin`, `.cache\EURJPY` y staging.)*
   - `GBPJPY` y `EURGBP` ticks: pendientes de descarga en JForex.
 - **Otros cierres FX relacionados ya publicados en esta rama (mismo día):**
   - `6f688f9ee`: Tanda 1 ticks FX/oro `2018–2022` completos y privados en Kaggle (`EURUSD`, `GBPUSD`, `XAUUSD`, `505,57M` ticks, `0` errores).

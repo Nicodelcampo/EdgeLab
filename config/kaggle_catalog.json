@@ -1,6 +1,6 @@
 {
   "_doc": "Catálogo unificado y vivo de datasets privados Kaggle (GENERADO por `python -m edgelab sync-kaggle-catalog --write`). Corte operativo < 2026-10-01.",
-  "actualizado_utc": "2026-12-31T15:17:13Z",
+  "actualizado_utc": "2026-12-31T16:21:09Z",
   "corte_operativo": "2026-09-30T22:00:00Z",
   "total_datasets_kaggle": 68,
   "datasets": [
@@ -620,8 +620,20 @@
           "2016-01..2026-09"
         ]
       ],
-      "s1": [],
-      "ticks": [],
+      "s1": [
+        [
+          "nicolasbuttaro/edgelab-forex-eurjpy-ticks-2326-20261231",
+          "EURJPY/s1_*.parquet",
+          "2023-01..2026-09"
+        ]
+      ],
+      "ticks": [
+        [
+          "nicolasbuttaro/edgelab-forex-eurjpy-ticks-2326-20261231",
+          "EURJPY/ticks_*.parquet",
+          "2023-01..2026-09"
+        ]
+      ],
       "futuro_equivalente": null
     },
     "GBPJPY": {
