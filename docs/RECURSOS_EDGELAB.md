@@ -61,15 +61,46 @@ Este directorio concentra en una sola lectura los datasets autorizados (y fronte
 ## 2. Módulos del SDK (`edgelab.sdk`)
 | Módulo | Uso principal |
 |---|---|
-| `edgelab.sdk.datos` | Lectura segura `< 2026-10-01`: `cargar_sesiones_nt8`, `sesiones_y_velas_nt8`, `cargar_sesiones_dukascopy_m1`, `cargar_vix_dtb3_causal`, `cargar_calendario_eventos`, `inventario_datos` |
-| `edgelab.sdk.indicadores` | Indicadores causales y perfil de volumen: `calcular_tod_rvol`, `perfil_rth_diario`, `calcular_lat_mapa_compuesto`, `condiciones_perfil_y_rvol` |
-| `edgelab.sdk.costos_swap` | Fricción canónica K33 + financiamiento overnight CFD y carry T-Bills (`swap_overnight_r`, `carry_anual_venue`) |
-| `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |
-| `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |
-| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |
-| `edgelab.sdk.regla_fija` | Campaña de reglas fijas: el agente escribe `operaciones()` y `correr` mide, decide (BH, placebo, costo, época, episodios) y guarda |
-| `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |
-| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado. Todas las firmas y cómo rotarlas: `config/propfirms/canon_cuentas.json` y `docs/cartera/CUENTAS_Y_ROTACION.md` |
+| `edgelab.sdk.aporte` | ¿Una idea nueva suma una apuesta o es más de lo mismo? Se juzga la familia entera (el promedio de todas sus variantes, sin elegir la mejo… |
+| `edgelab.sdk.barrido` | Barrido de miles de factores contra una sola pregunta (¿para dónde va?) sin engañarse: el azar se mide corriendo el resultado en el tiemp… |
+| `edgelab.sdk.calendario_japon` | Feriados bancarios de Japón entre 2006 y 2026, por reglas (ley de feriados), más el cierre de fin de año (31 dic a 3 ene). |
+| `edgelab.sdk.campanas` | Campanas del perfil de volumen: aprende su forma y encuentra las que son muy buenas salvo por una mordida. |
+| `edgelab.sdk.cartera` | Utilidades de cartera: combinación ex-ante por 1/SD, colas y episodios. |
+| `edgelab.sdk.causa` | La vara de una tanda de ideas con motivo, una versión de cada una: ¿paga?, ¿lo que la hace ganar es la causa?, ¿le gana a la mejor de N p… |
+| `edgelab.sdk.china` | Datos chinos y tasas reales, públicos y diarios, para estudiar metales: futuros de Shanghái (oro, plata, cobre), precio de referencia de… |
+| `edgelab.sdk.cierre_campana` | Cierre de una campaña: el agente escribe sólo su LECTURA; EdgeLab arma y asienta todo lo demás. |
+| `edgelab.sdk.cloud_kit` | Kit autocontenido para corridas en la nube (Colab / Kaggle) y local. |
+| `edgelab.sdk.competencia` | Entre lo que se propone y lo que se mide: de cada idea se arma la versión que más barata sale y se separa lo que NO se puede medir o usar… |
+| `edgelab.sdk.contexto_minuto` | Qué estaba pasando en todos los mercados en el minuto exacto en que una estrategia entra. Sirve para cualquier regla con operaciones guar… |
+| `edgelab.sdk.costos_swap` | Reexportación de costos canónicos y calculadora de swap/carry desde edgelab.costos. |
+| `edgelab.sdk.cot` | Posiciones semanales de la CFTC por clase de operador (futuros solos): financieros (TFF) y materias primas (desagregado). |
+| `edgelab.sdk.datos` | Lectores seguros de datos locales (< 2026-10-01) y registro de datasets. |
+| `edgelab.sdk.disparadores` | Entradas intradía que se incrustan en una señal diaria: la señal fija el lado y el día; el disparador, el momento. |
+| `edgelab.sdk.en_cuenta` | ¿Sirve en una cuenta prop, hoy? Lo que le faltaba a la exploración: cada regla se medía en R y contra su placebo, con el costo que tenía… |
+| `edgelab.sdk.estrategias` | Las estrategias con alguna ventaja, escritas como piezas y auditadas: una sola definición por estrategia (config/estrategias.json). |
+| `edgelab.sdk.fed` | Compras de deuda del Tesoro que hace la Reserva Federal de Nueva York (desde 2009): día, minuto NY en que cierra cada operación y monto. |
+| `edgelab.sdk.fichas` | Motor de fichas: una campaña intradía es una ficha (señal, mercados, ventana, entrada, stop), no un script. |
+| `edgelab.sdk.filtro_estado` | Pasa el filtro INDICE_DEBIL por todas las estrategias de índices del repo y dice a cuáles les sirve. `python -m edgelab filtro-indice`. S… |
+| `edgelab.sdk.filtros` | Los indicadores de Nico como filtro: qué había alrededor del precio, y de qué lado, en el instante de entrar. |
+| `edgelab.sdk.flujos_publicos` | Flujos obligados que se publican gratis: caja que saca o devuelve el Tesoro en cada liquidación, cupones que paga, subastas, recompras, s… |
+| `edgelab.sdk.forex_props` | Utilidades para props de Forex/CFDs: costos con swap asimétrico y órdenes límite fill-through. |
+| `edgelab.sdk.gobernanza` | Helpers de gobernanza: generación y validación de pre-registros, registro y aperturas A6. |
+| `edgelab.sdk.indicadores` | Reexportación unificada de indicadores estructurales causales y rasgos de volumen/perfil. |
+| `edgelab.sdk.lectura_ops` | Cómo leer el resultado de una corrida, siempre igual y en una página: cuánto gana, de dónde sale, cuánto puede ser azar y qué esperar afu… |
+| `edgelab.sdk.noticias_en_regla` | ¿Cuándo pisa una noticia esta regla, y cuánto más caro sale ese minuto? |
+| `edgelab.sdk.opciones_qqq` | Volatilidad implícita propia del Nasdaq a partir de opciones de QQQ (foto diaria de las 16:00, 2011-03 → 2025-12). |
+| `edgelab.sdk.piezas` | Las piezas con que se arma una estrategia, a la vista, y su revisión automática: nada mira el futuro, los datos están sanos y las cuentas… |
+| `edgelab.sdk.regla_fija` | Campaña de reglas fijas de punta a punta: el agente escribe la regla (una fila por operación) y acá se mide, decide y guarda. |
+| `edgelab.sdk.salud_datos` | ¿Están sanos los datos? Velas, reloj y cambios de contrato de los futuros; fechas y huecos de las series diarias. `python -m edgelab dato… |
+| `edgelab.sdk.senales` | Señales diarias definidas una sola vez: cada una dice, por sesión, si está activa, de qué lado y desde qué minuto se conoce. |
+| `edgelab.sdk.stats` | Estadísticas canónicas de research: FDR BH, bootstrap mensual, Sharpe IC90, MDD, N_eff. |
+| `edgelab.sdk.tanda` | Una tanda de ideas de calendario o flujo: cada idea es un lado por sesión (+1 compra, −1 vende, 0 nada) y un horario. El resto (contar an… |
+| `edgelab.sdk.ticks` | Ticks crudos ya saneados: única puerta para leer `data/ticks_crudos/<SYM>_ticks.parquet` (release `edgelab-liquid-ticks-20261014`, privado). |
+| `edgelab.sdk.traslado` | Traslado estándar de una regla de un mercado a otro: la misma idea, con todo lo que depende del mercado llevado a lo del destino. |
+| `edgelab.sdk.variantes` | Probar cambios (salidas, entradas, parámetros) sobre operaciones ya hechas sin repetir los errores del 2026-12-28. |
+| `edgelab.sdk.vecinas` | Las vecinas de una regla: la misma idea con un solo número cambiado. ¿Cuánto prueban? Casi siempre menos de lo que parece: comparten los… |
+| `edgelab.sdk.ya_leidas` | ¿Esta regla es, con otro nombre, una que ya gastó su lectura? Se compara lo que ganó cada día en DESC, no cómo se llama. |
+| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO, The5ers, FundedNext) con `guia_prop` consultiva no-descartante. Config: `config/propfirms/cuentas_saldo_fijo.json` |
 
 ## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)
 _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_

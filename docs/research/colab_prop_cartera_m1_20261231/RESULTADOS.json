@@ -1,0 +1,3919 @@
+{
+  "generado_utc": "2026-12-31T17:28:08.033836+00:00",
+  "corte_estricto": "SOLO DESC A5 (2006-2026-09, < 2026-09-30T22:00:00Z, sin K76 2020-10-19..23); cero REP y cero HOLDOUT",
+  "elapsed_s": 283.6,
+  "n_mc_paths": 25000,
+  "guia_consultiva_nota": "veredicto_guia_consultiva es estrictamente informativo; RENTABLE_NO_DESCARTAR nunca descarta estrategias con ventaja neta propia.",
+  "resultados": {
+    "ORB_NQ": {
+      "n_active_days": 593,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.269,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -1.119,
+      "avg_lo_mae_sigma": -1.253,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 8,
+          "contraida_05x_m1": {
+            "vol_pct": 8,
+            "neto12": 104,
+            "neto24": 636,
+            "p_retiro12": 0.161,
+            "p_pos24": 0.39,
+            "evals24": 4.07,
+            "retiros24": 0.6
+          },
+          "medida_1x_m1": {
+            "neto12": 717,
+            "neto24": 2526,
+            "p_retiro12": 0.372,
+            "p_pos24": 0.743,
+            "evals24": 2.73,
+            "retiros24": 1.64
+          },
+          "cero_0x_m1": {
+            "neto12": -208,
+            "neto24": -257,
+            "p_retiro12": 0.062,
+            "p_pos24": 0.152,
+            "evals24": 5.99,
+            "retiros24": 0.19
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 104,
+              "neto24": 636,
+              "p_retiro12": 0.161,
+              "p_pos24": 0.39,
+              "evals24": 4.07,
+              "retiros24": 0.6
+            },
+            "close_only": {
+              "neto12": 150,
+              "neto24": 796,
+              "p_retiro12": 0.169,
+              "p_pos24": 0.419,
+              "evals24": 3.49,
+              "retiros24": 0.66
+            },
+            "sum_mae_pesimista": {
+              "neto12": 85,
+              "neto24": 581,
+              "p_retiro12": 0.158,
+              "p_pos24": 0.382,
+              "evals24": 4.3,
+              "retiros24": 0.58
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 3179,
+            "neto24": 9938,
+            "p_retiro12": 0.414,
+            "p_pos24": 0.699,
+            "evals24": 3.29,
+            "retiros24": 3.52
+          },
+          "medida_1x_m1": {
+            "neto12": 7823,
+            "neto24": 23622,
+            "p_retiro12": 0.645,
+            "p_pos24": 0.922,
+            "evals24": 2.27,
+            "retiros24": 7.35
+          },
+          "cero_0x_m1": {
+            "neto12": 489,
+            "neto24": 2518,
+            "p_retiro12": 0.243,
+            "p_pos24": 0.417,
+            "evals24": 4.62,
+            "retiros24": 1.52
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 3179,
+              "neto24": 9938,
+              "p_retiro12": 0.414,
+              "p_pos24": 0.699,
+              "evals24": 3.29,
+              "retiros24": 3.52
+            },
+            "close_only": {
+              "neto12": 3411,
+              "neto24": 10808,
+              "p_retiro12": 0.422,
+              "p_pos24": 0.718,
+              "evals24": 2.95,
+              "retiros24": 3.74
+            },
+            "sum_mae_pesimista": {
+              "neto12": 1943,
+              "neto24": 6542,
+              "p_retiro12": 0.366,
+              "p_pos24": 0.595,
+              "evals24": 4.67,
+              "retiros24": 2.69
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 4143,
+            "neto24": 11803,
+            "p_retiro12": 0.483,
+            "p_pos24": 0.766,
+            "evals24": 3.46,
+            "retiros24": 4.04
+          },
+          "medida_1x_m1": {
+            "neto12": 9281,
+            "neto24": 26041,
+            "p_retiro12": 0.708,
+            "p_pos24": 0.948,
+            "evals24": 2.35,
+            "retiros24": 8.05
+          },
+          "cero_0x_m1": {
+            "neto12": 1175,
+            "neto24": 3903,
+            "p_retiro12": 0.301,
+            "p_pos24": 0.497,
+            "evals24": 4.89,
+            "retiros24": 1.87
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 4143,
+              "neto24": 11803,
+              "p_retiro12": 0.483,
+              "p_pos24": 0.766,
+              "evals24": 3.46,
+              "retiros24": 4.04
+            },
+            "close_only": {
+              "neto12": 4367,
+              "neto24": 12646,
+              "p_retiro12": 0.488,
+              "p_pos24": 0.78,
+              "evals24": 3.09,
+              "retiros24": 4.26
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2868,
+              "neto24": 8370,
+              "p_retiro12": 0.432,
+              "p_pos24": 0.674,
+              "evals24": 4.8,
+              "retiros24": 3.16
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 3869,
+            "neto24": 11396,
+            "p_retiro12": 0.468,
+            "p_pos24": 0.75,
+            "evals24": 3.41,
+            "retiros24": 3.63
+          },
+          "medida_1x_m1": {
+            "neto12": 8461,
+            "neto24": 24960,
+            "p_retiro12": 0.682,
+            "p_pos24": 0.937,
+            "evals24": 2.27,
+            "retiros24": 7.04
+          },
+          "cero_0x_m1": {
+            "neto12": 900,
+            "neto24": 3434,
+            "p_retiro12": 0.284,
+            "p_pos24": 0.472,
+            "evals24": 4.84,
+            "retiros24": 1.65
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 3869,
+              "neto24": 11396,
+              "p_retiro12": 0.468,
+              "p_pos24": 0.75,
+              "evals24": 3.41,
+              "retiros24": 3.63
+            },
+            "close_only": {
+              "neto12": 4094,
+              "neto24": 12232,
+              "p_retiro12": 0.474,
+              "p_pos24": 0.766,
+              "evals24": 3.04,
+              "retiros24": 3.84
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2517,
+              "neto24": 7744,
+              "p_retiro12": 0.414,
+              "p_pos24": 0.649,
+              "evals24": 4.77,
+              "retiros24": 2.79
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "RUPTURA_PREVIA": {
+      "n_active_days": 429,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.838,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -1.034,
+      "avg_lo_mae_sigma": -1.034,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -86,
+            "neto24": 103,
+            "p_retiro12": 0.043,
+            "p_pos24": 0.166,
+            "evals24": 2.67,
+            "retiros24": 0.21
+          },
+          "medida_1x_m1": {
+            "neto12": 38,
+            "neto24": 653,
+            "p_retiro12": 0.09,
+            "p_pos24": 0.346,
+            "evals24": 1.95,
+            "retiros24": 0.48
+          },
+          "cero_0x_m1": {
+            "neto12": -175,
+            "neto24": -212,
+            "p_retiro12": 0.019,
+            "p_pos24": 0.07,
+            "evals24": 3.62,
+            "retiros24": 0.08
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -86,
+              "neto24": 103,
+              "p_retiro12": 0.043,
+              "p_pos24": 0.166,
+              "evals24": 2.67,
+              "retiros24": 0.21
+            },
+            "close_only": {
+              "neto12": -80,
+              "neto24": 126,
+              "p_retiro12": 0.043,
+              "p_pos24": 0.17,
+              "evals24": 2.54,
+              "retiros24": 0.21
+            },
+            "sum_mae_pesimista": {
+              "neto12": -86,
+              "neto24": 103,
+              "p_retiro12": 0.043,
+              "p_pos24": 0.166,
+              "evals24": 2.67,
+              "retiros24": 0.21
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2179,
+            "neto24": 7161,
+            "p_retiro12": 0.312,
+            "p_pos24": 0.577,
+            "evals24": 3.23,
+            "retiros24": 2.19
+          },
+          "medida_1x_m1": {
+            "neto12": 4103,
+            "neto24": 13668,
+            "p_retiro12": 0.416,
+            "p_pos24": 0.747,
+            "evals24": 2.37,
+            "retiros24": 3.54
+          },
+          "cero_0x_m1": {
+            "neto12": 554,
+            "neto24": 2614,
+            "p_retiro12": 0.217,
+            "p_pos24": 0.401,
+            "evals24": 4.27,
+            "retiros24": 1.27
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2179,
+              "neto24": 7161,
+              "p_retiro12": 0.312,
+              "p_pos24": 0.577,
+              "evals24": 3.23,
+              "retiros24": 2.19
+            },
+            "close_only": {
+              "neto12": 2296,
+              "neto24": 7631,
+              "p_retiro12": 0.317,
+              "p_pos24": 0.592,
+              "evals24": 3.03,
+              "retiros24": 2.3
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2179,
+              "neto24": 7161,
+              "p_retiro12": 0.312,
+              "p_pos24": 0.577,
+              "evals24": 3.23,
+              "retiros24": 2.19
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2951,
+            "neto24": 8700,
+            "p_retiro12": 0.367,
+            "p_pos24": 0.646,
+            "evals24": 3.4,
+            "retiros24": 2.54
+          },
+          "medida_1x_m1": {
+            "neto12": 5139,
+            "neto24": 15554,
+            "p_retiro12": 0.482,
+            "p_pos24": 0.798,
+            "evals24": 2.48,
+            "retiros24": 3.97
+          },
+          "cero_0x_m1": {
+            "neto12": 1221,
+            "neto24": 3935,
+            "p_retiro12": 0.267,
+            "p_pos24": 0.477,
+            "evals24": 4.5,
+            "retiros24": 1.54
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2951,
+              "neto24": 8700,
+              "p_retiro12": 0.367,
+              "p_pos24": 0.646,
+              "evals24": 3.4,
+              "retiros24": 2.54
+            },
+            "close_only": {
+              "neto12": 3070,
+              "neto24": 9185,
+              "p_retiro12": 0.372,
+              "p_pos24": 0.66,
+              "evals24": 3.18,
+              "retiros24": 2.65
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2951,
+              "neto24": 8700,
+              "p_retiro12": 0.367,
+              "p_pos24": 0.646,
+              "evals24": 3.4,
+              "retiros24": 2.54
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2729,
+            "neto24": 8399,
+            "p_retiro12": 0.359,
+            "p_pos24": 0.634,
+            "evals24": 3.35,
+            "retiros24": 2.39
+          },
+          "medida_1x_m1": {
+            "neto12": 4441,
+            "neto24": 14568,
+            "p_retiro12": 0.446,
+            "p_pos24": 0.777,
+            "evals24": 2.38,
+            "retiros24": 3.55
+          },
+          "cero_0x_m1": {
+            "neto12": 979,
+            "neto24": 3568,
+            "p_retiro12": 0.256,
+            "p_pos24": 0.459,
+            "evals24": 4.45,
+            "retiros24": 1.43
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2729,
+              "neto24": 8399,
+              "p_retiro12": 0.359,
+              "p_pos24": 0.634,
+              "evals24": 3.35,
+              "retiros24": 2.39
+            },
+            "close_only": {
+              "neto12": 2851,
+              "neto24": 8878,
+              "p_retiro12": 0.364,
+              "p_pos24": 0.648,
+              "evals24": 3.14,
+              "retiros24": 2.5
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2729,
+              "neto24": 8399,
+              "p_retiro12": 0.359,
+              "p_pos24": 0.634,
+              "evals24": 3.35,
+              "retiros24": 2.39
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "YEN_PAGO": {
+      "n_active_days": 223,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.049,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -2.009,
+      "avg_lo_mae_sigma": -2.009,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 8,
+          "contraida_05x_m1": {
+            "vol_pct": 8,
+            "neto12": -59,
+            "neto24": 228,
+            "p_retiro12": 0.06,
+            "p_pos24": 0.217,
+            "evals24": 2.67,
+            "retiros24": 0.28
+          },
+          "medida_1x_m1": {
+            "neto12": 237,
+            "neto24": 1412,
+            "p_retiro12": 0.187,
+            "p_pos24": 0.552,
+            "evals24": 1.83,
+            "retiros24": 0.94
+          },
+          "cero_0x_m1": {
+            "neto12": -204,
+            "neto24": -276,
+            "p_retiro12": 0.015,
+            "p_pos24": 0.055,
+            "evals24": 3.95,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -59,
+              "neto24": 228,
+              "p_retiro12": 0.06,
+              "p_pos24": 0.217,
+              "evals24": 2.67,
+              "retiros24": 0.28
+            },
+            "close_only": {
+              "neto12": -59,
+              "neto24": 228,
+              "p_retiro12": 0.06,
+              "p_pos24": 0.217,
+              "evals24": 2.67,
+              "retiros24": 0.28
+            },
+            "sum_mae_pesimista": {
+              "neto12": -59,
+              "neto24": 228,
+              "p_retiro12": 0.06,
+              "p_pos24": 0.217,
+              "evals24": 2.67,
+              "retiros24": 0.28
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 1345,
+            "neto24": 6205,
+            "p_retiro12": 0.276,
+            "p_pos24": 0.541,
+            "evals24": 3.45,
+            "retiros24": 2.21
+          },
+          "medida_1x_m1": {
+            "neto12": 2626,
+            "neto24": 11840,
+            "p_retiro12": 0.379,
+            "p_pos24": 0.723,
+            "evals24": 3.19,
+            "retiros24": 3.76
+          },
+          "cero_0x_m1": {
+            "neto12": -256,
+            "neto24": 1138,
+            "p_retiro12": 0.146,
+            "p_pos24": 0.296,
+            "evals24": 4.11,
+            "retiros24": 0.94
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 1345,
+              "neto24": 6205,
+              "p_retiro12": 0.276,
+              "p_pos24": 0.541,
+              "evals24": 3.45,
+              "retiros24": 2.21
+            },
+            "close_only": {
+              "neto12": 1345,
+              "neto24": 6205,
+              "p_retiro12": 0.276,
+              "p_pos24": 0.541,
+              "evals24": 3.45,
+              "retiros24": 2.21
+            },
+            "sum_mae_pesimista": {
+              "neto12": 1345,
+              "neto24": 6205,
+              "p_retiro12": 0.276,
+              "p_pos24": 0.541,
+              "evals24": 3.45,
+              "retiros24": 2.21
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2086,
+            "neto24": 7698,
+            "p_retiro12": 0.331,
+            "p_pos24": 0.614,
+            "evals24": 3.47,
+            "retiros24": 2.55
+          },
+          "medida_1x_m1": {
+            "neto12": 4221,
+            "neto24": 14879,
+            "p_retiro12": 0.483,
+            "p_pos24": 0.809,
+            "evals24": 3.2,
+            "retiros24": 4.55
+          },
+          "cero_0x_m1": {
+            "neto12": 245,
+            "neto24": 2140,
+            "p_retiro12": 0.182,
+            "p_pos24": 0.356,
+            "evals24": 4.17,
+            "retiros24": 1.13
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2086,
+              "neto24": 7698,
+              "p_retiro12": 0.331,
+              "p_pos24": 0.614,
+              "evals24": 3.47,
+              "retiros24": 2.55
+            },
+            "close_only": {
+              "neto12": 2086,
+              "neto24": 7698,
+              "p_retiro12": 0.331,
+              "p_pos24": 0.614,
+              "evals24": 3.47,
+              "retiros24": 2.55
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2086,
+              "neto24": 7698,
+              "p_retiro12": 0.331,
+              "p_pos24": 0.614,
+              "evals24": 3.47,
+              "retiros24": 2.55
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 1891,
+            "neto24": 7390,
+            "p_retiro12": 0.323,
+            "p_pos24": 0.601,
+            "evals24": 3.46,
+            "retiros24": 2.38
+          },
+          "medida_1x_m1": {
+            "neto12": 2188,
+            "neto24": 11227,
+            "p_retiro12": 0.351,
+            "p_pos24": 0.71,
+            "evals24": 3.19,
+            "retiros24": 3.35
+          },
+          "cero_0x_m1": {
+            "neto12": 65,
+            "neto24": 1845,
+            "p_retiro12": 0.176,
+            "p_pos24": 0.341,
+            "evals24": 4.16,
+            "retiros24": 1.05
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 1891,
+              "neto24": 7390,
+              "p_retiro12": 0.323,
+              "p_pos24": 0.601,
+              "evals24": 3.46,
+              "retiros24": 2.38
+            },
+            "close_only": {
+              "neto12": 1891,
+              "neto24": 7390,
+              "p_retiro12": 0.323,
+              "p_pos24": 0.601,
+              "evals24": 3.46,
+              "retiros24": 2.38
+            },
+            "sum_mae_pesimista": {
+              "neto12": 1891,
+              "neto24": 7390,
+              "p_retiro12": 0.323,
+              "p_pos24": 0.601,
+              "evals24": 3.46,
+              "retiros24": 2.38
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "ORO_MADRUGADA": {
+      "n_active_days": 517,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.73,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -1.621,
+      "avg_lo_mae_sigma": -1.621,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -38,
+            "neto24": 317,
+            "p_retiro12": 0.092,
+            "p_pos24": 0.283,
+            "evals24": 3.29,
+            "retiros24": 0.42
+          },
+          "medida_1x_m1": {
+            "neto12": 142,
+            "neto24": 971,
+            "p_retiro12": 0.169,
+            "p_pos24": 0.469,
+            "evals24": 2.7,
+            "retiros24": 0.82
+          },
+          "cero_0x_m1": {
+            "neto12": -152,
+            "neto24": -90,
+            "p_retiro12": 0.048,
+            "p_pos24": 0.148,
+            "evals24": 3.99,
+            "retiros24": 0.19
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -38,
+              "neto24": 317,
+              "p_retiro12": 0.092,
+              "p_pos24": 0.283,
+              "evals24": 3.29,
+              "retiros24": 0.42
+            },
+            "close_only": {
+              "neto12": -18,
+              "neto24": 390,
+              "p_retiro12": 0.091,
+              "p_pos24": 0.293,
+              "evals24": 2.87,
+              "retiros24": 0.43
+            },
+            "sum_mae_pesimista": {
+              "neto12": -38,
+              "neto24": 317,
+              "p_retiro12": 0.092,
+              "p_pos24": 0.283,
+              "evals24": 3.29,
+              "retiros24": 0.42
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2128,
+            "neto24": 7101,
+            "p_retiro12": 0.368,
+            "p_pos24": 0.618,
+            "evals24": 4.18,
+            "retiros24": 3.0
+          },
+          "medida_1x_m1": {
+            "neto12": 4065,
+            "neto24": 12656,
+            "p_retiro12": 0.479,
+            "p_pos24": 0.769,
+            "evals24": 3.45,
+            "retiros24": 4.6
+          },
+          "cero_0x_m1": {
+            "neto12": 652,
+            "neto24": 3097,
+            "p_retiro12": 0.269,
+            "p_pos24": 0.452,
+            "evals24": 4.87,
+            "retiros24": 1.86
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2128,
+              "neto24": 7101,
+              "p_retiro12": 0.368,
+              "p_pos24": 0.618,
+              "evals24": 4.18,
+              "retiros24": 3.0
+            },
+            "close_only": {
+              "neto12": 2571,
+              "neto24": 8534,
+              "p_retiro12": 0.381,
+              "p_pos24": 0.659,
+              "evals24": 3.34,
+              "retiros24": 3.33
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2128,
+              "neto24": 7101,
+              "p_retiro12": 0.368,
+              "p_pos24": 0.618,
+              "evals24": 4.18,
+              "retiros24": 3.0
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 3080,
+            "neto24": 8994,
+            "p_retiro12": 0.44,
+            "p_pos24": 0.7,
+            "evals24": 4.36,
+            "retiros24": 3.54
+          },
+          "medida_1x_m1": {
+            "neto12": 5259,
+            "neto24": 14870,
+            "p_retiro12": 0.555,
+            "p_pos24": 0.828,
+            "evals24": 3.61,
+            "retiros24": 5.26
+          },
+          "cero_0x_m1": {
+            "neto12": 1423,
+            "neto24": 4659,
+            "p_retiro12": 0.331,
+            "p_pos24": 0.539,
+            "evals24": 5.1,
+            "retiros24": 2.28
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 3080,
+              "neto24": 8994,
+              "p_retiro12": 0.44,
+              "p_pos24": 0.7,
+              "evals24": 4.36,
+              "retiros24": 3.54
+            },
+            "close_only": {
+              "neto12": 3494,
+              "neto24": 10365,
+              "p_retiro12": 0.45,
+              "p_pos24": 0.731,
+              "evals24": 3.5,
+              "retiros24": 3.87
+            },
+            "sum_mae_pesimista": {
+              "neto12": 3080,
+              "neto24": 8994,
+              "p_retiro12": 0.44,
+              "p_pos24": 0.7,
+              "evals24": 4.36,
+              "retiros24": 3.54
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 2794,
+            "neto24": 8576,
+            "p_retiro12": 0.425,
+            "p_pos24": 0.679,
+            "evals24": 4.31,
+            "retiros24": 3.16
+          },
+          "medida_1x_m1": {
+            "neto12": 4536,
+            "neto24": 13755,
+            "p_retiro12": 0.518,
+            "p_pos24": 0.801,
+            "evals24": 3.49,
+            "retiros24": 4.48
+          },
+          "cero_0x_m1": {
+            "neto12": 1148,
+            "neto24": 4213,
+            "p_retiro12": 0.314,
+            "p_pos24": 0.515,
+            "evals24": 5.06,
+            "retiros24": 2.01
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 2794,
+              "neto24": 8576,
+              "p_retiro12": 0.425,
+              "p_pos24": 0.679,
+              "evals24": 4.31,
+              "retiros24": 3.16
+            },
+            "close_only": {
+              "neto12": 3224,
+              "neto24": 9987,
+              "p_retiro12": 0.436,
+              "p_pos24": 0.714,
+              "evals24": 3.45,
+              "retiros24": 3.47
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2794,
+              "neto24": 8576,
+              "p_retiro12": 0.425,
+              "p_pos24": 0.679,
+              "evals24": 4.31,
+              "retiros24": 3.16
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "TERCER_VIERNES": {
+      "n_active_days": 135,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.519,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -3.333,
+      "avg_lo_mae_sigma": -3.333,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -162,
+            "neto24": -103,
+            "p_retiro12": 0.018,
+            "p_pos24": 0.1,
+            "evals24": 3.11,
+            "retiros24": 0.11
+          },
+          "medida_1x_m1": {
+            "neto12": -114,
+            "neto24": 130,
+            "p_retiro12": 0.035,
+            "p_pos24": 0.189,
+            "evals24": 2.7,
+            "retiros24": 0.23
+          },
+          "cero_0x_m1": {
+            "neto12": -199,
+            "neto24": -255,
+            "p_retiro12": 0.01,
+            "p_pos24": 0.049,
+            "evals24": 3.57,
+            "retiros24": 0.05
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -162,
+              "neto24": -103,
+              "p_retiro12": 0.018,
+              "p_pos24": 0.1,
+              "evals24": 3.11,
+              "retiros24": 0.11
+            },
+            "close_only": {
+              "neto12": -131,
+              "neto24": -23,
+              "p_retiro12": 0.018,
+              "p_pos24": 0.108,
+              "evals24": 2.46,
+              "retiros24": 0.12
+            },
+            "sum_mae_pesimista": {
+              "neto12": -162,
+              "neto24": -103,
+              "p_retiro12": 0.018,
+              "p_pos24": 0.1,
+              "evals24": 3.11,
+              "retiros24": 0.11
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -635,
+            "neto24": -536,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.051,
+            "evals24": 1.28,
+            "retiros24": 0.1
+          },
+          "medida_1x_m1": {
+            "neto12": -626,
+            "neto24": -336,
+            "p_retiro12": 0.006,
+            "p_pos24": 0.086,
+            "evals24": 1.23,
+            "retiros24": 0.18
+          },
+          "cero_0x_m1": {
+            "neto12": -657,
+            "neto24": -697,
+            "p_retiro12": 0.003,
+            "p_pos24": 0.025,
+            "evals24": 1.37,
+            "retiros24": 0.05
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -635,
+              "neto24": -536,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.051,
+              "evals24": 1.28,
+              "retiros24": 0.1
+            },
+            "close_only": {
+              "neto12": -628,
+              "neto24": -520,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.051,
+              "evals24": 1.25,
+              "retiros24": 0.1
+            },
+            "sum_mae_pesimista": {
+              "neto12": -635,
+              "neto24": -536,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.051,
+              "evals24": 1.28,
+              "retiros24": 0.1
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -264,
+            "neto24": 1172,
+            "p_retiro12": 0.158,
+            "p_pos24": 0.338,
+            "evals24": 4.78,
+            "retiros24": 0.95
+          },
+          "medida_1x_m1": {
+            "neto12": -507,
+            "neto24": 1283,
+            "p_retiro12": 0.124,
+            "p_pos24": 0.331,
+            "evals24": 4.53,
+            "retiros24": 0.94
+          },
+          "cero_0x_m1": {
+            "neto12": -647,
+            "neto24": -30,
+            "p_retiro12": 0.119,
+            "p_pos24": 0.252,
+            "evals24": 4.93,
+            "retiros24": 0.66
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -264,
+              "neto24": 1172,
+              "p_retiro12": 0.158,
+              "p_pos24": 0.338,
+              "evals24": 4.78,
+              "retiros24": 0.95
+            },
+            "close_only": {
+              "neto12": 366,
+              "neto24": 3137,
+              "p_retiro12": 0.187,
+              "p_pos24": 0.429,
+              "evals24": 3.28,
+              "retiros24": 1.3
+            },
+            "sum_mae_pesimista": {
+              "neto12": -264,
+              "neto24": 1172,
+              "p_retiro12": 0.158,
+              "p_pos24": 0.338,
+              "evals24": 4.78,
+              "retiros24": 0.95
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -432,
+            "neto24": 901,
+            "p_retiro12": 0.156,
+            "p_pos24": 0.33,
+            "evals24": 4.78,
+            "retiros24": 0.92
+          },
+          "medida_1x_m1": {
+            "neto12": -1331,
+            "neto24": -691,
+            "p_retiro12": 0.032,
+            "p_pos24": 0.182,
+            "evals24": 4.53,
+            "retiros24": 0.47
+          },
+          "cero_0x_m1": {
+            "neto12": -816,
+            "neto24": -307,
+            "p_retiro12": 0.117,
+            "p_pos24": 0.245,
+            "evals24": 4.93,
+            "retiros24": 0.64
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -432,
+              "neto24": 901,
+              "p_retiro12": 0.156,
+              "p_pos24": 0.33,
+              "evals24": 4.78,
+              "retiros24": 0.92
+            },
+            "close_only": {
+              "neto12": 239,
+              "neto24": 2949,
+              "p_retiro12": 0.186,
+              "p_pos24": 0.424,
+              "evals24": 3.28,
+              "retiros24": 1.27
+            },
+            "sum_mae_pesimista": {
+              "neto12": -432,
+              "neto24": 901,
+              "p_retiro12": 0.156,
+              "p_pos24": 0.33,
+              "evals24": 4.78,
+              "retiros24": 0.92
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "BCE_SIGUE": {
+      "n_active_days": 80,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.634,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -3.153,
+      "avg_lo_mae_sigma": -3.306,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -161,
+            "neto24": -204,
+            "p_retiro12": 0.003,
+            "p_pos24": 0.024,
+            "evals24": 2.54,
+            "retiros24": 0.02
+          },
+          "medida_1x_m1": {
+            "neto12": -129,
+            "neto24": -53,
+            "p_retiro12": 0.008,
+            "p_pos24": 0.076,
+            "evals24": 2.0,
+            "retiros24": 0.08
+          },
+          "cero_0x_m1": {
+            "neto12": -192,
+            "neto24": -296,
+            "p_retiro12": 0.001,
+            "p_pos24": 0.008,
+            "evals24": 3.19,
+            "retiros24": 0.01
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -161,
+              "neto24": -204,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.024,
+              "evals24": 2.54,
+              "retiros24": 0.02
+            },
+            "close_only": {
+              "neto12": -142,
+              "neto24": -158,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.027,
+              "evals24": 2.13,
+              "retiros24": 0.03
+            },
+            "sum_mae_pesimista": {
+              "neto12": -165,
+              "neto24": -213,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.024,
+              "evals24": 2.63,
+              "retiros24": 0.02
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -514,
+            "neto24": 522,
+            "p_retiro12": 0.065,
+            "p_pos24": 0.206,
+            "evals24": 2.31,
+            "retiros24": 0.47
+          },
+          "medida_1x_m1": {
+            "neto12": -821,
+            "neto24": 356,
+            "p_retiro12": 0.014,
+            "p_pos24": 0.186,
+            "evals24": 2.11,
+            "retiros24": 0.4
+          },
+          "cero_0x_m1": {
+            "neto12": -746,
+            "neto24": -474,
+            "p_retiro12": 0.044,
+            "p_pos24": 0.127,
+            "evals24": 2.63,
+            "retiros24": 0.26
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -514,
+              "neto24": 522,
+              "p_retiro12": 0.065,
+              "p_pos24": 0.206,
+              "evals24": 2.31,
+              "retiros24": 0.47
+            },
+            "close_only": {
+              "neto12": -342,
+              "neto24": 1084,
+              "p_retiro12": 0.067,
+              "p_pos24": 0.23,
+              "evals24": 1.8,
+              "retiros24": 0.53
+            },
+            "sum_mae_pesimista": {
+              "neto12": -817,
+              "neto24": -553,
+              "p_retiro12": 0.037,
+              "p_pos24": 0.128,
+              "evals24": 2.61,
+              "retiros24": 0.27
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -259,
+            "neto24": 1078,
+            "p_retiro12": 0.082,
+            "p_pos24": 0.246,
+            "evals24": 2.33,
+            "retiros24": 0.56
+          },
+          "medida_1x_m1": {
+            "neto12": -473,
+            "neto24": 1510,
+            "p_retiro12": 0.049,
+            "p_pos24": 0.278,
+            "evals24": 2.12,
+            "retiros24": 0.65
+          },
+          "cero_0x_m1": {
+            "neto12": -518,
+            "neto24": -22,
+            "p_retiro12": 0.057,
+            "p_pos24": 0.159,
+            "evals24": 2.67,
+            "retiros24": 0.33
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -259,
+              "neto24": 1078,
+              "p_retiro12": 0.082,
+              "p_pos24": 0.246,
+              "evals24": 2.33,
+              "retiros24": 0.56
+            },
+            "close_only": {
+              "neto12": -103,
+              "neto24": 1628,
+              "p_retiro12": 0.085,
+              "p_pos24": 0.27,
+              "evals24": 1.82,
+              "retiros24": 0.64
+            },
+            "sum_mae_pesimista": {
+              "neto12": -589,
+              "neto24": -76,
+              "p_retiro12": 0.051,
+              "p_pos24": 0.164,
+              "evals24": 2.64,
+              "retiros24": 0.35
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -352,
+            "neto24": 957,
+            "p_retiro12": 0.081,
+            "p_pos24": 0.244,
+            "evals24": 2.33,
+            "retiros24": 0.56
+          },
+          "medida_1x_m1": {
+            "neto12": -828,
+            "neto24": -54,
+            "p_retiro12": 0.004,
+            "p_pos24": 0.143,
+            "evals24": 2.1,
+            "retiros24": 0.28
+          },
+          "cero_0x_m1": {
+            "neto12": -618,
+            "neto24": -168,
+            "p_retiro12": 0.056,
+            "p_pos24": 0.156,
+            "evals24": 2.67,
+            "retiros24": 0.32
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -352,
+              "neto24": 957,
+              "p_retiro12": 0.081,
+              "p_pos24": 0.244,
+              "evals24": 2.33,
+              "retiros24": 0.56
+            },
+            "close_only": {
+              "neto12": -181,
+              "neto24": 1537,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.269,
+              "evals24": 1.82,
+              "retiros24": 0.63
+            },
+            "sum_mae_pesimista": {
+              "neto12": -688,
+              "neto24": -214,
+              "p_retiro12": 0.05,
+              "p_pos24": 0.163,
+              "evals24": 2.64,
+              "retiros24": 0.35
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "NOCHE_ARRIBA_CON_MIEDO": {
+      "n_active_days": 113,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.011,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -3.912,
+      "avg_lo_mae_sigma": -4.083,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -188,
+            "neto24": -224,
+            "p_retiro12": 0.012,
+            "p_pos24": 0.055,
+            "evals24": 3.38,
+            "retiros24": 0.06
+          },
+          "medida_1x_m1": {
+            "neto12": -106,
+            "neto24": 197,
+            "p_retiro12": 0.049,
+            "p_pos24": 0.232,
+            "evals24": 2.86,
+            "retiros24": 0.3
+          },
+          "cero_0x_m1": {
+            "neto12": -246,
+            "neto24": -409,
+            "p_retiro12": 0.003,
+            "p_pos24": 0.01,
+            "evals24": 4.37,
+            "retiros24": 0.01
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -188,
+              "neto24": -224,
+              "p_retiro12": 0.012,
+              "p_pos24": 0.055,
+              "evals24": 3.38,
+              "retiros24": 0.06
+            },
+            "close_only": {
+              "neto12": -105,
+              "neto24": -3,
+              "p_retiro12": 0.015,
+              "p_pos24": 0.088,
+              "evals24": 1.81,
+              "retiros24": 0.1
+            },
+            "sum_mae_pesimista": {
+              "neto12": -198,
+              "neto24": -250,
+              "p_retiro12": 0.011,
+              "p_pos24": 0.052,
+              "evals24": 3.58,
+              "retiros24": 0.06
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -773,
+            "neto24": -742,
+            "p_retiro12": 0.01,
+            "p_pos24": 0.065,
+            "evals24": 1.83,
+            "retiros24": 0.14
+          },
+          "medida_1x_m1": {
+            "neto12": -766,
+            "neto24": -292,
+            "p_retiro12": 0.014,
+            "p_pos24": 0.15,
+            "evals24": 1.82,
+            "retiros24": 0.35
+          },
+          "cero_0x_m1": {
+            "neto12": -803,
+            "neto24": -1000,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.023,
+            "evals24": 1.91,
+            "retiros24": 0.04
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -773,
+              "neto24": -742,
+              "p_retiro12": 0.01,
+              "p_pos24": 0.065,
+              "evals24": 1.83,
+              "retiros24": 0.14
+            },
+            "close_only": {
+              "neto12": -584,
+              "neto24": -316,
+              "p_retiro12": 0.011,
+              "p_pos24": 0.075,
+              "evals24": 1.18,
+              "retiros24": 0.16
+            },
+            "sum_mae_pesimista": {
+              "neto12": -773,
+              "neto24": -743,
+              "p_retiro12": 0.01,
+              "p_pos24": 0.065,
+              "evals24": 1.83,
+              "retiros24": 0.14
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -635,
+            "neto24": -462,
+            "p_retiro12": 0.016,
+            "p_pos24": 0.092,
+            "evals24": 1.83,
+            "retiros24": 0.2
+          },
+          "medida_1x_m1": {
+            "neto12": -592,
+            "neto24": 245,
+            "p_retiro12": 0.029,
+            "p_pos24": 0.22,
+            "evals24": 1.82,
+            "retiros24": 0.54
+          },
+          "cero_0x_m1": {
+            "neto12": -674,
+            "neto24": -790,
+            "p_retiro12": 0.007,
+            "p_pos24": 0.034,
+            "evals24": 1.91,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -635,
+              "neto24": -462,
+              "p_retiro12": 0.016,
+              "p_pos24": 0.092,
+              "evals24": 1.83,
+              "retiros24": 0.2
+            },
+            "close_only": {
+              "neto12": -473,
+              "neto24": -72,
+              "p_retiro12": 0.017,
+              "p_pos24": 0.105,
+              "evals24": 1.18,
+              "retiros24": 0.23
+            },
+            "sum_mae_pesimista": {
+              "neto12": -636,
+              "neto24": -463,
+              "p_retiro12": 0.016,
+              "p_pos24": 0.092,
+              "evals24": 1.83,
+              "retiros24": 0.2
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -713,
+            "neto24": -559,
+            "p_retiro12": 0.016,
+            "p_pos24": 0.091,
+            "evals24": 1.83,
+            "retiros24": 0.19
+          },
+          "medida_1x_m1": {
+            "neto12": -725,
+            "neto24": -66,
+            "p_retiro12": 0.014,
+            "p_pos24": 0.188,
+            "evals24": 1.82,
+            "retiros24": 0.42
+          },
+          "cero_0x_m1": {
+            "neto12": -751,
+            "neto24": -893,
+            "p_retiro12": 0.007,
+            "p_pos24": 0.034,
+            "evals24": 1.91,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -713,
+              "neto24": -559,
+              "p_retiro12": 0.016,
+              "p_pos24": 0.091,
+              "evals24": 1.83,
+              "retiros24": 0.19
+            },
+            "close_only": {
+              "neto12": -533,
+              "neto24": -135,
+              "p_retiro12": 0.016,
+              "p_pos24": 0.104,
+              "evals24": 1.18,
+              "retiros24": 0.22
+            },
+            "sum_mae_pesimista": {
+              "neto12": -713,
+              "neto24": -560,
+              "p_retiro12": 0.016,
+              "p_pos24": 0.091,
+              "evals24": 1.83,
+              "retiros24": 0.19
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "PANICO": {
+      "n_active_days": 233,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.824,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -2.468,
+      "avg_lo_mae_sigma": -2.547,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -166,
+            "neto24": -80,
+            "p_retiro12": 0.023,
+            "p_pos24": 0.126,
+            "evals24": 3.29,
+            "retiros24": 0.15
+          },
+          "medida_1x_m1": {
+            "neto12": -72,
+            "neto24": 468,
+            "p_retiro12": 0.068,
+            "p_pos24": 0.343,
+            "evals24": 2.84,
+            "retiros24": 0.48
+          },
+          "cero_0x_m1": {
+            "neto12": -225,
+            "neto24": -333,
+            "p_retiro12": 0.007,
+            "p_pos24": 0.034,
+            "evals24": 4.03,
+            "retiros24": 0.04
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -166,
+              "neto24": -80,
+              "p_retiro12": 0.023,
+              "p_pos24": 0.126,
+              "evals24": 3.29,
+              "retiros24": 0.15
+            },
+            "close_only": {
+              "neto12": -121,
+              "neto24": 47,
+              "p_retiro12": 0.025,
+              "p_pos24": 0.145,
+              "evals24": 2.42,
+              "retiros24": 0.17
+            },
+            "sum_mae_pesimista": {
+              "neto12": -168,
+              "neto24": -83,
+              "p_retiro12": 0.023,
+              "p_pos24": 0.125,
+              "evals24": 3.32,
+              "retiros24": 0.15
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 8,
+          "contraida_05x_m1": {
+            "vol_pct": 8,
+            "neto12": -646,
+            "neto24": -148,
+            "p_retiro12": 0.029,
+            "p_pos24": 0.146,
+            "evals24": 1.66,
+            "retiros24": 0.39
+          },
+          "medida_1x_m1": {
+            "neto12": -557,
+            "neto24": 912,
+            "p_retiro12": 0.048,
+            "p_pos24": 0.301,
+            "evals24": 1.59,
+            "retiros24": 0.91
+          },
+          "cero_0x_m1": {
+            "neto12": -736,
+            "neto24": -734,
+            "p_retiro12": 0.016,
+            "p_pos24": 0.063,
+            "evals24": 1.83,
+            "retiros24": 0.14
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -646,
+              "neto24": -148,
+              "p_retiro12": 0.029,
+              "p_pos24": 0.146,
+              "evals24": 1.66,
+              "retiros24": 0.39
+            },
+            "close_only": {
+              "neto12": -547,
+              "neto24": 65,
+              "p_retiro12": 0.029,
+              "p_pos24": 0.151,
+              "evals24": 1.32,
+              "retiros24": 0.4
+            },
+            "sum_mae_pesimista": {
+              "neto12": -647,
+              "neto24": -149,
+              "p_retiro12": 0.029,
+              "p_pos24": 0.146,
+              "evals24": 1.66,
+              "retiros24": 0.39
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 10,
+          "contraida_05x_m1": {
+            "vol_pct": 10,
+            "neto12": -402,
+            "neto24": 695,
+            "p_retiro12": 0.084,
+            "p_pos24": 0.272,
+            "evals24": 2.32,
+            "retiros24": 0.8
+          },
+          "medida_1x_m1": {
+            "neto12": -150,
+            "neto24": 2603,
+            "p_retiro12": 0.133,
+            "p_pos24": 0.475,
+            "evals24": 2.22,
+            "retiros24": 1.66
+          },
+          "cero_0x_m1": {
+            "neto12": -632,
+            "neto24": -428,
+            "p_retiro12": 0.048,
+            "p_pos24": 0.137,
+            "evals24": 2.55,
+            "retiros24": 0.35
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -402,
+              "neto24": 695,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.272,
+              "evals24": 2.32,
+              "retiros24": 0.8
+            },
+            "close_only": {
+              "neto12": -193,
+              "neto24": 1331,
+              "p_retiro12": 0.088,
+              "p_pos24": 0.306,
+              "evals24": 1.59,
+              "retiros24": 0.93
+            },
+            "sum_mae_pesimista": {
+              "neto12": -403,
+              "neto24": 693,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.272,
+              "evals24": 2.32,
+              "retiros24": 0.8
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 10,
+          "contraida_05x_m1": {
+            "vol_pct": 10,
+            "neto12": -515,
+            "neto24": 523,
+            "p_retiro12": 0.08,
+            "p_pos24": 0.263,
+            "evals24": 2.32,
+            "retiros24": 0.76
+          },
+          "medida_1x_m1": {
+            "neto12": -414,
+            "neto24": 2094,
+            "p_retiro12": 0.1,
+            "p_pos24": 0.438,
+            "evals24": 2.21,
+            "retiros24": 1.43
+          },
+          "cero_0x_m1": {
+            "neto12": -749,
+            "neto24": -602,
+            "p_retiro12": 0.043,
+            "p_pos24": 0.13,
+            "evals24": 2.55,
+            "retiros24": 0.32
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -515,
+              "neto24": 523,
+              "p_retiro12": 0.08,
+              "p_pos24": 0.263,
+              "evals24": 2.32,
+              "retiros24": 0.76
+            },
+            "close_only": {
+              "neto12": -287,
+              "neto24": 1196,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.298,
+              "evals24": 1.59,
+              "retiros24": 0.88
+            },
+            "sum_mae_pesimista": {
+              "neto12": -517,
+              "neto24": 520,
+              "p_retiro12": 0.08,
+              "p_pos24": 0.263,
+              "evals24": 2.32,
+              "retiros24": 0.76
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "PRIMA_QQQ": {
+      "n_active_days": 429,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.636,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -1.917,
+      "avg_lo_mae_sigma": -2.022,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 8,
+          "contraida_05x_m1": {
+            "vol_pct": 8,
+            "neto12": 29,
+            "neto24": 478,
+            "p_retiro12": 0.158,
+            "p_pos24": 0.382,
+            "evals24": 5.18,
+            "retiros24": 0.62
+          },
+          "medida_1x_m1": {
+            "neto12": 277,
+            "neto24": 1250,
+            "p_retiro12": 0.251,
+            "p_pos24": 0.568,
+            "evals24": 4.63,
+            "retiros24": 1.07
+          },
+          "cero_0x_m1": {
+            "neto12": -138,
+            "neto24": -36,
+            "p_retiro12": 0.099,
+            "p_pos24": 0.24,
+            "evals24": 5.93,
+            "retiros24": 0.34
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 29,
+              "neto24": 478,
+              "p_retiro12": 0.158,
+              "p_pos24": 0.382,
+              "evals24": 5.18,
+              "retiros24": 0.62
+            },
+            "close_only": {
+              "neto12": 113,
+              "neto24": 736,
+              "p_retiro12": 0.171,
+              "p_pos24": 0.423,
+              "evals24": 4.01,
+              "retiros24": 0.7
+            },
+            "sum_mae_pesimista": {
+              "neto12": 26,
+              "neto24": 467,
+              "p_retiro12": 0.158,
+              "p_pos24": 0.381,
+              "evals24": 5.25,
+              "retiros24": 0.61
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -438,
+            "neto24": 1271,
+            "p_retiro12": 0.197,
+            "p_pos24": 0.381,
+            "evals24": 5.15,
+            "retiros24": 1.54
+          },
+          "medida_1x_m1": {
+            "neto12": 113,
+            "neto24": 3302,
+            "p_retiro12": 0.256,
+            "p_pos24": 0.497,
+            "evals24": 5.03,
+            "retiros24": 2.26
+          },
+          "cero_0x_m1": {
+            "neto12": -984,
+            "neto24": -504,
+            "p_retiro12": 0.134,
+            "p_pos24": 0.259,
+            "evals24": 5.36,
+            "retiros24": 0.94
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -438,
+              "neto24": 1271,
+              "p_retiro12": 0.197,
+              "p_pos24": 0.381,
+              "evals24": 5.15,
+              "retiros24": 1.54
+            },
+            "close_only": {
+              "neto12": 426,
+              "neto24": 3748,
+              "p_retiro12": 0.22,
+              "p_pos24": 0.496,
+              "evals24": 2.89,
+              "retiros24": 2.01
+            },
+            "sum_mae_pesimista": {
+              "neto12": -547,
+              "neto24": 963,
+              "p_retiro12": 0.191,
+              "p_pos24": 0.365,
+              "evals24": 5.31,
+              "retiros24": 1.46
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 303,
+            "neto24": 2662,
+            "p_retiro12": 0.355,
+            "p_pos24": 0.489,
+            "evals24": 9.36,
+            "retiros24": 2.18
+          },
+          "medida_1x_m1": {
+            "neto12": 1117,
+            "neto24": 5009,
+            "p_retiro12": 0.415,
+            "p_pos24": 0.583,
+            "evals24": 9.14,
+            "retiros24": 2.81
+          },
+          "cero_0x_m1": {
+            "neto12": -623,
+            "neto24": 227,
+            "p_retiro12": 0.272,
+            "p_pos24": 0.362,
+            "evals24": 9.6,
+            "retiros24": 1.49
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 303,
+              "neto24": 2662,
+              "p_retiro12": 0.355,
+              "p_pos24": 0.489,
+              "evals24": 9.36,
+              "retiros24": 2.18
+            },
+            "close_only": {
+              "neto12": 2314,
+              "neto24": 7664,
+              "p_retiro12": 0.41,
+              "p_pos24": 0.672,
+              "evals24": 4.88,
+              "retiros24": 3.02
+            },
+            "sum_mae_pesimista": {
+              "neto12": 264,
+              "neto24": 2586,
+              "p_retiro12": 0.355,
+              "p_pos24": 0.485,
+              "evals24": 9.52,
+              "retiros24": 2.18
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -8,
+            "neto24": 2234,
+            "p_retiro12": 0.247,
+            "p_pos24": 0.447,
+            "evals24": 5.18,
+            "retiros24": 1.73
+          },
+          "medida_1x_m1": {
+            "neto12": 446,
+            "neto24": 4105,
+            "p_retiro12": 0.291,
+            "p_pos24": 0.549,
+            "evals24": 5.05,
+            "retiros24": 2.34
+          },
+          "cero_0x_m1": {
+            "neto12": -652,
+            "neto24": 240,
+            "p_retiro12": 0.173,
+            "p_pos24": 0.316,
+            "evals24": 5.4,
+            "retiros24": 1.09
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -8,
+              "neto24": 2234,
+              "p_retiro12": 0.247,
+              "p_pos24": 0.447,
+              "evals24": 5.18,
+              "retiros24": 1.73
+            },
+            "close_only": {
+              "neto12": 852,
+              "neto24": 4719,
+              "p_retiro12": 0.272,
+              "p_pos24": 0.562,
+              "evals24": 2.94,
+              "retiros24": 2.22
+            },
+            "sum_mae_pesimista": {
+              "neto12": -128,
+              "neto24": 1898,
+              "p_retiro12": 0.239,
+              "p_pos24": 0.429,
+              "evals24": 5.34,
+              "retiros24": 1.64
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "SKEW25": {
+      "n_active_days": 295,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.519,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -2.062,
+      "avg_lo_mae_sigma": -2.186,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -113,
+            "neto24": 96,
+            "p_retiro12": 0.052,
+            "p_pos24": 0.193,
+            "evals24": 3.34,
+            "retiros24": 0.27
+          },
+          "medida_1x_m1": {
+            "neto12": -31,
+            "neto24": 452,
+            "p_retiro12": 0.088,
+            "p_pos24": 0.314,
+            "evals24": 2.98,
+            "retiros24": 0.48
+          },
+          "cero_0x_m1": {
+            "neto12": -171,
+            "neto24": -139,
+            "p_retiro12": 0.031,
+            "p_pos24": 0.114,
+            "evals24": 3.79,
+            "retiros24": 0.14
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -113,
+              "neto24": 96,
+              "p_retiro12": 0.052,
+              "p_pos24": 0.193,
+              "evals24": 3.34,
+              "retiros24": 0.27
+            },
+            "close_only": {
+              "neto12": -85,
+              "neto24": 176,
+              "p_retiro12": 0.051,
+              "p_pos24": 0.202,
+              "evals24": 2.76,
+              "retiros24": 0.28
+            },
+            "sum_mae_pesimista": {
+              "neto12": -114,
+              "neto24": 95,
+              "p_retiro12": 0.052,
+              "p_pos24": 0.194,
+              "evals24": 3.37,
+              "retiros24": 0.27
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -446,
+            "neto24": 974,
+            "p_retiro12": 0.084,
+            "p_pos24": 0.287,
+            "evals24": 2.1,
+            "retiros24": 0.92
+          },
+          "medida_1x_m1": {
+            "neto12": -158,
+            "neto24": 2514,
+            "p_retiro12": 0.124,
+            "p_pos24": 0.419,
+            "evals24": 1.92,
+            "retiros24": 1.5
+          },
+          "cero_0x_m1": {
+            "neto12": -678,
+            "neto24": -112,
+            "p_retiro12": 0.053,
+            "p_pos24": 0.184,
+            "evals24": 2.34,
+            "retiros24": 0.52
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -446,
+              "neto24": 974,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.287,
+              "evals24": 2.1,
+              "retiros24": 0.92
+            },
+            "close_only": {
+              "neto12": -335,
+              "neto24": 1309,
+              "p_retiro12": 0.085,
+              "p_pos24": 0.301,
+              "evals24": 1.76,
+              "retiros24": 0.98
+            },
+            "sum_mae_pesimista": {
+              "neto12": -449,
+              "neto24": 973,
+              "p_retiro12": 0.084,
+              "p_pos24": 0.287,
+              "evals24": 2.12,
+              "retiros24": 0.92
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -58,
+            "neto24": 2003,
+            "p_retiro12": 0.186,
+            "p_pos24": 0.415,
+            "evals24": 3.99,
+            "retiros24": 1.46
+          },
+          "medida_1x_m1": {
+            "neto12": 504,
+            "neto24": 4072,
+            "p_retiro12": 0.248,
+            "p_pos24": 0.539,
+            "evals24": 3.77,
+            "retiros24": 2.13
+          },
+          "cero_0x_m1": {
+            "neto12": -519,
+            "neto24": 379,
+            "p_retiro12": 0.132,
+            "p_pos24": 0.296,
+            "evals24": 4.28,
+            "retiros24": 0.92
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -58,
+              "neto24": 2003,
+              "p_retiro12": 0.186,
+              "p_pos24": 0.415,
+              "evals24": 3.99,
+              "retiros24": 1.46
+            },
+            "close_only": {
+              "neto12": 64,
+              "neto24": 2364,
+              "p_retiro12": 0.186,
+              "p_pos24": 0.425,
+              "evals24": 3.54,
+              "retiros24": 1.53
+            },
+            "sum_mae_pesimista": {
+              "neto12": -353,
+              "neto24": 1227,
+              "p_retiro12": 0.179,
+              "p_pos24": 0.381,
+              "evals24": 4.89,
+              "retiros24": 1.32
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -221,
+            "neto24": 1604,
+            "p_retiro12": 0.12,
+            "p_pos24": 0.357,
+            "evals24": 2.18,
+            "retiros24": 1.13
+          },
+          "medida_1x_m1": {
+            "neto12": 96,
+            "neto24": 3259,
+            "p_retiro12": 0.162,
+            "p_pos24": 0.488,
+            "evals24": 1.98,
+            "retiros24": 1.72
+          },
+          "cero_0x_m1": {
+            "neto12": -515,
+            "neto24": 324,
+            "p_retiro12": 0.08,
+            "p_pos24": 0.239,
+            "evals24": 2.43,
+            "retiros24": 0.68
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -221,
+              "neto24": 1604,
+              "p_retiro12": 0.12,
+              "p_pos24": 0.357,
+              "evals24": 2.18,
+              "retiros24": 1.13
+            },
+            "close_only": {
+              "neto12": -107,
+              "neto24": 1943,
+              "p_retiro12": 0.122,
+              "p_pos24": 0.37,
+              "evals24": 1.82,
+              "retiros24": 1.19
+            },
+            "sum_mae_pesimista": {
+              "neto12": -223,
+              "neto24": 1604,
+              "p_retiro12": 0.12,
+              "p_pos24": 0.358,
+              "evals24": 2.19,
+              "retiros24": 1.13
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "IBS_CON_MIEDO": {
+      "n_active_days": 154,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.743,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -4.478,
+      "avg_lo_mae_sigma": -4.746,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -209,
+            "neto24": -213,
+            "p_retiro12": 0.025,
+            "p_pos24": 0.106,
+            "evals24": 4.28,
+            "retiros24": 0.12
+          },
+          "medida_1x_m1": {
+            "neto12": -114,
+            "neto24": 208,
+            "p_retiro12": 0.066,
+            "p_pos24": 0.265,
+            "evals24": 3.7,
+            "retiros24": 0.36
+          },
+          "cero_0x_m1": {
+            "neto12": -266,
+            "neto24": -414,
+            "p_retiro12": 0.01,
+            "p_pos24": 0.037,
+            "evals24": 4.94,
+            "retiros24": 0.04
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -209,
+              "neto24": -213,
+              "p_retiro12": 0.025,
+              "p_pos24": 0.106,
+              "evals24": 4.28,
+              "retiros24": 0.12
+            },
+            "close_only": {
+              "neto12": -98,
+              "neto24": 102,
+              "p_retiro12": 0.029,
+              "p_pos24": 0.153,
+              "evals24": 2.14,
+              "retiros24": 0.18
+            },
+            "sum_mae_pesimista": {
+              "neto12": -219,
+              "neto24": -240,
+              "p_retiro12": 0.025,
+              "p_pos24": 0.101,
+              "evals24": 4.46,
+              "retiros24": 0.12
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -950,
+            "neto24": -1164,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.045,
+            "evals24": 2.33,
+            "retiros24": 0.09
+          },
+          "medida_1x_m1": {
+            "neto12": -891,
+            "neto24": -790,
+            "p_retiro12": 0.008,
+            "p_pos24": 0.104,
+            "evals24": 2.16,
+            "retiros24": 0.23
+          },
+          "cero_0x_m1": {
+            "neto12": -963,
+            "neto24": -1302,
+            "p_retiro12": 0.002,
+            "p_pos24": 0.017,
+            "evals24": 2.36,
+            "retiros24": 0.03
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -950,
+              "neto24": -1164,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.045,
+              "evals24": 2.33,
+              "retiros24": 0.09
+            },
+            "close_only": {
+              "neto12": -665,
+              "neto24": -556,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.057,
+              "evals24": 1.35,
+              "retiros24": 0.12
+            },
+            "sum_mae_pesimista": {
+              "neto12": -997,
+              "neto24": -1260,
+              "p_retiro12": 0.005,
+              "p_pos24": 0.044,
+              "evals24": 2.49,
+              "retiros24": 0.09
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -792,
+            "neto24": -831,
+            "p_retiro12": 0.011,
+            "p_pos24": 0.078,
+            "evals24": 2.33,
+            "retiros24": 0.17
+          },
+          "medida_1x_m1": {
+            "neto12": -719,
+            "neto24": -305,
+            "p_retiro12": 0.02,
+            "p_pos24": 0.167,
+            "evals24": 2.16,
+            "retiros24": 0.4
+          },
+          "cero_0x_m1": {
+            "neto12": -813,
+            "neto24": -1045,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.033,
+            "evals24": 2.36,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -792,
+              "neto24": -831,
+              "p_retiro12": 0.011,
+              "p_pos24": 0.078,
+              "evals24": 2.33,
+              "retiros24": 0.17
+            },
+            "close_only": {
+              "neto12": -546,
+              "neto24": -280,
+              "p_retiro12": 0.011,
+              "p_pos24": 0.094,
+              "evals24": 1.36,
+              "retiros24": 0.2
+            },
+            "sum_mae_pesimista": {
+              "neto12": -832,
+              "neto24": -915,
+              "p_retiro12": 0.01,
+              "p_pos24": 0.077,
+              "evals24": 2.49,
+              "retiros24": 0.16
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -882,
+            "neto24": -959,
+            "p_retiro12": 0.01,
+            "p_pos24": 0.076,
+            "evals24": 2.33,
+            "retiros24": 0.16
+          },
+          "medida_1x_m1": {
+            "neto12": -824,
+            "neto24": -496,
+            "p_retiro12": 0.014,
+            "p_pos24": 0.152,
+            "evals24": 2.16,
+            "retiros24": 0.35
+          },
+          "cero_0x_m1": {
+            "neto12": -903,
+            "neto24": -1175,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.032,
+            "evals24": 2.36,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -882,
+              "neto24": -959,
+              "p_retiro12": 0.01,
+              "p_pos24": 0.076,
+              "evals24": 2.33,
+              "retiros24": 0.16
+            },
+            "close_only": {
+              "neto12": -610,
+              "neto24": -354,
+              "p_retiro12": 0.011,
+              "p_pos24": 0.093,
+              "evals24": 1.36,
+              "retiros24": 0.2
+            },
+            "sum_mae_pesimista": {
+              "neto12": -926,
+              "neto24": -1051,
+              "p_retiro12": 0.01,
+              "p_pos24": 0.075,
+              "evals24": 2.49,
+              "retiros24": 0.16
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "METALES_03": {
+      "n_active_days": 257,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.585,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -2.147,
+      "avg_lo_mae_sigma": -2.36,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -133,
+            "neto24": -4,
+            "p_retiro12": 0.038,
+            "p_pos24": 0.157,
+            "evals24": 3.03,
+            "retiros24": 0.2
+          },
+          "medida_1x_m1": {
+            "neto12": -61,
+            "neto24": 356,
+            "p_retiro12": 0.08,
+            "p_pos24": 0.306,
+            "evals24": 2.76,
+            "retiros24": 0.45
+          },
+          "cero_0x_m1": {
+            "neto12": -183,
+            "neto24": -212,
+            "p_retiro12": 0.017,
+            "p_pos24": 0.07,
+            "evals24": 3.45,
+            "retiros24": 0.08
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -133,
+              "neto24": -4,
+              "p_retiro12": 0.038,
+              "p_pos24": 0.157,
+              "evals24": 3.03,
+              "retiros24": 0.2
+            },
+            "close_only": {
+              "neto12": -82,
+              "neto24": 164,
+              "p_retiro12": 0.043,
+              "p_pos24": 0.192,
+              "evals24": 2.13,
+              "retiros24": 0.25
+            },
+            "sum_mae_pesimista": {
+              "neto12": -151,
+              "neto24": -58,
+              "p_retiro12": 0.036,
+              "p_pos24": 0.145,
+              "evals24": 3.32,
+              "retiros24": 0.19
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 15,
+          "contraida_05x_m1": {
+            "vol_pct": 15,
+            "neto12": -384,
+            "neto24": 1177,
+            "p_retiro12": 0.136,
+            "p_pos24": 0.318,
+            "evals24": 3.63,
+            "retiros24": 1.07
+          },
+          "medida_1x_m1": {
+            "neto12": -108,
+            "neto24": 2709,
+            "p_retiro12": 0.179,
+            "p_pos24": 0.426,
+            "evals24": 3.54,
+            "retiros24": 1.66
+          },
+          "cero_0x_m1": {
+            "neto12": -776,
+            "neto24": -244,
+            "p_retiro12": 0.092,
+            "p_pos24": 0.207,
+            "evals24": 3.82,
+            "retiros24": 0.61
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -384,
+              "neto24": 1177,
+              "p_retiro12": 0.136,
+              "p_pos24": 0.318,
+              "evals24": 3.63,
+              "retiros24": 1.07
+            },
+            "close_only": {
+              "neto12": 233,
+              "neto24": 3292,
+              "p_retiro12": 0.168,
+              "p_pos24": 0.424,
+              "evals24": 2.46,
+              "retiros24": 1.59
+            },
+            "sum_mae_pesimista": {
+              "neto12": -562,
+              "neto24": 674,
+              "p_retiro12": 0.128,
+              "p_pos24": 0.29,
+              "evals24": 3.97,
+              "retiros24": 0.97
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 323,
+            "neto24": 2435,
+            "p_retiro12": 0.235,
+            "p_pos24": 0.399,
+            "evals24": 5.84,
+            "retiros24": 1.43
+          },
+          "medida_1x_m1": {
+            "neto12": 697,
+            "neto24": 3978,
+            "p_retiro12": 0.28,
+            "p_pos24": 0.483,
+            "evals24": 5.73,
+            "retiros24": 1.99
+          },
+          "cero_0x_m1": {
+            "neto12": -363,
+            "neto24": 499,
+            "p_retiro12": 0.169,
+            "p_pos24": 0.284,
+            "evals24": 6.1,
+            "retiros24": 0.9
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 323,
+              "neto24": 2435,
+              "p_retiro12": 0.235,
+              "p_pos24": 0.399,
+              "evals24": 5.84,
+              "retiros24": 1.43
+            },
+            "close_only": {
+              "neto12": 2133,
+              "neto24": 7763,
+              "p_retiro12": 0.329,
+              "p_pos24": 0.615,
+              "evals24": 3.34,
+              "retiros24": 2.64
+            },
+            "sum_mae_pesimista": {
+              "neto12": -790,
+              "neto24": -286,
+              "p_retiro12": 0.179,
+              "p_pos24": 0.284,
+              "evals24": 6.99,
+              "retiros24": 1.01
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": -27,
+            "neto24": 1787,
+            "p_retiro12": 0.221,
+            "p_pos24": 0.368,
+            "evals24": 5.84,
+            "retiros24": 1.28
+          },
+          "medida_1x_m1": {
+            "neto12": -434,
+            "neto24": 1717,
+            "p_retiro12": 0.184,
+            "p_pos24": 0.369,
+            "evals24": 5.73,
+            "retiros24": 1.34
+          },
+          "cero_0x_m1": {
+            "neto12": -686,
+            "neto24": -87,
+            "p_retiro12": 0.155,
+            "p_pos24": 0.257,
+            "evals24": 6.09,
+            "retiros24": 0.79
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -27,
+              "neto24": 1787,
+              "p_retiro12": 0.221,
+              "p_pos24": 0.368,
+              "evals24": 5.84,
+              "retiros24": 1.28
+            },
+            "close_only": {
+              "neto12": 1843,
+              "neto24": 7281,
+              "p_retiro12": 0.317,
+              "p_pos24": 0.597,
+              "evals24": 3.34,
+              "retiros24": 2.41
+            },
+            "sum_mae_pesimista": {
+              "neto12": -1099,
+              "neto24": -861,
+              "p_retiro12": 0.165,
+              "p_pos24": 0.258,
+              "evals24": 6.98,
+              "retiros24": 0.89
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "TESOROS_FIN_MES": {
+      "n_active_days": 70,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 0.459,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -5.405,
+      "avg_lo_mae_sigma": -5.516,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -194,
+            "neto24": -259,
+            "p_retiro12": 0.003,
+            "p_pos24": 0.029,
+            "evals24": 3.2,
+            "retiros24": 0.03
+          },
+          "medida_1x_m1": {
+            "neto12": -175,
+            "neto24": -170,
+            "p_retiro12": 0.007,
+            "p_pos24": 0.059,
+            "evals24": 2.88,
+            "retiros24": 0.06
+          },
+          "cero_0x_m1": {
+            "neto12": -215,
+            "neto24": -330,
+            "p_retiro12": 0.001,
+            "p_pos24": 0.012,
+            "evals24": 3.61,
+            "retiros24": 0.01
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -194,
+              "neto24": -259,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.029,
+              "evals24": 3.2,
+              "retiros24": 0.03
+            },
+            "close_only": {
+              "neto12": -143,
+              "neto24": -145,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.035,
+              "evals24": 2.15,
+              "retiros24": 0.04
+            },
+            "sum_mae_pesimista": {
+              "neto12": -198,
+              "neto24": -269,
+              "p_retiro12": 0.003,
+              "p_pos24": 0.027,
+              "evals24": 3.27,
+              "retiros24": 0.03
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -766,
+            "neto24": -845,
+            "p_retiro12": 0.004,
+            "p_pos24": 0.034,
+            "evals24": 1.72,
+            "retiros24": 0.06
+          },
+          "medida_1x_m1": {
+            "neto12": -773,
+            "neto24": -818,
+            "p_retiro12": 0.001,
+            "p_pos24": 0.038,
+            "evals24": 1.7,
+            "retiros24": 0.07
+          },
+          "cero_0x_m1": {
+            "neto12": -779,
+            "neto24": -941,
+            "p_retiro12": 0.002,
+            "p_pos24": 0.02,
+            "evals24": 1.77,
+            "retiros24": 0.03
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -766,
+              "neto24": -845,
+              "p_retiro12": 0.004,
+              "p_pos24": 0.034,
+              "evals24": 1.72,
+              "retiros24": 0.06
+            },
+            "close_only": {
+              "neto12": -664,
+              "neto24": -628,
+              "p_retiro12": 0.004,
+              "p_pos24": 0.038,
+              "evals24": 1.37,
+              "retiros24": 0.07
+            },
+            "sum_mae_pesimista": {
+              "neto12": -766,
+              "neto24": -845,
+              "p_retiro12": 0.004,
+              "p_pos24": 0.034,
+              "evals24": 1.72,
+              "retiros24": 0.06
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -636,
+            "neto24": -598,
+            "p_retiro12": 0.008,
+            "p_pos24": 0.057,
+            "evals24": 1.73,
+            "retiros24": 0.11
+          },
+          "medida_1x_m1": {
+            "neto12": -641,
+            "neto24": -503,
+            "p_retiro12": 0.006,
+            "p_pos24": 0.074,
+            "evals24": 1.7,
+            "retiros24": 0.14
+          },
+          "cero_0x_m1": {
+            "neto12": -655,
+            "neto24": -734,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.034,
+            "evals24": 1.78,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -636,
+              "neto24": -598,
+              "p_retiro12": 0.008,
+              "p_pos24": 0.057,
+              "evals24": 1.73,
+              "retiros24": 0.11
+            },
+            "close_only": {
+              "neto12": -549,
+              "neto24": -402,
+              "p_retiro12": 0.009,
+              "p_pos24": 0.062,
+              "evals24": 1.38,
+              "retiros24": 0.12
+            },
+            "sum_mae_pesimista": {
+              "neto12": -636,
+              "neto24": -598,
+              "p_retiro12": 0.008,
+              "p_pos24": 0.057,
+              "evals24": 1.73,
+              "retiros24": 0.11
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -709,
+            "neto24": -689,
+            "p_retiro12": 0.008,
+            "p_pos24": 0.057,
+            "evals24": 1.73,
+            "retiros24": 0.11
+          },
+          "medida_1x_m1": {
+            "neto12": -733,
+            "neto24": -775,
+            "p_retiro12": 0.0,
+            "p_pos24": 0.039,
+            "evals24": 1.7,
+            "retiros24": 0.06
+          },
+          "cero_0x_m1": {
+            "neto12": -729,
+            "neto24": -829,
+            "p_retiro12": 0.005,
+            "p_pos24": 0.034,
+            "evals24": 1.78,
+            "retiros24": 0.06
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -709,
+              "neto24": -689,
+              "p_retiro12": 0.008,
+              "p_pos24": 0.057,
+              "evals24": 1.73,
+              "retiros24": 0.11
+            },
+            "close_only": {
+              "neto12": -612,
+              "neto24": -474,
+              "p_retiro12": 0.009,
+              "p_pos24": 0.062,
+              "evals24": 1.38,
+              "retiros24": 0.12
+            },
+            "sum_mae_pesimista": {
+              "neto12": -709,
+              "neto24": -690,
+              "p_retiro12": 0.008,
+              "p_pos24": 0.057,
+              "evals24": 1.73,
+              "retiros24": 0.11
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "B1_ORB_RUP": {
+      "n_active_days": 632,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.227,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -0.855,
+      "avg_lo_mae_sigma": -1.094,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -2,
+            "neto24": 442,
+            "p_retiro12": 0.083,
+            "p_pos24": 0.284,
+            "evals24": 2.42,
+            "retiros24": 0.4
+          },
+          "medida_1x_m1": {
+            "neto12": 325,
+            "neto24": 1806,
+            "p_retiro12": 0.221,
+            "p_pos24": 0.641,
+            "evals24": 1.61,
+            "retiros24": 1.19
+          },
+          "cero_0x_m1": {
+            "neto12": -164,
+            "neto24": -175,
+            "p_retiro12": 0.029,
+            "p_pos24": 0.093,
+            "evals24": 3.69,
+            "retiros24": 0.11
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -2,
+              "neto24": 442,
+              "p_retiro12": 0.083,
+              "p_pos24": 0.284,
+              "evals24": 2.42,
+              "retiros24": 0.4
+            },
+            "close_only": {
+              "neto12": 6,
+              "neto24": 474,
+              "p_retiro12": 0.083,
+              "p_pos24": 0.29,
+              "evals24": 2.27,
+              "retiros24": 0.41
+            },
+            "sum_mae_pesimista": {
+              "neto12": -7,
+              "neto24": 423,
+              "p_retiro12": 0.083,
+              "p_pos24": 0.281,
+              "evals24": 2.52,
+              "retiros24": 0.4
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 3323,
+            "neto24": 10518,
+            "p_retiro12": 0.398,
+            "p_pos24": 0.697,
+            "evals24": 2.93,
+            "retiros24": 3.41
+          },
+          "medida_1x_m1": {
+            "neto12": 7625,
+            "neto24": 23504,
+            "p_retiro12": 0.621,
+            "p_pos24": 0.911,
+            "evals24": 1.98,
+            "retiros24": 6.87
+          },
+          "cero_0x_m1": {
+            "neto12": 660,
+            "neto24": 2866,
+            "p_retiro12": 0.236,
+            "p_pos24": 0.422,
+            "evals24": 4.27,
+            "retiros24": 1.48
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 3323,
+              "neto24": 10518,
+              "p_retiro12": 0.398,
+              "p_pos24": 0.697,
+              "evals24": 2.93,
+              "retiros24": 3.41
+            },
+            "close_only": {
+              "neto12": 3468,
+              "neto24": 11090,
+              "p_retiro12": 0.404,
+              "p_pos24": 0.709,
+              "evals24": 2.72,
+              "retiros24": 3.55
+            },
+            "sum_mae_pesimista": {
+              "neto12": 3229,
+              "neto24": 10150,
+              "p_retiro12": 0.396,
+              "p_pos24": 0.689,
+              "evals24": 3.08,
+              "retiros24": 3.33
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 4225,
+            "neto24": 12226,
+            "p_retiro12": 0.459,
+            "p_pos24": 0.755,
+            "evals24": 3.06,
+            "retiros24": 3.86
+          },
+          "medida_1x_m1": {
+            "neto12": 8871,
+            "neto24": 25528,
+            "p_retiro12": 0.679,
+            "p_pos24": 0.933,
+            "evals24": 2.05,
+            "retiros24": 7.42
+          },
+          "cero_0x_m1": {
+            "neto12": 1306,
+            "neto24": 4170,
+            "p_retiro12": 0.288,
+            "p_pos24": 0.501,
+            "evals24": 4.52,
+            "retiros24": 1.79
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 4225,
+              "neto24": 12226,
+              "p_retiro12": 0.459,
+              "p_pos24": 0.755,
+              "evals24": 3.06,
+              "retiros24": 3.86
+            },
+            "close_only": {
+              "neto12": 4370,
+              "neto24": 12795,
+              "p_retiro12": 0.465,
+              "p_pos24": 0.766,
+              "evals24": 2.82,
+              "retiros24": 4.01
+            },
+            "sum_mae_pesimista": {
+              "neto12": 4130,
+              "neto24": 11868,
+              "p_retiro12": 0.458,
+              "p_pos24": 0.75,
+              "evals24": 3.22,
+              "retiros24": 3.77
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 3985,
+            "neto24": 11930,
+            "p_retiro12": 0.448,
+            "p_pos24": 0.745,
+            "evals24": 3.01,
+            "retiros24": 3.54
+          },
+          "medida_1x_m1": {
+            "neto12": 8259,
+            "neto24": 24807,
+            "p_retiro12": 0.658,
+            "p_pos24": 0.928,
+            "evals24": 1.99,
+            "retiros24": 6.67
+          },
+          "cero_0x_m1": {
+            "neto12": 1071,
+            "neto24": 3803,
+            "p_retiro12": 0.276,
+            "p_pos24": 0.481,
+            "evals24": 4.47,
+            "retiros24": 1.62
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 3985,
+              "neto24": 11930,
+              "p_retiro12": 0.448,
+              "p_pos24": 0.745,
+              "evals24": 3.01,
+              "retiros24": 3.54
+            },
+            "close_only": {
+              "neto12": 4127,
+              "neto24": 12503,
+              "p_retiro12": 0.454,
+              "p_pos24": 0.756,
+              "evals24": 2.79,
+              "retiros24": 3.68
+            },
+            "sum_mae_pesimista": {
+              "neto12": 3906,
+              "neto24": 11594,
+              "p_retiro12": 0.448,
+              "p_pos24": 0.739,
+              "evals24": 3.17,
+              "retiros24": 3.46
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "B2_INTRADIA_5": {
+      "n_active_days": 1237,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.828,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -0.783,
+      "avg_lo_mae_sigma": -0.959,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 10,
+          "contraida_05x_m1": {
+            "vol_pct": 10,
+            "neto12": 606,
+            "neto24": 1716,
+            "p_retiro12": 0.363,
+            "p_pos24": 0.649,
+            "evals24": 5.78,
+            "retiros24": 1.37
+          },
+          "medida_1x_m1": {
+            "neto12": 2344,
+            "neto24": 5984,
+            "p_retiro12": 0.714,
+            "p_pos24": 0.95,
+            "evals24": 3.5,
+            "retiros24": 3.91
+          },
+          "cero_0x_m1": {
+            "neto12": -207,
+            "neto24": -242,
+            "p_retiro12": 0.128,
+            "p_pos24": 0.265,
+            "evals24": 8.96,
+            "retiros24": 0.38
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 606,
+              "neto24": 1716,
+              "p_retiro12": 0.363,
+              "p_pos24": 0.649,
+              "evals24": 5.78,
+              "retiros24": 1.37
+            },
+            "close_only": {
+              "neto12": 703,
+              "neto24": 2004,
+              "p_retiro12": 0.379,
+              "p_pos24": 0.678,
+              "evals24": 4.98,
+              "retiros24": 1.49
+            },
+            "sum_mae_pesimista": {
+              "neto12": 538,
+              "neto24": 1540,
+              "p_retiro12": 0.351,
+              "p_pos24": 0.631,
+              "evals24": 6.33,
+              "retiros24": 1.31
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 6084,
+            "neto24": 16987,
+            "p_retiro12": 0.591,
+            "p_pos24": 0.849,
+            "evals24": 3.31,
+            "retiros24": 6.32
+          },
+          "medida_1x_m1": {
+            "neto12": 15157,
+            "neto24": 39788,
+            "p_retiro12": 0.862,
+            "p_pos24": 0.988,
+            "evals24": 2.31,
+            "retiros24": 13.77
+          },
+          "cero_0x_m1": {
+            "neto12": 956,
+            "neto24": 3676,
+            "p_retiro12": 0.303,
+            "p_pos24": 0.486,
+            "evals24": 5.04,
+            "retiros24": 2.16
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 6084,
+              "neto24": 16987,
+              "p_retiro12": 0.591,
+              "p_pos24": 0.849,
+              "evals24": 3.31,
+              "retiros24": 6.32
+            },
+            "close_only": {
+              "neto12": 6433,
+              "neto24": 18222,
+              "p_retiro12": 0.6,
+              "p_pos24": 0.865,
+              "evals24": 2.94,
+              "retiros24": 6.7
+            },
+            "sum_mae_pesimista": {
+              "neto12": 5217,
+              "neto24": 14560,
+              "p_retiro12": 0.566,
+              "p_pos24": 0.812,
+              "evals24": 4.08,
+              "retiros24": 5.59
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 7380,
+            "neto24": 19340,
+            "p_retiro12": 0.659,
+            "p_pos24": 0.894,
+            "evals24": 3.42,
+            "retiros24": 7.07
+          },
+          "medida_1x_m1": {
+            "neto12": 16875,
+            "neto24": 42410,
+            "p_retiro12": 0.898,
+            "p_pos24": 0.993,
+            "evals24": 2.35,
+            "retiros24": 14.63
+          },
+          "cero_0x_m1": {
+            "neto12": 1801,
+            "neto24": 5321,
+            "p_retiro12": 0.372,
+            "p_pos24": 0.57,
+            "evals24": 5.28,
+            "retiros24": 2.62
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 7380,
+              "neto24": 19340,
+              "p_retiro12": 0.659,
+              "p_pos24": 0.894,
+              "evals24": 3.42,
+              "retiros24": 7.07
+            },
+            "close_only": {
+              "neto12": 7719,
+              "neto24": 20511,
+              "p_retiro12": 0.667,
+              "p_pos24": 0.906,
+              "evals24": 3.03,
+              "retiros24": 7.43
+            },
+            "sum_mae_pesimista": {
+              "neto12": 6519,
+              "neto24": 17020,
+              "p_retiro12": 0.638,
+              "p_pos24": 0.867,
+              "evals24": 4.21,
+              "retiros24": 6.35
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 6981,
+            "neto24": 18827,
+            "p_retiro12": 0.641,
+            "p_pos24": 0.882,
+            "evals24": 3.37,
+            "retiros24": 6.08
+          },
+          "medida_1x_m1": {
+            "neto12": 16182,
+            "neto24": 41574,
+            "p_retiro12": 0.886,
+            "p_pos24": 0.991,
+            "evals24": 2.29,
+            "retiros24": 12.21
+          },
+          "cero_0x_m1": {
+            "neto12": 1483,
+            "neto24": 4814,
+            "p_retiro12": 0.354,
+            "p_pos24": 0.544,
+            "evals24": 5.23,
+            "retiros24": 2.26
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 6981,
+              "neto24": 18827,
+              "p_retiro12": 0.641,
+              "p_pos24": 0.882,
+              "evals24": 3.37,
+              "retiros24": 6.08
+            },
+            "close_only": {
+              "neto12": 7321,
+              "neto24": 20016,
+              "p_retiro12": 0.65,
+              "p_pos24": 0.896,
+              "evals24": 2.98,
+              "retiros24": 6.42
+            },
+            "sum_mae_pesimista": {
+              "neto12": 6071,
+              "neto24": 16361,
+              "p_retiro12": 0.618,
+              "p_pos24": 0.849,
+              "evals24": 4.16,
+              "retiros24": 5.41
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      }
+    },
+    "B3_SWING_MIEDO_5": {
+      "n_active_days": 814,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 1.139,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -1.111,
+      "avg_lo_mae_sigma": -1.236,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 6,
+          "contraida_05x_m1": {
+            "vol_pct": 6,
+            "neto12": -99,
+            "neto24": 202,
+            "p_retiro12": 0.079,
+            "p_pos24": 0.278,
+            "evals24": 3.33,
+            "retiros24": 0.43
+          },
+          "medida_1x_m1": {
+            "neto12": 222,
+            "neto24": 1465,
+            "p_retiro12": 0.264,
+            "p_pos24": 0.657,
+            "evals24": 2.72,
+            "retiros24": 1.54
+          },
+          "cero_0x_m1": {
+            "neto12": -234,
+            "neto24": -331,
+            "p_retiro12": 0.018,
+            "p_pos24": 0.066,
+            "evals24": 4.43,
+            "retiros24": 0.08
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -99,
+              "neto24": 202,
+              "p_retiro12": 0.079,
+              "p_pos24": 0.278,
+              "evals24": 3.33,
+              "retiros24": 0.43
+            },
+            "close_only": {
+              "neto12": -49,
+              "neto24": 365,
+              "p_retiro12": 0.082,
+              "p_pos24": 0.303,
+              "evals24": 2.38,
+              "retiros24": 0.48
+            },
+            "sum_mae_pesimista": {
+              "neto12": -115,
+              "neto24": 155,
+              "p_retiro12": 0.08,
+              "p_pos24": 0.275,
+              "evals24": 3.68,
+              "retiros24": 0.43
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -441,
+            "neto24": 1396,
+            "p_retiro12": 0.126,
+            "p_pos24": 0.368,
+            "evals24": 2.73,
+            "retiros24": 1.48
+          },
+          "medida_1x_m1": {
+            "neto12": 787,
+            "neto24": 6577,
+            "p_retiro12": 0.304,
+            "p_pos24": 0.704,
+            "evals24": 2.42,
+            "retiros24": 4.2
+          },
+          "cero_0x_m1": {
+            "neto12": -981,
+            "neto24": -973,
+            "p_retiro12": 0.045,
+            "p_pos24": 0.131,
+            "evals24": 3.15,
+            "retiros24": 0.4
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -441,
+              "neto24": 1396,
+              "p_retiro12": 0.126,
+              "p_pos24": 0.368,
+              "evals24": 2.73,
+              "retiros24": 1.48
+            },
+            "close_only": {
+              "neto12": -53,
+              "neto24": 2700,
+              "p_retiro12": 0.136,
+              "p_pos24": 0.439,
+              "evals24": 1.62,
+              "retiros24": 1.82
+            },
+            "sum_mae_pesimista": {
+              "neto12": -695,
+              "neto24": 569,
+              "p_retiro12": 0.114,
+              "p_pos24": 0.315,
+              "evals24": 3.32,
+              "retiros24": 1.23
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -55,
+            "neto24": 2268,
+            "p_retiro12": 0.171,
+            "p_pos24": 0.446,
+            "evals24": 2.77,
+            "retiros24": 1.84
+          },
+          "medida_1x_m1": {
+            "neto12": 1508,
+            "neto24": 8005,
+            "p_retiro12": 0.39,
+            "p_pos24": 0.776,
+            "evals24": 2.44,
+            "retiros24": 4.91
+          },
+          "cero_0x_m1": {
+            "neto12": -733,
+            "neto24": -478,
+            "p_retiro12": 0.064,
+            "p_pos24": 0.175,
+            "evals24": 3.21,
+            "retiros24": 0.53
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -55,
+              "neto24": 2268,
+              "p_retiro12": 0.171,
+              "p_pos24": 0.446,
+              "evals24": 2.77,
+              "retiros24": 1.84
+            },
+            "close_only": {
+              "neto12": 289,
+              "neto24": 3507,
+              "p_retiro12": 0.18,
+              "p_pos24": 0.511,
+              "evals24": 1.67,
+              "retiros24": 2.2
+            },
+            "sum_mae_pesimista": {
+              "neto12": -286,
+              "neto24": 1500,
+              "p_retiro12": 0.16,
+              "p_pos24": 0.4,
+              "evals24": 3.36,
+              "retiros24": 1.59
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": -172,
+            "neto24": 2101,
+            "p_retiro12": 0.168,
+            "p_pos24": 0.438,
+            "evals24": 2.77,
+            "retiros24": 1.69
+          },
+          "medida_1x_m1": {
+            "neto12": 1352,
+            "neto24": 7787,
+            "p_retiro12": 0.38,
+            "p_pos24": 0.767,
+            "evals24": 2.43,
+            "retiros24": 4.46
+          },
+          "cero_0x_m1": {
+            "neto12": -850,
+            "neto24": -652,
+            "p_retiro12": 0.062,
+            "p_pos24": 0.168,
+            "evals24": 3.2,
+            "retiros24": 0.49
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": -172,
+              "neto24": 2101,
+              "p_retiro12": 0.168,
+              "p_pos24": 0.438,
+              "evals24": 2.77,
+              "retiros24": 1.69
+            },
+            "close_only": {
+              "neto12": 203,
+              "neto24": 3411,
+              "p_retiro12": 0.177,
+              "p_pos24": 0.508,
+              "evals24": 1.66,
+              "retiros24": 2.04
+            },
+            "sum_mae_pesimista": {
+              "neto12": -422,
+              "neto24": 1283,
+              "p_retiro12": 0.156,
+              "p_pos24": 0.387,
+              "evals24": 3.36,
+              "retiros24": 1.45
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        }
+      }
+    },
+    "B4_MULTIFRENTE_ALL": {
+      "n_active_days": 1803,
+      "n_desc_days": 3054,
+      "sharpe_1x_desc": 2.257,
+      "rentable_propia": true,
+      "avg_lo_real_sigma": -0.715,
+      "avg_lo_mae_sigma": -0.954,
+      "planes": {
+        "LUCID_FLEX_50K": {
+          "best_vol_pct": 12,
+          "contraida_05x_m1": {
+            "vol_pct": 12,
+            "neto12": 851,
+            "neto24": 2200,
+            "p_retiro12": 0.492,
+            "p_pos24": 0.748,
+            "evals24": 9.64,
+            "retiros24": 2.0
+          },
+          "medida_1x_m1": {
+            "neto12": 3730,
+            "neto24": 8722,
+            "p_retiro12": 0.877,
+            "p_pos24": 0.987,
+            "evals24": 6.81,
+            "retiros24": 6.28
+          },
+          "cero_0x_m1": {
+            "neto12": -416,
+            "neto24": -668,
+            "p_retiro12": 0.157,
+            "p_pos24": 0.263,
+            "evals24": 14.21,
+            "retiros24": 0.45
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 851,
+              "neto24": 2200,
+              "p_retiro12": 0.492,
+              "p_pos24": 0.748,
+              "evals24": 9.64,
+              "retiros24": 2.0
+            },
+            "close_only": {
+              "neto12": 1333,
+              "neto24": 3405,
+              "p_retiro12": 0.55,
+              "p_pos24": 0.833,
+              "evals24": 5.85,
+              "retiros24": 2.48
+            },
+            "sum_mae_pesimista": {
+              "neto12": 548,
+              "neto24": 1510,
+              "p_retiro12": 0.452,
+              "p_pos24": 0.677,
+              "evals24": 12.06,
+              "retiros24": 1.73
+            }
+          },
+          "veredicto_guia_consultiva": "RENTABLE_NO_DESCARTAR"
+        },
+        "FTMO_DOS_PASOS": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 4417,
+            "neto24": 12751,
+            "p_retiro12": 0.583,
+            "p_pos24": 0.798,
+            "evals24": 5.43,
+            "retiros24": 5.79
+          },
+          "medida_1x_m1": {
+            "neto12": 14475,
+            "neto24": 36335,
+            "p_retiro12": 0.894,
+            "p_pos24": 0.984,
+            "evals24": 4.73,
+            "retiros24": 14.0
+          },
+          "cero_0x_m1": {
+            "neto12": -730,
+            "neto24": -138,
+            "p_retiro12": 0.235,
+            "p_pos24": 0.322,
+            "evals24": 7.42,
+            "retiros24": 1.47
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 4417,
+              "neto24": 12751,
+              "p_retiro12": 0.583,
+              "p_pos24": 0.798,
+              "evals24": 5.43,
+              "retiros24": 5.79
+            },
+            "close_only": {
+              "neto12": 7044,
+              "neto24": 20439,
+              "p_retiro12": 0.662,
+              "p_pos24": 0.91,
+              "evals24": 2.88,
+              "retiros24": 8.37
+            },
+            "sum_mae_pesimista": {
+              "neto12": 741,
+              "neto24": 3859,
+              "p_retiro12": 0.439,
+              "p_pos24": 0.542,
+              "evals24": 9.34,
+              "retiros24": 3.45
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        },
+        "THE5ERS_HIGH_STAKES_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 5854,
+            "neto24": 15504,
+            "p_retiro12": 0.662,
+            "p_pos24": 0.863,
+            "evals24": 5.52,
+            "retiros24": 6.66
+          },
+          "medida_1x_m1": {
+            "neto12": 16597,
+            "neto24": 40063,
+            "p_retiro12": 0.929,
+            "p_pos24": 0.992,
+            "evals24": 4.76,
+            "retiros24": 15.24
+          },
+          "cero_0x_m1": {
+            "neto12": 103,
+            "neto24": 1523,
+            "p_retiro12": 0.303,
+            "p_pos24": 0.417,
+            "evals24": 7.63,
+            "retiros24": 1.88
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 5854,
+              "neto24": 15504,
+              "p_retiro12": 0.662,
+              "p_pos24": 0.863,
+              "evals24": 5.52,
+              "retiros24": 6.66
+            },
+            "close_only": {
+              "neto12": 8359,
+              "neto24": 22678,
+              "p_retiro12": 0.724,
+              "p_pos24": 0.94,
+              "evals24": 2.94,
+              "retiros24": 9.16
+            },
+            "sum_mae_pesimista": {
+              "neto12": 2153,
+              "neto24": 6692,
+              "p_retiro12": 0.534,
+              "p_pos24": 0.659,
+              "evals24": 9.41,
+              "retiros24": 4.26
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        },
+        "FUNDEDNEXT_STELLAR_2STEP_100K": {
+          "best_vol_pct": 20,
+          "contraida_05x_m1": {
+            "vol_pct": 20,
+            "neto12": 5315,
+            "neto24": 14593,
+            "p_retiro12": 0.638,
+            "p_pos24": 0.84,
+            "evals24": 5.48,
+            "retiros24": 5.53
+          },
+          "medida_1x_m1": {
+            "neto12": 15669,
+            "neto24": 38546,
+            "p_retiro12": 0.915,
+            "p_pos24": 0.989,
+            "evals24": 4.72,
+            "retiros24": 12.04
+          },
+          "cero_0x_m1": {
+            "neto12": -304,
+            "neto24": 778,
+            "p_retiro12": 0.28,
+            "p_pos24": 0.378,
+            "evals24": 7.59,
+            "retiros24": 1.57
+          },
+          "bias_comparativa_05x": {
+            "lo_real_m1": {
+              "neto12": 5315,
+              "neto24": 14593,
+              "p_retiro12": 0.638,
+              "p_pos24": 0.84,
+              "evals24": 5.48,
+              "retiros24": 5.53
+            },
+            "close_only": {
+              "neto12": 7928,
+              "neto24": 22122,
+              "p_retiro12": 0.71,
+              "p_pos24": 0.933,
+              "evals24": 2.89,
+              "retiros24": 7.83
+            },
+            "sum_mae_pesimista": {
+              "neto12": 1498,
+              "neto24": 5430,
+              "p_retiro12": 0.498,
+              "p_pos24": 0.611,
+              "evals24": 9.39,
+              "retiros24": 3.41
+            }
+          },
+          "veredicto_guia_consultiva": "APTA_PROP"
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 > **North Star** `docs/NORTH_STAR.md` · `SHA256-BODY-ABOVE`: `16a108dfce2671b7a7c502d7db3eccdb71aabdca1cd1bd6bb7ea0f847d66e345`.
 > **Rama viva:** `foundation/f0b-compatibility-probe` (`git fetch` e integrar antes de `push`).
-> **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json`.
+> **Dónde mirar:** estado `docs/ESTADO_VIVO.md` · pendientes viejos `docs/ESTADO_Y_PENDIENTES.md` (de octubre) · qué funcionó y qué no repetir `docs/research/FACTORES_CON_VENTAJA.md` · herramientas `docs/RECURSOS_EDGELAB.md` · SDK `docs/SDK_QUICKSTART.md` · datos `config/datasets_locales.json` · catálogo Kaggle vivo `config/kaggle_catalog.json`.
 > Se edita `config/instrucciones_agentes.md` y se genera con `python tools/sincronizar_contexto_ia.py --write`.
 
 **Enfoque de Nico para cada mensaje (2026-12-29): probar y mejorar a la vez.** Mientras probás estrategias, mejorá el proyecto para que cada vez tenga más chance de encontrar ventajas netas.
@@ -71,6 +71,7 @@ El agente aporta hipótesis, criterio y lectura. Antes de programar, buscar lo q
 - `aporte <lote|ID>`: ¿suma una apuesta o es más de lo mismo? Se juzga la familia entera, no la mejor variante. Obligatorio antes de sumar algo a una canasta. Para una canasta por mes: `edgelab.sdk.aporte.suma_a_canasta`, que descuenta lo que ya dan la canasta y la bolsa.
 - **Cambiar una regla ya medida** (stop, objetivo, entrada, reentrada, parámetros): sólo con `edgelab.sdk.variantes`. `preparar` rechaza horas corridas y años sellados, `elegir_afuera` elige dejando un año afuera y `prueba_neutra` corre el cambio en un mercado al azar: si ahí gana, mira el futuro (K74).
 - `potencia`: antes de abrir REP u HOLDOUT. `cuenta`: cuentas prop; no escribir otro simulador.
+- **Cloud/Colab Pro, catálogo vivo y FX props:** `colab-run` (`edgelab.sdk.cloud_kit`; `--gpu G4/L4/T4`, `--high-mem`, cerrar siempre en `try/finally`), `sync-kaggle-catalog --write` (`config/kaggle_catalog.json`: `69` datasets privados, `32` símbolos), `cerrar-desc <carpeta>`, `radar` y `techo-fx`. Para FX props usar `edgelab.sdk.forex_props` (swaps asimétricos K33 + `fill-through` estricto) y `edgelab.propfirm.cuenta` (cuyo `guia_prop` es **estrictamente consultivo**: `RENTABLE_NO_DESCARTAR` nunca descarta estrategias con ventaja neta propia). No usar simuladores viejos de `tools/` (p. ej. `simulador_challenges_propfirm.py`) en lugar de `edgelab.propfirm.cuenta`.
 - Datos, indicadores, estadística y evaluación salen de `edgelab.sdk`. Grillas y eventos, de `tools/tablas.py`. Lista completa: `python -m edgelab --help`.
 
 ## 6. Reglas de código (las vigila el CI)

@@ -1,6 +1,6 @@
 # EdgeLab SDK Quickstart — Guía de 1 Página para Agentes
 
-Estado: VIGENTE (`2026-12-14`).
+Estado: VIGENTE (`2026-12-31`).
 
 **Regla de oro:** antes de reescribir cualquier lector M1, bootstrap, cálculo de costos o pre-registro en un script ad hoc, importa `edgelab.sdk` o usa el CLI `python -m edgelab`. `tests/test_existente.py` falla si duplicas funciones de `>= 6` sentencias.
 
@@ -14,6 +14,8 @@ Estado: VIGENTE (`2026-12-14`).
 | `edgelab.sdk.stats` | Estadística uniforme de research | `bh_fdr()`, `bootstrap_p_mensual()`, `sharpe_ic90_bloques()`, `mdd_acumulado()`, `neff_correlacion()`, `bloques_contiguos()` |
 | `edgelab.sdk.cartera` | Combinación causal ex-ante (`1/SD` en `DESC+REP`) y colas | `combinar_ex_ante_1sd()`, `correlacion_cola_izquierda()`, `estres_episodios_mensual()` |
 | `edgelab.sdk.gobernanza` | Pre-registros válidos, shards sin conflictos git y aperturas A6 | `plantilla_preregistro()`, `verificar_preregistro()`, `bloquear_campana()`, `registrar_apertura_segura()` |
+| `edgelab.sdk.cloud_kit` | Utilidades A5/DESC, BH-FDR y meseta para jobs en Colab/Kaggle | `is_desc_ymd()`, `assert_only_desc()`, `bh_fdr_desde_t()`, `chequear_meseta()` |
+| `edgelab.sdk.forex_props` | Swaps asimétricos K33 y órdenes límite con `fill-through` estricto | `costo_fx_prop()`, `simular_limite_ticks()`, `resumir_seleccion_adversa()` |
 
 ## 2. CLI Transaccional (`python -m edgelab`) y Herramientas Troncales
 Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos e índices; **el agente** pone la hipótesis, el criterio y la lectura.
@@ -23,7 +25,8 @@ Reparto: **EdgeLab** hace antecedentes, conteo, compuertas, cuentas, documentos 
 - `python -m edgelab potencia --t 1.0 --meses 39 --desde 2021-01` (antes de abrir REP u HOLDOUT: t esperado y potencia con los meses que quedan; si es baja, no se gasta la lectura)
 - `python -m edgelab movimiento SI:GC --ventana 10:00-15:55` (antes de pre-registrar una idea intradía: movimiento contra costo, de un mercado o un par, sin mirar ganancias ni gastar pruebas)
 - `edgelab.sdk.regla_fija.correr(carpeta, operaciones)` — reglas fijas: el agente escribe `operaciones()` (una fila por operación) y EdgeLab mide, aplica BH, placebo, costo, REP, época y episodios. `cerrar` precarga tablas y frecuencia desde ahí.
-- `python -m edgelab cuenta <serie.csv.gz> --col <neto> --minimo <min_dia> --plan FTMO_DOS_PASOS` — cuentas prop por saldo. Firma nueva = una entrada en `config/propfirms/cuentas_saldo_fijo.json`, no otro simulador.
+- `python -m edgelab cuenta <serie.csv.gz> --col <neto> --minimo <min_dia> --plan FTMO_DOS_PASOS` — cuentas prop por saldo (`config/propfirms/cuentas_saldo_fijo.json`, incl. `THE5ERS_HIGH_STAKES_100K` y `FUNDEDNEXT_STELLAR_2STEP_100K`). Su bloque `guia_prop` es **consultivo**: `RENTABLE_NO_DESCARTAR` nunca descarta estrategias con ventaja neta propia. No usar simuladores viejos de `tools/`.
+- `python -m edgelab colab-run` / `sync-kaggle-catalog --write` / `cerrar-desc <carpeta>` / `radar` / `techo-fx --simbolo <SYM>` — ejecución Colab segura, catálogo Kaggle vivo (`config/kaggle_catalog.json`), cierre automático `DESC` (fugas/BH-FDR/meseta), radar de pistas y techo de costos FX/binarias.
 - `python -m edgelab cerrar <id> --commit` — la primera vez crea `LECTURA.json`; completada, arma `RESULTADO.md` con los números citados (`{{prueba/sharpe}}`), el factor, MEDIDO/NO MEDIDO, índices, tests y commit.
 - `python -m edgelab doctor-datos` — audita disponibilidad de los 13 datasets de [datasets_locales.json](../config/datasets_locales.json) sin tocar rutas selladas.
 - `python -m edgelab recursos` — lista en una pantalla SDK, datasets, condiciones y rutas (directorio vivo en [RECURSOS_EDGELAB.md](RECURSOS_EDGELAB.md)).

@@ -720,10 +720,15 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (167)
+## PALANCA_DE_DISENO (168)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
+- **Simulacion Prop minuto a minuto M1 (25.000 caminos, 2006-2026-09 DESC) sobre 13 estrategias vivas y 4 canastas ortogonales: sesgo real lo_real_m1 vs close_only vs sum_mae_pesimista** (`F-COLAB-PROP-M1-CANASTAS-VS-SESGO`, 2026-12-31, Antigravity)
+  - Efecto: Ninguna estrategia sola pasa APTA_PROP (0,5x contraida) en ninguna de las 4 firmas (todas RENTABLE_NO_DESCARTAR; ORB_NQ P12=0,16 LF50K / 0,41 FTMO / 0,48 The5ers). En canasta 1/vol: B2_INTRADIA_5 (Sh +1,83) SI pasa APTA_PROP en The5ers (+7.380, P12=66% / 1x 90%), FundedNext (+6.981, 64% / 89%) y FTMO (+6.084, 59% / 86%); B4_MULTIFRENTE_ALL (Sh +2,26) llega a P12=49% (1x 88%) en LF50K. Sesgo intradia en B4 (100K vol=20%): close_only sobreestima +6..+8 pp y sum_mae subestima -13..-14 pp respecto de lo_real_m1; en B2 (horarios separados) la brecha es <=1-2 pp
+  - Dónde: 14 futuros CME M1 (2006-2026-09 DESC) + docs/estrategias/*.csv.gz (cero REP, cero HOLDOUT)
+  - Siguiente: Priorizar canastas de estrategias decorrelacionadas en horarios distintos (tipo B2_INTRADIA_5) en lugar de buscar una sola estrategia perfecta; no descartar estrategias individuales rentables (guia_prop consultiva)
+  - Evidencia: `docs/research/colab_prop_cartera_m1_20261231/IDEAS.md`, `docs/research/colab_prop_cartera_m1_20261231/EXPLORACION.md`, `docs/research/colab_prop_cartera_m1_20261231/RESULTADOS.json`
 - **Los flujos diarios que se publican después del cierre acompañan al precio del mismo día y no dejan nada al siguiente** (`F-FLUJO-PUBLICADO-LLEGA-TARDE`, 2026-12-30, exploración 2026-12-30)
   - Efecto: GLD: con el dato del mismo día el oro va a favor +0,079 rangos (t 7,1, no operable); al día siguiente -0,012. Las compras de la Fed en índices tampoco pagaron
   - Dónde: GC con GLD, DESC
