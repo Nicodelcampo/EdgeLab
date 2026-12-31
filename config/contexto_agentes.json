@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Turno nocturno: GBPUSD 1822 ready+privado+limpiado; XAUUSD 1822 empaquetando; GBPUSD 16:00 UK EOM al segundo validado (EV74 +20.9%)",
-  "sigue": "Subir XAUUSD y EURUSD a Kaggle privado, extender GOLD_REOPEN_SEC 8.75y y auditoria pre-Londres Deriv/Kalshi (~05:30 UTC)",
-  "tras_factor": "F-GBPUSD-LONDON-EOM-TICK"
+  "que": "Turno nocturno: GBPUSD 1822 completo; XAUUSD s1 v2 live; subiendo backup privado XAUUSD ticks; GOLD_REOPEN 8.75y cerrado",
+  "sigue": "Confirmar XAUUSD ticks ready, borrar .bin (+6.27 GB), empaquetar/subir EURUSD 1822 y auditoria pre-Londres Deriv/Kalshi (~05:30 UTC)",
+  "tras_factor": "F-GOLD-REOPEN-SEC-NO"
  },
  "mejoras": [
   {
@@ -256,6 +256,10 @@
   {
    "fecha": "2026-12-31",
    "que": "F-GBPUSD-LONDON-EOM-TICK: SHORT_FIX_1600 30m WR 69.5% EV90 +32.0% (t=+2.79) EV74 +20.9% vs NON_EOM 47.2-48.5%"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "GOLD_REOPEN_SEC 8.75y (1.187 sesiones DESC) cerrado como NO_REPETIR (cambia de signo 2018-21 vs 2022-26 y par/impar)"
   }
  ],
  "carpetas_de_lectura": [
