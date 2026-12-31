@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Turno nocturno: Rondas A-E cerradas en DESC; GBPUSD 1822 empaquetado (153.6M ticks, 0 errores) subiendo s1 privado a Kaggle",
-  "sigue": "Subir GBPUSD ticks privado, borrar .bin tras ready, empaquetar/subir XAUUSD y EURUSD",
-  "tras_factor": "F-CBOE-SKEW-STANDALONE-NO"
+  "que": "Turno nocturno: Rondas A-F cerradas en DESC; las 3 descargas JForex Tanda 1 completadas; subiendo GBPUSD ticks privado",
+  "sigue": "Confirmar GBPUSD ticks ready, borrar .bin GBPUSD, empaquetar/subir XAUUSD y EURUSD, extender estudios tick y auditoria pre-Londres",
+  "tras_factor": "F-CARTERA-GLOBAL-S3-S1"
  },
  "mejoras": [
   {
@@ -248,6 +248,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Ronda E: SCHERMAN_S3 9/10 indices globales no vistos positivos+EX>0 (JPN PF 3.30, t_ex +2.64) y S1 8/8 positivos netos (7/8 EX>0); SKEW NO_REPETIR (17/18 EX<0)"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Ronda F sin cherry-picking: GLOBAL_50S3_50S1_C3 Sharpe +1.377 (peor ano -0.29%) y C4 +1.291 (DD -4.05%, Calmar 1.29) en 1.548 dias DESC"
   }
  ],
  "carpetas_de_lectura": [

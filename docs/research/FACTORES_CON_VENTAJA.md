@@ -34,11 +34,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/RTY/YM NT8 (2006-2026-09) y spot Dukascopy + 6 indices CBOE (GVZ/VXD/VXN/VIX/RVX/OVX), DESC
   - Siguiente: Congelar XAUUSD+GVZ y YM+VXD (L5) para una sola lectura futura en REP; no usar en WTI+OVX (DD -54 %)
   - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
-- **Cartera swing equiponderada de 5 piernas Scherman (S3 ES/NQ + S1 YM+VXD / NQ+VXN / XAU+GVZ) congeladas sin re-optimizar (lat=1)** (`F-CARTERA-SWING-S3-S1`, 2026-12-30, Antigravity)
-  - Efecto: DESC A5: EQ5_FIXED (2016-2026-09, 1.595 dias, 53,3 % activo) +4,28 %/ano, vol 4,48 %, Sharpe +0,955, MaxDD -7,04 %, ea/la +0,74/+1,11 (vs IBS_ES +0,126 y PANICO_ES +0,353). Correlacion diaria S1_XAU_GVZ vs resto: 0,009 a 0,052. FUT06_EQ4_FIXED (2006-2026-09, 3.082 dias): +4,72 %/ano, Sh +0,904, DD -8,28 % (con VT20: Sh +0,931, DD -5,04 %)
-  - Dónde: ES/NQ/YM NT8 + XAUUSD Dukascopy + VXD/VXN/GVZ CBOE, DESC
-  - Siguiente: Candidata principal para una sola lectura futura de REP cuando Nico lo autorice (sin tocar HOLDOUT)
-  - Evidencia: `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/RESULTADOS.json`
 - **Generalizacion fuera de activo (0 parametros re-optimizados) de SCHERMAN_S3 (3 cierres bajistas, C<SMA5, SMA200 subiendo; salida C>SMA5, lat=1) a indices bursatiles globales no vistos** (`F-SCHERMAN-S3-GLOBAL-INDICES`, 2026-12-30, Antigravity)
   - Efecto: DESC A5 (exceso Welch vs retorno incondicional de cada activo): 9/10 indices no vistos positivos netos y con exceso positivo (11/17 incluyendo bonos/FX/metales). Destacan JPNIDXJPY (n=57, WR 70,2 %, PF 3,30, +67,9 bp, EX +61,2, t_ex +2,64, ex5 +39,4, DD -4,0 %), FRAIDXEUR (PF 2,16, EX +43,9, t_ex +2,24), ESPIDXEUR (PF 2,15, EX +45,2, t_ex +2,10), AUSIDXAUD (PF 2,01, EX +29,4) y EMD_FUT (PF 1,74, EX +37,0). Pierde en metales, bonos spot y EURUSD -> especificidad limpia de indices accionarios
   - Dónde: JPNIDXJPY, FRAIDXEUR, ESPIDXEUR, AUSIDXAUD, EUSIDXEUR, USA30, EMD/RTY/YM NT8 (DESC)
@@ -49,6 +44,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: YM/RTY/EMD NT8, USA30/XAU/XAG/FRA/EUS/JPN Dukascopy + CBOE VXD/RVX/GVZ/VIX (DESC)
   - Siguiente: Priorizar YM+VXD y XAU+GVZ como piernas centrales S1 para lectura futura en REP
   - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADOS.json`
+- **Cartera global congelada sin cherry-picking: 50 % SCHERMAN_S3 en los 10 indices globales (incl. CHEIDXCHF) + 50 % SCHERMAN_S1 L5 (YM+VXD, NQ+VXN, XAU+GVZ [+ XAG+GVZ])** (`F-CARTERA-GLOBAL-S3-S1`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (2016-01-04..2026-09-30, 1.548 dias, lat=1, 0 parametros re-optimizados): GLOBAL_50S3_50S1_C3 ret +4,63 %/ano, vol 3,36 %, Sharpe +1,377, MaxDD -5,19 %, 10/11 anos +, peor ano -0,29 %, ea/la +1,28/+1,48. GLOBAL_50S3_50S1_C4 (con XAG+GVZ): +5,20 %/ano, Sh +1,291, MaxDD -4,05 %, Calmar 1,29, ea/la +0,96/+1,53. S3_NON_US_ALL6 sola: +3,55 %/ano, Sh +0,818, 9/11 anos +. Corr S1_METALS vs resto: 0,006 a 0,116; S3_NON_US vs S1_EQ: 0,069. VT20 no mejora esta canasta diversificada (+1,291->+1,166)
+  - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, DESC
+  - Siguiente: Candidata principal congelada para una sola lectura futura de REP cuando Nico lo autorice (sin tocar HOLDOUT)
+  - Evidencia: `docs/research/cartera_global_scherman_20261230/EXPLORACION.md`, `docs/research/cartera_global_scherman_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
