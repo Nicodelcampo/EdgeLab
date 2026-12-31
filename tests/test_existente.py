@@ -56,3 +56,29 @@ def test_repo_sin_copias_nuevas():
 
 def test_catalogo_al_dia():
     assert E.CATALOGO.read_text(encoding="utf-8") == E.catalogo(), "script nuevo: python tools/existente.py catalogo --write (y mirá qué ya existía)"
+
+
+def test_catalogo_incremental(tmp_path, monkeypatch):
+    herramientas = tmp_path / "tools"
+    herramientas.mkdir()
+    (tmp_path / "runs").mkdir()
+    uno = herramientas / "uno.py"
+    uno.write_text('"texto|uno"')
+    original = E._arbol
+    llamadas = []
+    monkeypatch.setattr(E, "_arbol", lambda src: llamadas.append(src) or original(src))
+    inicial = E.catalogo(tmp_path)
+    assert "texto/uno" in inicial
+    assert E.catalogo(tmp_path) == inicial
+    dos = herramientas / "dos.py"
+    dos.write_bytes(uno.read_bytes())
+    assert "dos.py" in E.catalogo(tmp_path)
+    assert len(llamadas) == 1
+    uno.unlink()
+    dos.write_text("def (")
+    nuevo = E.catalogo(tmp_path)
+    assert "uno.py" not in nuevo and "(sin docstring)" in nuevo
+    assert len(llamadas) == 2
+    (tmp_path / "runs/cache/catalogo.json").write_text("{")
+    assert E.catalogo(tmp_path) == nuevo
+    assert len(llamadas) == 3

@@ -138,3 +138,19 @@ def test_sellos_validos():
     for c, s in sellos.items():
         assert (ROOT / gi.RESEARCH / c).is_dir(), f"sello de una carpeta que no existe: {c}"
         assert s["origen"] in ("git", "HEAD") and len(s["commit"]) == 40
+
+
+def test_sellar_omite_grafo_solo_sin_pendientes(tmp_path, monkeypatch):
+    from tools import grafo_integridad as cli
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    monkeypatch.setattr(gi, "carpetas_resultado", lambda root: ["a"])
+    monkeypatch.setattr(gi, "leer_sellos", lambda root: {"a": {}})
+    monkeypatch.setattr(gi, "escribir_sellos", lambda s, root: root / "sellos.json")
+    llamadas = []
+    monkeypatch.setattr(gi, "sellar", lambda carpetas, root: llamadas.append(carpetas) or {})
+    assert cli.main(["sellar"]) == 0
+    assert llamadas == []
+    assert cli.main(["sellar", "a"]) == 0
+    monkeypatch.setattr(gi, "carpetas_resultado", lambda root: ["a", "b"])
+    assert cli.main(["sellar"]) == 0
+    assert llamadas == [["a"], ["b"]]

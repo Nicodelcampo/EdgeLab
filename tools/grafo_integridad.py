@@ -76,9 +76,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{'escrito' if a.write else 'falta'}: {ruta} ({k})")
         return 0 if (a.write or not falt) else 1
     if a.cmd == "sellar":
-        g = gi.grafo(ROOT)
-        pendientes = a.carpetas or sorted(set(g) - set(gi.leer_sellos(ROOT)))   # sin nombres: sólo las que no tienen sello
-        s = gi.sellar(pendientes, ROOT, g)
+        # Las claves del grafo son exactamente las carpetas con RESULTADO.
+        pendientes = a.carpetas or sorted(set(gi.carpetas_resultado(ROOT)) - set(gi.leer_sellos(ROOT)))
+        s = gi.sellar(pendientes, ROOT) if pendientes else {}
         f = gi.escribir_sellos(s, ROOT)
         origen = {o: sum(1 for v in s.values() if v["origen"] == o) for o in ("git", "HEAD")}
         print(f"{len(s)} carpetas selladas en {f.relative_to(ROOT)} (desde git: {origen['git']}, contra HEAD: {origen['HEAD']})")

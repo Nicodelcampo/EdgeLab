@@ -25,9 +25,16 @@ def generadores() -> list[list[str]]:
     return json.loads(CONFIG.read_text(encoding="utf-8"))["generadores"]
 
 
-def _cambiados() -> set[str]:
-    st = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT, capture_output=True, text=True).stdout
-    return {l[3:].strip() for l in st.splitlines() if l.strip()}
+def _salidas() -> set[Path]:
+    rutas = {ROOT / rel for rel in json.loads(CONFIG.read_text(encoding="utf-8"))["salidas"]}
+    bases = [ROOT / base / "skills" for base in (".agents", ".claude")]
+    nombres = {f.parent.name for base in bases for f in base.glob("*/SKILL.md")}
+    rutas.update(base / nombre / "SKILL.md" for base in bases for nombre in nombres)
+    return rutas
+
+
+def _contenido(ruta: Path) -> bytes | None:
+    return ruta.read_bytes() if ruta.is_file() else None
 
 
 def correr(verbose: bool = True) -> int:
@@ -50,14 +57,20 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.write:
         return 1 if correr() else 0
-    antes = _cambiados()
-    mal = correr(verbose=False)
-    nuevos = sorted(_cambiados() - antes)
-    for f in nuevos:                                           # sólo se restaura lo que estaba limpio antes de correr
-        if (ROOT / f).exists() and subprocess.run(["git", "ls-files", "--error-unmatch", f], cwd=ROOT, capture_output=True).returncode == 0:
-            subprocess.run(["git", "checkout", "--", f], cwd=ROOT, check=True)
-        else:
-            (ROOT / f).unlink(missing_ok=True)
+    # El estado global de Git incluye trabajo concurrente ajeno a los generadores.
+    antes = {f: _contenido(f) for f in _salidas()}
+    nuevos = []
+    try:
+        mal = correr(verbose=False)
+    finally:
+        for f in sorted(antes):
+            original = antes.get(f)
+            if _contenido(f) != original:
+                nuevos.append(f.relative_to(ROOT))
+                if original is None:
+                    f.unlink(missing_ok=True)
+                else:
+                    f.write_bytes(original)
     for f in nuevos:
         print(f"desactualizado: {f}")
     print(f"{len(nuevos)} archivos desactualizados, {mal} generadores con falla")

@@ -36,8 +36,8 @@ MIN_SENTENCIAS = 6                 # cuerpos más cortos se parecen por casualid
 GENERADO = "# Kernel generado por"
 
 
-def archivos(root: Path = ROOT):
-    for r in RAICES:
+def archivos(root: Path = ROOT, *, solo_tools: bool = False):
+    for r in (("tools",) if solo_tools else RAICES):
         for f in sorted((root / r).rglob("*.py")):
             rel = f.relative_to(root).as_posix()
             if "__pycache__" in rel or "/archive/" in rel: continue
@@ -98,13 +98,17 @@ def buscar(consulta: str, k: int = 12, root: Path = ROOT) -> list:
             for r in CO.buscar(idx, " ".join(_partes(w) for w in consulta.split()), k=k)]
 
 
+def _primera_linea(src: str) -> str:
+    t = _arbol(src)
+    doc = (ast.get_docstring(t) or "") if t else ""
+    primera = next((l.strip() for l in doc.splitlines() if l.strip()), "(sin docstring)")
+    return primera.replace("|", "/")[:220]
+
+
 def catalogo(root: Path = ROOT) -> str:
-    filas = []
-    for rel, src in archivos(root):
-        if not rel.startswith("tools/"): continue
-        t = _arbol(src); doc = (ast.get_docstring(t) or "") if t else ""
-        primera = next((l.strip() for l in doc.splitlines() if l.strip()), "(sin docstring)")
-        filas.append(f"| `{rel}` | {primera.replace('|', '/')[:220]} |")
+    from edgelab.research.por_contenido import analizar
+    lineas = analizar("catalogo", archivos(root, solo_tools=True), _primera_linea, Path(__file__), raiz=root)
+    filas = [f"| `{rel}` | {primera} |" for rel, primera in lineas.items()]
     return ("# Herramientas del repo (`tools/`)\n\nEstado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no editar a mano.\n\n"
             "**Antes de escribir un script, módulo o función:** `python tools/existente.py buscar \"qué querés hacer\"`. "
             "Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como "
@@ -128,17 +132,23 @@ def _huella(fn) -> str | None:
     return hashlib.sha256(ast.dump(m, annotate_fields=False).encode()).hexdigest()[:16]
 
 
+def _huellas_de(src: str) -> list:
+    """[nombre, huella] de cada función del archivo con cuerpo suficiente para comparar."""
+    t = _arbol(src); q = []
+    for n in ast.walk(t) if t is not None else ():
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            try: h = _huella(n)
+            except (SyntaxError, ValueError, IndexError): h = None
+            if h: q.append([n.name, h])
+    return q
+
+
 def clones(root: Path = ROOT) -> dict:
     """huella -> funciones (ruta::nombre) con el mismo cuerpo anonimizado, sólo grupos de 2 o más."""
+    from edgelab.research.por_contenido import analizar
     g = {}
-    for rel, src in archivos(root):
-        t = _arbol(src)
-        if t is None: continue
-        for n in ast.walk(t):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                try: h = _huella(n)
-                except (SyntaxError, ValueError, IndexError): h = None
-                if h: g.setdefault(h, set()).add(f"{rel}::{n.name}")
+    for rel, q in analizar("clones", archivos(root), _huellas_de, Path(__file__), raiz=root).items():
+        for nombre, h in q: g.setdefault(h, set()).add(f"{rel}::{nombre}")
     return {h: sorted(v) for h, v in sorted(g.items()) if len(v) > 1}
 
 
