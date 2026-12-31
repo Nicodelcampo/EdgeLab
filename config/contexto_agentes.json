@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "JForex .cache limpio (C: 30.91 GB libres, EURJPY sigue); barrido binarias Bloque 1+3 cerrado (WMR 16:00 UK EOM GBPUSD unica sobreviviente WR 69.5% t=+2.31); corriendo campana Forex Props Bloque A+B en Colab",
-  "sigue": "Cerrar RESULTADOS.json de Forex Props (cross-asset FX + rebalanceo EOM Melvin-Prins), registrar factores y subir",
-  "tras_factor": "F-FIXES-ECB-LBMA-Y-SWEEP-CONT-NO"
+  "que": "Puntos 1 y 2 FX cerrados (EURJPY_GBPJPY DN L20_H10 PISTA_VIVA: WR 72%, +15.26 pb, t=+3.27; A2 OLS cerrado; B EOM signo correcto sin potencia); corriendo Punto 3 en Colab",
+  "sigue": "Cerrar Punto 3 (rupturas H1/H4 con regimen macro), luego correr Punto 4 (ordenes limite fill-through en ticks)",
+  "tras_factor": "F-FX-EOM-REBAL-EQUITY-DEBIL"
  },
  "mejoras": [
   {
@@ -272,6 +272,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Confirmado con 8.75y DESC + lat 60s que WMR 16:00 UK EOM bate por +22 pp al NON_EOM y tiene skew -1.13"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Encontrada pista FX limpia dolar-neutral EURJPY vs GBPJPY (meseta L20/L60) con costo 2x +10.20 pb"
   }
  ],
  "carpetas_de_lectura": [

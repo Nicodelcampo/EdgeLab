@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (139)
+## PISTA_VIVA (140)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GBPUSD/EURUSD spot Dukascopy s1+ticks (2018-2026-09 DESC), ~1 op/mes calendario por par
   - Siguiente: Validar en vivo (cuenta real) payout y ejecucion 15:59-16:01 UK EOM en Quotex (OPERACION PENDIENTE), Pocket Option e IQ Binary (no Digital); ~12 ops/ano por par
   - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/IDEAS.md`, `docs/research/binarias_solape_y_fixes_20261231/EXPLORACION.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADOS.json`
+- **Spread dolar-neutral EURJPY vs GBPJPY (beta OLS causal L=20d, |z|>=2,0, salida |z|<=0,5 o 10d, costo 2,4 pb RT + 0,5 pb/d swap)** (`F-FX-DN-EURJPY-GBPJPY-L20H10`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09, unica sobreviviente de 144 filas): n=75, WR 72,0%, PF 2,50, net +15,26 pb (2x +10,20 pb), t +3,27, ex5 +10,45 pb, ea/la +17,26/+12,41 pb, ev/od +11,59/+19,02 pb. Meseta vecina: L20_H5 (+9,40 pb, t +1,97), L60_H5/H10 (+9,55/+12,96 pb). Equivale a reversion EURGBP neutralizada por vol del yen (EURGBP solo da +14,49 pb, t +1,01)
+  - Dónde: EURJPY y GBPJPY M1 Dukascopy (2016-2026-09 DESC), ~7 ops/ano calendario
+  - Siguiente: Verificar swap real asimetrico y spread real de EURJPY/GBPJPY en FTMO/5%ers (con ticks EURJPY/GBPJPY) antes de pensar en REP; no tocar HOLDOUT
+  - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/IDEAS.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -1615,7 +1620,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (140)
+## EN_SEGUIMIENTO (141)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1624,6 +1629,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, REP ya leido
   - Siguiente: NO gastar HOLDOUT en C3/C4. Seguir en forward en papel (e-proceso) solo el nucleo EQ5 (S3 ES/NQ + S1 YM+VXD/NQ+VXN/XAU+GVZ), sin re-elegir sobre REP
   - Evidencia: `docs/research/cartera_global_scherman_20261230/PREREGISTRO_REP.md`, `docs/research/cartera_global_scherman_20261230/RESULTADO_REP.md`, `docs/research/cartera_global_scherman_20261230/RESULTADO_REP.json`
+- **Flujo EOM de rebalanceo cambiario guiado por rendimiento MTD relativo de bolsas (Melvin & Prins, 5 pares FX, salida 16:00 UK)** (`F-FX-EOM-REBAL-EQUITY-DEBIL`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09): signo economico correcto en K1/K2/K3 (K3 FX_EOM_REBAL_5: +5,01 pb, t +0,87 vs MOM_EQUITY -9,96 pb vs MIDMONTH_PLACEBO -3,71 pb; ex5 -1,76 pb). Patas puntuales: GBPUSD_GBR K3 (+18,36 pb, t +2,04, tex +0,74) y USDCHF_CHE MAG150 K1 (+9,91 pb, t +2,04, tex +2,48, n=39)
+  - Dónde: EUR/GBP/JPY/AUD/CHF + indices Dukascopy M1 DESC (~12 meses/ano)
+  - Siguiente: No gastar REP ni HOLDOUT por baja potencia de la canasta; mantener como referencia de sesgo mensual si se opera EOM manual
+  - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
@@ -2320,7 +2330,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (420)
+## NO_REPETIR (421)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2334,6 +2344,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: EURUSD/GBPUSD/XAUUSD/USDJPY s1+ticks Dukascopy 2018-2026-09 DESC
   - Siguiente: No repetir ECB/LBMA ni rupturas SWEEP_CONT para binarias; mantener como hecho de microestructura que las barridas del rango asiatico en EURUSD revierten mas que continuan
   - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/EXPLORACION.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADOS.json`
+- **Reversion multi-dia por residuo OLS causal L=60d entre FX y commodities/bonos (USDCAD vs WTI/Brent, AUDUSD vs cobre/oro, EUR/GBP vs Bund/Gilt/USTBOND, USDJPY vs USTBOND/JPNIDX)** (`F-FX-CROSS-ASSET-OLS-L60-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09): ninguna celda supera la vara ni al control univariado (AUDUSD univariado L60_H10 dio +55,70 pb t +1,96 vs AUDUSD_XAUUSD +24,93 pb t +1,08; USDCAD vs WTI/Brent t <= +1,04 y ex5 < 0; EURUSD vs BUND/UST t +1,06 y ex5 < 0)
+  - Dónde: M1 Dukascopy 2016-2026-09 DESC
+  - Siguiente: No repetir regresion OLS L=60d cross-asset FX vs commodities/bonos para trading diario
+  - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
