@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (135)
+## PISTA_VIVA (136)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/RTY/YM NT8 (2006-2026-09) y spot Dukascopy + 6 indices CBOE (GVZ/VXD/VXN/VIX/RVX/OVX), DESC
   - Siguiente: Congelar XAUUSD+GVZ y YM+VXD (L5) para una sola lectura futura en REP; no usar en WTI+OVX (DD -54 %)
   - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
+- **Estres relativo Nasdaq vs S&P (z_score(VXN - VIX, 60d) > +1,5): par largo NQ / corto ES (h=5d/10d, lat=1) y largo NQ decorrelacionado de IBS** (`F-VXN-MINUS-VIX-REL`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (2006-2026-09): VXN_MINUS_VIX_REL NQ-ES h=5d n=86 (4,1/y) WR 65,1 % PF 2,20 +32,9 bp t +2,68 ex5 +17,2 bp ea/la +45,9/+11,1 ev/od +43,4/+23,8; h=10d n=65 PF 1,88 +35,6 bp t +1,97 ea/la +36,7/+33,4. VIX3M_CONTANGO_LONG NQ h=5d n=208 +33,8 bp t +2,38 corr_ibs -0,152. Pendiente control incondicional contra deriva secular de NQ-ES y NQ (Ronda D)
+  - Dónde: NQ/ES futuros NT8 + CBOE VXN/VIX/VIX3M (2006-2026-09), DESC
+  - Siguiente: Contrastar contra retorno incondicional de NQ-ES y NQ en dias DESC sin senal (Ronda D) antes de considerar REP
+  - Evidencia: `docs/research/vol_term_structure_11cboe_20261230/EXPLORACION.md`, `docs/research/vol_term_structure_11cboe_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -685,7 +690,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (166)
+## PALANCA_DE_DISENO (167)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -784,6 +789,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: DESC 2025-07 a 2026-07; NQ y ES con ticks, siete futuros más por punta de cada minuto
   - Siguiente: Campo `noticias` en la ficha; `explorar` avisa solo. Falta medir CL, SI, HG, NG, ZN, EMD y NKD
   - Evidencia: `docs/research/motivos_datos_y_noticias_20261230/EXPLORACION.md`
+- **Capa de riesgo VOL_TARGET_20D (tope 0,25x-2,0x) aplicada sobre BUY_HOLD de indices US y SCHERMAN_S3 (pero NO sobre IBS<0,20 en indices ni XAUUSD pasivo)** (`F-VOL-TARGET-20D-INDICES-S3`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09, FIXED vs VT20): USATECH B&H Sharpe +0,655->+0,819 (+0,164, DD -22 %), USA500 B&H +0,352->+0,447 (+0,095, DD -22 %, 2020 -8,5 %->+0,2 %), USA500 SCHERMAN_S3 +0,086->+0,289 (+0,203, DD -20 %), USATECH SCHERMAN_S3 -0,001->+0,167 (+0,168, DD -28 %). No mejora USA500 IBS (-0,151->-0,289) ni XAUUSD B&H (+0,708->+0,674)
+  - Dónde: USA500 y USATECH Dukascopy D1 2016-2026-09, DESC (capital propio / swing_prop)
+  - Siguiente: Evaluar VT20 como capa de dimensionamiento al congelar SCHERMAN_S3 en cartera swing; excluir de IBS indices y oro pasivo
+  - Evidencia: `docs/research/vol_target_multiactivo_20261230/EXPLORACION.md`, `docs/research/vol_target_multiactivo_20261230/RESULTADOS.json`
 - **Cómo viajan las 81 fichas que sí ganan en NQ** (`F-VENTAJA-ES-DE-INDICES`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ganan neto en 99 % de las celdas de ES, YM, RTY y EMD, y en 20 % de las de metales, energía, bonos y monedas, dentro de lo que da el azar
   - Dónde: 16 futuros, DESC
@@ -2285,7 +2295,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (413)
+## NO_REPETIR (416)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2479,6 +2489,21 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES/NQ/RTY/YM NT8 y spot Dukascopy + CBOE vol, DESC
   - Siguiente: No repetir rechazo de BB20 del VIX aislado en indices; usar divergencia S1 o tendencia+3down S3
   - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
+- **Tendencia diaria multiactivo (EMA 16/64 o 32/128, SIGN/TANH, FIXED o VOL_TARGET 20/60d) sobre bonos, FX y metales Dukascopy 2016-2026** (`F-VOL-TARGET-TENDENCIA-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (18 mercados, 2016-2026-09): las 18 configuraciones de cartera pierden neto (-0,63 % a -1,50 %/ano, Sharpe -0,116 a -0,249). Desglose por clase (EMA16_64_TANH_VT20_DB20): equity +4,20 %/ano (Sh +0,535, DD -11,2 %), energy +0,57 % (Sh +0,055), metals -2,25 % (Sh -0,323), fx -2,52 % (Sh -0,514), bonds -3,54 % (Sh -0,607)
+  - Dónde: 18 mercados CFD Dukascopy M1->D1 (2016-2026-09), DESC
+  - Siguiente: No repetir tendencia diaria EMA 16/64 o 32/128 sobre bonos, FX o metales en 2016-2026
+  - Evidencia: `docs/research/vol_target_multiactivo_20261230/EXPLORACION.md`, `docs/research/vol_target_multiactivo_20261230/RESULTADOS.json`
+- **EL-CAJA-AMARILLA-MACRO (impulso N=6 > k*ATR20 con extension fallida en H1/H4) y EL-VWAP-LEJOS (H1 >= 1,0/1,5 sigma cerrando hacia el VWAP) multiactivo** (`F-CAJA-AMARILLA-VWAP-H1H4-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (72 celdas en USA500, USATECH, USA30, XAUUSD, WTI, EURUSD, 2016-2026-09): EL_CAJA_AMARILLA 0/48 positivas netas (mejor USA30 H4 -0,13 pb, t -0,05, 2x -4,13 pb; H1 pierde -2,2 a -13,0 pb, t -8,3 a -13,6). EL_VWAP_LEJOS 0/12 TOWARD_VWAP positivas (mejor USATECH H1 -2,89 pb, t -1,11); las unicas 2/24 positivas son CTRL_AWAY (t <= +0,58, negativas con costos 2x)
+  - Dónde: USA500, USATECH, USA30, XAUUSD, WTI, EURUSD M1->H1/H4 Dukascopy 2016-2026-09, DESC
+  - Siguiente: No repetir caja amarilla ni reversion VWAP en H1/H4 multiactivo
+  - Evidencia: `docs/research/caja_amarilla_vwap_h1h4_20261230/EXPLORACION.md`, `docs/research/caja_amarilla_vwap_h1h4_20261230/RESULTADOS.json`
+- **Cortos de ES con VIX9D/VIX > 1,05, largos de USTBOND con VIX/VIX3M > 1,00, VIX3M/VIX6M Z>1,5 en ES y OVX Z>2,0 largo WTI** (`F-CBOE-TERM-SHORTS-OVX-NO`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (32 celdas): VIX9D_BACK_SHORT_ES +0,4/+3,3/-15,4 bp (ex5 -14 a -56 bp); VIX3M_STRESS_LONG_UST 5d -56,3 bp (t -1,27); VIX3M6M_Z15_LONG_ES -45,5/-5,6/-9,5 bp; OVX_Z2_LONG_WTI 1d -59,1 bp y 5d -323,3 bp (late -1.074,6 bp, ex5 -631,1 bp)
+  - Dónde: ES, USTBOND, WTI + 11 indices CBOE (2006-2026-09), DESC
+  - Siguiente: No repetir cortos de ES por backwardation, largos de USTBOND por estres VIX3M ni OVX Z>2 en WTI
+  - Evidencia: `docs/research/vol_term_structure_11cboe_20261230/EXPLORACION.md`, `docs/research/vol_term_structure_11cboe_20261230/RESULTADOS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC

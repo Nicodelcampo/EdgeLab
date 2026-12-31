@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Tanda 1 FX ticks 2018-2022 reanudable en JForex; cerrados binarias_eventos_y_brokers_20261230 (Deriv/Kalshi en vivo + Gotobi EURJPY + Londres EOM + flujo CME + Binaria vs Lineal) e ivan_scherman_20261230 (S1/S2/S3 en 10 series 2006-2026-09 DESC). Cron 15m x 3h activo.",
-  "sigue": "En las proximas iteraciones del cron: monitorear Tanda 1/disco C:, correr segunda captura Deriv/Kalshi pre-Londres (~05:30 UTC), y explorar PRAC-VOL-TARGET, EL-CAJA-AMARILLA-MACRO + EL-VWAP-LEJOS y estructura temporal CBOE 11 indices (DESC).",
-  "tras_factor": "F-SCHERMAN-S2-VIX-BB20-NO"
+  "que": "Turno nocturno: Rondas A/B/C cerradas en DESC; Ronda D pre-registrada; JForex Tanda 1 descargando",
+  "sigue": "Correr Ronda D (control incondicional Ronda C + cartera swing S3/S1/VT20), empaquetar Tanda 1 al terminar y auditoria pre-Londres Deriv/Kalshi",
+  "tras_factor": "F-CBOE-TERM-SHORTS-OVX-NO"
  },
  "mejoras": [
   {
@@ -236,6 +236,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Auditoria en vivo de payouts reales Deriv v1 (65,7-81,9 %) y Kalshi v2 (KXWTI 1c), replicacion de 3 estrategias publicas de Ivan Scherman (+3 PISTA_VIVA, +1 NO_REPETIR en FACTORES.jsonl) y hallazgo de derrame Gotobi en EURJPY."
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Ronda B NO_REPETIR (0/48 caja amarilla, 0/12 VWAP); Ronda C VXN-VIX NQ-ES +32.9bp t=+2.68 pendiente control secular"
   }
  ],
  "carpetas_de_lectura": [
