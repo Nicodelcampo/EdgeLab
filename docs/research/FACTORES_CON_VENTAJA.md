@@ -34,11 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ES/NQ/RTY/YM NT8 (2006-2026-09) y spot Dukascopy + 6 indices CBOE (GVZ/VXD/VXN/VIX/RVX/OVX), DESC
   - Siguiente: Congelar XAUUSD+GVZ y YM+VXD (L5) para una sola lectura futura en REP; no usar en WTI+OVX (DD -54 %)
   - Evidencia: `docs/research/ivan_scherman_20261230/EXPLORACION.md`, `docs/research/ivan_scherman_20261230/RESULTADOS.json`
-- **Estres relativo Nasdaq vs S&P (z_score(VXN - VIX, 60d) > +1,5): par largo NQ / corto ES (h=5d/10d, lat=1) y largo NQ decorrelacionado de IBS** (`F-VXN-MINUS-VIX-REL`, 2026-12-30, Antigravity)
-  - Efecto: DESC A5 (2006-2026-09): VXN_MINUS_VIX_REL NQ-ES h=5d n=86 (4,1/y) WR 65,1 % PF 2,20 +32,9 bp t +2,68 ex5 +17,2 bp ea/la +45,9/+11,1 ev/od +43,4/+23,8; h=10d n=65 PF 1,88 +35,6 bp t +1,97 ea/la +36,7/+33,4. VIX3M_CONTANGO_LONG NQ h=5d n=208 +33,8 bp t +2,38 corr_ibs -0,152. Pendiente control incondicional contra deriva secular de NQ-ES y NQ (Ronda D)
-  - Dónde: NQ/ES futuros NT8 + CBOE VXN/VIX/VIX3M (2006-2026-09), DESC
-  - Siguiente: Contrastar contra retorno incondicional de NQ-ES y NQ en dias DESC sin senal (Ronda D) antes de considerar REP
-  - Evidencia: `docs/research/vol_term_structure_11cboe_20261230/EXPLORACION.md`, `docs/research/vol_term_structure_11cboe_20261230/RESULTADOS.json`
+- **Cartera swing equiponderada de 5 piernas Scherman (S3 ES/NQ + S1 YM+VXD / NQ+VXN / XAU+GVZ) congeladas sin re-optimizar (lat=1)** (`F-CARTERA-SWING-S3-S1`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5: EQ5_FIXED (2016-2026-09, 1.595 dias, 53,3 % activo) +4,28 %/ano, vol 4,48 %, Sharpe +0,955, MaxDD -7,04 %, ea/la +0,74/+1,11 (vs IBS_ES +0,126 y PANICO_ES +0,353). Correlacion diaria S1_XAU_GVZ vs resto: 0,009 a 0,052. FUT06_EQ4_FIXED (2006-2026-09, 3.082 dias): +4,72 %/ano, Sh +0,904, DD -8,28 % (con VT20: Sh +0,931, DD -5,04 %)
+  - Dónde: ES/NQ/YM NT8 + XAUUSD Dukascopy + VXD/VXN/GVZ CBOE, DESC
+  - Siguiente: Candidata principal para una sola lectura futura de REP cuando Nico lo autorice (sin tocar HOLDOUT)
+  - Evidencia: `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/RESULTADOS.json`
 - **Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso** (`F-ES-CL-SENSORES-18`, 2026-12-29, humano)
   - Efecto: Sólo DESC, 54 operaciones, +41,59 USD por MES, +18,87 sin cinco mejores, 1,17 al mes. Sin entradas en 2023–25. CL solo suma más dólares en los años activos.
   - Dónde: M1 futuros, tandas 17 a 19
@@ -1600,7 +1600,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (138)
+## EN_SEGUIMIENTO (139)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1649,6 +1649,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: DESC; REP y HOLDOUT sin abrir
   - Siguiente: Sólo capital propio; no gastar REP: 40 días no alcanzan para decidir
   - Evidencia: `docs/research/avisos_a_la_canasta_20261230/EXPLORACION.md`
+- **Backwardation agudo de corto plazo (VIX9D / VIX > 1,05) -> largo oro spot XAUUSD h=1d (lat=1 apertura siguiente)** (`F-VIX9D-BACK-LONG-XAU`, 2026-12-30, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09, n=199 vs 1.377 dias sin senal): senal +29,2 bp vs incondicional +0,2 bp -> excess +29,0 bp (t +2,09, ex5 +14,1 bp, ea/la +20,2/+41,7 bp, ev/od +1,8/+49,0 bp). Modesta correlacion con PANICO (+0,305) e IBS (+0,166). h=3d excess +45,1 bp (t +1,53)
+  - Dónde: XAUUSD Dukascopy + CBOE VIX9D/VIX (2016-2026-09), DESC
+  - Siguiente: Validar en mas historia de oro (o junto a futuros GC) antes de considerar REP; t=+2,09 bajo la vara de 2,5
+  - Evidencia: `docs/research/vol_term_structure_11cboe_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`
 - **VIX a favor de la operación desde las 09:30 como filtro de N, en años que no eligieron la regla** (`F-VIX-A-FAVOR-N-2020-2022-MITAD`, 2026-12-29, vix_2020_2022_20261229)
   - Efecto: A favor +0,051 rangos netos (75) y en contra −0,002 (56); diferencia +0,053, la mitad que antes, p 0,071: no pasa. Los tres años van para el mismo lado
   - Dónde: Módulo N en NQ, DESC 2020-02 a 2022-10, con VIXY cada 5 minutos
@@ -2295,7 +2300,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (416)
+## NO_REPETIR (417)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2504,6 +2509,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: ES, USTBOND, WTI + 11 indices CBOE (2006-2026-09), DESC
   - Siguiente: No repetir cortos de ES por backwardation, largos de USTBOND por estres VIX3M ni OVX Z>2 en WTI
   - Evidencia: `docs/research/vol_term_structure_11cboe_20261230/EXPLORACION.md`, `docs/research/vol_term_structure_11cboe_20261230/RESULTADOS.json`
+- **VXN - VIX relativo (NQ-ES h=5d/10d) y VIX/VIX3M < 0,85 largo NQ: tras descontar deriva secular incondicional en DESC, no alcanzan la vara para gastar REP** (`F-VXN-MINUS-VIX-REL-B`, 2026-12-30, Antigravity)
+  - Efecto: Control incondicional Ronda D (Welch vs dias DESC sin senal, no solapados): VIX3M_CONTANGO_LONG NQ h=5d excess -8,2 bp (t -0,40), h=10d -24,9 bp (t -0,61) -> pura deriva secular NQ. VXN_MINUS_VIX_REL NQ-ES h=5d excess +20,9 bp (t +1,58, ea/la +35,1/-2,2 bp), h=10d +6,6 bp (t +0,32)
+  - Dónde: NQ/ES futuros NT8 + CBOE VXN/VIX/VIX3M (2006-2026-09), DESC
+  - Siguiente: No gastar REP en VXN-VIX NQ-ES ni en contango NQ; siempre restar deriva incondicional en pares NQ/ES y largos de NQ
+  - Evidencia: `docs/research/cartera_swing_decorrelacionada_20261230/EXPLORACION.md`, `docs/research/cartera_swing_decorrelacionada_20261230/RESULTADOS.json`
 - **Llevar a otros 15 futuros las 333 fichas y 13 módulos que fallan en NQ, con reloj, umbrales, tamaño, lado y costo del destino** (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`, 2026-12-29, TRASLADO_NQ_20261228)
   - Efecto: Ninguna pasa: 4.198 celdas, mayor t 2,90 contra 3,94 del azar; una regla en todos los mercados, mayor t 2,14; módulos 1,58 contra 3,36. Elegidas en unos años conservan 6 a 14 % en los otros. Fuera de índices el bruto es 0,024 rangos y el costo 0,169
   - Dónde: ES YM RTY EMD NKD GC SI HG CL NG ZN ZB 6E 6B 6J, DESC
