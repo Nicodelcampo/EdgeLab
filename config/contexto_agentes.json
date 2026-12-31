@@ -100,8 +100,8 @@
  "en_curso": {
   "fecha": "2026-12-30",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Ticks spot Forex/oro y binarias 5s en DESC",
-  "sigue": "Correr GOLD_REOPEN_SEC (corregir tope UTC 78000), prueba corta GBPUSD en JForex y Tanda 1 de a 1-2 simbolos segun espacio libre en C:",
+  "que": "Tanda 1 FX ticks 2018-2022 descargando en paralelo (EURUSD 0,79 GB, GBPUSD 0,97 GB, XAUUSD 1,11 GB; C: 33,54 GB libres). GOLD_REOPEN_SEC medido en DESC (579 sesiones) y GBPUSD_PRUEBA validado en tools/ticks_forex.py (0 sin_datos/desordenados/puntas_invalidas).",
+  "sigue": "Al terminar Tanda 1 (~3,5-4 h), empaquetar con tools/ticks_forex.py, subir privado a edgelab-forex-s1-20261230 y edgelab-forex-ticks-20261230, borrar .bin tras confirmar ready y remedir Paso 2a y GOLD_REOPEN_SEC en 2018-2026-09 DESC.",
   "tras_factor": "F-TOKIO-GOTOBI-AL-SEGUNDO"
  },
  "mejoras": [
@@ -228,6 +228,10 @@
   {
    "fecha": "2026-12-30",
    "que": "Medicion de spread/demora al segundo y binarias 5-decimales K85-segura sobre 8,7 GB de ticks spot (EURUSD, GBPUSD, USDJPY 10,75a, XAUUSD)"
+  },
+  {
+   "fecha": "2026-12-30",
+   "que": "Corregido el cruce de medianoche UTC y domingos 18:05 NY en GOLD_REOPEN_SEC (colab_gold_reopen_sec_desc.py), validado end-to-end el pipeline JForex .bin -> tools/ticks_forex.py -> parquet/MANIFIESTO.json, liberado disco en C: y eliminados duplicados obsoletos EURUSD_1922/GBPUSD_1922."
   }
  ],
  "carpetas_de_lectura": [

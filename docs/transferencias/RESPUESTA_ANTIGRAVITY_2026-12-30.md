@@ -1,6 +1,6 @@
 # Respuesta de Antigravity (2026-12-30)
 
-Estado: PARCIAL (estudio de binarias 5 s, `YEN_PAGO` y `GOLD_REOPEN_SEC` al segundo completados en `DESC`; `GBPUSD_PRUEBA` OK; Tanda 1 en descarga local).
+Estado: PARCIAL (estudio de binarias 5 s, `YEN_PAGO` y `GOLD_REOPEN_SEC` al segundo completados en `DESC`; `GBPUSD_PRUEBA` validado en `tools/ticks_forex.py`; Tanda 1 en descarga local al ~20 %).
 Rama: `gemini/ticks-forex-y-binarias-20261230` (creada desde `origin/claude/vibrant-clarke-s9z6e2` en `ef3f47914`; sin tocar ni reescribir `claude/vibrant-clarke-s9z6e2`).
 Corte estricto: **sólo `DESC` A5 (`< 2026-10-01`)**. Cero `REP`, cero `HOLDOUT`, cero `TERMINAL`, cero PR unido.
 
@@ -24,7 +24,7 @@ Corte estricto: **sólo `DESC` A5 (`< 2026-10-01`)**. Cero `REP`, cero `HOLDOUT`
 6. **Espacio en disco:** esta máquina no tiene `E:\` (sólo `C:\`, `236,94 GB`). Se ejecutó limpieza segura aprobada por Nico de los grupos A y B + cachés de Chrome (protegiendo `HOLDOUT_SELLADO`, `worktree_cloud`, `JForex4\Strategies`, `NinjaTrader.sqlite` y perfil de Chrome; se salteó `OneDrive\...\db\minute` para evitar hidratación de nube): **`C:` pasó de `14,60 GB` a `40,06 GB` libres**.
 
 ## Qué sigue (orden sugerido)
-1. Completar la descarga en curso de Tanda 1 (`GBPUSD_PRUEBA` ya pasó en `32 s / 700.557` ticks, formato binario `>qddff` verificado en `2024-03-04.bin`; `EURUSD_1822 0,57 GB`, `GBPUSD_1822 0,68 GB`, `XAUUSD_1822 0,87 GB`; `C:` `35,47 GB` libres), empaquetar y subir `edgelab-forex-s1-20261230` y `edgelab-forex-ticks-20261230` (privados), y borrar `.bin` tras confirmar `ready`.
+1. Terminar la descarga en curso de Tanda 1 (control `+60 min`: `GBPUSD_PRUEBA` validado end-to-end en `tools/ticks_forex.py` con `0` `sin_datos`/`desordenados`/`puntas_invalidas`, `21,38 MB` `.bin` → `7,90 MB` `ticks` + `4,89 MB` `s1`; activos en paralelo `EURUSD_1822 0,79 GB` hasta `2019-01-06`, `GBPUSD_1822 0,97 GB`, `XAUUSD_1822 1,11 GB` hasta `2019-01-20`; `C:` `33,54 GB` libres; proyección `~13–14,5 GB` crudos / `~3,5–4 h` restantes). Al finalizar cada símbolo, empaquetar con `tools/ticks_forex.py`, subir privado a `edgelab-forex-s1-20261230` y `edgelab-forex-ticks-20261230`, y borrar `.bin` tras confirmar `ready`.
 2. Remedir `GOLD_REOPEN_SEC` y `Paso 2a` sobre `2018–2026-09` (`DESC`) apenas suban `XAUUSD/EURUSD/GBPUSD 2018–2022`.
 3. No bajar más pares **sólo** para binarias micro continuas (`M1..M6, M8` ya cerradas). Si se quiere probar `USDJPY SHORT_GOTOBI` en binarias reales, validar antes en vivo la cotización, payout real y regla de empates del broker a las `00:55:00 UTC` en días Gotobi (y comparar contra ejecutar `USDJPY/6J` lineal).
 4. Pendiente de Nico: unir PRs 239–243, boleta diaria, recálculo de Primas con 6 fondos, y decidir si abrir `TERMINAL`.
