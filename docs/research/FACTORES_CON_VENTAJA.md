@@ -2330,7 +2330,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (421)
+## NO_REPETIR (422)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2349,6 +2349,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: M1 Dukascopy 2016-2026-09 DESC
   - Siguiente: No repetir regresion OLS L=60d cross-asset FX vs commodities/bonos para trading diario
   - Evidencia: `docs/research/forex_cross_asset_y_rebal_eom_20261231/EXPLORACION.md`, `docs/research/forex_cross_asset_y_rebal_eom_20261231/RESULTADOS.json`
+- **Rupturas H4 Donchian (L=20) y H1 rango Londres 3h (07-10 UTC) en 13 pares FX filtradas por regimen macro causal t-1 (DXY_TREND, BOND_DIV USTBOND-BUND, VIX>=18, MACRO_2OF3)** (`F-FX-RUPTURAS-REGIMEN-MACRO-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2016-2026-09, 0 sobrevivientes): FX13_H4_DONCH NO_FILTER -6,91 pb (t -3,96); FX13_H1_LDN3H NO_FILTER -2,35 pb (t -5,96). Los filtros macro empeoraron el resultado: FX12_H4_DONCH REG_MACRO_2OF3 -11,85 pb (t_diff -2,15 vs INV -3,77 pb); FX12_H1_LDN3H REG_DXY_TREND -3,43 pb (t_diff -2,64 vs INV -1,23 pb). Mejor celda individual (130): t +0,78 (AUDUSD)
+  - Dónde: 13 pares FX + DXY/USTBOND/BUND/UKGILT M1 Dukascopy + VIX CBOE (2016-2026-09 DESC)
+  - Siguiente: No repetir rupturas H4 Donchian ni H1 Londres 3h filtradas por DXY/BOND/VIX en FX amplio; FX moderno revierte tras excesos y rupturas
+  - Evidencia: `docs/research/forex_rupturas_regimen_macro_20261231/IDEAS.md`, `docs/research/forex_rupturas_regimen_macro_20261231/EXPLORACION.md`, `docs/research/forex_rupturas_regimen_macro_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

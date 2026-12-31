@@ -100,9 +100,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Puntos 1 y 2 FX cerrados (EURJPY_GBPJPY DN L20_H10 PISTA_VIVA: WR 72%, +15.26 pb, t=+3.27; A2 OLS cerrado; B EOM signo correcto sin potencia); corriendo Punto 3 en Colab",
-  "sigue": "Cerrar Punto 3 (rupturas H1/H4 con regimen macro), luego correr Punto 4 (ordenes limite fill-through en ticks)",
-  "tras_factor": "F-FX-EOM-REBAL-EQUITY-DEBIL"
+  "que": "Punto 3 FX cerrado (NO_REPETIR: rupturas H4/H1 FX pierden -6.9/-2.4 pb y filtros macro empeoran -11.9/-3.4 pb); corriendo Punto 4 (ordenes limite fill-through en ticks reales) en Colab",
+  "sigue": "Cerrar Punto 4 y entregar sintesis final de las 4 lineas Forex Props",
+  "tras_factor": "F-FX-RUPTURAS-REGIMEN-MACRO-NO"
  },
  "mejoras": [
   {
@@ -276,6 +276,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Encontrada pista FX limpia dolar-neutral EURJPY vs GBPJPY (meseta L20/L60) con costo 2x +10.20 pb"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Confirmacion estructural de que FX moderno 2016-2026 revierte rupturas y excesos 20d"
   }
  ],
  "carpetas_de_lectura": [
