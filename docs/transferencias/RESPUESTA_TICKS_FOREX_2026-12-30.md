@@ -18,7 +18,7 @@ Rama: `gemini/ticks-forex-y-binarias-20261230`.
 ## 2. Alerta de disco (Regla 4 del pedido)
 - Esta máquina **no tiene unidad `E:\`** — sólo **`C:\`** (`236,94 GB` totales).
 - Antes de la limpieza aprobada por Nico, `C:` tenía `14,60–18,20 GB` libres (debajo del mínimo de `50 GB`). Tras borrar los grupos A y B aprobados + cachés de Chrome (protegiendo `HOLDOUT_SELLADO`, `worktree_cloud`, `JForex4\Strategies`, `NinjaTrader.sqlite` y perfil de Chrome; se salteó `OneDrive\...\db\minute` para evitar hidratación de nube), `C:` quedó en **`40,06 GB` libres**. Ver `RESPUESTA_ANTIGRAVITY_2026-12-30.md`.
-- **Implicación operativa:** con `40,06 GB` libres entran `GBPUSD_PRUEBA` y las 3 de Tanda 1 en paralelo (`~14–18 GB` crudos en `.bin`, ya iniciadas). Luego armar `s1_*.parquet` + `ticks_*.parquet`, subir a `edgelab-forex-s1-20261230` / `edgelab-forex-ticks-20261230` (privados) y borrar los `.bin` crudos antes de pasar a Tanda 2/3.
+- **Implicación operativa:** `GBPUSD_PRUEBA` ya terminó OK (`32 s`, `700.557` ticks; `2024-03-04.bin` verificado `>qddff`, `49.297` ticks). Las 3 descargas de Tanda 1 corren en paralelo (`EURUSD 0,57 GB`, `GBPUSD 0,68 GB`, `XAUUSD 0,87 GB`; `C:` `35,47 GB` libres al control de `+30 min`). Al terminar, armar `s1_*.parquet` + `ticks_*.parquet`, subir privado a `edgelab-forex-s1-20261230` / `edgelab-forex-ticks-20261230` y borrar `.bin` tras confirmar `ready`.
 
 ## 3. Estrategias JForex 4 preparadas (`C:\Users\nicoc\JForex4\Strategies\`)
 Todas derivadas de la plantilla verificada `HD_HOLDOUT_TICKS_7.java` (`onlyM1=false`, `writeBin=true`, `writeCsv=false`, `outDir = C:\EdgeLab\dukascopy_desarrollo`, corte `<= 2026-09-30`, sintaxis balanceada y sin `getTimeOfFirstCandle`):
@@ -30,5 +30,5 @@ Todas derivadas de la plantilla verificada `HD_HOLDOUT_TICKS_7.java` (`onlyM1=fa
 ## 4. Ya medido con los `8,7 GB` existentes (Paso 2a, 2b y 2c)
 Ver `docs/research/binarias_ticks_spot_20261230/EXPLORACION.md` y `RESULTADOS.json`:
 - **2a:** tabla completa de spread medio (pips y pb) y ticks/min por hora NY (`00..23`) para `EURUSD, GBPUSD, USDJPY, XAUUSD`.
-- **2b:** `YEN_PAGO` (`USDJPY 00:55:00 UTC`, `10,75` años `DESC`) con demora `0, 1, 5, 60 s` (Gotobi `h=300 s, lat=1 s`: bruto `+1,53 pb`, neto `+1,12 pb`, `t=+5,53`; `60 s` tarde cae `-43 %`). `GOLD_REOPEN_SEC` (`18:05 NY`) quedó salteado por un tope UTC (`78000`) y queda pendiente.
+- **2b:** `YEN_PAGO` (`USDJPY 00:55:00 UTC`, `10,75` años `DESC`) con demora `0, 1, 5, 60 s` (Gotobi `h=300 s, lat=1 s`: bruto `+1,53 pb`, neto `+1,12 pb`, `t=+5,53`; `60 s` tarde cae `-43 %`). `GOLD_REOPEN_SEC` (`18:05 NY → 02:00 NY`, `579` sesiones `DESC` `2022-07..2026-07`): spread `2,4–2,8 pb` come `60–900 s` (`-2,44` a `-4,46 pb`); en `TO_0200NY` `0,2 %/0,3 %` da `+3,80/+7,86 pb` (`t=+0,70/+0,96`), cambiando de signo entre meses pares/impares.
 - **2c:** binarias `5..300 s` en `5` decimales (empates bajaron de `57–77 %` CME a `17–19 %` en `5 s` y `2–4 %` en `30–60 s`). Todas las continuas mueren en `EUR/GBP/XAU` o bajo `0,25 × spread` en `USDJPY`; sólo `M7_TOKYO_FIX SHORT_GOTOBI` pasa todos los filtros (`h=300 s`, `lat=1 s`: `65,45 %`, `EV_ref=+24,14 %`, `t=+5,66`).

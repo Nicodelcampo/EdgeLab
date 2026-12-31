@@ -59,7 +59,25 @@ De `514` celdas en `lat = 1 s`, **`16`** pasan `t_refund >= 2,5` y signo positiv
 | `NON_GOTOBI` | `→ 07:00 UTC` | `1 s` | 1.161 | `+0,18` | `+0,26` | `0,35` | `-0,17` | `-0,25` | `48,62 %` | `-0,32 / +0,11` |
 
 - **Hallazgo de ejecución clave:** entrar **`60 s` tarde** en `YEN_PAGO` Gotobi (`h=300 s`) reduce el retorno neto de `+1,12 pb` a `+0,64 pb` (`-43 %`), y en `h=300 s` binario el WR baja de `67,49 %` (`0 s`) → `65,45 %` (`1 s`) → `61,99 %` (`5 s`) → `61,45 %` (`60 s`).
-- **Pendiente técnico:** `GOLD_REOPEN_SEC` (`18:05 NY`) no se calculó en esta corrida porque el filtro `sec_1805 < 78000` (`21:40 UTC`) descartó `22:05/23:05 UTC`.
+
+## 3b. Paso 2b — `GOLD_REOPEN_SEC` (`XAUUSD 18:05 NY → 02:00 NY`, `2022-07..2026-07` `DESC`)
+
+Corregido el cruce de medianoche UTC (`18:05 NY = 22:05/23:05 UTC`) e incluidos los domingos (`114` domingos + `465` lun–jue = `579` sesiones con referencia válida sobre `583` `DESC`; `214` disparos en `0,2 %`, `128` en `0,3 %`, Colab CPU `194,0 s`, `0,02 CU`):
+
+| Umbral | Horizonte | `lat` | `n` | Bruto (pb) | Spread RT (pb) | Neto (pb) | `t` neto | WR binaria | `EV_ref` (`t`) | `pares / impares` (pb) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `0,2 %` | `60 s` | `1 s` | 212 | `-0,10` | `2,61` | **`-2,71`** | `-4,49` | `55,66 %` | `+5,76 %` (`+0,89`) | `-3,23 / -2,31` |
+| `0,2 %` | `300 s` | `1 s` | 213 | `+0,13` | `2,57` | **`-2,44`** | `-2,53` | `57,75 %` | `+9,72 %` (`+1,51`) | `-4,22 / -1,01` |
+| `0,2 %` | `900 s` | `1 s` | 214 | `+0,07` | `2,52` | `-2,45` | `-1,48` | `58,41 %` | `+10,98 %` (`+1,71`) | `-5,07 / -0,32` |
+| `0,2 %` | `3600 s` | `1 s` | 214 | `+3,06` | `2,42` | `+0,64` | `+0,28` | `57,01 %` | `+8,32 %` (`+1,29`) | `-2,66 / +3,32` |
+| `0,2 %` | `3600 s` | `60 s` | 212 | `+3,64` | `2,33` | `+1,30` | `+0,56` | `59,43 %` | `+12,93 %` (`+2,01`) | `-1,75 / +3,74` |
+| `0,2 %` | `→ 02:00 NY` | `1 s` | 214 | `+6,07` | `2,26` | `+3,80` | `+0,70` | `54,21 %` | `+2,99 %` (`+0,46`) | **`-9,57 / +14,68`** |
+| `0,3 %` | `300 s` | `1 s` | 128 | `-0,54` | `2,82` | **`-3,36`** | `-2,74` | `53,13 %` | `+0,94 %` (`+0,11`) | `-4,92 / -1,93` |
+| `0,3 %` | `900 s` | `1 s` | 128 | `-1,74` | `2,73` | `-4,46` | `-1,93` | `53,91 %` | `+2,42 %` (`+0,29`) | `-7,14 / -2,02` |
+| `0,3 %` | `3600 s` | `1 s` | 128 | `+0,82` | `2,59` | `-1,78` | `-0,47` | `58,59 %` | `+11,33 %` (`+1,36`) | `-4,54 / +0,74` |
+| `0,3 %` | `→ 02:00 NY` | `1 s` | 128 | `+10,28` | `2,42` | `+7,86` | `+0,96` | `54,69 %` | `+3,91 %` (`+0,47`) | **`-6,62 / +21,04`** |
+
+- **Lectura limpia:** en horizontes cortos (`60–900 s`), el spread de reapertura (`2,4–2,8 pb`) come todo el movimiento. Hasta `02:00 NY`, la señal lineal es muy ruidosa (`t = +0,70` / `+0,96`) y se **da vuelta entre meses pares e impares** (`-9,57 / +14,68 pb` en `0,2 %`; `-6,62 / +21,04 pb` en `0,3 %`), consistente con que `METALES_03` haya perdido afuera (`-0,013`). En binarias `90 %` ninguna celda alcanza `t >= 2,5` (la más alta es `0,2 % h=3600 s lat=60 s`: `t = +2,01`); se podrá remedir en `8,75` años `DESC` cuando termine `XAUUSD_1822`.
 
 ## 4. Paso 2a — Perfil horario empírico (spread medio y ticks/min, hora NY)
 
@@ -75,4 +93,4 @@ Resumen de ventanas (tabla completa de las 24 horas en `RESULTADOS.json`):
 ## 5. Qué queda cerrado y qué sigue
 - **Cerrado (`NO_REPETIR`):** binarias micro continuas (`5–300 s`) sobre `EURUSD, GBPUSD, XAUUSD` y lead-lag `EU->GBP/JPY` con `lat >= 1 s`; en `USDJPY` las continuas (`M1, M2, M4, M6, M8`) no sobreviven a `0,25 × spread` de sombra adversa.
 - **Hallazgo real (`PISTA_VIVA`, ya conocido en `YEN_PAGO` pero refinado al segundo):** **`USDJPY SHORT_GOTOBI` a las `00:55:00 UTC` (`09:55 JST`)** con expiración de `5 a 60 min` (`h=300s`: `65,45 %`, `t=+5,66`). No gastar `REP`/`HOLDOUT` de `YEN_PAGO` (ya leídos); para binarias reales, validar únicamente **en vivo con cotización, payout real y regla de empates del broker elegido** a `00:55:00 UTC` en días Gotobi (y comparar contra ejecutar spot/futuro `USDJPY/6J` sin riesgo de contraparte B-book).
-- **Pendiente menor:** correr `GOLD_REOPEN_SEC` (`18:05 NY`) corrigiendo el tope UTC `78000`.
+- **Pendiente menor:** remedir `GOLD_REOPEN_SEC` sobre `2018–2026-09` (`8,75` años `DESC`) cuando termine la descarga y subida privada de `XAUUSD_1822`.
