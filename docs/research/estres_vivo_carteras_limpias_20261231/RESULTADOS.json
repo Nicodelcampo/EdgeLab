@@ -1,0 +1,568 @@
+{
+  "generado_utc": "2026-12-31T19:59:39.067322+00:00",
+  "particion": "SOLO DESC A5 (2018-01-01..2026-09-30, < 2026-10-01); CERO REP, CERO HOLDOUT",
+  "dias_desc": 1306,
+  "meses_desc": 60,
+  "excluidas_por_auditoria": [
+    "YEN_PAGO (NO_REPETIR, F-YEN-PAGO-HOLDOUT-CASI-NADA)",
+    "METALES_03 (-0,013 R afuera)"
+  ],
+  "planes_prop_disponibles": [
+    "HYRO_DOS_PASOS",
+    "HYRO_UN_PASO",
+    "HYRO_CORE",
+    "FTMO_DOS_PASOS",
+    "FTMO_SWING_PAISES",
+    "FTMO_UN_PASO",
+    "PHIDIAS_PREMIUM_100K",
+    "PHIDIAS_PREMIUM_50K",
+    "TTP_FLEX_DIA_100K",
+    "TTP_FLEX_DIA_25K",
+    "TRADING_PIT_ACCIONES_50K",
+    "FUNDEDNEXT_DOS_PASOS",
+    "THE5ERS_HIGH_STAKES_100K",
+    "FUNDEDNEXT_STELLAR_2STEP_100K"
+  ],
+  "resumen_patas_desc_2018_2026": {
+    "ORB_NQ": {
+      "ops_desc_2018_2026": 749,
+      "dias_activos": 594,
+      "ops_mes": 12.48,
+      "r_neto_medio_dia_op": 0.1659,
+      "r_suma": 98.57
+    },
+    "RUPTURA_PREVIA": {
+      "ops_desc_2018_2026": 430,
+      "dias_activos": 430,
+      "ops_mes": 7.17,
+      "r_neto_medio_dia_op": 0.3249,
+      "r_suma": 139.7
+    },
+    "ORO_MADRUGADA": {
+      "ops_desc_2018_2026": 275,
+      "dias_activos": 275,
+      "ops_mes": 4.58,
+      "r_neto_medio_dia_op": 0.1266,
+      "r_suma": 34.8
+    },
+    "BCE_SIGUE": {
+      "ops_desc_2018_2026": 34,
+      "dias_activos": 28,
+      "ops_mes": 0.57,
+      "r_neto_medio_dia_op": 0.3552,
+      "r_suma": 9.94
+    },
+    "PRIMA_QQQ": {
+      "ops_desc_2018_2026": 1041,
+      "dias_activos": 263,
+      "ops_mes": 17.35,
+      "r_neto_medio_dia_op": 0.4844,
+      "r_suma": 127.39
+    },
+    "NOCHE_ARRIBA_CON_MIEDO": {
+      "ops_desc_2018_2026": 106,
+      "dias_activos": 51,
+      "ops_mes": 1.77,
+      "r_neto_medio_dia_op": 1.0389,
+      "r_suma": 52.99
+    },
+    "NOCHE_ARRIBA": {
+      "ops_desc_2018_2026": 176,
+      "dias_activos": 99,
+      "ops_mes": 2.93,
+      "r_neto_medio_dia_op": 0.6188,
+      "r_suma": 61.26
+    },
+    "PANICO": {
+      "ops_desc_2018_2026": 299,
+      "dias_activos": 99,
+      "ops_mes": 4.98,
+      "r_neto_medio_dia_op": 0.728,
+      "r_suma": 72.08
+    },
+    "SKEW25": {
+      "ops_desc_2018_2026": 617,
+      "dias_activos": 160,
+      "ops_mes": 10.28,
+      "r_neto_medio_dia_op": 0.2322,
+      "r_suma": 37.15
+    },
+    "IBS_CON_MIEDO": {
+      "ops_desc_2018_2026": 190,
+      "dias_activos": 67,
+      "ops_mes": 3.17,
+      "r_neto_medio_dia_op": 0.3297,
+      "r_suma": 22.09
+    },
+    "SIGUE_FED": {
+      "ops_desc_2018_2026": 166,
+      "dias_activos": 35,
+      "ops_mes": 2.77,
+      "r_neto_medio_dia_op": 0.2118,
+      "r_suma": 7.41
+    },
+    "TESOROS_FIN_MES": {
+      "ops_desc_2018_2026": 64,
+      "dias_activos": 33,
+      "ops_mes": 1.07,
+      "r_neto_medio_dia_op": 0.3676,
+      "r_suma": 12.13
+    }
+  },
+  "estres_vivo_prop": {
+    "PROP_PROPIAS_NQ": {
+      "plan": "FTMO_DOS_PASOS",
+      "riesgo_1R_pct": 0.005,
+      "ops_mes_total": 19.65,
+      "dias_activos_pct": 48.5,
+      "sharpe_1x": 1.694,
+      "es_guia": true,
+      "escala_aplicada": 1.0,
+      "peor_lo_base": -0.0141,
+      "peor_lo_shock_x2": -0.0283,
+      "limite_dia_prop": 0.05,
+      "factor_tamano_seguro_x2": 1.0,
+      "dll_broker_sugerido": 0.035,
+      "veredicto_estres": "FRAGIL_A_SLIPPAGE",
+      "nota_estres": "Sensible a fricción extra de ejecución: vigilar spreads, blackout de noticias y demoras antes de escalar.",
+      "escenarios": {
+        "BASE_05X": {
+          "neto12": 1852,
+          "neto24": 8952,
+          "p_retiro12": 0.358,
+          "p_una12": 0.343,
+          "p_pos24": 0.736,
+          "evals24": 1.56,
+          "retiros24": 4.65,
+          "meses_primer_retiro": 12.2
+        },
+        "SLIP_NOTICIA_X2": {
+          "neto12": 637,
+          "neto24": 4311,
+          "p_retiro12": 0.233,
+          "p_una12": 0.211,
+          "p_pos24": 0.534,
+          "evals24": 2.06,
+          "retiros24": 2.58,
+          "meses_primer_retiro": 13.2
+        },
+        "SLIP_Y_LATENCIA": {
+          "neto12": -780,
+          "neto24": -534,
+          "p_retiro12": 0.069,
+          "p_una12": 0.058,
+          "p_pos24": 0.18,
+          "evals24": 3.0,
+          "retiros24": 0.58,
+          "meses_primer_retiro": 14.4
+        },
+        "GAP_EXTREMO_X3_DECAIMIENTO": {
+          "neto12": -1063,
+          "neto24": -1350,
+          "p_retiro12": 0.046,
+          "p_una12": 0.034,
+          "p_pos24": 0.109,
+          "evals24": 3.5,
+          "retiros24": 0.33,
+          "meses_primer_retiro": 14.0
+        }
+      }
+    },
+    "PROP_B2_LIMPIA": {
+      "plan": "FTMO_DOS_PASOS",
+      "riesgo_1R_pct": 0.005,
+      "ops_mes_total": 24.8,
+      "dias_activos_pct": 59.3,
+      "sharpe_1x": 1.954,
+      "es_guia": true,
+      "escala_aplicada": 1.0,
+      "peor_lo_base": -0.0187,
+      "peor_lo_shock_x2": -0.0373,
+      "limite_dia_prop": 0.05,
+      "factor_tamano_seguro_x2": 1.0,
+      "dll_broker_sugerido": 0.035,
+      "veredicto_estres": "FRAGIL_A_SLIPPAGE",
+      "nota_estres": "Sensible a fricción extra de ejecución: vigilar spreads, blackout de noticias y demoras antes de escalar.",
+      "escenarios": {
+        "BASE_05X": {
+          "neto12": 2972,
+          "neto24": 11932,
+          "p_retiro12": 0.445,
+          "p_una12": 0.421,
+          "p_pos24": 0.81,
+          "evals24": 1.66,
+          "retiros24": 6.0,
+          "meses_primer_retiro": 11.1
+        },
+        "SLIP_NOTICIA_X2": {
+          "neto12": 1425,
+          "neto24": 6514,
+          "p_retiro12": 0.32,
+          "p_una12": 0.28,
+          "p_pos24": 0.646,
+          "evals24": 2.23,
+          "retiros24": 3.61,
+          "meses_primer_retiro": 12.3
+        },
+        "SLIP_Y_LATENCIA": {
+          "neto12": -468,
+          "neto24": 368,
+          "p_retiro12": 0.122,
+          "p_una12": 0.097,
+          "p_pos24": 0.273,
+          "evals24": 3.15,
+          "retiros24": 1.03,
+          "meses_primer_retiro": 13.9
+        },
+        "GAP_EXTREMO_X3_DECAIMIENTO": {
+          "neto12": -968,
+          "neto24": -1067,
+          "p_retiro12": 0.086,
+          "p_una12": 0.059,
+          "p_pos24": 0.175,
+          "evals24": 4.08,
+          "retiros24": 0.6,
+          "meses_primer_retiro": 13.5
+        }
+      }
+    },
+    "ORO_MADRUGADA_SOLA": {
+      "plan": "FTMO_DOS_PASOS",
+      "riesgo_1R_pct": 0.005,
+      "ops_mes_total": 4.58,
+      "dias_activos_pct": 21.1,
+      "sharpe_1x": 1.052,
+      "es_guia": true,
+      "escala_aplicada": 1.0,
+      "peor_lo_base": -0.0055,
+      "peor_lo_shock_x2": -0.0111,
+      "limite_dia_prop": 0.05,
+      "factor_tamano_seguro_x2": 1.0,
+      "dll_broker_sugerido": 0.035,
+      "veredicto_estres": "ROBUSTA_A_COLAS",
+      "nota_estres": "Soporta choques 2× y fricción extra manteniendo control; conservar DLL interno 30% adentro del límite prop.",
+      "escenarios": {
+        "BASE_05X": {
+          "neto12": -580,
+          "neto24": -573,
+          "p_retiro12": 0.0,
+          "p_una12": 0.0,
+          "p_pos24": 0.003,
+          "evals24": 1.0,
+          "retiros24": 0.01,
+          "meses_primer_retiro": 21.6
+        },
+        "SLIP_NOTICIA_X2": {
+          "neto12": -591,
+          "neto24": -642,
+          "p_retiro12": 0.0,
+          "p_una12": 0.0,
+          "p_pos24": 0.001,
+          "evals24": 1.11,
+          "retiros24": 0.0,
+          "meses_primer_retiro": 22.5
+        },
+        "SLIP_Y_LATENCIA": {
+          "neto12": -687,
+          "neto24": -1043,
+          "p_retiro12": 0.0,
+          "p_una12": 0.0,
+          "p_pos24": 0.0,
+          "evals24": 1.8,
+          "retiros24": 0.0,
+          "meses_primer_retiro": null
+        },
+        "GAP_EXTREMO_X3_DECAIMIENTO": {
+          "neto12": -720,
+          "neto24": -1097,
+          "p_retiro12": 0.0,
+          "p_una12": 0.0,
+          "p_pos24": 0.0,
+          "evals24": 1.89,
+          "retiros24": 0.0,
+          "meses_primer_retiro": null
+        }
+      }
+    },
+    "PRIMA_QQQ_SOLA": {
+      "plan": "FTMO_DOS_PASOS",
+      "riesgo_1R_pct": 0.005,
+      "ops_mes_total": 17.35,
+      "dias_activos_pct": 20.1,
+      "sharpe_1x": 0.859,
+      "es_guia": true,
+      "escala_aplicada": 1.0,
+      "peor_lo_base": -0.0881,
+      "peor_lo_shock_x2": -0.1762,
+      "limite_dia_prop": 0.05,
+      "factor_tamano_seguro_x2": 0.227,
+      "dll_broker_sugerido": 0.035,
+      "veredicto_estres": "VULNERABLE_A_BREACH_NOTICIA",
+      "nota_estres": "Un choque 2× en stop cruza el límite diario prop: reducir tamaño, usar Stop-Market en servidor y DLL interno.",
+      "escenarios": {
+        "BASE_05X": {
+          "neto12": 799,
+          "neto24": 5038,
+          "p_retiro12": 0.26,
+          "p_una12": 0.208,
+          "p_pos24": 0.558,
+          "evals24": 2.68,
+          "retiros24": 2.81,
+          "meses_primer_retiro": 13.0
+        },
+        "SLIP_NOTICIA_X2": {
+          "neto12": -2144,
+          "neto24": -2599,
+          "p_retiro12": 0.199,
+          "p_una12": 0.062,
+          "p_pos24": 0.236,
+          "evals24": 10.37,
+          "retiros24": 1.38,
+          "meses_primer_retiro": 12.8
+        },
+        "SLIP_Y_LATENCIA": {
+          "neto12": -2934,
+          "neto24": -4872,
+          "p_retiro12": 0.083,
+          "p_una12": 0.026,
+          "p_pos24": 0.095,
+          "evals24": 10.53,
+          "retiros24": 0.5,
+          "meses_primer_retiro": 13.9
+        },
+        "GAP_EXTREMO_X3_DECAIMIENTO": {
+          "neto12": -1743,
+          "neto24": -2474,
+          "p_retiro12": 0.092,
+          "p_una12": 0.037,
+          "p_pos24": 0.141,
+          "evals24": 6.65,
+          "retiros24": 0.59,
+          "meses_primer_retiro": 13.8
+        }
+      }
+    }
+  },
+  "estres_capital_propio_100k": {
+    "SWING_100K_EQUITY_APILADA_15PCT_SIN_TOPE": {
+      "descripcion": "5 patas × 4 índices sin techo ni escalado de vol (expone sobre-apalancamiento)",
+      "vol_anual_pct": 79.6,
+      "sharpe_1x": 1.133,
+      "es_guia": true,
+      "capital": 100000,
+      "escala_aplicada": 1.0,
+      "shock_cisne_pct": 0.15,
+      "perdida_cisne_usd": 15000,
+      "peor_dia_base_pct": -0.3151,
+      "peor_dia_gap_x25_pct": -0.7893,
+      "factor_tamano_max_dd20": 0.2,
+      "freno_mitad_usd": 10000,
+      "freno_pausa_usd": 18000,
+      "veredicto_propio": "REVISAR_COLA_Y_PESOS",
+      "nota_propio": "DD p95 bajo gaps > 30%: reducir exposición neta equity, sumar no-correlación y sostener SGOV/Excess Liquidity >= 60%.",
+      "escenarios": {
+        "BASE_05X": {
+          "capital_final_mediano": 140504,
+          "neto24_medio_usd": 113107,
+          "max_dd_mediano_pct": 0.5983,
+          "max_dd_p95_pct": 0.8596,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 0.999,
+          "p_positivo_24m": 0.622
+        },
+        "GAP_OVER_X25": {
+          "capital_final_mediano": 4108,
+          "neto24_medio_usd": -84141,
+          "max_dd_mediano_pct": 0.9764,
+          "max_dd_p95_pct": 0.9994,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 1.0,
+          "p_positivo_24m": 0.028
+        },
+        "CORRELACION_Y_DECAIMIENTO": {
+          "capital_final_mediano": 1886,
+          "neto24_medio_usd": -91092,
+          "max_dd_mediano_pct": 0.9876,
+          "max_dd_p95_pct": 0.9998,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 1.0,
+          "p_positivo_24m": 0.011
+        },
+        "CISNE_NEGRO_UNICO": {
+          "capital_final_mediano": 123561,
+          "neto24_medio_usd": 93373,
+          "max_dd_mediano_pct": 0.6197,
+          "max_dd_p95_pct": 0.8723,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 1.0,
+          "p_positivo_24m": 0.586
+        }
+      }
+    },
+    "SWING_100K_EQUITY_TOPE_1X_VOL10": {
+      "descripcion": "Mismas 5 patas con tope diario 1,0x factor y escaladas a vol 10% anual",
+      "vol_anual_pct": 10.0,
+      "sharpe_1x": 0.904,
+      "es_guia": true,
+      "capital": 100000,
+      "escala_aplicada": 0.2359,
+      "shock_cisne_pct": 0.15,
+      "perdida_cisne_usd": 15000,
+      "peor_dia_base_pct": -0.0444,
+      "peor_dia_gap_x25_pct": -0.1112,
+      "factor_tamano_max_dd20": 0.376,
+      "freno_mitad_usd": 10000,
+      "freno_pausa_usd": 18000,
+      "veredicto_propio": "REVISAR_COLA_Y_PESOS",
+      "nota_propio": "DD p95 bajo gaps > 30%: reducir exposición neta equity, sumar no-correlación y sostener SGOV/Excess Liquidity >= 60%.",
+      "escenarios": {
+        "BASE_05X": {
+          "capital_final_mediano": 108083,
+          "neto24_medio_usd": 8849,
+          "max_dd_mediano_pct": 0.1185,
+          "max_dd_p95_pct": 0.2292,
+          "p_dd_gt_15": 0.278,
+          "p_dd_gt_25": 0.032,
+          "p_positivo_24m": 0.714
+        },
+        "GAP_OVER_X25": {
+          "capital_final_mediano": 74149,
+          "neto24_medio_usd": -24731,
+          "max_dd_mediano_pct": 0.3233,
+          "max_dd_p95_pct": 0.5314,
+          "p_dd_gt_15": 0.929,
+          "p_dd_gt_25": 0.713,
+          "p_positivo_24m": 0.076
+        },
+        "CORRELACION_Y_DECAIMIENTO": {
+          "capital_final_mediano": 67709,
+          "neto24_medio_usd": -31309,
+          "max_dd_mediano_pct": 0.3743,
+          "max_dd_p95_pct": 0.578,
+          "p_dd_gt_15": 0.967,
+          "p_dd_gt_25": 0.817,
+          "p_positivo_24m": 0.029
+        },
+        "CISNE_NEGRO_UNICO": {
+          "capital_final_mediano": 92416,
+          "neto24_medio_usd": -6805,
+          "max_dd_mediano_pct": 0.2201,
+          "max_dd_p95_pct": 0.3352,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 0.31,
+          "p_positivo_24m": 0.285
+        }
+      }
+    },
+    "SWING_100K_DIVERSIFICADA_LIMPIA_VOL10": {
+      "descripcion": "Equity tope 1x (0,70x) + ORO_MADRUGADA/SIGUE_FED/TESOROS_FIN_MES (0,60x) a vol 10% anual",
+      "vol_anual_pct": 10.0,
+      "sharpe_1x": 1.125,
+      "es_guia": true,
+      "capital": 100000,
+      "escala_aplicada": 0.3195,
+      "shock_cisne_pct": 0.15,
+      "perdida_cisne_usd": 15000,
+      "peor_dia_base_pct": -0.0421,
+      "peor_dia_gap_x25_pct": -0.1055,
+      "factor_tamano_max_dd20": 0.397,
+      "freno_mitad_usd": 10000,
+      "freno_pausa_usd": 18000,
+      "veredicto_propio": "REVISAR_COLA_Y_PESOS",
+      "nota_propio": "DD p95 bajo gaps > 30%: reducir exposición neta equity, sumar no-correlación y sostener SGOV/Excess Liquidity >= 60%.",
+      "escenarios": {
+        "BASE_05X": {
+          "capital_final_mediano": 110451,
+          "neto24_medio_usd": 11388,
+          "max_dd_mediano_pct": 0.1151,
+          "max_dd_p95_pct": 0.2178,
+          "p_dd_gt_15": 0.247,
+          "p_dd_gt_25": 0.021,
+          "p_positivo_24m": 0.766
+        },
+        "GAP_OVER_X25": {
+          "capital_final_mediano": 76704,
+          "neto24_medio_usd": -22270,
+          "max_dd_mediano_pct": 0.3071,
+          "max_dd_p95_pct": 0.5033,
+          "p_dd_gt_15": 0.923,
+          "p_dd_gt_25": 0.678,
+          "p_positivo_24m": 0.095
+        },
+        "CORRELACION_Y_DECAIMIENTO": {
+          "capital_final_mediano": 69446,
+          "neto24_medio_usd": -29477,
+          "max_dd_mediano_pct": 0.3619,
+          "max_dd_p95_pct": 0.5635,
+          "p_dd_gt_15": 0.967,
+          "p_dd_gt_25": 0.799,
+          "p_positivo_24m": 0.041
+        },
+        "CISNE_NEGRO_UNICO": {
+          "capital_final_mediano": 94386,
+          "neto24_medio_usd": -4811,
+          "max_dd_mediano_pct": 0.216,
+          "max_dd_p95_pct": 0.3205,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 0.275,
+          "p_positivo_24m": 0.341
+        }
+      }
+    },
+    "SWING_100K_DIVERSIFICADA_LIMPIA_VOL08": {
+      "descripcion": "Misma cartera diversificada limpia a vol conservadora 8% anual",
+      "vol_anual_pct": 8.0,
+      "sharpe_1x": 1.125,
+      "es_guia": true,
+      "capital": 100000,
+      "escala_aplicada": 0.2556,
+      "shock_cisne_pct": 0.15,
+      "perdida_cisne_usd": 15000,
+      "peor_dia_base_pct": -0.0337,
+      "peor_dia_gap_x25_pct": -0.0844,
+      "factor_tamano_max_dd20": 0.47,
+      "freno_mitad_usd": 10000,
+      "freno_pausa_usd": 18000,
+      "veredicto_propio": "REVISAR_COLA_Y_PESOS",
+      "nota_propio": "DD p95 bajo gaps > 30%: reducir exposición neta equity, sumar no-correlación y sostener SGOV/Excess Liquidity >= 60%.",
+      "escenarios": {
+        "BASE_05X": {
+          "capital_final_mediano": 108461,
+          "neto24_medio_usd": 9021,
+          "max_dd_mediano_pct": 0.0927,
+          "max_dd_p95_pct": 0.1773,
+          "p_dd_gt_15": 0.117,
+          "p_dd_gt_25": 0.004,
+          "p_positivo_24m": 0.77
+        },
+        "GAP_OVER_X25": {
+          "capital_final_mediano": 81154,
+          "neto24_medio_usd": -18256,
+          "max_dd_mediano_pct": 0.2521,
+          "max_dd_p95_pct": 0.4255,
+          "p_dd_gt_15": 0.849,
+          "p_dd_gt_25": 0.509,
+          "p_positivo_24m": 0.098
+        },
+        "CORRELACION_Y_DECAIMIENTO": {
+          "capital_final_mediano": 75007,
+          "neto24_medio_usd": -24397,
+          "max_dd_mediano_pct": 0.2995,
+          "max_dd_p95_pct": 0.4822,
+          "p_dd_gt_15": 0.92,
+          "p_dd_gt_25": 0.668,
+          "p_positivo_24m": 0.043
+        },
+        "CISNE_NEGRO_UNICO": {
+          "capital_final_mediano": 92548,
+          "neto24_medio_usd": -6934,
+          "max_dd_mediano_pct": 0.2026,
+          "max_dd_p95_pct": 0.2888,
+          "p_dd_gt_15": 1.0,
+          "p_dd_gt_25": 0.172,
+          "p_positivo_24m": 0.242
+        }
+      }
+    }
+  }
+}

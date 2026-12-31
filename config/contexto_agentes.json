@@ -105,9 +105,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerradas Prioridades 1A/1B (spreads CFD reales, STOP_RZ=0,40U, boletas y split 2 cuentas Lucid 50K), 2 (settlement CME causal 0/66), 3 (WMR_1600UK EOM HOLDOUT A5), 4 (L2 ES QA tecnico sin PnL, 64 sesiones limpias, DeepLOB vs compuertas livianas) y marco de riesgos no considerados (props +  capital propio swing)",
-  "sigue": "Confirmar limpieza local JForex EURGBP/GBPJPY (~15-20 GB); aplicar boletas 1A/1B con --estres-vivo y 100K swing con --estres-propio; decidir si abrir L2 DESC para compuertas livianas de spread/profundidad/OBI (research_allowed sigue false)",
-  "tras_factor": "F-RIESGOS-VIVO-ESTRES-EJECUCION"
+  "que": "Prioridades 1, 2 y 3 completadas: guarda encaje en todo PREREGISTRO*.md, carteras 1A/1B depuradas (sin YEN_PAGO ni METALES_03) con estres vivo real, y binarias alta frecuencia (17,5 ops/m M2_WMR_DAILY_PREFIX 5/5 pares WR 62,6% t_cl=+7,31 vs placebo 50,6%)",
+  "sigue": "Verificar payout >=80% en vivo a 16:01->16:06 UK para M2_WMR_DAILY_PREFIX antes de pedir REP (con linea Encaje:); confirmar limpieza local JForex EURGBP/GBPJPY (~15-20 GB); decidir si abrir L2 DESC para compuertas livianas",
+  "tras_factor": "F-BINARIAS-ALTA-FREC-FLUJOS-TICKS"
  },
  "mejoras": [
   {
@@ -289,6 +289,10 @@
   {
    "fecha": "2026-12-31",
    "que": "docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md + cuenta.estres_ejecucion (--estres-vivo) + cuenta.estres_capital_propio (--estres-propio --capital 100000) con pruebas en tests/propfirm/test_cuenta.py e integracion en AGENTS/CLAUDE/GEMINI.md"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "edgelab/research/encaje.py (errores_preregistro_archivo y auditar_preregistros_desde) con regresion WMR_1600UK EOM en tests/test_encaje.py + auditoria de estres real sobre carteras limpias DESC"
   }
  ],
  "carpetas_de_lectura": [

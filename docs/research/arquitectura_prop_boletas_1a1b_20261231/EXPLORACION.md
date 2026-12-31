@@ -116,3 +116,12 @@ El stop de seguridad `0,40 × U_20d` recorta el peor `MAE` de **`R` en `64 %`** 
 | **`CTA1` — `TRZ_SAFE`** | `T + R(0,40 U) + Z(0,40 U)` | `1 MNQ` c/u | `-$1 185` | **`+$2 333`** (`P12 74,9 %`) | `+$7 795` (`P12 97,9 %`) |
 | **`CTA2` — `B2_FUTUROS_RTH`** | `ORB_NQ + RUPTURA_PREVIA + ORO_MADRUGADA + BCE_SIGUE` | `1 MNQ` (`ORB`/`RUP`), `1 MGC`, `1 M6E` | `-$2 167` | **`+$535`** (`P12 44,2 %`) | `+$2 805` (`P12 79,3 %`) |
 | **Total 2 cuentas separadas** | `CTA1 + CTA2` *(no mezclar en 1 cuenta)* | — | Independiente por cuenta | **`+$2 868`** (`neto24 +$6 730`) | `+$10 600` |
+
+---
+
+## 6. Adenda de depuración post-auditoría (`2026-12-31`)
+
+Tras cruzar las patas usadas en `1A/1B` contra el estado real fuera de muestra (`REP + HOLDOUT`) en `FACTORES.jsonl` y [PANORAMA.md](../../PANORAMA.md):
+- **`YEN_PAGO` queda REMOVIDA de las recomendaciones operativas** (`F-YEN-PAGO-HOLDOUT-CASI-NADA`, **`NO_REPETIR`**: `HOLDOUT +0,030 R`, `p = 0,30`, desde 2020 `+0,009 R`). La variante `FN25K_HIBRIDA_TRZ_ORO_YEN` pasa a operarse **sólo como `TRZ_SAFE + ORO_MADRUGADA`** (sin `USDJPY` `YEN_PAGO`).
+- **`METALES_03` queda REMOVIDA de las recomendaciones operativas** (`-0,013 R` afuera y spread real Dukascopy `1,85 bp`, `p90 = 2,75 bp`). La canasta limpia **`B2` (`PROP_B2_LIMPIA`)** queda compuesta **únicamente por `ORB_NQ + RUPTURA_PREVIA + ORO_MADRUGADA + BCE_SIGUE`** (`ORO_MADRUGADA` conserva margen fino `+0,028 R` afuera).
+- El estrés cuantitativo de brecha backtest→vivo (`--estres-vivo` y `--estres-propio --capital 100000`) sobre estas carteras **ya depuradas** se registra en [estres_vivo_carteras_limpias_20261231/EXPLORACION.md](../estres_vivo_carteras_limpias_20261231/EXPLORACION.md).

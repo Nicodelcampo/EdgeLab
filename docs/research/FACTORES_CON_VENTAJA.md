@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (142)
+## PISTA_VIVA (143)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: GBPUSD y EURUSD ticks/s1 Dukascopy DESC (2018-2026-07)
   - Siguiente: Refinamiento descriptivo (multiplicidad en offsets 16:01 FADE_PREFIX_15M); verificar payout real de Quotex/IQ/PO en cuenta real y pedir permiso si se decide lectura unica de REP
   - Evidencia: `docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md`, `docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADOS.json`
+- **Tres mecanismos institucionales de alta frecuencia (>=4 ops/mes) en ticks/s1 reales de 6 pares FX (incluyendo Tanda 2 GBPJPY y EURGBP): Gotobi 00:55 UTC, WMR diario 16:00 UK condicionado a pre-fix >p75 causal, y NY10 option cut** (`F-BINARIAS-ALTA-FREC-FLUJOS-TICKS`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-10, 10k perms max_null agrupadas por dia, K=144, q95=3,386, q99=3,878, 22 sobrevivientes): (1) M2_WMR_DAILY_PREFIX FADE L60 H300 (16:01->16:06 UK, 17,5 ops/m, 5/5 pares pos): BASKET n=1.312 WR 62,6%, EV80 +13,2%, EV90 +19,4% (t_cl=+7,31, p_max=0,0001; USDJPY 66,0% t=+5,68, EURUSD 64,2% t=+4,44, EURGBP 62,4% t=+2,43, GBPJPY 60,8% t=+1,86, GBPUSD 57,9% t=+2,03) vs WEAK <=p75 53,2% (+1,6%) y placebo 14:00 UK 50,6% (-3,5%, t=-0,93); spot neto +0,47 bp raw -> solo binarias 5m. (2) M1_GOTOBI_CRUCES L1 H300 (9,9 ops/m, 3/3 JPY pos): BASKET n=744 WR 64,1%, EV90 +22,4% (t_cl=+5,51) vs NO-Gotobi 50,4% (-3,4%); en H1800 spot +2,08 bp raw / +1,62 bp $5L / +1,08 bp cons (USDJPY +1,53, EURJPY +0,58). (3) M3_NY10 muerto (FADE 51,1%, CONT 48,8%)
+  - Dónde: USDJPY (2016-2026), EURUSD/GBPUSD (2018-2026), EURJPY/GBPJPY/EURGBP (2023-2026) ticks/s1 Dukascopy DESC
+  - Siguiente: M2_WMR_DAILY_PREFIX cumple encaje (17,5 ops/m, >350 ops REP est.) y tiene REP/HOLDOUT virgenes: verificar payout >=80% en vivo a 16:01->16:06 UK y pedir OK a Nico antes de PREREGISTRO_REP (con linea Encaje:)
+  - Evidencia: `docs/research/binarias_flujos_alta_frecuencia_20261231/IDEAS.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/EXPLORACION.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -720,7 +725,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (171)
+## PALANCA_DE_DISENO (173)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -744,6 +749,16 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: edgelab/propfirm/cuenta.py, edgelab/cli_workflow.py, docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md
   - Siguiente: Correr cuenta --estres-vivo / --estres-propio --capital 100000 antes de activar dinero real en cualquier pata o canasta y cumplir checklists pre-vuelo de 10 puntos
   - Evidencia: `docs/cartera/RIESGOS_NO_CONSIDERADOS_Y_MITIGACIONES.md`, `edgelab/propfirm/cuenta.py`, `tests/propfirm/test_cuenta.py`
+- **Extension de guarda encaje (ops_mes>=4, ops_rep>=100 o potencia>=0,50) a todo PREREGISTRO*.md (PREREGISTRO_REP y PREREGISTRO_HOLDOUT, incluidos Colab/FX/binarias)** (`F-ENCAJE-GUARDA-PREREGISTROS-ALL`, 2026-12-31, Antigravity)
+  - Efecto: Regresion WMR_1600UK EOM (1 d/m, 18d REP, potencia 0,21) corrigida en codigo: encaje.errores_preregistro_archivo() y auditar_preregistros_desde() bloquean cualquier PREREGISTRO_REP/HOLDOUT sin linea Encaje: o por debajo de minimos salvo excepcion nominada en config/necesidades.json. tests/test_encaje.py 8 passed
+  - Dónde: edgelab/research/encaje.py, tests/test_encaje.py, config/instrucciones_agentes.md
+  - Siguiente: Pasar todo futuro PREREGISTRO_REP/HOLDOUT (tambien Colab/FX/binarias) por encaje.errores_preregistro_archivo antes de pedir apertura a Nico
+  - Evidencia: `edgelab/research/encaje.py`, `tests/test_encaje.py`
+- **Depuracion de canastas 1A/1B (sin YEN_PAGO ni METALES_03) y estres cuantitativo --estres-vivo / --estres-propio sobre carteras reales DESC (2018-2026-09)** (`F-ESTRES-VIVO-CARTERAS-LIMPIAS`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (1.306 dias, cero REP/HOLDOUT): PROP_B2_LIMPIA (ORB+RUP+ORO+BCE, 24,8 ops/m) supera a PROP_PROPIAS_NQ (Sh +1,954 vs +1,694; BASE +$2.972 vs +$1.852; shock X2 +$1.425 vs +$637; FRAGIL_A_SLIPPAGE -> DLL 3,5% + blackout Tier-1). PRIMA_QQQ_SOLA en prop: VULNERABLE_A_BREACH_NOTICIA (-8,81% base / -17,62% X2, factor_2x=0,227). Capital propio $100K: apilar 5 patas equity x 4 indices sin tope dispara vol a 79,6% (DD p95 GAP 2,5x = 99,9%); diversificada limpia con tope 1x a vol 8% baja DD p95 base a 17,7% (Sh +1,125)
+  - Dónde: docs/estrategias/*.csv.gz DESC A5 (2018-2026-09)
+  - Siguiente: Nunca apilar patas equity de miedo/rebote sin techo en $100K; usar PROP_B2_LIMPIA con blackout Tier-1, compuerta de spread y DLL 3,5% en props
+  - Evidencia: `docs/research/estres_vivo_carteras_limpias_20261231/EXPLORACION.md`, `docs/research/estres_vivo_carteras_limpias_20261231/RESULTADOS.json`, `docs/research/arquitectura_prop_boletas_1a1b_20261231/EXPLORACION.md`
 - **Los flujos diarios que se publican después del cierre acompañan al precio del mismo día y no dejan nada al siguiente** (`F-FLUJO-PUBLICADO-LLEGA-TARDE`, 2026-12-30, exploración 2026-12-30)
   - Efecto: GLD: con el dato del mismo día el oro va a favor +0,079 rangos (t 7,1, no operable); al día siguiente -0,012. Las compras de la Fed en índices tampoco pagaron
   - Dónde: GC con GLD, DESC
