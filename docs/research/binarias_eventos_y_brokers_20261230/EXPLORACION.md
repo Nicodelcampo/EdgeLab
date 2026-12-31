@@ -110,3 +110,23 @@ Corrida en Colab CPU (`212,2 s`, `0` sesiones activas) combinando `nicolasbuttar
 | `NON_EOM` *(ctrl)* | `FADE_PREFIX_15M` | `60s` | `900s` | 1.234 | `53,6 %` | `0,56` | `-0,21` (`-1,05`) | `+2,2 %` (`+0,81`) | `-6,4 %` | `+3,7 / +0,0 %` |
 
 - **Hallazgo real:** **2.ª candidata verificada al segundo en EdgeLab para binarias** (junto a `F-TOKIO-GOTOBI-AL-SEGUNDO`): en fin de mes (`EOM`), `SHORT_FIX_1600` (`30m`) mantiene **`WR 69,5 %`** tanto entrando a `+1s` como a `+60s`, **`+20,9 %` EV teórico incluso al `74 %` PUT real de Deriv**, frente a **`47,2–48,5 %` (`EV90 -7,8 a -10,3 %`)** en días `NON_EOM` (`+21 pp` de brecha!). Falta validar en vivo el payout real `16:00 UK` de fin de mes antes de operar.
+
+---
+
+## 7. Comparación en vivo: Asia (`03:00 UTC`) vs Pre-Londres (`05:31 UTC`)
+
+Capturas contra endpoints públicos documentados (`BROKER_AUDIT_LIVE.json` y `BROKER_AUDIT_LIVE_PRELONDON.json`). **Hallazgo operativo clave:** en Deriv v1 los payouts de **`15m` oscilan `±10 a ±17 pp` y hasta invierten la asimetría `CALL/PUT`** entre sesiones:
+
+| Contrato (Deriv v1) | Asia `03:00 UTC` (`CALL / PUT`) | Pre-Londres `05:31 UTC` (`CALL / PUT`) | Δ (`CALL / PUT`) |
+|---|---|---|---|
+| `frxUSDJPY 15m` | `81,8 % / 76,2 %` | `88,7 % / 66,6 %` | **`+6,9 / -9,6 pp`** |
+| `frxEURJPY 15m` | `81,9 % / 74,9 %` | `66,7 % / 88,3 %` | **`-15,2 / +13,4 pp`** |
+| `frxGBPUSD 15m` | `78,6 % / 73,9 %` | `66,7 % / 88,2 %` | **`-11,9 / +14,3 pp`** |
+| `frxEURUSD 15m` | `78,6 % / 74,7 %` | `67,6 % / 87,8 %` | **`-11,0 / +13,1 pp`** |
+| `frxGBPJPY 15m` | `81,9 % / 74,0 %` | `68,4 % / 86,3 %` | **`-13,5 / +12,3 pp`** |
+| `frxAUDJPY 15m` | `81,9 % / 79,0 %` | `73,9 % / 82,6 %` | `-8,0 / +3,6 pp` |
+| `frxXAUUSD 15m` | `74,0 % / 65,7 %` | `62,9 % / 82,8 %` | **`-11,1 / +17,1 pp`** |
+| `frxUSDJPY / EURJPY / GBPUSD 1h` | `81,8–81,9 %` / `78,6 %` | `78,5–78,7 %` (simétrico) | `0 a -3,3 pp` |
+
+- **Kalshi v2 (`03:00 → 05:31 UTC`):** `KXINXU-26DEC31H1600` cerró spread a **`0,50/0,51` (`1¢`, `vol = 1.090`)**; `KXWTI` **`0,50/0,51` (`1¢`, `vol = 7.746`)**; `KXBTC` **`0,27/0,28` (`1¢`, `vol = 736`)**; `KXEURUSD`/`KXUSDJPY` siguen anchos (`7–10¢`, `vol = 0`).
+- **Regla práctica antes de operar:** cualquier ejecución real de `USDJPY Gotobi` (`00:55 UTC`), `EURJPY Gotobi` (`00:56 UTC`) o `GBPUSD EOM` (`16:00 UK`) en Deriv **debe verificar el payout `PUT 15m` vivo en ese instante** y abortar si cae debajo del mínimo rentable.
