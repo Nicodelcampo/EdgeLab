@@ -2330,7 +2330,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (422)
+## NO_REPETIR (423)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2354,6 +2354,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 13 pares FX + DXY/USTBOND/BUND/UKGILT M1 Dukascopy + VIX CBOE (2016-2026-09 DESC)
   - Siguiente: No repetir rupturas H4 Donchian ni H1 Londres 3h filtradas por DXY/BOND/VIX en FX amplio; FX moderno revierte tras excesos y rupturas
   - Evidencia: `docs/research/forex_rupturas_regimen_macro_20261231/IDEAS.md`, `docs/research/forex_rupturas_regimen_macro_20261231/EXPLORACION.md`, `docs/research/forex_rupturas_regimen_macro_20261231/RESULTADOS.json`
+- **Ordenes limite pasivas (fill-through estricto) en reversiones intradia cortas de FX y oro (EXTREME_M15_FADE, EXTREME_H1_FADE, ASIA_SWEEP_BOTH/LO_LIM)** (`F-FX-LIMITE-PASIVO-SELECCION-ADVERSA-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2018-01..2026-07, 92 celdas, 0 sobrevivientes, 0 BH q<=0,10): seleccion adversa en 85/92 celdas (92,4 %) donde MKT_ON_UNFILLED > LIM_FILLED. Medianas: LIM_FILLED -1,12 pb, MKT_ALL -0,935 pb, MKT_ON_UNFILLED +1,635 pb, delta(LIM-MKT) -0,335 pb. Solo 4/92 celdas con net2x>0, todas con fill 5,1-17,9 % (<20 %) y t<=+1,01
+  - Dónde: EURUSD, GBPUSD, XAUUSD, USDJPY ticks/s1 Dukascopy (2018-01..2026-07 DESC, ~1.300 dias/simbolo)
+  - Siguiente: No abrir REP ni HOLDOUT; no usar limites pasivos para rescatar reversiones cortas FX/oro sin filtro estructural de flujo
+  - Evidencia: `docs/research/forex_limite_ticks_fillthrough_20261231/IDEAS.md`, `docs/research/forex_limite_ticks_fillthrough_20261231/EXPLORACION.md`, `docs/research/forex_limite_ticks_fillthrough_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
