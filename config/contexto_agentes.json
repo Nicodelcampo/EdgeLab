@@ -107,9 +107,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "M2_WMR_DAILY_PREFIX CONFIRMA_HOLDOUT (4/4 criterios, n=626, EV80 +6,29%, EV90 +12,17%, 4/5 pares); +10,04 GB liberados; esperando Inputs/.set/reporte de APERTURA_ROBOT_nico66fx de MT5",
-  "sigue": "Auditar payout/feed en vivo 10-20 sesiones a 16:01->16:06 UK (foco EURUSD/USDJPY/EURGBP) y replicar APERTURA_ROBOT_nico66fx en EdgeLab",
-  "tras_factor": "F-WMR-DAILY-PREFIX-HOLDOUT"
+  "que": "M2_WMR_DAILY_PREFIX CONFIRMA_HOLDOUT pusheado (dacebfff6); APERTURA_ROBOT_nico66fx replicado en DESC A5 (SIN_FACTOR, 0/66 sobre q95=3,004, corr +0,61 con RUPTURA_PREVIA)",
+  "sigue": "Auditar payout/feed en vivo 10-20 sesiones a 16:01->16:06 UK (EURUSD/USDJPY/EURGBP); opcionalmente reporte MT5 1 mes (USATECH 2025.01) para paridad de disparo del .ex5",
+  "tras_factor": "F-APERTURA-ROBOT-NICO66FX-DESC"
  },
  "mejoras": [
   {
@@ -307,6 +307,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Cierre completo HOLDOUT A5 de M2_WMR_DAILY_PREFIX (2.346 ops DESC->REP->HOLDOUT documentadas, F-WMR-DAILY-PREFIX-HOLDOUT registrado, y +10,04 GB liberados en disco C:)"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Replica completa y variantes de APERTURA_ROBOT_nico66fx (7 datasets Kaggle, 66 celdas + placebos, correlacion con cartera EdgeLab) y launcher Colab con streaming de salida + Kaggle access_token"
   }
  ],
  "carpetas_de_lectura": [

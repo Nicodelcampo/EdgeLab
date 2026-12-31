@@ -4555,10 +4555,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (31)
+## SIN_FACTOR (32)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Replica exacta y variantes de APERTURA_ROBOT_nico66fx.ex5 (rango 09:00-09:30 NY, entrada hasta 12:00, cierre 16:00, sin festivos/medias sesiones, SL 90 pts o 0,33%, TP 3R) en NQ/USATECH y 5 mercados hermanos** (`F-APERTURA-ROBOT-NICO66FX-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-09-30T22Z, cero REP/HOLDOUT, max_null 10k perms K=66 D=2.956 q95=3,004 q99=3,535): 0/66 sobrevivientes. En 21 anos NQ (n=2.826-2.838): FIX90 STOP1 +0,0196 R (t=+1,23, 9/21), FIX90 CLOSE_M5 +0,0218 R (t=+1,41, 12/21); PCT033 STOP1 -0,0945 R (t=-3,24, fric_R=0,103), PCT033 CLOSE_M5 -0,0214 R (t=-0,72, bruto +0,1057 t=+3,58). En 2020-2026 (fric_R=0,031) NQ PCT033 CLOSE_M5 sube a +0,1195 R (t=+2,17, 6/7) y en USATECH bid/ask (2023-2026, n=508) FIX90 STOP1 da +0,1530 R (t=+2,39, 4/4) vs placebos 11:00/13:00 (-0,036..+0,029 R). Cross-market 0/4 hermanos confirman (ES -0,170/-0,071, YM -0,123/-0,080, GC -0,097/-0,111, DAX +0,027/-0,016; solo RTY CLOSE_M5 +0,051 neto t=+1,08, bruto +0,124 t=+2,61). Redundancia alta en 2018-2026: corr +0,60..+0,64 con RUPTURA_PREVIA (ambos activos), +0,41..+0,50 con ORB_NQ, +0,50..+0,53 con PROP_B2_LIMPIA
+  - Dónde: NQ/ES/YM/RTY/GC M1 NT8 + USATECHIDXUSD/DEUIDXEUR M1 Dukascopy (SOLO DESC <2026-10)
+  - Siguiente: No gastar REP/HOLDOUT ni duplicar ruptura matinal NQ sobre RUPTURA_PREVIA/ORB_NQ; opcionalmente exportar 1 mes MT5 (USATECH 2025.01) solo para confirmar si el .ex5 dispara por STOP_TOUCH_1 o CLOSE_M5/M15
+  - Evidencia: `docs/research/apertura_robot_nico66fx_desc_20261231/IDEAS.md`, `docs/research/apertura_robot_nico66fx_desc_20261231/EXPLORACION.md`, `docs/research/apertura_robot_nico66fx_desc_20261231/RESULTADOS.json`, `docs/research/apertura_robot_nico66fx_desc_20261231/CORRELACION_Y_PROP.json`
 - **Banda de ruido pública en fondos de canasta; mineras de oro como la más separada del Nasdaq** (`F-TENDENCIA-DEL-DIA-ES-DE-LA-CANASTA`, 2026-12-29, amplitud_gigantes_20261229)
   - Efecto: 20 canastas: bruto +0,0133 rangos (t 4,3) contra 0,030 de costo. Mineras de oro +0,029 (t 4,0; azar de 20: 2,7), 16 de 19 años, relación con QQQ 0,02; al costo de hoy neto +0,012, Sharpe 0,5
   - Dónde: GDX y GDXJ, DESC 2009-2026
