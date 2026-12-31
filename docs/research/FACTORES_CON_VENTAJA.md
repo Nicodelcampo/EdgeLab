@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (144)
+## PISTA_VIVA (145)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -44,6 +44,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: USDJPY, EURUSD, EURGBP, GBPJPY, GBPUSD ticks Dukascopy A5 REP (<2026-09-30T22:00:00Z)
   - Siguiente: Pedir OK explicito a Nico para abrir HOLDOUT A5 unico (regla congelada) y auditar payout/feed en vivo en Quotex/PO/IQ Binary durante 10 sesiones a las 16:00:30-16:01:00 UK
   - Evidencia: `docs/research/binarias_flujos_alta_frecuencia_20261231/PREREGISTRO_REP.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_REP.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_REP.json`
+- **Lectura unica HOLDOUT A5 de M2_WMR_DAILY_PREFIX FADE L60 H300 (16:01->16:06 UK, |ret 15:45->15:59:55| > rolling_60d_p75 causal) en canasta de 5 pares FX (USDJPY, EURUSD, EURGBP, GBPJPY, GBPUSD)** (`F-WMR-DAILY-PREFIX-HOLDOUT`, 2026-12-31, Antigravity)
+  - Efecto: CONFIRMA_HOLDOUT (4/4 criterios congelados, 0 HOLDOUT_SELLADO >=2026-10): BASKET n=626 (370d) 368W/255L/3T WR 58,79%, tie 0,48%, p_BE_ref 69,29% (lose_tie 70,11%), EV75 +3,35%, EV80 +6,29% (t_cl=+1,886, p=0,02966), EV85 +9,23%, EV90 +12,17% (t_cl=+3,132, p=0,00087); 4/5 pares EV80>0 (EURUSD +15,95% t=+2,29, EURGBP +8,00%, USDJPY +6,12%, GBPUSD +0,27%, GBPJPY -4,13%). Controles: WEAK 51,51% (-6,77%), PLC14UK 52,07% (-5,94%, brecha +6,72 pp), H900 15m 55,91% (+0,96%, Deriv no viable), L5 56,87% (+2,68%). Spot FX no viable (raw +0,16 bp, $5L -0,29 bp, cons -0,83 bp). DESC->REP->HOLDOUT (2.346 ops): WR 62,6%->60,78%->58,79%, EV80 +13,2%->+9,90%->+6,29%, EV90 +19,4%->+15,98%->+12,17%. Varianza real: 2019-2021 negativos en REP dieron 69,6%-75,6% en HOLDOUT; 2024-2025 fuertes en REP dieron 47,9%-50,0% en HOLDOUT
+  - Dónde: USDJPY, EURUSD, EURGBP, GBPJPY, GBPUSD ticks Dukascopy A5 HOLDOUT (<2026-09-30T22:00:00Z)
+  - Siguiente: Auditar en vivo 10-20 sesiones a 16:00:30-16:01:00 UK en Quotex/Pocket Option/IQ Option Binary (tie=refund, foco EURUSD/USDJPY/EURGBP) verificando payout >=80% real FX y alineacion de feed vs Dukascopy; stake <=1%, sin martingala
+  - Evidencia: `docs/research/binarias_flujos_alta_frecuencia_20261231/PREREGISTRO_HOLDOUT.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12

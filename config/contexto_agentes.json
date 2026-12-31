@@ -101,14 +101,15 @@
   "CRIPTO_COMBO y cripto taker 7 días",
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
   "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)",
-  "M2_WMR_DAILY_PREFIX (REP A5, 16:01->16:06 UK)"
+  "M2_WMR_DAILY_PREFIX (REP A5, 16:01->16:06 UK)",
+  "M2_WMR_DAILY_PREFIX (HOLDOUT A5, 16:01->16:06 UK)"
  ],
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Estudio transversal SL<->TP cerrado (187k trades, 99 series + ticks CME): NO_REPETIR en ganadoras ni rescata BRUTO+/NETO-; volumen M1 analitico validado Spearman 0,987",
-  "sigue": "APERTURA_ROBOT_nico66fx.ex5 recibido (binario MT5): confirmar terminal/simbolo/TF o pasar .set/Inputs; pendiente OK para HOLDOUT A5 M2_WMR_DAILY_PREFIX y borrado local EURGBP/GBPJPY",
-  "tras_factor": "F-GESTION-DINAMICA-SL-TP-DESC"
+  "que": "M2_WMR_DAILY_PREFIX CONFIRMA_HOLDOUT (4/4 criterios, n=626, EV80 +6,29%, EV90 +12,17%, 4/5 pares); +10,04 GB liberados; esperando Inputs/.set/reporte de APERTURA_ROBOT_nico66fx de MT5",
+  "sigue": "Auditar payout/feed en vivo 10-20 sesiones a 16:01->16:06 UK (foco EURUSD/USDJPY/EURGBP) y replicar APERTURA_ROBOT_nico66fx en EdgeLab",
+  "tras_factor": "F-WMR-DAILY-PREFIX-HOLDOUT"
  },
  "mejoras": [
   {
@@ -302,6 +303,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Auditada y corregida fuga t_max por sale_ny en reglas de tiempo; _update_hv_bar validado contra ticks reales MES/MNQ/MYM"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Cierre completo HOLDOUT A5 de M2_WMR_DAILY_PREFIX (2.346 ops DESC->REP->HOLDOUT documentadas, F-WMR-DAILY-PREFIX-HOLDOUT registrado, y +10,04 GB liberados en disco C:)"
   }
  ],
  "carpetas_de_lectura": [
