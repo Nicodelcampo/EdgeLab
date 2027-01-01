@@ -107,14 +107,15 @@
   "S2I_NEON_CRIPTO_4H8H (HOLDOUT)",
   "SCHERMAN_S3_S1 (REP)",
   "HL_BINANCE_FUNDING_ARB (REP)",
-  "HL_BINANCE_FUNDING_ARB (HOLDOUT+POST_20260930)"
+  "HL_BINANCE_FUNDING_ARB (HOLDOUT+POST_20260930)",
+  "HL_BINANCE_ALTCOINS_E0 (DESC)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrado HOLDOUT A5 + POST_20260930 de HL vs Binance funding arb (senal real t +4,1..+6,1 pero ROE 2x/3x +1,2%..+3,9% < 4,5%)",
-  "sigue": "Continuar con Frente 3 (grabador BYMA/ROFEX) o Frente 4 (auditoria en vivo M2_WMR / FCARRY 1H_EXT)",
-  "tras_factor": "F-CRIPTO-HL-BN-FUNDING-ARB-HOLDOUT"
+  "que": "Cerrado E0 DESC A5 de 58 altcoins (2025-2026-09) y modulo oportunista de picos DECAY2 (cero REP/HOLDOUT)",
+  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_REP.md en 58 altcoins (K=2: ALL_THR3_7D y S1_THR12_DECAY2_C7D); Frentes 3 y 4 siguen pendientes",
+  "tras_factor": "F-E0-CRIPTO-HL-BN-ALTCOINS-Y-SPIKES-DESC"
  },
  "mejoras": [
   {
@@ -368,6 +369,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Validacion completa DESC->REP->HOLDOUT A5->POST_20260930 con cola real al 2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "En altcoins, salida dinamica DECAY2 (<2 bp) invierte la pata de base de -17 bp a +8,8 bp (t=+2,54)"
   }
  ],
  "carpetas_de_lectura": [
