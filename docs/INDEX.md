@@ -35,7 +35,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2981 |
+| `docs/research` | 2984 |
 | `docs/spike_in` | 1 |
 | `docs/transferencias` | 11 |
 | `docs/validation` | 1 |
@@ -45,6 +45,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Familia | Docs | Ultimo | Fecha | Estado |
 |---|---:|---|---|---|
+| FRENTES | 2 | `FRENTES_NUEVOS_EDGES_20270101.md` | 2027-01-01 | VIGENTE |
 | REPORTE | 7 | `REPORTE_ANTIGRAVITY_20261221.md` | 2026-12-21 | EXPLORACION (Antigravity, sólo DESC; nada confirmado). |
 | VERIFICACION | 1 | `VERIFICACION_SIMULADOR_LUCID_20261219.md` | 2026-12-19 | DIAGNÓSTICO (no cambia el simulador ni resultados; lista lo que hay que corregir |
 | SSRN | 2 | `SSRN_COMBINACIONES_20261219.md` | 2026-12-19 | PROPUESTA — lectura de literatura y del libro de EdgeLab; no mide ganancias ni g |
@@ -66,7 +67,6 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | ESTADO | 4 | `ESTADO_DEL_EDGE_20261127.md` | 2026-11-27 | VIGENTE — diagnóstico descriptivo sobre datos de desarrollo ya mirados (2021-02  |
 | RE | 1 | `RE_INDAGACION_PISTAS_20261119.md` | 2026-11-19 | VIGENTE — análisis descriptivo sobre operaciones ya medidas en DESC (no abre REP |
 | MIRADA | 1 | `MIRADA_HUMANA_20261119.md` | 2026-11-19 | VIGENTE — revisión descriptiva sobre operaciones ya medidas (no cuenta pruebas). |
-| FRENTES | 1 | `FRENTES_ABIERTOS_20261119.md` | 2026-11-19 | VIGENTE — tablero de frentes de la sesión de Claude; pedido de Nico: «no olvides |
 | FRECUENCIA | 1 | `FRECUENCIA_PROP_20261119.md` | 2026-11-19 | VIGENTE — directiva de Nico y datos descriptivos sobre operaciones ya medidas (n |
 | VEREDICTO | 1 | `VEREDICTO_M1_20261117.md` | 2026-11-17 | VIGENTE (actualizado el 2026-11-18 con el «atrás» v2: motor corregido por K40; m |
 | INVESTIGACION | 4 | `INVESTIGACION_ORIGEN_CARTERA_V2_20261117.md` | 2026-11-17 | VIGENTE — pedido de Nico: «las estrategias de la cartera v2 aparecieron todas en |

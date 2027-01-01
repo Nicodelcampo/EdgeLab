@@ -1,0 +1,585 @@
+{
+  "generado_utc": "2027-01-01T15:42:51.857450+00:00",
+  "particion": "SOLO DESC A5 (< 2026-09-30T22:00:00Z); CERO REP / HOLDOUT / HOLDOUT_SELLADO",
+  "elapsed_s": 76.0,
+  "costs_used": {
+    "tail_half_spread_c": 0.5,
+    "mid_rt_spread_c": 1.0
+  },
+  "n_desc_markets_selected": 600,
+  "n_desc_markets_with_history": 598,
+  "history_fetch_status": {
+    "ok": 598,
+    "empty": 2
+  },
+  "block_a_live_microstructure": {
+    "polymarket": {
+      "n_scanned": 60,
+      "n_uncertain_05_95": 31,
+      "all_spread_c": {
+        "n": 31,
+        "median": 1.0,
+        "mean": 1.239,
+        "p75": 1.0,
+        "p90": 2.0
+      },
+      "tail_spread_c": {
+        "n": 17,
+        "median": 1.0,
+        "mean": 1.271,
+        "p75": 1.0,
+        "p90": 2.68
+      },
+      "mid_spread_c": {
+        "n": 14,
+        "median": 1.0,
+        "mean": 1.2,
+        "p75": 1.75,
+        "p90": 2.0
+      },
+      "top_bid_usd": {
+        "n": 31,
+        "median": 634.0,
+        "mean": 12114.968,
+        "p75": 7679.5,
+        "p90": 40388.0
+      },
+      "top_ask_usd": {
+        "n": 31,
+        "median": 556.0,
+        "mean": 9413.871,
+        "p75": 9212.0,
+        "p90": 17705.0
+      },
+      "samples": [
+        {
+          "question": "Israel x Iran ceasefire continues through January 2, 2027?",
+          "vol24h": 884693.0,
+          "mid": 0.755,
+          "spread_c": 1.0,
+          "top_bid_usd": 4261.0,
+          "top_ask_usd": 2644.0,
+          "band": "mid"
+        },
+        {
+          "question": "Israel x Iran ceasefire continues through January 1, 2027?",
+          "vol24h": 791634.0,
+          "mid": 0.9355,
+          "spread_c": 0.7,
+          "top_bid_usd": 186.0,
+          "top_ask_usd": 556.0,
+          "band": "tail"
+        },
+        {
+          "question": "Will the Fed increase interest rates by 25 bps after the January ",
+          "vol24h": 506363.0,
+          "mid": 0.915,
+          "spread_c": 1.0,
+          "top_bid_usd": 66954.0,
+          "top_ask_usd": 119644.0,
+          "band": "tail"
+        },
+        {
+          "question": "Will China invade Taiwan by December 31, 2027?",
+          "vol24h": 455295.0,
+          "mid": 0.085,
+          "spread_c": 1.0,
+          "top_bid_usd": 12269.0,
+          "top_ask_usd": 32177.0,
+          "band": "tail"
+        },
+        {
+          "question": "Israel x Iran ceasefire continues through January 3, 2027?",
+          "vol24h": 327479.0,
+          "mid": 0.71,
+          "spread_c": 2.0,
+          "top_bid_usd": 634.0,
+          "top_ask_usd": 17705.0,
+          "band": "mid"
+        },
+        {
+          "question": "Will Elon Musk post 360-379 tweets from December 25 to January 1,",
+          "vol24h": 209894.0,
+          "mid": 0.1045,
+          "spread_c": 3.7,
+          "top_bid_usd": 1.0,
+          "top_ask_usd": 64.0,
+          "band": "tail"
+        },
+        {
+          "question": "Will Elon Musk post 340-359 tweets from December 25 to January 1,",
+          "vol24h": 196806.0,
+          "mid": 0.8305,
+          "spread_c": 4.1,
+          "top_bid_usd": 81.0,
+          "top_ask_usd": 61.0,
+          "band": "tail"
+        },
+        {
+          "question": "Will Norwich City FC win on 2027-01-01?",
+          "vol24h": 195052.0,
+          "mid": 0.805,
+          "spread_c": 1.0,
+          "top_bid_usd": 2647.0,
+          "top_ask_usd": 9306.0,
+          "band": "tail"
+        }
+      ]
+    },
+    "kalshi": {
+      "n_liquid_05_95_vol50": 15,
+      "all_spread_c": {
+        "n": 15,
+        "median": 3.0,
+        "mean": 4.007,
+        "p75": 5.75,
+        "p90": 9.0
+      },
+      "tail_spread_c": {
+        "n": 4,
+        "median": 1.05,
+        "mean": 1.275,
+        "p75": 1.325,
+        "p90": 1.73
+      },
+      "mid_spread_c": {
+        "n": 11,
+        "median": 4.0,
+        "mean": 5.0,
+        "p75": 8.25,
+        "p90": 9.0
+      },
+      "samples": [
+        {
+          "ticker": "KXSPACEDATACENTER-26-28JAN01",
+          "vol24": 2423.0,
+          "mid": 0.21,
+          "spread_c": 2.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXMILLENNIUM-25-28",
+          "vol24": 1157.0,
+          "mid": 0.0635,
+          "spread_c": 1.1,
+          "band": "tail"
+        },
+        {
+          "ticker": "KXCOLLATZ-35-28JAN01",
+          "vol24": 610.0,
+          "mid": 0.615,
+          "spread_c": 3.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXTWINPRIME-35-28JAN01",
+          "vol24": 457.0,
+          "mid": 0.66,
+          "spread_c": 2.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXGOLDBACH-35-28JAN01",
+          "vol24": 205.0,
+          "mid": 0.66,
+          "spread_c": 4.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXCOLLATZ-35-30JAN01",
+          "vol24": 202.0,
+          "mid": 0.695,
+          "spread_c": 9.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXPERFORMBONDSONG-35-TAY",
+          "vol24": 201.0,
+          "mid": 0.305,
+          "spread_c": 9.0,
+          "band": "mid"
+        },
+        {
+          "ticker": "KXMILLENNIUM-25-29",
+          "vol24": 198.0,
+          "mid": 0.2475,
+          "spread_c": 7.5,
+          "band": "mid"
+        }
+      ]
+    }
+  },
+  "block_b_flb_desc": {
+    "H7D": {
+      "n_obs": 212,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 53,
+          "n_ev": 38,
+          "avg_p": 0.0498,
+          "realized": 0.1509,
+          "edge_pp": 10.12,
+          "t_ev": 2.402
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 27,
+          "n_ev": 22,
+          "avg_p": 0.1454,
+          "realized": 0.2222,
+          "edge_pp": 7.68,
+          "t_ev": 1.289
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 29,
+          "n_ev": 21,
+          "avg_p": 0.2836,
+          "realized": 0.3103,
+          "edge_pp": 2.67,
+          "t_ev": 0.185
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 49,
+          "n_ev": 43,
+          "avg_p": 0.5137,
+          "realized": 0.6327,
+          "edge_pp": 11.9,
+          "t_ev": 1.928
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 16,
+          "n_ev": 16,
+          "avg_p": 0.7185,
+          "realized": 0.625,
+          "edge_pp": -9.35,
+          "t_ev": -0.75
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 13,
+          "n_ev": 13,
+          "avg_p": 0.8448,
+          "realized": 0.8462,
+          "edge_pp": 0.13,
+          "t_ev": 0.013
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 8,
+          "n_ev": 8,
+          "avg_p": 0.9496,
+          "realized": 1.0,
+          "edge_pp": 5.04,
+          "t_ev": 5.659
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H7D",
+          "n_ops": 102,
+          "n_events": 63,
+          "avg_hold_d": 7.34,
+          "roi_gross_pct": -7.121,
+          "roi_net1x_pct": -7.6138,
+          "roi_net2x_pct": -8.0999,
+          "t_ev_net1x": -2.751,
+          "t_ev_net2x": -2.851,
+          "ex3_ev_net1x": -16.2755,
+          "ann_excess_rf_pct": -382.89,
+          "ea_le2024_net1x": -24.187,
+          "la_ge2025_net1x": -4.299
+        },
+        {
+          "strat": "BUY_FAV_GE85_H7D",
+          "n_ops": 18,
+          "n_events": 17,
+          "avg_hold_d": 7.54,
+          "roi_gross_pct": 3.0013,
+          "roi_net1x_pct": 2.4411,
+          "roi_net2x_pct": 1.8896,
+          "t_ev_net1x": 0.3,
+          "t_ev_net2x": 0.218,
+          "ex3_ev_net1x": -1.1543,
+          "ann_excess_rf_pct": 113.65,
+          "ea_le2024_net1x": 8.292,
+          "la_ge2025_net1x": 0.769
+        },
+        {
+          "strat": "FADE_LNG_LE15_H7D",
+          "n_ops": 84,
+          "n_events": 57,
+          "avg_hold_d": 7.3,
+          "roi_gross_pct": -9.29,
+          "roi_net1x_pct": -9.7684,
+          "roi_net2x_pct": -10.2405,
+          "t_ev_net1x": -2.878,
+          "t_ev_net2x": -2.969,
+          "ex3_ev_net1x": -18.4123,
+          "ann_excess_rf_pct": -492.78,
+          "ea_le2024_net1x": -34.18,
+          "la_ge2025_net1x": -5.299
+        }
+      ]
+    },
+    "H3D": {
+      "n_obs": 241,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 51,
+          "n_ev": 31,
+          "avg_p": 0.052,
+          "realized": 0.0196,
+          "edge_pp": -3.24,
+          "t_ev": -0.677
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 17,
+          "n_ev": 14,
+          "avg_p": 0.1493,
+          "realized": 0.1176,
+          "edge_pp": -3.16,
+          "t_ev": -0.818
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 36,
+          "n_ev": 31,
+          "avg_p": 0.2827,
+          "realized": 0.3333,
+          "edge_pp": 5.06,
+          "t_ev": 0.344
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 69,
+          "n_ev": 59,
+          "avg_p": 0.5037,
+          "realized": 0.5652,
+          "edge_pp": 6.16,
+          "t_ev": 1.349
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 18,
+          "n_ev": 18,
+          "avg_p": 0.7196,
+          "realized": 0.8333,
+          "edge_pp": 11.38,
+          "t_ev": 1.336
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 14,
+          "n_ev": 14,
+          "avg_p": 0.8433,
+          "realized": 0.7857,
+          "edge_pp": -5.76,
+          "t_ev": -0.505
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 13,
+          "n_ev": 13,
+          "avg_p": 0.9483,
+          "realized": 0.9231,
+          "edge_pp": -2.52,
+          "t_ev": -0.336
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H3D",
+          "n_ops": 100,
+          "n_events": 57,
+          "avg_hold_d": 3.38,
+          "roi_gross_pct": 0.2953,
+          "roi_net1x_pct": -0.2322,
+          "roi_net2x_pct": -0.7531,
+          "t_ev_net1x": -1.001,
+          "t_ev_net2x": -1.132,
+          "ex3_ev_net1x": -5.078,
+          "ann_excess_rf_pct": -29.56,
+          "ea_le2024_net1x": -7.246,
+          "la_ge2025_net1x": 1.204
+        },
+        {
+          "strat": "BUY_FAV_GE85_H3D",
+          "n_ops": 22,
+          "n_events": 21,
+          "avg_hold_d": 3.45,
+          "roi_gross_pct": -4.1146,
+          "roi_net1x_pct": -4.6183,
+          "roi_net2x_pct": -5.1168,
+          "t_ev_net1x": -0.752,
+          "t_ev_net2x": -0.828,
+          "ex3_ev_net1x": -8.0356,
+          "ann_excess_rf_pct": -493.36,
+          "ea_le2024_net1x": -22.199,
+          "la_ge2025_net1x": 5.428
+        },
+        {
+          "strat": "FADE_LNG_LE15_H3D",
+          "n_ops": 78,
+          "n_events": 44,
+          "avg_hold_d": 3.36,
+          "roi_gross_pct": 1.5391,
+          "roi_net1x_pct": 1.0049,
+          "roi_net2x_pct": 0.4776,
+          "t_ev_net1x": -0.507,
+          "t_ev_net2x": -0.635,
+          "ex3_ev_net1x": -3.2458,
+          "ann_excess_rf_pct": 104.54,
+          "ea_le2024_net1x": 6.045,
+          "la_ge2025_net1x": 0.348
+        }
+      ]
+    },
+    "H1D": {
+      "n_obs": 211,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 59,
+          "n_ev": 35,
+          "avg_p": 0.0471,
+          "realized": 0.0508,
+          "edge_pp": 0.37,
+          "t_ev": 0.237
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 8,
+          "n_ev": 8,
+          "avg_p": 0.1504,
+          "realized": 0.125,
+          "edge_pp": -2.54,
+          "t_ev": -0.197
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 27,
+          "n_ev": 21,
+          "avg_p": 0.2831,
+          "realized": 0.3333,
+          "edge_pp": 5.02,
+          "t_ev": 0.05
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 67,
+          "n_ev": 57,
+          "avg_p": 0.5036,
+          "realized": 0.4925,
+          "edge_pp": -1.11,
+          "t_ev": -0.186
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 20,
+          "n_ev": 20,
+          "avg_p": 0.7135,
+          "realized": 0.9,
+          "edge_pp": 18.65,
+          "t_ev": 2.825
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 7,
+          "n_ev": 7,
+          "avg_p": 0.8491,
+          "realized": 0.8571,
+          "edge_pp": 0.81,
+          "t_ev": 0.056
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 11,
+          "n_ev": 11,
+          "avg_p": 0.9516,
+          "realized": 1.0,
+          "edge_pp": 4.84,
+          "t_ev": 7.635
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H1D",
+          "n_ops": 92,
+          "n_events": 50,
+          "avg_hold_d": 1.39,
+          "roi_gross_pct": -0.2453,
+          "roi_net1x_pct": -0.7695,
+          "roi_net2x_pct": -1.2877,
+          "t_ev_net1x": 0.097,
+          "t_ev_net2x": -0.069,
+          "ex3_ev_net1x": -0.7241,
+          "ann_excess_rf_pct": -205.91,
+          "ea_le2024_net1x": 5.661,
+          "la_ge2025_net1x": -1.734
+        },
+        {
+          "strat": "BUY_FAV_GE85_H1D",
+          "n_ops": 20,
+          "n_events": 20,
+          "avg_hold_d": 1.43,
+          "roi_gross_pct": 1.3991,
+          "roi_net1x_pct": 0.8593,
+          "roi_net2x_pct": 0.3253,
+          "t_ev_net1x": 0.158,
+          "t_ev_net2x": 0.06,
+          "ex3_ev_net1x": -1.8741,
+          "ann_excess_rf_pct": 214.5,
+          "ea_le2024_net1x": 5.554,
+          "la_ge2025_net1x": -0.706
+        },
+        {
+          "strat": "FADE_LNG_LE15_H1D",
+          "n_ops": 72,
+          "n_events": 39,
+          "avg_hold_d": 1.38,
+          "roi_gross_pct": -0.7021,
+          "roi_net1x_pct": -1.222,
+          "roi_net2x_pct": -1.7357,
+          "t_ev_net1x": -0.018,
+          "t_ev_net2x": -0.156,
+          "ex3_ev_net1x": -1.3686,
+          "ann_excess_rf_pct": -326.75,
+          "ea_le2024_net1x": 5.737,
+          "la_ge2025_net1x": -1.971
+        }
+      ]
+    }
+  },
+  "block_c_shocks_desc": {
+    "H1D": {
+      "n_ops": 210,
+      "n_events": 100,
+      "gross_c": 1.9067,
+      "net1x_c": 0.9067,
+      "net2x_c": -0.0933,
+      "t_ev_gross": 1.372,
+      "t_ev_net1x": 0.771,
+      "ex3_ev_net1x": -0.4066,
+      "ea_le2024_net1x_c": 1.353,
+      "la_ge2025_net1x_c": 0.737
+    },
+    "H3D": {
+      "n_ops": 210,
+      "n_events": 100,
+      "gross_c": 1.769,
+      "net1x_c": 0.769,
+      "net2x_c": -0.231,
+      "t_ev_gross": 0.772,
+      "t_ev_net1x": 0.295,
+      "ex3_ev_net1x": -1.1534,
+      "ea_le2024_net1x_c": 2.003,
+      "la_ge2025_net1x_c": 0.298
+    }
+  }
+}

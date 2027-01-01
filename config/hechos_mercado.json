@@ -126,6 +126,12 @@
       "tags": ["skew", "cboe", "spy", "opciones", "vix"]
     },
     {
+      "id": "POLYMARKET_DATA_API_V2_Y_KALSHI_HIST",
+      "nota": "En Polymarket las rutas legacy `clob.polymarket.com/prices-history` y `data-api.polymarket.com/trades` devuelven `410 Gone`; el endpoint histórico vigente es `https://data-api.polymarket.com/v2/prices-history?token_id=<TID>&interval=max&bucket_seconds=<3600|10800|86400>` (clave JSON `data`, con `timestamp`/`price`). En Kalshi, los mercados resueltos antiguos viven en `/trade-api/v2/historical/markets` y `/trade-api/v2/historical/trades` (usar `mve_filter=exclude`). Spreads reales en vivo (2027-01-01): Polymarket top-31 inciertos = `1,0 c` mediano (`p75 1,0 c`, `p90 2,0 c`, top-book `$634/$556`); Kalshi no-MVE líquidos (`n=15`) = `3,0 c` mediano (`mid 4,0 c`, `p75 8,25 c`, `p90 9,0 c`).",
+      "fuente": "docs/research/e0_prediccion_polymarket_desc_20270101/EXPLORACION.md",
+      "tags": ["polymarket", "kalshi", "prediccion", "api", "spread"]
+    },
+    {
       "id": "IWM_OPTIONS_SCHEMA_LAMBDA",
       "nota": "`IWM_options.parquet` (2008-02-15..2025-12-15, 309 MB) y `SPY_options.parquet` (2008-01-08..2025-12-12, 632 MB) de LambdaClass traen `volume`, `open_interest` y `gamma` nativos; `IWM` pasa 60,76% de los días en `GEX_local < 0` vs 42,14% en `SPY` (corr `gex_local = 0,605`, `skew25_p252 = 0,572`). Procesar row-group por row-group para mantener RAM < 500 MB en Colab.",
       "fuente": "docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md",

@@ -2430,7 +2430,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (436)
+## NO_REPETIR (437)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2439,6 +2439,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: IWM/SPY/QQQ_options.parquet (LambdaClass) -> RTY/ES/NQ_M1_nonadj_utc.parquet (SOLO DESC A5)
   - Siguiente: No gastar REP ni repetir PCR30/SKEW25/IV_RATIO/GEX_NEG de opciones EOD como senal intradia standalone en RTY/ES/NQ. Enfocar en ejecucion real M2_WMR_DAILY_PREFIX o auditoria de brecha backtest-to-live / FCARRY HyroTrader
   - Evidencia: `docs/research/e0_iwm_opciones_rty_desc_20270101/IDEAS.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_RESULTADOS.json`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_PCR30_MESETA.json`
+- **Diagnostico E0 DESC A5 de Polymarket top-600 (> ,1M vol) y foto microestructural en vivo Polymarket/Kalshi: spreads reales, Favorite-Longshot Bias (H=7d/3d/1d) y reversion taker de shocks 24h (|dp|>=15c)** (`F-E0-PREDICCION-POLYMARKET-DESC`, 2027-01-01, Antigravity)
+  - Efecto: Spreads reales en vivo: Polymarket top-31 inciertos = 1,0c mediano (p75 1,0c, p90 2,0c, depth /); Kalshi no-MVE (n=15) = 3,0c mediano (mid 4,0c, p75 8,25c, p90 9,0c). DESC A5 (598/600 series v2, 244 eventos, cero REP/HOLDOUT): FLB NO existe en mega-mercados (FADE_LNG_LE15_H7D pierde -9,77% neto t_ev=-2,88; H3D/H1D FLB_ALL -0,23%/-0,77% neto; BUY_FAV_GE85 ex3<0 en los 3). Shocks 24h (n=210, 100 eventos): bruto positivo y consistente en h=1d (+1,91c, t_ev=+1,37, ea/la +1,35/+0,74c net1x), pero spread taker 1,0c lo deja en +0,91c (t_ev=+0,77, ex3=-0,41c, net2x=-0,09c); h=3d +1,77c bruto / +0,77c net1x
+  - Dónde: Polymarket Gamma + Data API v2 + CLOB live + Kalshi v2 live (DESC A5 < 2026-09-30T22Z)
+  - Siguiente: No repetir FLB ni shocks taker en el top-600 (>) de Polymarket. Dentro de Frente 1 probar tier mediano (-) + ejecucion maker y Kalshi no-MVE (3-9c spread) / desacople cross-venue; avanzar Frente 2 (Cripto multi-venue + maker 0 bps)
+  - Evidencia: `docs/research/FRENTES_NUEVOS_EDGES_20270101.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/IDEAS.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/EXPLORACION.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/E0_RESULTADOS.json`
 - **Fade de la reapertura del oro XAUUSD (18:05 NY -> 20:00 NY) hacia 60s/300s/900s o 02:00 NY, medido al segundo con spread bid/ask real en 8,75 anos DESC** (`F-GOLD-REOPEN-SEC-NO`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, 1.187 sesiones, edgelab-forex-s1-20261230 + xauusd-ticks-m1): 60-900s todos negativos (-2,33 a -3,51 pb, t -1,18 a -16,64). TO_0200NY thr>=0,2% (n=183) +5,53 pb (t +1,17), EV90 +7,98 % (t +1,14), ea/la +20,58/-2,00 pb, ev/od -5,48/+13,34 pb. thr>=0,3% (n=102) +5,90 pb (t +0,85), ea/la +20,68/-0,25 pb, ev/od -9,02/+16,78 pb
   - Dónde: XAUUSD spot Dukascopy 18:05 NY -> 02:00 NY (2018-2026-09), DESC

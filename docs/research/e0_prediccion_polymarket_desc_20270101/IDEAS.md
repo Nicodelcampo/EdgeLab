@@ -1,0 +1,18 @@
+# E0 `DESC` A5 — Mercados de predicción (`Polymarket` / `Kalshi`): spreads reales, *favorite-longshot bias* y reversión de shocks `24 h`
+
+Estado: EXPLORACION (**sólo `DESC` A5 `< 2026-09-30T22:00:00Z`** para toda calibración/retorno; cero `REP`, cero `HOLDOUT`, cero `HOLDOUT_SELLADO`).
+Fecha: `2027-01-01`
+Encaje: cuenta=capital_propio_prediccion; ops_mes=12.0; ops_rep=120; potencia_rep=0.75
+Mecanismo: Los mercados de predicción (`Polymarket` y `Kalshi`) concentran flujo mayoritariamente retail y de noticias, con baja participación quant institucional. Se evalúan 3 fuentes físicas de ventaja:
+1. **Microestructura real en vivo (sin PnL):** spread `bid/ask` en centavos y profundidad en mejor punta en los mercados activos más líquidos de `Polymarket` (CLOB) y `Kalshi` (no-MVE), para saber cuánto cuesta entrar/salir como *taker* vs cuánto se puede cobrar como *maker*.
+2. **Calibración y *Favorite-Longshot Bias* (FLB):** tendencia conocida de participantes retail a sobrepagar probabilidades extremas bajas (*longshots*, `<= 0,15`) y subpagar favoritos seguros (`>= 0,85`). Comprar `YES` en favoritos (`>= 0,85`) o comprar `NO` en *longshots* (`<= 0,15`), medido `H ∈ {7d, 3d, 1d}` antes de la resolución en mercados binarios líquidos (`vol >= \$100K`).
+3. **Sobrerreacción / Reversión de shocks `24 h`:** tras saltos diarios grandes (`|Δp| >= 0,15`) en zona incierta (`[0,15, 0,85]`, al menos `4` días antes de resolver), medir si el precio revierte a `h = 1d` y `h = 3d` (exceso de reacción emocional de noticias).
+Placebo: Para FLB, comparar contra el precio implícito de mercado (`realized_win_rate - avg_price`), descontar `half_spread` real (`1×` y `2×`) y medir el **exceso anualizado sobre tasa libre de riesgo (`4,5 %` anual USD)** según días reales inmovilizados (`hold_days`), con errores estándar **clusterizados por evento padre**. Para shocks `24 h`, contrastar contra retorno `0` (y split temporal `<= 2024` vs `2025–2026-09`).
+Presupuesto_friccion: Spread `bid/ask` real medido directamente del libro CLOB de Polymarket en el Bloque A (se descuenta `half_spread` para entrada a mercado `1×` y `spread` completo para estrés `2×`; en Bloque C ida y vuelta completa `1× = 1 spread`, `2× = 2 spreads`).
+E0_previo: `tools/indagar_previo.py buscar polymarket kalshi prediccion` devolvió `0` antecedentes `NO_REPETIR` y `0` `PISTA_VIVA` (frente 100 % virgen en EdgeLab). Sólo se usa la API pública v2 verificada (`data-api.polymarket.com/v2/prices-history`, cache crudo fuera del repo en `scratch/`).
+
+## Protocolo congelado `E0` (`SOLO DESC` A5)
+- **Bloque A (foto microestructural sin PnL):** top `50` mercados activos de mayor `volume24hr` en Polymarket (`clob.polymarket.com/book`) + muestra de mercados abiertos no-MVE con volumen en Kalshi.
+- **Bloque B (FLB en `DESC` A5):** hasta `600` mercados binarios resueltos más líquidos (`vol >= \$100K`, `end_date_max = 2026-09-30T22:00:00Z`, filtrados estrictamente a meses `DESC` A5 sobre fecha de cierre). Bandas de precio: `0,02–0,10`, `0,10–0,20`, `0,20–0,35`, `0,35–0,65`, `0,65–0,80`, `0,80–0,90`, `0,90–0,98`. Estrategia explícita: *fade longshots* (`p <= 0,15` comprar `NO`) y *buy favorites* (`p >= 0,85` comprar `YES`) a `H = 7d, 3d, 1d` antes de resolver.
+- **Bloque C (Shocks `24 h` en `DESC` A5):** sobre los mismos mercados `DESC` con `vol >= \$250K`, saltos diarios `|p_t - p_{t-1}| >= 0,15` en `p_t ∈ [0,15, 0,85]`, cooldown `3` días por mercado, salida a `h = 1d` y `h = 3d`.
+- **Criterio de paso a `PREREGISTRO_REP`:** `net2x > 0`, `ann_excess_rf_pct > 0` (en FLB), `t_cluster_event >= 1,65`, consistente en `<= 2024` y `2025–2026-09`, y positivo sin los 3 mejores eventos (`ex3 > 0`).

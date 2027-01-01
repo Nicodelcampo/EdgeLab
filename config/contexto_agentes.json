@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrada Stage 2 DESC de PCR30 (IWM/SPY/QQQ -> RTY/ES/NQ): NO_REPETIR (no transfiere a ES/NQ, canasta 3 indices t_ex_d=+1,11, p85 QQQ colapsa)",
-  "sigue": "Opciones EOD standalone cerradas; bajar a ejecucion real M2_WMR_DAILY_PREFIX (16:00:30-16:01:00 UK) o auditar brecha backtest-to-live en props / FCARRY HyroTrader",
-  "tras_factor": "F-E0-PCR30-MESETA-RTH-DESC"
+  "que": "Registrados 4 frentes nuevos y cerrado E0 DESC A5 Polymarket/Kalshi top-600 (NO_REPETIR FLB/shocks taker; spreads medidos 1c PM / 3c Kalshi)",
+  "sigue": "Frente 1B: tier mediano Polymarket (-) + maker / Kalshi no-MVE (3-9c); Frente 2: Cripto multi-venue + maker 0 bps",
+  "tras_factor": "F-E0-PREDICCION-POLYMARKET-DESC"
  },
  "mejoras": [
   {
@@ -346,6 +346,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Verificacion cross-asset + meseta p75/p80/p85 en 53,6s Colab evito gastar REP en un falso positivo local (IWM_PCR30)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Polymarket Data API v2 (/v2/prices-history) y spreads reales PM/Kalshi verificados y registrados en hechos_mercado.json"
   }
  ],
  "carpetas_de_lectura": [
