@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrado Frente 1B Polymarket mid-tier (NO_REPETIR FLB/shocks) y descubierto Frente 2A HL vs Binance funding arb (PISTA_VIVA, t_day +8,3..+10,5 en DESC)",
-  "sigue": "Frente 2B: auditar pata real mark_HL-mark_BN + ROE margen 2x-3x + 60-100 perps + Lighter/Bybit antes de PREREGISTRO_REP; paralelo: M2_WMR manual 16:00:30-16:01:00 UK",
-  "tras_factor": "F-E0-CRIPTO-HL-BINANCE-FUNDING-DESC"
+  "que": "Cerrado Frente 2B DESC estricto (HL vs Binance base real mark_HL-mark_BN + ROE 2x/3x + replica HL vs Bybit): LISTA PARA PREREGISTRO_REP",
+  "sigue": "Pedir OK de Nico para redactar PREREGISTRO_REP.md y correr lectura unica REP A5 de HL vs Binance funding arb (cero HOLDOUT)",
+  "tras_factor": "F-E0-CRIPTO-HL-BN-2B-REAL-BASIS"
  },
  "mejoras": [
   {
@@ -354,6 +354,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Validado ranking de infraestructura (Frente 2 Cripto 10/10) y pipeline publico Hyperliquid+Binance 25 perps sin Colab"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Validado Hyperliquid candleSnapshot 8h + Binance markPriceKlines 8h + Bybit v5 funding desde 2024-01 (pata de base real suma +1,9..+3,9 bp)"
   }
  ],
  "carpetas_de_lectura": [

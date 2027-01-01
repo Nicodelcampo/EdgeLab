@@ -54,3 +54,36 @@ Artefactos: [IDEAS.md](IDEAS.md), [e0_hl_binance_funding_desc.py](e0_hl_binance_
    - Descargar `markPrice` real de **ambos** *venues* (`Hyperliquid` candles + `Binance` mark klines) para medir el **PnL exacto de la pata de base** (no sólo el proxy `hl_prem`), truncar salidas estrictamente dentro de `DESC`, e incluir **retorno sobre capital total (`ROE` con `2×` y `3×` margen)**.
    - Ampliar el universo de `23` a **`60–100` perpetuos comunes** (con `sleep` más suave para evitar `429`), lo cual también dará potencia real a la pista `2A-2` (`MOM_LONG_HIGH`, `Sh +1,04`).
 2. **Evaluar sumar `Lighter` (`0 bps` maker) / `Bybit`** para comprimir la fricción de `7 bp` a `0–3 bp`.
+
+---
+
+## 5. Frente 2B — Pata real `mark_HL - mark_BN`, `ROE` (`2×`/`3×` margen) y réplica `HL vs Bybit` (`DESC` A5 estricto)
+
+Artefactos: [e0_hl_bn_2b_desc.py](e0_hl_bn_2b_desc.py), [E0_2B_REAL_BASIS.json](E0_2B_REAL_BASIS.json) (`222,4 s`, entrada **y** salida truncadas estrictamente dentro de `DESC` A5, `23` monedas, spread en vivo `Binance BTCUSDT = 0,020 bp`). *Nota: `mainnet.zklighter.elliot.xyz` no resolvió DNS en esta red.*
+
+### 5.1 `HL vs Binance` con **pata real de precio `mark_HL - mark_BN`**
+
+| Umbral | Hold | `ops` (`d`) | `fund` (`bp`) | **`px_leg` (`sd`, `p5`)** | **`M7` (`7 bp`)** | **`t_day`** | `ex3` | `T19` | **`ROE 2× / 3×`** | `2024 / 2025–26` (`M7`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `>= 2 bp` | `72 h` | `935` (`346`) | `+17,14` | `+2,47` (`10,36`, `-13,60`) | **`+12,61`** | `+10,28` | `+8,24` | `+0,61` | `+7,7 % / +5,1 %` | `+16,62 / +5,23` |
+| `>= 2 bp` | `7 d` | `556` (`257`) | `+30,23` | `+2,79` (`10,28`, `-14,16`) | **`+26,02`** | `+9,50` | `+17,00` | `+14,02` | `+6,8 % / +4,5 %` | `+34,78 / +12,93` |
+| **`>= 3 bp`** | **`72 h`** | `528` (`202`) | `+23,70` | **`+1,90`** (`10,66`, `-15,41`) | **`+18,60`** | **`+10,75`** | **`+13,26`** | `+6,60` | **`+11,3 % / +7,5 %`** | **`+21,17 / +9,28`** |
+| **`>= 3 bp`** | **`7 d`** | `326` (`164`) | `+41,14` | **`+2,77`** (`11,13`, `-14,36`) | **`+36,90`** | **`+9,82`** | **`+27,65`** | **`+24,90`** | **`+9,6 % / +6,4 %`** | **`+41,85 / +21,44`** |
+| **`>= 5 bp`** | **`72 h`** | `224` (`98`) | `+30,56` | **`+3,58`** (`13,66`, `-17,79`) | **`+27,14`** | **`+8,66`** | **`+24,64`** | **`+15,14`** | **`+16,5 % / +11,0 %`** | **`+29,20 / +15,65`** |
+| **`>= 5 bp`** | **`7 d`** | `152` (`75`) | `+53,30` | **`+3,93`** (`13,45`, `-16,47`) | **`+50,23`** | **`+8,38`** | **`+44,68`** | **`+38,23`** | **`+13,1 % / +8,7 %`** | **`+54,60 / +29,08`** |
+
+- **La pata real de base (`mark_HL - mark_BN`) *SUMA* `+1,90` a `+3,93 bp` en las 6 celdas** (el *venue* con *funding* más alto entra con ligera prima y converge hacia el otro), con cola `p5` contenida (`-13,6` a `-17,8 bp`).
+- **Incluso con `3×` de margen total (colchón anti-liquidación incluido), `thr >= 3/5 bp` supera claramente la tasa libre de riesgo (`4,5 %`)**: **`+6,4 %` a `+11,0 %` ann. neto `M7` (`+9,6 %` a `+16,5 %` a `2×`)**.
+
+### 5.2 Réplica independiente en **`HL vs Bybit`** *(sólo pata de funding)*
+
+| Umbral | Hold | `ops` (`d`) | `fund` (`bp`) | **`M7` (`7 bp`)** | **`t_day`** | `ex3` | `T19` | `ROE 2× / 3×` | `2024 / 2025–26` (`M7`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `>= 3 bp` | `72 h` | `444` (`194`) | `+20,99` | **`+13,99`** | **`+11,31`** | `+10,30` | `+1,99` | `+8,5 % / +5,7 %` | `+16,71 / +7,67` |
+| `>= 3 bp` | `7 d` | `293` (`161`) | `+35,42` | **`+28,42`** | **`+10,27`** | `+22,32` | `+16,42` | `+7,4 % / +4,9 %` | `+34,93 / +15,65` |
+| `>= 5 bp` | `72 h` | `162` (`84`) | `+28,03` | **`+21,03`** | **`+11,19`** | `+18,65` | `+9,03` | `+12,8 % / +8,5 %` | `+24,77 / +9,21` |
+| `>= 5 bp` | `7 d` | `115` (`68`) | `+48,78` | **`+41,78`** | **`+10,10`** | `+37,56` | `+29,78` | `+10,9 % / +7,3 %` | `+49,23 / +22,46` |
+
+### 5.3 Veredicto Frente 2B: **`LISTA PARA PREREGISTRO_REP` (espera OK explícito de Nico)**
+- **Supera los 4 criterios de `IDEAS.md`** tanto en `HL vs Binance` (con base real) como en `HL vs Bybit`, y tanto en `2024` como en `2025–2026-09`.
+- **Siguiente paso:** pedir autorización explícita de Nico para redactar `PREREGISTRO_REP.md` y correr la **lectura única congelada de `REP` A5** (`thr >= 3 bp / H = 72 h` y `thr >= 3 bp / H = 7 d`, **`HL vs Binance`**, pata real `mark_HL - mark_BN`, **`CERO HOLDOUT`**).
