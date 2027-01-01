@@ -108,14 +108,15 @@
   "SCHERMAN_S3_S1 (REP)",
   "HL_BINANCE_FUNDING_ARB (REP)",
   "HL_BINANCE_FUNDING_ARB (HOLDOUT+POST_20260930)",
-  "HL_BINANCE_ALTCOINS_E0 (DESC)"
+  "HL_BINANCE_ALTCOINS_E0 (DESC)",
+  "HL_BINANCE_ALTCOINS (REP)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrado E0 DESC A5 de 58 altcoins (2025-2026-09) y modulo oportunista de picos DECAY2 (cero REP/HOLDOUT)",
-  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_REP.md en 58 altcoins (K=2: ALL_THR3_7D y S1_THR12_DECAY2_C7D); Frentes 3 y 4 siguen pendientes",
-  "tras_factor": "F-E0-CRIPTO-HL-BN-ALTCOINS-Y-SPIKES-DESC"
+  "que": "Cerrada lectura unica REP A5 de 58 altcoins (CONFIRMA_REP 2/2, incluso T24=+21/+38 bp, cero HOLDOUT)",
+  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_HOLDOUT.md y lectura unica HOLDOUT A5 + POST_20260930 en 58 altcoins (K=2)",
+  "tras_factor": "F-CRIPTO-HL-BN-ALTCOINS-REP"
  },
  "mejoras": [
   {
@@ -373,6 +374,10 @@
   {
    "fecha": "2027-01-01",
    "que": "En altcoins, salida dinamica DECAY2 (<2 bp) invierte la pata de base de -17 bp a +8,8 bp (t=+2,54)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Paridad DESC 0,000 y confirmacion REP en 58 altcoins (ALL_THR3_7D M12 +33,19, S1_THR12_DECAY2_C7D M12 +49,75)"
   }
  ],
  "carpetas_de_lectura": [
