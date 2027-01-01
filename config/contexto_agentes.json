@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrado E0 DESC A5 de IWM_options->RTY (M2K): SKEW/IV_RATIO/GEX_NEG muertos; unica pista observacional IWM_PCR30_P80_RTH (t_ex +2,09, solape bajo)",
-  "sigue": "Chequear en DESC meseta p75/p80/p85 y transferencia SPY_PCR30->ES / QQQ_PCR30->NQ en RTH antes de pensar en REP; paralelo operativo: auditoria manual M2_WMR_DAILY_PREFIX 16:00:30-16:01:00 UK",
-  "tras_factor": "F-E0-IWM-OPCIONES-RTY-DESC"
+  "que": "Cerrada Stage 2 DESC de PCR30 (IWM/SPY/QQQ -> RTY/ES/NQ): NO_REPETIR (no transfiere a ES/NQ, canasta 3 indices t_ex_d=+1,11, p85 QQQ colapsa)",
+  "sigue": "Opciones EOD standalone cerradas; bajar a ejecucion real M2_WMR_DAILY_PREFIX (16:00:30-16:01:00 UK) o auditar brecha backtest-to-live en props / FCARRY HyroTrader",
+  "tras_factor": "F-E0-PCR30-MESETA-RTH-DESC"
  },
  "mejoras": [
   {
@@ -342,6 +342,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Streaming row-group para IWM_options/SPY_options en Colab (<500 MB RAM, 75s) y registrado esquema nativo gamma/OI/volume en hechos_mercado.json"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Verificacion cross-asset + meseta p75/p80/p85 en 53,6s Colab evito gastar REP en un falso positivo local (IWM_PCR30)"
   }
  ],
  "carpetas_de_lectura": [

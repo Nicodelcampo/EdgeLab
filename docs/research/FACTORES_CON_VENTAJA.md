@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (147)
+## PISTA_VIVA (146)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Diagnostico E0 DESC A5 de sensores propios de la cadena real IWM_options.parquet (foto causal D-1 16:00 NY: SKEW25, PCR30, IV_RATIO, TERM_INV y GEX local +-2% nativo) sobre RTY (M2K) en NOC/RTH/SES** (`F-E0-IWM-OPCIONES-RTY-DESC`, 2027-01-01, Antigravity)
-  - Efecto: DESC A5 (1.261 sesiones 2017-07..2025-11, M2K ,88/,76 RT, cero REP/HOLDOUT, K=20): IWM_SKEW25, SKEW25_ONLY, IV_RATIO, TERM_INV y CAIDA05_GEX NO pasan vara (net1x -9,09 a +8,92, t_ex -1,34 a +1,26). IWM_GEX_LOCAL_NEG NO replica F-IBS10-GEX-LOCAL-NEGATIVO en RTY (IBS10 SES GEX_NEG +,84 n=99 vs GEX_POS +,73 n=28, diff t=-1,40; RTH t=-0,13). Unica pista observacional: IWM_PCR30_P80_RTH (09:32-15:55 NY, n=268, 4,54/m, WR 58,2%, PF 1,27, gr +,13, n1 +,25, n2 +,37, ctrl -,08, EX +,21, t_ex +2,085, ex5 +,74, ea/la +,10/+,39, ev/od +,16/+,86, solape P/I/S=15/14/18%); en NOC pierde (-,63, t_ex=-0,96)
-  - Dónde: IWM_options.parquet + SPY_options.parquet (LambdaClass) -> RTY_M1_nonadj_utc.parquet (SOLO DESC A5)
-  - Siguiente: NO gastar REP todavia ni repetir SKEW25/IV_RATIO/GEX_NEG en RTY. Unico chequeo barato DESC antes de decidir REP: meseta p75/p80/p85 y transferencia fuera de activo (SPY_PCR30->ES, QQQ_PCR30->NQ) en RTH
-  - Evidencia: `docs/research/e0_iwm_opciones_rty_desc_20270101/IDEAS.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_RESULTADOS.json`
 - **GBPUSD corto tras el Fix de Londres 16:00 UK en el ultimo dia habil del mes (EOM) vs dias NON_EOM, medido al segundo con ticks/s1 reales (8,75 anos DESC)** (`F-GBPUSD-LONDON-EOM-TICK`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, n=59 EOM vs 1.234 NON_EOM, 0,0 % empates, spread real 0,54-0,57 pb): SHORT_FIX_1600 h=1800s (lat=1/5/60s) da WR 69,5 %, EV90 +32,0 % (t +2,79), EV74 +20,9 % (sobre el payout real 73,9 % PUT de Deriv), ea/la +22,9/+44,4 % vs NON_EOM WR 47,2-48,5 % (EV90 -7,8 a -10,3 %, t -2,87 a -3,82). FADE_PREFIX_15M lat=60s h=900s: WR 67,8 %, lineal +2,85 pb (t +2,02), EV90 +28,8 % (t +2,47), EV74 +18,0 %
   - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
@@ -2435,10 +2430,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (435)
+## NO_REPETIR (436)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Meseta p75/p80/p85 y transferencia cross-asset de PCR30 (IWM->RTY, SPY->ES, QQQ->NQ) en RTH (09:32-15:55 NY) con contraste NOC p80** (`F-E0-PCR30-MESETA-RTH-DESC`, 2027-01-01, Antigravity)
+  - Efecto: DESC A5 (cero REP/HOLDOUT): IWM->RTY tiene meseta local (p75/p80/p85: gr +,94/+,33/+,46, t_ex +1,99/+2,10/+1,83, ex5>0; NOC -,46), pero NO transfiere con potencia a ES ni NQ: SPY->ES FULL pierde a 2x (-,23/-,75/-,11, t_ex<=+1,15, ex5<0); QQQ->NQ FULL t_ex<=+0,89 y ex5<0, y COLAPSA en p85 (la_ge2022 -,50, t_ex -0,92). Canasta 3 indices 2017-2025 agrupada por fecha: p75 +,43/,26 t_ex_d=+1,21; p80 +,34/+,20 PF 1,09 t_ex_d=+1,11 ea/la +10,89/+,16; p85 +,03/-,11 t_ex_d=+0,46. Corr pcr30_p252: IWM-SPY 0,290, SPY-QQQ 0,287, IWM-QQQ 0,033
+  - Dónde: IWM/SPY/QQQ_options.parquet (LambdaClass) -> RTY/ES/NQ_M1_nonadj_utc.parquet (SOLO DESC A5)
+  - Siguiente: No gastar REP ni repetir PCR30/SKEW25/IV_RATIO/GEX_NEG de opciones EOD como senal intradia standalone en RTY/ES/NQ. Enfocar en ejecucion real M2_WMR_DAILY_PREFIX o auditoria de brecha backtest-to-live / FCARRY HyroTrader
+  - Evidencia: `docs/research/e0_iwm_opciones_rty_desc_20270101/IDEAS.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_RESULTADOS.json`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_PCR30_MESETA.json`
 - **Fade de la reapertura del oro XAUUSD (18:05 NY -> 20:00 NY) hacia 60s/300s/900s o 02:00 NY, medido al segundo con spread bid/ask real en 8,75 anos DESC** (`F-GOLD-REOPEN-SEC-NO`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, 1.187 sesiones, edgelab-forex-s1-20261230 + xauusd-ticks-m1): 60-900s todos negativos (-2,33 a -3,51 pb, t -1,18 a -16,64). TO_0200NY thr>=0,2% (n=183) +5,53 pb (t +1,17), EV90 +7,98 % (t +1,14), ea/la +20,58/-2,00 pb, ev/od -5,48/+13,34 pb. thr>=0,3% (n=102) +5,90 pb (t +0,85), ea/la +20,68/-0,25 pb, ev/od -9,02/+16,78 pb
   - Dónde: XAUUSD spot Dukascopy 18:05 NY -> 02:00 NY (2018-2026-09), DESC

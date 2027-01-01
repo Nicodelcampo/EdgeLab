@@ -61,3 +61,43 @@ Artefactos: [IDEAS.md](IDEAS.md), [colab_e0_iwm_rty_desc.py](colab_e0_iwm_rty_de
 ## 3. Conclusiones y siguiente paso
 1. **Descartar (`NO_REPETIR`):** `IWM_SKEW25`, `IWM_SKEW25_ONLY`, `IWM_SPY_IV_RATIO`, `CAIDA05_GEX` y la hipótesis de que `IWM_GEX_LOCAL_NEG` replica `F-IBS10-GEX-LOCAL-NEGATIVO` en `RTY`.
 2. **Única pista observacional barata de verificar antes de `REP`:** **`IWM_PCR30_P80_RTH`** (`09:32–15:55 NY`, `n=268`, `net2x +\$8,37`, `EX +\$18,21`, `t_ex +2,09`, `ea/la` y `ev/od` ambos positivos, mínimo solape con `PANICO`/`IBS10`/`SPY_SKEW25`). Validar **sin gastar `REP`** su meseta (`p75/p80/p85`) y transferencia a `SPY_PCR30 → ES` y `QQQ_PCR30 → NQ` en `DESC`.
+
+---
+
+## 4. Verificación de meseta (`p75/p80/p85`) y transferencia fuera de activo (`PCR30` en `RTH`, `DESC` A5)
+
+*(Advertencia metodológica: `SPY_PCR30` ya gastó lectura en la canasta de 15 en sesión entera; aquí se usa exclusivamente en `DESC` A5 como prueba de mecanismo cross-asset junto a `QQQ_PCR30 → NQ` e `IWM_PCR30 → RTY`.)*
+Artefactos: [colab_e0_pcr30_meseta_desc.py](colab_e0_pcr30_meseta_desc.py), [E0_PCR30_MESETA.json](E0_PCR30_MESETA.json) (`53,6 s` Colab CPU, `0` sesiones activas).
+Correlación diaria `pcr30_p252` (`DESC`): `IWM–SPY = 0,290`, `SPY–QQQ = 0,287`, `IWM–QQQ = 0,033`.
+
+### 4.1 Por índice (`09:32–15:55 NY`, contraste `NOC p80`)
+
+| Serie | `n` (`ops/m`) | `WR` | `PF` | Bruto | `net1×` (`2×`) | `ctrl` | **`EX`** | **`t_ex`** | `ex5` | `ea / la` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `IWM→RTY FULL RTH p75` | `321` (`5,4`) | `58,3 %` | `1,21` | `+\$11,94` | `+\$9,06` (`+\$6,18`) | `-\$3,95` | `+\$15,89` | `+1,99` | `+\$1,82` | `-1,60 / +16,99` |
+| **`IWM→RTY FULL RTH p80`** | `269` (`4,6`) | `58,4 %` | `1,27` | `+\$14,33` | `+\$11,45` (`+\$8,57`) | `-\$3,95` | `+\$18,28` | `+2,10` | `+\$2,97` | `+4,64 / +16,39` |
+| `IWM→RTY FULL RTH p85` | `210` (`3,6`) | `57,1 %` | `1,26` | `+\$13,46` | `+\$10,58` (`+\$7,70`) | `-\$3,95` | `+\$17,41` | `+1,83` | `+\$0,72` | `+5,38 / +14,26` |
+| `IWM→RTY FULL NOC p80` | `269` (`4,6`) | `55,4 %` | `0,90` | `-\$0,58` | `-\$3,46` (`-\$6,34`) | `+\$5,29` | `-\$5,87` | `-0,94` | — | — |
+| `SPY→ES FULL RTH p75` | `658` (`5,3`) | `52,3 %` | `1,08` | `+\$9,33` | `+\$3,55` (`-\$2,23`) | `+\$1,08` | `+\$8,25` | `+1,14` | `-\$4,28` | `+0,65 / +11,64` |
+| `SPY→ES FULL RTH p80` | `529` (`4,3`) | `53,7 %` | `1,11` | `+\$10,81` | `+\$5,03` (`-\$0,75`) | `+\$1,08` | `+\$9,73` | `+1,15` | `-\$4,66` | `-0,34 / +19,96` |
+| `SPY→ES FULL RTH p85` | `402` (`3,3`) | `52,2 %` | `1,08` | `+\$9,45` | `+\$3,67` (`-\$2,11`) | `+\$1,08` | `+\$8,37` | `+0,81` | `-\$9,14` | `-3,15 / +22,71` |
+| `SPY→ES 17–25 RTH p80` | `248` (`4,2`) | `58,9 %` | `1,23` | `+\$21,22` | `+\$15,44` (`+\$9,66`) | `+\$0,60` | `+\$20,62` | `+1,19` | `-\$5,25` | `+9,58 / +19,96` |
+| `SPY→ES 17–25 NOC p80` | `248` (`4,2`) | `52,0 %` | `0,84` | `-\$1,68` | `-\$7,46` (`-\$13,24`) | `+\$6,45` | `-\$8,13` | `-0,86` | — | — |
+| `QQQ→NQ FULL RTH p75` | `502` (`5,1`) | `54,2 %` | `1,18` | `+\$14,43` | `+\$10,47` (`+\$6,51`) | `+\$2,73` | `+\$11,70` | `+0,89` | `-\$2,37` | `+10,77 / +9,55` |
+| `QQQ→NQ FULL RTH p80` | `414` (`4,2`) | `54,8 %` | `1,20` | `+\$15,19` | `+\$11,23` (`+\$7,27`) | `+\$2,73` | `+\$12,46` | `+0,86` | `-\$3,40` | `+11,78 / +9,54` |
+| `QQQ→NQ FULL RTH p85` | `303` (`3,1`) | `53,8 %` | `0,82` | `-\$7,00` | `-\$10,96` (`-\$14,92`) | `+\$2,73` | `-\$9,73` | `-0,78` | `-\$19,13` | `+8,07 / -75,50` |
+| `QQQ→NQ 17–25 RTH p80` | `230` (`3,9`) | `55,6 %` | `1,20` | `+\$21,39` | `+\$17,43` (`+\$13,47`) | `+\$2,85` | `+\$18,54` | `+0,73` | `-\$9,03` | `+23,61 / +9,54` |
+| `QQQ→NQ 17–25 RTH p85` | `165` (`2,8`) | `53,3 %` | `0,78` | `-\$17,43` | `-\$21,39` (`-\$25,35`) | `+\$2,85` | `-\$20,29` | `-0,92` | `-\$36,95` | `+17,49 / -75,50` |
+
+### 4.2 Canasta conjunta `3` índices (`RTY+ES+NQ`, `2017–2025`, agrupada por fecha `ymd`)
+
+| Umbral | `ops` (`días`) | `WR_d` | `PF_d` | Bruto | `net1×` (`2×`) | `ctrl` | **`EX`** | **`t_ex_d`** | `ea / la` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `p75` | `910` (`651`) | `54,8 %` | `1,09` | `+\$9,59` | `+\$5,43` (`+\$1,26`) | `-\$0,30` | `+\$9,90` | `+1,21` | `+9,03 / +2,03` |
+| `p80` | `747` (`549`) | `55,6 %` | `1,09` | `+\$9,48` | `+\$5,34` (`+\$1,20`) | `-\$0,34` | `+\$9,82` | `+1,11` | `+10,89 / +0,16` |
+| `p85` | `564` (`442`) | `54,3 %` | `1,00` | `+\$4,17` | `+\$0,03` (`-\$4,11`) | `-\$0,43` | `+\$4,60` | `+0,46` | `+7,82 / -6,89` |
+
+### 4.3 Veredicto final Stage 2: **`NO_REPETIR` (NO gastar `REP`)**
+- Aunque `IWM→RTY` solo dibuja una meseta local limpia (`p75/p80/p85`, `t_ex +1,83..+2,10`, `ex5 > 0`), **el mecanismo no transfiere con potencia a `ES` ni `NQ`**: todas las celdas `SPY→ES` y `QQQ→NQ` tienen `t_ex <= +1,19` y `ex5 < 0`; `SPY→ES FULL` pierde a costo `2×`; `QQQ→NQ p85` colapsa (`-\$75,50` post-2022).
+- La canasta de `3` índices agrupada por día rinde **`+\$5,34` (`2× +\$1,20`, `PF 1,09`, `t_ex_d = +1,11`, `la_ge2022 = +\$0,16`)** en `p80` y cae a **`-\$4,11` (`2×`)** en `p85`. Además `IWM→RTY` (`+\$11,94..+\$14,33` bruto) queda por debajo del `\$17,60` exigido por `LUGAR.csv`.
+- **Cierre:** se cierra la familia `PCR30` RTH como **`NO_REPETIR`** sin gastar `REP` ni `HOLDOUT`.
