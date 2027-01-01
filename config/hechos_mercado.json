@@ -126,6 +126,12 @@
       "tags": ["skew", "cboe", "spy", "opciones", "vix"]
     },
     {
+      "id": "IWM_OPTIONS_SCHEMA_LAMBDA",
+      "nota": "`IWM_options.parquet` (2008-02-15..2025-12-15, 309 MB) y `SPY_options.parquet` (2008-01-08..2025-12-12, 632 MB) de LambdaClass traen `volume`, `open_interest` y `gamma` nativos; `IWM` pasa 60,76% de los días en `GEX_local < 0` vs 42,14% en `SPY` (corr `gex_local = 0,605`, `skew25_p252 = 0,572`). Procesar row-group por row-group para mantener RAM < 500 MB en Colab.",
+      "fuente": "docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md",
+      "tags": ["iwm", "spy", "opciones", "gex", "pcr30", "rty", "m2k"]
+    },
+    {
       "id": "VXD_GVZ_FECHA_INICIO_CBOE11",
       "nota": "En `edgelab-cboe-vol-11-diario-20261228`, los archivos sueltos `VXD_daily.parquet`/`GVZ_daily.parquet` arrancan recién el 2009-09-18; para la serie extendida desde 2006+ (`vxd_close`/`vxn_close`/`rvx_close` desde 2006-01-03, `gvz_close` desde 2008-06-03) usar `cboe_11_volatility_daily_dev_ext2006.parquet` del mismo dataset.",
       "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md",

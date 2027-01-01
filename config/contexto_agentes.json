@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrada lectura unica REP A5 de SCHERMAN S3_GLOBAL_EQ y S1_DIV_VOL (paridad DESC 0,0000, cero HOLDOUT)",
-  "sigue": "No abrir HOLDOUT en Scherman S3/S1; mantener S1_DIV_VOL/nucleo EQ5 y S2I FCARRY en seguimiento en papel; auditar M2_WMR_DAILY_PREFIX en vivo 16:00:30-16:01:00 UK",
-  "tras_factor": "F-SCHERMAN-S3-S1-REP"
+  "que": "Cerrado E0 DESC A5 de IWM_options->RTY (M2K): SKEW/IV_RATIO/GEX_NEG muertos; unica pista observacional IWM_PCR30_P80_RTH (t_ex +2,09, solape bajo)",
+  "sigue": "Chequear en DESC meseta p75/p80/p85 y transferencia SPY_PCR30->ES / QQQ_PCR30->NQ en RTH antes de pensar en REP; paralelo operativo: auditoria manual M2_WMR_DAILY_PREFIX 16:00:30-16:01:00 UK",
+  "tras_factor": "F-E0-IWM-OPCIONES-RTY-DESC"
  },
  "mejoras": [
   {
@@ -338,6 +338,10 @@
   {
    "fecha": "2027-01-01",
    "que": "En edgelab-cboe-vol-11-diario-20261228 usar cboe_11_volatility_daily_dev_ext2006.parquet (2006+) en vez de VXD/GVZ_daily sueltos (2009-09-18)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Streaming row-group para IWM_options/SPY_options en Colab (<500 MB RAM, 75s) y registrado esquema nativo gamma/OI/volume en hechos_mercado.json"
   }
  ],
  "carpetas_de_lectura": [

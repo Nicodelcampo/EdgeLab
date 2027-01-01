@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (146)
+## PISTA_VIVA (147)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Diagnostico E0 DESC A5 de sensores propios de la cadena real IWM_options.parquet (foto causal D-1 16:00 NY: SKEW25, PCR30, IV_RATIO, TERM_INV y GEX local +-2% nativo) sobre RTY (M2K) en NOC/RTH/SES** (`F-E0-IWM-OPCIONES-RTY-DESC`, 2027-01-01, Antigravity)
+  - Efecto: DESC A5 (1.261 sesiones 2017-07..2025-11, M2K ,88/,76 RT, cero REP/HOLDOUT, K=20): IWM_SKEW25, SKEW25_ONLY, IV_RATIO, TERM_INV y CAIDA05_GEX NO pasan vara (net1x -9,09 a +8,92, t_ex -1,34 a +1,26). IWM_GEX_LOCAL_NEG NO replica F-IBS10-GEX-LOCAL-NEGATIVO en RTY (IBS10 SES GEX_NEG +,84 n=99 vs GEX_POS +,73 n=28, diff t=-1,40; RTH t=-0,13). Unica pista observacional: IWM_PCR30_P80_RTH (09:32-15:55 NY, n=268, 4,54/m, WR 58,2%, PF 1,27, gr +,13, n1 +,25, n2 +,37, ctrl -,08, EX +,21, t_ex +2,085, ex5 +,74, ea/la +,10/+,39, ev/od +,16/+,86, solape P/I/S=15/14/18%); en NOC pierde (-,63, t_ex=-0,96)
+  - Dónde: IWM_options.parquet + SPY_options.parquet (LambdaClass) -> RTY_M1_nonadj_utc.parquet (SOLO DESC A5)
+  - Siguiente: NO gastar REP todavia ni repetir SKEW25/IV_RATIO/GEX_NEG en RTY. Unico chequeo barato DESC antes de decidir REP: meseta p75/p80/p85 y transferencia fuera de activo (SPY_PCR30->ES, QQQ_PCR30->NQ) en RTH
+  - Evidencia: `docs/research/e0_iwm_opciones_rty_desc_20270101/IDEAS.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_RESULTADOS.json`
 - **GBPUSD corto tras el Fix de Londres 16:00 UK en el ultimo dia habil del mes (EOM) vs dias NON_EOM, medido al segundo con ticks/s1 reales (8,75 anos DESC)** (`F-GBPUSD-LONDON-EOM-TICK`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, n=59 EOM vs 1.234 NON_EOM, 0,0 % empates, spread real 0,54-0,57 pb): SHORT_FIX_1600 h=1800s (lat=1/5/60s) da WR 69,5 %, EV90 +32,0 % (t +2,79), EV74 +20,9 % (sobre el payout real 73,9 % PUT de Deriv), ea/la +22,9/+44,4 % vs NON_EOM WR 47,2-48,5 % (EV90 -7,8 a -10,3 %, t -2,87 a -3,82). FADE_PREFIX_15M lat=60s h=900s: WR 67,8 %, lineal +2,85 pb (t +2,02), EV90 +28,8 % (t +2,47), EV74 +18,0 %
   - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
