@@ -127,8 +127,8 @@
     },
     {
       "id": "VXD_GVZ_FECHA_INICIO_CBOE11",
-      "nota": "`edgelab-cboe-vol-11-diario-20261228` arranca VXD y GVZ recién el 2009-09-18; para 2006+ de VXD/VIX/VXN/RVX usar `cboe_volatility_daily.parquet` de `edgelab-nt8-m1-futuros`.",
-      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
+      "nota": "En `edgelab-cboe-vol-11-diario-20261228`, los archivos sueltos `VXD_daily.parquet`/`GVZ_daily.parquet` arrancan recién el 2009-09-18; para la serie extendida desde 2006+ (`vxd_close`/`vxn_close`/`rvx_close` desde 2006-01-03, `gvz_close` desde 2008-06-03) usar `cboe_11_volatility_daily_dev_ext2006.parquet` del mismo dataset.",
+      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md",
       "tags": ["vxd", "gvz", "cboe", "scherman", "s1"]
     }
   ],
@@ -149,16 +149,16 @@
     },
     {
       "id": "F-SCHERMAN-S3-GLOBAL-INDICES",
-      "estado_rep": "REP_VIRGEN",
-      "resumen": "9/10 índices globales no vistos positivos; REP aún NO leído (abortó por paridad S1: VXD de cboe-vol-11 arranca 2009-09-18 vs 2006 en cboe_volatility_daily.parquet).",
-      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
+      "estado_rep": "REP_NO_CONFIRMA",
+      "resumen": "REP A5 leído (paridad DESC 0,0000, cero HOLDOUT): NO_CONFIRMA_REP (2/4 criterios). n=158 (94d), 5/8+, WR 65,2%, PF 1,26, net +16,33 pb (2x +13,56), pero ctrl +21,97 -> EX -5,63 pb, t_ex=-0,348. Futuros US empatan deriva; FRA/ESP/AUS pierden; sólo JPNIDXJPY (+86,64 pb, EX +89,07, t_ex +1,732) bate control. No gastar HOLDOUT.",
+      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md",
       "tags": ["scherman", "s3", "indices", "swing"]
     },
     {
       "id": "F-SCHERMAN-S1-OUT-OF-ASSET",
-      "estado_rep": "REP_VIRGEN",
-      "resumen": "8/8 pares no vistos positivos (YM+VXD, XAUUSD+GVZ); REP aún NO leído (usar cboe_volatility_daily.parquet 2006+ para VXD y alinear XAUUSD_m1_jforex antes de reintentar).",
-      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
+      "estado_rep": "REP_NO_CONFIRMA",
+      "resumen": "REP A5 leído (paridad DESC 0,0000, cero HOLDOUT): NO_CONFIRMA_REP estricto (3/4 criterios; falla t_ex>=1,65). n=47 (46d), 3/4+, WR 66,0%, PF 1,68, net +60,39 pb (2x +57,64, ea/la +51/+71), ctrl +50,51 -> EX +9,88 pb, t_ex=+0,228. No gastar HOLDOUT; seguir en papel.",
+      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md",
       "tags": ["scherman", "s1", "xauusd", "gvz", "vxd", "swing"]
     },
     {

@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Colab Study 1B (FIX): Paridad DESC (<=5%) + lectura UNICA congelada REP A5 de SCHERMAN S3_GLOBAL_EQ + S1_DIV_VOL.
+"""Colab Study 1B (EXACT PARITY): Paridad DESC (<=5%, esperado 0.0%) + lectura UNICA congelada REP A5
+de SCHERMAN S3_GLOBAL_EQ (8 indices) + S1_DIV_VOL (4 pares).
+
+Alineado verbatim a colab_ronda_e_desc.py (VOL_FILE=cboe_11_volatility_daily_dev_ext2006.parquet,
+FUT_SLUG=edgelab-nt8-m1-v2-20261222, M1_SLUG=edgelab-dukascopy-m1-20261222, load_daily, eval_s3, eval_s1,
+backtest_vs_uncond).
 
 AUTORIZADO POR NICO EL 2026-12-31. STRICTLY < 2026-09-30T22:00:00Z. CERO HOLDOUT / HOLDOUT_SELLADO.
 """
 from __future__ import annotations
 
 import datetime as dt
+import gc
 import hashlib
 import json
 import math
@@ -14,27 +20,32 @@ import time
 import zipfile
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
-SHARED = Path("/content/shared_scherman")
-SHARED.mkdir(parents=True, exist_ok=True)
 OUT_JSON = Path("/content/scherman_rep.json")
+DATA_DIR = Path("/content/scherman_rep_data")
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-HOLDOUT_PRIMERA_SESION_INT = 20261001
-HOLDOUT_APERTURA_UTC_NS = 1_790_805_600_000_000_000
+HOLDOUT_UTC = pd.Timestamp("2026-09-30T22:00:00Z")
+HOLDOUT_FIRST_YMD = 20261001
 A5_SEMILLA = "EdgeLab-HOLDOUT-A5-v1"
 A5_REPARTO = (("DESC", 7), ("REP", 2), ("HOLDOUT", 3))
 _A5_CACHE: dict[int, dict[int, str]] = {}
-NY_TZ = ZoneInfo("America/New_York")
+
+VOL_SLUG = "nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228"
+VOL_FILE = "cboe_11_volatility_daily_dev_ext2006.parquet"
+FUT_SLUG = "nicolasbuttaro/edgelab-nt8-m1-v2-20261222"
+M1_SLUG = "nicolasbuttaro/edgelab-dukascopy-m1-20261222"
 
 
 def a5_meses(anio: int) -> dict[int, str]:
     anio = int(anio)
     if anio not in _A5_CACHE:
-        sem = int.from_bytes(hashlib.sha256(f"{A5_SEMILLA}:{anio}".encode()).digest()[:8], "little")
+        sem = int.from_bytes(
+            hashlib.sha256(f"{A5_SEMILLA}:{anio}".encode()).digest()[:8], "little"
+        )
         perm = np.random.default_rng(sem).permutation(np.arange(1, 13))
         out, i = {}, 0
         for nombre, k in A5_REPARTO:
@@ -45,381 +56,467 @@ def a5_meses(anio: int) -> dict[int, str]:
     return _A5_CACHE[anio]
 
 
-def _dia_habil(td: int, paso: int) -> int:
-    d = dt.date(td // 10000, (td // 100) % 100, td % 100) + dt.timedelta(days=paso)
-    while d.weekday() >= 5:
-        d += dt.timedelta(days=paso)
-    return int(d.strftime("%Y%m%d"))
+def is_partition_ymd(ymd: int, target_bloque: str) -> bool:
+    if ymd >= HOLDOUT_FIRST_YMD or ymd < 20060101:
+        return False
+    return a5_meses(ymd // 10000)[(ymd // 100) % 100] == target_bloque
 
 
-def a5_bloque(td: int) -> str:
-    td = int(td)
-    if td >= HOLDOUT_PRIMERA_SESION_INT:
-        return "TERMINAL"
-    b = a5_meses(td // 10000)[(td // 100) % 100]
-    if b != "HOLDOUT":
-        prev_d, next_d = _dia_habil(td, -1), _dia_habil(td, 1)
-        if prev_d < HOLDOUT_PRIMERA_SESION_INT and a5_meses(prev_d // 10000)[(prev_d // 100) % 100] == "HOLDOUT":
-            return "EMBARGO"
-        if next_d < HOLDOUT_PRIMERA_SESION_INT and a5_meses(next_d // 10000)[(next_d // 100) % 100] == "HOLDOUT":
-            return "EMBARGO"
-    return b
+def download_file(slug: str, fname: str) -> Path:
+    target = DATA_DIR / fname
+    if not target.exists():
+        print(f"  DL {slug} :: {fname}", flush=True)
+        for att in range(3):
+            r = subprocess.run(
+                ["kaggle", "datasets", "download", "-d", slug, "-f", fname, "-p", str(DATA_DIR), "--force"],
+                capture_output=True, text=True,
+            )
+            if r.returncode == 0:
+                break
+            if att == 2:
+                raise RuntimeError(f"Failed {slug}/{fname}: {r.stderr[-300:]}")
+            time.sleep(4 * (att + 1))
+        zf = DATA_DIR / f"{fname}.zip"
+        if zf.exists():
+            with zipfile.ZipFile(zf, "r") as z:
+                z.extractall(DATA_DIR)
+            zf.unlink()
+    assert target.exists(), f"Missing {target}"
+    return target
 
 
-def enderezar_reloj(t: pd.DatetimeIndex) -> pd.DatetimeIndex:
-    a, b = pd.Timestamp("2020-10-18 10:00"), pd.Timestamp("2020-10-23 09:49")
-    c, d = pd.Timestamp("2020-10-23 12:00"), pd.Timestamp("2020-10-23 21:30")
-    q = (t >= a) & (t < b)
-    if not q.any() or ((t >= c) & (t < d)).sum() > 10:
-        return t
-    return t.where(~q, t + pd.Timedelta(minutes=672))
+def load_daily(slug: str, fname: str, mode: str) -> pd.DataFrame:
+    """Exact copy of colab_ronda_e_desc.py load_daily (rth_us or utc)."""
+    df = pd.read_parquet(download_file(slug, fname))
+    cols = {c.lower(): c for c in df.columns}
+    tcol = next((cols[k] for k in ("time_utc_ns", "ts_utc_ns", "time_utc", "datetime", "timestamp", "time") if k in cols), None)
+    idx = pd.DatetimeIndex(pd.to_datetime(df[tcol], unit="ns" if (tcol and "ns" in tcol) else None, utc=True)) if tcol else pd.DatetimeIndex(df.index)
+    idx = idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC")
+
+    def _mid(b_name: str, a_name: str, fallback: str):
+        if b_name in cols and a_name in cols:
+            return 0.5 * (df[cols[b_name]].to_numpy(np.float64) + df[cols[a_name]].to_numpy(np.float64))
+        return df[cols[fallback]].to_numpy(np.float64)
+
+    w = pd.DataFrame({
+        "open": _mid("bid_open", "ask_open", "open"),
+        "high": _mid("bid_high", "ask_high", "high"),
+        "low": _mid("bid_low", "ask_low", "low"),
+        "close": _mid("bid_close", "ask_close", "close"),
+    }, index=idx)
+    w = w.loc[w.index < HOLDOUT_UTC]
+    w = w[~w.index.duplicated(keep="last")].sort_index()
+
+    if mode == "rth_us":
+        ny = w.index.tz_convert("America/New_York")
+        m = ((ny.hour == 9) & (ny.minute >= 30)) | ((ny.hour >= 10) & (ny.hour < 16))
+        w = w[m]
+        d_norm = ny[m].normalize().tz_localize(None)
+    else:
+        d_norm = w.index.normalize().tz_localize(None)
+
+    daily = w.groupby(d_norm).agg(
+        open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), bars=("close", "count")
+    ).sort_index()
+    daily = daily[(daily.index.dayofweek < 5) & (daily["bars"] >= 30) & (daily["close"] > 0)]
+    daily = daily.loc[daily.index < pd.Timestamp("2026-10-01")]
+    return daily
 
 
-def dl_file(slug: str, fname: str, subdir: str) -> Path:
-    dest = SHARED / subdir
-    dest.mkdir(parents=True, exist_ok=True)
-    found = list(dest.rglob(fname))
-    if found:
-        return found[0]
-    print(f"  DL {slug} :: {fname}", flush=True)
-    for att in range(3):
-        r = subprocess.run(
-            ["kaggle", "datasets", "download", "-d", slug, "-f", fname, "-p", str(dest), "--force"],
-            capture_output=True, text=True,
-        )
-        if r.returncode == 0:
+def _welch(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
+    diff = float(x.mean() - y.mean())
+    vx = float(x.var(ddof=1)) / len(x) if len(x) > 1 else 0.0
+    vy = float(y.var(ddof=1)) / len(y) if len(y) > 1 else 0.0
+    se = float(np.sqrt(vx + vy))
+    return diff, (diff / se if se > 0 else 0.0)
+
+
+def backtest_vs_uncond(
+    df: pd.DataFrame,
+    entry_cond: np.ndarray,
+    exit_fn,
+    cost_bps: float,
+    max_hold: int,
+    label: str,
+    target_bloque: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Exact copy of colab_ronda_e_desc.py backtest_vs_uncond, generalized to target_bloque."""
+    dates = df.index
+    ymd = (dates.year * 10000 + dates.month * 100 + dates.day).to_numpy(np.int32)
+    op = df["open"].to_numpy(np.float64)
+    cl = df["close"].to_numpy(np.float64)
+    n = len(df)
+    trades: list[dict[str, Any]] = []
+    i = 205
+    while i < n - 2:
+        if not entry_cond[i] or not is_partition_ymd(int(ymd[i]), target_bloque):
+            i += 1
+            continue
+        e_i = i + 1  # lat=1 next open
+        if e_i >= n - 1 or not (np.isfinite(op[e_i]) and op[e_i] > 0):
+            i += 1
+            continue
+        x_i = None
+        for j in range(e_i + 1, min(n, e_i + max_hold + 1)):
+            if exit_fn(j):
+                x_i = j
+                break
+        if x_i is None:
+            x_i = min(n - 1, e_i + max_hold)
+        if int(ymd[x_i]) >= HOLDOUT_FIRST_YMD:
             break
-        time.sleep(4 * (att + 1))
-    else:
-        raise RuntimeError(f"Failed {slug}/{fname}: {r.stderr[-250:]}")
-    zf = dest / f"{fname}.zip"
-    if zf.exists():
-        with zipfile.ZipFile(zf, "r") as z:
-            z.extractall(dest)
-        zf.unlink()
-    found = list(dest.rglob(fname))
-    if not found:
-        raise FileNotFoundError(f"Missing {fname} under {dest}")
-    return found[0]
+        # Strict isolation check: never allow a HOLDOUT signal or >= 20261001 exit
+        assert is_partition_ymd(int(ymd[i]), target_bloque)
+        assert int(ymd[x_i]) < HOLDOUT_FIRST_YMD
+        assert a5_meses(int(ymd[i]) // 10000)[(int(ymd[i]) // 100) % 100] != "HOLDOUT"
 
+        gb = (cl[x_i] / op[e_i] - 1.0) * 1e4
+        trades.append({
+            "activo": label,
+            "ymd_sig": int(ymd[i]),
+            "ymd_in": int(ymd[e_i]),
+            "ymd_out": int(ymd[x_i]),
+            "hold": int(x_i - e_i),
+            "gross_bps": float(gb),
+            "net_bps": float(gb - cost_bps),
+            "net2x_bps": float(gb - 2.0 * cost_bps),
+            "cost_bps": float(cost_bps),
+        })
+        i = x_i + 1
 
-def load_nt8_d1(slug: str, fname: str, mode: str = "rth") -> pd.DataFrame:
-    fp = dl_file(slug, fname, "nt8")
-    df = pd.read_parquet(fp)
-    t_raw = pd.DatetimeIndex(df.index if "datetime" not in df.columns else df["datetime"]).as_unit("ns")
-    ok = t_raw.asi8 < HOLDOUT_APERTURA_UTC_NS
-    df, t_raw = df.loc[ok], t_raw[ok]
-    t_raw = enderezar_reloj(t_raw)
-    cols = {c.lower(): c for c in df.columns}
-    o = df[cols["open"]].to_numpy(np.float64)
-    h = df[cols["high"]].to_numpy(np.float64)
-    l = df[cols["low"]].to_numpy(np.float64)
-    c = df[cols["close"]].to_numpy(np.float64)
-    ny = t_raw.tz_localize("UTC").tz_convert(NY_TZ).tz_localize(None)
-    if mode == "full":
-        ses_dt = ny + pd.Timedelta(hours=6)
-        keep = (ses_dt.dayofweek < 5) & (o > 0) & (c > 0)
-        ymds = (ses_dt[keep].year * 10000 + ses_dt[keep].month * 100 + ses_dt[keep].day).to_numpy(np.int64)
-    else:
-        mins = (ny.hour * 60 + ny.minute).to_numpy()
-        keep = (mins >= 570) & (mins < 960) & (ny.dayofweek < 5) & (o > 0) & (c > 0)
-        ymds = (ny[keep].year * 10000 + ny[keep].month * 100 + ny[keep].day).to_numpy(np.int64)
-    tmp = pd.DataFrame({"ymd": ymds, "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep]})
-    d1 = tmp.groupby("ymd").agg(open=("o", "first"), high=("h", "max"), low=("l", "min"), close=("c", "last"), n=("c", "size"))
-    d1 = d1[(d1["n"] >= 60) & (d1.index < HOLDOUT_PRIMERA_SESION_INT)].drop(columns=["n"]).reset_index()
-    d1["bloque"] = d1["ymd"].map(a5_bloque)
-    return d1
-
-
-def load_dk_d1(slug: str, fname: str) -> pd.DataFrame:
-    fp = dl_file(slug, fname, "dk")
-    df = pd.read_parquet(fp)
-    cols = {c.lower(): c for c in df.columns}
-    tcol = cols.get("time_utc_ns") or cols.get("ts_utc_ns") or cols.get("time") or cols.get("timestamp")
-    t_raw = pd.DatetimeIndex(df.index if tcol is None else df[tcol]).as_unit("ns")
-    ok = t_raw.asi8 < HOLDOUT_APERTURA_UTC_NS
-    df, t_raw = df.loc[ok], t_raw[ok]
-    if "bid_open" in cols and "ask_open" in cols:
-        o = 0.5 * (df[cols["bid_open"]].to_numpy(float) + df[cols["ask_open"]].to_numpy(float))
-        c = 0.5 * (df[cols["bid_close"]].to_numpy(float) + df[cols["ask_close"]].to_numpy(float))
-        h = 0.5 * (df[cols["bid_high"]].to_numpy(float) + df[cols["ask_high"]].to_numpy(float))
-        l = 0.5 * (df[cols["bid_low"]].to_numpy(float) + df[cols["ask_low"]].to_numpy(float))
-    else:
-        o = df[cols["open"]].to_numpy(float)
-        h = df[cols["high"]].to_numpy(float)
-        l = df[cols["low"]].to_numpy(float)
-        c = df[cols["close"]].to_numpy(float)
-    ok2 = (t_raw.dayofweek < 5) & (o > 0) & (c > 0) & np.isfinite(o) & np.isfinite(c)
-    tmp = pd.DataFrame({"ymd": (t_raw[ok2].year * 10000 + t_raw[ok2].month * 100 + t_raw[ok2].day).to_numpy(np.int64),
-                        "o": o[ok2], "h": h[ok2], "l": l[ok2], "c": c[ok2]})
-    d1 = tmp.groupby("ymd").agg(open=("o", "first"), high=("h", "max"), low=("l", "min"), close=("c", "last"), n=("c", "size"))
-    d1 = d1[(d1["n"] >= 60) & (d1.index < HOLDOUT_PRIMERA_SESION_INT)].drop(columns=["n"]).reset_index()
-    d1["bloque"] = d1["ymd"].map(a5_bloque)
-    return d1
-
-
-def load_cboe_vol(fname: str) -> pd.Series:
-    fp = dl_file("nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228", fname, "cboe")
-    df = pd.read_parquet(fp)
-    cols = {c.lower(): c for c in df.columns}
-    dcol = cols.get("date") or cols.get("fecha")
-    idx = pd.to_datetime(df[dcol] if dcol else df.index)
-    vcol = cols.get("close") or cols.get("value") or next(c for c in df.columns if c.lower() not in ("date", "fecha", "open", "high", "low"))
-    ymds = (idx.dt.year * 10000 + idx.dt.month * 100 + idx.dt.day).to_numpy(np.int64) if dcol else (idx.year * 10000 + idx.month * 100 + idx.day).to_numpy(np.int64)
-    s = pd.Series(df[vcol].to_numpy(float), index=ymds)
-    s = s[s.index < HOLDOUT_PRIMERA_SESION_INT].sort_index()
-    return s[~s.index.duplicated(keep="last")]
-
-
-def run_s3(d1: pd.DataFrame, cost_bps: float, target_bloque: str, step_ex: str = "ex") -> list[dict[str, Any]]:
-    c = d1["close"].to_numpy(float)
-    o = d1["open"].to_numpy(float)
-    ymd = d1["ymd"].to_numpy(np.int64)
-    blq = d1["bloque"].to_numpy()
-    s5 = pd.Series(c).rolling(5).mean().to_numpy()
-    s200 = pd.Series(c).rolling(200).mean().to_numpy()
-    n = len(c)
-    trades = []
-    i = 201
-    while i < n - 2:
-        if (s200[i] > s200[i - 1]) and (c[i] < c[i - 1] < c[i - 2] < c[i - 3]) and (c[i] < s5[i]):
-            ent = i + 1
-            if blq[ent] != target_bloque:
-                i += 1
-                continue
-            ex = min(ent + 60, n - 1)
-            for k in range(ent, min(ent + 60, n - 1)):
-                if c[k] > s5[k]:
-                    ex = k + 1
-                    break
-            if ymd[ex] >= HOLDOUT_PRIMERA_SESION_INT:
-                break
-            ret_bps = (o[ex] / o[ent] - 1.0) * 10_000.0
-            trades.append({"ymd_in": int(ymd[ent]), "ymd_out": int(ymd[ex]), "hold": int(ex - ent), "gross_bps": ret_bps, "net_bps": ret_bps - cost_bps, "net2x_bps": ret_bps - 2.0 * cost_bps})
-            i = ex if step_ex == "ex" else ex + 1
-        else:
-            i += 1
-    return trades
-
-
-def run_s1(d1: pd.DataFrame, vol_s: pd.Series, cost_bps: float, target_bloque: str, ddof: int = 1, step_ex: str = "ex") -> list[dict[str, Any]]:
-    df = d1.copy()
-    v_re = vol_s.reindex(sorted(set(vol_s.index).union(set(df["ymd"])))).ffill()
-    df["vol"] = v_re.reindex(df["ymd"]).to_numpy(float)
-    df = df.dropna(subset=["vol"]).reset_index(drop=True)
-    c = df["close"].to_numpy(float)
-    o = df["open"].to_numpy(float)
-    v = df["vol"].to_numpy(float)
-    ymd = df["ymd"].to_numpy(np.int64)
-    blq = df["bloque"].to_numpy()
-    s30 = pd.Series(c).rolling(30).mean().to_numpy()
-    sd30 = pd.Series(c).rolling(30).std(ddof=ddof).to_numpy()
-    bb_lo = s30 - 2.0 * sd30
-    c_min5 = pd.Series(c).rolling(5).min().to_numpy()
-    v_max5 = pd.Series(v).rolling(5).max().to_numpy()
-    n = len(c)
-    trades = []
-    i = 31
-    while i < n - 2:
-        if (c[i] <= c_min5[i]) and (v[i] < v_max5[i]) and (bb_lo[i] < c[i] < s30[i]):
-            ent = i + 1
-            if blq[ent] != target_bloque:
-                i += 1
-                continue
-            ex = min(ent + 60, n - 1)
-            for k in range(ent, min(ent + 60, n - 1)):
-                if (c[k] > s30[k]) or (c[k] < bb_lo[k]):
-                    ex = k + 1
-                    break
-            if ymd[ex] >= HOLDOUT_PRIMERA_SESION_INT:
-                break
-            ret_bps = (o[ex] / o[ent] - 1.0) * 10_000.0
-            trades.append({"ymd_in": int(ymd[ent]), "ymd_out": int(ymd[ex]), "hold": int(ex - ent), "gross_bps": ret_bps, "net_bps": ret_bps - cost_bps, "net2x_bps": ret_bps - 2.0 * cost_bps})
-            i = ex if step_ex == "ex" else ex + 1
-        else:
-            i += 1
-    return trades
-
-
-def summarize_trades(trades: list[dict[str, Any]], d1: pd.DataFrame | None, target_bloque: str) -> dict[str, Any]:
     if not trades:
-        return {"n": 0}
-    net = np.array([t["net_bps"] for t in trades], float)
-    net2 = np.array([t["net2x_bps"] for t in trades], float)
-    holds = np.array([t["hold"] for t in trades], float)
-    ymds = np.array([t["ymd_in"] for t in trades], np.int64)
-    avg_h = max(1, int(round(holds.mean())))
-    pos_sum = net[net > 0].sum()
-    neg_sum = abs(net[net < 0].sum())
-    pf = float(pos_sum / neg_sum) if neg_sum > 0 else 99.0
-    t_net = float(net.mean() / (net.std(ddof=1) / math.sqrt(len(net)))) if (len(net) >= 3 and net.std(ddof=1) > 0) else 0.0
-    ex3 = float(np.sort(net)[:-3].mean()) if len(net) > 4 else None
-    eq = np.cumsum(net / 10_000.0)
-    dd = float(np.min(eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]) * 100.0)
-    ctrl_bps, ex_bps, t_ex = 0.0, float(net.mean()), t_net
-    if d1 is not None:
-        o = d1["open"].to_numpy(float)
-        blq = d1["bloque"].to_numpy()
-        valid_c = np.flatnonzero(blq == target_bloque)
-        ctrl = np.array([(o[k + avg_h] / o[k] - 1.0) * 10_000.0 for k in valid_c if k + avg_h < len(o)], float)
-        if len(ctrl) >= 5:
-            ctrl_bps = float(ctrl.mean())
-            ex_bps = float(net.mean() - ctrl_bps)
-            se = math.sqrt((net.var(ddof=1) / len(net) if len(net) > 1 else 0.0) + (ctrl.var(ddof=1) / len(ctrl)))
-            t_ex = ex_bps / se if se > 0 else 0.0
-    ea = net[ymds <= 20201231]
-    la = net[ymds >= 20210101]
+        return {
+            "activo": label,
+            "n": 0,
+            "min_date": str(dates.min().date()) if n else None,
+            "max_date": str(dates.max().date()) if n else None,
+        }, trades
+
+    tdf = pd.DataFrame(trades)
+    nb = tdf["net_bps"].to_numpy(np.float64)
+    n2 = tdf["net2x_bps"].to_numpy(np.float64)
+    ey = tdf["ymd_in"].to_numpy(np.int32)
+    avg_h = max(1, int(round(tdf["hold"].mean())))
+
+    # Unconditional matched-horizon non-overlapping baseline on same asset & partition
+    ctrl = []
+    for k in range(205, n - avg_h - 2, avg_h):
+        if is_partition_ymd(int(ymd[k]), target_bloque) and int(ymd[k + 1 + avg_h]) < HOLDOUT_FIRST_YMD and op[k + 1] > 0:
+            ctrl.append((cl[k + 1 + avg_h] / op[k + 1] - 1.0) * 1e4 - cost_bps)
+    ctrl_arr = np.array(ctrl, dtype=np.float64)
+    excess, t_ex = _welch(nb, ctrl_arr) if len(ctrl_arr) >= 10 else (0.0, 0.0)
+
+    mu = float(nb.mean())
+    sd = float(nb.std(ddof=1)) if len(nb) > 1 else 0.0
+    t_net = mu / (sd / np.sqrt(len(nb))) if (len(nb) >= 3 and sd > 0) else 0.0
+    wins = nb[nb > 0].sum()
+    losses = -nb[nb < 0].sum()
+    pf = float(wins / losses) if losses > 0 else 99.0
+    wr = float((nb > 0).mean())
+    ex5 = float(np.sort(nb)[:-5].mean()) if len(nb) > 8 else None
+    eq = np.cumprod(1.0 + nb / 1e4)
+    peak = np.maximum.accumulate(np.r_[1.0, eq])[1:]
+    dd = float((eq / peak - 1.0).min() * 100.0)
+    m_ea = ey <= 20201231
+    m_la = ey >= 20210101
+    yrs = max(1.0, (int(ey.max()) // 10000 - int(ey.min()) // 10000 + 1))
+
     return {
-        "n": int(len(net)),
-        "avg_hold_d": round(float(holds.mean()), 2),
-        "wr_pct": round(float((net > 0).mean() * 100.0), 2),
+        "activo": label,
+        "min_date": str(dates.min().date()),
+        "max_date": str(dates.max().date()),
+        "cost_bps": cost_bps,
+        "n": int(len(nb)),
+        "ops_per_yr": round(len(nb) / yrs, 2),
+        "avg_hold_d": round(float(tdf["hold"].mean()), 2),
+        "wr": round(wr, 4),
         "pf": round(pf, 3),
-        "net_bps": round(float(net.mean()), 2),
-        "net2x_bps": round(float(net2.mean()), 2),
+        "net_bps": round(mu, 2),
+        "net2x_bps": round(float(n2.mean()), 2),
         "t_net": round(t_net, 3),
-        "ctrl_uncond_bps": round(ctrl_bps, 2),
-        "excess_bps": round(ex_bps, 2),
+        "ctrl_uncond_bps": round(float(ctrl_arr.mean()), 2) if len(ctrl_arr) else None,
+        "n_ctrl": int(len(ctrl_arr)),
+        "excess_bps": round(excess, 2),
         "t_excess": round(t_ex, 3),
-        "ex3_bps": round(ex3, 2) if ex3 is not None else None,
+        "ex5_bps": round(ex5, 2) if ex5 is not None else None,
         "max_dd_pct": round(dd, 2),
-        "ea_le2020": round(float(ea.mean()), 2) if len(ea) else None,
-        "la_ge2021": round(float(la.mean()), 2) if len(la) else None,
-    }
+        "early_bps": round(float(nb[m_ea].mean()), 2) if m_ea.any() else None,
+        "late_bps": round(float(nb[m_la].mean()), 2) if m_la.any() else None,
+    }, trades
 
 
-def summarize_basket(trades_by_asset: dict[str, list[dict[str, Any]]], d1_map: dict[str, pd.DataFrame], target_bloque: str) -> dict[str, Any]:
-    all_t, all_ctrl, n_pos = [], [], 0
-    for a, tr in trades_by_asset.items():
-        if tr and np.mean([t["net_bps"] for t in tr]) > 0:
+def eval_s3(df: pd.DataFrame, label: str, cost_bps: float, target_bloque: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    c = df["close"]
+    sma5 = c.rolling(5).mean()
+    sma200 = c.rolling(200).mean()
+    down3 = (c < c.shift(1)) & (c.shift(1) < c.shift(2)) & (c.shift(2) < c.shift(3))
+    cond = (down3 & (c < sma5) & (sma200 > sma200.shift(1))).fillna(False).to_numpy(bool)
+    s5_arr = sma5.to_numpy(np.float64)
+    c_arr = c.to_numpy(np.float64)
+    return backtest_vs_uncond(df, cond, lambda j: np.isfinite(s5_arr[j]) and c_arr[j] > s5_arr[j], cost_bps, 60, label, target_bloque)
+
+
+def eval_s1(df: pd.DataFrame, vol_s: pd.Series, label: str, cost_bps: float, target_bloque: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    c = df["close"]
+    v = vol_s.reindex(df.index).ffill()
+    sma30 = c.rolling(30).mean()
+    sd30 = c.rolling(30).std(ddof=1)
+    bb_lo = sma30 - 2.0 * sd30
+    c_prev_min = c.rolling(5, min_periods=5).min().shift(1)
+    v_prev_max = v.rolling(5, min_periods=5).max().shift(1)
+    cond = ((c <= c_prev_min) & (v < v_prev_max) & (c > bb_lo) & (c < sma30)).fillna(False).to_numpy(bool)
+    s30_arr = sma30.to_numpy(np.float64)
+    bl_arr = bb_lo.to_numpy(np.float64)
+    c_arr = c.to_numpy(np.float64)
+    return backtest_vs_uncond(
+        df, cond,
+        lambda j: (np.isfinite(s30_arr[j]) and c_arr[j] > s30_arr[j]) or (np.isfinite(bl_arr[j]) and c_arr[j] < bl_arr[j]),
+        cost_bps, 45, label, target_bloque,
+    )
+
+
+def summarize_basket(
+    trades_by_asset: dict[str, list[dict[str, Any]]],
+    df_map: dict[str, pd.DataFrame],
+    cost_map: dict[str, float],
+    target_bloque: str,
+) -> dict[str, Any]:
+    all_t: list[dict[str, Any]] = []
+    all_ctrl: list[float] = []
+    n_pos = 0
+    for k, tr in trades_by_asset.items():
+        if tr and float(np.mean([t["net_bps"] for t in tr])) > 0.0:
             n_pos += 1
-        all_t.extend([{**t, "asset": a} for t in tr])
-        if tr and a in d1_map:
-            avg_h = max(1, int(round(np.mean([t["hold"] for t in tr]))))
-            o = d1_map[a]["open"].to_numpy(float)
-            blq = d1_map[a]["bloque"].to_numpy()
-            for k in np.flatnonzero(blq == target_bloque):
-                if k + avg_h < len(o):
-                    all_ctrl.append((o[k + avg_h] / o[k] - 1.0) * 10_000.0)
+        all_t.extend(tr)
+        if tr and k in df_map:
+            df = df_map[k]
+            cost_bps = cost_map[k]
+            dates = df.index
+            ymd = (dates.year * 10000 + dates.month * 100 + dates.day).to_numpy(np.int32)
+            op = df["open"].to_numpy(np.float64)
+            cl = df["close"].to_numpy(np.float64)
+            n = len(df)
+            avg_h = max(1, int(round(float(np.mean([t["hold"] for t in tr])))))
+            for idx in range(205, n - avg_h - 2, avg_h):
+                if is_partition_ymd(int(ymd[idx]), target_bloque) and int(ymd[idx + 1 + avg_h]) < HOLDOUT_FIRST_YMD and op[idx + 1] > 0:
+                    all_ctrl.append((cl[idx + 1 + avg_h] / op[idx + 1] - 1.0) * 1e4 - cost_bps)
     if not all_t:
-        return {"n": 0, "n_assets_pos": "0/0"}
-    net = np.array([t["net_bps"] for t in all_t], float)
-    ctrl = np.array(all_ctrl, float) if all_ctrl else np.array([0.0])
+        return {"n": 0, "n_assets_pos": f"0/{len(trades_by_asset)}"}
+
+    net = np.array([t["net_bps"] for t in all_t], dtype=np.float64)
+    net2 = np.array([t["net2x_bps"] for t in all_t], dtype=np.float64)
+    ctrl = np.array(all_ctrl, dtype=np.float64) if all_ctrl else np.array([0.0], dtype=np.float64)
     ex_bps = float(net.mean() - ctrl.mean())
-    df = pd.DataFrame({"ymd": [t["ymd_in"] for t in all_t], "net": net})
-    g = df.groupby("ymd")["net"].mean()
-    se_t = (g.std(ddof=1) / math.sqrt(len(g))) if (len(g) >= 3 and g.std(ddof=1) > 0) else 0.0
-    se_c = (ctrl.std(ddof=1) / math.sqrt(len(ctrl))) if len(ctrl) >= 5 else 0.0
+    # Cluster SE by entry date to avoid inflating N from cross-asset correlation
+    tdf = pd.DataFrame({"ymd": [t["ymd_in"] for t in all_t], "net": net})
+    g = tdf.groupby("ymd")["net"].mean()
+    se_t = (float(g.std(ddof=1)) / math.sqrt(len(g))) if (len(g) >= 3 and float(g.std(ddof=1)) > 0) else 0.0
+    se_c = (float(ctrl.std(ddof=1)) / math.sqrt(len(ctrl))) if len(ctrl) >= 5 else 0.0
     se = math.sqrt(se_t ** 2 + se_c ** 2)
     t_ex = ex_bps / se if se > 0 else 0.0
-    ymds = np.array([t["ymd_in"] for t in all_t], np.int64)
-    ps, ns = net[net > 0].sum(), abs(net[net < 0].sum())
+    t_net_day = (float(g.mean()) / se_t) if se_t > 0 else 0.0
+    ymds = np.array([t["ymd_in"] for t in all_t], dtype=np.int32)
+    ps, ns = float(net[net > 0].sum()), float(abs(net[net < 0].sum()))
+    max_ymd_out = int(max(t["ymd_out"] for t in all_t))
+    assert max_ymd_out < HOLDOUT_FIRST_YMD, f"Leak detected: ymd_out={max_ymd_out}"
     return {
         "n": int(len(net)),
         "n_days": int(len(g)),
+        "n_ctrl": int(len(ctrl)),
         "n_assets_pos": f"{n_pos}/{len(trades_by_asset)}",
         "wr_pct": round(float((net > 0).mean() * 100.0), 2),
-        "pf": round(float(ps / ns) if ns > 0 else 99.0, 3),
+        "pf": round(ps / ns if ns > 0 else 99.0, 3),
         "net_bps": round(float(net.mean()), 2),
+        "net2x_bps": round(float(net2.mean()), 2),
+        "t_net_day": round(float(t_net_day), 3),
         "ctrl_uncond_bps": round(float(ctrl.mean()), 2),
         "excess_bps": round(ex_bps, 2),
         "t_excess": round(float(t_ex), 3),
-        "ex3_bps": round(float(np.sort(net)[:-3].mean()), 2) if len(net) > 4 else None,
+        "ex5_bps": round(float(np.sort(net)[:-5].mean()), 2) if len(net) > 8 else None,
         "ea_le2020": round(float(net[ymds <= 20201231].mean()), 2) if (ymds <= 20201231).any() else None,
         "la_ge2021": round(float(net[ymds >= 20210101].mean()), 2) if (ymds >= 20210101).any() else None,
+        "max_ymd_out": max_ymd_out,
+        "holdout_touched": 0,
     }
 
 
 def main() -> None:
     t0 = time.time()
-    print("=== STUDY 1B (FIX): SCHERMAN S3_GLOBAL_EQ + S1_DIV_VOL ===", flush=True)
-    # Test RTH vs FULL strictly on DESC parity before loading/reading anything from REP
-    es_rth = load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "ES_M1_nonadj_utc.parquet", "rth")
-    ym_rth = load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "YM_M1_nonadj_utc.parquet", "rth")
-    es_ful = load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "ES_M1_nonadj_utc.parquet", "full")
-    ym_ful = load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "YM_M1_nonadj_utc.parquet", "full")
-    jpn = load_dk_d1("nicolasbuttaro/edgelab-dukascopy-m1-20261222", "JPNIDXJPY_m1.parquet")
-    xau = load_dk_d1("nicolasbuttaro/edgelab-dukascopy-m1-20261222", "XAUUSD_m1_jforex.parquet")
-    print(f"  [RANGES] XAUUSD_jforex: {xau['ymd'].min()}..{xau['ymd'].max()} ({len(xau)}d) | JPN: {jpn['ymd'].min()}..{jpn['ymd'].max()} ({len(jpn)}d)", flush=True)
+    print("=== STUDY 1B (EXACT PARITY): SCHERMAN S3_GLOBAL_EQ + S1_DIV_VOL ===", flush=True)
 
-    vxd = load_cboe_vol("VXD_daily.parquet")
-    gvz = load_cboe_vol("GVZ_daily.parquet")
-    print(f"  [VOL RANGES] VXD: {vxd.index.min()}..{vxd.index.max()} | GVZ: {gvz.index.min()}..{gvz.index.max()}", flush=True)
+    # Load CBOE 11 vol extended to 2006+
+    vdf = pd.read_parquet(download_file(VOL_SLUG, VOL_FILE))
+    vdf.index = pd.DatetimeIndex(pd.to_datetime(vdf.index)).normalize()
+    if vdf.index.tz is not None:
+        vdf.index = vdf.index.tz_localize(None)
+    vdf = vdf.loc[vdf.index < pd.Timestamp("2026-10-01")].sort_index()
+    vdf = vdf[~vdf.index.duplicated(keep="last")]
+    print(f"  [VOL] {VOL_FILE}: rows={len(vdf)} {vdf.index.min().date()}..{vdf.index.max().date()}", flush=True)
+    for col in ("vxd_close", "vxn_close", "gvz_close", "rvx_close"):
+        nn = vdf[col].dropna()
+        print(f"    {col}: nonnull={len(nn)} {nn.index.min().date()}..{nn.index.max().date()}", flush=True)
 
-    # Pick exact convention STRICTLY on DESC counts (targets: S3_ES=123, S3_JPN=57, S1_YM=78, S1_XAU=71)
-    best_cfg, best_err, best_diag = None, 999.0, {}
-    for mode, es_df, ym_df in (("rth", es_rth, ym_rth), ("full", es_ful, ym_ful)):
-        for ddof in (0, 1):
-            for step_ex in ("ex", "ex1"):
-                n_es = len(run_s3(es_df, 2.0, "DESC", step_ex))
-                n_jpn = len(run_s3(jpn, 4.0, "DESC", step_ex))
-                n_ym = len(run_s1(ym_df, vxd, 2.0, "DESC", ddof, step_ex))
-                n_xau = len(run_s1(xau, gvz, 4.0, "DESC", ddof, step_ex))
-                diag = {"S3_ES_FUT": n_es, "S3_JPNIDXJPY": n_jpn, "S1_YM_FUT+VXD": n_ym, "S1_XAUUSD+GVZ": n_xau}
-                err = max(abs(n_es - 123) / 123, abs(n_jpn - 57) / 57, abs(n_ym - 78) / 78, abs(n_xau - 71) / 71)
-                print(f"  [DESC CHECK] mode={mode} ddof={ddof} step={step_ex} -> {diag} (max_rel_err={err:.3f})", flush=True)
-                if err < best_err:
-                    best_err, best_cfg, best_diag = err, (mode, ddof, step_ex), diag
+    # Load universe (only the 10 assets needed for frozen S3_GLOBAL_EQ + S1_DIV_VOL)
+    asset_specs = [
+        ("ES_FUT", FUT_SLUG, "ES_M1_nonadj_utc.parquet", "rth_us"),
+        ("NQ_FUT", FUT_SLUG, "NQ_M1_nonadj_utc.parquet", "rth_us"),
+        ("YM_FUT", FUT_SLUG, "YM_M1_nonadj_utc.parquet", "rth_us"),
+        ("EMD_FUT", FUT_SLUG, "EMD_M1_nonadj_utc.parquet", "rth_us"),
+        ("RTY_FUT", FUT_SLUG, "RTY_M1_nonadj_utc.parquet", "rth_us"),
+        ("JPNIDXJPY", M1_SLUG, "JPNIDXJPY_m1.parquet", "utc"),
+        ("FRAIDXEUR", M1_SLUG, "FRAIDXEUR_m1.parquet", "utc"),
+        ("ESPIDXEUR", M1_SLUG, "ESPIDXEUR_m1_jforex.parquet", "utc"),
+        ("AUSIDXAUD", M1_SLUG, "AUSIDXAUD_m1.parquet", "utc"),
+        ("XAUUSD", M1_SLUG, "XAUUSD_m1_jforex.parquet", "utc"),
+    ]
+    d1_map: dict[str, pd.DataFrame] = {}
+    for nm, slug, fname, mode in asset_specs:
+        d1_map[nm] = load_daily(slug, fname, mode)
+        print(f"  [D1] {nm:10s}: {len(d1_map[nm]):4d}d ({d1_map[nm].index.min().date()}..{d1_map[nm].index.max().date()})", flush=True)
+        gc.collect()
 
-    print(f"  [BEST DESC PARITY] cfg={best_cfg} diag={best_diag} max_rel_err={best_err:.3f}", flush=True)
-    if best_err > 0.08:
-        OUT_JSON.write_text(json.dumps({"abort": "PARITY_FAIL", "best_cfg": best_cfg, "best_diag": best_diag, "max_rel_err": round(best_err, 4)}, indent=2), encoding="utf-8")
-        print("ABORT: parity still >8%. REP NOT READ.", flush=True)
+    # --- STEP A: OBLIGATORY DESC PARITY GATE (<= 5% relative error on n; expected 0.0%) ---
+    print("\n--- STEP A: DESC PARITY GATE ---", flush=True)
+    targets = {
+        "S3_ES_FUT": (123, 40.02, 31.35),
+        "S3_JPNIDXJPY": (57, 67.88, 61.18),
+        "S1_YM_FUT+VXD": (78, 110.82, 102.15),
+        "S1_XAUUSD+GVZ": (71, 82.63, 62.74),
+    }
+    p_es, _ = eval_s3(d1_map["ES_FUT"], "ES_FUT", 2.0, "DESC")
+    p_jpn, _ = eval_s3(d1_map["JPNIDXJPY"], "JPNIDXJPY", 4.0, "DESC")
+    p_ym, _ = eval_s1(d1_map["YM_FUT"], vdf["vxd_close"], "YM_FUT+VXD", 2.0, "DESC")
+    p_xau, _ = eval_s1(d1_map["XAUUSD"], vdf["gvz_close"], "XAUUSD+GVZ", 4.0, "DESC")
+
+    got = {
+        "S3_ES_FUT": p_es,
+        "S3_JPNIDXJPY": p_jpn,
+        "S1_YM_FUT+VXD": p_ym,
+        "S1_XAUUSD+GVZ": p_xau,
+    }
+    parity_report: dict[str, Any] = {}
+    max_rel_err = 0.0
+    for k, (tn, tnet, tex) in targets.items():
+        g = got[k]
+        rel = abs(g["n"] - tn) / tn
+        max_rel_err = max(max_rel_err, rel)
+        parity_report[k] = {
+            "target_n": tn, "got_n": g["n"], "rel_err": round(rel, 4),
+            "target_net_bps": tnet, "got_net_bps": g.get("net_bps"),
+            "target_ex_bps": tex, "got_ex_bps": g.get("excess_bps"),
+        }
+        print(f"  [PARITY] {k:15s}: n={g['n']} (tgt {tn}, err={rel:.4f}) | net={g.get('net_bps')} (tgt {tnet}) | EX={g.get('excess_bps')} (tgt {tex})", flush=True)
+
+    if max_rel_err > 0.05:
+        OUT_JSON.write_text(json.dumps({
+            "abort": "PARITY_FAIL",
+            "max_rel_err": round(max_rel_err, 4),
+            "parity_report": parity_report,
+        }, indent=2), encoding="utf-8")
+        print(f"ABORT: max_rel_err={max_rel_err:.4f} > 0.05. REP NOT READ.", flush=True)
         raise SystemExit(2)
 
-    mode, ddof, step_ex = best_cfg
-    d1_map = {
-        "ES_FUT": es_rth if mode == "rth" else es_ful,
-        "NQ_FUT": load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "NQ_M1_nonadj_utc.parquet", mode),
-        "YM_FUT": ym_rth if mode == "rth" else ym_ful,
-        "RTY_FUT": load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "RTY_M1_nonadj_utc.parquet", mode),
-        "EMD_FUT": load_nt8_d1("nicolasbuttaro/edgelab-nt8-m1-futuros", "EMD_M1_nonadj_utc.parquet", mode),
-        "JPNIDXJPY": jpn,
-        "FRAIDXEUR": load_dk_d1("nicolasbuttaro/edgelab-dukascopy-m1-20261222", "FRAIDXEUR_m1.parquet"),
-        "ESPIDXEUR": load_dk_d1("nicolasbuttaro/edgelab-dukascopy-m1-20261222", "ESPIDXEUR_m1_jforex.parquet"),
-        "AUSIDXAUD": load_dk_d1("nicolasbuttaro/edgelab-dukascopy-m1-20261222", "AUSIDXAUD_m1.parquet"),
-        "XAUUSD": xau,
-    }
-    vol_map = {"VXD": vxd, "VXN": load_cboe_vol("VXN_daily.parquet"), "GVZ": gvz, "RVX": load_cboe_vol("RVX_daily.parquet")}
+    print(f"  [PARITY PASS] max_rel_err={max_rel_err:.4f} <= 0.05", flush=True)
 
-    s3_specs = [("ES_FUT", 2.0), ("NQ_FUT", 2.0), ("YM_FUT", 2.0), ("EMD_FUT", 2.5), ("JPNIDXJPY", 4.0), ("FRAIDXEUR", 4.0), ("ESPIDXEUR", 4.0), ("AUSIDXAUD", 4.0)]
-    s1_specs = [("YM_FUT", "VXD", 2.0), ("NQ_FUT", "VXN", 2.0), ("XAUUSD", "GVZ", 4.0), ("RTY_FUT", "RVX", 2.5)]
+    # Compute full DESC reference baskets for exact DESC->REP comparison
+    s3_specs = [
+        ("ES_FUT", 2.0), ("NQ_FUT", 2.0), ("YM_FUT", 2.0), ("EMD_FUT", 2.5),
+        ("JPNIDXJPY", 4.0), ("FRAIDXEUR", 4.0), ("ESPIDXEUR", 4.0), ("AUSIDXAUD", 4.0),
+    ]
+    s1_specs = [
+        ("YM_FUT", "vxd_close", "VXD", 2.0),
+        ("NQ_FUT", "vxn_close", "VXN", 2.0),
+        ("XAUUSD", "gvz_close", "GVZ", 4.0),
+        ("RTY_FUT", "rvx_close", "RVX", 2.5),
+    ]
 
-    print("\n--- STEP B: READING FROZEN REP A5 ---", flush=True)
-    s3_trades, s3_rep = {}, {}
+    print("\n--- DESC REFERENCE (2 BASKETS) ---", flush=True)
+    s3_desc_t, s3_desc_a, s3_cost_map = {}, {}, {}
     for nm, cb in s3_specs:
-        tr = run_s3(d1_map[nm], cb, "REP", step_ex)
-        s3_trades[nm] = tr
-        s3_rep[nm] = summarize_trades(tr, d1_map[nm], "REP")
-        print(f"  [REP S3] {nm:12s}: {s3_rep[nm]}", flush=True)
-    s3_basket = summarize_basket(s3_trades, d1_map, "REP")
-    n_s3_pos = int(s3_basket["n_assets_pos"].split("/")[0])
-    s3_basket["confirma_rep"] = bool(s3_basket["excess_bps"] > 0 and s3_basket["net_bps"] > 15.0 and n_s3_pos >= 5 and s3_basket["t_excess"] >= 1.65)
-    print(f"  [REP S3 BASKET]: {s3_basket}", flush=True)
+        r, tr = eval_s3(d1_map[nm], nm, cb, "DESC")
+        s3_desc_a[nm] = r
+        s3_desc_t[nm] = tr
+        s3_cost_map[nm] = cb
+    s3_desc_basket = summarize_basket(s3_desc_t, d1_map, s3_cost_map, "DESC")
+    print(f"  [DESC S3 BASKET]: {s3_desc_basket}", flush=True)
 
-    s1_trades, s1_rep, s1_d1_map = {}, {}, {}
-    for nm, vk, cb in s1_specs:
-        k = f"{nm}+{vk}"
-        tr = run_s1(d1_map[nm], vol_map[vk], cb, "REP", ddof, step_ex)
-        s1_trades[k] = tr
-        s1_d1_map[k] = d1_map[nm]
-        s1_rep[k] = summarize_trades(tr, d1_map[nm], "REP")
-        print(f"  [REP S1] {k:14s}: {s1_rep[k]}", flush=True)
-    s1_basket = summarize_basket(s1_trades, s1_d1_map, "REP")
-    n_s1_pos = int(s1_basket["n_assets_pos"].split("/")[0])
-    s1_basket["confirma_rep"] = bool(s1_basket["excess_bps"] > 0 and s1_basket["net_bps"] > 25.0 and n_s1_pos >= 3 and s1_basket["t_excess"] >= 1.65)
-    print(f"  [REP S1 BASKET]: {s1_basket}", flush=True)
+    s1_desc_t, s1_desc_a, s1_df_map, s1_cost_map = {}, {}, {}, {}
+    for nm, vcol, vlab, cb in s1_specs:
+        k = f"{nm}+{vlab}"
+        r, tr = eval_s1(d1_map[nm], vdf[vcol], k, cb, "DESC")
+        s1_desc_a[k] = r
+        s1_desc_t[k] = tr
+        s1_df_map[k] = d1_map[nm]
+        s1_cost_map[k] = cb
+    s1_desc_basket = summarize_basket(s1_desc_t, s1_df_map, s1_cost_map, "DESC")
+    print(f"  [DESC S1 BASKET]: {s1_desc_basket}", flush=True)
+
+    # --- STEP B: SINGLE FROZEN REP A5 READING (STRICTLY < 2026-09-30T22:00:00Z, ZERO HOLDOUT) ---
+    print("\n--- STEP B: READING FROZEN REP A5 ---", flush=True)
+    s3_rep_t, s3_rep_a = {}, {}
+    for nm, cb in s3_specs:
+        r, tr = eval_s3(d1_map[nm], nm, cb, "REP")
+        s3_rep_a[nm] = r
+        s3_rep_t[nm] = tr
+        print(f"  [REP S3] {nm:10s}: n={r['n']:2d} net={r.get('net_bps')} ctrl={r.get('ctrl_uncond_bps')} EX={r.get('excess_bps')} t_ex={r.get('t_excess')} PF={r.get('pf')} WR={r.get('wr')}", flush=True)
+    s3_rep_basket = summarize_basket(s3_rep_t, d1_map, s3_cost_map, "REP")
+    n_s3_pos = int(s3_rep_basket["n_assets_pos"].split("/")[0])
+    s3_rep_basket["criterios"] = {
+        "excess_gt_0": bool(s3_rep_basket["excess_bps"] > 0),
+        "net_gt_15": bool(s3_rep_basket["net_bps"] > 15.0),
+        "assets_ge_5_of_8": bool(n_s3_pos >= 5),
+        "t_ex_ge_165": bool(s3_rep_basket["t_excess"] >= 1.65),
+    }
+    s3_rep_basket["confirma_rep"] = bool(all(s3_rep_basket["criterios"].values()))
+    print(f"  [REP S3 BASKET]: {s3_rep_basket}", flush=True)
+
+    s1_rep_t, s1_rep_a = {}, {}
+    for nm, vcol, vlab, cb in s1_specs:
+        k = f"{nm}+{vlab}"
+        r, tr = eval_s1(d1_map[nm], vdf[vcol], k, cb, "REP")
+        s1_rep_a[k] = r
+        s1_rep_t[k] = tr
+        print(f"  [REP S1] {k:14s}: n={r['n']:2d} net={r.get('net_bps')} ctrl={r.get('ctrl_uncond_bps')} EX={r.get('excess_bps')} t_ex={r.get('t_excess')} PF={r.get('pf')} WR={r.get('wr')}", flush=True)
+    s1_rep_basket = summarize_basket(s1_rep_t, s1_df_map, s1_cost_map, "REP")
+    n_s1_pos = int(s1_rep_basket["n_assets_pos"].split("/")[0])
+    s1_rep_basket["criterios"] = {
+        "excess_gt_0": bool(s1_rep_basket["excess_bps"] > 0),
+        "net_gt_25": bool(s1_rep_basket["net_bps"] > 25.0),
+        "assets_ge_3_of_4": bool(n_s1_pos >= 3),
+        "t_ex_ge_165": bool(s1_rep_basket["t_excess"] >= 1.65),
+    }
+    s1_rep_basket["confirma_rep"] = bool(all(s1_rep_basket["criterios"].values()))
+    print(f"  [REP S1 BASKET]: {s1_rep_basket}", flush=True)
 
     payload = {
         "generado_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "particion": "PARIDAD DESC + LECTURA UNICA REP A5 (< 2026-09-30T22:00:00Z); CERO HOLDOUT",
+        "particion": "PARIDAD DESC + LECTURA UNICA REP A5 (< 2026-09-30T22:00:00Z); CERO HOLDOUT / HOLDOUT_SELLADO",
         "elapsed_s": round(time.time() - t0, 1),
-        "parity_cfg": {"mode": mode, "ddof": ddof, "step_ex": step_ex, "max_rel_err": round(best_err, 4)},
-        "desc_parity": best_diag,
-        "s3_global_eq": {"assets": s3_rep, "basket": s3_basket},
-        "s1_div_vol": {"assets": s1_rep, "basket": s1_basket},
+        "fuentes": {
+            "vol": f"{VOL_SLUG}/{VOL_FILE}",
+            "fut": FUT_SLUG,
+            "m1": M1_SLUG,
+        },
+        "parity_gate": {
+            "max_rel_err": round(max_rel_err, 4),
+            "passed": True,
+            "targets": parity_report,
+        },
+        "s3_global_eq": {
+            "desc_assets": s3_desc_a,
+            "desc_basket": s3_desc_basket,
+            "rep_assets": s3_rep_a,
+            "rep_basket": s3_rep_basket,
+        },
+        "s1_div_vol": {
+            "desc_assets": s1_desc_a,
+            "desc_basket": s1_desc_basket,
+            "rep_assets": s1_rep_a,
+            "rep_basket": s1_rep_basket,
+        },
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"WROTE {OUT_JSON} ({OUT_JSON.stat().st_size:,} B) in {payload['elapsed_s']}s", flush=True)
+    print(f"\nWROTE {OUT_JSON} ({OUT_JSON.stat().st_size:,} B) in {payload['elapsed_s']}s", flush=True)
 
 
 if __name__ == "__main__":

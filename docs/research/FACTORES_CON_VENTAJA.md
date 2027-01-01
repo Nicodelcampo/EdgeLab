@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (147)
+## PISTA_VIVA (146)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -54,11 +54,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: EURUSD/GBPUSD/USDJPY ticks Dukascopy + EURJPY/GBPJPY/EURGBP s1 (SOLO DESC 2023-2026-09)
   - Siguiente: No repetir EURJPY/GBPJPY ni spot FX. Para EURGBP |b|>1,5 bp: chequear ea/la (2023-24 vs 2025-26), latencia +1/+2s y si coincide con noticias o picos de spread no operables en brokers reales antes de considerar REP
   - Evidencia: `docs/research/e0_lag_triangular_ticks_desc_20261231/IDEAS.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json`
-- **Compuerta de paridad DESC previa a REP de SCHERMAN S3_GLOBAL_EQ y S1_DIV_VOL** (`F-SCHERMAN-S3-S1-PARIDAD-ABORT`, 2026-12-31, Antigravity)
-  - Efecto: S3 paridad correcta (ES_FUT n=119 vs 123; JPNIDXJPY n=56 vs 57), pero S1 fallo paridad (YM_FUT+VXD n=66 vs 78; XAUUSD+GVZ n=36 vs 71). El script aborto con exit=2 ANTES de leer un solo dia de REP -> REP sigue 100% virgen
-  - Dónde: docs/research/scherman_out_of_asset_y_skew_20261230/colab_scherman_rep.py
-  - Siguiente: Alinear rango de XAUUSD_m1 (usar XAUUSD_m1_jforex.parquet 2016-2026) y definicion exacta de BB30/lag CBOE de S1 en DESC hasta paridad <=5% antes de reintentar la lectura unica autorizada de REP
-  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/PREREGISTRO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/REP_ABORTED_PARITY.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -1695,10 +1690,15 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (146)
+## EN_SEGUIMIENTO (147)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Lectura unica congelada REP A5 (paridad DESC exacta 0,0000, cero HOLDOUT) de S3_GLOBAL_EQ (8 indices) y S1_DIV_VOL (4 pares) vs retorno incondicional Welch** (`F-SCHERMAN-S3-S1-REP`, 2027-01-01, Antigravity)
+  - Efecto: REP A5 (<2026-09-30T22Z, holdout_touched=0, max_rel_err=0,0000): S3_GLOBAL_EQ NO_CONFIRMA_REP (2/4 criterios; n=158, 94d, 5/8+, WR 65,2%, PF 1,26, net +16,33 pb 2x +13,56, t_net_day +1,94, ctrl +21,97, EX -5,63 pb, t_ex -0,348; solo JPNIDXJPY +86,64 pb EX +89,07 t_ex +1,732 bate control; FRA/ESP/AUS pierden). S1_DIV_VOL NO_CONFIRMA_REP estricto (3/4 criterios; n=47, 46d, 3/4+, WR 66,0%, PF 1,68, net +60,39 pb 2x +57,64, t_net_day +1,78, ea/la +51,25/+70,77, ctrl +50,51, EX +9,88 pb, t_ex +0,228). Nota: solapa mismos meses REP ya leidos en cartera mark-to-market C3/C4
+  - Dónde: ES/NQ/YM/EMD/RTY NT8 + JPN/FRA/ESP/AUS/XAU Dukascopy + cboe_11_volatility_daily_dev_ext2006.parquet (REP A5)
+  - Siguiente: NO gastar HOLDOUT A5 en S3_GLOBAL_EQ ni S1_DIV_VOL ni re-elegir JPN/XAU sobre REP. Mantener S1_DIV_VOL / nucleo EQ5 solo en seguimiento forward en papel
+  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/PREREGISTRO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.json`, `docs/research/scherman_out_of_asset_y_skew_20261230/REP_ABORTED_PARITY.json`
 - **Lectura unica congelada de REP (commit 4ecb1e7cc, cero HOLDOUT) de la cartera global SCHERMAN_S3 + S1** (`F-CARTERA-GLOBAL-S3-S1-REP`, 2026-12-31, Antigravity)
   - Efecto: REP A5 (450 dias 2016-2026-09, lat=1, 0 cambios): GLOBAL_50S3_50S1_C3 ret +0,52 %/ano (2x +0,32 %), Sh +0,125 (retencion 9,1 %), t +0,17, DD -6,25 % -> NO_CONCLUYENTE. GLOBAL_50S3_50S1_C4 ret -0,41 %/ano (2x -0,69 %), Sh -0,099 -> DESCARTA. Desglose entry_REP: 9/14 piernas positivas (todas las de futuros US 6/6, JPN +86,6 bp PF 3,45, XAU+GVZ +68,2 bp WR 84,6 %; perdieron AUS/ESP/FRA/EUS/XAG). EQ5_REF: +2,25 %/ano, Sh +0,434 (5/5 piernas +), corr S1_METALS vs resto -0,11 a +0,07, pero S3_US vs IBS subio a 0,573 y vs S3_NON_US a 0,663
   - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, REP ya leido
