@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (170)
+## PISTA_VIVA (171)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -59,6 +59,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC tanda 51
   - Siguiente: Verificar ticks recientes y pago y liquidación de Quotex en demo, no asumir 90%.
   - Evidencia: `docs/research/binarias_51/EXPLORACION.md`, `docs/research/binarias_51/RESUMEN51.csv`
+- **AUDJPY reversión 15:01 JST tras impulso fuerte de tres pares** (`F-AUD52`, 2027-01-01, codex)
+  - Efecto: Posterior al cambio horario +25,69% en 65 fechas elegidas en exploración, −2,47% antes en 263 y equilibrio en 19 de 2026.
+  - Dónde: DESC tanda 52
+  - Siguiente: Verificar ticks recientes y contrato 15 min. Sin promoción.
+  - Evidencia: `docs/research/forex_52/EXPLORACION.md`, `docs/research/forex_52/TRANSFERENCIA52.csv`
 - **Neutralización de largos swing por ruptura previa en MNQ** (`F-SWING-RUPTURA-NETA-39`, 2026-12-31, humano)
   - Efecto: DESC 2020+, 427 entradas con cuatro plazas, +12642 USD. Caída M1 de espera 3879 a 3235. Placebo de las peores diez fechas no concluyente.
   - Dónde: Canastas 37 y 38
@@ -2555,7 +2560,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (445)
+## NO_REPETIR (446)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2594,6 +2599,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC tanda 51
   - Siguiente: No sumar estas señales por frecuencia.
   - Evidencia: `docs/research/binarias_51/EXPLORACION.md`, `docs/research/binarias_51/FRECUENCIA51.csv`
+- **Reversión de cierre internacional y continuidad confirmada GBPJPY** (`F-HORAS52`, 2027-01-01, codex)
+  - Efecto: Ocho señales negativas tras medio pip. Tokio a 15 min agrega 194 fechas pero pierde 7,8 unidades en 25 meses.
+  - Dónde: DESC tanda 52
+  - Siguiente: No sumar por frecuencia.
+  - Evidencia: `docs/research/forex_52/EXPLORACION.md`, `docs/research/forex_52/UNION52.csv`
 - **Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55** (`F-ORO-TOPE-42`, 2026-12-31, codex)
   - Efecto: Cuatro fechas con cinco contratos netos frente al tope de cuatro, tanto con ORB como sin ORB.
   - Dónde: Base 37 original con ORO_MADRUGADA
