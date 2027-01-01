@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "codex/evidencia-unificada",
-  "que": "Tanda 50 DESC. GBPJPY y EURGBP en ticks, sensibilidad por segundo y controles externos CL.",
-  "sigue": "Contrastar en demo USDJPY 300 s y GBPJPY 30 s. Evitar duplicar riesgo Japón.",
-  "tras_factor": "F-YEN50"
+  "que": "Tanda 51 DESC. AUDJPY en ticks históricos y M1. La ampliación de frecuencia pierde.",
+  "sigue": "Buscar días independientes y ticks recientes de AUDJPY. Medir ejecución y pago real en demo.",
+  "tras_factor": "F-AUD51"
  },
  "mejoras": [
   {
@@ -338,6 +338,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Recorte por ventanas y agenda de demo, costos alternativos para liquidación binaria."
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Medir frecuencia por fechas, potencia, pago por operación y latencia del proveedor."
   }
  ],
  "carpetas_de_lectura": [

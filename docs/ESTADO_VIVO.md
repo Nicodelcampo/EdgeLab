@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 169 | Palancas (`PALANCA_DE_DISENO`): 175
+- Pistas vivas (`PISTA_VIVA`): 170 | Palancas (`PALANCA_DE_DISENO`): 175
   - `F-YEN50` (2027-01-01): Fixing en ticks GBPJPY 30 s y spread previo de USDJPY a 300 s
   - `F-YEN49` (2027-01-01): EURJPY ticks y combinación con USDJPY en Tokio
   - `F-YEN48` (2027-01-01): Tokio pagos, descomposición en cruces JPY y USD
@@ -33,9 +33,10 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (444 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (445 vigentes en FACTORES.jsonl)
 - `F-TOKIO47` (2027-01-01): Filtros de subida, spread y últimos 60 controles para Tokio
 - `F-LDN50` (2027-01-01): Reversión primera descarga GBPJPY EURGBP 08:01 Londres
+- `F-FREC51` (2027-01-01): Ampliar Tokio a días sin pago y reversiones de 30 s
 - `F-E0-PCR30-MESETA-RTH-DESC` (2027-01-01): Meseta p75/p80/p85 y transferencia cross-asset de PCR30 (IWM->RTY, SPY->ES, Q…
 - `F-CL50` (2027-01-01): CL contexto de OVX inventario y curva
 - `F-CL48` (2027-01-01): CL primera perforación con volumen y rechazo
@@ -61,8 +62,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VXN-MINUS-VIX-REL-B` (2026-12-30): VXN - VIX relativo (NQ-ES h=5d/10d) y VIX/VIX3M < 0,85 largo NQ: tras descont…
 - `F-VOL-TARGET-TENDENCIA-NO` (2026-12-30): Tendencia diaria multiactivo (EMA 16/64 o 32/128, SIGN/TANH, FIXED o VOL_TARG…
-- `F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA` (2026-12-30): Prima por vender protección del S&P todos los meses (índice PUT de CBOE)
-- Ver lista completa `NO_REPETIR` (444) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (445) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021, `M2_WMR_DAILY_PREFIX`<=20260930
