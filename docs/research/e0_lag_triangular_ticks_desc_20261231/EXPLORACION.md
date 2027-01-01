@@ -50,3 +50,36 @@ Pre-registro: [IDEAS.md](IDEAS.md) (auditado con `tools/indagar_previo.py audita
 | **`EURGBP`** | `1,225` (med `1,077`) | `1,047` (med `0,934`) | `0,913` (med `0,932`) | `0,876` (med `0,908`) | **`0,914`** (med `0,930`) | `541–543` |
 
 *(Cerrada la deuda de medición del spread real de `GBPJPY` de Carril C: a las `08:00 UTC`, `EURJPY + GBPJPY = 1,752 pb` RT, menor que los `2,4 pb` asumidos en M1. Igualmente, `F-FX-DN-EURJPY-GBPJPY-REP` ya fue leído como `NO_CONCLUYENTE` por caída del bruto `+20,3 -> +7,2 pb`, así que no se gasta `HOLDOUT`.)*
+
+---
+
+## 4. Auditoría quirúrgica `DESC` de `EURGBP |b(t)| > 1,5 pb` — **`NO_REPETIR` (cerrada definitivamente)**
+
+Script: [colab_audit_eurgbp_desc.py](colab_audit_eurgbp_desc.py) (`124,6 s`, `25/25` meses `DESC` `2023-03..2026-07`, `2.788` timestamps Tier-1 USD pre-HD) · Datos crudos: [AUDIT_EURGBP_DESC.json](AUDIT_EURGBP_DESC.json).
+
+**Por qué se cierra como `NO_REPETIR`:** aunque el efecto sobrevive en `ea/la` a `lat = 0 s`, **colapsa por completo en `+1 s / +2 s` de latencia** y vive exclusivamente en **picos extremos de spread (`> 3,0 pb`)** donde la mitad de los eventos ocurren dentro de `±5 min` de noticias Tier-1 USD (`109/255` a las `13:00 UK` = `08:30 NY`). **Es un artefacto de widening/microestructura no ejecutable en brokers de binarias.**
+
+### 4a. Barrido de latencia (`n=255`, `spr0` cuantiles: `p25=1,923`, `p50=3,031`, `p75=5,069`, `p90=6,752`, `max=13,089 pb`)
+
+| Latencia / Horizonte | `n` | `rc_bps` | `WR` | `EV_80` | `EV_80_pen025` | `t_cl_ev80` |
+|---|---:|---:|---:|---:|---:|---:|
+| `lat = 0 s`, `h = 60 s` | `255` | `+0,993` | `68,24 %` | `+24,78 %` | `+15,76 %` | `+3,52` |
+| **`lat = +1 s`, `h = 60 s`** | `255` | `+0,428` | `60,00 %` | `+8,00 %` | **`+2,35 %`** | **`+0,89`** |
+| **`lat = +2 s`, `h = 60 s`** | `255` | `+0,262` | `54,12 %` | **`-1,41 %`** | **`-6,82 %`** | **`-0,43`** |
+| `lat = +3 s`, `h = 60 s` | `255` | `+0,237` | `56,47 %` | `+3,22 %` | `-7,53 %` | `-0,24` |
+| `lat = +5 s`, `h = 60 s` | `253` | `+0,158` | `52,57 %` | `-4,19 %` | `-14,62 %` | `-1,03` |
+| `lat = +1 s`, `h = 300 s` | `254` | `+0,272` | `51,57 %` | `-6,77 %` | `-12,83 %` | `-1,82` |
+
+### 4b. Cortes de estabilidad, noticias Tier-1 y spread (`h = 60 s`)
+
+| Corte | `n` (`días`) | `rc_bps` | `WR` | `EV_80` | `EV_80_pen025` | `t_cl_ev80` |
+|---|---:|---:|---:|---:|---:|---:|
+| `ea` (`2023–2024`, `lat=0`) | `139 (115)` | `+1,350` | `66,19 %` | `+21,29 %` | `+16,55 %` | `+2,63` |
+| `la` (`2025–2026`, `lat=0`) | `116 (58)` | `+0,565` | `70,69 %` | `+28,97 %` | `+14,83 %` | `+2,38` |
+| `NEWS ±5m` (`lat=0` / `lat=+2s`) | `136 (132)` | `+1,055 / +0,278` | `67,65 / 52,94 %` | `+25,44 / -4,71 %` | `+15,15 / -7,35 %` | `+3,59 / -0,58` |
+| `NO_NEWS ±5m` (`lat=0` / `lat=+2s`) | `119 (62)` | `+0,922 / +0,245` | `68,91 / 55,46 %` | `+24,03 / +2,35 %` | `+16,47 / -6,22 %` | `+1,43 / +0,08` |
+| **`spr0 <= 1,5 pb` (`lat=0`)** | `45 (34)` | **`-0,915`** | `55,56 %` | **`0,00 %`** | **`-8,00 %`** | **`-0,49`** |
+| `spr0 1,5–3,0 pb` (`lat=0`) | `79 (50)` | `+1,133` | `70,89 %` | `+27,59 %` | `+18,48 %` | `+1,67` |
+| `spr0 > 3,0 pb` (`lat=0` / `lat=+2s`) | `131 (114)` | `+1,564 / +0,720` | `70,99 / 57,25 %` | `+31,60 / +3,82 %` | `+22,29 / +0,31 %` | `+4,21 / +0,34` |
+
+*(Distribución horaria UK: `08: 19`, `09: 20`, `10: 7`, `11: 12`, `12: 21`, **`13: 109`**, `14: 29`, `15: 33`, `16: 5`. Con esto se cierra **toda** la línea de lag triangular FX: **`M2_WMR_DAILY_PREFIX` (`16:01→16:06 UK`)** queda definitivamente como la única estrategia binaria de alta frecuencia confirmada en `DESC → REP → HOLDOUT`.)*

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (146)
+## PISTA_VIVA (147)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -54,6 +54,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: EURUSD/GBPUSD/USDJPY ticks Dukascopy + EURJPY/GBPJPY/EURGBP s1 (SOLO DESC 2023-2026-09)
   - Siguiente: No repetir EURJPY/GBPJPY ni spot FX. Para EURGBP |b|>1,5 bp: chequear ea/la (2023-24 vs 2025-26), latencia +1/+2s y si coincide con noticias o picos de spread no operables en brokers reales antes de considerar REP
   - Evidencia: `docs/research/e0_lag_triangular_ticks_desc_20261231/IDEAS.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json`
+- **Compuerta de paridad DESC previa a REP de SCHERMAN S3_GLOBAL_EQ y S1_DIV_VOL** (`F-SCHERMAN-S3-S1-PARIDAD-ABORT`, 2026-12-31, Antigravity)
+  - Efecto: S3 paridad correcta (ES_FUT n=119 vs 123; JPNIDXJPY n=56 vs 57), pero S1 fallo paridad (YM_FUT+VXD n=66 vs 78; XAUUSD+GVZ n=36 vs 71). El script aborto con exit=2 ANTES de leer un solo dia de REP -> REP sigue 100% virgen
+  - Dónde: docs/research/scherman_out_of_asset_y_skew_20261230/colab_scherman_rep.py
+  - Siguiente: Alinear rango de XAUUSD_m1 (usar XAUUSD_m1_jforex.parquet 2016-2026) y definicion exacta de BB30/lag CBOE de S1 en DESC hasta paridad <=5% antes de reintentar la lectura unica autorizada de REP
+  - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/PREREGISTRO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/REP_ABORTED_PARITY.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -1690,7 +1695,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (144)
+## EN_SEGUIMIENTO (145)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1719,6 +1724,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: GBPUSD y EURUSD ticks/s1 Dukascopy HOLDOUT A5 (2018-01..2026-09)
   - Siguiente: No es motor principal (~12 ops/anio/par); considerar solo como pata mensual complementaria en spot FX prop (sin depender de payout binario) y monitorear en forward
   - Evidencia: `docs/research/binarias_solape_y_fixes_20261231/PREREGISTRO_HOLDOUT.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_HOLDOUT.md`, `docs/research/binarias_solape_y_fixes_20261231/RESULTADO_HOLDOUT.json`
+- **Lectura unica congelada REP A5 de B_BYB_COMBO_TRIPLE_42_K4H10_8H y B_BYB_COMBO_FCARRY_42_K4H10_8H (paridad DESC exacta diff=0,000)** (`F-S2I-NEON-CRIPTO-HYRO-4H8H-REP`, 2026-12-31, Antigravity)
+  - Efecto: REP A5 (299d, 2022-2026-09, cero HOLDOUT, delist=0): cumple 3/4 criterios congelados pero NO_CONFIRMA_REP estrictamente por p_plac<=0,05. TRIPLE: Sh10=+0,740 (>0,60), Sh20=+0,542 (>0,40), ex24=+1,725, 4/5 anos +, ret 54,1%, p_plac=0,2178 (p95=1,442). FCARRY: Sh10=+0,822, Sh20=+0,608, ex24=+1,291, 4/5 anos +, ret 52,8%, p_plac=0,1683 (p95=1,453); 2024 fue el unico ano negativo (-10,4% / -1,98%). HyroTrader oficial (6.000 caminos, f=0,50, proxy 4H): AMBOS APTA=True a 10 y 20 bps (FCARRY 10bps P12=0,730 Net12=+$6.233 vs 0-alpha +$3.322; 20bps P12=0,698 Net12=+$5.417 vs +$3.359)
+  - Dónde: Bybit PIT 4H (221 perpetuos, 2022-2026-09, REP A5)
+  - Siguiente: REP gastado (no re-optimizar). Evaluar con Nico si autorizar lectura unica de HOLDOUT A5 (foco FCARRY_42_K4H10_8H) para resolver la potencia de 299d, o mantener en seguimiento
+  - Evidencia: `docs/research/s2i_neon_cripto/PREREGISTRO_REP.md`, `docs/research/s2i_neon_cripto/RESULTADO_REP.md`, `docs/research/s2i_neon_cripto/RESULTADO_REP.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
@@ -2415,7 +2425,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (434)
+## NO_REPETIR (435)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2499,6 +2509,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: NQ/ES M1 NT8 + docs/estrategias/ORB_NQ.csv.gz y RUPTURA_PREVIA.csv.gz (SOLO DESC <2026-10)
   - Siguiente: No cortar ORB_NQ ni RUPTURA_PREVIA a las 15:30 NY; mantener cierre 15:55 NY
   - Evidencia: `docs/research/e0_letf_salida_props_desc_20261231/IDEAS.md`, `docs/research/e0_letf_salida_props_desc_20261231/EXPLORACION.md`, `docs/research/e0_letf_salida_props_desc_20261231/E0_RESULTADOS.json`
+- **Auditoria quirurgica DESC de EURGBP |b(t)|>1,5 pb exact_1s (latencia 0..+5s, noticias Tier-1 USD +-5m/+-15m, ea/la y cortes de spread)** (`F-E0-EURGBP-TRIANGULAR-AUDIT-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (25/25 meses 2023-03..2026-07, n=255): aunque ea/la sostienen lat=0s (+16,55%/+14,83% pen025), colapsa en latencia (+1s EV80 +8,00% pen +2,35% t=+0,89; +2s EV80 -1,41% pen -6,82% t=-0,43; +5s pen -14,62%). Con spread normal <=1,5 pb da EV80=0,0% (pen -8,0%); todo el aparente edge vive en spr0>3,0 pb (p50=3,03, p90=6,75, 136/255 en +-5m de noticia Tier-1 USD, 109/255 a 13:00 UK). Cierra definitivamente toda la familia de lag triangular FX
+  - Dónde: EURUSD/GBPUSD ticks + EURGBP s1 Dukascopy + calendario_usd_tier1.csv (SOLO DESC 2023-2026-09)
+  - Siguiente: No repetir lag triangular FX en binarias ni spot; mantener M2_WMR_DAILY_PREFIX como unica estrategia binaria HF confirmada
+  - Evidencia: `docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/AUDIT_EURGBP_DESC.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

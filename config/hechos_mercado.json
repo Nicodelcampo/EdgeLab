@@ -91,8 +91,8 @@
     },
     {
       "id": "TRIANGULAR_LAG_FX_S1",
-      "veredicto": "PISTA_VIVA",
-      "resumen": "En exact_1s (2023-2026-09 DESC), EURJPY/GBPJPY y spot FX son NO_REPETIR (pen025 -24%..-42%, spot neg). Sólo EURGBP |b|>1,5 pb (n=255, 173d) revierte +1,024 pb a +60s (WR 69,36%, EV80 +26,13%, pen025 +17,96%, t=+3,62), pero con spread ampliado a 3,65 pb.",
+      "veredicto": "NO_REPETIR",
+      "resumen": "Cerrada definitivamente: spot FX y EURJPY/GBPJPY mueren (pen025 -24%..-42%). En EURGBP |b|>1,5 pb (n=255), el aparente +15,76% a lat=0s se desploma a +2,35% (t=+0,89) en +1s y -6,82% (t=-0,43) en +2s; con spread normal <=1,5 pb da EV80=0,0% (pen -8,0%). Artefacto de widening en noticias (109/255 a 13:00 UK).",
       "particion": "DESC A5 2023-2026-09",
       "fuente": "docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md",
       "tags": ["triangular", "eurgbp", "eurjpy", "gbpjpy", "binarias", "ticks", "s1"]
@@ -136,22 +136,22 @@
     },
     {
       "id": "F-S2I-NEON-CRIPTO-HYRO-4H8H",
-      "estado_rep": "REP_VIRGEN",
-      "resumen": "Dos candidatos congelados (TRIPLE_42_K4H10_8H y FCARRY_42_K4H10_8H) listos para lectura única en REP con OK de Nico.",
-      "fuente": "docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md",
+      "estado_rep": "REP_NO_CONFIRMA_3_DE_4",
+      "resumen": "REP leído (299d, paridad DESC 0,000): TRIPLE Sh10=+0,74/Sh20=+0,54 (ret 54%, 4/5+, ex24=+1,73, p_plac=0,218); FCARRY Sh10=+0,82/Sh20=+0,61 (ret 53%, 4/5+, ex24=+1,29, p_plac=0,168). Ambos APTA=True en HyroTrader 10/20 bps (proxy 4H). HOLDOUT virgen: decide Nico si abrirlo.",
+      "fuente": "docs/research/s2i_neon_cripto/RESULTADO_REP.md",
       "tags": ["cripto", "bybit", "hyrotrader", "4h", "8h"]
     },
     {
       "id": "F-SCHERMAN-S3-GLOBAL-INDICES",
       "estado_rep": "REP_VIRGEN",
-      "resumen": "9/10 índices globales no vistos positivos sin re-optimizar; candidata a canasta swing REP con OK de Nico.",
+      "resumen": "9/10 índices globales no vistos positivos; REP aún NO leído (abortó por paridad S1 en colab_scherman_rep.py). Listo para reintentar tras alinear fuente XAUUSD/VXD de S1.",
       "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
       "tags": ["scherman", "s3", "indices", "swing"]
     },
     {
       "id": "F-SCHERMAN-S1-OUT-OF-ASSET",
       "estado_rep": "REP_VIRGEN",
-      "resumen": "8/8 pares no vistos positivos (YM+VXD, XAUUSD+GVZ); candidata a lectura única swing REP con OK de Nico.",
+      "resumen": "8/8 pares no vistos positivos (YM+VXD, XAUUSD+GVZ); REP aún NO leído (compuerta de paridad frenó por YM 66 vs 78 y XAU 36 vs 71). Revisar rango de XAUUSD_m1 y ddof/lag CBOE antes de reintentar REP.",
       "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
       "tags": ["scherman", "s1", "xauusd", "gvz", "vxd", "swing"]
     },
