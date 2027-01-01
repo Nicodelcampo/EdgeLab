@@ -105,14 +105,15 @@
   "M2_WMR_DAILY_PREFIX (HOLDOUT A5, 16:01->16:06 UK)",
   "S2I_NEON_CRIPTO_4H8H (REP)",
   "S2I_NEON_CRIPTO_4H8H (HOLDOUT)",
-  "SCHERMAN_S3_S1 (REP)"
+  "SCHERMAN_S3_S1 (REP)",
+  "HL_BINANCE_FUNDING_ARB (REP)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrado Frente 2B DESC estricto (HL vs Binance base real mark_HL-mark_BN + ROE 2x/3x + replica HL vs Bybit): LISTA PARA PREREGISTRO_REP",
-  "sigue": "Pedir OK de Nico para redactar PREREGISTRO_REP.md y correr lectura unica REP A5 de HL vs Binance funding arb (cero HOLDOUT)",
-  "tras_factor": "F-E0-CRIPTO-HL-BN-2B-REAL-BASIS"
+  "que": "Cerrada lectura unica REP A5 de HL vs Binance funding arb (CONFIRMA_REP 5/5 en 72h y 7d, cero HOLDOUT)",
+  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_HOLDOUT.md y lectura unica HOLDOUT A5 de HL vs Binance funding arb",
+  "tras_factor": "F-CRIPTO-HL-BN-FUNDING-ARB-REP"
  },
  "mejoras": [
   {
@@ -358,6 +359,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Validado Hyperliquid candleSnapshot 8h + Binance markPriceKlines 8h + Bybit v5 funding desde 2024-01 (pata de base real suma +1,9..+3,9 bp)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Paridad DESC 0,000 y confirmacion independiente REP en HL vs Binance (base real) y HL vs Bybit (t_day +5,3..+7,2)"
   }
  ],
  "carpetas_de_lectura": [
