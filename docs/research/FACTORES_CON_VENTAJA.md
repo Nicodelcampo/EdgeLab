@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (162)
+## PISTA_VIVA (164)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,16 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC, tanda 45
   - Siguiente: Registrar en demo los precios efectivos, pago y rechazos. M2 ya consumió reservas.
   - Evidencia: `docs/research/petroleo_45/EXPLORACION.md`, `docs/research/petroleo_45/ESTRES45.csv`
+- **CL inicio de mes y dirección previa** (`F-CL46`, 2027-01-01, codex)
+  - Efecto: 55 pares recientes. Seguir mañana −23,68 USD. Conjunto +14,85 pero −1,35 sin cinco fechas.
+  - Dónde: DESC tanda 46
+  - Siguiente: Contrastar ruptura con igual duración y riesgo.
+  - Evidencia: `docs/research/tokio_cl_46/EXPLORACION.md`, `docs/research/tokio_cl_46/CL46.csv`
+- **USDJPY tras fixing en pagos japoneses** (`F-TOKIO46`, 2027-01-01, codex)
+  - Efecto: 417 fechas con puntas a pago 90%, +9,92%, peor demora −7,51%. Contraste de reloj +23,79 pp en 295 pares.
+  - Dónde: DESC tanda 46
+  - Siguiente: Medir en demo 300 s con plantilla 41.
+  - Evidencia: `docs/research/tokio_cl_46/EXPLORACION.md`, `docs/research/tokio_cl_46/TOKIO46.csv`
 - **Neutralización de largos swing por ruptura previa en MNQ** (`F-SWING-RUPTURA-NETA-39`, 2026-12-31, humano)
   - Efecto: DESC 2020+, 427 entradas con cuatro plazas, +12642 USD. Caída M1 de espera 3879 a 3235. Placebo de las peores diez fechas no concluyente.
   - Dónde: Canastas 37 y 38
@@ -2495,7 +2505,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (432)
+## NO_REPETIR (434)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2558,6 +2568,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Efecto: DESC A5 (187.001 ops totales, cero REP/HOLDOUT; Sanity 0A Martingala PASS, Sanity 0B corr=0,9987, MDE80=0,00518 R, 10k perms max_null por dia): (1) Cohorte 1 (25 oficiales, 15.505 ops): 0/24 sobrevivientes positivos (23/24 dR<0; unica >0 es control opuesto P_SL2TP_WIDEN_05 +0,0032 R t=+2,27; unica significativa negativa V_SHARE_DUAL -0,0216 R t=-2,98). En PROP_B2_LIMPIA (AXI_100K) todas las reglas causales Precio/Vol bajan neto12 ($2.307->$1.685..$2.109). Fuga t_max por sale_ny detectada y corregida con reloj programado fijo: RATCHET_BE_TGRN40 en MOMENTUM cae de +0,0366 R (t=+5,94) a -0,0012 R (t=-0,21). (2) Cohorte 2 (171.496 ops, 74 series): NET_POS (14) 0/24 pos (V_SHARE_DUAL -0,0355 R, t=-3,65); BRUTO_POS_NETO_NEG (44) 0/24 pos sobre q95=2,913, rescata solo 1-2/44 (0 con t>1,65); en BRUTO_NEG/ORB_5M_4/FUNDEDSYNC ajustar SL suma +0,005..+0,016 R solo por reducir exposicion a drift negativo (0/3 rescatadas en ORB_5M_4). (3) Exp C Ticks CME (382 trades NQ/YM/ES): M1 analitico valida sh_adv/sh_fav con Spearman 0,9872 (MAE 0,21 pp) y corr R 0,93-0,99; en ticks reales las reglas dinamicas dan -0,002..-0,012 R
   - Dónde: 27/27 oficiales + FundedSync 15x4 + ATH 9 + ORB_5M x4 M1 NT8 + ticks MES/MNQ/MYM (SOLO DESC <2026-10)
   - Siguiente: No aplicar gestion dinamica SL<->TP ni rescates TP0 a estrategias ganadoras ni esperar que rescaten BRUTO+/NETO-; reutilizar _update_hv_bar (M1 analitico, Spearman 0,987 vs ticks) solo si surge una senal ex-ante distinta
+  - Evidencia: `docs/evidencia/fuentes_factores.csv`
+- **Cuatro familias intradia ortogonales para props: P1 bonos ZN/ZB (reversion y divergencia ES), P2 energia/metales CME CL/NG/HG/SI (apertura pit + deriva post-EIA), P3 FX G7 10 pares (FADE Londres y XS dolar-neutral), P4 DAX gap y convergencia ES** (`F-ORTOGONALES-PROPS-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-09-30T22Z, cero REP/HOLDOUT, max_null 10k perms K=67 D=2.533 q95=3,062 q99=3,558): 0/67 sobrevivientes. Todas ortogonales (|corr_all|<=0,06 vs PROP_B2_LIMPIA), pero ninguna alcanza t>=1,65 neto: mejor celda P3a_AUDJPY_FADE_SL60_EOD +0,0085 R (t=+0,25), P3a_EURUSD +0,0097 R (t=+0,25), P2b_CL_EIA_CONT_P60 +0,0071 R (t=+0,19), P4a_DAX_GAP_FADE_EOD +0,0016 R (t=+0,03); P3a_BASKET10 -0,0324 R (t=-1,81), P3b_XS_DN -0,0157 R (t=-1,58). Pista observacional en bonos: P1a_ZN_FADE_SL50_EOD bruto -0,1014 R (t_gr=-3,17) y P1a_ZB_FADE_SL50_EOD bruto -0,0969 R (t_gr=-2,73) vs WEAK (-0,015/-0,010) y placebo 11:30 (-0,014/-0,035) sugieren continuacion real en Tesoros bloqueada por fric_R=0,13-0,20 con SL 0,50-0,75 ATR
+  - Dónde: ZN/ZB/CL/NG/HG/SI M1 NT8 + 10 pares FX y DEUIDXEUR Dukascopy bid/ask (SOLO DESC <2026-10)
+  - Siguiente: No repetir P1 FADE, P2 apertura/EIA ni P3/P4 tal cual; unica pista nueva para pre-registro DESC propio: continuacion matinal en bonos ZN/ZB (09:50->15:00 NY) con stop ancho >=1,25 ATR20
+  - Evidencia: `docs/evidencia/fuentes_factores.csv`
+- **Cuatro familias nuevas de binarias 5m/15m en ventana de alto payout 08:00-17:00 UK (excl. WMR 15:45-16:15 UK) sobre 10 pares G7 Dukascopy bid/ask: B1 stop-run apertura Londres, B2 macro US 08:30/10:00 NY, B3 spillover apertura NYSE 09:30 NY, B4 agotamiento solape (racha 5 >p90 y z>2,5)** (`F-BINARIAS-ALTO-PAYOUT-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-09-30T22Z, cero REP/HOLDOUT, max_null 10k perms EV80 K=30 D=1.560 q95=2,891 q99=3,363): 0/30 sobrevivientes. Mejor celda B4b_Z25_FADE_H5_JPY4 (n=7.054) WR 55,88%, EV80 +1,06% (t=+2,15), pero colapsa a -3,95% con -0,25 bp de strike y ea/la +2,15/-0,46. B4a_STRK5 -4,68% (t=-8,88), B3_NYSE -4,21% a -8,84%, B1_LDN -5,79% a -7,44%. Nota: us_market_events_calendar_2006_2026.parquet solo trae flags diarios sin hora exacta 08:30/10:00 NY (matched=0), por lo que B2 con calendario horario edgelab.noticias queda aun sin probar
+  - Dónde: 10 pares G7 FX M1 Dukascopy bid/ask (SOLO DESC <2026-10)
+  - Siguiente: No repetir B1/B3/B4a/B4b en solape. Estrategias de binarias aun sin probar: B2 noticias 08:30/10:00 NY via edgelab.noticias, ECB 14:15 CET condicionado a pre-fix >p75, FOMC 14:05 NY, LBMA Gold fix pre-fix >p75 y lag triangular en ticks
   - Evidencia: `docs/evidencia/fuentes_factores.csv`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto

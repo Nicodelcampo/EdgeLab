@@ -107,9 +107,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "codex/evidencia-unificada",
-  "que": "CL y 6J revisados con SDK, binarias Tokio y Londres en DESC. Reservas de M2 ya utilizadas por Antigravity.",
-  "sigue": "Revisar ejecución en demo de Tokio y la explicación de inicio de mes en CL. Consultar relevo antes de medir.",
-  "tras_factor": "F-TOKIO-FIX-45"
+  "que": "Tokio y CL, tanda 46. Integrados los descartes de Antigravity de 30 binarias y 67 props.",
+  "sigue": "Priorizar demo Tokio 300 s y comparar ruptura CL con igual duración y riesgo. M2 ya consumió reservas.",
+  "tras_factor": "F-BINARIAS-ALTO-PAYOUT-DESC"
  },
  "mejoras": [
   {
@@ -315,6 +315,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Controles K76 y K84, incorporación del SDK y catálogo de otras ramas y detección de cambios en cada sesión."
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Controles de reloj de Tokio en fechas completas y contraste de dirección CL."
   }
  ],
  "carpetas_de_lectura": [
