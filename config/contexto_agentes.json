@@ -106,14 +106,15 @@
   "S2I_NEON_CRIPTO_4H8H (REP)",
   "S2I_NEON_CRIPTO_4H8H (HOLDOUT)",
   "SCHERMAN_S3_S1 (REP)",
-  "HL_BINANCE_FUNDING_ARB (REP)"
+  "HL_BINANCE_FUNDING_ARB (REP)",
+  "HL_BINANCE_FUNDING_ARB (HOLDOUT+POST_20260930)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrada lectura unica REP A5 de HL vs Binance funding arb (CONFIRMA_REP 5/5 en 72h y 7d, cero HOLDOUT)",
-  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_HOLDOUT.md y lectura unica HOLDOUT A5 de HL vs Binance funding arb",
-  "tras_factor": "F-CRIPTO-HL-BN-FUNDING-ARB-REP"
+  "que": "Cerrado HOLDOUT A5 + POST_20260930 de HL vs Binance funding arb (senal real t +4,1..+6,1 pero ROE 2x/3x +1,2%..+3,9% < 4,5%)",
+  "sigue": "Continuar con Frente 3 (grabador BYMA/ROFEX) o Frente 4 (auditoria en vivo M2_WMR / FCARRY 1H_EXT)",
+  "tras_factor": "F-CRIPTO-HL-BN-FUNDING-ARB-HOLDOUT"
  },
  "mejoras": [
   {
@@ -363,6 +364,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Paridad DESC 0,000 y confirmacion independiente REP en HL vs Binance (base real) y HL vs Bybit (t_day +5,3..+7,2)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Validacion completa DESC->REP->HOLDOUT A5->POST_20260930 con cola real al 2027-01-01"
   }
  ],
  "carpetas_de_lectura": [

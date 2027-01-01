@@ -5,15 +5,10 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (147)
+## PISTA_VIVA (146)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Lectura unica congelada REP A5 (paridad DESC exacta diff=0,000, cero HOLDOUT) de arb delta-neutral funding Hyperliquid vs Binance (pata real mark_HL-mark_BN) y secundario HL vs Bybit** (`F-CRIPTO-HL-BN-FUNDING-ARB-REP`, 2027-01-01, Antigravity)
-  - Efecto: REP A5 (<2026-09-30T22Z, holdout_touched=0): CONFIRMA_REP 5/5 en las 2 primarias y 2 secundarias. HL_BN_THR3_H72H: ops=214 (59d), WR 85,5%, fund +32,41, px +1,20 (p5 -18,85, min -276,84), M7 +26,61 bp, t_day +7,217, ex3 +16,14, T19 +14,61 (+2,624), ROE 2x/3x +16,19%/+10,79%, 24/25 +32,40/+12,74. HL_BN_THR3_H7D: ops=125 (45d), WR 96,0%, fund +55,48, px +2,85 (p5 -18,73, min -212,81), M7 +51,33 bp, t_day +6,126, ex3 +32,84, T19 +39,33 (+4,256), ROE 2x/3x +13,38%/+8,92%, 24/25 +74,39/+21,99. HL vs Bybit replica (H72H M7 +21,23 t=+6,737; H7D M7 +39,94 t=+5,295). Compresion 2024->2025-26 (~60-70%) pero sigue muy positivo
-  - Dónde: Hyperliquid + Binance USDT-M + Bybit v5 (23 perps, REP A5, entrada y salida estrictas en REP)
-  - Siguiente: Pedir OK explicito de Nico para PREREGISTRO_HOLDOUT.md y lectura unica congelada HOLDOUT A5 (cero HOLDOUT_SELLADO); antes de capital real auditar maker fill rate, ADL y rebalanceo de margen cross-venue
-  - Evidencia: `docs/research/e0_cripto_hl_binance_funding_desc_20270101/PREREGISTRO_REP.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/RESULTADO_REP.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/RESULTADO_REP.json`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/hl_bn_rep.py`
 - **GBPUSD corto tras el Fix de Londres 16:00 UK en el ultimo dia habil del mes (EOM) vs dias NON_EOM, medido al segundo con ticks/s1 reales (8,75 anos DESC)** (`F-GBPUSD-LONDON-EOM-TICK`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, n=59 EOM vs 1.234 NON_EOM, 0,0 % empates, spread real 0,54-0,57 pb): SHORT_FIX_1600 h=1800s (lat=1/5/60s) da WR 69,5 %, EV90 +32,0 % (t +2,79), EV74 +20,9 % (sobre el payout real 73,9 % PUT de Deriv), ea/la +22,9/+44,4 % vs NON_EOM WR 47,2-48,5 % (EV90 -7,8 a -10,3 %, t -2,87 a -3,82). FADE_PREFIX_15M lat=60s h=900s: WR 67,8 %, lineal +2,85 pb (t +2,02), EV90 +28,8 % (t +2,47), EV74 +18,0 %
   - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
@@ -1695,7 +1690,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (147)
+## EN_SEGUIMIENTO (148)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1704,6 +1699,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: ES/NQ/YM/EMD/RTY NT8 + JPN/FRA/ESP/AUS/XAU Dukascopy + cboe_11_volatility_daily_dev_ext2006.parquet (REP A5)
   - Siguiente: NO gastar HOLDOUT A5 en S3_GLOBAL_EQ ni S1_DIV_VOL ni re-elegir JPN/XAU sobre REP. Mantener S1_DIV_VOL / nucleo EQ5 solo en seguimiento forward en papel
   - Evidencia: `docs/research/scherman_out_of_asset_y_skew_20261230/PREREGISTRO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md`, `docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.json`, `docs/research/scherman_out_of_asset_y_skew_20261230/REP_ABORTED_PARITY.json`
+- **Lectura unica congelada HOLDOUT A5 + POST_20260930 (2026-10-01..2027-01-01) de arb delta-neutral funding HL vs Binance (pata real) y HL vs Bybit** (`F-CRIPTO-HL-BN-FUNDING-ARB-HOLDOUT`, 2027-01-01, Antigravity)
+  - Efecto: Paridad DESC/REP exacta diff=0,000. El efecto ES estadisticamente real (t_day +4,10..+6,05 en HOLDOUT_A5), PERO CONFIRMA_HOLDOUT=False (0/4) porque el spread se comprimio bajo el 4,5% anual USD de T-bills: HL_BN_THR3_H72H HOLDOUT_A5 ops=143 M7 +4,58 bp (t=+4,098, T19 -7,42, ROE 2x/3x +2,8%/+1,9%, 24/25 +12,4/-4,3); H7D ops=107 M7 +13,39 bp (t=+5,511, T19 +1,39, ROE 2x/3x +3,5%/+2,3%, 24/25 +22,0/+5,25). En POST_20260930 (2026-10..2027-01): H72H ops=16 M7 +6,39 bp (ROE +3,9%/+2,6%, 2026-10/11/12 = -0,36/+7,49/+16,81); H7D ops=14 M7 +6,91 bp (ROE +1,8%/+1,2%, 2026-10/11/12 = -1,75/+6,42/+20,37). HL vs Bybit POST H7D ops=21 M7 +11,20 bp (t=+3,146, ROE +2,9%/+1,9%)
+  - Dónde: Hyperliquid + Binance USDT-M + Bybit v5 (23 perps, HOLDOUT A5 + cola hasta 2027-01-01T16Z)
+  - Siguiente: No desplegar capital dedicado en las 23 mayores (ROE < 4,5%). Solo viable como modulo oportunista en picos de funding o ampliando a 60-200 altcoins con ejecucion maker real
+  - Evidencia: `docs/research/e0_cripto_hl_binance_funding_desc_20270101/PREREGISTRO_HOLDOUT.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/RESULTADO_HOLDOUT.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/RESULTADO_HOLDOUT.json`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/hl_bn_holdout.py`
 - **Lectura unica congelada de REP (commit 4ecb1e7cc, cero HOLDOUT) de la cartera global SCHERMAN_S3 + S1** (`F-CARTERA-GLOBAL-S3-S1-REP`, 2026-12-31, Antigravity)
   - Efecto: REP A5 (450 dias 2016-2026-09, lat=1, 0 cambios): GLOBAL_50S3_50S1_C3 ret +0,52 %/ano (2x +0,32 %), Sh +0,125 (retencion 9,1 %), t +0,17, DD -6,25 % -> NO_CONCLUYENTE. GLOBAL_50S3_50S1_C4 ret -0,41 %/ano (2x -0,69 %), Sh -0,099 -> DESCARTA. Desglose entry_REP: 9/14 piernas positivas (todas las de futuros US 6/6, JPN +86,6 bp PF 3,45, XAU+GVZ +68,2 bp WR 84,6 %; perdieron AUS/ESP/FRA/EUS/XAG). EQ5_REF: +2,25 %/ano, Sh +0,434 (5/5 piernas +), corr S1_METALS vs resto -0,11 a +0,07, pero S3_US vs IBS subio a 0,573 y vs S3_NON_US a 0,663
   - Dónde: ES/NQ/EMD/YM NT8 + AUS/CHE/ESP/EUS/FRA/JPN/XAU/XAG Dukascopy + VXD/VXN/GVZ CBOE, REP ya leido
