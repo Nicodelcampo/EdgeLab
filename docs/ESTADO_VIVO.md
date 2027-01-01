@@ -23,18 +23,19 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 164 | Palancas (`PALANCA_DE_DISENO`): 174
+- Pistas vivas (`PISTA_VIVA`): 165 | Palancas (`PALANCA_DE_DISENO`): 174
+  - `F-YEN48` (2027-01-01): Tokio pagos, descomposición en cruces JPY y USD
   - `F-TOKIO46` (2027-01-01): USDJPY tras fixing en pagos japoneses
   - `F-TOKIO-FIX-45` (2027-01-01): USDJPY pagos Tokio y WMR EURUSD GBPUSD desde futuros
   - `F-CL46` (2027-01-01): CL inicio de mes y dirección previa
   - `F-CL-INICIO-45` (2027-01-01): CL MCL ruptura inicio de mes y calendario
   - `F-6J-SDK-45` (2027-01-01): 6J RUPT6h medianoche con empalmes cosidos
-  - `F-YEN-DEMORA-42` (2026-12-31): USDJPY binarias en pago japonés de Tokio, sensibilidad a demora
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (436 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (437 vigentes en FACTORES.jsonl)
 - `F-TOKIO47` (2027-01-01): Filtros de subida, spread y últimos 60 controles para Tokio
+- `F-CL48` (2027-01-01): CL primera perforación con volumen y rechazo
 - `F-CL47` (2027-01-01): CL primera ruptura M1 del rango 09:30 a 09:59 NY en inicio de mes
 - `F-SOFTS-COMMODITIES-CFD-NO` (2026-12-31): Reversion IBS extrema (M1) y ventana Goldman Roll bdom 5-9 (M2) en 8 CFDs Duk…
 - `F-SETTLEMENT-CLOCKS-CME-NO` (2026-12-31): Cuatro relojes institucionales de settlement/fixing en 20 anos de M1 CME (CL…
@@ -60,7 +61,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ROTACION-NASDAQ-DOW-RUSSELL-NO` (2026-12-30): Seguir al Dow o al Russell cuando a las 10:30 van al revés que el Nasdaq
 - `F-RIESGO-AJENO-EN-HORAS-SIN-COMPRADOR-NO` (2026-12-30): Comprar la descarga con miedo en horas sin compradores: madrugada, mañana eur…
 - `F-RETROCESO-EN-TENDENCIA-SE-APAGO` (2026-12-30): Comprar bonos, materias primas o divisas en tendencia de seis meses después d…
-- Ver lista completa `NO_REPETIR` (436) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (437) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021, `M2_WMR_DAILY_PREFIX`<=20260930

@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (164)
+## PISTA_VIVA (165)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -34,6 +34,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC tanda 46
   - Siguiente: Medir en demo 300 s con plantilla 41.
   - Evidencia: `docs/research/tokio_cl_46/EXPLORACION.md`, `docs/research/tokio_cl_46/TOKIO46.csv`
+- **Tokio pagos, descomposición en cruces JPY y USD** (`F-YEN48`, 2027-01-01, codex)
+  - Efecto: 414 pagos, diferencial yen +1,63 pb y USD débil −0,05. EURJPY M1 con puntas +16,01% a pago 90%, −5,46% un minuto tarde.
+  - Dónde: DESC tanda 48
+  - Siguiente: Verificar EURJPY en ticks y demo. No esperar confirmación de un minuto.
+  - Evidencia: `docs/research/tokio_cl_48/EXPLORACION.md`, `docs/research/tokio_cl_48/YEN48.csv`
 - **Neutralización de largos swing por ruptura previa en MNQ** (`F-SWING-RUPTURA-NETA-39`, 2026-12-31, humano)
   - Efecto: DESC 2020+, 427 entradas con cuatro plazas, +12642 USD. Caída M1 de espera 3879 a 3235. Placebo de las peores diez fechas no concluyente.
   - Dónde: Canastas 37 y 38
@@ -2505,7 +2510,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (436)
+## NO_REPETIR (437)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2519,6 +2524,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC tanda 47
   - Siguiente: Mantener la pregunta base para demo, sin estos filtros.
   - Evidencia: `docs/research/tokio_cl_47/EXPLORACION.md`, `docs/research/tokio_cl_47/FX47.csv`
+- **CL primera perforación con volumen y rechazo** (`F-CL48`, 2027-01-01, codex)
+  - Efecto: A+B pierde en ambas ramas. Unión sin volumen días 1–4 pierde 2,15 USD en 318 operaciones, gana 16,73 desde 2023.
+  - Dónde: DESC tanda 48
+  - Siguiente: No repetir filtros de volumen de 48.
+  - Evidencia: `docs/research/tokio_cl_48/EXPLORACION.md`, `docs/research/tokio_cl_48/CL48.csv`
 - **Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55** (`F-ORO-TOPE-42`, 2026-12-31, codex)
   - Efecto: Cuatro fechas con cinco contratos netos frente al tope de cuatro, tanto con ORB como sin ORB.
   - Dónde: Base 37 original con ORO_MADRUGADA
