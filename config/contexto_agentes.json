@@ -102,14 +102,17 @@
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
   "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)",
   "M2_WMR_DAILY_PREFIX (REP A5, 16:01->16:06 UK)",
-  "M2_WMR_DAILY_PREFIX (HOLDOUT A5, 16:01->16:06 UK)"
+  "M2_WMR_DAILY_PREFIX (HOLDOUT A5, 16:01->16:06 UK)",
+  "S2I_NEON_CRIPTO_4H8H (REP)",
+  "S2I_NEON_CRIPTO_4H8H (HOLDOUT)",
+  "SCHERMAN_S3_S1 (REP)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "codex/evidencia-unificada",
-  "que": "Tanda 48 DESC. Diferencial del yen y costo de esperar. No incorporar CL.",
-  "sigue": "Verificar EURJPY con ticks y demo. Mantener reservas.",
-  "tras_factor": "F-YEN48"
+  "que": "Tanda 49 DESC. EURJPY en ticks, tres ventanas negativas y descomposición de CL.",
+  "sigue": "Priorizar datos de demo y un mecanismo externo para CL. Reservas S2I y Scherman ya leídas por otros agentes.",
+  "tras_factor": "F-YEN49"
  },
  "mejoras": [
   {
@@ -327,6 +330,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Contraste de siete cruces y controles de volumen CL."
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Integrados los hechos y la herramienta de indagación previa de Antigravity."
   }
  ],
  "carpetas_de_lectura": [

@@ -1,0 +1,357 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-31",
+  "particion_base": "DESC A5 (< 2026-09-30T22:00:00Z)",
+  "reglas_compuerta": {
+    "bruto_costo_min_lineal": 3.0,
+    "wr_margen_pp_binarias": 4.0,
+    "max_k_sin_e0": 12,
+    "ops_mes_min": 4.0
+  },
+  "spreads_reales_bps": {
+    "GBPJPY": {
+      "particion": "DESC A5 2023-2026-09 (541-542d)",
+      "ventanas": {
+        "0000_UTC": {
+          "mean_bps": 1.28,
+          "med_bps": 1.207
+        },
+        "0800_UTC": {
+          "mean_bps": 1.056,
+          "med_bps": 0.994
+        },
+        "1300_UTC": {
+          "mean_bps": 0.987,
+          "med_bps": 0.988
+        },
+        "1600_UK": {
+          "mean_bps": 0.922,
+          "med_bps": 0.936
+        },
+        "0800_1700_UK": {
+          "mean_bps": 0.984,
+          "med_bps": 0.991
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json"
+    },
+    "EURJPY": {
+      "particion": "DESC A5 2023-2026-09 (541-542d)",
+      "ventanas": {
+        "0000_UTC": {
+          "mean_bps": 0.836,
+          "med_bps": 0.764
+        },
+        "0800_UTC": {
+          "mean_bps": 0.696,
+          "med_bps": 0.677
+        },
+        "1300_UTC": {
+          "mean_bps": 0.617,
+          "med_bps": 0.629
+        },
+        "1600_UK": {
+          "mean_bps": 0.543,
+          "med_bps": 0.552
+        },
+        "0800_1700_UK": {
+          "mean_bps": 0.625,
+          "med_bps": 0.628
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json"
+    },
+    "EURGBP": {
+      "particion": "DESC A5 2023-2026-09 (541-543d)",
+      "ventanas": {
+        "0000_UTC": {
+          "mean_bps": 1.225,
+          "med_bps": 1.077
+        },
+        "0800_UTC": {
+          "mean_bps": 1.047,
+          "med_bps": 0.934
+        },
+        "1300_UTC": {
+          "mean_bps": 0.913,
+          "med_bps": 0.932
+        },
+        "1600_UK": {
+          "mean_bps": 0.876,
+          "med_bps": 0.908
+        },
+        "0800_1700_UK": {
+          "mean_bps": 0.914,
+          "med_bps": 0.93
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json"
+    },
+    "EURUSD": {
+      "particion": "DESC A5 2018-2026-07 (EOM s1)",
+      "ventanas": {
+        "1600_UK": {
+          "mean_bps": 0.25,
+          "med_bps": 0.25
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md"
+    },
+    "GBPUSD": {
+      "particion": "DESC A5 2018-2026-07 (EOM s1)",
+      "ventanas": {
+        "1600_UK": {
+          "mean_bps": 0.53,
+          "med_bps": 0.53
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md"
+    },
+    "USDJPY": {
+      "particion": "DESC A5 2018-2026-07 (EOM s1)",
+      "ventanas": {
+        "1555_UK": {
+          "mean_bps": 0.33,
+          "med_bps": 0.33
+        }
+      },
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "fuente_original": "docs/research/fx_pistas_vivas_profundizacion_20261231/EXPLORACION.md"
+    }
+  },
+  "mecanismos_fisicos": [
+    {
+      "id": "LETF_1530_1555_NQ_ES",
+      "veredicto": "NO_REPETIR",
+      "resumen": "Empuje físico 15:30->15:55 NY existe (NQ >=1,5%: +4,28 pb; ES >=1,5%: +3,89 pb), pero ORB_NQ y RUPTURA_PREVIA ya llegan alineadas con ret_day el 95,5% (337/353), por lo que cortar en 15:30 resta (-10,02 R).",
+      "particion": "DESC A5 2010-2026-09",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "nq",
+        "es",
+        "letf",
+        "apalanc",
+        "cierre",
+        "1530",
+        "orb_nq",
+        "ruptura_previa"
+      ],
+      "fuente_original": "docs/research/e0_letf_salida_props_desc_20261231/EXPLORACION.md"
+    },
+    {
+      "id": "WMR_1600UK_DAILY_PREFIX",
+      "veredicto": "CONFIRMADO_HOLDOUT",
+      "resumen": "M2_WMR_DAILY_PREFIX FADE L60 H300 (16:01->16:06 UK, pre-fix > p75 causal): HOLDOUT A5 n=626, WR 58,79%, EV80 +6,29% (t=+1,89), EV90 +12,17% (t=+3,13), 4/5 pares EV80>0. Spot FX no viable; solo binarias 5m FX real.",
+      "particion": "DESC->REP->HOLDOUT A5 (< 2026-10)",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "wmr",
+        "fx",
+        "binarias",
+        "eurusd",
+        "usdjpy",
+        "eurgbp",
+        "gbpusd",
+        "gbpjpy"
+      ],
+      "fuente_original": "docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.md"
+    },
+    {
+      "id": "GOTOBI_0055UTC_JPY",
+      "veredicto": "PISTA_VIVA",
+      "resumen": "USDJPY corto a 00:55:00 UTC (lat=1s) en días Gotobi: h=300s WR 65,45%, EV90 +24,14%, EV_pen025 +21,53% vs no-Gotobi -3,81%. Spot h=300s +1,12 pb neto.",
+      "particion": "DESC A5 2016-2026-07",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "gotobi",
+        "tokio",
+        "usdjpy",
+        "eurjpy",
+        "jpy",
+        "binarias"
+      ],
+      "fuente_original": "docs/research/binarias_ticks_spot_20261230/EXPLORACION.md"
+    },
+    {
+      "id": "TRIANGULAR_LAG_FX_S1",
+      "veredicto": "NO_REPETIR",
+      "resumen": "Cerrada definitivamente: spot FX y EURJPY/GBPJPY mueren (pen025 -24%..-42%). En EURGBP |b|>1,5 pb (n=255), el aparente +15,76% a lat=0s se desploma a +2,35% (t=+0,89) en +1s y -6,82% (t=-0,43) en +2s; con spread normal <=1,5 pb da EV80=0,0% (pen -8,0%). Artefacto de widening en noticias (109/255 a 13:00 UK).",
+      "particion": "DESC A5 2023-2026-09",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "triangular",
+        "eurgbp",
+        "eurjpy",
+        "gbpjpy",
+        "binarias",
+        "ticks",
+        "s1"
+      ],
+      "fuente_original": "docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md"
+    },
+    {
+      "id": "U1_MIDQUOTE_VS_ADAPTADAS",
+      "veredicto": "NO_REPETIR",
+      "resumen": "Lógica de áreas U1-CRUZADO adaptada por rango en 14 futuros y 5 pares CFD-futuro dio 1/228 neta positiva (bruto +0,0006/+0,0007 vs control -0,0020/-0,0009). U1-CRUZADO queda congelado.",
+      "particion": "DESC A5 2006-2026",
+      "fuente": "docs/research/areas_adaptadas_20261226/EXPLORACION.md",
+      "tags": [
+        "u1",
+        "u1-cruzado",
+        "areas",
+        "luximb",
+        "mid-quote"
+      ]
+    }
+  ],
+  "notas_datos": [
+    {
+      "id": "FOREX_S1_VS_DUKASCOPY_2326",
+      "nota": "`edgelab-forex-s1-20261230` solo cubre EURUSD/GBPUSD/XAUUSD 2018-2022; para 2023-2026-09 de los mayores usar `edgelab-dukascopy-6e-eurusd`, `6b-gbpusd`, `6j-usdjpy` (*_ticks.parquet). EURJPY/GBPJPY/EURGBP 2023-2026-09 ya vienen en `s1_YYYYMM.parquet`.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "forex",
+        "s1",
+        "ticks",
+        "eurusd",
+        "gbpusd",
+        "usdjpy",
+        "eurjpy",
+        "gbpjpy",
+        "eurgbp"
+      ],
+      "fuente_original": "docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md"
+    },
+    {
+      "id": "CALENDARIO_MACRO_HORARIO",
+      "nota": "`us_market_events_calendar_2006_2026.parquet` solo trae flags diarios sin hora exacta (08:30/10:00 NY); usar siempre `config/noticias/calendario_usd_tier1.csv` (2.823 timestamps UTC exactos).",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "macro",
+        "calendario",
+        "0830",
+        "1000",
+        "fomc",
+        "noticias"
+      ],
+      "fuente_original": "docs/research/binarias_relojes_y_macro_desc_20261231/EXPLORACION.md"
+    },
+    {
+      "id": "CBOE_SKEW_VS_SPY_SKEW25",
+      "nota": "El índice público CBOE SKEW tiene correlación -0,106 con SPY_SKEW25 de la cadena real de opciones; 11/11 proxies CBOE colapsan en 2022+.",
+      "fuente": "docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md",
+      "tags": [
+        "skew",
+        "cboe",
+        "spy",
+        "opciones",
+        "vix"
+      ]
+    },
+    {
+      "id": "IWM_OPTIONS_SCHEMA_LAMBDA",
+      "nota": "`IWM_options.parquet` (2008-02-15..2025-12-15, 309 MB) y `SPY_options.parquet` (2008-01-08..2025-12-12, 632 MB) de LambdaClass traen `volume`, `open_interest` y `gamma` nativos; `IWM` pasa 60,76% de los días en `GEX_local < 0` vs 42,14% en `SPY` (corr `gex_local = 0,605`, `skew25_p252 = 0,572`). Procesar row-group por row-group para mantener RAM < 500 MB en Colab.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "iwm",
+        "spy",
+        "opciones",
+        "gex",
+        "pcr30",
+        "rty",
+        "m2k"
+      ],
+      "fuente_original": "docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md"
+    },
+    {
+      "id": "VXD_GVZ_FECHA_INICIO_CBOE11",
+      "nota": "En `edgelab-cboe-vol-11-diario-20261228`, los archivos sueltos `VXD_daily.parquet`/`GVZ_daily.parquet` arrancan recién el 2009-09-18; para la serie extendida desde 2006+ (`vxd_close`/`vxn_close`/`rvx_close` desde 2006-01-03, `gvz_close` desde 2008-06-03) usar `cboe_11_volatility_daily_dev_ext2006.parquet` del mismo dataset.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "vxd",
+        "gvz",
+        "cboe",
+        "scherman",
+        "s1"
+      ],
+      "fuente_original": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md"
+    }
+  ],
+  "pistas_listas_para_decision": [
+    {
+      "id": "M2_WMR_DAILY_PREFIX",
+      "estado_rep": "HOLDOUT_CONFIRMADO",
+      "resumen": "Auditar en vivo 10-20 sesiones a 16:00:30-16:01:00 UK (EURUSD/USDJPY/EURGBP) en FX real no-OTC >=80% payout; manual sin bots/autoclickers.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "wmr",
+        "binarias",
+        "eurusd",
+        "usdjpy",
+        "eurgbp"
+      ],
+      "fuente_original": "docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.md"
+    },
+    {
+      "id": "F-S2I-NEON-CRIPTO-HYRO-4H8H",
+      "estado_rep": "HOLDOUT_LEIDO_NO_CONFIRMA_3_DE_4",
+      "resumen": "DESC/REP/HOLDOUT leídos (1.695d, 0 HOLDOUT_SELLADO): FCARRY Sh10=+1,56->+0,82->+0,75 (Sh20 +0,51, 4/5+, ex24=+0,20, p_plac=0,376, APTA HyroTrader 10/20bps +$2.170/+$1.411 alpha). TRIPLE cae a +0,56 (2/5+, ex24=-0,45). No confirmado estadísticamente; FCARRY queda EN_SEGUIMIENTO con expectativa real Sh20~0,50.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "cripto",
+        "bybit",
+        "hyrotrader",
+        "4h",
+        "8h"
+      ],
+      "fuente_original": "docs/research/s2i_neon_cripto/RESULTADO_HOLDOUT.md"
+    },
+    {
+      "id": "F-SCHERMAN-S3-GLOBAL-INDICES",
+      "estado_rep": "REP_NO_CONFIRMA",
+      "resumen": "REP A5 leído (paridad DESC 0,0000, cero HOLDOUT): NO_CONFIRMA_REP (2/4 criterios). n=158 (94d), 5/8+, WR 65,2%, PF 1,26, net +16,33 pb (2x +13,56), pero ctrl +21,97 -> EX -5,63 pb, t_ex=-0,348. Futuros US empatan deriva; FRA/ESP/AUS pierden; sólo JPNIDXJPY (+86,64 pb, EX +89,07, t_ex +1,732) bate control. No gastar HOLDOUT.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "scherman",
+        "s3",
+        "indices",
+        "swing"
+      ],
+      "fuente_original": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md"
+    },
+    {
+      "id": "F-SCHERMAN-S1-OUT-OF-ASSET",
+      "estado_rep": "REP_NO_CONFIRMA",
+      "resumen": "REP A5 leído (paridad DESC 0,0000, cero HOLDOUT): NO_CONFIRMA_REP estricto (3/4 criterios; falla t_ex>=1,65). n=47 (46d), 3/4+, WR 66,0%, PF 1,68, net +60,39 pb (2x +57,64, ea/la +51/+71), ctrl +50,51 -> EX +9,88 pb, t_ex=+0,228. No gastar HOLDOUT; seguir en papel.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "scherman",
+        "s1",
+        "xauusd",
+        "gvz",
+        "vxd",
+        "swing"
+      ],
+      "fuente_original": "docs/research/scherman_out_of_asset_y_skew_20261230/RESULTADO_REP.md"
+    },
+    {
+      "id": "F-FX-DN-EURJPY-GBPJPY-REP",
+      "estado_rep": "REP_NO_CONCLUYENTE",
+      "resumen": "REP ya leído (n=17, net +0,36 pb, t=+0,05, 4/5 pérdidas en 2022-2026). Spread real 08:00 UTC = 1,752 pb RT (<2,4 asumido), pero el bruto cayó +20,3->+7,2 pb. No gastar HOLDOUT.",
+      "fuente": "docs/evidencia/hechos_remotos.md",
+      "tags": [
+        "eurjpy",
+        "gbpjpy",
+        "fx",
+        "spread",
+        "swap"
+      ],
+      "fuente_original": "docs/research/fx_pistas_vivas_profundizacion_20261231/RESULTADO_REP.md"
+    }
+  ]
+}
