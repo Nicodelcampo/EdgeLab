@@ -1,5 +1,6 @@
 # Pedido al agente local de EdgeLab · Históricos de volatilidad
-Estado: PENDIENTE. Preparar datos y documentar cobertura. Sin backtests ni apertura de REP, HOLDOUT o terminal.
+Estado: RESPONDIDO EN PARTE. Diarios entregados en `edgelab-cboe-vol-11-diario-20261228`. Los de un minuto sólo existen desde octubre de 2022.
+Pedido original: preparar datos y documentar cobertura. Sin backtests ni apertura de REP, HOLDOUT o terminal.
 
 Nico necesita los históricos más largos disponibles para estudiar estrategias de futuros intradía con al menos cuatro operaciones por mes. Priorizar cobertura diaria larga y fecha real de disponibilidad sobre resolución intradía. Entregar por partes si alguna fuente demora.
 

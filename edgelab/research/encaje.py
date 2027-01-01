@@ -21,9 +21,13 @@ def necesidades(root: Path | None = None) -> dict[str, Any]:
     return json.loads(((root or ROOT) / "config/necesidades.json").read_text(encoding="utf-8"))
 
 
-def frecuencia_autorizada(texto: str, root: Path | None = None) -> bool:
-    """¿Nico autorizó esta campaña, por su nombre en el título, por debajo de la frecuencia mínima? (`excepciones` de necesidades.json)"""
-    m = re.search(TITULO_RX, texto); return bool(m and not m.group(1).startswith("_") and necesidades(root).get("excepciones", {}).get(m.group(1)))
+def frecuencia_autorizada(texto: str, root: Path | None = None, camp_id: str | None = None) -> bool:
+    """¿Nico autorizó esta campaña, por su nombre en el título o carpeta, por debajo de la frecuencia mínima? (`excepciones` de necesidades.json)"""
+    exc = necesidades(root).get("excepciones", {})
+    if camp_id and not camp_id.startswith("_") and exc.get(camp_id):
+        return True
+    m = re.search(TITULO_RX, texto)
+    return bool(m and not m.group(1).startswith("_") and exc.get(m.group(1)))
 
 
 def evaluar(cuenta: str, ops_mes: float, ops_rep: float | None = None, potencia_rep: float | None = None,
@@ -56,20 +60,47 @@ def leer_linea(texto: str) -> dict[str, str] | None:
     return {k.strip(): v.strip() for k, _, v in (x.partition("=") for x in m.group(1).split(";")) if k.strip()}
 
 
-def errores_preregistro(texto: str, root: Path | None = None) -> list[str]:
-    """Pre-registros con `Fecha:` desde `vigente_desde`: exige «Encaje:» con números y que encaje."""
+def errores_preregistro(texto: str, root: Path | None = None, *, camp_id: str | None = None, exigir_rep_holdout: bool = False) -> list[str]:
+    """Pre-registros con `Fecha:` desde `vigente_desde` (o `PREREGISTRO_REP/HOLDOUT` nuevos): exige «Encaje:» con números y que encaje."""
     if not ((root or ROOT) / "config/necesidades.json").exists(): return []     # repos de prueba sin necesidades declaradas
     n = necesidades(root); f = re.search(FECHA_RX, texto, re.M)
-    if not f or f.group(1) < n["vigente_desde"]: return []
+    es_rh = exigir_rep_holdout and bool(re.search(r"PREREGISTRO_(?:REP|HOLDOUT)", texto))
+    if not es_rh and (not f or f.group(1) < n["vigente_desde"]): return []
+    if es_rh and f and f.group(1) < n["vigente_desde"]: return []
     d = leer_linea(texto)
     if d is None:
         return ["falta la línea «Encaje: cuenta=…; ops_mes=…; ops_rep=…» (config/necesidades.json; se arma con `python -m edgelab encaje`)"]
     try:
         num = lambda k: float(d[k].replace(",", ".")) if k in d else None
-        r = evaluar(d.get("cuenta", ""), num("ops_mes") or 0.0, num("ops_rep"), num("potencia_rep"), num("bruto_sd"), root, not frecuencia_autorizada(texto, root))
+        r = evaluar(d.get("cuenta", ""), num("ops_mes") or 0.0, num("ops_rep"), num("potencia_rep"), num("bruto_sd"), root, not frecuencia_autorizada(texto, root, camp_id=camp_id))
     except ValueError as ex:
         return [f"línea «Encaje:» ilegible ({ex})"]
     return [f"la idea no encaja con las necesidades de Nico: {x}" for x in r["motivos"]]
+
+
+def errores_preregistro_archivo(path: Path, root: Path | None = None) -> list[str]:
+    """Audita cualquier `PREREGISTRO*.md` (`PREREGISTRO.md`, `PREREGISTRO_REP.md`, `PREREGISTRO_HOLDOUT.md`), incluyendo corridas Colab/FX/binarias."""
+    p = Path(path)
+    texto = p.read_text(encoding="utf-8")
+    es_rh = any(k in p.name.upper() for k in ("PREREGISTRO_REP", "PREREGISTRO_HOLDOUT"))
+    return errores_preregistro(texto, root, camp_id=p.parent.name, exigir_rep_holdout=es_rh)
+
+
+def auditar_preregistros_desde(fecha_corte: str = "2027-01-01", root: Path | None = None) -> list[str]:
+    """Recorre `docs/research/*/PREREGISTRO*.md` con `Fecha: >= fecha_corte` y devuelve errores encontrados."""
+    r = Path(root) if root else ROOT
+    res_dir = r / "docs/research"
+    if not res_dir.exists():
+        return []
+    out: list[str] = []
+    for p in sorted(res_dir.glob("*/PREREGISTRO*.md")):
+        txt = p.read_text(encoding="utf-8")
+        m = re.search(FECHA_RX, txt, re.M)
+        if not m or m.group(1) < fecha_corte:
+            continue
+        for err in errores_preregistro_archivo(p, r):
+            out.append(f"{p.relative_to(r).as_posix()}: {err}")
+    return out
 
 
 def resumen(root: Path | None = None) -> str:

@@ -148,6 +148,9 @@ def main() -> int:
     md, cs = render_md(rows), render_csv(rows)
     md_path, csv_path = ROOT / "docs" / "INDEX.md", ROOT / "docs" / "INDEX.csv"
     if a.write:
+        sys.path.insert(0, str(ROOT))
+        from tools.copia_completa import exigir
+        exigir(ROOT, "docs", ".md")
         md_path.write_text(md, encoding="utf-8", newline="\n")
         csv_path.write_text(cs, encoding="utf-8", newline="\n")
         print(f"{len(rows)} documentos indexados")

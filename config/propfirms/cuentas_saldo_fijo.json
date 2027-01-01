@@ -271,6 +271,96 @@
    "leido": "2026-12-28",
    "fuente": "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge",
    "nota": "primer retiro a los 21 días corridos y después cada 14: se usan 15 ruedas para todos, prudente. Descontar hasta 3,5 % por retiro. Fondeada: riesgo abierto máximo 3 %, noticias cuentan 40 % de lo ganado y prohibido copiar"
+  },
+  "THE5ERS_HIGH_STAKES_100K": {
+   "firma": "The5ers (High Stakes 2-Step)",
+   "saldo": 100000,
+   "objetivos": [
+    0.08,
+    0.05
+   ],
+   "dia": 0.05,
+   "total": 0.1,
+   "movil": false,
+   "min_dias": 3,
+   "precio": 495,
+   "devuelve": true,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.8,
+   "leido": "2026-12-31",
+   "fuente": "https://the5ers.com/high-stakes/",
+   "nota": "Reglas de referencia 100K: 8 % + 5 %, 5 % diario / 10 % estático, min 3 días rentables, primer retiro a los 14 días corridos (~10 ruedas); verificar condiciones vigentes antes de comprar"
+  },
+  "FUNDEDNEXT_STELLAR_2STEP_100K": {
+   "firma": "FundedNext (Stellar 2-Step 100K)",
+   "saldo": 100000,
+   "objetivos": [
+    0.08,
+    0.05
+   ],
+   "dia": 0.05,
+   "total": 0.1,
+   "movil": false,
+   "min_dias": 5,
+   "precio": 549,
+   "devuelve": true,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 15,
+   "reparto": 0.8,
+   "leido": "2026-12-31",
+   "fuente": "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge",
+   "nota": "Versión 100K de FUNDEDNEXT_DOS_PASOS; guía de simulación, verificar precio/fee vigente antes de comprar"
+  },
+  "AXI_SELECT_INCUBATION_20K": {
+   "firma": "Axi Select (Incubation 20K)",
+   "saldo": 20000,
+   "objetivos": [
+    0.05
+   ],
+   "dia": 0.07,
+   "total": 0.07,
+   "movil": false,
+   "min_dias": 20,
+   "precio": 0,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 21,
+   "reparto": 0.4,
+   "leido": "2026-12-31",
+   "fuente": "https://www.axi.com/int/select",
+   "nota": "Sin fee de challenge (precio=0): se opera cuenta real propia ($1K min en Incubation) y Axi espeja en cuenta fondeada $20K al alcanzar Edge Score >= 60. Sin límite diario retail; tope -7% pérdida máxima en asignación (cuarentena). Los resultados reflejan la cuenta fondeada y NO restan eventual pérdida real en la cuenta propia espejo."
+  },
+  "AXI_SELECT_ACCEL_100K": {
+   "firma": "Axi Select (Acceleration 100K)",
+   "saldo": 100000,
+   "objetivos": [
+    0.05
+   ],
+   "dia": 0.07,
+   "total": 0.07,
+   "movil": false,
+   "min_dias": 20,
+   "precio": 0,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 21,
+   "reparto": 0.5,
+   "leido": "2026-12-31",
+   "fuente": "https://www.axi.com/int/select",
+   "nota": "Sin fee de challenge (precio=0): requiere $2K equity propia y Edge Score >= 70. Sin límite diario retail; tope -7% pérdida máxima en asignación (cuarentena). Reparto 50% con pagos mensuales (día 1). Los resultados no restan eventual pérdida real en la cuenta propia espejo ni requisito de Edge Score."
   }
  }
 }

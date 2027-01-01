@@ -4,8 +4,10 @@ from __future__ import annotations
 from edgelab.sdk import (
     cartera,
     cierre_campana,
+    cloud_kit,
     costos_swap,
     datos,
+    forex_props,
     gobernanza,
     indicadores,
     regla_fija,
@@ -15,8 +17,10 @@ from edgelab.sdk import (
 __all__ = [
     "cartera",
     "cierre_campana",
+    "cloud_kit",
     "costos_swap",
     "datos",
+    "forex_props",
     "gobernanza",
     "indicadores",
     "regla_fija",

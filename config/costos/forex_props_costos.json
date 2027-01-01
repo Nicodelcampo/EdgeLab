@@ -1,0 +1,28 @@
+{
+  "_doc": "Costos y swaps estimados para props de Forex/CFDs (FTMO / The5ers / FundedNext). K33: valores marcados `estimado: true` son aproximaciones operativas de referencia, NO swaps liquidados en vivo; validar en el broker real antes de escalar.",
+  "actualizado": "2026-12-31",
+  "estimado": true,
+  "multiplicador_sesion": {
+    "solape_ldn_ny": 1.0,
+    "londres": 1.15,
+    "asia": 1.35,
+    "ny_tarde": 1.5,
+    "rollover_17ny": 4.5
+  },
+  "pares": {
+    "EURUSD": {"rt_bps": 1.2, "swap_long_bps_dia": -0.75, "swap_short_bps_dia": 0.10, "estimado": true},
+    "GBPUSD": {"rt_bps": 1.6, "swap_long_bps_dia": -0.45, "swap_short_bps_dia": -0.35, "estimado": true},
+    "USDJPY": {"rt_bps": 1.2, "swap_long_bps_dia": 0.45, "swap_short_bps_dia": -1.35, "estimado": true},
+    "AUDUSD": {"rt_bps": 1.6, "swap_long_bps_dia": -0.50, "swap_short_bps_dia": -0.25, "estimado": true},
+    "NZDUSD": {"rt_bps": 2.4, "swap_long_bps_dia": -0.55, "swap_short_bps_dia": -0.30, "estimado": true},
+    "USDCAD": {"rt_bps": 1.6, "swap_long_bps_dia": -0.20, "swap_short_bps_dia": -0.60, "estimado": true},
+    "USDCHF": {"rt_bps": 1.6, "swap_long_bps_dia": 0.35, "swap_short_bps_dia": -1.10, "estimado": true},
+    "EURGBP": {"rt_bps": 2.0, "swap_long_bps_dia": -0.70, "swap_short_bps_dia": -0.10, "estimado": true},
+    "EURCHF": {"rt_bps": 2.0, "swap_long_bps_dia": 0.15, "swap_short_bps_dia": -0.95, "estimado": true},
+    "EURJPY": {"rt_bps": 2.4, "swap_long_bps_dia": 0.25, "swap_short_bps_dia": -1.25, "estimado": true},
+    "GBPJPY": {"rt_bps": 2.4, "swap_long_bps_dia": 0.40, "swap_short_bps_dia": -1.45, "estimado": true},
+    "AUDJPY": {"rt_bps": 2.4, "swap_long_bps_dia": 0.30, "swap_short_bps_dia": -1.20, "estimado": true},
+    "USDMXN": {"rt_bps": 6.0, "swap_long_bps_dia": -3.50, "swap_short_bps_dia": 0.80, "estimado": true},
+    "XAUUSD": {"rt_bps": 2.6, "swap_long_bps_dia": -1.30, "swap_short_bps_dia": 0.20, "estimado": true}
+  }
+}

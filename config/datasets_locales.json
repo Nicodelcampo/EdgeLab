@@ -27,7 +27,8 @@
       "corte_temporal": "< 2026-10-01",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.datos.cargar_sesiones_nt8",
-      "notas": "Futuros CME M1 sin ajustar UTC; requiere exclusión de empalme roll_nt8 (K68). Cada vela lleva la hora de INICIO (09:30 trae el volumen de la apertura): no restar un minuto."
+      "notas": "Futuros CME M1 sin ajustar UTC; requiere exclusión de empalme roll_nt8 (K68). Cada vela lleva la hora de INICIO (09:30 trae el volumen de la apertura): no restar un minuto. K76: del 19 al 23 de octubre de 2020 el archivo trae todos los futuros 11 h 12 min antes de su hora; leer_m1nt8 lo corrige, leer el parquet directo no.",
+      "kaggle": "nicolasbuttaro/edgelab-nt8-m1-futuros"
     },
     {
       "id": "cboe_vix_dtb3",
@@ -188,6 +189,49 @@
       "lector_recomendado": "edgelab.sdk.cot.cambio_z"
     },
     {
+      "id": "fed_compras_publico",
+      "ruta": "data/fed_compras",
+      "tipo": "json_por_anio",
+      "activos": [
+        "TESORO_EEUU"
+      ],
+      "corte_temporal": "2009 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.fed.por_dia",
+      "notas": "Compras de deuda del Tesoro por la Fed de Nueva York: dia, hora de cierre y monto. Publico; python -m edgelab.sdk.fed lo baja."
+    },
+    {
+      "id": "flujos_publicos",
+      "ruta": "data/flujos_publicos",
+      "tipo": "csv_y_xlsx",
+      "activos": [
+        "TESORO_EEUU",
+        "GLD"
+      ],
+      "corte_temporal": "1990 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.flujos_publicos",
+      "notas": "Caja que saca o devuelve el Tesoro por liquidacion, intereses que paga, recompras, dias de subasta, primer dia de cada empresa nueva en bolsa (desde 2019) toneladas y prima de GLD, tasas a tres meses de ocho monedas (OCDE, tasas_cortas) e indice PUT de CBOE (indice_put). Publico; python -m edgelab.sdk.flujos_publicos lo baja. No subir el archivo de GLD. El archivo de GLD trae fechas selladas: leerlo solo con el lector."
+    },
+    {
+      "id": "china_publico",
+      "ruta": "data/china_publico",
+      "tipo": "csv",
+      "activos": [
+        "AU0",
+        "AG0",
+        "CU0",
+        "REFERENCIA_SGE",
+        "USDCNY",
+        "TASA_REAL",
+        "RIESGO_GEOPOLITICO"
+      ],
+      "corte_temporal": "2000 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.china",
+      "notas": "China, Shanghai, oro, plata, cobre y yuan: futuros diarios de Shanghai (Sina, sin ajustar vencimientos), precio de referencia AM y PM de la bolsa de oro de Shanghai desde 2016, yuan diario de la Reserva Federal y tasa real de EE. UU. a 5 y 10 anios. Publico; python -m edgelab.sdk.china lo baja. No subir los archivos. El banco central chino rechaza pedidos automaticos grandes: no insistir."
+    },
+    {
       "id": "opciones_qqq_publico",
       "ruta": "E:/QQQ_espejo_publico/qqq",
       "tipo": "parquet_por_anio",
@@ -197,6 +241,20 @@
       "corte_temporal": "2011-03 -> 2025-12-15, foto diaria 16:00",
       "acceso_agente": "PERMITIDO",
       "lector_recomendado": "edgelab.sdk.opciones_qqq.serie"
+    },
+    {
+      "id": "opciones_etf_publico",
+      "ruta": "/dev/shm/opc",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "SPY",
+        "QQQ",
+        "IWM"
+      ],
+      "corte_temporal": "2008-01 (QQQ 2011-03) -> 2025-12, foto diaria 16:00",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "docs/research/riesgo_ajeno_20261230/opciones.py",
+      "nota": "Se baja en segundos (1,3 GB los tres): https://github.com/lambdaclass/options_backtester/releases/download/data-v1/<SPY|QQQ|IWM>_options.parquet, guardado como <SPY|QQQ|IWM>.parquet. Trae compra, venta y delta de cada opción; el precio del ETF sale por paridad. Filtrar DESC al leer."
     },
     {
       "id": "dukascopy_m1_jforex",
@@ -250,7 +308,8 @@
       ],
       "corte_temporal": "< 2026-09-30 22:00 UTC",
       "acceso_agente": "PERMITIDO_DEV_A5",
-      "notas": "M1 bid/ask con volumen por lado; copia privada en Kaggle: nicolasbuttaro/edgelab-dukascopy-m1-20261222. Algunas series viejas no traen volumen por lado."
+      "notas": "M1 bid/ask con volumen por lado; copia privada en Kaggle: nicolasbuttaro/edgelab-dukascopy-m1-20261222. Algunas series viejas no traen volumen por lado.",
+      "kaggle": "nicolasbuttaro/edgelab-dukascopy-m1-20261222"
     },
     {
       "id": "nt8_m1_v2_20261222",
@@ -272,7 +331,8 @@
       ],
       "corte_temporal": "< 2026-09-30 22:00 UTC",
       "acceso_agente": "PERMITIDO_DEV_A5",
-      "notas": "Hora corregida y huecos rellenados; 6A, 6C y ZF desde 2022. Sin ajustar (K68). Copia privada en Kaggle: nicolasbuttaro/edgelab-nt8-m1-v2-20261222."
+      "notas": "Hora corregida y huecos rellenados; 6A, 6C y ZF desde 2022. Sin ajustar (K68). Copia privada en Kaggle: nicolasbuttaro/edgelab-nt8-m1-v2-20261222.",
+      "kaggle": "nicolasbuttaro/edgelab-nt8-m1-v2-20261222"
     },
     {
       "id": "externos_20261223",
@@ -287,7 +347,25 @@
       ],
       "corte_temporal": "< 2026-09-30 22:00 UTC",
       "acceso_agente": "PERMITIDO_DEV_A5",
-      "notas": "COT de la CFTC, volatilidad CBOE diaria, funding de perpetuos y opciones QQQ. Copia privada en Kaggle: nicolasbuttaro/edgelab-externos-20261223."
+      "notas": "COT de la CFTC, volatilidad CBOE diaria, funding de perpetuos y opciones QQQ. Copia privada en Kaggle: nicolasbuttaro/edgelab-externos-20261223.",
+      "kaggle": "nicolasbuttaro/edgelab-externos-20261223"
+    },
+    {
+      "id": "ticks_spot_dukascopy",
+      "ruta": "E:/dukascopy_desarrollo",
+      "tipo": "parquet_por_simbolo",
+      "patron": "*_ticks.parquet",
+      "activos": [
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "lector_recomendado": "",
+      "notas": "Ticks de Forex y oro al contado (Dukascopy), privados en Kaggle: edgelab-dukascopy-6e-eurusd, edgelab-dukascopy-6j-usdjpy, edgelab-dukascopy-usdjpy-2016-2022, edgelab-dukascopy-6b-gbpusd y edgelab-dukascopy-xauusd-ticks-m1 (con meses faltantes). Para armarlos por mes y por segundo: tools/ticks_forex.py. Pedido para completarlos: docs/transferencias/PEDIDO_TICKS_FOREX_2026-12-30.md.",
+      "kaggle": "nicolasbuttaro/edgelab-dukascopy-6e-eurusd"
     },
     {
       "id": "ticks_crudos",
@@ -301,7 +379,8 @@
       "corte_temporal": "< 2026-10-01",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "edgelab.sdk.ticks.leer",
-      "notas": "Copia local y privada de nicolasbuttaro/edgelab-liquid-ticks-20261014 (data/<SYM>_ticks.parquet). Nunca al repo."
+      "notas": "Copia local y privada de nicolasbuttaro/edgelab-liquid-ticks-20261014 (data/<SYM>_ticks.parquet). Nunca al repo.",
+      "kaggle": "nicolasbuttaro/edgelab-liquid-ticks-20261014"
     },
     {
       "id": "flujos_etf_diarios",
@@ -340,7 +419,87 @@
       "corte_temporal": "< 2026-10-01",
       "acceso_agente": "PERMITIDO_DEV_A5",
       "lector_recomendado": "docs/research/miedos_relativos_20261229/miedos.py (cierres, medidas, vispera)",
-      "notas": "Copia privada de nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228. Nunca al repo. Usar sólo cierres de una fecha anterior a la sesión: las aperturas de VIX9D están viciadas y GVZ, OVX y SKEW no las traen."
+      "notas": "Copia privada de nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228. Nunca al repo. Usar sólo cierres de una fecha anterior a la sesión: las aperturas de VIX9D están viciadas y GVZ, OVX y SKEW no las traen.",
+      "kaggle": "nicolasbuttaro/edgelab-cboe-vol-11-diario-20261228"
+    },
+    {
+      "id": "vix_minuto_dukascopy",
+      "ruta": "sólo en Kaggle",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "VOLIDX",
+        "VIX"
+      ],
+      "corte_temporal": "2022-10-06 a 2026-09-30",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "kaggle": "nicolasbuttaro/edgelab-vix-m1-20261227",
+      "notas": "VIX minuto a minuto (CFD de Dukascopy). NO hay nada antes de octubre de 2022: Dukascopy arranca ahí y en la PC de Nico no había futuros VX. Sólo anota una vela cuando el VIX cambia: arrastrar hasta 30 minutos.",
+      "lector_recomendado": "docs/research/vix_minuto_20261228/vix_minuto.py (cargar_vix)"
+    },
+    {
+      "id": "vixy_5min_twelvedata",
+      "ruta": "fuera del repo; se vuelve a bajar con Twelve Data",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "VIXY",
+        "VIX",
+        "UVXY",
+        "VXX"
+      ],
+      "corte_temporal": "2020-02-10 a 2022-10-31",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "notas": "Fondo de futuros del VIX cada 5 minutos, reemplazo del VIX por minuto antes de octubre de 2022: mismo signo diario 81 %. Once pedidos de tres meses (símbolo VIXY, 5min, 5.000 velas).",
+      "lector_recomendado": "docs/research/vix_2020_2022_20261229/medir.py (vixy)"
+    },
+    {
+      "id": "flujo_60s",
+      "ruta": "data/flujo_60s",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "NQ",
+        "ES",
+        "y otros 12 futuros"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "kaggle": "nicolasbuttaro/edgelab-flujo-60s-20261226",
+      "notas": "Barras de 60 segundos con delta, volumen comprador y vendedor. Privado, nunca al repo."
+    },
+    {
+      "id": "nt8_m1_6j_nkd",
+      "ruta": "data/m1nt8",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "6J",
+        "NKD"
+      ],
+      "corte_temporal": "< 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "kaggle": "nicolasbuttaro/edgelab-nt8-m1-6j-nkd",
+      "notas": "Yen y Nikkei M1 sin ajustar; hay semanas de 2020 para volver a exportar."
+    },
+    {
+      "id": "sqx_m1",
+      "ruta": "sólo en Kaggle",
+      "tipo": "parquet_por_simbolo",
+      "activos": [
+        "DAX",
+        "Dow",
+        "EURUSD",
+        "Eurostoxx",
+        "FTSE",
+        "Nikkei",
+        "petróleo",
+        "Nasdaq",
+        "S&P",
+        "USDJPY",
+        "Russell",
+        "oro"
+      ],
+      "corte_temporal": "ver fechas en el archivo; recortar < 2026-10-01",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "kaggle": "nicolasbuttaro/edgelab-sqx-m1",
+      "notas": "CFD de Dukascopy M1 exportados de StrategyQuant. Los datos con «@» no salen de esa aplicación."
     }
   ]
 }

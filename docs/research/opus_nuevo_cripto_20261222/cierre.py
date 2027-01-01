@@ -10,7 +10,7 @@ for d, g in b.groupby(b.sal.dt.normalize()):
         a, c = G.get_indexer([r.t, r.sal]); q = np.full(i1 - i0, r.neto); q[:a - i0] = 0; q[a - i0:c - i0] = X[r.s]["L"][a:c] / X[r.s]["O"][a] - 1 - COSTO; pn += q / 2
     mn[d] = min(0, pn.min())
 pd.DataFrame(dict(neto=z, minimo=mn)).to_csv(DIR / "SERIE_RUPTURA_NY_DESC.csv", index_label="fecha")
-O = F.operaciones([dict(id="IBS10", senal="IBS10", ventana=["18:30", "16:30"], mercados=["ES", "NQ", "YM", "RTY"], parametros=dict(tope=.10))])["IBS10"]; print(O.columns.tolist())
+O = F.avisos(F.operaciones([dict(id="IBS10", senal="IBS10", ventana=["18:30", "16:30"], mercados=["ES", "NQ", "YM", "RTY"], parametros=dict(tope=.10))]))["IBS10"]; print(O.columns.tolist())
 cf = [c for c in O if c in ("ses", "fecha", "sesion", "trade_date")][0]; cr = [c for c in O if c in ("neto_r", "neto", "r_neto", "R")][0]
 s = O.groupby(pd.to_datetime(O[cf].astype(str))).agg(v=(cr, "mean")).v; m1 = z.groupby(z.index.to_period("M")).sum(); m2 = s.groupby(s.index.to_period("M")).sum().reindex(m1.index).fillna(0); out = dict(corr_mensual_IBS10=round(float(m1.corr(m2)), 3), col=cr)
 for nm, ss, c in (("BTC a 5 pb (MBT) 9:30-16:30", P[:1], 5e-4), ("BTC a 8 pb (MBT con deslizamiento) 9:30-16:30", P[:1], 8e-4), ("BTC a 12 pb 9:30-16:30", P[:1], 12e-4), ("BTC 12 pb hasta 17:00", P[:1], 12e-4), ("ETH 12 pb hasta 17:00", P[1:], 12e-4)):

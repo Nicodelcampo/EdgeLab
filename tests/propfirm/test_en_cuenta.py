@@ -60,3 +60,32 @@ def test_una_regla_sin_motivo_no_se_descuenta_como_las_que_lo_tenian():
     q = Q.conservacion(); f = dict(id="x", senal="SIEMPRE", ventana=["09:30", "15:55"]); con = {**f, "motivo": "los fondos apalancados rebalancean al cierre"}
     assert q["sin_motivo"] <= .10 < q["otra"] and Q.familia(F.completar(f)) == "sin_motivo" and Q.familia(F.completar({**f, "motivo": "  "})) == "sin_motivo" and Q.familia(F.completar(con)) == "otra" and F.huella(f) == F.huella(con)
     assert Q.exigencia(12, 300, de="sin_motivo")["sola"]["veredicto"] == "EN VANO" and Q.exigencia(12, 300, de="otra")["sola"]["bruto_desc"] < Q.exigencia(12, 300, de="sin_motivo")["sola"]["bruto_desc"] / 4
+
+
+def test_lo_que_queda_rechaza_el_cero_que_queria_decir_sin_descuento():
+    """El error (2026-12-29): `queda=0` quitó toda la ventaja y la cuenta «perdía» 88 de cada 100 veces; con 1 pierde 14."""
+    from edgelab.sdk import en_cuenta
+    assert en_cuenta.lo_que_queda(1) == 1.0 and en_cuenta.lo_que_queda(.3) == .3
+    for malo in (0, -.2, 1.5, float("nan")):
+        with pytest.raises(ValueError): en_cuenta.lo_que_queda(malo)
+
+
+def test_exige_no_supone_el_dia_entero(capsys):
+    """2026-12-29: sin --ventana se suponía 09:30-15:55 y dio POSIBLE a dos reglas de una hora en petróleo y oro que con su ventana eran EN VANO."""
+    from edgelab import cli_piezas as P
+    assert P._exige(8, ["CL"], None, None, "otra") == 2 and "ventana" in capsys.readouterr().out
+
+
+def test_una_ventana_corta_pide_mas_punteria_que_una_larga(monkeypatch):
+    M = _mercado(400, "CL"); monkeypatch.setattr(S, "cargar_con_pasado", lambda s, b: M); m = Q.movimientos("CL", ["09:32-15:55", "13:32-14:28"])
+    (largo, c), (corto, _) = m["09:32-15:55"], m["13:32-14:28"]; assert corto < largo and m["13:32-14:28"] == Q.movimiento("CL", "13:32-14:28")
+    a, b = (Q.exigencia(8, s, c, "otra", ("al_lado",)) for s in (60.0, 250.0)); assert "sola" not in a and a["al_lado"]["bruto_desc"] / 60 > b["al_lado"]["bruto_desc"] / 250
+    assert a["al_lado"] == Q.exigencia(8, 60.0, c)["al_lado"]
+    with pytest.raises(ValueError): Q.movimientos("CL", ["15:55-09:32"])
+
+
+def test_movimiento_carga_cada_mercado_una_vez(monkeypatch):
+    """Una tanda pregunta varias ventanas del mismo mercado: se carga una vez, y otro lector no recibe lo guardado."""
+    M, veces = _mercado(400, "CL"), []; lee = lambda s, b: (veces.append(s), M)[1]; monkeypatch.setattr(S, "cargar_con_pasado", lee)
+    a = [Q.movimiento("CL", v) for v in ("09:32-15:55", "13:32-14:28", "09:32-15:55")]; assert veces == ["CL"] and a[0] == a[2] == Q.movimientos("CL", ["09:32-15:55"])["09:32-15:55"]
+    monkeypatch.setattr(S, "cargar_con_pasado", lambda s, b: lee(s, b)); Q.movimiento("CL", "09:32-15:55"); assert len(veces) == 3

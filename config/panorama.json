@@ -1,0 +1,84 @@
+{
+ "_doc": "Lo que `edgelab/research/panorama.py` no puede sacar solo. `notas`: notas de FACTORES de reglas que no están en docs/estrategias (se imprime su `efecto` actual). `datos`: para qué sirve cada dataset y su trampa, en una línea; todo dataset permitido de config/datasets_locales.json tiene que estar. `recetas`: cómo se hace; los comandos y funciones que nombran se comprueban en tests/test_panorama.py.",
+ "notas": {
+  "IBS_US2 e IBS en índices, HOLDOUT (swing)": "F-IBS-YM-RTY-HOLDOUT-20261213",
+  "Temporada de balances en otros países (swing)": "F-TEMPORADA-INTL4-HOLDOUT-20261213",
+  "T+R+Z en NQ (licencia de terceros, no se copia)": "F-CANASTA-TRZ-REP-HOLDOUT-A-FAVOR",
+  "T con siete causas o más": "F-T-SIETE-CAUSAS-REP-HOLDOUT-A-FAVOR",
+  "Som y Franklin": "SOM_FRANKLIN_EN_PROP",
+  "ES5N y RQ5": "F-RQ5-ES5N-REVISADAS",
+  "Cierre del Nasdaq con tensión": "F-CIERRE-NQ-CON-TENSION-REP-HOLDOUT-NO-CONCLUYE",
+  "Primas (swing, capital propio)": "F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO",
+  "IBS en 11 ETF de sectores (swing)": "F-IBS-U20-SECTORES-11ETF-HOLDOUT",
+  "Oro 03:01 como refugio": "F-ORO-0301-REP-HOLDOUT-NO"
+ },
+ "datos": {
+  "m1nt8_futuros_cme": "Velas de 1 minuto de los futuros: la base de casi todo. `senales.cargar_con_pasado(sym)` da matrices O/H/L/C por sesión y minuto. La vela lleva la hora de inicio; leer el parquet directo trae una semana corrida (K76).",
+  "nt8_m1_6j_nkd": "Yen y Nikkei, mismo lector. Hay semanas de 2020 flojas.",
+  "nt8_m1_v2_20261222": "Segunda exportación con 6A, 6C y ZF desde 2022.",
+  "cboe_vix_dtb3": "VIX, VXN, RVX, GVZ y tasa corta por día. Siempre el valor de la víspera (K61).",
+  "cboe_vol_11_diario": "Once índices de volatilidad (plazos del VIX, SKEW, OVX). Sólo cierres de días anteriores; las aperturas de VIX9D están mal.",
+  "vix_minuto_dukascopy": "VIX minuto a minuto, desde octubre de 2022. Anota sólo cuando cambia: arrastrar hasta 30 minutos.",
+  "vixy_5min_twelvedata": "Reemplazo del VIX por minuto para 2020-2022 (mismo signo diario 81 %).",
+  "calendario_eventos_us": "Fed, vencimientos y datos. Nunca el archivo crudo: las fechas de la Fed están mal (K73).",
+  "ticks_spot_dukascopy": "Ticks al contado con compra y venta en Kaggle: EURUSD y USDJPY desde 2023, USDJPY 2016-2022, oro desde 2022-07 y GBPUSD (fechas a confirmar). Desde la nube el conector niega el listado. Son cotizaciones, no operaciones: no hay comprador ni vendedor. Pedido abierto para completarlos.",
+  "ticks_crudos": "Ticks con comprador y vendedor, DESC desde 2025-08: acá están NQ y ES; 6E, 6B, 6J, GC, YM, RTY y ZB se bajan del dataset de Kaggle. Ticks de Forex al contado: ver ticks_spot_dukascopy. El contrato se decide la víspera; sin la sesión del cambio de contrato.",
+  "flujo_60s": "Volumen comprador y vendedor por minuto en 14 futuros.",
+  "opciones_etf_publico": "Cadenas de SPY, QQQ e IWM con compra y venta (2008-2025), foto de las 16:00: se bajan de internet en segundos. Sirven para medir venta de opciones a precio real.",
+  "opciones_qqq_publico": "Cadenas de QQQ a las 16:00 (2011-2025): prima, skew, gamma. Sirve para la sesión siguiente.",
+  "flujos_etf_diarios": "Rebalanceo de ETF apalancados, creaciones, futuro del VIX, ventas en corto. Usar la víspera.",
+  "cot_cftc_publico": "Posiciones semanales de especuladores: foto del martes, se publica el viernes 15:30.",
+  "fed_compras_publico": "Compras de bonos de la Fed con hora y monto.",
+  "flujos_publicos": "Caja del Tesoro, subastas, estrenos en bolsa, toneladas de GLD, tasas de ocho monedas.",
+  "china_publico": "Oro, plata y cobre en Shanghái, yuan, tasa real de EE. UU. y riesgo geopolítico. Sirve para el oro de noche.",
+  "dukascopy_m1_jforex": "43 CFD con compra y venta por minuto: DAX, Nikkei, USDJPY, dólar, petróleo. Revisar el huso de cada serie.",
+  "dukascopy_m1_indices_dev": "Índices de otros países con spread real.",
+  "sqx_m1": "CFD largos exportados de StrategyQuant; para réplicas en años viejos.",
+  "externos_20261223": "Copia privada junta de COT, CBOE, funding y opciones.",
+  "pre2006_diario_yahoo": "Diario 1990-2005: réplica en años que nadie miró.",
+  "intl_moderno_diario": "Diario de índices de otros países: réplica en otros mercados.",
+  "fabrica_primas_prop_28": "21 ETF y 7 divisas por día, para primas. Restar lo que rinde la caja (K66).",
+  "cripto_combo_series_a5": "Serie de CRIPTO_COMBO con cuatro costos de ejecución.",
+  "crypto_binance_pit_4h": "221 perpetuos de 4 horas. Trae dos meses antes de que la moneda entre en la lista: no operarlos.",
+  "crypto_binance_15m_calib": "Para medir si una orden límite se llena.",
+  "carril2_serie_canonica": "Serie diaria de CARRIL2 para comparar."
+ },
+ "recetas": [
+  [
+   "Probar una idea nueva",
+   "`donde` → `buscar \"<idea>\"` → `exige --dias-mes N --mercado M --ventana HH:MM-HH:MM --familia F` → motivo en IDEAS.md y en cada ficha, subido → `armar <lote> --senal … --ventana … --stop …` → `explorar <lote>`. Con tres ideas o más separa solo las que no se pueden medir o usar y mide todas las demás, como vinieron y con su versión más barata al lado. Escribí muchas ideas distintas con motivo y no las pulas a mano. Avisa si la regla pisa una noticia. El bruto tiene que cubrir el costo; si no, se corta."
+  ],
+  [
+   "Leer el resultado",
+   "`leer <lote>`: cuánto gana, de dónde sale, si es ruido, qué dieron afuera las parecidas y si es una apuesta ya leída con otro nombre."
+  ],
+  [
+   "Mejorar una regla que ya gana",
+   "`edgelab.sdk.variantes`: `preparar`, `elegir_afuera` (elige dejando un año afuera) y `prueba_neutra`. Mover varias perillas a la vez y quedarse con la mejor no conserva."
+  ],
+  [
+   "Cruzar una regla con el estado de 15 mercados",
+   "`contexto_minuto.de_operaciones` ordena las entradas; `contexto_minuto.contexto(X, T)` da factores con signo y estados justo antes de cada una; `barrido.cruces(S, E)` los combina y `barrido.juzgar(X, y, bloque, az, dia=…)` dice si lo aprendido del pasado acierta después. Con menos de 1.200 operaciones casi todo es ruido: juntar reglas parecidas."
+  ],
+  [
+   "Cruzar con un dato diario",
+   "Unir por fecha con el último valor publicado ANTES de la sesión (`merge_asof` con `allow_exact_matches=False`), nunca el del mismo día. Después `causa.p_causa`: ¿paga la causa o el horario?"
+  ],
+  [
+   "Idea de calendario o flujo obligado",
+   "`tanda.Regla` (un lado por sesión y un horario) y `tanda.principal`: cuenta los días antes de medir, prueba que no use futuro, mide y replica en otros mercados."
+  ],
+  [
+   "Llevarla a otro mercado",
+   "`trasladar <lote> --mercados …`: adapta reloj, umbrales, tamaño y costo. No copiar los números a mano."
+  ],
+  [
+   "¿Suma a lo que hay?",
+   "`aporte <ID|lote>` y `aporte.suma_a_canasta`. Mirar la columna «Se parece a»: dos reglas que ganan el mismo día son una apuesta."
+  ],
+  [
+   "Antes de abrir REP u HOLDOUT",
+   "Permiso de Nico, `potencia`, pre-registro, `bloquear`, `puerta`. Una lectura y queda gastada."
+  ]
+ ]
+}

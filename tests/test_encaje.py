@@ -44,6 +44,7 @@ def test_excepcion_de_frecuencia_vale_solo_para_la_campana_autorizada():
     assert any("potencia" in x for x in E.errores_preregistro(si + cuerpo.format(0.3)))      # los otros mínimos siguen
 
 
+
 def test_conteo_a5_incluye_meses_sin_senal():
     import pytest
     r = E.proyectar_a5(187, "2020-01", "2026-09")
@@ -111,3 +112,31 @@ def test_archivo_desc_rechaza_solapes_huecos_y_fechas_invalidas(tmp_path):
         archivo.write_text("sesion,salida,mercado,completo\n20200106,20200107,ES,True\n" + registro)
         with pytest.raises(ValueError):
             E.proyectar_operaciones(archivo, "2020-01", "2020-03", [])
+
+def test_preregistro_rep_y_holdout_baja_frecuencia_rechazados(tmp_path):
+    """Regresión WMR_1600UK EOM: ningún PREREGISTRO_REP/HOLDOUT de baja frecuencia (o sin Encaje:) pasa sin excepción."""
+    sin_encaje = tmp_path / "lote_wmr" / "PREREGISTRO_REP.md"
+    sin_encaje.parent.mkdir(parents=True)
+    sin_encaje.write_text("# Pre-registro REP\nEstado: `PREREGISTRO_REP`\n", encoding="utf-8")
+    assert any("falta la línea «Encaje:" in x for x in E.errores_preregistro_archivo(sin_encaje))
+
+    baja_frec = tmp_path / "lote_wmr" / "PREREGISTRO_HOLDOUT.md"
+    baja_frec.write_text(
+        "# Pre-registro HOLDOUT\nFecha: 2026-12-31\nEstado: `PREREGISTRO_HOLDOUT`\n"
+        "Encaje: cuenta=intradia_prop; ops_mes=1.0; ops_rep=18; potencia_rep=0.21; bruto_sd=0.3\n",
+        encoding="utf-8",
+    )
+    errs = E.errores_preregistro_archivo(baja_frec)
+    assert any("operaciones por mes" in x for x in errs)
+    assert any("no se puede confirmar" in x for x in errs)
+
+
+def test_preregistro_rep_alta_frecuencia_pasa(tmp_path):
+    p = tmp_path / "lote_hf" / "PREREGISTRO_REP.md"
+    p.parent.mkdir(parents=True)
+    p.write_text(
+        "# Pre-registro REP: lote_hf\nFecha: 2026-12-31\nEstado: `PREREGISTRO_REP`\n"
+        "Encaje: cuenta=intradia_prop; ops_mes=5.0; ops_rep=120; bruto_sd=0.25\n",
+        encoding="utf-8",
+    )
+    assert E.errores_preregistro_archivo(p) == []

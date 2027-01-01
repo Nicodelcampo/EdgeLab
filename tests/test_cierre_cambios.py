@@ -25,3 +25,11 @@ def test_cierre_incluye_pruebas_locales_solo_del_estudio_tocado(tmp_path):
     assert pruebas_de(["docs/research/uno/calculo.py", "docs/research/uno/test_curva.py"], tmp_path) == [
         "docs/research/uno/test_curva.py"]
     assert pruebas_de(["docs/research/uno/EXPLORACION.md"], tmp_path) == []
+def test_sin_datos_esconde_lo_que_no_esta_en_git(tmp_path):
+    """Las pruebas de lo cambiado corren como en el CI: un archivo de `data/` que no se subió no existe."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    R = Path(__file__).resolve().parents[1]; cod = "import sys; sys.path.insert(0, 'tests'); import conftest, pandas as pd; from pathlib import Path\nassert not Path('data/m1nt8/GC_M1_nonadj_utc.parquet').exists() and Path('data/nt8_oracles').is_dir() and Path('tests').is_dir()\ntry: pd.read_parquet('data/m1nt8/GC_M1_nonadj_utc.parquet')\nexcept FileNotFoundError as e: assert 'no está en git' in str(e)\nelse: raise SystemExit(1)"
+    r = subprocess.run([sys.executable, "-c", cod], cwd=R, env={**os.environ, "EDGELAB_SIN_DATOS": "1", "PYTHONUTF8": "1"}, capture_output=True, text=True); assert r.returncode == 0, r.stderr

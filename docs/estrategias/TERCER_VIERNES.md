@@ -18,7 +18,7 @@ Las opciones se liquidan a la apertura: vende 09:31 y cierra 11:00.
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 137 | 1.0 | +0.089 | 0.034 | +0.055 | +0.060 | 1.9 | +0.025 / +0.087 | +0.094 | +0.002 | +0.050 | +0.047 | 0.003 |
+| 137 | 1.0 | +0.089 | 0.034 | +0.055 | +0.060 | 1.9 | +0.025 / +0.087 | +0.094 | +0.002 | +0.050 | +0.047 | 0.010 |
 
 ## Fallas y cuidados
 

@@ -18,12 +18,13 @@ IBS del contado menor a 0,3 y VIX 1,1 veces su media: compra 18:05 y sale cuando
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 409 | 2.9 | +0.234 | 0.034 | +0.200 | +0.230 | 2.7 | +0.154 / +0.247 | +0.133 | +0.070 | +0.200 | +0.189 | 0.015 |
+| 409 | 2.9 | +0.234 | 0.034 | +0.200 | +0.230 | 2.7 | +0.154 / +0.247 | +0.133 | +0.070 | +0.200 | +0.189 | 0.007 |
 
 ## Fallas y cuidados
 
 - Es de la familia «los índices rebotan»: sumada con IBS, PANICO, DEVUELVE, REVERSION_DE_DIA y NOCHE_ARRIBA es una sola apuesta, no varias.
 - Lo publicado incluye EMD.
+- En SPY, DIA y QQQ 1993-2005 no gana (-0,04). Salir con IBS 0,7 en vez de 0,5 da más en DESC; no se cambió porque se eligió mirando.
 
 ## Para pasarla a NT8
 

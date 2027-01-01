@@ -6,6 +6,8 @@ El objetivo para comparar alternativas es la proporción de caminos con al menos
 
 ## Investigación de estrategias nuevas
 
+[Tanda 45](../research/petroleo_45/EXPLORACION.md) · [Sanidad](../SANIDAD_DATOS.md) · [Relevo](../RELEVO.md). CL temprano y USDJPY Tokio en seguimiento. No volver a abrir M2.
+
 [Tanda 44](../research/recuperacion_20261231/EXPLORACION.md) · ORB mejora a 252 ruedas pero queda frágil en estrés. De 42 rupturas sólo dos sostienen neto en ATR en ambos períodos con M1. El yen falla en las fechas comunes tras excluir posibles empalmes. Investigar el calendario del crudo.
 
 [Tanda 43](../research/memoria_20261231/EXPLORACION.md) · [Inventario de efectos parciales](../research/PARCIALES.csv). Oro suma en días negativos del resto. ORB concentra riesgo. El pago variable y los faltantes pueden borrar la ventaja del yen. Sólo seguimiento en papel.

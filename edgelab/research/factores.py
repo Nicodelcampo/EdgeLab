@@ -10,6 +10,7 @@ Un factor no es evidencia para promover nada: ordena la investigación. Toda ent
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,8 +35,13 @@ def cargar(libro: Path = LIBRO) -> list:
     return [e for e in es if e["id"] not in viejas]
 
 
+def nombra(e: dict, id_: str) -> bool:
+    """¿La nota `e` habla de `id_`? El id entero, no el comienzo de otro más largo."""
+    return any(re.search(re.escape(id_) + r"(?![\w-])", str(e.get(c, ""))) for c in ("factor", "efecto", "siguiente"))
+
+
 def registrar(*, id: str, fecha: str, estado: str, factor: str, efecto: str, donde: str, evidencia: list, siguiente: str,
-              origen: str = "humano", reemplaza: str | None = None, familia: str | None = None, libro: Path = LIBRO, root: Path = ROOT) -> dict:
+              origen: str = "humano", reemplaza: str | None = None, familia: str | None = None, no_cierra: bool = False, libro: Path = LIBRO, root: Path = ROOT) -> dict:
     if estado not in ESTADOS: raise ValueError(f"estado desconocido: {estado}")
     faltan = [p for p in evidencia if not (root / p).exists()]
     if not evidencia or faltan: raise ValueError(f"evidencia inexistente o vacía: {faltan}")
@@ -43,6 +49,8 @@ def registrar(*, id: str, fecha: str, estado: str, factor: str, efecto: str, don
     if any(e["id"] == id for e in todas): raise ValueError(f"id repetido: {id}")
     if reemplaza and not any(e["id"] == reemplaza for e in todas): raise ValueError(f"reemplaza un id que no existe: {reemplaza}")
     e = dict(id=id, fecha=fecha, estado=estado, factor=factor, efecto=efecto, donde=donde, evidencia=list(evidencia), siguiente=siguiente, origen=origen)
+    if not no_cierra and estado in ("NO_REPETIR", "SIN_FACTOR") and (vivas := [x["id"] for x in cargar(libro) if x["estado"] == "PISTA_VIVA" and x["id"] != reemplaza and nombra(e, x["id"])]):
+        raise ValueError(f"esta nota cierra {', '.join(vivas)}, que seguiría figurando como pista viva: pasar reemplaza o, si no la cierra, no_cierra=True")
     if familia: e["familia"] = familia
     if reemplaza: e["reemplaza"] = reemplaza
     with libro.open("a", encoding="utf-8") as f: f.write(json.dumps(e, ensure_ascii=False) + "\n")

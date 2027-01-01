@@ -5,8 +5,8 @@ falta para pasarla a NT8 y `comparar` dice si lo que hizo NT8 coincide. Nada de 
 # K68: excluye — lo hace el motor de fichas y `piezas.verificar` lo vuelve a comprobar en cada operación.
 from __future__ import annotations
 
-import gc
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -69,17 +69,26 @@ def auditar(e: dict[str, Any], mercados: dict[str, Q.Mercado]) -> dict[str, Any]
     return dict(id=e["id"], construccion="CON FALLA" if fallas else "SANA", fallas=fallas, **x, puntos_flojos=debil)
 
 
-def auditar_todas(ids: list[str] | None = None) -> list[dict[str, Any]]:
-    """Agrupa por mercado para tener pocos cargados a la vez. Si falta un archivo, la estrategia queda FALTA DATO y no frena a las demás."""
-    C = catalogo(); quiero = ids or list(C); out = {}
-    for ms in sorted({tuple(C[i]["ficha"]["mercados"]) for i in quiero}):
-        try: M = {m: Q.cargar_con_pasado(m) for m in ms}
-        except P.FALTA as x: out.update({i: dict(id=i, construccion="FALTA DATO", fallas=[f"falta {Path(str(x.filename or x)).name}"], puntos_flojos=[]) for i in quiero if tuple(C[i]["ficha"]["mercados"]) == ms}); continue
-        for i in quiero:
-            if tuple(C[i]["ficha"]["mercados"]) != ms: continue
-            try: out[i] = auditar(C[i], M)
-            except P.FALTA as x: out[i] = dict(id=i, construccion="FALTA DATO", fallas=[f"falta {Path(str(x.filename or x)).name}"], puntos_flojos=[])
-        del M; gc.collect()
+def _auditar_grupo(ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Estrategias de los mismos mercados, cargándolos una sola vez."""
+    C = catalogo(); falta = lambda i, x: dict(id=i, construccion="FALTA DATO", fallas=[f"falta {Path(str(x.filename or x)).name}"], puntos_flojos=[]); out = {}
+    try: M = {m: Q.cargar_con_pasado(m) for m in C[ids[0]]["ficha"]["mercados"]}
+    except P.FALTA as x: return {i: falta(i, x) for i in ids}
+    for i in ids:
+        try: out[i] = auditar(C[i], M)
+        except P.FALTA as x: out[i] = falta(i, x)
+    return out
+
+
+def auditar_todas(ids: list[str] | None = None, procesos: int | None = None) -> list[dict[str, Any]]:
+    """Agrupa por mercado, de a cuatro, y reparte los grupos entre los procesos que dé la memoria (en uno solo tardaba más de diez minutos). Si falta un archivo, la estrategia queda FALTA DATO y no frena a las demás."""
+    C = catalogo(); quiero = ids or list(C); g: dict[tuple[str, ...], list[str]] = {}
+    for i in quiero: g.setdefault(tuple(C[i]["ficha"]["mercados"]), []).append(i)
+    grupos = [v[k:k + 4] for v in g.values() for k in range(0, len(v), 4)]; n = min(procesos or F.procesos_posibles(3.0), len(grupos)); out: dict[str, dict[str, Any]] = {}
+    if n > 1:
+        with ProcessPoolExecutor(n) as ex: partes = list(ex.map(_auditar_grupo, grupos))
+    else: partes = [_auditar_grupo(v) for v in grupos]
+    for x in partes: out.update(x)
     return [out[i] for i in quiero]
 
 
@@ -109,9 +118,10 @@ def regla_escrita(e: dict[str, Any]) -> str:
 
 
 def vectores(e: dict[str, Any], D: pd.DataFrame) -> pd.DataFrame:
-    """Operaciones de referencia, con la hora como la muestra NT8 (la vela se nombra por su final: la apertura de las 09:31 es la vela 09:32)."""
+    """Operaciones de referencia, con la hora como la muestra NT8 (la vela se nombra por su final: la apertura de las 09:31 es la vela 09:32).
+    `costo` va en R y `R_puntos` es cuánto precio vale 1 R: con stop no es la U, y sin esas dos columnas quien lee la lista adivina mal el costo (K82)."""
     X = D[D.clase == "EVENTO"].sort_values(["mercado", "fecha", "m_ent"]); dia = lambda f, m: [(pd.Timestamp(str(int(x))) + pd.Timedelta(minutes=int(y))).strftime("%Y-%m-%d %H:%M") for x, y in zip(f, m)]
-    return pd.DataFrame(dict(mercado=X.mercado, sesion=X.fecha, lado=np.where(X.lado > 0, "COMPRA", "VENTA"), entra_ny=dia(X.fecha, X.m_ent), precio_entrada=X.p_ent, sale_ny=dia(X.fecha_sal if "fecha_sal" in X else X.fecha, X.m_sal), precio_salida=X.p_sal, stop=X.stop.astype(bool), U=X.unidad.round(4), R_bruto=X.bruto.round(4)))
+    return pd.DataFrame(dict(mercado=X.mercado, sesion=X.fecha, lado=np.where(X.lado > 0, "COMPRA", "VENTA"), entra_ny=dia(X.fecha, X.m_ent), precio_entrada=X.p_ent, sale_ny=dia(X.fecha_sal if "fecha_sal" in X else X.fecha, X.m_sal), precio_salida=X.p_sal, stop=X.stop.astype(bool), U=X.unidad.round(4), R_bruto=X.bruto.round(4), costo=X.costo.round(5), R_puntos=[float(f"{v:.6g}") for v in X.unidad * (e["ficha"]["stop_atr"] or 1.0)]))
 
 
 def comparar(ref: pd.DataFrame, nt8: pd.DataFrame, ticks: float = 2.0, minutos: int = 1) -> dict[str, Any]:

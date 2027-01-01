@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1129 scripts.
+1135 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -252,6 +252,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/check_research_data_gate.py` | Check pinned eligibility metadata only. Never opens market-data source files. |
 | `tools/cierre.py` | Cierre de un turno de trabajo en UN comando (AUTOMATIZACION_PROCESOS_20261111 C3): regenera todos los archivos generados y |
 | `tools/cobertura_release_preholdout.py` | Cobertura por activo del release líquido de Kaggle hasta la apertura del holdout, desde su índice de sesiones (sin ticks). |
+| `tools/colab_runner.py` | Lanzador unificado de corridas EdgeLab en Google Colab (sin repetir boilerplate). |
 | `tools/commodities_intradia_20261217.py` | COMMODITIES_INTRADIA_20261217: relevo Londres–NY en CL, HG y SI (idea ID05 de Gemini); ID27, ID60 e ID61 se contaron y quedaron |
 | `tools/comparar_candidata.py` | Compara una corrida de `EdgeLabCandidataFS` en NT8 contra la referencia Python (`tools/candidata_referencia.py`). |
 | `tools/compare_session_parity.py` | Comparador de paridad por sesion CME, con veredictos separados por capa. |
@@ -264,6 +265,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/contraccion_empirica.py` | Paso 2 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: contracción empírica por selección (edgelab/research/contraccion.py) |
 | `tools/contraste_iv_05.py` | Una sola lectura DESC. No accede a REP. Ver PREREGISTRO. |
 | `tools/convert_l2_to_parquet.py` | Batch conversion script for CME Level 2 depth CSV files to compressed Parquets. |
+| `tools/copia_completa.py` | Frena la escritura de un índice si a la copia le faltan archivos: con una copia parcial de git el índice sale recortado y borra entradas ajenas (pasó dos veces el 2026-12-29). |
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
 | `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
 | `tools/correr_gates.py` | Corre los gates de paridad de todos los oráculos y clasifica los FAIL. |
@@ -351,6 +353,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/embudo_sistema.py` | Tablero ejecutable del Sistema de 4 Compuertas (EdgeLab 2026-12-03). |
 | `tools/emisor_senales_nt8.py` | Emisor de Señales y Validador de Paridad para NinjaTrader 8 (`EdgeLabSpiralBasketExecutor.cs`, 2026-10-29). |
 | `tools/empaquetar_dukascopy_jforex.py` | Empaqueta una descarga JForex de Dukascopy (<SIM>/ticks/YYYY-MM-DD.bin, 32 B big-endian) en parquet para Kaggle, día por día |
+| `tools/enfoque.py` | El enfoque de trabajo de Nico, para que llegue al agente en cada mensaje. Lo llaman los ganchos por mensaje de Claude (`.claude/settings.json`), Codex (`.codex/hooks.json`) y Gemini CLI (`.gemini/settings.json`); |
 | `tools/eod_momentum_m1.py` | EOD_MOM_M1 (2026-12-05): momentum de la última media hora (Gao, Han, Li y Zhou 2018) re-medido sobre M1 largo de NT8 con el motor |
 | `tools/equity_pistas.py` | Curvas de equity IS + OOS de las celdas congeladas (pistas/candidatas) de campañas del embudo (2026-11-01, pedido de Nico: «de las |
 | `tools/equivalence_check.py` | Mide qué tan buen sustituto es una serie de ticks de otra fuente (p. ej. spot XAU/USD de Dukascopy) para la EMA 200/500/2000 de barras de 25 ticks de MGC. |
@@ -839,6 +842,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ortogonalidad_mesetas.py` | Ortogonalidad de las mesetas amplias: ¿la misma regla con otros parámetros es una estrategia descorrelacionada? |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
+| `tools/panorama.py` | Genera docs/PANORAMA.md: estrategias con su valor y su puesto, datos y recetas, para el contexto del agente. Sin --write, lo muestra. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
 | `tools/parciales.py` | Inventario DESC de efectos parciales por contexto. Exportar con --write o consultar por mercado. |
 | `tools/paridad_atrphase_nt8.py` | Paridad del algoritmo de nt8/strategies/EdgeLabAtrPhaseStop.cs contra el simulador de EdgeLab (run_r): reimplementación línea a línea de la |
@@ -909,6 +913,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/registro_global.py` | Contador GLOBAL de pruebas del proyecto (revisión 2026-10-04): consolida los registros por familia en un único |
 | `tools/regla_cartera.py` | REGLA-CARTERA (2026-11-26): regla fija de construcción de cartera por suma de estrategias decorrelacionadas (elegible t ≥ 1,5 y ≥ 60 % |
 | `tools/release_io.py` | Lector mínimo y seguro de la release `liquid_tick_v1` para scripts de research del repo de investigación. |
+| `tools/relevo.py` | Contrasta puntas revisadas y publicadas sin ejecutar código de otras ramas. |
 | `tools/remediciones.py` | Re-mediciones candidatas: cruza los cambios de medición (docs/research/CAMBIOS_DE_MEDICION.jsonl) con el índice de familias y con |
 | `tools/remedir_canasta_causal.py` | Re-medición CAUSAL de las 7 reglas de la canasta del holdout (2026-11-02, Nico: «asegurate de que todas las estrategias sean |
 | `tools/replay_p2_es_0626.py` | P2 Parity Replay for ES 06-26 aVolClusterPOI v0.5. |
@@ -1071,6 +1076,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/test_js_match.py` | (sin docstring) |
 | `tools/tickbar_diag.py` | TICKBAR-001 B2b — comparador que CLASIFICA la causa del mismatch en tick bars. |
 | `tools/tickbar_diag_v2.py` | TICKBAR-001 classifier v2: separates bar cuts from event attribution. |
+| `tools/ticks_forex.py` | Ticks de Forex y oro al contado listos para la nube: un archivo por mes de sesión y su versión de un segundo. |
 | `tools/toxic_es_estabilidad.py` | TOXIC-ES-1 (docs/research/PREREG_TOXIC_ES_ESTABILIDAD_20260929.md) y CLIMA-NQ-EST-1 |
 | `tools/trace_avzvol_postexpiry_identities.py` | Trace bounded post-expiry source identities; never decode prices or outcomes. |
 | `tools/transfer_rty_emd.py` | TRANSFER-RTY-EMD (pre-registro docs/research/transfer_rty_emd_20261119/PREREGISTRO.md): Z (FundedSync, stop 0,25 × ATR20) y VZ (compresión de |

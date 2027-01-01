@@ -21,6 +21,11 @@ Subcomandos (la lista completa y viva sale de `python -m edgelab --help` y de `d
   - `nueva-campana`         Consulta antecedentes y crea `PREREGISTRO.md` validado.
   - `bloquear`              Valida, commitea aislado y registra pruebas (global o `--shard`).
   - `auditar`               Corre diagnóstico forense rápido sobre CSV/JSON de resultados.
+  - `colab-run`             Lanza un script en Colab con `cloud_kit` y cierre seguro.
+  - `sync-kaggle-catalog`   Actualiza `config/kaggle_catalog.json` con datasets privados vivos.
+  - `cerrar-desc`           Audita un `RESULTADOS.json` `DESC` (fugas A5, BH-FDR y meseta).
+  - `radar`                 Prioriza pistas vivas, familias saturadas y símbolos poco explorados.
+  - `techo-fx`              Guía previa de costo FX prop (swap asimétrico) y `pBE` de binarias.
   - `recursos`              Mapa vivo de SDK, datasets, condiciones y ejecutores.
 
 K68: excluye — el CLI no calcula retornos ni PnL sobre M1_nonadj_utc; sólo documenta la salida del subcomando m1-a-parquet.
@@ -30,6 +35,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -69,18 +75,19 @@ def _correr(*args: str, mostrar: bool = True) -> tuple[int, str]:
 
 def _pr_sin_integrar(dias: int = 3, ventana: int = 90) -> list[str] | None:
     """PR abiertos hacia la rama viva, quietos hace más de `dias` y tocados en la `ventana`. None si no hay red o `gh`."""
-    try:
-        r = subprocess.run(["gh", "pr", "list", "--state", "open", "--base", "foundation/f0b-compatibility-probe", "--limit", "100", "--json", "number,title,updatedAt"],
-                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=10)
+    try:      # REST y no `gh pr list`: en la nube GitHub rechaza GraphQL y el aviso decía siempre «no se pudo consultar» (2026-12-30)
+        r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&base=foundation/f0b-compatibility-probe&per_page=100"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=10)
         if r.returncode: return None
-        hoy = dt.date.today(); edad = lambda p: (hoy - dt.date.fromisoformat(p["updatedAt"][:10])).days
-        return [f"PR {p['number']} ({p['updatedAt'][:10]}): {p['title'][:100]}" for p in json.loads(r.stdout) if dias < edad(p) <= ventana]
+        hoy = dt.date.today(); edad = lambda p: (hoy - dt.date.fromisoformat(p["updated_at"][:10])).days
+        return [f"PR {p['number']} ({p['updated_at'][:10]}): {p['title'][:100]}" for p in json.loads(r.stdout) if dias < edad(p) <= ventana]
     except (OSError, ValueError, subprocess.TimeoutExpired): return None
 
 
 def cmd_inicio(dias: int = 60) -> int:
     from edgelab.research import factores as FA
     from edgelab.sdk.cierre_campana import abiertas
+    from edgelab.research import contexto_agentes as CA
+    print(CA.resumen() + "\n"); sys.stdout.flush()      # primero lo que no se puede perder, por si lo demás tarda
     cod, txt = _correr("tools/estado.py", mostrar=False)
     print("ÁRBOL: " + ("todo alineado" if not cod else "requiere atención\n" + txt.split("REQUIERE ATENCIÓN:")[-1].strip("\n")))
     ab = abiertas(); desde = (dt.date.today() - dt.timedelta(days=dias)).strftime("%Y%m%d"); rec = [a for a in ab if a["fecha"] >= desde]
@@ -128,7 +135,15 @@ def cmd_encaje(cuenta: str, ops_mes: float, ops_rep: float | None, potencia_rep:
     return 0 if not r["motivos"] else 1
 
 
-def cmd_buscar(idea: str, familia: str | None) -> int:
+def cmd_buscar(idea: str, familia: str | None, largo: bool = False) -> int:
+    from edgelab.research import memoria_corta as MC
+    print(MC.pagina(idea)); sys.stdout.flush()
+    if not largo and not familia:
+        from tools.parciales import consultar
+        from tools.antecedentes import palabras
+        print("\n".join(consultar(palabras(idea))))
+        _, c = _correr("tools/existente.py", "buscar", idea, "-k", "4", mostrar=False); print("\n== Código parecido (verlo: python -m edgelab codigo <módulo.función>) ==\n" + "\n".join(re.sub(r"\s{2,}", "  ", l.strip())[:190] for l in c.splitlines() if ".py:" in l))
+        _, r = _correr("tools/antecedentes.py", idea, "--solo-ramas", mostrar=False); print("\n" + r.strip()); return 0
     a, _ = _correr("tools/antecedentes.py", idea, *(["--familia", familia] if familia else []))
     from edgelab.sdk.fichas import ya_medidas
     if fichas := ya_medidas(idea): print("\n== Fichas ya medidas (sólo DESC) ==\n" + "\n".join(fichas))
@@ -159,12 +174,20 @@ def cmd_cerrar(camp_id: str, commit: bool = False) -> int:
     return 0
 
 
-def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool, bruto: str | None = None) -> int:
+def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None, dias_anio: int, costo_plano: float, as_json: bool,
+               bruto: str | None = None, estres_vivo: bool = False, estres_propio: bool = False, capital: float = 100_000.0) -> int:
     from edgelab.propfirm import cuenta as CU
     cat = CU.planes(); nombres = planes or list(cat); malos = [n for n in nombres if n not in cat]
     if malos: raise SystemExit(f"plan desconocido {malos}; hay: {', '.join(cat)}")
     df = pd.read_csv(ruta if Path(ruta).is_absolute() else ROOT / ruta)
-    r = CU.evaluar(df[col], df[minimo] if minimo else None, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano, bruto=df[bruto] if bruto else None)
+    min_s = df[minimo] if minimo else None
+    r = CU.evaluar(df[col], min_s, nombres, dias_anio=dias_anio, costo_plano_1x=costo_plano, bruto=df[bruto] if bruto else None)
+    if estres_vivo:
+        plan_el, vol_el, _ = r["elegido"].split("|")
+        vol_num = float(vol_el.replace("vol", "")) / 100.0
+        r["estres_vivo"] = CU.estres_ejecucion(df[col], min_s, cat[plan_el], vol_anual=vol_num, dias_anio=dias_anio, costo_plano_1x=costo_plano)
+    if estres_propio:
+        r["estres_propio"] = CU.estres_capital_propio(df[col], min_s, capital=capital, dias_anio=dias_anio)
     if as_json: print(json.dumps(r, indent=1, ensure_ascii=False)); return 0
     if not minimo: print("AVISO: sin mínimo del día; los límites diarios se miden al cierre y salen optimistas.")
     print(f"{r['dias']} días, vol anual 1x {r['vol_anual_1x']:.3f}. Por cuenta; media contraída a la mitad y, entre paréntesis, sin ventaja")
@@ -176,6 +199,18 @@ def cmd_cuenta(ruta: str, col: str, minimo: str | None, planes: list[str] | None
         n = r["tabla"].get(k.replace("contraida", "bruto_cero"))
         print(f"{'':26} con una sola evaluación: {e['p_una12']} ({z['p_una12']})" + (f"; si la señal no vale nada: {n['p_retiro12']}, con una sola {n['p_una12']}, neto {n['neto12']}" if n else ""))
     print(f"elegido {r['elegido']}: {'APTA' if r['apta'] else 'NO APTA'} (P(cobro 12 m) >= 0,5 y neto mayor que cero y que sin ventaja)")
+    if gp := r.get("guia_prop"):
+        print(f"GUIA PROP ({gp['veredicto_guia']}, Sharpe 1x={gp['sharpe_1x']:.3f}): {gp['nota_guia']}")
+    if ev := r.get("estres_vivo"):
+        print(f"\nESTRES VIVO PROP ({ev['veredicto_estres']}): peor_lo_base={ev['peor_lo_base']:.4f}, shock_2x={ev['peor_lo_shock_x2']:.4f} vs lim_dia={ev['limite_dia_prop']:.4f}, factor_seguro_2x={ev['factor_tamano_seguro_x2']:.3f}, DLL_broker_sug={ev['dll_broker_sugerido']:.4f}")
+        for nom, sc in ev["escenarios"].items():
+            print(f"  {nom:28} neto12={sc['neto12']:>8} P12={sc['p_retiro12']:.3f} evals24={sc['evals24']:.2f} retiros24={sc['retiros24']:.2f}")
+        print(f"  Nota: {ev['nota_estres']}")
+    if ep := r.get("estres_propio"):
+        print(f"\nESTRES CAPITAL PROPIO ${ep['capital']} ({ep['veredicto_propio']}): peor_dia_gap2.5x={ep['peor_dia_gap_x25_pct']:.4f}, factor_dd20={ep['factor_tamano_max_dd20']:.3f}, freno_mitad=-${ep['freno_mitad_usd']}, freno_pausa=-${ep['freno_pausa_usd']}")
+        for nom, sc in ep["escenarios"].items():
+            print(f"  {nom:28} neto24={sc['neto24_medio_usd']:>9} DD_med={sc['max_dd_mediano_pct']:.3f} DD_p95={sc['max_dd_p95_pct']:.3f} P(>15%)={sc['p_dd_gt_15']:.3f}")
+        print(f"  Nota: {ep['nota_propio']}")
     return 0
 
 
@@ -236,10 +271,37 @@ def cmd_sinapsis(forzar: bool) -> int:
     print(SI.texto(SI.actualizar(ROOT, forzar), ROOT)); return 0
 
 
-def cmd_explorar(lote: str, todo: bool = False) -> int:
-    from edgelab.sdk import fichas as F
+def _salud_local(args):
+    from edgelab.sdk import salud_datos as sd
+    print("Guía compartida de sanitización en docs/SANIDAD_DATOS.md")
+    if args.mercado and args.mercado not in sd.Q.FUTUROS_16:
+        print("Mercado no contemplado por el control NT8.")
+        return 2
+    if args.revisar:
+        if args.mercado:
+            fila = sd.futuro(args.mercado)
+            print(json.dumps(fila, ensure_ascii=False))
+            return int(bool(fila["fallas"]))
+        informe = sd.revisar()
+    else:
+        informe = json.loads(sd.RUTA.read_text(encoding="utf-8"))
+        if args.mercado:
+            informe["futuros"] = [f for f in informe["futuros"] if f["que"] == args.mercado]
+            informe["series"] = []
+        else:
+            cmd_doctor_datos()
+        print("Referencia histórica de Claude. Ver conteos corregidos de 6J y NKD en docs/research/petroleo_45/SALUD45.csv.")
+    print(sd.texto(informe))
+    return int(any(f["fallas"] or "falta" in f for f in informe["futuros"] + informe["series"]))
+
+
+def cmd_explorar(lote: str, todo: bool = False, compite: bool = True) -> int:
+    from edgelab.sdk import competencia as CO, fichas as F
     d = ROOT / "docs" / "research" / lote
     if not (d / "FICHAS.json").exists(): print(f"falta {d.relative_to(ROOT).as_posix()}/FICHAS.json (formato: edgelab/sdk/fichas.py)"); return 1
+    if compite and CO.toca(d):
+        T = CO.correr(d, procesos=F.procesos_posibles()); print(CO.tabla(T) + "\n\nSe miden todas las sanas, como vinieron y retocadas (`_R`); lo propuesto quedó en PROPUESTAS.json. `--sin-competir` no toca nada.\n")
+        if not T.pasa.any(): print("Ninguna vale la corrida: no se midió nada."); return 1
     r = F.explorar(d, dt.date.today().isoformat(), procesos=F.procesos_posibles(), tanteo=not todo); print((d / "TABLA.md").read_text(encoding="utf-8"))
     print(f"Operaciones guardadas: {r['operaciones_guardadas']} filas" if r["operaciones_guardadas"] else "Lote muy grande: operaciones sin guardar; correr aparte las fichas que interesen.")
     if (n := sum(t["sin_correr"] for t in r["tanteo"])): print(f"Tanteo: {n} variantes sin correr porque su primera ficha no cubre el costo en años pares (--todo las corre igual).")
@@ -336,9 +398,15 @@ def construir_parser() -> argparse.ArgumentParser:
     p_ini = sub.add_parser("inicio", help="Primer comando de la sesión: qué requiere atención, campañas sin cerrar y pistas vivas.")
     p_ini.add_argument("--dias", type=int, default=60)
 
-    p_bus = sub.add_parser("buscar", help="Antecedentes de una idea y código del repo que ya lo hace.")
+    sub.add_parser("contexto", help="Lo que no se puede perder: en qué se está, lo último medido, decisiones de Nico y lecturas gastadas.")
+    p_dat = sub.add_parser("datos", help="¿Tenemos este dato? Busca en los datasets (PC y Kaggle) y en los pedidos de todas las ramas."); p_dat.add_argument("palabras", nargs="*", help="sin palabras: la lista entera, con el lector de cada uno y su último control"); p_dat.add_argument("--revisar", action="store_true", help="revisa velas, reloj, cambio de contrato y huecos sin modificar la referencia")
+    p_ano = sub.add_parser("anotar", help="Deja en el repo en qué se está, una decisión de Nico o una lectura gastada.")
+    for o in ("--en-curso", "--sigue", "--mejora", "--decision", "--gastada"): p_ano.add_argument(o)
+
+    p_bus = sub.add_parser("buscar", help="Una página para plantear bien una idea: lo más parecido ya medido, fichas, piezas, código y ramas abiertas.")
     p_bus.add_argument("idea")
     p_bus.add_argument("--familia")
+    p_bus.add_argument("--largo", action="store_true", help="además, familias, documentos y ventanas gastadas (16 KB)")
 
     p_pue = sub.add_parser("puerta", help="Puerta previa a una corrida: estado, memoria, pre-registro y conteo.")
     p_pue.add_argument("camp_id")
@@ -356,6 +424,9 @@ def construir_parser() -> argparse.ArgumentParser:
     p_cta.add_argument("--dias-anio", type=int, default=252)
     p_cta.add_argument("--costo-plano", type=float, default=0.0, help="costo a 1x de cerrar y reabrir al pasar de fase o cobrar")
     p_cta.add_argument("--bruto", help="columna antes de costos: agrega el caso de una señal que no vale nada")
+    p_cta.add_argument("--estres-vivo", action="store_true", help="estrés de ejecución prop: noticias que atraviesan stops (2×/3×), slippage y DLL sugerido")
+    p_cta.add_argument("--estres-propio", action="store_true", help="estrés de capital propio swing: gaps overnight, correlación/decaimiento y Cisne Negro")
+    p_cta.add_argument("--capital", type=float, default=100_000.0, help="capital propio en USD para --estres-propio (default 100000)")
     p_cta.add_argument("--json", action="store_true")
 
     p_enc = sub.add_parser("encaje", help="Antes de diseñar: ¿la idea sirve para las cuentas de Nico? (config/necesidades.json)")
@@ -405,7 +476,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p_conf.add_argument("camp_id")
     p_sin = sub.add_parser("sinapsis", help="Red que aprende sola de todas las operaciones intradía guardadas: se reexamina, muestra qué estados mueven a más estrategias y se apaga si reprueba.")
     p_sin.add_argument("--forzar", action="store_true", help="Recalcula aunque no haya corridas nuevas.")
-    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json.")
+    p_exp = sub.add_parser("explorar", help="Mide en DESC un lote de fichas (señal × ventana × salida) sin escribir código: docs/research/<lote>/FICHAS.json. Con tres ideas intradía o más, antes compiten.")
+    p_exp.add_argument("--sin-competir", action="store_true", help="mide todas las ideas tal como vinieron")
     p_exp.add_argument("lote"); p_exp.add_argument("--todo", action="store_true", help="Sin tanteo: corre todas las variantes aunque la primera de su grupo no cubra el costo.")
 
     from edgelab import cli_piezas
@@ -417,6 +489,7 @@ def construir_parser() -> argparse.ArgumentParser:
     p_pot.add_argument("--hasta", default="2026-09", help="AAAA-MM del último mes antes de TERMINAL")
     p_pot.add_argument("--alfa", type=float, default=0.10)
 
+    p_dat.add_argument("--mercado",type=str.upper,help="Limitar a un futuro del SDK")
     p_doc = sub.add_parser("doctor-datos", help="Audita datasets locales sin tocar sellados.")
     p_doc.add_argument("--json", action="store_true")
 
@@ -434,6 +507,38 @@ def construir_parser() -> argparse.ArgumentParser:
 
     p_aud = sub.add_parser("auditar", help="Diagnóstico forense de episodios y Sharpe sobre CSV/JSON.")
     p_aud.add_argument("ruta")
+
+    p_col = sub.add_parser("colab-run", help="Ejecuta un script Python en Colab con cloud_kit y cierre seguro.")
+    p_col.add_argument("job")
+    p_col.add_argument("--session", default="edgelab-job")
+    p_col.add_argument("--out")
+    p_col.add_argument("--remote-out", default="/content/resultados.json")
+    p_col.add_argument("--timeout", type=int, default=1200)
+    p_col.add_argument("--high-mem", action="store_true")
+
+    p_kcat = sub.add_parser("sync-kaggle-catalog", help="Sincroniza config/kaggle_catalog.json con datasets privados vivos de Kaggle.")
+    p_kcat.add_argument("--write", action="store_true")
+    p_kcat.add_argument("--simbolo", help="Consulta únicamente las fuentes autorizadas de este símbolo.")
+
+    p_cd = sub.add_parser("cerrar-desc", help="Audita un RESULTADOS.json DESC: fugas A5, BH-FDR y meseta vecina.")
+    p_cd.add_argument("carpeta")
+    p_cd.add_argument("--top", type=int, default=10)
+    p_cd.add_argument("--write-md", action="store_true")
+    p_cd.add_argument("--json", action="store_true")
+
+    p_rad = sub.add_parser("radar", help="Resume pistas vivas, familias saturadas y símbolos Kaggle sin explorar.")
+    p_rad.add_argument("--cuenta", help="Prioriza por texto de cuenta/familia (p. ej. fx, prop, binarias, swing).")
+    p_rad.add_argument("--top", type=int, default=8)
+    p_rad.add_argument("--json", action="store_true")
+
+    p_tfx = sub.add_parser("techo-fx", help="Guía previa de costo FX prop (swap asimétrico) y pBE de binarias.")
+    p_tfx.add_argument("--simbolo", required=True)
+    p_tfx.add_argument("--sesion", default="solape_ldn_ny")
+    p_tfx.add_argument("--dias-hold", type=float, default=0.0)
+    p_tfx.add_argument("--lado", type=int, default=1, choices=[1, -1])
+    p_tfx.add_argument("--tie", default="refund", choices=["refund", "loss"])
+    p_tfx.add_argument("--empate-pct", type=float, default=0.0)
+    p_tfx.add_argument("--json", action="store_true")
 
     p_su = sub.add_parser("sueltos", help="Trabajo medido que no está en esta rama (otros worktrees, informes de agentes fuera del repo) y cómo traerlo.")
     p_su.add_argument("--absorber", nargs="+", metavar="ARCHIVO", help="Copia estos informes y lo que citan a docs/research/externo_<fuente>_<fecha>/ con su sha256.")
@@ -458,20 +563,30 @@ def construir_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
+    if args.cmd in {"inicio", "contexto", "buscar", "explorar", "datos", "donde", "exige"}:
+        from tools.relevo import aviso
+        if pendientes := aviso():
+            print(pendientes, file=sys.stderr)
     from edgelab import cli_piezas
     if args.cmd in cli_piezas.COMANDOS:
         return cli_piezas.despachar(args)
     if args.cmd == "inicio":
         return cmd_inicio(args.dias)
+    if args.cmd in ("contexto", "datos", "anotar"):
+        from edgelab.research import contexto_agentes as CA
+        if args.cmd == "anotar": CA.anotar(args.en_curso, args.sigue, args.mejora, args.decision, args.gastada); print("anotado en config/contexto_agentes.json"); return 0
+        if args.cmd == "datos" and (args.mercado or args.revisar or not args.palabras): return _salud_local(args)
+        print(CA.datos(args.palabras) if args.cmd == "datos" else CA.resumen()); return 0
     if args.cmd == "buscar":
-        return cmd_buscar(args.idea, args.familia)
+        return cmd_buscar(args.idea, args.familia, args.largo)
     if args.cmd == "puerta":
         return _correr("tools/puerta_corrida.py", "--prereg", f"docs/research/{args.camp_id}/PREREGISTRO.md", "--exigir-contada",
                        *(["--modulo", args.modulo] if args.modulo else []))[0]
     if args.cmd == "cerrar":
         return cmd_cerrar(args.camp_id, commit=args.commit)
     if args.cmd == "cuenta":
-        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json, args.bruto)
+        return cmd_cuenta(args.serie, args.col, args.minimo, args.plan, args.dias_anio, args.costo_plano, args.json, args.bruto,
+                          estres_vivo=args.estres_vivo, estres_propio=args.estres_propio, capital=args.capital)
     if args.cmd == "sueltos":
         return cmd_sueltos(args.absorber, args.fuente, args.fecha, args.gancho)
     if args.cmd == "encaje":
@@ -526,7 +641,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "sinapsis":
         return cmd_sinapsis(args.forzar)
     if args.cmd == "explorar":
-        return cmd_explorar(args.lote, args.todo)
+        return cmd_explorar(args.lote, args.todo, not args.sin_competir)
     if args.cmd == "potencia":
         return cmd_potencia(args.t, args.meses, args.desde, args.hasta, args.alfa)
     if args.cmd == "doctor-datos":
@@ -537,6 +652,40 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_bloquear(args.camp_id, args.familia, args.n_pruebas, shard=args.shard)
     if args.cmd == "auditar":
         return cmd_auditar(args.ruta)
+    if args.cmd == "colab-run":
+        cr_args = ["tools/colab_runner.py", args.job, "--session", args.session, "--remote-out", args.remote_out, "--timeout", str(args.timeout)]
+        if args.out:
+            cr_args += ["--out", args.out]
+        if args.high_mem:
+            cr_args.append("--high-mem")
+        return _correr(*cr_args)[0]
+    if args.cmd == "sync-kaggle-catalog":
+        from edgelab.research import kaggle_catalog as KC
+        if args.simbolo:
+            print(json.dumps(KC.consultar_simbolo(args.simbolo, ROOT), indent=2, ensure_ascii=False))
+            return 0
+        cat = KC.sincronizar_catalogo(write=args.write, root=ROOT)
+        print(f"Catálogo Kaggle: {cat['total_datasets_kaggle']} datasets vivos, {len(cat['simbolos'])} símbolos" + (f" -> {KC.CATALOG_PATH}" if args.write else ""))
+        return 0
+    if args.cmd == "cerrar-desc":
+        from edgelab.research import cerrar_desc as CD
+        rep = CD.analizar_carpeta_desc(args.carpeta, top=args.top, root=ROOT)
+        md = CD.formatear_markdown(rep)
+        if args.write_md:
+            p_dir = Path(args.carpeta) if Path(args.carpeta).is_absolute() else (ROOT / "docs" / "research" / args.carpeta)
+            (p_dir / "AUDITORIA_DESC_AUTO.md").write_text(md, encoding="utf-8", newline="\n")
+        print(json.dumps(rep, indent=2, ensure_ascii=False) if args.json else md)
+        return 1 if rep["alertas_fuga"] else 0
+    if args.cmd == "radar":
+        from edgelab.research import radar as RD
+        rad = RD.construir_radar(cuenta=args.cuenta, top=args.top, root=ROOT)
+        print(json.dumps(rad, indent=2, ensure_ascii=False) if args.json else RD.formatear_radar(rad))
+        return 0
+    if args.cmd == "techo-fx":
+        from edgelab.research import techo_fx as TFX
+        info = TFX.calcular_techo_fx(args.simbolo, sesion=args.sesion, dias_hold=args.dias_hold, lado=args.lado, tie=args.tie, empate_pct=args.empate_pct, root=ROOT)
+        print(json.dumps(info, indent=2, ensure_ascii=False) if args.json else TFX.formatear_techo_fx(info))
+        return 0
     if args.cmd == "indexar-investigacion":
         from edgelab.research import research_index as RI
 

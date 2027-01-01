@@ -18,7 +18,7 @@ Los importadores japoneses compran dólares en el fix de Tokio; después el yen 
 
 | Ops | Ops por mes | Bruto | Costo | Neto | Publicado | t | Años pares / impares | Desde 2019 | Sin 10 mejores días | Un minuto tarde | Costo adverso | p contra otras fechas |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 224 | 1.5 | +0.250 | 0.065 | +0.184 | +0.184 | 3.9 | +0.196 / +0.174 | +0.156 | +0.095 | +0.153 | +0.151 | 0.003 |
+| 224 | 1.7 | +0.218 | 0.057 | +0.161 | +0.184 | 3.7 | +0.170 / +0.154 | +0.126 | +0.082 | +0.135 | +0.132 | 0.003 |
 
 ## Fallas y cuidados
 

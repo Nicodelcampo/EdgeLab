@@ -81,8 +81,8 @@ SALIDAS = {  # nombre: (tipo, stop_k, obj_k, minutos, minuto_tope)  · minuto_to
 
 
 # ------------------------------------------------------------------------------------------------------------------------- datos
-def cargar_5m(inst: str, carpeta: Path | None = None, bloques: tuple = ("DESC", "REP"), hasta: str = HASTA) -> pd.DataFrame:
-    """M1 de NT8 (UTC) → velas de 5 min en hora NY, sólo las sesiones de A5 en `bloques` (por omisión DESC y REP; HOLDOUT y EMBARGO
+def cargar_5m(inst: str, carpeta: Path | None = None, bloques: tuple = ("DESC",), hasta: str = HASTA) -> pd.DataFrame:
+    """M1 de NT8 (UTC) → velas de 5 min en hora NY, sólo las sesiones de A5 en `bloques` (por omisión sólo DESC: hasta el 2026-12-30 traía también REP y quien exploraba lo leía sin darse cuenta; HOLDOUT y EMBARGO
     sólo los pide un lector de holdout con apertura registrada, y TERMINAL nunca)."""
     if "TERMINAL" in bloques: raise ValueError("TERMINAL no se lee")
     from edgelab.holdout import a5_bloque
@@ -390,7 +390,7 @@ def _resumen_rep(S: Serie, firmas: list[str], fric: float, rep: np.ndarray, con_
 def correr(inst: str, n_nulos: int = N_NULOS) -> dict:
     from a5_campana import _fric
     t0 = time.time()
-    b = cargar_5m(inst)
+    b = cargar_5m(inst, bloques=("DESC", "REP"))      # campaña registrada con los dos bloques
     S = Serie(b.index, b.o, b.h, b.l, b.c, b.v, b.ses, b.blq)
     fric = float(_fric(inst))
     desc_ses = np.array([S.blq[S.ini[i]] == "DESC" for i in range(len(S.us))])
@@ -428,7 +428,7 @@ def correr(inst: str, n_nulos: int = N_NULOS) -> dict:
 
 def contar(inst: str) -> dict:
     """Frecuencia en DESC sin retornos: operaciones por mes de cada gatillo y por contexto (para la potencia previa)."""
-    b = cargar_5m(inst)
+    b = cargar_5m(inst, bloques=("DESC", "REP"))      # campaña registrada con los dos bloques
     S = Serie(b.index, b.o, b.h, b.l, b.c, b.v, b.ses, b.blq)
     desc = np.array([S.blq[S.ini[i]] == "DESC" for i in range(len(S.us))])
     rep = ~desc

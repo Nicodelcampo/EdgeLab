@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import sys
 from pathlib import Path
@@ -24,6 +25,30 @@ def comandos_cli() -> list[str]:
     for n, p in sub.choices.items():
         uso = " ".join(p.format_usage().replace("\n", " ").split()[1:]).replace("[-h] ", "").replace("[-h]", "").strip()
         filas.append(f"| `{uso.replace('|', '/')}` | {ayuda[n]} |")
+    return filas
+
+
+def modulos_sdk(root: Path) -> list[str]:
+    """Descubre dinámicamente todos los módulos en `edgelab/sdk/*.py` para evitar puntos ciegos."""
+    sdk_dir = root / "edgelab" / "sdk"
+    filas: list[str] = []
+    for f in sorted(sdk_dir.glob("*.py")):
+        if f.name == "__init__.py":
+            continue
+        doc = ""
+        try:
+            mod = ast.parse(f.read_text(encoding="utf-8"))
+            raw = ast.get_docstring(mod) or ""
+            doc = raw.strip().splitlines()[0] if raw.strip() else ""
+        except (OSError, SyntaxError):
+            doc = ""
+        doc = doc.replace("|", "/").strip()
+        if len(doc) > 140:
+            doc = doc[:137].rstrip() + "…"
+        filas.append(f"| `edgelab.sdk.{f.stem}` | {doc or '-'} |")
+    filas.append(
+        "| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO, The5ers, FundedNext) con `guia_prop` consultiva no-descartante. Config: `config/propfirms/cuentas_saldo_fijo.json` |"
+    )
     return filas
 
 
@@ -49,15 +74,7 @@ def generar_markdown(root: Path | None = None) -> str:
         "## 2. Módulos del SDK (`edgelab.sdk`)",
         "| Módulo | Uso principal |",
         "|---|---|",
-        "| `edgelab.sdk.datos` | Lectura segura `< 2026-10-01`: `cargar_sesiones_nt8`, `sesiones_y_velas_nt8`, `cargar_sesiones_dukascopy_m1`, `cargar_vix_dtb3_causal`, `cargar_calendario_eventos`, `inventario_datos` |",
-        "| `edgelab.sdk.indicadores` | Indicadores causales y perfil de volumen: `calcular_tod_rvol`, `perfil_rth_diario`, `calcular_lat_mapa_compuesto`, `condiciones_perfil_y_rvol` |",
-        "| `edgelab.sdk.costos_swap` | Fricción canónica K33 + financiamiento overnight CFD y carry T-Bills (`swap_overnight_r`, `carry_anual_venue`) |",
-        "| `edgelab.sdk.stats` | `bh_fdr`, `bootstrap_p_mensual`, `sharpe_ic90_bloques`, `mdd_acumulado`, `neff_correlacion` |",
-        "| `edgelab.sdk.cartera` | Combinación ex-ante `1/SD` (`combinar_ex_ante_1sd`), `correlacion_cola_izquierda`, `estres_episodios_mensual` |",
-        "| `edgelab.sdk.gobernanza` | `plantilla_preregistro`, `verificar_preregistro`, `bloquear_campana`, `registrar_apertura_segura` |",
-        "| `edgelab.sdk.regla_fija` | Campaña de reglas fijas: el agente escribe `operaciones()` y `correr` mide, decide (BH, placebo, costo, época, episodios) y guarda |",
-        "| `edgelab.sdk.cierre_campana` | Cierre desde `LECTURA.json` con números citados del JSON; `abiertas()` lista las campañas sin cerrar |",
-        "| `edgelab.propfirm.cuenta` | Cuentas prop por saldo (HyroTrader, FTMO): reglas en `config/propfirms/cuentas_saldo_fijo.json`, un solo simulador calibrado. Todas las firmas y cómo rotarlas: `config/propfirms/canon_cuentas.json` y `docs/cartera/CUENTAS_Y_ROTACION.md` |",
+        *modulos_sdk(base),
         "",
         "## 3. Datasets Locales y Fronteras Selladas (`config/datasets_locales.json`)",
         "_(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`.)_",

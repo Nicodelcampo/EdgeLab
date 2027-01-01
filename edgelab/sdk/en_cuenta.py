@@ -8,6 +8,7 @@ Sólo DESC. No confirma nada: ordena qué vale la pena seguir."""
 # K68: excluye — sólo lee operaciones ya armadas por las fichas, que no operan la sesión del empalme ni la siguiente.
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ import pandas as pd
 
 from edgelab import costos
 from edgelab.propfirm import rotacion as RT
+from edgelab.research.por_contenido import recordar
 
 ROOT = Path(__file__).resolve().parents[2]
 CHICO = {"ES": "MES", "NQ": "MNQ", "YM": "MYM", "RTY": "M2K", "GC": "MGC", "SI": "SIL", "HG": "MHG", "CL": "MCL"}          # los demás, el contrato entero: no hay chico con costo leído
@@ -96,8 +98,15 @@ def referencia() -> pd.DataFrame:
     x = d.reindex(ses); neto = x.bruto - x.costo; quita = neto.mean() * (1 - ORB_NETO_R / e.R.mean()); z = pd.DataFrame(dict(neto=neto - quita, peor=x.peor - x.costo - quita)).fillna(0.0).round(2); z.index.name = "fecha"; z.to_csv(REFERENCIA, lineterminator="\n"); _orb.cache_clear(); return z
 
 
+def lo_que_queda(queda: float) -> float:
+    """Parte de la ventaja que se supone que queda: 1 es sin descuento y 0,3 deja el 30 %. Con 0 la regla no vale nada y la cuenta siempre pierde, así que se rechaza: es casi seguro un «sin descuento» mal escrito (pasó en `reparto_acompanadas_20261229`)."""
+    if not 0 < queda <= 1: raise ValueError(f"`queda` = {queda}: tiene que estar entre 0 (sin incluir) y 1; sin descuento es 1")
+    return float(queda)
+
+
 def juzgar(o: pd.DataFrame, queda: float) -> dict[str, Any] | None:
     """La regla en la cuenta: cómo es hoy (días por mes, bruto, costo y desvío por día en dólares), con `queda` de su bruto sola y al lado de ORB_NQ. Vacío si no hay dólares o hay menos de 30 días desde 2018."""
+    queda = lo_que_queda(queda)
     if "usd" not in o: return None
     fechas, orb, orb_peor = _orb(); d = por_dia(o).reindex(fechas); hay = d.bruto.notna().to_numpy(); n = int(hay.sum())
     if n < 30: return None
@@ -121,11 +130,11 @@ def acompana(base: dict[str, float], con: dict[str, float]) -> bool:
     return con["neto"] - base["neto"] >= 50 and con["pierde"] < base["pierde"]
 
 
-def exigencia(dias_mes: float, desvio_usd: float, costo_usd: float = 5.0, de: str = "otra") -> dict[str, Any]:
+def exigencia(dias_mes: float, desvio_usd: float, costo_usd: float = 5.0, de: str = "otra", cuales: tuple[str, ...] = ("sola", "al_lado")) -> dict[str, Any]:
     """Cuánto tiene que ganar por día operado, neto y de verdad, para servir SOLA (la cuenta pierde a lo sumo `PIERDE`) o AL LADO de ORB_NQ (`acompana`, si no se parecen), y qué bruto y qué Sharpe
     habría que ver en DESC sabiendo cuánto conserva su familia (`de`). `desvio_usd` es el de un contrato por día operado. La forma de los días es la de ORB_NQ: muchas pérdidas chicas y pocas ganancias grandes."""
     fechas, orb, peor = _orb(); k = orb != 0; m, s = orb[k].mean(), orb[k].std(); g = np.random.default_rng(3); n = len(fechas); j = g.integers(0, int(k.sum()), n); z, q = ((orb[k] - m) / s)[j], ((peor[k] - m) / s)[j]; hay = g.random(n) < dias_mes / 21; z = (z - z[hay].mean()) / z[hay].std(); base = cuenta(orb, peor); R: dict[str, Any] = dict(dias_mes=dias_mes, desvio_usd=desvio_usd)
-    for nom, meta in (("sola", SOLA_USD), ("al_lado", AL_LADO_USD)):
+    for nom, meta in ((k, dict(sola=SOLA_USD, al_lado=AL_LADO_USD)[k]) for k in cuales):
         c = tamano(desvio_usd, meta); f = lambda x: (np.where(hay, x + z * desvio_usd, 0.0) * c, np.where(hay, x + q * desvio_usd, 0.0) * c); a, b = 0.0, 1.5 * desvio_usd
         def ok(x: float) -> bool:
             p, l = f(x)
@@ -139,11 +148,66 @@ def exigencia(dias_mes: float, desvio_usd: float, costo_usd: float = 5.0, de: st
     return R
 
 
-def movimiento(sym: str, ventana: str) -> tuple[float, float]:
-    """(desvío en dólares de hoy de un contrato chico entre las dos horas, costo de hoy), con los días DESC desde 2018. No mira ganancias: no gasta pruebas."""
+def punteria_orb() -> float:
+    """Bruto por operación sobre su desvío de ORB_NQ en DESC, de su Sharpe bruto (1,85) y los días que opera: la vara contra la que se lee `lugar`."""
+    _, neto, _ = _orb(); return 1.85 / float((neto != 0).mean() * 252) ** .5
+
+
+@lru_cache(maxsize=1)
+def _cargado(sym: str, cargar: Any) -> Any:
+    """El último mercado pedido queda en memoria: una tanda pregunta varias veces por el mismo y cada carga son 4 s. `cargar` va en la clave para que otro lector no reciba datos ajenos."""
+    return cargar(sym, ("DESC",))
+
+
+def movimientos(sym: str, ventanas: list[str], M: Any = None) -> dict[str, tuple[float, float]]:
+    """Por ventana: (desvío en dólares de hoy de un contrato chico entre las dos horas, costo de hoy), con los días DESC desde 2018. No mira ganancias: no gasta pruebas."""
     from edgelab.sdk import senales as S
-    M = S.cargar_con_pasado(sym, ("DESC",)); a, b = (S.minuto(h) for h in ventana.split("-")); x, y = M.primera(M.O, a, 15), M.primera(M.O, b, 15); k = M.pedidas() & M.contigua & ~M.empalme & (M.ses >= 20180101) & np.isfinite(x) & np.isfinite(y); c = contrato(sym)
-    return float(np.std((y[k] - x[k]) / x[k]) * x[k][-1] * costos.tick_value_usd(c) / costos.tick_size(c)), float(costos.friccion_rt_usd(c, "base"))
+    M = S.cargar_con_pasado(sym, ("DESC",)) if M is None else M; c = contrato(sym); q = M.pedidas() & M.contigua & ~M.empalme & (M.ses >= 20180101); R = {}
+    for v in ventanas:
+        a, b = (S.minuto(h) for h in v.split("-"))
+        if b <= a: raise ValueError(f"ventana {v}: la salida tiene que ser posterior a la entrada, dentro de la rueda de 18:00 a 17:00")
+        x, y = M.primera(M.O, a, 15), M.primera(M.O, b, 15); k = q & np.isfinite(x) & np.isfinite(y)
+        if k.sum() >= 100: R[v] = float(np.std((y[k] - x[k]) / x[k]) * x[k][-1] * costos.tick_value_usd(c) / costos.tick_size(c)), float(costos.friccion_rt_usd(c, "base"))
+    return R
+
+
+def movimiento(sym: str, ventana: str) -> tuple[float, float]:
+    """`movimientos` de una sola ventana; falla si hay menos de 100 días."""
+    from edgelab.sdk import senales as S
+    r = movimientos(sym, [ventana], _cargado(sym, S.cargar_con_pasado))
+    if not r: raise ValueError(f"{sym} {ventana}: menos de 100 días con precio en esas horas")
+    return r[ventana]
+
+
+VENTANAS = ("18:05-02:55", "18:05-09:25", "03:00-08:15", "03:00-11:30", "08:20-13:28", "09:00-14:28", "09:32-11:30", "09:32-13:00", "09:32-15:55", "11:30-15:55", "13:30-14:28", "14:00-15:55", "15:00-15:55")
+
+
+def depende_de(sym: str) -> list[Path]:
+    """Los archivos que deciden `movimiento` y `exigencia` de un mercado (visto con un gancho de `open`, 2026-12-30): si cambia uno, no vale lo recordado."""
+    from edgelab.sdk.datos import raiz_datos
+    return [raiz_datos() / "m1nt8" / f"{sym}_M1_nonadj_utc.parquet", ROOT / "config/conservacion.json", ROOT / "config/costos/costos_canonicos.json", REFERENCIA]
+
+
+def _lugar(x: tuple[str, tuple[float, ...], str]) -> list[dict[str, Any]]: return recordar("lugar", json.dumps(x), lambda: _calcular_lugar(x), depende_de(x[0]))
+
+
+def _calcular_lugar(x: tuple[str, tuple[float, ...], str]) -> list[dict[str, Any]]:
+    sym, dias, de = x; R = []
+    try: M = movimientos(sym, list(VENTANAS))
+    except (OSError, ValueError, KeyError) as e: return [dict(mercado=sym, veredicto=f"SIN DATO: {str(e)[:80]}")]
+    for v, (s, c) in M.items():
+        for d in dias: r = exigencia(d, s, c, de, ("al_lado",))["al_lado"]; R.append(dict(mercado=sym, ventana=v, dias_mes=d, se_mueve_usd=round(s), costo_usd=round(c, 2), bruto_pedido_usd=r["bruto_desc"], punteria=round(r["bruto_desc"] / s, 3), sharpe_pedido=r["sharpe_desc"], veredicto=r["veredicto"]))
+    return R
+
+
+def lugar(mercados: list[str], dias: tuple[float, ...], de: str) -> pd.DataFrame:
+    """Dónde puede servir una regla que todavía no existe: por mercado, ventana y días por mes, el bruto que habría que ver en DESC para acompañar a ORB_NQ. `punteria` es ese bruto sobre lo que se mueve
+    la ventana: cuánto hay que acertar. Se mira ANTES de pensar la idea: una hora de petróleo no se mueve lo suficiente aunque el motivo sea cierto (`miedo_propio_energia_oro_20261229`)."""
+    from concurrent.futures import ProcessPoolExecutor
+    from edgelab.sdk import fichas as F
+    if de not in conservacion(): raise ValueError(f"familia desconocida: {de}")
+    with ProcessPoolExecutor(F.procesos_posibles()) as ex: R = [f for L in ex.map(_lugar, [(m, tuple(dias), de) for m in mercados]) for f in L]
+    return pd.DataFrame(R).sort_values("punteria" if any("punteria" in r for r in R) else "mercado", kind="stable").reset_index(drop=True)
 
 
 def _repaso_mercado(sym: str, L: list[dict[str, Any]]) -> tuple[dict[str, pd.DataFrame], dict[str, Any], dict[str, str]]:

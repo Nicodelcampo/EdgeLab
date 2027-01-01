@@ -1,6 +1,6 @@
 # Pedido de datos: VIX minuto a minuto, de la nube al agente local (2026-12-27)
 
-Estado: RESPONDIDO (VIX de Dukascopy desde octubre de 2022) y medido en `docs/research/vix_minuto_20261228/`. Sigue faltando antes de esa fecha.
+Estado: RESPONDIDO (VIX de Dukascopy desde octubre de 2022) y medido en `docs/research/vix_minuto_20261228/`. Antes de esa fecha no hay fuente gratuita: se cubrió con VIXY cada 5 minutos en `docs/research/vix_2020_2022_20261229/` y ya no hace falta.
 Rama: `claude/vibrant-clarke-s9z6e2`.
 
 **Para qué:** ver si el miedo confirma o desmiente el movimiento del índice dentro del día. En la nube sólo hay un dato de VIX por día, y Dukascopy no responde desde ahí.
