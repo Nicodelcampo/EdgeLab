@@ -20,7 +20,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 6 |
+| `docs/cartera` | 7 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
 | `docs/estrategias` | 28 |
