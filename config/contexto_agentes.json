@@ -109,14 +109,15 @@
   "HL_BINANCE_FUNDING_ARB (REP)",
   "HL_BINANCE_FUNDING_ARB (HOLDOUT+POST_20260930)",
   "HL_BINANCE_ALTCOINS_E0 (DESC)",
-  "HL_BINANCE_ALTCOINS (REP)"
+  "HL_BINANCE_ALTCOINS (REP)",
+  "HL_BINANCE_ALTCOINS (HOLDOUT+POST_20260930)"
  ],
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrada lectura unica REP A5 de 58 altcoins (CONFIRMA_REP 2/2, incluso T24=+21/+38 bp, cero HOLDOUT)",
-  "sigue": "Pedir OK explicito de Nico para PREREGISTRO_HOLDOUT.md y lectura unica HOLDOUT A5 + POST_20260930 en 58 altcoins (K=2)",
-  "tras_factor": "F-CRIPTO-HL-BN-ALTCOINS-REP"
+  "que": "Cerrado HOLDOUT A5 + POST_20260930 en 58 altcoins: S1_THR12_DECAY2_C7D CONFIRMA_HOLDOUT=True (4/4)",
+  "sigue": "Auditar 12 altcoins de 2026-11/12 (liquidez/ADL/slippage) o avanzar Frentes 3/4 pendientes",
+  "tras_factor": "F-CRIPTO-HL-BN-ALTCOINS-HOLDOUT"
  },
  "mejoras": [
   {
@@ -378,6 +379,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Paridad DESC 0,000 y confirmacion REP en 58 altcoins (ALL_THR3_7D M12 +33,19, S1_THR12_DECAY2_C7D M12 +49,75)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Confirmacion completa DESC->REP->HOLDOUT_A5->POST_20260930 de S1_THR12_DECAY2_C7D (M12 +80,68 bp COMBINED, t=+2,25)"
   }
  ],
  "carpetas_de_lectura": [
