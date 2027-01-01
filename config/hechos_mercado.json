@@ -127,9 +127,15 @@
     },
     {
       "id": "POLYMARKET_DATA_API_V2_Y_KALSHI_HIST",
-      "nota": "En Polymarket las rutas legacy `clob.polymarket.com/prices-history` y `data-api.polymarket.com/trades` devuelven `410 Gone`; el endpoint histórico vigente es `https://data-api.polymarket.com/v2/prices-history?token_id=<TID>&interval=max&bucket_seconds=<3600|10800|86400>` (clave JSON `data`, con `timestamp`/`price`). En Kalshi, los mercados resueltos antiguos viven en `/trade-api/v2/historical/markets` y `/trade-api/v2/historical/trades` (usar `mve_filter=exclude`). Spreads reales en vivo (2027-01-01): Polymarket top-31 inciertos = `1,0 c` mediano (`p75 1,0 c`, `p90 2,0 c`, top-book `$634/$556`); Kalshi no-MVE líquidos (`n=15`) = `3,0 c` mediano (`mid 4,0 c`, `p75 8,25 c`, `p90 9,0 c`).",
+      "nota": "En Polymarket las rutas legacy `clob.polymarket.com/prices-history` y `data-api.polymarket.com/trades` devuelven `410 Gone`; el endpoint histórico vigente es `https://data-api.polymarket.com/v2/prices-history?token_id=<TID>&interval=max&bucket_seconds=<3600|10800|86400>` (clave JSON `data`, con `timestamp`/`price`). En Gamma API, `offset > 2000` devuelve `HTTP 422`. En Kalshi, los mercados resueltos antiguos viven en `/trade-api/v2/historical/markets` y `/historical/trades` (usar `mve_filter=exclude`). Spreads reales en vivo (2027-01-01): Polymarket top-31 = `1,0 c` mediano (`$634/$556`); tier mediano `$10K-$150K` (`n=60`) = `1,0 c` mediano (media `2,07 c`, `$254/$228`); Kalshi no-MVE (`n=15`) = `3,0 c` mediano (`mid 4,0 c`, `p75 8,25 c`, `p90 9,0 c`).",
       "fuente": "docs/research/e0_prediccion_polymarket_desc_20270101/EXPLORACION.md",
       "tags": ["polymarket", "kalshi", "prediccion", "api", "spread"]
+    },
+    {
+      "id": "HL_BINANCE_FUNDING_DIFF_DESC",
+      "nota": "En `23` perpetuos líquidos comunes (`2024-01..2026-09`, `37 599` bloques `8 h` `DESC`), `|HL_8h - Binance_8h|` tiene mediana `0,587 bp`, `p90 2,653 bp`, `p95 4,116 bp` (`8,35% >= 3 bp`, `3,45% >= 5 bp`); `|hl_premium|` mediana `4,046 bp`. Usar `sleep` suave para evitar `HTTP 429` en Hyperliquid (`SUI`/`INJ` saltados).",
+      "fuente": "docs/research/e0_cripto_hl_binance_funding_desc_20270101/EXPLORACION.md",
+      "tags": ["hyperliquid", "binance", "cripto", "funding", "basis", "arbitraje"]
     },
     {
       "id": "IWM_OPTIONS_SCHEMA_LAMBDA",
@@ -158,6 +164,13 @@
       "resumen": "DESC/REP/HOLDOUT leídos (1.695d, 0 HOLDOUT_SELLADO): FCARRY Sh10=+1,56->+0,82->+0,75 (Sh20 +0,51, 4/5+, ex24=+0,20, p_plac=0,376, APTA HyroTrader 10/20bps +$2.170/+$1.411 alpha). TRIPLE cae a +0,56 (2/5+, ex24=-0,45). No confirmado estadísticamente; FCARRY queda EN_SEGUIMIENTO con expectativa real Sh20~0,50.",
       "fuente": "docs/research/s2i_neon_cripto/RESULTADO_HOLDOUT.md",
       "tags": ["cripto", "bybit", "hyrotrader", "4h", "8h"]
+    },
+    {
+      "id": "F-E0-CRIPTO-HL-BINANCE-FUNDING-DESC",
+      "estado_rep": "REP_VIRGEN",
+      "resumen": "DESC A5 (23 perps, 37.599 bloques 8h): arb delta-neutral HL vs Binance positivo en todas las celdas 72h/7d (thr>=3bp H=7d: M7 +36,88 bp t=+9,87 ex3 +26,43, T19 +24,88 bp, 24/25 +42,73/+17,83); bono XS MOM_LONG_HIGH Sh +1,04. Pendiente validar pata real mark_HL-mark_BN + ROE margen 2x-3x + 60-100 perps antes de REP.",
+      "fuente": "docs/research/e0_cripto_hl_binance_funding_desc_20270101/EXPLORACION.md",
+      "tags": ["hyperliquid", "binance", "cripto", "funding", "arbitraje"]
     },
     {
       "id": "F-SCHERMAN-S3-GLOBAL-INDICES",

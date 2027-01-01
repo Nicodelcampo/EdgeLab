@@ -1,0 +1,502 @@
+{
+  "generado_utc": "2027-01-01T18:44:34.264237+00:00",
+  "particion": "SOLO DESC A5 (< 2026-09-30T22:00:00Z); CERO REP / HOLDOUT / HOLDOUT_SELLADO",
+  "elapsed_s": 78.4,
+  "costs_used": {
+    "tail_half_spread_c": 0.5,
+    "mid_rt_spread_c": 1.0
+  },
+  "n_markets": 458,
+  "n_with_history": 454,
+  "history_fetch_status": {
+    "ok": 456,
+    "empty": 2
+  },
+  "block_a_midtier_live": {
+    "n_uncertain_05_95": 60,
+    "all_spread_c": {
+      "n": 60,
+      "median": 1.0,
+      "mean": 2.073,
+      "p75": 1.0,
+      "p90": 2.0
+    },
+    "tail_spread_c": {
+      "n": 27,
+      "median": 1.0,
+      "mean": 1.063,
+      "p75": 1.0,
+      "p90": 1.56
+    },
+    "mid_spread_c": {
+      "n": 33,
+      "median": 1.0,
+      "mean": 2.9,
+      "p75": 2.0,
+      "p90": 2.0
+    },
+    "top_bid_usd": {
+      "n": 60,
+      "median": 254.5,
+      "mean": 4581.867,
+      "p75": 2397.25,
+      "p90": 10866.0
+    },
+    "top_ask_usd": {
+      "n": 60,
+      "median": 227.5,
+      "mean": 4670.617,
+      "p75": 1511.25,
+      "p90": 10719.8
+    },
+    "samples": [
+      {
+        "question": "Will there be no change in Fed interest rates after the January 2",
+        "vol24h": 140978.0,
+        "mid": 0.075,
+        "spread_c": 1.0,
+        "top_bid_usd": 3765.0,
+        "top_ask_usd": 10037.0,
+        "band": "tail"
+      },
+      {
+        "question": "Russia x Ukraine ceasefire by March 31, 2027?",
+        "vol24h": 139615.0,
+        "mid": 0.095,
+        "spread_c": 1.0,
+        "top_bid_usd": 2285.0,
+        "top_ask_usd": 185.0,
+        "band": "tail"
+      },
+      {
+        "question": "Will J.D. Vance win the 2028 Republican presidential nomination?",
+        "vol24h": 139550.0,
+        "mid": 0.3585,
+        "spread_c": 0.1,
+        "top_bid_usd": 251.0,
+        "top_ask_usd": 871.0,
+        "band": "mid"
+      },
+      {
+        "question": "Will the Iranian regime fall before 2028?",
+        "vol24h": 132338.0,
+        "mid": 0.205,
+        "spread_c": 1.0,
+        "top_bid_usd": 852.0,
+        "top_ask_usd": 21.0,
+        "band": "mid"
+      },
+      {
+        "question": "Spread: Georgia (-17.5)",
+        "vol24h": 124074.0,
+        "mid": 0.505,
+        "spread_c": 1.0,
+        "top_bid_usd": 31788.0,
+        "top_ask_usd": 14701.0,
+        "band": "mid"
+      },
+      {
+        "question": "Will Burnley FC win on 2027-01-01?",
+        "vol24h": 123966.0,
+        "mid": 0.2685,
+        "spread_c": 0.3,
+        "top_bid_usd": 26.0,
+        "top_ask_usd": 338.0,
+        "band": "mid"
+      },
+      {
+        "question": "Russia military action against an EU country by December 31, 2027",
+        "vol24h": 112914.0,
+        "mid": 0.34,
+        "spread_c": 2.0,
+        "top_bid_usd": 6411.0,
+        "top_ask_usd": 303.0,
+        "band": "mid"
+      },
+      {
+        "question": "Magic vs. Pistons",
+        "vol24h": 110543.0,
+        "mid": 0.295,
+        "spread_c": 1.0,
+        "top_bid_usd": 28762.0,
+        "top_ask_usd": 1449.0,
+        "band": "mid"
+      }
+    ]
+  },
+  "block_b_midtier_flb": {
+    "H7D": {
+      "n_obs": 219,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 56,
+          "n_ev": 51,
+          "avg_p": 0.0472,
+          "realized": 0.0536,
+          "edge_pp": 0.63,
+          "t_ev": 0.367
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 43,
+          "n_ev": 40,
+          "avg_p": 0.1431,
+          "realized": 0.2558,
+          "edge_pp": 11.27,
+          "t_ev": 1.745
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 19,
+          "n_ev": 19,
+          "avg_p": 0.2692,
+          "realized": 0.3684,
+          "edge_pp": 9.92,
+          "t_ev": 0.861
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 38,
+          "n_ev": 38,
+          "avg_p": 0.4955,
+          "realized": 0.4474,
+          "edge_pp": -4.82,
+          "t_ev": -0.606
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 24,
+          "n_ev": 24,
+          "avg_p": 0.712,
+          "realized": 0.5833,
+          "edge_pp": -12.87,
+          "t_ev": -1.256
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 11,
+          "n_ev": 11,
+          "avg_p": 0.8521,
+          "realized": 0.9091,
+          "edge_pp": 5.7,
+          "t_ev": 0.595
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 12,
+          "n_ev": 12,
+          "avg_p": 0.9382,
+          "realized": 1.0,
+          "edge_pp": 6.18,
+          "t_ev": 8.934
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H7D",
+          "n_ops": 119,
+          "n_events": 99,
+          "avg_hold_d": 7.51,
+          "maker_gross_pct": -1.9911,
+          "t_ev_maker": -0.883,
+          "ex3_maker": -3.3088,
+          "taker1x_pct": -2.5137,
+          "taker2x_pct": -3.0295,
+          "t_ev_taker1x": -1.058,
+          "ann_ex_rf_maker_pct": -101.27,
+          "ea_le2024_t1": -1.042,
+          "la_ge2025_t1": -2.742
+        },
+        {
+          "strat": "BUY_FAV_GE85_H7D",
+          "n_ops": 20,
+          "n_events": 20,
+          "avg_hold_d": 7.53,
+          "maker_gross_pct": 2.4888,
+          "t_ev_maker": 0.454,
+          "ex3_maker": 0.4682,
+          "taker1x_pct": 1.9381,
+          "taker2x_pct": 1.3957,
+          "t_ev_taker1x": 0.356,
+          "ann_ex_rf_maker_pct": 116.12,
+          "ea_le2024_t1": 7.752,
+          "la_ge2025_t1": -0.554
+        },
+        {
+          "strat": "FADE_LNG_LE15_H7D",
+          "n_ops": 99,
+          "n_events": 80,
+          "avg_hold_d": 7.51,
+          "maker_gross_pct": -2.8961,
+          "t_ev_maker": -1.073,
+          "ex3_maker": -4.5946,
+          "taker1x_pct": -3.413,
+          "taker2x_pct": -3.9235,
+          "t_ev_taker1x": -1.225,
+          "ann_ex_rf_maker_pct": -145.33,
+          "ea_le2024_t1": -6.319,
+          "la_ge2025_t1": -3.087
+        }
+      ]
+    },
+    "H3D": {
+      "n_obs": 314,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 69,
+          "n_ev": 61,
+          "avg_p": 0.0535,
+          "realized": 0.0725,
+          "edge_pp": 1.9,
+          "t_ev": 0.832
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 51,
+          "n_ev": 45,
+          "avg_p": 0.1415,
+          "realized": 0.2549,
+          "edge_pp": 11.34,
+          "t_ev": 1.957
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 38,
+          "n_ev": 38,
+          "avg_p": 0.2712,
+          "realized": 0.2105,
+          "edge_pp": -6.07,
+          "t_ev": -0.877
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 62,
+          "n_ev": 61,
+          "avg_p": 0.4897,
+          "realized": 0.5161,
+          "edge_pp": 2.64,
+          "t_ev": 0.299
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 27,
+          "n_ev": 27,
+          "avg_p": 0.7156,
+          "realized": 0.5926,
+          "edge_pp": -12.3,
+          "t_ev": -1.314
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 17,
+          "n_ev": 17,
+          "avg_p": 0.8416,
+          "realized": 0.7059,
+          "edge_pp": -13.57,
+          "t_ev": -1.227
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 18,
+          "n_ev": 18,
+          "avg_p": 0.9322,
+          "realized": 0.7778,
+          "edge_pp": -15.44,
+          "t_ev": -1.531
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H3D",
+          "n_ops": 156,
+          "n_events": 135,
+          "avg_hold_d": 3.58,
+          "maker_gross_pct": -6.5196,
+          "t_ev_maker": -2.433,
+          "ex3_maker": -8.1228,
+          "taker1x_pct": -7.0154,
+          "taker2x_pct": -7.5054,
+          "t_ev_taker1x": -2.605,
+          "ann_ex_rf_maker_pct": -670.05,
+          "ea_le2024_t1": -5.487,
+          "la_ge2025_t1": -7.202
+        },
+        {
+          "strat": "BUY_FAV_GE85_H3D",
+          "n_ops": 31,
+          "n_events": 30,
+          "avg_hold_d": 3.63,
+          "maker_gross_pct": -5.7137,
+          "t_ev_maker": -0.679,
+          "ex3_maker": -6.6549,
+          "taker1x_pct": -6.2225,
+          "taker2x_pct": -6.7258,
+          "t_ev_taker1x": -0.765,
+          "ann_ex_rf_maker_pct": -579.55,
+          "ea_le2024_t1": 9.978,
+          "la_ge2025_t1": -11.857
+        },
+        {
+          "strat": "FADE_LNG_LE15_H3D",
+          "n_ops": 125,
+          "n_events": 106,
+          "avg_hold_d": 3.56,
+          "maker_gross_pct": -6.7195,
+          "t_ev_maker": -2.354,
+          "ex3_maker": -9.0883,
+          "taker1x_pct": -7.2121,
+          "taker2x_pct": -7.6987,
+          "t_ev_taker1x": -2.504,
+          "ann_ex_rf_maker_pct": -692.89,
+          "ea_le2024_t1": -19.233,
+          "la_ge2025_t1": -6.279
+        }
+      ]
+    },
+    "H1D": {
+      "n_obs": 287,
+      "bands": [
+        {
+          "band": "0.02-0.10",
+          "n": 73,
+          "n_ev": 63,
+          "avg_p": 0.0552,
+          "realized": 0.0822,
+          "edge_pp": 2.7,
+          "t_ev": 0.923
+        },
+        {
+          "band": "0.10-0.20",
+          "n": 34,
+          "n_ev": 33,
+          "avg_p": 0.1474,
+          "realized": 0.1471,
+          "edge_pp": -0.04,
+          "t_ev": -0.174
+        },
+        {
+          "band": "0.20-0.35",
+          "n": 33,
+          "n_ev": 33,
+          "avg_p": 0.2738,
+          "realized": 0.3333,
+          "edge_pp": 5.95,
+          "t_ev": 0.716
+        },
+        {
+          "band": "0.35-0.65",
+          "n": 62,
+          "n_ev": 62,
+          "avg_p": 0.4847,
+          "realized": 0.5161,
+          "edge_pp": 3.14,
+          "t_ev": 0.504
+        },
+        {
+          "band": "0.65-0.80",
+          "n": 26,
+          "n_ev": 26,
+          "avg_p": 0.7229,
+          "realized": 0.6923,
+          "edge_pp": -3.06,
+          "t_ev": -0.335
+        },
+        {
+          "band": "0.80-0.90",
+          "n": 18,
+          "n_ev": 18,
+          "avg_p": 0.847,
+          "realized": 0.7778,
+          "edge_pp": -6.92,
+          "t_ev": -0.684
+        },
+        {
+          "band": "0.90-0.98",
+          "n": 16,
+          "n_ev": 16,
+          "avg_p": 0.9467,
+          "realized": 1.0,
+          "edge_pp": 5.33,
+          "t_ev": 8.37
+        }
+      ],
+      "strategies": [
+        {
+          "strat": "FLB_ALL_H1D",
+          "n_ops": 141,
+          "n_events": 117,
+          "avg_hold_d": 1.61,
+          "maker_gross_pct": -3.4883,
+          "t_ev_maker": -1.378,
+          "ex3_maker": -4.5046,
+          "taker1x_pct": -3.9995,
+          "taker2x_pct": -4.5053,
+          "t_ev_taker1x": -1.564,
+          "ann_ex_rf_maker_pct": -797.46,
+          "ea_le2024_t1": 2.208,
+          "la_ge2025_t1": -5.025
+        },
+        {
+          "strat": "BUY_FAV_GE85_H1D",
+          "n_ops": 26,
+          "n_events": 25,
+          "avg_hold_d": 1.61,
+          "maker_gross_pct": -0.9014,
+          "t_ev_maker": 0.202,
+          "ex3_maker": -1.0708,
+          "taker1x_pct": -1.4315,
+          "taker2x_pct": -1.956,
+          "t_ev_taker1x": 0.091,
+          "ann_ex_rf_maker_pct": -208.36,
+          "ea_le2024_t1": 8.619,
+          "la_ge2025_t1": -5.898
+        },
+        {
+          "strat": "FADE_LNG_LE15_H1D",
+          "n_ops": 115,
+          "n_events": 93,
+          "avg_hold_d": 1.6,
+          "maker_gross_pct": -4.0731,
+          "t_ev_maker": -1.528,
+          "ex3_maker": -5.8766,
+          "taker1x_pct": -4.5801,
+          "taker2x_pct": -5.0816,
+          "t_ev_taker1x": -1.686,
+          "ann_ex_rf_maker_pct": -931.47,
+          "ea_le2024_t1": -2.066,
+          "la_ge2025_t1": -4.873
+        }
+      ]
+    }
+  },
+  "block_c_midtier_shocks": {
+    "H1D": {
+      "n_ops": 180,
+      "n_events": 96,
+      "maker_0c": 3.55,
+      "t_ev_maker": 0.507,
+      "ex3_maker": -0.3949,
+      "taker1x_c": 2.55,
+      "t_ev_taker1x": -0.178,
+      "taker2x_c": 1.55,
+      "t_ev_taker2x": -0.864,
+      "ea_le2024_maker_c": 5.226,
+      "la_ge2025_maker_c": 3.024
+    },
+    "H3D": {
+      "n_ops": 178,
+      "n_events": 94,
+      "maker_0c": 4.0817,
+      "t_ev_maker": 0.533,
+      "ex3_maker": -0.7814,
+      "taker1x_c": 3.0817,
+      "t_ev_taker1x": 0.138,
+      "taker2x_c": 2.0817,
+      "t_ev_taker2x": -0.257,
+      "ea_le2024_maker_c": 3.691,
+      "la_ge2025_maker_c": 4.206
+    }
+  }
+}

@@ -5,10 +5,15 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (146)
+## PISTA_VIVA (147)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Frente 2A E0 DESC A5: diferencial de funding horario Hyperliquid (DEX) vs 8h Binance USDT-M (CEX) en 23 perpetuos liquidos (arb delta-neutral 24h/72h/7d y senal XS top5-bot5)** (`F-E0-CRIPTO-HL-BINANCE-FUNDING-DESC`, 2027-01-01, Antigravity)
+  - Efecto: DESC A5 (37.599 bloques 8h, 2024-01..2026-09, cero REP/HOLDOUT): |HL-BN| med 0,587 bp, p90 2,653 bp, p95 4,116 bp (8,35% >=3bp). Arb delta-neutral positivo en TODAS las celdas 72h/7d (M7 7bp RT, positivo 2024 y 2025-26, ex3>0): thr>=3bp H=72h +17,26 bp (t_day=+10,46, ex3 +11,17, 24/25 +19,65/+8,09); thr>=3bp H=7d +36,88 bp (t_day=+9,87, T19 +24,88 bp, 24/25 +42,73/+17,83); thr>=5bp H=7d +52,50 bp (t_day=+8,83, T19 +40,50 bp). Proxy basis (hl_prem) mejora +2..+6 bp (sd 7,5-13 bp). Bono XS 2A-2 MOM_LONG_HIGH (d=545): +13,26 bp/d bruto (Sh +1,04, t=+1,27, n7 +6,26 bp, 24/25 +17,24/+10,71)
+  - Dónde: Hyperliquid fundingHistory + Binance USDT-M fundingRate (23 perps, SOLO DESC A5)
+  - Siguiente: Antes de PREREGISTRO_REP: medir pata real de base mark_HL-mark_BN + slippage, truncar salidas dentro de DESC, calcular ROE sobre capital total con margen 2x-3x, ampliar a 60-100 perps y sumar Lighter (0 bp) / Bybit
+  - Evidencia: `docs/research/e0_cripto_hl_binance_funding_desc_20270101/IDEAS.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/EXPLORACION.md`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/e0_hl_binance_funding_desc.py`, `docs/research/e0_cripto_hl_binance_funding_desc_20270101/E0_RESULTADOS.json`
 - **GBPUSD corto tras el Fix de Londres 16:00 UK en el ultimo dia habil del mes (EOM) vs dias NON_EOM, medido al segundo con ticks/s1 reales (8,75 anos DESC)** (`F-GBPUSD-LONDON-EOM-TICK`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, n=59 EOM vs 1.234 NON_EOM, 0,0 % empates, spread real 0,54-0,57 pb): SHORT_FIX_1600 h=1800s (lat=1/5/60s) da WR 69,5 %, EV90 +32,0 % (t +2,79), EV74 +20,9 % (sobre el payout real 73,9 % PUT de Deriv), ea/la +22,9/+44,4 % vs NON_EOM WR 47,2-48,5 % (EV90 -7,8 a -10,3 %, t -2,87 a -3,82). FADE_PREFIX_15M lat=60s h=900s: WR 67,8 %, lineal +2,85 pb (t +2,02), EV90 +28,8 % (t +2,47), EV74 +18,0 %
   - Dónde: GBPUSD spot Dukascopy 16:00 UK EOM (edgelab-forex-s1-20261230 + 6b-gbpusd), DESC (~1 op/mes calendario)
@@ -2430,7 +2435,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (437)
+## NO_REPETIR (438)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2439,11 +2444,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: IWM/SPY/QQQ_options.parquet (LambdaClass) -> RTY/ES/NQ_M1_nonadj_utc.parquet (SOLO DESC A5)
   - Siguiente: No gastar REP ni repetir PCR30/SKEW25/IV_RATIO/GEX_NEG de opciones EOD como senal intradia standalone en RTY/ES/NQ. Enfocar en ejecucion real M2_WMR_DAILY_PREFIX o auditoria de brecha backtest-to-live / FCARRY HyroTrader
   - Evidencia: `docs/research/e0_iwm_opciones_rty_desc_20270101/IDEAS.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/EXPLORACION.md`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_RESULTADOS.json`, `docs/research/e0_iwm_opciones_rty_desc_20270101/E0_PCR30_MESETA.json`
-- **Diagnostico E0 DESC A5 de Polymarket top-600 (> ,1M vol) y foto microestructural en vivo Polymarket/Kalshi: spreads reales, Favorite-Longshot Bias (H=7d/3d/1d) y reversion taker de shocks 24h (|dp|>=15c)** (`F-E0-PREDICCION-POLYMARKET-DESC`, 2027-01-01, Antigravity)
+- **Diagnostico E0 DESC A5 de Polymarket top-600 (> $7,1M vol) y foto microestructural en vivo Polymarket/Kalshi: spreads reales, Favorite-Longshot Bias (H=7d/3d/1d) y reversion taker de shocks 24h (|dp|>=15c)** (`F-E0-PREDICCION-POLYMARKET-DESC`, 2027-01-01, Antigravity)
   - Efecto: Spreads reales en vivo: Polymarket top-31 inciertos = 1,0c mediano (p75 1,0c, p90 2,0c, depth /); Kalshi no-MVE (n=15) = 3,0c mediano (mid 4,0c, p75 8,25c, p90 9,0c). DESC A5 (598/600 series v2, 244 eventos, cero REP/HOLDOUT): FLB NO existe en mega-mercados (FADE_LNG_LE15_H7D pierde -9,77% neto t_ev=-2,88; H3D/H1D FLB_ALL -0,23%/-0,77% neto; BUY_FAV_GE85 ex3<0 en los 3). Shocks 24h (n=210, 100 eventos): bruto positivo y consistente en h=1d (+1,91c, t_ev=+1,37, ea/la +1,35/+0,74c net1x), pero spread taker 1,0c lo deja en +0,91c (t_ev=+0,77, ex3=-0,41c, net2x=-0,09c); h=3d +1,77c bruto / +0,77c net1x
   - Dónde: Polymarket Gamma + Data API v2 + CLOB live + Kalshi v2 live (DESC A5 < 2026-09-30T22Z)
   - Siguiente: No repetir FLB ni shocks taker en el top-600 (>) de Polymarket. Dentro de Frente 1 probar tier mediano (-) + ejecucion maker y Kalshi no-MVE (3-9c spread) / desacople cross-venue; avanzar Frente 2 (Cripto multi-venue + maker 0 bps)
   - Evidencia: `docs/research/FRENTES_NUEVOS_EDGES_20270101.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/IDEAS.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/EXPLORACION.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/E0_RESULTADOS.json`
+- **Frente 1B E0 DESC A5 en Polymarket tier mediano ($50K-$1M vol, 454/458 series v2, 380 eventos): spreads reales en vivo, FLB (maker 0c vs taker) y shocks 24h (|dp|>=15c)** (`F-E0-PREDICCION-POLYMARKET-MIDTIER-DESC`, 2027-01-01, Antigravity)
+  - Efecto: Spread mediano en vivo ($10K-$150K vol24h, n=60): sigue en 1,0c (media 2,07c, p90 2,0c, depth $254/$228). FLB negativo incluso como maker 0c: H7D -1,99% (t_ev=-0,88), H3D -6,52% (t_ev=-2,43), H1D -3,49% (t_ev=-1,38); BUY_FAV_GE85 negativo en 2025 en los 3 horizontes. Shocks 24h (n=180, 96 ev): h=1d +3,55c maker / +2,55c taker1x pero t_ev_maker=+0,51 y ex3=-0,39c; h=3d +4,08c maker / t_ev=+0,53 / ex3=-0,78c
+  - Dónde: Polymarket Gamma (volume_num_min/max) + Data API v2 + CLOB live (DESC A5 < 2026-09-30T22Z)
+  - Siguiente: Cerrado FLB y shocks diarios en Polymarket (1.052 mercados entre top-600 y tier mediano). Unico angulo pendiente en Frente 1: Kalshi no-MVE (3-9c spread) o arbitraje en vivo cross-venue
+  - Evidencia: `docs/research/e0_prediccion_polymarket_desc_20270101/EXPLORACION.md`, `docs/research/e0_prediccion_polymarket_desc_20270101/e0_polymarket_midtier_desc.py`, `docs/research/e0_prediccion_polymarket_desc_20270101/E0_MIDTIER_RESULTADOS.json`
 - **Fade de la reapertura del oro XAUUSD (18:05 NY -> 20:00 NY) hacia 60s/300s/900s o 02:00 NY, medido al segundo con spread bid/ask real en 8,75 anos DESC** (`F-GOLD-REOPEN-SEC-NO`, 2026-12-31, Antigravity)
   - Efecto: DESC A5 (2018-01..2026-09, 1.187 sesiones, edgelab-forex-s1-20261230 + xauusd-ticks-m1): 60-900s todos negativos (-2,33 a -3,51 pb, t -1,18 a -16,64). TO_0200NY thr>=0,2% (n=183) +5,53 pb (t +1,17), EV90 +7,98 % (t +1,14), ea/la +20,58/-2,00 pb, ev/od -5,48/+13,34 pb. thr>=0,3% (n=102) +5,90 pb (t +0,85), ea/la +20,68/-0,25 pb, ev/od -9,02/+16,78 pb
   - Dónde: XAUUSD spot Dukascopy 18:05 NY -> 02:00 NY (2018-2026-09), DESC

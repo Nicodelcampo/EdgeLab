@@ -60,3 +60,38 @@ Artefactos: [IDEAS.md](IDEAS.md), [e0_polymarket_desc.py](e0_polymarket_desc.py)
 2. **Qué SÍ sigue vivo dentro de Frente 1 (y qué no repetir):**
    - **No** buscar arbitraje *taker* en mercados mega-líquidos de `1 ¢` spread.
    - **Sí** probar (a) **tier mediano (`\$50K–\$1M`) + ejecución *maker*** (en los shocks `24 h` hay `+1,91 ¢` brutos consistentes en `<=2024` y `>=2025`), y (b) **Kalshi no-MVE (`3–9 ¢` spread)** y **desacople en vivo `Polymarket` vs `Kalshi` vs CME**.
+
+---
+
+## 5. Frente 1B — Tier mediano (`\$50K–\$1M`) y comparación *maker* `0 ¢` vs *taker* (`DESC` A5)
+
+Artefactos: [e0_polymarket_midtier_desc.py](e0_polymarket_midtier_desc.py), [E0_MIDTIER_RESULTADOS.json](E0_MIDTIER_RESULTADOS.json) (`78,4 s`, `454/458` series `v2`, `380` eventos; tope de paginación Gamma `offset = 2000 → HTTP 422`).
+
+### 5.1 Spread real en vivo (`\$10K <= vol24h <= \$150K`, `n = 60` inciertos)
+- **Spread mediano:** sigue siendo **`1,0 ¢`** (`p75 = 1,0 ¢`, `p90 = 2,0 ¢`; media **`2,07 ¢`**, en zona media `2,90 ¢`). Profundidad mediana top bid/ask: **`\$254,50 / \$227,50`**.
+
+### 5.2 FLB tier mediano (*maker* `0 ¢` vs *taker* `0,5 ¢` entrada)
+
+| Estrategia | `n` (`ev`) | `maker 0 ¢` | `t_ev` maker | `ex3` maker | `taker 1×` (`2×`) | `t_ev` `1×` | `<=2024 / >=2025` (`1×`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `FLB_ALL_H7D` | `119` (`99`) | `-1,99 %` | `-0,88` | `-3,31 %` | `-2,51 %` (`-3,03 %`) | `-1,06` | `-1,04 / -2,74 %` |
+| `BUY_FAV_GE85_H7D` | `20` (`20`) | `+2,49 %` | `+0,45` | `+0,47 %` | `+1,94 %` (`+1,40 %`) | `+0,36` | `+7,75 / -0,55 %` |
+| `FADE_LNG_LE15_H7D` | `99` (`80`) | `-2,90 %` | `-1,07` | `-4,59 %` | `-3,41 %` (`-3,92 %`) | `-1,23` | `-6,32 / -3,09 %` |
+| `FLB_ALL_H3D` | `156` (`135`) | **`-6,52 %`** | **`-2,43`** | `-8,12 %` | `-7,02 %` (`-7,51 %`) | **`-2,61`** | `-5,49 / -7,20 %` |
+| `BUY_FAV_GE85_H3D` | `31` (`30`) | `-5,71 %` | `-0,68` | `-6,65 %` | `-6,22 %` (`-6,73 %`) | `-0,77` | `+9,98 / -11,86 %` |
+| `FADE_LNG_LE15_H3D` | `125` (`106`) | **`-6,72 %`** | **`-2,35`** | `-9,09 %` | `-7,21 %` (`-7,70 %`) | **`-2,50`** | `-19,23 / -6,28 %` |
+| `FLB_ALL_H1D` | `141` (`117`) | `-3,49 %` | `-1,38` | `-4,50 %` | `-4,00 %` (`-4,51 %`) | `-1,56` | `+2,21 / -5,03 %` |
+| `BUY_FAV_GE85_H1D` | `26` (`25`) | `-0,90 %` | `+0,20` | `-1,07 %` | `-1,43 %` (`-1,96 %`) | `+0,09` | `+8,62 / -5,90 %` |
+| `FADE_LNG_LE15_H1D` | `115` (`93`) | `-4,07 %` | `-1,53` | `-5,88 %` | `-4,58 %` (`-5,08 %`) | `-1,69` | `-2,07 / -4,87 %` |
+
+### 5.3 Shocks `24 h` tier mediano (`|Δp| >= 15 ¢`, *maker* `0 ¢` vs *taker* `1,0 ¢`)
+
+| Horizonte | `n` (`ev`) | `maker 0 ¢` | `t_ev` maker | `ex3` maker | `taker 1×` (`t_ev`) | `taker 2×` (`t_ev`) | `<=2024 / >=2025` (maker) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`h = 1 d`** | `180` (`96`) | `+3,55 ¢` | `+0,51` | **`-0,39 ¢`** | `+2,55 ¢` (`-0,18`) | `+1,55 ¢` (`-0,86`) | `+5,23 / +3,02 ¢` |
+| **`h = 3 d`** | `178` (`94`) | `+4,08 ¢` | `+0,53` | **`-0,78 ¢`** | `+3,08 ¢` (`+0,14`) | `+2,08 ¢` (`-0,26`) | `+3,69 / +4,21 ¢` |
+
+### 5.4 Veredicto Frente 1B: **`NO_REPETIR` FLB ni shocks diarios en Polymarket (`top-600` y `tier mediano`)**
+- En **`1 052` mercados resueltos** (`top-600` + `454` medianos), el **FLB no existe ni como *maker* `0 ¢`** — vender *longshots* (`<= 0,15`) pierde de forma repetida (`H=3d` `-6,72 %, t=-2,35`).
+- En shocks `24 h` medianos, el promedio por operación sube (`+3,55 / +4,08 ¢`), pero **no sobrevive ni clusterización por evento ni `ex3`** (`t_ev_maker = +0,51 / +0,53`, `ex3 < 0`).
+- **Único ángulo remanente en Frente 1:** **Kalshi no-MVE (`3–9 ¢` spread)** o **arbitraje en vivo *cross-venue* (`Polymarket` vs `Kalshi` vs CME)**, con colector de libros en tiempo real.

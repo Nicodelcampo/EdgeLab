@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-01",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Registrados 4 frentes nuevos y cerrado E0 DESC A5 Polymarket/Kalshi top-600 (NO_REPETIR FLB/shocks taker; spreads medidos 1c PM / 3c Kalshi)",
-  "sigue": "Frente 1B: tier mediano Polymarket (-) + maker / Kalshi no-MVE (3-9c); Frente 2: Cripto multi-venue + maker 0 bps",
-  "tras_factor": "F-E0-PREDICCION-POLYMARKET-DESC"
+  "que": "Cerrado Frente 1B Polymarket mid-tier (NO_REPETIR FLB/shocks) y descubierto Frente 2A HL vs Binance funding arb (PISTA_VIVA, t_day +8,3..+10,5 en DESC)",
+  "sigue": "Frente 2B: auditar pata real mark_HL-mark_BN + ROE margen 2x-3x + 60-100 perps + Lighter/Bybit antes de PREREGISTRO_REP; paralelo: M2_WMR manual 16:00:30-16:01:00 UK",
+  "tras_factor": "F-E0-CRIPTO-HL-BINANCE-FUNDING-DESC"
  },
  "mejoras": [
   {
@@ -350,6 +350,10 @@
   {
    "fecha": "2027-01-01",
    "que": "Polymarket Data API v2 (/v2/prices-history) y spreads reales PM/Kalshi verificados y registrados en hechos_mercado.json"
+  },
+  {
+   "fecha": "2027-01-01",
+   "que": "Validado ranking de infraestructura (Frente 2 Cripto 10/10) y pipeline publico Hyperliquid+Binance 25 perps sin Colab"
   }
  ],
  "carpetas_de_lectura": [
