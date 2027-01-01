@@ -103,14 +103,15 @@
   "WMR_1600UK EOM (REP y HOLDOUT A5, 2018-2026-09)",
   "M2_WMR_DAILY_PREFIX (REP A5, 16:01->16:06 UK)",
   "M2_WMR_DAILY_PREFIX (HOLDOUT A5, 16:01->16:06 UK)",
-  "S2I_NEON_CRIPTO_4H8H (REP)"
+  "S2I_NEON_CRIPTO_4H8H (REP)",
+  "S2I_NEON_CRIPTO_4H8H (HOLDOUT)"
  ],
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrados EURGBP DESC (NO_REPETIR por latencia +1/+2s y widening 3,65bp) y S2I Cripto 4H/8H REP (paridad DESC 0,000; 3/4 criterios, ret 53-54%, 4/5 anos +, APTA=True HyroTrader 10/20bps, p_plac=0,168/0,218). Scherman S3+S1 aborto por paridad S1 antes de leer REP (REP sigue virgen)",
-  "sigue": "Decidir con Nico si abrir HOLDOUT unico A5 de S2I_NEON_CRIPTO (foco FCARRY_42_K4H10_8H); alinear XAUUSD_m1_jforex y BB30 de S1 para correr REP ya autorizado de Scherman; auditoria manual en vivo de M2_WMR_DAILY_PREFIX",
-  "tras_factor": "F-SCHERMAN-S3-S1-PARIDAD-ABORT"
+  "que": "Cerrado HOLDOUT unico A5 de S2I_NEON_CRIPTO (FCARRY 3/4 criterios: Sh10=+0,748, Sh20=+0,508, 4/5+, ex24=+0,201, p_plac=0,376, APTA HyroTrader 10/20bps; TRIPLE cae a +0,560 2/5+). Scherman REP sigue virgen (VXD de cboe-vol-11 arranca 2009-09-18 vs 2006)",
+  "sigue": "Cambiar VXD a cboe_volatility_daily.parquet (2006+) y alinear S1 XAUUSD antes de reintentar REP autorizado de Scherman; auditoria manual en vivo de M2_WMR_DAILY_PREFIX; opcional chequeo 1H_EXT de FCARRY_42_K4H10_8H",
+  "tras_factor": "F-S2I-NEON-CRIPTO-HYRO-4H8H-HOLDOUT"
  },
  "mejoras": [
   {
@@ -328,6 +329,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Compuerta de paridad DESC antes de abrir REP salvo la lectura de Scherman S1 y verifico 0,000 exactitud en S2I Cripto; auditoria de latencia +1/+2s cerro limpio el falso edge de EURGBP"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Trampa VXD 2009-09-18 registrada en hechos_mercado.json; compuerta de paridad DESC volvio a proteger REP de Scherman antes de leer un solo dia"
   }
  ],
  "carpetas_de_lectura": [

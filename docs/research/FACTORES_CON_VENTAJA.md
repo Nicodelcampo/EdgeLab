@@ -1695,7 +1695,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (145)
+## EN_SEGUIMIENTO (146)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1729,6 +1729,11 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Bybit PIT 4H (221 perpetuos, 2022-2026-09, REP A5)
   - Siguiente: REP gastado (no re-optimizar). Evaluar con Nico si autorizar lectura unica de HOLDOUT A5 (foco FCARRY_42_K4H10_8H) para resolver la potencia de 299d, o mantener en seguimiento
   - Evidencia: `docs/research/s2i_neon_cripto/PREREGISTRO_REP.md`, `docs/research/s2i_neon_cripto/RESULTADO_REP.md`, `docs/research/s2i_neon_cripto/RESULTADO_REP.json`
+- **Lectura unica congelada HOLDOUT A5 de B_BYB_COMBO_FCARRY_42_K4H10_8H y B_BYB_COMBO_TRIPLE_42_K4H10_8H (paridad DESC exacta diff=0,000)** (`F-S2I-NEON-CRIPTO-HYRO-4H8H-HOLDOUT`, 2026-12-31, Antigravity)
+  - Efecto: HOLDOUT A5 (454d, 2022-2026-09, 0 HOLDOUT_SELLADO, delist=2): NO_CONFIRMA_HOLDOUT estricto por p_plac<=0,05. FCARRY cumple 3/4 criterios (Sh10=+0,748, Sh20=+0,508, 4/5 anos +, ret10 +18,88%, ex24=+0,201, p_plac=0,3762 p95=1,862; HyroTrader 10bps APTA=True P12=0,665 Net12=+$4.892 vs 0-alpha +$2.722; 20bps P12=0,634 Net12=+$4.185 vs +$2.774). TRIPLE cae a Sh10=+0,560, Sh20=+0,313, 2/5+, ex24=-0,453, p_plac=0,5248. Trayectoria FCARRY DESC->REP->HOLDOUT: Sh10 +1,557->+0,822->+0,748 (4/5+ en ambos OOS)
+  - Dónde: Bybit PIT 4H (221 perpetuos, 2022-2026-09, HOLDOUT A5)
+  - Siguiente: REP y HOLDOUT gastados (no re-optimizar ni repetir TRIPLE). Mantener FCARRY en seguimiento con expectativa realista Sh20~0,50; si se prueba HyroTrader, validar antes 1H_EXT y usar tamano minimo
+  - Evidencia: `docs/research/s2i_neon_cripto/PREREGISTRO_HOLDOUT.md`, `docs/research/s2i_neon_cripto/RESULTADO_HOLDOUT.md`, `docs/research/s2i_neon_cripto/RESULTADO_HOLDOUT.json`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC

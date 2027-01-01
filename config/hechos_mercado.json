@@ -124,6 +124,12 @@
       "nota": "El índice público CBOE SKEW tiene correlación -0,106 con SPY_SKEW25 de la cadena real de opciones; 11/11 proxies CBOE colapsan en 2022+.",
       "fuente": "docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md",
       "tags": ["skew", "cboe", "spy", "opciones", "vix"]
+    },
+    {
+      "id": "VXD_GVZ_FECHA_INICIO_CBOE11",
+      "nota": "`edgelab-cboe-vol-11-diario-20261228` arranca VXD y GVZ recién el 2009-09-18; para 2006+ de VXD/VIX/VXN/RVX usar `cboe_volatility_daily.parquet` de `edgelab-nt8-m1-futuros`.",
+      "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
+      "tags": ["vxd", "gvz", "cboe", "scherman", "s1"]
     }
   ],
   "pistas_listas_para_decision": [
@@ -136,22 +142,22 @@
     },
     {
       "id": "F-S2I-NEON-CRIPTO-HYRO-4H8H",
-      "estado_rep": "REP_NO_CONFIRMA_3_DE_4",
-      "resumen": "REP leído (299d, paridad DESC 0,000): TRIPLE Sh10=+0,74/Sh20=+0,54 (ret 54%, 4/5+, ex24=+1,73, p_plac=0,218); FCARRY Sh10=+0,82/Sh20=+0,61 (ret 53%, 4/5+, ex24=+1,29, p_plac=0,168). Ambos APTA=True en HyroTrader 10/20 bps (proxy 4H). HOLDOUT virgen: decide Nico si abrirlo.",
-      "fuente": "docs/research/s2i_neon_cripto/RESULTADO_REP.md",
+      "estado_rep": "HOLDOUT_LEIDO_NO_CONFIRMA_3_DE_4",
+      "resumen": "DESC/REP/HOLDOUT leídos (1.695d, 0 HOLDOUT_SELLADO): FCARRY Sh10=+1,56->+0,82->+0,75 (Sh20 +0,51, 4/5+, ex24=+0,20, p_plac=0,376, APTA HyroTrader 10/20bps +$2.170/+$1.411 alpha). TRIPLE cae a +0,56 (2/5+, ex24=-0,45). No confirmado estadísticamente; FCARRY queda EN_SEGUIMIENTO con expectativa real Sh20~0,50.",
+      "fuente": "docs/research/s2i_neon_cripto/RESULTADO_HOLDOUT.md",
       "tags": ["cripto", "bybit", "hyrotrader", "4h", "8h"]
     },
     {
       "id": "F-SCHERMAN-S3-GLOBAL-INDICES",
       "estado_rep": "REP_VIRGEN",
-      "resumen": "9/10 índices globales no vistos positivos; REP aún NO leído (abortó por paridad S1 en colab_scherman_rep.py). Listo para reintentar tras alinear fuente XAUUSD/VXD de S1.",
+      "resumen": "9/10 índices globales no vistos positivos; REP aún NO leído (abortó por paridad S1: VXD de cboe-vol-11 arranca 2009-09-18 vs 2006 en cboe_volatility_daily.parquet).",
       "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
       "tags": ["scherman", "s3", "indices", "swing"]
     },
     {
       "id": "F-SCHERMAN-S1-OUT-OF-ASSET",
       "estado_rep": "REP_VIRGEN",
-      "resumen": "8/8 pares no vistos positivos (YM+VXD, XAUUSD+GVZ); REP aún NO leído (compuerta de paridad frenó por YM 66 vs 78 y XAU 36 vs 71). Revisar rango de XAUUSD_m1 y ddof/lag CBOE antes de reintentar REP.",
+      "resumen": "8/8 pares no vistos positivos (YM+VXD, XAUUSD+GVZ); REP aún NO leído (usar cboe_volatility_daily.parquet 2006+ para VXD y alinear XAUUSD_m1_jforex antes de reintentar).",
       "fuente": "docs/research/scherman_out_of_asset_y_skew_20261230/EXPLORACION.md",
       "tags": ["scherman", "s1", "xauusd", "gvz", "vxd", "swing"]
     },
