@@ -1,0 +1,10 @@
+# Tanda 50 · plan DESC
+
+Mecanismo: transferencia del fixing japonés a GBPJPY con EURGBP como control sin yen. Concentración del retorno EURJPY por segundo. Segundo mecanismo, reversión de la primera descarga de órdenes de Londres en EURGBP y GBPJPY si el desplazamiento del minuto 08:00 a 08:01 local supera dos spreads y al menos dos pips. Marca de señal a 08:00:59, entrada desde 08:01. Sin triangular de rezagos ni confirmación tardía de yen.
+Placebo: mismo PUT a 00:55 UTC en no pagos y par sin yen. Londres señal contraria de continuación en los mismos eventos y reversión a 09:01 local como control de horario. Duraciones fijas 5, 30, 300 s en cada caso. Dos hipótesis, seis duraciones por par, K=12 señales nuevas de los dos pares. EURJPY y USDJPY sólo anatomía del efecto conocido. Describir segundos 1 a 30, sin elegir un máximo.
+Presupuesto_friccion: pago supuesto del 90%, acierto de equilibrio 52,63%, margen deseado 4 puntos, escenario bid/ask y medio pip adicional, empates y falta de cotización en 5 s pierden. Demoras 1, 2, 3, 6 s con peso uniforme.
+E0_previo: 49 EURJPY ticks +7,62% con puntas a 300 s y −3,01% en peor demora. Probar con y sin filtro de spread inicial menor o igual a 1 pip medido un segundo antes del fixing. Comparar mismos días de 48 desde 2023. Sólo DESC. En crudo descomponer el cambio de 49 por OVX previo, inventario semanal y señal del último empalme disponible. No optimizar umbrales.
+
+Antes de calcular CL: usar inventario EIA WCESTUS1, rezago 10 días, variación de cuatro semanas. OVX anterior y curva F1−F2 EIA rezagada un día, antigüedad máxima 5 días. Futuros EIA terminan 05/04/2024. Desglosar por inventario en descenso, OVX sobre 30 y backwardation, sin imputar la curva después del corte. Usar el empalme del SDK sólo como contraste. Las series históricas externas son revisables.
+
+Seguimiento posterior al ver la divergencia de GBPJPY a 30 s: añadir 5 y 30 s a USDJPY y EURJPY en las mismas fechas. Medir resultados al medio y a 0,5 pip, cortes anuales por par y margen en las cuatro demoras. Probar demora hasta 30 s para 30 y 300 sin elegir un segundo. Guardar base y controles.

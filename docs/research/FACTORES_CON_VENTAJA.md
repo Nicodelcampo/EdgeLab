@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (168)
+## PISTA_VIVA (169)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,6 +49,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC tanda 49
   - Siguiente: No duplicar exposición. Observar ejecución real en demo.
   - Evidencia: `docs/research/tokio_cl_49/EXPLORACION.md`, `docs/research/tokio_cl_49/FX49.csv`
+- **Fixing en ticks GBPJPY 30 s y spread previo de USDJPY a 300 s** (`F-YEN50`, 2027-01-01, codex)
+  - Efecto: GBPJPY 143 pagos +17,59% a medio pip, −26,26% cruzando puntas. USDJPY spread hasta un pip +18,75% en 136 fechas con puntas.
+  - Dónde: DESC tanda 50
+  - Siguiente: Verificar en demo, no asumir liquidación ni payout.
+  - Evidencia: `docs/research/forex_50/EXPLORACION.md`, `docs/research/forex_50/MARGEN50.csv`
 - **Neutralización de largos swing por ruptura previa en MNQ** (`F-SWING-RUPTURA-NETA-39`, 2026-12-31, humano)
   - Efecto: DESC 2020+, 427 entradas con cuatro plazas, +12642 USD. Caída M1 de espera 3879 a 3235. Placebo de las peores diez fechas no concluyente.
   - Dónde: Canastas 37 y 38
@@ -2545,7 +2550,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (442)
+## NO_REPETIR (444)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2569,6 +2574,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: IWM/SPY/QQQ_options.parquet (LambdaClass) -> RTY/ES/NQ_M1_nonadj_utc.parquet (SOLO DESC A5)
   - Siguiente: No gastar REP ni repetir PCR30/SKEW25/IV_RATIO/GEX_NEG de opciones EOD como senal intradia standalone en RTY/ES/NQ. Enfocar en ejecucion real M2_WMR_DAILY_PREFIX o auditoria de brecha backtest-to-live / FCARRY HyroTrader
   - Evidencia: `docs/evidencia/fuentes_factores.csv`
+- **CL contexto de OVX inventario y curva** (`F-CL50`, 2027-01-01, codex)
+  - Efecto: OVX alto +20,89 en 49 fechas recientes y −3,93 antes. Inventario plano o en baja pierde sin las cinco mejores.
+  - Dónde: DESC tanda 50
+  - Siguiente: No atribuir el cambio a estos cortes.
+  - Evidencia: `docs/research/forex_50/EXPLORACION.md`, `docs/research/forex_50/CL50.csv`
+- **Reversión primera descarga GBPJPY EURGBP 08:01 Londres** (`F-LDN50`, 2027-01-01, codex)
+  - Efecto: Negativa al medio a 5, 30 y 300 s en ambos pares a pago 90%.
+  - Dónde: DESC tanda 50
+  - Siguiente: No repetir estos umbrales.
+  - Evidencia: `docs/research/forex_50/EXPLORACION.md`, `docs/research/forex_50/FX50.csv`
 - **Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55** (`F-ORO-TOPE-42`, 2026-12-31, codex)
   - Efecto: Cuatro fechas con cinco contratos netos frente al tope de cuatro, tanto con ORB como sin ORB.
   - Dónde: Base 37 original con ORO_MADRUGADA
