@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (145)
+## PISTA_VIVA (146)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -49,6 +49,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: USDJPY, EURUSD, EURGBP, GBPJPY, GBPUSD ticks Dukascopy A5 HOLDOUT (<2026-09-30T22:00:00Z)
   - Siguiente: Auditar en vivo 10-20 sesiones a 16:00:30-16:01:00 UK en Quotex/Pocket Option/IQ Option Binary (tie=refund, foco EURUSD/USDJPY/EURGBP) verificando payout >=80% real FX y alineacion de feed vs Dukascopy; stake <=1%, sin martingala
   - Evidencia: `docs/research/binarias_flujos_alta_frecuencia_20261231/PREREGISTRO_HOLDOUT.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.md`, `docs/research/binarias_flujos_alta_frecuencia_20261231/RESULTADO_HOLDOUT.json`
+- **Diagnostico E0 al segundo del lag triangular FX (EURJPY, GBPJPY, EURGBP vs sinteticos exact_1s y ffill_15s) + medicion auxiliar de spreads reales bid/ask 2023-2026-09** (`F-E0-LAG-TRIANGULAR-TICKS-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (25/25 meses 2023-03..2026-07, 08:00-17:00 UK excl. WMR): spot FX pierde en los 3 triangulos (-0,295 a -2,546 pb). EURJPY y GBPJPY mueren en binarias (p99 pen025 -30,22%/-26,76%; >1,5 bp -34,87%/-24,36%). Unica pista viva: EURGBP |b(t)|>1,5 bp exact_1s (n=255, 173d, |b0|=2,10 pb, spr0=3,65 pb): +5s rev +0,908 pb (WR 67,69%, EV80 +22,71%, pen025 +10,04%, t=+3,69); +60s rev +1,024 pb (WR 69,36%, EV80 +26,13%, pen025 +17,96%, t=+3,62) vs placebo (+0,002 pb, EV80 -10,29%, pen025 -29,26%); ffill_15s replica (+23,78%/+13,28%). Spreads reales 08:00-17:00 UK: GBPJPY 0,984 pb (08UTC 1,056, 00UTC 1,280), EURJPY 0,625 pb (08UTC 0,696, 00UTC 0,836), EURGBP 0,914 pb (08UTC 1,047, 00UTC 1,225)
+  - Dónde: EURUSD/GBPUSD/USDJPY ticks Dukascopy + EURJPY/GBPJPY/EURGBP s1 (SOLO DESC 2023-2026-09)
+  - Siguiente: No repetir EURJPY/GBPJPY ni spot FX. Para EURGBP |b|>1,5 bp: chequear ea/la (2023-24 vs 2025-26), latencia +1/+2s y si coincide con noticias o picos de spread no operables en brokers reales antes de considerar REP
+  - Evidencia: `docs/research/e0_lag_triangular_ticks_desc_20261231/IDEAS.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/EXPLORACION.md`, `docs/research/e0_lag_triangular_ticks_desc_20261231/E0_RESULTADOS.json`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -735,7 +740,7 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Siguiente: Réplica dirigida: una sola hipótesis (el veto mejora el bruto en continuación) en familias de continuación NO usadas en el atlas y en datos posteriores a la réplica del atlas; K mayor que 13. Si el bruto no mejora, pasa a NO_REPETIR.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## PALANCA_DE_DISENO (174)
+## PALANCA_DE_DISENO (175)
 
 _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercado)._
 
@@ -774,6 +779,11 @@ _Lección confirmada que se aplica al DISEÑAR reglas (no es un filtro de mercad
   - Dónde: config/propfirms/cuentas_saldo_fijo.json + docs/estrategias/*.csv.gz DESC A5
   - Siguiente: Evaluar si conviene desplegar PROP_B2_LIMPIA en Axi Select considerando capital propio espejo de $1K-$2K, Edge Score >=60/70 y spreads reales CFD
   - Evidencia: `docs/research/pistas_nico66fx_experimentos_20261231/EXPLORACION.md`, `docs/research/pistas_nico66fx_experimentos_20261231/RESULTADOS_T1_T3_LOCAL.json`
+- **Compuerta pre-corrida y almacen componible de hechos de mercado (`tools/indagar_previo.py` v2 + `config/hechos_mercado.json`) conectado a AGENTS.md/CLAUDE.md/GEMINI.md** (`F-COMPUERTA-INDAGACION-Y-HECHOS`, 2026-12-31, Antigravity)
+  - Efecto: Ensambla en un comando (`brief --md/--json`) spreads reales, mecanismos fisicos, trampas de datos, FACTORES.jsonl (normalizado sin tildes/barras y rankeado), datasets locales, kaggle_catalog.json y lecturas_gastadas. Provee `presupuesto`, `verificar-hechos`, `registrar-hecho` (atomico), `nuevo-e0` y `auditar --estricto` (frena K>12 sin E0 previo). En su primera corrida freno inmediatamente dos estudios redundantes: B2 (`F-AREAS-LUXIMB-ADAPTADAS` NO_REPETIR) y C (`F-FX-DN-EURJPY-GBPJPY-REP` ya leido)
+  - Dónde: tools/indagar_previo.py, config/hechos_mercado.json, tests/test_indagar_previo.py, config/instrucciones_agentes.md
+  - Siguiente: Ejecutar `python tools/indagar_previo.py brief <tema>` antes de cada estudio nuevo y registrar todo hecho cuantitativo reutilizable con `registrar-hecho`
+  - Evidencia: `tools/indagar_previo.py`, `config/hechos_mercado.json`, `tests/test_indagar_previo.py`
 - **Los flujos diarios que se publican después del cierre acompañan al precio del mismo día y no dejan nada al siguiente** (`F-FLUJO-PUBLICADO-LLEGA-TARDE`, 2026-12-30, exploración 2026-12-30)
   - Efecto: GLD: con el dato del mismo día el oro va a favor +0,079 rangos (t 7,1, no operable); al día siguiente -0,012. Las compras de la Fed en índices tampoco pagaron
   - Dónde: GC con GLD, DESC
@@ -2405,7 +2415,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (433)
+## NO_REPETIR (434)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2484,6 +2494,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 10 pares FX G7 + EURCHF + XAUUSD M1 Dukascopy bid/ask + calendario_usd_tier1.csv (SOLO DESC <2026-10)
   - Siguiente: No repetir barridos M1 en relojes ECB/LBMA ni macro 08:30/10:00/FOMC; mantener foco en auditoria manual en vivo de M2_WMR_DAILY_PREFIX. Unica idea binaria restante sin probar: lag triangular en ticks sincronizados (opcional tras descarga AUDJPY)
   - Evidencia: `docs/research/binarias_relojes_y_macro_desc_20261231/IDEAS.md`, `docs/research/binarias_relojes_y_macro_desc_20261231/EXPLORACION.md`, `docs/research/binarias_relojes_y_macro_desc_20261231/RESULTADOS.json`
+- **Diagnostico E0 de salida anticipada en 15:30 NY (costo marginal 0) para posiciones abiertas de ORB_NQ y RUPTURA_PREVIA cuando el dia va fuerte en contra (flujo obligado LETF 15:30->15:55 NY)** (`F-E0-LETF-SALIDA-PROPS-NO`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (2010-2026-09, paridad exacta 0,0 pts en 265 ORB_NQ y 80 RUPTURA_PREVIA salidas 15:55): fisicamente el empuje 15:30->15:55 existe (NQ >=1,5%: +4,28 pb t=+1,79; ES >=1,5%: +3,89 pb vs placebo 14:00 +2,00/+4,26 pb), pero 337/353 (95,5%) operaciones abiertas a 15:30 ya estan alineadas con ret_day. Solo 16 en contra (3 con |ret_day|>=0,50%). Cortar todas a 15:30 pierde -10,02 R (ORB_NQ -0,0044 R/op; RUPTURA_PREVIA -0,1036 R/op, -8,39 R)
+  - Dónde: NQ/ES M1 NT8 + docs/estrategias/ORB_NQ.csv.gz y RUPTURA_PREVIA.csv.gz (SOLO DESC <2026-10)
+  - Siguiente: No cortar ORB_NQ ni RUPTURA_PREVIA a las 15:30 NY; mantener cierre 15:55 NY
+  - Evidencia: `docs/research/e0_letf_salida_props_desc_20261231/IDEAS.md`, `docs/research/e0_letf_salida_props_desc_20261231/EXPLORACION.md`, `docs/research/e0_letf_salida_props_desc_20261231/E0_RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

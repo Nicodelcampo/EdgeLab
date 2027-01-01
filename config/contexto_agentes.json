@@ -107,9 +107,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cerrados dos barridos DESC A5 en Colab: bonos ZN/ZB stop ancho (0/84 NO_REPETIR) y binarias relojes/macro (0/96 NO_REPETIR)",
-  "sigue": "Auditoria manual en vivo de M2_WMR_DAILY_PREFIX (16:01->16:06 UK, foco EURUSD/USDJPY/EURGBP); opcional lag triangular en ticks tras descarga AUDJPY; seguir buscando familias ortogonales para props",
-  "tras_factor": "F-BINARIAS-RELOJES-Y-MACRO-DESC"
+  "que": "Compuerta v2 de indagacion (\tools/indagar_previo.py + config/hechos_mercado.json) integrada en AGENTS/CLAUDE/GEMINI; cerrados E0 B1 (LETF salida: NO_REPETIR) y E0 D (lag triangular: EURGBP |b|>1,5bp +60s PISTA_VIVA con cautela de spread 3,65bp; EURJPY/GBPJPY/spot NO_REPETIR)",
+  "sigue": "Auditar EURGBP |b|>1,5bp (ea/la, latencia +1/+2s, noticias) y auditoria manual en vivo de M2_WMR_DAILY_PREFIX; decidir con Nico si abrir REP en S2I Cripto 4H/8H o Scherman S3/S1",
+  "tras_factor": "F-COMPUERTA-INDAGACION-Y-HECHOS"
  },
  "mejoras": [
   {
@@ -319,6 +319,10 @@
   {
    "fecha": "2026-12-31",
    "que": "M2_WMR_DAILY_PREFIX queda como unica estrategia binaria HF confirmada en FX real; descartados ECB/LBMA/macro 08:30-10:00-FOMC y bonos ZN/ZB intradia M1 (bruto +0,06-0,07 R no cubre costo canonico)"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "Mecanismo componible v2 (\brief, presupuesto, \nuevo-e0, \u0007uditar, \registrar-hecho, \u000berificar-hechos) con hechos cuantitativos verificados; en su primer uso freno dos estudios redundantes (B2 y C)"
   }
  ],
  "carpetas_de_lectura": [
