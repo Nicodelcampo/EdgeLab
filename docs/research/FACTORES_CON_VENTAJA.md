@@ -2505,10 +2505,20 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (434)
+## NO_REPETIR (436)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **CL primera ruptura M1 del rango 09:30 a 09:59 NY en inicio de mes** (`F-CL47`, 2027-01-01, codex)
+  - Efecto: 61 pares recientes −3,01 USD netos a 120 min. Ninguna salida cubre costos en 56 fechas comunes.
+  - Dónde: DESC tanda 47
+  - Siguiente: No optimizar duración de esta entrada.
+  - Evidencia: `docs/research/tokio_cl_47/EXPLORACION.md`, `docs/research/tokio_cl_47/CL47.csv`
+- **Filtros de subida, spread y últimos 60 controles para Tokio** (`F-TOKIO47`, 2027-01-01, codex)
+  - Efecto: En 2020–22 puntas −7,08% pese al diferencial mensual +27,37 pp. Los filtros no rescatan el período.
+  - Dónde: DESC tanda 47
+  - Siguiente: Mantener la pregunta base para demo, sin estos filtros.
+  - Evidencia: `docs/research/tokio_cl_47/EXPLORACION.md`, `docs/research/tokio_cl_47/FX47.csv`
 - **Base 37 con oro hasta 16:30 sin reservar entradas de índices de 15:55** (`F-ORO-TOPE-42`, 2026-12-31, codex)
   - Efecto: Cuatro fechas con cinco contratos netos frente al tope de cuatro, tanto con ORB como sin ORB.
   - Dónde: Base 37 original con ORO_MADRUGADA
