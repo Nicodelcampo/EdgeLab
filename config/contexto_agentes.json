@@ -107,9 +107,9 @@
  "en_curso": {
   "fecha": "2026-12-31",
   "rama": "gemini/ticks-forex-y-binarias-20261230",
-  "que": "Cierre DESC de 2 frentes nuevos: Props ortogonales (0/67, pista observacional de continuacion en ZN/ZB) y Binarias alto payout sin WMR (0/30, B2 macro horario pendiente); HD_FX_TICKS_AUDJPY.java lista sin BOM",
-  "sigue": "Pre-registro DESC de continuacion ZN/ZB con stop ancho >=1,25 ATR20, B2 noticias via edgelab.noticias y ECB 14:15 CET pre-fix >p75; auditoria en vivo 16:01->16:06 UK de M2_WMR_DAILY_PREFIX",
-  "tras_factor": "F-BINARIAS-ALTO-PAYOUT-DESC"
+  "que": "Cerrados dos barridos DESC A5 en Colab: bonos ZN/ZB stop ancho (0/84 NO_REPETIR) y binarias relojes/macro (0/96 NO_REPETIR)",
+  "sigue": "Auditoria manual en vivo de M2_WMR_DAILY_PREFIX (16:01->16:06 UK, foco EURUSD/USDJPY/EURGBP); opcional lag triangular en ticks tras descarga AUDJPY; seguir buscando familias ortogonales para props",
+  "tras_factor": "F-BINARIAS-RELOJES-Y-MACRO-DESC"
  },
  "mejoras": [
   {
@@ -315,6 +315,10 @@
   {
    "fecha": "2026-12-31",
    "que": "Dos estudios DESC completos (11 mercados CME/FX/DAX + 10 pares G7 binarias en ventana real de alto payout) y HD_FX_TICKS_AUDJPY.java lista para JForex"
+  },
+  {
+   "fecha": "2026-12-31",
+   "que": "M2_WMR_DAILY_PREFIX queda como unica estrategia binaria HF confirmada en FX real; descartados ECB/LBMA/macro 08:30-10:00-FOMC y bonos ZN/ZB intradia M1 (bruto +0,06-0,07 R no cubre costo canonico)"
   }
  ],
  "carpetas_de_lectura": [

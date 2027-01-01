@@ -2405,7 +2405,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (431)
+## NO_REPETIR (433)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2474,6 +2474,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 10 pares G7 FX M1 Dukascopy bid/ask (SOLO DESC <2026-10)
   - Siguiente: No repetir B1/B3/B4a/B4b en solape. Estrategias de binarias aun sin probar: B2 noticias 08:30/10:00 NY via edgelab.noticias, ECB 14:15 CET condicionado a pre-fix >p75, FOMC 14:05 NY, LBMA Gold fix pre-fix >p75 y lag triangular en ticks
   - Evidencia: `docs/research/binarias_ventana_alto_payout_desc_20261231/IDEAS.md`, `docs/research/binarias_ventana_alto_payout_desc_20261231/EXPLORACION.md`, `docs/research/binarias_ventana_alto_payout_desc_20261231/RESULTADOS.json`
+- **Continuacion matinal en bonos del Tesoro ZN/ZB (W1 08:00-09:45, W2 08:25-09:00, W3 08:25-09:45 NY -> 15:00 NY) con stop ancho 1,25-2,00 ATR20 y NO_SL, filtros ALL/MACRO_0830/DIV_ES** (`F-BONOS-CONT-STOP-ANCHO-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-09-30T22Z, cero REP/HOLDOUT, max_null 10k perms K=84 D=1.409 q95=2,643 q99=3,221): 0/84 sobrevivientes. Ampliar SL bajo fric_R a 0,048-0,080 y la continuacion bruta en ZN si es real (W3 ALL NOSL +0,0662 R t_gr=+3,56 vs WEAK +0,0032, PLC 11:30 +0,0022, FADE -0,0662; DIVES SL125 +0,0613 R t_gr=+3,39), pero todas las celdas dan neto negativo (mejor ZN_W3_CONT_DIVES_SL125 -0,0212 R t=-1,18, adv -0,0734, ea/la +0,0042/-0,0652, yr+=10/21; BASKET -0,0305 R t=-1,72) y empeoran en 2018-2026. Ortogonalidad confirmada (|corr_all|<=0,026 vs PROP_B2_LIMPIA)
+  - Dónde: ZN (2006-2026-09), ZB (2011-2026-09) y ES M1 NT8 + calendario_usd_tier1.csv (SOLO DESC <2026-10)
+  - Siguiente: No repetir continuacion ni fade intradia M1 en ZN/ZB con costos canonicos; el edge bruto (+0,06-0,07 R) es menor que el costo fijo (~0,10 R por ATR20) y decayo en 2018-2026
+  - Evidencia: `docs/research/bonos_continuacion_stop_ancho_desc_20261231/IDEAS.md`, `docs/research/bonos_continuacion_stop_ancho_desc_20261231/EXPLORACION.md`, `docs/research/bonos_continuacion_stop_ancho_desc_20261231/RESULTADOS.json`, `docs/research/bonos_continuacion_stop_ancho_desc_20261231/ORTOGONALIDAD_Y_PROP.json`
+- **Cuatro familias de relojes institucionales y macro para binarias 5m/15m en ventana real de alto payout: M1_US_MACRO_POST_SPIKE (08:30/10:00 NY exactos), M2_ECB_1415CET_PREFIX, M3_FOMC_POST_STATEMENT (t0+5m y t0+35m) y M4_LBMA_GOLD_FIX_PREFIX (10:30/15:00 UK)** (`F-BINARIAS-RELOJES-Y-MACRO-DESC`, 2026-12-31, Antigravity)
+  - Efecto: DESC A5 (<2026-09-30T22Z, cero REP/HOLDOUT, max_null 10k perms EV80 K=96 D=1.377 q95=3,35 q99=3,85): 0/96 sobrevivientes. M1_0830_L2_FADE_H15_MAJ4 +4,14% EV80 (pen +1,34%, t=+1,01, ea/la +8,73/-0,27) decae en 2022-2026; M1_1000 sin edge (+1,67% pen -1,67% en XAUUSD). M2_ECB descartada (-5,20% a -14,66% EV80, t=-3,08 a -5,42, peor que placebo 12:15 CET -3,54%). M3_FOMC sin potencia (n=41-47 dias; PC FADE H5 XAUUSD +18,54% t=+1,37 ea/la +37,14/-1,00; ALL10 +6,31% t=+0,74). M4_LBMA descartada (1030 H15 +2,60% pen -1,00%, resto -5,18% a -22,60%). M2_WMR_DAILY_PREFIX (16:01->16:06 UK) queda como unica estrategia binaria de alta frecuencia confirmada
+  - Dónde: 10 pares FX G7 + EURCHF + XAUUSD M1 Dukascopy bid/ask + calendario_usd_tier1.csv (SOLO DESC <2026-10)
+  - Siguiente: No repetir barridos M1 en relojes ECB/LBMA ni macro 08:30/10:00/FOMC; mantener foco en auditoria manual en vivo de M2_WMR_DAILY_PREFIX. Unica idea binaria restante sin probar: lag triangular en ticks sincronizados (opcional tras descarga AUDJPY)
+  - Evidencia: `docs/research/binarias_relojes_y_macro_desc_20261231/IDEAS.md`, `docs/research/binarias_relojes_y_macro_desc_20261231/EXPLORACION.md`, `docs/research/binarias_relojes_y_macro_desc_20261231/RESULTADOS.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
