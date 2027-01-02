@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (171)
+## PISTA_VIVA (173)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Funding HL Binance 8h ALL y S1** (`F-HL-BN-53`, 2027-01-02, codex)
+  - Efecto: round/last omite 30137 pagos, ALL suma M12 +15,36 bp, S1 +4,75
+  - Dónde: DESC tanda 53
+  - Siguiente: Revisar causalidad y libro antes de promover. Suspender confirmaciones previas.
+  - Evidencia: `docs/research/prediccion_53/EXPLORACION.md`
+- **Kalshi BTC15 contra favorito** (`F-BTC15-53`, 2027-01-02, codex)
+  - Efecto: +3,43 centavos netos EE 2,91. Divergen 11/249 con Poly
+  - Dónde: DESC tanda 53
+  - Siguiente: Medir con profundidad y nuevas fechas DESC
+  - Evidencia: `docs/research/prediccion_53/EXPLORACION.md`
 - **CL MCL ruptura inicio de mes y calendario** (`F-CL-INICIO-45`, 2027-01-01, codex)
   - Efecto: 16 reglas seleccionadas, media adversa desde 2023 +10,04 USD del 1 al 4, −5,48 del 26 al fin. 61 fechas iniciales con par.
   - Dónde: DESC, tanda 45

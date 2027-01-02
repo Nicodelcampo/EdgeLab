@@ -172,3 +172,15 @@ def carry_anual_venue(
         return 0.0
     raise ValueError(f"venue desconocido para carry_anual_venue: {venue!r}")
 
+
+
+def taker_kxbtc15m_centavos(precio: float) -> int:
+    """Estimación de comisión por una orden inmediata de un contrato, en centavos."""
+    from decimal import Decimal, ROUND_CEILING
+
+    if not 0 < precio < 100:
+        raise ValueError("precio fuera del intervalo abierto (0, 100)")
+    cfg = tabla()["kalshi_kxbtc15m"]
+    p = Decimal(str(precio)) / 100
+    fee = Decimal(str(cfg["taker"])) * cfg["multiplicador"] * 100 * p * (1 - p)
+    return int(fee.to_integral_value(rounding=ROUND_CEILING))
