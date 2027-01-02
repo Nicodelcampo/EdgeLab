@@ -2250,7 +2250,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (419)
+## NO_REPETIR (423)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2294,6 +2294,26 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: BYMA, diario, capital propio
   - Siguiente: No probar más ordenamientos de precio en acciones locales; ventajas de menos de 1 % por mes no se distinguen
   - Evidencia: `docs/research/acciones_argentinas_20270102/EXPLORACION.md`, `docs/research/acciones_argentinas_20270102/MEDIDA.json`
+- **Comprar la acción argentina barata contra su ADR de Nueva York, o el CEDEAR barato contra la acción original, y salir cuando el desvío se cierra** (`F-ADR-CONTRA-LOCAL-ARGENTINA-NO-PAGA`, 2027-01-02, sesion)
+  - Efecto: Bruto +0,28 % (528 operaciones) y +0,26 % (204) contra 1,4 de costo, aun con cobertura perfecta. La mitad del desvío se cierra en la rueda siguiente; de la apertura al cierre +0,51 % (t 5,2). Tenerla 5, 10 o 20 ruedas: cero
+  - Dónde: 13 acciones y 84 CEDEAR, 2016-2026, DESC
+  - Siguiente: Sólo reabrir con costo menor a 0,4 % ida y vuelta o puntas en vivo dentro del día
+  - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
+- **Comprar en diciembre los fondos cerrados más caídos del año, o cada semana los más baratos contra sus pares** (`F-FONDOS-CERRADOS-DICIEMBRE-NO`, 2027-01-02, sesion)
+  - Efecto: Diciembre −0,38 % neto, 6 de 17 temporadas a favor, el azar la iguala 70 %. Todo el año: bruto +0,27 % real (azar 0 %), neto +0,07 (t 0,9), negativo con 0,4 de costo
+  - Dónde: 65 fondos cerrados de EE. UU., 2005-2026, DESC
+  - Siguiente: Sólo reabrir con el valor diario de la cartera de cada fondo
+  - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
+- **Pares de ADR brasileños: entrar a 2 desvíos y salir al volver** (`F-PARES-BRASIL-SE-APAGO`, 2027-01-02, sesion)
+  - Efecto: 524 operaciones, neto +0,83 % (t 0,7). Por tramo bruto +5,0 (2005-10), +0,6 (2011-18) y −0,9 (2019-26); misma empresa −0,28
+  - Dónde: 25 ADR de Brasil, 2005-2026, DESC
+  - Siguiente: No repetir en ADR; el efecto de los papers es anterior a 2011
+  - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
+- **Rotar bonos argentinos por ley o por curva sólo con el cociente a 1,5 o 2 desvíos** (`F-BONOS-AR-CON-BANDA-MUERTA-NO`, 2027-01-02, sesion)
+  - Efecto: 1,5 desvíos: bruto +0,32 %, neto −0,04 (378). 2 desvíos: neto +0,11 (t 0,9), todo del cepo; desde 2025-04 bruto 0,06 a 0,11 contra 0,36 de costo
+  - Dónde: GD35, GD38, GD41, AL35, AE38 y AL41, 2021-2026, DESC
+  - Siguiente: La versión diaria queda cerrada con y sin banda; sólo puntas en vivo o si vuelve el cepo
+  - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
@@ -4350,10 +4370,15 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Siguiente: No proponerlos como filtros de mercado ni citar la sección «Qué funcionó» del ciclo 2026-11-04 de APRENDIZAJES_ESPIRAL sin su corrección. Lo aprovechable está en F-STOP-GRANDE-FRENTE-A-FRICCION.
   - Evidencia: `docs/research/programa_r_20261103/contexto_bruto_neto/RESULTADO_BRUTO_NETO.md`
 
-## SIN_FACTOR (31)
+## SIN_FACTOR (32)
 
 _Campaña cerrada sin nada aprovechable (queda asentado que se miró)._
 
+- **Vender maíz, soja y trigo antes de la cosecha y comprarlos al cosechar** (`F-GRANOS-CALENDARIO-NO-CONCLUYE`, 2027-01-02, sesion)
+  - Efecto: 72 operaciones, neto +1,6 % (t 0,9); 15 de 26 años a favor; el azar la iguala 4 %. La venta mejora por tramo y la compra empeora: se contradicen
+  - Dónde: Futuros 2001-2015 y fondos CORN, SOYB y WEAT 2016-2026, DESC
+  - Siguiente: No pulir fechas: una temporada por año no alcanza para decidir
+  - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
 - **Banda de ruido pública en fondos de canasta; mineras de oro como la más separada del Nasdaq** (`F-TENDENCIA-DEL-DIA-ES-DE-LA-CANASTA`, 2026-12-29, amplitud_gigantes_20261229)
   - Efecto: 20 canastas: bruto +0,0133 rangos (t 4,3) contra 0,030 de costo. Mineras de oro +0,029 (t 4,0; azar de 20: 2,7), 16 de 19 años, relación con QQQ 0,02; al costo de hoy neto +0,012, Sharpe 0,5
   - Dónde: GDX y GDXJ, DESC 2009-2026

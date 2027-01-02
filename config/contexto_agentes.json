@@ -106,9 +106,9 @@
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Mercados menos eficientes: la rotación entre acciones argentinas no gana, ni antes del costo. Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
-  "sigue": "Robot de T+R+Z en el probador de MT5 (necesita la PC de Nico) y respuesta escrita de Lucid y FTMO.",
-  "tras_factor": "F-ACCIONES-ARGENTINAS-LAS-MAS-FUERTES-NO"
+  "que": "Seis ideas fuera del Nasdaq medidas (ADR y CEDEAR, granos, fondos cerrados, pares de Brasil, bonos con banda): ninguna paga. Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
+  "sigue": "Lo que sobra en plazas ineficientes es menor que su costo: buscar donde el costo sea bajo frente al movimiento, o puntas en vivo dentro del día. Robots, parados por Nico.",
+  "tras_factor": "F-BONOS-AR-CON-BANDA-MUERTA-NO"
  },
  "mejoras": [
   {
@@ -258,6 +258,10 @@
   {
    "fecha": "2027-01-02",
    "que": "Acciones argentinas desde 2001 con lector que arregla divisiones y días rotos; y lo cerrado el mismo día del resumen ya no se pierde del contexto de los agentes."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "sdk/desvio.py mide reglas de «se apartó y vuelve» con cierres y no deja operar en el mismo cierre que avisa; datos de CEDEAR, bonos, granos y fondos de EE. UU. quedan ubicados."
   }
  ],
  "carpetas_de_lectura": [
