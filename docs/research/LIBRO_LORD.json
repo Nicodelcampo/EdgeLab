@@ -4208,6 +4208,24 @@
    ],
    "gamma": "finita",
    "metodo": "LORD++"
+  },
+  "RUPTURA_NY_CRIPTO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "ruptura_ny_cripto_rep_holdout_20270102",
+     "p": 0.2437,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
   }
  },
  "corridas": {
@@ -7845,6 +7863,17 @@
    "familia": "ORO_REFUGIO_0301",
    "run_id": "oro_0301_rep_holdout_20261230",
    "reservada": true
+  },
+  "RUPTURA_NY_CRIPTO::ruptura_ny_cripto_rep_holdout_20270102": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.2437,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURA_NY_CRIPTO",
+   "run_id": "ruptura_ny_cripto_rep_holdout_20270102",
+   "reservada": true
   }
  },
  "reservas": {
@@ -8902,6 +8931,24 @@
     "t": 1,
     "familia": "ORO_REFUGIO_0301",
     "run_id": "oro_0301_rep_holdout_20261230",
+    "reservada": true
+   }
+  },
+  "RUPTURA_NY_CRIPTO::ruptura_ny_cripto_rep_holdout_20270102": {
+   "familia": "RUPTURA_NY_CRIPTO",
+   "reserva_id": "ruptura_ny_cripto_rep_holdout_20270102",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.2437,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURA_NY_CRIPTO",
+    "run_id": "ruptura_ny_cripto_rep_holdout_20270102",
     "reservada": true
    }
   }
