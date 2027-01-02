@@ -37,3 +37,9 @@ Mecanismo: si el diferencial de funding reciente es fuerte, perder la entrada pu
 Placebo: taker siempre, recotizar siempre, abstenerse y mismo selector sin distinguir fuerza. Comparar por oportunidad, sin eliminar ceros.
 Presupuesto_friccion: ambos extremos taker con foto 54 a 100 USD. Alternativa entrada pasiva HL con recotización 500 ms, 10 s, cobertura BN, salida taker. Calibrar probabilidad y costo agrupados con captura 0 de 57, evaluar con captura 1 agrupada y sensibilidad por moneda y dirección. Sin reintentos. Estresar 2 bp extra por extremo.
 E0_previo: brief ALL funding maker. Nueva decisión por valor esperado, sin volver a elegir parámetros de la señal ni consultar REP o HOLDOUT. Costos de otra fecha son escenarios, no backtest ejecutable.
+
+## Tanda 59. Funding relativo, dirección y extremos
+Mecanismo: el sesgo de posiciones en HL respecto de Binance puede anticipar reversión si el precio de 24 h ya gira, o continuación si sostiene la presión. Nuevo sensor entre bolsas, no repetir carry simple ni cobro justo antes del pago. Diferencial absoluto de 3 bp por 8 h, extremo 12 bp, retraso de 8 h, compra o venta direccional BN por 8 h. Grupos excluyentes giro (retorno previo opuesto al diferencial) y persistencia. K=4 celdas con inversos. Sin optimizar cortes.
+Placebo: contrapartida inversa misma fecha y activo. Diagnóstico de mercado con retorno transversal contemporáneo. En extremos evaluar también spread cubierto de 8 h entre HL y BN. Bybit frente a BN en las 8 monedas prefijadas en 56, todos los diferenciales desde 3 bp, 8 h. K total 6 más controles.
+Presupuesto_friccion: tarifas taker supuestas HL 4,5 BN 5 Bybit 5,5 bp por lado, barrido BN y HL foto 54 de 100 USD. Bybit 2 bp por lado extra supuestos. Contar flujos de cada bolsa, marcar a precios de referencia. Estrés +5 bp por pata ida y vuelta.
+E0_previo: brief funding direccional Bybit. Usar sólo DESC, universo heredado 58 con sesgo de supervivencia. Sin promociones.

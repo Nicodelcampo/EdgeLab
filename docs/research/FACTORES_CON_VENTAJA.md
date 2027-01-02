@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (174)
+## PISTA_VIVA (175)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -24,6 +24,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: ALL HL Binance calibración de dos capturas en una sesión
   - Siguiente: Medir valor perdido y validar en días independientes con demoras reales.
   - Evidencia: `docs/research/prediccion_53/CANCELAR57.md`, `docs/research/prediccion_53/resumen57.csv`
+- **EXTREMO-GIRO con funding relativo** (`F-EXTREMO-GIRO-59`, 2027-01-02, codex)
+  - Efecto: BN en dirección HL menos BN tras giro previo, 40 eventos +134,55 bp, sin tres -15,76. Frecuencia insuficiente.
+  - Dónde: Tanda 59 DESC cripto
+  - Siguiente: Exigir universo histórico independiente y controlar listados recientes. No ajustar umbrales.
+  - Evidencia: `docs/research/prediccion_53/RELATIVO59.md`, `docs/research/prediccion_53/resumen59.csv`
 - **CL MCL ruptura inicio de mes y calendario** (`F-CL-INICIO-45`, 2027-01-01, codex)
   - Efecto: 16 reglas seleccionadas, media adversa desde 2023 +10,04 USD del 1 al 4, −5,48 del 26 al fin. 61 fechas iniciales con par.
   - Dónde: DESC, tanda 45
@@ -2575,7 +2580,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (450)
+## NO_REPETIR (451)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2599,6 +2604,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: HL BN DESC y calibración externa
   - Siguiente: Exigir oráculos horarios y costos históricos antes de retomar. Sin ajustar cortes.
   - Evidencia: `docs/research/prediccion_53/ADAPTATIVA58.md`, `docs/research/prediccion_53/resumen58.csv`
+- **SPREAD-8H con funding relativo** (`F-SPREAD-8H-59`, 2027-01-02, codex)
+  - Efecto: 8h cubierto HL BN extremo -33,21 bp y Bybit BN desde 3 bp -27,95. Direccionales moderados también negativos.
+  - Dónde: Tanda 59 DESC cripto
+  - Siguiente: Exigir universo histórico independiente y controlar listados recientes. No ajustar umbrales.
+  - Evidencia: `docs/research/prediccion_53/RELATIVO59.md`, `docs/research/prediccion_53/resumen59.csv`
 - **CL primera ruptura M1 del rango 09:30 a 09:59 NY en inicio de mes** (`F-CL47`, 2027-01-01, codex)
   - Efecto: 61 pares recientes −3,01 USD netos a 120 min. Ninguna salida cubre costos en 56 fechas comunes.
   - Dónde: DESC tanda 47

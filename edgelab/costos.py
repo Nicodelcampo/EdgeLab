@@ -197,3 +197,13 @@ def extremo_all_bp(x, y, hl, bn, maker=False):
     cfg = tabla()["all_escenario_bp"]
     local = cfg["hl_maker"] - hl if maker else cfg["hl"] + hl
     return x * local + y * (cfg["bn"] + bn)
+
+
+def friccion_funding59(venue, ratio, libro=None):
+    """Costo RT por nominal inicial, en bp. Barrido del libro expresado ida y vuelta."""
+    if venue == "bb":
+        cfg = tabla()["bybit_59"]
+        return (cfg["taker"] + cfg["barrido"]) * (1 + ratio)
+    if venue not in ("bn", "hl") or libro is None:
+        raise CostoNoMedido(venue)
+    return (tabla()["all_escenario_bp"][venue] + libro / 2) * (1 + ratio)

@@ -23,17 +23,18 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 174 | Palancas (`PALANCA_DE_DISENO`): 175
+- Pistas vivas (`PISTA_VIVA`): 175 | Palancas (`PALANCA_DE_DISENO`): 175
   - `F-HL-BN-53` (2027-01-02): Funding HL Binance 8h ALL y S1
+  - `F-EXTREMO-GIRO-59` (2027-01-02): EXTREMO-GIRO con funding relativo
   - `F-BTC15-53` (2027-01-02): Kalshi BTC15 contra favorito
   - `F-ALL-RECOTIZAR-57` (2027-01-02): Recotizar una vez tras deterioro BN de medio spread HL
   - `F-YEN50` (2027-01-01): Fixing en ticks GBPJPY 30 s y spread previo de USDJPY a 300 s
   - `F-YEN49` (2027-01-01): EURJPY ticks y combinación con USDJPY en Tokio
-  - `F-YEN48` (2027-01-01): Tokio pagos, descomposición en cruces JPY y USD
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (450 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (451 vigentes en FACTORES.jsonl)
+- `F-SPREAD-8H-59` (2027-01-02): SPREAD-8H con funding relativo
 - `F-HL-BN-ALL-TAKER-54` (2027-01-02): ALL demorada taker en ambas bolsas con una foto de libro
 - `F-ALL-RELOJ-56` (2027-01-02): ALL esperar tras aviso HL y seguir agresor Binance 5s sin contexto
 - `F-ALL-MAKER-55` (2027-01-02): ALL maker con tres fotos por moneda y cobertura diferida
@@ -63,7 +64,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-COLAB-GPU-MAXNULL-M1-NO` (2026-12-31): Escaneo GPU max_null (100.000 permutaciones sign-flip) sobre 840 celdas (M1_C…
 - `F-BONOS-CONT-STOP-ANCHO-DESC` (2026-12-31): Continuacion matinal en bonos del Tesoro ZN/ZB (W1 08:00-09:45, W2 08:25-09:0…
 - `F-BINARIAS-RELOJES-Y-MACRO-DESC` (2026-12-31): Cuatro familias de relojes institucionales y macro para binarias 5m/15m en ve…
-- Ver lista completa `NO_REPETIR` (450) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (451) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021, `M2_WMR_DAILY_PREFIX`<=20260930
