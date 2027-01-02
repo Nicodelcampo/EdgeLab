@@ -95,14 +95,15 @@
   "CARRIL2",
   "MOTOR_V2 y mini-builder v2",
   "CRIPTO_COMBO y cripto taker 7 días",
-  "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)"
+  "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
+  "funding entre Hyperliquid y Binance en 23 y 58 monedas (Antigravity; confirmación inválida por K87)"
  ],
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Kalshi en S&P, Nasdaq y petróleo medido y cerrado: los precios están bien puestos. QuiverQuant está conectado pero sin plan pago, no entrega datos.",
-  "sigue": "Revisar con Nico la duda de Codex sobre el funding de Hyperliquid y Binance en 58 monedas (pagos omitidos) antes de darlo por confirmado; no poner plata.",
-  "tras_factor": "F-KALSHI-INDICES-PETROLEO-NO"
+  "que": "Cripto de muchas monedas: buscar una tercera fuente para CRIPTO_COMBO. Los desbloqueos de tokens y el funding entre exchanges quedaron cerrados.",
+  "sigue": "Elegir con Nico la próxima fuente para la canasta cripto; con dos fuentes la cuenta HyroTrader cobra en 46 % de los caminos y hace falta 50.",
+  "tras_factor": "F-FUNDING-ENTRE-EXCHANGES-NO"
  },
  "mejoras": [
   {
@@ -228,6 +229,10 @@
   {
    "fecha": "2027-01-02",
    "que": "tools/kalshi_operaciones.py arma en dos minutos las operaciones reales de cualquier serie de Kalshi, sólo de días DESC."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "K87: edgelab.sdk.funding suma todos los pagos de funding y falla si falta alguno; una prueba frena al script que los omita."
   }
  ],
  "carpetas_de_lectura": [

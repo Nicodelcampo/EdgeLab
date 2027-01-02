@@ -299,5 +299,16 @@
    "Repasados los scripts que la usan: otro caso, la correlación mensual de la ruptura de BTC y ETH con IBS, 0,18 que es −0,02. No cambia su conclusión"
   ],
   "resuelto": "2026-12-30: `fichas.avisos` deja sólo los avisos; tests/test_avisos_solos.py reproduce el error y frena al script que use `operaciones` sin separarlos"
+ },
+ "K87": {
+  "fecha": "2027-01-02",
+  "que": "Redondear los pagos de funding a 8 horas y quedarse con el último (`groupby(...).last`) omite los demás en las monedas que cobran cada 1 o 4 horas",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en `altcoins_holdout.py` (rama de Antigravity, todavía sin unir): faltaban 30.137 de 77.742 pagos y 41 de 60 archivos; la confirmación publicada no vale",
+   "Repasados los scripts de esta rama con funding: ninguno lo repite. Los archivos diarios de CRIPTO_COMBO ya traen la suma de los pagos del día"
+  ],
+  "resuelto": "2027-01-02: `edgelab.sdk.funding` suma todos los pagos y falla si falta alguno; tests/test_funding_sin_perder_pagos.py reproduce el error y frena al script que lo repita"
  }
 }

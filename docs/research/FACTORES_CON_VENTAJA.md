@@ -2265,7 +2265,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (412)
+## NO_REPETIR (414)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2274,6 +2274,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC, 1.530.668 operaciones reales, mayo de 2022 a noviembre de 2025
   - Siguiente: No volver a medir sesgo de boletos baratos ni esperar en la punta en estos contratos
   - Evidencia: `docs/research/kalshi_indices_petroleo_20270102/EXPLORACION.md`
+- **Vender la moneda contra BTC la semana previa a un desbloqueo grande de tokens (equipo e inversores, 5 % o más), y cinco versiones: cualquiera que reciba, el primero, 1 a 5 %, tres días y comprar después** (`F-DESBLOQUEO-TOKENS-NO`, 2027-01-02, DESBLOQUEO_TOKENS_20270102)
+  - Efecto: Neto +0,52 % por operación (79 casos, t 0,3), igual que una semana al azar de la misma moneda (p 0,51); sin los cinco mejores −0,99 %. Con 10 % o más +3,56 %, sólo 28 casos. La peor perdió 79 %
+  - Dónde: Perpetuos USDT de Binance, DESC 2021 a 2026-07; calendario de DefiLlama en su versión de hoy
+  - Siguiente: No repetir con otra ventana ni otro corte; sólo con muchos más casos de 10 % o más
+  - Evidencia: `docs/research/desbloqueo_tokens_20270102/EXPLORACION.md`
+- **Cobrar la diferencia de funding entre Hyperliquid y Binance en 23 monedas grandes y 58 chicas** (`F-FUNDING-ENTRE-EXCHANGES-NO`, 2027-01-02, FUNDING_ENTRE_EXCHANGES_20270102)
+  - Efecto: La confirmación publicada omitía 30.137 de 77.742 pagos (K87): S1 pasa de +20 a +4,75 pb y de 118 a 67 operaciones; a mercado con libro real y 100 USD, −8,12 pb. En las grandes, 1 a 4 % por año
+  - Dónde: Hyperliquid y Binance; REP, HOLDOUT y un tramo de TERMINAL leídos por Antigravity
+  - Siguiente: No poner plata ni repetir variantes; usar edgelab.sdk.funding para cualquier otra regla con funding
+  - Evidencia: `docs/research/funding_entre_exchanges_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
