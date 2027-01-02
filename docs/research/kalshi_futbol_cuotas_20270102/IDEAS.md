@@ -17,3 +17,13 @@ Estado: ABIERTO (escrito antes de medir)
 **Reparto:** se explora en los días DESC hasta noviembre de 2025 (unos 500 partidos). Lo que sirva se congela y se repite en febrero, marzo, mayo y julio de 2026 (DESC no mirado). REP y HOLDOUT no se tocan.
 **Descarta:** neto menor que 1 centavo con t menor que 2 en la réplica, o menos de 30 operaciones por mes.
 **Límite conocido:** la cuota de cierre y los últimos diez minutos son simultáneos; por eso la segunda regla.
+
+---
+## Segunda parte: esperar, pero con el precio de las casas (escrita antes de medirla; ya vista la primera)
+Primera parte: 15 casos en 430 partidos con 2 centavos de diferencia; no alcanza ni gana. Al comienzo del partido Kalshi se aparta 2 centavos (desvío) de la cuota y el SÍ se paga 1,1 de más.
+**Qué cambia respecto de `F-KALSHI-ESPERAR-EN-LA-PUNTA-NO`:** ahí la orden iba un centavo sobre el último precio de Kalshi y me llenaban cuando el precio se iba. Acá el precio lo pone la cuota ajena: si Kalshi se mueve sin que la cuota se mueva, el que me llena se equivoca.
+- **A (optimista):** en los últimos diez minutos, oferta de SÍ y de NO a la cuota de cierre más 2 centavos.
+- **B (sin nada de futuro, decide):** desde que se junta la cuota previa hasta el comienzo, hasta 24 horas, oferta fija a la cuota previa más 2 centavos. Una por contrato y lado.
+- Llena sólo si alguien paga más que mi precio. Se mide de dos formas: contra el resultado, y **contra la cuota de cierre**, que tiene mucho menos ruido.
+- Comisión del que espera: cero, salvo las cinco ligas grandes (0,0175·P·(1−P)). Variantes: 1, 3, 4 y 6 centavos; grandes contra resto; SÍ contra NO.
+**Sigue** si B gana contra el cierre 0,5 centavos o más con t 3 y no pierde contra el resultado. Entonces se congela y se repite en 2026.
