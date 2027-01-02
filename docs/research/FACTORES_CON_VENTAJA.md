@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (173)
+## PISTA_VIVA (174)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -19,6 +19,11 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: DESC tanda 53
   - Siguiente: Medir con profundidad y nuevas fechas DESC
   - Evidencia: `docs/research/prediccion_53/EXPLORACION.md`
+- **Recotizar una vez tras deterioro BN de medio spread HL** (`F-ALL-RECOTIZAR-57`, 2027-01-02, codex)
+  - Efecto: 500 ms, 99 pares +0,93 bp de ahorro por extremo, pierde 53/155 cruces. Umbral de entrada opcional 14,32 bp.
+  - Dónde: ALL HL Binance calibración de dos capturas en una sesión
+  - Siguiente: Medir valor perdido y validar en días independientes con demoras reales.
+  - Evidencia: `docs/research/prediccion_53/CANCELAR57.md`, `docs/research/prediccion_53/resumen57.csv`
 - **CL MCL ruptura inicio de mes y calendario** (`F-CL-INICIO-45`, 2027-01-01, codex)
   - Efecto: 16 reglas seleccionadas, media adversa desde 2023 +10,04 USD del 1 al 4, −5,48 del 26 al fin. 61 fechas iniciales con par.
   - Dónde: DESC, tanda 45

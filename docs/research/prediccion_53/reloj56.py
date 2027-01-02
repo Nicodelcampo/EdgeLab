@@ -12,7 +12,7 @@ from websockets.sync.client import connect
 ROOT = Path(__file__).parent
 
 
-def stream(v, coins, end, path):
+def stream(v, coins, end, path, detailed=False):
     url = (
         "wss://api.hyperliquid.xyz/ws"
         if v == "h"
@@ -22,7 +22,7 @@ def stream(v, coins, end, path):
     with connect(url, close_timeout=1, max_size=4000000) as w, open(path / v, "w") as f:
         if v == "h":
             for c in coins:
-                for typ in ["l2Book", "trades"]:
+                for typ in ["bbo" if detailed else "l2Book", "trades"]:
                     w.send(
                         json.dumps(
                             {
@@ -42,6 +42,19 @@ def stream(v, coins, end, path):
                 if not d.get("b") or not d.get("a"):
                     continue
                 print(json.dumps([d["s"][:-4], d["T"], now, d["b"], d["a"]]), file=f)
+            elif m["channel"] == "bbo" and all(d["bbo"]):
+                print(
+                    json.dumps(
+                        [
+                            d["coin"],
+                            d["time"],
+                            now,
+                            *[float(x["px"]) for x in d["bbo"]],
+                            *[float(x["sz"]) for x in d["bbo"]],
+                        ]
+                    ),
+                    file=f,
+                )
             elif m["channel"] == "l2Book":
                 print(
                     json.dumps(
@@ -58,7 +71,14 @@ def stream(v, coins, end, path):
                 for t in d:
                     print(
                         json.dumps(
-                            [t["coin"], t["time"], now, t["side"], float(t["px"])]
+                            [
+                                t["coin"],
+                                t["time"],
+                                now,
+                                t["side"],
+                                float(t["px"]),
+                                *([float(t["sz"])] if detailed else []),
+                            ]
                         ),
                         file=f,
                     )
@@ -70,6 +90,8 @@ if __name__ == "__main__":
     path = Path(sys.argv[2])
     path.mkdir(exist_ok=False)
     with ThreadPoolExecutor(2) as pool:
-        jobs = [pool.submit(stream, v, coins, end, path) for v in "hb"]
+        jobs = [
+            pool.submit(stream, v, coins, end, path, "--bbo" in sys.argv) for v in "hb"
+        ]
         for j in jobs:
             j.result()

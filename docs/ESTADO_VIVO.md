@@ -23,13 +23,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 173 | Palancas (`PALANCA_DE_DISENO`): 175
+- Pistas vivas (`PISTA_VIVA`): 174 | Palancas (`PALANCA_DE_DISENO`): 175
   - `F-HL-BN-53` (2027-01-02): Funding HL Binance 8h ALL y S1
   - `F-BTC15-53` (2027-01-02): Kalshi BTC15 contra favorito
+  - `F-ALL-RECOTIZAR-57` (2027-01-02): Recotizar una vez tras deterioro BN de medio spread HL
   - `F-YEN50` (2027-01-01): Fixing en ticks GBPJPY 30 s y spread previo de USDJPY a 300 s
   - `F-YEN49` (2027-01-01): EURJPY ticks y combinación con USDJPY en Tokio
   - `F-YEN48` (2027-01-01): Tokio pagos, descomposición en cruces JPY y USD
-  - `F-TOKIO46` (2027-01-01): USDJPY tras fixing en pagos japoneses
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 

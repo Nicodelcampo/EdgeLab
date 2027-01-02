@@ -25,3 +25,9 @@ Presupuesto_friccion: HL 1,5 y BN 5 bp por lado. Para proxy BN 10 bp ida y vuelt
 E0_previo: brief maker, negativo 55. Cambia resolución a eventos sincronizados y se separa lo perdido antes de detectar el cruce.
 
 Proxy 56 fijado antes de descarga. Primeras ocho monedas alfabéticas de febrero DESC 2025 con operaciones ALL, días 10 de julio 2025, febrero, marzo y julio 2026 DESC. Por minuto UTC primer agregado de Binance que cruza el precio anterior en dirección agresora. Comparar precios de transacción a +1 y +6 segundos, tolerancia de 1 s. Control inverso, sin ajustes posteriores.
+
+## Tanda 57. Cancelar antes del cruce
+Mecanismo: en la primera actualización recibida de Binance que encarece cubrir 100 USD en al menos el medio spread HL inicial, cancelar una vez o desplazar el límite alejándolo por el deterioro redondeado hacia afuera. Medir además cola visible consumida e imbalance BN al disparo. Sin seleccionar monedas.
+Placebo: dejar quieta la orden en los mismos intentos de 10 s, cruce estricto desde +1 s. Demoras de cancelación 100, 500 (principal) y 1000 ms. Confirmar dirección con una segunda captura. No inferir rentabilidad.
+Presupuesto_friccion: HL maker 1,5 bp, BN taker 5 bp más VWAP a recepción. Medir costo y cruces sacrificados juntos. Sensibilidad con reemplazo tras otra demora igual.
+E0_previo: brief maker negativo 56. Nuevo sensor de volumen de agresiones y simulación con reloj local de mensajes. Sólo calibración de costos, sin señales ni operaciones actuales.
