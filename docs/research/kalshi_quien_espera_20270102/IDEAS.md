@@ -42,3 +42,5 @@ Visto hasta noviembre de 2025: sin Trump (frenado por el regulador el 13-11-2026
 - **Principal, cruzando:** seis horas después de la primera operación del contrato, comprar NO al primer precio al que alguien lo compra, si el SÍ vale 16 a 99; pagar comisión; esperar el resultado.
 - **Segunda, esperando:** oferta de SÍ un centavo sobre el último precio de las horas anteriores, llena sólo si alguien paga más; una por contrato.
 **Pasa** si la principal da 2 centavos o más con t 2. **Se cae** si da menos de 1 o el signo cambia entre los dos meses. También Trump y deportes aparte, sólo para saber.
+
+**Agregado antes de medir la réplica:** la lista bajada trae también mayo y la segunda mitad de febrero de 2026, que por fecha son DESC. Lo que decide sigue siendo marzo y julio, como se escribió; febrero y mayo van aparte, como segunda réplica. Si no se llega a bajar todo, se mide una muestra al azar de contratos, sorteada antes de ver precios.
