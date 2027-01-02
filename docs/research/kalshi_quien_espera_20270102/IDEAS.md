@@ -34,3 +34,11 @@ En la versión dura, de 18 casillas por lado, sólo «dichos» vendiendo el SÍ 
 **Motivo:** la lista de palabras la arma quien quiere que se apueste; el que apuesta imagina el discurso donde la palabra aparece, no los muchos donde no. Nadie grande arbitra un mercado de pocos miles de dólares.
 **Pruebas para romperla:** (1) una sola venta por contrato, no una por hora; (2) cada contrato pesa igual y error por evento; (3) sin los diez mejores eventos; (4) por serie (Trump, otros políticos, empresas, deportes); (5) por mes y por tramo de precio; (6) cruzando la punta y pagando comisión: comprar NO al último precio al que alguien ya lo compró; (7) cuánta plata entra.
 **Sigue viva** si (1)+(2) da t 2,5 o más y (3) queda a favor.
+
+---
+## Cuarta parte: réplica en 2026 (regla congelada, escrita antes de bajar un solo dato)
+Visto hasta noviembre de 2025: sin Trump (frenado por el regulador el 13-11-2026) ni deportes (retirados), una venta por contrato da +6,54 centavos (t 4,4; 113 eventos); cruzando la punta con comisión, +6,14 (t 4,1).
+**Réplica:** marzo y julio de 2026, meses DESC posteriores a todo lo mirado. Mismas dos reglas, sin tocar un número, con la misma lista de exclusión:
+- **Principal, cruzando:** seis horas después de la primera operación del contrato, comprar NO al primer precio al que alguien lo compra, si el SÍ vale 16 a 99; pagar comisión; esperar el resultado.
+- **Segunda, esperando:** oferta de SÍ un centavo sobre el último precio de las horas anteriores, llena sólo si alguien paga más; una por contrato.
+**Pasa** si la principal da 2 centavos o más con t 2. **Se cae** si da menos de 1 o el signo cambia entre los dos meses. También Trump y deportes aparte, sólo para saber.
