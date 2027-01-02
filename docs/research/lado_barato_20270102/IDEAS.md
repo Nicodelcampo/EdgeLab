@@ -26,3 +26,11 @@ Fecha: 2027-01-02. Carril EXPLORAR, sólo DESC. Capital propio. Viene de `seis_m
 - **Quién paga:** el fondo grande que entra y sale de un país chico durante semanas. **Regla:** canasta de ADR argentinos comprada sólo sobre su promedio de 100 ruedas, contra tener siempre la misma exposición media. Costo 0,2 %. **Variantes:** 50 y 200 ruedas. **Réplica:** Brasil.
 
 **Cuenta de lo mirado:** unas 25 variantes.
+
+---
+## Segunda parte (escrita y subida antes de medirla; ya vistas las cinco de arriba)
+Pasaron la 1 (ADR, neto +0,26 %, t 3,95) y la 2 (fondos, neto +0,58 %, t 2,48). Se repiten **sin cambiar ningún número** en datos que no las eligieron, siempre DESC:
+- **ADR, 2005 a 2015:** mismas empresas, años que nadie miró para esto. Además, entrar en la apertura siguiente de Nueva York en vez del mismo cierre (archivo con aperturas): si sólo gana con el cierre que avisa, no es operable así.
+- **Fondos cerrados:** unos 200 que no estaban en la lista, agrupados igual (municipales, renta fija, acciones).
+- **Qué las confirma como pista:** neto con t 2 o más en la réplica. Con menos de 1 se descartan.
+- **Controles:** sin las 10 mejores; costo con la punta de hoy; fondos contra un fondo índice que sí se puede vender (MUB, HYG, SPY), no contra el promedio del grupo.
