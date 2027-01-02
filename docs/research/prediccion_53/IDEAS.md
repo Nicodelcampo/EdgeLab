@@ -17,3 +17,11 @@ Mecanismo: capturar medio spread HL en cada extremo. Sensor nuevo de cola y barr
 Placebo: doble taker sobre las mismas capturas. Medir deterioro del precio de cobertura y selección por ejecución.
 Presupuesto_friccion: HL maker 1,5 bp, taker 4,5 y BN 5 por lado supuestos. Agresiones observadas durante 30 s desde la foto más 1 s. Contrastar extremos pasivos con salida forzada.
 E0_previo: brief funding Hyperliquid maker. El negativo 54 se reabre sólo como experimento de microestructura con sensor de llenado nuevo. Sin REP ni HOLDOUT.
+
+## Tanda 56. Reloj de cobertura
+Mecanismo: el agresor que atraviesa el límite puede haber consumido antes el precio de cobertura. Nuevo sensor WebSocket en ambas bolsas, 58 monedas, ventanas de 10 s, cotización pasiva fija y cruce estricto tras 1 s. Sólo calibrar costo de USD 100 sin señales actuales.
+Placebo: cobertura al inicio, al cruce, +250 ms, +1 y +5 s. Comparar costo contra medio inicial y contra cobertura contraria. Para predicción usar sólo DESC, probar continuación del flujo agresor a cinco segundos en Binance como proxy frente a inversión.
+Presupuesto_friccion: HL 1,5 y BN 5 bp por lado. Para proxy BN 10 bp ida y vuelta antes de spread.
+E0_previo: brief maker, negativo 55. Cambia resolución a eventos sincronizados y se separa lo perdido antes de detectar el cruce.
+
+Proxy 56 fijado antes de descarga. Primeras ocho monedas alfabéticas de febrero DESC 2025 con operaciones ALL, días 10 de julio 2025, febrero, marzo y julio 2026 DESC. Por minuto UTC primer agregado de Binance que cruza el precio anterior en dirección agresora. Comparar precios de transacción a +1 y +6 segundos, tolerancia de 1 s. Control inverso, sin ajustes posteriores.
