@@ -27,3 +27,10 @@ Medición 1: el que esperaba ganó +1,05 centavos por contrato (t 9,3) con SÍ b
 - **Categorías:** las que en meses impares dieron t 2 o más vendiendo SÍ de 16 a 99: cripto, clima, espectáculos, dichos, combinadas; y deportes de 1 a 15. Se leen los meses pares aparte.
 - **Variantes:** a dos y tres centavos; por tramo de precio; por horas que faltan. Error agrupado por día, no por evento.
 - **Pasa** si la versión dura da más de 0,5 centavos con t 3 y a favor en las dos mitades. Comisión del que espera: cero, salvo series con comisión propia.
+
+---
+## Tercera parte: «¿dirá tal palabra?» (escrita antes de medirla; ya vistas las mediciones 1 y 2)
+En la versión dura, de 18 casillas por lado, sólo «dichos» vendiendo el SÍ de 16 a 99 pasó la vara: +3,96 centavos (t 3,1), a favor en las dos mitades, y el espejo pierde 9,5. **Se eligió mirando: hay que tratar de romperla.**
+**Motivo:** la lista de palabras la arma quien quiere que se apueste; el que apuesta imagina el discurso donde la palabra aparece, no los muchos donde no. Nadie grande arbitra un mercado de pocos miles de dólares.
+**Pruebas para romperla:** (1) una sola venta por contrato, no una por hora; (2) cada contrato pesa igual y error por evento; (3) sin los diez mejores eventos; (4) por serie (Trump, otros políticos, empresas, deportes); (5) por mes y por tramo de precio; (6) cruzando la punta y pagando comisión: comprar NO al último precio al que alguien ya lo compró; (7) cuánta plata entra.
+**Sigue viva** si (1)+(2) da t 2,5 o más y (3) queda a favor.
