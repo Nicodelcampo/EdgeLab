@@ -37,6 +37,12 @@ def limpiar(C: pd.DataFrame, caida: float = -.33, pico: float = .30) -> pd.DataF
     return R.mask(malo, med, axis=0)
 
 
+def de_kaggle(carpeta: str | Path) -> tuple[dict[str, pd.DataFrame], dict[str, pd.DataFrame]]:
+    """Lee la copia privada `edgelab-cierres-diarios-ar-eeuu-20270102` ya descargada. Primero, las series de data912 con las mismas claves de `bajar` (`stocks/GGAL`, `cedears/AAPL`, `bonds/GD35`, `usa_stocks/PBR`); segundo, acciones y fondos de EE. UU. de 1962 a 2017-11 por símbolo."""
+    c = Path(carpeta); D = {f"{k}/{s}": x.drop(columns="s").dropna(axis=1, how="all").reset_index(drop=True) for k, n in (("stocks", "acciones_ar"), ("cedears", "cedears"), ("bonds", "bonos_ar"), ("usa_stocks", "acciones_fondos_eeuu_2016_2026")) for s, x in pd.read_parquet(c / f"{n}.parquet").groupby("s")}
+    return D, {str(s): x.drop(columns="s").rename(columns={"date": "Date", "c": "Close", "v": "Volume"}).reset_index(drop=True) for s, x in pd.read_parquet(c / "acciones_fondos_eeuu_1962_2017.parquet").groupby("s")}
+
+
 def main() -> int:
     """Baja las que cotizan hoy, de a una. Las retiradas de la bolsa no están en la fuente: lo que se mida queda algo inflado."""
     vivas = sorted(x["symbol"] for x in json.load(urllib.request.urlopen(urllib.request.Request("https://data912.com/live/arg_stocks", headers={"User-Agent": "research-client"}), timeout=25))); q = []

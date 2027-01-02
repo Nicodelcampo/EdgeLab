@@ -73,7 +73,7 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **fed_compras_publico** — Compras de bonos de la Fed con hora y monto. Lector: `sdk.fed.por_dia`.
 - **flujos_publicos** — Caja del Tesoro, subastas, estrenos en bolsa, toneladas de GLD, tasas de ocho monedas. Lector: `sdk.flujos_publicos`.
 - **china_publico** — Oro, plata y cobre en Shanghái, yuan, tasa real de EE. UU. y riesgo geopolítico. Sirve para el oro de noche. Lector: `sdk.china`.
-- **acciones_ar_publico** — Acciones argentinas por día desde 2001, en pesos. Pasar por `limpiar`: hay divisiones sin ajustar y días rotos. `bajar` trae también CEDEAR, bonos (desde 2021) y unas 3.000 acciones y fondos de EE. UU. ya ajustados (desde 2016). Lector: `sdk.acciones_ar`.
+- **acciones_ar_publico** — Acciones argentinas por día desde 2001, en pesos. Pasar por `limpiar`: hay divisiones sin ajustar y días rotos. `bajar` trae también CEDEAR, bonos (desde 2021) y unas 3.000 acciones y fondos de EE. UU. ya ajustados (desde 2016). Todo junto, con 24 materias primas, en la copia de Kaggle: `acciones_ar.de_kaggle`. Lector: `sdk.acciones_ar`.
 - **opciones_qqq_publico** — Cadenas de QQQ a las 16:00 (2011-2025): prima, skew, gamma. Sirve para la sesión siguiente. Lector: `sdk.opciones_qqq.serie`.
 - **opciones_etf_publico** — Cadenas de SPY, QQQ e IWM con compra y venta (2008-2025), foto de las 16:00: se bajan de internet en segundos. Sirven para medir venta de opciones a precio real.
 - **dukascopy_m1_jforex** — 43 CFD con compra y venta por minuto: DAX, Nikkei, USDJPY, dólar, petróleo. Revisar el huso de cada serie. Kaggle: edgelab-dukascopy-m1-20261222.

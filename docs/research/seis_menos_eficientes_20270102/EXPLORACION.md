@@ -34,6 +34,8 @@ Donde el mercado es ineficiente, el costo lo explica: el desvío que queda a la 
 ## Límites
 Sólo figuran las empresas y fondos que cotizan hoy, lo que infla los resultados y no cambia la conclusión. Costos anotados a mano, no están en `edgelab/costos.py`. En verano Buenos Aires y Nueva York cierran con una hora de diferencia. En granos, 2000-2015 usa un futuro continuo público sin las ruedas del 12 al 18 de los meses de vencimiento. La idea 4 se midió sin el valor de la cartera de cada fondo.
 
+Datos: dataset privado de Kaggle `edgelab-cierres-diarios-ar-eeuu-20270102` (`acciones_ar.de_kaggle`); bajado de nuevo, da los mismos números.
+
 Cifras completas: `MEDIDA.json`. Se repite con `bajar.py`, `medir.py`, `medir_eeuu.py`, `cuando_cierra.py` y `tenerla.py`.
 
 Aporte al referente: seis ideas fuera del Nasdaq cerradas; lo que sobra en esas plazas no alcanza para pagar su costo.

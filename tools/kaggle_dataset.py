@@ -31,7 +31,7 @@ def holdout_en(files:list[Path])->list[str]:
     return malos
 
 def main():
-    ap=argparse.ArgumentParser();sp=ap.add_subparsers(dest="cmd",required=True);v=sp.add_parser("version");v.add_argument("--slug",required=True);v.add_argument("--dir",required=True);v.add_argument("--notes",default="");v.add_argument("--permitir-holdout",action="store_true");c=sp.add_parser("create");c.add_argument("--slug",required=True);c.add_argument("--dir",required=True);c.add_argument("--title",default="");c.add_argument("--description",default="");c.add_argument("--permitir-holdout",action="store_true")
+    ap=argparse.ArgumentParser();sp=ap.add_subparsers(dest="cmd",required=True);v=sp.add_parser("version");v.add_argument("--slug",required=True);v.add_argument("--dir",required=True);v.add_argument("--notes",default="");v.add_argument("--permitir-holdout",action="store_true");c=sp.add_parser("create");c.add_argument("--slug",required=True);c.add_argument("--dir",required=True);c.add_argument("--title",default="");c.add_argument("--description",default="");c.add_argument("--licencia",default="CC0-1.0",help="datos de terceros: unknown");c.add_argument("--permitir-holdout",action="store_true")
     a=ap.parse_args();owner,slug=a.slug.split("/");root=Path(a.dir);files=sorted(p for p in root.rglob("*") if p.is_file());toks=[]
     if (m:=holdout_en(files)) and not a.permitir_holdout:raise SystemExit(f"NO SE SUBE: {m} tienen filas del holdout (o sin estadísticas para verificarlo). Recortar con tools/recortar_spot_holdout.py; subir holdout sólo con OK de Nico y --permitir-holdout")
     for p in files:
@@ -40,7 +40,7 @@ def main():
     with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as tf:json.dump({"versionNotes":getattr(a,"notes",""),"files":toks,"deleteOldVersions":False},tf);body=tf.name      # el cuerpo va por archivo: con cientos de archivos no cabe como argumento
     if a.cmd=="create":
         import tempfile as _t
-        with _t.NamedTemporaryFile("w",suffix=".json",delete=False) as tf:json.dump({"ownerSlug":owner,"slug":slug,"title":a.title or slug,"subtitle":a.title or slug,"description":a.description or slug,"licenseName":"CC0-1.0","isPrivate":True,"files":toks,"convertToCsv":False,"categoryIds":[]},tf);cb=tf.name
+        with _t.NamedTemporaryFile("w",suffix=".json",delete=False) as tf:json.dump({"ownerSlug":owner,"slug":slug,"title":a.title or slug,"subtitle":a.title or slug,"description":a.description or slug,"licenseName":a.licencia,"isPrivate":True,"files":toks,"convertToCsv":False,"categoryIds":[]},tf);cb=tf.name
         out=None
         for k in range(5):
             try:out=json.loads(_curl(["-X","POST","https://www.kaggle.com/api/v1/datasets/create/new","-H","Content-Type: application/json","--data-binary",f"@{cb}"]));break

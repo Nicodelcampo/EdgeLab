@@ -241,7 +241,8 @@
       "corte_temporal": "2001 -> 2026-09-30",
       "acceso_agente": "PERMITIDO",
       "lector_recomendado": "edgelab.sdk.acciones_ar",
-      "notas": "Acciones argentinas en pesos, diario, de data912 (publico, sin clave); python -m edgelab.sdk.acciones_ar lo baja en un minuto. Solo empresas que cotizan hoy: faltan Tenaris, Petrobras y otras retiradas. Precios sin ajustar por division y 2023-08-03 roto: pasar siempre por limpiar. Trae tambien cedears, bonds (GD y AL desde 2021-09) y usa_stocks (dolares, desde 2016, ajustado por dividendos). Antes de 2016, acciones y fondos de EE. UU.: Kaggle borismarjanovic/price-volume-data-for-all-us-stocks-etfs (2005 a 2017-11, coincide). Granos 2000-2021: Kaggle mattiuzc/commodity-futures-price-history. No subir el archivo."
+      "notas": "Acciones argentinas en pesos, diario, de data912 (publico, sin clave); python -m edgelab.sdk.acciones_ar lo baja en un minuto. Solo empresas que cotizan hoy: faltan Tenaris, Petrobras y otras retiradas. Precios sin ajustar por division y 2023-08-03 roto: pasar siempre por limpiar. Trae tambien cedears, bonds (GD y AL desde 2021-09) y usa_stocks (dolares, desde 2016, ajustado por dividendos). Antes de 2016, acciones y fondos de EE. UU.: Kaggle borismarjanovic/price-volume-data-for-all-us-stocks-etfs (1962 a 2017-11, coincide). Granos 2000-2021: Kaggle mattiuzc/commodity-futures-price-history. No subir el archivo al repo. Copia lista (acciones, CEDEAR, bonos, EE. UU. 1962-2026 y 24 materias primas): dataset privado de Kaggle; se lee con acciones_ar.de_kaggle(carpeta).",
+      "kaggle": "nicolasbuttaro/edgelab-cierres-diarios-ar-eeuu-20270102"
     },
     {
       "id": "opciones_qqq_publico",
