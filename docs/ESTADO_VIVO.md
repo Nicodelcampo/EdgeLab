@@ -33,10 +33,11 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (449 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (450 vigentes en FACTORES.jsonl)
 - `F-HL-BN-ALL-TAKER-54` (2027-01-02): ALL demorada taker en ambas bolsas con una foto de libro
 - `F-ALL-RELOJ-56` (2027-01-02): ALL esperar tras aviso HL y seguir agresor Binance 5s sin contexto
 - `F-ALL-MAKER-55` (2027-01-02): ALL maker con tres fotos por moneda y cobertura diferida
+- `F-ALL-ADAPTATIVA-58` (2027-01-02): ALL ejecución por intensidad de funding 3/6 y costos puntuales
 - `F-TOKIO47` (2027-01-01): Filtros de subida, spread y últimos 60 controles para Tokio
 - `F-LDN50` (2027-01-01): Reversión primera descarga GBPJPY EURGBP 08:01 Londres
 - `F-HORAS52` (2027-01-01): Reversión de cierre internacional y continuidad confirmada GBPJPY
@@ -62,8 +63,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-COLAB-GPU-MAXNULL-M1-NO` (2026-12-31): Escaneo GPU max_null (100.000 permutaciones sign-flip) sobre 840 celdas (M1_C…
 - `F-BONOS-CONT-STOP-ANCHO-DESC` (2026-12-31): Continuacion matinal en bonos del Tesoro ZN/ZB (W1 08:00-09:45, W2 08:25-09:0…
 - `F-BINARIAS-RELOJES-Y-MACRO-DESC` (2026-12-31): Cuatro familias de relojes institucionales y macro para binarias 5m/15m en ve…
-- `F-BINARIAS-ALTO-PAYOUT-DESC` (2026-12-31): Cuatro familias nuevas de binarias 5m/15m en ventana de alto payout 08:00-17:…
-- Ver lista completa `NO_REPETIR` (449) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (450) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021, `M2_WMR_DAILY_PREFIX`<=20260930

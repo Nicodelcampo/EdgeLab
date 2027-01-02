@@ -31,3 +31,9 @@ Mecanismo: en la primera actualización recibida de Binance que encarece cubrir 
 Placebo: dejar quieta la orden en los mismos intentos de 10 s, cruce estricto desde +1 s. Demoras de cancelación 100, 500 (principal) y 1000 ms. Confirmar dirección con una segunda captura. No inferir rentabilidad.
 Presupuesto_friccion: HL maker 1,5 bp, BN taker 5 bp más VWAP a recepción. Medir costo y cruces sacrificados juntos. Sensibilidad con reemplazo tras otra demora igual.
 E0_previo: brief maker negativo 56. Nuevo sensor de volumen de agresiones y simulación con reloj local de mensajes. Sólo calibración de costos, sin señales ni operaciones actuales.
+
+## Tanda 58. Asignación de ejecución por ventaja
+Mecanismo: si el diferencial de funding reciente es fuerte, perder la entrada puede costar más que cruzar. Sobre ALL demorada, predecir bruto con media histórica de operaciones terminadas estrictamente antes de entrar, separando 3 a menos de 6 y 6 o más bp por bloque (doble umbral), contracción de 20 observaciones hacia media global. Arranque tras 40 cierres. K=1.
+Placebo: taker siempre, recotizar siempre, abstenerse y mismo selector sin distinguir fuerza. Comparar por oportunidad, sin eliminar ceros.
+Presupuesto_friccion: ambos extremos taker con foto 54 a 100 USD. Alternativa entrada pasiva HL con recotización 500 ms, 10 s, cobertura BN, salida taker. Calibrar probabilidad y costo agrupados con captura 0 de 57, evaluar con captura 1 agrupada y sensibilidad por moneda y dirección. Sin reintentos. Estresar 2 bp extra por extremo.
+E0_previo: brief ALL funding maker. Nueva decisión por valor esperado, sin volver a elegir parámetros de la señal ni consultar REP o HOLDOUT. Costos de otra fecha son escenarios, no backtest ejecutable.
