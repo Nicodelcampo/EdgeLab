@@ -1,6 +1,7 @@
 """Sólo costos relativos. El directorio de entrada se genera con reloj56.py."""
 
 import bisect
+import gzip
 import json
 import sys
 from collections import defaultdict
@@ -15,7 +16,8 @@ ROOT = Path(__file__).parent
 
 def read(path):
     data = defaultdict(list)
-    with open(path) as f:
+    compressed = path.with_suffix(".jsonl.gz")
+    with (path.open() if path.exists() else gzip.open(compressed, "rt")) as f:
         for line in f:
             c, *rest = json.loads(line)
             data[c].append(rest)

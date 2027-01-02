@@ -26,3 +26,7 @@ Se mantiene la implementación local de índices, catálogo por contenido y graf
 En el cierre de la tanda 46 se detectó [59176383 de Antigravity](https://github.com/Nicodelcampo/EdgeLab/commit/59176383). Integrados los dos descartes DESC en el registro con fuentes. Ninguna de 67 variantes prop ortogonales ni de 30 binarias de 08 a 17 Londres sin WMR superó su control global. El segundo estudio usa EV al 80% y no cubre el fixing de Tokio. No hubo cambios de SDK. Se conservaron los scripts de Colab en la rama de origen.
 
 En la tanda 49 se integró [d770408a de Antigravity](https://github.com/Nicodelcampo/EdgeLab/commit/d770408a): herramienta de indagación previa, pruebas, hechos de mercado con [fuentes fijadas](evidencia/hechos_remotos.md), doce entradas del registro y [mapa de familias](cartera/MAPA_FAMILIAS_Y_CUPOS_RIESGO_20270101.md). Se trasladaron las advertencias de lecturas previas de S2I y Scherman desde el contexto de la rama externa. Los resultados reservados no se abrieron ni se copiaron como archivos.
+
+## Revisión del 2 de enero de 2027, tanda 60
+
+Claude 0dcd1650. Se incorporó mediante relevo el resultado negativo de Kalshi en índices y petróleo con enlace a la evidencia original. Su lector y sus pruebas de Kalshi quedan en la rama de origen por ser independientes de este estudio cripto. Se conserva la advertencia de la auditoría de financiación de las tandas 53 y 54. Sin nuevas aperturas.

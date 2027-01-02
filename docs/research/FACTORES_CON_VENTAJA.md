@@ -2580,7 +2580,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (451)
+## NO_REPETIR (453)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2609,6 +2609,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Tanda 59 DESC cripto
   - Siguiente: Exigir universo histórico independiente y controlar listados recientes. No ajustar umbrales.
   - Evidencia: `docs/research/prediccion_53/RELATIVO59.md`, `docs/research/prediccion_53/resumen59.csv`
+- **Kalshi en S&P, Nasdaq y petróleo: vender el boleto barato, comprar el favorito, comprar el NO en rangos y en contratos de 50 centavos, 1 y 4 horas antes del cierre** (`F-KALSHI-INDICES-PETROLEO-NO`, 2027-01-02, kalshi_indices_petroleo_20270102)
+  - Efecto: Ocho pruebas, ninguna pasa: la mejor +0,80 centavos netos (t 0,7). El precio acierta (5,9 centavos contra 5,7 %). Esperar sin comisión pierde 0,41 centavos (t −3,7)
+  - Dónde: DESC, 1.530.668 operaciones reales, mayo de 2022 a noviembre de 2025
+  - Siguiente: No volver a medir sesgo de boletos baratos ni esperar en la punta en estos contratos
+  - Evidencia: `docs/evidencia/fuentes_factores.csv`
+- **Giro extremo 59 filtrado por descenso de contratos y flujo agresor alineado** (`F-EXTREMO-GIRO-OI-60`, 2027-01-02, codex)
+  - Efecto: 8/40 eventos, +349,49 bp netos. Sin PUMP y ZEC -11,91. En 2026 -77,53. 0,73 operaciones por mes DESC.
+  - Dónde: Binance HL DESC tanda 60
+  - Siguiente: No ajustar cortes. Exigir universo histórico independiente y liquidaciones observadas.
+  - Evidencia: `docs/research/prediccion_53/CONTEXTO60.md`, `docs/research/prediccion_53/resumen60.csv`
 - **CL primera ruptura M1 del rango 09:30 a 09:59 NY en inicio de mes** (`F-CL47`, 2027-01-01, codex)
   - Efecto: 61 pares recientes −3,01 USD netos a 120 min. Ninguna salida cubre costos en 56 fechas comunes.
   - Dónde: DESC tanda 47

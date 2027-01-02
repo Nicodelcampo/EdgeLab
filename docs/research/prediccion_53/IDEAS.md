@@ -43,3 +43,9 @@ Mecanismo: el sesgo de posiciones en HL respecto de Binance puede anticipar reve
 Placebo: contrapartida inversa misma fecha y activo. Diagnóstico de mercado con retorno transversal contemporáneo. En extremos evaluar también spread cubierto de 8 h entre HL y BN. Bybit frente a BN en las 8 monedas prefijadas en 56, todos los diferenciales desde 3 bp, 8 h. K total 6 más controles.
 Presupuesto_friccion: tarifas taker supuestas HL 4,5 BN 5 Bybit 5,5 bp por lado, barrido BN y HL foto 54 de 100 USD. Bybit 2 bp por lado extra supuestos. Contar flujos de cada bolsa, marcar a precios de referencia. Estrés +5 bp por pata ida y vuelta.
 E0_previo: brief funding direccional Bybit. Usar sólo DESC, universo heredado 58 con sesgo de supervivencia. Sin promociones.
+
+## Tanda 60. Contexto de los extremos 59
+Mecanismo: si las posiciones se reducen y el volumen agresor ya acompaña la dirección del diferencial, el giro previo podría revertir por cierre de posiciones. Fijar interés abierto en contratos entre t−65 y t−5 min y volumen comprador agresor mayor a mitad en largos, menor en cortos, durante esa hora. K=1 filtro conjunto, desglosar los cuatro estados sin optimizar.
+Placebo: mismas reglas en los 110 extremos sin giro y contraste con dirección inversa. Excluir tres mejores, VVV y PUMP como sensibilidad. Tratar caídas de interés abierto como indicio, no prueba de liquidación.
+Presupuesto_friccion: mismo neto BN inverso de 59, estrés +5 bp RT y contraste M1 a 1 y 5 minutos para los 40 giros.
+E0_previo: brief funding liquidaciones agresor. Nuevo sensor de OI y flujo antes de entrada. Sólo DESC, sin abrir validaciones.
