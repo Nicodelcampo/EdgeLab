@@ -232,6 +232,18 @@
       "notas": "China, Shanghai, oro, plata, cobre y yuan: futuros diarios de Shanghai (Sina, sin ajustar vencimientos), precio de referencia AM y PM de la bolsa de oro de Shanghai desde 2016, yuan diario de la Reserva Federal y tasa real de EE. UU. a 5 y 10 anios. Publico; python -m edgelab.sdk.china lo baja. No subir los archivos. El banco central chino rechaza pedidos automaticos grandes: no insistir."
     },
     {
+      "id": "acciones_ar_publico",
+      "ruta": "data/acciones_ar/bolsa.parquet",
+      "tipo": "parquet",
+      "activos": [
+        "62 acciones de BYMA"
+      ],
+      "corte_temporal": "2001 -> 2026-09-30",
+      "acceso_agente": "PERMITIDO",
+      "lector_recomendado": "edgelab.sdk.acciones_ar",
+      "notas": "Acciones argentinas en pesos, diario, de data912 (publico, sin clave); python -m edgelab.sdk.acciones_ar lo baja en un minuto. Solo empresas que cotizan hoy: faltan Tenaris, Petrobras y otras retiradas. Precios sin ajustar por division y 2023-08-03 roto: pasar siempre por limpiar. Trae tambien cedears y usa_stocks (dolares, desde 2016). No subir el archivo."
+    },
+    {
       "id": "opciones_qqq_publico",
       "ruta": "E:/QQQ_espejo_publico/qqq",
       "tipo": "parquet_por_anio",

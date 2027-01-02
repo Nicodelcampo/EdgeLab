@@ -60,9 +60,9 @@ def test_lo_ya_probado_entra_completo_y_lo_nuevo_se_agrega_solo(tmp_path):
     c = json.loads((RAIZ / "config/ya_probado.json").read_text(encoding="utf-8")); N = [x for x in P._lineas(RAIZ, "docs/research/FACTORES.jsonl") if "factor" in x]; ids = {x["id"] for x in N}
     assert all(t["nota"] in ids for t in c["temas"]) and all((RAIZ / t["ver"]).exists() for t in c["planes"])
     for r in ("config", "docs/research"): (tmp_path / r).mkdir(parents=True)
-    (tmp_path / "config/ya_probado.json").write_text(json.dumps(c | {"hasta": "2020-01-01"}), encoding="utf-8")
-    (tmp_path / "docs/research/FACTORES.jsonl").write_text(json.dumps(dict(id="F-X", fecha="2020-01-02", estado="NO_REPETIR", factor="cosa nueva")) + "\n", encoding="utf-8")
-    assert "cosa nueva (`F-X`)" in P.probado(tmp_path)
+    (tmp_path / "config/ya_probado.json").write_text(json.dumps(c | {"hasta_nota": "F-W"}), encoding="utf-8")
+    (tmp_path / "docs/research/FACTORES.jsonl").write_text("\n".join(json.dumps(dict(id=i, fecha="2020-01-02", estado="NO_REPETIR", factor=f"cosa {i}")) for i in ("F-W", "F-X")) + "\n", encoding="utf-8")
+    t = P.probado(tmp_path); assert "cosa F-X (`F-X`)" in t and "cosa F-W" not in t, "del mismo día: entra sólo la que vino después"
 
 
 def test_los_tres_agentes_reciben_lo_ya_probado():

@@ -73,6 +73,7 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **fed_compras_publico** — Compras de bonos de la Fed con hora y monto. Lector: `sdk.fed.por_dia`.
 - **flujos_publicos** — Caja del Tesoro, subastas, estrenos en bolsa, toneladas de GLD, tasas de ocho monedas. Lector: `sdk.flujos_publicos`.
 - **china_publico** — Oro, plata y cobre en Shanghái, yuan, tasa real de EE. UU. y riesgo geopolítico. Sirve para el oro de noche. Lector: `sdk.china`.
+- **acciones_ar_publico** — Acciones argentinas por día desde 2001, en pesos. Pasar por `limpiar`: hay divisiones sin ajustar y días rotos. Lector: `sdk.acciones_ar`.
 - **opciones_qqq_publico** — Cadenas de QQQ a las 16:00 (2011-2025): prima, skew, gamma. Sirve para la sesión siguiente. Lector: `sdk.opciones_qqq.serie`.
 - **opciones_etf_publico** — Cadenas de SPY, QQQ e IWM con compra y venta (2008-2025), foto de las 16:00: se bajan de internet en segundos. Sirven para medir venta de opciones a precio real.
 - **dukascopy_m1_jforex** — 43 CFD con compra y venta por minuto: DAX, Nikkei, USDJPY, dólar, petróleo. Revisar el huso de cada serie. Kaggle: edgelab-dukascopy-m1-20261222.
@@ -105,7 +106,7 @@ Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.
 
 ## Ya probado: no volver a proponerlo
 
-Resumen de 418 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
+Resumen de 419 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
 
 - **Nasdaq, ORB y rupturas:** Mejorar ORB_NQ o RUPTURA_PREVIA con otra salida, stop, tamaño, giro, segunda entrada, límite, filtros, gamma, ticks, VIX por minuto o días con compañía; rupturas de la tarde, del mediodía, de madrugada, de volatilidad o de 10:00. (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`)
 - **Llevar lo del Nasdaq a otro lado:** T, R, Z, V, ORB y los demás módulos en ES, YM, RTY, EMD, oro, Europa o materias primas; aperturas de Londres, Europa y COMEX. (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`)
@@ -133,6 +134,9 @@ Resumen de 418 notas cerradas. Antes de proponer o recomendar algo parecido: `bu
 - **Cripto:** Intradía en BTC, ETH y altcoins, ruptura de Nueva York, grupos, contratos nuevos, liquidaciones, funding solo y entre exchanges, desbloqueos, vencimiento de Deribit, otros factores neutrales, FC84, manejar distinto el COMBO. (`F-CRIPTO-INTRADIA-SIN-BRUTO`)
 - **Mercados de predicción y binarias:** Kalshi en índices y petróleo, opciones binarias por minuto. (`F-KALSHI-INDICES-PETROLEO-NO`)
 - **Bibliotecas ajenas:** FundedSync fuera de T, R y Z, AlgoTradingHub, Option Alpha, HobbieCode, positionalpha, SSRN, AGT. (`F-POSITIONALPHA-BIBLIOTECA-NO`)
+
+**Cerrado después:**
+- Acciones argentinas: comprar las 5 más fuertes de las 20 más operadas (3, 6 o 12 meses) y rotar cada uno o tre (`F-ACCIONES-ARGENTINAS-LAS-MAS-FUERTES-NO`)
 
 ## Planes y pasos ya estudiados
 

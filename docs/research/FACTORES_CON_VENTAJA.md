@@ -2250,7 +2250,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (418)
+## NO_REPETIR (419)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2289,6 +2289,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: DESC A5 2022 a 2026; REP y HOLDOUT sin abrir
   - Siguiente: No gastar REP; en cripto seguir sólo con CRIPTO_COMBO
   - Evidencia: `docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`
+- **Acciones argentinas: comprar las 5 más fuertes de las 20 más operadas (3, 6 o 12 meses) y rotar cada uno o tres meses** (`F-ACCIONES-ARGENTINAS-LAS-MAS-FUERTES-NO`, 2027-01-02, docs/research/acciones_argentinas_20270102/medir.py)
+  - Efecto: DESC, 165 meses desde 2003: bruto −0,13 % por mes contra las mismas 20, neto −0,40 (t −1,0); cinco al azar la igualan 54 % de las veces. En dólares desde 2016, −0,07 % por mes. Seis variantes, ninguna gana
+  - Dónde: BYMA, diario, capital propio
+  - Siguiente: No probar más ordenamientos de precio en acciones locales; ventajas de menos de 1 % por mes no se distinguen
+  - Evidencia: `docs/research/acciones_argentinas_20270102/EXPLORACION.md`, `docs/research/acciones_argentinas_20270102/MEDIDA.json`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

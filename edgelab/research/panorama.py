@@ -97,7 +97,8 @@ def datos(raiz: Path | None = None) -> str:
 def probado(raiz: Path | None = None) -> str:
     """Lo ya cerrado por tema y los planes ya comparados (`config/ya_probado.json`). Lo que se cierra después de su fecha entra solo, con nombre propio."""
     raiz = raiz or ROOT; c = _json(raiz, "config/ya_probado.json"); N = [x for x in _lineas(raiz, "docs/research/FACTORES.jsonl") if "factor" in x]; viejos = {x.get("reemplaza") for x in N}
-    nuevos = [x for x in N if x["estado"] == "NO_REPETIR" and x["fecha"] > c["hasta"] and x["id"] not in viejos]
+    i = [x["id"] for x in N].index(c["hasta_nota"])  # por lugar y no por fecha: lo cerrado el mismo día del resumen se perdía
+    nuevos = [x for x in N[i + 1:] if x["estado"] == "NO_REPETIR" and x["id"] not in viejos]
     L = ["## Ya probado: no volver a proponerlo", "", f"Resumen de {sum(x['estado'] == 'NO_REPETIR' and x['id'] not in viejos for x in N)} notas cerradas. Antes de proponer o recomendar algo parecido: `buscar \"<idea>\"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.", ""]
     L += [f"- **{t['tema']}:** {t['que']}. (`{t['nota']}`)" for t in c["temas"]]
     if nuevos: L += ["", "**Cerrado después:**"] + [f"- {x['factor'][:110]} (`{x['id']}`)" for x in nuevos]

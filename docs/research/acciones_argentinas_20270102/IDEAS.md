@@ -1,5 +1,7 @@
 # Acciones argentinas: comprar las más fuertes y rotar poco (ideas escritas antes de medir)
 
+Estado: IDEAS (escritas y subidas antes de medir; el resultado está en `EXPLORACION.md`)
+
 Fecha: 2027-01-02. Carril EXPLORAR, sólo DESC. Para capital propio; no entra en cuentas prop.
 
 **Quién paga y por qué sigue.** El mercado local es chico, con poca cobertura y mucho operador minorista que vende rápido lo que ganó y aguanta lo que perdió: la noticia entra de a poco. Comisión y punta (1,2 a 1,5 % ida y vuelta) frenan a quien podría corregirlo. El cepo además encerró plata local en pocas acciones.
